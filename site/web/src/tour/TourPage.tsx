@@ -58,11 +58,12 @@ import {
   type TourOption,
   type TourSlot,
 } from './data';
-import { blocked, onBlocked, play as playVideo, release, track } from './media';
+import { blocked, onBlocked, play as playVideo, release, setClip, track, whole as wholeFile, wholeWithin } from './media';
 import { arrival, camAt, doorUrl, frameAt, hcUrl, labelOpacity, labelPose, layoutLabels, stillUrl, walkFor, walkUrl } from './arrival';
 import { GESTURE, Gesture, WALK, WalkPlay } from './walk';
-import { BACK_MS, LEG_BLEND_MS, legFile, nextOf, span, trip, type Hop, type LegVideo } from './route';
+import { BACK_MS, JUMP_LIGHT, LEG_BLEND_MS, departEnd, legFile, nextOf, span, travelPlan, trip, type ClipFile, type Hop, type Jump, type JumpMode, type LegVideo } from './route';
 import { RouteBanner } from './RouteBanner';
+import { STYLES, TOUR_STYLE, StyleMenu, coverPoint, frameFile, styleClip, styleOf, styleTransition, type StyleEntry } from './styles';
 import type { TourEngine } from './engine';
 import { metrics, report, statLine } from './metrics';
 import { coverMap } from './push';
@@ -92,7 +93,7 @@ declare global {
       /** MOCK9: the guided route: the last trip (what it played, at what pace) and the leg playing now */
       trip?: {
         to: string;
-        kind: 'ahead' | 'back';
+        kind: 'ahead' | 'back' | 'jump';
         rate: number;
         /** a real leg's stretch (s), and where its file was when it set off (`at`); MOCK11: a leg without its clip, the
          *  light's fade (ms, its hold apart) */
@@ -102,6 +103,9 @@ declare global {
         hold?: number;
       };
       leg?: { id: string; frame: number; rest: boolean } | null;
+      /** MOCK13: the style the visitor is in, and the gate's frame (a style without the tour) */
+      style?: string;
+      gate?: number;
     };
     /** the effects and the page's marks, for the tests and the frame-rate evidence (they run an effect on its own) */
     __hdTourFx?: Stage & { ui: Ui };
@@ -126,6 +130,9 @@ type Cfg = {
   /** MOCK6: ?fixture=wheel10 opens the fixture of the wheel of many options over the room at rest (never in the
    *  Artifact; numbered swatches said to be a demo, no product and no art: tour/fixture-wheel.ts) */
   fixture: 'wheel10' | 'wheels2' | null;
+  /** MOCK13 (FB32): a jump of two or more stations: the departure, the light and the arrival ("cut", the default), or
+   *  MOCK9's chained run of every leg (`?jump=chain`, and the temporary panel's switch) */
+  jump: JumpMode;
 };
 const DEFAULTS: Cfg = {
   fx: 'b',
@@ -140,6 +147,7 @@ const DEFAULTS: Cfg = {
   sharp: false,
   room: 'living-room',
   fixture: null,
+  jump: 'cut',
 };
 const pick = <T extends string>(v: string | null, of: readonly T[], d: T): T => (of.includes(v as T) ? (v as T) : d);
 function readCfg(): Cfg {
@@ -158,6 +166,7 @@ function readCfg(): Cfg {
     room: pick(q.get('room'), ROOM_IDS, DEFAULTS.room),
     // MOCK12: ?fixture=wheels2 goes to the fixture frame of two wheels (tour/fixture-wheels2.ts), never in the Artifact
     fixture: !__ARTIFACT__ && (q.get('fixture') === 'wheel10' || q.get('fixture') === 'wheels2') ? (q.get('fixture') as 'wheel10' | 'wheels2') : null,
+    jump: pick(q.get('jump'), ['cut', 'chain'] as const, DEFAULTS.jump),
   };
 }
 
@@ -458,12 +467,25 @@ export function TourPage() {
   const [more, setMoreState] = useState(false);
   /** the line over the room's name: the house, or once a visit the invitation to turn the phone */
   const [eye, setEyeState] = useState<Eye>(WM);
+  /** MOCK13 (FB32, FB33): the style the visitor is in (the warm-modern house has the tour; another style its gate), the
+   *  gate's frame, the menu, and the two panes a gate is drawn on (a transition crosses from one to the other) */
+  const [styleId, setStyleIdState] = useState<string>(TOUR_STYLE);
+  const [gateF, setGateF] = useState(0);
+  const [stylesOpen, setStylesOpen] = useState(false);
+  const [panes, setPanes] = useState<[{ style: string | null; frame: number }, { style: string | null; frame: number }]>([
+    { style: null, frame: 0 },
+    { style: null, frame: 0 },
+  ]);
+  const front = useRef(0);
+  const paneEls = [useRef<HTMLDivElement>(null), useRef<HTMLDivElement>(null)] as const;
+  const sweep = useRef<HTMLDivElement>(null);
+  const styleBtn = useRef<HTMLButtonElement>(null);
   /** FB13: the design direction (?design=a|b|c), after the first paint so the prerendered page hydrates as it is */
   const [dz, setDz] = useState<Design | null>(null);
   useEffect(() => setDz(DESIGN), []);
   // what the engine's callbacks and the queued presses read (they outlive a render)
-  const live = useRef({ phase, busy, house, cfg, sel, open, lay, zoomed, more, room, walk: 0 });
-  live.current = { phase, busy, house, cfg, sel, open, lay, zoomed, more, room, walk: live.current?.walk ?? 0 };
+  const live = useRef({ phase, busy, house, cfg, sel, open, lay, zoomed, more, room, walk: 0, style: TOUR_STYLE });
+  live.current = { phase, busy, house, cfg, sel, open, lay, zoomed, more, room, walk: live.current?.walk ?? 0, style: live.current?.style ?? TOUR_STYLE };
   /** the window's place in the page (CSS px), from the same measurement */
   const box = useRef({ x: 0, y: 0, w: 1, h: 1 });
   const queued = useRef<(() => void) | null>(null);
@@ -488,6 +510,8 @@ export function TourPage() {
       // MOCK9: and the route's
       trip: window.__hdTourState?.trip,
       leg: window.__hdTourState?.leg,
+      style: L.style,
+      gate: window.__hdTourState?.gate ?? 0,
     };
   };
   const setPhase = (p: Phase) => {
@@ -1261,7 +1285,8 @@ export function TourPage() {
         // a walk with names on its doors draws them (MOCK4's; FB19's has none)
         if (arrival.labels.length) drawLabels(f);
         if (v.ended || t >= dur - 0.5 / 60) return finish();
-        const r = ctl.step(t, dt);
+        // MOCK13 (FB32): once started, the walk plays through at its own pace to the room (no stop mid-way)
+        const r = ctl.through ? 1 : ctl.step(t, dt);
         if (r > 0) {
           // (the evidence's slow motion stretches the walk like every other duration)
           const rate = Math.min(4, Math.max(WALK.min, r / timeScale()));
@@ -1281,8 +1306,8 @@ export function TourPage() {
       v.onplaying = () => stage.current?.setAttribute('data-played', '');
       v.currentTime = 0;
       v.playbackRate = WALK.min;
-      // the press that started the walk is its first push
-      ctl.push(0, GESTURE.first);
+      // MOCK13 (FB32): the press (or the scroll) that started the walk takes it all the way: no stop in the middle
+      ctl.push(0, 1 / arrival.impulse + 1);
       walkPushes.current = 1;
       if (window.__hdTourState) window.__hdTourState.walkPushes = 1;
       raf = requestAnimationFrame(loop);
@@ -1464,9 +1489,12 @@ export function TourPage() {
   /** the leg playing now: the scroll scrubs it (`walk`, like the arrival); "הלאה" plays the rest through (`walk` null) */
   const legNow = useRef<{ walk: WalkPlay | null; v: HTMLVideoElement; s: { start: number; end: number } } | null>(null);
   const legPreload = useRef(0);
-  const legUrl = (lv: LegVideo) => `${MEDIA_BASE}${lv.src}`;
+  const legUrl = (lv: ClipFile) => `${MEDIA_BASE}${lv.src}`;
   /** a leg's file on a video, at the start of its stretch, its frame decoded (or 8 s have passed: it plays as it comes) */
-  function cue(v: HTMLVideoElement, lv: LegVideo, at: number): Promise<void> {
+  async function cue(v: HTMLVideoElement, lv: LegVideo | ClipFile, at: number): Promise<void> {
+    // MOCK13: the clip's own copy (a blob: seekable, and played whatever the server's ranges), or its file after 6 s
+    const url = legUrl(lv);
+    const src = await wholeWithin(url, 6000);
     return new Promise((resolve) => {
       let done = false;
       const ok = () => {
@@ -1500,12 +1528,8 @@ export function TourPage() {
         v.currentTime = at;
       };
       v.pause();
-      if (v.getAttribute('src') !== legUrl(lv)) {
-        v.preload = 'auto';
-        // MOCK10: the poster is the leg's first frame (what a web view shows before the first frame is decoded)
-        v.poster = `${MEDIA_BASE}${lv.poster}`;
-        v.src = legUrl(lv);
-      }
+      // MOCK10: the poster is the leg's first frame (what a web view shows before the first frame is decoded)
+      setClip(v, url, src, `${MEDIA_BASE}${lv.poster}`);
       if (v.readyState >= 1) seek();
       else v.addEventListener('loadedmetadata', seek, { once: true });
     });
@@ -1549,6 +1573,8 @@ export function TourPage() {
     s: { start: number; end: number },
     rate: number,
     scrub: number,
+    /** MOCK13: called with the file's time on every frame (a jump brings its light up over the departure's end) */
+    onTime?: (t: number) => void,
   ): Promise<void> {
     return new Promise((resolve) => {
       let done = false;
@@ -1587,6 +1613,7 @@ export function TourPage() {
         }
         const t = v.currentTime;
         tell(Math.round(t * lv.fps) + 1);
+        onTime?.(t);
         if (v.ended || t >= s.end - 0.5 / lv.fps) return finish();
         const r = ctl.walk ? ctl.walk.step(t - s.start, dt) : rate;
         if (r > 0) {
@@ -1610,19 +1637,90 @@ export function TourPage() {
     });
   }
   /**
+   * MOCK13 (FB32: "חיתוך בכניסה לתחנה שמדלגים עליה ופייד להמשך"): a jump of two or more stations. The first leg's
+   * departure plays at its own pace (DEPART_S); over its last stretch, still walking, the warm light comes up; inside the
+   * full light the rooms between are skipped — the target room is composed and the final leg's tail (its last 2.5 s, a
+   * file of its own) waits on its first frame; the light clears onto the tail already walking, and the tail lands on the
+   * room's own frame, pixel for pixel, where the soft swap gives it to the live room. Everything it needs (the
+   * departure's frames, the tail, the target room's layers) is fetched before anything moves. A missing clip (the last
+   * leg without its clip yet) is the light alone on that side. Returns the record of what played.
+   */
+  async function jump(
+    e: TourEngine,
+    plan: Jump,
+    dest: RoomId,
+  ): Promise<{ leg: string; real: boolean; start?: number; end?: number; at?: number; fade?: number }[]> {
+    const w = innerWidth;
+    const [va, vb] = [legA.current, legB.current];
+    const first = va ? legFile(plan.first, w) : null;
+    const lastLv = vb ? legFile(plan.last, w) : null;
+    const tail = lastLv?.tail ?? null;
+    const tailLv: ClipFile | null = tail ? { src: tail.src, poster: tail.poster, fps: tail.fps, frames: tail.frames } : null;
+    const rec: { leg: string; real: boolean; start?: number; end?: number; at?: number; fade?: number }[] = [];
+    const st = stage.current;
+    st?.style.setProperty('--light-up', `${JUMP_LIGHT.up}ms`);
+    st?.style.setProperty('--light-clear', `${JUMP_LIGHT.clear}ms`);
+    try {
+      await Promise.all([first && va ? cue(va, first, 0) : null, tailLv && vb ? cue(vb, tailLv, 0) : null, e.loadRoom(ROOMS[dest], 0)]);
+      let lit: Promise<unknown> | null = null;
+      if (first && va) {
+        const end = departEnd(first);
+        showLeg(va, true, LEG_BLEND_MS);
+        await e.ui('leg-in', LEG_BLEND_MS);
+        const at = va.currentTime;
+        await playLeg(e, va, plan.first.id, first, { start: 0, end }, 1, 0, (t) => {
+          if (!lit && t >= end - JUMP_LIGHT.up / 1000) lit = lightUp(e, 'jump-light-in', JUMP_LIGHT.up);
+        });
+        rec.push({ leg: plan.first.id, real: true, start: 0, end: +end.toFixed(4), at: +at.toFixed(4) });
+      }
+      await (lit ?? lightUp(e, 'jump-light-in', JUMP_LIGHT.up));
+      // inside the full light: the stations between are skipped
+      const h0 = performance.now();
+      if (va) showLeg(va, false, 0);
+      setVia(plan.to);
+      await e.toRoom(dest, 0, true, `jump-${dest}`);
+      if (tailLv && vb) {
+        showLeg(vb, true, 0);
+        const at = vb.currentTime;
+        const span0 = { start: 0, end: (tailLv.frames - 1) / tailLv.fps };
+        // the tail walks as the light clears
+        const landing = playLeg(e, vb, `${plan.last.id}-tail`, tailLv as LegVideo, span0, 1, 0);
+        st?.removeAttribute('data-light');
+        await Promise.all([landing, e.ui('jump-light-out', JUMP_LIGHT.clear)]);
+        rec.push({ leg: `${plan.last.id}:tail`, real: true, start: 0, end: +span0.end.toFixed(4), at: +at.toFixed(4), fade: Math.round(performance.now() - h0) });
+        setRoomUi(dest);
+        showLeg(vb, false, LEG_BLEND_MS);
+        await e.ui('leg-out', LEG_BLEND_MS);
+      } else {
+        setRoomUi(dest);
+        st?.removeAttribute('data-light');
+        await e.ui('jump-light-out', JUMP_LIGHT.clear);
+        rec.push({ leg: plan.last.id, real: false, fade: JUMP_LIGHT.up + JUMP_LIGHT.clear });
+      }
+      return rec;
+    } finally {
+      st?.removeAttribute('data-light');
+      st?.style.removeProperty('--light-up');
+      st?.style.removeProperty('--light-clear');
+    }
+  }
+  /**
    * MOCK9 (FB21): to a station of the route — the banner, the panel's rooms, the scroll. Ahead: the legs, one station
    * at the leg's own pace, a jump chained and faster, the ease frames between the legs skipped (tour/route.ts); a real
    * leg plays its clip over the canvas, a leg without one fades through the warm light (MOCK11: BACK_MS, no push). Behind: a
    * fade through the light, about 450 ms, never a walk backward (FB8). Reduced motion: a plain dissolve either way.
    * `scrub`: the scroll's first push, when the scroll started it (a leg of one station follows the scroll).
    */
-  const travel = (g: GroupId, scrub = 0) =>
+  const travel = (g: GroupId) =>
     live.current.phase === 'room' &&
     !live.current.open &&
     beat(
       async (e) => {
-        const t = trip(groupOf(live.current.room), g);
-        if (t.kind === 'stay') return;
+        // MOCK13 (FB32): two or more stations ahead jump (the departure, the light, the arrival's tail) unless the
+        // owner's switch asks for MOCK9's chained run
+        const plan = travelPlan(groupOf(live.current.room), g, live.current.cfg.jump);
+        if (plan.kind === 'stay') return;
+        const t = plan;
         tripOn.current = { pending: 0 };
         try {
           await shut(e);
@@ -1636,7 +1734,7 @@ export function TourPage() {
           const dest = FRAMES[g][0]!;
           let t0 = performance.now();
           const said = (
-            kind: 'ahead' | 'back',
+            kind: 'ahead' | 'back' | 'jump',
             rate: number,
             hops: { leg: string; real: boolean; start?: number; end?: number; at?: number; fade?: number }[],
           ) => window.__hdTourState && (window.__hdTourState.trip = { to: dest, kind, rate, hops, ms: Math.round(performance.now() - t0) });
@@ -1644,6 +1742,8 @@ export function TourPage() {
             await e.toRoom(dest, t.kind === 'back' ? BACK_MS : ROOM_FADE_MS, true, `room-${dest}`, 0);
             setRoomUi(dest);
             said(t.kind, 1, []);
+          } else if (t.kind === 'jump') {
+            said('jump', 1, await jump(e, t, dest));
           } else if (t.kind === 'back') {
             // the light: the room behind is made ready first, then the window fades up into a warm light, the room
             // changes inside it, and the light clears onto the room
@@ -1698,7 +1798,8 @@ export function TourPage() {
                 if (under) await e.toRoom(under, 0, true, `leg-to-${under}`);
                 // the next clip waits cued on the other video, so the seam is a cut between two decoded frames
                 if (nx && nlv) cued = cue(vids[real % 2]!, nlv, span(nlv, nx).start);
-                const first = i === 0 && t.stations === 1 ? scrub + (tripOn.current?.pending ?? 0) : 0;
+                // MOCK13 (FB32): once a leg starts it plays through at its own pace (no scrub, no stop mid-way)
+                const first = 0;
                 const at = v.currentTime;
                 await playLeg(e, v, h.leg.id, lv, s, t.rate, first);
                 if (!nlv) setRoomUi(to);
@@ -1767,7 +1868,8 @@ export function TourPage() {
   const routeScroll = (k: number, fresh: boolean): boolean => {
     const lg = legNow.current;
     if (lg) {
-      lg.walk?.push(lg.v.currentTime - lg.s.start, k);
+      // MOCK13: a leg plays through; a scroll while it walks is swallowed (it never stops or scrubs it)
+      void k;
       return true;
     }
     if (tripOn.current) {
@@ -1775,10 +1877,10 @@ export function TourPage() {
       return true;
     }
     const L = live.current;
-    if (!fresh || L.phase !== 'room' || L.busy || L.open || L.more || L.zoomed || L.house !== WM) return false;
+    if (!fresh || L.phase !== 'room' || L.busy || L.open || L.more || L.zoomed || L.house !== WM || L.style !== TOUR_STYLE) return false;
     const n = nextOf(groupOf(L.room));
     if (!n) return false;
-    void travel(n, k);
+    void travel(n);
     return true;
   };
   /** at rest: the one leg reachable from here (the next station's) is fetched, after the room's own pictures */
@@ -1792,10 +1894,10 @@ export function TourPage() {
       const v = legA.current;
       // reduced motion plays no leg: nothing to fetch
       if (!lv || !v || L.busy || engine.current?.reduce) return;
-      if (v.getAttribute('src') === legUrl(lv)) return;
-      v.preload = 'auto';
-      v.poster = `${MEDIA_BASE}${lv.poster}`;
-      v.src = legUrl(lv);
+      if (v.getAttribute('data-url') === legUrl(lv)) return;
+      // MOCK13: the page's own copy of the file (tour/media.ts whole), then the video holds it ready
+      const url = legUrl(lv);
+      void wholeFile(url).then((src) => !live.current.busy && setClip(v, url, src, `${MEDIA_BASE}${lv.poster}`));
     }, 2000 * timeScale());
   }
   const replay = (fx?: Reveal) =>
@@ -1835,6 +1937,131 @@ export function TourPage() {
       () => switchTo(to),
     );
 
+  // ---------- MOCK13 (FB32, FB33): the style menu, the gates and the transition between styles ----------
+  /** the pane a gate's frame is drawn on: set, laid out, and its picture decoded before anything moves */
+  async function preparePane(i: number, to: string, frameIdx: number): Promise<HTMLElement | null> {
+    setPanes((was) => {
+      const next = [...was] as typeof was;
+      next[i] = { style: to, frame: frameIdx };
+      return next;
+    });
+    await frame();
+    await frame();
+    const el = paneEls[i]!.current;
+    const img = el?.querySelector('img');
+    if (img && img.getAttribute('src')) {
+      try {
+        await img.decode();
+      } catch {
+        // a picture that will not decode still comes in (it shows as it arrives)
+      }
+    }
+    return el;
+  }
+  const setStyleId = (id: string) => {
+    live.current.style = id;
+    setStyleIdState(id);
+    tell();
+  };
+  /**
+   * To a style (the menu), or to another frame of the gate (`frameIdx`). The room's marks and labels leave first; the
+   * transition (tour/styles.ts) crosses from the frame on screen to the target's, changing the names and the strip in
+   * the middle, under the light; the room's controls come back once it has landed. `after` runs once it is done (a room
+   * of the house asked for from a gate: back to the tour first, then the trip).
+   */
+  const goStyle = (to: string, frameIdx = 0, after?: () => void) =>
+    live.current.phase === 'room' &&
+    !live.current.open &&
+    beat(
+      async (e) => {
+        setStylesOpen(false);
+        await shut(e);
+        await wholeFrame(e);
+        const from = live.current.style;
+        const gateNow = from !== TOUR_STYLE;
+        if (from === to && (!gateNow || frameIdx === (window.__hdTourState?.gate ?? 0))) return;
+        clearTimeout(turn.current);
+        clearTimeout(hint.current);
+        const target = styleOf(to);
+        const c = canvas.current;
+        const outEl: HTMLElement | null = gateNow ? paneEls[front.current]!.current : c;
+        let inEl: HTMLElement | null;
+        let nextPane = front.current;
+        if (target.tour) inEl = c;
+        else {
+          nextPane = gateNow ? 1 - front.current : front.current;
+          inEl = await preparePane(nextPane, to, frameIdx);
+        }
+        if (!outEl || !inEl) return;
+        ui.spots(false);
+        ui.label(null, false);
+        stage.current?.setAttribute('data-styling', '');
+        const clip = styleClip(from, to);
+        await styleTransition({
+          out: outEl,
+          in: inEl,
+          sweep: sweep.current,
+          reduce: e.reduce,
+          scale: timeScale(),
+          middle: () => {
+            setStyleId(to);
+            setGateF(frameIdx);
+            if (window.__hdTourState) window.__hdTourState.gate = frameIdx;
+            front.current = nextPane;
+            setEye(WM);
+          },
+          clip: clip ? () => playStyleClip(e, clip) : undefined,
+        });
+        stage.current?.removeAttribute('data-styling');
+        if (target.tour) {
+          // back in the tour: the room as it was left, its marks and strip settle after the picture
+          await frame();
+          place();
+          ui.count(items().length, true);
+          atRest(e);
+          announce(`${tour.name_he}: ${ROOM_HE[live.current.room]}`);
+        } else {
+          announce(`${target.name_he}: ${target.frames[frameIdx]?.title_he ?? 'הסיור בקרוב'}`);
+        }
+        title.current?.focus({ preventScroll: true });
+      },
+      () => goStyle(to, frameIdx, after),
+    ).then(() => {
+      if (after && live.current.style === to) after();
+    });
+  /** FB33: a style pair's rendered clip (tools/tour/styles.json `style_transitions`): played like a leg, over the window */
+  async function playStyleClip(e: TourEngine, clip: NonNullable<ReturnType<typeof styleClip>>): Promise<void> {
+    const v = legB.current;
+    if (!v) return;
+    const lv = innerWidth <= 900 ? clip.phone : clip.desktop;
+    await cue(v, lv, 0);
+    showLeg(v, true, LEG_BLEND_MS);
+    await e.ui('style-clip-in', LEG_BLEND_MS);
+    await playLeg(e, v, 'style', lv as LegVideo, { start: 0, end: (lv.frames - 1) / lv.fps }, 1, 0);
+    showLeg(v, false, LEG_BLEND_MS);
+    await e.ui('style-clip-out', LEG_BLEND_MS);
+  }
+  // the style menu closes on a press outside it (the menu and its button keep theirs)
+  useEffect(() => {
+    if (!stylesOpen) return;
+    const away = (ev: PointerEvent) => {
+      const t = ev.target as Element | null;
+      if (t?.closest('.tour-styles, #tour-style')) return;
+      setStylesOpen(false);
+    };
+    addEventListener('pointerdown', away, true);
+    return () => removeEventListener('pointerdown', away, true);
+  }, [stylesOpen]);
+  const toggleStyles = () => {
+    if (live.current.busy) return;
+    setStylesOpen((o) => {
+      const next = !o;
+      if (next) void frame().then(() => stage.current?.querySelector<HTMLElement>('.tour-styles [aria-current="true"]')?.focus({ preventScroll: true }));
+      else styleBtn.current?.focus({ preventScroll: true });
+      return next;
+    });
+  };
+
   // ---------- zoom (FB2: the whole frame first; the visitor zooms if he wants to) ----------
   /** MOCK4: whether the visitor may zoom in this room (the bedroom: the art 776445 is ×1 only, its rights) */
   const canZoom = () => tour.zoom !== false;
@@ -1849,6 +2076,8 @@ export function TourPage() {
       await e.moveCam(z <= 1 ? 'zoom-back' : 'zoom', to, ZOOM.ms);
       stage.current?.classList.remove('moving');
       setZoomed(e.zoomed);
+      if (e.zoomed) pushZoomEntry();
+      else if (!live.current.open) dropZoomEntry();
       sharpen(e);
     });
   /** the sharpness switch (temporary): while the picture rests zoomed, the canvas is drawn at the screen's own pixels */
@@ -1938,6 +2167,7 @@ export function TourPage() {
   const openSlot = (s: TourSlot, from?: HTMLElement | null) =>
     live.current.phase === 'room' &&
     live.current.house === WM &&
+    live.current.style === TOUR_STYLE &&
     !live.current.open &&
     beat(async (e) => {
       opener.current = from ?? (document.activeElement as HTMLElement | null);
@@ -1951,6 +2181,7 @@ export function TourPage() {
       // The camera starts on the frame after it, so no layout lands inside the move (the designer's order).
       setWheel(() => W);
       setOpen({ slot: s, before: e.selection[s.id] ?? 1 });
+      pushZoomEntry();
       await frame();
       await frame();
       let rise: Promise<void> | null = null;
@@ -1986,45 +2217,116 @@ export function TourPage() {
   function close(chosen: number | null): void {
     const o = live.current.open;
     if (!o || closing.current) return;
+    // MOCK13 (FB32, "זומים שפשוט נתקעים"): the zoom's history entry goes with it (a back gesture after it is the page's)
+    dropZoomEntry();
     void beat(
       async (e) => {
         closing.current = true;
-        const m = mod.current;
-        picker()?.removeAttribute('data-in');
-        e.setDprCap(2);
-        // the camera back to the whole frame; a cancel lifts the dim on the way (a choice: the reveal lifts it)
-        const back = (lift: boolean) => {
-          const ev0 = e.d.ev;
-          const vig0 = e.d.vig;
-          const also = (ease: number) => {
-            e.d.ev = ev0 * (1 - ease);
-            e.d.vig = vig0 * (1 - ease);
-          };
-          return e.moveCam('zoom-out', e.rest, live.current.lay === 'desk' || !whole() ? 1000 : ZOOM.ms, lift ? also : undefined);
-        };
-        if (chosen !== null && m) {
-          // the reveal, then the camera back: its last stretch runs under the first of the move
-          const reveal = m.select(e, o.slot, chosen, REVEAL_MS);
-          await e.wait(REVEAL_MS * 0.7);
-          await Promise.all([reveal, back(false)]);
-          setSel({ ...e.selection });
-        } else await back(true);
-        e.d.ev = 0;
-        e.d.vig = 0;
-        stage.current?.classList.remove('zoomed');
-        setOpen(null);
-        setZoomed(false);
-        closing.current = false;
-        atRest(e);
-        // the strip, the counter and the folded control come back in their own cells
-        void e.ui('closeup-out', 320);
-        if (chosen !== null) announce(`${o.slot.name_he}: ${nameHe(o.slot, optionOf(o.slot, e.selection))} מוצג בחדר`);
-        const to = phoneRules() && live.current.cfg.pick === 'list' ? tiles.current.get(o.slot.id) : spots.current.get(o.slot.id);
-        void frame().then(() => (to ?? opener.current)?.focus({ preventScroll: true }));
+        try {
+          await closeBody(e, o, chosen);
+        } finally {
+          // MOCK13: whatever happened on the way, the close-up is closed and the flag is down: never a trap
+          closing.current = false;
+          if (live.current.open) {
+            e.d.ev = 0;
+            e.d.vig = 0;
+            e.cam = { ...e.rest };
+            e.render();
+            stage.current?.classList.remove('zoomed');
+            setOpen(null);
+            setZoomed(false);
+          }
+        }
       },
       () => close(chosen),
     );
   }
+  async function closeBody(e: TourEngine, o: { slot: TourSlot; before: number }, chosen: number | null): Promise<void> {
+    const m = mod.current;
+    picker()?.removeAttribute('data-in');
+    e.setDprCap(2);
+    // the camera back to the whole frame; a cancel lifts the dim on the way (a choice: the reveal lifts it)
+    const back = (lift: boolean) => {
+      const ev0 = e.d.ev;
+      const vig0 = e.d.vig;
+      const also = (ease: number) => {
+        e.d.ev = ev0 * (1 - ease);
+        e.d.vig = vig0 * (1 - ease);
+      };
+      return e.moveCam('zoom-out', e.rest, live.current.lay === 'desk' || !whole() ? 1000 : ZOOM.ms, lift ? also : undefined);
+    };
+    if (chosen !== null && m) {
+      // the reveal, then the camera back: its last stretch runs under the first of the move
+      const reveal = m.select(e, o.slot, chosen, REVEAL_MS);
+      await e.wait(REVEAL_MS * 0.7);
+      await Promise.all([reveal, back(false)]);
+      setSel({ ...e.selection });
+    } else await back(true);
+    e.d.ev = 0;
+    e.d.vig = 0;
+    stage.current?.classList.remove('zoomed');
+    setOpen(null);
+    setZoomed(false);
+    closing.current = false;
+    atRest(e);
+    // the strip, the counter and the folded control come back in their own cells
+    void e.ui('closeup-out', 320);
+    if (chosen !== null) announce(`${o.slot.name_he}: ${nameHe(o.slot, optionOf(o.slot, e.selection))} מוצג בחדר`);
+    const to = phoneRules() && live.current.cfg.pick === 'list' ? tiles.current.get(o.slot.id) : spots.current.get(o.slot.id);
+    void frame().then(() => (to ?? opener.current)?.focus({ preventScroll: true }));
+  }
+  /**
+   * MOCK13 (FB32): a close-up (and a zoom of the room) is a step the back gesture undoes: opening it adds an entry to the
+   * history (the same address), and the browser's back — the phone's back gesture — closes it. Closed any other way, the
+   * entry is taken back. A browser that refuses it (a sandboxed frame) keeps the other ways out: the X, Esc, a tap.
+   */
+  const zoomEntry = useRef(false);
+  const skipPop = useRef(0);
+  function pushZoomEntry() {
+    if (zoomEntry.current) return;
+    try {
+      history.pushState({ hdZoom: 1 }, '');
+      zoomEntry.current = true;
+    } catch {
+      zoomEntry.current = false;
+    }
+  }
+  function dropZoomEntry() {
+    if (!zoomEntry.current) return;
+    zoomEntry.current = false;
+    try {
+      skipPop.current++;
+      history.back();
+    } catch {
+      skipPop.current--;
+    }
+  }
+  useEffect(() => {
+    const onPop = () => {
+      if (skipPop.current > 0) return void skipPop.current--;
+      if (!zoomEntry.current) return;
+      zoomEntry.current = false;
+      if (live.current.open) close(null);
+      else if (live.current.zoomed) void zoomTo(1);
+    };
+    // Esc closes a close-up wherever the focus is (the wheel's own Esc works only inside it), and a zoom of the room
+    const onEsc = (ev: KeyboardEvent) => {
+      if (ev.key !== 'Escape' || ev.defaultPrevented || live.current.more) return;
+      if (live.current.open) {
+        ev.preventDefault();
+        close(null);
+      } else if (live.current.zoomed) {
+        ev.preventDefault();
+        void zoomTo(1);
+      }
+    };
+    addEventListener('popstate', onPop);
+    addEventListener('keydown', onEsc);
+    return () => {
+      removeEventListener('popstate', onPop);
+      removeEventListener('keydown', onEsc);
+    };
+  }, []);
 
   // ---------- the window under a finger: a tap chooses, two fingers zoom, one drags a zoomed picture ----------
   type Ptr = { x: number; y: number; moved: number };
@@ -2062,6 +2364,7 @@ export function TourPage() {
     e.render();
     stage.current?.classList.remove('moving');
     setZoomed(e.zoomed);
+    if (e.zoomed) pushZoomEntry();
     sharpen(e);
   }
   function onPointerDown(ev: PointerEvent) {
@@ -2158,12 +2461,13 @@ export function TourPage() {
     if (!e || L.busy || L.phase !== 'room') return;
     const at = screenToFrame(x, y, e.cam, e.vp, tour.aspect);
     if (L.open) {
-      // in the close-up: a tap in the window outside the product closes it (the phone; a wide screen has the wheel there)
+      // in the close-up: a tap in the window outside the product closes it (MOCK13: on a wide screen too; the wheel is
+      // not in the window, its taps never reach here)
       const b = optionOf(L.open.slot, e.selection).box;
-      if (phoneRules() && (at.u < b[0] || at.u > b[1] || at.v < b[2] || at.v > b[3])) close(null);
+      if (at.u < b[0] || at.u > b[1] || at.v < b[2] || at.v > b[3]) close(null);
       return;
     }
-    if (L.house !== WM) return;
+    if (L.house !== WM || L.style !== TOUR_STYLE) return;
     if (!phoneRules()) {
       // a wide screen, and "מילוי וגרירה": the product under the pointer, by the mask, as before
       const hit = e.slotAt(at.u, at.v);
@@ -2188,7 +2492,7 @@ export function TourPage() {
   const phone = lay !== 'desk' && cfg.frame === 'whole';
   /** the strip is the way to choose (and the screen reader's list); the marks are then decoration */
   const strip = phone && cfg.pick === 'list';
-  const listOn = strip && inRoom && wm && !open;
+  const listOn = strip && inRoom && wm && !open && styleId === TOUR_STYLE;
   const off = { inert: true, 'aria-hidden': 'true' } as const;
   const radios = <T extends string>(name: string, legend: string, value: T, options: [T, string][], set: (v: T) => void) => (
     <fieldset>
@@ -2209,10 +2513,24 @@ export function TourPage() {
   // MOCK9 (FB21): from a room, the panel's rooms travel the route like the banner's stations (ahead: the legs; behind:
   // the light); from the door, as before
   const toRoomBtn = (g: GroupId) => () =>
-    void (here(g) ? setMore(false) : phase === 'door' ? (g === 'living-room' ? goIn() : goRoom(FRAMES[g][0]!)) : travel(g));
+    void (live.current.style !== TOUR_STYLE && phase === 'room'
+      ? goStyle(TOUR_STYLE, 0, () => void (here(g) ? undefined : travel(g)))
+      : here(g)
+        ? setMore(false)
+        : phase === 'door'
+          ? g === 'living-room'
+            ? goIn()
+            : goRoom(FRAMES[g][0]!)
+          : travel(g));
   const rooms: { id?: string; name: string; at: At; here?: boolean; go?: () => void; n?: number }[] = [
     // the room the visitor is in: its button only closes the panel
-    { id: 'tour-out', name: 'כניסה', at: 'entry', here: phase === 'door', go: () => void (phase === 'door' ? setMore(false) : goOut()) },
+    {
+      id: 'tour-out',
+      name: 'כניסה',
+      at: 'entry',
+      here: phase === 'door',
+      go: () => void (phase === 'door' ? setMore(false) : live.current.style !== TOUR_STYLE ? goStyle(TOUR_STYLE, 0, () => void goOut()) : goOut()),
+    },
     ...GROUP_IDS.map((g) => ({
       id: g === 'living-room' ? 'tour-living' : `tour-${g}`,
       name: GROUP_HE[g],
@@ -2234,6 +2552,10 @@ export function TourPage() {
   const lookHref = __ARTIFACT__ || room !== 'living-room' || tour.styles === false ? null : `/story/${tour.room}/${house}/`;
   const living = room === 'living-room';
   const shown = items();
+  // MOCK13: a style without the tour shows its gate (its frame, its look) in place of the room
+  const gate = styleId !== TOUR_STYLE;
+  const gStyle: StyleEntry = styleOf(styleId);
+  const gFrame = gate ? (gStyle.frames[gateF] ?? null) : null;
   // FB13: what the chosen direction draws round the tour (design/Chrome.tsx), all of it from the tour's own data
   const chrome: ChromeData | null = dz
     ? {
@@ -2265,6 +2587,8 @@ export function TourPage() {
         data-bg={cfg.bg}
         data-close={open || fixture ? '' : undefined}
         data-more={more ? '' : undefined}
+        data-gate={gate ? '' : undefined}
+        data-styles={stylesOpen ? '' : undefined}
         data-zoomed={zoomed ? '' : undefined}
         style={{ '--cu': String(phase === 'door' ? (prefersReducedMotion() ? tour.mobile_center_u : DOOR_CU) : tour.mobile_center_u) }}
         aria-labelledby="tour-title"
@@ -2287,7 +2611,7 @@ export function TourPage() {
                 <p class="h">{HOUSE_HE[WM]}</p>
               )}
             </div>
-            <div class="tour-t t-room" {...(phase !== 'door' && !(open && phone) ? {} : off)}>
+            <div class="tour-t t-room" {...(phase !== 'door' && !(open && phone) && !gate ? {} : off)}>
               <p class="eyebrow tour-eyes">
                 <span data-k={WM} aria-hidden={eye === WM ? undefined : 'true'}>
                   {HOUSE_HE[WM]}
@@ -2300,7 +2624,7 @@ export function TourPage() {
                   ↻ לחדר גדול יותר, סובבו את הטלפון
                 </span>
               </p>
-              {phase === 'door' ? (
+              {phase === 'door' || gate ? (
                 <p class="h">{ROOM_HE[room]}</p>
               ) : (
                 <h1 id="tour-title" tabIndex={-1} ref={title}>
@@ -2335,8 +2659,34 @@ export function TourPage() {
                 </div>
               ) : null}
             </div>
+            {/* MOCK13 (FB32): a style without the tour — its name, its concept, its frame's title, and "הסיור בקרוב" */}
+            <div class="tour-t t-gate" {...(gate && inRoom ? {} : off)}>
+              <p class="eyebrow">{gStyle.concept_he ?? 'סגנון'}</p>
+              {gate ? (
+                <h1 id="tour-title" tabIndex={-1} ref={title}>
+                  <span class="tour-name" key={styleId}>
+                    {gStyle.name_he}
+                  </span>
+                </h1>
+              ) : (
+                <p class="h">{gStyle.name_he}</p>
+              )}
+              <span class="tour-sale">
+                {gFrame ? gFrame.title_he : (gStyle.held_he ?? gStyle.line_he ?? '')}
+                <span class="tour-soon"> · הסיור בקרוב</span>
+              </span>
+              {gate && gStyle.frames.length > 1 ? (
+                <div class="tour-frames segmented" role="group" aria-label="תמונות הסגנון">
+                  {gStyle.frames.map((f, i) => (
+                    <button key={f.id} type="button" data-gate-frame={f.id} aria-pressed={gateF === i} disabled={busy} onClick={() => void (gateF === i ? undefined : goStyle(styleId, i))}>
+                      {f.draft ? 'הסלון בסיור' : i === 0 ? 'שער המגזין' : f.title_he}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
           </div>
-          {chrome ? <BandChrome c={chrome} /> : null}
+          {chrome && !gate ? <BandChrome c={chrome} /> : null}
 
           {/* the window: one 16:9 frame in every phase. On it, the products' marks and nothing else. */}
           <div class="tour-win" ref={win} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
@@ -2385,6 +2735,43 @@ export function TourPage() {
             {/* MOCK9 (FB21): the route's legs (two videos: a chain alternates them) and the light a way back fades through */}
             <video ref={legA} class="tour-leg" muted playsInline preload="none" disablePictureInPicture aria-hidden="true" tabIndex={-1} />
             <video ref={legB} class="tour-leg" muted playsInline preload="none" disablePictureInPicture aria-hidden="true" tabIndex={-1} />
+            {/* MOCK13 (FB32, FB33): a style's gate on two panes (a transition crosses from one to the other), and the warm
+                light that sweeps across a change of style */}
+            {([0, 1] as const).map((i) => {
+              const p = panes[i];
+              const S = p.style ? styleOf(p.style) : null;
+              const f = S ? (S.frames[p.frame] ?? null) : null;
+              const shownPane = gate && front.current === i;
+              return (
+                <div
+                  key={i}
+                  class="tour-pane"
+                  ref={paneEls[i]}
+                  data-kind={f ? 'frame' : S ? 'type' : undefined}
+                  role={shownPane ? 'img' : undefined}
+                  aria-label={shownPane ? (f ? f.alt_he : `${S?.name_he ?? ''}: ${S?.concept_he ?? ''}`) : undefined}
+                  aria-hidden={shownPane ? undefined : 'true'}
+                >
+                  {f ? <img src={frameFile(f, winSize.w, MEDIA_BASE)} alt="" draggable={false} /> : null}
+                  {S && !f ? (
+                    <div class="pane-type">
+                      <p class="pane-k">{S.name_he}</p>
+                      <p class="pane-concept">{S.concept_he}</p>
+                      {S.line_he ? <p class="pane-line">{S.line_he}</p> : null}
+                      <p class="pane-soon">הסיור בקרוב</p>
+                    </div>
+                  ) : null}
+                  {f?.draft ? <span class="pane-draft">טיוטה, לפני בדיקה</span> : null}
+                  {f
+                    ? f.marks.map((m, k) => {
+                        const q = coverPoint(m.u, m.v, f.aspect, winSize.w, winSize.h);
+                        return q.on ? <i key={k} class="pane-mark" style={{ transform: `translate(${q.x.toFixed(1)}px, ${q.y.toFixed(1)}px)` }} title={m.name_he} /> : null;
+                      })
+                    : null}
+                </div>
+              );
+            })}
+            <div class="tour-sweep" ref={sweep} aria-hidden="true" />
             <div class="tour-light" aria-hidden="true" />
             {/* MOCK10: a play the browser refused waits for a touch; the picture holds still and says so, quietly */}
             <p class="tour-tap" aria-hidden="true">
@@ -2404,7 +2791,7 @@ export function TourPage() {
               ))}
             </div>
             {chrome ? <WinChrome c={chrome} replay={`${room}:${phase}`} /> : null}
-            <div class="tour-rings" aria-hidden="true" key={`rings-${room}`}>
+            <div class="tour-rings" aria-hidden="true" key={`rings-${room}`} hidden={gate}>
               {shown.flatMap((s) =>
                 s.anchors.map((_, i) => (
                   <span
@@ -2439,7 +2826,7 @@ export function TourPage() {
               class="hotspots tour-spots"
               role="group"
               aria-label="פריטים בחדר"
-              hidden={phase === 'door' || !wm || !!fixture}
+              hidden={phase === 'door' || !wm || !!fixture || gate}
               {...(strip ? off : {})}
               key={`spots-${room}`}
             >
@@ -2453,6 +2840,8 @@ export function TourPage() {
                     class="tour-spot"
                     data-slot={s.id}
                     data-n={dz ? dz2(i + 1) : undefined}
+                    // MOCK13 (FB32): a product with a wheel says so, quietly (a second hairline round its point)
+                    data-wheel={s.options.length > 1 ? String(s.options.length) : undefined}
                     ref={(el) => {
                       if (el) spots.current.set(s.id, el);
                       else spots.current.delete(s.id);
@@ -2468,6 +2857,7 @@ export function TourPage() {
                       {dz ? <span class="dz-i">{dz2(i + 1)}</span> : null}
                       {nameHe(s, o)}
                       {price ? <span class="num"> · {price}</span> : null}
+                      {s.options.length > 1 ? <span class="vn"> · {s.options.length} גרסאות</span> : null}
                     </span>
                   </button>
                 );
@@ -2529,8 +2919,14 @@ export function TourPage() {
                         onPointerDown={() => !live.current.busy && ui.ring(s, 'tile')}
                         onClick={(ev) => void openSlot(s, ev.currentTarget)}
                       >
-                        <span class="pic" data-pic={outside(s, o).kind}>
+                        <span class="pic" data-pic={outside(s, o).kind} data-wheel={s.options.length > 1 ? String(s.options.length) : undefined}>
                           <CardPic s={s} o={o} size={72} />
+                          {/* MOCK13 (FB32): "3 גרסאות", so the visitor knows there is a wheel to open */}
+                          {s.options.length > 1 ? (
+                            <span class="vn" aria-hidden="true">
+                              {s.options.length} גרסאות
+                            </span>
+                          ) : null}
                         </span>
                         <span class="nm">{nameHe(s, o)}</span>
                       </button>
@@ -2541,6 +2937,21 @@ export function TourPage() {
               <p class="tour-none" {...(inRoom && !wm ? {} : off)}>
                 החדר הזה עוד בלי מוצרים
               </p>
+              {/* MOCK13 (FB32): a gate's "shop the look": its products by name and price, on the studio's cream (no crop) */}
+              {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
+              <ul class="tour-look" role="list" aria-label={`קנו את המראה: ${gStyle.name_he}`} {...(gate && inRoom ? {} : off)} key={`look-${styleId}`}>
+                {gStyle.look.map((x, i) => (
+                  <li key={i} class="look-item">
+                    <span class="pic" data-pic="name" aria-hidden="true">
+                      <span class="pic-name">
+                        <span>{x.name_he}</span>
+                      </span>
+                    </span>
+                    <span class="nm">{x.name_he}</span>
+                    <span class="pr">{x.price_he ?? (x.status === 'unavailable' ? OUT_HE : 'המחיר עוד לא נקבע')}</span>
+                  </li>
+                ))}
+              </ul>
               {/* the door's one button (temporary door), in the strip's place */}
               <div class="tour-door-act" {...(phase === 'door' ? {} : off)}>
                 <button
@@ -2564,20 +2975,49 @@ export function TourPage() {
               </div>
               {/* MOCK4 (route ch. 11.1): the first arrival has its labels and "דלג", and no other button */}
               <div class="tour-walk-act" ref={walkAct} {...off}>
-                {/* MOCK8 (FB19): the walk goes on by a scroll, a swipe or ↓; "המשך" is the same push, for every hand */}
-                <span class="tour-walk-hint" aria-hidden="true">
-                  גללו כדי להמשיך
-                </span>
-                <button type="button" class="btn btn-ghost" id="tour-walk-next" onClick={() => walkPush(1, true)}>
-                  המשך
-                </button>
+                {/* MOCK13 (FB32): the walk plays through once started; "דלג" is the only control on it */}
                 <button type="button" class="btn btn-ghost" id="tour-skip" onClick={skipWalk}>
                   דלג
                 </button>
               </div>
             </div>
             {/* MOCK9 (FB21): the guided route's banner */}
-            <RouteBanner at={via ?? group} off={!(inRoom && wm) || !!open || more || !!fixture} busy={busy} onGo={goStation} />
+            <RouteBanner at={via ?? group} off={!(inRoom && wm) || !!open || more || !!fixture || gate} busy={busy} onGo={goStation} />
+            {/* MOCK13 (FB32): the style menu, in the corner cluster beside the menu */}
+            <button
+              type="button"
+              id="tour-style"
+              class="tour-style-btn"
+              ref={styleBtn}
+              aria-label={`סגנון: ${gStyle.name_he}. בחירת סגנון`}
+              aria-expanded={stylesOpen ? 'true' : 'false'}
+              aria-controls="tour-styles"
+              disabled={!inRoom || !!open}
+              {...(open || !inRoom ? off : {})}
+              onClick={toggleStyles}
+            >
+              <span class="sw" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <i />
+              </span>
+              <span class="lbl" aria-hidden="true">
+                <small>סגנון</small>
+                <span>{gStyle.name_he}</span>
+              </span>
+            </button>
+            <StyleMenu
+              id="tour-styles"
+              current={styleId}
+              open={stylesOpen && inRoom}
+              busy={busy}
+              onPick={(id) => void (id === styleId ? setStylesOpen(false) : goStyle(id))}
+              onClose={() => {
+                setStylesOpen(false);
+                styleBtn.current?.focus({ preventScroll: true });
+              }}
+            />
             <button
               type="button"
               id="tour-fold"
@@ -2776,6 +3216,17 @@ export function TourPage() {
                   ['double', 'גם הקשה כפולה'],
                 ],
                 (v) => setCfg({ zoom: v }),
+              )}
+              {/* MOCK13 (FB32): a jump of two or more stations, the owner compares (also ?jump=chain) */}
+              {radios(
+                'jump',
+                'קפיצה בין תחנות',
+                cfg.jump,
+                [
+                  ['cut', 'יציאה, אור והגעה'],
+                  ['chain', 'כל התחנות ברצף'],
+                ],
+                (jump) => setCfg({ jump }),
               )}
               {radios(
                 'bg',

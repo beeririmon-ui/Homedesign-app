@@ -15,6 +15,8 @@
 import data from '@generated/route.json';
 import type { GroupId } from './data';
 
+/** MOCK13: a clip's file as the page plays it (a leg, a leg's tail, a style's transition) */
+export type ClipFile = { src: string; poster: string; fps: number; frames: number };
 /** a real leg's file for one screen; `poster` is its first frame (MOCK10: what a web view shows before a frame) */
 export type LegVideo = {
   src: string;
@@ -26,6 +28,8 @@ export type LegVideo = {
   bytes: number;
   ease_in: [number, number];
   ease_out: [number, number];
+  /** MOCK13: the leg's last 2.5 s as a file of its own (tools/make-route-tails.ts): a jump lands on it */
+  tail?: { src: string; poster: string; w: number; h: number; fps: number; frames: number; first: number; bytes: number };
 };
 export type Leg = { id: string; from: GroupId; to: GroupId; real: Record<'desktop' | 'phone', LegVideo> | null; qa: string | null };
 const R = data as unknown as { order: GroupId[]; legs: Leg[] };
@@ -47,7 +51,27 @@ export const rateFor = (stations: number): number => (stations <= 1 ? 1 : Math.m
 export type Hop = { leg: Leg; skipIn: boolean; skipOut: boolean };
 export type Trip = { kind: 'stay' } | { kind: 'back'; to: GroupId; ms: number } | { kind: 'ahead'; to: GroupId; stations: number; rate: number; hops: Hop[] };
 
-/** what going from station `from` to station `to` plays */
+/**
+ * MOCK13 (FB32): a jump of two or more stations. The default: the first leg's departure (`DEPART_S` of it, at its own
+ * pace), a soft fade through the warm light, and the last 2.5 s of the final leg (its tail) landing on the target room;
+ * the rooms between are skipped. `?jump=chain` keeps MOCK9's run of every leg, chained and faster, for the owner to
+ * compare. One station ahead is always its leg, played through; back is always the light.
+ */
+export type JumpMode = 'cut' | 'chain';
+export const DEPART_S = 1.75;
+/** the light of a jump: up (over the departure, still walking) and clear (onto the tail, already walking) — ms */
+export const JUMP_LIGHT = { up: 380, clear: 420 } as const;
+export type Jump = { kind: 'jump'; to: GroupId; stations: number; first: Leg; last: Leg };
+/** the trip a press plays: a jump of two or more stations unless `mode` is the chain */
+export function travelPlan(from: GroupId, to: GroupId, mode: JumpMode = 'cut'): Trip | Jump {
+  const t = trip(from, to);
+  if (mode === 'chain' || t.kind !== 'ahead' || t.stations < 2) return t;
+  return { kind: 'jump', to, stations: t.stations, first: t.hops[0]!.leg, last: t.hops[t.hops.length - 1]!.leg };
+}
+/** the jump's departure: the first `DEPART_S` of the leg's file, or all of it when it is shorter */
+export const departEnd = (v: LegVideo): number => Math.min(DEPART_S, (v.frames - 1) / v.fps);
+
+/** what going from station `from` to station `to` plays (MOCK9: a jump chains the legs; MOCK13: `travelPlan`) */
 export function trip(from: GroupId, to: GroupId): Trip {
   const a = stationOf(from);
   const b = stationOf(to);

@@ -87,6 +87,54 @@ export function release(v: HTMLVideoElement): void {
   if (waiting.delete(v)) tell();
 }
 
+/**
+ * MOCK13 (FB32, "דרך המחשב לא ראיתי את הסרטוני מעבר"): a clip is fetched whole and played from the page's own copy
+ * (a blob URL). The Artifact serves its files without byte ranges: a browser that needs them (Safari) refuses a video
+ * served that way, and every seek there starts the download again. A blob has ranges in any browser, seeks at once,
+ * and is fetched before the clip is shown. A failed fetch falls back to the file's own URL. The last few are kept.
+ */
+const wholes = new Map<string, Promise<string>>();
+const KEEP = 4;
+export function whole(url: string): Promise<string> {
+  const had = wholes.get(url);
+  if (had) {
+    wholes.delete(url);
+    wholes.set(url, had);
+    return had;
+  }
+  const p =
+    typeof fetch === 'function' && typeof URL.createObjectURL === 'function'
+      ? fetch(url)
+          .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
+          .then((b) => URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' })))
+          .catch(() => {
+            wholes.delete(url);
+            return url;
+          })
+      : Promise.resolve(url);
+  wholes.set(url, p);
+  while (wholes.size > KEEP) {
+    const [old, op] = wholes.entries().next().value as [string, Promise<string>];
+    wholes.delete(old);
+    // a copy a video still plays is let go once it no longer does
+    const drop = (u: string) =>
+      [...document.querySelectorAll('video')].some((v) => v.getAttribute('src') === u) ? setTimeout(() => drop(u), 10_000) : URL.revokeObjectURL(u);
+    void op.then((u) => u.startsWith('blob:') && setTimeout(() => drop(u), 10_000));
+  }
+  return p;
+}
+/** a whole file, or its own URL if it is not here within `ms` (it plays as it comes) */
+export const wholeWithin = (url: string, ms: number): Promise<string> =>
+  Promise.race([whole(url), new Promise<string>((r) => setTimeout(() => r(url), ms))]);
+/** sets a video's source to a clip (its file's URL is kept in `data-url`, whatever the source is: a blob or the file) */
+export function setClip(v: HTMLVideoElement, url: string, src: string, poster?: string): void {
+  if (v.getAttribute('data-url') === url && v.getAttribute('src') === src) return;
+  if (poster) v.poster = poster;
+  v.setAttribute('data-url', url);
+  v.preload = 'auto';
+  v.src = src;
+}
+
 function gesture(): void {
   for (const v of tracked) {
     if (!v.isConnected) {

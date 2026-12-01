@@ -814,7 +814,15 @@ const shownList: Shown[] = order
  *  (the bedroom's throw is the living room's Pecan); never a still of another colour of the card */
 const studioFor = (s: Shown): StudioRow | null => {
   const ms = c.slots[s.slot]!.of ?? s.slot;
-  return studioRows.find((r) => r.room === GROUP && r.slot === ms && r.variant === s.product) ?? studioRows.find((r) => r.variant === s.product) ?? null;
+  const exact = studioRows.find((r) => r.room === GROUP && r.slot === ms && r.variant === s.product) ?? studioRows.find((r) => r.variant === s.product);
+  if (exact) return exact;
+  // MOCK13: a wheel set named by its card where the studio named the still by its size (the living room's scalloped
+  // bell, `pendant-cj-scalloped-pleated-bell` and its still `…-45`): the one still of this room and slot whose single
+  // product is that card — only when no other option of the slot is that card (two colours of one card never share)
+  if (!s.card) return null;
+  const sameCard = shownList.filter((x) => x.slot === s.slot && x.card === s.card);
+  const rows = studioRows.filter((r) => r.room === GROUP && r.slot === ms && r.products.length === 1 && r.products[0]!.card_id === s.card);
+  return sameCard.length === 1 && rows.length === 1 ? rows[0]! : null;
 };
 const studioOf = new Map(shownList.map((s) => [s.key, studioFor(s)]));
 for (const r of studioOf.values()) if (r && !existsSync(studioFile(r))) fail(`the studio picture ${r.webp} is missing`);

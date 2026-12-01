@@ -27,10 +27,15 @@ export const pictures = (s: TourSlot, o: TourOption): OptionPictures => ({
  * Never a crop of the room, never a feathered one, never one an occluder cuts.
  */
 export type Outside = { kind: 'studio'; card: TourCard } | { kind: 'card'; card: TourCard } | { kind: 'name'; text: string };
+/**
+ * MOCK13 (FB32, "No crop anywhere outside the room"): the card (the layer trimmed out of the room) is no longer shown
+ * anywhere: a product is its studio picture, or its name on the studio's cream until its still is made (FB29, 72 stills
+ * under way). `card` stays in the type for the record; nothing returns it.
+ */
 export function outside(s: TourSlot, o: TourOption): Outside {
   const studio = pictures(s, o).studio;
   if (studio) return { kind: 'studio', card: studio };
-  return o.cut ? { kind: 'name', text: s.name_he } : { kind: 'card', card: o.card };
+  return { kind: 'name', text: s.name_he };
 }
 /** FB20: the wheel's card of an option: its studio picture where there is one, else today's thumbnail; MOCK12: none
  *  where the room cuts it (the wheel names it) */

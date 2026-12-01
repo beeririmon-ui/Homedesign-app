@@ -1,0 +1,20 @@
+{
+  "note": "MOCK13 (2026-12-01, briefs/site-mock13-owner-fb32-2026-12-01.md; FB32, FB33): the tour's style menu, read by tools/make-styles.ts. `order` is the menu's order; `tour` is the style whose house has the whole tour (the others open their magazine gate: the story layer's QA-passed frames of the living room, data/story/story.json, with their products as 'shop the look'; a style without a passed frame is a page of type with its catalog's picks, never an empty page). `extra_frames`: frames shown after the gate (the Nordic living room of the tour to come, M0-N, not QA'd: marked as a draft). `style_transitions`: one line per style pair, a folder of a rendered clip in the route legs' frame-sequence format (a manifest with `variants` 1920 / 1080), or null — the page's designed transition in code until a clip is made.",
+  "order": ["warm-modern", "nordic", "modern-country", "boho", "mediterranean", "japandi"],
+  "tour": "warm-modern",
+  "room": "living-room",
+  "extra_frames": {
+    "nordic": [
+      {
+        "id": "M0-N",
+        "file": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/default-frame-m0n.png",
+        "title_he": "הסלון של הסיור הנורדי",
+        "draft": true
+      }
+    ]
+  },
+  "style_transitions": {
+    "warm-modern>nordic": null,
+    "nordic>boho": null
+  }
+}
