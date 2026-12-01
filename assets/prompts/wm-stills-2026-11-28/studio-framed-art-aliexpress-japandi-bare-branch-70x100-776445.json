@@ -1,0 +1,32 @@
+{
+ "asset_id": "wm-wheel-studio-framed-art-aliexpress-japandi-bare-branch-70x100-776445",
+ "variant": "framed-art-aliexpress-japandi-bare-branch-70x100-776445",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
+ "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "0392c2c0-7b9c-48cb-b7cd-753da949171b",
+   "share": "https://www.var2.ai/image/0392c2c0-7b9c-48cb-b7cd-753da949171b",
+   "input": "https://ae01.alicdn.com/kf/S0a720a638a594c2c825b3e25ece41352o.jpg (references only)",
+   "idempotency_key": "wm-st-mb-framed-art-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "42476f1c-3530-46a5-93d8-27d8e5afda14"
+   },
+   "earlier": []
+  }
+ ],
+ "prompt": "Studio product photograph of one UNFRAMED art print on canvas, exactly as sold: no frame, no mat, no glass. The artwork reproduced exactly as in the reference image (the same composition, colours and texture; copy it faithfully, do not redesign it): a minimalist wabi-sabi bare tree branch in soft dark brown-black reaching across a warm beige-cream washed background with a subtle mottled texture. A loose flat canvas sheet, 50 x 70 cm, portrait, the image printed edge to edge with clean cut edges; the sheet is thin, so its edges are soft and its top corners curl very slightly away from the wall, which shows it is a loose print. It stands on the floor of the backdrop, leaning slightly back against the backdrop wall, almost squarely to the camera. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a long lens at the height of the print's centre, looking straight at it, vertical lines straight; the print centred and filling about 80 percent of the square frame's height, the whole print in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still",
+ "note": "unframed, as sold (the coordinator's TL2356 decision applied: every no-frame print is shot unframed); the artwork rendered from the SKU photo as a reference only. The card's in_room SKU is 70x100; the proposal and MB0 use 50x70"
+}
