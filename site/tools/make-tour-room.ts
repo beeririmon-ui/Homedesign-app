@@ -365,6 +365,12 @@ function extras(mm: Manifest, ms: string, tourId: string, def: MLayer, from: str
   }
   return out;
 }
+/** MOCK13.1: tools/studio-exclude.json, the stills QA failed (`still`: never shown) and the wheel options it failed in
+ *  the room itself (`option`, `<room>/<slot>/<product>`: the layer shows another product; never composed or offered, the
+ *  wheel keeps its others). A line comes back by deleting it */
+const excludeList = read<{ exclude: { still?: string; option?: string }[] }>(sitePath('tools/studio-exclude.json')).exclude;
+const hiddenOpts = new Set(excludeList.flatMap((x) => (x.option ? [x.option] : [])));
+const hidden: string[] = [];
 /** every tour slot's options beyond its default: from the room's manifest and (MOCK12) its wheel manifest */
 const optsOf = new Map<string, Opt[]>();
 for (const [id, ps] of pieces) {
@@ -372,7 +378,9 @@ for (const [id, ps] of pieces) {
   const more = [...extras(m, ms, id, ps[0]!, c.manifest), ...(wm ? extras(wm, ms, id, ps[0]!, c.wheel_manifest!) : [])];
   // an option both manifests list is one option
   const seen = new Set([ps[0]!.layer]);
-  const uniq = more.filter((o) => !seen.has(o.layer) && !!seen.add(o.layer));
+  const uniq = more
+    .filter((o) => !seen.has(o.layer) && !!seen.add(o.layer))
+    .filter((o) => !(hiddenOpts.has(`${GROUP}/${ms}/${o.product}`) && hidden.push(`${GROUP}/${ms}/${o.product}`)));
   if (!uniq.length) continue;
   if (ps.length !== 1) fail(`the wheel slot ${id} has ${ps.length} layers`);
   optsOf.set(id, [{ product: ps[0]!.product, layer: ps[0]!.layer, shadow: ps[0]!.shadow, card: c.slots[id]!.card }, ...uniq]);
@@ -816,7 +824,7 @@ const studioAll = existsSync(STUDIO_MANIFEST) ? read<{ variants: StudioRow[] }>(
 // MOCK13.1: the stills QA failed (supplier pixels, another shape) are never shown: tools/studio-exclude.json, one line a
 // still (`<room>/<slot>/<variant>`); a line that names no still of the manifest stops the build
 const stillKey = (r: StudioRow) => `${r.room}/${r.slot}/${r.variant}`;
-const excluded = new Set(read<{ exclude: { still: string }[] }>(sitePath('tools/studio-exclude.json')).exclude.map((x) => x.still));
+const excluded = new Set(excludeList.flatMap((x) => (x.still ? [x.still] : [])));
 if (!process.env.HD_WHEEL_STUDIO && studioAll.length) {
   const stale = [...excluded].filter((k) => !studioAll.some((r) => stillKey(r) === k));
   if (stale.length) fail(`tools/studio-exclude.json names no still of ${relative(REPO, STUDIO_MANIFEST)}: ${stale.join(', ')}`);
@@ -1491,6 +1499,7 @@ writeFileSync(
     {
       frame: c.frame_id ?? c.room,
       excluded: [...excluded],
+      hidden_options: hidden,
       used: Object.fromEntries(
         shownList.map((s) => [s.key, { product: s.product, card: s.card, still: studioOf.get(s.key) ? stillKey(studioOf.get(s.key)!) : null }]),
       ),

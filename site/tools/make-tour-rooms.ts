@@ -29,6 +29,19 @@ for (const r of index.rooms)
     built.push(f);
   }
 
+// ---------- MOCK13.1: every wheel option tools/studio-exclude.json hides is hidden in some frame (a typo stops here) ----------
+const hideLines = (JSON.parse(readFileSync(sitePath('tools/studio-exclude.json'), 'utf8')) as { exclude: { option?: string }[] }).exclude.flatMap((x) =>
+  x.option ? [x.option] : [],
+);
+const hiddenAt = new Set(
+  built.flatMap(
+    (id) => (JSON.parse(readFileSync(join(GENERATED, `studio-used.${id}.${index.style}.json`), 'utf8')) as { hidden_options: string[] }).hidden_options,
+  ),
+);
+const stray = hideLines.filter((k) => !hiddenAt.has(k));
+if (stray.length) throw new Error(`tools/studio-exclude.json hides options no frame has: ${stray.join(', ')}`);
+if (hideLines.length) console.log(`studio-exclude: wheel options hidden: ${hideLines.join(', ')}`);
+
 // ---------- MOCK12: the products still on the fallback outside the room ----------
 type Opt = { position: number; variant?: string; card_id?: string | null; name_he: string | null; studio?: unknown; cut?: 'occluded' | 'frame' };
 type Frame = { room: string; group?: string; frame?: string; slots: { id: string; name_he: string; fixed?: boolean; options: Opt[] }[] };
