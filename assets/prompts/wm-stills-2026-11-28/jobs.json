@@ -5,14 +5,14 @@
  "decision": "FB31 (2026-11-28): 72 stills, expected 23,040, cap 28,800",
  "estimate_tool": "var2_estimate_cost (2026-11-28): flux-2 1K i2i/t2i 250, flux-2 2K 480, nano-banana-2 1K i2i 350, nano-banana-2 2K i2i 400, remove-background 50",
  "cap": 28800,
- "tokens_total": 23000,
+ "tokens_total": 23350,
  "by_room": {
   "living": 4250,
   "dining": 5850,
   "bath": 4950,
   "master": 3850,
   "boy": 2250,
-  "girl": 1850
+  "girl": 2200
  },
  "status": "living batch done (2026-12-01): 9 stills written and in the manifest; not QA'd; HD_PUBLIC=0 only. Next: kitchen, after the owner sees the living sheet.",
  "jobs": [
@@ -1346,6 +1346,16 @@
    "tokens": 50,
    "pid": "b24ed50d-6036-4525-b693-131e637d5fd9",
    "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-gr-toy-basket-r2",
+   "room": "girl",
+   "slot": "toy-basket",
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "c00a5d5f-ba75-4391-b47f-c97e0f3944dd",
+   "date": "2026-12-01",
+   "why": "r1: squat, about as tall as wide; the SKU is 40 across x 45 tall"
   }
  ],
  "ready_to_resend": "the 9 living prompts are written (scratch: stills/prompts/living.json, built by stills/tools/prompts.py); the same idempotency keys can be resent once storage is free",
