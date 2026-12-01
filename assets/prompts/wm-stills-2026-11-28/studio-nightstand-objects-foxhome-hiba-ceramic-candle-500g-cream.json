@@ -1,0 +1,32 @@
+{
+ "asset_id": "wm-wheel-studio-nightstand-objects-foxhome-hiba-ceramic-candle-500g-cream",
+ "variant": "nightstand-objects-foxhome-hiba-ceramic-candle-500g-cream",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
+ "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "4cc7ece6-1f2c-45ca-a770-5fc938454afb",
+   "share": "https://www.var2.ai/image/4cc7ece6-1f2c-45ca-a770-5fc938454afb",
+   "input": "https://www.foxhome.co.il/cdn/shop/files/0332899401-2.jpg?v=1779861498&width=1000 (references only)",
+   "idempotency_key": "wm-st-wk-desk-candle-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "7b96a897-aa6a-4737-938d-55cacaf9b614"
+   },
+   "earlier": []
+  }
+ ],
+ "prompt": "Studio product photograph of one scented candle exactly as in the reference image (same vessel, colour and wax): a low round ceramic bowl 18 cm across and 7 cm tall with a gently rounded body that curves inward at the rim, its outside matte cream-beige with a fine hammered, crackled texture, filled to just below the rim with smooth white wax with five short wicks, four in a ring and one in the centre. No lid. It stands on the floor of the backdrop, unlit: no flame. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still",
+ "note": "the proposal says the lid as sold; the Fox Home photos show no lid, so none is shown"
+}

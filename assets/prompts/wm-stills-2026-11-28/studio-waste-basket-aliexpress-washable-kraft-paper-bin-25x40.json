@@ -1,0 +1,32 @@
+{
+ "asset_id": "wm-wheel-studio-waste-basket-aliexpress-washable-kraft-paper-bin-25x40",
+ "variant": "waste-basket-aliexpress-washable-kraft-paper-bin-25x40",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
+ "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "28bde40c-c5f7-4a68-8b8f-967acff23ed8",
+   "share": "https://www.var2.ai/image/28bde40c-c5f7-4a68-8b8f-967acff23ed8",
+   "input": "https://ae01.alicdn.com/kf/HTB1Sou1X.zrK1RjSspmq6AOdFXam.jpg (references only)",
+   "idempotency_key": "wm-st-wk-waste-basket-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "9e15e45d-de88-40cc-9639-f48afbb8968d"
+   },
+   "earlier": []
+  }
+ ],
+ "prompt": "Studio product photograph of one waste-paper bin exactly as in the reference image (same washable kraft paper, brown colour and rolled cuff): a soft square paper-bag bin of washable kraft paper in warm kraft brown, 25 x 25 cm and 40 cm tall unrolled, its top edge rolled down outward into a thick cuff so it stands about 30 cm tall, the paper softly creased and crinkled with a leathery matte finish, the inside the same paper. It stands upright on the floor of the backdrop, empty: no plant, no pot, no rubbish. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still",
+ "note": "Brown XL (the proposal's option and the card's in_room SKU); the card's dominant colour is the grey one"
+}

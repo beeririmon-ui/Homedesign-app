@@ -1,0 +1,32 @@
+{
+ "asset_id": "wm-wheel-studio-wall-sconce-cj-travertine-cube-updown-12",
+ "variant": "wall-sconce-cj-travertine-cube-updown-12",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
+ "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "09eee8bc-48c7-49bb-b56e-3789a3993a49",
+   "share": "https://www.var2.ai/image/09eee8bc-48c7-49bb-b56e-3789a3993a49",
+   "input": "https://oss-cf.cjdropshipping.com/product/2025/09/29/07/4a5d60a0-dbb3-45ef-b088-e573776da8ff_trans.jpeg (references only)",
+   "idempotency_key": "wm-st-wk-wall-sconce-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "ad48c724-79fc-45d2-9077-70f6d33b1281"
+   },
+   "earlier": []
+  }
+ ],
+ "prompt": "Studio product photograph of one wall light exactly as in the reference image (Type A indoor; same shape, stone and finish): a cube of solid natural yellow travertine 12 x 12 x 12 cm, warm beige-yellow with its pitted porous texture and soft banded veining; the stone is solid and opaque, with no holes, no perforations and no cut-outs, and no light shines through it; the cube is open only at the top and the bottom for the light, mounted flat to the wall with no visible bracket. It is mounted on the upright wall of a seamless warm off-white paper backdrop in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no texture. It is switched on with only a small soft warm 2700 K glow just inside its open top and bottom edges, the backdrop evenly lit with no bright wash, beam, glow or halo spreading on it. One large soft key light from the upper left with gentle fill; a soft, short contact shadow of the lamp on the wall, falling slightly to the lower right. Camera: a three-quarter view about 35 degrees from the front, at the height of the product, so its distance from the wall and its wall fixing read; the product centred and filling about 70 percent of the frame's height, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life stone texture, accurate colours, neutral white balance. No props, no plants, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still",
+ "note": "one unit (price per unit; the room shows a pair). The glow at the bottom opening added in code (glow.py: a soft 2700 K light inside a 3 px stone rim), no wash on the wall; the left side of the wall flattened as for a wall-mounted lamp (flatten_wall.py)"
+}
