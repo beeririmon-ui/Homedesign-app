@@ -38,7 +38,12 @@ def main(hero_p, edit_p, crop, zone_p, out_p, thr=6.0, s=1.0):
     # the light only: the edit's low-passed brightening over the hero, applied as a gain on the hero's own pixels (its texture kept)
     gain = cv2.GaussianBlur(Ef, (0, 0), 2.0) / np.maximum(cv2.GaussianBlur(Cf, (0, 0), 2.0), 1.0)
     gain = np.clip(gain, 0.85, 2.2)
-    a = cv2.GaussianBlur(zone.astype(np.float32), (0, 0), 1.0)[..., None]
+    a = cv2.GaussianBlur(zone.astype(np.float32), (0, 0), 1.0)
+    yy, xx = np.mgrid[0:ch, 0:cw].astype(np.float32)
+    edge = np.minimum(np.minimum(xx, cw - 1 - xx), np.minimum(yy, ch - 1 - yy))
+    fade = np.clip(edge / 140.0, 0, 1)                 # no seam at the crop's borders: the gain fades out over 140 px
+    fade = fade * fade * (3 - 2 * fade)
+    a = (a * fade)[..., None]
     out = Cf * (1 - a) + np.clip(Cf * gain, 0, 255) * a
     Hh[y0:y1, x0:x1] = np.clip(np.rint(out), 0, 255).astype(np.uint8)
     Image.fromarray(Hh).save(out_p)

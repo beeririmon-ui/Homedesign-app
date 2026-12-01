@@ -1,0 +1,39 @@
+{
+ "asset_id": "wm-wheel-studio-bookshelf-cj-natural-wood-ledge-pair-42-x2",
+ "variant": "bookshelf-cj-natural-wood-ledge-pair-42-x2",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
+ "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "baa67b43-5e44-43c3-af35-39fc27f22dd1",
+   "share": "https://www.var2.ai/image/baa67b43-5e44-43c3-af35-39fc27f22dd1",
+   "input": "https://cf.cjdropshipping.com/quick/product/bec180d0-88ff-40e7-978e-7a8289182c73.jpg (references only)",
+   "idempotency_key": "wm-st-by-bookshelf-r2",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": null
+   },
+   "earlier": [
+    {
+     "key": "wm-st-by-bookshelf-r1",
+     "model": "flux-2 1K i2i",
+     "tokens": 250,
+     "pid": "eb1468d8-e7bb-4862-a53f-76d9505940fa",
+     "verdict": "NOT USED: two ledges only; the room has four (two rows of two)"
+    }
+   ]
+  }
+ ],
+ "prompt": "Studio product photograph of FOUR identical book ledges exactly like the ledge in the reference image (same natural light wood, shape and front rod), as sold for the room as two units of a pair: each ledge 41.9 cm long, 10.2 cm deep and 8.9 cm tall, a shallow trough with a back board, a flat base and a low front lip, with a slim round wooden rod across the front above the lip, clear matte finish. They are mounted on the upright wall of the backdrop in a grid of two rows and two columns: an upper row of two ledges side by side with a 2 cm gap, and a lower row of two ledges side by side with a 2 cm gap, about 30 cm below; four ledges in total, all empty: no books, no toys. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow of each ledge on the wall, falling slightly to the lower right. Camera: a three-quarter view about 35 degrees from the front, at the height of the ledges, so their depth from the wall reads; the four ledges centred and filling about 75 percent of the frame's width, all whole in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still"
+}

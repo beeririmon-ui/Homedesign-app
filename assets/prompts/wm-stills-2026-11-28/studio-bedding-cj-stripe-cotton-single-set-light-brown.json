@@ -1,0 +1,39 @@
+{
+ "asset_id": "wm-wheel-studio-bedding-cj-stripe-cotton-single-set-light-brown",
+ "variant": "bedding-cj-stripe-cotton-single-set-light-brown",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
+ "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "d41c4218-0b78-43d8-ba18-e367b7d3f84f",
+   "share": "https://www.var2.ai/image/d41c4218-0b78-43d8-ba18-e367b7d3f84f",
+   "input": "https://cf.cjdropshipping.com/20200727/811639905957.jpg (references only)",
+   "idempotency_key": "wm-st-by-bedding-r2",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": null
+   },
+   "earlier": [
+    {
+     "key": "wm-st-by-bedding-r1",
+     "model": "flux-2 1K i2i",
+     "tokens": 250,
+     "pid": "d89f0911-47dd-46bb-be62-24c0108bfb63",
+     "verdict": "NOT USED: the pillowcase on top looks stuffed like a pillow; the set has no pillow"
+    }
+   ]
+  }
+ ],
+ "prompt": "Studio product photograph of a single bedding set exactly as in the reference image (same fabric, colour and stripes), as sold: a duvet cover 150 x 200 cm, a flat sheet 120 x 200 cm and one pillowcase 48 x 74 cm, all in soft yarn-dyed cotton with light-brown and cream stripes. The three pieces are folded neatly and flat into one pile lying on the floor of the backdrop, like folded linen in a shop: the duvet cover at the bottom, the flat sheet on it and the empty pillowcase on top, folded flat into a thin rectangle about 1 cm thick. There is no pillow, no insert and no filling anywhere: the pillowcase is a flat folded piece of fabric, not a pillow or a cushion. The edges are stepped back 3-5 cm so each piece reads; on the top piece the stripes run from front to back. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still"
+}
