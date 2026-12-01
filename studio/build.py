@@ -4320,7 +4320,7 @@ def print_publish_plan(plan: dict, produced: list[str], n_files: int, built_at: 
     remove = plan["stale"]
     entries = len(send) + len(remove)
     n_batches = max(1, -(-entries // PUBLISH_MAX_SEND))
-    log(f"PUBLISH PLAN (against {plan['file']}{', version ' + plan['version'] if plan.get('version') else ''}: {plan['published']} files published)")
+    log(f"PUBLISH PLAN (against {plan['file']}{', version ' + str(plan['version']) if plan.get('version') else ''}: {plan['published']} files published)")
     log(f"  send {len(send)}: the page, data.json and its chunks, and every new path")
     for x in send:
         log(f"    {x}")
