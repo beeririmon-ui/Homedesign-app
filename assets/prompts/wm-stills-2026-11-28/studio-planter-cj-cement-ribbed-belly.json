@@ -6,27 +6,57 @@
  "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md 3.1",
  "jobs": [
   {
-   "model": "flux-2 1K i2i",
-   "tokens": 250,
-   "pid": "f5c5040d-0580-48d2-bb9f-4e838cd1f5fd",
-   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/img-b59b92c9b924d8a04000a568100e5f86-0-1796135072634-1194299c.jpg",
-   "input": "https://cf.cjdropshipping.com/564d83ce-d066-4da9-ab34-952570829362.jpg",
-   "idempotency_key": "wm-st-lv-planter-r1b",
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "934221c7-99cf-4bd8-b330-902cef5a4b27",
+   "share": "https://www.var2.ai/image/934221c7-99cf-4bd8-b330-902cef5a4b27",
+   "input": "https://cf.cjdropshipping.com/564d83ce-d066-4da9-ab34-952570829362.jpg (reference only: the prompt asks for a new render, not its photo, angle or lighting)",
+   "idempotency_key": "wm-st-lv-planter-r2-ref",
    "matte": {
     "model": "remove-background",
     "tokens": 50,
-    "pid": "86029edd-08de-4212-ab84-df6618e79705",
-    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-a64b59c60745d4a60a1da51be7f67232-1796135227640-d9e9603a.png"
+    "pid": "7199bdbd-747b-4fca-81ef-d2fbe3494f8f"
    },
-   "earlier": []
+   "earlier": [
+    {
+     "model": "flux-2 1K i2i",
+     "tokens": 250,
+     "pid": "f5c5040d-0580-48d2-bb9f-4e838cd1f5fd",
+     "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/img-b59b92c9b924d8a04000a568100e5f86-0-1796135072634-1194299c.jpg",
+     "input": "https://cf.cjdropshipping.com/564d83ce-d066-4da9-ab34-952570829362.jpg",
+     "idempotency_key": "wm-st-lv-planter-r1b",
+     "matte": {
+      "model": "remove-background",
+      "tokens": 50,
+      "pid": "86029edd-08de-4212-ab84-df6618e79705",
+      "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-a64b59c60745d4a60a1da51be7f67232-1796135227640-d9e9603a.png"
+     },
+     "earlier": [],
+     "verdict": "NOT USED: supplier pixels (QA 2026-12-01)"
+    }
+   ]
   }
  ],
- "prompt": "Studio product photograph of one planter exactly as in the reference image (same shape, colour and surface): a round cement pot 42 cm across at its widest and 35.5 cm tall with a 35.5 cm mouth; a wide rounded belly that narrows to a smaller foot; warm light grey-beige cement with fine dark pores and speckles; fine raised vertical ribs over the upper part, and a smooth un-ribbed band that curves diagonally around the lower part, as in the reference. It stands upright on the floor of the backdrop, empty: no plant, no soil; the open mouth and the inner rim are visible from above. No dimension lines, no numbers. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt": "A new studio product photograph, rendered from scratch, of the planter shown in the reference image; use the reference only to identify the product's shape, colour and surface, do not reuse its photo, its angle or its lighting. One round cement pot 42 cm across at its widest and 35.5 cm tall with a 35.5 cm mouth; a wide rounded belly that narrows to a smaller foot; warm light grey-beige cement with fine dark pores and speckles; fine raised vertical ribs over the upper part, and a smooth un-ribbed band that curves diagonally around the lower part, as in the reference. It stands upright on the floor of the backdrop, empty: no plant, no soil; the open mouth, the inner rim and the dark empty inside are clearly visible from above. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos, no dimension lines. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
  "seed": "not seedable (flux-2 / nano-banana-2)",
  "settings": {
   "aspect_ratio": "1:1",
   "resolution": "1K"
  },
  "post": "stills tools (scratch): studio.py from_matte (round 1: balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed to fill 0.72), then fix.py (colour), defringe.py, flatten.py; check2.py for 2.1",
- "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still"
+ "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "fix__planter.png",
+  "card": "planter-cj-cement-ribbed-belly",
+  "photos": 11,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "08.jpg",
+   "inliers": 10,
+   "ncc_hf": 0.043,
+   "scale": 1.323
+  },
+  "max_inliers": 10
+ },
+ "note": "QA 2026-12-01: r1 (flux-2 i2i on the SKU photo) kept the photo's pixels and its eye-level view; a new render from the SKU as a reference only (nano-banana-2), at the spec's A view with the mouth visible"
 }

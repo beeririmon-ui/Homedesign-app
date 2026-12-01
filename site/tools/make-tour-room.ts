@@ -804,7 +804,16 @@ type StudioRow = {
 };
 // the tool's own test names a studio of its own (tools/test/mock12-wheels.test.ts), never the render folder's
 const STUDIO_MANIFEST = process.env.HD_WHEEL_STUDIO ?? repoPath(`assets/renders/wheel-studio/${c.style}`, 'manifest.json');
-const studioRows = existsSync(STUDIO_MANIFEST) ? read<{ variants: StudioRow[] }>(STUDIO_MANIFEST).variants : [];
+const studioAll = existsSync(STUDIO_MANIFEST) ? read<{ variants: StudioRow[] }>(STUDIO_MANIFEST).variants : [];
+// MOCK13.1: the stills QA failed (supplier pixels, another shape) are never shown: tools/studio-exclude.json, one line a
+// still (`<room>/<slot>/<variant>`); a line that names no still of the manifest stops the build
+const stillKey = (r: StudioRow) => `${r.room}/${r.slot}/${r.variant}`;
+const excluded = new Set(read<{ exclude: { still: string }[] }>(sitePath('tools/studio-exclude.json')).exclude.map((x) => x.still));
+if (!process.env.HD_WHEEL_STUDIO && studioAll.length) {
+  const stale = [...excluded].filter((k) => !studioAll.some((r) => stillKey(r) === k));
+  if (stale.length) fail(`tools/studio-exclude.json names no still of ${relative(REPO, STUDIO_MANIFEST)}: ${stale.join(', ')}`);
+}
+const studioRows = studioAll.filter((r) => !excluded.has(stillKey(r)));
 const studioFile = (r: StudioRow) => (isAbsolute(r.webp) ? r.webp : repoPath(r.webp));
 /** MOCK12: every picture a product of this frame is shown by outside the room (the strip, the wheel, the card): one for
  *  a product that does not change, one an option for a wheel */
@@ -1454,6 +1463,20 @@ const data = {
 mkdirSync(GEN_OUT, { recursive: true });
 const outFile = join(GEN_OUT, `tour.${c.room}.${c.style}.json`);
 writeFileSync(outFile, JSON.stringify(data));
+// MOCK13.1: which still each product of the frame is shown by (QA's view and the build's own check; never read by the
+// page): `<slot>:<n>` → the product, and the still (`<room>/<slot>/<variant>` of the studio manifest) or null
+writeFileSync(
+  join(GEN_OUT, `studio-used.${c.room}.${c.style}.json`),
+  JSON.stringify(
+    {
+      frame: c.frame_id ?? c.room,
+      excluded: [...excluded],
+      used: Object.fromEntries(shownList.map((s) => [s.key, { product: s.product, card: s.card, still: studioOf.get(s.key) ? stillKey(studioOf.get(s.key)!) : null }])),
+    },
+    null,
+    1,
+  ) + '\n',
+);
 
 const kb = (f: string) => statSync(join(OUT, f)).size / 1024;
 const lo = WIDTHS.lo;

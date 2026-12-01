@@ -5,10 +5,10 @@
  "decision": "FB31 (2026-11-28): 72 stills, expected 23,040, cap 28,800",
  "estimate_tool": "var2_estimate_cost (2026-11-28): flux-2 1K i2i/t2i 250, flux-2 2K 480, nano-banana-2 1K i2i 350, nano-banana-2 2K i2i 400, remove-background 50",
  "cap": 28800,
- "tokens_total": 27300,
+ "tokens_total": 28500,
  "by_room": {
-  "living": 4250,
-  "dining": 5850,
+  "living": 5400,
+  "dining": 5900,
   "bath": 4950,
   "master": 3850,
   "boy": 2650,
@@ -1564,6 +1564,65 @@
    "model": "remove-background",
    "tokens": 50,
    "pid": "ad371219-b2a3-4658-8722-d76b1c9805d8",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-lv-planter-r2-ref",
+   "room": "living",
+   "slot": "planter",
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "934221c7-99cf-4bd8-b330-902cef5a4b27",
+   "date": "2026-12-01",
+   "why": "QA: r1 (flux-2 i2i) kept the SKU photo's pixels; new render, the SKU as a reference only"
+  },
+  {
+   "key": "wm-st-lv-floor-lamp-r2-ref",
+   "room": "living",
+   "slot": "floor-lamp",
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "39de774b-17b2-44b8-98a1-80c97a2123f2",
+   "date": "2026-12-01",
+   "why": "QA: r1 (flux-2 i2i) kept the SKU photo's pixels; new render, the SKU as a reference only"
+  },
+  {
+   "key": "wm-st-lv-magazine-holder-r2-ref",
+   "room": "living",
+   "slot": "magazine-holder",
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "63be94a9-6429-4e79-917e-eb35bcc069ac",
+   "date": "2026-12-01",
+   "why": "QA: r1 (flux-2 i2i) kept the SKU photo's pixels; new render, the SKU as a reference only",
+   "verdict": "NOT USED: pixcheck COPY (90 inliers, hf NCC 0.59 vs SKU photo 01): nano kept the SKU photo's pixels"
+  },
+  {
+   "key": "wm-st-dn-matte-pendant",
+   "room": "dining",
+   "slot": "dining-pendant",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "223a15a9-ec7a-4824-8674-a070c3009246",
+   "date": "2026-12-01",
+   "why": "QA: halo on the backdrop; matte of the FB20 raw (7fc27ef5) for the FB29 recut"
+  },
+  {
+   "key": "wm-st-lv-matte-planter-r2",
+   "room": "living",
+   "slot": "planter",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "7199bdbd-747b-4fca-81ef-d2fbe3494f8f",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-lv-matte-floor-lamp-r2",
+   "room": "living",
+   "slot": "floor-lamp",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "f3d3cba8-ce18-4a7a-ac67-cce96373dac1",
    "date": "2026-12-01"
   }
  ],

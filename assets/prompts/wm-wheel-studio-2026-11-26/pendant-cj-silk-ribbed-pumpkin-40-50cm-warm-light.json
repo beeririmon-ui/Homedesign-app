@@ -54,5 +54,51 @@
   "colour_fix": {
    "fix": "b* x0.6 on the shade (the SKU photo glows warm white, b* about 16)"
   }
+ },
+ "fb29_recut": {
+  "done": "2026-12-01 (QA qa-wheels-r1-stills: halo and light spot on the backdrop)",
+  "matte": {
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "223a15a9-ec7a-4824-8674-a070c3009246",
+   "of_raw": "7fc27ef5-2284-412a-922f-d300fa476800"
+  },
+  "post": "studio.py from_matte (pendant), fix.py b* x0.8 on the shade (L* 75-100), defringe.py",
+  "check": {
+   "de00_exposure_matched": 0.49,
+   "halo_by_side": {
+    "up": {
+     "dL_p50": 0.0,
+     "dL_p99": 0.35
+    },
+    "left": {
+     "dL_p50": 0.0,
+     "dL_p99": 0.35
+    },
+    "right": {
+     "dL_p50": -0.37,
+     "dL_p99": 0.35
+    },
+    "down": {
+     "dL_p50": -0.7,
+     "dL_p99": 0.35
+    }
+   },
+   "ring_px_lighter_1L": 0,
+   "edge_10_90_px": 1.52
+  },
+  "supplier_pixel_check": {
+   "still": "fix__dining-pendant.png",
+   "card": "pendant-cj-silk-ribbed-pumpkin-40",
+   "photos": 8,
+   "verdict": "no copy",
+   "worst": {
+    "photo": "06.jpg",
+    "inliers": 5,
+    "ncc_hf": 0.023,
+    "scale": 1.362
+   },
+   "max_inliers": 5
+  }
  }
 }
