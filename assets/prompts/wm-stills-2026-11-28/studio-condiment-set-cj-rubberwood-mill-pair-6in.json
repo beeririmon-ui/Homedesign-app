@@ -1,0 +1,31 @@
+{
+ "asset_id": "wm-wheel-studio-condiment-set-cj-rubberwood-mill-pair-6in",
+ "variant": "condiment-set-cj-rubberwood-mill-pair-6in",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
+ "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "14c4b61c-4de0-42fb-bb43-a4054df98c7c",
+   "share": "https://www.var2.ai/image/14c4b61c-4de0-42fb-bb43-a4054df98c7c",
+   "input": "https://cf.cjdropshipping.com/59b02296-8937-445f-b48d-2679b1bc2b2d.jpg (references only)",
+   "idempotency_key": "wm-st-dn-condiment-set-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "8bc5c918-70ed-49db-8c50-197b398e26fa"
+   },
+   "earlier": []
+  }
+ ],
+ "prompt": "Studio product photograph of a pair of salt and pepper mills exactly as in the reference image (same shape, wood and finish): each a plain straight cylinder of light natural rubberwood 15.2 cm tall and about 5.5 cm across, the top cap a separate section with a thin seam, smooth matte oiled wood with fine straight grain. The two mills stand upright side by side on the floor of the backdrop, 3-4 cm apart. No spices, no spoons, no cloth, nothing else. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still"
+}

@@ -5,10 +5,11 @@
  "decision": "FB28, FB29 (2026-11-28): round 1, expected 17,840, cap 22,300",
  "estimate_tool": "var2_estimate_cost: nano-banana-2 2K i2i 400, flux-2 1K i2i 250, remove-background 50",
  "cap": 22300,
- "tokens_total": 7750,
+ "tokens_total": 14000,
  "by_room": {
   "living": 6050,
-  "dining": 1700
+  "dining": 1700,
+  "bath": 6250
  },
  "jobs": [
   {
@@ -309,6 +310,266 @@
    "model": "remove-background",
    "tokens": 50,
    "pid": "963ff3c1-fa3c-4f4d-a756-bb295ea56bd2"
+  },
+  {
+   "key": "b1-mat-camel",
+   "room": "bath",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "75b00498-0a21-4378-bcf6-e1f1e4dfe9da"
+  },
+  {
+   "key": "b2-towel-milky",
+   "room": "bath",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "277bb672-7ddb-4918-90dd-e2d881f9731a"
+  },
+  {
+   "key": "b2-towel-honey",
+   "room": "bath",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "6213321a-4a11-443e-bafc-931c1932f9c6"
+  },
+  {
+   "key": "b2-vase-g3",
+   "room": "bath",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "af6735d9-adb3-4a89-bb49-d0c3e3e8ff02"
+  },
+  {
+   "key": "b2-vase-wood",
+   "room": "bath",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "cbe3651b-9d1b-4d3c-a84f-9ab70b818917"
+  },
+  {
+   "key": "st-bath-mat-cj-tufted-cotton-frame-beige-40x60-khaki-r1",
+   "room": "bath",
+   "model": "flux-2 1K i2i",
+   "tokens": 0,
+   "pid": "885a0ef8-90e1-4c30-8d18-67f44ac80048",
+   "state": "failed (provider_error), refunded"
+  },
+  {
+   "key": "st-bath-mat-cj-tufted-cotton-frame-beige-40x60-beige-r1",
+   "room": "bath",
+   "model": "flux-2 1K i2i",
+   "tokens": 0,
+   "pid": "aa8529dc-0a78-4486-8dd3-f7e5c79dbf7d",
+   "state": "failed (provider_error), refunded"
+  },
+  {
+   "key": "st-bath-mat-cj-tufted-cotton-frame-beige-40x60-line-camel-r1",
+   "room": "bath",
+   "model": "flux-2 1K i2i",
+   "tokens": 0,
+   "pid": "777765ff-3896-45bd-b66a-423033ed1ba7",
+   "state": "failed (provider_error), refunded"
+  },
+  {
+   "key": "st-bath-towels-cj-waffle-cotton-milky-white-70x140-brown-r1",
+   "room": "bath",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "d1cb5514-ab3b-4258-8684-21fcdbf02040"
+  },
+  {
+   "key": "st-bath-towels-cj-waffle-cotton-milky-white-70x140-milky-white-r1",
+   "room": "bath",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "f36bde9d-7cd0-4036-b38d-2a476dfbf469"
+  },
+  {
+   "key": "st-bath-towels-cj-honeycomb-waffle-cotton-70x140-r1",
+   "room": "bath",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "e83241ca-8b44-4460-bd2f-5d8fffc1f4d1"
+  },
+  {
+   "key": "st-vanity-vase-cj-matte-black-pottery-bud-vase-10-r1",
+   "room": "bath",
+   "model": "flux-2 1K i2i",
+   "tokens": 0,
+   "pid": "e37a277d-8aff-4301-b191-8708cf566471",
+   "state": "failed (provider_error), refunded"
+  },
+  {
+   "key": "st-vanity-vase-aliexpress-sand-oat-bud-vase-g-series-r1",
+   "room": "bath",
+   "model": "flux-2 1K i2i",
+   "tokens": 0,
+   "pid": "1155070f-296f-4a54-9573-e21e4903eaf8",
+   "state": "failed (provider_error), refunded"
+  },
+  {
+   "key": "st-vanity-vase-cj-wood-fired-stoneware-bud-vase-12-r1",
+   "room": "bath",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "4badc0e7-aff3-4855-ad77-c83a865871f6"
+  },
+  {
+   "key": "b1-mat-camel-e2 (retake)",
+   "room": "bath",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 0,
+   "state": "refused: var2 STORAGE_LIMIT_EXCEEDED (5 GB of 5 GB); nothing created, nothing charged"
+  },
+  {
+   "key": "b1-mat-camel-e2",
+   "room": "bath",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "1cd5fa6a-c9c6-468a-80b3-2dc16411f16e",
+   "note": "retake: e1 drew the mat about 1.5x and under the curtain"
+  },
+  {
+   "key": "st-bath-mat-cj-tufted-cotton-frame-beige-40x60-khaki-r2",
+   "room": "bath",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "13ae8eed-5dd5-4084-9774-44d68f9ca027",
+   "note": "input: the SKU photo rehosted on var2 (r1: provider error, refunded)"
+  },
+  {
+   "key": "st-bath-mat-cj-tufted-cotton-frame-beige-40x60-beige-r2",
+   "room": "bath",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "f8e7e496-94df-4142-bcf6-1843d3e40a39",
+   "note": "input: the SKU photo rehosted on var2 (r1: provider error, refunded)"
+  },
+  {
+   "key": "st-bath-mat-cj-tufted-cotton-frame-beige-40x60-line-camel-r2",
+   "room": "bath",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "6c34aac1-640a-4f81-b6b3-934024c9bd83",
+   "note": "input: the SKU photo rehosted on var2 (r1: provider error, refunded)"
+  },
+  {
+   "key": "st-vanity-vase-cj-matte-black-pottery-bud-vase-10-r2",
+   "room": "bath",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "cb1b8717-a59a-4bab-a6f8-bc960a8917a8",
+   "note": "input: the SKU photo rehosted on var2 (r1: provider error, refunded)"
+  },
+  {
+   "key": "st-vanity-vase-aliexpress-sand-oat-bud-vase-g-series-r2",
+   "room": "bath",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "7d8efa60-c449-44a9-8e9a-f917a2acf9c1",
+   "note": "input: the SKU photo rehosted on var2 (r1: provider error, refunded)"
+  },
+  {
+   "key": "st-bath-towels-cj-waffle-cotton-milky-white-70x140-brown-r2",
+   "room": "bath",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "ac3f040e-6c3c-42f7-91cc-44b316653321",
+   "note": "retake: r1 ran off the right edge of the frame and drew an open large-cell grid"
+  },
+  {
+   "key": "st-matte-bath-towels-cj-honeycomb-waffle-cotton-70x140",
+   "room": "bath",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "527d1cf1-f6b0-4900-b15f-b606d54c6455"
+  },
+  {
+   "key": "st-matte-bath-towels-cj-waffle-cotton-milky-white-70x140-milky-white",
+   "room": "bath",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "06f0e9ac-d5c2-4a47-9a3d-618a1a25a48a"
+  },
+  {
+   "key": "st-matte-vanity-vase-cj-wood-fired-stoneware-bud-vase-12",
+   "room": "bath",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "c70774b4-3e8c-4d8a-8e9a-543d3d16fd3c"
+  },
+  {
+   "key": "st-bath-mat-cj-tufted-cotton-frame-beige-40x60-khaki-r3",
+   "room": "bath",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "f6cd9489-0d2c-447d-851f-a37a8a3c0355",
+   "note": "retake: r2 lay flat seen from above, edge to edge, and rosier than the SKU (FB29: textiles folded)"
+  },
+  {
+   "key": "st-matte-bath-mat-cj-tufted-cotton-frame-beige-40x60-beige",
+   "room": "bath",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "34604b9d-081d-4c02-8658-92ea45f352a3"
+  },
+  {
+   "key": "st-matte-bath-mat-cj-tufted-cotton-frame-beige-40x60-line-camel",
+   "room": "bath",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "2d4ccb72-fe86-4673-9c95-354d4e671a28"
+  },
+  {
+   "key": "st-matte-vanity-vase-cj-matte-black-pottery-bud-vase-10",
+   "room": "bath",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "999d35de-78bb-41d8-8061-271f65435b36"
+  },
+  {
+   "key": "st-matte-vanity-vase-aliexpress-sand-oat-bud-vase-g-series",
+   "room": "bath",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "e63f95d8-9a6a-475b-bd5b-f8fb8b32a4dd"
+  },
+  {
+   "key": "st-matte-bath-towels-cj-waffle-cotton-milky-white-70x140-brown",
+   "room": "bath",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "73ee09f4-191c-4a2e-844f-1e743f7db27c"
+  },
+  {
+   "key": "st-matte-bath-mat-cj-tufted-cotton-frame-beige-40x60-khaki",
+   "room": "bath",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "1d18cd2a-57de-42c8-b8b7-97594c52b389"
+  },
+  {
+   "key": "st-vanity-vase-cj-matte-black-pottery-bud-vase-10-hq06-r1",
+   "room": "bath",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "ebecd278-25e4-4c6d-8f4d-b4a34b631fd0",
+   "note": "the in-room SKU is HQ06 (the card in_room); r1/r2 used the HQ03 photo (the card image), a different shape: r2 (pid cb1b8717) and its matte rejected"
+  },
+  {
+   "key": "st-vanity-vase-cj-matte-black-pottery-bud-vase-10-hq06-r2",
+   "room": "bath",
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "20d4d394-101f-445b-a4d0-114c5662f30d",
+   "note": "flux-2 hq06-r1 (pid ebecd278) drew an egg, not the HQ06 cone: rejected; nano-banana-2 keeps the reference shape"
+  },
+  {
+   "key": "st-matte-vanity-vase-cj-matte-black-pottery-bud-vase-10-hq06",
+   "room": "bath",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "e4aa7c39-fde7-4005-90fd-ac10548bd99e"
   }
  ]
 }

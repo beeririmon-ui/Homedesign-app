@@ -113,6 +113,7 @@ export async function styleTransition(io: StyleIO): Promise<void> {
     return;
   }
   io.in.style.visibility = 'visible';
+  if (io.sweep) io.sweep.style.visibility = 'visible';
   // the frame on screen: a soft push forward and away (it leans into the reading direction, the right), fading
   const out = anim(
     io.out,
@@ -173,6 +174,7 @@ function settle(io: StyleIO): void {
   io.in.style.visibility = 'visible';
   for (const el of els) el.getAnimations().forEach((a) => a.cancel());
   io.sweep?.getAnimations().forEach((a) => a.cancel());
+  if (io.sweep) io.sweep.style.visibility = '';
   for (const el of els) void getComputedStyle(el).opacity;
   for (const el of els) el.style.transition = '';
 }

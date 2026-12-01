@@ -113,9 +113,10 @@ test.describe('MOCK12: several wheels in a frame, and the studio pictures outsid
     expect(await page.evaluate(() => window.__hdTour!.selection['framed-art'])).toBe(1);
     await page.evaluate((id) => window.__hdTour!.toRoom(id, 0), FIX);
     expect(await page.evaluate(() => ({ ...window.__hdTour!.selection }))).toMatchObject({ 'fx-square': 2, 'fx-disc': 3 });
-    // outside the room: the hidden picture is named, the box is its card, never a cut
-    await expect(page.locator('.slot-item [data-pic="name"]')).toHaveCount(1);
-    await expect(page.locator('.slot-item .pic-name')).toContainText('הדגמה: תמונה');
+    // outside the room: a product without a studio picture is named (MOCK13, FB32: no card, cut or not)
+    const fx = frame(FIX).slots.filter((s) => !s.fixed && !s.options[0]!.studio).length;
+    await expect(page.locator('.slot-item [data-pic="name"]')).toHaveCount(fx);
+    await expect(page.locator('.slot-item .pic-name').first()).toContainText('הדגמה');
   });
 
   test('the strip (a phone at 400): studio pictures where they exist, a clean card or a name otherwise, never a cut', async ({ browser }) => {
@@ -137,7 +138,8 @@ test.describe('MOCK12: several wheels in a frame, and the studio pictures outsid
       seen[room] = kinds;
       for (const s of d.slots.filter((x) => !x.fixed)) {
         const o = s.options[0]!;
-        const want = o.studio ? 'studio' : o.cut ? 'name' : 'card';
+        // MOCK13 (FB32): its studio picture, else its name — never a card
+        const want = o.studio ? 'studio' : 'name';
         expect(kinds[s.id], `${room} ${s.id}`).toBe(want);
       }
       // the slot with studio pictures: the studio's sheet, in a tile of the studio's cream
@@ -192,8 +194,9 @@ test.describe('MOCK12: several wheels in a frame, and the studio pictures outsid
     await expect(page.getByRole('dialog')).toBeHidden();
     // every picture of the list under the room: no mask either, and a cut card is never shown (its name is)
     const d = frame('master');
-    const cut = d.slots.filter((s) => !s.fixed && !s.options[0]!.studio && s.options[0]!.cut).length;
-    expect(cut, 'the bedroom has products its room cuts').toBeGreaterThan(0);
+    // MOCK13 (FB32): every product without a studio picture is named (no card, cut or not)
+    const cut = d.slots.filter((s) => !s.fixed && !s.options[0]!.studio).length;
+    expect(cut, 'the bedroom has products still without a studio picture').toBeGreaterThan(0);
     await expect(page.locator('.slot-item .pic-name')).toHaveCount(cut);
     const masks = await page.locator('.slot-item .thumb').evaluateAll((els) => els.map((e) => getComputedStyle(e).maskImage));
     for (const m of masks) expect(m).toBe('none');

@@ -190,7 +190,8 @@ test.describe('MOCK10: no play icon, the corners, the opening', () => {
     await atRest(page);
     const win = (await page.locator('.tour-win').boundingBox())!;
     expect(Math.round(win.width)).toBe(400);
-    expect(Math.round(win.height)).toBe(225);
+    // MOCK13 (FB32): the room fills the upright phone's screen (it was the whole 16:9 frame, 225 high)
+    expect(win.height).toBeGreaterThan(0.6 * 860);
     const next = (await page.locator('#route-next').boundingBox())!;
     const fold = (await page.locator('#tour-fold').boundingBox())!;
     // within the thumb's reach: the lower 120 px, the corner

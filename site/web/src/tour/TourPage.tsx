@@ -1794,6 +1794,7 @@ export function TourPage() {
             const h0 = performance.now();
             await e.toRoom(dest, 0, true, `back-${dest}`);
             setRoomUi(dest);
+            await frame();
             const hold = performance.now() - h0;
             stage.current?.removeAttribute('data-light');
             await e.ui('back-out', t.ms / 2);
@@ -1867,6 +1868,8 @@ export function TourPage() {
                 if (nv) showLeg(nv, true, 0);
                 shown = nv;
                 if (!nlv) setRoomUi(to);
+                // MOCK13: the page draws the room's names inside the full light, before it clears (not in the fade)
+                await frame();
                 const hold = performance.now() - h0;
                 stage.current?.removeAttribute('data-light');
                 await e.ui('leg-light-out', BACK_MS / 2);

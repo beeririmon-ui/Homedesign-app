@@ -74,57 +74,57 @@
   "refit": [
    {
     "piece_bbox": [
-     2086,
-     755,
-     2189,
+     2080,
+     735,
+     2310,
      936
     ],
     "scale": 0.7813,
     "from_centre": [
-     2137.5,
-     845.5
+     2195.0,
+     835.5
     ],
     "to_centre": [
-     2137.5,
-     864.9
+     2182.43,
+     857.09
     ],
     "matrix_canvas": [
      [
       0.7813,
       0.0,
-      467.43
+      467.4
      ],
      [
       0.0,
       0.7813,
-      204.3
+      204.28
      ]
     ]
    }
   ],
-  "core_px": 5790,
+  "core_px": 6965,
   "core_bbox_canvas": [
    2098,
-   796,
-   2177,
-   934
+   787,
+   2261,
+   935
   ],
-  "alpha_px": 7100,
-  "alpha_255_px": 5185,
-  "shadow_px": 2664,
+  "alpha_px": 9922,
+  "alpha_255_px": 5271,
+  "shadow_px": 1623,
   "opts": {
    "zone": [
     2040,
     690,
-    2330,
+    2380,
     965
    ],
    "influence": 12,
    "shadow_min": 0.8,
-   "mask_file": "rooms/bath/opt/b2-vase-wood-vmask.png",
+   "mask_file": "rooms/bath/opt/b2-vase-wood-bmask.png",
    "reveal": false,
    "solve_above": false,
-   "soften": 0.5,
+   "soften": 0.8,
    "fringe": [
     0,
     2
@@ -133,18 +133,34 @@
    "refit": [
     {
      "bbox": [
-      2086,
-      755,
-      2189,
+      2080,
+      735,
+      2310,
       936
      ],
      "center": [
-      2137.5,
-      864.9
+      2182.43,
+      857.09
      ],
-     "height": 142.2
+     "height": 157.83
     }
    ]
+  },
+  "fixes": [
+   {
+    "fix": "no shadow above the vase shoulder (canvas y < 848): the edit's blurred wall shadows of the branch read as grey smudges at x2-x3; the default casts none",
+    "shadow_px_before": 2875,
+    "removed_px": 1252
+   },
+   {
+    "mask": "the whole olive branch the edit drew (green leaves, stems bridged: tools/branchmask.py), not a box that cut leaves; refit box widened with the same transform (x0.7813)"
+   }
+  ],
+  "code_fixes": {
+   "black_toe": {
+    "rule": "L* < 13 mapped to 11.7 + L*/13 x 1.3000000000000007 (the plate p0.5)",
+    "px": 98
+   }
   }
  },
  "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the references and the settings are kept",

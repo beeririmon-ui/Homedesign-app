@@ -1,0 +1,31 @@
+{
+ "asset_id": "wm-wheel-studio-serving-boards-cj-black-walnut-paddle-pair-39-34",
+ "variant": "serving-boards-cj-black-walnut-paddle-pair-39-34",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
+ "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "e4a6d2bb-49df-4e6f-b66f-06044f01b552",
+   "share": "https://www.var2.ai/image/e4a6d2bb-49df-4e6f-b66f-06044f01b552",
+   "input": "https://cf.cjdropshipping.com/7ae8b455-7b8a-4788-9196-1f7196679bb8.png + https://cf.cjdropshipping.com/20200522/5987400886852.jpg (references only)",
+   "idempotency_key": "wm-st-dn-serving-boards-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "2252c306-5b5c-430b-925b-68426c0b619e"
+   },
+   "earlier": []
+  }
+ ],
+ "prompt": "Studio product photograph of a pair of black walnut serving boards exactly as in the reference images (same wood, shapes and finish): (1) a paddle board with a short rounded handle, 39 x 18.5 cm, about 1.8 cm thick, of edge-glued dark walnut strips with straight grain and rounded corners (first reference); (2) a rounded-rectangle board 34 x 19.5 cm with soft rounded corners and a small round hang hole near one end, the same dark walnut. Both oiled, matte, warm chocolate brown with lighter streaks. The two boards stand upright on their edges on the floor of the backdrop, leaning back against the backdrop wall, turned about 20 degrees from the camera, the paddle behind on the left and the rounded board in front on the right, overlapping by no more than a quarter, the handle and the hang hole both visible; nothing on them. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a long lens at the height of the boards' centres, looking straight at them, vertical lines straight; the pair centred and filling about 80 percent of the square frame's height, the whole pair in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still"
+}

@@ -214,7 +214,10 @@ test.describe('MOCK13: smooth legs, the jump, the style menu, a close-up that al
           const way = ways[k++ % ways.length]!;
           // its mark (a wide screen) or its tile (a phone), as the keyboard presses it: a mark out of the window's view
           // is still a button
-          await page.evaluate(([sel, id]) => document.querySelector<HTMLButtonElement>(`${sel}[data-slot="${id}"]`)!.click(), [phone ? '.tour-tile' : '.tour-spot', s.id] as const);
+          await page.evaluate(([sel, id]) => document.querySelector<HTMLButtonElement>(`${sel}[data-slot="${id}"]`)!.click(), [
+            phone ? '.tour-tile' : '.tour-spot',
+            s.id,
+          ] as const);
           await page.waitForFunction((id) => window.__hdTourState?.open === id && !window.__hdTourState.busy, s.id, { timeout: 30_000 });
           if (way === 'x') await page.locator('.picker .close-btn').click();
           else if (way === 'esc') {

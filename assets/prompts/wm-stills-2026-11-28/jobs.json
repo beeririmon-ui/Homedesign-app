@@ -5,9 +5,11 @@
  "decision": "FB31 (2026-11-28): 72 stills, expected 23,040, cap 28,800",
  "estimate_tool": "var2_estimate_cost (2026-11-28): flux-2 1K i2i/t2i 250, flux-2 2K 480, nano-banana-2 1K i2i 350, nano-banana-2 2K i2i 400, remove-background 50",
  "cap": 28800,
- "tokens_total": 3800,
+ "tokens_total": 13600,
  "by_room": {
-  "living": 3800
+  "living": 4250,
+  "dining": 5850,
+  "bath": 3500
  },
  "status": "living batch done (2026-12-01): 9 stills written and in the manifest; not QA'd; HD_PUBLIC=0 only. Next: kitchen, after the owner sees the living sheet.",
  "jobs": [
@@ -285,6 +287,488 @@
    "model": "remove-background",
    "tokens": 50,
    "pid": "44699e55-3137-4376-a5f1-a11d61ffe791",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-lv-framed-art-unframed-r1",
+   "room": "living",
+   "slot": "framed-art",
+   "model": "nano-banana-2 2K i2i (3 SKU refs)",
+   "tokens": 400,
+   "pid": "b43a1adb-a8e8-4eed-aeb5-d79177ec1c9f",
+   "date": "2026-12-01",
+   "why": "the prints are sold without a frame (coordinator 2026-12-01): unframed retake"
+  },
+  {
+   "key": "wm-st-dn-mug-set-r1",
+   "room": "dining",
+   "slot": "mug-set",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "f0bce77c-5a1d-4463-80e6-1efe0916a1dd",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-serving-boards-r1",
+   "room": "dining",
+   "slot": "serving-boards",
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "e4a6d2bb-49df-4e6f-b66f-06044f01b552",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-cutting-boards-r1",
+   "room": "dining",
+   "slot": "cutting-boards",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "1bff3594-a776-4ce9-acf4-185645b02fff",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-condiment-set-r1",
+   "room": "dining",
+   "slot": "condiment-set",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "14c4b61c-4de0-42fb-bb43-a4054df98c7c",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-cruet-r1",
+   "room": "dining",
+   "slot": "condiment-set-cruet",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "fb26edf6-d904-4abe-8d35-86f872f054ba",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-counter-vessel-r1",
+   "room": "dining",
+   "slot": "counter-vessel",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "3a65b502-bea9-40a2-b005-88c2d363bb4e",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-paper-towel-holder-r1",
+   "room": "dining",
+   "slot": "paper-towel-holder",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "fcd31cc5-92d1-41e8-8f56-31856508b104",
+   "date": "2026-12-01",
+   "verdict": "NOT USED: a horizontal peg with the roll hanging sideways"
+  },
+  {
+   "key": "wm-st-dn-key-tray-r1",
+   "room": "dining",
+   "slot": "key-tray",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "ea0347fc-054d-4f7c-aa7a-784af7e31e22",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-soap-dispenser-r1",
+   "room": "dining",
+   "slot": "soap-dispenser",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "a20fb4cf-3af7-4098-9318-0228f121b0b0",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-bowl-r1",
+   "room": "dining",
+   "slot": "bowl",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "627f5800-a070-4279-abbd-4bef570c12e1",
+   "date": "2026-12-01",
+   "verdict": "NOT USED: ribbing inside"
+  },
+  {
+   "key": "wm-st-dn-floor-vase-r1",
+   "room": "dining",
+   "slot": "floor-vase",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "1bf3bf54-46fa-42cc-8e8e-5604741fe03f",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-table-runner-r1",
+   "room": "dining",
+   "slot": "table-runner",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "1f0b602e-0894-427c-a256-09ba648d3c02",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-bench-pad-r1",
+   "room": "dining",
+   "slot": "bench-pad",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "59a65ac8-25b0-4ec4-b958-941ba583dff5",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-candle-holders-r1",
+   "room": "dining",
+   "slot": "candle-holders",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "ff0bb4e9-700c-4c02-95c6-32843f5d7af6",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-canisters-r1",
+   "room": "dining",
+   "slot": "canisters",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "df6d1a6a-76e5-4cf8-a00d-b3c2ae46dc9d",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-tableware-set-r1",
+   "room": "dining",
+   "slot": "tableware-set",
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "e77fa0cf-fccf-42b1-b70b-23b4fea21f39",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-tea-towel-r1",
+   "room": "dining",
+   "slot": "tea-towel",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "2838ea3b-c5f4-4316-8e03-700c48cc7c2a",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-lv-matte-framed-art-unframed",
+   "room": "living",
+   "slot": "framed-art",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "17bffa9e-6a22-4dec-89a1-bb286cab40eb",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-matte-mug-set",
+   "room": "dining",
+   "slot": "mug-set",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "16871541-2997-443d-bc56-11d0f0c4b310",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-matte-serving-boards",
+   "room": "dining",
+   "slot": "serving-boards",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "2252c306-5b5c-430b-925b-68426c0b619e",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-matte-cutting-boards",
+   "room": "dining",
+   "slot": "cutting-boards",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "bdf8daff-cf07-458f-829b-6dd35f9a5d45",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-matte-condiment-set",
+   "room": "dining",
+   "slot": "condiment-set",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "8bc5c918-70ed-49db-8c50-197b398e26fa",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-matte-condiment-set-cruet",
+   "room": "dining",
+   "slot": "condiment-set-cruet",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "5a4fed01-b8cb-4922-9169-4006402cdcc8",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-matte-counter-vessel",
+   "room": "dining",
+   "slot": "counter-vessel",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "1675de29-0f25-44ee-b115-f47b6eec0132",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-matte-key-tray",
+   "room": "dining",
+   "slot": "key-tray",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "45e70291-f87e-4f27-9cf9-a44739c32b32",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-matte-soap-dispenser",
+   "room": "dining",
+   "slot": "soap-dispenser",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "32cd1729-e566-4b74-87b8-7bcb1f64b9f4",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-matte-bowl",
+   "room": "dining",
+   "slot": "bowl",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "28983bbd-149d-4c30-87ce-aea08b6d0fcf",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-matte-floor-vase",
+   "room": "dining",
+   "slot": "floor-vase",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "4b81c9df-3a20-4b5d-b669-10efe2b88365",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-matte-table-runner",
+   "room": "dining",
+   "slot": "table-runner",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "65cf67c3-bb34-43ae-8855-2c555a4ccefb",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-matte-bench-pad",
+   "room": "dining",
+   "slot": "bench-pad",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "22d188b6-9e19-4d59-ab67-b4ea0ed2f6c7",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-matte-candle-holders",
+   "room": "dining",
+   "slot": "candle-holders",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "4b44ef17-bb59-422b-bb59-dba293681bee",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-matte-canisters",
+   "room": "dining",
+   "slot": "canisters",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "f6009c04-b444-46ac-b41a-5694e888face",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-matte-tableware-set",
+   "room": "dining",
+   "slot": "tableware-set",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "c81128ff-7bca-4b6e-8e8a-c4d6092d509e",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-matte-tea-towel",
+   "room": "dining",
+   "slot": "tea-towel",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "77cc1ee5-695e-4227-b5f7-7244044e0d45",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-paper-towel-holder-r2",
+   "room": "dining",
+   "slot": "paper-towel-holder",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "17eb37e3-ad38-4fee-a095-00527de1fbdb",
+   "date": "2026-12-01",
+   "why": "r1: a horizontal peg, the roll sideways"
+  },
+  {
+   "key": "wm-st-dn-matte-paper-towel-holder",
+   "room": "dining",
+   "slot": "paper-towel-holder",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "62c15616-ead1-4e4c-a52b-3deba2a3d9e9",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-bowl-r2",
+   "room": "dining",
+   "slot": "bowl",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "5b53e5b7-21f5-4e64-b925-dfdd98509488",
+   "date": "2026-12-01",
+   "why": "r1: ribbing inside the bowl (the SKU is plain)"
+  },
+  {
+   "key": "wm-st-bt-shower-dispensers-r1",
+   "room": "bath",
+   "slot": "shower-dispensers",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "8559218f-2fd5-4a09-bddb-14e31f63bdbf",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-vanity-sconces-r1",
+   "room": "bath",
+   "slot": "vanity-sconces",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "ae792c40-b6ea-46f5-9a96-89b9ba76806c",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-shower-curtain-r1",
+   "room": "bath",
+   "slot": "shower-curtain",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "63cb6040-d1e7-4cdf-9125-64ae0e2804a4",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-storage-basket-r1",
+   "room": "bath",
+   "slot": "storage-basket",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "204fe58b-0e9e-41a5-9c47-3f27f5d1d30b",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-vanity-tray-r1",
+   "room": "bath",
+   "slot": "vanity-tray",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "7139d759-9952-4c9a-9442-93b39c2b32e4",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-toothbrush-cup-r1",
+   "room": "bath",
+   "slot": "toothbrush-cup",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "b55c784a-9af4-4e44-8ec0-7d2f0d2c6569",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-towel-ring-r1",
+   "room": "bath",
+   "slot": "towel-ring",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "b43e37ae-4785-4d7b-b180-c23d111d730c",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-bin-r1",
+   "room": "bath",
+   "slot": "bin",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "dfd17540-61a0-4a8a-b690-1dc4aff32404",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-toilet-paper-stand-r1",
+   "room": "bath",
+   "slot": "toilet-paper-stand",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "abafdf40-a6bd-4744-b63f-956ab12b9a74",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-ledge-planter-r1",
+   "room": "bath",
+   "slot": "ledge-planter",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "88e7d831-1331-412c-ad73-eefe86336da5",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-candle-r1",
+   "room": "bath",
+   "slot": "candle",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "bf518906-1adf-4c4c-8b51-a14879d8bc9d",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-reed-diffuser-r1",
+   "room": "bath",
+   "slot": "reed-diffuser",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "8e5b0d9a-b277-437e-88a8-22828b85d17e",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-toilet-brush-r1",
+   "room": "bath",
+   "slot": "toilet-brush",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "a43e4d41-0fed-4777-a528-a377422d8385",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-hand-towel-khaki-pair-r1",
+   "room": "bath",
+   "slot": "hand-towel",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "f1705ad1-778b-4b4f-9997-dd0fb3dcfe71",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-dn-matte-bowl-r2",
+   "room": "dining",
+   "slot": "bowl",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "492e3c12-f784-46ae-92ad-13086b478bf1",
    "date": "2026-12-01"
   }
  ],

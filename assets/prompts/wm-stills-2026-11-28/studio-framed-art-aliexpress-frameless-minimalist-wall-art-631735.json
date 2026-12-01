@@ -3,31 +3,38 @@
  "variant": "framed-art-aliexpress-frameless-minimalist-wall-art-631735",
  "date": "2026-12-01",
  "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
- "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md 3.1",
+ "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
  "jobs": [
   {
    "model": "nano-banana-2 2K i2i",
    "tokens": 400,
-   "pid": "02a139a2-089e-4d0e-a3be-9208b738c41e",
-   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-30a0ba0abb9e5dcd9cf2fb1e730c02fe-0-1796135084592-7c99c1f2.jpg",
-   "input": "the three SKU photos TL2356-1/2/3 (ae01 S95d923c..., S6cf6cd6e..., Sff04e630...), references only",
-   "idempotency_key": "wm-st-lv-framed-art-r1b",
+   "pid": "b43a1adb-a8e8-4eed-aeb5-d79177ec1c9f",
+   "share": "https://www.var2.ai/image/b43a1adb-a8e8-4eed-aeb5-d79177ec1c9f",
+   "input": "https://ae01.alicdn.com/kf/S95d923cae9ef4e4f8432c29fcc209aba7.jpg + https://ae01.alicdn.com/kf/S6cf6cd6e288f445b82cda7737e87082dL.jpg + https://ae01.alicdn.com/kf/Sff04e630706844adab3fe3bc77870dfcP.jpg (references only)",
+   "idempotency_key": "wm-st-lv-framed-art-unframed-r1",
    "matte": {
     "model": "remove-background",
     "tokens": 50,
-    "pid": "0d3d3905-3d7c-41c9-b79e-e0d9a92c778d",
-    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-1682b670e455d26da19298efad9d8fcf-1796135234059-caebaf31.png"
+    "pid": "17bffa9e-6a22-4dec-89a1-bb286cab40eb"
    },
-   "earlier": []
+   "earlier": [
+    {
+     "key": "wm-st-lv-framed-art-r1b",
+     "model": "nano-banana-2 2K i2i",
+     "tokens": 400,
+     "pid": "02a139a2-089e-4d0e-a3be-9208b738c41e",
+     "verdict": "REPLACED: framed (walnut frames recoloured in code); the prints are sold without a frame"
+    }
+   ]
   }
  ],
- "prompt": "Studio product photograph of a set of three abstract art prints, each reproduced exactly as in the three reference images, in the same order from left to right: the same shapes, proportions, colours and fine canvas grain; copy each artwork faithfully and do not redesign it. (1, left, TL2356-1) the field split in quarters: top-left warm cream white, top-right mocha brown; a cream wave rises from the middle of the left edge to the upper right, with a pointed espresso-brown wedge at its left end; bottom-left mocha brown; bottom-right cream above and light warm grey below. (2, middle, TL2356-2) vertical bands: the left third mocha brown, then a narrow espresso-brown band whose right edge is a torn white line, then the right half warm cream on top and light warm grey on the lower part. (3, right, TL2356-3) a mocha-brown block top-left whose right edge bulges in a curve, warm cream on the right, light grey-beige lower left, a soft cream S-curve band between them, and one dark espresso brush stroke running across from the centre to the right edge. Each print is 50 x 70 cm, portrait, set edge to edge in a slim 2 cm matte dark walnut frame, no mat, no glass (not the light oak frames of the references). The three framed prints stand side by side on the floor of the backdrop, leaning very slightly back against the backdrop wall, their faces turned almost squarely to the camera, in one straight row with an equal 5 cm gap between them, not overlapping. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a long lens at the height of the frames' centres, looking straight at them, vertical lines straight; the row of frames centred and filling about 80 percent of the square frame's width, the whole row in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt": "Studio product photograph of a set of three UNFRAMED abstract art prints on canvas, exactly as sold: no frame, no mat, no glass, no hanging hardware. [the three artworks described as in the framed prompt] Each print is a loose flat canvas sheet, 50 x 70 cm, portrait, the image printed edge to edge with clean cut edges; the sheet is thin, so its edges are soft and its top corners curl very slightly away from the wall. The three prints stand side by side on the floor of the backdrop, leaning slightly back against the backdrop wall, almost squarely to the camera, in one row with an equal 5 cm gap, not overlapping. [studio block, frontal B camera at the prints' centres, the row filling about 80 percent of the width; the 2.4 lines verbatim]",
  "seed": "not seedable (flux-2 / nano-banana-2)",
  "settings": {
   "aspect_ratio": "1:1",
   "resolution": "2K"
  },
- "post": "stills tools (scratch): studio.py from_matte (round 1: balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed to fill 0.72), then fix.py (colour), defringe.py, flatten.py; check2.py for 2.1",
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
  "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still",
- "note": "prints sold without a frame (PR1): the walnut frames are the room's (M0-W), not sold; the page says \"ללא מסגרת\". The artworks are rendered by the model from the SKU photos as references (coordinator, 2026-12-01: no supplier pixels in any still); checked faithful to TL2356-1/2/3 at x2."
+ "note": "unframed, as sold (coordinator 2026-12-01: every size is \"no frame\"); the artworks rendered from the SKU photos as references only, no supplier pixels; faithful to TL2356-1/2/3 at x2. Replaces the 2026-12-01 framed still."
 }

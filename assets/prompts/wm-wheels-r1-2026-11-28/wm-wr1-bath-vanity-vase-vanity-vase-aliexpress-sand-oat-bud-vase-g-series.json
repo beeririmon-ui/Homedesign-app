@@ -74,57 +74,57 @@
   "refit": [
    {
     "piece_bbox": [
-     2100,
-     690,
-     2189,
+     2090,
+     640,
+     2340,
      931
     ],
     "scale": 0.7236,
     "from_centre": [
-     2144.5,
-     810.5
+     2215.0,
+     785.5
     ],
     "to_centre": [
-     2144.5,
-     843.4
+     2195.51,
+     825.31
     ],
     "matrix_canvas": [
      [
       0.7236,
       0.0,
-      592.84
+      592.82
      ],
      [
       0.0,
       0.7236,
-      256.96
+      256.95
      ]
     ]
    }
   ],
-  "core_px": 5506,
+  "core_px": 6843,
   "core_bbox_canvas": [
    2113,
-   757,
-   2176,
+   731,
+   2280,
    929
   ],
-  "alpha_px": 6973,
-  "alpha_255_px": 4853,
-  "shadow_px": 3398,
+  "alpha_px": 11375,
+  "alpha_255_px": 4395,
+  "shadow_px": 1581,
   "opts": {
    "zone": [
     2040,
-    690,
-    2330,
+    620,
+    2380,
     965
    ],
    "influence": 12,
    "shadow_min": 0.8,
-   "mask_file": "rooms/bath/opt/b2-vase-g3-vmask.png",
+   "mask_file": "rooms/bath/opt/b2-vase-g3-bmask.png",
    "reveal": false,
    "solve_above": false,
-   "soften": 0.5,
+   "soften": 1.0,
    "fringe": [
     0,
     2
@@ -133,19 +133,29 @@
    "refit": [
     {
      "bbox": [
-      2100,
-      690,
-      2189,
+      2090,
+      640,
+      2340,
       931
      ],
      "center": [
-      2144.5,
-      843.4
+      2195.51,
+      825.31
      ],
-     "height": 175.1
+     "height": 211.28
     }
    ]
-  }
+  },
+  "fixes": [
+   {
+    "fix": "no shadow above the vase shoulder (canvas y < 831): the edit's blurred wall shadows of the branch read as grey smudges at x2-x3; the default casts none",
+    "shadow_px_before": 4692,
+    "removed_px": 3111
+   },
+   {
+    "mask": "the whole olive branch the edit drew (green leaves, stems bridged: tools/branchmask.py), not a box that cut leaves; refit box widened with the same transform (x0.7236)"
+   }
+  ]
  },
  "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the references and the settings are kept",
  "references_policy": "supplier photos are references only (var2 fetches the card URL); no supplier pixel is in a layer or a committed file"
