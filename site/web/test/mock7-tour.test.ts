@@ -76,7 +76,10 @@ describe('MOCK7: the living room is M0-W', () => {
     // the accent sconces, three options each, beside the cushions
     const wheels = ['cushions', 'accent-sconces', 'vase', 'pendant'];
     expect([...(living.wheels ?? [])].sort()).toEqual([...wheels].sort());
-    for (const w of wheels) expect(living.slots.find((s) => s.id === w)!.options, w).toHaveLength(3);
+    // MOCK13.1: three options each, but an option tools/studio-exclude.json hides (QA failed its layer in the room)
+    const hidden = read<{ exclude: { option?: string }[] }>('../../tools/studio-exclude.json').exclude.flatMap((x) => (x.option ? [x.option] : []));
+    for (const w of wheels)
+      expect(living.slots.find((s) => s.id === w)!.options, w).toHaveLength(3 - hidden.filter((k) => k.startsWith(`living-room/${w}/`)).length);
     expect(living.slots.filter((s) => !wheels.includes(s.id)).every((s) => s.options.length === 1)).toBe(true);
     expect(living.styles).toBe(false);
   });
