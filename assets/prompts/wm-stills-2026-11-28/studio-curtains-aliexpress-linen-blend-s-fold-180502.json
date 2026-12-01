@@ -1,0 +1,40 @@
+{
+ "asset_id": "wm-wheel-studio-curtains-aliexpress-linen-blend-s-fold-180502",
+ "variant": "curtains-aliexpress-linen-blend-s-fold-180502",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
+ "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md 3.1",
+ "jobs": [
+  {
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "63622e64-e27c-447c-bb18-e45b5ff8feef",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-60114289b48866920cb0819218dea9fe-0-1796135280657-8a193f9a.jpg",
+   "input": "https://ae01.alicdn.com/kf/S16c6932d6f394a76a5e1846a2adb91cfw.jpg (fabric) + https://ae01.alicdn.com/kf/Sff7ee183e2d44cff966ac2016190b3d8k.jpg (S-fold SKU), references only",
+   "idempotency_key": "wm-st-lv-curtains-r2",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "23359e98-cbc0-45b2-b4fa-48c9335be080",
+    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-e76bceda7d6f69db1978153bbbf6b6dc-1796135575707-2d81bed8.png"
+   },
+   "earlier": [
+    {
+     "key": "wm-st-lv-curtains-r1b",
+     "model": "flux-2 1K i2i",
+     "tokens": 250,
+     "pid": "c6f99367-0c6b-45ea-8b97-312a6cccb714",
+     "verdict": "NOT USED: read as folded napkins, cool grey and opaque"
+    }
+   ]
+  }
+ ],
+ "prompt": "Studio product photograph of a pair of sheer curtain panels exactly as in the reference images: the first reference shows the fabric, the second shows the S-fold heading tape at the top of the panel. The fabric: a light-filtering linen-look sheer in a warm natural off-white cream (ivory flax, slightly warm, never grey), with visible slub yarns and fine vertical yarn lines, airy and see-through where it is a single layer. Along the top edge of each panel runs a 9 cm translucent white S-fold heading tape with its row of small evenly spaced sewn loops for the gliders (no hooks attached). The two panels are folded as sold into two soft flat rectangles of about 45 x 35 cm and stacked one on the other as one neat pile on the floor of the backdrop, the top one shifted 2-3 cm; on the top panel the heading tape is folded out along the front edge so it lies flat facing the camera, and one front corner of the top layer is turned back so a single sheer layer shows its translucency over the folds below. It reads clearly as a pair of folded sheer curtains, not as napkins or a towel. No hooks, no rod, no packaging, no text. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (round 1: balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed to fill 0.72), then fix.py (colour), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still"
+}

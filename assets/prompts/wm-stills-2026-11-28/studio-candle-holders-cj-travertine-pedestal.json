@@ -1,0 +1,48 @@
+{
+ "asset_id": "wm-wheel-studio-candle-holders-cj-travertine-pedestal",
+ "variant": "candle-holders-cj-travertine-pedestal",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
+ "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md 3.1",
+ "jobs": [
+  {
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "9d5c0558-c020-4c0d-8a18-d037436f5752",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-34bb8cf9938e5915d2b5b2084aaf731d-0-1796135605674-5a4d375b.jpg",
+   "input": "https://cf.cjdropshipping.com/quick/product/33a2a833-45e7-4742-a07a-60610f56d98d.jpg, reference only",
+   "idempotency_key": "wm-st-lv-candle-holders-r3",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "44699e55-3137-4376-a5f1-a11d61ffe791",
+    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-a108388d3434b220d4891369a8cf57b1-1796135932003-0b87dbf0.png"
+   },
+   "earlier": [
+    {
+     "key": "wm-st-lv-candle-holders-r1b",
+     "model": "flux-2 1K i2i",
+     "tokens": 250,
+     "pid": "0f1b71c9-c36a-420b-aaca-fb62458f309b",
+     "verdict": "NOT USED: the two holders not identical"
+    },
+    {
+     "key": "wm-st-lv-candle-holders-r2",
+     "model": "flux-2 1K i2i",
+     "tokens": 250,
+     "pid": "b60bded2-d2ba-4772-82bb-1086e0c7e581",
+     "verdict": "NOT USED: the back holder larger (a 70x140 with a 70x110)"
+    }
+   ]
+  }
+ ],
+ "prompt": "Studio product photograph of a set of two candle holders that are two copies of exactly the same object, the holder in the reference image: identical in shape, size, stone and finish, both 11 cm tall and 7 cm across. Each is a solid natural travertine pedestal: a cone-shaped base that narrows upward into a slim neck, topped by a round shallow cup; warm cream-beige travertine with natural pores and faint horizontal layer lines, softly honed. Neither holder is bigger than the other: the one at the back looks very slightly smaller only because it is a little further from the camera. They stand on the floor of the backdrop, one behind and to the left of the other, a little apart, not overlapping. Each holds one plain cream pillar candle, unlit, no label, 5 cm across: the candle at the back-left about 9 cm tall, the one in front about 6 cm tall, so the pair steps down from back-left to front-right only through the candles. No dimension lines, no numbers, no text. [studio block as the others, 'the pair ... filling about 75 percent']",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (round 1: balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed to fill 0.72), then fix.py (colour), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still",
+ "note": "mirrored in code: the raw was lit from the right; the house key is upper left. So the taller candle stands back-right (the proposal asked back-left)"
+}

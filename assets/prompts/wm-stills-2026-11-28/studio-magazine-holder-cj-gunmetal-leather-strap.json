@@ -1,0 +1,32 @@
+{
+ "asset_id": "wm-wheel-studio-magazine-holder-cj-gunmetal-leather-strap",
+ "variant": "magazine-holder-cj-gunmetal-leather-strap",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
+ "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md 3.1",
+ "jobs": [
+  {
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "af7379df-2312-4359-99ec-40cac63d3204",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/img-5452b6bcdd77e5991b82b44b894917a6-0-1796135070353-c56e5ede.jpg",
+   "input": "https://cf.cjdropshipping.com/quick/product/63b2b670-cee7-4caa-a84b-1dcdbbdd76f8.jpg",
+   "idempotency_key": "wm-st-lv-magazine-holder-r1b",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "e516a674-b250-4c85-80d1-f7bae425327c",
+    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-8cb1bec0e4f7a044d38dd5a584d1fb75-1796135219309-6f00a2a2.png"
+   },
+   "earlier": []
+  }
+ ],
+ "prompt": "Studio product photograph of one magazine rack exactly as in the reference image (same shape, colours and materials): 35 cm long, 19 cm deep and 27.5 cm tall; at each end an arched frame of thick round metal tube in a semi-gloss black-chrome gunmetal finish, the arch standing on two straight legs; the two ends joined by thin straight tube rails; between them a row of wide cognac-brown leather straps slung in a U-shaped sling, each strap riveted to the side rails. It stands on the floor of the backdrop, empty: no magazines, no papers; the long strap side faces the camera. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (round 1: balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed to fill 0.72), then fix.py (colour), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still"
+}

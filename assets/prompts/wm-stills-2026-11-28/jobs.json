@@ -5,19 +5,288 @@
  "decision": "FB31 (2026-11-28): 72 stills, expected 23,040, cap 28,800",
  "estimate_tool": "var2_estimate_cost (2026-11-28): flux-2 1K i2i/t2i 250, flux-2 2K 480, nano-banana-2 1K i2i 350, nano-banana-2 2K i2i 400, remove-background 50",
  "cap": 28800,
- "tokens_total": 0,
- "by_room": {"living": 0},
- "status": "blocked: var2 STORAGE_LIMIT_EXCEEDED (5GB of 5GB used) on the first send; nothing generated, nothing billed. Needs the owner to add var2 storage (or a decision on what may be deleted there); the agent deleted nothing.",
+ "tokens_total": 3800,
+ "by_room": {
+  "living": 3800
+ },
+ "status": "living batch done (2026-12-01): 9 stills written and in the manifest; not QA'd; HD_PUBLIC=0 only. Next: kitchen, after the owner sees the living sheet.",
  "jobs": [
-  {"key": "wm-st-lv-curtains-r1", "room": "living", "model": "flux-2 1K i2i", "tokens": 0, "error": "STORAGE_LIMIT_EXCEEDED", "mcp_error_id": "4f2bbc5c-5b77-4618-aff5-fb53d0e0547f"},
-  {"key": "wm-st-lv-floor-lamp-r1", "room": "living", "model": "flux-2 1K i2i", "tokens": 0, "error": "STORAGE_LIMIT_EXCEEDED", "mcp_error_id": "6313edc2-b48e-4c63-8211-3d0a5a6b92d1"},
-  {"key": "wm-st-lv-planter-r1", "room": "living", "model": "flux-2 1K i2i", "tokens": 0, "error": "STORAGE_LIMIT_EXCEEDED", "mcp_error_id": "a6b1a732-f9c4-41ed-8373-7ddfa18e81c4"},
-  {"key": "wm-st-lv-coffee-table-r1", "room": "living", "model": "flux-2 1K i2i", "tokens": 0, "error": "STORAGE_LIMIT_EXCEEDED", "mcp_error_id": "3dcaefcc-6188-46aa-9412-488c66f217a2"},
-  {"key": "wm-st-lv-basket-r1", "room": "living", "model": "flux-2 1K i2i", "tokens": 0, "error": "STORAGE_LIMIT_EXCEEDED", "mcp_error_id": "a58864a1-d15d-4cde-8f0f-5a0e36bcfcd8"},
-  {"key": "wm-st-lv-magazine-holder-r1", "room": "living", "model": "flux-2 1K i2i", "tokens": 0, "error": "STORAGE_LIMIT_EXCEEDED", "mcp_error_id": "5891c336-d893-4009-a10d-627b5c7d28dd"},
-  {"key": "wm-st-lv-bowl-r1", "room": "living", "model": "flux-2 1K i2i", "tokens": 0, "error": "STORAGE_LIMIT_EXCEEDED", "mcp_error_id": "8112f6b1-1774-4381-84ad-585675919c83"},
-  {"key": "wm-st-lv-candle-holders-r1", "room": "living", "model": "flux-2 1K i2i", "tokens": 0, "error": "STORAGE_LIMIT_EXCEEDED", "mcp_error_id": "e9efeb5f-4013-4119-ae62-a446ec7da2de"},
-  {"key": "wm-st-lv-framed-art-blank-r1", "room": "living", "model": "flux-2 1K t2i", "tokens": 0, "error": "STORAGE_LIMIT_EXCEEDED", "mcp_error_id": "c4e68bef-6cc0-420e-82b2-8f1a17480d26"}
+  {
+   "key": "wm-st-lv-curtains-r1",
+   "room": "living",
+   "model": "flux-2 1K i2i",
+   "tokens": 0,
+   "error": "STORAGE_LIMIT_EXCEEDED",
+   "mcp_error_id": "4f2bbc5c-5b77-4618-aff5-fb53d0e0547f"
+  },
+  {
+   "key": "wm-st-lv-floor-lamp-r1",
+   "room": "living",
+   "model": "flux-2 1K i2i",
+   "tokens": 0,
+   "error": "STORAGE_LIMIT_EXCEEDED",
+   "mcp_error_id": "6313edc2-b48e-4c63-8211-3d0a5a6b92d1"
+  },
+  {
+   "key": "wm-st-lv-planter-r1",
+   "room": "living",
+   "model": "flux-2 1K i2i",
+   "tokens": 0,
+   "error": "STORAGE_LIMIT_EXCEEDED",
+   "mcp_error_id": "a6b1a732-f9c4-41ed-8373-7ddfa18e81c4"
+  },
+  {
+   "key": "wm-st-lv-coffee-table-r1",
+   "room": "living",
+   "model": "flux-2 1K i2i",
+   "tokens": 0,
+   "error": "STORAGE_LIMIT_EXCEEDED",
+   "mcp_error_id": "3dcaefcc-6188-46aa-9412-488c66f217a2"
+  },
+  {
+   "key": "wm-st-lv-basket-r1",
+   "room": "living",
+   "model": "flux-2 1K i2i",
+   "tokens": 0,
+   "error": "STORAGE_LIMIT_EXCEEDED",
+   "mcp_error_id": "a58864a1-d15d-4cde-8f0f-5a0e36bcfcd8"
+  },
+  {
+   "key": "wm-st-lv-magazine-holder-r1",
+   "room": "living",
+   "model": "flux-2 1K i2i",
+   "tokens": 0,
+   "error": "STORAGE_LIMIT_EXCEEDED",
+   "mcp_error_id": "5891c336-d893-4009-a10d-627b5c7d28dd"
+  },
+  {
+   "key": "wm-st-lv-bowl-r1",
+   "room": "living",
+   "model": "flux-2 1K i2i",
+   "tokens": 0,
+   "error": "STORAGE_LIMIT_EXCEEDED",
+   "mcp_error_id": "8112f6b1-1774-4381-84ad-585675919c83"
+  },
+  {
+   "key": "wm-st-lv-candle-holders-r1",
+   "room": "living",
+   "model": "flux-2 1K i2i",
+   "tokens": 0,
+   "error": "STORAGE_LIMIT_EXCEEDED",
+   "mcp_error_id": "e9efeb5f-4013-4119-ae62-a446ec7da2de"
+  },
+  {
+   "key": "wm-st-lv-framed-art-blank-r1",
+   "room": "living",
+   "model": "flux-2 1K t2i",
+   "tokens": 0,
+   "error": "STORAGE_LIMIT_EXCEEDED",
+   "mcp_error_id": "c4e68bef-6cc0-420e-82b2-8f1a17480d26"
+  },
+  {
+   "key": "wm-st-lv-curtains-r1b",
+   "room": "living",
+   "slot": "curtains",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "c6f99367-0c6b-45ea-8b97-312a6cccb714",
+   "date": "2026-12-01",
+   "verdict": "NOT USED"
+  },
+  {
+   "key": "wm-st-lv-floor-lamp-r1b",
+   "room": "living",
+   "slot": "floor-lamp",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "c1221624-12b9-45dd-a5b8-1c6cce260f91",
+   "date": "2026-12-01",
+   "verdict": "USED"
+  },
+  {
+   "key": "wm-st-lv-planter-r1b",
+   "room": "living",
+   "slot": "planter",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "f5c5040d-0580-48d2-bb9f-4e838cd1f5fd",
+   "date": "2026-12-01",
+   "verdict": "USED"
+  },
+  {
+   "key": "wm-st-lv-coffee-table-r1b",
+   "room": "living",
+   "slot": "coffee-table",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "3d2cd3e6-e0e2-4a50-bc3e-f0d5076caaf4",
+   "date": "2026-12-01",
+   "verdict": "USED"
+  },
+  {
+   "key": "wm-st-lv-basket-r1b",
+   "room": "living",
+   "slot": "basket",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "42c25421-440a-4c29-802c-bee49aaf1009",
+   "date": "2026-12-01",
+   "verdict": "USED"
+  },
+  {
+   "key": "wm-st-lv-magazine-holder-r1b",
+   "room": "living",
+   "slot": "magazine-holder",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "af7379df-2312-4359-99ec-40cac63d3204",
+   "date": "2026-12-01",
+   "verdict": "USED"
+  },
+  {
+   "key": "wm-st-lv-bowl-r1b",
+   "room": "living",
+   "slot": "bowl",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "91b43049-0e68-40d4-b53a-c990eb18d59c",
+   "date": "2026-12-01",
+   "verdict": "USED"
+  },
+  {
+   "key": "wm-st-lv-candle-holders-r1b",
+   "room": "living",
+   "slot": "candle-holders",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "0f1b71c9-c36a-420b-aaca-fb62458f309b",
+   "date": "2026-12-01",
+   "verdict": "NOT USED"
+  },
+  {
+   "key": "wm-st-lv-framed-art-r1b",
+   "room": "living",
+   "slot": "framed-art",
+   "model": "nano-banana-2 2K i2i (3 SKU refs, reference only)",
+   "tokens": 400,
+   "pid": "02a139a2-089e-4d0e-a3be-9208b738c41e",
+   "date": "2026-12-01",
+   "verdict": "USED"
+  },
+  {
+   "key": "wm-st-lv-matte-basket",
+   "room": "living",
+   "slot": "basket",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "4a1f550f-5ec4-40cd-b2fe-86a7c7b435f6",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-lv-matte-bowl",
+   "room": "living",
+   "slot": "bowl",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "8d93c943-1b9e-474a-b064-7012c7521bf1",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-lv-matte-coffee-table",
+   "room": "living",
+   "slot": "coffee-table",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "15a4a6df-91e4-4346-a4b7-a9b737d14886",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-lv-matte-floor-lamp",
+   "room": "living",
+   "slot": "floor-lamp",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "970a5eff-6f58-4b7f-b9a4-2471365508f6",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-lv-matte-magazine-holder",
+   "room": "living",
+   "slot": "magazine-holder",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "e516a674-b250-4c85-80d1-f7bae425327c",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-lv-matte-planter",
+   "room": "living",
+   "slot": "planter",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "86029edd-08de-4212-ab84-df6618e79705",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-lv-matte-framed-art",
+   "room": "living",
+   "slot": "framed-art",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "0d3d3905-3d7c-41c9-b79e-e0d9a92c778d",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-lv-curtains-r2",
+   "room": "living",
+   "slot": "curtains",
+   "model": "nano-banana-2 1K i2i (refs: fabric + S-fold heading)",
+   "tokens": 350,
+   "pid": "63622e64-e27c-447c-bb18-e45b5ff8feef",
+   "date": "2026-12-01",
+   "why": "r1b (flux-2): read as folded napkins, cool grey and opaque, not a sheer cream curtain",
+   "verdict": "USED"
+  },
+  {
+   "key": "wm-st-lv-candle-holders-r2",
+   "room": "living",
+   "slot": "candle-holders",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "b60bded2-d2ba-4772-82bb-1086e0c7e581",
+   "date": "2026-12-01",
+   "why": "r1b: the two holders not identical (a tall and a short model); the set is two 70x110",
+   "verdict": "NOT USED: the back holder larger than the front one (a 70x140 and a 70x110), the set is two identical 70x110"
+  },
+  {
+   "key": "wm-st-lv-matte-curtains",
+   "room": "living",
+   "slot": "curtains",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "23359e98-cbc0-45b2-b4fa-48c9335be080",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-lv-candle-holders-r3",
+   "room": "living",
+   "slot": "candle-holders",
+   "model": "nano-banana-2 1K i2i (SKU ref)",
+   "tokens": 350,
+   "pid": "9d5c0558-c020-4c0d-8a18-d037436f5752",
+   "date": "2026-12-01",
+   "why": "r1b and r2 (flux-2): the two holders not identical; last try, skipped and listed if it fails",
+   "verdict": "USED: two identical 70x110 holders; mirrored in code (the raw lit from the right, the house key is upper left)"
+  },
+  {
+   "key": "wm-st-lv-matte-candle-holders",
+   "room": "living",
+   "slot": "candle-holders",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "44699e55-3137-4376-a5f1-a11d61ffe791",
+   "date": "2026-12-01"
+  }
  ],
  "ready_to_resend": "the 9 living prompts are written (scratch: stills/prompts/living.json, built by stills/tools/prompts.py); the same idempotency keys can be resent once storage is free",
  "faithfulness_checked": {
@@ -31,5 +300,12 @@
   "magazine-holder-cj-gunmetal-leather-strap": "Orange small: gunmetal tubes, cognac straps",
   "bowl-cj-matte-black-bowl-20": "12style, one 8 in bowl"
  },
- "open": "framed-art: the proposal (2.3) sets the TL2356 prints into the blank frames in code from the SKU images, but this brief says supplier pixels never go in a still; needs the manager's call before that still is written"
+ "open": "resolved by the coordinator (2026-12-01): no supplier pixels in any still; the TL2356 prints rendered in var2 with the SKU photos as references only; skipped if not faithful",
+ "living": {
+  "stills": 9,
+  "tokens": 3800,
+  "round_cap": 3600,
+  "over_round_cap": 200,
+  "note": "3 retakes (curtains 1, candle holders 2) and 10 mattes; within the 28,800 cap"
+ }
 }

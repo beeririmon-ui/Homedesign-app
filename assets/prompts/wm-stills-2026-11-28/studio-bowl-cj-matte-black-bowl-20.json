@@ -1,0 +1,32 @@
+{
+ "asset_id": "wm-wheel-studio-bowl-cj-matte-black-bowl-20",
+ "variant": "bowl-cj-matte-black-bowl-20",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
+ "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md 3.1",
+ "jobs": [
+  {
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "91b43049-0e68-40d4-b53a-c990eb18d59c",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/img-7fb858b8b67ad2dac8d734259df68362-0-1796135084773-c75b4a52.jpg",
+   "input": "https://cf.cjdropshipping.com/64669a95-aa7a-4f8d-a2b9-68e971c9f5b6.jpg",
+   "idempotency_key": "wm-st-lv-bowl-r1b",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "8d93c943-1b9e-474a-b064-7012c7521bf1",
+    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-67eb451b91a101424c0a613a186d6332-1796135205873-1278a840.png"
+   },
+   "earlier": []
+  }
+ ],
+ "prompt": "Studio product photograph of one bowl exactly as in the reference image (same shape, colour and glaze): a round porcelain bowl 20 cm across and 8 cm tall, deep with gently rounded sides, a plain rim and a low foot ring; a smooth matte charcoal-black glaze inside and out. Only one bowl, not two views. It stands on the floor of the backdrop, empty, the rim and some of the inside visible from above. No dimension lines, no numbers. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (round 1: balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed to fill 0.72), then fix.py (colour), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still"
+}
