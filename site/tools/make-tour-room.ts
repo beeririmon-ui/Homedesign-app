@@ -679,6 +679,11 @@ for (const id of c.prints ?? []) {
   rights.push({ slot: id, card: s.card, usage_rights: typeof r === 'string' ? r : 'missing' });
 }
 const x1 = new Set([...rights.filter((r) => r.usage_rights !== 'confirmed').map((r) => r.slot), ...(c.avoid ? [c.avoid] : [])]);
+/** MOCK13.1 (PR1): a print or wall art: the config's `prints`, and every framed-art, framed-prints or gallery-art slot */
+const isPrint = (slot: string): boolean =>
+  (c.prints ?? []).includes(slot) ||
+  /^(framed-art|framed-prints|gallery-art)(-\d+)?$/.test(c.slots[slot]?.of ?? slot) ||
+  /^(framed-art|framed-prints|gallery-art)(-\d+)?$/.test(slot);
 
 // ---------- the shop's record of a card ----------
 type Shop = {
@@ -792,7 +797,10 @@ async function sheet(
 }
 
 /** MOCK12: a sheet's file name, page `n` (from 1): `cards`, `cards-2`, … (the first keeps MOCK4's name) */
-const pageName = (kind: 'cards' | 'studio', n: number) => (n === 1 ? kind : `${kind}-${n}`);
+const pageName = (kind: SheetKind, n: number) => (n === 1 ? kind : `${kind}-${n}`);
+/** MOCK13.1 (PR1): the studio pictures of prints and wall art sit on sheets of their own, which the share build
+ *  (HD_SHARE=1) never ships: no public close-up of a print before the seller's written rights */
+type SheetKind = 'cards' | 'studio' | 'studio-prints';
 
 // ---------- MOCK8 (FB20), MOCK12 (FB29): the studio pictures (assets/renders/wheel-studio/<style>/), of every product ----------
 type StudioRow = {
@@ -836,7 +844,11 @@ type CardOptions = {
   default_sku?: string;
 };
 type ItemOpt = { sku: string | null; skus: Set<string>; values: Record<string, string> };
-const words = (x: string) => x.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+const words = (x: string) =>
+  x
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
 /** a word of a value is in the name as itself, or as a number with its unit (`15` in the name for `15cm`, and back) */
 const sameWord = (w: string, t: string) => {
   if (w === t) return true;
@@ -998,12 +1010,12 @@ type Built = {
   shadowOf: Record<string, number[]>;
   /** MOCK8: the glows' regions, and the studio pictures' places on their sheets (by `<slot>:<n>`) */
   glows: Px[];
-  studio: { at: Record<string, SheetRef>; sheets: [number, number][] };
+  studio: { at: Record<string, SheetRef>; sheets: [number, number][]; prints: [number, number][] };
 };
 let built: Built;
 const others = order.filter((id) => !isWheel(id));
 const cached = existsSync(STAMP) ? read<{ stamp: string; built: Built }>(STAMP) : null;
-if (cached?.stamp === stamp && cached.built.cut && cached.built.atlas[WIDTHS.lo]?.wheels) built = cached.built;
+if (cached?.stamp === stamp && cached.built.cut && cached.built.atlas[WIDTHS.lo]?.wheels && cached.built.studio?.prints) built = cached.built;
 else {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
@@ -1195,30 +1207,32 @@ else {
   }
   // MOCK8 (FB20), MOCK12: the studio pictures, every product's that has one, on sheets of 2048 (the Artifact's file limit)
   const have = shownList.filter((s) => studioOf.get(s.key));
-  const spcs = await Promise.all(
-    have.map(async (s) => {
-      const { data, info } = await sharp(studioFile(studioOf.get(s.key)!))
-        .removeAlpha()
-        .resize({ width: STUDIO, height: STUDIO, fit: 'cover' })
-        .raw()
-        .toBuffer({ resolveWithObject: true });
-      return { data, w: info.width, h: info.height, ch: 3 as const };
-    }),
-  );
-  const sat = pack(spcs, 2048);
-  const studioSheets: [number, number][] = [];
-  for (let pg = 0; pg <= Math.max(-1, ...sat.map((a) => a.page)); pg++) {
-    const ss = await sheet(spcs, sat, pg, 3);
-    const meta = await ss.metadata();
-    studioSheets.push([meta.width!, meta.height!]);
-    await ss.webp({ quality: 88, effort: 5 }).toFile(join(OUT, `${pageName('studio', pg + 1)}.${STUDIO}.webp`));
+  const studioAt: Record<string, SheetRef> = {};
+  const studioSheets: Record<'studio' | 'studio-prints', [number, number][]> = { studio: [], 'studio-prints': [] };
+  for (const kind of ['studio', 'studio-prints'] as const) {
+    const group = have.filter((s) => isPrint(s.slot) === (kind === 'studio-prints'));
+    const spcs = await Promise.all(
+      group.map(async (s) => {
+        const { data, info } = await sharp(studioFile(studioOf.get(s.key)!))
+          .removeAlpha()
+          .resize({ width: STUDIO, height: STUDIO, fit: 'cover' })
+          .raw()
+          .toBuffer({ resolveWithObject: true });
+        return { data, w: info.width, h: info.height, ch: 3 as const };
+      }),
+    );
+    const sat = pack(spcs, 2048);
+    for (let pg = 0; pg <= Math.max(-1, ...sat.map((a) => a.page)); pg++) {
+      const ss = await sheet(spcs, sat, pg, 3);
+      const meta = await ss.metadata();
+      studioSheets[kind].push([meta.width!, meta.height!]);
+      await ss.webp({ quality: 88, effort: 5 }).toFile(join(OUT, `${pageName(kind, pg + 1)}.${STUDIO}.webp`));
+    }
+    group.forEach((s, i) => (studioAt[s.key] = [sat[i]!.page + 1, sat[i]!.x, sat[i]!.y, spcs[i]!.w, spcs[i]!.h]));
   }
   built = {
     glows: glowRects,
-    studio: {
-      at: Object.fromEntries(have.map((s, i) => [s.key, [sat[i]!.page + 1, sat[i]!.x, sat[i]!.y, spcs[i]!.w, spcs[i]!.h] as SheetRef])),
-      sheets: studioSheets,
-    },
+    studio: { at: studioAt, sheets: studioSheets.studio, prints: studioSheets['studio-prints'] },
     rects,
     alpha,
     area,
@@ -1266,7 +1280,7 @@ const depth = (id: string): number => {
   return +d.toFixed(3);
 };
 /** a picture on a sheet of the frame (a card, a studio picture): its file, its place and the sheet's size */
-const onSheet = (kind: 'cards' | 'studio', size: number, at: SheetRef, sheets: [number, number][]) => ({
+const onSheet = (kind: SheetKind, size: number, at: SheetRef, sheets: [number, number][]) => ({
   src: `${REL}/${pageName(kind, at[0])}.${size}`,
   w: at[3],
   h: at[4],
@@ -1300,7 +1314,13 @@ const option = (slot: string, n: number, product: string, card: string | null) =
     // MOCK8 (FB20): the option's studio picture (the product as sold), on the room's studio sheets; MOCK12 (FB29): every
     // product's, not the wheel's only. A print whose rights are not confirmed keeps its close-up in the preview (PR1)
     ...(st
-      ? { studio: { ...onSheet('studio', STUDIO, st, built.studio.sheets), source: 'studio' as const, ...(x1.has(slot) ? { preview_only: true } : {}) } }
+      ? {
+          studio: {
+            ...(isPrint(slot) ? onSheet('studio-prints', STUDIO, st, built.studio.prints) : onSheet('studio', STUDIO, st, built.studio.sheets)),
+            source: 'studio' as const,
+            ...(x1.has(slot) ? { preview_only: true } : {}),
+          },
+        }
       : {}),
   };
 };
@@ -1471,7 +1491,9 @@ writeFileSync(
     {
       frame: c.frame_id ?? c.room,
       excluded: [...excluded],
-      used: Object.fromEntries(shownList.map((s) => [s.key, { product: s.product, card: s.card, still: studioOf.get(s.key) ? stillKey(studioOf.get(s.key)!) : null }])),
+      used: Object.fromEntries(
+        shownList.map((s) => [s.key, { product: s.product, card: s.card, still: studioOf.get(s.key) ? stillKey(studioOf.get(s.key)!) : null }]),
+      ),
     },
     null,
     1,
@@ -1489,6 +1511,7 @@ const loFiles = [
   // the strip's pictures: the cards and (MOCK12) the studio pictures, the door waits for them
   ...built.cards.sheets.map((_, i) => `${pageName('cards', i + 1)}.${CARD}.webp`),
   ...built.studio.sheets.map((_, i) => `${pageName('studio', i + 1)}.${STUDIO}.webp`),
+  ...built.studio.prints.map((_, i) => `${pageName('studio-prints', i + 1)}.${STUDIO}.webp`),
 ];
 const held = slots.filter((s) => s.sale).map((s) => `${s.id} (${s.sale!.state})`);
 const unsold = slots.filter((s) => !s.fixed).flatMap((s) => s.options.filter((o) => !o.product_id).map((o) => `${s.id} ${o.position}`));

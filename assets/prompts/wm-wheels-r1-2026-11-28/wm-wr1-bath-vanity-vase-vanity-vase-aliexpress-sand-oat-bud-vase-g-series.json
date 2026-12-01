@@ -102,16 +102,16 @@
     ]
    }
   ],
-  "core_px": 6843,
+  "core_px": 7431,
   "core_bbox_canvas": [
    2113,
-   731,
-   2280,
-   929
+   730,
+   2279,
+   930
   ],
-  "alpha_px": 11375,
-  "alpha_255_px": 4395,
-  "shadow_px": 1581,
+  "alpha_px": 9714,
+  "alpha_255_px": 5223,
+  "shadow_px": 1466,
   "opts": {
    "zone": [
     2040,
@@ -121,15 +121,14 @@
    ],
    "influence": 12,
    "shadow_min": 0.8,
-   "mask_file": "rooms/bath/opt/b2-vase-g3-bmask.png",
+   "mask_file": "rooms/bath/opt/b2-vase-g3-tmask.png",
    "reveal": false,
    "solve_above": false,
-   "soften": 1.0,
+   "soften": 0.6,
    "fringe": [
     0,
-    2
+    1
    ],
-   "erode_core": 1,
    "refit": [
     {
      "bbox": [
@@ -149,11 +148,17 @@
   "fixes": [
    {
     "fix": "no shadow above the vase shoulder (canvas y < 831): the edit's blurred wall shadows of the branch read as grey smudges at x2-x3; the default casts none",
-    "shadow_px_before": 4692,
-    "removed_px": 3111
+    "shadow_px_before": 2322,
+    "removed_px": 856
    },
    {
-    "mask": "the whole olive branch the edit drew (green leaves, stems bridged: tools/branchmask.py), not a box that cut leaves; refit box widened with the same transform (x0.7236)"
+    "mask": "QA fix 2026-12-01: the body cut to its outline (no wall rim) and the pale ghost leaves left out (tools/tightmask.py); the whole branch, refit box widened with the same transform (x0.7236)"
+   },
+   {
+    "fix": "QA 2026-12-01: the branch alpha unmixed by darkness against the room (tools/leafalpha.py); pale pixels of the edit's own wall between the leaves get none",
+    "leaf_L": 38.3,
+    "branch_px_before": 3996,
+    "branch_px_after": 1608
    }
   ]
  },

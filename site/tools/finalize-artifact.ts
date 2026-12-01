@@ -128,8 +128,9 @@ for (const id of tourFrames) {
   for (const s of r.slots) {
     for (const o of s.options) {
       // MOCK13 (FB32): the cards (a layer trimmed out of the room) are shown nowhere any more: not shipped
-      // MOCK8 (FB20): the option's studio picture (the room's studio sheet)
-      if (o.studio) files.add(`${o.studio.src}.webp`);
+      // MOCK8 (FB20): the option's studio picture (the room's studio sheet); MOCK13.1 (PR1): never a print's in the share
+      // build (its sheets, `studio-prints`, stay out; the page's data has no reference to them there, web/vite.config.ts)
+      if (o.studio && !(SHARE && /\/studio-prints(-\d+)?\.\d+$/.test(o.studio.src))) files.add(`${o.studio.src}.webp`);
       // on the atlas pages (MOCK5: the sample's options too, on the sample pages), which are listed above
       if (s.atlas || s.atlas_opts) continue;
       files.add(`${s.src}/${o.position}.product.${lo}.webp`);

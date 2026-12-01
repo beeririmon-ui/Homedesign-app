@@ -1,18 +1,66 @@
 {
-  "note": "MOCK13.1 (2026-12-01): studio stills the site never shows, in any build (the Artifact, dist-share, the site), until they are shot again: QA docs/qa/qa-wheels-r1-stills-2026-12-01.json failed them. A line is `<room>/<slot>/<variant>` of assets/renders/wheel-studio/<style>/manifest.json; read by tools/make-tour-room.ts before it picks any product's still, so the product falls back to its clean name tile (and no other room borrows it). A still shot again comes back by removing its line; a line that names no still of the manifest stops the build (a typo must not let a still through).",
+  "note": "MOCK13.1 (2026-12-01): studio stills the site never shows, in any build (the Artifact, dist-share, the site), until they are shot again: QA docs/qa/qa-wheels-r1-stills-2026-12-01.json failed them, and more copies of supplier photos were found after it. The floor lamp, the cement planter and the dining pumpkin pendant were shot again (or matted) and are back. A line is `<room>/<slot>/<variant>` of assets/renders/wheel-studio/<style>/manifest.json; read by tools/make-tour-room.ts before it picks any product's still, so the product falls back to its clean name tile (and no other room borrows it). A still shot again comes back by removing its line; a line that names no still of the manifest stops the build (a typo must not let a still through). Prints are a rule of their own (PR1): every print or wall-art still sits on its own sheets (`studio-prints`), which the share build (HD_SHARE=1) never ships.",
   "qa": "docs/qa/qa-wheels-r1-stills-2026-12-01.json",
   "exclude": [
-    { "still": "work/framed-art/framed-art-aliexpress-misty-landscape-386242-work-08-30x40", "why": "supplier pixels: the listing print itself; a frame that is not sold" },
-    { "still": "work/framed-art/framed-art-aliexpress-misty-landscape-386242-work-01-30x40", "why": "supplier pixels: the listing print itself; a frame that is not sold" },
-    { "still": "work/framed-art/framed-art-aliexpress-misty-landscape-386242-work-02-30x40", "why": "supplier pixels: the listing print itself; a frame that is not sold" },
-    { "still": "living-room/floor-lamp/floor-lamp-cj-pleated-walnut-stem-158", "why": "supplier pixels: the SKU photo on a new backdrop" },
-    { "still": "living-room/planter/planter-cj-cement-ribbed-belly", "why": "supplier pixels: the SKU photo on a new backdrop" },
-    { "still": "living-room/magazine-holder/magazine-holder-cj-gunmetal-leather-strap", "why": "supplier pixels: the SKU photo on a new backdrop" },
-    { "still": "dining/floor-vase/floor-vase-cj-wabi-sabi-floor-vase-white", "why": "supplier pixels: the SKU photo on a new backdrop" },
-    { "still": "bath/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup", "why": "supplier pixels: the SKU photo on a new backdrop" },
-    { "still": "bath/bin/bin-cj-bent-walnut-round-swing-lid", "why": "supplier pixels: the SKU photo on a new backdrop" },
-    { "still": "bath/candle/candle-cj-ribbed-matte-ceramic-candle-cup-9", "why": "sold empty, shown with wax and a wick" },
-    { "still": "bath/reed-diffuser/reed-diffuser-cj-travertine-look-bamboo-lid-milktea", "why": "another shape and material than the SKU" },
-    { "still": "dining/dining-pendant/pendant-cj-silk-ribbed-pumpkin-40-50cm-warm-light", "why": "a halo of light on the backdrop" }
+    {
+      "still": "work/framed-art/framed-art-aliexpress-misty-landscape-386242-work-08-30x40",
+      "why": "supplier pixels: the listing print itself; a frame that is not sold"
+    },
+    {
+      "still": "work/framed-art/framed-art-aliexpress-misty-landscape-386242-work-01-30x40",
+      "why": "supplier pixels: the listing print itself; a frame that is not sold"
+    },
+    {
+      "still": "work/framed-art/framed-art-aliexpress-misty-landscape-386242-work-02-30x40",
+      "why": "supplier pixels: the listing print itself; a frame that is not sold"
+    },
+    {
+      "still": "living-room/magazine-holder/magazine-holder-cj-gunmetal-leather-strap",
+      "why": "supplier pixels: the SKU photo on a new backdrop"
+    },
+    {
+      "still": "dining/floor-vase/floor-vase-cj-wabi-sabi-floor-vase-white",
+      "why": "supplier pixels: the SKU photo on a new backdrop"
+    },
+    {
+      "still": "bath/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup",
+      "why": "supplier pixels: the SKU photo on a new backdrop"
+    },
+    {
+      "still": "bath/bin/bin-cj-bent-walnut-round-swing-lid",
+      "why": "supplier pixels: the SKU photo on a new backdrop"
+    },
+    {
+      "still": "bath/candle/candle-cj-ribbed-matte-ceramic-candle-cup-9",
+      "why": "sold empty, shown with wax and a wick"
+    },
+    {
+      "still": "bath/reed-diffuser/reed-diffuser-cj-travertine-look-bamboo-lid-milktea",
+      "why": "another shape and material than the SKU"
+    },
+    {
+      "still": "master/framed-art/framed-art-aliexpress-japandi-bare-branch-70x100-776445",
+      "why": "supplier pixels: a copy of the supplier photo (found after QA, the coordinator, 2026-12-01)"
+    },
+    {
+      "still": "master/open-shelf-ceramics/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+      "why": "supplier pixels: a copy of the supplier photo (found after QA, the coordinator, 2026-12-01)"
+    },
+    {
+      "still": "boy/framed-prints/framed-prints-cj-charcoal-flower-silhouette-set3-30x40-boy",
+      "why": "supplier pixels: a copy of the supplier photo (found after QA, the coordinator, 2026-12-01)"
+    },
+    {
+      "still": "boy/pen-cup/pen-cup-cj-walnut-beech-square-pen-cup-8x11-walnut",
+      "why": "supplier pixels: a copy of the supplier photo (found after QA, the coordinator, 2026-12-01)"
+    },
+    {
+      "still": "work/desk-vase/desk-vase-cj-faceted-cream",
+      "why": "supplier pixels: a copy of the supplier photo (found after QA, the coordinator, 2026-12-01)"
+    },
+    {
+      "still": "work/desk-organizer/desk-organizer-cj-cave-stone-pen-cup-8x11",
+      "why": "supplier pixels: a copy of the supplier photo (found after QA, the coordinator, 2026-12-01)"
+    }
   ]
 }

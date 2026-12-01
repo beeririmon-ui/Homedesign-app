@@ -116,6 +116,35 @@ function bundleGraph(): Plugin {
   };
 }
 
+/**
+ * MOCK13.1 (PR1: no public close-up of a print before the seller's written rights): in the share build no print or wall
+ * art has a studio picture. tools/make-tour-room.ts puts those on sheets of their own (`studio-prints`); here every
+ * reference to one (an option's `studio`, the product page's entry) leaves the room data before it is bundled, so the
+ * product shows its name; tools/finalize-artifact.ts never copies those sheets, and tools/check-artifact.ts fails on one.
+ */
+function sharePrintsOut(): Plugin {
+  const isData = (id: string) => /[\\/]\.generated[\\/](tour\.[^\\/]+|studio-by-product)\.json$/.test(id.replace(/\?.*$/, ''));
+  const onPrints = (v: unknown) => !!v && typeof v === 'object' && /\/studio-prints(-\d+)?\.\d+$/.test(String((v as { src?: unknown }).src ?? ''));
+  const strip = (x: unknown): void => {
+    if (Array.isArray(x)) x.forEach(strip);
+    else if (x && typeof x === 'object')
+      for (const [k, v] of Object.entries(x as Record<string, unknown>)) {
+        if (onPrints(v)) delete (x as Record<string, unknown>)[k];
+        else strip(v);
+      }
+  };
+  return {
+    name: 'hd-share-prints-out',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!isData(id)) return null;
+      const data: unknown = JSON.parse(code);
+      strip(data);
+      return { code: JSON.stringify(data), map: null };
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const artifact = mode === 'artifact';
   return {
@@ -182,6 +211,10 @@ export default defineConfig(({ mode }) => {
                 }) as Record<string, string>,
           },
         },
-    plugins: artifact ? [viteSingleFile({ removeViteModuleLoader: true })] : PUBLIC ? [bundleGraph(), withoutTestPages()] : [bundleGraph()],
+    plugins: artifact
+      ? [...(SHARE ? [sharePrintsOut()] : []), viteSingleFile({ removeViteModuleLoader: true })]
+      : PUBLIC
+        ? [bundleGraph(), withoutTestPages()]
+        : [bundleGraph()],
   };
 });

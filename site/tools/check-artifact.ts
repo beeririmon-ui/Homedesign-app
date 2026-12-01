@@ -55,10 +55,13 @@ for (const f of files) {
   check(/^media\/[A-Za-z0-9/._-]+\.webp$/.test(rel) || /^media\/tour\/(arrival|route|styles\/x)\/[A-Za-z0-9._-]+\.mp4$/.test(rel), `unexpected file: ${rel}`);
   // MOCK13 (FB34): the share build ships no supplier photo (IMG1)
   if (SHARE) check(!/^media\/products\//.test(rel), `a supplier photo in the share build: ${rel}`);
+  // MOCK13.1 (PR1): nor a studio sheet of prints
+  if (SHARE) check(!/\/studio-prints(-\d+)?\.\d+\.webp$/.test(rel), `a print's studio sheet in the share build: ${rel}`);
 }
 // MOCK13 (FB34): nor names one, nor carries a test page, a fixture or the temporary panel
 if (SHARE) {
   check(!/media\/products\/[^"'\s]+\.webp/.test(html), 'the share build names a supplier photo');
+  check(!/studio-prints/.test(html), "the share build names a print's studio sheet (PR1)");
   check(!/בקרה זמנית|העתקת דוח|fixture-wheel/.test(html), 'the share build carries the temporary panel or a fixture');
 }
 

@@ -73,9 +73,11 @@ describe.skipIf(!built)('MOCK12: the frames the build wrote', () => {
           if (o.studio) {
             expect(o.studio.source).toBe('studio');
             expect(o.studio.src, id).toMatch(
-              new RegExp(`^tour/${id === 'living-room' ? 'living-room/warm-modern/M0-W' : `${id}/warm-modern`}/studio(-\\d+)?\\.512$`),
+              new RegExp(`^tour/${id === 'living-room' ? 'living-room/warm-modern/M0-W' : `${id}/warm-modern`}/studio(-prints)?(-\\d+)?\\.512$`),
             );
             expect(o.studio.sprite).toHaveLength(4);
+            // MOCK13.1 (PR1): a print's on the sheets of prints (the share build leaves them out), every other on the rest
+            expect(/studio-prints/.test(o.studio.src), `${id} ${s.id}`).toBe(/^(framed-art|framed-prints|gallery-art)(-\\d+)?$/.test(s.id));
           }
     for (const [id, w] of [
       ['master', 'throw'],
@@ -84,6 +86,23 @@ describe.skipIf(!built)('MOCK12: the frames the build wrote', () => {
       ['living-room', 'cushions'],
     ] as const)
       expect(frames[id]!.slots.find((s) => s.id === w)!.options.every((o) => o.studio)).toBe(true);
+  });
+  it('MOCK13.1: no still of tools/studio-exclude.json is shown, in any frame (QA failed them: supplier pixels, another shape)', () => {
+    const excluded = new Set(
+      (JSON.parse(readFileSync(new URL('../../tools/studio-exclude.json', import.meta.url), 'utf8')) as { exclude: { still: string }[] }).exclude.map(
+        (x) => x.still,
+      ),
+    );
+    expect(excluded.size).toBeGreaterThan(0);
+    let shown = 0;
+    for (const f of FRAMES) {
+      const u = read<{ used: Record<string, { still: string | null }> }>(`studio-used.${f}.warm-modern.json`);
+      for (const [k, v] of Object.entries(u.used)) {
+        if (v.still) shown++;
+        expect(v.still && excluded.has(v.still) ? `${f} ${k} ${v.still}` : null).toBeNull();
+      }
+    }
+    expect(shown, 'most products have their still').toBeGreaterThan(100);
   });
   it('no product is shown outside the room by a card the room cuts', () => {
     let cut = 0;
