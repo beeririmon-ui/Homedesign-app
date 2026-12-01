@@ -12,15 +12,29 @@
   "type": "image-to-image",
   "resolution": "2K",
   "aspect_ratio": "16:9",
-  "idempotency_key": "wm-wr1-lv-vase-charcoal-e1-20261128",
-  "pid": "fcd1c5c6-d467-41ca-b277-6612879d27d2",
   "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/41c0b7dc-b82e-4a3c-8206-de3c88d39b55.png",
   "image_refs": [
-   "https://oss-cf.cjdropshipping.com/product/2026/02/22/00/b3a612e6-5115-4823-9a62-531484d9db5f_trans.jpeg",
-   "https://oss-cf.cjdropshipping.com/product/2026/02/22/00/6711e16a-89b0-44b4-9182-5882e7184734_trans.jpeg"
+   "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/082034f3-7f01-432b-8702-55464f310886.jpg"
   ],
-  "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-e65e8c981ddc8734d6015a1d32d635ae-0-1795870572848-9bc5b561.jpg",
-  "prompt": "Edit this photograph. Change ONLY the white vase standing on the stone window bench; nothing else changes. It becomes the tall vase in image 2 (Style B): a hand-thrown charcoal-black stoneware vase, 32 cm tall and 22 cm wide, a broad rounded shoulder that tapers down to a narrower foot, a small irregular slanted mouth, and fine vertical carved lines over its whole matte, slightly rough surface. The same dry branch stands in it as now. It stands upright in the same spot on the bench, as tall as the vase it replaces and a little wider, in front of the sheer curtain whose edge passes behind it. Light it with the room's own light: the low warm winter sun and the soft daylight from the window, with a soft contact shadow on the stone. Where the old vase was and the new one is not, the curtain, the window and the bench continue exactly as they are around it. Keep everything else exactly as it is, pixel for pixel: the curtain, the window, the bench, the armchair, the basket, the wall, the light and every shadow, the camera and the framing. Do not add anything else. The reference photos show the product only: ignore their rooms, text, the small cup and the other vases."
+  "idempotency_key": "wm-wr1-lv-vase-charcoal-e3-20261201",
+  "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, replace ONLY the white vase on the stone window bench with the vase from image 2: a charcoal-black hand-thrown stoneware vase, 32 cm tall and 22 cm wide, a tall upright barrel that is widest at a high rounded shoulder near the top and tapers slowly down to a narrower flat foot, a small slanted cut mouth on top, fine vertical carved lines, matte rough surface. Not round-bellied, no flared opening. Keep the same dry branch standing in it. Same spot and same height as the white vase, a little wider. Lit by the room's warm window light, with a soft contact shadow on the stone. Everything else in image 1 stays exactly the same.",
+  "pid": "1a3f6aad-bbec-48f0-8c26-11bfba0c2c79",
+  "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-b6f02e57bbfa08aaf7c8d707363d1a05-0-1796151052412-e4cfd73b.jpg",
+  "history": [
+   {
+    "job": "e1",
+    "pid": "fcd1c5c6-d467-41ca-b277-6612879d27d2",
+    "tokens": 400,
+    "rejected": "QA 2026-12-01: drew a Style C shape (a round belly and a flared mouth); Style B is sold"
+   },
+   {
+    "job": "e2",
+    "idempotency_key": "wm-wr1-lv-vase-charcoal-e2-20261201",
+    "pid": "3312d577-2217-4a46-8c03-5542bf6ea7be",
+    "tokens": 0,
+    "state": "timeout, refunded"
+   }
+  ]
  },
  "crop": [
   0,
@@ -34,56 +48,56 @@
  ],
  "sent_sha256": "e6ff8b5916a35430253dcb76e85e5ec8e95ebf7ef256c228df35c1ff81345fba",
  "registration": {
-  "matches": 567,
-  "inliers": 278,
-  "residual_px_median": 0.729,
-  "residual_px_p90": 1.256,
+  "matches": 528,
+  "inliers": 298,
+  "residual_px_median": 0.667,
+  "residual_px_p90": 1.28,
   "A": [
    [
-    0.930279,
-    0.000139,
-    -0.24312
+    0.930073,
+    -0.000236,
+    0.241354
    ],
    [
-    -0.000282,
-    0.928504,
-    6.554609
+    8.6e-05,
+    0.929923,
+    5.619355
    ]
   ],
   "tone_gain_offset": [
    [
-    0.9964,
-    -0.0164
+    1.0211,
+    -0.0249
    ],
    [
-    1.0033,
-    -0.0062
+    1.0226,
+    -0.018
    ],
    [
-    1.0069,
-    -0.0094
+    1.0241,
+    -0.0214
    ]
   ],
-  "unchanged_share": 0.947,
+  "unchanged_share": 0.955,
   "returned_px": [
    2752,
    1536
   ],
-  "mean_abs_diff_unchanged": 3.28
+  "mean_abs_diff_unchanged": 3.3
  },
  "cut": {
   "row": 3,
   "refit": [],
-  "core_px": 24018,
+  "core_px": 22237,
   "core_bbox_canvas": [
    147,
    889,
-   296,
-   1145
+   284,
+   1144
   ],
-  "alpha_px": 29953,
-  "alpha_255_px": 24399,
-  "shadow_px": 7862,
+  "alpha_px": 28147,
+  "alpha_255_px": 22748,
+  "shadow_px": 5089,
   "opts": {
    "zone": [
     90,
@@ -92,13 +106,16 @@
     1200
    ],
    "influence": 36,
-   "mask_file": "rooms/living/opt/lv-vase-charcoal-vmask.png",
+   "mask_file": "rooms/living/opt/lv-vase-charcoal3-vmask.png",
    "soften": 0.7
   },
-  "black_toe": {
-   "rule": "L* < 12 mapped to 10.4 + L*/12 x 1.6 (the plate p0.5 is 10.4)"
-  },
-  "shadow_cap": "darkening beyond 12 px of the vase capped at 0.14 (the foot cast shadow kept, soft)"
+  "code_fixes": {
+   "black_toe": {
+    "rule": "L* < 12 mapped to 10.4 + L*/12 x 1.5999999999999996 (the plate p0.5)",
+    "px": 7957
+   },
+   "shadow_cap": "darkening beyond 12 px of the product capped at 0.14"
+  }
  },
  "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the references and the settings are kept",
  "references_policy": "supplier photos are references only (var2 fetches the card URL); no supplier pixel is in a layer or a committed file"

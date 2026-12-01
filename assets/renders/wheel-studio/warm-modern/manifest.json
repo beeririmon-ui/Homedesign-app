@@ -11999,11 +11999,11 @@
       },
       "left": {
        "dL_p50": -0.7,
-       "dL_p99": 0.7
+       "dL_p99": 0.57
       },
       "right": {
        "dL_p50": -0.7,
-       "dL_p99": 0.57
+       "dL_p99": 0.7
       },
       "down": {
        "dL_p50": -5.36,
@@ -12089,9 +12089,16 @@
       },
       "max_inliers": 5
      }
+    },
+    "mirrored": {
+     "date": "2026-12-01",
+     "by": "frontend-dev (MOCK13.2)",
+     "why": "QA RSH-L1: the key light came from the right and the shadow fell left, the reverse of the set (studio key: soft, upper left). The walnut square box is symmetric, so a horizontal mirror is faithful.",
+     "how": "png mirrored pixel for pixel; webp re-made from it as every still: Lanczos to 512, quality 90, method 6 (reproduces the earlier webp byte for byte from the earlier png)",
+     "halo_by_side": "left and right swapped to match"
     }
    },
-   "note": "re-shoot 2026-12-01: text-only render (the earlier still kept the SKU photo's pixels)"
+   "note": "re-shoot 2026-12-01: text-only render (the earlier still kept the SKU photo's pixels); mirrored horizontally 2026-12-01 (QA RSH-L1, frontend-dev)"
   },
   {
    "variant": "bedding-cj-stripe-cotton-single-set-light-brown",
