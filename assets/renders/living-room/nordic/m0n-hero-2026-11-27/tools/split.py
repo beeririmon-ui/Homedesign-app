@@ -64,13 +64,18 @@ def main(hero_p, plate_p, masks_p, out):
     anyp = np.zeros((h, w), bool)
     for k, _ in ORDER:
         anyp |= M[k]
-    P8w, A, cc = register(P8, H8, ~dil(anyp, 60))
+    if os.environ.get("SPLIT_KEEP_BASE"):            # v2 (2026-12-01): the base is already the registered, relit plate of v1
+        P8w, A, cc = P8, np.float32([[1, 0, 0], [0, 1, 0]]), 1.0
+    else:
+        P8w, A, cc = register(P8, H8, ~dil(anyp, 60))
     H, P = H8.astype(np.float32) / 255, P8w.astype(np.float32) / 255
     room = ~dil(anyp, 2)
     # 1. the plate in the hero's light at a large scale (40 px, every room pixel): the zones' edges meet the base without a step.
     #    The lamps' broad wash is part of this relit base; their light layers keep the local pools and cones (below)
     wbig = room.astype(np.float32)
     Rbig = np.clip(nblur(H, wbig, 40.0) / np.maximum(nblur(P, wbig, 40.0), 1e-3), 0.70, 1.40)
+    if os.environ.get("SPLIT_KEEP_BASE"):
+        Rbig = np.ones_like(Rbig)
     P = P * Rbig
     P8w = np.clip(np.rint(P * 255), 0, 255).astype(np.uint8)
     # 2. what the products take (multiply) and the lamps give (screen), on the room's pixels only (a product's own pixels come from H
