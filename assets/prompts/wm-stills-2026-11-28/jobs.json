@@ -5,11 +5,11 @@
  "decision": "FB31 (2026-11-28): 72 stills, expected 23,040, cap 28,800",
  "estimate_tool": "var2_estimate_cost (2026-11-28): flux-2 1K i2i/t2i 250, flux-2 2K 480, nano-banana-2 1K i2i 350, nano-banana-2 2K i2i 400, remove-background 50",
  "cap": 28800,
- "tokens_total": 13600,
+ "tokens_total": 15050,
  "by_room": {
   "living": 4250,
   "dining": 5850,
-  "bath": 3500
+  "bath": 4950
  },
  "status": "living batch done (2026-12-01): 9 stills written and in the manifest; not QA'd; HD_PUBLIC=0 only. Next: kitchen, after the owner sees the living sheet.",
  "jobs": [
@@ -652,7 +652,8 @@
    "model": "flux-2 1K i2i",
    "tokens": 250,
    "pid": "ae792c40-b6ea-46f5-9a96-89b9ba76806c",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "verdict": "NOT USED: the stone perforated with light through holes; the SKU is a solid box lit at the top and bottom"
   },
   {
    "key": "wm-st-bt-shower-curtain-r1",
@@ -706,7 +707,8 @@
    "model": "flux-2 1K i2i",
    "tokens": 250,
    "pid": "dfd17540-61a0-4a8a-b690-1dc4aff32404",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "verdict": "NOT USED: open-topped, the swing lid missing"
   },
   {
    "key": "wm-st-bt-toilet-paper-stand-r1",
@@ -742,7 +744,8 @@
    "model": "flux-2 1K i2i",
    "tokens": 250,
    "pid": "8e5b0d9a-b277-437e-88a8-22828b85d17e",
-   "date": "2026-12-01"
+   "date": "2026-12-01",
+   "verdict": "USED (re-judged against the SKU bottle: pitted travertine-look)"
   },
   {
    "key": "wm-st-bt-toilet-brush-r1",
@@ -769,6 +772,163 @@
    "model": "remove-background",
    "tokens": 50,
    "pid": "492e3c12-f784-46ae-92ad-13086b478bf1",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-matte-shower-dispensers",
+   "room": "bath",
+   "slot": "shower-dispensers",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "74086395-a591-4774-ba33-44223a2b74e3",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-vanity-sconces-r2",
+   "room": "bath",
+   "slot": "vanity-sconces",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "96fc5144-d86c-43fe-92cc-f08b8f09258b",
+   "date": "2026-12-01",
+   "why": "NOT USED: the stone perforated with light through holes; the SKU is a solid box lit at the top and bottom"
+  },
+  {
+   "key": "wm-st-bt-matte-shower-curtain",
+   "room": "bath",
+   "slot": "shower-curtain",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "e9873443-33c1-40f7-a11b-9bf577208e1d",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-matte-storage-basket",
+   "room": "bath",
+   "slot": "storage-basket",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "7d652064-0876-4efc-95f7-5cd98ddd083a",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-matte-vanity-tray",
+   "room": "bath",
+   "slot": "vanity-tray",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "86a1c6af-73e5-41a0-8915-99e06b5ae3b4",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-matte-toothbrush-cup",
+   "room": "bath",
+   "slot": "toothbrush-cup",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "39e4f618-5396-434e-89be-75665b4a4ee8",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-matte-towel-ring",
+   "room": "bath",
+   "slot": "towel-ring",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "6b94b676-b197-47be-b6f3-42c9add0ca8a",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-bin-r2",
+   "room": "bath",
+   "slot": "bin",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "8311db9e-ea2d-4f42-b188-0c0d1f758267",
+   "date": "2026-12-01",
+   "why": "NOT USED: open-topped, the swing lid missing"
+  },
+  {
+   "key": "wm-st-bt-matte-toilet-paper-stand",
+   "room": "bath",
+   "slot": "toilet-paper-stand",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "b5bb9a4d-09e0-4814-acc9-62a1676e3338",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-matte-ledge-planter",
+   "room": "bath",
+   "slot": "ledge-planter",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "2191ab03-8276-45b5-b8fb-c1f4927f0de4",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-matte-candle",
+   "room": "bath",
+   "slot": "candle",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "c172ab3e-674c-48f1-bcdd-a68f462bf2b5",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-reed-diffuser-r2",
+   "room": "bath",
+   "slot": "reed-diffuser",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "8e2ac782-f81a-4a91-ac96-99f2182792aa",
+   "date": "2026-12-01",
+   "why": "NOT USED: veined travertine; the SKU bottle is cream with fine dark speckles",
+   "verdict": "NOT USED: bold terrazzo chips"
+  },
+  {
+   "key": "wm-st-bt-matte-toilet-brush",
+   "room": "bath",
+   "slot": "toilet-brush",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "ab6a951a-4557-4dbe-9e38-6b1f67724769",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-matte-hand-towel",
+   "room": "bath",
+   "slot": "hand-towel",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "03bb8c1d-f558-4fa1-8488-6a867949c86b",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-matte-reed-diffuser",
+   "room": "bath",
+   "slot": "reed-diffuser",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "01e04381-852e-48ce-b123-b61a15a1a596",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-matte-bin",
+   "room": "bath",
+   "slot": "bin",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "7bbb8562-83cd-4411-ae96-6b620b105cf0",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-bt-matte-vanity-sconces",
+   "room": "bath",
+   "slot": "vanity-sconces",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "48cbd5b8-da3a-4d57-8abb-7625d6cb2306",
    "date": "2026-12-01"
   }
  ],

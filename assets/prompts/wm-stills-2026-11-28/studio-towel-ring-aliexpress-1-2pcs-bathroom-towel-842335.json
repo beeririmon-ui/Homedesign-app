@@ -1,0 +1,31 @@
+{
+ "asset_id": "wm-wheel-studio-towel-ring-aliexpress-1-2pcs-bathroom-towel-842335",
+ "variant": "towel-ring-aliexpress-1-2pcs-bathroom-towel-842335",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
+ "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "b43e37ae-4785-4d7b-b180-c23d111d730c",
+   "share": "https://www.var2.ai/image/b43e37ae-4785-4d7b-b180-c23d111d730c",
+   "input": "https://ae01.alicdn.com/kf/Sc70529cb44dc4473b2564022f3f43d995.jpg (references only)",
+   "idempotency_key": "wm-st-bt-towel-ring-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "6b94b676-b197-47be-b6f3-42c9add0ca8a"
+   },
+   "earlier": []
+  }
+ ],
+ "prompt": "Studio product photograph of one towel ring exactly as in the reference image (style A3, matte black): a plain round ring of matte black metal about 16 cm across hanging from a short arm that comes 7.5 cm out from a small round wall base 5 cm across. It is mounted on the upright wall of the backdrop, empty, no towel; a soft short shadow of the ring falls on the wall to the lower right. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view about 35 degrees from the front, at the height of the product, so its distance from the wall and its wall fixing read; the product centred and filling about 70 percent of the frame's height, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still"
+}

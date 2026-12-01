@@ -1,0 +1,39 @@
+{
+ "asset_id": "wm-wheel-studio-vanity-sconces-aliexpress-wabi-sabi-yellow-marble-037853",
+ "variant": "vanity-sconces-aliexpress-wabi-sabi-yellow-marble-037853",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
+ "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "96fc5144-d86c-43fe-92cc-f08b8f09258b",
+   "share": "https://www.var2.ai/image/96fc5144-d86c-43fe-92cc-f08b8f09258b",
+   "input": "https://ae01.alicdn.com/kf/S8ef56b4e531f4bcb991e12624348ca3b8.jpg (references only)",
+   "idempotency_key": "wm-st-bt-vanity-sconces-r2",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "48cbd5b8-da3a-4d57-8abb-7625d6cb2306"
+   },
+   "earlier": [
+    {
+     "key": "wm-st-bt-vanity-sconces-r1",
+     "model": "flux-2 1K i2i",
+     "tokens": 250,
+     "pid": "ae792c40-b6ea-46f5-9a96-89b9ba76806c",
+     "verdict": "NOT USED: the stone perforated with light through holes; the SKU is a solid box lit at the top and bottom"
+    }
+   ]
+  }
+ ],
+ "prompt": "Studio product photograph of a pair of identical wall lights exactly as in the reference image (Style B; same shape, stone and finish): each a small upright rectangular box of solid natural travertine stone, about 15 cm tall, 10 cm wide and 8 cm deep, warm beige-yellow with its pitted porous texture and soft veining, the stone is solid and opaque, with no holes, no perforations and no cut-outs, and no light shines through it; the box is open only at the top and the bottom for the light, mounted flat to the wall with no visible bracket. The two lights are mounted side by side at the same height on the upright wall of a seamless warm off-white paper backdrop in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no texture, about 25 cm apart. They are switched on with only a small soft warm 2700 K glow just inside their open top and bottom edges, the backdrop evenly lit with no bright wash, beam, glow or halo spreading on it. One large soft key light from the upper left with gentle fill; a soft, short contact shadow of each lamp on the wall. Camera: a three-quarter view from the front-left, slightly above the lamps, so their fronts, their sides and their depth from the wall are visible; the pair centred and filling about 70 percent of the frame's width, both lamps whole in frame with clear empty backdrop margins on all sides. Premium interior catalogue product photograph, photorealistic, crisp true-to-life stone texture, accurate colours, neutral white balance. No props, no plants, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still"
+}
