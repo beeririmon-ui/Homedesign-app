@@ -38,6 +38,7 @@ npm run dev        # בונה קטלוג ומדיה זמנית, מאפס D1 מק
 | `npm run catalog:strict`          | קטלוג בכלל של פרודקשן: מוצר בלי `retail_ils` לא מוצג                                                                                              |
 | `npm run preview:artifact`        | בונה את `dist-artifact/` (ה-API מדומה בדפדפן) ובודק את חוזה ה-Artifact                                                                            |
 | `npm run screens:artifact`        | פותח את `dist-artifact` ב-Chromium ברוחב 1280 וברוחב 400, ושומר צילומים ב-`screens/`                                                              |
+| `npm run release`                 | השחרור: שתי הבניות ודף הניהול, הבדיקות, הסריקה ותוכנית הפרסום (`.generated/release-plan.json`). ראו "שחרור" למטה                                  |
 | `npm run test:page`               | עמוד הבדיקה בשפת המגזין: קטלוג הסלון ופינת האוכל, קידוד הפריימים הזמניים, וכתיבת `web/test/index.html`                                            |
 | `npm run screens:test-page`       | ראיות לעמוד הבדיקה (אחרי `npm run build`): צילומים ב-1280 וב-400, זמנים, ניגודיות ובדיקות קוד                                                     |
 | `npm run story`                   | שכבת הסיפור (`/story/`): תמחור מוצרי הפריימים בקוד האתר, קידוד הפריימים, וכתיבת `web/story/**` מ-`data/story/story.json` (`test:story` הוא כינוי) |
@@ -198,6 +199,20 @@ npm run dev        # בונה קטלוג ומדיה זמנית, מאפס D1 מק
 ## הנגן (G3.18, G6.9, 2026-11-03)
 
 `engine/sequence.ts`: קנה המידה של פריים הרצף 1.000 לאורך כל ההליכה (ה-`push` הוסר). הטעינה מראש של מעבר (`preloadTransition`) מביאה רק את הבתים הדחוסים (`Loader.fetch`); הפענוח רץ בחלון של עד 24 פריימים לפני ראש הניגון, בכיוון התנועה (`FrameWindow`), ומה שמאחור משוחרר. לפני שהמעבר מתחיל לנוע החלון הראשון כבר מפוענח (`SequencePlayer.prime`), כך שהפריים הראשון לא מחכה לפענוח.
+
+## שחרור (Release)
+
+פקודה אחת לכל פרסום, מאז FB36 (2026-12-01): `npm run release` כאן, או `python3.12 scripts/release.py` משורש הריפו.
+
+- **מה היא בונה:** את `dist-artifact/` (התצוגה המקדימה), את `dist-share/` (הגרסה לשיתוף) ואת דף הניהול (`studio/dist/`). כל תמונת ספק נלקחת מהמטמון ולא מהרשת.
+- **מה היא בודקת:**
+  - `check-artifact`, כולל PR1;
+  - רשימת ההחרגה;
+  - סריקה של כתובות ספק, בתים של תמונות ספק, מפתחות ופרטי הבעלים;
+  - ‏vitest וה-e2e של הסיור.
+- **מה היא כותבת:** את `.generated/release-plan.json`, עם `files` מוכן לכל פרסום, מול הרשימות שפורסמו (`published-files.json` כאן ובתיקייה `studio/`).
+- **אחרי הפרסום:** `python3.12 scripts/release.py refresh <preview|share|admin> --from-plan`.
+- **הפירוט:** הסקיל [`site-release`](../.claude/skills/site-release/SKILL.md).
 
 ## Artifact (תצוגה מקדימה לפרסום)
 

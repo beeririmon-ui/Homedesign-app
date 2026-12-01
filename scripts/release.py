@@ -337,7 +337,7 @@ def scan(names: list[str]) -> dict:
                 else:
                     supplier_photos += 1
             if name == "share" and SUPPLIER_PATH.search(path):
-                hit("print sheet (PR1)" if "studio-prints" in path else "supplier photo path", path, path)
+                hit("print sheet (PR1)" if "studio-prints" in path else "supplier photo path", "a shipped file", path)
             if not TEXT.search(path):
                 continue
             text = p.read_text(encoding="utf-8", errors="replace")
@@ -386,7 +386,7 @@ def scan(names: list[str]) -> dict:
 # the tests
 # ====================================================================================================================
 def tests() -> dict:
-    text = run("vitest", ["npx", "--no-install", "vitest", "run"], SITE)
+    text = re.sub(r"\x1b\[[0-9;]*m", "", run("vitest", ["npx", "--no-install", "vitest", "run"], SITE))
     m = re.search(r"Tests\s+(\d+) passed(?: \| (\d+) skipped)?(?: \((\d+)\))?", text)
     vitest = {"passed": int(m.group(1)) if m else None, "skipped": int(m.group(2) or 0) if m else None}
     run("web-build", ["npm", "run", "build", "-w", "@hd/web"], SITE, {"HD_OFFLINE": "1"})
@@ -627,6 +627,9 @@ def refresh(args: argparse.Namespace) -> int:
         e = plan["artifacts"].get(name)
         if not e:
             raise Fail(f"{rel(PLAN)} has no {name}")
+        if not e["publishes"]:
+            say(f"ok    {name}: the plan had nothing to publish; {rel(a['listing'])} is unchanged")
+            return 0
         if not old.get("sha256"):
             raise Fail(f"{name}: the tracked listing has no sha256 yet; refresh it once with --listing FILE")
         for path, digest in e["sha256"].items():  # the build must still be the one the plan was made from

@@ -2478,3 +2478,13 @@
     - frontend-dev: הבחירה נשמרת בין פריימים של אותו חדר (MB0 ו-MB1);
     - sourcing-agent: להעתיק ציוני מודרני חם מהגיליונות לכרטיסים, יחד עם CARD-L5.
   - **לבעלים:** WHEELS-R2, תקרה אחת של 22,300.
+- 2026-12-01 · render-agent · **נכתבו הסקילים `studio-stills` ו-`room-wheel`, ונוסף אינדקס כלים ב-`assets/renders/tools/README.md`** (0 טוקנים).
+  - **ההמשך, render-agent, 0 טוקנים:**
+    - מעתיק את כלי סבב 1 והצילומים (pixcheck וכו') מה-scratch לריפו, תחת `assets/renders/tools/wheel|stills/`;
+    - מוסיף ל-room.py את master-mb1, ‏dining-d2 ו-girl;
+    - רושם את צילומי FB29 ב-`assets/manifest.json`.
+  - **לפני סבב 2, frontend-dev:**
+    - כמה מניפסטים לכל פריים (סבב 1 + סבב 2);
+    - מניפסט נפרד ל-D2;
+    - שתי שורות בעמדה אחת (המנורות ב-MB1);
+    - שמירת הבחירה בין פריימים של אותו חדר.
