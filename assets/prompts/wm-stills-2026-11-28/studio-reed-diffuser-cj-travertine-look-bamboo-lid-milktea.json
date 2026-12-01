@@ -6,34 +6,65 @@
  "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
  "jobs": [
   {
-   "model": "flux-2 1K i2i",
+   "model": "flux-2 1K t2i",
    "tokens": 250,
-   "pid": "8e5b0d9a-b277-437e-88a8-22828b85d17e",
-   "share": "https://www.var2.ai/image/8e5b0d9a-b277-437e-88a8-22828b85d17e",
-   "input": "https://cf.cjdropshipping.com/quick/product/cfffe733-bcca-48c9-bdc0-d94db7490dd5.jpg (references only)",
-   "idempotency_key": "wm-st-bt-reed-diffuser-r1",
+   "pid": "95f0b2f1-8175-4c6b-9e3f-4c6b4f6f0cb6",
+   "share": "https://www.var2.ai/image/95f0b2f1-8175-4c6b-9e3f-4c6b4f6f0cb6",
+   "input": "none (text only)",
+   "idempotency_key": "wm-st-refix-reed-diffuser-t2i-r1",
    "matte": {
     "model": "remove-background",
     "tokens": 50,
-    "pid": "01e04381-852e-48ce-b123-b61a15a1a596"
+    "pid": "42cbedcb-db27-456d-91c1-7a252a7a868c"
    },
    "earlier": [
     {
-     "key": "wm-st-bt-reed-diffuser-r2",
      "model": "flux-2 1K i2i",
      "tokens": 250,
-     "pid": "8e2ac782-f81a-4a91-ac96-99f2182792aa",
-     "verdict": "NOT USED: bold terrazzo chips; r1 (pitted travertine-look) is the faithful one"
+     "pid": "8e5b0d9a-b277-437e-88a8-22828b85d17e",
+     "share": "https://www.var2.ai/image/8e5b0d9a-b277-437e-88a8-22828b85d17e",
+     "input": "https://cf.cjdropshipping.com/quick/product/cfffe733-bcca-48c9-bdc0-d94db7490dd5.jpg (references only)",
+     "idempotency_key": "wm-st-bt-reed-diffuser-r1",
+     "matte": {
+      "model": "remove-background",
+      "tokens": 50,
+      "pid": "01e04381-852e-48ce-b123-b61a15a1a596"
+     },
+     "earlier": [
+      {
+       "key": "wm-st-bt-reed-diffuser-r2",
+       "model": "flux-2 1K i2i",
+       "tokens": 250,
+       "pid": "8e2ac782-f81a-4a91-ac96-99f2182792aa",
+       "verdict": "NOT USED: bold terrazzo chips; r1 (pitted travertine-look) is the faithful one"
+      }
+     ],
+     "verdict": "NOT USED: supplier pixels or not faithful (QA 2026-12-01)"
     }
    ]
   }
  ],
- "prompt": "Studio product photograph of one diffuser bottle exactly as in the reference image (same shape, colour and finish): a straight cylinder vessel about 7 cm across and 12 cm tall in a travertine-look milk-tea stone finish, warm cream with fine darker speckles and small pores, matte, closed with a flat natural bamboo lid with a small hole in its centre. Only the bottle with its lid: no reed sticks, no liquid shown. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
- "seed": "not seedable (flux-2 / nano-banana-2)",
+ "prompt": "Studio product photograph of one diffuser vessel with its lid: a tall narrow straight-sided cylinder 7 cm across and 12 cm tall, about 1.7 times as tall as it is wide, with a flat base, in a travertine-look ceramic stone finish: warm pale yellow-cream milk-tea colour (about #E9DDBF) with fine darker speckles and small open pores and pits like travertine, matte; closed on top by a flat round natural bamboo lid exactly as wide as the vessel and about 1.2 cm thick, light honey bamboo with fine grain, with one small round hole near its centre. Only the vessel with its lid: no reed sticks, no liquid, no label. It stands upright on the floor of the backdrop. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2)",
  "settings": {
   "aspect_ratio": "1:1",
-  "resolution": "1K"
+  "resolution": "1K",
+  "type": "text-to-image"
  },
  "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
- "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still"
+ "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "rf__reed-diffuser.png",
+  "card": "reed-diffuser-cj-travertine-look-bamboo-lid-milktea",
+  "photos": 12,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "03.jpg",
+   "inliers": 4,
+   "ncc_hf": 0.004,
+   "scale": 0.786
+  },
+  "max_inliers": 4
+ },
+ "note": "re-shoot 2026-12-01 (QA: wrong shape): the SKU's tall narrow travertine-look cylinder with a flat bamboo lid and a hole; vessel only, no reeds"
 }

@@ -6050,19 +6050,19 @@
    "prompt_record": "assets/prompts/wm-stills-2026-11-28/studio-floor-vase-cj-wabi-sabi-floor-vase-white.json",
    "check": {
     "render_lab": [
-     81.6,
-     0.3,
-     3.2
+     72.1,
+     0.7,
+     3.5
     ],
     "sku_lab": [
      91.2,
      -0.0,
      3.3
     ],
-    "de00": 6.25,
-    "de00_exposure_matched": 0.4,
-    "exposure_k": 0.754,
-    "reference": "card dominant_hex #E9E6E0",
+    "de00": 13.05,
+    "de00_exposure_matched": 1.15,
+    "exposure_k": 0.555,
+    "reference": "card hex #E9E6E0",
     "spec_2_1": {
      "backdrop_lab": [
       91.9,
@@ -6071,26 +6071,26 @@
      ],
      "halo_by_side": {
       "up": {
-       "dL_p50": 0.0,
-       "dL_p99": 0.35
+       "dL_p50": -1.05,
+       "dL_p99": 0.0
       },
       "left": {
        "dL_p50": 0.0,
-       "dL_p99": 0.35
+       "dL_p99": 0.7
       },
       "right": {
-       "dL_p50": 0.0,
-       "dL_p99": 0.35
+       "dL_p50": -3.16,
+       "dL_p99": -1.1
       },
       "down": {
-       "dL_p50": -0.02,
+       "dL_p50": -8.1,
        "dL_p99": 0.35
       }
      },
-     "ring_px_lighter_1L": 3,
-     "edge_10_90_px": 1.55,
-     "product_rmax": 0.369,
-     "shadow_rmax": 0.393,
+     "ring_px_lighter_1L": 20,
+     "edge_10_90_px": 1.59,
+     "product_rmax": 0.366,
+     "shadow_rmax": 0.426,
      "fill": 0.721,
      "centre": [
       0.5,
@@ -6104,27 +6104,27 @@
      1.02,
      6.91
     ],
-    "ring_L_p99_before": 92.9,
-    "ring_L_p99_after": 92.6,
-    "ring_px_lighter_than_field_by_1L_before": 2100,
-    "ring_px_lighter_than_field_by_1L_after": 96,
-    "edge_band_px": 6034,
-    "scale": 0.9297,
+    "ring_L_p99_before": 95.49,
+    "ring_L_p99_after": 92.46,
+    "ring_px_lighter_than_field_by_1L_before": 19603,
+    "ring_px_lighter_than_field_by_1L_after": 36,
+    "edge_band_px": 5633,
+    "scale": 1.0458,
     "bbox_raw": [
-     269,
-     142,
-     726,
-     935
+     285,
+     173,
+     736,
+     878
     ],
     "gain": [
-     0.9448,
-     0.9248,
-     0.9573
+     1.0896,
+     1.1386,
+     1.2369
     ],
     "backdrop_lab": [
-     91.9,
+     91.89,
      1.02,
-     6.91
+     6.92
     ],
     "fill": 0.721,
     "centre_px": [
@@ -6132,8 +6132,8 @@
      512
     ],
     "touches_border": false,
-    "final_ring_px_lighter_than_field_by_1L": 3,
-    "raw": "floor-vase-r1.jpg",
+    "final_ring_px_lighter_than_field_by_1L": 11,
+    "raw": "floor-vase-t2i.jpg",
     "matte": "floor-vase-matte.png",
     "kind": "flat",
     "t_px": [
@@ -6143,28 +6143,39 @@
     "fix": {
      "fix": "colour toward the SKU / card colour",
      "spec": {
-      "L": [
-       50,
-       100
-      ],
-      "da": -5,
-      "db": -1.2
+      "ka": 0.3,
+      "kb": 0.45
      },
-     "px": 241319
+     "px": 286119
     },
     "defringe": {
      "defringe_px": {
-      "a": 728,
-      "b": 700
+      "a": 5,
+      "b": 184
      }
     },
     "flatten": {
-     "flatten_px": 288,
-     "max_lift": 5.07
+     "flatten_px": 40369,
+     "max_lift": 7.55
     },
-    "round": "stills 2026-12-01",
-    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
-   }
+    "round": "stills re-shoot 2026-12-01 (owner-approved; QA qa-wheels-r1-stills)",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "rf__floor-vase.png",
+      "card": "floor-vase-cj-wabi-sabi-floor-vase-white",
+      "photos": 4,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "02.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 3
+     }
+    }
+   },
+   "note": "re-shoot 2026-12-01: text-only render; the creases are a little sharper and more paper-like than the SKU photo's soft folds"
   },
   {
    "variant": "table-runner-aliexpress-french-linen-stonewash-40x140",
@@ -7647,19 +7658,19 @@
    "prompt_record": "assets/prompts/wm-stills-2026-11-28/studio-toothbrush-cup-cj-silver-travertine-cup.json",
    "check": {
     "render_lab": [
-     79.7,
-     0.6,
-     7.5
+     73.6,
+     2.4,
+     10.3
     ],
     "sku_lab": [
      80.4,
      0.5,
      7.5
     ],
-    "de00": 0.5,
-    "de00_exposure_matched": 0.31,
-    "exposure_k": 0.978,
-    "reference": "card dominant_hex #CFC7BA",
+    "de00": 5.77,
+    "de00_exposure_matched": 3.25,
+    "exposure_k": 0.802,
+    "reference": "card hex #CFC7BA",
     "spec_2_1": {
      "backdrop_lab": [
       91.9,
@@ -7668,26 +7679,26 @@
      ],
      "halo_by_side": {
       "up": {
-       "dL_p50": 0.0,
-       "dL_p99": 0.7
+       "dL_p50": -1.05,
+       "dL_p99": -0.35
       },
       "left": {
-       "dL_p50": -0.02,
-       "dL_p99": 0.7
+       "dL_p50": -0.35,
+       "dL_p99": 0.68
       },
       "right": {
-       "dL_p50": 0.0,
-       "dL_p99": 0.7
+       "dL_p50": -3.59,
+       "dL_p99": -1.03
       },
       "down": {
-       "dL_p50": -5.69,
-       "dL_p99": -1.05
+       "dL_p50": -13.9,
+       "dL_p99": 0.35
       }
      },
-     "ring_px_lighter_1L": 39,
-     "edge_10_90_px": 1.91,
-     "product_rmax": 0.404,
-     "shadow_rmax": 0.432,
+     "ring_px_lighter_1L": 15,
+     "edge_10_90_px": 1.74,
+     "product_rmax": 0.419,
+     "shadow_rmax": 0.458,
      "fill": 0.721,
      "centre": [
       0.5,
@@ -7701,25 +7712,25 @@
      1.02,
      6.91
     ],
-    "ring_L_p99_before": 93.63,
-    "ring_L_p99_after": 92.6,
-    "ring_px_lighter_than_field_by_1L_before": 17694,
-    "ring_px_lighter_than_field_by_1L_after": 63,
-    "edge_band_px": 5782,
-    "scale": 1.1308,
+    "ring_L_p99_before": 95.01,
+    "ring_L_p99_after": 92.43,
+    "ring_px_lighter_than_field_by_1L_before": 6766,
+    "ring_px_lighter_than_field_by_1L_after": 19,
+    "edge_band_px": 6232,
+    "scale": 1.112,
     "bbox_raw": [
-     299,
-     254,
-     713,
-     906
+     261,
+     195,
+     765,
+     858
     ],
     "gain": [
-     0.8785,
-     0.8824,
-     0.9197
+     1.1448,
+     1.0928,
+     1.073
     ],
     "backdrop_lab": [
-     91.9,
+     91.89,
      1.02,
      6.92
     ],
@@ -7729,35 +7740,42 @@
      512
     ],
     "touches_border": false,
-    "final_ring_px_lighter_than_field_by_1L": 30,
-    "raw": "toothbrush-cup-r1.jpg",
+    "final_ring_px_lighter_than_field_by_1L": 16,
+    "raw": "toothbrush-cup-t2i.jpg",
     "matte": "toothbrush-cup-matte.png",
     "kind": "flat",
     "t_px": [
      10,
      70
     ],
-    "fix": {
-     "fix": "colour toward the SKU / card colour",
-     "spec": {
-      "da": -5.5,
-      "db": -2
-     },
-     "px": 329718
-    },
     "defringe": {
      "defringe_px": {
-      "a": 480,
-      "b": 1651
+      "a": 389,
+      "b": 1033
      }
     },
     "flatten": {
-     "flatten_px": 14082,
-     "max_lift": 10.25
+     "flatten_px": 48341,
+     "max_lift": 6.4
     },
-    "round": "stills 2026-12-01",
-    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
-   }
+    "round": "stills re-shoot 2026-12-01 (owner-approved; QA qa-wheels-r1-stills)",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "rf__toothbrush-cup.png",
+      "card": "toothbrush-cup-cj-silver-travertine-cup",
+      "photos": 5,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "05.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 4
+     }
+    }
+   },
+   "note": "re-shoot 2026-12-01: text-only render; the travertine reads banded where the SKU photo is more mottled"
   },
   {
    "variant": "towel-ring-aliexpress-1-2pcs-bathroom-towel-842335",
@@ -8299,19 +8317,19 @@
    "prompt_record": "assets/prompts/wm-stills-2026-11-28/studio-candle-cj-ribbed-matte-ceramic-candle-cup-9.json",
    "check": {
     "render_lab": [
-     89.3,
-     0.0,
-     3.4
+     70.8,
+     0.4,
+     3.0
     ],
     "sku_lab": [
      92.3,
      -0.0,
      3.3
     ],
-    "de00": 1.88,
-    "de00_exposure_matched": 0.38,
-    "exposure_k": 0.919,
-    "reference": "card dominant_hex #ECE9E3",
+    "de00": 14.67,
+    "de00_exposure_matched": 0.81,
+    "exposure_k": 0.515,
+    "reference": "card hex #ECE9E3",
     "spec_2_1": {
      "backdrop_lab": [
       91.9,
@@ -8320,26 +8338,26 @@
      ],
      "halo_by_side": {
       "up": {
-       "dL_p50": -1.05,
-       "dL_p99": -0.7
+       "dL_p50": -1.03,
+       "dL_p99": 0.35
       },
       "left": {
-       "dL_p50": -1.13,
-       "dL_p99": -0.8
+       "dL_p50": 0.0,
+       "dL_p99": 0.7
       },
       "right": {
-       "dL_p50": -1.05,
-       "dL_p99": 0.43
+       "dL_p50": -2.53,
+       "dL_p99": -1.03
       },
       "down": {
-       "dL_p50": -19.06,
+       "dL_p50": -34.89,
        "dL_p99": 0.35
       }
      },
-     "ring_px_lighter_1L": 14,
-     "edge_10_90_px": 1.7,
-     "product_rmax": 0.4,
-     "shadow_rmax": 0.461,
+     "ring_px_lighter_1L": 20,
+     "edge_10_90_px": 1.51,
+     "product_rmax": 0.414,
+     "shadow_rmax": 0.476,
      "fill": 0.68,
      "centre": [
       0.5,
@@ -8353,27 +8371,27 @@
      1.02,
      6.91
     ],
-    "ring_L_p99_before": 96.2,
-    "ring_L_p99_after": 92.43,
-    "ring_px_lighter_than_field_by_1L_before": 9622,
-    "ring_px_lighter_than_field_by_1L_after": 18,
-    "edge_band_px": 5123,
-    "scale": 1.2777,
+    "ring_L_p99_before": 94.05,
+    "ring_L_p99_after": 92.59,
+    "ring_px_lighter_than_field_by_1L_before": 18711,
+    "ring_px_lighter_than_field_by_1L_after": 38,
+    "edge_band_px": 5465,
+    "scale": 1.2281,
     "bbox_raw": [
-     283,
-     265,
-     746,
-     810
+     255,
+     233,
+     768,
+     800
     ],
     "gain": [
-     1.3655,
-     1.5144,
-     1.8041
+     0.9108,
+     0.8824,
+     0.8928
     ],
     "backdrop_lab": [
      91.89,
      1.02,
-     6.91
+     6.92
     ],
     "fill": 0.68,
     "centre_px": [
@@ -8381,8 +8399,8 @@
      512
     ],
     "touches_border": false,
-    "final_ring_px_lighter_than_field_by_1L": 16,
-    "raw": "candle-r1.jpg",
+    "final_ring_px_lighter_than_field_by_1L": 84,
+    "raw": "candle-t2i.jpg",
     "matte": "candle-matte.png",
     "kind": "flat",
     "t_px": [
@@ -8392,29 +8410,39 @@
     "fix": {
      "fix": "colour toward the SKU / card colour",
      "spec": {
-      "L": [
-       60,
-       100
-      ],
-      "da": -1.5,
-      "db": -6
+      "ka": 0.2,
+      "kb": 0.3
      },
-     "px": 344723
+     "px": 375083
     },
     "defringe": {
      "defringe_px": {
-      "a": 135,
-      "b": 2357
+      "a": 57,
+      "b": 398
      }
     },
     "flatten": {
-     "flatten_px": 102381,
-     "max_lift": 43.46
+     "flatten_px": 30635,
+     "max_lift": 6.19
     },
-    "round": "stills 2026-12-01",
-    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
+    "round": "stills re-shoot 2026-12-01 (owner-approved; QA qa-wheels-r1-stills)",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "rf__candle.png",
+      "card": "candle-cj-ribbed-matte-ceramic-candle-cup-9",
+      "photos": 6,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "06.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 3
+     }
+    }
    },
-   "note": "sold empty (without wax): the plain cream wax is shown and not included (\"לא כלול\")"
+   "note": "re-shoot 2026-12-01 (QA: sold empty): shown empty, no wax and no wick"
   },
   {
    "variant": "reed-diffuser-cj-travertine-look-bamboo-lid-milktea",
@@ -8437,19 +8465,19 @@
    "prompt_record": "assets/prompts/wm-stills-2026-11-28/studio-reed-diffuser-cj-travertine-look-bamboo-lid-milktea.json",
    "check": {
     "render_lab": [
-     80.7,
-     -0.8,
-     16.3
+     76.6,
+     0.6,
+     15.7
     ],
     "sku_lab": [
      88.2,
      -0.7,
      16.2
     ],
-    "de00": 4.96,
-    "de00_exposure_matched": 0.75,
-    "exposure_k": 0.799,
-    "reference": "card dominant_hex #E9DDBF",
+    "de00": 8.0,
+    "de00_exposure_matched": 1.64,
+    "exposure_k": 0.702,
+    "reference": "card hex #E9DDBF",
     "spec_2_1": {
      "backdrop_lab": [
       91.9,
@@ -8458,26 +8486,26 @@
      ],
      "halo_by_side": {
       "up": {
-       "dL_p50": -1.05,
-       "dL_p99": 0.0
-      },
-      "left": {
        "dL_p50": -0.35,
        "dL_p99": 0.68
       },
+      "left": {
+       "dL_p50": -0.02,
+       "dL_p99": 0.7
+      },
       "right": {
-       "dL_p50": -4.9,
-       "dL_p99": 0.35
+       "dL_p50": -0.35,
+       "dL_p99": 0.68
       },
       "down": {
-       "dL_p50": -9.25,
+       "dL_p50": -1.05,
        "dL_p99": 0.35
       }
      },
-     "ring_px_lighter_1L": 14,
-     "edge_10_90_px": 1.39,
-     "product_rmax": 0.41,
-     "shadow_rmax": 0.474,
+     "ring_px_lighter_1L": 25,
+     "edge_10_90_px": 1.3,
+     "product_rmax": 0.375,
+     "shadow_rmax": 0.422,
      "fill": 0.721,
      "centre": [
       0.5,
@@ -8491,27 +8519,27 @@
      1.02,
      6.91
     ],
-    "ring_L_p99_before": 95.29,
-    "ring_L_p99_after": 92.43,
-    "ring_px_lighter_than_field_by_1L_before": 12630,
-    "ring_px_lighter_than_field_by_1L_after": 26,
-    "edge_band_px": 5092,
-    "scale": 1.3308,
+    "ring_L_p99_before": 96.17,
+    "ring_L_p99_after": 92.59,
+    "ring_px_lighter_than_field_by_1L_before": 18808,
+    "ring_px_lighter_than_field_by_1L_after": 47,
+    "edge_band_px": 5961,
+    "scale": 1.0169,
     "bbox_raw": [
-     311,
-     285,
-     729,
-     839
+     324,
+     159,
+     698,
+     884
     ],
     "gain": [
-     1.3366,
-     1.3076,
-     1.2945
+     1.0183,
+     0.9797,
+     0.977
     ],
     "backdrop_lab": [
-     91.89,
+     91.9,
      1.02,
-     6.92
+     6.95
     ],
     "fill": 0.721,
     "centre_px": [
@@ -8519,8 +8547,8 @@
      512
     ],
     "touches_border": false,
-    "final_ring_px_lighter_than_field_by_1L": 44,
-    "raw": "reed-diffuser-r1.jpg",
+    "final_ring_px_lighter_than_field_by_1L": 19,
+    "raw": "reed-diffuser-t2i.jpg",
     "matte": "reed-diffuser-matte.png",
     "kind": "flat",
     "t_px": [
@@ -8531,27 +8559,43 @@
      "fix": "colour toward the SKU / card colour",
      "spec": {
       "L": [
-       50,
+       72,
        100
       ],
-      "da": -4.5,
-      "db": -5.6
+      "ka": 0.1,
+      "kb": 0.5
      },
-     "px": 375392
+     "px": 190476
     },
     "defringe": {
      "defringe_px": {
-      "a": 579,
-      "b": 2885
+      "a": 341,
+      "b": 2125
      }
     },
     "flatten": {
-     "flatten_px": 59059,
-     "max_lift": 6.6
+     "flatten_px": 20582,
+     "max_lift": 4.25
     },
-    "round": "stills 2026-12-01",
-    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
-   }
+    "round": "stills re-shoot 2026-12-01 (owner-approved; QA qa-wheels-r1-stills)",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "rf__reed-diffuser.png",
+      "card": "reed-diffuser-cj-travertine-look-bamboo-lid-milktea",
+      "photos": 12,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "03.jpg",
+       "inliers": 4,
+       "ncc_hf": 0.004,
+       "scale": 0.786
+      },
+      "max_inliers": 4
+     }
+    }
+   },
+   "note": "re-shoot 2026-12-01 (QA: wrong shape): the SKU's tall narrow travertine-look cylinder with a flat bamboo lid and a hole; vessel only, no reeds"
   },
   {
    "variant": "toilet-brush-cj-fluted-ceramic-holder-black-handle",
@@ -11929,19 +11973,19 @@
    "prompt_record": "assets/prompts/wm-stills-2026-11-28/studio-pen-cup-cj-walnut-beech-square-pen-cup-8x11-walnut.json",
    "check": {
     "render_lab": [
-     50.4,
-     13.2,
-     18.7
+     31.4,
+     11.5,
+     15.3
     ],
     "sku_lab": [
      29.9,
      10.8,
      15.0
     ],
-    "de00": 18.17,
-    "de00_exposure_matched": 1.93,
-    "exposure_k": 3.017,
-    "reference": "card dominant_hex #5E4030",
+    "de00": 1.24,
+    "de00_exposure_matched": 0.54,
+    "exposure_k": 1.097,
+    "reference": "card hex #5E4030",
     "spec_2_1": {
      "backdrop_lab": [
       91.9,
@@ -11950,26 +11994,26 @@
      ],
      "halo_by_side": {
       "up": {
-       "dL_p50": -0.35,
-       "dL_p99": 0.68
-      },
-      "left": {
        "dL_p50": 0.0,
        "dL_p99": 0.7
       },
+      "left": {
+       "dL_p50": -0.7,
+       "dL_p99": 0.7
+      },
       "right": {
-       "dL_p50": -1.75,
-       "dL_p99": 0.0
+       "dL_p50": -0.7,
+       "dL_p99": 0.57
       },
       "down": {
-       "dL_p50": -4.19,
-       "dL_p99": -0.35
+       "dL_p50": -5.36,
+       "dL_p99": -1.51
       }
      },
-     "ring_px_lighter_1L": 13,
-     "edge_10_90_px": 1.67,
-     "product_rmax": 0.434,
-     "shadow_rmax": 0.462,
+     "ring_px_lighter_1L": 61,
+     "edge_10_90_px": 1.5,
+     "product_rmax": 0.446,
+     "shadow_rmax": 0.465,
      "fill": 0.721,
      "centre": [
       0.5,
@@ -11983,22 +12027,22 @@
      1.02,
      6.91
     ],
-    "ring_L_p99_before": 94.09,
-    "ring_L_p99_after": 92.46,
-    "ring_px_lighter_than_field_by_1L_before": 4966,
-    "ring_px_lighter_than_field_by_1L_after": 28,
-    "edge_band_px": 6415,
-    "scale": 1.1054,
+    "ring_L_p99_before": 94.66,
+    "ring_L_p99_after": 92.59,
+    "ring_px_lighter_than_field_by_1L_before": 36861,
+    "ring_px_lighter_than_field_by_1L_after": 61,
+    "edge_band_px": 6476,
+    "scale": 1.1291,
     "bbox_raw": [
-     256,
-     178,
-     766,
-     845
+     212,
+     220,
+     826,
+     873
     ],
     "gain": [
-     0.9361,
-     0.999,
-     1.12
+     0.9275,
+     0.9161,
+     0.9197
     ],
     "backdrop_lab": [
      91.89,
@@ -12011,8 +12055,8 @@
      512
     ],
     "touches_border": false,
-    "final_ring_px_lighter_than_field_by_1L": 12,
-    "raw": "pen-cup-r1.jpg",
+    "final_ring_px_lighter_than_field_by_1L": 84,
+    "raw": "pen-cup-t2i.jpg",
     "matte": "pen-cup-matte.png",
     "kind": "flat",
     "t_px": [
@@ -12021,17 +12065,33 @@
     ],
     "defringe": {
      "defringe_px": {
-      "a": 3361,
-      "b": 3238
+      "a": 2888,
+      "b": 2712
      }
     },
     "flatten": {
-     "flatten_px": 9235,
-     "max_lift": 2.68
+     "flatten_px": 29506,
+     "max_lift": 45.08
     },
-    "round": "stills 2026-12-01",
-    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
-   }
+    "round": "stills re-shoot 2026-12-01 (owner-approved; QA qa-wheels-r1-stills)",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "rf__pen-cup.png",
+      "card": "pen-cup-cj-walnut-beech-square-pen-cup-8x11",
+      "photos": 11,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "02.jpg",
+       "inliers": 4,
+       "ncc_hf": 0.006,
+       "scale": 0.77
+      },
+      "max_inliers": 5
+     }
+    }
+   },
+   "note": "re-shoot 2026-12-01: text-only render (the earlier still kept the SKU photo's pixels)"
   },
   {
    "variant": "bedding-cj-stripe-cotton-single-set-light-brown",
@@ -13902,6 +13962,19 @@
     "pendant-cj-silk-ribbed-pumpkin-40-50cm-warm-light"
    ],
    "tokens_total_so_far": 28500,
+   "status": "not QA'd; HD_PUBLIC=0 only"
+  },
+  {
+   "round": "stills re-shoot 2026-12-01",
+   "approved": "owner (מאושר)",
+   "replaced": [
+    "floor-vase-cj-wabi-sabi-floor-vase-white",
+    "toothbrush-cup-cj-silver-travertine-cup",
+    "reed-diffuser-cj-travertine-look-bamboo-lid-milktea",
+    "candle-cj-ribbed-matte-ceramic-candle-cup-9",
+    "pen-cup-cj-walnut-beech-square-pen-cup-8x11-walnut"
+   ],
+   "tokens_total_so_far": 32200,
    "status": "not QA'd; HD_PUBLIC=0 only"
   }
  ],

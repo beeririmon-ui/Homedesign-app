@@ -6,26 +6,57 @@
  "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
  "jobs": [
   {
-   "model": "flux-2 1K i2i",
+   "model": "flux-2 1K t2i",
    "tokens": 250,
-   "pid": "451a0f9d-76eb-48d5-82bc-9d1f1ed9ba5e",
-   "share": "https://www.var2.ai/image/451a0f9d-76eb-48d5-82bc-9d1f1ed9ba5e",
-   "input": "https://cf.cjdropshipping.com/quick/product/f4ff1d23-182b-4701-b4bb-623029203f4a.jpg (references only)",
-   "idempotency_key": "wm-st-by-pen-cup-walnut-r1",
+   "pid": "f09044d9-4f63-4e34-84b2-2370d1886ff2",
+   "share": "https://www.var2.ai/image/f09044d9-4f63-4e34-84b2-2370d1886ff2",
+   "input": "none (text only)",
+   "idempotency_key": "wm-st-refix-pen-cup-t2i-r1",
    "matte": {
     "model": "remove-background",
     "tokens": 50,
-    "pid": null
+    "pid": "f5d1b61e-8cad-4df2-98e1-df13a70a97f4"
    },
-   "earlier": []
+   "earlier": [
+    {
+     "model": "flux-2 1K i2i",
+     "tokens": 250,
+     "pid": "451a0f9d-76eb-48d5-82bc-9d1f1ed9ba5e",
+     "share": "https://www.var2.ai/image/451a0f9d-76eb-48d5-82bc-9d1f1ed9ba5e",
+     "input": "https://cf.cjdropshipping.com/quick/product/f4ff1d23-182b-4701-b4bb-623029203f4a.jpg (references only)",
+     "idempotency_key": "wm-st-by-pen-cup-walnut-r1",
+     "matte": {
+      "model": "remove-background",
+      "tokens": 50,
+      "pid": null
+     },
+     "earlier": [],
+     "verdict": "NOT USED: supplier pixels or not faithful (QA 2026-12-01)"
+    }
+   ]
   }
  ],
- "prompt": "Studio product photograph of one pen cup exactly as in the reference image (same shape, wood and finish): a square box of solid black walnut 8 x 8 cm and 11 cm tall with straight sides and plain corners, dark chocolate walnut with straight grain and lighter streaks, oiled matte; empty. No text, no dimension lines. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
- "seed": "not seedable (flux-2 / nano-banana-2)",
+ "prompt": "Studio product photograph of one desk pen cup: an open square box of solid black walnut, 8 x 8 cm and 11 cm tall, straight sides with slightly rounded vertical corners, thick walls about 8 mm and a flat sanded top edge; dark chocolate walnut (about #5E4030) with straight vertical grain, some lighter sapwood streaks and soft figure, oiled matte. It stands upright on the floor of the backdrop, empty: no pens; from above you see down into its square opening. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2)",
  "settings": {
   "aspect_ratio": "1:1",
-  "resolution": "1K"
+  "resolution": "1K",
+  "type": "text-to-image"
  },
  "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
- "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still"
+ "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "rf__pen-cup.png",
+  "card": "pen-cup-cj-walnut-beech-square-pen-cup-8x11",
+  "photos": 11,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "02.jpg",
+   "inliers": 4,
+   "ncc_hf": 0.006,
+   "scale": 0.77
+  },
+  "max_inliers": 5
+ },
+ "note": "re-shoot 2026-12-01: text-only render (the earlier still kept the SKU photo's pixels)"
 }

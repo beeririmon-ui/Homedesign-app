@@ -6,26 +6,56 @@
  "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
  "jobs": [
   {
-   "model": "flux-2 1K i2i",
+   "model": "flux-2 1K t2i",
    "tokens": 250,
-   "pid": "1bf3bf54-46fa-42cc-8e8e-5604741fe03f",
-   "share": "https://www.var2.ai/image/1bf3bf54-46fa-42cc-8e8e-5604741fe03f",
-   "input": "https://oss-cf.cjdropshipping.com/product/2024/11/13/10/259ba98c-4245-4ef5-8673-64b9f72c09c8_trans.jpeg (references only)",
-   "idempotency_key": "wm-st-dn-floor-vase-r1",
+   "pid": "b3f4353a-420f-4158-9e50-7d72e999dd93",
+   "share": "https://www.var2.ai/image/b3f4353a-420f-4158-9e50-7d72e999dd93",
+   "input": "none (text only)",
+   "idempotency_key": "wm-st-refix-floor-vase-t2i-r1",
    "matte": {
     "model": "remove-background",
     "tokens": 50,
-    "pid": "4b81c9df-3a20-4b5d-b669-10efe2b88365"
+    "pid": "a74c62a9-53cd-43db-b930-47a3af281e0f"
    },
-   "earlier": []
+   "earlier": [
+    {
+     "model": "flux-2 1K i2i",
+     "tokens": 250,
+     "pid": "1bf3bf54-46fa-42cc-8e8e-5604741fe03f",
+     "share": "https://www.var2.ai/image/1bf3bf54-46fa-42cc-8e8e-5604741fe03f",
+     "input": "https://oss-cf.cjdropshipping.com/product/2024/11/13/10/259ba98c-4245-4ef5-8673-64b9f72c09c8_trans.jpeg (references only)",
+     "idempotency_key": "wm-st-dn-floor-vase-r1",
+     "matte": {
+      "model": "remove-background",
+      "tokens": 50,
+      "pid": "4b81c9df-3a20-4b5d-b669-10efe2b88365"
+     },
+     "earlier": [],
+     "verdict": "NOT USED: supplier pixels or not faithful (QA 2026-12-01)"
+    }
+   ]
   }
  ],
- "prompt": "Studio product photograph of one floor vase exactly as in the reference image (same shape, colour and surface): a wabi-sabi ceramic vase 45 cm tall and 28 cm wide, an irregular crumpled organic form like a crushed paper bag, swelling at the shoulder and narrowing to a small 9.5 cm opening, its surface folded and creased, a chalky matte warm white glaze with faint grey shading in the folds. It stands upright on the floor of the backdrop, empty: no branches. No text, no dimension lines. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
- "seed": "not seedable (flux-2 / nano-banana-2)",
+ "prompt": "Studio product photograph of one wabi-sabi ceramic floor vase, 45 cm tall and 28 cm across at its widest: an irregular crumpled organic form like a crushed paper bag, a slightly lopsided egg-shaped body widest in its upper third, tapering to a narrower flat base about 18 cm across and rounding over at the top to a small round opening 9.5 cm across with a thin, slightly uneven lip and no neck; the whole surface pushed into soft irregular dents, broad folds and creases that run mostly across the body, like crumpled paper; a chalky matte warm white glaze (about #E9E6E0), slightly uneven, with faint warm grey shading in the hollows. It stands upright on the floor of the backdrop, empty: no branches. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2)",
  "settings": {
   "aspect_ratio": "1:1",
-  "resolution": "1K"
+  "resolution": "1K",
+  "type": "text-to-image"
  },
  "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
- "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still"
+ "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "rf__floor-vase.png",
+  "card": "floor-vase-cj-wabi-sabi-floor-vase-white",
+  "photos": 4,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "02.jpg",
+   "inliers": 3,
+   "ncc_hf": null
+  },
+  "max_inliers": 3
+ },
+ "note": "re-shoot 2026-12-01: text-only render; the creases are a little sharper and more paper-like than the SKU photo's soft folds"
 }

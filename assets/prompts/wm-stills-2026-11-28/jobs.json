@@ -5,15 +5,15 @@
  "decision": "FB31 (2026-11-28): 72 stills, expected 23,040, cap 28,800",
  "estimate_tool": "var2_estimate_cost (2026-11-28): flux-2 1K i2i/t2i 250, flux-2 2K 480, nano-banana-2 1K i2i 350, nano-banana-2 2K i2i 400, remove-background 50",
  "cap": 28800,
- "tokens_total": 31900,
+ "tokens_total": 32200,
  "by_room": {
   "living": 5750,
-  "dining": 6150,
+  "dining": 6200,
   "bath": 6100,
   "master": 4350,
   "boy": 2950,
   "girl": 2250,
-  "work": 4350
+  "work": 4600
  },
  "status": "living batch done (2026-12-01): 9 stills written and in the manifest; not QA'd; HD_PUBLIC=0 only. Next: kitchen, after the owner sees the living sheet.",
  "jobs": [
@@ -1716,7 +1716,8 @@
    "tokens": 250,
    "pid": "3ca7ecbc-9df0-4f2e-92f0-507b0328b024",
    "date": "2026-12-01",
-   "why": "owner-approved re-shoot (supplier pixels or wrong): text only, no image input; the SKU photos read by eye for the description"
+   "why": "owner-approved re-shoot (supplier pixels or wrong): text only, no image input; the SKU photos read by eye for the description",
+   "verdict": "NOT USED: a short narrow neck with a flared lip; the SKU neck is tall and wide (11 x 11.5 of a 17 x 18.5 body). No budget for a 2nd try"
   },
   {
    "key": "wm-st-refix-desk-organizer-t2i-r1",
@@ -1726,7 +1727,8 @@
    "tokens": 250,
    "pid": "15b85894-78d9-412c-814f-65e8c8448d6b",
    "date": "2026-12-01",
-   "why": "owner-approved re-shoot (supplier pixels or wrong): text only, no image input; the SKU photos read by eye for the description"
+   "why": "owner-approved re-shoot (supplier pixels or wrong): text only, no image input; the SKU photos read by eye for the description",
+   "verdict": "NOT USED: squat, about as tall as wide (the SKU 8 x 11)"
   },
   {
    "key": "wm-st-refix-open-shelf-ceramics-t2i-r1",
@@ -1783,7 +1785,8 @@
    "tokens": 250,
    "pid": "0f3a7fcc-25c4-433c-873e-d1d1d1c36789",
    "date": "2026-12-01",
-   "why": "r1 refused by the safety filter (refunded); reworded"
+   "why": "r1 refused by the safety filter (refunded); reworded",
+   "verdict": "NOT USED: a squat lidded tub with a raised knob and a foot ring; the SKU is a tall tapered bin with a flush round swing lid. 2nd try: stopped"
   },
   {
    "key": "wm-st-refix-open-shelf-ceramics-t2i-r2",
@@ -1793,7 +1796,28 @@
    "tokens": 250,
    "pid": "7a1d8496-1ac8-4a5d-a411-3cf7af6e2c14",
    "date": "2026-12-01",
-   "why": "r1 pitcher a round wide-mouth jug; the SKU C03D140 is a slender amphora"
+   "why": "r1 pitcher a round wide-mouth jug; the SKU C03D140 is a slender amphora",
+   "verdict": "NOT USED: the pitcher's handle a tall loop rising above the rim; the SKU's is small, below the rim. 2nd try: stopped"
+  },
+  {
+   "key": "wm-st-refix-matte-floor-vase",
+   "room": "dining",
+   "slot": "floor-vase",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "a74c62a9-53cd-43db-b930-47a3af281e0f",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-refix-desk-organizer-t2i-r2",
+   "room": "work",
+   "slot": "desk-organizer",
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "38119de7-25a2-4ff9-b69a-d7e4f7f650d2",
+   "date": "2026-12-01",
+   "why": "r1 squat, about as tall as wide; the SKU is 8 across x 11 tall",
+   "verdict": "NOT USED: still squat (about 8 x 7 in view) and a large chipped patch on the front; 2nd try: stopped"
   }
  ],
  "ready_to_resend": "the 9 living prompts are written (scratch: stills/prompts/living.json, built by stills/tools/prompts.py); the same idempotency keys can be resent once storage is free",
