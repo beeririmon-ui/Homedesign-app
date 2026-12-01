@@ -1,5 +1,5 @@
 {
-  "note": "MOCK13.1 (2026-12-01): studio stills the site never shows, in any build (the Artifact, dist-share, the site), until they are shot again: QA docs/qa/qa-wheels-r1-stills-2026-12-01.json failed them, and more copies of supplier photos were found after it. The floor lamp, the cement planter and the dining pumpkin pendant were shot again (or matted) and are back. MOCK13.2 (2026-12-01, QA reshoot_2026_12_01): the reed diffuser, the toothbrush cup and the pen cup (mirrored, RSH-L1) were shot again from text alone and are back; the candle cup and the floor vase failed again and stay. A `still` line is `<room>/<slot>/<variant>` of assets/renders/wheel-studio/<style>/manifest.json; read by tools/make-tour-room.ts before it picks any product's still, so the product falls back to its clean name tile (and no other room borrows it). An `option` line (`<room>/<slot>/<product>`) hides a wheel option QA failed in the room itself (its layer shows another product): never composed or offered, the wheel keeps its others. A still shot again, or a layer edited again, comes back by removing its line; a line that names no still of the manifest stops the build (a typo must not let a still through). Prints are a rule of their own (PR1): every print or wall-art still sits on its own sheets (`studio-prints`), which the share build (HD_SHARE=1) never ships.",
+  "note": "MOCK13.1 (2026-12-01): studio stills the site never shows, in any build (the Artifact, dist-share, the site), until they are shot again: QA docs/qa/qa-wheels-r1-stills-2026-12-01.json failed them, and more copies of supplier photos were found after it. The floor lamp, the cement planter and the dining pumpkin pendant were shot again (or matted) and are back. MOCK13.2 (2026-12-01, QA reshoot_2026_12_01): the reed diffuser, the toothbrush cup and the pen cup (mirrored, RSH-L1) were shot again from text alone and are back; the candle cup and the floor vase failed again and stay. The living-room charcoal vase's re-edit passed QA (2026-12-01): its `option` line is gone and the wheel has its three options again. A `still` line is `<room>/<slot>/<variant>` of assets/renders/wheel-studio/<style>/manifest.json; read by tools/make-tour-room.ts before it picks any product's still, so the product falls back to its clean name tile (and no other room borrows it). An `option` line (`<room>/<slot>/<product>`) hides a wheel option QA failed in the room itself (its layer shows another product): never composed or offered, the wheel keeps its others. A still shot again, or a layer edited again, comes back by removing its line; a line that names no still of the manifest stops the build (a typo must not let a still through). Prints are a rule of their own (PR1): every print or wall-art still sits on its own sheets (`studio-prints`), which the share build (HD_SHARE=1) never ships.",
   "qa": "docs/qa/qa-wheels-r1-stills-2026-12-01.json",
   "exclude": [
     {
@@ -49,10 +49,6 @@
     {
       "still": "work/desk-organizer/desk-organizer-cj-cave-stone-pen-cup-8x11",
       "why": "supplier pixels: a copy of the supplier photo (found after QA, the coordinator, 2026-12-01)"
-    },
-    {
-      "option": "living-room/vase/vase-cj-charcoal-carved",
-      "why": "QA: the room layer shows another vase shape; its re-edit is pending (var2). The wheel keeps its other options; its still stays (shown where the same item is sold elsewhere)"
     }
   ]
 }
