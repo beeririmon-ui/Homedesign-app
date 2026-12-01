@@ -1936,5 +1936,150 @@
    "verdict": "קל",
    "reason": "כמו Rain and Dew: QW1-L5"
   }
- ]
+ ],
+ "reshoot_2026_12_01": {
+  "date": "2026-12-01",
+  "scope": "5 stills re-shot by flux-2 text-only (c0ad3fb6); EFF1: only these",
+  "verdict": "fail (medium)",
+  "failed": 2,
+  "minor": 3,
+  "passed": 0,
+  "total": 5,
+  "supplier_pixels": "none in all 5: <=10 inliers, hf NCC <=0.08; positive control on the previous versions 28-140 inliers, NCC 0.26-0.55",
+  "spec_2_1": "backdrop 91.9/1.02/6.91; no light ring; annulus 0.48-0.50 dE p99 <=1.05; whole, r <=0.446, fill 0.68-0.72, centre +-0.4%; webp = png (MAD <=1.7); shadows as the set except the pen cup (mirrored)",
+  "repo_tests": "not re-run: assets only, no code (EFF2)",
+  "open_from_fail_4": "site name of the candle cup is still \"נר בכלי קרמיקה\" (slot name_he); rename and note not done (sourcing-agent, frontend-dev)",
+  "stills": [
+   {
+    "room": "bath",
+    "slot": "candle",
+    "asset": "candle-cj-ribbed-matte-ceramic-candle-cup-9",
+    "supplier_max_inliers": 6,
+    "supplier_max_ncc_hf": 0.0,
+    "fill": 0.68,
+    "product_rmax": 0.414,
+    "ratio": {
+     "measured": 0.95,
+     "card": 1.09,
+     "what": "height/width"
+    },
+    "verdict": "נכשל",
+    "reason": "ריק כמו שנמכר ובלי פיקסלים של ספק, אבל לא הכלי של ה-SKU: צווארון חלק ומבריק בכ-20% העליונים שבולט מעבר לגוף (ב-SKU החריצים עד שפה דקה וישרה), זיגוג מבריק (בכרטיס מט מבפנים ומבחוץ), ונמוך (0.95 מול 1.09). נראה ב-×1",
+    "fix": "צילום חוזר אחד (300): החריצים עד שפה דקה, בלי צווארון, מט, גבוה מעט מרוחבו, רגל בקונוס קצר",
+    "owner": "render-agent",
+    "kind": "studio-still",
+    "png": "assets/renders/wheel-studio/warm-modern/bath/candle/candle-cj-ribbed-matte-ceramic-candle-cup-9.png",
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ]
+   },
+   {
+    "room": "dining",
+    "slot": "floor-vase",
+    "asset": "floor-vase-cj-wabi-sabi-floor-vase-white",
+    "supplier_max_inliers": 8,
+    "supplier_max_ncc_hf": 0.004,
+    "fill": 0.722,
+    "product_rmax": 0.367,
+    "ratio": {
+     "measured": 1.5,
+     "card": 1.61,
+     "what": "height/width"
+    },
+    "verdict": "נכשל",
+    "reason": "בלי פיקסלים של ספק והצורה בסדר, אבל פני השטח של מוצר אחר: עשרות קמטים חדים כמו נייר מקומט וצוואר גלילי. ב-SKU ביצה חלקה עם כמה שקעים רכים, שטיפת גיר יבשה עם חום בשקעים, ושפה דקה בלי צוואר. נראה ב-×1",
+    "fix": "צילום חוזר אחד (300): 6–10 שקעים רכים ורחבים על ביצה חלקה, שטיפת גיר יבשה, שפה דקה על הכתף בלי צוואר",
+    "owner": "render-agent",
+    "kind": "studio-still",
+    "png": "assets/renders/wheel-studio/warm-modern/dining/floor-vase/floor-vase-cj-wabi-sabi-floor-vase-white.png",
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ]
+   },
+   {
+    "room": "boy",
+    "slot": "pen-cup",
+    "asset": "pen-cup-cj-walnut-beech-square-pen-cup-8x11-walnut",
+    "supplier_max_inliers": 10,
+    "supplier_max_ncc_hf": 0.048,
+    "fill": 0.723,
+    "product_rmax": 0.446,
+    "ratio": {
+     "measured": 1.21,
+     "card": 1.375,
+     "what": "height/width"
+    },
+    "verdict": "קל",
+    "reason": "בלי פיקסלים של ספק, אגוז נאמן (ΔE00 1.4). האור מימין והצל שמאלה, הפוך מהסט (שיקוף בקוד, 0). נמוך (1.21 מול 1.375), פינות חדות ודפנות כ-2 מ\"מ מול מעוגלות וכ-8 מ\"מ ב-SKU: RSH-L1",
+    "fix": "שיקוף אופקי בקוד (0) כשיוצא מההחרגה; השאר ב-backlog",
+    "owner": "render-agent",
+    "kind": "studio-still",
+    "png": "assets/renders/wheel-studio/warm-modern/boy/pen-cup/pen-cup-cj-walnut-beech-square-pen-cup-8x11-walnut.png",
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ]
+   },
+   {
+    "room": "bath",
+    "slot": "reed-diffuser",
+    "asset": "reed-diffuser-cj-travertine-look-bamboo-lid-milktea",
+    "supplier_max_inliers": 8,
+    "supplier_max_ncc_hf": 0.082,
+    "fill": 0.722,
+    "product_rmax": 0.375,
+    "ratio": {
+     "measured": 1.8,
+     "sku_photo": 1.7,
+     "what": "height/diameter with lid"
+    },
+    "verdict": "קל",
+    "reason": "הכישלון הקודם תוקן: גליל צר וגבוה, מכסה במבוק שטוח עם חור, כלי בלבד, צבע נאמן (ΔE00 2.75). פסים אופקיים ונקבוביות בגוון חלודה מול כתמים בהירים ואחידים ב-SKU, וחור קטן יותר: RSH-L3",
+    "fix": "backlog",
+    "owner": "render-agent",
+    "kind": "studio-still",
+    "png": "assets/renders/wheel-studio/warm-modern/bath/reed-diffuser/reed-diffuser-cj-travertine-look-bamboo-lid-milktea.png",
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ]
+   },
+   {
+    "room": "bath",
+    "slot": "toothbrush-cup",
+    "asset": "toothbrush-cup-cj-silver-travertine-cup",
+    "supplier_max_inliers": 9,
+    "supplier_max_ncc_hf": 0.012,
+    "fill": 0.715,
+    "product_rmax": 0.415,
+    "ratio": {
+     "measured": 1.18,
+     "card": 1.375,
+     "what": "height/diameter"
+    },
+    "verdict": "קל",
+    "reason": "בלי פיקסלים של ספק, צבע נאמן (ΔE00 0.95), פסים ונקבוביות כמו בתיאור בכרטיס. נמוכה (1.18 מול 1.375), ובצילום ה-SKU האבן מנומרת ואפורה יותר: RSH-L2",
+    "fix": "backlog",
+    "owner": "render-agent",
+    "kind": "studio-still",
+    "png": "assets/renders/wheel-studio/warm-modern/bath/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ]
+   }
+  ],
+  "backlog": [
+   "RSH-L1",
+   "RSH-L2",
+   "RSH-L3"
+  ]
+ }
 }
