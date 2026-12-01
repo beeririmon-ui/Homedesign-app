@@ -36,6 +36,7 @@
     "build:artifact": "npm run build:artifact -w @hd/web && tsx tools/finalize-artifact.ts && tsx tools/check-artifact.ts",
     "build:share": "HD_SHARE=1 npm run build:artifact -w @hd/web && HD_SHARE=1 tsx tools/finalize-artifact.ts && HD_SHARE=1 tsx tools/check-artifact.ts",
     "preview:share": "npm run prepare:data && npm run build:share",
+    "release": "python3.12 ../scripts/release.py",
     "typecheck": "tsx shared/scripts/gen-product-card-schema.ts --check && npm run typecheck --workspaces --if-present",
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
