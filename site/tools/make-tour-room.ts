@@ -795,7 +795,13 @@ async function sheet(
 const pageName = (kind: 'cards' | 'studio', n: number) => (n === 1 ? kind : `${kind}-${n}`);
 
 // ---------- MOCK8 (FB20), MOCK12 (FB29): the studio pictures (assets/renders/wheel-studio/<style>/), of every product ----------
-type StudioRow = { variant: string; room: string; slot: string; webp: string; products: { card_id: string; sku: string | null }[] };
+type StudioRow = {
+  variant: string;
+  room: string;
+  slot: string;
+  webp: string;
+  products: { card_id: string; sku: string | null; option?: Record<string, string> }[];
+};
 // the tool's own test names a studio of its own (tools/test/mock12-wheels.test.ts), never the render folder's
 const STUDIO_MANIFEST = process.env.HD_WHEEL_STUDIO ?? repoPath(`assets/renders/wheel-studio/${c.style}`, 'manifest.json');
 const studioRows = existsSync(STUDIO_MANIFEST) ? read<{ variants: StudioRow[] }>(STUDIO_MANIFEST).variants : [];
@@ -810,6 +816,59 @@ const shownList: Shown[] = order
       ? wheelOpts.get(id)!.map((o, i) => ({ key: `${id}:${i + 1}`, slot: id, n: i + 1, product: o.product, layer: o.layer, card: o.card }))
       : [{ key: `${id}:1`, slot: id, n: 1, product: slotPiece.get(id)!.product, layer: slotPiece.get(id)!.layer, card: c.slots[id]!.card }],
   );
+/**
+ * MOCK13.1: which of its card's options a product in the room is (its colour, its model, its print): each choice of the
+ * card is read from the product's own name where it says it (`planter-…-beige-medium`, `…-386242-work-05-40x50`, `…-15`
+ * for `15cm`), else the card's option in the room (`in_room`, else `default_sku`). A card without options is its SKU.
+ */
+type CardOptions = {
+  axes?: { id: string; values: { id: string }[] }[];
+  skus?: { id: string; values: Record<string, string>; in_room?: boolean }[];
+  default_sku?: string;
+};
+type ItemOpt = { sku: string | null; skus: Set<string>; values: Record<string, string> };
+const words = (x: string) => x.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+/** a word of a value is in the name as itself, or as a number with its unit (`15` in the name for `15cm`, and back) */
+const sameWord = (w: string, t: string) => {
+  if (w === t) return true;
+  if (!/^\d/.test(w) || !/^\d/.test(t)) return false;
+  const [a, b] = w.length < t.length ? [w, t] : [t, w];
+  return b.startsWith(a) && /^[a-z]+$/.test(b.slice(a.length));
+};
+const inName = (name: Set<string>, v: string) => words(v).every((t) => [...name].some((w) => sameWord(w, t)));
+const baseSku = (sku: string | null) => (sku ?? '').replace(/\s*x\s*\d+\s*$/i, '').trim();
+const itemOf = (cardId: string, product: string): ItemOpt | null => {
+  const card = cardJson(cardId) as (Card & { options?: CardOptions; supplier?: { sku?: string } }) | null;
+  if (!card) return null;
+  const o = card.options ?? {};
+  const skus = o.skus ?? [];
+  const inRoom = skus.filter((k) => k.in_room);
+  const home = inRoom.length === 1 ? inRoom[0]! : (skus.find((k) => k.id === o.default_sku) ?? null);
+  const name = new Set(words(product));
+  const values: Record<string, string> = {};
+  for (const a of o.axes ?? []) {
+    const hit = a.values.map((v) => v.id).filter((v) => inName(name, v));
+    const most = Math.max(0, ...hit.map((v) => words(v).length));
+    const best = hit.filter((v) => words(v).length === most);
+    const v = best.length === 1 ? best[0] : home?.values[a.id];
+    if (v) values[a.id] = v;
+  }
+  const own = skus.find((k) => Object.entries(k.values).every(([a, v]) => values[a] === v));
+  return { sku: own?.id ?? card.supplier?.sku ?? null, skus: new Set(skus.map((k) => k.id)), values };
+};
+/** a still of the same item: the same listing (the card or its `mirror_of` original, or one of its SKUs), of one piece
+ *  unless it is the product's own card (`… x 2`, `a + b`: the count is the listing's), and the same SKU — or the same
+ *  item in another size (a still has no scale): every other choice of the still is the product's */
+const sameItem = (card: string, opt: ItemOpt, r: StudioRow): boolean => {
+  if (r.products.length !== 1) return false;
+  const p = r.products[0]!;
+  if (/\sx\s*\d|\+/i.test(p.sku ?? '') && p.card_id !== card) return false;
+  const base = baseSku(p.sku);
+  if (rootOf(p.card_id) !== rootOf(card) && !opt.skus.has(base)) return false;
+  if (base && base === opt.sku) return true;
+  const choices = Object.entries(p.option ?? {});
+  return choices.length > 0 && choices.every(([axis, v]) => axis === 'size' || opt.values[axis] === v);
+};
 /** a product's studio picture: its own room's and slot's still first, then the same product's still from another room
  *  (the bedroom's throw is the living room's Pecan); never a still of another colour of the card */
 const studioFor = (s: Shown): StudioRow | null => {
@@ -837,7 +896,15 @@ const studioFor = (s: Shown): StudioRow | null => {
   if (!s.card) return null;
   const sameCard = shownList.filter((x) => x.slot === s.slot && x.card === s.card);
   const rows = studioRows.filter((r) => r.room === GROUP && r.slot === ms && r.products.length === 1 && r.products[0]!.card_id === s.card);
-  return sameCard.length === 1 && rows.length === 1 ? rows[0]! : null;
+  if (sameCard.length === 1 && rows.length === 1) return rows[0]!;
+  // MOCK13.1: the same item shot for another room or slot, under its own card there (the bedroom's shelf vases are the
+  // living room's, `shelf-vase-left-cj-charcoal-carved` a mirror of `vase-cj-charcoal-carved`; the kitchen's second sink
+  // set is its soap pump): its own room's first, then the very SKU, then the manifest's latest
+  const opt = itemOf(s.card, s.product);
+  const same = opt ? studioRows.filter((r) => sameItem(s.card!, opt, r)) : [];
+  if (!same.length) return null;
+  const rank = (r: StudioRow) => (r.room === GROUP ? 2 : 0) + (baseSku(r.products[0]!.sku) === opt!.sku ? 1 : 0);
+  return same.reduce((a, r) => (rank(r) >= rank(a) ? r : a));
 };
 const studioOf = new Map(shownList.map((s) => [s.key, studioFor(s)]));
 for (const r of studioOf.values()) if (r && !existsSync(studioFile(r))) fail(`the studio picture ${r.webp} is missing`);
