@@ -1,0 +1,82 @@
+{
+ "id": "nordic-m0n-v2-2026-12-01",
+ "decision": "the owner's option 2 (2026-12-01): the current camera; the white panelled door and the low sun on the floor; the curtain and the window fully as in v1 ('אפשרות 2 שרואים את הווילון')",
+ "author": "render-agent",
+ "date": "2026-12-01",
+ "seed": "not exposed by var2 (pinned by idempotency key, input, references and prompt)",
+ "jobs": [
+  {
+   "id": "nrd-m0n-d1-door",
+   "what": "D1: a white panelled door in the right wall",
+   "model": "nano-banana-2",
+   "type": "image-to-image",
+   "resolution": "2K",
+   "aspect_ratio": "9:16",
+   "tokens": 400,
+   "prompt": "assets/prompts/nordic-m0n-hero-2026-11-27/d1-door.txt",
+   "prompt_sha256": "7a2df70fa9f93ff43b2739f0dbbc07c19dfd8456cb53a38c4da7c28e3a37cea6",
+   "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/e7e185c5-6c83-46e0-9c8c-33806e63f8af.png",
+   "crop_canvas_px": [
+    2040,
+    140,
+    2720,
+    1349
+   ],
+   "sent": "x2 (1360 x 2418)",
+   "image_refs": [
+    {
+     "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/db238dda-f68c-4aa3-a32a-5b1725c367c9.jpg",
+     "what": "the door of nordic-A-fin2.png (crop 2330,0,2720,1130)"
+    }
+   ],
+   "idempotency_key": "nrd-m0n-d1-door-nano-2k-20261201",
+   "placeholder_id": "e8ad2564-ef33-4e79-ac97-f1b5344bef46",
+   "task_id": "4155222726ed73dcac9591e94d8f23c6",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-4155222726ed73dcac9591e94d8f23c6-0-1796145297299-89c5e3f9.jpg",
+   "returned_px": [
+    1536,
+    2752
+   ],
+   "raw": "raw/d1-door-nano.jpg",
+   "verdict": "USED: tools/place_edit.py (SIFT, 0.61 px at x2), its zone only (x 2455-2720, y 150-1340; no product there). The edit dropped the sun patch on the wall by the corner: carried back from v1 onto the casing in code at 0.6 of its gain (FB16)"
+  },
+  {
+   "id": "nrd-m0n-s1-sun",
+   "what": "S1: the low sun on the floor and the rug",
+   "model": "nano-banana-2",
+   "type": "image-to-image",
+   "resolution": "2K",
+   "aspect_ratio": "16:9",
+   "tokens": 400,
+   "prompt": "assets/prompts/nordic-m0n-hero-2026-11-27/s1-sun.txt",
+   "prompt_sha256": "ae801bf82565dcafdf8c0c48fc5003c77ce27689abe6567f09e3908ebe8c2e2b",
+   "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/6cfa8460-15ad-4ce3-aa98-7feb30d16e15.png",
+   "crop_canvas_px": [
+    560,
+    574,
+    2260,
+    1530
+   ],
+   "sent": "x1 (1700 x 956)",
+   "image_refs": [],
+   "idempotency_key": "nrd-m0n-s1-sun-nano-2k-20261201",
+   "placeholder_id": "5ba8278b-0efe-4f8c-be3d-4d55ed97d7d2",
+   "task_id": "30e3a582860fa754b8124657d7569bd3",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-30e3a582860fa754b8124657d7569bd3-0-1796145345957-04588fd8.jpg",
+   "returned_px": [
+    2752,
+    1536
+   ],
+   "raw": "raw/s1-sun-nano.jpg",
+   "verdict": "USED as light only: tools/place_edit_mask.py (SIFT, 0.57 px): the edit over v1, low-passed 2 px, as a gain on the hero's own pixels of the bare floor and the rug (every other product and the fixed furniture left as in v1), faded over 140 px at the crop's borders"
+  }
+ ],
+ "tokens": {
+  "spent": 800,
+  "stage_A": {
+   "before": 2850,
+   "after": 3650,
+   "cap": 6700
+  }
+ }
+}
