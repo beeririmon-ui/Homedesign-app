@@ -815,7 +815,22 @@ const shownList: Shown[] = order
 const studioFor = (s: Shown): StudioRow | null => {
   const ms = c.slots[s.slot]!.of ?? s.slot;
   const exact = studioRows.find((r) => r.room === GROUP && r.slot === ms && r.variant === s.product) ?? studioRows.find((r) => r.variant === s.product);
-  if (exact) return exact;
+  // MOCK13: a still made again for the same product (the same card and SKU, in the same room and slot: the khaki waffle
+  // towel shot as the pair it is sold as, `…-khaki-pair`) supersedes the earlier one: the manifest's latest row wins
+  if (exact) {
+    const one = exact.products.length === 1 ? exact.products[0]! : null;
+    const newer = one
+      ? studioRows.filter(
+          (r) =>
+            r.room === exact.room &&
+            r.slot === exact.slot &&
+            r.products.length === 1 &&
+            r.products[0]!.card_id === one.card_id &&
+            r.products[0]!.sku === one.sku,
+        )
+      : [];
+    return newer.length ? newer[newer.length - 1]! : exact;
+  }
   // MOCK13: a wheel set named by its card where the studio named the still by its size (the living room's scalloped
   // bell, `pendant-cj-scalloped-pleated-bell` and its still `…-45`): the one still of this room and slot whose single
   // product is that card — only when no other option of the slot is that card (two colours of one card never share)
