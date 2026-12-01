@@ -5,6 +5,11 @@ import { mediaUrl } from '../media';
 import { scene, slotOf, supplierImage, optionImage as optionPhoto, product as productById } from '../catalog';
 import { optionLabelHe, optionsOf } from '../variants';
 import type { GalleryImage } from './ProductGallery';
+import studioByProduct from '@generated/studio-by-product.json';
+
+/** MOCK13 (FB32): the preview's product page shows the product's studio picture (tools/make-styles.ts), never the
+ *  room's crop of it (the site's page keeps FR-I's render); `{}` outside an artifact build (web/vite.config.ts) */
+const STUDIO = studioByProduct as unknown as Record<string, { src: string; sprite: number[]; sheet: number[] }>;
 
 const FORMATS: ('avif' | 'webp')[] = __ARTIFACT__ ? ['webp'] : scene.formats;
 
@@ -80,7 +85,20 @@ export function galleryImages(p: PublicProduct, variantId?: string): GalleryImag
   const optImg = chosen && o && !chosen.in_room ? optionPhoto(p.id, o.skus.indexOf(chosen)) : null;
   const sup = optImg ?? supplierImage(p.id);
   const roomLabel = roomSku ? optionLabelHe(p, roomSku.values) : '';
-  if (render)
+  const st = __ARTIFACT__ ? STUDIO[p.id] : undefined;
+  if (st)
+    out.push({
+      kind: 'studio',
+      src: mediaUrl(st.src, undefined, 'webp'),
+      alt: `צילום סטודיו: ${p.name_he}`,
+      width: st.sprite[2]!,
+      height: st.sprite[3]!,
+      label: 'צילום סטודיו',
+      caption: 'המוצר כפי שהוא נמכר.',
+      sprite: { at: st.sprite, sheet: st.sheet },
+    });
+  // MOCK13 (FB32: no crop outside the room): the preview shows no crop of the room on the product's page
+  if (render && !__ARTIFACT__)
     out.push({
       kind: 'render',
       src: render,

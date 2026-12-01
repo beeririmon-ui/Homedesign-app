@@ -116,8 +116,11 @@ export function wheelArc(layout: Layout, win: { w: number; h: number }, vh: numb
 }
 /** how much of the window's height the close-up keeps free under the product: nothing upright (nothing is over the
  *  window), the arc on its side (the product in the upper 62%), the wheel on a wide screen */
-export const closeReserve = (layout: Layout, winH: number, fill = false): number =>
-  layout === 'desk' || fill ? (winH > 520 ? 0.52 : 0.46) : layout === 'rails' ? 0.38 : 0;
+export const closeReserve = (layout: Layout, winH: number, fill = false, tall = false): number =>
+  layout === 'desk' || fill ? (winH > 520 ? 0.52 : 0.46) : layout === 'rails' ? 0.38 : tall ? 0.16 : 0;
+/** MOCK13 (FB32): a phone upright whose picture fills the screen (taller than 3:2): the room is cropped at its sides,
+ *  a finger drags it, and the wheel's ring rises over the picture's foot */
+export const isTall = (layout: Layout, w: number, h: number): boolean => layout === 'portrait' && w / Math.max(1, h) < 1.5;
 
 /** on its side the arc takes the bottom 128 px of the window (a card of 88, the name and the price under it), and a
  *  product's box ends 16 px over it at the least */

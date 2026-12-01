@@ -1,5 +1,6 @@
 import { useEffect } from 'preact/hooks';
 import { match, path, type Route } from './router';
+import { SHARE, SHOP_SOON_HE } from './share';
 import { productBySegment, room } from './catalog';
 import { headFor } from './head';
 import { Layout } from './components/Layout';
@@ -19,6 +20,18 @@ const Legal = lazyPage('legal', () => import('./pages/Legal').then((m) => m.Lega
 // MOCK1: the wow-tour mock-up, a chunk of its own, behind HD_PUBLIC=0 (__TOUR__ folds the import away in a public build)
 const Tour = typeof __TOUR__ !== 'undefined' && __TOUR__ ? lazyPage('tour', () => import('./tour/TourPage').then((m) => m.TourPage)) : null;
 
+/** MOCK13 (FB34): the share build's closed shop */
+function ShopSoon() {
+  return (
+    <section class="wrap page">
+      <h1>{SHOP_SOON_HE}</h1>
+      <p class="muted">
+        <a href="/tour/">חזרה לסיור</a>
+      </p>
+    </section>
+  );
+}
+
 export function Page({ route }: { route: Route }) {
   switch (route.name) {
     case 'home':
@@ -33,13 +46,13 @@ export function Page({ route }: { route: Route }) {
       return hit ? <Product p={hit.product} /> : <NotFound />;
     }
     case 'cart':
-      return <CartPage />;
+      return SHARE ? <ShopSoon /> : <CartPage />;
     case 'checkout':
-      return <Checkout failed={route.failed} />;
+      return SHARE ? <ShopSoon /> : <Checkout failed={route.failed} />;
     case 'order':
-      return <OrderPage id={route.id} />;
+      return SHARE ? <ShopSoon /> : <OrderPage id={route.id} />;
     case 'mock-pay':
-      return <MockPay session={route.session} />;
+      return SHARE ? <ShopSoon /> : <MockPay session={route.session} />;
     case 'legal':
       return <Legal page={route.page} />;
     case 'tour':

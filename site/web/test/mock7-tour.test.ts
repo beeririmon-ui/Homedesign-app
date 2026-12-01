@@ -16,6 +16,8 @@ import { coverMap, pushGeometry, type PushCamera } from '../src/tour/push';
 const read = <T>(rel: string): T => JSON.parse(readFileSync(new URL(rel, import.meta.url), 'utf8')) as T;
 type Room = {
   room: string;
+  /** MOCK12: the frame's wheels */
+  wheels?: string[];
   frame?: string;
   source: string;
   styles?: boolean;
@@ -70,7 +72,12 @@ describe('MOCK7: the living room is M0-W', () => {
     expect(table.options[0]!.price_agorot).toBeNull();
     expect(living.sample).toBe('cushions');
     expect(living.slots.find((s) => s.id === 'cushions')!.options).toHaveLength(3);
-    expect(living.slots.filter((s) => s.id !== 'cushions').every((s) => s.options.length === 1)).toBe(true);
+    // MOCK13 (FB32): the wheels of round 1 (manifest-wheels-r1.json, one line in the config): the pendant, the vase and
+    // the accent sconces, three options each, beside the cushions
+    const wheels = ['cushions', 'accent-sconces', 'vase', 'pendant'];
+    expect([...(living.wheels ?? [])].sort()).toEqual([...wheels].sort());
+    for (const w of wheels) expect(living.slots.find((s) => s.id === w)!.options, w).toHaveLength(3);
+    expect(living.slots.filter((s) => !wheels.includes(s.id)).every((s) => s.options.length === 1)).toBe(true);
     expect(living.styles).toBe(false);
   });
 

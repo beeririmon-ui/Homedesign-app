@@ -16,6 +16,14 @@ const r = (p: string) => fileURLToPath(new URL(p, import.meta.url));
  * out from behind the flag when its frames pass "approved for the site" (G-ED).
  */
 const PUBLIC = process.env.HD_PUBLIC === '1';
+/**
+ * MOCK13 (FB34, the owner: a link to show friends and interior designers): `HD_SHARE=1` with the artifact mode builds the
+ * share-safe preview into dist-share/ — the same tour, legs, wheels, styles and transitions, and: no supplier photo
+ * anywhere (IMG1: they are an internal reference; the build reads an empty supplier manifest), the shop closed (no
+ * cart, no checkout: "החנות נפתחת בקרוב"), and nothing internal (no temporary panel, no debug or test flag, no draft
+ * note). tools/finalize-artifact.ts and tools/check-artifact.ts read the same flag.
+ */
+const SHARE = process.env.HD_SHARE === '1';
 /** every generated story page (web/story/**\/index.html) is an entry; none yet is not an error */
 function storyPages(): Record<string, string> {
   const root = r('story');
@@ -121,11 +129,17 @@ export default defineConfig(({ mode }) => {
       __HD_PUBLIC__: JSON.stringify(PUBLIC || artifact),
       // MOCK1: the wow-tour mock-up is in every build but the public one; the Artifact preview opens on it
       __TOUR__: JSON.stringify(!PUBLIC),
+      // MOCK13 (FB34): the share-safe preview
+      __SHARE__: JSON.stringify(artifact && SHARE),
     },
     resolve: {
       alias: [
         // S15: the public build reads the supplier pictures it may ship, never the full manifest
         ...(PUBLIC ? [{ find: /^@generated\/supplier-images\.json$/, replacement: PUBLIC_SUPPLIER }] : []),
+        // MOCK13 (FB34): the share build knows no supplier photo at all
+        ...(artifact && SHARE ? [{ find: /^@generated\/supplier-images(\.public)?\.json$/, replacement: r('../tools/share/supplier-images.none.json') }] : []),
+        // MOCK13: the studio pictures by product feed the preview's product page only (the site's keeps FR-I's render)
+        ...(artifact ? [] : [{ find: /^@generated\/studio-by-product\.json$/, replacement: r('../tools/share/empty.json') }]),
         { find: /^@generated\/(.*)$/, replacement: r('../.generated/$1') },
         // The artifact loads fonts from Google Fonts (allowed there); the site self-hosts them.
         ...(artifact ? [{ find: /^\.\/styles\/fonts\.css$/, replacement: r('src/styles/empty.css') }] : []),
@@ -140,7 +154,7 @@ export default defineConfig(({ mode }) => {
     preview: { host: '127.0.0.1', port: 5181, strictPort: true },
     build: artifact
       ? {
-          outDir: r('../dist-artifact'),
+          outDir: r(SHARE ? '../dist-share' : '../dist-artifact'),
           emptyOutDir: true,
           target: 'es2022',
           assetsInlineLimit: 100_000_000,

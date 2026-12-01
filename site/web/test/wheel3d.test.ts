@@ -100,12 +100,12 @@ describe('FB20: the option’s two pictures', () => {
   });
   const slot = (lazy: boolean) => ({ id: 'throw', lazy }) as unknown as TourSlot;
 
-  it('the wheel shows the studio picture where there is one, else today’s thumbnail', () => {
+  it('the wheel shows the studio picture where there is one, else (MOCK13: no crop outside the room) the name', () => {
     const studio = { src: 'tour/studio/throw-1.webp', w: 480, h: 480, source: 'studio' as const };
     expect(pictures(slot(false), opt({ studio })).studio).toEqual(studio);
     expect(wheelCard(slot(false), opt({ studio }))).toEqual(studio);
     expect(pictures(slot(false), opt({})).studio).toBeNull();
-    expect(wheelCard(slot(false), opt({}))).toEqual(card);
+    expect(wheelCard(slot(false), opt({}))).toBeNull();
     // a card that already is our own studio picture (MOCK2) counts as one
     const own = { ...card, source: 'studio' as const };
     expect(pictures(slot(false), opt({ card: own })).studio).toEqual(own);

@@ -82,7 +82,7 @@ const watch = (page: Page) =>
       const on = vids.findIndex((v) => v.hasAttribute('data-on'));
       const v = vids[on];
       const lit = +getComputedStyle(document.querySelector('.tour-light')!).opacity;
-      w.__seen.push([performance.now(), on, v ? v.currentTime : -1, v?.getAttribute('src') ?? '', lit]);
+      w.__seen.push([performance.now(), on, v ? v.currentTime : -1, v?.getAttribute('data-url') ?? '', lit]);
       if (w.__watch) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -208,7 +208,7 @@ test.describe('MOCK11: the real route legs', () => {
       await page.locator('#route-next').click();
       if (l.real) {
         await page.waitForFunction((id) => window.__hdTourState?.leg?.id === id, l.id, { timeout: 60_000 });
-        expect(await page.locator('video.tour-leg[data-on]').getAttribute('src')).toMatch(new RegExp(`tour/route/${l.id}\\.1920\\.60\\.mp4$`));
+        expect(await page.locator('video.tour-leg[data-on]').getAttribute('data-url')).toMatch(new RegExp(`tour/route/${l.id}\\.1920\\.60\\.mp4$`));
       }
       await page.waitForFunction((r) => window.__hdTourState?.room === r, ROOM[l.to]!, { timeout: 120_000 });
       await atRest(page);
@@ -262,7 +262,10 @@ test.describe('MOCK11: the real route legs', () => {
     const to = ROUTE.order[ROUTE.order.indexOf(from) + 3]!;
     const legs = ROUTE.legs.slice(ROUTE.order.indexOf(from), ROUTE.order.indexOf(to));
     const want = await plain(page, [ROOM[to]!]);
-    await at(page, ROOM[from]!);
+    // MOCK13 (FB32): a jump is the departure, the light and the arrival by default; the chained run is `?jump=chain`
+    await page.goto(`/tour/?skip=1&room=${ROOM[from]!}&jump=chain`);
+    await ready(page);
+    await atRest(page);
     await watch(page);
     await page.locator(`.route-rail button[data-g="${to}"]`).click();
     await page.waitForFunction((r) => window.__hdTourState?.room === r, ROOM[to]!, { timeout: 120_000 });
@@ -372,7 +375,8 @@ test.describe('MOCK11: the real route legs', () => {
       await p.waitForFunction((r) => window.__hdTourState?.room === r, ROOM[l.from]!, { timeout: 60_000 });
       await atRest(p);
       asked.length = 0;
-      await p.waitForFunction((id) => document.querySelector('video.tour-leg')?.getAttribute('src')?.includes(`/${id}.`), l.id, { timeout: 15_000 });
+      // MOCK13: the video holds the page's own copy of the file (a blob); `data-url` names the file
+      await p.waitForFunction((id) => document.querySelector('video.tour-leg')?.getAttribute('data-url')?.includes(`/${id}.`), l.id, { timeout: 15_000 });
       await p.waitForTimeout(1500);
     };
     page.on('request', (r) => {
@@ -386,7 +390,7 @@ test.describe('MOCK11: the real route legs', () => {
     const ctx = await browser.newContext({ viewport: { width: 400, height: 860 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'he-IL' });
     const p2 = await ctx.newPage();
     await to(p2);
-    expect(await p2.locator('video.tour-leg').first().getAttribute('src')).toMatch(new RegExp(`${l.id}\\.1080\\.30\\.mp4$`));
+    expect(await p2.locator('video.tour-leg').first().getAttribute('data-url')).toMatch(new RegExp(`${l.id}\\.1080\\.30\\.mp4$`));
     await ctx.close();
   });
 });

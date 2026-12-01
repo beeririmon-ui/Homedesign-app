@@ -5,6 +5,7 @@ import { packLabelHe } from '@hd/shared/packs';
 import { catalog, product, slotOf } from '../catalog';
 import { Price, galleryImages, optionImage } from '../components/Media';
 import { ProductGallery } from '../components/ProductGallery';
+import { SHARE, SHOP_SOON_HE } from '../share';
 import { addToCart, cartBusy, justAdded } from '../state/cart';
 import { navigate } from '../router';
 import { pendingOpen } from '../state/room';
@@ -179,7 +180,15 @@ export function Product({ p }: { p: PublicProduct }) {
               ))}
             </ul>
           ) : null}
-          {p.availability.status !== 'available' ? (
+          {SHARE ? (
+            // MOCK13 (FB34): the share build's shop is closed; the price is shown, and where the cart would be, this
+            <div class="buy-row">
+              <p class="shop-soon">{SHOP_SOON_HE}</p>
+              <button type="button" class="btn btn-ghost" onClick={showInRoom}>
+                הצגה בחדר
+              </button>
+            </div>
+          ) : p.availability.status !== 'available' ? (
             // PRE1 (NL2, AU2, R6Q2): no cart button; the reason in the customer's words and the waiting list
             <div class="buy-row">
               <Waitlist product_id={p.id} id={`wl-${p.id}`} />
@@ -213,7 +222,7 @@ export function Product({ p }: { p: PublicProduct }) {
           </p>
         </div>
       </article>
-      {p.availability.status === 'available' && v.available ? (
+      {!SHARE && p.availability.status === 'available' && v.available ? (
         <div class="buy-bar" hidden={!barOn}>
           <Price class="price-big" agorot={price} />
           <button type="button" class="btn btn-primary" disabled={cartBusy.value} onClick={add} tabIndex={barOn ? 0 : -1}>

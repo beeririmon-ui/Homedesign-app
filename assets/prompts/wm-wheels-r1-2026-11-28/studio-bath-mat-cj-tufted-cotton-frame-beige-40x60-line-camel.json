@@ -1,0 +1,36 @@
+{
+ "asset_id": "wm-wheel-studio-bath-mat-cj-tufted-cotton-frame-beige-40x60-line-camel",
+ "variant": "bath-mat-cj-tufted-cotton-frame-beige-40x60-line-camel",
+ "date": "2026-11-28",
+ "brief": "briefs/wm-wheels-round1-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "6c34aac1-640a-4f81-b6b3-934024c9bd83",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/img-472be44a36d1589ea995f7bb64ae6271-0-1796137117750-4fd033de.jpg",
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/50662c27-e44c-4bc5-bf76-b629fe5e2492.jpg (the SKU photo Line Camel, rehosted)",
+   "idempotency_key": "wm-wr1-studio-mat-line-camel-r2",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "2d4ccb72-fe86-4673-9c95-354d4e671a28",
+    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-50b2b8a8c4d5b1c3609dc44607af7e36-1796137281289-2f8cf45c.png"
+   },
+   "earlier": [
+    {
+     "pid": "777765ff-3896-45bd-b66a-423033ed1ba7",
+     "state": "provider error, refunded"
+    }
+   ]
+  }
+ ],
+ "prompt": "Studio product photograph of one 40 x 60 cm thick tufted cotton bath mat exactly as in the reference image (same colour, pile and pattern): colour Line Camel, a wide plush off-white border around a flat inner panel in camel brown with a fine woven line texture. Folded once in half into a soft thick rectangle lying flat on the floor of the backdrop, the fold at the back, so its plush pile, its pattern and its thickness are visible. Only the mat, nothing else. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 70 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos.",
+ "seed": "not seedable (flux-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "wr1 tools/studio.py from_matte: one global white balance (the lit backdrop to L* 92 / a* 1 / b* 7; lamps: exposure only), the backdrop rebuilt from its own low-pass darker-only (contact shadow, no light rim), the edge un-mixed with the matte, reframed to the FB20 square",
+ "references": "the card SKU photo (supplier URL, or rehosted on var2); the supplier pixels stay out of the output"
+}

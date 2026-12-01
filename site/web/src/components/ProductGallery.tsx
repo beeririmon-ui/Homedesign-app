@@ -9,7 +9,10 @@ import { IconLeft, IconRight } from './Icons';
 import { prefersReducedMotion } from '../motion';
 
 export type GalleryImage = {
-  kind: 'render' | 'supplier';
+  /** MOCK13: `studio`, the product's studio picture (the preview's product page: never a crop of the room) */
+  kind: 'render' | 'supplier' | 'studio';
+  /** MOCK13: a picture on a sheet ([x, y, w, h] of a sheet [w, h]): drawn as its place on the sheet */
+  sprite?: { at: number[]; sheet: number[] };
   src: string;
   alt: string;
   width: number;
@@ -19,6 +22,19 @@ export type GalleryImage = {
   /** the visible note under the picture */
   caption: string;
 };
+
+/** MOCK13: a picture's place on its sheet (the tour's studio sheets): the sheet as a background, scaled to the box */
+function SheetPic({ im, label }: { im: GalleryImage; label?: string }) {
+  const [x, y, w, h] = im.sprite!.at as [number, number, number, number];
+  const [sw, sh] = im.sprite!.sheet as [number, number];
+  const style = {
+    backgroundImage: `url("${im.src}")`,
+    backgroundSize: `${(sw / w) * 100}% ${(sh / h) * 100}%`,
+    backgroundPosition: `${sw === w ? 0 : (x / (sw - w)) * 100}% ${sh === h ? 0 : (y / (sh - h)) * 100}%`,
+    aspectRatio: `${w} / ${h}`,
+  };
+  return label ? <div class="sheet-pic" role="img" aria-label={label} style={style} /> : <div class="sheet-pic" aria-hidden="true" style={style} />;
+}
 
 export function ProductGallery({ images, id }: { images: GalleryImage[]; id: string }) {
   const track = useRef<HTMLDivElement>(null);
@@ -86,7 +102,11 @@ export function ProductGallery({ images, id }: { images: GalleryImage[]; id: str
               slides.current[i] = el;
             }}
           >
-            <img src={im.src} alt={im.alt} width={im.width} height={im.height} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+            {im.sprite ? (
+              <SheetPic im={im} label={im.alt} />
+            ) : (
+              <img src={im.src} alt={im.alt} width={im.width} height={im.height} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+            )}
           </div>
         ))}
       </div>
@@ -111,7 +131,7 @@ export function ProductGallery({ images, id }: { images: GalleryImage[]; id: str
                 aria-current={i === index ? 'true' : undefined}
                 onClick={() => goTo(i)}
               >
-                <img src={im.src} alt="" width={56} height={56} loading="lazy" decoding="async" />
+                {im.sprite ? <SheetPic im={im} /> : <img src={im.src} alt="" width={56} height={56} loading="lazy" decoding="async" />}
               </button>
             ))}
           </div>

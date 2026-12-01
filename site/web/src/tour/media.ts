@@ -92,10 +92,18 @@ export function release(v: HTMLVideoElement): void {
  * (a blob URL). The Artifact serves its files without byte ranges: a browser that needs them (Safari) refuses a video
  * served that way, and every seek there starts the download again. A blob has ranges in any browser, seeks at once,
  * and is fetched before the clip is shown. A failed fetch falls back to the file's own URL. The last few are kept.
+ * Only in the Artifact (the site's server has ranges, and its CSP keeps media to its own files): and the moment a
+ * page refuses a blob as media (a CSP, an error on one), every clip after it plays from its file's own URL.
  */
+let blobsOff = typeof __ARTIFACT__ === 'undefined' || !__ARTIFACT__;
+if (typeof addEventListener !== 'undefined')
+  addEventListener('securitypolicyviolation', (e) => {
+    if (e.blockedURI?.startsWith('blob')) blobsOff = true;
+  });
 const wholes = new Map<string, Promise<string>>();
 const KEEP = 4;
 export function whole(url: string): Promise<string> {
+  if (blobsOff) return Promise.resolve(url);
   const had = wholes.get(url);
   if (had) {
     wholes.delete(url);
@@ -124,15 +132,26 @@ export function whole(url: string): Promise<string> {
   return p;
 }
 /** a whole file, or its own URL if it is not here within `ms` (it plays as it comes) */
-export const wholeWithin = (url: string, ms: number): Promise<string> =>
-  Promise.race([whole(url), new Promise<string>((r) => setTimeout(() => r(url), ms))]);
+export const wholeWithin = (url: string, ms: number): Promise<string> => Promise.race([whole(url), new Promise<string>((r) => setTimeout(() => r(url), ms))]);
 /** sets a video's source to a clip (its file's URL is kept in `data-url`, whatever the source is: a blob or the file) */
 export function setClip(v: HTMLVideoElement, url: string, src: string, poster?: string): void {
+  if (blobsOff && src !== url) src = url;
   if (v.getAttribute('data-url') === url && v.getAttribute('src') === src) return;
   if (poster) v.poster = poster;
   v.setAttribute('data-url', url);
   v.preload = 'auto';
   v.src = src;
+  // a copy the page will not play (a CSP, a decode error): the file itself, and no copy again
+  if (src !== url)
+    v.addEventListener(
+      'error',
+      () => {
+        if (v.getAttribute('src') !== src) return;
+        blobsOff = true;
+        v.src = url;
+      },
+      { once: true },
+    );
 }
 
 function gesture(): void {

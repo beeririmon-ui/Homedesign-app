@@ -42,9 +42,9 @@ const hashes = (page: Page) =>
 const state = (page: Page) => page.evaluate(() => ({ ...window.__hdTourState! }));
 /** a session without the intro (it is the first test's subject) */
 const noIntro = (page: Page) => page.addInitScript(() => sessionStorage.setItem('hd-intro', '1'));
-async function living(page: Page) {
+async function living(page: Page, extra = '') {
   await noIntro(page);
-  await page.goto('/tour/?skip=1');
+  await page.goto(`/tour/?skip=1${extra}`);
   await ready(page);
   await atRest(page);
 }
@@ -113,7 +113,7 @@ test.describe('MOCK9: the guided route, the refined interface, the logo intro', 
     await page.locator('#route-next').click();
     await page.waitForFunction(() => window.__hdTourState?.leg?.id === 'leg1', undefined, { timeout: 60_000 });
     await expect(page.locator('video.tour-leg[data-on]')).toHaveCount(1);
-    expect(await page.locator('video.tour-leg[data-on]').getAttribute('src')).toMatch(/tour\/route\/leg1\.1920\.60\.mp4$/);
+    expect(await page.locator('video.tour-leg[data-on]').getAttribute('data-url')).toMatch(/tour\/route\/leg1\.1920\.60\.mp4$/);
     // the banner follows: the kitchen is the station while the leg plays
     await expect(page.locator('.route [data-k="here"] .nm')).toHaveText('מטבח');
     await page.waitForFunction(() => window.__hdTourState?.room === 'dining');
@@ -130,7 +130,8 @@ test.describe('MOCK9: the guided route, the refined interface, the logo intro', 
     await expect(page.locator('#route-next')).toHaveAttribute('aria-label', 'הלאה: חדר רחצה');
   });
 
-  test('the scroll scrubs leg 1 like the arrival: a push plays a stretch and rests; more reach the kitchen', async ({ page }) => {
+  // MOCK13 (FB32): a leg no longer rests mid-way under the scroll (e2e/mock13.spec.ts holds the play-through)
+  test.skip('the scroll scrubs leg 1 like the arrival: a push plays a stretch and rests; more reach the kitchen', async ({ page }) => {
     await living(page);
     const win = (await page.locator('.tour-win').boundingBox())!;
     await page.mouse.move(win.x + win.width / 2, win.y + win.height / 2);
@@ -152,7 +153,8 @@ test.describe('MOCK9: the guided route, the refined interface, the logo intro', 
   });
 
   test('two stations ahead: chained at ×2, leg 1 without its ease-out, leg 2 without its ease-in', async ({ page }) => {
-    await living(page);
+    // MOCK13 (FB32): the chained run is the owner's switch now; a jump by default is e2e/mock13.spec.ts's
+    await living(page, '&jump=chain');
     await page.locator('.route-rail button[data-g="bath"]').click();
     await page.waitForFunction(() => window.__hdTourState?.room === 'bath-b1', undefined, { timeout: 120_000 });
     await atRest(page);

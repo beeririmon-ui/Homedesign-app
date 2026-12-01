@@ -7,7 +7,9 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readd
 import { dirname, join } from 'node:path';
 import { sitePath } from './lib/paths';
 
-const OUT = sitePath('dist-artifact');
+/** MOCK13 (FB34): `HD_SHARE=1` finalizes the share-safe preview (dist-share/): no supplier photo, a title of its own */
+const SHARE = process.env.HD_SHARE === '1';
+const OUT = sitePath(SHARE ? 'dist-share' : 'dist-artifact');
 const MEDIA = sitePath('web/public/media');
 const built = readFileSync(join(OUT, 'index.html'), 'utf8');
 
@@ -19,13 +21,15 @@ if (!css.startsWith(':root{')) throw new Error('the stylesheet must start with t
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Frank+Ruhl+Libre:wght@300;500&display=swap';
 const page = [
-  '<title>הבית · תצוגה מקדימה</title>',
+  SHARE ? '<title>הבית · סיור</title>' : '<title>הבית · תצוגה מקדימה</title>',
   // MOCK10 (FB26): before the script has drawn anything the page is the tour's night, not paper (no flash at the start)
   `<style>${css}body:has(#app:empty){background:#12110f}</style>`,
   '<link rel="preconnect" href="https://fonts.googleapis.com">',
   '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
   `<link rel="stylesheet" href="${FONTS}">`,
-  '<meta name="description" content="תצוגה מקדימה: הסיור בבית המודרני החם (הדלת, ההגעה דרך המבואה לסלון, חדר השינה, חדר הרחצה, המטבח, חדר העבודה וחדרי הילדים, חשיפת המוצרים, גלגל הגרסאות ומעבר הסגנון), ומאחוריה החנות. חלקים זמניים מסומנים.">',
+  SHARE
+    ? '<meta name="description" content="סיור בבית המודרני החם: מהדלת דרך כל החדרים, המוצרים בכל חדר, גלגל הגרסאות, ושערי הסגנונות. החנות נפתחת בקרוב.">'
+    : '<meta name="description" content="תצוגה מקדימה: הסיור בבית המודרני החם (הדלת, ההגעה דרך המבואה לסלון, חדר השינה, חדר הרחצה, המטבח, חדר העבודה וחדרי הילדים, חשיפת המוצרים, גלגל הגרסאות ומעבר הסגנון), ומאחוריה החנות. חלקים זמניים מסומנים.">',
   '<div id="app"></div>',
   `<script type="module">${scripts[0]!.replace(/<\/script/gi, '<\\/script')}</script>`,
   '',
@@ -86,8 +90,19 @@ if (arrival.still) files.add(`${arrival.still.src}.${arrival.still.width}.webp`)
 const route = JSON.parse(readFileSync(sitePath('.generated/route.json'), 'utf8')) as {
   legs: { real: Record<string, { src: string; poster: string }> | null }[];
 };
-// MOCK10: and each file's poster (its first frame)
-for (const l of route.legs) for (const v of Object.values(l.real ?? {})) files.add(v.src).add(v.poster);
+// MOCK10: and each file's poster (its first frame); MOCK13: and each leg's tail (a jump lands on it), with its poster
+for (const l of route.legs)
+  for (const v of Object.values(l.real ?? {}) as { src: string; poster: string; tail?: { src: string; poster: string } }[]) {
+    files.add(v.src).add(v.poster);
+    if (v.tail) files.add(v.tail.src).add(v.tail.poster);
+  }
+// MOCK13 (FB32, FB33): the styles' gates (every frame at both widths) and the style pairs' rendered transitions
+const stylesData = JSON.parse(readFileSync(sitePath('.generated/styles.json'), 'utf8')) as {
+  styles: { frames: { src: string; widths: number[] }[] }[];
+  transitions: Record<string, Record<string, { src: string; poster: string }> | null>;
+};
+for (const st of stylesData.styles) for (const f of st.frames) for (const w of f.widths) files.add(`${f.src}.${w}.webp`);
+for (const t of Object.values(stylesData.transitions)) for (const v of Object.values(t ?? {})) files.add(v.src).add(v.poster);
 type Room = {
   widths: { lo: number };
   base: { src: string };
@@ -112,7 +127,7 @@ for (const id of tourFrames) {
   for (const p of [...r.atlas[String(lo)]!.product, ...r.atlas[String(lo)]!.shadow]) files.add(`${p.src}.${lo}.webp`);
   for (const s of r.slots) {
     for (const o of s.options) {
-      files.add(`${o.card.src}.webp`);
+      // MOCK13 (FB32): the cards (a layer trimmed out of the room) are shown nowhere any more: not shipped
       // MOCK8 (FB20): the option's studio picture (the room's studio sheet)
       if (o.studio) files.add(`${o.studio.src}.webp`);
       // on the atlas pages (MOCK5: the sample's options too, on the sample pages), which are listed above
@@ -129,10 +144,12 @@ type SupplierManifest = {
   options?: Record<string, { files: { name: string; artifact: boolean }[] }>;
 };
 const supplier = JSON.parse(readFileSync(sitePath('.generated/supplier-images.json'), 'utf8')) as SupplierManifest;
-for (const s of Object.values(supplier.products)) files.add(`${s.src}.webp`);
+// MOCK13 (FB34): none in the share build (IMG1: an internal reference only)
+if (!SHARE) for (const s of Object.values(supplier.products)) files.add(`${s.src}.webp`);
 // supplier options: the pictures src/catalog.ts uses in the Artifact (a capped set, tools/supplier-images.ts)
-for (const [pid, o] of Object.entries(supplier.options ?? {}))
-  for (const f of o.files) if (f.artifact) files.add(`products/${pid}/${f.name}.${supplier.width}.webp`);
+if (!SHARE)
+  for (const [pid, o] of Object.entries(supplier.options ?? {}))
+    for (const f of o.files) if (f.artifact) files.add(`products/${pid}/${f.name}.${supplier.width}.webp`);
 
 rmSync(join(OUT, 'media'), { recursive: true, force: true });
 let missing = 0;
@@ -149,5 +166,5 @@ for (const f of files) {
 }
 // nothing else in the folder (vite may leave a favicon etc.)
 for (const name of readdirSync(OUT)) if (name !== 'index.html' && name !== 'media') rmSync(join(OUT, name), { recursive: true, force: true });
-console.log(`artifact: index.html + ${files.size - missing} media files${missing ? ` (${missing} missing)` : ''}`);
+console.log(`${SHARE ? 'share' : 'artifact'}: index.html + ${files.size - missing} media files${missing ? ` (${missing} missing)` : ''}`);
 if (missing) process.exit(1);

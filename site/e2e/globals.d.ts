@@ -78,6 +78,8 @@ type TourEngineT = {
   rest: TourCamT;
   vp: { w: number; h: number };
   busy: boolean;
+  /** MOCK13: the picture is closer than the rest */
+  zoomed: boolean;
   dprCap: number;
   d: { ev: number; vig: number; vigBox: TourBox; door: TourBox; doorR: number; doorAmt: number };
   gl: { width: number; height: number; vram: number; bytes: number; readScreen(): { w: number; h: number; data: Uint8Array } };
@@ -119,9 +121,12 @@ declare global {
       walkPushes?: number;
       /** MOCK9: the leg playing now (its frame, 1-based) and the last trip of the route (web/src/tour/TourPage.tsx) */
       leg?: { id: string; frame: number; rest: boolean } | null;
+      /** MOCK13: the style the visitor is in, and the gate's frame */
+      style?: string;
+      gate?: number;
       trip?: {
         to: string;
-        kind: 'ahead' | 'back';
+        kind: 'ahead' | 'back' | 'jump';
         rate: number;
         hops: { leg: string; real: boolean; start?: number; end?: number; at?: number; fade?: number }[];
         ms: number;

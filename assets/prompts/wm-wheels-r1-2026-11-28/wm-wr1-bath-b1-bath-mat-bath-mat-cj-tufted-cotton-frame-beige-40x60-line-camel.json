@@ -1,0 +1,115 @@
+{
+ "asset_id": "wm-wr1-bath-b1-bath-mat-bath-mat-cj-tufted-cotton-frame-beige-40x60-line-camel",
+ "date": "2026-11-28",
+ "brief": "briefs/wm-wheels-round1-2026-11-28.md",
+ "plan": "docs/proposals/wm-wheels-plan-2026-11-28.md",
+ "room": "bath-b1",
+ "frame": "B1",
+ "slot": "bath-mat",
+ "product": "bath-mat-cj-tufted-cotton-frame-beige-40x60-line-camel",
+ "job": {
+  "model": "nano-banana-2",
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "16:9",
+  "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/1db00814-cacd-467e-9254-e6e74f27d80e.png",
+  "image_refs": [
+   "https://cf.cjdropshipping.com/quick/product/55ce5cc4-dc8b-42ee-b6bb-b40c2ba3ec3c.jpg"
+  ],
+  "idempotency_key": "wm-wr1-b1-mat-camel-e2-20261201",
+  "prompt": "Image 1 is the photograph to edit: a bathroom floor with a khaki tufted bath mat lying in front of the shower curtain, a planter, a walnut bin and a toilet-paper stand. Image 2 is a product reference only. Edit image 1: recolour and re-pattern ONLY the bath mat; nothing else changes. The mat keeps exactly its present outline, size, position, rotation and perspective: its four corners stay exactly where the khaki mat's corners are now, it does not grow, and it does not reach the shower curtain. Only its colours and pattern change to those of image 2 (colour Line Camel): a plush tufted off-white border, evenly wide on all four sides, around a flat inner panel in camel brown with a fine woven line texture, the panel centred in the mat. The same thick tufted cotton pile, lying flat, lit by the room's own light, with the same soft contact shadow at its edges. Keep everything else in image 1 exactly as it is, pixel for pixel: the floor tiles, the shower curtain, the planter, the bin, the stand, the walls, the light and every shadow, the camera and the framing. Do not add anything else. Ignore image 2's bathtub, floor and the second mat.",
+  "pid": "1cd5fa6a-c9c6-468a-80b3-2dc16411f16e",
+  "history": [
+   {
+    "job": "e1",
+    "idempotency_key": "wm-wr1-b1-mat-camel-e1-20261128",
+    "pid": "75b00498-0a21-4378-bcf6-e1f1e4dfe9da",
+    "tokens": 400,
+    "rejected": "drew the mat about 1.5x the 40 x 60 cm and ran it under the curtain; a homography refit failed"
+   },
+   {
+    "job": "e2 first try",
+    "idempotency_key": "wm-wr1-b1-mat-camel-e2-20261128",
+    "tokens": 0,
+    "refused": "var2 STORAGE_LIMIT_EXCEEDED, nothing created"
+   }
+  ]
+ },
+ "crop": [
+  867,
+  810,
+  2147,
+  1530
+ ],
+ "sent_px": [
+  2560,
+  1440
+ ],
+ "sent_sha256": "e491f36088de94287a08da1886b798932258e4fa49c20290be94f6751d4436a3",
+ "registration": {
+  "matches": 411,
+  "inliers": 204,
+  "residual_px_median": 0.733,
+  "residual_px_p90": 1.192,
+  "A": [
+   [
+    0.930088,
+    -0.000509,
+    0.546665
+   ],
+   [
+    -0.000332,
+    0.929151,
+    5.934265
+   ]
+  ],
+  "tone_gain_offset": [
+   [
+    1.0134,
+    -0.0205
+   ],
+   [
+    1.0126,
+    -0.0147
+   ],
+   [
+    1.0154,
+    -0.0236
+   ]
+  ],
+  "unchanged_share": 0.949,
+  "returned_px": [
+   2752,
+   1536
+  ],
+  "mean_abs_diff_unchanged": 4.64
+ },
+ "cut": {
+  "row": 2,
+  "refit": [],
+  "core_px": 44704,
+  "core_bbox_canvas": [
+   1319,
+   1334,
+   1701,
+   1529
+  ],
+  "alpha_px": 50585,
+  "alpha_255_px": 45547,
+  "shadow_px": 6370,
+  "opts": {
+   "zone": [
+    1240,
+    1290,
+    2060,
+    1530
+   ],
+   "influence": 20,
+   "reveal": true,
+   "soften": 0.5,
+   "mask_file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr1/rooms/bath-b1/opt/b1-mat-camel2-pmask.png"
+  }
+ },
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the references and the settings are kept",
+ "references_policy": "supplier photos are references only (var2 fetches the card URL); no supplier pixel is in a layer or a committed file"
+}

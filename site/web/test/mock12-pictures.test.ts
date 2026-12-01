@@ -35,10 +35,10 @@ describe('MOCK12 (FB29): a product outside the room', () => {
     ...o,
   });
   const slot = { id: 'vase', name_he: 'אגרטל', lazy: false } as unknown as TourSlot;
-  it('is its studio picture first, then its card, then (the room cuts the card) its name', () => {
+  it('is its studio picture, else its name (MOCK13, FB32: no card, cut or not, anywhere outside the room)', () => {
     expect(outside(slot, opt({ studio }))).toEqual({ kind: 'studio', card: studio });
     expect(outside(slot, opt({ studio, cut: 'occluded' }))).toEqual({ kind: 'studio', card: studio });
-    expect(outside(slot, opt({}))).toEqual({ kind: 'card', card });
+    expect(outside(slot, opt({}))).toEqual({ kind: 'name', text: 'אגרטל' });
     expect(outside(slot, opt({ cut: 'occluded' }))).toEqual({ kind: 'name', text: 'אגרטל' });
     expect(outside(slot, opt({ cut: 'frame' }))).toEqual({ kind: 'name', text: 'אגרטל' });
   });

@@ -1,0 +1,53 @@
+{
+ "asset_id": "wm-wheel-studio-vanity-vase-cj-matte-black-pottery-bud-vase-10",
+ "variant": "vanity-vase-cj-matte-black-pottery-bud-vase-10",
+ "date": "2026-11-28",
+ "brief": "briefs/wm-wheels-round1-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "20d4d394-101f-445b-a4d0-114c5662f30d",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-23258ce320669b7a8f302c05baf0457f-0-1796137701035-001302ef.jpg",
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/50b7877f-8cd2-48a2-9892-c811d0462b33.jpg (the SKU photo HQ06, the in-room SKU, rehosted)",
+   "idempotency_key": "wm-wr1-studio-budvase-black-hq06-r2",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "e4aa7c39-fde7-4005-90fd-ac10548bd99e",
+    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-892cb79e5d7ebb29ac56701833cabcae-1796137763942-3d3ecc7e.png"
+   },
+   "earlier": [
+    {
+     "pid": "e37a277d-8aff-4301-b191-8708cf566471",
+     "state": "provider error, refunded"
+    },
+    {
+     "pid": "cb1b8717-a59a-4bab-a6f8-bc960a8917a8",
+     "key": "wm-wr1-studio-budvase-black-r2",
+     "tokens": 250,
+     "matte": {
+      "pid": "999d35de-78bb-41d8-8061-271f65435b36",
+      "tokens": 50
+     },
+     "state": "rejected: drawn from the HQ03 photo (the card image), not the in-room SKU HQ06"
+    },
+    {
+     "pid": "ebecd278-25e4-4c6d-8f4d-b4a34b631fd0",
+     "key": "wm-wr1-studio-budvase-black-hq06-r1",
+     "model": "flux-2 1K i2i",
+     "tokens": 250,
+     "state": "rejected: an egg, not the HQ06 cone"
+    }
+   ]
+  }
+ ],
+ "prompt": "Image 1 is a product photograph of a small matte black pottery bud vase on a dark grey set. Make a new studio photograph of exactly this vase: keep its exact silhouette and proportions (a straight-sided truncated cone, narrow at the top and widening steadily to the bottom, a small flat top with a small round mouth, a softly rounded lower edge, then a short recessed foot; 9.8 cm tall and 7 cm wide at the base), its fine dry sandy matte black surface and its colour. Do not make it egg-shaped or round-bellied. Place it alone, upright and empty, on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB), evenly lit with no glow or halo around the vase; one large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under it, falling slightly to the lower right. Camera: a three-quarter view from the front-left, slightly above, so the top and the sides are visible; the vase centred, filling about 70 percent of the square frame, whole, with clear empty backdrop margins on all sides. Premium interior catalogue product photograph, photorealistic, accurate colours, neutral white balance. No props, no plants, no text, no logos.",
+ "seed": "not seedable (nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "wr1 tools/studio.py from_matte: one global white balance (the lit backdrop to L* 92 / a* 1 / b* 7; lamps: exposure only), the backdrop rebuilt from its own low-pass darker-only (contact shadow, no light rim), the edge un-mixed with the matte, reframed to the FB20 square",
+ "references": "the card SKU photo (supplier URL, or rehosted on var2); the supplier pixels stay out of the output"
+}

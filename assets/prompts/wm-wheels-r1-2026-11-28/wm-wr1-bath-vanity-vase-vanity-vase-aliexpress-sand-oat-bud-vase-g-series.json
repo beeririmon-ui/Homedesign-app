@@ -1,0 +1,152 @@
+{
+ "asset_id": "wm-wr1-bath-vanity-vase-vanity-vase-aliexpress-sand-oat-bud-vase-g-series",
+ "date": "2026-11-28",
+ "brief": "briefs/wm-wheels-round1-2026-11-28.md",
+ "plan": "docs/proposals/wm-wheels-plan-2026-11-28.md",
+ "room": "bath",
+ "frame": "B2",
+ "slot": "vanity-vase",
+ "product": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series",
+ "job": {
+  "model": "nano-banana-2",
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "16:9",
+  "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/916ece7e-d627-4a5e-b32b-639416bb5e15.png",
+  "image_refs": [
+   "https://ae01.alicdn.com/kf/S2d60726a0f9044f0adda899eed01af83D.jpg"
+  ],
+  "idempotency_key": "wm-wr1-b2-vase-g3-e1-20261128",
+  "prompt": "Image 1 is the photograph to edit: a stone vanity top under a mirror, with a soap pump, a stone toothbrush cup, a small matte black bud vase holding an olive sprig, and a black towel ring on the wall. Image 2 is a product reference only. Edit image 1: change ONLY the small black bud vase; nothing else changes. It becomes the vase in image 2 (model G3): a matte ceramic bottle vase in warm sand-oat cream, 12.8 cm tall and 7.6 cm wide, a soft rounded bottle body with sloping shoulders, a short narrow neck and a small mouth, a fine matte sandy surface. The same olive sprig stands in it as now. It stands upright in the same spot on the vanity top, a little taller than the black vase (12.8 cm against 10 cm). Light it with the room's own light, with a soft contact shadow on the stone. Where the black vase was and the new one is not, the wall and the stone continue exactly as they are around it. Keep everything else in image 1 exactly as it is, pixel for pixel: the vanity top, the soap pump, the toothbrush cup, the mirror, the towel ring, the wall, the light and every shadow, the camera and the framing. Do not add anything else. Ignore image 2's flowers, text, dimension marks and background.",
+  "pid": "af6735d9-adb3-4a89-bb49-d0c3e3e8ff02"
+ },
+ "crop": [
+  1700,
+  520,
+  2660,
+  1060
+ ],
+ "sent_px": [
+  2560,
+  1440
+ ],
+ "sent_sha256": "b6c71f1729d6b248b56589259369d6e15c732a7be0e01ec4f1ea37c0602d6680",
+ "registration": {
+  "matches": 309,
+  "inliers": 144,
+  "residual_px_median": 0.839,
+  "residual_px_p90": 1.262,
+  "A": [
+   [
+    0.93021,
+    -0.000357,
+    0.429722
+   ],
+   [
+    0.000224,
+    0.928544,
+    5.73526
+   ]
+  ],
+  "tone_gain_offset": [
+   [
+    0.9867,
+    -0.0065
+   ],
+   [
+    0.9943,
+    -0.0043
+   ],
+   [
+    1.0031,
+    -0.0169
+   ]
+  ],
+  "unchanged_share": 0.921,
+  "returned_px": [
+   2752,
+   1536
+  ],
+  "mean_abs_diff_unchanged": 3.27
+ },
+ "cut": {
+  "row": 9,
+  "refit": [
+   {
+    "piece_bbox": [
+     2100,
+     690,
+     2189,
+     931
+    ],
+    "scale": 0.7236,
+    "from_centre": [
+     2144.5,
+     810.5
+    ],
+    "to_centre": [
+     2144.5,
+     843.4
+    ],
+    "matrix_canvas": [
+     [
+      0.7236,
+      0.0,
+      592.84
+     ],
+     [
+      0.0,
+      0.7236,
+      256.96
+     ]
+    ]
+   }
+  ],
+  "core_px": 5506,
+  "core_bbox_canvas": [
+   2113,
+   757,
+   2176,
+   929
+  ],
+  "alpha_px": 6973,
+  "alpha_255_px": 4853,
+  "shadow_px": 3398,
+  "opts": {
+   "zone": [
+    2040,
+    690,
+    2330,
+    965
+   ],
+   "influence": 12,
+   "shadow_min": 0.8,
+   "mask_file": "rooms/bath/opt/b2-vase-g3-vmask.png",
+   "reveal": false,
+   "solve_above": false,
+   "soften": 0.5,
+   "fringe": [
+    0,
+    2
+   ],
+   "erode_core": 1,
+   "refit": [
+    {
+     "bbox": [
+      2100,
+      690,
+      2189,
+      931
+     ],
+     "center": [
+      2144.5,
+      843.4
+     ],
+     "height": 175.1
+    }
+   ]
+  }
+ },
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the references and the settings are kept",
+ "references_policy": "supplier photos are references only (var2 fetches the card URL); no supplier pixel is in a layer or a committed file"
+}

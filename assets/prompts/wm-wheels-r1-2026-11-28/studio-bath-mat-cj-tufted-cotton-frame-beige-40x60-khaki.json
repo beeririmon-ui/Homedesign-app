@@ -1,0 +1,43 @@
+{
+ "asset_id": "wm-wheel-studio-bath-mat-cj-tufted-cotton-frame-beige-40x60-khaki",
+ "variant": "bath-mat-cj-tufted-cotton-frame-beige-40x60-khaki",
+ "date": "2026-11-28",
+ "brief": "briefs/wm-wheels-round1-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "code: the Beige still re-dyed to the Khaki SKU photo (wr1 tools/recolour.py), 0 tokens",
+   "tokens": 0,
+   "source_variant": "bath-mat-cj-tufted-cotton-frame-beige-40x60-beige",
+   "earlier": [
+    {
+     "pid": "885a0ef8-90e1-4c30-8d18-67f44ac80048",
+     "state": "provider error, refunded"
+    },
+    {
+     "pid": "13ae8eed-5dd5-4084-9774-44d68f9ca027",
+     "key": "wm-wr1-studio-mat-khaki-r2",
+     "tokens": 250,
+     "state": "rejected: laid flat and seen from above, edge to edge, rosier than the SKU (FB29: textiles folded)"
+    },
+    {
+     "pid": "f6cd9489-0d2c-447d-851f-a37a8a3c0355",
+     "key": "wm-wr1-studio-mat-khaki-r3",
+     "tokens": 250,
+     "matte": {
+      "pid": "1d18cd2a-57de-42c8-b8b7-97594c52b389",
+      "tokens": 50
+     },
+     "state": "rejected: folded, but a short velvet loop pile with light blotches, not the plush tufted pile of the SKU (and of the Beige still)"
+    }
+   ]
+  }
+ ],
+ "prompt": "(code) the Beige still, re-dyed to the Khaki SKU photo; the Beige prompt: Studio product photograph of one 40 x 60 cm thick tufted cotton bath mat exactly as in the reference image (same colour, pile and pattern): colour Return Frame Beige, a light warm beige all over, a flat centre framed by a raised plush tufted border. Folded once in half into a soft thick rectangle lying flat on the floor of the backdrop, the fold at the back, so its plush pile, its pattern and its thickness are visible. Only the mat, nothing else. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 70 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos.",
+ "seed": "code (deterministic)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "wr1 tools/studio.py from_matte: one global white balance (the lit backdrop to L* 92 / a* 1 / b* 7; lamps: exposure only), the backdrop rebuilt from its own low-pass darker-only (contact shadow, no light rim), the edge un-mixed with the matte, reframed to the FB20 square",
+ "references": "the card SKU photo (supplier URL, or rehosted on var2); the supplier pixels stay out of the output"
+}

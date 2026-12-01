@@ -54,7 +54,15 @@ for (const leg of route.legs) {
     const firstFrame = join(abs, KEY[k].key, `${String(first).padStart(4, '0')}.webp`);
     const lastFrame = join(abs, KEY[k].key, `${String(v.frames).padStart(4, '0')}.webp`);
     const stamp = createHash('sha256')
-      .update(JSON.stringify({ tool: readFileSync(new URL(import.meta.url), 'utf8'), dir, k, n, src: [firstFrame, lastFrame].map((f) => [f, statSync(f).size, statSync(f).mtimeMs]) }))
+      .update(
+        JSON.stringify({
+          tool: readFileSync(new URL(import.meta.url), 'utf8'),
+          dir,
+          k,
+          n,
+          src: [firstFrame, lastFrame].map((f) => [f, statSync(f).size, statSync(f).mtimeMs]),
+        }),
+      )
       .digest('hex')
       .slice(0, 16);
     const STAMP = join(OUT, `${leg.id}.tail.${KEY[k].key}.stamp.json`);
@@ -69,7 +77,20 @@ for (const leg of route.legs) {
         // the same recipe as the leg itself (tools/make-route.ts): H.264 High, two-pass, faststart, a key every half second
         const input = ['-framerate', String(v.fps), '-start_number', String(first), '-i', join(abs, KEY[k].key, '%04d.webp'), '-frames:v', String(n)];
         const common = [...input, '-an', '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high'];
-        const rate = ['-level:v', KEY[k].level, '-pix_fmt', 'yuv420p', '-b:v', `${KEY[k].kbps}k`, '-maxrate', `${KEY[k].max}k`, '-bufsize', `${Math.round(KEY[k].max * 1.4)}k`, '-g', String(v.fps / 2)];
+        const rate = [
+          '-level:v',
+          KEY[k].level,
+          '-pix_fmt',
+          'yuv420p',
+          '-b:v',
+          `${KEY[k].kbps}k`,
+          '-maxrate',
+          `${KEY[k].max}k`,
+          '-bufsize',
+          `${Math.round(KEY[k].max * 1.4)}k`,
+          '-g',
+          String(v.fps / 2),
+        ];
         const log = join(tmp, 'pass');
         ffmpeg([...common, ...rate, '-pass', '1', '-passlogfile', log, '-f', 'mp4', '/dev/null']);
         ffmpeg([...common, ...rate, '-pass', '2', '-passlogfile', log, '-movflags', '+faststart', file]);

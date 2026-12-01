@@ -1,0 +1,30 @@
+{
+ "asset_id": "wm-wheel-studio-vanity-vase-cj-wood-fired-stoneware-bud-vase-12",
+ "variant": "vanity-vase-cj-wood-fired-stoneware-bud-vase-12",
+ "date": "2026-11-28",
+ "brief": "briefs/wm-wheels-round1-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "4badc0e7-aff3-4855-ad77-c83a865871f6",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/img-14beb4817d3c500cc55e7a3ed4a9e795-0-1795876132733-98f3ec19.jpg",
+   "input": "https://cf.cjdropshipping.com/2047/2128053850464.jpg (the SKU photo style C)",
+   "idempotency_key": "wm-wr1-studio-budvase-wood-c-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "c70774b4-3e8c-4d8a-8e9a-543d3d16fd3c",
+    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-ea4c3ff48af5ba39adc0b1e4942dd4b4-1796137211745-a289d120.png"
+   }
+  }
+ ],
+ "prompt": "Studio product photograph of one small bud vase exactly as in the reference image (same shape, colour, glaze and surface): a small irregular wood-fired stoneware bud vase (style C), 11.6 cm tall and 8 cm wide, a flattened pebble-like body that tapers up to a pinched, uneven little mouth, matte grey-brown clay with a warm orange flame flash and a pale ash patch on one side. It stands upright on the floor of the backdrop, empty: no branches, no flowers. Only the vase, nothing else. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 70 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos.",
+ "seed": "not seedable (flux-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "wr1 tools/studio.py from_matte: one global white balance (the lit backdrop to L* 92 / a* 1 / b* 7; lamps: exposure only), the backdrop rebuilt from its own low-pass darker-only (contact shadow, no light rim), the edge un-mixed with the matte, reframed to the FB20 square",
+ "references": "the card SKU photo (supplier URL, or rehosted on var2); the supplier pixels stay out of the output"
+}

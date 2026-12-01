@@ -61,14 +61,30 @@ import {
 import { blocked, onBlocked, play as playVideo, release, setClip, track, whole as wholeFile, wholeWithin } from './media';
 import { arrival, camAt, doorUrl, frameAt, hcUrl, labelOpacity, labelPose, layoutLabels, stillUrl, walkFor, walkUrl } from './arrival';
 import { GESTURE, Gesture, WALK, WalkPlay } from './walk';
-import { BACK_MS, JUMP_LIGHT, LEG_BLEND_MS, departEnd, legFile, nextOf, span, travelPlan, trip, type ClipFile, type Hop, type Jump, type JumpMode, type LegVideo } from './route';
+import {
+  BACK_MS,
+  JUMP_LIGHT,
+  LEG_BLEND_MS,
+  departEnd,
+  legFile,
+  nextOf,
+  span,
+  travelPlan,
+  trip,
+  type ClipFile,
+  type Hop,
+  type Jump,
+  type JumpMode,
+  type LegVideo,
+} from './route';
 import { RouteBanner } from './RouteBanner';
-import { STYLES, TOUR_STYLE, StyleMenu, coverPoint, frameFile, styleClip, styleOf, styleTransition, type StyleEntry } from './styles';
+import { SHARE } from '../share';
+import { TOUR_STYLE, StyleMenu, coverPoint, frameFile, styleClip, styleOf, styleTransition, type StyleEntry } from './styles';
 import type { TourEngine } from './engine';
 import { metrics, report, statLine } from './metrics';
 import { coverMap } from './push';
 import type { Reveal, Style, Swap, Ui } from './fx';
-import { MQ, ZOOM, closeReserve, doorRect, overArc, padded, pinchZoom, rubber, tapRule, wheelArc, type Layout, type Mark } from './layout';
+import { MQ, ZOOM, closeReserve, doorRect, isTall, overArc, padded, pinchZoom, rubber, tapRule, wheelArc, type Layout, type Mark } from './layout';
 import { design as DESIGN, type Design } from '../design/design';
 import { BandChrome, PlanBig, WinChrome, two as dz2, type ChromeData } from '../design/Chrome';
 
@@ -151,6 +167,8 @@ const DEFAULTS: Cfg = {
 };
 const pick = <T extends string>(v: string | null, of: readonly T[], d: T): T => (of.includes(v as T) ? (v as T) : d);
 function readCfg(): Cfg {
+  // MOCK13 (FB34): the share build reads no flag from its address (no test, fixture or debug switch)
+  if (SHARE) return DEFAULTS;
   const q = new URLSearchParams(location.search);
   return {
     fx: pick(q.get('fx'), ['a', 'b', 'c'] as const, DEFAULTS.fx),
@@ -330,7 +348,9 @@ function wheelHouse(s: TourSlot): House {
               <span class="held">{s.sale.label_he}</span>
             </p>
             <p class="small muted">{s.sale.why_he}</p>
-            {s.sale.state === 'notify' ? <Waitlist room={groupOf(tour.room as RoomId)} slot={s.id} id={`wl-tour-${s.id}`} onStage status={null} /> : null}
+            {s.sale.state === 'notify' && !SHARE ? (
+              <Waitlist room={groupOf(tour.room as RoomId)} slot={s.id} id={`wl-tour-${s.id}`} onStage status={null} />
+            ) : null}
           </div>
         );
       return (
@@ -571,6 +591,8 @@ export function TourPage() {
   const whole = () => live.current.cfg.frame === 'whole' || live.current.lay === 'desk';
   /** a phone's rules: the marks are decoration, the window is the touch target and the strip is the list */
   const phoneRules = () => live.current.lay !== 'desk' && whole();
+  /** MOCK13 (FB32): the picture fills an upright phone's screen (a window taller than 3:2): a finger drags the room */
+  const tall = () => isTall(live.current.lay, box.current.w, box.current.h);
 
   // ---------- the window's size: on load, on a resize, on a rotation — never while anything of ours moves ----------
   function measure() {
@@ -904,6 +926,15 @@ export function TourPage() {
           primeRings();
           // MOCK4: the walk is fetched once the room it lands in is ready (the room first: the door waits for it)
           if (video.current) video.current.preload = 'auto';
+          // MOCK13 (FB32): and as the page's own copy (tour/media.ts whole: played whatever the server's byte ranges),
+          // swapped in while the visitor is still at the door
+          const wv = video.current;
+          const wu = wv?.getAttribute('src');
+          if (wv && wu && !wu.startsWith('blob:'))
+            void wholeFile(wu).then((b) => {
+              if (b === wu || live.current.phase !== 'door' || live.current.busy || !wv.paused) return;
+              setClip(wv, wu, b);
+            });
           // a visitor who stays at the door: the rest of the house loads behind it, once the room itself is ready
           idleLoad.current = window.setTimeout(() => e.background(), 5000);
         });
@@ -1107,7 +1138,9 @@ export function TourPage() {
     // and once a visit, on a phone held upright: the quiet invitation to turn it (never a blocking screen)
     turn.current = window.setTimeout(() => {
       const L = live.current;
-      if (L.lay !== 'portrait' || !narrow.current?.matches || !whole() || everZoomed.current || L.open || L.busy || L.more || L.phase !== 'room') return;
+      // MOCK13: a picture that already fills the screen has no reason to ask for a turn
+      if (L.lay !== 'portrait' || !narrow.current?.matches || !whole() || tall() || everZoomed.current || L.open || L.busy || L.more || L.phase !== 'room')
+        return;
       try {
         if (sessionStorage.getItem('hd-tour-turn')) return;
         sessionStorage.setItem('hd-tour-turn', '1');
@@ -1687,7 +1720,14 @@ export function TourPage() {
         const landing = playLeg(e, vb, `${plan.last.id}-tail`, tailLv as LegVideo, span0, 1, 0);
         st?.removeAttribute('data-light');
         await Promise.all([landing, e.ui('jump-light-out', JUMP_LIGHT.clear)]);
-        rec.push({ leg: `${plan.last.id}:tail`, real: true, start: 0, end: +span0.end.toFixed(4), at: +at.toFixed(4), fade: Math.round(performance.now() - h0) });
+        rec.push({
+          leg: `${plan.last.id}:tail`,
+          real: true,
+          start: 0,
+          end: +span0.end.toFixed(4),
+          at: +at.toFixed(4),
+          fade: Math.round(performance.now() - h0),
+        });
         setRoomUi(dest);
         showLeg(vb, false, LEG_BLEND_MS);
         await e.ui('leg-out', LEG_BLEND_MS);
@@ -2091,7 +2131,7 @@ export function TourPage() {
     // MOCK4: a product shown at ×1 only (its rights) opens its card where it is: the camera stays at the rest
     if (s.closeup === false) return { ...e.rest };
     const b = optionOf(s, e.selection).box;
-    let cam = e.camFor(padded(b), closeReserve(live.current.lay, e.vp.h, !whole()));
+    let cam = e.camFor(padded(b), closeReserve(live.current.lay, e.vp.h, !whole(), tall()));
     // on its side the arc is on the window's bottom edge: the product ends 16 px over it wherever the frame allows
     if (live.current.lay === 'rails' && whole()) cam = overArc(cam, b, e.vp, tour.aspect);
     if (cam.z < e.rest.z) cam = clampCam({ ...cam, z: e.rest.z }, e.vp, tour.aspect);
@@ -2408,7 +2448,7 @@ export function TourPage() {
     if (live.current.open || live.current.busy) return;
     if (!g && p.moved > 6) {
       if (e.zoomed && whole()) begin(e, (g = { kind: 'drag', u: e.cam.cu, v: e.cam.cv }), 'drag');
-      else if (!whole()) g = gest.current = { kind: 'pan' };
+      else if (!whole() || tall()) g = gest.current = { kind: 'pan' };
       if (g) win.current?.setPointerCapture(ev.pointerId);
     }
     if (g?.kind === 'drag') {
@@ -2672,13 +2712,20 @@ export function TourPage() {
                 <p class="h">{gStyle.name_he}</p>
               )}
               <span class="tour-sale">
-                {gFrame ? gFrame.title_he : (gStyle.held_he ?? gStyle.line_he ?? '')}
-                <span class="tour-soon"> · הסיור בקרוב</span>
+                {gFrame ? (gFrame.title_he !== gStyle.concept_he ? `${gFrame.title_he} · ` : '') : gStyle.held_he ? `${gStyle.held_he} · ` : ''}
+                <span class="tour-soon">הסיור בקרוב</span>
               </span>
               {gate && gStyle.frames.length > 1 ? (
                 <div class="tour-frames segmented" role="group" aria-label="תמונות הסגנון">
                   {gStyle.frames.map((f, i) => (
-                    <button key={f.id} type="button" data-gate-frame={f.id} aria-pressed={gateF === i} disabled={busy} onClick={() => void (gateF === i ? undefined : goStyle(styleId, i))}>
+                    <button
+                      key={f.id}
+                      type="button"
+                      data-gate-frame={f.id}
+                      aria-pressed={gateF === i}
+                      disabled={busy}
+                      onClick={() => void (gateF === i ? undefined : goStyle(styleId, i))}
+                    >
                       {f.draft ? 'הסלון בסיור' : i === 0 ? 'שער המגזין' : f.title_he}
                     </button>
                   ))}
@@ -2761,11 +2808,13 @@ export function TourPage() {
                       <p class="pane-soon">הסיור בקרוב</p>
                     </div>
                   ) : null}
-                  {f?.draft ? <span class="pane-draft">טיוטה, לפני בדיקה</span> : null}
+                  {f?.draft && !SHARE ? <span class="pane-draft">טיוטה, לפני בדיקה</span> : null}
                   {f
                     ? f.marks.map((m, k) => {
                         const q = coverPoint(m.u, m.v, f.aspect, winSize.w, winSize.h);
-                        return q.on ? <i key={k} class="pane-mark" style={{ transform: `translate(${q.x.toFixed(1)}px, ${q.y.toFixed(1)}px)` }} title={m.name_he} /> : null;
+                        return q.on ? (
+                          <i key={k} class="pane-mark" style={{ transform: `translate(${q.x.toFixed(1)}px, ${q.y.toFixed(1)}px)` }} title={m.name_he} />
+                        ) : null;
                       })
                     : null}
                 </div>
@@ -3136,134 +3185,136 @@ export function TourPage() {
             </p>
 
             {/* the mock-up's own switches (temporary): the owner chooses between the concepts while they move */}
-            <details class="tour-panel">
-              <summary>בקרה זמנית</summary>
-              {radios(
-                'fx',
-                'חשיפה',
-                cfg.fx,
-                [
-                  ['a', 'פרץ'],
-                  ['b', 'סריקת עומק'],
-                  ['c', 'הדגשה'],
-                ],
-                (fx) => {
-                  setCfg({ fx });
-                  void replay(fx);
-                },
-              )}
-              {radios(
-                'sw',
-                'החלפה בגלגל',
-                cfg.sw,
-                [
-                  ['s1', 'מגב סריקה'],
-                  ['s2', 'מהמתאר'],
-                  ['s3', 'הרמה והנחה'],
-                ],
-                (sw) => setCfg({ sw }),
-              )}
-              {radios(
-                'st',
-                'מעבר סגנון',
-                cfg.st,
-                [
-                  ['y1', 'פירוק והלבשה'],
-                  ['y2', 'גל חומר'],
-                ],
-                (st) => setCfg({ st }),
-              )}
-              {radios(
-                'way',
-                'בדרך לחדר',
-                cfg.way,
-                [
-                  ['empty', 'בית ריק'],
-                  ['full', 'בית מלא'],
-                ],
-                (way) => setCfg({ way }),
-              )}
-              {/* MOCK3: the designer's switches, so the owner can compare on his own phone */}
-              {radios(
-                'frame',
-                'פריים בטלפון',
-                cfg.frame,
-                [
-                  ['whole', 'כל הפריים'],
-                  ['fill', 'מילוי וגרירה'],
-                ],
-                (v) => {
-                  if (live.current.open || live.current.busy) return;
-                  setCfg({ frame: v });
-                },
-              )}
-              {radios(
-                'pick',
-                'בחירת מוצר',
-                cfg.pick,
-                [
-                  ['list', 'רשימה ונקודות'],
-                  ['dots', 'נקודות בלבד'],
-                ],
-                (v) => setCfg({ pick: v }),
-              )}
-              {radios(
-                'zoom',
-                'זום',
-                cfg.zoom,
-                [
-                  ['pinch', 'צביטה וכפתור'],
-                  ['double', 'גם הקשה כפולה'],
-                ],
-                (v) => setCfg({ zoom: v }),
-              )}
-              {/* MOCK13 (FB32): a jump of two or more stations, the owner compares (also ?jump=chain) */}
-              {radios(
-                'jump',
-                'קפיצה בין תחנות',
-                cfg.jump,
-                [
-                  ['cut', 'יציאה, אור והגעה'],
-                  ['chain', 'כל התחנות ברצף'],
-                ],
-                (jump) => setCfg({ jump }),
-              )}
-              {radios(
-                'bg',
-                'רקע',
-                cfg.bg,
-                [
-                  ['paper', 'נייר'],
-                  ['dark', 'כהה'],
-                ],
-                (v) => setCfg({ bg: v }),
-              )}
-              <label class="tour-check">
-                <input
-                  type="checkbox"
-                  id="tour-sharp"
-                  checked={cfg.sharp}
-                  onChange={(ev) => {
-                    setCfg({ sharp: ev.currentTarget.checked });
-                    const e = engine.current;
-                    if (e && !live.current.busy) sharpen(e);
-                  }}
-                />
-                חדות בזום
-              </label>
-              <button type="button" class="btn btn-ghost" id="tour-replay" disabled={!inRoom || !wm || !living || !!open} onClick={() => void replay()}>
-                הצגה מחדש
-              </button>
-              {/* MOCK2: one tap copies the device, the browser, the screen, the card and the table of every effect that
+            {SHARE ? null : (
+              <details class="tour-panel">
+                <summary>בקרה זמנית</summary>
+                {radios(
+                  'fx',
+                  'חשיפה',
+                  cfg.fx,
+                  [
+                    ['a', 'פרץ'],
+                    ['b', 'סריקת עומק'],
+                    ['c', 'הדגשה'],
+                  ],
+                  (fx) => {
+                    setCfg({ fx });
+                    void replay(fx);
+                  },
+                )}
+                {radios(
+                  'sw',
+                  'החלפה בגלגל',
+                  cfg.sw,
+                  [
+                    ['s1', 'מגב סריקה'],
+                    ['s2', 'מהמתאר'],
+                    ['s3', 'הרמה והנחה'],
+                  ],
+                  (sw) => setCfg({ sw }),
+                )}
+                {radios(
+                  'st',
+                  'מעבר סגנון',
+                  cfg.st,
+                  [
+                    ['y1', 'פירוק והלבשה'],
+                    ['y2', 'גל חומר'],
+                  ],
+                  (st) => setCfg({ st }),
+                )}
+                {radios(
+                  'way',
+                  'בדרך לחדר',
+                  cfg.way,
+                  [
+                    ['empty', 'בית ריק'],
+                    ['full', 'בית מלא'],
+                  ],
+                  (way) => setCfg({ way }),
+                )}
+                {/* MOCK3: the designer's switches, so the owner can compare on his own phone */}
+                {radios(
+                  'frame',
+                  'פריים בטלפון',
+                  cfg.frame,
+                  [
+                    ['whole', 'כל הפריים'],
+                    ['fill', 'מילוי וגרירה'],
+                  ],
+                  (v) => {
+                    if (live.current.open || live.current.busy) return;
+                    setCfg({ frame: v });
+                  },
+                )}
+                {radios(
+                  'pick',
+                  'בחירת מוצר',
+                  cfg.pick,
+                  [
+                    ['list', 'רשימה ונקודות'],
+                    ['dots', 'נקודות בלבד'],
+                  ],
+                  (v) => setCfg({ pick: v }),
+                )}
+                {radios(
+                  'zoom',
+                  'זום',
+                  cfg.zoom,
+                  [
+                    ['pinch', 'צביטה וכפתור'],
+                    ['double', 'גם הקשה כפולה'],
+                  ],
+                  (v) => setCfg({ zoom: v }),
+                )}
+                {/* MOCK13 (FB32): a jump of two or more stations, the owner compares (also ?jump=chain) */}
+                {radios(
+                  'jump',
+                  'קפיצה בין תחנות',
+                  cfg.jump,
+                  [
+                    ['cut', 'יציאה, אור והגעה'],
+                    ['chain', 'כל התחנות ברצף'],
+                  ],
+                  (jump) => setCfg({ jump }),
+                )}
+                {radios(
+                  'bg',
+                  'רקע',
+                  cfg.bg,
+                  [
+                    ['paper', 'נייר'],
+                    ['dark', 'כהה'],
+                  ],
+                  (v) => setCfg({ bg: v }),
+                )}
+                <label class="tour-check">
+                  <input
+                    type="checkbox"
+                    id="tour-sharp"
+                    checked={cfg.sharp}
+                    onChange={(ev) => {
+                      setCfg({ sharp: ev.currentTarget.checked });
+                      const e = engine.current;
+                      if (e && !live.current.busy) sharpen(e);
+                    }}
+                  />
+                  חדות בזום
+                </label>
+                <button type="button" class="btn btn-ghost" id="tour-replay" disabled={!inRoom || !wm || !living || !!open} onClick={() => void replay()}>
+                  הצגה מחדש
+                </button>
+                {/* MOCK2: one tap copies the device, the browser, the screen, the card and the table of every effect that
                   ran, as plain text the owner pastes into the chat. That is how the frame rate on a real phone is read. */}
-              <button type="button" class="btn btn-ghost" id="tour-copy" onClick={() => void copyReport()}>
-                {copied || 'העתקת דוח'}
-              </button>
-              <p class="specs" id="tour-stat" dir="ltr">
-                {stat}
-              </p>
-              <textarea id="tour-report" class="tour-report" dir="ltr" readOnly hidden aria-label="דוח הפריימים" />
-            </details>
+                <button type="button" class="btn btn-ghost" id="tour-copy" onClick={() => void copyReport()}>
+                  {copied || 'העתקת דוח'}
+                </button>
+                <p class="specs" id="tour-stat" dir="ltr">
+                  {stat}
+                </p>
+                <textarea id="tour-report" class="tour-report" dir="ltr" readOnly hidden aria-label="דוח הפריימים" />
+              </details>
+            )}
           </div>
 
           {open && Wheel ? (

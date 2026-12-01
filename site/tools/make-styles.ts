@@ -39,8 +39,23 @@ type Cfg = {
 const cfg = read<Cfg>(sitePath('tools/tour/styles.json'));
 type Pair = { concept_he?: string; frames: { id: string; title_he?: string; line_he?: string; alt_he?: string }[] };
 const storyData = read<{ styles: { id: string; name_he: string }[]; pairs: Record<string, Pair> }>(repoPath('data/story/story.json'));
-type StoryItem = { id: string; frame: string; product: string; u: number; v: number; dot?: boolean; name_he: string; price_he: string | null; price_agorot: number | null; status: string };
-type StoryPage = { frames: { id: string; title_he?: string; aspect: number; items: string[] }[]; items: Record<string, StoryItem>; held?: { id: string; state: string }[] };
+type StoryItem = {
+  id: string;
+  frame: string;
+  product: string;
+  u: number;
+  v: number;
+  dot?: boolean;
+  name_he: string;
+  price_he: string | null;
+  price_agorot: number | null;
+  status: string;
+};
+type StoryPage = {
+  frames: { id: string; title_he?: string; aspect: number; items: string[] }[];
+  items: Record<string, StoryItem>;
+  held?: { id: string; state: string }[];
+};
 const story = read<Record<string, StoryPage>>(join(GENERATED, 'story.json'));
 const slotsHe = new Map(read<{ slots: { id: string; name_he: string }[] }>(repoPath(`data/slots/${cfg.room}.json`)).slots.map((s) => [s.id, s.name_he]));
 const namesHe = read<{ names_he: Record<string, string> }>(repoPath('data/catalog/names-he.json')).names_he;
@@ -48,11 +63,21 @@ const namesHe = read<{ names_he: Record<string, string> }>(repoPath('data/catalo
 const OUT = join(MEDIA_OUT, 'tour/styles');
 const WIDTHS = [1280, 1920] as const;
 mkdirSync(OUT, { recursive: true });
-/** an empty `⁦…⁩` isolate round a price is the story's: the page prints it as it is */
-const clean = (s: string | null): string | null => (s ? s.replace(/[⁦⁩]/g, '').replace(/ /g, ' ') : null);
+/** the story's price comes wrapped in direction isolates and a no-break space: the page prints a plain one */
+const clean = (s: string | null): string | null => (s ? s.replace(/[\u2066\u2069]/g, '').replace(/\u00a0/g, ' ') : null);
 
 type Mark = { u: number; v: number; name_he: string };
-type Frame = { id: string; title_he: string; line_he: string | null; alt_he: string; src: string; widths: number[]; aspect: number; draft: boolean; marks: Mark[] };
+type Frame = {
+  id: string;
+  title_he: string;
+  line_he: string | null;
+  alt_he: string;
+  src: string;
+  widths: number[];
+  aspect: number;
+  draft: boolean;
+  marks: Mark[];
+};
 type Look = { name_he: string; price_he: string | null; status: string };
 const styles = [];
 let files = 0;
@@ -118,19 +143,42 @@ for (const id of cfg.order) {
     const meta = await sharp(file).metadata();
     for (const w of WIDTHS) {
       const to = join(MEDIA_OUT, `${src}.${w}.webp`);
-      if (!existsSync(to) || statSync(to).mtimeMs < statSync(file).mtimeMs) await sharp(file).removeAlpha().resize({ width: w }).webp({ quality: 86, effort: 5 }).toFile(to);
+      if (!existsSync(to) || statSync(to).mtimeMs < statSync(file).mtimeMs)
+        await sharp(file).removeAlpha().resize({ width: w }).webp({ quality: 86, effort: 5 }).toFile(to);
       files++;
     }
-    frames.push({ id: x.id, title_he: x.title_he, line_he: null, alt_he: `${x.title_he}, טיוטה`, src, widths: [...WIDTHS], aspect: meta.width! / meta.height!, draft: !!x.draft, marks: [] });
+    frames.push({
+      id: x.id,
+      title_he: x.title_he,
+      line_he: null,
+      alt_he: `${x.title_he}, טיוטה`,
+      src,
+      widths: [...WIDTHS],
+      aspect: meta.width! / meta.height!,
+      draft: !!x.draft,
+      marks: [],
+    });
   }
   const held = page?.held?.length ? 'הפריים עוד בבדיקה' : null;
-  styles.push({ id, name_he: name, tour: id === cfg.tour, concept_he: pair?.concept_he ?? null, line_he: pair?.frames[0]?.line_he ?? null, held_he: frames.length ? null : held, frames, look });
+  styles.push({
+    id,
+    name_he: name,
+    tour: id === cfg.tour,
+    concept_he: pair?.concept_he ?? null,
+    line_he: pair?.frames[0]?.line_he ?? null,
+    held_he: frames.length ? null : held,
+    frames,
+    look,
+  });
 }
 
 // ---------- FB33: the style pairs' rendered transitions (none yet: the code's designed one plays) ----------
 type ClipFile = { src: string; poster: string; fps: number; frames: number; w: number; h: number; bytes: number };
 const transitions: Record<string, Record<'desktop' | 'phone', ClipFile> | null> = {};
-const want = { desktop: { key: '1920', fps: 60, kbps: 5000, max: 7500, level: '4.2' }, phone: { key: '1080', fps: 30, kbps: 1900, max: 2800, level: '4.0' } } as const;
+const want = {
+  desktop: { key: '1920', fps: 60, kbps: 5000, max: 7500, level: '4.2' },
+  phone: { key: '1080', fps: 30, kbps: 1900, max: 2800, level: '4.0' },
+} as const;
 for (const [pairKey, dir] of Object.entries(cfg.style_transitions ?? {})) {
   const [a, b] = pairKey.split('>');
   if (!a || !b || !cfg.order.includes(a) || !cfg.order.includes(b)) fail(`style_transitions "${pairKey}" is not a pair of the menu's styles`);
@@ -157,8 +205,35 @@ for (const [pairKey, dir] of Object.entries(cfg.style_transitions ?? {})) {
     if (!(existsSync(STAMP) && read<{ stamp: string }>(STAMP).stamp === stamp && existsSync(file))) {
       const tmp = join(tmpdir(), `hd-style-${process.pid}-${a}-${b}-${k}`);
       mkdirSync(tmp, { recursive: true });
-      const common = ['-framerate', String(v.fps), '-i', join(abs, w.key, '%04d.webp'), '-frames:v', String(v.frames), '-an', '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high'];
-      const rate = ['-level:v', w.level, '-pix_fmt', 'yuv420p', '-b:v', `${w.kbps}k`, '-maxrate', `${w.max}k`, '-bufsize', `${Math.round(w.max * 1.4)}k`, '-g', String(w.fps / 2)];
+      const common = [
+        '-framerate',
+        String(v.fps),
+        '-i',
+        join(abs, w.key, '%04d.webp'),
+        '-frames:v',
+        String(v.frames),
+        '-an',
+        '-c:v',
+        'libx264',
+        '-preset',
+        'slow',
+        '-profile:v',
+        'high',
+      ];
+      const rate = [
+        '-level:v',
+        w.level,
+        '-pix_fmt',
+        'yuv420p',
+        '-b:v',
+        `${w.kbps}k`,
+        '-maxrate',
+        `${w.max}k`,
+        '-bufsize',
+        `${Math.round(w.max * 1.4)}k`,
+        '-g',
+        String(w.fps / 2),
+      ];
       const ff = (args: string[]) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...args], { stdio: ['ignore', 'ignore', 'inherit'] });
       ff([...common, ...rate, '-pass', '1', '-passlogfile', join(tmp, 'p'), '-f', 'mp4', '/dev/null']);
       ff([...common, ...rate, '-pass', '2', '-passlogfile', join(tmp, 'p'), '-movflags', '+faststart', file]);
@@ -171,11 +246,27 @@ for (const [pairKey, dir] of Object.entries(cfg.style_transitions ?? {})) {
   transitions[pairKey] = out;
 }
 
+// ---------- MOCK13 (FB32, "the product page uses the studio still"): every product's studio picture, by the shop's id ----------
+// (its place on its room's sheet of studio pictures; the product page of the preview shows it in place of the room's crop)
+type TourFile = {
+  slots: { fixed?: boolean; options: { product_id: string | null; studio?: { src: string; sprite?: number[]; sheet?: number[] } | null }[] }[];
+};
+const frameIds = ['living-room', ...read<{ rooms: { frames: string[] }[] }>(sitePath('tools/tour/frames.json')).rooms.flatMap((r) => r.frames)];
+const studioBy: Record<string, { src: string; sprite: number[]; sheet: number[] }> = {};
+for (const f of frameIds) {
+  const file = join(GENERATED, `tour.${f}.warm-modern.json`);
+  if (!existsSync(file)) continue;
+  for (const sl of read<TourFile>(file).slots)
+    for (const o of sl.fixed ? [] : sl.options)
+      if (o.product_id && o.studio?.sprite && o.studio.sheet && !studioBy[o.product_id])
+        studioBy[o.product_id] = { src: o.studio.src, sprite: o.studio.sprite, sheet: o.studio.sheet };
+}
 mkdirSync(GENERATED, { recursive: true });
+writeFileSync(join(GENERATED, 'studio-by-product.json'), JSON.stringify(studioBy));
 writeFileSync(join(GENERATED, 'styles.json'), JSON.stringify({ tour: cfg.tour, order: cfg.order, styles, transitions }));
 console.log(
   `styles: ${styles.map((s) => `${s.id} (${s.tour ? 'the tour' : s.frames.length ? `${s.frames.length} frame${s.frames.length > 1 ? 's' : ''}` : 'type'}, ${s.look.length} in the look)`).join(', ')}; ` +
     `${files} frame files; transitions: ${Object.entries(transitions)
       .map(([k, v]) => `${k} ${v ? 'clip' : 'code'}`)
-      .join(', ')} → .generated/styles.json`,
+      .join(', ')}; ${Object.keys(studioBy).length} products with a studio picture for their page → .generated/styles.json, studio-by-product.json`,
 );

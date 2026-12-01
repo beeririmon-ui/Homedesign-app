@@ -12,6 +12,7 @@ export default tseslint.config(
       '.lighthouse/**',
       '**/dist/**',
       'dist-artifact/**',
+      'dist-share/**',
       'web/.ssr/**',
       '.generated/**',
       '.wrangler*/**',

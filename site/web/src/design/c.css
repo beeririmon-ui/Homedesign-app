@@ -1939,3 +1939,323 @@ html[data-design='c'] .arc.ring .arc-card .soft > .pic-name {
 html[data-design='c'] .arc[data-ground] .arc-card:has(> [data-pic])::after {
   display: none;
 }
+
+/* ================= MOCK13 (2026-12-01, FB32, FB33) =================
+   - a product with a wheel says so: a second hairline round its point, and "3 גרסאות" on its tile;
+   - the style menu in the corner cluster: a pill (four swatches and the style's name), a list that rises from it;
+   - a style's gate: the frame fills the picture, its "shop the look" runs along the foot, the caption moves up;
+   - a phone held upright: the room fills the screen (the picture runs under the band of the room's name), and the
+     strip and the controls sit tight under it; a finger drags the room sideways. */
+html[data-design='c'] .tour-spot[data-wheel] .mark::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 252, 246, 0.55);
+  pointer-events: none;
+}
+html[data-design='c'] .tour-spot .tag .vn {
+  color: #e8cf9f;
+}
+html[data-design='c'] .tour-tile .pic .vn {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 6px;
+  margin-inline: auto;
+  width: max-content;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(36, 30, 24, 0.62);
+  color: #f6ecd9;
+  font: 400 9.5px / 1.3 var(--f-text);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+/* ---------- the style menu ---------- */
+html[data-design='c'] .tour-style-btn {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 16px 0 14px;
+  border: 0;
+  border-radius: 26px;
+  background: var(--m10-glass);
+  -webkit-backdrop-filter: var(--m10-blur);
+  backdrop-filter: var(--m10-blur);
+  box-shadow: var(--m10-shadow);
+  color: var(--m10-fg);
+  cursor: pointer;
+  transition:
+    opacity var(--m10-t) var(--m10-ease),
+    transform var(--m10-t) var(--m10-ease),
+    background var(--m10-t2) var(--m10-ease);
+}
+html[data-design='c'] .tour-style-btn:hover,
+html[data-design='c'] .tour-style-btn[aria-expanded='true'] {
+  background: var(--m10-glass-hi);
+}
+html[data-design='c'] .tour-style-btn[inert] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+}
+html[data-design='c'] .tour-style-btn .sw {
+  display: grid;
+  grid-template-columns: 8px 8px;
+  gap: 2px;
+  transform: rotate(45deg);
+}
+html[data-design='c'] .tour-style-btn .sw i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #c9a57a;
+}
+html[data-design='c'] .tour-style-btn .sw i:nth-child(2) {
+  background: #e9e3d8;
+}
+html[data-design='c'] .tour-style-btn .sw i:nth-child(3) {
+  background: #9a7b5a;
+}
+html[data-design='c'] .tour-style-btn .sw i:nth-child(4) {
+  background: #7f8b78;
+}
+html[data-design='c'] .tour-style-btn .lbl {
+  display: grid;
+  text-align: start;
+  line-height: 1.1;
+}
+html[data-design='c'] .tour-style-btn .lbl small {
+  color: var(--m10-dim);
+  font: 400 10px / 1.2 var(--f-text);
+  letter-spacing: 0.12em;
+}
+html[data-design='c'] .tour-style-btn .lbl span {
+  max-width: 9.5em;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 400 15px / 1.25 var(--dz-serif);
+}
+html[data-design='c'] .tour-styles {
+  position: absolute;
+  z-index: 7;
+  width: min(320px, calc(100% - 32px));
+  padding: 14px 8px 8px;
+  border-radius: 22px;
+  background: rgba(18, 16, 14, 0.72);
+  -webkit-backdrop-filter: var(--m10-blur);
+  backdrop-filter: var(--m10-blur);
+  box-shadow: var(--m10-shadow);
+  color: var(--m10-fg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(0.98);
+  transform-origin: 0 100%;
+  transition:
+    opacity var(--m10-t2) var(--m10-ease),
+    transform var(--m10-t2) var(--m10-ease),
+    visibility 0s linear var(--m10-t2);
+}
+html[data-design='c'] .tour-styles[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity var(--m10-t) var(--m10-ease),
+    transform var(--m10-t) var(--m10-ease);
+}
+html[data-design='c'] .tour-styles-h {
+  margin: 0 14px 6px;
+  color: var(--m10-dim);
+  font: 400 11px / 1.4 var(--f-text);
+  letter-spacing: 0.14em;
+}
+html[data-design='c'] .tour-styles ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html[data-design='c'] .tour-styles button {
+  width: 100%;
+  min-height: 52px;
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 4px;
+  align-items: baseline;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--m10-fg);
+  text-align: start;
+  cursor: pointer;
+  transition: background var(--m10-t2) var(--m10-ease);
+}
+html[data-design='c'] .tour-styles button:hover,
+html[data-design='c'] .tour-styles button:focus-visible {
+  background: rgba(247, 242, 234, 0.08);
+}
+html[data-design='c'] .tour-styles .n {
+  grid-row: 1 / 3;
+  color: var(--m10-faint);
+  font: 400 11px / 1 var(--f-text);
+  font-variant-numeric: tabular-nums;
+}
+html[data-design='c'] .tour-styles .nm {
+  font: 400 19px / 1.2 var(--dz-serif);
+}
+html[data-design='c'] .tour-styles small {
+  grid-column: 2;
+  color: var(--m10-dim);
+  font: 400 11px / 1.4 var(--f-text);
+}
+html[data-design='c'] .tour-styles button[aria-current='true'] .nm {
+  color: #e8cf9f;
+}
+
+/* ---------- the gate ---------- */
+html[data-design='c'] .tour-t.t-gate .tour-soon {
+  color: #e8cf9f;
+}
+html[data-design='c'] .tour-look .pic {
+  background: radial-gradient(120% 120% at 34% 26%, #f7f0e6 0%, var(--m12-cream) 55%, #e9dfd1 100%);
+  box-shadow:
+    var(--m12-lift),
+    inset 0 0 14px -4px var(--m12-cream-edge);
+}
+html[data-design='c'] .tour-look .pr {
+  color: var(--m10-dim);
+}
+
+/* ---------- a wide screen ---------- */
+@media (min-aspect-ratio: 11/10) and (min-height: 501px) {
+  html[data-design='c'] .tour-style-btn {
+    bottom: var(--m10-foot);
+    inset-inline-end: calc(var(--wx) + var(--m10-in) + 62px);
+  }
+  html[data-design='c'] .route {
+    inset-inline-end: calc(var(--wx) + var(--m10-in) + 62px + 176px);
+    max-width: calc(var(--ww) * 0.56 - 176px);
+  }
+  html[data-design='c'] .tour-styles {
+    bottom: calc(var(--m10-foot) + 64px);
+    inset-inline-end: calc(var(--wx) + var(--m10-in) + 62px);
+  }
+  /* the gate: its look along the foot, from the caption's side to the cluster; the caption over it */
+  html[data-design='c'] .tour[data-gate] .tour-top {
+    bottom: calc(var(--m10-foot) + 132px);
+  }
+  html[data-design='c'] .tour[data-gate] .tour-cell {
+    justify-items: start;
+    padding-inline-start: var(--m10-in);
+  }
+  html[data-design='c'] .tour-look {
+    max-width: calc(var(--ww) - 2 * var(--m10-in) - 260px);
+    padding: 0;
+  }
+  html[data-design='c'] .tour-look .pr {
+    text-shadow: var(--m10-text-shadow);
+  }
+}
+
+/* ---------- a phone held upright: the room fills the screen ---------- */
+@media (max-aspect-ratio: 11/10) {
+  html[data-design='c'] .tour[data-frame='whole'] {
+    min-height: 520px;
+  }
+  html[data-design='c'] .tour[data-frame='whole'] .tour-g {
+    /* the band under the picture: the count, the strip, the controls (tight, thumb-high) */
+    --bb: calc(206px + var(--safe-b));
+    --ww: 100cqw;
+    --wh: calc(100cqh - var(--bb));
+    --wx: 0px;
+    --wy: 0px;
+    grid-template: 'win' var(--wh) 'bot' var(--bb) / 100%;
+  }
+  html[data-design='c'] .tour[data-frame='whole'] .tour-win {
+    grid-area: win;
+  }
+  /* the room's name over the top of the picture, on its fade */
+  html[data-design='c'] .tour[data-frame='whole'] .tour-top {
+    grid-area: win;
+    align-self: start;
+    position: relative;
+    z-index: 3;
+    padding: 14px 16px 0;
+    pointer-events: none;
+    text-shadow: var(--m10-text-shadow);
+  }
+  html[data-design='c'] .tour[data-frame='whole'] .tour-top button {
+    pointer-events: auto;
+  }
+  html[data-design='c'] .tour[data-frame='whole'] .tour-t h1,
+  html[data-design='c'] .tour[data-frame='whole'] .tour-t .h {
+    font-size: 30px;
+  }
+  html[data-design='c'] .tour[data-frame='whole'] .tour-sale {
+    color: var(--m10-dim);
+  }
+  html[data-design='c'] .tour[data-frame='whole'] .tour-frames.segmented button {
+    min-height: 36px;
+    background: rgba(18, 16, 14, 0.38);
+    -webkit-backdrop-filter: var(--m10-blur);
+    backdrop-filter: var(--m10-blur);
+  }
+  html[data-design='c'] .tour[data-frame='whole'] .tour-bot {
+    grid-area: bot;
+    grid-template-rows: 30px 112px minmax(64px, 1fr);
+  }
+  /* the controls: the menu at the corner, the style beside it, the next station after them */
+  html[data-design='c'] .tour-style-btn {
+    bottom: calc(14px + var(--safe-b));
+    inset-inline-end: calc(var(--s-4) + 60px);
+    width: 52px;
+    padding: 0;
+    justify-content: center;
+    background: rgba(247, 242, 234, 0.07);
+    box-shadow: none;
+  }
+  html[data-design='c'] .tour-style-btn .lbl {
+    display: none;
+  }
+  html[data-design='c'] .tour-fold,
+  html[data-design='c'] .route {
+    bottom: calc(14px + var(--safe-b));
+  }
+  html[data-design='c'] .route {
+    inset-inline-end: calc(var(--s-4) + 120px);
+    max-width: calc(100% - 2 * var(--s-4) - 120px);
+  }
+  html[data-design='c'] .tour-styles {
+    bottom: calc(76px + var(--safe-b));
+    inset-inline: var(--s-4);
+    width: auto;
+  }
+  /* the panel of rooms rises over the picture, not only over the band */
+  html[data-design='c'] .tour[data-frame='whole'] .tour-more {
+    max-height: 78%;
+  }
+  /* the wheel: its name and X over the picture's top, the ring over the band */
+  html[data-design='c'] .tour[data-frame='whole'] .picker {
+    grid-template: 'head' auto 'win' minmax(0, 1fr) 'arc' 164px 'name' 16px 'info' 16px 'go' auto / 100%;
+  }
+  html[data-design='c'] .tour[data-frame='whole'] .picker-head {
+    padding-top: 12px;
+    text-shadow: var(--m10-text-shadow);
+  }
+  html[data-design='c'] .tour[data-frame='whole'] .tour-look {
+    padding-top: 4px;
+  }
+}
+/* the gate's look runs over the picture's foot: a deeper fade under it, so the names and prices read */
+html[data-design='c'] .tour[data-gate] .tour-win::after {
+  background:
+    linear-gradient(to top, rgba(10, 9, 8, 0.66), rgba(10, 9, 8, 0.24) 26%, rgba(10, 9, 8, 0) 44%),
+    linear-gradient(to bottom, rgba(10, 9, 8, 0.34), rgba(10, 9, 8, 0) 16%);
+}

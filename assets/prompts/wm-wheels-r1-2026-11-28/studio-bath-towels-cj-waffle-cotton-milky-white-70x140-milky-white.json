@@ -1,0 +1,30 @@
+{
+ "asset_id": "wm-wheel-studio-bath-towels-cj-waffle-cotton-milky-white-70x140-milky-white",
+ "variant": "bath-towels-cj-waffle-cotton-milky-white-70x140-milky-white",
+ "date": "2026-11-28",
+ "brief": "briefs/wm-wheels-round1-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "f36bde9d-7cd0-4036-b38d-2a476dfbf469",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/img-7dd9dd503cf34f6f6bd9dac392b87039-0-1795876114684-6384fe45.jpg",
+   "input": "https://cf.cjdropshipping.com/quick/product/8489f01b-dac5-4916-8684-fb67baeceba0.jpg (the SKU photo Milky White)",
+   "idempotency_key": "wm-wr1-studio-towel-milky-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "06f0e9ac-d5c2-4a47-9a3d-618a1a25a48a",
+    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-8a567f9d6e95107fb92bcdd61f43939a-1796137205316-74d329d5.png"
+   }
+  }
+ ],
+ "prompt": "Studio product photograph of one 70 x 140 cm cotton bath towel exactly as in the reference image (same colour, weave and texture): colour Milky White, a warm milky white, with a clear square waffle weave. Folded neatly, as sold, into a soft thick rectangle lying flat on the floor of the backdrop, the folded layers visible at the side. Only the towel, nothing else. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 70 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos.",
+ "seed": "not seedable (flux-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "wr1 tools/studio.py from_matte: one global white balance (the lit backdrop to L* 92 / a* 1 / b* 7; lamps: exposure only), the backdrop rebuilt from its own low-pass darker-only (contact shadow, no light rim), the edge un-mixed with the matte, reframed to the FB20 square",
+ "references": "the card SKU photo (supplier URL, or rehosted on var2); the supplier pixels stay out of the output"
+}

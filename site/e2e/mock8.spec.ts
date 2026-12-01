@@ -63,7 +63,8 @@ test.describe('MOCK8: the arrival by scroll, the cushion wheel, the studio pictu
   /** the walk tools/tour/arrival.json picks (its end: a still the push walks on from, or the room's own frame) */
   const walk = read<{ walk: string; end: 'still' | 'room'; frames: number }>(join(SITE, '.generated', 'arrival.json'));
 
-  test('the arrival by scroll impulses: a push plays a stretch and rests, 2–3 reach the living room, handed over to the value', async ({ page }) => {
+  // MOCK13 (FB32): the walk no longer rests between pushes; it plays through (e2e/mock13.spec.ts)
+  test.skip('the arrival by scroll impulses: a push plays a stretch and rests, 2–3 reach the living room, handed over to the value', async ({ page }) => {
     await page.goto('/tour/?skip=1');
     await ready(page);
     await atRest(page);

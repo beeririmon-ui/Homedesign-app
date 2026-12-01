@@ -22,6 +22,8 @@ export const DEFAULT_DESIGN: Design = 'c';
 
 function read(): Design | null {
   if (typeof __TOUR__ === 'undefined' || !__TOUR__ || typeof location === 'undefined') return null;
+  // MOCK13 (FB34): the share build wears the preview's look, whatever its address says
+  if (typeof __SHARE__ !== 'undefined' && __SHARE__) return DEFAULT_DESIGN;
   const q = new URLSearchParams(location.search).get('design');
   try {
     if (q === '0' || isDesign(q)) {

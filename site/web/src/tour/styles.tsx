@@ -53,7 +53,8 @@ export const styleClip = (from: string, to: string): StyleClip | null => D.trans
 /** what the menu says under a style's name */
 export const styleStatusHe = (s: StyleEntry): string => (s.tour ? 'הסיור המלא' : s.frames.length ? 'שער המגזין · הסיור בקרוב' : 'הסיור בקרוב');
 /** a gate frame's file for this screen (a phone takes the 1280) */
-export const frameFile = (f: StyleFrame, cssWidth: number, base: string): string => `${base}${f.src}.${cssWidth <= 900 ? f.widths[0] : f.widths[f.widths.length - 1]}.webp`;
+export const frameFile = (f: StyleFrame, cssWidth: number, base: string): string =>
+  `${base}${f.src}.${cssWidth <= 900 ? f.widths[0] : f.widths[f.widths.length - 1]}.webp`;
 
 /** the frame's box in a window of w × h (cover, its centre kept): where a point of it lands, in CSS px */
 export function coverPoint(u: number, v: number, aspect: number, w: number, h: number): { x: number; y: number; on: boolean } {
@@ -161,14 +162,19 @@ export async function styleTransition(io: StyleIO): Promise<void> {
 }
 /** the end state, held without an animation: the target in, the frame that left out */
 function settle(io: StyleIO): void {
-  io.out.getAnimations().forEach((a) => a.cancel());
-  io.in.getAnimations().forEach((a) => a.cancel());
-  io.sweep?.getAnimations().forEach((a) => a.cancel());
+  // the end values are written with the elements' own CSS transitions held, so taking the animations away changes
+  // nothing on screen (a transition from the value under the animation would flash the room for a moment)
+  const els = [io.out, io.in];
+  for (const el of els) el.style.transition = 'none';
   io.out.style.opacity = '0';
   io.out.style.transform = '';
   io.in.style.opacity = '1';
   io.in.style.transform = '';
   io.in.style.visibility = 'visible';
+  for (const el of els) el.getAnimations().forEach((a) => a.cancel());
+  io.sweep?.getAnimations().forEach((a) => a.cancel());
+  for (const el of els) void getComputedStyle(el).opacity;
+  for (const el of els) el.style.transition = '';
 }
 
 /** the menu: a style a row, its status under its name; the current one marked */

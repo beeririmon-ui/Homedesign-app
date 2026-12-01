@@ -47,7 +47,8 @@ for (const id of built) {
         slot: s.id,
         position: o.position,
         wheel: s.options.length > 1,
-        shown: o.cut ? 'name' : 'card',
+        // MOCK13 (FB32): no card outside the room any more: until its still, a product is its name
+        shown: 'name',
         cut: o.cut ?? null,
       });
       rows.set(key, row);

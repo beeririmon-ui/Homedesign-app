@@ -3,7 +3,9 @@ import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'n
 import { join, relative } from 'node:path';
 import { GENERATED, sitePath } from './lib/paths';
 
-const OUT = sitePath('dist-artifact');
+/** MOCK13 (FB34): `HD_SHARE=1` checks the share-safe preview (dist-share/), its batches in share-batches.json */
+const SHARE = process.env.HD_SHARE === '1';
+const OUT = sitePath(SHARE ? 'dist-share' : 'dist-artifact');
 // MOCK4: the Artifact's own limits (the publish tool, 2026-11): one publish sends at most 255 files and 64 MB, and a
 // binary file is at most 15 MB (the page itself 16 MB). MOCK1–3 held themselves to 200 files and 12 MB, before videos.
 // MOCK11 (2026-11-27, briefs/site-mock11-route-legs-2026-11-27.md): a version holds up to 511 files and 256 MB, sent in
@@ -50,7 +52,14 @@ for (const f of files) {
   const rel = relative(OUT, f);
   if (rel === 'index.html') continue;
   // WebP pictures, and (MOCK4) the arrival's two walks as H.264 MP4, (MOCK9) and the route's legs
-  check(/^media\/[A-Za-z0-9/._-]+\.webp$/.test(rel) || /^media\/tour\/(arrival|route)\/[A-Za-z0-9._-]+\.mp4$/.test(rel), `unexpected file: ${rel}`);
+  check(/^media\/[A-Za-z0-9/._-]+\.webp$/.test(rel) || /^media\/tour\/(arrival|route|styles\/x)\/[A-Za-z0-9._-]+\.mp4$/.test(rel), `unexpected file: ${rel}`);
+  // MOCK13 (FB34): the share build ships no supplier photo (IMG1)
+  if (SHARE) check(!/^media\/products\//.test(rel), `a supplier photo in the share build: ${rel}`);
+}
+// MOCK13 (FB34): nor names one, nor carries a test page, a fixture or the temporary panel
+if (SHARE) {
+  check(!/media\/products\/[^"'\s]+\.webp/.test(html), 'the share build names a supplier photo');
+  check(!/בקרה זמנית|העתקת דוח|fixture-wheel/.test(html), 'the share build carries the temporary panel or a fixture');
 }
 
 // the publishes: one, or the page and the rest, then the route's new legs (MOCK11)
@@ -63,13 +72,13 @@ batches.forEach((b, i) => {
 });
 mkdirSync(GENERATED, { recursive: true });
 writeFileSync(
-  join(GENERATED, 'artifact-batches.json'),
+  join(GENERATED, SHARE ? 'share-batches.json' : 'artifact-batches.json'),
   JSON.stringify(batches.map((b) => ({ files: b.length, mb: +(size(b) / 1048576).toFixed(2), paths: b.map((f) => relative(OUT, f)).sort() }))),
 );
 
 const biggest = files.reduce((a, f) => (statSync(f).size > statSync(a).size ? f : a));
 console.log(
-  `dist-artifact: ${files.length} files, ${(bytes / 1048576).toFixed(2)} MB (index.html ${(statSync(join(OUT, 'index.html')).size / 1024).toFixed(0)} KB; ` +
+  `${SHARE ? 'dist-share' : 'dist-artifact'}: ${files.length} files, ${(bytes / 1048576).toFixed(2)} MB (index.html ${(statSync(join(OUT, 'index.html')).size / 1024).toFixed(0)} KB; ` +
     `the largest ${relative(OUT, biggest)} ${(statSync(biggest).size / 1048576).toFixed(2)} MB)`,
 );
 if (problems.length) {
