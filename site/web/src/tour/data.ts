@@ -69,6 +69,8 @@ export type TourOption = {
   price_provisional: boolean;
   available: boolean;
   dims_he: string | null;
+  /** MOCK13.2: what the sale holds where the room shows more ("כלי ריק, בלי שעווה"); absent for most products */
+  contents_he?: string;
   set: boolean;
   card_id?: string | null;
   /**

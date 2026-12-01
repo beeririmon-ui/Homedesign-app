@@ -356,6 +356,7 @@ function wheelHouse(s: TourSlot): House {
       return (
         <p class="specs tour-info" key={pos}>
           {o.price_agorot && o.available ? <Price agorot={o.price_agorot} provisional={o.price_provisional} /> : o.set ? null : <span>{priceHe(s, o)}</span>}
+          {o.contents_he ? <span class="tour-contents">{o.contents_he}</span> : null}
           {page ? <a href={page}>לעמוד המוצר</a> : null}
         </p>
       );

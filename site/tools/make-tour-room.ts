@@ -708,6 +708,8 @@ type Shop = {
 const shopFile = join(GENERATED, 'catalog.tour-rooms.full.json');
 if (!existsSync(shopFile)) fail(`${shopFile} is missing: npm run tour builds it first`);
 const shop = new Map(read<{ products: Shop[] }>(shopFile).products.map((p) => [p.card_id ?? p.id, p]));
+/** MOCK13.2 (faithfulness): what the sale holds where the room shows more (data/catalog/names-he.json contents_he) */
+const contentsHe = read<{ contents_he?: Record<string, string> }>(repoPath('data/catalog/names-he.json')).contents_he ?? {};
 /** the shop's name of a card, with the option the layer shows (its colour, its size) when the shop has that option */
 function shopName(p: Shop, product: string, card: string): string {
   // a copy's layer is named after its original (registration 1.3.9: `mirror_of`)
@@ -1318,6 +1320,8 @@ const option = (slot: string, n: number, product: string, card: string | null) =
     price_provisional: held ? false : (p?.price_provisional ?? false),
     available: !held && !!p && p.availability.status === 'available',
     dims_he: p ? dimsHe(p.dimensions_cm, c.slots[slot]!.kind) : null,
+    // MOCK13.2: a candle cup sold empty, a diffuser sold without reeds or oil: the close-up says it beside the price
+    ...(p && card && contentsHe[card] ? { contents_he: contentsHe[card] } : {}),
     set: false,
     // MOCK8 (FB20): the option's studio picture (the product as sold), on the room's studio sheets; MOCK12 (FB29): every
     // product's, not the wheel's only. A print whose rights are not confirmed keeps its close-up in the preview (PR1)

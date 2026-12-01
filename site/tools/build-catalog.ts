@@ -142,6 +142,11 @@ const designerNames: Record<string, string> = {
 const designerDescriptions: Record<string, string> = existsSync(namesPath)
   ? ((readJson(namesPath) as { description_he?: Record<string, string> }).description_he ?? {})
   : {};
+// MOCK13.2 (QA re-shoot 2026-12-01, faithfulness): what the sale holds where the room's picture shows more (a candle
+// cup's wax, a diffuser's reeds and oil): names-he.json contents_he, the first of the product's notes
+const designerContents: Record<string, string> = existsSync(namesPath)
+  ? ((readJson(namesPath) as { contents_he?: Record<string, string> }).contents_he ?? {})
+  : {};
 // S15 (§2 row 5, §5): the slot's name as the site shows it, over the binding name in data/slots (which does not change)
 const displayFile = sitePath('tools/display-he.json');
 const slotNamesHe: Record<string, string> = existsSync(displayFile)
@@ -652,6 +657,7 @@ function buildProduct(card: ProductCard, path: string, roomId: string, slot: Slo
   const color = colorNameHe(card.colors.dominant_hex);
   // MOCK5: a copy is the same product: the designer's name and the line of its original when it has none of its own
   const named = designerNames[card.id] ?? designerNames[econId];
+  const contents = designerContents[card.id] ?? designerContents[econId];
   // ת8: the line names the default SKU by its Hebrew labels (a set's own axis aside); a product the designer has not
   // named takes its base name and that label (the line rule), else the name composed from slot, material and colour
   const set = lineData.sets[card.id] ?? lineData.sets[econId] ?? null;
@@ -777,7 +783,10 @@ function buildProduct(card: ProductCard, path: string, roomId: string, slot: Slo
     dimensions_cm: { width: d.width ?? null, depth: d.depth ?? null, height: d.height ?? null },
     color_hex: card.colors.dominant_hex,
     shipping_days: shippingDays(card) ?? ship.days,
-    notes_he: productNotes(slot, fillerNames, { wiredInSafety: safety?.power === 'wired', packChoice: pack !== null }),
+    notes_he: [
+      ...(contents ? [`${contents}.`] : []),
+      ...productNotes(slot, fillerNames, { wiredInSafety: safety?.power === 'wired', packChoice: pack !== null }),
+    ],
     set_of: slot.set_of ?? null,
     variants: variantsFull.map((v) => ({ id: v.id, label_he: v.label_he })),
     pack,
