@@ -1,0 +1,31 @@
+{
+ "asset_id": "wm-wheel-studio-bench-throw-cj-waffle-blanket-200x230-beige",
+ "variant": "bench-throw-cj-waffle-blanket-200x230-beige",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
+ "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "99decf74-b0ac-4a9c-a38f-125b9b74b18c",
+   "share": "https://www.var2.ai/image/99decf74-b0ac-4a9c-a38f-125b9b74b18c",
+   "input": "https://oss-cf.cjdropshipping.com/product/2026/02/05/10/98cb4192-d24d-46b3-9c1a-035d20275995_trans.jpeg (references only)",
+   "idempotency_key": "wm-st-mb-bench-throw-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "cf04dfaf-9400-4c97-8fc3-ddb02e58674f"
+   },
+   "earlier": []
+  }
+ ],
+ "prompt": "Studio product photograph of one blanket exactly as in the reference image (same colour, knit and texture): a 200 x 230 cm cotton blanket with a large-cell waffle knit in beige, a warm light sandy beige, soft and thick. It is folded neatly, as sold, into a thick soft rectangle lying flat on the floor of the backdrop, the folded layers visible at the side, and one corner of the top layer folded back so the waffle texture reads on both faces. No bed, nothing else. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still"
+}

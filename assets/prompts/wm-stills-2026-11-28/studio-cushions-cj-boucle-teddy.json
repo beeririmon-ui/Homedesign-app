@@ -1,0 +1,32 @@
+{
+ "asset_id": "wm-wheel-studio-cushions-cj-boucle-teddy",
+ "variant": "cushions-cj-boucle-teddy",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
+ "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "f44aa21f-028b-410b-979e-024991124802",
+   "share": "https://www.var2.ai/image/f44aa21f-028b-410b-979e-024991124802",
+   "input": "https://cf.cjdropshipping.com/quick/product/579fe58b-ccc2-4ce3-a05d-7dd813d5f0e9.jpg (references only)",
+   "idempotency_key": "wm-st-mb-cushion-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "0881f3a0-1ad0-4da5-bfb7-4d93e4f31b33"
+   },
+   "earlier": []
+  }
+ ],
+ "prompt": "Studio product photograph of one lumbar cushion exactly as in the reference image (same fabric, texture and colour): 30 x 50 cm, a cover of thick chenille boucle, teddy-like, in milk tea, a very pale warm beige, with a dense nubby curled surface, plump with soft corners and a hidden zip. It stands upright on its long edge on the floor of the backdrop, leaning slightly back on its own without support, the long front face toward the camera, the boucle texture caught by the side light. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still",
+ "note": "Milk Tea 30x50 (the proposal's option); the card's in_room SKU is White 50x50. dE measured on the cushion area of the Milk Tea SKU photo only (box), not the cactus and sofa"
+}

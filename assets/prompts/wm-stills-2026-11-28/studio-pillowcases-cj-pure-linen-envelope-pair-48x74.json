@@ -1,0 +1,47 @@
+{
+ "asset_id": "wm-wheel-studio-pillowcases-cj-pure-linen-envelope-pair-48x74",
+ "variant": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
+ "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "237826f5-f412-486f-94e6-c827c5af808e",
+   "share": "https://www.var2.ai/image/237826f5-f412-486f-94e6-c827c5af808e",
+   "input": "https://cf.cjdropshipping.com/quick/product/e7d84515-6752-48a0-9197-6fd90043d530.jpg (references only)",
+   "idempotency_key": "wm-st-mb-pillowcases-r3",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": null
+   },
+   "earlier": [
+    {
+     "key": "wm-st-mb-pillowcases-r1",
+     "model": "flux-2 1K i2i",
+     "tokens": 250,
+     "pid": "6a89991a-1441-4585-863e-a10046a4b096",
+     "verdict": "NOT USED: came out as two stuffed pillows; the product is the empty covers"
+    },
+    {
+     "key": "wm-st-mb-pillowcases-r2",
+     "model": "flux-2 1K i2i",
+     "tokens": 250,
+     "pid": "2e6ce20d-84dd-4a51-ae9c-72068e7b6641",
+     "verdict": "NOT USED: still reads as padded pillows"
+    }
+   ]
+  }
+ ],
+ "prompt": "Studio product photograph of a pair of empty linen pillowcases in the caramel colour of the reference image, folded flat as sold in a shop, like folded shirts: each 48 x 74 cm pure washed linen in caramel, a warm rust-orange brown, softly crumpled with visible slub. They contain no pillow and no filling: each is a thin flat folded piece of fabric only about 1 cm thick, folded in half and in half again into a neat flat rectangle about 37 x 24 cm. The two lie one on the other on the floor of the backdrop, the top one shifted 2-3 cm, the folded edge and the open envelope end toward the camera; they look like folded linen, not like cushions or pillows. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still",
+ "note": "Caramel pairs (the proposal's option); the card's in_room SKU is the natural flax pair"
+}
