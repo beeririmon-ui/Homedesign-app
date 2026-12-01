@@ -30,7 +30,6 @@ import hashlib
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 import time
@@ -389,12 +388,18 @@ def tests() -> dict:
     text = re.sub(r"\x1b\[[0-9;]*m", "", run("vitest", ["npx", "--no-install", "vitest", "run"], SITE))
     m = re.search(r"Tests\s+(\d+) passed(?: \| (\d+) skipped)?(?: \((\d+)\))?", text)
     vitest = {"passed": int(m.group(1)) if m else None, "skipped": int(m.group(2) or 0) if m else None}
+    say(f"ok    vitest: {vitest['passed']} passed, {vitest['skipped']} skipped")
     run("web-build", ["npm", "run", "build", "-w", "@hd/web"], SITE, {"HD_OFFLINE": "1"})
     report = LOGS / "e2e.json"
     text = run("e2e", ["npx", "--no-install", "playwright", "test", "--project=e2e", "--reporter=list,json", *E2E_SPECS],
                SITE, {"PLAYWRIGHT_JSON_OUTPUT_NAME": str(report)}, ok_codes=(0, 1))
     if not report.exists():
         raise Fail(f"e2e: no JSON report (see {rel(LOGS / 'e2e.log')})")
+    return {"vitest": vitest, **e2e_result(report)}
+
+
+def e2e_result(report: Path) -> dict:
+    """Playwright's JSON report: every test by spec file; a failure that is a known flake is reported as known."""
     data = json.loads(report.read_text(encoding="utf-8"))
     passed, skipped, failed = [], [], []
 
@@ -417,15 +422,14 @@ def tests() -> dict:
     if real or data.get("errors"):
         lines = [f"{f}: {t}" for f, t, _ in real] + [str(e.get("message", e))[:200] for e in data.get("errors", [])]
         raise Fail(f"e2e: {len(real)} failed (see {rel(LOGS / 'e2e.log')}):\n  " + "\n  ".join(lines))
-    say(f"ok    tests: vitest {vitest['passed']} passed; e2e {len(passed)} passed, {len(skipped)} skipped"
-        + "".join(f"; known flake {k} ({f}), not a failure" for f, _, k in known))
-    by_spec = {}
-    for f, _ in passed + skipped + [(f, t) for f, t, _ in failed]:
-        by_spec.setdefault(f, {"passed": 0, "total": 0})
-        by_spec[f]["total"] += 1
+    by_spec: dict[str, dict[str, int]] = {}
+    for f, _ in passed + skipped + failed:
+        by_spec.setdefault(f, {"passed": 0, "total": 0})["total"] += 1
     for f, _ in passed:
         by_spec[f]["passed"] += 1
-    return {"vitest": vitest, "e2e": by_spec, "known_flakes": [{"id": k, "file": f, "test": t} for f, t, k in known]}
+    say("ok    e2e: " + ", ".join(f"{f} {v['passed']}/{v['total']}" for f, v in by_spec.items())
+        + "".join(f"; known flake {k} ({f}), not a failure" for f, _, k in known))
+    return {"e2e": by_spec, "known_flakes": [{"id": k, "file": f, "test": t} for f, t, k in known]}
 
 
 # ====================================================================================================================
@@ -546,7 +550,7 @@ def summary(plan: dict) -> None:
                      str(len(e["publishes"])) if e["publishes"] else "nothing to publish"))
     w = [max(len(r[i]) for r in rows) for i in range(len(rows[0]))]
     for i, r in enumerate(rows):
-        say("  " + "  ".join(c.ljust(w[j]) if j in (0, 1, 5) else c.rjust(w[j]) for j, c in enumerate(r)))
+        say(("  " + "  ".join(c.ljust(w[j]) if j in (0, 1, 5) else c.rjust(w[j]) for j, c in enumerate(r))).rstrip())
         if i == 0:
             say("  " + "  ".join("-" * x for x in w))
     for name, e in plan["artifacts"].items():
