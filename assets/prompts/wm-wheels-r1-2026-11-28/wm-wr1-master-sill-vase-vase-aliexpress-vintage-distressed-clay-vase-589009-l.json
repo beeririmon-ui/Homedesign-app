@@ -1,0 +1,158 @@
+{
+ "asset_id": "wm-wr1-master-sill-vase-vase-aliexpress-vintage-distressed-clay-vase-589009-l",
+ "date": "2026-11-28",
+ "brief": "briefs/wm-wheels-round1-2026-11-28.md",
+ "plan": "docs/proposals/wm-wheels-plan-2026-11-28.md",
+ "room": "master",
+ "frame": "MB0",
+ "slot": "sill-vase",
+ "product": "vase-aliexpress-vintage-distressed-clay-vase-589009-l",
+ "job": {
+  "model": "nano-banana-2",
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "16:9",
+  "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/6f041c88-c3ac-4e10-9a6f-dae64b1386bc.png",
+  "image_refs": [
+   "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/7c73ae42-9a25-4cf6-b428-05a9f9a6abdc.webp"
+  ],
+  "idempotency_key": "wm-wr1-mb-sill-clay-e1-20261201",
+  "prompt": "Image 1 is the photograph to edit: a bedroom corner with a tall window and a sheer linen curtain; on the deep window sill stands a slim cream fluted column vase on a turned foot, holding a green eucalyptus sprig, against the daylight. Image 2 is a product reference only (size L). Edit image 1: change ONLY the cream fluted vase; nothing else changes. It becomes the vase in image 2: a vintage unglazed clay vase, 31 cm tall and 15 cm wide with an 8 cm mouth, warm cream-beige clay with fine horizontal combed ridges all over and a softly distressed, dry matte surface, an elongated egg shape with broad shoulders tapering to a narrower foot and a small rolled lip. The same green sprig stands in its mouth. It stands upright on the sill on the same spot, its foot where the old vase's foot is; it is taller than the old vase (31 cm against 24.7 cm) and much wider (15 cm against 8.5 cm). Light it with the room's own light: soft daylight from the window behind and beside it, a soft contact shadow on the sill. Where the old vase was and the new one is not, the window frame, the wall, the sill and the curtain continue exactly as they are. Keep the window, the trees outside, the curtain, the wall and the sill exactly as they are. Photorealistic, the same camera and light.",
+  "pid": "c465e5b6-6b4f-4e2d-8930-b4037a7faa80"
+ },
+ "crop": [
+  0,
+  300,
+  1280,
+  1020
+ ],
+ "sent_px": [
+  2560,
+  1440
+ ],
+ "sent_sha256": "b8347e471fc5fb437d2e6e79d729b1457ba6ec3d91ca55c3d9daea1b27f2c0d7",
+ "registration": {
+  "matches": 693,
+  "inliers": 465,
+  "residual_px_median": 0.52,
+  "residual_px_p90": 1.087,
+  "A": [
+   [
+    0.930339,
+    -0.000429,
+    0.157487
+   ],
+   [
+    1.5e-05,
+    0.929066,
+    5.394449
+   ]
+  ],
+  "tone_gain_offset": [
+   [
+    0.9992,
+    -0.0079
+   ],
+   [
+    1.008,
+    -0.0086
+   ],
+   [
+    1.0132,
+    -0.0175
+   ]
+  ],
+  "unchanged_share": 0.936,
+  "returned_px": [
+   2752,
+   1536
+  ],
+  "mean_abs_diff_unchanged": 2.9
+ },
+ "cut": {
+  "row": 5,
+  "refit": [
+   {
+    "piece_bbox": [
+     181,
+     497,
+     340,
+     898
+    ],
+    "scale": 0.8832,
+    "from_centre": [
+     260.5,
+     697.5
+    ],
+    "to_centre": [
+     262.25,
+     720.92
+    ],
+    "matrix_canvas": [
+     [
+      0.8832,
+      0.0,
+      32.18
+     ],
+     [
+      0.0,
+      0.8832,
+      104.9
+     ]
+    ]
+   }
+  ],
+  "core_px": 25201,
+  "core_bbox_canvas": [
+   194,
+   545,
+   331,
+   897
+  ],
+  "alpha_px": 33714,
+  "alpha_255_px": 23194,
+  "shadow_px": 12018,
+  "opts": {
+   "zone": [
+    150,
+    420,
+    480,
+    960
+   ],
+   "influence": 15,
+   "shadow_min": 0.6,
+   "mask_file": "rooms/master/opt/mb-sill-clay-bmask.png",
+   "reveal": true,
+   "solve_above": false,
+   "soften": 0.5,
+   "fringe": [
+    0,
+    2
+   ],
+   "erode_core": 1,
+   "refit": [
+    {
+     "bbox": [
+      181,
+      497,
+      340,
+      898
+     ],
+     "center": [
+      262.25,
+      720.92
+     ],
+     "height": 355.04
+    }
+   ]
+  },
+  "code_fixes": {
+   "black_toe": {
+    "rule": "L* < 20 mapped to 15.5 + L*/20 x 4.5 (the plate p0.5)",
+    "px": 1561
+   }
+  }
+ },
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the references and the settings are kept",
+ "references_policy": "supplier photos are references only (var2 fetches the card URL); no supplier pixel is in a layer or a committed file"
+}

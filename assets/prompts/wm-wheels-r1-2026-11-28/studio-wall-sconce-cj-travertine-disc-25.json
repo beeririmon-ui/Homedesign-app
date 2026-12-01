@@ -1,0 +1,30 @@
+{
+ "asset_id": "wm-wheel-studio-wall-sconce-cj-travertine-disc-25",
+ "variant": "wall-sconce-cj-travertine-disc-25",
+ "date": "2026-11-28",
+ "brief": "briefs/wm-wheels-round1-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "1b0a1514-5120-4e2c-8768-679f8c6fb12b",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/img-2953fb9478204301277db8978ee907d3-0-1796139530355-cee91669.jpg",
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/33de6e0b-d805-4bb1-8112-75b4d8199c23.jpg (the SKU photo Style A 25 cm, rehosted)",
+   "idempotency_key": "wm-wr1-studio-sconce-disc-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "81c0ef5e-52f8-476d-a254-600e73c64ca9",
+    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-db323577bc0329d72fc046d0bd13a3d4-1796140545262-b40ab78e.png"
+   }
+  }
+ ],
+ "prompt": "Studio product photograph of one wall light exactly as in the reference image (Style A): a round flat disc wall sconce, 25 cm across and 6.5 cm thick, an outer ring of honey-beige yellow travertine-look stone with fine pores around a flat inset centre disc of light solid wood with a soft swirling grain, mounted flat on the wall with no arm. It is mounted at the centre of the upright wall of a seamless warm off-white paper backdrop in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no texture. It is switched off, so the stone and the wood are clearly seen, and the backdrop is evenly lit with no wash, glow or halo on it. One large soft key light from the upper left with gentle fill; a soft, short contact shadow of the disc on the wall. Camera: a three-quarter view from the front-left, slightly above the lamp, so its round front, its edge and its depth from the wall are visible; the lamp centred and filling about 60 percent of the frame's height, the whole lamp in frame with clear empty backdrop margins on all sides. Premium interior catalogue product photograph, photorealistic, crisp true-to-life stone and wood texture, accurate colours, neutral white balance. No props, no plants, no furniture, no people, no text, no logos.",
+ "seed": "not seedable (flux-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "wr1 tools/studio.py from_matte: one global white balance (the lit backdrop to L* 92 / a* 1 / b* 7; lamps: exposure only), the backdrop rebuilt from its own low-pass darker-only (contact shadow, no light rim), the edge un-mixed with the matte, reframed to the FB20 square",
+ "references": "the card SKU photo (supplier URL, or rehosted on var2); the supplier pixels stay out of the output"
+}

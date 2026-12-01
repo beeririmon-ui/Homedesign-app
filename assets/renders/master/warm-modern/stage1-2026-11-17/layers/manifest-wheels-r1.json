@@ -1,0 +1,1776 @@
+{
+ "id": "wm-master-mb0-layers-2026-11-18-wheels-r1",
+ "room": "master",
+ "style": "warm-modern",
+ "frame": "MB0",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box": [
+  77.49,
+  43.43,
+  2642.51,
+  1486.57
+ ],
+ "base": "plate-fb16.png (steps 1-4), byte for byte",
+ "color": "8-bit sRGB, no ICC profile; blending on the sRGB-encoded values",
+ "compose": {
+  "order": [
+   "base",
+   "curtains-shadow, curtains",
+   "bedside-sconces-shadow, bedside-sconces",
+   "sill-vase-shadow, sill-vase",
+   "floor-lamp-shadow, floor-lamp",
+   "nightstand-tray-shadow, nightstand-tray",
+   "nightstand-vase-shadow, nightstand-vase",
+   "candle-holders-shadow, candle-holders",
+   "pillowcases-shadow, pillowcases",
+   "bedding-shadow, bedding",
+   "cushions-shadow, cushions",
+   "throw-shadow, throw",
+   "light (screen)"
+  ],
+  "formula": "for each product in z order: out = round((below * shadow / 255) * (1 - a) + rgb * a), a = alpha / 255, straight alpha; then each light: out = 255 - round((255 - out) * (255 - L) / 255)",
+  "swap_region": "per product: alpha > 0 or shadow < 255; a product changes nothing outside its region"
+ },
+ "grade": "every layer is cut from r4 matched to plate.png (MP-I1 field); MP-I2's toe is in plate.png and r4 already",
+ "cut": "tools/compose_defaults.py (GrabCut in the slot's box, traced throw, analytic lamp base, rebuilt candle holders)",
+ "layers": [
+  {
+   "slot": "curtains",
+   "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "z": 10,
+   "default": true,
+   "layer": "layers/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "shadow": "shadows/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "shadow_z": 9,
+   "alpha_px": 188774,
+   "shadow_px": 49801,
+   "bbox_px": [
+    256,
+    0,
+    622,
+    1303
+   ]
+  },
+  {
+   "slot": "wall-shelf",
+   "product": "wall-shelf-walnut-180x24-fixed-not-sold",
+   "z": 11,
+   "default": true,
+   "layer": "layers/wall-shelf/wall-shelf-walnut-180x24-fixed-not-sold-fb15.png",
+   "shadow": "shadows/wall-shelf/wall-shelf-walnut-180x24-fixed-not-sold-fb15.png",
+   "shadow_z": 10,
+   "alpha_px": 36626,
+   "shadow_px": 45659,
+   "bbox_px": [
+    871,
+    463,
+    1849,
+    501
+   ],
+   "sold": false,
+   "fixed": true,
+   "source": "FB10 p1-wall: nano-banana-2 edit, cut and corrected in code (fb10_compose.py)",
+   "layer_before_fb15": "layers/wall-shelf/wall-shelf-walnut-180x24-fixed-not-sold.png",
+   "shadow_before_fb15": "shadows/wall-shelf/wall-shelf-walnut-180x24-fixed-not-sold.png",
+   "fb15": {
+    "date": "2026-11-26",
+    "how": "code",
+    "code": "the objects' drop shadows above the board removed from its shadow layer"
+   }
+  },
+  {
+   "slot": "framed-art",
+   "product": "framed-art-aliexpress-japandi-bare-branch-70x100-776445-50x70-walnut-float",
+   "z": 12,
+   "default": true,
+   "layer": "layers/framed-art/framed-art-aliexpress-japandi-bare-branch-70x100-776445-50x70-walnut-float-fb15.png",
+   "shadow": "shadows/framed-art/framed-art-aliexpress-japandi-bare-branch-70x100-776445-50x70-walnut-float-fb15.png",
+   "shadow_z": 11,
+   "alpha_px": 103689,
+   "shadow_px": 117203,
+   "bbox_px": [
+    1082,
+    94,
+    1363,
+    463
+   ],
+   "sold": true,
+   "fixed": false,
+   "source": "FB10 p1-wall: nano-banana-2 edit, cut and corrected in code (fb10_compose.py)",
+   "closeup": false,
+   "closeup_note": "776445: usage rights unclear; no close-up or zoom frame (FB10 instruction)",
+   "layer_before_fb15": "layers/framed-art/framed-art-aliexpress-japandi-bare-branch-70x100-776445-50x70-walnut-float.png",
+   "shadow_before_fb15": "shadows/framed-art/framed-art-aliexpress-japandi-bare-branch-70x100-776445-50x70-walnut-float.png",
+   "fb15": {
+    "date": "2026-11-26",
+    "how": "code",
+    "code": "shelf shadow re-made from the light's direction (code)"
+   }
+  },
+  {
+   "slot": "framed-art-2",
+   "product": "framed-art-aliexpress-misty-landscape-386242-work-05-30x40",
+   "z": 13,
+   "default": true,
+   "layer": "layers/framed-art-2/framed-art-aliexpress-misty-landscape-386242-work-05-30x40-fb15.png",
+   "shadow": "shadows/framed-art-2/framed-art-aliexpress-misty-landscape-386242-work-05-30x40-fb15.png",
+   "shadow_z": 12,
+   "alpha_px": 37191,
+   "shadow_px": 45337,
+   "bbox_px": [
+    1391,
+    302,
+    1622,
+    463
+   ],
+   "sold": true,
+   "fixed": false,
+   "source": "FB10 p1-wall: nano-banana-2 edit, cut and corrected in code (fb10_compose.py)",
+   "layer_before_fb15": "layers/framed-art-2/framed-art-aliexpress-misty-landscape-386242-work-05-30x40.png",
+   "shadow_before_fb15": "shadows/framed-art-2/framed-art-aliexpress-misty-landscape-386242-work-05-30x40.png",
+   "fb15": {
+    "date": "2026-11-26",
+    "how": "code",
+    "code": "shelf shadow re-made from the light's direction (code)"
+   }
+  },
+  {
+   "slot": "bedside-sconces",
+   "product": "wall-sconce-cj-travertine-cone-walnut",
+   "z": 14,
+   "default": true,
+   "layer": "layers/bedside-sconces/wall-sconce-cj-travertine-cone-walnut-fb15.png",
+   "shadow": "shadows/bedside-sconces/wall-sconce-cj-travertine-cone-walnut-fb15.png",
+   "shadow_z": 13,
+   "alpha_px": 18944,
+   "shadow_px": 16663,
+   "bbox_px": [
+    675,
+    501,
+    2039,
+    660
+   ],
+   "layer_before_fb15": "layers/bedside-sconces/wall-sconce-cj-travertine-cone-walnut.png",
+   "shadow_before_fb15": "shadows/bedside-sconces/wall-sconce-cj-travertine-cone-walnut.png",
+   "fb15": {
+    "date": "2026-11-26",
+    "how": "code",
+    "code": "lamp on: a warm rim and a pool on the wall in code"
+   },
+   "glow_fb16": {
+    "file": "light/wall-sconce-cj-travertine-cone-walnut-fb16.png",
+    "blend": "screen",
+    "over": "whole graded composite"
+   }
+  },
+  {
+   "slot": "sill-vase",
+   "product": "sill-vase-cj-cream-fluted-column-25",
+   "z": 16,
+   "default": true,
+   "layer": "layers/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+   "shadow": "shadows/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+   "shadow_z": 15,
+   "alpha_px": 18511,
+   "shadow_px": 8489,
+   "bbox_px": [
+    183,
+    538,
+    353,
+    899
+   ]
+  },
+  {
+   "slot": "shelf-vase-left",
+   "product": "vase-cj-charcoal-carved-style-b",
+   "z": 18,
+   "default": true,
+   "layer": "layers/shelf-vase-left/vase-cj-charcoal-carved-style-b-fb15.png",
+   "shadow": "shadows/shelf-vase-left/vase-cj-charcoal-carved-style-b-fb15.png",
+   "shadow_z": 17,
+   "alpha_px": 17302,
+   "shadow_px": 30267,
+   "bbox_px": [
+    936,
+    299,
+    1055,
+    463
+   ],
+   "sold": true,
+   "fixed": false,
+   "source": "FB10 p1-wall: nano-banana-2 edit, cut and corrected in code (fb10_compose.py)",
+   "layer_before_fb15": "layers/shelf-vase-left/vase-cj-charcoal-carved-style-b.png",
+   "shadow_before_fb15": "shadows/shelf-vase-left/vase-cj-charcoal-carved-style-b.png",
+   "fb15": {
+    "date": "2026-11-26",
+    "how": "code",
+    "code": "shelf shadow re-made from the light's direction (code)"
+   }
+  },
+  {
+   "slot": "shelf-vase-right",
+   "product": "vase-cj-white-plum-hand-thrown-m",
+   "z": 18,
+   "default": true,
+   "layer": "layers/shelf-vase-right/vase-cj-white-plum-hand-thrown-m-fb15.png",
+   "shadow": "shadows/shelf-vase-right/vase-cj-white-plum-hand-thrown-m-fb15.png",
+   "shadow_z": 17,
+   "alpha_px": 13142,
+   "shadow_px": 26161,
+   "bbox_px": [
+    1667,
+    299,
+    1786,
+    463
+   ],
+   "sold": true,
+   "fixed": false,
+   "source": "FB10 p1-wall: nano-banana-2 edit, cut and corrected in code (fb10_compose.py)",
+   "layer_before_fb15": "layers/shelf-vase-right/vase-cj-white-plum-hand-thrown-m.png",
+   "shadow_before_fb15": "shadows/shelf-vase-right/vase-cj-white-plum-hand-thrown-m.png",
+   "fb15": {
+    "date": "2026-11-26",
+    "how": "code",
+    "code": "shelf shadow re-made from the light's direction (code)"
+   }
+  },
+  {
+   "slot": "planter",
+   "product": "planter-cj-cement-ribbed-belly-beige-large-ficus-audrey",
+   "z": 30,
+   "default": true,
+   "layer": "layers/planter/planter-cj-cement-ribbed-belly-beige-large-ficus-audrey-fb15.png",
+   "shadow": "shadows/planter/planter-cj-cement-ribbed-belly-beige-large-ficus-audrey-fb15.png",
+   "shadow_z": 29,
+   "alpha_px": 121506,
+   "shadow_px": 53605,
+   "bbox_px": [
+    2312,
+    333,
+    2720,
+    1296
+   ],
+   "sold": true,
+   "fixed": false,
+   "source": "FB10 p2-corner: nano-banana-2 edit, cut and corrected in code (fb10_compose.py)",
+   "layer_before_fb15": "layers/planter/planter-cj-cement-ribbed-belly-beige-large-ficus-audrey.png",
+   "shadow_before_fb15": "shadows/planter/planter-cj-cement-ribbed-belly-beige-large-ficus-audrey.png",
+   "fb15": {
+    "date": "2026-11-26",
+    "how": "crop edit",
+    "group": "right"
+   }
+  },
+  {
+   "slot": "floor-lamp",
+   "product": "floor-lamp-aliexpress-pleated-walnut-43x158-177278-master-a1-warm-light",
+   "z": 36,
+   "default": true,
+   "layer": "layers/floor-lamp/floor-lamp-aliexpress-pleated-walnut-43x158-177278-master-a1-warm-light-fb15.png",
+   "shadow": "shadows/floor-lamp/floor-lamp-aliexpress-pleated-walnut-43x158-177278-master-a1-warm-light-fb15.png",
+   "shadow_z": 35,
+   "alpha_px": 54481,
+   "shadow_px": 13487,
+   "bbox_px": [
+    2202,
+    421,
+    2497,
+    1299
+   ],
+   "layer_before_fb15": "layers/floor-lamp/floor-lamp-aliexpress-pleated-walnut-43x158-177278-master-a1-warm-light.png",
+   "shadow_before_fb15": "shadows/floor-lamp/floor-lamp-aliexpress-pleated-walnut-43x158-177278-master-a1-warm-light.png",
+   "fb15": {
+    "date": "2026-11-26",
+    "how": "crop edit",
+    "group": "right",
+    "code": "lamp on: the shade's glow (G1.10) in code"
+   },
+   "glow_fb16": {
+    "file": "light/floor-lamp-aliexpress-pleated-walnut-43x158-177278-master-a1-warm-light-fb16.png",
+    "blend": "screen",
+    "over": "whole graded composite"
+   }
+  },
+  {
+   "slot": "magazine-holder",
+   "product": "magazine-holder-cj-gunmetal-leather-strap-orange",
+   "z": 38,
+   "default": true,
+   "layer": "layers/magazine-holder/magazine-holder-cj-gunmetal-leather-strap-orange-fb15.png",
+   "shadow": "shadows/magazine-holder/magazine-holder-cj-gunmetal-leather-strap-orange-fb15.png",
+   "shadow_z": 37,
+   "alpha_px": 49308,
+   "shadow_px": 30774,
+   "bbox_px": [
+    2394,
+    1177,
+    2669,
+    1470
+   ],
+   "sold": true,
+   "fixed": false,
+   "source": "FB10 p2-corner: nano-banana-2 edit, cut and corrected in code (fb10_compose.py)",
+   "layer_before_fb15": "layers/magazine-holder/magazine-holder-cj-gunmetal-leather-strap-orange.png",
+   "shadow_before_fb15": "shadows/magazine-holder/magazine-holder-cj-gunmetal-leather-strap-orange.png",
+   "fb15": {
+    "date": "2026-11-26",
+    "how": "crop edit",
+    "group": "right"
+   }
+  },
+  {
+   "slot": "nightstand-tray",
+   "product": "nightstand-tray-cj-black-walnut-rect-tray",
+   "z": 44,
+   "default": true,
+   "layer": "layers/nightstand-tray/nightstand-tray-cj-black-walnut-rect-tray.png",
+   "shadow": "shadows/nightstand-tray/nightstand-tray-cj-black-walnut-rect-tray.png",
+   "shadow_z": 43,
+   "alpha_px": 4385,
+   "shadow_px": 3856,
+   "bbox_px": [
+    585,
+    935,
+    800,
+    1007
+   ]
+  },
+  {
+   "slot": "nightstand-vase",
+   "product": "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862-d",
+   "z": 46,
+   "default": true,
+   "layer": "layers/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862-d.png",
+   "shadow": "shadows/nightstand-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862-d.png",
+   "shadow_z": 45,
+   "alpha_px": 8259,
+   "shadow_px": 14513,
+   "bbox_px": [
+    613,
+    684,
+    744,
+    978
+   ]
+  },
+  {
+   "slot": "candle-holders",
+   "product": "candle-holders-cj-travertine-pedestal-70x110",
+   "z": 46,
+   "default": true,
+   "layer": "layers/candle-holders/candle-holders-cj-travertine-pedestal-70x110.png",
+   "shadow": "shadows/candle-holders/candle-holders-cj-travertine-pedestal-70x110.png",
+   "shadow_z": 45,
+   "alpha_px": 4870,
+   "shadow_px": 1640,
+   "bbox_px": [
+    1958,
+    857,
+    2103,
+    986
+   ]
+  },
+  {
+   "slot": "bedside-carafe",
+   "product": "open-shelf-ceramics-cj-patina-clay-pitcher-c03d140",
+   "z": 46,
+   "default": true,
+   "layer": "layers/bedside-carafe/open-shelf-ceramics-cj-patina-clay-pitcher-c03d140.png",
+   "shadow": "shadows/bedside-carafe/open-shelf-ceramics-cj-patina-clay-pitcher-c03d140.png",
+   "shadow_z": 45,
+   "alpha_px": 8429,
+   "shadow_px": 5299,
+   "bbox_px": [
+    1867,
+    850,
+    1952,
+    985
+   ],
+   "sold": true,
+   "fixed": false,
+   "source": "FB10 p3-islands: nano-banana-2 edit, cut and corrected in code (fb10_compose.py)"
+  },
+  {
+   "slot": "trinket-dish",
+   "product": "trinket-dish-cj-travertine-rough-edge-10x10",
+   "z": 46,
+   "default": true,
+   "layer": "layers/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png",
+   "shadow": "shadows/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png",
+   "shadow_z": 45,
+   "alpha_px": 692,
+   "shadow_px": 1366,
+   "bbox_px": [
+    731,
+    964,
+    806,
+    975
+   ],
+   "sold": true,
+   "fixed": false,
+   "source": "FB10 p3: in code (fb10_compose.py)"
+  },
+  {
+   "slot": "pillowcases",
+   "product": "pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs",
+   "z": 50,
+   "default": true,
+   "layer": "layers/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs.png",
+   "shadow": "shadows/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs.png",
+   "shadow_z": 49,
+   "alpha_px": 137118,
+   "shadow_px": 28159,
+   "bbox_px": [
+    892,
+    729,
+    1822,
+    941
+   ]
+  },
+  {
+   "slot": "bedding",
+   "product": "bedding-cj-washed-linen-natural-set-natural-linen-1-8m",
+   "z": 52,
+   "default": true,
+   "layer": "layers/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m-fb15.png",
+   "shadow": "shadows/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m-fb15.png",
+   "shadow_z": 51,
+   "alpha_px": 1108429,
+   "shadow_px": 41194,
+   "bbox_px": [
+    206,
+    865,
+    2481,
+    1530
+   ],
+   "layer_before_fb15": "layers/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m.png",
+   "shadow_before_fb15": "shadows/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m.png",
+   "fb15": {
+    "date": "2026-11-26",
+    "how": "code",
+    "code": "the ragged white dots at the duvet's left corner removed (266 px)"
+   }
+  },
+  {
+   "slot": "cushions",
+   "product": "cushions-cj-boucle-teddy-milk-tea-30x50",
+   "z": 55,
+   "default": true,
+   "layer": "layers/cushions/cushions-cj-boucle-teddy-milk-tea-30x50.png",
+   "shadow": "shadows/cushions/cushions-cj-boucle-teddy-milk-tea-30x50.png",
+   "shadow_z": 54,
+   "alpha_px": 39308,
+   "shadow_px": 2553,
+   "bbox_px": [
+    1195,
+    762,
+    1547,
+    926
+   ]
+  },
+  {
+   "slot": "throw",
+   "product": "sofa-cover-cj-cotton-muslin-fringe-pecan-150x200",
+   "z": 58,
+   "default": true,
+   "layer": "layers/throw/sofa-cover-cj-cotton-muslin-fringe-pecan-150x200.png",
+   "shadow": "shadows/throw/sofa-cover-cj-cotton-muslin-fringe-pecan-150x200.png",
+   "shadow_z": 57,
+   "alpha_px": 147944,
+   "shadow_px": 5263,
+   "bbox_px": [
+    398,
+    980,
+    2351,
+    1263
+   ]
+  }
+ ],
+ "light": [
+  {
+   "product": "wall-sconce-cj-travertine-cone-walnut",
+   "slot": "bedside-sconces",
+   "file": "light/wall-sconce-cj-travertine-cone-walnut.png",
+   "z": 90,
+   "blend": "screen",
+   "px": 271944,
+   "note": "the light on the plate only; the light that falls on a product is in that product's own layer"
+  },
+  {
+   "product": "floor-lamp-aliexpress-pleated-walnut-43x158-177278-master-a1-warm-light",
+   "slot": "floor-lamp",
+   "file": "light/floor-lamp-aliexpress-pleated-walnut-43x158-177278-master-a1-warm-light.png",
+   "z": 90,
+   "blend": "screen",
+   "px": 337187,
+   "note": "the light on the plate only; the light that falls on a product is in that product's own layer"
+  },
+  {
+   "file": "stage1-2026-11-17/light/bedside-sconces-pool-fb15.png",
+   "blend": "screen",
+   "z": 90,
+   "px": 267948,
+   "fb15": "the light of the stone shade on its wall (code, screen)"
+  }
+ ],
+ "rnd2": {
+  "region_px": 2549353,
+  "outside_differing_px": 0,
+  "rule": "outside every alpha, shadow and light: plate.png, pixel for pixel"
+ },
+ "variants": [
+  {
+   "slot": "throw",
+   "product": "sofa-cover-cj-cotton-muslin-fringe-pecan-150x200",
+   "default": true,
+   "layer": "layers/throw/sofa-cover-cj-cotton-muslin-fringe-pecan-150x200.png",
+   "shadow": "shadows/throw/sofa-cover-cj-cotton-muslin-fringe-pecan-150x200.png"
+  },
+  {
+   "slot": "throw",
+   "product": "sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200",
+   "default": false,
+   "layer": "layers/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200.png",
+   "shadow": "shadows/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200.png",
+   "alpha": "identical to the default's",
+   "frame": "mb0-variant-throw-flax.png"
+  },
+  {
+   "slot": "throw",
+   "product": "sofa-cover-cj-cotton-muslin-fringe-clay-150x200",
+   "default": false,
+   "layer": "layers/throw/sofa-cover-cj-cotton-muslin-fringe-clay-150x200.png",
+   "shadow": "shadows/throw/sofa-cover-cj-cotton-muslin-fringe-clay-150x200.png",
+   "alpha": "identical to the default's",
+   "frame": "mb0-variant-throw-clay.png"
+  }
+ ],
+ "fb10": {
+  "date": "2026-11-18",
+  "slots": [
+   "wall-shelf",
+   "framed-art",
+   "framed-art-2",
+   "shelf-vase-left",
+   "shelf-vase-right",
+   "planter",
+   "magazine-holder",
+   "bedside-carafe",
+   "trinket-dish"
+  ],
+  "lights_pre": "fb10/lights-pre/",
+  "tool": "tools/fb10_compose.py"
+ },
+ "fb15": {
+  "date": "2026-11-26",
+  "brief": "briefs/wm-fb15-rooms-pasted-fix-2026-11-26.md",
+  "tool": "assets/renders/tools/fb15/ (fb15.py, fb15_write.py, fb15_code.py, fb15_rooms.py)",
+  "rollback": "every edited row keeps layer_before_fb15 / shadow_before_fb15; manifest.json is untouched"
+ },
+ "fb16": {
+  "date": "2026-11-26",
+  "brief": "briefs/wm-fb16-house-light-pass-2026-11-26.md",
+  "spec": "docs/proposals/wm-fb16-house-light-2026-11-26.md",
+  "previous": "manifest-fb15.json",
+  "tool": "assets/renders/tools/fb16/ (run16.py, fb16.py)",
+  "compose": "the previous formula on the fb16 base; then L0: the grade (frames.<id>.grade, Lab, analytic) on the composite, then each glow screened over the whole composite (not x keep). Products are not redrawn: every layer and shadow file is the previous one",
+  "frames": {
+   "MB0": {
+    "grade": {
+     "space": "CIELAB (D65, sRGB 8-bit in and out)",
+     "L_knots_in": [
+      0.0,
+      11.346,
+      84.07,
+      97.0,
+      100.0
+     ],
+     "L_knots_out": [
+      0.0,
+      9.102,
+      75.0,
+      96.0,
+      100.0
+     ],
+     "L_interp": "monotone cubic (Fritsch-Carlson)",
+     "ab": "a' = a * (L'+16)/(L+16) + da * w(L'),  b' = b * (L'+16)/(L+16) + db * w(L');  w = smoothstep(15, 30, L') * (1 - smoothstep(92, 99, L'))",
+     "da": 1.091,
+     "db": 0.569,
+     "fit": {
+      "iterations": 1,
+      "plaster_in_lab": [
+       84.07,
+       1.0,
+       8.17
+      ],
+      "black_in_p05": 11.35,
+      "measured": {
+       "plaster": [
+        74.89,
+        2.02,
+        7.98
+       ],
+       "plaster_px": 811142,
+       "black_p05": 9.1
+      },
+      "black_loop": {
+       "iteration": 2,
+       "black_target_in_fit": 9.1,
+       "p05_final": 11.34
+      }
+     }
+    },
+    "glows": [
+     {
+      "file": "light/window-glow-MB0-fb16.png",
+      "blend": "screen",
+      "over": "the whole graded composite (not x keep)",
+      "note": "(b) window glow: area source from the clay (irradiance, and the near field within about 1 m), low frequency, +3.5 L on the shade plaster at full strength",
+      "product": null,
+      "slot": null,
+      "px": 4113770
+     },
+     {
+      "file": "light/wall-sconce-cj-travertine-cone-walnut-fb16.png",
+      "blend": "screen",
+      "over": "the whole graded composite (not x keep)",
+      "note": "(d) bedside-sconces: the emitting shade keeps its pre-grade brightness (it is the source)",
+      "product": "wall-sconce-cj-travertine-cone-walnut",
+      "slot": "bedside-sconces",
+      "px": 6060
+     },
+     {
+      "file": "light/floor-lamp-aliexpress-pleated-walnut-43x158-177278-master-a1-warm-light-fb16.png",
+      "blend": "screen",
+      "over": "the whole graded composite (not x keep)",
+      "note": "(d) floor-lamp: the emitting shade keeps its pre-grade brightness (it is the source)",
+      "product": "floor-lamp-aliexpress-pleated-walnut-43x158-177278-master-a1-warm-light",
+      "slot": "floor-lamp",
+      "px": 29038
+     }
+    ],
+    "outside": {
+     "plate": "assets/renders/outside/warm-modern/fb16-2026-11-26/outside-west-fb16.jpg",
+     "mapping": "cylindrical about the window's outward normal",
+     "fp_px_per_rad": 1100.0,
+     "horizon_row": 967.7,
+     "az_offset_deg": 14.0,
+     "az_deg": [
+      51.5,
+      56.6
+     ],
+     "dof_sigma_px": 1.8,
+     "calibration": {
+      "L_p10_p90_before": [
+       3.5,
+       25.0
+      ],
+      "L_p10_p90_after": [
+       63.5,
+       93.5
+      ],
+      "sky_ab_before": [
+       -2.6,
+       8.5
+      ],
+      "target_L": 93.5,
+      "target_b": 13.5,
+      "note": "lift: the view reads several stops over the room; dark canopy to about L lo, the sky to the spec"
+     },
+     "layers_over_the_window": {}
+    },
+    "base": "../plate-fb16.png"
+   }
+  }
+ },
+ "wheels": {
+  "bedside-sconces": {
+   "slot": "bedside-sconces",
+   "z": 14,
+   "shadow_z": 13,
+   "default": "wall-sconce-cj-travertine-cone-walnut",
+   "order": [
+    "wall-sconce-cj-travertine-cone-walnut",
+    "wall-sconce-cj-travertine-dome-15-alt",
+    "wall-sconce-cj-travertine-disc-25"
+   ],
+   "sets": {
+    "wall-sconce-cj-travertine-cone-walnut": {
+     "products": [
+      {
+       "card_id": "wall-sconce-cj-travertine-cone-walnut",
+       "card": "data/products/wall-sconce/wall-sconce-cj-travertine-cone-walnut.json",
+       "sku": "CJYD241918802BY",
+       "option": {},
+       "role": "wall light pair, cone 15 cm"
+      }
+     ],
+     "default": true,
+     "studio": "assets/renders/wheel-studio/warm-modern/master/bedside-sconces/wall-sconce-cj-travertine-cone-walnut.png",
+     "layer": "layers/bedside-sconces/wall-sconce-cj-travertine-cone-walnut-fb15.png",
+     "shadow": "shadows/bedside-sconces/wall-sconce-cj-travertine-cone-walnut-fb15.png",
+     "alpha_px": 18944,
+     "shadow_px": 16663,
+     "bbox_px": [
+      675,
+      501,
+      2039,
+      660
+     ],
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "wall-sconce-cj-travertine-dome-15-alt": {
+     "products": [
+      {
+       "card_id": "wall-sconce-cj-travertine-dome-15-alt",
+       "card": "data/products/wall-sconce/wall-sconce-cj-travertine-dome-15-alt.json",
+       "sku": "CJYD219925401AZ",
+       "option": {},
+       "role": "wall light pair, dome 15 x 12 cm"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/master/bedside-sconces/wall-sconce-cj-travertine-dome-15-alt.png",
+     "layer": "layers/bedside-sconces/wall-sconce-cj-travertine-dome-15-alt.png",
+     "shadow": "shadows/bedside-sconces/wall-sconce-cj-travertine-dome-15-alt.png",
+     "alpha_px": 33764,
+     "alpha_255_px": 15679,
+     "shadow_px": 0,
+     "bbox_px": [
+      698,
+      489,
+      2033,
+      638
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 1520 x 855 crop of the room display composite (canvas [600, 380, 2120, 1235], sent x1.6842), registered and tone-fitted, cut in code (wr1 tools: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/wm-wr1-master-bedside-sconces-wall-sconce-cj-travertine-dome-15-alt.json",
+     "registration": {
+      "matches": 876,
+      "inliers": 557,
+      "residual_px_median": 0.658,
+      "residual_px_p90": 1.17,
+      "A": [
+       [
+        0.930019,
+        -0.000586,
+        1.054518
+       ],
+       [
+        -0.000252,
+        0.929147,
+        5.771835
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        0.995,
+        -0.0044
+       ],
+       [
+        1.0076,
+        -0.0055
+       ],
+       [
+        1.0122,
+        -0.0152
+       ]
+      ],
+      "unchanged_share": 0.939,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 3.89
+     },
+     "rnd2": {
+      "pre_changed_px": 36825,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 36816,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 8803,
+      "mean": 21.04,
+      "p99": 72.6
+     },
+     "pasted": {
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": null,
+      "grain_ratio": 0.884,
+      "score": 1.0,
+      "fails": [
+       "LAMP looks lit, outside G1.10's H/S"
+      ]
+     },
+     "cut": {
+      "refit": [],
+      "core_px": 10047,
+      "core_bbox_canvas": [
+       725,
+       524,
+       1997,
+       604
+      ]
+     },
+     "light": "the halo is in the layer (see wheels_r1.lights); the room wash and pool stay",
+     "note": "made to the card size about the mount point; the cone glow is off with this option"
+    },
+    "wall-sconce-cj-travertine-disc-25": {
+     "products": [
+      {
+       "card_id": "wall-sconce-cj-travertine-disc-25",
+       "card": "data/products/wall-sconce/wall-sconce-cj-travertine-disc-25.json",
+       "sku": "CJYD256173701AZ",
+       "option": {},
+       "role": "wall light pair, disc 25 x 6.5 cm (Style A)"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/master/bedside-sconces/wall-sconce-cj-travertine-disc-25.png",
+     "layer": "layers/bedside-sconces/wall-sconce-cj-travertine-disc-25.png",
+     "shadow": "shadows/bedside-sconces/wall-sconce-cj-travertine-disc-25.png",
+     "alpha_px": 45524,
+     "alpha_255_px": 27238,
+     "shadow_px": 0,
+     "bbox_px": [
+      682,
+      505,
+      2045,
+      678
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 1520 x 855 crop of the room display composite (canvas [600, 380, 2120, 1235], sent x1.6842), registered and tone-fitted, cut in code (wr1 tools: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/wm-wr1-master-bedside-sconces-wall-sconce-cj-travertine-disc-25.json",
+     "registration": {
+      "matches": 842,
+      "inliers": 524,
+      "residual_px_median": 0.632,
+      "residual_px_p90": 1.169,
+      "A": [
+       [
+        0.929978,
+        9.7e-05,
+        0.261283
+       ],
+       [
+        7.3e-05,
+        0.929757,
+        4.33706
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        0.9953,
+        -0.0044
+       ],
+       [
+        1.0079,
+        -0.0054
+       ],
+       [
+        1.0147,
+        -0.015
+       ]
+      ],
+      "unchanged_share": 0.874,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 4.06
+     },
+     "rnd2": {
+      "pre_changed_px": 45134,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 45117,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 25883,
+      "mean": 34.77,
+      "p99": 95.9
+     },
+     "pasted": {
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.376,
+      "grain_ratio": 0.6,
+      "score": 5.29,
+      "fails": [
+       "SHARP 0.38 (softer)",
+       "GRAIN 0.60 (smoother)",
+       "LAMP looks lit, outside G1.10's H/S"
+      ]
+     },
+     "cut": {
+      "refit": [],
+      "core_px": 27987,
+      "core_bbox_canvas": [
+       699,
+       525,
+       2024,
+       659
+      ]
+     },
+     "light": "the halo is in the layer (see wheels_r1.lights); the room wash and pool stay",
+     "note": "made to the card size; its top at the backplate's top, below the shelf"
+    }
+   },
+   "note": "MB0 only; a pair, both lamps in one layer"
+  },
+  "sill-vase": {
+   "slot": "sill-vase",
+   "z": 16,
+   "shadow_z": 15,
+   "default": "sill-vase-cj-cream-fluted-column-25",
+   "order": [
+    "sill-vase-cj-cream-fluted-column-25",
+    "vase-cj-black-matte-stoneware-jar-30-style4",
+    "vase-aliexpress-vintage-distressed-clay-vase-589009-l"
+   ],
+   "sets": {
+    "sill-vase-cj-cream-fluted-column-25": {
+     "products": [
+      {
+       "card_id": "sill-vase-cj-cream-fluted-column-25",
+       "card": "data/products/master/sill-vase/sill-vase-cj-cream-fluted-column-25.json",
+       "sku": "CJJT293877501AZ",
+       "option": {},
+       "role": "vase 24.7 x 8.5 cm"
+      }
+     ],
+     "default": true,
+     "studio": "assets/renders/wheel-studio/warm-modern/master/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+     "layer": "layers/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+     "shadow": "shadows/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+     "alpha_px": 18511,
+     "shadow_px": 8489,
+     "bbox_px": [
+      183,
+      538,
+      353,
+      899
+     ],
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "vase-cj-black-matte-stoneware-jar-30-style4": {
+     "products": [
+      {
+       "card_id": "vase-cj-black-matte-stoneware-jar-30",
+       "card": "data/products/vase/vase-cj-black-matte-stoneware-jar-30.json",
+       "sku": "CJJT198137605EV",
+       "option": {},
+       "role": "vase 30 x 15 cm"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/master/sill-vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+     "layer": "layers/sill-vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+     "shadow": "shadows/sill-vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+     "alpha_px": 30755,
+     "alpha_255_px": 18870,
+     "shadow_px": 18664,
+     "bbox_px": [
+      183,
+      538,
+      352,
+      900
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 1280 x 720 crop of the room display composite (canvas [0, 300, 1280, 1020], sent x2.0), registered and tone-fitted, cut in code (wr1 tools: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/wm-wr1-master-sill-vase-vase-cj-black-matte-stoneware-jar-30-style4.json",
+     "registration": {
+      "matches": 693,
+      "inliers": 478,
+      "residual_px_median": 0.515,
+      "residual_px_p90": 1.066,
+      "A": [
+       [
+        0.930172,
+        0.000214,
+        -0.132248
+       ],
+       [
+        -5.4e-05,
+        0.929233,
+        5.388246
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        1.0005,
+        -0.0102
+       ],
+       [
+        1.0088,
+        -0.0095
+       ],
+       [
+        1.0149,
+        -0.0182
+       ]
+      ],
+      "unchanged_share": 0.946,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 2.89
+     },
+     "rnd2": {
+      "pre_changed_px": 41062,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 40975,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 16710,
+      "mean": 28.78,
+      "p99": 115.3
+     },
+     "pasted": {
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.921,
+      "grain_ratio": 0.628,
+      "score": 2.08,
+      "fails": [
+       "GRAIN 0.63 (smoother)",
+       "CONTACT -21.4 L* (indicative)"
+      ]
+     },
+     "cut": {
+      "refit": [
+       {
+        "piece_bbox": [
+         183,
+         485,
+         361,
+         899
+        ],
+        "scale": 0.8708,
+        "from_centre": [
+         272.0,
+         692.0
+        ],
+        "to_centre": [
+         274.13,
+         718.74
+        ],
+        "matrix_canvas": [
+         [
+          0.8708,
+          0.0,
+          37.27
+         ],
+         [
+          0.0,
+          0.8708,
+          116.13
+         ]
+        ]
+       }
+      ],
+      "core_px": 20811,
+      "core_bbox_canvas": [
+       198,
+       540,
+       350,
+       898
+      ]
+     },
+     "note": "refit x0.871 about the foot; the sprig (filler) is in the layer"
+    },
+    "vase-aliexpress-vintage-distressed-clay-vase-589009-l": {
+     "products": [
+      {
+       "card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+       "card": "data/products/vase/vase-aliexpress-vintage-distressed-clay-vase-589009.json",
+       "sku": "12000058464365845",
+       "option": {},
+       "role": "vase 31 x 15 cm (L)"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/master/sill-vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l.png",
+     "layer": "layers/sill-vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l.png",
+     "shadow": "shadows/sill-vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l.png",
+     "alpha_px": 33714,
+     "alpha_255_px": 23194,
+     "shadow_px": 12018,
+     "bbox_px": [
+      183,
+      538,
+      342,
+      899
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 1280 x 720 crop of the room display composite (canvas [0, 300, 1280, 1020], sent x2.0), registered and tone-fitted, cut in code (wr1 tools: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/wm-wr1-master-sill-vase-vase-aliexpress-vintage-distressed-clay-vase-589009-l.json",
+     "registration": {
+      "matches": 693,
+      "inliers": 465,
+      "residual_px_median": 0.52,
+      "residual_px_p90": 1.087,
+      "A": [
+       [
+        0.930339,
+        -0.000429,
+        0.157487
+       ],
+       [
+        1.5e-05,
+        0.929066,
+        5.394449
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        0.9992,
+        -0.0079
+       ],
+       [
+        1.008,
+        -0.0086
+       ],
+       [
+        1.0132,
+        -0.0175
+       ]
+      ],
+      "unchanged_share": 0.936,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 2.9
+     },
+     "rnd2": {
+      "pre_changed_px": 40594,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 40538,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 21080,
+      "mean": 24.2,
+      "p99": 137.8
+     },
+     "pasted": {
+      "edge_rows_x1": 1,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.891,
+      "grain_ratio": 0.922,
+      "score": 3.0,
+      "fails": [
+       "LIGHT 124 deg (indicative)",
+       "CONTACT -18.9 L* (indicative)",
+       "EDGE x1"
+      ]
+     },
+     "cut": {
+      "refit": [
+       {
+        "piece_bbox": [
+         181,
+         497,
+         340,
+         898
+        ],
+        "scale": 0.8832,
+        "from_centre": [
+         260.5,
+         697.5
+        ],
+        "to_centre": [
+         262.25,
+         720.92
+        ],
+        "matrix_canvas": [
+         [
+          0.8832,
+          0.0,
+          32.18
+         ],
+         [
+          0.0,
+          0.8832,
+          104.9
+         ]
+        ]
+       }
+      ],
+      "core_px": 25201,
+      "core_bbox_canvas": [
+       194,
+       545,
+       331,
+       897
+      ]
+     },
+     "note": "refit x0.883 about the foot; the sprig (filler) is in the layer"
+    }
+   },
+   "note": "MB0 only"
+  }
+ },
+ "bedside-sconces": {
+  "wheel": {
+   "slot": "bedside-sconces",
+   "z": 14,
+   "shadow_z": 13,
+   "default": "wall-sconce-cj-travertine-cone-walnut",
+   "order": [
+    "wall-sconce-cj-travertine-cone-walnut",
+    "wall-sconce-cj-travertine-dome-15-alt",
+    "wall-sconce-cj-travertine-disc-25"
+   ],
+   "sets": {
+    "wall-sconce-cj-travertine-cone-walnut": {
+     "products": [
+      {
+       "card_id": "wall-sconce-cj-travertine-cone-walnut",
+       "card": "data/products/wall-sconce/wall-sconce-cj-travertine-cone-walnut.json",
+       "sku": "CJYD241918802BY",
+       "option": {},
+       "role": "wall light pair, cone 15 cm"
+      }
+     ],
+     "default": true,
+     "studio": "assets/renders/wheel-studio/warm-modern/master/bedside-sconces/wall-sconce-cj-travertine-cone-walnut.png",
+     "layer": "layers/bedside-sconces/wall-sconce-cj-travertine-cone-walnut-fb15.png",
+     "shadow": "shadows/bedside-sconces/wall-sconce-cj-travertine-cone-walnut-fb15.png",
+     "alpha_px": 18944,
+     "shadow_px": 16663,
+     "bbox_px": [
+      675,
+      501,
+      2039,
+      660
+     ],
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "wall-sconce-cj-travertine-dome-15-alt": {
+     "products": [
+      {
+       "card_id": "wall-sconce-cj-travertine-dome-15-alt",
+       "card": "data/products/wall-sconce/wall-sconce-cj-travertine-dome-15-alt.json",
+       "sku": "CJYD219925401AZ",
+       "option": {},
+       "role": "wall light pair, dome 15 x 12 cm"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/master/bedside-sconces/wall-sconce-cj-travertine-dome-15-alt.png",
+     "layer": "layers/bedside-sconces/wall-sconce-cj-travertine-dome-15-alt.png",
+     "shadow": "shadows/bedside-sconces/wall-sconce-cj-travertine-dome-15-alt.png",
+     "alpha_px": 33764,
+     "alpha_255_px": 15679,
+     "shadow_px": 0,
+     "bbox_px": [
+      698,
+      489,
+      2033,
+      638
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 1520 x 855 crop of the room display composite (canvas [600, 380, 2120, 1235], sent x1.6842), registered and tone-fitted, cut in code (wr1 tools: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/wm-wr1-master-bedside-sconces-wall-sconce-cj-travertine-dome-15-alt.json",
+     "registration": {
+      "matches": 876,
+      "inliers": 557,
+      "residual_px_median": 0.658,
+      "residual_px_p90": 1.17,
+      "A": [
+       [
+        0.930019,
+        -0.000586,
+        1.054518
+       ],
+       [
+        -0.000252,
+        0.929147,
+        5.771835
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        0.995,
+        -0.0044
+       ],
+       [
+        1.0076,
+        -0.0055
+       ],
+       [
+        1.0122,
+        -0.0152
+       ]
+      ],
+      "unchanged_share": 0.939,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 3.89
+     },
+     "rnd2": {
+      "pre_changed_px": 36825,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 36816,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 8803,
+      "mean": 21.04,
+      "p99": 72.6
+     },
+     "pasted": {
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": null,
+      "grain_ratio": 0.884,
+      "score": 1.0,
+      "fails": [
+       "LAMP looks lit, outside G1.10's H/S"
+      ]
+     },
+     "cut": {
+      "refit": [],
+      "core_px": 10047,
+      "core_bbox_canvas": [
+       725,
+       524,
+       1997,
+       604
+      ]
+     },
+     "light": "the halo is in the layer (see wheels_r1.lights); the room wash and pool stay",
+     "note": "made to the card size about the mount point; the cone glow is off with this option"
+    },
+    "wall-sconce-cj-travertine-disc-25": {
+     "products": [
+      {
+       "card_id": "wall-sconce-cj-travertine-disc-25",
+       "card": "data/products/wall-sconce/wall-sconce-cj-travertine-disc-25.json",
+       "sku": "CJYD256173701AZ",
+       "option": {},
+       "role": "wall light pair, disc 25 x 6.5 cm (Style A)"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/master/bedside-sconces/wall-sconce-cj-travertine-disc-25.png",
+     "layer": "layers/bedside-sconces/wall-sconce-cj-travertine-disc-25.png",
+     "shadow": "shadows/bedside-sconces/wall-sconce-cj-travertine-disc-25.png",
+     "alpha_px": 45524,
+     "alpha_255_px": 27238,
+     "shadow_px": 0,
+     "bbox_px": [
+      682,
+      505,
+      2045,
+      678
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 1520 x 855 crop of the room display composite (canvas [600, 380, 2120, 1235], sent x1.6842), registered and tone-fitted, cut in code (wr1 tools: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/wm-wr1-master-bedside-sconces-wall-sconce-cj-travertine-disc-25.json",
+     "registration": {
+      "matches": 842,
+      "inliers": 524,
+      "residual_px_median": 0.632,
+      "residual_px_p90": 1.169,
+      "A": [
+       [
+        0.929978,
+        9.7e-05,
+        0.261283
+       ],
+       [
+        7.3e-05,
+        0.929757,
+        4.33706
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        0.9953,
+        -0.0044
+       ],
+       [
+        1.0079,
+        -0.0054
+       ],
+       [
+        1.0147,
+        -0.015
+       ]
+      ],
+      "unchanged_share": 0.874,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 4.06
+     },
+     "rnd2": {
+      "pre_changed_px": 45134,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 45117,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 25883,
+      "mean": 34.77,
+      "p99": 95.9
+     },
+     "pasted": {
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.376,
+      "grain_ratio": 0.6,
+      "score": 5.29,
+      "fails": [
+       "SHARP 0.38 (softer)",
+       "GRAIN 0.60 (smoother)",
+       "LAMP looks lit, outside G1.10's H/S"
+      ]
+     },
+     "cut": {
+      "refit": [],
+      "core_px": 27987,
+      "core_bbox_canvas": [
+       699,
+       525,
+       2024,
+       659
+      ]
+     },
+     "light": "the halo is in the layer (see wheels_r1.lights); the room wash and pool stay",
+     "note": "made to the card size; its top at the backplate's top, below the shelf"
+    }
+   },
+   "note": "MB0 only; a pair, both lamps in one layer"
+  }
+ },
+ "sill-vase": {
+  "wheel": {
+   "slot": "sill-vase",
+   "z": 16,
+   "shadow_z": 15,
+   "default": "sill-vase-cj-cream-fluted-column-25",
+   "order": [
+    "sill-vase-cj-cream-fluted-column-25",
+    "vase-cj-black-matte-stoneware-jar-30-style4",
+    "vase-aliexpress-vintage-distressed-clay-vase-589009-l"
+   ],
+   "sets": {
+    "sill-vase-cj-cream-fluted-column-25": {
+     "products": [
+      {
+       "card_id": "sill-vase-cj-cream-fluted-column-25",
+       "card": "data/products/master/sill-vase/sill-vase-cj-cream-fluted-column-25.json",
+       "sku": "CJJT293877501AZ",
+       "option": {},
+       "role": "vase 24.7 x 8.5 cm"
+      }
+     ],
+     "default": true,
+     "studio": "assets/renders/wheel-studio/warm-modern/master/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+     "layer": "layers/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+     "shadow": "shadows/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+     "alpha_px": 18511,
+     "shadow_px": 8489,
+     "bbox_px": [
+      183,
+      538,
+      353,
+      899
+     ],
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "vase-cj-black-matte-stoneware-jar-30-style4": {
+     "products": [
+      {
+       "card_id": "vase-cj-black-matte-stoneware-jar-30",
+       "card": "data/products/vase/vase-cj-black-matte-stoneware-jar-30.json",
+       "sku": "CJJT198137605EV",
+       "option": {},
+       "role": "vase 30 x 15 cm"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/master/sill-vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+     "layer": "layers/sill-vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+     "shadow": "shadows/sill-vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+     "alpha_px": 30755,
+     "alpha_255_px": 18870,
+     "shadow_px": 18664,
+     "bbox_px": [
+      183,
+      538,
+      352,
+      900
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 1280 x 720 crop of the room display composite (canvas [0, 300, 1280, 1020], sent x2.0), registered and tone-fitted, cut in code (wr1 tools: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/wm-wr1-master-sill-vase-vase-cj-black-matte-stoneware-jar-30-style4.json",
+     "registration": {
+      "matches": 693,
+      "inliers": 478,
+      "residual_px_median": 0.515,
+      "residual_px_p90": 1.066,
+      "A": [
+       [
+        0.930172,
+        0.000214,
+        -0.132248
+       ],
+       [
+        -5.4e-05,
+        0.929233,
+        5.388246
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        1.0005,
+        -0.0102
+       ],
+       [
+        1.0088,
+        -0.0095
+       ],
+       [
+        1.0149,
+        -0.0182
+       ]
+      ],
+      "unchanged_share": 0.946,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 2.89
+     },
+     "rnd2": {
+      "pre_changed_px": 41062,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 40975,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 16710,
+      "mean": 28.78,
+      "p99": 115.3
+     },
+     "pasted": {
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.921,
+      "grain_ratio": 0.628,
+      "score": 2.08,
+      "fails": [
+       "GRAIN 0.63 (smoother)",
+       "CONTACT -21.4 L* (indicative)"
+      ]
+     },
+     "cut": {
+      "refit": [
+       {
+        "piece_bbox": [
+         183,
+         485,
+         361,
+         899
+        ],
+        "scale": 0.8708,
+        "from_centre": [
+         272.0,
+         692.0
+        ],
+        "to_centre": [
+         274.13,
+         718.74
+        ],
+        "matrix_canvas": [
+         [
+          0.8708,
+          0.0,
+          37.27
+         ],
+         [
+          0.0,
+          0.8708,
+          116.13
+         ]
+        ]
+       }
+      ],
+      "core_px": 20811,
+      "core_bbox_canvas": [
+       198,
+       540,
+       350,
+       898
+      ]
+     },
+     "note": "refit x0.871 about the foot; the sprig (filler) is in the layer"
+    },
+    "vase-aliexpress-vintage-distressed-clay-vase-589009-l": {
+     "products": [
+      {
+       "card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+       "card": "data/products/vase/vase-aliexpress-vintage-distressed-clay-vase-589009.json",
+       "sku": "12000058464365845",
+       "option": {},
+       "role": "vase 31 x 15 cm (L)"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/master/sill-vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l.png",
+     "layer": "layers/sill-vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l.png",
+     "shadow": "shadows/sill-vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l.png",
+     "alpha_px": 33714,
+     "alpha_255_px": 23194,
+     "shadow_px": 12018,
+     "bbox_px": [
+      183,
+      538,
+      342,
+      899
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 1280 x 720 crop of the room display composite (canvas [0, 300, 1280, 1020], sent x2.0), registered and tone-fitted, cut in code (wr1 tools: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/wm-wr1-master-sill-vase-vase-aliexpress-vintage-distressed-clay-vase-589009-l.json",
+     "registration": {
+      "matches": 693,
+      "inliers": 465,
+      "residual_px_median": 0.52,
+      "residual_px_p90": 1.087,
+      "A": [
+       [
+        0.930339,
+        -0.000429,
+        0.157487
+       ],
+       [
+        1.5e-05,
+        0.929066,
+        5.394449
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        0.9992,
+        -0.0079
+       ],
+       [
+        1.008,
+        -0.0086
+       ],
+       [
+        1.0132,
+        -0.0175
+       ]
+      ],
+      "unchanged_share": 0.936,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 2.9
+     },
+     "rnd2": {
+      "pre_changed_px": 40594,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 40538,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 21080,
+      "mean": 24.2,
+      "p99": 137.8
+     },
+     "pasted": {
+      "edge_rows_x1": 1,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.891,
+      "grain_ratio": 0.922,
+      "score": 3.0,
+      "fails": [
+       "LIGHT 124 deg (indicative)",
+       "CONTACT -18.9 L* (indicative)",
+       "EDGE x1"
+      ]
+     },
+     "cut": {
+      "refit": [
+       {
+        "piece_bbox": [
+         181,
+         497,
+         340,
+         898
+        ],
+        "scale": 0.8832,
+        "from_centre": [
+         260.5,
+         697.5
+        ],
+        "to_centre": [
+         262.25,
+         720.92
+        ],
+        "matrix_canvas": [
+         [
+          0.8832,
+          0.0,
+          32.18
+         ],
+         [
+          0.0,
+          0.8832,
+          104.9
+         ]
+        ]
+       }
+      ],
+      "core_px": 25201,
+      "core_bbox_canvas": [
+       194,
+       545,
+       331,
+       897
+      ]
+     },
+     "note": "refit x0.883 about the foot; the sprig (filler) is in the layer"
+    }
+   },
+   "note": "MB0 only"
+  }
+ },
+ "wheels_r1": {
+  "date": "2026-11-28",
+  "brief": "briefs/wm-wheels-round1-2026-11-28.md",
+  "plan": "docs/proposals/wm-wheels-plan-2026-11-28.md",
+  "status": "not QA'd; HD_PUBLIC=0 only (rule 7)",
+  "previous": "manifest-fb16.json",
+  "how": "per slot: `<slot>.wheel` (order, default, sets: layer, shadow; M0-W's cushions.wheel format) and the same under `wheels.<slot>`; the defaults are the frame's own rows (unchanged); several wheels compose together (each option changes only its own slot's region, RND2)",
+  "lights": "bedside-sconces: the site keeps the default lamp's lights (light/wall-sconce-cj-travertine-cone-walnut.png, the wash; stage1 light/bedside-sconces-pool-fb15.png, the pool) for every option and drops its FB16 glow (light/wall-sconce-cj-travertine-cone-walnut-fb16.png) with any other option (make-tour-room: a lamp's glow goes with its default option only). So the options were cut without that glow (glow_off), and each halo lamp's halo is light baked into its own layer: the edit's own halo, as a radial screen profile (median over the angles), drawn again at the card's size (tools/sconce_halo.py). Lights per option are not needed by the site.",
+  "grade": "FB16 room: the edits were sent from the display composite (the frame grade MB0 and the glows), tone-fitted to it, then taken back to pre-grade (the glows unscreened, the grade inverted) before the cut",
+  "jobs": "assets/prompts/wm-wheels-r1-2026-11-28/jobs.json",
+  "qa_sheet": "scratch only (wr1/rooms/master/qa-sheet-master-r1.jpg)",
+  "studio": "assets/renders/wheel-studio/warm-modern/manifest.json",
+  "dropped": [],
+  "notes": [
+   "bedside-sconces dome and disc: the edits drew them about 1.55x their cards (15 and 25 cm, by the bed wall at about 5.3 px/cm and the cone shade's 15 cm opening); made to size in code (x0.648 / x0.642 and x0.636 / x0.638) about the mount point: the dome centred on the old walnut backplate, the disc with its top at the backplate's top (below the shelf)",
+   "sill-vase jar Style4 and clay 589009 L: the edits drew them about 1.15x their cards (30 and 31 cm, by the default column's 24.7 cm = 152 px); refit x0.871 and x0.883 about the foot, with the whole eucalyptus sprig the edit drew (green, changed leaves: tools/branchmask.py); black toe to the plate p0.5 (the backlit darks were under the room's black point)",
+   "MB1 shows the defaults (plan 3.4)",
+   "studio: the sconces are shown switched off (FB29: no halo on the backdrop; a halo lamp's light is not part of the product as sold)"
+  ]
+ }
+}

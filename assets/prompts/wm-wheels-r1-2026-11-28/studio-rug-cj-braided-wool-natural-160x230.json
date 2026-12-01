@@ -1,0 +1,30 @@
+{
+ "asset_id": "wm-wheel-studio-rug-cj-braided-wool-natural-160x230",
+ "variant": "rug-cj-braided-wool-natural-160x230",
+ "date": "2026-11-28",
+ "brief": "briefs/wm-wheels-round1-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "8c25f809-b466-416a-96b6-a63e0bc440da",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/img-7e56b3e26d50b78695ee4c0d6965db2f-0-1796141214710-dd11ecf8.jpg",
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/8ab1c408-020b-4163-babd-5d6561fe38a6.jpg (the SKU photo, Square, rehosted)",
+   "idempotency_key": "wm-wr1-studio-rug-braided-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "d174429d-f12b-4ccf-a3b8-847140d23967",
+    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-a86f19330092700b5f49e9cb2aeda505-1796141432047-39e7f8de.png"
+   }
+  }
+ ],
+ "prompt": "Studio product photograph of one handmade wool rug exactly as in the reference image (same colour, weave and texture; the Square style, no tassels): a flat braided weave of heathered cream and oatmeal wool yarns forming soft tone-on-tone horizontal bands, plain bound edges, no fringe. The rug is folded neatly into a thick soft rectangle (folded in half and in half again) lying flat on the floor of the backdrop, so its braided weave, its bound edge and its thickness are clearly visible. Only the rug, nothing else. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the top and the sides of the folded rug are visible; the product centred and filling about 65 percent of the square frame, the whole product in frame with wide empty backdrop margins on all sides, nothing cropped. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no furniture, no people, no text, no logos.",
+ "seed": "not seedable (flux-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "wr1 tools/studio.py from_matte: one global white balance (the lit backdrop to L* 92 / a* 1 / b* 7; lamps: exposure only), the backdrop rebuilt from its own low-pass darker-only (contact shadow, no light rim), the edge un-mixed with the matte, reframed to the FB20 square",
+ "references": "the card SKU photo (supplier URL, or rehosted on var2); the supplier pixels stay out of the output"
+}

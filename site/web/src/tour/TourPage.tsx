@@ -1551,6 +1551,8 @@ export function TourPage() {
             v.pause();
             return ok();
           }
+          // MOCK13: the last stretch before the mark at the clip's own pace, so a slow frame does not carry it past
+          if (at - v.currentTime < 0.6 && v.playbackRate !== 1) v.playbackRate = 1;
           requestAnimationFrame(step);
         };
         v.play().then(() => requestAnimationFrame(step), ok);

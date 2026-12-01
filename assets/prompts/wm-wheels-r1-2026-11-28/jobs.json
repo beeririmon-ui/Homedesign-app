@@ -5,11 +5,14 @@
  "decision": "FB28, FB29 (2026-11-28): round 1, expected 17,840, cap 22,300",
  "estimate_tool": "var2_estimate_cost: nano-banana-2 2K i2i 400, flux-2 1K i2i 250, remove-background 50",
  "cap": 22300,
- "tokens_total": 14000,
+ "tokens_total": 20150,
  "by_room": {
   "living": 6050,
   "dining": 1700,
-  "bath": 6250
+  "bath": 6250,
+  "master": 3850,
+  "work": 1700,
+  "boy": 600
  },
  "jobs": [
   {
@@ -570,6 +573,219 @@
    "model": "remove-background",
    "tokens": 50,
    "pid": "e4aa7c39-fde7-4005-90fd-ac10548bd99e"
+  },
+  {
+   "key": "mb-sc-dome",
+   "room": "master",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "98885d9a-ae38-4b1f-9da1-d350181d04f4"
+  },
+  {
+   "key": "mb-sc-disc",
+   "room": "master",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "fccb388a-67d6-44f1-afc1-a61384d76175"
+  },
+  {
+   "key": "mb-sill-jar",
+   "room": "master",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "97bbd3a1-6675-4214-9ab9-6812829f0ce0"
+  },
+  {
+   "key": "mb-sill-clay",
+   "room": "master",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "c465e5b6-6b4f-4e2d-8930-b4037a7faa80"
+  },
+  {
+   "key": "st-wall-sconce-cj-travertine-cone-walnut-r1",
+   "room": "master",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "3a8c7b03-b5e9-4c37-9486-0941c81c1b2d"
+  },
+  {
+   "key": "st-wall-sconce-cj-travertine-dome-15-alt-r1",
+   "room": "master",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "5b254cec-82d0-42a8-a8f0-7ef60ec99028"
+  },
+  {
+   "key": "st-wall-sconce-cj-travertine-disc-25-r1",
+   "room": "master",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "1b0a1514-5120-4e2c-8768-679f8c6fb12b"
+  },
+  {
+   "key": "st-sill-vase-cj-cream-fluted-column-25-r1",
+   "room": "master",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "38bbd697-8051-421d-a61c-14b5d149a9d9"
+  },
+  {
+   "key": "st-vase-cj-black-matte-stoneware-jar-30-style4-r1",
+   "room": "master",
+   "model": "flux-2 1K i2i",
+   "tokens": 0,
+   "pid": "468ad529-a877-4d7d-8a4c-6a3d5bc2eadf",
+   "state": "failed (content_policy, the safety filter), refunded"
+  },
+  {
+   "key": "st-vase-aliexpress-vintage-distressed-clay-vase-589009-l-r1",
+   "room": "master",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "9f23792d-fdf9-4780-abbc-a25837607a8e"
+  },
+  {
+   "key": "st-matte-wall-sconce-cj-travertine-cone-walnut",
+   "room": "master",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "4d95b165-aee6-4203-a3fc-7a3515304015"
+  },
+  {
+   "key": "st-matte-wall-sconce-cj-travertine-disc-25",
+   "room": "master",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "81c0ef5e-52f8-476d-a254-600e73c64ca9"
+  },
+  {
+   "key": "st-matte-sill-vase-cj-cream-fluted-column-25",
+   "room": "master",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "0c72fa91-278b-43d7-85b6-0a3f7603296a"
+  },
+  {
+   "key": "st-matte-vase-aliexpress-vintage-distressed-clay-vase-589009-l",
+   "room": "master",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "28ffe90b-731f-47c4-b3d0-f02e7cbddd5f"
+  },
+  {
+   "key": "st-wall-sconce-cj-travertine-dome-15-alt-r2",
+   "room": "master",
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "21c71b0a-8c3c-4213-8f95-f7c0f987a5c0",
+   "note": "flux-2 r1 (pid 5b254cec) drew a flat-bottomed half dome, not the round hemisphere: rejected"
+  },
+  {
+   "key": "st-vase-cj-black-matte-stoneware-jar-30-style4-r2",
+   "room": "master",
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "ab2e399d-015e-475c-9453-dbb6296a1475",
+   "note": "flux-2 r1 (pid 468ad529) refused by the safety filter, refunded"
+  },
+  {
+   "key": "st-matte-wall-sconce-cj-travertine-dome-15-alt",
+   "room": "master",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "d7efeb48-414f-42ad-b6a4-b6acb0a784f8"
+  },
+  {
+   "key": "st-matte-vase-cj-black-matte-stoneware-jar-30-style4",
+   "room": "master",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "df7edafb-28e5-477a-aa9a-cfffb9cce0ed"
+  },
+  {
+   "key": "wk-rug-tidtabell",
+   "room": "work",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "d9f28e43-2ba5-4002-834c-9300c057fc58"
+  },
+  {
+   "key": "wk-rug-connie",
+   "room": "work",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "f8f90028-cd88-4807-9e10-7e567e929420"
+  },
+  {
+   "key": "st-rug-cj-braided-wool-natural-r1",
+   "room": "work",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "8c25f809-b466-416a-96b6-a63e0bc440da"
+  },
+  {
+   "key": "st-rug-ikea-tidtabell-wool-beige-170x240-r1",
+   "room": "work",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "d735139b-f61d-4144-88ce-f22cbc6d2651"
+  },
+  {
+   "key": "st-rug-foxhome-connie-cotton-natural-160x240-r1",
+   "room": "work",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "36f3137b-7196-47e9-ac9b-fc23f4d1cabd"
+  },
+  {
+   "key": "st-matte-rug-cj-braided-wool-natural",
+   "room": "work",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "d174429d-f12b-4ccf-a3b8-847140d23967"
+  },
+  {
+   "key": "st-matte-rug-ikea-tidtabell-wool-beige-170x240",
+   "room": "work",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "44ba05cd-d2e4-4625-a0fc-11dc3d9e6d93"
+  },
+  {
+   "key": "st-matte-rug-foxhome-connie-cotton-natural-160x240",
+   "room": "work",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "95bd25b4-d9ff-4732-8427-023a5a3ca546"
+  },
+  {
+   "key": "st-pillowcases-cj-pure-linen-envelope-pair-48x74-rain-and-dew-hemp-r1",
+   "room": "boy",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "352b041a-50c7-44e3-b887-c04bdfcd1907"
+  },
+  {
+   "key": "st-pillowcases-cj-pure-linen-envelope-pair-48x74-light-khaki-r1",
+   "room": "boy",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "20c9becb-73f2-4eb6-a665-1414bad4d544"
+  },
+  {
+   "key": "st-matte-pillowcases-rain-and-dew-hemp",
+   "room": "boy",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "b3888d4a-3b90-47eb-992a-c79939574c4a"
+  },
+  {
+   "key": "st-matte-pillowcases-light-khaki",
+   "room": "boy",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "6a167c02-682b-4509-9f05-c472fd890f89"
   }
  ]
 }

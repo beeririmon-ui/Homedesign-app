@@ -5,11 +5,14 @@
  "decision": "FB31 (2026-11-28): 72 stills, expected 23,040, cap 28,800",
  "estimate_tool": "var2_estimate_cost (2026-11-28): flux-2 1K i2i/t2i 250, flux-2 2K 480, nano-banana-2 1K i2i 350, nano-banana-2 2K i2i 400, remove-background 50",
  "cap": 28800,
- "tokens_total": 15050,
+ "tokens_total": 22850,
  "by_room": {
   "living": 4250,
   "dining": 5850,
-  "bath": 4950
+  "bath": 4950,
+  "master": 3800,
+  "boy": 2200,
+  "girl": 1800
  },
  "status": "living batch done (2026-12-01): 9 stills written and in the manifest; not QA'd; HD_PUBLIC=0 only. Next: kitchen, after the owner sees the living sheet.",
  "jobs": [
@@ -929,6 +932,392 @@
    "model": "remove-background",
    "tokens": 50,
    "pid": "48cbd5b8-da3a-4d57-8abb-7625d6cb2306",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-mb-framed-art-r1",
+   "room": "master",
+   "slot": "framed-art",
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "0392c2c0-7b9c-48cb-b7cd-753da949171b",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-mb-floor-lamp-r1",
+   "room": "master",
+   "slot": "floor-lamp",
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "f53932cf-5196-42c8-af0f-6ca964c1420a",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-mb-nightstand-tray-r1",
+   "room": "master",
+   "slot": "nightstand-tray",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "d74af679-a3e9-4dc2-b2ea-2aea9fbfeca0",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-mb-open-shelf-ceramics-r1",
+   "room": "master",
+   "slot": "open-shelf-ceramics",
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "cb2baeed-3acb-4c2b-b587-d8e2a7d0afed",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-mb-trinket-dish-r1",
+   "room": "master",
+   "slot": "trinket-dish",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "4284dbb0-39f0-4c63-9829-90f4f19c8c8c",
+   "date": "2026-12-01",
+   "verdict": "NOT USED: a tray with a raised rim; the SKU is a flat slab with rough edges"
+  },
+  {
+   "key": "wm-st-mb-pillowcases-r1",
+   "room": "master",
+   "slot": "pillowcases",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "6a89991a-1441-4585-863e-a10046a4b096",
+   "date": "2026-12-01",
+   "verdict": "NOT USED: came out as two stuffed pillows; the product is the empty covers"
+  },
+  {
+   "key": "wm-st-mb-cushion-r1",
+   "room": "master",
+   "slot": "cushions",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "f44aa21f-028b-410b-979e-024991124802",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-mb-bench-throw-r1",
+   "room": "master",
+   "slot": "bench-throw",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "99decf74-b0ac-4a9c-a38f-125b9b74b18c",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-mb-bench-basket-r1",
+   "room": "master",
+   "slot": "bench-basket",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "d4fb9605-84d8-4a11-a6f1-8e36101b5026",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-mb-matte-framed-art",
+   "room": "master",
+   "slot": "framed-art",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "42476f1c-3530-46a5-93d8-27d8e5afda14",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-mb-matte-floor-lamp",
+   "room": "master",
+   "slot": "floor-lamp",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "ec664266-3420-4dfe-8231-1447cb503751",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-mb-matte-nightstand-tray",
+   "room": "master",
+   "slot": "nightstand-tray",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "9e39990c-0e28-425b-ade1-7c9ca1ab582b",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-mb-matte-open-shelf-ceramics",
+   "room": "master",
+   "slot": "open-shelf-ceramics",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "9d079fd1-0a8a-4562-ba86-98571c72da24",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-mb-trinket-dish-r2",
+   "room": "master",
+   "slot": "trinket-dish",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "7a88a804-2486-421a-a395-05573c406355",
+   "date": "2026-12-01",
+   "why": "NOT USED: a tray with a raised rim; the SKU is a flat slab with rough edges"
+  },
+  {
+   "key": "wm-st-mb-pillowcases-r2",
+   "room": "master",
+   "slot": "pillowcases",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "2e6ce20d-84dd-4a51-ae9c-72068e7b6641",
+   "date": "2026-12-01",
+   "why": "NOT USED: came out as two stuffed pillows; the product is the empty covers",
+   "verdict": "NOT USED: still reads as padded pillows"
+  },
+  {
+   "key": "wm-st-mb-matte-bench-throw",
+   "room": "master",
+   "slot": "bench-throw",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "cf04dfaf-9400-4c97-8fc3-ddb02e58674f",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-mb-matte-bench-basket",
+   "room": "master",
+   "slot": "bench-basket",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "b69ad0bd-7d54-4f28-aa6e-710d234461b3",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-by-bookshelf-r1",
+   "room": "boy",
+   "slot": "bookshelf",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "eb1468d8-e7bb-4862-a53f-76d9505940fa",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-by-framed-prints-r1",
+   "room": "boy",
+   "slot": "framed-prints",
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "e70ce472-c7fc-4449-b777-ee9fe0349460",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-by-bookends-r1",
+   "room": "boy",
+   "slot": "bookends",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "7a86f991-49d5-41dd-a0cd-3fd7df18eb4f",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-by-pen-cup-walnut-r1",
+   "room": "boy",
+   "slot": "pen-cup",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "451a0f9d-76eb-48d5-82bc-9d1f1ed9ba5e",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-by-bedding-r1",
+   "room": "boy",
+   "slot": "bedding",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "d89f0911-47dd-46bb-be62-24c0108bfb63",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-by-cushions-r1",
+   "room": "boy",
+   "slot": "cushions",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "10cc91cc-0fc6-421d-8070-9372f6263c40",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-gr-pen-cup-beech-r1",
+   "room": "girl",
+   "slot": "pen-cup",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "67674d42-4559-47d7-845f-be5c5c310358",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-gr-bedding-r1",
+   "room": "girl",
+   "slot": "bedding",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "8432de96-b150-49fc-8f24-0da755a4eea2",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-gr-pillowcase-r1",
+   "room": "girl",
+   "slot": "pillowcase",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "3745f1de-c97a-40c5-82bf-0ddfb7666b08",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-gr-cushions-r1",
+   "room": "girl",
+   "slot": "cushions",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "713ce0ca-54a5-47f2-ac91-34e5489a58aa",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-gr-toy-basket-r1",
+   "room": "girl",
+   "slot": "toy-basket",
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "a7c989e6-8c46-4951-8cfa-6f6d8e11d5e4",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-mb-pillowcases-r3",
+   "room": "master",
+   "slot": "pillowcases",
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "237826f5-f412-486f-94e6-c827c5af808e",
+   "date": "2026-12-01",
+   "why": "r2: still padded"
+  },
+  {
+   "key": "wm-st-mb-matte-cushions",
+   "room": "master",
+   "slot": "cushions",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "0881f3a0-1ad0-4da5-bfb7-4d93e4f31b33",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-mb-matte-trinket-dish",
+   "room": "master",
+   "slot": "trinket-dish",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "8926b1fd-081c-4a32-babb-e325e7610bfc",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-by-bookshelf-r2",
+   "room": "boy",
+   "slot": "bookshelf",
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "baa67b43-5e44-43c3-af35-39fc27f22dd1",
+   "date": "2026-12-01",
+   "why": "r1: two ledges, room has four (two rows of two)"
+  },
+  {
+   "key": "wm-st-gr-pillowcase-r2",
+   "room": "girl",
+   "slot": "pillowcase",
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "5adfb0b7-9e98-49fa-b169-4367df5c3a2d",
+   "date": "2026-12-01",
+   "why": "r1: padded, should be flat empty covers"
+  },
+  {
+   "key": "wm-st-by-matte-framed-prints",
+   "room": "boy",
+   "slot": "framed-prints",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "f06884bf-f4a1-4dce-a2f1-745e0e1da121",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-by-matte-bookends",
+   "room": "boy",
+   "slot": "bookends",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "782a13c7-59d5-4435-b1bb-055544479181",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-by-matte-pen-cup",
+   "room": "boy",
+   "slot": "pen-cup",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "d77d906c-8b9e-409e-955f-bff87e6bdcf0",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-by-matte-bedding",
+   "room": "boy",
+   "slot": "bedding",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "187d2e6b-1fcf-4729-9ed6-b1b8ccb15b9f",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-by-matte-cushions",
+   "room": "boy",
+   "slot": "cushions",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "8d5ba335-f1b0-486d-a78b-36bc31b0bc08",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-gr-matte-pen-cup",
+   "room": "girl",
+   "slot": "pen-cup",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "5ab0e910-d56b-4619-8bba-8a247de1e362",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-gr-matte-bedding",
+   "room": "girl",
+   "slot": "bedding",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "e2125819-2a97-4de6-8b46-fdbda2276235",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-gr-matte-cushions",
+   "room": "girl",
+   "slot": "cushions",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "a1b5829b-ebaf-4e0e-8b29-1869f452f6cf",
+   "date": "2026-12-01"
+  },
+  {
+   "key": "wm-st-gr-matte-toy-basket",
+   "room": "girl",
+   "slot": "toy-basket",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "29295da2-74b6-442f-b723-6c9fd3437445",
    "date": "2026-12-01"
   }
  ],

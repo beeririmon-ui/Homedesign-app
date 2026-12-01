@@ -1,0 +1,30 @@
+{
+ "asset_id": "wm-wheel-studio-pillowcases-cj-pure-linen-envelope-pair-48x74-rain-and-dew-hemp",
+ "variant": "pillowcases-cj-pure-linen-envelope-pair-48x74-rain-and-dew-hemp",
+ "date": "2026-11-28",
+ "brief": "briefs/wm-wheels-round1-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "flux-2 1K i2i",
+   "tokens": 250,
+   "pid": "352b041a-50c7-44e3-b887-c04bdfcd1907",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/img-2d52e1d8016035d056b11dfe63200541-0-1796141497495-c687be8f.jpg",
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/ad2af56c-a870-4048-b790-4a1775c0ddbb.jpg (the SKU photo Rain and Dew Hemp pair, rehosted)",
+   "idempotency_key": "wm-wr1-studio-pillowcase-hemp-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "b3888d4a-3b90-47eb-992a-c79939574c4a",
+    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-09141660c2cc777f1b064e0bd251fbec-1796141660330-fb9e817d.png"
+   }
+  }
+ ],
+ "prompt": "Studio product photograph of a pair of pure linen pillowcases exactly as in the reference image (same colour, weave and texture): colour Rain and Dew Hemp, a warm natural flax beige with a visible slub linen weave, 48 x 74 cm envelope pillowcases with no buttons. The two pillowcases are folded neatly into two soft flat rectangles, stacked one on the other and lying flat on the floor of the backdrop, so the linen weave, the folded edges and the envelope flap are visible. Only the two folded pillowcases, no pillows inside, nothing else. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the top and the sides of the folded stack are visible; the product centred and filling about 65 percent of the square frame, the whole product in frame with wide empty backdrop margins on all sides, nothing cropped. No hands, no people. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no furniture, no text, no logos.",
+ "seed": "not seedable (flux-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "wr1 tools/studio.py from_matte: one global white balance (the lit backdrop to L* 92 / a* 1 / b* 7; lamps: exposure only), the backdrop rebuilt from its own low-pass darker-only (contact shadow, no light rim), the edge un-mixed with the matte, reframed to the FB20 square",
+ "references": "the card SKU photo (supplier URL, or rehosted on var2); the supplier pixels stay out of the output"
+}

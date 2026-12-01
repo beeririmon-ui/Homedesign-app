@@ -1,0 +1,37 @@
+{
+ "asset_id": "wm-wheel-studio-vase-cj-black-matte-stoneware-jar-30-style4",
+ "variant": "vase-cj-black-matte-stoneware-jar-30-style4",
+ "date": "2026-11-28",
+ "brief": "briefs/wm-wheels-round1-2026-11-28.md",
+ "jobs": [
+  {
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "ab2e399d-015e-475c-9453-dbb6296a1475",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-d03f2621d22207e0749b4aeef2ea15fa-0-1796140521265-4cd29156.jpg",
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/5bdfebfa-9e20-45f1-a0a2-01af001d11f4.jpg (the SKU photo Style4, rehosted)",
+   "idempotency_key": "wm-wr1-studio-sill-jar-r2",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "df7edafb-28e5-477a-aa9a-cfffb9cce0ed",
+    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-2eb8521eb96ff26415eafd2c6989cddb-1796140637801-ba8144f5.png"
+   },
+   "earlier": [
+    {
+     "pid": "468ad529-a877-4d7d-8a4c-6a3d5bc2eadf",
+     "model": "flux-2 1K i2i",
+     "state": "content_policy (the safety filter), refunded"
+    }
+   ]
+  }
+ ],
+ "prompt": "Image 1 is a product photograph of a ceramic vase (Style 4). Make a new studio photograph of exactly this vase: a matte black sand-textured stoneware vase, 30 cm tall and 15 cm wide, broad rounded shoulders tapering gently down to a narrower foot, a short neck and a wide round mouth, a fine dry sandy matte black surface; keep its exact silhouette and proportions. It stands alone, upright and empty, on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB), evenly lit with no glow or halo around the vase; one large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under it, falling slightly to the lower right. Camera: a three-quarter view from the front-left, slightly above, so the top and the sides are visible; the vase centred, filling about 70 percent of the square frame, whole, with clear empty backdrop margins on all sides. Premium interior catalogue product photograph, photorealistic, accurate colours, neutral white balance. No props, no plants, no text, no logos.",
+ "seed": "not seedable (nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "wr1 tools/studio.py from_matte: one global white balance (the lit backdrop to L* 92 / a* 1 / b* 7; lamps: exposure only), the backdrop rebuilt from its own low-pass darker-only (contact shadow, no light rim), the edge un-mixed with the matte, reframed to the FB20 square",
+ "references": "the card SKU photo (supplier URL, or rehosted on var2); the supplier pixels stay out of the output"
+}

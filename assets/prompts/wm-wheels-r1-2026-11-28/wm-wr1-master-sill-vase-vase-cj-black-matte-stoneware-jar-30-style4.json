@@ -1,0 +1,158 @@
+{
+ "asset_id": "wm-wr1-master-sill-vase-vase-cj-black-matte-stoneware-jar-30-style4",
+ "date": "2026-11-28",
+ "brief": "briefs/wm-wheels-round1-2026-11-28.md",
+ "plan": "docs/proposals/wm-wheels-plan-2026-11-28.md",
+ "room": "master",
+ "frame": "MB0",
+ "slot": "sill-vase",
+ "product": "vase-cj-black-matte-stoneware-jar-30-style4",
+ "job": {
+  "model": "nano-banana-2",
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "16:9",
+  "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/6f041c88-c3ac-4e10-9a6f-dae64b1386bc.png",
+  "image_refs": [
+   "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/5bdfebfa-9e20-45f1-a0a2-01af001d11f4.jpg"
+  ],
+  "idempotency_key": "wm-wr1-mb-sill-jar-e1-20261201",
+  "prompt": "Image 1 is the photograph to edit: a bedroom corner with a tall window and a sheer linen curtain; on the deep window sill stands a slim cream fluted column vase on a turned foot, holding a green eucalyptus sprig, against the daylight. Image 2 is a product reference only (Style 4). Edit image 1: change ONLY the cream fluted vase; nothing else changes. It becomes the vase in image 2: a matte black sand-textured stoneware jar, 30 cm tall and 15 cm wide, broad rounded shoulders that taper gently down to a narrower foot, a short neck and a small round mouth, a fine dry sandy matte black surface. The same green sprig stands in its mouth. It stands upright on the sill on the same spot, its foot where the old vase's foot is; it is taller than the old vase (30 cm against 24.7 cm) and much wider (15 cm against 8.5 cm). Light it with the room's own light: soft daylight from the window behind and beside it, a soft contact shadow on the sill. Where the old vase was and the jar is not, the window frame, the wall, the sill and the curtain continue exactly as they are. Keep the window, the trees outside, the curtain, the wall and the sill exactly as they are. Photorealistic, the same camera and light.",
+  "pid": "97bbd3a1-6675-4214-9ab9-6812829f0ce0"
+ },
+ "crop": [
+  0,
+  300,
+  1280,
+  1020
+ ],
+ "sent_px": [
+  2560,
+  1440
+ ],
+ "sent_sha256": "b8347e471fc5fb437d2e6e79d729b1457ba6ec3d91ca55c3d9daea1b27f2c0d7",
+ "registration": {
+  "matches": 693,
+  "inliers": 478,
+  "residual_px_median": 0.515,
+  "residual_px_p90": 1.066,
+  "A": [
+   [
+    0.930172,
+    0.000214,
+    -0.132248
+   ],
+   [
+    -5.4e-05,
+    0.929233,
+    5.388246
+   ]
+  ],
+  "tone_gain_offset": [
+   [
+    1.0005,
+    -0.0102
+   ],
+   [
+    1.0088,
+    -0.0095
+   ],
+   [
+    1.0149,
+    -0.0182
+   ]
+  ],
+  "unchanged_share": 0.946,
+  "returned_px": [
+   2752,
+   1536
+  ],
+  "mean_abs_diff_unchanged": 2.89
+ },
+ "cut": {
+  "row": 5,
+  "refit": [
+   {
+    "piece_bbox": [
+     183,
+     485,
+     361,
+     899
+    ],
+    "scale": 0.8708,
+    "from_centre": [
+     272.0,
+     692.0
+    ],
+    "to_centre": [
+     274.13,
+     718.74
+    ],
+    "matrix_canvas": [
+     [
+      0.8708,
+      0.0,
+      37.27
+     ],
+     [
+      0.0,
+      0.8708,
+      116.13
+     ]
+    ]
+   }
+  ],
+  "core_px": 20811,
+  "core_bbox_canvas": [
+   198,
+   540,
+   350,
+   898
+  ],
+  "alpha_px": 30755,
+  "alpha_255_px": 18870,
+  "shadow_px": 18664,
+  "opts": {
+   "zone": [
+    150,
+    420,
+    480,
+    960
+   ],
+   "influence": 15,
+   "shadow_min": 0.6,
+   "mask_file": "rooms/master/opt/mb-sill-jar-bmask.png",
+   "reveal": true,
+   "solve_above": false,
+   "soften": 0.5,
+   "fringe": [
+    0,
+    2
+   ],
+   "erode_core": 1,
+   "refit": [
+    {
+     "bbox": [
+      183,
+      485,
+      361,
+      899
+     ],
+     "center": [
+      274.13,
+      718.74
+     ],
+     "height": 361.39
+    }
+   ]
+  },
+  "code_fixes": {
+   "black_toe": {
+    "rule": "L* < 22 mapped to 15.4 + L*/22 x 6.6 (the plate p0.5)",
+    "px": 16435
+   }
+  }
+ },
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the references and the settings are kept",
+ "references_policy": "supplier photos are references only (var2 fetches the card URL); no supplier pixel is in a layer or a committed file"
+}
