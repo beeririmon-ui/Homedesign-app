@@ -24,7 +24,8 @@
    "state": "sent (400 charged)",
    "date": "2026-12-01",
    "budget": "r2",
-   "batch": 1
+   "batch": 1,
+   "verdict": "USED: lv2-a-candle (candle-holders-cj-ceramic-pedestal-tray layer; fails the room-wheel fidelity gate 2026-12-02: the tray about 19% too low) and lv2-a-bowl (bowl-cj-glutinous-white-belly-bowl-21 layer), both in manifest-wheels-r2.json"
   },
   {
    "key": "wm-wr2-lv-pair-b-e1-20261201",
@@ -37,7 +38,8 @@
    "state": "sent (400 charged)",
    "date": "2026-12-01",
    "budget": "r2",
-   "batch": 1
+   "batch": 1,
+   "verdict": "USED: lv2-b-candle (candle-holders-aliexpress-matte-black-iron-pillar-set2) and lv2-b-bowl (bowl-cj-speckled-ivory-wide-bowl-21) layers, in manifest-wheels-r2.json"
   },
   {
    "key": "wm-wr2-lv-empty-e1-20261201",
@@ -50,7 +52,8 @@
    "state": "sent (400 charged)",
    "date": "2026-12-01",
    "budget": "r2",
-   "batch": 1
+   "batch": 1,
+   "verdict": "USED: the clean room under all four option layers (cut.clean)"
   },
   {
    "key": "wm-wr2-st-lv-candle-holders-t2i-r1",
@@ -63,7 +66,8 @@
    "state": "sent (250 charged)",
    "date": "2026-12-02",
    "budget": "r2",
-   "batch": 1
+   "batch": 1,
+   "verdict": "USED and published, but fails the studio-stills gate 2026-12-02: the front tray has one ball handle (the SKU: two per tray) and the walnut foot is about 2.6 of 3.7 cm (tray about 15% low); a 2nd text-only take is allowed but the row (still + in-room edit, about 700 + 25%) does not fit the 750 left"
   },
   {
    "key": "wm-wr2-st-lv-bowl-t2i-r1",
@@ -90,7 +94,8 @@
    "state": "sent (50 charged)",
    "date": "2026-12-02",
    "budget": "r2",
-   "batch": 1
+   "batch": 1,
+   "verdict": "USED (the matte of 707d9abb)"
   },
   {
    "key": "wm-wr2-st-lv-bowl-t2i-r2",
@@ -103,7 +108,8 @@
    "state": "sent (250 charged)",
    "date": "2026-12-02",
    "budget": "r2",
-   "batch": 1
+   "batch": 1,
+   "verdict": "USED: published; passes the studio-stills gate 2026-12-02"
   },
   {
    "key": "wm-wr2-st-lv-matte-bowl",
@@ -116,7 +122,25 @@
    "state": "sent (50 charged)",
    "date": "2026-12-02",
    "budget": "r2",
-   "batch": 1
+   "batch": 1,
+   "verdict": "USED (the matte of c32e08b2)"
   }
- ]
+ ],
+ "reconciled_2026_12_02": {
+  "date": "2026-12-02",
+  "by": "render-agent (resume after the container restart)",
+  "how": "var2 has no job-listing call: every var2 call in the killed render-agent session transcript from 2026-12-01 23:00Z on (23 paid calls: 14 create_image, 9 remove-background; plus 1 request_upload, estimates and status checks at 0 tokens) was matched to the two ledgers by idempotency key and pid, and all 23 pids were fetched with var2_get_results on 2026-12-02: all completed. No paid call is missing from a ledger, no result was left uncollected (every return and matte is in scratch), and no other session of this project called var2 after 23:00Z",
+  "r2_batch1": {
+   "jobs": 8,
+   "tokens": 2050,
+   "cap": 2800,
+   "left": 750
+  },
+  "rs2": {
+   "jobs": 15,
+   "tokens": 2750,
+   "cap": 2800,
+   "left": 50
+  }
+ }
 }

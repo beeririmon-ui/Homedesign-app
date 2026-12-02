@@ -1788,7 +1788,8 @@
        1276
       ]
      },
-     "note": "refit in code to the card (17 cm across the handles at the defaults' 8.3 px/cm): x0.806 and x0.779, moved to the defaults' two contact points; the walnut foot drawn a little short (about 3.1 of the tray's 7.2 cm)"
+     "note": "refit in code to the card (17 cm across the handles at the defaults' 8.3 px/cm): x0.806 and x0.779, moved to the defaults' two contact points; the walnut foot drawn a little short (about 3.1 of the tray's 7.2 cm)",
+     "gate_2026_12_02": "FAIL: the tray about 19% under the card height (shallow dish); studio still: one handle on the front tray. Not for the site."
     },
     "candle-holders-aliexpress-matte-black-iron-pillar-set2": {
      "products": [
@@ -3319,7 +3320,8 @@
        1276
       ]
      },
-     "note": "refit in code to the card (17 cm across the handles at the defaults' 8.3 px/cm): x0.806 and x0.779, moved to the defaults' two contact points; the walnut foot drawn a little short (about 3.1 of the tray's 7.2 cm)"
+     "note": "refit in code to the card (17 cm across the handles at the defaults' 8.3 px/cm): x0.806 and x0.779, moved to the defaults' two contact points; the walnut foot drawn a little short (about 3.1 of the tray's 7.2 cm)",
+     "gate_2026_12_02": "FAIL: the tray about 19% under the card height (shallow dish); studio still: one handle on the front tray. Not for the site."
     },
     "candle-holders-aliexpress-matte-black-iron-pillar-set2": {
      "products": [
@@ -3809,7 +3811,10 @@
    "the default holders and bowl leave holes in the plate and the Olia layer; a card-size option does not cover all of it, so the room under it is a third edit of the same crop with the defaults removed (nano-banana-2, no reference), its low frequencies matched to the room at the hole border (wr2/tools/cutclean.py, scratch; the parameters in each prompt record cut.clean)",
    "the cushion wheel (FB13 sets B, A, C) overlaps these regions: where every cushion set has its own pixels the option layers yield (alpha x (1 - min set alpha)); 27 combinations composed, 0 changed px outside the union of the three wheels' regions",
    "with cushion sets A and C, a sliver (about 10 x 20 px) of set B's rust throw can show above the right end of a new bowl's rim: sets A and C were cut around the black bowl, which the lower options do not cover; for QA",
-   "candle-holders: the trays (17 cm across the handles) stand at the defaults' two points, so the right tray covers the left one's right handle; the dishes at the same points"
+   "candle-holders: the trays (17 cm across the handles) stand at the defaults' two points, so the right tray covers the left one's right handle; the dishes at the same points",
+   "gate re-run 2026-12-02 (render-agent, after the container restart), from the repo files: RND2 0 outside its region for every option (repocheck.py); wheel regions overlap only cushions with candle-holders and bowl (pendant, vase and accent-sconces do not), and all 27 combinations of those three wheels change 0 px outside their union; pixcheck on the four layers: no copy (max 2 matching points)",
+   "candle-holders-cj-ceramic-pedestal-tray FAILS the fidelity gate (room-wheel 6): the tray about 19% under the card height (a shallow dish; refit to 17 cm across the handles), and its studio still has one handle on the front tray; not for the site; a re-edit (400) and a 2nd text-only still (300) do not fit the batch cap with the 25% forecast (750 left)",
+   "pasted (for QA): candle-holders options score 5.56 (tray) and 5.59 (iron set) against the default 4.95 (SHARP 0.55 / 0.36 against 0.66, GRAIN 0.18 / 0.25 against 0.38); at x1-x2 no softer than the travertine default by eye (EFF1.3); the bowl options 4.95 and 5.0 against the default 5.6"
   ]
  }
 }

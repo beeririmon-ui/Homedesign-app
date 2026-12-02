@@ -3730,7 +3730,28 @@
     },
     "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
    },
-   "note": "STILLS-RS2: text only (QA: the earlier stills kept the SKU photo's pixels)"
+   "note": "STILLS-RS2: text only (QA: the earlier stills kept the SKU photo's pixels)",
+   "gate_2026_12_02": {
+    "by": "render-agent (resume)",
+    "verdict": "pass",
+    "pixcheck": {
+     "verdict": "no copy",
+     "photos": 8,
+     "max_inliers": 4,
+     "worst": {
+      "photo": "00.jpg",
+      "inliers": 4,
+      "ncc_hf": 0.005,
+      "scale": 0.792
+     }
+    },
+    "de00_exposure_matched": 1.55,
+    "aspect": "silhouette height/width 0.99, the in_room SKU photo 0.99 at a similar angle",
+    "eye": "arched black tubes, cognac straps in loops, rivets, base rails, empty; the tubes thinner than the SKU's (minor)",
+    "shadow_side": "right and down; up and left dL p99 <= 1.0 (check.spec_2_1.halo_by_side)",
+    "how": "aspect: height over width of the body, corrected for the camera angle read from the rim ellipse (minor/major = sin of the angle), against the card; the eye at x1 (256 in the circle) and full size against every SKU photo (scratch only, python3.12 -I); pixcheck re-run on the repo file",
+    "site": "stays out until QA"
+   }
   },
   {
    "variant": "bowl-cj-matte-black-bowl-20",
@@ -6211,7 +6232,27 @@
     },
     "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
    },
-   "note": "STILLS-RS2: nano-banana-2 on our own earlier text-only return (no supplier image): the other method once, after two text-only takes failed on one detail (studio-stills 2) (the t2i r2 egg, its rows of dimples changed to a few broad hollows). For QA: the hollows read rounder and more distinct than the SKU photo's soft lumps"
+   "note": "STILLS-RS2: nano-banana-2 on our own earlier text-only return (no supplier image): the other method once, after two text-only takes failed on one detail (studio-stills 2) (the t2i r2 egg, its rows of dimples changed to a few broad hollows). For QA: the hollows read rounder and more distinct than the SKU photo's soft lumps",
+   "gate_2026_12_02": {
+    "by": "render-agent (resume)",
+    "verdict": "pass",
+    "pixcheck": {
+     "verdict": "no copy",
+     "photos": 4,
+     "max_inliers": 2,
+     "worst": {
+      "photo": "00.jpg",
+      "inliers": 2,
+      "ncc_hf": null
+     }
+    },
+    "de00_exposure_matched": 1.1,
+    "aspect": "height/width about 1.50 against 1.61 (-6.5%)",
+    "eye": "egg, thin lip, no neck, chalk wash: right; the hollows rounder and more distinct than the SKU's broad soft dents (minor)",
+    "shadow_side": "right and down; up and left dL p99 <= 1.0 (check.spec_2_1.halo_by_side)",
+    "how": "aspect: height over width of the body, corrected for the camera angle read from the rim ellipse (minor/major = sin of the angle), against the card; the eye at x1 (256 in the circle) and full size against every SKU photo (scratch only, python3.12 -I); pixcheck re-run on the repo file",
+    "site": "stays out until QA"
+   }
   },
   {
    "variant": "table-runner-aliexpress-french-linen-stonewash-40x140",
@@ -8483,7 +8524,27 @@
     },
     "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
    },
-   "note": "STILLS-RS2: sold empty and shown empty; matte, ribs up to a thin rim, no collar (QA re-shoot 2026-12-01)"
+   "note": "STILLS-RS2: sold empty and shown empty; matte, ribs up to a thin rim, no collar (QA re-shoot 2026-12-01)",
+   "gate_2026_12_02": {
+    "by": "render-agent (resume)",
+    "verdict": "FAIL (narrow)",
+    "pixcheck": {
+     "verdict": "no copy",
+     "photos": 6,
+     "max_inliers": 3,
+     "worst": {
+      "photo": "01.jpg",
+      "inliers": 3,
+      "ncc_hf": null
+     }
+    },
+    "de00_exposure_matched": 1.42,
+    "aspect": "height/diameter about 1.00 against the card 1.09 (-8.5%; limit 8%); the SKU photo about 1.11",
+    "eye": "empty, matte, ribs to a thin rim, no collar (the QA failure fixed); a stepped foot ring where the SKU tapers in a short cone; bands of dashes where the SKU has scattered ones (minor)",
+    "shadow_side": "right and down; up and left dL p99 <= 1.0 (check.spec_2_1.halo_by_side)",
+    "how": "aspect: height over width of the body, corrected for the camera angle read from the rim ellipse (minor/major = sin of the angle), against the card; the eye at x1 (256 in the circle) and full size against every SKU photo (scratch only, python3.12 -I); pixcheck re-run on the repo file",
+    "site": "stays out until QA; keep the studio-exclude line"
+   }
   },
   {
    "variant": "reed-diffuser-cj-travertine-look-bamboo-lid-milktea",
@@ -10327,7 +10388,27 @@
     },
     "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
    },
-   "note": "STILLS-RS2: nano-banana-2 on our own earlier text-only return (no supplier image): the other method once, after two text-only takes failed on one detail (studio-stills 2) (the t2i r2 pitcher's tall loop handle made a small handle from the rim to the shoulder)"
+   "note": "STILLS-RS2: nano-banana-2 on our own earlier text-only return (no supplier image): the other method once, after two text-only takes failed on one detail (studio-stills 2) (the t2i r2 pitcher's tall loop handle made a small handle from the rim to the shoulder)",
+   "gate_2026_12_02": {
+    "by": "render-agent (resume)",
+    "verdict": "pass",
+    "pixcheck": {
+     "verdict": "no copy",
+     "photos": 15,
+     "max_inliers": 4,
+     "worst": {
+      "photo": "00.jpg",
+      "inliers": 3,
+      "ncc_hf": null
+     }
+    },
+    "de00_exposure_matched": 0.71,
+    "aspect": "pitcher body about +4% against the SKU photo; jar about 1.05 against 1.03",
+    "eye": "slender pitcher with a spout and a small handle below the rim, round jar with a short collar; the wash lighter and a little minty, less dark mottling than the SKU (minor)",
+    "shadow_side": "right and down; up and left dL p99 <= 1.0 (check.spec_2_1.halo_by_side)",
+    "how": "aspect: height over width of the body, corrected for the camera angle read from the rim ellipse (minor/major = sin of the angle), against the card; the eye at x1 (256 in the circle) and full size against every SKU photo (scratch only, python3.12 -I); pixcheck re-run on the repo file",
+    "site": "stays out until QA"
+   }
   },
   {
    "variant": "trinket-dish-cj-travertine-rough-edge-10x10",
@@ -12957,7 +13038,27 @@
     },
     "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
    },
-   "note": "STILLS-RS2: text only; the tall wide neck with no lip (the t2i r1 had a short narrow neck)"
+   "note": "STILLS-RS2: text only; the tall wide neck with no lip (the t2i r1 had a short narrow neck)",
+   "gate_2026_12_02": {
+    "by": "render-agent (resume)",
+    "verdict": "pass",
+    "pixcheck": {
+     "verdict": "no copy",
+     "photos": 8,
+     "max_inliers": 2,
+     "worst": {
+      "photo": "00.jpg",
+      "inliers": 2,
+      "ncc_hf": null
+     }
+    },
+    "de00_exposure_matched": 1.85,
+    "aspect": "silhouette 1.68 against 1.62 (+4%); neck/body width 0.63 (the SKU 0.63), the neck about 47% of the height",
+    "eye": "faceted body and tall wide neck, no lip; the facets flatter than the SKU's chiselled surface and the base bevel deeper (minor)",
+    "shadow_side": "right and down; up and left dL p99 <= 1.0 (check.spec_2_1.halo_by_side)",
+    "how": "aspect: height over width of the body, corrected for the camera angle read from the rim ellipse (minor/major = sin of the angle), against the card; the eye at x1 (256 in the circle) and full size against every SKU photo (scratch only, python3.12 -I); pixcheck re-run on the repo file",
+    "site": "stays out until QA"
+   }
   },
   {
    "variant": "shelf-object-cj-burnt-paulownia-footed-bowl-23",
@@ -13624,7 +13725,27 @@
     },
     "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
    },
-   "note": "STILLS-RS2: nano-banana-2 on our own earlier text-only return (no supplier image): the other method once, after two text-only takes failed on one detail (studio-stills 2) (the t2i r1 squat cup 15b85894 made 8 x 11, the chip removed). Cream sandstone, the in_room SKU"
+   "note": "STILLS-RS2: nano-banana-2 on our own earlier text-only return (no supplier image): the other method once, after two text-only takes failed on one detail (studio-stills 2) (the t2i r1 squat cup 15b85894 made 8 x 11, the chip removed). Cream sandstone, the in_room SKU",
+   "gate_2026_12_02": {
+    "by": "render-agent (resume)",
+    "verdict": "FAIL",
+    "pixcheck": {
+     "verdict": "no copy",
+     "photos": 5,
+     "max_inliers": 3,
+     "worst": {
+      "photo": "00.jpg",
+      "inliers": 3,
+      "ncc_hf": null
+     }
+    },
+    "de00_exposure_matched": 1.29,
+    "aspect": "height/diameter about 1.13 against the card 1.375 (-18%), corrected for the 17 degree view",
+    "eye": "cream sandstone, thick wall, open cup: right; the height is the QA failure again",
+    "shadow_side": "right and down; up and left dL p99 <= 1.0 (check.spec_2_1.halo_by_side)",
+    "how": "aspect: height over width of the body, corrected for the camera angle read from the rim ellipse (minor/major = sin of the angle), against the card; the eye at x1 (256 in the circle) and full size against every SKU photo (scratch only, python3.12 -I); pixcheck re-run on the repo file",
+    "site": "stays out until QA; keep the studio-exclude line"
+   }
   },
   {
    "variant": "chair-throw-cj-cotton-linen-light-gray-200x230",
@@ -13904,7 +14025,27 @@
     },
     "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
    },
-   "note": "round 2 wheel option (candle-holders, M0-W); sold as two trays, the pillar candles are shown and not included"
+   "note": "round 2 wheel option (candle-holders, M0-W); sold as two trays, the pillar candles are shown and not included",
+   "gate_2026_12_02": {
+    "by": "render-agent (resume)",
+    "verdict": "FAIL",
+    "pixcheck": {
+     "verdict": "no copy",
+     "photos": 5,
+     "max_inliers": 3,
+     "worst": {
+      "photo": "03.jpg",
+      "inliers": 3,
+      "ncc_hf": null
+     }
+    },
+    "de00_exposure_matched": 1.94,
+    "aspect": "tray height about 15% under the card (7.2 of 17 across the handles); the walnut foot about 2.6 cm (the SKU about 3.7) under a deeper dish wall",
+    "eye": "the front tray has one wooden ball handle (the SKU: two per tray, also in the raw return); otherwise white matte dish, walnut cone foot, pillar candles shown and not included",
+    "shadow_side": "right and down; up and left dL p99 <= 1.0 (check.spec_2_1.halo_by_side)",
+    "how": "aspect: height over width of the body, corrected for the camera angle read from the rim ellipse (minor/major = sin of the angle), against the card; the eye at x1 (256 in the circle) and full size against every SKU photo (scratch only, python3.12 -I); pixcheck re-run on the repo file",
+    "site": "stays out until QA; keep the studio-exclude line"
+   }
   },
   {
    "variant": "bowl-cj-speckled-ivory-wide-bowl-21",
@@ -14058,7 +14199,28 @@
     },
     "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
    },
-   "note": "round 2 wheel option (bowl, M0-W): the Large White SKU, a brushed white swirl over tan clay inside (the card name says speckled ivory; the SKU photo is the swirl)"
+   "note": "round 2 wheel option (bowl, M0-W): the Large White SKU, a brushed white swirl over tan clay inside (the card name says speckled ivory; the SKU photo is the swirl)",
+   "gate_2026_12_02": {
+    "by": "render-agent (resume)",
+    "verdict": "pass",
+    "pixcheck": {
+     "verdict": "no copy",
+     "photos": 16,
+     "max_inliers": 4,
+     "worst": {
+      "photo": "14.jpg",
+      "inliers": 4,
+      "ncc_hf": -0.0,
+      "scale": 0.311
+     }
+    },
+    "de00_exposure_matched": 1.78,
+    "aspect": "height/diameter about 0.23 against 0.244 (-6%)",
+    "eye": "the Large White swirl over tan clay, brown rim, speckles; the outer wall rounder than the SKU's straight cone (minor)",
+    "shadow_side": "right and down; up and left dL p99 <= 1.0 (check.spec_2_1.halo_by_side)",
+    "how": "aspect: height over width of the body, corrected for the camera angle read from the rim ellipse (minor/major = sin of the angle), against the card; the eye at x1 (256 in the circle) and full size against every SKU photo (scratch only, python3.12 -I); pixcheck re-run on the repo file",
+    "site": "stays out until QA"
+   }
   }
  ],
  "rounds": [
