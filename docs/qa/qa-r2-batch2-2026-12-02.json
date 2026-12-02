@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-02",
+  "by": "qa-agent",
+  "scope": "wheels round 2 batch 2 (kitchen D1: candle-holders half wheel, manifest-wheels-r2.json), the batch-1 fixes (M0-W: cushion sets A and C -fix2, the two bowls, the swirl rings) and the RS2 code fixes (candle cup, desk organizer), commit 54ddc418; EFF1: only what changed",
+  "handoff": "render-agent scratchpad wr2/gate/qa-handoff-r2b2-2026-12-02.json",
+  "report": "docs/qa/qa-wheels-r1-stills-2026-12-01.md#round-2-batch-2-and-batch-1-fixes-2026-12-02",
+  "verdict": "fail (medium)",
+  "assets_checked": 9,
+  "failed": 1,
+  "blocked": 1,
+  "passed": 7,
+  "rnd2": {
+    "repocheck": "dining manifest-wheels-r2.json: 0 outside region (3 options); living manifest-wheels-r2.json: 0 outside region (10 options)",
+    "d1_combinations": "all 6 candle-holders x centerpiece-vase from the repo files: 0 px outside the union, before and after the grade; with the 665862 candidate: 0",
+    "m0w_combinations": "27 cushions (-fix2 sets) x candle-holders x bowl and 8 random with the round-1 wheels: 0 px outside the union",
+    "round1_wheels_unchanged": true
+  },
+  "supplier_pixels": {
+    "lava_layer": "COPY (independent): the two pieces of the lava layer are the supplier photo 02.jpg (= 01.jpg, 518 matching points between them; both were the edit's references) scaled into the room. Band-pass NCC at room scale, short / tall piece: 0.43 / 0.28 (0.7 px), 0.54 / 0.39 (1 px), 0.67 / 0.55 (2 px). Controls under the same search: 02.jpg mirrored 0.08-0.24, the beige SKU in a separate photograph (03.jpg, same shape) 0.06-0.16, a clean text-only still (the stone pen cup) at the same scale 0.12-0.17. On a x3 crop: 17 points and NCC 0.21 (sigma 3) on the short piece. pixcheck.py says 'no copy' only because at 1x the piece is 57 px wide and gives 7 points; its own NCC was already 0.209.",
+    "probe_round1": "one round-1 room layer probed the same way (D1 vase 665862, x3 crop): 6 points, NCC 0.027, clean",
+    "stills": "candle cup and desk organizer (and the organizer before the mirror): pixcheck no copy, 3 points"
+  },
+  "wheel_options_go_live": [
+    {"frame": "M0-W", "slot": "bowl", "option": "bowl-cj-glutinous-white-belly-bowl-21", "studio": "its passed still (dining/bowl, found by variant)", "needs": "the M0-W row on manifest-wheel-pecan-fix2.json with a new pin, manifest-wheels-r2.json in wheel_manifests, and the ceramic-tray lines (option and still) in studio-exclude.json"},
+    {"frame": "M0-W", "slot": "candle-holders", "option": "candle-holders-aliexpress-matte-black-iron-pillar-set2", "note": "passed in batch 1; unchanged"}
+  ],
+  "wheel_options_not_yet": [
+    {"frame": "D1", "slot": "candle-holders", "option": "candle-holders-aliexpress-black-lava-stone-candle-holders", "why": "supplier pixels in the room layer (fails the room-wheel pixcheck gate); otherwise faithful: card size, RND2 0, no pasted look at x1-x2"},
+    {"frame": "M0-W", "slot": "bowl", "option": "bowl-cj-speckled-ivory-wide-bowl-21", "why": "the layer passes, but the designer's condition 1 is not done: names-he 'קערה רחבה מנוקדת', option label 'שנהב, גדול' and story.json 'קערה רחבה מנוקדת, שנהב' are next to a swirl bowl; once fixed (0 tokens) it goes live by name, its failed still excluded"},
+    {"frame": "M0-W", "slot": "candle-holders", "option": "candle-holders-cj-ceramic-pedestal-tray", "why": "failed in batch 1; unchanged"}
+  ],
+  "lava_by_name": "showing an option by name is safe: since MOCK13 the site shows outside the room only a studio still or the slot's name on the studio cream, never a room cut (site/web/src/tour/pictures.ts outside()); 26 products show by name today. The lava cannot go live for another reason (supplier pixels)",
+  "manifest_swaps": [
+    {"frame": "M0-W", "row": "site/tools/tour/living-room-m0w.warm-modern.json", "manifest": "layers/manifest-wheel-pecan.json -> layers/manifest-wheel-pecan-fix2.json", "pin": "new pin (--write-pin)", "wheel_manifests": "+= layers/manifest-wheels-r2.json", "default_frame": "unchanged (set B, black bowl): the pecan-fix2 manifest differs only in sets A and C's layer paths and its fix2 record"},
+    {"frame": "D1", "row": "site/tools/tour/dining.warm-modern.json", "change": "none now: manifest-wheels-r2.json would add only the lava option"}
+  ],
+  "studio_exclude": {
+    "remove": [
+      {"still": "bath/candle/candle-cj-ribbed-matte-ceramic-candle-cup-9", "why": "the fitted file is the old one x1.07 vertically about the centre (mean error 0.195, a clear minimum at 1.07); aspect about 1.08 against the card's 1.09; check2 in spec (fill 0.728, r 0.402, shadow 0.44, halo p99 <= 0.70, edge 1.96 px, dE00 1.41); shadow right and down; pixcheck no copy; webp matches"}
+    ],
+    "keep": [
+      {"still": "work/desk-organizer/desk-organizer-cj-cave-stone-pen-cup-8x11", "why": "still 18% short; the mirror is exact and the shadow now falls right and down; no supplier pixels (the line's current why, 'supplier pixels', is stale: suggest '18% short (aspect 1.13 against 1.375)')"}
+    ],
+    "add": [
+      {"option": "dining/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders", "why": "supplier pixels in the room layer (the SKU photo 02.jpg scaled in); a guard in case the D1 row takes manifest-wheels-r2.json before the re-make. Option lines are not checked for staleness, so the line is safe either way"}
+    ],
+    "carried_from_batch1_not_yet_in_the_file": {
+      "remove": [
+        "living-room/magazine-holder/magazine-holder-cj-gunmetal-leather-strap",
+        "master/open-shelf-ceramics/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+        "work/desk-vase/desk-vase-cj-faceted-cream",
+        "dining/floor-vase/floor-vase-cj-wabi-sabi-floor-vase-white"
+      ],
+      "add": [
+        {"still": "living-room/candle-holders/candle-holders-cj-ceramic-pedestal-tray"},
+        {"still": "living-room/bowl/bowl-cj-speckled-ivory-wide-bowl-21", "why": "the published r2 still is a flat dish; the re-shoot failed; must be in before the swirl bowl goes live, or the site shows the wrong shape"},
+        {"option": "living-room/candle-holders/candle-holders-cj-ceramic-pedestal-tray"},
+        {"option": "living-room/bowl/bowl-cj-speckled-ivory-wide-bowl-21", "why": "now only until the names are fixed (designer's condition 1)"}
+      ],
+      "drop": [
+        {"option": "living-room/bowl/bowl-cj-glutinous-white-belly-bowl-21", "why": "batch 1's conditional line is not needed once the M0-W row is on manifest-wheel-pecan-fix2.json (fix 1 done)"}
+      ]
+    }
+  },
+  "crescents": {
+    "answer": "adopt the candidate; do not hide the combination",
+    "safe": true,
+    "evidence": [
+      "alpha only: 503 px of the round-1 665862 layer to alpha 0, all inside that option's own region; no RGB change",
+      "the frame default (iron set + amphora) does not change at all: the 665862 layer is not drawn there",
+      "RND2 0 in every combination composed with the candidate",
+      "the 280 px change is in the option combination iron + 665862 only (62 px by 20 levels or more, max 159, canvas x 820-839, y 873-908): at x1 no visible difference; at x2 the only visible difference is that a small reddish notch on the right of the iron dish's rim goes (an improvement): the rim shown is the real iron default beneath",
+      "with the lava: the two dark crescents beside the tall holder (clear at x2) go; a few faint specks remain, seen only at x4"
+    ],
+    "hiding": "not possible as a combination: the site has no pair exclusion; an option line removes a whole option (the lava or 665862) from the wheel, which is worse",
+    "how": "make-tour-room keeps the earlier manifest's files for a product listed again ('the same product with other rows is the earlier one's'), so a new file published next to r1 in wheel_manifests is ignored. Publish the candidate as a new file (sha256 a4d984ec86fec323c910d7f905c5133a859f7da4a01aaa7541a71318b8530be1), point D1's manifest-wheels-r2.json centerpiece-vase set 665862 at it, and give the D1 row manifest-wheels-r2.json alone (it carries r1's vase wheel identically); r1 stays for rollback. Replacing the r1 file in place also works, but breaks 'write only new files' (room-wheel ch. 11). A byte-identical publish needs no new QA run: check the hash",
+    "when": "with the lava re-make: until there is a non-iron candle option on D1 the crescents cannot show; the notch alone is low (R2B2-L1)"
+  },
+  "assets": [
+    {"kind": "room-option", "frame": "D1", "slot": "candle-holders", "asset": "candle-holders-aliexpress-black-lava-stone-candle-holders", "rnd2_outside": 0, "combos_outside": 0, "pasted_score": 4.0, "default_score": 7.53, "size_cm": "tall about 11.3 x 5.8, short about 7.2 x 6.2 at the iron dish's 9.25 px/cm (card 11 x 6, 7 x 6)", "verdict": "fail (medium)", "reason": "supplier pixels: both pieces are the SKU photo 02.jpg scaled into the room (see supplier_pixels). Otherwise right: flared cups, ringed body, grooved foot, porous black stone, card size; the runner hole fully covered (0 px); the EDGE x1 row is the runner's front hem, as in the default (dE 10.5 against 19.2); the fill meets the runner within 2 L*", "owner": "render-agent; budget via the coordinator"},
+    {"kind": "candidate (scratch)", "frame": "D1", "slot": "centerpiece-vase", "asset": "wr2/b2fix/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862-candidate.png", "verdict": "safe to adopt", "reason": "see crescents"},
+    {"kind": "room-option (fix)", "frame": "M0-W", "slot": "cushions", "asset": "layers/cushions/set-A-fix2.png", "changed_px": 150, "verdict": "pass", "reason": "only the band behind the black bowl's right end (x 1782-1810, y 1221-1253); no rust strip with any bowl at x2; the faint brown line at the black bowl's edge is gone"},
+    {"kind": "room-option (fix)", "frame": "M0-W", "slot": "cushions", "asset": "layers/cushions/set-C-fix2.png", "changed_px": 163, "verdict": "pass", "reason": "the same band (x 1782-1822); clean at x2 with all three bowls"},
+    {"kind": "manifest", "frame": "M0-W", "asset": "layers/manifest-wheel-pecan-fix2.json", "verdict": "pass", "reason": "32 differences from manifest-wheel-pecan.json: sets A and C's layer paths, the fix2 record and the id; set B (the default) untouched"},
+    {"kind": "room-option (fix)", "frame": "M0-W", "slot": "bowl", "asset": "bowl-cj-glutinous-white-belly-bowl-21", "changed_px": 190, "verdict": "pass", "reason": "171 px lose alpha at the rim's right end so the set's own throw shows; 19 px un-mixed; no new alpha; no rust strip with A or C at x2; RND2 0"},
+    {"kind": "room-option (fix)", "frame": "M0-W", "slot": "bowl", "asset": "bowl-cj-speckled-ivory-wide-bowl-21", "changed_px": 828, "verdict": "pass (layer); blocked to go live (names)", "reason": "strip zone: 282 px, the rust tint (a* 10.7, b* 18.2) now neutral; rings: 546 px warmed, hue 77.8 -> 71.4 deg, chroma unchanged (12.3 -> 12.4), dE76 mean 1.5, max 4.5: the designer's condition 2 met; at x2 the rings read tan. Not live until the names say swirl", "owner": "sourcing-agent via the coordinator (names, 0 tokens)"},
+    {"kind": "still (code fix)", "budget": "rs2", "asset": "bath/candle/candle-cj-ribbed-matte-ceramic-candle-cup-9", "verdict": "pass", "reason": "the x1.07 vertical fit only, verified; aspect about 1.08 against 1.09; the line comes out", "backlog": "R2B1-L5 stays (foot ring, dashes)"},
+    {"kind": "still (code fix)", "budget": "rs2", "asset": "work/desk-organizer/desk-organizer-cj-cave-stone-pen-cup-8x11", "verdict": "pass (mirror); stays hidden", "reason": "an exact mirror; shadow centroid now right and down; still 18% short, so the line stays"}
+  ],
+  "fixes": [
+    {"n": 1, "asset": "the lava option (D1)", "fix": "re-make without supplier pixels. First a passing lava still by the other method, once (nano-banana-2 on our own text-only return, no supplier image, about 400), then the room edit with that still as the product reference (about 400); or a text-only room edit (about 400; text-only failed twice on this shape for the still). Before publishing: pixcheck on a x3 crop of the layer (at 1x the piece gives too few points). Keep the set key and replace the files in place (not live). For the re-make: the two pieces both 6 cm across (now 57 and 54 px); the spiral reads as rings; a soft shadow detached under the tall base shows at x4. Until then: the option line, and the D1 row stays on r1", "owner": "render-agent; budget: the coordinator (batch 2 is at its cap)"},
+    {"n": 2, "asset": "the swirl bowl's names", "fix": "the designer's condition 1, 0 tokens: names-he 'קערת קונוס רחבה עם ספירלה'; option-labels-he large-white 'שמנת וספירלה, גדול' (and the line-42 why); story.json colours_he; catalog warm-modern why_he. Then it goes live by name", "owner": "sourcing-agent via the coordinator"},
+    {"n": 3, "asset": "the 665862 candidate", "fix": "publish with the lava re-make, as in crescents.how", "owner": "render-agent (publish); frontend-dev (the D1 row)"}
+  ],
+  "process": "the room-wheel pixcheck gate is blind at room scale: a 57 px object gives about 7 points, under the 10-point rule, even with NCC above 0.15. For room layers run pixcheck on a x3 crop. A re-check of the other room layers made with SKU references (round 1 and batch 1) belongs to the milestone audit before HD_PUBLIC=1 or the share build, not to every round (EFF1.2); one round-1 layer probed is clean",
+  "backlog_low": ["R2B2-L1", "R2B2-L2"],
+  "for_information": [
+    "the round-1 665862 layer shows a stair-stepped light edge on the runner's back edge right of the candle holders, faint at x2 (round 1, passed, not re-checked)",
+    "with the candidate and the lava, a few faint specks remain where the crescents were, x4 only"
+  ],
+  "tests": "assets only, no site code changed: test:all not run (EFF2); the render verify re-run: repocheck dining and living 0; room.py gates: dining mean 0.986 p99 4, living 0",
+  "scratch": "qa-agent scratchpad qa-r2b2/ (tools, combos, sheets; supplier photos only in scratch, read with python3.12 -I)"
+}

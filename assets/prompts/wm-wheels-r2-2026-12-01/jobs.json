@@ -5,13 +5,14 @@
  "decision": "FB37 (2026-12-01): round 2 of the wheels, cap 19,500 (STILLS-RS2's 2,800 is a separate ledger: assets/prompts/wm-stills-2026-11-28/jobs.json, budget rs2). Batch 1 (living room, M0-W): estimate 2,240, cap 2,800",
  "estimate_tool": "var2_estimate_cost (2026-12-01): nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50",
  "cap": 19500,
- "tokens_total": 3600,
+ "tokens_total": 5700,
  "by_room": {
   "living": 2300,
-  "dining": 1300
+  "dining": 1300,
+  "bath": 2100
  },
  "by_budget": {
-  "r2": 3600
+  "r2": 5700
  },
  "jobs": [
   {
@@ -210,6 +211,140 @@
    "batch": 1,
    "verdict": "NOT SENT; the swirl still goes back to the coordinator (other method or backlog)",
    "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-b5b2fc5f961a214c0c2e8a2da6fa61bb-0-1796171861086-ca7ac718.jpg (our flux return c32e08b2)"
+  },
+  {
+   "key": "wm-wr2-bt-upload-b2-niche-crop",
+   "room": "bath",
+   "frame": "B2",
+   "slot": "shower-dispensers",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "pid": null,
+   "why": "image 1 for both B2 edits: the niche crop of the B2 display composite [540,430,1500,970] x2.6667 (send/b2-sd-pot.png, sha256 e89925b4...)",
+   "state": "uploaded (PUT 200, 3,986,453 bytes)",
+   "budget": "r2",
+   "batch": 3,
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/5693c19b-8da9-44f2-8fe9-9eaa6348f418.png",
+   "verdict": "USED: image 1 of the B2 edits"
+  },
+  {
+   "key": "wm-wr2-bt-upload-b1-niche-crop",
+   "room": "bath",
+   "frame": "B1",
+   "slot": "shower-dispensers",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "pid": null,
+   "why": "image 1 for both B1 edits: the niche crop of the B1 display composite [1656,450,2616,990] x2.6667 (send/b1-sd-pot.png, sha256 194730a7...)",
+   "state": "uploaded (PUT 200, 4,404,433 bytes)",
+   "budget": "r2",
+   "batch": 3,
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/07e60500-1c46-49ab-b0ac-f1e27f73111d.png",
+   "verdict": "USED: image 1 of the B1 edits"
+  },
+  {
+   "key": "wm-wr2-bt-sd-b2-pot-e1-20261202",
+   "room": "bath",
+   "frame": "B2",
+   "slot": "shower-dispensers",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "5cb6b77a-6c79-47d3-a720-5733cacd370a",
+   "why": "B2 shower-dispensers wheel (plan 3.1 row 7): the option shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3 (a set of 3) in place of the default; crop [540,430,1500,970] x2.6667 (sha256 e89925b4...), refs: SKU A photo (00) + the lifestyle photo (04); prompt wr2/prompts/bath-b3.json#edit-b2-pot; priced 400 (var2_estimate_cost); forecast before send: 0 spent + 2,200 planned (4 edits, 2 stills, 2 mattes) + 25% = 2,750 of 2,800",
+   "state": "sent (400 charged), completed",
+   "budget": "r2",
+   "batch": 3,
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-235fbefc43be604bf7cb3d03459a6862-0-1796180081451-257d6d31.jpg"
+  },
+  {
+   "key": "wm-wr2-st-bt-sd-pot-t2i-r1",
+   "room": "bath",
+   "slot": "shower-dispensers",
+   "model": "flux-2 1K t2i",
+   "tokens": 0,
+   "pid": "abde2680-e1e5-42a7-894d-7af6c8f136ec",
+   "why": "studio still for the B2/B1 wheel option shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3 (plan 3.1 row 7), a set of 3 as sold; text only (studio-stills 2), prompt wr2/prompts/bath-b3.json#still-pot; priced 250; forecast before send: 400 spent + 1,800 planned + 25% = 2,650 of 2,800",
+   "state": "failed: provider_error (credits refunded)",
+   "budget": "r2",
+   "batch": 3,
+   "date": "2026-12-02",
+   "error": "provider_error: The model hit a snag. Credits refunded.",
+   "verdict": "NOT USED: provider_error, refunded (0 charged); sent again once with a shorter prompt (studio-stills 7)"
+  },
+  {
+   "key": "wm-wr2-st-bt-sd-terra-t2i-r1",
+   "room": "bath",
+   "slot": "shower-dispensers",
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "206b7cca-d400-4838-8f8f-261d71565992",
+   "why": "studio still for the B2/B1 wheel option shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3 (plan 3.1 row 7; the in-room SKU CJYD200489403CX light brown), a set of 3 as sold; text only (studio-stills 2), prompt wr2/prompts/bath-b3.json#still-terra; priced 250; forecast before send: 650 spent + 1,550 planned + 25% = 2,588 of 2,800",
+   "state": "sent (250 charged), completed",
+   "budget": "r2",
+   "batch": 3,
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-6f9b75406f1c65f5c3f18913a0e8a11e-0-1796180155475-94a0bbd4.jpg"
+  },
+  {
+   "key": "wm-wr2-bt-sd-b2-terra-e1-20261202",
+   "room": "bath",
+   "frame": "B2",
+   "slot": "shower-dispensers",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "b48219b8-fd93-4349-b2ca-42e7932ce141",
+   "why": "B2 shower-dispensers wheel (plan 3.1 row 7): the option shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3 (a set of 3, the in-room SKU CJYD200489403CX light brown) in place of the default; the same B2 crop and upload as the pot edit; refs: the light-brown SKU photo (01) + the light-brown bottle on white (06); prompt wr2/prompts/bath-b3.json#edit-b2-terra; priced 400; forecast before send: 900 spent + 1,300 planned + 25% = 2,750 of 2,800 (the pot edit e1 came back faithful, so no retake is planned for it)",
+   "state": "sent (400 charged), completed",
+   "budget": "r2",
+   "batch": 3,
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-efcbcd5f99ad4fb163fe63f20b4efef5-0-1796180239481-31cbfb5c.jpg"
+  },
+  {
+   "key": "wm-wr2-bt-sd-b1-pot-e1-20261202",
+   "room": "bath",
+   "frame": "B1",
+   "slot": "shower-dispensers",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "7cebda55-55a4-40af-abcb-6c60a0a70673",
+   "why": "B1 shower-dispensers wheel (plan 3.1 row 7; B1 close-up point): the option shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3 in place of the default; crop [1656,450,2616,990] x2.6667 (sha256 194730a7...), refs: SKU A photo (00) + the lifestyle photo (04); prompt wr2/prompts/bath-b3.json#edit-b1-pot; priced 400; forecast before send: 1,300 spent + 900 planned + 25% = 2,750 of 2,800",
+   "state": "sent (400 charged), completed",
+   "budget": "r2",
+   "batch": 3,
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-378faf97f02d58c53efda2665c68ba84-0-1796180309625-7444d45c.jpg"
+  },
+  {
+   "key": "wm-wr2-bt-sd-b1-terra-e1-20261202",
+   "room": "bath",
+   "frame": "B1",
+   "slot": "shower-dispensers",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "00f29f72-9bbb-48ce-948e-be0f94960a4c",
+   "why": "B1 shower-dispensers wheel (plan 3.1 row 7; B1 close-up point): the option shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3 (light brown CJYD200489403CX) in place of the default; the same B1 crop and upload; refs: SKU photo (01) + the bottle on white (06); prompt wr2/prompts/bath-b3.json#edit-b1-terra; priced 400; forecast before send: 1,700 spent + 500 planned (2 mattes 100 + this 400) + 25% = 2,750 of 2,800",
+   "state": "sent (400 charged), completed",
+   "budget": "r2",
+   "batch": 3,
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-2e31871505db57afedad8b24173fe57e-0-1796180282930-4e842fab.jpg"
+  },
+  {
+   "key": "wm-wr2-st-bt-sd-pot-t2i-r1b",
+   "room": "bath",
+   "slot": "shower-dispensers",
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "c4edd30a-6361-4af7-b2e2-1a8c0316f52c",
+   "why": "the pot still sent again once after provider_error on r1 (abde2680, refunded), with a shorter product text (studio-stills 7); text only; prompt wr2/prompts/bath-b3.json#still-pot-r2; priced 250; forecast before send: 1,850 spent (4 edits, terra still) + 250 + 100 (2 mattes) = 2,200, + 25% of the open work = 2,288 of 2,800",
+   "state": "sent (250 charged), waiting",
+   "budget": "r2",
+   "batch": 3,
+   "date": "2026-12-02"
   }
  ],
  "reconciled_2026_12_02": {
@@ -239,7 +374,8 @@
  },
  "by_batch": {
   "1": 2300,
-  "2": 1300
+  "2": 1300,
+  "3": 2100
  },
  "reconciled_2026_12_02_resume2": {
   "date": "2026-12-02",
@@ -256,5 +392,14 @@
    },
    "rs2": "2,750 of 2,800 (assets/prompts/wm-stills-2026-11-28/jobs.json): no RS2 call"
   }
+ },
+ "batch3": {
+  "brief": "briefs/wm-wheels-r2-batch3-bath-2026-12-02.md",
+  "room": "bath (B2, B1)",
+  "estimate": 2240,
+  "cap": 2800,
+  "rows": "plan 3.1 row 7 and 3.3: shower-dispensers, a new 3-option wheel in B2 and B1 (4 edits, 2 stills)",
+  "tokens": 2100,
+  "left": 700
  }
 }
