@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import type { Plugin } from 'vite';
+import { shareSafe } from './scripts/share-safe';
 
 const r = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 
@@ -145,6 +146,32 @@ function sharePrintsOut(): Plugin {
   };
 }
 
+/**
+ * MOCK14 (SHARE-L1): in the share build the page's data names no supplier and no listing. Every .generated/*.json the
+ * page imports goes through scripts/share-safe.ts: card and option ids become short stable aliases, a supplier's field
+ * and a certificate naming a supplier go. The aliases (alias → id) are written beside the generated data for QA, never
+ * shipped; scripts/release.py's scan fails the share build on any supplier name or listing number left.
+ */
+function shareAliases(): Plugin {
+  const isData = (id: string) => /[\\/]\.generated[\\/][^\\/]+\.json$/.test(id.replace(/\?.*$/, ''));
+  const aliases = new Map<string, string>();
+  return {
+    name: 'hd-share-aliases',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!isData(id)) return null;
+      return { code: JSON.stringify(shareSafe(JSON.parse(code) as unknown, aliases)), map: null };
+    },
+    buildEnd() {
+      const out = r('../.generated/share-aliases.json');
+      mkdirSync(dirname(out), { recursive: true });
+      const note =
+        'MOCK14 (SHARE-L1): the share build (dist-share/) names every card and option by an alias (web/scripts/share-safe.ts); this is alias → id, for QA. Never shipped.';
+      writeFileSync(out, JSON.stringify({ note, aliases: Object.fromEntries([...aliases].sort((a, b) => a[1].localeCompare(b[1]))) }, null, 1) + '\n');
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const artifact = mode === 'artifact';
   return {
@@ -212,7 +239,7 @@ export default defineConfig(({ mode }) => {
           },
         },
     plugins: artifact
-      ? [...(SHARE ? [sharePrintsOut()] : []), viteSingleFile({ removeViteModuleLoader: true })]
+      ? [...(SHARE ? [sharePrintsOut(), shareAliases()] : []), viteSingleFile({ removeViteModuleLoader: true })]
       : PUBLIC
         ? [bundleGraph(), withoutTestPages()]
         : [bundleGraph()],

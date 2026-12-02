@@ -1,0 +1,18 @@
+{
+  "note": "MOCK14 (SHARE-L1, 2026-12-01): what names a supplier or a listing in the share build (dist-share/). One list for both sides: web/scripts/share-safe.ts maps every card id and option id that matches to a short stable alias and drops a certificate whose text names one, in HD_SHARE=1 only; scripts/release.py's scan fails the share build on any match left in its text files. The patterns are written for both JavaScript and Python (`flags`: i = ignore case). `names` are the studio's suppliers and the shops a listing came from; a new supplier is a new name here.",
+  "names": ["aliexpress", "alibaba", "alicdn", "cjdropshipping", "zendrop", "yakkyofy", "dsers", "temu", "ikea"],
+  "patterns": {
+    "supplier name": {
+      "source": "(?<![A-Za-z0-9])(?:aliexpress|alibaba|alicdn|cjdropshipping|zendrop|yakkyofy|dsers|temu|ikea)(?![A-Za-z0-9])",
+      "flags": "i"
+    },
+    "CJ card id": {
+      "source": "(?<![A-Za-z0-9_$.-])(?:[a-z0-9]+-)*cj-[a-z0-9]+-[a-z0-9]+",
+      "flags": ""
+    },
+    "listing number": {
+      "source": "(?<![A-Za-z0-9_$.-])[a-z]{3,}[a-z0-9]*(?:-[a-z0-9]+)*-[0-9]{6,}(?![0-9])",
+      "flags": ""
+    }
+  }
+}

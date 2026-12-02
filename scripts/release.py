@@ -15,7 +15,8 @@ What a run does, in order, and it stops with a clear error at the first failure:
      a supplier image is never downloaded.
   2. the studio-exclude.json guard: no excluded still is shown in any frame, no excluded wheel option is offered.
   3. the admin page: python3.12 studio/build.py --offline (never downloads), its send and remove list read back.
-  4. the scan, over the three builds: supplier hosts, supplier image bytes, keys, the owner's PII.
+  4. the scan, over the three builds: supplier hosts, supplier image bytes, keys, the owner's PII; and in the share
+     build (MOCK14, SHARE-L1) a supplier's name or a listing's number anywhere in its text (its card ids are aliases).
   5. the tests: vitest, and the e2e of the tour (mock13, mock7). A known flake is reported as known, not as a failure.
   6. the plan: each build against its last published listing (sha256 per path), written to
      site/.generated/release-plan.json only when all of the above passed, and a short table.
@@ -80,6 +81,17 @@ SUPPLIER_HOST = re.compile(
     r"(?i)\b(?:[a-z0-9-]+\.)*(?:alicdn|aliexpress(?:-media)?|alibaba|cjdropshipping|zendrop|yakkyofy|temu|dsers)"
     r"\.(?:com|us|ru|net|co)\b|\bae0\d\.alicdn|\bcbu0\d\.alicdn")
 SUPPLIER_PATH = re.compile(r"^media/(?:products|story/products)/|/studio-prints(?:-\d+)?\.\d+\.webp$")
+# MOCK14 (SHARE-L1): a supplier's name, a CJ card id or a listing's number in the share build's text. One list with the
+# share build's aliasing (site/web/scripts/share-safe.ts): site/tools/share/supplier-patterns.json. The preview keeps its
+# card ids (the owner's own view); the share build fails on any match.
+SHARE_PATTERNS_FILE = SITE / "tools/share/supplier-patterns.json"
+
+
+def share_patterns() -> list[tuple[str, re.Pattern]]:
+    data = json.loads(SHARE_PATTERNS_FILE.read_text(encoding="utf-8"))
+    return [(label, re.compile(p["source"], re.I if "i" in p["flags"] else 0)) for label, p in data["patterns"].items()]
+
+
 KEY_PATTERNS = {  # high-precision formats; studio/build.py SECRET_RX redacts more loosely inside the admin's free text
     "OpenAI/Anthropic key": r"\bsk-(?:proj-|ant-)?[A-Za-z0-9_\-]{20,}",
     "AWS key id": r"\bAKIA[0-9A-Z]{16}\b",
@@ -308,6 +320,7 @@ def supplier_shas() -> tuple[set[str], set[str]]:
 
 def scan(names: list[str]) -> dict:
     owner, generic, secrets = owner_patterns(), generic_pii(), secret_values()
+    share_rx = share_patterns()
     keys = {k: re.compile(v) for k, v in KEY_PATTERNS.items()}
     raw, derived = supplier_shas()
     result, problems = {}, []
@@ -342,6 +355,13 @@ def scan(names: list[str]) -> dict:
             text = p.read_text(encoding="utf-8", errors="replace")
             for m in SUPPLIER_HOST.finditer(text):
                 hit("supplier host", m.group(0).lower(), path)
+            if name == "share":  # MOCK14 (SHARE-L1): no supplier name, CJ card id or listing number in the share build
+                for label, rx in share_rx:
+                    found: dict[str, int] = {}
+                    for m in rx.finditer(text):
+                        found[m.group(0)] = found.get(m.group(0), 0) + 1
+                    for match, n in sorted(found.items()):
+                        hit(f"share: {label}", match[:80], path, n)
             for label, rx in keys.items():
                 n = len(rx.findall(text))
                 if n:

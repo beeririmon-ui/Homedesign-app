@@ -13,6 +13,7 @@ import type { TourGrade } from './grade';
 import { FX, MASK_PER_M, TourGL, layer, restDisplay, type Display, type LayerDraw, type Px } from './gl';
 import { metrics, type EffectStat } from './metrics';
 import { pushGeometry } from './push';
+import { openWith, remember as rememberChoices, type Choices } from './choices';
 import {
   NORDIC,
   ROOMS,
@@ -114,7 +115,17 @@ export class TourEngine {
   /** what the display adds over the composition; an effect sets it and puts it back */
   d: Display;
   house: HouseId = WM;
-  selection: Record<string, number> = Object.fromEntries(tour.slots.map((s) => [s.id, 1]));
+  private sel: Record<string, number> = Object.fromEntries(tour.slots.map((s) => [s.id, 1]));
+  /** MOCK14: the slots whose choice the visitor changed in the frame shown (only those go to the room's memory) */
+  private touched = new Set<string>();
+  /** the choice of every slot of the frame shown (1-based); a new value marks the slots it changes as chosen here */
+  get selection(): Record<string, number> {
+    return this.sel;
+  }
+  set selection(v: Record<string, number>) {
+    for (const k of Object.keys(v)) if (v[k] !== this.sel[k]) this.touched.add(k);
+    this.sel = v;
+  }
   /** the slots whose product is in the room now */
   visible = new Set<string>();
   ready = false;
@@ -286,32 +297,20 @@ export class TourEngine {
   }
   /**
    * MOCK12 (plan wm-wheels 7.2): the visitor's choices in the room they are in, by its frames' wheels: the option's
-   * `variant` (its product). A room's other frame shows the same choice where it has that option, else its default (MB1
-   * and B1 have no layers of their own yet); back in the first frame, the choice is there again. A room left for another
-   * is forgotten, as before (every room opens on its defaults).
+   * `variant` (its product). A room's other frame shows the same choice where it has that option, else its default;
+   * back in the first frame, the choice is there again. A room left for another is forgotten, as before (every room
+   * opens on its defaults). MOCK14 (tour/choices.ts): by slot and option id, and a frame records only what the visitor
+   * chose in it, so a choice the other frame could not show (a half wheel there) is still the first frame's on return.
    */
-  private chosen = new Map<string, Map<string, string>>();
+  private chosen = new Map<string, Choices>();
   private remember(): void {
     const g = tour.group ?? tour.room;
-    const m = this.chosen.get(g) ?? new Map<string, string>();
-    for (const s of tour.slots) {
-      if (s.options.length < 2) continue;
-      const v = s.options[(this.selection[s.id] ?? 1) - 1]?.variant;
-      if (v) m.set(s.id, v);
-    }
-    this.chosen.set(g, m);
+    this.chosen.set(g, rememberChoices(this.chosen.get(g) ?? new Map<string, string>(), tour.slots, this.selection, this.touched));
   }
   /** MOCK12: the selection a frame opens with (the frame shown: its own) */
   selectionFor(r: TourData): Record<string, number> {
     if (r === tour) return this.selection;
-    const m = this.chosen.get(r.group ?? r.room);
-    return Object.fromEntries(
-      r.slots.map((s) => {
-        const v = m?.get(s.id);
-        const i = v ? s.options.findIndex((o) => o.variant === v) : -1;
-        return [s.id, i >= 0 ? i + 1 : 1];
-      }),
-    );
+    return openWith(this.chosen.get(r.group ?? r.room), r.slots);
   }
   /** MOCK4: the textures of room `r` on the GPU: its base, every slot's option (the selection's, in the room shown;
    *  MOCK12: in another frame of it, the choice it opens with), and its lights */
@@ -380,7 +379,8 @@ export class TourEngine {
         setRoom(id);
         this.house = WM;
         if (from !== id) {
-          this.selection = { ...nextSel };
+          this.sel = { ...nextSel };
+          this.touched.clear();
           this.defaults = null;
           this.warmed = true;
           this.warmP = Promise.resolve();

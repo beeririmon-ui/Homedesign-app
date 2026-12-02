@@ -55,6 +55,14 @@
  *    frame with a wheel, so the kids' rooms fit the Artifact's 255 files;
  *  - a wheel of many options (4–12, the kids' art sets to come, FB12): each option is a patch of its own (its product and
  *    its shadow, a file each), which the page loads only when the option is chosen (`lazy`), never in the background.
+ *
+ * MOCK14 (2026-12-01, briefs/site-mock14-round2-prereqs-2026-12-01.md): what round 2 of the wheels needs:
+ *  - several wheel manifests a frame (`wheel_manifests`, in round order, after `wheel_manifest`), merged by slot: a later
+ *    round adds wheels and options and never replaces an earlier one's (an option listed again with other files is said
+ *    and left out);
+ *  - a frame's own wheels in a folder several frames share (the kitchen's D1 and D2): its own file, or a wheel's `frame`;
+ *  - an option of several rows (MB1's sconces, east and west: a set's `rows`, or several `default: false` rows of one
+ *    product), merged into one piece as the frame's own rows are (they never overlap); the shadow keeps its channels.
  */
 import sharp, { type OverlayOptions } from 'sharp';
 import { createHash } from 'node:crypto';
@@ -147,6 +155,10 @@ type Cfg = {
    *  `<key>.wheel` = { slot, default, order, sets }, its `variants` and its `default: false` layers). The one line a
    *  room's new wheels take: every wheel in it becomes a wheel of this frame */
   wheel_manifest?: string;
+  /** MOCK14: the frame's wheel manifests in round order (r1, r2, …), after `wheel_manifest` when both are given. They
+   *  merge by slot: a later round adds wheels and options and never replaces an earlier one's (an option it lists again
+   *  with other files is said and left out). A frame that shares its folder (D1 and D2) names its own file */
+  wheel_manifests?: string[];
   avoid?: string | null;
   /** MOCK5: the prints of the frame: each one's card is read for its rights (×1 only unless "confirmed") */
   prints?: string[];
@@ -173,6 +185,8 @@ type MLayer = {
   retired?: unknown;
 };
 type MVariant = { slot: string; product: string; default: boolean; layer: string; shadow: string; card?: string; frame?: string; retired?: unknown };
+/** MOCK14: one layer row of a product (its layer and its shadow); a product may be several (MB1's east and west sconce) */
+type Row = { layer: string; shadow: string };
 type Manifest = {
   id: string;
   /** MOCK7: the manifest's own camera (M0-W) */
@@ -320,47 +334,92 @@ const glowEntries = (f16?.glows ?? []).map((g) => {
 });
 
 // ---------- MOCK12: the frame's wheels (MOCK4–11: one, the sample slot), and every wheel slot's options ----------
-type Opt = { product: string; layer: string; shadow: string; card: string | null };
+/** an option of a wheel: its product, its rows (MOCK14: one or several, composed together) and the one layer and shadow
+ *  the page draws (a row's own files, or for several rows their merge: `virtual/…`, made after the gate) */
+type Opt = { product: string; rows: Row[]; layer: string; shadow: string; card: string | null };
+type WheelSet = { layer?: string; shadow?: string; rows?: Row[]; default?: boolean; products?: { card_id?: string }[] };
 type WheelSpec = {
   slot: string;
   default: string;
   order: string[];
-  sets: Record<string, { layer: string; shadow: string; default?: boolean; products?: { card_id?: string }[] }>;
+  sets: Record<string, WheelSet>;
+  /** MOCK14: the frame this wheel is of, in a manifest of a folder several frames share (D1 and D2); absent: any */
+  frame?: string;
 };
 const isSpec = (w: unknown): w is WheelSpec => {
   const x = w as Partial<WheelSpec> | null;
   return !!x && typeof x === 'object' && typeof x.slot === 'string' && !!x.sets && typeof x.sets === 'object' && Array.isArray(x.order);
 };
+/** MOCK14: this frame's name for a wheel's `frame` key (the kitchen's D1 / D2; else the camera: MB1, B1, M0-W) */
+const FRAME = c.frame_id ?? c.camera;
+/** wheels another frame's key names: said once each, never composed */
+const otherFrames: string[] = [];
 /** a manifest's wheels in the M0-W format: every `<key>.wheel` with a slot, sets and an order (and `wheels`, a list or a
- *  map of them, should a manifest hold several that way) */
-function wheelSpecs(mm: Record<string, unknown>): WheelSpec[] {
+ *  map of them, should a manifest hold several that way). MOCK14: a wheel whose `frame` is another frame's is not this
+ *  frame's (a manifest the kitchen's two frames share) */
+function wheelSpecs(mm: Record<string, unknown>, from: string): WheelSpec[] {
   const list = Object.values(mm).flatMap((v) =>
     v && typeof v === 'object' && isSpec((v as { wheel?: unknown }).wheel) ? [(v as { wheel: WheelSpec }).wheel] : [],
   );
   const more = mm.wheels;
   for (const w of Array.isArray(more) ? more : more && typeof more === 'object' ? Object.values(more) : []) if (isSpec(w)) list.push(w);
-  return list;
+  return list.filter((w) => {
+    if (w.frame === undefined || w.frame === FRAME) return true;
+    const k = `${from} ${w.slot} (${w.frame})`;
+    if (!otherFrames.includes(k)) otherFrames.push(k);
+    return false;
+  });
 }
 if (c.wheel_sets && !isSpec((m[c.wheel_sets] as { wheel?: unknown } | undefined)?.wheel)) fail(`${c.manifest} has no ${c.wheel_sets}.wheel`);
-const wm = c.wheel_manifest ? read<Manifest>(join(dir, c.wheel_manifest)) : null;
-/** a manifest's extra options of a manifest slot: its `default: false` layers, its variants and its wheels' other sets */
-function extras(mm: Manifest, ms: string, tourId: string, def: MLayer, from: string): Opt[] {
+/** MOCK14: the frame's wheel manifests in round order: `wheel_manifest` (MOCK12's one line), then `wheel_manifests` */
+const wheelFiles = [...new Set([...(c.wheel_manifest ? [c.wheel_manifest] : []), ...(c.wheel_manifests ?? [])])];
+const wms = wheelFiles.map((f) => {
+  if (!existsSync(join(dir, f))) fail(`the wheel manifest ${f} is not in ${c.layers}`);
+  return { file: f, mm: read<Manifest>(join(dir, f)) };
+});
+/** a row list's key: two options with the same rows are one option */
+const rowsKey = (rows: Row[]) => rows.map((r) => `${r.layer}|${r.shadow}`).join(';');
+/** MOCK14: the rows of a set (`rows`, or its one `layer` and `shadow`) */
+const setRows = (v: WheelSet, where: string): Row[] => {
+  const rows = v.rows ?? (v.layer && v.shadow ? [{ layer: v.layer, shadow: v.shadow }] : []);
+  if (!rows.length || rows.some((r) => typeof r.layer !== 'string' || typeof r.shadow !== 'string')) fail(`${where}: no layer and shadow (or rows of them)`);
+  return rows;
+};
+/** MOCK14: layer rows of one product are one option (MB1's sconces: east and west), in the manifest's order */
+function byProduct<T extends { product: string; layer: string; shadow: string; card?: string }>(xs: T[]): { product: string; rows: Row[]; card?: string }[] {
+  const out = new Map<string, { product: string; rows: Row[]; card?: string }>();
+  for (const x of xs) {
+    const o = out.get(x.product) ?? { product: x.product, rows: [], card: x.card };
+    o.rows.push({ layer: x.layer, shadow: x.shadow });
+    out.set(x.product, o);
+  }
+  return [...out.values()];
+}
+type Extra = Omit<Opt, 'layer' | 'shadow'>;
+/** a manifest's extra options of a manifest slot: its `default: false` layers, its variants and its wheels' other sets.
+ *  `def`: the frame's own rows of the slot (MOCK14: several where the product is drawn twice) */
+function extras(mm: Manifest, ms: string, tourId: string, def: MLayer[], from: string): Extra[] {
   const cardOf = (product: string, card?: string): string | null =>
     c.variant_cards?.[product] ?? (card ? basename(card, '.json') : (c.slots[tourId]?.card ?? null));
-  const out: Opt[] = [];
-  for (const l of (mm.layers ?? []).filter((x) => inFrame(x) && x.default === false && x.slot === ms)) out.push({ ...l, card: cardOf(l.product, l.card) });
-  for (const v of (mm.variants ?? []).filter((x) => !!x && typeof x === 'object' && inFrame(x) && x.slot === ms && !x.default))
-    out.push({ ...v, card: cardOf(v.product, v.card) });
+  const out: Extra[] = [];
+  for (const l of byProduct((mm.layers ?? []).filter((x) => inFrame(x) && x.default === false && x.slot === ms)))
+    out.push({ product: l.product, rows: l.rows, card: cardOf(l.product, l.card) });
+  for (const v of byProduct((mm.variants ?? []).filter((x) => !!x && typeof x === 'object' && inFrame(x) && x.slot === ms && !x.default)))
+    out.push({ product: v.product, rows: v.rows, card: cardOf(v.product, v.card) });
   // MOCK8: a wheel of sets (M0-W's cushions: `cushions.wheel`, B the default, then A and C); MOCK12: render-agent's
-  for (const w of wheelSpecs(mm).filter((x) => x.slot === ms)) {
+  for (const w of wheelSpecs(mm, from).filter((x) => x.slot === ms)) {
     const d = w.sets[w.default] ?? fail(`${from} ${ms}.wheel: no default set ${w.default}`);
-    if (d.layer !== def.layer || d.shadow !== def.shadow) fail(`${from} ${ms}.wheel: the default set is not the frame's ${ms} layer`);
+    // the default set is the frame's own rows of the slot, the same files (MOCK14: MB1's two sconces, both)
+    const dr = setRows(d, `${from} ${ms}.wheel ${w.default}`);
+    const own = def.map((l) => ({ layer: l.layer, shadow: l.shadow }));
+    if (rowsKey([...dr].sort((a, b) => a.layer.localeCompare(b.layer))) !== rowsKey([...own].sort((a, b) => a.layer.localeCompare(b.layer))))
+      fail(`${from} ${ms}.wheel: the default set is not the frame's ${ms} ${own.length > 1 ? `${own.length} rows` : 'layer'}`);
     for (const k of w.order.filter((x) => x !== w.default)) {
       const v = w.sets[k] ?? fail(`${from} ${ms}.wheel: no set ${k}`);
       // a set of one product is that product (its card); a set of several (the cushions) is `set-<key>`, without a card
       const one = v.products?.length === 1 ? (v.products[0]!.card_id ?? null) : null;
       const product = one ? k : k.startsWith('set-') ? k : `set-${k}`;
-      out.push({ product, layer: v.layer, shadow: v.shadow, card: one ?? cardOf(product) });
+      out.push({ product, rows: setRows(v, `${from} ${ms}.wheel ${k}`), card: one ?? cardOf(product) });
     }
   }
   return out;
@@ -371,19 +430,45 @@ function extras(mm: Manifest, ms: string, tourId: string, def: MLayer, from: str
 const excludeList = read<{ exclude: { still?: string; option?: string }[] }>(sitePath('tools/studio-exclude.json')).exclude;
 const hiddenOpts = new Set(excludeList.flatMap((x) => (x.option ? [x.option] : [])));
 const hidden: string[] = [];
-/** every tour slot's options beyond its default: from the room's manifest and (MOCK12) its wheel manifest */
+/** MOCK14: an option a later manifest lists again with other files (the earlier one stays), said once each */
+const keptEarlier: string[] = [];
+/** the page's one layer and shadow of an option: its row's own, or (several rows) their merge, named by slot and place */
+const drawn = (id: string, n: number, rows: Row[]): Row =>
+  rows.length === 1
+    ? rows[0]!
+    : n === 1
+      ? { layer: `virtual/${id}.layer.png`, shadow: `virtual/${id}.shadow.png` }
+      : { layer: `virtual/${id}.${n}.layer.png`, shadow: `virtual/${id}.${n}.shadow.png` };
+/** every tour slot's options beyond its default: from the room's manifest and (MOCK12) its wheel manifest; MOCK14: its
+ *  wheel manifests in round order, merged by slot (an option is new by its rows and by its product: a later round adds,
+ *  never replaces) */
 const optsOf = new Map<string, Opt[]>();
 for (const [id, ps] of pieces) {
   const ms = c.slots[id]!.of ?? id;
-  const more = [...extras(m, ms, id, ps[0]!, c.manifest), ...(wm ? extras(wm, ms, id, ps[0]!, c.wheel_manifest!) : [])];
-  // an option both manifests list is one option
-  const seen = new Set([ps[0]!.layer]);
+  const more = [extras(m, ms, id, ps, c.manifest), ...wms.map((w) => extras(w.mm, ms, id, ps, w.file))].flat();
+  const def: Extra = { product: ps[0]!.product, rows: ps.map((l) => ({ layer: l.layer, shadow: l.shadow })), card: c.slots[id]!.card };
+  // an option two manifests list is one option (the same rows); the same product with other rows is the earlier one's
+  const seenRows = new Set([rowsKey(def.rows)]);
+  const seenProduct = new Map([[def.product, rowsKey(def.rows)]]);
   const uniq = more
-    .filter((o) => !seen.has(o.layer) && !!seen.add(o.layer))
+    .filter((o) => {
+      const k = rowsKey(o.rows);
+      if (seenRows.has(k)) return false;
+      if (seenProduct.has(o.product)) {
+        const said = `${ms}/${o.product}`;
+        if (!keptEarlier.includes(said)) keptEarlier.push(said);
+        return false;
+      }
+      seenRows.add(k);
+      seenProduct.set(o.product, k);
+      return true;
+    })
     .filter((o) => !(hiddenOpts.has(`${GROUP}/${ms}/${o.product}`) && hidden.push(`${GROUP}/${ms}/${o.product}`)));
   if (!uniq.length) continue;
-  if (ps.length !== 1) fail(`the wheel slot ${id} has ${ps.length} layers`);
-  optsOf.set(id, [{ product: ps[0]!.product, layer: ps[0]!.layer, shadow: ps[0]!.shadow, card: c.slots[id]!.card }, ...uniq]);
+  optsOf.set(
+    id,
+    [def, ...uniq].map((o, i) => ({ ...o, ...drawn(id, i + 1, o.rows) })),
+  );
 }
 /** the frame's wheels in order: the config's, else the sample first and then every slot with options */
 function wheelIds(): string[] {
@@ -402,6 +487,9 @@ const many = (id: string) => wheelOpts.get(id)!.length > 3;
 // options a config's own `wheels` leaves out (a wheel not wanted yet) are said and never composed
 const leftOut = [...optsOf.keys()].filter((id) => !isWheel(id));
 if (leftOut.length) console.log(`make-tour-room ${CFG}: options left out of the wheels: ${leftOut.join(', ')}`);
+// MOCK14: what the merge of the rounds kept out, said (never silent)
+if (keptEarlier.length) console.log(`make-tour-room ${CFG}: a later wheel manifest lists again with other files (the earlier kept): ${keptEarlier.join(', ')}`);
+if (otherFrames.length) console.log(`make-tour-room ${CFG}: wheels of another frame, not ${FRAME}'s: ${otherFrames.join(', ')}`);
 for (const g of glowEntries) if (g.slot && isWheel(g.slot)) g.pos = 1;
 
 // ---------- the gate: the source layers in this order give the approved composite, to the pixel ----------
@@ -485,6 +573,28 @@ const lights = lightEntries.map((x) => x.file);
 
 // ---------- one product's several layers (MB1's two sconces) as one piece: they never overlap ----------
 type Piece = { layer: string; shadow: string; product: string };
+/** several rows of one product into one layer and one shadow (`virtual/…`): where one row draws, the merge is that row,
+ *  so it composes as the rows do; two rows that touch the same pixel stop the build (MB1's sconces never do). MOCK14:
+ *  the shadow keeps its three channels (FB15's shadows are RGB; MOCK5 merged them grey) */
+async function mergeRows(what: string, rows: Row[], into: Row): Promise<void> {
+  if (virt.has(into.layer)) return;
+  const L = Buffer.alloc(W * H * 4);
+  const S = Buffer.alloc(W * H * 3, 255);
+  const used = new Uint8Array(W * H);
+  for (const p of rows) {
+    const a = await raw(p.layer, 4);
+    const s = await raw(p.shadow, 3);
+    for (let i = 0; i < W * H; i++) {
+      if (a[i * 4 + 3] === 0 && s[i * 3] === 255 && s[i * 3 + 1] === 255 && s[i * 3 + 2] === 255) continue;
+      if (used[i]) fail(`${what}: its layers overlap at ${i % W}, ${(i / W) | 0}`);
+      used[i] = 1;
+      a.copy(L, i * 4, i * 4, i * 4 + 4);
+      s.copy(S, i * 3, i * 3, i * 3 + 3);
+    }
+  }
+  virt.set(into.layer, { data: L, ch: 4 });
+  virt.set(into.shadow, { data: S, ch: 3 });
+}
 const slotPiece = new Map<string, Piece>();
 for (const [id, ps] of pieces) {
   if (ps.length === 1) {
@@ -492,26 +602,13 @@ for (const [id, ps] of pieces) {
     continue;
   }
   if (new Set(ps.map((p) => p.product)).size !== 1) fail(`slot ${id} has layers of ${ps.length} products: give each its own config entry`);
-  const L = Buffer.alloc(W * H * 4);
-  const S = Buffer.alloc(W * H, 255);
-  const used = new Uint8Array(W * H);
-  for (const p of ps) {
-    const a = await raw(p.layer, 4);
-    const s = await raw(p.shadow, 1);
-    for (let i = 0; i < W * H; i++) {
-      if (a[i * 4 + 3] === 0 && s[i] === 255) continue;
-      if (used[i]) fail(`slot ${id}: its layers overlap at ${i % W}, ${(i / W) | 0}`);
-      used[i] = 1;
-      a.copy(L, i * 4, i * 4, i * 4 + 4);
-      S[i] = s[i]!;
-    }
-  }
-  const layer = `virtual/${id}.layer.png`;
-  const shadow = `virtual/${id}.shadow.png`;
-  virt.set(layer, { data: L, ch: 4 });
-  virt.set(shadow, { data: S, ch: 1 });
-  slotPiece.set(id, { layer, shadow, product: ps[0]!.product });
+  const into = drawn(id, 1, ps);
+  await mergeRows(`slot ${id}`, ps, into);
+  slotPiece.set(id, { ...into, product: ps[0]!.product });
 }
+// MOCK14: a wheel's option of several rows (MB1's sconces, east and west: an option is both), merged the same way
+for (const [id, opts] of wheelOpts)
+  for (const [n, o] of opts.entries()) if (o.rows.length > 1) await mergeRows(`slot ${id} option ${n + 1} (${o.product})`, o.rows, o);
 
 // ---------- the regions: a product's alpha and its shadow; a light where it adds ----------
 type Px = { x0: number; y0: number; x1: number; y1: number };
@@ -835,13 +932,23 @@ const studioRows = studioAll.filter((r) => !excluded.has(stillKey(r)));
 const studioFile = (r: StudioRow) => (isAbsolute(r.webp) ? r.webp : repoPath(r.webp));
 /** MOCK12: every picture a product of this frame is shown by outside the room (the strip, the wheel, the card): one for
  *  a product that does not change, one an option for a wheel */
-type Shown = { key: string; slot: string; n: number; product: string; layer: string; card: string | null };
+type Shown = { key: string; slot: string; n: number; product: string; layer: string; card: string | null; rows: number };
 const shownList: Shown[] = order
   .filter((id) => !c.slots[id]!.fixed)
   .flatMap((id): Shown[] =>
     isWheel(id)
-      ? wheelOpts.get(id)!.map((o, i) => ({ key: `${id}:${i + 1}`, slot: id, n: i + 1, product: o.product, layer: o.layer, card: o.card }))
-      : [{ key: `${id}:1`, slot: id, n: 1, product: slotPiece.get(id)!.product, layer: slotPiece.get(id)!.layer, card: c.slots[id]!.card }],
+      ? wheelOpts.get(id)!.map((o, i) => ({ key: `${id}:${i + 1}`, slot: id, n: i + 1, product: o.product, layer: o.layer, card: o.card, rows: o.rows.length }))
+      : [
+          {
+            key: `${id}:1`,
+            slot: id,
+            n: 1,
+            product: slotPiece.get(id)!.product,
+            layer: slotPiece.get(id)!.layer,
+            card: c.slots[id]!.card,
+            rows: pieces.get(id)!.length,
+          },
+        ],
   );
 /**
  * MOCK13.1: which of its card's options a product in the room is (its colour, its model, its print): each choice of the
@@ -948,11 +1055,13 @@ const sources = [
     PLATE,
     c.truth,
     ...layers.flatMap((l) => [l.layer, l.shadow]),
-    ...[...wheelOpts.values()].flat().flatMap((o) => [o.layer, o.shadow]),
+    // MOCK14: an option's source rows (several: their files, never the merge's virtual name)
+    ...[...wheelOpts.values()].flat().flatMap((o) => o.rows.flatMap((r) => [r.layer, r.shadow])),
     ...lightSources,
     ...glowEntries.map((g) => g.file),
     c.manifest,
-    ...(c.wheel_manifest ? [c.wheel_manifest] : []),
+    // MOCK14: every wheel manifest of the frame, in round order
+    ...wheelFiles,
   ]),
 ];
 // ---------- MOCK7: the pin (content hashes of every file read for this frame) ----------
@@ -1048,7 +1157,11 @@ else {
   // a wheel's shadows: one file for options that share it to the byte (the throw's three, the linen towel's two)
   const shadowOf: Record<string, number[]> = {};
   for (const [id, opts] of wheelOpts) {
-    const shaOf = opts.map((o) => sha(join(dir, o.shadow)));
+    // MOCK14: a merged shadow (an option of several rows) by its pixels
+    const shaOf = opts.map((o) => {
+      const v = virt.get(o.shadow);
+      return v ? createHash('sha256').update(v.data).digest('hex') : sha(join(dir, o.shadow));
+    });
     shadowOf[id] = opts.map((_, n) => shaOf.indexOf(shaOf[n]!) + 1);
   }
   /** the wheel's options that have a shadow of their own (the others share one to the byte) */
@@ -1193,7 +1306,7 @@ else {
   const cardPieces: { data: Buffer; w: number; h: number; ch: 4 }[] = [];
   for (const s of shownList) {
     // a product drawn twice far apart (a pair of sconces: its config marks both, or its two layers) is shown by one
-    const twice = (c.slots[s.slot]!.anchors?.length ?? 0) > 1 || pieces.get(s.slot)!.length > 1;
+    const twice = (c.slots[s.slot]!.anchors?.length ?? 0) > 1 || s.rows > 1;
     const a = twice ? mainPiece(await raw(s.layer, 4), W, await alphaBox(s.layer)) : await alphaBox(s.layer);
     const pad = Math.round(Math.max(a.x1 - a.x0, a.y1 - a.y0) * 0.03) + 2;
     const left = Math.max(0, a.x0 - pad);
@@ -1534,7 +1647,8 @@ console.log(
     `×1 only: ${rights.length || x1.size ? [...x1].map((id) => `${id} (${rights.find((r) => r.slot === id)?.usage_rights ?? 'config'})`).join(', ') || 'none' : 'none'}; ` +
     `a phone's first load ${loFiles.reduce((n, f) => n + kb(f), 0).toFixed(0)} KB in ${loFiles.length} files ` +
     `(atlas pages ${data.atlas[lo]!.product.length}+${data.atlas[lo]!.shadow.length}); ${unsold.length} not priced by the shop yet (${unsold.join(', ')}); ` +
-    `held for safety: ${held.join(', ') || 'none'}; wheels: ${WHEELS.map((id) => `${id} (${wheelOpts.get(id)!.length})`).join(', ') || 'none'}; ` +
+    `held for safety: ${held.join(', ') || 'none'}; wheels: ${WHEELS.map((id) => `${id} (${wheelOpts.get(id)!.length})`).join(', ') || 'none'}` +
+    `${wheelFiles.length ? ` from ${wheelFiles.join(' + ')}` : ''}; ` +
     `outside the room (FB29): ${shownList.filter((s) => studioOf.get(s.key)).length} studio, ${shownList.filter((s) => !studioOf.get(s.key) && !built.cut[s.key]).length} cut clean, ` +
     `${shownList.filter((s) => !studioOf.get(s.key) && built.cut[s.key]).length} by name (cut by the room: ${
       shownList
