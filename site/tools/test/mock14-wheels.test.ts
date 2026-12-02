@@ -308,7 +308,8 @@ describe.skipIf(!shop)('MOCK14: round 2 of the wheels on the site (make-tour-roo
     expect(b.log).toContain(
       'wheels: cushions (3), accent-sconces (3), vase (4), bowl (3), pendant (3) from layers/manifest-wheels-r1.json + manifest-wheels-r2-fixture.json',
     );
-    expect(b.log).toContain('(the earlier kept): pendant/pendant-cj-pleated-pumpkin-lantern-40');
+    // MOCK15: the frame's manifest is pecan-fix2, so r1's (and the fixture's) older cushion sets A and C are said too
+    expect(b.log).toContain('(the earlier kept): cushions/set-A, cushions/set-C, pendant/pendant-cj-pleated-pumpkin-lantern-40');
     expect(b.log).toMatch(/wheels of another frame, not M0-W's: manifest-wheels-r2-fixture\.json candle-holders \(D2\)/);
     expect(b.frame.wheels).toEqual(['cushions', 'accent-sconces', 'vase', 'bowl', 'pendant']);
     const slot = (id: string) => b.frame.slots.find((s) => s.id === id)!;
