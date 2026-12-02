@@ -1,0 +1,166 @@
+{
+ "date": "2026-12-02",
+ "by": "qa-agent",
+ "scope": "girlfix2 in the girl's room (K-girl, warm-modern), wheels round 2: the new frame manifest-g1-fb16-fix2.json, the white default toy basket with its handle arc back (-fix2), the jute toy basket with the floor crescent partly fixed (-fix2), and manifest-wheels-r2-fix2.json (pen cup + toy basket, no bookends). EFF1: only what changed",
+ "handoff": [
+  "render-agent scratchpad wr2/qa-girlfix2/qa-handoff-girlfix2-2026-12-02.json (commit 29fbdd61)"
+ ],
+ "report": "docs/qa/qa-wheels-r1-stills-2026-12-01.md#round-2-girlfix2-2026-12-02",
+ "verdict": "pass: 7 of 7. The white default's right handle is a closed loop again at x1 and x2.2 with all three throws, and the default frame is the original's at x2.2 (handle box mean 1.25 levels, max 27). The hole and the baked handle stay gone in all three throws. The jute passes the room-wheel gates and its crescent now reads as the contact shadow at x1 and x2.2 (R2B7-L2's crescent part closed; its SHARP 0.66 part stays low). RND2 0 in every combination. One new low (R2GF2-L1)",
+ "assets_checked": 7,
+ "passed": 7,
+ "failed": 0,
+ "go_live": {
+  "live": true,
+  "tour_file": "site/tools/tour/girl.warm-modern.json",
+  "lines": {
+   "manifest": "manifest-g1-fb16.json -> manifest-g1-fb16-fix2.json",
+   "wheel_manifest": "new line: manifest-wheels-r2-fix2.json"
+  },
+  "together": "both lines in one change: the toy-basket wheel's default set names the -fix2 white layer, so on manifest-g1-fb16.json the build stops (its default-set check), and on fix2 without the wheel line the jute is not offered",
+  "unchanged": "truth K-girl-defaults-g1-fb16-frame.png and gate fb16: on fix2 mean 0.767, p99 3, over8 0.132% (the build's limits 1.5 / 10 / 2%)",
+  "wheels_live": {
+   "pen-cup": "beech (default), black walnut (half; as QA'd in batches 5-6)",
+   "toy-basket": "white cotton rope (default), jute rope cylinder (half)",
+   "bedspread": "the frame's three throws as before (V1-V3, now the -fix1 rows)"
+  },
+  "bookends": "no wheel in the girl's room (not in the fix2 file, R2B7-G1)"
+ },
+ "studio_exclude": {
+  "add": [],
+  "remove": [],
+  "note": "no exclude line is needed. The hand-off's 'delete the jute line' is moot: MOCK17 added no girl lines (the file has none today). The arch bookends are not in manifest-wheels-r2-fix2.json, so they need no line. Optional, as in batches 4-7: add docs/qa/qa-r2-girlfix2-2026-12-02.json to the file's `qa` list"
+ },
+ "rnd2": {
+  "combinations": "the full product, 3 throws x 2 baskets x 2 pen cups = 12 (11 not all-default), on manifest-g1-fb16-fix2.json + manifest-wheels-r2-fix2.json: 0 outside the union of the changed regions, pre-grade and display, in all 11",
+  "hide": "bedspread, toy-basket, pen-cup: 0 outside each default's region (pre and display)",
+  "overlaps": "toy-basket x bedspread 18,533 px (with the defaults), composed in every pair above; toy-basket x pen-cup 0 px",
+  "defaults_are_frame_rows": "toy-basket, pen-cup and the bedspread variants: yes",
+  "agrees_with_handoff": "the 9 combinations of the hand-off are among the 11, with the same changed counts (V1 jute 181,185, jute + walnut 188,185, walnut 7,000)",
+  "tool": "scratch qa-girlfix2/tools/combos4.py (combos3.py of batch 7 + FULL=1, the full product), repo files only, a scratch copy of the tour file pointing at fix2",
+  "evidence": "scratch qa-girlfix2/out/combos-girl-fix2.txt, combos/girl-combos.json"
+ },
+ "assets": [
+  {
+   "kind": "frame-manifest",
+   "frame": "K-girl",
+   "asset": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-g1-fb16-fix2.json",
+   "change": "= manifest-g1-fb16-fix1.json with the toy-basket default row -> layers/toy-basket/basket-cj-cotton-rope-white-l-fix2.png (+ id, code_fixes.girlfix2); the -fix1 throws as in fix1",
+   "gate_fb16": "max 75, mean 0.767, p99 3.0, over8 0.132% (fb16: 34, 0.762, 3, 0.105%; fix1: 75, 0.768, 3, 0.138%): as the hand-off",
+   "default_vs_fb16": "display 5,070 px changed; fix1 -> fix2 changes only inside the handle box (510 px, x 1015-1050, y 1057-1088); outside it the default differs from fb16 only as fix1 did (the throw under the basket, 67 px over dE76 10 at x 962-1051, y 1046-1216): the same at x2.2",
+   "verdict": "pass",
+   "go_live": true,
+   "evidence": "scratch qa-girlfix2/out/handle.json, handle-linen-orig-fix2-x22.jpg, default-lower-orig-fix2-x22.jpg",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "default-row-fix",
+   "frame": "K-girl",
+   "slot": "toy-basket (default)",
+   "asset": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/toy-basket/basket-cj-cotton-rope-white-l-fix2.png",
+   "layer_change": "vs basket-cj-cotton-rope-white-l.png: 640 RGB px and 587 alpha px, all gained (none lost), all inside x 1015-1052, y 1057-1088; alpha >= 128 in the handle box 177 -> 624 px; the shadow row unchanged",
+   "handle_box_vs_fb16": {
+    "linen-brown (default)": "mean 1.25 levels, max 27, dE76 mean 0.78, 1 px over dE76 10 (fix1: mean 4.81, 40 px over 10)",
+    "deep-chestnut-brown": "mean 6.65, max 27: the arc is lighter than fb16's (L* 40.8 against 33.7)",
+    "pink": "mean 9.4, max 39: the arc is darker than fb16's (L* 40.8 against 48.2)"
+   },
+   "pasted": "score 0.5 (batch 7's default 0.7): EDGE 0, SHADOW 0 rows; SHARP 0.82, GRAIN 1.25",
+   "verdict": "pass (low, R2GF2-L1)",
+   "go_live": true,
+   "reason": "the right handle is a closed loop at x1 and x2.2 with all three throws, the arc in its own layer, so it goes with the white basket and away with the jute. With the default throw the default frame is fb16's at x2.2 (side by side). The arc is the render's own flat grey-olive (L* 41) for every throw: over chestnut it reads as a shaded handle (better than fb16's darkened arc), over pink as a slightly grey-olive band at x2.2 (fb16's pink composite had it tinted beige by the throw's recolour, R2GF2-L1). Its 159 soft-edge px carry the Linen Brown behind them: no fringe at x2.2 (edge to throw dE76 1.5-4.9, fb16 2.4-4.2)",
+   "evidence": "scratch qa-girlfix2/out/handle-orig-fix2-x1-x22-3throws.jpg, handle-3throws-orig-fix1-fix2-x22-native.jpg, handle-pink-orig-fix2-x22.jpg, handle-chestnut-orig-fix2-x22.jpg, handle-orig-fix1-fix2-x44-3throws.jpg (diagnosis only), handle.json",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "frame-row",
+   "frame": "K-girl",
+   "slot": "bedspread V1 (default)",
+   "asset": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-linen-brown-fix1.png",
+   "unchanged_since": "fb7e0c7e (batch 7)",
+   "verdict": "pass",
+   "go_live": true,
+   "reason": "with the jute fix2 at x2.2 no hole and no baked handle: the waffle runs on behind the jute's handles",
+   "evidence": "scratch qa-girlfix2/out/throws-hole-handle-jute-x22.jpg, jute-3throws-x1.jpg",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "frame-row",
+   "frame": "K-girl",
+   "slot": "bedspread V2",
+   "asset": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-deep-chestnut-brown-fix1.png",
+   "unchanged_since": "fb7e0c7e (batch 7)",
+   "verdict": "pass",
+   "go_live": true,
+   "reason": "as V1",
+   "evidence": "scratch qa-girlfix2/out/throws-hole-handle-jute-x22.jpg, jute-3throws-x1.jpg",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "frame-row",
+   "frame": "K-girl",
+   "slot": "bedspread V3",
+   "asset": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-pink-fix1.png",
+   "unchanged_since": "fb7e0c7e (batch 7)",
+   "verdict": "pass",
+   "go_live": true,
+   "reason": "as V1",
+   "evidence": "scratch qa-girlfix2/out/throws-hole-handle-jute-x22.jpg, jute-3throws-x1.jpg",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "room-option",
+   "frame": "K-girl",
+   "slot": "toy-basket",
+   "asset": "toy-basket-cj-jute-rope-cylinder (-fix2 layer)",
+   "sku": "CJYD186026903CX (Large, D35 x 39 + 9 handles)",
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/toy-basket/toy-basket-cj-jute-rope-cylinder-fix2.png",
+   "layer_change": "vs batch 7's layer: alpha identical; 2,841 RGB px, all at alpha 255 and all in the white's footprint (the floor reveal at the base right, x 955-1040, y 1402-1530), at most 9 levels (mean 2.8); the basket itself and the shadow row unchanged; in the composite 2,782 px, none outside the layer change",
+   "rnd2_alone": "0 outside (pre and display); hide 0",
+   "pasted": "score 2.22 (the white fix2 default 0.5): EDGE 0, SHADOW 0 rows, GRAIN 0.97, BLACK ok; SHARP 0.655 (gate 0.85-1.15), LIGHT 35 deg (indicative)",
+   "crescent": "a dark band hugs the base's right and bottom (L* 24 against the floor's 42): at x1 and x2.2 it reads as the jute's contact shadow, falling right as the white's does; the plank grain now runs into it (relative high-pass 9.30 -> 9.94 % in the band, the floor beside 8.2 %; the band is darker, so the ratio runs high). The 'smooth grey floor' of batch 7 is gone",
+   "supplier_pixels": "not re-run: the product pixels are unchanged (batch 7: no copy at x1, x3 and on the raw return)",
+   "verdict": "pass (low, R2B7-L2 SHARP part)",
+   "go_live": true,
+   "reason": "the SKU's jute cylinder, in place and clean over all three throws; the crescent now acceptable at x1 and x2.2. SHARP 0.66 is unchanged: a touch soft at x2.2, the rope still readable; it is why its pasted score is above the default's. Judged by eye as in batch 7 (EFF1.3): low, stays in R2B7-L2",
+   "evidence": "scratch qa-girlfix2/out/jute-crescent-b7-fix2-x22-native.jpg (batch 7 | fix2 | white), jute-crescent-white-b7-fix2-mask-x22.jpg (with the changed mask), jute-white-b7-fix2-x1.jpg, jute-base-fix2-vs-white-x22.jpg, jute-3throws-x1.jpg, jute.json, pasted-girl-fix2.txt",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "wheel-manifest",
+   "frame": "K-girl",
+   "asset": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-wheels-r2-fix2.json",
+   "content": "wheels pen-cup and toy-basket (both also under <slot>.wheel, identical); the pen-cup entry identical to 61b993c5's (QA'd batches 5-6); the toy-basket default set = the fix2 frame's row; jute -> its -fix2 layer; no bookends; sha256 as in assets/manifest.json",
+   "rnd2": "see rnd2: 11 combinations 0 outside, hide 0",
+   "verdict": "pass",
+   "go_live": true,
+   "note": "its copied `layers` still name the pre-fix2 white layer for the toy-basket default row, and its `code_fixes` have no girlfix2 (the default set's alpha_px 155,092 is also the old count; the fix2 layer has 155,620, in both manifests). The build reads only `default: false` rows from a wheel file, so the site does not change (for information, as W0's sconce file in batch 7)",
+   "evidence": "scratch qa-girlfix2/out/combos-girl-fix2.txt",
+   "owner": "render-agent"
+  }
+ ],
+ "not_checked": [
+  "the girl's walnut pen cup (passed in batches 5-6; its entry identical to 61b993c5; only in the RND2 combinations here)",
+  "the studio stills (unchanged: the white's girl/toy-basket still, the jute's living-room still)",
+  "the arch bookends (out of the file, R2B7-G1)",
+  "every other room"
+ ],
+ "low_findings": [
+  "R2GF2-L1",
+  "R2B7-L2 (crescent part closed; SHARP part open)"
+ ],
+ "for_information": [
+  "manifest-wheels-r2-fix2.json: the copied `layers` row of the toy-basket default and the alpha_px of the white's row in both manifests are the pre-fix2 values (no effect on the site)",
+  "the hand-off's handle-box mean 1.8 and this report's 1.25 are two measures of the same composites (max 27 in both)",
+  "the white default's pasted score went 0.7 -> 0.5 with the arc"
+ ],
+ "process": [
+  "the hand-off's for_frontend line asks to delete a jute exclude line that the file never had (MOCK17 wired no girl wheel): read the exclude file before a hand-off names a line"
+ ],
+ "repo_checks": {
+  "gate_fb16": "girl fix2 max 75, mean 0.767, p99 3, over8 0.132% (room.py, the site's gate formula)",
+  "build_checks": "make-tour-room.ts not run (it writes under site/); its two checks on this change reproduced: the default sets are the frame's rows, and the fb16 gate is inside FB16_GATE",
+  "pasted_test": "re-run from the repo files (finish/pasted_test.run_test) on both toy-basket sets",
+  "test_all": "not run: no code changed",
+  "repocheck": "not run: it composes on the tour's current frame (fb16); covered by the full-product composition above"
+ }
+}
