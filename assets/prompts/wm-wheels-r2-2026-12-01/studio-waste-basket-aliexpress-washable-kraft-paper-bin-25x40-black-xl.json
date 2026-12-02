@@ -1,0 +1,63 @@
+{
+ "asset_id": "wm-wheel-studio-waste-basket-aliexpress-washable-kraft-paper-bin-25x40-black-xl",
+ "variant": "waste-basket-aliexpress-washable-kraft-paper-bin-25x40-black-xl",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch7-work-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 3.1 row 18",
+ "jobs": [
+  {
+   "model": "code",
+   "tokens": 0,
+   "tools": [
+    "assets/renders/tools/wheel/recolour.py",
+    "assets/renders/tools/wheel/colourfix2.py"
+   ],
+   "input": "the published kraft brown still assets/renders/wheel-studio/warm-modern/work/waste-basket/waste-basket-aliexpress-washable-kraft-paper-bin-25x40.png (sha256 6744c858...)"
+  }
+ ],
+ "prompt": "none: a colour of the same product made in code from our published still (studio-stills 6)",
+ "seed": "code (deterministic)",
+ "settings": {
+  "size": 1024
+ },
+ "post": {
+  "recolour": {
+   "method": "colour-only, in code (0 tokens): the source still x the two SKU photographs' main-colour ratio in linear light, per channel, on the product only",
+   "source_still": "work__waste-basket.png",
+   "sku_from_lab": [
+    46.1,
+    9.6,
+    20.7
+   ],
+   "sku_to_lab": [
+    12.2,
+    0.6,
+    -2.7
+   ],
+   "ratio_linear": [
+    0.056,
+    0.107,
+    0.2472
+   ],
+   "note": "the black colour of the same listing and size (25x25x40 XL, SKU 66416294692), from the published kraft brown still (plan 3.1 row 18; 0 tokens)"
+  },
+  "colour_fix": {
+   "fix": "L* x 0.703 (main L* 18.5 -> 13.0), a* -0.2 -> 0.6, b* +0.8 -> -2.7 (shift)",
+   "reason": "dE00 4.8 to the black SKU photo after the recolour (b* +4.9): a* b* shifted to the SKU main colour, L* to 13 (studio-stills 4: 3.5-5, fix in code and measure again)"
+  }
+ },
+ "references": "the two SKU photos (brown 08, black 04 of the card, in the scratch) only measured for their main colours; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "work__waste-basket-black.png",
+  "card": "waste-basket-aliexpress-washable-kraft-paper-bin-25x40",
+  "photos": 9,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "17.jpg",
+   "inliers": 3,
+   "ncc_hf": null
+  },
+  "max_inliers": 3
+ },
+ "note": "the black of the same listing and size (25 x 25 x 40 XL, SKU 66416294692); the room option is the same recolour of the default layer (recolour_layer.py)"
+}

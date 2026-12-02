@@ -1,0 +1,53 @@
+{
+ "asset_id": "wm-wheel-studio-wall-sconce-cj-black-swan-arm-pleated-linen",
+ "variant": "wall-sconce-cj-black-swan-arm-pleated-linen",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch7-work-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 3.1 row 22 and what else (the work rugs re-shot, QW1-L4)",
+ "jobs": [
+  {
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "9aacedf2-81c1-4227-a6d8-6c4c70f49663",
+   "share": "https://www.var2.ai/image/9aacedf2-81c1-4227-a6d8-6c4c70f49663",
+   "input": "none (text only)",
+   "idempotency_key": "wm-wr2-w-st-swan-r2",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "fc32618b-28eb-4823-91d3-b302221f7ad0"
+   },
+   "earlier": [
+    {
+     "key": "wm-wr2-w-st-swan-r1",
+     "model": "flux-2 1K t2i",
+     "tokens": 0,
+     "pid": "73c233f1-f77f-4e7f-9d94-f7205fd4fc87",
+     "verdict": "NOT USED: provider_error, refunded"
+    }
+   ]
+  }
+ ],
+ "prompt": "Studio product photograph of one wall lamp exactly as described: a round flat matte black metal wall plate 11 cm across and 1.5 cm thick, mounted flat on the wall, with a small round black knob at its centre; from the knob a thin round matte black metal arm, about 1 cm thick, runs out from the wall, dips down in a smooth U-shaped swan-neck curve and rises straight up into the centre of the shade; the shade is a tapered drum of white linen with crisp, even, vertical box pleats all round, 18 cm across at its open bottom, about 13 cm across at its top and about 14 cm tall, with plain bound top and bottom edges, a warm white (#F2ECE2); the bottom edge of the shade sits a little above the centre of the wall plate, and the lamp reaches about 26 cm out from the wall; all the metal is one matte black (#2E2A26), no brass, no copper, no gold. No cable, no plug, no switch, no bulb showing below the shade. The lamp is switched on and glows a warm 2700 K from within; the light stays inside the shade and does not light the backdrop around it. It is mounted on the upright wall of a seamless warm off-white paper backdrop in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no texture, evenly lit everywhere with no bright wash, beam, glow or halo spreading on it. One large soft key light from the upper left with gentle fill; a soft, short shadow of the lamp on the wall, falling slightly to the lower right. Camera: a three-quarter view about 35 degrees from the front, at the height of the lamp, a long lens with vertical lines straight, so its distance from the wall, its arm and its wall fixing read; the lamp centred and filling about 75 percent of the square frame's height, the whole lamp in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium catalogue product photograph, photorealistic, accurate colours. No props, no text. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The backdrop keeps one even tone right up to the product's edge: no glow, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "type": "text-to-image"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "work__wall-sconce-swan.png",
+  "card": "wall-sconce-cj-black-swan-arm-pleated-linen",
+  "photos": 6,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "00.jpg",
+   "inliers": 3,
+   "ncc_hf": null
+  },
+  "max_inliers": 4
+ },
+ "note": "one unit; text only (no image input); the shade lit from within, no wash on the wall"
+}

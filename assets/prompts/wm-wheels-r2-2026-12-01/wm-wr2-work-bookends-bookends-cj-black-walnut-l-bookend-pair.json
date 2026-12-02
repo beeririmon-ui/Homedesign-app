@@ -1,0 +1,126 @@
+{
+ "asset_id": "wm-wr2-work-bookends-bookends-cj-black-walnut-l-bookend-pair",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch7-work-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md",
+ "room": "work",
+ "frame": "W0",
+ "slot": "bookends",
+ "product": "bookends-cj-black-walnut-l-bookend-pair",
+ "job": {
+  "model": "nano-banana-2",
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "16:9",
+  "idempotency_key": "wm-wr2-w-be-l-e1",
+  "key": "wm-wr2-w-be-l-e1",
+  "pid": "6f9e1037-dc14-455a-919b-564c23e40001",
+  "tokens": 400,
+  "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/aedce4b5-3579-46ad-9a73-d916f8801963.png",
+  "image_refs": [
+   "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/9eb60f2a-c7da-4a67-a8fe-2946a4ada786.png"
+  ],
+  "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-d4a4a2b53487e909b66235ed86602a44-0-1796204257858-2d97b28f.jpg",
+  "prompt": "Image 1 is the photograph to edit: a dark walnut wall shelf inside a plaster arch, with a row of plain white and grey hardcover books held upright between a pair of dark walnut bookends whose tops are rounded arches, a white paper lantern hanging on the right and the warm white plaster wall behind. Image 2 is our own studio photograph of the new bookends; it is a product reference only. Edit image 1: change ONLY the two bookends; nothing else changes. Each becomes the L bookend from image 2: an upright flat board of black walnut 10 cm wide and 15.3 cm tall, about 1.5 cm thick, a plain rectangle with straight sides and a straight square-cornered top (not an arch, not a half circle, not rounded), dark chocolate-brown walnut with straight grain and a thin pale sapwood stripe along one long edge, satin, standing on a thin flat matte black metal L-shaped foot that slides under the books. They stand exactly where the old bookends stand, one at each end of the same books, at the same angle and facing the books; they are a little narrower (10 cm against 12 cm) and a little lower (15.3 cm against 17 cm) than the old ones, so their straight tops sit a little below where the old rounded tops were. The books stay exactly as they are: the same colours, sizes, order and places. Lit by the room's soft warm light, with soft contact shadows on the shelf like the ones there now. Where the old bookends were and the new ones are not, the plaster wall and the shelf continue exactly as around them. Keep the shelf, the books, the lantern, the wall and its plaster texture and the light exactly as they are. Photorealistic, the same camera.",
+  "prompt_ref": "wr2/prompts/work-b7.json#edit-work-bookends",
+  "code_fit": "the boards brought to the card in code (b7/fitbe.py, after b5fit.py): 113/114 px drawn, 79 px for 15.3 cm at the default arch's 5.15 px/cm (87-88 px for 17 cm): x0.699 / x0.693 vertically about the shelf contact; the steel feet the edit drew outward taken out; the slanted book's edge the taller board hid taken from the default room; the books clipped at the shelf line; cut without reveal, fringe 1-3; the right board's cast shade softened (sigma 4) and capped; black toe",
+  "references": "image 2 is OUR published studio still (pixcheck re-run 2026-12-02: no copy); no supplier photo went to var2"
+ },
+ "crop": [
+  632,
+  81,
+  1592,
+  621
+ ],
+ "sent_px": [
+  2560,
+  1440
+ ],
+ "sent_sha256": "3ebaee572fb5a1ab205fe33a637f031a695c60623e1f14dd37a66b366a763757",
+ "registration": {
+  "matches": 233,
+  "inliers": 100,
+  "residual_px_median": 0.656,
+  "residual_px_p90": 1.289,
+  "A": [
+   [
+    0.930398,
+    -0.00011,
+    -0.259508
+   ],
+   [
+    0.000598,
+    0.928134,
+    5.60709
+   ]
+  ],
+  "tone_gain_offset": [
+   [
+    1.0087,
+    -0.0212
+   ],
+   [
+    1.0205,
+    -0.0205
+   ],
+   [
+    1.0251,
+    -0.0277
+   ]
+  ],
+  "unchanged_share": 0.977,
+  "returned_px": [
+   2752,
+   1536
+  ],
+  "mean_abs_diff_unchanged": 3.08
+ },
+ "cut": {
+  "row": 9,
+  "refit": [],
+  "core_px": 20154,
+  "core_bbox_canvas": [
+   1024,
+   286,
+   1204,
+   413
+  ],
+  "alpha_px": 21620,
+  "alpha_255_px": 20879,
+  "shadow_px": 8827,
+  "opts": {
+   "zone": [
+    960,
+    270,
+    1265,
+    425
+   ],
+   "reg_file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/ret/b7-be-l-fit-reg.npz",
+   "mask_file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/rooms/work/opt/b7-be-l-core-fit2.png",
+   "reveal": false,
+   "fringe": [
+    1,
+    3
+   ]
+  },
+  "code_fixes": {
+   "shadow_cap": "darkening beyond 2 px of the product capped at 0.42",
+   "shadow_soften": {
+    "box": [
+     1203,
+     315,
+     1262,
+     412
+    ],
+    "sigma": 4.0,
+    "rule": "the shadow softened by a Gaussian inside the box (the hard top edge of the scaled-down board's cast shade)"
+   },
+   "black_toe": {
+    "rule": "L* < 24 mapped to 11.2 + L*/24 x 12.8 (the plate p0.5)",
+    "px": 1312
+   }
+  }
+ },
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the references and the settings are kept",
+ "references_policy": "supplier photos are references only (var2 fetches the card URL); no supplier pixel is in a layer or a committed file"
+}

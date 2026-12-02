@@ -1,0 +1,59 @@
+{
+ "asset_id": "wm-wheel-studio-rug-foxhome-connie-cotton-natural-160x240",
+ "variant": "rug-foxhome-connie-cotton-natural-160x240",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch7-work-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 3.1 row 22 and what else (the work rugs re-shot, QW1-L4)",
+ "jobs": [
+  {
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "3ab17971-1f0c-4e69-8cb3-c89086ccee60",
+   "share": "https://www.var2.ai/image/3ab17971-1f0c-4e69-8cb3-c89086ccee60",
+   "input": "our own return wm-wr2-w-st-rug-connie-r2 (flux-2 t2i, text only), no supplier photo",
+   "idempotency_key": "wm-wr2-w-st-rug-connie-nano-r3",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "97b99049-9e51-40ac-8958-fd61032dc5fa"
+   },
+   "earlier": [
+    {
+     "key": "wm-wr2-w-st-rug-connie-r1",
+     "model": "flux-2 1K t2i",
+     "tokens": 0,
+     "pid": "db49f452",
+     "verdict": "NOT USED: provider_error, refunded"
+    },
+    {
+     "key": "wm-wr2-w-st-rug-connie-r2",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "8b5183bc-a322-4596-b486-4c272689ba10",
+     "verdict": "NOT USED as is: regular even sine waves of looped pile (the SKU: an irregular contour pattern); it became the input of the nano edit (the other method once)"
+    }
+   ]
+  }
+ ],
+ "prompt": "Image 1 is our own studio photograph of a half-rolled cream cotton rug on a seamless warm off-white backdrop. Edit image 1: change ONLY the carved pattern on the face of the flat part of the rug; keep the rug's outline, size, thickness, the roll, the position, the camera, the backdrop and the light exactly as they are. Replace the regular, evenly spaced parallel wave lines with an irregular hand-carved organic pattern like the contour lines of a topographic map or the grain of wood: a few broad, uneven, flowing bands that run lengthwise and swell and narrow, each of a different width, some bands of thick fluffy shaggy high pile and some of shorter, flatter pile, divided by narrow sunken grooves. The high-pile bands are natural cream (about #E2D8C6); the short-pile bands and the grooves are a slightly darker warm beige (about #CDBFA6). The pile is soft, fluffy and tufted, not looped and not knitted. Only these two close tones of cream and beige, no other colours, no border, no fringe. Photorealistic, the same catalogue product photograph.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "work__rug-connie.png",
+  "card": "rug-foxhome-connie-cotton-natural-160x240",
+  "photos": 5,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "00.jpg",
+   "inliers": 3,
+   "ncc_hf": null
+  },
+  "max_inliers": 4
+ },
+ "note": "the re-shoot of QW1-L4: half rolled (stills spec 2.3), not folded; the organic contour pattern by nano-banana-2 on our own t2i return (no supplier photo); its two-tone contrast softened in code (scratch wr2/b7/tools/softpat.py, s 0.65: the beige bands 65% toward the cream per channel in linear light, beige Lab 78.8/3.5/18.0 -> 86.5/2.5/13.1; shading and texture kept), toward the SKU's low-contrast cream. pixcheck: no copy at x1, on 4 x3 crops and on the three raws (max 4 inliers); dE00 0.63 exposure-matched"
+}

@@ -1,0 +1,59 @@
+{
+ "asset_id": "wm-wheel-studio-rug-cj-braided-wool-natural",
+ "variant": "rug-cj-braided-wool-natural",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch7-work-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 3.1 row 22 and what else (the work rugs re-shot, QW1-L4)",
+ "jobs": [
+  {
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "43775190-f684-4fe7-98c8-d82117897387",
+   "share": "https://www.var2.ai/image/43775190-f684-4fe7-98c8-d82117897387",
+   "input": "our own return wm-wr2-w-st-rug-braided-r2 (flux-2 t2i, text only), no supplier photo",
+   "idempotency_key": "wm-wr2-w-st-rug-braided-nano-r3",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "5027a4f1-4d00-4529-a048-1d8e3467b71e"
+   },
+   "earlier": [
+    {
+     "key": "wm-wr2-w-st-rug-braided-r1",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "da96c2bf-695a-4190-a668-5b664147f021",
+     "verdict": "NOT USED: the far end cut by the frame edge; too light"
+    },
+    {
+     "key": "wm-wr2-w-st-rug-braided-r2",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "2525350b-a776-4120-b9d0-0f8c9ec1024d",
+     "verdict": "NOT USED as is: cut by the frame edge again; it became the input of the nano zoom-out (the other method once)"
+    }
+   ]
+  }
+ ],
+ "prompt": "Image 1 is our own studio photograph of a half-rolled braided wool rug on a seamless warm off-white backdrop; its far left end runs out of the frame. Edit image 1: zoom the camera out, as if the photo were taken from further away with the same lens, so that the WHOLE rug fits inside the square frame with wide empty backdrop margins on all four sides: the flat part with its far fringed end and both of its far corners, the roll and the near fringe, nothing touching or crossing the frame edge; the rug fills about 60 percent of the frame's width. Keep the rug exactly as it is: the same herringbone braided texture, the same oatmeal colour, the same roll, the same knotted fringe; complete the hidden far end in the same way, with the same fringe of knotted tassels as the near end. Extend the same seamless warm off-white backdrop (about #F0E7DB) evenly around it, no horizon line, no texture, the same soft light from the upper left and the soft contact shadow under the rug falling slightly to the lower right. No props, no text, nothing else in the frame. Photorealistic, the same product photograph.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "work__rug-braided.png",
+  "card": "rug-cj-braided-wool-natural",
+  "photos": 8,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "31.jpg",
+   "inliers": 3,
+   "ncc_hf": null
+  },
+  "max_inliers": 3
+ },
+ "note": "the re-shoot of QW1-L4: half rolled (stills spec 2.3), not folded; made from our own t2i return zoomed out by nano-banana-2 (no supplier photo); CARD-L4 open (the room layer 160 x 230, the card 230 x 330; both about 0.70)"
+}

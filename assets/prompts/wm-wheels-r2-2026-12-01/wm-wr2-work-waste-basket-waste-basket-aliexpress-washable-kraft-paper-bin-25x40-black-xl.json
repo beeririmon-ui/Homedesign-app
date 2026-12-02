@@ -1,0 +1,56 @@
+{
+ "asset_id": "wm-wr2-work-waste-basket-waste-basket-aliexpress-washable-kraft-paper-bin-25x40-black-xl",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch7-work-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md",
+ "room": "work",
+ "frame": "W0",
+ "slot": "waste-basket",
+ "product": "waste-basket-aliexpress-washable-kraft-paper-bin-25x40-black-xl",
+ "job": {
+  "model": "code",
+  "tokens": 0,
+  "tool": "assets/renders/tools/wheel/recolour_layer.py",
+  "record": {
+   "method": "colour-only, in code (0 tokens): the default layer's pre-grade RGB x the two SKU photographs' main-colour ratio in linear light, per channel; alpha and shadow the default's",
+   "sku_from_lab": [
+    46.1,
+    9.6,
+    20.7
+   ],
+   "sku_to_lab": [
+    12.2,
+    0.6,
+    -2.7
+   ],
+   "ratio_linear": [
+    0.056,
+    0.107,
+    0.2472
+   ],
+   "clipped_px": 0,
+   "display_lab_default": [
+    29.4,
+    8.2,
+    18.7
+   ],
+   "display_lab_new": [
+    8.7,
+    0.6,
+    -0.6
+   ],
+   "rnd2": {
+    "disp_changed_px": 29394,
+    "outside_region_px": 0
+   },
+   "code_fixes": {
+    "black_toe": {
+     "rule": "L* < 28.0 mapped to 11.2 + L*/28.0 x 16.8 (the plate p0.5, pre-grade)",
+     "px": 29394
+    }
+   }
+  }
+ },
+ "seed": "code (deterministic)",
+ "references_policy": "supplier photos are references only (their main colours measured in scratch); no supplier pixel is in a layer or a committed file"
+}

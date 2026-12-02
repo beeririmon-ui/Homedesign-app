@@ -1,0 +1,120 @@
+{
+ "asset_id": "wm-wr2-work-desk-vase-vase-cj-white-textured-jar",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch7-work-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md",
+ "room": "work",
+ "frame": "W0",
+ "slot": "desk-vase",
+ "product": "vase-cj-white-textured-jar",
+ "job": {
+  "model": "nano-banana-2",
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "16:9",
+  "idempotency_key": "wm-wr2-w-dv-jar-e1",
+  "key": "wm-wr2-w-dv-jar-e1",
+  "pid": "5cefc90a-debc-4420-8c4e-e9f41bd1c72b",
+  "tokens": 400,
+  "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/4753ef9a-80e9-4f41-b346-09b4efc17b6d.png",
+  "image_refs": [
+   "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/d51f5c52-475a-41d7-a55d-e1d1d82f35fb.png"
+  ],
+  "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-0483abce1f8409c8186562891c1bfec6-0-1796204290600-17a6efd2.jpg",
+  "prompt": "Image 1 is the photograph to edit: the left end of a walnut desk in a calm study against a warm white plaster wall, with a tall cream faceted ceramic vase standing at the back of the desk, a small beige pen cup with pencils on a stone tray in front of it on the right, and a potted fan palm on the left. Image 2 is our own studio photograph of the new vase; it is a product reference only. Edit image 1: change ONLY the faceted vase; nothing else changes. It becomes the vase in image 2: a white unglazed ceramic bottle-vase 28 cm tall with a body 16 cm across at its widest and a 10 cm mouth, about 1.75 times as tall as it is wide: a high rounded shoulder near the top, a short wide neck with a plain rim, and a body that tapers gently down to a narrower foot; its whole surface covered in a fine crinkled hand-pressed relief like crumpled paper; matte warm white (about #ECE8E0 in the light), one colour all over; not faceted, not glossy, no pattern, empty: no branches, no flowers. It stands on the desk at the same spot, its foot on the same line as the old vase's foot and centred where the old vase is centred; it is a little lower than the old vase (28 cm against 30 cm) and narrower at the bottom. Lit by the room's soft warm daylight from the window on the left, with a soft contact shadow on the desk falling to the right. Where the old vase was and the new one is not, the plaster wall, the shadow of the wall niche and the desk continue exactly as around it. Keep the desk, the wall, the pen cup, the pencils, the tray, the palm and the light exactly as they are. Photorealistic, the same camera.",
+  "prompt_ref": "wr2/prompts/work-b7.json#edit-work-vase",
+  "code_fit": "brought to the card in code (b7/fitobj.py): drawn 181 x 109 px (h/w 1.66) -> 154 x 88 (28 x 16 cm at the default's 5.5 px/cm; h/w 1.75 as the card): x0.851 vertically, x0.807 horizontally about the foot; colour toward the card-predicted room white (b7/colfix.py: lit half L* 94.4 -> 78.9, dE00 10.3 -> 0); cut without reveal, fringe 1-3; grain matched to the plate (b7/grain.py, white L* noise 0.43)",
+  "references": "image 2 is OUR published studio still (pixcheck re-run 2026-12-02: no copy); no supplier photo went to var2"
+ },
+ "crop": [
+  546,
+  535,
+  1506,
+  1075
+ ],
+ "sent_px": [
+  2560,
+  1440
+ ],
+ "sent_sha256": "a32bf38ed89f536046a0d67eae9e897c3ae2b053ab40fb956e5c9c24abc0ffaf",
+ "registration": {
+  "matches": 1039,
+  "inliers": 571,
+  "residual_px_median": 0.644,
+  "residual_px_p90": 1.196,
+  "A": [
+   [
+    0.929966,
+    -8.2e-05,
+    0.302846
+   ],
+   [
+    -4.1e-05,
+    0.929744,
+    5.167219
+   ]
+  ],
+  "tone_gain_offset": [
+   [
+    1.0032,
+    -0.014
+   ],
+   [
+    1.0102,
+    -0.0106
+   ],
+   [
+    1.014,
+    -0.019
+   ]
+  ],
+  "unchanged_share": 0.951,
+  "returned_px": [
+   2752,
+   1536
+  ],
+  "mean_abs_diff_unchanged": 3.52
+ },
+ "cut": {
+  "row": 11,
+  "refit": [],
+  "core_px": 11317,
+  "core_bbox_canvas": [
+   988,
+   736,
+   1075,
+   889
+  ],
+  "alpha_px": 12301,
+  "alpha_255_px": 11717,
+  "shadow_px": 2184,
+  "opts": {
+   "zone": [
+    955,
+    690,
+    1095,
+    905
+   ],
+   "reg_file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/ret/b7-dv-jar-cfix-reg.npz",
+   "mask_file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/rooms/work/opt/b7-dv-jar-core-fit.png",
+   "reveal": false,
+   "fringe": [
+    1,
+    3
+   ]
+  },
+  "code_fixes": {
+   "grain": {
+    "plate_sigma": 0.508,
+    "layer_sigma_before": 0.216,
+    "added_sigma_L": 0.432,
+    "layer_sigma_after": 0.535,
+    "target_ratio": 0.95,
+    "seed": 7,
+    "rule": "white L* noise inside the layer (alpha >= 0.9, eroded 2 px), so the pixel noise (finish.noise_sigma) reaches the target x the plate's"
+   }
+  }
+ },
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the references and the settings are kept",
+ "references_policy": "supplier photos are references only (var2 fetches the card URL); no supplier pixel is in a layer or a committed file"
+}

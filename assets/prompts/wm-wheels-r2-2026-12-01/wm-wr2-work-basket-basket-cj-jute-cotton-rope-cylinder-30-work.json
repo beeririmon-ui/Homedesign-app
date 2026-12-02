@@ -1,0 +1,116 @@
+{
+ "asset_id": "wm-wr2-work-basket-basket-cj-jute-cotton-rope-cylinder-30-work",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch7-work-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md",
+ "room": "work",
+ "frame": "W0",
+ "slot": "basket",
+ "product": "basket-cj-jute-cotton-rope-cylinder-30-work",
+ "job": {
+  "model": "nano-banana-2",
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "16:9",
+  "idempotency_key": "wm-wr2-w-bk-jute-e1",
+  "key": "wm-wr2-w-bk-jute-e1",
+  "pid": "1052a666-d61c-4c45-9374-92cacdc5f49c",
+  "tokens": 400,
+  "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/5cf3bd59-771b-44d5-a5f8-f4b2731e3c8a.png",
+  "image_refs": [
+   "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/80bf058e-aff9-4d9a-905c-5c785c9978d3.png"
+  ],
+  "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-f52e1c792d6d0591cb711f349b2c6593-0-1796204249226-9da5ddac.jpg",
+  "prompt": "Image 1 is the photograph to edit: the space under a walnut desk in a calm study, with a round rope basket on the wooden floor that is cream white at the top and jute brown at the bottom, a walnut chair leg on the right and a wool rug at the bottom edge. Image 2 is our own studio photograph of the new basket; it is a product reference only. Edit image 1: change ONLY the two-tone rope basket; nothing else changes. It becomes the basket in image 2: a round straight-sided basket of coiled natural jute rope, 30 cm across and 30 cm tall, exactly as tall as it is wide, one colour all over, a soft greyish taupe jute brown (about #B5A68C in the light), matte, with fine even horizontal coiled ridges, no white band, no second colour, empty, with two loop handles of the same rope rising about 8 cm above the rim on opposite sides, left and right. It stands on the floor at the same spot and is the same size as the old basket: the same width, its bottom on the same line and its rim at the same height as the old rim, the handles rising above it. Lit by the room's soft daylight like the old basket, darker on its right side in the shade of the desk, with a soft contact shadow on the floor. Where the old basket was and the new one is not, the floor, the skirting and the shade under the desk continue exactly as around it. Keep the desk, the chair leg, the wall, the floor and the rug exactly as they are. Photorealistic, the same camera.",
+  "prompt_ref": "wr2/prompts/work-b7.json#edit-work-basket",
+  "code_fit": "a polygon core (b7/polymask.py, the handle openings out); the width brought in x0.813 about the floor contact (b7/fitobj.py: drawn w/h 0.89 against the default 30 x 30 basket's 0.70 in the same spot; to 0.75), height kept (214 px against the default 212: -1%); colour dE00 2.87 to the expected (no fix); cut without reveal, fringe 1-3; shadow capped (0.17 beyond 10 px, 0.42 near); black toe",
+  "references": "image 2 is OUR published studio still (pixcheck re-run 2026-12-02: no copy); no supplier photo went to var2"
+ },
+ "crop": [
+  653,
+  950,
+  1613,
+  1490
+ ],
+ "sent_px": [
+  2560,
+  1440
+ ],
+ "sent_sha256": "ad521f6c259388be9564b500fd270392d1eabfd35788a84ed261dd72b8aeb523",
+ "registration": {
+  "matches": 637,
+  "inliers": 417,
+  "residual_px_median": 0.754,
+  "residual_px_p90": 1.253,
+  "A": [
+   [
+    0.930474,
+    -0.000178,
+    -0.199606
+   ],
+   [
+    -3.7e-05,
+    0.928801,
+    5.963442
+   ]
+  ],
+  "tone_gain_offset": [
+   [
+    1.0052,
+    -0.0121
+   ],
+   [
+    1.0099,
+    -0.007
+   ],
+   [
+    1.0101,
+    -0.0148
+   ]
+  ],
+  "unchanged_share": 0.92,
+  "returned_px": [
+   2752,
+   1536
+  ],
+  "mean_abs_diff_unchanged": 4.58
+ },
+ "cut": {
+  "row": 5,
+  "refit": [],
+  "core_px": 32738,
+  "core_bbox_canvas": [
+   1021,
+   1093,
+   1181,
+   1341
+  ],
+  "alpha_px": 34848,
+  "alpha_255_px": 33630,
+  "shadow_px": 8431,
+  "opts": {
+   "zone": [
+    990,
+    1060,
+    1228,
+    1345
+   ],
+   "reg_file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/ret/b7-bk-jute-fit-reg.npz",
+   "mask_file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/rooms/work/opt/b7-bk-jute-core-fit.png",
+   "reveal": false,
+   "fringe": [
+    1,
+    3
+   ]
+  },
+  "code_fixes": {
+   "shadow_cap": "darkening beyond 2 px of the product capped at 0.42",
+   "black_toe": {
+    "rule": "L* < 24 mapped to 11.2 + L*/24 x 12.8 (the plate p0.5)",
+    "px": 5520
+   }
+  }
+ },
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the references and the settings are kept",
+ "references_policy": "supplier photos are references only (var2 fetches the card URL); no supplier pixel is in a layer or a committed file"
+}

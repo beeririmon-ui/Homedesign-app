@@ -1,0 +1,111 @@
+{
+ "asset_id": "wm-wr2-work-chair-throw-sofa-cover-cj-cotton-muslin-fringe-pecan-150x200",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch7-work-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md",
+ "room": "work",
+ "frame": "W0",
+ "slot": "chair-throw",
+ "product": "sofa-cover-cj-cotton-muslin-fringe-pecan-150x200",
+ "job": {
+  "model": "nano-banana-2",
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "16:9",
+  "idempotency_key": "wm-wr2-w-ct-pecan-e1",
+  "key": "wm-wr2-w-ct-pecan-e1",
+  "pid": "a909c884-aad8-44a3-9689-50be5507feab",
+  "tokens": 400,
+  "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/a30210cd-d729-4d35-a578-3260a3c15042.png",
+  "image_refs": [
+   "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/caa9a968-ec09-4671-8f5c-0e920b29b573.png"
+  ],
+  "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-f3cd4d4938b8ee3d951693b4436ea19b-0-1796204291729-0aa802a7.jpg",
+  "prompt": "Image 1 is the photograph to edit: a calm study with a walnut desk against a warm white plaster wall, a walnut desk chair seen from behind in front of it, and a caramel-brown cotton-linen throw folded over the chair's backrest and hanging down the back of the chair; under the desk a cream and jute rope basket on the left and a brown paper bin on the right. Image 2 is our own studio photograph of the new throw; it is a product reference only. Edit image 1: change ONLY the throw on the chair; nothing else changes. It becomes the throw in image 2: a soft cotton muslin throw (crinkled double gauze) in pecan, a warm mid-brown with a slightly reddish cast (about #8A5E4C in the light, deeper in the folds), matte, with a fine crinkled vertical texture and a short loose fringe of twisted threads about 2 cm long along its end; one colour all over; not caramel, not orange, not grey, not knitted, no pattern. It hangs over the backrest exactly where the old throw hangs, folded the same way: the same width across the chair back, draped over the top rail and hanging straight down the back of the chair to the same length, with a few soft vertical folds, its fringed end hanging at the bottom hem. Lit by the room's soft warm daylight from the window on the left, the same shading as the old throw. Where the old throw was and the new one is not, the chair and the room continue exactly as around it. Keep the chair, the desk, the wall, the basket, the bin, the rug and the light exactly as they are. Photorealistic, the same camera.",
+  "prompt_ref": "wr2/prompts/work-b7.json#edit-work-throw",
+  "code_fit": "colour in code before the cut (b7/colfix.py: per-channel linear gains 0.539/0.672/0.827 on the throw, toward the room rendition the default predicts for OUR Pecan still: lit half dE00 9.9 -> 0.6); cut with the auto core, soften 0.9; black toe 24 -> 11.2",
+  "references": "image 2 is OUR published studio still (pixcheck re-run 2026-12-02: no copy); no supplier photo went to var2"
+ },
+ "crop": [
+  880,
+  760,
+  1840,
+  1300
+ ],
+ "sent_px": [
+  2560,
+  1440
+ ],
+ "sent_sha256": "5db2a5459898fabb8e2252255ac72f4aa53e6128cedfd31d007afbd2144b9890",
+ "registration": {
+  "matches": 326,
+  "inliers": 174,
+  "residual_px_median": 0.687,
+  "residual_px_p90": 1.138,
+  "A": [
+   [
+    0.930068,
+    -1.8e-05,
+    0.339618
+   ],
+   [
+    3.8e-05,
+    0.928949,
+    5.512601
+   ]
+  ],
+  "tone_gain_offset": [
+   [
+    0.9973,
+    -0.0094
+   ],
+   [
+    1.0052,
+    -0.0057
+   ],
+   [
+    1.0068,
+    -0.0158
+   ]
+  ],
+  "unchanged_share": 0.857,
+  "returned_px": [
+   2752,
+   1536
+  ],
+  "mean_abs_diff_unchanged": 3.13
+ },
+ "cut": {
+  "row": 17,
+  "refit": [],
+  "core_px": 106766,
+  "core_bbox_canvas": [
+   1200,
+   848,
+   1526,
+   1210
+  ],
+  "alpha_px": 120311,
+  "alpha_255_px": 110797,
+  "shadow_px": 11090,
+  "opts": {
+   "zone": [
+    1200,
+    820,
+    1570,
+    1260
+   ],
+   "reg_file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/ret/b7-ct-pecan-cfix-reg.npz",
+   "mask_file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/rooms/work/opt/b7-ct-pecan-core-auto.png",
+   "soften": 0.9
+  },
+  "code_fixes": {
+   "black_toe": {
+    "rule": "L* < 24 mapped to 11.2 + L*/24 x 12.8 (the plate p0.5)",
+    "px": 39827
+   }
+  }
+ },
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the references and the settings are kept",
+ "references_policy": "supplier photos are references only (var2 fetches the card URL); no supplier pixel is in a layer or a committed file"
+}

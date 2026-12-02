@@ -1,0 +1,73 @@
+{
+ "asset_id": "wm-wheel-studio-wall-sconce-cj-rubberwood-pleated",
+ "variant": "wall-sconce-cj-rubberwood-pleated",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch7-work-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 3.1 row 22 and what else (the work rugs re-shot, QW1-L4)",
+ "jobs": [
+  {
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 350,
+   "pid": "bdf90b74-b097-4470-bb6f-424889770333",
+   "share": "https://www.var2.ai/image/bdf90b74-b097-4470-bb6f-424889770333",
+   "input": "our own return wm-wr2-w-st-rubberwood-r3 (flux-2 t2i, text only), no supplier photo",
+   "idempotency_key": "wm-wr2-w-st-rubberwood-nano-r4",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "61dbd34e-449a-42e3-b107-c7bfdcd2704b"
+   },
+   "earlier": [
+    {
+     "key": "wm-wr2-w-st-rubberwood-r1",
+     "model": "flux-2 1K t2i",
+     "tokens": 0,
+     "pid": "ecbd03e5-fe92-4d59-a72e-58a7bb52d0ae",
+     "verdict": "NOT USED: provider_error, refunded"
+    },
+    {
+     "key": "wm-wr2-w-st-rubberwood-r2",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "1f13516a-39cf-4553-ae90-9b479755d41b",
+     "verdict": "NOT USED: the wall plate twice the shade height (the shape of another lamp)"
+    },
+    {
+     "key": "wm-wr2-w-st-rubberwood-r3",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "591db56f-ecba-49dd-9449-6df3da781626",
+     "verdict": "NOT USED as is: the structure not the SKU (a capsule plate and thin stem); it became the input of the nano edit (the other method once)"
+    },
+    {
+     "key": "wm-wr2-w-st-rubberwood-r3-matte",
+     "model": "remove-background",
+     "tokens": 50,
+     "pid": "6617fb8c-753c-435e-a797-8cc6fe7f809e",
+     "verdict": "NOT USED (its still failed on the structure)"
+    }
+   ]
+  }
+ ],
+ "prompt": "Image 1 is our own studio photograph of a wall lamp on a seamless warm off-white backdrop. Edit image 1: change ONLY the wooden parts below the shade; keep the cream pleated umbrella shade with its scalloped hem exactly as it is, in the same place, and keep the backdrop, the light and the soft shadow on the wall. The wooden parts become, in the same pale honey rubberwood (#CDA77C) with a fine straight grain: (1) the wall plate: one round flat disc 12 cm across and about 2 cm thick, mounted flat on the wall, not an oval, not a capsule, not a tall plate, its centre a little below and to the left of the shade; (2) the arm: a short straight round wooden arm about 3 cm thick that runs horizontally out from the centre of the disc to the column; (3) the column: one solid turned wooden body standing upright under the centre of the shade, about 17 cm tall, slim (about 2.5 cm) at its top where it enters the shade and swelling gently to about 4.5 cm near its lower part, with a smooth rounded bottom end that hangs about 6 cm below the arm, like a slim wooden vase or a bowling pin; the arm joins the column about a third of the way up from its bottom. The whole lamp is about 33 cm tall and the shade (24 cm across) is its widest part. No cable, no plug, no switch. Everything else in image 1 stays exactly the same. Photorealistic, the same product photograph.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "work__wall-sconce-rubberwood.png",
+  "card": "wall-sconce-cj-rubberwood-pleated",
+  "photos": 7,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "00.jpg",
+   "inliers": 3,
+   "ncc_hf": null
+  },
+  "max_inliers": 3
+ },
+ "note": "one unit; the shade, the round disc, the short arm and the turned column as the SKU; made from our own t2i return (r3) by nano-banana-2 (no supplier photo). Refit in code (scratch wr2/b7/tools/rwfit.py): the wooden body was drawn at 0.76 of the card against the 24 cm shade (the column 13.0 cm below the shade, the SKU 17; the disc 8.6 cm, the SKU 12); scaled x1.32 about the column top, the shade and its hem kept, the old wood inpainted out of the backdrop and the backdrop below warped with it: h/w 1.19 -> 1.34 (the card 33/24 = 1.375: -13% -> -2.7%). Colour: check2 dEx 4.03 mixes the cream shade into its tan pick; the wood alone (below the shade, chroma > 12): Lab 71.8/7.7/31.2, dE00 1.7 exposure-matched to the card #CDA77C. The shade reads unlit (the swan still reads lit); the in-room option is lit in code. pixcheck: no copy at x1, on 4 x3 crops and on both raws (max 4 inliers)"
+}

@@ -9496,21 +9496,56 @@
    ],
    "png": "assets/renders/wheel-studio/warm-modern/work/rug/rug-cj-braided-wool-natural-160x230.png",
    "webp": "assets/renders/wheel-studio/warm-modern/work/rug/rug-cj-braided-wool-natural-160x230.webp",
-   "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/studio-rug-cj-braided-wool-natural-160x230.json",
+   "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/studio-rug-cj-braided-wool-natural-160x230.json",
    "check": {
     "render_lab": [
-     87.4,
-     1.8,
-     10.0
+     84.1,
+     1.5,
+     8.2
     ],
     "sku_lab": [
-     85.0,
+     84.9,
      2.1,
      11.2
     ],
-    "de00": 1.81,
-    "de00_exposure_matched": 1.07,
-    "exposure_k": 1.08
+    "de00": 2.22,
+    "de00_exposure_matched": 2.07,
+    "exposure_k": 0.977,
+    "reference": "the SKU photo",
+    "spec_2_1": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.35
+      },
+      "right": {
+       "dL_p50": -3.16,
+       "dL_p99": 0.0
+      },
+      "down": {
+       "dL_p50": -2.11,
+       "dL_p99": 0.0
+      }
+     },
+     "ring_px_lighter_1L": 1,
+     "edge_10_90_px": 1.75,
+     "product_rmax": 0.369,
+     "shadow_rmax": 0.397,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
    },
    "post": {
     "field_lab": [
@@ -9518,22 +9553,22 @@
      1.02,
      6.91
     ],
-    "ring_L_p99_before": 97.73,
-    "ring_L_p99_after": 92.6,
-    "ring_px_lighter_than_field_by_1L_before": 57105,
-    "ring_px_lighter_than_field_by_1L_after": 85,
-    "edge_band_px": 6340,
-    "scale": 0.8183,
+    "ring_L_p99_before": 96.64,
+    "ring_L_p99_after": 92.59,
+    "ring_px_lighter_than_field_by_1L_before": 37949,
+    "ring_px_lighter_than_field_by_1L_after": 60,
+    "edge_band_px": 6664,
+    "scale": 0.7624,
     "bbox_raw": [
-     59,
-     277,
-     960,
-     808
+     28,
+     303,
+     995,
+     787
     ],
     "gain": [
-     1.048,
-     1.1386,
-     1.251
+     1.0896,
+     1.1505,
+     1.2231
     ],
     "backdrop_lab": [
      91.9,
@@ -9546,20 +9581,46 @@
      512
     ],
     "touches_border": false,
-    "final_ring_px_lighter_than_field_by_1L": 2,
-    "raw": "rug-cj-braided-wool-natural-r1.jpg",
-    "matte": "rug-cj-braided-wool-natural.png",
+    "final_ring_px_lighter_than_field_by_1L": 0,
+    "raw": "rug-braided-nano-r3.jpg",
+    "matte": "rug-braided-matte.png",
     "kind": "flat",
     "t_px": [
      10,
      70
     ],
-    "colour_fix": {
-     "fix": "L* x 0.975 (main L* 89.7 -> 87.5), a* -0.3 -> 1.8, b* +5.0 -> 10.0 (shift)",
-     "reason": "the backdrop balance cooled the cream-oatmeal wool to a neutral (b* 5.0); the SKU photo and the card (#E4D5C2) are a warm oatmeal (b* about 10-11)"
+    "defringe": {
+     "defringe_px": {
+      "a": 580,
+      "b": 1155
+     }
     },
-    "fb29": "no halo: backdrop darker-only, edge un-mixed with a background-removal matte (50 tokens)",
-    "round": "wheels r1 2026-11-28"
+    "flatten": {
+     "flatten_px": 865,
+     "max_lift": 1.12
+    },
+    "round": "stills wheels-r2 batch 7 2026-12-02",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "work__rug-braided.png",
+      "card": "rug-cj-braided-wool-natural",
+      "photos": 8,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "31.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 3
+     }
+    },
+    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
+   },
+   "note": "the re-shoot of QW1-L4: half rolled (stills spec 2.3), not folded; made from our own t2i return zoomed out by nano-banana-2 (no supplier photo); CARD-L4 open (the room layer 160 x 230, the card 230 x 330; both about 0.70)",
+   "replaces": {
+    "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/studio-rug-cj-braided-wool-natural-160x230.json",
+    "round": "stills wheels-r2 batch 7 2026-12-02"
    }
   },
   {
@@ -9656,21 +9717,56 @@
    ],
    "png": "assets/renders/wheel-studio/warm-modern/work/rug/rug-foxhome-connie-cotton-natural-160x240.png",
    "webp": "assets/renders/wheel-studio/warm-modern/work/rug/rug-foxhome-connie-cotton-natural-160x240.webp",
-   "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/studio-rug-foxhome-connie-cotton-natural-160x240.json",
+   "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/studio-rug-foxhome-connie-cotton-natural-160x240.json",
    "check": {
     "render_lab": [
-     87.4,
-     0.2,
-     6.7
+     87.3,
+     1.9,
+     8.9
     ],
     "sku_lab": [
-     87.4,
-     -0.3,
-     5.9
+     84.9,
+     1.4,
+     8.5
     ],
-    "de00": 0.92,
-    "de00_exposure_matched": 0.93,
-    "exposure_k": 1.0
+    "de00": 1.71,
+    "de00_exposure_matched": 0.63,
+    "exposure_k": 1.072,
+    "reference": "the SKU photo",
+    "spec_2_1": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -0.7,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.35
+      },
+      "right": {
+       "dL_p50": -2.46,
+       "dL_p99": 0.0
+      },
+      "down": {
+       "dL_p50": -1.75,
+       "dL_p99": -0.7
+      }
+     },
+     "ring_px_lighter_1L": 0,
+     "edge_10_90_px": 1.82,
+     "product_rmax": 0.368,
+     "shadow_rmax": 0.384,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
    },
    "post": {
     "field_lab": [
@@ -9678,22 +9774,22 @@
      1.02,
      6.91
     ],
-    "ring_L_p99_before": 98.81,
-    "ring_L_p99_after": 92.6,
-    "ring_px_lighter_than_field_by_1L_before": 61794,
-    "ring_px_lighter_than_field_by_1L_after": 97,
-    "edge_band_px": 6729,
-    "scale": 0.7802,
+    "ring_L_p99_before": 92.92,
+    "ring_L_p99_after": 92.43,
+    "ring_px_lighter_than_field_by_1L_before": 897,
+    "ring_px_lighter_than_field_by_1L_after": 21,
+    "edge_band_px": 6555,
+    "scale": 0.781,
     "bbox_raw": [
-     37,
-     311,
-     982,
-     761
+     58,
+     249,
+     1002,
+     697
     ],
     "gain": [
-     1.3655,
-     1.3516,
-     1.4561
+     0.9025,
+     0.9075,
+     0.9289
     ],
     "backdrop_lab": [
      91.9,
@@ -9706,22 +9802,45 @@
      512
     ],
     "touches_border": false,
-    "final_ring_px_lighter_than_field_by_1L": 1,
-    "raw": "rug-foxhome-connie-cotton-natural-160x240-r1.jpg",
-    "matte": "rug-foxhome-connie-cotton-natural-160x240.png",
+    "final_ring_px_lighter_than_field_by_1L": 0,
+    "raw": "rug-connie-nano-r3-soft0.65.png",
+    "matte": "rug-connie-matte.png",
     "kind": "flat",
     "t_px": [
      10,
      70
     ],
-    "colour_fix": {
-     "fix": "L* x 1.000 (main L* 87.5 -> 87.5), a* +3.3 -> 0.3, b* +11.6 -> 6.5 (shift)",
-     "reason": "the return drew the cotton a warmer cream (a* 3.3, b* 11.6) than the SKU photo's natural off-white (a* -0.3, b* 5.9)"
+    "defringe": {
+     "defringe_px": {
+      "a": 43,
+      "b": 955
+     }
     },
-    "backdrop_fix": {
-     "fix": "the backdrop above the folded rug set to the even field (the raw's dark smudge above it, 5808 px darker than the field by 0.8 L*)"
+    "flatten": {
+     "flatten_px": 8232,
+     "max_lift": 3.8
     },
-    "fb29": "no halo: backdrop darker-only, edge un-mixed with a background-removal matte (50 tokens)",
+    "round": "stills wheels-r2 batch 7 2026-12-02",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "work__rug-connie.png",
+      "card": "rug-foxhome-connie-cotton-natural-160x240",
+      "photos": 5,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "00.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 4
+     }
+    },
+    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
+   },
+   "note": "the re-shoot of QW1-L4: half rolled (stills spec 2.3), not folded; the organic contour pattern by nano-banana-2 on our own t2i return (no supplier photo); its two-tone contrast softened in code (scratch wr2/b7/tools/softpat.py, s 0.65: the beige bands 65% toward the cream per channel in linear light, beige Lab 78.8/3.5/18.0 -> 86.5/2.5/13.1; shading and texture kept), toward the SKU's low-contrast cream. pixcheck: no copy at x1, on 4 x3 crops and on the three raws (max 4 inliers); dE00 0.63 exposure-matched",
+   "replaces": {
+    "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/studio-rug-foxhome-connie-cotton-natural-160x240.json",
     "round": "wheels r1 2026-11-28"
    }
   },
@@ -14880,6 +14999,405 @@
    "shared_with": [
     "work/basket (plan 3.1 row 17)"
    ]
+  },
+  {
+   "variant": "waste-basket-aliexpress-washable-kraft-paper-bin-25x40-black-xl",
+   "room": "work",
+   "slot": "waste-basket",
+   "default": false,
+   "products": [
+    {
+     "card_id": "waste-basket-aliexpress-washable-kraft-paper-bin-25x40",
+     "card": "data/products/work/waste-basket/waste-basket-aliexpress-washable-kraft-paper-bin-25x40.json",
+     "sku": "66416294692",
+     "option": {
+      "color": "black",
+      "size": "25x25x40-xl"
+     },
+     "role": "one bin 25 x 25 x 40, cuff rolled to about 30, empty"
+    }
+   ],
+   "png": "assets/renders/wheel-studio/warm-modern/work/waste-basket/waste-basket-aliexpress-washable-kraft-paper-bin-25x40-black-xl.png",
+   "webp": "assets/renders/wheel-studio/warm-modern/work/waste-basket/waste-basket-aliexpress-washable-kraft-paper-bin-25x40-black-xl.webp",
+   "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/studio-waste-basket-aliexpress-washable-kraft-paper-bin-25x40-black-xl.json",
+   "check": {
+    "render_lab": [
+     9.8,
+     1.1,
+     -1.3
+    ],
+    "sku_lab": [
+     12.2,
+     0.6,
+     -2.7
+    ],
+    "de00": 2.13,
+    "de00_exposure_matched": 1.4,
+    "exposure_k": 0.765,
+    "reference": "the SKU photo (black, 04)",
+    "spec_2_1": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -1.05,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.7
+      },
+      "right": {
+       "dL_p50": -2.19,
+       "dL_p99": -0.78
+      },
+      "down": {
+       "dL_p50": -1.75,
+       "dL_p99": 0.32
+      }
+     },
+     "ring_px_lighter_1L": 19,
+     "edge_10_90_px": 1.35,
+     "product_rmax": 0.404,
+     "shadow_rmax": 0.442,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "post": {
+    "round": "stills wheels-r2 batch 7 2026-12-02",
+    "method": "recolour in code of the published kraft brown still (0 tokens), then a recorded colour fix (dE00 4.8 -> 2.1)",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py",
+     "result": {
+      "still": "work__waste-basket-black.png",
+      "card": "waste-basket-aliexpress-washable-kraft-paper-bin-25x40",
+      "photos": 9,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "17.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 3
+     }
+    }
+   },
+   "note": "a code colour of the default still; geometry, backdrop and contact shadow the brown still's"
+  },
+  {
+   "variant": "bookends-cj-black-walnut-l-bookend-pair",
+   "room": "work",
+   "slot": "bookends",
+   "default": false,
+   "products": [
+    {
+     "card_id": "bookends-cj-black-walnut-l-bookend-pair",
+     "card": "data/products/work/bookends/bookends-cj-black-walnut-l-bookend-pair.json",
+     "sku": "CJJT153259701AZ",
+     "option": {},
+     "role": "a pair of black walnut L bookends on a black metal foot (sold per piece, the set of 2)"
+    }
+   ],
+   "png": "assets/renders/wheel-studio/warm-modern/boy/bookends/bookends-cj-black-walnut-l-bookend-pair-kids.png",
+   "webp": "assets/renders/wheel-studio/warm-modern/boy/bookends/bookends-cj-black-walnut-l-bookend-pair-kids.webp",
+   "shared_with": "boy/bookends/bookends-cj-black-walnut-l-bookend-pair-kids (the same SKU, CJJT153259701AZ)",
+   "note": "the same still as its first room (plan 1, rule 5)"
+  },
+  {
+   "variant": "wall-sconce-cj-black-swan-arm-pleated-linen",
+   "room": "work",
+   "slot": "wall-sconce",
+   "default": true,
+   "products": [
+    {
+     "card_id": "wall-sconce-cj-black-swan-arm-pleated-linen",
+     "card": "data/products/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen.json",
+     "sku": "CJYD306124003CX",
+     "option": {
+      "style": "black",
+      "other": "warm-light"
+     },
+     "role": "one wall lamp, single head: a black swan-neck arm and a box-pleated linen shade (warm light)"
+    }
+   ],
+   "png": "assets/renders/wheel-studio/warm-modern/work/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen.png",
+   "webp": "assets/renders/wheel-studio/warm-modern/work/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen.webp",
+   "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/studio-wall-sconce-cj-black-swan-arm-pleated-linen.json",
+   "check": {
+    "render_lab": [
+     4.3,
+     0.7,
+     1.5
+    ],
+    "sku_lab": [
+     17.3,
+     1.0,
+     3.3
+    ],
+    "de00": 8.35,
+    "de00_exposure_matched": 0.59,
+    "exposure_k": 0.203,
+    "reference": "card dominant_hex #2E2A26:dark",
+    "spec_2_1": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -0.78,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": -1.1,
+       "dL_p99": 0.0
+      },
+      "right": {
+       "dL_p50": -3.94,
+       "dL_p99": -1.03
+      },
+      "down": {
+       "dL_p50": -2.19,
+       "dL_p99": 0.0
+      }
+     },
+     "ring_px_lighter_1L": 0,
+     "edge_10_90_px": 1.62,
+     "product_rmax": 0.394,
+     "shadow_rmax": 0.435,
+     "fill": 0.68,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "post": {
+    "field_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "ring_L_p99_before": 96.21,
+    "ring_L_p99_after": 92.29,
+    "ring_px_lighter_than_field_by_1L_before": 8059,
+    "ring_px_lighter_than_field_by_1L_after": 11,
+    "edge_band_px": 8703,
+    "scale": 0.9766,
+    "bbox_raw": [
+     236,
+     122,
+     809,
+     835
+    ],
+    "gain": [
+     1.3366,
+     1.3076,
+     1.1829
+    ],
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "fill": 0.68,
+    "centre_px": [
+     512,
+     512
+    ],
+    "touches_border": false,
+    "final_ring_px_lighter_than_field_by_1L": 0,
+    "raw": "wall-sconce-swan-r2.jpg",
+    "kind": "flat",
+    "t_px": [
+     10,
+     45
+    ],
+    "defringe": {
+     "defringe_px": {
+      "a": 1345,
+      "b": 3246
+     }
+    },
+    "flatten": {
+     "flatten_px": 43305,
+     "max_lift": 33.5
+    },
+    "round": "stills wheels-r2 batch 7 2026-12-02",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "work__wall-sconce-swan.png",
+      "card": "wall-sconce-cj-black-swan-arm-pleated-linen",
+      "photos": 6,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "00.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 4
+     }
+    },
+    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
+   },
+   "note": "one unit; text only (no image input); the shade lit from within, no wash on the wall",
+   "replaces": {
+    "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/studio-wall-sconce-cj-black-swan-arm-pleated-linen.json",
+    "round": "stills wheels-r2 batch 7 2026-12-02"
+   }
+  },
+  {
+   "variant": "wall-sconce-cj-rubberwood-pleated",
+   "room": "work",
+   "slot": "wall-sconce",
+   "default": true,
+   "products": [
+    {
+     "card_id": "wall-sconce-cj-rubberwood-pleated",
+     "card": "data/products/wall-sconce/wall-sconce-cj-rubberwood-pleated.json",
+     "sku": "CJYD185257701AZ",
+     "option": {
+      "color": "wood-color"
+     },
+     "role": "one wall lamp: a rubberwood plate and arm and a pleated fabric umbrella shade (E27, warm light)"
+    }
+   ],
+   "png": "assets/renders/wheel-studio/warm-modern/work/wall-sconce/wall-sconce-cj-rubberwood-pleated.png",
+   "webp": "assets/renders/wheel-studio/warm-modern/work/wall-sconce/wall-sconce-cj-rubberwood-pleated.webp",
+   "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/studio-wall-sconce-cj-rubberwood-pleated.json",
+   "check": {
+    "render_lab": [
+     80.1,
+     4.2,
+     25.7
+    ],
+    "sku_lab": [
+     70.8,
+     8.0,
+     27.7
+    ],
+    "de00": 7.4,
+    "de00_exposure_matched": 4.03,
+    "exposure_k": 1.353,
+    "reference": "card dominant_hex #CDA77C:tan",
+    "spec_2_1": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": -1.43,
+       "dL_p99": 0.0
+      },
+      "right": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.35
+      },
+      "down": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.35
+      }
+     },
+     "ring_px_lighter_1L": 1,
+     "edge_10_90_px": 1.38,
+     "product_rmax": 0.348,
+     "shadow_rmax": 0.361,
+     "fill": 0.679,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "post": {
+    "field_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "ring_L_p99_before": 93.34,
+    "ring_L_p99_after": 92.59,
+    "ring_px_lighter_than_field_by_1L_before": 10266,
+    "ring_px_lighter_than_field_by_1L_after": 101,
+    "edge_band_px": 14433,
+    "scale": 0.6262,
+    "bbox_raw": [
+     83,
+     27,
+     916,
+     1139
+    ],
+    "gain": [
+     0.9361,
+     0.9248,
+     0.9289
+    ],
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "fill": 0.679,
+    "centre_px": [
+     512,
+     511
+    ],
+    "touches_border": false,
+    "final_ring_px_lighter_than_field_by_1L": 1,
+    "raw": "wall-sconce-rubberwood-nano-r4-fit.png",
+    "kind": "flat",
+    "t_px": [
+     10,
+     45
+    ],
+    "defringe": {
+     "defringe_px": {
+      "a": 2370,
+      "b": 5348
+     }
+    },
+    "flatten": {
+     "flatten_px": 33682,
+     "max_lift": 31.84
+    },
+    "round": "stills wheels-r2 batch 7 2026-12-02",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "work__wall-sconce-rubberwood.png",
+      "card": "wall-sconce-cj-rubberwood-pleated",
+      "photos": 7,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "00.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 3
+     }
+    },
+    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
+   },
+   "note": "one unit; the shade, the round disc, the short arm and the turned column as the SKU; made from our own t2i return (r3) by nano-banana-2 (no supplier photo). Refit in code (scratch wr2/b7/tools/rwfit.py): the wooden body was drawn at 0.76 of the card against the 24 cm shade (the column 13.0 cm below the shade, the SKU 17; the disc 8.6 cm, the SKU 12); scaled x1.32 about the column top, the shade and its hem kept, the old wood inpainted out of the backdrop and the backdrop below warped with it: h/w 1.19 -> 1.34 (the card 33/24 = 1.375: -13% -> -2.7%). Colour: check2 dEx 4.03 mixes the cream shade into its tan pick; the wood alone (below the shade, chroma > 12): Lab 71.8/7.7/31.2, dE00 1.7 exposure-matched to the card #CDA77C. The shade reads unlit (the swan still reads lit); the in-room option is lit in code. pixcheck: no copy at x1, on 4 x3 crops and on both raws (max 4 inliers)",
+   "replaces": {
+    "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/studio-wall-sconce-cj-rubberwood-pleated.json",
+    "round": "stills wheels-r2 batch 7 2026-12-02"
+   }
   }
  ],
  "rounds": [
@@ -15331,6 +15849,65 @@
     "bedding-cj-washed-cotton-khaki-set-220x240"
    ],
    "tokens_total_so_far": 9550,
+   "ledger": "assets/prompts/wm-wheels-r2-2026-12-01/jobs.json",
+   "status": "not QA'd; HD_PUBLIC=0 only"
+  },
+  {
+   "round": "stills wheels-r2 batch 7 2026-12-02",
+   "room": "work",
+   "brief": "briefs/wm-wheels-r2-batch7-work-2026-12-02.md",
+   "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 3.1 row 18",
+   "added": [
+    "waste-basket-aliexpress-washable-kraft-paper-bin-25x40-black-xl"
+   ],
+   "replaced": [],
+   "ledger": "assets/prompts/wm-wheels-r2-2026-12-01/jobs.json",
+   "status": "not QA'd; HD_PUBLIC=0 only"
+  },
+  {
+   "round": "stills wheels-r2 batch 7 2026-12-02",
+   "room": "work",
+   "brief": "briefs/wm-wheels-r2-batch7-work-2026-12-02.md",
+   "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 3.1 row 22 and what else (the work rugs re-shot, QW1-L4)",
+   "added": [
+    "wall-sconce-cj-black-swan-arm-pleated-linen"
+   ],
+   "replaced": [
+    "rug-cj-braided-wool-natural-160x230"
+   ],
+   "tokens_total_so_far": 15350,
+   "ledger": "assets/prompts/wm-wheels-r2-2026-12-01/jobs.json",
+   "status": "not QA'd; HD_PUBLIC=0 only"
+  },
+  {
+   "round": "stills wheels-r2 batch 7 2026-12-02",
+   "room": "work",
+   "brief": "briefs/wm-wheels-r2-batch7-work-2026-12-02.md",
+   "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 3.1 row 22 and what else (the work rugs re-shot, QW1-L4)",
+   "added": [
+    "wall-sconce-cj-rubberwood-pleated"
+   ],
+   "replaced": [
+    "wall-sconce-cj-black-swan-arm-pleated-linen",
+    "rug-cj-braided-wool-natural-160x230"
+   ],
+   "tokens_total_so_far": 15400,
+   "ledger": "assets/prompts/wm-wheels-r2-2026-12-01/jobs.json",
+   "status": "not QA'd; HD_PUBLIC=0 only"
+  },
+  {
+   "round": "stills wheels-r2 batch 7 2026-12-02",
+   "room": "work",
+   "brief": "briefs/wm-wheels-r2-batch7-work-2026-12-02.md",
+   "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 3.1 row 22 and what else (the work rugs re-shot, QW1-L4)",
+   "added": [],
+   "replaced": [
+    "wall-sconce-cj-black-swan-arm-pleated-linen",
+    "wall-sconce-cj-rubberwood-pleated",
+    "rug-cj-braided-wool-natural-160x230",
+    "rug-foxhome-connie-cotton-natural-160x240"
+   ],
+   "tokens_total_so_far": 16650,
    "ledger": "assets/prompts/wm-wheels-r2-2026-12-01/jobs.json",
    "status": "not QA'd; HD_PUBLIC=0 only"
   }
