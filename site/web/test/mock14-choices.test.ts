@@ -3,9 +3,9 @@
  * room is the one its other frame shows (MB0 ↔ MB1, B2 ↔ B1, D1 ↔ D2), by slot and option id (the option's `variant`),
  * only where the other frame has that option (else its default), and it is still the first frame's on return.
  *
- * The frames are the built ones (.generated/tour.<frame>.warm-modern.json). Their second frames have no wheels yet, so
+ * The frames are the built ones (.generated/tour.<frame>.warm-modern.json). Where a second frame has no wheel yet,
  * round 2's wheels are added here the way room-wheel ch. 7 has render-agent publish them: the same slot, set keys and
- * order as the first frame (a half wheel: the default and one more).
+ * order as the first frame (a half wheel: the default and one more). MOCK16 built B1's, MOCK17 MB1's.
  */
 import { describe, expect, it } from 'vitest';
 import mb0 from '@generated/tour.master.warm-modern.json';
@@ -40,6 +40,7 @@ describe('MOCK14: the choice persists across the frames of a room', () => {
       [mb0, mb1, 'throw'],
       [mb0, mb1, 'bedside-sconces'],
       [mb0, mb1, 'sill-vase'],
+      [mb0, mb1, 'bedding'],
     ] as const)
       expect(variants(slotsOf(b), id)[0]).toBe(variants(slotsOf(a), id)[0]);
   });
@@ -48,13 +49,12 @@ describe('MOCK14: the choice persists across the frames of a room', () => {
     const A = slotsOf(mb0);
     const throws = variants(A, 'throw');
     expect(throws).toHaveLength(3);
-    // today MB1 has no wheel: it shows its default, and MB0 keeps the choice
-    const mem: Choices = new Map();
-    expect(walk(mem, A, { throw: 2 }, slotsOf(mb1)).throw).toBe(1);
-    expect(walk(mem, slotsOf(mb1), {}, A).throw).toBe(2);
-    // round 2: MB1's throw in code, the same three (room-wheel ch. 7); the sconces a half wheel (the default and the dome)
+    // MOCK17: MB1's built wheels (layers/manifest-wheels-r2-nodisc.json): the same three throws (room-wheel ch. 7); the
+    // sconces a half wheel (the default and the dome, no disc)
     const sconces = variants(A, 'bedside-sconces');
-    const B = withWheel(withWheel(slotsOf(mb1), 'throw', throws), 'bedside-sconces', sconces.slice(0, 2));
+    const B = slotsOf(mb1);
+    expect(variants(B, 'throw')).toEqual(throws);
+    expect(variants(B, 'bedside-sconces')).toEqual(sconces.slice(0, 2));
     const mem2: Choices = new Map();
     const inB = walk(mem2, A, { throw: 3, 'bedside-sconces': 3 }, B);
     expect(inB.throw, 'the clay throw in MB1').toBe(3);
@@ -96,6 +96,20 @@ describe('MOCK14: the choice persists across the frames of a room', () => {
     const mem: Choices = new Map();
     expect(walk(mem, B2, { 'shower-dispensers': 2 }, B1)['shower-dispensers']).toBe(2);
     expect(walk(mem, B1, {}, B2)['shower-dispensers']).toBe(2);
+  });
+
+  it('MOCK17: the bedroom’s built round-2 wheels: the khaki bedding chosen in MB0 is what MB1 shows, and back', () => {
+    // QA R2 batches 4-7 (docs/qa/qa-r2-batch7-2026-12-02.json, go_live): MB0's r2 goes live only with MB1's (MOCK14);
+    // the bedding a half wheel in both frames, the same option ids
+    const khaki = 'bedding-cj-washed-cotton-khaki-set-220x240';
+    const [A, B] = [slotsOf(mb0), slotsOf(mb1)];
+    expect(variants(A, 'bedding')).toEqual(['bedding-cj-washed-linen-natural-set-natural-linen-1-8m', khaki]);
+    expect(variants(B, 'bedding')).toEqual(variants(A, 'bedding'));
+    const mem: Choices = new Map();
+    expect(walk(mem, A, { bedding: 2 }, B).bedding, 'the khaki in MB1').toBe(2);
+    expect(walk(mem, B, {}, A).bedding, 'back in MB0: the khaki again').toBe(2);
+    // a change in MB1 is the room's: the linen chosen there shows in MB0
+    expect(walk(mem, B, { bedding: 1 }, A).bedding).toBe(1);
   });
 
   it('a room with no memory opens on its defaults', () => {
