@@ -1,0 +1,45 @@
+{
+ "asset_id": "wm-wheel-studio-bedding-cj-washed-cotton-khaki-set-220x240",
+ "variant": "bedding-cj-washed-cotton-khaki-set-220x240",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch4-bedroom-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 3.1 rows 8 and 10, 3.3, 3.4",
+ "jobs": [
+  {
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "c3ad7dd5-53c1-42ed-b1f7-031961700f03",
+   "share": "https://www.var2.ai/image/c3ad7dd5-53c1-42ed-b1f7-031961700f03",
+   "input": "none (text only)",
+   "idempotency_key": "wm-wr2-st-mb-bedding-khaki-t2i-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "5392f674-0bc2-4900-af2d-0e2ce57b4c20"
+   },
+   "earlier": []
+  }
+ ],
+ "prompt": "Studio product photograph of one bedding set exactly as described, everything that is sold together: a duvet cover, a fitted sheet and a pair of pillowcases, all in the same washed pure cotton in khaki (#B9A48E): a soft, muted mushroom taupe, a warm greyish light brown like milky tea; not orange, not caramel, not grey, not green. The fabric is a fine, smooth, tightly woven yarn-dyed cotton, washed for a soft lived-in hand: completely matte, with fine soft crinkles, flatter and smoother than linen, no slubs, no sheen, no print, no pattern, no stripes. The pieces are folded neatly into one stepped pile lying flat on the floor of the backdrop, like folded linen on a shop table: at the bottom the duvet cover, folded into a large flat rectangle about 50 cm wide, 40 cm deep and 8 cm thick, its closing edge along the front showing a row of four small round flat natural coconut-shell buttons, about 2 cm across and evenly spaced; on it the fitted sheet, folded into a slightly smaller neat rectangle about 5 cm thick, its elastic corners tucked away; and on top the two empty pillowcases, folded flat together into a thin rectangle about 2 cm thick. Each piece is set back 3 to 5 cm from the one below on the front and the right, so every piece reads on its own, the soft folded edges toward the camera. The whole pile is low and wide, about three times as wide as it is tall. Buttons only on the duvet cover. The pillowcases are flat folded fabric with nothing inside: not pillows, not cushions, no insert, no filling. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "type": "text-to-image"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "master__bedding-khaki.png",
+  "card": "bedding-cj-washed-cotton-khaki-set-220x240",
+  "photos": 6,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "24.jpg",
+   "inliers": 3,
+   "ncc_hf": null
+  },
+  "max_inliers": 3
+ },
+ "note": "the khaki option of the bedding half wheel (MB0, MB1); text-only flux-2 still; the only product reference of both khaki edits"
+}

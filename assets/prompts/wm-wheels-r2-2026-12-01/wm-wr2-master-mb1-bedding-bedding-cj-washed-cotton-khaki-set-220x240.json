@@ -1,0 +1,110 @@
+{
+ "asset_id": "wm-wr2-master-mb1-bedding-bedding-cj-washed-cotton-khaki-set-220x240",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch4-bedroom-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md",
+ "room": "master-mb1",
+ "frame": "MB1",
+ "slot": "bedding",
+ "product": "bedding-cj-washed-cotton-khaki-set-220x240",
+ "job": {
+  "model": "nano-banana-2",
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "16:9",
+  "idempotency_key": "wm-wr2-mb-bd-mb1-khaki-e1",
+  "key": "wm-wr2-mb-bd-mb1-khaki-e1",
+  "pid": "38de04cc-181a-4f9e-abf1-47afbc1450f5",
+  "tokens": 400,
+  "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/05406b89-691c-40db-b48c-9f13b219540b.png",
+  "image_refs": [
+   "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/59d30055-d1ad-4e09-b2fc-2f0da8f9cd8b.png"
+  ],
+  "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-d5067d5a071f3a8e1e3967c460d7afe2-0-1796195624830-49be0296.jpg",
+  "prompt": "Image 1 is the photograph to edit: a bedroom bed seen from its foot corner, a walnut headboard, a bed made with natural oatmeal washed-linen bedding (a duvet cover that drapes over the side and the foot down to the floor, and the sheet folded over its top edge), two terracotta pillowcases and a cream boucle cushion at the head, a rust-brown cotton muslin throw with fringed ends lying across the bed, a walnut bench at the foot with a folded beige waffle blanket and a white and jute rope basket under it, a braided cream rug and a walnut nightstand with a jug. Image 2 is our own studio photograph of the new bedding set, folded; it is a product reference only. Edit image 1: change ONLY the fabric and colour of the bedding, the duvet cover and the sheet, into the bedding of image 2: washed pure cotton in khaki (#B9A48E): a soft, muted mushroom taupe, a warm greyish light brown like milky tea, clearly darker and browner than the old oatmeal linen; not orange, not caramel, not grey; a fine, smooth, tightly woven cotton, completely matte, with soft fine crinkles, flatter and finer than linen, no slubs, no sheen, no pattern; along the bottom hem of the duvet cover at the foot, just above the floor, a row of small round flat coconut-shell buttons about 2 cm across, evenly spaced. Keep the bed's shape, its size, every fold and wrinkle and the way the duvet drapes over the side and the foot exactly as they are, and the same soft light, shadows and highlights on the fabric. Keep the terracotta pillowcases, the cream cushion, the rust throw and its fringes, the bench, the waffle blanket, the basket, the rug, the headboard, the nightstand and the jug, the window and the wall exactly as they are. Photorealistic, the same camera.",
+  "prompt_file": "render-agent scratch wr2/prompts/bed-b4.json#edit-mb1-khaki",
+  "reference": "image 2 is OUR studio still (gate passed), never a supplier SKU photo (coordinator 2026-12-02)",
+  "ledger": "assets/prompts/wm-wheels-r2-2026-12-01/jobs.json#wm-wr2-mb-bd-mb1-khaki-e1"
+ },
+ "crop": [
+  280,
+  650,
+  1800,
+  1505
+ ],
+ "sent_px": [
+  2560,
+  1440
+ ],
+ "sent_sha256": "ac6de4e7252f1ab8e9114c49dec2e6cc6e76daaa0a3dee54fe9b4f8cbe2cbfa4",
+ "registration": {
+  "matches": 223,
+  "inliers": 109,
+  "residual_px_median": 0.671,
+  "residual_px_p90": 1.222,
+  "A": [
+   [
+    0.930407,
+    0.0001,
+    -0.130505
+   ],
+   [
+    -2.5e-05,
+    0.92889,
+    5.587048
+   ]
+  ],
+  "tone_gain_offset": [
+   [
+    1.0062,
+    -0.0063
+   ],
+   [
+    1.0118,
+    -0.0029
+   ],
+   [
+    1.0132,
+    -0.0127
+   ]
+  ],
+  "unchanged_share": 0.747,
+  "returned_px": [
+   2752,
+   1536
+  ],
+  "mean_abs_diff_unchanged": 5.29
+ },
+ "cut": {
+  "row": 18,
+  "refit": [],
+  "core_px": 496867,
+  "core_bbox_canvas": [
+   334,
+   672,
+   1727,
+   1504
+  ],
+  "alpha_px": 514838,
+  "alpha_255_px": 501983,
+  "shadow_px": 23594,
+  "opts": {
+   "zone": [
+    300,
+    655,
+    1795,
+    1505
+   ],
+   "mask_file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/b4r/mb1-khaki-mask2.png",
+   "reveal": true,
+   "fringe": [
+    1,
+    4
+   ],
+   "influence": 30,
+   "shadow_min": 0.6
+  }
+ },
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the references and the settings are kept",
+ "references_policy": "image 2 was OUR studio still of this option (gate passed), uploaded to var2; no supplier SKU photo was an input or a reference (coordinator 2026-12-02); no supplier pixel is in a layer or a committed file (pixcheck no copy at x1, x3, the sent scale and the raw return)"
+}

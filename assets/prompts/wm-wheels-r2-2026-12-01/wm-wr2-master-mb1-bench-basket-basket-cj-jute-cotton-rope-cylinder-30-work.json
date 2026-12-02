@@ -1,0 +1,117 @@
+{
+ "asset_id": "wm-wr2-master-mb1-bench-basket-basket-cj-jute-cotton-rope-cylinder-30-work",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch4-bedroom-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md",
+ "room": "master-mb1",
+ "frame": "MB1",
+ "slot": "bench-basket",
+ "product": "basket-cj-jute-cotton-rope-cylinder-30-work",
+ "job": {
+  "model": "nano-banana-2",
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "16:9",
+  "idempotency_key": "wm-wr2-mb-bb-mb1-jute-e1",
+  "key": "wm-wr2-mb-bb-mb1-jute-e1",
+  "pid": "a5b21192-22b4-4a87-bb3e-fed8356b3469",
+  "tokens": 400,
+  "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/3e7bfd17-1d74-4cd4-9b05-1f7c67968d94.png",
+  "image_refs": [
+   "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/358076e5-cba9-4e83-a65d-0374daafc7ba.png"
+  ],
+  "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-0e4cd293fd36c5587d303e8591a47f73-0-1796196159566-dddd5c28.jpg",
+  "prompt": "Image 1 is the photograph to edit: the foot of a bed with oatmeal linen bedding, a walnut bench standing at the foot with a folded beige waffle blanket over its left end, and under the bench, on a braided cream rug, a round rope basket that is cream white at the top and jute brown at the bottom, partly hidden behind the bench's right end panel. Image 2 is our own studio photograph of the new basket; it is a product reference only. In image 1, replace ONLY the cream and jute two-tone rope basket under the bench with the basket from image 2: a round straight-sided basket of coiled natural jute rope, 30 cm across and 30 cm tall, exactly as tall as it is wide, one colour all over, a soft greyish taupe jute brown, matte, with fine even horizontal coiled ridges, no white band, no second colour, empty, with two loop handles of the same rope rising about 8 cm above the rim on opposite sides. Same spot and same size as the old basket, standing on the rug under the bench, its rim at the same height as the old basket's rim, the bench's right end panel still in front of it exactly as it is. Lit by the room's soft daylight like the old basket, with a soft contact shadow on the rug. Where the old basket was and the new one is not, the rug and the shade under the bench continue exactly as around it. Everything else in image 1 stays exactly the same: the bench, the waffle blanket, the bedding, the rug and the floor. Photorealistic, the same camera.",
+  "prompt_file": "render-agent scratch wr2/prompts/bed-b4.json#edit-mb1-jute",
+  "reference": "image 2 is OUR studio still (gate passed), never a supplier SKU photo (coordinator 2026-12-02)",
+  "ledger": "assets/prompts/wm-wheels-r2-2026-12-01/jobs.json#wm-wr2-mb-bb-mb1-jute-e1"
+ },
+ "crop": [
+  200,
+  990,
+  1160,
+  1530
+ ],
+ "sent_px": [
+  2560,
+  1440
+ ],
+ "sent_sha256": "01e76668627cbe0462d63e077a756bd854c7f1627e1b17a275b893b1176365ed",
+ "registration": {
+  "matches": 766,
+  "inliers": 447,
+  "residual_px_median": 0.781,
+  "residual_px_p90": 1.285,
+  "A": [
+   [
+    0.930272,
+    -0.000426,
+    0.220979
+   ],
+   [
+    -8.4e-05,
+    0.930509,
+    5.431314
+   ]
+  ],
+  "tone_gain_offset": [
+   [
+    1.0212,
+    -0.0147
+   ],
+   [
+    1.0163,
+    -0.0075
+   ],
+   [
+    1.0176,
+    -0.0159
+   ]
+  ],
+  "unchanged_share": 0.926,
+  "returned_px": [
+   2752,
+   1536
+  ],
+  "mean_abs_diff_unchanged": 2.46
+ },
+ "cut": {
+  "row": 22,
+  "refit": [],
+  "core_px": 35744,
+  "core_bbox_canvas": [
+   419,
+   1229,
+   573,
+   1529
+  ],
+  "alpha_px": 44138,
+  "alpha_255_px": 40794,
+  "shadow_px": 3096,
+  "opts": {
+   "zone": [
+    405,
+    1180,
+    640,
+    1530
+   ],
+   "reveal": true,
+   "influence": 25,
+   "shadow_min": 0.6
+  },
+  "code_fixes": {
+   "chroma": {
+    "k": 1.47,
+    "px": 38647,
+    "rule": "a*/b* x k in Lab on the product (core dilated 2 px), L* kept",
+    "why": "the edit drew the jute greyer than our still: room chroma 11.3 vs the expected 16.6 (the default's jute band keeps 0.72 of its still's chroma in this shaded spot: 20.6 of 28.6; our still 23.0 x 0.72)"
+   },
+   "black_toe": {
+    "rule": "L* < 16 mapped to 11.8 + L*/16 x 4.199999999999999 (the plate p0.5)",
+    "px": 6318
+   }
+  }
+ },
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the references and the settings are kept",
+ "references_policy": "image 2 was OUR studio still of this option (gate passed), uploaded to var2; no supplier SKU photo was an input or a reference (coordinator 2026-12-02); no supplier pixel is in a layer or a committed file (pixcheck no copy at x1, x3, the sent scale and the raw return)"
+}

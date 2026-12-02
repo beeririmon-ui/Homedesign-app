@@ -5,15 +5,15 @@
  "decision": "FB37 (2026-12-01): round 2 of the wheels, cap 19,500 (STILLS-RS2's 2,800 is a separate ledger: assets/prompts/wm-stills-2026-11-28/jobs.json, budget rs2). Batch 1 (living room, M0-W): estimate 2,240, cap 2,800",
  "estimate_tool": "var2_estimate_cost (2026-12-01): nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50",
  "cap": 19500,
- "tokens_total": 8850,
+ "tokens_total": 9950,
  "by_room": {
   "living": 2300,
   "dining": 1300,
   "bath": 2650,
-  "master": 2600
+  "master": 3700
  },
  "by_budget": {
-  "r2": 8850
+  "r2": 9950
  },
  "jobs": [
   {
@@ -512,7 +512,8 @@
     "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/71395570-8c42-4283-902b-5e8e87d2ed89.png"
    ],
    "date": "2026-12-02",
-   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-5dc2261c8cbd0879a4c5fd932b027e35-0-1796188046045-ad47f28e.jpg"
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-5dc2261c8cbd0879a4c5fd932b027e35-0-1796188046045-ad47f28e.jpg",
+   "verdict": "USED: the MB1 bedside-sconces dome option, two rows east and west (mb1-2026-11-19/layers/manifest-wheels-r2.json, rows added by tools/sconce_rows.py): rowcheck RND2 0, repo-only 0 and identical; pasted east 3.37 vs default 4.6, west 3.82 vs 2.07 (SHARP 0.59, the baked halo; eye: reads as a lit dome at x1-x2, flagged for QA); pixcheck no copy at x1, x3, sent scale and raw (0 inliers)"
   },
   {
    "key": "wm-wr2-mb-sc-mb1-disc-e1",
@@ -531,7 +532,8 @@
     "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/01c9d456-29a7-444f-92c7-358e4f0227cc.png"
    ],
    "date": "2026-12-02",
-   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-72c1addb6b04d748e09801e9799f48a7-0-1796188187168-f6710378.jpg"
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-72c1addb6b04d748e09801e9799f48a7-0-1796188187168-f6710378.jpg",
+   "verdict": "USED: the MB1 bedside-sconces disc option, two rows (mb1-2026-11-19/layers/manifest-wheels-r2.json): halo feathered to 0 before the zone edge and the dark gap under the shade inpainted, in code (scfix); RND2 0, repo-only 0 and identical; pasted east 4.4 vs 4.6, west 1.0 vs 2.07; pixcheck no copy (max 3 inliers)"
   },
   {
    "key": "wm-wr2-st-mb-bedding-natural-t2i-r1",
@@ -546,7 +548,8 @@
    "batch": 4,
    "input": "none (text only)",
    "date": "2026-12-02",
-   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-ec15c0430bc1104d3c8da73f905766a5-0-1796188248492-15e2a1b5.jpg"
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-ec15c0430bc1104d3c8da73f905766a5-0-1796188248492-15e2a1b5.jpg",
+   "verdict": "USED: the bedding default still, wheel-studio/warm-modern/master/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m.png (variant = the frames row product, one still for MB0 and MB1): pixcheck no copy at x1 (2), x3 (3) and raw (3); dE00 2.83 exposure-matched; fill 0.72, r 0.39, shadow 0.45"
   },
   {
    "key": "wm-wr2-st-mb-bedding-khaki-t2i-r1",
@@ -561,7 +564,8 @@
    "batch": 4,
    "input": "none (text only)",
    "date": "2026-12-02",
-   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-aa5ccdfa5159342e79325920b2a4b1c6-0-1796188319048-938b825b.jpg"
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-aa5ccdfa5159342e79325920b2a4b1c6-0-1796188319048-938b825b.jpg",
+   "verdict": "USED: the khaki option still, wheel-studio/warm-modern/master/bedding/bedding-cj-washed-cotton-khaki-set-220x240.png: pixcheck no copy at x1 (3), x3 (3) and raw (4); dE00 1.6 exposure-matched; fill 0.72, r 0.39, shadow 0.45; the only reference of both khaki edits"
   },
   {
    "key": "wm-wr2-st-mb-bedding-natural-matte",
@@ -576,7 +580,8 @@
    "batch": 4,
    "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-ec15c0430bc1104d3c8da73f905766a5-0-1796188248492-15e2a1b5.jpg",
    "date": "2026-12-02",
-   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-e058a893d8baa02bfc1e3d7c78ef3d8d-1796188499460-339da4ee.png"
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-e058a893d8baa02bfc1e3d7c78ef3d8d-1796188499460-339da4ee.png",
+   "verdict": "USED: the matte of the natural bedding still"
   },
   {
    "key": "wm-wr2-st-mb-bedding-khaki-matte",
@@ -591,7 +596,8 @@
    "batch": 4,
    "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-aa5ccdfa5159342e79325920b2a4b1c6-0-1796188319048-938b825b.jpg",
    "date": "2026-12-02",
-   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-e4006a398062a05fba94d222d033b4a0-1796188499430-befd69c1.png"
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-e4006a398062a05fba94d222d033b4a0-1796188499430-befd69c1.png",
+   "verdict": "USED: the matte of the khaki bedding still"
   },
   {
    "key": "wm-wr2-mb-sv-mb1-jar-e1",
@@ -610,7 +616,8 @@
     "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/a536b42c-0426-4ece-aa79-6e60e4f6974d.png"
    ],
    "date": "2026-12-02",
-   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-dd840bf38082e7a438b4e1b0f9a4a03d-0-1796188585137-16382bba.jpg"
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-dd840bf38082e7a438b4e1b0f9a4a03d-0-1796188585137-16382bba.jpg",
+   "verdict": "USED: the MB1 sill-vase jar option (mb1-2026-11-19/layers/manifest-wheels-r2.json): refit x0.847; RND2 0, repo-only 0 and identical; pasted 1.74 vs 1.84; pixcheck no copy at x1 (0), x3 (4), sent scale (2) and raw (4)"
   },
   {
    "key": "wm-wr2-mb-sv-mb1-clay-e1",
@@ -629,7 +636,8 @@
     "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/44c59df5-4948-4af9-9398-7f2940bd9b27.png"
    ],
    "date": "2026-12-02",
-   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-b8fd5cd24f0a4396e8c8dd78d9bef6ab-0-1796192555540-764e4722.jpg"
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-b8fd5cd24f0a4396e8c8dd78d9bef6ab-0-1796192555540-764e4722.jpg",
+   "verdict": "USED: the MB1 sill-vase clay option (mb1-2026-11-19/layers/manifest-wheels-r2.json): refit x0.908, re-cut softer (soften 0.8, shadow sigma 4) and grain top-up; RND2 0, repo-only 0 and identical; pasted 1.92 vs 1.84 (only the indicative LIGHT and CONTACT); pixcheck no copy at x1 (2), x3 (0), sent scale (2) and raw (3)"
   },
   {
    "key": "wm-wr2-mb-upload-still-khaki",
@@ -688,14 +696,127 @@
    "tokens": 400,
    "pid": "38601abd-a82b-4ff0-a6fd-da1acf1aa553",
    "why": "the bedding half wheel in MB0 (plan 3.1 row 8): bedding-cj-washed-cotton-khaki-set-220x240 in place of the natural linen default, after the dE00 gate in code passed (b4/gate4.json: min 10.4 Flax/Khaki in MB1); crop [160,180,2560,1530] x1.0667 (sha256 0aee63c3...); image 2 = OUR khaki studio still (gate passed), no SKU photo; prompt wr2/prompts/bed-b4.json#edit-mb0-khaki; priced 400; forecast before send: 2,200 spent + 1,500 planned + 25% = 4,075 of 4,700",
-   "state": "sent (400 charged), waiting",
+   "state": "sent (400 charged), completed (collected after the restart, 2026-12-02 by render-agent resume 3)",
    "budget": "r2",
    "batch": 4,
    "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/1e5f6069-2e39-4574-b032-f7871f5f6319.png",
    "refs": [
     "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/59d30055-d1ad-4e09-b2fc-2f0da8f9cd8b.png"
    ],
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-b92f10d74e759d84eab9a7e22448281a-0-1796192931845-cd76a707.jpg",
+   "return": "wr2/ret/mb0-bd-khaki.jpg (2752x1536)",
+   "verdict": "USED: the MB0 bedding khaki option (stage1-2026-11-17/layers/manifest-wheels-r2.json): toe and grain in code; RND2 0 alone and in 17 combinations; real gate min dE00 17.5; pasted 5.0 vs the default 6.77; pixcheck no copy at x1 (4), x3 (4), sent scale (4) and raw (4)"
+  },
+  {
+   "key": "wm-wr2-mb-bd-mb1-khaki-e1",
+   "room": "master",
+   "frame": "MB1",
+   "slot": "bedding",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "38de04cc-181a-4f9e-abf1-47afbc1450f5",
+   "why": "the bedding half wheel in MB1 (plan 3.1 row 8), after MB0 khaki passed every gate (real gate min dE00 17.5); crop [280,650,1800,1505] x1.6842 (sha256 ac6de4e7...); image 2 = OUR khaki studio still (published), no SKU photo; prompt wr2/prompts/bed-b4.json#edit-mb1-khaki; priced 400 (var2_estimate_cost); forecast before send: 2,600 spent + 1,100 planned (this edit, the basket still and matte, the basket edit) x1.25 = 3,975 of 4,700",
+   "state": "sent (400 charged), completed",
+   "budget": "r2",
+   "batch": 4,
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/05406b89-691c-40db-b48c-9f13b219540b.png",
+   "refs": [
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/59d30055-d1ad-4e09-b2fc-2f0da8f9cd8b.png"
+   ],
+   "idempotency_key": "wm-wr2-mb-bd-mb1-khaki-e1",
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-d5067d5a071f3a8e1e3967c460d7afe2-0-1796195624830-49be0296.jpg",
+   "return": "wr2/ret/mb1-bd-khaki.jpg",
+   "verdict": "USED: the MB1 bedding khaki option (mb1-2026-11-19/layers/manifest-wheels-r2.json): the edit lengthened the duvet at the foot to show the coconut-button hem; mask = the default silhouette + the newly covered rug (closed, filled); RND2 0 alone and in the 5 combinations with the throw; real gate min dE00 15.2; pasted 1.57 vs 1.6; pixcheck no copy at x1, x3, sent scale and raw (max 4)"
+  },
+  {
+   "key": "wm-wr2-st-mb-basket-jute-t2i-r1",
+   "room": "master",
+   "frame": "MB1",
+   "slot": "bench-basket",
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "12b065b6-8ef5-422d-9459-8555caf3ce65",
+   "why": "the studio still of the bench-basket option basket-cj-jute-cotton-rope-cylinder-30-work, colour jute, D30 x H30 (CJYD195774305EV; plan 3.1 row 10, shared with the work room), needed first: the only reference allowed for the MB1 basket edit; text only (no image input; studio-stills 2); prompt wr2/prompts/bed-b4.json#still-jute; priced 250; forecast before send: 3,000 spent + 700 planned (still 250, matte 50, edit 400) x1.25 = 3,875 of 4,700",
+   "state": "sent (250 charged), completed",
+   "budget": "r2",
+   "batch": 4,
+   "input": "none (text only)",
+   "idempotency_key": "wm-wr2-st-mb-basket-jute-t2i-r1",
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-1829344fc7b6c294e031d3cba96ad1d3-0-1796195650842-96b2b655.jpg",
+   "return": "stills-b4/raw/master/bench-basket-jute-r1.jpg",
+   "verdict": "USED: the jute option still, wheel-studio/warm-modern/master/bench-basket/basket-cj-jute-cotton-rope-cylinder-30-work.png (shared with the work room): colour fixed in code (a*/b* +3.6/+12.5: flux drew the body grey, dE00 9.08 -> 1.12); body h/w 0.986 vs 1.0; pixcheck no copy at x1 (5), x3 (2), raw (3); r 0.438, shadow 0.48, fill 0.72; edge 10-90 2.4 px (rope fibres, over the 2 px spec: flagged for QA)"
+  },
+  {
+   "key": "wm-wr2-st-mb-basket-jute-matte",
+   "room": "master",
+   "frame": "MB1",
+   "slot": "bench-basket",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "9aca59bd-f657-4162-aa6b-32db6967c35e",
+   "why": "the matte of the jute basket still take 1 (12b065b6): the rope fibres at the edge need a real matte; priced 50 (var2_estimate_cost); forecast before send: 3,250 spent + 450 planned (this matte, the basket edit) x1.25 = 3,813 of 4,700",
+   "state": "sent (50 charged), completed",
+   "budget": "r2",
+   "batch": 4,
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-1829344fc7b6c294e031d3cba96ad1d3-0-1796195650842-96b2b655.jpg",
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-f074cb15ce0ffcfcdad1416cbb1f19a8-1796195790755-8705f20c.png",
+   "verdict": "USED: the matte of the jute basket still"
+  },
+  {
+   "key": "wm-wr2-mb-upload-still-jute",
+   "room": "master",
+   "frame": "MB1",
+   "slot": "bench-basket",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "why": "image 2 (the only product reference) for the MB1 bench-basket jute edit: OUR studio still (wheel-studio/warm-modern/master/bench-basket/basket-cj-jute-cotton-rope-cylinder-30-work.png, gate passed: dE00 1.12 after the code colour fix, pixcheck no copy at x1, x3 and raw), never a SKU photo",
+   "state": "uploaded (PUT 200)",
+   "budget": "r2",
+   "batch": 4,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/358076e5-cba9-4e83-a65d-0374daafc7ba.png",
+   "verdict": "USED",
    "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-mb-upload-mb1-bb-crop",
+   "room": "master",
+   "frame": "MB1",
+   "slot": "bench-basket",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "why": "image 1 of the MB1 bench-basket jute edit: the crop of the MB1 display composite [200,990,1160,1530] x2.6667 (send/mb1-bb-jute.png, sha256 01e76668...)",
+   "state": "uploaded (PUT 200)",
+   "budget": "r2",
+   "batch": 4,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/3e7bfd17-1d74-4cd4-9b05-1f7c67968d94.png",
+   "verdict": "USED",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-mb-bb-mb1-jute-e1",
+   "room": "master",
+   "frame": "MB1",
+   "slot": "bench-basket",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "a5b21192-22b4-4a87-bb3e-fed8356b3469",
+   "why": "the bench-basket half wheel in MB1 (plan 3.1 row 10): basket-cj-jute-cotton-rope-cylinder-30-work (jute, D30 x H30) in place of the two-tone default; crop [200,990,1160,1530] x2.6667 (sha256 01e76668...); image 2 = OUR jute studio still (published, gate passed), no SKU photo; prompt wr2/prompts/bed-b4.json#edit-mb1-jute; priced 400 (var2_estimate_cost); forecast before send: 3,300 spent + 400 x1.25 = 3,800 of 4,700",
+   "state": "sent (400 charged), completed",
+   "budget": "r2",
+   "batch": 4,
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/3e7bfd17-1d74-4cd4-9b05-1f7c67968d94.png",
+   "refs": [
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/358076e5-cba9-4e83-a65d-0374daafc7ba.png"
+   ],
+   "idempotency_key": "wm-wr2-mb-bb-mb1-jute-e1",
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-0e4cd293fd36c5587d303e8591a47f73-0-1796196159566-dddd5c28.jpg",
+   "return": "wr2/ret/mb1-bb-jute.jpg",
+   "verdict": "USED: the MB1 bench-basket jute option (mb1-2026-11-19/layers/manifest-wheels-r2.json): chroma x1.47 and black toe in code; RND2 0; pasted 4.39 vs the default's 6.3 (GRAIN on jute: the known over-flag); body width within 5% of the default; pixcheck no copy at x1 (2), x3 (3) and raw (2)"
   }
  ],
  "reconciled_2026_12_02": {
@@ -727,7 +848,7 @@
   "1": 2300,
   "2": 1300,
   "3": 2650,
-  "4": 2600
+  "4": 3700
  },
  "reconciled_2026_12_02_resume2": {
   "date": "2026-12-02",
@@ -764,6 +885,13 @@
   "cap": 4700,
   "rows": "plan 3.1 rows 8 and 10, 3.3 (MB1) and 3.4: bedding, a half wheel in MB0 and MB1 (2 stills, 2 edits, behind the dE00 gate); MB1 continuing MB0's wheels (bedside-sconces as rows, sill-vase: 4 edits; the throw in code); bench-basket, a half wheel in MB1 (1 still shared with the work room, 1 edit); prints out (PRINT-PX waits for PR1)",
   "method": "no supplier SKU photo as an input or reference to var2 (coordinator 2026-12-02): our studio still first, passing its gate, then the in-room edit with our still as the only product reference; pixcheck at x1, on a x3 crop and on the raw return",
-  "tokens": 2600
+  "tokens": 3700
+ },
+ "reconciled_2026_12_02_resume3": {
+  "date": "2026-12-02",
+  "by": "render-agent (resume after the 3rd container restart, 06:35Z)",
+  "how": "the Var2 MCP log of the killed session (01:45-06:35Z) shows, after batch 3 (last call 03:37Z), exactly 9 paid batch-4 calls: 7 create_image (05:06, 05:09, 05:10 x2, 05:15, 06:21, 06:27) and 2 modify_image remove-bg (05:14 x2), plus 9 request_upload, estimates and status checks at 0 tokens; all 9 paid calls are in this ledger by key and pid (400 x5, 250 x2, 50 x2 = 2,600); no paid call unlogged. The only uncollected result, the MB0 khaki edit (38601abd, sent 06:27Z, left waiting), was fetched with var2_get_image_result: completed. The lowercase var2 server was never called.",
+  "batch4_true_total": 2600,
+  "batch4_left": 2100
  }
 }

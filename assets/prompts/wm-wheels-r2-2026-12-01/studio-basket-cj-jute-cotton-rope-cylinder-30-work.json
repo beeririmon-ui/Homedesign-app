@@ -1,0 +1,46 @@
+{
+ "asset_id": "wm-wheel-studio-basket-cj-jute-cotton-rope-cylinder-30-work",
+ "variant": "basket-cj-jute-cotton-rope-cylinder-30-work",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch4-bedroom-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 3.1 rows 8 and 10, 3.3, 3.4",
+ "jobs": [
+  {
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "12b065b6-8ef5-422d-9459-8555caf3ce65",
+   "share": "https://www.var2.ai/image/12b065b6-8ef5-422d-9459-8555caf3ce65",
+   "input": "none (text only)",
+   "idempotency_key": "wm-wr2-st-mb-basket-jute-t2i-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "9aca59bd-f657-4162-aa6b-32db6967c35e"
+   },
+   "earlier": []
+  }
+ ],
+ "prompt": "Studio product photograph of one round rope storage basket exactly as described: a straight-sided cylinder 30 cm across and 30 cm tall, exactly as tall as it is wide, with a flat round base and an open top, empty. It is made of thin twisted natural jute rope about 6 mm thick, coiled in close, even horizontal rows from the base up to the rim and stitched together, so the whole outside shows fine regular horizontal ridges with a slight diagonal twist in each row. One colour all over: natural undyed jute, a soft greyish light taupe brown (#B5A68C), muted and slightly grey; not golden, not orange, not dark brown; matte, with a faint hairy fibre texture. Two loop handles of the same rope, each a narrow upright loop tightly wrapped with rope, rise about 8 cm above the rim on opposite sides of the basket. The rim is plain, the same coiled rope. No liner, no fabric lining, no tassel, no beads, no leather tabs, no white band, no second colour, no lid. It stands upright on the floor of the backdrop, both handles visible, the open top and some of the inside visible from above. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "type": "text-to-image"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "master__bench-basket-jute.png",
+  "card": "basket-cj-jute-cotton-rope-cylinder-30-work",
+  "photos": 10,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "12.jpg",
+   "inliers": 5,
+   "ncc_hf": 0.005,
+   "scale": 0.496
+  },
+  "max_inliers": 5
+ },
+ "note": "the jute option of the MB1 bench-basket half wheel, shared with the work room; text-only flux-2 still, our own; the only product reference of the MB1 basket edit"
+}

@@ -1,0 +1,216 @@
+{
+ "asset_id": "wm-wr2-master-bedding-bedding-cj-washed-cotton-khaki-set-220x240",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch4-bedroom-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md",
+ "room": "master",
+ "frame": "MB0",
+ "slot": "bedding",
+ "product": "bedding-cj-washed-cotton-khaki-set-220x240",
+ "job": {
+  "model": "nano-banana-2",
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "16:9",
+  "idempotency_key": "wm-wr2-mb-bd-mb0-khaki-e1",
+  "key": "wm-wr2-mb-bd-mb0-khaki-e1",
+  "pid": "38601abd-a82b-4ff0-a6fd-da1acf1aa553",
+  "tokens": 400,
+  "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/1e5f6069-2e39-4574-b032-f7871f5f6319.png",
+  "image_refs": [
+   "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/59d30055-d1ad-4e09-b2fc-2f0da8f9cd8b.png"
+  ],
+  "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-b92f10d74e759d84eab9a7e22448281a-0-1796192931845-cd76a707.jpg",
+  "prompt": "Image 1 is the photograph to edit: a bedroom seen from the foot of the bed, a walnut headboard, a bed made with natural oatmeal washed-linen bedding (a duvet cover over the whole bed and the sheet folded over its top edge), two terracotta pillowcases and a cream boucle cushion at the head, and a rust-brown cotton muslin throw with fringed ends lying across the bed. Image 2 is our own studio photograph of the new bedding set, folded; it is a product reference only. Edit image 1: change ONLY the fabric and colour of the bedding, the duvet cover and the sheet, into the bedding of image 2: washed pure cotton in khaki (#B9A48E): a soft, muted mushroom taupe, a warm greyish light brown like milky tea, clearly darker and browner than the old oatmeal linen; not orange, not caramel, not grey; a fine, smooth, tightly woven cotton, completely matte, with soft fine crinkles, flatter and finer than linen, no slubs, no sheen, no pattern. Keep the bed's shape, its size, every fold and wrinkle and the way the duvet drapes over the sides and the foot exactly as they are, and the same soft light, shadows and highlights on the fabric. Keep the terracotta pillowcases, the cream cushion, the rust throw and its fringes, the headboard, the nightstands and everything on them, the wall lamps, the shelf, the floor lamp, the plant, the magazine rack, the curtain, the window and the wall exactly as they are. Photorealistic, the same camera.",
+  "prompt_file": "render-agent scratch wr2/prompts/bed-b4.json#edit-mb0-khaki",
+  "reference": "image 2 is OUR studio still (gate passed), never a supplier SKU photo (coordinator 2026-12-02)",
+  "ledger": "assets/prompts/wm-wheels-r2-2026-12-01/jobs.json#wm-wr2-mb-bd-mb0-khaki-e1",
+  "note": null
+ },
+ "crop": [
+  160,
+  180,
+  2560,
+  1530
+ ],
+ "sent_px": [
+  2560,
+  1440
+ ],
+ "sent_sha256": "0aee63c35f6784c9e90d4fc808394b6f17a5179ed80348203cd7bc1f1dd0c791",
+ "registration": {
+  "matches": 932,
+  "inliers": 447,
+  "residual_px_median": 0.693,
+  "residual_px_p90": 1.299,
+  "A": [
+   [
+    0.930475,
+    -0.000151,
+    -0.176801
+   ],
+   [
+    0.000483,
+    0.930765,
+    4.281293
+   ]
+  ],
+  "tone_gain_offset": [
+   [
+    1.0,
+    -0.0037
+   ],
+   [
+    1.0,
+    0.0039
+   ],
+   [
+    1.0,
+    -0.0038
+   ]
+  ],
+  "unchanged_share": 0.708,
+  "returned_px": [
+   2752,
+   1536
+  ],
+  "mean_abs_diff_unchanged": 4.57
+ },
+ "cut": {
+  "row": 17,
+  "refit": [],
+  "core_px": 1108429,
+  "core_bbox_canvas": [
+   234,
+   917,
+   2473,
+   1529
+  ],
+  "alpha_px": 1119796,
+  "alpha_255_px": 1111638,
+  "shadow_px": 17213,
+  "opts": {
+   "zone": [
+    200,
+    860,
+    2520,
+    1530
+   ],
+   "mask_file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/b4r/master-bedding-amask.png",
+   "reveal": true,
+   "fringe": [
+    1,
+    4
+   ],
+   "influence": 30,
+   "shadow_min": 0.6
+  },
+  "code_fixes": {
+   "black_toe": {
+    "rule": "L* < 20 mapped to 15.5 + L*/20 x 4.5 (the plate p0.5)",
+    "px": 31881
+   },
+   "grain_top_up": {
+    "rule": "the house finish top-up (finish.py: seed SEED+1, sigma 0.6 px, midtone weight from the plate L*), inside the alpha",
+    "amount_Lstar": 0.654,
+    "gain": 1.0,
+    "noise_layer": 0.216,
+    "noise_plate": 0.689
+   }
+  }
+ },
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the references and the settings are kept",
+ "references_policy": "image 2 was OUR studio still of the khaki set (gate passed), uploaded to var2; no supplier SKU photo was an input or a reference (coordinator 2026-12-02); no supplier pixel is in a layer or a committed file (pixcheck no copy at x1, x3, the sent scale and the raw return)",
+ "gate_bedding": {
+  "room": "master",
+  "edit": "mb0-bd-khaki",
+  "foot_px": 112171,
+  "throw_px": 125453,
+  "pairs": {
+   "pecan/natural": {
+    "dE00": 35.84,
+    "throw_lab": [
+     41.94,
+     15.52,
+     20.52
+    ],
+    "duvet_lab": [
+     80.04,
+     1.62,
+     6.36
+    ]
+   },
+   "flax/natural": {
+    "dE00": 27.4,
+    "throw_lab": [
+     47.73,
+     4.72,
+     11.52
+    ],
+    "duvet_lab": [
+     80.04,
+     1.62,
+     6.36
+    ]
+   },
+   "clay/natural": {
+    "dE00": 55.82,
+    "throw_lab": [
+     23.91,
+     6.83,
+     8.3
+    ],
+    "duvet_lab": [
+     80.04,
+     1.62,
+     6.36
+    ]
+   },
+   "pecan/khaki": {
+    "dE00": 25.96,
+    "throw_lab": [
+     41.94,
+     15.52,
+     20.52
+    ],
+    "duvet_lab": [
+     66.8,
+     3.86,
+     10.61
+    ]
+   },
+   "flax/khaki": {
+    "dE00": 17.48,
+    "throw_lab": [
+     47.73,
+     4.72,
+     11.52
+    ],
+    "duvet_lab": [
+     66.8,
+     3.86,
+     10.61
+    ]
+   },
+   "clay/khaki": {
+    "dE00": 41.07,
+    "throw_lab": [
+     23.91,
+     6.83,
+     8.3
+    ],
+    "duvet_lab": [
+     66.8,
+     3.86,
+     10.61
+    ]
+   }
+  },
+  "pass": true,
+  "min": [
+   17.48,
+   "flax/khaki"
+  ]
+ },
+ "combinations_rnd2": "0 outside the union in all 17 combinations with the throw and sill-vase wheels (render-agent scratch wr2/b4r/combo-MB0.json)"
+}

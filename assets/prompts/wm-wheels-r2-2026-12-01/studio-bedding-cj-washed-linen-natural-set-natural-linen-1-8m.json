@@ -1,0 +1,45 @@
+{
+ "asset_id": "wm-wheel-studio-bedding-cj-washed-linen-natural-set",
+ "variant": "bedding-cj-washed-linen-natural-set",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch4-bedroom-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 3.1 rows 8 and 10, 3.3, 3.4",
+ "jobs": [
+  {
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "600ebfac-5bfa-41aa-bd61-979607fe498d",
+   "share": "https://www.var2.ai/image/600ebfac-5bfa-41aa-bd61-979607fe498d",
+   "input": "none (text only)",
+   "idempotency_key": "wm-wr2-st-mb-bedding-natural-t2i-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "3b11840d-2277-40cd-93b5-a059fca837b0"
+   },
+   "earlier": []
+  }
+ ],
+ "prompt": "Studio product photograph of one bedding set exactly as described, everything that is sold together: a duvet cover, a flat sheet and a pair of pillowcases, all in the same stonewashed pure linen in a natural undyed linen colour (#D6CCBA): a soft warm oatmeal greige, the colour of raw flax, lighter than sand; not white, not grey, not yellow, not pink. The fabric is a medium-weight washed linen, completely matte, with the slightly slubby, irregular weave of real linen and soft natural crinkles from washing; no sheen, no print, no pattern, no stripes, no piping, no embroidery. The pieces are folded neatly into one stepped pile lying flat on the floor of the backdrop, like folded linen on a shop table: at the bottom the duvet cover, folded into a large flat rectangle about 50 cm wide, 40 cm deep and 8 cm thick; on it the flat sheet, folded into a slightly smaller rectangle about 5 cm thick; and on top the two empty pillowcases, folded flat together into a thin rectangle about 2 cm thick. Each piece is set back 3 to 5 cm from the one below on the front and the right, so every piece reads on its own, the soft folded edges toward the camera. The whole pile is low and wide, about three times as wide as it is tall. The pillowcases are flat folded fabric with nothing inside: not pillows, not cushions, no insert, no filling. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "type": "text-to-image"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "master__bedding-natural.png",
+  "card": "bedding-cj-washed-linen-natural-set",
+  "photos": 12,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "00.jpg",
+   "inliers": 2,
+   "ncc_hf": null
+  },
+  "max_inliers": 2
+ },
+ "note": "the default of the bedding half wheel in MB0 and MB1 (the frames' row product, the set key); text-only flux-2 still, our own; one still for both frames"
+}
