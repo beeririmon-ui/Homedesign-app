@@ -245,7 +245,8 @@ describe.skipIf(!shop)('MOCK14: round 2 of the wheels on the site (make-tour-roo
     const folder = 'assets/renders/living-room/warm-modern/fb13-2026-11-25';
     const dir = mirror(folder, 'm0w');
     const r1 = read<Manifest>(join(dir, 'layers/manifest-wheels-r1.json'));
-    const base = read<Manifest>(join(dir, 'layers/manifest-wheel-pecan.json'));
+    // the frame's own manifest, as the tour's row names it (MOCK15: manifest-wheel-pecan-fix2.json, cushion sets A and C fix2)
+    const base = read<Manifest>(join(dir, read<{ manifest: string }>(sitePath('tools/tour/living-room-m0w.warm-modern.json')).manifest));
     const def = (slot: string) => base.layers.find((l) => l.slot === slot && l.default !== false)!;
     // publish.py's round 2: a copy of r1, its wheels kept, and more
     const r2 = structuredClone(r1) as Manifest & Record<string, unknown>;

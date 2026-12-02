@@ -1,0 +1,61 @@
+{
+ "asset_id": "wm-wheel-studio-shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3",
+ "variant": "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch3-bath-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 3.1 row 7, 3.3",
+ "jobs": [
+  {
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "fbb1cfbd-810b-4513-9740-17d79db985fb",
+   "share": "https://www.var2.ai/image/fbb1cfbd-810b-4513-9740-17d79db985fb",
+   "input": "none (text only)",
+   "idempotency_key": "wm-wr2-st-bt-sd-pot-t2i-r2",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "a9bf7508-8038-44e9-8e71-02eed3fce59f"
+   },
+   "earlier": [
+    {
+     "key": "wm-wr2-st-bt-sd-pot-t2i-r1",
+     "model": "flux-2 1K t2i",
+     "tokens": 0,
+     "pid": "abde2680-e1e5-42a7-894d-7af6c8f136ec",
+     "verdict": "NOT USED: provider_error, refunded"
+    },
+    {
+     "key": "wm-wr2-st-bt-sd-pot-t2i-r1b",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "c4edd30a-6361-4af7-b2e2-1a8c0316f52c",
+     "verdict": "NOT USED: too tall for its width (h/w 2.60 against 2.33, +12%) and large black dots"
+    }
+   ]
+  }
+ ],
+ "prompt": "Studio product photograph of a set of three identical soap dispensers. Each is a short, stout, straight-sided cylinder bottle of matte sandy coarse pottery: the ceramic body 7.3 cm across and only 11.5 cm tall, about one and a half times as tall as it is wide, never slender or tall; its top is flat with a softly rounded edge and its bottom edge slightly rounded; no ribs, no neck, not a pebble shape. With its pump the whole bottle is 17 cm tall, about 2.3 times as tall as it is wide. The surface is a warm tan-brown sand colour (#A98A6E) with an even, fine sandy grain like fine sandpaper; no black dots or spots, only a faint fine speckle; completely matte. On top of each, a matte black plastic pump: a wide round black collar sitting on the flat top, a straight stem and a flat head with a long thin straight nozzle. The three stand upright on the floor of the backdrop in a loose triangle, close together, all nozzles pointing to the left. Empty, no labels. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "type": "text-to-image"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "bath__shower-dispensers.png",
+  "card": "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3",
+  "photos": 8,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "06.jpg",
+   "inliers": 4,
+   "ncc_hf": 0.011,
+   "scale": 0.605
+  },
+  "max_inliers": 7
+ },
+ "note": "round 2 wheel option (shower-dispensers, B2 and B1): sold as a set of 3, shown as 3; text only (no supplier image in the call); framed at fill 0.67 (a near-square set of 3: at 0.72 the corners reach r 0.49, over the 0.46 circle gate)"
+}

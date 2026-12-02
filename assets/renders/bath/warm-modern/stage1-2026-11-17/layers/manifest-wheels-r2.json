@@ -1,0 +1,2701 @@
+{
+ "id": "wm-bath-b2-layers-2026-11-18-wheels-r2",
+ "room": "bath",
+ "style": "warm-modern",
+ "frame": "B2",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box": [
+  77.49,
+  43.43,
+  2642.51,
+  1486.57
+ ],
+ "base": "plate.png (graded, WM-G1 round 3), byte for byte",
+ "color": "8-bit sRGB, no ICC profile; blending on the sRGB-encoded values",
+ "compose": {
+  "order": [
+   "base",
+   "shower-dispensers-shadow, shower-dispensers",
+   "vanity-sconces-shadow, vanity-sconces",
+   "shower-curtain-shadow, shower-curtain",
+   "floor-planter-shadow, floor-planter",
+   "bath-towels-shadow, bath-towels",
+   "storage-basket-shadow, storage-basket",
+   "vanity-tray-shadow, vanity-tray",
+   "soap-dispenser-shadow, soap-dispenser",
+   "toothbrush-cup-shadow, toothbrush-cup",
+   "vanity-vase-shadow, vanity-vase",
+   "towel-ring-shadow, towel-ring",
+   "hand-towel-shadow, hand-towel",
+   "light (screen)"
+  ],
+  "formula": "for each product in z order: out = round((below * shadow / 255) * (1 - a) + rgb * a), a = alpha / 255, straight alpha; then the light: out = 255 - round((255 - out) * (255 - L) / 255)",
+  "swap_region": "per product: alpha > 0 or shadow < 255; a product changes nothing outside its region"
+ },
+ "grade": "every layer is cut from the graded composite (plate-grade.json, round 3); the site applies no further grade",
+ "cut": "tools/compose_defaults.py v2 (GrabCut in the slot zone, clay-bounded shadows, clay-bounded light)",
+ "layers": [
+  {
+   "slot": "shower-dispensers",
+   "product": "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle",
+   "z": 14,
+   "default": true,
+   "layer": "layers/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
+   "shadow": "shadows/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
+   "shadow_z": 13,
+   "alpha_px": 7949,
+   "shadow_px": 5595,
+   "bbox_px": [
+    951,
+    673,
+    1085,
+    765
+   ],
+   "refit": {
+    "41": {
+     "render_box": [
+      949,
+      666,
+      1084,
+      762
+     ],
+     "clay_box": [
+      959,
+      675,
+      1076,
+      756
+     ],
+     "scale": 0.8438,
+     "new_box": [
+      961,
+      681,
+      1074,
+      762
+     ]
+    }
+   },
+   "pass": "defaults"
+  },
+  {
+   "slot": "vanity-sconces",
+   "product": "vanity-sconces-aliexpress-wabi-sabi-yellow-marble-037853",
+   "z": 14,
+   "default": true,
+   "layer": "layers/vanity-sconces/vanity-sconces-aliexpress-wabi-sabi-yellow-marble-037853.png",
+   "shadow": "shadows/vanity-sconces/vanity-sconces-aliexpress-wabi-sabi-yellow-marble-037853.png",
+   "shadow_z": 13,
+   "alpha_px": 17332,
+   "shadow_px": 5569,
+   "bbox_px": [
+    1372,
+    230,
+    2355,
+    470
+   ],
+   "refit": {
+    "42": {
+     "render_box": [
+      1355,
+      365,
+      1437,
+      506
+     ],
+     "clay_box": [
+      1372,
+      357,
+      1436,
+      462
+     ],
+     "scale": 0.7447,
+     "new_box": [
+      1373,
+      357,
+      1435,
+      462
+     ]
+    },
+    "43": {
+     "render_box": [
+      2272,
+      257,
+      2388,
+      453
+     ],
+     "clay_box": [
+      2273,
+      233,
+      2351,
+      379
+     ],
+     "scale": 0.7449,
+     "new_box": [
+      2269,
+      233,
+      2355,
+      379
+     ]
+    }
+   },
+   "pass": "defaults",
+   "glow_fb16": {
+    "file": "light/vanity-sconces-aliexpress-wabi-sabi-yellow-marble-037853-fb16.png",
+    "blend": "screen",
+    "over": "whole graded composite"
+   }
+  },
+  {
+   "slot": "shower-curtain",
+   "product": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+   "z": 26,
+   "default": true,
+   "layer": "layers/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png",
+   "shadow": "shadows/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png",
+   "shadow_z": 25,
+   "alpha_px": 429444,
+   "shadow_px": 66809,
+   "bbox_px": [
+    542,
+    0,
+    973,
+    1530
+   ],
+   "pass": "defaults"
+  },
+  {
+   "slot": "floor-planter",
+   "product": "planter-cj-cement-ribbed-belly-beige-medium",
+   "z": 30,
+   "default": true,
+   "layer": "layers/floor-planter/planter-cj-cement-ribbed-belly-beige-medium.png",
+   "shadow": "shadows/floor-planter/planter-cj-cement-ribbed-belly-beige-medium.png",
+   "shadow_z": 29,
+   "alpha_px": 87433,
+   "shadow_px": 25452,
+   "bbox_px": [
+    0,
+    1105,
+    338,
+    1530
+   ],
+   "colour_match": {
+    "level": 1.0,
+    "sku_lch": [
+     58.3,
+     4.1,
+     87.9
+    ],
+    "r5_lab_after": [
+     58.3,
+     0.15,
+     4.1
+    ],
+    "de00_after": 0.0,
+    "reference": "the window wall's plaster beside the pot (plate ids 1-4, x < 300, y 1000-1300, mid-tone), #ECE5DA"
+   },
+   "pass": "defaults"
+  },
+  {
+   "slot": "soap-dispenser",
+   "product": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle",
+   "z": 46,
+   "default": true,
+   "layer": "layers/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle.png",
+   "shadow": "shadows/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle.png",
+   "shadow_z": 45,
+   "alpha_px": 6092,
+   "shadow_px": 3947,
+   "bbox_px": [
+    1923,
+    793,
+    1998,
+    930
+   ],
+   "colour_match": {
+    "level": 1.0,
+    "sku_lch": [
+     62.3,
+     26.3,
+     70.1
+    ],
+    "r5_lab_after": [
+     62.3,
+     8.95,
+     24.73
+    ],
+    "de00_after": 0.0,
+    "reference": "the basin's outer wall, centre-right (QA's b2_cyl.py reference), #EDE6DA"
+   },
+   "refit": {
+    "44": {
+     "render_box": [
+      1908,
+      771,
+      1991,
+      924
+     ],
+     "clay_box": [
+      1928,
+      787,
+      1988,
+      917
+     ],
+     "scale": 0.8497,
+     "new_box": [
+      1923,
+      794,
+      1993,
+      924
+     ]
+    }
+   },
+   "raised_on_tray_px": 7,
+   "pass": "defaults"
+  },
+  {
+   "slot": "toothbrush-cup",
+   "product": "toothbrush-cup-cj-silver-travertine-cup",
+   "z": 46,
+   "default": true,
+   "layer": "layers/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
+   "shadow": "shadows/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
+   "shadow_z": 45,
+   "alpha_px": 6955,
+   "shadow_px": 3857,
+   "bbox_px": [
+    1983,
+    784,
+    2067,
+    936
+   ],
+   "raised_on_tray_px": 9,
+   "pass": "defaults"
+  },
+  {
+   "slot": "vanity-vase",
+   "product": "vanity-vase-cj-matte-black-pottery-bud-vase-10",
+   "z": 46,
+   "default": true,
+   "layer": "layers/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.png",
+   "shadow": "shadows/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.png",
+   "shadow_z": 45,
+   "alpha_px": 10158,
+   "shadow_px": 9133,
+   "bbox_px": [
+    2079,
+    742,
+    2300,
+    939
+   ],
+   "refit": {
+    "47": {
+     "render_box": [
+      2082,
+      813,
+      2167,
+      933
+     ],
+     "clay_box": [
+      2090,
+      843,
+      2151,
+      927
+     ],
+     "scale": 0.7,
+     "new_box": [
+      2091,
+      849,
+      2150,
+      933
+     ]
+    }
+   },
+   "pass": "defaults"
+  },
+  {
+   "slot": "towel-ring",
+   "product": "towel-ring-aliexpress-1-2pcs-bathroom-towel-842335-a3",
+   "z": 50,
+   "default": true,
+   "layer": "layers/towel-ring/towel-ring-aliexpress-1-2pcs-bathroom-towel-842335-a3.png",
+   "shadow": "shadows/towel-ring/towel-ring-aliexpress-1-2pcs-bathroom-towel-842335-a3.png",
+   "shadow_z": 49,
+   "alpha_px": 7361,
+   "shadow_px": 7699,
+   "bbox_px": [
+    2319,
+    849,
+    2497,
+    1019
+   ],
+   "refit": {
+    "49": {
+     "scale": 0.8717,
+     "outer_box_before": [
+      2318,
+      873,
+      2504,
+      1038
+     ],
+     "outer_box_after": [
+      2331,
+      874,
+      2492,
+      1017
+     ],
+     "about": "the wall base"
+    }
+   },
+   "pass": "defaults"
+  },
+  {
+   "slot": "hand-towel",
+   "product": "hand-towel-aliexpress-pure-linen-towel-38x55-caramel",
+   "z": 52,
+   "default": true,
+   "layer": "layers/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55-caramel.png",
+   "shadow": "shadows/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55-caramel.png",
+   "shadow_z": 51,
+   "alpha_px": 68038,
+   "shadow_px": 31184,
+   "bbox_px": [
+    2271,
+    952,
+    2529,
+    1408
+   ],
+   "colour_match": {
+    "level": 0.6036,
+    "sku_lch": [
+     38.5,
+     40.4,
+     49.8
+    ],
+    "r5_lab_after": [
+     38.58,
+     26.45,
+     27.64
+    ],
+    "de00_after": 1.91,
+    "method": "R5 after the grade: lower half, mid-tone, against the plaster round the towel (#ECE5DA); solved on the rings' geometric mean, read on each of the three rings (10-40, 25-70, 45-90 px)",
+    "rings_lab": [
+     [
+      38.09,
+      26.24,
+      27.72
+     ],
+     [
+      38.46,
+      26.41,
+      27.49
+     ],
+     [
+      39.19,
+      26.68,
+      27.71
+     ]
+    ],
+    "de00_rings": [
+     1.82,
+     1.98,
+     2.06
+    ]
+   },
+   "moved_up_px": 19,
+   "pass": "defaults"
+  },
+  {
+   "slot": "bath-towels",
+   "product": "bath-towels-cj-waffle-cotton-milky-white-70x140-brown",
+   "card": "data/products/bath/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140.json",
+   "sku": "CJYD178122205EV",
+   "z": 36,
+   "default": true,
+   "layer": "layers/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140-brown.png",
+   "shadow": "shadows/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140-brown.png",
+   "shadow_z": 35,
+   "alpha_px": 30940,
+   "shadow_px": 4764,
+   "bbox_px": [
+    1374,
+    1291,
+    1644,
+    1465
+   ],
+   "pass": "fb10-a",
+   "shifted_px": [
+    -40,
+    -10
+   ]
+  },
+  {
+   "slot": "storage-basket",
+   "product": "storage-basket-cj-two-tone-cotton-rope-basket-38x25x23-tan-white",
+   "card": "data/products/bath/storage-basket/storage-basket-cj-two-tone-cotton-rope-basket-38x25x23.json",
+   "sku": "CJYD180710801AZ",
+   "z": 38,
+   "default": true,
+   "layer": "layers/storage-basket/storage-basket-cj-two-tone-cotton-rope-basket-38x25x23-tan-white.png",
+   "shadow": "shadows/storage-basket/storage-basket-cj-two-tone-cotton-rope-basket-38x25x23-tan-white.png",
+   "shadow_z": 37,
+   "alpha_px": 78317,
+   "shadow_px": 9166,
+   "bbox_px": [
+    1689,
+    1264,
+    2063,
+    1530
+   ],
+   "pass": "fb10-a",
+   "shifted_px": [
+    -40,
+    0
+   ],
+   "filler": "the three rolled warm-white towels inside are filler (the designer): no hotspot; on the product page 'sold without contents'"
+  },
+  {
+   "slot": "vanity-tray",
+   "product": "pool-cj-travertine-organic-tray-24",
+   "card": "data/products/pool/tray/pool-cj-travertine-organic-tray-24.json",
+   "sku": "CJYD238979001AZ",
+   "z": 44,
+   "default": true,
+   "layer": "layers/vanity-tray/pool-cj-travertine-organic-tray-24.png",
+   "shadow": "shadows/vanity-tray/pool-cj-travertine-organic-tray-24.png",
+   "shadow_z": 43,
+   "alpha_px": 6652,
+   "shadow_px": 2469,
+   "bbox_px": [
+    1865,
+    894,
+    2091,
+    945
+   ],
+   "pass": "fb10-a"
+  }
+ ],
+ "light": {
+  "product": "vanity-sconces-aliexpress-wabi-sabi-yellow-marble-037853",
+  "file": "light/vanity-sconces-aliexpress-wabi-sabi-yellow-marble-037853.png",
+  "z": 90,
+  "blend": "screen",
+  "px": 79146,
+  "note": "the beams on the plaster and the stone top only; the light that falls on a product is in that product's own layer"
+ },
+ "rnd2": {
+  "region_px": 955179,
+  "outside_differing_px": 0,
+  "rule": "outside every alpha, shadow and light: plate.png, pixel for pixel"
+ },
+ "variants": [
+  {
+   "slot": "hand-towel",
+   "product": "hand-towel-aliexpress-pure-linen-towel-38x55-linen",
+   "z": 52,
+   "default": false,
+   "method": "recolour of the default's geometry (colour variant of the same card)",
+   "layer": "layers/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55-linen.png",
+   "shadow": "shadows/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55-linen.png",
+   "composite": "b2-variant-linen.png",
+   "alpha_identical_to_default": true,
+   "shadow_identical_to_default": true,
+   "kY_sku": 4.5405,
+   "kY_scene": 10.9935,
+   "lab_lower_half": {
+    "recoloured": [
+     35.73,
+     2.65,
+     9.73
+    ],
+    "edit_render": [
+     43.91,
+     4.14,
+     14.24
+    ],
+    "default": [
+     10.94,
+     14.35,
+     14.44
+    ]
+   },
+   "de00_recoloured_vs_edit_lower_half": 7.84,
+   "albedo_check": {
+    "albedo_lab": [
+     74.74,
+     1.95,
+     4.67
+    ],
+    "sku_mid_lab": [
+     74.98,
+     2.14,
+     5.04
+    ],
+    "de00_vs_sku": 0.41
+   },
+   "differing_px_vs_defaults": 67935,
+   "differing_px_vs_defaults_outside_alpha": 0,
+   "outside_differing_px_vs_plate": 0,
+   "edit_render": {
+    "warp": {
+     "file": "/home/user/homedesign-app/assets/renders/bath/warm-modern/stage1-2026-11-17/raw/towel-linen-r1.jpg",
+     "y_offset_px": 0.375,
+     "y_scale_about_row_707": -0.002726,
+     "x_offset_px": 0.021,
+     "used": {
+      "horizontal_lines": 14,
+      "vertical_lines": 8
+     }
+    },
+    "gain_p1_p50_p99": [
+     0.8,
+     1.127,
+     1.25
+    ]
+   },
+   "differing_px_vs_defaults_outside_the_swap_region": 0
+  },
+  {
+   "slot": "hand-towel",
+   "product": "tea-towel-cj-waffle-cotton-beige-45x65-pair-khaki",
+   "card": "data/products/dining/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair.json",
+   "sku": "CJYD223761707GT",
+   "z": 52,
+   "default": false,
+   "method": "its own render (pass T3), own alpha and shadow",
+   "layer": "layers/hand-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-khaki.png",
+   "shadow": "shadows/hand-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-khaki.png",
+   "composite": "b2-variant-khaki.png",
+   "alpha_px": 92773,
+   "shadow_px": 22055,
+   "outside_differing_px_vs_plate": 0,
+   "differing_px_vs_defaults_outside_the_swap_region": 0
+  }
+ ],
+ "post_b2": {
+  "date": "2026-11-18",
+  "tool": "tools/post_b2.py",
+  "source": "docs/proposals/wm-bath-render-2026-11-17.md 0א (B2 rulings 4 and 5)",
+  "ring": {
+   "rule": "0א 4: the A3 SKU (ring 16, base 5); diameter within +-5 % of the clay; the base stays",
+   "fit": {
+    "centre": [
+     2410.9,
+     955.4
+    ],
+    "axes": [
+     154.0,
+     174.5
+    ],
+    "angle_deg": 91.2,
+    "rod_half_thickness": 6.52,
+    "wall_base": [
+     2417.2,
+     877.7
+    ]
+   },
+   "scale": 0.8717,
+   "outer_box_before": [
+    2318,
+    873,
+    2504,
+    1038
+   ],
+   "outer_box_after": [
+    2331,
+    874,
+    2492,
+    1017
+   ],
+   "clay_box": [
+    2314,
+    847,
+    2476,
+    971
+   ],
+   "width_ratio_to_clay": 0.994,
+   "height_before_after_px": [
+    166,
+    144
+   ],
+   "clay_height_note": "the clay ring's visible part (its lower arc is under the clay towel)",
+   "bar_top_before_after": [
+    1026.0,
+    1007.0
+   ],
+   "towel_rise_px": 19,
+   "towel_top_at_bar_before_after": [
+    1005,
+    986
+   ],
+   "visible_rod_pieces_touching_the_towel": [
+    1
+   ],
+   "plate_pockets_between_rod_and_fold_px": 0,
+   "towel_variants_shifted": [
+    "layers/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55-caramel.png",
+    "layers/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55-linen.png"
+   ]
+  },
+  "washes": {
+   "rule": "0א 5: the left lamp's peak 0.8-1.25 of the right's (added light, linear luminance, p99.5 over the beams)",
+   "before": {
+    "left": 0.1987,
+    "right": 0.392,
+    "ratio": 0.507
+   },
+   "gain_linear_left": 2.0,
+   "gain_linear_right": 0.657,
+   "after": {
+    "left": 0.2317,
+    "right": 0.2575,
+    "ratio": 0.9
+   },
+   "note": "the left plaster takes more window light (less headroom to white), so the left gain alone could not reach 0.8",
+   "right_trim_after_colour": 0.9724,
+   "colour": {
+    "rule": "M6: the left wash's colour from the right's by intensity (3000 K as drawn on the right); luminance kept",
+    "edge_hue_deg": {
+     "left": 72.3,
+     "right": 72.4
+    },
+    "share_G0": {
+     "left": 0.543,
+     "right": 0.3
+    },
+    "burnt_white_px": {
+     "left": 0,
+     "right": 0
+    },
+    "peaks_after": {
+     "left": 0.2253,
+     "right": 0.2494,
+     "ratio": 0.903
+    }
+   }
+  }
+ },
+ "fb10": {
+  "date": "2026-11-18",
+  "tool": "tools/compose_fb10.py",
+  "source": "docs/proposals/wm-bath-render-2026-11-17.md 12.6 (HOUSE2B)",
+  "passes": [
+   "fb10-a (nano-banana-2, 400)",
+   "fb10-t3 (nano-banana-2, 400)"
+  ],
+  "rnd2_outside_differing_px": {
+   "defaults": 0,
+   "b2-variant-linen": 0,
+   "b2-variant-khaki": 0
+  },
+  "a_render": {
+   "warp": {
+    "file": "/home/user/homedesign-app/assets/renders/bath/warm-modern/stage1-2026-11-17/raw/fb10-a-r1.png",
+    "y_offset_px": 0.0,
+    "y_scale_about_row_707": 0.0,
+    "x_offset_px": 0.608,
+    "used": {
+     "horizontal_lines": 15,
+     "vertical_lines": 10
+    }
+   },
+   "gain_p1_p50_p99": [
+    0.903,
+    0.99,
+    1.044
+   ]
+  },
+  "towels_refit": {
+   "drawn_bbox": [
+    1392,
+    1257,
+    1721,
+    1467
+   ],
+   "box_bbox": [
+    1402.4,
+    1304.8,
+    1695.5,
+    1467.4
+   ],
+   "scale": 0.7745,
+   "anchor": "bottom centre",
+   "affine": [
+    [
+     0.7745,
+     0.0,
+     343.3813
+    ],
+    [
+     0.0,
+     0.7745,
+     331.1785
+    ]
+   ],
+   "new_bbox": [
+    1421.5,
+    1304.8,
+    1676.4,
+    1467.4
+   ]
+  },
+  "basket_gap_trim_px": 3704,
+  "tray_fill_under_bases_px": 323,
+  "tray_rise_px": {
+   "soap-dispenser": 7,
+   "toothbrush-cup": 9,
+   "rim_1_8cm_px": 14
+  },
+  "towels_match": {
+   "level": 1.0,
+   "sku_lch": [
+    72.0,
+    5.0,
+    47.0
+   ],
+   "r5_lab_after": [
+    72.0,
+    3.41,
+    3.66
+   ],
+   "de00_after": 0.0,
+   "method": "R5 after the grade: the stack's front faces (its lower 70 %), mid-tone, against the basket's white body beside it (its lower third, C* under 12), whose albedo is its photo's (#E9E4DE)",
+   "reference_px": 17378,
+   "r5_lab_before": [
+    64.64,
+    5.42,
+    7.29
+   ],
+   "de00_before": 6.76,
+   "de00_after_vs_qa_photo_abs": 2.43
+  },
+  "basket_band_match": {
+   "method": "the jute band (rows 10-60 % of the basket, C* over 10), mid-tone, against the basket's white body; target the photo's tan by QA's photo method",
+   "target_lab": [
+    57.3,
+    9.1,
+    19.4
+   ],
+   "gain_rgb": [
+    0.902,
+    0.7889,
+    0.7499
+   ],
+   "band_px": 33047,
+   "lab_before": [
+    62.16,
+    5.87,
+    17.88
+   ],
+   "lab_after": [
+    57.3,
+    9.1,
+    19.4
+   ],
+   "de00_before": 5.25,
+   "de00_after": 0.0
+  },
+  "tray_unshadowed_px": 1855,
+  "t3_render": {
+   "warp": {
+    "file": "/home/user/homedesign-app/assets/renders/bath/warm-modern/stage1-2026-11-17/raw/fb10-t3-r1.png",
+    "y_offset_px": 0.0,
+    "y_scale_about_row_707": 0.0,
+    "x_offset_px": 0.76,
+    "used": {
+     "horizontal_lines": 15,
+     "vertical_lines": 11
+    }
+   },
+   "gain_p1_p50_p99": [
+    0.884,
+    0.994,
+    1.25
+   ]
+  },
+  "t3_khaki_match": {
+   "level": 0.6528,
+   "sku_lch": [
+    42.8,
+    17.2,
+    70.2
+   ],
+   "r5_lab_after": [
+    42.8,
+    5.83,
+    16.17
+   ],
+   "de00_after": 0.01,
+   "method": "R5 after the grade, as the caramel (M1): lower half, mid-tone, against the plaster round the towel (#ECE5DA); target the supplier photo read by QA's photo method (b2_colour.photo)",
+   "rings_lab": [
+    [
+     41.38,
+     5.6,
+     16.25
+    ],
+    [
+     42.6,
+     5.62,
+     16.3
+    ],
+    [
+     44.46,
+     6.28,
+     15.94
+    ]
+   ],
+   "de00_rings": [
+    1.31,
+    0.32,
+    1.65
+   ],
+   "de00_rings_vs_designer_sheet": [
+    2.5,
+    1.5,
+    0.99
+   ]
+  }
+ },
+ "fb10_shift": {
+  "date": "2026-11-18",
+  "tool": "tools/shift_fb10.py",
+  "source": "qa/reports/2026-11-18-bath-fb10 (3b, B2F-L1); the designer's ruling on the right gap",
+  "shift_u": 0.01559,
+  "shift_px": {
+   "bath-towels": [
+    -40,
+    -10
+   ],
+   "storage-basket": [
+    -40,
+    0
+   ]
+  },
+  "slots": [
+   "bath-towels",
+   "storage-basket"
+  ],
+  "b2f_l1": {
+   "region": [
+    1745,
+    1472,
+    1773,
+    1495
+   ],
+   "alpha_px_before": 504,
+   "alpha_px_after": 352,
+   "px_changed": 517
+  },
+  "rnd2_outside_differing_px": {
+   "defaults": 0,
+   "b2-variant-linen": 0,
+   "b2-variant-khaki": 0
+  }
+ },
+ "fb16": {
+  "date": "2026-11-26",
+  "brief": "briefs/wm-fb16-house-light-pass-2026-11-26.md",
+  "spec": "docs/proposals/wm-fb16-house-light-2026-11-26.md",
+  "previous": "manifest.json",
+  "tool": "assets/renders/tools/fb16/ (run16.py, fb16.py)",
+  "compose": "the previous formula on the fb16 base; then L0: the grade (frames.<id>.grade, Lab, analytic) on the composite, then each glow screened over the whole composite (not x keep). Products are not redrawn: every layer and shadow file is the previous one",
+  "frames": {
+   "B2": {
+    "grade": {
+     "space": "CIELAB (D65, sRGB 8-bit in and out)",
+     "L_knots_in": [
+      0.0,
+      11.523,
+      85.834,
+      97.0,
+      100.0
+     ],
+     "L_knots_out": [
+      0.0,
+      11.39,
+      75.18,
+      96.0,
+      100.0
+     ],
+     "L_interp": "monotone cubic (Fritsch-Carlson)",
+     "ab": "a' = a * (L'+16)/(L+16) + da * w(L'),  b' = b * (L'+16)/(L+16) + db * w(L');  w = smoothstep(15, 30, L') * (1 - smoothstep(92, 99, L'))",
+     "da": 0.612,
+     "db": 1.632,
+     "fit": {
+      "iterations": 8,
+      "plaster_in_lab": [
+       85.83,
+       1.02,
+       5.98
+      ],
+      "black_in_p05": 11.52,
+      "measured": {
+       "plaster": [
+        75.16,
+        1.48,
+        7.02
+       ],
+       "plaster_px": 1007773,
+       "black_p05": 11.5
+      },
+      "black_loop": {
+       "iteration": 1,
+       "black_target_in_fit": 11.5,
+       "p05_final": 11.5
+      }
+     }
+    },
+    "glows": [
+     {
+      "file": "light/vanity-sconces-aliexpress-wabi-sabi-yellow-marble-037853-fb16.png",
+      "blend": "screen",
+      "over": "the whole graded composite (not x keep)",
+      "note": "(d) vanity-sconces: the emitting shade keeps its pre-grade brightness (it is the source)",
+      "product": "vanity-sconces-aliexpress-wabi-sabi-yellow-marble-037853",
+      "slot": "vanity-sconces",
+      "px": 5328
+     }
+    ],
+    "outside": null,
+    "base": null
+   }
+  }
+ },
+ "wheels": {
+  "bath-towels": {
+   "slot": "bath-towels",
+   "z": 36,
+   "shadow_z": 35,
+   "default": "bath-towels-cj-waffle-cotton-milky-white-70x140-brown",
+   "order": [
+    "bath-towels-cj-waffle-cotton-milky-white-70x140-brown",
+    "bath-towels-cj-waffle-cotton-milky-white-70x140-milky-white",
+    "bath-towels-cj-honeycomb-waffle-cotton-70x140"
+   ],
+   "sets": {
+    "bath-towels-cj-waffle-cotton-milky-white-70x140-brown": {
+     "products": [
+      {
+       "card_id": "bath-towels-cj-waffle-cotton-milky-white-70x140",
+       "card": "data/products/bath/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140.json",
+       "sku": "CJYD178122205EV",
+       "option": {
+        "color": "brown"
+       },
+       "role": "bath towel 70 x 140 cm"
+      }
+     ],
+     "default": true,
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140-brown.png",
+     "layer": "layers/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140-brown.png",
+     "shadow": "shadows/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140-brown.png",
+     "alpha_px": 30940,
+     "shadow_px": 4764,
+     "bbox_px": [
+      1374,
+      1291,
+      1644,
+      1465
+     ],
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "bath-towels-cj-waffle-cotton-milky-white-70x140-milky-white": {
+     "products": [
+      {
+       "card_id": "bath-towels-cj-waffle-cotton-milky-white-70x140",
+       "card": "data/products/bath/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140.json",
+       "sku": "CJYD178122202BY",
+       "option": {
+        "color": "milky-white"
+       },
+       "role": "bath towel 70 x 140 cm"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140-milky-white.png",
+     "layer": "layers/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140-milky-white.png",
+     "shadow": "shadows/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140-milky-white.png",
+     "alpha_px": 39871,
+     "alpha_255_px": 34903,
+     "shadow_px": 1789,
+     "bbox_px": [
+      1367,
+      1284,
+      1647,
+      1467
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 960 x 540 crop of the room display composite (canvas [1100, 990, 2060, 1530], sent x2.6667), registered and tone-fitted, cut in code (wr1 tools: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/wm-wr1-bath-bath-towels-bath-towels-cj-waffle-cotton-milky-white-70x140-milky-white.json",
+     "registration": {
+      "matches": 278,
+      "inliers": 109,
+      "residual_px_median": 0.721,
+      "residual_px_p90": 1.26,
+      "A": [
+       [
+        0.930062,
+        -0.000733,
+        1.144485
+       ],
+       [
+        -6.8e-05,
+        0.929008,
+        5.605624
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        0.9821,
+        -0.0016
+       ],
+       [
+        0.9954,
+        -0.0014
+       ],
+       [
+        1.0014,
+        -0.0124
+       ]
+      ],
+      "unchanged_share": 0.936,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 3.53
+     },
+     "rnd2": {
+      "pre_changed_px": 40780,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 40738,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 26365,
+      "mean": 1.24,
+      "p99": 2.5
+     },
+     "pasted": {
+      "edge_rows_x1": 2,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.081,
+      "grain_ratio": 2.159,
+      "score": 4.0,
+      "fails": [
+       "GRAIN 2.16 (noisier than the plate)",
+       "EDGE x2"
+      ]
+     },
+     "cut": {
+      "refit": [],
+      "core_px": 29315,
+      "core_bbox_canvas": [
+       1373,
+       1290,
+       1641,
+       1461
+      ]
+     }
+    },
+    "bath-towels-cj-honeycomb-waffle-cotton-70x140": {
+     "products": [
+      {
+       "card_id": "bath-towels-cj-honeycomb-waffle-cotton-70x140",
+       "card": "data/products/bath/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.json",
+       "sku": "CJJJJFMJ00164-Coffee-70x140cm",
+       "option": {
+        "color": "coffee"
+       },
+       "role": "bath towel 70 x 140 cm"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.png",
+     "layer": "layers/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.png",
+     "shadow": "shadows/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.png",
+     "alpha_px": 34719,
+     "alpha_255_px": 30792,
+     "shadow_px": 5278,
+     "bbox_px": [
+      1370,
+      1293,
+      1638,
+      1466
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 960 x 540 crop of the room display composite (canvas [1100, 990, 2060, 1530], sent x2.6667), registered and tone-fitted, cut in code (wr1 tools: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/wm-wr1-bath-bath-towels-bath-towels-cj-honeycomb-waffle-cotton-70x140.json",
+     "registration": {
+      "matches": 260,
+      "inliers": 103,
+      "residual_px_median": 0.671,
+      "residual_px_p90": 1.253,
+      "A": [
+       [
+        0.930493,
+        -0.001357,
+        0.916129
+       ],
+       [
+        8e-06,
+        0.928836,
+        5.492583
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        0.9873,
+        -0.0031
+       ],
+       [
+        0.9989,
+        -0.001
+       ],
+       [
+        1.0081,
+        -0.0127
+       ]
+      ],
+      "unchanged_share": 0.941,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 3.63
+     },
+     "rnd2": {
+      "pre_changed_px": 38951,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 38887,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 12896,
+      "mean": 0.91,
+      "p99": 1.5
+     },
+     "pasted": {
+      "edge_rows_x1": 1,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.954,
+      "grain_ratio": 8.808,
+      "score": 3.0,
+      "fails": [
+       "GRAIN 8.81 (noisier than the plate)",
+       "EDGE x1"
+      ]
+     },
+     "cut": {
+      "refit": [],
+      "core_px": 15963,
+      "core_bbox_canvas": [
+       1376,
+       1333,
+       1628,
+       1460
+      ]
+     }
+    }
+   },
+   "note": "B2 only (plan 3.3); the hand-towel wheel beside it is unchanged"
+  },
+  "vanity-vase": {
+   "slot": "vanity-vase",
+   "z": 46,
+   "shadow_z": 45,
+   "default": "vanity-vase-cj-matte-black-pottery-bud-vase-10",
+   "order": [
+    "vanity-vase-cj-matte-black-pottery-bud-vase-10",
+    "vanity-vase-aliexpress-sand-oat-bud-vase-g-series",
+    "vanity-vase-cj-wood-fired-stoneware-bud-vase-12"
+   ],
+   "sets": {
+    "vanity-vase-cj-matte-black-pottery-bud-vase-10": {
+     "products": [
+      {
+       "card_id": "vanity-vase-cj-matte-black-pottery-bud-vase-10",
+       "card": "data/products/bath/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.json",
+       "sku": "CJJJJTJT12606-HQ06",
+       "option": {
+        "other": "hq06"
+       },
+       "role": "bud vase 9.8 x 7 cm"
+      }
+     ],
+     "default": true,
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.png",
+     "layer": "layers/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.png",
+     "shadow": "shadows/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.png",
+     "alpha_px": 10158,
+     "shadow_px": 9133,
+     "bbox_px": [
+      2079,
+      742,
+      2300,
+      939
+     ],
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "vanity-vase-aliexpress-sand-oat-bud-vase-g-series": {
+     "products": [
+      {
+       "card_id": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series",
+       "card": "data/products/bath/vanity-vase/vanity-vase-aliexpress-sand-oat-bud-vase-g-series.json",
+       "sku": "12000045761673321",
+       "option": {
+        "color": "g3"
+       },
+       "role": "bud vase 12.8 x 7.6 cm"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/vanity-vase/vanity-vase-aliexpress-sand-oat-bud-vase-g-series.png",
+     "layer": "layers/vanity-vase/vanity-vase-aliexpress-sand-oat-bud-vase-g-series.png",
+     "shadow": "shadows/vanity-vase/vanity-vase-aliexpress-sand-oat-bud-vase-g-series.png",
+     "alpha_px": 7326,
+     "alpha_255_px": 4692,
+     "shadow_px": 1466,
+     "bbox_px": [
+      2111,
+      730,
+      2278,
+      932
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 960 x 540 crop of the room display composite (canvas [1700, 520, 2660, 1060], sent x2.6667), registered and tone-fitted, cut in code (wr1 tools: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/wm-wr1-bath-vanity-vase-vanity-vase-aliexpress-sand-oat-bud-vase-g-series.json",
+     "registration": {
+      "matches": 309,
+      "inliers": 144,
+      "residual_px_median": 0.839,
+      "residual_px_p90": 1.262,
+      "A": [
+       [
+        0.93021,
+        -0.000357,
+        0.429722
+       ],
+       [
+        0.000224,
+        0.928544,
+        5.73526
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        0.9867,
+        -0.0065
+       ],
+       [
+        0.9943,
+        -0.0043
+       ],
+       [
+        1.0031,
+        -0.0169
+       ]
+      ],
+      "unchanged_share": 0.921,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 3.27
+     },
+     "rnd2": {
+      "pre_changed_px": 15981,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 15980,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 4748,
+      "mean": 14.18,
+      "p99": 131.7
+     },
+     "pasted": {
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 2.289,
+      "grain_ratio": 0.248,
+      "score": 6.0,
+      "fails": [
+       "SHARP 2.29 (sharper than the plate)",
+       "GRAIN 0.25 (smoother)",
+       "CONTACT -24.9 L* (indicative)"
+      ]
+     },
+     "cut": {
+      "refit": [
+       {
+        "piece_bbox": [
+         2090,
+         640,
+         2340,
+         931
+        ],
+        "scale": 0.7236,
+        "from_centre": [
+         2215.0,
+         785.5
+        ],
+        "to_centre": [
+         2195.51,
+         825.31
+        ],
+        "matrix_canvas": [
+         [
+          0.7236,
+          0.0,
+          592.82
+         ],
+         [
+          0.0,
+          0.7236,
+          256.95
+         ]
+        ]
+       }
+      ],
+      "core_px": 7431,
+      "core_bbox_canvas": [
+       2113,
+       730,
+       2279,
+       930
+      ]
+     },
+     "note": "refit x0.724 about the foot (card size); the whole olive branch (filler) the edit drew is in the layer; no wall shadow (the default casts none); QA 2026-12-01: the body cut to its outline (no light rim) and the branch alpha unmixed against the wall (no ghost leaves)"
+    },
+    "vanity-vase-cj-wood-fired-stoneware-bud-vase-12": {
+     "products": [
+      {
+       "card_id": "vanity-vase-cj-wood-fired-stoneware-bud-vase-12",
+       "card": "data/products/bath/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.json",
+       "sku": "CJJJJTJT42385-C",
+       "option": {
+        "style": "c"
+       },
+       "role": "bud vase 11.6 x 8 cm"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
+     "layer": "layers/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
+     "shadow": "shadows/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
+     "alpha_px": 6823,
+     "alpha_255_px": 4483,
+     "shadow_px": 1138,
+     "bbox_px": [
+      2095,
+      787,
+      2261,
+      938
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 960 x 540 crop of the room display composite (canvas [1700, 520, 2660, 1060], sent x2.6667), registered and tone-fitted, cut in code (wr1 tools: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/wm-wr1-bath-vanity-vase-vanity-vase-cj-wood-fired-stoneware-bud-vase-12.json",
+     "registration": {
+      "matches": 351,
+      "inliers": 150,
+      "residual_px_median": 0.748,
+      "residual_px_p90": 1.323,
+      "A": [
+       [
+        0.929257,
+        0.001626,
+        -0.560844
+       ],
+       [
+        -8.5e-05,
+        0.929988,
+        4.754901
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        0.9846,
+        -0.0073
+       ],
+       [
+        0.9944,
+        -0.0055
+       ],
+       [
+        1.0025,
+        -0.0165
+       ]
+      ],
+      "unchanged_share": 0.981,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 3.49
+     },
+     "rnd2": {
+      "pre_changed_px": 15263,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 15262,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 4385,
+      "mean": 23.75,
+      "p99": 119.2
+     },
+     "pasted": {
+      "edge_rows_x1": 1,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.335,
+      "grain_ratio": 0.638,
+      "score": 4.22,
+      "fails": [
+       "SHARP 1.33 (sharper than the plate)",
+       "GRAIN 0.64 (smoother)",
+       "LIGHT 32 deg (indicative)",
+       "CONTACT -49.0 L* (indicative)",
+       "EDGE x1"
+      ]
+     },
+     "cut": {
+      "refit": [
+       {
+        "piece_bbox": [
+         2080,
+         735,
+         2310,
+         936
+        ],
+        "scale": 0.7813,
+        "from_centre": [
+         2195.0,
+         835.5
+        ],
+        "to_centre": [
+         2182.43,
+         857.09
+        ],
+        "matrix_canvas": [
+         [
+          0.7813,
+          0.0,
+          467.4
+         ],
+         [
+          0.0,
+          0.7813,
+          204.28
+         ]
+        ]
+       }
+      ],
+      "core_px": 6591,
+      "core_bbox_canvas": [
+       2097,
+       787,
+       2262,
+       936
+      ]
+     },
+     "note": "refit x0.781 about the foot (card size); the whole olive branch (filler) is in the layer; no wall shadow; black toe to the plate p0.5; QA 2026-12-01: the body cut to its outline (no light rim) and the branch alpha unmixed against the wall (no ghost leaves)"
+    }
+   },
+   "note": "B2 only"
+  },
+  "shower-dispensers": {
+   "slot": "shower-dispensers",
+   "z": 14,
+   "shadow_z": 13,
+   "default": "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle",
+   "order": [
+    "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle",
+    "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3",
+    "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3"
+   ],
+   "sets": {
+    "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle": {
+     "products": [
+      {
+       "card_id": "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle",
+       "card": "data/products/bath/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.json",
+       "sku": "CJYD301460604DW",
+       "option": {
+        "other": "striped-bottle"
+       },
+       "role": "the niche set of 3 ribbed sand bottles, 7.5 x 16.5 cm (CJYD301460604DW x 3)"
+      }
+     ],
+     "default": true,
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
+     "layer": "layers/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
+     "shadow": "shadows/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
+     "alpha_px": 7949,
+     "shadow_px": 5595,
+     "bbox_px": [
+      951,
+      673,
+      1085,
+      765
+     ],
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3": {
+     "products": [
+      {
+       "card_id": "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3",
+       "card": "data/products/bath/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.json",
+       "sku": "12000055889954680",
+       "option": {
+        "style": "a"
+       },
+       "role": "a set of 3 sand coarse-pottery cylinder pump bottles, 7.3 x 17 cm, 350 ml (SKU A x 3, sold as a set of 3)"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.png",
+     "layer": "layers/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.png",
+     "shadow": "shadows/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.png",
+     "alpha_px": 6271,
+     "alpha_255_px": 6271,
+     "shadow_px": 3930,
+     "bbox_px": [
+      961,
+      681,
+      1069,
+      759
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 960 x 540 crop of the room display composite (canvas [540, 430, 1500, 970], sent x2.6667), registered and tone-fitted, cut in code (assets/renders/tools/wheel: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/wm-wr2-bath-shower-dispensers-shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.json",
+     "registration": {
+      "matches": 232,
+      "inliers": 119,
+      "residual_px_median": 0.628,
+      "residual_px_p90": 1.132,
+      "A": [
+       [
+        0.929849,
+        -0.000205,
+        0.239173
+       ],
+       [
+        -0.000139,
+        0.930131,
+        5.958978
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        1.0121,
+        -0.0255
+       ],
+       [
+        1.008,
+        -0.0075
+       ],
+       [
+        1.0142,
+        -0.0097
+       ]
+      ],
+      "unchanged_share": 0.963,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 3.48
+     },
+     "rnd2": {
+      "pre_changed_px": 11018,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 11017,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 5195,
+      "mean": 35.57,
+      "p99": 126.3
+     },
+     "pasted": {
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.042,
+      "grain_ratio": 0.794,
+      "score": 1.23,
+      "fails": [
+       "GRAIN 0.79 (smoother)",
+       "LIGHT 129 deg (indicative)",
+       "CONTACT 4.8 L* (indicative)"
+      ]
+     },
+     "cut": {
+      "refit": [
+       {
+        "piece_bbox": [
+         940,
+         647,
+         1094,
+         759
+        ],
+        "scale": 0.702,
+        "from_centre": [
+         1017.0,
+         703.0
+        ],
+        "to_centre": [
+         1014.69,
+         719.68
+        ],
+        "matrix_canvas": [
+         [
+          0.702,
+          0.0,
+          300.72
+         ],
+         [
+          0.0,
+          0.702,
+          226.15
+         ]
+        ]
+       }
+      ],
+      "core_px": 6271,
+      "core_bbox_canvas": [
+       961,
+       681,
+       1069,
+       759
+      ]
+     },
+     "note": "refit to the card in code x0.702 (17 cm = 79 px at 4.667 px/cm) about the contact line; black toe to the plate p0.5"
+    },
+    "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3": {
+     "products": [
+      {
+       "card_id": "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3",
+       "card": "data/products/bath/shower-dispensers/shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3.json",
+       "sku": "CJYD200489403CX",
+       "option": {
+        "other": "light-brown"
+       },
+       "role": "a set of 3 tapered ribbed terracotta pump bottles, light brown, 7.8 x 18 cm, 400 ml (CJYD200489403CX x 3, sold as a set of 3)"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "layers/shower-dispensers/shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3.png",
+     "shadow": "shadows/shower-dispensers/shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3.png",
+     "alpha_px": 6846,
+     "alpha_255_px": 6846,
+     "shadow_px": 4246,
+     "bbox_px": [
+      959,
+      676,
+      1071,
+      759
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 960 x 540 crop of the room display composite (canvas [540, 430, 1500, 970], sent x2.6667), registered and tone-fitted, cut in code (assets/renders/tools/wheel: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/wm-wr2-bath-shower-dispensers-shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3.json",
+     "registration": {
+      "matches": 232,
+      "inliers": 106,
+      "residual_px_median": 0.764,
+      "residual_px_p90": 1.317,
+      "A": [
+       [
+        0.93031,
+        0.000106,
+        -0.306785
+       ],
+       [
+        0.0001,
+        0.930014,
+        5.504457
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        1.0083,
+        -0.0144
+       ],
+       [
+        1.0209,
+        -0.0137
+       ],
+       [
+        1.0219,
+        -0.0179
+       ]
+      ],
+      "unchanged_share": 0.957,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 3.38
+     },
+     "rnd2": {
+      "pre_changed_px": 11105,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 11101,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 5554,
+      "mean": 34.18,
+      "p99": 119.8
+     },
+     "pasted": {
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.92,
+      "grain_ratio": 1.737,
+      "score": 1.78,
+      "fails": [
+       "GRAIN 1.74 (noisier than the plate)",
+       "CONTACT 3.2 L* (indicative)"
+      ]
+     },
+     "cut": {
+      "refit": [
+       {
+        "piece_bbox": [
+         931,
+         638,
+         1095,
+         759
+        ],
+        "scale": 0.6885,
+        "from_centre": [
+         1013.0,
+         698.5
+        ],
+        "to_centre": [
+         1015.09,
+         717.35
+        ],
+        "matrix_canvas": [
+         [
+          0.6885,
+          0.0,
+          317.61
+         ],
+         [
+          0.0,
+          0.6885,
+          236.42
+         ]
+        ]
+       }
+      ],
+      "core_px": 6846,
+      "core_bbox_canvas": [
+       959,
+       676,
+       1071,
+       759
+      ]
+     },
+     "note": "refit to the card in code x0.6885 (18 cm = 84 px at the default's 77 px / 16.5 cm) about the contact line, the row centred on the default's; black toe to the plate p0.5 (L* < 16); no studio still: two text-only takes failed (straight with a disc collar; too squat by 18-22%). HIDE until its still passes and the B1 layer exists (an `option` row in studio-exclude.json, frontend-dev): B1 has no terracotta option (its edit copied the SKU photo)"
+    }
+   },
+   "note": "3 options in B2; the terracotta hidden until its still and the B1 layer exist"
+  }
+ },
+ "bath-towels": {
+  "wheel": {
+   "slot": "bath-towels",
+   "z": 36,
+   "shadow_z": 35,
+   "default": "bath-towels-cj-waffle-cotton-milky-white-70x140-brown",
+   "order": [
+    "bath-towels-cj-waffle-cotton-milky-white-70x140-brown",
+    "bath-towels-cj-waffle-cotton-milky-white-70x140-milky-white",
+    "bath-towels-cj-honeycomb-waffle-cotton-70x140"
+   ],
+   "sets": {
+    "bath-towels-cj-waffle-cotton-milky-white-70x140-brown": {
+     "products": [
+      {
+       "card_id": "bath-towels-cj-waffle-cotton-milky-white-70x140",
+       "card": "data/products/bath/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140.json",
+       "sku": "CJYD178122205EV",
+       "option": {
+        "color": "brown"
+       },
+       "role": "bath towel 70 x 140 cm"
+      }
+     ],
+     "default": true,
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140-brown.png",
+     "layer": "layers/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140-brown.png",
+     "shadow": "shadows/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140-brown.png",
+     "alpha_px": 30940,
+     "shadow_px": 4764,
+     "bbox_px": [
+      1374,
+      1291,
+      1644,
+      1465
+     ],
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "bath-towels-cj-waffle-cotton-milky-white-70x140-milky-white": {
+     "products": [
+      {
+       "card_id": "bath-towels-cj-waffle-cotton-milky-white-70x140",
+       "card": "data/products/bath/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140.json",
+       "sku": "CJYD178122202BY",
+       "option": {
+        "color": "milky-white"
+       },
+       "role": "bath towel 70 x 140 cm"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140-milky-white.png",
+     "layer": "layers/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140-milky-white.png",
+     "shadow": "shadows/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140-milky-white.png",
+     "alpha_px": 39871,
+     "alpha_255_px": 34903,
+     "shadow_px": 1789,
+     "bbox_px": [
+      1367,
+      1284,
+      1647,
+      1467
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 960 x 540 crop of the room display composite (canvas [1100, 990, 2060, 1530], sent x2.6667), registered and tone-fitted, cut in code (wr1 tools: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/wm-wr1-bath-bath-towels-bath-towels-cj-waffle-cotton-milky-white-70x140-milky-white.json",
+     "registration": {
+      "matches": 278,
+      "inliers": 109,
+      "residual_px_median": 0.721,
+      "residual_px_p90": 1.26,
+      "A": [
+       [
+        0.930062,
+        -0.000733,
+        1.144485
+       ],
+       [
+        -6.8e-05,
+        0.929008,
+        5.605624
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        0.9821,
+        -0.0016
+       ],
+       [
+        0.9954,
+        -0.0014
+       ],
+       [
+        1.0014,
+        -0.0124
+       ]
+      ],
+      "unchanged_share": 0.936,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 3.53
+     },
+     "rnd2": {
+      "pre_changed_px": 40780,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 40738,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 26365,
+      "mean": 1.24,
+      "p99": 2.5
+     },
+     "pasted": {
+      "edge_rows_x1": 2,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.081,
+      "grain_ratio": 2.159,
+      "score": 4.0,
+      "fails": [
+       "GRAIN 2.16 (noisier than the plate)",
+       "EDGE x2"
+      ]
+     },
+     "cut": {
+      "refit": [],
+      "core_px": 29315,
+      "core_bbox_canvas": [
+       1373,
+       1290,
+       1641,
+       1461
+      ]
+     }
+    },
+    "bath-towels-cj-honeycomb-waffle-cotton-70x140": {
+     "products": [
+      {
+       "card_id": "bath-towels-cj-honeycomb-waffle-cotton-70x140",
+       "card": "data/products/bath/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.json",
+       "sku": "CJJJJFMJ00164-Coffee-70x140cm",
+       "option": {
+        "color": "coffee"
+       },
+       "role": "bath towel 70 x 140 cm"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.png",
+     "layer": "layers/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.png",
+     "shadow": "shadows/bath-towels/bath-towels-cj-honeycomb-waffle-cotton-70x140.png",
+     "alpha_px": 34719,
+     "alpha_255_px": 30792,
+     "shadow_px": 5278,
+     "bbox_px": [
+      1370,
+      1293,
+      1638,
+      1466
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 960 x 540 crop of the room display composite (canvas [1100, 990, 2060, 1530], sent x2.6667), registered and tone-fitted, cut in code (wr1 tools: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/wm-wr1-bath-bath-towels-bath-towels-cj-honeycomb-waffle-cotton-70x140.json",
+     "registration": {
+      "matches": 260,
+      "inliers": 103,
+      "residual_px_median": 0.671,
+      "residual_px_p90": 1.253,
+      "A": [
+       [
+        0.930493,
+        -0.001357,
+        0.916129
+       ],
+       [
+        8e-06,
+        0.928836,
+        5.492583
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        0.9873,
+        -0.0031
+       ],
+       [
+        0.9989,
+        -0.001
+       ],
+       [
+        1.0081,
+        -0.0127
+       ]
+      ],
+      "unchanged_share": 0.941,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 3.63
+     },
+     "rnd2": {
+      "pre_changed_px": 38951,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 38887,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 12896,
+      "mean": 0.91,
+      "p99": 1.5
+     },
+     "pasted": {
+      "edge_rows_x1": 1,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.954,
+      "grain_ratio": 8.808,
+      "score": 3.0,
+      "fails": [
+       "GRAIN 8.81 (noisier than the plate)",
+       "EDGE x1"
+      ]
+     },
+     "cut": {
+      "refit": [],
+      "core_px": 15963,
+      "core_bbox_canvas": [
+       1376,
+       1333,
+       1628,
+       1460
+      ]
+     }
+    }
+   },
+   "note": "B2 only (plan 3.3); the hand-towel wheel beside it is unchanged"
+  }
+ },
+ "vanity-vase": {
+  "wheel": {
+   "slot": "vanity-vase",
+   "z": 46,
+   "shadow_z": 45,
+   "default": "vanity-vase-cj-matte-black-pottery-bud-vase-10",
+   "order": [
+    "vanity-vase-cj-matte-black-pottery-bud-vase-10",
+    "vanity-vase-aliexpress-sand-oat-bud-vase-g-series",
+    "vanity-vase-cj-wood-fired-stoneware-bud-vase-12"
+   ],
+   "sets": {
+    "vanity-vase-cj-matte-black-pottery-bud-vase-10": {
+     "products": [
+      {
+       "card_id": "vanity-vase-cj-matte-black-pottery-bud-vase-10",
+       "card": "data/products/bath/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.json",
+       "sku": "CJJJJTJT12606-HQ06",
+       "option": {
+        "other": "hq06"
+       },
+       "role": "bud vase 9.8 x 7 cm"
+      }
+     ],
+     "default": true,
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.png",
+     "layer": "layers/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.png",
+     "shadow": "shadows/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.png",
+     "alpha_px": 10158,
+     "shadow_px": 9133,
+     "bbox_px": [
+      2079,
+      742,
+      2300,
+      939
+     ],
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "vanity-vase-aliexpress-sand-oat-bud-vase-g-series": {
+     "products": [
+      {
+       "card_id": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series",
+       "card": "data/products/bath/vanity-vase/vanity-vase-aliexpress-sand-oat-bud-vase-g-series.json",
+       "sku": "12000045761673321",
+       "option": {
+        "color": "g3"
+       },
+       "role": "bud vase 12.8 x 7.6 cm"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/vanity-vase/vanity-vase-aliexpress-sand-oat-bud-vase-g-series.png",
+     "layer": "layers/vanity-vase/vanity-vase-aliexpress-sand-oat-bud-vase-g-series.png",
+     "shadow": "shadows/vanity-vase/vanity-vase-aliexpress-sand-oat-bud-vase-g-series.png",
+     "alpha_px": 7326,
+     "alpha_255_px": 4692,
+     "shadow_px": 1466,
+     "bbox_px": [
+      2111,
+      730,
+      2278,
+      932
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 960 x 540 crop of the room display composite (canvas [1700, 520, 2660, 1060], sent x2.6667), registered and tone-fitted, cut in code (wr1 tools: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/wm-wr1-bath-vanity-vase-vanity-vase-aliexpress-sand-oat-bud-vase-g-series.json",
+     "registration": {
+      "matches": 309,
+      "inliers": 144,
+      "residual_px_median": 0.839,
+      "residual_px_p90": 1.262,
+      "A": [
+       [
+        0.93021,
+        -0.000357,
+        0.429722
+       ],
+       [
+        0.000224,
+        0.928544,
+        5.73526
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        0.9867,
+        -0.0065
+       ],
+       [
+        0.9943,
+        -0.0043
+       ],
+       [
+        1.0031,
+        -0.0169
+       ]
+      ],
+      "unchanged_share": 0.921,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 3.27
+     },
+     "rnd2": {
+      "pre_changed_px": 15981,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 15980,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 4748,
+      "mean": 14.18,
+      "p99": 131.7
+     },
+     "pasted": {
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 2.289,
+      "grain_ratio": 0.248,
+      "score": 6.0,
+      "fails": [
+       "SHARP 2.29 (sharper than the plate)",
+       "GRAIN 0.25 (smoother)",
+       "CONTACT -24.9 L* (indicative)"
+      ]
+     },
+     "cut": {
+      "refit": [
+       {
+        "piece_bbox": [
+         2090,
+         640,
+         2340,
+         931
+        ],
+        "scale": 0.7236,
+        "from_centre": [
+         2215.0,
+         785.5
+        ],
+        "to_centre": [
+         2195.51,
+         825.31
+        ],
+        "matrix_canvas": [
+         [
+          0.7236,
+          0.0,
+          592.82
+         ],
+         [
+          0.0,
+          0.7236,
+          256.95
+         ]
+        ]
+       }
+      ],
+      "core_px": 7431,
+      "core_bbox_canvas": [
+       2113,
+       730,
+       2279,
+       930
+      ]
+     },
+     "note": "refit x0.724 about the foot (card size); the whole olive branch (filler) the edit drew is in the layer; no wall shadow (the default casts none); QA 2026-12-01: the body cut to its outline (no light rim) and the branch alpha unmixed against the wall (no ghost leaves)"
+    },
+    "vanity-vase-cj-wood-fired-stoneware-bud-vase-12": {
+     "products": [
+      {
+       "card_id": "vanity-vase-cj-wood-fired-stoneware-bud-vase-12",
+       "card": "data/products/bath/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.json",
+       "sku": "CJJJJTJT42385-C",
+       "option": {
+        "style": "c"
+       },
+       "role": "bud vase 11.6 x 8 cm"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
+     "layer": "layers/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
+     "shadow": "shadows/vanity-vase/vanity-vase-cj-wood-fired-stoneware-bud-vase-12.png",
+     "alpha_px": 6823,
+     "alpha_255_px": 4483,
+     "shadow_px": 1138,
+     "bbox_px": [
+      2095,
+      787,
+      2261,
+      938
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 960 x 540 crop of the room display composite (canvas [1700, 520, 2660, 1060], sent x2.6667), registered and tone-fitted, cut in code (wr1 tools: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r1-2026-11-28/wm-wr1-bath-vanity-vase-vanity-vase-cj-wood-fired-stoneware-bud-vase-12.json",
+     "registration": {
+      "matches": 351,
+      "inliers": 150,
+      "residual_px_median": 0.748,
+      "residual_px_p90": 1.323,
+      "A": [
+       [
+        0.929257,
+        0.001626,
+        -0.560844
+       ],
+       [
+        -8.5e-05,
+        0.929988,
+        4.754901
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        0.9846,
+        -0.0073
+       ],
+       [
+        0.9944,
+        -0.0055
+       ],
+       [
+        1.0025,
+        -0.0165
+       ]
+      ],
+      "unchanged_share": 0.981,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 3.49
+     },
+     "rnd2": {
+      "pre_changed_px": 15263,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 15262,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 4385,
+      "mean": 23.75,
+      "p99": 119.2
+     },
+     "pasted": {
+      "edge_rows_x1": 1,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.335,
+      "grain_ratio": 0.638,
+      "score": 4.22,
+      "fails": [
+       "SHARP 1.33 (sharper than the plate)",
+       "GRAIN 0.64 (smoother)",
+       "LIGHT 32 deg (indicative)",
+       "CONTACT -49.0 L* (indicative)",
+       "EDGE x1"
+      ]
+     },
+     "cut": {
+      "refit": [
+       {
+        "piece_bbox": [
+         2080,
+         735,
+         2310,
+         936
+        ],
+        "scale": 0.7813,
+        "from_centre": [
+         2195.0,
+         835.5
+        ],
+        "to_centre": [
+         2182.43,
+         857.09
+        ],
+        "matrix_canvas": [
+         [
+          0.7813,
+          0.0,
+          467.4
+         ],
+         [
+          0.0,
+          0.7813,
+          204.28
+         ]
+        ]
+       }
+      ],
+      "core_px": 6591,
+      "core_bbox_canvas": [
+       2097,
+       787,
+       2262,
+       936
+      ]
+     },
+     "note": "refit x0.781 about the foot (card size); the whole olive branch (filler) is in the layer; no wall shadow; black toe to the plate p0.5; QA 2026-12-01: the body cut to its outline (no light rim) and the branch alpha unmixed against the wall (no ghost leaves)"
+    }
+   },
+   "note": "B2 only"
+  }
+ },
+ "wheels_r1": {
+  "date": "2026-11-28",
+  "brief": "briefs/wm-wheels-round1-2026-11-28.md",
+  "plan": "docs/proposals/wm-wheels-plan-2026-11-28.md",
+  "status": "not QA'd; HD_PUBLIC=0 only (rule 7)",
+  "previous": "manifest-fb16.json",
+  "how": "per slot: `<slot>.wheel` (order, default, sets: layer, shadow; M0-W's cushions.wheel format) and the same under `wheels.<slot>`; the defaults are the frame's own rows (unchanged); several wheels compose together (each option changes only its own slot's region, RND2)",
+  "lights": null,
+  "grade": "FB16 room: the edits were sent from the display composite (the frame grade and the glows), tone-fitted to it, then taken back to pre-grade (the glows unscreened, the grade inverted, fb16.inv_grade) before the cut: the engine grades the stack as before",
+  "jobs": "assets/prompts/wm-wheels-r1-2026-11-28/jobs.json",
+  "qa_sheet": "scratch only (wr1/rooms/bath/qa-sheet-bath-r1.jpg)",
+  "studio": "assets/renders/wheel-studio/warm-modern/manifest.json",
+  "dropped": [],
+  "notes": [
+   "bath-towels Milky White and Honeycomb Coffee: the edit redrew the folded stack on the shelf; cut with a relight-invariant ratio mask and reveal (the default stack's edge pixels that the new stack no longer covers come from the edit)",
+   "vanity-vase G3 and wood-fired C: the edits drew them about 1.38x and 1.28x their card heights (12.8 and 11.6 cm, by the default black vase's 9.8 cm at about 8.6 px/cm); refit in code x0.724 and x0.781 about the foot, before the solve; the whole olive branch the edit drew is in the layer (green-leaf mask, tools/branchmask.py); the edit's wall shadows of the branch are left out (grey smudges at x2-x3; the default casts none)",
+   "studio: the default black vase is the in-room SKU HQ06 (nano-banana-2 1K: flux-2 drew an egg); the brown towel's still looks down on it more steeply than the others (r1 ran off the frame)",
+   "QA 2026-12-01 (QW1 vanity-vase): re-cut in code, 0 tokens: the wood-fired body to its own outline (tools/tightmask.py: the edit differs from the room by dE76 > 6; G3, a light vase on a light wall: its snapped body eroded 1 px), the pale ghost leaves left out, and the branch's alpha unmixed by darkness against the room behind it (tools/leafalpha.py)"
+  ]
+ },
+ "shower-dispensers": {
+  "wheel": {
+   "slot": "shower-dispensers",
+   "z": 14,
+   "shadow_z": 13,
+   "default": "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle",
+   "order": [
+    "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle",
+    "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3",
+    "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3"
+   ],
+   "sets": {
+    "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle": {
+     "products": [
+      {
+       "card_id": "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle",
+       "card": "data/products/bath/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.json",
+       "sku": "CJYD301460604DW",
+       "option": {
+        "other": "striped-bottle"
+       },
+       "role": "the niche set of 3 ribbed sand bottles, 7.5 x 16.5 cm (CJYD301460604DW x 3)"
+      }
+     ],
+     "default": true,
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
+     "layer": "layers/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
+     "shadow": "shadows/shower-dispensers/shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle.png",
+     "alpha_px": 7949,
+     "shadow_px": 5595,
+     "bbox_px": [
+      951,
+      673,
+      1085,
+      765
+     ],
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3": {
+     "products": [
+      {
+       "card_id": "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3",
+       "card": "data/products/bath/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.json",
+       "sku": "12000055889954680",
+       "option": {
+        "style": "a"
+       },
+       "role": "a set of 3 sand coarse-pottery cylinder pump bottles, 7.3 x 17 cm, 350 ml (SKU A x 3, sold as a set of 3)"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.png",
+     "layer": "layers/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.png",
+     "shadow": "shadows/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.png",
+     "alpha_px": 6271,
+     "alpha_255_px": 6271,
+     "shadow_px": 3930,
+     "bbox_px": [
+      961,
+      681,
+      1069,
+      759
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 960 x 540 crop of the room display composite (canvas [540, 430, 1500, 970], sent x2.6667), registered and tone-fitted, cut in code (assets/renders/tools/wheel: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/wm-wr2-bath-shower-dispensers-shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.json",
+     "registration": {
+      "matches": 232,
+      "inliers": 119,
+      "residual_px_median": 0.628,
+      "residual_px_p90": 1.132,
+      "A": [
+       [
+        0.929849,
+        -0.000205,
+        0.239173
+       ],
+       [
+        -0.000139,
+        0.930131,
+        5.958978
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        1.0121,
+        -0.0255
+       ],
+       [
+        1.008,
+        -0.0075
+       ],
+       [
+        1.0142,
+        -0.0097
+       ]
+      ],
+      "unchanged_share": 0.963,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 3.48
+     },
+     "rnd2": {
+      "pre_changed_px": 11018,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 11017,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 5195,
+      "mean": 35.57,
+      "p99": 126.3
+     },
+     "pasted": {
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.042,
+      "grain_ratio": 0.794,
+      "score": 1.23,
+      "fails": [
+       "GRAIN 0.79 (smoother)",
+       "LIGHT 129 deg (indicative)",
+       "CONTACT 4.8 L* (indicative)"
+      ]
+     },
+     "cut": {
+      "refit": [
+       {
+        "piece_bbox": [
+         940,
+         647,
+         1094,
+         759
+        ],
+        "scale": 0.702,
+        "from_centre": [
+         1017.0,
+         703.0
+        ],
+        "to_centre": [
+         1014.69,
+         719.68
+        ],
+        "matrix_canvas": [
+         [
+          0.702,
+          0.0,
+          300.72
+         ],
+         [
+          0.0,
+          0.702,
+          226.15
+         ]
+        ]
+       }
+      ],
+      "core_px": 6271,
+      "core_bbox_canvas": [
+       961,
+       681,
+       1069,
+       759
+      ]
+     },
+     "note": "refit to the card in code x0.702 (17 cm = 79 px at 4.667 px/cm) about the contact line; black toe to the plate p0.5"
+    },
+    "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3": {
+     "products": [
+      {
+       "card_id": "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3",
+       "card": "data/products/bath/shower-dispensers/shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3.json",
+       "sku": "CJYD200489403CX",
+       "option": {
+        "other": "light-brown"
+       },
+       "role": "a set of 3 tapered ribbed terracotta pump bottles, light brown, 7.8 x 18 cm, 400 ml (CJYD200489403CX x 3, sold as a set of 3)"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "layers/shower-dispensers/shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3.png",
+     "shadow": "shadows/shower-dispensers/shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3.png",
+     "alpha_px": 6846,
+     "alpha_255_px": 6846,
+     "shadow_px": 4246,
+     "bbox_px": [
+      959,
+      676,
+      1071,
+      759
+     ],
+     "source": "nano-banana-2 2K in-context edit of a 960 x 540 crop of the room display composite (canvas [540, 430, 1500, 970], sent x2.6667), registered and tone-fitted, cut in code (assets/renders/tools/wheel: edit.py, polycut.py)",
+     "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/wm-wr2-bath-shower-dispensers-shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3.json",
+     "registration": {
+      "matches": 232,
+      "inliers": 106,
+      "residual_px_median": 0.764,
+      "residual_px_p90": 1.317,
+      "A": [
+       [
+        0.93031,
+        0.000106,
+        -0.306785
+       ],
+       [
+        0.0001,
+        0.930014,
+        5.504457
+       ]
+      ],
+      "tone_gain_offset": [
+       [
+        1.0083,
+        -0.0144
+       ],
+       [
+        1.0209,
+        -0.0137
+       ],
+       [
+        1.0219,
+        -0.0179
+       ]
+      ],
+      "unchanged_share": 0.957,
+      "returned_px": [
+       2752,
+       1536
+      ],
+      "mean_abs_diff_unchanged": 3.38
+     },
+     "rnd2": {
+      "pre_changed_px": 11105,
+      "pre_changed_outside_regions_px": 0,
+      "disp_changed_px": 11101,
+      "disp_changed_outside_regions_px": 0,
+      "hide_option_changed_outside_its_region_px": 0
+     },
+     "fidelity_to_edit_core": {
+      "px": 5554,
+      "mean": 34.18,
+      "p99": 119.8
+     },
+     "pasted": {
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.92,
+      "grain_ratio": 1.737,
+      "score": 1.78,
+      "fails": [
+       "GRAIN 1.74 (noisier than the plate)",
+       "CONTACT 3.2 L* (indicative)"
+      ]
+     },
+     "cut": {
+      "refit": [
+       {
+        "piece_bbox": [
+         931,
+         638,
+         1095,
+         759
+        ],
+        "scale": 0.6885,
+        "from_centre": [
+         1013.0,
+         698.5
+        ],
+        "to_centre": [
+         1015.09,
+         717.35
+        ],
+        "matrix_canvas": [
+         [
+          0.6885,
+          0.0,
+          317.61
+         ],
+         [
+          0.0,
+          0.6885,
+          236.42
+         ]
+        ]
+       }
+      ],
+      "core_px": 6846,
+      "core_bbox_canvas": [
+       959,
+       676,
+       1071,
+       759
+      ]
+     },
+     "note": "refit to the card in code x0.6885 (18 cm = 84 px at the default's 77 px / 16.5 cm) about the contact line, the row centred on the default's; black toe to the plate p0.5 (L* < 16); no studio still: two text-only takes failed (straight with a disc collar; too squat by 18-22%). HIDE until its still passes and the B1 layer exists (an `option` row in studio-exclude.json, frontend-dev): B1 has no terracotta option (its edit copied the SKU photo)"
+    }
+   },
+   "note": "3 options in B2; the terracotta hidden until its still and the B1 layer exist"
+  }
+ },
+ "wheels_r2": {
+  "date": "2026-12-02",
+  "brief": "briefs/wm-wheels-r2-batch3-bath-2026-12-02.md",
+  "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md",
+  "status": "not QA'd; HD_PUBLIC=0 only (rule 7)",
+  "previous": "manifest-wheels-r1.json",
+  "how": "per slot: `<slot>.wheel` (order, default, sets: layer, shadow; M0-W's cushions.wheel format) and the same under `wheels.<slot>`; the defaults are the frame's own rows (unchanged); several wheels compose together (each option changes only its own slot's region, RND2)",
+  "lights": null,
+  "grade": "FB16 room: the edit was sent from the display composite (the frame grade and the glows), tone-fitted to it, then taken back to pre-grade (glows unscreened, the grade inverted) before the cut; the engine grades the stack as before",
+  "jobs": "assets/prompts/wm-wheels-r2-2026-12-01/jobs.json",
+  "qa_sheet": "scratch only (render-agent scratchpad wr2/qa-b3/b2-shower-dispensers.jpg)",
+  "studio": "assets/renders/wheel-studio/warm-modern/manifest.json",
+  "dropped": [],
+  "notes": [
+   "batch 3 of round 2 (FB37), the bath B2: shower-dispensers, a new 3-option wheel; the same option ids as B1 (MOCK14 keeps the choice B2 <-> B1)",
+   "the terracotta option is in this manifest but must stay hidden (studio-exclude `option` row) until its studio still passes and the B1 terracotta layer exists: B1 is a half wheel (default + pot) for now",
+   "refit to the card in code (the edits drew the row about 1.4x): px/cm from the default row (alpha > 127: 77 px for 16.5 cm, 4.667 px/cm): the pot 79 px (17 cm, x0.702), the terracotta 84 px (18 cm, x0.6885), about the contact line y 759, the row centred on the default's body centre x 1017.5; one scale for the row (the edit's right bottle a little larger, as in the default: the camera)",
+   "cut with a colour mask (a* and dark pumps) filled per bottle and clipped at the niche wall strip, reveal off (the plate under the default is the clean niche), fringe 0-1 px, influence 12 px; black toe to the plate p0.5 (L* < 16) on both",
+   "the wheel region does not meet another wheel (bath-towels, vanity-vase: 0 px in all 6 option pairs), so each option alone covers every combination",
+   "the in-room edits were sent before the coordinator method change of 2026-12-02 (no supplier photo as an in-room reference; our own still only): their references were the SKU photos by supplier URL. Checked after the change: pixcheck no copy at x1 and x3 of each published layer and on the raw nano return of each (max 7 inliers, hf NCC <= 0.104)"
+  ]
+ }
+}

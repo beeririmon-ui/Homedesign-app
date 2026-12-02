@@ -36,8 +36,9 @@ const living = room('living-room');
 describe('MOCK7: the living room is M0-W', () => {
   it('built from the new folder by the rooms’ tool, with its own camera (35 mm at 1.05 m)', () => {
     expect(frames.living_room).toBe('living-room-m0w');
-    // MOCK8: the fix1 stack with the cushion wheel, set B with the muslin Pecan throw (layers/manifest-wheel-pecan.json)
-    expect(living.source).toBe('wm-living-room-m0w-fb13-wheel-pecan-2026-11-26');
+    // MOCK8: the fix1 stack with the cushion wheel, set B with the muslin Pecan throw (layers/manifest-wheel-pecan.json);
+    // MOCK15: its fix2 (layers/manifest-wheel-pecan-fix2.json: sets A and C without set B's strip at the new bowls' rim)
+    expect(living.source).toBe('wm-living-room-m0w-fb13-wheel-pecan-2026-11-26-fix2');
     expect(living.frame).toBe('M0-W');
     expect(living.camera.loc).toEqual([0.95, 5.55, 1.05]);
     expect(living.camera.yaw_deg_left).toBe(14);
@@ -72,9 +73,9 @@ describe('MOCK7: the living room is M0-W', () => {
     expect(table.options[0]!.price_agorot).toBeNull();
     expect(living.sample).toBe('cushions');
     expect(living.slots.find((s) => s.id === 'cushions')!.options).toHaveLength(3);
-    // MOCK13 (FB32): the wheels of round 1 (manifest-wheels-r1.json, one line in the config): the pendant, the vase and
-    // the accent sconces, three options each, beside the cushions
-    const wheels = ['cushions', 'accent-sconces', 'vase', 'pendant'];
+    // MOCK13 (FB32): the wheels of round 1 (manifest-wheels-r1.json): the pendant, the vase and the accent sconces, three
+    // options each, beside the cushions; MOCK15: round 2 batch 1 (manifest-wheels-r2.json): the bowl and the candle holders
+    const wheels = ['cushions', 'accent-sconces', 'vase', 'pendant', 'bowl', 'candle-holders'];
     expect([...(living.wheels ?? [])].sort()).toEqual([...wheels].sort());
     // MOCK13.1: three options each, but an option tools/studio-exclude.json hides (QA failed its layer in the room)
     const hidden = read<{ exclude: { option?: string }[] }>('../../tools/studio-exclude.json').exclude.flatMap((x) => (x.option ? [x.option] : []));
@@ -86,7 +87,7 @@ describe('MOCK7: the living room is M0-W', () => {
 
   it('nothing of the old room: no phase 2 file, and the pin is M0-W’s', () => {
     const pin = read<{ manifest: string; hash: string; files: Record<string, string> }>('../../tools/tour/living-room.pin.json');
-    expect(pin.manifest).toBe('assets/renders/living-room/warm-modern/fb13-2026-11-25/layers/manifest-wheel-pecan.json');
+    expect(pin.manifest).toBe('assets/renders/living-room/warm-modern/fb13-2026-11-25/layers/manifest-wheel-pecan-fix2.json');
     expect(pin.hash).toBe('sha256');
     expect(Object.keys(pin.files).every((f) => f.startsWith('assets/renders/living-room/warm-modern/fb13-2026-11-25/'))).toBe(true);
     const text = JSON.stringify(living);

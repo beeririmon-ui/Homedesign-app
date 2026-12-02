@@ -1,6 +1,6 @@
 {
-  "note": "MOCK13.1 (2026-12-01): studio stills the site never shows, in any build (the Artifact, dist-share, the site), until they are shot again: QA docs/qa/qa-wheels-r1-stills-2026-12-01.json failed them, and more copies of supplier photos were found after it. The floor lamp, the cement planter and the dining pumpkin pendant were shot again (or matted) and are back. MOCK13.2 (2026-12-01, QA reshoot_2026_12_01): the reed diffuser, the toothbrush cup and the pen cup (mirrored, RSH-L1) were shot again from text alone and are back; the candle cup and the floor vase failed again and stay. The living-room charcoal vase's re-edit passed QA (2026-12-01): its `option` line is gone and the wheel has its three options again. A `still` line is `<room>/<slot>/<variant>` of assets/renders/wheel-studio/<style>/manifest.json; read by tools/make-tour-room.ts before it picks any product's still, so the product falls back to its clean name tile (and no other room borrows it). An `option` line (`<room>/<slot>/<product>`) hides a wheel option QA failed in the room itself (its layer shows another product): never composed or offered, the wheel keeps its others. A still shot again, or a layer edited again, comes back by removing its line; a line that names no still of the manifest stops the build (a typo must not let a still through). Prints are a rule of their own (PR1): every print or wall-art still sits on its own sheets (`studio-prints`), which the share build (HD_SHARE=1) never ships.",
-  "qa": "docs/qa/qa-wheels-r1-stills-2026-12-01.json",
+  "note": "MOCK13.1 (2026-12-01): studio stills the site never shows, in any build (the Artifact, dist-share, the site), until they are shot again: QA docs/qa/qa-wheels-r1-stills-2026-12-01.json failed them, and more copies of supplier photos were found after it. The floor lamp, the cement planter and the dining pumpkin pendant were shot again (or matted) and are back. MOCK13.2 (2026-12-01, QA reshoot_2026_12_01): the reed diffuser, the toothbrush cup and the pen cup (mirrored, RSH-L1) were shot again from text alone and are back; the candle cup and the floor vase failed again and stay. The living-room charcoal vase's re-edit passed QA (2026-12-01): its `option` line is gone and the wheel has its three options again. A `still` line is `<room>/<slot>/<variant>` of assets/renders/wheel-studio/<style>/manifest.json; read by tools/make-tour-room.ts before it picks any product's still, so the product falls back to its clean name tile (and no other room borrows it). An `option` line (`<room>/<slot>/<product>`) hides a wheel option QA failed in the room itself (its layer shows another product): never composed or offered, the wheel keeps its others. A still shot again, or a layer edited again, comes back by removing its line; a line that names no still of the manifest stops the build (a typo must not let a still through). Prints are a rule of their own (PR1): every print or wall-art still sits on its own sheets (`studio-prints`), which the share build (HD_SHARE=1) never ships. MOCK15 (2026-12-02, QA docs/qa/qa-r2-batch1-2026-12-02.json and qa-r2-batch2-2026-12-02.json): the RS2 re-shoots of the magazine holder, the open-shelf jars, the faceted desk vase and the floor vase passed (minor, R2B1-L1 to L4) and the candle cup's x1.07 vertical fit passed (R2B1-L5): their lines are gone. The stone desk organizer stays (18% short; no supplier pixels), and the bin (not re-shot). Round 2 batch 1 in the living room: the ceramic pedestal tray is out (`still` and `option`), and the swirl bowl's r2 still (a flat dish) is out, so the bowl shows by name.",
+  "qa": ["docs/qa/qa-wheels-r1-stills-2026-12-01.json", "docs/qa/qa-r2-batch1-2026-12-02.json", "docs/qa/qa-r2-batch2-2026-12-02.json"],
   "exclude": [
     {
       "still": "work/framed-art/framed-art-aliexpress-misty-landscape-386242-work-08-30x40",
@@ -15,27 +15,11 @@
       "why": "supplier pixels: the listing print itself; a frame that is not sold"
     },
     {
-      "still": "living-room/magazine-holder/magazine-holder-cj-gunmetal-leather-strap",
-      "why": "supplier pixels: the SKU photo on a new backdrop"
-    },
-    {
-      "still": "dining/floor-vase/floor-vase-cj-wabi-sabi-floor-vase-white",
-      "why": "supplier pixels: the SKU photo on a new backdrop"
-    },
-    {
       "still": "bath/bin/bin-cj-bent-walnut-round-swing-lid",
       "why": "supplier pixels: the SKU photo on a new backdrop"
     },
     {
-      "still": "bath/candle/candle-cj-ribbed-matte-ceramic-candle-cup-9",
-      "why": "sold empty, shown with wax and a wick"
-    },
-    {
       "still": "master/framed-art/framed-art-aliexpress-japandi-bare-branch-70x100-776445",
-      "why": "supplier pixels: a copy of the supplier photo (found after QA, the coordinator, 2026-12-01)"
-    },
-    {
-      "still": "master/open-shelf-ceramics/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
       "why": "supplier pixels: a copy of the supplier photo (found after QA, the coordinator, 2026-12-01)"
     },
     {
@@ -43,12 +27,20 @@
       "why": "supplier pixels: a copy of the supplier photo (found after QA, the coordinator, 2026-12-01)"
     },
     {
-      "still": "work/desk-vase/desk-vase-cj-faceted-cream",
-      "why": "supplier pixels: a copy of the supplier photo (found after QA, the coordinator, 2026-12-01)"
+      "still": "work/desk-organizer/desk-organizer-cj-cave-stone-pen-cup-8x11",
+      "why": "18% short (aspect 1.13 against 1.375)"
     },
     {
-      "still": "work/desk-organizer/desk-organizer-cj-cave-stone-pen-cup-8x11",
-      "why": "supplier pixels: a copy of the supplier photo (found after QA, the coordinator, 2026-12-01)"
+      "still": "living-room/candle-holders/candle-holders-cj-ceramic-pedestal-tray",
+      "why": "one ball handle on the front tray; the SKU has two per tray (QA R2 batch 1, 2026-12-02)"
+    },
+    {
+      "still": "living-room/bowl/bowl-cj-speckled-ivory-wide-bowl-21",
+      "why": "a flat dish on a wide foot, not the SKU's wide cone on a small foot; contradicts its own room layer (QA R2 batch 1; the re-shoot failed, batch 2, 2026-12-02): the swirl bowl shows by name"
+    },
+    {
+      "option": "living-room/candle-holders/candle-holders-cj-ceramic-pedestal-tray",
+      "why": "the tray about 19% under the card height; fails the render-agent's own gate (QA R2 batch 1, 2026-12-02)"
     }
   ]
 }
