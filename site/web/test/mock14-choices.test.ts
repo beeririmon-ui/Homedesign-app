@@ -86,6 +86,18 @@ describe('MOCK14: the choice persists across the frames of a room', () => {
     expect(walk(memD2, D2, {}, D1)['framed-art'], 'back in D1: the 08 again').toBe(2);
   });
 
+  it('MOCK16: the bath’s built round-2 wheel: the coarse pottery chosen in B2 is what B1’s niche shows, and back', () => {
+    // QA R2 batch 3 (docs/qa/qa-r2-batch3-2026-12-02.json): the default and the pottery in both frames; the terracotta
+    // hidden (an `option` line in tools/studio-exclude.json), so B2 offers nothing B1 cannot show
+    const pot = 'shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3';
+    const [B2, B1] = [slotsOf(b2), slotsOf(b1)];
+    expect(variants(B2, 'shower-dispensers')).toEqual(['shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle', pot]);
+    expect(variants(B1, 'shower-dispensers')).toEqual(variants(B2, 'shower-dispensers'));
+    const mem: Choices = new Map();
+    expect(walk(mem, B2, { 'shower-dispensers': 2 }, B1)['shower-dispensers']).toBe(2);
+    expect(walk(mem, B1, {}, B2)['shower-dispensers']).toBe(2);
+  });
+
   it('a room with no memory opens on its defaults', () => {
     expect(Object.values(openWith(undefined, slotsOf(mb0))).every((p) => p === 1)).toBe(true);
     expect(Object.values(openWith(new Map(), slotsOf(d2))).every((p) => p === 1)).toBe(true);

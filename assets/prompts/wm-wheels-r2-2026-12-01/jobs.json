@@ -5,14 +5,15 @@
  "decision": "FB37 (2026-12-01): round 2 of the wheels, cap 19,500 (STILLS-RS2's 2,800 is a separate ledger: assets/prompts/wm-stills-2026-11-28/jobs.json, budget rs2). Batch 1 (living room, M0-W): estimate 2,240, cap 2,800",
  "estimate_tool": "var2_estimate_cost (2026-12-01): nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50",
  "cap": 19500,
- "tokens_total": 6250,
+ "tokens_total": 8050,
  "by_room": {
   "living": 2300,
   "dining": 1300,
-  "bath": 2650
+  "bath": 2650,
+  "master": 1800
  },
  "by_budget": {
-  "r2": 6250
+  "r2": 8050
  },
  "jobs": [
   {
@@ -397,6 +398,216 @@
    "date": "2026-12-02",
    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-01b2361763336a8d88d902bf740c5822-1796182606867-151b3541.png",
    "verdict": "USED: the pot still matte"
+  },
+  {
+   "key": "wm-wr2-mb-upload-still-dome",
+   "room": "master",
+   "frame": "MB1",
+   "slot": "bedside-sconces",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "pid": null,
+   "why": "image 2 (the only product reference) for the MB1 bedside-sconces dome edit: OUR studio still assets/renders/wheel-studio/warm-modern/master/bedside-sconces/wall-sconce-cj-travertine-dome-15-alt.png (round 1, passed its gate), never a SKU photo (coordinator 2026-12-02)",
+   "state": "uploaded (PUT 200, 1,031,056 bytes)",
+   "budget": "r2",
+   "batch": 4,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/71395570-8c42-4283-902b-5e8e87d2ed89.png",
+   "verdict": "USED: image 2 of the edit",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-mb-upload-still-disc",
+   "room": "master",
+   "frame": "MB1",
+   "slot": "bedside-sconces",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "pid": null,
+   "why": "image 2 (the only product reference) for the MB1 bedside-sconces disc edit: OUR studio still assets/renders/wheel-studio/warm-modern/master/bedside-sconces/wall-sconce-cj-travertine-disc-25.png (round 1, passed its gate), never a SKU photo (coordinator 2026-12-02)",
+   "state": "uploaded (PUT 200, 1,008,803 bytes)",
+   "budget": "r2",
+   "batch": 4,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/01c9d456-29a7-444f-92c7-358e4f0227cc.png",
+   "verdict": "USED: image 2 of the edit",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-mb-upload-still-jar",
+   "room": "master",
+   "frame": "MB1",
+   "slot": "sill-vase",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "pid": null,
+   "why": "image 2 (the only product reference) for the MB1 sill-vase jar edit: OUR studio still assets/renders/wheel-studio/warm-modern/master/sill-vase/vase-cj-black-matte-stoneware-jar-30-style4.png (round 1, passed its gate), never a SKU photo (coordinator 2026-12-02)",
+   "state": "uploaded (PUT 200, 1,047,242 bytes)",
+   "budget": "r2",
+   "batch": 4,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/a536b42c-0426-4ece-aa79-6e60e4f6974d.png",
+   "verdict": "USED: image 2 of the edit",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-mb-upload-still-clay",
+   "room": "master",
+   "frame": "MB1",
+   "slot": "sill-vase",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "pid": null,
+   "why": "image 2 (the only product reference) for the MB1 sill-vase clay edit: OUR studio still assets/renders/wheel-studio/warm-modern/master/sill-vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l.png (round 1, passed its gate), never a SKU photo (coordinator 2026-12-02)",
+   "state": "uploaded (PUT 200, 941,977 bytes)",
+   "budget": "r2",
+   "batch": 4,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/44c59df5-4948-4af9-9398-7f2940bd9b27.png",
+   "verdict": "USED: image 2 of the edit",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-mb-upload-mb1-sc-crop",
+   "room": "master",
+   "frame": "MB1",
+   "slot": "bedside-sconces",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "pid": null,
+   "why": "image 1 for both MB1 bedside-sconces edits: the crop of the MB1 display composite [760, 180, 2040, 900] (send/mb1-sc-dome.png, sha256 bee5c16c...)",
+   "state": "uploaded (PUT 200, 3,522,539 bytes)",
+   "budget": "r2",
+   "batch": 4,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/1dbcbb8a-ce63-496e-94b5-9aa53c9032e4.png",
+   "verdict": "USED: image 1 of the edits",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-mb-upload-mb1-sv-crop",
+   "room": "master",
+   "frame": "MB1",
+   "slot": "sill-vase",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "pid": null,
+   "why": "image 1 for both MB1 sill-vase edits: the crop of the MB1 display composite [245, 390, 1205, 930] (send/mb1-sv-jar.png, sha256 573e6c6e...)",
+   "state": "uploaded (PUT 200, 2,860,735 bytes)",
+   "budget": "r2",
+   "batch": 4,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/8c0f7a46-92d7-4920-9c6f-11d9c1d2a907.png",
+   "verdict": "USED: image 1 of the edits",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-mb-sc-mb1-dome-e1",
+   "room": "master",
+   "frame": "MB1",
+   "slot": "bedside-sconces",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "c364e33c-cbd1-4a5d-9f30-618ea9ceba83",
+   "why": "MB1 continuing MB0's bedside-sconces wheel (plan 3.3): the option wall-sconce-cj-travertine-dome-15-alt in place of both default lamps (rows east and west, one edit); crop [760,180,2040,900] x2.0 (sha256 bee5c16c...); image 2 = OUR studio still (round 1), no SKU photo; prompt wr2/prompts/bed-b4.json#edit-mb1-dome; priced 400; forecast before send: 0 spent + 3,700 planned (3 stills 750, 3 mattes 150, 7 edits 2,800) + 25% = 4,625 of 4,700",
+   "state": "sent (400 charged), completed",
+   "budget": "r2",
+   "batch": 4,
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/1dbcbb8a-ce63-496e-94b5-9aa53c9032e4.png",
+   "refs": [
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/71395570-8c42-4283-902b-5e8e87d2ed89.png"
+   ],
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-5dc2261c8cbd0879a4c5fd932b027e35-0-1796188046045-ad47f28e.jpg"
+  },
+  {
+   "key": "wm-wr2-mb-sc-mb1-disc-e1",
+   "room": "master",
+   "frame": "MB1",
+   "slot": "bedside-sconces",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "c0899cd4-161c-44c1-9de8-151404b18c1f",
+   "why": "MB1 continuing MB0's bedside-sconces wheel (plan 3.3): the option wall-sconce-cj-travertine-disc-25 in place of both default lamps (rows east and west, one edit); the same crop and upload as the dome; image 2 = OUR studio still (round 1), no SKU photo; prompt wr2/prompts/bed-b4.json#edit-mb1-disc; priced 400; forecast before send: 400 spent + 3,300 planned + 25% = 4,525 of 4,700",
+   "state": "sent (400 charged), completed",
+   "budget": "r2",
+   "batch": 4,
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/1dbcbb8a-ce63-496e-94b5-9aa53c9032e4.png",
+   "refs": [
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/01c9d456-29a7-444f-92c7-358e4f0227cc.png"
+   ],
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-72c1addb6b04d748e09801e9799f48a7-0-1796188187168-f6710378.jpg"
+  },
+  {
+   "key": "wm-wr2-st-mb-bedding-natural-t2i-r1",
+   "room": "master",
+   "slot": "bedding",
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "600ebfac-5bfa-41aa-bd61-979607fe498d",
+   "why": "the studio still of the bedding default bedding-cj-washed-linen-natural-set (missing: shown by a room crop; plan 3.1 row 8): the folded set (duvet cover, flat sheet, pillowcase pair) as a stepped pile, text only (no image input; studio-stills 2); prompt wr2/prompts/bed-b4.json#still-natural; priced 250; forecast before send: 800 spent + 2,900 planned + 25% = 4,425 of 4,700; the dE00 gate passed first (b4/gate4.json)",
+   "state": "sent (250 charged), completed",
+   "budget": "r2",
+   "batch": 4,
+   "input": "none (text only)",
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-ec15c0430bc1104d3c8da73f905766a5-0-1796188248492-15e2a1b5.jpg"
+  },
+  {
+   "key": "wm-wr2-st-mb-bedding-khaki-t2i-r1",
+   "room": "master",
+   "slot": "bedding",
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "c3ad7dd5-53c1-42ed-b1f7-031961700f03",
+   "why": "the studio still of the bedding option bedding-cj-washed-cotton-khaki-set-220x240 (plan 3.1 row 8), needed first: it is the only reference allowed for the MB0 and MB1 khaki edits; the folded set (duvet cover with its coconut buttons, fitted sheet, pillowcase pair), text only; prompt wr2/prompts/bed-b4.json#still-khaki; priced 250; forecast before send: 1,050 spent + 2,650 planned + 25% = 4,363 of 4,700",
+   "state": "sent (250 charged), completed",
+   "budget": "r2",
+   "batch": 4,
+   "input": "none (text only)",
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-aa5ccdfa5159342e79325920b2a4b1c6-0-1796188319048-938b825b.jpg"
+  },
+  {
+   "key": "wm-wr2-st-mb-bedding-natural-matte",
+   "room": "master",
+   "slot": "bedding",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "3b11840d-2277-40cd-93b5-a059fca837b0",
+   "why": "the matte of the natural bedding still take 1 (600ebfac): the code matte left a ragged top edge; priced 50; forecast before send: 1,300 spent + 100 (2 mattes) + 2,300 planned (2 sill-vase edits, 2 bedding edits, the basket still, matte and edit) + 25% = 4,275 of 4,700",
+   "state": "sent (50 charged), waiting",
+   "budget": "r2",
+   "batch": 4,
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-ec15c0430bc1104d3c8da73f905766a5-0-1796188248492-15e2a1b5.jpg",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-st-mb-bedding-khaki-matte",
+   "room": "master",
+   "slot": "bedding",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "5392f674-0bc2-4900-af2d-0e2ce57b4c20",
+   "why": "the matte of the khaki bedding still take 1 (c3ad7dd5): the code matte left a ragged top edge; priced 50; forecast before send: 1,300 spent + 100 (2 mattes) + 2,300 planned (2 sill-vase edits, 2 bedding edits, the basket still, matte and edit) + 25% = 4,275 of 4,700",
+   "state": "sent (50 charged), waiting",
+   "budget": "r2",
+   "batch": 4,
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-aa5ccdfa5159342e79325920b2a4b1c6-0-1796188319048-938b825b.jpg",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-mb-sv-mb1-jar-e1",
+   "room": "master",
+   "frame": "MB1",
+   "slot": "sill-vase",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "3a87b6d7-bcbf-42ed-9f1d-cdccde899ced",
+   "why": "MB1 continuing MB0's sill-vase wheel (plan 3.3): the option vase-cj-black-matte-stoneware-jar-30-style4 in place of the default; crop [245,390,1205,930] x2.6667 (sha256 573e6c6e...); image 2 = OUR studio still (round 1), no SKU photo; prompt wr2/prompts/bed-b4.json#edit-mb1-jar; priced 400; forecast before send: 1,400 spent + 2,300 planned + 25% = 4,275 of 4,700",
+   "state": "sent (400 charged), waiting",
+   "budget": "r2",
+   "batch": 4,
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/8c0f7a46-92d7-4920-9c6f-11d9c1d2a907.png",
+   "refs": [
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/a536b42c-0426-4ece-aa79-6e60e4f6974d.png"
+   ],
+   "date": "2026-12-02"
   }
  ],
  "reconciled_2026_12_02": {
@@ -427,7 +638,8 @@
  "by_batch": {
   "1": 2300,
   "2": 1300,
-  "3": 2650
+  "3": 2650,
+  "4": 1800
  },
  "reconciled_2026_12_02_resume2": {
   "date": "2026-12-02",
@@ -456,5 +668,14 @@
   "free_calls": "also sent at 0 tokens (not jobs): var2_estimate_cost before each paid call (9), var2_get_image_result / var2_get_results status checks (8), and the two request_upload calls logged above",
   "method_change": "coordinator, 2026-12-02 (after the D1 lava finding): no supplier SKU photo as an input or reference to an in-room edit (our clean still only; the option waits without one); pixcheck on a x3 upscale of each layer as well as x1; batch-3 edits already sent with SKU references re-checked: B1 terracotta COPY on its raw return (failed, not published), the other three no copy",
   "outcome": "B2: shower-dispensers 3 options (default, pot, terracotta; the terracotta to stay hidden); B1: a half wheel (default, pot). Stills: the pot passed (take 2); the terracotta failed twice (not retried)"
+ },
+ "batch4": {
+  "brief": "briefs/wm-wheels-r2-batch4-bedroom-2026-12-02.md",
+  "room": "master (MB0, MB1)",
+  "estimate": 3760,
+  "cap": 4700,
+  "rows": "plan 3.1 rows 8 and 10, 3.3 (MB1) and 3.4: bedding, a half wheel in MB0 and MB1 (2 stills, 2 edits, behind the dE00 gate); MB1 continuing MB0's wheels (bedside-sconces as rows, sill-vase: 4 edits; the throw in code); bench-basket, a half wheel in MB1 (1 still shared with the work room, 1 edit); prints out (PRINT-PX waits for PR1)",
+  "method": "no supplier SKU photo as an input or reference to var2 (coordinator 2026-12-02): our studio still first, passing its gate, then the in-room edit with our still as the only product reference; pixcheck at x1, on a x3 crop and on the raw return",
+  "tokens": 1800
  }
 }
