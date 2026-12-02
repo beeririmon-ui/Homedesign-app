@@ -1,7 +1,7 @@
 # Brief: wheels round 2, batch 7, the work room W0 (render-agent, 2026-12-02)
 
 ## The approval
-FB37: round 2 at 19,500. After batch 4, 9,950 is spent; batches 5–6 are capped at 1,000 each.
+FB37: round 2 at 19,500. After batches 1–6, 11,150 is spent (batch 5: 400, batch 6: 800).
 - **Batch 7, the work room:** cap **5,900**. The plan's estimate is 4,720; without the shelf vase (below) it is 4,000.
 - The ledger is `assets/prompts/wm-wheels-r2-2026-12-01/jobs.json`. Use `batch: 7` and keep a subtotal.
 - Stop at the cap. Never move money between batches.
@@ -33,6 +33,14 @@ They come from `docs/proposals/wm-wheels-round2-2026-12-01.md`: §3.1 rows 16–
 - **The rugs:** CARD-L4 is still open (the layer is 160×230 and the card says 230×330). Both are about 0.70, so the still's aspect gate holds either way. Shoot the stills, and note the open card in the hand-off.
 - **The two arm sconces:** the CE gate is a sales gate. It does not block the render.
 
+## First, 0 tokens: the girl's toy basket (left over from batch 6)
+- **The problem:** the jute option's layer is ready in scratch (`wr2/rooms/girl/opt/b6-tb-jute-*`). But the large white basket in the default left a hole and a baked-in handle in the bedspread layers. In Pink and Deep Chestnut both show at ×2.
+- **The coordinator's decision:** fix it in code, the same way as the MB1 floor lamp.
+  - Write new files only. Make a new frame manifest for the girl's room; the old one stays for rollback.
+  - Gate it, with RND2 0 in every combination: 3 throws × 2 baskets, plus the bookends and pen cup.
+  - Check at ×1 and ×2.
+- **After that:** publish the jute half wheel into `girl/.../manifest-wheels-r2.json`. Add it to the batch 7 QA hand-off, as a separate section.
+
 ## Outputs
 - `manifest-wheels-r2.json` next to W0's round-1 manifest.
 - Stills in `assets/renders/wheel-studio/warm-modern/work/manifest.json`.
@@ -43,6 +51,6 @@ They come from `docs/proposals/wm-wheels-round2-2026-12-01.md`: §3.1 rows 16–
 - Price every call first.
 - No supplier pixels in the repo. Supplier photos stay in scratch, read with `python3.12 -I`.
 - Don't edit `site/tools/studio-exclude.json`.
-- Commit your own files only, with a secret scan first. No `git stash`, `checkout`, `reset`, `mv` or `rebase`.
+- Don't commit. `git add` of your own files is fine; list them in your summary, and the coordinator commits. No `git stash`, `checkout`, `reset`, `mv` or `rebase`.
 - If var2 refuses for authentication, or a tool call is denied, stop and report. Don't work around it.
 - **Your summary:** Hebrew, at most 6 lines.
