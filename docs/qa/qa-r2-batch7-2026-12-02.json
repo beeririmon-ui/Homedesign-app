@@ -1,0 +1,478 @@
+{
+ "date": "2026-12-02",
+ "by": "qa-agent",
+ "scope": "wheels round 2 batch 7 (W0, warm-modern): five half wheels in manifest-wheels-r2.json, W0 fix1 (planter shadow ghost) and the wall-sconce wheel in manifest-wheels-r2-sconce.json, five studio stills; the girl's girlfix1 (three throws, frame manifest, tour line), her jute toy basket and arch fix1 in manifest-wheels-r2-fix1.json; MB1's manifest-wheels-r2-nodisc.json; the combined go-live of batches 4-7. EFF1: only what changed",
+ "handoff": [
+  "render-agent scratchpad wr2/qa-b7/qa-handoff-r2b7-2026-12-02.json (commits 6ddcd748, fb7e0c7e, 92b2d640)",
+  "render-agent scratchpad wr2/qa-b7s/qa-handoff-r2b7s-w0fix1-2026-12-02.json (commit a721d02b), added by the coordinator mid-run"
+ ],
+ "report": "docs/qa/qa-wheels-r1-stills-2026-12-01.md#round-2-batch-7-work-room-girl-fixes-and-mb1-nodisc-2026-12-02",
+ "verdict": "fail (medium): 4 of 20 fail. The swan-arm sconce (room option and still: an L arm, not the SKU's swan neck); the girl's girlfix1 (the white default basket loses its right handle arc); the girl's arch fix1 (slit and gap-side rim unchanged, a new flat cap). Everything else passes: the five W0 half wheels, W0 fix1, the rubberwood sconce, the jute toy basket (minor, waits for a frame), MB1 nodisc, four stills (two minor)",
+ "assets_checked": 20,
+ "passed": 16,
+ "failed": 4,
+ "go_live": {
+  "rule": "one release for batches 4-7; MB0's r2 only with MB1's (MOCK14)",
+  "batch4_MB0": {
+   "live": true,
+   "tour_file": "site/tools/tour/master.warm-modern.json",
+   "pointer": "wheel_manifest -> layers/manifest-wheels-r2.json (or wheel_manifests += it; r2 holds round 1's wheels identical)",
+   "default_frame_changes": false
+  },
+  "batch4_MB1": {
+   "live": true,
+   "tour_file": "site/tools/tour/master-mb1.warm-modern.json",
+   "pointer": "wheel_manifest -> layers/manifest-wheels-r2-nodisc.json (new line); manifest stays layers/manifest-fb16-fix1.json (committed, passed in batches 5-6)",
+   "wheels_live": {
+    "throw": "Pecan, Flax brown, Clay",
+    "sill-vase": "cream column, black jar, clay vase",
+    "bedding": "natural linen, khaki (half)",
+    "bench-basket": "two-tone, jute (half; R2B4-L1)",
+    "bedside-sconces": "cone (default), dome (half; both rows)"
+   }
+  },
+  "batch5_boy": {
+   "live": true,
+   "tour_file": "site/tools/tour/boy.warm-modern.json",
+   "pointer": "wheel_manifest -> manifest-wheels-r2.json (unchanged since batches 5-6)"
+  },
+  "batch6_7_girl": {
+   "live": "the pen-cup half wheel only",
+   "tour_file": "site/tools/tour/girl.warm-modern.json",
+   "pointer": "manifest -> manifest-g1-fb16.json (back from the committed manifest-g1-fb16-fix1.json, which fails); new line wheel_manifest -> manifest-wheels-r2-fix1.json",
+   "studio_exclude_add": [
+    "girl/bookends/bookends-aliexpress-solid-beech-arch-bookends-with-black-steel",
+    "girl/toy-basket/toy-basket-cj-jute-rope-cylinder"
+   ],
+   "note": "with both lines the bookends and toy-basket slots have no wheel; the throws stay the frame's own (manifest-g1-fb16), the build keeps them over the file's fix1 copies. If frontend-dev prefers no build note: hold the girl's wheel line until girlfix2 and the arch fix pass one QA round",
+   "after_girlfix2_and_arch_fix": "manifest -> the girlfix2 frame, wheel_manifest -> its new wheel file, and delete both option lines"
+  },
+  "batch7_W0": {
+   "live": true,
+   "tour_file": "site/tools/tour/work.warm-modern.json",
+   "pointer": "manifest -> layers/manifest-fb16-fix1.json; wheel_manifest -> layers/manifest-wheels-r2-sconce.json (in place of layers/manifest-wheels-r1.json: it holds r1's rug wheel and r2's five, byte for byte)",
+   "studio_exclude_add": [
+    "option work/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen",
+    "still work/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen"
+   ],
+   "wheels_new": {
+    "chair-throw": "Brown (default), Pecan (half)",
+    "basket": "two-tone (default), jute (half)",
+    "waste-basket": "kraft (default), black (half)",
+    "bookends": "arch (default), L (half)",
+    "desk-vase": "faceted (default), white jar (half)",
+    "wall-sconce": "cube (default), rubberwood (half; the swan hidden)"
+   },
+   "rug_wheel": "round 1, the braided and Connie stills now half rolled (replaced in place); Tidtabell's still stays folded",
+   "fallback": "if the sconce wheel is not taken now: wheel_manifest -> layers/manifest-wheels-r2.json on either frame (its sets pass RND2 on both); keep the swan still line",
+   "default_frame_changes": "fix1: max 3 levels (invisible)"
+  },
+  "studio_exclude_qa_list": "add docs/qa/qa-r2-batch4-2026-12-02.json, docs/qa/qa-r2-batch56-2026-12-02.json and docs/qa/qa-r2-batch7-2026-12-02.json"
+ },
+ "studio_exclude": {
+  "add": [
+   {
+    "option": "girl/bookends/bookends-aliexpress-solid-beech-arch-bookends-with-black-steel",
+    "why": "arch fix1: the 3 px lit-wall slit and the gap-side rim with bright holes remain, a flat cap on the right dome (x2.2); QA R2 batch 7, 2026-12-02"
+   },
+   {
+    "option": "girl/toy-basket/toy-basket-cj-jute-rope-cylinder",
+    "why": "needs the girlfix1 throws, whose frame breaks the white default basket's handle; comes back with girlfix2 (QA R2 batch 7, 2026-12-02)"
+   },
+   {
+    "option": "work/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen",
+    "why": "an L arm, not the SKU's swan neck from a domed boss (QA R2 batch 7, 2026-12-02)"
+   },
+   {
+    "still": "work/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen",
+    "why": "an L arm, not the SKU's swan neck from a domed boss (QA R2 batch 7, 2026-12-02)"
+   }
+  ],
+  "remove": [],
+  "note": "no existing line is cleared by batch 7: none of its stills re-shoots an excluded one (the work rugs were never excluded). MB1's disc needs no line (nodisc). The reused stills (master Pecan, master jute, boy L, dining jar, living-room jute) are in the studio manifest and need none"
+ },
+ "rnd2": {
+  "W0_r2": "95 combinations on manifest-fb16 (all): 0 outside, pre-grade and display; hide 0",
+  "W0_r2_sconce": "on fix1: 32 group combinations + 5 random full = 34 checks, 0 outside; overlaps rug x basket 9,669, rug x waste-basket 8,017, chair-throw x basket 1,743, chair-throw x waste-basket 4,069, bookends x wall-sconce 1,884 px, all inside their groups; the sconce x bookends six composites clean at x2.2",
+  "girl_r2_fix1": "on fix1: toy-basket x the three throws (6) + bookends + pen-cup + 3 random full: 0 outside; hide 0",
+  "MB1_nodisc": "a subset of batches 5-6's 107 (0 outside), same files",
+  "tool": "scratch qa-r2b7/tools/combos.py and combos3.py (per-pixel compositing: wheels in disjoint groups are independent; room-wheel 6), repo files only"
+ },
+ "supplier_pixels": {
+  "verdict": "no copy in any layer, raw return or still",
+  "references": "all 7 image_refs downloaded: each byte-identical to one of our studio stills (master Pecan, master jute, boy L, dining jar, work swan, work rubberwood, living-room jute); every image_url input equals its record's sent_sha256",
+  "layers": "pixcheck and pix3 on 8 option layers at x1, on x3 crops and on the 7 raw returns: pixcheck at most 4 points, pix3 at most 10 points with NCC <= 0.08 (the COPY rule: 10 and 0.15)",
+  "stills": "the 5 stills: pixcheck at most 4 points, pix3 at most 10, NCC <= 0.035"
+ },
+ "assets": [
+  {
+   "kind": "room-option",
+   "frame": "W0",
+   "slot": "chair-throw",
+   "asset": "sofa-cover-cj-cotton-muslin-fringe-pecan-150x200",
+   "manifest": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-wheels-r2.json (and r2-sconce, the same set)",
+   "layer": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/chair-throw/sofa-cover-cj-cotton-muslin-fringe-pecan-150x200.png",
+   "rnd2_outside": 0,
+   "combos_outside": 0,
+   "pasted_score": 2.28,
+   "default_score": 4.39,
+   "colour": "display median against the default-predicted rendition (W0's Brown default room/still gains on our Pecan still): dE76 1.5",
+   "supplier_pixels": "no copy (pixcheck 4, pix3 10 points NCC 0.005; x1, x3, raw); the reference byte-identical to master/throw Pecan still",
+   "verdict": "minor",
+   "go_live": true,
+   "reason": "a pecan cotton muslin throw with its fringe over the chair back, same drape and place as the default, clean at x1 and x2.2; a 2 px pale cool rim (L* 71-78, b* -1/-2 against the wall's +7) along the top-left edge over the chair back (x 1215-1250, y 852-855): faint at x2.2, clear at x5 (R2B7-L1)",
+   "evidence": "scratch qa-r2b7/out/w0-pecan-x1.jpg, w0-pecan-x22.jpg, w0-pecan-top-x22.jpg, w0-pecan-edges-x5.jpg",
+   "owner": "render-agent (L1, at the next touch)"
+  },
+  {
+   "kind": "room-option",
+   "frame": "W0",
+   "slot": "basket",
+   "asset": "basket-cj-jute-cotton-rope-cylinder-30-work",
+   "sku": "CJYD195774305EV (jute, D30 x H30)",
+   "manifest": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-wheels-r2.json",
+   "layer": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/basket/basket-cj-jute-cotton-rope-cylinder-30-work.png",
+   "rnd2_outside": 0,
+   "combos_outside": 0,
+   "pasted_score": 2.56,
+   "default_score": 4.32,
+   "size": "body about +5% in width and height against the 30 x 30 two-tone default at x2.2 (same card size); stands about 16 px lower (a little forward)",
+   "colour": "room L* 34 a* 4 b* 12: greyer than the default's own jute band in the same room (b* 18) and than our still, but inside the SKU's own jute photos (03, 10: taupe): for information",
+   "supplier_pixels": "no copy (pixcheck 3, pix3 8, NCC <= 0.011); reference byte-identical to master/bench-basket jute still",
+   "verdict": "pass",
+   "go_live": true,
+   "reason": "a jute rope cylinder with two rope loop handles where the default stands; handles clean at x2.2, no reveal ghost on the wall beside it",
+   "evidence": "scratch qa-r2b7/out/w0-jute-x1.jpg, w0-jute-x22.jpg, sku-w0-jute.jpg",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "room-option",
+   "frame": "W0",
+   "slot": "waste-basket",
+   "asset": "waste-basket-aliexpress-washable-kraft-paper-bin-25x40-black-xl",
+   "method": "code (0 tokens): recolour_layer.py of the kraft default + black toe",
+   "manifest": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-wheels-r2.json",
+   "layer": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/waste-basket/waste-basket-aliexpress-washable-kraft-paper-bin-25x40-black-xl.png",
+   "rnd2_outside": 0,
+   "combos_outside": 0,
+   "pasted_score": 4.9,
+   "default_score": 5.64,
+   "colour": "median L* 15 a* 0 b* -1, lit quarter 18/0/-4; SKU 04 (black) 14/0/-3, lit 29/1/-6: faithful; reads blue-black against the warm room at x1 (for information)",
+   "supplier_pixels": "no copy (pixcheck 4, pix3 7, NCC <= 0.08)",
+   "verdict": "pass",
+   "go_live": true,
+   "reason": "the default's geometry and cuff in black paper; SHADOW x2 as the default's own",
+   "evidence": "scratch qa-r2b7/out/w0-black-x1.jpg, w0-black-x22.jpg, sku-bin.jpg",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "room-option",
+   "frame": "W0",
+   "slot": "bookends",
+   "asset": "bookends-cj-black-walnut-l-bookend-pair",
+   "manifest": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-wheels-r2.json",
+   "layer": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/bookends/bookends-cj-black-walnut-l-bookend-pair.png",
+   "rnd2_outside": 0,
+   "combos_outside": 0,
+   "pasted_score": 5.23,
+   "default_score": 5.94,
+   "size": "boards x0.70 to 15.3 cm (card) against the 17 cm arch default",
+   "supplier_pixels": "no copy (pixcheck 4, pix3 10 points NCC 0.004 on the raw); reference byte-identical to the boy's L still",
+   "verdict": "pass",
+   "go_live": true,
+   "reason": "two walnut L boards edge-on at the ends of the books (faces to the books, the sapwood stripe on the right one), the arch's shadow on the wall gone, no ghost; clean at x2.2 with every sconce",
+   "evidence": "scratch qa-r2b7/out/w0-lbook-x1.jpg, w0-lbook-x22.jpg, sconce-x-bookends-x22.jpg, sku-jar-lbook.jpg",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "room-option",
+   "frame": "W0",
+   "slot": "desk-vase",
+   "asset": "vase-cj-white-textured-jar",
+   "sku": "CJYD219407502BY (Medium Bottle 28 x 16)",
+   "manifest": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-wheels-r2.json",
+   "layer": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/desk-vase/vase-cj-white-textured-jar.png",
+   "rnd2_outside": 0,
+   "combos_outside": 0,
+   "pasted_score": 1.0,
+   "default_score": 1.0,
+   "size": "core 87 x 153 px: h/w 1.76 (card 1.75)",
+   "supplier_pixels": "no copy (pixcheck 4, pix3 9, NCC <= 0.06); reference byte-identical to the dining counter-vessel still",
+   "verdict": "pass",
+   "go_live": true,
+   "reason": "the SKU's white textured shoulder bottle (photo 00), clean edges, its shadow on the wall to the right as the default's",
+   "evidence": "scratch qa-r2b7/out/w0-jar-x1.jpg, w0-jar-x22.jpg, sku-jar-lbook.jpg",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "room-option",
+   "frame": "W0",
+   "slot": "wall-sconce",
+   "asset": "wall-sconce-cj-black-swan-arm-pleated-linen",
+   "manifest": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-wheels-r2-sconce.json",
+   "layer": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen.png",
+   "rnd2_outside": 0,
+   "combos_outside": 0,
+   "pasted_score": 1.44,
+   "default_score": 3.69,
+   "size": "shade at 18 cm (card); body x0.78 at the cube mount",
+   "ghost": "gone at x1 and x2.2 on fix1 (with the old planter row: 9,901 px dE76 > 2, max 20)",
+   "supplier_pixels": "no copy (pixcheck 4, pix3 8, x1/x3/raw); reference byte-identical to our swan still",
+   "verdict": "fail (medium)",
+   "go_live": false,
+   "reason": "product fidelity: the arm is an L/J from the plate's lower edge with no domed centre boss; the SKU (CJYD306124003CX, all 6 photos) is a swan neck that leaves a domed boss at the plate centre and dips in an S/U before rising into the shade (QA R2 batch 7, 2026-12-02). The room layer carries our still's L arm (a J at this angle). The shade, plate, pool and the cube ghost are fine",
+   "fix": "re-shoot the still from text with the arm in words (a domed round boss at the plate centre; the thin black rod leaves it, swoops out and down in an S, its lowest point about level with the plate's bottom edge, then rises vertically into the shade) about 300, then the room edit with the new still (400), about 875 with 25%: over batch 7's remaining 400, so a spend decision (the coordinator, the owner if over the cap); or drop the swan and keep the half wheel",
+   "evidence": "scratch qa-r2b7/out/w0-swan-x1.jpg, w0-swan-x22.jpg, swan-still-vs-sku.jpg, sku-sconces.jpg, ghost-leated-linen-x1.jpg",
+   "owner": "render-agent; spend: the coordinator"
+  },
+  {
+   "kind": "room-option",
+   "frame": "W0",
+   "slot": "wall-sconce",
+   "asset": "wall-sconce-cj-rubberwood-pleated",
+   "manifest": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-wheels-r2-sconce.json",
+   "layer": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/wall-sconce/wall-sconce-cj-rubberwood-pleated.png",
+   "rnd2_outside": 0,
+   "combos_outside": 0,
+   "pasted_score": 1.5,
+   "default_score": 3.69,
+   "size": "core 154 x 206 px at the cube's 6.2 px/cm (12 cm = 75 px): 24.8 x 33.2 cm (card 24 x 33)",
+   "ghost": "gone at x1 and x2.2 on fix1 (with the old planter row: 10,168 px dE76 > 2, max 19)",
+   "supplier_pixels": "no copy (pixcheck 4, pix3 8, x1/x3/raw); reference byte-identical to our rubberwood still",
+   "verdict": "pass",
+   "go_live": true,
+   "reason": "the SKU's round wooden plate, club-shaped rubberwood body and pleated shade with the scalloped hem, lit; its own down pool, the cube's up/down wash gone; the column top under the hem (163 clipped px) not visible at x2.2; GRAIN 1.40 against the cube default's 2.74",
+   "evidence": "scratch qa-r2b7/out/w0-rubber-x1.jpg, w0-rubber-x22.jpg, rubber-coltop-x22.jpg, ghost-wood-pleated-x22.jpg, sconce-x-bookends-x22.jpg",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "default-row-fix",
+   "frame": "W0",
+   "slot": "planter (shadow) + wall-sconce (cube layer and shadow)",
+   "asset": "W0 fix1: layers/manifest-fb16-fix1.json and three -fix1 files",
+   "files": [
+    "assets/renders/work/warm-modern/stage1-2026-11-20/shadows/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15-fix1.png",
+    "assets/renders/work/warm-modern/stage1-2026-11-20/shadows/wall-sconce/wall-sconce-cj-travertine-cube-updown-12-type-a-indoor-fb15-fix1.png",
+    "assets/renders/work/warm-modern/stage1-2026-11-20/layers/wall-sconce/wall-sconce-cj-travertine-cube-updown-12-type-a-indoor-fb15-fix1.png",
+    "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-fb16-fix1.json"
+   ],
+   "manifest_diff": "manifest-fb16 -> fix1: only row 5 (cube layer and shadow strings), row 9 (planter shadow string), the id, *_before_fix1 and code_fixes.w0fix1",
+   "default_frame": "display: 3,896 px change, max 3 levels, 24 px over 2, dE76 max 2.37 (pre-grade 4,250 px, max 3), all in x 601-896 y 407-618: invisible",
+   "gate": {
+    "fix1": {
+     "max": 80,
+     "mean": 1.049,
+     "p99": 4.0,
+     "over8": 0.00234
+    },
+    "before": {
+     "max": 80,
+     "mean": 1.048,
+     "p99": 4.0,
+     "over8": 0.00234
+    }
+   },
+   "verdict": "pass",
+   "go_live": true,
+   "reason": "the cube ghost moved out of the planter shadow into the cube's own rows (the same product of multiplies, so the default is identical within rounding); r2's sets pass RND2 on both frames (95 combinations on fb16; the same sets inside r2-sconce on fix1), so r2 holds on either",
+   "evidence": "scratch qa-r2b7/out/w0-default-fb16-fix1.npz, ghost-*-x1.jpg, ghost-*-x22.jpg",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "manifest",
+   "frame": "W0",
+   "asset": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-wheels-r2.json",
+   "rnd2": "all 95 combinations (rug 3 x five half wheels) on manifest-fb16, repo files only: 0 px outside the union, pre-grade and display; hide each slot 0; defaults = frame rows; r1's rug wheel identical",
+   "verdict": "pass",
+   "go_live": "fallback only (if the sconce wheel is not taken)",
+   "evidence": "scratch qa-r2b7/out/combos-work.txt"
+  },
+  {
+   "kind": "manifest",
+   "frame": "W0",
+   "asset": "assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest-wheels-r2-sconce.json",
+   "rnd2": "on manifest-fb16-fix1: every combination inside each group of overlapping wheels (rug x basket x waste-basket x chair-throw 24; bookends x wall-sconce 6; desk-vase 2) + 5 random full: 0 outside, pre-grade and display (per-pixel compositing: disjoint groups are independent); hide each of 7 slots 0; defaults = fix1 rows; the six r2 wheels byte for byte",
+   "verdict": "pass (with the swan hidden by an option line)",
+   "go_live": true,
+   "note": "goes only with manifest-fb16-fix1.json (its cube default set points at the fix1 rows: on manifest-fb16 the build stops). Its copied `layers` array is the fb16 frame's: harmless to the site (only default:false rows are read from a wheel manifest), confusing to a reader",
+   "evidence": "scratch qa-r2b7/out/combos-work-sconce.txt"
+  },
+  {
+   "kind": "default-row-fix",
+   "frame": "K-girl",
+   "slot": "bedspread (3 throw rows)",
+   "asset": "girlfix1: bedspread-cj-waffle-gauze-fringe-150x200-{linen-brown,deep-chestnut-brown,pink}-fix1.png + manifest-g1-fb16-fix1.json (+ the tour line)",
+   "files": [
+    "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-linen-brown-fix1.png",
+    "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-deep-chestnut-brown-fix1.png",
+    "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/bedspread/bedspread-cj-waffle-gauze-fringe-150x200-pink-fix1.png",
+    "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-g1-fb16-fix1.json",
+    "site/tools/tour/girl.warm-modern.json (manifest line, committed in fb7e0c7e before QA)"
+   ],
+   "default_frame": "display 5,486 px change; 1,832 over dE76 3 (1,557 not under the white basket's opaque alpha), 82 over 10 outside it; gate_fb16 max 34 -> 75, over8 0.105% -> 0.138%, mean 0.762 -> 0.768, p99 3",
+   "verdict": "fail (medium)",
+   "go_live": false,
+   "reason": "with the jute basket the hole and the baked handle are gone in all three colours (clean at x2.2). But the baked handle was the top arc of the WHITE default basket's right handle: its own layer has no alpha there (x about 1020-1045, y 1060-1082). Without it the default room (and every throw colour with the white basket) shows the right handle as two separate prongs, an open loop, at x2.2: a visible change to the default",
+   "fix": "girlfix2, 0 tokens: move the arc (from the old Linen Brown layer, inside the handle's outline) into a new white toy-basket default row (layers/toy-basket/basket-cj-cotton-rope-white-l-fix2.png, same shadow), a new frame manifest with it and the three -fix1 throws, a new girl wheel file whose toy-basket default set points at that row; gate; one QA round at x2.2",
+   "evidence": "scratch qa-r2b7/out/girl-default-old-fix1-x22.jpg, girl-handle-x22.jpg, girl-handle-x6.jpg, girl-throw-basket-x22.jpg, girl-jute-x22.jpg",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "room-option",
+   "frame": "K-girl",
+   "slot": "toy-basket",
+   "asset": "toy-basket-cj-jute-rope-cylinder",
+   "sku": "CJYD186026903CX (Large, D35 x 39 + 9 handles)",
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-wheels-r2-fix1.json",
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/toy-basket/toy-basket-cj-jute-rope-cylinder.png",
+   "rnd2_outside": 0,
+   "combos_outside": 0,
+   "pasted_score": 2.22,
+   "default_score": 0.7,
+   "size": "core 315 px wide against the white default's 348 at the rim: 0.905 (cards 35/40 = 0.875, +3.5%); refit x0.877",
+   "supplier_pixels": "no copy (pixcheck 3, pix3 8, NCC <= 0.003); reference byte-identical to the living-room jute still (same SKU)",
+   "verdict": "minor",
+   "go_live": false,
+   "reason": "the SKU's jute cylinder with two upright loop handles and the knitted-ball filler, in place, clean over the fix1 throws in all three colours. SHARP 0.66 (the white default 0.79): reads a touch soft at x2.2, and a smooth grey crescent of floor at the base's right (the white's footprint) at x2.2 (R2B7-L2). It needs the fixed throws, so it waits for a frame that passes (girlfix2)",
+   "evidence": "scratch qa-r2b7/out/girl-jute-x1.jpg, girl-jute-x22.jpg, girl-jute-base-x22.jpg, girl-throw-basket-x22.jpg, sku-jute-toy.jpg",
+   "owner": "render-agent (L2 at the girlfix2 re-cut)"
+  },
+  {
+   "kind": "room-option",
+   "frame": "K-girl",
+   "slot": "bookends",
+   "asset": "bookends-aliexpress-solid-beech-arch-bookends-with-black-steel (-fix1 layer)",
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-wheels-r2-fix1.json",
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/bookends/bookends-aliexpress-solid-beech-arch-bookends-with-black-steel-fix1.png",
+   "batch56_verdict": "fail (medium): slit, blue-grey cap, grey rim",
+   "rnd2_outside": 0,
+   "combos_outside": 0,
+   "pasted_score": 6.07,
+   "default_score": 7.21,
+   "pasted_flags": "EDGE x1 1 row, SHADOW x1 1 row (r2: 0 and 0)",
+   "layer_change": "3,699 RGB px, alpha identical, 0 px changed where alpha 0, bbox x 2027-2199 y 755-893; 0 outside the region in the composite",
+   "verdict": "fail (medium)",
+   "go_live": false,
+   "reason": "the blue-grey cap is gone (the left top is walnut now). Still there: (1) the 3 px slit of lit wall (x 2047-2049, L* 72, the lit wall's own value) between the left arch and the beige book, unchanged from r2; (2) on the right board's gap side a 3 px grey band (x 2152-2155, L* 32-34 against the board's 16) with the bright hole at 2154/790 (L* 62), unchanged; new: (3) a flat dark cap on the right dome's top (y about 768). At x2.2 the right arch reads with a dotted seam and a flattened top, the left with a light seam; the boy's same boards are clean",
+   "fix": "0 tokens: carry the boy's whole option piece (books, boards and the shaded pocket) and replace only the wall outside the objects; or shade the slit as the boy's pocket (L* 40-44), fill the gap-side holes, round the dome top; pasted EDGE and SHADOW 0 rows; one QA round at x2.2. Until then the option line stays",
+   "evidence": "scratch qa-r2b7/out/girl-arch-x15.jpg, girl-arch-x22.jpg, girl-arch-left-x5.jpg, girl-arch-right-x5.jpg, boy-vs-girl-arch-fix1-x22.jpg, boy-vs-girl-arch-right-x5.jpg, pasted-girl.txt",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "manifest",
+   "frame": "K-girl",
+   "asset": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-wheels-r2-fix1.json",
+   "rnd2": "on manifest-g1-fb16-fix1: every combination of toy-basket x the three throws (6) + bookends + pen-cup + 3 random full: 0 outside; hide 0; defaults = frame rows. The pen-cup and L entries are identical to 61b993c5 (QA'd in batches 5-6); the frame's copied rows are the fix1 throws",
+   "verdict": "pass as a file (its options: pen-cup pass, arch fail, jute minor)",
+   "go_live": "on manifest-g1-fb16.json with the arch and jute option lines (the frame's own throw rows are read first; the file's fix1 copies are 'kept earlier' by the build)",
+   "evidence": "scratch qa-r2b7/out/combos-girl.txt"
+  },
+  {
+   "kind": "manifest",
+   "frame": "MB1",
+   "asset": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/manifest-wheels-r2-nodisc.json",
+   "diff": "against r2 (unchanged since 38b40530): the disc set removed from sets and order under wheels.bedside-sconces and bedside-sconces.wheel, the id, a `nodisc` record; every other key equal; no pixel file changed in the MB1 folder since ab6f78f1",
+   "rnd2": "0: every combination of nodisc is one of the 107 checked on fix1 in batches 5-6 (0 outside), with the same files",
+   "verdict": "pass",
+   "go_live": true,
+   "evidence": "QA b7 jdiff (scratch qa-r2b7/tools/jdiff.py), docs/qa/qa-r2-batch56-2026-12-02.json rnd2.mb1_combinations"
+  },
+  {
+   "kind": "still",
+   "asset": "assets/renders/wheel-studio/warm-modern/work/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen.png",
+   "variant": "wall-sconce-cj-black-swan-arm-pleated-linen",
+   "supplier_pixels": "no copy (pixcheck 4 points of 6 photos, pix3 10 points NCC 0.014)",
+   "spec_2_1": "backdrop 92.2/1.0/7.0, fill 0.68, shadow right and down",
+   "colour": "dE00 0.59 exposure-matched (shade lit, arm L* 4)",
+   "aspect": "height/shade width -4% against the SKU photo (the card's H17 conflicts with it: a card note for sourcing)",
+   "verdict": "fail (medium)",
+   "reason": "the shape of another sconce: the arm is an L/J from the plate's lower edge with no domed centre boss; the SKU (CJYD306124003CX, all 6 photos) is a swan neck that leaves a domed boss at the plate centre and dips in an S/U before rising into the shade (QA R2 batch 7, 2026-12-02). The shade (tapered, box-pleated, lit) is right",
+   "fix": "re-shoot from text (flux t2i, about 300) with the arm in words; see the room row",
+   "evidence": "scratch qa-r2b7/out/swan-still-vs-sku.jpg, sku-sconces.jpg, pix-stills.txt",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "still",
+   "asset": "assets/renders/wheel-studio/warm-modern/work/wall-sconce/wall-sconce-cj-rubberwood-pleated.png",
+   "variant": "wall-sconce-cj-rubberwood-pleated",
+   "supplier_pixels": "no copy (pixcheck 3 of 7 photos, pix3 7, NCC 0.004)",
+   "colour": "wood L* 68 a* 9 b* 32 against SKU 00 68/11/32 (about dE00 1.5); the 4.03 of check2 mixes the shade",
+   "aspect": "h/w -2.7% after the body x1.32 in code",
+   "spec_2_1": "backdrop 92.2/1.0/7.0, fill 0.68, ring clean",
+   "verdict": "minor",
+   "reason": "the SKU's plate, dowel arm, club body and scalloped pleated shade; clean edges at x2 after the code enlargement. The shade reads unlit (spec 1: a translucent shade is shot lit; the swan's is) and the wall shadow is faint and on the left (halo left -1.43, right 0.0; spec: right and down) (R2B7-L3)",
+   "evidence": "scratch qa-r2b7/out/rubber-still-zoom.jpg, sku-sconces.jpg",
+   "owner": "render-agent (L3)"
+  },
+  {
+   "kind": "still",
+   "asset": "assets/renders/wheel-studio/warm-modern/work/waste-basket/waste-basket-aliexpress-washable-kraft-paper-bin-25x40-black-xl.png",
+   "variant": "waste-basket-aliexpress-washable-kraft-paper-bin-25x40-black-xl",
+   "supplier_pixels": "no copy (pixcheck 3 of 9, pix3 5, NCC 0.035)",
+   "colour": "dE00 2.13 (1.4 matched) against SKU 04; lit b* -6 as SKU 04",
+   "spec_2_1": "the brown still's geometry, backdrop and contact shadow (right and down)",
+   "verdict": "pass",
+   "reason": "a code colour of the passed brown still; one bin, the cuff rolled",
+   "evidence": "scratch qa-r2b7/out/sku-bin.jpg, pix-stills.txt",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "still",
+   "asset": "assets/renders/wheel-studio/warm-modern/work/rug/rug-cj-braided-wool-natural-160x230.png",
+   "variant": "rug-cj-braided-wool-natural-160x230",
+   "replaced_in_place": true,
+   "supplier_pixels": "no copy (pixcheck 3 of 8, pix3 8, NCC 0.007)",
+   "colour": "dE00 2.07 matched",
+   "spec_2_3": "half rolled (QW1-L4 closed for this rug)",
+   "verdict": "minor",
+   "reason": "half rolled with the braid's chevron and tassel fringe, natural cream; the roll lies mid-rug with both fringed ends flat (not one rug rolled from an end) and the SKU's soft tone bands are absent: reads right at x1 (R2B7-L4). CARD-L4 still open: the room layer is 160 x 230, the card 230 x 330 (both about 0.70)",
+   "evidence": "scratch qa-r2b7/out/rugs-big.jpg, rugs-old-new.jpg, rugs-sheet.jpg",
+   "owner": "render-agent (L4); CARD-L4: sourcing-agent"
+  },
+  {
+   "kind": "still",
+   "asset": "assets/renders/wheel-studio/warm-modern/work/rug/rug-foxhome-connie-cotton-natural-160x240.png",
+   "variant": "rug-foxhome-connie-cotton-natural-160x240",
+   "replaced_in_place": true,
+   "supplier_pixels": "no copy (pixcheck 4 of 5, pix3 6, NCC 0.006)",
+   "colour": "dE00 0.63 matched",
+   "spec_2_3": "half rolled, rolled from the back end",
+   "verdict": "pass",
+   "reason": "the cream tufted rug with the organic contour waves, contrast near the SKU's; physically one rug half rolled",
+   "evidence": "scratch qa-r2b7/out/rugs-big.jpg, rugs-old-new.jpg",
+   "owner": "render-agent"
+  }
+ ],
+ "not_checked": [
+  "the girl's walnut pen cup (passed in batches 5-6; its entry identical)",
+  "MB0 (unchanged since batch 4)",
+  "the boy (unchanged since batches 5-6)",
+  "Tidtabell's still (dropped from the re-shoot; round 1 stays)",
+  "W0's rug wheel layers (round 1, identical)"
+ ],
+ "low_findings": [
+  "R2B7-L1",
+  "R2B7-L2",
+  "R2B7-L3",
+  "R2B7-L4",
+  "R2B7-L5"
+ ],
+ "process": [
+  "the girl's tour line moved to manifest-g1-fb16-fix1.json in fb7e0c7e before QA (as MB1's did in batch 6), and here it fails: it must go back for the release (rule 7: the frame line moves after QA)",
+  "the girl's manifest-wheels-r2.json was edited in place in fb7e0c7e: the batch-6-QA'd content (61b993c5) is only in git now; the 'r2 kept for rollback' of the hand-off is the edited file (OPS-L1 covers the commit message)",
+  "the coordinator added W0 fix1 and the sconce wheel mid-run (commit a721d02b); both are in this one JSON",
+  "a fix that touches a default row needs an eye check of the default itself at x2.2, not only of the option it serves: girlfix1's gate stayed inside its limits (mean 0.768) while the default's handle broke"
+ ],
+ "for_information": [
+  "W0 black bin reads blue-black against the warm room at x1; it matches SKU 04's cool black",
+  "W0 jute basket greyer than our still (b* 12 against the default's jute band 18 in the same room), inside the SKU's taupe photos 03 and 10",
+  "the sconce options' GRAIN 1.38-1.40 and 'LAMP lit, but no light layer' are the known flags of a light kept inside the layer (room-wheel 5)",
+  "R2B3-L1 also covers the two new sconce stills (both default: true in the studio manifest; the site does not read it)"
+ ],
+ "repo_checks": {
+  "gate_fb16": "W0 manifest-fb16 max 80 mean 1.048 p99 4 over8 0.234%; fix1 max 80 mean 1.049 p99 4 over8 0.234%. Girl manifest-g1-fb16 max 34 mean 0.762 p99 3 over8 0.105%; fix1 max 75 mean 0.768 p99 3 over8 0.138%",
+  "pasted_test": "re-run from the repo files (finish/pasted_test.run_test) on every new option: the hand-off's scores to the second decimal (W0 eight, girl two)",
+  "test_all": "not run: no code changed (the only site/ change is the girl's tour line)",
+  "repocheck": "not run: its single-row compose is covered by the independent compositions above"
+ }
+}
