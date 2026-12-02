@@ -112,11 +112,12 @@ describe('MOCK7: the rooms, their depth and their order', () => {
     }
   });
 
-  // MOCK8 (FB16): every room of the house (B2 too) from its fb16 manifest, graded, gated against its fb16 frame
+  // MOCK8 (FB16): every room of the house (B2 too) from its fb16 manifest, graded, gated against its fb16 frame.
+  // MOCK17: or a QA'd fix of it (`-fix<n>`: MB1's floor lamp, W0's planter shadow), gated against the same fb16 frame
   it('the rooms are built from their fb16 manifests', () => {
     for (const id of ['boy', 'girl', 'bath-b1', 'bath', 'dining', 'dining-d2', 'master', 'master-mb1', 'work']) {
       const cfg = read<{ manifest: string; truth: string; gate?: { kind: string } }>(`../../tools/tour/${id}.warm-modern.json`);
-      expect(cfg.manifest, id).toMatch(/fb16\.json$/);
+      expect(cfg.manifest, id).toMatch(/fb16(-fix\d+)?\.json$/);
       expect(cfg.truth, id).toMatch(/fb16-frame\.png$/);
       expect(cfg.gate?.kind, id).toBe('fb16');
       expect(room(id).grade?.kin, id).toHaveLength(5);

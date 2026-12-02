@@ -386,7 +386,9 @@ describe.skipIf(!shop)('MOCK14: round 2 of the wheels on the site (make-tour-roo
 
   it('3. two rows an option (MB1’s sconces, east and west): one wheel, every option both rows, composed together', { timeout: 600_000 }, async () => {
     const dir = mirror('assets/renders/master/warm-modern/mb1-2026-11-19', 'mb1');
-    const m = read<Manifest>(join(dir, 'layers/manifest-fb16.json'));
+    // the manifest the frame's config names (MOCK17: layers/manifest-fb16-fix1.json, the floor-lamp fix; its sconce rows
+    // are fb16's), as test 1 reads M0-W's
+    const m = read<Manifest>(join(dir, read<{ manifest: string }>(sitePath('tools/tour/master-mb1.warm-modern.json')).manifest));
     const rows = m.layers.filter((l) => l.slot === 'bedside-sconces');
     expect(rows).toHaveLength(2);
     const opt = async (k: string, order: [number, number, number]): Promise<Row[]> => {
