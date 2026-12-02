@@ -5,18 +5,18 @@
  "decision": "FB37 (2026-12-01): round 2 of the wheels, cap 19,500 (STILLS-RS2's 2,800 is a separate ledger: assets/prompts/wm-stills-2026-11-28/jobs.json, budget rs2). Batch 1 (living room, M0-W): estimate 2,240, cap 2,800",
  "estimate_tool": "var2_estimate_cost (2026-12-01): nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50",
  "cap": 19500,
- "tokens_total": 16650,
+ "tokens_total": 18300,
  "by_room": {
-  "living": 2300,
-  "dining": 1300,
+  "living": 2700,
+  "dining": 2250,
   "bath": 2650,
   "master": 3700,
   "boy": 400,
   "girl": 800,
-  "work": 5500
+  "work": 5800
  },
  "by_budget": {
-  "r2": 16650
+  "r2": 18300
  },
  "jobs": [
   {
@@ -1550,6 +1550,152 @@
    "date": "2026-12-02",
    "share": "https://www.var2.ai/image/97b99049-9e51-40ac-8958-fd61032dc5fa",
    "verdict": "USED"
+  },
+  {
+   "key": "wm-wr2-pool-st-moonjar-t2i-r1",
+   "room": "dining",
+   "frame": "D1/D2",
+   "slot": "centerpiece-vase (kitchen shelf)",
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "why": "R2-POOL row 1: studio still of vase-cj-matte-moon-jar-white (Style G, black, CJJT276473907GT; plan, bowl and moon jar decisions 2): text only, no image input; prompt wr2/pool/prompts/pool-stills.json#moon-jar; priced 250 (var2_estimate_cost 2026-12-02); forecast before send: 0 spent + 2,100 planned (rows 1-5, the arch 400 out of the forecast until the margin allows) x1.25 = 2,625 of 2,850",
+   "state": "sent (250 charged)",
+   "budget": "r2",
+   "batch": "POOL",
+   "input": "none (text only)",
+   "date": "2026-12-02",
+   "pid": "ee52df4f-5b5e-4f5d-b247-b6c1811eefc5",
+   "share": "https://www.var2.ai/image/ee52df4f-5b5e-4f5d-b247-b6c1811eefc5",
+   "verdict": "NOT USED: a neck about 3.7 cm tall with a mouth about 7.8 cm (the SKU: a 10 cm mouth with a short lip on the shoulder), widest at the middle (the SKU: a high shoulder), a separate foot ring with a white unglazed line; h/w 1.085 and foot 11.4 cm are right; 2nd text take sent (studio-stills 7: at most two)"
+  },
+  {
+   "key": "wm-wr2-pool-st-bowl-nano-t2i-r1",
+   "room": "living",
+   "frame": "M0-W",
+   "slot": "bowl",
+   "model": "nano-banana-2 1K t2i",
+   "tokens": 350,
+   "why": "R2-POOL row 2: re-shoot of the swirl bowl still (bowl-cj-speckled-ivory-wide-bowl-21, Large White CJCJ241334805EV; plan, bowl decision (a) 3, QA prompt #3: a straight wide cone on a foot about a quarter of the rim, cream glaze with tan-brown brush rings). flux-2 text has already failed three times on this bowl (r1 deep, r2 a flat dish on a wide foot, r3 a deep cone; wheel-pipeline 3 / studio-stills 7: no further identical attempt), so the other text-only method, once: nano-banana-2 with no input image; prompt wr2/pool/prompts/pool-stills.json#bowl; priced 350 (var2_estimate_cost 2026-12-02); forecast before send: 250 spent + 1,850 planned x1.25 = 2,563 of 2,850",
+   "state": "sent (350 charged)",
+   "budget": "r2",
+   "batch": "POOL",
+   "input": "none (text only)",
+   "date": "2026-12-02",
+   "pid": "49603336-a380-4c8a-b66c-d4313388bff8",
+   "share": "https://www.var2.ai/image/49603336-a380-4c8a-b66c-d4313388bff8"
+  },
+  {
+   "key": "wm-wr2-pool-st-lava-nano-t2i-r1",
+   "room": "dining",
+   "frame": "D1",
+   "slot": "candle-holders",
+   "model": "nano-banana-2 1K t2i",
+   "tokens": 350,
+   "why": "R2-POOL row 3: studio still of candle-holders-aliexpress-black-lava-stone-candle-holders (Black 12000037001049488). Two flux-2 text takes failed in batch 2 (e7b9fdbf: same heights, plate-and-cup tops; 143d5eb7: the short one 21% too tall), so the other text-only method, once (brief row 3): nano-banana-2 with no input image; prompt wr2/pool/prompts/pool-stills.json#lava; if it fails the lava leaves the wheel (backlog) and the 400 edit is not spent; priced 350 (var2_estimate_cost 2026-12-02); forecast before send: 600 spent + 1,500 planned (bowl matte 50, this 350, D1 edit 400, swan 700) x1.25 = 2,475 of 2,850",
+   "state": "sent (350 charged)",
+   "budget": "r2",
+   "batch": "POOL",
+   "input": "none (text only)",
+   "date": "2026-12-02",
+   "pid": "caf8ded6-fcef-4ce3-bded-c8a4571dfb04",
+   "share": "https://www.var2.ai/image/caf8ded6-fcef-4ce3-bded-c8a4571dfb04"
+  },
+  {
+   "key": "wm-wr2-pool-st-swan-t2i-r3",
+   "room": "work",
+   "frame": "W0",
+   "slot": "wall-sconce",
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "why": "R2-POOL row 5: re-shoot of the swan arm still (wall-sconce-cj-black-swan-arm-pleated-linen, CJYD306124003CX) after QA R2 batch 7 (an L arm from the plate lower edge, no domed boss): the neck in words (a domed boss at the plate centre, an S into a deep U level with the plate bottom, then straight up into the shade) and what it is not (no L, no J, no corners); the 2nd flux-2 text take that counts (r1 was a refunded provider_error, r2 failed QA); text only; prompt wr2/pool/prompts/pool-stills.json#swan; priced 250 (var2_estimate_cost 2026-12-02); forecast before send: 950 spent + 1,150 planned (bowl matte 50, lava edit 400, this 250, swan matte 50, W0 edit 400) x1.25 = 2,388 of 2,850",
+   "state": "sent (250 charged)",
+   "budget": "r2",
+   "batch": "POOL",
+   "input": "none (text only)",
+   "date": "2026-12-02",
+   "pid": "69625f36-6061-420d-a3ec-bb81dbc6008d",
+   "share": "https://www.var2.ai/image/69625f36-6061-420d-a3ec-bb81dbc6008d"
+  },
+  {
+   "key": "wm-wr2-pool-st-moonjar-t2i-r2",
+   "room": "dining",
+   "frame": "D1/D2",
+   "slot": "open-shelf-ceramics",
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "why": "R2-POOL row 1, 2nd and last flux-2 text take for the moon jar (studio-stills 7): r1 (ee52df4f) drew a 3.7 cm neck, a 7.8 cm mouth and a foot ring; this one says no neck, a 10 cm mouth with a 1 cm rolled lip on a high shoulder, the lower body tapering to the foot with no ring; text only; prompt wr2/pool/prompts/pool-stills.json#moon-jar#r2; priced 250 (var2_estimate_cost 2026-12-02); forecast before send: 1,200 spent + 1,250 planned (this 250, mattes 200, lava edit 400, W0 edit 400) x1.25 = 2,763 of 2,850 (the arch 400 out of the forecast)",
+   "state": "sent (250 charged)",
+   "budget": "r2",
+   "batch": "POOL",
+   "input": "none (text only)",
+   "date": "2026-12-02",
+   "pid": "932962ee-8261-45e0-b39d-3f8caf9e2cc3",
+   "share": "https://www.var2.ai/image/932962ee-8261-45e0-b39d-3f8caf9e2cc3",
+   "verdict": "USED (pending the gate): a high shoulder tapering to the foot, the mouth about half the body (as the SKU photo), a short collar; drawn 16.7% too tall (h/w 1.268 against 1.087), fixed in code x0.857 vertically about the foot contact (wr2/pool/tools/vsquash.py, 0 tokens)"
+  },
+  {
+   "key": "wm-wr2-pool-st-bowl-matte",
+   "room": "living",
+   "frame": "M0-W",
+   "slot": "bowl",
+   "model": "remove-background",
+   "tokens": 50,
+   "why": "the matte of the bowl nano t2i return 49603336 (a cream bowl on the cream backdrop: no code matte); input our own var2 return URL only; priced 50 (var2_estimate_cost 2026-12-02); forecast before send: 1,450 spent + 900 planned (this 50, swan matte 50, lava edit 400, W0 edit 400) x1.25 = 2,575 of 2,850",
+   "state": "sent (50 charged)",
+   "budget": "r2",
+   "batch": "POOL",
+   "input": "our return 49603336 (nano2-e278e67d...png)",
+   "date": "2026-12-02",
+   "pid": "15e4fe7d-10f3-4b35-8200-49a5fc40d9cb",
+   "share": "https://www.var2.ai/image/15e4fe7d-10f3-4b35-8200-49a5fc40d9cb"
+  },
+  {
+   "key": "wm-wr2-pool-st-swan-matte",
+   "room": "work",
+   "frame": "W0",
+   "slot": "wall-sconce",
+   "model": "remove-background",
+   "tokens": 50,
+   "why": "the matte of the swan flux r3 return 69625f36 (white shade and black metal on a pale wall); input our own var2 return URL only; priced 50; forecast before send: 1,500 spent + 850 planned (this 50, lava edit 400, W0 edit 400) x1.25 = 2,563 of 2,850",
+   "state": "sent (50 charged)",
+   "budget": "r2",
+   "batch": "POOL",
+   "input": "our return 69625f36 (flux2-b664380b...jpg)",
+   "date": "2026-12-02",
+   "pid": "28a73b5d-140a-4f1e-9fd5-7484fbdfdf23",
+   "share": "https://www.var2.ai/image/28a73b5d-140a-4f1e-9fd5-7484fbdfdf23"
+  },
+  {
+   "key": "wm-wr2-pool-st-moonjar-matte",
+   "room": "dining",
+   "frame": "D1/D2",
+   "slot": "open-shelf-ceramics",
+   "model": "remove-background",
+   "tokens": 50,
+   "why": "the matte of the moon jar flux r2 return 932962ee (the code matte left a ragged lit edge and took the contact shadow); input our own var2 return URL only; the same x0.857 squash is applied to the matte in code; priced 50; forecast before send: 1,550 spent + 900 planned (this 50, lava matte 50, lava edit 400, W0 edit 400) x1.25 = 2,675 of 2,850",
+   "state": "sent (50 charged)",
+   "budget": "r2",
+   "batch": "POOL",
+   "input": "our return 932962ee (flux2-89d5acc3...jpg)",
+   "date": "2026-12-02",
+   "pid": "52146410-176f-453e-b9f7-3ebc761c5219",
+   "share": "https://www.var2.ai/image/52146410-176f-453e-b9f7-3ebc761c5219"
+  },
+  {
+   "key": "wm-wr2-pool-st-lava-matte",
+   "room": "dining",
+   "frame": "D1",
+   "slot": "candle-holders",
+   "model": "remove-background",
+   "tokens": 50,
+   "why": "the matte of the lava nano t2i return caf8ded6 (the code matte lost the cream tapers against the cream backdrop); input our own var2 return URL only; priced 50; forecast before send: 1,600 spent + 850 planned (this 50, lava edit 400, W0 edit 400) x1.25 = 2,663 of 2,850",
+   "state": "sent (50 charged)",
+   "budget": "r2",
+   "batch": "POOL",
+   "input": "our return caf8ded6 (nano2-9dbd2876...png)",
+   "date": "2026-12-02",
+   "pid": "7b9cb0fb-c6a7-4b66-8a79-f1d06ed4ad69",
+   "share": "https://www.var2.ai/image/7b9cb0fb-c6a7-4b66-8a79-f1d06ed4ad69"
   }
  ],
  "reconciled_2026_12_02": {
@@ -1584,7 +1730,8 @@
   "4": 3700,
   "5": 400,
   "6": 800,
-  "7": 5500
+  "7": 5500,
+  "POOL": 1650
  },
  "reconciled_2026_12_02_resume2": {
   "date": "2026-12-02",
@@ -1655,5 +1802,13 @@
  "batch7": {
   "tokens": 5500,
   "result": "published: W0 manifest-wheels-r2.json (5 half wheels), stills (swan, rubberwood, black bin, braided and Connie re-shot half rolled); held: wall-sconce row 22 (the planter shadow row carries a ghost of the cube; layers gated in scratch); dropped: Tidtabell re-shoot (cut by the frame; no budget for the zoom-out); girlfix1 and the girl jute basket published; QA fixes: girl arch -> manifest-wheels-r2-fix1.json, MB1 -> manifest-wheels-r2-nodisc.json (0 tokens)"
+ },
+ "batchPOOL": {
+  "brief": "briefs/wm-wheels-r2-pool-2026-12-02.md",
+  "decision": "FB38 (2026-12-02): R2-POOL, the 2,850 left of round 2 as one shared cap for the held items",
+  "cap": 2850,
+  "rows": "1 moon jar still (D1/D2); 2 swirl bowl still (M0-W); 3 lava still + D1 edit; 4 665862 crescent D1 (code); 5 swan arm still + W0 edit; 6 girl arch edit (K-girl); 7 MB1 disc halo (code)",
+  "method": "no supplier image in any call; stills text only; in-room edits with our gated still as the only reference; pixcheck at x1, x3 and on the raw return",
+  "tokens": 1650
  }
 }
