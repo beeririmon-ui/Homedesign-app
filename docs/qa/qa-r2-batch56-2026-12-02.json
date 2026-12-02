@@ -1,0 +1,290 @@
+{
+ "date": "2026-12-02",
+ "by": "qa-agent",
+ "scope": "wheels round 2 batches 5-6, the kids' rooms: K-boy bookends (walnut arch) and pen-cup (beech) half wheels from one paired edit; K-girl bookends (the boy's arch carried in code) and pen-cup (walnut, in code); the two manifest-wheels-r2.json (the girl's toy basket held, not in the file, not checked). And MB1's floor-lamp default row fix1 (layer, shadow, manifest-fb16-fix1.json, the tour pointer) with a re-check of batch 4's MB1 sconce verdicts on it. EFF1: only what changed",
+ "handoff": [
+  "render-agent scratchpad wr2/qa-b56/qa-handoff-r2b56-2026-12-02.json",
+  "render-agent scratchpad wr2/mb1fix/qa-handoff-mb1-floorlamp-fix1-2026-12-02.json",
+  "commit 61b993c5 (and 3263fdac for the boy's files)"
+ ],
+ "report": "docs/qa/qa-wheels-r1-stills-2026-12-01.md#round-2-batches-5-6-kids-and-mb1-fix1-2026-12-02",
+ "verdict": "fail (medium): 2 of 7 assets fail. The girl's walnut arch bookends (the carried boards show a 3 px wall slit, a blue-grey cap and a grey speckled rim against her bright wall at x2); MB1's disc (the halo crescent of batch 4, untouched, both rows). Everything else passes: the boy's two half wheels, the girl's walnut cup, MB1's floor-lamp fix1 (crack and arc gone; minor), MB1's dome in both rows",
+ "assets_checked": 7,
+ "passed": 5,
+ "failed": 2,
+ "go_live": {
+  "batch4": {
+   "rule": "MB0's r2 goes live only in the same release as MB1's (MOCK14: the bedding choice is kept between the frames)",
+   "MB0": {
+    "tour_file": "site/tools/tour/master.warm-modern.json",
+    "pointer": "wheel_manifests += layers/manifest-wheels-r2.json (or wheel_manifest -> layers/manifest-wheels-r2.json: equivalent, r2 holds the round-1 wheels identical); r1 kept for rollback",
+    "default_frame_changes": false,
+    "condition": "with MB1, path b2 or a2 below"
+   },
+   "MB1": {
+    "tour_file": "site/tools/tour/master-mb1.warm-modern.json",
+    "manifest": "layers/manifest-fb16-fix1.json: already the tour's line (commit 61b993c5); passes here (minor, R2B56-L2); MB1 has no pin file, so there is no pin to write (batch 4's 'with a new pin' was wrong for MB1)",
+    "path_b2": {
+     "when": "now",
+     "needs": "render-agent publishes layers/manifest-wheels-r2-nodisc.json next to r2 (0 tokens): r2 minus the disc set of bedside-sconces (its key in order and sets, under wheels.bedside-sconces and bedside-sconces.wheel); every other byte as QA'd in batch 4; hash-checked against r2, no QA rerun",
+     "pointer": "wheel_manifest -> layers/manifest-wheels-r2-nodisc.json",
+     "wheels_live": {
+      "throw": "Pecan, Flax brown, Clay",
+      "sill-vase": "cream column, black jar, clay vase",
+      "bedding": "natural linen, khaki (half)",
+      "bench-basket": "two-tone, jute (half; R2B4-L1 low)",
+      "bedside-sconces": "cone (default), dome (half wheel; both rows)"
+     },
+     "note": "a disc chosen in MB0 opens MB1 on the cone, as it does today (MB1 had no sconce wheel before batch 4): not a regression"
+    },
+    "path_a2": {
+     "when": "after the disc fix (0 tokens: new disc rows in a new file, e.g. layers/manifest-wheels-r2-fix1.json) and one QA round",
+     "pointer": "wheel_manifest -> that file"
+    },
+    "studio_exclude": "no line: an option line would hide the disc in MB0 too (group master), where it is live since round 1"
+   }
+  },
+  "batch5_boy": {
+   "live": true,
+   "tour_file": "site/tools/tour/boy.warm-modern.json",
+   "pointer": "wheel_manifest -> manifest-wheels-r2.json (or wheel_manifests += manifest-wheels-r2.json: equivalent, r2 holds r1's pillowcase wheel identical); r1 kept for rollback",
+   "wheels_new": {
+    "bookends": "walnut L (default), walnut arch (half)",
+    "pen-cup": "walnut (default), beech (half)"
+   },
+   "default_frame_changes": false,
+   "studio_exclude": "no line"
+  },
+  "batch6_girl": {
+   "live": "the pen-cup half wheel now; the bookends wheel after its fix",
+   "tour_file": "site/tools/tour/girl.warm-modern.json",
+   "pointer": "wheel_manifest: manifest-wheels-r2.json as committed in 61b993c5 (new line; the girl had no wheel manifest)",
+   "studio_exclude_add": {
+    "option": "girl/bookends/bookends-aliexpress-solid-beech-arch-bookends-with-black-steel",
+    "why": "the carried arch shows a wall slit, a blue-grey cap and a speckled grey rim against her wall at x2 (cut look); QA R2 batches 5-6, 2026-12-02; comes back by deleting this line after the 0-token fix passes QA"
+   },
+   "note": "group girl is one frame (K-girl): the line hides the arch only in her room, never the boy's (group boy); with it the bookends slot has no wheel and the pen-cup half wheel goes live",
+   "default_frame_changes": false,
+   "condition": "the working tree now holds batch 7's in-place edit of that same file (the toy basket added, the bedspread rows of manifest-g1-fb16-fix1.json; staged, not committed, not QA'd) and the girl's manifest line -> manifest-g1-fb16-fix1.json (staged). So the girl's wheel line goes live only after batch 7's QA (which then covers the toy basket and the new frame), or with r2 restored to 61b993c5 and batch 7 published in a new file (room-wheel 9 and 11: a published manifest is not edited in place). The bookends and pen-cup entries are byte-identical in both, and the fix1 bedspread rows touch neither (0 px), so this round's two verdicts hold on either frame"
+  },
+  "studio_exclude_qa_list": "add docs/qa/qa-r2-batch56-2026-12-02.json (and docs/qa/qa-r2-batch4-2026-12-02.json, not in the list yet) to studio-exclude.json 'qa' in the same release"
+ },
+ "studio_exclude": {
+  "add": [
+   {
+    "option": "girl/bookends/bookends-aliexpress-solid-beech-arch-bookends-with-black-steel",
+    "until": "the girl arch fix passes QA"
+   }
+  ],
+  "remove": [],
+  "note": "MB1's disc: no line (it would hide the disc in MB0); use path b2. The stills reused here (work/bookends arch, girl/pen-cup beech, boy/pen-cup walnut) are in the studio manifest and need no line"
+ },
+ "floor_lamp_fix1": {
+  "files": [
+   "assets/renders/master/warm-modern/mb1-2026-11-19/layers/floor-lamp/floor-lamp-aliexpress-pleated-walnut-43x158-177278-master-a1-warm-light-fb15-fix1.png",
+   "assets/renders/master/warm-modern/mb1-2026-11-19/shadows/floor-lamp/floor-lamp-aliexpress-pleated-walnut-43x158-177278-master-a1-warm-light-fb15-fix1.png",
+   "assets/renders/master/warm-modern/mb1-2026-11-19/layers/manifest-fb16-fix1.json"
+  ],
+  "manifest_diff": "manifest-fb16 -> fix1: only row 10's layer and shadow strings, the id and a fix1 record; 23 rows each; the old files untouched (rollback by the tour line)",
+  "layer": "142 px recoloured (x 1855-1904, y 509-527), 0 alpha px changed; dark edge px (within 3 px of the edge, 15+ L* under the shade body 93.7) 145 -> 52, the darkest 31.4 -> 61.2 L*; the 52 left sit over the walnut backplate or are the pleats' shade, no crack over the dome or the disc at x1.5, x2.2, x5",
+  "shadow": "2,164 px changed (render-agent 2,205 in RGB), x 1853-1944, y 486-583; hard steps next to 255 in the cut's box 213 -> 69, and the only ones not under the lamp's opaque layer are x 1860-1865, y 470-486 (above the old cut), a 4-5 L* step on the shade's own edge in the display: not visible",
+  "default_frame": "1,353 px change (display), all inside row 10's footprint: 142 corner px (dark -> shade colour, median dE76 41) and 1,211 shadow px (max dE76 6.4, none over 10, p90 2.7). At x1.5 no visible difference; at x2.2 side by side the shade's lower-left corner over the walnut backplate is a 1-2 px pale ragged hem (41 px of pale-on-walnut edge, L* 91 against 28) where it was dark: alone it reads as the pleated shade's edge in front of the plate, not as a cut (R2B56-L2, low)",
+  "gate": {
+   "tool": "site/tools/tour/gate_fb16.py --plate plate-fb16.png (and room.py)",
+   "fix1": {
+    "max": 187,
+    "mean": 1.288,
+    "p99": 10.0,
+    "over8": 0.01401
+   },
+   "before": {
+    "max": 78,
+    "mean": 1.284,
+    "p99": 10.0,
+    "over8": 0.01393
+   },
+   "limits": {
+    "mean": 1.5,
+    "p99": 10,
+    "over8": 0.02
+   },
+   "max_where": "55 of the 72 px over 60 sit at canvas x 1854-1889, y 510-519: the old dark fringe, which the truth frame still has; the other 17 (max 78) are the same as before",
+   "pass": true
+  },
+  "site_build": "render-agent's make-tour-room run on fix1 (scratch wr2/mb1fix/make-tour-room-mb1.log): within the finish's grain, mean 1.288, p99 10, 1.40% over 8",
+  "rnd2": "row 10's footprint (old and new) touches only the bedside-sconces options (cone 689 px, dome 3,754, disc 7,989); 0 px of any other MB1 wheel option; every single swap differs from batch 4's composite only inside that footprint (pre-grade and display); see rnd2.mb1_combinations",
+  "verdict": "minor"
+ },
+ "rnd2": {
+  "repocheck": "repocheck.py boy manifest-wheels-r2.json: 0 outside region (pillowcase 52,918, arch 38,429, beech 19,846 changed); girl: 0 (arch 33,385, walnut 7,000): as the hand-off",
+  "boy_combinations": "all 7 (pillowcase x bookends x pen-cup), repo files only (qa-r2b56/tools/combos.py): 0 px outside the union, pre-grade and display; hide each slot: 0 outside its default region; r1's pillowcase identical in r2; the defaults equal the frame rows",
+  "girl_combinations": "all 3 (bookends x pen-cup): 0 outside the union, pre-grade and display; hide: 0; the defaults equal the frame rows",
+  "bedspread": "the frame's bedspread colours (default:false rows, 3 a room) against every bookends and pen-cup set: 0 px overlap in both rooms, so the single checks cover every combination with them (room-wheel 6)",
+  "mb1_combinations": "all 107 (throw x sill-vase x bedding x bench-basket x bedside-sconces) on fix1, repo files only, the site's glow rule: 0 px outside the union, pre-grade and display; hide each slot: 0 outside its default region; the defaults equal the frame rows (the sconces' two rows, which never overlap); only bedding x throw overlap (33,212 px), as in batch 4",
+  "overlap_between_wheels": "0 px between bookends and pen-cup in both rooms"
+ },
+ "supplier_pixels": {
+  "verdict": "no copy in any layer or raw return",
+  "references": "the paired edit's two image_refs downloaded: byte-identical to our studio stills (work/bookends arch sha256 bf9434a0..., girl/pen-cup beech ca0acc52...); its input = the record's sent_sha256 (68ab6b62...); the scratch raw return byte-identical to job.url (74c201da...). The girl's two options are code (0 tokens): no call, no reference",
+  "layers": "pixcheck.py and pix3 (similarity and homography, plain and mirrored, multi-scale, high-frequency NCC) on the 4 layers at x1 and on x3 crops, and on the raw return's crops for the boy's two (the girl's arch comes from the same return); against the option's SKU photos and the default's (L bookends): worst pixcheck 4 points, pix3 7 points, NCC at most 0.085; no photo with 10 points and 0.15"
+ },
+ "assets": [
+  {
+   "kind": "room-option",
+   "frame": "K-boy",
+   "slot": "bookends",
+   "asset": "bookends-aliexpress-solid-beech-arch-bookends-with-black-steel",
+   "sku": "12000058962195729 (SKU 9, walnut large semi-circular) x 2",
+   "manifest": "assets/renders/boy/warm-modern/stage1-2026-11-24/manifest-wheels-r2.json",
+   "layer": "assets/renders/boy/warm-modern/stage1-2026-11-24/layers/bookends/bookends-aliexpress-solid-beech-arch-bookends-with-black-steel.png",
+   "rnd2_outside": 0,
+   "combos_outside": 0,
+   "pasted_score": 4.94,
+   "default_score": 5.0,
+   "size": "right board 123 px top to desk = 16.8 cm at the default's 7.32 px/cm (card 17, -1.2%); height ratio to the L default 1.108 against the cards' 1.111",
+   "aspect": "visible board width 40 px against the L's 37 (x1.08; the cards' widths x1.2): h/w about +10% (+-5% by the 1-2 px edges), R2B56-L1",
+   "colour": "medium walnut L* 17 a* 5 b* 9 (the L default's walnut L* 12): reads as SKU 9",
+   "supplier_pixels": "no copy (x1, x3, raw return)",
+   "verdict": "minor",
+   "go_live": true,
+   "reason": "two walnut arch boards with the semicircular top of SKU 9 at the ends of the books, the base dark at the desk; no edge, rim or halo at x1.5 and x2.2; SHARP 1.31 and GRAIN 0.12 as the default's family (the default 1.06/0.16, scored 5.0); the boards a little narrow for the card (R2B56-L1)",
+   "evidence": "scratch qa-r2b56/out/boy-desk-x1x2.jpg, boy-arch-x3.jpg, kids-arch-x15-x22.jpg, sku-arch.jpg",
+   "owner": "render-agent (L1, at the next touch)"
+  },
+  {
+   "kind": "room-option",
+   "frame": "K-boy",
+   "slot": "pen-cup",
+   "asset": "pen-cup-cj-walnut-beech-square-pen-cup-8x11-beech",
+   "sku": "CJYD204195902BY (beech)",
+   "manifest": "assets/renders/boy/warm-modern/stage1-2026-11-24/manifest-wheels-r2.json",
+   "layer": "assets/renders/boy/warm-modern/stage1-2026-11-24/layers/pen-cup/pen-cup-cj-walnut-beech-square-pen-cup-8x11-beech.png",
+   "rnd2_outside": 0,
+   "combos_outside": 0,
+   "pasted_score": 4.59,
+   "default_score": 6.31,
+   "size": "cup 80 x 72 px (rim to desk, front and side) against the walnut default's 83 x 74 (the same card, 8 x 8 x 11): -3.6%",
+   "supplier_pixels": "no copy (x1, x3, raw return)",
+   "verdict": "pass",
+   "go_live": true,
+   "reason": "a pale beech rounded square cup, front and right faces, the same pencils; clean edges and the default's shadow side at x2.2",
+   "evidence": "scratch qa-r2b56/out/boy-desk-x1x2.jpg, kids-pencup-x22.jpg",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "room-option",
+   "frame": "K-girl",
+   "slot": "bookends",
+   "asset": "bookends-aliexpress-solid-beech-arch-bookends-with-black-steel",
+   "method": "code (0 tokens): the K-boy edit's boards and shade ratio on the girl's room without the slot, her default books",
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-wheels-r2.json",
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/bookends/bookends-aliexpress-solid-beech-arch-bookends-with-black-steel.png",
+   "rnd2_outside": 0,
+   "combos_outside": 0,
+   "pasted_score": 6.31,
+   "default_score": 7.21,
+   "colour": "boards dE00 0.0 (right) and 0.53 (left) against the boy's arch: the same walnut",
+   "supplier_pixels": "no copy (x1, x3)",
+   "verdict": "fail (medium)",
+   "go_live": false,
+   "reason": "at x1.5 and clearly at x2.2, against her bright wall: (1) a 3 px slit of wall (x 2047-2049, L* 72) between the left arch and the beige book: the boards are the boy's edit's, the books her default's, 3 px further right; (2) a blue-grey cap on the left arch's top (x 2039-2043, y 770, L* 27-45, b* 4-5 against the board's 13-17); (3) on the right arch's left and top edge a 1-3 px grey rim with bright single-px holes (e.g. 2154/790 L* 62 inside the board) against a wall left bright (L* 55-60, the boy's pocket there is in shade at 40-44). Reads as cut; the boy's same boards are clean. The pasted test does not see it (EDGE 0 rows)",
+   "fix": "0 tokens: carry the boy's option piece whole (books, boards and the shaded pocket between them) onto her room, replacing only the wall outside the objects by her wall times the shade ratio; or close the slit, rebuild the boards' outer 2 px against her wall (no olive), fill the holes and take off the cap; then one QA round at x2.2",
+   "evidence": "scratch qa-r2b56/out/girl-desk-x1x2.jpg, girl-arch-x3.jpg, kids-arch-x15-x22.jpg, kids-arch-right-x6.jpg, kids-arch-left-x6.jpg",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "room-option",
+   "frame": "K-girl",
+   "slot": "pen-cup",
+   "asset": "pen-cup-cj-walnut-beech-square-pen-cup-8x11-walnut",
+   "sku": "CJYD204195901AZ (walnut)",
+   "method": "code (0 tokens): the boy's walnut default pixels and alpha on the girl's beech layer; 449 olive-reflection px moved to the walnut hue",
+   "manifest": "assets/renders/girl/warm-modern/stage1-2026-11-24/manifest-wheels-r2.json",
+   "layer": "assets/renders/girl/warm-modern/stage1-2026-11-24/layers/pen-cup/pen-cup-cj-walnut-beech-square-pen-cup-8x11-walnut.png",
+   "rnd2_outside": 0,
+   "combos_outside": 0,
+   "pasted_score": 3.98,
+   "default_score": 3.62,
+   "colour": "dE00 1.42 (lit half 1.57) against the boy's walnut cup in display; the two rooms' L default boards differ by 1.70: within the default's own gap",
+   "supplier_pixels": "no copy (x1, x3)",
+   "verdict": "pass",
+   "go_live": true,
+   "reason": "the boy's walnut cup, same size (83 x 74 px), reads as walnut beside his; the score above the default only by the indicative LIGHT 46 deg; GRAIN 1.67 and SHADOW x2 as the default's (1.68, x2); clean at x2.2",
+   "evidence": "scratch qa-r2b56/out/girl-desk-x1x2.jpg, kids-pencup-x22.jpg, girl-walnut-x4.jpg",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "default-row-fix",
+   "frame": "MB1",
+   "slot": "floor-lamp",
+   "asset": "floor-lamp-aliexpress-pleated-walnut-43x158-177278-master-a1-warm-light-fb15-fix1 (layer and shadow) + layers/manifest-fb16-fix1.json",
+   "tour_line": "site/tools/tour/master-mb1.warm-modern.json manifest -> layers/manifest-fb16-fix1.json",
+   "gate": "mean 1.288, p99 10, 1.40% over 8 (limits 1.5, 10, 2%); max 187 at the old fringe, which the truth frame keeps",
+   "verdict": "minor",
+   "go_live": true,
+   "reason": "the crack and the stepped arc are gone on the east row with the dome and the disc at x1.5, x2.2 and x5; the west rows are unchanged (row 10 does not reach them); only row 10's footprint changes; the default's change is invisible at x1.5 and at x2.2 shows only as the corner's pale hem over the walnut plate side by side (R2B56-L2)",
+   "evidence": "scratch qa-r2b56/out/mb1-default-east.jpg, mb1-default-corner-x5.jpg, mb1-east-sconces-x15.jpg, mb1-east-sconces-x22.jpg, mb1-east-corner-x5.jpg, mb1-step-x6.jpg",
+   "owner": "render-agent (L2, at the next touch of row 10)"
+  },
+  {
+   "kind": "room-option",
+   "frame": "MB1",
+   "slot": "bedside-sconces",
+   "asset": "wall-sconce-cj-travertine-dome-15-alt",
+   "rows": [
+    "east",
+    "west"
+   ],
+   "manifest": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/manifest-wheels-r2.json",
+   "batch4_verdict": "fail (medium): the east crack and arc from row 10",
+   "rnd2_outside": 0,
+   "verdict": "pass",
+   "go_live": "path b2 or a2 (with MB0)",
+   "reason": "on fix1 the east dome is a lit travertine dome under the shade's pleated hem, no crack, no arc; the west row unchanged and passed (a 1 px dotted grey arc on its right, dL* 6, at x5 only: for information)",
+   "evidence": "scratch qa-r2b56/out/mb1-east-sconces-x15.jpg, mb1-east-sconces-x22.jpg, mb1-west-x15-x22.jpg, mb1-west-x5.jpg",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "room-option",
+   "frame": "MB1",
+   "slot": "bedside-sconces",
+   "asset": "wall-sconce-cj-travertine-disc-25",
+   "rows": [
+    "east",
+    "west"
+   ],
+   "manifest": "assets/renders/master/warm-modern/mb1-2026-11-19/layers/manifest-wheels-r2.json",
+   "batch4_verdict": "fail (medium): the east crack and arc, and in both rows the halo crescent",
+   "rnd2_outside": 0,
+   "verdict": "fail (medium)",
+   "go_live": false,
+   "reason": "the east crack and arc are gone on fix1; the halo defect is untouched in both rows: the halo is a flat alpha 124 that ends 124 -> 0 in one px, and on the upper left a 3-6 px band of alpha 0 between it and the ring shows the wall (L* 69-73 between the halo's 78-80 and the ring's 87-89) with a stair-stepped outer edge: a grey crescent, a double rim, at x1.5 and x2.2. MB0's disc (round 1) has an even soft halo",
+   "fix": "0 tokens: close the halo-body gap and give the halo a soft falloff in place of the 124 -> 0 step (both rows; sconce_halo.py), new disc rows in a new wheel file; then one QA round. Until then MB1 goes live without the disc (path b2)",
+   "evidence": "scratch qa-r2b56/out/mb1-west-x15-x22.jpg, mb1-west-disc-x5.jpg, mb1-east-sconces-x22.jpg, mb0-disc-left-x15.jpg",
+   "owner": "render-agent"
+  }
+ ],
+ "not_checked": [
+  "the girl's toy basket (held, not published; the hand-off's sheets only)",
+  "the boy's pillowcase wheel (round 1, identical in r2)",
+  "the studio stills (all reused and passed before)",
+  "MB1's other batch-4 options: their composites differ from batch 4 only inside row 10's footprint, which none of them touches; their verdicts stand"
+ ],
+ "low_findings": [
+  "R2B56-L1",
+  "R2B56-L2"
+ ],
+ "process": [
+  "batch 7 edited the girl's manifest-wheels-r2.json in place while this QA ran (09:42; staged, not committed): the toy-basket wheel added and the copied frame rows moved to the bedspread fix1 files. room-wheel 9 and 11 publish a new file per round and never change an existing manifest; here it also means one file name now stands for two contents, one QA'd (61b993c5) and one not. render-agent: publish batch 7 as a new file (e.g. manifest-wheels-r2-fix1.json) and restore r2, or the coordinator ties the girl's go-live to batch 7's QA",
+  "a carry in code from another room needs the eye at x2.2 on every junction: the girl's arch took the boy's boards onto her default books, which sit 3 px further right, and onto a wall the boy's shade does not cover; the pasted test saw no edge row",
+  "MB1's tour line pointed to fix1 in the commit before this QA (behind HD_PUBLIC=0; rule 7); it passes here, so nothing to undo; next time the frame line moves after the QA",
+  "EFF1.3's x2 is about x2.2 of the canvas; batch 4 checked at x1.5 as its x2. This round looked at both; the two fails are visible at x1.5 and clear at x2.2"
+ ],
+ "repo_checks": {
+  "room.py": "boy mean 1.055 p99 5; girl mean 0.762 p99 3; master-mb1 mean 1.288 p99 10 over8 1.401% (fix1)",
+  "gate_fb16": "master-mb1 fix1 as room.py; manifest-fb16 for comparison mean 1.284, max 78",
+  "repocheck": "boy and girl: 0 outside region",
+  "pasted_test": "re-run from the repo files (finish/pasted_test.run_test): the hand-off's eight scores to the second decimal",
+  "test_all": "not run: no code changed in this deliverable (one site config line, the MB1 manifest pointer)"
+ }
+}
