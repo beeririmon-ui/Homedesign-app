@@ -5,15 +5,15 @@
  "decision": "FB37 (2026-12-01): round 2 of the wheels, cap 19,500 (STILLS-RS2's 2,800 is a separate ledger: assets/prompts/wm-stills-2026-11-28/jobs.json, budget rs2). Batch 1 (living room, M0-W): estimate 2,240, cap 2,800",
  "estimate_tool": "var2_estimate_cost (2026-12-01): nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50",
  "cap": 19500,
- "tokens_total": 8050,
+ "tokens_total": 8850,
  "by_room": {
   "living": 2300,
   "dining": 1300,
   "bath": 2650,
-  "master": 1800
+  "master": 2600
  },
  "by_budget": {
-  "r2": 8050
+  "r2": 8850
  },
  "jobs": [
   {
@@ -571,11 +571,12 @@
    "tokens": 50,
    "pid": "3b11840d-2277-40cd-93b5-a059fca837b0",
    "why": "the matte of the natural bedding still take 1 (600ebfac): the code matte left a ragged top edge; priced 50; forecast before send: 1,300 spent + 100 (2 mattes) + 2,300 planned (2 sill-vase edits, 2 bedding edits, the basket still, matte and edit) + 25% = 4,275 of 4,700",
-   "state": "sent (50 charged), waiting",
+   "state": "sent (50 charged), completed",
    "budget": "r2",
    "batch": 4,
    "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-ec15c0430bc1104d3c8da73f905766a5-0-1796188248492-15e2a1b5.jpg",
-   "date": "2026-12-02"
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-e058a893d8baa02bfc1e3d7c78ef3d8d-1796188499460-339da4ee.png"
   },
   {
    "key": "wm-wr2-st-mb-bedding-khaki-matte",
@@ -585,11 +586,12 @@
    "tokens": 50,
    "pid": "5392f674-0bc2-4900-af2d-0e2ce57b4c20",
    "why": "the matte of the khaki bedding still take 1 (c3ad7dd5): the code matte left a ragged top edge; priced 50; forecast before send: 1,300 spent + 100 (2 mattes) + 2,300 planned (2 sill-vase edits, 2 bedding edits, the basket still, matte and edit) + 25% = 4,275 of 4,700",
-   "state": "sent (50 charged), waiting",
+   "state": "sent (50 charged), completed",
    "budget": "r2",
    "batch": 4,
    "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-aa5ccdfa5159342e79325920b2a4b1c6-0-1796188319048-938b825b.jpg",
-   "date": "2026-12-02"
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-e4006a398062a05fba94d222d033b4a0-1796188499430-befd69c1.png"
   },
   {
    "key": "wm-wr2-mb-sv-mb1-jar-e1",
@@ -600,12 +602,98 @@
    "tokens": 400,
    "pid": "3a87b6d7-bcbf-42ed-9f1d-cdccde899ced",
    "why": "MB1 continuing MB0's sill-vase wheel (plan 3.3): the option vase-cj-black-matte-stoneware-jar-30-style4 in place of the default; crop [245,390,1205,930] x2.6667 (sha256 573e6c6e...); image 2 = OUR studio still (round 1), no SKU photo; prompt wr2/prompts/bed-b4.json#edit-mb1-jar; priced 400; forecast before send: 1,400 spent + 2,300 planned + 25% = 4,275 of 4,700",
-   "state": "sent (400 charged), waiting",
+   "state": "sent (400 charged), completed",
    "budget": "r2",
    "batch": 4,
    "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/8c0f7a46-92d7-4920-9c6f-11d9c1d2a907.png",
    "refs": [
     "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/a536b42c-0426-4ece-aa79-6e60e4f6974d.png"
+   ],
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-dd840bf38082e7a438b4e1b0f9a4a03d-0-1796188585137-16382bba.jpg"
+  },
+  {
+   "key": "wm-wr2-mb-sv-mb1-clay-e1",
+   "room": "master",
+   "frame": "MB1",
+   "slot": "sill-vase",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "2a0ea7d9-a7bd-4363-96f8-6ccc529d934a",
+   "why": "MB1 continuing MB0's sill-vase wheel (plan 3.3): the option vase-aliexpress-vintage-distressed-clay-vase-589009-l in place of the default; the same crop and upload as the jar; image 2 = OUR studio still (round 1), no SKU photo; prompt wr2/prompts/bed-b4.json#edit-mb1-clay; priced 400; forecast before send: 1,800 spent + 1,900 planned (2 bedding edits, the basket still, matte and edit) + 25% = 4,175 of 4,700",
+   "state": "sent (400 charged), completed",
+   "budget": "r2",
+   "batch": 4,
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/8c0f7a46-92d7-4920-9c6f-11d9c1d2a907.png",
+   "refs": [
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/44c59df5-4948-4af9-9398-7f2940bd9b27.png"
+   ],
+   "date": "2026-12-02",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-b8fd5cd24f0a4396e8c8dd78d9bef6ab-0-1796192555540-764e4722.jpg"
+  },
+  {
+   "key": "wm-wr2-mb-upload-still-khaki",
+   "room": "master",
+   "frame": "MB0, MB1",
+   "slot": "bedding",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "pid": null,
+   "why": "image 2 (the only product reference) for both khaki bedding edits: OUR studio still of bedding-cj-washed-cotton-khaki-set-220x240 (stills-b4/out/master__bedding-khaki.png, gate passed: dE00 1.6, pixcheck no copy at x1, x3 and raw), never a SKU photo",
+   "state": "uploaded (PUT 200, 724,826 bytes)",
+   "budget": "r2",
+   "batch": 4,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/59d30055-d1ad-4e09-b2fc-2f0da8f9cd8b.png",
+   "verdict": "USED",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-mb-upload-mb0-bd-crop",
+   "room": "master",
+   "frame": "MB0",
+   "slot": "bedding",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "pid": null,
+   "why": "image 1 of the MB0 khaki edit: the crop of the MB0 display composite [160,180,2560,1530] x1.0667 (send/mb0-bd-khaki.png, sha256 0aee63c3...)",
+   "state": "uploaded (PUT 200, 5,128,569 bytes)",
+   "budget": "r2",
+   "batch": 4,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/1e5f6069-2e39-4574-b032-f7871f5f6319.png",
+   "verdict": "USED",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-mb-upload-mb1-bd-crop",
+   "room": "master",
+   "frame": "MB1",
+   "slot": "bedding",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "pid": null,
+   "why": "image 1 of the MB1 khaki edit: the crop of the MB1 display composite [280,650,1800,1505] x1.6842 (send/mb1-bd-khaki.png, sha256 ac6de4e7...)",
+   "state": "uploaded (PUT 200, 4,397,499 bytes)",
+   "budget": "r2",
+   "batch": 4,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/05406b89-691c-40db-b48c-9f13b219540b.png",
+   "verdict": "USED",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-mb-bd-mb0-khaki-e1",
+   "room": "master",
+   "frame": "MB0",
+   "slot": "bedding",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "38601abd-a82b-4ff0-a6fd-da1acf1aa553",
+   "why": "the bedding half wheel in MB0 (plan 3.1 row 8): bedding-cj-washed-cotton-khaki-set-220x240 in place of the natural linen default, after the dE00 gate in code passed (b4/gate4.json: min 10.4 Flax/Khaki in MB1); crop [160,180,2560,1530] x1.0667 (sha256 0aee63c3...); image 2 = OUR khaki studio still (gate passed), no SKU photo; prompt wr2/prompts/bed-b4.json#edit-mb0-khaki; priced 400; forecast before send: 2,200 spent + 1,500 planned + 25% = 4,075 of 4,700",
+   "state": "sent (400 charged), waiting",
+   "budget": "r2",
+   "batch": 4,
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/1e5f6069-2e39-4574-b032-f7871f5f6319.png",
+   "refs": [
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/59d30055-d1ad-4e09-b2fc-2f0da8f9cd8b.png"
    ],
    "date": "2026-12-02"
   }
@@ -639,7 +727,7 @@
   "1": 2300,
   "2": 1300,
   "3": 2650,
-  "4": 1800
+  "4": 2600
  },
  "reconciled_2026_12_02_resume2": {
   "date": "2026-12-02",
@@ -676,6 +764,6 @@
   "cap": 4700,
   "rows": "plan 3.1 rows 8 and 10, 3.3 (MB1) and 3.4: bedding, a half wheel in MB0 and MB1 (2 stills, 2 edits, behind the dE00 gate); MB1 continuing MB0's wheels (bedside-sconces as rows, sill-vase: 4 edits; the throw in code); bench-basket, a half wheel in MB1 (1 still shared with the work room, 1 edit); prints out (PRINT-PX waits for PR1)",
   "method": "no supplier SKU photo as an input or reference to var2 (coordinator 2026-12-02): our studio still first, passing its gate, then the in-room edit with our still as the only product reference; pixcheck at x1, on a x3 crop and on the raw return",
-  "tokens": 1800
+  "tokens": 2600
  }
 }
