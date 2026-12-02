@@ -224,6 +224,34 @@
     "px": 144,
     "rule": "room-only option pixels where every FB13 cushion set has alpha: alpha x (1 - min set alpha)",
     "tool": "wr2/tools/yield_alpha.py (scratch)"
+   },
+   "strip_and_rings_2026_12_02": {
+    "date": "2026-12-02",
+    "why": "docs/qa/qa-r2-batch1-2026-12-02.json (fix 1) and docs/proposals/wm-wheels-round2-2026-12-01.md (Bowl and moon jar decisions, condition 2)",
+    "cushion_sets": "manifest-wheel-pecan-fix2.json (sets A and C -fix2)",
+    "strip": {
+     "px": 109,
+     "alpha_sum_before": 72.47,
+     "alpha_sum_after": 19.69,
+     "pass2": {
+      "zone": [
+       1772,
+       1212,
+       1818,
+       1258
+      ],
+      "ring_unmixed_px": 68,
+      "ring_alpha_sum_before": 65.19,
+      "ring_alpha_sum_after": 5.92,
+      "no_set_reddish_neutralised_px": 4,
+      "no_set_dark_boucle_cloned_px": 10,
+      "neutral_ab": [
+       4.32,
+       9.05
+      ]
+     }
+    },
+    "tool": "wr2/b1fix/stripfix.py + stripfix2.py (scratch)"
    }
   }
  },

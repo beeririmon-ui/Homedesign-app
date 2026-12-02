@@ -224,6 +224,62 @@
     "px": 131,
     "rule": "room-only option pixels where every FB13 cushion set has alpha: alpha x (1 - min set alpha)",
     "tool": "wr2/tools/yield_alpha.py (scratch)"
+   },
+   "strip_and_rings_2026_12_02": {
+    "date": "2026-12-02",
+    "why": "docs/qa/qa-r2-batch1-2026-12-02.json (fix 1) and docs/proposals/wm-wheels-round2-2026-12-01.md (Bowl and moon jar decisions, condition 2)",
+    "cushion_sets": "manifest-wheel-pecan-fix2.json (sets A and C -fix2)",
+    "strip": {
+     "px": 132,
+     "alpha_sum_before": 73.0,
+     "alpha_sum_after": 34.79,
+     "pass2": {
+      "zone": [
+       1772,
+       1212,
+       1818,
+       1258
+      ],
+      "ring_unmixed_px": 44,
+      "ring_alpha_sum_before": 42.14,
+      "ring_alpha_sum_after": 6.2,
+      "no_set_reddish_neutralised_px": 84,
+      "no_set_dark_boucle_cloned_px": 52,
+      "neutral_ab": [
+       4.42,
+       9.38
+      ]
+     }
+    },
+    "tool": "wr2/b1fix/stripfix.py + stripfix2.py (scratch)",
+    "rings_warmed": {
+     "tool": "wr2/b1fix/warm.py (scratch)",
+     "px": 863,
+     "px_w_over_half": 265,
+     "target_h": 66.0,
+     "ring_before": {
+      "L": 58.0,
+      "a": 2.9,
+      "b": 13.8,
+      "C": 14.1,
+      "h": 78.3
+     },
+     "ring_after": {
+      "L": 57.9,
+      "a": 4.7,
+      "b": 13.1,
+      "C": 14.0,
+      "h": 70.2
+     },
+     "max_dE76": 4.1,
+     "sku_ring": {
+      "L": 61.8,
+      "a": 4.7,
+      "b": 10.4,
+      "C": 11.4,
+      "h": 65.7
+     }
+    }
    }
   }
  },

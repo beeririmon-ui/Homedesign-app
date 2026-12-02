@@ -8404,7 +8404,7 @@
      3.3
     ],
     "de00": 7.67,
-    "de00_exposure_matched": 1.42,
+    "de00_exposure_matched": 1.41,
     "exposure_k": 0.709,
     "reference": "card dominant_hex #ECE9E3",
     "spec_2_1": {
@@ -8416,7 +8416,7 @@
      "halo_by_side": {
       "up": {
        "dL_p50": -0.35,
-       "dL_p99": 0.7
+       "dL_p99": 0.68
       },
       "left": {
        "dL_p50": 0.0,
@@ -8427,15 +8427,15 @@
        "dL_p99": 0.35
       },
       "down": {
-       "dL_p50": -9.97,
+       "dL_p50": -11.38,
        "dL_p99": 0.35
       }
      },
-     "ring_px_lighter_1L": 37,
-     "edge_10_90_px": 1.8,
-     "product_rmax": 0.387,
-     "shadow_rmax": 0.417,
-     "fill": 0.68,
+     "ring_px_lighter_1L": 33,
+     "edge_10_90_px": 1.96,
+     "product_rmax": 0.402,
+     "shadow_rmax": 0.44,
+     "fill": 0.728,
      "centre": [
       0.5,
       0.5
@@ -8522,9 +8522,45 @@
       "max_inliers": 3
      }
     },
-    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
+    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat",
+    "code_fit": {
+     "date": "2026-12-02",
+     "scale_y": 1.07,
+     "max_scale_y": 1.09,
+     "about_row": 512.0,
+     "crop_top": 36,
+     "why": "QA r2 batch 1 fix 4 (docs/qa/qa-wheels-r1-stills-2026-12-01.md, Round 2 batch 1 and RS2): the aspect sat on the 8% gate (about 1.01 against the card 1.09); a vertical fit of the whole tile about the product centre is faithful (the ribs are vertical); x1.07 gives the card",
+     "mask_bbox_before": [
+      224,
+      164,
+      800,
+      860
+     ],
+     "mask_bbox_after": [
+      224,
+      140,
+      800,
+      885
+     ],
+     "tool": "render-agent scratchpad rs2fix/rs2fix.py"
+    },
+    "supplier_pixel_check_after_fix": {
+     "tool": "pixcheck.py",
+     "result": {
+      "still": "bath__candle.png",
+      "card": "candle-cj-ribbed-matte-ceramic-candle-cup-9",
+      "photos": 6,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "01.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 3
+     }
+    }
    },
-   "note": "STILLS-RS2: sold empty and shown empty; matte, ribs up to a thin rim, no collar (QA re-shoot 2026-12-01)",
+   "note": "STILLS-RS2: sold empty and shown empty; matte, ribs up to a thin rim, no collar (QA re-shoot 2026-12-01) | 2026-12-02: vertical fit x1.07 in code; not QA'd since",
    "gate_2026_12_02": {
     "by": "render-agent (resume)",
     "verdict": "FAIL (narrow)",
@@ -13624,12 +13660,12 @@
        "dL_p99": -0.35
       },
       "left": {
-       "dL_p50": -1.05,
-       "dL_p99": -0.78
-      },
-      "right": {
        "dL_p50": 0.0,
        "dL_p99": 0.35
+      },
+      "right": {
+       "dL_p50": -1.05,
+       "dL_p99": -0.78
       },
       "down": {
        "dL_p50": -10.33,
@@ -13638,11 +13674,11 @@
      },
      "ring_px_lighter_1L": 1,
      "edge_10_90_px": 2.0,
-     "product_rmax": 0.397,
-     "shadow_rmax": 0.443,
+     "product_rmax": 0.398,
+     "shadow_rmax": 0.442,
      "fill": 0.721,
      "centre": [
-      0.5,
+      0.499,
       0.5
      ]
     }
@@ -13723,9 +13759,33 @@
       "max_inliers": 3
      }
     },
-    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
+    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat",
+    "mirror": {
+     "date": "2026-12-02",
+     "why": "QA r2 batch 1: the contact shadow fell left (centroid dx -110 px), against the set; a stone pen cup has no side (studio-stills 6)",
+     "shadow_centroid_dx_before": -109.5,
+     "shadow_centroid_dx_after": 109.5,
+     "pixcheck_before_mirror": "no copy (the published RS2 file, 3 points)",
+     "still_hidden": "yes: about 18% short (QA); the studio-exclude line stays",
+     "tool": "render-agent scratchpad rs2fix/rs2fix.py"
+    },
+    "supplier_pixel_check_after_fix": {
+     "tool": "pixcheck.py",
+     "result": {
+      "still": "work__desk-organizer.png",
+      "card": "desk-organizer-cj-cave-stone-pen-cup-8x11",
+      "photos": 5,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "01.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 3
+     }
+    }
    },
-   "note": "STILLS-RS2: nano-banana-2 on our own earlier text-only return (no supplier image): the other method once, after two text-only takes failed on one detail (studio-stills 2) (the t2i r1 squat cup 15b85894 made 8 x 11, the chip removed). Cream sandstone, the in_room SKU",
+   "note": "STILLS-RS2: nano-banana-2 on our own earlier text-only return (no supplier image): the other method once, after two text-only takes failed on one detail (studio-stills 2) (the t2i r1 squat cup 15b85894 made 8 x 11, the chip removed). Cream sandstone, the in_room SKU | 2026-12-02: mirrored in code (shadow right); not QA'd since",
    "gate_2026_12_02": {
     "by": "render-agent (resume)",
     "verdict": "FAIL",

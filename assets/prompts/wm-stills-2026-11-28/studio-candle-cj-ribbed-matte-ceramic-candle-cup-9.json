@@ -55,5 +55,28 @@
   },
   "max_inliers": 3
  },
- "note": "STILLS-RS2: sold empty and shown empty; matte, ribs up to a thin rim, no collar (QA re-shoot 2026-12-01)"
+ "note": "STILLS-RS2: sold empty and shown empty; matte, ribs up to a thin rim, no collar (QA re-shoot 2026-12-01)",
+ "post_2026_12_02": {
+  "code_fit": {
+   "date": "2026-12-02",
+   "scale_y": 1.07,
+   "max_scale_y": 1.09,
+   "about_row": 512.0,
+   "crop_top": 36,
+   "why": "QA r2 batch 1 fix 4 (docs/qa/qa-wheels-r1-stills-2026-12-01.md, Round 2 batch 1 and RS2): the aspect sat on the 8% gate (about 1.01 against the card 1.09); a vertical fit of the whole tile about the product centre is faithful (the ribs are vertical); x1.07 gives the card",
+   "mask_bbox_before": [
+    224,
+    164,
+    800,
+    860
+   ],
+   "mask_bbox_after": [
+    224,
+    140,
+    800,
+    885
+   ],
+   "tool": "render-agent scratchpad rs2fix/rs2fix.py"
+  }
+ }
 }

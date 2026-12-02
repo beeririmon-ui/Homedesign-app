@@ -5,13 +5,13 @@
  "decision": "FB37 (2026-12-01): round 2 of the wheels, cap 19,500 (STILLS-RS2's 2,800 is a separate ledger: assets/prompts/wm-stills-2026-11-28/jobs.json, budget rs2). Batch 1 (living room, M0-W): estimate 2,240, cap 2,800",
  "estimate_tool": "var2_estimate_cost (2026-12-01): nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50",
  "cap": 19500,
- "tokens_total": 2850,
+ "tokens_total": 3600,
  "by_room": {
-  "living": 2050,
-  "dining": 800
+  "living": 2300,
+  "dining": 1300
  },
  "by_budget": {
-  "r2": 2850
+  "r2": 3600
  },
  "jobs": [
   {
@@ -138,7 +138,7 @@
    "date": "2026-12-02",
    "budget": "r2",
    "batch": 2,
-   "verdict": "pending"
+   "verdict": "NOT USED: the tall holder a slender trumpet candlestick with two rings and both pieces about 20% too tall for their width (collected 2026-12-02 on resume: completed)"
   },
   {
    "key": "wm-wr2-kd-lava-e2-20261202",
@@ -152,7 +152,64 @@
    "date": "2026-12-02",
    "budget": "r2",
    "batch": 2,
-   "verdict": "pending"
+   "verdict": "USED: the D1 lava option layer (manifest-wheels-r2.json of the dining folder), refit in code; collected 2026-12-02 on resume: completed"
+  },
+  {
+   "key": "wm-wr2-st-kd-lava-t2i-r1",
+   "room": "dining",
+   "slot": "candle-holders",
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "e7b9fdbf-2473-41d0-b0d7-4c537795fd62",
+   "why": "studio still for the D1 half-wheel option candle-holders-aliexpress-black-lava-stone-candle-holders (plan 3.1 row 4); text only (studio-stills 2), the prompt from stills-r2/prompts/dining.json; matte in code (studio.py raw, 0 tokens: black stone on cream); forecast before send: 800 spent + 250 + 25% retake = 1,112 of 1,300; then the moon jar (250) only if this passes first time",
+   "state": "sent (250 charged)",
+   "date": "2026-12-02",
+   "budget": "r2",
+   "batch": 2,
+   "verdict": "NOT USED: both holders about the same height (the SKU 11 and 7 cm), the tall one squat (h/w about 1.43 against 1.83), each top a flat plate with a separate cup on it (the SKU: one stone piece with a short flared lip), hard sun-like light; 2nd text-only take sent"
+  },
+  {
+   "key": "wm-wr2-st-lv-bowl-t2i-r3",
+   "room": "living",
+   "slot": "bowl",
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "57c1c783-8067-4a7d-8374-3072cab2a49a",
+   "why": "QA r2 batch 1 fix 3 and the designer decision (a) of 2026-12-02: re-shoot the swirl bowl as sold (Large White CJCJ241334805EV: cream glaze, sandy tan-brown brush swirl, a straight wide cone on a small foot ring, D21.3 x H5.2); the 3rd text-only take, ordered by the coordinator with QA #3 shape wording (r2 c32e08b2 was a flat dish on a wide foot); prompt stills-r2/prompts/resume.json; forecast before send: 2,050 spent + 250 + 50 matte + 25% = 2,425 of 2,800",
+   "state": "sent (250 charged)",
+   "date": "2026-12-02",
+   "budget": "r2",
+   "batch": 1,
+   "verdict": "NOT USED: the straight cone and small foot are right, but drawn deep (h/w about 0.56 against 0.244, a ramen bowl) and the swirl as fine pin lines with many specks (SKU: broad brush rings); three text-only takes failed (r1 deep, r2 flat dish on a wide foot, r3 deep cone): studio-stills 7, the other method once next"
+  },
+  {
+   "key": "wm-wr2-st-kd-lava-t2i-r2",
+   "room": "dining",
+   "slot": "candle-holders",
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "143d5eb7-3f21-436e-8753-0acb6bfeba12",
+   "why": "2nd and last text-only take for the lava still (studio-stills 7: at most two), written against take 1 (e7b9fdbf): two clearly different heights, one-piece stone with a carved lip (no plate or cup), soft light; prompt stills-r2/prompts/dining.json key #r2; forecast before send: 1,050 spent + 250 = 1,300 of 1,300, no third take; this takes the moon jar still out of batch 2 (the coordinator: candle-holders first)",
+   "state": "sent (250 charged)",
+   "date": "2026-12-02",
+   "budget": "r2",
+   "batch": 2,
+   "verdict": "NOT USED: two spool-shaped stone pieces of different heights now, but the short one about 21% too tall for its width (h/w 1.41 against 1.17, corrected for the 30 degree view; the tall one 1.95 against 1.83) and the columns straight cylinders with incised spiral lines (SKU: a waisted column with chunky rounded spiral ridges); a 17% code squash would crush the pits (not faithful). Two text-only takes failed; the other method (nano-banana-2 on our own return, about 400) does not fit: batch 2 is at its cap 1,300. The lava still waits; the moon jar still is out of batch 2"
+  },
+  {
+   "key": "wm-wr2-st-lv-bowl-nano-own-r1",
+   "room": "living",
+   "slot": "bowl",
+   "model": "nano-banana-2 1K i2i",
+   "tokens": 0,
+   "pid": null,
+   "why": "studio-stills 7, the other method once after three text-only failures: nano-banana-2 on our own return only (the flux r2 return c32e08b2, its var2 URL; no supplier image): keep the inside swirl, rim, colours, backdrop and camera; change only the underside to a straight cone on a small foot ring; forecast before send: 2,300 spent + 350 + 50 matte = 2,700 of 2,800, no retake (the other method runs once)",
+   "state": "NOT SENT: the call was denied by the permission system (it departs from the coordinator instruction: text-only flux); 0 charged",
+   "date": "2026-12-02",
+   "budget": "r2",
+   "batch": 1,
+   "verdict": "NOT SENT; the swirl still goes back to the coordinator (other method or backlog)",
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-b5b2fc5f961a214c0c2e8a2da6fa61bb-0-1796171861086-ca7ac718.jpg (our flux return c32e08b2)"
   }
  ],
  "reconciled_2026_12_02": {
@@ -178,10 +235,26 @@
   "estimate": 1040,
   "cap": 1300,
   "rows": "plan 3.1 rows 4-5: candle-holders on D1 (a half wheel, 1 edit + 1 still); bench-pad on D1 and D2 (a half wheel in code, behind the dE00 gate)",
-  "tokens": 800
+  "tokens": 1300
  },
  "by_batch": {
-  "1": 2050,
-  "2": 800
+  "1": 2300,
+  "2": 1300
+ },
+ "reconciled_2026_12_02_resume2": {
+  "date": "2026-12-02",
+  "by": "render-agent (resume after the 2nd container restart)",
+  "how": "the killed session (01:45Z) left two batch-2 edits pending: both fetched with var2_get_results (completed: 4bdc37e9, d69e7781); its transcript and the Var2 MCP log for 00:48-01:45Z show exactly 2 create_image and 1 request_upload, both edits already in this ledger; no paid call unlogged",
+  "after_resume": {
+   "batch1": {
+    "tokens": 2300,
+    "cap": 2800
+   },
+   "batch2": {
+    "tokens": 1300,
+    "cap": 1300
+   },
+   "rs2": "2,750 of 2,800 (assets/prompts/wm-stills-2026-11-28/jobs.json): no RS2 call"
+  }
  }
 }
