@@ -1,0 +1,106 @@
+{
+ "asset_id": "wm-wr2-girl-bookends-bookends-aliexpress-solid-beech-arch-bookends-with-black-steel",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch56-kids-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md",
+ "room": "girl",
+ "frame": "K-girl",
+ "slot": "bookends",
+ "product": "bookends-aliexpress-solid-beech-arch-bookends-with-black-steel",
+ "job": {
+  "model": "code (carried from the K-boy edit)",
+  "tokens": 0,
+  "carried_from": "b5-be-arch",
+  "carried_job": "wm-wr2-kb-desk-pair-e1",
+  "carried_pid": "6f7c082f-ad39-41c6-b206-d0ebaee5467c",
+  "how": "the K-boy edit's arch boards and their shading ratio (luma of the edit over the boy's room without the slot) put on the K-girl room without the slot (the same camera and shell, pixel for pixel; room-wheel 2.3 and girl_from_boy.py), the same code fixes (feet, card height, softening); no new var2 call",
+  "ledger": "assets/prompts/wm-wheels-r2-2026-12-01/jobs.json"
+ },
+ "crop": [
+  1720,
+  520,
+  2680,
+  1060
+ ],
+ "sent_px": [
+  2560,
+  1440
+ ],
+ "sent_sha256": "baaa67d42604414f5538cfdfcffb64d8e0231ad2f00fdfc2d4fe7fec3f50d4a3",
+ "registration": {
+  "matches": 127,
+  "inliers": 46,
+  "residual_px_median": 0.851,
+  "residual_px_p90": 1.22,
+  "A": [
+   [
+    0.931214,
+    0.000379,
+    -1.309355
+   ],
+   [
+    -0.000508,
+    0.928112,
+    6.520942
+   ]
+  ],
+  "tone_gain_offset": [
+   [
+    0.9873,
+    -0.0087
+   ],
+   [
+    0.9839,
+    0.0036
+   ],
+   [
+    0.9996,
+    -0.0081
+   ]
+  ],
+  "unchanged_share": 0.947,
+  "returned_px": [
+   2752,
+   1536
+  ],
+  "mean_abs_diff_unchanged": 4.18,
+  "carried_from": "b5-be-arch (the K-boy edit, registered on the K-boy crop; the same camera and shell)"
+ },
+ "cut": {
+  "row": 3,
+  "refit": [],
+  "core_px": 22145,
+  "core_bbox_canvas": [
+   2034,
+   718,
+   2188,
+   894
+  ],
+  "alpha_px": 28783,
+  "alpha_255_px": 24396,
+  "shadow_px": 13060,
+  "opts": {
+   "zone": [
+    1988,
+    690,
+    2292,
+    910
+   ],
+   "reg_file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/ret/b6-be-arch-fit-reg.npz",
+   "mask_file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/rooms/girl/opt/b6-be-arch-core-fit.png",
+   "soften": 0.7,
+   "fringe": [
+    2,
+    6
+   ]
+  },
+  "code_fixes": {
+   "black_toe": {
+    "rule": "L* < 22 mapped to 11.6 + L*/22 x 10.4 (the plate p0.5)",
+    "px": 4719
+   }
+  }
+ },
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the references and the settings are kept",
+ "references_policy": "supplier photos are references only (var2 fetches the card URL); no supplier pixel is in a layer or a committed file"
+}

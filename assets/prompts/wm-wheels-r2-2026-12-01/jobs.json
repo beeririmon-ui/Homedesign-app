@@ -894,7 +894,7 @@
    "budget": "r2",
    "batch": 6,
    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/bc77f292-c05e-48e0-9eb1-3222fc10cdfd.png",
-   "verdict": "USED",
+   "verdict": "USED (both batch-6 edits)",
    "date": "2026-12-02"
   },
   {
@@ -909,7 +909,7 @@
    "budget": "r2",
    "batch": 6,
    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/80cb4687-9826-4b78-9a73-e66d2811454d.png",
-   "verdict": "USED",
+   "verdict": "USED (image 2 of the jute edit)",
    "date": "2026-12-02"
   },
   {
@@ -924,7 +924,7 @@
    "state": "sent (400 charged), completed",
    "budget": "r2",
    "batch": 6,
-   "verdict": "pending",
+   "verdict": "HELD, not published: the K-girl jute layer is built in scratch (rooms/girl/opt/b6-tb-jute-*; refit x0.877 to the card over the clean room; RND2 0 alone; pixcheck no copy at x1, x3 and raw), but the white default is larger and the throw (bedspread, a 3-colour wheel) has a hole and a baked handle where it stood: with Pink or Deep Chestnut a brown strip and the handle ghost show at x2. Needs a 0-token fix of the bedspread rows (the coordinator's decision)",
    "date": "2026-12-02",
    "share": "https://www.var2.ai/image/a5a657e2-dc74-40eb-9adc-9f0c2349defe",
    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-cbcbaba81d0e5de654bff4f7523a9c5b-0-1796197731793-fb569227.jpg"
@@ -941,7 +941,7 @@
    "state": "sent (400 charged), completed",
    "budget": "r2",
    "batch": 6,
-   "verdict": "pending",
+   "verdict": "HELD with the jute edit (see wm-wr2-kg-tb-jute-e1): the clean room under the refit jute basket in the scratch layer; not published",
    "date": "2026-12-02",
    "share": "https://www.var2.ai/image/114120f2-b106-4990-86f5-ad68ff2a515f",
    "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/bc77f292-c05e-48e0-9eb1-3222fc10cdfd.png",
@@ -1030,15 +1030,21 @@
   "room": "boy (K-boy)",
   "estimate": 800,
   "cap": 1000,
+  "tokens": 400,
+  "left": 600,
   "rows": "plan 3.1 rows 11-12: bookends (L walnut on steel -> walnut arch on steel) and pen-cup (walnut -> beech), half wheels",
-  "method": "no supplier SKU photo as a var2 input: our published studio stills are the only product references (pixcheck no copy re-run 2026-12-02); pixcheck of each layer at x1, on a x3 crop and on the raw return; the two desk options on one surface, not touching, sent as one paired edit (room-wheel 2.3: the cheaper way first)"
+  "method": "no supplier SKU photo as a var2 input: our published studio stills were the only product references (pixcheck re-run 2026-12-02: no copy); pixcheck of each layer at x1, on a x3 crop and on the raw return; the two desk options on one surface, not touching, sent as one paired edit (room-wheel 2.3)",
+  "outcome": "both half wheels published (stage1-2026-11-24/manifest-wheels-r2.json, on r1): RND2 0 alone and together, repo-only 0 and identical; pasted bookends 4.94 vs 5.0, pen-cup 4.59 vs 6.31; one edit for both rows (400 of the 800 estimate)"
  },
  "batch6": {
   "brief": "briefs/wm-wheels-r2-batch56-kids-2026-12-02.md",
   "room": "girl (K-girl)",
   "estimate": 800,
   "cap": 1000,
+  "tokens": 800,
+  "left": 200,
   "rows": "plan 3.1 rows 13-15: toy-basket (white cotton rope -> jute), bookends (L -> arch) and pen-cup (beech -> walnut, in code), half wheels",
-  "method": "as batch 5; the bookends first by code from the boy s arch layer (the same camera and shell, room-wheel 2.3 and girl_from_boy.py), an edit only if that fails its gates; the pen-cup in code (0 tokens)"
+  "method": "as batch 5; the bookends by code from the K-boy arch edit (the same camera and shell), the pen-cup by code from the K-boy walnut default (0 tokens each); the toy-basket one edit with OUR jute still plus one clean-room edit (the jute drawn at the white default's size: +14%)",
+  "outcome": "bookends and pen-cup published (stage1-2026-11-24/manifest-wheels-r2.json of the girl, on manifest-g1-fb16.json): RND2 0 in every combination, repo-only 0 and identical; toy-basket held: its layer is ready in scratch, but the throw wheel's Pink and Deep Chestnut show the hole the white default left in the bedspread rows (a 0-token fix of those rows is the coordinator's decision); after the clean-room edit no further batch-6 call fit (800 + 400 x1.25 > 1,000)"
  }
 }
