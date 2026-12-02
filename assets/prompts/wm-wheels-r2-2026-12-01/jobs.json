@@ -5,15 +5,17 @@
  "decision": "FB37 (2026-12-01): round 2 of the wheels, cap 19,500 (STILLS-RS2's 2,800 is a separate ledger: assets/prompts/wm-stills-2026-11-28/jobs.json, budget rs2). Batch 1 (living room, M0-W): estimate 2,240, cap 2,800",
  "estimate_tool": "var2_estimate_cost (2026-12-01): nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50",
  "cap": 19500,
- "tokens_total": 9950,
+ "tokens_total": 11150,
  "by_room": {
   "living": 2300,
   "dining": 1300,
   "bath": 2650,
-  "master": 3700
+  "master": 3700,
+  "boy": 400,
+  "girl": 800
  },
  "by_budget": {
-  "r2": 9950
+  "r2": 11150
  },
  "jobs": [
   {
@@ -817,6 +819,133 @@
    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-0e4cd293fd36c5587d303e8591a47f73-0-1796196159566-dddd5c28.jpg",
    "return": "wr2/ret/mb1-bb-jute.jpg",
    "verdict": "USED: the MB1 bench-basket jute option (mb1-2026-11-19/layers/manifest-wheels-r2.json): chroma x1.47 and black toe in code; RND2 0; pasted 4.39 vs the default's 6.3 (GRAIN on jute: the known over-flag); body width within 5% of the default; pixcheck no copy at x1 (2), x3 (3) and raw (2)"
+  },
+  {
+   "key": "wm-wr2-kb-upload-desk-crop",
+   "room": "boy",
+   "frame": "K-boy",
+   "slot": "bookends+pen-cup",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "why": "image 1 of the K-boy desk paired edit: the crop of the K-boy display composite [1720,520,2680,1060] x2.6667 (send/b5-be-arch.png, sha256 68ab6b62...)",
+   "state": "uploaded (PUT 200)",
+   "budget": "r2",
+   "batch": 5,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/47bdc74d-512b-43ad-b4a8-cc3377ccce64.png",
+   "verdict": "USED",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-kb-upload-still-arch",
+   "room": "boy",
+   "frame": "K-boy",
+   "slot": "bookends",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "why": "image 2 (the only bookends reference) of the K-boy desk edit: OUR studio still wheel-studio/warm-modern/work/bookends/bookends-aliexpress-solid-beech-arch-bookends-with-black-steel.png (walnut arch, SKU 9; pixcheck re-run 2026-12-02: no copy, 24 photos), never a SKU photo",
+   "state": "uploaded (PUT 200)",
+   "budget": "r2",
+   "batch": 5,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/7eaaa52e-7be2-461a-8052-7612edba179e.png",
+   "verdict": "USED",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-kb-upload-still-beech",
+   "room": "boy",
+   "frame": "K-boy",
+   "slot": "pen-cup",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "why": "image 3 (the only pen-cup reference) of the K-boy desk edit: OUR studio still wheel-studio/warm-modern/girl/pen-cup/pen-cup-cj-walnut-beech-square-pen-cup-8x11-beech.png (pixcheck re-run 2026-12-02: no copy, 11 photos), never a SKU photo",
+   "state": "uploaded (PUT 200)",
+   "budget": "r2",
+   "batch": 5,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/7d67cb57-6cb4-4b59-98b0-45707cfbb6a1.png",
+   "verdict": "USED",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-kb-desk-pair-e1",
+   "room": "boy",
+   "frame": "K-boy",
+   "slot": "bookends+pen-cup",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "6f7c082f-ad39-41c6-b206-d0ebaee5467c",
+   "why": "the two K-boy desk half wheels (plan 3.1 rows 11-12) as one paired edit (room-wheel 2.3: two wheels on one surface, not touching, 97 px apart): bookends L -> walnut arch on steel, pen-cup walnut -> beech; crop [1720,520,2680,1060] x2.6667 (sha256 68ab6b62...); image 2 = OUR arch still, image 3 = OUR beech still, no SKU photo; prompt wr2/prompts/kids-b56.json#edit-boy-desk; priced 400 (var2_estimate_cost, 2026-12-02); forecast before send: 0 spent + 400 x1.25 = 500 of 1,000",
+   "state": "sent (400 charged), completed",
+   "budget": "r2",
+   "batch": 5,
+   "verdict": "USED: both K-boy desk options (stage1-2026-11-24/manifest-wheels-r2.json): bookends walnut arch (feet taken out and boards x0.87-0.88 vertically to the card in code; pasted 4.94 vs the default 5.0) and pen-cup beech (refit x0.95; pasted 4.59 vs 6.31); RND2 0 alone and together, repo-only 0 and identical; pixcheck no copy at x1, x3 and on the raw return (at most 4 inliers); the same edit also gave the K-girl arch by code (0 tokens)",
+   "date": "2026-12-02",
+   "share": "https://www.var2.ai/image/6f7c082f-ad39-41c6-b206-d0ebaee5467c",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-e3d70b0537a3b52f2c68c0441a421da0-0-1796197660850-0e5f75a0.jpg"
+  },
+  {
+   "key": "wm-wr2-kg-upload-basket-crop",
+   "room": "girl",
+   "frame": "K-girl",
+   "slot": "toy-basket",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "why": "image 1 of the K-girl toy-basket jute edit: the crop of the K-girl display composite [352,945,1392,1530] x2.4615 (send/b6-tb-jute.png, sha256 dfb6bb2f...)",
+   "state": "uploaded (PUT 200)",
+   "budget": "r2",
+   "batch": 6,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/bc77f292-c05e-48e0-9eb1-3222fc10cdfd.png",
+   "verdict": "USED",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-kg-upload-still-jute",
+   "room": "girl",
+   "frame": "K-girl",
+   "slot": "toy-basket",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "why": "image 2 (the only product reference) of the K-girl toy-basket edit: OUR studio still wheel-studio/warm-modern/living-room/basket/basket-cj-jute-rope-cylinder.png (the same SKU CJYD186026903CX, Large 35 x 39; pixcheck re-run 2026-12-02 against both cards: no copy), never a SKU photo",
+   "state": "uploaded (PUT 200)",
+   "budget": "r2",
+   "batch": 6,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/80cb4687-9826-4b78-9a73-e66d2811454d.png",
+   "verdict": "USED",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-kg-tb-jute-e1",
+   "room": "girl",
+   "frame": "K-girl",
+   "slot": "toy-basket",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "a5a657e2-dc74-40eb-9adc-9f0c2349defe",
+   "why": "the K-girl toy-basket half wheel (plan 3.1 row 13): toy-basket-cj-jute-rope-cylinder (jute, Large 35 x 39, SKU CJYD186026903CX) in place of the white cotton rope L default; crop [352,945,1392,1530] x2.4615 (sha256 dfb6bb2f...); image 2 = OUR jute still, no SKU photo; prompt wr2/prompts/kids-b56.json#edit-girl-basket; priced 400 (var2_estimate_cost, 2026-12-02); forecast before send: 0 spent + 400 x1.25 = 500 of 1,000",
+   "state": "sent (400 charged), completed",
+   "budget": "r2",
+   "batch": 6,
+   "verdict": "pending",
+   "date": "2026-12-02",
+   "share": "https://www.var2.ai/image/a5a657e2-dc74-40eb-9adc-9f0c2349defe",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-cbcbaba81d0e5de654bff4f7523a9c5b-0-1796197731793-fb569227.jpg"
+  },
+  {
+   "key": "wm-wr2-kg-tb-empty-e1",
+   "room": "girl",
+   "frame": "K-girl",
+   "slot": "toy-basket (background)",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "114120f2-b106-4990-86f5-ad68ff2a515f",
+   "why": "the jute edit (wm-wr2-kg-tb-jute-e1) drew the basket at the white default size (body 345 px against 301 px for 35 cm at the default 8.6 px/cm: +14%), and the layers under the white basket are holes (the plate and the bedding were cut with it standing there), so the refit to the card (x0.87) needs a clean room: one edit of the same crop (the same uploaded image 1) with the basket and its balls removed, no reference (as the living-room empty edit of batch 1); prompt wr2/prompts/kids-b56.json#edit-girl-basket-empty; priced 400 (var2_estimate_cost); forecast before send: 400 spent + 400 x1.25 = 900 of 1,000 (after it, no further batch-6 call fits: the girl bookends by code only)",
+   "state": "sent (400 charged), completed",
+   "budget": "r2",
+   "batch": 6,
+   "verdict": "pending",
+   "date": "2026-12-02",
+   "share": "https://www.var2.ai/image/114120f2-b106-4990-86f5-ad68ff2a515f",
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/bc77f292-c05e-48e0-9eb1-3222fc10cdfd.png",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-dc58199e282a0eab081f142e7acce8d8-0-1796198756872-6b505909.jpg"
   }
  ],
  "reconciled_2026_12_02": {
@@ -848,7 +977,9 @@
   "1": 2300,
   "2": 1300,
   "3": 2650,
-  "4": 3700
+  "4": 3700,
+  "5": 400,
+  "6": 800
  },
  "reconciled_2026_12_02_resume2": {
   "date": "2026-12-02",
@@ -893,5 +1024,21 @@
   "how": "the Var2 MCP log of the killed session (01:45-06:35Z) shows, after batch 3 (last call 03:37Z), exactly 9 paid batch-4 calls: 7 create_image (05:06, 05:09, 05:10 x2, 05:15, 06:21, 06:27) and 2 modify_image remove-bg (05:14 x2), plus 9 request_upload, estimates and status checks at 0 tokens; all 9 paid calls are in this ledger by key and pid (400 x5, 250 x2, 50 x2 = 2,600); no paid call unlogged. The only uncollected result, the MB0 khaki edit (38601abd, sent 06:27Z, left waiting), was fetched with var2_get_image_result: completed. The lowercase var2 server was never called.",
   "batch4_true_total": 2600,
   "batch4_left": 2100
+ },
+ "batch5": {
+  "brief": "briefs/wm-wheels-r2-batch56-kids-2026-12-02.md",
+  "room": "boy (K-boy)",
+  "estimate": 800,
+  "cap": 1000,
+  "rows": "plan 3.1 rows 11-12: bookends (L walnut on steel -> walnut arch on steel) and pen-cup (walnut -> beech), half wheels",
+  "method": "no supplier SKU photo as a var2 input: our published studio stills are the only product references (pixcheck no copy re-run 2026-12-02); pixcheck of each layer at x1, on a x3 crop and on the raw return; the two desk options on one surface, not touching, sent as one paired edit (room-wheel 2.3: the cheaper way first)"
+ },
+ "batch6": {
+  "brief": "briefs/wm-wheels-r2-batch56-kids-2026-12-02.md",
+  "room": "girl (K-girl)",
+  "estimate": 800,
+  "cap": 1000,
+  "rows": "plan 3.1 rows 13-15: toy-basket (white cotton rope -> jute), bookends (L -> arch) and pen-cup (beech -> walnut, in code), half wheels",
+  "method": "as batch 5; the bookends first by code from the boy s arch layer (the same camera and shell, room-wheel 2.3 and girl_from_boy.py), an edit only if that fails its gates; the pen-cup in code (0 tokens)"
  }
 }
