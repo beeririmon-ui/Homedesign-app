@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-02",
+  "by": "qa-agent",
+  "scope": "wheels round 2 batch 1 (living room M0-W, manifest-wheels-r2.json) and the STILLS-RS2 re-shoots, commit 89156b74; EFF1: only what changed",
+  "handoff": "render-agent scratchpad wr2/gate/qa-handoff-2026-12-02.json",
+  "report": "docs/qa/qa-wheels-r1-stills-2026-12-01.md#round-2-batch-1-and-rs2-2026-12-02",
+  "verdict": "fail (medium)",
+  "assets_checked": 12,
+  "failed": 7,
+  "minor": 4,
+  "passed": 1,
+  "rnd2": {
+    "repocheck": "0 outside region for all 10 options (round 1 and round 2)",
+    "combinations": "27 cushions x candle-holders x bowl and 6 random with the round-1 wheels: 0 px outside the union",
+    "round1_wheels_unchanged": true
+  },
+  "supplier_pixels": "none: stills max 8 points, NCC <= 0.016; layers max 7 points, NCC <= 0.035; positive control (the earlier copies): 17-132 points, NCC 0.28-0.32",
+  "studio_exclude": {
+    "remove": [
+      "living-room/magazine-holder/magazine-holder-cj-gunmetal-leather-strap",
+      "master/open-shelf-ceramics/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+      "work/desk-vase/desk-vase-cj-faceted-cream",
+      "dining/floor-vase/floor-vase-cj-wabi-sabi-floor-vase-white"
+    ],
+    "keep": [
+      {"still": "bath/candle/candle-cj-ribbed-matte-ceramic-candle-cup-9", "why": "aspect at the gate edge; a code-only vertical fit (x1.07, at most x1.09) is faithful; remove the line once the fitted file is checked"},
+      {"still": "work/desk-organizer/desk-organizer-cj-cave-stone-pen-cup-8x11", "why": "18% short (second time); its shadow falls left"},
+      {"still": "bath/bin/bin-cj-bent-walnut-round-swing-lid", "why": "not re-shot; the repo file is still the supplier copy"}
+    ],
+    "add": [
+      {"still": "living-room/candle-holders/candle-holders-cj-ceramic-pedestal-tray", "why": "one ball handle on the front tray"},
+      {"still": "living-room/bowl/bowl-cj-speckled-ivory-wide-bowl-21", "why": "a flat dish on a wide foot, not the SKU's wide cone on a small foot; contradicts its own room layer"},
+      {"option": "living-room/candle-holders/candle-holders-cj-ceramic-pedestal-tray", "why": "the tray about 19% under the card height; fails the render-agent's own gate"},
+      {"option": "living-room/bowl/bowl-cj-glutinous-white-belly-bowl-21", "why": "only if manifest-wheels-r2.json joins the tour row before fix 1: with cushion sets A and C a strip of set B's rust throw shows at the rim (x2)"},
+      {"option": "living-room/bowl/bowl-cj-speckled-ivory-wide-bowl-21", "why": "the same strip, and the colourway decision (fix 2)"}
+    ]
+  },
+  "wheel_options_go_live": [
+    {"frame": "M0-W", "slot": "candle-holders", "option": "candle-holders-aliexpress-matte-black-iron-pillar-set2", "note": "a half wheel with the travertine default, once the tray option line is in"}
+  ],
+  "wheel_options_not_yet": [
+    {"frame": "M0-W", "slot": "bowl", "option": "bowl-cj-glutinous-white-belly-bowl-21", "why": "the set-B strip with cushion sets A and C (fix 1, 0 tokens)"},
+    {"frame": "M0-W", "slot": "bowl", "option": "bowl-cj-speckled-ivory-wide-bowl-21", "why": "the set-B strip (fix 1), the colourway decision (fix 2) and its still (fix 3)"},
+    {"frame": "M0-W", "slot": "candle-holders", "option": "candle-holders-cj-ceramic-pedestal-tray", "why": "fails; stays out"}
+  ],
+  "tour_row": "while the bowl options wait, do not add manifest-wheels-r2.json to the M0-W wheel_manifests row unless the option lines above are in; check that a bowl wheel left with its default alone is dropped and is not an error",
+  "assets": [
+    {"kind": "room-option", "frame": "M0-W", "slot": "bowl", "asset": "bowl-cj-glutinous-white-belly-bowl-21", "rnd2_outside": 0, "combos_outside": 0, "pasted_score": 4.95, "default_score": 5.6, "size_cm": "about 21.9 against 21.2", "verdict": "fail (medium)", "reason": "faithful (belly bowl, warm white matte, card size, shadow right and down); with cushion sets A and C a strip of about 10 x 20 px of set B's rust throw shows at the rim's right end: clear at x2 on A, faint on C", "owner": "render-agent"},
+    {"kind": "room-option", "frame": "M0-W", "slot": "bowl", "asset": "bowl-cj-speckled-ivory-wide-bowl-21", "rnd2_outside": 0, "combos_outside": 0, "pasted_score": 5.0, "default_score": 5.6, "size_cm": "about 21.7 against 21.3", "verdict": "fail (medium)", "reason": "the cone and size are right; the same set-B strip; and the colourway is undecided: the in_room SKU CJCJ241334805EV's photo is the brown swirl (the layer shows it fainter and greyer), but the card, catalogue and site name say plain speckled ivory (Natural Color CJCJ241334802BY's photo)", "owner": "render-agent; master-designer and sourcing-agent via the coordinator"},
+    {"kind": "room-option", "frame": "M0-W", "slot": "candle-holders", "asset": "candle-holders-aliexpress-matte-black-iron-pillar-set2", "rnd2_outside": 0, "combos_outside": 0, "pasted_score": 5.59, "default_score": 4.95, "size_cm": "about 10.5 against 10.5", "verdict": "pass", "reason": "matte black dishes, low rim, three ball feet, set of 2, card size; SHARP/GRAIN below the band but crisp at x2 (smooth wax and matte metal), as D1 665862 in round 1"},
+    {"kind": "room-option", "frame": "M0-W", "slot": "candle-holders", "asset": "candle-holders-cj-ceramic-pedestal-tray", "rnd2_outside": 0, "combos_outside": 0, "pasted_score": 5.56, "default_score": 4.95, "verdict": "fail (confirmed)", "reason": "the tray about 19% under the card height; its still shows one handle on the front tray; stays out", "owner": "render-agent"},
+    {"kind": "still", "budget": "r2", "asset": "living-room/bowl/bowl-cj-speckled-ivory-wide-bowl-21", "supplier_points": 8, "supplier_ncc": 0.007, "aspect": "0.23 against 0.244", "verdict": "fail (medium)", "reason": "a wide flat dish with a curved wall on a wide foot (about 60% of the rim); the SKU and the card are a straight wide cone on a small foot (about 20%); visible at x1; the room layer shows the cone", "owner": "render-agent, after the colourway decision"},
+    {"kind": "still", "budget": "r2", "asset": "living-room/candle-holders/candle-holders-cj-ceramic-pedestal-tray", "supplier_points": 7, "supplier_ncc": 0.014, "verdict": "fail (confirmed)", "reason": "one ball handle on the front tray; the SKU has two per tray"},
+    {"kind": "still", "budget": "rs2", "asset": "living-room/magazine-holder/magazine-holder-cj-gunmetal-leather-strap", "supplier_points": 8, "supplier_ncc": 0.007, "aspect": "0.99 against the SKU photo 0.99", "verdict": "minor", "reason": "arched black tubes, cognac straps looped with rivets, base rails, empty; the tubes about half the SKU's thickness", "backlog": "R2B1-L1"},
+    {"kind": "still", "budget": "rs2", "asset": "master/open-shelf-ceramics/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar", "supplier_points": 7, "supplier_ncc": 0.016, "aspect": "jar to pitcher 0.61 against 0.625", "verdict": "minor", "reason": "set of 2: the C03D140 pitcher with spout and handle, the round C03D137 jar; the patina lighter, pinker and brushed in minty bands (SKU: crusty grey-brown, dark mottling); the jar's collar stepped (SKU: short neck, rolled lip)", "backlog": "R2B1-L2"},
+    {"kind": "still", "budget": "rs2", "asset": "work/desk-vase/desk-vase-cj-faceted-cream", "supplier_points": 7, "supplier_ncc": 0.012, "aspect": "1.68 against 1.62", "verdict": "minor", "reason": "two faceted stages, a wide tall neck (0.63 of the body), no lip, matte cream as the card; the facets regular and flat with scratches (SKU: irregular hammered faces); the body bevelled top and bottom like a gem (SKU: a straight prism, flat shoulder)", "backlog": "R2B1-L3"},
+    {"kind": "still", "budget": "rs2", "asset": "dining/floor-vase/floor-vase-cj-wabi-sabi-floor-vase-white", "supplier_points": 6, "supplier_ncc": 0.005, "aspect": "about 1.50 against 1.61", "verdict": "minor", "reason": "egg, thin lip, no neck, chalk wash with warm brown in the dents; the dents are about six distinct round pits on the lower half and the outline is a smooth egg (SKU: broad soft dents all over, an irregular outline)", "backlog": "R2B1-L4"},
+    {"kind": "still", "budget": "rs2", "asset": "bath/candle/candle-cj-ribbed-matte-ceramic-candle-cup-9", "supplier_points": 5, "supplier_ncc": 0.003, "aspect": "about 1.01 (render-agent 1.00) against 1.09", "verdict": "fail (narrow)", "reason": "empty, matte, ribs to a thin rim, no collar: the earlier failures fixed; the aspect sits on the 8% gate", "code_fit": {"faithful": true, "tokens": 0, "scale_y": 1.07, "max_scale_y": 1.09, "why": "the ribs are vertical, so a vertical stretch does not show; the rim ellipse moves from about 17 to about 18.5 degrees, not visible at x1; x1.07 gives the card's 1.09, x1.09 the SKU photo's 1.11", "then": "re-frame (fill 0.68-0.76, r <= 0.46), re-run check2.py and pixcheck.py, record the fit in post"}, "after_fit": "minor: a stepped foot ring where the SKU tapers in a short cone; the dashes in bands where the SKU scatters them", "backlog": "R2B1-L5", "owner": "render-agent"},
+    {"kind": "still", "budget": "rs2", "asset": "work/desk-organizer/desk-organizer-cj-cave-stone-pen-cup-8x11", "supplier_points": 7, "supplier_ncc": 0.009, "aspect": "about 1.13 against 1.375 (-18%)", "verdict": "fail (medium)", "reason": "cream sandstone, thick wall, open cup are right; 18% short (the earlier QA failure again); the contact shadow falls left (centroid dx -106 px), against the set; a 20% code stretch would elongate the pores", "fix": "studio-stills ch. 7: the other method once (nano-banana-2 on our own return, no supplier image), mirror in code; if it fails, out to the backlog", "owner": "render-agent"},
+    {"kind": "still", "budget": "rs2", "asset": "bath/bin/bin-cj-bent-walnut-round-swing-lid", "verdict": "not checked", "reason": "not published; keep the exclude line"}
+  ],
+  "backlog_low": ["R2B1-L1", "R2B1-L2", "R2B1-L3", "R2B1-L4", "R2B1-L5"],
+  "tests": "assets only: test:all not run (EFF2); the render verify (repocheck.py) re-run: 0",
+  "scratch": "qa-agent scratchpad qa-r2b1/ (tools, combos, sheets; supplier photos only in scratch, read with python3.12 -I)"
+}
