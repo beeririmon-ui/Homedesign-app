@@ -5,12 +5,13 @@
  "decision": "FB37 (2026-12-01): round 2 of the wheels, cap 19,500 (STILLS-RS2's 2,800 is a separate ledger: assets/prompts/wm-stills-2026-11-28/jobs.json, budget rs2). Batch 1 (living room, M0-W): estimate 2,240, cap 2,800",
  "estimate_tool": "var2_estimate_cost (2026-12-01): nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50",
  "cap": 19500,
- "tokens_total": 2050,
+ "tokens_total": 2850,
  "by_room": {
-  "living": 2050
+  "living": 2050,
+  "dining": 800
  },
  "by_budget": {
-  "r2": 2050
+  "r2": 2850
  },
  "jobs": [
   {
@@ -124,6 +125,34 @@
    "budget": "r2",
    "batch": 1,
    "verdict": "USED (the matte of c32e08b2)"
+  },
+  {
+   "key": "wm-wr2-kd-lava-e1-20261202",
+   "room": "dining",
+   "slot": "candle-holders",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "4bdc37e9-c764-4d22-903c-8cb766247861",
+   "why": "D1 candle-holders half wheel (plan 3.1 row 4): the new option candle-holders-aliexpress-black-lava-stone-candle-holders in place of the default iron dishes; crop canvas [300,480,1260,1020] x2.6667 (sha256 e6292058...), refs: the Black SKU photo + the black pair on white; forecast before send: 0 spent + 700 planned (this edit, 1 still, 1 matte) + 25% = 875 of 1,300",
+   "state": "sent (400 charged)",
+   "date": "2026-12-02",
+   "budget": "r2",
+   "batch": 2,
+   "verdict": "pending"
+  },
+  {
+   "key": "wm-wr2-kd-lava-e2-20261202",
+   "room": "dining",
+   "slot": "candle-holders",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "d69e7781-6265-4dae-bbff-973e0e1901b9",
+   "why": "2nd take, the same method (wheel-pipeline 3: at most two): take 1 (4bdc37e9) drew the tall holder as a slender trumpet candlestick with two rings (the SKU: a chunky spiral-threaded column) and both pieces about 20% too tall for their width (h/w 2.2 and 1.4 against 1.83 and 1.17); the same crop and upload, the shape and the width written against the pillar candles; forecast before send: 400 spent + 400 + 300 (still and matte) + 25% of the still = 1,175 of 1,300",
+   "state": "sent (400 charged)",
+   "date": "2026-12-02",
+   "budget": "r2",
+   "batch": 2,
+   "verdict": "pending"
   }
  ],
  "reconciled_2026_12_02": {
@@ -142,5 +171,17 @@
    "cap": 2800,
    "left": 50
   }
+ },
+ "batch2": {
+  "brief": "briefs/wm-wheels-r2-batch2-kitchen-2026-12-02.md",
+  "room": "dining (D1, D2)",
+  "estimate": 1040,
+  "cap": 1300,
+  "rows": "plan 3.1 rows 4-5: candle-holders on D1 (a half wheel, 1 edit + 1 still); bench-pad on D1 and D2 (a half wheel in code, behind the dE00 gate)",
+  "tokens": 800
+ },
+ "by_batch": {
+  "1": 2050,
+  "2": 800
  }
 }
