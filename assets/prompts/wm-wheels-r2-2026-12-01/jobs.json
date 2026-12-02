@@ -5,17 +5,18 @@
  "decision": "FB37 (2026-12-01): round 2 of the wheels, cap 19,500 (STILLS-RS2's 2,800 is a separate ledger: assets/prompts/wm-stills-2026-11-28/jobs.json, budget rs2). Batch 1 (living room, M0-W): estimate 2,240, cap 2,800",
  "estimate_tool": "var2_estimate_cost (2026-12-01): nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50",
  "cap": 19500,
- "tokens_total": 11150,
+ "tokens_total": 12750,
  "by_room": {
   "living": 2300,
   "dining": 1300,
   "bath": 2650,
   "master": 3700,
   "boy": 400,
-  "girl": 800
+  "girl": 800,
+  "work": 1600
  },
  "by_budget": {
-  "r2": 11150
+  "r2": 12750
  },
  "jobs": [
   {
@@ -946,6 +947,186 @@
    "share": "https://www.var2.ai/image/114120f2-b106-4990-86f5-ad68ff2a515f",
    "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/bc77f292-c05e-48e0-9eb1-3222fc10cdfd.png",
    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-dc58199e282a0eab081f142e7acce8d8-0-1796198756872-6b505909.jpg"
+  },
+  {
+   "key": "wm-wr2-w-upload-crop-throw",
+   "room": "work",
+   "frame": "W0",
+   "slot": "chair-throw",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "why": "image 1 of the W0 chair-throw Pecan edit: the crop of the W0 display composite [880,760,1840,1300] x2.6667 (send/b7-ct-pecan.png, sha256 5db2a545...)",
+   "state": "uploaded (PUT 200)",
+   "budget": "r2",
+   "batch": 7,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/a30210cd-d729-4d35-a578-3260a3c15042.png",
+   "verdict": "USED",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-w-upload-crop-basket",
+   "room": "work",
+   "frame": "W0",
+   "slot": "basket",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "why": "image 1 of the W0 basket jute edit: the crop [653,950,1613,1490] x2.6667 (send/b7-bk-jute.png, sha256 ad521f6c...)",
+   "state": "uploaded (PUT 200)",
+   "budget": "r2",
+   "batch": 7,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/5cf3bd59-771b-44d5-a5f8-f4b2731e3c8a.png",
+   "verdict": "USED",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-w-upload-crop-bookends",
+   "room": "work",
+   "frame": "W0",
+   "slot": "bookends",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "why": "image 1 of the W0 bookends L edit: the crop [632,81,1592,621] x2.6667 (send/b7-be-l.png, sha256 3ebaee57...)",
+   "state": "uploaded (PUT 200)",
+   "budget": "r2",
+   "batch": 7,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/aedce4b5-3579-46ad-9a73-d916f8801963.png",
+   "verdict": "USED",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-w-upload-crop-vase",
+   "room": "work",
+   "frame": "W0",
+   "slot": "desk-vase",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "why": "image 1 of the W0 desk-vase jar edit: the crop [546,535,1506,1075] x2.6667 (send/b7-dv-jar.png, sha256 a32bf38e...)",
+   "state": "uploaded (PUT 200)",
+   "budget": "r2",
+   "batch": 7,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/4753ef9a-80e9-4f41-b346-09b4efc17b6d.png",
+   "verdict": "USED",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-w-upload-still-pecan",
+   "room": "work",
+   "frame": "W0",
+   "slot": "chair-throw",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "why": "image 2 (the only product reference) of the W0 chair-throw edit: OUR studio still wheel-studio/warm-modern/master/throw/sofa-cover-cj-cotton-muslin-fringe-pecan-150x200.png (pixcheck re-run 2026-12-02 against sofa-cover-cj-cotton-muslin-fringe, 13 photos: no copy, 4 inliers), never a SKU photo",
+   "state": "uploaded (PUT 200)",
+   "budget": "r2",
+   "batch": 7,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/caa9a968-ec09-4671-8f5c-0e920b29b573.png",
+   "verdict": "USED",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-w-upload-still-jute",
+   "room": "work",
+   "frame": "W0",
+   "slot": "basket",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "why": "image 2 (the only product reference) of the W0 basket edit: OUR studio still wheel-studio/warm-modern/master/bench-basket/basket-cj-jute-cotton-rope-cylinder-30-work.png (batch 4; pixcheck re-run 2026-12-02, 10 photos: no copy, 5 inliers), never a SKU photo",
+   "state": "uploaded (PUT 200)",
+   "budget": "r2",
+   "batch": 7,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/80bf058e-aff9-4d9a-905c-5c785c9978d3.png",
+   "verdict": "USED",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-w-upload-still-l",
+   "room": "work",
+   "frame": "W0",
+   "slot": "bookends",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "why": "image 2 (the only product reference) of the W0 bookends edit: OUR studio still wheel-studio/warm-modern/boy/bookends/bookends-cj-black-walnut-l-bookend-pair-kids.png (pixcheck re-run 2026-12-02 against both L cards, 7 photos: no copy, 4 inliers), never a SKU photo",
+   "state": "uploaded (PUT 200)",
+   "budget": "r2",
+   "batch": 7,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/9eb60f2a-c7da-4a67-a8fe-2946a4ada786.png",
+   "verdict": "USED",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-w-upload-still-jar",
+   "room": "work",
+   "frame": "W0",
+   "slot": "desk-vase",
+   "model": "var2_request_upload + PUT",
+   "tokens": 0,
+   "why": "image 2 (the only product reference) of the W0 desk-vase edit: OUR studio still wheel-studio/warm-modern/dining/counter-vessel/counter-vessel-cj-white-textured-jar.png (the same SKU CJYD219407502BY, Medium Bottle; pixcheck re-run 2026-12-02 against vase-cj-white-textured-jar, 5 photos: no copy, 4 inliers), never a SKU photo",
+   "state": "uploaded (PUT 200)",
+   "budget": "r2",
+   "batch": 7,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/d51f5c52-475a-41d7-a55d-e1d1d82f35fb.png",
+   "verdict": "USED",
+   "date": "2026-12-02"
+  },
+  {
+   "key": "wm-wr2-w-ct-pecan-e1",
+   "room": "work",
+   "frame": "W0",
+   "slot": "chair-throw",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "a909c884-aad8-44a3-9689-50be5507feab",
+   "why": "the W0 chair-throw half wheel (plan 3.1 row 16): sofa-cover-cj-cotton-muslin-fringe Pecan (CJYD205807508HS) in place of the Brown cotton-linen default; crop [880,760,1840,1300] x2.6667 (sha256 5db2a545...); image 2 = OUR Pecan still, no SKU photo; prompt wr2/prompts/work-b7.json#edit-work-throw; priced 400 (var2_estimate_cost, 2026-12-02); forecast before send: 0 spent + 3,900 planned x1.25 = 4,875 of 5,900",
+   "state": "sent (400 charged)",
+   "budget": "r2",
+   "batch": 7,
+   "date": "2026-12-02",
+   "share": "https://www.var2.ai/image/a909c884-aad8-44a3-9689-50be5507feab"
+  },
+  {
+   "key": "wm-wr2-w-bk-jute-e1",
+   "room": "work",
+   "frame": "W0",
+   "slot": "basket",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "1052a666-d61c-4c45-9374-92cacdc5f49c",
+   "why": "the W0 basket half wheel (plan 3.1 row 17): basket-cj-jute-cotton-rope-cylinder-30-work, Jute (D30 x H30) in place of the two-tone default; crop [653,950,1613,1490] x2.6667 (sha256 ad521f6c...); image 2 = OUR jute still (batch 4), no SKU photo; prompt wr2/prompts/work-b7.json#edit-work-basket; priced 400 (var2_estimate_cost, 2026-12-02); forecast before send: 400 spent + 3,500 planned x1.25 = 4,775 of 5,900",
+   "state": "sent (400 charged)",
+   "budget": "r2",
+   "batch": 7,
+   "date": "2026-12-02",
+   "share": "https://www.var2.ai/image/1052a666-d61c-4c45-9374-92cacdc5f49c"
+  },
+  {
+   "key": "wm-wr2-w-be-l-e1",
+   "room": "work",
+   "frame": "W0",
+   "slot": "bookends",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "6f9e1037-dc14-455a-919b-564c23e40001",
+   "why": "the W0 bookends half wheel (plan 3.1 row 19): bookends-cj-black-walnut-l-bookend-pair (L walnut on a black foot, CJJT153259701AZ, a set of 2) in place of the walnut arch default; crop [632,81,1592,621] x2.6667 (sha256 3ebaee57...); image 2 = OUR L still, no SKU photo; prompt wr2/prompts/work-b7.json#edit-work-bookends; priced 400 (var2_estimate_cost, 2026-12-02); forecast before send: 800 spent + 3,100 planned x1.25 = 4,675 of 5,900",
+   "state": "sent (400 charged)",
+   "budget": "r2",
+   "batch": 7,
+   "date": "2026-12-02",
+   "share": "https://www.var2.ai/image/6f9e1037-dc14-455a-919b-564c23e40001"
+  },
+  {
+   "key": "wm-wr2-w-dv-jar-e1",
+   "room": "work",
+   "frame": "W0",
+   "slot": "desk-vase",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "5cefc90a-debc-4420-8c4e-e9f41bd1c72b",
+   "why": "the W0 desk-vase half wheel (plan 3.1 row 20): vase-cj-white-textured-jar, Medium Bottle (CJYD219407502BY, 16 x 28) in place of the faceted cream default; crop [546,535,1506,1075] x2.6667 (sha256 a32bf38e...); image 2 = OUR jar still (the kitchen counter-vessel, the same SKU), no SKU photo; prompt wr2/prompts/work-b7.json#edit-work-vase; priced 400 (var2_estimate_cost, 2026-12-02); forecast before send: 1,200 spent + 2,700 planned x1.25 = 4,575 of 5,900",
+   "state": "sent (400 charged)",
+   "budget": "r2",
+   "batch": 7,
+   "date": "2026-12-02",
+   "share": "https://www.var2.ai/image/5cefc90a-debc-4420-8c4e-e9f41bd1c72b"
   }
  ],
  "reconciled_2026_12_02": {
@@ -979,7 +1160,8 @@
   "3": 2650,
   "4": 3700,
   "5": 400,
-  "6": 800
+  "6": 800,
+  "7": 1600
  },
  "reconciled_2026_12_02_resume2": {
   "date": "2026-12-02",
@@ -1046,5 +1228,14 @@
   "rows": "plan 3.1 rows 13-15: toy-basket (white cotton rope -> jute), bookends (L -> arch) and pen-cup (beech -> walnut, in code), half wheels",
   "method": "as batch 5; the bookends by code from the K-boy arch edit (the same camera and shell), the pen-cup by code from the K-boy walnut default (0 tokens each); the toy-basket one edit with OUR jute still plus one clean-room edit (the jute drawn at the white default's size: +14%)",
   "outcome": "bookends and pen-cup published (stage1-2026-11-24/manifest-wheels-r2.json of the girl, on manifest-g1-fb16.json): RND2 0 in every combination, repo-only 0 and identical; toy-basket held: its layer is ready in scratch, but the throw wheel's Pink and Deep Chestnut show the hole the white default left in the bedspread rows (a 0-token fix of those rows is the coordinator's decision); after the clean-room edit no further batch-6 call fit (800 + 400 x1.25 > 1,000)"
+ },
+ "batch7": {
+  "brief": "briefs/wm-wheels-r2-batch7-work-2026-12-02.md",
+  "room": "work (W0)",
+  "estimate": 4000,
+  "cap": 5900,
+  "rows": "plan 3.1 rows 16-20 and 22 (row 21, the shelf vase, held: no white Style C card) and the work rugs re-shot (QW1-L4); first, 0 tokens: the girl toy-basket fix (girlfix1)",
+  "method": "no supplier SKU photo as a var2 input: our own published studio stills are the only product references (pixcheck re-run 2026-12-02); pixcheck of each layer at x1, on a x3 crop and on the raw return; every call priced with var2_estimate_cost before it is sent",
+  "tokens": 0
  }
 }

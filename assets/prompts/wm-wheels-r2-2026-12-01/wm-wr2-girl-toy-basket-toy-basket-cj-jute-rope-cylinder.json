@@ -1,0 +1,143 @@
+{
+ "asset_id": "wm-wr2-girl-toy-basket-toy-basket-cj-jute-rope-cylinder",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-batch7-work-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md",
+ "room": "girl",
+ "frame": "K-girl",
+ "slot": "toy-basket",
+ "product": "toy-basket-cj-jute-rope-cylinder",
+ "job": {
+  "model": "nano-banana-2",
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "16:9",
+  "idempotency_key": "wm-wr2-kg-tb-jute-e1",
+  "key": "wm-wr2-kg-tb-jute-e1",
+  "pid": "a5a657e2-dc74-40eb-9adc-9f0c2349defe",
+  "tokens": 400,
+  "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/bc77f292-c05e-48e0-9eb1-3222fc10cdfd.png",
+  "image_refs": [
+   "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/80cb4687-9826-4b78-9a73-e66d2811454d.png"
+  ],
+  "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-cbcbaba81d0e5de654bff4f7523a9c5b-0-1796197731793-fb569227.jpg",
+  "prompt": "Image 1 is the photograph to edit: the foot of a child's walnut bed with a cream duvet and a brown waffle throw, and in front of it on a wooden floor a tall white cotton rope basket with two long rope loop handles, holding three knitted balls. Image 2 is our own studio photograph of the new basket; it is a product reference only. Edit image 1: change ONLY the white rope basket; nothing else changes. It becomes the basket in image 2: a round, straight-sided cylinder basket of tightly coiled jute-coloured rope, 35 cm across and 39 cm tall, with two loop handles of the same rope rising about 9 cm above the rim on opposite sides; warm natural tan beige, matte, with fine even horizontal coils; one colour all over; not white, not cream, not flared, no lid. It stands on the floor at the same spot, centred where the white basket is now, its bottom at the same place at the bottom edge; it is smaller than the white basket, about seven eighths as wide, with a lower rim. The same three knitted balls (a grey-beige one, a terracotta one and a cream one) sit in its open top, partly showing above the rim. Lit by the room's soft warm afternoon daylight from the window on the left, with a soft contact shadow on the floor. Where the white basket was and the new one is not, the duvet, the bed, the throw and the wooden floor continue exactly as around it. Keep everything else in image 1 exactly as it is. Photorealistic, the same camera.",
+  "prompt_file": "render-agent scratch wr2/prompts/kids-b56.json#edit-girl-basket",
+  "reference": "image 2 is OUR published studio still of the same SKU (living-room basket-cj-jute-rope-cylinder; pixcheck no copy re-run 2026-12-02), never a supplier SKU photo",
+  "clean_room": {
+   "key": "wm-wr2-kg-tb-empty-e1",
+   "pid": "114120f2-b106-4990-86f5-ad68ff2a515f",
+   "tokens": 400,
+   "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/bc77f292-c05e-48e0-9eb1-3222fc10cdfd.png",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-dc58199e282a0eab081f142e7acce8d8-0-1796198756872-6b505909.jpg",
+   "prompt": "Image 1 is the photograph to edit: the foot of a child's walnut bed with a cream duvet and a brown waffle throw with a fringe, and in front of it on a wooden plank floor a tall white cotton rope basket with two rope loop handles, holding three knitted balls. Edit image 1: remove ONLY the white rope basket together with the three knitted balls in it; nothing else changes and nothing new is added. Where the basket was, the room continues exactly as around it: the cream duvet hanging down over the side of the bed with its soft folds down to just above the floor, the walnut side rail of the bed under it, the brown waffle throw and its fringe, the shade under the bed, and the wooden floor planks running in the same direction with the same grain and colour, in the same soft warm afternoon daylight from the window on the left. Keep the bed, the duvet, the throw, the floor and the light exactly as they are everywhere else. Photorealistic, the same camera.",
+   "prompt_file": "render-agent scratch wr2/prompts/kids-b56.json#edit-girl-basket-empty",
+   "reference": "none",
+   "why": "the jute edit drew the basket at the white default size (+14%); the refit to the card needs the room behind it"
+  },
+  "ledger": "assets/prompts/wm-wheels-r2-2026-12-01/jobs.json",
+  "clean_room_edit": {
+   "key": "wm-wr2-kg-tb-empty-e1",
+   "pid": "114120f2-b106-4990-86f5-ad68ff2a515f",
+   "tokens": 400,
+   "model": "nano-banana-2 2K i2i",
+   "input": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/bc77f292-c05e-48e0-9eb1-3222fc10cdfd.png",
+   "prompt_ref": "wr2/prompts/kids-b56.json#edit-girl-basket-empty",
+   "use": "the room under the refit jute basket (x0.877 to the card)"
+  },
+  "note": "batch 6 edits (800 tokens, both in the ledger, batch 6); re-cut in batch 7 (0 tokens) as b6f-tb-jute against the girlfix1 frame (manifest-g1-fb16-fix1.json: the throw rows without the white basket's hole and baked handle): the same cut opts; the throw shows through the layer wherever the fixed throw is opaque (outside the basket core grown 4 px), the basket edge un-mixed there, so every throw colour shows"
+ },
+ "crop": [
+  352,
+  945,
+  1392,
+  1530
+ ],
+ "sent_px": [
+  2560,
+  1440
+ ],
+ "sent_sha256": "dfb6bb2ffdc99382b95eb7e9daafabef4e6a7b721568eb885f4d545a7e296056",
+ "registration": {
+  "matches": 412,
+  "inliers": 231,
+  "residual_px_median": 0.608,
+  "residual_px_p90": 1.114,
+  "A": [
+   [
+    0.93002,
+    5.2e-05,
+    0.546801
+   ],
+   [
+    0.000161,
+    0.92909,
+    5.211233
+   ]
+  ],
+  "tone_gain_offset": [
+   [
+    1.0096,
+    -0.0142
+   ],
+   [
+    1.0148,
+    -0.0094
+   ],
+   [
+    1.0206,
+    -0.0178
+   ]
+  ],
+  "unchanged_share": 0.714,
+  "returned_px": [
+   2752,
+   1536
+  ],
+  "mean_abs_diff_unchanged": 2.87
+ },
+ "cut": {
+  "row": 10,
+  "refit": [],
+  "core_px": 113788,
+  "core_bbox_canvas": [
+   716,
+   1078,
+   1031,
+   1508
+  ],
+  "alpha_px": 175596,
+  "alpha_255_px": 165359,
+  "shadow_px": 27185,
+  "opts": {
+   "zone": [
+    640,
+    1000,
+    1110,
+    1535
+   ],
+   "reg_file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/ret/b6-tb-jute-fit-reg.npz",
+   "mask_file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/rooms/girl/opt/b6-tb-jute-core-fit.png",
+   "soften": 0,
+   "alpha_extra_file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/rooms/girl/opt/b6-tb-jute-footprint.npz"
+  },
+  "code_fixes": {
+   "throw_through_fix1": {
+    "throw_px": 7721,
+    "ring_px": 1562,
+    "shadow_cleared_px": 159080,
+    "opts": {
+     "view": [
+      860,
+      960,
+      1140,
+      1260
+     ]
+    },
+    "how": "after the fix1 throw rows: transparent where the fix1 throw is opaque, outside the basket core grown keep_px; the cut shadow (the jute shade on the clean throw) kept there; in the ring (core grown keep_px, over the throw) the basket edge un-mixed from the edit throw (alpha = core coverage, Gaussian cov_sigma) and the shade from the nearest pixel outside the ring"
+   }
+  }
+ },
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the references and the settings are kept",
+ "references_policy": "supplier photos are references only (var2 fetches the card URL); no supplier pixel is in a layer or a committed file"
+}
