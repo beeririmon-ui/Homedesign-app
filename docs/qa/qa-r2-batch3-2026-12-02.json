@@ -1,0 +1,211 @@
+{
+ "date": "2026-12-02",
+ "by": "qa-agent",
+ "scope": "wheels round 2 batch 3, the bath: shower-dispensers on B2 (default, coarse sand pottery set of 3, ribbed terracotta set of 3) and B1 (default, pottery: a half wheel); the pottery studio still; the two manifest-wheels-r2.json. EFF1: only what changed",
+ "handoff": "render-agent scratchpad wr2/qa-b3/qa-handoff-r2b3-2026-12-02.json (commit 9b107693)",
+ "report": "docs/qa/qa-wheels-r1-stills-2026-12-01.md#round-2-batch-3-bath-2026-12-02",
+ "verdict": "pass",
+ "assets_checked": 4,
+ "passed": 4,
+ "failed": 0,
+ "hidden": 1,
+ "go_live": {
+  "B2": {
+   "manifest": "assets/renders/bath/warm-modern/stage1-2026-11-17/layers/manifest-wheels-r2.json",
+   "tour_file": "site/tools/tour/bath.warm-modern.json",
+   "pointer": "wheel_manifest -> layers/manifest-wheels-r2.json (or wheel_manifests += layers/manifest-wheels-r2.json: equivalent, r2 holds the round-1 wheels identical); r1 kept for rollback",
+   "wheels": {
+    "shower-dispensers": {
+     "live": [
+      "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle",
+      "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3"
+     ],
+     "hidden": [
+      "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3"
+     ]
+    },
+    "bath-towels": "round 1, unchanged (identical in r2)",
+    "vanity-vase": "round 1, unchanged (identical in r2)"
+   },
+   "default_frame_changes": false
+  },
+  "B1": {
+   "manifest": "assets/renders/bath/warm-modern/b1-2026-11-19/layers/manifest-wheels-r2.json",
+   "tour_file": "site/tools/tour/bath-b1.warm-modern.json",
+   "pointer": "wheel_manifest -> layers/manifest-wheels-r2.json (or wheel_manifests += layers/manifest-wheels-r2.json); r1 kept for rollback",
+   "wheels": {
+    "shower-dispensers": {
+     "live": [
+      "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle",
+      "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3"
+     ],
+     "note": "a half wheel (2 options); the terracotta is not in this manifest"
+    },
+    "bath-mat": "round 1, unchanged (identical in r2)"
+   },
+   "default_frame_changes": false
+  },
+  "condition": "the terracotta option row in studio-exclude.json goes in with (or before) the B2 pointer"
+ },
+ "studio_exclude": {
+  "add": [
+   {
+    "option": "bath/shower-dispensers/shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3",
+    "why": "no studio still yet (two text-only takes failed) and no B1 layer (its edit copied the SKU photo): a choice made in B2 would fall back to the default in the B1 close-up (MOCK14); QA R2 batch 3, 2026-12-02"
+   }
+  ],
+  "remove": [],
+  "note": "the pottery still needs no row; the option row matches both frames (group bath) and is not checked for staleness by make-tour-room"
+ },
+ "terracotta_b2": {
+  "answer": "hide (option row); not live, not by name",
+  "layer_ok": true,
+  "why": [
+   "B1 has no terracotta layer: site/web/src/tour/choices.ts openWith opens a frame on its default when the remembered option is missing, so a terracotta chosen in B2 shows the default bottles in the B1 niche close-up (customer-visible: medium if live)",
+   "no studio still (FB20/FB29: every wheel option has one); the by-name precedent (the spiral bowl) was an option present in every frame it is in"
+  ],
+  "unhide_when": [
+   "a terracotta studio still passes (the 'other method' once: nano-banana-2 on our own return, no supplier image)",
+   "a B1 terracotta layer edited with that still as its only reference passes QA",
+   "B2 vs B1 terracotta difference not above the default's (dE00 4.7, room-wheel ch. 7), else B2 is re-edited from the same still",
+   "colour checked against the still: the B2 layer is more saturated than SKU 01 (C* 29 against 24, dE00 exposure-matched 4.5)"
+  ],
+  "owner": "render-agent (renders); the coordinator (method and budget: batch 3 used 2,650 of 2,800)"
+ },
+ "rnd2": {
+  "repocheck": "bath manifest-wheels-r2.json: 0 outside region (6 options); bath-b1 manifest-wheels-r2.json: 0 outside region (3 options)",
+  "b2_combinations": "all 27 (bath-towels x vanity-vase x shower-dispensers) from repo files only: 0 px outside the union, pre-grade and display",
+  "b1_combinations": "all 6 (bath-mat x shower-dispensers): 0 px outside the union, pre-grade and display",
+  "hide_slot": "0 outside the default's region in both frames",
+  "overlap_between_wheels": "0 px in every option pair",
+  "round1_wheels_unchanged": true,
+  "defaults_equal_frame_rows": true
+ },
+ "supplier_pixels": {
+  "verdict": "no copy in the three published layers or their raw returns; the unpublished B1 terracotta return is a copy (confirmed)",
+  "b2_pottery": "layer x1 6 pts / 0.05, x3 9 pts (no photo with 10 and 0.15); raw return: similarity up to 12 pts, all on the pumps (0 on the body), body NCC <= 0.01; body band test 0.15 = the floor against another product's photos (0.14-0.15)",
+  "b1_pottery": "layer x1 6 pts, x3 8; raw return: pix3 flagged COPY against 07.jpg mirrored (10 pts, sigma-3 0.188 over the crop) - a false alarm: all 10 points on the right bottle's pump head, body NCC 0.014 (sigma 3) and 0.003 (sigma 1.5), body band test 0.15 at the floor; the pump head matches the pottery photo (0.527) as well as another product's pump (0.511); render-agent pixcheck 7 pts / 0.104",
+  "b2_terracotta": "layer x1 6 pts, x3 9; raw return: similarity up to 11 pts, body NCC sigma 3 <= 0.09 (against 01: -0.04), inside the noise floor (8-11 pts against another product); texture band tests do not separate copy from redraw on periodic ribs (the positive control scored the same), so the call rests on SIFT geometry and the eye (a regular dot grid, not the SKU's corded crests)",
+  "controls": {
+   "positive_known_copy": "B1 terracotta raw return (00f29f72): pix3 COPY; similarity 12-17 pts with body NCC sigma 3 0.19-0.27 against 01, 04, 06, 11. Its cut layer at x3 passes (8 pts): at room size the check is blind, the raw return decides",
+   "positive_synthetic": "SKU 00 body pasted into the B1 return (scaled, blurred, re-toned, JPEG 85): band test 0.40 against a floor of 0.15; SIFT found 0 body points",
+   "negative": "returns against another product's photos: 8-11 homography/similarity points, NCC ~0"
+  },
+  "raw_crops": "render-agent's return crops equal the raw returns byte-exact at their offsets (sqdiff 0)"
+ },
+ "assets": [
+  {
+   "kind": "room-option",
+   "frame": "B2",
+   "slot": "shower-dispensers",
+   "asset": "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3",
+   "manifest": "assets/renders/bath/warm-modern/stage1-2026-11-17/layers/manifest-wheels-r2.json",
+   "layer": "assets/renders/bath/warm-modern/stage1-2026-11-17/layers/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.png",
+   "rnd2_outside": 0,
+   "combos_outside": 0,
+   "pasted_score": 1.23,
+   "default_score": 3.82,
+   "size_cm": 16.9,
+   "card_cm": 17,
+   "aspect": "2.32 against 2.33",
+   "colour_dE00_to_still_exposure_matched": 1.1,
+   "supplier_pixels": "no copy (x1, x3, raw return)",
+   "verdict": "pass",
+   "go_live": true,
+   "reason": "faithful to SKU A: smooth coarse-pottery cylinder, rounded shoulder and foot, black flat-head pump with a long nozzle, a set of 3; shadow right like the default; GRAIN 0.79 is the smooth matte pottery (grain under a pixel), no cut look at x2",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "room-option",
+   "frame": "B2",
+   "slot": "shower-dispensers",
+   "asset": "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3",
+   "manifest": "assets/renders/bath/warm-modern/stage1-2026-11-17/layers/manifest-wheels-r2.json",
+   "layer": "assets/renders/bath/warm-modern/stage1-2026-11-17/layers/shower-dispensers/shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3.png",
+   "rnd2_outside": 0,
+   "combos_outside": 0,
+   "pasted_score": 1.78,
+   "default_score": 3.82,
+   "size_cm": 18.0,
+   "card_cm": 18,
+   "aspect": "2.36 against 2.31; taper x1.19 (shoulder 6.4, base 7.6 cm; card 6.3 / 7.8)",
+   "supplier_pixels": "no copy (x1, x3, raw return)",
+   "verdict": "pass (layer); hidden",
+   "go_live": false,
+   "reason": "layer faithful (tapered, vertical ribs, black pump, 18 cm), GRAIN 1.74 is the ribs; hidden: no B1 layer (MOCK14 fallback in the close-up) and no studio still",
+   "owner": "render-agent; frontend-dev (option row)"
+  },
+  {
+   "kind": "room-option",
+   "frame": "B1",
+   "slot": "shower-dispensers",
+   "asset": "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3",
+   "manifest": "assets/renders/bath/warm-modern/b1-2026-11-19/layers/manifest-wheels-r2.json",
+   "layer": "assets/renders/bath/warm-modern/b1-2026-11-19/layers/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.png",
+   "rnd2_outside": 0,
+   "combos_outside": 0,
+   "pasted_score": 1.26,
+   "default_score": 6.05,
+   "size_cm": 17.1,
+   "card_cm": 17,
+   "aspect": "about 2.44 against 2.33 (+5%, inside 8%)",
+   "colour_dE00_to_still_exposure_matched": 2.0,
+   "colour_dE00_to_B2_exposure_matched": 0.66,
+   "supplier_pixels": "no copy (x1, x3, raw return; the pix3 flag is the pump shape)",
+   "verdict": "pass",
+   "go_live": true,
+   "reason": "faithful to SKU A at the niche close-up; clean at x2; shadow right like the default; B2-B1 difference 0.66 against the default's 4.7",
+   "owner": "render-agent"
+  },
+  {
+   "kind": "studio-still",
+   "room": "bath",
+   "slot": "shower-dispensers",
+   "asset": "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3",
+   "png": "assets/renders/wheel-studio/warm-modern/bath/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.png",
+   "webp": "assets/renders/wheel-studio/warm-modern/bath/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.webp",
+   "supplier_pixels": "pixcheck.py no copy, max 7 pts",
+   "colour_dE00_exposure_matched": 1.8,
+   "aspect": "2.35-2.38 against 2.33",
+   "spec_2_1": {
+    "backdrop_lab": [
+     92.2,
+     1.0,
+     7.0
+    ],
+    "ring_lighter_px": 0,
+    "product_r": 0.456,
+    "shadow_end_r": "0.46-0.47",
+    "centre": [
+     0.509,
+     0.505
+    ],
+    "shadow": "right and down",
+    "fill": 0.67
+   },
+   "verdict": "pass",
+   "go_live": true,
+   "reason": "three bottles as sold, sandy matte pottery with dark specks, rounded shoulder, black pump; fill 0.67 forced by the 0.46 circle (for information)",
+   "owner": "render-agent"
+  }
+ ],
+ "not_published_confirmed": [
+  {
+   "item": "B1 terracotta layer (edit 00f29f72)",
+   "qa": "the raw return is a copy of the SKU photos (independent tools agree); keep it out",
+   "owner": "render-agent"
+  }
+ ],
+ "process": "pixcheck sees geometry, not fine texture: a synthetic copy of the pottery body gave 0 SIFT body points but a clear band-test peak (0.40 against 0.15); on periodic ribs the reverse holds. At the milestone re-check of layers made with SKU references (before HD_PUBLIC=1), run a body band test on the raw return beside pixcheck (scratch tool qa-r2b3/tools/bandtm.py); not a new per-round list (EFF1.2)",
+ "backlog_low": [
+  "R2B3-L1: studio manifest rows of round-2 wheel options carry default: true (publish2.py hard-codes it); the site ignores the field"
+ ],
+ "for_information": [
+  "pottery still fill 0.67 under 0.68 (a near-square set of 3; 0.72 would break the 0.46 circle); invisible",
+  "pottery still a little warmer and more saturated than the SKU (C* 30 against 24, dE00 exposure-matched 1.8) and its dark specks sparser and larger than the SKU's dense grain; reads as the same pottery in the wheel circle",
+  "B1 pottery: a 1 px light rim on the left bottle's left edge against the lit niche wall, seen only at x3-x4",
+  "LIGHT and CONTACT flags are indicative; by eye shadow and contact match the default"
+ ],
+ "tests": "render verify re-run: repocheck bath and bath-b1 0 outside; room.py gates bath mean 1.264 p99 7, bath-b1 mean 1.006 p99 5 (frame rows unchanged in the commit). test:all not run: no code in this deliverable; the site/ files in commit 9b107693 are the batch-1 release (MOCK15, running) and were not checked here",
+ "scratch": "qa-agent scratchpad qa-r2b3/ (tools, crops, sheets; supplier photos only in scratch, read with python3.12 -I)"
+}
