@@ -15398,6 +15398,679 @@
     "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/studio-wall-sconce-cj-rubberwood-pleated.json",
     "round": "stills wheels-r2 batch 7 2026-12-02"
    }
+  },
+  {
+   "variant": "bowl-cj-speckled-ivory-wide-bowl-21-v2",
+   "room": "living-room",
+   "slot": "bowl",
+   "default": true,
+   "products": [
+    {
+     "card_id": "bowl-cj-speckled-ivory-wide-bowl-21",
+     "card": "data/products/bowl/bowl-cj-speckled-ivory-wide-bowl-21.json",
+     "sku": "CJCJ241334805EV",
+     "option": {
+      "other": "large-white"
+     },
+     "role": "one bowl 21.3 x 5.2 (Large White, the in_room SKU), empty"
+    }
+   ],
+   "png": "assets/renders/wheel-studio/warm-modern/living-room/bowl/bowl-cj-speckled-ivory-wide-bowl-21-v2.png",
+   "webp": "assets/renders/wheel-studio/warm-modern/living-room/bowl/bowl-cj-speckled-ivory-wide-bowl-21-v2.webp",
+   "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/studio-bowl-cj-speckled-ivory-wide-bowl-21-v2.json",
+   "check": {
+    "render_lab": [
+     83.3,
+     1.8,
+     13.1
+    ],
+    "sku_lab": [
+     88.4,
+     0.8,
+     10.1
+    ],
+    "de00": 4.0,
+    "de00_exposure_matched": 2.51,
+    "exposure_k": 0.862,
+    "reference": "card dominant_hex #E8DDCB",
+    "spec_2_1": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.35
+      },
+      "right": {
+       "dL_p50": -4.55,
+       "dL_p99": -1.05
+      },
+      "down": {
+       "dL_p50": -26.46,
+       "dL_p99": 0.0
+      }
+     },
+     "ring_px_lighter_1L": 4,
+     "edge_10_90_px": 1.31,
+     "product_rmax": 0.364,
+     "shadow_rmax": 0.409,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "post": {
+    "field_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "ring_L_p99_before": 94.95,
+    "ring_L_p99_after": 92.59,
+    "ring_px_lighter_than_field_by_1L_before": 21678,
+    "ring_px_lighter_than_field_by_1L_after": 50,
+    "edge_band_px": 5290,
+    "scale": 0.9102,
+    "bbox_raw": [
+     107,
+     337,
+     917,
+     711
+    ],
+    "gain": [
+     1.038,
+     1.0392,
+     1.073
+    ],
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "fill": 0.721,
+    "centre_px": [
+     512,
+     512
+    ],
+    "touches_border": false,
+    "final_ring_px_lighter_than_field_by_1L": 2,
+    "raw": "bowl-fit1.png",
+    "matte": "bowl-matte.png",
+    "kind": "flat",
+    "t_px": [
+     10,
+     70
+    ],
+    "defringe": {
+     "defringe_px": {
+      "a": 931,
+      "b": 2296
+     }
+    },
+    "flatten": {
+     "flatten_px": 6646,
+     "max_lift": 3.97
+    },
+    "round": "stills wheels-r2 R2-POOL 2026-12-02",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "living-room__bowl.png",
+      "card": "bowl-cj-speckled-ivory-wide-bowl-21",
+      "photos": 16,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "00.jpg",
+       "inliers": 0,
+       "ncc_hf": null
+      },
+      "max_inliers": 0
+     }
+    },
+    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat",
+    "code_fit": {
+     "tool": "wr2/pool/tools/bowlfit.py (render-agent scratch)",
+     "params": {
+      "cx": 512,
+      "cy": 481,
+      "a": 406,
+      "b": 128,
+      "d0": 86,
+      "sf": 0.69,
+      "ky": 0.73
+     },
+     "why": "the nano-banana-2 return drew the foot 0.42 of the rim (the SKU profile photo: 0.28) and the outer wall about 12% deep (H/D 0.274 against the card 0.244); below the rim's front arc the wall was narrowed to a straight cone (x0.69 at the foot) and its depth scaled x0.73, on the return and its matte alike (0 tokens)",
+     "after": {
+      "foot_over_rim": 0.27,
+      "H_over_D_view_corrected": 0.253,
+      "card": 0.244
+     }
+    },
+    "supplier_pixel_check_x3": {
+     "x1_and_x3_still": {
+      "verdicts": [
+       "no copy"
+      ],
+      "max_inliers": 2
+     },
+     "x1_and_x3_raw_return": {
+      "verdicts": [
+       "no copy"
+      ],
+      "max_inliers": 3
+     }
+    }
+   },
+   "note": "R2-POOL row 2 (FB38): re-shot as sold (Large White: a straight wide cone on a small foot, cream glaze with tan-brown brush rings; designer decision (a), QA prompt #3); nano-banana-2 text only (flux-2 text failed three times); the outer wall and foot fitted to the SKU profile in code. FB39: a new file next to the old still, which stays (excluded) until QA",
+   "supersedes": "bowl-cj-speckled-ivory-wide-bowl-21"
+  },
+  {
+   "variant": "vase-cj-matte-moon-jar-white",
+   "room": "dining",
+   "slot": "open-shelf-ceramics",
+   "default": true,
+   "products": [
+    {
+     "card_id": "vase-cj-matte-moon-jar-white",
+     "card": "data/products/vase/vase-cj-matte-moon-jar-white.json",
+     "sku": "CJJT276473907GT",
+     "option": {
+      "style": "styleg"
+     },
+     "role": "one moon jar vase 25 x 23 (Style G, black; mouth 10, foot 11), standing and empty"
+    }
+   ],
+   "png": "assets/renders/wheel-studio/warm-modern/dining/open-shelf-ceramics/vase-cj-matte-moon-jar-white.png",
+   "webp": "assets/renders/wheel-studio/warm-modern/dining/open-shelf-ceramics/vase-cj-matte-moon-jar-white.webp",
+   "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/studio-vase-cj-matte-moon-jar-white.json",
+   "check": {
+    "render_lab": [
+     20.7,
+     0.1,
+     -0.1
+    ],
+    "sku_lab": [
+     17.9,
+     0.1,
+     -1.4
+    ],
+    "de00": 2.25,
+    "de00_exposure_matched": 1.53,
+    "exposure_k": 1.263,
+    "reference": "card dominant_hex #2B2C2E:dark",
+    "spec_2_1": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -1.05,
+       "dL_p99": 0.0
+      },
+      "left": {
+       "dL_p50": -0.02,
+       "dL_p99": 0.7
+      },
+      "right": {
+       "dL_p50": -3.94,
+       "dL_p99": -1.03
+      },
+      "down": {
+       "dL_p50": -5.26,
+       "dL_p99": -0.35
+      }
+     },
+     "ring_px_lighter_1L": 15,
+     "edge_10_90_px": 1.62,
+     "product_rmax": 0.386,
+     "shadow_rmax": 0.453,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "post": {
+    "field_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "ring_L_p99_before": 93.26,
+    "ring_L_p99_after": 92.43,
+    "ring_px_lighter_than_field_by_1L_before": 3913,
+    "ring_px_lighter_than_field_by_1L_after": 11,
+    "edge_band_px": 5561,
+    "scale": 1.2582,
+    "bbox_raw": [
+     235,
+     274,
+     786,
+     860
+    ],
+    "gain": [
+     0.9191,
+     0.9075,
+     0.884
+    ],
+    "backdrop_lab": [
+     91.89,
+     1.02,
+     6.92
+    ],
+    "fill": 0.721,
+    "centre_px": [
+     512,
+     512
+    ],
+    "touches_border": false,
+    "final_ring_px_lighter_than_field_by_1L": 103,
+    "raw": "moon-jar-t2i-r2-k0857.png",
+    "matte": "moon-jar-matte.png",
+    "kind": "flat",
+    "t_px": [
+     10,
+     70
+    ],
+    "fix": {
+     "fix": "colour toward the SKU / card colour",
+     "spec": {
+      "L": [
+       0,
+       60
+      ],
+      "da": -1.2,
+      "db": -4.0
+     },
+     "px": 399698
+    },
+    "defringe": {
+     "defringe_px": {
+      "a": 179,
+      "b": 334
+     }
+    },
+    "flatten": {
+     "flatten_px": 50284,
+     "max_lift": 8.14
+    },
+    "round": "stills wheels-r2 R2-POOL 2026-12-02",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "dining__moon-jar.png",
+      "card": "vase-cj-matte-moon-jar-white",
+      "photos": 11,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "00.jpg",
+       "inliers": 2,
+       "ncc_hf": null
+      },
+      "max_inliers": 2
+     }
+    },
+    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat",
+    "code_fit": {
+     "tool": "wr2/pool/tools/vsquash.py (render-agent scratch)",
+     "k": 0.857,
+     "base_y": 858,
+     "why": "the flux r2 return drew the jar 16.7% too tall (h/w 1.268 against the card 25/23 = 1.087): x0.857 vertically about the foot contact, on the return and its matte alike (0 tokens); after: h/w 1.081"
+    },
+    "supplier_pixel_check_x3": {
+     "x1_and_x3_still": {
+      "verdicts": [
+       "no copy"
+      ],
+      "max_inliers": 3
+     },
+     "x1_and_x3_raw_return": {
+      "verdicts": [
+       "no copy"
+      ],
+      "max_inliers": 2
+     }
+    }
+   },
+   "note": "R2-POOL row 1 (FB38): the D1/D2 shelf moon jar as sold (Style G, black, after CARD-L1); text only, no image input; matte in code (0 tokens)"
+  },
+  {
+   "variant": "candle-holders-aliexpress-black-lava-stone-candle-holders",
+   "room": "dining",
+   "slot": "candle-holders",
+   "default": true,
+   "products": [
+    {
+     "card_id": "candle-holders-aliexpress-black-lava-stone-candle-holders",
+     "card": "data/products/dining/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders.json",
+     "sku": "12000037001049488",
+     "option": {
+      "color": "black"
+     },
+     "role": "a pair, 11 and 7 cm tall, 6 cm across; the taper candles not included"
+    }
+   ],
+   "png": "assets/renders/wheel-studio/warm-modern/dining/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders.png",
+   "webp": "assets/renders/wheel-studio/warm-modern/dining/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders.webp",
+   "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/studio-candle-holders-aliexpress-black-lava-stone-candle-holders.json",
+   "check": {
+    "render_lab": [
+     15.9,
+     0.3,
+     3.6
+    ],
+    "sku_lab": [
+     17.0,
+     0.0,
+     1.5
+    ],
+    "de00": 2.07,
+    "de00_exposure_matched": 1.92,
+    "exposure_k": 0.898,
+    "reference": "card dominant_hex #2B2A28:dark",
+    "spec_2_1": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -1.03,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.35
+      },
+      "right": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.35
+      },
+      "down": {
+       "dL_p50": -2.81,
+       "dL_p99": 0.35
+      }
+     },
+     "ring_px_lighter_1L": 1,
+     "edge_10_90_px": 1.25,
+     "product_rmax": 0.385,
+     "shadow_rmax": 0.431,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "post": {
+    "field_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "ring_L_p99_before": 93.71,
+    "ring_L_p99_after": 92.59,
+    "ring_px_lighter_than_field_by_1L_before": 25368,
+    "ring_px_lighter_than_field_by_1L_after": 84,
+    "edge_band_px": 11726,
+    "scale": 0.7928,
+    "bbox_raw": [
+     267,
+     92,
+     778,
+     1022
+    ],
+    "gain": [
+     0.9624,
+     0.9426,
+     0.9289
+    ],
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "fill": 0.721,
+    "centre_px": [
+     512,
+     512
+    ],
+    "touches_border": false,
+    "final_ring_px_lighter_than_field_by_1L": 1,
+    "raw": "lava-fit.png",
+    "matte": "lava-matte.png",
+    "kind": "flat",
+    "t_px": [
+     10,
+     70
+    ],
+    "defringe": {
+     "defringe_px": {
+      "a": 174,
+      "b": 1931
+     }
+    },
+    "flatten": {
+     "flatten_px": 24931,
+     "max_lift": 4.27
+    },
+    "round": "stills wheels-r2 R2-POOL 2026-12-02",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "dining__lava.png",
+      "card": "candle-holders-aliexpress-black-lava-stone-candle-holders",
+      "photos": 7,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "00.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 4
+     }
+    },
+    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat",
+    "code_fit": {
+     "tool": "wr2/pool/tools/lavafit.py (scratch)",
+     "k": 1.1,
+     "pad_top": 96,
+     "base_y_padded": 940,
+     "why": "the tall holder drawn about 10% short (view-corrected h/w 1.655 against 11/6 = 1.833; the short one 1.15 against 1.167): the tall piece alone, with its taper, x1.10 vertically about its floor contact, laid back over the return (its old footprint replaced, no ghost); the return padded 96 px at the top so the taper tip stays whole; the same on the matte"
+    },
+    "supplier_pixel_check_x3": {
+     "x1_and_x3_still": {
+      "verdicts": [
+       "no copy"
+      ],
+      "max_inliers": 4
+     },
+     "x1_and_x3_raw_return": {
+      "verdicts": [
+       "no copy"
+      ],
+      "max_inliers": 4
+     }
+    }
+   },
+   "note": "R2-POOL row 3 (FB38): the other text-only method after two flux-2 text failures (wheel-pipeline 3): nano-banana-2 with no input image; the taper candles are staging, not included; matte in code (0 tokens)"
+  },
+  {
+   "variant": "wall-sconce-cj-black-swan-arm-pleated-linen-v2",
+   "room": "work",
+   "slot": "wall-sconce",
+   "default": true,
+   "products": [
+    {
+     "card_id": "wall-sconce-cj-black-swan-arm-pleated-linen",
+     "card": "data/products/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen.json",
+     "sku": "CJYD306124003CX",
+     "option": {
+      "style": "black",
+      "other": "warm-light"
+     },
+     "role": "one wall lamp, single head: a black swan-neck arm and a box-pleated linen shade (warm light)"
+    }
+   ],
+   "png": "assets/renders/wheel-studio/warm-modern/work/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen-v2.png",
+   "webp": "assets/renders/wheel-studio/warm-modern/work/wall-sconce/wall-sconce-cj-black-swan-arm-pleated-linen-v2.webp",
+   "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/studio-wall-sconce-cj-black-swan-arm-pleated-linen-v2.json",
+   "check": {
+    "render_lab": [
+     10.7,
+     0.7,
+     3.0
+    ],
+    "sku_lab": [
+     17.3,
+     1.0,
+     3.3
+    ],
+    "de00": 4.32,
+    "de00_exposure_matched": 0.05,
+    "exposure_k": 0.517,
+    "reference": "card dominant_hex #2E2A26:dark",
+    "spec_2_1": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": -1.03,
+       "dL_p99": 0.35
+      },
+      "right": {
+       "dL_p50": -4.65,
+       "dL_p99": 0.32
+      },
+      "down": {
+       "dL_p50": -10.33,
+       "dL_p99": 0.0
+      }
+     },
+     "ring_px_lighter_1L": 1,
+     "edge_10_90_px": 1.55,
+     "product_rmax": 0.349,
+     "shadow_rmax": 0.375,
+     "fill": 0.68,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "post": {
+    "field_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "ring_L_p99_before": 95.42,
+    "ring_L_p99_after": 92.46,
+    "ring_px_lighter_than_field_by_1L_before": 18893,
+    "ring_px_lighter_than_field_by_1L_after": 40,
+    "edge_band_px": 7967,
+    "scale": 0.845,
+    "bbox_raw": [
+     233,
+     86,
+     786,
+     910
+    ],
+    "gain": [
+     1.9076,
+     1.9859,
+     1.7805
+    ],
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "fill": 0.68,
+    "centre_px": [
+     512,
+     512
+    ],
+    "touches_border": false,
+    "final_ring_px_lighter_than_field_by_1L": 0,
+    "raw": "swan-t2i-r3-w114.png",
+    "kind": "flat",
+    "t_px": [
+     10,
+     45
+    ],
+    "defringe": {
+     "defringe_px": {
+      "a": 138,
+      "b": 1984
+     }
+    },
+    "flatten": {
+     "flatten_px": 14753,
+     "max_lift": 8.07
+    },
+    "round": "stills wheels-r2 R2-POOL 2026-12-02",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "work__swan.png",
+      "card": "wall-sconce-cj-black-swan-arm-pleated-linen",
+      "photos": 6,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "00.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 3
+     }
+    },
+    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat",
+    "code_fit": {
+     "tool": "wr2/pool/tools/hwiden.py (scratch)",
+     "cx": 509,
+     "k": 1.14,
+     "y_full": 546,
+     "y_end": 562,
+     "why": "the shade drawn narrow for its height (h/w 0.91; the SKU photos 0.80, the card shade 18 x 14): the shade rows widened x1.14 about the lamp axis, easing to x1 at the collar; the plate, boss and arm unchanged; the same on the matte"
+    },
+    "supplier_pixel_check_x3": {
+     "x1_and_x3_still": {
+      "verdicts": [
+       "no copy"
+      ],
+      "max_inliers": 4
+     },
+     "x1_and_x3_raw_return": {
+      "verdicts": [
+       "no copy"
+      ],
+      "max_inliers": 5
+     }
+    }
+   },
+   "note": "R2-POOL row 5 (FB38): re-shot after QA R2 batch 7, the neck in words: a domed boss at the plate centre, the rod from it dips into a U level with the plate bottom and rises straight into the shade; text only; FB39: a new file (-v2), the old still stays",
+   "supersedes": "wall-sconce-cj-black-swan-arm-pleated-linen"
   }
  ],
  "rounds": [
@@ -15908,6 +16581,45 @@
     "rug-foxhome-connie-cotton-natural-160x240"
    ],
    "tokens_total_so_far": 16650,
+   "ledger": "assets/prompts/wm-wheels-r2-2026-12-01/jobs.json",
+   "status": "not QA'd; HD_PUBLIC=0 only"
+  },
+  {
+   "round": "stills wheels-r2 R2-POOL 2026-12-02",
+   "room": "dining",
+   "brief": "briefs/wm-wheels-r2-pool-2026-12-02.md",
+   "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 9 (R2-POOL) and the bowl and moon jar decisions",
+   "added": [
+    "vase-cj-matte-moon-jar-white"
+   ],
+   "replaced": [],
+   "tokens_total_so_far": 18300,
+   "ledger": "assets/prompts/wm-wheels-r2-2026-12-01/jobs.json",
+   "status": "not QA'd; HD_PUBLIC=0 only"
+  },
+  {
+   "round": "stills wheels-r2 R2-POOL 2026-12-02",
+   "room": "dining",
+   "brief": "briefs/wm-wheels-r2-pool-2026-12-02.md",
+   "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 9 (R2-POOL) and the bowl and moon jar decisions",
+   "added": [
+    "candle-holders-aliexpress-black-lava-stone-candle-holders"
+   ],
+   "replaced": [],
+   "tokens_total_so_far": 18300,
+   "ledger": "assets/prompts/wm-wheels-r2-2026-12-01/jobs.json",
+   "status": "not QA'd; HD_PUBLIC=0 only"
+  },
+  {
+   "round": "stills wheels-r2 R2-POOL 2026-12-02",
+   "room": "work",
+   "brief": "briefs/wm-wheels-r2-pool-2026-12-02.md",
+   "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 9 (R2-POOL) and the bowl and moon jar decisions",
+   "added": [
+    "wall-sconce-cj-black-swan-arm-pleated-linen-v2"
+   ],
+   "replaced": [],
+   "tokens_total_so_far": 18300,
    "ledger": "assets/prompts/wm-wheels-r2-2026-12-01/jobs.json",
    "status": "not QA'd; HD_PUBLIC=0 only"
   }

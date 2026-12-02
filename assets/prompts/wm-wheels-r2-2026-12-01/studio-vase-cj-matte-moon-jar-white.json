@@ -1,0 +1,74 @@
+{
+ "asset_id": "wm-wheel-studio-vase-cj-matte-moon-jar-white",
+ "variant": "vase-cj-matte-moon-jar-white",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-pool-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 9 (R2-POOL) and the bowl and moon jar decisions",
+ "jobs": [
+  {
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "932962ee-8261-45e0-b39d-3f8caf9e2cc3",
+   "share": "https://www.var2.ai/image/932962ee-8261-45e0-b39d-3f8caf9e2cc3",
+   "input": "none (text only)",
+   "idempotency_key": "wm-wr2-pool-st-moonjar-t2i-r2",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "52146410-176f-453e-b9f7-3ebc761c5219"
+   },
+   "earlier": [
+    {
+     "key": "wm-wr2-pool-st-moonjar-t2i-r1",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "ee52df4f-5b5e-4f5d-b247-b6c1811eefc5",
+     "verdict": "NOT USED: a 3.7 cm neck and a 7.8 cm mouth, widest at the middle, a separate foot ring"
+    }
+   ]
+  }
+ ],
+ "prompt": "Studio product photograph of one black ceramic moon jar vase exactly as described: 25 cm tall and 23 cm wide at its widest, so it is just a little taller than it is wide (about 1.09 times as tall as wide). A full, rounded body with a high, broad shoulder: it is widest at about 60 percent of its height, above the middle. From the widest point the lower body tapers in a long, smooth, gently convex curve, like an upside-down egg, down to a small flat foot 11 cm across, less than half the body's width; the foot is part of the same smooth curve, with no separate foot ring, no step and no white unglazed band showing. At the top there is NO neck: the shoulder rounds over directly to a wide round mouth 10 cm across, almost half the body's width, finished with only a thin rolled lip about 1 cm tall sitting right on the shoulder. The glaze is one even deep charcoal black (about #2B2C2E), a neutral black, not blue-black, not brown, the same black down to the floor, with a soft satin finish: one soft, broad highlight on the upper left of the shoulder from the key light, and otherwise no shine, no mirror reflections, no streaks, no throwing lines, no speckles. It stands upright on the floor of the backdrop, empty: no branches, no flowers, nothing in it. No lettering, no label, no marks. Not a perfect sphere, not a ginger jar, not a bottle, no neck, no collar, no lid, no handles, not glossy like a mirror. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "type": "text-to-image"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1; before the post: vsquash.py (x0.857 vertically, see code_fit)",
+ "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "dining__moon-jar.png",
+  "card": "vase-cj-matte-moon-jar-white",
+  "photos": 11,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "00.jpg",
+   "inliers": 2,
+   "ncc_hf": null
+  },
+  "max_inliers": 2
+ },
+ "note": "R2-POOL row 1 (FB38): the D1/D2 shelf moon jar as sold (Style G, black, after CARD-L1); text only, no image input; matte in code (0 tokens)",
+ "code_fit": {
+  "tool": "wr2/pool/tools/vsquash.py (render-agent scratch)",
+  "k": 0.857,
+  "base_y": 858,
+  "why": "the flux r2 return drew the jar 16.7% too tall (h/w 1.268 against the card 25/23 = 1.087): x0.857 vertically about the foot contact, on the return and its matte alike (0 tokens); after: h/w 1.081"
+ },
+ "supplier_pixel_check_x3": {
+  "x1_and_x3_still": {
+   "verdicts": [
+    "no copy"
+   ],
+   "max_inliers": 3
+  },
+  "x1_and_x3_raw_return": {
+   "verdicts": [
+    "no copy"
+   ],
+   "max_inliers": 2
+  }
+ },
+ "conditions": "plan, bowl and moon jar decisions 2: 25 x 23, mouth 10, foot 11; satin with one soft highlight; body L* 20.7, b* -0.1 (L* 16-24, not bluish); standing and empty; no lettering. Text only: the Style G SKU photo f5641c65 was read by eye, never sent"
+}

@@ -1,0 +1,101 @@
+{
+ "asset_id": "wm-wheel-studio-bowl-cj-speckled-ivory-wide-bowl-21-v2",
+ "variant": "bowl-cj-speckled-ivory-wide-bowl-21-v2",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-pool-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 9 (R2-POOL) and the bowl and moon jar decisions",
+ "jobs": [
+  {
+   "model": "nano-banana-2 1K t2i",
+   "tokens": 350,
+   "pid": "49603336-a380-4c8a-b66c-d4313388bff8",
+   "share": "https://www.var2.ai/image/49603336-a380-4c8a-b66c-d4313388bff8",
+   "input": "none (text only)",
+   "idempotency_key": "wm-wr2-pool-st-bowl-nano-t2i-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "15e4fe7d-10f3-4b35-8200-49a5fc40d9cb"
+   },
+   "earlier": [
+    {
+     "key": "wm-wr2-st-lv-bowl-t2i-r1",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "5027a654-b54d-4171-ae3e-9515116bff60",
+     "verdict": "NOT USED: drawn deep (a noodle bowl)"
+    },
+    {
+     "key": "wm-wr2-st-lv-bowl-t2i-r2",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "c32e08b2-5f38-4e8c-a788-d63df8cd0555",
+     "verdict": "published 2026-12-02, failed QA R2 batch 1: a flat dish on a wide foot (excluded)"
+    },
+    {
+     "key": "wm-wr2-st-lv-bowl-t2i-r3",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "57c1c783-8067-4a7d-8374-3072cab2a49a",
+     "verdict": "NOT USED: a deep cone (h/w 0.56), pin-line swirl"
+    }
+   ]
+  }
+ ],
+ "prompt": "Studio product photograph of one very wide, very shallow stoneware bowl exactly as described: 21.3 cm across and only 5.2 cm tall, so its height is one quarter of its width. Its shape is a straight-sided wide cone, like an upside-down lampshade or a rain hat: the sides are straight lines, with no curve and no belly, rising at a low angle of about 25 degrees from a small round foot ring only about 5 cm across (about a quarter of the rim's width) to a thin plain rim; the foot ring is short, about 1 cm tall, and much narrower than the bowl. Inside: a cream white glaze brushed on by hand in broad concentric swirl rings over warm sandy tan-brown clay, so wide soft tan-brown brush rings show through the cream from the small centre out to the rim, broad brush strokes rather than thin lines, with only a few tiny dark specks. Outside: a smooth plain cream glaze (about #EDE6DA), no rings. The very edge of the rim is a thin warm brown clay line. One bowl, empty. It stands on the floor of the backdrop and the camera looks down into it, so the whole wide inside with its swirl and the straight outside wall down to the small foot both read. Not a deep noodle bowl, not a ramen bowl, not a flat plate, not a dish on a wide foot, no curved belly. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "type": "text-to-image"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1; before the post: bowlfit.py (the outer wall and foot fitted to the SKU profile, see code_fit)",
+ "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "living-room__bowl.png",
+  "card": "bowl-cj-speckled-ivory-wide-bowl-21",
+  "photos": 16,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "00.jpg",
+   "inliers": 0,
+   "ncc_hf": null
+  },
+  "max_inliers": 0
+ },
+ "note": "R2-POOL row 2 (FB38): the swirl bowl re-shot as sold (Large White: a straight wide cone on a small foot, cream glaze with tan-brown brush rings; designer decision (a) and QA prompt #3); flux-2 text failed three times, so nano-banana-2 text only, once; the foot and the outer wall fitted to the SKU profile in code",
+ "code_fit": {
+  "tool": "wr2/pool/tools/bowlfit.py (render-agent scratch)",
+  "params": {
+   "cx": 512,
+   "cy": 481,
+   "a": 406,
+   "b": 128,
+   "d0": 86,
+   "sf": 0.69,
+   "ky": 0.73
+  },
+  "why": "the nano-banana-2 return drew the foot 0.42 of the rim (the SKU profile photo: 0.28) and the outer wall about 12% deep (H/D 0.274 against the card 0.244); below the rim's front arc the wall was narrowed to a straight cone (x0.69 at the foot) and its depth scaled x0.73, on the return and its matte alike (0 tokens)",
+  "after": {
+   "foot_over_rim": 0.27,
+   "H_over_D_view_corrected": 0.253,
+   "card": 0.244
+  }
+ },
+ "supplier_pixel_check_x3": {
+  "x1_and_x3_still": {
+   "verdicts": [
+    "no copy"
+   ],
+   "max_inliers": 2
+  },
+  "x1_and_x3_raw_return": {
+   "verdicts": [
+    "no copy"
+   ],
+   "max_inliers": 3
+  }
+ },
+ "method_note": "flux-2 text failed three times on this bowl (r1 deep, r2 a flat dish on a wide foot, r3 a deep cone): the other text-only method, once: nano-banana-2 with no input image (wheel-pipeline 3)",
+ "fb39": "a re-shoot in new files (-v2); the old still bowl-cj-speckled-ivory-wide-bowl-21 and its record stay as they were"
+}

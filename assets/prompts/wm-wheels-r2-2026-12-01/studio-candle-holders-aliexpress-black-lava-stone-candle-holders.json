@@ -1,0 +1,82 @@
+{
+ "asset_id": "wm-wheel-studio-candle-holders-aliexpress-black-lava-stone-candle-holders",
+ "variant": "candle-holders-aliexpress-black-lava-stone-candle-holders",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-pool-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 9 (R2-POOL) and the bowl and moon jar decisions",
+ "jobs": [
+  {
+   "model": "nano-banana-2 1K t2i",
+   "tokens": 350,
+   "pid": "caf8ded6-fcef-4ce3-bded-c8a4571dfb04",
+   "share": "https://www.var2.ai/image/caf8ded6-fcef-4ce3-bded-c8a4571dfb04",
+   "input": "none (text only)",
+   "idempotency_key": "wm-wr2-pool-st-lava-nano-t2i-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "7b9cb0fb-c6a7-4b66-8a79-f1d06ed4ad69"
+   },
+   "earlier": [
+    {
+     "key": "wm-wr2-st-kd-lava-t2i-r1",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "e7b9fdbf-2473-41d0-b0d7-4c537795fd62",
+     "verdict": "NOT USED: same heights, plate-and-cup tops"
+    },
+    {
+     "key": "wm-wr2-st-kd-lava-t2i-r2",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "143d5eb7-3f21-436e-8753-0acb6bfeba12",
+     "verdict": "NOT USED: the short one 21% too tall, straight cylinders with incised lines"
+    }
+   ]
+  }
+ ],
+ "prompt": "Studio product photograph of a pair of black lava stone candle holders, sold together as one set, exactly as described. Two separate holders of two clearly different heights, each carved from ONE solid piece of matte charcoal-black porous volcanic lava stone (about #2B2A28), each 6 cm across at its top and at its foot. The tall holder is 11 cm tall, almost twice as tall as it is wide. The short holder is 7 cm tall, only a little taller than it is wide (7 to 6), short and squat: its top reaches only to about two thirds of the tall one's height. Both have the same profile, like a chess rook or a thread spool: at the top the stone flares out into a thick rounded lip 6 cm across with a shallow round hollow for a candle, carved from the same stone (no separate cup, no flat plate or disc on top); below the lip a waisted column about 4.5 cm thick, wrapped by one raised rounded ridge that winds round it diagonally like a screw thread, about three turns; at the bottom the column flares out into a round foot 6 cm across, with two fine grooved rings just above the floor. The stone is rough and covered all over with many small round pits and holes and a few larger ones, no shine, no glaze. In each holder stands one plain unlit cream taper candle about 2 cm across and 12 cm tall, no label. The tall holder stands at the back left, the short one in front at the right, a little apart, overlapping by less than a quarter. Soft diffused studio light only, no sunlight, no hard shadows. Not metal, not smooth, not white stone, not a slender candlestick, not the same height. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "type": "text-to-image"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1; before the post: lavafit.py (the tall holder x1.10, see code_fit)",
+ "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "dining__lava.png",
+  "card": "candle-holders-aliexpress-black-lava-stone-candle-holders",
+  "photos": 7,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "00.jpg",
+   "inliers": 3,
+   "ncc_hf": null
+  },
+  "max_inliers": 4
+ },
+ "note": "R2-POOL row 3 (FB38): the other text-only method after two flux-2 text failures (wheel-pipeline 3): nano-banana-2 with no input image; the taper candles are staging, not included; matte in code (0 tokens)",
+ "code_fit": {
+  "tool": "wr2/pool/tools/lavafit.py (scratch)",
+  "k": 1.1,
+  "pad_top": 96,
+  "base_y_padded": 940,
+  "why": "the tall holder drawn about 10% short (view-corrected h/w 1.655 against 11/6 = 1.833; the short one 1.15 against 1.167): the tall piece alone, with its taper, x1.10 vertically about its floor contact, laid back over the return (its old footprint replaced, no ghost); the return padded 96 px at the top so the taper tip stays whole; the same on the matte"
+ },
+ "supplier_pixel_check_x3": {
+  "x1_and_x3_still": {
+   "verdicts": [
+    "no copy"
+   ],
+   "max_inliers": 4
+  },
+  "x1_and_x3_raw_return": {
+   "verdicts": [
+    "no copy"
+   ],
+   "max_inliers": 4
+  }
+ },
+ "method_note": "two flux-2 text takes failed in batch 2 (e7b9fdbf, 143d5eb7): the other text-only method, once: nano-banana-2 with no input image (wheel-pipeline 3, brief row 3)"
+}

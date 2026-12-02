@@ -1,0 +1,84 @@
+{
+ "asset_id": "wm-wheel-studio-wall-sconce-cj-black-swan-arm-pleated-linen-v2",
+ "variant": "wall-sconce-cj-black-swan-arm-pleated-linen-v2",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-pool-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 9 (R2-POOL) and the bowl and moon jar decisions",
+ "jobs": [
+  {
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "69625f36-6061-420d-a3ec-bb81dbc6008d",
+   "share": "https://www.var2.ai/image/69625f36-6061-420d-a3ec-bb81dbc6008d",
+   "input": "none (text only)",
+   "idempotency_key": "wm-wr2-pool-st-swan-t2i-r3",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "28a73b5d-140a-4f1e-9fd5-7484fbdfdf23"
+   },
+   "earlier": [
+    {
+     "key": "wm-wr2-w-st-swan-r1",
+     "model": "flux-2 1K t2i",
+     "tokens": 0,
+     "pid": "73c233f1-f77f-4e7f-9d94-f7205fd4fc87",
+     "verdict": "NOT USED: provider_error, refunded"
+    },
+    {
+     "key": "wm-wr2-w-st-swan-r2",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "9aacedf2-81c1-4227-a6d8-6c4c70f49663",
+     "verdict": "published 2026-12-02 (wall-sconce-cj-black-swan-arm-pleated-linen.png), failed QA R2 batch 7: an L arm from the plate lower edge, no domed boss (excluded; stays as it is, FB39)"
+    }
+   ]
+  }
+ ],
+ "prompt": "Studio product photograph of one wall lamp exactly as described, a single swan-neck wall sconce. Its wall fixing is a round, flat, matte black metal wall plate 11 cm across and 1.5 cm thick, mounted flat on the wall; at the exact centre of the plate sits a domed round boss, like half of a small ball about 3 cm across, the only thing on the plate. The arm is one thin round matte black metal rod about 1 cm thick, and it starts from that central dome, not from the edge of the plate. The arm's path is a swan neck: it leaves the dome running out from the wall and slightly down, bends downward in a smooth S curve, sweeps through a deep rounded U whose lowest point is about level with the bottom edge of the wall plate, and from the bottom of the U rises straight up, vertically, to a small black collar at the centre of the shade's open bottom. There are no corners and no right angles anywhere in the arm: it is one continuous flowing curve, not an L, not a J hooked from the plate's bottom edge. The shade is a tapered drum of white linen with crisp, even, vertical box pleats all round, 18 cm across at its open bottom, about 13 cm across at its top and about 14 cm tall, with plain bound top and bottom edges, a warm white (#F2ECE2); the bottom edge of the shade is level with the top edge of the wall plate, so the shade sits above the plate and out from the wall, and the drop from the shade's bottom edge down to the lowest point of the U is about as long as the plate is wide; the lamp reaches about 26 cm out from the wall. All the metal is one matte black with a faint dark bronze warmth (#2E2A26), no brass, no copper, no gold. No cable, no plug, no switch, no bulb showing below the shade. The lamp is switched on and glows a warm 2700 K from within; the light stays inside the shade and does not light the backdrop around it. It is mounted on the upright wall of a seamless warm off-white paper backdrop in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no texture, evenly lit everywhere with no bright wash, beam, glow or halo spreading on it. One large soft key light from the upper left with gentle fill; a soft, short shadow of the lamp on the wall, falling slightly to the lower right. Camera: a three-quarter view about 35 degrees from the front, at the height of the lamp, a long lens with vertical lines straight, so its distance from the wall, its arm and its wall fixing read; the lamp centred and filling about 75 percent of the square frame's height, the whole lamp in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "type": "text-to-image"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1; before the post: hwiden.py (the shade x1.14, see code_fit)",
+ "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "work__swan.png",
+  "card": "wall-sconce-cj-black-swan-arm-pleated-linen",
+  "photos": 6,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "00.jpg",
+   "inliers": 3,
+   "ncc_hf": null
+  },
+  "max_inliers": 3
+ },
+ "note": "R2-POOL row 5 (FB38): re-shot after QA R2 batch 7, the neck in words: a domed boss at the plate centre, the rod from it dips into a U level with the plate bottom and rises straight into the shade; text only; FB39: a new file (-v2), the old still stays",
+ "code_fit": {
+  "tool": "wr2/pool/tools/hwiden.py (scratch)",
+  "cx": 509,
+  "k": 1.14,
+  "y_full": 546,
+  "y_end": 562,
+  "why": "the shade drawn narrow for its height (h/w 0.91; the SKU photos 0.80, the card shade 18 x 14): the shade rows widened x1.14 about the lamp axis, easing to x1 at the collar; the plate, boss and arm unchanged; the same on the matte"
+ },
+ "supplier_pixel_check_x3": {
+  "x1_and_x3_still": {
+   "verdicts": [
+    "no copy"
+   ],
+   "max_inliers": 4
+  },
+  "x1_and_x3_raw_return": {
+   "verdicts": [
+    "no copy"
+   ],
+   "max_inliers": 5
+  }
+ },
+ "fb39": "a re-shoot in new files (-v2); the old still wall-sconce-cj-black-swan-arm-pleated-linen and its record stay as they were (excluded)",
+ "view_note": "the camera came out nearly frontal (angle C asked about 35 degrees): the swan neck reads as the domed boss at the plate centre, the rod dipping into a U at the plate bottom and rising straight into the shade; its outward run toward the camera is foreshortened"
+}
