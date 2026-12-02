@@ -1,0 +1,117 @@
+{
+  "room": "living-room",
+  "style": "boho",
+  "date": "2026-12-02",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-01; recorded after approval 2, no change)",
+  "approved": "FB40 2026-12-02",
+  "approval": "S2-BOHO = yes (owner, 2026-12-02; docs/studio-rules.md FB40; status/decisions.json S2-BOHO). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB40)",
+  "card_status": "NOT changed. Warm-modern precedent: after approvals 1-2 (WMP2, 2026-11-07) its picked cards stayed 'candidate' (e.g. vase-cj-textured-white-stoneware, curtains-aliexpress-linen-blend-s-fold-180502); the field is shared by all styles",
+  "source": "docs/proposals/boho-living-stage1-2026-12-01.md (section 2 picks, 3 accent carriers, 4 scene brief, 5 gaps)",
+  "brief": "briefs/four-styles-stage1-living-2026-12-01.md",
+  "bible": "docs/design-bible/boho.md 1.0 (chapters 6-9)",
+  "gaps": "data/leads/four-styles-gaps-2026-12-01.json, styles.boho; gap_ref is a JSON pointer to the row",
+  "camera": "hero M0-B (28 mm, h 0.90, corner view, the sofa wall about 60% of the width, the double doors at the right edge) and second frame M1-B (armchair corner by the doors, 35 mm); positions from the clay. Scene brief: the sheet, section 4",
+  "scores": "score = the sheet's boho score = card style_scores.boho of 2026-12-01 (score_src 'sheet'). In cushion sets, a card the sheet repeats without a score carries that card's score. cost_usd / cost_ils = card price.cost (the card's default SKU; a named option may cost differently). No retail price is approved (rule ה.10): price_ils null",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "hero_render": {
+    "blocked_by": ["curtains (the roll-up reed blind)", "rug (the patterned default)"],
+    "rule": "FB40 / FB41 (2026-12-02): the hero is rendered only after the gaps that block it are sourced",
+    "BOHO-Q1": "owner, 2026-12-02 ('למצוא וילונות ואז לרנדר'; status/decisions.json BOHO-Q1 = wait): the reed curtain is found first as a product for sale, and only then is the boho hero rendered. It is NOT rendered as a fixed part of the shell. The curtains slot blocks the hero until a reed blind for sale is found"
+  },
+  "counts": "20 rows (18 slots + acacia tray + side table): 13 with 3 options (curtains among them, though its Bible default, the reed blind, is missing), 4 partial (rug with its default missing, magazine-holder, pouf, tray), 3 empty (floor-lamp, candle-holders, side-table). The sheet's section 0 says 5 partial; its table gives these rows, and the table is what is recorded",
+  "slots": {
+    "curtains": {"where": "the double doors", "axis": "texture", "picks": [
+      {"card_id": "pool-cj-linen-look-tassel-curtain", "score": 7.5, "score_src": "sheet", "cost_usd": 9.62, "price_ils": null, "why": "DEFAULT among the found: oat with a tassel edge; in the hero gathered at the left door (scene brief)"},
+      {"card_id": "curtains-aliexpress-linen-blend-s-fold-180502", "score": 7.0, "score_src": "sheet", "cost_usd": 17.69, "price_ils": null, "why": "plain linen"},
+      {"card_id": "curtains-cj-linen-yarn-sheer-tab", "score": 7.0, "score_src": "sheet", "cost_usd": 9.15, "price_ils": null, "why": "front tabs"}
+    ], "blocks_hero": true, "gap": "BLOCKS THE HERO: a roll-up reed or split-bamboo blind (the Bible's default), rolled to half in the hero, above the opening; the light stripes of the hero depend on it. Needs a new envelope in data/slots (to register)", "BOHO-Q1": "found and sold first, then the hero; never a fixed shell element", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/boho/0"},
+    "framed-art": {"role": "trio", "axis": "motif; terracotta in every variant (9.1)", "picks": [
+      {"card_id": "framed-art-aliexpress-boho-terracotta-sage-trio-718532", "score": 8.5, "score_src": "sheet", "cost_usd": 16.17, "price_ils": null, "why": "DEFAULT: earth shapes in terracotta, sand and sage"},
+      {"card_id": "gallery-art-aliexpress-boho-leaves-abstract-set3-575303", "score": 8.0, "score_src": "sheet", "cost_usd": 10.11, "price_ils": null, "why": "leaves, arches and stripes in olive and terracotta"},
+      {"card_id": "framed-art-aliexpress-boho-palm-arch-pair-658063", "score": 7.5, "score_src": "sheet", "cost_usd": 9.12, "price_ils": null, "why": "arches and a palm (a pair)", "check": "verify that it has terracotta; it is a pair, not a trio"}
+    ], "condition": "PR1 (sold unframed)", "gap": "none"},
+    "wall-decor": {"axis": "colour and shape", "picks": [
+      {"card_id": "wall-decor-cj-water-hyacinth-round-38", "score": 8.0, "score_src": "sheet", "cost_usd": 1.67, "price_ils": null, "why": "DEFAULT: dark water hyacinth"},
+      {"card_id": "wall-decor-cj-corn-husk-round-38", "score": 8.0, "score_src": "sheet", "cost_usd": 1.97, "price_ils": null, "why": "corn husk with a hyacinth rim"},
+      {"card_id": "wall-decor-aliexpress-natural-raffia-woven-bohemian-763597", "score": 7.5, "score_src": "sheet", "cost_usd": 12.85, "price_ils": null, "why": "raffia sun"}
+    ], "note": "the macramé (7.5) was not chosen: the frame's macramé is the runner", "gap": "none"},
+    "accent-sconces": {"role": "pair (AU5)", "axis": "shape", "picks": [
+      {"card_id": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640", "score": 8.0, "score_src": "sheet", "cost_usd": 23.66, "price_ils": null, "why": "DEFAULT: rattan 17 x 16 on wood"},
+      {"card_id": "wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943", "score": 7.5, "score_src": "sheet", "cost_usd": 19.95, "price_ils": null, "why": "bamboo ball on an arm"},
+      {"card_id": "kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712", "score": 8.0, "score_src": "sheet", "cost_usd": 9.3, "price_ils": null, "why": "rattan on a brass base; its brass is the only allowed brass detail besides the candle holders"}
+    ], "check": "dimensions and CE to verify in all three", "gap": "none"},
+    "wall-sconce": {"frame": "M1", "axis": "shape", "picks": [
+      {"card_id": "kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733", "score": 8.0, "score_src": "sheet", "cost_usd": 28.02, "price_ils": null, "why": "DEFAULT: bamboo with an EU plug"},
+      {"card_id": "kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685", "score": 7.5, "score_src": "sheet", "cost_usd": 31.57, "price_ils": null, "why": "bamboo ball on an arm"},
+      {"card_id": "kitchen-sconce-aliexpress-joyinled-e27-rustic-rattan-568607", "score": 7.5, "score_src": "sheet", "cost_usd": 37.03, "price_ils": null, "why": "retro rattan"}
+    ], "condition": "plug and a short cable", "gap": "none"},
+    "vase": {"axis": "colour", "picks": [
+      {"card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009", "score": 7.5, "score_src": "sheet", "cost_usd": 4.53, "price_ils": null, "why": "DEFAULT: combed clay in cream"},
+      {"card_id": "vase-cj-whitewashed-terracotta-amphora-28", "score": 7.0, "score_src": "sheet", "cost_usd": 5.23, "price_ils": null, "why": "terracotta with handles"},
+      {"card_id": "nightstand-vase-cj-wabi-stoneware-flared-23", "score": 7.0, "score_src": "sheet", "cost_usd": 9.12, "price_ils": null, "why": "speckled brown clay"}
+    ], "gap": "terracotta or a rust glaze, 25-32", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/boho/9"},
+    "rug": {"default_missing": true, "picks": [
+      {"card_id": null, "role": "DEFAULT, missing", "why": "a kilim or Berber 240 x 340 with the large pattern, Israel; blocks the hero. Sourcing fills this position"},
+      {"card_id": "dining-rug-ikea-lohals-jute-200x300", "score": 7.0, "score_src": "sheet", "cost_ils": 795, "price_ils": null, "why": "variant 2: plain jute"},
+      {"card_id": "rug-cj-braided-wool-natural", "score": 7.0, "score_src": "sheet", "cost_usd": 338.43, "price_ils": null, "why": "variant 3: braided wool"}
+    ], "note": "the two plain rugs are the 'plain variant' the Bible requires", "blocks_hero": true, "gap": "the patterned default is missing and blocks the hero", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/boho/1"},
+    "floor-lamp": {"frame": "M1", "picks": [], "gap": "EMPTY: rattan or cane on a leg, CE", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/boho/4"},
+    "planter": {"axis": "shape", "picks": [
+      {"card_id": "planter-cj-seagrass-belly", "score": 8.5, "score_src": "sheet", "cost_usd": 8.0, "price_ils": null, "why": "DEFAULT: seagrass belly; the same product as basket-cj-seagrass-belly, so the basket slot does not use it"},
+      {"card_id": "floor-planter-aliexpress-seagrass-straight-planter-basket-30", "option": {"size": "41x42"}, "score": 7.5, "score_src": "sheet", "cost_usd": 10.39, "price_ils": null, "why": "straight seagrass coils (SKU 41 x 42)"},
+      {"card_id": "planter-aliexpress-tall-natural-seagrass-planter-basket-with-rope", "score": 7.0, "score_src": "sheet", "cost_usd": 12.37, "price_ils": null, "why": "tall and narrow, 23 x 40"}
+    ], "gap": "a terracotta vessel, 40", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/boho/10"},
+    "sofa-cover": {"axis": "texture and colour", "picks": [
+      {"card_id": "throw-cj-cotton-gauze-fringe-200x230-linen", "score": 8.0, "score_src": "sheet", "cost_usd": 19.97, "price_ils": null, "why": "DEFAULT: crinkled gauze in sand"},
+      {"card_id": "bedspread-cj-waffle-gauze-fringe-150x200", "score": 8.0, "score_src": "sheet", "cost_usd": 13.93, "price_ils": null, "why": "waffle gauze in linen brown"},
+      {"card_id": "bedspread-cj-muslin-blanket-beige-150x200", "score": 7.5, "score_src": "sheet", "cost_usd": 11.61, "price_ils": null, "why": "muslin in beige"}
+    ], "note": "sofa-cover-cj-washed-hemp-throw stays 8.0 but is blocked (borrowed photos); not chosen", "gap": "the patterned default: a woven kente or kilim, repeat 15 or less", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/boho/2"},
+    "cushions": {"picks": [
+      {"set_id": "A", "items": ["cushions-cj-washed-cotton-frayed Rust Orange 50", "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master olive green 30x50", "cushions-cj-cream-cotton-tassel-45", "sofa-cover-cj-cotton-muslin-fringe Pecan (throw)"], "item_scores": [8.0, 8.5, 8.0, 8.0], "item_costs": ["1.93 USD", "9.75 USD", "3.01 USD", "16.25 USD"], "price_ils": null, "why": "DEFAULT: rust and olive with a cream tassel cushion"},
+      {"set_id": "B", "items": ["armchair-cushion-ikea-dytag-linen-50x50 reddish", "cushions-cj-sandstone-chenille-flange olive", "cushions-cj-washed-cotton-frayed Truffle Brown 50", "bedspread-cj-six-layer-gauze-quilt Beige Khaki (throw)"], "item_scores": [8.0, 7.5, 8.0, 7.5], "item_costs": ["55 ILS", "3.35 USD", "1.93 USD", "8.46 USD"], "price_ils": null, "why": "variant 2"},
+      {"set_id": "C", "items": ["armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182 rust 50", "cushions-cj-washed-cotton-frayed Moss Green 30x50", "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master apricot 50", "bench-throw-cj-openwork-knit-fringe-throw turmeric (throw)"], "item_scores": [8.0, 8.0, 8.5, 7.0], "item_costs": ["5.69 USD", "1.93 USD", "9.75 USD", "5.03 USD"], "price_ils": null, "why": "the ochre set: ochre only in its throw, which has no olive"}
+    ], "rule": "rust and olive in every set", "gap": "a cushion with a small pattern (kilim or tufting)", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/boho/7"},
+    "basket": {"axis": "weave and shape", "picks": [
+      {"card_id": "basket-cj-seagrass-belly-xl", "score": 8.5, "score_src": "sheet", "cost_usd": 6.56, "price_ils": null, "why": "DEFAULT: seagrass belly 38 x 33"},
+      {"card_id": "basket-cj-jute-rope-cylinder", "score": 7.5, "score_src": "sheet", "cost_usd": 5.17, "price_ils": null, "why": "rope cylinder"},
+      {"card_id": "basket-aliexpress-plant-basket-handles-wicker-464380", "score": 7.0, "score_src": "sheet", "cost_usd": 9.52, "price_ils": null, "why": "wicker with handles"}
+    ], "note": "the water hyacinth basket (8.5) loses money and was not chosen", "gap": "none"},
+    "magazine-holder": {"frame": "M1", "picks": [
+      {"card_id": "magazine-holder-aliexpress-macrame-x-frame-rack-547915", "score": 7.5, "score_src": "sheet", "cost_usd": 12.33, "price_ils": null, "why": "DEFAULT: macramé on a pine X; the macramé is here in M1, and the runner in the hero"}
+    ], "gap": "2 missing: a woven rattan or seagrass magazine basket, and cognac leather", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/boho/8"},
+    "table-runner": {"axis": "pattern and texture, with a plain variant", "picks": [
+      {"card_id": "table-runner-aliexpress-boho-macrame-table-runners-263532", "score": 8.0, "score_src": "sheet", "cost_usd": 9.78, "price_ils": null, "why": "DEFAULT: macramé with a jute centre"},
+      {"card_id": "table-runner-cj-woven-crochet-coffee-stripe-120", "score": 8.0, "score_src": "sheet", "cost_usd": 1.74, "price_ils": null, "why": "coffee stripe and crochet"},
+      {"card_id": "table-runner-aliexpress-french-linen-stonewash-40x140", "option": {"color": "caramel"}, "score": 7.5, "score_src": "sheet", "cost_usd": 10.58, "price_ils": null, "why": "plain linen in caramel"}
+    ], "gap": "none"},
+    "bowl": {"axis": "material", "picks": [
+      {"card_id": "bowl-aliexpress-carved-paulownia-dough-bowl-25-223208", "score": 8.0, "score_src": "sheet", "cost_usd": 15.5, "price_ils": null, "why": "DEFAULT: carved wood bowl"},
+      {"card_id": "bowl-cj-speckled-stoneware-rattan-handle-bowl-19", "score": 8.0, "score_src": "sheet", "cost_usd": 8.04, "price_ils": null, "why": "stoneware with rattan handles"},
+      {"card_id": "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23", "score": 7.0, "score_src": "sheet", "cost_usd": 22.31, "price_ils": null, "why": "ribbed stoneware"}
+    ], "note": "the rattan bowl (7.5) was not chosen: the hero's fibre quota of 6 is full", "gap": "none"},
+    "candle-holders": {"picks": [], "gap": "EMPTY: a pair in aged brass or terracotta for pillar candles", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/boho/3"},
+    "pouf": {"picks": [
+      {"card_id": "pouf-cj-cotton-knit-ball-cover", "score": 7.0, "score_src": "sheet", "cost_usd": 16.72, "price_ils": null, "why": "DEFAULT: knitted cotton ball; a cover only, loses money, height unknown; cropped in the corner (V7Q8)"}
+    ], "gap": "2 missing: cognac leather, and a kilim cover", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/boho/6"},
+    "pendant": {"axis": "shape", "picks": [
+      {"card_id": "pendant-aliexpress-dense-woven-rattan-dome-pendant", "score": 8.0, "score_src": "sheet", "cost_usd": 82.59, "price_ils": null, "why": "DEFAULT: rattan dome 40; shipping 74 days"},
+      {"card_id": "pendant-aliexpress-handwoven-bamboo-wave-pendant", "score": 8.0, "score_src": "sheet", "cost_usd": 40.69, "price_ils": null, "why": "bamboo wave 50"},
+      {"card_id": "pendant-aliexpress-rustic-woven-pendant-light-200914", "score": 8.0, "score_src": "sheet", "cost_usd": 7.74, "price_ils": null, "why": "rustic rattan"}
+    ], "condition": "CE in all three", "gap": "none"},
+    "tray": {"role": "acacia tray", "slot_note": "the 19th product; not a slot in data/slots/living-room.json yet", "picks": [
+      {"card_id": "desk-tray-cj-acacia-organic-tray-30x20", "score": 8.0, "score_src": "sheet", "cost_usd": 5.36, "price_ils": null, "why": "DEFAULT: pebble"},
+      {"card_id": "nightstand-tray-aliexpress-acacia-rect-tray-30x20", "score": 7.5, "score_src": "sheet", "cost_usd": 16.24, "price_ils": null, "why": "rectangle"}
+    ], "gap": "1 missing", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/boho/11"},
+    "side-table": {"role": "low side table", "slot_note": "the 20th product; not a slot in data/slots/living-room.json yet", "picks": [], "gap": "EMPTY: mango or acacia wood, low and thick, 35-45", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/boho/5"}
+  },
+  "accent_carriers_9_1": {
+    "rust_or_terracotta": "a cushion in every set, and terracotta in every trio variant; the rug joins when found",
+    "olive": "a cushion in every set, and the plants (filler)",
+    "ochre": "only in set C's throw",
+    "fibres_in_hero": "exactly 6, the rug aside: the pendant, the two wall lamps (the sconce pair), the wall decor, the basket and the planter; at least two weaves (rattan, seagrass, hyacinth)",
+    "macrame": "the runner in the hero, the magazine holder in the second frame; one per frame",
+    "brass": "only when variant 3 of the sconce pair is chosen; the candle holders, when found, are the second item",
+    "patterns": "the rug (when found), the striped runner and a small-pattern cushion; up to three"
+  }
+}

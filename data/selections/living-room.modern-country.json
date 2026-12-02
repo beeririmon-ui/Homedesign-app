@@ -1,0 +1,106 @@
+{
+  "room": "living-room",
+  "style": "modern-country",
+  "date": "2026-12-02",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-01; recorded after approval 2, no change)",
+  "approved": "FB40 2026-12-02",
+  "approval": "S2-MC = yes (owner, 2026-12-02; docs/studio-rules.md FB40; status/decisions.json S2-MC). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB40)",
+  "card_status": "NOT changed. Warm-modern precedent: after approvals 1-2 (WMP2, 2026-11-07) its picked cards stayed 'candidate' (e.g. vase-cj-textured-white-stoneware, curtains-aliexpress-linen-blend-s-fold-180502); the field is shared by all styles",
+  "source": "docs/proposals/modern-country-living-stage1-2026-12-01.md (section 2 picks, 3 accent carriers, 4 scene brief, 5 gaps)",
+  "brief": "briefs/four-styles-stage1-living-2026-12-01.md",
+  "bible": "docs/design-bible/modern-country.md 1.0 (chapters 6-9)",
+  "gaps": "data/leads/four-styles-gaps-2026-12-01.json, styles.modern-country; gap_ref is a JSON pointer to the row",
+  "camera": "hero M0-MC (35 mm, h 1.10, from the hall doorway, frontal and symmetric to the sofa wall) and second frame M1-MC (armchair and wall-sconce corner, 35 mm); positions from the clay. Scene brief: the sheet, section 4",
+  "scores": "score = the sheet's modern-country score = card style_scores.modern-country of 2026-12-01 (score_src 'sheet'); a later card re-score is noted beside it and does not change the pick. cost_usd = card price.cost (the card's default SKU; a named option may cost differently). No retail price is approved (rule ה.10): price_ils null",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "hero_render": {"blocked_by": ["rug"], "rule": "FB40 / FB41 (2026-12-02): the hero is rendered only after the gaps that block it are sourced. Without the faded rug the gate frame's look is not kept (sheet, section 6)"},
+  "counts": "20 rows (18 slots + scalloped tray + picture lights): 12 full (3 options at 7+), 4 partial (wall-decor, rug, candle-holders, tray), 4 empty (planter, magazine-holder, pouf, picture-lights); as the sheet, section 0",
+  "slots": {
+    "curtains": {"hardware": "brass rod with rings", "axis": "texture", "picks": [
+      {"card_id": "curtains-aliexpress-linen-blend-s-fold-180502", "score": 7.5, "score_src": "sheet", "cost_usd": 17.69, "price_ils": null, "why": "DEFAULT: natural linen (280 at a custom size, as the sheet says)"},
+      {"card_id": "curtains-aliexpress-natural-linen-curtains-84-784378", "score": 7.5, "score_src": "sheet", "cost_usd": 23.48, "price_ils": null, "why": "the most beautiful natural linen of all; only up to 260: the hem 25 cm above the floor, to check in the frame"},
+      {"card_id": "curtains-aliexpress-beige-linen-sheer-curtains-554205", "score": 7.0, "score_src": "sheet", "cost_usd": 13.44, "price_ils": null, "why": "ivory voile"}
+    ], "gap": "none"},
+    "framed-art": {"role": "trio", "axis": "technique (oil / pencil / photo)", "picks": [
+      {"card_id": "framed-art-aliexpress-misty-landscape-386242-work", "score": 8.0, "score_src": "sheet", "cost_usd": 5.99, "price_ils": null, "why": "DEFAULT: vintage field landscapes in oil"},
+      {"card_id": "framed-art-aliexpress-vintage-sketch-885707-work", "score": 7.5, "score_src": "sheet", "cost_usd": 5.59, "price_ils": null, "why": "botanical sketch in an umber line"},
+      {"card_id": "framed-art-aliexpress-beige-reed-hills-919941-work", "score": 7.0, "score_src": "sheet", "cost_usd": 6.59, "price_ils": null, "why": "sepia landscape"}
+    ], "condition": "PR1: a thin oak frame with an ivory mat in each; that is the umber carrier", "gap": "none"},
+    "wall-decor": {"picks": [
+      {"card_id": "wall-decor-cj-braided-corn-husk-round-40", "score": 7.0, "score_src": "sheet", "cost_usd": 1.34, "price_ils": null, "why": "DEFAULT: light braided tray"}
+    ], "gap": "2 missing: a trio of ceramic plates in cream and sage, and a woven willow wall basket", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/modern-country/13"},
+    "accent-sconces": {"role": "pair", "axis": "shape and material", "picks": [
+      {"card_id": "bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696", "score": 7.5, "score_src": "sheet", "cost_usd": 57.26, "price_ils": null, "why": "DEFAULT: fluted ceramic drum on brass"},
+      {"card_id": "accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on", "score": 7.5, "score_src": "sheet", "cost_usd": 50.0, "price_ils": null, "why": "ceramic tulip on a brass neck, CE"},
+      {"card_id": "bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249", "score": 7.0, "score_src": "sheet", "cost_usd": 54.13, "price_ils": null, "why": "opal on a brass neck"}
+    ], "check": "size: all three are larger than the envelope (10-14 x 12-18, projection 7-12), so the clay comes first; brushed brass, not polished", "gap": "none"},
+    "wall-sconce": {"frame": "M1", "axis": "material of the shade", "picks": [
+      {"card_id": "wall-sconce-aliexpress-brass-candle-arm-fabric-shade-043730", "score": 7.5, "score_src": "sheet", "cost_usd": 14.19, "price_ils": null, "why": "DEFAULT: candle arm with a fabric shade"},
+      {"card_id": "kitchen-sconce-aliexpress-ceramic-brass-arm-036025", "score": 7.0, "score_src": "sheet", "cost_usd": 40.42, "price_ils": null, "why": "ceramic shade on a brass arm"},
+      {"card_id": "kitchen-sconce-aliexpress-ceramic-brass-gooseneck-434249", "score": 7.0, "score_src": "sheet", "cost_usd": 57.86, "price_ils": null, "why": "ceramic drum on a gooseneck"}
+    ], "condition": "plug and a short cable to the socket (ג.6); CE in all three", "gap": "none"},
+    "vase": {"where": "sill", "axis": "shape", "picks": [
+      {"card_id": "vase-cj-whitewashed-terracotta-amphora-28", "score": 7.5, "score_src": "sheet", "cost_usd": 5.23, "price_ils": null, "why": "DEFAULT: clay jar with handles (none of the crack shapes)"},
+      {"card_id": "sill-vase-cj-cream-fluted-column-25", "score": 7.5, "score_src": "sheet", "cost_usd": 4.02, "price_ils": null, "why": "fluted column on a foot"},
+      {"card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009", "score": 7.5, "score_src": "sheet", "cost_usd": 4.53, "price_ils": null, "why": "combed clay"}
+    ], "gap": "a jug in sage glaze", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/modern-country/11"},
+    "rug": {"picks": [
+      {"card_id": "rug-cj-braided-wool-natural", "score": 7.5, "score_src": "sheet", "cost_usd": 338.43, "price_ils": null, "why": "DEFAULT until the faded rug is found: braided wool in cream; loses money on freight"}
+    ], "blocks_hero": true, "gap": "2 missing, and blocks the hero: a faded wool rug in blue-grey (the exception of chapter 3, contrast up to 12 L), 240 x 340, Israel", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/modern-country/0"},
+    "floor-lamp": {"axis": "shape of the column", "picks": [
+      {"card_id": "floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated", "score": 8.0, "score_src": "sheet", "cost_usd": 158.89, "price_ils": null, "why": "DEFAULT: turned wood and a pleated shade in ivory"},
+      {"card_id": "floor-lamp-aliexpress-pleated-walnut-brass-053833", "score": 7.5, "score_src": "sheet", "cost_usd": 94.75, "price_ils": null, "why": "straight walnut and a brass base"},
+      {"card_id": "floor-lamp-aliexpress-chinese-solid-wood-floor-518387", "score": 7.0, "score_src": "sheet", "cost_usd": 207.02, "price_ils": null, "why": "wood and a pleated shade, CE declared"}
+    ], "note": "variants 2 and 3 are close", "gap": "an antique-brass column with an empire shade", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/modern-country/12"},
+    "planter": {"picks": [], "gap": "EMPTY: terracotta or cream stoneware, 45 or more, Israel", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/modern-country/1"},
+    "sofa-cover": {"where": "over the whole sofa", "axis": "texture and colour", "picks": [
+      {"card_id": "throw-cj-cotton-waffle-ruffle-khaki-150x200", "score": 8.0, "score_src": "sheet", "cost_usd": 13.55, "price_ils": null, "why": "DEFAULT: waffle with a ruffle, as the Bible sets (chapter 6)"},
+      {"card_id": "throw-cj-cotton-gauze-fringe-200x230-linen", "score": 7.5, "score_src": "sheet", "cost_usd": 19.97, "price_ils": null, "why": "gauze in natural linen"},
+      {"card_id": "bedspread-cj-muslin-grid-gauze-sage-160x220", "score": 7.5, "score_src": "sheet", "cost_usd": 8.38, "price_ils": null, "why": "muslin grid in sage"}
+    ], "check": "150 x 200 does not cover the whole sofa: to check", "gap": "a quilt with a scalloped edge", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/modern-country/5"},
+    "cushions": {"picks": [
+      {"set_id": "A", "items": ["cushions-aliexpress-farmhouse-floral-pillow-covers-166217 pair", "cushions-cj-knitted-chenille-bean-green sage", "sofa-cover-cj-cotton-muslin-fringe Flax (throw)"], "item_scores": [8.5, 7.5, 7.5], "item_costs": ["12.86 USD", "1.71 USD", "16.25 USD"], "price_ils": null, "why": "DEFAULT: the floral pair with a sage chenille"},
+      {"set_id": "B", "items": ["cushions-aliexpress-farmhouse-floral-pillow-covers-166217 pair", "cushions-cj-linen-look-ivory Plaid Green (the check)", "bench-throw-cj-cotton-waffle-blanket-150x200 white (throw)"], "item_scores": [8.5, 7.5, 7.0], "item_costs": ["12.86 USD", "2.37 USD", "13.6 USD"], "price_ils": null, "why": "the floral pair with the check"},
+      {"set_id": "C", "items": ["cushions-aliexpress-farmhouse-floral-pillow-covers-166217 pair", "cushions-cj-wide-wale-corduroy sage 30x50", "bedspread-cj-muslin-blanket-beige-150x200 (throw)"], "item_scores": [8.5, 7.0, 7.5], "item_costs": ["12.86 USD", "1.72 USD", "11.61 USD"], "price_ils": null, "why": "the floral pair with a sage corduroy"}
+    ], "rule": "the floral pair in every set: the only clay-rose carrier (9.1); sage in every set", "sheet_deliberation": "the floral pair in all three sets until a second floral is found. The sheet's recommendation: yes, so clay-rose appears in every combination", "gap": "a second floral (lead AE 1005011530710046)", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/modern-country/6"},
+    "basket": {"frame": "M1", "axis": "material", "picks": [
+      {"card_id": "basket-aliexpress-plant-basket-handles-wicker-464380", "score": 7.0, "score_src": "sheet", "cost_usd": 9.52, "price_ils": null, "why": "DEFAULT: wicker with handles; the wicker colour is not verified"},
+      {"card_id": "basket-cj-jute-rope-cylinder", "score": 7.0, "score_src": "sheet", "cost_usd": 5.17, "price_ils": null, "why": "rope cylinder"},
+      {"card_id": "basket-zendrop-seagrass-belly-38x34", "score": 7.0, "score_src": "sheet", "cost_usd": 5.35, "price_ils": null, "why": "seagrass"}
+    ], "gap": "all three at 7: a willow log basket", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/modern-country/10"},
+    "magazine-holder": {"frame": "M1", "picks": [], "gap": "EMPTY: a rectangular wicker basket or a painted wood stand", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/modern-country/3"},
+    "table-runner": {"axis": "colour and fringe; real linen", "picks": [
+      {"card_id": "table-runner-aliexpress-french-linen-stonewash-40x140", "option": {"color": "sage green"}, "score": 8.0, "score_src": "sheet", "cost_usd": 10.58, "price_ils": null, "why": "DEFAULT: washed French linen in sage"},
+      {"card_id": "table-runner-cj-linen-look-sage-fringe", "option": {"color": "Light Green"}, "score": 7.5, "score_src": "sheet", "cost_usd": 2.82, "price_ils": null, "why": "fringed"},
+      {"card_id": "table-runner-aliexpress-french-linen-stonewash-40x140", "option": {"color": "linen"}, "score": 8.0, "score_src": "sheet", "cost_usd": 10.58, "price_ils": null, "why": "the same French card in linen"}
+    ], "gap": "none"},
+    "bowl": {"axis": "shape", "picks": [
+      {"card_id": "bowl-cj-speckled-ivory-wide-bowl-21", "score": 7.0, "score_src": "sheet", "card_score_2026_12_02": 8.0, "cost_usd": 3.5, "price_ils": null, "why": "DEFAULT: speckled ivory with a brown rim"},
+      {"card_id": "bowl-cj-speckled-stoneware-rattan-handle-bowl-19", "score": 7.0, "score_src": "sheet", "cost_usd": 8.04, "price_ils": null, "why": "rattan handles"},
+      {"card_id": "bowl-cj-glutinous-white-belly-bowl-21", "score": 7.0, "score_src": "sheet", "cost_usd": 6.68, "price_ils": null, "why": "white belly"}
+    ], "gap": "all three at 7 in the sheet: a footed bowl in sage glaze", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/modern-country/9"},
+    "candle-holders": {"picks": [
+      {"card_id": "candle-holders-cj-ceramic-chamberstick-beige-pair", "score": 8.0, "score_src": "sheet", "cost_usd": 4.37, "price_ils": null, "why": "DEFAULT: saucer chamberstick with a handle"},
+      {"card_id": "candle-holders-cj-turned-wood-pedestal-15", "score": 7.5, "score_src": "sheet", "cost_usd": 2.62, "price_ils": null, "why": "turned wood"}
+    ], "note": "ceramic is allowed because all the lamps are brass (9.1)", "gap": "1 missing: an antique-brass chamberstick pair (leads in AE)", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/modern-country/7"},
+    "pouf": {"frame": "M1", "picks": [], "gap": "EMPTY: a linen pouf with piping, or a wicker stool", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/modern-country/4"},
+    "pendant": {"axis": "size and shape", "picks": [
+      {"card_id": "pendant-cj-pleated-pumpkin-lantern-40", "score": 7.0, "score_src": "sheet", "cost_usd": 46.1, "price_ils": null, "why": "DEFAULT: pleated lantern; loses money at ₪299"},
+      {"card_id": "pendant-aliexpress-pleated-cone-shade-41", "score": 7.0, "score_src": "sheet", "cost_usd": 8.61, "price_ils": null, "why": "tapered pleated drum (a shade only): needs an E27 kit with a certificate"},
+      {"card_id": "pendant-cj-wabi-pleated-fabric-lantern-50", "score": 7.0, "score_src": "sheet", "cost_usd": 58.04, "price_ils": null, "why": "pleated lantern 50 on a brass canopy; no CE and $340 shipping"}
+    ], "gap": "none"},
+    "tray": {"role": "scalloped tray", "slot_note": "the 19th product; not a slot in data/slots/living-room.json yet", "picks": [
+      {"card_id": "desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge", "score": 7.5, "score_src": "sheet", "cost_usd": 14.55, "price_ils": null, "why": "DEFAULT: scalloped rim"}
+    ], "gap": "2 missing: a honey oak tray with a scalloped rim, 30-40", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/modern-country/8"},
+    "picture-lights": {"role": "pair of picture lights over the trio", "slot_note": "the 20th product; not a slot in data/slots/living-room.json yet", "picks": [], "gap": "EMPTY: antique brass, battery or a short cable. Not rendered until it has a card (TR3)", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/modern-country/2"}
+  },
+  "not_in_slots": {"coffee-table": "fixed (Bible 2.3). Future wheel candidate: coffee-table-naturefurniture-upsula-130 (7.0), solid oak in honey from Nature Furniture"},
+  "accent_carriers_9_1": {
+    "sage": "the panelling (architecture) and a sage cushion in every set; also two of the runner variants",
+    "clay_rose": "the floral pair in every set; in the default also the clay jar on the sill",
+    "antique_brass": "the sconce pair and the wall sconce in every variant, plus the curtain rod; the floor lamp in variants 2 and 3; up to 4 plus the rod. Condition: brushed satin, not polished, verified with the supplier",
+    "umber": "the thin oak frames in every trio variant",
+    "pattern_budget": "the one floral, plus the check in set B only; the sofa fabric and the rug are plain; a faded rug enters the budget only when its contrast is over 12 L"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "room": "living-room",
+  "style": "japandi",
+  "date": "2026-12-02",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-01; recorded after approval 2, no change)",
+  "approved": "FB40 2026-12-02",
+  "approval": "S2-JAP = yes (owner, 2026-12-02; docs/studio-rules.md FB40; status/decisions.json S2-JAP). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB40)",
+  "card_status": "NOT changed. Warm-modern precedent: after approvals 1-2 (WMP2, 2026-11-07) its picked cards stayed 'candidate' (e.g. vase-cj-textured-white-stoneware, curtains-aliexpress-linen-blend-s-fold-180502); the field is shared by all styles",
+  "source": "docs/proposals/japandi-living-stage1-2026-12-01.md (section 2 picks, 3 accent carriers, 4 scene brief, 5 gaps)",
+  "brief": "briefs/four-styles-stage1-living-2026-12-01.md",
+  "bible": "docs/design-bible/japandi.md 1.0 (chapters 7-9); JAP1: the whole house at the blue hour",
+  "gaps": "data/leads/four-styles-gaps-2026-12-01.json, styles.japandi; gap_ref is a JSON pointer to the row",
+  "camera": "hero M0-J (24 mm, h 0.80, corner view, the ribbon window along the left third) and second frame M1-J (sill shelf and tea corner, 35 mm, h 0.60); positions from the clay. Scene brief: the sheet, section 4",
+  "scores": "score = the sheet's japandi score = card style_scores.japandi of 2026-12-01 (score_src 'sheet'). In cushion sets, a card the sheet repeats without a score carries that card's score. cost_usd / cost_ils = card price.cost (the card's default SKU; a named option may cost differently). No retail price is approved (rule ה.10): price_ils null",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "hero_render": {"blocked_by": [], "rule": "no gap blocks the hero (gaps file: blocks_hero false in every japandi row). FB41: rendered inside the shared cap, in the order Mediterranean, Japandi, country, boho. The sheet (section 6) pairs approval 2 with the gate edit (400, Bible 11 step 1)"},
+  "counts": "20 rows (18 slots + coffee-table + tray): 12 full (3 options at 7+), 5 partial (rug, floor-lamp, planter, sofa-cover, coffee-table), 3 empty (wall-decor, magazine-holder, pouf). The sheet's section 0 says 13 full; its table gives 12, and the table is what is recorded",
+  "slots": {
+    "curtains": {"axis": "texture", "picks": [
+      {"card_id": "curtains-aliexpress-linen-blend-s-fold-180502", "score": 8.0, "score_src": "sheet", "cost_usd": 17.69, "price_ils": null, "why": "DEFAULT: natural linen in S-folds"},
+      {"card_id": "curtains-aliexpress-1pc-japanese-folk-wabi-212463", "option": {"color": "YELLOW"}, "score": 7.0, "score_src": "sheet", "cost_usd": 31.63, "price_ils": null, "why": "crumpled linen voile (SKU YELLOW); loops, up to 260: the hem floats, as in the WM-C3 exception"},
+      {"card_id": "curtains-aliexpress-beige-linen-sheer-curtains-554205", "score": 7.0, "score_src": "sheet", "cost_usd": 13.44, "price_ils": null, "why": "ivory voile"}
+    ], "gap": "none"},
+    "framed-art": {"role": "trio", "axis": "motif; ink in every variant", "picks": [
+      {"card_id": "framed-art-aliexpress-japanese-wabi-sabi-tree-176323", "score": 8.0, "score_src": "sheet", "cost_usd": 7.81, "price_ils": null, "why": "DEFAULT: wabi tree in ink, 3 x (40 x 50) with a mat"},
+      {"card_id": "gallery-art-cj-black-ink-abstract-wide-mat-40-set3", "score": 7.5, "score_src": "sheet", "cost_usd": 38.79, "price_ils": null, "why": "ink abstract, 3 x 40 x 40"},
+      {"card_id": "framed-art-aliexpress-minimal-geometric-triptych-prints", "score": 7.0, "score_src": "sheet", "cost_usd": 7.69, "price_ils": null, "why": "oat and charcoal"}
+    ], "condition": "PR1 (sold unframed)", "sheet_deliberation": "framed-art-aliexpress-japandi-bare-branch-70x100-776445 (8.5) is stronger but a single 70 x 100, not a trio. The sheet's recommendation: the trio, and the clay decides whether the wall between the travertine pair suits a single print. Not a pick", "gap": "none"},
+    "wall-decor": {"picks": [], "gap": "EMPTY: linen scroll 35 x 45 on a walnut rod, on the wall facing the window", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/japandi/1"},
+    "accent-sconces": {"role": "pair", "axis": "material and shape", "picks": [
+      {"card_id": "accent-sconces-aliexpress-travertine-cylinder-walnut-choice", "score": 8.0, "score_src": "sheet", "cost_usd": 40.76, "price_ils": null, "why": "DEFAULT: travertine on a walnut plate"},
+      {"card_id": "accent-sconces-cj-travertine-block-updown-8x16", "score": 7.5, "score_src": "sheet", "cost_usd": 14.97, "price_ils": null, "why": "block"},
+      {"card_id": "bedside-sconces-cj-white-fabric-cube-15", "score": 7.0, "score_src": "sheet", "cost_usd": 20.01, "price_ils": null, "why": "fabric panel 15 (a small shoji); keeps travertine to one slot"}
+    ], "condition": "confirm up-down and CE", "gap": "none"},
+    "wall-sconce": {"role": "reading", "axis": "material of the arm", "picks": [
+      {"card_id": "wall-sconce-cj-black-swing-arm-wood-shade", "score": 7.5, "score_src": "sheet", "cost_usd": 10.78, "price_ils": null, "why": "DEFAULT: matte black arm, wood shade"},
+      {"card_id": "wall-sconce-aliexpress-telescopic-swing-arm-wall-176890", "score": 7.5, "score_src": "sheet", "cost_usd": 44.83, "price_ils": null, "why": "solid wood arm"},
+      {"card_id": "wall-sconce-cj-linen-cone-black", "score": 7.0, "score_src": "sheet", "cost_usd": 66.0, "price_ils": null, "why": "linen cone on a black plate; no arm: stays only if there is a plug version"}
+    ], "condition": "CE in all three", "gap": "none"},
+    "vase": {"where": "the sill shelf", "axis": "colour and shape", "picks": [
+      {"card_id": "vase-cj-black-matte-stoneware-jar-30", "score": 8.5, "score_src": "sheet", "cost_usd": 13.34, "price_ils": null, "why": "DEFAULT: ink jar"},
+      {"card_id": "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862", "score": 8.5, "score_src": "sheet", "cost_usd": 12.95, "price_ils": null, "why": "taupe bottle for a single branch"},
+      {"card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009", "score": 8.5, "score_src": "sheet", "cost_usd": 4.53, "price_ils": null, "why": "combed clay in cream"}
+    ], "note": "ink is guaranteed in every combination even without a dark vase (accent carriers)", "gap": "none"},
+    "rug": {"picks": [
+      {"card_id": "dining-rug-ikea-lohals-jute-200x300", "score": 7.5, "score_src": "sheet", "cost_ils": 795, "price_ils": null, "why": "DEFAULT: flat jute; it is yellowish: to measure"},
+      {"card_id": "rug-cj-braided-wool-natural", "score": 7.5, "score_src": "sheet", "cost_usd": 338.43, "price_ils": null, "why": "braided wool"}
+    ], "gap": "1 missing: linen or paper yarn in a tatami look, in stone, 240 x 340", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/japandi/5"},
+    "floor-lamp": {"where": "on the step", "picks": [
+      {"card_id": "floor-lamp-aliexpress-wenyun-walnut-tripod-tube-415208", "score": 8.5, "score_src": "sheet", "cost_usd": 97.96, "price_ils": null, "why": "DEFAULT: fabric tube on a walnut tripod, about 127"},
+      {"card_id": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361", "score": 8.0, "score_src": "sheet", "cost_usd": 137.92, "price_ils": null, "why": "fabric lantern on a thin tripod"}
+    ], "condition": "AU5 (125-140); CE and plug", "gap": "1 missing", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/japandi/6"},
+    "planter": {"picks": [
+      {"card_id": "planter-cj-cement-ribbed-belly", "score": 7.0, "score_src": "sheet", "cost_usd": 31.16, "price_ils": null, "why": "DEFAULT: concrete in stone"}
+    ], "gap": "2 missing: clay or concrete in ink, a cylinder or a wide jar 38 x 45", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/japandi/4"},
+    "sofa-cover": {"picks": [
+      {"card_id": "throw-cj-cotton-gauze-fringe-200x230-linen", "score": 7.5, "score_src": "sheet", "cost_usd": 19.97, "price_ils": null, "why": "DEFAULT: gauze in raw linen"}
+    ], "note": "the other gauzes are kept for the set throws", "gap": "2 missing: a flat fabric in dark stone, and one with a running stitch in ink (Bible 6)", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/japandi/3"},
+    "cushions": {"picks": [
+      {"set_id": "A", "items": ["cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master linen 50", "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master dark grey 50", "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master moss green 30x50", "bedspread-cj-six-layer-gauze-quilt Beige Khaki (throw)"], "item_scores": [8.5, 8.5, 8.5, 8.0], "item_costs": ["9.75 USD", "9.75 USD", "9.75 USD", "8.46 USD"], "price_ils": null, "why": "DEFAULT: real linen from one listing"},
+      {"set_id": "B", "items": ["cushions-cj-washed-cotton-frayed White 50", "cushions-cj-linen-look-charcoal 50", "cushions-cj-washed-cotton-frayed Moss Green 30x50", "bedspread-cj-muslin-blanket-beige-150x200 (throw)"], "item_scores": [7.5, 7.5, 7.5, 7.5], "item_costs": ["1.93 USD", "2.62 USD", "1.93 USD", "11.61 USD"], "price_ils": null, "why": "variant 2"},
+      {"set_id": "C", "items": ["cushions-cj-linen-look-ivory 45", "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master dark grey 30x50", "cushions-cj-washed-cotton-frayed Moss Green 50", "sofa-cover-cj-cotton-muslin-fringe White (throw)"], "item_scores": [7.0, 8.5, 7.5, 7.0], "item_costs": ["2.37 USD", "9.75 USD", "1.93 USD", "16.25 USD"], "price_ils": null, "why": "variant 3"}
+    ], "rule": "exactly one moss cushion and one ink cushion in every set", "gap": "none"},
+    "basket": {"picks": [
+      {"card_id": "basket-zendrop-seagrass-belly-38x34", "score": 7.5, "score_src": "sheet", "cost_usd": 5.35, "price_ils": null, "why": "DEFAULT: rush belly"},
+      {"card_id": "basket-cj-jute-rope-cylinder", "score": 7.5, "score_src": "sheet", "cost_usd": 5.17, "price_ils": null, "why": "rope cylinder"},
+      {"card_id": "basket-cj-seagrass-belly", "score": 7.0, "score_src": "sheet", "cost_usd": 8.0, "price_ils": null, "why": "close to the default"}
+    ], "gap": "a low paper-rope cylinder in ink", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/japandi/7"},
+    "magazine-holder": {"picks": [], "gap": "EMPTY: thin black iron or walnut", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/japandi/2"},
+    "table-runner": {"axis": "texture and colour", "picks": [
+      {"card_id": "table-runner-aliexpress-french-linen-stonewash-40x140", "option": {"color": "linen"}, "score": 8.0, "score_src": "sheet", "cost_usd": 10.58, "price_ils": null, "why": "DEFAULT: washed French linen"},
+      {"card_id": "table-runner-aliexpress-open-weave-linen-runner", "option": {"color": "coffee"}, "score": 7.0, "score_src": "sheet", "cost_usd": 15.16, "price_ils": null, "why": "open-weave linen in coffee"},
+      {"card_id": "table-runner-aliexpress-solid-color-textured-runner-525144", "option": {"color": "taupe"}, "score": 7.0, "score_src": "sheet", "cost_usd": 6.42, "price_ils": null, "why": "textured runner in taupe"}
+    ], "check": "140 hangs beyond Olia: to measure", "sheet_alternative": "the slot becomes a second tray (Bible 9.2); decided in the pilot", "gap": "none"},
+    "bowl": {"axis": "material and colour", "picks": [
+      {"card_id": "bowl-cj-burnt-paulownia-footed-bowl-23-living", "score": 8.5, "score_src": "sheet", "cost_usd": 6.47, "price_ils": null, "why": "DEFAULT: burnt paulownia"},
+      {"card_id": "bowl-cj-matte-black-bowl-20", "score": 8.0, "score_src": "sheet", "cost_usd": 4.75, "price_ils": null, "why": "matte black porcelain"},
+      {"card_id": "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23", "score": 7.5, "score_src": "sheet", "cost_usd": 22.31, "price_ils": null, "why": "light stoneware"}
+    ], "note": "the dark bowls only in the pendant's pool of light", "gap": "none"},
+    "candle-holders": {"axis": "material; all three in ink, so ink appears twice in every combination", "picks": [
+      {"card_id": "candle-holders-aliexpress-matte-black-iron-pillar-set2", "score": 7.5, "score_src": "sheet", "cost_usd": 10.46, "price_ils": null, "why": "DEFAULT: iron plates"},
+      {"card_id": "candle-holders-aliexpress-black-lava-stone-candle-holders", "score": 7.5, "score_src": "sheet", "cost_usd": 57.8, "price_ils": null, "why": "lava stone"},
+      {"card_id": "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair", "score": 7.5, "score_src": "sheet", "cost_usd": 6.47, "price_ils": null, "why": "charcoal stoneware plates"}
+    ], "note": "lit candles only in the iron (Bible 7)", "gap": "none"},
+    "pouf": {"role": "floor cushion (J2)", "picks": [], "gap": "EMPTY: round floor cushion in linen or rush, 45-50 x 20-30. Needs an envelope in data/slots (to register)", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/japandi/0"},
+    "pendant": {"axis": "pleats, smooth paper, ribbed silk: three shapes of the same pumpkin", "picks": [
+      {"card_id": "pendant-cj-pleated-pumpkin-lantern-40", "score": 8.5, "score_src": "sheet", "cost_usd": 46.1, "price_ils": null, "why": "DEFAULT: flat pleated lantern"},
+      {"card_id": "ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40", "score": 8.5, "score_src": "sheet", "cost_usd": 6.62, "price_ils": null, "why": "flat oval rice paper; a shade only: needs an E27 kit with a certificate"},
+      {"card_id": "pendant-cj-silk-ribbed-pumpkin-40", "score": 8.0, "score_src": "sheet", "cost_usd": 35.59, "price_ils": null, "why": "ribbed silk; has a studio still from warm modern, at 0"}
+    ], "gap": "none"},
+    "coffee-table": {"slot_note": "the 19th product; in data/slots/living-room.json the coffee table is fixed furniture ('as-shown')", "picks": [
+      {"card_id": "coffee-table-idana-javorina-olia-natural", "score": 8.5, "score_src": "sheet", "cost_ils": 5000, "price_ils": null, "why": "DEFAULT: Olia; 'not on sale yet' until IDANA confirms in writing"}
+    ], "condition": "height 38 +-2 for every table in the wheel", "gap": "2 missing", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/japandi/8"},
+    "tray": {"slot_note": "the 20th product; not a slot in data/slots/living-room.json yet", "axis": "all dark wood: the 'dark wood' carrier (9.1)", "picks": [
+      {"card_id": "nightstand-tray-cj-black-walnut-rect-tray", "score": 7.5, "score_src": "sheet", "cost_usd": 7.02, "price_ils": null, "why": "DEFAULT: walnut 30 x 20"},
+      {"card_id": "nightstand-tray-cj-ebony-rounded-rect-25x18", "score": 7.5, "score_src": "sheet", "cost_usd": 4.65, "price_ils": null, "why": "ebony"},
+      {"card_id": "desk-tray-aliexpress-tableware-solid-walnut-wooden-861163", "score": 7.0, "score_src": "sheet", "cost_usd": 4.42, "price_ils": null, "why": "walnut"}
+    ], "gap": "none"}
+  },
+  "accent_carriers_9_1": {
+    "ink": "the trio (ink in every variant) and every candle-holder variant; in the defaults also the vase and the bowl",
+    "moss": "the olive tree (filler) and exactly one moss cushion in every set",
+    "dark_wood": "the floor, the ceiling and the step, and every tray variant; in the default also the walnut plate of the sconce pair",
+    "paper": "the pendant and the floor lamp, both lit in every combination",
+    "travertine": "one slot at most (the sconce pair); the limit is 2",
+    "wood_tones": "dark (smoked oak, walnut, burnt paulownia) and light (Olia, the wooden arm of wall-sconce variant 2); no more than two"
+  }
+}

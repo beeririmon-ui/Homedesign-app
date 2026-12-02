@@ -1,0 +1,106 @@
+{
+  "room": "living-room",
+  "style": "mediterranean",
+  "date": "2026-12-02",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-01; recorded after approval 2, no change)",
+  "approved": "FB40 2026-12-02",
+  "approval": "S2-MED = yes (owner, 2026-12-02; docs/studio-rules.md FB40; status/decisions.json S2-MED). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB40)",
+  "card_status": "NOT changed. Warm-modern precedent: after approvals 1-2 (WMP2, 2026-11-07) its picked cards stayed 'candidate' (e.g. vase-cj-textured-white-stoneware, curtains-aliexpress-linen-blend-s-fold-180502); the field is shared by all styles",
+  "source": "docs/proposals/mediterranean-living-stage1-2026-12-01.md (section 2 picks, 3 accent carriers, 4 scene brief, 5 gaps)",
+  "brief": "briefs/four-styles-stage1-living-2026-12-01.md",
+  "bible": "docs/design-bible/mediterranean.md 1.0 (chapters 7-9)",
+  "gaps": "data/leads/four-styles-gaps-2026-12-01.json, styles.mediterranean; gap_ref is a JSON pointer to the row",
+  "camera": "hero M0-MED (28 mm, h 1.00, from the arch opening, near-frontal to the bench wall) and second frame M1-MED (window and armchair corner, 35 mm); positions from the clay. Scene brief: the sheet, section 4",
+  "scores": "score = the sheet's mediterranean score = card style_scores.mediterranean of 2026-12-01 (score_src 'sheet'); a later card re-score is noted beside it and does not change the pick. In cushion sets, a card the sheet repeats without a score carries that card's score. cost_usd / cost_ils = card price.cost (the card's default SKU; a named option may cost differently). No retail price is approved (rule ה.10): price_ils null",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "hero_render": {"blocked_by": ["planter", "rug"], "rule": "FB40 / FB41 (2026-12-02): the hero is rendered only after the gaps that block it are sourced; both are Israeli products (route IL)"},
+  "counts": "19 rows (18 slots + tray): 11 full (3 options at 7+), 6 partial (framed-art, wall-decor, wall-sconce, rug, magazine-holder, pouf), 2 empty (floor-lamp, planter); as the sheet, section 0",
+  "slots": {
+    "curtains": {"axis": "colour (sand / white) and texture (heavy linen / sheer)", "picks": [
+      {"card_id": "curtains-aliexpress-linen-blend-s-fold-180502", "score": 8.0, "score_src": "sheet", "cost_usd": 17.69, "price_ils": null, "why": "DEFAULT: sand linen in S-folds"},
+      {"card_id": "curtains-aliexpress-natural-linen-s-fold-613202", "score": 7.5, "score_src": "sheet", "cost_usd": 28.17, "price_ils": null, "why": "natural white linen"},
+      {"card_id": "curtains-aliexpress-cotton-linen-curtain-look-902882", "score": 7.5, "score_src": "sheet", "cost_usd": 13.19, "price_ils": null, "why": "white sheer (tulle)"}
+    ], "check": "length 270 and under: to check in the frame", "gap": "none"},
+    "framed-art": {"role": "trio", "picks": [
+      {"card_id": "framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890", "score": 8.0, "score_src": "sheet", "cost_usd": 6.85, "price_ils": null, "why": "DEFAULT: limewash, olive, jars and an arch"}
+    ], "condition": "PR1 (sold unframed); olive in every variant (9.1)", "gap": "2 missing: trios of prints", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/mediterranean/3"},
+    "wall-decor": {"role": "the arched niche: a group of 3 vessels, one item", "picks": [
+      {"card_id": "vase-cj-whitewashed-terracotta-amphora-28", "option": {"style": "three SKUs of the listing, at 16, 17 and 24 cm"}, "score": 9.0, "score_src": "sheet", "cost_usd": null, "price_ils": null, "why": "DEFAULT: three whitewashed terracotta vessels (16, 17 and 24 cm) in a triangle in the niche; the same listing as the sill vase in other SKUs ('Zen White' family)", "sheet_deliberation": "the same listing as the sill vase: one family, but it repeats; the alternative is a niche in Israeli vessels. The sheet's recommendation: yes, as one family", "sku_note": "the listing's 16 cm is 07K524 and its 24 cm is 13K509; it has two 17 cm styles (01K024 jar, 04K523 ear handles) and the sheet does not name one", "cost_note": "three SKUs; per-SKU prices are on the card (price.cost 5.23 is the 28 cm default)"}
+    ], "gap": "2 missing: an alternative niche group", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/mediterranean/4"},
+    "accent-sconces": {"role": "pair", "axis": "shape", "picks": [
+      {"card_id": "accent-sconces-cj-travertine-block-updown-8x16", "score": 7.5, "score_src": "sheet", "cost_usd": 14.97, "price_ils": null, "why": "DEFAULT: travertine block"},
+      {"card_id": "accent-sconces-cj-ribbed-travertine-half-cylinder-wood-bracket", "score": 7.5, "score_src": "sheet", "cost_usd": 23.72, "price_ils": null, "why": "ribbed half cylinder"},
+      {"card_id": "wall-sconce-cj-travertine-dome-15-alt", "score": 7.0, "score_src": "sheet", "cost_usd": 18.24, "price_ils": null, "why": "soft dome"}
+    ], "condition": "CE gate open on all three", "gap": "none"},
+    "wall-sconce": {"frame": "M1", "picks": [
+      {"card_id": "kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733", "score": 7.0, "score_src": "sheet", "cost_usd": 28.02, "price_ils": null, "why": "DEFAULT: woven bamboo with a plug"},
+      {"card_id": "kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712", "score": 7.0, "score_src": "sheet", "cost_usd": 9.3, "price_ils": null, "why": "rattan on a brass base"}
+    ], "condition": "CE and plug to verify", "gap": "1 missing: thin iron arm with a linen shade", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/mediterranean/8"},
+    "vase": {"where": "sill", "axis": "colour and shape", "picks": [
+      {"card_id": "vase-cj-whitewashed-terracotta-amphora-28", "score": 9.0, "score_src": "sheet", "cost_usd": 5.23, "price_ils": null, "why": "DEFAULT: amphora in limewash on terracotta; in the sun blade with one dry olive branch (scene brief)"},
+      {"card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009", "score": 8.5, "score_src": "sheet", "cost_usd": 4.53, "price_ils": null, "why": "combed clay in cream"},
+      {"card_id": "vase-cj-black-matte-stoneware-jar-30", "score": 7.0, "score_src": "sheet", "cost_usd": 13.34, "price_ils": null, "why": "charcoal stoneware: carries iron in tone, within 3%"}
+    ], "gap": "none"},
+    "rug": {"picks": [
+      {"card_id": "dining-rug-ikea-lohals-jute-200x300", "score": 8.0, "score_src": "sheet", "cost_ils": 795, "price_ils": null, "why": "DEFAULT: jute, IKEA Israel"},
+      {"card_id": "rug-cj-braided-wool-natural", "score": 7.5, "score_src": "sheet", "cost_usd": 338.43, "price_ils": null, "why": "braided wool; loses money on freight"}
+    ], "check": "size 200 x 300 vs 240 x 340: check in the clay that it covers 50% of the koto", "blocks_hero": true, "gap": "1 missing: jute rug 240 x 340, Israel; blocks the hero", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/mediterranean/1"},
+    "floor-lamp": {"frame": "M1", "picks": [], "gap": "EMPTY: thin iron or olive-wood body, linen shade 35-38, CE", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/mediterranean/2"},
+    "planter": {"picks": [], "blocks_hero": true, "gap": "EMPTY and blocks the hero: terracotta pot 35-40, height 45 or more, for the olive tree (Israel). All seagrass baskets drop (Bible 1.0, fibre quota)", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/mediterranean/0"},
+    "sofa-cover": {"where": "on the plaster bench", "axis": "texture and colour", "picks": [
+      {"card_id": "throw-cj-cotton-gauze-fringe-200x230-linen", "score": 8.0, "score_src": "sheet", "cost_usd": 19.97, "price_ils": null, "why": "DEFAULT: crinkled gauze in natural linen"},
+      {"card_id": "bedspread-cj-six-layer-gauze-quilt", "score": 7.5, "score_src": "sheet", "cost_usd": 8.46, "price_ils": null, "why": "6-layer gauze"},
+      {"card_id": "bedspread-cj-waffle-gauze-fringe-150x200", "score": 7.0, "score_src": "sheet", "cost_usd": 13.93, "price_ils": null, "why": "waffle gauze in linen brown"}
+    ], "gap": "the striped peshtemal-style flat weave the Bible prefers", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/mediterranean/6"},
+    "cushions": {"picks": [
+      {"set_id": "A", "items": ["cushions-cj-washed-cotton-frayed White 50", "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master rust red 50", "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master olive green 30x50", "sofa-cover-cj-cotton-muslin-fringe Flax (throw)"], "item_scores": [8.0, 8.5, 8.5, 8.0], "item_costs": ["1.93 USD", "9.75 USD", "9.75 USD", "16.25 USD"], "price_ils": null, "why": "DEFAULT: quiet, real linen; terracotta (rust red) and olive"},
+      {"set_id": "B", "items": ["cushions-aliexpress-farmhouse-floral-pillow-covers-166217 pair", "armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182 rust 30x50", "bedspread-cj-muslin-blanket-beige-150x200 (throw)"], "item_scores": [7.5, 7.5, 7.5], "item_costs": ["12.86 USD", "5.69 USD", "11.61 USD"], "price_ils": null, "why": "the block-print set; terracotta in the rust and the flowers; olive in the print's leaves (to measure)"},
+      {"set_id": "C", "items": ["cushions-cj-linen-look-charcoal Blue 50", "cushions-cj-washed-cotton-frayed Earthy Orange 50", "cushions-cj-washed-cotton-frayed Moss Green 30x50", "sofa-cover-cj-cotton-muslin-fringe White (throw)"], "item_scores": [7.0, 8.0, 8.0, 8.0], "item_costs": ["2.62 USD", "1.93 USD", "1.93 USD", "16.25 USD"], "price_ils": null, "why": "the blue set: the only blue touch in the house"}
+    ], "note": "armchair-cushion-ikea-dytag-linen-50x50 (8.0): a local alternative for the terracotta cushion (sheet note; not a set item)", "gap": "none"},
+    "basket": {"frame": "M1", "axis": "shape and texture", "picks": [
+      {"card_id": "basket-zendrop-seagrass-belly-38x34", "score": 8.0, "score_src": "sheet", "cost_usd": 5.35, "price_ils": null, "why": "DEFAULT: seagrass belly"},
+      {"card_id": "basket-cj-jute-rope-cylinder", "score": 8.0, "score_src": "sheet", "cost_usd": 5.17, "price_ils": null, "why": "rope cylinder; loses money at ₪89, sold at ₪119"},
+      {"card_id": "basket-cj-two-tone-rope-jute-white-30", "score": 7.0, "score_src": "sheet", "cost_usd": 4.99, "price_ils": null, "why": "rope with a white stripe"}
+    ], "gap": "none"},
+    "magazine-holder": {"picks": [
+      {"card_id": "magazine-holder-cj-arch-iron-cane", "score": 8.0, "score_src": "sheet", "cost_usd": 21.96, "price_ils": null, "why": "DEFAULT: iron arch and cane; loses money at ₪104-129: the same design from a cheaper seller"}
+    ], "gap": "2 missing", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/mediterranean/5"},
+    "table-runner": {"axis": "colour and fringe; real linen", "picks": [
+      {"card_id": "table-runner-aliexpress-french-linen-stonewash-40x140", "option": {"color": "linen"}, "score": 8.0, "score_src": "sheet", "cost_usd": 10.58, "price_ils": null, "why": "DEFAULT: washed French linen"},
+      {"card_id": "table-runner-aliexpress-french-linen-stonewash-40x140", "option": {"color": "olive green"}, "score": 8.0, "score_src": "sheet", "cost_usd": 10.58, "price_ils": null, "why": "the same card in olive green"},
+      {"card_id": "table-runner-cj-linen-look-sage-fringe", "option": {"color": "beige"}, "score": 7.0, "score_src": "sheet", "cost_usd": 2.82, "price_ils": null, "why": "beige with a fringe"}
+    ], "gap": "none"},
+    "bowl": {"axis": "material and shape", "picks": [
+      {"card_id": "bowl-aliexpress-carved-paulownia-dough-bowl-25-223208", "score": 8.0, "score_src": "sheet", "cost_usd": 15.5, "price_ils": null, "why": "DEFAULT: wooden dough bowl; 25 x 15 oblong, outside the Nordic 16-24 envelope"},
+      {"card_id": "bowl-cj-speckled-ivory-wide-bowl-21", "score": 8.0, "score_src": "sheet", "card_score_2026_12_02": 8.5, "cost_usd": 3.5, "price_ils": null, "why": "speckled ivory"},
+      {"card_id": "bowl-cj-glutinous-white-belly-bowl-21", "score": 7.5, "score_src": "sheet", "cost_usd": 6.68, "price_ils": null, "why": "white belly"}
+    ], "gap": "none"},
+    "candle-holders": {"axis": "material; every variant carries iron, on purpose (9.1)", "picks": [
+      {"card_id": "candle-holders-aliexpress-matte-black-iron-pillar-set2", "score": 7.5, "score_src": "sheet", "cost_usd": 10.46, "price_ils": null, "why": "DEFAULT: iron plates"},
+      {"card_id": "candle-holders-cj-turned-wood-pedestal-15", "score": 7.0, "score_src": "sheet", "cost_usd": 2.62, "price_ils": null, "why": "turned wood on an iron plate"},
+      {"card_id": "candle-holders-cj-black-iron-ball-foot-plate-11", "score": 7.0, "score_src": "sheet", "cost_usd": 0.93, "price_ils": null, "why": "iron on small feet"}
+    ], "note": "the travertine holder (8.0) was not chosen: without it iron appears twice in every combination", "gap": "variant 3 is close to the default: a tall cast-iron holder", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/mediterranean/9"},
+    "pouf": {"frame": "M1", "picks": [
+      {"card_id": "pouf-ikea-sandared-beige-45", "score": 7.0, "score_src": "sheet", "cost_ils": 245, "price_ils": null, "why": "DEFAULT: beige cylinder"}
+    ], "gap": "2 missing: woven jute or seagrass 45 x 35, sand linen", "gap_ref": "data/leads/four-styles-gaps-2026-12-01.json#/styles/mediterranean/7"},
+    "pendant": {"axis": "shape", "picks": [
+      {"card_id": "pendant-aliexpress-dense-woven-rattan-dome-pendant", "score": 8.0, "score_src": "sheet", "cost_usd": 82.59, "price_ils": null, "why": "DEFAULT: rattan dome 40 x 29, CE; shipping 74 days without tracking"},
+      {"card_id": "pendant-aliexpress-rustic-woven-pendant-light-200914", "score": 7.0, "score_src": "sheet", "cost_usd": 7.74, "price_ils": null, "why": "rustic woven"},
+      {"card_id": "pendant-aliexpress-handwoven-bamboo-wave-pendant", "score": 7.0, "score_src": "sheet", "cost_usd": 40.69, "price_ils": null, "why": "bamboo wave 50"}
+    ], "condition": "all three: a linen lining that hides the bulb", "gap": "none"},
+    "tray": {"slot_note": "the 20th product; not a slot in data/slots/living-room.json yet", "axis": "material and shape", "picks": [
+      {"card_id": "desk-tray-cj-acacia-organic-tray-30x20", "score": 7.5, "score_src": "sheet", "cost_usd": 5.36, "price_ils": null, "why": "DEFAULT: acacia pebble"},
+      {"card_id": "pool-cj-travertine-organic-tray-24", "score": 7.5, "score_src": "sheet", "cost_usd": 17.13, "price_ils": null, "why": "travertine"},
+      {"card_id": "nightstand-tray-aliexpress-acacia-rect-tray-30x20", "score": 7.0, "score_src": "sheet", "cost_usd": 16.24, "price_ils": null, "why": "acacia rectangle"}
+    ], "gap": "none"}
+  },
+  "not_in_slots": {"coffee-table": "fixed (Bible 2.3). Future wheel candidates from Israel: coffee-table-nalla-chile-travertine-120 and coffee-table-pacifico-sitara-travertine (7.0); both change the gate frame's thick table, so not now"},
+  "accent_carriers_9_1": {
+    "terracotta": "the koto, plus a terracotta cushion in every set (A rust red, B rust and the flowers, C Earthy Orange); the planter joins when found",
+    "olive_leaf": "the olive tree (filler), an olive cushion in every set (A and C; in B the leaves of the print, to measure), and the trio",
+    "iron": "the magazine holder and every candle-holder variant; in the heaviest combination (with the charcoal vase) up to 3%",
+    "fibres_in_hero": "exactly two: the pendant and the magazine holder; the basket and the woven wall sconce are in the second frame",
+    "blue": "set C only"
+  }
+}
