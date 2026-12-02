@@ -1,0 +1,45 @@
+{
+ "asset_id": "wm-wheel-studio-candle-holders-cj-ceramic-pedestal-tray",
+ "variant": "candle-holders-cj-ceramic-pedestal-tray",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-wheels-r2-batch1-living-2026-12-01.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 3.1 rows 1-2",
+ "jobs": [
+  {
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "707d9abb-7244-4332-8f32-38de6a4c0a15",
+   "share": "https://www.var2.ai/image/707d9abb-7244-4332-8f32-38de6a4c0a15",
+   "input": "none (text only)",
+   "idempotency_key": "wm-wr2-st-lv-candle-holders-t2i-r1",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "1ea1a397-9a23-4ce9-99fb-b56308a63517"
+   },
+   "earlier": []
+  }
+ ],
+ "prompt": "Studio product photograph of a set of two identical candle trays: each a round shallow tray of smooth matte white ceramic (about #F1EEE8), 13.3 cm across, with a low straight raised rim about 1.5 cm high and a flat floor; a small round solid walnut-wood ball about 2.5 cm across is fixed to the outside of the rim on its left and on its right as two handles, so the piece is 17 cm across the two balls; the tray sits on a short solid dark walnut wooden foot shaped like a truncated cone, narrow under the tray and wider at the bottom (about 7 cm), with fine walnut grain; each piece is 7.2 cm tall in all, about 2.4 times as wide as it is tall. On each tray stands one plain unlit cream pillar candle about 6 cm across and 7 cm tall, no label. The two trays stand on the floor of the backdrop, one behind and to the left of the other, a little apart, overlapping by less than a quarter. Not a cake stand with a tall stem, not a flat plate without a rim, not a bowl. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "type": "text-to-image"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "living-room__candle-holders.png",
+  "card": "candle-holders-cj-ceramic-pedestal-tray",
+  "photos": 5,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "03.jpg",
+   "inliers": 3,
+   "ncc_hf": null
+  },
+  "max_inliers": 3
+ },
+ "note": "round 2 wheel option (candle-holders, M0-W); sold as two trays, the pillar candles are shown and not included"
+}

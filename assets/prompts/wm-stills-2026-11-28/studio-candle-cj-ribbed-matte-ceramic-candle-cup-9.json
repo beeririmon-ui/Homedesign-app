@@ -2,42 +2,40 @@
  "asset_id": "wm-wheel-studio-candle-cj-ribbed-matte-ceramic-candle-cup-9",
  "variant": "candle-cj-ribbed-matte-ceramic-candle-cup-9",
  "date": "2026-12-01",
- "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
- "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
+ "brief": "briefs/wm-wheels-r2-batch1-living-2026-12-01.md",
+ "plan": "docs/qa/qa-wheels-r1-stills-2026-12-01.md (section 1 and Re-shoot 2026-12-01); FB37 STILLS-RS2",
  "jobs": [
   {
    "model": "flux-2 1K t2i",
    "tokens": 250,
-   "pid": "a80e01fe-b818-4d4b-9d4e-c4976e70966d",
-   "share": "https://www.var2.ai/image/a80e01fe-b818-4d4b-9d4e-c4976e70966d",
+   "pid": "fc7f4dac-c618-48cf-b9de-d8d7bd042fbc",
+   "share": "https://www.var2.ai/image/fc7f4dac-c618-48cf-b9de-d8d7bd042fbc",
    "input": "none (text only)",
-   "idempotency_key": "wm-st-refix-candle-t2i-r1",
+   "idempotency_key": "wm-rs2-bt-candle-t2i-r2",
    "matte": {
     "model": "remove-background",
     "tokens": 50,
-    "pid": "98b5d14f-831c-400b-8038-625d100f0616"
+    "pid": "e3a7ece3-3cbb-41d5-83f0-2c9d299c001c"
    },
    "earlier": [
     {
+     "key": "wm-st-bt-candle-r1",
      "model": "flux-2 1K i2i",
      "tokens": 250,
-     "pid": "bf518906-1adf-4c4c-8b51-a14879d8bc9d",
-     "share": "https://www.var2.ai/image/bf518906-1adf-4c4c-8b51-a14879d8bc9d",
-     "input": "https://cf.cjdropshipping.com/a557c9f4-5f94-47b1-8e63-58975cc0c8ad.jpg (references only)",
-     "idempotency_key": "wm-st-bt-candle-r1",
-     "matte": {
-      "model": "remove-background",
-      "tokens": 50,
-      "pid": "c172ab3e-674c-48f1-bcdd-a68f462bf2b5"
-     },
-     "earlier": [],
-     "verdict": "NOT USED: supplier pixels or not faithful (QA 2026-12-01)"
+     "pid": "bf518906-1adf-4c4c-8b51-a14879d8bc9d"
+    },
+    {
+     "key": "wm-st-refix-candle-t2i-r1",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "a80e01fe-b818-4d4b-9d4e-c4976e70966d",
+     "why": "owner-approved re-shoot (supplier pixels or wrong): text only, no image input; the SKU photos read by eye for the description"
     }
    ]
   }
  ],
- "prompt": "Studio product photograph of one empty ceramic candle cup: 9 cm across and 9.8 cm tall, a cup with nearly straight sides that curve in at the bottom onto a smaller recessed foot ring; a smooth plain band about 1 cm deep around the rim, and below it the outside covered with fine raised vertical ribs of uneven lengths, like long drips; soft matte white glaze inside and out (about #ECE9E3). The cup is empty: no wax, no wick, no candle; from above the smooth glazed inside and its bottom are visible. It stands upright on the floor of the backdrop. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
- "seed": "not seedable (flux-2)",
+ "prompt": "Studio product photograph of one empty ceramic candle cup, 9 cm across and 9.8 cm tall, a little taller than it is wide (about 1.1 times): straight nearly vertical sides that curve in sharply at the very bottom onto a short narrower foot; the whole outside, from just under the thin plain rim down to the curve at the bottom, covered with fine raised vertical ribs set close together, some of them broken into short drops; the ribs run right up to the thin straight rim, with no band, no collar and nothing wider than the body; a soft matte white glaze (about #ECE9E3), matte inside and out, with no shine anywhere. The cup is empty: no wax, no wick, no candle; from above the plain matte inside and its bottom are visible. It stands upright on the floor of the backdrop. Not glossy, no smooth collar, not a mug, no handle. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
  "settings": {
   "aspect_ratio": "1:1",
   "resolution": "1K",
@@ -45,17 +43,17 @@
  },
  "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
  "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
- "note": "re-shoot 2026-12-01 (QA: sold empty): shown empty, no wax and no wick",
  "supplier_pixel_check": {
-  "still": "rf__candle.png",
+  "still": "bath__candle.png",
   "card": "candle-cj-ribbed-matte-ceramic-candle-cup-9",
   "photos": 6,
   "verdict": "no copy",
   "worst": {
-   "photo": "06.jpg",
+   "photo": "01.jpg",
    "inliers": 3,
    "ncc_hf": null
   },
   "max_inliers": 3
- }
+ },
+ "note": "STILLS-RS2: sold empty and shown empty; matte, ribs up to a thin rim, no collar (QA re-shoot 2026-12-01)"
 }

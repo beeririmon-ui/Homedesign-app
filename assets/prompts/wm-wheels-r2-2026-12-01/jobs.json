@@ -1,0 +1,122 @@
+{
+ "id": "wm-wheels-r2-2026-12-01",
+ "brief": "briefs/wm-wheels-r2-batch1-living-2026-12-01.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 4",
+ "decision": "FB37 (2026-12-01): round 2 of the wheels, cap 19,500 (STILLS-RS2's 2,800 is a separate ledger: assets/prompts/wm-stills-2026-11-28/jobs.json, budget rs2). Batch 1 (living room, M0-W): estimate 2,240, cap 2,800",
+ "estimate_tool": "var2_estimate_cost (2026-12-01): nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50",
+ "cap": 19500,
+ "tokens_total": 2050,
+ "by_room": {
+  "living": 2050
+ },
+ "by_budget": {
+  "r2": 2050
+ },
+ "jobs": [
+  {
+   "key": "wm-wr2-lv-pair-a-e1-20261201",
+   "room": "living",
+   "slot": "candle-holders + bowl",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "fdc3f6ef-dfa9-4ed1-8775-1c2e907e16fb",
+   "why": "paired edit (plan 4, saving): candle-holders-cj-ceramic-pedestal-tray + bowl-cj-glutinous-white-belly-bowl-21 on Olia; layers cut separately",
+   "state": "sent (400 charged)",
+   "date": "2026-12-01",
+   "budget": "r2",
+   "batch": 1
+  },
+  {
+   "key": "wm-wr2-lv-pair-b-e1-20261201",
+   "room": "living",
+   "slot": "candle-holders + bowl",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "6f86bd5a-11ee-49f4-a615-ea8b9eae48d8",
+   "why": "paired edit (plan 4, saving): candle-holders-aliexpress-matte-black-iron-pillar-set2 + bowl-cj-speckled-ivory-wide-bowl-21 on Olia; layers cut separately",
+   "state": "sent (400 charged)",
+   "date": "2026-12-01",
+   "budget": "r2",
+   "batch": 1
+  },
+  {
+   "key": "wm-wr2-lv-empty-e1-20261201",
+   "room": "living",
+   "slot": "candle-holders + bowl (background)",
+   "model": "nano-banana-2 2K i2i",
+   "tokens": 400,
+   "pid": "2816f0a9-485d-4308-a4ed-0e8317d4ef5b",
+   "why": "the plate and the Olia layer under the default holders and bowl are holes; the options are refit to the card (x0.74-0.84), so the area they no longer cover needs a clean room: one edit of the same crop with the defaults removed (no reference), the clean background of all four layers",
+   "state": "sent (400 charged)",
+   "date": "2026-12-01",
+   "budget": "r2",
+   "batch": 1
+  },
+  {
+   "key": "wm-wr2-st-lv-candle-holders-t2i-r1",
+   "room": "living",
+   "slot": "candle-holders",
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "707d9abb-7244-4332-8f32-38de6a4c0a15",
+   "why": "studio still for the new option candle-holders-cj-ceramic-pedestal-tray (plan 3.1 row 1); text only",
+   "state": "sent (250 charged)",
+   "date": "2026-12-02",
+   "budget": "r2",
+   "batch": 1
+  },
+  {
+   "key": "wm-wr2-st-lv-bowl-t2i-r1",
+   "room": "living",
+   "slot": "bowl",
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "5027a654-b54d-4171-ae3e-9515116bff60",
+   "why": "studio still for the new option bowl-cj-speckled-ivory-wide-bowl-21 (large-white, in_room SKU; plan 3.1 row 2); text only",
+   "state": "sent (250 charged)",
+   "date": "2026-12-02",
+   "budget": "r2",
+   "batch": 1,
+   "verdict": "NOT USED: drawn deep (a noodle bowl, height about a third of the width); the SKU is 21.3 x 5.2"
+  },
+  {
+   "key": "wm-wr2-st-lv-matte-candle-holders",
+   "room": "living",
+   "slot": "candle-holders",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "1ea1a397-9a23-4ce9-99fb-b56308a63517",
+   "why": "matte of t2i r1 707d9abb",
+   "state": "sent (50 charged)",
+   "date": "2026-12-02",
+   "budget": "r2",
+   "batch": 1
+  },
+  {
+   "key": "wm-wr2-st-lv-bowl-t2i-r2",
+   "room": "living",
+   "slot": "bowl",
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "c32e08b2-5f38-4e8c-a788-d63df8cd0555",
+   "why": "r1 drawn deep; 2nd text-only take: very shallow, height a quarter of the width",
+   "state": "sent (250 charged)",
+   "date": "2026-12-02",
+   "budget": "r2",
+   "batch": 1
+  },
+  {
+   "key": "wm-wr2-st-lv-matte-bowl",
+   "room": "living",
+   "slot": "bowl",
+   "model": "remove-background",
+   "tokens": 50,
+   "pid": "2ad9b180-d3d9-4a88-af14-a4548dcd3b87",
+   "why": "matte of t2i r2 c32e08b2",
+   "state": "sent (50 charged)",
+   "date": "2026-12-02",
+   "budget": "r2",
+   "batch": 1
+  }
+ ]
+}

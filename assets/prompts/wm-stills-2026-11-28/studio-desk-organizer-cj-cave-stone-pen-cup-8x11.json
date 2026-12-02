@@ -2,31 +2,67 @@
  "asset_id": "wm-wheel-studio-desk-organizer-cj-cave-stone-pen-cup-8x11",
  "variant": "desk-organizer-cj-cave-stone-pen-cup-8x11",
  "date": "2026-12-01",
- "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
- "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
+ "brief": "briefs/wm-wheels-r2-batch1-living-2026-12-01.md",
+ "plan": "docs/qa/qa-wheels-r1-stills-2026-12-01.md (section 1 and Re-shoot 2026-12-01); FB37 STILLS-RS2",
  "jobs": [
   {
-   "model": "flux-2 1K i2i",
-   "tokens": 250,
-   "pid": "089cfe1f-f104-4578-9cf8-7668950753de",
-   "share": "https://www.var2.ai/image/089cfe1f-f104-4578-9cf8-7668950753de",
-   "input": "https://oss-cf.cjdropshipping.com/product/2026/04/13/04/bc92b535-23bd-4f42-b84e-7975bab8fdf5.jpg (references only)",
-   "idempotency_key": "wm-st-wk-desk-organizer-r1",
+   "model": "nano-banana-2 1K i2i (on our own earlier return)",
+   "tokens": 350,
+   "pid": "ec66e2e9-4902-40b2-b339-6aefdb5b79be",
+   "share": "https://www.var2.ai/image/ec66e2e9-4902-40b2-b339-6aefdb5b79be",
+   "input": "our own earlier text-only flux-2 return https://www.var2.ai/image/15b85894-78d9-412c-814f-65e8c8448d6b (no supplier image in the call)",
+   "idempotency_key": "wm-rs2-wk-desk-organizer-nano-r1",
    "matte": {
     "model": "remove-background",
     "tokens": 50,
-    "pid": "20e694a5-dad1-4a8a-99cf-eaf4e5d348ba"
+    "pid": "be903690-c6c2-4d53-8498-795a888aee23"
    },
-   "earlier": []
+   "earlier": [
+    {
+     "key": "wm-st-wk-desk-organizer-r1",
+     "model": "flux-2 1K i2i",
+     "tokens": 250,
+     "pid": "089cfe1f-f104-4578-9cf8-7668950753de"
+    },
+    {
+     "key": "wm-st-refix-desk-organizer-t2i-r1",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "15b85894-78d9-412c-814f-65e8c8448d6b",
+     "verdict": "NOT USED: squat, about as tall as wide (the SKU 8 x 11)",
+     "why": "owner-approved re-shoot (supplier pixels or wrong): text only, no image input; the SKU photos read by eye for the description"
+    },
+    {
+     "key": "wm-st-refix-desk-organizer-t2i-r2",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "38119de7-25a2-4ff9-b69a-d7e4f7f650d2",
+     "verdict": "NOT USED: still squat (about 8 x 7 in view) and a large chipped patch on the front; 2nd try: stopped",
+     "why": "r1 squat, about as tall as wide; the SKU is 8 across x 11 tall"
+    }
+   ]
   }
  ],
- "prompt": "Studio product photograph of one pen cup exactly as in the reference image (cream sandstone; same stone and colour): a straight round cylinder of cave stone 8 cm across and 11 cm tall, open at the top, warm cream-yellow sandstone with fine horizontal layered bands and small pores, matte. It stands upright on the floor of the backdrop, empty: no pencils, no pens. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
- "seed": "not seedable (flux-2 / nano-banana-2)",
+ "prompt": "Edit this studio photograph of a cream stone pen cup. Keep the same backdrop, light, camera, the warm cream sandstone colour with its fine pores and faint horizontal bands. Change only its proportions and its rim: it becomes a taller, narrower straight-sided round cup 8 cm across and 11 cm tall, about 1.4 times as tall as it is wide, with thick walls about 8 mm thick, a smooth even flat rim all the way round with no chip and no broken patch anywhere, and softly rounded bottom edges. The cup is empty. The whole cup in frame, centred, filling about 80 percent of the square, the backdrop and the soft contact shadow to the lower right as they are. Nothing else changes and nothing is added. ",
+ "seed": "not seedable (nano-banana-2)",
  "settings": {
   "aspect_ratio": "1:1",
   "resolution": "1K"
  },
  "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
- "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still",
- "note": "Cream sandstone (the card's in_room SKU; 'Cream yellow' in the proposal); the card's dominant colour is the white speckled one"
+ "references": "none as image input from the supplier: the SKU photos were read by eye to write the description; the edit input is our own earlier text-only render; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "work__desk-organizer.png",
+  "card": "desk-organizer-cj-cave-stone-pen-cup-8x11",
+  "photos": 5,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "00.jpg",
+   "inliers": 3,
+   "ncc_hf": null
+  },
+  "max_inliers": 3
+ },
+ "note": "STILLS-RS2: nano-banana-2 on our own earlier text-only return (no supplier image): the other method once, after two text-only takes failed on one detail (studio-stills 2) (the t2i r1 squat cup 15b85894 made 8 x 11, the chip removed). Cream sandstone, the in_room SKU",
+ "method": "studio-stills 2: two text-only takes failed on one detail; the other method once: nano-banana-2 on our own return"
 }

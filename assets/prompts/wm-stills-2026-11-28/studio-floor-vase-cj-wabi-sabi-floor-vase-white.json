@@ -2,60 +2,65 @@
  "asset_id": "wm-wheel-studio-floor-vase-cj-wabi-sabi-floor-vase-white",
  "variant": "floor-vase-cj-wabi-sabi-floor-vase-white",
  "date": "2026-12-01",
- "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
- "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
+ "brief": "briefs/wm-wheels-r2-batch1-living-2026-12-01.md",
+ "plan": "docs/qa/qa-wheels-r1-stills-2026-12-01.md (section 1 and Re-shoot 2026-12-01); FB37 STILLS-RS2",
  "jobs": [
   {
-   "model": "flux-2 1K t2i",
-   "tokens": 250,
-   "pid": "b3f4353a-420f-4158-9e50-7d72e999dd93",
-   "share": "https://www.var2.ai/image/b3f4353a-420f-4158-9e50-7d72e999dd93",
-   "input": "none (text only)",
-   "idempotency_key": "wm-st-refix-floor-vase-t2i-r1",
+   "model": "nano-banana-2 1K i2i (on our own earlier return)",
+   "tokens": 350,
+   "pid": "7dcca341-1f4e-44ab-8cc1-f6a8278963a7",
+   "share": "https://www.var2.ai/image/7dcca341-1f4e-44ab-8cc1-f6a8278963a7",
+   "input": "our own earlier text-only flux-2 return https://www.var2.ai/image/9d1c0a7e-cf1b-4b66-bbec-376c2af9a296 (no supplier image in the call)",
+   "idempotency_key": "wm-rs2-dn-floor-vase-nano-r1",
    "matte": {
     "model": "remove-background",
     "tokens": 50,
-    "pid": "a74c62a9-53cd-43db-b930-47a3af281e0f"
+    "pid": "b3acb765-b510-4634-9436-89c832df2f4f"
    },
    "earlier": [
     {
+     "key": "wm-st-dn-floor-vase-r1",
      "model": "flux-2 1K i2i",
      "tokens": 250,
-     "pid": "1bf3bf54-46fa-42cc-8e8e-5604741fe03f",
-     "share": "https://www.var2.ai/image/1bf3bf54-46fa-42cc-8e8e-5604741fe03f",
-     "input": "https://oss-cf.cjdropshipping.com/product/2024/11/13/10/259ba98c-4245-4ef5-8673-64b9f72c09c8_trans.jpeg (references only)",
-     "idempotency_key": "wm-st-dn-floor-vase-r1",
-     "matte": {
-      "model": "remove-background",
-      "tokens": 50,
-      "pid": "4b81c9df-3a20-4b5d-b669-10efe2b88365"
-     },
-     "earlier": [],
-     "verdict": "NOT USED: supplier pixels or not faithful (QA 2026-12-01)"
+     "pid": "1bf3bf54-46fa-42cc-8e8e-5604741fe03f"
+    },
+    {
+     "key": "wm-st-refix-floor-vase-t2i-r1",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "b3f4353a-420f-4158-9e50-7d72e999dd93",
+     "why": "owner-approved re-shoot (supplier pixels or wrong): text only, no image input; the SKU photos read by eye for the description"
+    },
+    {
+     "key": "wm-rs2-dn-floor-vase-t2i-r2",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "9d1c0a7e-cf1b-4b66-bbec-376c2af9a296",
+     "verdict": "NOT USED as is: rows of round dimples; the base of the nano edit"
     }
    ]
   }
  ],
- "prompt": "Studio product photograph of one wabi-sabi ceramic floor vase, 45 cm tall and 28 cm across at its widest: an irregular crumpled organic form like a crushed paper bag, a slightly lopsided egg-shaped body widest in its upper third, tapering to a narrower flat base about 18 cm across and rounding over at the top to a small round opening 9.5 cm across with a thin, slightly uneven lip and no neck; the whole surface pushed into soft irregular dents, broad folds and creases that run mostly across the body, like crumpled paper; a chalky matte warm white glaze (about #E9E6E0), slightly uneven, with faint warm grey shading in the hollows. It stands upright on the floor of the backdrop, empty: no branches. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
- "seed": "not seedable (flux-2)",
+ "prompt": "Edit this studio photograph of a white floor vase. Keep the same backdrop, light, camera, the same egg shape and size, the small round opening with its thin lip and no neck, and the dry-brushed chalky white wash. Change only its surface: remove all the round dimples. Instead the surface is smooth with just five or six large, soft, irregular shallow hollows and one or two broad soft folds, all of different sizes and shapes, mostly on the lower half and on one side, like clay pressed by hand; the warm grey-brown clay shows faintly in the hollows and at the lip. No regular pattern, no circles, no sharp creases. Nothing else changes and nothing is added. ",
+ "seed": "not seedable (nano-banana-2)",
  "settings": {
   "aspect_ratio": "1:1",
-  "resolution": "1K",
-  "type": "text-to-image"
+  "resolution": "1K"
  },
  "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
- "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "references": "none as image input from the supplier: the SKU photos were read by eye to write the description; the edit input is our own earlier text-only render; no supplier pixel in the still",
  "supplier_pixel_check": {
-  "still": "rf__floor-vase.png",
+  "still": "dining__floor-vase.png",
   "card": "floor-vase-cj-wabi-sabi-floor-vase-white",
   "photos": 4,
   "verdict": "no copy",
   "worst": {
-   "photo": "02.jpg",
-   "inliers": 3,
+   "photo": "00.jpg",
+   "inliers": 2,
    "ncc_hf": null
   },
-  "max_inliers": 3
+  "max_inliers": 2
  },
- "note": "re-shoot 2026-12-01: text-only render; the creases are a little sharper and more paper-like than the SKU photo's soft folds"
+ "note": "STILLS-RS2: nano-banana-2 on our own earlier text-only return (no supplier image): the other method once, after two text-only takes failed on one detail (studio-stills 2) (the t2i r2 egg, its rows of dimples changed to a few broad hollows). For QA: the hollows read rounder and more distinct than the SKU photo's soft lumps",
+ "method": "studio-stills 2: two text-only takes failed on one detail; the other method once: nano-banana-2 on our own return"
 }

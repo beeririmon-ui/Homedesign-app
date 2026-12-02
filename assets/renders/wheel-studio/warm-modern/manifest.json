@@ -3602,18 +3602,19 @@
    "prompt_record": "assets/prompts/wm-stills-2026-11-28/studio-magazine-holder-cj-gunmetal-leather-strap.json",
    "check": {
     "render_lab": [
-     41.1,
-     15.3,
-     29.6
+     43.7,
+     18.1,
+     29.3
     ],
     "sku_lab": [
      48.0,
      16.7,
      31.2
     ],
-    "de00": 6.55,
-    "de00_exposure_matched": 0.71,
-    "exposure_k": 0.71,
+    "de00": 4.42,
+    "de00_exposure_matched": 1.55,
+    "exposure_k": 0.813,
+    "reference": "the SKU photo",
     "spec_2_1": {
      "backdrop_lab": [
       91.9,
@@ -3622,27 +3623,27 @@
      ],
      "halo_by_side": {
       "up": {
-       "dL_p50": 0.0,
-       "dL_p99": 0.7
+       "dL_p50": -1.05,
+       "dL_p99": 0.35
       },
       "left": {
-       "dL_p50": -0.02,
-       "dL_p99": 0.7
+       "dL_p50": -1.06,
+       "dL_p99": -0.7
       },
       "right": {
-       "dL_p50": -0.35,
-       "dL_p99": 0.7
+       "dL_p50": -1.75,
+       "dL_p99": 0.35
       },
       "down": {
-       "dL_p50": -13.18,
-       "dL_p99": 0.28
+       "dL_p50": -6.42,
+       "dL_p99": 0.35
       }
      },
-     "ring_px_lighter_1L": 155,
+     "ring_px_lighter_1L": 0,
      "edge_10_90_px": 1.22,
-     "product_rmax": 0.434,
-     "shadow_rmax": 0.474,
-     "fill": 0.721,
+     "product_rmax": 0.427,
+     "shadow_rmax": 0.468,
+     "fill": 0.689,
      "centre": [
       0.5,
       0.5
@@ -3655,51 +3656,81 @@
      1.02,
      6.91
     ],
-    "ring_L_p99_before": 96.96,
-    "ring_L_p99_after": 92.6,
-    "ring_px_lighter_than_field_by_1L_before": 82718,
-    "ring_px_lighter_than_field_by_1L_after": 137,
-    "edge_band_px": 21626,
-    "scale": 1.089,
+    "ring_L_p99_before": 93.37,
+    "ring_L_p99_after": 92.41,
+    "ring_px_lighter_than_field_by_1L_before": 7934,
+    "ring_px_lighter_than_field_by_1L_after": 33,
+    "edge_band_px": 32773,
+    "scale": 0.8876,
     "bbox_raw": [
-     211,
-     197,
-     888,
-     862
+     113,
+     119,
+     909,
+     908
     ],
     "gain": [
-     0.9448,
-     1.0709,
-     1.3247
+     1.038,
+     1.0496,
+     1.0617
     ],
     "backdrop_lab": [
      91.9,
      1.02,
-     6.95
+     6.91
     ],
-    "fill": 0.721,
+    "fill": 0.689,
     "centre_px": [
      512,
      512
     ],
     "touches_border": false,
-    "final_ring_px_lighter_than_field_by_1L": 346,
-    "raw": "magazine-holder-r1b.jpg",
+    "final_ring_px_lighter_than_field_by_1L": 0,
+    "raw": "magazine-holder-r1.jpg",
     "matte": "magazine-holder-matte.png",
     "kind": "flat",
     "t_px": [
      10,
-     45
+     70
     ],
+    "fix": {
+     "fix": "colour toward the SKU / card colour",
+     "spec": {
+      "Cmin": 14,
+      "ka": 0.72,
+      "db": 0.0
+     },
+     "px": 114235
+    },
     "defringe": {
      "defringe_px": {
-      "a": 6976,
-      "b": 8584
+      "a": 8841,
+      "b": 11454
      }
     },
-    "round": "stills living 2026-12-01",
-    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; cool un-mix fringe clamped; the non-shadow sides flat"
-   }
+    "flatten": {
+     "flatten_px": 127755,
+     "max_lift": 28.06
+    },
+    "round": "stills RS2 2026-12-01",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "living-room__magazine-holder.png",
+      "card": "magazine-holder-cj-gunmetal-leather-strap",
+      "photos": 8,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "10.jpg",
+       "inliers": 4,
+       "ncc_hf": 0.0,
+       "scale": 0.369
+      },
+      "max_inliers": 4
+     }
+    },
+    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
+   },
+   "note": "STILLS-RS2: text only (QA: the earlier stills kept the SKU photo's pixels)"
   },
   {
    "variant": "bowl-cj-matte-black-bowl-20",
@@ -6050,19 +6081,19 @@
    "prompt_record": "assets/prompts/wm-stills-2026-11-28/studio-floor-vase-cj-wabi-sabi-floor-vase-white.json",
    "check": {
     "render_lab": [
-     72.1,
-     0.7,
-     3.5
+     69.1,
+     0.2,
+     3.7
     ],
     "sku_lab": [
      91.2,
      -0.0,
      3.3
     ],
-    "de00": 13.05,
-    "de00_exposure_matched": 1.15,
-    "exposure_k": 0.555,
-    "reference": "card hex #E9E6E0",
+    "de00": 15.31,
+    "de00_exposure_matched": 1.1,
+    "exposure_k": 0.499,
+    "reference": "card dominant_hex #E9E6E0",
     "spec_2_1": {
      "backdrop_lab": [
       91.9,
@@ -6072,25 +6103,25 @@
      "halo_by_side": {
       "up": {
        "dL_p50": -1.05,
-       "dL_p99": 0.0
+       "dL_p99": -0.78
       },
       "left": {
-       "dL_p50": 0.0,
-       "dL_p99": 0.7
+       "dL_p50": -0.35,
+       "dL_p99": 0.68
       },
       "right": {
-       "dL_p50": -3.16,
+       "dL_p50": -5.62,
        "dL_p99": -1.1
       },
       "down": {
-       "dL_p50": -8.1,
+       "dL_p50": -6.67,
        "dL_p99": 0.35
       }
      },
-     "ring_px_lighter_1L": 20,
-     "edge_10_90_px": 1.59,
-     "product_rmax": 0.366,
-     "shadow_rmax": 0.426,
+     "ring_px_lighter_1L": 15,
+     "edge_10_90_px": 1.49,
+     "product_rmax": 0.361,
+     "shadow_rmax": 0.423,
      "fill": 0.721,
      "centre": [
       0.5,
@@ -6104,22 +6135,22 @@
      1.02,
      6.91
     ],
-    "ring_L_p99_before": 95.49,
-    "ring_L_p99_after": 92.46,
-    "ring_px_lighter_than_field_by_1L_before": 19603,
-    "ring_px_lighter_than_field_by_1L_after": 36,
-    "edge_band_px": 5633,
-    "scale": 1.0458,
+    "ring_L_p99_before": 94.6,
+    "ring_L_p99_after": 92.43,
+    "ring_px_lighter_than_field_by_1L_before": 10810,
+    "ring_px_lighter_than_field_by_1L_after": 23,
+    "edge_band_px": 5322,
+    "scale": 1.0732,
     "bbox_raw": [
-     285,
-     173,
-     736,
-     878
+     294,
+     193,
+     733,
+     880
     ],
     "gain": [
-     1.0896,
-     1.1386,
-     1.2369
+     1.1003,
+     1.0289,
+     0.9573
     ],
     "backdrop_lab": [
      91.89,
@@ -6132,8 +6163,8 @@
      512
     ],
     "touches_border": false,
-    "final_ring_px_lighter_than_field_by_1L": 11,
-    "raw": "floor-vase-t2i.jpg",
+    "final_ring_px_lighter_than_field_by_1L": 12,
+    "raw": "floor-vase-n1.png",
     "matte": "floor-vase-matte.png",
     "kind": "flat",
     "t_px": [
@@ -6143,39 +6174,44 @@
     "fix": {
      "fix": "colour toward the SKU / card colour",
      "spec": {
-      "ka": 0.3,
-      "kb": 0.45
+      "L": [
+       50,
+       100
+      ],
+      "da": -1.2,
+      "db": -3.8
      },
-     "px": 286119
+     "px": 220948
     },
     "defringe": {
      "defringe_px": {
-      "a": 5,
-      "b": 184
+      "a": 637,
+      "b": 910
      }
     },
     "flatten": {
-     "flatten_px": 40369,
-     "max_lift": 7.55
+     "flatten_px": 48258,
+     "max_lift": 8.28
     },
-    "round": "stills re-shoot 2026-12-01 (owner-approved; QA qa-wheels-r1-stills)",
+    "round": "stills RS2 2026-12-01",
     "supplier_pixel_check": {
      "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
      "result": {
-      "still": "rf__floor-vase.png",
+      "still": "dining__floor-vase.png",
       "card": "floor-vase-cj-wabi-sabi-floor-vase-white",
       "photos": 4,
       "verdict": "no copy",
       "worst": {
-       "photo": "02.jpg",
-       "inliers": 3,
+       "photo": "00.jpg",
+       "inliers": 2,
        "ncc_hf": null
       },
-      "max_inliers": 3
+      "max_inliers": 2
      }
-    }
+    },
+    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
    },
-   "note": "re-shoot 2026-12-01: text-only render; the creases are a little sharper and more paper-like than the SKU photo's soft folds"
+   "note": "STILLS-RS2: nano-banana-2 on our own earlier text-only return (no supplier image): the other method once, after two text-only takes failed on one detail (studio-stills 2) (the t2i r2 egg, its rows of dimples changed to a few broad hollows). For QA: the hollows read rounder and more distinct than the SKU photo's soft lumps"
   },
   {
    "variant": "table-runner-aliexpress-french-linen-stonewash-40x140",
@@ -8309,7 +8345,7 @@
      "option": {
       "other": "white"
      },
-     "role": "one cup 9 x 9.8, sold empty; the wax is not included"
+     "role": "one cup 9 x 9.8, sold empty"
     }
    ],
    "png": "assets/renders/wheel-studio/warm-modern/bath/candle/candle-cj-ribbed-matte-ceramic-candle-cup-9.png",
@@ -8317,19 +8353,19 @@
    "prompt_record": "assets/prompts/wm-stills-2026-11-28/studio-candle-cj-ribbed-matte-ceramic-candle-cup-9.json",
    "check": {
     "render_lab": [
-     70.8,
-     0.4,
-     3.0
+     80.6,
+     0.0,
+     4.5
     ],
     "sku_lab": [
      92.3,
      -0.0,
      3.3
     ],
-    "de00": 14.67,
-    "de00_exposure_matched": 0.81,
-    "exposure_k": 0.515,
-    "reference": "card hex #ECE9E3",
+    "de00": 7.67,
+    "de00_exposure_matched": 1.42,
+    "exposure_k": 0.709,
+    "reference": "card dominant_hex #ECE9E3",
     "spec_2_1": {
      "backdrop_lab": [
       91.9,
@@ -8338,26 +8374,26 @@
      ],
      "halo_by_side": {
       "up": {
-       "dL_p50": -1.03,
-       "dL_p99": 0.35
+       "dL_p50": -0.35,
+       "dL_p99": 0.7
       },
       "left": {
        "dL_p50": 0.0,
        "dL_p99": 0.7
       },
       "right": {
-       "dL_p50": -2.53,
-       "dL_p99": -1.03
+       "dL_p50": -0.7,
+       "dL_p99": 0.35
       },
       "down": {
-       "dL_p50": -34.89,
+       "dL_p50": -9.97,
        "dL_p99": 0.35
       }
      },
-     "ring_px_lighter_1L": 20,
-     "edge_10_90_px": 1.51,
-     "product_rmax": 0.414,
-     "shadow_rmax": 0.476,
+     "ring_px_lighter_1L": 37,
+     "edge_10_90_px": 1.8,
+     "product_rmax": 0.387,
+     "shadow_rmax": 0.417,
      "fill": 0.68,
      "centre": [
       0.5,
@@ -8371,27 +8407,27 @@
      1.02,
      6.91
     ],
-    "ring_L_p99_before": 94.05,
+    "ring_L_p99_before": 94.59,
     "ring_L_p99_after": 92.59,
-    "ring_px_lighter_than_field_by_1L_before": 18711,
-    "ring_px_lighter_than_field_by_1L_after": 38,
-    "edge_band_px": 5465,
-    "scale": 1.2281,
+    "ring_px_lighter_than_field_by_1L_before": 10315,
+    "ring_px_lighter_than_field_by_1L_after": 47,
+    "edge_band_px": 5788,
+    "scale": 1.0983,
     "bbox_raw": [
-     255,
-     233,
-     768,
-     800
+     248,
+     195,
+     772,
+     829
     ],
     "gain": [
-     0.9108,
-     0.8824,
-     0.8928
+     0.9898,
+     0.9702,
+     0.977
     ],
     "backdrop_lab": [
-     91.89,
+     91.9,
      1.02,
-     6.92
+     6.95
     ],
     "fill": 0.68,
     "centre_px": [
@@ -8399,8 +8435,8 @@
      512
     ],
     "touches_border": false,
-    "final_ring_px_lighter_than_field_by_1L": 84,
-    "raw": "candle-t2i.jpg",
+    "final_ring_px_lighter_than_field_by_1L": 31,
+    "raw": "candle-r2.jpg",
     "matte": "candle-matte.png",
     "kind": "flat",
     "t_px": [
@@ -8410,39 +8446,44 @@
     "fix": {
      "fix": "colour toward the SKU / card colour",
      "spec": {
-      "ka": 0.2,
-      "kb": 0.3
+      "L": [
+       60,
+       100
+      ],
+      "da": -1.0,
+      "db": -7.5
      },
-     "px": 375083
+     "px": 343231
     },
     "defringe": {
      "defringe_px": {
-      "a": 57,
-      "b": 398
+      "a": 157,
+      "b": 335
      }
     },
     "flatten": {
-     "flatten_px": 30635,
-     "max_lift": 6.19
+     "flatten_px": 8152,
+     "max_lift": 4.32
     },
-    "round": "stills re-shoot 2026-12-01 (owner-approved; QA qa-wheels-r1-stills)",
+    "round": "stills RS2 2026-12-01",
     "supplier_pixel_check": {
      "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
      "result": {
-      "still": "rf__candle.png",
+      "still": "bath__candle.png",
       "card": "candle-cj-ribbed-matte-ceramic-candle-cup-9",
       "photos": 6,
       "verdict": "no copy",
       "worst": {
-       "photo": "06.jpg",
+       "photo": "01.jpg",
        "inliers": 3,
        "ncc_hf": null
       },
       "max_inliers": 3
      }
-    }
+    },
+    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
    },
-   "note": "re-shoot 2026-12-01 (QA: sold empty): shown empty, no wax and no wick"
+   "note": "STILLS-RS2: sold empty and shown empty; matte, ribs up to a thin rim, no collar (QA re-shoot 2026-12-01)"
   },
   {
    "variant": "reed-diffuser-cj-travertine-look-bamboo-lid-milktea",
@@ -10160,18 +10201,18 @@
    "prompt_record": "assets/prompts/wm-stills-2026-11-28/studio-open-shelf-ceramics-cj-patina-clay-pitcher-and-jar.json",
    "check": {
     "render_lab": [
-     64.0,
-     2.5,
-     9.9
+     69.0,
+     3.0,
+     12.4
     ],
     "sku_lab": [
      69.7,
      2.6,
      11.9
     ],
-    "de00": 4.79,
-    "de00_exposure_matched": 0.72,
-    "exposure_k": 0.813,
+    "de00": 0.76,
+    "de00_exposure_matched": 0.71,
+    "exposure_k": 0.975,
     "reference": "card dominant_hex #B8A895",
     "spec_2_1": {
      "backdrop_lab": [
@@ -10181,26 +10222,26 @@
      ],
      "halo_by_side": {
       "up": {
-       "dL_p50": -1.05,
-       "dL_p99": 0.0
+       "dL_p50": -0.35,
+       "dL_p99": 0.35
       },
       "left": {
-       "dL_p50": -0.35,
-       "dL_p99": 0.68
+       "dL_p50": 0.0,
+       "dL_p99": 0.35
       },
       "right": {
-       "dL_p50": -4.57,
-       "dL_p99": -1.4
+       "dL_p50": -3.14,
+       "dL_p99": -0.7
       },
       "down": {
-       "dL_p50": -5.26,
-       "dL_p99": -1.05
+       "dL_p50": -3.51,
+       "dL_p99": 0.0
       }
      },
-     "ring_px_lighter_1L": 11,
-     "edge_10_90_px": 1.4,
-     "product_rmax": 0.444,
-     "shadow_rmax": 0.475,
+     "ring_px_lighter_1L": 0,
+     "edge_10_90_px": 1.69,
+     "product_rmax": 0.391,
+     "shadow_rmax": 0.439,
      "fill": 0.68,
      "centre": [
       0.5,
@@ -10214,27 +10255,27 @@
      1.02,
      6.91
     ],
-    "ring_L_p99_before": 92.58,
-    "ring_L_p99_after": 92.41,
-    "ring_px_lighter_than_field_by_1L_before": 233,
-    "ring_px_lighter_than_field_by_1L_after": 12,
-    "edge_band_px": 8322,
-    "scale": 1.1471,
+    "ring_L_p99_before": 93.46,
+    "ring_L_p99_after": 92.43,
+    "ring_px_lighter_than_field_by_1L_before": 8508,
+    "ring_px_lighter_than_field_by_1L_after": 25,
+    "edge_band_px": 8191,
+    "scale": 0.9766,
     "bbox_raw": [
-     255,
-     257,
-     857,
-     864
+     222,
+     180,
+     835,
+     893
     ],
     "gain": [
-     1.0087,
-     0.9893,
-     0.9573
+     0.9025,
+     0.8824,
+     0.884
     ],
     "backdrop_lab": [
-     91.89,
+     91.9,
      1.02,
-     6.92
+     6.91
     ],
     "fill": 0.68,
     "centre_px": [
@@ -10242,27 +10283,51 @@
      512
     ],
     "touches_border": false,
-    "final_ring_px_lighter_than_field_by_1L": 19,
-    "raw": "open-shelf-ceramics-r1.jpg",
+    "final_ring_px_lighter_than_field_by_1L": 0,
+    "raw": "open-shelf-ceramics-n1.png",
     "matte": "open-shelf-ceramics-matte.png",
     "kind": "flat",
     "t_px": [
      10,
      70
     ],
+    "fix": {
+     "fix": "colour toward the SKU / card colour",
+     "spec": {
+      "da": -4.5,
+      "db": -1.0
+     },
+     "px": 256063
+    },
     "defringe": {
      "defringe_px": {
-      "a": 1807,
-      "b": 4062
+      "a": 3092,
+      "b": 3058
      }
     },
     "flatten": {
-     "flatten_px": 59792,
-     "max_lift": 6.92
+     "flatten_px": 3837,
+     "max_lift": 6.02
     },
-    "round": "stills 2026-12-01",
+    "round": "stills RS2 2026-12-01",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "master__open-shelf-ceramics.png",
+      "card": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+      "photos": 15,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "00.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 4
+     }
+    },
     "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
-   }
+   },
+   "note": "STILLS-RS2: nano-banana-2 on our own earlier text-only return (no supplier image): the other method once, after two text-only takes failed on one detail (studio-stills 2) (the t2i r2 pitcher's tall loop handle made a small handle from the rim to the shoulder)"
   },
   {
    "variant": "trinket-dish-cj-travertine-rough-edge-10x10",
@@ -12762,19 +12827,19 @@
    "prompt_record": "assets/prompts/wm-stills-2026-11-28/studio-desk-vase-cj-faceted-cream.json",
    "check": {
     "render_lab": [
-     70.1,
-     3.5,
-     11.3
+     64.5,
+     0.2,
+     10.2
     ],
     "sku_lab": [
-     55.5,
-     2.4,
-     9.6
+     89.0,
+     0.1,
+     9.9
     ],
-    "de00": 12.41,
-    "de00_exposure_matched": 0.71,
-    "exposure_k": 1.742,
-    "reference": "card dominant_hex #908375",
+    "de00": 17.49,
+    "de00_exposure_matched": 1.85,
+    "exposure_k": 0.452,
+    "reference": "card dominant_hex #E8DFCD",
     "spec_2_1": {
      "backdrop_lab": [
       91.9,
@@ -12783,26 +12848,26 @@
      ],
      "halo_by_side": {
       "up": {
-       "dL_p50": -1.05,
-       "dL_p99": 0.32
+       "dL_p50": -1.03,
+       "dL_p99": 0.35
       },
       "left": {
-       "dL_p50": 0.0,
-       "dL_p99": 0.7
+       "dL_p50": -0.35,
+       "dL_p99": 0.35
       },
       "right": {
-       "dL_p50": 0.0,
-       "dL_p99": 0.7
+       "dL_p50": -3.16,
+       "dL_p99": -1.05
       },
       "down": {
-       "dL_p50": -3.94,
-       "dL_p99": 0.43
+       "dL_p50": -5.62,
+       "dL_p99": 0.35
       }
      },
-     "ring_px_lighter_1L": 32,
-     "edge_10_90_px": 1.44,
-     "product_rmax": 0.37,
-     "shadow_rmax": 0.439,
+     "ring_px_lighter_1L": 0,
+     "edge_10_90_px": 1.61,
+     "product_rmax": 0.374,
+     "shadow_rmax": 0.431,
      "fill": 0.721,
      "centre": [
       0.5,
@@ -12816,22 +12881,22 @@
      1.02,
      6.91
     ],
-    "ring_L_p99_before": 95.93,
-    "ring_L_p99_after": 92.59,
-    "ring_px_lighter_than_field_by_1L_before": 27672,
-    "ring_px_lighter_than_field_by_1L_after": 45,
-    "edge_band_px": 5920,
-    "scale": 1.0326,
+    "ring_L_p99_before": 94.75,
+    "ring_L_p99_after": 92.43,
+    "ring_px_lighter_than_field_by_1L_before": 16269,
+    "ring_px_lighter_than_field_by_1L_after": 38,
+    "edge_band_px": 6354,
+    "scale": 0.9791,
     "bbox_raw": [
-     328,
-     207,
-     726,
-     921
+     286,
+     152,
+     732,
+     905
     ],
     "gain": [
-     1.0685,
-     1.0818,
-     1.108
+     1.1003,
+     1.0496,
+     1.0288
     ],
     "backdrop_lab": [
      91.9,
@@ -12844,8 +12909,8 @@
      512
     ],
     "touches_border": false,
-    "final_ring_px_lighter_than_field_by_1L": 43,
-    "raw": "desk-vase-r1.jpg",
+    "final_ring_px_lighter_than_field_by_1L": 0,
+    "raw": "desk-vase-r2.jpg",
     "matte": "desk-vase-matte.png",
     "kind": "flat",
     "t_px": [
@@ -12855,25 +12920,44 @@
     "fix": {
      "fix": "colour toward the SKU / card colour",
      "spec": {
-      "ka": 0.8,
-      "kb": 0.65
+      "L": [
+       40,
+       100
+      ],
+      "da": -2.5,
+      "db": -3.2
      },
-     "px": 242041
+     "px": 249366
     },
     "defringe": {
      "defringe_px": {
-      "a": 389,
-      "b": 1034
+      "a": 927,
+      "b": 2135
      }
     },
     "flatten": {
-     "flatten_px": 43104,
-     "max_lift": 5.97
+     "flatten_px": 40848,
+     "max_lift": 7.35
     },
-    "round": "stills 2026-12-01",
+    "round": "stills RS2 2026-12-01",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "work__desk-vase.png",
+      "card": "desk-vase-cj-faceted-cream",
+      "photos": 8,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "00.jpg",
+       "inliers": 2,
+       "ncc_hf": null
+      },
+      "max_inliers": 2
+     }
+    },
     "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
    },
-   "note": "dE against the lit side of the product in the SKU photo (the card hex is an estimate)"
+   "note": "STILLS-RS2: text only; the tall wide neck with no lip (the t2i r1 had a short narrow neck)"
   },
   {
    "variant": "shelf-object-cj-burnt-paulownia-footed-bowl-23",
@@ -13414,18 +13498,18 @@
    "prompt_record": "assets/prompts/wm-stills-2026-11-28/studio-desk-organizer-cj-cave-stone-pen-cup-8x11.json",
    "check": {
     "render_lab": [
-     82.8,
-     0.8,
-     20.3
+     70.5,
+     1.0,
+     20.7
     ],
     "sku_lab": [
      80.7,
      0.6,
      20.8
     ],
-    "de00": 1.44,
-    "de00_exposure_matched": 0.55,
-    "exposure_k": 1.065,
+    "de00": 7.41,
+    "de00_exposure_matched": 1.29,
+    "exposure_k": 0.716,
     "reference": "card dominant_hex #D9C7A2",
     "spec_2_1": {
      "backdrop_lab": [
@@ -13435,26 +13519,26 @@
      ],
      "halo_by_side": {
       "up": {
-       "dL_p50": -0.7,
-       "dL_p99": 0.68
+       "dL_p50": -1.05,
+       "dL_p99": -0.35
       },
       "left": {
-       "dL_p50": -0.78,
-       "dL_p99": 0.35
+       "dL_p50": -1.05,
+       "dL_p99": -0.78
       },
       "right": {
-       "dL_p50": -1.4,
-       "dL_p99": 0.42
+       "dL_p50": 0.0,
+       "dL_p99": 0.35
       },
       "down": {
-       "dL_p50": -3.51,
+       "dL_p50": -10.33,
        "dL_p99": 0.35
       }
      },
-     "ring_px_lighter_1L": 39,
-     "edge_10_90_px": 1.44,
-     "product_rmax": 0.387,
-     "shadow_rmax": 0.451,
+     "ring_px_lighter_1L": 1,
+     "edge_10_90_px": 2.0,
+     "product_rmax": 0.397,
+     "shadow_rmax": 0.443,
      "fill": 0.721,
      "centre": [
       0.5,
@@ -13468,25 +13552,25 @@
      1.02,
      6.91
     ],
-    "ring_L_p99_before": 94.42,
+    "ring_L_p99_before": 93.54,
     "ring_L_p99_after": 92.43,
-    "ring_px_lighter_than_field_by_1L_before": 8822,
-    "ring_px_lighter_than_field_by_1L_after": 18,
-    "edge_band_px": 4685,
-    "scale": 1.3755,
+    "ring_px_lighter_than_field_by_1L_before": 4406,
+    "ring_px_lighter_than_field_by_1L_after": 26,
+    "edge_band_px": 6735,
+    "scale": 0.9923,
     "bbox_raw": [
-     331,
-     396,
-     683,
-     932
+     239,
+     138,
+     783,
+     881
     ],
     "gain": [
-     1.0896,
-     1.1154,
-     1.2095
+     0.9535,
+     0.9426,
+     0.977
     ],
     "backdrop_lab": [
-     91.89,
+     91.9,
      1.02,
      6.92
     ],
@@ -13496,8 +13580,8 @@
      512
     ],
     "touches_border": false,
-    "final_ring_px_lighter_than_field_by_1L": 105,
-    "raw": "desk-organizer-r1.jpg",
+    "final_ring_px_lighter_than_field_by_1L": 1,
+    "raw": "desk-organizer-n1.png",
     "matte": "desk-organizer-matte.png",
     "kind": "flat",
     "t_px": [
@@ -13507,25 +13591,40 @@
     "fix": {
      "fix": "colour toward the SKU / card colour",
      "spec": {
-      "da": -1.4,
-      "db": 6.5
+      "da": -4.5,
+      "db": 0.5
      },
-     "px": 335658
+     "px": 367704
     },
     "defringe": {
      "defringe_px": {
-      "a": 150,
-      "b": 2943
+      "a": 141,
+      "b": 2306
      }
     },
     "flatten": {
-     "flatten_px": 42491,
-     "max_lift": 5.61
+     "flatten_px": 69733,
+     "max_lift": 33.82
     },
-    "round": "stills 2026-12-01",
+    "round": "stills RS2 2026-12-01",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "work__desk-organizer.png",
+      "card": "desk-organizer-cj-cave-stone-pen-cup-8x11",
+      "photos": 5,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "00.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 3
+     }
+    },
     "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
    },
-   "note": "Cream sandstone (the card's in_room SKU; 'Cream yellow' in the proposal); the card's dominant colour is the white speckled one"
+   "note": "STILLS-RS2: nano-banana-2 on our own earlier text-only return (no supplier image): the other method once, after two text-only takes failed on one detail (studio-stills 2) (the t2i r1 squat cup 15b85894 made 8 x 11, the chip removed). Cream sandstone, the in_room SKU"
   },
   {
    "variant": "chair-throw-cj-cotton-linen-light-gray-200x230",
@@ -13653,6 +13752,313 @@
     "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
    },
    "note": "Brown 200x230 (the proposal's option and the card's in_room SKU); the card's name and dominant colour are Light Gray"
+  },
+  {
+   "variant": "candle-holders-cj-ceramic-pedestal-tray",
+   "room": "living-room",
+   "slot": "candle-holders",
+   "default": true,
+   "products": [
+    {
+     "card_id": "candle-holders-cj-ceramic-pedestal-tray",
+     "card": "data/products/candle-holders/candle-holders-cj-ceramic-pedestal-tray.json",
+     "sku": "CJYD234800201AZ",
+     "option": {
+      "color": "white"
+     },
+     "role": "set of 2 identical trays, 17 x 13.3 x 7.2 (the shop pack: 2 units); the cream pillar candles are not included (\"לא כלול\")"
+    }
+   ],
+   "png": "assets/renders/wheel-studio/warm-modern/living-room/candle-holders/candle-holders-cj-ceramic-pedestal-tray.png",
+   "webp": "assets/renders/wheel-studio/warm-modern/living-room/candle-holders/candle-holders-cj-ceramic-pedestal-tray.webp",
+   "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/studio-candle-holders-cj-ceramic-pedestal-tray.json",
+   "check": {
+    "render_lab": [
+     77.7,
+     0.7,
+     4.8
+    ],
+    "sku_lab": [
+     94.0,
+     -0.0,
+     3.2
+    ],
+    "de00": 10.77,
+    "de00_exposure_matched": 1.94,
+    "exposure_k": 0.618,
+    "reference": "card dominant_hex #F1EEE8",
+    "spec_2_1": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.35
+      },
+      "right": {
+       "dL_p50": -1.4,
+       "dL_p99": 0.35
+      },
+      "down": {
+       "dL_p50": -1.05,
+       "dL_p99": 0.35
+      }
+     },
+     "ring_px_lighter_1L": 1,
+     "edge_10_90_px": 1.32,
+     "product_rmax": 0.365,
+     "shadow_rmax": 0.404,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "post": {
+    "field_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "ring_L_p99_before": 96.95,
+    "ring_L_p99_after": 92.6,
+    "ring_px_lighter_than_field_by_1L_before": 48772,
+    "ring_px_lighter_than_field_by_1L_after": 105,
+    "edge_band_px": 8581,
+    "scale": 0.8156,
+    "bbox_raw": [
+     61,
+     333,
+     965,
+     780
+    ],
+    "gain": [
+     1.038,
+     1.0392,
+     1.12
+    ],
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "fill": 0.721,
+    "centre_px": [
+     512,
+     512
+    ],
+    "touches_border": false,
+    "final_ring_px_lighter_than_field_by_1L": 1,
+    "raw": "candle-holders-r1.jpg",
+    "matte": "candle-holders-matte.png",
+    "kind": "flat",
+    "t_px": [
+     10,
+     70
+    ],
+    "fix": {
+     "fix": "colour toward the SKU / card colour",
+     "spec": {
+      "L": [
+       60,
+       100
+      ],
+      "da": -2.0,
+      "db": -7.0
+     },
+     "px": 98443
+    },
+    "defringe": {
+     "defringe_px": {
+      "a": 2677,
+      "b": 3789
+     }
+    },
+    "flatten": {
+     "flatten_px": 5594,
+     "max_lift": 21.16
+    },
+    "round": "stills wheels-r2 batch 1 2026-12-01",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "living-room__candle-holders.png",
+      "card": "candle-holders-cj-ceramic-pedestal-tray",
+      "photos": 5,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "03.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 3
+     }
+    },
+    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
+   },
+   "note": "round 2 wheel option (candle-holders, M0-W); sold as two trays, the pillar candles are shown and not included"
+  },
+  {
+   "variant": "bowl-cj-speckled-ivory-wide-bowl-21",
+   "room": "living-room",
+   "slot": "bowl",
+   "default": true,
+   "products": [
+    {
+     "card_id": "bowl-cj-speckled-ivory-wide-bowl-21",
+     "card": "data/products/bowl/bowl-cj-speckled-ivory-wide-bowl-21.json",
+     "sku": "CJCJ241334805EV",
+     "option": {
+      "other": "large-white"
+     },
+     "role": "one bowl 21.3 x 5.2 (Large White, the in_room SKU), empty"
+    }
+   ],
+   "png": "assets/renders/wheel-studio/warm-modern/living-room/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png",
+   "webp": "assets/renders/wheel-studio/warm-modern/living-room/bowl/bowl-cj-speckled-ivory-wide-bowl-21.webp",
+   "prompt_record": "assets/prompts/wm-wheels-r2-2026-12-01/studio-bowl-cj-speckled-ivory-wide-bowl-21.json",
+   "check": {
+    "render_lab": [
+     78.5,
+     1.1,
+     7.7
+    ],
+    "sku_lab": [
+     91.4,
+     0.3,
+     6.7
+    ],
+    "de00": 8.59,
+    "de00_exposure_matched": 1.78,
+    "exposure_k": 0.681,
+    "reference": "card dominant_hex #EDE6DA",
+    "spec_2_1": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -0.7,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.35
+      },
+      "right": {
+       "dL_p50": -7.46,
+       "dL_p99": -0.35
+      },
+      "down": {
+       "dL_p50": -25.45,
+       "dL_p99": -2.81
+      }
+     },
+     "ring_px_lighter_1L": 1,
+     "edge_10_90_px": 1.6,
+     "product_rmax": 0.364,
+     "shadow_rmax": 0.419,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "post": {
+    "field_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "ring_L_p99_before": 95.06,
+    "ring_L_p99_after": 92.46,
+    "ring_px_lighter_than_field_by_1L_before": 11301,
+    "ring_px_lighter_than_field_by_1L_after": 26,
+    "edge_band_px": 5040,
+    "scale": 0.9778,
+    "bbox_raw": [
+     138,
+     379,
+     892,
+     720
+    ],
+    "gain": [
+     0.9992,
+     0.9517,
+     0.9197
+    ],
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "fill": 0.721,
+    "centre_px": [
+     512,
+     512
+    ],
+    "touches_border": false,
+    "final_ring_px_lighter_than_field_by_1L": 0,
+    "raw": "bowl-r2.jpg",
+    "matte": "bowl-matte.png",
+    "kind": "flat",
+    "t_px": [
+     10,
+     70
+    ],
+    "fix": {
+     "fix": "colour toward the SKU / card colour",
+     "spec": {
+      "L": [
+       62,
+       100
+      ],
+      "da": -2.0,
+      "db": -5.5
+     },
+     "px": 153748
+    },
+    "defringe": {
+     "defringe_px": {
+      "a": 1545,
+      "b": 3064
+     }
+    },
+    "flatten": {
+     "flatten_px": 7877,
+     "max_lift": 5.4
+    },
+    "round": "stills wheels-r2 batch 1 2026-12-01",
+    "supplier_pixel_check": {
+     "tool": "pixcheck.py: SIFT + similarity RANSAC, high-frequency NCC, against every supplier photo",
+     "result": {
+      "still": "living-room__bowl.png",
+      "card": "bowl-cj-speckled-ivory-wide-bowl-21",
+      "photos": 16,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "14.jpg",
+       "inliers": 4,
+       "ncc_hf": -0.0,
+       "scale": 0.311
+      },
+      "max_inliers": 4
+     }
+    },
+    "fb29": "no halo: backdrop darker-only (round 1 studio.py from_matte), edge un-mixed with the background-removal matte; the cool un-mix fringe clamped; the non-shadow sides flat"
+   },
+   "note": "round 2 wheel option (bowl, M0-W): the Large White SKU, a brushed white swirl over tan clay inside (the card name says speckled ivory; the SKU photo is the swirl)"
   }
  ],
  "rounds": [
@@ -13982,6 +14388,86 @@
     "pen-cup-cj-walnut-beech-square-pen-cup-8x11-walnut"
    ],
    "tokens_total_so_far": 32200,
+   "status": "not QA'd; HD_PUBLIC=0 only"
+  },
+  {
+   "round": "stills wheels-r2 batch 1 2026-12-01",
+   "room": "living-room",
+   "brief": "briefs/wm-wheels-r2-batch1-living-2026-12-01.md",
+   "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 3.1 rows 1-2",
+   "added": [
+    "candle-holders-cj-ceramic-pedestal-tray",
+    "bowl-cj-speckled-ivory-wide-bowl-21"
+   ],
+   "replaced": [],
+   "tokens_total_so_far": 2050,
+   "ledger": "assets/prompts/wm-wheels-r2-2026-12-01/jobs.json",
+   "status": "not QA'd; HD_PUBLIC=0 only"
+  },
+  {
+   "round": "stills RS2 2026-12-01",
+   "room": "living-room",
+   "brief": "briefs/wm-wheels-r2-batch1-living-2026-12-01.md",
+   "plan": "docs/qa/qa-wheels-r1-stills-2026-12-01.md (section 1 and Re-shoot 2026-12-01); FB37 STILLS-RS2",
+   "added": [],
+   "replaced": [
+    "magazine-holder-cj-gunmetal-leather-strap"
+   ],
+   "tokens_total_so_far": 34950,
+   "ledger": "assets/prompts/wm-stills-2026-11-28/jobs.json",
+   "status": "not QA'd; HD_PUBLIC=0 only"
+  },
+  {
+   "round": "stills RS2 2026-12-01",
+   "room": "bath",
+   "brief": "briefs/wm-wheels-r2-batch1-living-2026-12-01.md",
+   "plan": "docs/qa/qa-wheels-r1-stills-2026-12-01.md (section 1 and Re-shoot 2026-12-01); FB37 STILLS-RS2",
+   "added": [],
+   "replaced": [
+    "candle-cj-ribbed-matte-ceramic-candle-cup-9"
+   ],
+   "tokens_total_so_far": 34950,
+   "ledger": "assets/prompts/wm-stills-2026-11-28/jobs.json",
+   "status": "not QA'd; HD_PUBLIC=0 only"
+  },
+  {
+   "round": "stills RS2 2026-12-01",
+   "room": "dining",
+   "brief": "briefs/wm-wheels-r2-batch1-living-2026-12-01.md",
+   "plan": "docs/qa/qa-wheels-r1-stills-2026-12-01.md (section 1 and Re-shoot 2026-12-01); FB37 STILLS-RS2",
+   "added": [],
+   "replaced": [
+    "floor-vase-cj-wabi-sabi-floor-vase-white"
+   ],
+   "tokens_total_so_far": 34950,
+   "ledger": "assets/prompts/wm-stills-2026-11-28/jobs.json",
+   "status": "not QA'd; HD_PUBLIC=0 only"
+  },
+  {
+   "round": "stills RS2 2026-12-01",
+   "room": "master",
+   "brief": "briefs/wm-wheels-r2-batch1-living-2026-12-01.md",
+   "plan": "docs/qa/qa-wheels-r1-stills-2026-12-01.md (section 1 and Re-shoot 2026-12-01); FB37 STILLS-RS2",
+   "added": [],
+   "replaced": [
+    "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar"
+   ],
+   "tokens_total_so_far": 34950,
+   "ledger": "assets/prompts/wm-stills-2026-11-28/jobs.json",
+   "status": "not QA'd; HD_PUBLIC=0 only"
+  },
+  {
+   "round": "stills RS2 2026-12-01",
+   "room": "work",
+   "brief": "briefs/wm-wheels-r2-batch1-living-2026-12-01.md",
+   "plan": "docs/qa/qa-wheels-r1-stills-2026-12-01.md (section 1 and Re-shoot 2026-12-01); FB37 STILLS-RS2",
+   "added": [],
+   "replaced": [
+    "desk-organizer-cj-cave-stone-pen-cup-8x11",
+    "desk-vase-cj-faceted-cream"
+   ],
+   "tokens_total_so_far": 34950,
+   "ledger": "assets/prompts/wm-stills-2026-11-28/jobs.json",
    "status": "not QA'd; HD_PUBLIC=0 only"
   }
  ],

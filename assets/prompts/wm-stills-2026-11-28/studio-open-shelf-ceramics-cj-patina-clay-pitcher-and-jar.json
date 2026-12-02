@@ -2,30 +2,67 @@
  "asset_id": "wm-wheel-studio-open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
  "variant": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
  "date": "2026-12-01",
- "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
- "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md",
+ "brief": "briefs/wm-wheels-r2-batch1-living-2026-12-01.md",
+ "plan": "docs/qa/qa-wheels-r1-stills-2026-12-01.md (section 1 and Re-shoot 2026-12-01); FB37 STILLS-RS2",
  "jobs": [
   {
-   "model": "nano-banana-2 1K i2i",
+   "model": "nano-banana-2 1K i2i (on our own earlier return)",
    "tokens": 350,
-   "pid": "cb2baeed-3acb-4c2b-b587-d8e2a7d0afed",
-   "share": "https://www.var2.ai/image/cb2baeed-3acb-4c2b-b587-d8e2a7d0afed",
-   "input": "https://cf.cjdropshipping.com/quick/product/f131e151-b49f-4593-9d10-633ece1d5005.jpg + https://cf.cjdropshipping.com/quick/product/bf476452-1265-4a56-97cd-190f98e87005.jpg (references only)",
-   "idempotency_key": "wm-st-mb-open-shelf-ceramics-r1",
+   "pid": "0a1ae779-42b6-4700-bc5b-d85ee3038895",
+   "share": "https://www.var2.ai/image/0a1ae779-42b6-4700-bc5b-d85ee3038895",
+   "input": "our own earlier text-only flux-2 return https://www.var2.ai/image/7a1d8496-1ac8-4a5d-a411-3cf7af6e2c14 (no supplier image in the call)",
+   "idempotency_key": "wm-rs2-mb-open-shelf-ceramics-nano-r1",
    "matte": {
     "model": "remove-background",
     "tokens": 50,
-    "pid": "9d079fd1-0a8a-4562-ba86-98571c72da24"
+    "pid": "7e55d2fe-5a74-4bf5-991e-61651cf307ee"
    },
-   "earlier": []
+   "earlier": [
+    {
+     "key": "wm-st-mb-open-shelf-ceramics-r1",
+     "model": "nano-banana-2 1K i2i",
+     "tokens": 350,
+     "pid": "cb2baeed-3acb-4c2b-b587-d8e2a7d0afed"
+    },
+    {
+     "key": "wm-st-refix-open-shelf-ceramics-t2i-r1",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "1facb179-c62f-4d08-89fc-d718fed7610f",
+     "verdict": "NOT USED: the pitcher a round wide-mouth jug, not the slender amphora C03D140",
+     "why": "owner-approved re-shoot (supplier pixels or wrong): text only, no image input; the SKU photos read by eye for the description"
+    },
+    {
+     "key": "wm-st-refix-open-shelf-ceramics-t2i-r2",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "7a1d8496-1ac8-4a5d-a411-3cf7af6e2c14",
+     "verdict": "NOT USED: the pitcher's handle a tall loop rising above the rim; the SKU's is small, below the rim. 2nd try: stopped",
+     "why": "r1 pitcher a round wide-mouth jug; the SKU C03D140 is a slender amphora"
+    }
+   ]
   }
  ],
- "prompt": "Studio product photograph of a set of two pieces of patina clay pottery exactly as in the two reference images (same shapes, surface and colours): (1, first reference) a pitcher 24 cm tall and 15.5 cm wide with a rounded body, a narrow neck, a small pouring lip and a loop handle; (2, second reference) a small round jar 15 cm tall and 14.5 cm wide with a wide mouth and two small ear handles at the shoulder. Both in hand-made clay with a chalky whitewash patina rubbed back to show the warm brown clay beneath, rough and matte. The pitcher stands at the back left, its handle to the right in profile; the jar stands in front at the right, overlapping the pitcher by no more than a quarter; both empty: no flowers, no branches. No text, no dimension lines. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
- "seed": "not seedable (flux-2 / nano-banana-2)",
+ "prompt": "Edit this studio photograph of two clay pots. Keep the same backdrop, light, camera, the same mottled whitewash-over-rose-brown clay finish, and the small round jar on the right exactly as it is. Change only the tall pitcher on the left: it becomes a slender amphora-shaped jug 24 cm tall, its body widest in the upper third (about 12.5 cm) and tapering down to a narrow base, a narrow neck with a small pinched spout on its left, and one small slim flat strap handle on its right that starts just under the rim and curves down to the shoulder, about 6 cm long, staying entirely below the rim and close to the body: no tall loop, nothing rising above the rim. The pair in frame, filling about 80 percent of the square, the backdrop and the soft contact shadows as they are. Nothing else changes and nothing is added. ",
+ "seed": "not seedable (nano-banana-2)",
  "settings": {
   "aspect_ratio": "1:1",
   "resolution": "1K"
  },
  "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
- "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still"
+ "references": "none as image input from the supplier: the SKU photos were read by eye to write the description; the edit input is our own earlier text-only render; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "master__open-shelf-ceramics.png",
+  "card": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+  "photos": 15,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "00.jpg",
+   "inliers": 3,
+   "ncc_hf": null
+  },
+  "max_inliers": 4
+ },
+ "note": "STILLS-RS2: nano-banana-2 on our own earlier text-only return (no supplier image): the other method once, after two text-only takes failed on one detail (studio-stills 2) (the t2i r2 pitcher's tall loop handle made a small handle from the rim to the shoulder)",
+ "method": "studio-stills 2: two text-only takes failed on one detail; the other method once: nano-banana-2 on our own return"
 }

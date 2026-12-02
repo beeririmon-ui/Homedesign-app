@@ -1,0 +1,54 @@
+{
+ "asset_id": "wm-wheel-studio-bowl-cj-speckled-ivory-wide-bowl-21",
+ "variant": "bowl-cj-speckled-ivory-wide-bowl-21",
+ "date": "2026-12-01",
+ "brief": "briefs/wm-wheels-r2-batch1-living-2026-12-01.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 3.1 rows 1-2",
+ "jobs": [
+  {
+   "model": "flux-2 1K t2i",
+   "tokens": 250,
+   "pid": "c32e08b2-5f38-4e8c-a788-d63df8cd0555",
+   "share": "https://www.var2.ai/image/c32e08b2-5f38-4e8c-a788-d63df8cd0555",
+   "input": "none (text only)",
+   "idempotency_key": "wm-wr2-st-lv-bowl-t2i-r2",
+   "matte": {
+    "model": "remove-background",
+    "tokens": 50,
+    "pid": "2ad9b180-d3d9-4a88-af14-a4548dcd3b87"
+   },
+   "earlier": [
+    {
+     "key": "wm-wr2-st-lv-bowl-t2i-r1",
+     "model": "flux-2 1K t2i",
+     "tokens": 250,
+     "pid": "5027a654-b54d-4171-ae3e-9515116bff60",
+     "verdict": "NOT USED: drawn deep (a noodle bowl); the SKU is 21.3 x 5.2"
+    }
+   ]
+  }
+ ],
+ "prompt": "Studio product photograph of one very shallow, wide stoneware bowl, 21.3 cm across and only 5.2 cm tall including its foot: its height is just one quarter of its width, about as shallow as a wide pasta plate with sloping sides, not a deep bowl and not a ramen or noodle bowl. Its straight sides flare out at a low angle from a small round foot ring about 7 cm across to a thin plain rim; inside, a satin white glaze brushed on in concentric swirl rings over warm tan-caramel clay, so soft caramel rings show through the white from the centre out to the rim, with a few fine dark specks; outside, a smooth warm white satin glaze (about #EDE6DA); the very edge of the rim a thin warm brown clay line. Only one bowl, empty. It stands on the floor of the backdrop, its wide inside clearly visible from above. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "seed": "not seedable (flux-2 / nano-banana-2)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "type": "text-to-image"
+ },
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "living-room__bowl.png",
+  "card": "bowl-cj-speckled-ivory-wide-bowl-21",
+  "photos": 16,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "14.jpg",
+   "inliers": 4,
+   "ncc_hf": -0.0,
+   "scale": 0.311
+  },
+  "max_inliers": 4
+ },
+ "note": "round 2 wheel option (bowl, M0-W): the Large White SKU, a brushed white swirl over tan clay inside (the card name says speckled ivory; the SKU photo is the swirl)"
+}

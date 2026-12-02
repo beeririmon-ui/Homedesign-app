@@ -2,31 +2,69 @@
  "asset_id": "wm-wheel-studio-magazine-holder-cj-gunmetal-leather-strap",
  "variant": "magazine-holder-cj-gunmetal-leather-strap",
  "date": "2026-12-01",
- "brief": "briefs/wm-studio-stills-batch-2026-11-28.md",
- "plan": "docs/proposals/wm-studio-stills-all-2026-11-28.md 3.1",
+ "brief": "briefs/wm-wheels-r2-batch1-living-2026-12-01.md",
+ "plan": "docs/qa/qa-wheels-r1-stills-2026-12-01.md (section 1 and Re-shoot 2026-12-01); FB37 STILLS-RS2",
  "jobs": [
   {
-   "model": "flux-2 1K i2i",
+   "model": "flux-2 1K t2i",
    "tokens": 250,
-   "pid": "af7379df-2312-4359-99ec-40cac63d3204",
-   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/img-5452b6bcdd77e5991b82b44b894917a6-0-1796135070353-c56e5ede.jpg",
-   "input": "https://cf.cjdropshipping.com/quick/product/63b2b670-cee7-4caa-a84b-1dcdbbdd76f8.jpg",
-   "idempotency_key": "wm-st-lv-magazine-holder-r1b",
+   "pid": "23fbd69a-057e-425f-8856-bdba9c672f09",
+   "share": "https://www.var2.ai/image/23fbd69a-057e-425f-8856-bdba9c672f09",
+   "input": "none (text only)",
+   "idempotency_key": "wm-rs2-lv-magazine-holder-t2i-r1",
    "matte": {
     "model": "remove-background",
     "tokens": 50,
-    "pid": "e516a674-b250-4c85-80d1-f7bae425327c",
-    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nobg-8cb1bec0e4f7a044d38dd5a584d1fb75-1796135219309-6f00a2a2.png"
+    "pid": "99ee694e-6a65-45f3-8c53-d9e21924df39"
    },
-   "earlier": []
+   "earlier": [
+    {
+     "key": "wm-st-lv-magazine-holder-r1b",
+     "model": "flux-2 1K i2i",
+     "tokens": 250,
+     "pid": "af7379df-2312-4359-99ec-40cac63d3204",
+     "verdict": "USED"
+    },
+    {
+     "key": "wm-st-lv-magazine-holder-r2-ref",
+     "model": "nano-banana-2 1K i2i",
+     "tokens": 350,
+     "pid": "63be94a9-6429-4e79-917e-eb35bcc069ac",
+     "verdict": "NOT USED: pixcheck COPY (90 inliers, hf NCC 0.59 vs SKU photo 01): nano kept the SKU photo's pixels",
+     "why": "QA: r1 (flux-2 i2i) kept the SKU photo's pixels; new render, the SKU as a reference only"
+    },
+    {
+     "key": "wm-st-lv-magazine-holder-r3-base",
+     "model": "nano-banana-2 1K i2i",
+     "tokens": 350,
+     "pid": "e52c32c3-89e3-48f7-a5ad-6fc9ba779725",
+     "verdict": "NOT USED: pixcheck COPY (56 inliers, hf NCC 0.59 vs SKU photo 01): nano moved the SKU product onto our backdrop; 2nd try, stopped (owner rule)",
+     "why": "owner-approved re-shoot (copies): base = our own plain backdrop image, the SKU as a loose reference only, detailed text, a view unlike the SKU's"
+    }
+   ]
   }
  ],
- "prompt": "Studio product photograph of one magazine rack exactly as in the reference image (same shape, colours and materials): 35 cm long, 19 cm deep and 27.5 cm tall; at each end an arched frame of thick round metal tube in a semi-gloss black-chrome gunmetal finish, the arch standing on two straight legs; the two ends joined by thin straight tube rails; between them a row of wide cognac-brown leather straps slung in a U-shaped sling, each strap riveted to the side rails. It stands on the floor of the backdrop, empty: no magazines, no papers; the long strap side faces the camera. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and as in the reference photos, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt": "Studio product photograph of one magazine rack, 35 cm long, 19 cm deep and 27.5 cm tall, about 1.3 times as long as it is tall: at each end a tall upside-down U arch of thick round metal tube in a semi-gloss black-chrome gunmetal finish (about #2B2A2F), the arch's two straight legs standing on the floor; the two end arches joined along the front and the back by two thin straight tube rails at about two thirds of the height, and by two thin straight tube stretchers just above the floor; between the two upper rails hang five wide cognac-brown leather straps (about #A0673A), each about 4 cm wide, slung across in a deep U from the front rail to the back rail so they form a sling, each strap end folded over its rail and fixed with two small round metal rivets. It stands on the floor of the backdrop, empty: no magazines, no papers; one long strap side faces the camera. Not a basket, not a wooden rack. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
  "seed": "not seedable (flux-2 / nano-banana-2)",
  "settings": {
   "aspect_ratio": "1:1",
-  "resolution": "1K"
+  "resolution": "1K",
+  "type": "text-to-image"
  },
- "post": "stills tools (scratch): studio.py from_matte (round 1: balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed to fill 0.72), then fix.py (colour), defringe.py, flatten.py; check2.py for 2.1",
- "references": "the card SKU photos by their supplier URLs, as references only; no supplier pixel in the still"
+ "post": "stills tools (scratch): studio.py from_matte (balance on the backdrop to L* 92 / a* 1 / b* 7, backdrop rebuilt darker-only, edge un-mixed with the matte, reframed), fix.py (colour toward the SKU, when dE00 > 3.5), defringe.py, flatten.py; check2.py for 2.1",
+ "references": "none as image input: the SKU photos were read by eye to write the description; no supplier pixel in the still",
+ "supplier_pixel_check": {
+  "still": "living-room__magazine-holder.png",
+  "card": "magazine-holder-cj-gunmetal-leather-strap",
+  "photos": 8,
+  "verdict": "no copy",
+  "worst": {
+   "photo": "10.jpg",
+   "inliers": 4,
+   "ncc_hf": 0.0,
+   "scale": 0.369
+  },
+  "max_inliers": 4
+ },
+ "note": "STILLS-RS2: text only (QA: the earlier stills kept the SKU photo's pixels)"
 }
