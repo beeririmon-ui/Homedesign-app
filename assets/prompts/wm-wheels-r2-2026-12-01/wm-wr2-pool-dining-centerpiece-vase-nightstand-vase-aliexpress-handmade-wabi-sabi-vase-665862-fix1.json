@@ -1,0 +1,32 @@
+{
+ "asset_id": "wm-wr2-pool-dining-centerpiece-vase-nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862-fix1",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-pool-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 9 (R2-POOL)",
+ "room": "dining",
+ "frame": "D1",
+ "slot": "centerpiece-vase",
+ "product": "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862",
+ "job": {
+  "model": "code",
+  "tokens": 0
+ },
+ "source_layer": "layers/centerpiece-vase/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862.png (round 1, unchanged)",
+ "candidate": "render-agent scratchpad wr2/b2fix/nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862-candidate.png",
+ "candidate_sha256": "a4d984ec86fec323c910d7f905c5133a859f7da4a01aaa7541a71318b8530be1",
+ "qa_sha256_expected": "a4d984ec86fec323c910d7f905c5133a859f7da4a01aaa7541a71318b8530be1",
+ "code_fix": {
+  "file": "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862-candidate.png",
+  "fragment_px": 503,
+  "bbox": [
+   818,
+   873,
+   840,
+   908
+  ],
+  "rule": "the r1 layer pixels inside the iron default footprint (dilated 2 px), L* < 45 (dilated 1 px): alpha 0",
+  "iron_default_changed_px": 280,
+  "iron_default_max_diff": 159
+ },
+ "qa": "docs/qa/qa-r2-batch2-2026-12-02.json crescents (adopt the candidate; publish as a new file with the lava re-make)"
+}

@@ -1,0 +1,167 @@
+{
+ "asset_id": "wm-wr2-pool-master-mb1-bedside-sconces-wall-sconce-cj-travertine-disc-25-fix1",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-pool-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 9 (R2-POOL)",
+ "room": "master-mb1",
+ "frame": "MB1",
+ "slot": "bedside-sconces",
+ "product": "wall-sconce-cj-travertine-disc-25",
+ "job": {
+  "model": "code",
+  "tokens": 0,
+  "tool": "render-agent scratch wr2/pool/tools2/discfix.py (0 tokens)"
+ },
+ "from_rows": {
+  "east": "layers/bedside-sconces/wall-sconce-cj-travertine-disc-25-east.png",
+  "west": "layers/bedside-sconces/wall-sconce-cj-travertine-disc-25-west.png"
+ },
+ "qa": "docs/qa/qa-r2-batch56-2026-12-02.json assets/6 (fail, medium): the halo crescent of both rows",
+ "code_fix": {
+  "rows": {
+   "east": {
+    "body_px": 11515,
+    "plateau_alpha": 124.0,
+    "halo_rgb": [
+     255,
+     241,
+     210
+    ],
+    "gap_px": 1090,
+    "gap_was_alpha0_px": 617,
+    "changed_px": 10612,
+    "changed_inside_body": 485,
+    "body_edge_aa_px": 485,
+    "alpha_px_before": 33804,
+    "alpha_px_after": 34421,
+    "new_alpha_outside_old_footprint_px": 617,
+    "plateau_px": 14.0,
+    "sigma": 1.5,
+    "file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/pool/mb1/fix1/wall-sconce-cj-travertine-disc-25-east-fix1.png"
+   },
+   "west": {
+    "body_px": 6920,
+    "plateau_alpha": 124.0,
+    "halo_rgb": [
+     255,
+     243,
+     221
+    ],
+    "gap_px": 308,
+    "gap_was_alpha0_px": 81,
+    "changed_px": 7208,
+    "changed_inside_body": 393,
+    "body_edge_aa_px": 396,
+    "alpha_px_before": 28498,
+    "alpha_px_after": 28579,
+    "new_alpha_outside_old_footprint_px": 81,
+    "plateau_px": 14.0,
+    "sigma": 1.5,
+    "file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/pool/mb1/fix1/wall-sconce-cj-travertine-disc-25-west-fix1.png"
+   }
+  },
+  "how": "discfix.py <out_dir> [plateau_px] [sigma]: R2-POOL row 7 (0 tokens). MB1's travertine disc rows (east, west; manifest-wheels-r2.json, read\nonly) with the halo fixed in code (QA r2 b5-6, assets/6): the halo plateau (alpha 124, the halo colour) did not reach the disc on the\nupper left: a 2-6 px band of alpha 0 between the halo and the ring showed the darker wall (a grey crescent, a double rim). Here:\n 1. the body = the largest alpha >= 250 component and its anti-aliased rim (alpha >= 128 within 3 px): unchanged;\n 2. the gap: the dip of the halo alpha between the body and the plateau (a grayscale hole fill of the alpha outside the body: every pixel\n    enclosed by higher alpha is raised to the lowest enclosing ridge, i.e. the plateau 124; no pixel is raised where the halo simply\n    decays outward, as round the wall wedge of the west row), within `plateau_px` of the body; where it was alpha 0, the halo's\n    median colour (the old halo RGB is flat: sd 0-8);\n 3. the halo alpha outside the body is smoothed (normalised Gaussian, sigma px, over the halo only) so the plateau has no stair-stepped\n    edge and no 1 px step; the body's outermost pixel ring (where it meets the halo) takes the 3x3 mean alpha (anti-aliased, its RGB\n    unchanged); every other body pixel stays byte for byte;\n 4. the shadow rows are unchanged (shadow_px 0).\nWrites <out_dir>/wall-sconce-cj-travertine-disc-25-<side>-fix1.png and discfix.json."
+ },
+ "pasted": {
+  "option": {
+   "bedside-sconces-east": {
+    "edge_rows_x1": 0,
+    "shadow_rows_x1": 0,
+    "sharp_ratio": 2.189,
+    "grain_ratio": 0.736,
+    "score": 4.37,
+    "fails": [
+     "SHARP 2.19 (sharper than the plate)",
+     "GRAIN 0.74 (smoother)",
+     "LAMP looks lit, outside G1.10's H/S"
+    ],
+    "black": {
+     "p05_L": 19.98,
+     "plate_p05_L": 11.74,
+     "below_by": 0.0
+    },
+    "lamp": {
+     "shade_L": 91.2,
+     "H": 29.8,
+     "S": 10.4,
+     "light_layer_mean": 15.08,
+     "verdict": "looks lit, outside G1.10's H/S"
+    }
+   },
+   "bedside-sconces-west": {
+    "edge_rows_x1": 0,
+    "shadow_rows_x1": 0,
+    "sharp_ratio": 1.105,
+    "grain_ratio": 0.856,
+    "score": 1.0,
+    "fails": [
+     "LAMP looks lit, outside G1.10's H/S"
+    ],
+    "black": {
+     "p05_L": 38.99,
+     "plate_p05_L": 11.74,
+     "below_by": 0.0
+    },
+    "lamp": {
+     "shade_L": 90.6,
+     "H": 28.3,
+     "S": 10.7,
+     "light_layer_mean": 13.73,
+     "verdict": "looks lit, outside G1.10's H/S"
+    }
+   }
+  },
+  "default": {
+   "bedside-sconces-east": {
+    "edge_rows_x1": 1,
+    "shadow_rows_x1": 0,
+    "sharp_ratio": 1.653,
+    "grain_ratio": 0.942,
+    "score": 4.6,
+    "fails": [
+     "SHARP 1.65 (sharper than the plate)",
+     "EDGE x1",
+     "LAMP looks lit, outside G1.10's H/S"
+    ],
+    "black": {
+     "p05_L": 13.73,
+     "plate_p05_L": 11.77,
+     "below_by": 0.0
+    },
+    "lamp": {
+     "shade_L": 90.0,
+     "H": 40.7,
+     "S": 14.9,
+     "light_layer_mean": 16.03,
+     "verdict": "looks lit, outside G1.10's H/S"
+    }
+   },
+   "bedside-sconces-west": {
+    "edge_rows_x1": 0,
+    "shadow_rows_x1": 1,
+    "sharp_ratio": 1.161,
+    "grain_ratio": 0.955,
+    "score": 2.07,
+    "fails": [
+     "SHARP 1.16 (sharper than the plate)",
+     "SHADOW x1",
+     "LAMP looks lit, outside G1.10's H/S"
+    ],
+    "black": {
+     "p05_L": 12.13,
+     "plate_p05_L": 11.77,
+     "below_by": 0.0
+    },
+    "lamp": {
+     "shade_L": 91.8,
+     "H": 40.0,
+     "S": 11.8,
+     "light_layer_mean": 18.32,
+     "verdict": "looks lit, outside G1.10's H/S"
+    }
+   }
+  }
+ },
+ "edit_record": "assets/prompts/wm-wheels-r2-2026-12-01/wm-wr2-master-mb1-bedside-sconces-wall-sconce-cj-travertine-disc-25.json (the batch-4 edit, unchanged)",
+ "note": "the halo dip between the disc and the plateau filled (a grayscale hole fill of the halo alpha, to its own plateau 124, colour the halo median), the halo smoothed (sigma 1.5) and the body edge anti-aliased (3x3 mean, outermost ring only); the grey band left of each disc is the disc side as the edit drew it (alpha 255, unchanged: the SKU is 6.5 cm thick)"
+}

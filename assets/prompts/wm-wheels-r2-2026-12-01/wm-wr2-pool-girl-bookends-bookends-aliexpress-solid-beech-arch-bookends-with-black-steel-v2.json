@@ -1,0 +1,281 @@
+{
+ "asset_id": "wm-wr2-pool-girl-bookends-bookends-aliexpress-solid-beech-arch-bookends-with-black-steel-v2",
+ "date": "2026-12-02",
+ "brief": "briefs/wm-wheels-r2-pool-2026-12-02.md",
+ "plan": "docs/proposals/wm-wheels-round2-2026-12-01.md 9 (R2-POOL)",
+ "room": "girl-fix2",
+ "frame": "K-girl",
+ "slot": "bookends",
+ "product": "bookends-aliexpress-solid-beech-arch-bookends-with-black-steel",
+ "job": {
+  "model": "nano-banana-2",
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "16:9",
+  "idempotency_key": "wm-wr2-pool-girl-arch-e1",
+  "key": "wm-wr2-pool-girl-arch-e1",
+  "pid": "6bcf78a8-a79b-42ea-97b1-4d31099ab0f6",
+  "tokens": 400,
+  "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/38f080a0-3cae-4783-98f4-c12b577220c2.png",
+  "image_refs": [
+   "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/7eaaa52e-7be2-461a-8052-7612edba179e.png"
+  ],
+  "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-be2f17765c5539de7c0d3c4b9880d6c2-0-1796250535648-1e5f165a.jpg",
+  "share": "https://www.var2.ai/image/6bcf78a8-a79b-42ea-97b1-4d31099ab0f6",
+  "return_sha256": "30109bc640a117ad8df2a3873226758b568e45f83e0de6abc69da7346e99527d",
+  "collected": "2026-12-02 after the container restart (var2_get_image_result, 0 tokens)",
+  "prompt": "Image 1 is the photograph to edit: the right end of a child's walnut desk against a dusty rose-pink plaster wall, with a row of four plain hardcover books (sage, olive green, mustard and pale grey) held upright between a pair of dark walnut L-shaped bookends, a small square beech pen cup with pencils on the right, and the top of a walnut chair in front. Image 2 is our own studio photograph of the new bookends; it is a product reference only. Edit image 1: change ONLY the pair of bookends; nothing else changes. Each becomes the arch bookend from image 2, a solid black walnut board 12 cm wide and 17 cm tall, about 1.8 cm thick, whose whole top is one round half-circle (an arch), standing upright on a thin flat matte black steel L-shaped foot that slides under the books; dark chocolate-brown walnut with visible straight grain, satin, crisp clean edges; not a rectangle, not a square top, not light wood. They stand exactly where the old bookends stand now, one at each end of the same four books, each board pressed flat against its end book with no gap and no wall showing between them, at the same angle; they are a little taller than the old ones (17 cm against 15.3 cm), so their rounded tops rise a little above the old tops. The four books stay exactly as they are: the same colours, sizes, order and places. Lit by the room's soft warm daylight from the window on the left, with soft contact shadows on the desk and the wall like the ones there now. Where the old bookends were and the new ones are not, the pink plaster wall and the desk continue exactly as around them. Keep the desk, the wall and its plaster texture, the books, the pen cup, the pencils, the chair and the light exactly as they are. Photorealistic, the same camera.",
+  "prompt_file": "render-agent scratchpad wr2/pool/prompts/pool-edits.json#pool-girl-arch"
+ },
+ "crop": [
+  1720,
+  520,
+  2680,
+  1060
+ ],
+ "sent_px": [
+  2560,
+  1440
+ ],
+ "sent_sha256": "baaa67d42604414f5538cfdfcffb64d8e0231ad2f00fdfc2d4fe7fec3f50d4a3",
+ "registration": {
+  "matches": 232,
+  "inliers": 100,
+  "residual_px_median": 0.766,
+  "residual_px_p90": 1.307,
+  "A": [
+   [
+    0.930649,
+    0.001629,
+    -2.181375
+   ],
+   [
+    -0.000652,
+    0.927208,
+    8.031353
+   ]
+  ],
+  "tone_gain_offset": [
+   [
+    1.0152,
+    -0.0169
+   ],
+   [
+    1.0153,
+    -0.0081
+   ],
+   [
+    1.018,
+    -0.018
+   ]
+  ],
+  "unchanged_share": 0.969,
+  "returned_px": [
+   2752,
+   1536
+  ],
+  "mean_abs_diff_unchanged": 3.38
+ },
+ "fit": {
+  "fit": [
+   {
+    "board": "right",
+    "drawn_px": [
+     2150,
+     728,
+     2204,
+     894
+    ],
+    "drawn_height_px": 167,
+    "card_height_px": 124.5,
+    "scale_y": 0.7455,
+    "scale_x": 1.0,
+    "anchor_y": 894.5
+   },
+   {
+    "board": "left",
+    "drawn_px": [
+     2033,
+     726,
+     2071,
+     886
+    ],
+    "drawn_height_px": 161,
+    "card_height_px": 119.4,
+    "scale_y": 0.7416,
+    "scale_x": 1.0,
+    "anchor_y": 886.5
+   }
+  ],
+  "plates_out_px": 1506,
+  "how": "gfit.py <name> <json> (R2-POOL copy of wr2/b56/b5fit.py, the name and room as arguments; the method unchanged): the K-boy arch bookends, fixed in code on the registered edit (0 tokens), before the cut:\n 1. the steel feet the edit drew sticking OUT beside the boards (the SKU's foot lies under the books) are taken out: the desk of the room\n    without the slot, x the edit's own shade there (its luma ratio, inpainted from around the feet);\n 2. each arch board is brought to the card's height (17 cm at the default's 7.32 px/cm, measured on the L: 112 px for 15.3 cm) by a\n    vertical scale about its contact with the desk (its width kept: the edit drew the boards narrower than the card, so only the height is\n    taken down); the wall the taller board covered: the room without the slot x the edit's ratio, inpainted.\nWrites ret/{NAME}-fit-reg.npz (w1) and rooms/{m['room']}/opt/{NAME}-core-fit.png (books + boards + the right foot under its board)."
+ },
+ "cut": {
+  "row": 3,
+  "refit": [],
+  "core_px": 24397,
+  "core_bbox_canvas": [
+   2033,
+   718,
+   2204,
+   894
+  ],
+  "alpha_px": 30205,
+  "alpha_255_px": 25676,
+  "shadow_px": 6034,
+  "opts": {
+   "zone": [
+    1988,
+    690,
+    2292,
+    910
+   ],
+   "reg_file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/ret/pool-girl-arch-fit-reg.npz",
+   "mask_file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/wr2/rooms/girl-fix2/opt/pool-girl-arch-core-fit.png",
+   "soften": 0.7,
+   "fringe": [
+    2,
+    6
+   ]
+  },
+  "code_fixes": {
+   "black_toe": {
+    "rule": "L* < 22 mapped to 11.6 + L*/22 x 10.4 (the plate p0.5)",
+    "px": 2541
+   },
+   "books_from_default": {
+    "px": 16564,
+    "rule": "the default layer own books (its alpha, x 2047-2149), not the boards"
+   }
+  }
+ },
+ "verify": {
+  "rnd2": {
+   "pre_changed_px": 18268,
+   "pre_changed_outside_regions_px": 0,
+   "disp_changed_px": 18199,
+   "disp_changed_outside_regions_px": 0,
+   "hide_option_changed_outside_its_region_px": 0
+  },
+  "fidelity_to_edit_core": {
+   "px": 22668,
+   "mean": 4.68,
+   "p99": 42.3
+  },
+  "fidelity_ring_0_8px": {
+   "mean": 1.88,
+   "p99": 8.6
+  },
+  "pasted": {
+   "room": "girl-fix2",
+   "layer": "bookends",
+   "slot": "bookends",
+   "product": "bookends-aliexpress-solid-beech-arch-bookends-with-black-steel",
+   "kind": "standing",
+   "test": "pool-girl-arch",
+   "frame_px": 27728,
+   "edge_rows_x1": 0,
+   "shadow_rows_x1": 0,
+   "edge_rows_low": 2,
+   "shadow_rows_low": 0,
+   "sharp_ratio": 1.581,
+   "interior_ratio": 1.591,
+   "grain_ratio": 0.432,
+   "light": {
+    "span_L": 23.67,
+    "angle_deg": 39.8
+   },
+   "contact": {
+    "dark_L": -30.71,
+    "band_px": 22,
+    "px_per_cm": 10.82
+   },
+   "black": {
+    "p05_L": 13.84,
+    "plate_p05_L": 12.5,
+    "below_by": 0.0
+   },
+   "score": 5.57,
+   "fails": [
+    "SHARP 1.58 (sharper than the plate)",
+    "GRAIN 0.43 (smoother)",
+    "LIGHT 40 deg (indicative)",
+    "CONTACT -30.7 L* (indicative)"
+   ]
+  },
+  "pasted_default": {
+   "room": "girl-fix2",
+   "layer": "bookends",
+   "slot": "bookends",
+   "product": "bookends-cj-black-walnut-l-bookend-pair",
+   "kind": "standing",
+   "test": "default",
+   "frame_px": 24444,
+   "edge_rows_x1": 0,
+   "shadow_rows_x1": 2,
+   "edge_rows_low": 0,
+   "shadow_rows_low": 0,
+   "sharp_ratio": 1.501,
+   "interior_ratio": 3.068,
+   "grain_ratio": 0.316,
+   "light": {
+    "span_L": 36.79,
+    "angle_deg": 19.2
+   },
+   "contact": {
+    "dark_L": -29.21,
+    "band_px": 23,
+    "px_per_cm": 11.5
+   },
+   "black": {
+    "p05_L": 10.96,
+    "plate_p05_L": 12.5,
+    "below_by": 1.54
+   },
+   "score": 7.21,
+   "fails": [
+    "SHARP 1.50 (sharper than the plate)",
+    "GRAIN 0.32 (smoother)",
+    "CONTACT -29.2 L* (indicative)",
+    "BLACK -1.5",
+    "SHADOW x2"
+   ]
+  }
+ },
+ "size": {
+  "rule": "17 cm at the default L 7.32 px/cm (112 px for 15.3 cm), as the K-boy arch: right board 124.5 px, left 119.4 px",
+  "drawn": [
+   167,
+   161
+  ],
+  "scale_y": [
+   0.7455,
+   0.7416
+  ],
+  "layer_right_px": "57 x 126 (w/h 0.45; the card 12 x 17 foreshortened like the default L face: 0.449)",
+  "layer_left_px": "17 x 118"
+ },
+ "colour": {
+  "rule": "dE00 of the lit board face (median Lab) against the studio still body, as the default against its own still",
+  "option_vs_still": 4.24,
+  "default_vs_its_still": 20.62,
+  "option_vs_boy_arch": 9.86
+ },
+ "supplier_pixel_check": {
+  "layer_x1_x3": {
+   "verdicts": [
+    "no copy"
+   ],
+   "max_inliers": 6
+  },
+  "raw_return_x1_x3": {
+   "verdicts": [
+    "no copy"
+   ],
+   "max_inliers": 8
+  }
+ },
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the reference and the settings are kept",
+ "references_policy": "no supplier photo went to var2: image 2 was OUR studio still only (work/bookends/bookends-aliexpress-solid-beech-arch-bookends-with-black-steel.png, sha bf9434a0, upload 7eaaa52e); pixcheck at x1, on x3 crops and on the raw return: no copy",
+ "fb39": "new files (-v2) in a new wheel file on manifest-wheels-r2-fix2.json: the batch-6 arch layer, the -fix1 layer and manifest-wheels-r2-fix1.json stay as they were"
+}
