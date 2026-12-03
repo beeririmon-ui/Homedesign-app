@@ -1,0 +1,92 @@
+{
+ "id": "styles-hero-2026-12-03",
+ "what": "the living-room hero in four styles (FB41), one shared ledger; Japandi first (FB42)",
+ "decision": "FB41 (2026-12-02): one shared cap of 23,970 for the living-room hero in four styles (docs/proposals/four-styles-plan-2026-12-01.md); FB42 (2026-12-03): Japandi first in the queue",
+ "cap": 23970,
+ "caps_by_style": {
+  "japandi": 6040
+ },
+ "estimate_by_style": {
+  "japandi": 3700
+ },
+ "briefs": {
+  "japandi": "briefs/scene-japandi-living-room-2026-12-03.md (ch. 12: estimate 3,700, cap 6,040)"
+ },
+ "run_allowances": [
+  {
+   "date": "2026-12-03",
+   "style": "japandi",
+   "who": "the coordinator",
+   "allowance": "the gate edit (400) plus at most one correction edit (400) from the brief's ch. 12 reserve; nothing more; stop after the gate"
+  }
+ ],
+ "estimate_tool": "var2_estimate_cost (2026-12-03): nano-banana-2 2K image-to-image 400",
+ "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error",
+ "tokens_total": 400,
+ "by_style": {
+  "japandi": 400,
+  "mediterranean": 0,
+  "modern-country": 0,
+  "boho": 0
+ },
+ "by_style_stage": {
+  "japandi": {
+   "1 gate": 400
+  }
+ },
+ "left_of_cap": 23570,
+ "jobs": [
+  {
+   "key": "jap-m0j-gate-ed6-e1-20261203",
+   "date": "2026-12-03",
+   "style": "japandi",
+   "room": "living",
+   "frame": "gate (ed5 -> ed6)",
+   "stage": "1 gate",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-03, with both inputs)",
+   "why": "brief ch. 1: the gate frame, one edit of japandi-A-ed5.png (lantern, cushions set A, tea set out, rug placeholder, our planter); image 1 ed5, image 2 OUR planter still only; the lantern and the cushions by text only (coordinator 2026-12-03: no SKU photo as an input)",
+   "input": "ed5 b6d092c6...png + our planter still cbbf5666...png",
+   "prompt_file": "scratch m0j/gate/prompts/gate-ed6.txt (sha256 48b40b9dfa7db9c0...)",
+   "forecast": "0 spent + 400 + 25% = 500 of the run's 800 (gate 400 + one correction 400)",
+   "state": "completed",
+   "pid": "c7fc9a6f-c1ea-4016-8e2c-b61630d7b624",
+   "task_id": "8640d3b1c0584de687704cbd32d20ec9",
+   "share": "https://www.var2.ai/image/c7fc9a6f-c1ea-4016-8e2c-b61630d7b624",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-8640d3b1c0584de687704cbd32d20ec9-0-1796309459482-506020d3.jpg",
+   "created_at": "2026-12-03T14:49:53Z"
+  }
+ ],
+ "free_calls": [
+  {
+   "date": "2026-12-03",
+   "style": "japandi",
+   "call": "var2_estimate_cost",
+   "what": "nano-banana-2 2K image-to-image x1",
+   "result": 400,
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-03",
+   "style": "japandi",
+   "call": "var2_request_upload + PUT",
+   "what": "image 1, ed5 as is (japandi-A-ed5.png, sha256 be537059...)",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/b6d092c6-c4d4-4ebf-80bb-322749a90991.png",
+   "sha256_checked": true,
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-03",
+   "style": "japandi",
+   "call": "var2_request_upload + PUT",
+   "what": "image 2, OUR warm-modern planter studio still (planter-cj-cement-ribbed-belly.png, sha256 bee769ca..., pixcheck re-run 2026-12-03: no copy, 10 inliers, NCC 0.041); no supplier image",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/cbbf5666-ffaa-486c-addd-7871e36b4e2e.png",
+   "sha256_checked": true,
+   "tokens": 0
+  }
+ ],
+ "left_by_style_cap": {
+  "japandi": 5640
+ }
+}
