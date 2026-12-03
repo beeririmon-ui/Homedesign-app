@@ -1,0 +1,347 @@
+{
+ "id": "japandi-gate-ed6-2026-12-03",
+ "by": "render-agent",
+ "date": "2026-12-03",
+ "brief": "briefs/scene-japandi-living-room-2026-12-03.md ch. 1 (the gate), with the coordinator's correction of 2026-12-03: no supplier SKU photo as an input or reference; our gated studio stills only, else text",
+ "base": "assets/renders/editorial-phase-b-2026-11-06/japandi-A-ed5.png (unchanged, sha256 be5370593acb500fdffd8cca64778296e3d8e1889586c197d70451f1b0eca901; FB39)",
+ "out": "assets/renders/living-room/japandi/gate-2026-12-03/japandi-A-ed6.png",
+ "tokens": 800,
+ "jobs": "assets/prompts/styles-hero-2026-12-03/jobs.json (keys jap-m0j-gate-ed6-e1-20261203, jap-m0j-gate-ed6-fix-lumbar-20261203)",
+ "prompt_record": "assets/prompts/styles-hero-2026-12-03/jap-m0j-gate-ed6.json",
+ "how": "edit 1 (nano-banana-2 2K, ed5 + OUR planter still) -> tools/gate_ed6.py (register, lantern refit to 40 x 22, five zones onto ed5, rug and pot a*/b* to stone, G-ED.9 on the sill jar via tools/ged9_jar.py) -> the correction (nano-banana-2 2K on the cushions crop, text only) -> tools/fix_lumbar.py (the lumbar zone only)",
+ "stage1_gate_ed6_py": {
+  "base": "/home/user/homedesign-app/assets/renders/editorial-phase-b-2026-11-06/japandi-A-ed5.png",
+  "return": "/home/user/homedesign-app/assets/renders/living-room/japandi/gate-2026-12-03/raw/gate-ed6-e1-raw.jpg",
+  "registration": {
+   "matches": 517,
+   "inliers": 288,
+   "residual_median_px": 0.957,
+   "affine": [
+    [
+     0.99785,
+     -0.00093,
+     -2.14799
+    ],
+    [
+     -3e-05,
+     0.99591,
+     2.22278
+    ]
+   ],
+   "tone_fit_linear": [
+    [
+     0.97455,
+     -0.00574
+    ],
+    [
+     1.01185,
+     -0.00358
+    ],
+    [
+     1.04656,
+     -0.0055
+    ]
+   ],
+   "unchanged_share": 0.762
+  },
+  "lantern_return_bbox": [
+   187,
+   513,
+   572,
+   764
+  ],
+  "lantern_return_wh": 1.534,
+  "lantern_card_wh": 1.818,
+  "lantern_scale_y": 0.8436,
+  "lantern_new_bbox": [
+   187,
+   534,
+   572,
+   744
+  ],
+  "lantern_new_wh": 1.833,
+  "cord_x": 385,
+  "inpaint_grain_sigma": 3.72,
+  "colour_rug": {
+   "ab_before": [
+    3.0,
+    0.0
+   ],
+   "ab_target": [
+    3.5,
+    3.0
+   ],
+   "shift_ab": [
+    0.5,
+    3.0
+   ],
+   "L_median": 28.2,
+   "px": 103131
+  },
+  "colour_pot": {
+   "ab_before": [
+    2.0,
+    -4.0
+   ],
+   "ab_target": [
+    3.5,
+    3.0
+   ],
+   "shift_ab": [
+    1.5,
+    7.0
+   ],
+   "L_median": 34.1,
+   "px": 63610
+  },
+  "ged9": {
+   "zones_xyxy": {
+    "A": [
+     728,
+     925,
+     747,
+     1029
+    ],
+    "B": [
+     588,
+     930,
+     607,
+     1068
+    ],
+    "C": [
+     700,
+     924,
+     710,
+     933
+    ],
+    "D": [
+     620,
+     1130,
+     716,
+     1147
+    ]
+   },
+   "grain_sigma_sill": 2.78,
+   "grain_sigma_glass": 6.31,
+   "A_px": 1242,
+   "B_px": 1648,
+   "C_px": 90,
+   "D_px": 1204,
+   "px_changed": 3824,
+   "px_changed_outside_zones": 0
+  },
+  "zones_px": {
+   "lantern": 254928,
+   "cushions": 273275,
+   "tea": 41512,
+   "rug": 103131,
+   "planter": 113331
+  },
+  "px_changed": 836167,
+  "px_changed_outside_zones_and_ged9": 0,
+  "lantern_L": {
+   "p50": 89.4,
+   "p95": 94.9,
+   "burnt_pct_L99": 0.011,
+   "clipped_channel_pct": 0.0
+  },
+  "dropped_from_return": "the second lantern drawn at the left edge (x 0-100, y 549-748); the return's throw (ed5's kept); everything outside the five zones"
+ },
+ "stage2_fix_lumbar_py": {
+  "crop": [
+   860,
+   720,
+   1940,
+   1328
+  ],
+  "registration": {
+   "matches": 440,
+   "inliers": 391,
+   "residual_median_px": 0.338,
+   "affine": [
+    [
+     1.0001,
+     8e-05,
+     -0.13816
+    ],
+    [
+     -0.00012,
+     0.99171,
+     2.34743
+    ]
+   ],
+   "tone_fit_linear": [
+    [
+     0.96811,
+     -0.00187
+    ],
+    [
+     0.98729,
+     -0.00122
+    ],
+    [
+     0.97844,
+     -0.0031
+    ]
+   ],
+   "unchanged_share": 0.9203
+  },
+  "lumbar_before_box": [
+   1185,
+   997,
+   1509,
+   1159
+  ],
+  "lumbar_after_box": [
+   1238,
+   1000,
+   1510,
+   1154
+  ],
+  "lumbar_before_wh_px": [
+   324,
+   162
+  ],
+  "lumbar_after_wh_px": [
+   272,
+   154
+  ],
+  "zone_px": 57469,
+  "px_changed": 65299,
+  "px_changed_outside_zone": 0
+ },
+ "px_changed_vs_ed5": 836522,
+ "fidelity": {
+  "lantern": {
+   "card": "ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40 (40 x 22, w/h 1.82)",
+   "return_wh": 1.534,
+   "ed6_wh": 1.833,
+   "shape": "flattened sphere, fine horizontal ribs, small top ring, thin black cord, no bulb seen; two faint vertical meridian lines (the expander) show through the paper",
+   "inside_the_glass": "yes: the whole outline over the window, glass all round",
+   "L": {
+    "p50": 89.4,
+    "p95": 94.9,
+    "burnt_pct_L99": 0.011,
+    "clipped_channel_pct": 0.0
+   },
+   "bottom_opening": "not visible from this eye height in the edit (a small opal disc was asked): low, for the hero"
+  },
+  "cushions_set_A": {
+   "card": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master (linen 50, dark grey 50, moss green 30 x 50)",
+   "edit1": "lumbar drawn ~64 x 34 (324-355 px wide vs the squares' 272-280): corrected by the one correction edit",
+   "ed6_px": {
+    "linen square w": 272,
+    "charcoal square w": 280,
+    "lumbar": [
+     272,
+     154
+    ]
+   },
+   "lumbar_w_over_square_w": 0.986,
+   "lumbar_h_over_square_h": 0.631,
+   "card_ratios": {
+    "w": 1.0,
+    "h": 0.6
+   },
+   "edges": "plain seamed, no piping, no fringe",
+   "throw": "ed5's khaki gauze throw kept (the brief), folded in front of the charcoal square"
+  },
+  "planter": {
+   "card": "planter-cj-cement-ribbed-belly 42 x 35.5 (reference: OUR warm-modern still only)",
+   "shape": "belly pot, vertical ribs on the upper half, smooth diagonal band low, thick rim: as the still",
+   "h_over_w_measured": "about 0.88-0.91 with the rim ellipse taken out (card 0.845): within +8%",
+   "olive": "the same olive, ed5's crown; the trunk from the edit below y 1185"
+  },
+  "rug_placeholder": {
+   "spec": "flat weave, no pile, thin dense ribs, stone #A39D93 family, no border, pattern or fringe, sewn edge",
+   "seen": "ribbed flat weave running in depth, a narrow bound edge (2-3 cm), no pattern, no fringe; under the table, out of the bottom edge, short of the platform",
+   "colour": "a*/b* moved to warm stone (the return read violet-grey); dL against the floor >= 15"
+  },
+  "tea_set": "out; the bare oak continues (the edit's pixels in the tea zone only)"
+ },
+ "product_L_in_frame_median": {
+  "lantern (centre band)": [
+   90.6,
+   2.0,
+   19.0
+  ],
+  "linen square": [
+   49.8,
+   4.0,
+   6.0
+  ],
+  "moss lumbar": [
+   29.4,
+   -3.0,
+   10.0
+  ],
+  "charcoal square": [
+   12.9,
+   1.0,
+   -4.0
+  ],
+  "rug (right of the table)": [
+   26.3,
+   4.0,
+   3.0
+  ],
+  "rug (under the table)": [
+   36.1,
+   4.0,
+   -1.0
+  ],
+  "pot": [
+   27.5,
+   4.0,
+   4.0
+  ],
+  "floor (ed6, right)": [
+   9.8,
+   2.0,
+   -2.0
+  ]
+ },
+ "product_rule_note": "the gate keeps ed5's light (no grading); the charcoal square (L ~15), the pot (L ~28) and the moss lumbar (L ~30) sit under the brief's L 35 product rule: a hero matter (brief ch. 6), not changed here",
+ "supplier_pixel_check": {
+  "tool": "assets/renders/tools/stills/pixcheck.py against every SKU photo of the card (/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/stills/sup/<card>/)",
+  "final_ed6": [
+   "ed6-lantern-x1 vs ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40: no copy max_inliers 4 worst {'photo': '04.jpg', 'inliers': 2, 'ncc_hf': None}",
+   "ed6-lantern-x3 vs ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40: no copy max_inliers 4 worst {'photo': '05.jpg', 'inliers': 4, 'ncc_hf': 0.005, 'scale': 0.749}",
+   "ed6-full vs ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40: no copy max_inliers 7 worst {'photo': '06.jpg', 'inliers': 4, 'ncc_hf': 0.015, 'scale': 0.371}",
+   "ed6-cushions-x1 vs cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master: no copy max_inliers 4 worst {'photo': '160.jpg', 'inliers': 4, 'ncc_hf': 0.005, 'scale': 1.286}",
+   "ed6-cushions-x3 vs cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master: no copy max_inliers 4 worst {'photo': '160.jpg', 'inliers': 4, 'ncc_hf': 0.002, 'scale': 2.737}",
+   "ed6-full vs cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master: no copy max_inliers 5 worst {'photo': '80.jpg', 'inliers': 4, 'ncc_hf': 0.003, 'scale': 0.735}",
+   "ed6-planter-x1 vs planter-cj-cement-ribbed-belly: no copy max_inliers 4 worst {'photo': '09.jpg', 'inliers': 4, 'ncc_hf': 0.007, 'scale': 0.397}",
+   "ed6-planter-x3 vs planter-cj-cement-ribbed-belly: no copy max_inliers 4 worst {'photo': '06.jpg', 'inliers': 4, 'ncc_hf': 0.003, 'scale': 1.604}",
+   "ed6-full vs planter-cj-cement-ribbed-belly: no copy max_inliers 5 worst {'photo': '13.jpg', 'inliers': 4, 'ncc_hf': 0.001, 'scale': 0.762}",
+   "{\"still\": \"rawfix-full.png\", \"card\": \"cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master\", \"photos\": 27, \"verdict\": \"no copy\", \"worst\": {\"photo\": \"160.jpg\", \"inliers\": 4, \"ncc_hf\": 0.002, \"scale\": 4.701}, \"max_inliers\": 4}"
+  ],
+  "edit1_raw_and_composite_try": [
+   "ed6-lantern-x1 vs ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40: no copy 4 {'photo': '04.jpg', 'inliers': 2, 'ncc_hf': None}",
+   "ed6-lantern-x3 vs ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40: no copy 4 {'photo': '05.jpg', 'inliers': 4, 'ncc_hf': 0.005, 'scale': 0.749}",
+   "raw-lantern-x1 vs ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40: no copy 3 {'photo': '05.jpg', 'inliers': 3, 'ncc_hf': None}",
+   "raw-lantern-x3 vs ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40: no copy 3 {'photo': '00.jpg', 'inliers': 3, 'ncc_hf': None}",
+   "ed6-full vs ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40: no copy 6 {'photo': '01.jpg', 'inliers': 5, 'ncc_hf': 0.007, 'scale': 1.091}",
+   "raw-full vs ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40: no copy 7 {'photo': '06.jpg', 'inliers': 7, 'ncc_hf': 0.002, 'scale': 0.956}",
+   "ed6-cushions-x1 vs cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master: no copy 4 {'photo': '160.jpg', 'inliers': 4, 'ncc_hf': 0.004, 'scale': 1.286}",
+   "ed6-cushions-x3 vs cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master: no copy 4 {'photo': '160.jpg', 'inliers': 4, 'ncc_hf': 0.002, 'scale': 2.737}",
+   "raw-cushions-x1 vs cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master: no copy 5 {'photo': '160.jpg', 'inliers': 5, 'ncc_hf': 0.008, 'scale': 2.927}",
+   "raw-cushions-x3 vs cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master: no copy 4 {'photo': '16.jpg', 'inliers': 4, 'ncc_hf': 0.006, 'scale': 1.222}",
+   "ed6-full vs cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master: no copy 5 {'photo': '80.jpg', 'inliers': 4, 'ncc_hf': 0.003, 'scale': 0.735}",
+   "raw-full vs cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master: no copy 5 {'photo': '128.jpg', 'inliers': 4, 'ncc_hf': 0.002, 'scale': 2.883}",
+   "ed6-planter-x1 vs planter-cj-cement-ribbed-belly: no copy 4 {'photo': '09.jpg', 'inliers': 4, 'ncc_hf': 0.007, 'scale': 0.397}",
+   "ed6-planter-x3 vs planter-cj-cement-ribbed-belly: no copy 4 {'photo': '06.jpg', 'inliers': 4, 'ncc_hf': 0.003, 'scale': 1.604}",
+   "raw-planter-x1 vs planter-cj-cement-ribbed-belly: no copy 4 {'photo': '09.jpg', 'inliers': 4, 'ncc_hf': 0.012, 'scale': 2.821}",
+   "raw-planter-x3 vs planter-cj-cement-ribbed-belly: no copy 4 {'photo': '09.jpg', 'inliers': 4, 'ncc_hf': 0.0, 'scale': 5.627}",
+   "ed6-full vs planter-cj-cement-ribbed-belly: no copy 5 {'photo': '13.jpg', 'inliers': 4, 'ncc_hf': 0.001, 'scale': 0.762}",
+   "raw-full vs planter-cj-cement-ribbed-belly: no copy 6 {'photo': '02.jpg', 'inliers': 4, 'ncc_hf': 0.004, 'scale': 1.04}"
+  ],
+  "verdict": "no copy everywhere (max 7 inliers, NCC <= 0.015)"
+ },
+ "not_done_in_the_gate": [
+  "the lantern's faint reflection in the glass: the edit drew none and ed5 shows none to keep; not painted in code",
+  "the Khaki Grey sofa fabric: not in the gate's list (brief ch. 1); it enters at the hero",
+  "the triplet stays ed5's painting on the side wall (brief ch. 1)"
+ ],
+ "status": "gate frame for the owner (brief ch. 1): not for the site; not QA'd"
+}

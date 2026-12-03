@@ -1,0 +1,110 @@
+{
+ "asset_id": "japandi-living-gate-ed6",
+ "date": "2026-12-03",
+ "by": "render-agent",
+ "brief": "briefs/scene-japandi-living-room-2026-12-03.md ch. 1, 11, 12; coordinator's correction 2026-12-03 (no supplier SKU photo as input or reference)",
+ "out": "assets/renders/living-room/japandi/gate-2026-12-03/japandi-A-ed6.png",
+ "base": "assets/renders/editorial-phase-b-2026-11-06/japandi-A-ed5.png (unchanged)",
+ "ledger": "assets/prompts/styles-hero-2026-12-03/jobs.json",
+ "jobs": [
+  {
+   "key": "jap-m0j-gate-ed6-e1-20261203",
+   "idempotency_key": "jap-m0j-gate-ed6-e1-20261203",
+   "model": "nano-banana-2",
+   "type": "image-to-image",
+   "resolution": "2K",
+   "aspect_ratio": "16:9",
+   "tokens": 400,
+   "pid": "c7fc9a6f-c1ea-4016-8e2c-b61630d7b624",
+   "task_id": "8640d3b1c0584de687704cbd32d20ec9",
+   "share": "https://www.var2.ai/image/c7fc9a6f-c1ea-4016-8e2c-b61630d7b624",
+   "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/b6d092c6-c4d4-4ebf-80bb-322749a90991.png",
+   "image_url_is": "japandi-A-ed5.png as is (sha256 be5370593acb500f...)",
+   "image_refs": [
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/cbbf5666-ffaa-486c-addd-7871e36b4e2e.png"
+   ],
+   "image_refs_are": [
+    "OUR warm-modern studio still assets/renders/wheel-studio/warm-modern/living-room/planter/planter-cj-cement-ribbed-belly.png (sha256 bee769ca...; pixcheck re-run 2026-12-03: no copy, 10 inliers, NCC 0.041). No supplier image: the lantern, the cushions and the rug by text only"
+   ],
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-8640d3b1c0584de687704cbd32d20ec9-0-1796309459482-506020d3.jpg",
+   "raw": "assets/renders/living-room/japandi/gate-2026-12-03/raw/gate-ed6-e1-raw.jpg",
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only: our own studio photo of a cement planter pot; ignore its backdrop and its light.\n\nIn image 1, make ONLY the five changes below. Everything else stays exactly the same, pixel for pixel: the room, the window and the garden, the walls, the batten ceiling, the sofa, the khaki gauze throw on the right sofa arm, the black jar with its bare branch on the window ledge, the black bowl and the two lit candles on black iron plates, the oak coffee table, the tube floor lamp, the three framed pictures, the two travertine wall lamps, the blue-hour light, the camera and the framing.\n\n1. The pendant: replace the large pleated egg-shaped paper lantern with a much smaller flat oval rice-paper lantern, 40 cm across and only 22 cm tall, about 1.8 times as wide as it is tall: a flattened sphere, widest at its middle, with softly rounded sides; not an egg, not pleated, not a round ball, not a drum. Smooth matte white rice paper (#EEEAE2) over fine horizontal wire ribs that show through the paper as thin, even, parallel horizontal lines; a small ring at the top where one thin straight black cord enters; a small soft opal disc in the bottom opening; no bulb visible. It hangs on the same cord line, centred at about the height of the old lantern's widest part, so its whole outline sits inside the window glass with glass all around it. It is switched on and glows evenly in a soft cream-amber, bright but not blown out to white; its warm light falls on the ledge and the left cushion. A faint reflection of it shows in the window glass. Where the old lantern was and the new one is not, the window frame, the garden wall, the moss, the stepping stones and the dusk sky continue exactly as around them.\n\n2. The cushions: replace the three sofa cushions with this set of plain stone-washed linen covers, softly crumpled, with plain seamed edges, no piping, no fringe, no pattern. At the left, one square 50 x 50 cushion in natural flax linen, a warm light oat (#D9CDB8). At the right, one square 50 x 50 cushion in dark charcoal grey linen (#646462), neutral, not blue, not brown. In the middle, in front of them, one long lumbar cushion 30 x 50 in muted moss green linen (#6B7046). Square cushions stay square. No boucle, no blue.\n\n3. Remove the small white tea set (the teapot and the cups) and its pale wooden tray from the coffee table; the bare oak tabletop continues there with the same grain and the same light.\n\n4. A rug under the coffee table: a large flat-woven rug with no pile, with tight, thin horizontal ribs like a tatami mat, in one quiet stone grey-taupe (#A39D93), clearly lighter than the dark oak floor; a plain stitched edge, no border, no pattern, no fringe. It lies flat on the floor under the table, runs out of the bottom of the frame, begins a short step from the window ledge and stops just short of the dark platform step at the right.\n\n5. The planter at the right edge: replace ONLY the tall black urn with the pot from image 2: a low, wide-bellied planter 42 cm across and 35.5 cm tall, coarse stone-grey cement with fine dark speckles, fine vertical ribs on its upper half, a smooth diagonal band low on the belly, and a thick rounded rim. The same olive tree grows from it, its crown where it is now. Same spot, on the same floor, in the same warm lamp light, with a soft contact shadow.\n\nDo not add anything else. No egg-shaped or pleated lantern, no wire-legged paper ball, no visible bulb, no tea set, no books, no glass objects, no brass or gold, no blue product, no Japanese motifs, no text, no haze, no halo, no lens flare.",
+   "verdict": "USED: the lantern (refitted in code to 40 x 22), the cushions band (lumbar then corrected), the tea-set patch, the rug, the planter; dropped: a second lantern it drew at the left edge, its version of the throw, everything outside the five zones"
+  },
+  {
+   "key": "jap-m0j-gate-ed6-fix-lumbar-20261203",
+   "idempotency_key": "jap-m0j-gate-ed6-fix-lumbar-20261203",
+   "model": "nano-banana-2",
+   "type": "image-to-image",
+   "resolution": "2K",
+   "aspect_ratio": "16:9",
+   "tokens": 400,
+   "pid": "03c25533-fea4-4971-ad1f-0e129fc5ca07",
+   "task_id": "62364c53e3aecd6edc8a31e0e3517ddc",
+   "share": "https://www.var2.ai/image/03c25533-fea4-4971-ad1f-0e129fc5ca07",
+   "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/ce8c9b27-d9a1-47ed-9471-30b9b628437b.png",
+   "image_url_is": "the cushions crop x 860-1940, y 720-1328 of gate_ed6.py's output, upscaled to 2560 x 1440 (sha256 9d4d0403...)",
+   "image_refs": [],
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-62364c53e3aecd6edc8a31e0e3517ddc-0-1796310442813-6167c6c0.jpg",
+   "raw": "assets/renders/living-room/japandi/gate-2026-12-03/raw/gate-ed6-fix-lumbar-raw.jpg",
+   "prompt": "Edit this photograph. Change ONLY the moss-green lumbar cushion in the middle of the sofa: it is too long. Make it a 30 x 50 cm lumbar cushion: exactly as wide as each of the two square cushions beside it (they are 50 x 50 cm), and only three fifths of their height, a little lower than it is now. It keeps its place, centred between the two square cushions and slightly in front of them, standing on the seat against the back. The same muted moss-green stone-washed linen (#6B7046), softly crumpled, with a plain seamed edge, no piping, no fringe. Where the long cushion was and the shorter one is not, the light sofa back, the seam between its back cushions and the right edge of the oat linen cushion continue exactly as around them. Everything else stays exactly the same, pixel for pixel: the oat linen square cushion, the charcoal square cushion, the folded khaki throw, the sofa, the light, the wall, the window, the table, the bowl and the candles, the camera and the framing. Do not add anything.",
+   "why": "the one correction the run allows (brief ch. 12 reserve): edit 1 drew the moss lumbar ~64 x 34 cm, the card is 30 x 50",
+   "verdict": "USED: the lumbar zone only (fix_lumbar.py): 272 x 154 px against squares of 272-280 x 244 (card w 1.0, h 0.6 of a square)"
+  }
+ ],
+ "seed": "not seedable (nano-banana-2 via var2)",
+ "settings": {
+  "model": "nano-banana-2",
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "16:9"
+ },
+ "post": {
+  "scripts": [
+   "assets/renders/living-room/japandi/gate-2026-12-03/tools/gate_ed6.py",
+   "assets/renders/living-room/japandi/gate-2026-12-03/tools/ged9_jar.py",
+   "assets/renders/living-room/japandi/gate-2026-12-03/tools/fix_lumbar.py"
+  ],
+  "rebuild": "python3.12 -I -B tools/gate_ed6.py <ed5> raw/gate-ed6-e1-raw.jpg <stage1.png> <stage1.json>; python3.12 -I -B tools/fix_lumbar.py <stage1.png> raw/gate-ed6-fix-lumbar-raw.jpg japandi-A-ed6.png <stage2.json> (byte-identical, checked)",
+  "record": "assets/renders/living-room/japandi/gate-2026-12-03/ed6.json"
+ },
+ "supplier_pixel_check": {
+  "tool": "assets/renders/tools/stills/pixcheck.py against every SKU photo of the card (/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/stills/sup/<card>/)",
+  "final_ed6": [
+   "ed6-lantern-x1 vs ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40: no copy max_inliers 4 worst {'photo': '04.jpg', 'inliers': 2, 'ncc_hf': None}",
+   "ed6-lantern-x3 vs ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40: no copy max_inliers 4 worst {'photo': '05.jpg', 'inliers': 4, 'ncc_hf': 0.005, 'scale': 0.749}",
+   "ed6-full vs ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40: no copy max_inliers 7 worst {'photo': '06.jpg', 'inliers': 4, 'ncc_hf': 0.015, 'scale': 0.371}",
+   "ed6-cushions-x1 vs cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master: no copy max_inliers 4 worst {'photo': '160.jpg', 'inliers': 4, 'ncc_hf': 0.005, 'scale': 1.286}",
+   "ed6-cushions-x3 vs cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master: no copy max_inliers 4 worst {'photo': '160.jpg', 'inliers': 4, 'ncc_hf': 0.002, 'scale': 2.737}",
+   "ed6-full vs cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master: no copy max_inliers 5 worst {'photo': '80.jpg', 'inliers': 4, 'ncc_hf': 0.003, 'scale': 0.735}",
+   "ed6-planter-x1 vs planter-cj-cement-ribbed-belly: no copy max_inliers 4 worst {'photo': '09.jpg', 'inliers': 4, 'ncc_hf': 0.007, 'scale': 0.397}",
+   "ed6-planter-x3 vs planter-cj-cement-ribbed-belly: no copy max_inliers 4 worst {'photo': '06.jpg', 'inliers': 4, 'ncc_hf': 0.003, 'scale': 1.604}",
+   "ed6-full vs planter-cj-cement-ribbed-belly: no copy max_inliers 5 worst {'photo': '13.jpg', 'inliers': 4, 'ncc_hf': 0.001, 'scale': 0.762}",
+   "{\"still\": \"rawfix-full.png\", \"card\": \"cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master\", \"photos\": 27, \"verdict\": \"no copy\", \"worst\": {\"photo\": \"160.jpg\", \"inliers\": 4, \"ncc_hf\": 0.002, \"scale\": 4.701}, \"max_inliers\": 4}"
+  ],
+  "edit1_raw_and_composite_try": [
+   "ed6-lantern-x1 vs ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40: no copy 4 {'photo': '04.jpg', 'inliers': 2, 'ncc_hf': None}",
+   "ed6-lantern-x3 vs ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40: no copy 4 {'photo': '05.jpg', 'inliers': 4, 'ncc_hf': 0.005, 'scale': 0.749}",
+   "raw-lantern-x1 vs ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40: no copy 3 {'photo': '05.jpg', 'inliers': 3, 'ncc_hf': None}",
+   "raw-lantern-x3 vs ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40: no copy 3 {'photo': '00.jpg', 'inliers': 3, 'ncc_hf': None}",
+   "ed6-full vs ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40: no copy 6 {'photo': '01.jpg', 'inliers': 5, 'ncc_hf': 0.007, 'scale': 1.091}",
+   "raw-full vs ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40: no copy 7 {'photo': '06.jpg', 'inliers': 7, 'ncc_hf': 0.002, 'scale': 0.956}",
+   "ed6-cushions-x1 vs cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master: no copy 4 {'photo': '160.jpg', 'inliers': 4, 'ncc_hf': 0.004, 'scale': 1.286}",
+   "ed6-cushions-x3 vs cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master: no copy 4 {'photo': '160.jpg', 'inliers': 4, 'ncc_hf': 0.002, 'scale': 2.737}",
+   "raw-cushions-x1 vs cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master: no copy 5 {'photo': '160.jpg', 'inliers': 5, 'ncc_hf': 0.008, 'scale': 2.927}",
+   "raw-cushions-x3 vs cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master: no copy 4 {'photo': '16.jpg', 'inliers': 4, 'ncc_hf': 0.006, 'scale': 1.222}",
+   "ed6-full vs cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master: no copy 5 {'photo': '80.jpg', 'inliers': 4, 'ncc_hf': 0.003, 'scale': 0.735}",
+   "raw-full vs cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master: no copy 5 {'photo': '128.jpg', 'inliers': 4, 'ncc_hf': 0.002, 'scale': 2.883}",
+   "ed6-planter-x1 vs planter-cj-cement-ribbed-belly: no copy 4 {'photo': '09.jpg', 'inliers': 4, 'ncc_hf': 0.007, 'scale': 0.397}",
+   "ed6-planter-x3 vs planter-cj-cement-ribbed-belly: no copy 4 {'photo': '06.jpg', 'inliers': 4, 'ncc_hf': 0.003, 'scale': 1.604}",
+   "raw-planter-x1 vs planter-cj-cement-ribbed-belly: no copy 4 {'photo': '09.jpg', 'inliers': 4, 'ncc_hf': 0.012, 'scale': 2.821}",
+   "raw-planter-x3 vs planter-cj-cement-ribbed-belly: no copy 4 {'photo': '09.jpg', 'inliers': 4, 'ncc_hf': 0.0, 'scale': 5.627}",
+   "ed6-full vs planter-cj-cement-ribbed-belly: no copy 5 {'photo': '13.jpg', 'inliers': 4, 'ncc_hf': 0.001, 'scale': 0.762}",
+   "raw-full vs planter-cj-cement-ribbed-belly: no copy 6 {'photo': '02.jpg', 'inliers': 4, 'ncc_hf': 0.004, 'scale': 1.04}"
+  ],
+  "verdict": "no copy everywhere (max 7 inliers, NCC <= 0.015)"
+ },
+ "references": "no supplier image in either call; SKU photos read by eye only, in scratch",
+ "owner_sheet": "assets/renders/living-room/japandi/gate-2026-12-03/owner-sheet-gate-2026-12-03.jpg",
+ "note": "gate frame for the owner (brief ch. 1); stop after the gate; the plate waits for the owner's answer"
+}
