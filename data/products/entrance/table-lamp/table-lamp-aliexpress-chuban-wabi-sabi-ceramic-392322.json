@@ -15,7 +15,7 @@
     "rating": 5.0
   },
   "price": {
-    "cost": 118.99,
+    "cost": 119.09,
     "currency": "USD",
     "suggested_retail": null
   },
@@ -64,7 +64,19 @@
     "usage_rights": "unclear"
   },
   "style_scores": {
-    "boho": { "score": 6.0, "reason": "master-designer 2026-12-04 (כניסה): קרמיקת וואבי-סאבי, בלי קליעה." }, "japandi": { "score": 7.0, "reason": "master-designer 2026-12-04 (כניסה): בסיס חרס כהה #484238 ואהיל בד, וואבי ונמוך; נגד: CE לא מוצהר, והאהיל (פשתן או קפלים) לאמת." }, "nordic":{ "score": 6.0, "reason": "master-designer 2026-11-26: בסיס חרס מט כהה #484238 ואהיל בד; נגד: וואבי-סאבי כהה ורטרו." } },
+    "boho": {
+      "score": 6.0,
+      "reason": "master-designer 2026-12-04 (כניסה): קרמיקת וואבי-סאבי, בלי קליעה."
+    },
+    "japandi": {
+      "score": 7.0,
+      "reason": "master-designer 2026-12-04 (כניסה): בסיס חרס כהה #484238 ואהיל בד, וואבי ונמוך; נגד: CE לא מוצהר, והאהיל (פשתן או קפלים) לאמת."
+    },
+    "nordic": {
+      "score": 6.0,
+      "reason": "master-designer 2026-11-26: בסיס חרס מט כהה #484238 ואהיל בד; נגד: וואבי-סאבי כהה ורטרו."
+    }
+  },
   "options": {
     "axes": [
       {
@@ -174,7 +186,7 @@
           "other": "warm-light"
         },
         "price": {
-          "amount": 118.99,
+          "amount": 119.09,
           "currency": "USD"
         },
         "shipping_il": {
@@ -303,15 +315,21 @@
     "source": "api"
   },
   "status": "candidate",
-  "notes": "DRAFT from AliExpress DS API (2026-11-20, ae-round-1120): Filled 2026-11-20 by the sourcing session: colours measured from the in-room SKU photo (median-cut, studio background removed; QA re-reads under the scene light), dimensions from the not stated in listing (verify against the supplier's size chart), texture and visual weight from the reviewer's look at the photos. SKU 12000060174609910 (Lampshade Color: Black-S, Body Color: warm light, Color: Button switch, Voltage/Plug Type: 100V-240V EU Plug), stock 199, list price 237.98 USD. Package (not product): 40 x 50 x 60 cm, gross 5.000 kg. Shipping to IL: cheapest 0.0 USD China Post Air Parcel, 12-44 days (CPAP); fastest 84.81 USD AliExpress standard shipping, 16-26 days. Store: CHUBAN Lighting Store (id 1104646423, CN); ratings described 4.8 / communication 4.9 / shipping 4.9; product 5.0 stars, 1 reviews, 3 sold; AE category 39050506. Fit vs spec: house row 15 (blocking): base ribbed ceramic/travertine/walnut, cream linen or pleated shade, H45-55, shade 20-26, base up to 14, Israeli plug, CE. Pottery bases here are wider than 14 and the plug/CE are not declared: lighting from abroad stays research only (ג.3).",
+  "notes": "DRAFT from AliExpress DS API (2026-11-20, ae-round-1120): Filled 2026-11-20 by the sourcing session: colours measured from the in-room SKU photo (median-cut, studio background removed; QA re-reads under the scene light), dimensions from the not stated in listing (verify against the supplier's size chart), texture and visual weight from the reviewer's look at the photos. SKU 12000060174609910 (Lampshade Color: Black-S, Body Color: warm light, Color: Button switch, Voltage/Plug Type: 100V-240V EU Plug), stock 199, list price 237.98 USD. Package (not product): 40 x 50 x 60 cm, gross 5.000 kg. Shipping to IL: cheapest 0.0 USD China Post Air Parcel, 12-44 days (CPAP); fastest 84.81 USD AliExpress standard shipping, 16-26 days. Store: CHUBAN Lighting Store (id 1104646423, CN); ratings described 4.8 / communication 4.9 / shipping 4.9; product 5.0 stars, 1 reviews, 3 sold; AE category 39050506. Fit vs spec: house row 15 (blocking): base ribbed ceramic/travertine/walnut, cream linen or pleated shade, H45-55, shade 20-26, base up to 14, Israeli plug, CE. Pottery bases here are wider than 14 and the plug/CE are not declared: lighting from abroad stays research only (ג.3). | 2026-12-04 sourcing-agent, rooms-gaps round (data/leads/japandi-rooms-gaps-2026-12-04.json styles/japandi/0, the hero blocker): CE IS DECLARED. The listing's Certification attribute lists RoHS, CE, LVD, UL, EMC, CCC (re-read with a fresh product.get, 2026-12-04; seller claim, no document): the 'CE not declared' in the notes above and in the japandi score reason was a misread. ACTIVE: onSelling, stock 199 on the room SKU; the price rose from $118.99 to $119.09. SHIPPING to IL (re-quoted 2026-12-04): China Post Air Parcel $0.00, 12-43 days, tracked; fastest AliExpress standard shipping $84.93, 19-26 days. ECONOMICS (studio formula, default = the cheapest tracked method, $0): landed ILS 393.0, break-even ILS 519, 40% at ILS 939; band ILS 399-799: at ILS 799 31.4%. FB43: BUYABLE at ILS 939 (40%), above the band top; at ILS 799 it is the VR1 exception. The room SKU is the EU-plug SKU (100-240V). No seller contact (d.8).",
   "safety": {
-    "ce": null,
+    "ce": true,
     "ip_rating": null,
     "toy_standard": [],
-    "power": null,
-    "plug_type": null,
+    "power": "plug",
+    "plug_type": "EU",
     "voltage": "90-260V",
-    "certificates": [],
-    "source": "aliexpress.ds.product.get attributes"
+    "certificates": [
+      {
+        "name": "CE (seller attribute)",
+        "verified": false,
+        "source": "seller-claim"
+      }
+    ],
+    "source": "aliexpress.ds.product.get attributes (Certification, re-read 2026-12-04)"
   }
 }
