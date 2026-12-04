@@ -60,17 +60,19 @@ const BIG = 'cushion:beige+60x60';
 const BLACK = 'cushion:black+45x45';
 
 describe('option picker', () => {
-  it("starts on the room's option: a colour fieldset with swatches, and a select for a long list", () => {
+  it("starts on the room's option: a colour fieldset with swatches, and the sizes as chips (FB45)", () => {
     expect(defaultVariantId(p)).toBe(ROOM);
     const html = renderToString(h(OptionPicker, { p, value: defaultVariantId(p), onChange: () => {}, id: 'o' }));
     expect(html).toContain('<fieldset class="opt-axis"><legend class="opt-legend">צבע: <span class="opt-current">בז\'</span></legend>');
     expect(html).toMatch(/<input type="radio" name="o-color" value="beige" checked/);
     expect(html).toContain('class="opt-values is-swatches"');
-    expect(html).toContain('<label class="opt-legend" for="o-size">מידה</label>');
-    // sizes that do not exist in beige are disabled, the room's is selected
-    expect(html).toContain('<option value="50x50" disabled>50×50 ס&quot;מ (לא זמין בבחירה הזו)</option>');
-    expect(html).toContain('<option value="60x60">60×60 ס&quot;מ</option>');
-    expect(html).toContain('<option selected value="45x45">');
+    expect(html).toContain('<legend class="opt-legend">מידה: <span class="opt-current">45×45 ס&quot;מ</span></legend>');
+    // sizes that do not exist in beige are disabled, with the reason; the room's is selected (FB45: chips up to 14 sizes)
+    expect(html).toContain('<input type="radio" name="o-size" value="50x50" disabled/>');
+    expect(html).toContain('<span class="sr-only"> (לא קיים בשילוב הזה)</span>');
+    expect(html).toContain('<p class="opt-why" id="o-size-why">בקו חוצה: לא קיים בשילוב הזה</p>');
+    expect(html).toMatch(/<input type="radio" name="o-size" value="60x60"\/>/);
+    expect(html).toMatch(/<input type="radio" name="o-size" value="45x45" checked\/>/);
     expect(html).not.toContain('חזרה לאפשרות שבחדר');
   });
 

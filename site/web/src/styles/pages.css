@@ -542,7 +542,8 @@ legend {
   color: var(--ink-2);
   cursor: not-allowed;
 }
-.opt-value.is-off .opt-text {
+/* FB45: a value that does not exist with the choices above it is struck through; one out of stock says "אזל" */
+.opt-value.is-none .opt-text {
   text-decoration: line-through;
 }
 .opt-swatch {
@@ -590,6 +591,180 @@ legend {
 }
 .opt-room-note {
   margin: 0;
+}
+/* FB45: an axis of one value (a plain line), the reason under an axis, the "אזל" tag, a colour's own picture */
+.opt-fixed {
+  margin: 0;
+  font-size: 15px;
+}
+.opt-why {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.opt-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  padding: 1px 6px;
+  border-radius: var(--radius);
+  background: var(--paper-2);
+}
+.opt-swatch.has-pic {
+  overflow: hidden;
+  display: inline-block;
+}
+.opt-swatch.has-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- FB45: the size guide (text and layout only) ---------- */
+.size-guide {
+  display: grid;
+  gap: 10px;
+}
+.fit-box {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.fit-hint {
+  margin: 0;
+  font-size: 15px;
+}
+.panel-calc {
+  display: grid;
+  gap: 8px;
+}
+.panel-calc .calc-label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 120px);
+  align-items: center;
+  justify-content: start;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.panel-calc input {
+  min-height: 44px;
+  width: 100%;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.panel-calc input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.panel-calc .calc-out,
+.panel-calc .link-btn {
+  margin: 0;
+}
+.panel-calc .calc-out {
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.panel-calc .link-btn {
+  justify-self: start;
+  min-height: 44px;
+}
+.guide summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+}
+.guide summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.guide-list {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+}
+.guide-p {
+  margin: 8px 0;
+  font-size: 15px;
+}
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.guide-table th,
+.guide-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+.guide-table th {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.guide-table tr.is-here td {
+  background: rgba(184, 149, 90, 0.12);
+  font-weight: 600;
+}
+.here-tag {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+/* ---------- FB45 (FB43): a tour room's "coming soon" product ---------- */
+.soon-media {
+  display: grid;
+  gap: 16px;
+}
+.soon-media figure {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.soon-room img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+}
+.soon-still .sprite {
+  width: min(100%, 320px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  background: #f1e8dc;
+}
+.soon-badge {
+  margin: 0;
+  justify-self: start;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(184, 149, 90, 0.16);
+  color: var(--ink);
+  font: 600 var(--t-run) var(--f-text);
+}
+@media (max-width: 719px) {
+  .soon-media figcaption {
+    padding-inline: var(--gutter);
+  }
 }
 
 /* ---------- standards and safety (D9) ---------- */

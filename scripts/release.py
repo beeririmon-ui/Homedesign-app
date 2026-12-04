@@ -17,7 +17,8 @@ What a run does, in order, and it stops with a clear error at the first failure:
   3. the admin page: python3.12 studio/build.py --offline (never downloads), its send and remove list read back.
   4. the scan, over the three builds: supplier hosts, supplier image bytes, keys, the owner's PII; and in the share
      build (MOCK14, SHARE-L1) a supplier's name or a listing's number anywhere in its text (its card ids are aliases).
-  5. the tests: vitest, and the e2e of the tour (mock13, mock7). A known flake is reported as known, not as a failure.
+  5. the tests: vitest, and the e2e of the tour (mock13, mock7) and of the product page (pdp, FB45). A known flake is
+     reported as known, not as a failure.
   6. the plan: each build against its last published listing (sha256 per path), written to
      site/.generated/release-plan.json only when all of the above passed, and a short table.
 
@@ -69,7 +70,7 @@ PUBLISH_FILES, PUBLISH_BYTES, VERSION_FILES = 255, 64 * 1024 * 1024, 511
 LATER = re.compile(r"^media/tour/route/leg(?:[2-9]|\d\d+)\.")  # the heavy route legs go in the last publish
 
 # ---------- the tests ----------
-E2E_SPECS = ["e2e/mock13.spec.ts", "e2e/mock7.spec.ts"]
+E2E_SPECS = ["e2e/mock13.spec.ts", "e2e/mock7.spec.ts", "e2e/pdp.spec.ts"]  # FB45: the product page, from the tour and back
 KNOWN_FLAKES = [  # status/backlog-low.md: a failure here is reported as known, never as a pass or a block
     {"id": "MOCK11-L1", "file": "mock7.spec.ts", "title": re.compile(r"^FB20, the 3D wheel: the throw on a ring"),
      "why": "the reveal in the 3D wheel counts too few frames on a loaded machine (2026-11-27)"},

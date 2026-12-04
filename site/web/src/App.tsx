@@ -19,6 +19,8 @@ const MockPay = lazyPage('mock-pay', () => import('./pages/MockPay').then((m) =>
 const Legal = lazyPage('legal', () => import('./pages/Legal').then((m) => m.Legal));
 // MOCK1: the wow-tour mock-up, a chunk of its own, behind HD_PUBLIC=0 (__TOUR__ folds the import away in a public build)
 const Tour = typeof __TOUR__ !== 'undefined' && __TOUR__ ? lazyPage('tour', () => import('./tour/TourPage').then((m) => m.TourPage)) : null;
+// FB45 (FB43): a tour room's "coming soon" product, behind the same flag (it reads the tour's data)
+const Soon = typeof __TOUR__ !== 'undefined' && __TOUR__ ? lazyPage('soon', () => import('./pages/Soon').then((m) => m.Soon)) : null;
 
 /** MOCK13 (FB34): the share build's closed shop */
 function ShopSoon() {
@@ -43,7 +45,7 @@ export function Page({ route }: { route: Route }) {
     case 'product': {
       // S7: /p/<public id>/ (an old address by card id moves there by dist/_redirects, 301)
       const hit = productBySegment(route.id);
-      return hit ? <Product p={hit.product} /> : <NotFound />;
+      return hit ? <Product p={hit.product} variant={route.v ?? null} /> : <NotFound />;
     }
     case 'cart':
       return SHARE ? <ShopSoon /> : <CartPage />;
@@ -57,6 +59,8 @@ export function Page({ route }: { route: Route }) {
       return <Legal page={route.page} />;
     case 'tour':
       return Tour ? <Tour /> : <NotFound />;
+    case 'soon':
+      return Soon ? <Soon room={route.room} slot={route.slot} pos={route.pos} /> : <NotFound />;
     default:
       return <NotFound />;
   }

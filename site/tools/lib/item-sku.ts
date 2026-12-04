@@ -1,0 +1,44 @@
+/**
+ * FB45 (2026-12-04, briefs/site-pdp-options-2026-12-04.md, item 5): which of its card's options a product in a tour
+ * room is, so the wheel's link opens the product's page on that very SKU. The same reading as tools/make-tour-room.ts
+ * `itemOf` (MOCK13.1), kept apart so the tour's build (cached by a stamp of its own file) is not rebuilt for it: each
+ * choice of the card is read from the product's name where it says it (`planter-…-beige-medium`, `…-15` for `15cm`),
+ * else the card's option in the room (`in_room`, else `default_sku`).
+ */
+export type ItemCardOptions = {
+  axes?: { id: string; values: { id: string }[] }[];
+  skus?: { id: string; values: Record<string, string>; in_room?: boolean }[];
+  default_sku?: string;
+};
+
+const words = (x: string): string[] =>
+  x
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+/** a word of a value is in the name as itself, or as a number with its unit (`15` in the name for `15cm`, and back) */
+const sameWord = (w: string, t: string): boolean => {
+  if (w === t) return true;
+  if (!/^\d/.test(w) || !/^\d/.test(t)) return false;
+  const [a, b] = w.length < t.length ? [w, t] : [t, w];
+  return b.startsWith(a) && /^[a-z]+$/.test(b.slice(a.length));
+};
+const inName = (name: Set<string>, v: string): boolean => words(v).every((t) => [...name].some((w) => sameWord(w, t)));
+
+/** the supplier SKU a product (its render folder's name) is of its card; null when the card has no options */
+export function itemSku(o: ItemCardOptions | undefined, product: string): string | null {
+  const skus = o?.skus ?? [];
+  if (!o || skus.length < 2) return null;
+  const inRoom = skus.filter((k) => k.in_room);
+  const home = inRoom.length === 1 ? inRoom[0]! : (skus.find((k) => k.id === o.default_sku) ?? null);
+  const name = new Set(words(product));
+  const values: Record<string, string> = {};
+  for (const a of o.axes ?? []) {
+    const hit = a.values.map((v) => v.id).filter((v) => inName(name, v));
+    const most = Math.max(0, ...hit.map((v) => words(v).length));
+    const best = hit.filter((v) => words(v).length === most);
+    const v = best.length === 1 ? best[0] : home?.values[a.id];
+    if (v) values[a.id] = v;
+  }
+  return skus.find((k) => Object.entries(k.values).every(([a, v]) => values[a] === v))?.id ?? home?.id ?? null;
+}

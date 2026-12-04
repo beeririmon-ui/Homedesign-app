@@ -2,7 +2,8 @@ import { shopPath } from '@hd/shared/product-url';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Pack, PublicProduct } from '@hd/shared';
 import { packLabelHe } from '@hd/shared/packs';
-import { catalog, product, slotOf } from '../catalog';
+import { catalog, product, slotOf, optionImage as optionPhoto } from '../catalog';
+import { mediaUrl } from '../media';
 import { Price, galleryImages, optionImage } from '../components/Media';
 import { ProductGallery } from '../components/ProductGallery';
 import { SHARE, SHOP_SOON_HE } from '../share';
@@ -15,10 +16,23 @@ import { OptionPicker } from '../components/OptionPicker';
 import { Waitlist } from '../components/Waitlist';
 import { defaultVariantId, variantPackPrice, variantView } from '../variants';
 import { knownValues, visibleNotes } from './productNotes';
+import { fitKind, piecesPerUnit, skuSize } from '../pdp/axes';
+import { pickerOptionsOf, variantFromKey } from '../pdp/options';
+import { SizeGuide } from '../pdp/SizeGuide';
+import { tourTicket, type TourTicket } from '../tour/back';
 
 const WALK = ['hall', 'living-room', 'dining-room', 'work', 'corridor', 'boy', 'girl', 'bath', 'master'];
 
-export function Product({ p }: { p: PublicProduct }) {
+/** FB45: a colour's swatch shows the option's own picture (the supplier's, where this build ships it) */
+const swatchOf =
+  (p: PublicProduct) =>
+  (i: number): string | null => {
+    const f = optionPhoto(p.id, i);
+    return f ? mediaUrl(f.src, undefined, 'webp') : null;
+  };
+
+/** `variant`: the SKU a link names (`?v=`, the tour's wheel); the page opens on the room's and takes it once hydrated */
+export function Product({ p, variant }: { p: PublicProduct; variant?: string | null }) {
   const [qty, setQty] = useState(1);
   // P1: the set is the default; a single piece is the other choice (only for products sold as a set)
   const [pack, setPack] = useState<Pack>('set');
@@ -32,6 +46,14 @@ export function Product({ p }: { p: PublicProduct }) {
     shownId.current = p.id;
     setVariantId(defaultVariantId(p));
   }, [p.id]);
+  // FB45: the SKU a link names, after hydration (the prerendered page is the room's option, as the server has it)
+  useEffect(() => {
+    const id = variantFromKey(p, variant);
+    if (id) setVariantId(id);
+  }, [p.id, variant]);
+  // FB45: came from the tour: "חזרה לחדר" goes back to its frame and choice (read in the browser: the page is prerendered)
+  const [back, setBack] = useState<TourTicket | null>(null);
+  useEffect(() => setBack(tourTicket()), [p.id]);
   const v = variantView(p, variantId) ?? variantView(p)!;
   const price = variantPackPrice(v, pack);
   const estimated = pack === 'unit' && v.unit_price_estimated;
@@ -41,6 +63,13 @@ export function Product({ p }: { p: PublicProduct }) {
   const materials = knownValues(p.materials_he);
   const notes = visibleNotes(p.notes_he, images.length > 0);
   const dims = [p.dimensions_cm.width, p.dimensions_cm.depth, p.dimensions_cm.height].filter((x): x is number => typeof x === 'number');
+  // FB45: the chosen SKU's own size (its values say it), the size guide of its kind, and the pieces in one sale unit
+  const po = pickerOptionsOf(p);
+  const sku = po?.skus.find((s) => s.variant_id === v.variant_id) ?? null;
+  const size = po && sku ? skuSize(po, sku) : null;
+  const kind = fitKind(p);
+  const pieces = piecesPerUnit(po, sku, p.name_he);
+  const buyable = !SHARE && p.availability.status === 'available' && v.available;
   // §9.1, the phone: the paper band with "הוספה לסל" appears once the page's own button has left the screen
   const buy = useRef<HTMLDivElement>(null);
   const [barOn, setBarOn] = useState(false);
@@ -66,6 +95,16 @@ export function Product({ p }: { p: PublicProduct }) {
     pendingOpen.value = { slot: where.slot.id, option: where.option.position };
     navigate(`/rooms/${where.room.id}/`);
   };
+  // FB45: back to the tour's frame, on the choice the visitor left it with (tour/back.ts; the tour takes the ticket)
+  const toRoom = back ? (
+    <button type="button" class="btn btn-ghost" onClick={() => navigate('/tour/')} data-back={back.room}>
+      חזרה לחדר
+    </button>
+  ) : (
+    <button type="button" class="btn btn-ghost" onClick={showInRoom}>
+      הצגה בחדר
+    </button>
+  );
   return (
     <div class="wrap page">
       <nav class="crumbs" aria-label="פירורי לחם">
@@ -108,7 +147,7 @@ export function Product({ p }: { p: PublicProduct }) {
             <span class="small muted">כולל מע״מ</span>
           </div>
           <p class="lede">{p.description_he}</p>
-          <OptionPicker p={p} value={v.variant_id} onChange={setVariantId} id={`opt-${p.id}`} />
+          <OptionPicker p={p} value={v.variant_id} onChange={setVariantId} id={`opt-${p.id}`} imageOf={swatchOf(p)} />
           <PackPicker
             p={p}
             value={pack}
@@ -116,6 +155,9 @@ export function Product({ p }: { p: PublicProduct }) {
             id={`pack-${p.id}`}
             prices={{ set: v.price_agorot, unit: v.unit_price_agorot, unitEstimated: v.unit_price_estimated }}
           />
+          {kind ? (
+            <SizeGuide kind={kind} size={size} pieces={pieces} onQty={buyable ? (n) => setQty(Math.min(20, Math.max(1, n))) : undefined} id={`fit-${p.id}`} />
+          ) : null}
           {/* §9.1: the other variations of this place in the room, as small credits with their studio picture */}
           <section class="slot-more" aria-labelledby={`more-${p.id}`}>
             <h2 id={`more-${p.id}`}>עוד בעמדה הזו</h2>
@@ -155,12 +197,29 @@ export function Product({ p }: { p: PublicProduct }) {
                 <dd>{materials.join(', ')}</dd>
               </>
             ) : null}
-            {dims.length ? (
+            {size ? (
+              // FB45: the chosen option's own size, as its values say it
+              <>
+                <dt>מידות</dt>
+                <dd data-size>
+                  {size.text}
+                  {kind === 'curtain' && pieces === 2 ? ', זוג יריעות' : ''} (לפי הספק)
+                </dd>
+              </>
+            ) : dims.length ? (
               <>
                 <dt>מידות</dt>
                 <dd>
                   {dims.join(' × ')} ס"מ (לפי הספק{v.in_room ? '' : ', של האפשרות שבחדר'})
                 </dd>
+              </>
+            ) : null}
+            {po && p.availability.status === 'available' ? (
+              // FB45: the chosen option's stock at the supplier (the page never says a number); a product not sold now
+              // says why below, never "in stock"
+              <>
+                <dt>מלאי</dt>
+                <dd data-stock={v.available ? 'in' : 'out'}>{v.available ? 'במלאי אצל הספק' : 'אזל אצל הספק'}</dd>
               </>
             ) : null}
             {v.shipping_days ? (
@@ -184,17 +243,13 @@ export function Product({ p }: { p: PublicProduct }) {
             // MOCK13 (FB34): the share build's shop is closed; the price is shown, and where the cart would be, this
             <div class="buy-row">
               <p class="shop-soon">{SHOP_SOON_HE}</p>
-              <button type="button" class="btn btn-ghost" onClick={showInRoom}>
-                הצגה בחדר
-              </button>
+              {toRoom}
             </div>
           ) : p.availability.status !== 'available' ? (
             // PRE1 (NL2, AU2, R6Q2): no cart button; the reason in the customer's words and the waiting list
             <div class="buy-row">
               <Waitlist product_id={p.id} id={`wl-${p.id}`} />
-              <button type="button" class="btn btn-ghost" onClick={showInRoom}>
-                הצגה בחדר
-              </button>
+              {toRoom}
             </div>
           ) : (
             <div class="buy-row" ref={buy}>
@@ -212,9 +267,7 @@ export function Product({ p }: { p: PublicProduct }) {
               <button type="button" class="btn btn-primary" disabled={cartBusy.value || !v.available} onClick={add}>
                 {!v.available ? 'אזל אצל הספק' : added ? 'נוסף לסל' : 'הוספה לסל'}
               </button>
-              <button type="button" class="btn btn-ghost" onClick={showInRoom}>
-                הצגה בחדר
-              </button>
+              {toRoom}
             </div>
           )}
           <p class="small muted">

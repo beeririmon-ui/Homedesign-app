@@ -15,6 +15,7 @@
  * chosen).
  */
 import json from '@generated/tour.living-room.warm-modern.json';
+import skusJson from '@generated/tour-skus.json';
 import masterJson from '@generated/tour.master.warm-modern.json';
 import masterMb1Json from '@generated/tour.master-mb1.warm-modern.json';
 import bathJson from '@generated/tour.bath.warm-modern.json';
@@ -124,7 +125,10 @@ export type TourSlot = {
    *  cart; `label_he` is read in the price's place, `why_he` in the product's panel */
   sale?: SaleHold;
 };
-export type SaleHold = { state: 'blocked' | 'notify'; label_he: string; why_he: string };
+/** FB45 (FB43, 2026-12-03): `soon`, a placeholder of the studio's (the new living rooms' rug, rendered to the style's
+ *  Bible with no supplier's SKU): "בקרוב, ממבחר החנויות השותפות", no price, no cart, and a page of its own
+ *  (pages/Soon.tsx). An option of such a slot that has a product (a partner's rug, later) is that product. */
+export type SaleHold = { state: 'blocked' | 'notify' | 'soon'; label_he: string; why_he: string };
 export type TourCamera = {
   frame: Box;
   u0: number;
@@ -316,6 +320,9 @@ export const layerUrl = (slot: TourSlot, position: number, kind: 'product' | 'sh
   mediaUrl(`${slot.src}/${kind === 'shadow' ? (slot.shadows?.[position - 1] ?? position) : position}.${kind}`, width, 'webp');
 /** the wheel's card of an option: the product on its own (MOCK2); MOCK4: a room's sheet, where its cards are one file */
 export const cardUrl = (o: TourOption): string => mediaUrl(o.card.src);
+/** FB45: the shop's variant of a frame's option, when it is a SKU of a product with options (tools/make-tour-skus.ts) */
+const SKUS = skusJson as unknown as Record<string, Record<string, Record<string, string>>>;
+export const skuOf = (room: string, slot: string, pos: number): string | null => SKUS[room]?.[slot]?.[String(pos)] ?? null;
 /** FB20: a card's file (the wheel's card may be the option's studio picture) */
 export const cardFileUrl = (c: TourCard): string => mediaUrl(c.src);
 /** MOCK4: an atlas page's file at a width */

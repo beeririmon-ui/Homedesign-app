@@ -17,7 +17,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { CatalogSlot } from '@hd/shared';
 import { formatIls } from '@hd/shared/money';
-import { shopPath } from '@hd/shared/product-url';
 import '../styles/tour.css';
 import '../styles/route.css';
 import { clampCam, coverSize, frameToScreen, screenToFrame } from '../engine/camera';
@@ -50,6 +49,7 @@ import {
   roomHeld,
   saleLine,
   setRoom,
+  skuOf,
   tour,
   type GroupId,
   type HouseId,
@@ -78,6 +78,8 @@ import {
   type LegVideo,
 } from './route';
 import { RouteBanner } from './RouteBanner';
+import { leaveTour, selectionBack, takeTicket } from './back';
+import { productHref } from '../pdp/options';
 import { SHARE } from '../share';
 import { TOUR_STYLE, StyleMenu, coverPoint, frameFile, styleClip, styleOf, styleTransition, type StyleEntry } from './styles';
 import type { TourEngine } from './engine';
@@ -310,7 +312,9 @@ const wheelSlot = (s: TourSlot): CatalogSlot =>
     on_hold: null,
     options: s.options.map((o) => ({ position: o.position, product_id: null, placeholder: false, label_he: nameHe(s, o), is_default: o.position === 1 })),
   }) as unknown as CatalogSlot;
-function wheelHouse(s: TourSlot): House {
+/** FB45: the visitor follows option `pos` of the open slot to its page (the tour leaves a ticket to come back by) */
+type Leave = (pos: number, product: string | null) => void;
+function wheelHouse(s: TourSlot, leave?: Leave): House {
   return {
     style: WM,
     name_he: tour.name_he,
@@ -337,8 +341,21 @@ function wheelHouse(s: TourSlot): House {
     cardGround: s.ground,
     info: (pos) => {
       const o = s.options[pos - 1]!;
-      // the product's own page, when the shop has one
-      const page = o.product_id && product(o.product_id) ? shopPath(o.product_id) : null;
+      // the product's own page, when the shop has one; FB45: on the very SKU the option shows (tools/make-tour-skus.ts)
+      const page = o.product_id && product(o.product_id) ? productHref(o.product_id, skuOf(tour.room, s.id, pos)) : null;
+      // FB45 (FB43): a placeholder of the studio's: "בקרוב, ממבחר החנויות השותפות", no price, no cart, and its own page
+      if (s.sale?.state === 'soon')
+        return (
+          <div class="tour-info tour-held" key={pos} data-sale="soon">
+            <p class="specs">
+              <span class="held">{s.sale.label_he}</span>
+              <span class="small">{s.sale.why_he}</span>
+              <a href={`/soon/${tour.room}/${s.id}/${pos}/`} onClick={() => leave?.(pos, null)}>
+                לעמוד המוצר
+              </a>
+            </p>
+          </div>
+        );
       // MOCK6, the safety rule: the line, why, and for a toy waiting for EN 71 the waiting list (PRE1: its offer shows
       // once an email provider sends it, S18; until then the line alone)
       if (s.sale)
@@ -357,7 +374,11 @@ function wheelHouse(s: TourSlot): House {
         <p class="specs tour-info" key={pos}>
           {o.price_agorot && o.available ? <Price agorot={o.price_agorot} provisional={o.price_provisional} /> : o.set ? null : <span>{priceHe(s, o)}</span>}
           {o.contents_he ? <span class="tour-contents">{o.contents_he}</span> : null}
-          {page ? <a href={page}>לעמוד המוצר</a> : null}
+          {page ? (
+            <a href={page} onClick={() => leave?.(pos, o.product_id)}>
+              לעמוד המוצר
+            </a>
+          ) : null}
         </p>
       );
     },
@@ -875,9 +896,12 @@ export function TourPage() {
       const c = canvas.current;
       if (!c) return null;
       mod.current = m;
+      // FB45: back from a product's page: the frame the visitor left, on the choice they left it with (tour/back.ts)
+      const ticket = takeTicket();
+      const back = ticket && (ROOM_IDS as readonly string[]).includes(ticket.room) ? (ticket.room as RoomId) : null;
       // MOCK4: ?skip=1&room=…: the tour starts in that room (the tests and the evidence)
-      const first = live.current.cfg.skip ? live.current.cfg.room : 'living-room';
-      if (first !== tour.room) {
+      const first = back ?? (live.current.cfg.skip ? live.current.cfg.room : 'living-room');
+      if (first !== tour.room || first !== live.current.room) {
         setRoom(first);
         setRoomUi(first);
       }
@@ -897,7 +921,12 @@ export function TourPage() {
       window.__hdTour = e;
       window.__hdTourFx = { ...m, ui };
       e.observe();
-      const { skip, way } = live.current.cfg;
+      if (back && ticket) {
+        e.selection = selectionBack(tour.slots, ticket.sel);
+        setSel({ ...e.selection });
+      }
+      const way = live.current.cfg.way;
+      const skip = live.current.cfg.skip || !!back;
       // MOCK4: the door is the arrival's first frame (DOOR2), in the page over the room; the engine draws no door
       e.d.doorAmt = 0;
       e.doorCu = DOOR_CU;
@@ -3325,7 +3354,9 @@ export function TourPage() {
 
           {open && Wheel ? (
             <Wheel
-              house={wheelHouse(open.slot)}
+              house={wheelHouse(open.slot, (pos, pid) =>
+                leaveTour({ room: tour.room, sel: { ...(engine.current?.selection ?? sel), [open.slot.id]: pos }, slot: open.slot.id, product: pid }),
+              )}
               slot={wheelSlot(open.slot)}
               roomId={tour.room}
               initial={sel[open.slot.id] ?? 1}

@@ -79,6 +79,9 @@ export function headFor(route: Route): Head {
   // MOCK1: the tour's door, a mock-up behind the flag, never indexed (a public build folds this away: it has no such page)
   if (typeof __TOUR__ !== 'undefined' && __TOUR__ && route.name === 'tour')
     return { title: `סיור בבית · ${SITE}`, description: '', canonical, jsonLd: [], noindex: true };
+  // FB45 (FB43): a tour room's "coming soon" product, behind the same flag, never indexed
+  if (typeof __TOUR__ !== 'undefined' && __TOUR__ && route.name === 'soon')
+    return { title: `בקרוב · ${SITE}`, description: '', canonical, jsonLd: [], noindex: true };
   switch (route.name) {
     case 'home':
       return {

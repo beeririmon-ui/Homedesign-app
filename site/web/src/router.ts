@@ -81,7 +81,10 @@ export function onLinkClick(e: MouseEvent): void {
 export type Route =
   | { name: 'home' }
   | { name: 'room'; room: string; slot?: string; option?: number; style?: string }
-  | { name: 'product'; id: string }
+  /** FB45: `v`, the SKU's values (`?v=`): the tour's wheel opens the page on the option it shows */
+  | { name: 'product'; id: string; v?: string }
+  /** FB45 (FB43): a product of a tour's room that is "coming soon" (a placeholder: no price, no cart), behind HD_PUBLIC=0 */
+  | { name: 'soon'; room: string; slot: string; pos: number }
   | { name: 'cart' }
   | { name: 'checkout'; failed: boolean }
   | { name: 'order'; id: string }
@@ -108,8 +111,13 @@ export function match(full: string): Route {
       style: style && /^[a-z-]+$/.test(style) ? style : undefined,
     };
   }
-  if (seg[0] === 'p' && seg[1]) return { name: 'product', id: seg[1] };
+  if (seg[0] === 'p' && seg[1]) {
+    const v = q.get('v');
+    return v && /^[A-Za-z0-9._+ -]{1,200}$/.test(v) ? { name: 'product', id: seg[1], v } : { name: 'product', id: seg[1] };
+  }
   if (TOUR && seg[0] === 'tour' && seg.length === 1) return { name: 'tour' };
+  if (TOUR && seg[0] === 'soon' && seg.length === 4 && /^[a-z0-9-]+$/.test(seg[1]!) && /^[a-z0-9-]+$/.test(seg[2]!) && /^\d{1,2}$/.test(seg[3]!))
+    return { name: 'soon', room: seg[1]!, slot: seg[2]!, pos: Number(seg[3]) };
   if (seg[0] === 'cart') return { name: 'cart' };
   if (seg[0] === 'checkout') return { name: 'checkout', failed: q.has('failed') || q.has('canceled') };
   if (seg[0] === 'order' && seg[1]) return { name: 'order', id: seg[1] };
