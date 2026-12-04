@@ -157,7 +157,10 @@ def main(m0j, edit_p, crop, seg_p, product, card_h, out):
     Yn = cv2.cvtColor(novase, cv2.COLOR_RGB2GRAY).astype(np.float32) + 1
     r = np.clip(cv2.GaussianBlur(Ye, (0, 0), 2.5) / cv2.GaussianBlur(Yn, (0, 0), 2.5), 0.35, 1.0)
     dist = cv2.distanceTransform((~body).astype(np.uint8), cv2.DIST_L2, 5)
-    z = (dist <= 50) & ~SP.dil(body, 1) & (np.arange(h)[:, None] >= mouth)
+    # the contact shadow on the ledge only (from 15 px above the body's foot): beside the body the window is the hero's in the base,
+    # and the edit's glass there is the older stack's, so a ratio there is texture, not shadow
+    foot = int(np.nonzero(body)[0].max())
+    z = (dist <= 50) & ~SP.dil(body, 1) & (np.arange(h)[:, None] >= foot - 15)
     f = np.clip(1.0 - (dist / 50 - 0.75) / 0.25, 0, 1)
     sh = np.ones((h, w), np.float32)
     sh[z] = (1 - f[z]) + f[z] * r[z]

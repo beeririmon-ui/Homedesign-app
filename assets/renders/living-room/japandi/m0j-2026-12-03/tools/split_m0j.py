@@ -2,7 +2,7 @@
 """split_m0j.py: the M0-J layers from ONE photograph, the M0-N way (render-agent, 2026-12-04). 0 tokens.
   python3.12 -I -B split_m0j.py <prep_dir> <masks.npz> <out_dir(repo m0j folder)>
 Inputs (prep_m0j.py): hero-graded.png (H) and plate-graded.png (P, registered to H, graded the same).
- 1. the base: P relit to H's light at a large scale (40 px, room pixels only, ratio clipped 0.3..6: the plate is the dark empty room,
+ 1. the base: P relit to H's light at a large scale; in the window (glass, courtyard, the reflection) H itself (40 px, room pixels only, ratio clipped 0.3..6: the plate is the dark empty room,
     the hero has every lamp on, so the ratio is far above M0-N's 0.7..1.4). The lamps' broad wash lives in this base; their light layers
     keep the local pools and cones (step 3). The lantern's reflection in the glass is cut WITH the pendant layer. The UNLIT plate (P itself) is kept as the empty-room state of the tour (brief ch. 11).
  2. every product = H's pixels in its mask + a 3 px fringe of H's room, straight alpha; its shadow = H over the relit base where darker,
@@ -117,6 +117,12 @@ def main(prep, masks_p, out):
     wbig = room.astype(np.float32)
     Rbig = np.clip(nblur(H, wbig, 40.0) / np.maximum(nblur(P, wbig, 40.0), 1e-3), 0.3, 6.0)
     B = np.clip(P * Rbig, 0, 1)
+    # the window (glass, courtyard, the lantern's reflection) is the HERO's in the base: the hero re-drew the courtyard (another tree,
+    # other stones, the mullion 10-20 px off), so H over the relit plate there turned the hero's branches and frame lines into
+    # "light" and "shadow" (double images round the lantern). With the hero in the base there, no light or shadow is taken there.
+    win = (dil(Mall["glass"], 6) | dil(Mall["ghost"], 4)) & ~dil(anyp, 1)
+    wf = cv2.GaussianBlur(win.astype(np.float32), (0, 0), 3.0)[..., None]
+    B = B * (1 - wf) + H * wf
     wroom = room.astype(np.float32)
     near = dil(anyp, 40)
     den_s = cv2.GaussianBlur(wroom, (0, 0), 3.0)

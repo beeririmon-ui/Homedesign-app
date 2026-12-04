@@ -93,7 +93,7 @@
    "layer": "layers/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
    "shadow": "shadows/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
    "alpha_px": 98167,
-   "shadow_px": 18035,
+   "shadow_px": 16384,
    "bbox_px": [
     624,
     219,
@@ -143,7 +143,7 @@
    ],
    "sold": "yes, to price",
    "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
-   "note": "down light only: the model's upward cones taken out of the hero in code (fix_light_m0j.py)"
+   "note": "down light only: the model's upward cones taken out of the hero in code (fix_light_m0j.py); scaled to the card in code (refit-m0j.json), the old footprint filled from the frame round it"
   },
   {
    "slot": "vase",
@@ -154,7 +154,7 @@
    "layer": "layers/vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
    "shadow": "shadows/vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
    "alpha_px": 20696,
-   "shadow_px": 5275,
+   "shadow_px": 2597,
    "bbox_px": [
     536,
     833,
@@ -213,7 +213,7 @@
    "default": true,
    "layer": "layers/planter/planter-cj-cement-ribbed-belly.png",
    "shadow": "shadows/planter/planter-cj-cement-ribbed-belly.png",
-   "alpha_px": 122642,
+   "alpha_px": 133204,
    "shadow_px": 64221,
    "bbox_px": [
     2314,
@@ -223,7 +223,7 @@
    ],
    "sold": "yes (ILS 229)",
    "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
-   "note": "with the olive (filler); the wall seen between its leaves comes with the layer"
+   "note": "with the olive (filler); the wall seen between its leaves comes with the layer; scaled to the card in code (refit-m0j.json), the old footprint filled from the frame round it"
   },
   {
    "slot": "fixed-furniture",
@@ -373,8 +373,8 @@
    "default": true,
    "layer": "layers/pendant/ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40.png",
    "shadow": "shadows/pendant/ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40.png",
-   "alpha_px": 50372,
-   "shadow_px": 11221,
+   "alpha_px": 50444,
+   "shadow_px": 8178,
    "bbox_px": [
     72,
     0,
@@ -383,7 +383,7 @@
    ],
    "sold": "on condition: the E27 kit (step 0)",
    "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
-   "note": "the flat oval rice-paper lantern, its black cord, and its reflection in the glass (cut with it)"
+   "note": "the flat oval rice-paper lantern, its black cord, and its reflection in the glass (cut with it); scaled to the card in code (refit-m0j.json), the old footprint filled from the frame round it"
   }
  ],
  "light": [
@@ -394,7 +394,7 @@
    "lamps": [
     "pendant"
    ],
-   "px": 327092,
+   "px": 309072,
    "reach_px": 260
   },
   {
@@ -471,5 +471,108 @@
   "checks": "../checks-m0j.json",
   "sheet": "../qa-sheet-m0j.jpg",
   "jobs": "../../../../../prompts/styles-hero-2026-12-03/jobs.json"
+ },
+ "refit": {
+  "file": "refit-m0j.json",
+  "tool": "tools/refit_m0j.py",
+  "rows": [
+   {
+    "slot": "pendant",
+    "segs": [
+     9
+    ],
+    "scale": 0.905,
+    "anchor": [
+     436,
+     671
+    ],
+    "why": "the shade drawn 236 x 128 px against the card 40 x 22 at its depth (3.41 m): 213 x 117 px (clay projection); +11 %",
+    "part_bbox_before": [
+     315,
+     664,
+     557,
+     805
+    ],
+    "part_bbox_after": [
+     327,
+     665,
+     546,
+     792
+    ]
+   },
+   {
+    "slot": "accent-sconces",
+    "segs": [
+     24
+    ],
+    "scale": 0.84,
+    "anchor": [
+     1098,
+     681
+    ],
+    "why": "the left cylinder drawn 70 px against 58.7 px for 16 cm (clay); +19 %; brief ch. 5: larger than the card is a failure",
+    "part_bbox_before": [
+     1075,
+     643,
+     1120,
+     719
+    ],
+    "part_bbox_after": [
+     1079,
+     649,
+     1117,
+     713
+    ]
+   },
+   {
+    "slot": "accent-sconces",
+    "segs": [
+     25
+    ],
+    "scale": 0.866,
+    "anchor": [
+     1695,
+     653
+    ],
+    "why": "the right cylinder drawn 74 px against 64.1 px (clay); +15 %",
+    "part_bbox_before": [
+     1670,
+     613,
+     1721,
+     693
+    ],
+    "part_bbox_after": [
+     1673,
+     618,
+     1718,
+     688
+    ]
+   },
+   {
+    "slot": "planter",
+    "segs": [
+     30,
+     21
+    ],
+    "scale": 0.895,
+    "anchor": [
+     2506,
+     1322
+    ],
+    "why": "the pot drawn 247 px wide against 221 px for 42 cm (clay); +12 %; scaled with its olive about the floor contact",
+    "part_bbox_before": [
+     2317,
+     616,
+     2659,
+     1325
+    ],
+    "part_bbox_after": [
+     2337,
+     690,
+     2643,
+     1325
+    ]
+   }
+  ]
  }
 }
