@@ -24,13 +24,19 @@
    "style": "japandi",
    "who": "the coordinator (FB46: the gate approved)",
    "allowance": "M0-J plate, hero, up to 3 group edits, the vase sample slot and the missing stills, up to approval 3; at most 5,240 more (the Japandi cap 6,040 less the 800 of the gate); the brief's estimate 3,700 in total"
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "who": "the coordinator (the fix round before approval 3: QA F1-F4 + the design review)",
+   "allowance": "at most 2,340 (the rest of the Japandi cap 6,040); expected about 800-1,200: F1 the floor lamp, one text-only edit (400); the courtyard, one edit (400); F2 one group edit (400) only if the walnut grain does not read at x1; everything else in code"
   }
  ],
  "estimate_tool": "var2_estimate_cost (2026-12-03): nano-banana-2 2K image-to-image 400; (2026-12-04): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error",
- "tokens_total": 3700,
+ "tokens_total": 4900,
  "by_style": {
-  "japandi": 3700,
+  "japandi": 4900,
   "mediterranean": 0,
   "modern-country": 0,
   "boho": 0
@@ -42,10 +48,11 @@
    "2 plate": 650,
    "3 hero": 650,
    "4 group edits": 1200,
-   "5 sample slot": 400
+   "5 sample slot": 400,
+   "6 fix1 (QA F1-F4 and the design review)": 1200
   }
  },
- "left_of_cap": 20270,
+ "left_of_cap": 19070,
  "jobs": [
   {
    "key": "jap-m0j-gate-ed6-e1-20261203",
@@ -232,6 +239,78 @@
    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-20b66b8d7b32ba153291077cf36a9511-0-1796393059344-a57c4cfa.jpg",
    "created_at": "2026-12-04T14:03:56Z",
    "verdict": "USED: the belly basket with its folded collar and loop handles, near its card proportions (body 236 x 181 px without handles against 222 x 199 for 38 x 34: h/w 0.77 vs 0.89, was 0.6); cut into the default basket layer (basket_m0j.py; 194 SIFT inliers, residual 0.71 px); RND2 0"
+  },
+  {
+   "key": "jap-m0j-fix1-f1-floor-lamp-20261204",
+   "date": "2026-12-04",
+   "style": "japandi",
+   "room": "living",
+   "frame": "M0-J, the platform crop (fix1)",
+   "slot": "floor-lamp",
+   "stage": "6 fix1 (QA F1-F4 and the design review)",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-04)",
+   "why": "QA F1: the frame drew another model (a ribbed paper tube on a short camera tripod); the sold WENYUN has three tall walnut legs that run up the outside of a plain white fabric tube. One text-only edit, the shape in words; the SKU photo is NOT an input",
+   "input": "crop 19307db3 (text only)",
+   "prompt_file": "assets/prompts/styles-hero-2026-12-03/jap-m0j-fix1-f1-floor-lamp.txt (sha256 dffe151e834bfb49...)",
+   "forecast": "Japandi 3700 + 400 = 4100 of 6040; this run 400 of 2340",
+   "state": "completed",
+   "pid": "1a32960e-3e68-43cc-9bd8-8c1f8a34e502",
+   "task_id": "025c7b82621559a1a410c7c3fbf76b4b",
+   "share": "https://www.var2.ai/image/1a32960e-3e68-43cc-9bd8-8c1f8a34e502",
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-025c7b82621559a1a410c7c3fbf76b4b-0-1796398033221-d868c23e.jpg",
+   "created_at": "2026-12-04T15:26:14Z",
+   "verdict": "USED: the WENYUN shape on the first try: a plain white fabric tube (no ribs, no fibres), three tall square walnut legs outside it, a black cord; the legs climbed 59 % of the tube (SKU 41 %), so their top 79 px were cut back in code to the SKU's proportion (fixF_lamp.py shorten_legs); registered 266 inliers, residual 0.65 px at x2; shade 111 x 366 px, lamp 581 px tall (clay 574 for 127 cm); the old tripod's footprint filled from the edit and toned to the frame round it (membrane ratio); RND2 0"
+  },
+  {
+   "key": "jap-m0j-fix1-f2-table-group-20261204",
+   "date": "2026-12-04",
+   "style": "japandi",
+   "room": "living",
+   "frame": "M0-J, the coffee-table crop (fix1)",
+   "slot": "tray + candle-holders + bowl",
+   "stage": "6 fix1 (QA F1-F4 and the design review)",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-04)",
+   "why": "QA F2: in code the three are now the cards sizes and the tray walnut-brown, but a black tray recoloured has no grain: the walnut grain does not read at x1 (the coordinators condition for this one edit). Text only, on the code-fixed crop: walnut grain and rim, iron plates on three ball feet without blue (M0J-L5), the bowls stepped foot and burnt grain without bronze (M0J-L4), sizes kept",
+   "input": "crop ec499cb9 (text only)",
+   "prompt_file": "assets/prompts/styles-hero-2026-12-03/jap-m0j-fix1-f2-table-group.txt (sha256 30ca873d30a657e7...)",
+   "forecast": "Japandi 4100 + 400 = 4500 of 6040; this run 800 of 2340 (the courtyard 400 still to come: 1200)",
+   "state": "completed",
+   "pid": "b615bcc8-b62b-43f4-a8eb-98593507f788",
+   "task_id": "ee3b26d8dd2299891993b61fccebbd26",
+   "share": "https://www.var2.ai/image/b615bcc8-b62b-43f4-a8eb-98593507f788",
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-ee3b26d8dd2299891993b61fccebbd26-0-1796399470170-36cc6d41.jpg",
+   "created_at": "2026-12-04T15:50:39Z",
+   "verdict": "USED: walnut grain and a raised rim on the tray, iron dishes on three ball feet, the bowl's stepped foot and burnt grain (no bronze); the edit re-grew the tray to 221.5 px and the plates to 71 px, so both were scaled back in code to the cards (tray x0.808 -> 179 px = 25.5 cm; plates x0.894 / x0.888 -> 63.5 px = 10.5 cm, 12 px = 2 cm apart); the bowl came back at 140 px (card 139); the plates' blue rim neutralised (116 px); RND2 0"
+  },
+  {
+   "key": "jap-m0j-fix1-courtyard-20261204",
+   "date": "2026-12-04",
+   "style": "japandi",
+   "room": "living",
+   "frame": "M0-J plate-PJ, the window crop (fix1)",
+   "slot": null,
+   "stage": "6 fix1 (QA F1-F4 and the design review)",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-04, with one image_ref)",
+   "why": "design review finding 2: the courtyard reads closed (a near stone wall fills the glass); opened as in the approved gate ed6; only the glass panes are taken (RND2 0 outside), then the glass is copied into the unlit plate",
+   "input": "crop 912e5d05 + ref e79a0d7a (our gate crop)",
+   "prompt_file": "assets/prompts/styles-hero-2026-12-03/jap-m0j-fix1-courtyard.txt (sha256 1951b8391df99dc3...)",
+   "forecast": "Japandi 4500 + 400 = 4900 of 6040; this run 1200 of 2340",
+   "state": "completed",
+   "pid": "113a1167-02e5-4e70-ae04-be0bdd782902",
+   "task_id": "2425af8e204044c3238e05301a81cdf3",
+   "share": "https://www.var2.ai/image/113a1167-02e5-4e70-ae04-be0bdd782902",
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-2425af8e204044c3238e05301a81cdf3-0-1796399671450-bd39f320.jpg",
+   "created_at": "2026-12-04T15:53:51Z",
+   "verdict": "USED: a low far dry-stone wall, moss and flat stepping stones, a bare winter tree at the far left, a clean blue sky; only the panes taken (anti-aliased to the measured frame edges), L* x0.817 and b* x0.8 to the dusk (glass median L* 31.9, in 28-45); RND2 0 outside the panes; the same glass copied into the unlit plate through the measured frame offset (residual 0.25 px)"
   }
  ],
  "free_calls": [
@@ -414,9 +493,73 @@
    "call": "var2_get_image_result x1 (0 tokens)",
    "what": "E3 basket: completed on the first check",
    "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_estimate_cost",
+   "what": "fix1: nano-banana-2 2K image-to-image 16:9 x1 (the F1 floor lamp edit; the same price for the courtyard and the F2 group edit)",
+   "result": 400,
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_request_upload + PUT",
+   "what": "fix1 F1 input: the public stack crop x 1520-2720, y 680-1355 (1200 x 675), Lanczos to 2560 x 1440 (cb5487df...); text only, no reference image, no SKU photo; sha256 checked",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/19307db3-5ae9-4fa5-961a-f29efa0aed02.png",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_get_image_result x1 (0 tokens)",
+   "what": "fix1 F1 floor lamp: completed on the first check",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_request_upload + PUT",
+   "what": "fix1 F2 input: the code-fixed public stack (bowl x0.90, plates x0.77, tray x0.83 and walnut-coloured, fills in their layers) crop x 640-1600, y 960-1500 (960 x 540), Lanczos to 2560 x 1440 (733ba277...); text only; sha256 checked",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/ec499cb9-ef4f-4400-8fed-407d00484e2f.png",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_estimate_cost",
+   "what": "fix1: nano-banana-2 2K i2i with one image_ref (the courtyard)",
+   "result": 400,
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_request_upload + PUT x2",
+   "what": "fix1 courtyard inputs: image 1 = the cleaned base (plate-PJ with the old lantern and reflection footprints rebuilt in code; no products) crop x 0-1296, y 504-1233, Lanczos to 2560 x 1440 (7323bd98...); image 2 = OUR gate ed6 courtyard-ground crop x 0-600, y 930-1268 (moss and stepping stones only; no product, no supplier image; 2e5a4bbd...); sha256 checked",
+   "urls": [
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/912e5d05-970d-4c99-a6dd-f0d654774d34.png",
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/e79a0d7a-2801-4475-a784-9faaeb0209ca.png"
+   ],
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_get_image_result x1 (0 tokens)",
+   "what": "fix1 F2 table group: completed on the first check",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_get_image_result x1 (0 tokens)",
+   "what": "fix1 courtyard: completed on the first check",
+   "tokens": 0
   }
  ],
  "left_by_style_cap": {
-  "japandi": 2340
+  "japandi": 1140
  }
 }

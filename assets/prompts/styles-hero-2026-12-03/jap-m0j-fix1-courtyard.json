@@ -1,0 +1,81 @@
+{
+ "asset_id": "japandi-living-room-m0j-fix1-courtyard",
+ "prompt_file": "assets/prompts/styles-hero-2026-12-03/jap-m0j-fix1-courtyard.txt",
+ "inputs": {
+  "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/912e5d05-970d-4c99-a6dd-f0d654774d34.png",
+  "image_refs": [
+   "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/e79a0d7a-2801-4475-a784-9faaeb0209ca.png"
+  ]
+ },
+ "crop": [
+  0,
+  504,
+  1296,
+  1233
+ ],
+ "crop_from": "the cleaned base (tools/fix1/fixA_base.py)",
+ "ref": "our gate ed6, x 0-600, y 930-1268 (moss and stepping stones only)",
+ "paste": {
+  "glass_px": 296390,
+  "old_glass_strip_px": 9045,
+  "changed_px": 305413,
+  "changed_outside_panes_px": 0,
+  "L_gain": 0.817,
+  "glass_L_p5_50_95": [
+   3.3,
+   31.9,
+   49.7
+  ],
+  "glass_b_median": -20.6,
+  "unlit": {
+   "offset_fit": {
+    "dx": "-4.4186 + 0.007879 y",
+    "dy": "3.3937 - 0.00213 x - 0.0024 y",
+    "residual_px": 0.25
+   },
+   "changed_px": 306129,
+   "changed_outside_moved_panes_px": 0
+  }
+ },
+ "tool": "tools/fix1/fixW_window.py",
+ "raw": "raw/fix1-court-r1.jpg",
+ "supplier_images": "none",
+ "date": "2026-12-04",
+ "brief": "briefs/scene-japandi-living-room-2026-12-03.md; QA docs/qa/qa-m0j-2026-12-04.json (F1-F4); docs/proposals/japandi-m0j-design-review-2026-12-04.md",
+ "author": "render-agent",
+ "model": "nano-banana-2",
+ "settings": {
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "16:9"
+ },
+ "seed": "not exposed by var2 for nano-banana-2",
+ "jobs": [
+  {
+   "key": "jap-m0j-fix1-courtyard-20261204",
+   "date": "2026-12-04",
+   "style": "japandi",
+   "room": "living",
+   "frame": "M0-J plate-PJ, the window crop (fix1)",
+   "slot": null,
+   "stage": "6 fix1 (QA F1-F4 and the design review)",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-04, with one image_ref)",
+   "why": "design review finding 2: the courtyard reads closed (a near stone wall fills the glass); opened as in the approved gate ed6; only the glass panes are taken (RND2 0 outside), then the glass is copied into the unlit plate",
+   "input": "crop 912e5d05 + ref e79a0d7a (our gate crop)",
+   "prompt_file": "assets/prompts/styles-hero-2026-12-03/jap-m0j-fix1-courtyard.txt (sha256 1951b8391df99dc3...)",
+   "forecast": "Japandi 4500 + 400 = 4900 of 6040; this run 1200 of 2340",
+   "state": "completed",
+   "pid": "113a1167-02e5-4e70-ae04-be0bdd782902",
+   "task_id": "2425af8e204044c3238e05301a81cdf3",
+   "share": "https://www.var2.ai/image/113a1167-02e5-4e70-ae04-be0bdd782902",
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-2425af8e204044c3238e05301a81cdf3-0-1796399671450-bd39f320.jpg",
+   "created_at": "2026-12-04T15:53:51Z",
+   "verdict": "USED: a low far dry-stone wall, moss and flat stepping stones, a bare winter tree at the far left, a clean blue sky; only the panes taken (anti-aliased to the measured frame edges), L* x0.817 and b* x0.8 to the dusk (glass median L* 31.9, in 28-45); RND2 0 outside the panes; the same glass copied into the unlit plate through the measured frame offset (residual 0.25 px)"
+  }
+ ],
+ "prompt_sha256": "1951b8391df99dc30e25b20481b57ba33c71ce237b97babb0c5766e39eda7d66",
+ "supplier_pixel_check": "pixcheck + pix3: no copy at x1, x3 and on the raw-return crop (scratch m0j/qa-fix1/pix/pix-all.txt)"
+}

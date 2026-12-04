@@ -1,0 +1,238 @@
+{
+ "asset_id": "japandi-living-room-m0j-fix1-table-group",
+ "prompt_file": "assets/prompts/styles-hero-2026-12-03/jap-m0j-fix1-f2-table-group.txt",
+ "inputs": {
+  "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/ec499cb9-ef4f-4400-8fed-407d00484e2f.png",
+  "image_refs": []
+ },
+ "crop": [
+  640,
+  960,
+  1600,
+  1500
+ ],
+ "crop_from": "the code-fixed public stack (tools/fix1/fixE_table.py: bowl x0.90, plates x0.77, tray x0.83 walnut-coloured)",
+ "code_first": {
+  "plate_1191": {
+   "scale": 0.77,
+   "about": [
+    1191.0,
+    1254.0
+   ],
+   "moved": [
+    2,
+    1.38
+   ]
+  },
+  "plate_1271": {
+   "scale": 0.77,
+   "about": [
+    1271.0,
+    1254.5
+   ],
+   "moved": [
+    -2,
+    1.26
+   ]
+  },
+  "tray": {
+   "scale": 0.83,
+   "about": [
+    1232.0,
+    1257.0
+   ],
+   "lab_median_before": [
+    11.6,
+    2.0,
+    3.0
+   ],
+   "walnut_lab": [
+    17.0,
+    7.0,
+    10.5
+   ],
+   "hidden_top_continued_px": 2098,
+   "unfilled": 0
+  },
+  "bowl": {
+   "scale": 0.9,
+   "about": [
+    877.0,
+    1259.0
+   ]
+  },
+  "objects_after": {
+   "bowl": [
+    809,
+    1193,
+    947,
+    1263
+   ],
+   "tray": [
+    1142,
+    1239,
+    1323,
+    1274
+   ],
+   "plates": [
+    null
+   ],
+   "plates_and_candles": [
+    1151,
+    1170,
+    1308,
+    1263
+   ]
+  },
+  "fills": {
+   "bowl_px": 9700,
+   "tray_px": 3398,
+   "holders_px": 6707,
+   "unfilled": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "after_with_fill": {
+   "bowl": [
+    800,
+    1185,
+    956,
+    1264
+   ],
+   "tray": [
+    1123,
+    1234,
+    1342,
+    1278
+   ],
+   "plates_and_candles": [
+    1146,
+    1165,
+    1319,
+    1263
+   ]
+  }
+ },
+ "cut": {
+  "objects_px": 8296,
+  "candles_px": 4500,
+  "plates_found": 2,
+  "tray": {
+   "drawn_w_px": 221.5,
+   "scale": 0.8081,
+   "about": [
+    1233.8,
+    1264.5
+   ],
+   "card_px": 179.0
+  },
+  "plate_0": {
+   "drawn_w_px": 71.0,
+   "scale": 0.8944,
+   "about": [
+    1196.5,
+    1256.0
+   ],
+   "card_px": 63.5,
+   "moved_x": -1.0
+  },
+  "plate_1": {
+   "drawn_w_px": 71.5,
+   "scale": 0.8881,
+   "about": [
+    1270.0,
+    1257.0
+   ],
+   "card_px": 63.5,
+   "moved_x": 1.0
+  },
+  "bowl": {
+   "drawn_w_px": 140,
+   "drawn_h_px": 75,
+   "card_px_w": 139.0,
+   "lit_side_p95_L": 37.8,
+   "mean_L": 15.4
+  },
+  "iron_blue_px_neutralised": 83,
+  "after": {
+   "tray": [
+    1146,
+    1248,
+    1336,
+    1277
+   ],
+   "plates": [
+    1164,
+    1242,
+    1303,
+    1263
+   ],
+   "candles": [
+    1172,
+    1165,
+    1291,
+    1254
+   ],
+   "bowl": [
+    805,
+    1189,
+    945,
+    1264
+   ]
+  },
+  "tray_hidden_top_unfilled": 733
+ },
+ "tool": "tools/fix1/fixE2_table.py",
+ "raw": "raw/fix1-f2-r1.jpg",
+ "supplier_images": "none: text only",
+ "why_the_edit": "the code-coloured tray had no grain: the walnut did not read at x1 (the coordinator's condition)",
+ "date": "2026-12-04",
+ "brief": "briefs/scene-japandi-living-room-2026-12-03.md; QA docs/qa/qa-m0j-2026-12-04.json (F1-F4); docs/proposals/japandi-m0j-design-review-2026-12-04.md",
+ "author": "render-agent",
+ "model": "nano-banana-2",
+ "settings": {
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "16:9"
+ },
+ "seed": "not exposed by var2 for nano-banana-2",
+ "jobs": [
+  {
+   "key": "jap-m0j-fix1-f2-table-group-20261204",
+   "date": "2026-12-04",
+   "style": "japandi",
+   "room": "living",
+   "frame": "M0-J, the coffee-table crop (fix1)",
+   "slot": "tray + candle-holders + bowl",
+   "stage": "6 fix1 (QA F1-F4 and the design review)",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-04)",
+   "why": "QA F2: in code the three are now the cards sizes and the tray walnut-brown, but a black tray recoloured has no grain: the walnut grain does not read at x1 (the coordinators condition for this one edit). Text only, on the code-fixed crop: walnut grain and rim, iron plates on three ball feet without blue (M0J-L5), the bowls stepped foot and burnt grain without bronze (M0J-L4), sizes kept",
+   "input": "crop ec499cb9 (text only)",
+   "prompt_file": "assets/prompts/styles-hero-2026-12-03/jap-m0j-fix1-f2-table-group.txt (sha256 30ca873d30a657e7...)",
+   "forecast": "Japandi 4100 + 400 = 4500 of 6040; this run 800 of 2340 (the courtyard 400 still to come: 1200)",
+   "state": "completed",
+   "pid": "b615bcc8-b62b-43f4-a8eb-98593507f788",
+   "task_id": "ee3b26d8dd2299891993b61fccebbd26",
+   "share": "https://www.var2.ai/image/b615bcc8-b62b-43f4-a8eb-98593507f788",
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-ee3b26d8dd2299891993b61fccebbd26-0-1796399470170-36cc6d41.jpg",
+   "created_at": "2026-12-04T15:50:39Z",
+   "verdict": "USED: walnut grain and a raised rim on the tray, iron dishes on three ball feet, the bowl's stepped foot and burnt grain (no bronze); the edit re-grew the tray to 221.5 px and the plates to 71 px, so both were scaled back in code to the cards (tray x0.808 -> 179 px = 25.5 cm; plates x0.894 / x0.888 -> 63.5 px = 10.5 cm, 12 px = 2 cm apart); the bowl came back at 140 px (card 139); the plates' blue rim neutralised (116 px); RND2 0"
+  }
+ ],
+ "prompt_sha256": "30ca873d30a657e78e8f633655187686d5d0f96939896ff9928f56163471f595",
+ "supplier_pixel_check": "pixcheck + pix3: no copy at x1, x3 and on the raw-return crop (scratch m0j/qa-fix1/pix/pix-all.txt)"
+}

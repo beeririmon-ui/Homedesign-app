@@ -1,0 +1,117 @@
+{
+ "asset_id": "japandi-living-room-m0j-fix1-floor-lamp",
+ "prompt_file": "assets/prompts/styles-hero-2026-12-03/jap-m0j-fix1-f1-floor-lamp.txt",
+ "inputs": {
+  "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/19307db3-5ae9-4fa5-961a-f29efa0aed02.png",
+  "image_refs": []
+ },
+ "crop": [
+  1520,
+  680,
+  2720,
+  1355
+ ],
+ "crop_from": "the public stack of the 2026-12-04 frame",
+ "cut": {
+  "edit": "f1-r1.jpg",
+  "crop": [
+   1520,
+   680,
+   2720,
+   1355
+  ],
+  "registration": {
+   "matches": 397,
+   "inliers": 266,
+   "residual_px_at_x2": 0.651,
+   "tone_fit": [
+    [
+     0.9775,
+     -0.68
+    ],
+    [
+     0.9708,
+     0.7
+    ],
+    [
+     0.9657,
+     -1.29
+    ]
+   ],
+   "unchanged_share": 0.975,
+   "legs_shortened": {
+    "rows": [
+     879,
+     958
+    ],
+    "legs": [
+     [
+      1929,
+      1944
+     ],
+     [
+      2039,
+      2054
+     ]
+    ]
+   }
+  },
+  "shade_bbox": [
+   1937,
+   730,
+   2048,
+   1096
+  ],
+  "shade_w_px": 111,
+  "shade_h_px": 366,
+  "legs_top_y": 958,
+  "feet_y": 1311,
+  "alpha_px": 70640,
+  "shadow_px": 5841,
+  "rnd2_vs_old_frame": {
+   "changed_px": 97274,
+   "outside_px": 0
+  }
+ },
+ "tool": "tools/fix1/fixF_lamp.py",
+ "raw": "raw/fix1-f1-r1.jpg",
+ "supplier_images": "none: text only; the SKU photo was NOT an input (the coordinator's rule)",
+ "date": "2026-12-04",
+ "brief": "briefs/scene-japandi-living-room-2026-12-03.md; QA docs/qa/qa-m0j-2026-12-04.json (F1-F4); docs/proposals/japandi-m0j-design-review-2026-12-04.md",
+ "author": "render-agent",
+ "model": "nano-banana-2",
+ "settings": {
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "16:9"
+ },
+ "seed": "not exposed by var2 for nano-banana-2",
+ "jobs": [
+  {
+   "key": "jap-m0j-fix1-f1-floor-lamp-20261204",
+   "date": "2026-12-04",
+   "style": "japandi",
+   "room": "living",
+   "frame": "M0-J, the platform crop (fix1)",
+   "slot": "floor-lamp",
+   "stage": "6 fix1 (QA F1-F4 and the design review)",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-04)",
+   "why": "QA F1: the frame drew another model (a ribbed paper tube on a short camera tripod); the sold WENYUN has three tall walnut legs that run up the outside of a plain white fabric tube. One text-only edit, the shape in words; the SKU photo is NOT an input",
+   "input": "crop 19307db3 (text only)",
+   "prompt_file": "assets/prompts/styles-hero-2026-12-03/jap-m0j-fix1-f1-floor-lamp.txt (sha256 dffe151e834bfb49...)",
+   "forecast": "Japandi 3700 + 400 = 4100 of 6040; this run 400 of 2340",
+   "state": "completed",
+   "pid": "1a32960e-3e68-43cc-9bd8-8c1f8a34e502",
+   "task_id": "025c7b82621559a1a410c7c3fbf76b4b",
+   "share": "https://www.var2.ai/image/1a32960e-3e68-43cc-9bd8-8c1f8a34e502",
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-025c7b82621559a1a410c7c3fbf76b4b-0-1796398033221-d868c23e.jpg",
+   "created_at": "2026-12-04T15:26:14Z",
+   "verdict": "USED: the WENYUN shape on the first try: a plain white fabric tube (no ribs, no fibres), three tall square walnut legs outside it, a black cord; the legs climbed 59 % of the tube (SKU 41 %), so their top 79 px were cut back in code to the SKU's proportion (fixF_lamp.py shorten_legs); registered 266 inliers, residual 0.65 px at x2; shade 111 x 366 px, lamp 581 px tall (clay 574 for 127 cm); the old tripod's footprint filled from the edit and toned to the frame round it (membrane ratio); RND2 0"
+  }
+ ],
+ "prompt_sha256": "dffe151e834bfb494bd52965876b50ccdb68d683dcfc19739f93b2c428e062d1",
+ "supplier_pixel_check": "pixcheck + pix3: no copy at x1, x3 and on the raw-return crop (scratch m0j/qa-fix1/pix/pix-all.txt)"
+}

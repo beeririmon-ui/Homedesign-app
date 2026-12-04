@@ -1,0 +1,161 @@
+{
+ "asset_id": "japandi-living-room-m0j-fix1-code",
+ "date": "2026-12-04",
+ "author": "render-agent",
+ "model": "code",
+ "tokens": 0,
+ "what": "the 0-token fixes of the fix1 round",
+ "tools": "assets/renders/living-room/japandi/m0j-2026-12-03/tools/fix1/",
+ "base": {
+  "tool": "fixA_base.py",
+  "what": "the old lantern's and its reflection's footprints in plate-PJ rebuilt: the mullion and the right head bar continued along themselves, the glass from the unlit plate moved onto the hero's window and toned by a membrane ratio"
+ },
+ "pendant": {
+  "tool": "fixB_pendant.py",
+  "what": "shade alpha cut to the scaled silhouette (the refit ring gone); the reflection rebuilt from the layer's own mirrored shade as a faint glow (F4)",
+  "shade_bbox": [
+   329,
+   671,
+   543,
+   790
+  ],
+  "shade_px": 19091,
+  "reflection_box": [
+   80,
+   703,
+   271,
+   815
+  ],
+  "reflection_ellipse": [
+   175.6,
+   758.6,
+   191.5,
+   112.1
+  ],
+  "rho": 0.33,
+  "old": {
+   "excess_mean": 0.21446789801120758,
+   "L_med": 59.429931640625,
+   "L_p95": 71.3006591796875,
+   "L_max": 82.391357421875,
+   "L_glass_med": 26.324462890625,
+   "dL_med": 32.666015625
+  },
+  "new": {
+   "excess_mean": 0.048504721373319626,
+   "L_med": 38.043212890625,
+   "L_p95": 55.4925537109375,
+   "L_max": 65.185546875,
+   "L_glass_med": 26.324462890625,
+   "dL_med": 10.479736328125
+  },
+  "ratio": 0.226
+ },
+ "sconces": {
+  "tool": "fixC_sconces.py",
+  "what": "bodies cut tight (+ walnut blocks); the light's notch under the old body closed; the rim softened (both pools); gain x1.4 in the cone; no up-light",
+  "24": {
+   "scale": 0.84,
+   "anchor": [
+    1098.0,
+    681.0
+   ],
+   "body_bbox": [
+    1081,
+    652,
+    1117,
+    710
+   ],
+   "foot_y": 709,
+   "filled_px": 287
+  },
+  "25": {
+   "scale": 0.866,
+   "anchor": [
+    1695.0,
+    653.0
+   ],
+   "body_bbox": [
+    1676,
+    621,
+    1718,
+    685
+   ],
+   "foot_y": 684,
+   "filled_px": 263
+  },
+  "gain": 1.4
+ },
+ "planter": {
+  "tool": "fixD_planter.py",
+  "what": "re-scaled from the hero without the refit's fill; the crown keyed to its leaves (the corner line straight behind it); the pot's visible belly lifted (floor-lamp pool shaped gain)",
+  "recon_vs_refit_layer_max_diff_levels": 0.74,
+  "rim_y": 1130,
+  "crown_px": 65537,
+  "alpha_px_before": 133204,
+  "alpha_px_after": 75072,
+  "pot_visible_px": 27806,
+  "pot_L_mean_before": 21.0,
+  "pot_L_mean_after": 35.3,
+  "pot_L_median_after": 22.7,
+  "pot_gain_peak": 3.225
+ },
+ "cushion": {
+  "tool": "fixG_cushion.py",
+  "before": {
+   "mean": 19.1,
+   "lamp_side_p95": 23.9,
+   "a": 0.67,
+   "b": 0.79
+  },
+  "after": {
+   "mean": 30.6,
+   "lamp_side_p95": 42.3,
+   "a": 0.84,
+   "b": 1.02
+  },
+  "gain": [
+   1.0,
+   4.132
+  ],
+  "other_set_A_parts_mean_L": {
+   "11": 31.0,
+   "13": 52.7,
+   "14": 36.6
+  },
+  "px": 30071
+ },
+ "vase": {
+  "tool": "fixH_vase.py",
+  "branch": {
+   "twig_core_px": 4166,
+   "twig_luma_T": 47.0,
+   "alpha_px": 2116
+  },
+  "jar": {
+   "lit_side_p95_before": 40.2,
+   "mean_before": 12.9,
+   "gain_at_left_edge": 1.316,
+   "lit_side_p95_after": 44.3,
+   "mean_after": 14.2,
+   "p95_whole_before": 32.2,
+   "p95_whole_after": 35.2
+  },
+  "option": {
+   "rows": 136,
+   "body_rows": [
+    1024,
+    1159
+   ],
+   "widest_px": 62.7,
+   "mouth_ratio_before": 0.727,
+   "mouth_ratio_after": 0.727,
+   "still_mouth_ratio": 0.664,
+   "remapped": false
+  }
+ },
+ "build": {
+  "tool": "fix1_build.py",
+  "sheet": "sheet_fix1.py"
+ }
+}
