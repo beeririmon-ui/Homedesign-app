@@ -1,0 +1,735 @@
+{
+ "date": "2026-12-04",
+ "by": "qa-agent",
+ "scope": "M0-J, the Japandi living-room hero, full independent review before owner approval 3 (milestone, EFF1.2): this frame only",
+ "handoff": "render-agent scratchpad m0j/qa-handoff-m0j-2026-12-04.json (commit ee2bf21f); 45 manifest entries not written to assets/manifest.json",
+ "report": "docs/qa/qa-styles-hero.md#m0-j-הסלון-היפני-ביקורת-מלאה-לפני-אישור-3-2026-12-04",
+ "evidence_root": "session scratchpad, qa-m0j/ (out/, crops/, pix/, tools/)",
+ "verdict": "fail (medium): not ready for owner approval 3. F1 the floor lamp is another design; F2 the table group is oversized (tray +21% and black instead of walnut, plates +29-34%, bowl +11%); F3 refit fills leave halos (lantern ring and broken mullion at x1, a ghost lantern in the base, rings round the travertine pair and a hard pool edge, the olive patch); F4 the lantern reflection is strong against the brief. No supplier pixels; RND2 0; camera, plan, DIR2, blue hour, rug stand-in, vase wheel (2 of 3), PR1 in the public frame and the bowl still pass.",
+ "ready_for_owner_approval_3": false,
+ "counts": {
+  "assets": 45,
+  "fail": 14,
+  "minor": 6,
+  "pass": 25,
+  "held_manifests": 2,
+  "derived_frames": 2
+ },
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "medium",
+   "assets": [
+    "floor-lamp layer",
+    "floor-lamp shadow"
+   ],
+   "what": "tube on a short tripod vs the SKU legs rising past the tube foot; ribbed rice-paper shade vs smooth white fabric",
+   "fix": "one text-only nano 2K edit on the platform crop (400, brief ch. 12 correction reserve), cut and refit in code, the light layer kept; after two misses the studio still first (FB29 batch, separate approval)",
+   "owner": "render-agent; spend: the coordinator inside FB41"
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "assets": [
+    "tray",
+    "candle-holders",
+    "bowl"
+   ],
+   "what": "tray +21% and black (no walnut, no grain); plates +29% / +34%, touching; bowl +11%",
+   "fix": "code first (0): refit about the contacts (bowl x0.90, plates x0.77 with the 2 cm gap, tray x0.83) and the tray to walnut in lab; if the grain does not read at x2.2, one text-only table-group edit (400) then refit",
+   "owner": "render-agent"
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "assets": [
+    "pendant layer",
+    "plate-PJ",
+    "accent-sconces layer",
+    "accent-sconces light",
+    "planter layer"
+   ],
+   "what": "refit-fill halos: lantern ring and broken mullion (x1), ghost lantern and reflection in the base, rings round the sconces, hard elliptical edge of the right sconce pool, olive patch, leaf imprints and broken corner",
+   "fix": "0 tokens, new -fix1 files: rebuild each fill (plaster texture, straight mullion and corner lines, glass from the clean plate), alpha = refit silhouette + 2-6 px, clean base under the pendant, feather the far edge of the sconce pool; RND2 and eye at x1 and x2.2",
+   "owner": "render-agent"
+  },
+  {
+   "id": "F4",
+   "severity": "medium",
+   "assets": [
+    "pendant layer"
+   ],
+   "what": "reflection median L* 59, p95 71, reads as a second lantern; brief: faint only",
+   "fix": "in the same 0-token pass: 35-45% strength, same place; closes if the owner prefers it as is",
+   "owner": "render-agent; the look: the owner via the coordinator"
+  }
+ ],
+ "owner_should_know": [
+  "the window: the plan ribbon window (sill 45, head 165) with about 1.2 m plain plaster above, against the gate tall glazing; the upper-left quarter is a dark plaster wall (L* about 13)",
+  "the frames: three blank frames over the sofa in the internal frame only; on the public site the wall over the sofa has only the travertine pair (PR1)",
+  "the lantern reflection: strong (F4)",
+  "the wider frame (FB46): the step with the floor lamp, basket and planter; overall exposure equal to the gate (mean L* 28.1 vs 28.2)"
+ ],
+ "rnd2": {
+  "hide_one_outside_px": 0,
+  "layers": 15,
+  "vase_option_outside_union_px": 0,
+  "combinations": "4 (the only distinct ones: vase 2 x public/internal), all composed",
+  "frames_reproduced_max_diff": 1,
+  "method": "qa-m0j/tools/stack.py, repo files only, z-sorted, no dilation"
+ },
+ "supplier_pixels": {
+  "verdict": "none",
+  "layers": "pixcheck and pix3 at x1 and x3 (own crops) on 14 layers and the vase option, and on the raw-return crops: max 4 (pixcheck) and 10 (pix3, 589009 raw) inliers; NCC above 0.15 only with 4-5 points in degenerate fits (cushions 0.29: 5 near-collinear points, 1,855 px overlap; sofa cover 0.20: 4 points at 0.41x / 162 deg)",
+  "band_test": "qa-m0j/tools/bandfast.py on linen, charcoal, moss, quilt, sofa cover and tray patches: at or below the controls (curtains, basket); positive control (a 48.jpg patch) 0.884 / 0.957 against controls 0.64-0.66 / 0.79-0.84",
+  "inputs": "the ledger: no supplier image in any call; the references were ed6, its crops and our studio stills"
+ },
+ "conditions_before_site": [
+  {
+   "what": "PR1: make-tour-room has no public_off / public:false handling; the public and share builds must drop the framed-art layer, its shadow and its dot when M0-J is wired, with an e2e check",
+   "owner": "frontend-dev"
+  },
+  {
+   "what": "the empty state: the engine composes base + visible slots; the M0-J reveal should start from plate-PJ-unlit.png (the lit base has lamp light with no lamps)",
+   "owner": "frontend-dev"
+  },
+  {
+   "what": "FB43: no price in data/economics/products.json for curtains 180502, the travertine pair, the floor lamp, the Khaki Grey sheet, the set-A covers, the basket and the bowl; no shipping row for CJCS103979026ZA; the 589009 card without dimensions and hex; the E27 kit for the lantern; the plates stock 5; the floor lamp certificate before the first sale",
+   "owner": "the coordinator and sourcing"
+  },
+  {
+   "what": "write the 45 assets/manifest.json entries only after the fixes, with their QA status",
+   "owner": "the coordinator"
+  }
+ ],
+ "low_findings": [
+  "M0J-L1",
+  "M0J-L2",
+  "M0J-L3",
+  "M0J-L4",
+  "M0J-L5",
+  "M0J-L6",
+  "M0J-L7",
+  "M0J-L8"
+ ],
+ "process": [
+  "size measured on part of the products only: measure every product against the clay in the render gate, the table group included",
+  "the brief described the floor lamp in general words; describe an identifying form from the SKU photos",
+  "a code refit leaves a ring to fill: eye at x2.2 when a straight line or a light pool is behind"
+ ],
+ "for_information": [
+  "exposure vs brief ch. 6: far corners L* 13 (22-40), floor 11.7 (18-30), wall by the floor lamp 42 (58-72), shades median 85-87 (90-95); overall equal to the approved gate",
+  "the pasted test flags every layer; known over-flags (SHARP on lit shades, GRAIN on rug and basket, SHADOW of the furniture on the rug by design); the eye confirmed the pendant, sconce and planter flags (F3)",
+  "the source fire-colour bowl still is still \"not QA'd\" in assets/manifest.json; the black still was checked on its own",
+  "spend: Japandi 3,700 of 6,040; the fixes need 0 to 800 from the ch. 12 reserve"
+ ],
+ "repo_checks": "test:all not run (no site code changed); checks-m0j.json reproduced; repocheck.py n/a (no tour file for M0-J yet), replaced by the independent recompose",
+ "assets": [
+  {
+   "id": "jap-m0j-plate-PJ",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/plate-PJ.png",
+   "kind": "plate (base of the stack)",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "F3",
+   "reason": "the base under the pendant keeps the pre-refit lantern outline and a ghost of its reflection in the glass; it shows whenever the pendant slot is off (the reveal composes base + visible slots; a future pendant wheel)",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/no-pendant.png",
+    "scratchpad/qa-m0j/crops/unlit-lit-full-window.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-plate-PJ-unlit",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/plate-PJ-unlit.png",
+   "kind": "plate (empty-room state)",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "minor",
+   "finding": "M0J-L7",
+   "reason": "registered to the lit plate (< 1 px, phase correlation); the courtyard differs in detail (stones, tree): a soft change in the window during the reveal",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/unlit-lit-full-window.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-hero-HJ",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/hero-HJ.png",
+   "kind": "hero",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "minor",
+   "finding": "-",
+   "reason": "reference only, not served; it carries F1 and F2 as drawn",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/refl-hero-s1.0.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-layer-curtains",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "kind": "layer",
+   "slot": "curtains",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "linen S-fold stack at the far end, soft break on the ledge, natural tone; no supplier pixels (x1, x3, raw)",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/lantern-s1.0.png",
+    "scratchpad/qa-m0j/out/pix-layers.txt"
+   ]
+  },
+  {
+   "id": "jap-m0j-shadow-curtains",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "kind": "shadow",
+   "slot": "curtains",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0",
+   "evidence": [
+    "scratchpad/qa-m0j/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-layer-framed-art",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/framed-art/framed-art-aliexpress-japanese-wabi-sabi-tree-176323.png",
+   "kind": "layer",
+   "slot": "framed-art",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "internal only (public: false, PR1); three ink frames 40 x 50 with washi mats and blank print areas (no seller pixels); 188-200 px vs 185-194 for 50 cm",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/wall-s1.65.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-shadow-framed-art",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/framed-art/framed-art-aliexpress-japanese-wabi-sabi-tree-176323.png",
+   "kind": "shadow",
+   "slot": "framed-art",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0; off with its layer in the public frame, no residue on the wall",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/wallpub-s1.65.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-layer-accent-sconces",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/accent-sconces/accent-sconces-aliexpress-travertine-cylinder-walnut-choice.png",
+   "kind": "layer",
+   "slot": "accent-sconces",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "F3",
+   "reason": "a pale ring round both travertine bodies from the refit fill (x 0.84 / x 0.866), seen at x1.5-x2.2; sizes and down-only light right",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/sconceR-pair.png",
+    "scratchpad/qa-m0j/crops/sconceL-s3.0.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-shadow-accent-sconces",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/accent-sconces/accent-sconces-aliexpress-travertine-cylinder-walnut-choice.png",
+   "kind": "shadow",
+   "slot": "accent-sconces",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0",
+   "evidence": [
+    "scratchpad/qa-m0j/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-layer-vase",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+   "kind": "layer",
+   "slot": "vase",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "style4 charcoal jar (L* 9, C 1.5), our still as the reference; 30 cm at 4.6 px/cm (+5% vs clay); one bare branch",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/vase-pair-x2.2.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-shadow-vase",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+   "kind": "shadow",
+   "slot": "vase",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0",
+   "evidence": [
+    "scratchpad/qa-m0j/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-layer-rug",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/rug/rug-standin-japandi-stone-flatweave-240x340.png",
+   "kind": "layer",
+   "slot": "rug",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "FB43 stand-in, no SKU: flat weave, fine rib, stone tone, no border, pattern or fringe; dL 24 against the floor; out of the bottom edge",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/pubx1-s0.749.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-shadow-rug",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/rug/rug-standin-japandi-stone-flatweave-240x340.png",
+   "kind": "shadow",
+   "slot": "rug",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0",
+   "evidence": [
+    "scratchpad/qa-m0j/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-layer-floor-lamp",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/floor-lamp/floor-lamp-aliexpress-wenyun-walnut-tripod-tube-415208.png",
+   "kind": "layer",
+   "slot": "floor-lamp",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "F1",
+   "reason": "another lamp: a tube on a short camera-style tripod; the WENYUN SKU (in_room 12000060954370531, photos 00, 06-11) has three tall tapered walnut legs that rise past the tube foot and hold its lower third; the shade drawn as fibrous ribbed rice paper, the product is a smooth white fabric tube; height and tube width right",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/lamp-vs-sku.jpg",
+    "scratchpad/qa-m0j/crops/tube-s2.2.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-shadow-floor-lamp",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/floor-lamp/floor-lamp-aliexpress-wenyun-walnut-tripod-tube-415208.png",
+   "kind": "shadow",
+   "slot": "floor-lamp",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "F1",
+   "reason": "goes with its layer (redone with the lamp)",
+   "evidence": [
+    "scratchpad/qa-m0j/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-layer-planter",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/planter/planter-cj-cement-ribbed-belly.png",
+   "kind": "layer",
+   "slot": "planter",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "F3",
+   "reason": "the olive refit (x 0.895) left a lighter smoothed patch above the crown, pale leaf imprints at the wall corner and a broken corner line (x2.2; faint at x1); the pot is faithful (ribbed top, smooth belly) and at card size",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/olive-s1.65.png",
+    "scratchpad/qa-m0j/crops/olivex1-s0.749.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-shadow-planter",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/planter/planter-cj-cement-ribbed-belly.png",
+   "kind": "shadow",
+   "slot": "planter",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "the olive shadow on the right wall reads as the floor lamp casting it (for information)",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/olive-s1.65.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-layer-fixed-furniture",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/fixed-furniture/fixed-furniture-m0j-sofa-table.png",
+   "kind": "layer",
+   "slot": "fixed-furniture",
+   "sha256_matches_handoff": true,
+   "verdict": "minor",
+   "finding": "M0J-L1",
+   "reason": "the sofa at the clay size; the fixed oak table drawn about 133 cm (front leg spacing 712 px vs 639 at 120); not sold",
+   "evidence": [
+    "scratchpad/qa-m0j/out/sizes.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-shadow-fixed-furniture",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/fixed-furniture/fixed-furniture-m0j-sofa-table.png",
+   "kind": "shadow",
+   "slot": "fixed-furniture",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "on the rug from z 34 by design (any partner rug sits under it); RND2 0",
+   "evidence": [
+    "scratchpad/qa-m0j/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-layer-sofa-cover",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/sofa-cover/sofa-cover-cj-washed-linen-flat-sheet-lead-grey-150x230.png",
+   "kind": "layer",
+   "slot": "sofa-cover",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "Khaki Grey flat sheet, one layer, straight edges, left two thirds (R5Q1); a* 0.5 b* 8.6 vs the card -0.1 / 8.8; no supplier pixels (pix3 x1 4-7 points, the NCC 0.20 from a 4-point 0.41x / 162 deg fit; band test at the controls)",
+   "evidence": [
+    "scratchpad/qa-m0j/out/pix-layers.txt",
+    "scratchpad/qa-m0j/out/band-c3.txt",
+    "scratchpad/qa-m0j/crops/sofa-s1.0.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-shadow-sofa-cover",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/sofa-cover/sofa-cover-cj-washed-linen-flat-sheet-lead-grey-150x230.png",
+   "kind": "shadow",
+   "slot": "sofa-cover",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0",
+   "evidence": [
+    "scratchpad/qa-m0j/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-layer-cushions",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/cushions/set-A.png",
+   "kind": "layer",
+   "slot": "cushions",
+   "sha256_matches_handoff": true,
+   "verdict": "minor",
+   "finding": "M0J-L3",
+   "reason": "set A as briefed (linen 50, charcoal 50, moss lumbar 49 x 30, the beige-khaki quilt folded on the arm); the charcoal reads about 10% larger than the linen 50; no supplier pixels (the NCC 0.29 from a 5-point near-collinear homography, 1,855 px overlap; band test at the controls)",
+   "evidence": [
+    "scratchpad/qa-m0j/out/pix-layers.txt",
+    "scratchpad/qa-m0j/out/band-c1.txt",
+    "scratchpad/qa-m0j/out/band-c2.txt",
+    "scratchpad/qa-m0j/crops/sofa-s1.0.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-shadow-cushions",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/cushions/set-A.png",
+   "kind": "shadow",
+   "slot": "cushions",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0",
+   "evidence": [
+    "scratchpad/qa-m0j/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-layer-basket",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/basket/basket-zendrop-seagrass-belly-38x34.png",
+   "kind": "layer",
+   "slot": "basket",
+   "sha256_matches_handoff": true,
+   "verdict": "minor",
+   "finding": "M0J-L2",
+   "reason": "seagrass belly basket with handles and folded collar; body h/w 0.77 vs card 0.89 (-13%)",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/right-s1.0.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-shadow-basket",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/basket/basket-zendrop-seagrass-belly-38x34.png",
+   "kind": "shadow",
+   "slot": "basket",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0; falls right, away from the floor lamp",
+   "evidence": [
+    "scratchpad/qa-m0j/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-layer-tray",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/tray/nightstand-tray-cj-black-walnut-rect-tray.png",
+   "kind": "layer",
+   "slot": "tray",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "F2",
+   "reason": "black (L* 11.4, a* 2.7, b* 3.2; expected near (17, 7, 10.5) beside the table at L* 45 for walnut #5E4130), no grain; 217 px wide vs 179 at the clay (+21%, about 31 x 20: the 30 x 20 SKU, not the 25.5 x 16.5 sold)",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/table-s1.65.png",
+    "scratchpad/qa-m0j/crops/plates-s3.0.png",
+    "scratchpad/qa-m0j/out/sizes.json",
+    "scratchpad/qa-m0j/out/sup-table.jpg"
+   ]
+  },
+  {
+   "id": "jap-m0j-shadow-tray",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/tray/nightstand-tray-cj-black-walnut-rect-tray.png",
+   "kind": "shadow",
+   "slot": "tray",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "0 px (the contact is inside the layer); redone with the layer",
+   "evidence": [
+    "scratchpad/qa-m0j/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-layer-candle-holders",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2.png",
+   "kind": "layer",
+   "slot": "candle-holders",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "F2",
+   "reason": "the plates 82 and 85 px vs 63.5 for 10.5 cm (+29%, +34%), about twice the 7 cm candles (SKU 1.4x), touching (no 2 cm gap); ball feet not seen and a blue rim sheen (M0J-L5); candles cream, lit, small flame",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/plates-s3.0.png",
+    "scratchpad/qa-m0j/out/sizes.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-shadow-candle-holders",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2.png",
+   "kind": "shadow",
+   "slot": "candle-holders",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0",
+   "evidence": [
+    "scratchpad/qa-m0j/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-layer-bowl",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/bowl/bowl-cj-burnt-paulownia-footed-bowl-23-living.png",
+   "kind": "layer",
+   "slot": "bowl",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "F2",
+   "reason": "the footed charcoal bowl is 154 px vs 139 at the clay for 23 cm (+11%), uniform (h/w as the SKU); plain foot and a bronze sheen (M0J-L4)",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/table-s1.65.png",
+    "scratchpad/qa-m0j/out/sizes.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-shadow-bowl",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/bowl/bowl-cj-burnt-paulownia-footed-bowl-23-living.png",
+   "kind": "shadow",
+   "slot": "bowl",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0",
+   "evidence": [
+    "scratchpad/qa-m0j/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-layer-pendant",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/pendant/ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40.png",
+   "kind": "layer",
+   "slot": "pendant",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "F3, F4",
+   "reason": "a smeared ring about 7-10 px round the shade inside the layer alpha and the window mullion broken at its left (x1); the reflection in the glass is strong (median L* 59, p95 71) against the brief \"faint only\"; the shade itself is the card (40 x 22, 213 x 117 px)",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/pubx1-s0.749.png",
+    "scratchpad/qa-m0j/crops/refl-s2.0.png",
+    "scratchpad/qa-m0j/crops/refl-alpha.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-shadow-pendant",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/pendant/ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40.png",
+   "kind": "shadow",
+   "slot": "pendant",
+   "sha256_matches_handoff": true,
+   "verdict": "minor",
+   "finding": "M0J-L6",
+   "reason": "a shadow layer for the pendant (z 79; the cord shadow on the battens and the wall, 9,102 px, min 125) although brief ch. 7 and the skeleton give the pendant none; harmless",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/pendant-shadow.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-light-pendant",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/light/ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40.png",
+   "kind": "light (screen)",
+   "slot": "pendant",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "screen x (1 - alphas); stays with the default",
+   "evidence": [
+    "scratchpad/qa-m0j/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-light-floor-lamp",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/light/floor-lamp-aliexpress-wenyun-walnut-tripod-tube-415208.png",
+   "kind": "light (screen)",
+   "slot": "floor-lamp",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "the tube glow and the pool; no halo at x2.2",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/tube-s2.2.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-light-accent-sconces",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/light/accent-sconces-aliexpress-travertine-cylinder-walnut-choice.png",
+   "kind": "light (screen)",
+   "slot": "accent-sconces",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "F3",
+   "reason": "the right pool ends in a hard ellipse (one-pixel drops of 38-53 levels in the light layer; 5-6 L* over 2 px in the frame, the plaster texture p99 4.1), the left one a softer edge; seen at x1.5-x2.2",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/sconceR-pair.png",
+    "scratchpad/qa-m0j/crops/no-sconces.png",
+    "scratchpad/qa-m0j/crops/wallpub-s1.65.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-light-candle-holders",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/light/candles-on-candle-holders-aliexpress-matte-black-iron-pillar-set2.png",
+   "kind": "light (screen)",
+   "slot": "candle-holders",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "small flames, no halo",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/plates-s3.0.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-layer-vase-589009-l",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l.png",
+   "kind": "wheel option layer",
+   "slot": "vase",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "cream combed jar, cool edge to the glass only, the same branch; 29.6 x 13.7 cm (-4.5%); clean at x2.2 (the pasted test EDGE x3 / SHADOW x1 not seen); RND2 0 outside the union; no supplier pixels",
+   "evidence": [
+    "scratchpad/qa-m0j/crops/vase-pair-x2.2.png",
+    "scratchpad/qa-m0j/out/pasted.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-shadow-vase-589009-l",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l.png",
+   "kind": "wheel option shadow",
+   "slot": "vase",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0",
+   "evidence": [
+    "scratchpad/qa-m0j/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-manifest",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest.json",
+   "kind": "layer manifest",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "fail (held)",
+   "finding": "rule 7",
+   "reason": "structure, z order and the compose formula right (public: false on framed-art); held: it carries the failing rows; M0J-L6",
+   "evidence": [
+    "scratchpad/qa-m0j/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-manifest-wheels-r1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-wheels-r1.json",
+   "kind": "wheel manifest",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "fail (held)",
+   "finding": "rule 7",
+   "reason": "the vase wheel is right (default = the frame row, order, our passed stills); held: it carries the frame rows",
+   "evidence": [
+    "scratchpad/qa-m0j/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-default-frame",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/default-frame-m0j.png",
+   "kind": "default frame (public, 1920)",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "derived",
+   "reason": "composed from the failing layers (reproduced to 1 level); PR1 holds: no frames, no residue",
+   "evidence": [
+    "scratchpad/qa-m0j/out/pub.png",
+    "scratchpad/qa-m0j/crops/wallpub-s1.65.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-default-frame-internal",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/default-frame-m0j-internal.png",
+   "kind": "default frame (internal, with the triptych)",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "derived",
+   "reason": "composed from the failing layers (reproduced to 1 level)",
+   "evidence": [
+    "scratchpad/qa-m0j/out/full.png"
+   ]
+  },
+  {
+   "id": "japandi-wheel-studio-living-room-bowl-cj-burnt-paulownia-footed-bowl-23-living",
+   "path": "assets/renders/wheel-studio/japandi/living-room/bowl/bowl-cj-burnt-paulownia-footed-bowl-23-living.png",
+   "kind": "studio still",
+   "slot": "bowl",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "black recolour of our fire-colour still: backdrop 91.9/1.02/6.91, 1024 / 512, dE00 1.98 vs the black SKU, ringed foot and charred grain as the SKU; pixcheck 3 points, pix3 7 (NCC 0.06)",
+   "evidence": [
+    "scratchpad/qa-m0j/out/bowl-still-vs-sku.jpg"
+   ]
+  },
+  {
+   "id": "japandi-wheel-studio-living-room-bowl-cj-burnt-paulownia-footed-bowl-23-living-webp",
+   "path": "assets/renders/wheel-studio/japandi/living-room/bowl/bowl-cj-burnt-paulownia-footed-bowl-23-living.webp",
+   "kind": "studio still (webp)",
+   "slot": "bowl",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "black recolour of our fire-colour still: backdrop 91.9/1.02/6.91, 1024 / 512, dE00 1.98 vs the black SKU, ringed foot and charred grain as the SKU; pixcheck 3 points, pix3 7 (NCC 0.06)",
+   "evidence": [
+    "scratchpad/qa-m0j/out/bowl-still-vs-sku.jpg"
+   ]
+  }
+ ]
+}
