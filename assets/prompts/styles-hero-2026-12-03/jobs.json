@@ -18,13 +18,19 @@
    "style": "japandi",
    "who": "the coordinator",
    "allowance": "the gate edit (400) plus at most one correction edit (400) from the brief's ch. 12 reserve; nothing more; stop after the gate"
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "who": "the coordinator (FB46: the gate approved)",
+   "allowance": "M0-J plate, hero, up to 3 group edits, the vase sample slot and the missing stills, up to approval 3; at most 5,240 more (the Japandi cap 6,040 less the 800 of the gate); the brief's estimate 3,700 in total"
   }
  ],
- "estimate_tool": "var2_estimate_cost (2026-12-03): nano-banana-2 2K image-to-image 400",
+ "estimate_tool": "var2_estimate_cost (2026-12-03): nano-banana-2 2K image-to-image 400; (2026-12-04): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error",
- "tokens_total": 800,
+ "tokens_total": 1450,
  "by_style": {
-  "japandi": 800,
+  "japandi": 1450,
   "mediterranean": 0,
   "modern-country": 0,
   "boho": 0
@@ -32,10 +38,11 @@
  "by_style_stage": {
   "japandi": {
    "1 gate": 400,
-   "1 gate (correction from the ch. 12 reserve)": 400
+   "1 gate (correction from the ch. 12 reserve)": 400,
+   "2 plate": 650
   }
  },
- "left_of_cap": 23170,
+ "left_of_cap": 22520,
  "jobs": [
   {
    "key": "jap-m0j-gate-ed6-e1-20261203",
@@ -82,6 +89,26 @@
    "created_at": "2026-12-03T15:06:27Z",
    "verdict": "USED: the lumbar zone of ed6 (30 x 50 at the squares width); pixcheck no copy",
    "prompt_record": "assets/prompts/styles-hero-2026-12-03/jap-m0j-gate-ed6.json"
+  },
+  {
+   "key": "jap-m0j-pj-r1-20261204",
+   "date": "2026-12-04",
+   "style": "japandi",
+   "room": "living",
+   "frame": "M0-J plate P-J",
+   "stage": "2 plate",
+   "model": "seedream-5-pro 2K i2i (aspect auto)",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-04)",
+   "why": "brief ch. 11: the plate P-J, the empty room in blue hour; image 1 the clay plate guide (camera), image 2 the gate ed6 (the look), image 3 its window crop; no supplier image",
+   "input": "guide-plate 2a707dbb + ed6 c2a8501c + ed6 window f2ddf870",
+   "prompt_file": "scratch m0j/hero/prompts/pj.txt (sha256 9c422f56bf6d2966...)",
+   "forecast": "0 spent this run + plan 650+650+1200+400+300 = 3200, +25% = 4000 of 5240",
+   "state": "sent",
+   "pid": "6f73ecad-a984-457f-9ad2-4970e91aa689",
+   "task_id": "558e551bc5c0e87a1ffad85ceb19a566",
+   "share": "https://www.var2.ai/image/6f73ecad-a984-457f-9ad2-4970e91aa689",
+   "tokens_spent_reported": 650
   }
  ],
  "free_calls": [
@@ -134,9 +161,30 @@
    "call": "var2_get_image_result x3 (0 tokens)",
    "what": "edit 1: two checks (the first came back waiting); the correction: one",
    "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_estimate_cost",
+   "what": "seedream-5-pro 2K i2i, nano-banana-2 2K i2i, flux-2 1K t2i, remove-background (the M0-J run prices)",
+   "result": "650 / 400 / 250 / 50",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_request_upload + PUT x3",
+   "what": "P-J inputs: the clay plate guide (m0j clay/guide-plate.png, sha256 35e0a883...), the gate ed6 as JPEG (ce35209a...), its window crop 0,0,1180,1536 (d3894947...); sha256 checked after the PUT; ed6 pixcheck/pix3 on its product crops (floor lamp, sconces, triptych, vase, bowl, plates; x1, x3): no copy",
+   "urls": [
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/2a707dbb-9f74-4065-81d4-4618b9491494.png",
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/c2a8501c-0f99-42dc-86a8-dc450dc35c56.jpg",
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/f2ddf870-2ef6-49ee-96f8-021c2aa270fd.jpg"
+   ],
+   "sha256_checked": true,
+   "tokens": 0
   }
  ],
  "left_by_style_cap": {
-  "japandi": 5240
+  "japandi": 4590
  }
 }
