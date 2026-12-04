@@ -1,0 +1,59 @@
+{
+  "room": "corridor",
+  "style": "modern-country",
+  "frames": ["C0"],
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: all four styles). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. As in living-room.modern-country.json: the status field is shared by all styles",
+  "source": "docs/proposals/modern-country-rooms-stage1-2026-12-04.md section 4 (C0); house rules section 2",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/modern-country.md 1.0",
+  "station": "ENT20: one station with the hall (hall.modern-country.json), target 14-16; here 4 sold products and a 'coming soon' runner",
+  "gaps": "data/leads/modern-country-rooms-gaps-2026-12-04.json, rooms.corridor; gap_ref is a JSON pointer to the row",
+  "camera": "C0 (2.397, 17.110, 1.20), yaw 0, 24 mm. Full scene brief: the sheet, section 4",
+  "scores": "score = the sheet's modern-country score (= card style_scores.modern-country of 2026-12-04). No retail price is approved (rule h.10); costs and margins are in the cards and data/economics/products.json",
+  "buyable_legend": {
+    "yes": "active listing with shipping to Israel and a cost in the card, and a margin of 40% or more in the card, or already sold in warm-modern",
+    "yes*": "shipping and cost exist, but the Israeli price is not set yet (h.10)",
+    "cond": "one condition, written in buy_note: margin under 40% without loss (VR1 exception, flagged), CE, EN 71 or EN 13120, a specific SKU, photos, or a draft AE card",
+    "PR1": "a print: sold only after written rights; rendered in the set's frame (thin oak, ivory mat)",
+    "placeholder": "'coming soon' rug from text (FB43): no SKU, no price, no buy",
+    "values": "one per pick, in the picks' order; [] = empty slot (a gap)"
+  },
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "budget": "inside the entrance station line (H0, C0, D0): expected 10,540, ceiling 13,175 (sheet section 12). The house ceiling 71,890 opens only after approval 3 of the modern-country living room (FB50)",
+  "hero_render": {"blocked_by": ["picture-lights"], "note": "the C0 moment is the lit gallery: it waits until the AE draft card of the picture light passes (sheet sections 4, 11, 12). A blocked room waits at the end of the queue and does not stop other rooms"},
+  "counts": "4 sold products and a 'coming soon' runner",
+  "slots": {
+    "gallery-art": {"role": "trio, the corridor's move", "picks": [
+      {"card_id": "gallery-art-aliexpress-antique-botanical-posters-prints-710412", "score": 8.5, "why": "DEFAULT: antique botanicals"},
+      {"card_id": "framed-art-aliexpress-vintage-sketch-885707-work", "score": 7.5, "why": "three sketches"}
+    ], "buyable": ["PR1", "PR1"], "gap": "1 more set", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/corridor/3"},
+    "picture-lights": {"role": "3, one over each print", "lighting": true, "blocks_hero": true, "picks": [
+      {"card_id": "pool-aliexpress-satin-gold-rechargeable-picture-light-40", "score": 7.0, "why": "DEFAULT: battery picture light in satin gold"}
+    ], "buyable": ["cond"], "buy_note": "a draft AE card: verify from the photos that the finish is satin and not polished, CE and 2700K; the 33 and 35 cm SKUs for the narrow prints", "gap": "lighting (2 missing); blocks C0 until the draft passes", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/corridor/0"},
+    "ceiling-lights": {"role": "pair", "lighting": true, "picks": [
+      {"card_id": "ceiling-lights-aliexpress-scalloped-pleated-shade-26-pair", "score": 8.0, "why": "DEFAULT: empire pleated shades with a scalloped rim"}
+    ], "buyable": ["yes"], "buy_note": "43%, with the kit", "check": "d 26 against 30-40: check in C0. The same shade as the kids' pendants (a bridge)", "gap": "lighting (2 missing)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/corridor/1"},
+    "gallery-stool": {"picks": [
+      {"card_id": "gallery-stool-cj-cane-seat-round-stool-32x45", "score": 7.5, "why": "DEFAULT: rush seat and honey wood"}
+    ], "buyable": ["cond"], "buy_note": "21%", "gap": "2 missing", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/corridor/2"},
+    "runner-rug": {"picks": [
+      {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: flat wool in cream with a thin umber stripe, 80 x 250"}
+    ], "buyable": ["placeholder"], "gap": "none: a wheel slot for partner rugs (FB43)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/placeholder_rugs_FB43/corridor runner-rug"}
+  },
+  "accent_carriers": {
+    "sage": "the panelling and the leaves in the prints",
+    "clay_rose": "the flowers in the prints",
+    "antique_brass": "the picture lights and the door knobs",
+    "umber": "the frames"
+  },
+  "scene": {
+    "composition": "the gallery on the left wall at u 0.192-0.35; at the end, through the double doors, the hall and the living room",
+    "architecture": "sage panelling to 1.10, ceiling at 2.70 without beams, honey oak floor",
+    "light": "each of the three picture lights throws a soft fan on its print; the two pleated ceiling shades at 70%. No window, so no blue in the frame: it comes only from the far end"
+  }
+}

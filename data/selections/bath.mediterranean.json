@@ -1,0 +1,110 @@
+{
+  "room": "bath",
+  "style": "mediterranean",
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: 'all four styles'). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. Precedent: data/selections/living-room.mediterranean.json (FB40) and warm modern after approvals 1-2 (WMP2): picked cards stay 'candidate'; the field is shared by all styles",
+  "source": "docs/proposals/mediterranean-rooms-stage1-2026-12-04.md section 3 (table, fixed, accent carriers, scene brief), with sections 0, 1, 9 and 10",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/mediterranean.md 1.0 (chapters 2-10)",
+  "gaps": "data/leads/mediterranean-rooms-gaps-2026-12-04.json, array 'mediterranean'; gap_ref is a JSON pointer to the row; gap_ref null = the sheet names a gap that has no row in the file",
+  "scores": "score = the sheet's mediterranean score = card style_scores.mediterranean of 2026-12-04 (score_src 'sheet'). A card the sheet repeats in another colour without a score carries that card's score. No retail price is approved (rule ה.10): price_ils null. Card cost is not copied (see the card's price.cost); the sheet's ₪ price and margin are in 'buy'",
+  "buyable_legend": "slot 'buyable' = the default's state in the sheet's buy column (FB43): yes = a row in data/economics/products.json that does not lose (the % is the margin; under 40% is marked per rule ה.11); to-price = listing, price and Israel shipping on the card, no economics row yet; conditional = one open condition, named in 'condition'; no = with the reason; coming-soon = a placeholder with no SKU (FB43); fixed = not sold (plan B); none = no product in the slot. Each pick's 'buy' copies the sheet's cell for that option; 'still: shared (WM)' = the same SKU already shot in the warm-modern studio (0 tokens)",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "frames": ["B2", "B1"],
+  "camera": "point CB (3.80, 13.20, 1.15), 24 mm; B2 yaw -57 (the rest frame), B1 yaw -22. Architecture (tadelakt in sand #E2D3BC on the shower wall, lime elsewhere, koto floor, a linen curtain instead of glass (ב.5), rounded edges), light (cool shade and sky light, the two travertine lamps lit at 2,700 K) and the hero moments: the sheet, section 3, scene brief",
+  "sample_slot": "bath-towels",
+  "fb50": {
+    "spend": "SPEND2-HOUSES: the Mediterranean house cap 50,915 (no living room, no clips) opens only after the owner's approval 3 for the finished Mediterranean living room; a report at the end of each room; an overrun goes back to the owner and does not move between styles. This room (sheet section 10, row 2): B2 and B1, 2 plates, 2 heroes, 3 edits and the sample slot; 6 new stills, 11 shared; forecast 6,520, cap 8,150",
+    "bath_queue": "the owner did not answer the bath part of FB50. Default: the bath stays at the end of the queue until a buyable IP44 light is found. Here both lamp slots wait on dimensions (IP65 and CE declared) and the ceiling light is empty"
+  },
+  "counts": "22 slots: 7 full (3 options), 10 partial (bath-mat, wall-sconce, vanity-sconces, bin, toilet-paper-stand, toilet-brush, candle, toothbrush-cup, towel-ring, floor-planter), 5 empty (shower-stool, towel-ladder, ledge-planter, reed-diffuser, ceiling-light)",
+  "density": "the sheet: 14 buyable today; 17 with the two lamps (dimensions) and the planter; 22 with the gaps",
+  "slots": {
+    "bath-towels": {"axis": "colour and pattern", "sample_slot": true, "buyable": "to-price", "picks": [
+      {"card_id": "bath-towels-cj-striped-peshtemal-cotton-90x180", "option": {"color": "red"}, "score": 9.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "DEFAULT: the striped Turkish peshtemal, the Bible's towel and 'stripe'; the red carries terracotta"},
+      {"card_id": "bath-towels-cj-striped-peshtemal-cotton-90x180", "option": {"color": "green"}, "score": 9.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "the same card in green"},
+      {"card_id": "bath-towels-cj-waffle-cotton-milky-white-70x140", "score": 7.0, "score_src": "sheet", "buy": "yes (31.6% for the pair)", "price_ils": null, "still": "shared (WM)", "why": "milky white waffle cotton"}
+    ], "note": "the blue peshtemal is kept for a future Aegean variant, in one slot only", "gap": "none"},
+    "hand-towel": {"axis": "colour", "buyable": "to-price", "picks": [
+      {"card_id": "hand-towel-aliexpress-pure-linen-towel-38x55", "option": {"color": "Caramel"}, "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: pure linen in caramel"},
+      {"card_id": "hand-towel-aliexpress-pure-linen-towel-38x55", "option": {"color": "olive"}, "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "the same card in olive"},
+      {"card_id": "hand-towel-aliexpress-pure-linen-towel-38x55", "option": {"color": "linen"}, "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "the same card in linen"}
+    ], "gap": "none"},
+    "shower-curtain": {"axis": "texture", "buyable": "to-price", "picks": [
+      {"card_id": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: linen-blend slub panel"},
+      {"card_id": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "beige flax sheer panel"},
+      {"card_id": "shower-curtain-aliexpress-cotton-linen-look-panel-200x250", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "cotton-linen look panel"}
+    ], "gap": "the Bible's 'linen curtain with a stripe'", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/8"},
+    "shower-dispensers": {"axis": "colour", "buyable": "to-price", "picks": [
+      {"card_id": "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3", "score": 8.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "DEFAULT: three ribbed terracotta bottles in the niche (the B1 hero)"},
+      {"card_id": "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3", "score": 8.0, "score_src": "sheet", "buy": "to price (proposed ₪269)", "price_ils": null, "why": "sand coarse pottery"},
+      {"card_id": "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle", "score": 7.5, "score_src": "sheet", "buy": "yes (27.9%)", "price_ils": null, "still": "shared (WM)", "why": "sand ribbed ceramic"}
+    ], "gap": "none"},
+    "bath-mat": {"axis": "material", "buyable": "yes", "picks": [
+      {"card_id": "bath-mat-cj-tufted-cotton-frame-beige-40x60", "option": {"color": "Khaki"}, "score": 7.0, "score_src": "sheet", "buy": "yes (9%)", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: tufted cotton in khaki"},
+      {"card_id": "bath-mat-cj-solid-wood-slatted-61x45", "score": 7.5, "score_src": "sheet", "buy": "yes, 'pricier than the market' (₪419, 1.4%)", "price_ils": null, "why": "slatted solid wood"}
+    ], "note": "the waffle 248198 drops: microfibre (6.0)", "gap": "1 missing", "gap_ref": null},
+    "wall-sconce": {"frame": "B1", "axis": "material", "buyable": "conditional", "condition": "dimensions (IP65 and CE declared)", "picks": [
+      {"card_id": "wall-sconce-aliexpress-wabi-sabi-yellow-marble-037853", "score": 7.0, "score_src": "sheet", "buy": "conditional: dimensions; IP65 and CE declared", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: yellow travertine"},
+      {"card_id": "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468", "score": 7.0, "score_src": "sheet", "buy": "conditional: dimensions; IP65 and CE declared", "price_ils": null, "why": "natural stone cube"}
+    ], "gap": "1 missing: a plaster or ceramic lamp with IP44", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/7"},
+    "vanity-sconces": {"frame": "B2", "role": "pair", "buyable": "conditional", "condition": "dimensions", "picks": [
+      {"card_id": "vanity-sconces-aliexpress-wabi-sabi-yellow-marble-037853", "score": 7.0, "score_src": "sheet", "buy": "conditional: dimensions", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: the travertine pair either side of the basin (the B2 hero)"}
+    ], "note": "332886: 6.5, no IP in writing", "gap": "2 missing", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/7"},
+    "storage-basket": {"axis": "colour and material", "buyable": "to-price", "picks": [
+      {"card_id": "storage-basket-cj-two-tone-cotton-rope-basket-38x25x23", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: two-tone cotton rope"},
+      {"card_id": "storage-basket-cj-cotton-rope-basket-43x33x19", "option": {"color": "rust"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "cotton rope in rust"},
+      {"card_id": "storage-basket-foxhome-maui-straw-29x19x9", "score": 7.0, "score_src": "sheet", "buy": "conditional: an Israeli supplier", "price_ils": null, "why": "straw (Fox Home)"}
+    ], "note": "one of the two woven objects", "gap": "none"},
+    "bin": {"buyable": "to-price", "picks": [
+      {"card_id": "bin-aliexpress-natural-water-hyacinth-waste-basket", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "DEFAULT: water hyacinth; the second woven object"}
+    ], "gap": "2 missing", "gap_ref": null},
+    "toilet-paper-stand": {"buyable": "to-price", "picks": [
+      {"card_id": "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with", "option": {"color": "black"}, "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: the iron carrier"}
+    ], "gap": "2 missing (the sheet's section 9, item 9: second list for the wheels)", "gap_ref": null},
+    "toilet-brush": {"buyable": "yes", "picks": [
+      {"card_id": "toilet-brush-cj-fluted-ceramic-holder-black-handle", "score": 8.0, "score_src": "sheet", "buy": "yes (6.7%)", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: fluted ceramic holder; carries terracotta"},
+      {"card_id": "toilet-brush-aliexpress-striped-ceramic-holder-165620", "option": {"sku": "A"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "striped ceramic holder"}
+    ], "gap": "1 missing", "gap_ref": null},
+    "candle": {"buyable": "yes", "picks": [
+      {"card_id": "candle-cj-ribbed-matte-ceramic-candle-cup-9", "score": 7.0, "score_src": "sheet", "buy": "yes (40.4%)", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: ribbed matte ceramic cup"},
+      {"card_id": "candle-cj-matte-footed-ceramic-cup-12", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "matte footed cup"}
+    ], "note": "candles unlit (Bible 7)", "gap": "not named in the sheet (2 options)"},
+    "soap-dispenser": {"axis": "material", "buyable": "yes", "picks": [
+      {"card_id": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle", "score": 7.5, "score_src": "sheet", "buy": "yes (19.7%)", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: sand ribbed ceramic"},
+      {"card_id": "soap-dispenser-cj-matte-ceramic-cream-black-pump", "score": 7.0, "score_src": "sheet", "buy": "yes (6.4%)", "price_ils": null, "why": "matte cream ceramic, black pump"},
+      {"card_id": "soap-dispenser-aliexpress-beige-travertine-bathroom-accessorie-528496", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "beige travertine"}
+    ], "gap": "none"},
+    "toothbrush-cup": {"buyable": "yes", "picks": [
+      {"card_id": "toothbrush-cup-cj-silver-travertine-cup", "score": 7.5, "score_src": "sheet", "buy": "yes (6%)", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: travertine cup"}
+    ], "gap": "2 missing (the sheet's section 9, item 9: second list for the wheels)", "gap_ref": null},
+    "vanity-vase": {"axis": "colour", "buyable": "to-price", "picks": [
+      {"card_id": "vanity-vase-cj-wood-fired-stoneware-bud-vase-12", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "DEFAULT: wood-fired stoneware"},
+      {"card_id": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "sand-oat bud vase"},
+      {"card_id": "vanity-vase-cj-textured-white-glaze-bud-vase-10", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "textured white glaze"}
+    ], "gap": "none"},
+    "towel-ring": {"axis": "shape; iron", "buyable": "to-price", "picks": [
+      {"card_id": "towel-ring-aliexpress-minimalist-oval-towel-ring-663845", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "DEFAULT: oval ring"},
+      {"card_id": "towel-ring-cj-matte-black-aluminium-ring-16", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "round matte black ring"}
+    ], "note": "solid brass drops (5.0)", "gap": "not named in the sheet (2 options)"},
+    "floor-planter": {"buyable": "conditional", "condition": "an Israeli supplier", "picks": [
+      {"card_id": "planter-mashtelaadhabait-wide-lip-42", "score": 7.0, "score_src": "sheet", "buy": "conditional: an Israeli supplier", "price_ils": null, "why": "DEFAULT: with a plant (filler)"}
+    ], "gap": "terracotta pots from Israel (the sheet's section 9, item 5)", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/5"},
+    "shower-stool": {"buyable": "none", "picks": [], "gap": "EMPTY: IKEA SKOGSTA 7.0 is not buyable", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/9"},
+    "towel-ladder": {"buyable": "none", "picks": [], "gap": "EMPTY", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/10"},
+    "ledge-planter": {"buyable": "none", "picks": [], "gap": "EMPTY", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/11"},
+    "reed-diffuser": {"buyable": "none", "picks": [], "gap": "EMPTY: the 'travertine look' diffuser is 5.5", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/11"},
+    "ceiling-light": {"buyable": "none", "picks": [], "gap": "EMPTY: the opal glass drum is 3.0", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/6"}
+  },
+  "fixed": "the vanity cabinet in lime-cream with no handles (not sold)",
+  "accent_carriers": {
+    "terracotta_secondary": "the koto, the niche bottles, the peshtemal stripes and the toilet brush",
+    "iron": "the paper stand and the towel ring, in every variant",
+    "olive_leaf": "the plant in the pot, plus the hand towel in olive",
+    "fibres": "the bin and the basket, exactly two"
+  }
+}

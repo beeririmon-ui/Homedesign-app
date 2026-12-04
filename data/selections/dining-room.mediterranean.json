@@ -1,0 +1,123 @@
+{
+  "room": "dining-room",
+  "style": "mediterranean",
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: 'all four styles'). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. Precedent: data/selections/living-room.mediterranean.json (FB40) and warm modern after approvals 1-2 (WMP2): picked cards stay 'candidate'; the field is shared by all styles",
+  "source": "docs/proposals/mediterranean-rooms-stage1-2026-12-04.md section 2 (table, fixed, accent carriers, scene brief, gaps), with sections 0, 1, 9 and 10",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/mediterranean.md 1.0 (chapters 2-10)",
+  "gaps": "data/leads/mediterranean-rooms-gaps-2026-12-04.json, array 'mediterranean'; gap_ref is a JSON pointer to the row; gap_ref null = the sheet names a gap that has no row in the file",
+  "scores": "score = the sheet's mediterranean score = card style_scores.mediterranean of 2026-12-04 (score_src 'sheet'). A card the sheet repeats in another colour without a score carries that card's score. No retail price is approved (rule ה.10): price_ils null. Card cost is not copied (see the card's price.cost); the sheet's ₪ price and margin are in 'buy'",
+  "buyable_legend": "slot 'buyable' = the default's state in the sheet's buy column (FB43): yes = a row in data/economics/products.json that does not lose (the % is the margin; under 40% is marked per rule ה.11); to-price = listing, price and Israel shipping on the card, no economics row yet; conditional = one open condition, named in 'condition'; no = with the reason; coming-soon = a placeholder with no SKU (FB43); fixed = not sold (plan B); none = no product in the slot. Each pick's 'buy' copies the sheet's cell for that option; 'still: shared (WM)' = the same SKU already shot in the warm-modern studio (0 tokens)",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "frames": ["D1", "D2"],
+  "camera": "point PD (2.80, 3.80, 1.10), 24 mm; D1 yaw -56, D2 yaw -86 (as registered in warm modern; the shared D2 stays -91); the bench cut in the foreground. Architecture (Bible 2.1), light (17:00, cool sky shade at about 7,500 K, white balance 5,000 K, the pendant lit at 2,700 K, the sunlit living room through the arch as the bright spot) and the hero moments: the sheet, section 2, scene brief",
+  "sample_slot": "table-runner",
+  "fb50": {
+    "spend": "SPEND2-HOUSES: the Mediterranean house cap 50,915 (no living room, no clips) opens only after the owner's approval 3 for the finished Mediterranean living room; a report at the end of each room; an overrun goes back to the owner and does not move between styles. This room (sheet section 10, row 1): D1 and D2, 2 plates, 2 heroes, 4 edits and the sample slot; 7 new stills, 13 shared; forecast 7,240, cap 9,050"
+  },
+  "counts": "24 slots: 12 full (3 options), 7 partial (floor-vase, bench-pad, framed-art, open-shelf-ceramics, condiment-set, paper-towel-holder, herb-pots), 3 empty (utensil-crock, canisters, step-stool), 2 placeholders (dining-rug, kitchen-runner)",
+  "density": "the sheet: 19 products plus 2 placeholders; 22 with the gaps. Buyable today: 18 (section 0)",
+  "slots": {
+    "dining-pendant": {"axis": "shape", "buyable": "to-price", "picks": [
+      {"card_id": "pendant-aliexpress-dense-woven-rattan-dome-pendant", "score": 8.0, "score_src": "sheet", "buy": "to price (CE declared)", "price_ils": null, "why": "DEFAULT: the same dome as the living room: one lighting family (ג.7)"},
+      {"card_id": "dining-pendant-aliexpress-hand-woven-bamboo-wave-pendant", "score": 7.0, "score_src": "sheet", "buy": "to price, CE", "price_ils": null, "why": "variant 2: hand-woven bamboo wave"},
+      {"card_id": "pendant-aliexpress-rustic-woven-pendant-light-200914", "score": 7.0, "score_src": "sheet", "buy": "to price (₪149, landed ₪83)", "price_ils": null, "why": "variant 3: rustic woven"}
+    ], "condition": "all three: a linen lining", "check": "the 40 dome: check in the clay against 45-55", "gap": "none"},
+    "table-runner": {"axis": "colour", "sample_slot": true, "buyable": "to-price", "picks": [
+      {"card_id": "table-runner-aliexpress-french-linen-stonewash-40x140", "option": {"color": "Caramel"}, "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: caramel carries terracotta"},
+      {"card_id": "table-runner-aliexpress-french-linen-stonewash-40x140", "option": {"color": "Olive green"}, "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "the same card in olive green: carries the olive leaf"},
+      {"card_id": "table-runner-cj-linen-look-sage-fringe", "option": {"color": "beige"}, "score": 7.0, "score_src": "sheet", "buy": "yes (33.3%)", "price_ils": null, "why": "beige with a fringe"}
+    ], "gap": "none"},
+    "centerpiece-vase": {"axis": "shape", "buyable": "yes", "picks": [
+      {"card_id": "nightstand-vase-cj-unglazed-white-amphora-26", "option": {"style": "type-c"}, "score": 8.5, "score_src": "sheet", "buy": "yes (42.8%)", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: unglazed white amphora"},
+      {"card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009", "score": 8.5, "score_src": "sheet", "buy": "yes (35%)", "price_ils": null, "why": "distressed clay"},
+      {"card_id": "vase-cj-whitewashed-terracotta-amphora-28", "score": 9.0, "score_src": "sheet", "buy": "yes (29%)", "price_ils": null, "why": "whitewashed terracotta amphora; a different SKU from the living room's sill jar"}
+    ], "filler": "two olive branches", "gap": "none"},
+    "candle-holders": {"axis": "material; every variant carries iron, as in the living room", "buyable": "yes", "picks": [
+      {"card_id": "candle-holders-aliexpress-matte-black-iron-pillar-set2", "score": 7.5, "score_src": "sheet", "buy": "yes (5.1%)", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: matte black iron plates"},
+      {"card_id": "candle-holders-cj-black-iron-ball-foot-plate-11", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "iron on ball feet"},
+      {"card_id": "candle-holders-cj-turned-wood-pedestal-15", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "turned wood pedestal"}
+    ], "note": "candles unlit", "gap": "none"},
+    "curtains": {"axis": "colour and texture", "buyable": "to-price", "picks": [
+      {"card_id": "curtains-aliexpress-linen-blend-s-fold-180502", "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: linen blend in S-folds"},
+      {"card_id": "curtains-aliexpress-natural-linen-s-fold-613202", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "natural linen in S-folds"},
+      {"card_id": "curtains-aliexpress-cotton-linen-curtain-look-902882", "score": 7.5, "score_src": "sheet", "buy": "yes (27.1%)", "price_ils": null, "why": "cotton-linen look"}
+    ], "shell": "a thin iron rod (shell)", "gap": "none"},
+    "floor-vase": {"buyable": "yes", "picks": [
+      {"card_id": "pool-cj-terracotta-amphora-floor-51", "score": 7.5, "score_src": "sheet", "buy": "yes, ₪959 (0.2%, ה.11)", "price_ils": null, "why": "DEFAULT: terracotta floor amphora"}
+    ], "check": "51 is low for the floor: check in the clay", "gap": "2 missing: an amphora from Israel", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/15"},
+    "bench-pad": {"axis": "thickness and colour", "buyable": "to-price", "picks": [
+      {"card_id": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5", "option": {"color": "Khaki"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: linen-look box cushion"},
+      {"card_id": "bench-pad-aliexpress-linen-look-flat-cushion-130x35x3", "option": {"color": "sand"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "flat cushion in sand"}
+    ], "gap": "1 missing: linen with a stripe", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/16"},
+    "dining-rug": {"buyable": "coming-soon", "picks": [], "placeholder": {"spec": "flat jute with plain edges, 170 x 240", "sku": null, "wheel": "a wheel for partners"}, "gap": "none: a placeholder, not a gap (FB43)"},
+    "framed-art": {"buyable": "conditional", "condition": "PR1", "picks": [
+      {"card_id": "framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890", "option": {"design": "with olive"}, "score": 8.0, "score_src": "sheet", "buy": "conditional: PR1", "price_ils": null, "why": "DEFAULT: leans on the olive-wood shelf"}
+    ], "gap": "2 missing (the sheet); the gaps file has only the PR1 rights row for the 802890 series", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/21"},
+    "open-shelf-ceramics": {"buyable": "yes", "picks": [
+      {"card_id": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar", "score": 8.0, "score_src": "sheet", "buy": "yes (8.3%)", "price_ils": null, "still": "shared (WM, the pitcher)", "why": "DEFAULT: patina clay pitcher and jar"}
+    ], "gap": "2 missing: a jar with handles, terracotta (Morandi 5.0)", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/15"},
+    "kitchen-sconce": {"axis": "material: stone or woven", "buyable": "yes", "picks": [
+      {"card_id": "wall-sconce-cj-travertine-dome-15-alt", "score": 7.0, "score_src": "sheet", "buy": "yes (26.2%)", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: travertine dome"},
+      {"card_id": "kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733", "score": 7.0, "score_src": "sheet", "buy": "to price, CE", "price_ils": null, "why": "woven bamboo with a plug"},
+      {"card_id": "kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712", "score": 7.0, "score_src": "sheet", "buy": "to price, CE", "price_ils": null, "why": "woven rattan"}
+    ], "note": "with the pendant, two woven objects at most", "gap": "none"},
+    "sink-set": {"axis": "colour", "buyable": "yes", "picks": [
+      {"set_id": "A", "items": ["soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle", "trinket-dish-cj-travertine-rough-edge-10x10 (20 x 10)"], "item_scores": [7.5, 7.5], "buy": "yes (19.7%, 32.8%)", "price_ils": null, "still": "shared (WM, the dispenser)", "why": "DEFAULT: the sand ribbed pump bottle on the travertine dish"},
+      {"set_id": "B", "items": ["shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3 (one bottle)", "trinket-dish-cj-travertine-rough-edge-10x10 (20 x 10)"], "item_scores": [8.5, 7.5], "buy": "to price", "price_ils": null, "why": "one ribbed terracotta bottle on the same dish"},
+      {"set_id": "C", "items": ["soap-dispenser-cj-matte-ceramic-cream-black-pump", "trinket-dish-cj-travertine-rough-edge-10x10 (20 x 10)"], "item_scores": [7.0, 7.5], "buy": "yes (6.4%)", "price_ils": null, "why": "matte cream ceramic on the same dish"}
+    ], "note": "the pumps are black: an iron line", "gap": "none"},
+    "utensil-crock": {"buyable": "none", "picks": [], "gap": "EMPTY: a clay or terracotta crock, 12-15 x 16-20", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/12"},
+    "cutting-boards": {"axis": "material and shape", "buyable": "to-price", "picks": [
+      {"card_id": "cutting-boards-cj-olive-wood-irregular-paddle", "score": 9.0, "score_src": "sheet", "buy": "to price (per board, ₪149-199; the pair loses)", "price_ils": null, "why": "DEFAULT: real olive wood, leaning on the backsplash (D2)"},
+      {"card_id": "cutting-boards-cj-acacia-paddle-pair-43-35", "score": 7.5, "score_src": "sheet", "buy": "yes (19.1%)", "price_ils": null, "why": "acacia paddle pair"},
+      {"card_id": "cutting-boards-aliexpress-2pcs-1pc-wooden-cutting-280363", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "shared (WM)", "why": "wooden boards"}
+    ], "gap": "none"},
+    "condiment-set": {"axis": "colour", "buyable": "yes", "picks": [
+      {"set_id": "A", "items": ["condiment-set-cj-kiln-stoneware-oil-cruet-trio Kiln Baked White", "condiment-set-cj-rubberwood-mill-pair-6in"], "item_scores": [8.0, 6.5], "buy": "yes (34.5%, 6%)", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: the cruet in Kiln Baked White with the mill pair. The sheet scores the set 8.0; the mills alone are 6.5 and enter only with the cruet (card reason)"},
+      {"set_id": "B", "items": ["condiment-set-cj-kiln-stoneware-oil-cruet-trio Kiln Baked Green"], "item_scores": [8.0], "buy": "the row's one cell: yes (34.5%, 6%)", "price_ils": null, "why": "the same cruet in Kiln Baked Green: an olive leaf in the green SKU. The sheet does not say whether the mills stay"}
+    ], "gap": "1 missing: a pair of olive-wood mills (the mills are 6.5 today)", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/16"},
+    "bowl": {"axis": "material and colour", "buyable": "yes", "picks": [
+      {"card_id": "bowl-cj-glutinous-white-belly-bowl-21", "score": 7.5, "score_src": "sheet", "buy": "yes (8.6%)", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: white belly bowl"},
+      {"card_id": "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "corrugated stoneware, raw rim"},
+      {"card_id": "bowl-cj-speckled-ivory-wide-bowl-21", "score": 8.5, "score_src": "sheet", "buy": "yes (11.8%)", "price_ils": null, "why": "speckled ivory"}
+    ], "filler": "figs, up to 5, instead of the slot's pears (Bible 9.3)", "gap": "none"},
+    "paper-towel-holder": {"buyable": "to-price", "picks": [
+      {"card_id": "paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand", "option": {"wood": "Acacia"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: acacia slotted stand"},
+      {"card_id": "paper-towel-holder-aliexpress-slotted-wood-round-base-31", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "slotted wood on a round base"}
+    ], "gap": "1 missing (an olive-wood stand)", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/16"},
+    "tableware-set": {"axis": "colour and glaze", "buyable": "to-price", "picks": [
+      {"card_id": "tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: corrugated stoneware"},
+      {"card_id": "tableware-set-cj-swirl-coarse-pottery-set-23", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "swirl coarse pottery"},
+      {"card_id": "tableware-set-cj-speckled-oat-stoneware-bowl-13", "score": 7.0, "score_src": "sheet", "buy": "yes (0.3%)", "price_ils": null, "why": "speckled oat stoneware"}
+    ], "gap": "none"},
+    "mug-set": {"wheel": false, "buyable": "yes", "picks": [
+      {"card_id": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3", "score": 7.5, "score_src": "sheet", "buy": "yes (22.9%)", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: sandy stoneware, glazed rim"},
+      {"card_id": "mug-set-cj-speckled-stoneware-mug-raw-rim-set3", "option": {"color": "army green"}, "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "speckled stoneware in army green"},
+      {"card_id": "mug-set-aliexpress-oat-matte-cup-acacia-saucer-573382", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "oat matte cup on an acacia saucer"}
+    ], "note": "no wheel: 0.16% of the frame, as in warm modern", "gap": "none"},
+    "herb-pots": {"buyable": "to-price", "picks": [
+      {"card_id": "herb-pots-cj-fern-print-terracotta-pot-11-pair", "option": {"color": "Khaki With Black"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "DEFAULT: terracotta pot pair"}
+    ], "filler": "the herb leaves", "gap": "2 missing: plain terracotta", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/15"},
+    "canisters": {"buyable": "none", "picks": [], "gap": "EMPTY: zendrop-2814530 (6.5) is cold white; cream or clay with a wooden lid is needed", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/13"},
+    "tea-towel": {"axis": "colour", "buyable": "to-price", "picks": [
+      {"card_id": "tea-towel-aliexpress-pure-linen-towel-38x55", "option": {"color": "Caramel"}, "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: pure linen in caramel"},
+      {"card_id": "tea-towel-aliexpress-pure-linen-towel-38x55", "option": {"color": "olive"}, "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "the same card in olive"},
+      {"card_id": "tea-towel-zendrop-cotton-linen-washed-60x45", "sheet_name": "zendrop-2659597 (the card's file name)", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "washed cotton-linen"}
+    ], "gap": "none"},
+    "kitchen-runner": {"buyable": "coming-soon", "picks": [], "placeholder": {"spec": "jute 80 x 250", "sku": null}, "gap": "none: a placeholder, not a gap (FB43)"},
+    "step-stool": {"buyable": "none", "picks": [], "gap": "EMPTY: IKEA 6.0; an olive-wood or acacia stool", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/14"}
+  },
+  "fixed": "plan B, not sold: a thick wooden table 160 x 85, wooden chairs with rush seats, and a bench (Bible 2.3). The rush seats are furniture and do not count in the woven quota",
+  "accent_carriers": {
+    "terracotta_secondary": "the koto, the runner in caramel and the herb pots",
+    "olive_leaf": "the olive branches in the centerpiece vase and the herb leaves (fixed filler), plus the runner or the cruet in olive",
+    "iron": "every candle-holder variant, plus the thin iron curtain rod",
+    "fibres": "the pendant, plus the wall lamp when it is woven; two at most"
+  }
+}

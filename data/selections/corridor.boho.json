@@ -1,0 +1,57 @@
+{
+  "room": "corridor",
+  "style": "boho",
+  "frames": ["HC-B"],
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: all four styles); this is the sheet's BOHO-R2, including the registration in its section 10. Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. As in living-room.boho.json: the status field is shared by all styles",
+  "source": "docs/proposals/boho-rooms-stage1-2026-12-04.md section 8 (the corridor's rows of the entrance table; the hall's rows are in hall.boho.json)",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/boho.md 1.0",
+  "station": "ENT20: one station with the hall (hall.boho.json), target 14-16; here 3 products with a card and a 'coming soon' runner",
+  "gaps": "data/leads/boho-rooms-gaps-2026-12-04.json, rooms.entrance (one list for the hall and the corridor); gap_ref is a JSON pointer to the row",
+  "camera": "HC-B, toward the corridor, 24 mm, as registered in warm-modern. Full scene brief: the sheet, section 8.3",
+  "scores": "score = the sheet's boho score (= card style_scores.boho of 2026-12-04). No retail price is approved (rule h.10); costs and margins are in the cards and data/economics/products.json",
+  "caveat": "the sheet opened no image: colour was judged from the card text and the SKU names, and the HEX in the cards are estimates. Every default is conditional on reading its image before the plate, as in the living room",
+  "buyable_legend": {
+    "yes": "a price that does not lose money and gives 40% or more (a row in data/economics/products.json, or the sum in the card notes)",
+    "yes-low": "does not lose money but is under 40%: the VR1 exception, like most of what warm-modern sells today",
+    "yes-high": "'expensive vs the market' (h.13)",
+    "ws": "the same listing is already sold in warm-modern, in another tone or the same",
+    "check": "listing, supplier price and shipping to Israel exist, but no economics row yet; checked at 0 tokens before the plate, and what fails leaves the slot",
+    "no": "loses money, express only, or sold out",
+    "PR1 / CE / EN 71 / EN 13120 / IP44": "an open rights or standard gate",
+    "placeholder": "'coming soon' rug from text (FB43): no SKU, no price, no buy",
+    "values": "one per pick, in the picks' order; several codes in one value are joined with ', '; [] = empty slot (a gap)"
+  },
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "budget": "inside the entrance and corridor line: expected 7,990, ceiling 9,988 (sheet section 9). The house ceiling 41,500 opens only after approval 3 of the boho living room (FB50)",
+  "hero_render": {"blocked_by": [], "order": "rendered with the entrance, last in the boho house (the door concept, FB5, FB6)"},
+  "counts": "3 products with a card and a 'coming soon' runner; 1 empty slot (picture-lights)",
+  "slots": {
+    "gallery-art": {"note": "placed by homography in code", "picks": [
+      {"card_id": "gallery-art-aliexpress-boho-leaves-abstract-set3-575303", "score": 8.0, "why": "DEFAULT: 'three earth prints'"}
+    ], "buyable": ["PR1"], "gap": "another set of prints for the gallery", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/entrance/5"},
+    "gallery-stool": {"picks": [
+      {"card_id": "gallery-stool-cj-cane-seat-round-stool-32x45", "option": {"color": "Walnut Color"}, "score": 8.0, "why": "DEFAULT: a cane seat"}
+    ], "buyable": ["check"], "note": "the other stools are generic wood, 6.0-6.5", "gap": "a second stool", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/entrance/7"},
+    "ceiling-lights": {"role": "pair", "lighting": true, "picks": [
+      {"card_id": "ceiling-lights-aliexpress-retro-led-bamboo-woven-086617", "score": 8.0, "why": "DEFAULT: woven bamboo flush lights"},
+      {"card_id": "ceiling-light-aliexpress-semi-circular-natural-handmade-958145", "option": {"unit": "a pair"}, "score": 7.5, "why": "semi-circular natural, a pair"}
+    ], "buyable": ["yes", "check"], "gap": "none"},
+    "runner-rug": {"picks": [
+      {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: a kilim runner, from text"}
+    ], "buyable": ["placeholder"], "gap": "none: the placeholder waits for partners (FB43)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/entrance/8"},
+    "picture-lights": {"lighting": true, "picks": [], "buyable": [], "gap": "EMPTY: picture lights; the black ones are 4.0, the satin gold 6.5", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/entrance/4"}
+  },
+  "accent_carriers": {
+    "rust_or_terracotta": "the prints (sheet 8.2), and the runner (placeholder)"
+  },
+  "scene": {
+    "HC-B": "plaster, the tiles continue, no beams (2.70). The three earth prints, the cane stool under them, and the two bamboo flush lights",
+    "light": "indirect light from the roof light; the lamps are on"
+  }
+}

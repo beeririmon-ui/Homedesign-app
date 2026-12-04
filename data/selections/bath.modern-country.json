@@ -1,0 +1,112 @@
+{
+  "room": "bath",
+  "style": "modern-country",
+  "frames": ["B1", "B2"],
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: all four styles). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50); the bath lighting first (sheet section 11)",
+  "card_status": "NOT changed. As in living-room.modern-country.json: the status field is shared by all styles",
+  "source": "docs/proposals/modern-country-rooms-stage1-2026-12-04.md section 6 (B1, B2); house rules section 2; lighting section 11",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/modern-country.md 1.0",
+  "gaps": "data/leads/modern-country-rooms-gaps-2026-12-04.json, rooms.bath; gap_ref is a JSON pointer to the row",
+  "camera": "B1 (3.80, 13.20, 1.15), yaw -22, 24 mm; B2 yaw -57. Full scene brief: the sheet, section 6",
+  "scores": "score = the sheet's modern-country score (= card style_scores.modern-country of 2026-12-04). No retail price is approved (rule h.10); costs and margins are in the cards and data/economics/products.json",
+  "buyable_legend": {
+    "yes": "active listing with shipping to Israel and a cost in the card, and a margin of 40% or more in the card, or already sold in warm-modern",
+    "yes*": "shipping and cost exist, but the Israeli price is not set yet (h.10)",
+    "cond": "one condition, written in buy_note: margin under 40% without loss (VR1 exception, flagged), CE, EN 71 or EN 13120, a specific SKU, photos, or a draft AE card",
+    "PR1": "a print: sold only after written rights; rendered in the set's frame (thin oak, ivory mat)",
+    "placeholder": "'coming soon' rug from text (FB43): no SKU, no price, no buy",
+    "values": "one per pick, in the picks' order; [] = empty slot (a gap)"
+  },
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "budget": "expected 10,200, ceiling 12,750 (sheet section 12). The house ceiling 71,890 opens only after approval 3 of the modern-country living room (FB50)",
+  "hero_render": {"blocked_by": ["vanity-sconces (B2)", "wall-sconce (B1)"], "rule": "FB50: the owner did not answer the bath part; the default holds: the bath waits at the end of the queue until buyable IP44 lighting is found (the sheet's question 3). Sourcing in AE and Israeli lighting research meanwhile, with no contact without the owner"},
+  "counts": "16 sold products; 8 empty slots, 3 of them lighting",
+  "slots": {
+    "shower-curtain": {"role": "the hero of B1", "axis": "texture", "picks": [
+      {"card_id": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270", "score": 7.5, "why": "DEFAULT: slub stripes"},
+      {"card_id": "shower-curtain-aliexpress-cotton-linen-look-panel-200x250", "score": 7.0, "why": "cotton linen look"},
+      {"card_id": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270", "score": 7.0, "why": "beige flax sheer"}
+    ], "buyable": ["yes", "yes*", "yes*"], "buy_note": "the default is sold in warm-modern", "gap": "real cotton ticking with a 1 cm stripe", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/5"},
+    "vanity-sconces": {"role": "the pair in the hero of B2", "lighting": true, "blocks_hero": true, "picks": [], "buyable": [], "gap": "EMPTY, lighting, blocks B2: opal on antique brass, IP44, CE, 2700K", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/0"},
+    "wall-sconce": {"frame": "B1", "lighting": true, "blocks_hero": true, "picks": [], "buyable": [], "gap": "EMPTY, lighting, blocks B1: without a lamp the frame loses 'the lamps are the exposure'", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/1"},
+    "ceiling-light": {"lighting": true, "picks": [], "buyable": [], "gap": "EMPTY, lighting: the CJ opal drum scored 6.5; the silver trim is out and CE is not declared", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/2"},
+    "bath-mat": {"picks": [
+      {"card_id": "bath-mat-cj-tufted-cotton-frame-beige-40x60", "score": 7.0, "why": "DEFAULT: tufted cotton"}
+    ], "buyable": ["yes*"], "buy_note": "in warm-modern in the khaki SKU", "gap": "a cotton waffle mat (the AE waffle is microfibre)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/4"},
+    "bath-towels": {"axis": "the tone of white", "picks": [
+      {"card_id": "bath-towels-cj-waffle-cotton-milky-white-70x140", "score": 7.5, "why": "DEFAULT: milky white waffle"},
+      {"card_id": "bath-towels-cj-cotton-waffle-white", "score": 7.0, "why": "white waffle"}
+    ], "buyable": ["yes", "yes*"], "gap": "none"},
+    "hand-towel": {"sample_slot": "the wheel: sage, natural and milk (the sheet)", "picks": [
+      {"card_id": "hand-towel-aliexpress-pure-linen-towel-38x55", "option": {"color": "sage"}, "score": 7.5, "why": "DEFAULT: pure linen in sage, the sage carrier"}
+    ], "buyable": ["yes"], "gap": "none"},
+    "towel-ring": {"axis": "the base", "picks": [
+      {"card_id": "towel-ring-aliexpress-antique-brass-towel-ring", "score": 8.0, "why": "DEFAULT: antique brass ring"},
+      {"card_id": "towel-ring-aliexpress-antique-brass-towel-ring-with-engraved-round", "score": 7.0, "why": "engraved round base"},
+      {"card_id": "towel-ring-aliexpress-antique-brass-round-ring-654341", "score": 7.0, "why": "round ring"}
+    ], "buyable": ["cond", "yes*", "cond"], "buy_note": "about 29%; 22% for v3", "note": "the brass carrier", "gap": "none"},
+    "toilet-paper-stand": {"picks": [
+      {"card_id": "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with", "option": {"color": "brushed gold only"}, "score": 7.0, "why": "DEFAULT: the brushed gold SKU only"}
+    ], "buyable": ["cond"], "buy_note": "verify the SKU and the satin", "gap": "none"},
+    "bin": {"axis": "material", "picks": [
+      {"card_id": "bin-cj-bent-walnut-round-swing-lid", "option": {"color": "willow"}, "score": 7.0, "why": "DEFAULT: bent wood in the willow SKU"},
+      {"card_id": "bin-aliexpress-natural-water-hyacinth-waste-basket", "score": 7.0, "why": "water hyacinth"}
+    ], "buyable": ["yes", "yes*"], "buy_note": "the default is sold in warm-modern, in walnut", "gap": "none"},
+    "toilet-brush": {"axis": "tone", "picks": [
+      {"card_id": "toilet-brush-aliexpress-striped-ceramic-holder-165620", "score": 7.0, "why": "DEFAULT: cream stripes"},
+      {"card_id": "toilet-brush-cj-fluted-ceramic-holder-black-handle", "score": 7.0, "why": "terracotta"}
+    ], "buyable": ["yes*", "yes"], "gap": "none"},
+    "storage-basket": {"picks": [
+      {"card_id": "storage-basket-cj-cotton-rope-basket-43x33x19", "score": 7.0, "why": "DEFAULT: cream cotton rope"}
+    ], "buyable": ["yes*"], "gap": "wicker with a lid", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/9"},
+    "candle": {"axis": "shape", "note": "the candle is unlit (lit only in the living room and the dining)", "picks": [
+      {"card_id": "candle-cj-embossed-floral-cream-jar-8", "score": 8.0, "why": "DEFAULT: embossed flowers"},
+      {"card_id": "candle-cj-matte-footed-ceramic-cup-12", "score": 7.0, "why": "matte footed cup"},
+      {"card_id": "candle-cj-ribbed-matte-ceramic-candle-cup-9", "score": 7.0, "why": "ribbed matte cup"}
+    ], "buyable": ["yes*", "yes*", "yes"], "gap": "none"},
+    "soap-dispenser": {"picks": [
+      {"card_id": "soap-dispenser-cj-matte-ceramic-cream-black-pump", "score": 7.0, "why": "DEFAULT: matte cream ceramic"}
+    ], "buyable": ["yes*"], "gap": "none"},
+    "toothbrush-cup": {"picks": [
+      {"card_id": "toothbrush-cup-cj-reactive-glaze-tumbler-7", "option": {"color": "white with an olive band"}, "score": 7.0, "why": "DEFAULT: the white SKU with an olive band"}
+    ], "buyable": ["yes*"], "gap": "a cream or sage cup", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/11"},
+    "vanity-vase": {"picks": [
+      {"card_id": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series", "score": 7.0, "why": "DEFAULT: sand-oat bud vase"},
+      {"card_id": "vanity-vase-cj-textured-white-glaze-bud-vase-10", "score": 7.0, "why": "textured white glaze"}
+    ], "buyable": ["yes*", "yes*"], "gap": "none"},
+    "vanity-tray": {"picks": [
+      {"card_id": "desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge", "score": 7.5, "why": "DEFAULT: scalloped rim"}
+    ], "buyable": ["yes*"], "gap": "none"},
+    "shower-dispensers": {"picks": [
+      {"card_id": "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3", "score": 7.5, "why": "DEFAULT: ribbed terracotta, the clay-rose carrier"}
+    ], "buyable": ["yes"], "buy_note": "a wheel in warm-modern", "gap": "none"},
+    "window-sill-vase": {"picks": [
+      {"card_id": "vase-cj-whitewashed-terracotta-amphora-28", "score": 7.5, "why": "DEFAULT: whitewashed terracotta amphora"},
+      {"card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009", "score": 7.5, "why": "combed clay"}
+    ], "buyable": ["yes*", "yes*"], "gap": "none"},
+    "towel-ladder": {"picks": [], "buyable": [], "gap": "EMPTY: a honey oak ladder 150-170 (the Bible: 'towels on a wooden ladder')", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/3"},
+    "floor-planter": {"picks": [], "buyable": [], "gap": "EMPTY: terracotta", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/6"},
+    "ledge-planter": {"picks": [], "buyable": [], "gap": "EMPTY: terracotta", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/8"},
+    "reed-diffuser": {"picks": [], "buyable": [], "gap": "EMPTY: a ceramic diffuser", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/7"},
+    "shower-stool": {"picks": [], "buyable": [], "gap": "EMPTY: a bath stool in honey wood", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/10"}
+  },
+  "fixed_plan_b": "not sold, not counted (to register in the clay): a vanity cabinet painted in sage with brass knobs",
+  "accent_carriers": {
+    "sage": "the beadboard and the linen hand towel",
+    "clay_rose": "the terracotta bottles, the jar on the sill and the terracotta brush in v2",
+    "antique_brass": "the taps (shell), the towel ring in every variant and the paper stand in brushed gold",
+    "pattern_budget": "no print in the frame; the only pattern is the slub stripe of the curtain"
+  },
+  "scene": {
+    "B1": "the curtain gathered in the corner on the right third (u 0.666); the window whole at u 0.163-0.352, frosted glass with small panes and rain on it; the wall sconce at (0.444, 0.265)",
+    "B2": "the mirror and the basin between the pair of lamps, centred at u 0.672; no window in the frame",
+    "architecture": "sage beadboard to 1.20 with milk above, matte cream floor tiles 15x15, satin antique-brass taps; no beams",
+    "light": "the IP44 lamps at 50%, two warm pools on the mirror and on the beadboard; a blue-grey fill from the window",
+    "hero_moment": "warm brass and an opal glow against the rain in the frosted glass; it depends on the lighting gap"
+  }
+}

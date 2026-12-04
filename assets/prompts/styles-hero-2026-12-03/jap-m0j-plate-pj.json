@@ -1,0 +1,58 @@
+{
+ "asset_id": "japandi-living-room-m0j-plate-PJ",
+ "date": "2026-12-04",
+ "brief": "briefs/scene-japandi-living-room-2026-12-03.md",
+ "decision": "FB46 (2026-12-04): the gate approved; the plate and the hero inside FB41",
+ "author": "render-agent",
+ "seed": "not exposed by var2 for seedream-5-pro / nano-banana-2: each job is pinned by its idempotency key, input, references and prompt",
+ "supplier_images": "none in any call (the coordinator, 2026-12-02/03): the gate ed6 (ours, pixcheck clean on its product crops), our passed studio stills and text only",
+ "jobs": [
+  {
+   "key": "jap-m0j-pj-r1-20261204",
+   "date": "2026-12-04",
+   "style": "japandi",
+   "room": "living",
+   "frame": "M0-J plate P-J",
+   "stage": "2 plate",
+   "model": "seedream-5-pro 2K i2i (aspect auto)",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-04)",
+   "why": "brief ch. 11: the plate P-J, the empty room in blue hour; image 1 the clay plate guide (camera), image 2 the gate ed6 (the look), image 3 its window crop; no supplier image",
+   "input": "guide-plate 2a707dbb + ed6 c2a8501c + ed6 window f2ddf870",
+   "prompt_file": "scratch m0j/hero/prompts/pj.txt (sha256 9c422f56bf6d2966...)",
+   "forecast": "0 spent this run + plan 650+650+1200+400+300 = 3200, +25% = 4000 of 5240",
+   "state": "completed",
+   "pid": "6f73ecad-a984-457f-9ad2-4970e91aa689",
+   "task_id": "558e551bc5c0e87a1ffad85ceb19a566",
+   "share": "https://www.var2.ai/image/6f73ecad-a984-457f-9ad2-4970e91aa689",
+   "tokens_spent_reported": 650,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/seedream5p-558e551bc5c0e87a1ffad85ceb19a566-0-1796377327479-b89f937f.png",
+   "created_at": "2026-12-04T09:39:56Z",
+   "verdict": "USED: P-J, first send; the camera kept (ECC on edges to the clay plate guide: centre shift -1.1/-0.6 px, scale 0.99); the courtyard, the ribbon window, the battens, the platform, the sofa on its plinth and the oak table as drawn; dusky blue, no lamp"
+  }
+ ],
+ "prompt_file": "assets/prompts/styles-hero-2026-12-03/jap-m0j-pj.txt",
+ "model": "seedream-5-pro",
+ "settings": {
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "auto"
+ },
+ "inputs": {
+  "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/2a707dbb-9f74-4065-81d4-4618b9491494.png",
+  "image_refs": [
+   "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/c2a8501c-0f99-42dc-86a8-dc450dc35c56.jpg",
+   "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/f2ddf870-2ef6-49ee-96f8-021c2aa270fd.jpg"
+  ]
+ },
+ "local_inputs": {
+  "image_1": "clay/guide-plate.png (tools/guide_m0j.py)",
+  "image_2": "gate-2026-12-03/japandi-A-ed6.png (JPEG q93)",
+  "image_3": "its crop 0,0,1180,1536"
+ },
+ "outputs": [
+  "plate-PJ-unlit.png (registered to the hero, graded, finished: the empty-room state)",
+  "plate-PJ.png (the same relit to the hero light at 40 px: the base of the stack)"
+ ],
+ "raw": "raw/pj-r1.jpg"
+}

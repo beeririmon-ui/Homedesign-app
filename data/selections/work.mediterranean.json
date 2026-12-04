@@ -1,0 +1,89 @@
+{
+  "room": "work",
+  "style": "mediterranean",
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: 'all four styles'). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. Precedent: data/selections/living-room.mediterranean.json (FB40) and warm modern after approvals 1-2 (WMP2): picked cards stay 'candidate'; the field is shared by all styles",
+  "source": "docs/proposals/mediterranean-rooms-stage1-2026-12-04.md section 7 (table, fixed, accent carriers, scene brief), with sections 0, 1, 9 and 10",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/mediterranean.md 1.0 (chapters 2-10)",
+  "gaps": "data/leads/mediterranean-rooms-gaps-2026-12-04.json, array 'mediterranean'; gap_ref is a JSON pointer to the row; gap_ref null = the sheet names a gap that has no row in the file",
+  "scores": "score = the sheet's mediterranean score = card style_scores.mediterranean of 2026-12-04 (score_src 'sheet'). A card the sheet repeats in another colour without a score carries that card's score. No retail price is approved (rule ה.10): price_ils null. Card cost is not copied (see the card's price.cost); the sheet's ₪ price and margin are in 'buy'",
+  "buyable_legend": "slot 'buyable' = the default's state in the sheet's buy column (FB43): yes = a row in data/economics/products.json that does not lose (the % is the margin; under 40% is marked per rule ה.11); to-price = listing, price and Israel shipping on the card, no economics row yet; conditional = one open condition, named in 'condition'; no = with the reason; coming-soon = a placeholder with no SKU (FB43); fixed = not sold (plan B); none = no product in the slot. Each pick's 'buy' copies the sheet's cell for that option; 'still: shared (WM)' = the same SKU already shot in the warm-modern studio (0 tokens)",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "frames": ["W0"],
+  "camera": "W0 (-0.825, 9.85, 1.10), yaw 0, 24 mm, frontal. Architecture (the arched niche that holds the desk, Bible 2.2, the same R 0.80 niche approved in warm modern; lime, koto, shutters), light (one blade through the shutter crosses the desk and the travertine tray; the stone wall lamp lit in the shade): the sheet, section 7, scene brief",
+  "sample_slot": "wall-sconce",
+  "fb50": {
+    "spend": "SPEND2-HOUSES: the Mediterranean house cap 50,915 (no living room, no clips) opens only after the owner's approval 3 for the finished Mediterranean living room; a report at the end of each room; an overrun goes back to the owner and does not move between styles. This room (sheet section 10, row 6): W0 plate, hero, 2 edits and the sample slot; 2 new stills, 4 shared; forecast 3,540, cap 4,425"
+  },
+  "counts": "18 rows: 4 full (curtains, wall-sconce, desk-tray, desk-lamp), 11 partial (framed-art, magazine-holder, pendant, waste-basket, bookends, desk-organizer, planter, and the to-register shelf-vase, desk-vase, chair-throw, framed-art-2 with no card named), 2 not in frame (shelf-boxes, basket), 1 placeholder (rug)",
+  "density": "the sheet: 11 buyable today (8 in the existing slots and 3 to register); 15 with the lamp, the planter and the two prints; 16 with the boxes",
+  "to_register": "shelf-vase, desk-vase, chair-throw and framed-art-2 are offered here in Mediterranean and are entered in data/slots/ only after approval 3 (Bible chapter 12)",
+  "slots": {
+    "curtains": {"buyable": "to-price", "picks": [
+      {"card_id": "curtains-aliexpress-linen-blend-s-fold-180502", "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: linen blend in S-folds"},
+      {"card_id": "curtains-aliexpress-cotton-linen-curtain-look-902882-work", "score": 7.5, "score_src": "sheet", "buy": "yes (27.1%)", "price_ils": null, "why": "cotton-linen look"},
+      {"card_id": "curtains-aliexpress-natural-linen-curtains-84-784378", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "natural linen"}
+    ], "gap": "none"},
+    "framed-art": {"buyable": "conditional", "condition": "PR1", "picks": [
+      {"card_id": "framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890-work", "option": {"design": "with an arch"}, "score": 7.5, "score_src": "sheet", "buy": "conditional: PR1", "price_ils": null, "why": "DEFAULT: the 'arch print' of Bible 10"}
+    ], "gap": "PR1 rights for the 802890 series", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/21"},
+    "wall-sconce": {"axis": "shape", "sample_slot": true, "buyable": "yes", "picks": [
+      {"card_id": "wall-sconce-cj-travertine-cube-updown-12", "score": 7.0, "score_src": "sheet", "buy": "yes (34.2%)", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: travertine cube up-down"},
+      {"card_id": "wall-sconce-cj-travertine-dome-15-alt", "score": 7.0, "score_src": "sheet", "buy": "yes (26.2%)", "price_ils": null, "still": "shared (WM)", "why": "travertine dome"},
+      {"card_id": "accent-sconces-cj-travertine-block-updown-8x16", "option": {"quantity": "one"}, "score": 7.5, "score_src": "sheet", "buy": "yes (41%)", "price_ils": null, "why": "one travertine block"}
+    ], "condition": "the certificate is requested before the first sale (S2B)", "gap": "an iron arm with linen", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/3"},
+    "magazine-holder": {"buyable": "yes", "picks": [
+      {"card_id": "magazine-holder-cj-arch-iron-cane", "score": 8.0, "score_src": "sheet", "buy": "yes (2.3%)", "price_ils": null, "why": "DEFAULT: iron and an arch; one of the two woven objects"}
+    ], "gap": "not named in the sheet"},
+    "pendant": {"buyable": "to-price", "condition": "CE and a lining", "picks": [
+      {"card_id": "pendant-aliexpress-rustic-woven-pendant-light-200914", "score": 7.0, "score_src": "sheet", "buy": "to price (₪149), CE and a lining", "price_ils": null, "why": "DEFAULT: rustic woven; the second woven object"}
+    ], "check": "diameter up to 28 (D5): to check", "note": "the open ceramic (6.0) drops: the bulb shows", "gap": "not named in the sheet"},
+    "waste-basket": {"buyable": "to-price", "picks": [
+      {"card_id": "waste-basket-aliexpress-washable-kraft-paper-bin-25x40", "option": {"color": "brown"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: kraft paper, not woven"},
+      {"card_id": "waste-basket-aliexpress-washable-kraft-paper-bin-25x40", "option": {"color": "olive"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "the same card in olive: carries the olive leaf"}
+    ], "gap": "not named in the sheet (2 options)"},
+    "bookends": {"buyable": "to-price", "picks": [
+      {"card_id": "bookends-aliexpress-solid-beech-arch-bookends-with-black-steel", "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "DEFAULT: beech arch on black steel"}
+    ], "gap": "not named in the sheet"},
+    "desk-tray": {"axis": "material: stone or wood", "buyable": "yes", "picks": [
+      {"card_id": "desk-tray-cj-travertine-organic-tray-24", "score": 7.5, "score_src": "sheet", "buy": "yes (4.4%)", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: travertine organic tray, in the sun blade"},
+      {"card_id": "desk-tray-cj-acacia-organic-tray-30x20", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "acacia organic tray"},
+      {"card_id": "key-tray-aliexpress-acacia-oval-tray-590290", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "acacia oval tray"}
+    ], "note": "the 'wooden tray' of Bible 10, in stone or wood", "gap": "none"},
+    "desk-organizer": {"buyable": "to-price", "picks": [
+      {"card_id": "desk-organizer-cj-cave-stone-pen-cup-8x11", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: cave stone pen cup"}
+    ], "note": "the woven cup stays out, because of the fibre quota", "gap": "not named in the sheet"},
+    "desk-lamp": {"buyable": "conditional", "condition": "an Israeli supplier", "picks": [
+      {"card_id": "table-lamp-foxhome-dora-cream-ceramic", "score": 7.0, "score_src": "sheet", "buy": "conditional: an Israeli supplier", "price_ils": null, "why": "DEFAULT: cream ceramic (Fox Home)"},
+      {"card_id": "table-lamp-foxhome-lenni-grooved-stone-ceramic", "score": 7.0, "score_src": "sheet", "buy": "conditional: an Israeli supplier", "price_ils": null, "why": "grooved stone ceramic (Fox Home)"},
+      {"card_id": "table-lamp-foxhome-lian-stone-ceramic-fabric-shade", "score": 7.0, "score_src": "sheet", "buy": "conditional: an Israeli supplier", "price_ils": null, "why": "stone ceramic with a fabric shade (Fox Home)"}
+    ], "note": "IKEA HALGATT 8.0 is not buyable", "gap": "ceramic and linen with CE and real photos (the same lamp as the hall's)", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/1"},
+    "planter": {"buyable": "conditional", "condition": "an Israeli supplier", "picks": [
+      {"card_id": "planter-mashtelaadhabait-kono-043", "score": 7.5, "score_src": "sheet", "buy": "conditional: an Israeli supplier", "price_ils": null, "why": "DEFAULT: the 'terracotta vessel' of Bible 10"}
+    ], "gap": "terracotta pots from Israel (the sheet's section 9, item 5)", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/5"},
+    "shelf-boxes": {"buyable": "none", "picks": [], "not_in_frame": true, "note": "not in the frame: the fibre quota. The straw boxes (7.5) wait", "gap": "linen or wooden boxes", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/19"},
+    "basket": {"buyable": "none", "picks": [], "not_in_frame": true, "note": "not in the frame: the fibre quota", "gap": "none"},
+    "rug": {"buyable": "coming-soon", "picks": [], "placeholder": {"spec": "the sheet says 'placeholder' only", "sku": null}, "gap": "none: a placeholder, not a gap (FB43)"},
+    "shelf-vase": {"to_register": true, "buyable": "yes", "picks": [
+      {"card_id": "vase-cj-coarse-sand-white-tall", "score": 7.5, "score_src": "sheet", "buy": "yes (8.9%)", "price_ils": null, "still": "shared (WM)", "why": "DEFAULT: coarse sand white"}
+    ], "gap": "not named in the sheet"},
+    "desk-vase": {"to_register": true, "buyable": "to-price", "picks": [
+      {"card_id": "vanity-vase-cj-wood-fired-stoneware-bud-vase-12", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "DEFAULT: wood-fired stoneware bud vase"}
+    ], "gap": "not named in the sheet"},
+    "chair-throw": {"to_register": true, "buyable": "yes", "picks": [
+      {"card_id": "bedspread-cj-muslin-blanket-beige-150x200", "score": 7.5, "score_src": "sheet", "buy": "yes (41.4%)", "price_ils": null, "why": "DEFAULT: beige muslin blanket"}
+    ], "gap": "not named in the sheet"},
+    "framed-art-2": {"to_register": true, "buyable": "conditional", "condition": "PR1", "picks": [], "sheet": "'framed-art-2 (PR1)': the sheet names no card; the gaps file counts two work prints in the 802890 rights request", "gap": "a print of the 802890 series, by PR1", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/21"}
+  },
+  "fixed": "plan B, not sold: the desk, the shelf and the chair in oiled wood",
+  "accent_carriers": {
+    "iron": "the magazine holder and the bookends",
+    "olive_leaf": "the plant in the pot, plus the bin in olive",
+    "fibres": "the pendant and the magazine holder: two different weaves"
+  }
+}

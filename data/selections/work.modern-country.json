@@ -1,0 +1,118 @@
+{
+  "room": "work",
+  "style": "modern-country",
+  "frames": ["W0"],
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: all four styles). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. As in living-room.modern-country.json: the status field is shared by all styles",
+  "source": "docs/proposals/modern-country-rooms-stage1-2026-12-04.md section 10 (W0); house rules section 2",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/modern-country.md 1.0",
+  "gaps": "data/leads/modern-country-rooms-gaps-2026-12-04.json, rooms.work; gap_ref is a JSON pointer to the row",
+  "camera": "W0 (-0.825, 9.85, 1.10), yaw 0, 24 mm, symmetric with one vanishing point. Full scene brief: the sheet, section 10",
+  "scores": "score = the sheet's modern-country score (= card style_scores.modern-country of 2026-12-04). No retail price is approved (rule h.10); costs and margins are in the cards and data/economics/products.json",
+  "buyable_legend": {
+    "yes": "active listing with shipping to Israel and a cost in the card, and a margin of 40% or more in the card, or already sold in warm-modern",
+    "yes*": "shipping and cost exist, but the Israeli price is not set yet (h.10)",
+    "cond": "one condition, written in buy_note: margin under 40% without loss (VR1 exception, flagged), CE, EN 71 or EN 13120, a specific SKU, photos, or a draft AE card",
+    "PR1": "a print: sold only after written rights; rendered in the set's frame (thin oak, ivory mat)",
+    "placeholder": "'coming soon' rug from text (FB43): no SKU, no price, no buy",
+    "values": "one per pick, in the picks' order; [] = empty slot (a gap)"
+  },
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "budget": "expected 6,500, ceiling 8,125 (sheet section 12). The house ceiling 71,890 opens only after approval 3 of the modern-country living room (FB50)",
+  "hero_render": {"blocked_by": ["picture-light"], "note": "'with a picture light' is the room's move: W0 waits until the AE draft card of the picture light passes (the same card as the corridor). A blocked room waits at the end of the queue and does not stop other rooms"},
+  "counts": "19 sold products and a 'coming soon' rug; a picture light proposed as a new slot, to register; 2 empty slots (planter, magazine-holder)",
+  "slots": {
+    "framed-art": {"role": "a horizontal landscape over the desk, the hero", "axis": "technique", "picks": [
+      {"card_id": "framed-art-aliexpress-misty-landscape-386242-work", "score": 8.0, "why": "DEFAULT: oil landscape 50x70, horizontal"},
+      {"card_id": "framed-art-aliexpress-vintage-sketch-885707-work", "score": 7.5, "why": "botanical sketch"},
+      {"card_id": "framed-art-aliexpress-beige-reed-hills-919941-work", "score": 7.0, "why": "sepia landscape"}
+    ], "buyable": ["PR1", "PR1", "PR1"], "check": "check that the listing has 50x70 horizontal; if not, the gap row needs 1", "gap": "none if 50x70 exists", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/work/2"},
+    "picture-light": {"slot_note": "a new slot, to register", "lighting": true, "blocks_hero": true, "picks": [
+      {"card_id": "pool-aliexpress-satin-gold-rechargeable-picture-light-40", "score": 7.0, "why": "DEFAULT: battery picture light in satin gold"}
+    ], "buyable": ["cond"], "buy_note": "a draft AE card, as in the corridor", "gap": "lighting, blocks W0", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/work/0"},
+    "desk-lamp": {"lighting": true, "picks": [
+      {"card_id": "desk-lamp-aliexpress-solid-wood-table-lamp-045552", "score": 7.5, "why": "DEFAULT: wood with a pleated shade, the Bible's 'linen and wood desk lamp'"}
+    ], "buyable": ["yes"], "buy_note": "CE, 42% at the price of the hall's card", "gap": "none"},
+    "wall-sconce": {"lighting": true, "picks": [
+      {"card_id": "accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on", "score": 7.5, "why": "DEFAULT: ceramic tulip"},
+      {"card_id": "wall-sconce-aliexpress-cream-glazed-ceramic-wall-lamp-on-brass", "score": 7.0, "why": "cream ceramic on brass"}
+    ], "buyable": ["yes", "cond"], "buy_note": "CE, about 39%; 21%", "gap": "lighting: a brass arm with a pleated shade", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/work/1"},
+    "pendant": {"lighting": true, "limit": "diameter up to 28 (D5)", "picks": [
+      {"card_id": "pendant-aliexpress-scalloped-pleated-shade-26-ivory", "score": 8.0, "why": "DEFAULT: scalloped pleated shade in ivory"}
+    ], "buyable": ["cond"], "buy_note": "at ₪259", "gap": "none"},
+    "curtains": {"axis": "texture", "picks": [
+      {"card_id": "curtains-aliexpress-natural-linen-curtains-84-784378", "score": 7.5, "why": "DEFAULT: natural linen"},
+      {"card_id": "curtains-aliexpress-cotton-linen-curtain-look-902882-work", "score": 7.0, "why": "cotton-linen look"},
+      {"card_id": "curtains-aliexpress-beige-linen-sheer-curtains-554205-work", "score": 7.0, "why": "beige linen sheer"}
+    ], "buyable": ["yes*", "yes*", "yes*"], "gap": "none"},
+    "desk-tray": {"picks": [
+      {"card_id": "desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge", "score": 7.5, "why": "DEFAULT: scalloped rim"}
+    ], "buyable": ["yes*"], "gap": "none"},
+    "desk-organizer": {"picks": [
+      {"card_id": "desk-organizer-aliexpress-hand-woven-straw-cord-pen-cup", "score": 7.5, "why": "DEFAULT: 'a straw pencil cup'"},
+      {"card_id": "desk-organizer-aliexpress-woven-rattan-pen-cup-8x10", "score": 7.0, "why": "woven rattan pen cup"}
+    ], "buyable": ["yes*", "yes*"], "gap": "none"},
+    "desk-candle": {"picks": [
+      {"card_id": "candle-cj-embossed-floral-cream-jar-8", "score": 8.0, "why": "DEFAULT: embossed flowers"},
+      {"card_id": "nightstand-objects-foxhome-hiba-ceramic-candle-500g-cream", "score": 7.0, "why": "cream ceramic candle"}
+    ], "buyable": ["yes*", "yes"], "buy_note": "v2 is sold in warm-modern", "gap": "none"},
+    "desk-dish": {"picks": [
+      {"card_id": "trinket-dish-cj-cream-petal-dish-9", "score": 8.0, "why": "DEFAULT: petal rim"},
+      {"card_id": "desk-dish-aliexpress-retro-raw-rim-dish-8-5", "score": 7.0, "why": "raw rim"}
+    ], "buyable": ["cond", "yes"], "buy_note": "18%", "gap": "none"},
+    "desk-vase": {"note": "the clay-rose carrier", "picks": [
+      {"card_id": "vase-cj-whitewashed-terracotta-amphora-28", "score": 7.5, "why": "DEFAULT: whitewashed terracotta amphora"},
+      {"card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009", "score": 7.5, "why": "combed clay"}
+    ], "buyable": ["yes*", "yes*"], "gap": "none"},
+    "framed-art-2": {"picks": [
+      {"card_id": "framed-art-aliexpress-vintage-sketch-885707-work", "option": {"design": "another design"}, "score": 7.5, "why": "DEFAULT: botanical sketch, another design"}
+    ], "buyable": ["PR1"], "gap": "none"},
+    "shelf-vase": {"picks": [
+      {"card_id": "nightstand-vase-cj-unglazed-white-amphora-26", "score": 7.0, "why": "DEFAULT: unglazed white amphora"},
+      {"card_id": "vase-cj-french-matte-white-35", "score": 7.0, "why": "matte white"}
+    ], "buyable": ["yes", "yes*"], "buy_note": "the sheet gives 'yes; yes*' for shelf-vase and shelf-object together", "gap": "none"},
+    "shelf-object": {"picks": [
+      {"card_id": "bowl-cj-speckled-stoneware-rattan-handle-bowl-19", "score": 7.0, "why": "DEFAULT: speckled stoneware bowl with rattan handles"}
+    ], "buyable": ["yes*"], "buy_note": "the sheet gives 'yes; yes*' for shelf-vase and shelf-object together", "gap": "none"},
+    "shelf-boxes": {"note": "the room's only straw basket", "picks": [
+      {"card_id": "shelf-boxes-cj-lined-straw-basket-28x21x17-pair", "score": 7.0, "why": "DEFAULT: lined straw baskets, a pair"},
+      {"card_id": "shelf-boxes-aliexpress-seagrass-lidded-box-32x22-pair", "score": 7.0, "why": "seagrass lidded boxes, a pair"}
+    ], "buyable": ["yes*", "yes*"], "gap": "none"},
+    "bookends": {"picks": [
+      {"card_id": "bookends-aliexpress-beech-wooden-bookends-219885", "score": 7.0, "why": "DEFAULT: beech bookends"}
+    ], "buyable": ["yes*"], "gap": "brass or honey oak", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/work/3"},
+    "basket": {"picks": [
+      {"card_id": "basket-cj-jute-cotton-rope-cylinder-30-work", "score": 7.0, "why": "DEFAULT: jute and cotton rope cylinder"}
+    ], "buyable": ["yes*"], "gap": "none"},
+    "waste-basket": {"picks": [
+      {"card_id": "waste-basket-aliexpress-water-hyacinth-bin-19x28-pair-057684", "score": 7.0, "why": "DEFAULT: water hyacinth bin"}
+    ], "buyable": ["yes*"], "gap": "none"},
+    "chair-throw": {"picks": [
+      {"card_id": "bedspread-cj-six-layer-gauze-quilt", "score": 7.5, "why": "DEFAULT: six-layer gauze (choose a sage SKU, per the accent note)"},
+      {"card_id": "bench-throw-cj-waffle-blanket-200x230-beige", "score": 7.0, "why": "beige waffle"}
+    ], "buyable": ["yes*", "yes"], "gap": "none"},
+    "rug": {"picks": [
+      {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: flat wool in cream with a thin umber stripe, 160 x 230"}
+    ], "buyable": ["placeholder"], "gap": "none: a wheel slot for partner rugs (FB43)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/placeholder_rugs_FB43/work rug"},
+    "planter": {"picks": [], "buyable": [], "gap": "EMPTY: as in the living room (a floor pot in terracotta or cream stoneware)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/work/4"},
+    "magazine-holder": {"picks": [], "buyable": [], "gap": "EMPTY: as in the living room (a wicker or painted wood magazine basket)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/work/5"}
+  },
+  "fixed_plan_b": "not sold, not counted (to register in the clay): a Shaker desk in honey oak and a spindle chair",
+  "accent_carriers": {
+    "antique_brass": "the picture light, the wall sconce and the curtain rod",
+    "clay_rose": "the terracotta jar and the landscape",
+    "sage": "the greens of the landscape and the throw (choose a sage SKU)",
+    "umber": "the frames"
+  },
+  "scene": {
+    "composition": "the desk wall in the middle; the window in the left wall, cut at 39%",
+    "architecture": "milk walls and a honey floor; no panelling in the work room (Bible 2.1)",
+    "light": "the picture light throws a fan on the landscape; the desk lamp at 100% and the pendant at 70%",
+    "hero_moment": "the oil landscape lit from above, in the morning rain"
+  }
+}

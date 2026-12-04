@@ -1,0 +1,100 @@
+{
+  "room": "hall",
+  "style": "boho",
+  "frames": ["D0-B (to register)", "HDx-B", "HT-B"],
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: all four styles); this is the sheet's BOHO-R2, including the registration in its section 10. Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. As in living-room.boho.json: the status field is shared by all styles",
+  "source": "docs/proposals/boho-rooms-stage1-2026-12-04.md section 8 (the entrance and the corridor, one table; the corridor's rows are in corridor.boho.json)",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/boho.md 1.0",
+  "station": "ENT20: the hall and the corridor are one station, target 14-16. The sheet counts 13 products with a card and 2 placeholders for the station (18 with the 5 gaps); 10 of the 13 are here",
+  "gaps": "data/leads/boho-rooms-gaps-2026-12-04.json, rooms.entrance (one list for the hall and the corridor); gap_ref is a JSON pointer to the row",
+  "camera": "as registered in warm-modern, all 24 mm: D0-B (7.40, 8.15, 1.20), yaw 90, outside; HDx-B (2.462, 8.15, 1.20), yaw 25, the rest frame toward the living room; HT-B (3.60, 8.15, 1.20), the bench close-up. Full scene brief: the sheet, section 8.3",
+  "scores": "score = the sheet's boho score (= card style_scores.boho of 2026-12-04). No retail price is approved (rule h.10); costs and margins are in the cards and data/economics/products.json",
+  "caveat": "the sheet opened no image: colour was judged from the card text and the SKU names, and the HEX in the cards are estimates. Every default is conditional on reading its image before the plate, as in the living room",
+  "buyable_legend": {
+    "yes": "a price that does not lose money and gives 40% or more (a row in data/economics/products.json, or the sum in the card notes)",
+    "yes-low": "does not lose money but is under 40%: the VR1 exception, like most of what warm-modern sells today",
+    "yes-high": "'expensive vs the market' (h.13)",
+    "ws": "the same listing is already sold in warm-modern, in another tone or the same",
+    "check": "listing, supplier price and shipping to Israel exist, but no economics row yet; checked at 0 tokens before the plate, and what fails leaves the slot",
+    "no": "loses money, express only, or sold out",
+    "PR1 / CE / EN 71 / EN 13120 / IP44": "an open rights or standard gate",
+    "placeholder": "'coming soon' rug from text (FB43): no SKU, no price, no buy",
+    "values": "one per pick, in the picks' order; several codes in one value are joined with ', '; [] = empty slot (a gap)"
+  },
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "budget": "the entrance and corridor line: expected 7,990, ceiling 9,988 (sheet section 9; D0-B with 2 cheap door concepts, HDx-B, HT-B, HC-B; the sample wheel is the bench throw). The house ceiling 41,500 opens only after approval 3 of the boho living room (FB50)",
+  "hero_render": {"blocked_by": [], "order": "the entrance is rendered last in the boho house: it depends on the door concept (FB5, FB6). Until then the boho house is entered by a style switch in the living room"},
+  "counts": "10 products with a card and a 'coming soon' runner; 4 empty slots (table-lamp, bench-cushion, umbrella-stand, exterior-wall-light); storage-boxes catalog only; console and bench fixed",
+  "slots": {
+    "wall-hooks": {"axis": "material and shape", "note": "the pegs are empty", "picks": [
+      {"card_id": "wall-hooks-cj-walnut-block-peg-set-of-4", "score": 7.5, "why": "DEFAULT: 'a wooden peg rack', dark"},
+      {"card_id": "wall-hooks-cj-rattan-oval-frame-3-hooks-40", "score": 7.5, "why": "a rattan frame"},
+      {"card_id": "wall-hooks-aliexpress-pine-oval-pegs-4pcs", "score": 7.0, "why": "pine"}
+    ], "buyable": ["ws", "check", "yes-low (25%)"], "gap": "none"},
+    "wall-sconce": {"lighting": true, "axis": "shape", "note": "hardwired, installed by an electrician", "picks": [
+      {"card_id": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640", "score": 8.0, "why": "DEFAULT: hand-woven rattan"},
+      {"card_id": "kitchen-sconce-aliexpress-natural-woven-bohemian-rattan-778712", "score": 8.0, "why": "rattan on brass"},
+      {"card_id": "wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943", "score": 7.5, "why": "bamboo ball on an arm"}
+    ], "buyable": ["check (CE)", "check (CE)", "check (CE)"], "gap": "none"},
+    "bench-throw": {"sample_slot": true, "axis": "tone and texture", "picks": [
+      {"card_id": "bedspread-cj-waffle-gauze-fringe-150x200", "option": {"color": "Deep Chestnut"}, "score": 8.0, "why": "DEFAULT: waffle gauze in deep chestnut"},
+      {"card_id": "bench-throw-cj-openwork-knit-fringe-throw", "option": {"color": "beige"}, "score": 7.0, "why": "openwork knit in beige"},
+      {"card_id": "bedspread-cj-muslin-blanket-beige-150x200", "score": 7.5, "why": "beige muslin"}
+    ], "buyable": ["yes", "check", "yes"], "gap": "none"},
+    "basket": {"where": "under the bench", "axis": "weave", "picks": [
+      {"card_id": "zendrop-2883892", "score": 8.0, "why": "DEFAULT: seagrass belly 38"},
+      {"card_id": "basket-cj-two-tone-rope-jute-white-30", "score": 7.0, "why": "two-tone rope and jute"},
+      {"card_id": "basket-cj-jute-cotton-rope-cylinder-30-hall", "option": {"color": "jute"}, "score": 7.0, "why": "jute and cotton rope cylinder"}
+    ], "buyable": ["yes-low", "yes-low", "check"], "note": "the 38 is over the envelope (34): the boho bench is fixed and is registered with an envelope of 38 (sheet section 10)", "gap": "none"},
+    "planter": {"picks": [
+      {"card_id": "planter-aliexpress-tall-natural-seagrass-planter-basket-with-rope", "score": 7.0, "why": "DEFAULT: tall seagrass, 23x40"}
+    ], "buyable": ["check"], "gap": "a second planter", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/entrance/6"},
+    "console-vessel": {"filler": "stems", "picks": [
+      {"card_id": "nightstand-vase-cj-wabi-stoneware-flared-23", "score": 7.0, "why": "DEFAULT: 'a clay jar'"},
+      {"card_id": "vase-cj-white-textured-jar", "score": 7.5, "why": "coarse jar in warm white"}
+    ], "buyable": ["check", "yes-low"], "check": "a height of 23 is borderline against 25-35: check in the frame", "gap": "none"},
+    "key-tray": {"note": "always empty", "picks": [
+      {"card_id": "key-tray-aliexpress-acacia-oval-tray-590290", "score": 7.5, "why": "DEFAULT: 'acacia trays'"},
+      {"card_id": "key-tray-cj-black-walnut-tray-20x13", "score": 7.0, "why": "black walnut tray"}
+    ], "buyable": ["check (stock 7)", "yes, ws"], "gap": "none"},
+    "framed-art": {"where": "over the console", "slot_note": "a woven decoration in this slot, to register (sheet section 10)", "picks": [
+      {"card_id": "wall-decor-cj-braided-corn-husk-round-40", "score": 7.5, "why": "DEFAULT: braided corn husk"}
+    ], "buyable": ["check"], "note": "not one of the living room's decorations, because HDx sees the living room", "gap": "none"},
+    "runner-rug": {"picks": [
+      {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: a kilim runner 70x260, 'a kilim runner on the tiles', from text"},
+      {"card_id": "runner-rug-ikea-lohals-jute-80x250", "score": 7.0, "why": "plain jute"}
+    ], "buyable": ["placeholder", "check"], "gap": "none: the placeholder waits for partners (FB43)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/entrance/8"},
+    "ceiling-light": {"where": "transit", "lighting": true, "note": "a bridge to the corridor", "picks": [
+      {"card_id": "ceiling-lights-aliexpress-retro-led-bamboo-woven-086617", "option": {"unit": "one unit"}, "score": 8.0, "why": "DEFAULT: woven bamboo, one unit"},
+      {"card_id": "ceiling-light-aliexpress-semi-circular-natural-handmade-958145", "score": 7.5, "why": "semi-circular natural"}
+    ], "buyable": ["yes (52%)", "check"], "gap": "none"},
+    "door-mat": {"frame": "D0-B", "slot_note": "to register for boho (sheet section 10)", "picks": [
+      {"card_id": "door-mat-ikea-aebelnaes-coir-60x90", "score": 7.0, "why": "DEFAULT: coir 60x90"},
+      {"card_id": "door-mat-homecenter-kedem-8-arches-coir-45x75", "score": 7.0, "why": "coir with arches"}
+    ], "buyable": ["check", "check"], "gap": "none"},
+    "table-lamp": {"lighting": true, "picks": [], "buyable": [], "gap": "EMPTY: a table lamp on the console", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/entrance/0"},
+    "bench-cushion": {"picks": [], "buyable": [], "gap": "EMPTY: a bench cushion; the linen-look cushions are 6.5", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/entrance/1"},
+    "umbrella-stand": {"picks": [], "buyable": [], "gap": "EMPTY: an umbrella stand; the hex bucket is 6.5", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/entrance/2"},
+    "exterior-wall-light": {"frame": "D0-B", "slot_note": "to register for boho (sheet section 10)", "lighting": true, "picks": [], "buyable": [], "gap": "EMPTY: an outdoor wall lantern, IP44 and CE", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/entrance/3"},
+    "storage-boxes": {"state": "catalog only: the hall floor is not in the frame, as in warm-modern", "picks": [], "buyable": [], "gap": "none (catalog only)"}
+  },
+  "fixed_plan_b": "not sold: the console and the bench (mango)",
+  "to_register": "sheet section 10, approved with FB50 and not done here: door-mat and exterior-wall-light move to boho; a woven decoration in the framed-art slot; the envelope of the basket under the bench up to 38",
+  "accent_carriers": {
+    "rust_or_terracotta": "the runner (placeholder) and the painted tiles in every combination, and the bench throw in the default",
+    "olive": "the stems in the jar and the plant in the planter (filler)",
+    "fibres_HDx": "the lamp, the basket, the planter, the decoration over the console, and the rattan frame when it is chosen",
+    "brass": "only when the rattan lamp on brass is chosen"
+  },
+  "scene": {
+    "D0-B": "a heavy wooden door in vertical boards in the beams' tone, an iron handle, a plaster wall on stone, one terracotta planter with bougainvillea (Bible 2.1). A lived-in home (FB6): no carved gate and no mosaic lanterns. The door mat on the door's axis. The outdoor lamp waits for a product; until then the wall has no lamp",
+    "HDx-B": "the bench (mango, fixed) with the Deep Chestnut gauze throw folded at its end, the empty walnut pegs above it, the rattan lamp lit, and the seagrass basket below. The console with the clay jar, the stems and the acacia tray. The kilim runner on the tiles leads to the living room, the bright point of the frame (chapter 7)",
+    "light": "indirect light from the roof light; the lamps are on"
+  }
+}

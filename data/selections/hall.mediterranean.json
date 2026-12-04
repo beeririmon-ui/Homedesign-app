@@ -1,0 +1,79 @@
+{
+  "room": "hall",
+  "style": "mediterranean",
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: 'all four styles'). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. Precedent: data/selections/living-room.mediterranean.json (FB40) and warm modern after approvals 1-2 (WMP2): picked cards stay 'candidate'; the field is shared by all styles",
+  "source": "docs/proposals/mediterranean-rooms-stage1-2026-12-04.md section 8 (the hall rows; the corridor rows are in corridor.mediterranean.json), with sections 0, 1, 9 and 10",
+  "station": "ENT20: the hall and the corridor count as one station, target 14-16. Its corridor half: data/selections/corridor.mediterranean.json",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/mediterranean.md 1.0 (chapters 2-10)",
+  "gaps": "data/leads/mediterranean-rooms-gaps-2026-12-04.json, array 'mediterranean'; gap_ref is a JSON pointer to the row; gap_ref null = the sheet names a gap that has no row in the file",
+  "scores": "score = the sheet's mediterranean score = card style_scores.mediterranean of 2026-12-04 (score_src 'sheet'). No retail price is approved (rule ה.10): price_ils null. Card cost is not copied (see the card's price.cost); the sheet's ₪ price and margin are in 'buy'",
+  "buyable_legend": "slot 'buyable' = the default's state in the sheet's buy column (FB43): yes = a row in data/economics/products.json that does not lose (the % is the margin; under 40% is marked per rule ה.11); to-price = listing, price and Israel shipping on the card, no economics row yet; conditional = one open condition, named in 'condition'; no = with the reason; coming-soon = a placeholder with no SKU (FB43); catalog = sold from the catalog, seen only in the transit; fixed = not sold (plan B); none = no product in the slot. Each pick's 'buy' copies the sheet's cell for that option; 'still: shared (WM)' = the same SKU already shot in the warm-modern studio (0 tokens)",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "frames": ["D0-MED", "HT", "HDx"],
+  "camera": "D0-MED (7.40, 8.15, 1.20), yaw 90; HT (3.60, 8.15, 1.20), yaw 90; HDx from point HX (2.462, 8.15, 1.20), yaw 25; all 24 mm (HC, the corridor, is in corridor.mediterranean.json). Architecture (Bible 2.1: outside, a vertical-plank door in the wood's tone, not blue, under a flat limewashed arch, a koto step, a terracotta pot with a young olive, bougainvillea on the wall, a house people live in (FB6); inside, the built plaster bench and an arched niche over the console, the living room seen through the semicircular arch), light (shade; the sunlit living room at the end is the bright spot (Bible 7); the woven lamp lit low; outside, the 17:00 sun on the door): the sheet, section 8, scene brief",
+  "sample_slot": "bench-throw",
+  "hero_render": {"blocked_by": ["table-lamp"], "rule": "the sheet's section 9, item 2: no buyable table lamp blocks the console vignette"},
+  "fb50": {
+    "spend": "SPEND2-HOUSES: the Mediterranean house cap 50,915 (no living room, no clips) opens only after the owner's approval 3 for the finished Mediterranean living room; a report at the end of each room; an overrun goes back to the owner and does not move between styles. This station, hall and corridor (sheet section 10, row 7): a door concept (400); D0, HDx, HT and HC, a plate and a hero each; 2 edits; the sample slot; 4 new stills (the throw 0), 0 shared; forecast 8,480, cap 10,600. The hall goes last, opening with a door concept (FB5, FB6)"
+  },
+  "counts": "14 rows: 5 full (bench-throw, wall-sconce, basket, key-tray, console-vessel), 4 partial (bench-cushion, wall-hooks, table-lamp, framed-art), 2 empty (planter, umbrella-stand), 1 not in frame (storage-boxes), 1 placeholder (runner-rug), 1 catalog (ceiling-light)",
+  "density": "the sheet, for the whole station: 9 buyable today (7 in the hall, 2 in the corridor); 12 with PR1 and the Israeli lamp; 14 with the gaps, within ENT20's target",
+  "slots": {
+    "bench-throw": {"axis": "pattern and texture", "sample_slot": true, "buyable": "to-price", "picks": [
+      {"card_id": "bath-towels-cj-striped-peshtemal-cotton-90x180", "option": {"color": "red"}, "score": 9.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "DEFAULT: the bath's striped peshtemal as a throw on the plaster bench"},
+      {"card_id": "bedspread-cj-muslin-blanket-beige-150x200", "score": 7.5, "score_src": "sheet", "buy": "yes (41.4%)", "price_ils": null, "why": "beige muslin blanket"},
+      {"card_id": "bedspread-cj-six-layer-gauze-quilt", "score": 7.5, "score_src": "sheet", "buy": "yes (47.3%)", "price_ils": null, "why": "six-layer gauze"}
+    ], "rule": "with a stripe, the cushion and the rug are plain (Bible 6)", "note": "0 new stills: all are shared with other rooms", "gap": "none"},
+    "bench-cushion": {"where": "on the built plaster bench", "buyable": "to-price", "picks": [
+      {"card_id": "bench-cushion-aliexpress-linen-look-flat-cushion-110x35x3", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "DEFAULT: flat linen-look cushion"},
+      {"card_id": "bench-cushion-aliexpress-linen-look-box-cushion-110x35x5", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "box linen-look cushion"}
+    ], "note": "110 fits the built bench; in warm modern the bench is 80, so not there", "gap": "not named in the sheet (2 options)"},
+    "wall-sconce": {"axis": "material", "buyable": "to-price", "picks": [
+      {"card_id": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640", "score": 7.0, "score_src": "sheet", "buy": "to price (₪149, landed ₪84; CE from the seller)", "price_ils": null, "why": "DEFAULT: hand-woven rattan; the first woven object"},
+      {"card_id": "kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733", "score": 7.0, "score_src": "sheet", "buy": "to price, CE", "price_ils": null, "why": "woven bamboo with a plug"},
+      {"card_id": "wall-sconce-cj-travertine-dome-15-alt", "score": 7.0, "score_src": "sheet", "buy": "yes (26.2%)", "price_ils": null, "why": "travertine dome"}
+    ], "gap": "none"},
+    "wall-hooks": {"buyable": "yes", "picks": [
+      {"card_id": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4", "score": 7.5, "score_src": "sheet", "buy": "yes (12.9%)", "price_ils": null, "why": "DEFAULT: raw wood pegs"},
+      {"card_id": "wall-hooks-aliexpress-pine-oval-pegs-4pcs", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "pine oval pegs"}
+    ], "note": "always empty. Driftwood 4.0 (marine), brass 5.0", "gap": "not named in the sheet (2 options)"},
+    "basket": {"where": "beside the bench (the plaster bench is solid)", "buyable": "yes", "picks": [
+      {"card_id": "basket-cj-seagrass-belly", "score": 7.5, "score_src": "sheet", "buy": "yes (6.6%)", "price_ils": null, "why": "DEFAULT: seagrass belly; the second woven object"},
+      {"card_id": "basket-cj-jute-rope-cylinder", "score": 8.0, "score_src": "sheet", "buy": "yes (1.6%)", "price_ils": null, "why": "jute rope cylinder"},
+      {"card_id": "basket-cj-two-tone-rope-jute-white-30", "score": 7.0, "score_src": "sheet", "buy": "yes (35.1%)", "price_ils": null, "why": "two-tone rope"}
+    ], "gap": "none"},
+    "table-lamp": {"buyable": "conditional", "condition": "an Israeli supplier", "blocks_hero": true, "picks": [
+      {"card_id": "table-lamp-foxhome-lian-stone-ceramic-fabric-shade", "score": 7.0, "score_src": "sheet", "buy": "conditional: an Israeli supplier", "price_ils": null, "why": "DEFAULT: stone ceramic with a fabric shade (Fox Home)"}
+    ], "note": "blocks the console vignette. The CJ lamp is 6.5 (its photos look like AI renders)", "gap": "a ceramic lamp with a linen shade, CE and real photos", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/1"},
+    "key-tray": {"axis": "material", "buyable": "to-price", "picks": [
+      {"card_id": "key-tray-cj-oval-solid-wood-tray-20x12", "option": {"wood": "acacia"}, "score": 7.5, "score_src": "sheet", "buy": "to price (58% at ₪119, per the card)", "price_ils": null, "why": "DEFAULT: oval solid wood, the acacia SKU"},
+      {"card_id": "key-tray-aliexpress-acacia-oval-tray-590290", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "acacia oval tray"},
+      {"card_id": "key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "travertine tray"}
+    ], "note": "always empty", "gap": "none"},
+    "console-vessel": {"buyable": "yes", "picks": [
+      {"card_id": "vase-cj-textured-white-stoneware", "score": 8.0, "score_src": "sheet", "buy": "yes (25.2%)", "price_ils": null, "why": "DEFAULT: textured white stoneware"},
+      {"card_id": "vase-cj-coarse-sand-white-tall", "score": 7.5, "score_src": "sheet", "buy": "yes (8.9%)", "price_ils": null, "why": "coarse sand white"},
+      {"card_id": "vase-cj-white-plum-hand-thrown", "score": 7.5, "score_src": "sheet", "buy": "yes (1.7%)", "price_ils": null, "why": "hand-thrown white plum"}
+    ], "filler": "olive branches instead of the stems", "check": "the width against 10-16: in the clay", "gap": "none"},
+    "framed-art": {"where": "inside the arched niche", "buyable": "conditional", "condition": "PR1", "picks": [
+      {"card_id": "framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890", "option": {"design": "with an arch"}, "score": 8.0, "score_src": "sheet", "buy": "conditional: PR1", "price_ils": null, "why": "DEFAULT: the 802890 series, the arch design"}
+    ], "gap": "PR1 rights for the 802890 series", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/21"},
+    "planter": {"buyable": "none", "picks": [], "gap": "EMPTY: terracotta 22-26 x 34-40", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/18"},
+    "umbrella-stand": {"buyable": "none", "picks": [], "gap": "EMPTY: a clay umbrella jar (the hexagonal bucket is 6.5)", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/18"},
+    "storage-boxes": {"buyable": "none", "picks": [], "not_in_frame": true, "note": "not in the frame, as in warm modern", "gap": "none"},
+    "runner-rug": {"buyable": "coming-soon", "picks": [], "placeholder": {"spec": "the sheet: 'runner-rug x2, placeholder' (one here, one in the corridor)", "sku": null}, "gap": "none: a placeholder, not a gap (FB43)"},
+    "ceiling-light": {"buyable": "catalog", "picks": [], "frame": "seen only in the transit", "note": "the sheet: 'lighting seen only in the transit', buy 'catalog'; no card named", "gap": "none"}
+  },
+  "fixed": "the built plaster bench (shell, to register) and the console in thick olive wood 80 x 35 (plan B, not sold)",
+  "accent_carriers": {
+    "olive_leaf": "the olive branches in the console vessel, and the young olive in the pot by the door (D0, planting)",
+    "terracotta_secondary": "the koto, the koto step and the jar outside",
+    "fibres": "HT and HDx: the lamp and the basket; HC (the corridor): the stool and the ceiling lights"
+  }
+}

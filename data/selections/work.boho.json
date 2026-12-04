@@ -1,0 +1,118 @@
+{
+  "room": "work",
+  "style": "boho",
+  "frames": ["W0-B"],
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: all four styles); this is the sheet's BOHO-R2, including the registration in its section 10. Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. As in living-room.boho.json: the status field is shared by all styles",
+  "source": "docs/proposals/boho-rooms-stage1-2026-12-04.md section 7 (7.1 picks, 7.2 accents, 7.3 scene brief, 7.4 gaps)",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/boho.md 1.0",
+  "gaps": "data/leads/boho-rooms-gaps-2026-12-04.json, rooms.work; gap_ref is a JSON pointer to the row",
+  "camera": "W0-B (-0.825, 9.85, 1.10), yaw 0, 24 mm, a symmetric front view; the window cut at the left edge. Full scene brief: the sheet, section 7.3",
+  "scores": "score = the sheet's boho score (= card style_scores.boho of 2026-12-04); the reed blind's 8.0 is sourcing's first estimate. No retail price is approved (rule h.10); costs and margins are in the cards and data/economics/products.json",
+  "caveat": "the sheet opened no image: colour was judged from the card text and the SKU names, and the HEX in the cards are estimates. Every default is conditional on reading its image before the plate, as in the living room",
+  "buyable_legend": {
+    "yes": "a price that does not lose money and gives 40% or more (a row in data/economics/products.json, or the sum in the card notes)",
+    "yes-low": "does not lose money but is under 40%: the VR1 exception, like most of what warm-modern sells today",
+    "yes-high": "'expensive vs the market' (h.13)",
+    "ws": "the same listing is already sold in warm-modern, in another tone or the same",
+    "check": "listing, supplier price and shipping to Israel exist, but no economics row yet; checked at 0 tokens before the plate, and what fails leaves the slot",
+    "no": "loses money, express only, or sold out",
+    "PR1 / CE / EN 71 / EN 13120 / IP44": "an open rights or standard gate",
+    "placeholder": "'coming soon' rug from text (FB43): no SKU, no price, no buy",
+    "values": "one per pick, in the picks' order; several codes in one value are joined with ', '; [] = empty slot (a gap)"
+  },
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "budget": "expected 3,220, ceiling 4,025 (sheet section 9; the sample wheel is the chair throw). The house ceiling 41,500 opens only after approval 3 of the boho living room (FB50)",
+  "hero_render": {"blocked_by": ["curtains (the reed blind for the 120 window)"], "note": "the hero moment is the stripes across the desk (Bible 2.2). FB48 prices the reed blind only as the 90x250 pair, which is 180 wide; see slots.curtains.fb48. Until a size that fits the 120 window has a 40% price, the sheet's block stands"},
+  "counts": "20 boho slots: 17 with a card, 4 of them with 3 options, 2 empty (desk-lamp, desk-candle), 1 placeholder (rug); framed-art-2 is not in boho",
+  "slots": {
+    "curtains": {"axis": "texture", "blocks_hero": true, "picks": [
+      {"card_id": "curtains-aliexpress-natural-reed-roller-blind", "score": 8.0, "why": "DEFAULT: the reed blind (sourcing's estimate)"},
+      {"card_id": "curtains-decorel-bamboo-roll-pecan", "score": 7.5, "why": "bamboo roll in pecan, 120x160"},
+      {"card_id": "pool-cj-linen-look-tassel-curtain", "score": 7.5, "why": "oat with tassels"}
+    ], "buyable": ["check (size 120)", "check", "yes-low"], "fb48": "FB48 (2026-12-04) prices the 90x250 blind as a pair at about ₪1,099 (40%). The window W-work (house plan) is 120 wide, sill 0.75, head 2.70, so 195 high; the priced pair is 180 wide, 30 cm over each side of the opening, so FB48's price does not cover this window. The same card fits closer as 2 x 60x200 (SKU 12000059845228724) or 2 x 70x200 (SKU 12000059845228734); either needs its own 40% price (scripts/economics/no_loss.py) before it is 'yes'. Cord lift: fine here, not in the kids' rooms", "gap": "the reed blind for the 120 window (blocks the hero)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/work/0"},
+    "pendant": {"lighting": true, "limit": "diameter up to 28 (D5)", "picks": [
+      {"card_id": "pendant-aliexpress-joyinled-dia-25-modern-115646", "score": 8.0, "why": "DEFAULT: rattan 25, the only boho pendant up to 28"}
+    ], "buyable": ["check (CE)"], "gap": "a second pendant up to 28", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/work/2"},
+    "wall-sconce": {"lighting": true, "axis": "shape", "picks": [
+      {"card_id": "kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685", "score": 7.5, "why": "DEFAULT: bamboo ball with a plug"},
+      {"card_id": "kitchen-sconce-aliexpress-joyinled-e27-rustic-rattan-568607", "score": 7.5, "why": "rustic rattan"},
+      {"card_id": "kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341", "score": 7.5, "why": "bamboo lantern"}
+    ], "buyable": ["check (CE)", "check (CE)", "check (CE)"], "gap": "none"},
+    "framed-art": {"note": "placed by homography in code", "picks": [
+      {"card_id": "framed-art-aliexpress-frameless-minimalist-wall-art-631735", "score": 7.0, "why": "DEFAULT: shapes in brown and beige"},
+      {"card_id": "framed-art-aliexpress-boho-palm-arch-pair-658063", "score": 7.5, "why": "arches and a palm"}
+    ], "buyable": ["PR1", "PR1"], "gap": "a third print", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/work/3"},
+    "rug": {"picks": [
+      {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: a kilim 160x230, from text"}
+    ], "buyable": ["placeholder"], "note": "Connie in cotton is 6.5", "gap": "none: the placeholder waits for partners (FB43)"},
+    "basket": {"axis": "weave and shape", "picks": [
+      {"card_id": "basket-zendrop-seagrass-belly-38x34", "score": 8.0, "why": "DEFAULT: seagrass belly 38x34"},
+      {"card_id": "basket-cj-jute-rope-cylinder", "score": 7.5, "why": "jute rope cylinder"},
+      {"card_id": "basket-aliexpress-seaweed-wicker-basket-rattan-442162", "score": 7.0, "why": "seaweed wicker"}
+    ], "buyable": ["check", "yes-low", "check"], "gap": "none"},
+    "waste-basket": {"picks": [
+      {"card_id": "waste-basket-aliexpress-water-hyacinth-bin-19x28-pair-057684", "score": 8.0, "why": "DEFAULT: water hyacinth bin"}
+    ], "buyable": ["check (two bins in the order?)"], "gap": "a second bin", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/work/4"},
+    "planter": {"picks": [
+      {"card_id": "floor-planter-aliexpress-seagrass-straight-planter-basket-30", "score": 7.5, "why": "DEFAULT: straight seagrass planter"},
+      {"card_id": "planter-aliexpress-nordic-style-natural-seagrass-839727", "score": 7.0, "why": "natural seagrass"}
+    ], "buyable": ["check", "check"], "gap": "none"},
+    "magazine-holder": {"picks": [
+      {"card_id": "magazine-holder-aliexpress-macrame-x-frame-rack-547915", "score": 7.5, "why": "DEFAULT: macrame on an X frame, the frame's macrame"}
+    ], "buyable": ["check"], "gap": "a second magazine holder", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/work/7"},
+    "shelf-boxes": {"picks": [
+      {"card_id": "shelf-boxes-aliexpress-seagrass-lidded-box-32x22-pair", "score": 8.0, "why": "DEFAULT: seagrass lidded boxes, a pair"}
+    ], "buyable": ["check"], "gap": "second shelf boxes", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/work/5"},
+    "bookends": {"filler": "books", "picks": [
+      {"card_id": "bookends-aliexpress-bamboo-bookends-897382", "score": 7.0, "why": "DEFAULT: bamboo bookends"}
+    ], "buyable": ["check"], "gap": "second bookends", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/work/7"},
+    "desk-tray": {"picks": [
+      {"card_id": "desk-tray-cj-acacia-organic-tray-30x20", "score": 8.0, "why": "DEFAULT: acacia pebble tray"},
+      {"card_id": "pool-cj-acacia-notched-corner-tray-30x20", "score": 7.0, "why": "acacia with notched corners"}
+    ], "buyable": ["check", "check"], "gap": "none"},
+    "desk-organizer": {"picks": [
+      {"card_id": "desk-organizer-aliexpress-woven-rattan-pen-cup-8x10", "score": 8.0, "why": "DEFAULT: woven rattan pen cup"},
+      {"card_id": "desk-organizer-aliexpress-hand-woven-straw-cord-pen-cup", "score": 7.0, "why": "straw pen cup"}
+    ], "buyable": ["check", "yes-low"], "gap": "none"},
+    "shelf-vase": {"slot_note": "to register for boho (sheet section 10)", "picks": [
+      {"card_id": "vase-cj-coarse-sand-white-tall", "score": 7.0, "why": "DEFAULT: coarse sand-white, tall"}
+    ], "buyable": ["yes-low, ws"], "gap": "none"},
+    "shelf-object": {"slot_note": "to register for boho (sheet section 10)", "picks": [
+      {"card_id": "bowl-cj-vietnam-rattan-fruit-plate-23-living", "score": 7.5, "why": "DEFAULT: rattan plate"}
+    ], "buyable": ["check"], "gap": "none"},
+    "desk-vase": {"slot_note": "to register for boho (sheet section 10)", "picks": [
+      {"card_id": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series", "score": 7.0, "why": "DEFAULT: sand-oat bud vase"}
+    ], "buyable": ["ws"], "gap": "none"},
+    "desk-dish": {"slot_note": "to register for boho (sheet section 10)", "picks": [
+      {"card_id": "desk-dish-aliexpress-retro-raw-rim-dish-8-5", "score": 7.0, "why": "DEFAULT: raw rim dish"}
+    ], "buyable": ["ws"], "gap": "none"},
+    "chair-throw": {"slot_note": "to register for boho (sheet section 10)", "sample_slot": true, "axis": "tone", "picks": [
+      {"card_id": "sofa-cover-cj-cotton-muslin-fringe", "option": {"color": "Pecan"}, "score": 8.0, "why": "DEFAULT: muslin in pecan"},
+      {"card_id": "bedspread-cj-waffle-gauze-fringe-150x200", "option": {"color": "Coffee"}, "score": 8.0, "why": "waffle gauze in coffee"},
+      {"card_id": "bedspread-cj-six-layer-gauze-quilt", "option": {"color": "Beige Khaki"}, "score": 7.5, "why": "six-layer gauze in beige khaki"}
+    ], "buyable": ["yes-low", "yes", "yes"], "note": "Pecan and Coffee were photographed", "gap": "none"},
+    "desk-lamp": {"lighting": true, "picks": [], "buyable": [], "gap": "EMPTY: a desk lamp; the Fox Home ceramics are 6.0-6.5", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/work/1"},
+    "desk-candle": {"slot_note": "to register for boho (sheet section 10)", "picks": [], "buyable": [], "gap": "EMPTY: a candle vessel", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/work/6"}
+  },
+  "not_in_style": {"framed-art-2": "not in boho (sheet section 10)"},
+  "fixed_plan_b": "not sold: the desk and the shelf built in dark oiled mango, and a cane chair",
+  "to_register": "sheet section 10, approved with FB50 and not done here: shelf-vase, shelf-object, desk-vase, desk-dish, chair-throw and desk-candle move to boho; framed-art-2 does not",
+  "accent_carriers": {
+    "rust": "the chair throw (Pecan or Coffee) and the rug (placeholder)",
+    "olive": "the plant in the planter and on the shelf (filler)",
+    "fibres": "0.5% of the frame or more: the planter, the basket, the waste basket, the magazine holder and the straw boxes, five",
+    "macrame": "the magazine holder",
+    "brass": "none"
+  },
+  "scene": {
+    "architecture": "old pine, beams, clay-lime plaster. The desk and the shelf built in dark oiled mango (plan B), and a cane chair",
+    "light": "16:00. The reed blind rolled to half, and one band of soft stripes crosses the desk and the chair throw. The rattan pendant and the bamboo lamp are on",
+    "hero_moment": "the stripes on the desk: the woven pen cup, the acacia tray and the clay dish, with an odd group on the shelf (the straw boxes, the sand vase, the rattan plate)"
+  }
+}

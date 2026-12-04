@@ -1,0 +1,139 @@
+{
+ "asset_id": "japandi-living-room-m0j-hero-HJ",
+ "date": "2026-12-04",
+ "brief": "briefs/scene-japandi-living-room-2026-12-03.md",
+ "decision": "FB46 (2026-12-04): the gate approved; the plate and the hero inside FB41",
+ "author": "render-agent",
+ "seed": "not exposed by var2 for seedream-5-pro / nano-banana-2: each job is pinned by its idempotency key, input, references and prompt",
+ "supplier_images": "none in any call (the coordinator, 2026-12-02/03): the gate ed6 (ours, pixcheck clean on its product crops), our passed studio stills and text only",
+ "jobs": [
+  {
+   "key": "jap-m0j-hj-r1-20261204",
+   "date": "2026-12-04",
+   "style": "japandi",
+   "room": "living",
+   "frame": "M0-J hero H-J",
+   "stage": "3 hero",
+   "model": "seedream-5-pro 2K i2i (aspect auto)",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-04)",
+   "why": "brief ch. 11: the hero H-J, every default product in one light on the plate; image 1 the hero input, images 2-5 the gate ed6 and its crops, 6-9 our passed studio stills; the lantern, sofa cover, cushions, throw, rug, bowl, tray, floor lamp and basket by text and ed6 only (no supplier image)",
+   "input": "hj-input 9ccad1a0 + ed6 c2a8501c, f2ddf870, 46516af0, b45ee27e + stills 76537050, f370f7d6, ffeacc31, 31bb59e9",
+   "prompt_file": "scratch m0j/hero/prompts/hj.txt (sha256 b9b2cbd6a4e1a99d...)",
+   "forecast": "650 spent this run + 650 + plan 1200+400 = 2900, +25% = 3625 of 5240",
+   "state": "completed",
+   "pid": "059479fa-04c1-41eb-bacd-8a10f8982d25",
+   "task_id": "6f08f3e658f583cc75e920b6490342a3",
+   "share": "https://www.var2.ai/image/059479fa-04c1-41eb-bacd-8a10f8982d25",
+   "tokens_spent_reported": 650,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/seedream5p-6f08f3e658f583cc75e920b6490342a3-0-1796377752952-e124880c.png",
+   "created_at": "2026-12-04T09:46:19Z",
+   "verdict": "USED: H-J, first send; the camera and the room kept; the lantern, curtain, jar and branch, the frames (blank), the cushions set A, the throw, the candles, the rug, the floor lamp, the planter and the basket as briefed; to fix: the sofa sheet (cream, over all three seats, draped: E1+E2 edit), the bowl (no foot) and the missing walnut tray (E1+E2 edit), the travertine pair lights up as well as down (code)"
+  },
+  {
+   "key": "jap-m0j-e12-table-sofa-20261204",
+   "date": "2026-12-04",
+   "style": "japandi",
+   "room": "living",
+   "frame": "M0-J hero, table and sofa crop",
+   "stage": "4 group edits",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-04)",
+   "why": "brief ch. 11 E1 (the table: the footed burnt-paulownia bowl, the walnut tray under the plates) and E2 (the sofa cover: Khaki Grey flat sheet over the left and middle seats, R5Q1) as ONE paired edit on one crop (room-wheel 2.3: two items on one surface, 400 for both); text only, no reference image (our bowl and tray stills have no QA pass on record)",
+   "input": "e12 crop b144c4df",
+   "prompt_file": "scratch m0j/hero/prompts/e12.txt (sha256 8d68d31d65b9b954...)",
+   "forecast": "1300 spent this run + 400 + plan 400 (vase 589009) = 2100, +25% = 2625 of 5240",
+   "state": "completed",
+   "pid": "8b353677-dc24-4ae1-b291-46dbb41ce468",
+   "task_id": "c5158557397593a48a271e0cd3b2ccdd",
+   "share": "https://www.var2.ai/image/8b353677-dc24-4ae1-b291-46dbb41ce468",
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-c5158557397593a48a271e0cd3b2ccdd-0-1796377908462-bc043bb4.jpg",
+   "created_at": "2026-12-04T09:51:23Z",
+   "verdict": "PARTLY USED: the walnut tray under the plates (good) and the stone-grey sheet colour; the sheet still covers all three seats and hangs down the front, and the bowl got a clear glass foot ring: one correction edit on this return (e12b)"
+  },
+  {
+   "key": "jap-m0j-e12b-sheet-bowl-20261204",
+   "date": "2026-12-04",
+   "style": "japandi",
+   "room": "living",
+   "frame": "M0-J hero, table and sofa crop",
+   "stage": "4 group edits",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-04)",
+   "why": "the second try of the same edit (the method's limit is two): the sheet only over the left two thirds and not hanging down the front (R5Q1, brief ch. 5), the bowl's foot solid charred wood (it came back as clear glass: no glass in the room, ch. 5); text only",
+   "input": "e12b input bb84b5c9",
+   "prompt_file": "scratch m0j/hero/prompts/e12b.txt (sha256 705279f584afd9d5...)",
+   "forecast": "1700 spent this run + 400 + plan 400 (vase 589009) = 2500, +25% = 3125 of 5240",
+   "state": "completed",
+   "pid": "eafb579f-8548-4640-8514-4c0a98e5f940",
+   "task_id": "563aeee4ba4360b025f7f00f689b8d57",
+   "share": "https://www.var2.ai/image/eafb579f-8548-4640-8514-4c0a98e5f940",
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-563aeee4ba4360b025f7f00f689b8d57-0-1796378042216-3d0b5dd8.jpg",
+   "created_at": "2026-12-04T09:53:32Z",
+   "verdict": "USED: the sheet over the left two thirds only, ending at the seat front (plinth visible), a band over the back; the bowl on a solid charred foot ring; the walnut tray kept; pasted in three whole zones (tools/place_zone_m0j.py: 54 SIFT inliers, residual 0.99 px at x2, tone fit on 506,829 unchanged px); the bowl copper sheen to charcoal in code"
+  }
+ ],
+ "prompt_files": [
+  "assets/prompts/styles-hero-2026-12-03/jap-m0j-hj.txt",
+  "assets/prompts/styles-hero-2026-12-03/jap-m0j-e12.txt",
+  "assets/prompts/styles-hero-2026-12-03/jap-m0j-e12b.txt"
+ ],
+ "inputs": {
+  "hj": {
+   "model": "seedream-5-pro 2K i2i auto",
+   "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/9ccad1a0-143e-4793-8f5e-5b25c2ac6064.jpg",
+   "image_refs": [
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/c2a8501c-0f99-42dc-86a8-dc450dc35c56.jpg",
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/f2ddf870-2ef6-49ee-96f8-021c2aa270fd.jpg",
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/46516af0-cbe5-4f0c-8be9-201ffc06e4f4.jpg",
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/b45ee27e-1824-4e60-8c0b-032da639c641.jpg",
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/76537050-3181-437b-9c0f-d2b2b72795d0.jpg",
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/f370f7d6-fab2-4367-bfb3-babf20aa3b2b.jpg",
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/ffeacc31-f916-48fd-88ef-53df3c8905ee.jpg",
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/31bb59e9-53f6-463e-aceb-1471fc6c9620.jpg"
+   ]
+  },
+  "e12": {
+   "model": "nano-banana-2 2K i2i 16:9",
+   "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/b144c4df-bc2e-4fad-95a7-e4e46d806567.png",
+   "image_refs": [],
+   "crop": [
+    626,
+    765,
+    1904,
+    1484
+   ]
+  },
+  "e12b": {
+   "model": "nano-banana-2 2K i2i 16:9",
+   "image_url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/bb84b5c9-b58e-42ff-8157-883264f778d2.png",
+   "image_refs": []
+  }
+ },
+ "code": [
+  "fix_light_m0j.py: the two up-cones of the travertine pair divided out (down light only)",
+  "place_zone_m0j.py: E12b pasted in 3 whole zones (sofa, bowl, tray)",
+  "masks_m0j.py: grok segment map c1f9e9e2 (free) + outlines",
+  "prep_m0j.py: product chroma fixes (bowl x0.3, jar x0.35, charcoal cushion x0.4), plate registration, one grade",
+  "split_m0j.py: base, 15 layers, shadows, 4 lights, the shared finish"
+ ],
+ "outputs": [
+  "hero-HJ.png (graded)",
+  "layers/",
+  "shadows/",
+  "light/",
+  "layers/manifest.json",
+  "default-frame-m0j.png (public)",
+  "default-frame-m0j-internal.png"
+ ],
+ "raw": [
+  "raw/hj-r1.jpg",
+  "raw/e12-r1.jpg",
+  "raw/e12b-r1.jpg",
+  "raw/hj-input.jpg"
+ ]
+}

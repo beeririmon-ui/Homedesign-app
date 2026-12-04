@@ -1,0 +1,115 @@
+{
+  "room": "dining-room",
+  "style": "japandi",
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: 'all four styles'). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. Precedent: data/selections/living-room.japandi.json (FB40) and warm modern after approvals 1-2 (WMP2): picked cards stay 'candidate'; the field is shared by all styles",
+  "source": "docs/proposals/japandi-rooms-stage1-2026-12-04.md section 2 (2.1 picks, 2.2 accent carriers, 2.3 scene brief, 2.4 gaps), with sections 0, 1, 8, 9 and 10",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/japandi.md 1.0; JAP1: the whole house at the blue hour",
+  "gaps": "data/leads/japandi-rooms-gaps-2026-12-04.json, array styles.japandi; gap_ref is a JSON pointer to the row; card checks are pointed to as #/card_checks/<i>",
+  "scores": "score = the sheet's japandi score = card style_scores.japandi (2026-12-01 or 2026-12-04; score_src 'sheet'). No retail price is approved (rule ה.10): price_ils null. Card cost is not copied (see the card's price.cost); the sheet's ₪ price and margin are in 'buy'",
+  "buyable_legend": "slot 'buyable' = the default's state in the sheet's buy column (FB43): yes = an active listing with Israel shipping and a price in data/economics/products.json that does not lose (under 40% is marked per rule ה.11); to-price = 'yes, to price' or 'to price': listing and Israel shipping on the card, the price set at stage 0 (rule ה.9, 'not approved'); conditional = one open condition, named in 'condition'; no = with the reason; coming-soon = a placeholder with no SKU (FB43); fixed = not sold (plan B); none = no product in the slot (empty, or not used on purpose). Each pick's 'buy' copies the sheet's cell for that option. 'still': ✓ = a studio still of the same SKU from warm modern (assets/renders/wheel-studio/warm-modern/manifest.json); recolour = the same product in another colour, done in code (0)",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "house_rules": "the sheet, section 1: JAP1 light (17:05, mid-January; outside blue about 12,000 K, inside only 2,700 K lamps through paper, silk and linen; white balance 3,800 K); at most two wood tones per frame; one lighting family (ג.7), the oval paper lantern; the rugs are placeholders in a stone flat weave #A39D93; prints by PR1, in code, internal only",
+  "frames": ["D1", "D2"],
+  "camera": "point PD (2.80, 3.80, 1.10), 24 mm, u0 0.52, v0 0.43, tilt 0; D1 yaw -56; D2 yaw -86, as registered in warm modern (Nordic -91); the clay confirms. Architecture (Bible 2.1-2.2: clay plaster #CDC3B4, smoked-oak floor #4E3D30, smooth smoked-oak lower fronts, tall cabinets in matte ink #2B2825 with no handles, honed grey limestone counter and backsplash, a clay-plaster hood, one smoked-oak shelf left of the hood with an opal LED strip, a smoked-oak niche with LED, a thin bronze-black east window), the hero moment, the light and the composition: the sheet, section 2.3",
+  "sample_slot": "dining-pendant",
+  "fb50": {
+    "spend": "SPEND2-HOUSES: the Japandi house cap 51,225 (no living room, no clips) opens only after the owner's approval 3 for the finished Japandi living room (Japandi first); a report at the end of each room; an overrun goes back to the owner and does not move between styles. This room (sheet section 9, row 1): D1 and D2, 2 plates and 2 heroes; 5 group edits; the sample slot (the pendant) in one edit; 5 new stills; forecast 6,600, cap 8,250"
+  },
+  "counts": "25 rows: 9 full (3 options), 7 partial (dining-pendant, bench-pad, sink-set, cutting-boards, condiment-set, paper-towel-holder, tea-towel), 2 placeholders (dining-rug, kitchen-runner), 3 empty (floor-vase, canisters, utensil-crock), 4 not used on purpose (herb-pots, step-stool, framed-art, counter-vessel)",
+  "density": "the sheet: 18 sold (10 in D1, 8 in D2, each counted once; sink-set and condiment-set count two each), plus two placeholders",
+  "slots": {
+    "dining-pendant": {"axis": "shape", "sample_slot": true, "half_wheel": true, "buyable": "conditional", "condition": "2 E27 kits", "picks": [
+      {"card_id": "ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair", "score": 8.5, "score_src": "sheet", "buy": "conditional: 2 E27 kits (₪279 a pair, 44.4%)", "price_ils": null, "why": "DEFAULT: a pair of oval paper lanterns 40 x 22, low over the table (bottom at 1.35)"},
+      {"card_id": "pendant-aliexpress-wabi-sabi-cloth-pendant-979993", "score": 7.0, "score_src": "sheet", "buy": "yes, to price (CE declared; landed ₪295, 40% of ₪704)", "price_ils": null, "still": "new", "why": "three linen drums 40 x 25"}
+    ], "bible_deviation": "Bible 2.2 asks for one paper lantern of 50: there is no paper or silk 50 with CE and a margin. A pair of 40 low over a 180 table is closer to the move than one 40. The table is 2.7 m from the hob, so 'silk, not paper, by the hob' (Bible 10) does not apply", "card_check": "data/leads/japandi-rooms-gaps-2026-12-04.json#/card_checks/1", "gap": "a paper or silk 50 lantern with CE (would replace the pair)", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/12"},
+    "table-runner": {"axis": "colour and texture", "buyable": "to-price", "picks": [
+      {"card_id": "table-runner-aliexpress-french-linen-stonewash-40x140", "option": {"color": "dark grey"}, "score": 8.0, "score_src": "sheet", "buy": "yes, to price (40% at ₪109)", "price_ils": null, "still": "recolour (from caramel)", "why": "DEFAULT: washed French linen in dark grey"},
+      {"card_id": "table-runner-aliexpress-solid-color-textured-runner-525144", "option": {"color": "taupe"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "textured runner in taupe"},
+      {"card_id": "table-runner-aliexpress-open-weave-linen-runner", "option": {"color": "coffee"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "open-weave linen in coffee"}
+    ], "gap": "none"},
+    "centerpiece-vase": {"axis": "shape and colour", "buyable": "yes", "picks": [
+      {"card_id": "vase-cj-white-plum-hand-thrown", "score": 8.0, "score_src": "sheet", "buy": "yes (₪239, 1.7%, ה.11)", "price_ils": null, "still": "✓", "why": "DEFAULT: a 33 bottle for a single branch, centred on the table between the two lanterns"},
+      {"card_id": "vase-cj-matte-frosted-tapered-28", "option": {"color": "Black", "size": "L"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new (the table; section 9 does not list it among the 5 new stills)", "why": "matte black tapered"},
+      {"card_id": "vase-cj-coarse-sand-white-tall", "score": 7.5, "score_src": "sheet", "buy": "yes (₪229, 8.9%, ה.11)", "price_ils": null, "still": "✓", "why": "coarse sand white"}
+    ], "filler": "one olive branch up to Z 1.20, not touching the paper", "gap": "none"},
+    "candle-holders": {"axis": "material; all three in ink", "buyable": "to-price", "picks": [
+      {"card_id": "candle-holders-aliexpress-black-lava-stone-candle-holders", "option": {"sizes": "11 and 7"}, "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: the lava pair, left of the bottle on the runner"},
+      {"card_id": "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "charcoal stoneware plates"},
+      {"card_id": "candle-holders-cj-black-iron-ball-foot-plate-11", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "black iron on ball feet"}
+    ], "note": "candles unlit (Bible 7: a flame only in iron, and the wheel does not change the light)", "gap": "none"},
+    "curtains": {"role": "one panel", "axis": "texture and opacity", "buyable": "to-price", "picks": [
+      {"card_id": "curtains-aliexpress-linen-blend-s-fold-180502", "score": 8.0, "score_src": "sheet", "buy": "to price (40% at ₪159)", "price_ils": null, "still": "✓", "why": "DEFAULT: linen blend in S-folds"},
+      {"card_id": "curtains-cj-japanese-linen-half-shade", "option": {"color": "stone"}, "score": 7.5, "score_src": "sheet", "buy": "yes (₪269, 15.5%), subject to a photo check", "price_ils": null, "why": "hemp slub in stone"},
+      {"card_id": "curtains-aliexpress-beige-linen-sheer-curtains-554205", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "beige linen sheer"}
+    ], "card_check": "data/leads/japandi-rooms-gaps-2026-12-04.json#/card_checks/2", "gap": "none"},
+    "bench-pad": {"axis": "thickness and colour", "half_wheel": true, "buyable": "to-price", "picks": [
+      {"card_id": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5", "option": {"color": "stone"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "recolour (from khaki)", "why": "DEFAULT: box cushion in stone"},
+      {"card_id": "bench-pad-aliexpress-linen-look-flat-cushion-130x35x3", "option": {"color": "raw"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "flat cushion, raw"}
+    ], "gap": "not named in the sheet (a half wheel)"},
+    "open-shelf-ceramics": {"axis": "shape and colour", "buyable": "yes", "picks": [
+      {"card_id": "vase-cj-matte-moon-jar-white", "option": {"style": "G", "color": "black"}, "score": 8.0, "score_src": "sheet", "buy": "yes (₪159, 0.5%, ה.11)", "price_ils": null, "still": "✓", "why": "DEFAULT: the black moon jar on the shelf, in the wall lamp's pool"},
+      {"card_id": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar", "score": 7.0, "score_src": "sheet", "buy": "yes (₪229, 8.3%)", "price_ils": null, "still": "✓", "why": "patina clay pitcher and jar"},
+      {"card_id": "open-shelf-ceramics-cj-morandi-matte-bottle-set", "option": {"sizes": "M and L: the grey oval and the charcoal bottle only (not the pink ball)"}, "score": 7.0, "score_src": "sheet", "buy": "yes (₪139, 5.5%)", "price_ils": null, "why": "Morandi matte bottles"}
+    ], "gap": "none"},
+    "kitchen-sconce": {"axis": "shape; one stone in the room", "buyable": "to-price", "picks": [
+      {"card_id": "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468", "score": 7.0, "score_src": "sheet", "buy": "yes, to price (CE declared, IP65)", "price_ils": null, "still": "new", "why": "DEFAULT: a stone cube, above the shelf"},
+      {"card_id": "wall-sconce-cj-travertine-dome-15-alt", "score": 7.0, "score_src": "sheet", "buy": "conditional: CE (₪299, 26.2%)", "price_ils": null, "still": "✓", "why": "travertine dome"},
+      {"card_id": "wall-sconce-cj-travertine-cube-updown-12", "score": 7.0, "score_src": "sheet", "buy": "conditional: CE (₪299, 34.2%)", "price_ils": null, "still": "✓", "why": "travertine cube up-down"}
+    ], "gap": "none"},
+    "sink-set": {"role": "2 products", "buyable": "yes", "picks": [
+      {"set_id": "A", "items": ["key-tray-cj-black-walnut-tray-20x13", "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle"], "item_scores": [7.5, 7.0], "buy": "yes (₪119, 55.4%) + yes (₪59, 19.7%)", "price_ils": null, "still": "✓ ✓", "why": "DEFAULT: a walnut tray and the sand ribbed dispenser, as in warm modern"}
+    ], "gap": "not named in the sheet (one option)"},
+    "cutting-boards": {"buyable": "to-price", "picks": [
+      {"card_id": "cutting-boards-cj-black-walnut-paddle-pair-39-34", "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓ (the same SKU as serving-boards)", "why": "DEFAULT: the dark-wood carrier by the hob, leaning on the backsplash left of the hob"}
+    ], "note": "acacia, olive and the reddish ones were rejected (a third wood tone)", "gap": "not named in the sheet (one option)"},
+    "condiment-set": {"role": "2 products", "buyable": "yes", "picks": [
+      {"set_id": "A", "items": ["condiment-set-cj-rubberwood-mill-pair-6in", "condiment-set-cj-kiln-stoneware-oil-cruet-trio"], "item_scores": [7.0, 7.5], "buy": "yes (₪69, 6.0%) + yes (₪179, 34.5%)", "price_ils": null, "still": "✓ ✓", "why": "DEFAULT: the rubberwood mill pair and the stoneware cruet trio"},
+      {"set_id": "B", "items": ["condiment-set-zendrop-wood-mills-black-white-21"], "item_scores": [7.0], "sheet_name": "zendrop-2862243 (the card's file name)", "buy": "yes (₪89, 1.2%)", "price_ils": null, "why": "mills with an ink cap"}
+    ], "gap": "not named in the sheet (2 options)"},
+    "bowl": {"axis": "material and colour", "buyable": "to-price", "picks": [
+      {"card_id": "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: corrugated stoneware, raw rim"},
+      {"card_id": "bowl-cj-glutinous-white-belly-bowl-21", "score": 7.0, "score_src": "sheet", "buy": "yes (₪79, 8.6%)", "price_ils": null, "still": "✓", "why": "white belly bowl"},
+      {"card_id": "bowl-cj-burnt-paulownia-footed-bowl-23", "score": 7.5, "score_src": "sheet", "buy": "yes (₪79, 8.4%)", "price_ils": null, "still": "✓ (as shelf-object in the work room)", "why": "burnt paulownia footed bowl (the dining card)"}
+    ], "filler": "three muted-green pears (the moss)", "gap": "none"},
+    "paper-towel-holder": {"buyable": "to-price", "picks": [
+      {"card_id": "paper-towel-holder-aliexpress-slotted-wood-round-base-31", "option": {"tone": "walnut"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: slotted wood in a walnut tone"}
+    ], "note": "bamboo and beech were rejected beside the dark fronts", "gap": "not named in the sheet (one option)"},
+    "tableware-set": {"where": "in the smoked-oak niche", "buyable": "yes", "picks": [
+      {"card_id": "tableware-set-cj-speckled-oat-stoneware-bowl-13", "score": 8.0, "score_src": "sheet", "buy": "yes (₪79, 0.3%, ה.11)", "price_ils": null, "still": "new (the rice bowl)", "why": "DEFAULT: speckled oat stoneware"},
+      {"card_id": "tableware-set-cj-grey-sand-matte-plate", "score": 7.5, "score_src": "sheet", "buy": "yes (₪109, 4.4%, 'pricier than the market')", "price_ils": null, "why": "grey sand matte plate"},
+      {"card_id": "tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "corrugated stoneware set"}
+    ], "gap": "none"},
+    "mug-set": {"wheel": false, "buyable": "yes", "picks": [
+      {"card_id": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3", "option": {"rim": "charcoal"}, "score": 8.0, "score_src": "sheet", "buy": "yes (₪169, 22.9%)", "price_ils": null, "still": "✓ (rim recolour)", "why": "DEFAULT: sandy stoneware with a charcoal rim"},
+      {"card_id": "mug-set-cj-oat-speckled-round-mug-wood-saucer", "score": 7.5, "score_src": "sheet", "buy": "yes (₪89, 8.0%)", "price_ils": null, "why": "oat speckled mug on a wood saucer"},
+      {"card_id": "mug-set-cj-speckled-stoneware-mug-raw-rim-set3", "option": {"color": "black dots"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "speckled stoneware, black dots"}
+    ], "note": "small (0.16%): no wheel, as in warm modern", "gap": "none"},
+    "tea-towel": {"role": "pair", "buyable": "to-price", "picks": [
+      {"card_id": "tea-towel-aliexpress-pure-linen-towel-38x55", "option": {"colors": "natural and grey"}, "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "recolour (from caramel)", "why": "DEFAULT: pure linen, natural and grey, on the oven handle (D2)"},
+      {"card_id": "tea-towel-zendrop-cotton-linen-washed-60x45", "sheet_name": "zendrop-2659597 (the card's file name)", "option": {"color": "dark grey"}, "score": 7.5, "score_src": "sheet", "buy": "yes (₪39, 1.1%)", "price_ils": null, "why": "washed cotton-linen in dark grey"}
+    ], "gap": "not named in the sheet (2 options)"},
+    "dining-rug": {"buyable": "coming-soon", "picks": [], "placeholder": {"spec": "flat weave in stone (the house spec, section 1)", "sku": null}, "gap": "none: a placeholder, not a gap (FB43)"},
+    "kitchen-runner": {"buyable": "coming-soon", "picks": [], "placeholder": {"spec": "flat weave in stone (the house spec, section 1)", "sku": null}, "note": "the IKEA runner stays out: no margin", "gap": "none: a placeholder, not a gap (FB43)"},
+    "floor-vase": {"buyable": "none", "picks": [], "gap": "EMPTY: a floor vase in ink, 45-60. The white floor vases (6.0-6.5) do not reach 7", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/11"},
+    "canisters": {"buyable": "none", "picks": [], "gap": "EMPTY: jars in ink or stone. The white jars (6.0) do not reach 7", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/13"},
+    "utensil-crock": {"buyable": "none", "picks": [], "gap": "EMPTY: a stoneware crock for wooden utensils", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/14"},
+    "herb-pots": {"not_used": true, "buyable": "none", "picks": [], "note": "on purpose (ma): two thirds of the long counter and the one shelf stay empty (Bible 9.2)", "gap": "none"},
+    "step-stool": {"not_used": true, "buyable": "none", "picks": [], "note": "on purpose (ma), as herb-pots", "gap": "none"},
+    "framed-art": {"not_used": true, "buyable": "none", "picks": [], "note": "on purpose (ma), as herb-pots", "gap": "none"},
+    "counter-vessel": {"not_used": true, "buyable": "none", "picks": [], "note": "on purpose (ma), as herb-pots", "gap": "none"}
+  },
+  "fixed": "plan B, not sold: the table, the bench and 2 chairs in natural oak; not a Wishbone and not a copy",
+  "accent_carriers": {
+    "ink": "the candle holders (all three), plus the black moon jar or the charcoal bottle, and the mugs' rim",
+    "moss": "the olive branch in the bottle and the three muted-green pears in the bowl (filler); no textile in moss",
+    "dark_wood": "the fronts, the floor and the shelf (architecture), plus the walnut boards and the walnut tray",
+    "paper": "the lantern pair, lit in every combination; in wheel slot 2, linen",
+    "stone": "one slot (the wall lamp)"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "room": "bath",
+  "style": "japandi",
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: 'all four styles'). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. Precedent: data/selections/living-room.japandi.json (FB40) and warm modern after approvals 1-2 (WMP2): picked cards stay 'candidate'; the field is shared by all styles",
+  "source": "docs/proposals/japandi-rooms-stage1-2026-12-04.md section 3 (3.1 picks, 3.2 accent carriers, 3.3 scene brief), with sections 0, 1, 8, 9 and 10",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/japandi.md 1.0; JAP1: the whole house at the blue hour",
+  "gaps": "data/leads/japandi-rooms-gaps-2026-12-04.json, array styles.japandi; gap_ref is a JSON pointer to the row",
+  "scores": "score = the sheet's japandi score = card style_scores.japandi (2026-12-01 or 2026-12-04; score_src 'sheet'). No retail price is approved (rule ה.10): price_ils null. Card cost is not copied (see the card's price.cost); the sheet's ₪ price and margin are in 'buy'",
+  "buyable_legend": "slot 'buyable' = the default's state in the sheet's buy column (FB43): yes = an active listing with Israel shipping and a price in data/economics/products.json that does not lose (under 40% is marked per rule ה.11); to-price = 'yes, to price' or 'to price': listing and Israel shipping on the card, the price set at stage 0 (rule ה.9, 'not approved'); conditional = one open condition, named in 'condition'; no = with the reason; coming-soon = a placeholder with no SKU (FB43); fixed = not sold (plan B); none = no product in the slot (empty, or not used on purpose). Each pick's 'buy' copies the sheet's cell for that option. 'still': ✓ = a studio still of the same SKU from warm modern; recolour = the same product in another colour, done in code (0); new = one of the room's new stills (section 9)",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "frames": ["B1", "B2"],
+  "camera": "point CB (3.80, 13.20, 1.15), 24 mm, u0 0.52, v0 0.46; B1 yaw -22, B2 yaw -57. Architecture (warm grey matte micro-cement on walls and floor, in the stone family, about 8 L lighter than #A39D93; a single basin on a smoked-oak vanity (fixed); the mirror is part of the fixed vanity, a thin ink frame, not a product and no dot; matte black fittings; a curtain, not glass (ב.5); the slot window takes the blue glow), the B1 hero (the linen curtain gathered in the corner, right third; behind it the niche with the three bottles and the oak stool in the lamp's warm light) and the light: the sheet, section 3.3",
+  "sample_slot": "vanity-vase",
+  "fb50": {
+    "spend": "SPEND2-HOUSES: the Japandi house cap 51,225 (no living room, no clips) opens only after the owner's approval 3 for the finished Japandi living room (Japandi first); a report at the end of each room; an overrun goes back to the owner and does not move between styles. This room (sheet section 9, row 2): B1 and B2, 2 plates and 2 heroes; 4 edits; the bud vase in 2 edits; 6 new stills; forecast 6,920, cap 8,650",
+    "bath_queue": "the owner did not answer the bath part of FB50. Default: the bath stays at the end of the queue until a buyable IP44 light is found. Here the sheet's default lamp (the black up-down 175) declares CE and IP65 and is 'yes, to price': whether that releases the Japandi bath from the end of the queue is for the manager"
+  },
+  "counts": "23 rows: 1 full (vanity-vase), 16 partial, 1 fixed (shower-stool), 2 empty (floor-planter, storage-basket), 3 not used (ceiling-light, towel-ladder, reed-diffuser). vanity-sconces and wall-sconce are one row in the sheet (one SKU), kept here as the two slots of data/slots/bath.json",
+  "density": "the sheet: 16 sold (the sconce SKU counted once), plus the fixed stool",
+  "to_register": "vanity-tray: offered here in Japandi and entered in data/slots/ only after approval 3 (the sheet, section 10)",
+  "slots": {
+    "shower-curtain": {"axis": "opacity and slub", "half_wheel": true, "buyable": "to-price", "picks": [
+      {"card_id": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: linen-blend slub panel, gathered in the corner (B1 hero)"},
+      {"card_id": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "beige flax sheer panel"}
+    ], "gap": "a curtain in dark stone (the wheel's third option)", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/16"},
+    "vanity-sconces": {"frame": "B2", "role": "pair", "axis": "material", "buyable": "to-price", "picks": [
+      {"card_id": "vanity-sconces-aliexpress-ip65-updown-white-175", "option": {"sku": "black", "size": "175 x 90 x 28", "power": "12 W warm"}, "score": 7.5, "score_src": "sheet", "buy": "yes, to price (CE declared, IP65; landed ₪53, 40% of ₪129 per unit)", "price_ils": null, "still": "new", "why": "DEFAULT: the black up-down pair by the mirror: 'matte black fittings' (Bible 2.1); no paper or fabric"},
+      {"card_id": "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468", "score": 7.0, "score_src": "sheet", "buy": "yes, to price (CE declared, IP65)", "price_ils": null, "why": "natural stone cube"}
+    ], "sheet_row": "one row for vanity-sconces (pair, B2) and wall-sconce (B1)", "gap": "not named in the sheet (2 options)"},
+    "wall-sconce": {"frame": "B1", "axis": "material", "buyable": "to-price", "picks": [
+      {"card_id": "vanity-sconces-aliexpress-ip65-updown-white-175", "option": {"sku": "black", "size": "175 x 90 x 28", "power": "12 W warm"}, "score": 7.5, "score_src": "sheet", "buy": "yes, to price (CE declared, IP65)", "price_ils": null, "why": "DEFAULT: the same SKU above the WC, as in warm modern"},
+      {"card_id": "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468", "score": 7.0, "score_src": "sheet", "buy": "yes, to price (CE declared, IP65)", "price_ils": null, "why": "natural stone cube"}
+    ], "sheet_row": "one row for vanity-sconces (pair, B2) and wall-sconce (B1)", "gap": "not named in the sheet (2 options)"},
+    "bath-mat": {"buyable": "yes", "picks": [
+      {"card_id": "bath-mat-cj-solid-wood-slatted-61x45", "score": 7.5, "score_src": "sheet", "buy": "yes (₪419, 1.4%, 'pricier than the market')", "price_ils": null, "still": "new", "why": "DEFAULT: the Bible's 'wooden mat'; acacia is allowed in the bath, away from the dark vanity"}
+    ], "gap": "2 missing", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/17"},
+    "shower-stool": {"buyable": "fixed", "picks": [], "fixed": "a natural-oak stool (plan B): the room's move", "note": "the IKEA acacia stools have no margin", "gap": "a sellable oak stool", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/8"},
+    "floor-planter": {"buyable": "none", "picks": [], "gap": "EMPTY: the living room's concrete pot does not return in the next station; a pot in ink", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/7"},
+    "bath-towels": {"buyable": "to-price", "picks": [
+      {"card_id": "bath-towels-cj-honeycomb-waffle-cotton-70x140", "option": {"color": "coffee"}, "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: 'the towels in khaki'"}
+    ], "note": "the white towels were rejected (6.0)", "gap": "not named in the sheet (one option)"},
+    "storage-basket": {"buyable": "none", "picks": [], "gap": "EMPTY: the three cream baskets are 6.0-6.5", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/15"},
+    "toilet-paper-stand": {"buyable": "to-price", "picks": [
+      {"card_id": "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: matte black freestanding stand"}
+    ], "note": "763442 (6.5) joins the stand and the brush into one busy body", "gap": "not named in the sheet (one option)"},
+    "bin": {"buyable": "to-price", "picks": [
+      {"card_id": "bin-cj-bent-walnut-round-swing-lid", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: bent walnut, the room's dark wood"}
+    ], "gap": "not named in the sheet (one option)"},
+    "toilet-brush": {"buyable": "to-price", "picks": [
+      {"card_id": "toilet-brush-aliexpress-matte-black-steel-cylinder-245996", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: matte black steel cylinder"},
+      {"card_id": "toilet-brush-cj-fluted-ceramic-holder-black-handle", "option": {"color": "charcoal"}, "score": 7.0, "score_src": "sheet", "buy": "yes (₪89, 6.7%)", "price_ils": null, "still": "recolour", "why": "fluted ceramic in charcoal"}
+    ], "gap": "not named in the sheet (2 options)"},
+    "ledge-planter": {"buyable": "to-price", "picks": [
+      {"card_id": "ledge-planter-aliexpress-retro-ceramic-flower-vase-228781", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: retro ceramic; the room's moss is its plant (filler)"},
+      {"card_id": "ledge-planter-aliexpress-pebble-flowerpot-geometry-flower-167228", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "pebble flowerpot"}
+    ], "gap": "not named in the sheet (2 options)"},
+    "candle": {"buyable": "to-price", "picks": [
+      {"card_id": "candle-cj-matte-footed-ceramic-cup-12", "option": {"color": "black"}, "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: matte footed cup in black"},
+      {"card_id": "candle-cj-ribbed-matte-ceramic-candle-cup-9", "option": {"color": "grey"}, "score": 7.0, "score_src": "sheet", "buy": "yes (₪69, 40.4%)", "price_ils": null, "still": "✓", "why": "ribbed matte cup in grey"}
+    ], "note": "unlit", "gap": "not named in the sheet (2 options)"},
+    "soap-dispenser": {"buyable": "yes", "picks": [
+      {"card_id": "soap-dispenser-cj-matte-ceramic-cream-black-pump", "score": 7.0, "score_src": "sheet", "buy": "yes (₪69, 6.4%)", "price_ils": null, "still": "new", "why": "DEFAULT: matte cream ceramic, black pump"},
+      {"card_id": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle", "score": 7.0, "score_src": "sheet", "buy": "yes (₪59, 19.7%)", "price_ils": null, "why": "the kitchen sink set's dispenser, so not the default here"}
+    ], "gap": "not named in the sheet (2 options)"},
+    "toothbrush-cup": {"buyable": "yes", "picks": [
+      {"card_id": "toothbrush-cup-cj-silver-travertine-cup", "score": 7.5, "score_src": "sheet", "buy": "yes (₪149, 6.0%)", "price_ils": null, "still": "✓", "why": "DEFAULT: grey stone"}
+    ], "gap": "not named in the sheet (one option)"},
+    "vanity-vase": {"axis": "colour and texture", "sample_slot": true, "buyable": "yes", "picks": [
+      {"card_id": "vanity-vase-cj-matte-black-pottery-bud-vase-10", "score": 8.0, "score_src": "sheet", "buy": "yes (₪49, 14.8%)", "price_ils": null, "still": "✓", "why": "DEFAULT: matte black pottery bud vase"},
+      {"card_id": "vanity-vase-cj-wood-fired-stoneware-bud-vase-12", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "wood-fired stoneware"},
+      {"card_id": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "sand-oat bud vase"}
+    ], "note": "all three stills exist (0)", "gap": "none"},
+    "towel-ring": {"buyable": "to-price", "picks": [
+      {"card_id": "towel-ring-cj-matte-black-aluminium-ring-16", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: matte black ring"}
+    ], "note": "brass and stainless were rejected", "gap": "not named in the sheet (one option)"},
+    "hand-towel": {"buyable": "to-price", "picks": [
+      {"card_id": "hand-towel-aliexpress-pure-linen-towel-38x55", "option": {"color": "khaki"}, "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "recolour", "why": "DEFAULT: pure linen in khaki"}
+    ], "gap": "not named in the sheet (one option)"},
+    "shower-dispensers": {"role": "3 bottles", "buyable": "to-price", "picks": [
+      {"card_id": "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3", "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: sand coarse pottery, the three bottles in the niche"},
+      {"card_id": "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle", "score": 7.5, "score_src": "sheet", "buy": "yes (₪149, 27.9%)", "price_ils": null, "still": "✓", "why": "sand ribbed ceramic"}
+    ], "gap": "not named in the sheet (2 options)"},
+    "vanity-tray": {"to_register": true, "buyable": "to-price", "picks": [
+      {"card_id": "vanity-tray-cj-travertine-organic-tray-24", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: travertine, the room's second travertine slot (with the cup): the quota is full"}
+    ], "gap": "not named in the sheet"},
+    "ceiling-light": {"not_used": true, "buyable": "none", "picks": [], "note": "the ceiling has no visible fitting", "gap": "none"},
+    "towel-ladder": {"not_used": true, "buyable": "none", "picks": [], "gap": "none"},
+    "reed-diffuser": {"not_used": true, "buyable": "none", "picks": [], "note": "the diffuser is resin in a stone look (5.5)", "gap": "none"}
+  },
+  "fixed": "the smoked-oak vanity with its mirror, and the oak shower stool (plan B, not sold)",
+  "accent_carriers": {
+    "ink": "all the black fittings (the lamps, the stand, the ring, the brush), plus the black bud vase; in bud-vase variants 2 and 3 the ink stays in the fittings",
+    "moss": "the plant on the ledge (filler)",
+    "dark_wood": "the smoked-oak vanity (fixed) and the walnut bin",
+    "paper": "none in the bath (Bible 2.1, IP44): the room's exception"
+  }
+}

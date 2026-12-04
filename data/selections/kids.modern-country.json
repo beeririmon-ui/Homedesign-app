@@ -1,0 +1,192 @@
+{
+  "room": "kids",
+  "house_room_id": ["boy", "girl"],
+  "style": "modern-country",
+  "frames": ["K-boy", "K-girl"],
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: all four styles). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. As in living-room.modern-country.json: the status field is shared by all styles",
+  "source": "docs/proposals/modern-country-rooms-stage1-2026-12-04.md sections 8 (K-boy) and 9 (K-girl); house rules section 2",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/modern-country.md 1.0",
+  "gaps": "data/leads/modern-country-rooms-gaps-2026-12-04.json, rooms.boy and rooms.girl (the girl's shared rows point to the boy's); gap_ref is a JSON pointer to the row",
+  "camera": "K-boy (1.10, 13.00, 1.00), yaw 33, 24 mm, at a child's eye height. K-girl is identical plus 3.63 in Y; the girl's plate is an edit of the boy's plate (sheet section 12). Full scene briefs: the sheet, sections 8 and 9",
+  "scores": "score = the sheet's modern-country score (= card style_scores.modern-country of 2026-12-04). No retail price is approved (rule h.10); costs and margins are in the cards and data/economics/products.json",
+  "buyable_legend": {
+    "yes": "active listing with shipping to Israel and a cost in the card, and a margin of 40% or more in the card, or already sold in warm-modern",
+    "yes*": "shipping and cost exist, but the Israeli price is not set yet (h.10)",
+    "cond": "one condition, written in buy_note: margin under 40% without loss (VR1 exception, flagged), CE, EN 71 or EN 13120, a specific SKU, photos, or a draft AE card",
+    "PR1": "a print: sold only after written rights; rendered in the set's frame (thin oak, ivory mat)",
+    "placeholder": "'coming soon' rug from text (FB43): no SKU, no price, no buy",
+    "values": "one per pick, in the picks' order; [] = empty slot (a gap)"
+  },
+  "fb50_kids": "FB50 (2026-12-04): EN 71 and EN 13120 are not a condition for selection or render, and the kids' rooms are not held back for them. The 'cond' values for EN 71 / EN 13120 are recorded as the sheet wrote them and do not block the render. Before the shop opens for toys, SI 562 is checked with a lawyer or the Standards Institute (the pre-launch list). Curtains in the kids' rooms: no looped cord, as a design choice",
+  "open_question": "sheet section 13, question 2 (animals in the kids' prints, an exception to Bible 9.3) is not answered in FB50. Until it is, the prints wheel stays without animals, as the sheet says ('animals only per question 2')",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "budget": "boy: expected 6,500, ceiling 8,125; girl: expected 5,290, ceiling 6,615 (her plate is an edit of the boy's). The house ceiling 71,890 opens only after approval 3 of the modern-country living room (FB50)",
+  "hero_render": {"blocked_by": [], "note": "nothing blocks K-boy or K-girl"},
+  "fixed_plan_b": "not sold, not counted (to register in the clay): a single bed painted in milk with turned posts, a Shaker desk painted in milk, and a spindle chair in honey",
+  "rooms": {
+    "boy": {
+      "counts": "16 sold products and a 'coming soon' rug. Five slots are 'to register', as in warm-modern (pillowcase, floor-cushion, under-desk-bin, bookends, night-light), plus a new peg rail; 3 empty slots (skateboard, floor-cushion, night-light)",
+      "slots": {
+        "roman-blind": {"picks": [
+          {"card_id": "roman-blind-aliexpress-cordless-linen-roman-shades-632151", "score": 7.5, "why": "DEFAULT: cordless linen roman shade"},
+          {"card_id": "roman-blind-aliexpress-modern-beige-color-flat-868827", "score": 7.0, "why": "beige flat roman shade"}
+        ], "buyable": ["cond", "yes"], "buy_note": "default: EN 13120; v2 is sold in warm-modern", "fb50": "no looped cord, as a design choice: the default is cordless; for v2 a version without a looped cord is confirmed", "gap": "none"},
+        "framed-prints": {"role": "wheel", "picks": [
+          {"card_id": "framed-prints-aliexpress-watercolour-sun-and-rainbow-nursery-prints", "score": 7.0, "why": "DEFAULT: watercolour sun and rainbow"}
+        ], "buyable": ["PR1"], "gap": "8-12 options (FB12): kids' prints without text, in the palette; animals only per question 2", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/boy/1"},
+        "wall-sconce": {"where": "over the desk, on the right third of the hero", "lighting": true, "picks": [
+          {"card_id": "wall-sconce-aliexpress-brass-candle-arm-fabric-shade-043730", "score": 7.5, "why": "DEFAULT: brass candle arm with a fabric shade"}
+        ], "buyable": ["yes"], "buy_note": "CE, 43.5%", "check": "a deviation from the envelope: projection 20 against an arm of 30-45; check in the clay", "gap": "lighting (2 missing): a folding brass arm with a fabric shade, CE", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/boy/0"},
+        "pendant": {"lighting": true, "picks": [
+          {"card_id": "pendant-aliexpress-scalloped-pleated-shade-26-ivory", "score": 8.0, "why": "DEFAULT: scalloped pleated shade in ivory"}
+        ], "buyable": ["cond"], "buy_note": "32% at ₪229; at ₪259 it reaches 40%", "note": "a bridge to the corridor's shades", "gap": "2 missing (the sheet); the gap file has no kids' pendant row"},
+        "bedding": {"axis": "pattern against plain", "picks": [
+          {"card_id": "bedding-cj-stripe-cotton-single-set-light-brown", "score": 7.5, "why": "DEFAULT: stripes"},
+          {"card_id": "bedding-cj-muslin-cotton-duvet-dune", "score": 7.5, "why": "plain muslin"}
+        ], "buyable": ["yes", "yes*"], "buy_note": "the default is sold in warm-modern", "gap": "none"},
+        "pillowcase": {"slot_note": "to register for modern-country", "picks": [
+          {"card_id": "pillowcase-cj-pure-linen-envelope-pair-48x74", "score": 7.5, "why": "DEFAULT: pure linen envelope pair"},
+          {"card_id": "pillowcases-cj-linen-pair-coconut-button", "score": 8.0, "why": "coconut buttons"}
+        ], "buyable": ["yes", "yes*"], "gap": "none"},
+        "bedspread": {"sample_slot": true, "axis": "tone", "picks": [
+          {"card_id": "bedspread-cj-muslin-grid-gauze-sage-160x220", "score": 7.5, "why": "DEFAULT: muslin grid in sage"},
+          {"card_id": "bedspread-cj-six-layer-gauze-quilt", "score": 7.5, "why": "six-layer gauze"},
+          {"card_id": "bedspread-cj-muslin-blanket-beige-150x200", "score": 7.5, "why": "beige muslin"}
+        ], "buyable": ["yes*", "yes*", "yes*"], "gap": "none"},
+        "cushions": {"role": "2+1", "axis": "pattern against texture", "picks": [
+          {"card_id": "cushions-cj-linen-look-ivory", "option": {"color": "Plaid Green"}, "score": 7.5, "why": "DEFAULT: the check"},
+          {"card_id": "cushions-cj-corduroy-patchwork-kids", "score": 7.0, "why": "corduroy patchwork"},
+          {"card_id": "cushions-cj-wide-wale-corduroy", "option": {"color": "sage"}, "score": 7.0, "why": "wide-wale corduroy in sage"}
+        ], "buyable": ["yes*", "yes*", "yes*"], "gap": "none"},
+        "soft-toy": {"picks": [
+          {"card_id": "soft-toy-aliexpress-30cm-lovely-curly-teddy-548628", "score": 7.0, "why": "DEFAULT: curly teddy, 30 cm"}
+        ], "buyable": ["cond"], "buy_note": "EN 71 (see fb50_kids)", "gap": "none"},
+        "toy-cars": {"picks": [
+          {"card_id": "toy-cars-aliexpress-4pc-wooden-baby-car-754833", "option": {"sku": "the car SKU"}, "score": 7.0, "why": "DEFAULT: wooden cars, the car SKU"}
+        ], "buyable": ["cond"], "buy_note": "EN 71 (see fb50_kids); sold in warm-modern", "gap": "2 more (the gap file)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/boy/5"},
+        "desk-organizer": {"picks": [
+          {"card_id": "desk-organizer-aliexpress-hand-woven-straw-cord-pen-cup", "score": 7.5, "why": "DEFAULT: straw pen cup"},
+          {"card_id": "desk-organizer-aliexpress-woven-rattan-pen-cup-8x10", "score": 7.0, "why": "woven rattan pen cup"}
+        ], "buyable": ["yes*", "yes*"], "gap": "none"},
+        "bookshelf": {"picks": [
+          {"card_id": "bookshelf-cj-natural-wood-ledge-pair-42-x2", "score": 7.0, "why": "DEFAULT: natural wood ledge pair"}
+        ], "buyable": ["yes"], "gap": "none"},
+        "toy-basket": {"picks": [
+          {"card_id": "toy-basket-cj-jute-rope-cylinder", "score": 7.0, "why": "DEFAULT: jute rope cylinder"}
+        ], "buyable": ["yes"], "gap": "none"},
+        "bookends": {"slot_note": "to register for modern-country", "picks": [
+          {"card_id": "bookends-aliexpress-beech-wooden-bookends-219885", "score": 7.0, "why": "DEFAULT: beech bookends"}
+        ], "buyable": ["yes*"], "gap": "none"},
+        "under-desk-bin": {"slot_note": "to register for modern-country", "picks": [
+          {"card_id": "bin-aliexpress-natural-water-hyacinth-waste-basket", "score": 7.0, "why": "DEFAULT: water hyacinth basket"}
+        ], "buyable": ["yes*"], "gap": "none"},
+        "peg-rail": {"slot_note": "a new slot, to register", "where": "above the panelling, with a linen bag as filler", "picks": [
+          {"card_id": "wall-hooks-cj-light-wood-rail-5-brass-pegs-58", "option": {"sku": "the 3-peg SKU"}, "score": 8.0, "why": "DEFAULT: the Shaker rail in the 3-peg SKU"}
+        ], "buyable": ["cond"], "buy_note": "photos", "gap": "none"},
+        "rug": {"picks": [
+          {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: cotton or flat wool in cream with a faded sage check, 140 x 200"}
+        ], "buyable": ["placeholder"], "gap": "none: a wheel slot for partner rugs (FB43)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/placeholder_rugs_FB43/boy rug"},
+        "skateboard": {"picks": [], "buyable": [], "gap": "EMPTY: a natural deck with natural wheels (EN 13613); the CJ maple has red wheels (6.0)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/boy/4"},
+        "floor-cushion": {"slot_note": "to register for modern-country", "picks": [], "buyable": [], "gap": "EMPTY: a linen pouf with piping", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/boy/3"},
+        "night-light": {"slot_note": "to register for modern-country", "lighting": true, "picks": [], "buyable": [], "gap": "EMPTY, lighting: a night light with CE", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/boy/2"}
+      },
+      "accent_carriers": {
+        "sage": "the panelling, the throw and the check cushion",
+        "antique_brass": "the wall sconce and the rail's pegs",
+        "umber": "the stripes in the bedding and the frames",
+        "clay_rose": "none in the boy's room, on purpose: it stays with the girl",
+        "pattern_budget": "stripes in the bedding and the check in the cushion; no floral"
+      },
+      "scene": {
+        "composition": "the bed corner by the window and the pendant on the left third (u 0.303); the desk sconce near the right third (u 0.697)",
+        "architecture": "sage panelling to 1.10, milk above, honey floor, a small-paned window",
+        "light": "the pendant at 70% and the wall sconce at 50%, rain on the window",
+        "hero_moment": "the scalloped pleated shade glowing in the corner, against the blue of the window"
+      }
+    },
+    "girl": {
+      "counts": "16 sold products and a 'coming soon' rug; the same 'to register' slots as the boy; 3 empty slots (doll-pram, floor-cushion, night-light)",
+      "slots": {
+        "bedding": {"sample_slot": true, "axis": "pattern", "picks": [
+          {"card_id": "bedding-cj-cream-ruffle-rosebud-set", "score": 8.0, "why": "DEFAULT: ruffle and embroidered rosebuds (the Bible's)"},
+          {"card_id": "bedding-cj-ruffle-floral-cotton-single-set", "score": 7.5, "why": "tiny floral"},
+          {"card_id": "bedding-cj-muslin-cotton-duvet-dune", "score": 7.5, "why": "plain muslin"}
+        ], "buyable": ["yes*", "yes*", "yes*"], "buy_note": "default: ask for a 1.2 m set", "gap": "none"},
+        "pillowcase": {"slot_note": "to register for modern-country", "picks": [
+          {"card_id": "pillowcase-cj-washed-linen-double-ruffle-48x74", "score": 8.0, "why": "DEFAULT: washed linen with a double ruffle"}
+        ], "buyable": ["yes"], "buy_note": "sold in warm-modern", "gap": "none"},
+        "cushions": {"role": "2+1", "picks": [
+          {"card_id": "cushions-cj-dusty-pink-corduroy-patchwork-45", "score": 7.0, "why": "DEFAULT: antique pink corduroy"},
+          {"card_id": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master", "score": 7.5, "why": "lumbar in clay-rose or sage"},
+          {"card_id": "cushions-cj-knitted-chenille-bean-green", "score": 7.5, "why": "sage chenille"}
+        ], "buyable": ["yes*", "yes*", "yes*"], "deliberate": "the default is at 7.0: clay-rose as a surface is allowed only here (chapter 3), and it is the girl's carrier", "gap": "none"},
+        "bedspread": {"picks": [
+          {"card_id": "bedspread-cj-muslin-blanket-beige-150x200", "score": 7.5, "why": "DEFAULT: beige muslin"},
+          {"card_id": "bedspread-cj-six-layer-gauze-quilt", "score": 7.5, "why": "six-layer gauze"}
+        ], "buyable": ["yes*", "yes*"], "gap": "a quilt in faded clay-rose with a scalloped edge", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/girl/1"},
+        "roman-blind": {"picks": [
+          {"card_id": "roman-blind-aliexpress-cordless-linen-roman-shades-632151", "score": 7.5, "why": "DEFAULT: cordless linen roman shade"},
+          {"card_id": "roman-blind-aliexpress-relaxed-flat-roman-shades-916713", "score": 7.0, "why": "relaxed fold"}
+        ], "buyable": ["cond", "cond"], "buy_note": "EN 13120; for v2 confirm a version without a cord", "fb50": "no looped cord, as a design choice: the default is cordless; v2 only in a version without a looped cord", "gap": "none"},
+        "framed-prints": {"role": "wheel", "picks": [
+          {"card_id": "framed-prints-aliexpress-watercolour-sun-and-rainbow-nursery-prints", "score": 7.0, "why": "DEFAULT: watercolour sun and rainbow"}
+        ], "buyable": ["PR1"], "note": "the watercolour rabbits (6.5) only per question 2. The CJ cut-out flowers (6.5) were not picked: a PS frame in a wood print, and mustard", "gap": "8-12 options (FB12); a shared row with the boy", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/boy/1"},
+        "doll": {"picks": [
+          {"card_id": "doll-aliexpress-linen-bunny-doll-063285", "score": 7.0, "why": "DEFAULT: linen bunny doll"},
+          {"card_id": "doll-aliexpress-cotton-filled-waldorf-doll-512465", "score": 7.0, "why": "Waldorf doll"}
+        ], "buyable": ["cond", "cond"], "buy_note": "EN 71 (see fb50_kids)", "gap": "1 more (the gap file)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/girl/2"},
+        "soft-toy": {"picks": [
+          {"card_id": "soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285", "score": 7.0, "why": "DEFAULT: stuffed bunny in a cloth dress"}
+        ], "buyable": ["cond"], "buy_note": "EN 71 (see fb50_kids); sold in warm-modern", "gap": "none"},
+        "wall-sconce": {"same_as_boy": true, "lighting": true, "picks": [
+          {"card_id": "wall-sconce-aliexpress-brass-candle-arm-fabric-shade-043730", "score": 7.5, "why": "DEFAULT: as the boy"}
+        ], "buyable": ["yes"], "buy_note": "CE, 43.5%", "gap": "lighting (2 missing); a shared row with the boy", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/boy/0"},
+        "pendant": {"same_as_boy": true, "lighting": true, "picks": [
+          {"card_id": "pendant-aliexpress-scalloped-pleated-shade-26-ivory", "score": 8.0, "why": "DEFAULT: as the boy"}
+        ], "buyable": ["cond"], "buy_note": "32% at ₪229; at ₪259 it reaches 40%", "gap": "2 missing (the sheet); the gap file has no kids' pendant row"},
+        "desk-organizer": {"same_as_boy": true, "picks": [
+          {"card_id": "desk-organizer-aliexpress-hand-woven-straw-cord-pen-cup", "score": 7.5, "why": "DEFAULT: as the boy"},
+          {"card_id": "desk-organizer-aliexpress-woven-rattan-pen-cup-8x10", "score": 7.0, "why": "as the boy"}
+        ], "buyable": ["yes*", "yes*"], "gap": "none"},
+        "bookshelf": {"same_as_boy": true, "picks": [
+          {"card_id": "bookshelf-cj-natural-wood-ledge-pair-42-x2", "score": 7.0, "why": "DEFAULT: as the boy"}
+        ], "buyable": ["yes"], "gap": "none"},
+        "toy-basket": {"same_as_boy": true, "picks": [
+          {"card_id": "toy-basket-cj-jute-rope-cylinder", "score": 7.0, "why": "DEFAULT: as the boy"}
+        ], "buyable": ["yes"], "gap": "none"},
+        "bookends": {"same_as_boy": true, "slot_note": "to register for modern-country", "picks": [
+          {"card_id": "bookends-aliexpress-beech-wooden-bookends-219885", "score": 7.0, "why": "DEFAULT: as the boy"}
+        ], "buyable": ["yes*"], "gap": "none"},
+        "under-desk-bin": {"same_as_boy": true, "slot_note": "to register for modern-country", "picks": [
+          {"card_id": "bin-aliexpress-natural-water-hyacinth-waste-basket", "score": 7.0, "why": "DEFAULT: as the boy"}
+        ], "buyable": ["yes*"], "gap": "none"},
+        "peg-rail": {"same_as_boy": true, "slot_note": "a new slot, to register", "picks": [
+          {"card_id": "wall-hooks-cj-light-wood-rail-5-brass-pegs-58", "option": {"sku": "the 3-peg SKU"}, "score": 8.0, "why": "DEFAULT: as the boy"}
+        ], "buyable": ["cond"], "buy_note": "photos", "gap": "none"},
+        "rug": {"picks": [
+          {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: flat cotton in cream with a faded clay-rose border, 140 x 200"}
+        ], "buyable": ["placeholder"], "gap": "none: a wheel slot for partner rugs (FB43)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/placeholder_rugs_FB43/girl rug"},
+        "doll-pram": {"picks": [], "buyable": [], "gap": "EMPTY: a wicker doll pram with EN 71 (the Bible); the Hape pram scored 6.0", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/girl/0"},
+        "floor-cushion": {"slot_note": "to register for modern-country", "picks": [], "buyable": [], "gap": "EMPTY: a linen pouf with piping; a shared row with the boy", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/boy/3"},
+        "night-light": {"slot_note": "to register for modern-country", "lighting": true, "picks": [], "buyable": [], "gap": "EMPTY, lighting: a night light with CE; a shared row with the boy", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/boy/2"}
+      },
+      "shared_note": "a twin room: the slots marked same_as_boy take the boy's products, with one studio photo for both rooms",
+      "accent_carriers": {
+        "clay_rose": "the embroidery and the cushions",
+        "sage": "the panelling, the leaves in the embroidery, or the cushion in v3",
+        "antique_brass": "the wall sconce and the rail's pegs",
+        "pattern_budget": "the floral is the bedding, so the cushions and the throw are plain; with the bedding's v2 (tiny floral) the prints stay without flowers"
+      },
+      "scene": {
+        "camera": "K-girl, identical to K-boy plus 3.63 in Y; the plate is made from the boy's plate by an edit (sheet section 12)",
+        "hero_moment": "the ruffled edge of the duvet, with the glowing pleated shade above it"
+      }
+    }
+  }
+}

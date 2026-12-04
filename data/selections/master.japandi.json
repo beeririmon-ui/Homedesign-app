@@ -1,0 +1,110 @@
+{
+  "room": "master",
+  "style": "japandi",
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: 'all four styles'). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. Precedent: data/selections/living-room.japandi.json (FB40) and warm modern after approvals 1-2 (WMP2): picked cards stay 'candidate'; the field is shared by all styles",
+  "source": "docs/proposals/japandi-rooms-stage1-2026-12-04.md section 4 (4.1 picks, 4.2 accent carriers, 4.3 scene brief), with sections 0, 1, 8, 9 and 10",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/japandi.md 1.0; JAP1: the whole house at the blue hour",
+  "gaps": "data/leads/japandi-rooms-gaps-2026-12-04.json, array styles.japandi; gap_ref is a JSON pointer to the row; card checks are pointed to as #/card_checks/<i>",
+  "scores": "score = the sheet's japandi score = card style_scores.japandi (2026-12-01 or 2026-12-04; score_src 'sheet'). No retail price is approved (rule ה.10): price_ils null. Card cost is not copied (see the card's price.cost); the sheet's ₪ price and margin are in 'buy'",
+  "buyable_legend": "slot 'buyable' = the default's state in the sheet's buy column (FB43): yes = an active listing with Israel shipping and a price in data/economics/products.json that does not lose (under 40% is marked per rule ה.11); to-price = 'yes, to price' or 'to price': listing and Israel shipping on the card, the price set at stage 0 (rule ה.9, 'not approved'); conditional = one open condition, named in 'condition'; no = with the reason; coming-soon = a placeholder with no SKU (FB43); fixed = not sold (plan B); none = no product in the slot. Each pick's 'buy' copies the sheet's cell for that option. 'still': ✓ = a studio still of the same SKU from warm modern; new = one of the room's new stills (section 9)",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "frames": ["MB0", "MB1"],
+  "camera": "MB0 (-0.70, 21.05, 1.05), yaw 0, 24 mm, v0 0.46; MB1 (1.60, 21.20, 1.05), yaw 33.7, v0 0.418 (as in warm modern). Architecture (a low natural-oak platform bed, mattress at 0.40, a low head; a smoked-oak slat band in the ceiling over the bed, the width of the bed and nightstands, 1.20 deep from the bed wall, to register; clay plaster walls; the window in the left wall in a thin frame), the MB0 hero (the low bed under the slat band; two travertine cylinders washing the plaster down at 0.95; the ink branch over the bed; the lantern hung low in the room's centre) and the light (lit: the pendant, the sconce pair and the floor lamp in the reading corner; the window blue): the sheet, section 4.3",
+  "sample_slot": "bedding",
+  "fb50": {
+    "spend": "SPEND2-HOUSES: the Japandi house cap 51,225 (no living room, no clips) opens only after the owner's approval 3 for the finished Japandi living room (Japandi first); a report at the end of each room; an overrun goes back to the owner and does not move between styles. This room (sheet section 9, row 3): MB0 and MB1, 2 plates and 2 heroes; 4 edits; the bedding in 4 edits (both frames); 7 new stills; forecast 8,040, cap 10,050"
+  },
+  "counts": "20 rows: 9 full (3 options), 7 partial (floor-lamp, nightstand-tray, candle-holders, sill-vase, planter, basket, framed-art), 1 placeholder (rug), 3 empty (bedside-carafe, magazine-holder, floor-cushion)",
+  "density": "the sheet: 16 sold, 15 on the public site (the print is internal)",
+  "slots": {
+    "bedding": {"axis": "texture: 'linen in stone'", "sample_slot": true, "buyable": "yes", "picks": [
+      {"card_id": "bedding-cj-washed-linen-natural-set", "score": 8.5, "score_src": "sheet", "buy": "yes (₪799, 44.3%)", "price_ils": null, "still": "✓", "why": "DEFAULT: natural washed linen"},
+      {"card_id": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280", "score": 7.5, "score_src": "sheet", "buy": "yes (₪469, 31.9%)", "price_ils": null, "still": "new", "why": "plain linen in raw jute"},
+      {"card_id": "bedding-cj-cotton-linen-gauze-cover-natural-220x240", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "cotton-linen gauze cover"}
+    ], "note": "the grey linen (6.0) leans blue", "gap": "none"},
+    "pillowcases": {"buyable": "yes", "picks": [
+      {"card_id": "pillowcases-cj-linen-pair-coconut-button", "score": 8.0, "score_src": "sheet", "buy": "yes (₪129, 21.0%)", "price_ils": null, "still": "new", "why": "DEFAULT: the coconut buttons are a Bible carrier"},
+      {"card_id": "pillowcases-aliexpress-french-flax-linen-envelope-50x70", "option": {"color": "dark grey"}, "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "French flax in dark grey"},
+      {"card_id": "pillowcases-cj-pure-linen-envelope-pair-48x74", "score": 7.5, "score_src": "sheet", "buy": "yes (₪129, 21.1%)", "price_ils": null, "still": "✓", "why": "pure linen envelope pair"}
+    ], "gap": "none"},
+    "cushions": {"rule": "the ink cushion on the bed in every variant", "buyable": "to-price", "picks": [
+      {"card_id": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master", "option": {"color": "dark grey"}, "score": 8.5, "score_src": "sheet", "buy": "to price (as in the living room)", "price_ils": null, "why": "DEFAULT: French flax in dark grey"},
+      {"card_id": "cushions-cj-linen-look-charcoal", "score": 7.5, "score_src": "sheet", "buy": "yes (₪49, 20.9%)", "price_ils": null, "still": "✓", "why": "linen look in charcoal"},
+      {"card_id": "cushions-cj-washed-cotton-frayed", "option": {"color": "a charcoal tone (4.2)"}, "score": 7.5, "score_src": "sheet", "buy": "yes (₪49, 27.8%)", "price_ils": null, "why": "washed frayed cotton in a charcoal tone"}
+    ], "gap": "none"},
+    "throw": {"where": "folded in a straight line across the foot of the bed", "buyable": "yes", "picks": [
+      {"card_id": "bedspread-cj-six-layer-gauze-quilt", "option": {"color": "Matcha Green"}, "score": 8.0, "score_src": "sheet", "buy": "yes (₪199, 47.3%)", "price_ils": null, "why": "DEFAULT: the room's moss"},
+      {"card_id": "throw-cj-cotton-gauze-fringe-200x230-linen", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "cotton gauze in linen"},
+      {"card_id": "bedspread-cj-muslin-blanket-beige-150x200", "score": 7.5, "score_src": "sheet", "buy": "yes (₪199, 41.4%)", "price_ils": null, "why": "beige muslin blanket"}
+    ], "gap": "none"},
+    "bedside-sconces": {"role": "pair", "axis": "material", "buyable": "yes", "picks": [
+      {"card_id": "accent-sconces-aliexpress-travertine-cylinder-walnut-choice", "score": 8.0, "score_src": "sheet", "buy": "yes (CE declared; ₪299 each, 33.5%)", "price_ils": null, "still": "✓", "why": "DEFAULT: travertine cylinders on walnut, at 0.95. A marked repeat of the living-room pair: the only pair with CE"},
+      {"card_id": "bedside-sconces-cj-white-fabric-cube-15", "score": 7.0, "score_src": "sheet", "buy": "conditional: CE (₪279, 2.0%)", "price_ils": null, "why": "the Bible's 'pair of fabric cubes', waiting for CE"},
+      {"card_id": "wall-sconce-cj-linen-cone-black", "score": 7.0, "score_src": "sheet", "buy": "conditional: CE", "price_ils": null, "why": "linen cone on black"}
+    ], "gap": "CE declarations for variants 2 and 3 (with CE they become defaults in place of the repeat)", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/5"},
+    "pendant": {"axis": "the house family", "buyable": "conditional", "condition": "an E27 kit", "picks": [
+      {"card_id": "ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40", "score": 8.5, "score_src": "sheet", "buy": "conditional: an E27 kit (₪169, 35.4%)", "price_ils": null, "why": "DEFAULT: the oval paper lantern, hung low in the room's centre"},
+      {"card_id": "pendant-aliexpress-wabi-sabi-cloth-pendant-979993", "score": 7.0, "score_src": "sheet", "buy": "to price (CE declared)", "price_ils": null, "why": "linen drum"},
+      {"card_id": "pendant-cj-silk-pumpkin-lantern-40-master", "score": 7.5, "score_src": "sheet", "buy": "conditional: CE", "price_ils": null, "why": "silk pumpkin lantern 40"}
+    ], "card_check": "data/leads/japandi-rooms-gaps-2026-12-04.json#/card_checks/1", "gap": "none"},
+    "floor-lamp": {"where": "the reading corner (MB1)", "role": "the low lamp", "buyable": "to-price", "picks": [
+      {"card_id": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361", "score": 8.0, "score_src": "sheet", "buy": "yes, to price (CE declared; landed ₪455, 40% of ₪1,089)", "price_ils": null, "still": "new", "why": "DEFAULT: fabric lantern on a thin tripod"},
+      {"card_id": "floor-lamp-aliexpress-wenyun-walnut-tripod-tube-415208", "score": 8.5, "score_src": "sheet", "buy": "yes (₪699, 34.9%)", "price_ils": null, "why": "the living room's default, so an option here"}
+    ], "gap": "not named in the sheet (2 options)"},
+    "nightstand-tray": {"buyable": "to-price", "picks": [
+      {"card_id": "nightstand-tray-cj-ebony-rounded-rect-25x18", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: ebony"},
+      {"card_id": "nightstand-tray-cj-black-walnut-rect-tray", "score": 7.5, "score_src": "sheet", "buy": "yes (₪89, 22.9%)", "price_ils": null, "still": "✓", "why": "black walnut"}
+    ], "gap": "not named in the sheet (2 options)"},
+    "nightstand-vase": {"buyable": "yes", "picks": [
+      {"card_id": "vase-cj-textured-white-stoneware", "score": 7.5, "score_src": "sheet", "buy": "yes (₪229, 25.2%)", "price_ils": null, "still": "✓", "why": "DEFAULT: textured white stoneware"},
+      {"card_id": "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862", "score": 8.5, "score_src": "sheet", "buy": "conditional: the shipping offer for SKU D", "price_ils": null, "still": "✓", "why": "in the living room's vase wheel"},
+      {"card_id": "nightstand-vase-cj-wabi-stoneware-flared-23", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "flared stoneware; 23 high against a minimum of 25: 'borderline'"}
+    ], "card_check": "data/leads/japandi-rooms-gaps-2026-12-04.json#/card_checks/3", "gap": "none"},
+    "trinket-dish": {"buyable": "to-price", "picks": [
+      {"card_id": "trinket-dish-cj-organic-ceramic-tray-black", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: black organic ceramic"},
+      {"card_id": "trinket-dish-cj-travertine-rough-edge-10x10", "score": 7.0, "score_src": "sheet", "buy": "yes (₪59, 32.8%)", "price_ils": null, "still": "✓", "why": "travertine: with it the room's second travertine slot, the limit"},
+      {"card_id": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "raw-rim dish"}
+    ], "gap": "none"},
+    "candle-holders": {"buyable": "to-price", "picks": [
+      {"card_id": "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: charcoal stoneware plates"},
+      {"card_id": "pool-cj-carbonized-wood-pedestal-candlestick", "score": 7.0, "score_src": "sheet", "buy": "yes (₪129, 5.3%)", "price_ils": null, "why": "carbonized wood pedestal"}
+    ], "note": "unlit", "gap": "not named in the sheet (2 options)"},
+    "sill-vase": {"where": "in the window's glow", "buyable": "yes", "picks": [
+      {"card_id": "vase-cj-coarse-sand-white-tall", "score": 7.5, "score_src": "sheet", "buy": "yes (₪229, 8.9%)", "price_ils": null, "still": "✓", "why": "DEFAULT: coarse sand white"},
+      {"card_id": "vase-cj-charcoal-carved", "score": 7.5, "score_src": "sheet", "buy": "yes (₪219, 3.8%)", "price_ils": null, "still": "✓", "why": "carved charcoal"}
+    ], "gap": "not named in the sheet (2 options)"},
+    "planter": {"where": "the reading corner", "buyable": "yes", "picks": [
+      {"card_id": "planter-cj-cement-ribbed-belly", "score": 7.0, "score_src": "sheet", "buy": "yes (₪229, 7.8%)", "price_ils": null, "why": "DEFAULT: a marked repeat of the living room, four stations after it"}
+    ], "gap": "a pot in ink", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/7"},
+    "basket": {"buyable": "yes", "picks": [
+      {"card_id": "basket-cj-jute-rope-cylinder", "score": 7.5, "score_src": "sheet", "buy": "yes (₪109, 1.6%)", "price_ils": null, "still": "✓", "why": "DEFAULT: jute rope cylinder"},
+      {"card_id": "basket-cj-seagrass-belly", "score": 7.0, "score_src": "sheet", "buy": "yes (₪99, 6.6%)", "price_ils": null, "why": "seagrass belly"}
+    ], "gap": "not named in the sheet (2 options)"},
+    "curtains": {"buyable": "to-price", "picks": [
+      {"card_id": "curtains-aliexpress-linen-blend-s-fold-180502", "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: linen blend in S-folds"},
+      {"card_id": "curtains-cj-japanese-linen-half-shade", "score": 7.5, "score_src": "sheet", "buy": "yes (₪269, 15.5%)", "price_ils": null, "why": "Japanese linen half shade"},
+      {"card_id": "curtains-aliexpress-natural-linen-s-fold-613202", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "natural linen in S-folds"}
+    ], "card_check": "data/leads/japandi-rooms-gaps-2026-12-04.json#/card_checks/2", "gap": "none"},
+    "framed-art": {"where": "over the bed", "buyable": "conditional", "condition": "PR1", "picks": [
+      {"card_id": "framed-art-aliexpress-japandi-bare-branch-70x100-776445", "score": 8.5, "score_src": "sheet", "buy": "conditional: PR1", "price_ils": null, "why": "DEFAULT: a single ink branch: ma. Homography, internal only"}
+    ], "gap": "not named in the sheet"},
+    "rug": {"buyable": "coming-soon", "picks": [], "placeholder": {"spec": "flat weave in stone (the house spec, section 1)", "sku": null}, "gap": "none: a placeholder, not a gap (FB43)"},
+    "bedside-carafe": {"buyable": "none", "picks": [], "gap": "EMPTY: the glass carafe is forbidden; a stoneware carafe", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/9"},
+    "magazine-holder": {"buyable": "none", "picks": [], "gap": "EMPTY", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/10"},
+    "floor-cushion": {"buyable": "none", "picks": [], "slot_note": "the sheet's 'floor cushion' row; data/slots/master.json has no floor-cushion slot", "gap": "EMPTY. The gaps file's floor-cushion row names the kids' rooms and the living room only; it is the same search", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/4"}
+  },
+  "fixed": "plan B, not sold: a low oak platform bed, and smoked-oak nightstands",
+  "accent_carriers": {
+    "ink": "the ink cushion (in every variant: dark grey, charcoal, frayed in a charcoal tone), plus the black dish and the charcoal plates",
+    "moss": "the plant and the Matcha throw; when the throw is raw in the wheel, the moss stays only in the plant",
+    "dark_wood": "the floor, the slat band and the nightstands, plus the tray and the walnut bases of the lamps",
+    "paper": "the pendant and the floor lamp, both lit",
+    "travertine": "the lamps; in trinket-dish variant 2 it is the second slot, the limit"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "room": "dining-room",
+  "style": "boho",
+  "frames": ["D1-B", "D2-B"],
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: all four styles); this is the sheet's BOHO-R2, including the registration in its section 10. Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. As in living-room.boho.json: the status field is shared by all styles",
+  "source": "docs/proposals/boho-rooms-stage1-2026-12-04.md section 2 (2.1 picks, 2.2 accents, 2.3 scene brief, 2.4 gaps)",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/boho.md 1.0",
+  "gaps": "data/leads/boho-rooms-gaps-2026-12-04.json, rooms.dining; gap_ref is a JSON pointer to the row",
+  "camera": "point PD (2.80, 3.80, 1.10), 24 mm. D1-B yaw -56; D2-B yaw -86, as registered in warm-modern (the shared D2 is -91). Full scene brief: the sheet, section 2.3",
+  "scores": "score = the sheet's boho score (= card style_scores.boho of 2026-12-04). No retail price is approved (rule h.10); costs and margins are in the cards and data/economics/products.json",
+  "caveat": "the sheet opened no image: colour was judged from the card text and the SKU names, and the HEX in the cards are estimates. Every default is conditional on reading its image before the plate, as in the living room",
+  "buyable_legend": {
+    "yes": "a price that does not lose money and gives 40% or more (a row in data/economics/products.json, or the sum in the card notes)",
+    "yes-low": "does not lose money but is under 40%: the VR1 exception, like most of what warm-modern sells today",
+    "yes-high": "'expensive vs the market' (h.13)",
+    "ws": "the same listing is already sold in warm-modern, in another tone or the same",
+    "check": "listing, supplier price and shipping to Israel exist, but no economics row yet; checked at 0 tokens before the plate, and what fails leaves the slot",
+    "no": "loses money, express only, or sold out",
+    "PR1 / CE / EN 71 / EN 13120 / IP44": "an open rights or standard gate",
+    "placeholder": "'coming soon' rug from text (FB43): no SKU, no price, no buy",
+    "values": "one per pick, in the picks' order; several codes in one value are joined with ', '; [] = empty slot (a gap)"
+  },
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "budget": "expected 5,560, ceiling 6,950 (sheet section 9; the sample wheel is the pendant). The house ceiling 41,500 opens only after approval 3 of the boho living room (FB50)",
+  "hero_render": {"blocked_by": [], "note": "nothing blocks D1-B or D2-B"},
+  "counts": "24 boho slots: 20 with a card, 7 of them with 3 options, 2 empty (canisters, step-stool), 2 placeholders (dining-rug, kitchen-runner); bench-pad and counter-vessel are not in boho",
+  "slots": {
+    "dining-pendant": {"role": "the hero of D1", "lighting": true, "sample_slot": true, "axis": "shape", "picks": [
+      {"card_id": "dining-pendant-aliexpress-hand-woven-bamboo-wave-pendant", "score": 8.0, "why": "DEFAULT: bamboo wave 60x20"},
+      {"card_id": "pendant-aliexpress-rustic-woven-pendant-light-200914", "score": 8.0, "why": "rattan bell"},
+      {"card_id": "pendant-aliexpress-dense-woven-rattan-dome-pendant", "score": 7.5, "why": "dome 40; 7.5 here, small for the 120 table"}
+    ], "buyable": ["yes-low (24%)", "check", "check (74 days)"], "note": "an opal bulb, because the open weave casts a pattern (the pool rule, chapter 7). CE in a seller declaration in all three", "gap": "none"},
+    "table-runner": {"axis": "pattern and texture, with a plain variant", "picks": [
+      {"card_id": "table-runner-aliexpress-boho-macrame-table-runners-263532-dining", "score": 8.0, "why": "DEFAULT: macrame with a jute centre"},
+      {"card_id": "table-runner-cj-woven-crochet-coffee-stripe-120", "score": 8.0, "why": "coffee stripe and crochet"},
+      {"card_id": "table-runner-aliexpress-french-linen-stonewash-40x140", "option": {"color": "caramel"}, "score": 7.5, "why": "plain linen"}
+    ], "buyable": ["yes-low", "check", "ws"], "note": "the only macrame in the frame", "gap": "none"},
+    "centerpiece-vase": {"axis": "tone", "filler": "olive branches", "picks": [
+      {"card_id": "vase-cj-whitewashed-terracotta-amphora-28", "score": 7.0, "why": "DEFAULT: terracotta amphora with handles, olive branches"},
+      {"card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009", "score": 7.5, "why": "combed clay in cream"},
+      {"card_id": "vase-cj-white-textured-jar", "score": 7.5, "why": "coarse jar in warm white"}
+    ], "buyable": ["check", "yes-low, ws", "yes-low"], "deliberate": "the default is half a point lower because it is the Bible's 'terracotta amphora with olive branches' and carries the terracotta on the table", "gap": "an amphora without whitewash", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/dining/2"},
+    "candle-holders": {"picks": [
+      {"card_id": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze", "score": 7.0, "why": "DEFAULT: chamberstick with a handle in aged brass-bronze"}
+    ], "buyable": ["check"], "note": "the only brass item in the frame", "gap": "a pair of brass candle holders", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/dining/3"},
+    "curtains": {"axis": "texture", "picks": [
+      {"card_id": "pool-cj-linen-look-tassel-curtain", "score": 7.5, "why": "DEFAULT: oat with tassels"},
+      {"card_id": "curtains-decorel-bamboo-roll-pecan", "score": 7.5, "why": "bamboo roll in pecan, 180x160"},
+      {"card_id": "curtains-cj-linen-yarn-sheer-tab", "score": 7.0, "why": "front tabs"}
+    ], "buyable": ["yes-low", "check (retail price)", "yes"], "note": "no sun in the kitchen, so the bamboo is a texture here, not stripes. The house's curtain family (house plan 6.9)", "gap": "none"},
+    "floor-vase": {"where": "on the corner line", "filler": "dried eucalyptus", "picks": [
+      {"card_id": "pool-cj-terracotta-amphora-floor-51", "score": 7.0, "why": "DEFAULT: floor amphora in terracotta-rust"}
+    ], "buyable": ["yes-low"], "gap": "a second floor vase", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/dining/4"},
+    "dining-rug": {"picks": [
+      {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: a flat kilim 200x300, sand ground with terracotta and rust, from text; the frame's large pattern"},
+      {"card_id": "dining-rug-ikea-lohals-jute-200x300", "score": 7.0, "why": "plain jute"}
+    ], "buyable": ["placeholder", "check"], "note": "a wheel that waits for partners", "gap": "none: the placeholder waits for partners (FB43)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/dining/9"},
+    "framed-art": {"axis": "motif", "picks": [
+      {"card_id": "framed-art-aliexpress-boho-palm-arch-pair-658063", "score": 7.5, "why": "DEFAULT: arches and a palm"},
+      {"card_id": "framed-art-aliexpress-frameless-minimalist-wall-art-631735", "score": 7.0, "why": "shapes in brown and beige"}
+    ], "buyable": ["PR1", "PR1"], "note": "placed by homography in code", "gap": "an earth print", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/dining/5"},
+    "open-shelf-ceramics": {"where": "the left mango shelf", "picks": [
+      {"card_id": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar", "score": 7.0, "why": "DEFAULT: a clay jug with a handle and a jar"}
+    ], "buyable": ["yes-low, ws"], "gap": "a jug and jar in terracotta", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/dining/6"},
+    "kitchen-sconce": {"lighting": true, "picks": [
+      {"card_id": "kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341", "score": 7.5, "why": "DEFAULT: bamboo-rattan lantern"},
+      {"card_id": "kitchen-sconce-aliexpress-rattan-wall-lamp-retro-143381", "score": 7.0, "why": "retro rattan"}
+    ], "buyable": ["check (CE)", "check (CE)"], "note": "small (0.08% in warm-modern): no wheel", "gap": "none"},
+    "sink-set": {"picks": [
+      {"card_id": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle", "score": 7.0, "why": "DEFAULT: ribbed ceramic in sand"}
+    ], "buyable": ["yes-low, ws"], "note": "the black pump is a small iron detail", "gap": "a dish brush and a tray", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/dining/7"},
+    "utensil-crock": {"picks": [
+      {"card_id": "desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819", "score": 7.0, "why": "DEFAULT: a rattan holder for wooden utensils"}
+    ], "buyable": ["yes-low (37%)"], "gap": "a terracotta crock for wooden utensils", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/dining/8"},
+    "cutting-boards": {"axis": "shape", "where": "leaning on the splashback", "picks": [
+      {"card_id": "cutting-boards-cj-acacia-paddle-pair-43-35", "score": 8.0, "why": "DEFAULT: a pair of acacia paddles"},
+      {"card_id": "cutting-boards-cj-olive-wood-irregular-paddle", "score": 7.5, "why": "olive wood paddle"},
+      {"card_id": "cutting-boards-aliexpress-acacia-wood-cutting-board-987626", "score": 7.0, "why": "acacia board"}
+    ], "buyable": ["yes-low", "check", "check"], "gap": "none"},
+    "serving-boards": {"slot_note": "to register for boho (sheet section 10)", "picks": [
+      {"card_id": "cutting-boards-aliexpress-acacia-wood-mini-cutting-130696", "score": 7.0, "why": "DEFAULT: a trio of acacia boards"}
+    ], "buyable": ["check"], "note": "the warm-modern walnut board is 6.5", "gap": "none"},
+    "condiment-set": {"note": "small: no wheel", "picks": [
+      {"card_id": "condiment-set-cj-kiln-stoneware-oil-cruet-trio", "score": 7.5, "why": "DEFAULT: a stoneware bottle with a handle and a stopper"},
+      {"card_id": "condiment-set-ikea-intressant-acacia-mill-27", "score": 7.0, "why": "acacia mill"}
+    ], "buyable": ["yes-low, ws", "check"], "gap": "none"},
+    "bowl": {"where": "on the counter", "axis": "material", "filler": "pears", "picks": [
+      {"card_id": "bowl-cj-speckled-stoneware-rattan-handle-bowl-19", "score": 8.0, "why": "DEFAULT: stoneware with rattan handles"},
+      {"card_id": "bowl-cj-vietnam-rattan-fruit-plate-25", "score": 7.5, "why": "rattan plate"},
+      {"card_id": "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23", "score": 7.0, "why": "stoneware with a raw clay rim"}
+    ], "buyable": ["check", "check", "check"], "gap": "none"},
+    "paper-towel-holder": {"note": "small", "picks": [
+      {"card_id": "paper-towel-holder-aliexpress-1pc-bamboo-paper-towel-316063", "score": 7.0, "why": "DEFAULT: bamboo"},
+      {"card_id": "paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand", "option": {"color": "acacia"}, "score": 7.0, "why": "the acacia SKU"}
+    ], "buyable": ["yes-low", "check (ws in walnut)"], "gap": "none"},
+    "tableware-set": {"where": "on the right mango shelf", "axis": "tone and texture", "picks": [
+      {"card_id": "tableware-set-cj-swirl-coarse-pottery-set-23", "score": 8.0, "why": "DEFAULT: coarse pottery in a brown-cream swirl glaze"},
+      {"card_id": "tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525", "score": 7.5, "why": "ribbed stoneware"},
+      {"card_id": "tableware-set-cj-speckled-oat-stoneware-bowl-13", "score": 7.0, "why": "speckled oat stoneware"}
+    ], "buyable": ["check", "ws", "yes-low"], "gap": "none"},
+    "mug-set": {"note": "small", "picks": [
+      {"card_id": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3", "score": 7.0, "why": "DEFAULT: sandy stoneware with a glazed rim"},
+      {"card_id": "mug-set-cj-speckled-stoneware-mug-raw-rim-set3", "option": {"color": "Warm White"}, "score": 7.0, "why": "speckled, raw rim"}
+    ], "buyable": ["yes-low, ws", "check"], "gap": "none"},
+    "herb-pots": {"filler": "kitchen herbs", "picks": [
+      {"card_id": "herb-pots-cj-fern-print-terracotta-pot-11-pair", "score": 7.5, "why": "DEFAULT: a pair of terracotta pots"}
+    ], "buyable": ["check"], "gap": "none"},
+    "tea-towel": {"axis": "texture", "picks": [
+      {"card_id": "tea-towel-aliexpress-pure-linen-towel-38x55", "option": {"color": "rust"}, "score": 7.5, "why": "DEFAULT: plain linen in rust"},
+      {"card_id": "tea-towel-cj-herringbone-fringe-cotton-38x60", "option": {"color": "Brown"}, "score": 7.0, "why": "with fringes; the brown has no photo"}
+    ], "buyable": ["ws", "check"], "gap": "none"},
+    "kitchen-runner": {"picks": [
+      {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: a kilim runner 55x260, from text"}
+    ], "buyable": ["placeholder"], "note": "LOHALS 80 is wider than the envelope (6.0)", "gap": "none: the placeholder waits for partners (FB43)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/dining/9"},
+    "canisters": {"picks": [], "buyable": [], "gap": "EMPTY: canisters", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/dining/0"},
+    "step-stool": {"frame": "D2-B", "picks": [], "buyable": [], "gap": "EMPTY: a step stool; BEKVAM in light beech is 5.5", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/dining/1"}
+  },
+  "not_in_style": {
+    "bench-pad": "no bench in boho: a round mango table and cane chairs (Bible 2.3)",
+    "counter-vessel": "a warm-modern slot only"
+  },
+  "fixed_plan_b": "not sold, not counted: a round mango table of 120 in place of the 160x85 table and the bench, and four cane chairs. In D1 the back of a cane chair, cut at the bottom-left edge, is the foreground in place of the bench",
+  "to_register": "sheet section 10, approved with FB50 and not done here: the round 120 mango table and cane chairs replace the 160x85 table and the bench; bench-pad is not in boho; serving-boards moves to boho",
+  "accent_carriers": {
+    "rust_or_terracotta": "the floor amphora and the herb pots (one option each, so in every combination), the amphora on the table, the terracotta splashback (shell) and the rug",
+    "olive": "the olive branches in the amphora and the kitchen herbs (filler, fixed)",
+    "fibres": "0.5% of the frame or more: the pendant only; the cane chairs are fixed furniture",
+    "macrame": "the runner",
+    "brass": "the candle holder",
+    "patterns": "the rug, the runner and the swirl plates"
+  },
+  "scene": {
+    "architecture": "clay-lime plaster #F0E7D8; dark wood beams 14x20 #7A5536 over the dining corner; painted, faded cement tiles. Kitchen: a plaster hood, open mango shelves with LED under them (b.6), an oiled acacia worktop, a matte terracotta splashback 10x10 and smooth fronts in sand",
+    "light": "16:00, no sun (the kitchen faces east). Warm skylight through the window, white balance 4,800K. The pendant, the wall sconce and the under-shelf LED are on. No pattern cast on the wall",
+    "hero_moment_D1": "the bamboo pendant glowing over the round table on the left third. The runner crosses the diameter, the amphora with olive branches sits off centre, the candle holder on the other side. At least a third of the table is empty",
+    "D2": "the hood on the left third; on the right third the mango shelves: the jug and jar, the stack of swirl plates, the mugs. The boards lean on the splashback, the oil bottle and the utensil holder in front of them",
+    "window": "the curtain gathered to the side; the sun does not enter"
+  }
+}

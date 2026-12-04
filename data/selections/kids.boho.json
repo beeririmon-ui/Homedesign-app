@@ -1,0 +1,193 @@
+{
+  "room": "kids",
+  "house_room_id": ["boy", "girl"],
+  "style": "boho",
+  "frames": ["K-boy-B", "K-girl-B"],
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: all four styles); this is the sheet's BOHO-R2, including the registration in its section 10. Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. As in living-room.boho.json: the status field is shared by all styles",
+  "source": "docs/proposals/boho-rooms-stage1-2026-12-04.md sections 5 (K-boy) and 6 (K-girl, 'the same as the boy except these rows')",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/boho.md 1.0",
+  "gaps": "data/leads/boho-rooms-gaps-2026-12-04.json, rooms.kids (one list for the boy and the girl); gap_ref is a JSON pointer to the row",
+  "camera": "K-boy-B (1.10, 13.00, 1.00), yaw 33, 24 mm, at a child's eye height. K-girl-B is the same camera plus 3.63 in Y; the girl's plate is the boy's plate with one colour edit (sheet section 9). Full scene brief: the sheet, sections 5.3 and 6",
+  "scores": "score = the sheet's boho score (= card style_scores.boho of 2026-12-04). No retail price is approved (rule h.10); costs and margins are in the cards and data/economics/products.json",
+  "caveat": "the sheet opened no image: colour was judged from the card text and the SKU names, and the HEX in the cards are estimates. Every default is conditional on reading its image before the plate, as in the living room",
+  "buyable_legend": {
+    "yes": "a price that does not lose money and gives 40% or more (a row in data/economics/products.json, or the sum in the card notes)",
+    "yes-low": "does not lose money but is under 40%: the VR1 exception, like most of what warm-modern sells today",
+    "yes-high": "'expensive vs the market' (h.13)",
+    "ws": "the same listing is already sold in warm-modern, in another tone or the same",
+    "check": "listing, supplier price and shipping to Israel exist, but no economics row yet; checked at 0 tokens before the plate, and what fails leaves the slot",
+    "no": "loses money, express only, or sold out",
+    "PR1 / CE / EN 71 / EN 13120 / IP44": "an open rights or standard gate",
+    "placeholder": "'coming soon' rug from text (FB43): no SKU, no price, no buy",
+    "values": "one per pick, in the picks' order; several codes in one value are joined with ', '; [] = empty slot (a gap)"
+  },
+  "fb50_kids": "FB50 (2026-12-04): EN 71 and EN 13120 are not a condition for selection or render, and the kids' rooms are not held back for them. The EN 71 / EN 13120 gates are recorded as the sheet wrote them and do not block the render. Before the shop opens for toys, SI 562 is checked with a lawyer or the Standards Institute (the pre-launch list). Curtains in the kids' rooms: no looped cord, as a design choice. CE for the lighting is unchanged (AP2-NEW)",
+  "BOHO-KIDS1": "yes, per FB50's kids clause: the light in the kids' rooms is a soft sun patch through a cordless linen roman blind raised to half, in place of the reed stripes of Bible chapter 7 (a deviation for safety). Reed stripes come back only with a reed blind without a looped cord (the sheet also asked for EN 13120; FB50 drops standards as a condition). The reed blind of the living room has a cord lift and is not for the kids' rooms",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "budget": "boy: expected 2,900, ceiling 3,625; girl: expected 2,970, ceiling 3,713 (sheet section 9; the sample wheel is the bedspread in both). The house ceiling 41,500 opens only after approval 3 of the boho living room (FB50)",
+  "hero_render": {"blocked_by": [], "note": "nothing blocks K-boy-B or K-girl-B"},
+  "fixed_plan_b": "not sold: a low single bed in oiled wood, a mango desk and a cane chair (desk-chair)",
+  "to_register": "sheet section 10, approved with FB50 and not done here: pillowcase, bookends, floor-cushion, night-light and under-desk-bin move to boho",
+  "rooms": {
+    "boy": {
+      "counts": "19 boho slots: 15 with a card, 3 of them with 3 options, 3 empty (skateboard, soft-toy, night-light), 1 placeholder (rug)",
+      "slots": {
+        "bedding": {"axis": "texture", "picks": [
+          {"card_id": "bedding-cj-stripe-cotton-single-set-light-brown", "score": 7.0, "why": "DEFAULT: stripes in light brown; the stripes set the boy apart from the girl"},
+          {"card_id": "bedding-cj-muslin-cotton-duvet-dune", "score": 7.5, "why": "muslin in cream"}
+        ], "buyable": ["yes-low, ws", "yes-low, ws"], "buy_note": "OEKO-TEX to check", "gap": "single bedding in gauze or tufting", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/7"},
+        "bedspread": {"role": "the wheel", "sample_slot": true, "axis": "tone", "picks": [
+          {"card_id": "bedspread-cj-waffle-gauze-fringe-150x200", "option": {"color": "Deep Chestnut"}, "score": 8.0, "why": "DEFAULT: waffle gauze in deep chestnut"},
+          {"card_id": "bedspread-cj-waffle-gauze-fringe-150x200", "option": {"color": "Green"}, "score": 8.0, "why": "the same card in green"},
+          {"card_id": "bedspread-cj-waffle-gauze-fringe-150x200", "option": {"color": "Coffee"}, "score": 8.0, "why": "the same card in coffee"}
+        ], "buyable": ["yes", "yes", "yes"], "note": "all three were photographed in warm-modern", "gap": "none"},
+        "cushions": {"axis": "tone and texture", "picks": [
+          {"card_id": "cushions-cj-cream-cotton-tassel-45", "score": 8.0, "why": "DEFAULT: cream cotton with tassels"},
+          {"card_id": "cushions-cj-washed-cotton-frayed", "option": {"color": "Moss Green"}, "score": 8.0, "why": "washed cotton in moss green"},
+          {"card_id": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master", "option": {"color": "rust red"}, "score": 8.5, "why": "lumbar in rust red"}
+        ], "buyable": ["check", "yes-low", "check"], "note": "the Bible's 'cushion with a wavy line', the arch cushion (7.5), was not picked: its mustard is a third accent", "gap": "none"},
+        "pillowcase": {"slot_note": "to register for boho (sheet section 10)", "picks": [
+          {"card_id": "pillowcase-cj-pure-linen-envelope-pair-48x74", "score": 7.0, "why": "DEFAULT: pure linen envelope pair"}
+        ], "buyable": ["yes-low"], "gap": "none"},
+        "toy-basket": {"axis": "weave", "filler": "a football", "picks": [
+          {"card_id": "toy-basket-aliexpress-seagrass-wicker-woven-storage-192174", "score": 7.0, "why": "DEFAULT: 'a seagrass basket'"},
+          {"card_id": "toy-basket-cj-jute-rope-cylinder", "score": 7.5, "why": "jute rope cylinder"},
+          {"card_id": "basket-aliexpress-seaweed-wicker-basket-rattan-977022", "score": 7.0, "why": "seaweed wicker"}
+        ], "buyable": ["check", "check", "check"], "gap": "none"},
+        "pendant": {"lighting": true, "axis": "shape", "picks": [
+          {"card_id": "pendant-aliexpress-joyinled-dia-25-modern-115646", "score": 8.0, "why": "DEFAULT: rattan, 25"},
+          {"card_id": "pendant-aliexpress-rustic-woven-pendant-light-200914-kids", "score": 7.5, "why": "'a bell'"}
+        ], "buyable": ["check, CE", "yes-low (5% at ₪119: to reprice), CE"], "gap": "CE certificates for the rattan pendant and the bamboo wall lamps", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/1"},
+        "wall-sconce": {"lighting": true, "note": "a plug and a short cable", "picks": [
+          {"card_id": "kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733", "score": 8.0, "why": "DEFAULT: bamboo with a plug"},
+          {"card_id": "kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685", "score": 7.5, "why": "bamboo ball with a plug"}
+        ], "buyable": ["check, CE", "check, CE"], "gap": "CE certificates (a shared row with the pendant)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/1"},
+        "framed-prints": {"role": "wheel (FB12)", "picks": [
+          {"card_id": "framed-prints-aliexpress-watercolour-sun-and-rainbow-nursery-prints", "option": {"color": "Sand"}, "score": 7.5, "why": "DEFAULT: sun and rainbow"}
+        ], "buyable": ["PR1"], "gap": "7-11 more prints", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/0"},
+        "bookshelf": {"picks": [
+          {"card_id": "bookshelf-cj-natural-wood-ledge-pair-42-x2", "score": 7.0, "why": "DEFAULT: in the natural wood, not the white"}
+        ], "buyable": ["ws"], "gap": "ledges in dark wood", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/8"},
+        "bookends": {"slot_note": "to register for boho (sheet section 10)", "picks": [
+          {"card_id": "bookends-aliexpress-bamboo-bookends-897382", "score": 7.0, "why": "DEFAULT: bamboo bookends"}
+        ], "buyable": ["check"], "gap": "none"},
+        "desk-organizer": {"filler": "pencils", "picks": [
+          {"card_id": "desk-organizer-aliexpress-hand-woven-straw-cord-pen-cup", "score": 7.0, "why": "DEFAULT: straw pen cup"}
+        ], "buyable": ["yes-low (18%)"], "gap": "none"},
+        "rug": {"picks": [
+          {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: a kilim 140x200, sand and olive, from text"},
+          {"card_id": "rug-foxhome-ariel-cotton-natural-120x180", "score": 7.5, "why": "cotton with fringes"}
+        ], "buyable": ["placeholder", "check (only with an anti-slip underlay)"], "gap": "none: the placeholder waits for partners (FB43)"},
+        "floor-cushion": {"slot_note": "to register for boho (sheet section 10)", "picks": [
+          {"card_id": "pouf-cj-moroccan-oiled-leather-cognac-45", "score": 7.0, "why": "DEFAULT: cognac oiled leather pouf; PU not ruled out"}
+        ], "buyable": ["check"], "gap": "a second floor cushion", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/9"},
+        "under-desk-bin": {"slot_note": "to register for boho (sheet section 10)", "picks": [
+          {"card_id": "under-desk-bin-aliexpress-minimalist-saddle-leather-storage-966693", "score": 7.0, "why": "DEFAULT: saddle leather storage"}
+        ], "buyable": ["check"], "gap": "a second bin", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/9"},
+        "roman-blind": {"picks": [
+          {"card_id": "roman-blind-aliexpress-cordless-linen-roman-shades-632151", "score": 7.0, "why": "DEFAULT: cordless linen"}
+        ], "buyable": ["check, EN 13120"], "fb50": "no looped cord, as a design choice: this blind is cordless (BOHO-KIDS1)", "gap": "two more options", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/6"},
+        "toy-cars": {"picks": [
+          {"card_id": "toy-cars-cj-beech-peg-bus", "score": 7.0, "why": "DEFAULT: a beech bus"}
+        ], "buyable": ["yes-low, EN 71"], "gap": "EN 71 papers (see fb50_kids)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/5"},
+        "skateboard": {"picks": [], "buyable": [], "gap": "EMPTY: a skateboard (EN 13613); the plain board is 6.5 (black grip)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/3"},
+        "soft-toy": {"picks": [], "buyable": [], "gap": "EMPTY: a soft toy", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/4"},
+        "night-light": {"slot_note": "to register for boho (sheet section 10)", "lighting": true, "picks": [], "buyable": [], "gap": "EMPTY: a night light; the silicone owl is 4.5", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/2"}
+      },
+      "accent_carriers": {
+        "olive": "the plaster band to 1.25 (shell) and the rug (placeholder) in every combination; in the variants the green throw and the moss cushion",
+        "rust": "the throw (Deep Chestnut) and the rust lumbar. In a combination without both, the rust leans on the rug and the print; gap 1 strengthens it",
+        "fibres": "the pendant, the toy basket and the wall lamp",
+        "brass": "none"
+      },
+      "scene": {
+        "architecture": "a light olive plaster band (L about 62) to 1.25 on the east and north walls; old pine; beams; a casement window",
+        "light": "16:00, the sun enters. No reed stripes: a cordless roman blind raised to half, a soft sun patch on the rug and the bed end (BOHO-KIDS1). The pendant and the wall lamp are on",
+        "hero_moment": "the bed corner at the window: the gauze throw folded at the bed foot in the sun patch, and the rattan pendant on the left third"
+      }
+    },
+    "girl": {
+      "counts": "19 boho slots: 16 with a card, 3 of them with 3 options, 2 empty (soft-toy, night-light), 1 placeholder (rug)",
+      "slots": {
+        "bedding": {"axis": "texture", "picks": [
+          {"card_id": "bedding-cj-muslin-cotton-duvet-dune", "score": 7.5, "why": "DEFAULT: muslin in cream"},
+          {"card_id": "bedding-cj-stripe-cotton-single-set-light-brown", "score": 7.0, "why": "stripes in light brown"}
+        ], "buyable": ["yes-low, ws", "yes-low, ws"], "buy_note": "OEKO-TEX to check", "gap": "single bedding in gauze or tufting", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/7"},
+        "bedspread": {"role": "the wheel", "sample_slot": true, "axis": "tone", "picks": [
+          {"card_id": "bedspread-cj-waffle-gauze-fringe-150x200", "option": {"color": "Linen Brown"}, "score": 8.0, "why": "DEFAULT: waffle gauze in linen brown"},
+          {"card_id": "bedspread-cj-waffle-gauze-fringe-150x200", "option": {"color": "Deep Chestnut"}, "score": 8.0, "why": "the same card in deep chestnut"},
+          {"card_id": "bedspread-cj-muslin-blanket-beige-150x200", "score": 7.5, "why": "plain muslin"}
+        ], "buyable": ["yes", "yes", "yes"], "note": "two of them were photographed. No Pink: light pink is out in boho", "gap": "none"},
+        "cushions": {"axis": "tone", "picks": [
+          {"card_id": "cushions-cj-cream-cotton-tassel-45", "score": 8.0, "why": "DEFAULT: cream cotton with tassels"},
+          {"card_id": "cushions-cj-washed-cotton-frayed", "option": {"color": "Rust Orange"}, "score": 8.0, "why": "washed cotton in rust orange"},
+          {"card_id": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master", "option": {"color": "apricot"}, "score": 8.5, "why": "lumbar in apricot"}
+        ], "buyable": ["check", "yes-low", "check"], "gap": "none"},
+        "pillowcase": {"same_as_boy": true, "slot_note": "to register for boho (sheet section 10)", "picks": [
+          {"card_id": "pillowcase-cj-pure-linen-envelope-pair-48x74", "score": 7.0, "why": "DEFAULT: as the boy"}
+        ], "buyable": ["yes-low"], "gap": "none"},
+        "toy-basket": {"same_as_boy": true, "axis": "weave", "picks": [
+          {"card_id": "toy-basket-aliexpress-seagrass-wicker-woven-storage-192174", "score": 7.0, "why": "DEFAULT: as the boy"},
+          {"card_id": "toy-basket-cj-jute-rope-cylinder", "score": 7.5, "why": "as the boy"},
+          {"card_id": "basket-aliexpress-seaweed-wicker-basket-rattan-977022", "score": 7.0, "why": "as the boy"}
+        ], "buyable": ["check", "check", "check"], "gap": "none"},
+        "pendant": {"same_as_boy": true, "lighting": true, "picks": [
+          {"card_id": "pendant-aliexpress-joyinled-dia-25-modern-115646", "score": 8.0, "why": "DEFAULT: as the boy"},
+          {"card_id": "pendant-aliexpress-rustic-woven-pendant-light-200914-kids", "score": 7.5, "why": "as the boy"}
+        ], "buyable": ["check, CE", "yes-low (5% at ₪119: to reprice), CE"], "gap": "CE certificates", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/1"},
+        "wall-sconce": {"same_as_boy": true, "lighting": true, "picks": [
+          {"card_id": "kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733", "score": 8.0, "why": "DEFAULT: as the boy"},
+          {"card_id": "kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685", "score": 7.5, "why": "as the boy"}
+        ], "buyable": ["check, CE", "check, CE"], "gap": "CE certificates", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/1"},
+        "framed-prints": {"role": "wheel (FB12)", "picks": [
+          {"card_id": "framed-prints-aliexpress-watercolour-sun-and-rainbow-nursery-prints", "option": {"sku": "another SKU of the same listing (not named in the sheet)"}, "score": 7.5, "why": "DEFAULT: sun and rainbow, another SKU"}
+        ], "buyable": ["PR1"], "note": "the watercolour rabbits are 6.5 in boho", "gap": "7-11 more prints", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/0"},
+        "bookshelf": {"same_as_boy": true, "picks": [
+          {"card_id": "bookshelf-cj-natural-wood-ledge-pair-42-x2", "score": 7.0, "why": "DEFAULT: as the boy"}
+        ], "buyable": ["ws"], "gap": "ledges in dark wood", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/8"},
+        "bookends": {"same_as_boy": true, "slot_note": "to register for boho (sheet section 10)", "picks": [
+          {"card_id": "bookends-aliexpress-bamboo-bookends-897382", "score": 7.0, "why": "DEFAULT: as the boy"}
+        ], "buyable": ["check"], "gap": "none"},
+        "desk-organizer": {"same_as_boy": true, "picks": [
+          {"card_id": "desk-organizer-aliexpress-hand-woven-straw-cord-pen-cup", "score": 7.0, "why": "DEFAULT: as the boy"}
+        ], "buyable": ["yes-low (18%)"], "gap": "none"},
+        "rug": {"same_as_boy": true, "picks": [
+          {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: as the boy (the girl's section has no rug row): a kilim 140x200, sand and olive, from text"},
+          {"card_id": "rug-foxhome-ariel-cotton-natural-120x180", "score": 7.5, "why": "as the boy"}
+        ], "buyable": ["placeholder", "check (only with an anti-slip underlay)"], "note": "the sheet gives the girl's room 'olive only in the plant', while the boy's rug text says 'sand and olive': to settle when the placeholder text is written", "gap": "none: the placeholder waits for partners (FB43)"},
+        "floor-cushion": {"same_as_boy": true, "slot_note": "to register for boho (sheet section 10)", "picks": [
+          {"card_id": "pouf-cj-moroccan-oiled-leather-cognac-45", "score": 7.0, "why": "DEFAULT: as the boy"}
+        ], "buyable": ["check"], "gap": "a second floor cushion", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/9"},
+        "under-desk-bin": {"same_as_boy": true, "slot_note": "to register for boho (sheet section 10)", "picks": [
+          {"card_id": "under-desk-bin-aliexpress-minimalist-saddle-leather-storage-966693", "score": 7.0, "why": "DEFAULT: as the boy"}
+        ], "buyable": ["check"], "gap": "a second bin", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/9"},
+        "roman-blind": {"same_as_boy": true, "picks": [
+          {"card_id": "roman-blind-aliexpress-cordless-linen-roman-shades-632151", "score": 7.0, "why": "DEFAULT: as the boy, cordless linen"}
+        ], "buyable": ["check, EN 13120"], "fb50": "no looped cord, as a design choice: this blind is cordless (BOHO-KIDS1)", "gap": "two more options", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/6"},
+        "doll": {"picks": [
+          {"card_id": "doll-aliexpress-cotton-filled-waldorf-doll-512465", "score": 7.0, "why": "DEFAULT: cotton Waldorf doll"}
+        ], "buyable": ["check, EN 71"], "gap": "EN 71 papers (see fb50_kids)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/5"},
+        "doll-pram": {"picks": [
+          {"card_id": "doll-pram-bug-hape-sweet-walks-wood", "score": 7.0, "why": "DEFAULT: Hape wooden doll pram"}
+        ], "buyable": ["check (Israel), EN 71"], "note": "the Pit Toys pram in pastel with hearts is 5.0", "gap": "EN 71 papers (see fb50_kids)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/5"},
+        "soft-toy": {"picks": [], "buyable": [], "gap": "EMPTY: a soft toy (as the boy)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/4"},
+        "night-light": {"slot_note": "to register for boho (sheet section 10)", "lighting": true, "picks": [], "buyable": [], "gap": "EMPTY: a night light (as the boy)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/kids/2"}
+      },
+      "not_in_room": {"toy-cars": "not in the girl's room", "skateboard": "not in the girl's room"},
+      "accent_carriers": {
+        "rust_and_terracotta": "the room's main accent: the light terracotta band, and the rust in the throw and cushion variants",
+        "olive": "only in the plant"
+      },
+      "scene": {
+        "architecture": "a light terracotta plaster band (L about 68); otherwise as the boy",
+        "plate": "the boy's plate with one colour edit (sheet section 9)"
+      }
+    }
+  }
+}

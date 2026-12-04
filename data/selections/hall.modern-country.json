@@ -1,0 +1,98 @@
+{
+  "room": "hall",
+  "style": "modern-country",
+  "frames": ["H0", "D0 (option, to register)"],
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: all four styles). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. As in living-room.modern-country.json: the status field is shared by all styles",
+  "source": "docs/proposals/modern-country-rooms-stage1-2026-12-04.md section 3 (H0, D0); house rules section 2",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/modern-country.md 1.0",
+  "station": "ENT20: the hall and the corridor are one station, target 14-16. H0 has 9 sold products plus the transit ceiling light; with the corridor's 4 (corridor.modern-country.json) the station has 14",
+  "gaps": "data/leads/modern-country-rooms-gaps-2026-12-04.json, rooms.hall; gap_ref is a JSON pointer to the row",
+  "camera": "H0 (2.877, 9.039, 1.20), yaw 12, 24 mm, u0 0.52, v0 0.46 (house plan). D0 as the warm-modern D0 (7.40, 8.15, 1.20), yaw 90. Full scene brief: the sheet, section 3",
+  "scores": "score = the sheet's modern-country score (= card style_scores.modern-country of 2026-12-04). No retail price is approved (rule h.10); costs and margins are in the cards and data/economics/products.json",
+  "buyable_legend": {
+    "yes": "active listing with shipping to Israel and a cost in the card, and a margin of 40% or more in the card, or already sold in warm-modern",
+    "yes*": "shipping and cost exist, but the Israeli price is not set yet (h.10)",
+    "cond": "one condition, written in buy_note: margin under 40% without loss (VR1 exception, flagged), CE, EN 71 or EN 13120, a specific SKU, photos, or a draft AE card",
+    "PR1": "a print: sold only after written rights; rendered in the set's frame (thin oak, ivory mat)",
+    "placeholder": "'coming soon' rug from text (FB43): no SKU, no price, no buy",
+    "values": "one per pick, in the picks' order; [] = empty slot (a gap)"
+  },
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "budget": "the entrance station (H0, C0, D0): expected 10,540, ceiling 13,175 (sheet section 12). D0 can be cut: 1,700 (ceiling 2,125). The house ceiling 71,890 opens only after approval 3 of the modern-country living room (FB50)",
+  "hero_render": {"blocked_by": [], "note": "nothing blocks H0. The wall-hooks default needs better photos before a faithful render (QA checks fidelity first)"},
+  "counts": "9 sold products in H0 + the transit ceiling light, and a 'coming soon' runner; 5 empty slots (planter, storage-boxes, umbrella-stand, and D0's door-mat and exterior-wall-light)",
+  "slots": {
+    "wall-hooks": {"role": "the hero", "axis": "material and brass", "picks": [
+      {"card_id": "wall-hooks-cj-light-wood-rail-5-brass-pegs-58", "score": 8.0, "why": "DEFAULT: Shaker rail with 5 brass pegs"},
+      {"card_id": "wall-hooks-aliexpress-pine-oval-pegs-4pcs", "score": 7.0, "why": "pine pegs"},
+      {"card_id": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4", "score": 7.0, "why": "cylinder pegs"}
+    ], "buyable": ["cond", "cond", "cond"], "buy_note": "the row is 'condition': the default's photos are weak (from 2021), and v2 is at a 25% margin. QA checks fidelity before the render", "gap": "a rail in honey with antique-brass pegs, 60-80", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/hall/1"},
+    "wall-sconce": {"axis": "shape of the shade", "picks": [
+      {"card_id": "wall-sconce-aliexpress-brass-candle-arm-fabric-shade-043730", "score": 7.5, "why": "DEFAULT: candle arm with a fabric shade"},
+      {"card_id": "accent-sconces-aliexpress-scalloped-white-ceramic-flower-wall-sconce-on", "score": 7.0, "why": "scalloped ceramic flower"},
+      {"card_id": "wall-sconce-aliexpress-cream-glazed-ceramic-wall-lamp-on-brass", "score": 7.0, "why": "cream ceramic on brass"}
+    ], "buyable": ["yes", "yes", "cond"], "buy_note": "CE in all three; margins 43.5%, about 43%, 21%", "check": "v2 is checked against the envelope (projection up to 20) in the clay", "gap": "none"},
+    "bench-cushion": {"axis": "thickness and detail", "picks": [
+      {"card_id": "bench-cushion-aliexpress-linen-look-flat-cushion-110x35x3", "option": {"color": "sage"}, "score": 7.0, "why": "DEFAULT: flat cushion in the sage SKU"},
+      {"card_id": "bench-cushion-aliexpress-double-piping-cushion-110x35x5", "score": 7.0, "why": "piping"}
+    ], "buyable": ["yes", "cond"], "buy_note": "42%; 17%", "gap": "ticking", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/hall/5"},
+    "bench-throw": {"sample_slot": true, "axis": "texture and tone", "picks": [
+      {"card_id": "bench-throw-cj-cotton-waffle-blanket-150x200", "score": 7.0, "why": "DEFAULT: waffle"},
+      {"card_id": "bedspread-cj-muslin-grid-gauze-sage-160x220", "score": 7.5, "why": "muslin in sage"},
+      {"card_id": "throw-cj-cotton-gauze-fringe-200x230-linen", "score": 7.5, "why": "gauze"}
+    ], "buyable": ["yes", "yes*", "yes*"], "buy_note": "the default is sold in warm-modern", "deliberate": "default at 7.0, not 7.5: the waffle already has a studio photo and a folded render, and the two gauzes go to the wheel", "gap": "none"},
+    "basket": {"where": "under the bench", "axis": "material", "picks": [
+      {"card_id": "basket-aliexpress-plant-basket-handles-wicker-464380", "score": 7.0, "why": "DEFAULT: wicker"},
+      {"card_id": "basket-cj-jute-cotton-rope-cylinder-30-hall", "score": 7.0, "why": "cotton rope"}
+    ], "buyable": ["yes*", "yes"], "buy_note": "v2 is sold in warm-modern", "gap": "willow", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/hall/7"},
+    "table-lamp": {"where": "on the console", "lighting": true, "picks": [
+      {"card_id": "table-lamp-aliexpress-solid-wood-table-lamp-045552", "score": 7.5, "why": "DEFAULT: wood with a pleated shade"}
+    ], "buyable": ["yes"], "buy_note": "CE, 42%", "gap": "lighting (2 missing): a ceramic base with a pleated shade and CE. The two CJ lamps (7.0) have no CE, so they were not picked", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/hall/0"},
+    "framed-art": {"where": "over the console", "axis": "technique", "picks": [
+      {"card_id": "framed-art-aliexpress-misty-landscape-386242-work", "score": 8.0, "why": "DEFAULT: a still life or landscape in oil, a design that is not in the living-room trio, 40x50"},
+      {"card_id": "framed-art-aliexpress-vintage-sketch-885707-work", "score": 7.5, "why": "botanical sketch"},
+      {"card_id": "framed-art-aliexpress-beige-reed-hills-919941-work", "score": 7.0, "why": "sepia landscape"}
+    ], "buyable": ["PR1", "PR1", "PR1"], "note": "the umber carrier", "gap": "none"},
+    "key-tray": {"axis": "wood tone", "picks": [
+      {"card_id": "key-tray-cj-oval-solid-wood-tray-20x12", "score": 7.0, "why": "DEFAULT: oval solid wood"},
+      {"card_id": "key-tray-aliexpress-acacia-oval-tray-590290", "score": 7.0, "why": "acacia oval"}
+    ], "buyable": ["yes", "yes"], "buy_note": "47-58%; 56%", "gap": "a scalloped rim", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/hall/6"},
+    "console-vessel": {"axis": "shape", "filler": "stems", "picks": [
+      {"card_id": "sill-vase-cj-cream-fluted-column-25", "score": 7.5, "why": "DEFAULT: fluted column"},
+      {"card_id": "nightstand-vase-cj-unglazed-white-amphora-26", "score": 7.0, "why": "jar with handles"},
+      {"card_id": "vase-cj-french-matte-white-35", "score": 7.0, "why": "matte white"}
+    ], "buyable": ["yes", "yes", "yes*"], "buy_note": "the sheet: 'yes (sold in warm-modern); yes*' for the row; the first two are the ones sold in warm-modern", "gap": "none"},
+    "ceiling-light": {"where": "transit", "lighting": true, "picks": [
+      {"card_id": "ceiling-light-aliexpress-pleated-cone-shade-41", "score": 7.0, "why": "DEFAULT: pleated cone shade with the IKEA HAVSDJUP kit"}
+    ], "buyable": ["yes"], "buy_note": "41%", "note": "the same pleated family as the pendants", "gap": "none"},
+    "runner-rug": {"where": "transit", "picks": [
+      {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: flat-woven wool in cream with a faded sage border, 70-80 x 250-270"}
+    ], "buyable": ["placeholder"], "gap": "none: a wheel slot for partner rugs (FB43)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/placeholder_rugs_FB43/hall runner-rug"},
+    "planter": {"picks": [], "buyable": [], "gap": "EMPTY: terracotta (Israel)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/hall/2"},
+    "storage-boxes": {"picks": [], "buyable": [], "gap": "EMPTY: a pair of lidded willow baskets", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/hall/3"},
+    "umbrella-stand": {"picks": [], "buyable": [], "gap": "EMPTY: wicker or cream stoneware", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/hall/4"},
+    "door-mat": {"frame": "D0", "slot_note": "to register for modern-country", "picks": [], "buyable": [], "gap": "EMPTY: coir mat 60x90 without text", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/hall/9"},
+    "exterior-wall-light": {"frame": "D0", "slot_note": "to register for modern-country", "lighting": true, "picks": [], "buyable": [], "gap": "EMPTY, lighting: an antique-brass lantern, IP44 and CE", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/hall/8"}
+  },
+  "fixed_plan_b": "not sold, not counted (to register in the clay): a Shaker bench in honey oak 120x40x45 with tapered legs, and a console in honey oak 80x35x80 with turned legs",
+  "accent_carriers": {
+    "sage": "the panelling (architecture) and the sage bench cushion",
+    "antique_brass": "the wall sconce in every variant, the door knob, and the rail's pegs in the default",
+    "umber": "the thin frame of the print",
+    "clay_rose": "the oil landscape, and through the door the living room's floral cushion pair"
+  },
+  "scene": {
+    "composition": "left band: the bench, the cushion, the throw, the basket, the peg rail and the wall sconce. The living-room door at u 0.351, the modern-country living room seen through it. The console at u 0.567-0.81, the print centred at 0.681",
+    "architecture": "milk wall #F3ECDF above vertical sage panelling #B9BCA8 to 1.10; wide honey oak boards; four-panel doors in milk with a brass knob; no beams",
+    "light": "the roof light gives a soft grey of rain; the table lamp at 100% and the wall sconce at 50%, two warm pools on the wall; the panelling at L 62-70",
+    "hero_moment": "the brass pegs catching the warm light of the wall sconce, above the bench",
+    "placement": "the pegs are empty; the throw folded to about 37x40 on the bench end, a last fold falling forward; the cushion flat along the bench",
+    "D0": "a sage-painted door with four panes above, a small antique-brass handle and knocker, a climbing rose on plaster and a brick path; soft rain; a lived-in home (FB6)"
+  }
+}

@@ -28,9 +28,9 @@
  ],
  "estimate_tool": "var2_estimate_cost (2026-12-03): nano-banana-2 2K image-to-image 400; (2026-12-04): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error",
- "tokens_total": 3300,
+ "tokens_total": 3700,
  "by_style": {
-  "japandi": 3300,
+  "japandi": 3700,
   "mediterranean": 0,
   "modern-country": 0,
   "boho": 0
@@ -41,11 +41,11 @@
    "1 gate (correction from the ch. 12 reserve)": 400,
    "2 plate": 650,
    "3 hero": 650,
-   "4 group edits": 800,
+   "4 group edits": 1200,
    "5 sample slot": 400
   }
  },
- "left_of_cap": 20670,
+ "left_of_cap": 20270,
  "jobs": [
   {
    "key": "jap-m0j-gate-ed6-e1-20261203",
@@ -200,11 +200,31 @@
    "input": "crop 77c34516 + our still a9ed8ae9",
    "prompt_file": "scratch m0j/vase/prompts/v589.txt (sha256 8a4dace914fd493e...)",
    "forecast": "2100 spent this run + 400 = 2500, +25% = 3125 of 5240",
-   "state": "sent",
+   "state": "completed",
    "pid": "9fdec459-dd15-44ff-863c-0c27152d481f",
    "task_id": "c8d49a63d74569daf3e051a716f568ce",
    "share": "https://www.var2.ai/image/9fdec459-dd15-44ff-863c-0c27152d481f",
-   "tokens_spent_reported": 400
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-c8d49a63d74569daf3e051a716f568ce-0-1796379259774-db3fa308.jpg",
+   "created_at": "2026-12-04T10:13:45Z",
+   "verdict": "USED: the cream 589009 L jar, true to our studio still; cut in code (vase_option_m0j.py, colour mask), 29.8 x 13.7 cm at the default 4.6 px/cm (card 31 x 15, height -3.9 %: no refit), the default branch kept; RND2 0 outside; pixcheck/pix3 no copy at x1, x3 and on the raw return"
+  },
+  {
+   "key": "jap-m0j-e3-basket-20261204",
+   "date": "2026-12-04",
+   "style": "japandi",
+   "room": "living",
+   "frame": "M0-J, the platform crop",
+   "slot": "basket",
+   "stage": "4 group edits",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-04)",
+   "why": "brief ch. 11 E3 (the platform: the basket): the hero drew the seagrass belly basket squat (body h/w about 0.6 against the card 34/38 = 0.9, about -30 %): a proportion mismatch with the sold product; text only (no QA-passed still of this basket)",
+   "input": "crop dfb5b716",
+   "prompt_file": "scratch m0j/basket/prompts/e3-basket.txt (sha256 f5ac2215f67b5cd7...)",
+   "forecast": "2500 spent this run + 400 = 2900, +25% = 3625 of 5240; the stage-4 line of the brief (1,200) reached",
+   "state": "sending"
   }
  ],
  "free_calls": [
@@ -372,9 +392,17 @@
    "call": "var2_get_image_result x1 (0 tokens)",
    "what": "vase 589009-l: completed on the first check",
    "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_request_upload + PUT",
+   "what": "E3 input: the default-frame crop x 1760-2720, y 900-1440 (from the layers, after the code refits), Lanczos to 2560 x 1440 (1ff3c59e...); text only; sha256 checked",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/dfb5b716-48d8-44bc-a4d1-ece70bdbc923.png",
+   "tokens": 0
   }
  ],
  "left_by_style_cap": {
-  "japandi": 2740
+  "japandi": 2340
  }
 }

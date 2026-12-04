@@ -1,0 +1,133 @@
+{
+  "room": "master",
+  "style": "modern-country",
+  "frames": ["MB0", "MB1"],
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: all four styles). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. As in living-room.modern-country.json: the status field is shared by all styles",
+  "source": "docs/proposals/modern-country-rooms-stage1-2026-12-04.md section 7 (MB0, MB1); house rules section 2",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/modern-country.md 1.0",
+  "gaps": "data/leads/modern-country-rooms-gaps-2026-12-04.json, rooms.master; gap_ref is a JSON pointer to the row",
+  "camera": "MB0 (-0.70, 21.05, 1.05), yaw 0, 24 mm, symmetric. MB1: the camera registered for warm-modern (data/slots/master.json), to register for modern-country too. Full scene brief: the sheet, section 7",
+  "scores": "score = the sheet's modern-country score (= card style_scores.modern-country of 2026-12-04). No retail price is approved (rule h.10); costs and margins are in the cards and data/economics/products.json",
+  "buyable_legend": {
+    "yes": "active listing with shipping to Israel and a cost in the card, and a margin of 40% or more in the card, or already sold in warm-modern",
+    "yes*": "shipping and cost exist, but the Israeli price is not set yet (h.10)",
+    "cond": "one condition, written in buy_note: margin under 40% without loss (VR1 exception, flagged), CE, EN 71 or EN 13120, a specific SKU, photos, or a draft AE card",
+    "PR1": "a print: sold only after written rights; rendered in the set's frame (thin oak, ivory mat)",
+    "placeholder": "'coming soon' rug from text (FB43): no SKU, no price, no buy",
+    "values": "one per pick, in the picks' order; [] = empty slot (a gap)"
+  },
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "budget": "expected 8,920, ceiling 11,150 (sheet section 12). The house ceiling 71,890 opens only after approval 3 of the modern-country living room (FB50)",
+  "hero_render": {"blocked_by": [], "note": "nothing blocks MB0 or MB1"},
+  "counts": "20 sold products (about 13 in MB0 and 7 in MB1) and a 'coming soon' rug; 3 empty slots (planter, bedside-carafe, magazine-holder)",
+  "slots": {
+    "framed-art": {"role": "the pair over the bed, the hero", "axis": "technique", "picks": [
+      {"card_id": "framed-art-2-aliexpress-misty-landscape-386242-master", "score": 8.0, "why": "DEFAULT: a pair of flowers in oil"},
+      {"card_id": "framed-art-aliexpress-vintage-sketch-885707-work", "score": 7.5, "why": "a botanical pair"},
+      {"card_id": "framed-art-aliexpress-beige-reed-hills-919941-work", "score": 7.0, "why": "sepia landscapes"}
+    ], "buyable": ["PR1", "PR1", "PR1"], "note": "the Bible's 'pair of prints' over the panelling at 1.25", "gap": "none"},
+    "bedside-sconces": {"role": "pair, the hero", "lighting": true, "axis": "shape", "picks": [
+      {"card_id": "accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on", "score": 7.5, "why": "DEFAULT: ceramic tulip"},
+      {"card_id": "bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696", "score": 7.5, "why": "ceramic drum"},
+      {"card_id": "bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249", "score": 7.0, "why": "opal"}
+    ], "buyable": ["yes", "cond", "cond"], "buy_note": "CE in all three; margins about 39%, 8%, 11%", "deliberate": "the default is the tulip and not the drum, because the drum is the living room's default. Brushed brass, not polished", "gap": "none"},
+    "bedding": {"axis": "texture", "picks": [
+      {"card_id": "bedding-cj-washed-linen-natural-set", "score": 8.0, "why": "DEFAULT: washed natural linen"},
+      {"card_id": "bedding-cj-cotton-linen-gauze-cover-natural-220x240", "score": 7.5, "why": "cotton-linen gauze"},
+      {"card_id": "bedding-cj-cotton-linen-duvet-beige", "score": 7.0, "why": "beige cotton-linen"}
+    ], "buyable": ["yes", "yes*", "yes*"], "buy_note": "the default is sold in warm-modern", "gap": "none"},
+    "pillowcases": {"axis": "detail", "picks": [
+      {"card_id": "pillowcases-cj-linen-pair-coconut-button", "score": 8.0, "why": "DEFAULT: coconut buttons"},
+      {"card_id": "pillowcases-cj-washed-linen-double-ruffle-48x74", "score": 8.0, "why": "ruffle"},
+      {"card_id": "pillowcases-aliexpress-french-flax-linen-envelope-50x70", "option": {"color": "sage"}, "score": 7.5, "why": "French flax envelope in sage"}
+    ], "buyable": ["yes*", "yes", "yes*"], "buy_note": "v2 is sold in the warm-modern girl's room", "gap": "none"},
+    "cushions": {"sample_slot": true, "axis": "pattern", "picks": [
+      {"card_id": "cushions-aliexpress-farmhouse-floral-pillow-covers-166217", "score": 8.5, "why": "DEFAULT: the floral pair"},
+      {"card_id": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master", "option": {"color": "sage"}, "score": 7.5, "why": "sage lumbar"},
+      {"card_id": "cushions-cj-linen-look-ivory", "option": {"color": "Plaid Green"}, "score": 7.5, "why": "the check"}
+    ], "buyable": ["yes*", "yes*", "yes*"], "gap": "a gauze cushion with a ruffle (the Bible)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/master/3"},
+    "throw": {"where": "at the bed foot", "picks": [
+      {"card_id": "throw-cj-cotton-waffle-ruffle-khaki-150x200", "score": 8.0, "why": "DEFAULT: waffle with a ruffle"},
+      {"card_id": "throw-cj-cotton-gauze-fringe-200x230-linen", "score": 7.5, "why": "gauze in linen"},
+      {"card_id": "bedspread-cj-muslin-blanket-beige-150x200", "score": 7.5, "why": "beige muslin"}
+    ], "buyable": ["yes*", "yes*", "yes*"], "note": "the CJ scalloped quilt loses money on freight, so it was not picked", "gap": "a quilt with a scalloped edge (the gap file)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/master/4"},
+    "curtains": {"axis": "texture", "hardware": "brass rod at 2.85", "picks": [
+      {"card_id": "curtains-aliexpress-linen-blend-s-fold-180502", "score": 7.5, "why": "DEFAULT: linen blend, S-fold"},
+      {"card_id": "curtains-aliexpress-natural-linen-curtains-84-784378", "score": 7.5, "why": "natural linen"},
+      {"card_id": "curtains-aliexpress-natural-linen-s-fold-613202", "score": 7.0, "why": "natural linen, S-fold"}
+    ], "buyable": ["yes", "yes*", "yes*"], "gap": "none"},
+    "sill-vase": {"axis": "shape", "filler": "one stem", "picks": [
+      {"card_id": "sill-vase-cj-cream-fluted-column-25", "score": 7.5, "why": "DEFAULT: fluted column"},
+      {"card_id": "vase-cj-whitewashed-terracotta-amphora-28", "score": 7.5, "why": "whitewashed terracotta amphora"},
+      {"card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009", "score": 7.5, "why": "combed clay"}
+    ], "buyable": ["yes", "yes*", "yes*"], "gap": "none"},
+    "floor-lamp": {"frame": "MB1", "lighting": true, "picks": [
+      {"card_id": "floor-lamp-aliexpress-pleated-walnut-37x158-062736", "score": 7.5, "why": "DEFAULT: pleated shade on walnut, 37x158"},
+      {"card_id": "floor-lamp-aliexpress-pleated-walnut-800798", "score": 7.5, "why": "pleated shade on walnut"},
+      {"card_id": "floor-lamp-aliexpress-pleated-walnut-43x158-177278-master", "score": 7.0, "why": "pleated shade on walnut, 43x158"}
+    ], "buyable": ["cond", "cond", "cond"], "buy_note": "CE in all three; margins 10.6%, 17.5% and 10.7% (the VR1 exception, as in the living room)", "gap": "an antique-brass column with an empire shade", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/master/1"},
+    "pendant": {"lighting": true, "picks": [
+      {"card_id": "pendant-aliexpress-pleated-cone-shade-41", "score": 7.0, "why": "DEFAULT: pleated cone shade"}
+    ], "buyable": ["yes"], "buy_note": "with the kit", "gap": "lighting (2 missing)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/master/0"},
+    "nightstand-tray": {"picks": [
+      {"card_id": "desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge", "score": 7.5, "why": "DEFAULT: scalloped rim"}
+    ], "buyable": ["yes*"], "gap": "honey oak with a scalloped rim (the Bible's 'scalloped tray')", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/master/2"},
+    "nightstand-vase": {"picks": [
+      {"card_id": "nightstand-vase-cj-unglazed-white-amphora-26", "score": 7.0, "why": "DEFAULT: unglazed white amphora"}
+    ], "buyable": ["yes"], "gap": "none"},
+    "trinket-dish": {"picks": [
+      {"card_id": "trinket-dish-cj-cream-petal-dish-9", "score": 8.0, "why": "DEFAULT: petal rim"},
+      {"card_id": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5", "score": 7.0, "why": "raw rim"}
+    ], "buyable": ["cond", "yes"], "buy_note": "18%", "gap": "none"},
+    "candle-holders": {"note": "the candles are unlit", "picks": [
+      {"card_id": "candle-holders-cj-ceramic-chamberstick-beige-pair", "score": 8.0, "why": "DEFAULT: ceramic chamberstick pair"},
+      {"card_id": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze", "score": 7.5, "why": "brass with a swan handle"}
+    ], "buyable": ["yes*", "cond"], "buy_note": "v2: AE, to price", "gap": "none"},
+    "basket": {"frame": "MB1", "picks": [
+      {"card_id": "basket-aliexpress-plant-basket-handles-wicker-464380", "score": 7.0, "why": "DEFAULT: wicker with handles"}
+    ], "buyable": ["yes*"], "gap": "none"},
+    "framed-art-2": {"frame": "MB1", "picks": [
+      {"card_id": "framed-art-aliexpress-vintage-sketch-885707-work", "option": {"design": "another design"}, "score": 7.5, "why": "DEFAULT: botanical sketch, another design"}
+    ], "buyable": ["PR1"], "gap": "none"},
+    "shelf-vase-left": {"frame": "MB1", "note": "heights in a triangle", "picks": [
+      {"card_id": "vase-cj-french-matte-white-35", "score": 7.0, "why": "DEFAULT: matte white"}
+    ], "buyable": ["yes*"], "gap": "none"},
+    "shelf-vase-right": {"frame": "MB1", "note": "heights in a triangle", "picks": [
+      {"card_id": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar", "score": 7.0, "why": "DEFAULT: jug and jar"}
+    ], "buyable": ["yes"], "gap": "none"},
+    "bench-throw": {"frame": "MB1", "picks": [
+      {"card_id": "bench-throw-cj-waffle-blanket-200x230-beige", "score": 7.0, "why": "DEFAULT: beige waffle"}
+    ], "buyable": ["yes"], "gap": "none"},
+    "bench-basket": {"frame": "MB1", "picks": [
+      {"card_id": "basket-cj-jute-rope-cylinder", "score": 7.0, "why": "DEFAULT: rope cylinder"}
+    ], "buyable": ["yes"], "gap": "none"},
+    "rug": {"picks": [
+      {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: faded wool in blue-grey (the exception of chapter 3, contrast up to 12 L), 200 x 300"}
+    ], "buyable": ["placeholder"], "gap": "none: a wheel slot for partner rugs (FB43)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/placeholder_rugs_FB43/master rug"},
+    "planter": {"frame": "MB1", "picks": [], "buyable": [], "gap": "EMPTY: a floor pot in terracotta or cream stoneware", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/master/6"},
+    "bedside-carafe": {"picks": [], "buyable": [], "gap": "EMPTY: a night carafe in cream stoneware; clear glass is out (9.3)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/master/5"},
+    "magazine-holder": {"picks": [], "buyable": [], "gap": "EMPTY: a wicker or painted wood magazine basket", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/master/7"}
+  },
+  "fixed_plan_b": "not sold, not counted (to register in the clay): a bed with a milk-painted wood headboard and a turned leg; honey oak nightstands with a brass knob; a bench at the bed foot; an oak shelf on brass brackets in MB1",
+  "accent_carriers": {
+    "sage": "the panelling to 1.25, plus a sage cushion or pillowcase in every combination (the sheet)",
+    "clay_rose": "the floral pair and the pair of prints",
+    "antique_brass": "the sconce pair in every variant and the curtain rod",
+    "umber": "the frames",
+    "pattern_budget": "the one floral; the check only in v3; the bedding and the throw are plain"
+  },
+  "scene": {
+    "MB0": "the bed wall in the middle, the sconce pair at u 0.269 and 0.731; the window in the left wall, cut at 46%; the bed end is the cut foreground",
+    "MB1": "on the left third the bench and the bed end; in the middle the shelf and the print; on the right third the nightstand and the floor lamp",
+    "architecture": "sage panelling to 1.25, honey beams, milk above, a casement window with small panes and a brass rod at 2.85",
+    "light": "the sconce pair at 50%, two warm pools on the pillows; the floor lamp at 100% in MB1; rain on the window and the fill from the left",
+    "hero_moment": "the floral cushions between the two warm pools of light, under the pair of prints",
+    "placement": "two sleeping pillows standing, with the floral pair and the lumbar cushion in front; the ruffled throw folded on the lower third of the bed, the ruffle toward the camera"
+  }
+}

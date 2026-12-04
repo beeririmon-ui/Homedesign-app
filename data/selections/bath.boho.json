@@ -1,0 +1,113 @@
+{
+  "room": "bath",
+  "style": "boho",
+  "frames": ["B1-B", "B2-B"],
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: all four styles); this is the sheet's BOHO-R2, including the registration in its section 10. Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. As in living-room.boho.json: the status field is shared by all styles",
+  "source": "docs/proposals/boho-rooms-stage1-2026-12-04.md section 3 (3.1 picks, 3.2 accents, 3.3 scene brief, 3.4 gaps)",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/boho.md 1.0",
+  "gaps": "data/leads/boho-rooms-gaps-2026-12-04.json, rooms.bath; gap_ref is a JSON pointer to the row",
+  "camera": "point CB (3.80, 13.20, 1.15), 24 mm. B1-B yaw -22; B2-B yaw -57 (the rest frame). Full scene brief: the sheet, section 3.3",
+  "scores": "score = the sheet's boho score (= card style_scores.boho of 2026-12-04). No retail price is approved (rule h.10); costs and margins are in the cards and data/economics/products.json",
+  "caveat": "the sheet opened no image: colour was judged from the card text and the SKU names, and the HEX in the cards are estimates. Every default is conditional on reading its image before the plate, as in the living room. Some bath cards carry two top-level style_scores keys (a known data bug, reported to the manager in the sheet, not fixed here)",
+  "buyable_legend": {
+    "yes": "a price that does not lose money and gives 40% or more (a row in data/economics/products.json, or the sum in the card notes)",
+    "yes-low": "does not lose money but is under 40%: the VR1 exception, like most of what warm-modern sells today",
+    "yes-high": "'expensive vs the market' (h.13)",
+    "ws": "the same listing is already sold in warm-modern, in another tone or the same",
+    "check": "listing, supplier price and shipping to Israel exist, but no economics row yet; checked at 0 tokens before the plate, and what fails leaves the slot",
+    "no": "loses money, express only, or sold out",
+    "PR1 / CE / EN 71 / EN 13120 / IP44": "an open rights or standard gate",
+    "placeholder": "'coming soon' rug from text (FB43): no SKU, no price, no buy",
+    "values": "one per pick, in the picks' order; several codes in one value are joined with ', '; [] = empty slot (a gap)"
+  },
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "budget": "expected 5,240, ceiling 6,550 (sheet section 9; the sample wheel is the shower curtain). The house ceiling 41,500 opens only after approval 3 of the boho living room (FB50)",
+  "hero_render": {"blocked_by": ["vanity-sconces (B2-B)"], "rule": "the hero of B2 is the mirror between the two lamps, and no boho lamp is protected for water. FB50: the owner did not answer the bath part; the default holds: the bath waits at the end of the queue until buyable IP44 lighting is found"},
+  "counts": "24 boho slots: 13 with a card, 4 of them with 3 options, 11 empty",
+  "rule_bath": "no weaving at all in the bath (Bible 2.1, 9.3): rattan, seagrass, hyacinth, rope and straw are out",
+  "slots": {
+    "shower-curtain": {"role": "the hero of B1", "sample_slot": true, "axis": "texture, with two plain options", "picks": [
+      {"card_id": "shower-curtain-aliexpress-beige-tufted-chevron-shower-curtain-with-tassel", "score": 7.5, "why": "DEFAULT: tufted herringbone with tassels"},
+      {"card_id": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270", "score": 7.0, "why": "linen blend with a slub stripe"},
+      {"card_id": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270", "score": 7.0, "why": "sheer linen"}
+    ], "buyable": ["yes-low (9.5%)", "ws", "check"], "note": "the 180x210 hangs on a chain of rings up to the rail", "gap": "none"},
+    "bath-towels": {"role": "pair", "axis": "pattern", "picks": [
+      {"card_id": "bath-towels-cj-striped-peshtemal-cotton-90x180", "option": {"color": "rust"}, "score": 8.5, "why": "DEFAULT: striped peshtemal, the rust SKU and not the saturated red (verify in the photo)"},
+      {"card_id": "bath-towels-cj-diamond-peshtemal-cotton-90x180", "option": {"color": "Dark Orange"}, "score": 8.0, "why": "diamond peshtemal"},
+      {"card_id": "bath-towels-cj-honeycomb-waffle-cotton-70x140", "option": {"color": "Coffee"}, "score": 7.5, "why": "plain waffle"}
+    ], "buyable": ["yes (41.5%)", "check", "ws"], "gap": "none"},
+    "hand-towel": {"picks": [
+      {"card_id": "hand-towel-aliexpress-pure-linen-towel-38x55", "option": {"color": "rust"}, "score": 7.5, "why": "DEFAULT: pure linen in rust"}
+    ], "buyable": ["ws"], "gap": "a second hand towel", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/12"},
+    "bath-mat": {"axis": "tone and material", "picks": [
+      {"card_id": "bath-mat-aliexpress-waffle-bath-mat-rug-487304", "option": {"color": "Khaki"}, "score": 7.5, "why": "DEFAULT: waffle with fringes"},
+      {"card_id": "bath-mat-aliexpress-waffle-bath-mat-248198", "option": {"color": "olive green"}, "score": 7.5, "why": "waffle in olive green"},
+      {"card_id": "bath-mat-cj-solid-wood-slatted-61x45", "score": 7.5, "why": "an oiled wood deck"}
+    ], "buyable": ["yes-low (33%)", "check", "yes-high"], "gap": "none"},
+    "shower-stool": {"axis": "shape", "picks": [
+      {"card_id": "shower-stool-ikea-skogsta-acacia-round-28x45", "score": 8.0, "why": "DEFAULT: a round acacia stool"},
+      {"card_id": "shower-stool-ikea-storedamm-acacia-bench-63x31", "score": 7.0, "why": "an acacia bench for wet areas"}
+    ], "buyable": ["check", "check"], "note": "SKOGSTA is not for wet areas, so it stands in the dry zone with a folded towel", "gap": "a third stool rated for wet areas", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/11"},
+    "shower-dispensers": {"role": "niche, set of 3", "axis": "tone", "picks": [
+      {"card_id": "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3", "score": 8.5, "why": "DEFAULT: ribbed terracotta"},
+      {"card_id": "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3", "score": 7.5, "why": "coarse pottery in sand"},
+      {"card_id": "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle", "score": 7.0, "why": "ribbed ceramic in sand"}
+    ], "buyable": ["check", "ws", "yes-low"], "gap": "none"},
+    "soap-dispenser": {"axis": "tone", "picks": [
+      {"card_id": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle", "score": 7.0, "why": "DEFAULT: ribbed ceramic in sand"},
+      {"card_id": "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3", "option": {"unit": "one terracotta bottle of the set"}, "score": 8.5, "why": "a terracotta unit"}
+    ], "buyable": ["yes-low, ws", "check"], "deliberate": "the default is in sand, so B2 does not show two identical terracotta dispensers", "gap": "none"},
+    "toothbrush-cup": {"note": "small", "picks": [
+      {"card_id": "toothbrush-cup-cj-reactive-glaze-tumbler-7", "option": {"color": "Luminous"}, "score": 7.0, "why": "DEFAULT: reactive glaze tumbler"}
+    ], "buyable": ["check"], "gap": "a second tumbler", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/11"},
+    "vanity-vase": {"axis": "shape", "picks": [
+      {"card_id": "vanity-vase-cj-wood-fired-stoneware-bud-vase-12", "score": 7.5, "why": "DEFAULT: wood-fired stoneware bud vase"},
+      {"card_id": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series", "score": 7.0, "why": "sand-oat bud vase"}
+    ], "buyable": ["ws", "ws"], "gap": "none"},
+    "vanity-tray": {"slot_note": "to register for boho (sheet section 10)", "axis": "shape", "picks": [
+      {"card_id": "key-tray-cj-oval-solid-wood-tray-20x12", "option": {"color": "acacia"}, "score": 7.5, "why": "DEFAULT: oval acacia tray"},
+      {"card_id": "nightstand-tray-aliexpress-acacia-wood-rectangular-tray-with-low-rim", "score": 7.0, "why": "rectangular acacia tray with a low rim"}
+    ], "buyable": ["check", "yes (40%, stock 4)"], "note": "the warm-modern travertine tray is 6.0", "gap": "none"},
+    "towel-ring": {"picks": [
+      {"card_id": "towel-ring-aliexpress-antique-brass-towel-ring", "score": 7.0, "why": "DEFAULT: aged brass, 18"}
+    ], "buyable": ["yes-low (29%)"], "note": "the only brass item in the bath", "gap": "none"},
+    "ledge-planter": {"picks": [
+      {"card_id": "ledge-planter-aliexpress-retro-ceramic-flower-vase-228781", "score": 7.0, "why": "DEFAULT: retro ceramic pot"}
+    ], "buyable": ["ws"], "gap": "none"},
+    "window-sill-vase": {"slot_note": "to register for boho (sheet section 10)", "picks": [
+      {"card_id": "nightstand-vase-cj-unglazed-white-amphora-26", "score": 7.0, "why": "DEFAULT: a bottle with handles"}
+    ], "buyable": ["yes"], "gap": "none"},
+    "vanity-sconces": {"frame": "B2-B", "role": "pair, the hero of B2", "lighting": true, "blocks_hero": true, "picks": [], "buyable": [], "gap": "EMPTY, blocks the hero of B2: a pair of IP44 lamps beside the mirror", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/0"},
+    "wall-sconce": {"frame": "B1-B", "lighting": true, "picks": [], "buyable": [], "gap": "EMPTY: an IP44 wall lamp", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/1"},
+    "floor-planter": {"picks": [], "buyable": [], "gap": "EMPTY: a terracotta floor pot; seagrass is out here (5.0)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/2"},
+    "towel-ladder": {"picks": [], "buyable": [], "gap": "EMPTY: a towel ladder", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/3"},
+    "storage-basket": {"picks": [], "buyable": [], "gap": "EMPTY: storage that is not woven; rope and straw are out (5.0)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/4"},
+    "bin": {"picks": [], "buyable": [], "gap": "EMPTY: a bin; hyacinth is 5.0 here, walnut 6.0", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/5"},
+    "toilet-paper-stand": {"picks": [], "buyable": [], "gap": "EMPTY: a paper stand; every card is black or stainless (4.0)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/6"},
+    "toilet-brush": {"picks": [], "buyable": [], "gap": "EMPTY: a toilet brush; the striped ceramic is 6.5, its tone unknown", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/7"},
+    "reed-diffuser": {"picks": [], "buyable": [], "gap": "EMPTY: a diffuser; the travertine look is 6.0", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/8"},
+    "candle": {"picks": [], "buyable": [], "gap": "EMPTY: a candle vessel; the ceramic cups are 6.5", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/9"},
+    "ceiling-light": {"where": "transit", "lighting": true, "picks": [], "buyable": [], "gap": "EMPTY: a ceiling light; opal glass is 4.0 and woven bamboo 5.0 here", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/10"}
+  },
+  "fixed_plan_b": "not sold: a vanity in oiled mango wood with a smooth top in sand",
+  "to_register": "sheet section 10, approved with FB50 and not done here: vanity-tray and window-sill-vase move to boho",
+  "accent_carriers": {
+    "rust": "the hand towel (one option) and the peshtemal stripes. With the coffee waffle towel the rust leans on the hand towel and on the terracotta of the tiles and the niche: enough in the bath, where terracotta is the material",
+    "olive": "the plants in the ledge planter and the sill vase (filler), and the olive mat as an option",
+    "weaving": "none at all (Bible 2.1)",
+    "brass": "the towel ring",
+    "patterns": "the peshtemal and the tufting in the curtain; the tiles are shell"
+  },
+  "scene": {
+    "architecture": "matte terracotta tiles 10x10 on the floor and up to 1.20 on the shower wall, tadelakt in sand above up to 20 GU; no beams (2.70). The mirror is shell (U6). The slatted window is lit by the daylight outside",
+    "light": "warm skylight, no sun. White balance 4,800K, the house's (Bible chapter 7), not the Nordic 4,000K. The lamps are on when they have a product",
+    "hero_moment_B1": "the tufted curtain gathered in the L corner on the right third, the tassels almost touching the floor. The peshtemal pair folded on the acacia stool in the dry zone. The three terracotta bottles in the niche",
+    "B2": "the mirror and the vanity between the two lamps (once found). On the basin: the sand dispenser, the bud vase with a sprig, the glazed tumbler and the acacia tray. The rust linen hand towel hangs on the brass ring"
+  }
+}

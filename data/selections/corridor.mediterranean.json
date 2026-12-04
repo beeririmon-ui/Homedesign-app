@@ -1,0 +1,41 @@
+{
+  "room": "corridor",
+  "style": "mediterranean",
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: 'all four styles'). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. Precedent: data/selections/living-room.mediterranean.json (FB40) and warm modern after approvals 1-2 (WMP2): picked cards stay 'candidate'; the field is shared by all styles",
+  "source": "docs/proposals/mediterranean-rooms-stage1-2026-12-04.md section 8 (the rows marked 'corridor', and the runner placeholder 'x2'), with sections 0, 9 and 10",
+  "station": "ENT20: the hall and the corridor count as one station, target 14-16. The station's density, spend and accent carriers are in data/selections/hall.mediterranean.json",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/mediterranean.md 1.0 (chapters 2-10)",
+  "gaps": "data/leads/mediterranean-rooms-gaps-2026-12-04.json, array 'mediterranean'; gap_ref is a JSON pointer to the row",
+  "scores": "score = the sheet's mediterranean score = card style_scores.mediterranean of 2026-12-04 (score_src 'sheet'). No retail price is approved (rule ה.10): price_ils null. Card cost is not copied (see the card's price.cost); the sheet's ₪ price and margin are in 'buy'",
+  "buyable_legend": "as in hall.mediterranean.json: slot 'buyable' = the default's state in the sheet's buy column (FB43): yes, to-price, conditional (condition named), no, coming-soon (placeholder, FB43), catalog, fixed, none",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "frames": ["HC"],
+  "camera": "HC from point HX (2.462, 8.15, 1.20), yaw 180, 24 mm. Architecture: smooth lime, and a low plaster shelf along the gallery wall (Bible 2.2, to register). The sheet, section 8, scene brief",
+  "fb50": {
+    "spend": "inside the hall-and-corridor station: see hall.mediterranean.json (forecast 8,480, cap 10,600)"
+  },
+  "counts": "4 rows: 3 partial (gallery-art, gallery-stool, ceiling-lights), 1 placeholder (runner-rug)",
+  "density": "the sheet: 2 buyable today in the corridor (the stool and the ceiling lights)",
+  "slots": {
+    "gallery-art": {"role": "trio", "where": "leaning on a plaster shelf at 0.30 (Bible 2.2, to register)", "buyable": "conditional", "condition": "PR1", "picks": [
+      {"card_id": "framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890", "option": {"design": "three designs of lime and olive"}, "score": 8.0, "score_src": "sheet", "buy": "conditional: PR1", "price_ils": null, "why": "DEFAULT: three designs of the 802890 series"}
+    ], "gap": "PR1 rights for the 802890 series (the corridor trio)", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/21"},
+    "gallery-stool": {"buyable": "to-price", "picks": [
+      {"card_id": "gallery-stool-cj-cane-seat-round-stool-32x45", "score": 7.5, "score_src": "sheet", "buy": "to price (₪399, 20.7%)", "price_ils": null, "why": "DEFAULT: wood with a real cane seat"}
+    ], "gap": "2 missing", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/17"},
+    "ceiling-lights": {"role": "pair", "buyable": "to-price", "condition": "CE and a lining", "picks": [
+      {"card_id": "ceiling-lights-aliexpress-retro-led-bamboo-woven-086617", "score": 7.0, "score_src": "sheet", "buy": "to price, CE and a lining", "price_ils": null, "why": "DEFAULT: woven bamboo"}
+    ], "note": "the paper lantern: 5.0", "gap": "2 missing", "gap_ref": "data/leads/mediterranean-rooms-gaps-2026-12-04.json#/mediterranean/17"},
+    "runner-rug": {"buyable": "coming-soon", "picks": [], "placeholder": {"spec": "the sheet: 'runner-rug x2, placeholder' (one in the hall, one here)", "sku": null}, "gap": "none: a placeholder, not a gap (FB43)"}
+  },
+  "not_in_sheet": "picture-lights (data/slots/corridor.json) is not named in the Mediterranean sheet",
+  "accent_carriers": {
+    "fibres": "HC: the stool and the ceiling lights (the sheet, section 8)"
+  }
+}

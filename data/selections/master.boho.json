@@ -1,0 +1,140 @@
+{
+  "room": "master",
+  "style": "boho",
+  "frames": ["MB0-B", "MB1-B"],
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: all four styles); this is the sheet's BOHO-R2, including the registration in its section 10. Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. As in living-room.boho.json: the status field is shared by all styles",
+  "source": "docs/proposals/boho-rooms-stage1-2026-12-04.md section 4 (4.1 picks, 4.2 accents, 4.3 scene brief, 4.4 gaps)",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/boho.md 1.0",
+  "gaps": "data/leads/boho-rooms-gaps-2026-12-04.json, rooms.master; gap_ref is a JSON pointer to the row",
+  "camera": "MB0-B (-0.70, 21.05, 1.05), yaw 0, 24 mm, a symmetric front view. MB1-B (1.60, 21.20, 1.05), yaw 33.7, a close-up on click. Full scene brief: the sheet, section 4.3",
+  "scores": "score = the sheet's boho score (= card style_scores.boho of 2026-12-04); the reed blind's 8.0 is sourcing's first estimate. No retail price is approved (rule h.10); costs and margins are in the cards and data/economics/products.json",
+  "caveat": "the sheet opened no image: colour was judged from the card text and the SKU names, and the HEX in the cards are estimates. Every default is conditional on reading its image before the plate, as in the living room",
+  "buyable_legend": {
+    "yes": "a price that does not lose money and gives 40% or more (a row in data/economics/products.json, or the sum in the card notes)",
+    "yes-low": "does not lose money but is under 40%: the VR1 exception, like most of what warm-modern sells today",
+    "yes-high": "'expensive vs the market' (h.13)",
+    "ws": "the same listing is already sold in warm-modern, in another tone or the same",
+    "check": "listing, supplier price and shipping to Israel exist, but no economics row yet; checked at 0 tokens before the plate, and what fails leaves the slot",
+    "no": "loses money, express only, or sold out",
+    "PR1 / CE / EN 71 / EN 13120 / IP44": "an open rights or standard gate",
+    "placeholder": "'coming soon' rug from text (FB43): no SKU, no price, no buy",
+    "values": "one per pick, in the picks' order; several codes in one value are joined with ', '; [] = empty slot (a gap)"
+  },
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "budget": "expected 5,320, ceiling 6,650 (sheet section 9; the sample wheel is the throw). The house ceiling 41,500 opens only after approval 3 of the boho living room (FB50)",
+  "hero_render": {"blocked_by": [], "curtains": "the sheet: the reed blind blocks the hero (the light stripes, Bible chapter 7). FB48 (2026-12-04) prices the reed blind pair and closes BOHO-Q1, so the curtain no longer blocks MB0-B, subject to the size reading in slots.curtains.fb48 (to confirm in the clay)"},
+  "counts": "21 boho slots: 18 with a card, 8 of them with 3 options, 2 empty (floor-lamp, bedside-carafe), 1 placeholder (rug)",
+  "slots": {
+    "bedding": {"role": "the hero", "axis": "texture, with two plain options", "picks": [
+      {"card_id": "bedding-aliexpress-boho-3d-tufted-cut-500672", "option": {"color": "Khaki", "size": "Queen"}, "score": 8.0, "why": "DEFAULT: tufting in arches and stripes"},
+      {"card_id": "bedding-cj-washed-linen-natural-set", "option": {"color": "Natural Linen"}, "score": 7.5, "why": "washed linen"},
+      {"card_id": "bedding-cj-cotton-linen-gauze-cover-natural-220x240", "score": 7.5, "why": "gauze"}
+    ], "buyable": ["yes-low", "yes, ws", "yes (43%)"], "note": "the Queen 228 is tucked under the mattress", "gap": "none"},
+    "pillowcases": {"axis": "tone", "picks": [
+      {"card_id": "pillowcases-aliexpress-french-flax-linen-envelope-50x70", "option": {"color": "rust"}, "score": 8.0, "why": "DEFAULT: French flax envelope in rust"},
+      {"card_id": "pillowcases-cj-pure-linen-envelope-pair-48x74", "option": {"color": "Light Khaki"}, "score": 7.0, "why": "pure linen envelope in light khaki"},
+      {"card_id": "pillowcases-cj-linen-pair-coconut-button", "score": 7.0, "why": "coconut buttons"}
+    ], "buyable": ["check", "yes-low, ws", "yes-low"], "gap": "none"},
+    "cushions": {"axis": "pattern and texture", "picks": [
+      {"card_id": "cushions-cj-handwoven-wool-kilim-45", "option": {"color": "R: rust, olive and cream"}, "score": 8.0, "why": "DEFAULT: a woven wool kilim: the small pattern, and both accents in one cushion"},
+      {"card_id": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master", "option": {"color": "olive green"}, "score": 8.5, "why": "olive lumbar"},
+      {"card_id": "cushions-cj-washed-cotton-frayed", "option": {"color": "Rust Orange"}, "score": 8.0, "why": "washed cotton in rust orange"}
+    ], "buyable": ["check (above the range)", "check", "yes-low"], "note": "the arch cushion cushions-aliexpress-loop-tufted-half-arch-rust (7.5) was not picked: its mustard is a third accent next to the olive", "gap": "none"},
+    "throw": {"sample_slot": true, "axis": "tone", "picks": [
+      {"card_id": "bedspread-cj-waffle-gauze-fringe-150x200", "option": {"color": "Green"}, "score": 8.0, "why": "DEFAULT: 'the olive throw'"},
+      {"card_id": "sofa-cover-cj-cotton-muslin-fringe", "option": {"color": "Clay"}, "score": 8.0, "why": "muslin in clay"},
+      {"card_id": "throw-cj-cotton-gauze-fringe-200x230-linen", "score": 8.0, "why": "gauze in sand"}
+    ], "buyable": ["yes", "yes-low", "check"], "note": "Green and Clay were already photographed in warm-modern", "gap": "none"},
+    "framed-art": {"where": "inside the painted arch", "slot_note": "a woven decoration in this slot, to register (sheet section 10)", "axis": "shape", "picks": [
+      {"card_id": "wall-decor-aliexpress-woven-seagrass-leaf-662874", "score": 8.0, "why": "DEFAULT: seagrass leaves"},
+      {"card_id": "wall-decor-cj-braided-corn-husk-round-40", "score": 7.5, "why": "braided corn husk"},
+      {"card_id": "wall-decor-cj-water-hyacinth-round-38", "score": 8.0, "why": "water hyacinth"}
+    ], "buyable": ["check", "check", "yes"], "note": "a woven decoration and not a print, so no PR1. No macrame: the magazine holder is the frame's macrame", "gap": "none"},
+    "bedside-sconces": {"role": "pair", "lighting": true, "axis": "shape", "picks": [
+      {"card_id": "wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943", "score": 7.5, "why": "DEFAULT: 'a pair of bamboo balls'"},
+      {"card_id": "kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685", "score": 7.5, "why": "bamboo ball with a plug"},
+      {"card_id": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640", "score": 8.0, "why": "hand-woven rattan"}
+    ], "buyable": ["check (CE)", "check (CE)", "check (CE)"], "gap": "none"},
+    "curtains": {"axis": "texture", "blocks_hero": "per the sheet; see fb48", "picks": [
+      {"card_id": "curtains-aliexpress-natural-reed-roller-blind", "score": 8.0, "why": "DEFAULT: the reed blind (sourcing's estimate; the card was being written on the sheet's day)"},
+      {"card_id": "curtains-decorel-bamboo-roll-pecan", "score": 7.5, "why": "bamboo roll in pecan, 150x160"},
+      {"card_id": "pool-cj-linen-look-tassel-curtain", "score": 7.5, "why": "oat with tassels"}
+    ], "buyable": ["yes (FB48, the 90x250 pair; see fb48)", "check", "yes-low"], "buy_sheet": "the sheet's values: 'check (size 150)', 'check', 'yes-low'; the default's value is updated by FB48 only", "fb48": "FB48 (2026-12-04): the 90x250 blind is sold as a pair at about ₪1,099, a 40% margin (card notes: 40% at ₪1,099 for the pair). The window W-master (house plan) is 150 wide, sill 0.75, head 2.70, so 195 high. The priced pair is 180 wide: it fits as an outside mount with about 15 cm a side, and its 250 drop is 55 longer than the opening (in the hero it is rolled to half). A closer fit on the same card is 2 x 80x200 (SKU 12000059845228739), which has no 40% price yet. To confirm in the clay. Cord lift: fine here, not in the kids' rooms", "deliberate": "v3 has no stripes: a variant that changes the light, the customer's choice; the hero is rendered with the reeds", "gap": "the gap row (reed blind for the 150 window) is answered by FB48 if the size reading holds", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/master/0"},
+    "rug": {"frame": "MB1-B", "picks": [
+      {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: a Berber or kilim 200x300, sand and rust, from text"},
+      {"card_id": "rug-ikea-lohals-jute-200x300", "score": 7.0, "why": "plain jute"}
+    ], "buyable": ["placeholder", "check"], "gap": "none: the placeholder waits for partners (FB43)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/master/7"},
+    "planter": {"axis": "shape and size", "picks": [
+      {"card_id": "zendrop-2784524", "score": 8.0, "why": "DEFAULT: seagrass belly 45x36"},
+      {"card_id": "planter-zendrop-seagrass-belly-38x34", "score": 8.0, "why": "seagrass belly 38x34"},
+      {"card_id": "planter-aliexpress-nordic-style-natural-seagrass-839727", "score": 7.0, "why": "natural seagrass"}
+    ], "buyable": ["yes-low", "check", "check"], "gap": "none"},
+    "pendant": {"where": "transit", "lighting": true, "picks": [
+      {"card_id": "pendant-aliexpress-handwoven-bamboo-wave-pendant", "score": 8.0, "why": "DEFAULT: bamboo wave"},
+      {"card_id": "pendant-aliexpress-rustic-woven-pendant-light-200914", "score": 8.0, "why": "rustic rattan"}
+    ], "buyable": ["check", "check"], "gap": "none"},
+    "nightstand-tray": {"picks": [
+      {"card_id": "nightstand-tray-aliexpress-acacia-rect-tray-30x20", "score": 7.5, "why": "DEFAULT: acacia rectangle"},
+      {"card_id": "pool-cj-acacia-notched-corner-tray-30x20", "score": 7.0, "why": "acacia with notched corners"}
+    ], "buyable": ["check", "check"], "gap": "a third tray", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/master/6"},
+    "nightstand-vase": {"axis": "tone", "picks": [
+      {"card_id": "nightstand-vase-cj-unglazed-white-amphora-26", "score": 7.0, "why": "DEFAULT: unglazed white amphora"},
+      {"card_id": "nightstand-vase-cj-wabi-stoneware-flared-23", "score": 7.0, "why": "flared wabi stoneware"}
+    ], "buyable": ["yes, ws", "check"], "gap": "none"},
+    "sill-vase": {"filler": "a stem", "picks": [
+      {"card_id": "vase-cj-coarse-sand-white-tall", "score": 7.0, "why": "DEFAULT: coarse sand-white, tall"},
+      {"card_id": "vase-cj-textured-white-stoneware", "score": 7.0, "why": "textured white stoneware"}
+    ], "buyable": ["yes-low, ws", "yes-low, ws"], "gap": "none"},
+    "trinket-dish": {"note": "small", "picks": [
+      {"card_id": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5", "option": {"style": "Style B"}, "score": 7.0, "why": "DEFAULT: raw rim dish, Style B"}
+    ], "buyable": ["check"], "gap": "none"},
+    "candle-holders": {"picks": [
+      {"card_id": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze", "score": 7.0, "why": "DEFAULT: aged brass chamberstick, the only brass in the frame"}
+    ], "buyable": ["check"], "gap": "a pair of brass candle holders", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/master/3"},
+    "basket": {"picks": [
+      {"card_id": "basket-aliexpress-plant-basket-handles-wicker-464380", "score": 7.0, "why": "DEFAULT: wicker with handles"}
+    ], "buyable": ["check (stock 5)"], "gap": "a second basket", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/master/5"},
+    "magazine-holder": {"slot_note": "to register for boho (sheet section 10)", "picks": [
+      {"card_id": "magazine-holder-aliexpress-macrame-x-frame-rack-547915", "score": 7.5, "why": "DEFAULT: macrame on an X frame, the frame's macrame"}
+    ], "buyable": ["check"], "gap": "a woven or leather magazine basket", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/master/4"},
+    "bench-throw": {"frame": "MB1-B", "slot_note": "to register for boho (sheet section 10)", "picks": [
+      {"card_id": "bedspread-cj-muslin-blanket-beige-150x200", "score": 7.5, "why": "DEFAULT: beige muslin"},
+      {"card_id": "throw-cj-waffle-blanket-200x230-beige", "score": 7.0, "why": "beige waffle"}
+    ], "buyable": ["yes", "yes-low"], "note": "no turmeric: with the olive and the rust it would be a third accent in the frame", "gap": "none"},
+    "bench-basket": {"frame": "MB1-B", "slot_note": "to register for boho (sheet section 10)", "picks": [
+      {"card_id": "bench-basket-cj-two-tone-rope-jute-white-30", "score": 7.0, "why": "DEFAULT: two-tone rope and jute"},
+      {"card_id": "basket-cj-jute-rope-cylinder", "score": 7.5, "why": "jute rope cylinder"}
+    ], "buyable": ["yes-low, ws", "yes-low"], "gap": "none"},
+    "floor-lamp": {"frame": "MB1-B", "lighting": true, "picks": [], "buyable": [], "gap": "EMPTY: a floor lamp (the living room's gap)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/master/1"},
+    "bedside-carafe": {"picks": [], "buyable": [], "gap": "EMPTY: a carafe; glass is out", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/master/2"}
+  },
+  "not_in_style": {
+    "framed-art-2": "the painted arch rises to 1.90, and a shelf at 1.46 would cut it",
+    "shelf-vase-left": "as framed-art-2",
+    "shelf-vase-right": "as framed-art-2",
+    "wall-shelf": "as framed-art-2"
+  },
+  "fixed_plan_b": "not sold: a low oiled wood bed, mango nightstands with rounded corners, and a mango bench at the bed foot in MB1",
+  "to_register": "sheet section 10, approved with FB50 and not done here: the painted arch in place of the panelling and the shelf; a woven decoration in the framed-art slot; magazine-holder, bench-throw and bench-basket move to boho; framed-art-2 and the shelf vases are not in boho",
+  "accent_carriers": {
+    "rust_or_terracotta": "the painted arch (shell) and the rug (placeholder) in every combination; in the defaults also the kilim cushion and the pillowcases",
+    "olive": "the plant in the planter and the stem in the sill vase (filler) in every combination; in the default also the throw",
+    "ochre": "not in the frame",
+    "fibres_MB0": "the decoration in the arch, the two lamps, the planter, the basket and the magazine holder: exactly 6. The reed blind is not counted, as in the living room",
+    "macrame": "the magazine holder",
+    "brass": "the candle holder",
+    "patterns": "the rug (large), the tufting in the duvet (medium), the kilim in the cushion (small)"
+  },
+  "scene": {
+    "architecture": "a faded terracotta arch painted in lime behind the bed (#C98A68, L about 60), the bed's width plus 20, up to 1.90 (to register, in place of the panelling and the shelf). Old pine boards #9A7454. Beams. A casement window with 4-6 panes and a wooden board on the sill",
+    "light": "16:00, the sun enters (compass 220). The reed blind rolled to half: soft stripes 4-8 cm wide cross the duvet and the rug, and leaf shadows on the plaster. The bamboo lamps are on at 2,700K, and only the sun casts a shadow",
+    "hero_moment": "the stripes crossing the tufted duvet under the painted arch, with the seagrass leaves inside the arch above the bed",
+    "placement": "the duvet folded back by a third. Two sleeping pillows in their cases, the kilim cushion in front of them in the middle. The olive throw on the right foot corner, falling to the floor. On each nightstand an odd group: tray, vase and candle holder on the left; tray, dish and carafe (once found) on the right"
+  }
+}

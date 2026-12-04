@@ -1,0 +1,136 @@
+{
+  "room": "dining-room",
+  "style": "modern-country",
+  "frames": ["D1", "D2"],
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: all four styles). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. As in living-room.modern-country.json: the status field is shared by all styles",
+  "source": "docs/proposals/modern-country-rooms-stage1-2026-12-04.md section 5 (D1, D2); house rules section 2",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/modern-country.md 1.0",
+  "gaps": "data/leads/modern-country-rooms-gaps-2026-12-04.json, rooms.dining-room; gap_ref is a JSON pointer to the row",
+  "camera": "D1 (2.80, 3.80, 1.10), yaw -56, 24 mm; D2 yaw -91. Full scene brief: the sheet, section 5",
+  "scores": "score = the sheet's modern-country score (= card style_scores.modern-country of 2026-12-04). No retail price is approved (rule h.10); costs and margins are in the cards and data/economics/products.json",
+  "buyable_legend": {
+    "yes": "active listing with shipping to Israel and a cost in the card, and a margin of 40% or more in the card, or already sold in warm-modern",
+    "yes*": "shipping and cost exist, but the Israeli price is not set yet (h.10)",
+    "cond": "one condition, written in buy_note: margin under 40% without loss (VR1 exception, flagged), CE, EN 71 or EN 13120, a specific SKU, photos, or a draft AE card",
+    "PR1": "a print: sold only after written rights; rendered in the set's frame (thin oak, ivory mat)",
+    "placeholder": "'coming soon' rug from text (FB43): no SKU, no price, no buy",
+    "values": "one per pick, in the picks' order; [] = empty slot (a gap)"
+  },
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "budget": "expected 9,560, ceiling 11,950 (sheet section 12). The house ceiling 71,890 opens only after approval 3 of the modern-country living room (FB50)",
+  "hero_render": {"blocked_by": [], "note": "nothing blocks D1 or D2"},
+  "counts": "19 sold products (about 13 in D1 and 6 in D2) and 2 'coming soon' rugs; 4 empty slots (floor-vase, utensil-crock, canisters, serving-boards)",
+  "open_question": "sheet section 13, question 2 (animals in the kids' prints) is not answered in FB50. The rooster engraving stays as framed-art v2, as written; per the sheet it leaves the kitchen if animals move to the kids' prints",
+  "slots": {
+    "dining-pendant": {"role": "the hero of D1", "lighting": true, "picks": [
+      {"card_id": "dining-pendant-aliexpress-pleated-cone-shade-41", "score": 7.0, "why": "DEFAULT: pleated shade in ivory"}
+    ], "buyable": ["yes"], "buy_note": "41%, with the kit", "gap": "lighting (2 missing): a pleated empire 45-55 on a brass canopy, CE. The living room's pumpkin lantern is out: it loses money on freight (FB43)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/dining-room/0"},
+    "kitchen-sconce": {"frame": "D2", "lighting": true, "axis": "shape", "picks": [
+      {"card_id": "accent-sconces-aliexpress-scalloped-white-ceramic-flower-wall-sconce-on", "score": 7.0, "why": "DEFAULT: scalloped ceramic flower"},
+      {"card_id": "kitchen-sconce-aliexpress-ceramic-brass-arm-036025", "score": 7.0, "why": "ceramic on a brass arm"},
+      {"card_id": "kitchen-sconce-aliexpress-ceramic-brass-gooseneck-434249", "score": 7.0, "why": "ceramic on a brass gooseneck"}
+    ], "buyable": ["yes", "cond", "cond"], "buy_note": "CE in all three; margins about 43%, 26%, 11%", "gap": "none"},
+    "table-runner": {"axis": "colour and fringe", "picks": [
+      {"card_id": "table-runner-aliexpress-french-linen-stonewash-40x140", "option": {"color": "sage"}, "score": 8.0, "why": "DEFAULT: washed French linen in sage"},
+      {"card_id": "table-runner-cj-linen-look-sage-fringe", "score": 7.5, "why": "fringed sage"},
+      {"card_id": "table-runner-aliexpress-french-linen-stonewash-40x140", "option": {"color": "linen"}, "score": 8.0, "why": "the same French card in linen"}
+    ], "buyable": ["yes", "yes", "yes"], "buy_note": "the sheet gives one value for the row: 'yes (sold in warm-modern, in caramel)'", "note": "the same family as the living room, on purpose: sage repeats in the open space. Check the 180 length in the SKU", "gap": "none"},
+    "centerpiece-vase": {"axis": "shape", "filler": "one bouquet", "picks": [
+      {"card_id": "sill-vase-cj-cream-fluted-column-25", "score": 7.5, "why": "DEFAULT: the Bible's 'fluted column jar in cream'"},
+      {"card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009", "score": 7.5, "why": "combed clay"},
+      {"card_id": "vase-cj-french-matte-white-35", "score": 7.0, "why": "matte white"}
+    ], "buyable": ["yes", "yes*", "yes*"], "gap": "none"},
+    "candle-holders": {"axis": "material", "filler": "lit taper candles", "picks": [
+      {"card_id": "candle-holders-cj-turned-wood-pedestal-15", "score": 7.5, "why": "DEFAULT: turned wood"},
+      {"card_id": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze", "score": 7.5, "why": "brass with a handle"},
+      {"card_id": "candle-holders-cj-ceramic-chamberstick-beige-pair", "score": 8.0, "why": "ceramic chamberstick"}
+    ], "buyable": ["yes*", "cond", "yes*"], "buy_note": "v2: a new AE card, to price", "deliberate": "default at 7.5, not 8.0: the 8.0 is the living room's default and is seen through the opening (M0x)", "gap": "none"},
+    "curtains": {"axis": "shape", "hardware": "brass rod with rings", "picks": [
+      {"card_id": "curtains-aliexpress-linen-blend-s-fold-180502", "score": 7.5, "why": "DEFAULT: linen blend, S-fold"},
+      {"card_id": "curtains-aliexpress-natural-linen-s-fold-613202", "score": 7.0, "why": "natural linen, S-fold"},
+      {"card_id": "curtains-cj-japanese-linen-half-shade", "score": 7.0, "why": "cafe curtain"}
+    ], "buyable": ["yes", "yes*", "yes*"], "gap": "none"},
+    "bench-pad": {"axis": "detail", "picks": [
+      {"card_id": "bench-pad-aliexpress-linen-look-flat-cushion-130x35x3", "option": {"color": "sage"}, "score": 7.0, "why": "DEFAULT: flat pad in sage"},
+      {"card_id": "bench-pad-aliexpress-double-piping-cushion-130x35x5", "score": 7.0, "why": "piping"}
+    ], "buyable": ["yes*", "cond"], "buy_note": "v2: margin", "gap": "ticking (the Bible's)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/dining-room/5"},
+    "framed-art": {"axis": "subject", "picks": [
+      {"card_id": "framed-art-aliexpress-misty-landscape-386242-work", "score": 8.0, "why": "DEFAULT: still life"},
+      {"card_id": "framed-art-aliexpress-retro-farmhouse-chicken-botanical-333603", "score": 7.5, "why": "rooster engraving (the Bible's one animal in an engraving, kitchen only, 9.3)"},
+      {"card_id": "framed-art-aliexpress-vintage-sketch-885707-work", "score": 7.5, "why": "botanical sketch"}
+    ], "buyable": ["PR1", "PR1", "PR1"], "note": "v2 leaves if, in question 2, the animal moves to the kids' prints (see open_question)", "gap": "none"},
+    "open-shelf-ceramics": {"picks": [
+      {"card_id": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar", "score": 7.0, "why": "DEFAULT: jug and jar"}
+    ], "buyable": ["yes"], "buy_note": "sold in warm-modern", "gap": "2 missing: a jug in sage glaze (LK1)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/dining-room/2"},
+    "tableware-set": {"where": "on the open shelf", "picks": [
+      {"card_id": "tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525", "score": 7.5, "why": "DEFAULT: ribbed stoneware"},
+      {"card_id": "tableware-set-cj-speckled-oat-stoneware-bowl-13", "score": 7.0, "why": "speckled oat stoneware"}
+    ], "buyable": ["yes", "yes*"], "gap": "none"},
+    "mug-set": {"axis": "speckled against smooth cream", "picks": [
+      {"card_id": "mug-set-cj-speckled-stoneware-mug-raw-rim-set3", "score": 7.0, "why": "DEFAULT: speckled with a raw rim"},
+      {"card_id": "mug-set-cj-cream-matte-breakfast-cup", "score": 7.0, "why": "smooth matte cream"}
+    ], "buyable": ["yes*", "yes*"], "gap": "none"},
+    "bowl": {"axis": "shape", "filler": "pears", "picks": [
+      {"card_id": "bowl-cj-speckled-ivory-wide-bowl-21", "score": 8.0, "why": "DEFAULT: speckled ivory, wide"},
+      {"card_id": "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23", "score": 7.0, "why": "ribbed with a raw rim"},
+      {"card_id": "bowl-cj-glutinous-white-belly-bowl-21", "score": 7.0, "why": "white belly"}
+    ], "buyable": ["yes*", "yes*", "yes"], "gap": "none"},
+    "condiment-set": {"picks": [
+      {"set_id": "A", "items": ["condiment-set-cj-rubberwood-mill-pair-6in", "condiment-set-cj-kiln-stoneware-oil-cruet-trio"], "option": {"cruet_sku": "Kiln Baked Green"}, "score": 7.5, "why": "DEFAULT: the mill pair with the cruet trio in Kiln Baked Green"},
+      {"card_id": "zendrop-2862243", "score": 7.0, "why": "the zendrop mills"}
+    ], "buyable": ["yes", "yes*"], "buy_note": "the default is sold in warm-modern (the cruet in white)", "note": "the green cruet is a sage carrier", "gap": "none"},
+    "cutting-boards": {"where": "leaning on the splashback", "picks": [
+      {"card_id": "cutting-boards-aliexpress-2pcs-1pc-wooden-cutting-280363", "score": 7.0, "why": "DEFAULT: wooden boards"},
+      {"card_id": "cutting-boards-cj-acacia-paddle-pair-43-35", "score": 7.0, "why": "acacia paddle pair"}
+    ], "buyable": ["yes", "yes*"], "gap": "none"},
+    "paper-towel-holder": {"picks": [
+      {"card_id": "paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand", "score": 7.0, "why": "DEFAULT: solid wood stand"}
+    ], "buyable": ["yes"], "note": "the CJ beech (6.5) is out: no shipping to Israel", "gap": "none"},
+    "tea-towel": {"axis": "texture", "picks": [
+      {"card_id": "tea-towel-aliexpress-pure-linen-towel-38x55", "option": {"color": "sage"}, "score": 7.5, "why": "DEFAULT: pure linen in sage, the sage carrier on the oven handle"},
+      {"card_id": "tea-towel-cj-waffle-cotton-beige-45x65-pair", "score": 7.0, "why": "beige cotton waffle"},
+      {"card_id": "zendrop-2659597", "option": {"color": "White"}, "score": 7.0, "why": "the White SKU only (sourcing's estimate of 8 was lowered)"}
+    ], "buyable": ["yes", "yes*", "yes*"], "gap": "none"},
+    "sink-set": {"picks": [
+      {"set_id": "A", "items": ["soap-dispenser-cj-matte-ceramic-cream-black-pump", "key-tray-cj-oval-solid-wood-tray-20x12"], "score": 7.0, "why": "DEFAULT: cream ceramic pump on the oval wood tray"}
+    ], "buyable": ["yes*"], "gap": "a brass pump", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/dining-room/7"},
+    "herb-pots": {"picks": [
+      {"card_id": "herb-pots-cj-fern-print-terracotta-pot-11-pair", "option": {"color": "Sweep Green"}, "score": 7.0, "why": "DEFAULT: terracotta pair; a clay-rose carrier in the material"}
+    ], "buyable": ["cond"], "buy_note": "20%", "gap": "2 missing (the gap file)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/dining-room/9"},
+    "counter-vessel": {"picks": [
+      {"card_id": "vase-cj-textured-white-stoneware", "score": 7.0, "why": "DEFAULT: textured white stoneware"}
+    ], "buyable": ["yes*"], "gap": "a sage jug (as row 12 in the living room)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/dining-room/8"},
+    "dining-rug": {"picks": [
+      {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: flat wool in cream with a faded sage border, 200 x 300"}
+    ], "buyable": ["placeholder"], "gap": "none: a wheel slot for partner rugs (FB43)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/placeholder_rugs_FB43/dining-rug"},
+    "kitchen-runner": {"picks": [
+      {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: a faded wool-cotton ticking runner, 80 x 250"}
+    ], "buyable": ["placeholder"], "gap": "none: a wheel slot for partner rugs (FB43)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/placeholder_rugs_FB43/kitchen-runner"},
+    "floor-vase": {"picks": [], "buyable": [], "gap": "EMPTY: a tall column jar in cream stoneware or terracotta, 45 or more (Israel)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/dining-room/1"},
+    "utensil-crock": {"picks": [], "buyable": [], "gap": "EMPTY: a stoneware crock for the spoons", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/dining-room/3"},
+    "canisters": {"picks": [], "buyable": [], "gap": "EMPTY: three cream canisters with wooden lids", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/dining-room/4"},
+    "serving-boards": {"picks": [], "buyable": [], "gap": "EMPTY: an oak board with a handle", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/dining-room/6"}
+  },
+  "fixed_plan_b": "not sold, not counted (to register in the clay): a honey oak table with a turned leg, a bench, and Shaker ladder-back chairs; the kitchen: Shaker cabinets in sage, an oak worktop and a ceramic sink",
+  "accent_carriers": {
+    "sage": "the Shaker cabinets, the runner in two variants, the tea towel and the cruet",
+    "clay_rose": "the terracotta pots and the still life",
+    "antique_brass": "the tap and the knobs (shell), the sconce arms in v2 and v3, and the curtain rod",
+    "umber": "the frames",
+    "pattern_budget": "the print is the only pattern; the runner, the bench pad and the tea towel are plain"
+  },
+  "scene": {
+    "D1": "the table under the pendant on the left third (u 0.328); the kitchen run in the background of the right half; the small-paned window cut at the left edge, with rain on it",
+    "D2": "the hood on the left third, the coffee niche on the right third (u 0.695); no window in the frame, the light comes from the left",
+    "architecture": "Shaker cabinets in sage #B9BCA8, a honey oak worktop, matte cream tiles 7.5x15; an open oak shelf, a ceramic sink with an exposed front, tap and knobs in satin antique brass; honey beams 14x18",
+    "light": "the pendant at 70% gives a warm pool on the table; the wall sconce at 50% lights the shelf; the taper candles are lit; the window blue-grey",
+    "hero_moment": "the warm pleated shade over the honey oak, against the blue rain in the window",
+    "placement": "the runner along the middle of the table, with the candle holders and the vase on it; the boards lean on the splashback by the hob; the tea towel hangs on the oven handle"
+  }
+}
