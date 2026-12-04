@@ -28,9 +28,9 @@
  ],
  "estimate_tool": "var2_estimate_cost (2026-12-03): nano-banana-2 2K image-to-image 400; (2026-12-04): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error",
- "tokens_total": 2100,
+ "tokens_total": 3300,
  "by_style": {
-  "japandi": 2100,
+  "japandi": 3300,
   "mediterranean": 0,
   "modern-country": 0,
   "boho": 0
@@ -40,10 +40,12 @@
    "1 gate": 400,
    "1 gate (correction from the ch. 12 reserve)": 400,
    "2 plate": 650,
-   "3 hero": 650
+   "3 hero": 650,
+   "4 group edits": 800,
+   "5 sample slot": 400
   }
  },
- "left_of_cap": 21870,
+ "left_of_cap": 20670,
  "jobs": [
   {
    "key": "jap-m0j-gate-ed6-e1-20261203",
@@ -128,11 +130,81 @@
    "input": "hj-input 9ccad1a0 + ed6 c2a8501c, f2ddf870, 46516af0, b45ee27e + stills 76537050, f370f7d6, ffeacc31, 31bb59e9",
    "prompt_file": "scratch m0j/hero/prompts/hj.txt (sha256 b9b2cbd6a4e1a99d...)",
    "forecast": "650 spent this run + 650 + plan 1200+400 = 2900, +25% = 3625 of 5240",
-   "state": "sent",
+   "state": "completed",
    "pid": "059479fa-04c1-41eb-bacd-8a10f8982d25",
    "task_id": "6f08f3e658f583cc75e920b6490342a3",
    "share": "https://www.var2.ai/image/059479fa-04c1-41eb-bacd-8a10f8982d25",
-   "tokens_spent_reported": 650
+   "tokens_spent_reported": 650,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/seedream5p-6f08f3e658f583cc75e920b6490342a3-0-1796377752952-e124880c.png",
+   "created_at": "2026-12-04T09:46:19Z",
+   "verdict": "USED: H-J, first send; the camera and the room kept; the lantern, curtain, jar and branch, the frames (blank), the cushions set A, the throw, the candles, the rug, the floor lamp, the planter and the basket as briefed; to fix: the sofa sheet (cream, over all three seats, draped: E1+E2 edit), the bowl (no foot) and the missing walnut tray (E1+E2 edit), the travertine pair lights up as well as down (code)"
+  },
+  {
+   "key": "jap-m0j-e12-table-sofa-20261204",
+   "date": "2026-12-04",
+   "style": "japandi",
+   "room": "living",
+   "frame": "M0-J hero, table and sofa crop",
+   "stage": "4 group edits",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-04)",
+   "why": "brief ch. 11 E1 (the table: the footed burnt-paulownia bowl, the walnut tray under the plates) and E2 (the sofa cover: Khaki Grey flat sheet over the left and middle seats, R5Q1) as ONE paired edit on one crop (room-wheel 2.3: two items on one surface, 400 for both); text only, no reference image (our bowl and tray stills have no QA pass on record)",
+   "input": "e12 crop b144c4df",
+   "prompt_file": "scratch m0j/hero/prompts/e12.txt (sha256 8d68d31d65b9b954...)",
+   "forecast": "1300 spent this run + 400 + plan 400 (vase 589009) = 2100, +25% = 2625 of 5240",
+   "state": "completed",
+   "pid": "8b353677-dc24-4ae1-b291-46dbb41ce468",
+   "task_id": "c5158557397593a48a271e0cd3b2ccdd",
+   "share": "https://www.var2.ai/image/8b353677-dc24-4ae1-b291-46dbb41ce468",
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-c5158557397593a48a271e0cd3b2ccdd-0-1796377908462-bc043bb4.jpg",
+   "created_at": "2026-12-04T09:51:23Z",
+   "verdict": "PARTLY USED: the walnut tray under the plates (good) and the stone-grey sheet colour; the sheet still covers all three seats and hangs down the front, and the bowl got a clear glass foot ring: one correction edit on this return (e12b)"
+  },
+  {
+   "key": "jap-m0j-e12b-sheet-bowl-20261204",
+   "date": "2026-12-04",
+   "style": "japandi",
+   "room": "living",
+   "frame": "M0-J hero, table and sofa crop",
+   "stage": "4 group edits",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-04)",
+   "why": "the second try of the same edit (the method's limit is two): the sheet only over the left two thirds and not hanging down the front (R5Q1, brief ch. 5), the bowl's foot solid charred wood (it came back as clear glass: no glass in the room, ch. 5); text only",
+   "input": "e12b input bb84b5c9",
+   "prompt_file": "scratch m0j/hero/prompts/e12b.txt (sha256 705279f584afd9d5...)",
+   "forecast": "1700 spent this run + 400 + plan 400 (vase 589009) = 2500, +25% = 3125 of 5240",
+   "state": "completed",
+   "pid": "eafb579f-8548-4640-8514-4c0a98e5f940",
+   "task_id": "563aeee4ba4360b025f7f00f689b8d57",
+   "share": "https://www.var2.ai/image/eafb579f-8548-4640-8514-4c0a98e5f940",
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-563aeee4ba4360b025f7f00f689b8d57-0-1796378042216-3d0b5dd8.jpg",
+   "created_at": "2026-12-04T09:53:32Z",
+   "verdict": "USED: the sheet over the left two thirds only, ending at the seat front (plinth visible), a band over the back; the bowl on a solid charred foot ring; the walnut tray kept; pasted in three whole zones (tools/place_zone_m0j.py: 54 SIFT inliers, residual 0.99 px at x2, tone fit on 506,829 unchanged px); the bowl copper sheen to charcoal in code"
+  },
+  {
+   "key": "jap-m0j-vase-589009-l-20261204",
+   "date": "2026-12-04",
+   "style": "japandi",
+   "room": "living",
+   "frame": "M0-J, the sill-ledge vase crop",
+   "slot": "vase",
+   "stage": "5 sample slot",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-04)",
+   "why": "brief ch. 8: the vase sample slot, option 3 (589009, option L) in context (room-wheel); image 2 = our passed studio still; option 2 (665862 D) NOT sent: its shipping offer for D is still open in step 0 (the card has a shipping row for E only), brief ch. 8: no 400 on it, a wheel of 2",
+   "input": "crop 77c34516 + our still a9ed8ae9",
+   "prompt_file": "scratch m0j/vase/prompts/v589.txt (sha256 8a4dace914fd493e...)",
+   "forecast": "2100 spent this run + 400 = 2500, +25% = 3125 of 5240",
+   "state": "sent",
+   "pid": "9fdec459-dd15-44ff-863c-0c27152d481f",
+   "task_id": "c8d49a63d74569daf3e051a716f568ce",
+   "share": "https://www.var2.ai/image/9fdec459-dd15-44ff-863c-0c27152d481f",
+   "tokens_spent_reported": 400
   }
  ],
  "free_calls": [
@@ -220,9 +292,89 @@
    "call": "var2_request_upload + PUT x7",
    "what": "H-J inputs: the hero input (P-J + the clay products, tools/hero_input_m0j.py; 74b1413c...), ed6 crops right (1700,150,2752,1536; e51415a0...) and centre (780,850,1960,1536; 92da5f21...), and OUR studio stills that passed QA r1: travertine cylinder sconce (7fcfa15c...), style4 jar (f88b1815...), linen S-fold curtain 180502 (71b34f57...), iron plates set2 (541f474d...); pixcheck/pix3 on each still x1: no copy; no supplier image; sha256 checked after the PUT",
    "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_get_image_result x2 (0 tokens)",
+   "what": "H-J: the first check came back waiting, the second completed",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_request_upload + PUT",
+   "what": "E1+E2 input: the H-J crop x 626-1904, y 765-1484 (1278 x 719), Lanczos to 2560 x 1440 (68b2d98c...); sha256 checked; no reference image (text only)",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/b144c4df-bc2e-4fad-95a7-e4e46d806567.png",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_get_image_result x1 (0 tokens)",
+   "what": "E1+E2: completed on the first check",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_request_upload + PUT",
+   "what": "E12b input: the E1+E2 return, Lanczos to 2560 x 1440 (da8b890f...); sha256 checked; text only",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/bb84b5c9-b58e-42ff-8157-883264f778d2.png",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_get_image_result x1 (0 tokens)",
+   "what": "E12b: completed on the first check",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_request_upload + PUT",
+   "what": "the edited hero (H-J + the sconce up-cones removed in code + E12b zones) as JPEG q95 (237b9f73...) for the free grok segment map; sha256 checked",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/67376d6b-d686-45af-8442-3faad8b637d9.jpg",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_create_image grok-imagine-image-2 type segment-map (FREE per var2_list_models: segment-map is free; segment-edit is not used)",
+   "what": "the product masks of the edited hero (as M0-N masks.py)",
+   "idempotency_key": "jap-m0j-seg-hj-20261204",
+   "state": "sending",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "grok segment-map result (0 tokens)",
+   "what": "segment_map_id c1f9e9e2-cc32-4660-b463-3b8054f1af0f, 37 segments, tokens_spent 0",
+   "state": "ready",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_request_upload + PUT x2",
+   "what": "the vase option 589009-l: the default-frame crop x 300-1260, y 700-1240 (from the layers, display), Lanczos to 2560 x 1440 (f42b0534...), and OUR studio still vase-aliexpress-vintage-distressed-clay-vase-589009-l (passed QA r1 and r2 batch 4; pixcheck/pix3 today no copy; 1c363af5...); no supplier image; sha256 checked",
+   "urls": [
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/77c34516-5aee-4b85-83f8-0f7818ee794c.png",
+    "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/a9ed8ae9-1d78-47b8-b074-7e750e9bf61f.jpg"
+   ],
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "style": "japandi",
+   "call": "var2_get_image_result x1 (0 tokens)",
+   "what": "vase 589009-l: completed on the first check",
+   "tokens": 0
   }
  ],
  "left_by_style_cap": {
-  "japandi": 3940
+  "japandi": 2740
  }
 }
