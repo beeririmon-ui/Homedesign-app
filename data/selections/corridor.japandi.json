@@ -1,0 +1,42 @@
+{
+  "room": "corridor",
+  "style": "japandi",
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: 'all four styles'). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. Precedent: data/selections/living-room.japandi.json (FB40) and warm modern after approvals 1-2 (WMP2): picked cards stay 'candidate'; the field is shared by all styles",
+  "source": "docs/proposals/japandi-rooms-stage1-2026-12-04.md section 7 (the rows marked 'corridor', and the second placeholder of 7.3), with sections 9 and 10",
+  "station": "ENT20: the hall and the corridor count as one station, target 14-16. The station's density, spend and accent carriers are in data/selections/hall.japandi.json",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/japandi.md 1.0; JAP1: the whole house at the blue hour",
+  "gaps": "data/leads/japandi-rooms-gaps-2026-12-04.json, array styles.japandi; gap_ref is a JSON pointer to the row; card checks are pointed to as #/card_checks/<i>",
+  "scores": "score = the sheet's japandi score = card style_scores.japandi (2026-12-01 or 2026-12-04; score_src 'sheet'). No retail price is approved (rule ה.10): price_ils null. Card cost is not copied (see the card's price.cost); the sheet's ₪ price and margin are in 'buy'",
+  "buyable_legend": "as in hall.japandi.json: slot 'buyable' = the default's state in the sheet's buy column (FB43): yes, to-price, conditional (condition named), no, coming-soon (placeholder, FB43), fixed, none",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "frames": ["HC-J"],
+  "camera": "HC-J (to register, the clay decides): the corridor from point HX (2.462, 8.15, 1.20), yaw 180. Architecture: a vertical smoked-oak slat screen along the gallery's strip of light (Bible 2.1). Light: the pair of lanterns, dim, never brighter than the bedroom door at the end. The sheet, section 7.3",
+  "fb50": {
+    "spend": "inside the hall-and-corridor station: see hall.japandi.json (forecast 9,200, cap 11,500)"
+  },
+  "counts": "5 rows: 1 full (gallery-stool), 2 partial (gallery-art, ceiling-lights), 1 not used (picture-lights), 1 placeholder (runner-rug)",
+  "density": "the sheet: 3 sold in the corridor",
+  "slots": {
+    "gallery-art": {"role": "'three ink prints'", "buyable": "conditional", "condition": "PR1", "picks": [
+      {"card_id": "gallery-art-cj-black-ink-abstract-wide-mat-40-set3", "score": 7.5, "score_src": "sheet", "buy": "conditional: PR1 (₪749, 27.0%)", "price_ils": null, "why": "DEFAULT: black ink abstracts, wide mat, set of 3"},
+      {"card_id": "framed-art-aliexpress-minimal-geometric-triptych-prints", "score": 7.0, "score_src": "sheet", "buy": "conditional: PR1", "price_ils": null, "why": "minimal geometric triptych"}
+    ], "gap": "not named in the sheet (2 options)"},
+    "ceiling-lights": {"role": "pair", "buyable": "conditional", "condition": "CE", "picks": [
+      {"card_id": "ceiling-lights-cj-silk-pumpkin-lantern-30", "score": 7.5, "score_src": "sheet", "buy": "conditional: CE (₪219, 6.3%)", "price_ils": null, "still": "new", "why": "DEFAULT: the 'silk lanterns 30'"},
+      {"card_id": "ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair", "score": 8.5, "score_src": "sheet", "buy": "conditional: kits (₪279, 44.4%)", "price_ils": null, "why": "the oval paper lantern pair"}
+    ], "rule": "if there is no CE by the render, the paper enters in the same envelope", "card_check": "data/leads/japandi-rooms-gaps-2026-12-04.json#/card_checks/1", "gap": "CE for the silk lanterns", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/5"},
+    "gallery-stool": {"buyable": "conditional", "condition": "the single-unit SKU", "picks": [
+      {"card_id": "gallery-stool-aliexpress-round-solid-wood-stool-875719", "score": 7.5, "score_src": "sheet", "buy": "conditional: the single-unit SKU (the card's SKU, $260, is probably a set; the unit is $43)", "price_ils": null, "still": "new", "why": "DEFAULT: round solid wood, dark wood"},
+      {"card_id": "gallery-stool-aliexpress-solid-wood-stool-office-775105", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "solid wood stool"},
+      {"card_id": "gallery-stool-aliexpress-solid-wood-stool-round-274377", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "round solid wood stool"}
+    ], "card_check": "data/leads/japandi-rooms-gaps-2026-12-04.json#/card_checks/0", "gap": "none"},
+    "picture-lights": {"not_used": true, "buyable": "none", "picks": [], "note": "as in warm modern: black bars in the dark", "gap": "none"},
+    "runner-rug": {"buyable": "coming-soon", "picks": [], "placeholder": {"spec": "flat weave in stone (the house spec, section 1); the second of the station's 'two placeholders' (7.3)", "sku": null}, "gap": "none: a placeholder, not a gap (FB43)"}
+  }
+}

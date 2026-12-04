@@ -1,0 +1,85 @@
+{
+  "room": "hall",
+  "style": "japandi",
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: 'all four styles'). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. Precedent: data/selections/living-room.japandi.json (FB40) and warm modern after approvals 1-2 (WMP2): picked cards stay 'candidate'; the field is shared by all styles",
+  "source": "docs/proposals/japandi-rooms-stage1-2026-12-04.md section 7 (7.1 the hall rows, 7.2 accent carriers, 7.3 scene brief; the corridor rows are in corridor.japandi.json), with sections 0, 1, 8, 9, 10 and 11",
+  "station": "ENT20: the hall and the corridor count as one station, target 14-16. Its corridor half: data/selections/corridor.japandi.json",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/japandi.md 1.0; JAP1: the whole house at the blue hour",
+  "gaps": "data/leads/japandi-rooms-gaps-2026-12-04.json, array styles.japandi; gap_ref is a JSON pointer to the row; card checks are pointed to as #/card_checks/<i>",
+  "scores": "score = the sheet's japandi score = card style_scores.japandi (2026-12-01 or 2026-12-04; score_src 'sheet'). No retail price is approved (rule ה.10): price_ils null. Card cost is not copied (see the card's price.cost); the sheet's ₪ price and margin are in 'buy'",
+  "buyable_legend": "slot 'buyable' = the default's state in the sheet's buy column (FB43): yes = an active listing with Israel shipping and a price in data/economics/products.json that does not lose (under 40% is marked per rule ה.11); to-price = 'yes, to price' or 'to price': listing and Israel shipping on the card, the price set at stage 0 (rule ה.9, 'not approved'); conditional = one open condition, named in 'condition'; no = with the reason; coming-soon = a placeholder with no SKU (FB43); fixed = not sold (plan B); none = no product in the slot (empty on purpose here: ma). Each pick's 'buy' copies the sheet's cell for that option. 'still': ✓ = a studio still of the same SKU from warm modern; new = one of the station's new stills (section 9)",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "frames": ["D0-J", "HT-J"],
+  "camera": "to register, the clay decides: D0-J, the porch and the door, the style's first frame on the site, from point D0 (7.40, 8.15, 1.20), yaw 90; HT-J, the genkan, the products frame, from point HT (3.60, 8.15, 1.20), yaw 90 (HC-J, the corridor, is in corridor.japandi.json). Architecture (Bible 2.1: the genkan, a 0.15 step from honed dark limestone up to the smoked oak; the door in vertical smoked-oak slats with a narrow frosted-glass panel beside it; outside, one pine in a gravel bed; a house people live in (FB6)), the hero moments (D0-J: the frosted panel glowing amber from inside against the blue sky; HT-J: the lantern over the step and the low lamp on the console) and the light (lit: the console lamp, the low one; the travertine cylinder over the bench; the lantern): the sheet, section 7.3. D0-J by FB5: two cheap concepts to the owner first, then a plate",
+  "sample_slot": "key-tray",
+  "hero_render": {"blocked_by": ["table-lamp"], "rule": "the sheet, section 8: the station's one hero-blocking gap; without a low lit lamp HT-J has no 'two lit, one low' (Bible 7)"},
+  "open_owner_question": "the sheet's question 2 (the hall lamp: (a) ask the three AE sellers for CE in writing, recommended; (b) accept 045552, 6.5 with CE, as an exception) is not answered in FB50. Recorded as the sheet: the three lamps conditional on CE, the fallback named",
+  "fb50": {
+    "spend": "SPEND2-HOUSES: the Japandi house cap 51,225 (no living room, no clips) opens only after the owner's approval 3 for the finished Japandi living room (Japandi first); a report at the end of each room; an overrun goes back to the owner and does not move between styles. This station, hall and corridor (sheet section 9, row 7): D0-J, 2 concepts (750), a plate and an edit (1,050); HT-J, a plate, a hero and 2 edits (2,100); HC-J, a plate and a hero (1,300); the key tray in 2 edits (800); 10 new stills; forecast 9,200, cap 11,500. The hall goes last, with the arrival clips (FB19), unless the owner wants the opening frame early"
+  },
+  "counts": "13 rows: 4 full (table-lamp, key-tray, console-vessel, bench-throw), 7 partial (wall-sconce, ceiling-light, wall-hooks, bench-cushion, basket, storage-boxes, umbrella-stand), 1 empty on purpose (framed-art), 1 placeholder (runner-rug)",
+  "density": "the sheet, for the whole station: 11 sold in the hall and 3 in the corridor, 14; plus two placeholders",
+  "to_register": "the genkan, the 110-120 bench and the 0.55 console; the ceiling light in the frame; the cameras D0-J, HT-J and HC-J: entered only after approval 3 (the sheet, section 10)",
+  "slots": {
+    "table-lamp": {"where": "the low console", "axis": "the shape of the base", "buyable": "conditional", "condition": "CE (all three)", "blocks_hero": true, "picks": [
+      {"card_id": "table-lamp-aliexpress-wabi-sabi-retro-ceramic-533166", "score": 7.0, "score_src": "sheet", "buy": "conditional: CE (landed ₪322, 40% of ₪769)", "price_ils": null, "still": "new", "why": "DEFAULT: wabi-sabi ceramic, the station's low lamp"},
+      {"card_id": "table-lamp-aliexpress-chuban-wabi-sabi-ceramic-392322", "score": 7.0, "score_src": "sheet", "buy": "conditional: CE", "price_ils": null, "why": "Chuban wabi-sabi ceramic"},
+      {"card_id": "table-lamp-aliexpress-ceramic-table-lamp-bedside-570257", "score": 7.0, "score_src": "sheet", "buy": "conditional: CE", "price_ils": null, "why": "dark grey clay with a linen shade"}
+    ], "fallback": "desk-lamp-aliexpress-solid-wood-table-lamp-045552 (6.5, CE declared), as a reasoned exception", "note": "the pleated column is a copy (4.0)", "gap": "the blocking gap: a low table lamp with CE", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/0"},
+    "wall-sconce": {"axis": "material", "buyable": "to-price", "picks": [
+      {"card_id": "wall-sconce-aliexpress-travertine-walnut-cylinder-332886-hall", "score": 7.0, "score_src": "sheet", "buy": "yes, to price (CE declared)", "price_ils": null, "still": "new", "why": "DEFAULT: a travertine cylinder on walnut, over the bench"},
+      {"card_id": "wall-sconce-cj-white-fabric-cube-15-hall", "score": 7.0, "score_src": "sheet", "buy": "conditional: CE", "price_ils": null, "why": "white fabric cube"}
+    ], "gap": "CE for the fabric cube", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/5"},
+    "ceiling-light": {"frame": "seen in HT-J", "to_register": true, "buyable": "conditional", "condition": "an E27 kit", "picks": [
+      {"card_id": "ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40", "score": 8.5, "score_src": "sheet", "buy": "conditional: an E27 kit (₪169, 35.4%)", "price_ils": null, "why": "DEFAULT: the house family, over the step; in the genkan it is in the frame"}
+    ], "card_check": "data/leads/japandi-rooms-gaps-2026-12-04.json#/card_checks/1", "gap": "not named in the sheet (one option)"},
+    "key-tray": {"axis": "material: iron, walnut, stone", "sample_slot": true, "buyable": "to-price", "picks": [
+      {"card_id": "key-tray-aliexpress-oval-metal-tray-693779", "option": {"color": "matte black"}, "score": 8.0, "score_src": "sheet", "buy": "yes, to price (landed ₪32, 40% of ₪79)", "price_ils": null, "still": "new", "why": "DEFAULT: the Bible's 'iron tray'"},
+      {"card_id": "key-tray-cj-black-walnut-tray-20x13", "score": 7.5, "score_src": "sheet", "buy": "yes (₪119, 55.4%)", "price_ils": null, "still": "✓", "why": "black walnut"},
+      {"card_id": "key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "travertine"}
+    ], "gap": "none"},
+    "console-vessel": {"axis": "colour", "buyable": "yes", "picks": [
+      {"card_id": "vase-cj-charcoal-carved", "score": 7.5, "score_src": "sheet", "buy": "yes (₪219, 3.8%)", "price_ils": null, "still": "✓", "why": "DEFAULT: carved charcoal"},
+      {"card_id": "vase-cj-textured-white-stoneware", "score": 7.5, "score_src": "sheet", "buy": "yes (₪229, 25.2%)", "price_ils": null, "still": "✓", "why": "textured white stoneware"},
+      {"card_id": "nightstand-vase-cj-wabi-stoneware-flared-23", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "flared stoneware"}
+    ], "filler": "one bare branch", "gap": "none"},
+    "wall-hooks": {"buyable": "to-price", "picks": [
+      {"card_id": "wall-hooks-cj-walnut-block-peg-set-of-4", "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: the 'walnut pegs'"},
+      {"card_id": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4", "score": 7.0, "score_src": "sheet", "buy": "yes (₪59, 12.9%)", "price_ils": null, "why": "raw wood pegs"}
+    ], "note": "always empty", "gap": "not named in the sheet (2 options)"},
+    "bench-throw": {"axis": "colour", "where": "folded straight at the end of the bench", "buyable": "yes", "picks": [
+      {"card_id": "bedspread-cj-muslin-blanket-beige-150x200", "score": 7.5, "score_src": "sheet", "buy": "yes (₪199, 41.4%)", "price_ils": null, "why": "DEFAULT: beige muslin blanket"},
+      {"card_id": "bedspread-cj-six-layer-gauze-quilt", "option": {"color": "Matcha"}, "score": 8.0, "score_src": "sheet", "buy": "yes (₪199, 47.3%)", "price_ils": null, "why": "six-layer gauze in Matcha: then it is the station's one moss item"},
+      {"card_id": "throw-cj-cotton-gauze-fringe-200x230-linen", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "cotton gauze in linen"}
+    ], "gap": "none"},
+    "bench-cushion": {"to_register": true, "buyable": "to-price", "picks": [
+      {"card_id": "bench-cushion-aliexpress-linen-look-flat-cushion-110x35x3", "option": {"color": "stone"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: flat cushion in stone"},
+      {"card_id": "bench-cushion-aliexpress-linen-look-box-cushion-110x35x5", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "box cushion"}
+    ], "note": "the genkan bench is 110-120, so the cushion fits (in warm modern the bench was 80)", "gap": "not named in the sheet (2 options)"},
+    "basket": {"where": "under the bench", "buyable": "to-price", "picks": [
+      {"card_id": "basket-cj-jute-cotton-rope-cylinder-30-hall", "option": {"color": "jute"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓ (through the work room's card)", "why": "DEFAULT: jute-cotton rope cylinder"},
+      {"card_id": "basket-cj-jute-rope-cylinder", "score": 7.5, "score_src": "sheet", "buy": "yes (₪109, 1.6%)", "price_ils": null, "still": "✓", "why": "jute rope cylinder"}
+    ], "gap": "not named in the sheet (2 options)"},
+    "storage-boxes": {"where": "under the console", "buyable": "to-price", "picks": [
+      {"card_id": "shelf-boxes-aliexpress-seagrass-lidded-box-32x22-pair", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: the station's only rush item"}
+    ], "gap": "not named in the sheet (one option)"},
+    "umbrella-stand": {"buyable": "to-price", "picks": [
+      {"card_id": "umbrella-stand-cj-solid-wood-umbrella-bucket-hex-19x49", "option": {"shape": "square", "color": "walnut"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: solid wood bucket, square, in walnut"}
+    ], "gap": "not named in the sheet (one option)"},
+    "framed-art": {"buyable": "none", "picks": [], "empty_by_design": true, "note": "empty on purpose: ma; the wall takes the table lamp's pool", "gap": "none"},
+    "runner-rug": {"buyable": "coming-soon", "picks": [], "placeholder": {"spec": "flat weave in stone (the house spec, section 1)", "sku": null}, "gap": "none: a placeholder, not a gap (FB43)"}
+  },
+  "fixed": "plan B, not sold: a low bench and a low console (0.55) in smoked oak",
+  "accent_carriers": {
+    "ink": "the black tray (or the walnut, and then the ink is in the vessel), the charcoal vessel and the lamp's dark base",
+    "moss": "the pine outside (architecture) and the branch; when the throw is Matcha, it is the one item",
+    "dark_wood": "the pegs, the console, the bench and the door",
+    "paper": "the ceiling lantern and the lamp's shade"
+  }
+}

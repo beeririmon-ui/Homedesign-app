@@ -1,0 +1,89 @@
+{
+  "room": "work",
+  "style": "japandi",
+  "date": "2026-12-04",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-04; recorded after approval 2, no change)",
+  "approved": "FB50 2026-12-04",
+  "approval": "S2-ROOMS = yes (owner, 2026-12-04; docs/studio-rules.md FB50; status/decisions.json S2-ROOMS: 'all four styles'). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Gap sourcing starts (FB50)",
+  "card_status": "NOT changed. Precedent: data/selections/living-room.japandi.json (FB40) and warm modern after approvals 1-2 (WMP2): picked cards stay 'candidate'; the field is shared by all styles",
+  "source": "docs/proposals/japandi-rooms-stage1-2026-12-04.md section 6 (6.1 picks, 6.2 accent carriers, 6.3 scene brief), with sections 0, 1, 8, 9 and 10",
+  "brief": "briefs/four-styles-rooms-stage1-2026-12-04.md",
+  "bible": "docs/design-bible/japandi.md 1.0; JAP1: the whole house at the blue hour",
+  "gaps": "data/leads/japandi-rooms-gaps-2026-12-04.json, array styles.japandi; gap_ref is a JSON pointer to the row",
+  "scores": "score = the sheet's japandi score = card style_scores.japandi (2026-12-01 or 2026-12-04; score_src 'sheet'). No retail price is approved (rule ה.10): price_ils null. Card cost is not copied (see the card's price.cost); the sheet's ₪ price and margin are in 'buy'",
+  "buyable_legend": "slot 'buyable' = the default's state in the sheet's buy column (FB43): yes = an active listing with Israel shipping and a price in data/economics/products.json that does not lose (under 40% is marked per rule ה.11); to-price = 'yes, to price' or 'to price': listing and Israel shipping on the card, the price set at stage 0 (rule ה.9, 'not approved'); conditional = one open condition, named in 'condition'; no = with the reason; coming-soon = a placeholder with no SKU (FB43); fixed = not sold (plan B); none = no product in the slot. Each pick's 'buy' copies the sheet's cell for that option. 'still': ✓ = a studio still of the same SKU from warm modern; new = one of the room's new stills (section 9)",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "frames": ["W0"],
+  "camera": "W0 (-0.825, 9.85, 1.10), yaw 0, 24 mm, u0 0.50, v0 0.46: symmetric and central. Architecture (Bible 2.2: one long smoked-oak desk-shelf wall to wall at 0.74, 0.60 deep, to register; no niche and no arch, those are warm modern's; bare clay plaster over the desk with the print in the centre; the window in the left wall, cut at the edge, u 0-0.136), the hero moment (the long dark desk: the low desk lamp throws a pool on the tray, and to the left the travertine cylinder washes the plaster) and the light (lit: the desk lamp, the low one, and the wall lamp; the window blue): the sheet, section 6.3",
+  "sample_slot": "desk-tray",
+  "fb50": {
+    "spend": "SPEND2-HOUSES: the Japandi house cap 51,225 (no living room, no clips) opens only after the owner's approval 3 for the finished Japandi living room (Japandi first); a report at the end of each room; an overrun goes back to the owner and does not move between styles. This room (sheet section 9, row 6): a plate and a hero; 3 edits; the tray in 2 edits; 4 new stills (the desk lamp, the curtain, the chair throw and the 861163 tray); forecast 4,580, cap 5,725"
+  },
+  "counts": "18 rows: 3 full (wall-sconce, desk-tray, curtains), 11 partial (desk-lamp, bookends, desk-organizer, shelf-boxes, waste-basket, basket, framed-art, and the to-register shelf-object, shelf-vase, desk-dish, chair-throw), 3 empty (pendant, planter, magazine-holder), 1 placeholder (rug)",
+  "density": "the sheet: 14 sold, 13 on the public site (the print is internal)",
+  "to_register": "shelf-object, shelf-vase, desk-dish and chair-throw, and the smoked-oak desk-shelf: entered in data/slots/ only after approval 3 (the sheet, section 10)",
+  "slots": {
+    "desk-lamp": {"role": "the low lamp", "buyable": "conditional", "condition": "CE (landed about ₪320)", "picks": [
+      {"card_id": "table-lamp-aliexpress-ceramic-table-lamp-bedside-570257", "score": 7.0, "score_src": "sheet", "buy": "conditional: CE (landed about ₪320)", "price_ils": null, "still": "new", "why": "DEFAULT: dark grey clay with a linen shade"},
+      {"card_id": "desk-lamp-aliexpress-solid-wood-table-lamp-045552", "score": 6.5, "score_src": "sheet", "buy": "yes, to price (CE declared)", "price_ils": null, "why": "the backup if the seller does not declare CE (then an exception is written, as in the kids' rooms)"}
+    ], "gap": "CE in writing for 570257 (the same seller question as the hall's lamp row, which lists 570257)", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/0"},
+    "wall-sconce": {"axis": "shape", "buyable": "to-price", "picks": [
+      {"card_id": "wall-sconce-aliexpress-travertine-walnut-cylinder-332886-hall", "score": 7.0, "score_src": "sheet", "buy": "yes, to price (CE declared)", "price_ils": null, "why": "DEFAULT: a travertine cylinder on walnut, left of the desk, washing the plaster"},
+      {"card_id": "wall-sconce-aliexpress-telescopic-swing-arm-wall-176890", "score": 7.5, "score_src": "sheet", "buy": "conditional: CE", "price_ils": null, "why": "telescopic swing arm"},
+      {"card_id": "wall-sconce-cj-travertine-cube-updown-12", "score": 7.0, "score_src": "sheet", "buy": "conditional: CE (₪299, 34.2%)", "price_ils": null, "still": "✓", "why": "travertine cube up-down"}
+    ], "gap": "CE for variants 2 and 3", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/5"},
+    "pendant": {"envelope": "diameter 28 or less (D5)", "buyable": "none", "picks": [], "sheet_bracket": {"card_id": "pendant-cj-silk-pumpkin-lantern-30", "score": 7.5, "score_src": "sheet", "buy": "conditional: CE", "note": "the sheet lists it in brackets, not as a pick: 30 is borderline against 28"}, "note": "no lantern of 28 or less with CE; the two lit lamps are enough", "gap": "EMPTY: a small lantern pendant", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/6"},
+    "bookends": {"buyable": "yes", "picks": [
+      {"card_id": "bookends-cj-black-walnut-l-bookend-pair", "score": 7.5, "score_src": "sheet", "buy": "yes (₪79, 11.5%)", "price_ils": null, "still": "✓", "why": "DEFAULT: the Bible's 'walnut bookends'"}
+    ], "note": "the arch and the beech were rejected", "gap": "not named in the sheet (one option)"},
+    "desk-tray": {"axis": "material", "sample_slot": true, "buyable": "to-price", "picks": [
+      {"card_id": "desk-tray-cj-black-walnut-tray-25x16", "score": 8.0, "score_src": "sheet", "buy": "yes, to price (39.7% at ₪119)", "price_ils": null, "still": "mapped (the same listing as the key tray)", "why": "DEFAULT: black walnut, in the desk lamp's pool"},
+      {"card_id": "desk-tray-cj-travertine-organic-tray-24", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓ (vanity-tray)", "why": "travertine organic tray"},
+      {"card_id": "desk-tray-aliexpress-tableware-solid-walnut-wooden-861163", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "solid walnut"}
+    ], "gap": "none"},
+    "desk-organizer": {"buyable": "to-price", "picks": [
+      {"card_id": "desk-organizer-cj-walnut-beech-square-pen-cup-8x11", "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: walnut-beech square pen cup"},
+      {"card_id": "desk-organizer-cj-cave-stone-pen-cup-8x11", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "cave stone pen cup"}
+    ], "gap": "not named in the sheet (2 options)"},
+    "shelf-boxes": {"buyable": "to-price", "picks": [
+      {"card_id": "shelf-boxes-aliexpress-seagrass-lidded-box-32x22-pair", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "DEFAULT: the room's only rush item"}
+    ], "gap": "not named in the sheet (one option)"},
+    "waste-basket": {"buyable": "to-price", "picks": [
+      {"card_id": "waste-basket-aliexpress-washable-kraft-paper-bin-25x40", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: paper"}
+    ], "gap": "not named in the sheet (one option)"},
+    "basket": {"buyable": "to-price", "picks": [
+      {"card_id": "basket-cj-jute-cotton-rope-cylinder-30-work", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: jute-cotton rope cylinder"}
+    ], "gap": "not named in the sheet (one option)"},
+    "framed-art": {"buyable": "conditional", "condition": "PR1", "picks": [
+      {"card_id": "framed-art-aliexpress-japanese-wabi-sabi-tree-176323-work", "score": 8.0, "score_src": "sheet", "buy": "conditional: PR1 (₪49, 8.9%)", "price_ils": null, "why": "DEFAULT: the room's ink, internal only, centred over the desk"}
+    ], "gap": "not named in the sheet (one option)"},
+    "curtains": {"axis": "texture", "buyable": "to-price", "picks": [
+      {"card_id": "curtains-aliexpress-natural-linen-curtains-84-784378", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: natural linen"},
+      {"card_id": "curtains-aliexpress-1pc-japanese-folk-wabi-212463", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "crumpled linen voile"},
+      {"card_id": "curtains-aliexpress-beige-linen-sheer-curtains-554205-work", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "beige linen sheer"}
+    ], "gap": "none"},
+    "shelf-object": {"to_register": true, "buyable": "yes", "picks": [
+      {"card_id": "shelf-object-cj-burnt-paulownia-footed-bowl-23", "score": 8.0, "score_src": "sheet", "buy": "yes (₪79, 8.4%)", "price_ils": null, "still": "✓", "why": "DEFAULT: ink and dark wood"}
+    ], "gap": "not named in the sheet"},
+    "shelf-vase": {"to_register": true, "buyable": "yes", "picks": [
+      {"card_id": "shelf-vase-cj-coarse-sand-white-tall", "score": 7.5, "score_src": "sheet", "buy": "yes (₪229, 8.9%)", "price_ils": null, "still": "✓", "why": "DEFAULT: coarse sand white"}
+    ], "gap": "not named in the sheet"},
+    "desk-dish": {"to_register": true, "buyable": "to-price", "picks": [
+      {"card_id": "desk-dish-aliexpress-retro-raw-rim-dish-8-5", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: raw-rim dish"}
+    ], "gap": "not named in the sheet"},
+    "chair-throw": {"to_register": true, "buyable": "to-price", "picks": [
+      {"card_id": "throw-cj-cotton-gauze-fringe-200x230-linen", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: folded straight on the chair back"}
+    ], "gap": "not named in the sheet"},
+    "rug": {"buyable": "coming-soon", "picks": [], "placeholder": {"spec": "flat weave in stone (the house spec, section 1); 'a rug with an ink block' (Bible 10) when a partner comes", "sku": null}, "gap": "none: a placeholder, not a gap (FB43)"},
+    "planter": {"buyable": "none", "picks": [], "gap": "EMPTY: a pot with a plant in ink (the room has no moss without it)", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/7"},
+    "magazine-holder": {"buyable": "none", "picks": [], "gap": "EMPTY", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/10"}
+  },
+  "fixed": "plan B, not sold: a smoked-oak desk-shelf wall to wall, and a natural-oak chair",
+  "accent_carriers": {
+    "ink": "the paulownia bowl and the bookends' legs in every combination, plus the print (internal)",
+    "moss": "none: a gap (a pot with a plant)",
+    "dark_wood": "the desk-shelf, the tray, the pen cup and the bookends",
+    "paper": "the paper bin, and the desk lamp's linen shade (lit)"
+  }
+}
