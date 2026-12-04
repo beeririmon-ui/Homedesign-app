@@ -1,0 +1,829 @@
+{
+ "id": "japandi-living-room-m0j-wheels-r1-2026-12-04",
+ "room": "living-room",
+ "style": "japandi",
+ "frame": "M0-J",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "base": "../plate-PJ.png",
+ "empty_state": "../plate-PJ-unlit.png",
+ "camera": {
+  "loc": [
+   0.83,
+   4.64,
+   0.8
+  ],
+  "yaw": 15.0,
+  "lens": 24.0,
+  "u0": 0.5,
+  "v0": 0.66,
+  "tilt": 0,
+  "status": "PROPOSAL (clay/clay-m0j.json): for registration after approval 3 (brief ch. 13)"
+ },
+ "compose": "../plate-PJ.png; per layer in z order: shadow (multiply, at shadow_z), then the layer (straight alpha); lights (screen, z 90) times (1 - every alpha)",
+ "status": "M0-J hero (brief scene-japandi-living-room-2026-12-03, FB46). Not QA'd; HD_PUBLIC=0 only.",
+ "method": "clay (tools/clay_m0j.py) -> guides (guide_m0j.py) -> P-J seedream 2K (the clay guide + the gate ed6 for the look) -> H-J seedream 2K (hero_input_m0j.py; refs: ed6 and its crops + 4 of OUR passed studio stills; no supplier image) -> the sconces' up-cones out in code (fix_light_m0j.py) -> E1+E2 and E12b nano 2K on one crop (text only; place_zone_m0j.py) -> grok segment map (0) + masks_m0j.py -> prep_m0j.py (product chroma fixes, plate registration, one grade) -> split_m0j.py (relit base, layers, shadows, lights, shared finish) -> refit_m0j.py (pendant, sconces, planter to their card sizes) -> E3 nano 2K on the platform crop + basket_m0j.py (the basket) -> finalize_m0j.py",
+ "grade": {
+  "file": "tools/prep_m0j.py",
+  "xs": [
+   0.0,
+   4.0,
+   12.0,
+   30.0,
+   50.0,
+   75.0,
+   92.0,
+   100.0
+  ],
+  "ys": [
+   6.5,
+   8.5,
+   14.0,
+   30.5,
+   50.0,
+   75.0,
+   92.0,
+   100.0
+  ],
+  "a_shift": 1.5,
+  "b_shift": 9.0,
+  "weights": "(1 - C/30) in 0.3..1 x smoothstep((L-6)/40) x fade above L 94 x (1 - window)"
+ },
+ "colour_fixes": {
+  "bowl": {
+   "lab_median_before": [
+    6.78,
+    -0.19,
+    1.42
+   ],
+   "chroma_scale": 0.3
+  },
+  "vase (jar body, segment 20)": {
+   "lab_median_before": [
+    4.86,
+    0.02,
+    -3.45
+   ],
+   "chroma_scale": 0.35
+  },
+  "cushion charcoal (segment 12)": {
+   "lab_median_before": [
+    16.36,
+    0.58,
+    -5.31
+   ],
+   "chroma_scale": 0.4
+  }
+ },
+ "layers": [
+  {
+   "slot": "curtains",
+   "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "z": 10,
+   "shadow_z": 9,
+   "default": true,
+   "layer": "layers/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "shadow": "shadows/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "alpha_px": 98167,
+   "shadow_px": 16384,
+   "bbox_px": [
+    624,
+    219,
+    767,
+    1148
+   ],
+   "sold": "yes, to price (brief ch. 5)",
+   "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
+   "note": ""
+  },
+  {
+   "slot": "framed-art",
+   "product": "framed-art-aliexpress-japanese-wabi-sabi-tree-176323",
+   "z": 12,
+   "shadow_z": 11,
+   "default": true,
+   "layer": "layers/framed-art/framed-art-aliexpress-japanese-wabi-sabi-tree-176323.png",
+   "shadow": "shadows/framed-art/framed-art-aliexpress-japanese-wabi-sabi-tree-176323.png",
+   "alpha_px": 112348,
+   "shadow_px": 13129,
+   "bbox_px": [
+    1131,
+    624,
+    1645,
+    859
+   ],
+   "sold": "on condition PR1 (no written rights): the layer is OFF on the public site; blank prints",
+   "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
+   "note": "three thin ink frames 40 x 50 with washi mats and BLANK print areas (the model drew no print; no print layer until written rights, PR1)",
+   "public": false
+  },
+  {
+   "slot": "accent-sconces",
+   "product": "accent-sconces-aliexpress-travertine-cylinder-walnut-choice",
+   "z": 12,
+   "shadow_z": 11,
+   "default": true,
+   "layer": "layers/accent-sconces/accent-sconces-aliexpress-travertine-cylinder-walnut-choice.png",
+   "shadow": "shadows/accent-sconces/accent-sconces-aliexpress-travertine-cylinder-walnut-choice.png",
+   "alpha_px": 6989,
+   "shadow_px": 5961,
+   "bbox_px": [
+    1072,
+    610,
+    1724,
+    722
+   ],
+   "sold": "yes, to price",
+   "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
+   "note": "down light only: the model's upward cones taken out of the hero in code (fix_light_m0j.py); scaled to the card in code (refit-m0j.json), the old footprint filled from the frame round it; scaled to the card in code (refit-m0j.json), the old footprint filled from the frame round it"
+  },
+  {
+   "slot": "vase",
+   "product": "vase-cj-black-matte-stoneware-jar-30-style4",
+   "z": 16,
+   "shadow_z": 15,
+   "default": true,
+   "layer": "layers/vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+   "shadow": "shadows/vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+   "alpha_px": 20696,
+   "shadow_px": 2597,
+   "bbox_px": [
+    536,
+    833,
+    696,
+    1167
+   ],
+   "sold": "yes (ILS 199)",
+   "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
+   "note": "with one bare branch (filler), the same in every option",
+   "wheel": {
+    "slot": "vase",
+    "z": 16,
+    "shadow_z": 15,
+    "default": "vase-cj-black-matte-stoneware-jar-30-style4",
+    "order": [
+     "vase-cj-black-matte-stoneware-jar-30-style4",
+     "vase-aliexpress-vintage-distressed-clay-vase-589009-l"
+    ],
+    "sets": {
+     "vase-cj-black-matte-stoneware-jar-30-style4": {
+      "products": [
+       {
+        "card_id": "vase-cj-black-matte-stoneware-jar-30",
+        "card": "data/products/vase/vase-cj-black-matte-stoneware-jar-30.json",
+        "sku": "style4",
+        "option": {
+         "style": "style4"
+        },
+        "role": "default"
+       }
+      ],
+      "default": true,
+      "studio": "assets/renders/wheel-studio/warm-modern/master/sill-vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+      "layer": "layers/vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+      "shadow": "shadows/vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+      "alpha_px": 20696,
+      "shadow_px": 2597,
+      "bbox_px": [
+       536,
+       833,
+       696,
+       1167
+      ],
+      "source": "the frame's own default layer (unchanged)",
+      "prompt_record": "assets/prompts/styles-hero-2026-12-03/jap-m0j-hero-hj.json",
+      "note": "ink: chroma x 0.35 in code (a navy cast from the window)"
+     },
+     "vase-aliexpress-vintage-distressed-clay-vase-589009-l": {
+      "products": [
+       {
+        "card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+        "card": "data/products/vase/vase-aliexpress-vintage-distressed-clay-vase-589009.json",
+        "sku": "12000058464365845",
+        "option": {
+         "size": "l"
+        },
+        "role": "option"
+       }
+      ],
+      "default": false,
+      "studio": "assets/renders/wheel-studio/warm-modern/master/sill-vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l.png",
+      "layer": "layers/vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l.png",
+      "shadow": "shadows/vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l.png",
+      "alpha_px": 20697,
+      "alpha_255_px": 18548,
+      "shadow_px": 4743,
+      "bbox_px": [
+       536,
+       833,
+       696,
+       1167
+      ],
+      "source": "nano-banana-2 2K edit of the default-frame crop x 300-1260, y 700-1240 with OUR studio still as image 2 (no supplier image), cut in code (tools/vase_option_m0j.py, VASE_COLOUR_RULE=2.5,25, VASE_FILL_FROM_EDIT=1)",
+      "prompt_record": "assets/prompts/styles-hero-2026-12-03/jap-m0j-vase-589009-l.json",
+      "registration": {
+       "matches": 242,
+       "inliers": 150,
+       "residual_px_at_x2": 0.833,
+       "tone_fit": [
+        [
+         0.9835,
+         -1.11
+        ],
+        [
+         0.9932,
+         -0.35
+        ],
+        [
+         0.9983,
+         -3.11
+        ]
+       ]
+      },
+      "rnd2": {
+       "changed_px": 15704,
+       "outside_px": 0
+      },
+      "cut": {
+       "refit": [],
+       "body_bbox": [
+        546,
+        1024,
+        609,
+        1160
+       ],
+       "size_cm": [
+        13.7,
+        29.6
+       ],
+       "card_cm": [
+        15,
+        31
+       ],
+       "px_per_cm_from_default": 4.6,
+       "branch": "the default layer's branch pixels (the same branch in every option, brief ch. 8)",
+       "fill": "the default jar's wider footprint filled with what the edit painted behind the narrower vase (the plaster reveal)"
+      },
+      "colour": {
+       "note": "the cream stays cream on the room side, a cool edge toward the glass; no code colour change"
+      },
+      "note": "buy: on condition (589009 card fields to fill, brief ch. 8); 31 x 15 measured 29.6 x 13.7 cm at the default's 4.6 px/cm (height -4.5 %, inside 5 %: no refit)"
+     }
+    }
+   }
+  },
+  {
+   "slot": "rug",
+   "product": "rug-standin-japandi-stone-flatweave-240x340",
+   "z": 20,
+   "shadow_z": 19,
+   "default": true,
+   "layer": "layers/rug/rug-standin-japandi-stone-flatweave-240x340.png",
+   "shadow": "shadows/rug/rug-standin-japandi-stone-flatweave-240x340.png",
+   "alpha_px": 189307,
+   "shadow_px": 11345,
+   "bbox_px": [
+    223,
+    1352,
+    1813,
+    1530
+   ],
+   "sold": "COMING SOON: a stand-in with no SKU (FB43); no price, no buy; the slot is a wheel",
+   "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
+   "note": "the stand-in rug (flat weave, fine rib, stone grey, no border); the furniture's shadow on it lives in the fixed-furniture shadow (z 34): partner rugs use the same envelope"
+  },
+  {
+   "slot": "floor-lamp",
+   "product": "floor-lamp-aliexpress-wenyun-walnut-tripod-tube-415208",
+   "z": 30,
+   "shadow_z": 29,
+   "default": true,
+   "layer": "layers/floor-lamp/floor-lamp-aliexpress-wenyun-walnut-tripod-tube-415208.png",
+   "shadow": "shadows/floor-lamp/floor-lamp-aliexpress-wenyun-walnut-tripod-tube-415208.png",
+   "alpha_px": 56456,
+   "shadow_px": 22503,
+   "bbox_px": [
+    1915,
+    724,
+    2065,
+    1313
+   ],
+   "sold": "yes, to price; the certificate before the first sale (S2B)",
+   "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
+   "note": ""
+  },
+  {
+   "slot": "planter",
+   "product": "planter-cj-cement-ribbed-belly",
+   "z": 32,
+   "shadow_z": 31,
+   "default": true,
+   "layer": "layers/planter/planter-cj-cement-ribbed-belly.png",
+   "shadow": "shadows/planter/planter-cj-cement-ribbed-belly.png",
+   "alpha_px": 133204,
+   "shadow_px": 64221,
+   "bbox_px": [
+    2314,
+    613,
+    2662,
+    1328
+   ],
+   "sold": "yes (ILS 229)",
+   "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
+   "note": "with the olive (filler); the wall seen between its leaves comes with the layer; scaled to the card in code (refit-m0j.json), the old footprint filled from the frame round it; scaled to the card in code (refit-m0j.json), the old footprint filled from the frame round it"
+  },
+  {
+   "slot": "fixed-furniture",
+   "product": "fixed-furniture-m0j-sofa-table",
+   "z": 40,
+   "shadow_z": 34,
+   "default": true,
+   "layer": "layers/fixed-furniture/fixed-furniture-m0j-sofa-table.png",
+   "shadow": "shadows/fixed-furniture/fixed-furniture-m0j-sofa-table.png",
+   "alpha_px": 206942,
+   "shadow_px": 131059,
+   "bbox_px": [
+    647,
+    1044,
+    1849,
+    1530
+   ],
+   "sold": "NOT sold (plan B): fixed, no dot",
+   "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
+   "note": "the sofa (raw linen, oak plinth) and the oak table (120 x 65 x 38); z 40 ABOVE the rug, its shadow at z 34 (on the rug too: taken out of the rug layer), so any rug sits under them"
+  },
+  {
+   "slot": "sofa-cover",
+   "product": "sofa-cover-cj-washed-linen-flat-sheet-lead-grey-150x230",
+   "z": 50,
+   "shadow_z": 49,
+   "default": true,
+   "layer": "layers/sofa-cover/sofa-cover-cj-washed-linen-flat-sheet-lead-grey-150x230.png",
+   "shadow": "shadows/sofa-cover/sofa-cover-cj-washed-linen-flat-sheet-lead-grey-150x230.png",
+   "alpha_px": 52766,
+   "shadow_px": 37,
+   "bbox_px": [
+    878,
+    1045,
+    1478,
+    1249
+   ],
+   "sold": "yes, to price (option Khaki Grey 150 x 230, CJCS103979026ZA)",
+   "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
+   "note": "over the left and middle seats (R5Q1), from the E12b edit"
+  },
+  {
+   "slot": "cushions",
+   "product": "set-A",
+   "z": 55,
+   "shadow_z": 54,
+   "default": true,
+   "layer": "layers/cushions/set-A.png",
+   "shadow": "shadows/cushions/set-A.png",
+   "alpha_px": 89820,
+   "shadow_px": 5131,
+   "bbox_px": [
+    967,
+    1003,
+    1878,
+    1293
+   ],
+   "sold": "yes: 3 covers to price, the gauze quilt ILS 199",
+   "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
+   "note": "set A: linen 50 (French flax), charcoal 50, moss lumbar 30 x 50, and the beige-khaki gauze quilt folded on the right arm"
+  },
+  {
+   "slot": "basket",
+   "product": "basket-zendrop-seagrass-belly-38x34",
+   "z": 60,
+   "shadow_z": 59,
+   "default": true,
+   "layer": "layers/basket/basket-zendrop-seagrass-belly-38x34.png",
+   "shadow": "shadows/basket/basket-zendrop-seagrass-belly-38x34.png",
+   "alpha_px": 47310,
+   "shadow_px": 23364,
+   "bbox_px": [
+    2225,
+    1128,
+    2491,
+    1370
+   ],
+   "sold": "yes, to price",
+   "source": "E3 (nano-banana-2 2K, text only) on the default-frame crop x 1760-2720, y 900-1440, cut in code (tools/basket_m0j.py): the hero had drawn it squat",
+   "note": "the seagrass belly basket redrawn to its card proportions (E3); the old footprint filled from the edit"
+  },
+  {
+   "slot": "tray",
+   "product": "nightstand-tray-cj-black-walnut-rect-tray",
+   "z": 63,
+   "shadow_z": 62,
+   "default": true,
+   "layer": "layers/tray/nightstand-tray-cj-black-walnut-rect-tray.png",
+   "shadow": "shadows/tray/nightstand-tray-cj-black-walnut-rect-tray.png",
+   "alpha_px": 4805,
+   "shadow_px": 0,
+   "bbox_px": [
+    1121,
+    1232,
+    1344,
+    1280
+   ],
+   "sold": "yes (ILS 89)",
+   "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
+   "note": "from the E1+E2 edit (dark walnut, 25.5 x 16.5)"
+  },
+  {
+   "slot": "candle-holders",
+   "product": "candle-holders-aliexpress-matte-black-iron-pillar-set2",
+   "z": 65,
+   "shadow_z": 64,
+   "default": true,
+   "layer": "layers/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2.png",
+   "shadow": "shadows/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2.png",
+   "alpha_px": 9001,
+   "shadow_px": 1,
+   "bbox_px": [
+    1144,
+    1163,
+    1321,
+    1267
+   ],
+   "sold": "yes (ILS 59)",
+   "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
+   "note": "with two cream pillar candles, lit (filler)"
+  },
+  {
+   "slot": "bowl",
+   "product": "bowl-cj-burnt-paulownia-footed-bowl-23-living",
+   "z": 65,
+   "shadow_z": 64,
+   "default": true,
+   "layer": "layers/bowl/bowl-cj-burnt-paulownia-footed-bowl-23-living.png",
+   "shadow": "shadows/bowl/bowl-cj-burnt-paulownia-footed-bowl-23-living.png",
+   "alpha_px": 9275,
+   "shadow_px": 115,
+   "bbox_px": [
+    798,
+    1183,
+    958,
+    1266
+   ],
+   "sold": "yes, to price (black, CJJT276748901AZ)",
+   "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
+   "note": "the footed black burnt-paulownia bowl, from E12b; its copper sheen taken to charcoal in code (prep_m0j.py)"
+  },
+  {
+   "slot": "pendant",
+   "product": "ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40",
+   "z": 80,
+   "shadow_z": 79,
+   "default": true,
+   "layer": "layers/pendant/ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40.png",
+   "shadow": "shadows/pendant/ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40.png",
+   "alpha_px": 50444,
+   "shadow_px": 8178,
+   "bbox_px": [
+    72,
+    0,
+    560,
+    823
+   ],
+   "sold": "on condition: the E27 kit (step 0)",
+   "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
+   "note": "the flat oval rice-paper lantern, its black cord, and its reflection in the glass (cut with it); scaled to the card in code (refit-m0j.json), the old footprint filled from the frame round it; scaled to the card in code (refit-m0j.json), the old footprint filled from the frame round it"
+  }
+ ],
+ "light": [
+  {
+   "file": "light/ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40.png",
+   "z": 90,
+   "blend": "screen",
+   "lamps": [
+    "pendant"
+   ],
+   "px": 309072,
+   "reach_px": 260
+  },
+  {
+   "file": "light/floor-lamp-aliexpress-wenyun-walnut-tripod-tube-415208.png",
+   "z": 90,
+   "blend": "screen",
+   "lamps": [
+    "floor-lamp"
+   ],
+   "px": 248650,
+   "reach_px": 260
+  },
+  {
+   "file": "light/accent-sconces-aliexpress-travertine-cylinder-walnut-choice.png",
+   "z": 90,
+   "blend": "screen",
+   "lamps": [
+    "accent-sconces"
+   ],
+   "px": 100328,
+   "reach_px": 200
+  },
+  {
+   "file": "light/candles-on-candle-holders-aliexpress-matte-black-iron-pillar-set2.png",
+   "z": 90,
+   "blend": "screen",
+   "lamps": [
+    "candle-holders"
+   ],
+   "px": 449,
+   "reach_px": 110
+  }
+ ],
+ "influence_radius_px": {
+  "curtains": 30,
+  "framed-art": 30,
+  "accent-sconces": 26,
+  "vase": 50,
+  "rug": 40,
+  "floor-lamp": 90,
+  "planter": 170,
+  "fixed-furniture": 150,
+  "sofa-cover": 60,
+  "cushions": 70,
+  "basket": 70,
+  "tray": 30,
+  "candle-holders": 40,
+  "bowl": 40,
+  "pendant": 24
+ },
+ "public_off": [
+  "framed-art (PR1: no written rights; the public frame is default-frame-m0j.png, without it)"
+ ],
+ "empty_slots": [
+  "wall-decor (no card)",
+  "magazine-holder (no card)",
+  "pouf (J2, belongs to M1-J)",
+  "table-runner (moved to M1-J)"
+ ],
+ "not_in_frame": [
+  "wall-sconce (off-frame, not rendered; the armchair is off-frame too)"
+ ],
+ "fillers": [
+  "olive (planter)",
+  "one bare branch (vase)",
+  "two cream pillar candles 7 x 10 and 7 x 14, lit (candle-holders)"
+ ],
+ "files": {
+  "hero": "../hero-HJ.png",
+  "plate": "../plate-PJ.png",
+  "plate_unlit": "../plate-PJ-unlit.png",
+  "default_frame_public": "../default-frame-m0j.png",
+  "default_frame_internal": "../default-frame-m0j-internal.png",
+  "checks": "../checks-m0j.json",
+  "sheet": "../qa-sheet-m0j.jpg",
+  "jobs": "../../../../../prompts/styles-hero-2026-12-03/jobs.json"
+ },
+ "refit": {
+  "file": "refit-m0j.json",
+  "tool": "tools/refit_m0j.py",
+  "rows": [
+   {
+    "slot": "pendant",
+    "segs": [
+     9
+    ],
+    "scale": 0.905,
+    "anchor": [
+     436,
+     671
+    ],
+    "why": "the shade drawn 236 x 128 px against the card 40 x 22 at its depth (3.41 m): 213 x 117 px (clay projection); +11 %",
+    "part_bbox_before": [
+     315,
+     664,
+     557,
+     805
+    ],
+    "part_bbox_after": [
+     327,
+     665,
+     546,
+     792
+    ]
+   },
+   {
+    "slot": "accent-sconces",
+    "segs": [
+     24
+    ],
+    "scale": 0.84,
+    "anchor": [
+     1098,
+     681
+    ],
+    "why": "the left cylinder drawn 70 px against 58.7 px for 16 cm (clay); +19 %; brief ch. 5: larger than the card is a failure",
+    "part_bbox_before": [
+     1075,
+     643,
+     1120,
+     719
+    ],
+    "part_bbox_after": [
+     1079,
+     649,
+     1117,
+     713
+    ]
+   },
+   {
+    "slot": "accent-sconces",
+    "segs": [
+     25
+    ],
+    "scale": 0.866,
+    "anchor": [
+     1695,
+     653
+    ],
+    "why": "the right cylinder drawn 74 px against 64.1 px (clay); +15 %",
+    "part_bbox_before": [
+     1670,
+     613,
+     1721,
+     693
+    ],
+    "part_bbox_after": [
+     1673,
+     618,
+     1718,
+     688
+    ]
+   },
+   {
+    "slot": "planter",
+    "segs": [
+     30,
+     21
+    ],
+    "scale": 0.895,
+    "anchor": [
+     2506,
+     1322
+    ],
+    "why": "the pot drawn 247 px wide against 221 px for 42 cm (clay); +12 %; scaled with its olive about the floor contact",
+    "part_bbox_before": [
+     2317,
+     616,
+     2659,
+     1325
+    ],
+    "part_bbox_after": [
+     2337,
+     690,
+     2643,
+     1325
+    ]
+   }
+  ]
+ },
+ "wheels": {
+  "vase": {
+   "slot": "vase",
+   "z": 16,
+   "shadow_z": 15,
+   "default": "vase-cj-black-matte-stoneware-jar-30-style4",
+   "order": [
+    "vase-cj-black-matte-stoneware-jar-30-style4",
+    "vase-aliexpress-vintage-distressed-clay-vase-589009-l"
+   ],
+   "sets": {
+    "vase-cj-black-matte-stoneware-jar-30-style4": {
+     "products": [
+      {
+       "card_id": "vase-cj-black-matte-stoneware-jar-30",
+       "card": "data/products/vase/vase-cj-black-matte-stoneware-jar-30.json",
+       "sku": "style4",
+       "option": {
+        "style": "style4"
+       },
+       "role": "default"
+      }
+     ],
+     "default": true,
+     "studio": "assets/renders/wheel-studio/warm-modern/master/sill-vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+     "layer": "layers/vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+     "shadow": "shadows/vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+     "alpha_px": 20696,
+     "shadow_px": 2597,
+     "bbox_px": [
+      536,
+      833,
+      696,
+      1167
+     ],
+     "source": "the frame's own default layer (unchanged)",
+     "prompt_record": "assets/prompts/styles-hero-2026-12-03/jap-m0j-hero-hj.json",
+     "note": "ink: chroma x 0.35 in code (a navy cast from the window)"
+    },
+    "vase-aliexpress-vintage-distressed-clay-vase-589009-l": {
+     "products": [
+      {
+       "card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+       "card": "data/products/vase/vase-aliexpress-vintage-distressed-clay-vase-589009.json",
+       "sku": "12000058464365845",
+       "option": {
+        "size": "l"
+       },
+       "role": "option"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/master/sill-vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l.png",
+     "layer": "layers/vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l.png",
+     "shadow": "shadows/vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l.png",
+     "alpha_px": 20697,
+     "alpha_255_px": 18548,
+     "shadow_px": 4743,
+     "bbox_px": [
+      536,
+      833,
+      696,
+      1167
+     ],
+     "source": "nano-banana-2 2K edit of the default-frame crop x 300-1260, y 700-1240 with OUR studio still as image 2 (no supplier image), cut in code (tools/vase_option_m0j.py, VASE_COLOUR_RULE=2.5,25, VASE_FILL_FROM_EDIT=1)",
+     "prompt_record": "assets/prompts/styles-hero-2026-12-03/jap-m0j-vase-589009-l.json",
+     "registration": {
+      "matches": 242,
+      "inliers": 150,
+      "residual_px_at_x2": 0.833,
+      "tone_fit": [
+       [
+        0.9835,
+        -1.11
+       ],
+       [
+        0.9932,
+        -0.35
+       ],
+       [
+        0.9983,
+        -3.11
+       ]
+      ]
+     },
+     "rnd2": {
+      "changed_px": 15704,
+      "outside_px": 0
+     },
+     "cut": {
+      "refit": [],
+      "body_bbox": [
+       546,
+       1024,
+       609,
+       1160
+      ],
+      "size_cm": [
+       13.7,
+       29.6
+      ],
+      "card_cm": [
+       15,
+       31
+      ],
+      "px_per_cm_from_default": 4.6,
+      "branch": "the default layer's branch pixels (the same branch in every option, brief ch. 8)",
+      "fill": "the default jar's wider footprint filled with what the edit painted behind the narrower vase (the plaster reveal)"
+     },
+     "colour": {
+      "note": "the cream stays cream on the room side, a cool edge toward the glass; no code colour change"
+     },
+     "note": "buy: on condition (589009 card fields to fill, brief ch. 8); 31 x 15 measured 29.6 x 13.7 cm at the default's 4.6 px/cm (height -4.5 %, inside 5 %: no refit)"
+    }
+   }
+  }
+ },
+ "wheels_r1": {
+  "date": "2026-12-04",
+  "brief": "briefs/scene-japandi-living-room-2026-12-03.md ch. 8",
+  "status": "not QA'd; HD_PUBLIC=0 only (rule 7)",
+  "previous": "manifest.json",
+  "how": "room-wheel method: nano-banana-2 2K edit of the frame crop with our passed studio still, registered, tone-fitted, cut in code; RND2 0",
+  "lights": "the vase is not a lamp",
+  "grade": "cut from the graded, finished frame (display space), as the frame's layers are baked",
+  "jobs": "assets/prompts/styles-hero-2026-12-03/jobs.json",
+  "qa_sheet": "../vase-wheel-m0j.jpg",
+  "studio": "both stills exist (warm-modern, passed QA r1/r2); 0 new stills",
+  "dropped": [
+   "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862 (option D): not rendered; its shipping offer for D is still open in step 0 (the card's only shipping row is for E); brief ch. 8: no 400 on it until it closes"
+  ],
+  "notes": [
+   "a half wheel (2 options); the third (665862 D) waits for its D shipping offer (brief ch. 8, step 0)",
+   "the rug slot is built as a wheel by frontend-dev (its first tile 'coming soon', 0 tokens, FB43); no rug option rendered here"
+  ]
+ }
+}

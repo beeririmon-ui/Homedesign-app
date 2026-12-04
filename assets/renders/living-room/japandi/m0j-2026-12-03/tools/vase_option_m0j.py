@@ -142,15 +142,27 @@ def main(m0j, edit_p, crop, seg_p, product, card_h, out):
     # the layer: the body + 2 px fringe of the edit, and the default layer's branch
     deflayer = next(L for k_, L, S_ in layers if k_ == "vase")
     defshadow = next(S_ for k_, L, S_ in layers if k_ == "vase")
-    a = cv2.GaussianBlur(SP.dil(body, 2).astype(np.float32), (0, 0), 1.0)
-    a = np.where(SP.dil(body, 1), 1.0, a)
-    rgb = np.clip(np.rint(Efull), 0, 255).astype(np.uint8)
+    # the body with a 1 px edge of the edit (the edit's glass is the older stack's: a wider fringe would outline it), OVER the default
+    # jar's footprint filled with the frame round it (inpainted from the frame without the vase: room-wheel ch. 4 'fill'), and the
+    # default layer's branch on top: the same branch in every option (brief ch. 8)
+    a = cv2.GaussianBlur(SP.dil(body, 1).astype(np.float32), (0, 0), 0.8)
+    a = np.where(body, 1.0, a)
+    rgbE = np.clip(Efull, 0, 255).astype(np.float32) / 255
     br = (deflayer[..., 3] > 0) & ~SP.dil(body0, 2) & (np.arange(h)[:, None] < mouth + 2)
     br |= (deflayer[..., 3] > 0) & SP.dil(branch, 3) & ~SP.dil(body, 2)
     a_br = np.where(br, deflayer[..., 3].astype(np.float32) / 255, 0)
-    rgb = np.where(br[..., None] & (a_br[..., None] > a[..., None]), deflayer[..., :3], rgb)
-    alpha = np.maximum(a, a_br)
-    L8 = np.dstack([rgb, np.rint(np.clip(alpha, 0, 1) * 255).astype(np.uint8)])
+    fill_a = np.where(br, 0, deflayer[..., 3].astype(np.float32) / 255)
+    hole = cv2.dilate((deflayer[..., 3] > 0).astype(np.uint8), np.ones((5, 5), np.uint8))
+    fill = cv2.inpaint(novase, hole, 9, cv2.INPAINT_TELEA).astype(np.float32) / 255
+    if os.environ.get("VASE_FILL_FROM_EDIT"):     # the edit painted what is behind the narrower vase (the plaster reveal): use it
+        fill = rgbE.copy()
+    pm = rgbE * a[..., None] + fill * (fill_a * (1 - a))[..., None]
+    al = a + fill_a * (1 - a)
+    pm = np.where(br[..., None], deflayer[..., :3].astype(np.float32) / 255 * a_br[..., None] + pm * (1 - a_br[..., None]), pm)
+    al = np.where(br, a_br + al * (1 - a_br), al)
+    rgb = np.where(al[..., None] > 1e-4, pm / np.maximum(al[..., None], 1e-4), 0)
+    alpha = al
+    L8 = np.dstack([np.rint(np.clip(rgb, 0, 1) * 255).astype(np.uint8), np.rint(np.clip(alpha, 0, 1) * 255).astype(np.uint8)])
     L8[alpha <= 0.002] = 0
     # the shadow on the ledge and the curtain
     Ye = cv2.cvtColor(Efull.astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32) + 1

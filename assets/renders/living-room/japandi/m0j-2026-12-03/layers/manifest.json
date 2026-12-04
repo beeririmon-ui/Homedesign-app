@@ -30,7 +30,7 @@
  },
  "compose": "../plate-PJ.png; per layer in z order: shadow (multiply, at shadow_z), then the layer (straight alpha); lights (screen, z 90) times (1 - every alpha)",
  "status": "M0-J hero (brief scene-japandi-living-room-2026-12-03, FB46). Not QA'd; HD_PUBLIC=0 only.",
- "method": "clay (tools/clay_m0j.py) -> guides (guide_m0j.py) -> P-J seedream 2K (the clay guide + the gate ed6 for the look) -> H-J seedream 2K (hero_input_m0j.py; refs: ed6 and its crops + 4 of OUR passed studio stills; no supplier image) -> the sconces' up-cones out in code (fix_light_m0j.py) -> E1+E2 and E12b nano 2K on one crop (text only; place_zone_m0j.py) -> grok segment map (0) + masks_m0j.py -> prep_m0j.py (product chroma fixes, plate registration, one grade) -> split_m0j.py (relit base, layers, shadows, lights, shared finish)",
+ "method": "clay (tools/clay_m0j.py) -> guides (guide_m0j.py) -> P-J seedream 2K (the clay guide + the gate ed6 for the look) -> H-J seedream 2K (hero_input_m0j.py; refs: ed6 and its crops + 4 of OUR passed studio stills; no supplier image) -> the sconces' up-cones out in code (fix_light_m0j.py) -> E1+E2 and E12b nano 2K on one crop (text only; place_zone_m0j.py) -> grok segment map (0) + masks_m0j.py -> prep_m0j.py (product chroma fixes, plate registration, one grade) -> split_m0j.py (relit base, layers, shadows, lights, shared finish) -> refit_m0j.py (pendant, sconces, planter to their card sizes) -> E3 nano 2K on the platform crop + basket_m0j.py (the basket) -> finalize_m0j.py",
  "grade": {
   "file": "tools/prep_m0j.py",
   "xs": [
@@ -143,7 +143,7 @@
    ],
    "sold": "yes, to price",
    "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
-   "note": "down light only: the model's upward cones taken out of the hero in code (fix_light_m0j.py); scaled to the card in code (refit-m0j.json), the old footprint filled from the frame round it"
+   "note": "down light only: the model's upward cones taken out of the hero in code (fix_light_m0j.py); scaled to the card in code (refit-m0j.json), the old footprint filled from the frame round it; scaled to the card in code (refit-m0j.json), the old footprint filled from the frame round it"
   },
   {
    "slot": "vase",
@@ -223,7 +223,7 @@
    ],
    "sold": "yes (ILS 229)",
    "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
-   "note": "with the olive (filler); the wall seen between its leaves comes with the layer; scaled to the card in code (refit-m0j.json), the old footprint filled from the frame round it"
+   "note": "with the olive (filler); the wall seen between its leaves comes with the layer; scaled to the card in code (refit-m0j.json), the old footprint filled from the frame round it; scaled to the card in code (refit-m0j.json), the old footprint filled from the frame round it"
   },
   {
    "slot": "fixed-furniture",
@@ -293,17 +293,17 @@
    "default": true,
    "layer": "layers/basket/basket-zendrop-seagrass-belly-38x34.png",
    "shadow": "shadows/basket/basket-zendrop-seagrass-belly-38x34.png",
-   "alpha_px": 39292,
-   "shadow_px": 11262,
+   "alpha_px": 47310,
+   "shadow_px": 23364,
    "bbox_px": [
     2225,
-    1177,
+    1128,
     2491,
     1370
    ],
    "sold": "yes, to price",
-   "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
-   "note": ""
+   "source": "E3 (nano-banana-2 2K, text only) on the default-frame crop x 1760-2720, y 900-1440, cut in code (tools/basket_m0j.py): the hero had drawn it squat",
+   "note": "the seagrass belly basket redrawn to its card proportions (E3); the old footprint filled from the edit"
   },
   {
    "slot": "tray",
@@ -383,7 +383,7 @@
    ],
    "sold": "on condition: the E27 kit (step 0)",
    "source": "hero-HJ.png cut in code (tools/masks_m0j.py + split_m0j.py)",
-   "note": "the flat oval rice-paper lantern, its black cord, and its reflection in the glass (cut with it); scaled to the card in code (refit-m0j.json), the old footprint filled from the frame round it"
+   "note": "the flat oval rice-paper lantern, its black cord, and its reflection in the glass (cut with it); scaled to the card in code (refit-m0j.json), the old footprint filled from the frame round it; scaled to the card in code (refit-m0j.json), the old footprint filled from the frame round it"
   }
  ],
  "light": [
