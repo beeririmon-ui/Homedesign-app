@@ -18,6 +18,7 @@ NAMES = {30: "curtains", 31: "framed-art", 32: "accent-sconces", 33: "vase", 34:
          38: "cushions", 39: "basket", 40: "tray", 41: "candle-holders", 42: "bowl", 43: "pendant", 50: "olive", 51: "branch", 52: "candles",
          53: "cord", 54: "throw"}
 LIT = (35, 43, 52)
+EXPO = 0.42   # the products at about 0.42 of their albedo in linear light: a lamp-lit room, darker than daylight
 
 
 def edges(g):
@@ -56,11 +57,22 @@ def main(clay, plate_path, out_path):
     gh, gp = wp(gh), wp(gp)
     ids = wp(ids.astype(np.float32), cv2.INTER_NEAREST).astype(np.int32)
     m = (ids >= 30).astype(np.float32)
-    Pf, gpf, ghf = P.astype(np.float32) + 1, gp.astype(np.float32) + 1, gh.astype(np.float32)
-    ratio = cv2.GaussianBlur(Pf, (0, 0), 40) / cv2.GaussianBlur(gpf, (0, 0), 40)
-    prod = np.clip(ghf * ratio, 0, 255)
-    lit = np.isin(ids, LIT)
-    prod[lit] = ghf[lit]
+    # each product at its own colour (the clay's hex, from clay_m0j.COL) under a warm neutral lamp exposure, keeping the guide's shading
+    # inside it (the low-pass ratio of the M0-N tool lit them blue and glowing against this dusky plate); the lamps and candles as drawn
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import clay_m0j as Cm
+    lin = lambda x: np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
+    srgb = lambda x: np.where(x <= 0.0031308, x * 12.92, 1.055 * np.clip(x, 0, None) ** (1 / 2.4) - 0.055)
+    ghl = lin(gh.astype(np.float32) / 255)
+    prod = P.astype(np.float32).copy()
+    for k in np.unique(ids[ids >= 30]):
+        mk = ids == k
+        if k in LIT:
+            prod[mk] = gh[mk]
+            continue
+        tgt = lin(Cm.hex_rgb(Cm.COL.get(int(k), "#808080")) / 255) * EXPO
+        cur = np.maximum(ghl[mk].mean(0), 1e-4)
+        prod[mk] = np.clip(srgb(ghl[mk] * (tgt / cur)) * 255, 0, 255)
     a = cv2.GaussianBlur(m, (0, 0), 0.8)[..., None]
     out = P.astype(np.float32) * (1 - a) + prod * a
     Image.fromarray(np.clip(np.rint(out), 0, 255).astype(np.uint8)).save(out_path)
