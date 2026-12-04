@@ -1,0 +1,418 @@
+{
+ "date": "2026-12-04",
+ "by": "qa-agent",
+ "scope": "M0-J fix1: only what changed since the fail of docs/qa/qa-m0j-2026-12-04.json (EFF1.2/EFF1.3): F1-F4, the design review's items 1-5, the 22 new files of the hand-off, the vase wheel and the public frame (PR1)",
+ "handoff": "render-agent scratchpad m0j/qa-fix1/qa-handoff-m0j-fix1-2026-12-04.json (commits f5905080, 134fbf11); 22 new files, sha256 22/22 match (67/67 entries)",
+ "report": "docs/qa/qa-styles-hero.md#m0-j-fix1",
+ "evidence_root": "session scratchpad, qa-m0j-fix1/ (out/, crops/, pix/, tools/)",
+ "verdict": "pass with one medium on a wheel option: F1-F4 closed, the design review's items 1-4 done; RND2 0; no supplier pixels. M0J-F5: the clay 589009 option is not the product's shape and its edge is ragged over the new courtyard: hidden from the wheel with an option line until fixed (does not block the frame).",
+ "ready_for_owner_approval_3": "yes, on the public frame, after two 0-token steps: the hold line on 589009 in manifest-wheels-r1-fix1.json, and the owner sheet without the clay tile (or captioned)",
+ "counts": {
+  "assets": 22,
+  "pass": 14,
+  "minor": 5,
+  "fail_(medium)": 1,
+  "condition": 2
+ },
+ "closed": {
+  "F1": "the WENYUN: fabric tube and three walnut legs up its outside to 41% (straight legs left as low M0J-L9)",
+  "F2": "tray walnut with grain at 174-179 px of 179; plates on ball feet, about 3 cm apart; bowl at card size",
+  "F3": "no ring at the lantern, the travertine pair or the olive; mullion continuous; base clean; the pool rims soft",
+  "F4": "reflection median L* 37 (was 59), a faint glow; one lantern at x1",
+  "M0J-L4": "bowl foot stepped, sheen gone",
+  "M0J-L5": "ball feet seen, blue sheen 0 px",
+  "M0J-L7": "unlit glass = lit glass",
+  "M0J-L8": "pot lifted, reads at x1"
+ },
+ "findings": [
+  {
+   "id": "M0J-F5",
+   "severity": "medium",
+   "assets": [
+    "vase-589009-l layer (fix1)",
+    "manifest-wheels-r1-fix1.json",
+    "owner-sheet-m0j-fix1.jpg"
+   ],
+   "what": "the clay vase option is a near-cylinder with a flat wide top (0.65-0.73 vs 0.53) and no foot taper (0.90 vs about 0.75), against the rounded-shoulder ovoid of the SKU and of our studio still; its right edge stair-stepped and pale specks at the bottom corners at x2.2 over the new courtyard. The wheel is seen in the close-up (x2)",
+   "decision": "hide, not 'pass as minor': a shape mismatch with the product sold, in the very view where the wheel is used; and its card still lacks dimensions and hex (FB43)",
+   "fix": "now (0): one line in manifest-wheels-r1-fix1.json keeping the 589009 set out of the public wheel; owner sheet without its tile or captioned. Later: the design review's backup edit from our studio still (400: 'mouth 8 cm, rounded shoulder closing in, tapering to the foot'), best in the same round as 665862 (its 400 is already reserved), then a fresh cut checked at x2.2 against the moss",
+   "owner": "render-agent (line, sheet, edit); spend: the coordinator inside FB41 (Japandi 4,900 of 6,040)"
+  }
+ ],
+ "owner_should_know": [
+  "the courtyard is now open (a low far stone wall, moss, stepping stones, a bare tree, open sky), as the designer asked: deeper than before, but not the gate's enclosed courtyard with a building across",
+  "the floor lamp is the WENYUN, but its legs stand straight where the real lamp splays them slightly (low)",
+  "the lantern reflection is now a faint glow (about a third of before); the Bible line, as the coordinator set it",
+  "the vase wheel shows only the black jar until the clay vase is redrawn (M0J-F5)"
+ ],
+ "rnd2": {
+  "hide_one_outside_px": 0,
+  "layers": 15,
+  "vase_option_outside_union_px": 0,
+  "frames_reproduced_max_diff": 0,
+  "base_plate": "310,106 px changed, all inside the window panes plus the rebuilt mullion/head-bar pieces under the old pendant footprint (crops/plate-diff-mask.png)",
+  "unchanged_rows": "curtains, framed-art, rug, fixed-furniture, sofa-cover, basket and their shadows point at the 2026-12-04 files; floor-lamp and candle lights kept",
+  "method": "qa-m0j-fix1/tools/stack_fix1.py, repo files only"
+ },
+ "supplier_pixels": {
+  "verdict": "none",
+  "layers": "repo pixcheck and pix3 on QA's own crops of the 10 changed product layers at x1 and x3, the cushions also against the gauze quilt, and the whole raw returns f1 (lamp) and f2 (tray, holders, bowl): 26/26 no copy; max 6 inliers (pixcheck) and 12 (pix3, the raw lamp, NCC 0.0/0.008). The floor lamp x1 crop: 6-7 points at NCC15 0.08 / NCC3 0.175 against SKU 00: the same tube-and-legs silhouette at low frequency, no fine-scale match (x3: 0.004/0.009), and the call was text only",
+  "band_test": "bandfast.py: tray rim 0.385/0.545 vs controls 0.30-0.34/0.38-0.55; dark-grey cushion 0.433/0.682 vs controls 0.44-0.46/0.67-0.68; positive control (earlier) 0.884/0.957",
+  "inputs": "the prompt records: F1 and F2 text only, the courtyard with our gate crop; no supplier image"
+ },
+ "conditions_before_site": [
+  {
+   "what": "M0J-F5: the 589009 hold line in the wheels manifest before the wheel is wired",
+   "owner": "render-agent"
+  },
+  {
+   "what": "PR1 (still open): make-tour-room has no public_off / public:false handling; the public and share builds must drop framed-art, its shadow and its dot, with an e2e check",
+   "owner": "frontend-dev"
+  },
+  {
+   "what": "the reveal: the fixed-furniture layer carries fills where products sat (ghost cushions on the sofa back, candle smudges, the old black tray slab, a light plank under the bowl), seen at x1 whenever it is drawn without the cushions and the table group; the empty room from plate-PJ-unlit-fix1 (the lit base has lamp pools without lamps), and fixed-furniture entering with or after the cushions and the table group in reveal B (or the render clean-up, M0J-L12)",
+   "owner": "frontend-dev; render-agent for the clean-up"
+  },
+  {
+   "what": "FB43 items from the first review still open (prices, shipping row, the 589009 card fields, the E27 kit, plates stock, the floor lamp certificate); the manifest entries written only now, with this QA status",
+   "owner": "the coordinator and sourcing"
+  }
+ ],
+ "low_findings": [
+  "M0J-L9",
+  "M0J-L10",
+  "M0J-L11",
+  "M0J-L12",
+  "M0J-L13"
+ ],
+ "still_open_low": [
+  "M0J-L1",
+  "M0J-L2",
+  "M0J-L3",
+  "M0J-L6"
+ ],
+ "for_information": [
+  "the pot's L* mean is 31.9 with QA's mask (visible pot under the rim, the basket's overlap out) and 35.3 with the render agent's: under the line with one mask, over it with the other; it reads at x1 as the light cement pot of the card, so no failure",
+  "the reflection's peak is above the design review's cap (p95 54.5, max 65 vs L* 50), but its median is 7.8 above the glass and it reads as a glow; the coordinator's 35-45% target is met",
+  "the pasted test (repo): pendant 7.48 -> 2.97 (EDGE x6 -> 0), planter 6.92 -> 4.77 (SHADOW x5 -> x2); the sconces' SHADOW x4 is the walnut block; floor lamp SHARP 3.8 (a lit shade, a known over-flag)",
+  "the candle light layer is kept: the flames moved at most 4 px, the glow is wide; no offset seen at x2.2",
+  "exposure: frame mean L* 28.0 (gate 28.2)"
+ ],
+ "repo_checks": "test:all not run: no site code changed (f5905080, 134fbf11 touch assets, prompts and the board only); checks-m0j-fix1.json reproduced; frames reproduced to 0 levels; the repo pasted test run on the public frame and with 589009",
+ "assets": [
+  {
+   "id": "jap-m0j-plate-PJ-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/plate-PJ-fix1.png",
+   "kind": "plate (base of the stack)",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "F3, review 2",
+   "reason": "the courtyard opened as the design review asked (low far dry-stone wall, moss, stepping stones, one bare tree, clean blue sky; no buildings): the lantern stands against clean sky; glass L* p5/50/95 3/32/50 (target 28-45 on the median); changes only inside the panes plus the rebuilt mullion and head-bar pieces under the old pendant footprint; no ghost lantern or reflection left in the base (no-pendant compose clean, mullion continuous)",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/crops/window-x1.png",
+    "scratchpad/qa-m0j-fix1/crops/lantern-x2.2.png",
+    "scratchpad/qa-m0j-fix1/crops/no-pendant-x1.65.png",
+    "scratchpad/qa-m0j-fix1/crops/plate-diff-mask.png",
+    "scratchpad/qa-m0j-fix1/crops/gate-vs-window.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-plate-PJ-unlit-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/plate-PJ-unlit-fix1.png",
+   "kind": "plate (empty-room state)",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "M0J-L7 closed",
+   "reason": "the same glass as the lit plate (tone within 0.5 levels per channel on sky and moss, phase correlation 0.97 at the plates' own ~2 px frame offset); the empty room and the lit room now show one courtyard",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/crops/no-pendant-x1.65.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-accent-sconces-layer-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/accent-sconces/accent-sconces-aliexpress-travertine-cylinder-walnut-choice-fix1.png",
+   "kind": "layer",
+   "slot": "accent-sconces",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "F3 closed",
+   "reason": "the bright ring round both bodies is gone at x1, x2.2 and x4; bodies cut tight with their walnut back blocks; sizes unchanged (x0.84 / x0.866 refit). The pasted test SHADOW x4 is the walnut block's dark edge, by design",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/crops/sconceL-x2.2.png",
+    "scratchpad/qa-m0j-fix1/crops/sconceR-x2.2.png",
+    "scratchpad/qa-m0j-fix1/crops/sconces-x4.png",
+    "scratchpad/qa-m0j-fix1/crops/sconceR-x4.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-accent-sconces-shadow-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/accent-sconces/accent-sconces-aliexpress-travertine-cylinder-walnut-choice-fix1.png",
+   "kind": "shadow",
+   "slot": "accent-sconces",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-accent-sconces-light-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/light/accent-sconces-aliexpress-travertine-cylinder-walnut-choice-fix1.png",
+   "kind": "light (screen)",
+   "slot": "accent-sconces",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "F3 closed, review 3",
+   "reason": "x1.4 verified (new = 1-(1-old)^1.4 in the cones; the rest is the rim softening and the closed notch); up-light 0 above both bodies; the right pool's hard ellipse is gone (largest one-pixel step in the lower pool 37 -> 28 levels, the profile now monotonic); at x1 the wall reads as light on plaster, not an empty frame spot",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/crops/wall-x1.png",
+    "scratchpad/qa-m0j-fix1/crops/sconceR-x2.2.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-vase-layer-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/vase/vase-cj-black-matte-stoneware-jar-30-style4-fix1.png",
+   "kind": "layer",
+   "slot": "vase",
+   "sha256_matches_handoff": true,
+   "verdict": "minor",
+   "finding": "M0J-L11",
+   "reason": "cut tight over the new courtyard, no fringe of the old one; lantern-side p95 L* 45.5 (>= 35), mean 14.3 (charcoal kept); no supplier pixels. The designer's check (mouth/body vs the style4 SKU, +-0.08): 0.57 in the room vs 0.73 on the SKU (caliber 11 / width 15) and about 0.66 on our studio still: the neck reads narrower and the shoulder rounder, seen at x2.2 only; low",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/crops/vase-x2.2.png",
+    "scratchpad/qa-m0j-fix1/crops/vase-x4.png",
+    "scratchpad/qa-m0j-fix1/crops/jar-sku-still-room.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-floor-lamp-layer-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/floor-lamp/floor-lamp-aliexpress-wenyun-walnut-tripod-tube-415208-fix1.png",
+   "kind": "layer",
+   "slot": "floor-lamp",
+   "sha256_matches_handoff": true,
+   "verdict": "minor",
+   "finding": "F1 closed; M0J-L9",
+   "reason": "now the WENYUN: a plain white woven fabric tube 111 px (26 cm), the tube foot about 40 cm up, three walnut legs rising up the outside of the tube to 41% of it and holding it; height 594 px vs 574 (+3.5%). Left open as low: the legs are parallel vertical posts (0 deg) where the SKU (photos 00, 06-11, the card \"three splayed legs\") splays them about 3 deg each way, feet about 1.4-1.5x the top span; the prompt asked for the splay, the model drew it straight",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/crops/lamp-x1.png",
+    "scratchpad/qa-m0j-fix1/crops/lamp-x2.2.png",
+    "scratchpad/qa-m0j-fix1/crops/lamp-low-x2.png",
+    "scratchpad/qa-m0j-fix1/out/sku-lamp.jpg",
+    "scratchpad/qa-m0j-fix1/crops/lamp-raw-pub-enh.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-floor-lamp-shadow-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/shadows/floor-lamp/floor-lamp-aliexpress-wenyun-walnut-tripod-tube-415208-fix1.png",
+   "kind": "shadow",
+   "slot": "floor-lamp",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "F1 closed",
+   "reason": "RND2 0; soft contact shadows under the three feet; the lamp hidden leaves a clean wall and step",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/crops/lamp-hidden-x1.65.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-planter-layer-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/planter/planter-cj-cement-ribbed-belly-fix1.png",
+   "kind": "layer",
+   "slot": "planter",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "F3 closed, M0J-L8 closed",
+   "reason": "no smoothed patch above the crown, no leaf imprints, the corner line straight, no halo right of the pot; the pot is lifted in the lamp's pool and reads at x1 as the light ribbed cement pot of the card (#BDB6A8). The planter hidden leaves a clean wall and corner",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/crops/olive-x1.png",
+    "scratchpad/qa-m0j-fix1/crops/olive-x2.2.png",
+    "scratchpad/qa-m0j-fix1/crops/pot-x2.2.png",
+    "scratchpad/qa-m0j-fix1/crops/potedge-old-new-x2.2.png",
+    "scratchpad/qa-m0j-fix1/crops/no-planter.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-cushions-layer-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/cushions/set-A-fix1.png",
+   "kind": "layer",
+   "slot": "cushions",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "review 4",
+   "reason": "only the dark-grey cushion changed (alpha identical): mean L* 31.1 (>= 30), lamp-side p95 45.5 (>= 42), a*/b* 1/1 vs #646462 (0/1): within +-2; still the darkest textile; texture kept; band test at the controls",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/crops/cushion-x2.2.png",
+    "scratchpad/qa-m0j-fix1/out/band.txt"
+   ]
+  },
+  {
+   "id": "jap-m0j-tray-layer-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/tray/nightstand-tray-cj-black-walnut-rect-tray-fix1.png",
+   "kind": "layer",
+   "slot": "tray",
+   "sha256_matches_handoff": true,
+   "verdict": "minor",
+   "finding": "F2 closed; M0J-L10",
+   "reason": "walnut brown with grain readable at x2.2 (Lab 29/7/13 next to the table at 47/8/18; high-pass 6.5 vs the table 3.9), raised rim and rounded corners as the SKU; about 174-179 px vs 179 for 25.5 cm. Low: a 3-4 px pale speck on the table left of the tray (inside this layer), just visible at x2.2",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/crops/table-x1.png",
+    "scratchpad/qa-m0j-fix1/crops/table-x2.2.png",
+    "scratchpad/qa-m0j-fix1/crops/trayplates-x3.png",
+    "scratchpad/qa-m0j-fix1/crops/speck-x5.png",
+    "scratchpad/qa-m0j-fix1/out/band.txt"
+   ]
+  },
+  {
+   "id": "jap-m0j-candle-holders-layer-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2-fix1.png",
+   "kind": "layer",
+   "slot": "candle-holders",
+   "sha256_matches_handoff": true,
+   "verdict": "minor",
+   "finding": "F2 closed, M0J-L5 closed; M0J-L10",
+   "reason": "plates about 59-62 px vs 63.5 for 10.5 cm, on three ball feet, 18 px (about 3 cm) apart; no blue sheen (0 px below b* -4, was 103); flames within 4 px of the kept candle light. Low: a 10 x 1 px pale tick across the lower right of the right candle, seen at x2.2",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/crops/table-x2.2.png",
+    "scratchpad/qa-m0j-fix1/crops/trayplates-x3.png",
+    "scratchpad/qa-m0j-fix1/crops/candleR-x5.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-bowl-layer-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/bowl/bowl-cj-burnt-paulownia-footed-bowl-23-living-fix1.png",
+   "kind": "layer",
+   "slot": "bowl",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "F2 closed, M0J-L4 closed",
+   "reason": "about 130-140 px vs 139 for 23 cm; stepped foot and charred grain as the black SKU, the bronze sheen gone (chroma p95 12.6 -> 10.4); lit side p95 L* 37.8",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/crops/bowl-x2.2.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-pendant-layer-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/pendant/ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40-fix1.png",
+   "kind": "layer",
+   "slot": "pendant",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "F3 closed, F4 closed",
+   "reason": "no ring round the shade (pasted test EDGE x6 -> 0), the mullion continuous behind it; shade unchanged (the card size). The reflection is a faint warm glow over the tree: median L* 37 (was 59), p95 54.5 (was 71), 7.8 above the glass under it; one lantern at x1, the reflection only at a second look",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/crops/lantern-x2.2.png",
+    "scratchpad/qa-m0j-fix1/crops/window-x1.png",
+    "scratchpad/qa-m0j-fix1/crops/refl-x2.2.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-pendant-light-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/light/ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40-fix1.png",
+   "kind": "light (screen)",
+   "slot": "pendant",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "F3",
+   "reason": "the old courtyard texture that was baked into the old light over the glass is gone; smoothed round the cord on the reveal; no other light layer touches the glass",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-vase-589009-l-layer-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l-fix1.png",
+   "kind": "layer (wheel option)",
+   "slot": "vase",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "M0J-F5",
+   "reason": "not the product's shape: in the room a near-cylinder (\"a can\") with a flat wide top (about 0.65-0.73 of the body, the card 8 of 15 = 0.53) and almost no taper to the foot (0.90; our studio still about 0.75), against the rounded shoulder and tapered ovoid of the SKU and our still; re-cut over the new courtyard, its right edge is now stair-stepped with pale specks at both bottom corners at x2.2. The wheel lives in the close-up, where both show. Decision: hide it from the wheel with an option line until fixed; it does not block the frame",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/crops/vase589-vs-still.png",
+    "scratchpad/qa-m0j-fix1/crops/vase-x2.2.png",
+    "scratchpad/qa-m0j-fix1/crops/vase-x4.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-manifest-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-fix1.json",
+   "kind": "layers manifest",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "minor",
+   "finding": "M0J-L13",
+   "reason": "structure, z order, base, empty_state and every changed row right; the frames reproduce from it to 0 levels. Low: stale text (compose still names ../plate-PJ.png, public_off names default-frame-m0j.png) and files.sheet points at qa-sheet-m0j-fix1.jpg, which does not exist",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-manifest-wheels-r1-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/layers/manifest-wheels-r1-fix1.json",
+   "kind": "wheels manifest",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "condition",
+   "finding": "M0J-F5",
+   "reason": "rows identical to manifest-fix1, the default set is the frame row; needs one line that keeps the 589009 set out of the public wheel (for example \"public\": false with the reason) until M0J-F5 is fixed; the default set's \"source\" text still says unchanged (M0J-L13)",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-default-frame-m0j-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/default-frame-m0j-fix1.png",
+   "kind": "default frame (public, PR1)",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "PR1",
+   "reason": "reproduced from the repo files to 0 levels; no frames, no frame shadow over the sofa, only the travertine pair and their pools; no hotspot is defined anywhere for M0-J yet (not wired); mean L* 28.0 (gate 28.2)",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/crops/full-old-new.png",
+    "scratchpad/qa-m0j-fix1/crops/wall-x1.png"
+   ]
+  },
+  {
+   "id": "jap-m0j-default-frame-m0j-internal-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/default-frame-m0j-internal-fix1.png",
+   "kind": "default frame (internal)",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "reproduced to 0 levels",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/out/stack.json"
+   ]
+  },
+  {
+   "id": "jap-m0j-owner-sheet-m0j-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/owner-sheet-m0j-fix1.jpg",
+   "kind": "owner sheet (approval 3)",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "condition",
+   "finding": "M0J-F5",
+   "reason": "the public frame is the main picture beside the gate (review 3 done), before/after tiles right; it shows the clay 589009 as a wheel option: remove that tile or caption it \"hidden from the wheel until its shape is fixed\" before it goes to the owner",
+   "evidence": []
+  },
+  {
+   "id": "jap-m0j-checks-m0j-fix1",
+   "path": "assets/renders/living-room/japandi/m0j-2026-12-03/checks-m0j-fix1.json",
+   "kind": "checks",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "reproduced: hide-one counts identical (framed-art 125,797 vs 125,798, 1 px), vase combinations 14,746 / 0, public vs previous 794,808 px",
+   "evidence": [
+    "scratchpad/qa-m0j-fix1/out/stack.json"
+   ]
+  }
+ ]
+}
