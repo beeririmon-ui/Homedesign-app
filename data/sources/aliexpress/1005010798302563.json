@@ -2529,7 +2529,7 @@
    }
   },
   "freight:12000053539934729:IL:1": {
-   "fetched_at": "2026-12-04T09:08:30+00:00",
+   "fetched_at": "2026-12-04T09:19:16+00:00",
    "endpoint": "aliexpress.ds.freight.query",
    "params": {
     "quantity": 1,
@@ -2541,14 +2541,30 @@
     "currency": "USD"
    },
    "payload": {
-    "options": [],
-    "success": false,
-    "code": 508,
-    "msg": "DELIVERY_RATE_LIMIT_FOR_SINGLE_PRODUCT",
+    "options": [
+     {
+      "code": "CAINIAO_STANDARD",
+      "company": "AliExpress standard shipping",
+      "fee": 9.84,
+      "currency": "USD",
+      "days_min": 22,
+      "days_max": 29,
+      "estimated": "Dec. 26 - Jan. 02",
+      "tracking": true,
+      "free_shipping": false,
+      "ship_from": "CN",
+      "stock": null,
+      "guaranteed_days": "60"
+     }
+    ],
+    "success": true,
+    "code": 200,
+    "msg": "Call succeeds",
     "item_id": "1005010798302563",
     "sku_id": "12000053539934729",
     "country": "IL",
-    "qty": 1
+    "qty": 1,
+    "raw": null
    }
   }
  }
