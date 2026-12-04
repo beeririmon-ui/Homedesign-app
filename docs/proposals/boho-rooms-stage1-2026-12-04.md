@@ -37,10 +37,14 @@
 - **הבית בסגנון (SPEND2, פרק 9):** צפי **33,200**, תקרה **41,500**. בלי הסלון ובלי קליפי מעבר.
 
 ## 1. הדירוג
-- **מה דורג:** כל הכרטיסים בתיקיות של שבע התחנות (`dining`, `bath`, `master`, `kids`, `work`, `entrance`, `corridor`), ועוד המאגר המשותף שכבר דורג לבוהו ב-12-01. נוספו ציונים לכרטיסים שלא היה להם ציון בוהו, בפורמט `"master-designer 2026-12-04 (<חדר>): ..."`.
+- **מה דורג:** כל הכרטיסים בתיקיות של שבע התחנות (`dining`, `bath`, `master`, `kids`, `work`, `entrance`, `corridor`), ועוד המאגר המשותף שכבר דורג לבוהו ב-12-01. נכתבו כ-300 ציוני בוהו חדשים, בפורמט `"master-designer 2026-12-04 (<חדר>): ..."`. ‏87 מהם ב-7 ומעלה.
+- **לא נכתב ציון:**
+  - 15 כרטיסים עם שני מפתחות `style_scores` ברמה העליונה (באג קיים בנתונים; מנתח JSON שומר רק את השני). רובם ברחצה. מוסר למנהל, ולא תוקן כאן;
+  - הספסלים והקונסולות של הכניסה, ומדפי הקיר של חדר השינה: קבועים בבוהו (תוכנית ב');
+  - כרטיסי `data/products/curtains/` שנכתבים עכשיו. הציונים שלהם בגיליון הם האומדן של sourcing.
 - **ציונים שתוקנו:**
   - ציפת הטאפטינג `bedding-aliexpress-boho-3d-tufted-cut-500672`: מ-8.5 של הסינון ל-**8.0**. היא בדיוק "ציפת טאפטינג בקשתות" של ה-Bible, אבל פוליאסטר 100%, ו-Queen ‏228 רחב מעט.
-  - כרית הקילים `cushions-cj-handwoven-wool-kilim-45` ‏(8.0), כרית הקשת `cushions-aliexpress-loop-tufted-half-arch-rust` ‏(7.5) והפמוט `candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze` ‏(7.0): האומדנים של sourcing אושרו.
+  - כרית הקילים `cushions-cj-handwoven-wool-kilim-45` ‏(8.0), כרית הקשת `cushions-aliexpress-loop-tufted-half-arch-rust` ‏(7.5), הפוף מעור קוניאק (7.0) והפמוט `candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze` ‏(7.0): האומדנים של sourcing אושרו. כרית הקשת לא נבחרה בשום חדר, כי החרדל שלה הוא הדגשה שלישית.
   - פח יקינטון המים ברחצה, `bin-aliexpress-natural-water-hyacinth-waste-basket`: **5.0**, כי קליעה אסורה ברחצה (Bible 2.1, 9.3).
 - **וטו שגובר על הציון המשוקלל:** קליעה ברחצה; זכוכית בכל מוצר (הקנקן ליד המיטה, מנורת האופל); מתכת שחורה כצללית מובילה (כל מנורות הזרוע בחדרי הילדים והעבודה, מחזיקי הנייר והמגבות); אפור קר ולבן טהור; פונפונים (סל הקש עם הפונפונים); ורוד בהיר; טרוורטין, שאינו ברשימת החומרים (עד 6).
 - **כלל ההקצאה במאגר המשותף (ג.7):** אותו כרטיס יכול להיות אפשרות בכמה חדרים. ברירת מחדל לא חוזרת בשני חדרים שנראים באותו פריים (למשל הכניסה, שרואה את הסלון ב-HDx). משפחת התאורה אחת לכל הבית: ראטן ובמבוק קלועים.
@@ -105,7 +109,7 @@
 | bath-mat | `bath-mat-aliexpress-waffle-bath-mat-rug-487304` (Khaki) **7.5**, ופל עם פרנזים | `bath-mat-aliexpress-waffle-bath-mat-248198` (olive green) **7.5** | `bath-mat-cj-solid-wood-slatted-61x45` **7.5**, דק עץ בשמן | גוון וחומר | כן↓ (33%) · לבדוק · כן↑ |
 | shower-stool | `shower-stool-ikea-skogsta-acacia-round-28x45` **8.0**, שרפרף שיטה עגול | `shower-stool-ikea-storedamm-acacia-bench-63x31` **7.0**, ספסל שיטה לרטוב | — | צורה. SKOGSTA לא לרטוב, ולכן עומד בצד היבש עם מגבת מקופלת | לבדוק ×2 |
 | shower-dispensers (נישה, 3) | `shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3` **8.5**, טרקוטה מצולעת | `shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3` **7.5**, חרס גס בחול | `shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle` **7.0** | גוון | לבדוק · מ"ח · כן↓ |
-| soap-dispenser | `soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle` **7.0** | יחידת טרקוטה מ-`shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3` **8.0** | — | גוון. ב"מ בחול, כדי שלא יעמדו ב-B2 שני מתקני טרקוטה זהים | כן↓, מ"ח · לבדוק |
+| soap-dispenser | `soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle` **7.0** | יחידת טרקוטה מ-`shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3` **8.5** | — | גוון. ב"מ בחול, כדי שלא יעמדו ב-B2 שני מתקני טרקוטה זהים | כן↓, מ"ח · לבדוק |
 | toothbrush-cup | `toothbrush-cup-cj-reactive-glaze-tumbler-7` (Luminous) **7.0** | — | — | קטן | לבדוק |
 | vanity-vase | `vanity-vase-cj-wood-fired-stoneware-bud-vase-12` **7.5** | `vanity-vase-aliexpress-sand-oat-bud-vase-g-series` **7.0** | — | צורה | מ"ח ×2 |
 | vanity-tray (לרישום) | `key-tray-cj-oval-solid-wood-tray-20x12` (acacia) **7.5** | `nightstand-tray-aliexpress-acacia-wood-rectangular-tray-with-low-rim` **7.0** | — | צורה. מגש הטרוורטין של המודרני החם 6.0 | לבדוק · כן (40%, מלאי 4) |
@@ -146,7 +150,7 @@
 | --- | --- | --- | --- | --- | --- |
 | bedding (גיבור) | `bedding-aliexpress-boho-3d-tufted-cut-500672` (Khaki, Queen) **8.0**, טאפטינג בקשתות ופסים | `bedding-cj-washed-linen-natural-set` (Natural Linen) **7.5**, פשתן רחוץ | `bedding-cj-cotton-linen-gauze-cover-natural-220x240` **7.5**, גזה | טקסטורה, עם שתי חלקות. ה-Queen ‏228 נקפל מתחת למזרן | כן↓ · כן, מ"ח · כן (43%) |
 | pillowcases | `pillowcases-aliexpress-french-flax-linen-envelope-50x70` (חלודה) **8.0** | `pillowcases-cj-pure-linen-envelope-pair-48x74` (Light Khaki) **7.0** | `pillowcases-cj-linen-pair-coconut-button` **7.0** | גוון | לבדוק · כן↓, מ"ח · כן↓ |
-| cushions | `cushions-cj-handwoven-wool-kilim-45` (R: חלודה, זית ושמנת) **8.0**, קילים צמר ארוג | `cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master` (olive green) **8.5** | `cushions-aliexpress-loop-tufted-half-arch-rust` **7.5**, חצי קשת | דוגמה וטקסטורה. ב"מ הקילים: הדוגמה הקטנה, ושתי ההדגשות בכרית אחת | לבדוק (מעל הטווח) · לבדוק · לבדוק |
+| cushions | `cushions-cj-handwoven-wool-kilim-45` (R: חלודה, זית ושמנת) **8.0**, קילים צמר ארוג | `cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master` (olive green) **8.5** | `cushions-cj-washed-cotton-frayed` (Rust Orange) **8.0** | דוגמה וטקסטורה. ב"מ הקילים: הדוגמה הקטנה, ושתי ההדגשות בכרית אחת. כרית הקשת `cushions-aliexpress-loop-tufted-half-arch-rust` (7.5) לא נבחרה: החרדל שלה הוא הדגשה שלישית ליד הזית | לבדוק (מעל הטווח) · לבדוק · כן↓ |
 | throw | `bedspread-cj-waffle-gauze-fringe-150x200` (Green) **8.0**, "השמיכה בזית" | `sofa-cover-cj-cotton-muslin-fringe` (Clay) **8.0** | `throw-cj-cotton-gauze-fringe-200x230-linen` **8.0**, חול | גוון. Green ו-Clay כבר צולמו במודרני החם | כן · כן↓ · לבדוק |
 | framed-art (בתוך הקשת) | `wall-decor-aliexpress-woven-seagrass-leaf-662874` **8.0**, עלי קש ים | `wall-decor-cj-braided-corn-husk-round-40` **7.5** | `wall-decor-cj-water-hyacinth-round-38` **8.0** | צורה. קישוט קלוע ולא הדפס, ולכן בלי PR1. בלי מקרמה, כי מחזיק העיתונים הוא המקרמה של הפריים. לרישום | לבדוק · לבדוק · כן |
 | bedside-sconces (זוג) | `wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943` **7.5**, "זוג כדורי במבוק" | `kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685` **7.5**, כדור במבוק עם תקע | `wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640` **8.0** | צורה | לבדוק (CE) ×3 |
@@ -190,7 +194,7 @@
 | --- | --- | --- | --- | --- | --- |
 | bedding | `bedding-cj-stripe-cotton-single-set-light-brown` **7.0**, פסים בחום בהיר | `bedding-cj-muslin-cotton-duvet-dune` **7.5**, מוסלין בשמנת | — | טקסטורה. ב"מ: הפסים מבדילים מחדר הילדה | כן↓, מ"ח ×2. OEKO-TEX לבדוק |
 | bedspread (הגלגל) | `bedspread-cj-waffle-gauze-fringe-150x200` Deep Chestnut **8.0** | אותו כרטיס, Green **8.0** | אותו כרטיס, Coffee **8.0** | גוון. שלושתם צולמו במודרני החם | כן |
-| cushions | `cushions-cj-cream-cotton-tassel-45` **8.0** | `cushions-cj-washed-cotton-frayed` (Moss Green) **8.0** | `cushions-aliexpress-loop-tufted-half-arch-rust` **7.5** | טקסטורה; הקשת היא "הכרית בקו גלי" | לבדוק · כן↓ · לבדוק |
+| cushions | `cushions-cj-cream-cotton-tassel-45` **8.0** | `cushions-cj-washed-cotton-frayed` (Moss Green) **8.0** | `cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master` (rust red) **8.5** | גוון וטקסטורה. "הכרית בקו גלי" של ה-Bible, כרית הקשת (7.5), לא נבחרה: החרדל שלה הוא הדגשה שלישית | לבדוק · כן↓ · לבדוק |
 | pillowcase (לרישום) | `pillowcase-cj-pure-linen-envelope-pair-48x74` **7.0** | — | — | | כן↓ |
 | toy-basket | `toy-basket-aliexpress-seagrass-wicker-woven-storage-192174` **7.0**, "סל קש ים" | `toy-basket-cj-jute-rope-cylinder` **7.5** | `basket-aliexpress-seaweed-wicker-basket-rattan-977022` **7.0** | קליעה. כדורגל (מילוי) | לבדוק ×3 |
 | pendant | `pendant-aliexpress-joyinled-dia-25-modern-115646` **8.0**, ראטן 25 | `pendant-aliexpress-rustic-woven-pendant-light-200914-kids` **7.5**, "פעמון" | — | צורה | לבדוק, **CE** · כן↓ (5% ב-₪119: לתמחר מחדש), **CE** |
@@ -211,7 +215,7 @@
 
 ### 5.2 נשאי ההדגשה
 - **זית:** פס הטיח עד 1.25 (מעטפת), והשטיח (ממלא מקום) בכל שילוב. בווריאציות: השמיכה בירוק והכרית בטחב.
-- **חלודה:** בשמיכה (Deep Chestnut) ובכרית הקשת. בשילוב בלי שניהם, החלודה נשענת על ההדפס. **פער 1** פותר את זה.
+- **חלודה:** בשמיכה (Deep Chestnut) ובמותנית החלודה. בשילוב בלי שתיהן, החלודה נשענת על השטיח ועל ההדפס. **פער 1** מחזק את זה.
 - **סיבים:** התלויה, סל הצעצועים ומנורת הקיר. **פליז:** אין.
 
 ### 5.3 בריף הסצנה
@@ -231,7 +235,7 @@
 | --- | --- | --- | --- | --- | --- |
 | bedding | `bedding-cj-muslin-cotton-duvet-dune` **7.5** | `bedding-cj-stripe-cotton-single-set-light-brown` **7.0** | — | טקסטורה | כן↓, מ"ח ×2 |
 | bedspread (הגלגל) | `bedspread-cj-waffle-gauze-fringe-150x200` Linen Brown **8.0** | אותו כרטיס, Deep Chestnut **8.0** | `bedspread-cj-muslin-blanket-beige-150x200` **7.5**, חלקה | גוון. בלי ה-Pink: ורוד בהיר אסור בבוהו | כן ×3 (שתיים צולמו) |
-| cushions | `cushions-cj-cream-cotton-tassel-45` **8.0** | `cushions-cj-washed-cotton-frayed` (Rust Orange) **8.0** | `cushions-aliexpress-loop-tufted-half-arch-rust` **7.5** | | לבדוק · כן↓ · לבדוק |
+| cushions | `cushions-cj-cream-cotton-tassel-45` **8.0** | `cushions-cj-washed-cotton-frayed` (Rust Orange) **8.0** | `cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master` (apricot) **8.5** | גוון | לבדוק · כן↓ · לבדוק |
 | doll | `doll-aliexpress-cotton-filled-waldorf-doll-512465` **7.0** | — | — | | לבדוק, **EN 71** |
 | doll-pram | `doll-pram-bug-hape-sweet-walks-wood` **7.0** | — | — | עגלת Pit Toys בפסטל עם לבבות 5.0 | לבדוק (ישראל), **EN 71** |
 | toy-cars, skateboard | **לא בחדר הילדה** | | | | |
