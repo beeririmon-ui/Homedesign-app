@@ -211,12 +211,26 @@ def guard_exclude() -> dict:
         for key, u in (d.get("used") or {}).items():
             if u.get("still") in stills:
                 bad.append(f"{f.name}: {key} shows the excluded still {u['still']}")
-    variants = {o.split("/")[-1]: o for o in options}
+    # MOCK20 (FB53): a line of a style beside the tour style names its style first (`japandi:living-room/vase/<product>`):
+    # it holds in that style's frames only (the same product may be another style's passed option: 589009 L in the
+    # warm-modern bedroom); a line without a style holds in every frame, as before
+    variants = {o.split("/")[-1]: o for o in options if ":" not in o.split("/")[0]}
+    scoped = {}
+    for o in options:
+        head = o.split("/")[0]
+        if ":" in head:
+            style, room = head.split(":", 1)
+            scoped.setdefault(o.split("/")[-1], []).append((style, room, o.split("/")[1], o))
     for f in sorted(GENERATED.glob("tour.*.json")):
-        for s in json.loads(f.read_text(encoding="utf-8")).get("slots", []):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        style = f.name.split(".")[-2]
+        for s in d.get("slots", []):
             for o in s.get("options") or []:
                 if o.get("variant") in variants:
                     bad.append(f"{f.name}: {s.get('id')} offers the excluded option {variants[o['variant']]}")
+                for st, room, slot, line in scoped.get(o.get("variant"), []):
+                    if st == style and room == (d.get("group") or d.get("room")) and slot == s.get("id"):
+                        bad.append(f"{f.name}: {s.get('id')} offers the excluded option {line}")
     if bad:
         raise Fail("studio-exclude guard:\n  " + "\n  ".join(bad))
     say(f"ok    studio-exclude guard ({len(stills)} stills and {len(options)} options excluded, {len(used_files)} frames)")

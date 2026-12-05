@@ -1,5 +1,5 @@
 {
-  "note": "MOCK20 (2026-12-05, FB52: the owner's approval 3 on the public frame; FB53: the tour works per style): the Japandi living room, M0-J fix1 (assets/renders/living-room/japandi/m0j-2026-12-03/, its README and layers/manifest-fix1.json), the first frame of the Japandi style. QA: docs/qa/qa-m0j-2026-12-04.json and qa-m0j-fix1-2026-12-04.json (every row pass or minor; M0J-F5, the clay vase 589009, is hidden by its `option` line in tools/studio-exclude.json, so the vase wheel of manifest-wheels-r1-fix1.json has no second option yet and the vase shows alone). Built by tools/make-tour-room.ts; the file's existence makes the Japandi living room live (tools/make-tour-rooms.ts finds tools/tour/<room>.<style>.json for every style but the tour's). The gate (`stack`): the folder's own compose (tools/split_m0j.py) gives default-frame-m0j-internal-fix1.png with every layer and default-frame-m0j-fix1.png, the approved public frame, without the frames over the sofa, both to the value. PR1: `framed-art` is `public: false` (the manifest's row says so too): its layer, its shadow and its mark sit on pages of their own that only the internal build (HD_PUBLIC=0, not an Artifact) reads; the preview and share builds drop them, and the lights there are the ones masked without it. The reveal starts from the unlit plate (`empty_plate`: the lit base has lamp pools without lamps), and the cushions, the sofa cover and the table group enter and leave with the fixed sofa and table (`reveal_with`: M0J-L12, the furniture layer's ghost cushions and candle marks never show). The rug is the FB43 stand-in: `sale` \"soon\" (no price, no cart, its /soon/ page). The camera is the manifest's own (24 mm, a proposal until registration); depths are the clay's (1813 px focal at 2720), not the shared slots' plan places (another house, DIR2). Pinned by content (tools/tour/living-room.japandi.pin.json). Behind HD_PUBLIC=0.",
+  "note": "MOCK20 (2026-12-05, FB52: the owner's approval 3 on the public frame; FB53: the tour works per style): the Japandi living room, M0-J fix1 (assets/renders/living-room/japandi/m0j-2026-12-03/, its README and layers/manifest-fix1.json), the first frame of the Japandi style. QA: docs/qa/qa-m0j-2026-12-04.json and qa-m0j-fix1-2026-12-04.json (every row pass or minor; M0J-F5, the clay vase 589009, is hidden by its `option` line in tools/studio-exclude.json, so the vase wheel of manifest-wheels-r1-fix1.json has no second option yet and the vase shows alone). Built by tools/make-tour-room.ts; the file's existence makes the Japandi living room live (tools/make-tour-rooms.ts finds tools/tour/<room>.<style>.json for every style but the tour's). The gate (`stack`): the folder's own compose (tools/split_m0j.py) gives default-frame-m0j-internal-fix1.png with every layer and default-frame-m0j-fix1.png, the approved public frame, without the frames over the sofa, both to the value. PR1: `framed-art` is `public: false` (the manifest's row says so too): its layer, its shadow and its mark sit on pages of their own that only the internal build (HD_PUBLIC=0, not an Artifact) reads; the preview and share builds drop them, and the lights there are the ones masked without it. The reveal starts from the unlit plate (`empty_plate`: the lit base has lamp pools without lamps), and the cushions, the sofa cover and the table group enter and leave with the fixed sofa and table (`reveal_with`: M0J-L12, the furniture layer's ghost cushions and candle marks never show). The rug is the FB43 stand-in: `sale` \"soon\" (no price, no cart, its /soon/ page). The camera is the manifest's own (24 mm, a proposal until registration); depths are the clay's (1813 px focal at 2720), not the shared slots' plan places (another house, DIR2). The marks sit on the products: the pendant's layer holds its cord and its reflection in the glass, so its mark is placed on the shade; the tray and the candle holders share one cut, so their marks are apart (the tray's rim, the candles). Pinned by content (tools/tour/living-room.japandi.pin.json). Behind HD_PUBLIC=0.",
   "room": "living-room",
   "group": "living-room",
   "style": "japandi",
@@ -111,14 +111,14 @@
       "kind": "surface",
       "depth_m": 3.0,
       "name_he": "מגש",
-      "anchors": [[0.5, 0.6]],
+      "anchors": [[0.8, 0.85]],
       "reveal_with": "fixed-furniture"
     },
     "candle-holders": {
       "card": "candle-holders-aliexpress-matte-black-iron-pillar-set2",
       "kind": "surface",
       "depth_m": 3.02,
-      "anchors": [[0.5, 0.7]],
+      "anchors": [[0.45, 0.45]],
       "reveal_with": "fixed-furniture"
     },
     "bowl": {
@@ -132,7 +132,7 @@
       "card": "ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40",
       "kind": "hang",
       "depth_m": 3.41,
-      "anchors": [[0.5, 0.5]]
+      "anchors": [[0.77, 0.87]]
     }
   },
   "option_names_he": {
