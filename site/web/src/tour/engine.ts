@@ -580,6 +580,14 @@ export class TourEngine {
   }
   /** MOCK20: the empty base's opacity in the composition on screen (a change composes the whole frame again) */
   private unlitDrawn = 0;
+  /** MOCK20: the frame on the canvas (the tests read its style and its slots) */
+  get room(): TourData {
+    return tour;
+  }
+  /** MOCK20: the layers of the next composition, by texture key and opacity (the tests: the empty base over the lit one) */
+  debugList(): { key: string; opacity: number }[] {
+    return this.list().map((l) => ({ key: l.key, opacity: l.opacity }));
+  }
   /** poses a slot's layers for the next frame (an effect); [] hides it */
   pose(slotId: string, poses: Pose[]): void {
     this.poses.set(slotId, poses);

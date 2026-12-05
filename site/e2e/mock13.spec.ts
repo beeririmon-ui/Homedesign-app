@@ -15,7 +15,7 @@
  * The numbers go to the evidence when HD_EVIDENCE_DIR is set; the screens when HD_SHOTS_DIR is set.
  */
 import { test, expect, type Page } from '@playwright/test';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -173,10 +173,12 @@ test.describe('MOCK13: smooth legs, the jump, the style menu, a close-up that al
     const tB = await go('boho');
     expect((await pane()).src).toMatch(/tour\/styles\/boho\/A\.1920\.webp$/);
     await shot(page, 'mock13-boho-1280.png');
-    // a style without a frame that passed QA: a page of type, never empty
+    // MOCK20 (FB53): Japandi has its own living room (M0-J): from the living room it opens on the canvas, its marks on
     await go('japandi');
-    expect((await pane()).kind).toBe('type');
-    await expect(page.locator('.tour-look .look-item')).not.toHaveCount(0);
+    expect(await state(page)).toMatchObject({ style: 'japandi', room: 'living-room--japandi', gateRoom: null });
+    expect((await pane()).canvas).toBe('1');
+    await expect(page.locator('.tour-spot').first()).toBeAttached();
+    await shot(page, 'mock20-japandi-1280.png');
     // back to the tour: the room as it was left, its marks back
     await go('warm-modern');
     expect((await pane()).canvas).toBe('1');
@@ -185,6 +187,130 @@ test.describe('MOCK13: smooth legs, the jump, the style menu, a close-up that al
     // every change is the designed transition (1.4 s), not a cut
     expect(tB).toBeGreaterThan(1000);
     note('mock13-styles.json', { nordic: tN, boho: tB });
+  });
+
+  // ---------- MOCK20 (2026-12-05, FB53: the tour works per style; FB52: the Japandi living room; PR1) ----------
+  test('FB53: in every style beside the tour, every room button opens that style’s own frame or its "בקרוב", never another style’s room', async ({
+    page,
+  }) => {
+    await noIntro(page);
+    await at(page, 'living-room');
+    const menu = read<{ order: string[]; tour: string }>(join(SITE, 'tools/tour/styles.json'));
+    const live = read<{ styles: Record<string, { rooms: Record<string, string[]> }> }>(join(SITE, '.generated/tour.styles.json')).styles;
+    const groups = ['living-room', 'dining', 'bath', 'master', 'boy', 'girl', 'work'];
+    const pickStyle = async (style: string) => {
+      if (!(await page.locator('#tour-styles').isVisible())) await page.locator('#tour-style').click();
+      await page.locator(`#tour-styles button[data-style="${style}"]`).click();
+      await page.waitForFunction((s) => window.__hdTourState?.style === s, style, { timeout: 30_000 });
+      await atRest(page);
+    };
+    const shown = () =>
+      page.evaluate(() => ({
+        canvas: getComputedStyle(document.querySelector('.room-canvas')!).opacity,
+        soon: document.querySelector('.t-gate:not([inert]) .tour-soon')?.textContent ?? null,
+      }));
+    const seen: Record<string, Record<string, string>> = {};
+    for (const style of menu.order.filter((x) => x !== menu.tour)) {
+      await pickStyle(style);
+      const name = (await page.locator(`#tour-styles button[data-style="${style}"] .nm`).textContent())!.trim();
+      for (const g of groups) {
+        if ((await page.locator('#tour-fold').getAttribute('aria-expanded')) !== 'true') await page.locator('#tour-fold').click();
+        const btn = page.locator(g === 'living-room' ? '#tour-living' : `#tour-${g}`);
+        const want = live[style]?.rooms[g]?.[0] ?? null;
+        // the panel says which rooms the style has not built
+        if (want) await expect(btn).not.toHaveAttribute('data-soon', '');
+        else await expect(btn).toHaveAttribute('data-soon', '');
+        await btn.click();
+        await page.waitForFunction(
+          ([s, gr, w]) => {
+            const st = window.__hdTourState;
+            return !!st && st.style === s && (w ? st.room === w && st.gateRoom === null : st.gateRoom === gr);
+          },
+          [style, g, want] as const,
+          { timeout: 30_000 },
+        );
+        await atRest(page);
+        const st = await state(page);
+        const v = await shown();
+        expect(st.style, `${style} ${g}`).toBe(style);
+        if (want) {
+          // the style's own frame, on the canvas
+          expect(st.room).toBe(want);
+          expect(v.canvas).toBe('1');
+        } else {
+          // its "בקרוב" for that room, with the style's name; the canvas (whatever room it holds) is not shown
+          expect(st.gateRoom).toBe(g);
+          expect(v.canvas).toBe('0');
+          expect(v.soon).toContain('בקרוב');
+          expect(v.soon).toContain(name);
+        }
+        // never a frame of another style: the room on the canvas is this style's whenever it is shown
+        if (v.canvas === '1') expect(await page.evaluate(() => window.__hdTour!.room.style)).toBe(style);
+        (seen[style] ??= {})[g] = want ?? 'בקרוב';
+      }
+    }
+    // back to the tour style: its own rooms, as before
+    await pickStyle(menu.tour);
+    expect((await state(page)).gateRoom).toBeNull();
+    expect(await page.evaluate(() => window.__hdTour!.room.style)).toBe(menu.tour);
+    note('mock20-style-rooms.json', seen);
+  });
+
+  test('FB52: the Japandi living room — its reveal from the unlit plate, the rug "בקרוב" to its page, the vase alone, PR1', async ({ page }) => {
+    await noIntro(page);
+    await at(page, 'living-room--japandi');
+    expect(await state(page)).toMatchObject({ style: 'japandi', room: 'living-room--japandi' });
+    // the internal build (HD_PUBLIC=0): the frames over the sofa are drawn here, and only here (PR1)
+    const slots = await page.evaluate(() => window.__hdTour!.room.slots.map((s) => s.id));
+    expect(slots).toContain('framed-art');
+    await expect(page.locator('.tour-spot[data-slot="framed-art"]')).toBeAttached();
+    // the rug: "בקרוב", no price, its own page
+    await page.locator('.tour-spot[data-slot="rug"]').click({ force: true });
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await atRest(page);
+    await expect(page.locator('.tour-info[data-sale="soon"]')).toContainText('בקרוב');
+    await expect(page.locator('.tour-info[data-sale="soon"]')).not.toContainText('₪');
+    await page.getByRole('dialog').getByRole('link', { name: 'לעמוד המוצר' }).click();
+    await expect(page).toHaveURL(/\/soon\/living-room--japandi\/rug\/1\/$/);
+    await expect(page.locator('[data-soon-badge]')).toHaveText('בקרוב, ממבחר החנויות השותפות');
+    await expect(page.locator('.soon-room img')).toHaveAttribute('src', /tour\/living-room\/japandi\/still\.1920\.webp$/);
+    await expect(page.locator('.soon-room figcaption')).toContainText('ג׳אפנדי');
+    await shot(page, 'mock20-rug-soon-1280.png');
+    await page.getByRole('button', { name: 'חזרה לחדר' }).click();
+    await ready(page);
+    await atRest(page);
+    expect(await state(page)).toMatchObject({ style: 'japandi', room: 'living-room--japandi' });
+    // the vase: the black jar alone (the clay 589009 is hidden, M0J-F5)
+    expect(await page.evaluate(() => window.__hdTour!.room.slots.find((s) => s.id === 'vase')!.options.length)).toBe(1);
+    // the reveal starts from the unlit plate: the room empty draws the empty base over the lit one, fully
+    const empty = await page.evaluate(async () => {
+      const e = window.__hdTour!;
+      for (const s of e.room.slots) e.settle(s.id, false);
+      e.render();
+      const was = e.debugList().find((l) => l.key.endsWith(':empty'));
+      for (const s of e.room.slots) e.settle(s.id, true);
+      e.render();
+      const now = e.debugList().find((l) => l.key.endsWith(':empty'));
+      return { empty: was?.opacity ?? null, full: now?.opacity ?? null };
+    });
+    expect(empty).toEqual({ empty: 1, full: null });
+  });
+
+  test('PR1: the share build carries no frame over the sofa (no slot, no page, no mark)', () => {
+    const share = join(SITE, 'dist-share');
+    const html = readFileSync(join(share, 'index.html'), 'utf8');
+    const japandi = read<{ slots: { id: string; src: string; public?: false }[] }>(join(SITE, '.generated/tour.living-room.japandi.json'));
+    const off = japandi.slots.filter((x) => x.public === false);
+    expect(off.map((x) => x.id)).toEqual(['framed-art']);
+    for (const x of off) expect(html.includes(x.src)).toBe(false);
+    expect(/\/internal\.(product|shadow)\.\d/.test(html)).toBe(false);
+    const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
+    expect(walk(join(share, 'media')).filter((f) => /\/internal\./.test(f))).toEqual([]);
+    // the Japandi room itself is there: its public pages, its empty base and its picture
+    expect(html).toContain('tour/living-room/japandi/atlas.product.1');
+    expect(walk(join(share, 'media/tour/living-room/japandi')).map((f) => f.split('/').pop()).sort()).toEqual(
+      expect.arrayContaining(['atlas.product.1.1920.webp', 'base.1920.webp', 'empty.1920.webp', 'still.1920.webp']),
+    );
   });
 
   for (const vp of [

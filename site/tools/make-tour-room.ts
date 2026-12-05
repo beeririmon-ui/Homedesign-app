@@ -468,6 +468,9 @@ function extras(mm: Manifest, ms: string, tourId: string, def: MLayer[], from: s
  *  wheel keeps its others). A line comes back by deleting it */
 const excludeList = read<{ exclude: { still?: string; option?: string }[] }>(sitePath('tools/studio-exclude.json')).exclude;
 const hiddenOpts = new Set(excludeList.flatMap((x) => (x.option ? [x.option] : [])));
+/** MOCK20 (FB53): an `option` line of a style beside the tour style names its style first (`japandi:living-room/vase/…`),
+ *  so a failure in one style's room never hides the same product in the tour style's */
+const OPT_SCOPE = c.style === TOUR_STYLE ? GROUP : `${c.style}:${GROUP}`;
 const hidden: string[] = [];
 /** MOCK14: an option a later manifest lists again with other files (the earlier one stays), said once each */
 const keptEarlier: string[] = [];
@@ -502,7 +505,7 @@ for (const [id, ps] of pieces) {
       seenProduct.set(o.product, k);
       return true;
     })
-    .filter((o) => !(hiddenOpts.has(`${GROUP}/${ms}/${o.product}`) && hidden.push(`${GROUP}/${ms}/${o.product}`)));
+    .filter((o) => !(hiddenOpts.has(`${OPT_SCOPE}/${ms}/${o.product}`) && hidden.push(`${OPT_SCOPE}/${ms}/${o.product}`)));
   if (!uniq.length) continue;
   optsOf.set(
     id,

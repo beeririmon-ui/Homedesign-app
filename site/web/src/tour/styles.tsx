@@ -58,7 +58,7 @@ export const styleStatusHe = (s: StyleEntry): string =>
     ? 'הסיור המלא'
     : s.rooms?.length
       ? // MOCK20 (FB53): a style with rooms of its own in the tour (the Japandi living room)
-        `${s.rooms.length === 1 ? (ROOM_NAME_HE[s.rooms[0]!] ?? 'חדר אחד') : `${s.rooms.length} חדרים`} בסיור · השאר בקרוב`
+        `${s.rooms.length === 1 ? (ROOM_NAME_HE[s.rooms[0]!] ?? 'חדר אחד') : `${s.rooms.length} חדרים`} בסיור · שאר הסיור בקרוב`
       : s.frames.length
         ? 'שער המגזין · הסיור בקרוב'
         : 'הסיור בקרוב';

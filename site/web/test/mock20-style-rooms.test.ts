@@ -74,7 +74,7 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
     expect(rug.sale).toEqual({ state: 'soon', label_he: 'בקרוב', why_he: 'ממבחר החנויות השותפות' });
     expect(rug.options.every((o) => o.price_agorot === null && !o.available)).toBe(true);
     // M0J-F5: the clay vase 589009 is hidden by its option line: the vase is the black jar alone, no wheel
-    expect(exclude.some((x) => x.option === 'living-room/vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l')).toBe(true);
+    expect(exclude.some((x) => x.option === 'japandi:living-room/vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l')).toBe(true);
     const vase = r.slots.find((s) => s.id === 'vase')!;
     expect(vase.options).toHaveLength(1);
     expect(r.wheels ?? []).not.toContain('vase');

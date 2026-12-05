@@ -96,6 +96,12 @@ type TourEngineT = {
   option(slot: string, pos: number): Promise<void>;
   /** MOCK12: to another frame (the tests: a room's choices go with it between its frames) */
   toRoom(id: string, ms: number): Promise<void>;
+  /** MOCK20: a slot in the room or out of it (the tests: the room empty, its reveal's first state) */
+  settle(slot: string, visible: boolean): void;
+  /** MOCK20: the frame on the canvas (its style, its slots) */
+  room: { room: string; style: string; slots: { id: string; options: unknown[] }[] };
+  /** MOCK20: the layers of the next composition, by texture key (the tests: the empty base over the lit one) */
+  debugList(): { key: string; opacity: number }[];
   camFor(box: TourBox, reserve: number): TourCamT;
   moveCam(label: string, to: TourCamT, ms: number, also?: (e: number, t: number) => void): Promise<void>;
   wait(ms: number): Promise<void>;
@@ -114,7 +120,7 @@ declare global {
       lay: 'portrait' | 'rails' | 'desk';
       /** MOCK4: the room the visitor is in, and the frame of the arrival's walk on screen (60 fps, 1-based); MOCK5: the
        *  frame of the room (web/src/tour/data.ts RoomId); MOCK6: and the kids' rooms */
-      room: 'living-room' | 'master' | 'master-mb1' | 'bath' | 'bath-b1' | 'dining' | 'dining-d2' | 'work' | 'boy' | 'girl' | 'fixture-wheels2';
+      room: 'living-room' | 'master' | 'master-mb1' | 'bath' | 'bath-b1' | 'dining' | 'dining-d2' | 'work' | 'boy' | 'girl' | 'fixture-wheels2' | (string & {});
       walk: number;
       /** MOCK8: the walk rests between two pushes; how many pushes it took */
       walkRest?: boolean;
@@ -124,6 +130,8 @@ declare global {
       /** MOCK13: the style the visitor is in, and the gate's frame */
       style?: string;
       gate?: number;
+      /** MOCK20 (FB53): the house's room the visitor is at in a style's gate (a room it has not built); null on a frame */
+      gateRoom?: string | null;
       trip?: {
         to: string;
         kind: 'ahead' | 'back' | 'jump';
