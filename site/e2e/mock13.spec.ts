@@ -190,9 +190,7 @@ test.describe('MOCK13: smooth legs, the jump, the style menu, a close-up that al
   });
 
   // ---------- MOCK20 (2026-12-05, FB53: the tour works per style; FB52: the Japandi living room; PR1) ----------
-  test('FB53: in every style beside the tour, every room button opens that style’s own frame or its "בקרוב", never another style’s room', async ({
-    page,
-  }) => {
+  test('FB53: in every style beside the tour, every room button opens that style’s own frame or its "בקרוב", never another style’s room', async ({ page }) => {
     await noIntro(page);
     await at(page, 'living-room');
     const menu = read<{ order: string[]; tour: string }>(join(SITE, 'tools/tour/styles.json'));
@@ -308,9 +306,11 @@ test.describe('MOCK13: smooth legs, the jump, the style menu, a close-up that al
     expect(walk(join(share, 'media')).filter((f) => /\/internal\./.test(f))).toEqual([]);
     // the Japandi room itself is there: its public pages, its empty base and its picture
     expect(html).toContain('tour/living-room/japandi/atlas.product.1');
-    expect(walk(join(share, 'media/tour/living-room/japandi')).map((f) => f.split('/').pop()).sort()).toEqual(
-      expect.arrayContaining(['atlas.product.1.1920.webp', 'base.1920.webp', 'empty.1920.webp', 'still.1920.webp']),
-    );
+    expect(
+      walk(join(share, 'media/tour/living-room/japandi'))
+        .map((f) => f.split('/').pop())
+        .sort(),
+    ).toEqual(expect.arrayContaining(['atlas.product.1.1920.webp', 'base.1920.webp', 'empty.1920.webp', 'still.1920.webp']));
   });
 
   for (const vp of [

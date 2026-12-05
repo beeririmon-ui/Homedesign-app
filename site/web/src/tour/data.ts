@@ -237,7 +237,9 @@ export function forBuild(d: TourData, publicBuild: boolean): TourData {
       slots: d.slots.filter((s) => s.public !== false),
       for_sale: d.for_sale_public ?? d.for_sale,
       atlas: d.atlas
-        ? Object.fromEntries(Object.entries(d.atlas).map(([w, a]) => [w, { product: a.product.filter((p) => !p.internal), shadow: a.shadow.filter((p) => !p.internal) }]))
+        ? Object.fromEntries(
+            Object.entries(d.atlas).map(([w, a]) => [w, { product: a.product.filter((p) => !p.internal), shadow: a.shadow.filter((p) => !p.internal) }]),
+          )
         : d.atlas,
       lights: (d.lights ?? []).map(({ atlas_int: _, ...l }) => l),
     };
@@ -348,8 +350,16 @@ export function roomCount(group: GroupId, style: string = TOUR_STYLE_ID): { tota
  */
 export function roomHeld(group: GroupId, style: string = TOUR_STYLE_ID): number {
   const held = new Set<string>();
-  for (const f of framesIn(style, group)) for (const s of ROOMS[f].slots) if (!s.fixed && s.sale) held.add(s.count_key ?? `${f}:${s.id}`);
+  // MOCK20: a placeholder of the studio's ("soon", FB43) waits for no standard: it is counted by roomSoon
+  for (const f of framesIn(style, group))
+    for (const s of ROOMS[f].slots) if (!s.fixed && s.sale && s.sale.state !== 'soon') held.add(s.count_key ?? `${f}:${s.id}`);
   return held.size;
+}
+/** MOCK20 (FB43): how many of a room's products are the studio's placeholders ("בקרוב", the new living rooms' rug) */
+export function roomSoon(group: GroupId, style: string = TOUR_STYLE_ID): number {
+  const soon = new Set<string>();
+  for (const f of framesIn(style, group)) for (const s of ROOMS[f].slots) if (!s.fixed && s.sale?.state === 'soon') soon.add(s.count_key ?? `${f}:${s.id}`);
+  return soon.size;
 }
 /** MOCK6: what the visitor reads in a product's price place: the safety rule's line first, else the price's */
 export const saleLine = (s: TourSlot): string | null => s.sale?.label_he ?? null;

@@ -49,6 +49,7 @@ import {
   groupOf,
   roomCount,
   roomHeld,
+  roomSoon,
   saleLine,
   setRoom,
   skuOf,
@@ -2703,6 +2704,8 @@ export function TourPage() {
   const count = roomCount(group, styleOfRoom(room));
   // MOCK6: how many of them the safety rule holds (shown, not sold here or waiting for their standard)
   const heldN = roomHeld(group, styleOfRoom(room));
+  // MOCK20 (FB43): and how many are the studio's placeholders ("בקרוב")
+  const soonN = roomSoon(group, styleOfRoom(room));
   // "קנה את המראה": the style's own magazine page on the site; the Artifact preview has no such page, and shows the
   // list of the room's products under the tour instead. MOCK4: only the living room has a magazine page so far
   // MOCK7: the story is the old living room's (the old table, the old camera): no link from M0-W
@@ -2801,6 +2804,7 @@ export function TourPage() {
               <span class="tour-sale" data-temp="" {...(inRoom && wm ? {} : { hidden: true })}>
                 {count.total} מוצרים למכירה בחדר
                 {heldN ? <span class="tour-held-n"> · {heldN} מהם מחכים לתקן בטיחות</span> : null}
+                {soonN ? <span class="tour-held-n"> · {soonN} מהם בקרוב</span> : null}
               </span>
               {/* MOCK5: the frames of the room (TEMPORARY: a dissolve between them, never a zoom-in) */}
               {frames.length > 1 ? (
@@ -3158,7 +3162,12 @@ export function TourPage() {
             </div>
             {/* MOCK9 (FB21): the guided route's banner */}
             {/* MOCK20 (FB53): the guided route is the tour style's (its clips); another style's rooms are reached by their buttons */}
-            <RouteBanner at={via ?? group} off={!(inRoom && wm) || !!open || more || !!fixture || gate || styleId !== TOUR_STYLE} busy={busy} onGo={goStation} />
+            <RouteBanner
+              at={via ?? group}
+              off={!(inRoom && wm) || !!open || more || !!fixture || gate || styleId !== TOUR_STYLE}
+              busy={busy}
+              onGo={goStation}
+            />
             {/* MOCK13 (FB32): the style menu, in the corner cluster beside the menu */}
             <button
               type="button"

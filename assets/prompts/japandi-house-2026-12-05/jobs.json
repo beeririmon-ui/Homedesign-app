@@ -1,0 +1,113 @@
+{
+ "id": "japandi-house-2026-12-05",
+ "what": "the Japandi house after approval 3 of the living room (FB52): every other room in the FB21 order, one ledger with a room field per job and subtotals per room",
+ "decision": "FB50 (2026-12-04): the Japandi house cap 51,225, room by room; FB52 (2026-12-05): approval 3 for M0-J opens it",
+ "cap": 51225,
+ "caps_by_room": {
+  "kitchen-dining": 8250
+ },
+ "estimate_by_room": {
+  "kitchen-dining": 6600
+ },
+ "briefs": {
+  "kitchen-dining": "briefs/scene-japandi-dining-2026-12-05.md (ch. 12: estimate 6,600, cap 8,250)"
+ },
+ "run_allowances": [
+  {
+   "date": "2026-12-05",
+   "room": "kitchen-dining",
+   "who": "the coordinator",
+   "allowance": "D1-J and D2-J: the zero-token checks, the clay, the plate and the hero of each frame with the placeholder rugs (FB43), layers, shadows and light, the central-vase sample slot (3 variations; its 3 stills exist); stop at 8,250 for this room"
+  }
+ ],
+ "estimate_tool": "var2_estimate_cost before every paid call",
+ "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier image in any call.",
+ "tokens_total": 1300,
+ "by_room": {
+  "kitchen-dining": 1300
+ },
+ "by_room_stage": {
+  "kitchen-dining": {
+   "2 plate and hero D1-J": 1300
+  }
+ },
+ "left_of_cap": 49925,
+ "left_by_room_cap": {
+  "kitchen-dining": 6950
+ },
+ "free_calls": [
+  {
+   "date": "2026-12-05",
+   "room": "kitchen-dining",
+   "call": "var2_estimate_cost",
+   "what": "seedream-5-pro 2K i2i 16:9 and nano-banana-2 2K i2i 16:9 (the run prices; also the auth check: no re-auth asked)",
+   "result": "650 / 400",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-05",
+   "room": "kitchen-dining",
+   "call": "var2_request_upload + PUT x3",
+   "what": "P-D1J inputs: the clay plate guide (clay/guide-plate-d1j.png, sha256 271184931d34a8d4...), the approved M0-J public frame default-frame-m0j-fix1.png as JPEG q93 (e035b647bcbc2e61...), its window crop from plate-PJ-fix1.png 0,380,860,1100 (48c4dc9de6fe7f55...); sha256 checked after the PUT; our pixels only (M0-J QA fix1: no supplier pixels, 26/26)",
+   "urls": [
+    "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/9c7a5aa4-59aa-4599-83b2-cfaccfcaee4f.png",
+    "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/9a424eca-6255-4a66-9711-665ef4cd76e7.jpg",
+    "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/a60cfcb7-02f6-4085-95a3-3c4afa37cdc4.jpg"
+   ],
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-05",
+   "room": "kitchen-dining",
+   "call": "var2_request_upload + PUT x7",
+   "what": "H-D1J inputs: the hero input (the jamb-fixed P-D1J with the clay products pasted, tools/hero_input_dj.py; de257c37...), the lantern crop of our M0-J public frame (fa8a0126...), and OUR passed warm-modern studio stills: meiping vase-cj-white-plum-hand-thrown (6e05131e...), lava holders (339bb85b...), s-fold curtain (efc9aeff...), moon jar Style G black (257a9b54...), cruet + mills on one board (5126b60a...); pixcheck and pix3 on each: no copy (max 10 inliers pix3, NCC <= 0.21 at < 10 inliers); sha256 checked after the PUT; no supplier image",
+   "tokens": 0
+  }
+ ],
+ "jobs": [
+  {
+   "key": "dj-pd1j-r1-20261205",
+   "date": "2026-12-05",
+   "style": "japandi",
+   "room": "kitchen-dining",
+   "frame": "D1-J plate P-D1J",
+   "slot": null,
+   "stage": "2 plate and hero D1-J",
+   "model": "seedream-5-pro 2K i2i 16:9",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-05)",
+   "why": "brief ch. 11: the plate P-D1J, the empty room at blue hour with the LED line on; image 1 the clay plate guide (camera), image 2 the M0-J public frame (the look), image 3 its window crop; no supplier image",
+   "input": "guide-plate-d1j 9c7a5aa4 + m0j public 9a424eca + m0j window a60cfcb7",
+   "prompt_file": "assets/prompts/japandi-house-2026-12-05/dj-pd1j.txt (sha256 47a20eea0c6d1ed5...)",
+   "forecast": "0 spent + plan 650 x4 + group edits 1,600 + vase 800 = 5,000, +25% = 6,250 of 8,250",
+   "state": "completed",
+   "pid": "edafbb7a-d4ae-4037-a59d-8c7230559946",
+   "task_id": "50c0800a58c575e304d95427c0f36245",
+   "share": "https://www.var2.ai/image/edafbb7a-d4ae-4037-a59d-8c7230559946",
+   "tokens_spent_reported": 650,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/seedream5p-50c0800a58c575e304d95427c0f36245-0-1796460816801-f2903b6e.png",
+   "created_at": "2026-12-05T08:52:23Z"
+  },
+  {
+   "key": "dj-hd1j-r1-20261205",
+   "date": "2026-12-05",
+   "style": "japandi",
+   "room": "kitchen-dining",
+   "frame": "D1-J hero H-D1J",
+   "slot": null,
+   "stage": "2 plate and hero D1-J",
+   "model": "seedream-5-pro 2K i2i 16:9",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-05)",
+   "why": "brief ch. 11: the hero H-D1J, every default product of D1-J in one light on the plate; image 1 the hero input, image 2 the M0-J public frame (the look), images 3-8 our pixels (the lantern from M0-J, five passed studio stills); the runner, cushion, stone lamp, bowl, boards, tray and pump, and the rugs by text (no still of ours yet for those; no supplier image)",
+   "input": "hd1j-input 75dc5407 + m0j public 9a424eca + lantern 13498cd3 + meiping 98deb049 + lava b9e20f97 + curtain 90cb7a34 + moon jar 4c55f27d + cruet/mills 4751edda",
+   "prompt_file": "assets/prompts/japandi-house-2026-12-05/dj-hd1j.txt (sha256 d2a45a19bd497004...)",
+   "forecast": "650 spent + 650 + plan 1,300 (D2-J) + group edits 1,600 + vase 800 = 5,000, +25% = 6,250 of 8,250",
+   "state": "queued",
+   "pid": "e65ca6c0-54a3-4145-91bd-b2c520d76128",
+   "task_id": "34e36f40ea07fd4203c4415a9350a26c",
+   "share": "https://www.var2.ai/image/e65ca6c0-54a3-4145-91bd-b2c520d76128",
+   "tokens_spent_reported": 650
+  }
+ ]
+}

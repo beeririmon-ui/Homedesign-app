@@ -619,7 +619,7 @@ let gateNote = '';
   } else if (c.gate?.kind === 'stack') {
     // MOCK20: the folder's own compose function (M0-J: tools/split_m0j.py), read only, against its default frames: the
     // internal one with every layer, and (PR1) the public one without the `public: false` slots
-    const mod = c.gate.module ?? fail('a stack gate names the folder\'s compose module (`module`)');
+    const mod = c.gate.module ?? fail("a stack gate names the folder's compose module (`module`)");
     const gate = (truth: string, skip: string[]) => {
       const args = [sitePath('tools/tour/gate_stack.py'), dir, c.manifest, truth, '--module', mod, '--func', c.gate!.func ?? 'compose', '--plate', PLATE];
       const out = execFileSync('python3.12', ['-I', '-B', ...args, ...(skip.length ? ['--skip', skip.join(',')] : [])], { encoding: 'utf8' });
@@ -1233,7 +1233,13 @@ type Built = {
 let built: Built;
 const others = order.filter((id) => !isWheel(id));
 const cached = existsSync(STAMP) ? read<{ stamp: string; built: Built }>(STAMP) : null;
-if (cached?.stamp === stamp && cached.built.cut && cached.built.atlas[WIDTHS.lo]?.wheels && cached.built.atlas[WIDTHS.lo]?.internal && cached.built.studio?.prints)
+if (
+  cached?.stamp === stamp &&
+  cached.built.cut &&
+  cached.built.atlas[WIDTHS.lo]?.wheels &&
+  cached.built.atlas[WIDTHS.lo]?.internal &&
+  cached.built.studio?.prints
+)
   built = cached.built;
 else {
   rmSync(OUT, { recursive: true, force: true });
@@ -1295,7 +1301,11 @@ else {
     const prods = [...(await Promise.all(pubOthers.map((id) => piece(slotPiece.get(id)!.layer, 'product', rects[id]!, Wt)))), ...sp];
     const lossyLights = c.light_pages === 'lossy';
     const lps = await Promise.all(lights.map((f, i) => piece(f, 'light', lightRects[i]!, Wt)));
-    const shads = [...(await Promise.all(pubOthers.map((id) => piece(slotPiece.get(id)!.shadow, 'shadow', rects[id]!, Wt)))), ...(lossyLights ? [] : lps), ...ss];
+    const shads = [
+      ...(await Promise.all(pubOthers.map((id) => piece(slotPiece.get(id)!.shadow, 'shadow', rects[id]!, Wt)))),
+      ...(lossyLights ? [] : lps),
+      ...ss,
+    ];
     const pa = pack(prods, Wt);
     const sa = pack(shads, Wt);
     const la = lossyLights ? pack(lps, Wt) : [];
@@ -1437,7 +1447,12 @@ else {
     }
   }
   // MOCK20: the room's picture for a page outside the tour (the /soon/ page): the public default frame at 1920
-  if (c.still) await sharp(join(dir, c.still)).removeAlpha().resize({ width: STILL_W }).webp({ quality: 88, effort: 5 }).toFile(join(OUT, `still.${STILL_W}.webp`));
+  if (c.still)
+    await sharp(join(dir, c.still))
+      .removeAlpha()
+      .resize({ width: STILL_W })
+      .webp({ quality: 88, effort: 5 })
+      .toFile(join(OUT, `still.${STILL_W}.webp`));
   // MOCK12 (FB29): what the room cuts. Every default layer above a product (its draw order) is an occluder: where a
   // product's rim meets one, the product is hidden there; where its rim runs along the frame's lines, the hero ended it
   const top = new Int16Array(W * H).fill(-1);

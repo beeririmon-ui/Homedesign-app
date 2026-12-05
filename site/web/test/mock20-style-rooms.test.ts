@@ -53,7 +53,8 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
         if (!live.length) expect(D.roomCount(g, style).total).toBe(0);
       }
     expect(D.liveRooms('japandi')).toEqual(['living-room']);
-    for (const s of ['nordic', 'modern-country', 'boho', 'mediterranean']) expect(D.liveRooms(s)).toEqual(files.filter((f) => f.style === s).map((f) => f.group));
+    for (const s of ['nordic', 'modern-country', 'boho', 'mediterranean'])
+      expect(D.liveRooms(s)).toEqual(files.filter((f) => f.style === s).map((f) => f.group));
   });
 
   it('the tour style’s rooms are frames.json’s, as before', () => {

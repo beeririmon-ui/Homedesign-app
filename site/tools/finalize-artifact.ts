@@ -125,7 +125,10 @@ const tourFrames = [
 ];
 // MOCK20 (FB53): and every live room of the other styles (tools/make-tour-rooms.ts: .generated/tour.styles.json)
 const styleFrames = (JSON.parse(readFileSync(sitePath('.generated/tour.styles.json'), 'utf8')) as { frames: Record<string, Room> }).frames;
-for (const r of [...tourFrames.map((id) => JSON.parse(readFileSync(sitePath(`.generated/tour.${id}.warm-modern.json`), 'utf8')) as Room), ...Object.values(styleFrames)]) {
+for (const r of [
+  ...tourFrames.map((id) => JSON.parse(readFileSync(sitePath(`.generated/tour.${id}.warm-modern.json`), 'utf8')) as Room),
+  ...Object.values(styleFrames),
+]) {
   const lo = r.widths.lo;
   files.add(`${r.base.src}.${lo}.webp`);
   // MOCK20: the empty room's base (the unlit plate), and the room's picture for its /soon/ page

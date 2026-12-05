@@ -244,7 +244,13 @@ if (existsSync(tourPage) && existsSync(tourData)) {
     type StyleFrame = Omit<typeof t, 'atlas'> & { frame?: string; empty?: { src: string }; atlas: Record<string, { product: Page[]; shadow: Page[] }> };
     for (const [id, r] of Object.entries((JSON.parse(readFileSync(styleFile, 'utf8')) as { frames: Record<string, StyleFrame> }).frames)) {
       const w = r.widths.lo;
-      const pub = { ...r, atlas: { ...r.atlas, [String(w)]: { product: r.atlas[String(w)]!.product.filter((p) => !p.internal), shadow: r.atlas[String(w)]!.shadow.filter((p) => !p.internal) } } };
+      const pub = {
+        ...r,
+        atlas: {
+          ...r.atlas,
+          [String(w)]: { product: r.atlas[String(w)]!.product.filter((p) => !p.internal), shadow: r.atlas[String(w)]!.shadow.filter((p) => !p.internal) },
+        },
+      };
       const media = frameMedia(pub, w) + (r.empty ? file(r.empty.src, w, ['webp']) : 0);
       rows.push([`first load, ${id} (${r.frame ?? id}, a style's room), mobile`, page + media, BUDGET.firstLoad]);
     }

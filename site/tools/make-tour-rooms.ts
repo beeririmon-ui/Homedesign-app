@@ -73,7 +73,12 @@ writeFileSync(
 console.log(
   `style rooms (FB53): ${
     Object.entries(styleRooms)
-      .map(([s, v]) => `${s}: ${Object.entries(v.rooms).map(([g, fs]) => `${g} (${fs.join(', ')})`).join(', ')}`)
+      .map(
+        ([s, v]) =>
+          `${s}: ${Object.entries(v.rooms)
+            .map(([g, fs]) => `${g} (${fs.join(', ')})`)
+            .join(', ')}`,
+      )
       .join('; ') || 'none'
   } → .generated/tour.styles.json`,
 );
