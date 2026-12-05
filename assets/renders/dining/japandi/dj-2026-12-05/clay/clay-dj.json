@@ -1,0 +1,1905 @@
+{
+ "id": "dj-clay-2026-12-05",
+ "author": "render-agent",
+ "var2_tokens": 0,
+ "script": "tools/clay_dj.py (numpy ray caster with screen-space culling; no Blender here)",
+ "brief": "briefs/scene-japandi-dining-2026-12-05.md ch. 2 (step 0), 3, 4, 5",
+ "size": [
+  2720,
+  1530
+ ],
+ "plan": "docs/house-plan.json 1.3.9 (kitchen-dining X 2.65-7.25, Y 0-6.20, h 3.00; PD; W-dining X 2.95-4.75, sill 0.75, head 2.70)",
+ "cameras": {
+  "D1-J": {
+   "loc": [
+    2.8,
+    3.8,
+    1.1
+   ],
+   "yaw_deg_left": -56.0,
+   "lens_mm": 24.0,
+   "tilt": 0,
+   "u0": 0.52,
+   "v0": 0.43,
+   "status": "PROPOSAL (brief ch. 3, 'for registration' after approval 3); not written to docs/house-plan.json",
+   "projection": "d = f.(P-C), x = r.(P-C), f = (-sin yaw, -cos yaw), r = (cos yaw, -sin yaw); u = u0 + 0.6667 x/d; v = v0 + 1.1852 (1.10 - Z)/d"
+  },
+  "D2-J": {
+   "loc": [
+    2.8,
+    3.8,
+    1.1
+   ],
+   "yaw_deg_left": -86.0,
+   "lens_mm": 24.0,
+   "tilt": 0,
+   "u0": 0.52,
+   "v0": 0.43,
+   "status": "PROPOSAL (brief ch. 3, 'for registration' after approval 3); not written to docs/house-plan.json",
+   "projection": "d = f.(P-C), x = r.(P-C), f = (-sin yaw, -cos yaw), r = (cos yaw, -sin yaw); u = u0 + 0.6667 x/d; v = v0 + 1.1852 (1.10 - Z)/d"
+  }
+ },
+ "frames": {
+  "D1-J": {
+   "targets": {
+    "window_near_jamb_u (4.75, 0)": 0.153,
+    "window_head_v (2.70)": -0.1194,
+    "window_sill_v (0.75)": 0.5502,
+    "corner_u (7.25, 0)": 0.4441,
+    "shelf_u (Y 0.75..2.05 front)": [
+     0.4969,
+     0.6542
+    ],
+    "hood_u (Y 2.15..3.05 front)": [
+     0.6536,
+     0.8064
+    ],
+    "niche_u (Y 4.30..5.20 front)": [
+     1.1085,
+     1.4403
+    ],
+    "oven_u (Y 5.60)": 1.6371,
+    "moon_jar_u": 0.5961,
+    "cruet_mills_u": [
+     0.8322,
+     0.8641
+    ],
+    "bowl_u": 0.9036,
+    "paper_towel_u (empty slot)": 1.0281,
+    "oven_towels_u": 1.6449,
+    "vase_u": 0.328,
+    "candle_u": [
+     0.2181,
+     0.2645
+    ],
+    "pendants_u_centre": [
+     0.2505,
+     0.3724
+    ],
+    "pendants_v": [
+     0.1852,
+     0.2929
+    ],
+    "bench_u": [
+     0.2807,
+     0.5554
+    ],
+    "table_corner_u (3.80, 2.075)": 0.1963
+   },
+   "slots": {
+    "dining-rug": {
+     "id": 40,
+     "visible_px": 310431,
+     "frame_pct": 7.459,
+     "silhouette_px": 523128,
+     "visible_share": 0.593,
+     "u": [
+      0.0,
+      0.6912
+     ],
+     "v": [
+      0.7333,
+      1.0
+     ],
+     "height_pct": 26.67,
+     "box_px": [
+      0,
+      1122,
+      1880,
+      1530
+     ],
+     "v7q6": "counted",
+     "silhouette_box_px": [
+      0,
+      1122,
+      1880,
+      1530
+     ]
+    },
+    "kitchen-runner": {
+     "id": 41,
+     "visible_px": 88098,
+     "frame_pct": 2.117,
+     "silhouette_px": 114941,
+     "visible_share": 0.766,
+     "u": [
+      0.4441,
+      0.9699
+     ],
+     "v": [
+      0.7052,
+      0.9092
+     ],
+     "height_pct": 20.39,
+     "box_px": [
+      1208,
+      1079,
+      2638,
+      1391
+     ],
+     "v7q6": "counted",
+     "silhouette_box_px": [
+      1208,
+      1079,
+      2638,
+      1391
+     ]
+    },
+    "curtains": {
+     "id": 42,
+     "visible_px": 126692,
+     "frame_pct": 3.044,
+     "silhouette_px": 160917,
+     "visible_share": 0.787,
+     "u": [
+      0.1235,
+      0.1746
+     ],
+     "v": [
+      0.0,
+      0.7634
+     ],
+     "height_pct": 76.34,
+     "box_px": [
+      336,
+      0,
+      475,
+      1168
+     ],
+     "v7q6": "counted",
+     "silhouette_box_px": [
+      336,
+      0,
+      475,
+      1168
+     ]
+    },
+    "open-shelf-ceramics": {
+     "id": 43,
+     "visible_px": 6262,
+     "frame_pct": 0.15,
+     "silhouette_px": 6553,
+     "visible_share": 0.956,
+     "u": [
+      0.5801,
+      0.6121
+     ],
+     "v": [
+      0.2471,
+      0.3072
+     ],
+     "height_pct": 6.01,
+     "box_px": [
+      1578,
+      378,
+      1665,
+      470
+     ],
+     "v7q6": "counted",
+     "silhouette_box_px": [
+      1578,
+      378,
+      1665,
+      477
+     ]
+    },
+    "tableware-set": {
+     "id": 44,
+     "visible_px": 0,
+     "frame_pct": 0.0,
+     "silhouette_px": 0,
+     "visible_share": 0.0
+    },
+    "mug-set": {
+     "id": 45,
+     "visible_px": 0,
+     "frame_pct": 0.0,
+     "silhouette_px": 0,
+     "visible_share": 0.0
+    },
+    "kitchen-sconce": {
+     "id": 46,
+     "visible_px": 2529,
+     "frame_pct": 0.061,
+     "silhouette_px": 2529,
+     "visible_share": 1.0,
+     "u": [
+      0.5941,
+      0.6088
+     ],
+     "v": [
+      0.1791,
+      0.2222
+     ],
+     "height_pct": 4.31,
+     "box_px": [
+      1616,
+      274,
+      1656,
+      340
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      1616,
+      274,
+      1656,
+      340
+     ]
+    },
+    "cutting-boards": {
+     "id": 47,
+     "visible_px": 12240,
+     "frame_pct": 0.294,
+     "silhouette_px": 13906,
+     "visible_share": 0.88,
+     "u": [
+      0.6537,
+      0.6912
+     ],
+     "v": [
+      0.3843,
+      0.4719
+     ],
+     "height_pct": 8.76,
+     "box_px": [
+      1778,
+      588,
+      1880,
+      722
+     ],
+     "v7q6": "counted",
+     "silhouette_box_px": [
+      1778,
+      570,
+      1881,
+      722
+     ]
+    },
+    "sink-set (tray)": {
+     "id": 48,
+     "visible_px": 630,
+     "frame_pct": 0.015,
+     "silhouette_px": 657,
+     "visible_share": 0.959,
+     "u": [
+      0.6055,
+      0.6393
+     ],
+     "v": [
+      0.466,
+      0.4712
+     ],
+     "height_pct": 0.52,
+     "box_px": [
+      1647,
+      713,
+      1739,
+      721
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      1647,
+      713,
+      1739,
+      721
+     ]
+    },
+    "sink-set (dispenser)": {
+     "id": 49,
+     "visible_px": 1614,
+     "frame_pct": 0.039,
+     "silhouette_px": 1614,
+     "visible_share": 1.0,
+     "u": [
+      0.6118,
+      0.6224
+     ],
+     "v": [
+      0.4248,
+      0.4667
+     ],
+     "height_pct": 4.18,
+     "box_px": [
+      1664,
+      650,
+      1693,
+      714
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      1664,
+      650,
+      1693,
+      714
+     ]
+    },
+    "condiment-set (cruet)": {
+     "id": 50,
+     "visible_px": 3461,
+     "frame_pct": 0.083,
+     "silhouette_px": 3461,
+     "visible_share": 1.0,
+     "u": [
+      0.8232,
+      0.8415
+     ],
+     "v": [
+      0.4242,
+      0.4784
+     ],
+     "height_pct": 5.42,
+     "box_px": [
+      2239,
+      649,
+      2289,
+      732
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      2239,
+      649,
+      2289,
+      732
+     ]
+    },
+    "condiment-set (mills)": {
+     "id": 51,
+     "visible_px": 4083,
+     "frame_pct": 0.098,
+     "silhouette_px": 4083,
+     "visible_share": 1.0,
+     "u": [
+      0.846,
+      0.8699
+     ],
+     "v": [
+      0.4327,
+      0.4791
+     ],
+     "height_pct": 4.64,
+     "box_px": [
+      2301,
+      662,
+      2366,
+      733
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      2301,
+      662,
+      2366,
+      733
+     ]
+    },
+    "bowl": {
+     "id": 53,
+     "visible_px": 4080,
+     "frame_pct": 0.098,
+     "silhouette_px": 4198,
+     "visible_share": 0.972,
+     "u": [
+      0.8801,
+      0.9279
+     ],
+     "v": [
+      0.4569,
+      0.483
+     ],
+     "height_pct": 2.61,
+     "box_px": [
+      2394,
+      699,
+      2524,
+      739
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      2394,
+      699,
+      2524,
+      739
+     ]
+    },
+    "tea-towel": {
+     "id": 54,
+     "visible_px": 0,
+     "frame_pct": 0.0,
+     "silhouette_px": 0,
+     "visible_share": 0.0
+    },
+    "table-runner": {
+     "id": 55,
+     "visible_px": 35112,
+     "frame_pct": 0.844,
+     "silhouette_px": 38256,
+     "visible_share": 0.918,
+     "u": [
+      0.1206,
+      0.4739
+     ],
+     "v": [
+      0.5516,
+      0.6373
+     ],
+     "height_pct": 8.56,
+     "box_px": [
+      328,
+      844,
+      1289,
+      975
+     ],
+     "v7q6": "counted",
+     "silhouette_box_px": [
+      328,
+      844,
+      1289,
+      975
+     ]
+    },
+    "centerpiece-vase": {
+     "id": 56,
+     "visible_px": 20997,
+     "frame_pct": 0.505,
+     "silhouette_px": 21304,
+     "visible_share": 0.986,
+     "u": [
+      0.2989,
+      0.3566
+     ],
+     "v": [
+      0.4373,
+      0.585
+     ],
+     "height_pct": 14.77,
+     "box_px": [
+      813,
+      669,
+      970,
+      895
+     ],
+     "v7q6": "counted",
+     "silhouette_box_px": [
+      813,
+      669,
+      970,
+      895
+     ]
+    },
+    "candle-holders": {
+     "id": 57,
+     "visible_px": 6966,
+     "frame_pct": 0.167,
+     "silhouette_px": 7069,
+     "visible_share": 0.985,
+     "u": [
+      0.2088,
+      0.2732
+     ],
+     "v": [
+      0.5458,
+      0.6039
+     ],
+     "height_pct": 5.82,
+     "box_px": [
+      568,
+      835,
+      743,
+      924
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      568,
+      835,
+      743,
+      924
+     ]
+    },
+    "bench-pad": {
+     "id": 58,
+     "visible_px": 133777,
+     "frame_pct": 3.215,
+     "silhouette_px": 133777,
+     "visible_share": 1.0,
+     "u": [
+      0.2967,
+      0.6239
+     ],
+     "v": [
+      0.6778,
+      0.9124
+     ],
+     "height_pct": 23.46,
+     "box_px": [
+      807,
+      1037,
+      1697,
+      1396
+     ],
+     "v7q6": "counted",
+     "silhouette_box_px": [
+      807,
+      1037,
+      1697,
+      1396
+     ]
+    },
+    "dining-pendant": {
+     "id": 59,
+     "visible_px": 70938,
+     "frame_pct": 1.705,
+     "silhouette_px": 70938,
+     "visible_share": 1.0,
+     "u": [
+      0.1893,
+      0.4184
+     ],
+     "v": [
+      0.183,
+      0.3176
+     ],
+     "height_pct": 13.46,
+     "box_px": [
+      515,
+      280,
+      1138,
+      486
+     ],
+     "v7q6": "counted",
+     "silhouette_box_px": [
+      515,
+      280,
+      1138,
+      486
+     ]
+    },
+    "table": {
+     "id": 30,
+     "visible_px": 203376,
+     "frame_pct": 4.887,
+     "silhouette_px": 255627,
+     "visible_share": 0.796,
+     "u": [
+      0.057,
+      0.525
+     ],
+     "v": [
+      0.5451,
+      1.0
+     ],
+     "height_pct": 45.49,
+     "box_px": [
+      155,
+      834,
+      1428,
+      1530
+     ],
+     "v7q6": "counted",
+     "silhouette_box_px": [
+      155,
+      834,
+      1428,
+      1530
+     ]
+    },
+    "chairs": {
+     "id": 31,
+     "visible_px": 85821,
+     "frame_pct": 2.062,
+     "silhouette_px": 149041,
+     "visible_share": 0.576,
+     "u": [
+      0.0482,
+      0.3548
+     ],
+     "v": [
+      0.5373,
+      0.9477
+     ],
+     "height_pct": 41.05,
+     "box_px": [
+      131,
+      822,
+      965,
+      1450
+     ],
+     "v7q6": "counted",
+     "silhouette_box_px": [
+      131,
+      822,
+      965,
+      1463
+     ]
+    },
+    "bench": {
+     "id": 32,
+     "visible_px": 104553,
+     "frame_pct": 2.512,
+     "silhouette_px": 206099,
+     "visible_share": 0.507,
+     "u": [
+      0.2805,
+      0.629
+     ],
+     "v": [
+      0.7124,
+      1.0
+     ],
+     "height_pct": 28.76,
+     "box_px": [
+      763,
+      1090,
+      1711,
+      1530
+     ],
+     "v7q6": "counted",
+     "silhouette_box_px": [
+      763,
+      1063,
+      1711,
+      1530
+     ]
+    },
+    "olive sprig (filler)": {
+     "id": 60,
+     "visible_px": 6331,
+     "frame_pct": 0.152,
+     "silhouette_px": 7099,
+     "visible_share": 0.892,
+     "u": [
+      0.3048,
+      0.3353
+     ],
+     "v": [
+      0.3856,
+      0.4503
+     ],
+     "height_pct": 6.47,
+     "box_px": [
+      829,
+      590,
+      912,
+      689
+     ],
+     "v7q6": "counted",
+     "silhouette_box_px": [
+      829,
+      590,
+      912,
+      703
+     ]
+    },
+    "tapers (filler)": {
+     "id": 61,
+     "visible_px": 3975,
+     "frame_pct": 0.096,
+     "silhouette_px": 3975,
+     "visible_share": 1.0,
+     "u": [
+      0.2147,
+      0.2676
+     ],
+     "v": [
+      0.4725,
+      0.5654
+     ],
+     "height_pct": 9.28,
+     "box_px": [
+      584,
+      723,
+      728,
+      865
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      584,
+      723,
+      728,
+      865
+     ]
+    },
+    "pears (filler)": {
+     "id": 62,
+     "visible_px": 2826,
+     "frame_pct": 0.068,
+     "silhouette_px": 3554,
+     "visible_share": 0.795,
+     "u": [
+      0.8893,
+      0.9195
+     ],
+     "v": [
+      0.4301,
+      0.4582
+     ],
+     "height_pct": 2.81,
+     "box_px": [
+      2419,
+      658,
+      2501,
+      701
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      2419,
+      658,
+      2501,
+      718
+     ]
+    },
+    "pendant cords": {
+     "id": 63,
+     "visible_px": 2789,
+     "frame_pct": 0.067,
+     "silhouette_px": 2826,
+     "visible_share": 0.987,
+     "u": [
+      0.2496,
+      0.3732
+     ],
+     "v": [
+      0.0,
+      0.2261
+     ],
+     "height_pct": 22.61,
+     "box_px": [
+      679,
+      0,
+      1015,
+      346
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      679,
+      0,
+      1015,
+      349
+     ]
+    }
+   },
+   "card_px": {
+    "centerpiece-vase (meiping 33 x 22.4)": {
+     "h_px": 222.1,
+     "w_px": 150.7
+    },
+    "centerpiece-vase (tapered 28 x ~12)": {
+     "h_px": 188.4,
+     "w_px": 80.8
+    },
+    "centerpiece-vase (egg 30 x 19)": {
+     "h_px": 201.9,
+     "w_px": 127.9
+    },
+    "candle-holder 11 cm": {
+     "h_px": 83.2,
+     "w_px": 45.4
+    },
+    "candle-holder 7 cm": {
+     "h_px": 52.0,
+     "w_px": 44.6
+    },
+    "pendant left 40 x 22": {
+     "h_px": 163.6,
+     "w_px": 297.5
+    },
+    "pendant right 40 x 22": {
+     "h_px": 135.9,
+     "w_px": 247.1
+    },
+    "moon jar 25 x 23": {
+     "h_px": 93.6,
+     "w_px": 86.1
+    },
+    "stone sconce 8 x 8 x 16": {
+     "h_px": 59.4,
+     "w_px": 29.7
+    },
+    "tray 20 x 13 x 1.5": {
+     "w_px": 77.2
+    },
+    "soap dispenser 7.5 x 16.5": {
+     "h_px": 63.1,
+     "w_px": 28.7
+    },
+    "cruet 10 x 18": {
+     "h_px": 82.0,
+     "w_px": 45.6
+    },
+    "mill 5.5 x 15.2": {
+     "h_px": 70.0,
+     "w_px": 25.3
+    },
+    "bowl 23 x 7.5": {
+     "h_px": 37.3,
+     "w_px": 114.3
+    },
+    "rice bowl 1 13.6 x 6": {
+     "h_px": 36.5,
+     "w_px": 82.8
+    },
+    "rice bowl 2 13.6 x 6": {
+     "h_px": 37.8,
+     "w_px": 85.7
+    },
+    "mug 1 9.8 x 9": {
+     "h_px": 58.3,
+     "w_px": 63.5
+    },
+    "mug 2 9.8 x 9": {
+     "h_px": 59.8,
+     "w_px": 65.1
+    },
+    "mug 3 9.8 x 9": {
+     "h_px": 61.3,
+     "w_px": 66.7
+    },
+    "paddle board 39 tall": {
+     "h_px": 150.7
+    },
+    "round board 34 tall": {
+     "h_px": 132.8
+    },
+    "tea towels hang 27": {
+     "h_px": 228.4
+    },
+    "bench pad 5 thick": {
+     "h_px": 38.9
+    },
+    "curtain 270 (2.82 -> 0.12)": {
+     "h_px": 1341.5
+    }
+   }
+  },
+  "D2-J": {
+   "targets": {
+    "window_near_jamb_u (4.75, 0)": -0.5823,
+    "window_head_v (2.70)": -0.5889,
+    "window_sill_v (0.75)": 0.6529,
+    "corner_u (7.25, 0)": 0.0268,
+    "shelf_u (Y 0.75..2.05 front)": [
+     0.1036,
+     0.2954
+    ],
+    "hood_u (Y 2.15..3.05 front)": [
+     0.2947,
+     0.4411
+    ],
+    "niche_u (Y 4.30..5.20 front)": [
+     0.6549,
+     0.8179
+    ],
+    "oven_u (Y 5.60)": 0.8922,
+    "moon_jar_u": 0.2303,
+    "cruet_mills_u": [
+     0.4628,
+     0.4885
+    ],
+    "bowl_u": 0.519,
+    "paper_towel_u (empty slot)": 0.6055,
+    "oven_towels_u": 0.8948,
+    "vase_u": -0.1719,
+    "candle_u": [
+     -0.41,
+     -0.3024
+    ],
+    "pendants_u_centre": [
+     -0.3335,
+     -0.0905
+    ],
+    "pendants_v": [
+     0.0634,
+     0.2247
+    ],
+    "bench_u": [
+     -0.2674,
+     0.1808
+    ],
+    "table_corner_u (3.80, 2.075)": -0.4646
+   },
+   "slots": {
+    "dining-rug": {
+     "id": 40,
+     "visible_px": 84096,
+     "frame_pct": 2.021,
+     "silhouette_px": 185214,
+     "visible_share": 0.454,
+     "u": [
+      0.0312,
+      0.3338
+     ],
+     "v": [
+      0.8549,
+      1.0
+     ],
+     "height_pct": 14.51,
+     "box_px": [
+      85,
+      1308,
+      908,
+      1530
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      0,
+      1291,
+      908,
+      1530
+     ]
+    },
+    "kitchen-runner": {
+     "id": 41,
+     "visible_px": 74324,
+     "frame_pct": 1.786,
+     "silhouette_px": 113528,
+     "visible_share": 0.655,
+     "u": [
+      0.0268,
+      0.5665
+     ],
+     "v": [
+      0.7562,
+      0.8281
+     ],
+     "height_pct": 7.19,
+     "box_px": [
+      73,
+      1157,
+      1541,
+      1267
+     ],
+     "v7q6": "counted",
+     "silhouette_box_px": [
+      73,
+      1157,
+      1541,
+      1267
+     ]
+    },
+    "curtains": {
+     "id": 42,
+     "visible_px": 0,
+     "frame_pct": 0.0,
+     "silhouette_px": 0,
+     "visible_share": 0.0
+    },
+    "open-shelf-ceramics": {
+     "id": 43,
+     "visible_px": 7963,
+     "frame_pct": 0.191,
+     "silhouette_px": 8357,
+     "visible_share": 0.953,
+     "u": [
+      0.2114,
+      0.2489
+     ],
+     "v": [
+      0.2314,
+      0.2961
+     ],
+     "height_pct": 6.47,
+     "box_px": [
+      575,
+      354,
+      677,
+      453
+     ],
+     "v7q6": "counted",
+     "silhouette_box_px": [
+      575,
+      354,
+      677,
+      462
+     ]
+    },
+    "tableware-set": {
+     "id": 44,
+     "visible_px": 2346,
+     "frame_pct": 0.056,
+     "silhouette_px": 3328,
+     "visible_share": 0.705,
+     "u": [
+      0.6691,
+      0.7228
+     ],
+     "v": [
+      0.2817,
+      0.2961
+     ],
+     "height_pct": 1.44,
+     "box_px": [
+      1820,
+      431,
+      1966,
+      453
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      1820,
+      431,
+      1966,
+      464
+     ]
+    },
+    "mug-set": {
+     "id": 45,
+     "visible_px": 6753,
+     "frame_pct": 0.162,
+     "silhouette_px": 6753,
+     "visible_share": 1.0,
+     "u": [
+      0.7265,
+      0.7897
+     ],
+     "v": [
+      0.4608,
+      0.4889
+     ],
+     "height_pct": 2.81,
+     "box_px": [
+      1976,
+      705,
+      2148,
+      748
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      1976,
+      705,
+      2148,
+      748
+     ]
+    },
+    "kitchen-sconce": {
+     "id": 46,
+     "visible_px": 3216,
+     "frame_pct": 0.077,
+     "silhouette_px": 3216,
+     "visible_share": 1.0,
+     "u": [
+      0.2279,
+      0.2452
+     ],
+     "v": [
+      0.1595,
+      0.2059
+     ],
+     "height_pct": 4.64,
+     "box_px": [
+      620,
+      244,
+      667,
+      315
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      620,
+      244,
+      667,
+      315
+     ]
+    },
+    "cutting-boards": {
+     "id": 47,
+     "visible_px": 13020,
+     "frame_pct": 0.313,
+     "silhouette_px": 14804,
+     "visible_share": 0.879,
+     "u": [
+      0.2949,
+      0.3342
+     ],
+     "v": [
+      0.3843,
+      0.4725
+     ],
+     "height_pct": 8.82,
+     "box_px": [
+      802,
+      588,
+      909,
+      723
+     ],
+     "v7q6": "counted",
+     "silhouette_box_px": [
+      802,
+      569,
+      909,
+      723
+     ]
+    },
+    "sink-set (tray)": {
+     "id": 48,
+     "visible_px": 759,
+     "frame_pct": 0.018,
+     "silhouette_px": 790,
+     "visible_share": 0.961,
+     "u": [
+      0.2412,
+      0.2794
+     ],
+     "v": [
+      0.468,
+      0.4732
+     ],
+     "height_pct": 0.52,
+     "box_px": [
+      656,
+      716,
+      760,
+      724
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      656,
+      716,
+      760,
+      724
+     ]
+    },
+    "sink-set (dispenser)": {
+     "id": 49,
+     "visible_px": 1947,
+     "frame_pct": 0.047,
+     "silhouette_px": 1947,
+     "visible_share": 1.0,
+     "u": [
+      0.2485,
+      0.2607
+     ],
+     "v": [
+      0.4248,
+      0.4686
+     ],
+     "height_pct": 4.38,
+     "box_px": [
+      676,
+      650,
+      709,
+      717
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      676,
+      650,
+      709,
+      717
+     ]
+    },
+    "condiment-set (cruet)": {
+     "id": 50,
+     "visible_px": 2646,
+     "frame_pct": 0.064,
+     "silhouette_px": 2646,
+     "visible_share": 1.0,
+     "u": [
+      0.4551,
+      0.4706
+     ],
+     "v": [
+      0.4248,
+      0.4739
+     ],
+     "height_pct": 4.9,
+     "box_px": [
+      1238,
+      650,
+      1280,
+      725
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      1238,
+      650,
+      1280,
+      725
+     ]
+    },
+    "condiment-set (mills)": {
+     "id": 51,
+     "visible_px": 2835,
+     "frame_pct": 0.068,
+     "silhouette_px": 2835,
+     "visible_share": 1.0,
+     "u": [
+      0.4743,
+      0.493
+     ],
+     "v": [
+      0.432,
+      0.4732
+     ],
+     "height_pct": 4.12,
+     "box_px": [
+      1290,
+      661,
+      1341,
+      724
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      1290,
+      661,
+      1341,
+      724
+     ]
+    },
+    "bowl": {
+     "id": 53,
+     "visible_px": 2661,
+     "frame_pct": 0.064,
+     "silhouette_px": 2712,
+     "visible_share": 0.981,
+     "u": [
+      0.5011,
+      0.5371
+     ],
+     "v": [
+      0.4536,
+      0.4758
+     ],
+     "height_pct": 2.22,
+     "box_px": [
+      1363,
+      694,
+      1461,
+      728
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      1363,
+      694,
+      1461,
+      728
+     ]
+    },
+    "tea-towel": {
+     "id": 54,
+     "visible_px": 7232,
+     "frame_pct": 0.174,
+     "silhouette_px": 17216,
+     "visible_share": 0.42,
+     "u": [
+      0.8724,
+      0.8923
+     ],
+     "v": [
+      0.3458,
+      0.4333
+     ],
+     "height_pct": 8.76,
+     "box_px": [
+      2373,
+      529,
+      2427,
+      663
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      2373,
+      528,
+      2501,
+      663
+     ]
+    },
+    "table-runner": {
+     "id": 55,
+     "visible_px": 3926,
+     "frame_pct": 0.094,
+     "silhouette_px": 3926,
+     "visible_share": 1.0,
+     "u": [
+      0.0,
+      0.071
+     ],
+     "v": [
+      0.585,
+      0.6105
+     ],
+     "height_pct": 2.55,
+     "box_px": [
+      0,
+      895,
+      193,
+      934
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      0,
+      895,
+      193,
+      934
+     ]
+    },
+    "centerpiece-vase": {
+     "id": 56,
+     "visible_px": 0,
+     "frame_pct": 0.0,
+     "silhouette_px": 0,
+     "visible_share": 0.0
+    },
+    "candle-holders": {
+     "id": 57,
+     "visible_px": 0,
+     "frame_pct": 0.0,
+     "silhouette_px": 0,
+     "visible_share": 0.0
+    },
+    "bench-pad": {
+     "id": 58,
+     "visible_px": 127068,
+     "frame_pct": 3.053,
+     "silhouette_px": 127068,
+     "visible_share": 1.0,
+     "u": [
+      0.0,
+      0.2621
+     ],
+     "v": [
+      0.7092,
+      0.998
+     ],
+     "height_pct": 28.89,
+     "box_px": [
+      0,
+      1085,
+      713,
+      1527
+     ],
+     "v7q6": "counted",
+     "silhouette_box_px": [
+      0,
+      1085,
+      713,
+      1527
+     ]
+    },
+    "dining-pendant": {
+     "id": 59,
+     "visible_px": 0,
+     "frame_pct": 0.0,
+     "silhouette_px": 0,
+     "visible_share": 0.0
+    },
+    "table": {
+     "id": 30,
+     "visible_px": 44512,
+     "frame_pct": 1.07,
+     "silhouette_px": 62919,
+     "visible_share": 0.707,
+     "u": [
+      0.0,
+      0.1419
+     ],
+     "v": [
+      0.5804,
+      0.9261
+     ],
+     "height_pct": 34.58,
+     "box_px": [
+      0,
+      888,
+      386,
+      1417
+     ],
+     "v7q6": "counted",
+     "silhouette_box_px": [
+      0,
+      888,
+      386,
+      1423
+     ]
+    },
+    "chairs": {
+     "id": 31,
+     "visible_px": 0,
+     "frame_pct": 0.0,
+     "silhouette_px": 0,
+     "visible_share": 0.0
+    },
+    "bench": {
+     "id": 32,
+     "visible_px": 77337,
+     "frame_pct": 1.858,
+     "silhouette_px": 178767,
+     "visible_share": 0.433,
+     "u": [
+      0.0,
+      0.268
+     ],
+     "v": [
+      0.7294,
+      1.0
+     ],
+     "height_pct": 27.06,
+     "box_px": [
+      0,
+      1116,
+      729,
+      1530
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      0,
+      1111,
+      729,
+      1530
+     ]
+    },
+    "olive sprig (filler)": {
+     "id": 60,
+     "visible_px": 0,
+     "frame_pct": 0.0,
+     "silhouette_px": 0,
+     "visible_share": 0.0
+    },
+    "tapers (filler)": {
+     "id": 61,
+     "visible_px": 0,
+     "frame_pct": 0.0,
+     "silhouette_px": 0,
+     "visible_share": 0.0
+    },
+    "pears (filler)": {
+     "id": 62,
+     "visible_px": 1831,
+     "frame_pct": 0.044,
+     "silhouette_px": 2306,
+     "visible_share": 0.794,
+     "u": [
+      0.5085,
+      0.5309
+     ],
+     "v": [
+      0.4301,
+      0.4542
+     ],
+     "height_pct": 2.42,
+     "box_px": [
+      1383,
+      658,
+      1444,
+      695
+     ],
+     "v7q6": "NOT counted (small or hidden)",
+     "silhouette_box_px": [
+      1383,
+      658,
+      1444,
+      710
+     ]
+    },
+    "pendant cords": {
+     "id": 63,
+     "visible_px": 0,
+     "frame_pct": 0.0,
+     "silhouette_px": 0,
+     "visible_share": 0.0
+    }
+   },
+   "card_px": {
+    "centerpiece-vase (meiping 33 x 22.4)": {
+     "h_px": 307.6,
+     "w_px": 208.8
+    },
+    "centerpiece-vase (tapered 28 x ~12)": {
+     "h_px": 261.0,
+     "w_px": 111.8
+    },
+    "centerpiece-vase (egg 30 x 19)": {
+     "h_px": 279.6,
+     "w_px": 177.1
+    },
+    "candle-holder 11 cm": {
+     "h_px": 130.1,
+     "w_px": 71.0
+    },
+    "candle-holder 7 cm": {
+     "h_px": 77.1,
+     "w_px": 66.1
+    },
+    "pendant left 40 x 22": {
+     "h_px": 246.5,
+     "w_px": 448.2
+    },
+    "pendant right 40 x 22": {
+     "h_px": 179.9,
+     "w_px": 327.2
+    },
+    "moon jar 25 x 23": {
+     "h_px": 101.4,
+     "w_px": 93.3
+    },
+    "stone sconce 8 x 8 x 16": {
+     "h_px": 64.2,
+     "w_px": 32.1
+    },
+    "tray 20 x 13 x 1.5": {
+     "w_px": 81.8
+    },
+    "soap dispenser 7.5 x 16.5": {
+     "h_px": 67.2,
+     "w_px": 30.5
+    },
+    "cruet 10 x 18": {
+     "h_px": 74.6,
+     "w_px": 41.4
+    },
+    "mill 5.5 x 15.2": {
+     "h_px": 62.8,
+     "w_px": 22.7
+    },
+    "bowl 23 x 7.5": {
+     "h_px": 32.3,
+     "w_px": 99.0
+    },
+    "rice bowl 1 13.6 x 6": {
+     "h_px": 27.2,
+     "w_px": 61.8
+    },
+    "rice bowl 2 13.6 x 6": {
+     "h_px": 27.3,
+     "w_px": 62.0
+    },
+    "mug 1 9.8 x 9": {
+     "h_px": 41.1,
+     "w_px": 44.8
+    },
+    "mug 2 9.8 x 9": {
+     "h_px": 41.2,
+     "w_px": 44.9
+    },
+    "mug 3 9.8 x 9": {
+     "h_px": 41.3,
+     "w_px": 44.9
+    },
+    "paddle board 39 tall": {
+     "h_px": 154.4
+    },
+    "round board 34 tall": {
+     "h_px": 135.3
+    },
+    "tea towels hang 27": {
+     "h_px": 133.6
+    },
+    "bench pad 5 thick": {
+     "h_px": 47.7
+    },
+    "curtain 270 (2.82 -> 0.12)": {
+     "h_px": 2254.1
+    }
+   }
+  }
+ },
+ "points": {
+  "table": [
+   4.6,
+   1.65
+  ],
+  "chairs": [
+   [
+    4.2,
+    0.9
+   ],
+   [
+    5.0,
+    0.9
+   ]
+  ],
+  "bench": [
+   3.9,
+   5.3,
+   2.3,
+   2.65
+  ],
+  "dining-rug": [
+   3.45,
+   5.75,
+   0.55,
+   2.75
+  ],
+  "kitchen-runner": [
+   6.08,
+   6.58,
+   1.0,
+   3.8
+  ],
+  "curtains": [
+   4.57,
+   4.77,
+   0.12
+  ],
+  "table-runner": [
+   3.9,
+   5.3,
+   1.45,
+   1.85
+  ],
+  "centerpiece-vase": [
+   4.6,
+   1.65,
+   0.753
+  ],
+  "candle-holders": [
+   [
+    4.18,
+    1.56,
+    0.11
+   ],
+   [
+    4.3,
+    1.66,
+    0.07
+   ]
+  ],
+  "bench-pad": [
+   3.95,
+   5.25,
+   2.3,
+   2.65,
+   0.45,
+   0.5
+  ],
+  "dining-pendant": [
+   [
+    4.27,
+    1.62
+   ],
+   [
+    4.87,
+    1.62
+   ]
+  ],
+  "pendant_bottom": 1.38,
+  "pendant_top": 1.6,
+  "open-shelf-ceramics": [
+   7.125,
+   1.55,
+   1.59
+  ],
+  "kitchen-sconce": [
+   7.25,
+   1.55,
+   2.05
+  ],
+  "cutting-boards": {
+   "paddle": [
+    1.965,
+    2.15
+   ],
+   "board": [
+    2.025,
+    2.22
+   ]
+  },
+  "sink-set (tray)": [
+   7.035,
+   7.165,
+   1.67,
+   1.87
+  ],
+  "sink-set (dispenser)": [
+   7.12,
+   1.72
+  ],
+  "condiment-set (cruet)": [
+   7.14,
+   3.12
+  ],
+  "condiment-set (mills)": [
+   [
+    7.16,
+    3.22
+   ],
+   [
+    7.16,
+    3.29
+   ]
+  ],
+  "bowl": [
+   7.0,
+   3.5
+  ],
+  "tableware-set": [
+   [
+    6.85,
+    4.48
+   ],
+   [
+    6.85,
+    4.66
+   ]
+  ],
+  "mug-set": [
+   [
+    6.85,
+    4.8
+   ],
+   [
+    6.85,
+    4.92
+   ],
+   [
+    6.85,
+    5.04
+   ]
+  ],
+  "tea-towel": {
+   "natural": [
+    5.48,
+    5.67
+   ],
+   "grey": [
+    5.59,
+    5.72
+   ],
+   "z": [
+    1.09,
+    1.36
+   ],
+   "x": 6.6
+  }
+ },
+ "moved": {
+  "dining-pendant": {
+   "brief": [
+    [
+     4.27,
+     1.65
+    ],
+    [
+     4.87,
+     1.65
+    ]
+   ],
+   "clay": [
+    [
+     4.27,
+     1.62
+    ],
+    [
+     4.87,
+     1.62
+    ]
+   ],
+   "move_m": 0.03,
+   "why": "0.03 toward the window together: the D2-J margin from 0.54 % to 1.35 % (condition a passes) and the right lantern to the corner from 2.07 % to 2.57 %"
+  },
+  "curtains": {
+   "brief": [
+    4.62,
+    4.82
+   ],
+   "clay": [
+    4.57,
+    4.77
+   ],
+   "move_m": 0.05,
+   "why": "0.05 toward the glass (18 cm on the glass, 2 cm on the wall): the curtain to the left lantern from 1.06 % to 1.47 %"
+  }
+ },
+ "licence_limit": "no point inside the licence meets condition (b): with the pair's 0.60 spacing fixed, the gap between the two lanterns is 1.65-1.72 % at every licensed position, and the curtain-to-lantern gap reaches at most 1.47 % while (a) still passes. A spacing of 0.62 (pair -0.02) would give 2.13 % between the lanterns but 1.11 % to the curtain and 0.79 % in D2-J. Reported to the designer (brief ch. 2: a larger move goes back to the designer); rendered at the best licensed point",
+ "empty_slots": {
+  "paper-towel-holder": "step 0 check (1): neither Style 2 nor Style 3 reads as dark wood (L 18-40, C* <= 30); the slot stays empty (brief ch. 2 and 13.3)",
+  "floor-vase": "gap (ch. 9)",
+  "canisters": "gap (ch. 9)",
+  "utensil-crock": "gap (ch. 9)",
+  "herb-pots": "not used (ma)",
+  "step-stool": "not used (ma)",
+  "framed-art": "not used (ma)",
+  "counter-vessel": "not used (ma)"
+ },
+ "hard_conditions": {
+  "a_D2J_lanterns_and_cords_max_u": -0.0135,
+  "a_D2J_pixels_in_frame": 0,
+  "a_pass (max u <= -0.01)": true,
+  "b_curtain_u": [
+   0.1235,
+   0.1746
+  ],
+  "b_left_lantern_u": [
+   0.1893,
+   0.3081
+  ],
+  "b_right_lantern_u": [
+   0.325,
+   0.4184
+  ],
+  "b_corner_u (7.25, 0)": 0.4441,
+  "b_gaps": {
+   "curtain_to_left": 0.0147,
+   "left_to_right": 0.0169,
+   "right_to_corner": 0.0257
+  },
+  "b_pass (each >= 0.02)": false,
+  "c_sprig_top_Z": 1.2,
+  "c_lantern_bottom_Z": 1.38,
+  "c_gap_m": 0.18,
+  "c_frame_gap_px (sprig top to lantern bottom)": 104,
+  "c_pass": true,
+  "d_moon_jar_u": [
+   0.5801,
+   0.6121
+  ],
+  "d_hood_left_edge_u": 0.6536,
+  "d_gap": 0.0414,
+  "d_pass (>= 0.02)": true,
+  "e": "every product's card size in canvas pixels: card_px_D1J / card_px_D2J (the layers are measured against these)"
+ },
+ "id_legend": {
+  "0": "sky",
+  "1": "floor",
+  "2": "window_wall",
+  "3": "kitchen_wall",
+  "4": "west_wall",
+  "5": "living_wall",
+  "6": "ceiling",
+  "7": "window_glass",
+  "8": "window_frame",
+  "9": "reveal",
+  "10": "outside",
+  "11": "lower_fronts",
+  "12": "plinth",
+  "13": "counter",
+  "14": "backsplash",
+  "15": "sink",
+  "16": "tap",
+  "17": "hob",
+  "18": "hood",
+  "19": "shelf",
+  "20": "led",
+  "21": "tall_units",
+  "22": "niche",
+  "23": "niche_shelf",
+  "24": "oven",
+  "25": "oven_handle",
+  "26": "west_units",
+  "27": "side_panel",
+  "28": "soffit",
+  "30": "table",
+  "31": "chairs",
+  "32": "bench",
+  "40": "dining-rug",
+  "41": "kitchen-runner",
+  "42": "curtains",
+  "43": "open-shelf-ceramics",
+  "44": "tableware-set",
+  "45": "mug-set",
+  "46": "kitchen-sconce",
+  "47": "cutting-boards",
+  "48": "sink-set (tray)",
+  "49": "sink-set (dispenser)",
+  "50": "condiment-set (cruet)",
+  "51": "condiment-set (mills)",
+  "53": "bowl",
+  "54": "tea-towel",
+  "55": "table-runner",
+  "56": "centerpiece-vase",
+  "57": "candle-holders",
+  "58": "bench-pad",
+  "59": "dining-pendant",
+  "60": "olive sprig (filler)",
+  "61": "tapers (filler)",
+  "62": "pears (filler)",
+  "63": "pendant cords"
+ },
+ "depth16": "depth along the view axis, metres x 65535/12"
+}

@@ -1,0 +1,53 @@
+{
+ "id": "dj-step0-checks-2026-12-05",
+ "by": "render-agent",
+ "brief": "briefs/scene-japandi-dining-2026-12-05.md ch. 2 (step 0, 0 tokens)",
+ "how": "every SKU photo of the cards read in scratch only (python3.12 -I; $HD_SCRATCH/stills/sup/<card>/, gathered by stills/sup.py + dl.sh); none in the repo. Lab medians white-balanced (von Kries in linear light) on the photo's own white wall or backdrop; tools in $HD_SCRATCH/dj (woodlab.py, lab0.py, sheet.py)",
+ "checks": {
+  "1_paper_towel_holder": {
+   "card": "data/products/dining/paper-towel-holder/paper-towel-holder-aliexpress-slotted-wood-round-base-31.json",
+   "target": "dark wood: L 18-40 and C* <= 30 in neutral light",
+   "measured": {
+    "style-1 (12000059408071987, photo 00)": {"L": 71.4, "a": 15.0, "b": 39.0, "C": 42.2, "h": 69.0, "reads": "light honey beech"},
+    "style-2 (12000059408071988, photo 01)": {"L": 31.4, "a": 25.0, "b": 33.0, "C": 41.8, "h": 52.9, "reads": "red-brown (C* 42 > 30), as in the warm-modern check (C* 44)"},
+    "style-3 (12000059408071989, photo 02)": {"L": 54.5, "a": 16.0, "b": 36.0, "C": 40.2, "h": 66.0, "reads": "honey-brown with darker streaks (L 54 > 40)"}
+   },
+   "verdict": "FAIL: no SKU reads as walnut. The slot stays EMPTY (brief ch. 2, ch. 9, 13.3 default): 17 sold products in the room, not 18. No render, no studio still, no shipping row needed"
+  },
+  "2_bench_pad_tone": {
+   "card": "data/products/dining/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5.json",
+   "measured": {
+    "color 10 rice gray (photo 00, the 35x35x5 SKU image shared by the colour)": {"L": 93.7, "a": 1.0, "b": 5.0, "C": 5.1, "h": 78.7},
+    "color 6 light gray (photo 170)": {"L": 79.6, "a": 2.0, "b": 2.0, "C": 2.8, "h": 45.0},
+    "color 9 khaki (photo 34)": {"L": 89.4, "a": 1.0, "b": 9.0, "C": 9.1, "h": 83.7}
+   },
+   "verdict": "PASS: rice gray reads a warm oat-stone (h 79, b* +5), not a cold grey; the photo is exposed high (L 94), so in the room it is rendered as a warm stone in the #BCB4A6 family, not white. color 10 rice gray 130x35x5 (12000045641914398) stays"
+  },
+  "3_stone_sconce_430468": {
+   "card": "data/products/bath/wall-sconce/wall-sconce-aliexpress-wabi-sabi-natural-stone-430468.json",
+   "sku": "16CM yellow stone (12000049092105182), its SKU photo 01",
+   "measured": "the SKU photo's own dimension lines: H 16 cm (vertical), W 8 cm (across the wall), L 8 cm (the projection from the wall)",
+   "faces": "the open bottom glows (a lit opal opening, photo 01 and the close-up 07 show a hollow box open below); the thin travertine shows warm amber spots through the front face when lit (photo 01); gallery photo 03 shows the vertical block lighting both up and down on the wall, and photo 00 (the 12 cm cube) a glow above it",
+   "verdict": "PASS: 8 x 8 x 16, vertical, 8 cm off the wall. Light: the down cone from the open bottom as briefed; a short soft up-wash is allowed because the listing's photo 03 shows it (brief ch. 5: up-light only if the SKU photo shows it); a faint amber translucency in the stone"
+  },
+  "4_mugs_dark_brown": {
+   "sku": "CJHS114636402BY (photo 01)",
+   "verdict": "PASS: a charcoal-black glaze band on the rim and inside, with a faint metallic sheen; a sandy unglazed body with rust-orange flecks; thin handle"
+  },
+  "5_tea_towels_grey": {
+   "sku": "grey 1pc (12000059652334995, photo 14) and linen (12000059652334993, photo 16)",
+   "measured": {"grey": {"L": 60.4, "a": 2.0, "b": 0.0}, "linen": {"L": 74.1, "a": 2.0, "b": 6.0}},
+   "verdict": "PASS: the grey is a warm-neutral grey (a* +2, b* 0), not bluish; the linen a natural flax (b* +6)"
+  },
+  "6_runner_dark_grey": {
+   "sku": "dark grey 40x140 (12000044133070167, photo 32)",
+   "measured": {"raw": {"L": 20.0, "a": 2.0, "b": -2.0}, "card_target #646462": {"L": 42.4, "a": 0.0, "b": 1.0}},
+   "verdict": "PASS with a note: a neutral charcoal (C* 2.8), darker than #646462 in the photo's moody light, very slightly cool (b* -2) but not blue-grey; rendered as #646462 neutral (b* 0..+1), never blue"
+  }
+ },
+ "for_the_coordinator_not_blocking": {
+  "prices": "data/economics/products.json rows for every product marked 'to price' in ch. 5 (curtains, kitchen-sconce, cutting-boards, bowl, tea-towel, table-runner, candle-holders, bench-pad, centerpiece-vase option 2) are the pricing agent's (ch. 2); not done here",
+  "shipping_rows": "runner dark grey 40x140 (12000044133070167), mugs CJHS114636402BY, lantern pair 2Pcs (12000060627931542), tea towels linen and grey, black vase Black L; the paper stand needs none now (empty)",
+  "e27_kits": "two approved E27 kits for the lantern pair (the coordinator, ch. 2)"
+ }
+}
