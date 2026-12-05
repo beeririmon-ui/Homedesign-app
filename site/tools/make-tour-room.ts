@@ -87,11 +87,18 @@ type SlotCfg = {
   of?: string;
   /** MOCK5: which product of the manifest's slot (a slot with two products); absent: every layer of the slot */
   product?: string;
-  /** MOCK6, the safety rule: shown and not sold here ("blocked"), or waiting for its standard ("notify") */
-  sale?: 'blocked' | 'notify';
+  /** MOCK6, the safety rule: shown and not sold here ("blocked"), or waiting for its standard ("notify"); FB45 (FB43): a
+   *  placeholder of the studio's ("soon": the new living rooms' rug, no SKU), its own /soon/ page */
+  sale?: 'blocked' | 'notify' | 'soon';
   /** MOCK6: the short line the visitor reads in place of a price ("לא במכירה"), and why, in a sentence */
   sale_he?: string;
   sale_why_he?: string;
+  /** MOCK20 (PR1): false: the layer, its shadow and its mark are the internal build's only (HD_PUBLIC=0); the preview and
+   *  share builds drop them (M0-J's frames over the sofa). A manifest row's own `public: false` says the same */
+  public?: false;
+  /** MOCK20 (M0J-L12): the slot enters and leaves with another (the cushions and the table group with the fixed sofa and
+   *  table, whose layer holds their ghosts): the reveal and the gathering move them as one */
+  reveal_with?: string;
 };
 type Cfg = {
   room: string;
@@ -122,7 +129,7 @@ type Cfg = {
    *  the folder's file with the full-precision box, for a 1920 frame) */
   /** MOCK8: `max`: the largest difference a finish gate accepts (M0-W fix1: the render's own recompose of its stored
    *  frame is off by 1 in about 3,300 px, checks-m0w-fix1.json) */
-  gate?: { kind: 'finish' | 'fb16'; frame_box_from?: string; max?: number };
+  gate?: { kind: 'finish' | 'fb16' | 'stack'; frame_box_from?: string; max?: number; module?: string; func?: string };
   /** MOCK8 (FB16): the frame of the manifest's `fb16.frames` (default: `frame_id`, else `camera`): its grade (Lab) is
    *  applied on the composite by the engine, and its glows over the graded frame (screen; B1's glass: multiply) */
   fb16_frame?: string;
@@ -138,6 +145,17 @@ type Cfg = {
   light_slots?: Record<string, string>;
   /** MOCK5: the frame's base (default plate.png) */
   plate?: string;
+  /** MOCK20: the empty room's base (M0-J's unlit plate): drawn over the base while the room is empty, so a reveal starts
+   *  from the lamps off and the light comes up with the products */
+  empty_plate?: string;
+  /** MOCK20: the room's picture for a page outside the tour (the /soon/ page): the public default frame, at 1920 */
+  still?: string;
+  /** MOCK20 (PR1): the public default frame (without the `public: false` slots), which the gate checks the stack against
+   *  too */
+  public_truth?: string;
+  /** MOCK20: false: a slot's depth is its config's `depth_m` (a house of another architecture, DIR2), never the shared
+   *  slots' plan place */
+  plan_depth?: false;
   plan: string;
   camera: string;
   room_plan: string;
@@ -183,6 +201,8 @@ type MLayer = {
   frame?: string;
   sub?: number;
   retired?: unknown;
+  /** MOCK20 (PR1): false: the row is the internal frame's only (M0-J's frames over the sofa) */
+  public?: boolean;
 };
 type MVariant = { slot: string; product: string; default: boolean; layer: string; shadow: string; card?: string; frame?: string; retired?: unknown };
 /** MOCK14: one layer row of a product (its layer and its shadow); a product may be several (MB1's east and west sconce) */
@@ -217,6 +237,15 @@ const [W, H] = m.canvas;
 const PLATE = c.plate ?? 'plate.png';
 const GROUP = c.group ?? c.room;
 const sha = (f: string) => createHash('sha256').update(readFileSync(f)).digest('hex');
+/** MOCK20 (FB53): the style whose house has the whole tour (tools/tour/frames.json); a frame of another style is that
+ *  style's room, named for the page `<room>--<style>` (its data's `room`, the key the page finds it by, the /soon/ page's
+ *  address), so it never stands for the tour style's frame of the same room */
+const TOUR_STYLE = read<{ style: string }>(sitePath('tools/tour/frames.json')).style;
+const KEY = c.style === TOUR_STYLE ? c.room : `${c.room}--${c.style}`;
+/** the style's own name (data/story/story.json), never the tour style's for another house */
+const STYLE_HE =
+  read<{ styles: { id: string; name_he: string }[] }>(repoPath('data/story/story.json')).styles.find((s) => s.id === c.style)?.name_he ??
+  fail(`no style ${c.style} in data/story/story.json`);
 
 // ---------- the frame's layers: z, then the manifest's own `sub` and order where two share a z ----------
 // (a manifest of one frame may use `frame` for something else: MB0's variants name their composite there)
@@ -250,6 +279,16 @@ for (const id of c.prints ?? []) {
 }
 /** the tour's slots in the order of their first layer */
 const order = [...pieces.keys()];
+/** MOCK20 (PR1): the slots the preview and share builds drop (the config's `public: false`, or a manifest row's) */
+const pubOff = new Set(order.filter((id) => c.slots[id]!.public === false || pieces.get(id)!.some((l) => l.public === false)));
+// MOCK20 (M0J-L12): a slot that enters with another enters with one that is in the frame and enters on its own
+for (const id of order) {
+  const w = c.slots[id]!.reveal_with;
+  if (!w) continue;
+  if (!pieces.has(w)) fail(`slot ${id}: reveal_with ${w}, which the frame does not compose`);
+  if (c.slots[w]!.reveal_with) fail(`slot ${id}: reveal_with ${w}, which enters with ${c.slots[w]!.reveal_with} itself`);
+  if (pubOff.has(w) !== pubOff.has(id)) fail(`slot ${id}: reveal_with ${w}, one of them public and the other not`);
+}
 const zOf = (id: string) => pieces.get(id)![0]!.z;
 
 // ---------- virtual layers: a slot's several layers of one product as one, and a light masked by every alpha ----------
@@ -481,6 +520,7 @@ for (const id of WHEELS) {
   if (n < 2 || n > 12) fail(`the wheel slot ${id} has ${n} options, not 2 to 12`);
 }
 const wheelOpts = new Map(WHEELS.map((id) => [id, optsOf.get(id)!]));
+for (const id of WHEELS) if (pubOff.has(id)) fail(`the wheel ${id} is public: false: a wheel of the internal build only is not supported`);
 const isWheel = (id: string) => wheelOpts.has(id);
 /** MOCK6: a wheel of many options (4–12): a patch file each, loaded only when chosen; two or three sit on the atlas */
 const many = (id: string) => wheelOpts.get(id)!.length > 3;
@@ -501,13 +541,19 @@ const rint = (x: number) => {
 };
 /** every default alpha of the frame, as the render tools accumulate it: 1 − Π(1 − a) */
 let aAll: Float64Array | null = null;
+/** MOCK20 (PR1): the lights the internal build draws in place of the public ones (masked by the `public: false` slots'
+ *  alpha too), by the light's index; only where that changes them */
+const lightInt = new Map<number, string>();
 let gateNote = '';
 {
   const st = new Float64Array(W * H * 3);
   const plate = await raw(PLATE, 3);
   for (let i = 0; i < st.length; i++) st[i] = plate[i]! / 255;
   const acc = new Float64Array(W * H);
+  // MOCK20 (PR1): every default alpha but the `public: false` slots': the public frame's lights are masked by these
+  const accPub = pubOff.size ? new Float64Array(W * H) : acc;
   for (const l of layers) {
+    const off = pubOff.has(tourSlotOf(l));
     const p = await raw(l.layer, 4);
     const s = await raw(l.shadow, 1);
     for (let i = 0; i < W * H; i++) {
@@ -517,20 +563,35 @@ let gateNote = '';
       const a = al / 255;
       for (let k = 0; k < 3; k++) st[i * 3 + k] = rint(((st[i * 3 + k]! * 255 * sh) / 255) * (1 - a) + p[i * 4 + k]! * a) / 255;
       if (al) acc[i] = 1 - (1 - acc[i]!) * (1 - al / 255);
+      if (al && !off && accPub !== acc) accPub[i] = 1 - (1 - accPub[i]!) * (1 - al / 255);
     }
   }
   if (MASK_LIGHT) aAll = acc;
+  if (pubOff.size && !MASK_LIGHT) fail(`public: false slots in a frame whose lights are not masked by every alpha: not supported`);
   for (const [n, e] of lightEntries.entries()) {
     const L = await raw(e.file, 3);
     let Lm = L;
     if (aAll) {
       // the light under the products goes, as the render tools take it out: rint(L × (1 − every alpha))
-      Lm = Buffer.alloc(L.length);
-      for (let i = 0; i < W * H; i++) for (let k = 0; k < 3; k++) Lm[i * 3 + k] = Math.min(255, rint(L[i * 3 + k]! * (1 - aAll[i]!)));
+      const masked = (a: Float64Array) => {
+        const out = Buffer.alloc(L.length);
+        for (let i = 0; i < W * H; i++) for (let k = 0; k < 3; k++) out[i * 3 + k] = Math.min(255, rint(L[i * 3 + k]! * (1 - a[i]!)));
+        return out;
+      };
+      Lm = masked(aAll);
+      // MOCK20 (PR1): the page's light is the public frame's (masked without the `public: false` slots); the internal
+      // build swaps in this one (masked by them too) where it differs
+      const Lp = accPub === aAll ? Lm : masked(accPub);
       const name = `virtual/light-${n}.png`;
-      virt.set(name, { data: Lm, ch: 3 });
-      cache.set(`${name}:3`, Lm);
+      virt.set(name, { data: Lp, ch: 3 });
+      cache.set(`${name}:3`, Lp);
       e.file = name;
+      if (Lp !== Lm && !Lp.equals(Lm)) {
+        const iname = `virtual/light-${n}.int.png`;
+        virt.set(iname, { data: Lm, ch: 3 });
+        cache.set(`${iname}:3`, Lm);
+        lightInt.set(n, iname);
+      }
     }
     for (let i = 0; i < st.length; i++) if (Lm[i]) st[i] = (255 - rint(((255 - st[i]! * 255) * (255 - Lm[i]!)) / 255)) / 255;
   }
@@ -552,6 +613,23 @@ let gateNote = '';
     if (g.mean > FB16_GATE.mean || g.p99 > FB16_GATE.p99 || g.over8 > FB16_GATE.over8)
       fail(`the stack graded misses ${c.truth}: mean ${g.mean}, p99 ${g.p99}, ${(g.over8 * 100).toFixed(2)}% over 8 (limits ${JSON.stringify(FB16_GATE)})`);
     gateNote = `${c.truth} (${g.size.join('×')}, fb16: the grade and the glows on the stack) within the finish's grain: mean ${g.mean}, p99 ${g.p99}, ${(g.over8 * 100).toFixed(2)}% over 8`;
+  } else if (c.gate?.kind === 'stack') {
+    // MOCK20: the folder's own compose function (M0-J: tools/split_m0j.py), read only, against its default frames: the
+    // internal one with every layer, and (PR1) the public one without the `public: false` slots
+    const mod = c.gate.module ?? fail('a stack gate names the folder\'s compose module (`module`)');
+    const gate = (truth: string, skip: string[]) => {
+      const args = [sitePath('tools/tour/gate_stack.py'), dir, c.manifest, truth, '--module', mod, '--func', c.gate!.func ?? 'compose', '--plate', PLATE];
+      const out = execFileSync('python3.12', ['-I', '-B', ...args, ...(skip.length ? ['--skip', skip.join(',')] : [])], { encoding: 'utf8' });
+      const g = JSON.parse(out) as { max: number; differing: number; size: [number, number] };
+      if (g.max > (c.gate!.max ?? 0)) fail(`the layers, as the folder composes them, miss ${truth} on ${g.differing} channel values (max ${g.max})`);
+      return `${truth} (${g.size.join('×')}${skip.length ? `, without ${skip.join(', ')}` : ''}) ${g.differing ? `within ${g.max} on ${g.differing} channel values` : 'to the value'}`;
+    };
+    const notes = [gate(c.truth, [])];
+    if (pubOff.size) {
+      const skip = [...new Set([...pubOff].flatMap((id) => pieces.get(id)!.map((l) => l.slot)))];
+      notes.push(gate(c.public_truth ?? fail('public: false slots need the public default frame (`public_truth`) to gate against'), skip));
+    }
+    gateNote = `${notes.join(' and ')}, the folder's own compose`;
   } else if (c.gate?.kind === 'finish') {
     // MOCK7: the folder's own finish (its compose, its frame view), read only, against the folder's default frame
     const args = [sitePath('tools/tour/gate_finish.py'), dir, c.manifest, c.truth, repoPath('assets/renders/tools/finish')];
@@ -919,7 +997,13 @@ type StudioRow = {
 };
 // the tool's own test names a studio of its own (tools/test/mock12-wheels.test.ts), never the render folder's
 const STUDIO_MANIFEST = process.env.HD_WHEEL_STUDIO ?? repoPath(`assets/renders/wheel-studio/${c.style}`, 'manifest.json');
-const studioAll = existsSync(STUDIO_MANIFEST) ? read<{ variants: StudioRow[] }>(STUDIO_MANIFEST).variants : [];
+// MOCK20: a style beside the tour's reuses the tour style's studio (the same backdrop, light and angle: the Japandi studio
+// manifest says so), its own stills first
+const STUDIO_TOUR = repoPath(`assets/renders/wheel-studio/${TOUR_STYLE}`, 'manifest.json');
+const studioAll = [
+  ...(existsSync(STUDIO_MANIFEST) ? read<{ variants: StudioRow[] }>(STUDIO_MANIFEST).variants : []),
+  ...(!process.env.HD_WHEEL_STUDIO && c.style !== TOUR_STYLE && existsSync(STUDIO_TOUR) ? read<{ variants: StudioRow[] }>(STUDIO_TOUR).variants : []),
+];
 // MOCK13.1: the stills QA failed (supplier pixels, another shape) are never shown: tools/studio-exclude.json, one line a
 // still (`<room>/<slot>/<variant>`); a line that names no still of the manifest stops the build
 const stillKey = (r: StudioRow) => `${r.room}/${r.slot}/${r.variant}`;
@@ -1047,6 +1131,8 @@ const studioFor = (s: Shown): StudioRow | null => {
 const studioOf = new Map(shownList.map((s) => [s.key, studioFor(s)]));
 for (const r of studioOf.values()) if (r && !existsSync(studioFile(r))) fail(`the studio picture ${r.webp} is missing`);
 const STUDIO = 512;
+/** MOCK20: the width of the room's picture outside the tour */
+const STILL_W = 1920;
 
 // ---------- build (cached by a stamp of the inputs and this file) ----------
 const lightSources = (Array.isArray(m.light) ? m.light : [m.light]).filter(inFrame).map((x) => lightFile(x.file));
@@ -1054,6 +1140,10 @@ const sources = [
   ...new Set([
     PLATE,
     c.truth,
+    // MOCK20: the empty room's base, the room's picture, the public default frame (the PR1 gate's)
+    ...(c.empty_plate ? [c.empty_plate] : []),
+    ...(c.still ? [c.still] : []),
+    ...(c.public_truth ? [c.public_truth] : []),
     ...layers.flatMap((l) => [l.layer, l.shadow]),
     // MOCK14: an option's source rows (several: their files, never the merge's virtual name)
     ...[...wheelOpts.values()].flat().flatMap((o) => o.rows.flatMap((r) => [r.layer, r.shadow])),
@@ -1076,7 +1166,9 @@ if (c.pin) {
   );
   if (process.argv.includes('--write-pin')) {
     const note =
-      "MOCK7 (2026-11-26): the living room, M0-W (the coordinator's update to briefs/site-mock7-tour-transitions-2026-11-26.md): every file tools/make-tour-room.ts reads for it, by content (sha256: the folder is not in git yet, so a changed file stops the build instead of being read from git's copy). The phase 2 room's pin (git blobs, manifest-basket.json) is tools/tour/living-room-phase2.pin.json. `npx --no-install tsx tools/make-tour-room.ts tools/tour/living-room-m0w.warm-modern.json --write-pin` writes this again.";
+      c.style === TOUR_STYLE
+        ? "MOCK7 (2026-11-26): the living room, M0-W (the coordinator's update to briefs/site-mock7-tour-transitions-2026-11-26.md): every file tools/make-tour-room.ts reads for it, by content (sha256: the folder is not in git yet, so a changed file stops the build instead of being read from git's copy). The phase 2 room's pin (git blobs, manifest-basket.json) is tools/tour/living-room-phase2.pin.json. `npx --no-install tsx tools/make-tour-room.ts tools/tour/living-room-m0w.warm-modern.json --write-pin` writes this again."
+        : `MOCK20 (2026-12-05): ${KEY}, ${relative(REPO, dir)}: every file tools/make-tour-room.ts reads for it, by content (sha256), so a changed or replaced render file stops the build instead of entering the tour unseen. \`npx --no-install tsx tools/make-tour-room.ts ${CFG} --write-pin\` writes this again (only after QA passed the new files).`;
     writeFileSync(sitePath(c.pin), JSON.stringify({ note, manifest: relative(REPO, join(dir, c.manifest)), hash: 'sha256', files }, null, 2) + '\n');
     console.log(`make-tour-room: pinned ${Object.keys(files).length} files → ${c.pin}`);
   } else {
@@ -1115,6 +1207,10 @@ type Built = {
       /** MOCK8: the glows (FB16), on lossy pages after the lights' */
       glow: AtlasRef[];
       pages: { product: [number, number][]; shadow: [number, number][] };
+      /** MOCK20 (PR1): how many of the pages, at the end of each list, are the internal build's only */
+      internal: { product: number; shadow: number };
+      /** MOCK20 (PR1): the internal build's lights, by the light's index, where they differ from the public ones */
+      lightInt: Record<number, AtlasRef>;
       /** MOCK6: a wheel's options (two or three) on the frame's own atlas pages, a place each ([page, x, y, w, h]);
        *  MOCK12: by wheel. A wheel of many options has none here: a patch file each */
       wheels: Record<string, { product: AtlasRef[]; shadow: AtlasRef[] }>;
@@ -1134,7 +1230,8 @@ type Built = {
 let built: Built;
 const others = order.filter((id) => !isWheel(id));
 const cached = existsSync(STAMP) ? read<{ stamp: string; built: Built }>(STAMP) : null;
-if (cached?.stamp === stamp && cached.built.cut && cached.built.atlas[WIDTHS.lo]?.wheels && cached.built.studio?.prints) built = cached.built;
+if (cached?.stamp === stamp && cached.built.cut && cached.built.atlas[WIDTHS.lo]?.wheels && cached.built.atlas[WIDTHS.lo]?.internal && cached.built.studio?.prints)
+  built = cached.built;
 else {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
@@ -1189,10 +1286,13 @@ else {
         ss.push(await piece(opts[n]!.shadow, 'shadow', rects[id]!, Wt));
       }
     }
-    const prods = [...(await Promise.all(others.map((id) => piece(slotPiece.get(id)!.layer, 'product', rects[id]!, Wt)))), ...sp];
+    // MOCK20 (PR1): the `public: false` slots' pieces go on pages of their own, after every other page
+    const pubOthers = others.filter((id) => !pubOff.has(id));
+    const intOthers = others.filter((id) => pubOff.has(id));
+    const prods = [...(await Promise.all(pubOthers.map((id) => piece(slotPiece.get(id)!.layer, 'product', rects[id]!, Wt)))), ...sp];
     const lossyLights = c.light_pages === 'lossy';
     const lps = await Promise.all(lights.map((f, i) => piece(f, 'light', lightRects[i]!, Wt)));
-    const shads = [...(await Promise.all(others.map((id) => piece(slotPiece.get(id)!.shadow, 'shadow', rects[id]!, Wt)))), ...(lossyLights ? [] : lps), ...ss];
+    const shads = [...(await Promise.all(pubOthers.map((id) => piece(slotPiece.get(id)!.shadow, 'shadow', rects[id]!, Wt)))), ...(lossyLights ? [] : lps), ...ss];
     const pa = pack(prods, Wt);
     const sa = pack(shads, Wt);
     const la = lossyLights ? pack(lps, Wt) : [];
@@ -1234,10 +1334,53 @@ else {
       pcs[k]!.w,
       pcs[k]!.h,
     ];
-    const sBase = others.length + (lossyLights ? 0 : lights.length);
+    const sBase = pubOthers.length + (lossyLights ? 0 : lights.length);
+    // MOCK20 (PR1): the internal pages: the `public: false` slots' products, their shadows (and, lossless lights, the
+    // lights the internal build swaps in), then (lossy lights) those lights on lossy pages of their own
+    const intIdx = [...lightInt.keys()];
+    const ilps = await Promise.all(intIdx.map((n) => piece(lightInt.get(n)!, 'light', lightRects[n]!, Wt)));
+    const iprods = await Promise.all(intOthers.map((id) => piece(slotPiece.get(id)!.layer, 'product', rects[id]!, Wt)));
+    const ishads = [...(await Promise.all(intOthers.map((id) => piece(slotPiece.get(id)!.shadow, 'shadow', rects[id]!, Wt)))), ...(lossyLights ? [] : ilps)];
+    const internal = { product: 0, shadow: 0 };
+    const iProductAt = pages.product.length;
+    const ipa = iprods.length ? pack(iprods, Wt) : [];
+    for (let pg = 0; iprods.length && pg <= Math.max(...ipa.map((a) => a.page)); pg++) {
+      const s = await sheet(iprods, ipa, pg, 4);
+      const meta = await s.metadata();
+      pages.product.push([meta.width!, meta.height!]);
+      internal.product++;
+      await s.webp({ nearLossless: true, quality: 60, effort: 5 }).toFile(join(OUT, `internal.product.${internal.product}.${Wt}.webp`));
+    }
+    const iShadowAt = pages.shadow.length;
+    const isa = ishads.length ? pack(ishads, Wt) : [];
+    for (let pg = 0; ishads.length && pg <= Math.max(...isa.map((a) => a.page)); pg++) {
+      const s = await sheet(ishads, isa, pg, 3);
+      const meta = await s.metadata();
+      pages.shadow.push([meta.width!, meta.height!]);
+      internal.shadow++;
+      await s.webp({ lossless: true, effort: 5 }).toFile(join(OUT, `internal.shadow.${internal.shadow}.${Wt}.webp`));
+    }
+    const iLightAt = pages.shadow.length;
+    const ila = lossyLights && ilps.length ? pack(ilps, Wt) : [];
+    for (let pg = 0; lossyLights && ilps.length && pg <= Math.max(...ila.map((a) => a.page)); pg++) {
+      const s = await sheet(ilps, ila, pg, 3);
+      const meta = await s.metadata();
+      pages.shadow.push([meta.width!, meta.height!]);
+      internal.shadow++;
+      await s.webp({ quality: 86, effort: 5 }).toFile(join(OUT, `internal.shadow.${internal.shadow}.${Wt}.webp`));
+    }
+    const shift = (r: AtlasRef, by: number): AtlasRef => [r[0] + by, r[1], r[2], r[3], r[4]];
+    const productRef = (id: string): AtlasRef =>
+      pubOff.has(id) ? shift(ref(ipa, iprods, intOthers.indexOf(id)), iProductAt) : ref(pa, prods, pubOthers.indexOf(id));
+    const shadowRef = (id: string): AtlasRef =>
+      pubOff.has(id) ? shift(ref(isa, ishads, intOthers.indexOf(id)), iShadowAt) : ref(sa, shads, pubOthers.indexOf(id));
     atlas[Wt] = {
-      product: others.map((_, i) => ref(pa, prods, i)),
-      shadow: others.map((_, i) => ref(sa, shads, i)),
+      product: others.map((id) => productRef(id)),
+      shadow: others.map((id) => shadowRef(id)),
+      internal,
+      lightInt: Object.fromEntries(
+        intIdx.map((n, j) => [n, lossyLights ? shift(ref(ila, ilps, j), iLightAt) : shift(ref(isa, ishads, intOthers.length + j), iShadowAt)]),
+      ),
       light: lights.map((_, i) => {
         if (!lossyLights) return ref(sa, shads, others.length + i);
         const r = ref(la, lps, i);
@@ -1254,7 +1397,7 @@ else {
         onAtlas.map((id) => [
           id,
           {
-            product: spAt[id]!.map((k) => ref(pa, prods, others.length + k)),
+            product: spAt[id]!.map((k) => ref(pa, prods, pubOthers.length + k)),
             shadow: shadowOf[id]!.map((s) => ref(sa, shads, sBase + ssAt[id]![own(id).indexOf(s - 1)]!)),
           },
         ]),
@@ -1284,7 +1427,14 @@ else {
     const b = sharp(join(dir, PLATE)).removeAlpha();
     // the house's own base setting (tools/make-house.ts BASE_WEBP_Q: lossy q90 shows on plaster at 1:1)
     await (Wt === W ? b : b.resize({ width: Wt })).webp({ quality: 95, effort: 5 }).toFile(join(OUT, `base.${Wt}.webp`));
+    // MOCK20: the empty room's base (the unlit plate), the same way
+    if (c.empty_plate) {
+      const u = sharp(join(dir, c.empty_plate)).removeAlpha();
+      await (Wt === W ? u : u.resize({ width: Wt })).webp({ quality: 95, effort: 5 }).toFile(join(OUT, `empty.${Wt}.webp`));
+    }
   }
+  // MOCK20: the room's picture for a page outside the tour (the /soon/ page): the public default frame at 1920
+  if (c.still) await sharp(join(dir, c.still)).removeAlpha().resize({ width: STILL_W }).webp({ quality: 88, effort: 5 }).toFile(join(OUT, `still.${STILL_W}.webp`));
   // MOCK12 (FB29): what the room cuts. Every default layer above a product (its draw order) is an occluder: where a
   // product's rim meets one, the product is hidden there; where its rim runs along the frame's lines, the hero ended it
   const top = new Int16Array(W * H).fill(-1);
@@ -1397,7 +1547,7 @@ const slotName = (id: string) =>
 // the mask's code is a product's depth × 40: two products a code apart are told apart (a nudge of 2.5 cm where they tie)
 const codes = new Set<number>();
 const depth = (id: string): number => {
-  let d = planDepth(c.slots[id]!.of ?? id) ?? c.slots[id]!.depth_m ?? fail(`no depth for slot ${id}: give it depth_m`);
+  let d = (c.plan_depth === false ? null : planDepth(c.slots[id]!.of ?? id)) ?? c.slots[id]!.depth_m ?? fail(`no depth for slot ${id}: give it depth_m`);
   while (codes.has(Math.round(d * 40))) d += 0.025;
   codes.add(Math.round(d * 40));
   return +d.toFixed(3);
@@ -1450,6 +1600,9 @@ const option = (slot: string, n: number, product: string, card: string | null) =
   };
 };
 const at = (Wt: number) => built.atlas[Wt]!;
+/** MOCK20 (PR1): an atlas page's file: `atlas.<kind>.<n>`, or after the public ones the internal build's `internal.<kind>.<n>` */
+const pageRef = (kind: 'product' | 'shadow', i: number, pub: number, w: number, h: number) =>
+  i < pub ? { src: `${REL}/atlas.${kind}.${i + 1}`, w, h } : { src: `${REL}/internal.${kind}.${i + 1 - pub}`, w, h, internal: true as const };
 const slots = await Promise.all(
   order.map(async (id, i) => {
     const cfg = c.slots[id]!;
@@ -1502,6 +1655,10 @@ const slots = await Promise.all(
       // MOCK6: a wheel of many options: a patch file each (src/<n>.product, src/<shadows[n]>.shadow), loaded only when
       // that option is chosen, never in the background
       lazy: wheel && many(id) ? true : undefined,
+      // MOCK20 (PR1): the internal build's only: the preview and share builds drop the slot, its layer and its mark
+      ...(pubOff.has(id) ? { public: false as const } : {}),
+      // MOCK20 (M0J-L12): enters and leaves with this slot (the reveal, the gathering)
+      ...(cfg.reveal_with ? { reveal_with: cfg.reveal_with } : {}),
       // MOCK6, the safety rule: shown and not sold here, or waiting for its standard (the line the visitor reads, and why)
       sale: cfg.sale
         ? {
@@ -1540,12 +1697,12 @@ const slots = await Promise.all(
 );
 const avoid = [...x1].map((id) => uv(built.alpha[`${id}:1`]!));
 const data = {
-  room: c.room,
+  room: KEY,
   group: GROUP,
   frame: c.camera,
   frame_he: c.frame_he ?? null,
   style: c.style,
-  name_he: 'מודרני חם',
+  name_he: STYLE_HE,
   room_he: c.name_he,
   // B1's manifest has no id: its folder's name
   source: m.id ?? basename(dir),
@@ -1555,6 +1712,10 @@ const data = {
   aspect: W / H,
   mobile_center_u: 0.5,
   base: { src: `${REL}/base`, widths: [WIDTHS.lo, W], placeholder, formats: ['webp'] },
+  // MOCK20: the empty room's base (the lamps off), drawn over the base while the room is empty
+  ...(c.empty_plate ? { empty: { src: `${REL}/empty`, widths: [WIDTHS.lo, W] } } : {}),
+  // MOCK20: the room's picture outside the tour (the /soon/ page), the public default frame
+  ...(c.still ? { still: { src: `${REL}/still`, w: STILL_W } } : {}),
   camera,
   camera_from: camFrom,
   styles: c.styles === false ? false : undefined,
@@ -1573,8 +1734,9 @@ const data = {
     Object.values(WIDTHS).map((Wt) => [
       Wt,
       {
-        product: at(Wt).pages.product.map(([w, h], i) => ({ src: `${REL}/atlas.product.${i + 1}`, w, h })),
-        shadow: at(Wt).pages.shadow.map(([w, h], i) => ({ src: `${REL}/atlas.shadow.${i + 1}`, w, h })),
+        // MOCK20 (PR1): the internal build's own pages come last, named apart (the Artifact builds never ship them)
+        product: at(Wt).pages.product.map(([w, h], i, all) => pageRef('product', i, all.length - at(Wt).internal.product, w, h)),
+        shadow: at(Wt).pages.shadow.map(([w, h], i, all) => pageRef('shadow', i, all.length - at(Wt).internal.shadow, w, h)),
       },
     ]),
   ),
@@ -1584,6 +1746,8 @@ const data = {
       slot: lightEntries[i]!.slot,
       rect: uv(built.lights[i]!),
       atlas: Object.fromEntries(Object.values(WIDTHS).map((Wt) => [Wt, at(Wt).light[i]!])),
+      // MOCK20 (PR1): the internal build's light (masked by the `public: false` slots too), where it differs
+      ...(lightInt.has(i) ? { atlas_int: Object.fromEntries(Object.values(WIDTHS).map((Wt) => [Wt, at(Wt).lightInt[i]!])) } : {}),
     })),
     // MOCK8 (FB16): the glows, over the graded frame
     ...glowEntries.map((g, i) => ({
@@ -1601,6 +1765,8 @@ const data = {
   grade: grade ?? undefined,
   fb16: f16 ? FB16_FRAME : undefined,
   for_sale: slots.filter((s) => !s.fixed).length,
+  // MOCK20 (PR1): the count without the `public: false` slots (the preview and share builds)
+  ...(pubOff.size ? { for_sale_public: slots.filter((s) => !s.fixed && !pubOff.has(s.id)).length } : {}),
   slots,
 };
 // how much of the frame the products fill (the counter's line): their alpha boxes would overstate it, so it is left
@@ -1630,8 +1796,9 @@ const kb = (f: string) => statSync(join(OUT, f)).size / 1024;
 const lo = WIDTHS.lo;
 const loFiles = [
   `base.${lo}.webp`,
-  ...data.atlas[lo]!.product.map((p) => `${basename(p.src)}.${lo}.webp`),
-  ...data.atlas[lo]!.shadow.map((p) => `${basename(p.src)}.${lo}.webp`),
+  // MOCK20 (PR1): the internal build's own pages are never a public first load
+  ...data.atlas[lo]!.product.filter((p) => !('internal' in p)).map((p) => `${basename(p.src)}.${lo}.webp`),
+  ...data.atlas[lo]!.shadow.filter((p) => !('internal' in p)).map((p) => `${basename(p.src)}.${lo}.webp`),
   // MOCK6: a wheel of many options loads its chosen option's patch only (the first, at rest)
   ...WHEELS.filter(many).flatMap((id) => [`slots/${id}/1.product.${lo}.webp`, `slots/${id}/1.shadow.${lo}.webp`]),
   // the strip's pictures: the cards and (MOCK12) the studio pictures, the door waits for them
