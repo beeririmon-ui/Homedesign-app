@@ -22,20 +22,21 @@
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier image in any call.",
- "tokens_total": 4350,
+ "tokens_total": 6600,
  "by_room": {
-  "kitchen-dining": 4350
+  "kitchen-dining": 6600
  },
  "by_room_stage": {
   "kitchen-dining": {
    "2 plate and hero D1-J": 1300,
-   "4 group edits": 2400,
-   "3 plate and hero D2-J": 650
+   "4 group edits": 3200,
+   "3 plate and hero D2-J": 1300,
+   "5 sample slot": 800
   }
  },
- "left_of_cap": 46875,
+ "left_of_cap": 44625,
  "left_by_room_cap": {
-  "kitchen-dining": 3900
+  "kitchen-dining": 1650
  },
  "free_calls": [
   {
@@ -91,6 +92,20 @@
    "room": "kitchen-dining",
    "call": "var2_create_image grok-imagine-image-2 segment-map (FREE) + var2_get_image_result x3",
    "what": "segment map 161aa1e9 of the E1b return (18 segments: lanterns, wall, curtain, table, runner, olive branch, two holders, two tapers, chairs, cabinet): the holder and taper masks for an object-tight paste; P-D2J, E1b and E4b fetched",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-05",
+   "room": "kitchen-dining",
+   "call": "var2_request_upload + PUT x7",
+   "what": "H-D2J inputs: the hero input on the fixed P-D2J (homography to the clay + tone to P-D1J + the bottom band from P-D1J by projection; 4575e7b3...), our current H-D1J state hd1j-s7 as the look (1f149794...), and our passed studio stills: walnut tray (4843644a...), ribbed pump (d4e0e376...), walnut boards (c7418a61...), the mugs (6e9f3547..., shape only: the rim is charcoal by text), the linen towel (e28a5a07...); pixcheck and pix3: no copy on each (max 8 pix3 inliers, NCC <= 0.09); sha256 checked",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-05",
+   "room": "kitchen-dining",
+   "call": "var2_request_upload + PUT x6 + var2_get_image_result x1",
+   "what": "E3/E5 crops from e35-input.png (tools/d2_inputs_dj.py: our walnut-boards still at the card height, the stone block from the drawn cylinder, the under-niche panel from the plate, the towels scaled and hung on the oven handle 0.14 m left); the vase variation crops v2/v3 (tools/vase_input_dj.py: our stills at 28 / 30 cm on the base point, lit like the hero meiping); refs: our tapered Black L still (4a285f6c...) and coarse-sand Tall still (47052f48...), pixcheck/pix3 no copy (10 / 6 inliers); sha256 checked",
    "tokens": 0
   }
  ],
@@ -271,11 +286,13 @@
    "input": "0362fd63 + lava b9e20f97",
    "prompt_file": "assets/prompts/japandi-house-2026-12-05/dj-e1b-table.txt (sha256 3be5957c1067259a...)",
    "forecast": "3,550 spent + 800 = 4,350; plan H-D2J 650 + E3 400 + vase 800 = 6,200, +25% on the rest = 6,660 of 8,250",
-   "state": "queued",
+   "state": "completed",
    "pid": "e04f980b-ab52-4c65-8a6b-b7b045bb09f0",
    "task_id": "a075a1ed98892bc7b4bb31e4b0a12cef",
    "share": "https://www.var2.ai/image/e04f980b-ab52-4c65-8a6b-b7b045bb09f0",
-   "tokens_spent_reported": 400
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-a075a1ed98892bc7b4bb31e4b0a12cef-0-1796462260817-74f821b0.jpg",
+   "verdict": "USED (holders and tapers only): real porous charcoal lava holders at the input sizes (spiral, flared cup, stepped foot), plain unlit cream tapers; pasted by the free segment masks (holders 10, 11; tapers 12, 13; dilated 4 px), the runner strip under them and the old low holder footprint (RND2 0 outside); NOT used: the sprig (regrown to Z ~1.27): cut at Z 1.20 in code (tools/sprig_trim_dj.py)"
   },
   {
    "key": "dj-e4b-hood-right-r1-20261205",
@@ -292,10 +309,120 @@
    "input": "8fac0eb2 + cruet/mills 4751edda",
    "prompt_file": "assets/prompts/japandi-house-2026-12-05/dj-e4b-hood-right.txt (sha256 d885fbf0b987ff1b...)",
    "forecast": "3,550 spent + 800 = 4,350; plan H-D2J 650 + E3 400 + vase 800 = 6,200, +25% on the rest = 6,660 of 8,250",
-   "state": "queued",
+   "state": "completed",
    "pid": "21118d2f-b0a7-4ec5-9370-b447b470a0b0",
    "task_id": "d90d136f2470888b21c6983fd3bc51c8",
    "share": "https://www.var2.ai/image/21118d2f-b0a7-4ec5-9370-b447b470a0b0",
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-d90d136f2470888b21c6983fd3bc51c8-0-1796462267967-1b5d2eea.jpg",
+   "verdict": "USED: the cruet, mills and bowl kept at the input (card) sizes and re-photographed in the room light (the dimpled cruet with its ring handle and cork, two plain mills with a gap, the corrugated oat-cream bowl with three green pears); the backsplash rebuilt; pasted in box 2215,600,2600,760 (ECC 0.994, 0 px outside)"
+  },
+  {
+   "key": "dj-hd2j-r1-20261205",
+   "date": "2026-12-05",
+   "style": "japandi",
+   "room": "kitchen-dining",
+   "frame": "D2-J hero H-D2J",
+   "slot": null,
+   "stage": "3 plate and hero D2-J",
+   "model": "seedream-5-pro 2K i2i 16:9",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-05)",
+   "why": "brief ch. 11: the hero H-D2J on the fixed P-D2J; image 1 the hero input, image 2 our H-D1J (one house), images 3-9 our pixels: the moon jar (already up, 4c55f27d), tray, pump, boards, cruet+mills board (4751edda), mugs (shape), linen towel; the stone lamp, rice bowls and the grey towel by text; no supplier image",
+   "input": "hd2j-input 58bee9a2 + H-D1J 84492f4f + moon jar 4c55f27d + tray bee6d36d + pump 969490a8 + boards f553fa16 + cruet/mills 4751edda + mugs c8285953 + towel 27a2c6f4",
+   "prompt_file": "assets/prompts/japandi-house-2026-12-05/dj-hd2j.txt (sha256 740843d330c960e3...)",
+   "forecast": "4,350 spent + 650 = 5,000; plan E3/E5 400-800 + the vase 800 = 6,600, +25% of the rest = 7,000 of 8,250",
+   "state": "completed",
+   "pid": "c1afd6de-f944-402e-ae52-2f98df9b08ce",
+   "task_id": "ea239f686e9d594bfb8894fbe30c3d43",
+   "share": "https://www.var2.ai/image/c1afd6de-f944-402e-ae52-2f98df9b08ce",
+   "tokens_spent_reported": 650,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/seedream5p-ea239f686e9d594bfb8894fbe30c3d43-0-1796463569237-f7b8281f.png",
+   "created_at": "2026-12-05T09:37:01Z",
+   "verdict": "USED as the D2-J base (camera kept, <= 4 px to the fixed plate): the moon jar, tray and pump, cruet, mills and bowl, the two rice bowls, the three mugs, the cushion and the rugs as briefed; to fix: a second oven with a towel bar drawn under the niche (the panel restored from the plate in code), the towels on that bar (moved to the real oven handle, E5), the mug rims not charcoal (E5), the front board round and the stone lamp a cylinder (E3)"
+  },
+  {
+   "key": "dj-e3-shelf-r1-20261205",
+   "date": "2026-12-05",
+   "style": "japandi",
+   "room": "kitchen-dining",
+   "frame": "E3 the shelf and the sink (D2-J)",
+   "slot": "kitchen-sconce + cutting-boards",
+   "stage": "4 group edits",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-05)",
+   "why": "H-D2J drew the stone lamp as a cylinder (card: a block 8x8x16) and the front board round (card: a rounded rectangle 34x19.5); the input with our boards still at the card height and a block from the drawn stone; ref our boards still",
+   "input": "9ce2951b + boards f553fa16",
+   "prompt_file": "assets/prompts/japandi-house-2026-12-05/dj-e3-shelf.txt (sha256 bef479e40e501914...)",
+   "forecast": "5,000 spent + 4 x 400 = 6,600 (the brief estimate) of 8,250",
+   "state": "queued",
+   "pid": "1656f643-4315-4f74-bdc4-377a3a7e9a67",
+   "task_id": "330085d4203346abc29699ca428f2011",
+   "share": "https://www.var2.ai/image/1656f643-4315-4f74-bdc4-377a3a7e9a67",
+   "tokens_spent_reported": 400
+  },
+  {
+   "key": "dj-e5-niche-r1-20261205",
+   "date": "2026-12-05",
+   "style": "japandi",
+   "room": "kitchen-dining",
+   "frame": "E5 the niche and the oven (D2-J)",
+   "slot": "mug-set + tea-towel",
+   "stage": "4 group edits",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-05)",
+   "why": "H-D2J hung the towels on a new bar under the niche (restored to the plate in code) and the mug rims are not charcoal; towels scaled and hung on the oven handle 0.14 m left (59 % hidden at the brief Y); ref our linen towel still",
+   "input": "0683cdaf + towel 27a2c6f4",
+   "prompt_file": "assets/prompts/japandi-house-2026-12-05/dj-e5-niche.txt (sha256 de653d79893127db...)",
+   "forecast": "5,000 spent + 4 x 400 = 6,600 (the brief estimate) of 8,250",
+   "state": "queued",
+   "pid": "bbcf71e9-eb99-456e-a36a-708e2224b35f",
+   "task_id": "864c76cba35f5fc2dd8ab14ba78f72ae",
+   "share": "https://www.var2.ai/image/bbcf71e9-eb99-456e-a36a-708e2224b35f",
+   "tokens_spent_reported": 400
+  },
+  {
+   "key": "dj-v2-vase-r1-20261205",
+   "date": "2026-12-05",
+   "style": "japandi",
+   "room": "kitchen-dining",
+   "frame": "the sample slot: centerpiece-vase variation 2, Black L (D1-J)",
+   "slot": "centerpiece-vase",
+   "stage": "5 sample slot",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-05)",
+   "why": "brief ch. 8: variation 2 in context on the D1-J hero state; the input with our tapered Black L still at 28 cm on the base point; the sprig above Z 1.10 restored from the default afterwards; ref our still",
+   "input": "37e75b74 + tapered 4a285f6c",
+   "prompt_file": "assets/prompts/japandi-house-2026-12-05/dj-v2-vase.txt (sha256 87cd618e94c4bea4...)",
+   "forecast": "5,000 spent + 4 x 400 = 6,600 (the brief estimate) of 8,250",
+   "state": "queued",
+   "pid": "607f6c45-75dd-4e27-96c7-3fc07979e083",
+   "task_id": "f6c8134f237fb1ec4547ff651947477c",
+   "share": "https://www.var2.ai/image/607f6c45-75dd-4e27-96c7-3fc07979e083",
+   "tokens_spent_reported": 400
+  },
+  {
+   "key": "dj-v3-vase-r1-20261205",
+   "date": "2026-12-05",
+   "style": "japandi",
+   "room": "kitchen-dining",
+   "frame": "the sample slot: centerpiece-vase variation 3, coarse-sand Tall (D1-J)",
+   "slot": "centerpiece-vase",
+   "stage": "5 sample slot",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-05)",
+   "why": "brief ch. 8: variation 3 in context; the input with our coarse-sand Tall still at 30 cm on the base point; ref our still",
+   "input": "83b88dfb + egg 47052f48",
+   "prompt_file": "assets/prompts/japandi-house-2026-12-05/dj-v3-vase.txt (sha256 92c3405cad763c9d...)",
+   "forecast": "5,000 spent + 4 x 400 = 6,600 (the brief estimate) of 8,250",
+   "state": "queued",
+   "pid": "778fce03-d05c-47ea-90ca-dc06b483f8db",
+   "task_id": "733f735b2d249e9647a94455c95af986",
+   "share": "https://www.var2.ai/image/778fce03-d05c-47ea-90ca-dc06b483f8db",
    "tokens_spent_reported": 400
   }
  ]
