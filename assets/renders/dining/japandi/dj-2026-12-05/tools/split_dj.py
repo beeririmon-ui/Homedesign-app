@@ -8,17 +8,20 @@
     room pixels, owned by distance (RADIUS), the last quarter faded (multiply). The fixed furniture (table, chairs, bench) is one layer at
     z 40 with its shadow at z 34, ABOVE the rugs (z 6); its shadow on the rugs is taken out of the rug layers into its own shadow (rug
     luminance over the rug's large-scale field, within 160 px of the furniture), so any rug sits under it;
- 3. the lamps' SCREEN layers = the hero over the base where brighter, within reach (the pair 260 px, the stone block 200 px); under the
+ 3. round the stone block (110 px) the hero's own wall is the base (its cones are finer than the relight), so that light is in the base;
+    the lamps' SCREEN layers = the hero over the base where brighter, within reach (the pair 260 px, the stone block 200 px); under the
     product masks the light is filled from round them (a masked blur), so an option that uncovers the wall gets the room's wash, not a hole;
  4. the shared finish (finish.py grain_field seed 1540, 0.6 px, 1.4 levels; a 0.15-stop vignette) baked into every file, as M0-J.
 Cross-frame (brief ch. 3, the rotation homography, exact at every depth): H-D1J drew the front board round (the card: a rounded
-rectangle); D1-J's cutting-boards layer and shadow are the D2-J ones (E3c) projected, locally aligned on the backsplash and the counter
+rectangle) and the stone block as a curved shade; D1-J's cutting-boards and kitchen-sconce layers and shadows are the D2-J ones (E3c,
+E3d) projected; D2-J's cruet, mills, bowl and pears are D1-J's (E4b, at the card sizes; H-D2J drew the cruet and mills 15-20 % tall)
+projected (D2-J pass 1 -> D1-J -> D2-J pass 2). Each projection is locally aligned on the backsplash and the counter
 (phase correlation, used only for a peak >= 0.2 within 8 px) and tone-matched on a ring, and the drawn boards' zone gives no light or shadow of its own.
 The sample slot (D1-J, centerpiece-vase): options V2 (tapered Black L) and V3 (coarse-sand Tall) cut from their own hero states
 (hd1j-v2/v3: the default canvas changed only inside 785,640,1005,906), their shadows over the same base; the runner layer is completed
 behind the meiping (from the option states where they show the runner, else the runner's own rows), invisible in the default.
   python3.12 -I -B split_dj.py <work_dir> <out_dir (the repo dj folder)>
-work_dir holds ret/ (hd1j-s7, hd1j-v2, hd1j-v3, hd2j-s4, pd1j-r1-jamb, pd2j-r1-fix), split/ (masks-d1/d2.npz, vase-v2/v3.npy), seg/d1."""
+work_dir holds ret/ (hd1j-s7, hd1j-v2, hd1j-v3, hd2j-s5, e3d-input.json, pd1j-r1-jamb, pd2j-r1-fix), split/ (masks-d1/d2.npz, vase-v2/v3.npy), seg/d1."""
 import importlib.util
 import json
 import os
@@ -130,7 +133,7 @@ def register(H8, P8, anyp):
     return Pw, dict(ecc=None if cc is None else round(float(cc), 4), warp=[[round(float(v), 5) for v in r] for r in warp])
 
 
-def split(fr, H8, P8, M, window=None, inject=None, exclude=None):
+def split(fr, H8, P8, M, window=None, inject=None, exclude=None, hero_zone=None, rowfill=None):
     """returns dict with base8 (unbaked), P8 (registered), layers [(k, rgba_unbaked, sh_float)], lights {k: float}, aux"""
     h, w = H8.shape[:2]
     order = sorted(M, key=lambda k: MK.Z[k])
@@ -147,6 +150,18 @@ def split(fr, H8, P8, M, window=None, inject=None, exclude=None):
         wf = cv2.GaussianBlur(win.astype(np.float32), (0, 0), 3.0)[..., None]
         B = B * (1 - wf) + H * wf
     wroom = room.astype(np.float32)
+    if hero_zone is not None:
+        # round the stone block the hero's own wall goes into the base (its up and down cones and the dark sides between them are
+        # finer than the 40 px relight); the products and the excluded drawn shapes there are the plate relit locally (8 px)
+        Rloc = np.clip(nblur(H, wroom, 8.0) / np.maximum(nblur(P, wroom, 8.0), 1e-3), 0.3, 6.0)
+        Hf = np.where(room[..., None], H, np.clip(P * Rloc, 0, 1))     # the gaps: the plate's own texture, relit locally (8 px)
+        if rowfill is not None:                                        # on the counter top: the hero's own rows, along x only
+            num = cv2.GaussianBlur(H * wroom[..., None], (0, 0), sigmaX=25, sigmaY=0.6)
+            den = cv2.GaussianBlur(wroom, (0, 0), sigmaX=25, sigmaY=0.6)
+            Hrow = num / np.maximum(den[..., None], 1e-4)
+            Hf = np.where((rowfill & ~room)[..., None], Hrow, Hf)
+        zf = cv2.GaussianBlur(hero_zone.astype(np.float32), (0, 0), 6.0)[..., None]
+        B = B * (1 - zf) + Hf * zf
     near = dil(anyp | excl, 40)
     den_s = cv2.GaussianBlur(wroom, (0, 0), 3.0)
     lpH_s, lpB_s = nblur(H, wroom, 3.0), nblur(B, wroom, 3.0)
@@ -250,11 +265,11 @@ def to8(rgba8, sh8, vig, g):
     return L8, sh8
 
 
-def project_d2_to_d1(rgba, sh, H1, H2, zone):
+def project_layer(rgba, sh, H1, H2, zone, src="D2-J", dst="D1-J", apply_gain=True):
     """the D2 boards into D1: rotation homography, then a local shift (phase correlation of the projected D2 hero against the D1 hero
     on the backsplash/counter round the boards, products left out) and a per-channel gain on a ring"""
     h, w = H1.shape[:2]
-    mx, my = PJ.map_coords("D2-J", "D1-J", w, h)
+    mx, my = PJ.map_coords(src, dst, w, h)
     pre = np.dstack([rgba[..., :3] * rgba[..., 3:4], rgba[..., 3:4]]).astype(np.float32)
     Pp = cv2.remap(pre, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
     Sp = cv2.remap(sh.astype(np.float32), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(1, 1, 1))
@@ -275,9 +290,13 @@ def project_d2_to_d1(rgba, sh, H1, H2, zone):
     H2s = cv2.warpAffine(H2p, Mt, (w, h), flags=cv2.INTER_LINEAR, borderValue=0)
     a = Pp[..., 3]
     rgb = Pp[..., :3] / np.maximum(a[..., None], 1e-4)
+    # the source layer's 3 px fringe is the source frame's room: cut it (the other frame's room differs there), keep a 1 px soft edge
+    a = cv2.GaussianBlur(np.clip((a - 0.6) / 0.4, 0, 1).astype(np.float32), (0, 0), 0.6)
     ring = dil(a > 0.5, 22) & ~dil(a > 0.02, 8)
     ring[:y0], ring[y1:], ring[:, :x0], ring[:, x1:] = False, False, False, False
     gain = np.median(H1[ring], 0) / np.maximum(np.median(H2s[ring], 0), 1e-3)
+    if not apply_gain:
+        gain = np.ones(3, np.float32)
     rgb = np.clip(rgb * gain, 0, 1)
     out = np.dstack([rgb, a])
     out[a <= 0.002] = 0
@@ -288,28 +307,59 @@ def project_d2_to_d1(rgba, sh, H1, H2, zone):
 def main(work, out):
     ret, sp = os.path.join(work, "ret"), os.path.join(work, "split")
     os.makedirs(out, exist_ok=True)
-    H1, H2 = rd(os.path.join(ret, "hd1j-s7.png")), rd(os.path.join(ret, "hd2j-s4.png"))
+    H1, H2 = rd(os.path.join(ret, "hd1j-s7.png")), rd(os.path.join(ret, "hd2j-s5.png"))
     P1, P2 = rd(os.path.join(ret, "pd1j-r1-jamb.png")), rd(os.path.join(ret, "pd2j-r1-fix.png"))
     M1, M2 = dict(np.load(os.path.join(sp, "masks-d1.npz"))), dict(np.load(os.path.join(sp, "masks-d2.npz")))
     h, w = H1.shape[:2]
     vig, g = finish_fields(h, w)
     rec = {}
-    # D2-J first (the boards' home)
-    S2 = split("D2-J", H2, P2, M2)
-    S2["masks"] = M2
-    rec["D2-J"] = dict(registration=S2["reg"], ratio_p50=S2["Rbig_p50"])
-    # D1-J: the boards from D2-J
+    # the D2-J block after E3d: the segment of the E3 block scaled into the clay box as placed in the input (the edit kept the outline)
+    e3d = json.load(open(os.path.join(ret, "e3d-input.json")))
+    x0, y0, x1, y1 = e3d["drawn"]
+    X0, Y0, X1, Y1 = e3d["placed"]
+    prior = np.zeros((h, w), bool)
+    prior[Y0:Y1, X0:X1] = cv2.resize(M2["kitchen-sconce"][y0:y1, x0:x1].astype(np.uint8), (X1 - X0, Y1 - Y0), interpolation=cv2.INTER_NEAREST) > 0
+    M2["kitchen-sconce"] = MK.refine(H2, prior, 2, 5) & dil(prior, 3)
+    # pass 1, D2-J: the home of the boards and the stone block
+    S2 = split("D2-J", H2, P2, M2, hero_zone=dil(M2["kitchen-sconce"], 110))
+    # D1-J: the boards and the block from D2-J (H-D1J drew the front board round and the block as a curved shade)
     seg1 = dict(np.load(os.path.join(work, "seg", "d1", "seg.npz")))
     win1 = np.any([seg1[f"i{i:02d}"] for i in (26, 28, 29, 30)], 0)
-    b2 = next(L for L in S2["layers"] if L[0] == "cutting-boards")
-    pj, pjs, prec = project_d2_to_d1(b2[1].astype(np.float32) / 255, b2[2].astype(np.float32) / 255, H1.astype(np.float32) / 255, S2["H"],
-                                     (1690, 500, 1990, 790))
-    drawn = dil(M1["cutting-boards"], 10)
-    M1b = dict(M1)
-    M1b["cutting-boards"] = pj[..., 3] > 0.5
-    S1 = split("D1-J", H1, P1, M1b, window=win1, inject={"cutting-boards": (pj, pjs)}, exclude=drawn & ~M1b["cutting-boards"])
+    M1b, inj1, excl1, prec = dict(M1), {}, np.zeros((h, w), bool), {}
+    for k, zone, r_ex in (("cutting-boards", (1690, 500, 1990, 790), 10), ("kitchen-sconce", (1520, 200, 1760, 480), 6)):
+        L2 = next(L for L in S2["layers"] if L[0] == k)
+        lamp = k == "kitchen-sconce"
+        # the lamp is its own light: no ring gain (the ring is D1's glow) and no projected "shadow" (D2's dark sides of the cones)
+        pj, pjs, prec[k] = project_layer(L2[1].astype(np.float32) / 255, L2[2].astype(np.float32) / 255, H1.astype(np.float32) / 255, S2["H"], zone,
+                                         apply_gain=not lamp)
+        if lamp:
+            pjs = np.ones_like(pjs)
+        excl1 |= dil(M1[k], r_ex)
+        M1b[k] = pj[..., 3] > 0.5
+        inj1[k] = (pj, pjs)
+    excl1 &= ~np.any([M1b[k] for k in inj1], 0)
+    S1 = split("D1-J", H1, P1, M1b, window=win1, inject=inj1, exclude=excl1, hero_zone=dil(M1b["kitchen-sconce"], 110))
     S1["masks"] = M1b
-    rec["D1-J"] = dict(registration=S1["reg"], ratio_p50=S1["Rbig_p50"], boards_from_D2=prec)
+    # pass 2, D2-J: the cruet, the mills, the bowl and its pears from D1-J (E4b kept them at the card sizes; H-D2J drew the cruet and
+    # the mills 15-20 % tall)
+    M2b, inj2, excl2 = dict(M2), {}, np.zeros((h, w), bool)
+    for k in ("condiment-cruet", "condiment-mills", "bowl", "bowl-pears"):
+        L1 = next(L for L in S1["layers"] if L[0] == k)
+        pj, pjs, prec[k] = project_layer(L1[1].astype(np.float32) / 255, L1[2].astype(np.float32) / 255, H2.astype(np.float32) / 255, S1["H"],
+                                         (1150, 560, 1560, 800), src="D1-J", dst="D2-J")
+        excl2 |= dil(M2[k], 4)                       # their contact shadows beyond 4 px stay the hero's (owned by the projected objects)
+        M2b[k] = pj[..., 3] > 0.5
+        inj2[k] = (pj, pjs)
+    excl2 &= ~np.any([M2b[k] for k in inj2], 0)
+    # round the projected group the hero's own counter and backsplash are the base too (the drawn, larger feet left light rims on the
+    # relit plate), the drawn shapes filled from round them
+    zone2 = dil(M2b["kitchen-sconce"], 110) | dil(np.any([M2b[k] for k in inj2], 0), 40)
+    seg2 = dict(np.load(os.path.join(work, "seg", "d2", "seg.npz")))
+    S2 = split("D2-J", H2, P2, M2b, inject=inj2, exclude=excl2, hero_zone=zone2, rowfill=dil(seg2["i27"], 2))
+    S2["masks"] = M2b
+    rec["D2-J"] = dict(registration=S2["reg"], ratio_p50=S2["Rbig_p50"], from_D1=["condiment-cruet", "condiment-mills", "bowl", "bowl-pears"])
+    rec["D1-J"] = dict(registration=S1["reg"], ratio_p50=S1["Rbig_p50"], from_D2=["cutting-boards", "kitchen-sconce"])
+    rec["projections"] = prec
     # the runner completed behind the meiping (invisible in the default: the vase layer covers it)
     Hv = {"tapered": rd(os.path.join(ret, "hd1j-v2.png")).astype(np.float32) / 255, "egg": rd(os.path.join(ret, "hd1j-v3.png")).astype(np.float32) / 255}
     Vm = {"tapered": np.load(os.path.join(sp, "vase-v2.npy")), "egg": np.load(os.path.join(sp, "vase-v3.npy"))}
@@ -359,8 +409,10 @@ def main(work, out):
             L8s.append((k, L8, S8))
             ys, xs = np.nonzero(L8[..., 3] > 0)
             src = "hero cut in code (masks_dj.py + split_dj.py)"
-            if tag == "D1" and k == "cutting-boards":
-                src = "the D2-J layer and shadow projected (rotation homography + local shift + gain, split_dj.py): H-D1J drew the front board round"
+            if tag == "D1" and k in ("cutting-boards", "kitchen-sconce"):
+                src = "the D2-J layer and shadow projected (rotation homography + gain, split_dj.py): H-D1J drew " + ("the front board round" if k == "cutting-boards" else "the block as a curved shade")
+            if tag == "D2" and k in ("condiment-cruet", "condiment-mills", "bowl", "bowl-pears"):
+                src = "the D1-J layer and shadow projected (rotation homography + gain, split_dj.py): E4b kept them at the card sizes, H-D2J drew the cruet and mills 15-20 % tall"
             if tag == "D1" and k == "table-runner":
                 src += "; completed behind the meiping from the option states (invisible in the default)"
             rows.append(dict(slot=k, product=pid, z=MK.Z[k], shadow_z=SHADOW_Z.get(k, MK.Z[k] - 1), default=True, layer=lp, shadow=spp,
@@ -389,7 +441,7 @@ def main(work, out):
         d = np.abs(full.astype(int) - Hb).max(-1)
         files[tag] = dict(base=f_base, unlit=f_unlit, rows=rows, lights=lrows, L8s=L8s, G8s=G8s, baseF=baseF, full=full)
         rec[fr].update(rnd2_hide_one=rnd2, stack_vs_hero=dict(mean=round(float(d.mean()), 2), p99=float(np.percentile(d, 99))))
-        shutil.copy(os.path.join(ret, "hd1j-s7.png" if tag == "D1" else "hd2j-s4.png"), os.path.join(out, f"hero-H{tag}J.png"))
+        shutil.copy(os.path.join(ret, "hd1j-s7.png" if tag == "D1" else "hd2j-s5.png"), os.path.join(out, f"hero-H{tag}J.png"))
     # the vase options (D1-J)
     D1 = files["D1"]
     vdef = next((L8, S8) for k, L8, S8 in D1["L8s"] if k == "centerpiece-vase")
@@ -415,7 +467,7 @@ def main(work, out):
                    vase_options=wrows), open(os.path.join(work, "split", "split-out.json"), "w"), indent=1)
     print(json.dumps({fr: dict(reg=rec[fr]["registration"], stack=rec[fr]["stack_vs_hero"],
                                rnd2_out={k: v["changed_outside_its_region_px"] for k, v in rec[fr]["rnd2_hide_one"].items() if v["changed_outside_its_region_px"]})
-                      for fr in rec}), json.dumps(rec["D1-J"]["boards_from_D2"]), json.dumps(rec["D1-J"]["vase_options"]))
+                      for fr in ("D1-J", "D2-J")}), json.dumps(rec["projections"]), json.dumps(rec["D1-J"]["vase_options"]))
 
 
 if __name__ == "__main__":

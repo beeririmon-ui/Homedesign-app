@@ -22,21 +22,21 @@
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier image in any call.",
- "tokens_total": 7800,
+ "tokens_total": 8200,
  "by_room": {
-  "kitchen-dining": 7800
+  "kitchen-dining": 8200
  },
  "by_room_stage": {
   "kitchen-dining": {
    "2 plate and hero D1-J": 1300,
-   "4 group edits": 4000,
+   "4 group edits": 4400,
    "3 plate and hero D2-J": 1300,
    "5 sample slot": 1200
   }
  },
- "left_of_cap": 43425,
+ "left_of_cap": 43025,
  "left_by_room_cap": {
-  "kitchen-dining": 450
+  "kitchen-dining": 50
  },
  "free_calls": [
   {
@@ -120,6 +120,13 @@
    "room": "kitchen-dining",
    "call": "var2_get_image_result x3 + var2_request_upload + PUT + var2_create_image grok-imagine-image-2 segment-map (FREE)",
    "what": "the three re-edit returns fetched (V2c 975b1ef5, E3c 9a58ad3c, E5c 73a1259c); the final D2-J hero hd2j-s4 (H-D2J + under-niche panel + E3 lamp + E5 mugs + E3c boards + E5c towels) uploaded as JPEG q95 (0c95875f..., pixcheck/pix3 no copy) and segmented: map 5d39fe20 (53 segments) for masks_dj.py",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-05",
+   "room": "kitchen-dining",
+   "call": "var2_estimate_cost + var2_request_upload + PUT",
+   "what": "the E3d input (tools/reedit_inputs_dj.py e3d: the D2-J block scaled 71/85 into the clay box, the flat E3 paste square behind it rebuilt from the wall), crop 480,180,800,360 x8 (sha256 checked); pixcheck/pix3 no copy (0 / 4 inliers); estimate 400",
    "tokens": 0
   }
  ],
@@ -508,6 +515,28 @@
    "share": "https://www.var2.ai/image/73a1259c-c433-4eec-9391-a1f34ae06d2b",
    "tokens_spent_reported": 400,
    "verdict": "USED: natural flax folded over the bar and the warm grey one in front overlapping a third, hanging 135 px from the bar against the card 27 cm = 134 px (+1 %), soft creases, straight hems, the niche spill from the left; pasted in box 2284,532,2420,712 (ECC 0.998, 0 px outside)"
+  },
+  {
+   "key": "dj-e3d-lamp-r3-20261205",
+   "date": "2026-12-05",
+   "style": "japandi",
+   "room": "kitchen-dining",
+   "frame": "E3d the stone block (D2-J), third try",
+   "slot": "kitchen-sconce",
+   "stage": "4 group edits",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-05)",
+   "why": "the cross-frame check: the E3 block is 51 x 85 px against the clay 47 x 71 (+20 % tall) and 25 px left; H-D1J drew the lamp as a curved shade (wrong model), so D1-J will take the D2-J block projected; the E3 paste box also shows as a flat square",
+   "input": "61a034b5 (text only, no ref)",
+   "prompt_file": "assets/prompts/japandi-house-2026-12-05/dj-e3d-lamp.txt",
+   "forecast": "7,800 + 400 = 8,200 of 8,250 (the last call this room can afford)",
+   "state": "completed",
+   "pid": "56d2f81a-5681-407e-a01f-ea5e0b86654c",
+   "task_id": "b95f934e5ecba7d9c93ce0171d1e8aad",
+   "share": "https://www.var2.ai/image/56d2f81a-5681-407e-a01f-ea5e0b86654c",
+   "tokens_spent_reported": 400,
+   "verdict": "USED: the travertine block kept at the input size and place (the clay box 620-667 x 244-315: 43 x 71 px, 8 x 8 x 16 cm with its side face), lit: a soft down cone onto the moon jar and a short faint up wash; the flat E3 square behind it gone; registered (ECC 0.985), the block pasted as returned, the glow with the return L* and the hero a*/b* (a linear calibration turned it pink), feathered 14 px (tools/lamp_paste_dj.py); D1-J takes this block projected. Low: the old up cone above the box now reads a little detached from the block"
   }
  ]
 }

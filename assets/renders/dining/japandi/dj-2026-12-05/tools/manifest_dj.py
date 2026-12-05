@@ -34,8 +34,8 @@ def cross_frame(work):
         iou = (p & a).sum() / max((p | a).sum(), 1)
         ya, xa = np.nonzero(a)
         yp, xp = np.nonzero(p)
-        out[k] = dict(iou=round(float(iou), 3), d1_wh=[int(xa.ptp() + 1), int(ya.ptp() + 1)], d2_projected_wh=[int(xp.ptp() + 1), int(yp.ptp() + 1)],
-                      w_ratio=round(float((xa.ptp() + 1) / (xp.ptp() + 1)), 3), h_ratio=round(float((ya.ptp() + 1) / (yp.ptp() + 1)), 3))
+        out[k] = dict(iou=round(float(iou), 3), d1_wh=[int(np.ptp(xa) + 1), int(np.ptp(ya) + 1)], d2_projected_wh=[int(np.ptp(xp) + 1), int(np.ptp(yp) + 1)],
+                      w_ratio=round(float((np.ptp(xa) + 1) / (np.ptp(xp) + 1)), 3), h_ratio=round(float((np.ptp(ya) + 1) / (np.ptp(yp) + 1)), 3))
     return out
 
 
@@ -85,6 +85,9 @@ def main(work, repo, gate_p):
     json.dump(wheels, open(os.path.join(repo, "layers", "manifest-wheels.json"), "w"), indent=1, ensure_ascii=False)
     checks = dict(S["rec"])
     checks["cross_frame_same_product"] = cross_frame(work)
+    checks["cross_frame_note"] = ("measured on the heroes' own drawings (masks before the projections): it is why D1-J's boards and stone block "
+                                  "and D2-J's cruet, mills, bowl and pears are the other frame's layers projected; those final layers are "
+                                  "identical across the frames by construction (split_dj.py)")
     checks["pix_gate"] = dict(passed=G["passed"], total=len(G["layers"]), failed=G["failed"], file="gate-dj.json")
     json.dump(checks, open(os.path.join(repo, "checks.json"), "w"), indent=1)
     print(json.dumps(checks["cross_frame_same_product"]))

@@ -17,7 +17,8 @@ inputs got wrong is fixed here.
   python3.12 -I -B reedit_inputs_dj.py v2b <hd1j-s7.png> <out.png>
   python3.12 -I -B reedit_inputs_dj.py e3c <hd2j-s3.png> <plate.png> <out.png>
   python3.12 -I -B reedit_inputs_dj.py e5c <hd2j-s3.png> <e5_return_pasted.png> <out.png>
-  python3.12 -I -B reedit_inputs_dj.py v2c <hd1j-s7.png> <v2-paste.png> <out.png>"""
+  python3.12 -I -B reedit_inputs_dj.py v2c <hd1j-s7.png> <v2-paste.png> <out.png>
+  python3.12 -I -B reedit_inputs_dj.py e3d <hd2j-s4.png> <masks-d2.npz> <out.png>   (the stone block to the clay box, see e3d())"""
 import json
 import os
 import sys
@@ -324,6 +325,46 @@ def v2c(state_p, v2paste_p, out_p):
     print(json.dumps(rec))
 
 
+def e3d(hero_p, masks_p, out_p):
+    """the D2-J stone block (E3) came back the right model (a travertine block) but 51 x 85 px and 25 px left of the clay
+    (47 x 71 at 620,244: 8 x 8 x 16 cm with its right side face): the drawn block (its segment, + 3 px) is filled (inpaint, the edit
+    repaints the wall and the glow) and the same block is put back scaled 71/85 into the clay box, for the INPUT only (F3)."""
+    S = np.asarray(Image.open(hero_p).convert("RGB")).astype(np.float32)
+    blk = dict(np.load(masks_p))["kitchen-sconce"]
+    ys, xs = np.nonzero(blk)
+    x0, y0, x1, y1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+    obj = S[y0:y1, x0:x1].copy()
+    a = cv2.GaussianBlur(blk[y0:y1, x0:x1].astype(np.float32), (0, 0), 0.8)
+    rem = cv2.dilate(blk.astype(np.uint8), np.ones((7, 7), np.uint8))
+    out = cv2.inpaint(np.clip(S, 0, 255).astype(np.uint8), rem, 9, cv2.INPAINT_TELEA).astype(np.float32)
+    # the E3 paste box (560-680 x 215-330) shows as a flat darker square in H-D2J: rebuilt from the wall round it (the glow cones above
+    # and below run through), a masked blur plus the plaster's own fine texture; the edit repaints it with the block's glow
+    H, W = S.shape[:2]
+    bx = np.zeros((H, W), bool)
+    bx[211:334, 556:684] = True
+    wm = (~bx).astype(np.float32)
+    wm[338:460, 540:700] = 0                                   # the moon jar
+    wm[:, :470] = 0
+    wm[:, 760:] = 0
+    low, den = nblur(out, wm, 26.0)
+    patch = S[120:200, 700:780]
+    hp = patch - cv2.GaussianBlur(patch, (0, 0), 3)
+    tile = np.tile(hp, (H // 80 + 1, W // 80 + 1, 1))[:H, :W]
+    f = cv2.GaussianBlur(bx.astype(np.float32), (0, 0), 3.0)
+    f = np.maximum(f, cv2.erode(bx.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32))[..., None]
+    out = out * (1 - f) + (low + tile) * f
+    k = 71.0 / (y1 - y0)
+    w, h = int(round((x1 - x0) * k)), 71
+    o2 = cv2.resize(obj, (w, h), interpolation=cv2.INTER_AREA)
+    a2 = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA)
+    X0, Y0 = 620 + (47 - w) // 2, 244
+    D.paste(out, o2, a2, X0, Y0)
+    Image.fromarray(np.clip(np.rint(out), 0, 255).astype(np.uint8)).save(out_p)
+    rec = dict(drawn=[int(x0), int(y0), int(x1), int(y1)], scale=round(k, 4), placed=[X0, Y0, X0 + w, Y0 + h], clay=[620, 244, 667, 315])
+    json.dump(rec, open(out_p[:-4] + ".json", "w"), indent=1)
+    print(json.dumps(rec))
+
+
 if __name__ == "__main__":
     c = sys.argv[1]
     if c == "v2b":
@@ -332,5 +373,7 @@ if __name__ == "__main__":
         e3c(sys.argv[2], sys.argv[3], sys.argv[4])
     elif c == "e5c":
         e5c(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif c == "e3d":
+        e3d(sys.argv[2], sys.argv[3], sys.argv[4])
     elif c == "v2c":
         v2c(sys.argv[2], sys.argv[3], sys.argv[4])

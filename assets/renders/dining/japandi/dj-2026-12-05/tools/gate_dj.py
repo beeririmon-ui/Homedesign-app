@@ -18,8 +18,8 @@ RAW = {  # the raw var2 returns whose pixels reach each frame's products (ret/ i
     "D1": {"*": ["hd1j-r1.png"], "candle-holders": ["e1b-table-r1.jpg"], "table-runner": ["e1b-table-r1.jpg"],
            "bench-pad": ["e2a-cushion-r1.jpg"], "curtains": ["e2b-curtain-r1.jpg"],
            "condiment-cruet": ["e4b-hood-right-r1.jpg"], "condiment-mills": ["e4b-hood-right-r1.jpg"], "bowl": ["e4b-hood-right-r1.jpg"],
-           "cutting-boards": ["e3c-boards-r2.jpg"]},
-    "D2": {"*": ["hd2j-r1.png"], "kitchen-sconce": ["e3-shelf-r1.jpg"], "mug-set": ["e5-niche-r1.jpg"],
+           "cutting-boards": ["e3c-boards-r2.jpg"], "kitchen-sconce": ["e3d-lamp-r3.jpg", "e3-shelf-r1.jpg", "hd2j-r1.png"]},
+    "D2": {"*": ["hd2j-r1.png"], "kitchen-sconce": ["e3-shelf-r1.jpg", "e3d-lamp-r3.jpg"], "condiment-cruet": ["e4b-hood-right-r1.jpg", "hd1j-r1.png"], "condiment-mills": ["e4b-hood-right-r1.jpg", "hd1j-r1.png"], "bowl": ["e4b-hood-right-r1.jpg", "hd1j-r1.png"], "mug-set": ["e5-niche-r1.jpg"],
            "cutting-boards": ["e3c-boards-r2.jpg"], "tea-towel": ["e5c-towels-r2.jpg", "e5-niche-r1.jpg"]},
     "options": {"vase-cj-matte-frosted-tapered-28": ["v2c-vase-r2.jpg", "v2-vase-r1.jpg"], "vase-cj-coarse-sand-white-tall": ["v3-vase-r1.jpg"]}}
 NOT_SOLD = ("filler-", "fixed-furniture", "rug-standin")
