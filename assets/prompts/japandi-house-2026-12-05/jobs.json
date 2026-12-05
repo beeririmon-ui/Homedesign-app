@@ -22,21 +22,21 @@
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier image in any call.",
- "tokens_total": 6600,
+ "tokens_total": 7800,
  "by_room": {
-  "kitchen-dining": 6600
+  "kitchen-dining": 7800
  },
  "by_room_stage": {
   "kitchen-dining": {
    "2 plate and hero D1-J": 1300,
-   "4 group edits": 3200,
+   "4 group edits": 4000,
    "3 plate and hero D2-J": 1300,
-   "5 sample slot": 800
+   "5 sample slot": 1200
   }
  },
- "left_of_cap": 44625,
+ "left_of_cap": 43425,
  "left_by_room_cap": {
-  "kitchen-dining": 1650
+  "kitchen-dining": 450
  },
  "free_calls": [
   {
@@ -106,6 +106,20 @@
    "room": "kitchen-dining",
    "call": "var2_request_upload + PUT x6 + var2_get_image_result x1",
    "what": "E3/E5 crops from e35-input.png (tools/d2_inputs_dj.py: our walnut-boards still at the card height, the stone block from the drawn cylinder, the under-niche panel from the plate, the towels scaled and hung on the oven handle 0.14 m left); the vase variation crops v2/v3 (tools/vase_input_dj.py: our stills at 28 / 30 cm on the base point, lit like the hero meiping); refs: our tapered Black L still (4a285f6c...) and coarse-sand Tall still (47052f48...), pixcheck/pix3 no copy (10 / 6 inliers); sha256 checked",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-05",
+   "room": "kitchen-dining",
+   "call": "var2_estimate_cost + var2_request_upload + PUT x3",
+   "what": "the re-edit inputs (tools/reedit_inputs_dj.py): v2c-vase 600,570,1200,908 x4.27 from v2c-input.png (the rejected V2 return wall/runner, flared vase removed, our tapered still at 28 cm with a luminance mask: no pale halo; 5db7fdb6...), e3c-boards 620,460,1100,730 x5.33 from e3c-input.png (empty backsplash from the plate + our boards still on the clay silhouette; 9e05a364...), e5c-towels 2130,430,2594,691 x5.52 from e5c-input.png (the rejected E5 towels resampled to 27 cm; 3efdbec4...); pixcheck/pix3 no copy on each (max 4 / 9 inliers); sha256 checked; estimate 3 x 400 = 1,200",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-05",
+   "room": "kitchen-dining",
+   "call": "var2_get_image_result x3 + var2_request_upload + PUT + var2_create_image grok-imagine-image-2 segment-map (FREE)",
+   "what": "the three re-edit returns fetched (V2c 975b1ef5, E3c 9a58ad3c, E5c 73a1259c); the final D2-J hero hd2j-s4 (H-D2J + under-niche panel + E3 lamp + E5 mugs + E3c boards + E5c towels) uploaded as JPEG q95 (0c95875f..., pixcheck/pix3 no copy) and segmented: map 5d39fe20 (53 segments) for masks_dj.py",
    "tokens": 0
   }
  ],
@@ -383,7 +397,7 @@
    "task_id": "864c76cba35f5fc2dd8ab14ba78f72ae",
    "share": "https://www.var2.ai/image/bbcf71e9-eb99-456e-a36a-708e2224b35f",
    "tokens_spent_reported": 400,
-   "verdict": "PART USED: the three mugs with the charcoal glaze band at the rim (card), body tone kept (dE about 2 to H-D2J), pasted in box 1950,680,2175,765 (ECC 0.979, 0 px outside); the rice bowls unchanged. REJECTED for the towels: natural and warm grey correct, but hanging 168 px against the card 27 cm = 133 px (+26 %): a re-edit"
+   "verdict": "PART USED: the three mugs with the charcoal glaze band at the rim (card), body tone kept (dE about 2 to H-D2J), pasted in box 1950,680,2175,765 (ECC 0.979, 0 px outside); the rice bowls unchanged. REJECTED for the towels: natural and warm grey correct, but hanging 158 px from the bar (y 551 to the hem at 709) against the card 27 cm = 134 px (+18 %): a re-edit (corrected from a first reading of 168 px measured from the fold top)"
   },
   {
    "key": "dj-v2-vase-r1-20261205",
@@ -428,6 +442,72 @@
    "share": "https://www.var2.ai/image/778fce03-d05c-47ea-90ca-dc06b483f8db",
    "tokens_spent_reported": 400,
    "verdict": "USED: the coarse-sand Tall vase as our passed still (egg body, wavy mouth, coarse texture), 193 px against 30 cm = 202 px (-4.4 %), on the base point; the olive stem drawn into the new mouth; pasted in box 785,640,1005,906 (ECC 0.810, 0 px outside), then rows above Z 1.10 (y 658) restored from the default: 54,451 px changed against H-D1J, all inside that box (RND2)"
+  },
+  {
+   "key": "dj-v2c-vase-r2-20261205",
+   "date": "2026-12-05",
+   "style": "japandi",
+   "room": "kitchen-dining",
+   "frame": "the sample slot: centerpiece-vase variation 2, Black L (D1-J), second try",
+   "slot": "centerpiece-vase",
+   "stage": "5 sample slot",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 1,200 for 3 (2026-12-05)",
+   "why": "V2 r1 rejected (wrong model: a flared collar where the input carried a pale halo from the still mask); the input rebuilt clean",
+   "input": "4e612486 + tapered 4a285f6c",
+   "prompt_file": "assets/prompts/japandi-house-2026-12-05/dj-v2c-vase.txt",
+   "forecast": "6,600 + 3 x 400 = 7,800 of 8,250",
+   "state": "completed",
+   "pid": "975b1ef5-d14d-49ce-b344-4c5f84db8f51",
+   "task_id": "1d4736a881773ff8329a7c20076c8304",
+   "share": "https://www.var2.ai/image/975b1ef5-d14d-49ce-b344-4c5f84db8f51",
+   "tokens_spent_reported": 400,
+   "verdict": "USED: the right model (plain tapered cylinder, widest at the plain rim, no collar, no neck), outline and size kept from the input (28 cm = 188 px; ECC 0.996), charcoal with fine specks (body L* 13 against the input 14), a warm lantern rim light on its left side, a soft contact shadow on the runner; pasted in box 785,640,1005,906 (0 px outside), rows above Z 1.10 (y 658) the default"
+  },
+  {
+   "key": "dj-e3c-boards-r2-20261205",
+   "date": "2026-12-05",
+   "style": "japandi",
+   "room": "kitchen-dining",
+   "frame": "E3c the boards (D2-J), second try",
+   "slot": "cutting-boards",
+   "stage": "4 group edits",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 1,200 for 3 (2026-12-05)",
+   "why": "E3 r1 boards rejected (about 1.25x wide); the input on the empty plate backsplash, our still on the clay silhouette, a tighter crop",
+   "input": "20b40b39 + boards f553fa16",
+   "prompt_file": "assets/prompts/japandi-house-2026-12-05/dj-e3c-boards.txt",
+   "forecast": "6,600 + 3 x 400 = 7,800 of 8,250",
+   "state": "completed",
+   "pid": "9a58ad3c-544c-413d-a708-9e17f2cc7f11",
+   "task_id": "1c2b40e5adb32e5f6eed5e62ee3389ca",
+   "share": "https://www.var2.ai/image/9a58ad3c-544c-413d-a708-9e17f2cc7f11",
+   "tokens_spent_reported": 400,
+   "verdict": "USED: the pair exactly at the input size (115 x 152 px; clay silhouette 107 x 154: height -1 %, width +7 % from our still overlap), the paddle behind with its round-ended handle and hole, the front board a rounded RECTANGLE with its hole (card), matte walnut grain, LED grazing, contact shadows; pasted in box 770,548,935,731 (ECC 0.996, 0 px outside)"
+  },
+  {
+   "key": "dj-e5c-towels-r2-20261205",
+   "date": "2026-12-05",
+   "style": "japandi",
+   "room": "kitchen-dining",
+   "frame": "E5c the towels (D2-J), second try",
+   "slot": "tea-towel",
+   "stage": "4 group edits",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 1,200 for 3 (2026-12-05)",
+   "why": "E5 r1 towels rejected (hanging 158 px from the bar against 134, +18 %); the input with those towels resampled to the card length, a tighter crop",
+   "input": "b983c5ff + towel 27a2c6f4",
+   "prompt_file": "assets/prompts/japandi-house-2026-12-05/dj-e5c-towels.txt",
+   "forecast": "6,600 + 3 x 400 = 7,800 of 8,250",
+   "state": "completed",
+   "pid": "73a1259c-c433-4eec-9391-a1f34ae06d2b",
+   "task_id": "c451c71b7efc9177543edbdc641b667f",
+   "share": "https://www.var2.ai/image/73a1259c-c433-4eec-9391-a1f34ae06d2b",
+   "tokens_spent_reported": 400,
+   "verdict": "USED: natural flax folded over the bar and the warm grey one in front overlapping a third, hanging 135 px from the bar against the card 27 cm = 134 px (+1 %), soft creases, straight hems, the niche spill from the left; pasted in box 2284,532,2420,712 (ECC 0.998, 0 px outside)"
   }
  ]
 }

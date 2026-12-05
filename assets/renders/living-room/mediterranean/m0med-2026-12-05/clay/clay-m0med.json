@@ -1,0 +1,1343 @@
+{
+ "id": "m0med-clay-2026-12-05",
+ "author": "render-agent",
+ "var2_tokens": 0,
+ "script": "tools/clay_m0med.py (numpy ray caster; no Blender here)",
+ "brief": "briefs/scene-mediterranean-living-room-2026-12-05.md ch. 2 (step 0), 3, 4, 5, 6",
+ "size": [
+  1920,
+  1080
+ ],
+ "camera": {
+  "id": "M0-MED",
+  "loc": [
+   0.83,
+   4.69,
+   1.0
+  ],
+  "yaw_deg_left": 23.0,
+  "lens_mm": 24.0,
+  "tilt": 0,
+  "u0": 0.49,
+  "v0": 0.63,
+  "move_from_M0_m": 0.05,
+  "status": "PROPOSAL, for registration after approval 3 (brief ch. 13); not written to docs/house-plan.json",
+  "projection": "d = f.(P-C), x = r.(P-C), f = (-sin yaw, -cos yaw), r = (cos yaw, -sin yaw); u = u0 + 0.6667 x/d; v = v0 + 1.1852 (1.00 - Z)/d (24 mm, 16:9)"
+ },
+ "start_camera": {
+  "loc": [
+   0.83,
+   4.64,
+   1.0
+  ],
+  "yaw": 23.0,
+  "lens": 24.0,
+  "u0": 0.5,
+  "v0": 0.63,
+  "targets": {
+   "pendant": {
+    "u": [
+     0.5161316132057782,
+     0.6047493897374567
+    ],
+    "v": [
+     0.1476202419343291,
+     0.29908286669077533
+    ]
+   },
+   "window_far_reveal_u": 0.2971218471507572,
+   "window_near_jamb_u": 0.029561178221046758,
+   "back_left_corner_u": 0.3703843835769301,
+   "vase": {
+    "u": 0.2236160529904927,
+    "v": [
+     0.6218025841411909,
+     0.6983117988234087
+    ]
+   },
+   "curtain_stack_u": [
+    -0.06078938489619923,
+    0.03982303274366056
+   ],
+   "planter_u": [
+    0.32869736677275296,
+    0.42866344210875573
+   ],
+   "bench_u": [
+    0.43341957362194583,
+    0.8392508004506096
+   ],
+   "triplet_u": [
+    0.5284539641114174,
+    0.7628562489624067
+   ],
+   "triplet_top_v": 0.4203016204485697,
+   "sconces": [
+    [
+     0.5017403273608961,
+     0.4511499556403812
+    ],
+    [
+     0.795086846639633,
+     0.4177817994493531
+    ]
+   ],
+   "niche_u": [
+    0.8607213284701183,
+    0.9573712942006523
+   ],
+   "holder_u": [
+    0.8659194474877828,
+    0.9300315632649083
+   ],
+   "table_front_u": [
+    0.41544492473597644,
+    0.672303686372057
+   ],
+   "table_top_v": [
+    0.8297100449914219,
+    0.9159818650375402
+   ],
+   "table_front_leg_foot_v": 1.0341522472560856,
+   "bench_base_v": 0.9334990327202931,
+   "reeds_line_v_at_back_wall": 0.11419181968956049,
+   "beam_line_v_at_back_wall": 0.16061455591750007
+  },
+  "score": 0.045
+ },
+ "solve": {
+  "grid": "M0 +-0.30 m (circle) in 0.05, yaw 20-26 in 0.5, u0 0.47-0.52, on the ch. 3 targets",
+  "score": 0.0132
+ },
+ "rise": {
+  "table": [
+   {
+    "v0": 0.6,
+    "beams_reeds_area_pct": 8.07,
+    "beams_reeds_top_rows_pct": 19.63,
+    "pendant_v": [
+     0.1251,
+     0.2737
+    ],
+    "table_top_v": [
+     0.7972,
+     0.8808
+    ],
+    "front_leg_foot_v": 0.9979,
+    "bench_base_v": 0.9
+   },
+   {
+    "v0": 0.61,
+    "beams_reeds_area_pct": 8.92,
+    "beams_reeds_top_rows_pct": 20.37,
+    "pendant_v": [
+     0.1351,
+     0.2837
+    ],
+    "table_top_v": [
+     0.8072,
+     0.8908
+    ],
+    "front_leg_foot_v": 1.0079,
+    "bench_base_v": 0.91
+   },
+   {
+    "v0": 0.62,
+    "beams_reeds_area_pct": 9.79,
+    "beams_reeds_top_rows_pct": 21.48,
+    "pendant_v": [
+     0.1451,
+     0.2937
+    ],
+    "table_top_v": [
+     0.8172,
+     0.9008
+    ],
+    "front_leg_foot_v": 1.0179,
+    "bench_base_v": 0.92
+   },
+   {
+    "v0": 0.63,
+    "beams_reeds_area_pct": 10.65,
+    "beams_reeds_top_rows_pct": 22.59,
+    "pendant_v": [
+     0.1551,
+     0.3037
+    ],
+    "table_top_v": [
+     0.8272,
+     0.9108
+    ],
+    "front_leg_foot_v": 1.0279,
+    "bench_base_v": 0.93
+   },
+   {
+    "v0": 0.64,
+    "beams_reeds_area_pct": 11.51,
+    "beams_reeds_top_rows_pct": 23.33,
+    "pendant_v": [
+     0.1651,
+     0.3137
+    ],
+    "table_top_v": [
+     0.8372,
+     0.9208
+    ],
+    "front_leg_foot_v": 1.0379,
+    "bench_base_v": 0.94
+   },
+   {
+    "v0": 0.65,
+    "beams_reeds_area_pct": 12.37,
+    "beams_reeds_top_rows_pct": 24.44,
+    "pendant_v": [
+     0.1751,
+     0.3237
+    ],
+    "table_top_v": [
+     0.8472,
+     0.9308
+    ],
+    "front_leg_foot_v": 1.0479,
+    "bench_base_v": 0.95
+   },
+   {
+    "v0": 0.66,
+    "beams_reeds_area_pct": 13.23,
+    "beams_reeds_top_rows_pct": 25.56,
+    "pendant_v": [
+     0.1851,
+     0.3337
+    ],
+    "table_top_v": [
+     0.8572,
+     0.9408
+    ],
+    "front_leg_foot_v": 1.0579,
+    "bench_base_v": 0.96
+   }
+  ],
+  "chosen": 0.63,
+  "rule": "beams and reeds 10-14 % of the frame by area, the table top whole and its front legs cut by the bottom edge, the bench base in frame; nearest 0.63 (the brief's estimate)"
+ },
+ "targets": {
+  "pendant": {
+   "u": [
+    0.510119076045089,
+    0.5974615018017904
+   ],
+   "v": [
+    0.155096043660767,
+    0.3037413934434701
+   ]
+  },
+  "window_far_reveal_u": 0.2918678790495749,
+  "window_near_jamb_u": 0.0309126612370344,
+  "back_left_corner_u": 0.3638120777576976,
+  "vase": {
+   "u": 0.2194893022340612,
+   "v": [
+    0.6218886554555669,
+    0.6975945378702756
+   ]
+  },
+  "curtain_stack_u": [
+   -0.05657778952050685,
+   0.04141703058015889
+  ],
+  "planter_u": [
+   0.32290245006265594,
+   0.42176475766763855
+  ],
+  "bench_u": [
+   0.4270276883830079,
+   0.8285153517359218
+  ],
+  "triplet_u": [
+   0.5207983060657104,
+   0.7530685167265389
+  ],
+  "triplet_top_v": 0.42236364810011584,
+  "sconces": [
+   [
+    0.4943208988671064,
+    0.4527910116653537
+   ],
+   [
+    0.7849552935815614,
+    0.42008837522919074
+   ]
+  ],
+  "niche_u": [
+   0.8498581913551477,
+   0.9453392697245829
+  ],
+  "holder_u": [
+   0.854959312049829,
+   0.9183337100836266
+  ],
+  "table_front_u": [
+   0.4111551927493398,
+   0.6643150902016984
+  ],
+  "table_top_v": [
+   0.8271615675457067,
+   0.9107846524412235
+  ],
+  "table_front_leg_foot_v": 1.027907186698966,
+  "bench_base_v": 0.9299636549982815,
+  "reeds_line_v_at_back_wall": 0.11930661589564073,
+  "beam_line_v_at_back_wall": 0.16526902046503306
+ },
+ "slots": {
+  "curtains": {
+   "id": 30,
+   "visible_px": 86400,
+   "frame_pct": 4.167,
+   "silhouette_px": 86400,
+   "visible_share": 1.0,
+   "u": [
+    0.0,
+    0.0417
+   ],
+   "v": [
+    0.0,
+    1.0
+   ],
+   "height_pct": 100.0,
+   "box_px": [
+    0,
+    0,
+    80,
+    1080
+   ],
+   "silhouette_box_px": [
+    0,
+    0,
+    80,
+    1080
+   ],
+   "v7q6": "counted"
+  },
+  "framed-art": {
+   "id": 31,
+   "visible_px": 80877,
+   "frame_pct": 3.9,
+   "silhouette_px": 80877,
+   "visible_share": 1.0,
+   "u": [
+    0.5198,
+    0.7531
+   ],
+   "v": [
+    0.4065,
+    0.6019
+   ],
+   "height_pct": 19.54,
+   "box_px": [
+    998,
+    439,
+    1446,
+    650
+   ],
+   "silhouette_box_px": [
+    998,
+    439,
+    1446,
+    650
+   ],
+   "v7q6": "counted"
+  },
+  "accent-sconces": {
+   "id": 32,
+   "visible_px": 1990,
+   "frame_pct": 0.096,
+   "silhouette_px": 1990,
+   "visible_share": 1.0,
+   "u": [
+    0.4901,
+    0.7906
+   ],
+   "v": [
+    0.3963,
+    0.4731
+   ],
+   "height_pct": 7.69,
+   "box_px": [
+    941,
+    428,
+    1518,
+    511
+   ],
+   "silhouette_box_px": [
+    941,
+    428,
+    1518,
+    511
+   ],
+   "v7q6": "NOT counted"
+  },
+  "vase": {
+   "id": 33,
+   "visible_px": 4389,
+   "frame_pct": 0.212,
+   "silhouette_px": 4389,
+   "visible_share": 1.0,
+   "u": [
+    0.2031,
+    0.2359
+   ],
+   "v": [
+    0.6213,
+    0.6991
+   ],
+   "height_pct": 7.78,
+   "box_px": [
+    390,
+    671,
+    453,
+    755
+   ],
+   "silhouette_box_px": [
+    390,
+    671,
+    453,
+    755
+   ],
+   "v7q6": "counted"
+  },
+  "rug": {
+   "id": 34,
+   "visible_px": 65040,
+   "frame_pct": 3.137,
+   "silhouette_px": 90837,
+   "visible_share": 0.716,
+   "u": [
+    0.1719,
+    0.949
+   ],
+   "v": [
+    0.8889,
+    1.0
+   ],
+   "height_pct": 11.11,
+   "box_px": [
+    330,
+    960,
+    1822,
+    1080
+   ],
+   "silhouette_box_px": [
+    330,
+    960,
+    1822,
+    1080
+   ],
+   "v7q6": "counted"
+  },
+  "wall-decor": {
+   "id": 35,
+   "visible_px": 8255,
+   "frame_pct": 0.398,
+   "silhouette_px": 8292,
+   "visible_share": 0.996,
+   "u": [
+    0.85,
+    0.9406
+   ],
+   "v": [
+    0.55,
+    0.6157
+   ],
+   "height_pct": 6.57,
+   "box_px": [
+    1632,
+    594,
+    1806,
+    665
+   ],
+   "silhouette_box_px": [
+    1632,
+    594,
+    1806,
+    665
+   ],
+   "v7q6": "counted"
+  },
+  "planter": {
+   "id": 36,
+   "visible_px": 9075,
+   "frame_pct": 0.438,
+   "silhouette_px": 9172,
+   "visible_share": 0.989,
+   "u": [
+    0.3458,
+    0.4016
+   ],
+   "v": [
+    0.7676,
+    0.8676
+   ],
+   "height_pct": 10.0,
+   "box_px": [
+    664,
+    829,
+    771,
+    937
+   ],
+   "silhouette_box_px": [
+    664,
+    829,
+    771,
+    937
+   ],
+   "v7q6": "counted"
+  },
+  "sofa-cover": {
+   "id": 37,
+   "visible_px": 20697,
+   "frame_pct": 0.998,
+   "silhouette_px": 30307,
+   "visible_share": 0.683,
+   "u": [
+    0.426,
+    0.6271
+   ],
+   "v": [
+    0.7176,
+    0.8148
+   ],
+   "height_pct": 9.72,
+   "box_px": [
+    818,
+    775,
+    1204,
+    880
+   ],
+   "silhouette_box_px": [
+    818,
+    775,
+    1208,
+    880
+   ],
+   "v7q6": "counted"
+  },
+  "cushions": {
+   "id": 38,
+   "visible_px": 56711,
+   "frame_pct": 2.735,
+   "silhouette_px": 56711,
+   "visible_share": 1.0,
+   "u": [
+    0.4885,
+    0.8286
+   ],
+   "v": [
+    0.6315,
+    0.8667
+   ],
+   "height_pct": 23.52,
+   "box_px": [
+    938,
+    682,
+    1591,
+    936
+   ],
+   "silhouette_box_px": [
+    938,
+    682,
+    1591,
+    936
+   ],
+   "v7q6": "counted"
+  },
+  "magazine-holder": {
+   "id": 39,
+   "visible_px": 12321,
+   "frame_pct": 0.594,
+   "silhouette_px": 12700,
+   "visible_share": 0.97,
+   "u": [
+    0.8521,
+    0.924
+   ],
+   "v": [
+    0.787,
+    0.9389
+   ],
+   "height_pct": 15.19,
+   "box_px": [
+    1636,
+    850,
+    1774,
+    1014
+   ],
+   "silhouette_box_px": [
+    1636,
+    850,
+    1774,
+    1014
+   ],
+   "v7q6": "counted"
+  },
+  "tray": {
+   "id": 40,
+   "visible_px": 1303,
+   "frame_pct": 0.063,
+   "silhouette_px": 3324,
+   "visible_share": 0.392,
+   "u": [
+    0.5672,
+    0.6427
+   ],
+   "v": [
+    0.8463,
+    0.8713
+   ],
+   "height_pct": 2.5,
+   "box_px": [
+    1089,
+    914,
+    1234,
+    941
+   ],
+   "silhouette_box_px": [
+    1089,
+    914,
+    1234,
+    947
+   ],
+   "v7q6": "NOT counted"
+  },
+  "candle-holders": {
+   "id": 41,
+   "visible_px": 1069,
+   "frame_pct": 0.052,
+   "silhouette_px": 1729,
+   "visible_share": 0.618,
+   "u": [
+    0.5818,
+    0.6302
+   ],
+   "v": [
+    0.8398,
+    0.8611
+   ],
+   "height_pct": 2.13,
+   "box_px": [
+    1117,
+    907,
+    1210,
+    930
+   ],
+   "silhouette_box_px": [
+    1117,
+    906,
+    1210,
+    934
+   ],
+   "v7q6": "NOT counted"
+  },
+  "bowl": {
+   "id": 42,
+   "visible_px": 2656,
+   "frame_pct": 0.128,
+   "silhouette_px": 2952,
+   "visible_share": 0.9,
+   "u": [
+    0.5938,
+    0.6552
+   ],
+   "v": [
+    0.8667,
+    0.8954
+   ],
+   "height_pct": 2.87,
+   "box_px": [
+    1140,
+    936,
+    1258,
+    967
+   ],
+   "silhouette_box_px": [
+    1140,
+    935,
+    1258,
+    967
+   ],
+   "v7q6": "NOT counted"
+  },
+  "pendant": {
+   "id": 43,
+   "visible_px": 22346,
+   "frame_pct": 1.078,
+   "silhouette_px": 22346,
+   "visible_share": 1.0,
+   "u": [
+    0.5099,
+    0.5974
+   ],
+   "v": [
+    0.1556,
+    0.3037
+   ],
+   "height_pct": 14.81,
+   "box_px": [
+    979,
+    168,
+    1147,
+    328
+   ],
+   "silhouette_box_px": [
+    979,
+    168,
+    1147,
+    328
+   ],
+   "v7q6": "counted"
+  },
+  "table-runner": {
+   "id": 44,
+   "visible_px": 33939,
+   "frame_pct": 1.637,
+   "silhouette_px": 39955,
+   "visible_share": 0.849,
+   "u": [
+    0.4266,
+    0.5615
+   ],
+   "v": [
+    0.8278,
+    1.0
+   ],
+   "height_pct": 17.22,
+   "box_px": [
+    819,
+    894,
+    1078,
+    1080
+   ],
+   "silhouette_box_px": [
+    819,
+    894,
+    1078,
+    1080
+   ],
+   "v7q6": "counted"
+  },
+  "mattress": {
+   "id": 20,
+   "visible_px": 13805,
+   "frame_pct": 0.666,
+   "silhouette_px": 40971,
+   "visible_share": 0.337,
+   "u": [
+    0.6042,
+    0.7406
+   ],
+   "v": [
+    0.7546,
+    0.8157
+   ],
+   "height_pct": 6.11,
+   "box_px": [
+    1160,
+    815,
+    1422,
+    881
+   ],
+   "silhouette_box_px": [
+    820,
+    802,
+    1591,
+    891
+   ],
+   "v7q6": "NOT counted"
+  },
+  "table": {
+   "id": 21,
+   "visible_px": 31484,
+   "frame_pct": 1.518,
+   "silhouette_px": 62396,
+   "visible_share": 0.505,
+   "u": [
+    0.4109,
+    0.6865
+   ],
+   "v": [
+    0.8269,
+    1.0
+   ],
+   "height_pct": 17.31,
+   "box_px": [
+    789,
+    893,
+    1318,
+    1080
+   ],
+   "silhouette_box_px": [
+    789,
+    893,
+    1318,
+    1080
+   ],
+   "v7q6": "counted"
+  }
+ },
+ "expected_px_at_1920": {
+  "vase 12K121 (body 20, H 28)": {
+   "width_px": 58.4,
+   "height_px": 81.8,
+   "d_m": 4.383,
+   "centre_px": [
+    421.4,
+    712.5
+   ]
+  },
+  "wall-decor 13K509 (23 x 24)": {
+   "width_px": 70.5,
+   "height_px": 73.6,
+   "d_m": 4.175,
+   "centre_px": [
+    1672.3,
+    628.3
+   ]
+  },
+  "wall-decor 01K024 (10 x 17)": {
+   "width_px": 31.0,
+   "height_px": 52.7,
+   "d_m": 4.129,
+   "centre_px": [
+    1733.3,
+    638.6
+   ]
+  },
+  "wall-decor 07K524 (15 x 16)": {
+   "width_px": 46.9,
+   "height_px": 50.0,
+   "d_m": 4.094,
+   "centre_px": [
+    1777.9,
+    639.8
+   ]
+  },
+  "framed-art, middle frame 50 x 70": {
+   "width_px": 136.7,
+   "height_px": 191.4,
+   "d_m": 4.681,
+   "centre_px": [
+    1207.8,
+    551.9
+   ]
+  },
+  "accent-sconce left (6.5 x 16)": {
+   "width_px": 16.6,
+   "height_px": 40.8,
+   "d_m": 5.016,
+   "centre_px": [
+    949.1,
+    489.0
+   ]
+  },
+  "accent-sconce right (6.5 x 16)": {
+   "width_px": 19.6,
+   "height_px": 48.4,
+   "d_m": 4.235,
+   "centre_px": [
+    1507.1,
+    453.7
+   ]
+  },
+  "pendant (40 x 29)": {
+   "width_px": 166.8,
+   "height_px": 120.9,
+   "d_m": 3.07,
+   "centre_px": [
+    1062.8,
+    244.7
+   ]
+  },
+  "candle plate (10.5)": {
+   "width_px": 44.4,
+   "height_px": 12.7,
+   "d_m": 3.026,
+   "centre_px": [
+    1162.4,
+    919.4
+   ]
+  },
+  "candle 7 x 14 (filler)": {
+   "width_px": 29.2,
+   "height_px": 58.4,
+   "d_m": 3.069,
+   "centre_px": [
+    1138.6,
+    880.6
+   ]
+  },
+  "tray (30 x 20 x 2)": {
+   "width_px": 126.9,
+   "height_px": 8.5,
+   "d_m": 3.026,
+   "centre_px": [
+    1162.4,
+    930.0
+   ]
+  },
+  "bowl (25 x 15 x 5)": {
+   "width_px": 117.5,
+   "height_px": 23.5,
+   "d_m": 2.723,
+   "centre_px": [
+    1198.1,
+    950.7
+   ]
+  },
+  "magazine-holder (35 x 16.5 x 45)": {
+   "width_px": 112.5,
+   "height_px": 144.7,
+   "d_m": 3.981,
+   "centre_px": [
+    1702.4,
+    929.6
+   ]
+  },
+  "planter pot (42 x 38)": {
+   "width_px": 105.1,
+   "height_px": 95.1,
+   "d_m": 5.115,
+   "centre_px": [
+    717.5,
+    883.1
+   ]
+  },
+  "cushion 50 (white, at X -0.85)": {
+   "width_px": 130.9,
+   "height_px": 123.8,
+   "d_m": 4.891,
+   "centre_px": [
+    1006.5,
+    743.6
+   ]
+  },
+  "lumbar 30 x 50 (at X -0.57)": {
+   "width_px": 137.8,
+   "height_px": 76.6,
+   "d_m": 4.643,
+   "centre_px": [
+    1064.9,
+    773.9
+   ]
+  },
+  "runner (40 wide, the front drop)": {
+   "width_px": 179.5,
+   "height_px": 157.0,
+   "d_m": 2.853,
+   "centre_px": [
+    899.2,
+    1028.1
+   ]
+  }
+ },
+ "sun": {
+  "direction": [
+   0.811,
+   -0.114,
+   -0.574
+  ],
+  "altitude_deg": 35,
+  "off_window_normal_deg": 8,
+  "lit_share": {
+   "curtains": {
+    "visible_px": 86400,
+    "lit_share": 0.0
+   },
+   "framed-art": {
+    "visible_px": 80877,
+    "lit_share": 0.0
+   },
+   "accent-sconces": {
+    "visible_px": 1990,
+    "lit_share": 0.0
+   },
+   "vase": {
+    "visible_px": 4389,
+    "lit_share": 0.16
+   },
+   "rug": {
+    "visible_px": 65040,
+    "lit_share": 0.437
+   },
+   "wall-decor": {
+    "visible_px": 8255,
+    "lit_share": 0.0
+   },
+   "planter": {
+    "visible_px": 9075,
+    "lit_share": 0.0
+   },
+   "sofa-cover": {
+    "visible_px": 20697,
+    "lit_share": 0.466
+   },
+   "cushions": {
+    "visible_px": 56711,
+    "lit_share": 0.0
+   },
+   "magazine-holder": {
+    "visible_px": 12321,
+    "lit_share": 0.0
+   },
+   "tray": {
+    "visible_px": 1303,
+    "lit_share": 0.87
+   },
+   "candle-holders": {
+    "visible_px": 1069,
+    "lit_share": 0.481
+   },
+   "bowl": {
+    "visible_px": 2656,
+    "lit_share": 0.258
+   },
+   "pendant": {
+    "visible_px": 22346,
+    "lit_share": 0.0
+   },
+   "table-runner": {
+    "visible_px": 33939,
+    "lit_share": 0.894
+   },
+   "mattress": {
+    "visible_px": 13805,
+    "lit_share": 0.212
+   },
+   "table": {
+    "visible_px": 31484,
+    "lit_share": 0.545
+   },
+   "floor": {
+    "visible_px": 54274,
+    "lit_share": 0.048
+   },
+   "back_wall": {
+    "visible_px": 691603,
+    "lit_share": 0.0
+   },
+   "left_wall": {
+    "visible_px": 76558,
+    "lit_share": 0.004
+   },
+   "window_glass": {
+    "visible_px": 188214,
+    "lit_share": 0.0
+   },
+   "window_frame": {
+    "visible_px": 27850,
+    "lit_share": 0.265
+   },
+   "reeds": {
+    "visible_px": 36447,
+    "lit_share": 0.0
+   },
+   "sill": {
+    "visible_px": 127103,
+    "lit_share": 0.027
+   },
+   "bench": {
+    "visible_px": 48947,
+    "lit_share": 0.355
+   },
+   "reveal": {
+    "visible_px": 85131,
+    "lit_share": 0.0
+   },
+   "beams": {
+    "visible_px": 184274,
+    "lit_share": 0.0
+   },
+   "shutters": {
+    "visible_px": 47206,
+    "lit_share": 0.0
+   },
+   "niche": {
+    "visible_px": 19762,
+    "lit_share": 0.0
+   },
+   "olive (filler)": {
+    "visible_px": 24386,
+    "lit_share": 0.0
+   },
+   "branch (filler)": {
+    "visible_px": 2042,
+    "lit_share": 0.259
+   },
+   "candles (filler)": {
+    "visible_px": 3197,
+    "lit_share": 0.478
+   },
+   "pendant cord": {
+    "visible_px": 672,
+    "lit_share": 0.0
+   },
+   "magazines (filler)": {
+    "visible_px": 2563,
+    "lit_share": 0.0
+   },
+   "figs (filler)": {
+    "visible_px": 1014,
+    "lit_share": 0.2
+   }
+  },
+  "floor_blade": {
+   "u": [
+    0.068,
+    0.8
+   ],
+   "v": [
+    0.851,
+    0.998
+   ]
+  },
+  "table_blade": {
+   "v": [
+    0.827,
+    0.998
+   ],
+   "u": [
+    0.411,
+    0.685
+   ]
+  },
+  "rule": "ch. 6: lit = the shadow ray toward the sun leaves through the window glass unblocked"
+ },
+ "f3": {
+  "olive crown vs the bench's left end": {
+   "rows_shared": 61,
+   "overlap_px": 0,
+   "overlap_share_of_smaller": 0.0,
+   "min_gap_u": 0.0833
+  },
+  "the rug's back-left corner vs the pot's foot": {
+   "rows_shared": 0,
+   "overlap_px": 0,
+   "overlap_share_of_smaller": 0.0
+  },
+  "the magazine rack vs the bench's right side": {
+   "rows_shared": 164,
+   "overlap_px": 0,
+   "overlap_share_of_smaller": 0.0,
+   "min_gap_u": 0.024
+  },
+  "the curtain stack over the glass (brief: overlaps the near jamb up to 5 cm, does not hide the glass)": {
+   "glass_px_without_stack": 189507,
+   "glass_px_with_stack": 188214,
+   "hidden_px": 1293,
+   "hidden_share": 0.007,
+   "hidden_width_cm_at_the_glass": 0.6
+  }
+ },
+ "pendant_bulb": {
+  "bulb_z": 2.08,
+  "crossing_of_the_1_90_plane_from_axis_m": 0.514,
+  "opening_radius_m": 0.19,
+  "seen_through_the_opening": false
+ },
+ "arch_view": {
+  "camera": {
+   "loc": [
+    1.814,
+    6.75,
+    1.0
+   ],
+   "yaw": 23.0,
+   "lens": 24.0,
+   "u0": 0.49,
+   "v0": 0.63
+  },
+  "linear_size_vs_M0": {
+   "curtains": 0.83,
+   "framed-art": 0.66,
+   "accent-sconces": 0.66,
+   "vase": 0.639,
+   "rug": 1.336,
+   "wall-decor": 0.615,
+   "planter": 0.679,
+   "sofa-cover": 0.605,
+   "cushions": 0.641,
+   "magazine-holder": 0.59,
+   "tray": 0.432,
+   "candle-holders": 0.405,
+   "bowl": 0.523,
+   "pendant": 0.547,
+   "table-runner": 0.598,
+   "mattress": 0.583,
+   "table": 0.612
+  },
+  "note": "the brief's dilemma 1: from the arch the products are about a third smaller"
+ },
+ "points": {
+  "bench": [
+   -1.3,
+   1.1
+  ],
+  "table": [
+   -0.1,
+   1.75
+  ],
+  "rug": [
+   -1.8,
+   1.6,
+   0.9,
+   3.3
+  ],
+  "curtains": [
+   2.75,
+   3.05
+  ],
+  "framed-art": [
+   -0.91,
+   1.47
+  ],
+  "accent-sconces": [
+   -1.1,
+   0.9
+  ],
+  "vase": [
+   -2.52,
+   1.35
+  ],
+  "planter": [
+   -1.99,
+   0.33
+  ],
+  "olive_r": 0.27,
+  "wall-decor": [
+   [
+    1.395,
+    -0.085,
+    0.115,
+    0.24
+   ],
+   [
+    1.57,
+    -0.11,
+    0.05,
+    0.17
+   ],
+   [
+    1.695,
+    -0.125,
+    0.075,
+    0.16
+   ]
+  ],
+  "magazine-holder": [
+   1.455,
+   0.1
+  ],
+  "table-runner": [
+   -0.57,
+   -0.17
+  ],
+  "tray": [
+   0.13,
+   1.7
+  ],
+  "bowl": [
+   0.27,
+   1.97
+  ],
+  "pendant": [
+   -0.1,
+   1.75,
+   2.19,
+   1.9
+  ]
+ },
+ "moved": {
+  "planter": {
+   "brief": [
+    -2.0,
+    0.32
+   ],
+   "clay": [
+    -1.99,
+    0.33
+   ],
+   "move_m": 0.014,
+   "why": "FB54: the Mashtela pot is 42 across (not 37): 0.10 / 0.12 from the walls; the olive crown r 0.27 keeps X <= -1.72, Y <= 0.60"
+  },
+  "niche": {
+   "brief": "X 1.32-1.72 (40)",
+   "clay": "X 1.27-1.77 (50)",
+   "why": "13K509 23 + 01K024 10 + 07K524 15 = 48.5 cm side by side (measured on the SKU photos): they do not fit 36; at 50 the gaps are about 0.5-1 cm, not 2, and the 23 cm jar stands 3 cm proud of the 20 cm niche (report)"
+  }
+ },
+ "niche": {
+  "x": [
+   1.27,
+   1.77
+  ],
+  "z": [
+   1.05,
+   1.65
+  ],
+  "depth": 0.2
+ },
+ "window": {
+  "y": [
+   0.9,
+   2.7
+  ],
+  "sill": 0.75,
+  "spring": 2.45,
+  "crown": 2.7,
+  "glass_x": -2.75,
+  "wall_out": -2.8,
+  "splay_deg": 9.0
+ },
+ "id_legend": {
+  "0": "sky",
+  "1": "floor",
+  "2": "back_wall",
+  "3": "left_wall",
+  "4": "window_glass",
+  "5": "window_frame",
+  "6": "right_wall",
+  "7": "reeds",
+  "8": "outside",
+  "9": "front_wall",
+  "10": "sill",
+  "11": "bench",
+  "12": "reveal",
+  "13": "beams",
+  "14": "shutters",
+  "15": "niche",
+  "16": "sea",
+  "20": "mattress",
+  "21": "table",
+  "30": "curtains",
+  "31": "framed-art",
+  "32": "accent-sconces",
+  "33": "vase",
+  "34": "rug",
+  "35": "wall-decor",
+  "36": "planter",
+  "37": "sofa-cover",
+  "38": "cushions",
+  "39": "magazine-holder",
+  "40": "tray",
+  "41": "candle-holders",
+  "42": "bowl",
+  "43": "pendant",
+  "44": "table-runner",
+  "50": "olive (filler)",
+  "51": "branch (filler)",
+  "52": "candles (filler)",
+  "53": "pendant cord",
+  "54": "magazines (filler)",
+  "55": "figs (filler)"
+ },
+ "depth16": "depth along the view axis, metres x 65535/12"
+}
