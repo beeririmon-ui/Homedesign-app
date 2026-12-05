@@ -43,10 +43,10 @@
  ],
  "estimate_tool": "var2_estimate_cost (2026-12-03): nano-banana-2 2K image-to-image 400; (2026-12-04): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50; (2026-12-05): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error",
- "tokens_total": 7650,
+ "tokens_total": 8450,
  "by_style": {
   "japandi": 4900,
-  "mediterranean": 2750,
+  "mediterranean": 3550,
   "modern-country": 0,
   "boho": 0
  },
@@ -64,10 +64,11 @@
    "1 plate": 650,
    "2 hero": 650,
    "5 studio stills": 250,
-   "3 group edits": 1200
+   "3 group edits": 1200,
+   "4 sample slot": 800
   }
  },
- "left_of_cap": 16320,
+ "left_of_cap": 15520,
  "jobs": [
   {
    "key": "jap-m0j-gate-ed6-e1-20261203",
@@ -472,7 +473,8 @@
    "share": "https://www.var2.ai/image/0babfe5c-1f5d-4db1-9c58-a0c0959377df",
    "tokens_spent_reported": 400,
    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-ac7a6ae6fc3cec4acc3ed3831bbcbd5e-0-1796467835266-1700c02f.jpg",
-   "created_at": "2026-12-05T10:50:05Z"
+   "created_at": "2026-12-05T10:50:05Z",
+   "verdict": "USED: the amphora in white lime slip with loop handles and the Mashtela-type wide-rim pot under the same olive; pasted as two zones (SIFT 824 inliers, 0.68 px); both still drawn too big (amphora x1.27, pot x1.41): refit in code on the layers (0.79, 0.72), the plate under them"
   },
   {
    "key": "med-m0med-epend-r1-20261205",
@@ -496,7 +498,8 @@
    "share": "https://www.var2.ai/image/05495a0b-a4f2-48b5-98be-f354998e0e0a",
    "tokens_spent_reported": 400,
    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-22c6ac96cfcbfc0a957d0db52c9a2a41-0-1796467838433-05903f38.jpg",
-   "created_at": "2026-12-05T10:50:12Z"
+   "created_at": "2026-12-05T10:50:12Z",
+   "verdict": "USED: a dense honey dome with a binding band, no bulb seen, same size (242 px against the clay 237); the SKU diagonal swirl reads weak and the top is only a little flattened (low); zone pasted (19 inliers, 0.29 px; seams checked at x2)"
   },
   {
    "key": "med-m0med-e12-r1-20261205",
@@ -520,7 +523,8 @@
    "share": "https://www.var2.ai/image/cc4c9aa4-55bc-476f-a343-c1f0fdaa9295",
    "tokens_spent_reported": 400,
    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-d4dfcb6206ca3b94e75cfd1c10c51779-0-1796467842480-36176109.jpg",
-   "created_at": "2026-12-05T10:50:17Z"
+   "created_at": "2026-12-05T10:50:17Z",
+   "verdict": "USED: the extra dish and third candle removed, an acacia tray under both plates, the flax throw light taupe; zone pasted (399 inliers, 0.79 px); the tray still x1.33: refit in code (0.76) with the table filled by mirroring along the planks"
   },
   {
    "key": "med-m0med-studio-cushions-set-A-r2-20261205",
@@ -537,12 +541,14 @@
    "input": "none (text only)",
    "prompt_file": "scratch m0-med/stills/set-A-r2.txt (sha256 cef0921d20695b9b)",
    "forecast": "Mediterranean 1550 spent + 1200 edits sent + 750 + 150 rmbg + 800 cushions = 4450 of 5710",
-   "state": "queued",
+   "state": "failed",
    "tokens": 0,
    "pid": "c923c906-d3ba-4fb2-a654-96111a5b0184",
    "task_id": "9a123ef0408ad47b2d4aadf4f7dadf65",
    "share": "https://www.var2.ai/image/c923c906-d3ba-4fb2-a654-96111a5b0184",
-   "tokens_spent_reported": 250
+   "tokens_spent_reported": 250,
+   "error": "provider_error (\"The model hit a snag\"), credits refunded; during the rate-limit outage the coordinator reported",
+   "verdict": "NOT USED: failed at the provider, refunded"
   },
   {
    "key": "med-m0med-studio-cushions-set-B-r2-20261205",
@@ -559,12 +565,14 @@
    "input": "none (text only)",
    "prompt_file": "scratch m0-med/stills/set-B-r2.txt (sha256 2924a29a9aa31f81)",
    "forecast": "Mediterranean 1550 spent + 1200 edits sent + 750 + 150 rmbg + 800 cushions = 4450 of 5710",
-   "state": "queued",
+   "state": "failed",
    "tokens": 0,
    "pid": "27eb605f-4545-4e0c-8957-6d72b7a7c3d5",
    "task_id": "6c775ccae1ba2e42ece057f9964a122a",
    "share": "https://www.var2.ai/image/27eb605f-4545-4e0c-8957-6d72b7a7c3d5",
-   "tokens_spent_reported": 250
+   "tokens_spent_reported": 250,
+   "error": "provider_error (\"The model hit a snag\"), credits refunded; during the rate-limit outage the coordinator reported",
+   "verdict": "NOT USED: failed at the provider, refunded"
   },
   {
    "key": "med-m0med-studio-cushions-set-C-r2-20261205",
@@ -581,12 +589,14 @@
    "input": "none (text only)",
    "prompt_file": "scratch m0-med/stills/set-C-r2.txt (sha256 163d06b28a5e77b3)",
    "forecast": "Mediterranean 1550 spent + 1200 edits sent + 750 + 150 rmbg + 800 cushions = 4450 of 5710",
-   "state": "queued",
+   "state": "failed",
    "tokens": 0,
    "pid": "9090a279-3934-434a-a4ed-ff4920cdd4cc",
    "task_id": "e1c593026875ed01d7fa0160c00bb00b",
    "share": "https://www.var2.ai/image/9090a279-3934-434a-a4ed-ff4920cdd4cc",
-   "tokens_spent_reported": 250
+   "tokens_spent_reported": 250,
+   "error": "provider_error (\"The model hit a snag\"), credits refunded; during the rate-limit outage the coordinator reported",
+   "verdict": "NOT USED: failed at the provider, refunded"
   },
   {
    "key": "med-m0med-seg-hmed-20261205",
@@ -606,6 +616,126 @@
    "segment_map_id": "46977336-921c-4ff2-a079-123152d34ec3",
    "tokens_spent_reported": 0,
    "verdict": "USED: 64 segments (no sconces, planter, rack: cut from the hero against the plate); the first send timed out at the client, resent with the same idempotency key, billed 0"
+  },
+  {
+   "key": "med-m0med-studio-cushions-set-A-r3-20261205",
+   "date": "2026-12-05",
+   "style": "mediterranean",
+   "room": "living",
+   "frame": "studio still, cushions set A",
+   "slot": "cushions",
+   "stage": "5 studio stills",
+   "model": "flux-2 1K t2i 1:1",
+   "priced_tokens": 250,
+   "priced": "var2_estimate_cost 250 (2026-12-05)",
+   "why": "last send after provider failures during the rate-limit outage (the coordinator: the limit has reset); the r2 prompt unchanged; if it fails, the still is dropped and reported",
+   "input": "none (text only)",
+   "prompt_file": "scratch m0-med/stills/set-A-r2.txt (sha256 cef0921d20695b9b)",
+   "forecast": "Mediterranean 2750 spent + 750 + 150 rmbg + 800 cushions = 4450 of 5710",
+   "state": "failed",
+   "tokens": 0,
+   "pid": "0346306e-a4a0-4f48-ba41-e8ee18b0abb1",
+   "task_id": "b180d817ba1427f5b8995e50ddcec0f2",
+   "share": "https://www.var2.ai/image/0346306e-a4a0-4f48-ba41-e8ee18b0abb1",
+   "tokens_spent_reported": 250,
+   "error": "provider_error (\"The model hit a snag\"), credits refunded (third provider failure in a row for flux-2)",
+   "verdict": "NOT USED: dropped for this run and reported (no further resend); the stills wait for the next run"
+  },
+  {
+   "key": "med-m0med-studio-cushions-set-B-r3-20261205",
+   "date": "2026-12-05",
+   "style": "mediterranean",
+   "room": "living",
+   "frame": "studio still, cushions set B",
+   "slot": "cushions",
+   "stage": "5 studio stills",
+   "model": "flux-2 1K t2i 1:1",
+   "priced_tokens": 250,
+   "priced": "var2_estimate_cost 250 (2026-12-05)",
+   "why": "last send after provider failures during the rate-limit outage (the coordinator: the limit has reset); the r2 prompt unchanged; if it fails, the still is dropped and reported",
+   "input": "none (text only)",
+   "prompt_file": "scratch m0-med/stills/set-B-r2.txt (sha256 2924a29a9aa31f81)",
+   "forecast": "Mediterranean 2750 spent + 750 + 150 rmbg + 800 cushions = 4450 of 5710",
+   "state": "failed",
+   "tokens": 0,
+   "pid": "76fe9504-867c-4ea4-9e6c-e32dbe3a4023",
+   "task_id": "91725e32b75a8c0998069a717d153a47",
+   "share": "https://www.var2.ai/image/76fe9504-867c-4ea4-9e6c-e32dbe3a4023",
+   "tokens_spent_reported": 250,
+   "error": "provider_error (\"The model hit a snag\"), credits refunded (third provider failure in a row for flux-2)",
+   "verdict": "NOT USED: dropped for this run and reported (no further resend); the stills wait for the next run"
+  },
+  {
+   "key": "med-m0med-studio-cushions-set-C-r3-20261205",
+   "date": "2026-12-05",
+   "style": "mediterranean",
+   "room": "living",
+   "frame": "studio still, cushions set C",
+   "slot": "cushions",
+   "stage": "5 studio stills",
+   "model": "flux-2 1K t2i 1:1",
+   "priced_tokens": 250,
+   "priced": "var2_estimate_cost 250 (2026-12-05)",
+   "why": "last send after provider failures during the rate-limit outage (the coordinator: the limit has reset); the r2 prompt unchanged; if it fails, the still is dropped and reported",
+   "input": "none (text only)",
+   "prompt_file": "scratch m0-med/stills/set-C-r2.txt (sha256 163d06b28a5e77b3)",
+   "forecast": "Mediterranean 2750 spent + 750 + 150 rmbg + 800 cushions = 4450 of 5710",
+   "state": "failed",
+   "tokens": 0,
+   "pid": "d1ad1ca2-aeaa-462c-a854-c24b45d5f83b",
+   "task_id": "4fae5d006b5fd783cfc743e0e05a6c27",
+   "share": "https://www.var2.ai/image/d1ad1ca2-aeaa-462c-a854-c24b45d5f83b",
+   "tokens_spent_reported": 250,
+   "error": "provider_error (\"The model hit a snag\"), credits refunded (third provider failure in a row for flux-2)",
+   "verdict": "NOT USED: dropped for this run and reported (no further resend); the stills wait for the next run"
+  },
+  {
+   "key": "med-m0med-cushions-set-B-r1-20261205",
+   "date": "2026-12-05",
+   "style": "mediterranean",
+   "room": "living",
+   "frame": "M0-MED stack, bench crop",
+   "slot": "cushions",
+   "stage": "4 sample slot",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "priced_tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-05, nano 2K i2i)",
+   "why": "brief ch. 8: the cushions sample slot, set B as an in-context edit of the final stack (set A refit to the card); text only, no image reference",
+   "input": "bench crop a3c72523 (canvas 1240,820,2290,1411 of stack-public; sha256 0365f4c1b982dbc9)",
+   "prompt_file": "scratch m0-med/prompts/slot-B.txt (sha256 2fd5110a62d58b7d)",
+   "forecast": "Mediterranean 2750 spent + 800 = 3550 of 5710",
+   "state": "completed",
+   "tokens": 400,
+   "pid": "9d2c5c63-de32-48b9-b4ae-5a6ca3399108",
+   "task_id": "25fec3ff739dd9f891a1e658bd12d3e1",
+   "share": "https://www.var2.ai/image/9d2c5c63-de32-48b9-b4ae-5a6ca3399108",
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-25fec3ff739dd9f891a1e658bd12d3e1-0-1796477875113-c5ebe23d.jpg",
+   "created_at": "2026-12-05T13:37:21Z"
+  },
+  {
+   "key": "med-m0med-cushions-set-C-r1-20261205",
+   "date": "2026-12-05",
+   "style": "mediterranean",
+   "room": "living",
+   "frame": "M0-MED stack, bench crop",
+   "slot": "cushions",
+   "stage": "4 sample slot",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "priced_tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-05, nano 2K i2i)",
+   "why": "brief ch. 8: the cushions sample slot, set C as an in-context edit of the final stack (set A refit to the card); text only, no image reference",
+   "input": "bench crop a3c72523 (canvas 1240,820,2290,1411 of stack-public; sha256 0365f4c1b982dbc9)",
+   "prompt_file": "scratch m0-med/prompts/slot-C.txt (sha256 54141e1f552c4b95)",
+   "forecast": "Mediterranean 2750 spent + 800 = 3550 of 5710",
+   "state": "completed",
+   "tokens": 400,
+   "pid": "e720f830-2ca5-456a-9236-c1952c3c585b",
+   "task_id": "a491ef73007c1f69470abad0df455bce",
+   "share": "https://www.var2.ai/image/e720f830-2ca5-456a-9236-c1952c3c585b",
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-a491ef73007c1f69470abad0df455bce-0-1796477877945-71626e23.jpg",
+   "created_at": "2026-12-05T13:37:28Z"
   }
  ],
  "free_calls": [
@@ -856,6 +986,6 @@
  ],
  "left_by_style_cap": {
   "japandi": 1140,
-  "mediterranean": 2960
+  "mediterranean": 2160
  }
 }
