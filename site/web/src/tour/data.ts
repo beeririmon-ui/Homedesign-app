@@ -25,6 +25,7 @@ import diningD2Json from '@generated/tour.dining-d2.warm-modern.json';
 import workJson from '@generated/tour.work.warm-modern.json';
 import boyJson from '@generated/tour.boy.warm-modern.json';
 import girlJson from '@generated/tour.girl.warm-modern.json';
+import styleRoomsJson from '@generated/tour.styles.json';
 import type { Box } from '../engine/types';
 import { buildLayers } from '../engine/layers';
 import { defaultSelection, livingRoom, scene as nordicScene } from '../catalog';
@@ -46,7 +47,7 @@ export type TourCard = {
 };
 /** MOCK4: a layer packed in an atlas page: [page (from 1), x, y, w, h] in the page's pixels */
 export type AtlasRef = [number, number, number, number, number];
-export type AtlasPage = { src: string; w: number; h: number };
+export type AtlasPage = { src: string; w: number; h: number; /** MOCK20 (PR1): the internal build's own page */ internal?: true };
 /** a light of a slot's lamp (drawn with it); MOCK5: `slot` null — a lamp outside the frame, its light always on (D2) */
 export type TourLight = {
   id: string;
@@ -58,6 +59,8 @@ export type TourLight = {
   post?: boolean;
   mul?: boolean;
   pos?: number;
+  /** MOCK20 (PR1): the light the internal build draws (masked by the `public: false` slots too), where it differs */
+  atlas_int?: Record<string, AtlasRef>;
 };
 export type TourOption = {
   position: number;
@@ -124,6 +127,12 @@ export type TourSlot = {
    *  pendant without CE in a kids' room), or waiting for its standard ("notify": the toys until EN 71). No price, no
    *  cart; `label_he` is read in the price's place, `why_he` in the product's panel */
   sale?: SaleHold;
+  /** MOCK20 (PR1): the internal build's only (HD_PUBLIC=0): the preview and share builds drop the slot (M0-J's frames
+   *  over the sofa, no written rights) */
+  public?: false;
+  /** MOCK20 (M0J-L12): enters and leaves with this slot (the reveal, the gathering): the cushions and the table group
+   *  with the fixed sofa and table, whose layer holds their ghosts */
+  reveal_with?: string;
 };
 /** FB45 (FB43, 2026-12-03): `soon`, a placeholder of the studio's (the new living rooms' rug, rendered to the style's
  *  Bible with no supplier's SKU): "בקרוב, ממבחר החנויות השותפות", no price, no cart, and a page of its own
@@ -182,11 +191,24 @@ export type TourData = {
   /** MOCK8 (FB16): the frame's house grade, applied on the composite before its glows (tour/grade.ts) */
   grade?: TourGrade | null;
   fb16?: string;
+  /** MOCK20: the empty room's base (M0-J's unlit plate), drawn over the base while the room is empty: a reveal starts
+   *  from the lamps off and the light comes up with the products */
+  empty?: { src: string; widths: number[] };
+  /** MOCK20: the room's picture outside the tour (the /soon/ page): its public default frame */
+  still?: { src: string; w: number };
+  /** MOCK20 (PR1): the products for sale without the `public: false` slots (the preview and share builds) */
+  for_sale_public?: number;
 };
 
 /** MOCK5: a frame of the tour (a file name); the frames of a room are `FRAMES[group]` */
-export type RoomId = 'living-room' | 'master' | 'master-mb1' | 'bath' | 'bath-b1' | 'dining' | 'dining-d2' | 'work' | 'boy' | 'girl';
-export const ROOM_IDS = [
+export type WmRoomId = 'living-room' | 'master' | 'master-mb1' | 'bath' | 'bath-b1' | 'dining' | 'dining-d2' | 'work' | 'boy' | 'girl';
+/**
+ * MOCK20 (FB53): a frame of a style beside the tour style is `<room>--<style>` (tools/make-tour-room.ts), found at run
+ * time (.generated/tour.styles.json). The type names the tour style's frames only, so every lookup of ROOMS stays
+ * total; a style's frame id is a RoomId by the data that lists it (STYLE_ROOM_IDS), never a literal in the code.
+ */
+export type RoomId = WmRoomId;
+export const WM_ROOM_IDS = [
   'living-room',
   'master',
   'master-mb1',
@@ -197,19 +219,53 @@ export const ROOM_IDS = [
   'work',
   'boy',
   'girl',
-] as const satisfies readonly RoomId[];
-export const ROOMS: Record<RoomId, TourData> = {
-  'living-room': json as unknown as TourData,
-  master: masterJson as unknown as TourData,
-  'master-mb1': masterMb1Json as unknown as TourData,
-  bath: bathJson as unknown as TourData,
-  'bath-b1': bathB1Json as unknown as TourData,
-  dining: diningJson as unknown as TourData,
-  'dining-d2': diningD2Json as unknown as TourData,
-  work: workJson as unknown as TourData,
-  boy: boyJson as unknown as TourData,
-  girl: girlJson as unknown as TourData,
-};
+] as const satisfies readonly WmRoomId[];
+
+/**
+ * MOCK20 (PR1): a frame as this build shows it. A `public: false` slot (M0-J's frames over the sofa: no written rights)
+ * is the internal build's only (HD_PUBLIC=0): the preview and the share builds — every Artifact — drop it, its pages
+ * and its mark, and draw the lights masked without it (web/vite.config.ts strips the data there before it is bundled;
+ * this is the same rule at run time). The internal build draws every slot, and the lights masked by them all.
+ */
+export function forBuild(d: TourData, publicBuild: boolean): TourData {
+  const off = d.slots.some((s) => s.public === false);
+  const swap = !publicBuild && (d.lights ?? []).some((l) => l.atlas_int);
+  if (!off && !swap) return d;
+  if (publicBuild)
+    return {
+      ...d,
+      slots: d.slots.filter((s) => s.public !== false),
+      for_sale: d.for_sale_public ?? d.for_sale,
+      atlas: d.atlas
+        ? Object.fromEntries(Object.entries(d.atlas).map(([w, a]) => [w, { product: a.product.filter((p) => !p.internal), shadow: a.shadow.filter((p) => !p.internal) }]))
+        : d.atlas,
+      lights: (d.lights ?? []).map(({ atlas_int: _, ...l }) => l),
+    };
+  return { ...d, lights: (d.lights ?? []).map((l) => (l.atlas_int ? { ...l, atlas: l.atlas_int } : l)) };
+}
+const PUBLIC_BUILD = typeof __HD_PUBLIC__ !== 'undefined' && __HD_PUBLIC__;
+/** MOCK20 (FB53): the rooms of the styles beside the tour style that are live (a tour file each), and their frames */
+type StyleRooms = { tour: string; styles: Record<string, { rooms: Record<string, string[]> }>; frames: Record<string, TourData> };
+const SR = styleRoomsJson as unknown as StyleRooms;
+export const STYLE_ROOM_IDS = Object.keys(SR.frames) as RoomId[];
+export const ROOM_IDS: readonly RoomId[] = [...WM_ROOM_IDS, ...STYLE_ROOM_IDS];
+export const ROOMS: Record<RoomId, TourData> = Object.fromEntries(
+  (
+    [
+      ['living-room', json],
+      ['master', masterJson],
+      ['master-mb1', masterMb1Json],
+      ['bath', bathJson],
+      ['bath-b1', bathB1Json],
+      ['dining', diningJson],
+      ['dining-d2', diningD2Json],
+      ['work', workJson],
+      ['boy', boyJson],
+      ['girl', girlJson],
+      ...Object.entries(SR.frames),
+    ] as [string, unknown][]
+  ).map(([id, d]) => [id, forBuild(d as TourData, PUBLIC_BUILD)]),
+) as Record<RoomId, TourData>;
 /** MOCK5: the house's rooms in the tour, and their frames (the first is the room's rest frame: tools/tour/frames.json) */
 export type GroupId = 'living-room' | 'master' | 'bath' | 'dining' | 'work' | 'boy' | 'girl';
 /** the house's rooms in the order of the room buttons; MOCK7: the house route's order (route ch. 1), which is also the
@@ -227,6 +283,22 @@ export const FRAMES: Record<GroupId, RoomId[]> = {
   girl: ['girl'],
 };
 export const groupOf = (id: RoomId): GroupId => (ROOMS[id].group ?? id) as GroupId;
+/** MOCK20 (FB53): the style a frame is of (the tour style's frames, or a style's own room) */
+export const TOUR_STYLE_ID: string = SR.tour;
+export const styleOfRoom = (id: RoomId): string => ROOMS[id]?.style ?? TOUR_STYLE_ID;
+/**
+ * MOCK20 (FB53): the frames of a house's room in a style: the tour style's (FRAMES), or that style's live room (a tour
+ * file each, tools/make-tour-rooms.ts), the rest frame first; [] where the style has not built it (its gate shows, or
+ * its "בקרוב": never a room of another style)
+ */
+export function framesIn(style: string, g: GroupId): RoomId[] {
+  if (style === TOUR_STYLE_ID) return FRAMES[g];
+  return ((SR.styles[style]?.rooms[g] ?? []) as RoomId[]).filter((id) => !!ROOMS[id]);
+}
+/** MOCK20 (FB53): the house's rooms a style has live, in the room buttons' order */
+export const liveRooms = (style: string): GroupId[] => GROUP_IDS.filter((g) => framesIn(style, g).length > 0);
+/** MOCK20 (FB53): the frames of the room a frame is in (its own style's) */
+export const framesOf = (id: RoomId): RoomId[] => framesIn(styleOfRoom(id), groupOf(id));
 /** route ch. 5.5: the rooms' names in the tour (a frame is named by its room) */
 export const GROUP_HE: Record<GroupId, string> = {
   'living-room': 'סלון',
@@ -252,8 +324,9 @@ export const forSale = (r: TourData): number => r.for_sale ?? r.slots.reduce((n,
  * (`count_key`: registration 1.3.9's copies, and two cards of one SKU, are one product). Returns the room's count and
  * how many of them each frame holds.
  */
-export function roomCount(group: GroupId): { total: number; by: Partial<Record<RoomId, number>> } {
-  const frames = FRAMES[group];
+export function roomCount(group: GroupId, style: string = TOUR_STYLE_ID): { total: number; by: Partial<Record<RoomId, number>> } {
+  const frames = framesIn(style, group);
+  if (!frames.length) return { total: 0, by: {} };
   if (frames.length === 1 && !ROOMS[frames[0]!].slots.some((s) => s.count_key))
     return { total: forSale(ROOMS[frames[0]!]), by: { [frames[0]!]: forSale(ROOMS[frames[0]!]) } };
   const best = new Map<string, { f: RoomId; a: number }>();
@@ -273,9 +346,9 @@ export function roomCount(group: GroupId): { total: number; by: Partial<Record<R
  * MOCK6, the safety rule: how many of a room's products are shown and held (not sold here, or waiting for their
  * standard), each once (the owner's line says it beside the count)
  */
-export function roomHeld(group: GroupId): number {
+export function roomHeld(group: GroupId, style: string = TOUR_STYLE_ID): number {
   const held = new Set<string>();
-  for (const f of FRAMES[group]) for (const s of ROOMS[f].slots) if (!s.fixed && s.sale) held.add(s.count_key ?? `${f}:${s.id}`);
+  for (const f of framesIn(style, group)) for (const s of ROOMS[f].slots) if (!s.fixed && s.sale) held.add(s.count_key ?? `${f}:${s.id}`);
   return held.size;
 }
 /** MOCK6: what the visitor reads in a product's price place: the safety rule's line first, else the price's */
@@ -292,6 +365,11 @@ export function behind(slots: readonly TourSlot[], selection: Readonly<Record<st
   }
   return out;
 }
+/** MOCK20 (M0J-L12): the slot a slot enters and leaves with (itself, or its `reveal_with`) */
+export const revealLead = (s: TourSlot, slots: readonly TourSlot[] = tour.slots): TourSlot =>
+  (s.reveal_with ? slots.find((x) => x.id === s.reveal_with) : undefined) ?? s;
+/** MOCK20 (M0J-L12): the depth a slot's reveal and gathering take it at: its lead's */
+export const revealDepth = (s: TourSlot, slots: readonly TourSlot[] = tour.slots): number => revealLead(s, slots).depth_m;
 export const WM = 'warm-modern';
 export const NORDIC = 'nordic';
 export type HouseId = typeof WM | typeof NORDIC;
@@ -349,6 +427,12 @@ export function baseOf(house: HouseId, ext: 'avif' | 'webp', width: number, r: T
     rect: [0, 1, 0, 1],
     shadow: false,
   };
+}
+
+/** MOCK20: the empty room's base (the unlit plate) at the composition's width, or null (a room without one) */
+export function emptyOf(width: number, r: TourData = tour): Draw | null {
+  if (!r.empty) return null;
+  return { key: `${r.room}:empty`, url: mediaUrl(r.empty.src, width, 'webp'), rect: [0, 1, 0, 1], shadow: false };
 }
 
 /**

@@ -42,6 +42,8 @@ export type StyleEntry = {
   held_he: string | null;
   frames: StyleFrame[];
   look: LookItem[];
+  /** MOCK20 (FB53): the house's rooms this style has live in the tour (a tour file each); null: the tour style (all) */
+  rooms?: string[] | null;
 };
 export type StyleClip = Record<'desktop' | 'phone', ClipFile & { w: number; h: number; bytes: number }>;
 const D = data as unknown as { tour: string; order: string[]; styles: StyleEntry[]; transitions: Record<string, StyleClip | null> };
@@ -51,7 +53,25 @@ export const styleOf = (id: string): StyleEntry => STYLES.find((s) => s.id === i
 /** a style pair's rendered clip, or null: the code's designed transition */
 export const styleClip = (from: string, to: string): StyleClip | null => D.transitions[`${from}>${to}`] ?? null;
 /** what the menu says under a style's name */
-export const styleStatusHe = (s: StyleEntry): string => (s.tour ? 'הסיור המלא' : s.frames.length ? 'שער המגזין · הסיור בקרוב' : 'הסיור בקרוב');
+export const styleStatusHe = (s: StyleEntry): string =>
+  s.tour
+    ? 'הסיור המלא'
+    : s.rooms?.length
+      ? // MOCK20 (FB53): a style with rooms of its own in the tour (the Japandi living room)
+        `${s.rooms.length === 1 ? (ROOM_NAME_HE[s.rooms[0]!] ?? 'חדר אחד') : `${s.rooms.length} חדרים`} בסיור · השאר בקרוב`
+      : s.frames.length
+        ? 'שער המגזין · הסיור בקרוב'
+        : 'הסיור בקרוב';
+/** MOCK20: a room's name in the menu's line (the house's rooms, as tour/data.ts GROUP_HE with the article) */
+const ROOM_NAME_HE: Record<string, string> = {
+  'living-room': 'הסלון',
+  dining: 'המטבח',
+  bath: 'חדר הרחצה',
+  master: 'חדר השינה',
+  boy: 'חדר הילד',
+  girl: 'חדר הילדה',
+  work: 'חדר העבודה',
+};
 /** a gate frame's file for this screen (a phone takes the 1280) */
 export const frameFile = (f: StyleFrame, cssWidth: number, base: string): string =>
   `${base}${f.src}.${cssWidth <= 900 ? f.widths[0] : f.widths[f.widths.length - 1]}.webp`;

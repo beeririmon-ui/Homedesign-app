@@ -60,6 +60,13 @@ const story = read<Record<string, StoryPage>>(join(GENERATED, 'story.json'));
 const slotsHe = new Map(read<{ slots: { id: string; name_he: string }[] }>(repoPath(`data/slots/${cfg.room}.json`)).slots.map((s) => [s.id, s.name_he]));
 const namesHe = read<{ names_he: Record<string, string> }>(repoPath('data/catalog/names-he.json')).names_he;
 
+/** MOCK20 (FB53): the rooms each style beside the tour style has live (tools/make-tour-rooms.ts), the house's room → its frames */
+type StyleRooms = { styles: Record<string, { rooms: Record<string, string[]> }>; frames: Record<string, TourFileShape> };
+type TourFileShape = {
+  slots: { fixed?: boolean; options: { product_id: string | null; studio?: { src: string; sprite?: number[]; sheet?: number[] } | null }[] }[];
+};
+const STYLE_ROOMS = join(GENERATED, 'tour.styles.json');
+const styleRooms: StyleRooms = existsSync(STYLE_ROOMS) ? read<StyleRooms>(STYLE_ROOMS) : { styles: {}, frames: {} };
 const OUT = join(MEDIA_OUT, 'tour/styles');
 const WIDTHS = [1280, 1920] as const;
 mkdirSync(OUT, { recursive: true });
@@ -164,6 +171,8 @@ for (const id of cfg.order) {
     id,
     name_he: name,
     tour: id === cfg.tour,
+    // MOCK20 (FB53): the house's rooms this style has live in the tour (a tour file each); the others are its gate
+    rooms: id === cfg.tour ? null : Object.keys(styleRooms.styles[id]?.rooms ?? {}),
     concept_he: pair?.concept_he ?? null,
     line_he: pair?.frames[0]?.line_he ?? null,
     held_he: frames.length ? null : held,
@@ -253,10 +262,16 @@ type TourFile = {
 };
 const frameIds = ['living-room', ...read<{ rooms: { frames: string[] }[] }>(sitePath('tools/tour/frames.json')).rooms.flatMap((r) => r.frames)];
 const studioBy: Record<string, { src: string; sprite: number[]; sheet: number[] }> = {};
-for (const f of frameIds) {
-  const file = join(GENERATED, `tour.${f}.warm-modern.json`);
-  if (!existsSync(file)) continue;
-  for (const sl of read<TourFile>(file).slots)
+// MOCK20 (FB53): the tour style's frames, then the other styles' live rooms
+const tourFiles: TourFile[] = [
+  ...frameIds.flatMap((f) => {
+    const file = join(GENERATED, `tour.${f}.warm-modern.json`);
+    return existsSync(file) ? [read<TourFile>(file)] : [];
+  }),
+  ...(Object.values(styleRooms.frames) as TourFile[]),
+];
+for (const t of tourFiles) {
+  for (const sl of t.slots)
     for (const o of sl.fixed ? [] : sl.options)
       if (o.product_id && o.studio?.sprite && o.studio.sheet && !studioBy[o.product_id])
         studioBy[o.product_id] = { src: o.studio.src, sprite: o.studio.sprite, sheet: o.studio.sheet };
@@ -265,7 +280,7 @@ mkdirSync(GENERATED, { recursive: true });
 writeFileSync(join(GENERATED, 'studio-by-product.json'), JSON.stringify(studioBy));
 writeFileSync(join(GENERATED, 'styles.json'), JSON.stringify({ tour: cfg.tour, order: cfg.order, styles, transitions }));
 console.log(
-  `styles: ${styles.map((s) => `${s.id} (${s.tour ? 'the tour' : s.frames.length ? `${s.frames.length} frame${s.frames.length > 1 ? 's' : ''}` : 'type'}, ${s.look.length} in the look)`).join(', ')}; ` +
+  `styles: ${styles.map((s) => `${s.id} (${s.tour ? 'the tour' : s.frames.length ? `${s.frames.length} frame${s.frames.length > 1 ? 's' : ''}` : 'type'}${s.rooms?.length ? `, live: ${s.rooms.join(', ')}` : ''}, ${s.look.length} in the look)`).join(', ')}; ` +
     `${files} frame files; transitions: ${Object.entries(transitions)
       .map(([k, v]) => `${k} ${v ? 'clip' : 'code'}`)
       .join(', ')}; ${Object.keys(studioBy).length} products with a studio picture for their page → .generated/styles.json, studio-by-product.json`,

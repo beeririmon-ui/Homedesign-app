@@ -147,6 +147,51 @@ function sharePrintsOut(): Plugin {
 }
 
 /**
+ * MOCK20 (PR1, 2026-12-05): an Artifact (the preview and the share build) is a public build: a `public: false` slot of a
+ * tour frame (M0-J's frames over the sofa, no written rights) is the internal build's only. Here it leaves the frame's
+ * data before it is bundled (its layer, its shadow, its mark), with the internal build's own atlas pages and lights,
+ * and the count without it; tools/finalize-artifact.ts never copies those pages, tools/check-artifact.ts fails on one.
+ * The internal build (HD_PUBLIC=0, not an Artifact) keeps them (tour/data.ts forBuild is the same rule at run time).
+ */
+function publicOff(): Plugin {
+  const isData = (id: string) => /[\\/]\.generated[\\/]tour\.[^\\/]+\.json$/.test(id.replace(/\?.*$/, ''));
+  type Page = { internal?: true };
+  type Frame = {
+    slots: { public?: false }[];
+    for_sale?: number;
+    for_sale_public?: number;
+    atlas?: Record<string, { product: Page[]; shadow: Page[] }>;
+    lights?: { atlas_int?: unknown }[];
+  };
+  const frame = (f: Frame): void => {
+    f.slots = f.slots.filter((s) => s.public !== false);
+    if (f.for_sale_public !== undefined) f.for_sale = f.for_sale_public;
+    delete f.for_sale_public;
+    for (const a of Object.values(f.atlas ?? {})) {
+      a.product = a.product.filter((p) => !p.internal);
+      a.shadow = a.shadow.filter((p) => !p.internal);
+    }
+    for (const l of f.lights ?? []) delete l.atlas_int;
+  };
+  const walk = (x: unknown): void => {
+    if (Array.isArray(x)) return x.forEach(walk);
+    if (!x || typeof x !== 'object') return;
+    if (Array.isArray((x as Frame).slots)) return frame(x as Frame);
+    Object.values(x).forEach(walk);
+  };
+  return {
+    name: 'hd-public-off',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!isData(id)) return null;
+      const data: unknown = JSON.parse(code);
+      walk(data);
+      return { code: JSON.stringify(data), map: null };
+    },
+  };
+}
+
+/**
  * MOCK14 (SHARE-L1): in the share build the page's data names no supplier and no listing. Every .generated/*.json the
  * page imports goes through scripts/share-safe.ts: card and option ids become short stable aliases, a supplier's field
  * and a certificate naming a supplier go. The aliases (alias → id) are written beside the generated data for QA, never
@@ -239,7 +284,7 @@ export default defineConfig(({ mode }) => {
           },
         },
     plugins: artifact
-      ? [...(SHARE ? [sharePrintsOut(), shareAliases()] : []), viteSingleFile({ removeViteModuleLoader: true })]
+      ? [publicOff(), ...(SHARE ? [sharePrintsOut(), shareAliases()] : []), viteSingleFile({ removeViteModuleLoader: true })]
       : PUBLIC
         ? [bundleGraph(), withoutTestPages()]
         : [bundleGraph()],

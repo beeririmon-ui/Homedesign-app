@@ -1,0 +1,124 @@
+/**
+ * MOCK20 (2026-12-05; FB52, the owner's approval 3 on the Japandi living room's public frame; FB53, the tour works per
+ * style), the pure parts:
+ *
+ *  1. data-driven: a style beside the tour style has a room live exactly when its tour file exists
+ *     (tools/tour/<room>.<style>.json); every room button of such a style opens that style's own frame or its gate
+ *     ("בקרוב"), never a frame of another style; the tour style's rooms are tools/tour/frames.json's, unchanged;
+ *  2. the Japandi living room (M0-J) is the first: its own style and name, the rug the FB43 stand-in ("soon", no price),
+ *     the clay vase 589009 hidden (M0J-F5: its wheel keeps the black jar alone), no option buyable without a price;
+ *  3. PR1: the frames over the sofa are the internal build's only — a public build (every Artifact) drops the slot, its
+ *     own atlas pages and the lights masked by it; the internal build keeps them and swaps in those lights;
+ *  4. M0J-L12: the cushions, the sofa cover and the table group enter and leave with the fixed sofa and table.
+ */
+import { readdirSync, readFileSync } from 'node:fs';
+import { beforeAll, describe, expect, it } from 'vitest';
+
+const read = <T>(rel: string): T => JSON.parse(readFileSync(new URL(rel, import.meta.url), 'utf8')) as T;
+const menu = read<{ order: string[]; tour: string }>('../../tools/tour/styles.json');
+const frames = read<{ style: string; living_room?: string; rooms: { id: string; frames: string[] }[] }>('../../tools/tour/frames.json');
+const exclude = read<{ exclude: { option?: string }[] }>('../../tools/studio-exclude.json').exclude;
+/** the tour files of the styles beside the tour style: the house's room each makes live */
+const files = readdirSync(new URL('../../tools/tour/', import.meta.url))
+  .flatMap((n) => {
+    const m = /^([a-z0-9-]+)\.([a-z0-9-]+)\.json$/.exec(n);
+    return m && m[2] !== frames.style && menu.order.includes(m[2]!) ? [{ name: n, style: m[2]!, room: m[1]! }] : [];
+  })
+  .map((f) => ({ ...f, group: read<{ group?: string; room: string }>(`../../tools/tour/${f.name}`).group ?? f.room }));
+
+type Data = typeof import('../src/tour/data');
+let D: Data;
+beforeAll(async () => {
+  // the internal build's flags (HD_PUBLIC=0, not an Artifact), as web/test/mock9-route.test.ts sets them
+  Object.assign(globalThis, { __ARTIFACT__: false, __MEDIA_BASE__: '/media/', __HD_PUBLIC__: false });
+  D = await import('../src/tour/data');
+});
+
+describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)', () => {
+  it('a style’s room is live exactly when its tour file exists; every other room is its gate, never another style’s frame', () => {
+    expect(menu.tour).toBe(frames.style);
+    for (const style of menu.order.filter((s) => s !== menu.tour))
+      for (const g of D.GROUP_IDS) {
+        const live = D.framesIn(style, g);
+        const want = files.filter((f) => f.style === style && f.group === g);
+        expect(live.length, `${style} ${g}`).toBe(want.length);
+        for (const id of live) {
+          expect(D.ROOMS[id].style, `${style} ${g}: ${id}`).toBe(style);
+          expect(D.groupOf(id)).toBe(g);
+          expect(D.styleOfRoom(id)).toBe(style);
+          expect((D.WM_ROOM_IDS as readonly string[]).includes(id)).toBe(false);
+          // a style's frames are its own in the page's lookups as well (the frame control, the count)
+          expect(D.framesOf(id)).toEqual(live);
+        }
+        if (!live.length) expect(D.roomCount(g, style).total).toBe(0);
+      }
+    expect(D.liveRooms('japandi')).toEqual(['living-room']);
+    for (const s of ['nordic', 'modern-country', 'boho', 'mediterranean']) expect(D.liveRooms(s)).toEqual(files.filter((f) => f.style === s).map((f) => f.group));
+  });
+
+  it('the tour style’s rooms are frames.json’s, as before', () => {
+    for (const g of D.GROUP_IDS) expect(D.framesIn(frames.style, g)).toBe(D.FRAMES[g]);
+    for (const r of frames.rooms) expect(D.FRAMES[r.id as keyof typeof D.FRAMES]).toEqual(r.frames);
+    for (const id of D.WM_ROOM_IDS) expect(D.ROOMS[id].style).toBe(frames.style);
+    expect(D.ROOMS['living-room'].name_he).toBe('מודרני חם');
+  });
+
+  it('the Japandi living room: its style and name, the rug "soon", the clay vase hidden, nothing buyable without a price', () => {
+    const id = D.framesIn('japandi', 'living-room')[0]!;
+    expect(id).toBe('living-room--japandi');
+    const r = D.ROOMS[id];
+    expect(r).toMatchObject({ style: 'japandi', name_he: 'ג׳אפנדי', group: 'living-room', frame: 'M0-J' });
+    expect(r.empty?.src).toMatch(/\/empty$/);
+    expect(r.still?.src).toMatch(/\/still$/);
+    const rug = r.slots.find((s) => s.id === 'rug')!;
+    expect(rug.sale).toEqual({ state: 'soon', label_he: 'בקרוב', why_he: 'ממבחר החנויות השותפות' });
+    expect(rug.options.every((o) => o.price_agorot === null && !o.available)).toBe(true);
+    // M0J-F5: the clay vase 589009 is hidden by its option line: the vase is the black jar alone, no wheel
+    expect(exclude.some((x) => x.option === 'living-room/vase/vase-aliexpress-vintage-distressed-clay-vase-589009-l')).toBe(true);
+    const vase = r.slots.find((s) => s.id === 'vase')!;
+    expect(vase.options).toHaveLength(1);
+    expect(r.wheels ?? []).not.toContain('vase');
+    for (const s of r.slots) for (const o of s.options) expect(`${o.variant ?? ''}${o.card_id ?? ''}`).not.toMatch(/589009/);
+    // FB43: an option without the shop's price is never offered for sale (the page says "עוד לא במכירה")
+    for (const s of r.slots) for (const o of s.options) if (!o.price_agorot || !o.product_id) expect(o.available, `${s.id} ${o.position}`).toBe(false);
+  });
+
+  it('PR1: a public build drops the frames over the sofa, their pages and their lights; the internal build keeps them', () => {
+    const raw = read<{ frames: Record<string, import('../src/tour/data').TourData> }>('../../.generated/tour.styles.json').frames['living-room--japandi']!;
+    const off = raw.slots.filter((s) => s.public === false).map((s) => s.id);
+    expect(off).toEqual(['framed-art']);
+    const pub = D.forBuild(raw, true);
+    expect(pub.slots.map((s) => s.id)).not.toContain('framed-art');
+    expect(pub.for_sale).toBe(raw.for_sale_public);
+    expect(pub.for_sale).toBe(raw.for_sale! - 1);
+    for (const a of Object.values(pub.atlas!)) for (const p of [...a.product, ...a.shadow]) expect(p.internal).toBeUndefined();
+    expect((pub.lights ?? []).some((l) => l.atlas_int)).toBe(false);
+    // every page a public slot or light points at is a public page (the internal ones come last)
+    for (const [w, a] of Object.entries(pub.atlas!)) {
+      for (const s of pub.slots) if (s.atlas) expect(s.atlas[w]!.product[0]).toBeLessThanOrEqual(a.product.length);
+      for (const s of pub.slots) if (s.atlas) expect(s.atlas[w]!.shadow[0]).toBeLessThanOrEqual(a.shadow.length);
+      for (const l of pub.lights ?? []) expect(l.atlas[w]![0]).toBeLessThanOrEqual(a.shadow.length);
+    }
+    const int = D.forBuild(raw, false);
+    expect(int.slots.map((s) => s.id)).toContain('framed-art');
+    const swapped = (raw.lights ?? []).filter((l) => l.atlas_int);
+    expect(swapped.length).toBeGreaterThan(0);
+    for (const l of swapped) expect(int.lights!.find((x) => x.id === l.id)!.atlas).toEqual(l.atlas_int);
+    // the internal build of the page (this test's flags) is what ROOMS holds
+    expect(D.ROOMS['living-room--japandi' as never as keyof typeof D.ROOMS].slots.map((s) => s.id)).toContain('framed-art');
+  });
+
+  it('M0J-L12: the cushions, the sofa cover and the table group enter and leave with the fixed sofa and table', () => {
+    const r = D.ROOMS[D.framesIn('japandi', 'living-room')[0]!];
+    const sofa = r.slots.find((s) => s.id === 'fixed-furniture')!;
+    expect(sofa.fixed).toBe(true);
+    const withIt = r.slots.filter((s) => s.reveal_with).map((s) => s.id);
+    expect(withIt.sort()).toEqual(['bowl', 'candle-holders', 'cushions', 'sofa-cover', 'tray']);
+    for (const s of r.slots) {
+      expect(D.revealDepth(s, r.slots)).toBe(s.reveal_with ? sofa.depth_m : s.depth_m);
+      expect(D.revealLead(s, r.slots).id).toBe(s.reveal_with ?? s.id);
+    }
+    // the tour style's rooms have none: their reveal is as it was
+    for (const id of D.WM_ROOM_IDS) for (const s of D.ROOMS[id].slots) expect(s.reveal_with).toBeUndefined();
+  });
+});

@@ -42,10 +42,18 @@ type Frame = {
 
 const out: Record<string, Record<string, Record<string, string>>> = {};
 let n = 0;
-for (const f of frames) {
-  const file = join(GENERATED, `tour.${f}.${index.style}.json`);
-  if (!existsSync(file)) continue;
-  for (const s of read<Frame>(file).slots) {
+// MOCK20 (FB53): and every live room of the other styles, by the page's key of the frame (`<room>--<style>`)
+const styleFile = join(GENERATED, 'tour.styles.json');
+const styleFrames = existsSync(styleFile) ? read<{ frames: Record<string, Frame> }>(styleFile).frames : {};
+const all: [string, Frame][] = [
+  ...frames.flatMap((f): [string, Frame][] => {
+    const file = join(GENERATED, `tour.${f}.${index.style}.json`);
+    return existsSync(file) ? [[f, read<Frame>(file)]] : [];
+  }),
+  ...Object.entries(styleFrames),
+];
+for (const [f, frame] of all) {
+  for (const s of frame.slots) {
     if (s.fixed) continue;
     for (const o of s.options) {
       const p = o.product_id ? shop.get(o.product_id) : undefined;

@@ -106,8 +106,11 @@ for (const t of Object.values(stylesData.transitions)) for (const v of Object.va
 type Room = {
   widths: { lo: number };
   base: { src: string };
-  atlas: Record<string, { product: { src: string }[]; shadow: { src: string }[] }>;
+  empty?: { src: string };
+  still?: { src: string; w: number };
+  atlas: Record<string, { product: { src: string; internal?: true }[]; shadow: { src: string; internal?: true }[] }>;
   slots: {
+    public?: false;
     src: string;
     atlas?: unknown;
     atlas_opts?: unknown;
@@ -120,12 +123,19 @@ const tourFrames = [
   ...(tour.atlas ? ['living-room'] : []),
   ...(JSON.parse(readFileSync(sitePath('tools/tour/frames.json'), 'utf8')) as { rooms: { frames: string[] }[] }).rooms.flatMap((x) => x.frames),
 ];
-for (const id of tourFrames) {
-  const r = JSON.parse(readFileSync(sitePath(`.generated/tour.${id}.warm-modern.json`), 'utf8')) as Room;
+// MOCK20 (FB53): and every live room of the other styles (tools/make-tour-rooms.ts: .generated/tour.styles.json)
+const styleFrames = (JSON.parse(readFileSync(sitePath('.generated/tour.styles.json'), 'utf8')) as { frames: Record<string, Room> }).frames;
+for (const r of [...tourFrames.map((id) => JSON.parse(readFileSync(sitePath(`.generated/tour.${id}.warm-modern.json`), 'utf8')) as Room), ...Object.values(styleFrames)]) {
   const lo = r.widths.lo;
   files.add(`${r.base.src}.${lo}.webp`);
-  for (const p of [...r.atlas[String(lo)]!.product, ...r.atlas[String(lo)]!.shadow]) files.add(`${p.src}.${lo}.webp`);
+  // MOCK20: the empty room's base (the unlit plate), and the room's picture for its /soon/ page
+  if (r.empty) files.add(`${r.empty.src}.${lo}.webp`);
+  if (r.still) files.add(`${r.still.src}.${r.still.w}.webp`);
+  // MOCK20 (PR1): never the internal build's own pages (the frames over the sofa): an Artifact is a public build
+  for (const p of [...r.atlas[String(lo)]!.product, ...r.atlas[String(lo)]!.shadow]) if (!p.internal) files.add(`${p.src}.${lo}.webp`);
   for (const s of r.slots) {
+    // MOCK20 (PR1): a slot of the internal build only ships nothing here (web/vite.config.ts drops it from the data)
+    if (s.public === false) continue;
     for (const o of s.options) {
       // MOCK13 (FB32): the cards (a layer trimmed out of the room) are shown nowhere any more: not shipped
       // MOCK8 (FB20): the option's studio picture (the room's studio sheet); MOCK13.1 (PR1): never a print's in the share

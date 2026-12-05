@@ -27,6 +27,8 @@ export const SOON_HE = 'בקרוב, ממבחר החנויות השותפות';
 
 /** the room's picture: the first frame of the walk out of it (its frame with its products), or null */
 export function roomPicture(d: TourData): string | null {
+  // MOCK20 (FB53): a style's own room has its picture (its public default frame): the walks are the tour style's
+  if (d.still) return `${MEDIA_BASE}${d.still.src}.${d.still.w}.webp`;
   const g = groupOf(d.room as RoomId);
   const leg = LEGS.find((l) => l.from === g && l.real);
   return leg?.real ? `${MEDIA_BASE}${leg.real.desktop.poster}` : null;

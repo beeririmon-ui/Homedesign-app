@@ -10,7 +10,7 @@
  */
 import { EASE, clamp01, type Pose, type TourEngine } from './engine';
 import { FX, MASK_PER_M } from './gl';
-import { NORDIC, WM, tour, type HouseId, type TourSlot } from './data';
+import { NORDIC, WM, revealDepth, revealLead, tour, type HouseId, type TourSlot } from './data';
 
 export type Reveal = 'a' | 'b' | 'c';
 export type Swap = 's1' | 's2' | 's3';
@@ -116,11 +116,15 @@ export async function reveal(e: TourEngine, ui: Ui, kind: Reveal, short = false)
 
 /** A, the owner's idea: every product bursts in from its own point, the heaviest first, and the light comes up with them */
 function revealBurst(e: TourEngine, ui: Ui): Promise<void> {
-  const order = [...tour.slots].sort((a, b) => a.order_a - b.order_a);
+  // MOCK20 (M0J-L12): a slot that enters with another (the cushions with the fixed sofa) bursts in at its lead's turn
+  const leads = [...tour.slots].filter((s) => revealLead(s) === s).sort((a, b) => a.order_a - b.order_a);
+  const turnOf = new Map(tour.slots.map((s) => [s.id, leads.indexOf(revealLead(s))]));
+  const order = [...tour.slots].sort((a, b) => turnOf.get(a.id)! - turnOf.get(b.id)! || a.order_a - b.order_a);
   const n = order.length;
+  const turns = leads.length;
   const STAG = 120;
   const IN = 350;
-  const end = (n - 1) * STAG + IN;
+  const end = (turns - 1) * STAG + IN;
   const FLASH = 220;
   const total = end + 80 + FLASH + 60;
   const fire = once();
@@ -128,7 +132,8 @@ function revealBurst(e: TourEngine, ui: Ui): Promise<void> {
   return e.run('reveal-a', total, (t) => {
     const ms = t * total;
     let sum = 0;
-    order.forEach((s, i) => {
+    order.forEach((s) => {
+      const i = turnOf.get(s.id)!;
       const p = EASE.out(clamp01((ms - i * STAG) / IN));
       // the shadow lands 80 ms after its product
       const q = clamp01((ms - i * STAG - 80) / 250);
@@ -154,7 +159,8 @@ function revealBurst(e: TourEngine, ui: Ui): Promise<void> {
 function revealScan(e: TourEngine, ui: Ui, scan: number, settle: number): Promise<void> {
   const total = scan + settle;
   const IN = 320;
-  const at = (s: TourSlot) => ((s.depth_m - NEAR) / (FAR - NEAR)) * scan;
+  // MOCK20 (M0J-L12): a slot that enters with another takes form with it (its lead's depth)
+  const at = (s: TourSlot) => ((revealDepth(s) - NEAR) / (FAR - NEAR)) * scan;
   const fire = once();
   const was = new Map<string, number>();
   let seen = 0;
@@ -227,7 +233,8 @@ export async function collect(e: TourEngine, ui: Ui): Promise<void> {
   if (e.reduce) return e.house === WM ? e.between('collect-fade', FADE, nothing(e)) : undefined;
   const total = 600;
   const OUT = 150;
-  const at = (s: TourSlot) => ((FAR - s.depth_m) / (FAR - NEAR)) * (total - OUT);
+  // MOCK20 (M0J-L12): and goes with it
+  const at = (s: TourSlot) => ((FAR - revealDepth(s)) / (FAR - NEAR)) * (total - OUT);
   const was = new Map<string, number>();
   const wm = e.house === WM;
   if (wm) e.mask();

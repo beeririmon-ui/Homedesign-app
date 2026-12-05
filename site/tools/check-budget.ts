@@ -236,6 +236,19 @@ if (existsSync(tourPage) && existsSync(tourData)) {
     const media = frameMedia(r, r.widths.lo);
     rows.push([`first load, ${id} (${r.frame ?? id}, a frame of the tour), mobile`, page + media, BUDGET.firstLoad]);
   }
+  // MOCK20 (FB53): every live room of the other styles, the same way (its public pages only: PR1's internal ones are not
+  // a public build's), and its empty base, which a reveal starts from
+  const styleFile = sitePath('.generated/tour.styles.json');
+  if (existsSync(styleFile)) {
+    type Page = { src: string; internal?: true };
+    type StyleFrame = Omit<typeof t, 'atlas'> & { frame?: string; empty?: { src: string }; atlas: Record<string, { product: Page[]; shadow: Page[] }> };
+    for (const [id, r] of Object.entries((JSON.parse(readFileSync(styleFile, 'utf8')) as { frames: Record<string, StyleFrame> }).frames)) {
+      const w = r.widths.lo;
+      const pub = { ...r, atlas: { ...r.atlas, [String(w)]: { product: r.atlas[String(w)]!.product.filter((p) => !p.internal), shadow: r.atlas[String(w)]!.shadow.filter((p) => !p.internal) } } };
+      const media = frameMedia(pub, w) + (r.empty ? file(r.empty.src, w, ['webp']) : 0);
+      rows.push([`first load, ${id} (${r.frame ?? id}, a style's room), mobile`, page + media, BUDGET.firstLoad]);
+    }
+  }
 }
 // S5: the story's pages (behind the flag; absent from the public build). A story page's own scripts and styles, and its
 // first view on the phone: HTML, scripts, styles, fonts and the first frame's phone picture at 412 @2x (AVIF, which

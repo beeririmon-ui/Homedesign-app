@@ -169,7 +169,8 @@ describe('MOCK6: the kids’ rooms as built (tools/make-tour-room.ts)', () => {
       for (const id of ['bedding', 'pillowcase', 'bedspread', 'cushions']) expect(r.slots.find((s) => s.id === id)!.sale).toBeUndefined();
       // every other room has no hold
     }
-    for (const id of d.ROOM_IDS.filter((x) => x !== 'boy' && x !== 'girl')) expect(d.ROOMS[id].slots.some((s) => s.sale)).toBe(false);
+    // (MOCK20: the tour style's rooms; another style's room may hold a placeholder, FB43's "soon": web/test/mock20-style-rooms.test.ts)
+    for (const id of d.WM_ROOM_IDS.filter((x) => x !== 'boy' && x !== 'girl')) expect(d.ROOMS[id].slots.some((s) => s.sale)).toBe(false);
   });
 
   it('the walnut bed, desk and chair are the plate’s (plan B): no layer, no mark, not counted', () => {

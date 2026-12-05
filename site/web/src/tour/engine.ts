@@ -22,6 +22,7 @@ import {
   atlasUrl,
   baseOf,
   behind,
+  emptyOf,
   layerUrl,
   nordicLayers,
   setRoom,
@@ -318,7 +319,9 @@ export class TourEngine {
     const w = this.gl.width;
     const sel = this.selectionFor(r);
     const pos = (s: TourSlot) => sel[s.id] ?? 1;
-    const draws = [baseOf(WM, this.ext, w, r), ...r.slots.flatMap((s) => this.keys(s, pos(s), r)), ...this.lights(r)];
+    // MOCK20: and the empty room's base (the unlit plate), which a reveal starts from
+    const empty = emptyOf(w, r);
+    const draws = [baseOf(WM, this.ext, w, r), ...(empty ? [empty] : []), ...r.slots.flatMap((s) => this.keys(s, pos(s), r)), ...this.lights(r)];
     return Promise.all(draws.map((d) => this.ensure(d, priority, d.mips ?? !d.key.endsWith(':base')))).then(() => undefined);
   }
   /**
@@ -505,9 +508,12 @@ export class TourEngine {
   private inBackground = false;
   /** the default products are here (the reveal waits for them) */
   products(): Promise<void> {
+    const empty = emptyOf(this.gl.width);
     return (this.defaults ??= Promise.all([
       ...tour.slots.map((s) => this.option(s.id, this.selection[s.id]!, 1)),
       ...this.lights().map((l) => this.ensure(l, 1, false)),
+      // MOCK20: the empty room's base (the reveal starts from it)
+      ...(empty ? [this.ensure(empty, 1, false)] : []),
     ]).then(() => undefined));
   }
   /** the Nordic house's layers (the style change waits for them) */
@@ -524,6 +530,10 @@ export class TourEngine {
     if (house === NORDIC)
       return [layer(baseOf(NORDIC, this.ext, this.gl.width).key, [0, 1, 0, 1], false), ...(this.nordic ?? []).map((l) => layer(l.key, l.rect, l.shadow))];
     const out = [layer(baseOf(WM, this.ext, this.gl.width).key, [0, 1, 0, 1], false)];
+    // MOCK20: the empty room's base over it, as much as the room is empty (the lamps off until the products come)
+    const empty = everything ? null : emptyOf(this.gl.width);
+    const u = empty ? this.unlitNow() : 0;
+    if (empty && u > 0.001 && this.gl.has(empty.key)) out.push({ ...layer(empty.key, [0, 1, 0, 1], false), opacity: Math.min(1, u) });
     for (const s of tour.slots) {
       // MOCK4: furniture that is not sold is composed like any layer, and is never a product under a finger
       const code = s.fixed ? 0 : Math.round(s.depth_m * MASK_PER_M);
@@ -555,6 +565,21 @@ export class TourEngine {
     }
     return out;
   }
+  /**
+   * MOCK20: how empty the room is, 0 (every product in) to 1 (none): the empty room's base (the unlit plate) is drawn
+   * over the lit one by this much, so the light comes up as the products come in, whatever the effect
+   */
+  private unlitNow(): number {
+    if (!tour.empty || this.house !== WM || !tour.slots.length) return 0;
+    let sum = 0;
+    for (const s of tour.slots) {
+      const p = this.poses.get(s.id);
+      sum += p ? Math.max(0, ...p.map((x) => x.a ?? 1)) : this.visible.has(s.id) ? 1 : 0;
+    }
+    return 1 - sum / tour.slots.length;
+  }
+  /** MOCK20: the empty base's opacity in the composition on screen (a change composes the whole frame again) */
+  private unlitDrawn = 0;
   /** poses a slot's layers for the next frame (an effect); [] hides it */
   pose(slotId: string, poses: Pose[]): void {
     this.poses.set(slotId, poses);
@@ -602,7 +627,11 @@ export class TourEngine {
     return Math.max(this.vp.w, this.vp.h * tour.aspect) * this.cam.z * dpr;
   }
   private flush(): number {
+    // MOCK20: the empty base covers the whole frame: a change of how empty the room is composes all of it
+    const u = tour.empty ? this.unlitNow() : 0;
+    if (Math.abs(u - this.unlitDrawn) > 1e-4 && (this.dirty.size || this.all)) this.all = true;
     if (!this.all && !this.dirty.size) return 0;
+    this.unlitDrawn = u;
     this.gl.compose(
       this.front,
       this.list(),
@@ -644,6 +673,7 @@ export class TourEngine {
   async between(label: string, ms: number, change: () => void, step?: (t: number) => void): Promise<void> {
     this.flush();
     change();
+    this.unlitDrawn = this.unlitNow();
     const next = (this.front ? 0 : 1) as 0 | 1;
     // the whole next frame is composed here, which is the room's own area: MOCK2 gives it a frame of its own, so the
     // first frame of the effect does not carry it
