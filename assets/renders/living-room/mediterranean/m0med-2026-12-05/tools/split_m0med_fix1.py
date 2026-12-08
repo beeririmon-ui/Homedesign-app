@@ -12,8 +12,8 @@ What changes against split_m0med.py (which stays as it was):
       line, no walnut-block ghost), then the darker of that and the field scaled about the same anchor.
  F2b  the empty room is the base itself: plate-PMED-unlit-fix1.png = plate-PMED-fix1.png (one picture, no light layers).
  F3   the magazine rack cut to the product only (holder_mask_m0med_fix1.py: tube, rails, sling, papers); the wall through the arch and
-      the floor between the legs are the base; no toe on the room's pixels (the iron is graded by its own toe); refit x0.90 about the
-      floor contact.
+      the floor between the legs are the base; no toe on the room's pixels (the iron is graded by its own toe); refit x0.81 about the
+      floor contact (the full product with its legs was +30 % against the clay).
  F4   every refit part's 2 px fringe takes its own inner colour before the scaling (no pale halo of the hero's old background).
  F1   the grade (grade_m0med_fix1.py) before the shared finish, on the base, every layer, the shadows (re-solved) and the lights.
  F9   the niche vessels whitened after the grade against the graded niche wall (L >= wall + 5, b* <= 4), the red at lips and handles

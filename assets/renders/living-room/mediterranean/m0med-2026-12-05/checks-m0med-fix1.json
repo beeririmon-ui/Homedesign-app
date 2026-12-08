@@ -1,0 +1,790 @@
+{
+ "rnd2_hide_one": {
+  "curtains": {
+   "changed_px": 204721,
+   "changed_outside_its_region_px": 0
+  },
+  "framed-art": {
+   "changed_px": 178458,
+   "changed_outside_its_region_px": 0
+  },
+  "accent-sconces": {
+   "changed_px": 8740,
+   "changed_outside_its_region_px": 0
+  },
+  "wall-decor": {
+   "changed_px": 26418,
+   "changed_outside_its_region_px": 0
+  },
+  "vase": {
+   "changed_px": 30649,
+   "changed_outside_its_region_px": 0
+  },
+  "rug": {
+   "changed_px": 130636,
+   "changed_outside_its_region_px": 0
+  },
+  "planter": {
+   "changed_px": 158147,
+   "changed_outside_its_region_px": 0
+  },
+  "fixed-furniture": {
+   "changed_px": 145068,
+   "changed_outside_its_region_px": 0
+  },
+  "sofa-cover": {
+   "changed_px": 39461,
+   "changed_outside_its_region_px": 0
+  },
+  "cushions": {
+   "changed_px": 171914,
+   "changed_outside_its_region_px": 0
+  },
+  "magazine-holder": {
+   "changed_px": 64556,
+   "changed_outside_its_region_px": 0
+  },
+  "table-runner": {
+   "changed_px": 58776,
+   "changed_outside_its_region_px": 0
+  },
+  "tray": {
+   "changed_px": 1925,
+   "changed_outside_its_region_px": 0
+  },
+  "candle-holders": {
+   "changed_px": 7598,
+   "changed_outside_its_region_px": 0
+  },
+  "bowl": {
+   "changed_px": 6820,
+   "changed_outside_its_region_px": 0
+  },
+  "pendant": {
+   "changed_px": 50797,
+   "changed_outside_its_region_px": 0
+  }
+ },
+ "empty_vs_full_outside_regions": {
+  "px": 2503982,
+  "max_diff": 0,
+  "note": "exposure A (the base) and B (the stack) differ only inside a product, its shadow or a light"
+ },
+ "split": {
+  "base": {
+   "ratio_clip": [
+    0.35,
+    2.0
+   ],
+   "ratio_p50": 0.89
+  },
+  "fixes": {
+   "wall-decor crescent": {
+    "px": 2806,
+    "why": "QA F4: the vessel edge left beige read as a brown crescent"
+   },
+   "magazine-holder re-cut": {
+    "old_px": 41572,
+    "new_px": 27482,
+    "freed_px": 14997,
+    "freed_on_rug_px": 0,
+    "tool": "holder_mask_m0med_fix1.py",
+    "iron_px": 10427,
+    "px": 27482
+   },
+   "planter trunk": {
+    "px": 847,
+    "box": [
+     990,
+     1035,
+     1075,
+     1200
+    ],
+    "why": "QA F4 / designer L8: the trunk between the crown and the soil was missing from the mask (it rode in the shadow as a pale smear); now product, extended into the smaller pot"
+   },
+   "base lamp zones (F2a)": {
+    "zone_px": 904076,
+    "plane": {
+     "coefs": [
+      [
+       -0.27362,
+       0.53276,
+       -0.20086,
+       -0.54549,
+       0.31397,
+       0.19135
+      ],
+      [
+       -0.18629,
+       0.33125,
+       -0.30892,
+       -0.38739,
+       0.37017,
+       0.24058
+      ],
+      [
+       -0.11941,
+       0.24938,
+       -0.46621,
+       -0.34616,
+       0.48753,
+       0.29299
+      ]
+     ],
+     "resid_log_std": [
+      0.0207,
+      0.0206,
+      0.0225
+     ],
+     "support_px": 272149
+    },
+    "how": "log ratio, 2nd order in (u, v), fitted on the back wall 10-140 px around the zone; blended over 14 px"
+   },
+   "wall-decor lime-wash (F9, after the grade)": {
+    "niche_wall_L": 62.0,
+    "before_Lab": [
+     35.5,
+     3.2,
+     12.5
+    ],
+    "after_Lab": [
+     67.9,
+     1.0,
+     3.0
+    ],
+    "red_kept_px": 6,
+    "red_kept_where": "the lips (top 8 px)"
+   }
+  },
+  "layers": {
+   "curtains": {
+    "z": 10,
+    "alpha_px": 189425,
+    "shadow_px": 12613,
+    "bbox_px": [
+     0,
+     0,
+     148,
+     1525
+    ]
+   },
+   "framed-art": {
+    "z": 12,
+    "alpha_px": 157495,
+    "shadow_px": 20245,
+    "bbox_px": [
+     1410,
+     620,
+     2042,
+     915
+    ]
+   },
+   "accent-sconces": {
+    "z": 12,
+    "alpha_px": 3706,
+    "shadow_px": 2787,
+    "bbox_px": [
+     1334,
+     616,
+     2156,
+     724
+    ]
+   },
+   "wall-decor": {
+    "z": 12,
+    "alpha_px": 14418,
+    "shadow_px": 20030,
+    "bbox_px": [
+     2311,
+     836,
+     2539,
+     940
+    ]
+   },
+   "vase": {
+    "z": 16,
+    "alpha_px": 9763,
+    "shadow_px": 23404,
+    "bbox_px": [
+     569,
+     901,
+     668,
+     1071
+    ]
+   },
+   "rug": {
+    "z": 20,
+    "alpha_px": 123114,
+    "shadow_px": 7221,
+    "bbox_px": [
+     508,
+     1361,
+     2376,
+     1530
+    ]
+   },
+   "planter": {
+    "z": 32,
+    "alpha_px": 34591,
+    "shadow_px": 134638,
+    "bbox_px": [
+     885,
+     763,
+     1139,
+     1341
+    ]
+   },
+   "fixed-furniture": {
+    "z": 40,
+    "alpha_px": 91354,
+    "shadow_px": 47049,
+    "bbox_px": [
+     1118,
+     1154,
+     2010,
+     1530
+    ]
+   },
+   "sofa-cover": {
+    "z": 50,
+    "alpha_px": 35928,
+    "shadow_px": 2863,
+    "bbox_px": [
+     1202,
+     1099,
+     1467,
+     1283
+    ]
+   },
+   "cushions": {
+    "z": 55,
+    "alpha_px": 93216,
+    "shadow_px": 93753,
+    "bbox_px": [
+     1345,
+     957,
+     2210,
+     1338
+    ]
+   },
+   "magazine-holder": {
+    "z": 60,
+    "alpha_px": 18070,
+    "shadow_px": 63543,
+    "bbox_px": [
+     2320,
+     1251,
+     2481,
+     1456
+    ]
+   },
+   "table-runner": {
+    "z": 62,
+    "alpha_px": 57429,
+    "shadow_px": 676,
+    "bbox_px": [
+     1170,
+     1264,
+     1523,
+     1530
+    ]
+   },
+   "tray": {
+    "z": 63,
+    "alpha_px": 2246,
+    "shadow_px": 485,
+    "bbox_px": [
+     1555,
+     1287,
+     1737,
+     1328
+    ]
+   },
+   "candle-holders": {
+    "z": 65,
+    "alpha_px": 6368,
+    "shadow_px": 675,
+    "bbox_px": [
+     1576,
+     1218,
+     1713,
+     1318
+    ]
+   },
+   "bowl": {
+    "z": 65,
+    "alpha_px": 6464,
+    "shadow_px": 19,
+    "bbox_px": [
+     1612,
+     1307,
+     1774,
+     1365
+    ]
+   },
+   "pendant": {
+    "z": 80,
+    "alpha_px": 45769,
+    "shadow_px": 4521,
+    "bbox_px": [
+     1385,
+     0,
+     1629,
+     448
+    ]
+   }
+  },
+  "lights": {
+   "accent-sconces": {
+    "how": "the right lamp's downward cone from the hero (scr over the fixed base), window 220 x 290 px soft 26-60 px, scaled x0.70 with the body; the same cone under the left lamp at x0.92 about its bottom-centre (QA F2: one fixture shape; no up-light; no cut edge)",
+    "anchors": {
+     "R": [
+      2135.1,
+      684.0
+     ],
+     "L": [
+      1349.8,
+      721.0
+     ]
+    }
+   },
+   "cone_check": {
+    "L": {
+     "centre_L": 91.6,
+     "wall_L": 87.9,
+     "lift": 3.7
+    },
+    "R": {
+     "centre_L": 90.7,
+     "wall_L": 85.6,
+     "lift": 5.2
+    },
+    "boost": "x1.3 inside the cones (one was under +6 L)"
+   }
+  },
+  "refits": [
+   {
+    "slot": "vase",
+    "part": "all",
+    "scale": [
+     0.79,
+     0.79
+    ],
+    "anchor": [
+     618.0,
+     1069.0
+    ],
+    "why": "amphora 12K121: body 147 px tall against the card's 116 (28 cm at the sill point)",
+    "bbox_before": [
+     557,
+     858,
+     680,
+     1070
+    ]
+   },
+   {
+    "slot": "planter",
+    "part": "pot",
+    "scale": [
+     0.72,
+     0.72
+    ],
+    "anchor": [
+     1026,
+     1339
+    ],
+    "why": "Mashtela pot: 215 x 208 px against the clay's 152 x 154 (42 x 38 at (-1.99, 0.33))",
+    "bbox_before": [
+     915,
+     1131,
+     1131,
+     1340
+    ]
+   },
+   {
+    "slot": "accent-sconces",
+    "part": "L",
+    "scale": [
+     0.74,
+     0.74
+    ],
+    "anchor": [
+     1349.6,
+     692.0
+    ],
+    "why": "left travertine cylinder: 78 px tall against 58 (16 cm)",
+    "bbox_before": [
+     1330,
+     652,
+     1371,
+     733
+    ]
+   },
+   {
+    "slot": "accent-sconces",
+    "part": "R",
+    "scale": [
+     0.7,
+     0.7
+    ],
+    "anchor": [
+     2135.4,
+     651.0
+    ],
+    "why": "right travertine cylinder: 98 px tall against 69 (16 cm)",
+    "bbox_before": [
+     2111,
+     603,
+     2162,
+     700
+    ]
+   },
+   {
+    "slot": "tray",
+    "part": "all",
+    "scale": [
+     0.76,
+     0.76
+    ],
+    "anchor": [
+     1631.9,
+     1307.8
+    ],
+    "why": "acacia tray: 236 px long against 180 (30 cm)",
+    "bbox_before": [
+     1532,
+     1282,
+     1768,
+     1332
+    ]
+   },
+   {
+    "slot": "wall-decor",
+    "part": "jar24",
+    "scale": [
+     1.08,
+     1.08
+    ],
+    "anchor": [
+     2363.5,
+     937.0
+    ],
+    "why": "13K509: 96 px tall against 104 (24 cm)",
+    "bbox_before": [
+     2318,
+     845,
+     2410,
+     938
+    ]
+   },
+   {
+    "slot": "cushions",
+    "part": "group",
+    "scale": [
+     0.9,
+     0.97
+    ],
+    "anchor": [
+     1528.0,
+     1157.0
+    ],
+    "why": "set A as one affine: the white 50 cushion 226 wide against the clay's 193 at its height (174 vs 178), the lumbar 228 x 130 against 204 x 118, the rust 213 x 194 against 204 x 191",
+    "bbox_before": [
+     1326,
+     952,
+     1731,
+     1158
+    ]
+   },
+   {
+    "slot": "magazine-holder",
+    "part": "all",
+    "scale": [
+     0.81,
+     0.81
+    ],
+    "anchor": [
+     2400.0,
+     1454.0
+    ],
+    "why": "the rack re-cut to the product with its legs and rails: 150 x 188.5 px (1920) against the clay's 112.5 x 144.7; x0.81 leaves +8 % in width and +6 % in height for its 16.5 cm depth (QA F3 asked x0.90 on the old cut, whose feet were outside it); a downscale of a thin iron object in code, the base behind it: no edit needed",
+    "bbox_before": [
+     2303,
+     1205,
+     2498,
+     1455
+    ]
+   }
+  ],
+  "sconce_shadow": "a soft contact only (14 px, 14 % at the edge, offset 2 px right / down) from the refit bodies; the hero's old-size block shadow dropped (QA F2; Bible 7: the lamps cast no visible shadow)",
+  "furniture_hole_fill_px": 1967,
+  "grade": {
+   "tool": "tools/grade_m0med_fix1.py",
+   "exposure": {
+    "lime_median_L": 46.4,
+    "spread_keep": 0.2,
+    "sigma_px": 90,
+    "c_p05": 0.85,
+    "c_p50": 1.0,
+    "c_p95": 1.337
+   },
+   "beams": {
+    "before_median": 29.2,
+    "before_p05": 15.7
+   },
+   "room_curve": [
+    [
+     0,
+     12
+    ],
+    [
+     5,
+     19.5
+    ],
+    [
+     10,
+     27.5
+    ],
+    [
+     20,
+     44
+    ],
+    [
+     30,
+     59
+    ],
+    [
+     40,
+     73
+    ],
+    [
+     46,
+     80.5
+    ],
+    [
+     52,
+     84.5
+    ],
+    [
+     60,
+     88.5
+    ],
+    [
+     70,
+     92
+    ],
+    [
+     80,
+     94.5
+    ],
+    [
+     90,
+     96.3
+    ],
+    [
+     96,
+     97.3
+    ],
+    [
+     100,
+     98.5
+    ]
+   ],
+   "product_curve": [
+    [
+     0,
+     12
+    ],
+    [
+     10,
+     19.5
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     40,
+     51.5
+    ],
+    [
+     50,
+     61.5
+    ],
+    [
+     60,
+     70.5
+    ],
+    [
+     70,
+     78.5
+    ],
+    [
+     80,
+     86
+    ],
+    [
+     90,
+     92.5
+    ],
+    [
+     100,
+     98.5
+    ]
+   ],
+   "iron_curve": [
+    [
+     0,
+     11
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     10,
+     15.5
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     30,
+     30.5
+    ],
+    [
+     40,
+     40
+    ],
+    [
+     100,
+     100
+    ]
+   ],
+   "chroma_exponents": {
+    "room": 0.5,
+    "warm": 0.75,
+    "prod": 0.6,
+    "iron": 0.3
+   }
+  },
+  "b2_set_A": {
+   "white": {
+    "before": [
+     74.3,
+     1.1,
+     2.0
+    ],
+    "after": [
+     74.3,
+     0.9,
+     4.5
+    ]
+   },
+   "offset": {
+    "dL": -7.6866455078125,
+    "cast_ab": [
+     0.9312499761581421,
+     -4.5
+    ],
+    "white_room": [
+     74.3,
+     0.9,
+     4.5
+    ]
+   },
+   "rust": {
+    "words": "French flax rust red 50 x 50 (photo: a brick rust-rose)",
+    "photo_hex": "#AA554F",
+    "photo_Lab": [
+     46.4,
+     34.3,
+     19.7
+    ],
+    "target_in_room": [
+     38.7,
+     34.7,
+     17.5
+    ],
+    "before": [
+     38.8,
+     19.5,
+     20.3
+    ],
+    "dE00_before": 9.3,
+    "px": 21405,
+    "hue_shift_deg": -19.6,
+    "chroma_scale": 1.3,
+    "after": [
+     38.8,
+     32.8,
+     16.4
+    ],
+    "dE00_after": 0.8
+   },
+   "olive": {
+    "words": "French flax olive green 30 x 50 (photo: mustard-olive)",
+    "photo_hex": "#887144",
+    "photo_Lab": [
+     48.7,
+     3.0,
+     28.2
+    ],
+    "target_in_room": [
+     41.0,
+     3.5,
+     26.0
+    ],
+    "before": [
+     55.8,
+     2.3,
+     15.3
+    ],
+    "dE00_before": 15.7,
+    "px": 19591,
+    "L_shift": -14.8,
+    "hue_shift_deg": 0.8,
+    "chroma_scale": 1.3,
+    "after": [
+     41.3,
+     2.7,
+     19.9
+    ],
+    "dE00_after": 3.0
+   },
+   "pendant": {
+    "words": "dense woven rattan dome, honey (step 0: 'Honey #B98A55', the outer weave without the glow)",
+    "photo_hex": "#B98A55",
+    "photo_Lab": [
+     60.9,
+     11.6,
+     35.3
+    ],
+    "target_in_room": [
+     53.2,
+     12.0,
+     33.0
+    ],
+    "before": [
+     40.2,
+     19.1,
+     37.6
+    ],
+    "dE00_before": 13.3,
+    "px": 29618,
+    "L_shift": 13.0,
+    "after": [
+     53.1,
+     19.2,
+     37.6
+    ],
+    "dE00_after": 4.4
+   }
+  }
+ }
+}

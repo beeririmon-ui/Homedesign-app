@@ -1,7 +1,9 @@
-"""holder_mask.py: the magazine rack re-cut to the product only (F3; render-agent fix1, 0 tokens).
-The hero (hero-c) against the plate relit locally around the rack (a 25 px ratio from a ring 8-30 px outside the old mask): product =
-iron (dark and neutral: L < 13 with C < 7, or 9+ L darker than the relit plate with dC < 9), cane and papers (dE 9+ from the relit plate),
-inside the old mask grown 14 px; holes inside the cane sling filled; specks under 25 px dropped. Writes holder-mask.npy (canvas bool)."""
+"""holder_mask_m0med_fix1.py: the magazine rack re-cut to the product only (QA F3; render-agent fix1, 2026-12-08, 0 tokens).
+The hero (hero-c) against the plate relit locally around the rack (a 25 px ratio from a ring 8-30 px outside the old mask), inside the
+old mask grown 14 px: iron = dark and neutral (L < 13, C < 7, 4+ L darker than the relit plate) or 9+ L darker with dC < 9; cane and
+papers = dE 13+ or chroma (dC > 8, b* > 12); the cane sling filled to its outline; the paper sheet a polygon read off the hero at x2;
+the iron on the dark floor by GrabCut on a lifted crop (L^0.5) seeded with the above; the two base rails as the near-black pixels
+within 4 px of lines fitted to the row profiles. The wall through the arch and the floor between the legs are left to the base."""
 import os, sys, numpy as np, cv2
 from PIL import Image
 S = os.environ.get("HD_M0MED_SCRATCH", "")

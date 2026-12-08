@@ -1,0 +1,911 @@
+{
+ "asset_id": "med-m0med-fix1",
+ "date": "2026-12-08",
+ "by": "render-agent",
+ "brief": "briefs/scene-mediterranean-living-room-2026-12-05.md",
+ "qa": "docs/qa/qa-m0med-2026-12-05.json",
+ "design_review": "docs/proposals/mediterranean-m0med-design-review-2026-12-05.md",
+ "code": {
+  "model": "code",
+  "tokens": 0,
+  "tools": [
+   "tools/split_m0med_fix1.py",
+   "tools/grade_m0med_fix1.py",
+   "tools/holder_mask_m0med_fix1.py",
+   "tools/cushcol_m0med_fix1.py",
+   "tools/slot_m0med_fix1.py",
+   "tools/table_m0med_fix1.py",
+   "tools/oak_m0med_fix1.py",
+   "tools/compose_m0med_fix1.py",
+   "tools/sheets_m0med_fix1.py",
+   "tools/publish_m0med_fix1.py"
+  ],
+  "inputs": "the same hero (scratch edits/hero-c.png), the registered plate (split/plate-reg.png) and masks (split/masks.npz) as r1; the r1 option layers set-B.png / set-C.png; no supplier image anywhere",
+  "grade": {
+   "tool": "tools/grade_m0med_fix1.py",
+   "exposure": {
+    "lime_median_L": 46.4,
+    "spread_keep": 0.2,
+    "sigma_px": 90,
+    "c_p05": 0.85,
+    "c_p50": 1.0,
+    "c_p95": 1.337
+   },
+   "beams": {
+    "before_median": 29.2,
+    "before_p05": 15.7
+   },
+   "room_curve": [
+    [
+     0,
+     12
+    ],
+    [
+     5,
+     19.5
+    ],
+    [
+     10,
+     27.5
+    ],
+    [
+     20,
+     44
+    ],
+    [
+     30,
+     59
+    ],
+    [
+     40,
+     73
+    ],
+    [
+     46,
+     80.5
+    ],
+    [
+     52,
+     84.5
+    ],
+    [
+     60,
+     88.5
+    ],
+    [
+     70,
+     92
+    ],
+    [
+     80,
+     94.5
+    ],
+    [
+     90,
+     96.3
+    ],
+    [
+     96,
+     97.3
+    ],
+    [
+     100,
+     98.5
+    ]
+   ],
+   "product_curve": [
+    [
+     0,
+     12
+    ],
+    [
+     10,
+     19.5
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     40,
+     51.5
+    ],
+    [
+     50,
+     61.5
+    ],
+    [
+     60,
+     70.5
+    ],
+    [
+     70,
+     78.5
+    ],
+    [
+     80,
+     86
+    ],
+    [
+     90,
+     92.5
+    ],
+    [
+     100,
+     98.5
+    ]
+   ],
+   "iron_curve": [
+    [
+     0,
+     11
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     10,
+     15.5
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     30,
+     30.5
+    ],
+    [
+     40,
+     40
+    ],
+    [
+     100,
+     100
+    ]
+   ],
+   "chroma_exponents": {
+    "room": 0.5,
+    "warm": 0.75,
+    "prod": 0.6,
+    "iron": 0.3
+   }
+  },
+  "fixes": {
+   "wall-decor crescent": {
+    "px": 2806,
+    "why": "QA F4: the vessel edge left beige read as a brown crescent"
+   },
+   "magazine-holder re-cut": {
+    "old_px": 41572,
+    "new_px": 27482,
+    "freed_px": 14997,
+    "freed_on_rug_px": 0,
+    "tool": "holder_mask_m0med_fix1.py",
+    "iron_px": 10427,
+    "px": 27482
+   },
+   "planter trunk": {
+    "px": 847,
+    "box": [
+     990,
+     1035,
+     1075,
+     1200
+    ],
+    "why": "QA F4 / designer L8: the trunk between the crown and the soil was missing from the mask (it rode in the shadow as a pale smear); now product, extended into the smaller pot"
+   },
+   "base lamp zones (F2a)": {
+    "zone_px": 904076,
+    "plane": {
+     "coefs": [
+      [
+       -0.27362,
+       0.53276,
+       -0.20086,
+       -0.54549,
+       0.31397,
+       0.19135
+      ],
+      [
+       -0.18629,
+       0.33125,
+       -0.30892,
+       -0.38739,
+       0.37017,
+       0.24058
+      ],
+      [
+       -0.11941,
+       0.24938,
+       -0.46621,
+       -0.34616,
+       0.48753,
+       0.29299
+      ]
+     ],
+     "resid_log_std": [
+      0.0207,
+      0.0206,
+      0.0225
+     ],
+     "support_px": 272149
+    },
+    "how": "log ratio, 2nd order in (u, v), fitted on the back wall 10-140 px around the zone; blended over 14 px"
+   },
+   "wall-decor lime-wash (F9, after the grade)": {
+    "niche_wall_L": 62.0,
+    "before_Lab": [
+     35.5,
+     3.2,
+     12.5
+    ],
+    "after_Lab": [
+     67.9,
+     1.0,
+     3.0
+    ],
+    "red_kept_px": 6,
+    "red_kept_where": "the lips (top 8 px)"
+   }
+  },
+  "refits": [
+   {
+    "slot": "vase",
+    "part": "all",
+    "scale": [
+     0.79,
+     0.79
+    ],
+    "anchor": [
+     618.0,
+     1069.0
+    ],
+    "why": "amphora 12K121: body 147 px tall against the card's 116 (28 cm at the sill point)",
+    "bbox_before": [
+     557,
+     858,
+     680,
+     1070
+    ]
+   },
+   {
+    "slot": "planter",
+    "part": "pot",
+    "scale": [
+     0.72,
+     0.72
+    ],
+    "anchor": [
+     1026,
+     1339
+    ],
+    "why": "Mashtela pot: 215 x 208 px against the clay's 152 x 154 (42 x 38 at (-1.99, 0.33))",
+    "bbox_before": [
+     915,
+     1131,
+     1131,
+     1340
+    ]
+   },
+   {
+    "slot": "accent-sconces",
+    "part": "L",
+    "scale": [
+     0.74,
+     0.74
+    ],
+    "anchor": [
+     1349.6,
+     692.0
+    ],
+    "why": "left travertine cylinder: 78 px tall against 58 (16 cm)",
+    "bbox_before": [
+     1330,
+     652,
+     1371,
+     733
+    ]
+   },
+   {
+    "slot": "accent-sconces",
+    "part": "R",
+    "scale": [
+     0.7,
+     0.7
+    ],
+    "anchor": [
+     2135.4,
+     651.0
+    ],
+    "why": "right travertine cylinder: 98 px tall against 69 (16 cm)",
+    "bbox_before": [
+     2111,
+     603,
+     2162,
+     700
+    ]
+   },
+   {
+    "slot": "tray",
+    "part": "all",
+    "scale": [
+     0.76,
+     0.76
+    ],
+    "anchor": [
+     1631.9,
+     1307.8
+    ],
+    "why": "acacia tray: 236 px long against 180 (30 cm)",
+    "bbox_before": [
+     1532,
+     1282,
+     1768,
+     1332
+    ]
+   },
+   {
+    "slot": "wall-decor",
+    "part": "jar24",
+    "scale": [
+     1.08,
+     1.08
+    ],
+    "anchor": [
+     2363.5,
+     937.0
+    ],
+    "why": "13K509: 96 px tall against 104 (24 cm)",
+    "bbox_before": [
+     2318,
+     845,
+     2410,
+     938
+    ]
+   },
+   {
+    "slot": "cushions",
+    "part": "group",
+    "scale": [
+     0.9,
+     0.97
+    ],
+    "anchor": [
+     1528.0,
+     1157.0
+    ],
+    "why": "set A as one affine: the white 50 cushion 226 wide against the clay's 193 at its height (174 vs 178), the lumbar 228 x 130 against 204 x 118, the rust 213 x 194 against 204 x 191",
+    "bbox_before": [
+     1326,
+     952,
+     1731,
+     1158
+    ]
+   },
+   {
+    "slot": "magazine-holder",
+    "part": "all",
+    "scale": [
+     0.81,
+     0.81
+    ],
+    "anchor": [
+     2400.0,
+     1454.0
+    ],
+    "why": "the rack re-cut to the product with its legs and rails: 150 x 188.5 px (1920) against the clay's 112.5 x 144.7; x0.81 leaves +8 % in width and +6 % in height for its 16.5 cm depth (QA F3 asked x0.90 on the old cut, whose feet were outside it); a downscale of a thin iron object in code, the base behind it: no edit needed",
+    "bbox_before": [
+     2303,
+     1205,
+     2498,
+     1455
+    ]
+   }
+  ],
+  "lights": {
+   "accent-sconces": {
+    "how": "the right lamp's downward cone from the hero (scr over the fixed base), window 220 x 290 px soft 26-60 px, scaled x0.70 with the body; the same cone under the left lamp at x0.92 about its bottom-centre (QA F2: one fixture shape; no up-light; no cut edge)",
+    "anchors": {
+     "R": [
+      2135.1,
+      684.0
+     ],
+     "L": [
+      1349.8,
+      721.0
+     ]
+    }
+   },
+   "cone_check": {
+    "L": {
+     "centre_L": 91.6,
+     "wall_L": 87.9,
+     "lift": 3.7
+    },
+    "R": {
+     "centre_L": 90.7,
+     "wall_L": 85.6,
+     "lift": 5.2
+    },
+    "boost": "x1.3 inside the cones (one was under +6 L)"
+   }
+  },
+  "b2_set_A": {
+   "white": {
+    "before": [
+     74.3,
+     1.1,
+     2.0
+    ],
+    "after": [
+     74.3,
+     0.9,
+     4.5
+    ]
+   },
+   "offset": {
+    "dL": -7.6866455078125,
+    "cast_ab": [
+     0.9312499761581421,
+     -4.5
+    ],
+    "white_room": [
+     74.3,
+     0.9,
+     4.5
+    ]
+   },
+   "rust": {
+    "words": "French flax rust red 50 x 50 (photo: a brick rust-rose)",
+    "photo_hex": "#AA554F",
+    "photo_Lab": [
+     46.4,
+     34.3,
+     19.7
+    ],
+    "target_in_room": [
+     38.7,
+     34.7,
+     17.5
+    ],
+    "before": [
+     38.8,
+     19.5,
+     20.3
+    ],
+    "dE00_before": 9.3,
+    "px": 21405,
+    "hue_shift_deg": -19.6,
+    "chroma_scale": 1.3,
+    "after": [
+     38.8,
+     32.8,
+     16.4
+    ],
+    "dE00_after": 0.8
+   },
+   "olive": {
+    "words": "French flax olive green 30 x 50 (photo: mustard-olive)",
+    "photo_hex": "#887144",
+    "photo_Lab": [
+     48.7,
+     3.0,
+     28.2
+    ],
+    "target_in_room": [
+     41.0,
+     3.5,
+     26.0
+    ],
+    "before": [
+     55.8,
+     2.3,
+     15.3
+    ],
+    "dE00_before": 15.7,
+    "px": 19591,
+    "L_shift": -14.8,
+    "hue_shift_deg": 0.8,
+    "chroma_scale": 1.3,
+    "after": [
+     41.3,
+     2.7,
+     19.9
+    ],
+    "dE00_after": 3.0
+   },
+   "pendant": {
+    "words": "dense woven rattan dome, honey (step 0: 'Honey #B98A55', the outer weave without the glow)",
+    "photo_hex": "#B98A55",
+    "photo_Lab": [
+     60.9,
+     11.6,
+     35.3
+    ],
+    "target_in_room": [
+     53.2,
+     12.0,
+     33.0
+    ],
+    "before": [
+     40.2,
+     19.1,
+     37.6
+    ],
+    "dE00_before": 13.3,
+    "px": 29618,
+    "L_shift": 13.0,
+    "after": [
+     53.1,
+     19.2,
+     37.6
+    ],
+    "dE00_after": 4.4
+   }
+  },
+  "slot": {
+   "B": {
+    "F6_fringe_cut": {
+     "px": 9108,
+     "hem": {
+      "points": [
+       [
+        2012.5,
+        1264.0
+       ],
+       [
+        2037.5,
+        1276.0
+       ],
+       [
+        2087.5,
+        1272.0
+       ],
+       [
+        2112.5,
+        1269.0
+       ],
+       [
+        2137.5,
+        1275.0
+       ],
+       [
+        2162.5,
+        1282.0
+       ],
+       [
+        2187.5,
+        1279.0
+       ]
+      ],
+      "line": [
+       0.0687,
+       1129.2
+      ],
+      "x_range": [
+       1997,
+       2207
+      ]
+     },
+     "how": "the r1 layer had the fringe opaque; the hem found by texture (the strands' horizontal std), a line through 7 column groups; below it the bench front from the stack, the hem's last 3 px 8 % darker (the fold), a 10 % shadow over 4 px under it"
+    },
+    "B3_zone_edge": {
+     "rows": 48,
+     "median_darkening_at_edge_before": 0.0,
+     "step_L_after": 0.32
+    },
+    "colours": {
+     "911182": {
+      "words": "solid cover C03 rust-orange 30 x 50 (photo: saturated rust)",
+      "photo_hex": "#D47231",
+      "photo_Lab": [
+       58.1,
+       33.9,
+       51.1
+      ],
+      "target_in_room": [
+       50.5,
+       34.4,
+       48.8
+      ],
+      "before": [
+       52.8,
+       22.8,
+       26.7
+      ],
+      "dE00_before": 8.7,
+      "px": 17905,
+      "hue_shift_deg": 5.3,
+      "chroma_scale": 1.3,
+      "after": [
+       52.8,
+       26.3,
+       37.3
+      ],
+      "dE00_after": 4.8
+     },
+     "florals_motif": {
+      "px": 6193,
+      "a_before": 11.7,
+      "a_after": 11.7,
+      "ground_a": 2.1,
+      "scale": 1.0,
+      "note": "F5: toned toward colourway 2's photo (a* 10-14); the SKU swap to ...795 is the coordinator's (hand-off)"
+     }
+    },
+    "rnd2": {
+     "changed_px": 187486,
+     "changed_outside_px": 0
+    }
+   },
+   "C": {
+    "B3_zone_edge": {
+     "rows": 48,
+     "median_darkening_at_edge_before": 0.0,
+     "step_L_after": 0.32
+    },
+    "colours": {
+     "blue": {
+      "words": "linen-look Blue 50 x 50 (photo: a greyer heathered denim)",
+      "photo_hex": "#444B5F",
+      "photo_Lab": [
+       31.9,
+       2.3,
+       -12.6
+      ],
+      "target_in_room": [
+       24.2,
+       2.8,
+       -14.8
+      ],
+      "before": [
+       59.0,
+       -2.7,
+       -10.5
+      ],
+      "dE00_before": 32.1,
+      "px": 15210,
+      "L_shift": -34.8,
+      "hue_shift_deg": 25.0,
+      "chroma_scale": 1.3,
+      "after": [
+       24.5,
+       2.7,
+       -14.0
+      ],
+      "dE00_after": 0.6
+     },
+     "orange": {
+      "words": "washed cotton Earthy Orange 50 x 50 (photo: terracotta)",
+      "photo_hex": "#A65633",
+      "photo_Lab": [
+       45.6,
+       30.1,
+       34.7
+      ],
+      "target_in_room": [
+       37.9,
+       30.5,
+       32.4
+      ],
+      "before": [
+       43.9,
+       21.0,
+       22.6
+      ],
+      "dE00_before": 7.4,
+      "px": 22259,
+      "L_shift": -6.0,
+      "hue_shift_deg": -0.3,
+      "chroma_scale": 1.3,
+      "after": [
+       37.9,
+       27.5,
+       29.2
+      ],
+      "dE00_after": 1.5
+     },
+     "moss": {
+      "words": "washed cotton Moss Green 30 x 50 (photo: khaki olive-brown)",
+      "photo_hex": "#614C2B",
+      "photo_Lab": [
+       33.6,
+       4.3,
+       22.8
+      ],
+      "target_in_room": [
+       25.9,
+       4.7,
+       20.5
+      ],
+      "before": [
+       51.8,
+       0.4,
+       14.0
+      ],
+      "dE00_before": 23.1,
+      "px": 20821,
+      "L_shift": -25.9,
+      "hue_shift_deg": -11.3,
+      "chroma_scale": 1.3,
+      "after": [
+       26.3,
+       4.0,
+       17.8
+      ],
+      "dE00_after": 1.5
+     }
+    },
+    "rnd2": {
+     "changed_px": 182906,
+     "changed_outside_px": 0
+    }
+   }
+  },
+  "table": {
+   "registration": {
+    "matches": 96,
+    "inliers": 39,
+    "residual_px_at_2560": 0.903,
+    "affine": [
+     [
+      0.99996,
+      0.00019,
+      -0.50351
+     ],
+     [
+      -9e-05,
+      0.99009,
+      6.941
+     ]
+    ],
+    "tone_fit": [
+     [
+      0.9957,
+      -4.31
+     ],
+     [
+      0.9963,
+      -0.97
+     ],
+     [
+      0.999,
+      -1.85
+     ]
+    ],
+    "unchanged_share": 0.391
+   },
+   "products": {
+    "table-runner": {
+     "px": 56349,
+     "bbox": [
+      1173,
+      1265,
+      1512,
+      1530
+     ],
+     "size_vs_fix1": [
+      0.966,
+      1.0
+     ],
+     "L_median": 49.5,
+     "L_p05": 33.7
+    },
+    "tray": {
+     "px": 1555,
+     "bbox": [
+      1557,
+      1284,
+      1736,
+      1326
+     ],
+     "size_vs_fix1": [
+      1.0,
+      1.135
+     ],
+     "L_median": 48.1,
+     "L_p05": 29.2
+    },
+    "candle-holders": {
+     "px": 5570,
+     "bbox": [
+      1578,
+      1221,
+      1711,
+      1312
+     ],
+     "size_vs_fix1": [
+      0.985,
+      0.929
+     ],
+     "L_median": 78.3,
+     "L_p05": 15.7
+    },
+    "bowl": {
+     "px": 7176,
+     "bbox": [
+      1613,
+      1303,
+      1772,
+      1369
+     ],
+     "size_vs_fix1": [
+      0.994,
+      1.179
+     ],
+     "L_median": 30.9,
+     "L_p05": 14.2
+    }
+   },
+   "fixed_furniture_table_px": 61200
+  },
+  "oak": {
+   "table_top_L": [
+    77.2,
+    83.6,
+    87.6
+   ]
+  }
+ },
+ "jobs": [
+  {
+   "key": "med-m0med-fix1-esun-r1-20261208",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 0,
+   "pid": "ee863c31-9af1-4531-8950-3449e1b16f95",
+   "verdict": "failed at the provider (timeout), refunded",
+   "prompt": "Image 1 is the photograph to edit: an empty rough oak coffee table in the hard late-afternoon sun of a whitewashed Mediterranean living room. Image 2 is a reference for the objects only: the same table with its four objects, seen in shade. Place these four objects on the table in image 1 exactly as in image 2, same size and same place: the stonewashed grey linen table runner lying along the left end of the table top and hanging over its front edge; the small low acacia wood tray; on the tray, two round matte black iron candle plates on small ball feet, each holding one plain white pillar candle (unlit, the taller one at the back); and the carved wooden dough bowl with fresh figs in front of the tray. The table top is in the hard 17:00 sun of image 1: the candles cast semi-hard shadows to the back-right, the sun line crosses the bowl as in image 1, the runner's top lies in the sun, the iron plates show their ball feet. Candles unlit. Change nothing outside the table top and the runner: the bench, the cushion mattress, the wall, the floor and the light stay exactly as in image 1."
+  },
+  {
+   "key": "med-m0med-fix1-esun-r2-20261208",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "pid": "95e92ad2-1e20-480c-9399-214600f98206",
+   "share": "https://www.var2.ai/image/95e92ad2-1e20-480c-9399-214600f98206",
+   "idempotency_key": "med-m0med-fix1-esun-r2-20261208",
+   "input": "image 1: the fix1 base crop (canvas 1100,1080,1900,1530, x3.2), image 2 (reference): our fix1 stack crop with our own four layers; both var2-hosted",
+   "supplier_images": "none",
+   "seed": "not seedable",
+   "prompt": "Edit image 1, the oak coffee table in hard late-afternoon sun. Put the four objects of image 2 on it, exactly as in image 2, same size and same place: the grey linen runner over the left end and its front edge, the small acacia tray, two matte black iron candle plates on ball feet with white pillar candles (unlit), and the carved wooden dough bowl with figs. Light them with the hard sun of image 1: crisp shadows falling to the back-right, the runner's top in the sun. Keep everything else in image 1 exactly the same.",
+   "verdict": "USED: the table group in the sun (registered, tone-fitted, cut by seeded GrabCut, tools/table_m0med_fix1.py)"
+  },
+  {
+   "key": "med-m0med-fix1-studio-cushions-set-A-r4-20261208",
+   "model": "flux-2 1K t2i 1:1",
+   "tokens": 250,
+   "input": "none (text only)",
+   "seed": "not seedable (flux-2)",
+   "prompt": "Studio product photograph of a cushion-cover set, sold without inserts, folded flat: a 150 x 200 cm crinkled cotton muslin throw in light taupe (#97826E) with a short frayed fringe, folded into a neat flat rectangle with one corner turned back; on it three empty covers lying flat and thin like folded napkins, each shifted 3-5 cm so every edge shows: from the bottom a 50 x 50 washed-cotton cover in warm off-white (#E6E0D3) with a 1.5 cm frayed self-edge, a 50 x 50 stone-washed linen cover in brick rust-rose (#AA554F) with a plain hemmed edge, and on top a 30 x 50 linen cover in mustard olive (#887144) with a plain hemmed edge. Flat empty covers, not pillows, no filling. Seamless warm off-white paper backdrop (about #F0E7DB) sweeping from wall to floor in one even tone, no horizon line, no texture. One large soft key light from the upper left, gentle fill from the right, one soft contact shadow falling to the lower right; no glow, no rim light, no ring around the product. Three-quarter view from the front-left, the camera about 30 degrees above the floor, long lens; the product centred, filling about 80 percent of the square frame, nothing cropped. Premium interior catalogue photograph, photorealistic, true-to-life texture and colour, neutral white balance. No props, no plants, no people, no text, no logos: only the product exactly as described.",
+   "verdict": "NOT USED: failed the unit gate (covers drawn as pillows); no matte bought"
+  },
+  {
+   "key": "med-m0med-fix1-studio-cushions-set-B-r4-20261208",
+   "model": "flux-2 1K t2i 1:1",
+   "tokens": 250,
+   "input": "none (text only)",
+   "seed": "not seedable (flux-2)",
+   "prompt": "Studio product photograph of a cushion-cover set, sold without inserts, folded flat: a 150 x 200 cm crinkled cotton muslin blanket in natural beige (#E2D3BC) with a soft hemmed edge and no fringe, folded into a neat flat rectangle with one corner turned back; on it, lying flat and thin like folded napkins and each shifted 3-5 cm so every edge shows: two 45 x 45 cotton covers side by side, cream (#F1EBDD) block-printed in rows of small dusty-rose flowers on olive-green stems, and on top a 30 x 50 cover in a smooth heathered linen-look weave, saturated rust orange (#D47231), plain edge, no grid, no crinkle. Flat empty covers, not pillows, no filling. Seamless warm off-white paper backdrop (about #F0E7DB) sweeping from wall to floor in one even tone, no horizon line, no texture. One large soft key light from the upper left, gentle fill from the right, one soft contact shadow falling to the lower right; no glow, no rim light, no ring around the product. Three-quarter view from the front-left, the camera about 30 degrees above the floor, long lens; the product centred, filling about 80 percent of the square frame, nothing cropped. Premium interior catalogue photograph, photorealistic, true-to-life texture and colour, neutral white balance. No props, no plants, no people, no text, no logos: only the product exactly as described.",
+   "verdict": "NOT USED: failed the unit gate (covers drawn as pillows; one floral cover for a pair); no matte bought"
+  },
+  {
+   "key": "med-m0med-fix1-studio-cushions-set-C-r4-20261208",
+   "model": "flux-2 1K t2i 1:1",
+   "tokens": 250,
+   "input": "none (text only)",
+   "seed": "not seedable (flux-2)",
+   "prompt": "Studio product photograph of a cushion set: a 150 x 200 cm crinkled cotton muslin throw in warm white (#EEE8DD) with a short fringe, folded into a neat flat rectangle with one corner turned back; on it two empty washed-cotton covers lying flat and thin like folded napkins, each shifted 3-5 cm so every edge shows: a 50 x 50 in earthy terracotta orange (#A65633) and a 30 x 50 in khaki olive-brown moss (#614C2B), both with a 1.5 cm frayed self-edge; resting on top, one 50 x 50 cushion with its insert in a heathered greyish denim-blue linen-look weave (#444B5F), gently full. Seamless warm off-white paper backdrop (about #F0E7DB) sweeping from wall to floor in one even tone, no horizon line, no texture. One large soft key light from the upper left, gentle fill from the right, one soft contact shadow falling to the lower right; no glow, no rim light, no ring around the product. Three-quarter view from the front-left, the camera about 30 degrees above the floor, long lens; the product centred, filling about 80 percent of the square frame, nothing cropped. Premium interior catalogue photograph, photorealistic, true-to-life texture and colour, neutral white balance. No props, no plants, no people, no text, no logos: only the product exactly as described.",
+   "verdict": "NOT USED: failed the unit gate (covers drawn as pillows); no matte bought"
+  }
+ ],
+ "spend": {
+  "this_round": 1150,
+  "mediterranean": 4700,
+  "cap": 5710
+ }
+}
