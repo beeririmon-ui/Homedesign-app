@@ -8,7 +8,7 @@ split, so every layer, shadow and light cut from them carries the fix (the M0-J 
         M2  the niche interior (seg 39, products and LED lines left out), hero AND plate: smoked oak (C* x0.62, h -> 62, L above 42 compressed)
         M5  the grey towel 10+ L* below the natural one, neutral-warm (a* +2, b* +1); the towel masks trimmed to the linen (L* > 28)
   D1-J  M1  the fixed furniture to lit light oak (C* x1.3, h +7, L +3) and the lanterns' pool on the table top and the runner
-        M4  the rug stand-ins warm: b* +6.5 / +2.5, never below 0.5
+        M4  the rug stand-ins warm: b* +4.5 / +2.0, never below 0.5
         B1  the up-light above the (projected) block tamed as in D2-J
   D1-J's three vase states (s7, v2, v3) get the same D1 grading (deterministic, position and masks only).
   python3.12 -I -B fix1_prep_dj.py <scratch dj folder> <repo dj folder>"""
@@ -122,7 +122,7 @@ def d1_grade(a8, M, lamp_box, rec):
     l = tolab(a8)
     l[..., 0] += 12.0 * g * top + 0.15 * l[..., 0] * g * M["table-runner"]
     a8 = torgb(l)
-    for k, db in (("dining-rug", 6.5), ("kitchen-runner", 2.5)):
+    for k, db in (("dining-rug", 4.5), ("kitchen-runner", 2.0)):
         l = tolab(a8)
         m = M[k]
         l[..., 2] = np.where(m, np.maximum(l[..., 2] + db, 0.5), l[..., 2])
@@ -224,8 +224,8 @@ def main(work, repo):
     for src, dst in (("hd1j-s7.png", "hd1j-fix1.png"), ("hd1j-v2.png", "hd1j-v2-fix1.png"), ("hd1j-v3.png", "hd1j-v3-fix1.png")):
         a8 = np.asarray(Image.open(os.path.join(ret, src)).convert("RGB")).copy()
         Image.fromarray(d1_grade(a8, M1l, lamp1, rec)).save(os.path.join(ret, dst))
-    json.dump(rec, open(os.path.join(sp, "fix1-prep.json"), "w"), indent=1)
-    print(json.dumps(rec))
+    json.dump(rec, open(os.path.join(sp, "fix1-prep.json"), "w"), indent=1, default=float)
+    print(json.dumps(rec, default=float))
 
 
 if __name__ == "__main__":
