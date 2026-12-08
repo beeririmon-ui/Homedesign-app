@@ -5,8 +5,9 @@ The room-wheel method (.claude/skills/room-wheel ch. 3), for a frame that has no
  1. Z = the stack without the default cushions layer (set A) and its shadow: what the option sits on;
  2. the edit (an in-context nano edit of the bench crop of the final public stack) is registered to the crop (SIFT + RANSAC affine)
     and tone-fitted per channel on the pixels it left alone, then placed on the canvas;
- 3. the option's product = edit over Z where it differs (dE00-ish Lab distance > 14) inside the slot's zone, cleaned and filled; a soft
-    1 px alpha edge; its shadow = the edit's luminance over Z's, darker only, within 40 px (multiply);
+ 3. the option's product = edit over Z where it differs (dE00-ish Lab distance > 14) inside the slot's zone, cleaned and filled, with
+    the wall's shadow-like pixels (darker than Z with the same chroma) kept out of it; a soft 1 px alpha edge; its shadow = the edit's
+    luminance over Z's, darker only, over the default's shadow region (split's cushion-region.npy) and its own 90 px (multiply);
  4. sizes: each cushion against the clay silhouette at its card size (the 50 square = 193 x 178 px, a 45 square x0.9, the 30 x 50 lumbar
     204 x 118), refit as one group affine about the seat line when off by more than 5 %;
  5. RND2: the option instead of the default changes nothing outside the union of their regions; the composite is written for the sheet.
@@ -94,17 +95,28 @@ def main(mdir, work, *sets):
         # throw too (a beige blanket on the beige mattress barely differs from Z)
         zx0, zy0, zx1, zy1 = ZONE
         sub = np.ascontiguousarray(np.clip(Ecan[zy0:zy1, zx0:zx1], 0, 255).astype(np.uint8))
-        d = D[zy0:zy1, zx0:zx1]
+        # the seeds by chroma (and by getting lighter), not by getting darker: the edit's own deep, warm shadow beside the florals
+        # (L 32-50 against Z's 72, b* +7) is not the option; a Lab distance with L in it made it product (a 50 px wedge of wall)
+        lE_, lZ_ = SP.lab(Ecan / 255), SP.lab(Z.astype(np.float32) / 255)
+        Dseed = 1.4 * np.hypot(lE_[..., 1] - lZ_[..., 1], lE_[..., 2] - lZ_[..., 2]) + np.maximum(lE_[..., 0] - lZ_[..., 0], 0)
+        d = Dseed[zy0:zy1, zx0:zx1]
         gm = np.full(d.shape, cv2.GC_PR_BGD, np.uint8)
         gm[d < 6] = cv2.GC_BGD
         gm[d >= 12] = cv2.GC_PR_FGD
         gm[d >= 24] = cv2.GC_FGD
         athrow = dil((defL[..., 3] > 127) & (np.arange(w)[None, :] > 1960), 3)[zy0:zy1, zx0:zx1]
         gm[athrow & (gm != cv2.GC_FGD)] = cv2.GC_PR_FGD
+        # the wall's shadow is not the option: darker than Z with Z's chroma (left of the throw end) is background, whatever its dE
+        lE, lZ = SP.lab(Ecan / 255), SP.lab(Z.astype(np.float32) / 255)
+        shadowlike = ((lZ[..., 0] - lE[..., 0]) > 2) & (np.abs(lZ[..., 1] - lE[..., 1]) < 3.5) & (np.abs(lZ[..., 2] - lE[..., 2]) < 3.5) \
+            & (np.arange(w)[None, :] < 1960)
+        shadowlike = cv2.morphologyEx(shadowlike.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)).astype(bool)
+        gm[shadowlike[zy0:zy1, zx0:zx1]] = cv2.GC_BGD
         bgm, fgm = np.zeros((1, 65), np.float64), np.zeros((1, 65), np.float64)
         cv2.grabCut(sub, gm, None, bgm, fgm, 6, cv2.GC_INIT_WITH_MASK)
         prod = np.zeros((h, w), np.uint8)
         prod[zy0:zy1, zx0:zx1] = ((gm == cv2.GC_FGD) | (gm == cv2.GC_PR_FGD)).astype(np.uint8)
+        prod[shadowlike] = 0
         prod = cv2.morphologyEx(prod, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
         prod = cv2.morphologyEx(prod, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
         n, lb, st, _ = cv2.connectedComponentsWithStats(prod)
@@ -124,15 +136,20 @@ def main(mdir, work, *sets):
         Ye = cv2.GaussianBlur(Ecan.mean(-1), (0, 0), 2.5)
         Yz = cv2.GaussianBlur(Z.astype(np.float32).mean(-1), (0, 0), 2.5)
         r = np.clip(Ye / np.maximum(Yz, 1), 0.25, 1.0)
-        near = dil(prod, 90) & ~prod & zone
-        dd = cv2.distanceTransform((~prod).astype(np.uint8), cv2.DIST_L2, 5)
-        fade = np.clip((90 - dd) / 30.0, 0, 1)                     # the last 30 px fade to no shadow (no step at the radius)
-        r = np.where(r > 0.96, 1.0, r)
-        sh = np.where(near, 1.0 - (1.0 - r) * fade, 1.0).astype(np.float32)
-        # the refits to the card (the clay silhouettes: a 45 square 174 px, a 50 square 193, the lumbar 204)
-        sh_hole = dil(prod, 7)
-        sh8 = np.rint(np.clip(sh, 0, 1) * 255).astype(np.uint8)
-        shi = cv2.inpaint(sh8, sh_hole.astype(np.uint8) * 255, 9, cv2.INPAINT_TELEA).astype(np.float32) / 255
+        tol = lambda v: np.minimum(1.0, v / 0.975)   # a continuous 2.5 % tolerance (a hard 0.96 / 0.985 cut drew stepped outlines)
+        r = tol(r)
+        # the region the default's shadow owns in the slot (split_m0med.py: within 90 px of set A, in the zone, no fade) plus this
+        # option's own 90 px: Z has no cushion shadow anywhere in it, so the option's shadow is the edit over Z there at full strength;
+        # beyond the default's region it fades over its last 20 px toward the zone's inside only (outside the zone the frame is the
+        # default's own, unchanged)
+        creg = np.load(os.path.join(work, "cushion-region.npy"))
+        near = (creg | (dil(prod, 90) & zone)) & ~prod
+        inner = near | prod | ~zone
+        fadeN = np.clip(cv2.distanceTransform(inner.astype(np.uint8), cv2.DIST_L2, 5) / 20.0, 0, 1)
+        fadeN[creg] = 1.0                       # never inside the default's region: Z has no cushion shadow there (a faded rim
+                                                # left a thin light crack along the region's edge)
+        sh = np.where(near, 1.0 - (1.0 - r) * fadeN, 1.0).astype(np.float32)
+        shi = sh.copy()
         refits = []
         La = np.dstack([Ecan / 255.0, a]).astype(np.float32)
         for part, sx, sy in REFIT.get(name, []):
@@ -159,15 +176,19 @@ def main(mdir, work, *sets):
                 a_new = wa + rest_a * (1 - wa)
                 rgb_new = (wrgb * wa[..., None] + La[..., :3] * rest_a[..., None] * (1 - wa[..., None])) / np.maximum(a_new[..., None], 1e-4)
             La = np.dstack([np.clip(rgb_new, 0, 1), np.clip(a_new, 0, 1)]).astype(np.float32)
-            rim = dil(pm, 4) & ~pm
-            sp_ = np.where(rim, np.clip(Ye / np.maximum(Yz, 1), 0.2, 1.0), np.where(near, sh, 1.0)).astype(np.float32)
+            # the shadow around the group moves with it: the whole field (with a 25 px band of the edit over Z at the old edge) is
+            # scaled about the same point, used as is within 40 px of the new group and blended back to the field over the next 30 px
+            # (Telea in the old silhouette left a flat block with a jagged, stepped outline)
+            rim = dil(pm, 25) & ~pm
+            sp_ = np.where(rim, tol(np.clip(Ye / np.maximum(Yz, 1), 0.2, 1.0)), np.where(near, sh, 1.0)).astype(np.float32)
             sw = 1.0 - SP.warp((1.0 - sp_).astype(np.float32), A, cv2.INTER_LINEAR)
-            shi = np.minimum(shi, sw)
+            dn = cv2.distanceTransform((~(wa > 0.5)).astype(np.uint8), cv2.DIST_L2, 5)
+            wb = np.clip((dn - 40.0) / 30.0, 0, 1)
+            shi = sw * (1 - wb) + shi * wb
             refits.append(dict(part=part, scale=[sx, sy], anchor=[round(anc[0], 1), round(anc[1], 1)],
                                bbox_before=[int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]))
         if refits:
             sh = np.where(zone, shi, 1.0).astype(np.float32)
-            sh = np.where(sh > 0.96, 1.0, sh)
             a = La[..., 3]
             Ecan = La[..., :3] * 255
         L8 = np.dstack([np.clip(np.rint(Ecan), 0, 255).astype(np.uint8), np.rint(a * 255).astype(np.uint8)])

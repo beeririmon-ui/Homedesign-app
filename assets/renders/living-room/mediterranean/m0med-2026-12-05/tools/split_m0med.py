@@ -6,10 +6,14 @@
     SKU is a white lime slip; the hero drew beige stoneware), shading and texture kept; the right sconce's upward glow is not taken
     into its light layer (the brief: light downward only).
  2. the base: the plate (P-MED, registered to the hero) relit to the hero's light at 40 px on room pixels away from the products and the
-    lamps' reach (ratio 0.35..2.0). The brief (ch. 7): the base in the site is the clean plate, not the hero minus products. The unlit
-    plate itself is the empty-room state of the tour (the sun is in it; the lamps are products).
+    lamps' reach (ratio 0.35..2.0), with RINGS kept out of the support (the trio 22 px: PR1, it is off on the public site; the cushions
+    80 px: the wheel), so their cast shadows go to their own multiply layers and the wall under them is clean; deep inside a big hole
+    (40 px support under 1e-3: the pendant's) the 160 px ratio takes over. The brief (ch. 7): the base in the site is the clean plate,
+    not the hero minus products. The unlit plate is the empty-room state of the tour (the sun is in it; the lamps are products).
  3. every product = the hero's pixels in its mask, a soft 1 px alpha edge, straight alpha; its shadow = hero over base where darker,
-    within its radius, owned by distance (multiply). The fixed furniture (mattress + table) is its own layer at z 40, its shadow at 34.
+    within its radius, owned by distance (multiply), and pixel by pixel in the 3 px ring next to it. Inside the cushions' slot zone the
+    cushions own every pixel within 90 px that the furniture or the gauze would own (cushion-region.npy, read by slot_m0med.py). The
+    fixed furniture (mattress + table) is its own layer at z 40, its shadow at 34.
  4. each lamp's SCREEN layer = hero over base where brighter, within its reach.
  5. the refits to the card (brief ch. 11.4: no code scaling beyond 3% without a clean fill; here the fill is the plate itself, which
     the layer reveals, so no ring of the hero's old background is carried): every refit part is cut WITHOUT room fringe, scaled about
@@ -44,6 +48,7 @@ RADIUS = {"curtains": 30, "framed-art": 26, "accent-sconces": 22, "wall-decor": 
           "candle-holders": 34, "bowl": 34, "pendant": 20}
 LAMP_REACH = {"pendant": 230, "accent-sconces": 190}
 FRAME_RING = 22
+CUSHION_ZONE = (1290, 900, 2245, 1350)          # = slot_m0med.ZONE (the edits' zone inside the bench crop)
 # the rings kept out of the relight's support, each inside its product's shadow radius, so that product's cast shadow goes to its own
 # multiply layer and never into the base: the trio (OFF on the public site, PR1) and the cushions (the wheel: every set must sit on a
 # clean wall; with the hero's set-A shadow in the support, the hole under set A was a dark blot that B and C could not lift)
@@ -202,6 +207,21 @@ def main(hero_p, plate_p, masks_p, out, work):
     niche_dark = nbox & ~wd & (Dn > 12)
     niche_dark = cv2.morphologyEx(niche_dark.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)).astype(bool) & nbox & ~wd
     M["wall-decor"] = wd | niche_dark
+    # the iron (the rack and the candle plates): the brief (ch. 6) reads it as iron, L 10-22 with detail, never crushed to black; the
+    # hero crushed a third of it under L 5. A smooth toe on L only, below L 18 (L + 9 (1 - L/18)^2: 0 -> 9, 10 -> 11.8, 18 -> 18,
+    # monotonic), on the two products' own pixels; a and b kept
+    for k_ in ("magazine-holder", "candle-holders"):
+        m_ = M[k_]
+        Lab_ = lab(H8.astype(np.float32) / 255)
+        L0 = Lab_[..., 0]
+        sel = m_ & (L0 < 18)
+        before = float(np.percentile(L0[m_], 5))
+        Lab_[..., 0] = np.where(sel, L0 + 9.0 * (1.0 - L0 / 18.0) ** 2, L0)
+        rgb_ = np.clip(cv2.cvtColor(Lab_.astype(np.float32), cv2.COLOR_Lab2RGB), 0, 1)
+        H8 = np.where(sel[..., None], np.clip(np.rint(rgb_ * 255), 0, 255).astype(np.uint8), H8)
+        after = float(np.percentile(lab(H8.astype(np.float32) / 255)[..., 0][m_], 5))
+        fixes[f"{k_} iron toe"] = dict(px=int(sel.sum()), L_p05_before=round(before, 1), L_p05_after=round(after, 1),
+                                        rule="brief ch. 6: iron L 10-22 with detail, not crushed to black")
     fixes["wall-decor niche interior"] = dict(px=int(niche_dark.sum()), why="the hero drew the niche a little wider than the plate; its "
                                               "interior next to the vessels rides with their layer so the plate's lit jamb never shows beside them")
     # the parts of the refits
@@ -260,6 +280,17 @@ def main(hero_p, plate_p, masks_p, out, work):
     stack = np.stack([np.where((dist[k] <= RADIUS[k]) & ~M[k], dist[k] / RADIUS[k], 9.0) for k, _ in ORDER])
     owner, owned = np.argmin(stack, 0), stack.min(0) < 9.0
     fade = lambda k: np.clip(1.0 - (dist[k] / RADIUS[k] - 0.75) / 0.25, 0, 1)
+    # the cushions are the wheel: inside the slot's zone, every pixel within their radius that the furniture or the gauze would own is
+    # the cushions' (no fade), so no part of set A's cast shadow is left in a layer that stays when B or C is shown (it read as a hard
+    # ghost shadow beside the option). slot_m0med.py reads this region and gives each option its own shadow over all of it.
+    names = [k for k, _ in ORDER]
+    ci = names.index("cushions")
+    zoneC = np.zeros((h, w), bool)
+    zoneC[CUSHION_ZONE[1]:CUSHION_ZONE[3], CUSHION_ZONE[0]:CUSHION_ZONE[2]] = True
+    creg = (dist["cushions"] <= RADIUS["cushions"]) & ~anyp & zoneC & owned & np.isin(owner, [ci, names.index("fixed-furniture"),
+                                                                                                   names.index("sofa-cover")])
+    owner = np.where(creg, ci, owner)
+    np.save(os.path.join(work, "cushion-region.npy"), creg)
     # the furniture's shadow on the rug: rug luminance over the rug's own large-scale field (as M0-J)
     rug, fur = M["rug"], M["fixed-furniture"]
     Yh = (lin(H) @ np.float32([0.2126, 0.7152, 0.0722]))
@@ -292,6 +323,8 @@ def main(hero_p, plate_p, masks_p, out, work):
         sh = np.ones((h, w, 3), np.float32)
         own = owned & (owner == i) & room
         f = fade(k)[..., None]
+        if k == "cushions":
+            f = np.where(creg[..., None], 1.0, f)
         sh[own] = (1 - f[own]) + f[own] * dmul[own]
         # the 3 px ring next to the product (out of the ratio's support): the hero over the base pixel by pixel, darker only, so the
         # contact shadow reaches the product's edge (with the cushions' ring the base is the clean wall there, and a ring left at 1 read
@@ -352,7 +385,9 @@ def main(hero_p, plate_p, masks_p, out, work):
         Si = np.where(hole[..., None], cv2.GaussianBlur(Si, (0, 0), 2.0), Si)
         near_p = dil(pm, RADIUS[slot])
         Sp = np.where(near_p[..., None], S, 1.0)
-        rim = dil(pm, 4) & ~pm                  # the contact line the room mask left out: the hero over the base there, moved with the part
+        # the contact line the room mask left out: the hero over the base there, moved with the part. For the cushion group a 25 px band
+        # (the strip the smaller group uncovers is up to 20 px wide; Telea alone left a flat light block and a light patch at the seat)
+        rim = dil(pm, 25 if slot == "cushions" else 4) & ~pm & ~(anyp & ~M[slot])
         Sp = np.where(rim[..., None], np.minimum(Sp, np.clip(H / np.maximum(B, 1e-3), 0.2, 1.0)), Sp)
         Sw = 1.0 - warp((1.0 - Sp).astype(np.float32), A, cv2.INTER_LINEAR)
         SHD[slot] = np.clip(np.minimum(Si, Sw), 0, 1)

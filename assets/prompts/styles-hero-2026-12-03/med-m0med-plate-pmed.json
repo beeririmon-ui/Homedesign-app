@@ -1,0 +1,64 @@
+{
+ "asset_id": "mediterranean-living-room-m0med-plate-PMED",
+ "date": "2026-12-05",
+ "brief": "briefs/scene-mediterranean-living-room-2026-12-05.md",
+ "decision": "FB53 (2026-12-05): the Mediterranean hero now, inside FB41; FB54: planter = Mashtela wide-lip 42, the woven pendant as briefed (not yet on sale), bowl 99, rug = FB43 stand-in",
+ "author": "render-agent",
+ "seed": "not exposed by var2 for seedream-5-pro / nano-banana-2 / flux-2: each job is pinned by its idempotency key, input, references and prompt",
+ "supplier_images": "none in any call: the mirrored gate ed7 (ours), our passed studio stills and text only",
+ "jobs": [
+  {
+   "key": "med-m0med-pmed-r1-20261205",
+   "date": "2026-12-05",
+   "style": "mediterranean",
+   "room": "living",
+   "frame": "M0-MED plate P-MED",
+   "slot": null,
+   "stage": "1 plate",
+   "model": "seedream-5-pro 2K i2i (aspect auto)",
+   "priced_tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-05, with both refs)",
+   "why": "brief ch. 11.1: the plate P-MED, the empty room at 17:00 with the sun blade; image 1 the clay plate guide (camera), image 2 the mirrored gate (the look), image 3 its window crop; no supplier image",
+   "input": "guide-plate 60a883fd (sha256 29b303cc3af2a40c) + gate mirrored 02b33687 (de7b9cd52073c85d) + gate window c1a38a6d (51f2488cc0d3d86d)",
+   "prompt_file": "scratch m0-med/prompts/pmed.txt (sha256 b2ab4d3bc9489997)",
+   "forecast": "Mediterranean 0 spent + 650 + plan 650+1200+800+960 = 4260, +25% = 5325 of 5710",
+   "state": "completed",
+   "tokens": 650,
+   "pid": "e57bcaf9-cf24-450c-aeb4-8d2888d279f3",
+   "task_id": "a4a202e1a2dd7fa3d43857b622b381a9",
+   "share": "https://www.var2.ai/image/e57bcaf9-cf24-450c-aeb4-8d2888d279f3",
+   "tokens_spent_reported": 650,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/seedream5p-a4a202e1a2dd7fa3d43857b622b381a9-0-1796467046673-3274e2eb.png",
+   "created_at": "2026-12-05T10:35:25Z",
+   "verdict": "USED: P-MED, first send; the camera kept (ECC on edges to the clay plate guide: centre shift +0.3/-3.3 px, scale 0.9995); the arched window niche, the folded olive shutters with leaf shadows, the grove, beams and reeds, cotto, the bench and mattress, the niche and the table as drawn; the blade on the floor and the bench front; the sea line barely seen",
+   "inputs": {
+    "image_url": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/60a883fd-0bc0-4972-8d16-55f6cec921f2.png",
+    "image_refs": [
+     "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/02b33687-4b69-4dfb-b5dc-dbe0af2aaadd.jpg",
+     "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/c1a38a6d-0d8f-4125-b1ae-a011fcef56d2.jpg"
+    ]
+   },
+   "local_inputs": {
+    "60a883fd": "clay/guide-plate.png (tools/guide_m0med.py)",
+    "02b33687": "gate-ref-mirrored.png (JPEG q93)",
+    "c1a38a6d": "gate-ref-mirrored.png, its window crop"
+   }
+  }
+ ],
+ "prompt_files": {
+  "pmed": "assets/prompts/styles-hero-2026-12-03/med-m0med-pmed.txt"
+ },
+ "model": "seedream-5-pro",
+ "settings": {
+  "type": "image-to-image",
+  "resolution": "2K",
+  "aspect_ratio": "auto"
+ },
+ "outputs": [
+  "assets/renders/living-room/mediterranean/m0med-2026-12-05/plate-PMED-unlit.png (registered to the hero, finished: the empty-room state)",
+  "assets/renders/living-room/mediterranean/m0med-2026-12-05/plate-PMED.png (the same relit to the hero light at 40 px: the base of the stack)"
+ ],
+ "raw": [
+  "raw/pmed-r1.jpg"
+ ]
+}

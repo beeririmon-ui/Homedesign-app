@@ -1,0 +1,203 @@
+{
+ "asset_id": "mediterranean-living-room-m0med-hero-HMED",
+ "date": "2026-12-05",
+ "brief": "briefs/scene-mediterranean-living-room-2026-12-05.md",
+ "decision": "FB53 (2026-12-05): the Mediterranean hero now, inside FB41; FB54: planter = Mashtela wide-lip 42, the woven pendant as briefed (not yet on sale), bowl 99, rug = FB43 stand-in",
+ "author": "render-agent",
+ "seed": "not exposed by var2 for seedream-5-pro / nano-banana-2 / flux-2: each job is pinned by its idempotency key, input, references and prompt",
+ "supplier_images": "none in any call: the mirrored gate ed7 (ours), our passed studio stills and text only",
+ "jobs": [
+  {
+   "key": "med-m0med-hmed-r1-20261205",
+   "date": "2026-12-05",
+   "style": "mediterranean",
+   "room": "living",
+   "frame": "M0-MED hero H-MED",
+   "slot": null,
+   "stage": "2 hero",
+   "model": "seedream-5-pro 2K i2i (aspect auto)",
+   "priced_tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-05, with 4 refs)",
+   "why": "brief ch. 11.2: the hero H-MED, every default product in the one 17:00 light on the plate; image 1 the hero input (P-MED + the clay products at their places), image 2 the mirrored gate (look), images 3-5 our passed studio stills (the travertine pair, the S-fold curtain, the iron plates); every other product by text only (no supplier image)",
+   "input": "hmed-input 54cfc0e8 (f65c3089774d785c) + gate mirrored 02b33687 + stills fe22f49e (sconce), 2943f0ff (curtain), 47f9c290 (candle plates)",
+   "prompt_file": "scratch m0-med/prompts/hmed.txt (sha256 0a9bd0e29cf3706b)",
+   "forecast": "Mediterranean 650 spent + 650 + plan 1200+800+960 = 4260, +25% on the rest = 4913 of 5710",
+   "state": "completed",
+   "tokens": 650,
+   "pid": "782712e0-2859-4a77-a327-fe647738b611",
+   "task_id": "a2af1e6f3264b11bbfdaa775abc573fc",
+   "share": "https://www.var2.ai/image/782712e0-2859-4a77-a327-fe647738b611",
+   "tokens_spent_reported": 650,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/seedream5p-a2af1e6f3264b11bbfdaa775abc573fc-0-1796467447723-9f5cc94a.png",
+   "created_at": "2026-12-05T10:41:08Z",
+   "verdict": "USED: H-MED, first send; the camera and the room kept; the frames (blank), the travertine pair (too big, about +35-42%, and the right one lights upward: code), the curtain stack, the cushions set A, the gauze, the runner, the bowl with figs, the rack and the rug as briefed; to fix: the amphora (bare terracotta, +34% tall), the planter (a handled urn, not the Mashtela pot), the pendant (an open bell, not the dense flat-topped dome), the niche vessels (beige stoneware, not lime-washed: code), an extra dish with a third candle and a board instead of the tray, the flax throw too dark",
+   "inputs": {
+    "image_url": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/54cfc0e8-1655-4d40-9c13-b22363c8e296.png",
+    "image_refs": [
+     "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/02b33687-4b69-4dfb-b5dc-dbe0af2aaadd.jpg",
+     "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/fe22f49e-5b9f-4cab-b19b-a21a27fc6c50.jpg",
+     "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/2943f0ff-2ffa-4b02-8a82-7ba8d74b8804.jpg",
+     "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/47f9c290-3881-4e74-a792-1537b72d92ae.jpg"
+    ]
+   },
+   "local_inputs": {
+    "54cfc0e8": "raw/hmed-input.jpg (tools/hero_input_m0med.py: P-MED with the clay products at their places)",
+    "02b33687": "gate-ref-mirrored.png (JPEG q93)",
+    "fe22f49e": "assets/renders/wheel-studio/warm-modern/living-room/accent-sconces/accent-sconces-aliexpress-travertine-cylinder-walnut-choice.png",
+    "2943f0ff": "assets/renders/wheel-studio/warm-modern/living-room/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+    "47f9c290": "assets/renders/wheel-studio/warm-modern/dining/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2.png"
+   }
+  },
+  {
+   "key": "med-m0med-eleft-r1-20261205",
+   "date": "2026-12-05",
+   "style": "mediterranean",
+   "room": "living",
+   "frame": "M0-MED hero, left crop (sill and corner)",
+   "slot": "vase, planter",
+   "stage": "3 group edits",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "priced_tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-05)",
+   "why": "brief ch. 11.3 E3 (part): the amphora 12K121 drawn bare terracotta and 34% too tall (white lime slip on the SKU, 28 cm); the planter drawn as a handled olive urn about 45 x 60 (FB54: the Mashtela pot 42 x 38, wide rolled rim, no handles); one paired edit on one crop, text only",
+   "input": "crop ca41ecf6 (canvas 330,756,1386,1350; sha256 cdf2fc29b0c8a984)",
+   "prompt_file": "scratch m0-med/prompts/eleft.txt (sha256 d95b47c8a183241e)",
+   "forecast": "Mediterranean 2050 spent or sent + 1200 (3 edits) + 150 rmbg + 800 (cushions) = 4200, +25% on the rest = 4738 of 5710",
+   "state": "completed",
+   "tokens": 400,
+   "pid": "0babfe5c-1f5d-4db1-9c58-a0c0959377df",
+   "task_id": "ac7a6ae6fc3cec4acc3ed3831bbcbd5e",
+   "share": "https://www.var2.ai/image/0babfe5c-1f5d-4db1-9c58-a0c0959377df",
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-ac7a6ae6fc3cec4acc3ed3831bbcbd5e-0-1796467835266-1700c02f.jpg",
+   "created_at": "2026-12-05T10:50:05Z",
+   "verdict": "USED: the amphora in white lime slip with loop handles and the Mashtela-type wide-rim pot under the same olive; pasted as two zones (SIFT 824 inliers, 0.68 px); both still drawn too big (amphora x1.27, pot x1.41): refit in code on the layers (0.79, 0.72), the plate under them",
+   "inputs": {
+    "image_url": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/ca41ecf6-c65e-40b9-b6d6-f69f672f52af.jpg"
+   },
+   "local_inputs": {
+    "ca41ecf6": "the hero H-MED crop x 330-1386, y 756-1350"
+   }
+  },
+  {
+   "key": "med-m0med-epend-r1-20261205",
+   "date": "2026-12-05",
+   "style": "mediterranean",
+   "room": "living",
+   "frame": "M0-MED hero, pendant crop",
+   "slot": "pendant",
+   "stage": "3 group edits",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "priced_tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-05)",
+   "why": "the M0-J lesson of the wrong model: the hero drew a round-topped bell in an open lattice with the bulb as a hot point; the SKU is a flat-topped dense diagonal weave with binding bands; text only, same size and hanging point",
+   "input": "crop 27237c78 (canvas 1218,150,1794,474; sha256 9c17bd7b4a9e4738)",
+   "prompt_file": "scratch m0-med/prompts/epend.txt (sha256 8ee3222499895d42)",
+   "forecast": "as above",
+   "state": "completed",
+   "tokens": 400,
+   "pid": "05495a0b-a4f2-48b5-98be-f354998e0e0a",
+   "task_id": "22c6ac96cfcbfc0a957d0db52c9a2a41",
+   "share": "https://www.var2.ai/image/05495a0b-a4f2-48b5-98be-f354998e0e0a",
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-22c6ac96cfcbfc0a957d0db52c9a2a41-0-1796467838433-05903f38.jpg",
+   "created_at": "2026-12-05T10:50:12Z",
+   "verdict": "USED: a dense honey dome with a binding band, no bulb seen, same size (242 px against the clay 237); the SKU diagonal swirl reads weak and the top is only a little flattened (low); zone pasted (19 inliers, 0.29 px; seams checked at x2)",
+   "inputs": {
+    "image_url": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/27237c78-47ee-4145-a24b-96fe4b3d14bd.jpg"
+   },
+   "local_inputs": {
+    "27237c78": "the hero crop x 1218-1794, y 150-474"
+   }
+  },
+  {
+   "key": "med-m0med-e12-r1-20261205",
+   "date": "2026-12-05",
+   "style": "mediterranean",
+   "room": "living",
+   "frame": "M0-MED hero, table and bench crop",
+   "slot": "tray, candle-holders, bowl, cushions (flax throw)",
+   "stage": "3 group edits",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "priced_tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-05)",
+   "why": "brief ch. 11.3 E1 + E2 as one paired edit: remove the extra wooden dish with a third candle on the runner, the acacia pebble tray 30 x 20 under both plates (drawn as a small board under one), the flax-brown throw lighter (drawn chocolate, the SKU L* 56); text only",
+   "input": "crop eae865c0 (canvas 1150,900,2270,1530; sha256 1b899a14f4dfd09d)",
+   "prompt_file": "scratch m0-med/prompts/e12.txt (sha256 6a4003a0d617d307)",
+   "forecast": "as above",
+   "state": "completed",
+   "tokens": 400,
+   "pid": "cc4c9aa4-55bc-476f-a343-c1f0fdaa9295",
+   "task_id": "d4dfcb6206ca3b94e75cfd1c10c51779",
+   "share": "https://www.var2.ai/image/cc4c9aa4-55bc-476f-a343-c1f0fdaa9295",
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-d4dfcb6206ca3b94e75cfd1c10c51779-0-1796467842480-36176109.jpg",
+   "created_at": "2026-12-05T10:50:17Z",
+   "verdict": "USED: the extra dish and third candle removed, an acacia tray under both plates, the flax throw light taupe; zone pasted (399 inliers, 0.79 px); the tray still x1.33: refit in code (0.76) with the table filled by mirroring along the planks",
+   "inputs": {
+    "image_url": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/eae865c0-2644-494f-9c9f-61d6551cae13.jpg"
+   },
+   "local_inputs": {
+    "eae865c0": "the hero crop x 1150-2270, y 900-1530"
+   }
+  },
+  {
+   "key": "med-m0med-seg-hmed-20261205",
+   "date": "2026-12-05",
+   "style": "mediterranean",
+   "room": "living",
+   "frame": "M0-MED edited hero (hero-c)",
+   "slot": null,
+   "stage": "6 masks (segment map)",
+   "model": "grok-imagine-image-2 segment-map",
+   "priced_tokens": 250,
+   "priced": "var2_estimate_cost 250 (generic grok row); var2_list_models and the M0-J run: segment-map is free (tokens_spent 0)",
+   "why": "the product masks of the edited hero for the split (as M0-J masks_m0j.py)",
+   "input": "hero-c ef855331 (sha256 0e3f1adc931e4897)",
+   "state": "completed",
+   "tokens": 0,
+   "segment_map_id": "46977336-921c-4ff2-a079-123152d34ec3",
+   "tokens_spent_reported": 0,
+   "verdict": "USED: 64 segments (no sconces, planter, rack: cut from the hero against the plate); the first send timed out at the client, resent with the same idempotency key, billed 0",
+   "inputs": {
+    "image_url": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/ef855331-c26a-4f7b-a2a7-506e992eeed7.png"
+   },
+   "local_inputs": {
+    "ef855331": "the edited hero (hero-c, before the code fixes)"
+   }
+  }
+ ],
+ "prompt_files": {
+  "hmed": "assets/prompts/styles-hero-2026-12-03/med-m0med-hmed.txt",
+  "eleft": "assets/prompts/styles-hero-2026-12-03/med-m0med-eleft.txt",
+  "epend": "assets/prompts/styles-hero-2026-12-03/med-m0med-epend.txt",
+  "e12": "assets/prompts/styles-hero-2026-12-03/med-m0med-e12.txt"
+ },
+ "model": "seedream-5-pro (H-MED), nano-banana-2 (E-left, E-pend, E12), grok-imagine-image-2 segment map (0)",
+ "settings": {
+  "hmed": {
+   "type": "image-to-image",
+   "resolution": "2K",
+   "aspect_ratio": "auto"
+  },
+  "edits": {
+   "type": "image-to-image",
+   "resolution": "2K",
+   "aspect_ratio": "16:9"
+  },
+  "seg": {
+   "type": "segment-map"
+  }
+ },
+ "outputs": [
+  "assets/renders/living-room/mediterranean/m0med-2026-12-05/hero-HMED.png (after the three zone-pasted edits and the code fixes)",
+  "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/, shadows/, light/ (split_m0med.py)",
+  "assets/renders/living-room/mediterranean/m0med-2026-12-05/default-frame-m0med.png, default-frame-m0med-internal.png"
+ ],
+ "raw": [
+  "raw/hmed-r1.jpg",
+  "raw/eleft-r1.jpg",
+  "raw/epend-r1.jpg",
+  "raw/e12-r1.jpg"
+ ]
+}
