@@ -168,9 +168,11 @@ def run(work, repo, refit_d2=None, refit_d1=None, post=None, dump=None):
     lamp2 = tuple(rm["e3d_block"])
     beside2 = np.zeros((h, w), bool)
     beside2[lamp2[1] + 2:lamp2[3] - 2] = True
-    row2 = dil(seg2["i27"], 2) | (dil(sq, 4) & beside2)        # the counter top; the old square's rows beside the block
     blk2b = boxmask((h, w), lamp2)
-    col2 = (dil(blk2b, 10) | dil(sq, 4)) & ~beside2            # above and below the block (its cones), the square's top rows too
+    leftof = boxmask((h, w), (0, 0, lamp2[0] - 6, h))
+    row2 = dil(seg2["i27"], 2) | (dil(sq, 4) & (beside2 | leftof))   # the counter top; the old square left of the block, by rows
+    col2 = dil(blk2b, 10) & ~beside2 & ~leftof                  # straight above and below the block (its cones)
+    holes2 |= dil(M2o["open-shelf-ceramics"], 8)                # the hero drew a lit rim round the jar: out of the light field
     # pass 1, D2-J: the home of the boards, the stone block and the moon jar
     S2a = SD.split_ms("D2-J", H2, P2, M2, holes=holes2, rowfill=row2, lamp_box=lamp2, shadow_holes=shz2, colfill=col2)
     S2a["masks"] = M2
@@ -324,6 +326,16 @@ def scale_maps(shape, c, sx, sy, box):
     return mx, my
 
 
+def close_gap(sh, sil, r=5):
+    """after a warp the old 'no shadow at the edge' ring moves out with the object: the ring between the silhouette and r px
+    takes the darkest shadow within r px (a min filter), so the shadow meets the object"""
+    ring = dil(sil, r) & ~sil
+    mn = cv2.erode(sh.astype(np.float32), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1)))
+    out = sh.copy()
+    out[ring] = np.minimum(sh[ring], mn[ring])
+    return out
+
+
 def comps(m, min_px=60):
     n, l, st, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8))
     out = [l == i for i in range(1, n) if st[i, 4] >= min_px]
@@ -387,7 +399,7 @@ def refit_holders(S, R, work, targets=((86, 47), (53, 45))):
         rec[f"holder_{i}"] = dict(old_body_px=[int(bw), round(bh, 1)], scale_xy=[round(sx, 3), round(sy, 3)], foot=[round(cx, 1), fy],
                                   cup_drop_px=round(dy, 1), new_body_wh=[int(max(nb[y].sum() for y in nbh)), int(nbh.max() - nbh.min() + 1)],
                                   taper_px=int(taper.sum()))
-    shn = remap_shadow(sh, mxs, mys)
+    shn = close_gap(remap_shadow(sh, mxs, mys), newm)
     new[new[..., 3] <= 0.002] = 0
     set_layer(S, k, q8(new), q8(shn))
     rec["vacated_px"] = int((M & ~newm).sum())
@@ -427,7 +439,7 @@ def refit_boards(S, R, work, sx=1.25, sy=1.19):
     nf = (cv2.remap(front.astype(np.float32), mx, my, cv2.INTER_LINEAR) > 0.5) & boxmask((h, w), bx)
     shs = remap_shadow(sh, mx, my)
     shn = np.minimum(sh, np.where(boxmask((h, w), (bx[0] - 30, bx[1] - 30, bx[2] + 30, bx[3] + 30))[..., None], shs, 1.0))
-    shn = np.where(nf[..., None], 1.0, shn)
+    shn = np.where(nf[..., None], 1.0, close_gap(shn, M | nf))
     new[new[..., 3] <= 0.002] = 0
     set_layer(S, k, q8(new), q8(shn))
     nm = M | nf
@@ -514,10 +526,9 @@ def refit_jar(S, R, Himg, tw=0.41, top_scale=0.91, foot_frac=0.48, ink_p95=35.0)
     Lc = l[..., 0][core]
     rec = dict(p95_before=round(float(np.percentile(Lc, 95)), 1), mean_before=round(float(Lc.mean()), 1))
     tt = np.clip((yy - y_top) / Hh, 0, 1)
-    wv = np.clip((0.55 - tt) / 0.43, 0, 1)
-    wv = wv * wv * (3 - 2 * wv)
+    wv = np.exp(-0.5 * ((tt - 0.17) / 0.065) ** 2)                 # the shoulder's top, facing the block above it
     hwr = np.interp(np.clip(yy - y_top, 0, Hh - 1), np.arange(Hh), hw_n)
-    wh = 1 - 0.55 * np.clip(np.abs(xx - axis) / np.maximum(hwr, 1), 0, 1) ** 2
+    wh = np.clip(1 - np.abs(xx - axis) / np.maximum(hwr, 1), 0, 1) ** 0.7
     wgt = wv * wh * nm
     if np.percentile(Lc, 95) < ink_p95:
         for kk in np.linspace(1, 60, 236):
@@ -534,11 +545,11 @@ def refit_jar(S, R, Himg, tw=0.41, top_scale=0.91, foot_frac=0.48, ink_p95=35.0)
         q[..., 1:] += 128
         rgb = np.where(nm[..., None], f32(cv2.cvtColor(np.clip(q, 0, 255).astype(np.uint8), cv2.COLOR_Lab2RGB)), rgb)
         l3 = lab(q8(rgb))[..., 0][core]
-        rec.update(sheen_lift=round(float(kk), 1), p95_after=round(float(np.percentile(l3, 95)), 1), mean_after=round(float(l3.mean()), 1))
+        rec.update(sheen_lift=round(float(kk), 1), sheen_area_share=round(float((wgt[core] > 0.5).mean()), 3), p95_after=round(float(np.percentile(l3, 95)), 1), mean_after=round(float(l3.mean()), 1))
     new = np.dstack([rgb, a])
     new = np.where(region[..., None], new, rgba)
     shn = np.where(region[..., None], remap_shadow(sh, mx, my), sh)
-    shn = np.where(nm[..., None], 1.0, shn)
+    shn = np.where(nm[..., None], 1.0, close_gap(shn, nm))
     new[new[..., 3] <= 0.002] = 0
     set_layer(S, k, q8(new), q8(shn))
     nys = np.nonzero(nm.any(1))[0]
@@ -583,7 +594,7 @@ def refit_bowls(S, R, sx=0.85, sy=0.80):
     zone = dil(M, 34)
     new = np.where(zone[..., None], np.dstack([rgb, a]), rgba)
     shn = np.where(zone[..., None], remap_shadow(sh, mxs, mys), sh)
-    shn = np.where(nm[..., None], 1.0, shn)
+    shn = np.where(nm[..., None], 1.0, close_gap(shn, nm))
     new[new[..., 3] <= 0.002] = 0
     set_layer(S, k, q8(new), q8(shn))
     for i, p in enumerate(comps(nm)):
@@ -608,7 +619,7 @@ def refit_mug_shadow(S, R, M2o, prep):
     rad = SD.RADIUS[k]
     f = np.clip(1.0 - (d / rad - 0.75) / 0.25, 0, 1)[..., None]
     others = np.any([m for kk, m in S["masks"].items() if kk != k], 0)
-    own = (d <= rad) & ~old & ~dil(others, 2)
+    own = (d <= rad) & ~old & ~others
     sh_old = np.ones((h, w, 3), np.float32)
     sh_old[own] = (1 - f[own]) + f[own] * dmul[own]
     sh_old = np.where(S["scr"].sum(-1, keepdims=True) > 0, np.maximum(sh_old, 1.0), sh_old)
@@ -629,7 +640,7 @@ def refit_mug_shadow(S, R, M2o, prep):
         mx = np.where(below, xx + (cx + (xx - cx) / 0.67 - xx) * fb, mx)
     shn = remap_shadow(sh_old, mx.astype(np.float32), my.astype(np.float32))
     nm = S["masks"][k]
-    shn = np.where(nm[..., None], 1.0, shn)
+    shn = np.where(nm[..., None], 1.0, close_gap(shn, nm))
     set_layer(S, k, L[1], q8(shn))
     return dict(shadow_px=int((shn < 0.995).any(-1).sum()), method="the old mugs' shadow warped with fix1_prep's cone map")
 
@@ -663,7 +674,7 @@ for _i, (_x0, _x1) in enumerate(((3.98, 4.42), (4.78, 5.22))):
 GRID = 0.0015
 
 
-def face_pixels(cam, W, H, shift, face, ids_plate):
+def face_pixels(cam, W, H, shift, face, ids_plate, relax=0.0, allowed=None):
     """the hero pixels where the clay's empty room shows this face (the face plane hit inside its extent, the plate ids agreeing),
     and each pixel's face coordinates (a, b) in metres"""
     pid, o, ea, eb, La, Lb, _ = FACES[face]
@@ -678,11 +689,15 @@ def face_pixels(cam, W, H, shift, face, ids_plate):
     Pw = O + t[..., None] * D
     a = (Pw - o) @ ea
     b = (Pw - o) @ eb
-    ok = (t > 0) & (a >= 0) & (a <= La) & (b >= 0) & (b <= Lb)
-    ok &= ids_plate == pid
+    ok = (t > 0) & (a >= -relax) & (a <= La + relax) & (b >= -relax) & (b <= Lb + relax)
+    if ids_plate is not None:
+        ok &= ids_plate == pid
     M = np.float32([[1, 0, dx], [0, 1, dy]])
     sh = lambda arr, fl=cv2.INTER_NEAREST: cv2.warpAffine(arr, M, (W, H), flags=fl, borderValue=0)
-    return sh(ok.astype(np.uint8)) > 0, sh(a.astype(np.float32), cv2.INTER_LINEAR), sh(b.astype(np.float32), cv2.INTER_LINEAR)
+    fm = sh(ok.astype(np.uint8)) > 0
+    if allowed is not None:
+        fm &= allowed
+    return fm, sh(np.clip(a, 0, La).astype(np.float32), cv2.INTER_LINEAR), sh(np.clip(b, 0, Lb).astype(np.float32), cv2.INTER_LINEAR)
 
 
 def fill_1d(tex, vis, axis):
@@ -758,7 +773,7 @@ def lowpass_fill(tex, vis, sig=18):
     return out
 
 
-def complete_faces(img, cam, shift, faces, ff_vis, hidden, ids_plate, rec, table_tex=None):
+def complete_faces(img, cam, shift, faces, ff_vis, hidden, ids_plate, rec, table_tex=None, relax=0.0):
     """every face in `faces`: its hidden pixels (hidden by a product above, the face seen in the clay's empty room) rebuilt from
     the face's own visible texture: unwrapped, filled along the grain axis (mirror), brightness interpolated, rewrapped"""
     H_, W_ = img.shape[:2]
@@ -766,8 +781,8 @@ def complete_faces(img, cam, shift, faces, ff_vis, hidden, ids_plate, rec, table
     fill = np.zeros((H_, W_), bool)
     tex_keep = {}
     for face in faces:
-        fm, a, b = face_pixels(cam, W_, H_, shift, face, ids_plate)
-        tgt = fm & hidden
+        fm, a, b = face_pixels(cam, W_, H_, shift, face, ids_plate, relax=relax, allowed=hidden & ~fill)
+        tgt = fm
         if not tgt.any():
             continue
         tex, vis = unwrap(img, cam, W_, H_, shift, face, ff_vis)
@@ -835,9 +850,23 @@ def d1_ff_grade(a8, ff, runner, rec=None):
     return FP.torgb(l)
 
 
+def row_class(classes, hidden, box, sampling=(10.0, 1.0)):
+    """each hidden pixel takes the class of the nearest seen pixel, the distance counted mostly along its row: what stands behind a
+    vertical object continues from its left and its right"""
+    from scipy import ndimage
+    x0, y0, x1, y1 = box
+    ds = [ndimage.distance_transform_edt(~m[y0:y1, x0:x1], sampling=sampling) for m in classes]
+    out = np.full(hidden.shape, -1, np.int32)
+    out[y0:y1, x0:x1] = np.argmin(np.stack(ds), 0)
+    out[~hidden] = -1
+    return out
+
+
 def complete_d1(S, R, rec):
     """M1a: D1-J's fixed furniture (table top, chair rails and posts, bench top) and the table runner, rebuilt under the products
-    above them from their own grain, in the ungraded hero (fix1_prep's furniture grade then applied to the new pixels)"""
+    above them from their own grain, in the ungraded hero (fix1_prep's furniture grade then applied to the new pixels). What stands
+    behind each hidden pixel: the clay's geometry (the table top under the runner, the bench top under the pad) and, round the
+    vertical objects (holders, vase), the seen class to its left and right along the row"""
     cam = C.CAMS["D1-J"]
     Hu = R["H1u"]
     h, w = Hu.shape[:2]
@@ -846,28 +875,45 @@ def complete_d1(S, R, rec):
     ids_p = np.asarray(Image.open(os.path.join(MK.CLAY, "ids16-plate-d1j.png"))).astype(np.int32)
     ids_h = MK.clay_ids("d1j").astype(np.int32)
     ff = M["fixed-furniture"]
-    above_ff = np.any([Mh[k] | M[k] for k in M if MK.Z[k] > MK.Z["fixed-furniture"] and k in Mh], 0)
-    sft = best_shift(ff, ids_h, [30, 31, 32])
-    rec["ff_shift_vs_clay"] = sft
-    shift = (sft[1], sft[2])
-    vis = ero(ff, 2) & ~dil(above_ff, 2)
-    C.build()
-    faces = [f for f in FACES if f != "runner"]
-    img = f32(Hu)
-    out, fill, tk = complete_faces(img, cam, shift, ["table-top"], vis, above_ff & ~ff, ids_p, rec)
-    out, fill2, _ = complete_faces(out, cam, shift, [f for f in faces if f != "table-top"], vis | fill, above_ff & ~ff & ~fill, ids_p, rec,
-                                   table_tex=tk.get("table-top"))
-    fill |= fill2
-    # the runner: its own texture along its length, under the vase, the sprig and the holders (the old holders' footprint too)
     run = Mh["table-runner"]
-    above_run = np.any([Mh[k] | M[k] for k in M if MK.Z[k] > MK.Z["table-runner"] and k in Mh], 0)
+    hi_ff = [k for k in M if MK.Z[k] > MK.Z["fixed-furniture"] and k in Mh]
+    above_ff = np.any([Mh[k] | M[k] for k in hi_ff], 0) & ~ff
+    above_run = np.any([Mh[k] | M[k] for k in M if MK.Z[k] > MK.Z["table-runner"] and k in Mh], 0) & ~run
+    anyobj = np.any([Mh[k] | M[k] for k in M if k in Mh], 0)
+    seen_ff = ff & ~above_ff
+    seen_run = run & ~above_run
+    seen_bg = ~anyobj
+    ys, xs = np.nonzero(above_ff)
+    box = (max(xs.min() - 120, 0), max(ys.min() - 60, 0), min(xs.max() + 120, w), min(ys.max() + 60, h))
+    cls = row_class([seen_ff, seen_run, seen_bg], above_ff | above_run, box)
+    sft = best_shift(ff, ids_h, [30, 31, 32])
     rsft = best_shift(run, ids_h, [55])
-    rec["runner_shift_vs_clay"] = rsft
-    ids_run = ids_p.copy()
-    ids_run[C_render_face_ids(cam, w, h, "runner")] = 55
-    out_r, fill_r, _ = complete_faces(f32(R["H1"]), cam, (rsft[1], rsft[2]), ["runner"], ero(run, 2) & ~dil(above_run, 2),
-                                      above_run & ~run, ids_run, rec)
-    # grade the new furniture pixels as fix1_prep graded the furniture (the runner was filled from the graded hero)
+    rec["ff_shift_vs_clay"], rec["runner_shift_vs_clay"] = sft, rsft
+    shift, rshift = (sft[1], sft[2]), (rsft[1], rsft[2])
+    C.build()
+    rface, _, _ = face_pixels(cam, w, h, rshift, "runner", None, relax=0.0)
+    # the furniture behind: the table top under the runner (clay), anything whose row neighbours are furniture or runner, the
+    # bench top under the pad (clay)
+    ff_tgt = above_ff & (rface | (cls == 0) | (cls == 1))
+    vis = ero(ff, 2) & ~dil(above_ff, 2)
+    img = f32(Hu)
+    out, fill, tk = complete_faces(img, cam, shift, ["table-top"], vis, ff_tgt, None, rec, relax=0.03)
+    chairs = [f for f in FACES if f.startswith("chair")]
+    out, f2, _ = complete_faces(out, cam, shift, chairs, vis | fill, ff_tgt & ~fill, None, rec, relax=0.02)
+    fill |= f2
+    out, f3, _ = complete_faces(out, cam, shift, ["bench-top"], vis | fill, above_ff & ~fill, ids_p, rec, table_tex=tk.get("table-top"))
+    fill |= f3
+    rest = ff_tgt & ~fill
+    if rest.any():                                               # what no face claims: inpainted from the furniture round it
+        o8 = q8(out)
+        o8 = cv2.inpaint(o8, (rest | (~ff & ~fill & dil(rest, 6))).astype(np.uint8), 4, cv2.INPAINT_TELEA)
+        out[rest] = f32(o8)[rest]
+        fill |= rest
+    rec["inpainted_px"] = int(rest.sum())
+    # the runner under the vase, the sprig and the holders (old and new footprints): its own texture along its length
+    run_tgt = above_run & (rface | (cls == 1))
+    out_r, fill_r, _ = complete_faces(f32(R["H1"]), cam, rshift, ["runner"], ero(run, 2) & ~dil(above_run, 2), run_tgt, None, rec, relax=0.02)
+    rec["runner_rest_px"] = int((run_tgt & ~fill_r).sum())
     o8 = q8(out)
     g8 = d1_ff_grade(o8, fill, np.zeros_like(fill))
     return g8, fill, q8(out_r), fill_r

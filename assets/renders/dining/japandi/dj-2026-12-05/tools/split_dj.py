@@ -556,7 +556,8 @@ def tame_up_ratio(R, P, box, room, cap=0.6, reach=1.5):
     yy = np.arange(h, dtype=np.float32)[:, None]
     t = np.clip((y0 - yy) / (reach * bh), 0, 1)
     f = g * (1 - t * t * (3 - 2 * t))
-    f = np.where(yy < y0 - 1, f, 1.0).astype(np.float32)
+    r = np.clip((yy - y0) / 10.0, 0, 1)                            # beside the block (its dark sides): back to 1 over 10 rows
+    f = np.where(yy < y0, f, g + (1 - g) * r * r * (3 - 2 * r)).astype(np.float32)
     zone = np.zeros((h, w), np.float32)
     zone[:y0 + 2, zx0:zx1] = 1
     zf = cv2.GaussianBlur(zone, (0, 0), sigmaX=25.0, sigmaY=6.0)[..., None]
@@ -647,7 +648,7 @@ def split_ms(fr, H8, P8, M, window=None, inject=None, exclude=None, holes=None, 
         if k in ("dining-rug", "kitchen-runner"):
             rgb = np.where(M[k][..., None], H / np.maximum(srug_s[..., None], 1e-3), H)
         sh = np.ones((h, w, 3), np.float32)
-        own = owned & (owner == i) & room
+        own = owned & (owner == i) & ~anyp & ~excl                # up to the silhouette: no unshadowed gap at the edge
         f = fade(k)[..., None]
         sh[own] = (1 - f[own]) + f[own] * dmul[own]
         sh = np.where(scr.sum(-1, keepdims=True) > 0, np.maximum(sh, 1.0), sh)

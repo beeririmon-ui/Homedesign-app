@@ -77,3 +77,63 @@ Also the two existing set-of-2 SKUs from the pricing sheet (12000059652334994 an
 3. **Realistic expectation:** the lava pair and the corrugated bowl probably have no 40% alternative at the market price, so the owner's choices in the pricing sheet (exception, "not for sale yet", or swap to a selection alternative) remain the likely outcome for those two.
 
 Sources (public web search results only): https://www.aliexpress.us/item/3256809823700316.html , https://www.aliexpress.us/item/3256805019849154.html , https://www.aliexpress.us/item/3256811738156900.html , https://www.aliexpress.us/item/3256801742096998.html , https://www.aliexpress.us/item/3256811675810389.html , https://www.aliexpress.us/item/3256809738772805.html , https://www.aliexpress.us/item/3256805488731123.html , https://www.aliexpress.us/item/3256806009199404.html , https://www.theevergood.com/products/pumice-taper-holders-set-of-2 , https://www.sklum.com/uk/buy-wall-lamps/202965-wall-lamp-o15-cm-in-travertine-and-davise-wood.html
+
+## CJ (coordinator run with Bash, 2026-12-08)
+
+**How:** only `python3.12 scripts/sourcing/cj_source.py` (`search`, `product`, `options`, `freight`, `check`), one call per 1.6 s, run id `fb55-cj-2026-12-08`. 40 API calls: 18 searches, 14 products and 8 freight quotes (1,120 points; `check` and `options` make no call). No `source`, `source-status` or `source-batch`. Photos were NOT viewed (no image tool in this run): every fit note below is from the API text (names, variants, sizes, weights, cartons) and earlier cards. The designer checks the photos before anything enters the room (FB55).
+
+**Economics:** the studio formula (`site/shared/src/pricing.ts`, `unitEconomics` and `recommendedRetailIls`, run with tsx on `DEFAULT_SETTINGS`: 3.3, VAT 18%, card 2% + ₪1.2, returns 8%, packaging 0). Freight is CJPacket Eub (tracked, 12–50 days) unless stated; a pair is one parcel by the studio's combined parcel (`shipForQtyCents`). "Market" is the price used for the caps above. No price was written to `data/economics/products.json`.
+
+**Result:** 2 products have a CJ alternative at about 40% or more at the market price (kitchen-sconce, bowl), 1 reaches 40% only at ₪109 (tea-towel, linen), and 2 have none (candle-holders, bench-pad). An existing card also passes for the tea towels (cotton waffle, 47.9% at ₪80).
+
+### 1. candle-holders (D1, pair; market ₪310; landed cap ₪130; slot rule "פחם חובה בכל וריאציה")
+| Rank | pid / vid | Item | Price | IL freight, days | Landed | Margin at ₪310 | Fit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| – | 1784198394320265216 / A 1784198394412539904 + B 1784198394483843072 | "Retro Ins Cave Stone Candle Holder", Yellow Cave Stone Type A + Type B (also Rosso Lepanto red) | $12.44 + $10.78 | A: $14.67, 12–50 (pair parcel $25.62) | ₪161.2 | 27.8% | **Fails:** honey travertine, not charcoal; heights not stated; under 40% |
+| – | 1781965542203596800 / 1781965542291677184 ×2 (card `candle-holders-cj-travertine-pedestal`) | Travertine pillar holder 7×11 | $9.12 ×2 | $13.66 (quote of 2026-10, not re-sent), pair $23.60 | ₪138.1 | 36.6% | **Fails:** pillar, not taper; honey, not charcoal |
+
+Opened and not fit: 1423564324382838784 (a 15×9×19.5 vase), 1614846356055666688 (a 12×12×3.5 spiral plate), 2610070405391627100 (limestone blocks 12×7×5 and 9×7×5 for block candles), 1623840884070559744 (a plastic mould). Searches: "lava stone candle holder", "volcanic stone candlestick", "basalt taper candle holder", "black ceramic taper candle holder", "black stone candlestick". CJ has no lava, basalt or black-stone taper pair; "lava" hits are bracelets and beads, "cave stone" is travertine.
+**Best: none found.**
+
+### 2. bench-pad (D1, 130×35×5; market ₪290; landed cap ₪122; envelope 135–140 × 30–35 × 3–5)
+| Rank | pid / vid | Item | Price | IL freight, days | Landed | Margin at ₪290 | Fit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| – | 2123872900035694594 (and the 2033808…, 2123753…, 2123612… "Bench Cushion(s)" family) | "Bench Cushion (Only seat cushion)" | $75.23–$159.97 | not quoted | ₪248 before freight | −11.9% before freight | **Fails on cost alone** |
+| – | 2412030809121622200 (card `bench-pad-cj-tufted-long-cushion-khaki-120`) | Tufted long cushion, khaki, 120×50×8 | $6.30 | $24.53 (quote of 2026-10) | ₪101.7 | 47.8% | **Fails on form:** buttons and tufting, outside the envelope; the Bible and the brief want a sharp box edge with no buttons |
+
+Also rejected earlier: 2512170224521611600 (180×50 outdoor). Searches: "long bench seat cushion", "linen bench cushion pad", "custom size window seat cushion". The custom-size AE leads above (3256809823700316 and family) are the only route left; they wait for the AE token.
+**Best: none found.**
+
+### 3. bowl (D1, about 23; market ₪84–139; landed cap ₪57.7 at ₪139; envelope d 20–26, h 5–11)
+| Rank | pid / vid | Item | Price | IL freight, days | Landed | Margin at ₪139 (₪119) | Fit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1690916058045100032 / 1690916058095431680 (`CJCJ182168902BY`) | "Japanese Ceramic Bamboo Hat Salad Bowl", Rust Point White, 9 in (22.9), 650 ml, porcelain | $4.66 | $12.61, 12–50 (Liquid Line 9–23: $30.30, a loss) | ₪57.0 | **40.3%** (31.9%); 40% price ₪139 | Wide, shallow, speckled white: Bible 5 "קערה שטוחה". **Deviates from the brief:** no corrugated rings and a glazed rim. Height not stated. Black (ink) and marble-grey options. **Card written:** `data/products/dining/bowl/bowl-cj-rust-dot-white-bamboo-hat-bowl-23.json` |
+| 2 | 2610300822501616800 / 2610300822501618401 (`CJCJ353941902BY`) | "Original Earthenware … Ribbed Large Bowl", 7.8 in (19.8), "natural clay color" | $3.69 | $12.36, 12–50 | ₪53.0 | 43.7% (35.9%) | Ribbed, like the brief, but 19.8 (the envelope starts at 20; the brief wants 23), a deeper soup bowl, and the clay colour is probably brown, not oat-cream. listedNum 1. **No card:** photo check first |
+
+Opened and not fit: 1613485196014268416 (grey ripple bowl, carton 17×17, about 15 cm), 2408220946121611400 (lotus tea bowl). Searches: "ribbed ceramic fruit bowl", "stoneware serving bowl ripple", "corrugated ceramic bowl", "ripple ceramic salad bowl", "Japanese stoneware large shallow bowl".
+**Best: #1, 40.3% at ₪139.**
+
+### 4. kitchen-sconce (D2, stone 16; market ₪294–399; landed cap ₪167.9 at ₪399; envelope h 15–28)
+| Rank | pid / vid | Item | Price | IL freight, days | Landed | Margin at ₪399 (₪349) | Fit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2509290740271629700 / 2509290740281620400 (`CJYD254545505EV`) | "Japanese-style Creative Yellow Cave Stone LED Wall Lamp", Type B Indoor: travertine block 8×8×16, up/down, LED 9W, 220V | $14.97 | $22.00, 12–50 (re-quoted, unchanged; To Door 11–18: $37.69, 37.9%) | ₪122.0 | **53.2%** (48.0%); 40% price ₪299 | The brief's form exactly (block 8×8×16, honey travertine, light from the end faces; this one also lights up). Designer score on the living card: japandi 7.5. **CE not stated** (blocker for sale, S2B); hardwired. **Card written** (copy, `mirror_of` the living card): `data/products/dining/kitchen-sconce/kitchen-sconce-cj-travertine-block-updown-8x16.json` |
+| 2 | 2612080839371628400 / 2612080839371629300 (`CJYD379804801AZ`) | "Japanese Wabi-sabi Style Cave Stone Wall Lamp", listed today, 1.0 kg, carton 38×15×15 | $12.03 | $16.59, 12–50 | ₪94.5 | 61.4% (57.3%) | Size and form not stated (the carton suggests a longer piece); CE not stated. **No card:** photos first |
+| 3 | 2509290740271629700 / 2509290740281620100 (card `wall-sconce-cj-travertine-cube-updown-12`) | Type A Indoor cube 12×12×12 | $13.86 | $28.32 (quote of 2026-10) | ₪139.2 | 48.1% | A cube, not the 16 block; CE not stated |
+
+Opened and not fit: 2611050722531630400 (Huangdong stone with a glass shade and a wood arm; glass is out, Bible 9.3). The other cave-stone lamps in the results were already seen or rejected in earlier rounds (registry). Searches: "travertine wall lamp", "natural stone wall sconce", "cave stone wall lamp".
+**Best: #1, 53.2% at ₪399 (needs CE evidence before any sale).**
+
+### 5. tea-towel (D2, set of 2; market ₪80 for a cotton-linen pair, up to ~₪100; landed cap ₪32.7–41)
+| Rank | pid / vid | Item | Price | IL freight, days | Landed | Margin at ₪80 / ₪100 | Fit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1441631961343987712 / 2610140741121626800 (`CJJT129882423WD`, Raw hemp 2PCS); grey 2611120323081619008 (`CJJT129882424XC`, Fog gray 2PCS) | "Linen Hanging Napkin Cloth Tea Towel", 35×55 with a loop, sold as 1, 2 or 3 in 14 colours | $6.26 per 2 | $6.59, 12–50 (both vids) | ₪42.4 | 25.3% / 38.2%; **40% from ₪109** (42.4%) | The best Bible fit: linen, raw natural plus a warm grey, plain. 35 vs 38 wide (−8%), a corner loop, and blues in the option list (only the in-room SKU is set). **Card written:** `data/products/dining/tea-towel/tea-towel-cj-linen-hanging-towel-35x55-raw-hemp-2pc.json` |
+| 2 | 2412080948421613600 / 2412080948421617000 (`CJYD223761715OL`, card `tea-towel-cj-waffle-cotton-beige-45x65-pair`) | Cotton waffle 45×65, Beige 2pcs | $2.24 per 2 | $5.98, 12–50 (re-quoted, unchanged) | ₪27.1 | **47.9%** / 56.2% | Passes 40% at ₪80. Cotton waffle, not linen; the 2-pack is beige only (the grey would be two singles, Dark or Light Gray, $1.22 each). Existing card, no new one |
+| 3 | EFC857EF-3FD6-404F-9DBC-71525C1D8D70 / A6BBD9B1-CEF1-4264-B549-B367B9C1A5A7 (Beige 2pcs) | "Cotton Home Kitchen Plain Fabric Tea Towel", 100% cotton, Beige, Light Grey, Dark Grey or Khaki 2pcs | $2.06 per 2 | $5.98 (quote of 2026-10) | ₪26.5 | 48.8% at ₪80 | Plain cotton; the size is not stated ("square"). Not re-opened, no card |
+
+Opened and not fit: 2406170400421607300 (plain waffle, $1.00, size not stated), 2605080208481638300 (printed animals). Seen earlier and not re-opened: 1396647705073291264 (cotton-linen 60×45, $3.87 each: ₪25.5 per pair before freight, so it cannot pass at ₪80). Searches: "linen tea towel", "cotton linen kitchen towel".
+**Best: #2 by margin (47.9% at ₪80, existing card); #1 by fit (40% only from ₪109).**
+
+### For the coordinator
+- **Three new cards,** all `candidate`, marked FB55 in the name and notes, with no `style_scores`: the bowl, the linen towel, and the kitchen-sconce copy. Per FB55 they go to the designer before any room or price.
+- **The registry** still has the bowl and towel pids as `seen` (this run did not use `mark`). The sconce pid already has `card`.
+- **Supplier files written by the tool:** `data/sources/cj/<pid>.json` for the 14 products opened and the freight quotes, `data/sources/cj/queries/` for the searches, and `last_seen` in `data/sources/seen.json`.
