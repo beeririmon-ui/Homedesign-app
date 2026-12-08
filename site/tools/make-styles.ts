@@ -63,7 +63,20 @@ const namesHe = read<{ names_he: Record<string, string> }>(repoPath('data/catalo
 /** MOCK20 (FB53): the rooms each style beside the tour style has live (tools/make-tour-rooms.ts), the house's room → its frames */
 type StyleRooms = { styles: Record<string, { rooms: Record<string, string[]> }>; frames: Record<string, TourFileShape> };
 type TourFileShape = {
-  slots: { fixed?: boolean; options: { product_id: string | null; studio?: { src: string; sprite?: number[]; sheet?: number[] } | null }[] }[];
+  slots: {
+    id: string;
+    name_he: string;
+    fixed?: boolean;
+    public?: false;
+    sale?: { state: string } | null;
+    options: {
+      product_id: string | null;
+      name_he?: string | null;
+      price_agorot?: number | null;
+      available?: boolean;
+      studio?: { src: string; sprite?: number[]; sheet?: number[] } | null;
+    }[];
+  }[];
 };
 const STYLE_ROOMS = join(GENERATED, 'tour.styles.json');
 const styleRooms: StyleRooms = existsSync(STYLE_ROOMS) ? read<StyleRooms>(STYLE_ROOMS) : { styles: {}, frames: {} };
@@ -126,8 +139,26 @@ for (const id of cfg.order) {
       }
     }
   }
+  // FB56: a style without a frame that passed QA whose living room is live in the tour (the Japandi M0-J): its look is
+  // that room's products as the tour sells them (its names, its prices, its "בקרוב"), not the October catalog's picks,
+  // which named products the room does not have and priced none of them. The internal build's own slots (PR1) are not.
+  const liveId = id !== cfg.tour && !frames.length ? styleRooms.styles[id]?.rooms[cfg.room]?.[0] : undefined;
+  const liveFrame = liveId ? styleRooms.frames[liveId] : undefined;
+  for (const sl of liveFrame?.slots ?? []) {
+    const o = sl.options[0];
+    if (sl.fixed || sl.public === false || !o) continue;
+    const key = o.product_id ?? `${liveId}:${sl.id}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const priced = !sl.sale && !!o.price_agorot && !!o.available;
+    look.push({
+      name_he: o.name_he ?? sl.name_he,
+      price_he: priced ? `₪ ${(o.price_agorot! / 100).toLocaleString('en-US')}` : null,
+      status: sl.sale?.state === 'soon' ? 'soon' : priced ? 'available' : o.product_id ? 'unavailable' : 'unpriced',
+    });
+  }
   // a style without a frame that passed QA: its catalog's picks of the living room, by name (no price the shop has not set)
-  if (id !== cfg.tour && !frames.length) {
+  if (id !== cfg.tour && !frames.length && !liveFrame) {
     const cat = repoPath(`data/catalog/${id}-2026-10-12.json`);
     if (existsSync(cat)) {
       const room = read<{ rooms: Record<string, { slots: Record<string, { picks: { card_id: string }[] }> }> }>(cat).rooms[cfg.room];

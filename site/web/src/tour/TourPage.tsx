@@ -313,11 +313,10 @@ const stripFiles = (r: TourData): string[] => [
       }),
   ),
 ];
-/** PRE1: a product the shop has and cannot sell now says so; a card the shop does not have yet is "עוד לא במכירה".
- *  MOCK6: a product the safety rule holds says why first ("לא במכירה", "לא במכירה לחדר ילדים", "ממתין לתקן EN 71") */
-const OUT_HE = 'המלאי אינו זמין כעת';
-const priceHe = (s: TourSlot, o: TourOption): string =>
-  saleLine(s) ?? (o.set ? '' : !o.product_id ? NOT_FOR_SALE_HE : o.price_agorot && o.available ? formatIls(o.price_agorot) : OUT_HE);
+/** MOCK6: a product the safety rule holds says why first ("לא במכירה", "לא במכירה לחדר ילדים", "ממתין לתקן EN 71").
+ *  FB56: what the visitor reads in a product's price place: the safety rule's or the placeholder's line, its price, or
+ *  one clear state for everything without a price (no card, no price yet, not sold now): "עוד לא במכירה", never a blank */
+const priceHe = (s: TourSlot, o: TourOption): string => saleLine(s) ?? (o.price_agorot && o.available ? formatIls(o.price_agorot) : NOT_FOR_SALE_HE);
 const nameHe = (s: TourSlot, o: TourOption): string => o.name_he ?? s.name_he;
 /** the slot as the wheel reads it: its options by name; the price and the way to the product are the panel's */
 const wheelSlot = (s: TourSlot): CatalogSlot =>
@@ -387,7 +386,7 @@ function wheelHouse(s: TourSlot, leave?: Leave): House {
         );
       return (
         <p class="specs tour-info" key={pos}>
-          {o.price_agorot && o.available ? <Price agorot={o.price_agorot} provisional={o.price_provisional} /> : o.set ? null : <span>{priceHe(s, o)}</span>}
+          {o.price_agorot && o.available ? <Price agorot={o.price_agorot} provisional={o.price_provisional} /> : <span data-unpriced="">{priceHe(s, o)}</span>}
           {o.contents_he ? <span class="tour-contents">{o.contents_he}</span> : null}
           {page ? (
             <a href={page} onClick={() => leave?.(pos, o.product_id)}>
@@ -3259,7 +3258,8 @@ export function TourPage() {
                       </span>
                     </span>
                     <span class="nm">{x.name_he}</span>
-                    <span class="pr">{x.price_he ?? (x.status === 'unavailable' ? OUT_HE : 'המחיר עוד לא נקבע')}</span>
+                    {/* FB56: the tour's one state for a product without a price */}
+                    <span class="pr">{x.price_he ?? (x.status === 'soon' ? 'בקרוב' : NOT_FOR_SALE_HE)}</span>
                   </li>
                 ))}
               </ul>
@@ -3658,8 +3658,11 @@ export function TourPage() {
                       ) : null
                     ) : o.price_agorot && o.available ? (
                       <Price agorot={o.price_agorot} provisional={o.price_provisional} />
-                    ) : o.product_id ? (
-                      <span class="small muted">{OUT_HE}</span>
+                    ) : o.name_he ? (
+                      // FB56: a product without a price says so (its name line says it where it has no name)
+                      <span class="small muted" data-unpriced="">
+                        {NOT_FOR_SALE_HE}
+                      </span>
                     ) : null}
                   </span>
                 </div>

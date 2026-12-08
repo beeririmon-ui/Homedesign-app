@@ -88,7 +88,8 @@ test.describe('FB45: the product page with options and sizes', () => {
 
     // back to the room: the same frame, the throw's choice kept, at rest
     await page.getByRole('button', { name: 'חזרה לחדר' }).click();
-    await expect(page).toHaveURL(/\/tour\/$/);
+    // FB56: the tour's address names where the visitor is (`?style=…&room=…`) once they land
+    await expect(page).toHaveURL(/\/tour\/(\?.*)?$/);
     await ready(page);
     await atRest(page);
     expect(await page.evaluate(() => [window.__hdTourState!.room, window.__hdTour!.selection['throw']])).toEqual(['master', 2]);

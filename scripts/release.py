@@ -70,7 +70,8 @@ PUBLISH_FILES, PUBLISH_BYTES, VERSION_FILES = 255, 64 * 1024 * 1024, 511
 LATER = re.compile(r"^media/tour/route/leg(?:[2-9]|\d\d+)\.")  # the heavy route legs go in the last publish
 
 # ---------- the tests ----------
-E2E_SPECS = ["e2e/mock13.spec.ts", "e2e/mock7.spec.ts", "e2e/pdp.spec.ts"]  # FB45: the product page, from the tour and back
+E2E_SPECS = ["e2e/mock13.spec.ts", "e2e/mock7.spec.ts", "e2e/pdp.spec.ts",  # FB45: the product page, from the tour and back
+             "e2e/fb56.spec.ts"]  # FB56: the chosen style holds through every way in and out of the tour
 KNOWN_FLAKES = [  # status/backlog-low.md: a failure here is reported as known, never as a pass or a block
     {"id": "MOCK11-L1", "file": "mock7.spec.ts", "title": re.compile(r"^FB20, the 3D wheel: the throw on a ring"),
      "why": "the reveal in the 3D wheel counts too few frames on a loaded machine (2026-11-27)"},

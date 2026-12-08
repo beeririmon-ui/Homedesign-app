@@ -148,11 +148,12 @@ def counter_cut(rgba, ids_obj, name):
     ys, xs = np.nonzero(core)
     out = rgba.copy()
     cut = np.zeros(a.shape, bool)
+    cols = np.nonzero(ids_obj.any(0))[0]
     for x in range(xs.min() - 3, xs.max() + 4):
         col = np.nonzero(ids_obj[:, x])[0]
-        if not len(col):
-            cut[:, x] = a[:, x] > 0
-            continue
+        if not len(col):                                          # beside the clay silhouette: the nearest clay column's foot
+            xn = cols[np.argmin(np.abs(cols - x))]
+            col = np.nonzero(ids_obj[:, xn])[0]
         cut[col.max() + 1:, x] = True
     rec = dict(cut_px=int((cut & (a > 0.1)).sum()))
     out[cut] = 0
@@ -258,8 +259,12 @@ def run(work, repo, refit_d2=None, refit_d1=None, post=None, dump=None):
     newp2 = np.any([M2b[k] for k in inj2], 0)
     excl2 &= ~newp2
     hero2 = np.any([M2[k] for k in inj2], 0)
-    holes2b = holes2 | (dil(hero2, 12) & ~newp2)
-    shz2b = shz2 | dil(hero2, 30)
+    tops = np.zeros((h, w), bool)                               # the hero drew the cruet and mills taller: their tops too
+    for k in ("condiment-cruet", "condiment-mills"):
+        b = bbox(M2[k])
+        tops |= boxmask((h, w), (b[0] - 4, b[1] - 22, b[2] + 4, b[3]))
+    holes2b = holes2 | ((dil(hero2, 12) | tops) & ~newp2)
+    shz2b = shz2 | dil(hero2, 30) | tops
     S2 = SD.split_ms("D2-J", H2, P2, M2b, inject=inj2, exclude=excl2, holes=holes2b, rowfill=row2, lamp_box=lamp2, shadow_holes=shz2b,
                      colfill=col2)
     S2["masks"] = M2b
