@@ -1113,6 +1113,26 @@ def m5_all(S, frame, rec):
     rec[f"M5_{frame}"] = out
 
 
+def table_ends(S, dl=24.0, inner=0.40, outer=0.80, centre_x=4.57):
+    """DJD-M1: the lanterns' pool reads only if the table's ends are darker than its middle (the review: the ends >= 10 L* under
+    the top by the runner). The table top in the fixed-furniture layer darkened along its length (the clay's face coordinate),
+    0 within 0.40 m of the pool's centre (X 4.57), dl L* at 0.8 m (the ends), smoothstep between"""
+    import fix1_prep_dj as FP
+    C.build()
+    L = layer_of(S, "fixed-furniture")
+    rgba = L[1]
+    fm, a, b = face_pixels(C.CAMS["D1-J"], rgba.shape[1], rgba.shape[0], (-1, -3), "table-top", None)
+    m = fm & (rgba[..., 3] > 0)
+    t = np.clip((np.abs(a + 3.80 - centre_x) - inner) / (outer - inner), 0, 1)
+    wgt = (t * t * (3 - 2 * t)) * m
+    l = FP.tolab(np.ascontiguousarray(rgba[..., :3]))
+    l[..., 0] = l[..., 0] - dl * wgt
+    out = rgba.copy()
+    out[..., :3] = np.where(m[..., None], FP.torgb(l), rgba[..., :3])
+    L[1] = out
+    return dict(table_top_px=int(m.sum()), darkened_px=int((wgt > 0.01).sum()), dl=dl)
+
+
 def make_refit_d1(work):
     def refit(S, R, M):
         rec = {}
@@ -1127,6 +1147,7 @@ def make_refit_d1(work):
             S["masks"][k] = S["masks"][k] | fm
         S["m1a_fill"] = fill
         S["runner_fill"] = fill_r
+        rec["DJD_M1_ends"] = table_ends(S)
         reflection(S, rec)
         return rec
     return refit

@@ -102,7 +102,7 @@ def owner(repo, spend_room, spend_house):
         hl = Image.fromarray(np.clip(hl, 0, 255).astype(np.uint8)).resize((iw, ih), Image.LANCZOS)
         S.paste(hl, (x, y + ih + 60))
         shares[fr] = (round(100 * float((sold > 0.5).mean())), round(100 * float(((soon > 0.5) & (sold <= 0.5)).mean())))
-        rtl(y + 2 * ih + 70, f"בצבע: מה שלמכירה. הוא תופס {shares[fr][0]}% מהתמונה, והשטיחים (בקרוב) עוד {shares[fr][1]}%.", f_b, x=x + iw - 8)
+        rtl(y + 2 * ih + 70, f"בצבע: המוצרים למכירה. הם תופסים {shares[fr][0]}% מהתמונה, והשטיחים (בקרוב) עוד {shares[fr][1]}%.", f_b, x=x + iw - 8)
     y += 2 * ih + 130
     rtl(y, "17 מוצרים למכירה בחדר (מעמד הנייר נשאר ריק עד שיימצא אגוז אמיתי). 8 נראים במבט הראשון, והשאר בתקריב.", f_h)
     y += 60
