@@ -1,0 +1,106 @@
+{
+ "date": "2026-12-08",
+ "by": "qa-agent",
+ "scope": "D1-J / D2-J fix2, spot QA of what fix2 changed against docs/qa/qa-dj-fix1-2026-12-08.json: DJ-B8 a-d, DJ-M1 in the reveal, RND2, the pix gate on the 3 changed sold layers, the default frames at x1 / x2 / x2.2, the owner sheet",
+ "handoff": "render-agent scratchpad japandi-dining/qa-handoff-dj-fix2.json; 29 entries, sha256 29/29; manifest-fix2.json (pixels changed: D1 kitchen-sconce, D1 fixed-furniture, D2 mug-set, D2 kitchen-sconce; new shadows; plate-D2J-fix2 and its unlit twin; the D2 lamp light)",
+ "evidence_root": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/qa-dj-fix2/ (out/, crops/, pix/, tools/)",
+ "verdict": "not ready to report to the owner yet: one blocking item left, DJ-B8 b (a smeared bowl-shaped ghost on the niche back panel round the rice bowls, in both D2 plates, and an orange sliver between the bowls in their layer, seen at x2.2 in the default frame). It is a narrow 0-token fix; after it a spot check of that one crop is enough, then the owner. B8 a, c, d are closed (residuals low); M1's table is clean, but the bench top in the reveal is still broken (medium, before the site, not before the owner). RND2 0, no supplier pixels, frames reproduced, owner sheet correct.",
+ "ready_to_report_to_owner": false,
+ "remaining_fix": {
+  "id": "DJ-B8 b",
+  "how": "code, 0 tokens, render-agent: inside the old rice-bowl footprints rebuild the niche back panel and shelf lip from the original plate-D2J-unlit.png (clean grain there, the same camera) put through the M2 niche grade, in plate-D2J-unlit-fix2 and (relit) in plate-D2J-fix2; set alpha 0 on the separate sliver component between the bowls in the tableware layer; spot check D2 x 1800-2000, y 395-475 at x2.2 and the unlit plate",
+  "tokens": 0
+ },
+ "findings": [
+  {
+   "id": "DJ-B8 a",
+   "status": "closed; low DJ-L21",
+   "measure": "the pale cap is gone: one block at x1 and x2.2; a soft darker rectangle (the old E3 square) stays up-left of the block at x2.2, read as a soft shadow, not as part of the lamp",
+   "evidence": [
+    "scratchpad/qa-dj-fix2/crops/d2-lamp-fix1-fix2-x2.2.png",
+    "scratchpad/qa-dj-fix2/crops/d2-lamp-ba-x3.png"
+   ]
+  },
+  {
+   "id": "DJ-B8 b",
+   "severity": "blocking",
+   "status": "open",
+   "measure": "fix2 changed 1,935 px in the zone, but a grainless grey bowl-shaped smear (L* 38.7 against 41.9 of the wood above) sits above and round the bowls in plate-D2J-fix2 and also in plate-D2J-unlit-fix2 (the empty room); the tableware layer (still -fix1) carries an orange sliver between the bowls; both seen at x2.2",
+   "evidence": [
+    "scratchpad/qa-dj-fix2/crops/d2-niche-fix1-fix2-x2.2.png",
+    "scratchpad/qa-dj-fix2/crops/d2-ricebowls-ba-x4.png",
+    "scratchpad/qa-dj-fix2/crops/d2-ricebowls-sources-x3.png",
+    "scratchpad/qa-dj-fix2/crops/d2-ricebowls-layer-alpha.png"
+   ]
+  },
+  {
+   "id": "DJ-B8 c",
+   "status": "closed; low DJ-L24",
+   "measure": "the honey in the handle loops is now smoked oak; the old cylinder rims no longer read at x2.2; faint pale floor patches under the mugs remain at x4",
+   "evidence": [
+    "scratchpad/qa-dj-fix2/crops/d2-mugs-ba-x4.png",
+    "scratchpad/qa-dj-fix2/crops/d2-mugs-layer-alpha.png",
+    "scratchpad/qa-dj-fix2/crops/d2-niche-fix1-fix2-x2.2.png"
+   ]
+  },
+  {
+   "id": "DJ-B8 d",
+   "status": "closed (the plume); the fringe is low DJ-L22",
+   "measure": "no dark plume above the paddle head in D1 or D2; a thin pale dotted outline stays along the paddle's left edge and the front board's right edge. The renderer calls it identical to the pre-fix1 frame: at the paddle's handle and upper left edge the pre-fix1 composite is clean, so it is not identical there; it reads only at x2.2 and above",
+   "evidence": [
+    "scratchpad/qa-dj-fix2/crops/d1-boards-orig-fix1-fix2-x3.png",
+    "scratchpad/qa-dj-fix2/crops/d2-boards-ba-x3.png"
+   ]
+  },
+  {
+   "id": "DJ-M1",
+   "severity": "medium",
+   "status": "table closed, bench open",
+   "measure": "(a) the table: no panel and no flecks; a thin dark line remains along part of the runner's front edge and the back edge (visible at about x1.1 on a close look, clearly at x2): low DJ-L23. Bench top: fixed-furniture-fix2 is not alpha 0 there (mean alpha 56 in the zone; the original 11): a flat beige grainless slab with a jagged edge covers two thirds of the bench top whenever the pad is off; seen at x1 in the reveal. Before the site, not before the owner",
+   "fix": "code, 0 tokens: alpha 0 on the bench top under the pad, as in the original layer (the plate's bench is clean there); check the unlit empty state",
+   "owner": "render-agent",
+   "evidence": [
+    "scratchpad/qa-dj-fix2/crops/d1-empty-unlit-table-bench.png",
+    "scratchpad/qa-dj-fix2/crops/d1-empty-unlit-runner-x2.png",
+    "scratchpad/qa-dj-fix2/crops/d1-bench-orig-vs-fix2.png"
+   ]
+  }
+ ],
+ "renderer_claims_classified": {
+  "thin_bright_line_round_the_boards": "low (DJ-L22): seen only at x2.2 and above, no product change",
+  "thin_line_along_the_runner_front_edge_in_the_reveal": "low (DJ-L23): reveal only, a 1-2 px line"
+ },
+ "rnd2": {
+  "hide_one_outside_px": {
+   "D1-J": 0,
+   "D2-J": 0
+  },
+  "layers": 36,
+  "vase_options_outside_union_px": {
+   "vase-cj-matte-frosted-tapered-28": 0,
+   "vase-cj-coarse-sand-white-tall": 0
+  },
+  "default_frames_reproduced": "INTER_AREA of QA's stack, max 1 level; changed against fix1: 9,477 px (D1), 3,944 px (D2)",
+  "evidence": [
+   "scratchpad/qa-dj-fix2/out/rnd2.json"
+  ]
+ },
+ "supplier_pixels": {
+  "verdict": "none",
+  "how": "repo pixcheck + QA pix3 on QA's x1 and x3 crops of the 3 changed sold layers (D1 and D2 stone block, D2 mugs): 6/6 no copy, max 0 / 4 inliers",
+  "evidence": [
+   "scratchpad/qa-dj-fix2/pix/results.tsv"
+  ]
+ },
+ "frames": "x1: no new ghost or halo in either frame; x2-x2.2: only the items above; exposure unchanged (D1 28.9, D2 22.8)",
+ "owner_sheet_fix2": "pass: plain Hebrew, one question, spend 8,200 of 8,250 and the fix round 0, the fill per frame (11 % + rugs 9 %; 5 % + 4 %), '17 products for sale, 8 at first glance' (correct), the three vase options beside our stills; the D2 lamp now one block. Still low DJ-L20 (the fill overlay outlines the glass reflection and two curtain shards). Rebuild once more after B8 b only if its thumbnail changes visibly (it will not at sheet size)",
+ "low_findings_new": [
+  "DJ-L21",
+  "DJ-L22",
+  "DJ-L23",
+  "DJ-L24"
+ ],
+ "still_open_low": [
+  "DJ-L20"
+ ]
+}
