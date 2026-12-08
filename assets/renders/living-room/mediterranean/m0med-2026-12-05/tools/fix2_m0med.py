@@ -69,12 +69,20 @@ def main(stage, work, raw_p, in_p):
         prods |= rgba8(os.path.join(stage, E[k]["layer"]))[..., 3] > 0
     Lf, Lb = lab(FF[..., :3].astype(np.float32) / 255)[..., 0], lab(base.astype(np.float32) / 255)[..., 0]
     diff_before = int((tpart & ~prods & (np.abs(Lf - Lb) > 3)).sum())
-    wt = cv2.GaussianBlur(tpart.astype(np.float32), (0, 0), 1.0)[..., None] * tpart[..., None]
+    # hard (no feather): the layer's soft edge pixels at the footprints carried the hero's contact shadow (the jagged dark line)
+    tpart |= ffa & dil(oldfoot, 12) & dil(Mall["clay_table"], 30) & ~dil(Mall["clay_mattress"], 4)
+    wt = tpart[..., None].astype(np.float32)
     FF[..., :3] = np.clip(np.rint(FF[..., :3] * (1 - wt) + base * wt), 0, 255).astype(np.uint8)
     Lf2 = lab(FF[..., :3].astype(np.float32) / 255)[..., 0]
     rec["fixed-furniture"] = dict(table_part_px=int(tpart.sum()), off_products_diff_gt3L_before=diff_before,
                                   off_products_diff_gt3L_after=int((tpart & ~prods & (np.abs(Lf2 - Lb) > 3)).sum()))
-    out["fixed-furniture"] = (FF, None)
+    # its shadow: the split gave the hero's darkening around the old objects (their contact shadows on the table top, between the
+    # furniture's holes) to the furniture's shadow layer; on the table top the furniture casts nothing: 1 there
+    FS = rgb8(os.path.join(stage, E["fixed-furniture"]["shadow"]))
+    tz = (dil(oldfoot, 14) | holes | tpart) & dil(Mall["clay_table"], 30) & ~dil(Mall["clay_mattress"], 4)
+    rec["fixed-furniture"]["shadow_cleared_px"] = int((tz & (FS < 250).any(-1)).sum())
+    FS = np.where(tz[..., None], 255, FS).astype(np.uint8)
+    out["fixed-furniture"] = (FF, FS)
     # (a) 2. the bowl and the tray: the contact shadow out of the alpha, into the shadow layer
     x0, y0, x1, y1 = BOX
     Ein = rgb8(in_p)
@@ -165,6 +173,7 @@ def main(stage, work, raw_p, in_p):
         S2 = 1 - (1 - np.minimum(Sb, 1.0)) * fade
         dd = cv2.distanceTransform((~pa).astype(np.uint8), cv2.DIST_L2, 5)
         contact = np.where((dd > 0) & (dd <= 9), 1 - 0.25 * np.exp(-dd / 3.0), 1.0).astype(np.float32)[..., None]
+        S2 = np.maximum(S2, 0.6)                    # the edit's near-black blot never reads as a hole in the table
         S2 = np.minimum(S2, contact) if k in ("bowl", "tray") else S2
         S2 = np.where(pa[..., None], S, S2)
         out[k] = (L8, np.rint(np.clip(S2, 0, 1) * 255).astype(np.uint8)) if k in ("bowl", "tray") else (None, np.rint(np.clip(S2, 0, 1) * 255).astype(np.uint8))
