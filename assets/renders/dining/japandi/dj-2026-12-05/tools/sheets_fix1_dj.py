@@ -19,6 +19,8 @@ F = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 BG, INK, MUTE = (245, 242, 237), (30, 28, 26), (110, 105, 100)
 ST = "/home/user/homedesign-app/assets/renders/wheel-studio/warm-modern/"
+TAG = os.environ.get("HD_FIX_TAG", "fix1")
+BEFORE = {"fix1": "manifest.json", "fix2": "manifest-fix1.json"}.get(TAG, "manifest.json")
 STILLS = [("ברירת המחדל: אגרטל לבן גבוה, 33 ס\"מ", ST + "living-room/vase/vase-cj-white-plum-hand-thrown.png", None),
           ("אפשרות 2: אגרטל שחור מחודד, 28 ס\"מ", ST + "dining/centerpiece-vase/centerpiece-vase-cj-matte-frosted-tapered-28.png", "vase-cj-matte-frosted-tapered-28"),
           ("אפשרות 3: אגרטל חול גס, 30 ס\"מ", ST + "work/shelf-vase/shelf-vase-cj-coarse-sand-white-tall.png", "vase-cj-coarse-sand-white-tall")]
@@ -73,7 +75,7 @@ def rtl_writer(d, R):
 
 
 def owner(repo, spend_room, spend_house):
-    man = json.load(open(os.path.join(repo, "layers", "manifest-fix1.json")))
+    man = json.load(open(os.path.join(repo, "layers", f"manifest-{TAG}.json")))
     W, M = 2400, 24
     iw = (W - 3 * M) // 2
     ih = int(iw * 1080 / 1920)
@@ -109,7 +111,7 @@ def owner(repo, spend_room, spend_house):
     rtl(y, "העמדה לדוגמה, האגרטל המרכזי: שלוש האפשרויות בחדר (למעלה), ומתחת לכל אחת צילום הסטודיו שלנו:", f_h)
     y += 52
     st = {None: compose_man(repo, man, "D1-J")}
-    wopts = json.load(open(os.path.join(repo, "layers", "manifest-wheels-fix1.json")))["wheels"]["centerpiece-vase"]["options"]
+    wopts = json.load(open(os.path.join(repo, "layers", f"manifest-wheels-{TAG}.json")))["wheels"]["centerpiece-vase"]["options"]
     for _, _, pid in STILLS[1:]:
         o = wopts[pid]
         st[pid] = compose_man(repo, man, "D1-J", swap={"centerpiece-vase": (o["layer"], o["shadow"])})
@@ -136,7 +138,7 @@ def owner(repo, spend_room, spend_house):
     rtl(y, "בכל המוצרים נבדק שהם כמו המוצר שנמכר: צבע, צורה וגודל. אף תמונה של ספק לא נכנסה לתמונות.", f_s, MUTE)
     rtl(y + 34, "הדף עובר עכשיו בדיקת QA על מה שתוקן, ולא עולה לאתר לפני כן.", f_s, MUTE)
     S = S.crop((0, 0, W, y + 84))
-    p = os.path.join(repo, "owner-sheet-dj-fix1.jpg")
+    p = os.path.join(repo, f"owner-sheet-dj-{TAG}.jpg")
     assert not os.path.exists(p) or os.environ.get("HD_FIX1_REWRITE") == "1", p
     S.save(p, quality=90)
     return p, shares
@@ -183,8 +185,8 @@ def render(repo, man, fr, mode):
 
 
 def qa(repo):
-    before = json.load(open(os.path.join(repo, "layers", "manifest.json")))
-    after = json.load(open(os.path.join(repo, "layers", "manifest-fix1.json")))
+    before = json.load(open(os.path.join(repo, "layers", BEFORE)))
+    after = json.load(open(os.path.join(repo, "layers", f"manifest-{TAG}.json")))
     cache = {}
     tiles = []
     fs = ImageFont.truetype(F, 20)
@@ -222,16 +224,16 @@ def qa(repo):
             Q.paste(t, (x, y))
             x += t.size[0] + 20
         y += max(t.size[1] for t in r) + 20
-    p = os.path.join(repo, "qa-sheet-dj-fix1.jpg")
+    p = os.path.join(repo, f"qa-sheet-dj-{TAG}.jpg")
     assert not os.path.exists(p) or os.environ.get("HD_FIX1_REWRITE") == "1", p
     Q.save(p, quality=88)
     # the vase wheel strip
-    wopts = json.load(open(os.path.join(repo, "layers", "manifest-wheels-fix1.json")))["wheels"]["centerpiece-vase"]["options"]
+    wopts = json.load(open(os.path.join(repo, "layers", f"manifest-wheels-{TAG}.json")))["wheels"]["centerpiece-vase"]["options"]
     strip = [compose_man(repo, after, "D1-J")[560:940, 700:1060]]
     for _, _, pid in STILLS[1:]:
         o = wopts[pid]
         strip.append(compose_man(repo, after, "D1-J", swap={"centerpiece-vase": (o["layer"], o["shadow"])})[560:940, 700:1060])
-    pw = os.path.join(repo, "vase-wheel-d1j-fix1.jpg")
+    pw = os.path.join(repo, f"vase-wheel-d1j-{TAG}.jpg")
     Image.fromarray(np.hstack(strip)).save(pw, quality=90)
     return p, pw
 

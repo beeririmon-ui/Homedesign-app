@@ -46,6 +46,18 @@
 }
 
 /* ---------- the banner ---------- */
+/* FB56: the banner is every style's now. Only its buttons take a press (between them the picture's marks are reached),
+   and in a style's own room beside the tour style, whose marks were not placed round the rail (the Japandi rug lies
+   under it), it is "הבא" alone; the rooms behind are in the panel, and at the style's gates the rail is back */
+.route {
+  pointer-events: none;
+}
+.route button {
+  pointer-events: auto;
+}
+.tour[data-styleroom] .route-rail {
+  display: none;
+}
 .route {
   --rt-fg: #f4efe7;
   --rt-dim: rgba(244, 239, 231, 0.66);

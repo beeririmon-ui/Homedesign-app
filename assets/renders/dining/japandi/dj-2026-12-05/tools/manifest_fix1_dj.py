@@ -19,6 +19,8 @@ import manifest_dj as MD  # noqa: E402
 import project_dj as PJ  # noqa: E402
 
 rd = lambda repo, p: np.asarray(Image.open(os.path.join(repo, p)))
+TAG = os.environ.get("HD_FIX_TAG", "fix1")
+PREV = {"fix1": "", "fix2": "-fix1"}.get(TAG, "")
 
 
 def lab(a8):
@@ -119,9 +121,12 @@ def cross_frame_final(S, repo):
 
 
 def main(work, repo, gate_p):
-    S = json.load(open(os.path.join(work, "split", "split-out-fix1.json")))
+    S = json.load(open(os.path.join(work, "split", f"split-out-{TAG}.json")))
     G = json.load(open(gate_p))
     gate = {r["layer"]: r["passed"] for r in G["layers"]}
+    if TAG != "fix1":                                   # layers that did not change this round keep their fix1 gate result
+        for r in json.load(open(os.path.join(repo, "gate-dj-fix1.json")))["layers"]:
+            gate.setdefault(r["layer"], r["passed"])
     old = json.load(open(os.path.join(repo, "layers", "manifest.json")))
     frames = {}
     for tag, f in S["files"].items():
@@ -135,14 +140,14 @@ def main(work, repo, gate_p):
         o = old["frames"][fr]
         frames[fr] = dict(o, base=f"../{f['base']}", empty_state=f"../{f['unlit']}", layers=rows, light=f["lights"],
                           default_frame=f"../{f['default_frame']}")
-    man = dict(old, id="japandi-kitchen-dining-dj-2026-12-05-fix1", frames=frames, previous="manifest.json",
-               status="fix1, not QA'd; HD_PUBLIC=0 only until QA and approval 3",
+    man = dict(old, id=f"japandi-kitchen-dining-dj-2026-12-05-{TAG}", frames=frames, previous=f"manifest{PREV}.json",
+               status=f"{TAG}, not QA'd; HD_PUBLIC=0 only until QA and approval 3",
                fix1=dict(date="2026-12-08", qa="docs/qa/qa-dj-2026-12-05.json", review="docs/proposals/japandi-dj-design-review-2026-12-05.md (and its 2026-12-08 addendum)",
                          tools=["tools/fix1_prep_dj.py", "tools/fix1_dj.py", "tools/split_dj.py (ratio_ms, split_ms)", "tools/manifest_fix1_dj.py", "tools/sheets_fix1_dj.py"],
                          tokens=0),
-               checks="../checks-fix1.json", owner_sheet="../owner-sheet-dj-fix1.jpg", qa_sheet="../qa-sheet-dj-fix1.jpg",
+               checks=f"../checks-{TAG}.json", owner_sheet=f"../owner-sheet-dj-{TAG}.jpg", qa_sheet=f"../qa-sheet-dj-{TAG}.jpg",
                note="every changed file is a new -fix1 file (FB39); unchanged files keep their path")
-    json.dump(man, open(os.path.join(repo, "layers", "manifest-fix1.json"), "w"), indent=1, ensure_ascii=False)
+    json.dump(man, open(os.path.join(repo, "layers", f"manifest-{TAG}.json"), "w"), indent=1, ensure_ascii=False)
     W = json.load(open(os.path.join(repo, "layers", "manifest-wheels.json")))
     vrow = row(S, "D1", "centerpiece-vase")
     wh_ = W["wheels"]["centerpiece-vase"]
@@ -154,18 +159,18 @@ def main(work, repo, gate_p):
         o.update({k: v for k, v in r.items()})
         o["pix_gate"] = gate.get(r["layer"])
         opts[pid] = o
-    W2 = dict(W, id=W["id"] + "-fix1", previous="manifest-wheels.json",
+    W2 = dict(W, id=W["id"] + f"-{TAG}", previous=f"manifest-wheels{PREV}.json",
               wheels={"centerpiece-vase": dict(wh_, options=opts)},
               rnd2="0 px changed outside the option's and the default's regions, also with each other D1-J slot hidden (checks-fix1.json)",
-              status="fix1, not QA'd; HD_PUBLIC=0 only")
-    json.dump(W2, open(os.path.join(repo, "layers", "manifest-wheels-fix1.json"), "w"), indent=1, ensure_ascii=False)
+              status=f"{TAG}, not QA'd; HD_PUBLIC=0 only")
+    json.dump(W2, open(os.path.join(repo, "layers", f"manifest-wheels-{TAG}.json"), "w"), indent=1, ensure_ascii=False)
     checks = dict(S["rec"])
     checks.pop("files", None)
     checks["measures"] = measures(S, repo)
     checks["cross_frame_same_product_final"] = cross_frame_final(S, repo)
-    checks["pix_gate"] = dict(passed=G["passed"], total=len(G["layers"]), failed=G["failed"], file="gate-dj-fix1.json")
+    checks["pix_gate"] = dict(passed=G["passed"], total=len(G["layers"]), failed=G["failed"], file=os.path.basename(gate_p))
     checks["files"] = S["rec"].get("files")
-    json.dump(checks, open(os.path.join(repo, "checks-fix1.json"), "w"), indent=1, default=str)
+    json.dump(checks, open(os.path.join(repo, f"checks-{TAG}.json"), "w"), indent=1, default=str)
     print(json.dumps(checks["measures"]), json.dumps(checks["cross_frame_same_product_final"]))
 
 

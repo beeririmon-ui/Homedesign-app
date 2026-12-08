@@ -2886,6 +2886,8 @@ export function TourPage() {
         data-more={more ? '' : undefined}
         data-gate={gate ? '' : undefined}
         data-style={styleId}
+        // FB56: a style's own room beside the tour style (its marks were not placed round the route's rail)
+        data-styleroom={styleId !== TOUR_STYLE && !gate ? '' : undefined}
         data-styles={stylesOpen ? '' : undefined}
         data-zoomed={zoomed ? '' : undefined}
         style={{ '--cu': String(phase === 'door' ? (prefersReducedMotion() ? tour.mobile_center_u : DOOR_CU) : tour.mobile_center_u) }}

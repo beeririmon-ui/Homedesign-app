@@ -201,7 +201,10 @@ def run(work, repo, refit_d2=None, refit_d1=None, post=None, dump=None):
     win1 = np.any([seg1[f"i{i:02d}"] for i in (26, 28, 29, 30)], 0)
     sq = boxmask((h, w), rm["e3_old_square"])
     old2 = np.any([M2o[k] for k in M2o], 0)                    # the hero's own drawings (mugs and towels before fix1_prep)
-    holes2 = dil(sq, 3) | old2 | vac2                           # the old E3 square (QA DJ-B7 c) is a hole like any footprint
+    lamp2_ = rm["e3d_block"]
+    left_of_block = boxmask((h, w), (0, 0, lamp2_[0] + 1, h))
+    holes2 = (dil(sq, 3) & left_of_block) | old2 | vac2         # the old E3 square left of the block (QA DJ-B7 c; fix2 DJ-B8 a:
+                                                                # above the block the hero's cone base is clean and stays)
     shz2 = np.zeros((h, w), bool)
     for k in ("mug-set", "tea-towel"):
         shz2 |= dil(M2o[k], SD.RADIUS[k])
@@ -481,8 +484,12 @@ def refit_boards(S, R, work, sx=1.25, sy=1.19):
     # the board's edge stays the board's (the old layer's 1-2 px fringe over the backsplash is where its alpha is soft)
     new = over(np.dstack([rgb_f, a_f]), rgba)
     nf = (cv2.remap(front.astype(np.float32), mx, my, cv2.INTER_LINEAR) > 0.5) & boxmask((h, w), bx)
+    nf_pre = nf
     shs = remap_shadow(sh, mx, my)
-    shn = np.minimum(sh, np.where(boxmask((h, w), (bx[0] - 30, bx[1] - 30, bx[2] + 30, bx[3] + 30))[..., None], shs, 1.0))
+    paddle = M & ~front
+    side = cv2.distanceTransform((~nf_pre).astype(np.uint8), cv2.DIST_L2, 5) < cv2.distanceTransform((~paddle).astype(np.uint8), cv2.DIST_L2, 5)
+    side &= boxmask((h, w), (bx[0] - 30, bx[1] - 30, bx[2] + 30, bx[3] + 30))
+    shn = np.minimum(sh, np.where(side[..., None], shs, 1.0))   # fix2 (DJ-B8 d): no plume above the paddle's head
     shn = np.where(nf[..., None], 1.0, close_gap(shn, M | nf))
     new[new[..., 3] <= 0.002] = 0
     set_layer(S, k, q8(new), q8(shn))
@@ -689,6 +696,51 @@ def refit_mug_shadow(S, R, M2o, prep):
     return dict(shadow_px=int((shn < 0.995).any(-1).sum()), method="the old mugs' shadow warped with fix1_prep's cone map")
 
 
+def niche_vacated(S, M2o, prep, rec):
+    """fix2 (DJ-B8 b, c): (1) the honey wood seen through each mug's handle loop is the hero's pixels: out of the mug layer;
+    (2) everything the old (larger) mugs and bowls covered and the new ones do not, plus those loops, rebuilt in the base and in
+    T from the niche's own grain right round them, mirrored along the columns (the grain is vertical): no old silhouette, no
+    second rim, no plate texture"""
+    k = "mug-set"
+    L = layer_of(S, k)
+    l = lab(L[1][..., :3])
+    Cc = np.hypot(l[..., 1], l[..., 2])
+    hh = np.degrees(np.arctan2(l[..., 2], l[..., 1]))
+    h, w = Cc.shape
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    hole = np.zeros((h, w), bool)
+    for i in (44, 45, 46):
+        x0, y0, x1, y1 = prep[f"mug_{i}"]["old"]
+        cx = prep[f"mug_{i}"]["axis_x"]
+        nh = 0.89 * (y1 - y0)
+        t = np.clip((yy - (y1 - nh)) / nh, 0, 1)
+        right = xx > cx + 0.5 * 41 * (1 - 0.33 * t) + 1
+        hole |= boxmask((h, w), (x0, y0, x1 + 4, y1)) & right
+    hole &= S["masks"][k] & (hh < 68) & (Cc > 20) & (l[..., 0] < 45)
+    hole = cv2.morphologyEx(hole.astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)) > 0
+    L[1] = L[1].copy()
+    L[1][hole] = 0
+    S["masks"][k] = S["masks"][k] & ~hole
+    old = M2o["mug-set"] | M2o["tableware-set"]
+    new = S["masks"]["mug-set"] | S["masks"]["tableware-set"]
+    vac = (dil(old, 2) & ~new) | hole
+    allm = np.any([m for m in S["masks"].values()], 0) | old
+    ys, xs = np.nonzero(vac)
+    bx = (max(xs.min() - 20, 0), max(ys.min() - 60, 0), min(xs.max() + 20, w), min(ys.max() + 30, h))
+    sl = (slice(bx[1], bx[3]), slice(bx[0], bx[2]))
+    vis = ~dil(allm, 2)[sl]
+    vc = vac[sl]
+    for key in ("B", "T"):
+        X = S[key].copy()
+        c = X[sl].astype(np.float32)
+        lp = lowpass_fill(c, vis, sig=6)
+        nf_, _ = fill_1d(c / np.maximum(lp, 1e-3), vis, 0)
+        sub = X[sl]
+        sub[vc] = np.clip(nf_ * lp, 0, 1)[vc]
+        S[key] = X
+    rec["niche_vacated"] = dict(handle_loop_px=int(hole.sum()), rebuilt_px=int(vac.sum()))
+
+
 def make_refit_d2(work):
     prep = json.load(open(os.path.join(work, "split", "fix1-prep.json")))
 
@@ -699,6 +751,7 @@ def make_refit_d2(work):
         rec["B4_jar"] = refit_jar(S, R, f32(R["H2"]))
         if pass_ == 2:
             rec["B5_bowls"] = refit_bowls(S, R)
+            niche_vacated(S, M2o, prep, rec)
             rec["B6_mug_shadow"] = refit_mug_shadow(S, R, M2o, prep)
         return rec
     return refit
@@ -786,6 +839,39 @@ def fill_1d(tex, vis, axis):
     return np.moveaxis(t, 0, axis), np.moveaxis(filled, 0, axis)
 
 
+def fill_shift(tex, vis, axis, skip=10, fade=6):
+    """fix2: hidden runs filled by TRANSLATING the visible texture from beyond each side (skipping `skip` cells next to the gap,
+    where the object's contact shadow lies), the near half from its own side, a `fade`-cell crossfade at the middle: no mirror
+    seam, no outline"""
+    t = np.moveaxis(tex, axis, 0).copy()
+    v = np.moveaxis(vis, axis, 0).copy()
+    n = t.shape[0]
+    filled = v.copy()
+    for j in range(t.shape[1]):
+        col, cv_ = t[:, j].copy(), v[:, j]
+        if cv_.all() or not cv_.any():
+            continue
+        idx = np.nonzero(~cv_)[0]
+        for r in np.split(idx, np.nonzero(np.diff(idx) > 1)[0] + 1):
+            a0, b0 = r[0], r[-1] + 1
+            Lr = b0 - a0
+            vals = []
+            for i in r:
+                cand = []
+                for src, wgt in ((i - Lr - skip, (b0 - i) - (i - a0)), (i + Lr + skip, (i - a0) - (b0 - i))):
+                    if 0 <= src < n and cv_[src]:
+                        cand.append((src, np.clip(wgt / fade + 0.5, 0, 1)))
+                if not cand:
+                    nb = np.nonzero(cv_)[0]
+                    cand = [(nb[np.argmin(np.abs(nb - i))], 1.0)]
+                ws = sum(c[1] for c in cand) or 1.0
+                vals.append(sum(col[c[0]] * (c[1] / ws if ws > 0 else 1.0 / len(cand)) for c in cand) if ws > 0 else col[cand[0][0]])
+            for i, val in zip(r, vals):
+                t[i, j] = val
+            filled[r, j] = True
+    return np.moveaxis(t, 0, axis), np.moveaxis(filled, 0, axis)
+
+
 def unwrap(img, cam, W, H, shift, face, vis_mask):
     """the face's texture (GRID metres per cell) sampled from the hero; a cell is visible where it lands on vis_mask"""
     pid, o, ea, eb, La, Lb, _ = FACES[face]
@@ -850,7 +936,7 @@ def complete_faces(img, cam, shift, faces, ff_vis, hidden, ids_plate, rec, table
             axis = 0 if mode == "b" else 1
             lp = lowpass_fill(tex, vis)
             norm = tex / np.maximum(lp, 1e-3)
-            nf, filled = fill_1d(norm, vis, axis)
+            nf, filled = (fill_shift if face == "table-top" else fill_1d)(norm, vis, axis)
             texf = np.where(vis[..., None], tex, nf * lp)
             if face == "table-top":
                 tex_keep["table-top"] = (texf, filled)
@@ -943,16 +1029,18 @@ def complete_d1(S, R, rec):
     # 'lump' of QA DJ-M1 a); inside the clay's table top (+-0), whatever no object covers is table top
     tface, _, _ = face_pixels(cam, w, h, shift, "table-top", None, relax=0.0)
     extra = tface & ~anyobj & ~ff
-    ff_tgt |= extra
+    ff_tgt |= extra | (above_ff & tface)                         # fix2: the table top behind the holders' and the vase's feet too
+    near_run = ff & tface & dil(run, 6) & ~run                    # fix2: the runner's contact shadow on the table (moved below)
+    ff_tgt |= near_run
+    vis_ff_excl = near_run
     rec["table_edge_px"] = int(extra.sum())
-    vis = ero(ff, 2) & ~dil(above_ff, 2)
+    vis = ero(ff, 2) & ~dil(above_ff, 2) & ~dil(vis_ff_excl, 4)
     img = f32(Hu)
     out, fill, tk = complete_faces(img, cam, shift, ["table-top"], vis, ff_tgt, None, rec, relax=0.03)
     chairs = [f for f in FACES if f.startswith("chair")]
     out, f2, _ = complete_faces(out, cam, shift, chairs, vis | fill, ff_tgt & ~fill, None, rec, relax=0.02)
     fill |= f2
-    out, f3, _ = complete_faces(out, cam, shift, ["bench-top"], vis | fill, above_ff & ~fill, ids_p, rec, table_tex=tk.get("table-top"))
-    fill |= f3
+    # fix2 (DJ-M1 new): no bench-top fill: it came out half black; alpha 0 there as before fix1, the plate's clean bench shows
     rest = ff_tgt & ~fill
     if rest.any():                                               # what no face claims: inpainted from the furniture round it
         o8 = q8(out)
@@ -966,6 +1054,13 @@ def complete_d1(S, R, rec):
     rec["runner_rest_px"] = int((run_tgt & ~fill_r).sum())
     o8 = q8(out)
     g8 = d1_ff_grade(o8, fill, np.zeros_like(fill))
+    # the runner's contact shadow: the graded hero over the clean graded fill (luminance), for the runner's own shadow layer
+    old_ff = layer_of(S, "fixed-furniture")[1][..., :3].astype(np.float32)
+    yl = lambda a: a @ np.float32([0.2126, 0.7152, 0.0722])
+    ao = np.clip(yl(SD.lin(old_ff / 255)) / np.maximum(yl(SD.lin(g8.astype(np.float32) / 255)), 1e-4), 0.25, 1.0)
+    ao = np.where(near_run & fill, ao, 1.0).astype(np.float32)
+    S["runner_ao"] = SD.srgb(ao)
+    rec["runner_contact_shadow_px"] = int((ao < 0.98).sum())
     # the base behind the table objects (holders, vase, sprig): where their row neighbours are wall, the base's own wall carried
     # along the row (the plate under them has its own table and chair a few px off the hero's: QA DJ-M1 a)
     tab = np.any([Mh[k] | M[k] for k in ("candle-holders", "centerpiece-vase", "vase-sprig") if k in Mh], 0)
@@ -1147,6 +1242,8 @@ def make_refit_d1(work):
             S["masks"][k] = S["masks"][k] | fm
         S["m1a_fill"] = fill
         S["runner_fill"] = fill_r
+        Lr = layer_of(S, "table-runner")                       # fix2: the runner's contact shadow on the table, in its own shadow
+        Lr[2] = q8(np.minimum(f32(Lr[2]), S["runner_ao"][..., None]))
         rec["DJD_M1_ends"] = table_ends(S)
         reflection(S, rec)
         return rec
@@ -1166,15 +1263,23 @@ def fx(path):
     return f"{b}-fix1{e}"
 
 
+TAG = os.environ.get("HD_FIX_TAG", "fix1")
+
+
 def save_new(repo, rel, arr, rec):
-    """the file as before when byte-identical in pixels, else a new <name>-fix1.png (FB39: new files)"""
-    p = os.path.join(repo, rel)
-    if os.path.exists(p):
-        old = np.asarray(Image.open(p))
-        if old.shape == arr.shape and np.array_equal(old, arr):
-            rec.setdefault("unchanged", []).append(rel)
-            return rel
-    rel2 = fx(rel)
+    """the newest existing version (-fix1 for a fix2 round, else the original) when identical in pixels, else a new
+    <name>-<TAG>.png (FB39: new files)"""
+    cands = [rel] if TAG == "fix1" else [fx(rel), rel]
+    for c in cands:
+        p = os.path.join(repo, c)
+        if os.path.exists(p):
+            old = np.asarray(Image.open(p))
+            if old.shape == arr.shape and np.array_equal(old, arr):
+                rec.setdefault("unchanged", []).append(c)
+                return c
+            break
+    b, e = os.path.splitext(rel)
+    rel2 = f"{b}-{TAG}{e}"
     assert not os.path.exists(os.path.join(repo, rel2)) or os.environ.get("HD_FIX1_REWRITE") == "1", rel2
     Image.fromarray(arr).save(os.path.join(repo, rel2), optimize=True)
     rec.setdefault("new", []).append(rel2)
@@ -1234,7 +1339,7 @@ def finalize(work, repo, S1, S2, R, rec):
         baseF = np.asarray(Image.open(os.path.join(repo, f_base)).convert("RGB"))
         full = SD.compose(baseF, L8s, G8s)
         df = save_new(repo, f"default-frame-{tag.lower()}j.png", cv2.resize(full, (1920, 1080), interpolation=cv2.INTER_AREA), wrec)
-        Image.fromarray(full).save(os.path.join(work, "split", f"stack-{tag.lower()}-fix1.png"))
+        Image.fromarray(full).save(os.path.join(work, "split", f"stack-{tag.lower()}-{TAG}.png"))
         rnd2 = {}
         for k, L8, S8 in L8s:
             c2 = SD.compose(baseF, L8s, G8s, skip=(k,))
@@ -1255,7 +1360,7 @@ def finalize(work, repo, S1, S2, R, rec):
         lp = save_new(repo, f"layers/D1/centerpiece-vase/{pid}.png", L8, wrec)
         spp = save_new(repo, f"shadows/D1/centerpiece-vase/{pid}.png", S8, wrec)
         c = SD.compose(D1["baseF"], D1["L8s"], D1["G8s"], swap={"centerpiece-vase": (L8, S8)})
-        Image.fromarray(c).save(os.path.join(work, "split", f"stack-d1-{v}-fix1.png"))
+        Image.fromarray(c).save(os.path.join(work, "split", f"stack-d1-{v}-{TAG}.png"))
         ch = np.abs(c.astype(int) - D1["full"].astype(int)).max(-1) > 0
         regn = dil((L8[..., 3] > 0) | (S8 < 255).any(-1) | (vdef[0][..., 3] > 0) | (vdef[1] < 255).any(-1), 1)
         ys, xs = np.nonzero(L8[..., 3] > 0)
@@ -1279,7 +1384,7 @@ def finalize(work, repo, S1, S2, R, rec):
     rec["files"] = wrec
     out = dict(rec=rec, files={t: dict(base=f["base"], unlit=f["unlit"], rows=f["rows"], lights=f["lights"], default_frame=f["default_frame"])
                                for t, f in files.items()}, vase_options=wrows)
-    json.dump(out, open(os.path.join(work, "split", "split-out-fix1.json"), "w"), indent=1, default=str)
+    json.dump(out, open(os.path.join(work, "split", f"split-out-{TAG}.json"), "w"), indent=1, default=str)
     return out, files
 
 
