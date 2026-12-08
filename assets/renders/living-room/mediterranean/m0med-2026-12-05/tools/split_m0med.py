@@ -40,10 +40,14 @@ ORDER = [("curtains", 10), ("framed-art", 12), ("accent-sconces", 12), ("wall-de
          ("candle-holders", 65), ("bowl", 65), ("pendant", 80)]
 SHADOW_Z = {"fixed-furniture": 34}
 RADIUS = {"curtains": 30, "framed-art": 26, "accent-sconces": 22, "wall-decor": 24, "vase": 40, "rug": 30, "planter": 120,
-          "fixed-furniture": 120, "sofa-cover": 50, "cushions": 50, "magazine-holder": 60, "table-runner": 40, "tray": 30,
+          "fixed-furniture": 120, "sofa-cover": 50, "cushions": 90, "magazine-holder": 60, "table-runner": 40, "tray": 30,
           "candle-holders": 34, "bowl": 34, "pendant": 20}
 LAMP_REACH = {"pendant": 230, "accent-sconces": 190}
 FRAME_RING = 22
+# the rings kept out of the relight's support, each inside its product's shadow radius, so that product's cast shadow goes to its own
+# multiply layer and never into the base: the trio (OFF on the public site, PR1) and the cushions (the wheel: every set must sit on a
+# clean wall; with the hero's set-A shadow in the support, the hole under set A was a dark blot that B and C could not lift)
+RINGS = {"framed-art": FRAME_RING, "cushions": 80}
 PRODUCT = {"curtains": "curtains-aliexpress-linen-blend-s-fold-180502",
            "framed-art": "framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890",
            "accent-sconces": "accent-sconces-aliexpress-travertine-cylinder-walnut-choice",
@@ -88,6 +92,14 @@ def nblur(img, w, sigma):
         num = cv2.resize(num, (img.shape[1], img.shape[0]), interpolation=cv2.INTER_LINEAR)
         den = cv2.resize(den, (img.shape[1], img.shape[0]), interpolation=cv2.INTER_LINEAR)
     return num / np.maximum(den[..., None] if img.ndim == 3 else den, 1e-4)
+
+
+def nden(w, sigma):
+    """the support weight of nblur (its denominator), at full size"""
+    f = 4 if sigma >= 10 else 1
+    wi = cv2.resize(w, (w.shape[1] // f, w.shape[0] // f), interpolation=cv2.INTER_AREA) if f > 1 else w
+    den = cv2.GaussianBlur(wi, (0, 0), sigma / f)
+    return cv2.resize(den, (w.shape[1], w.shape[0]), interpolation=cv2.INTER_LINEAR) if f > 1 else den
 
 
 def finish_fields(h, w):
@@ -210,8 +222,17 @@ def main(hero_p, plate_p, masks_p, out, work):
     # the trio is OFF on the public site (PR1): its soft cast shadow on the lime-wash must not feed the ratio, or the holes under the
     # frames are interpolated from that ring and the public wall shows three dark blots (6-10 L). 22 px stays inside its shadow radius
     # (26), so the ring goes to the trio's own multiply layer instead of the base.
-    wbig = (room & ~lampzone & ~dil(M["framed-art"], FRAME_RING)).astype(np.float32)
+    rings = np.zeros((h, w), bool)
+    for k_, r_ in RINGS.items():
+        rings |= dil(M[k_], r_)
+    wbig = (room & ~lampzone & ~rings).astype(np.float32)
     Rbig = np.clip(nblur(H, wbig, 40.0) / np.maximum(nblur(P, wbig, 40.0), 1e-3), 0.35, 2.0)
+    # far inside a big hole (under the pendant's reach, more than ~3 sigma from any support) both blurs run out and the ratio fell to the
+    # clip (0.35): a dark blot in the base under the dome. Only there (40 px support under 1e-3, about 125 px deep), the same ratio at
+    # 160 px takes over; everywhere else (the cushions' and the furniture's holes included) the base is the 40 px ratio, unchanged.
+    sup = np.clip(nden(wbig, 40.0) / 1e-3, 0, 1)[..., None]
+    Rfar = np.clip(nblur(H, wbig, 160.0) / np.maximum(nblur(P, wbig, 160.0), 1e-3), 0.35, 2.0)
+    Rbig = Rbig * sup + Rfar * (1 - sup)
     B = np.clip(P * Rbig, 0, 1)
     wroom = room.astype(np.float32)
     near = dil(anyp, 40)
@@ -221,6 +242,8 @@ def main(hero_p, plate_p, masks_p, out, work):
     r = np.where(near[..., None], lpH_s / np.maximum(lpB_s, 1e-3), lpH_l / np.maximum(lpB_l, 1e-3))
     r = np.where((den_s < 0.05)[..., None], 1.0, np.clip(r, 0, 8))
     dmul = np.clip(r, 0.2, 1)
+    ring3 = dil(anyp, 3) & ~anyp
+    dmul_ring = np.clip(H / np.maximum(B, 1e-3), 0.2, 1.0)
     Hl = np.where(near[..., None], lpH_s, lpH_l)
     scr = np.clip((Hl - B) / np.maximum(1 - B, 1e-3), 0, 1) * room[..., None]
     # the right sconce lights downward only: no screen light above its cylinder's top
@@ -253,7 +276,9 @@ def main(hero_p, plate_p, masks_p, out, work):
     os.makedirs(work, exist_ok=True)
     base8 = np.clip(np.rint(B * 255), 0, 255).astype(np.uint8)
     rec = dict(base=dict(ratio_clip=[0.35, 2.0], ratio_p50=round(float(np.median(Rbig[room])), 3), support="room pixels 3 px off every product, "
-                         f"off the lamps' reach, and {FRAME_RING} px off the trio (PR1: its ring of shadow must not darken the public wall)"), fixes=fixes, layers={}, lights={}, refits=[])
+                         f"off the lamps' reach, and the rings {RINGS} (the trio: PR1, the public wall; the cushions: the wheel's wall); "
+                         "the 160 px ratio where the 40 px support is under 1e-3 (deep inside the pendant's hole)",
+                         far_px=int((sup[..., 0] < 1).sum())), fixes=fixes, layers={}, lights={}, refits=[])
     # the layers before the refits (float RGBA in display space) and their shadows
     LAY, SHD = {}, {}
     for i, (k, z) in enumerate(ORDER):
@@ -268,6 +293,11 @@ def main(hero_p, plate_p, masks_p, out, work):
         own = owned & (owner == i) & room
         f = fade(k)[..., None]
         sh[own] = (1 - f[own]) + f[own] * dmul[own]
+        # the 3 px ring next to the product (out of the ratio's support): the hero over the base pixel by pixel, darker only, so the
+        # contact shadow reaches the product's edge (with the cushions' ring the base is the clean wall there, and a ring left at 1 read
+        # as a light line along the throw's fringe)
+        ownr = owned & (owner == i) & ring3
+        sh[ownr] = dmul_ring[ownr]
         sh = np.where(scr.sum(-1, keepdims=True) > 0, np.maximum(sh, 1.0), sh)
         if k == "fixed-furniture":
             sh = sh * srug_s[..., None]
