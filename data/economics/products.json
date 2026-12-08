@@ -1,7 +1,7 @@
 {
  "version": 1,
  "updated": "2026-12-08",
- "note": "מחיר התחלתי לפי שווי בישראל (חוקי הסטודיו ה.10–13). נבנה מ-data/economics/pricing/*-2026-10-11.json. retail_ils הוא המחיר לצרכן לכל המכירה; עריכה בסטודיו גוברת עליו. flag: ok ≥40%, below-floor 0–40%, loss = מפסיד, לא למכירה. 2026-10-18 (תיקון תמחור): 15 שורות לכרטיסים שהמכירה שלהם אינה N × העלות שבכרטיס (סטים, זוגות, אהיל + סט תלייה): sale_cost_usd ו-sale_shipping_usd הם העלות והמשלוח של המכירה כולה; הסטודיו והאתר קוראים את sale_cost_usd כעלות המכירה, ו-shipping_cost_usd הוא משלוח בלבד (2026-10-18: shipping_includes_usd הוסר מ-9 שורות: 7 אהילים, הקנקן והצנצנת ושלישיית הבקבוק). 2026-10-20 (אין מוצר מפסיד, ה.13 בתיקון 2026-10-20, מדיניות ההחלה): 91 מחירים הועלו למחיר הנמוך שבו המק\"ט שבחדר, ביחידות המכירה, בשיטת ברירת המחדל, לא מפסיד (retail_src initial-no-loss-2026-10-20; המחיר הקודם ב-retail_before_no_loss_ils). flag: ok ≥40%, below-floor 0–40%, above-market = מעל ההשוואה הגבוהה, express-only = רק אקספרס (לא למכירה עד NL2), cannot-compute; flags מוסיף variant-loses-on-site (SITE1) ו-owner-set; no_loss = תרחיש הכותרת, נקודת האיזון, הוריאנטים שמפסידים באתר והיחס להשוואה (data/economics/no-loss-changes-2026-10-20.json). 2026-11-03 (NL1, ישיבת ההחלטות): כרית הוואבי-סאבי ₪69 → ₪89 (retail_before_nl1_ils), המחיר שלא מפסיד בכל המידות; retail_src נשאר studio (החלטת המשתמש). 2026-11-25 (M6-L2, briefs/economics-kids-b1-2026-11-25.md): 10 שורות חדשות לחדרי הילדים ול-B1 (retail_src initial-2026-11-25, עם retail_sku): המחיר מהרשומה של הליקוט האחרון או מ-profit-fix 2026-10-11, והמשלוח רק ממה שכבר בריפו (shipping_il בכרטיס, מטמון הספק, או מק\"ט אח באותו ליסטינג ובאותו משקל, מסומן freight_from_sibling ב-freight-cj.json). כולן עוברות את scripts/economics/no_loss.py. ארבע מהן שורות של המקור שעותק mirror_of קורא (תומכי הספרים, הציפיות עם הסלסול, מנורת המשי 30 והכד השחור). הפירוט: data/leads/economics-kids-b1-2026-11-25.md. 2026-11-28 (גישת ה-API של CJ חזרה, briefs/economics-cj-reactivated-2026-11-28.md): 17 שורות חדשות למוצרי CJ שהסיור המודרני החם הציג 'עוד לא במכירה' (retail_src initial-2026-11-28, או initial-no-loss-2026-11-28 כשמחיר הרשומה הועלה למחיר שלא מפסיד, עם retail_sku). המק\"ט, העלות והמשלוח נבדקו מול ה-API של CJ דרך scripts/cj.py ב-2026-11-28; העלות לא השתנתה באף מוצר. המשלוח בשורה חדשה או מעודכנת ב-freight-cj.json (הצעת CJPacket Eub של היום; לסטים גם sale_quote). המחיר מהרשומה של הליקוט, מ-profit-fix 2026-10-11, או מהקטלוג המודרני החם של המעצב כשאין רשומה. הווילון הפשתני ומנורת קוביית הטרוורטין נבדקו ולא קיבלו שורה: עם מחיר הם נכנסים לקטלוג החנות, ותוויות האפשרויות שלהם באותיות לטיניות עוצרות את הבנייה (ת12). כולן עוברות את scripts/economics/no_loss.py. הפירוט: data/leads/economics-cj-2026-11-28.md. 2026-11-28 (המשך, briefs/cj-followup-labels-rebuild-2026-11-28.md): הווילון הפשתני (curtains-cj-linen-yarn-sheer-tab, ₪229) ומנורת קוביית הטרוורטין (wall-sconce-cj-travertine-cube-updown-12, ₪299) קיבלו שורה (retail_src initial-2026-11-28) אחרי שתוויות האפשרויות שלהם נכתבו בעברית ב-data/catalog/option-labels-he.json; המספרים מהיומן, ושורות המשלוח שלהם כבר היו ב-freight-cj.json. שמיכת המוסלין (sofa-cover-cj-cotton-muslin-fringe) ₪129 → ₪139, המחיר הנמוך שלא מפסיד במק\"ט שבחדר (retail_src initial-no-loss-2026-11-28; המחיר הקודם ב-retail_before_no_loss_ils). שלושתן עברו את refresh_rows של scripts/economics/no_loss.py. 2026-12-04 (FB48, החלטת הבעלים; data/economics/prices-fb48-2026-12-04.md): 6 שורות חדשות למוצרי AliExpress, עם retail_sku, sell_qty ו-price_for_qty. ארבע לפי FB48 (retail_src owner-fb48-2026-12-04): זוג וילוני הקנים של הבוהו ושלושת וילונות הגלגלים (קרמל, חום-טאן וחול-שיבולת), לזוג, במחיר הנמוך שמסתיים ב-9 ומשאיר 40%; החול-שיבולת ב-₪299 ופאנל אחד ב-₪169 (unit_retail_ils). שתיים מחיר התחלתי (retail_src initial-2026-12-04): מתקן הסבון מחרס (סט 3, מלאי 4 במק\"ט A) והפמוטים של הכפרי המודרני (זוג). המשלוח מהמק\"ט שבחדר בכרטיס (הצעת AliExpress של 2026-12-04), בלי שורה בקובצי המשלוח. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על השורות האלה. 2026-12-04 (FB49, החלטת הבעלים; data/economics/prices-fb48-2026-12-04.md): וילון החום-טאן (curtains-aliexpress-japanese-tan-linen-sheer-200x260) נמכר כפאנל בודד ב-₪349 (sell_qty 1, retail_src owner-fb49-2026-12-04); קודם זוג ב-₪679 (retail_before_fb49_ils). המרווח 40.1%. 2026-12-05 (סבב התמחור של הסלון היפני M0-J, FB43 ו-FB52): 8 שורות חדשות למוצרים 'לתמחור' בבריף (פרק 5), במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה, או במחיר שכבר הופיע בסטודיו כשהוא גבוה ממנו (לא מורידים); retail_src initial-2026-12-05 (data/economics/prices-m0j-2026-12-05.md). 2026-12-08 (סבב התמחור של המטבח ופינת האוכל היפניים D1-J/D2-J, FB43; data/economics/prices-dj-2026-12-08.md): 2 שורות חדשות, במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה: זוג קרשי האגוז (₪349, עם sale_cost_usd לשני המק\"טים B ו-F) והאגרטל המט המתרחב (₪199 ל-White L שבכרטיס; Black L, האפשרות שבחדר, ב-₪209 באתר); retail_src initial-2026-12-08. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על שתי השורות. חמישה מוצרים לא קיבלו שורה: ב-40% מחירם גבוה בבירור מהשוק בישראל, והם נשארים לבעלים (פמוטי הלבה, כרית הספסל, הקערה הגלית, מנורת האבן ומגבות המטבח). 2026-12-08 (FB55, החלטת הבעלים על חמשת המוצרים שנעצרו בסבב D1-J/D2-J; data/economics/prices-dj-2026-12-08.md): 5 שורות חדשות (retail_src owner-fb55-2026-12-08), לפי כלל המתאם: המחיר של 25% אם הוא עד הקצה העליון של השוק, אחרת המחיר של 40%. בכל החמישה המחיר של 25% מעל השוק, ולכן כולם במחיר של 40% ('יקר'): פמוטי הלבה ₪459, כרית הספסל ₪389, הקערה הגלית ₪199, מנורת האבן ₪559 וסט המגבות ₪159. בכרית, בקערה ובמגבות אין הצעה למק\"ט שבכרטיס (AE חסום), ולכן המשלוח של מק\"ט אח באותו ליסטינג נרשם ב-shipping_cost_usd, עם ship_estimated. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows, רק על חמש השורות.",
+ "note": "מחיר התחלתי לפי שווי בישראל (חוקי הסטודיו ה.10–13). נבנה מ-data/economics/pricing/*-2026-10-11.json. retail_ils הוא המחיר לצרכן לכל המכירה; עריכה בסטודיו גוברת עליו. flag: ok ≥40%, below-floor 0–40%, loss = מפסיד, לא למכירה. 2026-10-18 (תיקון תמחור): 15 שורות לכרטיסים שהמכירה שלהם אינה N × העלות שבכרטיס (סטים, זוגות, אהיל + סט תלייה): sale_cost_usd ו-sale_shipping_usd הם העלות והמשלוח של המכירה כולה; הסטודיו והאתר קוראים את sale_cost_usd כעלות המכירה, ו-shipping_cost_usd הוא משלוח בלבד (2026-10-18: shipping_includes_usd הוסר מ-9 שורות: 7 אהילים, הקנקן והצנצנת ושלישיית הבקבוק). 2026-10-20 (אין מוצר מפסיד, ה.13 בתיקון 2026-10-20, מדיניות ההחלה): 91 מחירים הועלו למחיר הנמוך שבו המק\"ט שבחדר, ביחידות המכירה, בשיטת ברירת המחדל, לא מפסיד (retail_src initial-no-loss-2026-10-20; המחיר הקודם ב-retail_before_no_loss_ils). flag: ok ≥40%, below-floor 0–40%, above-market = מעל ההשוואה הגבוהה, express-only = רק אקספרס (לא למכירה עד NL2), cannot-compute; flags מוסיף variant-loses-on-site (SITE1) ו-owner-set; no_loss = תרחיש הכותרת, נקודת האיזון, הוריאנטים שמפסידים באתר והיחס להשוואה (data/economics/no-loss-changes-2026-10-20.json). 2026-11-03 (NL1, ישיבת ההחלטות): כרית הוואבי-סאבי ₪69 → ₪89 (retail_before_nl1_ils), המחיר שלא מפסיד בכל המידות; retail_src נשאר studio (החלטת המשתמש). 2026-11-25 (M6-L2, briefs/economics-kids-b1-2026-11-25.md): 10 שורות חדשות לחדרי הילדים ול-B1 (retail_src initial-2026-11-25, עם retail_sku): המחיר מהרשומה של הליקוט האחרון או מ-profit-fix 2026-10-11, והמשלוח רק ממה שכבר בריפו (shipping_il בכרטיס, מטמון הספק, או מק\"ט אח באותו ליסטינג ובאותו משקל, מסומן freight_from_sibling ב-freight-cj.json). כולן עוברות את scripts/economics/no_loss.py. ארבע מהן שורות של המקור שעותק mirror_of קורא (תומכי הספרים, הציפיות עם הסלסול, מנורת המשי 30 והכד השחור). הפירוט: data/leads/economics-kids-b1-2026-11-25.md. 2026-11-28 (גישת ה-API של CJ חזרה, briefs/economics-cj-reactivated-2026-11-28.md): 17 שורות חדשות למוצרי CJ שהסיור המודרני החם הציג 'עוד לא במכירה' (retail_src initial-2026-11-28, או initial-no-loss-2026-11-28 כשמחיר הרשומה הועלה למחיר שלא מפסיד, עם retail_sku). המק\"ט, העלות והמשלוח נבדקו מול ה-API של CJ דרך scripts/cj.py ב-2026-11-28; העלות לא השתנתה באף מוצר. המשלוח בשורה חדשה או מעודכנת ב-freight-cj.json (הצעת CJPacket Eub של היום; לסטים גם sale_quote). המחיר מהרשומה של הליקוט, מ-profit-fix 2026-10-11, או מהקטלוג המודרני החם של המעצב כשאין רשומה. הווילון הפשתני ומנורת קוביית הטרוורטין נבדקו ולא קיבלו שורה: עם מחיר הם נכנסים לקטלוג החנות, ותוויות האפשרויות שלהם באותיות לטיניות עוצרות את הבנייה (ת12). כולן עוברות את scripts/economics/no_loss.py. הפירוט: data/leads/economics-cj-2026-11-28.md. 2026-11-28 (המשך, briefs/cj-followup-labels-rebuild-2026-11-28.md): הווילון הפשתני (curtains-cj-linen-yarn-sheer-tab, ₪229) ומנורת קוביית הטרוורטין (wall-sconce-cj-travertine-cube-updown-12, ₪299) קיבלו שורה (retail_src initial-2026-11-28) אחרי שתוויות האפשרויות שלהם נכתבו בעברית ב-data/catalog/option-labels-he.json; המספרים מהיומן, ושורות המשלוח שלהם כבר היו ב-freight-cj.json. שמיכת המוסלין (sofa-cover-cj-cotton-muslin-fringe) ₪129 → ₪139, המחיר הנמוך שלא מפסיד במק\"ט שבחדר (retail_src initial-no-loss-2026-11-28; המחיר הקודם ב-retail_before_no_loss_ils). שלושתן עברו את refresh_rows של scripts/economics/no_loss.py. 2026-12-04 (FB48, החלטת הבעלים; data/economics/prices-fb48-2026-12-04.md): 6 שורות חדשות למוצרי AliExpress, עם retail_sku, sell_qty ו-price_for_qty. ארבע לפי FB48 (retail_src owner-fb48-2026-12-04): זוג וילוני הקנים של הבוהו ושלושת וילונות הגלגלים (קרמל, חום-טאן וחול-שיבולת), לזוג, במחיר הנמוך שמסתיים ב-9 ומשאיר 40%; החול-שיבולת ב-₪299 ופאנל אחד ב-₪169 (unit_retail_ils). שתיים מחיר התחלתי (retail_src initial-2026-12-04): מתקן הסבון מחרס (סט 3, מלאי 4 במק\"ט A) והפמוטים של הכפרי המודרני (זוג). המשלוח מהמק\"ט שבחדר בכרטיס (הצעת AliExpress של 2026-12-04), בלי שורה בקובצי המשלוח. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על השורות האלה. 2026-12-04 (FB49, החלטת הבעלים; data/economics/prices-fb48-2026-12-04.md): וילון החום-טאן (curtains-aliexpress-japanese-tan-linen-sheer-200x260) נמכר כפאנל בודד ב-₪349 (sell_qty 1, retail_src owner-fb49-2026-12-04); קודם זוג ב-₪679 (retail_before_fb49_ils). המרווח 40.1%. 2026-12-05 (סבב התמחור של הסלון היפני M0-J, FB43 ו-FB52): 8 שורות חדשות למוצרים 'לתמחור' בבריף (פרק 5), במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה, או במחיר שכבר הופיע בסטודיו כשהוא גבוה ממנו (לא מורידים); retail_src initial-2026-12-05 (data/economics/prices-m0j-2026-12-05.md). 2026-12-08 (סבב התמחור של המטבח ופינת האוכל היפניים D1-J/D2-J, FB43; data/economics/prices-dj-2026-12-08.md): 2 שורות חדשות, במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה: זוג קרשי האגוז (₪349, עם sale_cost_usd לשני המק\"טים B ו-F) והאגרטל המט המתרחב (₪199 ל-White L שבכרטיס; Black L, האפשרות שבחדר, ב-₪209 באתר); retail_src initial-2026-12-08. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על שתי השורות. חמישה מוצרים לא קיבלו שורה: ב-40% מחירם גבוה בבירור מהשוק בישראל, והם נשארים לבעלים (פמוטי הלבה, כרית הספסל, הקערה הגלית, מנורת האבן ומגבות המטבח). 2026-12-08 (FB55, החלטת הבעלים על חמשת המוצרים שנעצרו בסבב D1-J/D2-J; data/economics/prices-dj-2026-12-08.md): 5 שורות חדשות (retail_src owner-fb55-2026-12-08), לפי כלל המתאם: המחיר של 25% אם הוא עד הקצה העליון של השוק, אחרת המחיר של 40%. בכל החמישה המחיר של 25% מעל השוק, ולכן כולם במחיר של 40% ('יקר'): פמוטי הלבה ₪459, כרית הספסל ₪389, הקערה הגלית ₪199, מנורת האבן ₪559 וסט המגבות ₪159. בכרית, בקערה ובמגבות אין הצעה למק\"ט שבכרטיס (AE חסום), ולכן המשלוח של מק\"ט אח באותו ליסטינג נרשם ב-shipping_cost_usd, עם ship_estimated. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows, רק על חמש השורות. 2026-12-08 (FB55, התיקון של המתאם: המחיר של 25% נרשם עד 10% מעל הקצה העליון של השוק): שלוש מהשורות של FB55 ירדו למחיר של 25% כחריג FB55 (הרצפה 25%): כרית הספסל ₪389 → ₪299, הקערה הגלית ₪199 → ₪149, מנורת האבן ₪559 → ₪429. פמוטי הלבה (₪459) וסט המגבות (₪159) נשארו במחיר של 40%. refresh_rows רק על שלוש השורות.",
  "sources": [
   "data/economics/pricing/living-room-2026-10-11.json",
   "data/economics/pricing/other-rooms-2026-10-11.json",
@@ -21660,7 +21660,7 @@
    ]
   },
   "bench-pad-aliexpress-linen-look-box-cushion-130x35x5": {
-   "retail_ils": 389,
+   "retail_ils": 299,
    "retail_src": "owner-fb55-2026-12-08",
    "retail_sku": "12000045641914363",
    "price_for_qty": 1,
@@ -21694,14 +21694,14 @@
     "basis": "ההשוואות מהליקוט round5-textile.json (2026-10-17). low/high = כריות הספסל של Savionit (₪250–290), בלי כרית הכיסא של Home Center",
     "date": "2026-12-08"
    },
-   "customer_total_ils": 389,
-   "margin_pct": 40.7,
-   "contribution_ils": 134.23,
+   "customer_total_ils": 299,
+   "margin_pct": 26.0,
+   "contribution_ils": 65.86,
    "contribution_with_fee_ils": null,
    "flag": "above-market",
    "nordic_score": null,
    "ship_estimated": true,
-   "price_note": "₪389: FB55 (הבעלים, 2026-12-08): 'נעשה את המקסימום, חלק נרד ברווח עד 25% וחלק נשאיר יקר ובכל מקרה חפש אלטרנטיבות'. לפי כלל המתאם, מוכרים במחיר של 25% רק כשהוא עד הקצה העליון של השוק בישראל, ואחרת נשארים במחיר של 40%. P25 = ₪299 (26.0%; ב-₪289 23.8%), מעל הקצה העליון של השוק (₪290), ולכן המוצר נשאר במחיר של 40% ('יקר'): ₪389 הוא המחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה; ב-₪379 המרווח 39.4%. העלות $38.71 ועוד משלוח AliExpress standard shipping $9.80, 18-29 יום (הצעה מ-2026-10-13, למק\"ט אח באותו ליסטינג: הערכה, ב-shipping_cost_usd). הנחיתה ₪160.1, והמרווח 40.7% לפני CAC. פי 1.34 מהקצה העליון של השוק. בסטודיו הוצג ₪269 (18.9%, הליקוט round5-textile). המשלוח $9.80 לקרטון של 1.9 ק\"ג הוא מה ששמונה את המחיר. מחפשים חלופה של 40% במחיר השוק (FB55).",
+   "price_note": "₪299: חריג FB55 לרצפת 40%, והרצפה כאן 25%. FB55 (הבעלים, 2026-12-08): 'נעשה את המקסימום, חלק נרד ברווח עד 25% וחלק נשאיר יקר ובכל מקרה חפש אלטרנטיבות'. כלל המתאם אחרי התיקון של 2026-12-08: המחיר של 25% נרשם כשהוא בתוך טווח השוק בישראל, או לכל היותר 10% מעל הקצה העליון שלו. ₪299 הוא המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה (26.0%; ב-₪289 23.8%), ‏3.1% מעל הקצה העליון של השוק (₪290). העלות $38.71, ועוד משלוח AliExpress standard shipping ‏$9.80, ‏18-29 יום (הצעה מ-2026-10-13 למק\"ט האח rice gray, באותה מידה ובאותו קרטון: הערכה, ב-shipping_cost_usd). הנחיתה ₪160.1, והתרומה ₪65.86 לפני CAC. מוקדם יותר באותו יום נרשם ₪389, המחיר של 40%, לפי הכלל הראשון (P25 עד הקצה העליון), והוחלף בתיקון. בסטודיו הוצג לפני כן ₪269 (18.9%, הליקוט round5-textile). מחפשים חלופה של 40% במחיר השוק (FB55).",
    "source": {
     "record": "briefs/scene-japandi-dining-2026-12-05.md (פרק 5, \"לתמחור\")",
     "card": "data/products/dining/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5.json",
@@ -21726,12 +21726,14 @@
      "room_sku_quote": "אין: AE חסום (הטוקן לא בתוקף, 2026-12-08)"
     },
     "fb55": {
-     "rule": "P25 אם הוא עד הקצה העליון של השוק, אחרת P40",
+     "rule": "P25 אם הוא בתוך טווח השוק או לכל היותר 10% מעל הקצה העליון שלו (התיקון של 2026-12-08), אחרת P40",
      "p25_ils": 299,
      "p25_margin_pct": 26.0,
      "market_top_ils": 290,
      "p40_ils": 389,
-     "outcome": "kept-expensive (P40)"
+     "outcome": "exception-p25 (FB55, margin >= 25%)",
+     "p25_over_top_pct": 3.1,
+     "p40_registered_first_ils": 389
     }
    },
    "margin_src": "studio",
@@ -21742,14 +21744,14 @@
     "method": "ידני (data/economics/products.json shipping_cost_usd)",
     "units": 1,
     "landed_ils": 160.08,
-    "contribution_ils": 134.23,
-    "margin_pct": 40.7,
+    "contribution_ils": 65.86,
+    "margin_pct": 26.0,
     "break_even_ils": 212.31,
     "no_loss_room_sku_ils": 219,
     "no_loss_all_scenarios_ils": 299,
     "variants_losing_on_site": [],
     "highest_comp_ils": 290.0,
-    "ratio_to_highest_comp": 1.34,
+    "ratio_to_highest_comp": 1.03,
     "above_market": true,
     "estimated_inputs": [],
     "scenarios": 238,
@@ -21760,7 +21762,7 @@
    ]
   },
   "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23": {
-   "retail_ils": 199,
+   "retail_ils": 149,
    "retail_src": "owner-fb55-2026-12-08",
    "retail_sku": "12000057617920298",
    "price_for_qty": 1,
@@ -21794,14 +21796,14 @@
     "basis": "ההשוואות מהליקוט round5-ceramics.json (2026-10-17), לקערה אחת",
     "date": "2026-12-08"
    },
-   "customer_total_ils": 228,
-   "margin_pct": 41.4,
-   "contribution_ils": 69.78,
-   "contribution_with_fee_ils": 91.81,
+   "customer_total_ils": 178,
+   "margin_pct": 25.2,
+   "contribution_ils": 31.8,
+   "contribution_with_fee_ils": 53.83,
    "flag": "above-market",
    "nordic_score": null,
    "ship_estimated": true,
-   "price_note": "₪199: FB55 (הבעלים, 2026-12-08): 'נעשה את המקסימום, חלק נרד ברווח עד 25% וחלק נשאיר יקר ובכל מקרה חפש אלטרנטיבות'. לפי כלל המתאם, מוכרים במחיר של 25% רק כשהוא עד הקצה העליון של השוק בישראל, ואחרת נשארים במחיר של 40%. P25 = ₪149 (25.2%; ב-₪139 20.5%), מעל הקצה העליון של השוק (₪139), ולכן המוצר נשאר במחיר של 40% ('יקר'): ₪199 הוא המחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה; ב-₪189 המרווח 38.8%. העלות $22.31 ועוד משלוח AliExpress Selection Standard $1.99, 6-15 יום (הצעה מ-2026-10-13, למק\"ט אח באותו ליסטינג: הערכה, ב-shipping_cost_usd). הנחיתה ₪80.2, והמרווח 41.4% לפני CAC. פי 1.43 מהקצה העליון של השוק. בסטודיו הוצג ₪119 (8.9%, הליקוט round5-ceramics). במק\"ט שבחדר היו 8 במלאי ב-2026-10-13. ‏FB54 (₪99) חל רק על הקערה השחורה על רגל. מחפשים חלופה של 40% במחיר השוק (FB55).",
+   "price_note": "₪149: חריג FB55 לרצפת 40%, והרצפה כאן 25%. FB55 (הבעלים, 2026-12-08): 'נעשה את המקסימום, חלק נרד ברווח עד 25% וחלק נשאיר יקר ובכל מקרה חפש אלטרנטיבות'. כלל המתאם אחרי התיקון של 2026-12-08: המחיר של 25% נרשם כשהוא בתוך טווח השוק בישראל, או לכל היותר 10% מעל הקצה העליון שלו. ₪149 הוא המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה (25.2%; ב-₪139 20.5%), ‏7.2% מעל הקצה העליון של השוק (₪139). העלות $22.31, ועוד משלוח AliExpress Selection Standard ‏$1.99, ‏6-15 יום (הצעה מ-2026-10-13 לקערת האורז, מק\"ט אח באותו ליסטינג: הערכה, ב-shipping_cost_usd; הקערה של 23 ס\"מ כבדה יותר, וב-₪149 היא לא מפסידה עד משלוח של כ-$11.6). הנחיתה ₪80.2, והתרומה ₪31.80 לפני CAC. מוקדם יותר באותו יום נרשם ₪199, המחיר של 40%, לפי הכלל הראשון (P25 עד הקצה העליון), והוחלף בתיקון. בסטודיו הוצג לפני כן ₪119 (8.9%, הליקוט round5-ceramics). מחפשים חלופה של 40% במחיר השוק (FB55).",
    "source": {
     "record": "briefs/scene-japandi-dining-2026-12-05.md (פרק 5, \"לתמחור\")",
     "card": "data/products/dining/bowl/bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23.json",
@@ -21826,12 +21828,14 @@
      "room_sku_quote": "אין: AE חסום (הטוקן לא בתוקף, 2026-12-08)"
     },
     "fb55": {
-     "rule": "P25 אם הוא עד הקצה העליון של השוק, אחרת P40",
+     "rule": "P25 אם הוא בתוך טווח השוק או לכל היותר 10% מעל הקצה העליון שלו (התיקון של 2026-12-08), אחרת P40",
      "p25_ils": 149,
      "p25_margin_pct": 25.2,
      "market_top_ils": 139,
      "p40_ils": 199,
-     "outcome": "kept-expensive (P40)"
+     "outcome": "exception-p25 (FB55, margin >= 25%)",
+     "p25_over_top_pct": 7.2,
+     "p40_registered_first_ils": 199
     }
    },
    "margin_src": "studio",
@@ -21842,25 +21846,67 @@
     "method": "ידני (data/economics/products.json shipping_cost_usd)",
     "units": 1,
     "landed_ils": 80.19,
-    "contribution_ils": 69.78,
-    "margin_pct": 41.4,
+    "contribution_ils": 31.8,
+    "margin_pct": 25.2,
     "break_even_ils": 107.14,
     "no_loss_room_sku_ils": 109,
     "no_loss_all_scenarios_ils": 169,
-    "variants_losing_on_site": [],
+    "variants_losing_on_site": [
+     {
+      "variant": "color=4.5-inch-brown-yellow-kiln-corrugated-rice-bowl",
+      "variant_sku": "12000057617920302",
+      "sold_at_ils": 29,
+      "landed_ils": 30.03,
+      "contribution_ils": -9.2,
+      "own_no_loss_ils": 49
+     },
+     {
+      "variant": "color=3.5-inch-brown-kiln-corrugated-dish",
+      "variant_sku": "12000057617920303",
+      "sold_at_ils": 49,
+      "landed_ils": 37.29,
+      "contribution_ils": -1.27,
+      "own_no_loss_ils": 59
+     },
+     {
+      "variant": "color=7-inch-brown-yellow-kiln-corrugated-shallow-plate",
+      "variant_sku": "12000057617920300",
+      "sold_at_ils": 59,
+      "landed_ils": 43.72,
+      "contribution_ils": -0.1,
+      "own_no_loss_ils": 69
+     },
+     {
+      "variant": "color=5-inch-brown-kiln-corrugated-disc",
+      "variant_sku": "12000057617920301",
+      "sold_at_ils": 49,
+      "landed_ils": 36.53,
+      "contribution_ils": -0.51,
+      "own_no_loss_ils": 59
+     },
+     {
+      "variant": "color=brown-kiln-spoon",
+      "variant_sku": "12000057617920305",
+      "sold_at_ils": 39,
+      "landed_ils": 36.17,
+      "contribution_ils": -7.74,
+      "own_no_loss_ils": 59
+     }
+    ],
     "highest_comp_ils": 139.0,
-    "ratio_to_highest_comp": 1.43,
+    "ratio_to_highest_comp": 1.07,
     "above_market": true,
     "estimated_inputs": [],
     "scenarios": 15,
     "variants_checked": 14
    },
    "flags": [
-    "above-market"
+    "above-market",
+    "variant-loses-on-site"
    ]
   },
   "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468": {
-   "retail_ils": 559,
+   "retail_ils": 429,
    "retail_src": "owner-fb55-2026-12-08",
    "retail_sku": "12000049092105182",
    "price_for_qty": 1,
@@ -21893,14 +21939,14 @@
     "basis": "ההשוואות מהליקוט wave3-repricing.json (2026-10-14): 'מנורת קיר טרוורטין בישראל ₪294–399, טיפוסי ₪390'",
     "date": "2026-12-08"
    },
-   "customer_total_ils": 559,
-   "margin_pct": 40.5,
-   "contribution_ils": 191.66,
+   "customer_total_ils": 429,
+   "margin_pct": 25.6,
+   "contribution_ils": 92.9,
    "contribution_with_fee_ils": null,
    "flag": "above-market",
    "nordic_score": null,
    "ship_estimated": false,
-   "price_note": "₪559: FB55 (הבעלים, 2026-12-08): 'נעשה את המקסימום, חלק נרד ברווח עד 25% וחלק נשאיר יקר ובכל מקרה חפש אלטרנטיבות'. לפי כלל המתאם, מוכרים במחיר של 25% רק כשהוא עד הקצה העליון של השוק בישראל, ואחרת נשארים במחיר של 40%. P25 = ₪429 (25.6%; ב-₪419 24.0%), מעל הקצה העליון של השוק (₪399), ולכן המוצר נשאר במחיר של 40% ('יקר'): ₪559 הוא המחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה; ב-₪549 המרווח 39.6%. העלות $68.25 ועוד משלוח AliExpress Selection Standard $1.99, 6-13 יום (הצעה מ-2026-10-11). הנחיתה ₪231.8, והמרווח 40.5% לפני CAC. פי 1.40 מהקצה העליון של השוק. בסטודיו הוצג ₪349 (10.9%, הליקוט wave3-repricing). במלאי היו 7 ב-2026-10-11. ‏CE ו-IP65 מוצהרים רק על ידי המוכר; התעודה מתבקשת לפני המכירה הראשונה (S2B). מחפשים חלופה של 40% במחיר השוק (FB55).",
+   "price_note": "₪429: חריג FB55 לרצפת 40%, והרצפה כאן 25%. FB55 (הבעלים, 2026-12-08): 'נעשה את המקסימום, חלק נרד ברווח עד 25% וחלק נשאיר יקר ובכל מקרה חפש אלטרנטיבות'. כלל המתאם אחרי התיקון של 2026-12-08: המחיר של 25% נרשם כשהוא בתוך טווח השוק בישראל, או לכל היותר 10% מעל הקצה העליון שלו. ₪429 הוא המחיר הנמוך שמסתיים ב-9 ונותן 25% ומעלה (25.6%; ב-₪419 24.0%), ‏7.5% מעל הקצה העליון של השוק (₪399). העלות $68.25, ועוד משלוח AliExpress Selection Standard ‏$1.99, ‏6-13 יום (הצעה למק\"ט שבחדר, 2026-10-11). הנחיתה ₪231.8, והתרומה ₪92.90 לפני CAC. מוקדם יותר באותו יום נרשם ₪559, המחיר של 40%, לפי הכלל הראשון (P25 עד הקצה העליון), והוחלף בתיקון. בסטודיו הוצג לפני כן ₪349 (10.9%, הליקוט wave3-repricing). מחפשים חלופה של 40% במחיר השוק (FB55).",
    "source": {
     "record": "briefs/scene-japandi-dining-2026-12-05.md (פרק 5, \"לתמחור\")",
     "card": "data/products/bath/wall-sconce/wall-sconce-aliexpress-wabi-sabi-natural-stone-430468.json",
@@ -21924,16 +21970,18 @@
      "where": "data/sources/aliexpress/1005009435430468.json (וגם shipping_il בכרטיס)"
     },
     "fb55": {
-     "rule": "P25 אם הוא עד הקצה העליון של השוק, אחרת P40",
+     "rule": "P25 אם הוא בתוך טווח השוק או לכל היותר 10% מעל הקצה העליון שלו (התיקון של 2026-12-08), אחרת P40",
      "p25_ils": 429,
      "p25_margin_pct": 25.6,
      "market_top_ils": 399,
      "p40_ils": 559,
-     "outcome": "kept-expensive (P40)"
+     "outcome": "exception-p25 (FB55, margin >= 25%)",
+     "p25_over_top_pct": 7.5,
+     "p40_registered_first_ils": 559
     }
    },
    "margin_src": "studio",
-   "vs_typical_pct": 43,
+   "vs_typical_pct": 10,
    "no_loss": {
     "date": "2026-12-08",
     "policy": "headline = room SKU, sale units, default method (BRIEF Apply 2026-10-20)",
@@ -21941,14 +21989,14 @@
     "method": "הסטודיו (card): המק\"ט שבחדר 6-13",
     "units": 1,
     "landed_ils": 231.79,
-    "contribution_ils": 191.66,
-    "margin_pct": 40.5,
+    "contribution_ils": 92.9,
+    "margin_pct": 25.6,
     "break_even_ils": 306.71,
     "no_loss_room_sku_ils": 309,
     "no_loss_all_scenarios_ils": 309,
     "variants_losing_on_site": [],
     "highest_comp_ils": 399.0,
-    "ratio_to_highest_comp": 1.4,
+    "ratio_to_highest_comp": 1.08,
     "above_market": true,
     "estimated_inputs": [],
     "scenarios": 2,
