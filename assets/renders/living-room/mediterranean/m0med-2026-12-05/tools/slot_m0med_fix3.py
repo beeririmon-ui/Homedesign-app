@@ -155,6 +155,15 @@ def main(mdir, stage, work, edit_p):
     a_rev = np.where(rev, (gc & ~(gauze & (D < 14))).astype(np.float32), 0.0)
     a_w = np.where(rev, a_rev, old_a) * ~ol
     a_grp = np.clip(np.maximum(a_ol, a_w), 0, 1) * (xs_ < SPLIT_X)
+    # small holes inside the group (where GrabCut called a revealed pixel wall although cushion surrounds it) are cushion
+    solid = (a_grp > 0.5).astype(np.uint8)
+    ff = np.pad(solid, 1).copy()
+    cv2.floodFill(ff, None, (0, 0), 1)
+    holes = (1 - ff[1:-1, 1:-1]).astype(bool)
+    n_, lb_, st_, _ = cv2.connectedComponentsWithStats(holes.astype(np.uint8))
+    small = np.isin(lb_, [k for k in range(1, n_) if st_[k, 4] < 600])
+    a_grp = np.where(small | (dil(small, 1) & (a_grp > 0)), 1.0, a_grp)
+    rec["holes_filled_px"] = int(small.sum())
     prod = a_grp > 0.5
     white = prod & ~ol
     rec["group_px"] = int(prod.sum())

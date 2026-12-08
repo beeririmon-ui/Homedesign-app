@@ -49,10 +49,10 @@
  ],
  "estimate_tool": "var2_estimate_cost (2026-12-03): nano-banana-2 2K image-to-image 400; (2026-12-04): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50; (2026-12-05): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250; (2026-12-08 fix3): nano-banana-2 2K i2i 400, nano-banana-2 1K t2i / i2i 350, flux-2 1K t2i 250, remove-background 50",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error",
- "tokens_total": 10600,
+ "tokens_total": 10950,
  "by_style": {
   "japandi": 4900,
-  "mediterranean": 5700,
+  "mediterranean": 6050,
   "modern-country": 0,
   "boho": 0
  },
@@ -73,10 +73,10 @@
    "3 group edits": 1200,
    "4 sample slot": 800,
    "7 fix1 (QA F1-F10 and the design review)": 400,
-   "8 fix3 (FB57: set A and the cushion stills)": 1000
+   "8 fix3 (FB57: set A and the cushion stills)": 1350
   }
  },
- "left_of_cap": 13370,
+ "left_of_cap": 13020,
  "jobs": [
   {
    "key": "jap-m0j-gate-ed6-e1-20261203",
@@ -987,12 +987,14 @@
    "supplier_images": "none",
    "prompt_file": "scratch m0-med/fix3/prompts/still-B-fix3.txt (sha256 b5db547bbc252af0)",
    "forecast": "Mediterranean 5350 + 350 (A r6, sent) + 350 = 6050 of 6060",
-   "state": "sending",
-   "tokens": 0,
+   "state": "completed",
+   "tokens": 350,
    "pid": "0a6c45d0-60e0-4e75-baab-41bc5c69e587",
    "task_id": "635823035722c5d9880dbc88822300c8",
    "share": "https://www.var2.ai/image/0a6c45d0-60e0-4e75-baab-41bc5c69e587",
-   "tokens_spent_reported": 350
+   "tokens_spent_reported": 350,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-635823035722c5d9880dbc88822300c8-0-1796768633392-e46e458a.png",
+   "created_at": "2026-12-08T22:22:44Z"
   }
  ],
  "free_calls": [
@@ -1243,6 +1245,6 @@
  ],
  "left_by_style_cap": {
   "japandi": 1140,
-  "mediterranean": 360
+  "mediterranean": 10
  }
 }
