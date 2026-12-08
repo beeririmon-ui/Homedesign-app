@@ -61,7 +61,7 @@ def measures(S, repo):
         body = c & (l < 45)
         body = comps(body, 100)[-1] if comps(body, 100) else body
         ys = np.nonzero(c.any(1))[0]
-        out.setdefault("B2_holders", {})[["tall", "short"][i]] = dict(body_wh=wh(body), taper_and_body_h=int(ys.ptp() + 1))
+        out.setdefault("B2_holders", {})[["tall", "short"][i]] = dict(body_wh=wh(body), taper_and_body_h=int(np.ptp(ys) + 1))
     # B3, B4, B5, B6 (D2-J, the home frame) and their D1-J projections
     for tag in ("D2", "D1"):
         L = A(tag, "cutting-boards")
@@ -84,7 +84,7 @@ def measures(S, repo):
         body = lambda y: np.nonzero(c[y])[0]
         rim = body(ys.min() + 3)
         foot = body(ys.max() - 3)
-        mugs.append(dict(h=int(ys.ptp() + 1), rim_w=int(rim.ptp() + 1), foot_w=int(foot.ptp() + 1)))
+        mugs.append(dict(h=int(np.ptp(ys) + 1), rim_w=int(np.ptp(rim) + 1), foot_w=int(np.ptp(foot) + 1)))
     out["B6_mugs"] = mugs
     # M4: the rug stand-ins' b* (D1-J, D2-J)
     for tag in ("D1", "D2"):

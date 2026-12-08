@@ -40,8 +40,10 @@ import cushcol_m0med_fix1 as CC  # noqa: E402
 
 ORDER, RADIUS, PRODUCT = SP.ORDER, SP.RADIUS, SP.PRODUCT
 dil, lab = SP.dil, SP.lab
-REFITS = list(SP.REFITS) + [("magazine-holder", "all", 0.90, 0.90, None,
-                             "the rack: 132.7 x 169.4 px (1920) against the clay's 112.5 x 144.7, +10-12 % after its 16.5 cm depth (QA F3)")]
+REFITS = list(SP.REFITS) + [("magazine-holder", "all", 0.81, 0.81, None,
+                             "the rack re-cut to the product with its legs and rails: 150 x 188.5 px (1920) against the clay's 112.5 x 144.7; "
+                             "x0.81 leaves +8 % in width and +6 % in height for its 16.5 cm depth (QA F3 asked x0.90 on the old cut, whose "
+                             "feet were outside it); a downscale of a thin iron object in code, the base behind it: no edit needed")]
 SCR = os.environ.get("HD_M0MED_SCRATCH", "")
 CUSH_PHOTO = {"rust": "#AA554F", "olive": "#887144", "white": (82.0, 0.0, 9.0)}     # step0-sku-eye-check.json (SKU photo medians)
 
@@ -355,9 +357,14 @@ def main(hero_p, plate_p, masks_p, stage, work):
             ext_rgb = np.zeros((h, w, 3), np.float32)
             ext_a = np.zeros((h, w), np.float32)
             bh = band.stop - band.start
+            # only the trunk's core (+-5 px about its centre line in the band), so no twig of the band repeats down the extension
+            tys, txs = np.nonzero(tr[band, 960:1090])
+            tcx = int(np.median(txs)) if len(txs) else 65
+            core = np.zeros(130, bool)
+            core[max(tcx - 5, 0):tcx + 6] = True
             for y in range(1131, new_top + 14):
                 src = band.start + (y - 1131) % bh
-                row_a = np.where(tr[src, 960:1090], L[src, 960:1090, 3], 0.0)
+                row_a = np.where(tr[src, 960:1090] & core, L[src, 960:1090, 3], 0.0)
                 ext_a[y, 960:1090] = np.maximum(ext_a[y, 960:1090], row_a)
                 ext_rgb[y, 960:1090] = np.where(row_a[:, None] > 0, L[src, 960:1090, :3], ext_rgb[y, 960:1090])
             rest_a = np.maximum(rest_a, ext_a)

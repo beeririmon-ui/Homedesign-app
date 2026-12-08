@@ -105,6 +105,13 @@ export type Display = {
   /** MOCK7: the depth textures of the room left and the room reached (null: the designed fallback) */
   depthA: string | null;
   depthB: string | null;
+  /**
+   * FB56: the close-up's dolly parallax (the skeleton's "זום פנימה והחוצה": the camera through the room's depth): its
+   * strength now (0 at rest: the frame is exactly the room), and the point it moves toward (canvas UV). A point nearer
+   * than that point slides away from it, a farther one toward it. Only with the room's depth (`depthP`).
+   */
+  par: [number, number, number];
+  depthP: string | null;
 };
 export const restDisplay = (cam: Cam, vp: Viewport, aspect: number): Display => ({
   cam,
@@ -130,13 +137,15 @@ export const restDisplay = (cam: Cam, vp: Viewport, aspect: number): Display => 
   smap: [0, 0, 0, 0],
   depthA: null,
   depthB: null,
+  par: [0, 0.5, 0.5],
+  depthP: null,
 });
 
 const QUAD = new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]);
 const LEVELS = 5;
 /** every display variant the tour's effects ask for: rest and camera (0), the door (1), the plane (2), the mask (4),
  *  the plane with the mask (6), a dissolve (8), and a dissolve with the mask (12, the calm reveal) */
-const WARM_FLAGS = [0, 1, 2, 4, 6, 8, 12, 16] as const;
+const WARM_FLAGS = [0, 1, 2, 4, 6, 8, 12, 16, 32] as const;
 
 const LAYER_VS = `#version 300 es
 in vec2 aPos;
@@ -240,6 +249,10 @@ uniform vec4 uPush2;
 uniform vec4 uSMap;
 uniform vec2 uDOn;
 #endif
+#ifdef PAR
+uniform sampler2D uDP;
+uniform vec3 uPar;
+#endif
 out vec4 o;
 const vec3 WARM = vec3(1.0, 0.86, 0.66);
 vec2 edge(vec2 uv) { return clamp(1.0 - abs(1.0 - abs(uv)), vec2(0.0005), vec2(0.9995)); }
@@ -278,6 +291,15 @@ vec3 blend(vec3 a, vec3 b, float k) { return k <= 0.0 ? a : k >= 1.0 ? b : mix(a
 void main() {
   vec2 px = vScreen * uViewport;
   vec2 uv = edge(uCam.xy + (px - 0.5 * uViewport) / (uFrame * uCam.z));
+#ifdef PAR
+  // FB56, the close-up's dolly parallax: while the camera moves in (or back), what is nearer than the product slides
+  // away from it and what is farther toward it, by the room's depth (near = white); none at rest
+  {
+    vec2 F = uPar.yz;
+    float k = uPar.x * (texture(uDP, uv).r - texture(uDP, F).r);
+    uv = edge(F + (uv - F) * (1.0 - k));
+  }
+#endif
   vec2 st = vec2(uv.x, 1.0 - uv.y);
   vec3 a = texture(uA, st).rgb;
   vec3 c = a;
@@ -426,6 +448,9 @@ const DISPLAY_UNIFORMS = [
   'uPush2',
   'uSMap',
   'uDOn',
+  // FB56: the close-up's parallax
+  'uDP',
+  'uPar',
 ] as const;
 type Target = { tex: WebGLTexture; fb: WebGLFramebuffer[]; w: number; h: number };
 type Tex = { tex: WebGLTexture; w: number; h: number; mips: boolean };
@@ -561,7 +586,7 @@ export class TourGL {
     let p = this.displayProgs.get(flags);
     if (!p) {
       const gl = this.gl;
-      const defines = ['DOOR', 'BOX', 'MASK', 'MIX', 'PUSH'].filter((_, i) => flags & (1 << i)).map((d) => `#define ${d}\n`);
+      const defines = ['DOOR', 'BOX', 'MASK', 'MIX', 'PUSH', 'PAR'].filter((_, i) => flags & (1 << i)).map((d) => `#define ${d}\n`);
       const prog = this.program(DISPLAY_VS, DISPLAY_FS(defines.join('')));
       const loc: Record<string, WebGLUniformLocation | null> = {};
       for (const n of DISPLAY_UNIFORMS) loc[n] = gl.getUniformLocation(prog, n);
@@ -889,7 +914,8 @@ export class TourGL {
       (s.fx === FX.scan || s.fx === FX.wave || s.fx === FX.depth ? 2 : 0) |
       (s.fx === FX.scan || s.fx === FX.dim || s.outline > 0 || s.pulse[1] > 0 || s.tint > 0 ? 4 : 0) |
       (s.mix > 0 ? 8 : 0) |
-      (s.fx === FX.push ? 16 : 0)
+      (s.fx === FX.push ? 16 : 0) |
+      (s.par[0] !== 0 && s.depthP ? 32 : 0)
     );
   }
 
@@ -994,6 +1020,14 @@ export class TourGL {
       gl.uniform4f(u['uPush2']!, s.push2[0], s.push2[1], s.push2[2], s.push2[3]);
       gl.uniform4f(u['uSMap']!, s.smap[0], s.smap[1], s.smap[2], s.smap[3]);
       gl.uniform2f(u['uDOn']!, dA ? 1 : 0, dB ? 1 : 0);
+    }
+    if (flags & 32) {
+      // FB56: the close-up's parallax, through the room's depth
+      const dP = s.depthP ? this.textures.get(s.depthP) : undefined;
+      gl.activeTexture(gl.TEXTURE6);
+      gl.bindTexture(gl.TEXTURE_2D, dP?.tex ?? this.blank());
+      gl.uniform1i(u['uDP']!, 6);
+      gl.uniform3f(u['uPar']!, s.par[0], s.par[1], s.par[2]);
     }
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     gl.activeTexture(gl.TEXTURE0);

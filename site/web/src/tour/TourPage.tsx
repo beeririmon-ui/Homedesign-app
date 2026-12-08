@@ -220,6 +220,10 @@ const inWin = (p: { x: number; y: number }, vp: { w: number; h: number }) => ({
  * reduced motion and for the way back to the door; between rooms the camera walks (PUSH_MS).
  */
 const ROOM_FADE_MS = 900;
+/** FB56: the least a product's close-up comes in, × the rest (a close-up that stayed at ×1 was no close-up) */
+const CLOSE_MIN = 1.6;
+/** FB56: the close-up's dolly parallax at its strongest (mid-move), through the room's depth (tour/gl.ts PAR) */
+const CLOSE_PAR = 0.07;
 /** MOCK20 (FB53): a change of style between two rooms on the canvas (the brief: every layer in one frame, about a second) */
 const STYLE_FADE_MS = 1000;
 /**
@@ -2305,16 +2309,46 @@ export function TourPage() {
   // ---------- the close-up and the wheel ----------
   const opener = useRef<HTMLElement | null>(null);
   const closing = useRef(false);
-  /** the camera of a product's close-up: the product fills about 60% of what the layout leaves free of the window */
+  /**
+   * The camera of a product's close-up: the product fills about 60% of what the layout leaves free of the window.
+   * FB56 ("אין תקריבים בהרבה מהסצנות"): a product that already fills that much at rest (a curtain, a rug, a floor lamp,
+   * a planter; and on a wide screen, where the wheel takes the window's lower half, anything over a quarter of its
+   * height) got the rest camera — no close-up at all. Now a close-up always comes in at least CLOSE_MIN: the whole
+   * product where it fits, else its detail at its mark (the shade, the fabric). The rights rule holds as before (`clear`).
+   */
   function closeCam(e: TourEngine, s: TourSlot): Cam {
     // MOCK4: a product shown at ×1 only (its rights) opens its card where it is: the camera stays at the rest
     if (s.closeup === false) return { ...e.rest };
     const b = optionOf(s, e.selection).box;
-    let cam = e.camFor(padded(b), closeReserve(live.current.lay, e.vp.h, !whole(), tall()));
+    const reserve = closeReserve(live.current.lay, e.vp.h, !whole(), tall());
+    const rails = live.current.lay === 'rails' && whole();
+    let cam = e.camFor(padded(b), reserve);
     // on its side the arc is on the window's bottom edge: the product ends 16 px over it wherever the frame allows
-    if (live.current.lay === 'rails' && whole()) cam = overArc(cam, b, e.vp, tour.aspect);
+    if (rails) cam = overArc(cam, b, e.vp, tour.aspect);
     if (cam.z < e.rest.z) cam = clampCam({ ...cam, z: e.rest.z }, e.vp, tour.aspect);
-    return clear(e, cam, b) ?? { ...e.rest };
+    const { fw, fh } = coverSize(e.vp, tour.aspect);
+    const mid: [number, number] = [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2];
+    // a view of zoom z with the point (u, v) in the middle of what the wheel leaves free
+    const view = (u: number, v: number, z: number): Cam => {
+      const c = clampCam({ cu: u, cv: v + (e.vp.h * reserve) / 2 / (fh * z), z }, e.vp, tour.aspect);
+      return rails ? overArc(c, b, e.vp, tour.aspect) : c;
+    };
+    if (cam.z >= e.rest.z * CLOSE_MIN) {
+      const ok = clear(e, cam, b);
+      if (ok) return ok;
+    } else {
+      const z = e.rest.z * CLOSE_MIN;
+      const fits = (b[1] - b[0]) * fw * z <= e.vp.w && (b[3] - b[2]) * fh * z <= e.vp.h * (1 - reserve);
+      const ok = fits ? clear(e, view(mid[0], mid[1], z), b) : null;
+      if (ok) return ok;
+    }
+    // the product's detail at its mark, closer step by step until the view keeps clear of the ×1-only prints
+    const at = s.anchors[0] ?? mid;
+    for (const k of [1, 1.3, 1.7, 2.2]) {
+      const ok = clear(e, view(at[0], at[1], Math.max(cam.z, e.rest.z * CLOSE_MIN) * k), b, at);
+      if (ok) return ok;
+    }
+    return { ...e.rest };
   }
   /**
    * MOCK4: a close-up never shows the room's ×1-only boxes (prints whose rights are unclear: the bedroom's 776445, and
@@ -2322,7 +2356,7 @@ export function TourPage() {
    * above or to a side, and closer if it must be — while the product stays whole in it; of the views that show none, the
    * one nearest the close-up wins. If the product cannot be seen without a box, there is no close-up (null).
    */
-  function clear(e: TourEngine, cam: Cam, b: [number, number, number, number]): Cam | null {
+  function clear(e: TourEngine, cam: Cam, b: [number, number, number, number], at?: [number, number]): Cam | null {
     const boxes = tour.avoid ?? [];
     if (!boxes.length) return cam;
     const { fw, fh } = coverSize(e.vp, tour.aspect);
@@ -2343,7 +2377,15 @@ export function TourPage() {
       return Math.max(0, Math.min(v[1], b[1]) - Math.max(v[0], b[0])) * Math.max(0, Math.min(v[3], b[3]) - Math.max(v[2], b[2]));
     };
     const want = seen(cam) * 0.85;
-    const keeps = (c: Cam) => seen(c) >= want;
+    // FB56: a detail close-up keeps its point (the product's mark) well inside the view, wherever the view moves
+    const keeps = at
+      ? (c: Cam) => {
+          const v = view(c);
+          const mu = (v[1] - v[0]) * 0.12;
+          const mv = (v[3] - v[2]) * 0.12;
+          return at[0] > v[0] + mu && at[0] < v[1] - mu && at[1] > v[2] + mv && at[1] < v[3] - mv;
+        }
+      : (c: Cam) => seen(c) >= want;
     if (!hits(cam)) return cam;
     // pushed a little further than the test, so the view's edge is clearly past the box
     const p = m * 1.5;
@@ -2402,6 +2444,8 @@ export function TourPage() {
       setWheel(() => W);
       setOpen({ slot: s, before: e.selection[s.id] ?? 1 });
       pushZoomEntry();
+      // FB56: the room's depth for the close-up's parallax (decoded before anything moves; none: no parallax)
+      const depth = await e.depthOf(tour);
       await frame();
       await frame();
       let rise: Promise<void> | null = null;
@@ -2409,14 +2453,20 @@ export function TourPage() {
         picker()?.setAttribute('data-in', '');
         return e.ui('wheel-in', 320);
       };
-      await e.moveCam('zoom-in', closeCam(e, s), 1000, (ease, t) => {
+      const to = closeCam(e, s);
+      const b = optionOf(s, e.selection).box;
+      e.d.depthP = depth;
+      await e.moveCam('zoom-in', to, 1000, (ease, t) => {
         // FB20: the room dims under the wheel while it is open (and darker away from the product)
         e.d.ev = DIM.ev * ease;
         e.d.vig = DIM.vig * ease;
         e.d.vigBox = s.rect;
+        // FB56: the camera moves in through the room: the near slides past the far (none at the start and at rest)
+        e.d.par = [t >= 1 || to.z <= e.rest.z * 1.001 ? 0 : CLOSE_PAR * Math.sin(Math.PI * ease), (b[0] + b[1]) / 2, (b[2] + b[3]) / 2];
         // the wheel rises 0.15 s before the camera lands
         if (t >= 0.85 && !rise) rise = show();
       });
+      e.d.par = [0, 0.5, 0.5];
       await (rise ?? show());
       sharpen(e);
     });
@@ -2469,11 +2519,19 @@ export function TourPage() {
     const back = (lift: boolean) => {
       const ev0 = e.d.ev;
       const vig0 = e.d.vig;
-      const also = (ease: number) => {
-        e.d.ev = ev0 * (1 - ease);
-        e.d.vig = vig0 * (1 - ease);
+      const b = optionOf(o.slot, e.selection).box;
+      const moves = e.cam.z > e.rest.z * 1.001;
+      const also = (ease: number, t: number) => {
+        if (lift) {
+          e.d.ev = ev0 * (1 - ease);
+          e.d.vig = vig0 * (1 - ease);
+        }
+        // FB56: the camera moves back through the room: the near slides the other way (none at rest)
+        e.d.par = [t >= 1 || !moves ? 0 : -CLOSE_PAR * Math.sin(Math.PI * ease), (b[0] + b[1]) / 2, (b[2] + b[3]) / 2];
       };
-      return e.moveCam('zoom-out', e.rest, live.current.lay === 'desk' || !whole() ? 1000 : ZOOM.ms, lift ? also : undefined);
+      return e
+        .moveCam('zoom-out', e.rest, live.current.lay === 'desk' || !whole() ? 1000 : ZOOM.ms, also)
+        .then(() => void (e.d.par = [0, 0.5, 0.5]));
     };
     if (chosen !== null && m) {
       // the reveal, then the camera back: its last stretch runs under the first of the move

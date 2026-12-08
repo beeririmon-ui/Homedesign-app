@@ -107,12 +107,23 @@ def masks(work, H2, H1):
     prior[Y0:Y1, X0:X1] = cv2.resize(M2o["kitchen-sconce"][y0:y1, x0:x1].astype(np.uint8), (X1 - X0, Y1 - Y0), interpolation=cv2.INTER_NEAREST) > 0
     M2["kitchen-sconce"] = MK.refine(H2, prior, 2, 5) & dil(prior, 3)
     M2o["kitchen-sconce"] = M2["kitchen-sconce"]
+    # DJD-M5, the towels: fix1_prep cut the towel mask at L* > 28 AFTER darkening the grey towel, which cut the grey towel's own
+    # folds away; the cut is made on the hero before the darkening (it still drops the oven front seen inside the old alpha)
+    s2 = dict(np.load(os.path.join(work, "seg", "d2", "seg.npz")))
+    Ls5 = lab(rd(os.path.join(work, "ret", "hd2j-s5.png")))[..., 0]
+    tw = (s2["i49"] | s2["i50"]) & (Ls5 > 28)
+    tw = cv2.morphologyEx(tw.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))) > 0
+    tw &= s2["i49"] | s2["i50"]
+    cn, _ = cv2.findContours(tw.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    tw2 = np.zeros(tw.shape, np.uint8)
+    cv2.drawContours(tw2, [c for c in cn if cv2.contourArea(c) > 40], -1, 1, -1)
+    M2["tea-towel"] = (tw2 > 0) & (s2["i49"] | s2["i50"])
     return M1, M2, M2o, dict(e3_old_square=list(map(int, (x0, y0, x1, y1))), e3d_block=list(map(int, (X0, Y0, X1, Y1))))
 
 
 # ---- 1. the splits (D2-J pass 1 -> D1-J -> D2-J pass 2), the M0-J order of split_dj.main, with split_ms -------------------------
 PROJ_D2_D1 = {"cutting-boards": ((1690, 500, 1990, 790), 10, True), "kitchen-sconce": ((1520, 200, 1760, 480), 6, False),
-              "open-shelf-ceramics": ((1500, 300, 1760, 520), 6, True)}
+              "open-shelf-ceramics": ((1500, 300, 1760, 520), 6, False)}   # the jar keeps D2-J's tone: both heroes drew it alike
 PROJ_D1_D2 = ("condiment-cruet", "condiment-mills", "bowl", "bowl-pears")
 ZONE_D1_D2 = (1150, 560, 1560, 800)
 
@@ -153,13 +164,16 @@ def regrade_niche(R, M2o, M2, seg2, rec):
     the refits uncover that ring and the old footprints, so the same grade is applied there now (the plate: the whole ring; the
     hero: the ring less the products as they are now)"""
     import fix1_prep_dj as FP
-    seg = seg2["i39"]
-    full = cv2.morphologyEx(seg.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41))) > 0
     prod = M2o["mug-set"] | M2o["tableware-set"]
-    ring = full & (~seg | dil(prod, 2)) & dil(prod, 24)          # the segment's margin round the products, never graded
+    box = boxmask(prod.shape, (1780, 380, 2240, 770))                # the niche
     out = {}
-    for nm, m in (("P2", ring), ("H2", ring & ~(M2["mug-set"] | M2o["tableware-set"]))):
+    for nm, keep in (("P2", np.zeros_like(prod)), ("H2", M2["mug-set"] | M2o["tableware-set"])):
         a8 = R[nm]
+        l0 = FP.tolab(a8)
+        honey = np.hypot(l0[..., 1], l0[..., 2]) > 20               # the segment's margin round the products, never graded
+        m = dil(prod, 24) & box & honey & ~keep & (l0[..., 0] < 72)
+        m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)) > 0
+        m &= ~keep
         L = FP.tolab(a8)[..., 0]
         wgt = 1 - np.clip((L - 72) / 14, 0, 1)
         a8 = FP.recolour(a8, m, cscale=0.62, hto=62.0, w=wgt)
