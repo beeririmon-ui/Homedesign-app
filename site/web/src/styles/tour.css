@@ -15,6 +15,10 @@
    The durations and curves are the designer's motion language for the tour (wow-tour-experience-2026-11-12.md section
    7): 160 ms feedback, 320 ms appearing, 600 ms gathering or pulling back, 1.0 s close-up. --tk stretches them for the
    evidence's slow-motion capture (1 otherwise). */
+/* FB56: the header's link to the tour is not needed on the tour itself (its menu holds the rooms) */
+body:has(.tour) .site-header .nav-tour {
+  display: none;
+}
 .tour {
   --tour-fb: calc(160ms * var(--tk, 1));
   --tour-ui: calc(320ms * var(--tk, 1));

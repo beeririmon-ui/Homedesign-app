@@ -20,6 +20,10 @@ import { fitKind, piecesPerUnit, skuSize } from '../pdp/axes';
 import { pickerOptionsOf, variantFromKey } from '../pdp/options';
 import { SizeGuide } from '../pdp/SizeGuide';
 import { tourTicket, type TourTicket } from '../tour/back';
+import { heldPlace } from '../tour/place';
+
+/** FB56: the tour is in this build (HD_PUBLIC=0): a visitor who came from it goes back to it, in their style */
+const TOUR = typeof __TOUR__ !== 'undefined' && __TOUR__;
 
 const WALK = ['hall', 'living-room', 'dining-room', 'work', 'corridor', 'boy', 'girl', 'bath', 'master'];
 
@@ -54,6 +58,10 @@ export function Product({ p, variant }: { p: PublicProduct; variant?: string | n
   // FB45: came from the tour: "חזרה לחדר" goes back to its frame and choice (read in the browser: the page is prerendered)
   const [back, setBack] = useState<TourTicket | null>(null);
   useEffect(() => setBack(tourTicket()), [p.id]);
+  // FB56: and a visitor who has been in the tour in this visit (the ticket used, the page opened again): the way back is
+  // the tour, where they were and in the style they chose — never the room tool's Nordic house (/rooms/…)
+  const [fromTour, setFromTour] = useState(false);
+  useEffect(() => setFromTour(TOUR && (!!tourTicket() || !!heldPlace())), [p.id]);
   const v = variantView(p, variantId) ?? variantView(p)!;
   const price = variantPackPrice(v, pack);
   const estimated = pack === 'unit' && v.unit_price_estimated;
@@ -96,8 +104,8 @@ export function Product({ p, variant }: { p: PublicProduct; variant?: string | n
     navigate(`/rooms/${where.room.id}/`);
   };
   // FB45: back to the tour's frame, on the choice the visitor left it with (tour/back.ts; the tour takes the ticket)
-  const toRoom = back ? (
-    <button type="button" class="btn btn-ghost" onClick={() => navigate('/tour/')} data-back={back.room}>
+  const toRoom = back || fromTour ? (
+    <button type="button" class="btn btn-ghost" onClick={() => navigate('/tour/')} data-back={back?.room ?? heldPlace()?.room}>
       חזרה לחדר
     </button>
   ) : (
@@ -109,12 +117,23 @@ export function Product({ p, variant }: { p: PublicProduct; variant?: string | n
     <div class="wrap page">
       <nav class="crumbs" aria-label="פירורי לחם">
         <ol>
-          <li>
-            <a href="/">בית</a>
-          </li>
-          <li>
-            <a href={`/rooms/${where.room.id}/`}>{where.room.name_he}</a>
-          </li>
+          {fromTour ? (
+            <>
+              <li>
+                <a href="/tour/">סיור בבית</a>
+              </li>
+              <li>{where.room.name_he}</li>
+            </>
+          ) : (
+            <>
+              <li>
+                <a href="/">בית</a>
+              </li>
+              <li>
+                <a href={`/rooms/${where.room.id}/`}>{where.room.name_he}</a>
+              </li>
+            </>
+          )}
           <li aria-current="page">{where.slot.name_he}</li>
         </ol>
       </nav>

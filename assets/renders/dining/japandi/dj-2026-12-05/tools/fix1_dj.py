@@ -457,7 +457,7 @@ def jar_profile(t, tw=0.41, foot=0.48):
     return foot + (1 - foot) * (1 - s * s)
 
 
-def refit_jar(S, R, Himg, tw=0.41, top_scale=0.91, foot_frac=0.48, ink_p95=35.0):
+def refit_jar(S, R, Himg, tw=0.41, top_scale=0.91, foot_frac=0.48, ink_p95=35.6):
     """DJ-B4: the moon jar's rows remapped: the rows shift down (a smooth bump, the lip kept) so the widest row is 41 % from the top;
     the rim and shoulder keep the drawn widths x0.91; below the widest row the width follows jar_profile to a foot 0.48 of the
     width; each row resampled about the axis (shading kept, compressed); the lit side lifted to p95 L* >= 35 with the mean kept;
@@ -534,7 +534,7 @@ def refit_jar(S, R, Himg, tw=0.41, top_scale=0.91, foot_frac=0.48, ink_p95=35.0)
         for kk in np.linspace(1, 60, 236):
             Ln = l[..., 0] + kk * wgt
             ex = Ln[core].mean() - Lc.mean()
-            give = (1 - wgt) * l[..., 0] / 3
+            give = (1 - wgt) * l[..., 0] / 2
             Ln = Ln - give * min(1.0, ex / max(give[core].mean(), 1e-3))
             if np.percentile(Ln[core], 95) >= ink_p95:
                 break
@@ -895,6 +895,12 @@ def complete_d1(S, R, rec):
     # the furniture behind: the table top under the runner (clay), anything whose row neighbours are furniture or runner, the
     # bench top under the pad (clay)
     ff_tgt = above_ff & (rface | (cls == 0) | (cls == 1))
+    # the table's back edge: the hero's segment cut it raggedly (wall bits inside the table top, grey after the oak grade: the
+    # 'lump' of QA DJ-M1 a); inside the clay's table top (+-0), whatever no object covers is table top
+    tface, _, _ = face_pixels(cam, w, h, shift, "table-top", None, relax=0.0)
+    extra = tface & ~anyobj & ~ff
+    ff_tgt |= extra
+    rec["table_edge_px"] = int(extra.sum())
     vis = ero(ff, 2) & ~dil(above_ff, 2)
     img = f32(Hu)
     out, fill, tk = complete_faces(img, cam, shift, ["table-top"], vis, ff_tgt, None, rec, relax=0.03)
@@ -916,6 +922,22 @@ def complete_d1(S, R, rec):
     rec["runner_rest_px"] = int((run_tgt & ~fill_r).sum())
     o8 = q8(out)
     g8 = d1_ff_grade(o8, fill, np.zeros_like(fill))
+    # the base behind the table objects (holders, vase, sprig): where their row neighbours are wall, the base's own wall carried
+    # along the row (the plate under them has its own table and chair a few px off the hero's: QA DJ-M1 a)
+    tab = np.any([Mh[k] | M[k] for k in ("candle-holders", "centerpiece-vase", "vase-sprig") if k in Mh], 0)
+    tgt_bg = tab & (cls == 2)
+    ys, xs = np.nonzero(tab)
+    bx = (max(xs.min() - 160, 0), max(ys.min() - 4, 0), min(xs.max() + 160, w), min(ys.max() + 4, h))
+    Bc = S["B"][bx[1]:bx[3], bx[0]:bx[2]].astype(np.float32)
+    vb = seen_bg[bx[1]:bx[3], bx[0]:bx[2]]
+    lp = lowpass_fill(Bc, vb, sig=10)
+    nf_, _ = fill_1d(Bc / np.maximum(lp, 1e-3), vb, 1)
+    Bf = S["B"].copy()
+    sub = Bf[bx[1]:bx[3], bx[0]:bx[2]]
+    t_ = tgt_bg[bx[1]:bx[3], bx[0]:bx[2]]
+    sub[t_] = (nf_ * lp)[t_]
+    S["B"] = Bf
+    rec["base_wall_behind_table_objects_px"] = int(tgt_bg.sum())
     return g8, fill, q8(out_r), fill_r
 
 

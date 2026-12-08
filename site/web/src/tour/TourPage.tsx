@@ -83,9 +83,11 @@ import {
 } from './route';
 import { RouteBanner } from './RouteBanner';
 import { leaveTour, selectionBack, takeTicket } from './back';
+import { addressAt, heldPlace, keepPlace, placeOf, type Place } from './place';
+import { firstLoad, path as address, replacePath } from '../router';
 import { productHref } from '../pdp/options';
 import { SHARE } from '../share';
-import { TOUR_STYLE, StyleMenu, coverPoint, frameFile, styleClip, styleOf, styleTransition, type StyleEntry } from './styles';
+import { STYLES, TOUR_STYLE, StyleMenu, coverPoint, frameFile, styleClip, styleOf, styleTransition, type StyleEntry } from './styles';
 import type { TourEngine } from './engine';
 import { metrics, report, statLine } from './metrics';
 import { coverMap } from './push';
@@ -445,6 +447,29 @@ const PLACE_HE: Record<GroupId, string> = {
   girl: 'חדר הילדה',
 };
 
+/**
+ * FB56: a room of the house that a style may not have built (its gate says "בקרוב"): one of the tour's rooms, or the
+ * entrance — only the tour style has its door, so another style's "כניסה" is its gate too, never the tour style's door.
+ */
+type GateId = GroupId | 'entry';
+const GATE_HE = (g: GateId): string => (g === 'entry' ? 'כניסה' : GROUP_HE[g]);
+const isStyle = (id: string): boolean => STYLES.some((x) => x.id === id);
+/**
+ * FB56: where an address (or the visit's memory) puts the visitor: the frame the canvas opens on, and the gate over it
+ * when the style has not built that room. A place of the tour style at its entrance is its door (null: the door).
+ */
+function resolvePlace(p: Place | null): { style: string; frame: RoomId; gate: GateId | null } | null {
+  if (!p || !isStyle(p.style)) return null;
+  const known = (ROOM_IDS as readonly string[]).includes(p.room);
+  // a frame of that style: it opens on it
+  if (known && styleOfRoom(p.room as RoomId) === p.style) return { style: p.style, frame: p.room as RoomId, gate: null };
+  if (p.room === 'entry') return p.style === TOUR_STYLE ? null : { style: p.style, frame: 'living-room', gate: 'entry' };
+  const g = known ? groupOf(p.room as RoomId) : (GROUP_IDS as readonly string[]).includes(p.room) ? (p.room as GroupId) : null;
+  if (!g) return null;
+  const own = framesIn(p.style, g)[0];
+  return own ? { style: p.style, frame: own, gate: null } : { style: p.style, frame: FRAMES[g][0]!, gate: g };
+}
+
 export function TourPage() {
   const stage = useRef<HTMLElement>(null);
   const win = useRef<HTMLDivElement>(null);
@@ -524,9 +549,9 @@ export function TourPage() {
   const [gateF, setGateF] = useState(0);
   /** MOCK20 (FB53): the house's room the visitor is at while a gate shows (a room the style has not built); null: the
    *  canvas shows the style's own frame of the room (the tour style's, or a style's live room) */
-  const [gateG, setGateGState] = useState<GroupId | null>(null);
+  const [gateG, setGateGState] = useState<GateId | null>(null);
   const [stylesOpen, setStylesOpen] = useState(false);
-  type Pane = { style: string | null; frame: number; group: GroupId | null };
+  type Pane = { style: string | null; frame: number; group: GateId | null };
   const [panes, setPanes] = useState<[Pane, Pane]>([
     { style: null, frame: 0, group: null },
     { style: null, frame: 0, group: null },
@@ -539,7 +564,7 @@ export function TourPage() {
   const [dz, setDz] = useState<Design | null>(null);
   useEffect(() => setDz(DESIGN), []);
   // what the engine's callbacks and the queued presses read (they outlive a render)
-  const live = useRef({ phase, busy, house, cfg, sel, open, lay, zoomed, more, room, walk: 0, style: TOUR_STYLE, gateG: null as GroupId | null });
+  const live = useRef({ phase, busy, house, cfg, sel, open, lay, zoomed, more, room, walk: 0, style: TOUR_STYLE, gateG: null as GateId | null });
   live.current = {
     phase,
     busy,
@@ -637,6 +662,18 @@ export function TourPage() {
     live.current.house = house;
     tell();
   }, [house]);
+  /**
+   * FB56: where the visitor is, kept each time they land (the address and the visit's memory, tour/place.ts): the style
+   * they chose and the room of its house, or nothing at the door. From the moment the page knows where it starts.
+   */
+  const placed = useRef(false);
+  useEffect(() => {
+    if (!placed.current || busy || phase === 'entering' || live.current.cfg.fixture || !address.value.startsWith('/tour/')) return;
+    const p = phase === 'door' ? null : { style: styleId, room: gateG ?? room };
+    keepPlace(p);
+    replacePath(addressAt(address.value, p));
+    // (and again when the address loses it: the wordmark's link to /tour/ from the tour itself)
+  }, [phase, busy, styleId, gateG, room, address.value]);
   /** "מילוי וגרירה" is a phone's switch: a wide screen always shows the whole frame */
   const whole = () => live.current.cfg.frame === 'whole' || live.current.lay === 'desk';
   /** a phone's rules: the marks are decoration, the window is the touch target and the strip is the list */
@@ -927,14 +964,25 @@ export function TourPage() {
       // FB45: back from a product's page: the frame the visitor left, on the choice they left it with (tour/back.ts)
       const ticket = takeTicket();
       const back = ticket && (ROOM_IDS as readonly string[]).includes(ticket.room) ? (ticket.room as RoomId) : null;
+      // FB56: else where the visitor was, in the style they chose: the address names it (a reload, a deep or a shared
+      // link, the browser's back and forward), or this visit's memory does (a way back to /tour/ from a page of the
+      // shop, a reload of the Artifact). A fresh visit to the site's /tour/ starts at the door.
+      const was = back ? null : resolvePlace(placeOf(address.value) ?? (firstLoad() && !__ARTIFACT__ ? null : heldPlace()));
       // MOCK4: ?skip=1&room=…: the tour starts in that room (the tests and the evidence)
-      const first = back ?? (live.current.cfg.skip ? live.current.cfg.room : 'living-room');
+      const first = back ?? was?.frame ?? (live.current.cfg.skip ? live.current.cfg.room : 'living-room');
       if (first !== tour.room || first !== live.current.room) {
         setRoom(first);
         setRoomUi(first);
       }
-      // MOCK20 (FB53): a frame of another style (back from its /soon/ page, or ?room=living-room--japandi) opens in it
-      if (styleOfRoom(first) !== live.current.style) setStyleId(styleOfRoom(first));
+      // MOCK20 (FB53): a frame of another style (back from its /soon/ page, or ?room=living-room--japandi) opens in it;
+      // FB56: a style's gate opens over a frame of the tour style's, which is never shown
+      placed.current = true;
+      const style0 = was?.gate ? was.style : styleOfRoom(first);
+      if (style0 !== live.current.style) setStyleId(style0);
+      if (was?.gate) {
+        setGateG(was.gate);
+        c.style.opacity = '0';
+      }
       const e = m.TourEngine.create({
         canvas: c,
         reduceMotion: prefersReducedMotion(),
@@ -956,7 +1004,7 @@ export function TourPage() {
         setSel({ ...e.selection });
       }
       const way = live.current.cfg.way;
-      const skip = live.current.cfg.skip || !!back;
+      const skip = live.current.cfg.skip || !!back || !!was;
       // MOCK4: the door is the arrival's first frame (DOOR2), in the page over the room; the engine draws no door
       e.d.doorAmt = 0;
       e.doorCu = DOOR_CU;
@@ -972,8 +1020,16 @@ export function TourPage() {
       }
       if (skip) {
         setPhase('room');
-        ui.spots(true);
-        ui.count(items().length, true);
+        if (was?.gate) {
+          // FB56: back at a style's gate: it is put in place at once, no transition (the canvas under it is never shown)
+          const pane = await preparePane(front.current, was.style, 0, was.gate);
+          if (pane) await styleTransition({ out: c, in: pane, sweep: null, reduce: true, scale: 0 });
+          ui.spots(false);
+          ui.label(null, false);
+        } else {
+          ui.spots(true);
+          ui.count(items().length, true);
+        }
         e.background();
         otherCards(e);
       } else {
@@ -1963,6 +2019,8 @@ export function TourPage() {
     );
   /** "הלאה" (and a station of the banner): a leg the scroll is scrubbing plays its rest through; else the trip */
   const goStation = (g: GroupId) => {
+    // FB56: the route in a style beside the tour style walks that style's rooms (the style's plain fade, no clip)
+    if (live.current.style !== TOUR_STYLE) return void goStyle(live.current.style, 0, undefined, g);
     const lg = legNow.current;
     if (lg?.walk) {
       lg.walk = null;
@@ -2048,7 +2106,7 @@ export function TourPage() {
   // ---------- MOCK13 (FB32, FB33): the style menu, the gates and the transition between styles ----------
   /** the pane a gate's frame is drawn on: set, laid out, and its picture decoded before anything moves. MOCK20 (FB53): with
    *  the house's room the visitor is at, which the gate says is coming in that style */
-  async function preparePane(i: number, to: string, frameIdx: number, group: GroupId | null): Promise<HTMLElement | null> {
+  async function preparePane(i: number, to: string, frameIdx: number, group: GateId | null): Promise<HTMLElement | null> {
     setPanes((was) => {
       const next = [...was] as typeof was;
       next[i] = { style: to, frame: frameIdx, group };
@@ -2072,7 +2130,7 @@ export function TourPage() {
     setStyleIdState(id);
     tell();
   };
-  const setGateG = (g: GroupId | null) => {
+  const setGateG = (g: GateId | null) => {
     live.current.gateG = g;
     setGateGState(g);
     tell();
@@ -2090,19 +2148,24 @@ export function TourPage() {
    * engine's plain fade, no clip and no walk (the clips stay the tour style's, FB53); into a style's room by the menu,
    * the room comes empty (its unlit plate) and its products and its light come in with the reveal.
    */
-  const goStyle = (to: string, frameIdx = 0, after?: () => void, group?: GroupId) =>
-    live.current.phase === 'room' &&
-    !live.current.open &&
-    beat(
+  const goStyle = (to: string, frameIdx = 0, after?: () => void, group?: GateId) => {
+    /** FB56: the tour style asked for at another style's entrance: its living room, then out to its door */
+    let door = false;
+    return (
+      live.current.phase === 'room' &&
+      !live.current.open &&
+      beat(
       async (e, m) => {
         setStylesOpen(false);
         await shut(e);
         await wholeFrame(e);
         const from = live.current.style;
         const gateNow = live.current.gateG !== null;
-        const at = live.current.gateG ?? groupOf(live.current.room);
-        const g = group ?? at;
-        const dest = framesIn(to, g)[0] ?? null;
+        const at: GateId = live.current.gateG ?? groupOf(live.current.room);
+        door = (group ?? at) === 'entry' && to === TOUR_STYLE;
+        const g: GateId = door ? 'living-room' : (group ?? at);
+        // FB56: no style has built the entrance but the tour style (its door): a style's entrance is its gate
+        const dest = g === 'entry' ? null : (framesIn(to, g)[0] ?? null);
         if (from === to && g === at && (!gateNow || frameIdx === (window.__hdTourState?.gate ?? 0))) return;
         clearTimeout(turn.current);
         clearTimeout(hint.current);
@@ -2125,7 +2188,7 @@ export function TourPage() {
           place();
           ui.count(items().length, true);
           atRest(e);
-          announce(`${tour.name_he}: ${ROOM_HE[dest]}, ${roomCount(g, to).total} מוצרים בחדר`);
+          announce(`${tour.name_he}: ${ROOM_HE[dest]}, ${roomCount(groupOf(dest), to).total} מוצרים בחדר`);
           title.current?.focus({ preventScroll: true });
           return;
         }
@@ -2172,14 +2235,18 @@ export function TourPage() {
           atRest(e);
           announce(`${tour.name_he}: ${ROOM_HE[live.current.room]}`);
         } else {
-          announce(`${target.name_he}: ${GROUP_HE[g]} בקרוב${target.frames[frameIdx] ? `, ${target.frames[frameIdx]!.title_he}` : ''}`);
+          announce(`${target.name_he}: ${GATE_HE(g)} בקרוב${target.frames[frameIdx] ? `, ${target.frames[frameIdx]!.title_he}` : ''}`);
         }
         title.current?.focus({ preventScroll: true });
       },
       () => goStyle(to, frameIdx, after, group),
-    ).then(() => {
-      if (after && live.current.style === to) after();
-    });
+      ).then(() => {
+        if (live.current.style !== to) return;
+        if (after) after();
+        else if (door) void goOut();
+      })
+    );
+  };
   /** FB33: a style pair's rendered clip (tools/tour/styles.json `style_transitions`): played like a leg, over the window */
   async function playStyleClip(e: TourEngine, clip: NonNullable<ReturnType<typeof styleClip>>): Promise<void> {
     const v = legB.current;
@@ -2661,8 +2728,10 @@ export function TourPage() {
   // dissolve until the T-C* clips exist. MOCK5: every room the owner approved — the living room, the bedroom, the bath,
   // the kitchen and the work room; a room's button lands on its rest frame (FRAMES[room][0])
   // MOCK20 (FB53): the house's room the visitor is at: the gate's (a room its style has not built), or the frame's
-  const group = gateG ?? groupOf(room);
-  const here = (g: GroupId) => inRoom && group === g;
+  // FB56: a style's entrance (its gate: only the tour style has its door) is the house's first stop, before its rooms
+  const atEntry = gateG === 'entry';
+  const group: GroupId = gateG && gateG !== 'entry' ? gateG : groupOf(room);
+  const here = (g: GroupId) => inRoom && !atEntry && group === g;
   // MOCK9 (FB21): from a room, the panel's rooms travel the route like the banner's stations (ahead: the legs; behind:
   // the light); from the door, as before. MOCK20 (FB53): in a style beside the tour style the rooms stay in that style:
   // its own room where it has built one, else its gate for that room ("בקרוב"), never the tour style's
@@ -2684,8 +2753,12 @@ export function TourPage() {
       id: 'tour-out',
       name: 'כניסה',
       at: 'entry',
-      here: phase === 'door',
-      go: () => void (phase === 'door' ? setMore(false) : live.current.style !== TOUR_STYLE ? goStyle(TOUR_STYLE, 0, () => void goOut()) : goOut()),
+      here: phase === 'door' || atEntry,
+      // FB56: in a style beside the tour style the entrance is that style's too: its gate ("בקרוב"), never the tour
+      // style's door (that is a change of style, which only the style menu makes)
+      go: () =>
+        void (phase === 'door' || atEntry ? setMore(false) : live.current.style !== TOUR_STYLE ? goStyle(live.current.style, 0, undefined, 'entry') : goOut()),
+      live: styleId === TOUR_STYLE,
     },
     ...GROUP_IDS.map((g) => ({
       id: g === 'living-room' ? 'tour-living' : `tour-${g}`,
@@ -2724,7 +2797,7 @@ export function TourPage() {
     ? {
         d: dz,
         phase,
-        stop: phase === 'door' ? 0 : GROUP_IDS.indexOf(group) + 1,
+        stop: phase === 'door' || atEntry ? 0 : GROUP_IDS.indexOf(group) + 1,
         stops: GROUP_IDS.length + 1,
         roomHe: ROOM_HE[room],
         houseHe: HOUSE_HE[house],
@@ -2833,7 +2906,7 @@ export function TourPage() {
                     {gStyle.name_he}
                   </span>
                   {/* MOCK20 (FB53): the room the visitor asked for, in this style */}
-                  {gateG ? <span class="sr-only"> · {GROUP_HE[gateG]}</span> : null}
+                  {gateG ? <span class="sr-only"> · {GATE_HE(gateG)}</span> : null}
                 </h1>
               ) : (
                 <p class="h">{gStyle.name_he}</p>
@@ -2841,7 +2914,7 @@ export function TourPage() {
               <span class="tour-sale">
                 {gFrame ? (gFrame.title_he !== gStyle.concept_he ? `${gFrame.title_he} · ` : '') : gStyle.held_he ? `${gStyle.held_he} · ` : ''}
                 <span class="tour-soon" data-soon-room={gateG ?? undefined}>
-                  {gateG ? `${GROUP_HE[gateG]} בסגנון ${gStyle.name_he}: בקרוב` : 'הסיור בקרוב'}
+                  {gateG ? `${GATE_HE(gateG)} בסגנון ${gStyle.name_he}: בקרוב` : 'הסיור בקרוב'}
                 </span>
               </span>
               {gate && gStyle.frames.length > 1 ? (
@@ -2935,7 +3008,7 @@ export function TourPage() {
                       <p class="pane-concept">{S.concept_he}</p>
                       {S.line_he ? <p class="pane-line">{S.line_he}</p> : null}
                       {/* MOCK20 (FB53): the room the visitor asked for, in this style, is coming */}
-                      <p class="pane-soon">{p.group ? `${GROUP_HE[p.group]} בסגנון ${S.name_he}: בקרוב` : 'הסיור בקרוב'}</p>
+                      <p class="pane-soon">{p.group ? `${GATE_HE(p.group)} בסגנון ${S.name_he}: בקרוב` : 'הסיור בקרוב'}</p>
                     </div>
                   ) : null}
                   {f?.draft && !SHARE ? <span class="pane-draft">טיוטה, לפני בדיקה</span> : null}
@@ -3161,10 +3234,11 @@ export function TourPage() {
               </div>
             </div>
             {/* MOCK9 (FB21): the guided route's banner */}
-            {/* MOCK20 (FB53): the guided route is the tour style's (its clips); another style's rooms are reached by their buttons */}
+            {/* MOCK20 (FB53): the clips are the tour style's. FB56: the route is every style's: in a style beside the tour
+                style its stations are that style's rooms (its own frame, or its "בקרוב"), never the tour style's */}
             <RouteBanner
-              at={via ?? group}
-              off={!(inRoom && wm) || !!open || more || !!fixture || gate || styleId !== TOUR_STYLE}
+              at={via ?? (atEntry ? 'entry' : group)}
+              off={!(inRoom && wm) || !!open || more || !!fixture}
               busy={busy}
               onGo={goStation}
             />
@@ -3214,7 +3288,7 @@ export function TourPage() {
               {...(open ? off : {})}
               onClick={toggleMore}
             >
-              <PlanIcon at={phase === 'door' ? 'entry' : AT[group]} />
+              <PlanIcon at={phase === 'door' || atEntry ? 'entry' : AT[group]} />
               <span class="long">המשך הסיור</span>
               <span class="short">הסיור</span>
               <svg
@@ -3253,7 +3327,7 @@ export function TourPage() {
               </button>
             </div>
             {/* a button per room (TOUR1): the door and the living room are here; a room that is not built yet says so */}
-            {dz === 'b' ? <PlanBig at={phase === 'door' ? 'entry' : AT[group]} /> : null}
+            {dz === 'b' ? <PlanBig at={phase === 'door' || atEntry ? 'entry' : AT[group]} /> : null}
             <nav class="tour-rooms" aria-label="חדרים">
               <h2>חדרים</h2>
               <div>

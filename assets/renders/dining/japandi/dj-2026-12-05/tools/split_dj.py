@@ -521,14 +521,18 @@ def ratio_ms(H, P, valid, sigmas=SIGMAS, rowfill=None, eps=2e-3, colfill=None):
         nh, d = wsum(H, v, None, sx=30.0, sy=0.7)
         npp, _ = wsum(P, v, None, sx=30.0, sy=0.7)
         Rr = (nh + eps * d[..., None]) / (npp + eps * d[..., None] + 1e-6)
-        c = (rowfill & ~valid & (d > 0.02)).astype(np.float32)
+        dist = cv2.distanceTransform((~valid).astype(np.uint8), cv2.DIST_L2, 5)
+        ramp = np.clip(dist / 8.0, 0, 1)                         # from the hole's edge inward: no step where it starts
+        c = ((rowfill & ~valid & (d > 0.02)) * ramp).astype(np.float32)
         c = cv2.GaussianBlur(c, (0, 0), 1.0)[..., None]
         R = R * (1 - c) + Rr * c
     if colfill is not None:                    # above and below a wall lamp: its cones continue down / up to the block
         nh, d = wsum(H, v, None, sx=0.7, sy=30.0)
         npp, _ = wsum(P, v, None, sx=0.7, sy=30.0)
         Rc = (nh + eps * d[..., None]) / (npp + eps * d[..., None] + 1e-6)
-        c = (colfill & ~valid & (d > 0.02)).astype(np.float32)
+        dist = cv2.distanceTransform((~valid).astype(np.uint8), cv2.DIST_L2, 5)
+        ramp = np.clip(dist / 8.0, 0, 1)
+        c = ((colfill & ~valid & (d > 0.02)) * ramp).astype(np.float32)
         c = cv2.GaussianBlur(c, (0, 0), 1.0)[..., None]
         R = R * (1 - c) + Rc * c
     return np.clip(R, 0.3, 6.0).astype(np.float32)

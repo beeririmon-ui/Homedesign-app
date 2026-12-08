@@ -17,15 +17,16 @@ export function RouteBanner({
   busy,
   onGo,
 }: {
-  /** the station shown: where the visitor is, or the one a chain is passing */
-  at: GroupId;
+  /** the station shown: where the visitor is, or the one a chain is passing; FB56: `entry`, a style's entrance (its
+   *  "בקרוב"): before the first station */
+  at: GroupId | 'entry';
   /** hidden (the door, the walk in, a close-up open, the panel open) */
   off: boolean;
   busy: boolean;
   onGo: (g: GroupId) => void;
 }) {
   const rail = useRef<HTMLOListElement>(null);
-  const i = ROUTE.indexOf(at);
+  const i = at === 'entry' ? -1 : ROUTE.indexOf(at);
   const next = ROUTE[i + 1] ?? null;
   // the rail keeps the station shown in its middle (a relative scroll: the same in either direction of the page)
   useEffect(() => {

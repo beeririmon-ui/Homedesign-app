@@ -33,6 +33,25 @@ function loadDocument(href: string, to: string | Promise<string>, replace = fals
   void to.then(go, () => go(href));
 }
 
+/**
+ * FB56: whether the page shown is the one the document loaded at (false once the visitor has moved inside the app: a
+ * link, the browser's back or forward). The tour reads it: a fresh visit to `/tour/` starts at the door, a way back to
+ * it from a page of the shop comes back to where the visitor was.
+ */
+let moved = false;
+export const firstLoad = (): boolean => !moved;
+
+/**
+ * FB56: the address of the page shown changes in place: no history entry, no scroll, the page not mounted again (the
+ * tour writes the visitor's place in its address). The history entry's own state is kept (a close-up's, MOCK13).
+ */
+export function replacePath(to: string): void {
+  const next = normalise(to);
+  if (next === path.value) return;
+  if (!MEMORY && typeof history !== 'undefined') history.replaceState(history.state, '', next);
+  path.value = next;
+}
+
 export function navigate(to: string, opts: { replace?: boolean } = {}): void {
   const next = normalise(to);
   // S19, QA ת55: the cart, the checkout and the order page always load as their own document (no beacon, their own CSP)
@@ -44,6 +63,7 @@ export function navigate(to: string, opts: { replace?: boolean } = {}): void {
     if (opts.replace) history.replaceState(null, '', next);
     else history.pushState(null, '', next);
   }
+  moved = true;
   path.value = next;
   if (typeof window !== 'undefined') window.scrollTo({ top: 0 });
 }
@@ -51,6 +71,7 @@ export function navigate(to: string, opts: { replace?: boolean } = {}): void {
 export function initRouter(): void {
   if (MEMORY) return;
   addEventListener('popstate', () => {
+    moved = true;
     path.value = location.pathname + location.search;
   });
 }

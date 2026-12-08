@@ -1129,7 +1129,8 @@ html[data-design='c'] body:has(.tour) .site-header {
   border-bottom: 0;
 }
 /* the room tool's link is not part of the tour's corner: the menu holds the rooms */
-html[data-design='c'] body:has(.tour) .nav a[href='/rooms/living-room/'] {
+html[data-design='c'] body:has(.tour) .nav a[href='/rooms/living-room/'],
+html[data-design='c'] body:has(.tour) .nav a.nav-tour {
   display: none;
 }
 html[data-design='c'] body:has(.tour) .nav a {

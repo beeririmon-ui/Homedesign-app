@@ -7,6 +7,13 @@ import type { Route } from '../router';
 import { ContactBlock } from './Contact';
 import { Wordmark } from '../design/Wordmark';
 
+/**
+ * FB56: in a build with the tour (HD_PUBLIC=0: the preview, the share build, the internal site) the site opens at the
+ * tour (TOUR-Q2), so the wordmark and the header's link lead back to it, where the visitor was and in the style they
+ * chose — not to the room tool's Nordic house (/rooms/living-room/), which changed the style under them.
+ */
+const TOUR = typeof __TOUR__ !== 'undefined' && __TOUR__;
+
 export function Layout({ route, children }: { route: Route; children: ComponentChildren }) {
   const first = useRef(true);
   const key = JSON.stringify(route);
@@ -31,13 +38,19 @@ export function Layout({ route, children }: { route: Route; children: ComponentC
       <header class="site-header">
         <div class="wrap">
           {/* §6.2: the wordmark's place, words only ("הבית" until a name is chosen, ART5); MOCK9: one component */}
-          <a class="brand" href="/" aria-label="דף הבית">
+          <a class="brand" href={TOUR ? '/tour/' : '/'} aria-label="דף הבית">
             <Wordmark />
           </a>
           <nav class="nav" aria-label="ראשי">
-            <a href="/rooms/living-room/" aria-current={route.name === 'room' ? 'page' : undefined}>
-              סלון
-            </a>
+            {TOUR ? (
+              <a href="/tour/" class="nav-tour" aria-current={route.name === 'tour' ? 'page' : undefined}>
+                הסיור
+              </a>
+            ) : (
+              <a href="/rooms/living-room/" aria-current={route.name === 'room' ? 'page' : undefined}>
+                סלון
+              </a>
+            )}
             {/* MOCK13 (FB34): the share build's shop is closed: no cart */}
             {SHARE ? null : (
               <a
