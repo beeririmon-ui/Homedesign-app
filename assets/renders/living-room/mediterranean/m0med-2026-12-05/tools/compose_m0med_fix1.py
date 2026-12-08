@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """compose_m0med_fix1.py: the fix1 frames and checks from the staged files only (render-agent, 2026-12-08). 0 tokens.
-  python3.12 -I -B compose_m0med_fix1.py <stage> <work>
+  python3.12 -I -B compose_m0med_fix1.py <stage> <work> [fix1|fix2]  (the manifest part work/split-manifest-part-<sfx>.json)
 Writes default-frame-m0med-fix1.png (public, no trio: PR1) and default-frame-m0med-internal-fix1.png (1920 x 1080, INTER_AREA), the
 canvas stacks for the sheets (A, B, C), and checks-compose-fix1.json: RND2 hide-one for every layer, the options B and C against A,
 the empty room (the base, exposure A) against the full room (exposure B) outside every product / shadow / light, and the frame's
@@ -20,8 +20,8 @@ import split_m0med as SP  # noqa: E402
 dil = SP.dil
 
 
-def main(stage, work):
-    man = json.load(open(os.path.join(work, "split-manifest-part-fix1.json")))
+def main(stage, work, sfx="fix1"):
+    man = json.load(open(os.path.join(work, f"split-manifest-part-{sfx}.json")))
     rgb8 = lambda p: np.asarray(Image.open(p).convert("RGB"))
     rgba8 = lambda p: np.asarray(Image.open(p).convert("RGBA"))
     base = rgb8(os.path.join(stage, "plate-PMED-fix1.png"))
@@ -30,8 +30,8 @@ def main(stage, work):
     lights = [(l["lamps"][0], rgb8(os.path.join(stage, l["file"]))) for l in man["light"]]
     full = SP.compose(base, layers, lights)
     pub = SP.compose(base, layers, lights, skip=("framed-art",))
-    Image.fromarray(cv2.resize(full, (1920, 1080), interpolation=cv2.INTER_AREA)).save(os.path.join(stage, "default-frame-m0med-internal-fix1.png"), optimize=True)
-    Image.fromarray(cv2.resize(pub, (1920, 1080), interpolation=cv2.INTER_AREA)).save(os.path.join(stage, "default-frame-m0med-fix1.png"), optimize=True)
+    Image.fromarray(cv2.resize(full, (1920, 1080), interpolation=cv2.INTER_AREA)).save(os.path.join(stage, f"default-frame-m0med-internal-{sfx}.png"), optimize=True)
+    Image.fromarray(cv2.resize(pub, (1920, 1080), interpolation=cv2.INTER_AREA)).save(os.path.join(stage, f"default-frame-m0med-{sfx}.png"), optimize=True)
     Image.fromarray(full).save(os.path.join(work, "stack-full.png"))
     Image.fromarray(pub).save(os.path.join(work, "stack-public.png"))
     rnd2 = {}
@@ -65,10 +65,10 @@ def main(stage, work):
     dAB = np.abs(pub.astype(int) - base.astype(int)).max(-1)
     checks = dict(rnd2_hide_one=rnd2, options_vs_default=opts,
                   empty_vs_full=dict(unlit_equals_base=bool((unlit == base).all()), outside_px=int(out.sum()), max_diff_outside=int(dAB[out].max())),
-                  frames=dict(public="default-frame-m0med-fix1.png", internal="default-frame-m0med-internal-fix1.png"))
-    json.dump(checks, open(os.path.join(stage, "checks-compose-fix1.json"), "w"), indent=1)
+                  frames=dict(public=f"default-frame-m0med-{sfx}.png", internal=f"default-frame-m0med-internal-{sfx}.png"))
+    json.dump(checks, open(os.path.join(stage, f"checks-compose-{sfx}.json"), "w"), indent=1)
     print(json.dumps(dict(rnd2_max=max(v["changed_outside_its_region_px"] for v in rnd2.values()), options=opts, empty_vs_full=checks["empty_vs_full"])))
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])
