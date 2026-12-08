@@ -1,0 +1,214 @@
+{
+ "date": "2026-12-08",
+ "by": "qa-agent",
+ "scope": "D1-J / D2-J fix1, delta QA (EFF1.2/EFF1.3): only what changed against docs/qa/qa-dj-2026-12-05.json: DJ-B1..B7, DJ-M1, the design review's DJD-M1..M6, the renderer's own three regressions, new ghosts or halos, RND2, a pix-gate sample, the owner sheet",
+ "handoff": "render-agent scratchpad japandi-dining/qa-handoff-dj-fix1.json; 89 manifest entries, sha256 89/89 match; manifest-fix1.json and manifest-wheels-fix1.json (all 36 layers and the 3 vase options are new -fix1 files)",
+ "inputs_read": [
+  "docs/qa/qa-dj-2026-12-05.json",
+  "docs/proposals/japandi-dj-design-review-2026-12-05.md (addendum 2026-12-08: the 10 % waiver for B2-B6, code first, one round)",
+  "data/economics/prices-dj-2026-12-08.md",
+  "data/economics/products.json",
+  "docs/studio-rules.md FB55"
+ ],
+ "evidence_root": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/qa-dj-fix1/ (out/, crops/, pix/, tools/); paths below relative to the session scratchpad",
+ "verdict": "not ready to report the room to the owner. fix1 closed every product-fidelity blocker (B1 colour, B2-B6 sizes and shapes on the card within +-5 %) and B7, plus DJD-M1..M6; RND2 0; no supplier pixels. But the code refits left new artifacts on sold products in the default frames (DJ-B8, blocking): a pale cap on top of the D2 stone block seen at x1, and at x2.2 ghost rims of the old rice bowls and mugs in the niche and a pale fringe with a dark plume round the walnut boards. And DJ-M1 is not closed: the empty room still shows a runner panel and white flecks on the table, and the bench top is now half black (a fix1 regression). One more code round (fix2, 0 tokens), then the owner.",
+ "ready_to_report_to_owner": false,
+ "fix2": "code, 0 tokens, render-agent: (1) plate-D2J-fix1 and the D2 lamp light: add the old hero/E3 lamp top to the relight mask (unlit plate x ratio field, as B7); (2) for each refit product (rice bowls, mugs, boards, holders) rebuild the fill inside the union of the old and new footprints from the unlit plate x ratio field and the layers below, so no old silhouette survives; clip the boards' shadow to the contact (no plume above the paddle head); (3) fixed-furniture D1: the table top under the runner, holders and vase from the table's own grain with no panel outline or flecks, and the bench-top fill made opaque oak (or alpha 0 there, as before fix1, the plate's bench is clean); then x1 / x2.2 eye on both frames and the empty states, hide-one RND2, and the sheets rebuilt. QA after it: only these items",
+ "findings": [
+  {
+   "id": "DJ-B1",
+   "was": "blocking",
+   "status": "closed",
+   "measure": "block interior L* 54.5, C* 11.2, h 71 deg in both frames (SKU 7-13, h 54-72); size unchanged 38x69 / 43x70 px; no square base",
+   "evidence": [
+    "scratchpad/qa-dj-fix1/crops/lamps-x2.2-d2-d1.png"
+   ]
+  },
+  {
+   "id": "DJ-B2",
+   "was": "blocking",
+   "status": "closed (size); low ring DJ-L16",
+   "measure": "tall 85 px high x 48 wide (target 86 / 47), short 54 x 45 (53 / 45); tapers about 15 cm into the cups",
+   "evidence": [
+    "scratchpad/qa-dj-fix1/crops/d1-candles-grid.png",
+    "scratchpad/qa-dj-fix1/crops/d1-holders-x2.2.png",
+    "scratchpad/qa-dj-fix1/crops/d1-holders-before-after-x3.png"
+   ]
+  },
+  {
+   "id": "DJ-B3",
+   "was": "blocking",
+   "status": "closed (size and shape); the ring is DJ-B8 d",
+   "measure": "front board 136 x 81 px incl. the 4-6 px side face (target 135 x 78); board/paddle 0.89 (card 0.87); hole on the centre line (883 vs 880.5)",
+   "evidence": [
+    "scratchpad/qa-dj-fix1/crops/d2-boards-grid.png"
+   ]
+  },
+  {
+   "id": "DJ-B4",
+   "was": "blocking",
+   "status": "closed",
+   "measure": "D2 100 x 101 px (clay 102 x 99), widest 0.40 from the top, foot about 0.50 of the width; D1 = D2 projected, 84 x 93 (clay 87 x 92), widest 0.42; p95 L* 33.5-34 (ink rule 35, accepted), mean 7.3, C* 2.5; the rim ring gone",
+   "evidence": [
+    "scratchpad/qa-dj-fix1/crops/lamps-x2.2-d2-d1.png"
+   ]
+  },
+  {
+   "id": "DJ-B5",
+   "was": "blocking",
+   "status": "closed (size); the ring is DJ-B8 b",
+   "measure": "about 65 x 29 px per bowl by eye (target 62 x 28, +5 % / +4 %); alpha boxes 66 x 32 and 63 x 31 include the ghost rim",
+   "evidence": [
+    "scratchpad/qa-dj-fix1/crops/d2-ricebowls-ba-x4.png"
+   ]
+  },
+  {
+   "id": "DJ-B6",
+   "was": "blocking",
+   "status": "closed (shape); the ring is DJ-B8 c",
+   "measure": "rim 42.5, foot 31-34, body 42.5 px high (target 41 / 30 / 41): reads conical with the loop handle and the charcoal band",
+   "evidence": [
+    "scratchpad/qa-dj-fix1/crops/d2-mugs-ba-x4.png"
+   ]
+  },
+  {
+   "id": "DJ-B7",
+   "was": "blocking",
+   "status": "closed (a, b, c, d); the D2 lamp zone now has a different artifact (DJ-B8 a); a faint pale box behind the mills (DJ-L18)",
+   "measure": "no pale box round the D1 block, no bright strip under the D2 bowl, no dark square by the D2 block, no pale strip under the cruet at x2.2; unlit vs lit plates registered (0.05-0.08 px)",
+   "evidence": [
+    "scratchpad/qa-dj-fix1/crops/d2-counter-x2.2.png",
+    "scratchpad/qa-dj-fix1/crops/d2-cruet-ba-x3.png",
+    "scratchpad/qa-dj-fix1/crops/lamps-x2.2-d2-d1.png"
+   ]
+  },
+  {
+   "id": "DJ-B8",
+   "severity": "blocking",
+   "status": "new (fix1 regression)",
+   "what": "artifacts of the code refits and the base rebuild, on sold products in the default frames: (a) D2: a pale rectangle on top-left of the stone block, from plate-D2J-fix1 and the D2 lamp light layer: at x1 the lamp reads as a block with a second white piece on top (a shape the product does not have); (b) D2 rice bowls: a pale band and a second rim where the old larger bowls stood, smeared grain behind them and an orange sliver between them (x2.2); (c) D2 mugs: pale rims above the black band and pale plates under each mug where the old cylinders stood, honey fill inside the handles (x2.2); (d) the walnut boards, both frames: a pale fringe round the pair and, in D1, a dark plume above the paddle head from the shadow layer (x2.2)",
+   "fix": "fix2 steps (1) and (2), code, 0 tokens",
+   "owner": "render-agent",
+   "tokens": 0,
+   "evidence": [
+    "scratchpad/qa-dj-fix1/crops/d2-block-sources-x3.png",
+    "scratchpad/qa-dj-fix1/crops/lamps-x2.2-d2-d1.png",
+    "scratchpad/qa-dj-fix1/crops/d2-niche-x2.2.png",
+    "scratchpad/qa-dj-fix1/crops/d2-ricebowls-ba-x4.png",
+    "scratchpad/qa-dj-fix1/crops/d2-mugs-ba-x4.png",
+    "scratchpad/qa-dj-fix1/crops/d1-boards-ba-shadow-x3.png",
+    "scratchpad/qa-dj-fix1/crops/d1-kitchen-x2.2.png",
+    "scratchpad/qa-dj-fix1/crops/d2-counter-x2.2.png"
+   ]
+  },
+  {
+   "id": "DJ-M1",
+   "severity": "medium",
+   "status": "open (a partly; a new regression)",
+   "what": "empty room (unlit plate + fixed-furniture, the reveal): (a) the table still shows a runner-shaped panel with seam lines and white flecks where the holders and the vase stand; the chair rail is clean now; (b) jar ghost and black blob gone from the lit plates (closed); (c) the runner notch under the vase is gone (closed); (d) the sprig floats when the vase is off: a site condition (below); NEW: the bench top under the pad is now about 56 % opaque near-black in fixed-furniture-fix1 (L* 12; before fix1 alpha 0 there and the plate's clean bench showed): half the bench reads black whenever the pad is off",
+   "fix": "fix2 step (3), code, 0 tokens",
+   "owner": "render-agent",
+   "tokens": 0,
+   "evidence": [
+    "scratchpad/qa-dj-fix1/crops/d1-empty-unlit-table-bench-x1.png",
+    "scratchpad/qa-dj-fix1/crops/d1-empty-lit-x0.7.png"
+   ]
+  },
+  {
+   "id": "DJD-M1",
+   "status": "closed",
+   "measure": "table lighter oak with a pool under the lanterns; the renderer's ends 9.8 L* under the centre against 10 asked: inside measuring noise, accepted"
+  },
+  {
+   "id": "DJD-M2",
+   "status": "closed",
+   "measure": "niche back panel L* 42-45, C* 19.5, h 62 (asked 32-42, up to 50 by an LED; C* <= 22; h 55-70): reads lit smoked oak; the honey halo round the mugs and bowls is gone (the pale ghost rims are DJ-B8)"
+  },
+  {
+   "id": "DJD-M3",
+   "status": "closed; low DJ-L19",
+   "measure": "a faint warm oval of the right lantern behind the branches at x1; median 35.3 on glass 35.7, p95 52.9 against a cap of 50; its left edge is hard at x2.2",
+   "evidence": [
+    "scratchpad/qa-dj-fix1/crops/d1-window-x2.2.png"
+   ]
+  },
+  {
+   "id": "DJD-M4",
+   "status": "closed (accepted)",
+   "measure": "D1 dining rug median b* +3.5 (renderer's mean +6.8, 0.8 over +6), the 2.4 % below 0 on its window side, which the rule allows; runner +4.2; reads warm stone"
+  },
+  {
+   "id": "DJD-M5",
+   "status": "closed for what it named",
+   "measure": "jar ring gone; grey towel L* 25.9 vs natural 42.8 (ΔL 17, asked >= 10), a* 1.1, b* 1.3, folds back; layer rings 0 except the lanterns' reflection edge; the new rings come from the refits (DJ-B8)"
+  },
+  {
+   "id": "DJD-M6",
+   "status": "closed; low DJ-L20",
+   "measure": "owner-sheet-dj-fix1.jpg: plain Hebrew, one question (approval 3), spend in the header (8,200 of 8,250, fix round 0), the fill shown per frame in colour (11 % + rugs 9 % in D1, 5 % + 4 % in D2), '17 products for sale, 8 seen at first glance, the rest in close-up' (17 = the brief's 18 minus the empty paper stand: correct), the vase wheel with our three studio stills. It shows the frames with DJ-B8 a: rebuild after fix2",
+   "evidence": [
+    "scratchpad/qa-dj-fix1/crops/owner-top.jpg",
+    "scratchpad/qa-dj-fix1/crops/owner-bottom.jpg"
+   ]
+  }
+ ],
+ "renderer_regressions": {
+  "plaster_above_the_lamp": "D1 closed (soft, textured up-wash); D2 the plaster is back but the zone carries the pale cap (DJ-B8 a)",
+  "grey_towel_folds": "closed: folds and creases back, darker grey",
+  "niche_margins": "the honey halo is gone; pale ghost rims of the old bowls and mugs remain (DJ-B8 b, c)"
+ },
+ "open_items": {
+  "sprig_floats_when_the_vase_is_hidden": "condition before site (frontend: tie vase-sprig to the centerpiece-vase slot); not a render blocker: all three options share the sprig, so it floats only in an empty-slot reveal state",
+  "moon_jar_mean_L_4.8_to_7.3": "pass: the rise is the shoulder sheen alone (median L* 2.5, C* 2.5: charcoal-black), matching the satin glaze of SKU photo 06; p95 33.5-34 accepted against 35"
+ },
+ "rnd2": {
+  "hide_one_outside_px": {
+   "D1-J": 0,
+   "D2-J": 0
+  },
+  "layers": 36,
+  "vase_options_outside_union_px": {
+   "vase-cj-matte-frosted-tapered-28": 0,
+   "vase-cj-coarse-sand-white-tall": 0
+  },
+  "default_frames_reproduced": "INTER_AREA of QA's stack, max 1 level",
+  "evidence": [
+   "scratchpad/qa-dj-fix1/out/rnd2.json"
+  ]
+ },
+ "supplier_pixels": {
+  "verdict": "none",
+  "how": "repo pixcheck + QA pix3 on QA's own x1 and x3 crops of 15 changed layers (both stone blocks, both boards, both jars, holders, rice bowls, mugs, towels, lantern shades, cruet, bench pad, runner, the tapered option): 30/30 no copy, max 4 (pixcheck) / 9 (pix3) inliers, NCC <= 0.2; no var2 call this round, so the raw returns are unchanged (cleared on 2026-12-05)",
+  "evidence": [
+   "scratchpad/qa-dj-fix1/pix/results.tsv"
+  ]
+ },
+ "exposure": "frame mean L* D1-J 28.9 (pass), D2-J 22.8 (DJ-L8 stays open)",
+ "fb43": "the price condition is closed for the seven products: holders ₪459, bench pad ₪299, bowl ₪149, stone lamp ₪429, towels ₪159 (FB55), boards ₪349, the Black L vase ₪209 on the site (row ₪199 for White L); still open: shipping rows for the runner dark grey, the lantern pair 2Pcs and the towels (AE token expired), and the E27 kit model (not verified)",
+ "conditions_before_site": [
+  {
+   "what": "tie vase-sprig to the centerpiece-vase slot; start the empty room from plate-D?J-unlit-fix1.png",
+   "owner": "frontend-dev"
+  },
+  {
+   "what": "shipping rows for the runner dark grey, the lantern pair and the towels after the owner's AE re-auth; the E27 kit",
+   "owner": "the coordinator and sourcing"
+  },
+  {
+   "what": "write the assets/manifest.json entries only after fix2, with this QA status",
+   "owner": "the coordinator"
+  }
+ ],
+ "low_findings_new": [
+  "DJ-L16",
+  "DJ-L17",
+  "DJ-L18",
+  "DJ-L19",
+  "DJ-L20"
+ ],
+ "low_findings_closed": {
+  "DJ-L7": "partly: the grey towel now ΔL 17 under the natural (the narrow folding stays)",
+  "DJ-L10": "the jar p95 33.5-34, accepted"
+ },
+ "repo_checks": "test:all not run (no site code); checks-fix1.json RND2 reproduced (0); gate-dj-fix1.json reproduced on a 15-layer sample"
+}
