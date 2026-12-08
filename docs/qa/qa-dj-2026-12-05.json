@@ -1,0 +1,683 @@
+{
+ "date": "2026-12-08",
+ "by": "qa-agent",
+ "scope": "D1-J and D2-J, the Japandi kitchen and dining room (assets/renders/dining/japandi/dj-2026-12-05/): full independent review of a new room before owner approval 3 (EFF1.2 milestone). Every product layer of layers/manifest.json in both frames, the vase wheel (3 options), plates, lights, shadows, the cross-frame swaps and the re-edits V2c, E3c, E5c, E3d",
+ "handoff": "render-agent scratchpad japandi-dining/qa-handoff-dj-2026-12-05-r2.json; 94 manifest entries, sha256 94/94 match, none missing; not written to assets/manifest.json",
+ "inputs_read": [
+  "docs/studio-rules-digest.md",
+  "briefs/scene-japandi-dining-2026-12-05.md",
+  "data/selections/dining-room.japandi.json",
+  "the 20 cards it names in data/products/**",
+  "assets/prompts/japandi-house-2026-12-05/jobs.json",
+  "docs/qa/qa-m0j-2026-12-04.json",
+  "docs/qa/qa-m0j-fix1-2026-12-04.json",
+  "docs/proposals/japandi-dj-design-review-2026-12-05.md (partial, commit d9d0d981)"
+ ],
+ "report": "this JSON only: the coordinator scoped the outputs to this file and the backlog lines (no md written this round)",
+ "evidence_root": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/qa-dj/ (out/, crops/, pix/, tools/); paths below are relative to the session scratchpad",
+ "verdict": "fail (blocking): not ready for owner approval 3. Six products are off the card beyond tolerance or in colour (DJ-B1 stone lamp salmon C* 28 vs SKU 7-13; DJ-B2 lava holders +23 % / +44 % tall; DJ-B3 front walnut board -17 % / -20 %, both frames; DJ-B4 moon jar squat with a broad foot, D1 +18 % wide; DJ-B5 rice bowls +18 % / +25 %; DJ-B6 mugs straight cylinders where the 350 ml SKU is a tapered cone) and the relit bases leak hero objects into the default frames (DJ-B7: pale box round the D1 lamp, bright strip under the D2 bowl, dark square by the D2 lamp, pale strip under the projected cruet and mills), all seen at x2.2. Passes: RND2 0 (hide-one, 3 vase options, 8 random combos); no supplier pixels (87 crops + 9 edit returns + 14 uploaded refs, 0 copies); no supplier image in any call; frames reproduce the stack (max 2 levels); camera, plan, DIR2 architecture, blue hour, rug stand-ins, empty paper-stand slot, unsold layers marked; meiping, V2c tapered (no collar), V3, runner, bench pad, curtain, lanterns, cruet, mills, bowl, tray, dispenser (D2) and towel length on the card.",
+ "ready_for_owner_approval_3": false,
+ "fix_route_and_cost": "every blocking fix has a 0-token code route (below). Three of them (B2 holders x0.81/x0.70, B4 jar profile warp, B5 rice bowls x0.85) exceed the brief's 10 % code-refit limit (ch. 11, F3): the designer can waive it because each is refit from a raw return drawn at 2.3-4.8x (a downscale, no blur); otherwise 3 nano 2K edits (E1, E3 for jar+front board, E5 for bowls+mugs) = 1,200 tokens, over the room cap (8,200 of 8,250 spent, 50 left): an overrun goes back to the owner (FB50). After the round: one eye and one QA on what changed (EFF1.3)",
+ "counts": {
+  "product_layers": 36,
+  "wheel_options": 2,
+  "pass": 20,
+  "pass_low": 6,
+  "fail_blocking": 11,
+  "fail_medium": 1,
+  "lights": 3,
+  "plates": 4
+ },
+ "findings": [
+  {
+   "id": "DJ-B1",
+   "severity": "blocking",
+   "assets": [
+    "layers/D2/kitchen-sconce/...430468.png",
+    "layers/D1/kitchen-sconce/...430468.png (D2 projected)"
+   ],
+   "what": "the travertine block reads salmon-orange: interior L* 55, C* 28, h 61 deg in both frames; SKU photos (16 cm 'yellow stone') C* 7-8 unlit, 13 lit at dusk, h 54-72; the plaster beside it under the same lamp is near neutral (C* 3.7, h 85), so it is not the light. Shape and size pass (8x8x16 vertical, 47x74 px vs clay 47x71, no square base)",
+   "fix": "code, 0 tokens: as the designer's DJD-B1 (hue/chroma of the D2 block toward the SKU, then re-project to D1), pores kept; accept at x1 and x2.2 next to SKU photo 02/03 in scratch",
+   "owner": "render-agent",
+   "tokens": 0,
+   "evidence": [
+    "scratchpad/qa-dj/crops/lamps-x2.2-d2-d1.png",
+    "scratchpad/qa-dj/crops/d2-shelf-x3.png",
+    "scratchpad/qa-dj/pix/sup-wall-sconce-aliexpress-wabi-sabi-natural-stone-430468.jpg",
+    "scratchpad/qa-dj/out/lab.json"
+   ]
+  },
+  {
+   "id": "DJ-B2",
+   "severity": "blocking",
+   "assets": [
+    "layers/D1/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders.png",
+    "its shadow"
+   ],
+   "what": "both lava holders oversized against the card (11 and 7 cm, D 6) at the depth of their own contact line: tall 106 px vs 86 (+23 %), short 76 px vs 53 (+44 %); short width 55 px vs 45. The shape is right (spiral body, flared cup, stepped foot, charcoal) and the tapers are right (about 15 cm). E1 already reported +36 %; e1b did not bring them to size",
+   "fix": "code, 0 tokens (designer waiver of the 10 % rule): from the e1b raw return (crop x2.33) scale the tall x0.81 and the short x0.70 about their foot contacts, keep the tapers' cups aligned, rebuild what they uncover (plaster, chair rail, runner) from the layers below per F3, new contact shadows, RND2. Else one E1 nano 2K edit, 400 tokens, input built at the card size with an acceptance in px (86 / 53 +-5 %)",
+   "owner": "render-agent; waiver: master-designer; tokens if edited: the coordinator (over the room cap)",
+   "tokens": "0 (code) or 400 (edit)",
+   "evidence": [
+    "scratchpad/qa-dj/crops/d1-candles-grid.png",
+    "scratchpad/qa-dj/crops/d1-table-x2.2.png",
+    "scratchpad/qa-dj/pix/sup-lava.jpg"
+   ]
+  },
+  {
+   "id": "DJ-B3",
+   "severity": "blocking",
+   "assets": [
+    "layers/D2/cutting-boards/cutting-boards-cj-black-walnut-paddle-pair-39-34.png",
+    "layers/D1/cutting-boards/... (D2 projected)",
+    "their shadows"
+   ],
+   "what": "the paddle is right (152 px = 38 cm vs 39) but the front rounded board (F 34 x 19.5) is 113 x 62 px = 28.4 x 15.6 cm at 3.98 px/cm: -17 % high, -20 % wide; board/paddle 0.74 vs 0.87. The re-edit fixed the shape (rounded rectangle with its hole, paddle behind) and the group box (115 x 152 vs clay 107 x 154) hid the small board. Source: our warm-modern studio still has the same 0.74 ratio (DJ-L12)",
+   "fix": "code, 0 tokens: from the e3c raw return enlarge the front board x1.19 about its bottom-centre contact (a downscale from the raw; it covers its old footprint, no fill), new contact shadow, re-project to D1. Else one E3 nano 2K edit, 400 tokens, shared with DJ-B4",
+   "owner": "render-agent",
+   "tokens": "0 (code) or 400 (E3, with B4)",
+   "evidence": [
+    "scratchpad/qa-dj/crops/d2-boards-grid.png",
+    "scratchpad/qa-dj/crops/d2-sink-boards-x3.png",
+    "scratchpad/qa-dj/crops/d1-kitchen-x2.2.png",
+    "scratchpad/qa-dj/crops/still-boards-third.png"
+   ]
+  },
+  {
+   "id": "DJ-B4",
+   "severity": "blocking",
+   "assets": [
+    "layers/D1/open-shelf-ceramics/vase-cj-matte-moon-jar-white.png",
+    "layers/D2/open-shelf-ceramics/vase-cj-matte-moon-jar-white.png",
+    "their shadows"
+   ],
+   "what": "Style G black, SKU photo 06: H 25, W 23, base 11, widest about 40 % from the top, a long taper to a narrow foot. Drawn squat with a broad foot: D1 103 x 96 px vs clay 87 x 92 (width +18 %); D2 111 x 103 vs clay 102 x 99 (width +9 %); foot 0.70-0.76 of the width vs 0.46. D1's jar is the D1 hero's own drawing (the brief asks each product once, in its home frame D2, projected). Also its p95 L* is 26 / 22 against the brief's ink rule of 35, with a bright rim ring (DJD-M5)",
+   "fix": "code, 0 tokens: D1 takes the D2 jar projected (as the boards and lamp); then a row-profile warp of the D2 jar's lower 45 % to the SKU profile (foot 0.48 of the width), lift its lit side to p95 >= 35 without lightening the mean, trim the alpha to the silhouette +2-6 px; re-cut, shadow, RND2. Else the E3 edit (400, shared with B3) with 'moon jar 25 high, 23 wide, a narrow 11 cm foot'",
+   "owner": "render-agent; waiver for the warp: master-designer",
+   "tokens": "0 (code) or 400 (E3, with B3)",
+   "evidence": [
+    "scratchpad/qa-dj/crops/d2-shelf-x3.png",
+    "scratchpad/qa-dj/crops/lamps-x2.2-d2-d1.png",
+    "scratchpad/qa-dj/crops/d1-kitchen-x2.2.png",
+    "scratchpad/qa-dj/pix/sup-vase-cj-matte-moon-jar-white.jpg"
+   ]
+  },
+  {
+   "id": "DJ-B5",
+   "severity": "blocking",
+   "assets": [
+    "layers/D2/tableware-set/tableware-set-cj-speckled-oat-stoneware-bowl-13.png",
+    "its shadow"
+   ],
+   "what": "each rice bowl 73 x 35 px against 62 x 28 for 13.6 x 6 cm at 4.55 px/cm (X 6.85, d 3.99 m; the niche opening checks the scale at 87 of 90 cm): +18 % wide, +25 % high. Glaze, speckle and foot read right",
+   "fix": "code, 0 tokens (waiver): scale each bowl x0.85 about its foot on the shelf from the hd2j raw, refill the niche wood from the unlit plate relit, shadow, RND2. Else one E5 nano 2K edit, 400 tokens, shared with DJ-B6",
+   "owner": "render-agent",
+   "tokens": "0 (code) or 400 (E5, with B6)",
+   "evidence": [
+    "scratchpad/qa-dj/crops/d2-ricebowls-grid.png",
+    "scratchpad/qa-dj/crops/d2-niche-x2.png",
+    "scratchpad/qa-dj/crops/d2-niche-x2.2.png"
+   ]
+  },
+  {
+   "id": "DJ-B6",
+   "severity": "blocking",
+   "assets": [
+    "layers/D2/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png",
+    "its shadow"
+   ],
+   "what": "the 350 ml SKU (photo 01, Dark brown) is a cone: rim 9.8, foot 6.6, height 9, a large loop handle. Drawn as straight cylinders (foot 42 px vs 30 expected, +40 %) and 46.5 px high vs 41 (+13 %). The charcoal rim band and the sandy body are right. The brief's 'how it lies' omitted the taper (the M0-J process lesson again)",
+   "fix": "code, 0 tokens: per-row horizontal taper warp of each body (1.0 at the rim to 0.67 at the foot, handle kept), height x0.89 about the base, refill the niche floor from the unlit plate relit, shadow, RND2. Else the E5 edit (400, shared with B5) with 'conical, 9.8 rim tapering to a 6.6 foot, large loop handle'",
+   "owner": "render-agent; brief wording: master-designer",
+   "tokens": "0 (code) or 400 (E5, with B5)",
+   "evidence": [
+    "scratchpad/qa-dj/crops/d2-mugs-grid.png",
+    "scratchpad/qa-dj/crops/d2-niche-x2.2.png",
+    "scratchpad/qa-dj/pix/sup-mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.jpg"
+   ]
+  },
+  {
+   "id": "DJ-B7",
+   "severity": "blocking",
+   "assets": [
+    "plate-D1J.png",
+    "plate-D2J.png",
+    "layers/D2/condiment-cruet and condiment-mills (projected from D1)",
+    "light/D1/wall-sconce-...430468.png"
+   ],
+   "what": "the relit bases carry the hero objects (a smoothed hero/plate ratio): seen in the default frames at x2.2 (D2 bowl strip faintly at x1): (a) D1: a pale rounded box round the projected stone block, the ghost of H-D1J's curved shade, with a matching hole in the lamp's light layer (the renderer's 'halo around the D1 lamp'); (b) D2: a bright strip under and right of the projected bowl, the ghost of the larger hero bowl (the renderer's 'bright strip'); (c) D2: a dark rectangle left of the block (old E3 square); (d) D2: a pale counter strip under the projected cruet and mills (D1 counter rows carried in the layers). The unlit plates are clean and registered to the lit ones (phase shift < 0.01 px)",
+   "fix": "code, 0 tokens: rebuild each lit base inside the union of every hero/edit product footprint and every swapped or projected footprint as unlit plate x a light-ratio field interpolated across those holes (no object leaks); fill the light layer's hole the same way; cut the projected cruet/mills alpha at the counter line; rerun hide-one RND2 and the x2.2 eye on both frames",
+   "owner": "render-agent",
+   "tokens": 0,
+   "evidence": [
+    "scratchpad/qa-dj/crops/d1-lamp-halo-sources.png",
+    "scratchpad/qa-dj/crops/lamps-x2.2-d2-d1.png",
+    "scratchpad/qa-dj/crops/d2-bowl-strip-4states-x2.png",
+    "scratchpad/qa-dj/crops/d2-counter-x2.2.png",
+    "scratchpad/qa-dj/crops/d1-jar-ghost-x2.png"
+   ]
+  },
+  {
+   "id": "DJ-M1",
+   "severity": "medium",
+   "assets": [
+    "layers/D1/fixed-furniture/fixed-furniture-dj-table-chairs-bench.png",
+    "plate-D1J.png",
+    "plate-D2J.png",
+    "layers/D1/table-runner",
+    "layers/D1/vase-sprig"
+   ],
+   "what": "reveal states (the customer sees the room empty, then the products, TOUR1): (a) fixed-furniture has a runner-shaped hole filled by a plate whose table does not line up: a runner ghost with a ragged edge at x1 whenever the runner is off, plus a lump on the right chair's top rail; (b) both lit plates hold a jar-shaped pale ghost with a black blob behind the moon jar (hidden today; shows in a reveal over the lit base and under any narrower jar in the wheel round); (c) a notch in the runner where the vase stands, seen when the vase is off; (d) the sprig floats when the vase is off. The brief (ch. 4, 11) forbids any product trace in fixed-furniture or the base",
+   "fix": "code, 0 tokens: rebuild the table top, chair rail and bench top under the runner/holders/vase/cushion in fixed-furniture from its own grain (perspective clone, straight edges), and the jar zone in the lit plates with DJ-B7; complete the runner under the vase; until then the site draws fixed-furniture together with the runner and ties the sprig to the vase slot (conditions_before_site)",
+   "owner": "render-agent; frontend-dev for the interim reveal order",
+   "tokens": 0,
+   "evidence": [
+    "scratchpad/qa-dj/crops/d1-runner-ghost-4rows.png",
+    "scratchpad/qa-dj/crops/d1-empty-lit-x0.7.png",
+    "scratchpad/qa-dj/crops/d1-empty-unlit-x0.7.png",
+    "scratchpad/qa-dj/crops/d2-empty-lit-x0.7.png",
+    "scratchpad/qa-dj/crops/d1-combos-table.png",
+    "scratchpad/qa-dj/crops/combo4-bench-combo2-shelf.png"
+   ]
+  }
+ ],
+ "renderer_open_items": {
+  "clay_condition_b_lantern_spacing": {
+   "class": "low (DJ-L1)",
+   "why": "measured on the layers: curtain to left lantern 31 px = 1.14 % (the clay said 1.47 %: the curtain stack is drawn about 23 cm, not 20), between the lanterns 50 px = 1.84 %, right lantern to the corner 71 px = 2.6 %; no tangency at x1; the licence cannot reach 2 % without breaking condition (a); the designer accepted the spacing (review section 6)"
+  },
+  "light_wash_above_the_D2_lamp": {
+   "class": "low (DJ-L3)",
+   "why": "faithful: SKU photo 03 shows the 16 cm block lit up and down; only its strength against the down cone is a design call (DJD-B1)"
+  },
+  "bright_strip_under_the_D2_bowl": {
+   "class": "blocking (DJ-B7 b)",
+   "why": "a ghost of the larger hero bowl in the relit base, in the default frame, seen at x2.2 and faintly at x1; reads as a pale saucer under the bowl"
+  },
+  "halo_around_the_D1_lamp": {
+   "class": "blocking (DJ-B7 a)",
+   "why": "a pale box round a sold product in the default frame at x2.2 (the 'pasted' look of FB1/FB13), from the D1 base ghost of the hero's curved shade"
+  },
+  "no_lantern_reflection_in_the_glass": {
+   "class": "low (DJ-L2)",
+   "why": "an absence, not a defect or a product mismatch; nothing reads wrong at x1. The designer's DJD-M3 asks for it as part of the hero moment: 0 tokens in the pendant layer, the designer decides"
+  },
+  "handoff_lows_also_checked": "stone block's amber translucency not visible (DJ-L4); grey sliver on the far table leg (DJ-L15); towels 0.14 m left of the brief's Y (accepted, no finding); lighter patch round the boards in the D2 hero (not in the composite, no finding)"
+ },
+ "rnd2": {
+  "hide_one_outside_px": {
+   "D1-J": 0,
+   "D2-J": 0
+  },
+  "layers": "19 + 17, shadows at shadow_z, lights screen x (1 - every alpha)",
+  "vase_options_outside_union_px": {
+   "vase-cj-matte-frosted-tapered-28": 0,
+   "vase-cj-coarse-sand-white-tall": 0
+  },
+  "random_combinations": "8 (5 in D1-J: vase option x 1-4 hidden slots; 3 in D2-J): 0 px outside the touched regions",
+  "default_frames_reproduced": "INTER_AREA of the stack: max 2 (D1-J) / 1 (D2-J) levels",
+  "stack_vs_hero": {
+   "D1-J": {
+    "mean": 5.34,
+    "p99": 30
+   },
+   "D2-J": {
+    "mean": 6.9,
+    "p99": 35
+   }
+  },
+  "method": "qa-dj/tools/stack.py and combos.py, repo files only",
+  "evidence": [
+   "scratchpad/qa-dj/out/rnd2.json",
+   "scratchpad/qa-dj/out/combos.json"
+  ]
+ },
+ "supplier_pixels": {
+  "verdict": "none",
+  "layers": "repo pixcheck and QA's pix3 on QA's own crops of all 27 sold product layers and the 2 vase options at x1 and x3, and on the matching box of the raw hero returns hd1j-r1 / hd2j-r1 at x3: 87/87 no copy; max 4 inliers (pixcheck), 9 (pix3), NCC <= 0.06 except V3 x1 (7 points, NCC 0.18/0.29: a degenerate fit under 10 inliers)",
+  "edit_returns": "the 9 raw edit returns used (e1b, e2a, e2b, e3c, e3d, e4b, e5, e5c, v2c, v3) against their cards: no copy; max 5 (pixcheck), 11 (pix3, e5, NCC 0.001)",
+  "inputs": "the ledger: 18 paid calls (8,200 tokens), inputs are our plates, clay guides, the M0-J public frame and our passed studio stills; the 14 uploaded refs (ref-*.png/jpg) checked against their cards: no copy (max 7 / 10 inliers, NCC <= 0.17); no supplier URL in the ledger or any prompt file (grep 0)",
+  "evidence": [
+   "scratchpad/qa-dj/pix/results.tsv",
+   "scratchpad/qa-dj/pix/results2.tsv"
+  ]
+ },
+ "consistency": {
+  "D1_vs_D2": "same products by construction for the swapped items (boards, lamp from D2; cruet, mills, bowl, pears from D1, gain 1.06-1.14); region-mean dE00 after the rotation homography (products masked): left backsplash 0.68, hood 2.49, lower fronts 2.03 (pass <= 2.5); backsplash right of the hood 4.86, floor 4.39, shelf plaster 3.85 (low DJ-L8); rugs: D1 b* -1.8 vs D2 +15 (confirms DJD-M4)",
+  "with_M0J": "DIR2 one house: the same clay plaster family, smoked-oak floor, bronze-black frame, blue hour, dry-stone wall and bare tree; frame mean L* M0-J 28.0, D1-J 29.1 (pass), D2-J 23.3 (below 28 +-3, DJ-L8); a patch dE00 against M0-J is not meaningful (no surface shares a lamp distance), read by eye",
+  "evidence": [
+   "scratchpad/qa-dj/out/consist2.json",
+   "scratchpad/qa-dj/out/d2-into-d1-mix.png",
+   "scratchpad/qa-dj/crops/m0j-grid.png"
+  ]
+ },
+ "compositing": {
+  "pasted_test": "repo finish/pasted_test on both stacks and the 3 vase options: every layer scores; the known over-flags (SHARP on lit objects, GRAIN on rugs and textiles, SHADOW of the furniture, CONTACT indicative); the eye confirmed D1 kitchen-sconce EDGE (the DJ-B7 box), D2 sconce 'LAMP NOT lit' (DJ-L4) and the D2 moon jar rim (DJ-B4); D2 mugs, tray and rice bowls EDGE x2-3 are under the x2.2 threshold",
+  "shadows": "every product has a soft contact shadow on the side away from the lanterns (D1) or under the LED (D2); the lamp has none, as a lit wall lamp; the curtain and pendant carry shadow layers the brief excludes (DJ-L5)",
+  "lights": "D1 lanterns screen max 79, soft rims; the sconce lights soft; D2 has no projected lantern layer (pool baked in the base, DJ-L14)",
+  "evidence": [
+   "scratchpad/qa-dj/out/pasted.json"
+  ]
+ },
+ "placeholders": {
+  "rugs": "dining-rug and kitchen-runner in both frames: 'soon (stand-in, no SKU)', made by text, no pix gate needed (FB43); the site shows them as a 'soon' slot without price or buy",
+  "paper_towel_holder": "empty in both frames: no layer, nothing drawn at (7.12, 4.05) in either plate; listed in empty_slots (no SKU passed step-0 check 1)",
+  "not_sold": "fixed-furniture 'fixed, not sold'; bowl-pears and vase-sprig 'filler, not sold'; none pix-gated; no dot"
+ },
+ "conditions_before_site": [
+  {
+   "what": "reveal: until DJ-M1 is fixed, draw D1 fixed-furniture together with the table runner (never alone), start the empty room from plate-D?J-unlit.png, and tie vase-sprig to the centerpiece-vase slot (hidden or swapped with it)",
+   "owner": "frontend-dev"
+  },
+  {
+   "what": "FB43: no row in data/economics/products.json for the lava holders, bench pad, corrugated bowl, stone lamp, walnut boards, tea towels and the Black L vase (option 2); shipping rows for the runner dark grey, mugs Dark brown, lantern 2Pcs, towels linen + grey, Black L; two approved E27 kits for the pair. No price, no buy",
+   "owner": "the coordinator and the pricing agent"
+  },
+  {
+   "what": "write the 94 assets/manifest.json entries only after the fix round, with this QA status; owner sheet rebuilt after the fixes (DJD-M6)",
+   "owner": "the coordinator"
+  }
+ ],
+ "low_findings": [
+  "DJ-L1",
+  "DJ-L2",
+  "DJ-L3",
+  "DJ-L4",
+  "DJ-L5",
+  "DJ-L6",
+  "DJ-L7",
+  "DJ-L8",
+  "DJ-L9",
+  "DJ-L10",
+  "DJ-L11",
+  "DJ-L12",
+  "DJ-L13",
+  "DJ-L14",
+  "DJ-L15"
+ ],
+ "design_review_items_seen": "the designer's DJD-B1 and M1-M6 were not re-judged; QA's numbers confirm B1 (colour), M4 (D1 rugs bluish) and M5 (moon jar rim, towel grey ΔL 3 vs 14 at the SKU); M1 (table tone), M2 (niche) and M3 are design calls",
+ "for_information": [
+  "the ink rule: candle holders p95 L* 41 (pass); V2c 18 vs the runner 36 (ΔL 18, pass); moon jar 26 / 22 (DJ-L10)",
+  "V3 p95 L* 85.5, b* +10.7: inside the designer's DJD-L6 numbers",
+  "product L* medians (brief ch. 6, >= 35): pass for all but the D2 tray 29 and the D2 mugs 32 (dark rim in the median); the towels 43",
+  "lantern shades +7.6 % / +3.6 % width against the card: inside 10 %",
+  "the step-0 records, the tools and the ledger were read, not re-run; test:all not run (no site code changed)"
+ ],
+ "repo_checks": "test:all not run: no site code in this hand-off; checks.json reproduced (RND2 0; stack vs hero 5.34 / 6.9 with exact shadow_z order vs the renderer's 4.69 / 6.57); gate-dj.json reproduced independently (87/87 + 9 + 14 no copy)",
+ "frames": {
+  "D1-J": {
+   "verdict": "fail (blocking)",
+   "findings": [
+    "DJ-B1 (projected lamp)",
+    "DJ-B2",
+    "DJ-B3 (projected boards)",
+    "DJ-B4",
+    "DJ-B7 a",
+    "DJ-M1"
+   ],
+   "reads": "one photograph, the hero moment holds; exposure 29.1 equal to M0-J"
+  },
+  "D2-J": {
+   "verdict": "fail (blocking)",
+   "findings": [
+    "DJ-B1",
+    "DJ-B3",
+    "DJ-B4",
+    "DJ-B5",
+    "DJ-B6",
+    "DJ-B7 b, c, d",
+    "DJ-M1 b"
+   ],
+   "reads": "one photograph; darker than M0-J (23.3)"
+  }
+ },
+ "layers": [
+  {
+   "frame": "D1-J",
+   "slot": "dining-rug",
+   "product": "rug-standin-japandi-stone-flatweave-230x220",
+   "verdict": "pass (placeholder)",
+   "finding": "-",
+   "reason": "stand-in 'soon', clay box exact (IoU 1.0); tone bluish b* -1.8 (DJD-M4)"
+  },
+  {
+   "frame": "D1-J",
+   "slot": "kitchen-runner",
+   "product": "rug-standin-japandi-stone-flatweave-50x280",
+   "verdict": "pass (placeholder)",
+   "finding": "-",
+   "reason": "visible area = clay (86,391 vs 88,098 px; the far end behind the bench); cool grey (DJD-M4)"
+  },
+  {
+   "frame": "D1-J",
+   "slot": "curtains",
+   "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "verdict": "pass, low",
+   "finding": "DJ-L1, DJ-L5",
+   "reason": "one sheer natural linen S-fold panel at the jamb, ceiling to floor; stack about 23 cm (160 px vs clay 139); hem reaches the floor (DJD-L1); a shadow layer the brief excludes"
+  },
+  {
+   "frame": "D1-J",
+   "slot": "open-shelf-ceramics",
+   "product": "vase-cj-matte-moon-jar-white",
+   "verdict": "fail (blocking)",
+   "finding": "DJ-B4, DJ-L10",
+   "reason": "103 x 96 px vs clay 87 x 92: width +18 %; foot 0.70-0.76 of the width vs 0.46; p95 L* 26"
+  },
+  {
+   "frame": "D1-J",
+   "slot": "kitchen-sconce",
+   "product": "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468",
+   "verdict": "fail (blocking)",
+   "finding": "DJ-B1, DJ-B7 a",
+   "reason": "D2 projected: shape and size pass (38 x 69 vs clay 40 x 66); salmon colour; pale box round it from the base"
+  },
+  {
+   "frame": "D1-J",
+   "slot": "cutting-boards",
+   "product": "cutting-boards-cj-black-walnut-paddle-pair-39-34",
+   "verdict": "fail (blocking)",
+   "finding": "DJ-B3",
+   "reason": "D2 projected: paddle right, front board -17 % / -20 %"
+  },
+  {
+   "frame": "D1-J",
+   "slot": "sink-tray",
+   "product": "key-tray-cj-black-walnut-tray-20x13",
+   "verdict": "pass, low",
+   "finding": "DJ-L11",
+   "reason": "92 px long = clay; walnut, raised rim; the layer carries 12 rows of opaque counter under it"
+  },
+  {
+   "frame": "D1-J",
+   "slot": "condiment-cruet",
+   "product": "condiment-set-cj-kiln-stoneware-oil-cruet-trio",
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "82 px = card 18 cm; dimpled body, ring handle on the shoulder, cork, warm speckled white"
+  },
+  {
+   "frame": "D1-J",
+   "slot": "condiment-mills",
+   "product": "condiment-set-cj-rubberwood-mill-pair-6in",
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "71 px vs 70 (15.2 cm), 23 px wide vs 25; plain pale rubberwood, cap seam"
+  },
+  {
+   "frame": "D1-J",
+   "slot": "sink-dispenser",
+   "product": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle",
+   "verdict": "pass, low",
+   "finding": "DJ-L6",
+   "reason": "total 62 px = card 16.5 incl. pump (SKU photo 03); ribbed sand bottle, black pump; bottle 33 px wide vs 28.7 (+15 %)"
+  },
+  {
+   "frame": "D1-J",
+   "slot": "bowl",
+   "product": "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23",
+   "verdict": "pass, low",
+   "finding": "DJ-L9",
+   "reason": "124 x 36 px vs 114-130 x 37; fine rings, oat glaze; the raw brown rim band does not read"
+  },
+  {
+   "frame": "D1-J",
+   "slot": "bowl-pears",
+   "product": "filler-pears-three-green",
+   "verdict": "pass (filler, not sold)",
+   "finding": "-",
+   "reason": "three small pears, colour DJD-L7"
+  },
+  {
+   "frame": "D1-J",
+   "slot": "fixed-furniture",
+   "product": "fixed-furniture-dj-table-chairs-bench",
+   "verdict": "fail (medium)",
+   "finding": "DJ-M1, DJ-L15",
+   "reason": "plan-B, not sold; clay box IoU 0.98; runner-shaped ghost and a chair-rail lump when the runner is off; table tone DJD-M1"
+  },
+  {
+   "frame": "D1-J",
+   "slot": "table-runner",
+   "product": "table-runner-aliexpress-french-linen-stonewash-40x140",
+   "verdict": "pass",
+   "finding": "DJ-M1 c",
+   "reason": "clay IoU 0.92; warm dark grey L* 38, C* 8.6 (not blue); plain hem; a notch under the vase when the vase is off"
+  },
+  {
+   "frame": "D1-J",
+   "slot": "centerpiece-vase",
+   "product": "vase-cj-white-plum-hand-thrown",
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "222 px = card 33 cm; broad shoulder at about a quarter from the top, long concave taper to a narrow foot, tiny lip, warm white with throwing rings"
+  },
+  {
+   "frame": "D1-J",
+   "slot": "candle-holders",
+   "product": "candle-holders-aliexpress-black-lava-stone-candle-holders",
+   "verdict": "fail (blocking)",
+   "finding": "DJ-B2",
+   "reason": "tall 106 px vs 86, short 76 vs 53; shape and charcoal colour right"
+  },
+  {
+   "frame": "D1-J",
+   "slot": "vase-sprig",
+   "product": "filler-olive-sprig",
+   "verdict": "pass (filler, not sold)",
+   "finding": "DJ-L13",
+   "reason": "ends 96 px under the lanterns (condition c); floats when the vase is off"
+  },
+  {
+   "frame": "D1-J",
+   "slot": "bench-pad",
+   "product": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5",
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "clay IoU 0.97; flat box cushion, crisp edge, basket weave, warm stone; oak at both ends"
+  },
+  {
+   "frame": "D1-J",
+   "slot": "dining-pendant",
+   "product": "ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair",
+   "verdict": "pass, low",
+   "finding": "DJ-L1, DJ-L2, DJ-L5",
+   "reason": "shades 320 x 174 and 256 x 141 vs card 298 x 164 and 247 x 136 (+7.6 / +3.6 %); fine ribs, top ring, black cord, no bulb; a shadow layer the brief excludes; no reflection"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "dining-rug",
+   "product": "rug-standin-japandi-stone-flatweave-230x220",
+   "verdict": "pass (placeholder)",
+   "finding": "-",
+   "reason": "clay IoU 0.93; warm stone"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "kitchen-runner",
+   "product": "rug-standin-japandi-stone-flatweave-50x280",
+   "verdict": "pass (placeholder)",
+   "finding": "-",
+   "reason": "clay IoU 0.98"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "open-shelf-ceramics",
+   "product": "vase-cj-matte-moon-jar-white",
+   "verdict": "fail (blocking)",
+   "finding": "DJ-B4, DJ-L10",
+   "reason": "111 x 103 px vs clay 102 x 99 (+9 % wide); foot too broad; p95 L* 22; bright rim ring"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "tableware-set",
+   "product": "tableware-set-cj-speckled-oat-stoneware-bowl-13",
+   "verdict": "fail (blocking)",
+   "finding": "DJ-B5",
+   "reason": "73 x 35 px each vs 62 x 28"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "mug-set",
+   "product": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3",
+   "verdict": "fail (blocking)",
+   "finding": "DJ-B6",
+   "reason": "straight cylinders vs the tapered SKU; 46.5 px high vs 41; charcoal rim right"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "kitchen-sconce",
+   "product": "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468",
+   "verdict": "fail (blocking)",
+   "finding": "DJ-B1, DJ-B7 c, DJ-L3, DJ-L4",
+   "reason": "47 x 74 px vs clay 47 x 71, vertical block, no square base (E3d fixed it); salmon colour; dark rectangle left of it in the base"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "cutting-boards",
+   "product": "cutting-boards-cj-black-walnut-paddle-pair-39-34",
+   "verdict": "fail (blocking)",
+   "finding": "DJ-B3",
+   "reason": "paddle 152 px (39 cm), front board 113 x 62 px (-17 / -20 %); shapes right"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "sink-tray",
+   "product": "key-tray-cj-black-walnut-tray-20x13",
+   "verdict": "pass",
+   "finding": "DJ-L11",
+   "reason": "105 px = clay 104 (20 cm with its depth off-axis); walnut L* 29, C* 20"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "condiment-cruet",
+   "product": "condiment-set-cj-kiln-stoneware-oil-cruet-trio",
+   "verdict": "fail (blocking)",
+   "finding": "DJ-B7 d",
+   "reason": "D1 projected, size = clay (0.98 / 1.07); a pale counter strip under it from the D1 rows"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "condiment-mills",
+   "product": "condiment-set-cj-rubberwood-mill-pair-6in",
+   "verdict": "fail (blocking)",
+   "finding": "DJ-B7 d",
+   "reason": "D1 projected, height 1.095 of clay box with contact; same pale strip"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "sink-dispenser",
+   "product": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle",
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "35 x 72 px vs clay 33 x 67 (+6 / +7 %)"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "bowl",
+   "product": "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23",
+   "verdict": "pass",
+   "finding": "DJ-B7 b, DJ-L9",
+   "reason": "D1 projected, size = clay; the bright strip under it is the base's ghost"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "bowl-pears",
+   "product": "filler-pears-three-green",
+   "verdict": "pass (filler, not sold)",
+   "finding": "-",
+   "reason": "D1 projected"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "tea-towel",
+   "product": "tea-towel-aliexpress-pure-linen-towel-38x55",
+   "verdict": "pass, low",
+   "finding": "DJ-L7",
+   "reason": "hang 130-135 px = card 27 cm (134); natural and grey, linen creases; both folded to about 10 cm strips; grey too light (DJD-M5)"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "fixed-furniture",
+   "product": "fixed-furniture-dj-table-chairs-bench",
+   "verdict": "pass (fixed, not sold)",
+   "finding": "-",
+   "reason": "table corner and bench end; clay IoU 0.99; clean without the cushion and runner"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "table-runner",
+   "product": "table-runner-aliexpress-french-linen-stonewash-40x140",
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "corner piece, clay 0.95"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "bench-pad",
+   "product": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5",
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "clay IoU 0.97"
+  },
+  {
+   "frame": "D1-J wheel",
+   "slot": "centerpiece-vase",
+   "product": "vase-cj-matte-frosted-tapered-28",
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "V2c: straight tapered cylinder widest at the plain rim, no collar or neck; 188 px = 28 cm; charcoal L* 18 vs runner 36; RND2 0"
+  },
+  {
+   "frame": "D1-J wheel",
+   "slot": "centerpiece-vase",
+   "product": "vase-cj-coarse-sand-white-tall",
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "V3: egg body, wavy mouth, coarse sand texture, warm white (b* +10.7); -4.4 % height; RND2 0"
+  }
+ ],
+ "other_assets": [
+  {
+   "file": "plate-D1J.png",
+   "verdict": "fail (blocking)",
+   "finding": "DJ-B7 a, DJ-M1 b"
+  },
+  {
+   "file": "plate-D2J.png",
+   "verdict": "fail (blocking)",
+   "finding": "DJ-B7 b, c; DJ-M1 b"
+  },
+  {
+   "file": "plate-D1J-unlit.png / plate-D2J-unlit.png",
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "clean empty rooms with the LED on, registered to the lit plates < 0.01 px"
+  },
+  {
+   "file": "light/D1 lanterns, light/D1 and light/D2 stone block",
+   "verdict": "pass, low",
+   "finding": "DJ-B7 a (the hole in the D1 lamp light), DJ-L3, DJ-L14"
+  },
+  {
+   "file": "hero-HD1J.png / hero-HD2J.png",
+   "verdict": "reference only (not served)",
+   "finding": "-"
+  },
+  {
+   "file": "default-frame-d1j.png / default-frame-d2j.png",
+   "verdict": "carry the frame findings",
+   "finding": "reproduced from the stack (max 2 levels)"
+  },
+  {
+   "file": "owner-sheet-dj.jpg, qa-sheet-dj.jpg, vase-wheel-d1j.jpg",
+   "verdict": "rebuild after the fixes",
+   "finding": "DJD-M6, DJD-L4"
+  },
+  {
+   "file": "checks.json, gate-dj.json",
+   "verdict": "reproduced",
+   "finding": "-"
+  }
+ ]
+}
