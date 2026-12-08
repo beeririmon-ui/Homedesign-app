@@ -5,7 +5,7 @@
  "cap": 23970,
  "caps_by_style": {
   "japandi": 6040,
-  "mediterranean": 5710
+  "mediterranean": 6060
  },
  "estimate_by_style": {
   "japandi": 3700,
@@ -39,14 +39,20 @@
    "style": "mediterranean",
    "who": "the coordinator (FB41, FB53: the Mediterranean hero now; FB54 product decisions)",
    "allowance": "M0-MED clay, plate, hero, up to 3 group edits, the cushions sample slot (2 edits) and 3 studio stills, up to approval 3; estimate 4,260, cap 5,710; every call priced first and logged with its pid right after the send"
+  },
+  {
+   "date": "2026-12-08",
+   "style": "mediterranean",
+   "who": "the coordinator (FB57: approval 3 given; set A changed, the cap raised to 6,060)",
+   "allowance": "fix3: one nano-banana-2 2K in-room edit of set A (Earthy Orange and the olive lumbar) and the three cushion studio stills (sets A, B, C), at most one retry per still; hard stop at 6,060 (1,360 over the 4,700 spent)"
   }
  ],
- "estimate_tool": "var2_estimate_cost (2026-12-03): nano-banana-2 2K image-to-image 400; (2026-12-04): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50; (2026-12-05): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250",
+ "estimate_tool": "var2_estimate_cost (2026-12-03): nano-banana-2 2K image-to-image 400; (2026-12-04): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50; (2026-12-05): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250; (2026-12-08 fix3): nano-banana-2 2K i2i 400, nano-banana-2 1K t2i / i2i 350, flux-2 1K t2i 250, remove-background 50",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error",
- "tokens_total": 9600,
+ "tokens_total": 10600,
  "by_style": {
   "japandi": 4900,
-  "mediterranean": 4700,
+  "mediterranean": 5700,
   "modern-country": 0,
   "boho": 0
  },
@@ -66,10 +72,11 @@
    "5 studio stills": 1000,
    "3 group edits": 1200,
    "4 sample slot": 800,
-   "7 fix1 (QA F1-F10 and the design review)": 400
+   "7 fix1 (QA F1-F10 and the design review)": 400,
+   "8 fix3 (FB57: set A and the cushion stills)": 1000
   }
  },
- "left_of_cap": 14370,
+ "left_of_cap": 13370,
  "jobs": [
   {
    "key": "jap-m0j-gate-ed6-e1-20261203",
@@ -884,6 +891,108 @@
    "tokens_spent_reported": 400,
    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-275bc0cb9100b29d2fd9c1a8efe11ad3-0-1796756941359-def7022d.jpg",
    "created_at": "2026-12-08T19:07:51Z"
+  },
+  {
+   "key": "med-m0med-fix3-studio-cushions-set-A-r5-20261208",
+   "date": "2026-12-08",
+   "style": "mediterranean",
+   "room": "living",
+   "frame": "studio still, cushions set A (fix3: Earthy Orange 50 + avocado-green French flax lumbar, FB57)",
+   "slot": "cushions",
+   "stage": "8 fix3 (FB57: set A and the cushion stills)",
+   "model": "flux-2 1K t2i 1:1",
+   "priced_tokens": 250,
+   "priced": "var2_estimate_cost 250 (2026-12-08 fix3)",
+   "why": "QA F10 / FB57: the set A still with the new SKUs, by the fix3 method (scratch m0-med/fix3/method-stills-fix3.json: the unit first, the covers folded flat in numbers, no pillow wording); the 2nd flux attempt for set A",
+   "input": "none (text only)",
+   "supplier_images": "none",
+   "prompt_file": "scratch m0-med/fix3/prompts/still-A-fix3.txt (sha256 2a30820dc34cabee)",
+   "forecast": "Mediterranean 4700 + 250 + 400 + 350 + 350 = 6050 of 6060",
+   "state": "completed",
+   "tokens": 250,
+   "pid": "6398773e-f043-4894-8dbf-20d5c2caba27",
+   "task_id": "4e44d22201326d30ae48d1e64429ae99",
+   "share": "https://www.var2.ai/image/6398773e-f043-4894-8dbf-20d5c2caba27",
+   "tokens_spent_reported": 250,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-4e44d22201326d30ae48d1e64429ae99-0-1796768406386-810a3805.jpg",
+   "created_at": "2026-12-08T22:19:01Z",
+   "verdict": "NOT USED: fails the unit gate by eye at x1: the terracotta and the olive drawn as thick filled shapes (not 1 cm folded covers), the olive a light sage crinkled muslin (not the French linen #62643D), stray white fringe on the off-white cover, a near-frontal camera; no matte bought. The 2nd flux failure for set A: flux t2i is done for set A (studio-stills ch. 7); the one retry goes to the other method (nano, text only)",
+   "matte": "not sent"
+  },
+  {
+   "key": "med-m0med-fix3-cushions-set-A-edit-r1-20261208",
+   "date": "2026-12-08",
+   "style": "mediterranean",
+   "room": "living",
+   "frame": "M0-MED fix2 public stack, bench crop (canvas 1240,820,2290,1411)",
+   "slot": "cushions",
+   "stage": "8 fix3 (FB57: set A and the cushion stills)",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "priced_tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-08 fix3, nano 2K i2i)",
+   "why": "FB57: set A to the Earthy Orange 50 (CJZT218451518RI) and the tested olive lumbar (French flax avocado-green 30x50, 12000048653852253), one in-context edit of the approved fix2 frame (room-wheel); text only: our set A still failed its gate, so no image reference",
+   "input": "image 1 setA-in.png = the fix2 public stack bench crop x2.438 Lanczos (sha256 afb136ef426813fd), https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/296a89ff-ad97-4cd9-817e-de67f61d81ca.png",
+   "supplier_images": "none",
+   "prompt_file": "scratch m0-med/fix3/prompts/edit-setA-fix3.txt (sha256 8a4159eabf8886e0)",
+   "forecast": "Mediterranean 4950 + 400 + 350 + 350 = 6050 of 6060",
+   "state": "completed",
+   "tokens": 400,
+   "pid": "d96417ad-6db8-4141-b13c-8b4a5eb0d0db",
+   "task_id": "72d007072fbfe3db5895dadf6fa77401",
+   "share": "https://www.var2.ai/image/d96417ad-6db8-4141-b13c-8b4a5eb0d0db",
+   "tokens_spent_reported": 400,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-72d007072fbfe3db5895dadf6fa77401-0-1796768509121-7b4c2d64.jpg",
+   "created_at": "2026-12-08T22:21:06Z"
+  },
+  {
+   "key": "med-m0med-fix3-studio-cushions-set-A-r6-20261208",
+   "date": "2026-12-08",
+   "style": "mediterranean",
+   "room": "living",
+   "frame": "studio still, cushions set A (fix3)",
+   "slot": "cushions",
+   "stage": "8 fix3 (FB57: set A and the cushion stills)",
+   "model": "nano-banana-2 1K t2i 1:1",
+   "priced_tokens": 350,
+   "priced": "var2_estimate_cost 350 (2026-12-08 fix3)",
+   "why": "the one retry of the set A still (the coordinator: at most one per still), by the other method (studio-stills ch. 2 / ch. 7: flux t2i failed set A twice, r4 and r5): nano-banana-2, text only, the unit words of the passed nano pillowcase stills; set C's still gives way to it (the cap: 4950 + 400 edit + 350 + 350 = 6050 of 6060)",
+   "input": "none (text only)",
+   "supplier_images": "none",
+   "prompt_file": "scratch m0-med/fix3/prompts/still-A-fix3-nano.txt (sha256 7b73cdf297142f49)",
+   "forecast": "Mediterranean 4950 + 400 (edit, sent) + 350 + 350 (B) = 6050 of 6060",
+   "state": "completed",
+   "tokens": 350,
+   "pid": "1ed49fc3-db90-4a56-8fb2-0bdacad2e4c9",
+   "task_id": "03efb449fc9f28d7fd18d443ff2d9e21",
+   "share": "https://www.var2.ai/image/1ed49fc3-db90-4a56-8fb2-0bdacad2e4c9",
+   "tokens_spent_reported": 350,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-03efb449fc9f28d7fd18d443ff2d9e21-0-1796768544937-28b0f91b.png",
+   "created_at": "2026-12-08T22:21:50Z",
+   "verdict": "NOT USED: fails the unit gate by eye at x1 and x1.5: the olive French-flax lumbar reads right (a folded flat cover, plain hem, olive), but the off-white and the terracotta washed-cotton covers are drawn as thin filled cushions (domed, about 5 cm, fringe on every side, no fold line), the F10 failure; no matte bought. The 2nd failure of the set A still in this round (r5 flux, r6 nano): stopped and reported (the coordinator: a still that fails twice stops); the in-room edit used text only",
+   "matte": "not sent"
+  },
+  {
+   "key": "med-m0med-fix3-studio-cushions-set-B-r5-20261208",
+   "date": "2026-12-08",
+   "style": "mediterranean",
+   "room": "living",
+   "frame": "studio still, cushions set B (fix3; the florals as SKU ...795, colourway 2, a set of two)",
+   "slot": "cushions",
+   "stage": "8 fix3 (FB57: set A and the cushion stills)",
+   "model": "nano-banana-2 1K i2i 1:1",
+   "priced_tokens": 350,
+   "priced": "var2_estimate_cost 350 (2026-12-08 fix3, nano 1K i2i)",
+   "why": "QA F10: the set B still by the studio-stills ch. 2 other method, once: flux t2i failed set B twice (r1 plump pillows; r4 one floral cover, pillows, a horizon line); nano-banana-2 on OUR OWN B r4 return (flux, text only) as the reference for the fabrics, colours and print only; the unit words: TWO IDENTICAL floral covers sold as one pair, the rust lumbar a flat empty cover, the beige blanket folded",
+   "input": "image 1 = our B r4 return (flux-2 text only, 2026-12-08), https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-7d522c3ce3971008172df268252b6322-0-1796756093052-183e9bce.jpg",
+   "supplier_images": "none",
+   "prompt_file": "scratch m0-med/fix3/prompts/still-B-fix3.txt (sha256 b5db547bbc252af0)",
+   "forecast": "Mediterranean 5350 + 350 (A r6, sent) + 350 = 6050 of 6060",
+   "state": "sending",
+   "tokens": 0,
+   "pid": "0a6c45d0-60e0-4e75-baab-41bc5c69e587",
+   "task_id": "635823035722c5d9880dbc88822300c8",
+   "share": "https://www.var2.ai/image/0a6c45d0-60e0-4e75-baab-41bc5c69e587",
+   "tokens_spent_reported": 350
   }
  ],
  "free_calls": [
@@ -1134,6 +1243,6 @@
  ],
  "left_by_style_cap": {
   "japandi": 1140,
-  "mediterranean": 1010
+  "mediterranean": 360
  }
 }

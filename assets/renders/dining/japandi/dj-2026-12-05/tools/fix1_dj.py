@@ -78,6 +78,17 @@ def heroes(work):
     H2 = np.clip(np.rint(H2s * zf + H2f * (1 - zf)), 0, 255).astype(np.uint8)                       # differs by a few levels: feathered
     out["zone2"] = z
     rec["d2_reverted_px"] = int((H2 != H2f).any(-1).sum())
+    # fix2 (DJ-B8 a): the old E3 block's top is still drawn above the new block's left half (a pale cap at x 618-645, y 224-247):
+    # those few pixels are the clean right half of the cone's base mirrored about the block's axis (the washer is symmetric
+    # there), feathered 2 px; left of the block the old square stays a hole (run())
+    e3d = json.load(open(os.path.join(ret, "e3d-input.json")))
+    axis = (e3d["placed"][0] + e3d["placed"][2]) / 2
+    cap = boxmask(H2.shape[:2], (e3d["drawn"][0] - 4, e3d["drawn"][1] - 5, e3d["drawn"][2] + 4, e3d["placed"][1] + 3)) & ~dil(blk, 1)
+    yy, xx = np.mgrid[0:H2.shape[0], 0:H2.shape[1]].astype(np.float32)
+    mir = cv2.remap(H2, (2 * axis - xx).astype(np.float32), yy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    cf = np.where(dil(blk, 1), 0.0, cv2.GaussianBlur(dil(cap, 1).astype(np.float32), (0, 0), 1.0))[..., None]
+    H2 = np.clip(np.rint(mir * cf + H2 * (1 - cf)), 0, 255).astype(np.uint8)
+    rec["d2_cap_mirrored_px"] = int(cap.sum())
     out["H2"], out["blk2"] = H2, blk
     # D1-J: the same zone back from the three ungraded vase states (fix1_prep graded nothing else there)
     x0, y0, x1, y1 = prep["d1_uplight"]["box"]
@@ -203,7 +214,8 @@ def run(work, repo, refit_d2=None, refit_d1=None, post=None, dump=None):
     old2 = np.any([M2o[k] for k in M2o], 0)                    # the hero's own drawings (mugs and towels before fix1_prep)
     lamp2_ = rm["e3d_block"]
     left_of_block = boxmask((h, w), (0, 0, lamp2_[0] + 1, h))
-    holes2 = (dil(sq, 3) & left_of_block) | old2 | vac2         # the old E3 square left of the block (QA DJ-B7 c; fix2 DJ-B8 a:
+    below_top = boxmask((h, w), (0, lamp2_[1] + 2, w, h))
+    holes2 = (dil(sq, 3) & left_of_block & below_top) | old2 | vac2   # the old E3 square beside the block (QA DJ-B7 c; fix2 DJ-B8 a:
                                                                 # above the block the hero's cone base is clean and stays)
     shz2 = np.zeros((h, w), bool)
     for k in ("mug-set", "tea-towel"):
@@ -213,7 +225,7 @@ def run(work, repo, refit_d2=None, refit_d1=None, post=None, dump=None):
     beside2[lamp2[1] + 2:lamp2[3] - 2] = True
     blk2b = boxmask((h, w), lamp2)
     leftof = boxmask((h, w), (0, 0, lamp2[0] - 6, h))
-    row2 = dil(seg2["i27"], 2) | (dil(sq, 4) & (beside2 | leftof))   # the counter top; the old square left of the block, by rows
+    row2 = dil(seg2["i27"], 2) | (dil(sq, 4) & beside2 & leftof)   # the counter top; the old square beside the block, by rows
     col2 = dil(blk2b, 10) & ~beside2 & ~leftof                  # straight above and below the block (its cones)
     holes2 |= dil(M2o["open-shelf-ceramics"], 8)                # the hero drew a lit rim round the jar: out of the light field
     # pass 1, D2-J: the home of the boards, the stone block and the moon jar
@@ -718,9 +730,15 @@ def niche_vacated(S, M2o, prep, rec):
         hole |= boxmask((h, w), (x0, y0, x1 + 4, y1)) & right
     hole &= S["masks"][k] & (hh < 68) & (Cc > 20) & (l[..., 0] < 45)
     hole = cv2.morphologyEx(hole.astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)) > 0
+    # the honey seen through the loops: graded to the niche's smoked oak in the mug layer (the handle's shape kept)
+    import fix1_prep_dj as FP
     L[1] = L[1].copy()
-    L[1][hole] = 0
-    S["masks"][k] = S["masks"][k] & ~hole
+    rgb = np.ascontiguousarray(L[1][..., :3])
+    g = FP.recolour(rgb, hole, cscale=0.62, hto=62.0)
+    lg = FP.tolab(g)
+    lg[..., 0] = np.where(hole & (lg[..., 0] > 42), 42 + (lg[..., 0] - 42) * 0.55, lg[..., 0])
+    L[1][hole, :3] = FP.torgb(lg)[hole]
+    hole = np.zeros_like(hole)                                    # nothing cut from the mugs
     old = M2o["mug-set"] | M2o["tableware-set"]
     new = S["masks"]["mug-set"] | S["masks"]["tableware-set"]
     vac = (dil(old, 2) & ~new) | hole
@@ -730,15 +748,15 @@ def niche_vacated(S, M2o, prep, rec):
     sl = (slice(bx[1], bx[3]), slice(bx[0], bx[2]))
     vis = ~dil(allm, 2)[sl]
     vc = vac[sl]
+    unknown = (vc | ~vis).astype(np.uint8)                       # the objects too, so none of their colour bleeds in
     for key in ("B", "T"):
         X = S[key].copy()
-        c = X[sl].astype(np.float32)
-        lp = lowpass_fill(c, vis, sig=6)
-        nf_, _ = fill_1d(c / np.maximum(lp, 1e-3), vis, 0)
+        c8 = q8(X[sl])
+        inp = f32(cv2.inpaint(np.ascontiguousarray(c8), unknown, 4, cv2.INPAINT_TELEA))
         sub = X[sl]
-        sub[vc] = np.clip(nf_ * lp, 0, 1)[vc]
+        sub[vc] = inp[vc]
         S[key] = X
-    rec["niche_vacated"] = dict(handle_loop_px=int(hole.sum()), rebuilt_px=int(vac.sum()))
+    rec["niche_vacated"] = dict(rebuilt_px=int(vac.sum()))
 
 
 def make_refit_d2(work):
@@ -864,8 +882,11 @@ def fill_shift(tex, vis, axis, skip=10, fade=6):
                 if not cand:
                     nb = np.nonzero(cv_)[0]
                     cand = [(nb[np.argmin(np.abs(nb - i))], 1.0)]
-                ws = sum(c[1] for c in cand) or 1.0
-                vals.append(sum(col[c[0]] * (c[1] / ws if ws > 0 else 1.0 / len(cand)) for c in cand) if ws > 0 else col[cand[0][0]])
+                tot = sum(c[1] for c in cand)
+                if tot <= 1e-6:                                     # only a far side is there: take it as it is
+                    vals.append(sum(col[c[0]] for c in cand) / len(cand))
+                else:
+                    vals.append(sum(col[c[0]] * c[1] for c in cand) / tot)
             for i, val in zip(r, vals):
                 t[i, j] = val
             filled[r, j] = True
@@ -1030,7 +1051,7 @@ def complete_d1(S, R, rec):
     tface, _, _ = face_pixels(cam, w, h, shift, "table-top", None, relax=0.0)
     extra = tface & ~anyobj & ~ff
     ff_tgt |= extra | (above_ff & tface)                         # fix2: the table top behind the holders' and the vase's feet too
-    near_run = ff & tface & dil(run, 6) & ~run                    # fix2: the runner's contact shadow on the table (moved below)
+    near_run = ff & tface & dil(run, 10) & ~run                   # fix2: the runner's contact shadow on the table (moved below)
     ff_tgt |= near_run
     vis_ff_excl = near_run
     rec["table_edge_px"] = int(extra.sum())
