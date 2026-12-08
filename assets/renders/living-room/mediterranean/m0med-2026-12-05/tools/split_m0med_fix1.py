@@ -36,6 +36,7 @@ sys.path.insert(0, HERE)
 import split_m0med as SP  # noqa: E402
 import grade_m0med_fix1 as G  # noqa: E402
 import holder_mask_m0med_fix1 as HM  # noqa: E402
+import cushcol_m0med_fix1 as CC  # noqa: E402
 
 ORDER, RADIUS, PRODUCT = SP.ORDER, SP.RADIUS, SP.PRODUCT
 dil, lab = SP.dil, SP.lab
@@ -114,6 +115,41 @@ def plane_ratio(R, support, zone, region):
     return out, dict(coefs=coefs, resid_log_std=resid, support_px=int(support.sum()))
 
 
+def vessel_mask(Hf, wd):
+    """the three niche vessels only (F9 / F4): GrabCut on a lifted crop seeded by the old mask (core sure, a 4 px ring probable,
+    beyond it sure niche), then each vessel mirrored about its rim's axis (the shadowed left flank of 13K509 reads as niche otherwise)"""
+    x0, y0, x1, y1 = 2300, 820, 2580, 950
+    lift = np.clip(np.sqrt(Hf[y0:y1, x0:x1]) * 255, 0, 255).astype(np.uint8)
+    gm = np.full(lift.shape[:2], cv2.GC_PR_BGD, np.uint8)
+    gm[wd[y0:y1, x0:x1]] = cv2.GC_PR_FGD
+    gm[cv2.erode(wd.astype(np.uint8), np.ones((15, 15), np.uint8)).astype(bool)[y0:y1, x0:x1]] = cv2.GC_FGD
+    gm[~cv2.dilate(wd.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool)[y0:y1, x0:x1]] = cv2.GC_BGD
+    gm[:16, :] = cv2.GC_BGD
+    bg, fg = np.zeros((1, 65), np.float64), np.zeros((1, 65), np.float64)
+    cv2.grabCut(np.ascontiguousarray(lift), gm, None, bg, fg, 8, cv2.GC_INIT_WITH_MASK)
+    v = ((gm == cv2.GC_FGD) | (gm == cv2.GC_PR_FGD)).astype(np.uint8)
+    v = cv2.morphologyEx(cv2.morphologyEx(v, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    cs = cv2.findContours(v, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0]
+    o = np.zeros_like(v)
+    cv2.drawContours(o, [c for c in cs if cv2.contourArea(c) > 300], -1, 1, -1)
+    o = cv2.GaussianBlur(o.astype(np.float32), (0, 0), 1.2) > 0.5
+    n, lb, st, _ = cv2.connectedComponentsWithStats(o.astype(np.uint8))
+    out = o.copy()
+    for k in range(1, n):
+        m = lb == k
+        ys, xs = np.nonzero(m)
+        band = m[ys.min():ys.min() + 12]
+        bx = np.nonzero(band)[1]
+        ax = (bx.min() + bx.max()) / 2.0
+        xm = np.round(2 * ax - xs).astype(int)
+        ok = (xm >= 0) & (xm < m.shape[1])
+        out[ys[ok], xm[ok]] = True
+    out = cv2.morphologyEx(out.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)).astype(bool)
+    full = np.zeros(wd.shape, bool)
+    full[y0:y1, x0:x1] = out
+    return full
+
+
 def recolour_ab(Lab, m, target_ab, w=None):
     """rotate and scale (a*, b*) inside the mask so the lit face's median goes to target_ab (L and texture kept)"""
     ab = Lab[..., 1:3]
@@ -167,8 +203,10 @@ def main(hero_p, plate_p, masks_p, stage, work):
     # the brown crescent: the vessels' own edge left out of wd (beige, warmer than the niche) belongs to the vessel
     nwall = Lh[790:835, 2335:2530].reshape(-1, 3)
     crescent = niche_dark & (Lh[..., 2] > float(np.median(nwall[:, 2])) + 3.0) & dil(wd, 10)
-    vessels = wd | crescent
-    M["wall-decor"] = wd | niche_dark
+    vessels = vessel_mask(Hf, wd)
+    # the niche interior no longer rides with the vessels (graded, the hero's speckled interior read as a grey halo); the base's
+    # niche shows around them and the vessels' contact shading is their shadow layer
+    M["wall-decor"] = vessels
     fixes["wall-decor crescent"] = dict(px=int(crescent.sum()), why="QA F4: the vessel edge left beige read as a brown crescent")
     # F3: the rack, product only
     Pf = P8.astype(np.float32) / 255
@@ -177,6 +215,24 @@ def main(hero_p, plate_p, masks_p, stage, work):
     M["magazine-holder"] = hm
     fixes["magazine-holder re-cut"] = dict(old_px=int(Mall["magazine-holder"].sum()), new_px=int(hm.sum()), freed_px=int(freed.sum()),
                                            freed_on_rug_px=int((freed & dil(Mall["rug"], 2)).sum()), tool="holder_mask_m0med_fix1.py", **hinfo)
+    tb = (990, 1035, 1075, 1200)
+    sub_h, sub_p = Hf[tb[1]:tb[3], tb[0]:tb[2]], Pf[tb[1]:tb[3], tb[0]:tb[2]]
+    lh_, lp_ = lab(sub_h), lab(sub_p)
+    rr = float(np.median(lh_[..., 0] - lp_[..., 0]))
+    trunk = ((lh_[..., 0] - lp_[..., 0] - rr) < -6) & ((lh_[..., 2] - lp_[..., 2]) > -2)
+    trunk = cv2.morphologyEx(trunk.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 3), np.uint8))
+    n_, lb_, st_, _ = cv2.connectedComponentsWithStats(trunk)
+    tk = np.zeros((h, w), bool)
+    if n_ > 1:
+        big = 1 + int(np.argmax(st_[1:, 4]))
+        tk[tb[1]:tb[3], tb[0]:tb[2]] = lb_ == big
+    tk &= ~cv2.fillPoly(np.zeros((h, w), np.uint8), [np.int32(SP.POT)], 1).astype(bool)
+    for k_ in M:
+        if k_ != "planter":
+            tk &= ~M[k_]
+    M["planter"] = M["planter"] | tk
+    fixes["planter trunk"] = dict(px=int(tk.sum()), box=list(tb), why="QA F4 / designer L8: the trunk between the crown and the soil was "
+                                  "missing from the mask (it rode in the shadow as a pale smear); now product, extended into the smaller pot")
     jar24 = np.zeros((h, w), bool)
     jar24[838:942, 2318:2418] = True
     parts["wall-decor/jar24"] = M["wall-decor"] & jar24
@@ -325,6 +381,15 @@ def main(hero_p, plate_p, masks_p, stage, work):
             parts[f"refitA/{part}"] = (A, pm)
         rec["refits"].append(dict(slot=slot, part=part, scale=[sx, sy], anchor=[round(anc[0], 1), round(anc[1], 1)], why=why,
                                   bbox_before=[int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]))
+    nbody = np.zeros((h, w), bool)
+    for part in ("L", "R"):
+        A_, pm_ = parts[f"refitA/{part}"]
+        nbody |= SP.warp(pm_.astype(np.float32), A_, cv2.INTER_LINEAR) > 0.5
+    dsh = cv2.distanceTransform((~np.roll(np.roll(nbody, 2, 0), 2, 1)).astype(np.uint8), cv2.DIST_L2, 5)
+    ao = np.where((dsh > 0) & (dsh <= 14) & ~nbody, 1.0 - 0.14 * np.exp(-dsh / 3.5), 1.0).astype(np.float32)
+    SHD["accent-sconces"] = np.dstack([ao] * 3)
+    rec["sconce_shadow"] = "a soft contact only (14 px, 14 % at the edge, offset 2 px right / down) from the refit bodies; the hero's " \
+                           "old-size block shadow dropped (QA F2; Bible 7: the lamps cast no visible shadow)"
     FF = LAY["fixed-furniture"]
     dom = dil(Mall["clay_table"] | Mall["clay_mattress"], 3)
     filled = 0
@@ -410,7 +475,7 @@ def main(hero_p, plate_p, masks_p, stage, work):
     Lbg = lab(Bg)
     abl = np.dstack([SP.nblur(Lbg[..., 1], supp, 40.0), SP.nblur(Lbg[..., 2], supp, 40.0)])
     tgt = np.float32([0.8, 4.6])
-    Lbg[..., 1:] = Lbg[..., 1:] - 0.6 * (abl - tgt) * lw[..., None]
+    Lbg[..., 1:] = Lbg[..., 1:] - 0.8 * (abl - tgt) * lw[..., None]
     Bg = G.rgb(Lbg)
     rec["grade"] = dict(tool="tools/grade_m0med_fix1.py", exposure=cinfo, beams=binfo, room_curve=G.ROOM_PTS, product_curve=G.PROD_PTS,
                         iron_curve=G.IRON_PTS, chroma_exponents=G.K_CHROMA)
@@ -511,18 +576,22 @@ def main(hero_p, plate_p, masks_p, stage, work):
     Lv = lab(WDg[..., :3])
     vm = vessels & (WDg[..., 3] > 0)
     m0 = np.median(Lv[vm], 0)
-    red = np.clip((Lv[..., 1] - m0[1] - 3.0) / 5.0, 0, 1)
-    wv = vm.astype(np.float32) * (1 - red)
-    wv = cv2.GaussianBlur(wv, (0, 0), 0.8) * (WDg[..., 3] > 0)
+    lip = np.zeros((h, w), bool)                      # the red is kept only on each vessel's lip (its top 8 px)
+    n_, lb_, st_, _ = cv2.connectedComponentsWithStats(vessels.astype(np.uint8))
+    for k_ in range(1, n_):
+        y_top = st_[k_, 1]
+        lip |= (lb_ == k_) & (np.arange(h)[:, None] < y_top + 8)
+    red = np.clip((Lv[..., 1] - m0[1] - 3.0) / 5.0, 0, 1) * lip
+    wv = ((WDg[..., 3] > 0).astype(np.float32) * (1 - red)).astype(np.float32)
     Ln = Lv.copy()
-    Ln[..., 0] = np.clip(wallL + 6.0 + (Lv[..., 0] - m0[0]) * 0.8, 0, 98)
+    Ln[..., 0] = np.clip(wallL + 6.0 + cv2.GaussianBlur((Lv[..., 0] - m0[0]).astype(np.float32), (0, 0), 0.8) * 0.55, 0, 98)
     Ln[..., 1] = 1.0 + (Lv[..., 1] - m0[1]) * 0.45
     Ln[..., 2] = 3.0 + (Lv[..., 2] - m0[2]) * 0.45
     WDg[..., :3] = WDg[..., :3] * (1 - wv[..., None]) + G.rgb(Ln) * wv[..., None]
     after = lab(WDg[..., :3])[vm]
     fixes["wall-decor lime-wash (F9, after the grade)"] = dict(niche_wall_L=round(wallL, 1), before_Lab=[round(float(v), 1) for v in m0],
                                                                after_Lab=[round(float(v), 1) for v in np.median(after, 0)],
-                                                               red_kept_px=int(((red > 0.5) & vm).sum()))
+                                                               red_kept_px=int(((red > 0.5) & vm).sum()), red_kept_where="the lips (top 8 px)")
     # B2: set A's rust and olive against their SKU photo medians, with set A's white as the shade reference (after the grade)
     CA = LAYG["cushions"]
     La = lab(CA[..., :3])
@@ -534,41 +603,30 @@ def main(hero_p, plate_p, masks_p, stage, work):
     clean = lambda m: cv2.morphologyEx(cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)),
                                        cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)).astype(bool) & am
     rust, olive, white = clean(rust), clean(olive), clean(white)
-    wl = La[white]
-    wlit = wl[(wl[:, 0] >= np.percentile(wl[:, 0], 40)) & (wl[:, 0] <= np.percentile(wl[:, 0], 90))]
-    w_room = np.median(wlit, 0)
-    cast = w_room[1:] - np.array(CUSH_PHOTO["white"][1:])
-    b2 = dict(white_room_Lab=[round(float(v), 1) for v in w_room], white_photo_Lab=list(CUSH_PHOTO["white"]), cast_ab=[round(float(v), 1) for v in cast])
-    for nm, mk in (("rust", rust), ("olive", olive)):
-        tgt = hex_lab(CUSH_PHOTO[nm])
-        t_ab = tgt[1:] + 0.5 * cast                      # half the white's cast: the full one turned the brick rust crimson
-        a_, b_ = float(np.median(La[..., 1][mk])), float(np.median(La[..., 2][mk]))
-        cmax = 1.2 * float(np.hypot(a_, b_))
-        if np.hypot(*t_ab) > cmax:
-            t_ab = t_ab * (cmax / float(np.hypot(*t_ab)))
-        lit = mk & (La[..., 0] >= np.percentile(La[..., 0][mk], 40)) & (La[..., 0] <= np.percentile(La[..., 0][mk], 90))
-        a0, b0 = float(np.median(La[..., 1][lit])), float(np.median(La[..., 2][lit]))
-        dh = (np.degrees(np.arctan2(t_ab[1], t_ab[0]) - np.arctan2(b0, a0)) + 180) % 360 - 180
-        cr = float(np.hypot(*t_ab) / max(np.hypot(a0, b0), 1e-3))
-        row = dict(px=int(mk.sum()), photo_hex=CUSH_PHOTO[nm], photo_Lab=[round(float(v), 1) for v in tgt],
-                   target_ab_in_room=[round(float(v), 1) for v in t_ab], room_ab=[round(a0, 1), round(b0, 1)], dh_deg=round(float(dh), 1),
-                   c_ratio=round(cr, 3))
-        if abs(dh) > 8 or not (0.75 <= cr <= 1.3):
-            wsoft = cv2.GaussianBlur(mk.astype(np.float32), (0, 0), 1.0) * am
-            La, info = recolour_ab(La, mk, t_ab, wsoft)
-            row["shifted"] = info
-        else:
-            row["shifted"] = "no (within 8 deg and C x0.75-1.3)"
-        b2[nm] = row
-    # the white 50: warm off-white in the photo (b* 9); in the room's cool shade at least +3 (brief ch. 6): its low-pass b* to +4.5
-    wmed = np.median(La[white], 0)
+    # the white 50 first: a warm off-white in the photo (b* +9); in the room's cool shade at least +3 (brief ch. 6): b* to +4.5
+    wmed = CC.lit_median(La, white)
     ws_ = cv2.GaussianBlur(white.astype(np.float32), (0, 0), 1.0) * am
+    b2 = dict(white=dict(before=[round(float(v), 1) for v in wmed]))
     if wmed[2] < 4.5:
         La[..., 2] = La[..., 2] + (4.5 - wmed[2]) * ws_
         La[..., 1] = La[..., 1] + (0.8 - wmed[1]) * ws_ * 0.5
-    b2["white"] = dict(before_ab=[round(float(wmed[1]), 1), round(float(wmed[2]), 1)], after_b=4.5 if wmed[2] < 4.5 else "kept")
-    CA[..., :3] = np.where(am[..., None] | (CA[..., 3:4] > 0), G.rgb(La), CA[..., :3])
+    off = CC.white_offset(La, white)
+    b2["white"]["after"], b2["offset"] = off["white_room"], off
+    for nm, mk in (("rust", rust), ("olive", olive)):
+        wsoft = cv2.GaussianBlur(mk.astype(np.float32), (0, 0), 1.0) * am
+        La, row = CC.correct(La, mk, nm, off, wsoft)
+        b2[nm] = row
+    CA[..., :3] = np.where(CA[..., 3:4] > 0, G.rgb(La), CA[..., :3])
     rec["b2_set_A"] = b2
+    json.dump(off, open(os.path.join(work, "cush-offset.json"), "w"))
+    # B2, the pendant (in the same pass; it is replaced by FB54): the outer weave without the glow toward honey #B98A55
+    PD = LAYG["pendant"]
+    Lp = lab(PD[..., :3])
+    pm_ = (PD[..., 3] > 0.5) & (Lp[..., 0] < 80) & (Lp[..., 2] > 8)
+    pm_ = CC.clean(pm_, PD[..., 3] > 0.5)
+    Lp2, prow = CC.correct(Lp, pm_, "pendant", off, cv2.GaussianBlur(pm_.astype(np.float32), (0, 0), 1.0) * (PD[..., 3] > 0))
+    PD[..., :3] = np.where(PD[..., 3:4] > 0, G.rgb(Lp2), PD[..., :3])
+    b2["pendant"] = prow
     np.save(os.path.join(work, "cushA-masks.npy"), np.stack([white, rust, olive]))
     # write (the shared finish baked in: grain seed 1540 and the vignette, as before)
     vig, gfield = SP.finish_fields(h, w)

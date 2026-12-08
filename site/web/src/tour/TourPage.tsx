@@ -976,7 +976,6 @@ export function TourPage() {
       }
       // MOCK20 (FB53): a frame of another style (back from its /soon/ page, or ?room=living-room--japandi) opens in it;
       // FB56: a style's gate opens over a frame of the tour style's, which is never shown
-      placed.current = true;
       const style0 = was?.gate ? was.style : styleOfRoom(first);
       if (style0 !== live.current.style) setStyleId(style0);
       if (was?.gate) {
@@ -1018,6 +1017,8 @@ export function TourPage() {
         e.mask();
         e.render();
       }
+      // FB56: from here the page knows where the visitor starts: their place is kept from now on
+      placed.current = true;
       if (skip) {
         setPhase('room');
         if (was?.gate) {

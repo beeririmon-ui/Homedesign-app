@@ -148,11 +148,36 @@ def counter_cut(rgba, ids_obj, name):
     return out, rec
 
 
+def regrade_niche(R, M2o, M2, seg2, rec):
+    """DJD-M2 completed: fix1_prep graded the niche to smoked oak but left out 2 px round the mugs and rice bowls (hero and plate);
+    the refits uncover that ring and the old footprints, so the same grade is applied there now (the plate: the whole ring; the
+    hero: the ring less the products as they are now)"""
+    import fix1_prep_dj as FP
+    seg = seg2["i39"]
+    full = cv2.morphologyEx(seg.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41))) > 0
+    prod = M2o["mug-set"] | M2o["tableware-set"]
+    ring = full & (~seg | dil(prod, 2)) & dil(prod, 24)          # the segment's margin round the products, never graded
+    out = {}
+    for nm, m in (("P2", ring), ("H2", ring & ~(M2["mug-set"] | M2o["tableware-set"]))):
+        a8 = R[nm]
+        L = FP.tolab(a8)[..., 0]
+        wgt = 1 - np.clip((L - 72) / 14, 0, 1)
+        a8 = FP.recolour(a8, m, cscale=0.62, hto=62.0, w=wgt)
+        l = FP.tolab(a8)
+        Ln = np.where(l[..., 0] > 42, 42 + (l[..., 0] - 42) * 0.55, l[..., 0])
+        l[..., 0] = np.where(m, l[..., 0] * (1 - wgt) + Ln * wgt, l[..., 0])
+        R[nm] = np.where(m[..., None], FP.torgb(l), R[nm])
+        out[nm] = int(m.sum())
+    rec["M2_niche_ring_regraded_px"] = out
+
+
 def run(work, repo, refit_d2=None, refit_d1=None, post=None, dump=None):
     R, rec = heroes(work)
     H1, H2, P1, P2 = R["H1"], R["H2"], R["P1"], R["P2"]
     M1, M2, M2o, rm = masks(work, H2, H1)
     rec.update(rm)
+    regrade_niche(R, M2o, M2, dict(np.load(os.path.join(work, "seg", "d2", "seg.npz"))), rec)
+    H2, P2 = R["H2"], R["P2"]
     h, w = H2.shape[:2]
     sp = os.path.join(work, "split")
     vac2 = np.load(os.path.join(sp, "d2-vacated-fix1.npy"))
