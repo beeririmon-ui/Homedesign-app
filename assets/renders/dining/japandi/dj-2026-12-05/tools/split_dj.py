@@ -596,9 +596,11 @@ def split_ms(fr, H8, P8, M, window=None, inject=None, exclude=None, holes=None, 
     Rf = ratio_ms(H, P, vf, rowfill=rowfill, colfill=colfill)
     Rb = ratio_ms(H, P, vb, rowfill=rowfill, colfill=colfill)
     tame = None
-    if lamp_box is not None:
-        Rf, tame = tame_up_ratio(Rf, P, lamp_box, vf)
-        Rb, _ = tame_up_ratio(Rb, P, lamp_box, vf)
+    tf = tb = 1.0
+    if lamp_box is not None:            # the tame as a factor on everything (seen pixels and holes alike)
+        Rf2, tame = tame_up_ratio(Rf, P, lamp_box, vf)
+        Rb2, _ = tame_up_ratio(Rb, P, lamp_box, vf)
+        tf, tb = Rf2 / np.maximum(Rf, 1e-3), Rb2 / np.maximum(Rb, 1e-3)
     # where the room is seen the base is the hero's own wall with every product's shadow divided out (H x Rb / Rf: the hero's
     # texture, no plate grain amplified in the cones); inside the holes the plate relit, its fine texture matched to the hero's
     # local amplitude (an energy ratio interpolated the same way), so a vacated footprint reads as the same plaster
@@ -608,8 +610,9 @@ def split_ms(fr, H8, P8, M, window=None, inject=None, exclude=None, holes=None, 
                            vf, sigmas=(6.0, 12.0, 24.0, 48.0, 96.0), eps=0.0))
     amp = np.clip(amp, 0.25, 2.5)
     wv = cv2.GaussianBlur(ero(vf, 1).astype(np.float32), (0, 0), 1.2)[..., None]
-    T = np.clip(wv * H + (1 - wv) * (lpP * Rf + hfP * amp), 0, 1)
-    B = np.clip(wv * H * (Rb / np.maximum(Rf, 1e-3)) + (1 - wv) * (lpP * Rb + hfP * amp), 0, 1)
+    T = np.clip((wv * H + (1 - wv) * (lpP * Rf + hfP * amp)) * tf, 0, 1)
+    B = np.clip((wv * H * (Rb / np.maximum(Rf, 1e-3)) + (1 - wv) * (lpP * Rb + hfP * amp)) * tb, 0, 1)
+    Rf, Rb = Rf * tf, Rb * tb
     if window is not None:
         win = window & ~dil(anyp, 1)
         wf = cv2.GaussianBlur(win.astype(np.float32), (0, 0), 3.0)[..., None]

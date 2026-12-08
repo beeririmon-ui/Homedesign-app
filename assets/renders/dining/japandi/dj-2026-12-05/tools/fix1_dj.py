@@ -78,17 +78,6 @@ def heroes(work):
     H2 = np.clip(np.rint(H2s * zf + H2f * (1 - zf)), 0, 255).astype(np.uint8)                       # differs by a few levels: feathered
     out["zone2"] = z
     rec["d2_reverted_px"] = int((H2 != H2f).any(-1).sum())
-    # QA DJ-B7 c: the old E3 square (left of and above the block) taken out of the hero: the wall washer is symmetric, so those
-    # pixels are the clean right side mirrored about the block's axis (feathered 3 px)
-    e3d = json.load(open(os.path.join(ret, "e3d-input.json")))
-    q = dil(boxmask(H2.shape[:2], e3d["drawn"]), 4) & ~dil(blk, 1)
-    axis = (e3d["placed"][0] + e3d["placed"][2]) / 2
-    yy, xx = np.mgrid[0:H2.shape[0], 0:H2.shape[1]].astype(np.float32)
-    mir = cv2.remap(H2, (2 * axis - 1 - xx).astype(np.float32), yy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    qf = np.where(dil(blk, 1), 0.0, cv2.GaussianBlur(dil(q, 2).astype(np.float32), (0, 0), 1.5))[..., None]
-    H2 = np.clip(np.rint(mir * qf + H2 * (1 - qf)), 0, 255).astype(np.uint8)
-    rec["d2_old_square_mirrored_px"] = int(q.sum())
-    rec["d2_block_axis_x"] = axis
     out["H2"], out["blk2"] = H2, blk
     # D1-J: the same zone back from the three ungraded vase states (fix1_prep graded nothing else there)
     x0, y0, x1, y1 = prep["d1_uplight"]["box"]
@@ -172,16 +161,16 @@ def run(work, repo, refit_d2=None, refit_d1=None, post=None, dump=None):
     win1 = np.any([seg1[f"i{i:02d}"] for i in (26, 28, 29, 30)], 0)
     sq = boxmask((h, w), rm["e3_old_square"])
     old2 = np.any([M2o[k] for k in M2o], 0)                    # the hero's own drawings (mugs and towels before fix1_prep)
-    holes2 = old2 | vac2                                        # (the old E3 square is gone from the hero: heroes())
+    holes2 = dil(sq, 3) | old2 | vac2                           # the old E3 square (QA DJ-B7 c) is a hole like any footprint
     shz2 = np.zeros((h, w), bool)
     for k in ("mug-set", "tea-towel"):
         shz2 |= dil(M2o[k], SD.RADIUS[k])
     lamp2 = tuple(rm["e3d_block"])
     beside2 = np.zeros((h, w), bool)
     beside2[lamp2[1] + 2:lamp2[3] - 2] = True
-    row2 = dil(seg2["i27"], 2)                                  # the counter top: holes there interpolated along rows
+    row2 = dil(seg2["i27"], 2) | (dil(sq, 4) & beside2)        # the counter top; the old square's rows beside the block
     blk2b = boxmask((h, w), lamp2)
-    col2 = dil(blk2b, 10) & ~beside2
+    col2 = (dil(blk2b, 10) | dil(sq, 4)) & ~beside2            # above and below the block (its cones), the square's top rows too
     # pass 1, D2-J: the home of the boards, the stone block and the moon jar
     S2a = SD.split_ms("D2-J", H2, P2, M2, holes=holes2, rowfill=row2, lamp_box=lamp2, shadow_holes=shz2, colfill=col2)
     S2a["masks"] = M2
@@ -537,9 +526,12 @@ def refit_jar(S, R, Himg, tw=0.41, top_scale=0.91, foot_frac=0.48, ink_p95=35.0)
     if np.percentile(Lc, 95) < ink_p95:
         lo, hi = np.percentile(Lc, 50), np.percentile(Lc, 95)
         wgt = np.clip((l[..., 0] - lo) / max(hi - lo, 1), 0, 1.4) ** 1.5
-        for kk in np.linspace(0.5, 30, 120):
+        for kk in np.linspace(0.5, 40, 160):
             Ln = l[..., 0] + kk * wgt
-            Ln = Ln - (Ln[core].mean() - Lc.mean())
+            ex = Ln[core].mean() - Lc.mean()
+            give = (1 - np.clip(wgt, 0, 1)) * l[..., 0] * 0.5       # the unlit pixels give back at most half their L
+            Ln = Ln - give * min(1.0, ex / max(give[core].mean(), 1e-3))
+            Ln = Ln - max(0.0, Ln[core].mean() - Lc.mean())
             if np.percentile(Ln[core], 95) >= ink_p95:
                 break
         l2 = l.copy()
@@ -986,11 +978,19 @@ def trim_rim(S, R_img, k="open-shelf-ceramics", shoulder=0.25, dl=10.0):
 
 def m5_all(S, frame, rec):
     out = {}
+    hm = S.get("hero_masks", S["masks"])
     for L in S["layers"]:
         k = L[0]
         sil = S["masks"][k] | S.get("extra_alpha", {}).get(k, np.zeros_like(S["masks"][k]))
         before = int((L[1][..., 3] > 25).sum())
         L[1] = clip_alpha(L[1], sil)
+        # its fringe over a higher object's footprint (as drawn in the hero, and as it is now) is that object's pixels: cut, so
+        # nothing of it shows when the object above is hidden or swapped (QA DJ-B2 / DJD-M5)
+        hi = [m for kk, m in list(hm.items()) + list(S["masks"].items()) if kk != k and MK.Z[kk] > MK.Z[k]]
+        if hi:
+            above = np.any(hi, 0) & ~sil
+            L[1] = L[1].copy()
+            L[1][above] = 0
         out[k] = dict(alpha_gt_0p1_before=before, after=int((L[1][..., 3] > 25).sum()))
     rec[f"M5_{frame}"] = out
 
