@@ -37,6 +37,8 @@ sys.path.insert(0, HERE)
 import masks_dj as MK  # noqa: E402
 import project_dj as PJ  # noqa: E402
 
+ero = MK.ero
+
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", "..", ".."))
 spec = importlib.util.spec_from_file_location("finish", os.path.join(REPO, "assets/renders/tools/finish/finish.py"))
 F = importlib.util.module_from_spec(spec)
@@ -472,3 +474,198 @@ def main(work, out):
 
 if __name__ == "__main__":
     main(*sys.argv[1:3])
+
+
+# ---- fix1 (2026-12-08, QA DJ-B7): the lit base as the unlit plate x a multi-scale light-ratio field, no hero_zone ---------------
+def wsum(img, w, sigma, sx=None, sy=None):
+    """(blur(img * w), blur(w)) at sigma (or anisotropic sx, sy); large sigmas on a 4x smaller grid"""
+    big = (sigma or 0) >= 10
+    f = 4 if big else 1
+    hs, ws = img.shape[0] // f, img.shape[1] // f
+    im = img * (w[..., None] if img.ndim == 3 else w)
+    wi = w.astype(np.float32)
+    if f > 1:
+        im, wi = cv2.resize(im, (ws, hs), interpolation=cv2.INTER_AREA), cv2.resize(wi, (ws, hs), interpolation=cv2.INTER_AREA)
+    if sx is not None:
+        num, den = cv2.GaussianBlur(im, (0, 0), sigmaX=sx / f, sigmaY=sy / f), cv2.GaussianBlur(wi, (0, 0), sigmaX=sx / f, sigmaY=sy / f)
+    else:
+        num, den = cv2.GaussianBlur(im, (0, 0), sigma / f), cv2.GaussianBlur(wi, (0, 0), sigma / f)
+    if f > 1:
+        num = cv2.resize(num, (img.shape[1], img.shape[0]), interpolation=cv2.INTER_LINEAR)
+        den = cv2.resize(den, (img.shape[1], img.shape[0]), interpolation=cv2.INTER_LINEAR)
+    return num, den
+
+
+SIGMAS = (2.5, 5.0, 10.0, 20.0, 40.0, 80.0, 160.0)
+
+
+def ratio_ms(H, P, valid, sigmas=SIGMAS, rowfill=None, eps=2e-3, colfill=None):
+    """the light ratio H/P measured on the valid pixels only, coarse to fine: at every scale the ratio of the weighted local sums
+    replaces the coarser one where that scale has enough valid support (a push-pull): fine light (the lamp cones, the pool) where the
+    room is seen, a smooth interpolation across every hole (products, the other frame's drawings, vacated footprints) so nothing of an
+    object leaks into the base. rowfill: holes interpolated along rows only (counter tops, a wall lamp's sides)"""
+    v = valid.astype(np.float32)
+    R = None
+    for s in sorted(sigmas, reverse=True):
+        nh, d = wsum(H, v, s)
+        npp, _ = wsum(P, v, s)
+        Rs = (nh + eps * d[..., None]) / (npp + eps * d[..., None] + 1e-6)
+        if R is None:
+            g = np.median(H[valid], 0) / np.maximum(np.median(P[valid], 0), 1e-3)
+            R = np.where((d > 1e-4)[..., None], Rs, g)
+            continue
+        c = np.clip((d - 0.08) / 0.42, 0, 1)
+        c = (c * c * (3 - 2 * c))[..., None]
+        R = R * (1 - c) + Rs * c
+    if rowfill is not None:
+        nh, d = wsum(H, v, None, sx=30.0, sy=0.7)
+        npp, _ = wsum(P, v, None, sx=30.0, sy=0.7)
+        Rr = (nh + eps * d[..., None]) / (npp + eps * d[..., None] + 1e-6)
+        c = (rowfill & ~valid & (d > 0.02)).astype(np.float32)
+        c = cv2.GaussianBlur(c, (0, 0), 1.0)[..., None]
+        R = R * (1 - c) + Rr * c
+    if colfill is not None:                    # above and below a wall lamp: its cones continue down / up to the block
+        nh, d = wsum(H, v, None, sx=0.7, sy=30.0)
+        npp, _ = wsum(P, v, None, sx=0.7, sy=30.0)
+        Rc = (nh + eps * d[..., None]) / (npp + eps * d[..., None] + 1e-6)
+        c = (colfill & ~valid & (d > 0.02)).astype(np.float32)
+        c = cv2.GaussianBlur(c, (0, 0), 1.0)[..., None]
+        R = R * (1 - c) + Rc * c
+    return np.clip(R, 0.3, 6.0).astype(np.float32)
+
+
+def tame_up_ratio(R, P, box, room, cap=0.6, reach=1.5):
+    """DJD-B1: the wall block's up-wash in the ratio field: the excess over the wall interpolated from the sides (along rows),
+    capped so its peak is at most `cap` of the down cone's peak (both as light over the wall, P x excess) and gone `reach` block
+    heights above the top (smoothstep); the down cone untouched"""
+    x0, y0, x1, y1 = box
+    bh = y1 - y0
+    h, w = R.shape[:2]
+    zx0, zx1 = max(x0 - 110, 0), min(x1 + 110, w)
+    side = np.zeros((h, w), bool)
+    side[:, max(zx0 - 60, 0):zx0] = True
+    side[:, zx1:min(zx1 + 60, w)] = True
+    side &= room
+    num, den = wsum(R, side.astype(np.float32), None, sx=60.0, sy=3.0)
+    Ramb = num / np.maximum(den[..., None], 1e-4)
+    E = np.clip(R - Ramb, 0, None) * P
+    e = E.mean(-1)
+    down = float(e[y1 + 4:min(y1 + 50, h), x0:x1].max())
+    up = float(e[max(y0 - int(reach * bh), 0):max(y0 - 2, 1), x0:x1].max()) + 1e-4
+    g = min(1.0, cap * down / up)
+    yy = np.arange(h, dtype=np.float32)[:, None]
+    t = np.clip((y0 - yy) / (reach * bh), 0, 1)
+    f = g * (1 - t * t * (3 - 2 * t))
+    f = np.where(yy < y0 - 1, f, 1.0).astype(np.float32)
+    zone = np.zeros((h, w), np.float32)
+    zone[:y0 + 2, zx0:zx1] = 1
+    zf = cv2.GaussianBlur(zone, (0, 0), sigmaX=25.0, sigmaY=6.0)[..., None]
+    Rt = Ramb + np.clip(R - Ramb, 0, None) * f[..., None] - np.clip(Ramb - R, 0, None)
+    out = R * (1 - zf) + Rt * zf
+    return out.astype(np.float32), dict(box=list(map(int, box)), up_over_down_before=round(up / max(down, 1e-4), 2), gain=round(g, 3))
+
+
+def split_ms(fr, H8, P8, M, window=None, inject=None, exclude=None, holes=None, rowfill=None, lamp_box=None, shadow_holes=None,
+             colfill=None):
+    """split() with the fix1 base (QA DJ-B7): no hero_zone. Two hole-filled ratio fields from ratio_ms:
+      Rf (fine): valid = the room seen by the camera, less every object footprint (+3 px) and `holes` (the other frame's drawings,
+         vacated footprints, an old edit's square): the lit room as the hero shows it, objects removed (T = P x Rf);
+      Rb (base): Rf's valid less every product's shadow reach (RADIUS) and `shadow_holes`: the room without any product's shadow
+         (B = P x Rb), the base.
+    Shadows = T / B where darker, owned by the nearest product (as split()); lights = T over B where brighter (screen), within each
+    lamp's reach, defined everywhere (both fields are hole-filled: no hole under a product). Returns split()'s dict + T, Rf, Rb."""
+    h, w = H8.shape[:2]
+    order = sorted(M, key=lambda k: MK.Z[k])
+    anyp = np.any([M[k] for k in order], 0)
+    excl = exclude if exclude is not None else np.zeros((h, w), bool)
+    hol = holes if holes is not None else np.zeros((h, w), bool)
+    Pw, reg = register(H8, P8, anyp | excl | hol)
+    H, P = H8.astype(np.float32) / 255, Pw.astype(np.float32) / 255
+    room = ~dil(anyp | excl, 2)
+    vf = ~dil(anyp | excl | hol, 3)
+    if window is not None:
+        vf &= ~dil(window, 2)
+    sz = np.zeros((h, w), bool)
+    for k in order:
+        if k in LAMPS:                   # a lamp's dark sides and cones are its light: they stay in the base (no lamp shadow layer)
+            continue
+        sz |= dil(M[k], RADIUS[k])
+    if shadow_holes is not None:
+        sz |= shadow_holes
+    vb = vf & ~sz
+    Rf = ratio_ms(H, P, vf, rowfill=rowfill, colfill=colfill)
+    Rb = ratio_ms(H, P, vb, rowfill=rowfill, colfill=colfill)
+    tame = None
+    if lamp_box is not None:
+        Rf, tame = tame_up_ratio(Rf, P, lamp_box, vf)
+        Rb, _ = tame_up_ratio(Rb, P, lamp_box, vf)
+    # where the room is seen the base is the hero's own wall with every product's shadow divided out (H x Rb / Rf: the hero's
+    # texture, no plate grain amplified in the cones); inside the holes the plate relit, its fine texture matched to the hero's
+    # local amplitude (an energy ratio interpolated the same way), so a vacated footprint reads as the same plaster
+    lpP = cv2.GaussianBlur(P, (0, 0), 1.5)
+    hfP, hfH = P - lpP, H - cv2.GaussianBlur(H, (0, 0), 1.5)
+    amp = np.sqrt(ratio_ms((hfH ** 2).mean(-1, keepdims=True).repeat(3, -1) + 1e-6, (hfP ** 2).mean(-1, keepdims=True).repeat(3, -1) + 1e-6,
+                           vf, sigmas=(6.0, 12.0, 24.0, 48.0, 96.0), eps=0.0))
+    amp = np.clip(amp, 0.25, 2.5)
+    wv = cv2.GaussianBlur(ero(vf, 1).astype(np.float32), (0, 0), 1.2)[..., None]
+    T = np.clip(wv * H + (1 - wv) * (lpP * Rf + hfP * amp), 0, 1)
+    B = np.clip(wv * H * (Rb / np.maximum(Rf, 1e-3)) + (1 - wv) * (lpP * Rb + hfP * amp), 0, 1)
+    if window is not None:
+        win = window & ~dil(anyp, 1)
+        wf = cv2.GaussianBlur(win.astype(np.float32), (0, 0), 3.0)[..., None]
+        B = B * (1 - wf) + H * wf
+        T = T * (1 - wf) + H * wf
+    dmul = np.clip(T / np.maximum(B, 1e-3), 0.15, 1)
+    scr = np.clip((T - B) / np.maximum(1 - B, 1e-3), 0, 1)
+    dist = {k: cv2.distanceTransform((~M[k]).astype(np.uint8), cv2.DIST_L2, 5) for k in order}
+    stack = np.stack([np.where((dist[k] <= RADIUS[k]) & ~M[k], dist[k] / RADIUS[k], 9.0) for k in order])
+    owner, owned = np.argmin(stack, 0), stack.min(0) < 9.0
+    owned &= ~excl
+    fade = lambda k: np.clip(1.0 - (dist[k] / RADIUS[k] - 0.75) / 0.25, 0, 1)
+    rug = np.zeros((h, w), bool)
+    for k in ("dining-rug", "kitchen-runner"):
+        if k in M:
+            rug |= M[k]
+    fur = M.get("fixed-furniture", np.zeros((h, w), bool))
+    Yh = lin(H) @ np.float32([0.2126, 0.7152, 0.0722])
+    dF = cv2.distanceTransform((~fur).astype(np.uint8), cv2.DIST_L2, 5)
+    wfr = (rug & (dF > 25)).astype(np.float32)
+    field = nblur(Yh, wfr, 90.0)
+    srug = np.clip(cv2.GaussianBlur(Yh, (0, 0), 6) / np.maximum(field, 1e-4), 0.25, 1.0)
+    srug = np.where(rug & (dF < 160), srug, 1.0)
+    srug = np.where(srug > 0.98, 1.0, srug)
+    srug = np.where(rug, cv2.GaussianBlur(srug.astype(np.float32), (0, 0), 2.0), 1.0)
+    srug_s = srgb(np.clip(srug, 0, 1))
+    layers = []
+    for i, k in enumerate(order):
+        a = cv2.GaussianBlur(dil(M[k], 3).astype(np.float32), (0, 0), 1.2)
+        a = np.where(dil(M[k], 1), 1.0, a)
+        rgb = H.copy()
+        if k in ("dining-rug", "kitchen-runner"):
+            rgb = np.where(M[k][..., None], H / np.maximum(srug_s[..., None], 1e-3), H)
+        sh = np.ones((h, w, 3), np.float32)
+        own = owned & (owner == i) & room
+        f = fade(k)[..., None]
+        sh[own] = (1 - f[own]) + f[own] * dmul[own]
+        sh = np.where(scr.sum(-1, keepdims=True) > 0, np.maximum(sh, 1.0), sh)
+        if k == "fixed-furniture":
+            sh = sh * srug_s[..., None]
+        rgba = np.dstack([np.clip(rgb, 0, 1), np.clip(a, 0, 1)])
+        if inject and k in inject:
+            rgba, sh = inject[k]
+        rgba[rgba[..., 3] <= 0.002] = 0
+        layers.append([k, q8(rgba), q8(sh)])
+    fks = {}
+    for k, reach in LAMPS.items():
+        if k in M:
+            d = cv2.distanceTransform((~M[k]).astype(np.uint8), cv2.DIST_L2, 5)
+            fk = np.clip(1.0 - d / reach, 0, 1)
+            fks[k] = fk * fk * (3 - 2 * fk)
+    lights = {}
+    if fks:
+        fsum = np.maximum(sum(fks.values()), 1.0)
+        for k in fks:
+            lights[k] = np.clip(scr * (fks[k] / fsum)[..., None], 0, 1)
+    return dict(B=B, T=T, P=Pw, H=H, layers=layers, lights=lights, room=room, dmul=dmul, scr=scr, owner=owner, owned=owned, order=order,
+                dist=dist, reg=reg, Rf=Rf, Rb=Rb, valid_f=vf, valid_b=vb, tame=tame,
+                Rbig_p50=round(float(np.median(Rb[vb].mean(-1))), 3) if vb.any() else None)
