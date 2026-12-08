@@ -19,14 +19,16 @@ import { fileURLToPath } from 'node:url';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const menu = JSON.parse(readFileSync(join(SITE, 'tools/tour/styles.json'), 'utf8')) as { order: string[]; tour: string };
-const live = (JSON.parse(readFileSync(join(SITE, '.generated/tour.styles.json'), 'utf8')) as { styles: Record<string, { rooms: Record<string, string[]> }> }).styles;
+const live = (JSON.parse(readFileSync(join(SITE, '.generated/tour.styles.json'), 'utf8')) as { styles: Record<string, { rooms: Record<string, string[]> }> })
+  .styles;
 
 const ready = (page: Page) => page.waitForFunction(() => window.__hdTour?.ready === true, undefined, { timeout: 90_000 });
 const atRest = (page: Page) =>
   page.waitForFunction(() => window.__hdTourState?.phase === 'room' && window.__hdTourState.busy === false && window.__hdTour?.busy === false, undefined, {
     timeout: 120_000,
   });
-const state = (page: Page) => page.evaluate(() => ({ style: window.__hdTourState?.style, room: window.__hdTourState?.room, gate: window.__hdTourState?.gateRoom ?? null }));
+const state = (page: Page) =>
+  page.evaluate(() => ({ style: window.__hdTourState?.style, room: window.__hdTourState?.room, gate: window.__hdTourState?.gateRoom ?? null }));
 async function newPage(browser: Browser): Promise<Page> {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: 'he-IL' });
   const page = await ctx.newPage();

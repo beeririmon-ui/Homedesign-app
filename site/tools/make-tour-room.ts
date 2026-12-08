@@ -458,7 +458,10 @@ function extras(mm: Manifest, ms: string, tourId: string, def: MLayer[], from: s
       // a set of one product is that product (its card); a set of several (the cushions) is `set-<key>`, without a card
       const one = v.products?.length === 1 ? (v.products[0]!.card_id ?? null) : null;
       const product = one ? k : k.startsWith('set-') ? k : `set-${k}`;
-      out.push({ product, rows: setRows(v, `${from} ${ms}.wheel ${k}`), card: one ?? cardOf(product) });
+      // FB56: a set that names its SKU for a card (MB1's round 2: the throw's colours, the vases' style and size) is the
+      // card the config maps it to (`variant_cards`), as a layer's variant is
+      const mapped = c.variant_cards?.[k] ?? (one ? c.variant_cards?.[one] : undefined);
+      out.push({ product, rows: setRows(v, `${from} ${ms}.wheel ${k}`), card: mapped ?? one ?? cardOf(product) });
     }
   }
   return out;

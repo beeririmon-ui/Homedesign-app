@@ -981,9 +981,15 @@ export function TourPage() {
       // FB56: a style's gate opens over a frame of the tour style's, which is never shown
       const style0 = was?.gate ? was.style : styleOfRoom(first);
       if (style0 !== live.current.style) setStyleId(style0);
+      // the gate's picture is fetched and put in place at once, beside the room's own loading (no transition)
+      let gateIn: Promise<void> | null = null;
       if (was?.gate) {
-        setGateG(was.gate);
+        const g = was.gate;
+        setGateG(g);
         c.style.opacity = '0';
+        gateIn = preparePane(front.current, was.style, 0, g).then((pane) =>
+          pane ? styleTransition({ out: c, in: pane, sweep: null, reduce: true, scale: 0 }) : undefined,
+        );
       }
       const e = m.TourEngine.create({
         canvas: c,
@@ -1024,10 +1030,9 @@ export function TourPage() {
       placed.current = true;
       if (skip) {
         setPhase('room');
-        if (was?.gate) {
-          // FB56: back at a style's gate: it is put in place at once, no transition (the canvas under it is never shown)
-          const pane = await preparePane(front.current, was.style, 0, was.gate);
-          if (pane) await styleTransition({ out: c, in: pane, sweep: null, reduce: true, scale: 0 });
+        if (gateIn) {
+          // FB56: back at a style's gate: it is in place (the canvas under it is never shown)
+          await gateIn;
           ui.spots(false);
           ui.label(null, false);
         } else {
@@ -2159,91 +2164,91 @@ export function TourPage() {
       live.current.phase === 'room' &&
       !live.current.open &&
       beat(
-      async (e, m) => {
-        setStylesOpen(false);
-        await shut(e);
-        await wholeFrame(e);
-        const from = live.current.style;
-        const gateNow = live.current.gateG !== null;
-        const at: GateId = live.current.gateG ?? groupOf(live.current.room);
-        door = (group ?? at) === 'entry' && to === TOUR_STYLE;
-        const g: GateId = door ? 'living-room' : (group ?? at);
-        // FB56: no style has built the entrance but the tour style (its door): a style's entrance is its gate
-        const dest = g === 'entry' ? null : (framesIn(to, g)[0] ?? null);
-        if (from === to && g === at && (!gateNow || frameIdx === (window.__hdTourState?.gate ?? 0))) return;
-        clearTimeout(turn.current);
-        clearTimeout(hint.current);
-        const target = styleOf(to);
-        const c = canvas.current;
-        // MOCK20 (FB53): the canvas to the canvas
-        if (!gateNow && dest) {
-          const reveal = from !== to && !!ROOMS[dest].empty;
+        async (e, m) => {
+          setStylesOpen(false);
+          await shut(e);
+          await wholeFrame(e);
+          const from = live.current.style;
+          const gateNow = live.current.gateG !== null;
+          const at: GateId = live.current.gateG ?? groupOf(live.current.room);
+          door = (group ?? at) === 'entry' && to === TOUR_STYLE;
+          const g: GateId = door ? 'living-room' : (group ?? at);
+          // FB56: no style has built the entrance but the tour style (its door): a style's entrance is its gate
+          const dest = g === 'entry' ? null : (framesIn(to, g)[0] ?? null);
+          if (from === to && g === at && (!gateNow || frameIdx === (window.__hdTourState?.gate ?? 0))) return;
+          clearTimeout(turn.current);
+          clearTimeout(hint.current);
+          const target = styleOf(to);
+          const c = canvas.current;
+          // MOCK20 (FB53): the canvas to the canvas
+          if (!gateNow && dest) {
+            const reveal = from !== to && !!ROOMS[dest].empty;
+            ui.spots(false);
+            ui.label(null, false);
+            ui.count(null);
+            await e.toRoom(dest, from !== to ? STYLE_FADE_MS : ROOM_FADE_MS, !reveal, `style-${dest}`);
+            setHouse(WM);
+            setEye(WM);
+            setStyleId(to);
+            setGateG(null);
+            setRoomUi(dest);
+            if (reveal) await m.reveal(e, ui, 'b');
+            await frame();
+            place();
+            ui.count(items().length, true);
+            atRest(e);
+            announce(`${tour.name_he}: ${ROOM_HE[dest]}, ${roomCount(groupOf(dest), to).total} מוצרים בחדר`);
+            title.current?.focus({ preventScroll: true });
+            return;
+          }
+          const outEl: HTMLElement | null = gateNow ? paneEls[front.current]!.current : c;
+          let inEl: HTMLElement | null;
+          let nextPane = front.current;
+          if (dest) {
+            // MOCK20: the style's room comes to the canvas unseen, under the gate, with its products; then the gate gives way
+            if (live.current.room !== dest) await e.toRoom(dest, 0, true, `style-${dest}`);
+            inEl = c;
+          } else {
+            nextPane = gateNow ? 1 - front.current : front.current;
+            inEl = await preparePane(nextPane, to, frameIdx, g);
+          }
+          if (!outEl || !inEl) return;
           ui.spots(false);
           ui.label(null, false);
-          ui.count(null);
-          await e.toRoom(dest, from !== to ? STYLE_FADE_MS : ROOM_FADE_MS, !reveal, `style-${dest}`);
-          setHouse(WM);
-          setEye(WM);
-          setStyleId(to);
-          setGateG(null);
-          setRoomUi(dest);
-          if (reveal) await m.reveal(e, ui, 'b');
-          await frame();
-          place();
-          ui.count(items().length, true);
-          atRest(e);
-          announce(`${tour.name_he}: ${ROOM_HE[dest]}, ${roomCount(groupOf(dest), to).total} מוצרים בחדר`);
+          stage.current?.setAttribute('data-styling', '');
+          const clip = styleClip(from, to);
+          await styleTransition({
+            out: outEl,
+            in: inEl,
+            sweep: sweep.current,
+            reduce: e.reduce,
+            scale: timeScale(),
+            middle: () => {
+              setStyleId(to);
+              setGateG(dest ? null : g);
+              if (dest && live.current.room !== dest) setRoomUi(dest);
+              else if (dest) setSel({ ...e.selection });
+              setGateF(frameIdx);
+              if (window.__hdTourState) window.__hdTourState.gate = frameIdx;
+              front.current = nextPane;
+              setEye(WM);
+            },
+            clip: clip && from !== to ? () => playStyleClip(e, clip) : undefined,
+          });
+          stage.current?.removeAttribute('data-styling');
+          if (dest) {
+            // back in a room: the room as it was left (or the style's room), its marks and strip settle after the picture
+            await frame();
+            place();
+            ui.count(items().length, true);
+            atRest(e);
+            announce(`${tour.name_he}: ${ROOM_HE[live.current.room]}`);
+          } else {
+            announce(`${target.name_he}: ${GATE_HE(g)} בקרוב${target.frames[frameIdx] ? `, ${target.frames[frameIdx]!.title_he}` : ''}`);
+          }
           title.current?.focus({ preventScroll: true });
-          return;
-        }
-        const outEl: HTMLElement | null = gateNow ? paneEls[front.current]!.current : c;
-        let inEl: HTMLElement | null;
-        let nextPane = front.current;
-        if (dest) {
-          // MOCK20: the style's room comes to the canvas unseen, under the gate, with its products; then the gate gives way
-          if (live.current.room !== dest) await e.toRoom(dest, 0, true, `style-${dest}`);
-          inEl = c;
-        } else {
-          nextPane = gateNow ? 1 - front.current : front.current;
-          inEl = await preparePane(nextPane, to, frameIdx, g);
-        }
-        if (!outEl || !inEl) return;
-        ui.spots(false);
-        ui.label(null, false);
-        stage.current?.setAttribute('data-styling', '');
-        const clip = styleClip(from, to);
-        await styleTransition({
-          out: outEl,
-          in: inEl,
-          sweep: sweep.current,
-          reduce: e.reduce,
-          scale: timeScale(),
-          middle: () => {
-            setStyleId(to);
-            setGateG(dest ? null : g);
-            if (dest && live.current.room !== dest) setRoomUi(dest);
-            else if (dest) setSel({ ...e.selection });
-            setGateF(frameIdx);
-            if (window.__hdTourState) window.__hdTourState.gate = frameIdx;
-            front.current = nextPane;
-            setEye(WM);
-          },
-          clip: clip && from !== to ? () => playStyleClip(e, clip) : undefined,
-        });
-        stage.current?.removeAttribute('data-styling');
-        if (dest) {
-          // back in a room: the room as it was left (or the style's room), its marks and strip settle after the picture
-          await frame();
-          place();
-          ui.count(items().length, true);
-          atRest(e);
-          announce(`${tour.name_he}: ${ROOM_HE[live.current.room]}`);
-        } else {
-          announce(`${target.name_he}: ${GATE_HE(g)} בקרוב${target.frames[frameIdx] ? `, ${target.frames[frameIdx]!.title_he}` : ''}`);
-        }
-        title.current?.focus({ preventScroll: true });
-      },
-      () => goStyle(to, frameIdx, after, group),
+        },
+        () => goStyle(to, frameIdx, after, group),
       ).then(() => {
         if (live.current.style !== to) return;
         if (after) after();
@@ -2528,9 +2533,7 @@ export function TourPage() {
         // FB56: the camera moves back through the room: the near slides the other way (none at rest)
         e.d.par = [t >= 1 || !moves ? 0 : -CLOSE_PAR * Math.sin(Math.PI * ease), (b[0] + b[1]) / 2, (b[2] + b[3]) / 2];
       };
-      return e
-        .moveCam('zoom-out', e.rest, live.current.lay === 'desk' || !whole() ? 1000 : ZOOM.ms, also)
-        .then(() => void (e.d.par = [0, 0.5, 0.5]));
+      return e.moveCam('zoom-out', e.rest, live.current.lay === 'desk' || !whole() ? 1000 : ZOOM.ms, also).then(() => void (e.d.par = [0, 0.5, 0.5]));
     };
     if (chosen !== null && m) {
       // the reveal, then the camera back: its last stretch runs under the first of the move
@@ -3295,12 +3298,7 @@ export function TourPage() {
             {/* MOCK9 (FB21): the guided route's banner */}
             {/* MOCK20 (FB53): the clips are the tour style's. FB56: the route is every style's: in a style beside the tour
                 style its stations are that style's rooms (its own frame, or its "בקרוב"), never the tour style's */}
-            <RouteBanner
-              at={via ?? (atEntry ? 'entry' : group)}
-              off={!(inRoom && wm) || !!open || more || !!fixture}
-              busy={busy}
-              onGo={goStation}
-            />
+            <RouteBanner at={via ?? (atEntry ? 'entry' : group)} off={!(inRoom && wm) || !!open || more || !!fixture} busy={busy} onGo={goStation} />
             {/* MOCK13 (FB32): the style menu, in the corner cluster beside the menu */}
             <button
               type="button"

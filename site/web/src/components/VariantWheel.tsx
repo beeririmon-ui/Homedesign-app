@@ -20,7 +20,7 @@ import { Waitlist } from './Waitlist';
 import { NORDIC, type House } from '../house';
 import { studioImage } from '../studio';
 import { frameStyle, visibleFrame } from './viewport-frame';
-import { wheelCountHe } from '../set-copy';
+import { NOT_FOR_SALE_HE, wheelCountHe } from '../set-copy';
 
 const STEP_DEG = 34;
 
@@ -316,7 +316,8 @@ export function VariantWheel({ house, slot, roomId, initial, onPreview, onChoose
                   <span class="ph" aria-hidden="true">
                     <span>
                       <i style={{ background: prod?.color_hex ?? 'rgba(244,241,236,.5)' }} />
-                      {o.placeholder ? 'ממתינה למוצר' : ''}
+                      {/* FB56: the site's one state for a product without a price */}
+                      {o.placeholder ? NOT_FOR_SALE_HE : ''}
                     </span>
                   </span>
                 ) : null}

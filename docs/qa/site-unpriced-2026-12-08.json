@@ -1,0 +1,1494 @@
+{
+ "date": "2026-12-08",
+ "source": "FB56, frontend-dev",
+ "note": "FB56 (the owner: \"חסר מחיר בהרבה מוצרים\"): every product the site shows without a price, one row a product a style and a room, from the built data (site/.generated after npm run tour) and data/economics/products.json; nothing here changes a price. reason: no_row = no row in data/economics/products.json (or no card at all); row_hidden = a row, but a rule keeps it unsold (NL2 express-only, a slot on hold, a draft card, PR1); placeholder = by design (FB43 \"בקרוב\" rug, a kids-room safety hold). needs_price_row: the list for the pricing agent (a card exists, a price row is missing). Every one of them now reads \"עוד לא במכירה\" in the tour, the gates and the shop (or its \"בקרוב\" / safety line), never a blank. Fixed in this round (now priced, from their existing rows): B2 dispenser set of 3, MB0/MB1 khaki bedding, W0 walnut bookends and white desk jar (missing from tools/tour/rooms.products.json), MB1 throw colours and black sill vase (their wheel rows named a SKU, not a card: variant_cards), and the Japandi gate's look (its live room's prices).",
+ "summary": {
+  "no_row": 31,
+  "row_hidden": 13,
+  "placeholder": 8
+ },
+ "by_style_room": {
+  "boho/living-room": {
+   "no_row": 1,
+   "row_hidden": 3
+  },
+  "japandi/living-room": {
+   "no_row": 1,
+   "placeholder": 1,
+   "row_hidden": 1
+  },
+  "mediterranean/living-room": {
+   "no_row": 1,
+   "row_hidden": 1
+  },
+  "modern-country/living-room": {
+   "row_hidden": 2
+  },
+  "nordic/living-room": {
+   "no_row": 6,
+   "row_hidden": 2
+  },
+  "warm-modern/bath": {
+   "no_row": 3
+  },
+  "warm-modern/boy": {
+   "placeholder": 4
+  },
+  "warm-modern/dining": {
+   "no_row": 5
+  },
+  "warm-modern/girl": {
+   "placeholder": 3
+  },
+  "warm-modern/living-room": {
+   "no_row": 6,
+   "row_hidden": 1
+  },
+  "warm-modern/master": {
+   "no_row": 2,
+   "row_hidden": 2
+  },
+  "warm-modern/work": {
+   "no_row": 6,
+   "row_hidden": 1
+  }
+ },
+ "need_price_row": [
+  {
+   "card_id": "wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943",
+   "product_id": null,
+   "style": "boho",
+   "room": "living-room",
+   "name_he": "מנורת קיר, כדור במבוק קלוע על זרוע עץ",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: draft card (DS API: colors and visual_weight unfilled)",
+   "needs_price_row": true,
+   "frames": [
+    "story A"
+   ],
+   "surfaces": [
+    "story page and style gate (\"קנו את המראה\")"
+   ],
+   "slots": [
+    "wall"
+   ]
+  },
+  {
+   "card_id": "framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890",
+   "product_id": null,
+   "style": "mediterranean",
+   "room": "living-room",
+   "name_he": "שלישיית הדפסים ים תיכוניים: זית, כדים וקשת",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: draft card (DS API: colors and visual_weight unfilled)",
+   "needs_price_row": true,
+   "frames": [
+    "story A"
+   ],
+   "surfaces": [
+    "story page and style gate (\"קנו את המראה\")"
+   ],
+   "slots": [
+    "framed"
+   ]
+  },
+  {
+   "card_id": "bath-towels-cj-honeycomb-waffle-cotton-70x140",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "bath",
+   "name_he": "מגבות על הסולם",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: no shipping line in the studio, the card or the final round",
+   "needs_price_row": true,
+   "frames": [
+    "bath"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "bath-towels"
+   ]
+  },
+  {
+   "card_id": "ledge-planter-aliexpress-retro-ceramic-flower-vase-228781",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "bath",
+   "name_he": "עציץ קטן על המדף",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: no shipping line in the studio, the card or the final round",
+   "needs_price_row": true,
+   "frames": [
+    "bath-b1"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "ledge-planter"
+   ]
+  },
+  {
+   "card_id": "towel-ring-aliexpress-1-2pcs-bathroom-towel-842335",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "bath",
+   "name_he": "טבעת מגבת",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: draft card (DS API: colors and visual_weight unfilled)",
+   "needs_price_row": true,
+   "frames": [
+    "bath"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "towel-ring"
+   ]
+  },
+  {
+   "card_id": "centerpiece-vase-cj-matte-frosted-tapered-28",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "dining",
+   "name_he": "אגרטל מרכזי",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: no price: not in data/economics/products.json, the card or the final round",
+   "needs_price_row": true,
+   "frames": [
+    "dining"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "centerpiece-vase"
+   ]
+  },
+  {
+   "card_id": "cutting-boards-aliexpress-2pcs-1pc-wooden-cutting-280363",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "dining",
+   "name_he": "קרשי חיתוך (זוג)",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: draft card (DS API: colors and visual_weight unfilled)",
+   "needs_price_row": true,
+   "frames": [
+    "dining",
+    "dining-d2"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "cutting-boards"
+   ]
+  },
+  {
+   "card_id": "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "dining",
+   "name_he": "אגרטל מרכזי",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: no shipping line in the studio, the card or the final round",
+   "needs_price_row": true,
+   "frames": [
+    "dining"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "centerpiece-vase"
+   ]
+  },
+  {
+   "card_id": "pendant-cj-scalloped-pleated-bell",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "dining",
+   "name_he": "מנורה תלויה מעל השולחן",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: no price: not in data/economics/products.json, the card or the final round",
+   "needs_price_row": true,
+   "frames": [
+    "dining"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "dining-pendant"
+   ]
+  },
+  {
+   "card_id": "zendrop-2814530",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "dining",
+   "name_he": "3 צנצנות בנישה",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: no valid product card",
+   "needs_price_row": true,
+   "frames": [
+    "dining-d2"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "canisters"
+   ]
+  },
+  {
+   "card_id": "coffee-table-idana-javorina-olia-natural",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "living-room",
+   "name_he": "שולחן קפה",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: price.currency ILS is not USD",
+   "needs_price_row": true,
+   "frames": [
+    "living-room"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "coffee-table"
+   ]
+  },
+  {
+   "card_id": "framed-art-aliexpress-frameless-minimalist-wall-art-631735",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "living-room",
+   "name_he": "תמונה ממוסגרת",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: draft card (DS API: colors and visual_weight unfilled)",
+   "needs_price_row": true,
+   "frames": [
+    "living-room",
+    "story A"
+   ],
+   "surfaces": [
+    "story page and style gate (\"קנו את המראה\")",
+    "tour"
+   ],
+   "slots": [
+    "framed",
+    "framed-art"
+   ]
+  },
+  {
+   "card_id": "pendant-cj-scalloped-pleated-bell",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "living-room",
+   "name_he": "מנורת תקרה תלויה",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: no price: not in data/economics/products.json, the card or the final round",
+   "needs_price_row": true,
+   "frames": [
+    "living-room"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "pendant"
+   ]
+  },
+  {
+   "card_id": "basket-cj-jute-cotton-rope-cylinder-30-work",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "master",
+   "name_he": "סל מתחת לספסל",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json",
+   "needs_price_row": true,
+   "frames": [
+    "master-mb1"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "bench-basket"
+   ]
+  },
+  {
+   "card_id": "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "master",
+   "name_he": "אגרטל על השידה",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: no shipping line in the studio, the card or the final round",
+   "needs_price_row": true,
+   "frames": [
+    "master",
+    "master-mb1"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "nightstand-vase"
+   ]
+  },
+  {
+   "card_id": "basket-cj-jute-cotton-rope-cylinder-30-work",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "work",
+   "name_he": "סל מתחת לשולחן",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json",
+   "needs_price_row": true,
+   "frames": [
+    "work"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "basket"
+   ]
+  },
+  {
+   "card_id": "nightstand-objects-foxhome-hiba-ceramic-candle-500g-cream",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "work",
+   "name_he": "נר בקערית על השולחן",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: price.currency ILS is not USD",
+   "needs_price_row": true,
+   "frames": [
+    "work"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "desk-candle"
+   ]
+  },
+  {
+   "card_id": "rug-foxhome-connie-cotton-natural-160x240",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "work",
+   "name_he": "שטיח",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: price.currency ILS is not USD",
+   "needs_price_row": true,
+   "frames": [
+    "work"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "rug"
+   ]
+  },
+  {
+   "card_id": "rug-ikea-tidtabell-wool-beige-170x240",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "work",
+   "name_he": "שטיח",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: price.currency ILS is not USD",
+   "needs_price_row": true,
+   "frames": [
+    "work"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "rug"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "card_id": "wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943",
+   "product_id": null,
+   "style": "boho",
+   "room": "living-room",
+   "name_he": "מנורת קיר, כדור במבוק קלוע על זרוע עץ",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: draft card (DS API: colors and visual_weight unfilled)",
+   "needs_price_row": true,
+   "frames": [
+    "story A"
+   ],
+   "surfaces": [
+    "story page and style gate (\"קנו את המראה\")"
+   ],
+   "slots": [
+    "wall"
+   ]
+  },
+  {
+   "card_id": "pouf-cj-cotton-knit-ball-cover",
+   "product_id": "pouf-cotton-knit-ball-cover-mlo5s",
+   "style": "boho",
+   "room": "living-room",
+   "name_he": "כיסוי פוף כדור סרוג מכותנה, טבעי",
+   "builds": "preview, share, internal",
+   "reason": "row_hidden",
+   "detail": "row present, not sold by rule: slot-on-hold",
+   "needs_price_row": false,
+   "frames": [
+    "story A"
+   ],
+   "surfaces": [
+    "story page and style gate (\"קנו את המראה\")"
+   ],
+   "slots": [
+    "pouf"
+   ]
+  },
+  {
+   "card_id": "table-runner-aliexpress-boho-macrame-table-runners-263532",
+   "product_id": null,
+   "style": "boho",
+   "room": "living-room",
+   "name_he": "ראנר מקרמה עם פס יוטה ופרנזים",
+   "builds": "preview, share, internal",
+   "reason": "row_hidden",
+   "detail": "row present; hidden by the pricing path: draft card (DS API: colors and visual_weight unfilled)",
+   "needs_price_row": false,
+   "frames": [
+    "story A"
+   ],
+   "surfaces": [
+    "story page and style gate (\"קנו את המראה\")"
+   ],
+   "slots": [
+    "table"
+   ]
+  },
+  {
+   "card_id": "wall-decor-aliexpress-natural-raffia-woven-bohemian-763597",
+   "product_id": null,
+   "style": "boho",
+   "room": "living-room",
+   "name_he": "קישוט קיר עגול מרפיה קלועה, טבעי",
+   "builds": "preview, share, internal",
+   "reason": "row_hidden",
+   "detail": "row present; hidden by the pricing path: draft card (DS API: colors and visual_weight unfilled)",
+   "needs_price_row": false,
+   "frames": [
+    "story A"
+   ],
+   "surfaces": [
+    "story page and style gate (\"קנו את המראה\")"
+   ],
+   "slots": [
+    "wall"
+   ]
+  },
+  {
+   "card_id": null,
+   "product_id": null,
+   "style": "japandi",
+   "room": "living-room",
+   "name_he": "כריות ושמיכה",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no product card for this option yet (nothing to price: sourcing first)",
+   "needs_price_row": false,
+   "frames": [
+    "living-room--japandi"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "cushions"
+   ]
+  },
+  {
+   "card_id": null,
+   "product_id": null,
+   "style": "japandi",
+   "room": "living-room",
+   "name_he": "שטיח",
+   "builds": "preview, share, internal",
+   "reason": "placeholder",
+   "detail": "FB43: the studio's stand-in (\"בקרוב, ממבחר החנויות השותפות\"), no SKU, no price by design",
+   "needs_price_row": false,
+   "frames": [
+    "living-room--japandi"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "rug"
+   ]
+  },
+  {
+   "card_id": "framed-art-aliexpress-japanese-wabi-sabi-tree-176323",
+   "product_id": null,
+   "style": "japandi",
+   "room": "living-room",
+   "name_he": "תמונה ממוסגרת",
+   "builds": "internal only (PR1: public:false)",
+   "reason": "row_hidden",
+   "detail": "PR1: a print without written rights, internal build only (dropped from the preview and the share build); not sold",
+   "needs_price_row": false,
+   "frames": [
+    "living-room--japandi"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "framed-art"
+   ]
+  },
+  {
+   "card_id": "framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890",
+   "product_id": null,
+   "style": "mediterranean",
+   "room": "living-room",
+   "name_he": "שלישיית הדפסים ים תיכוניים: זית, כדים וקשת",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: draft card (DS API: colors and visual_weight unfilled)",
+   "needs_price_row": true,
+   "frames": [
+    "story A"
+   ],
+   "surfaces": [
+    "story page and style gate (\"קנו את המראה\")"
+   ],
+   "slots": [
+    "framed"
+   ]
+  },
+  {
+   "card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+   "product_id": null,
+   "style": "mediterranean",
+   "room": "living-room",
+   "name_he": "כד חמר מחורץ, שמנת",
+   "builds": "preview, share, internal",
+   "reason": "row_hidden",
+   "detail": "row present; hidden by the pricing path: draft card (DS API: colors and visual_weight unfilled)",
+   "needs_price_row": false,
+   "frames": [
+    "story A"
+   ],
+   "surfaces": [
+    "story page and style gate (\"קנו את המראה\")"
+   ],
+   "slots": [
+    "vase"
+   ]
+  },
+  {
+   "card_id": "cushions-aliexpress-farmhouse-floral-pillow-covers-166217",
+   "product_id": null,
+   "style": "modern-country",
+   "room": "living-room",
+   "name_he": "זוג ציפיות כרית בהדפס פרחים, ורוד חימר ומרווה",
+   "builds": "preview, share, internal",
+   "reason": "row_hidden",
+   "detail": "row present; hidden by the pricing path: draft card (DS API: colors and visual_weight unfilled)",
+   "needs_price_row": false,
+   "frames": [
+    "story A"
+   ],
+   "surfaces": [
+    "story page and style gate (\"קנו את המראה\")"
+   ],
+   "slots": [
+    "cushions"
+   ]
+  },
+  {
+   "card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+   "product_id": null,
+   "style": "modern-country",
+   "room": "living-room",
+   "name_he": "כד חמר מחורץ, שמנת",
+   "builds": "preview, share, internal",
+   "reason": "row_hidden",
+   "detail": "row present; hidden by the pricing path: draft card (DS API: colors and visual_weight unfilled)",
+   "needs_price_row": false,
+   "frames": [
+    "story A"
+   ],
+   "surfaces": [
+    "story page and style gate (\"קנו את המראה\")"
+   ],
+   "slots": [
+    "vase"
+   ]
+  },
+  {
+   "card_id": null,
+   "product_id": null,
+   "style": "nordic",
+   "room": "living-room",
+   "name_he": "שטיח, גרסה 2",
+   "builds": "internal site",
+   "reason": "no_row",
+   "detail": "a placeholder version with no product card yet (shown \"עוד לא במכירה\")",
+   "needs_price_row": false,
+   "frames": [
+    "/rooms/living-room/"
+   ],
+   "surfaces": [
+    "shop: the room tool and the product page's versions"
+   ],
+   "slots": [
+    "rug"
+   ]
+  },
+  {
+   "card_id": null,
+   "product_id": null,
+   "style": "nordic",
+   "room": "living-room",
+   "name_he": "שטיח, גרסה 3",
+   "builds": "internal site",
+   "reason": "no_row",
+   "detail": "a placeholder version with no product card yet (shown \"עוד לא במכירה\")",
+   "needs_price_row": false,
+   "frames": [
+    "/rooms/living-room/"
+   ],
+   "surfaces": [
+    "shop: the room tool and the product page's versions"
+   ],
+   "slots": [
+    "rug"
+   ]
+  },
+  {
+   "card_id": null,
+   "product_id": null,
+   "style": "nordic",
+   "room": "living-room",
+   "name_he": "קערה נמוכה, גרסה 3",
+   "builds": "internal site",
+   "reason": "no_row",
+   "detail": "a placeholder version with no product card yet (shown \"עוד לא במכירה\")",
+   "needs_price_row": false,
+   "frames": [
+    "/rooms/living-room/"
+   ],
+   "surfaces": [
+    "shop: the room tool and the product page's versions"
+   ],
+   "slots": [
+    "bowl"
+   ]
+  },
+  {
+   "card_id": null,
+   "product_id": null,
+   "style": "nordic",
+   "room": "living-room",
+   "name_he": "פמוטים, גרסה 3",
+   "builds": "internal site",
+   "reason": "no_row",
+   "detail": "a placeholder version with no product card yet (shown \"עוד לא במכירה\")",
+   "needs_price_row": false,
+   "frames": [
+    "/rooms/living-room/"
+   ],
+   "surfaces": [
+    "shop: the room tool and the product page's versions"
+   ],
+   "slots": [
+    "candle-holders"
+   ]
+  },
+  {
+   "card_id": null,
+   "product_id": null,
+   "style": "nordic",
+   "room": "living-room",
+   "name_he": "פוף, גרסה 2",
+   "builds": "internal site",
+   "reason": "no_row",
+   "detail": "a placeholder version with no product card yet (shown \"עוד לא במכירה\")",
+   "needs_price_row": false,
+   "frames": [
+    "/rooms/living-room/"
+   ],
+   "surfaces": [
+    "shop: the room tool and the product page's versions"
+   ],
+   "slots": [
+    "pouf"
+   ]
+  },
+  {
+   "card_id": null,
+   "product_id": null,
+   "style": "nordic",
+   "room": "living-room",
+   "name_he": "פוף, גרסה 3",
+   "builds": "internal site",
+   "reason": "no_row",
+   "detail": "a placeholder version with no product card yet (shown \"עוד לא במכירה\")",
+   "needs_price_row": false,
+   "frames": [
+    "/rooms/living-room/"
+   ],
+   "surfaces": [
+    "shop: the room tool and the product page's versions"
+   ],
+   "slots": [
+    "pouf"
+   ]
+  },
+  {
+   "card_id": "rug-cj-braided-wool-natural",
+   "product_id": "rug-braided-wool-natural-jzzjv",
+   "style": "nordic",
+   "room": "living-room",
+   "name_he": "שטיח צמר קלוע, טבעי",
+   "builds": "preview, share, internal",
+   "reason": "row_hidden",
+   "detail": "row present, not sold by rule: nl2-express-only",
+   "needs_price_row": false,
+   "frames": [
+    "story A",
+    "story B"
+   ],
+   "surfaces": [
+    "story page and style gate (\"קנו את המראה\")"
+   ],
+   "slots": [
+    "rug"
+   ]
+  },
+  {
+   "card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+   "product_id": null,
+   "style": "nordic",
+   "room": "living-room",
+   "name_he": "כד חמר מחורץ, שמנת",
+   "builds": "preview, share, internal",
+   "reason": "row_hidden",
+   "detail": "row present; hidden by the pricing path: draft card (DS API: colors and visual_weight unfilled)",
+   "needs_price_row": false,
+   "frames": [
+    "story B"
+   ],
+   "surfaces": [
+    "story page and style gate (\"קנו את המראה\")"
+   ],
+   "slots": [
+    "vase"
+   ]
+  },
+  {
+   "card_id": "bath-towels-cj-honeycomb-waffle-cotton-70x140",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "bath",
+   "name_he": "מגבות על הסולם",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: no shipping line in the studio, the card or the final round",
+   "needs_price_row": true,
+   "frames": [
+    "bath"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "bath-towels"
+   ]
+  },
+  {
+   "card_id": "ledge-planter-aliexpress-retro-ceramic-flower-vase-228781",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "bath",
+   "name_he": "עציץ קטן על המדף",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: no shipping line in the studio, the card or the final round",
+   "needs_price_row": true,
+   "frames": [
+    "bath-b1"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "ledge-planter"
+   ]
+  },
+  {
+   "card_id": "towel-ring-aliexpress-1-2pcs-bathroom-towel-842335",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "bath",
+   "name_he": "טבעת מגבת",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: draft card (DS API: colors and visual_weight unfilled)",
+   "needs_price_row": true,
+   "frames": [
+    "bath"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "towel-ring"
+   ]
+  },
+  {
+   "card_id": "pendant-cj-silk-pumpkin-lantern-30",
+   "product_id": "pendant-silk-pumpkin-lantern-snlf7",
+   "style": "warm-modern",
+   "room": "boy",
+   "name_he": "מנורה תלויה",
+   "builds": "preview, share, internal",
+   "reason": "placeholder",
+   "detail": "safety hold (blocked): לא במכירה לחדר ילדים — shown, not sold here",
+   "needs_price_row": false,
+   "frames": [
+    "boy"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "pendant"
+   ]
+  },
+  {
+   "card_id": "roman-blind-aliexpress-modern-beige-color-flat-868827",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "boy",
+   "name_he": "וילון רומאי",
+   "builds": "preview, share, internal",
+   "reason": "placeholder",
+   "detail": "safety hold (blocked): לא במכירה — shown, not sold here",
+   "needs_price_row": false,
+   "frames": [
+    "boy"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "roman-blind"
+   ]
+  },
+  {
+   "card_id": "soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "boy",
+   "name_he": "דובי רך",
+   "builds": "preview, share, internal",
+   "reason": "placeholder",
+   "detail": "safety hold (notify): ממתין לתקן EN 71 — shown, not sold here",
+   "needs_price_row": false,
+   "frames": [
+    "boy"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "soft-toy"
+   ]
+  },
+  {
+   "card_id": "toy-cars-aliexpress-4pc-wooden-baby-car-754833",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "boy",
+   "name_he": "מכוניות עץ",
+   "builds": "preview, share, internal",
+   "reason": "placeholder",
+   "detail": "safety hold (notify): ממתין לתקן EN 71 — shown, not sold here",
+   "needs_price_row": false,
+   "frames": [
+    "boy"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "toy-cars"
+   ]
+  },
+  {
+   "card_id": "centerpiece-vase-cj-matte-frosted-tapered-28",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "dining",
+   "name_he": "אגרטל מרכזי",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: no price: not in data/economics/products.json, the card or the final round",
+   "needs_price_row": true,
+   "frames": [
+    "dining"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "centerpiece-vase"
+   ]
+  },
+  {
+   "card_id": "cutting-boards-aliexpress-2pcs-1pc-wooden-cutting-280363",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "dining",
+   "name_he": "קרשי חיתוך (זוג)",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: draft card (DS API: colors and visual_weight unfilled)",
+   "needs_price_row": true,
+   "frames": [
+    "dining",
+    "dining-d2"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "cutting-boards"
+   ]
+  },
+  {
+   "card_id": "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "dining",
+   "name_he": "אגרטל מרכזי",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: no shipping line in the studio, the card or the final round",
+   "needs_price_row": true,
+   "frames": [
+    "dining"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "centerpiece-vase"
+   ]
+  },
+  {
+   "card_id": "pendant-cj-scalloped-pleated-bell",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "dining",
+   "name_he": "מנורה תלויה מעל השולחן",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: no price: not in data/economics/products.json, the card or the final round",
+   "needs_price_row": true,
+   "frames": [
+    "dining"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "dining-pendant"
+   ]
+  },
+  {
+   "card_id": "zendrop-2814530",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "dining",
+   "name_he": "3 צנצנות בנישה",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: no valid product card",
+   "needs_price_row": true,
+   "frames": [
+    "dining-d2"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "canisters"
+   ]
+  },
+  {
+   "card_id": "pendant-cj-silk-pumpkin-lantern-30",
+   "product_id": "pendant-silk-pumpkin-lantern-snlf7",
+   "style": "warm-modern",
+   "room": "girl",
+   "name_he": "מנורה תלויה",
+   "builds": "preview, share, internal",
+   "reason": "placeholder",
+   "detail": "safety hold (blocked): לא במכירה לחדר ילדים — shown, not sold here",
+   "needs_price_row": false,
+   "frames": [
+    "girl"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "pendant"
+   ]
+  },
+  {
+   "card_id": "roman-blind-aliexpress-modern-beige-color-flat-868827",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "girl",
+   "name_he": "וילון רומאי",
+   "builds": "preview, share, internal",
+   "reason": "placeholder",
+   "detail": "safety hold (blocked): לא במכירה — shown, not sold here",
+   "needs_price_row": false,
+   "frames": [
+    "girl"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "roman-blind"
+   ]
+  },
+  {
+   "card_id": "soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "girl",
+   "name_he": "ארנבת רכה",
+   "builds": "preview, share, internal",
+   "reason": "placeholder",
+   "detail": "safety hold (notify): ממתין לתקן EN 71 — shown, not sold here",
+   "needs_price_row": false,
+   "frames": [
+    "girl"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "soft-toy"
+   ]
+  },
+  {
+   "card_id": null,
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "living-room",
+   "name_he": "כריות ושמיכה, סט B",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no product card for this option yet (nothing to price: sourcing first)",
+   "needs_price_row": false,
+   "frames": [
+    "living-room"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "cushions"
+   ]
+  },
+  {
+   "card_id": null,
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "living-room",
+   "name_he": "כריות ושמיכה, סט A",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no product card for this option yet (nothing to price: sourcing first)",
+   "needs_price_row": false,
+   "frames": [
+    "living-room"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "cushions"
+   ]
+  },
+  {
+   "card_id": null,
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "living-room",
+   "name_he": "כריות ושמיכה, סט C",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no product card for this option yet (nothing to price: sourcing first)",
+   "needs_price_row": false,
+   "frames": [
+    "living-room"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "cushions"
+   ]
+  },
+  {
+   "card_id": "coffee-table-idana-javorina-olia-natural",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "living-room",
+   "name_he": "שולחן קפה",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: price.currency ILS is not USD",
+   "needs_price_row": true,
+   "frames": [
+    "living-room"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "coffee-table"
+   ]
+  },
+  {
+   "card_id": "framed-art-aliexpress-frameless-minimalist-wall-art-631735",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "living-room",
+   "name_he": "תמונה ממוסגרת",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: draft card (DS API: colors and visual_weight unfilled)",
+   "needs_price_row": true,
+   "frames": [
+    "living-room",
+    "story A"
+   ],
+   "surfaces": [
+    "story page and style gate (\"קנו את המראה\")",
+    "tour"
+   ],
+   "slots": [
+    "framed",
+    "framed-art"
+   ]
+  },
+  {
+   "card_id": "pendant-cj-scalloped-pleated-bell",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "living-room",
+   "name_he": "מנורת תקרה תלויה",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: no price: not in data/economics/products.json, the card or the final round",
+   "needs_price_row": true,
+   "frames": [
+    "living-room"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "pendant"
+   ]
+  },
+  {
+   "card_id": "rug-cj-braided-wool-natural",
+   "product_id": "rug-braided-wool-natural-jzzjv",
+   "style": "warm-modern",
+   "room": "living-room",
+   "name_he": "שטיח צמר קלוע, טבעי",
+   "builds": "preview, share, internal",
+   "reason": "row_hidden",
+   "detail": "row present, not sold by rule: nl2-express-only",
+   "needs_price_row": false,
+   "frames": [
+    "living-room",
+    "story A"
+   ],
+   "surfaces": [
+    "story page and style gate (\"קנו את המראה\")",
+    "tour"
+   ],
+   "slots": [
+    "rug"
+   ]
+  },
+  {
+   "card_id": "basket-cj-jute-cotton-rope-cylinder-30-work",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "master",
+   "name_he": "סל מתחת לספסל",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json",
+   "needs_price_row": true,
+   "frames": [
+    "master-mb1"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "bench-basket"
+   ]
+  },
+  {
+   "card_id": "nightstand-vase-aliexpress-handmade-wabi-sabi-vase-665862",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "master",
+   "name_he": "אגרטל על השידה",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: no shipping line in the studio, the card or the final round",
+   "needs_price_row": true,
+   "frames": [
+    "master",
+    "master-mb1"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "nightstand-vase"
+   ]
+  },
+  {
+   "card_id": "rug-cj-braided-wool-natural",
+   "product_id": "rug-braided-wool-natural-jzzjv",
+   "style": "warm-modern",
+   "room": "master",
+   "name_he": "שטיח צמר קלוע",
+   "builds": "preview, share, internal",
+   "reason": "row_hidden",
+   "detail": "row present, not sold by rule: nl2-express-only",
+   "needs_price_row": false,
+   "frames": [
+    "master-mb1"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "rug"
+   ]
+  },
+  {
+   "card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "master",
+   "name_he": "אגרטל על אדן החלון",
+   "builds": "preview, share, internal",
+   "reason": "row_hidden",
+   "detail": "row present; hidden by the pricing path: draft card (DS API: colors and visual_weight unfilled)",
+   "needs_price_row": false,
+   "frames": [
+    "master",
+    "master-mb1"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "sill-vase"
+   ]
+  },
+  {
+   "card_id": "basket-cj-jute-cotton-rope-cylinder-30-work",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "work",
+   "name_he": "סל מתחת לשולחן",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json",
+   "needs_price_row": true,
+   "frames": [
+    "work"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "basket"
+   ]
+  },
+  {
+   "card_id": "nightstand-objects-foxhome-hiba-ceramic-candle-500g-cream",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "work",
+   "name_he": "נר בקערית על השולחן",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: price.currency ILS is not USD",
+   "needs_price_row": true,
+   "frames": [
+    "work"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "desk-candle"
+   ]
+  },
+  {
+   "card_id": "rug-foxhome-connie-cotton-natural-160x240",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "work",
+   "name_he": "שטיח",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: price.currency ILS is not USD",
+   "needs_price_row": true,
+   "frames": [
+    "work"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "rug"
+   ]
+  },
+  {
+   "card_id": "rug-ikea-tidtabell-wool-beige-170x240",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "work",
+   "name_he": "שטיח",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json; the catalog says: price.currency ILS is not USD",
+   "needs_price_row": true,
+   "frames": [
+    "work"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "rug"
+   ]
+  },
+  {
+   "card_id": "wall-sconce-cj-black-swan-arm-pleated-linen",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "work",
+   "name_he": "מנורת קיר ליד החלון",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json (card status: rejected)",
+   "needs_price_row": false,
+   "frames": [
+    "work"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "wall-sconce"
+   ]
+  },
+  {
+   "card_id": "wall-sconce-cj-rubberwood-pleated",
+   "product_id": null,
+   "style": "warm-modern",
+   "room": "work",
+   "name_he": "מנורת קיר ליד החלון",
+   "builds": "preview, share, internal",
+   "reason": "no_row",
+   "detail": "no row in data/economics/products.json (card status: rejected)",
+   "needs_price_row": false,
+   "frames": [
+    "work"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "wall-sconce"
+   ]
+  },
+  {
+   "card_id": "rug-cj-braided-wool-natural",
+   "product_id": "rug-braided-wool-natural-jzzjv",
+   "style": "warm-modern",
+   "room": "work",
+   "name_he": "שטיח צמר קלוע",
+   "builds": "preview, share, internal",
+   "reason": "row_hidden",
+   "detail": "row present, not sold by rule: nl2-express-only",
+   "needs_price_row": false,
+   "frames": [
+    "work"
+   ],
+   "surfaces": [
+    "tour"
+   ],
+   "slots": [
+    "rug"
+   ]
+  }
+ ]
+}

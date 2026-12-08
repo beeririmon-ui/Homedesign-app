@@ -2160,6 +2160,10 @@ html[data-design='c'] .tour-look .pr {
     max-width: calc(var(--ww) - 2 * var(--m10-in) - 260px);
     padding: 0;
   }
+  /* FB56: the guided route is every style's, at its gates too: there it rides over the look along the foot */
+  html[data-design='c'] .tour[data-gate] .route {
+    bottom: calc(var(--m10-foot) + 118px);
+  }
   html[data-design='c'] .tour-look .pr {
     text-shadow: var(--m10-text-shadow);
   }

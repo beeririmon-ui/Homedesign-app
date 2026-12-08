@@ -1,0 +1,1422 @@
+{
+ "date": "2026-12-08",
+ "by": "qa-agent",
+ "scope": "M0-MED fix1, the Mediterranean living-room hero: delta QA on what changed (EFF1.2), before owner approval 3",
+ "handoff": "render-agent scratchpad m0-med/qa-handoff-m0med-fix1.json (commit 4ee6500c); 49 entries",
+ "previous": "docs/qa/qa-m0med-2026-12-05.json",
+ "design_review": "docs/proposals/mediterranean-m0med-design-review-2026-12-05.md",
+ "report": "docs/qa/qa-styles-hero.md#m0-med-fix1",
+ "evidence_root": "session scratchpad, qa-m0med-fix1/ (out/, crops/, pix/, tools/)",
+ "verdict": "pass with conditions: ready for owner approval 3 on the public frame. F1, F2 and F3 are fixed (measured); b1, b2, b3, F6, F7 and F9 colour fixed; F5 waits for the coordinator's SKU swap. One medium stays open, M0MED-F4 (a) and (b): cut residues seen at x2.2 (the table-group ring at the bowl and tray, the niche trio's stepped edges), code at 0 tokens, before the site, not before the owner (invisible at x1 in the sheet). Before sending: the designer's one-line waiver for the rack's x0.81 and the owner sheet's fill line. RND2 0 on 16 layers and B and C; pix gate clean; no supplier input; PR1 clean.",
+ "ready_for_owner_approval_3": true,
+ "ready_conditions": [
+  "the designer's waiver line for the x0.81 rack (F3)",
+  "the owner sheet fill line corrected (12 counted; ~20 products with M1-MED)"
+ ],
+ "not_ready_for_site": [
+  "M0MED-F4 open (a) and (b), code 0, QA spot check",
+  "item 7 (pendant hotspot)",
+  "F5 swap and F10 stills for the wheel",
+  "QA 12-05 conditions_before_site"
+ ],
+ "counts": {
+  "pass": 37,
+  "condition": 6,
+  "fail (medium)": 4,
+  "fail (medium), deferred": 1,
+  "minor": 1
+ },
+ "findings": [
+  {
+   "id": "M0MED-F1",
+   "was": "blocking (= ch1)",
+   "verdict": "fixed",
+   "what": "the lime in shade reads warm off-white, not blue-grey or Nordic; cotto and beams in range; the black point lifted",
+   "measured": {
+    "windows_ch1": {
+     "win1": {
+      "L50": 80.5,
+      "a": 1.2,
+      "b": 5.5,
+      "hsl": [
+       31.8,
+       15.0,
+       77.8
+      ]
+     },
+     "win2": {
+      "L50": 78.1,
+      "a": 0.9,
+      "b": 5.0,
+      "hsl": [
+       32.0,
+       11.8,
+       75.1
+      ]
+     },
+     "win3": {
+      "L50": 81.8,
+      "a": 1.2,
+      "b": 5.7,
+      "hsl": [
+       31.6,
+       17.8,
+       79.0
+      ]
+     }
+    },
+    "windows_dE00_max": 2.65,
+    "windows_r1": {
+     "win1": 48.1,
+     "win2": 38.4,
+     "win3": 48.6
+    },
+    "back_wall_shade": {
+     "n": 476202,
+     "L50": 79.8,
+     "a": 0.7,
+     "b": 4.2,
+     "L05": 70.0,
+     "L95": 87.3,
+     "hsl": [
+      32.3,
+      11.1,
+      77.1
+     ],
+     "hue_lab": 80.9
+    },
+    "left_wall_shade": {
+     "n": 53599,
+     "L50": 81.3,
+     "a": 1.2,
+     "b": 5.3,
+     "L05": 69.8,
+     "L95": 84.6,
+     "hsl": [
+      31.8,
+      15.6,
+      78.6
+     ],
+     "hue_lab": 77.2
+    },
+    "cotto_shade": {
+     "L50": 51.4,
+     "quartiles": [
+      33.2,
+      43.6,
+      51.4,
+      59.3,
+      65.8
+     ],
+     "r1_L50": 18.4
+    },
+    "beams": {
+     "L50": 38.4,
+     "L05": 14.2,
+     "r1_L50": 9.1
+    },
+    "reeds_L50": 55.2,
+    "sill_in_sun_L50": 95.3,
+    "sill_in_sun_max": 97.2,
+    "frame": {
+     "mean": 68.7,
+     "p01": 14.7,
+     "p05": 24.4,
+     "p50": 76.9,
+     "p99": 94.7,
+     "lt5_pct": 0.019,
+     "lt12_pct": 0.191,
+     "ge99_pct": 0.0
+    },
+    "frame_r1": {
+     "mean": 46.4,
+     "p01": 2.5,
+     "p05": 8.2,
+     "p50": 45.5,
+     "p99": 93.0,
+     "lt5_pct": 2.927,
+     "lt12_pct": 7.73,
+     "ge99_pct": 0.0
+    },
+    "lt12_where_pct_of_frame": {
+     "38": 0.085,
+     "39": 0.081,
+     "floor (cotto)": 0.01,
+     "back wall": 0.003,
+     "54": 0.003,
+     "42": 0.002,
+     "53": 0.002,
+     "4": 0.001,
+     "reeds": 0.001,
+     "21": 0.001,
+     "44": 0.001,
+     "41": 0.0
+    },
+    "gate": {
+     "back_wall_shade": {
+      "n": 53200,
+      "L50": 60.0,
+      "a": 3.0,
+      "b": 8.7,
+      "L05": 54.1,
+      "L95": 66.3,
+      "hsl": [
+       27.7,
+       11.6,
+       56.1
+      ],
+      "hue_lab": 71.0
+     },
+     "beams": {
+      "n": 14500,
+      "L50": 31.3,
+      "a": 9.0,
+      "b": 20.9,
+      "L05": 14.7,
+      "L95": 52.4,
+      "hsl": [
+       28.0,
+       43.5,
+       27.1
+      ],
+      "hue_lab": 66.6
+     },
+     "frame_mean_L": 54.5
+    }
+   },
+   "pass_lines": "three ch1 windows L 78-86 (80.5 / 78.1 / 81.8), b* +3..+6 (5.5 / 5.0 / 5.7), a* 0..1.5, dE00 between them 2.65 (<= 3); HSL hue 31.6-32.3 (Bible 30-45; the cool grey 180-260 nowhere); cotto in shade 51.4 (45-58); beams median 38.4, p05 14.2 (ch1 38-44, >= 14); sill in sun 95.3, max 97.2, 0 % at L >= 99; L < 12 on 0.19 % of the frame (< 0.3 %), L < 5 0.02 %; set A white b* 4.5 (>= 3)",
+   "eye": "side by side with the gate at x1 and x2 (crops/F1-*): a warm cream lime, honey-brown beams, terracotta cotto. The fix1 room is about 20 L brighter than the gate (frame mean 68.7 against 54.5): it follows the Bible numbers (78-86), which the design review set as the target, the gate only for the eye. The gate is warmer in b* (8.7 against 5.0-5.7) but both read warm.",
+   "for_information": [
+    "L < 12 now sits in the cushions' deepest creases (0.085 % of the frame) and the rack's iron (0.081 %), not in the slit or the beam joints as ch1 wrote; not visible at x1-x2",
+    "the slit under the bench is L about 25 at its darkest row (the Bible puts the black point 12-15 there); not visible as a defect"
+   ],
+   "evidence": [
+    "session scratchpad qa-m0med-fix1/out/exposure.json",
+    "session scratchpad qa-m0med-fix1/crops/F1-wall-beams-gate-r1-fix1-x1.png",
+    "session scratchpad qa-m0med-fix1/crops/F1-wall-gate-fix1-x2.png",
+    "session scratchpad qa-m0med-fix1/crops/F1-cotto-gate-r1-fix1-x1.png",
+    "session scratchpad qa-m0med-fix1/crops/gate-r1-fix1-row.jpg"
+   ],
+   "owner": "-"
+  },
+  {
+   "id": "M0MED-F2",
+   "was": "blocking (= ch2)",
+   "verdict": "fixed",
+   "what": "no pool, hard edge or round spot in the base; no walnut ghost or old-size shadow; the empty room is the base and exposures A and B are one room",
+   "measured": {
+    "base_between_lamps_plane_dev_L": {
+     "n": 209589,
+     "p01": -1.52,
+     "p99": 1.93,
+     "min": -2.84,
+     "max": 2.81,
+     "abs_gt3_pct": 0.0
+    },
+    "r1": {
+     "n": 224967,
+     "p01": -5.68,
+     "p99": 5.7,
+     "min": -7.49,
+     "max": 6.46,
+     "abs_gt3_pct": 14.834
+    },
+    "added_light_max_gradient_L_per_px": {
+     "fix1": 0.81,
+     "r1": 2.13
+    },
+    "cones": {
+     "area_ratio_R_over_L": 1.205,
+     "r1": 0.477,
+     "expected": "about 1.08 linear / 1.17 area (the right lamp 8 % nearer), +-20 %"
+    },
+    "sconce_shadows": [
+     {
+      "body_bbox": [
+       2117,
+       616,
+       39,
+       71
+      ],
+      "shadow_px": 460,
+      "shadow_extent": [
+       2116,
+       616,
+       2158,
+       690
+      ],
+      "shadow_min": 238.0
+     },
+     {
+      "body_bbox": [
+       1334,
+       661,
+       33,
+       63
+      ],
+      "shadow_px": 301,
+      "shadow_extent": [
+       1335,
+       662,
+       1370,
+       726
+      ],
+      "shadow_min": 245.0
+     }
+    ],
+    "sconce_shadows_r1": [
+     {
+      "body_bbox": [
+       2117,
+       616,
+       39,
+       71
+      ],
+      "shadow_px": 7101,
+      "shadow_extent": [
+       2095,
+       612,
+       2182,
+       711
+      ],
+      "shadow_min": 51.0
+     },
+     {
+      "body_bbox": [
+       1334,
+       661,
+       33,
+       63
+      ],
+      "shadow_px": 3383,
+      "shadow_extent": [
+       1333,
+       660,
+       1389,
+       742
+      ],
+      "shadow_min": 51.0
+     }
+    ],
+    "empty_room": {
+     "unlit_sha_equals_base": true,
+     "empty_vs_public": {
+      "outside_px": 2610229,
+      "max_diff_outside": 0,
+      "px_diff_outside": 0,
+      "zone_px": 1263235,
+      "light_px": 290408
+     },
+     "empty_vs_internal": {
+      "outside_px": 2610229,
+      "max_diff_outside": 0,
+      "px_diff_outside": 0,
+      "zone_px": 1263235,
+      "light_px": 290408
+     },
+     "empty_vs_set-B": {
+      "outside_px": 2610229,
+      "max_diff_outside": 0,
+      "px_diff_outside": 0,
+      "zone_px": 1263235,
+      "light_px": 290408
+     },
+     "empty_vs_set-C": {
+      "outside_px": 2610229,
+      "max_diff_outside": 0,
+      "px_diff_outside": 0,
+      "zone_px": 1263235,
+      "light_px": 290408
+     }
+    },
+    "lamp_light_only_zone_lift_L": {
+     "px": 288136,
+     "p50": 0.738525390625,
+     "p99": 13.33404541015625,
+     "min": 0.0
+    },
+    "pasted_test_sconces": {
+     "r1": 9.83,
+     "fix1": 4.59
+    }
+   },
+   "pass_lines": "between the lamps (frame 860-1560 x 420-760) the base deviates from a 2nd-order plane by at most 2.84 L (<= 3; r1: 14.8 % of it over 3); the cones are one shape, area ratio 1.21 (inside +-20 % of the perspective ratio); the added light has no edge over 0.81 L per px; the sconce shadows are a 2 px contact (r1: blocks to 51 / 255 beside the lamps); unlit plate = base (same sha256), and every composed state (public, internal, B, C) equals it outside product alphas, shadows and lights on 2,610,229 px (max diff 0)",
+   "eye": "x2.2 before / after of both lamps (crops/F2-sconce*-r1-vs-fix1-x2.2.png) and a x4 stretch of the trio wall, base against public (crops/F2-fix1-wall-stretch4-*): a clean wall; two soft warm cones below the lamps; the soft olive shadow left of the cushions is the planter's own (its shadow layer), not a residue",
+   "evidence": [
+    "session scratchpad qa-m0med-fix1/out/f2.json",
+    "session scratchpad qa-m0med-fix1/out/stack.json",
+    "session scratchpad qa-m0med-fix1/crops/F2-fix1-wall-stretch4-base-vs-public-x1.png",
+    "session scratchpad qa-m0med-fix1/crops/F2-r1-wall-stretch4-base-vs-public-x1.png",
+    "session scratchpad qa-m0med-fix1/crops/F2-sconceL-r1-vs-fix1-x2.2.png",
+    "session scratchpad qa-m0med-fix1/crops/F2-sconceR-r1-vs-fix1-x2.2.png"
+   ],
+   "owner": "-"
+  },
+  {
+   "id": "M0MED-F3",
+   "was": "blocking (new in QA 12-05)",
+   "verdict": "fixed",
+   "what": "the rack is cut to the product: the wall through the arch and the floor between the legs are the base; no grey box",
+   "measured": {
+    "bbox_1920": [
+     110.8,
+     143.3
+    ],
+    "clay_1920": [
+     112.5,
+     144.7
+    ],
+    "vs_clay_pct": [
+     -1.5,
+     -1.0
+    ],
+    "r1_bbox_1920": [
+     132.7,
+     170.1
+    ],
+    "bbox_fill": 0.567,
+    "r1_fill": 0.918,
+    "iron_L": {
+     "p05": 10.4,
+     "p50": 11.8,
+     "p95": 27.9
+    },
+    "pasted_test": {
+     "r1": 8.12,
+     "fix1": 7.76,
+     "note": "EDGE x1 and SHADOW 0/4; SHARP 2.67 and BLACK -3.8 (iron at L 10.3, inside the brief's 10-22)"
+    },
+    "old_outline_in_shadow_layer_L": 1.0
+   },
+   "rescale": {
+    "code_scale": 0.81,
+    "rule": "brief 11.4 / 11.5: no code rescale beyond +-3 % without a rebuilt, checked fill (the coordinator cites 10 %); the design review accepted seven named refits (x0.70-x1.08), not this one",
+    "qa_judgement": "looks right at x2.2 (crops/F3-fix1-holder-frame-x2.2.png, F3-holder-frame-and-stretch3-x2.2.png): constant thin iron tube, no halo, the cane mesh not aliased, the fill under it is the base itself (no patch), the size now matches the clay to 1.5 %. No edit needed, no spend.",
+    "waiver": "YES: it needs the designer's explicit one-line waiver (the brief is his and his acceptance named only seven refits). QA recommends granting it; it is not a QA fail."
+   },
+   "for_information": [
+    "the holder's shadow layer still carries the r1 outline at about 1 L (1.6 L in the band above the new arch against 0.6 L outside): invisible at x1, x2 and in a x3 stretch"
+   ],
+   "evidence": [
+    "session scratchpad qa-m0med-fix1/crops/F3-fix1-holder-layer-checker-alpha-x2.png",
+    "session scratchpad qa-m0med-fix1/crops/F3-fix1-holder-frame-x2.2.png",
+    "session scratchpad qa-m0med-fix1/crops/F3-r1-holder-frame-x2.2.png",
+    "session scratchpad qa-m0med-fix1/crops/F3-holder-frame-and-stretch3-x2.2.png",
+    "session scratchpad qa-m0med-fix1/crops/F3-holder-shadow-r1-vs-fix1-gain3.png"
+   ],
+   "owner": "master-designer (the waiver line)"
+  },
+  {
+   "id": "M0MED-F4",
+   "was": "medium",
+   "verdict": "partly fixed (medium, open)",
+   "severity": "medium",
+   "what": "closed: the planter (trunk joined to the soil, no rim halo at x2.2) and the niche crescent and foot blobs. Open, both seen at x2.2 in the public frame: (a) the table group: a jagged dark blot at the bowl's right end and a dark ring under its rim, and a pale stepped patch at the tray's left tip. Source: the fixed-furniture layer is not the base on the table top (on the table top around the bowl and tray 1,408 canvas px differ from the base by more than 3 L, 1,041 of them outside every table product, about 520 px at 1920 and up to 65 L, so they show in the full frame), plus the E-sun contact shadow cut opaque inside the bowl and tray alphas; (b) the niche trio's new vessel-only cut: stair-stepped silhouettes on 13K509 and 01K024, a grey stub on 13K509's left, no contact at the feet (wall-decor pasted score up from 4.64 to 6.02)",
+   "evidence": [
+    "session scratchpad qa-m0med-fix1/crops/table-ff-ghost-marked.png",
+    "session scratchpad qa-m0med-fix1/crops/table-pub-base-outline-x2.2.png",
+    "session scratchpad qa-m0med-fix1/crops/bowl-right-end-x5.png",
+    "session scratchpad qa-m0med-fix1/crops/tray-left-end-x5.png",
+    "session scratchpad qa-m0med-fix1/crops/niche-fix1-x2.png",
+    "session scratchpad qa-m0med-fix1/crops/niche-canvas-x4.png",
+    "session scratchpad qa-m0med-fix1/crops/niche-alpha-x4.png",
+    "session scratchpad qa-m0med-fix1/crops/planter-r1-top-fix1-bottom-x2.2.png",
+    "session scratchpad qa-m0med-fix1/crops/reveal-base-vs-fixedfurniture-only-x1.png"
+   ],
+   "fix": "code, 0: the fixed-furniture table = the base wherever no table product covers it; the bowl and tray alpha = product + 2 px, their E-sun contact shadow moved to their shadow layers (multiply, feathered), not opaque; the niche alpha re-traced anti-aliased (or a 1 px feather), the stub removed, a soft contact at the three feet. Then QA looks at these two spots only at x2.2, with RND2 (no new round).",
+   "blocks": "the site (rule 7), not the owner's approval 3 (not visible at x1 in the owner sheet)",
+   "tokens": 0,
+   "owner": "render-agent"
+  },
+  {
+   "id": "ch1 / b1",
+   "was": "medium (design review)",
+   "verdict": "fixed",
+   "what": "the table group in the sun (E-sun, 400): oak top in sun with grain, the bowl in a medium wood, the iron plates on ball feet",
+   "measured": {
+    "oak_top_L": {
+     "p05": 39.9,
+     "p50": 66.2,
+     "p95": 80.6,
+     "p99": 85.0
+    },
+    "bowl_wood_L_median": 59.0,
+    "bowl_wood_Lab": [
+     59.0,
+     15.2,
+     27.5
+    ],
+    "plates_iron_L": {
+     "p05": 13.3,
+     "p50": 17.1
+    },
+    "widths_vs_clay_pct": {
+     "tray": -0.5,
+     "bowl": -4.5
+    },
+    "table_same_in_empty_and_full": "yes where no product covers it, except the ring of F4 (a)"
+   },
+   "pass_lines": "oak top p95 80.6 (<= 82); bowl wood median 59 (>= 38); plates L 17 (10-22), ball feet visible at x2.2 on the left plate; widths within +-5 % of the clay; shadows fall right / back-right as the sun vector",
+   "evidence": [
+    "session scratchpad qa-m0med-fix1/crops/table-r1-top-fix1-bottom-x2.2.png",
+    "session scratchpad qa-m0med-fix1/crops/tray-r1-top-fix1-bottom-x3.0.png"
+   ],
+   "owner": "-"
+  },
+  {
+   "id": "b2 / F7",
+   "was": "medium",
+   "verdict": "fixed (the cushions); the pendant partly (deferred, FB54)",
+   "what": "every cushion SKU within dE00 5 of its balanced photo median plus the room offset (QA's own masks; offset from set A's white: [-7.8, 0.9, -4.5])",
+   "measured": {
+    "rust": {
+     "qa": [
+      39.1,
+      33.0,
+      16.5
+     ],
+     "photo": "#AA554F",
+     "dE00_vs_photo_plus_offset": 1.57,
+     "dE00_vs_renderer_target": 0.81,
+     "dE00_before": 9.26
+    },
+    "olive": {
+     "qa": [
+      43.5,
+      2.8,
+      20.2
+     ],
+     "photo": "#887144",
+     "dE00_vs_photo_plus_offset": 3.05,
+     "dE00_vs_renderer_target": 3.65,
+     "dE00_before": 15.7
+    },
+    "blue": {
+     "qa": [
+      24.2,
+      2.8,
+      -13.9
+     ],
+     "photo": "#444B5F",
+     "dE00_vs_photo_plus_offset": 1.94,
+     "dE00_vs_renderer_target": 0.59,
+     "dE00_before": 32.13
+    },
+    "orange": {
+     "qa": [
+      37.3,
+      27.5,
+      29.2
+     ],
+     "photo": "#A65633",
+     "dE00_vs_photo_plus_offset": 1.73,
+     "dE00_vs_renderer_target": 1.6,
+     "dE00_before": 7.37
+    },
+    "moss": {
+     "qa": [
+      29.6,
+      4.8,
+      18.0
+     ],
+     "photo": "#614C2B",
+     "dE00_vs_photo_plus_offset": 2.89,
+     "dE00_vs_renderer_target": 3.14,
+     "dE00_before": 23.14
+    },
+    "911182": {
+     "qa": [
+      52.7,
+      26.4,
+      37.3
+     ],
+     "photo": "#D47231",
+     "dE00_vs_photo_plus_offset": 4.52,
+     "dE00_vs_renderer_target": 4.69,
+     "dE00_before": 8.68
+    },
+    "white (set A)": {
+     "n": 13593,
+     "lab": [
+      74.2,
+      0.9,
+      4.5
+     ],
+     "hex": "#BCB6AE",
+     "hsl": [
+      34.3,
+      9.5,
+      71.0
+     ]
+    },
+    "pendant": {
+     "qa": [
+      49.9,
+      19.0,
+      36.3
+     ],
+     "hsl": [
+      26.9,
+      48.4,
+      43.3
+     ],
+     "card": "#B98A55",
+     "dE00_vs_renderer_target": 5.48,
+     "dE00_vs_card_plus_offset": 5.09,
+     "renderer_reported": 4.4
+    }
+   },
+   "pass_lines": "blue 1.9, orange 1.7, moss 2.9, rust 1.6, olive 3.1, 911182 4.5 (all <= 5; F7 was about 20); set A white b* 4.5",
+   "for_the_designer": "the olive lumbar now matches its photo, a mustard-khaki (HSL 37): by your b2 consequence (an olive cushion under H 50) set A carries no olive cushion and the olive is in the tree only (Bible 9.1). Your question to the owner, not a QA defect. The rust reads rose-red as its photo (#AA554F, H 4).",
+   "pendant": "outer weave L 49.9 a 19 b 36 (HSL 27 / 48 / 43): closer to honey, still more saturated than #B98A55 (dE00 5.1-5.5 by QA's mask, 4.4 by the renderer's). F8 stays deferred by FB54 with its condition (item 7).",
+   "evidence": [
+    "session scratchpad qa-m0med-fix1/out/colours.json",
+    "session scratchpad qa-m0med-fix1/crops/sets-ABC-x1.png"
+   ],
+   "owner": "-"
+  },
+  {
+   "id": "b3 (set C step)",
+   "was": "medium",
+   "verdict": "fixed",
+   "what": "no step at the edge of the option region at x2.2; along the mattress seam left of the throw the C-minus-A and B-minus-A difference is at most 0.7 L (under dE00 1); no line in a x3 stretch",
+   "evidence": [
+    "session scratchpad qa-m0med-fix1/crops/setC-throw-r1-vs-fix1-x2.2.png",
+    "session scratchpad qa-m0med-fix1/crops/setC-step-stretch3-and-diff4.png",
+    "session scratchpad qa-m0med-fix1/out/seam.json"
+   ],
+   "owner": "-"
+  },
+  {
+   "id": "M0MED-F5 (set B florals)",
+   "was": "medium (wheel)",
+   "verdict": "partly fixed: the render (a* 11.5, colourway 2) is right; the SKU swap is open",
+   "measured": {
+    "motif_Lab": [
+     63.0,
+     11.5,
+     10.9
+    ],
+    "ground_Lab": [
+     79.5,
+     1.0,
+     9.4
+    ]
+   },
+   "what": "manifest-wheels-fix1.json still sells 12000059675354792 (colourway 1, taupe-olive) and carries 12000059675354795 as sku_proposed; the card confirms ...795 = colour 2, 45 x 45, $12.86, stock 10,000. Until the coordinator writes it, set B shows one colourway and sells another.",
+   "fix": "the coordinator: the swap in data/selections and in the wheel manifest at registration (0). Before the wheel goes live.",
+   "owner": "the coordinator"
+  },
+  {
+   "id": "M0MED-F6 (set B muslin)",
+   "was": "medium (wheel)",
+   "verdict": "fixed",
+   "what": "no fringe; the hem reads as a hemmed edge at x2.2; the bench front below it is the stack. The straight code cut is a low (M0MED-L7).",
+   "evidence": [
+    "session scratchpad qa-m0med-fix1/crops/throwB-vs-A-x2.2.png"
+   ],
+   "owner": "-"
+  },
+  {
+   "id": "M0MED-F9 (niche colour)",
+   "was": "medium",
+   "verdict": "fixed (colour); shapes open as planned",
+   "measured": {
+    "vessels_Lab": {
+     "13K509": [
+      66.1,
+      1.1,
+      3.2
+     ],
+     "07K524": [
+      70.4,
+      1.2,
+      2.5
+     ],
+     "01K024": [
+      68.9,
+      0.5,
+      3.3
+     ]
+    },
+    "niche_wall_above_Lab": [
+     62.8,
+     0.8,
+     5.5
+    ],
+    "niche_wall_beside_Lab": [
+     53.0,
+     0.5,
+     7.2
+    ],
+    "red_px_at_lips": 4,
+    "sizes_1920": {
+     "13K509": [
+      71.3,
+      70.6
+     ],
+     "07K524": [
+      48.7,
+      45.2
+     ],
+     "01K024": [
+      24.0,
+      52.9
+     ]
+    }
+   },
+   "what": "white against the niche (+3.3 to +7.6 L over the wall above, +13 to +17 over the wall beside), b* 2.5-3.3 (<= 4). The terracotta at the lips is nearly gone (4 px): M0MEDD-L4 stays open. The shapes (13K509, 01K024 width -23 %) wait for the 400 edit before sale; until then \"not on sale\". The cut quality is F4 (b).",
+   "owner": "render-agent (shapes, before sale); the coordinator (sale state)"
+  }
+ ],
+ "renderer_new_lows": [
+  {
+   "low": "bowl: a dark patch at its right end at x2 (its cast shadow from the edit)",
+   "class_": "medium, part of M0MED-F4 (a)",
+   "why": "seen at x2.2 as a jagged dark blot and ring; the bowl has its own close-up, so the customer sees it"
+  },
+  {
+   "low": "tray and bowl bbox heights +13 % and +18 %, the shadow inside the cut",
+   "class_": "for information as a size; its cause is part of M0MED-F4 (a)",
+   "why": "widths match the clay (tray -0.5 %, bowl -4.5 %); the extra height is the contact shadow and the figs, not product size. The opaque shadow inside the cut is what makes the ring at x2.2"
+  },
+  {
+   "low": "the cotto patch under the table between the runner and the leg is the plate's",
+   "class_": "for information",
+   "why": "the base's own floor, the same in the empty and the full room"
+  },
+  {
+   "low": "set C Blue 7 % small (M0MEDD-L3)",
+   "class_": "low, unchanged",
+   "why": "already logged"
+  },
+  {
+   "low": "the white 50 cushion L 74 in shade (b* 4.5)",
+   "class_": "pass",
+   "why": "brief: b* >= 3; dE to its photo offset is the reference"
+  },
+  {
+   "low": "set B's hem is a straight code cut",
+   "class_": "low (M0MED-L7)",
+   "why": "a wheel option off the site; reads hemmed at x2.2"
+  }
+ ],
+ "pendant_hotspot": {
+  "id": "item 7, the pendant hotspot (FB54, QA F8 condition)",
+  "verdict": "condition for frontend-dev, not for approval 3",
+  "what": "manifest-fix1.json: layers[pendant].on_sale false, hotspot.open_card false, badge \"עוד לא במכירה\". make-tour-room.ts does not read hotspot.open_card; there is no tools/tour/living-room.mediterranean.json yet. In the tour config: sale \"blocked\" with sale_he \"עוד לא במכירה\" (no price, no cart, no \"לעמוד המוצר\" link: TourPage.tsx), and no card picture or photos of 1005009205541527 in the focus or strip (the option's thumb is drawn from its card, so the option needs no product_id, or a studio-exclude line, while F8 stands).",
+  "owner": "frontend-dev"
+ },
+ "studio_stills": {
+  "id": "item 8, the cushion studio stills",
+  "verdict": "confirmed: they block only the cushion wheel on the site, not approval 3",
+  "what": "three flux-2 stills (750 tokens) failed the unit gate by eye (QA saw them: A's olive lumbar and rust as filled pillows, B one floral cover and a horizon line, C the blue light). Nothing published (no wheel-studio/mediterranean folder; wheel manifest studio null for A, B and C). FB1 / FB20 / FB29: the wheel shows the studio still, so the wheel stays off; the design review (b3) and QA 12-05 (F10): not a condition for approval 3; the owner approves the room and the three sets in the room.",
+  "note": "budget: 1,010 left of 5,710. A second method for the stills (nano 2K on our own layers, about 3 x 320 = 960) fits; then the niche shapes edit (400, before the trio is sold) and a pendant edit (400, only without an FB54 replacement) do not. The coordinator plans this with the owner before any send.",
+  "owner": "the coordinator"
+ },
+ "regressions": {
+  "rnd2": {
+   "hide_one_outside_px": {
+    "curtains": 0,
+    "framed-art": 0,
+    "accent-sconces": 0,
+    "wall-decor": 0,
+    "vase": 0,
+    "rug": 0,
+    "planter": 0,
+    "fixed-furniture": 0,
+    "sofa-cover": 0,
+    "cushions": 0,
+    "magazine-holder": 0,
+    "table-runner": 0,
+    "tray": 0,
+    "candle-holders": 0,
+    "bowl": 0,
+    "pendant": 0
+   },
+   "layers": 16,
+   "sets_swap": {
+    "set-A-public": {
+     "changed": 0,
+     "outside": 0
+    },
+    "set-A-internal": {
+     "changed": 0,
+     "outside": 0
+    },
+    "set-B-public": {
+     "changed": 187513,
+     "outside": 0
+    },
+    "set-B-internal": {
+     "changed": 187463,
+     "outside": 0
+    },
+    "set-C-public": {
+     "changed": 182933,
+     "outside": 0
+    },
+    "set-C-internal": {
+     "changed": 182914,
+     "outside": 0
+    }
+   },
+   "frames_reproduced": {
+    "public": {
+     "max_diff": 0,
+     "px_diff": 0,
+     "mean_abs": 0.0
+    },
+    "internal": {
+     "max_diff": 0,
+     "px_diff": 0,
+     "mean_abs": 0.0
+    }
+   },
+   "setA_equals_default": true,
+   "method": "session scratchpad qa-m0med-fix1/tools/stack_fix1.py, repo files only, no dilation"
+  },
+  "combos": {
+   "n": 6,
+   "picked": "random (seed 1208) from 3 sets x art x rug x pendant",
+   "files": [
+    "combo-set-A-art0-rug0-pen0.png",
+    "combo-set-A-art0-rug1-pen0.png",
+    "combo-set-C-art1-rug0-pen0.png",
+    "combo-set-B-art1-rug0-pen0.png",
+    "combo-set-B-art1-rug1-pen1.png",
+    "combo-set-C-art1-rug0-pen1.png"
+   ],
+   "eye": "all natural (crops/combos-sheet.jpg)"
+  },
+  "pix_gate": {
+   "runs": 80,
+   "copies": 0,
+   "tool_errors": 0,
+   "max_inliers": {
+    "pixcheck": 5,
+    "pix3": 10
+   },
+   "worst": "cushions-set-C-x1.png|cushions-cj-washed-cotton-frayed|pixcheck: no copy 5 00.jpg 0.004|pix3: no copy 10 07.jpg 0.008 0.014",
+   "scope": "QA's own crops at x1 (over mid grey with the alpha) and x3 Lanczos of 12 changed layers (magazine-holder, tray, bowl, candle-holders, table-runner, wall-decor, planter, accent-sconces, pendant, cushion sets A, B and C) against every card in each, and the raw E-sun return (esun-r2.jpg, whole) against its four cards",
+   "file": "session scratchpad qa-m0med-fix1/out/pix-results.txt",
+   "tools": "repo assets/renders/tools/stills/pixcheck.py + qa-r2b7/tools/pix3.py"
+  },
+  "supplier_inputs": {
+   "verdict": "none",
+   "jobs": "the 5 fix1 rows of jobs.json and med-m0med-fix1.json: E-sun r1 (failed, refunded) and r2 take image 1 esun-in.png and image 2 esun-ref.png, both var2-hosted (api.var2.ai); supplier_images \"none\"; no alicdn / cjdropshipping URL; the three stills text only",
+   "check": "esun-in.png = the fix1 base crop (correlation 0.998, mean abs 1.2 levels); esun-ref.png = our stack crop (0.963; the table group was then in shade); sha256 prefixes match the ledger (02279d3f, cfd09ccf, prompts 7475a266, c01b9936)"
+  },
+  "pr1": {
+   "verdict": "pass",
+   "what": "default-frame-m0med-fix1.png = QA's stack without framed-art to the value (0 px); no frame, print or frame-shaped mark (x4 stretch of the trio wall); the internal frame's prints are blank; the owner sheet uses the public frame"
+  },
+  "ledger": {
+   "mediterranean": 4700,
+   "cap": 5710,
+   "left": 1010,
+   "fix1": 1150,
+   "rows": "E-sun r1 failed 0, r2 400; stills A/B/C r4 250 each, not used",
+   "sum_check": "the Mediterranean rows of jobs.json sum to 4,700"
+  },
+  "sha256": "49 of 49 hand-off entries match (bytes and sha256)",
+  "repo_checks": "test:all not run: no site code in this delivery (EFF2). No render verify script exists for this frame; the repo pasted test (finish/pasted_test.py) was run on the fix1 stack"
+ },
+ "pasted_test": {
+  "public_A": {
+   "fixed-furniture": 7.92,
+   "magazine-holder": 7.76,
+   "cushions": 7.75,
+   "wall-decor": 6.02,
+   "table-runner": 6.0,
+   "planter": 5.54,
+   "rug": 5.0,
+   "accent-sconces": 4.59,
+   "pendant": 4.4,
+   "candle-holders": 4.14,
+   "curtains": 4.05,
+   "vase": 3.82,
+   "bowl": 3.0,
+   "tray": 2.94,
+   "sofa-cover": 2.14
+  },
+  "set_B": [
+   6.03
+  ],
+  "set_C": [
+   7.21
+  ],
+  "r1": {
+   "fixed-furniture": 11.76,
+   "accent-sconces": 9.83,
+   "magazine-holder": 8.12,
+   "planter": 7.6,
+   "cushions": 7.4,
+   "table-runner": 7.0,
+   "curtains": 6.08,
+   "rug": 6.0,
+   "vase": 5.46,
+   "candle-holders": 4.91,
+   "wall-decor": 4.64,
+   "bowl": 4.64,
+   "pendant": 4.14,
+   "sofa-cover": 3.96,
+   "tray": 2.22,
+   "set-B": 10.0,
+   "set-C": 7.34
+  },
+  "note": "lower is better; the known over-flags (GRAIN on textiles and the rug, SHARP) stay; wall-decor and tray rose, the eye confirms F4 (b) and a mild tray patch"
+ },
+ "low_findings_new": [
+  "M0MED-L7",
+  "M0MED-L8",
+  "M0MED-L9"
+ ],
+ "lows_closed": {
+  "M0MEDD-L8": "checked at x2.2: the trunk joins the soil, no halo, the empty room has no ring (the base has no pot)"
+ },
+ "lows_still_open": [
+  "M0MED-L1",
+  "M0MED-L2",
+  "M0MED-L3",
+  "M0MED-L4",
+  "M0MED-L5",
+  "M0MED-L6",
+  "M0MEDD-L1..L7, L9"
+ ],
+ "conditions": [
+  {
+   "what": "M0MED-F4 open part: the table-group ring and the niche edges, code 0, then a spot check by QA at x2.2",
+   "before": "the site",
+   "owner": "render-agent"
+  },
+  {
+   "what": "the designer's one-line waiver for the rack's x0.81 code rescale (F3)",
+   "before": "approval 3 is sent (it goes in the designer's eye round)",
+   "owner": "master-designer"
+  },
+  {
+   "what": "owner sheet: the fill line says \"9 products ... the room reaches about 20 %\"; the design review counts 12 by V7Q6 in this frame (QA's own V7Q6 count agrees: 12, 11 without the not-on-sale pendant) and 20 is a product count with M1-MED, not a percentage. Correct the line (0) or say it in the message",
+   "before": "the sheet goes to the owner",
+   "owner": "the coordinator"
+  },
+  {
+   "what": "set B floral SKU ...792 -> ...795 (F5)",
+   "before": "the cushion wheel goes live",
+   "owner": "the coordinator"
+  },
+  {
+   "what": "the pendant: sale \"blocked\" + \"עוד לא במכירה\", no card or photos of 1005009205541527 (item 7)",
+   "before": "the site",
+   "owner": "frontend-dev"
+  },
+  {
+   "what": "the cushion wheel only with the three studio stills (F10)",
+   "before": "the wheel goes live",
+   "owner": "frontend-dev, the coordinator"
+  },
+  {
+   "what": "the reveal: empty room = plate-PMED-unlit-fix1.png (= base); fixed-furniture enters with the cushions and the table group (reveal_with, M0MED-L5 stays: its table top carries the old objects' ring)",
+   "before": "the site",
+   "owner": "frontend-dev"
+  },
+  {
+   "what": "QA 12-05 conditions_before_site still open: FB43 prices or sale \"blocked\" (amphora, pot 459 vs 130, gauze, tray, bowl, niche trio, 911182), the room SKUs (runner linen ...175, the three niche SKUs), PR1 public false in the tour config; the 49 assets/manifest.json entries written with this status",
+   "before": "the site",
+   "owner": "the coordinator, frontend-dev"
+  }
+ ],
+ "tokens": 0,
+ "assets": [
+  {
+   "id": "med-m0med-fix1-checks-compose-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/checks-compose-fix1.json",
+   "kind": "checks",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "reproduced by QA (frames to the value, RND2 0, B/C outside 0, the F1 windows within 1 L)"
+  },
+  {
+   "id": "med-m0med-fix1-checks-m0med-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/checks-m0med-fix1.json",
+   "kind": "checks",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "reproduced by QA (frames to the value, RND2 0, B/C outside 0, the F1 windows within 1 L)"
+  },
+  {
+   "id": "med-m0med-fix1-default-frame-m0med-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/default-frame-m0med-fix1.png",
+   "kind": "frame",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "condition",
+   "finding": "F4 open",
+   "reason": "reproduced to the value; PR1 clean; good for approval 3 at x1; rebuilt after the F4 code pass before the site"
+  },
+  {
+   "id": "med-m0med-fix1-default-frame-m0med-internal-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/default-frame-m0med-internal-fix1.png",
+   "kind": "frame",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "condition",
+   "finding": "F4 open",
+   "reason": "reproduced to the value; blank prints; rebuilt after F4"
+  },
+  {
+   "id": "med-m0med-fix1-layers-accent-sconces-accent-sconces-aliexpress-travertine-cylinder-walnut-choice-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/accent-sconces/accent-sconces-aliexpress-travertine-cylinder-walnut-choice-fix1.png",
+   "kind": "layer",
+   "slot": "accent-sconces",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "F2 closed",
+   "reason": "no walnut ghost, refit bodies clean at x2.2"
+  },
+  {
+   "id": "med-m0med-fix1-layers-bowl-bowl-aliexpress-carved-paulownia-dough-bowl-25-223208-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/bowl/bowl-aliexpress-carved-paulownia-dough-bowl-25-223208-fix1.png",
+   "kind": "layer",
+   "slot": "bowl",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "M0MED-F4 (a)",
+   "reason": "b1 right (wood L 59, width -4.5 %); a jagged dark blot and ring at its right end at x2.2 (opaque contact shadow in the cut)"
+  },
+  {
+   "id": "med-m0med-fix1-layers-candle-holders-candle-holders-aliexpress-matte-black-iron-pillar-set2-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2-fix1.png",
+   "kind": "layer",
+   "slot": "candle-holders",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "b1",
+   "reason": "iron L 17, feet at x2.2"
+  },
+  {
+   "id": "med-m0med-fix1-layers-curtains-curtains-aliexpress-linen-blend-s-fold-180502-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/curtains/curtains-aliexpress-linen-blend-s-fold-180502-fix1.png",
+   "kind": "layer",
+   "slot": "curtains",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "regraded (F1) and re-cut from the same hero; RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-layers-cushions-set-A-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/cushions/set-A-fix1.png",
+   "kind": "layer",
+   "slot": "cushions",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "b2 closed",
+   "reason": "rust 1.6, olive 3.1; white b* 4.5"
+  },
+  {
+   "id": "med-m0med-fix1-layers-cushions-set-B-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/cushions/set-B-fix1.png",
+   "kind": "layer",
+   "slot": "cushions",
+   "sha256_matches_handoff": true,
+   "verdict": "condition",
+   "finding": "F5 (SKU), F6 closed, L7, L8",
+   "reason": "colourway 2 drawn and toned (a* 11.5), no fringe; sells ...792 until the swap"
+  },
+  {
+   "id": "med-m0med-fix1-layers-cushions-set-C-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/cushions/set-C-fix1.png",
+   "kind": "layer",
+   "slot": "cushions",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "F7 / b2 / b3 closed",
+   "reason": "blue dE00 1.9, orange 1.7, moss 2.9; no step"
+  },
+  {
+   "id": "med-m0med-fix1-layers-fixed-furniture-fixed-furniture-m0med-mattress-table-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/fixed-furniture/fixed-furniture-m0med-mattress-table-fix1.png",
+   "kind": "layer",
+   "slot": "fixed-furniture",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "M0MED-F4 (a), L5",
+   "reason": "the table top is not the base around the bowl and tray: the old objects' ring shows in the full frame at x2.2"
+  },
+  {
+   "id": "med-m0med-fix1-layers-framed-art-framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/framed-art/framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890-fix1.png",
+   "kind": "layer",
+   "slot": "framed-art",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "regraded (F1) and re-cut from the same hero; RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-layers-magazine-holder-magazine-holder-cj-arch-iron-cane-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/magazine-holder/magazine-holder-cj-arch-iron-cane-fix1.png",
+   "kind": "layer",
+   "slot": "magazine-holder",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "F3 closed",
+   "reason": "cut to the product, the clay size; the x0.81 needs the designer's waiver"
+  },
+  {
+   "id": "med-m0med-fix1-layers-manifest-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/manifest-fix1.json",
+   "kind": "manifest",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "condition",
+   "finding": "item 7, M0MED-L9",
+   "reason": "hotspot.open_card false is not read by make-tour-room; files.gate_mirrored and files.jobs point to files that do not exist"
+  },
+  {
+   "id": "med-m0med-fix1-layers-manifest-wheels-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/manifest-wheels-fix1.json",
+   "kind": "manifest",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "condition",
+   "finding": "F5, F10, M0MED-L9",
+   "reason": "set B sells ...792 until the swap; studio null; top-level compose/files/grade/colour_fixes are r1's"
+  },
+  {
+   "id": "med-m0med-fix1-layers-pendant-pendant-aliexpress-dense-woven-rattan-dome-pendant-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/pendant/pendant-aliexpress-dense-woven-rattan-dome-pendant-fix1.png",
+   "kind": "layer",
+   "slot": "pendant",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium), deferred",
+   "finding": "M0MED-F8 (FB54)",
+   "reason": "another design; colour toward honey (dE00 5.1-5.5); deferred with the item 7 condition"
+  },
+  {
+   "id": "med-m0med-fix1-layers-planter-planter-mashtelaadhabait-wide-lip-42-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/planter/planter-mashtelaadhabait-wide-lip-42-fix1.png",
+   "kind": "layer",
+   "slot": "planter",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "F4 (pot) closed",
+   "reason": "trunk joined, no halo"
+  },
+  {
+   "id": "med-m0med-fix1-layers-rug-rug-standin-mediterranean-jute-flatweave-240x340-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/rug/rug-standin-mediterranean-jute-flatweave-240x340-fix1.png",
+   "kind": "layer",
+   "slot": "rug",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "regraded (F1) and re-cut from the same hero; RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-layers-sofa-cover-throw-cj-cotton-gauze-fringe-200x230-linen-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/sofa-cover/throw-cj-cotton-gauze-fringe-200x230-linen-fix1.png",
+   "kind": "layer",
+   "slot": "sofa-cover",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "regraded (F1) and re-cut from the same hero; RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-layers-table-runner-table-runner-aliexpress-french-linen-stonewash-40x140-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-fix1.png",
+   "kind": "layer",
+   "slot": "table-runner",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "b1",
+   "reason": "in the sun; the room SKU naming condition stays"
+  },
+  {
+   "id": "med-m0med-fix1-layers-tray-desk-tray-cj-acacia-organic-tray-30x20-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/tray/desk-tray-cj-acacia-organic-tray-30x20-fix1.png",
+   "kind": "layer",
+   "slot": "tray",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "M0MED-F4 (a)",
+   "reason": "b1 right (width -0.5 %); a pale stepped patch at its left tip at x2.2"
+  },
+  {
+   "id": "med-m0med-fix1-layers-vase-vase-cj-whitewashed-terracotta-amphora-28-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/vase/vase-cj-whitewashed-terracotta-amphora-28-fix1.png",
+   "kind": "layer",
+   "slot": "vase",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "regraded (F1) and re-cut from the same hero; RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-layers-wall-decor-wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix1.png",
+   "kind": "layer",
+   "slot": "wall-decor",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "M0MED-F4 (b); F9 colour closed",
+   "reason": "white against the niche, but stair-stepped silhouettes and a grey stub at x2"
+  },
+  {
+   "id": "med-m0med-fix1-light-accent-sconces-aliexpress-travertine-cylinder-walnut-choice-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/light/accent-sconces-aliexpress-travertine-cylinder-walnut-choice-fix1.png",
+   "kind": "light (screen)",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "F2",
+   "reason": "one soft cone a lamp, no cut edge (0.81 L/px max)"
+  },
+  {
+   "id": "med-m0med-fix1-light-pendant-aliexpress-dense-woven-rattan-dome-pendant-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/light/pendant-aliexpress-dense-woven-rattan-dome-pendant-fix1.png",
+   "kind": "light (screen)",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "glow regraded"
+  },
+  {
+   "id": "med-m0med-fix1-owner-sheet-m0med-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/owner-sheet-m0med-fix1.jpg",
+   "kind": "sheet",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "condition",
+   "finding": "conditions",
+   "reason": "the public frame, PR1 right, the gate beside it, the stills line right; the fill line (9, 20 %) to correct"
+  },
+  {
+   "id": "med-m0med-fix1-plate-PMED-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/plate-PMED-fix1.png",
+   "kind": "plate (base = empty room)",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "F1, F2 closed",
+   "reason": "the Bible exposure; no lamp pool; unlit = base (one sha256)"
+  },
+  {
+   "id": "med-m0med-fix1-plate-PMED-unlit-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/plate-PMED-unlit-fix1.png",
+   "kind": "plate (base = empty room)",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "F1, F2 closed",
+   "reason": "the Bible exposure; no lamp pool; unlit = base (one sha256)"
+  },
+  {
+   "id": "med-m0med-fix1-qa-sheet-m0med-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/qa-sheet-m0med-fix1.jpg",
+   "kind": "sheet",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "before / after per finding"
+  },
+  {
+   "id": "med-m0med-fix1-shadows-accent-sconces-accent-sconces-aliexpress-travertine-cylinder-walnut-choice-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/accent-sconces/accent-sconces-aliexpress-travertine-cylinder-walnut-choice-fix1.png",
+   "kind": "shadow (multiply)",
+   "slot": "accent-sconces",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "F2",
+   "reason": "2 px contact from the refit bodies, no old-size shadow"
+  },
+  {
+   "id": "med-m0med-fix1-shadows-bowl-bowl-aliexpress-carved-paulownia-dough-bowl-25-223208-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/bowl/bowl-aliexpress-carved-paulownia-dough-bowl-25-223208-fix1.png",
+   "kind": "shadow (multiply)",
+   "slot": "bowl",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-shadows-candle-holders-candle-holders-aliexpress-matte-black-iron-pillar-set2-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2-fix1.png",
+   "kind": "shadow (multiply)",
+   "slot": "candle-holders",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-shadows-curtains-curtains-aliexpress-linen-blend-s-fold-180502-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/curtains/curtains-aliexpress-linen-blend-s-fold-180502-fix1.png",
+   "kind": "shadow (multiply)",
+   "slot": "curtains",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-shadows-cushions-set-A-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/cushions/set-A-fix1.png",
+   "kind": "shadow (multiply)",
+   "slot": "cushions",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-shadows-cushions-set-B-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/cushions/set-B-fix1.png",
+   "kind": "shadow (multiply)",
+   "slot": "cushions",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-shadows-cushions-set-C-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/cushions/set-C-fix1.png",
+   "kind": "shadow (multiply)",
+   "slot": "cushions",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-shadows-fixed-furniture-fixed-furniture-m0med-mattress-table-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/fixed-furniture/fixed-furniture-m0med-mattress-table-fix1.png",
+   "kind": "shadow (multiply)",
+   "slot": "fixed-furniture",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-shadows-framed-art-framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/framed-art/framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890-fix1.png",
+   "kind": "shadow (multiply)",
+   "slot": "framed-art",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-shadows-magazine-holder-magazine-holder-cj-arch-iron-cane-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/magazine-holder/magazine-holder-cj-arch-iron-cane-fix1.png",
+   "kind": "shadow (multiply)",
+   "slot": "magazine-holder",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "F3",
+   "reason": "the r1 outline left at about 1 L (for information)"
+  },
+  {
+   "id": "med-m0med-fix1-shadows-pendant-pendant-aliexpress-dense-woven-rattan-dome-pendant-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/pendant/pendant-aliexpress-dense-woven-rattan-dome-pendant-fix1.png",
+   "kind": "shadow (multiply)",
+   "slot": "pendant",
+   "sha256_matches_handoff": true,
+   "verdict": "minor",
+   "finding": "M0MEDD-L2",
+   "reason": "a pendant shadow layer the brief does not allow (unchanged)"
+  },
+  {
+   "id": "med-m0med-fix1-shadows-planter-planter-mashtelaadhabait-wide-lip-42-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/planter/planter-mashtelaadhabait-wide-lip-42-fix1.png",
+   "kind": "shadow (multiply)",
+   "slot": "planter",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-shadows-rug-rug-standin-mediterranean-jute-flatweave-240x340-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/rug/rug-standin-mediterranean-jute-flatweave-240x340-fix1.png",
+   "kind": "shadow (multiply)",
+   "slot": "rug",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-shadows-sofa-cover-throw-cj-cotton-gauze-fringe-200x230-linen-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/sofa-cover/throw-cj-cotton-gauze-fringe-200x230-linen-fix1.png",
+   "kind": "shadow (multiply)",
+   "slot": "sofa-cover",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-shadows-table-runner-table-runner-aliexpress-french-linen-stonewash-40x140-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-fix1.png",
+   "kind": "shadow (multiply)",
+   "slot": "table-runner",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-shadows-tray-desk-tray-cj-acacia-organic-tray-30x20-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/tray/desk-tray-cj-acacia-organic-tray-30x20-fix1.png",
+   "kind": "shadow (multiply)",
+   "slot": "tray",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-shadows-vase-vase-cj-whitewashed-terracotta-amphora-28-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/vase/vase-cj-whitewashed-terracotta-amphora-28-fix1.png",
+   "kind": "shadow (multiply)",
+   "slot": "vase",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-shadows-wall-decor-wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix1.png",
+   "kind": "shadow (multiply)",
+   "slot": "wall-decor",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "RND2 0"
+  },
+  {
+   "id": "med-m0med-fix1-slot-m0med-fix1",
+   "path": "assets/renders/living-room/mediterranean/m0med-2026-12-05/slot-m0med-fix1.json",
+   "kind": "checks",
+   "slot": null,
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "reproduced by QA (frames to the value, RND2 0, B/C outside 0, the F1 windows within 1 L)"
+  }
+ ]
+}

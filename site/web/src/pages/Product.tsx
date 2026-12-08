@@ -21,6 +21,7 @@ import { pickerOptionsOf, variantFromKey } from '../pdp/options';
 import { SizeGuide } from '../pdp/SizeGuide';
 import { tourTicket, type TourTicket } from '../tour/back';
 import { heldPlace } from '../tour/place';
+import { NOT_FOR_SALE_HE } from '../set-copy';
 
 /** FB56: the tour is in this build (HD_PUBLIC=0): a visitor who came from it goes back to it, in their style */
 const TOUR = typeof __TOUR__ !== 'undefined' && __TOUR__;
@@ -104,15 +105,16 @@ export function Product({ p, variant }: { p: PublicProduct; variant?: string | n
     navigate(`/rooms/${where.room.id}/`);
   };
   // FB45: back to the tour's frame, on the choice the visitor left it with (tour/back.ts; the tour takes the ticket)
-  const toRoom = back || fromTour ? (
-    <button type="button" class="btn btn-ghost" onClick={() => navigate('/tour/')} data-back={back?.room ?? heldPlace()?.room}>
-      חזרה לחדר
-    </button>
-  ) : (
-    <button type="button" class="btn btn-ghost" onClick={showInRoom}>
-      הצגה בחדר
-    </button>
-  );
+  const toRoom =
+    back || fromTour ? (
+      <button type="button" class="btn btn-ghost" onClick={() => navigate('/tour/')} data-back={back?.room ?? heldPlace()?.room}>
+        חזרה לחדר
+      </button>
+    ) : (
+      <button type="button" class="btn btn-ghost" onClick={showInRoom}>
+        הצגה בחדר
+      </button>
+    );
   return (
     <div class="wrap page">
       <nav class="crumbs" aria-label="פירורי לחם">
@@ -202,7 +204,9 @@ export function Product({ p, variant }: { p: PublicProduct; variant?: string | n
                         </span>
                       </span>
                     ) : (
-                      <span class="detail">גרסה {o.position}: ממתינה למוצר</span>
+                      <span class="detail">
+                        גרסה {o.position}: {NOT_FOR_SALE_HE}
+                      </span>
                     )}
                   </li>
                 );
