@@ -408,22 +408,10 @@ def refit_boards(S, R, work, sx=1.25, sy=1.19):
     Lh = lab(R["H2"])[..., 0]
     h, w = M.shape
     ys, xs = np.nonzero(M)
-    # the seam: the front board's left edge, the darkest column in the band right of the paddle's handle, row by row
-    seam = {}
-    for y in range(ys.min(), ys.max() + 1):
-        r = np.nonzero(M[y])[0]
-        lo, hi = 838, 860
-        if r.max() < hi + 10 or y < 604:
-            continue
-        seg = Lh[y, lo:hi]
-        seam[y] = lo + int(np.argmin(seg))
-    yk = np.array(sorted(seam))
-    xk = np.array([seam[y] for y in yk], np.float32)
-    xk = np.round(np.convolve(np.pad(xk, 4, mode="edge"), np.ones(9) / 9, mode="valid"))     # a straight edge, smoothed
-    front = np.zeros((h, w), bool)
-    for y, x in zip(yk, xk):
-        front[y, int(x):] = M[y, int(x):]
-    front = cv2.morphologyEx(front.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)) > 0
+    # the front board: the boards' pixels right of its side face (a straight vertical edge at x 843 in the hero: the dark band
+    # 843-849 is the board's own edge, its face starts at 850) and below the paddle's handle (y >= 604)
+    yy0, xx0 = np.mgrid[0:h, 0:w]
+    front = M & (xx0 >= 843) & (yy0 >= 604)
     front = comps(front, 500)[-1]
     fb = bbox(front)
     cx, fy = (fb[0] + fb[2]) / 2, fb[3] - 0.5
@@ -432,7 +420,7 @@ def refit_boards(S, R, work, sx=1.25, sy=1.19):
     bx = (int(cx - 70), int(fy - 180), int(cx + 70), int(fy + 6))
     mx, my = scale_maps((h, w), (cx, fy), sx, sy, bx)
     rgb_f = raw.sample(mx, my, min(sx, sy))
-    a_old = rgba[..., 3] * dil(front, 2)
+    a_old = front.astype(np.float32)                              # its core only: no backsplash pixels travel with it
     a_f = np.where(boxmask((h, w), bx), cv2.remap(a_old.astype(np.float32), mx, my, cv2.INTER_LINEAR, borderValue=0), 0)
     # the board's edge stays the board's (the old layer's 1-2 px fringe over the backsplash is where its alpha is soft)
     new = over(np.dstack([rgb_f, a_f]), rgba)
@@ -518,20 +506,25 @@ def refit_jar(S, R, Himg, tw=0.41, top_scale=0.91, foot_frac=0.48, ink_p95=35.0)
     nm = cv2.remap(M.astype(np.float32), mx, my, cv2.INTER_LINEAR) > 0.5
     region = dil(M, 40)
     a = np.where(region, a, rgba[..., 3])
-    # the lit side: p95 L* to >= ink_p95, the mean kept (the lift weighted by brightness, a uniform offset takes it back)
+    # the lit side (DJ-L10): a soft sheen on the shoulder, which faces the block above it: a lift in L* that is 1 at 12 % from
+    # the top, 0 below 55 %, a little less toward the sides; the texture kept (an offset in L*); the unlit body gives back what it
+    # can (at most a third of its L*) so the mean rises as little as possible
     l = lab(q8(rgb))
     core = ero(nm, 2)
     Lc = l[..., 0][core]
     rec = dict(p95_before=round(float(np.percentile(Lc, 95)), 1), mean_before=round(float(Lc.mean()), 1))
+    tt = np.clip((yy - y_top) / Hh, 0, 1)
+    wv = np.clip((0.55 - tt) / 0.43, 0, 1)
+    wv = wv * wv * (3 - 2 * wv)
+    hwr = np.interp(np.clip(yy - y_top, 0, Hh - 1), np.arange(Hh), hw_n)
+    wh = 1 - 0.55 * np.clip(np.abs(xx - axis) / np.maximum(hwr, 1), 0, 1) ** 2
+    wgt = wv * wh * nm
     if np.percentile(Lc, 95) < ink_p95:
-        lo, hi = np.percentile(Lc, 50), np.percentile(Lc, 95)
-        wgt = np.clip((l[..., 0] - lo) / max(hi - lo, 1), 0, 1.4) ** 1.5
-        for kk in np.linspace(0.5, 40, 160):
+        for kk in np.linspace(1, 60, 236):
             Ln = l[..., 0] + kk * wgt
             ex = Ln[core].mean() - Lc.mean()
-            give = (1 - np.clip(wgt, 0, 1)) * l[..., 0] * 0.5       # the unlit pixels give back at most half their L
+            give = (1 - wgt) * l[..., 0] / 3
             Ln = Ln - give * min(1.0, ex / max(give[core].mean(), 1e-3))
-            Ln = Ln - max(0.0, Ln[core].mean() - Lc.mean())
             if np.percentile(Ln[core], 95) >= ink_p95:
                 break
         l2 = l.copy()
@@ -541,7 +534,7 @@ def refit_jar(S, R, Himg, tw=0.41, top_scale=0.91, foot_frac=0.48, ink_p95=35.0)
         q[..., 1:] += 128
         rgb = np.where(nm[..., None], f32(cv2.cvtColor(np.clip(q, 0, 255).astype(np.uint8), cv2.COLOR_Lab2RGB)), rgb)
         l3 = lab(q8(rgb))[..., 0][core]
-        rec.update(lift=round(float(kk), 2), p95_after=round(float(np.percentile(l3, 95)), 1), mean_after=round(float(l3.mean()), 1))
+        rec.update(sheen_lift=round(float(kk), 1), p95_after=round(float(np.percentile(l3, 95)), 1), mean_after=round(float(l3.mean()), 1))
     new = np.dstack([rgb, a])
     new = np.where(region[..., None], new, rgba)
     shn = np.where(region[..., None], remap_shadow(sh, mx, my), sh)
@@ -921,12 +914,14 @@ def reflection(S, rec, centre=(139.0, 510.0), size=(153, 84), strength=0.40, p95
     def target(s):
         return SD.srgb(np.clip(base_lin + s * add * glass[..., None], 0, 1))
     zone = am > 0.25
-    Lg = float(np.median(lab(q8(B))[..., 0][dil(zone, 12) & ~zone & glass]))
+    lb = lab(q8(B))[..., 0]
+    Lg = float(np.median(lb[dil(zone, 12) & ~zone & glass]))
+    p95cap = max(p95_max, float(np.percentile(lb[zone], 95)) + 4.0)    # where the sky seen through it is already above 50
     s = strength
     for _ in range(40):
         t = target(s)
         lt = lab(q8(t))[..., 0][zone]
-        if np.median(lt) <= Lg + over_glass and np.percentile(lt, 95) <= p95_max:
+        if np.median(lt) <= Lg + over_glass and np.percentile(lt, 95) <= p95cap:
             break
         s *= 0.92
     t = target(s)
@@ -939,24 +934,33 @@ def reflection(S, rec, centre=(139.0, 510.0), size=(153, 84), strength=0.40, p95
     new[new[..., 3] <= 0.002] = 0
     set_layer(S, k, q8(new), L[2])
     lt = lab(q8(t))[..., 0][zone]
-    rec["M3_reflection"] = dict(centre=list(centre), size=list(size), strength=round(s, 3), glass_L_median=round(Lg, 1),
+    rec["M3_reflection"] = dict(centre=list(centre), size=list(size), strength=round(s, 3), glass_L_median=round(Lg, 1), p95_cap=round(p95cap, 1),
                                 refl_L_median=round(float(np.median(lt)), 1), refl_L_p95=round(float(np.percentile(lt, 95)), 1),
                                 alpha_max=round(float(a.max()), 2), px=int((a > 0.01).sum()))
     S.setdefault("extra_alpha", {})[k] = a > 0.01
 
 
 # ---- 5. M5: every layer's alpha clipped to its silhouette + 2 px -----------------------------------------------------------------
-def clip_alpha(rgba8, sil):
+def clip_alpha(rgba8, sil, decon=True):
     d = cv2.distanceTransform((~sil).astype(np.uint8), cv2.DIST_L2, 5)
     ramp = np.clip(1.0 - (d - 1.0) / 1.6, 0, 1)                  # 1 up to 1 px out, ~0.4 at 2 px, 0 beyond 2.6 px
     a = rgba8[..., 3].astype(np.float32) / 255 * ramp
     out = rgba8.copy()
+    if decon:                                                     # the fringe's colour = the object's own edge colour (the room
+        inner = ero(sil, 1)                                       # seen round it stays out of the layer: no ring over any base)
+        if inner.sum() > 20:
+            rgb = rgba8[..., :3].astype(np.float32)
+            num = cv2.GaussianBlur(rgb * inner[..., None], (0, 0), 1.6)
+            den = cv2.GaussianBlur(inner.astype(np.float32), (0, 0), 1.6)
+            ext = num / np.maximum(den[..., None], 1e-4)
+            fr = (a > 0) & ~inner & (den > 0.02)
+            out[..., :3][fr] = np.clip(np.rint(ext[fr]), 0, 255).astype(np.uint8)
     out[..., 3] = np.rint(np.clip(a, 0, 1) * 255).astype(np.uint8)
     out[out[..., 3] == 0] = 0
     return out
 
 
-def trim_rim(S, R_img, k="open-shelf-ceramics", shoulder=0.25, dl=10.0):
+def trim_rim(S, R_img, k="open-shelf-ceramics", shoulder=0.25, dl=22.0):
     """the moon jar's pale ring (DJD-M5): silhouette pixels in the outer 3 px below the shoulder that are lighter than the jar's
     body by dl L* are not the jar (they are the lit wall drawn round it): out of the silhouette; the rim light at the shoulder and
     the top stays"""
@@ -970,7 +974,9 @@ def trim_rim(S, R_img, k="open-shelf-ceramics", shoulder=0.25, dl=10.0):
     low = (rows - y0) / max(y1 - y0, 1) > shoulder
     body = float(np.median(l[ero(m, 4)]))
     cut = band & low & (l > body + dl)
-    m2 = m & ~cut
+    cut = cv2.morphologyEx(cut.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)) > 0
+    m2 = m & ~(cut & band)
+    m2 = cv2.morphologyEx(m2.astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))) > 0
     m2 = comps(m2, 200)[0] if comps(m2, 200) else m2
     S["masks"][k] = m2
     return dict(body_L=round(body, 1), ring_px_cut=int(cut.sum()))
