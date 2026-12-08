@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """sheets_m0med_fix1.py: the fix1 owner sheet (Hebrew, plain) and the QA sheet (before / after per finding). 0 tokens.
-  python3.12 -I -B sheets_m0med_fix1.py <m0med_dir> <stage> <work> <before_dir> <spend> <cap>
+  python3.12 -I -B sheets_m0med_fix1.py <m0med_dir> <stage> <work> <before_dir> <spend> <cap> [suffix]
+With a suffix other than fix1 (fix2: the fill line in counts, 12 here and 20 with the second frame) only the owner sheet is written.
 before_dir: the r1 stacks (public, set B, set C) recomposed by QA from the repo files (scratch qa-m0med/out)."""
 import json
 import os
@@ -35,7 +36,7 @@ def fill_share(stage, work):
     return rows
 
 
-def main(mdir, stage, work, before, spend, cap):
+def main(mdir, stage, work, before, spend, cap, suffix="fix1"):
     rtl_font = lambda s, b=False: ImageFont.truetype(FB if b else F, s)
     pub = Image.open(os.path.join(work, "stack-public.png")).convert("RGB")
     sB = Image.open(os.path.join(work, "stack-set-B.png")).convert("RGB")
@@ -54,13 +55,13 @@ def main(mdir, stage, work, before, spend, cap):
     def rtl(y, text, size, bold=False, fill=INK, xr=None):
         d.text((R if xr is None else xr, y), text, font=rtl_font(size, bold), fill=fill, anchor="ra", direction="rtl", language="he")
 
-    rtl(24, "הסלון הים-תיכוני: הפריים לאישור 3, אחרי סבב התיקון (fix1)", 46, True)
+    rtl(24, "הסלון הים-תיכוני: הפריים לאישור 3, אחרי סבב התיקון", 46, True)
     rtl(88, "מימין: הפריים כפי שיופיע באתר הציבורי (בלי ההדפסים). משמאל: פריים המגזין שאישרת, לשם השוואה בלבד.", 28, fill=MUTE)
     fw, fh = 1500, 844
     O.paste(fit(pub, fw, fh), (W - 40 - fw, 140))
     gw = W - 40 - fw - 60
     O.paste(fit(gate, gw, int(gw * gate.height / gate.width)), (40, 140))
-    rtl(140 + fh + 12, "הפריים הציבורי (fix1)", 26, True)
+    rtl(140 + fh + 12, "הפריים הציבורי", 26, True)
     d.text((40, 140 + int(gw * gate.height / gate.width) + 12), "השער: פריים המגזין", font=rtl_font(26, True), fill=INK, direction="rtl", language="he")
     y = 140 + fh + 70
     rtl(y, "מה השתנה", 34, True)
@@ -73,8 +74,8 @@ def main(mdir, stage, work, before, spend, cap):
     for i, t in enumerate(lines):
         rtl(y + 50 + i * 40, t, 26)
     y2 = y + 50 + len(lines) * 40 + 30
-    rtl(y2, f"המילוי: {len(counted)} מוצרים נספרים בפריים הציבורי, כ-{tot:.0f}% מהפריים; השטיח (ממלא מקום, 'בקרוב') עוד כ-{rug[1]:.0f}%.", 26)
-    rtl(y2 + 40, "כמה פריטים קטנים (המגש, הצלחות, הקערה, המנורות) נקראים בתקריב. עם הפריים השני של הסלון החדר מגיע לכ-20%.", 26, fill=MUTE)
+    rtl(y2, "המילוי: 12 מוצרים נספרים בפריים הזה. עם הפריים השני של הסלון: 20 מוצרים.", 26)
+    rtl(y2 + 40, "השטיח הוא ממלא מקום ('בקרוב'). פריטים קטנים כמו המגש, הצלחות והקערה נראים היטב בתקריב.", 26, fill=MUTE)
     # the three cushion sets
     y3 = y2 + 100
     rtl(y3, "גלגל הכריות: שלושת הסטים בחדר", 34, True)
@@ -88,7 +89,9 @@ def main(mdir, stage, work, before, spend, cap):
         d.text((x + cw, y3 + 50 + ch + 8), lab, font=rtl_font(24), fill=INK, anchor="ra", direction="rtl", language="he")
     rtl(y3 + 50 + ch + 50, "צילומי הסטודיו של שלושת הסטים עוד לא מוכנים: הגלגל עולה לאתר רק איתם. זה לא תנאי לאישור.", 24, fill=MUTE)
     rtl(H - 60, f"הוצאה בסגנון הים-תיכוני: {spend} מתוך תקרה של {cap}. התלויה מסומנת 'עוד לא במכירה'.", 24, fill=MUTE)
-    O.save(os.path.join(stage, "owner-sheet-m0med-fix1.jpg"), quality=90)
+    O.save(os.path.join(stage, f"owner-sheet-m0med-{suffix}.jpg"), quality=90)
+    if suffix != "fix1":
+        return
     # ---- the QA sheet: before / after per finding ----
     bpub = Image.open(os.path.join(before, "stack-public.png")).convert("RGB")
     bB = Image.open(os.path.join(before, "stack-set-B.png")).convert("RGB")
@@ -125,4 +128,4 @@ def main(mdir, stage, work, before, spend, cap):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:7])
+    main(*sys.argv[1:8])
