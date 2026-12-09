@@ -566,7 +566,8 @@ export async function supplierSet(o: { site: string; ledgers: Ledger[]; cacheDir
       continue;
     }
     for (const w of DERIVED_WIDTHS)
-      if (width > w) push(await o.dhashes.derived(`${c.sha}@w${w}`, () => sharp(c.buf).resize({ width: w }).webp({ quality: 78 }).toBuffer(), VARIANTS), where, false);
+      if (width > w)
+        push(await o.dhashes.derived(`${c.sha}@w${w}`, () => sharp(c.buf).resize({ width: w }).webp({ quality: 78 }).toBuffer(), VARIANTS), where, false);
   }
   return {
     bySha,
