@@ -367,6 +367,21 @@ export function roomSoon(group: GroupId, style: string = TOUR_STYLE_ID): number 
   for (const f of framesIn(style, group)) for (const s of ROOMS[f].slots) if (!s.fixed && saleOf(s)?.state === 'soon') soon.add(s.count_key ?? `${f}:${s.id}`);
   return soon.size;
 }
+/**
+ * MOCK23 (QA M10: "14 מוצרים למכירה" where four of them are not): how many of a room's products show no price at rest
+ * (no price yet, not sold now: "עוד לא במכירה"), each once, apart from the safety holds and the placeholders, which the
+ * owner's line says on their own
+ */
+export function roomUnsold(group: GroupId, style: string = TOUR_STYLE_ID): number {
+  const unsold = new Set<string>();
+  for (const f of framesIn(style, group))
+    for (const s of ROOMS[f].slots) {
+      const o = s.options[0];
+      if (s.fixed || !o || saleOf(s, o) || (o.price_agorot && o.available)) continue;
+      unsold.add(s.count_key ?? `${f}:${s.id}`);
+    }
+  return unsold.size;
+}
 /** MOCK22 (FB59): what holds an option: its own placeholder line (`o.sale`), else its slot's (MOCK6's safety rule, FB43's
  *  placeholder); without an option, the slot's at rest (its first option's) */
 export const saleOf = (s: TourSlot, o: TourOption | undefined = s.options[0]): SaleHold | null => o?.sale ?? s.sale ?? null;

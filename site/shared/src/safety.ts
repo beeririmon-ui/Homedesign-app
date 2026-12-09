@@ -57,7 +57,9 @@ export function publicSafety(s: CardSafety | null | undefined): PublicSafety | n
     certificates: (s.certificates ?? [])
       .filter((c) => clean(c.name))
       .map((c) => ({
-        name: c.name.trim(),
+        // MOCK23 (QA M10): the certificate's name, never the sourcing note beside it ("CE (seller Certification attribute;
+        // also RoHS, LVD, GS)" is "CE")
+        name: c.name.replace(/\s*\([^)]*[A-Za-z]{4,}[^)]*\)/g, '').trim() || c.name.trim(),
         url: c.verified && c.url ? c.url : null,
         // a certificate without a document is never "verified", whatever the flag says
         verified: c.verified === true && !!c.url,

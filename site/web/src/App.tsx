@@ -34,7 +34,12 @@ function ShopSoon() {
   );
 }
 
+/** MOCK23 (QA L1): the Artifact (the preview and the share build) is the tour: the old site's home and its Nordic room
+ *  tool ("תמונות זמניות") are not shown there; a way to them (a crumb, the link without WebGL2) lands on the tour */
+const TOUR_ONLY = typeof __ARTIFACT__ !== 'undefined' && __ARTIFACT__ && !!Tour;
+
 export function Page({ route }: { route: Route }) {
+  if (TOUR_ONLY && Tour && (route.name === 'home' || route.name === 'room')) return <Tour />;
   switch (route.name) {
     case 'home':
       return <Home />;

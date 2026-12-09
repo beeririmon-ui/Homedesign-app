@@ -49,7 +49,33 @@ export function replacePath(to: string): void {
   const next = normalise(to);
   if (next === path.value) return;
   if (!MEMORY && typeof history !== 'undefined') history.replaceState(history.state, '', next);
+  if (MEMORY) memory.paths[memory.at] = next;
   path.value = next;
+}
+
+/**
+ * MOCK23 (QA M1, 2026-12-09): the Artifact's pages live in memory (its address is the host's), so a page change added no
+ * history entry: the browser's back, and a phone's back gesture, skipped over the shop's page and left the site. Every
+ * page change now adds an entry at the same address, holding the page's place in this list (`hdMem`), and the browser's
+ * back and forward bring that page back. An entry the page adds itself (a close-up's, MOCK13) keeps its page's place.
+ * A host that refuses history entries keeps the old way (nothing breaks, back leaves as before).
+ */
+const memory: { paths: string[]; at: number } = { paths: [path.value], at: 0 };
+/** the history state of the page shown, for an entry added on it (tour/TourPage.tsx: a close-up's) */
+export const memoryState = (): Record<string, unknown> => (MEMORY ? { hdMem: memory.at } : {});
+function memoryEntry(next: string, replace: boolean): void {
+  if (replace) memory.paths[memory.at] = next;
+  else {
+    memory.at += 1;
+    memory.paths.length = memory.at;
+    memory.paths.push(next);
+  }
+  try {
+    if (replace) history.replaceState({ ...(history.state as object | null), hdMem: memory.at }, '');
+    else history.pushState({ hdMem: memory.at }, '');
+  } catch {
+    // a host that refuses history entries: the page changes all the same
+  }
 }
 
 export function navigate(to: string, opts: { replace?: boolean } = {}): void {
@@ -63,13 +89,31 @@ export function navigate(to: string, opts: { replace?: boolean } = {}): void {
     if (opts.replace) history.replaceState(null, '', next);
     else history.pushState(null, '', next);
   }
+  if (MEMORY && typeof history !== 'undefined') memoryEntry(next, !!opts.replace);
   moved = true;
   path.value = next;
   if (typeof window !== 'undefined') window.scrollTo({ top: 0 });
 }
 
 export function initRouter(): void {
-  if (MEMORY) return;
+  if (MEMORY) {
+    // MOCK23 (QA M1): the first page's entry holds its place too, and back and forward bring a page back
+    try {
+      history.replaceState({ ...(history.state as object | null), hdMem: 0 }, '');
+    } catch {
+      return;
+    }
+    addEventListener('popstate', (e) => {
+      const at = (e.state as { hdMem?: unknown } | null)?.hdMem;
+      if (typeof at !== 'number' || !memory.paths[at]) return;
+      memory.at = at;
+      if (memory.paths[at] === path.value) return;
+      moved = true;
+      path.value = memory.paths[at]!;
+      window.scrollTo({ top: 0 });
+    });
+    return;
+  }
   addEventListener('popstate', () => {
     moved = true;
     path.value = location.pathname + location.search;

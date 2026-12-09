@@ -1665,8 +1665,10 @@ const dimsHe = (d: Shop['dimensions_cm'], kind: SlotCfg['kind']): string | null 
   return a && b ? `${a} × ${b} ס"מ` : null;
 };
 const placeholder = `data:image/webp;base64,${(await sharp(join(dir, PLATE)).removeAlpha().resize({ width: 48 }).webp({ quality: 60, effort: 6 }).toBuffer()).toString('base64')}`;
+/** MOCK23 (QA M10): a binding name's note for the team (a frame's code "(B2)", a place "(שמאל)") is not a visitor's word */
+const TEAM_NOTE = /\s*\((?:[A-Z]{1,2}\d+x?|ערימה על המדף הימני|קו אחד|שמאל|ימין)\)/g;
 const slotName = (id: string) =>
-  c.slots[id]!.name_he ?? slotsFile.slots.find((s) => s.id === (c.slots[id]!.of ?? id))?.name_he ?? fail(`no name for slot ${id}`);
+  (c.slots[id]!.name_he ?? slotsFile.slots.find((s) => s.id === (c.slots[id]!.of ?? id))?.name_he ?? fail(`no name for slot ${id}`)).replace(TEAM_NOTE, '');
 // the mask's code is a product's depth × 40: two products a code apart are told apart (a nudge of 2.5 cm where they tie)
 const codes = new Set<number>();
 const depth = (id: string): number => {
@@ -1683,9 +1685,11 @@ const onSheet = (kind: SheetKind, size: number, at: SheetRef, sheets: [number, n
   sprite: [at[1], at[2], at[3], at[4]] as Sprite,
   sheet: sheets[at[0] - 1]!,
 });
-/** MOCK22: the SKU the config names for an option (`variants`), as the shop sells it: its own price where it has one */
+/** MOCK22: the SKU the config names for an option (`variants`), as the shop sells it: its own price where it has one.
+ *  MOCK23 (QA M3: "מקור מחיר אחד לגלגל ולדף"): every option's SKU (its name's option, else the card's in the room), so the
+ *  wheel says the price its product page says for that SKU */
 const namedSku = (p: Shop | undefined, product: string, card: string | null): NonNullable<Shop['variants_full']>[number] | null => {
-  if (!p || !card || !Object.values(c.variants ?? {}).includes(product)) return null;
+  if (!p || !card) return null;
   const sku = itemOf(card, product)?.sku;
   const v = sku ? (p.variants_full ?? []).find((x) => x.supplier_sku === sku && x.active && !x.set_part && !x.sale_excluded) : undefined;
   return v && v.retail_agorot ? v : null;

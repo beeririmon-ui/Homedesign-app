@@ -100,6 +100,8 @@ if (typeof addEventListener !== 'undefined')
   addEventListener('securitypolicyviolation', (e) => {
     if (e.blockedURI?.startsWith('blob')) blobsOff = true;
   });
+/** MOCK23 (QA M7): whether the page plays its own copies of the clips (the Artifact), so an element waits for its copy */
+export const copies = (): boolean => !blobsOff;
 const wholes = new Map<string, Promise<string>>();
 const KEEP = 4;
 export function whole(url: string): Promise<string> {

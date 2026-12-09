@@ -188,7 +188,7 @@ test.describe('MOCK5: every approved room', () => {
       await page.goto('/tour/?skip=1');
       await ready(page);
       await atRest(page);
-      await expect(page.locator('.tour-sale[data-temp]')).toHaveText(`${COUNT['living-room']} מוצרים למכירה בחדר`);
+      await expect(page.locator('.tour-sale[data-temp]')).toHaveText(new RegExp(`^${COUNT['living-room']} מוצרים למכירה בחדר`));
       await more(page);
       await page.locator(`#tour-${r.id}`).click();
       const first = r.frames[0]!;
@@ -199,7 +199,7 @@ test.describe('MOCK5: every approved room', () => {
         expect(await hashes(page), `${f} rests on the plain composition of its layers`).toEqual(want[f]);
         await expect(page.locator('.tour-spot')).toHaveCount(d.for_sale);
         for (const s of d.slots.filter((x) => x.fixed)) await expect(page.locator(`.tour-spot[data-slot="${s.id}"]`)).toHaveCount(0);
-        await expect(page.locator('.tour-sale[data-temp]')).toHaveText(`${COUNT[r.id]} מוצרים למכירה בחדר`);
+        await expect(page.locator('.tour-sale[data-temp]')).toHaveText(new RegExp(`^${COUNT[r.id]} מוצרים למכירה בחדר`));
         await expect(page.locator('#tour-title')).toHaveText(TITLE[r.id]!);
         // a frame with a ×1-only print has no zoom (the rights rule)
         if (!d.zoom) await expect(page.locator('#tour-zoom')).toBeHidden();

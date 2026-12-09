@@ -50,6 +50,7 @@ import {
   roomCount,
   roomHeld,
   roomSoon,
+  roomUnsold,
   saleLine,
   saleOf,
   setRoom,
@@ -63,7 +64,7 @@ import {
   type TourOption,
   type TourSlot,
 } from './data';
-import { blocked, onBlocked, play as playVideo, release, setClip, track, whole as wholeFile, wholeWithin } from './media';
+import { blocked, copies, onBlocked, play as playVideo, release, setClip, track, whole as wholeFile, wholeWithin } from './media';
 import { arrival, camAt, doorUrl, frameAt, hcUrl, labelOpacity, labelPose, layoutLabels, stillUrl, walkFor, walkUrl } from './arrival';
 import { GESTURE, Gesture, WALK, WalkPlay } from './walk';
 import {
@@ -85,7 +86,7 @@ import {
 import { RouteBanner } from './RouteBanner';
 import { leaveTour, selectionBack, takeTicket } from './back';
 import { addressAt, heldPlace, keepPlace, placeOf, type Place } from './place';
-import { firstLoad, path as address, replacePath } from '../router';
+import { firstLoad, memoryState, path as address, replacePath } from '../router';
 import { productHref } from '../pdp/options';
 import { SHARE } from '../share';
 import { STYLES, TOUR_STYLE, StyleMenu, coverPoint, frameFile, styleClip, styleOf, styleTransition, type StyleEntry } from './styles';
@@ -1052,17 +1053,20 @@ export function TourPage() {
         void Promise.all([e.whenWarm(), stripReady(), wheelFor()]).then(() => {
           setWarm(true);
           primeRings();
-          // MOCK4: the walk is fetched once the room it lands in is ready (the room first: the door waits for it)
-          if (video.current) video.current.preload = 'auto';
-          // MOCK13 (FB32): and as the page's own copy (tour/media.ts whole: played whatever the server's byte ranges),
-          // swapped in while the visitor is still at the door
+          // MOCK4: the walk is fetched once the room it lands in is ready (the room first: the door waits for it).
+          // MOCK13 (FB32): as the page's own copy (tour/media.ts whole: played whatever the server's byte ranges),
+          // swapped in while the visitor is still at the door. MOCK23 (QA M7: the walk came down twice, 8.9 MB on a
+          // phone): the element is not told to fetch the file while the copy is on its way; it fetches it itself only
+          // where there is no copy (the site: blobs off) or the copy failed
           const wv = video.current;
           const wu = wv?.getAttribute('src');
           if (wv && wu && !wu.startsWith('blob:'))
             void wholeFile(wu).then((b) => {
-              if (b === wu || live.current.phase !== 'door' || live.current.busy || !wv.paused) return;
+              if (b === wu) return void (wv.preload = 'auto');
+              if (live.current.phase !== 'door' || live.current.busy || !wv.paused) return;
               setClip(wv, wu, b);
             });
+          else if (wv) wv.preload = 'auto';
           // a visitor who stays at the door: the rest of the house loads behind it, once the room itself is ready
           idleLoad.current = window.setTimeout(() => e.background(), 5000);
         });
@@ -2539,6 +2543,14 @@ export function TourPage() {
       return e.moveCam('zoom-out', e.rest, live.current.lay === 'desk' || !whole() ? 1000 : ZOOM.ms, also).then(() => void (e.d.par = [0, 0.5, 0.5]));
     };
     if (chosen !== null && m) {
+      // MOCK23 (QA M8): a phone's window shows part of the frame: the room comes back to rest with the chosen product in
+      // view (its centre in the window's middle 80%), the way a finger's pan rests it, so the change is seen in the room
+      if (live.current.lay !== 'desk' && (!whole() || tall())) {
+        const b = (o.slot.options[chosen - 1] ?? optionOf(o.slot, e.selection)).box;
+        const u = (b[0] + b[1]) / 2;
+        const half = e.vp.w / Math.max(e.vp.w, e.vp.h * tour.aspect) / 2;
+        if (Math.abs(u - e.rest.cu) > half * 0.8) e.rest = clampCam({ ...e.rest, cu: u }, e.vp, tour.aspect);
+      }
       // the reveal, then the camera back: its last stretch runs under the first of the move
       const reveal = m.select(e, o.slot, chosen, REVEAL_MS);
       await e.wait(REVEAL_MS * 0.7);
@@ -2568,7 +2580,8 @@ export function TourPage() {
   function pushZoomEntry() {
     if (zoomEntry.current) return;
     try {
-      history.pushState({ hdZoom: 1 }, '');
+      // MOCK23 (QA M1): in the Artifact the entry keeps the tour's place in the router's list (router.ts memoryState)
+      history.pushState({ hdZoom: 1, ...memoryState() }, '');
       zoomEntry.current = true;
     } catch {
       zoomEntry.current = false;
@@ -2843,6 +2856,8 @@ export function TourPage() {
   const heldN = roomHeld(group, styleOfRoom(room));
   // MOCK20 (FB43): and how many are the studio's placeholders ("בקרוב")
   const soonN = roomSoon(group, styleOfRoom(room));
+  // MOCK23 (QA M10): and how many of them show no price yet
+  const unsoldN = roomUnsold(group, styleOfRoom(room));
   // "קנה את המראה": the style's own magazine page on the site; the Artifact preview has no such page, and shows the
   // list of the room's products under the tour instead. MOCK4: only the living room has a magazine page so far
   // MOCK7: the story is the old living room's (the old table, the old camera): no link from M0-W
@@ -2944,6 +2959,7 @@ export function TourPage() {
                 {count.total} מוצרים למכירה בחדר
                 {heldN ? <span class="tour-held-n"> · {heldN} מהם מחכים לתקן בטיחות</span> : null}
                 {soonN ? <span class="tour-held-n"> · {soonN} מהם בקרוב</span> : null}
+                {unsoldN ? <span class="tour-held-n"> · {unsoldN} מהם עוד לא במכירה</span> : null}
               </span>
               {/* MOCK5: the frames of the room (TEMPORARY: a dissolve between them, never a zoom-in) */}
               {frames.length > 1 ? (
@@ -3041,7 +3057,9 @@ export function TourPage() {
               height={walkSrc?.h ?? 1080}
               muted
               playsInline
-              preload="metadata"
+              // MOCK23 (QA M7): where the page plays its own copy (the Artifact), the element fetches nothing itself: the
+              // copy comes once (tour/media.ts whole), and a visitor faster than it loads the file on entering (canPlay)
+              preload={copies() ? 'none' : 'metadata'}
               disablePictureInPicture
               aria-hidden="true"
               tabIndex={-1}

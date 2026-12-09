@@ -1,5 +1,5 @@
 {
-  "note": "MOCK22 (2026-12-09, FB59): the products the tour shows and does not sell now, by card, in every frame and style that shows them. Read by tools/make-tour-room.ts: `unsold` reads \"עוד לא במכירה\" (no price, no product page, FB56's one state); `soon` is FB43's placeholder (\"בקרוב, ממבחר החנויות השותפות\", no price, no cart, its /soon/ page), on that option only. The shop's record of a held card is not read, so a price row added later does not put it on sale by itself: a line comes back by deleting it (the coordinator, when the owner's condition is met). A line no frame shows stops the build (tools/make-tour-rooms.ts). Prices are data/economics/products.json's and are not changed here.",
+  "note": "MOCK22 (2026-12-09, FB59): the products the tour shows and does not sell now, by card, in every frame and style that shows them. Read by tools/make-tour-room.ts: `unsold` reads \"עוד לא במכירה\" (no price, no product page, FB56's one state); `soon` is FB43's placeholder (\"בקרוב, ממבחר החנויות השותפות\", no price, no cart, its /soon/ page), on that option only. The shop's record of a held card is not read, so a price row added later does not put it on sale by itself: a line comes back by deleting it (the coordinator, when the owner's condition is met). A line no frame shows stops the build (tools/make-tour-rooms.ts). MOCK23 (QA SB3): tools/build-catalog.ts reads it too: a held card is sold nowhere, no product page in any build. Prices are data/economics/products.json's and are not changed here.",
   "cards": {
     "pendant-cj-scalloped-pleated-bell": {
       "state": "unsold",
@@ -15,6 +15,11 @@
       "state": "unsold",
       "decision": "FB59",
       "why": "an Israeli retailer's product (Fox Home), W0's desk candle: \"Replace them with our products\"; not for sale until our own replaces it"
+    },
+    "rug-cj-braided-wool-natural": {
+      "state": "soon",
+      "decision": "FB59 (FB43; QA docs/qa/qa-share-bughunt-2026-12-09.json SB3)",
+      "why": "the warm-modern rug (M0-W, W0's rug wheel and the bedroom): the rugs are FB43's placeholders (\"בקרוב\"), as in the other rooms; its page showed prices (₪1,299 to ₪5,149) where the tour says it is not on sale (NL2, express only)"
     },
     "rug-foxhome-connie-cotton-natural-160x240": {
       "state": "soon",

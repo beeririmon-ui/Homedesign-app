@@ -146,11 +146,14 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
     expect(D.roomCount('dining', 'japandi').total).toBeGreaterThan(Math.max(d1!.for_sale!, d2!.for_sale!) - 2);
   });
 
-  it('MOCK22 (FB59): an option of its own "soon" (W0’s retailers’ rugs) reads so, its slot’s others do not', () => {
+  it('MOCK22 (FB59), MOCK23 (QA SB3): the warm-modern rugs are "soon" option by option (tools/tour/holds.json), with no price', () => {
     const rug = D.ROOMS.work.slots.find((s) => s.id === 'rug')!;
     expect(rug.sale).toBeUndefined();
-    expect(rug.options.map((o) => D.saleOf(rug, o)?.state ?? null)).toEqual([null, 'soon', 'soon']);
-    expect(rug.options.map((o) => D.saleLine(rug, o))).toEqual([null, 'בקרוב', 'בקרוב']);
-    expect(D.saleOf(rug)).toBeNull();
+    expect(rug.options.map((o) => D.saleOf(rug, o)?.state ?? null)).toEqual(['soon', 'soon', 'soon']);
+    expect(rug.options.map((o) => D.saleLine(rug, o))).toEqual(['בקרוב', 'בקרוב', 'בקרוב']);
+    expect(D.saleOf(rug)?.state).toBe('soon');
+    for (const id of ['living-room', 'work', 'master-mb1'] as const)
+      for (const o of D.ROOMS[id].slots.find((s) => s.id === 'rug')!.options)
+        expect([o.product_id, o.price_agorot, o.available, o.sale?.state], `${id} rug ${o.position}`).toEqual([null, null, false, 'soon']);
   });
 });

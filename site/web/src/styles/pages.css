@@ -18,6 +18,26 @@
   border-radius: var(--radius);
   border: 1px solid var(--line);
   background: var(--paper-2);
+  /* MOCK23 (QA SB2): the product's name on the paper, never an empty tile */
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+}
+.product-noimg .noimg-name {
+  font-family: var(--f-display);
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.product-noimg .small {
+  color: var(--ink-2, var(--ink));
+}
+/* PR1: a print is sold without a frame */
+.no-frame {
+  margin: 4px 0 0;
+  font-weight: 600;
 }
 
 /* ---------- product gallery (FR-I): the render first, the supplier photo after it ---------- */

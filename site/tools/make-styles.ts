@@ -201,7 +201,10 @@ for (const id of cfg.order) {
       marks: [],
     });
   }
-  const held = page?.held?.length ? 'הפריים עוד בבדיקה' : null;
+  // MOCK23 (QA M10): a style with a room live in the tour (the Japandi M0-J, approved) is not "in review": its gate says
+  // only which room is to come
+  const live = id !== cfg.tour && Object.keys(styleRooms.styles[id]?.rooms ?? {}).length > 0;
+  const held = page?.held?.length && !live ? 'הפריים עוד בבדיקה' : null;
   styles.push({
     id,
     name_he: name,

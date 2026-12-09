@@ -1,5 +1,5 @@
 import { shopPath } from '@hd/shared/product-url';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Pack, PublicProduct } from '@hd/shared';
 import { packLabelHe } from '@hd/shared/packs';
 import { catalog, product, slotOf, optionImage as optionPhoto } from '../catalog';
@@ -22,11 +22,27 @@ import { SizeGuide } from '../pdp/SizeGuide';
 import { tourTicket, type TourTicket } from '../tour/back';
 import { heldPlace } from '../tour/place';
 import { NOT_FOR_SALE_HE } from '../set-copy';
+import { NO_FRAME_HE, isPrint, printTitle, titleFor, withoutFrames } from '../pdp/prints';
 
 /** FB56: the tour is in this build (HD_PUBLIC=0): a visitor who came from it goes back to it, in their style */
 const TOUR = typeof __TOUR__ !== 'undefined' && __TOUR__;
 
 const WALK = ['hall', 'living-room', 'dining-room', 'work', 'corridor', 'boy', 'girl', 'bath', 'master'];
+/**
+ * MOCK23 (QA M2): the tour's rooms by a frame of theirs (tour/data.ts GROUP_HE; the page never imports the tour's data):
+ * a page opened from the tour says the room the visitor came from, never the old Nordic room's slot
+ */
+const TOUR_ROOM_HE: Record<string, string> = {
+  'living-room': 'סלון',
+  master: 'חדר שינה',
+  bath: 'חדר רחצה',
+  dining: 'מטבח',
+  work: 'חדר עבודה',
+  boy: 'חדר הילד',
+  girl: 'חדר הילדה',
+};
+const tourRoomHe = (frame: string | null | undefined): string | null =>
+  frame ? (TOUR_ROOM_HE[frame.split('--')[0]!.replace(/-(mb1|b1|d2)$/, '')] ?? null) : null;
 
 /** FB45: a colour's swatch shows the option's own picture (the supplier's, where this build ships it) */
 const swatchOf =
@@ -37,7 +53,10 @@ const swatchOf =
   };
 
 /** `variant`: the SKU a link names (`?v=`, the tour's wheel); the page opens on the room's and takes it once hydrated */
-export function Product({ p, variant }: { p: PublicProduct; variant?: string | null }) {
+export function Product({ p: shop, variant }: { p: PublicProduct; variant?: string | null }) {
+  // MOCK23 (QA SB2, PR1): a print is sold without a frame: its framed SKUs are not offered, and its page says so
+  const print = isPrint(shop);
+  const p = useMemo(() => (print ? withoutFrames(shop) : shop), [shop, print]);
   const [qty, setQty] = useState(1);
   // P1: the set is the default; a single piece is the other choice (only for products sold as a set)
   const [pack, setPack] = useState<Pack>('set');
@@ -66,7 +85,11 @@ export function Product({ p, variant }: { p: PublicProduct; variant?: string | n
   const v = variantView(p, variantId) ?? variantView(p)!;
   const price = variantPackPrice(v, pack);
   const estimated = pack === 'unit' && v.unit_price_estimated;
-  const where = slotOf(p)!;
+  const where = slotOf(shop)!;
+  // MOCK23 (QA M2): the tour's room the visitor came from (its ticket, or where they were in this visit)
+  const fromRoomHe = TOUR && fromTour ? tourRoomHe(back?.room ?? heldPlace()?.room) : null;
+  // MOCK23 (QA M3, SB2): the title of the SKU chosen; a print's without the frame the room shows it in
+  const title = titleFor(p, print ? printTitle(p.name_he) : p.name_he, v.variant_id);
   const images = galleryImages(p, v.variant_id);
   // S17 (QA ה5): a field whose value is unknown is not shown; a note about the picture only beside a picture
   const materials = knownValues(p.materials_he);
@@ -95,7 +118,7 @@ export function Product({ p, variant }: { p: PublicProduct; variant?: string | n
   const add = () =>
     void addToCart(
       v.variant_id,
-      p.name_he,
+      print ? printTitle(p.name_he) : p.name_he,
       qty,
       pack,
       [v.option_he, p.pack ? packLabelHe(pack, p.pack.set_qty) : null].filter(Boolean).join(', ') || undefined,
@@ -124,7 +147,7 @@ export function Product({ p, variant }: { p: PublicProduct; variant?: string | n
               <li>
                 <a href="/tour/">סיור בבית</a>
               </li>
-              <li>{where.room.name_he}</li>
+              <li>{fromRoomHe ?? where.room.name_he}</li>
             </>
           ) : (
             <>
@@ -136,24 +159,43 @@ export function Product({ p, variant }: { p: PublicProduct; variant?: string | n
               </li>
             </>
           )}
-          <li aria-current="page">{where.slot.name_he}</li>
+          <li aria-current="page">{fromRoomHe ? title : where.slot.name_he}</li>
         </ol>
       </nav>
       <article class="product" aria-labelledby="product-title">
         {/* S15: a product with no picture that may ship (no render, and a supplier photo the public build withholds for
             its rights) shows a neutral tile, never an empty column */}
         <div class="product-media">
-          {images.length ? <ProductGallery images={images} id={`p-${p.id}`} /> : <div class="product-noimg" aria-hidden="true" />}
+          {images.length ? (
+            <ProductGallery images={images} id={`p-${p.id}`} />
+          ) : (
+            // MOCK23 (QA SB2): never an empty tile: the product's name on the paper (a print: and that it comes unframed)
+            <div class="product-noimg" data-noimg="" aria-hidden="true">
+              <span class="noimg-name">{title}</span>
+              {print ? <span class="small">{NO_FRAME_HE}</span> : null}
+            </div>
+          )}
         </div>
         <div class="product-info">
           <div class="page-head" style={{ marginBottom: 0 }}>
             {/* §9.1: the running head, "02 · הסלון · אגרטל"; the temporary names are said once, in the footer (§6.6) */}
-            <p class="run-head">
-              <span class="num">{roomN}</span> · {where.room.name_he} · {where.slot.name_he}
-            </p>
+            {fromRoomHe ? (
+              // MOCK23 (QA M2): from the tour: the room the visitor came from, not the old Nordic room's place
+              <p class="run-head">{fromRoomHe}</p>
+            ) : (
+              <p class="run-head">
+                <span class="num">{roomN}</span> · {where.room.name_he} · {where.slot.name_he}
+              </p>
+            )}
             <h1 id="product-title" tabIndex={-1}>
-              {p.name_he}
+              {title}
             </h1>
+            {/* PR1: a print is sold without a frame, and the page says so */}
+            {print ? (
+              <p class="no-frame" data-no-frame="">
+                {NO_FRAME_HE}
+              </p>
+            ) : null}
           </div>
           <div class="price-row" aria-live="polite">
             <Price class="price-big" agorot={price} provisional={v.price_provisional && !estimated} />
@@ -179,8 +221,9 @@ export function Product({ p, variant }: { p: PublicProduct; variant?: string | n
           {kind ? (
             <SizeGuide kind={kind} size={size} pieces={pieces} onQty={buyable ? (n) => setQty(Math.min(20, Math.max(1, n))) : undefined} id={`fit-${p.id}`} />
           ) : null}
-          {/* §9.1: the other variations of this place in the room, as small credits with their studio picture */}
-          <section class="slot-more" aria-labelledby={`more-${p.id}`}>
+          {/* §9.1: the other variations of this place in the room, as small credits with their studio picture. MOCK23
+              (QA M2): the old Nordic room's place, so never in a build with the tour (its rooms are the visitor's) */}
+          <section class="slot-more" aria-labelledby={`more-${p.id}`} hidden={TOUR}>
             <h2 id={`more-${p.id}`}>עוד בעמדה הזו</h2>
             <ol>
               {where.slot.options.map((o) => {

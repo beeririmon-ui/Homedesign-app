@@ -599,7 +599,16 @@ const mirrorOf = (card: ProductCard): string | null => {
   // stop the build (ת12); once data/catalog/option-labels-he.json names them, this can hold everywhere
   return id && id !== card.id && (cards.some((c) => c.card.id === id) || (LENIENT && poolIds.has(id))) ? id : null;
 };
+/**
+ * MOCK23 (FB59; QA docs/qa/qa-share-bughunt-2026-12-09.json SB3): the products the tour holds (site/tools/tour/holds.json:
+ * not for sale now, or the studio's "בקרוב" placeholder: the pleated pendant without CE, the Israeli retailers'
+ * products, the rugs) are sold nowhere: no product page in any build, so no way to one (a tour's link, "עוד בעמדה הזו",
+ * the room tool) shows a price the tour says is not on sale. A card held as a copy's original holds the copy too.
+ */
+const tourHolds = (readJson(sitePath('tools/tour/holds.json')) as { cards: Record<string, { state: string; decision: string }> }).cards;
 function buildProduct(card: ProductCard, path: string, roomId: string, slot: Slot, fillerNames: string[]): FullProduct | HiddenProduct {
+  const held = tourHolds[card.id] ?? (mirrorOf(card) ? tourHolds[mirrorOf(card)!] : undefined);
+  if (held) return { id: card.id, slot: slot.id, reason: `held by the tour (${held.decision}, site/tools/tour/holds.json): ${held.state === 'soon' ? 'בקרוב' : 'עוד לא במכירה'}` };
   // MOCK5: the economics of a copy are its original's (the same SKU and price)
   const econId = mirrorOf(card) ?? card.id;
   const econ = productEcon[econId];
