@@ -20,7 +20,7 @@ import project_dj as PJ  # noqa: E402
 
 rd = lambda repo, p: np.asarray(Image.open(os.path.join(repo, p)))
 TAG = os.environ.get("HD_FIX_TAG", "fix1")
-PREV = {"fix1": "", "fix2": "-fix1"}.get(TAG, "")
+PREV = {"fix1": "", "fix2": "-fix1", "fix3": "-fix2"}.get(TAG, "")
 
 
 def lab(a8):
@@ -125,8 +125,10 @@ def main(work, repo, gate_p):
     G = json.load(open(gate_p))
     gate = {r["layer"]: r["passed"] for r in G["layers"]}
     if TAG != "fix1":                                   # layers that did not change this round keep their fix1 gate result
-        for r in json.load(open(os.path.join(repo, "gate-dj-fix1.json")))["layers"]:
-            gate.setdefault(r["layer"], r["passed"])
+        for gf in ("gate-dj-fix2.json", "gate-dj-fix1.json"):
+            if os.path.exists(os.path.join(repo, gf)):
+                for r in json.load(open(os.path.join(repo, gf)))["layers"]:
+                    gate.setdefault(r["layer"], r["passed"])
     old = json.load(open(os.path.join(repo, "layers", "manifest.json")))
     frames = {}
     for tag, f in S["files"].items():

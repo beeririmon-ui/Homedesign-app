@@ -20,7 +20,7 @@ FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 BG, INK, MUTE = (245, 242, 237), (30, 28, 26), (110, 105, 100)
 ST = "/home/user/homedesign-app/assets/renders/wheel-studio/warm-modern/"
 TAG = os.environ.get("HD_FIX_TAG", "fix1")
-BEFORE = {"fix1": "manifest.json", "fix2": "manifest-fix1.json"}.get(TAG, "manifest.json")
+BEFORE = {"fix1": "manifest.json", "fix2": "manifest-fix1.json", "fix3": "manifest-fix2.json"}.get(TAG, "manifest.json")
 STILLS = [("ברירת המחדל: אגרטל לבן גבוה, 33 ס\"מ", ST + "living-room/vase/vase-cj-white-plum-hand-thrown.png", None),
           ("אפשרות 2: אגרטל שחור מחודד, 28 ס\"מ", ST + "dining/centerpiece-vase/centerpiece-vase-cj-matte-frosted-tapered-28.png", "vase-cj-matte-frosted-tapered-28"),
           ("אפשרות 3: אגרטל חול גס, 30 ס\"מ", ST + "work/shelf-vase/shelf-vase-cj-coarse-sand-white-tall.png", "vase-cj-coarse-sand-white-tall")]

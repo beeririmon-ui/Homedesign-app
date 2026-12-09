@@ -102,6 +102,20 @@ def heroes(work):
     out["H1u"] = rd(os.path.join(ret, "hd1j-s7.png"))                 # ungraded, for the furniture clones (graded after)
     out["P1"] = rd(os.path.join(ret, "pd1j-r1-jamb.png"))
     out["P2"] = rd(os.path.join(ret, "pd2j-fix1.png"))
+    if TAG not in ("fix1", "fix2"):                               # fix3 (DJ-B8 b): one grade over the whole niche of the plate
+        import fix1_prep_dj as FP
+        P0 = rd(os.path.join(ret, "pd2j-r1-fix.png"))
+        l0 = FP.tolab(P0)
+        niche = boxmask(P0.shape[:2], (1780, 380, 2240, 770)) & (np.hypot(l0[..., 1], l0[..., 2]) > 10)
+        niche = cv2.morphologyEx(niche.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)) > 0
+        wgt = 1 - np.clip((l0[..., 0] - 72) / 14, 0, 1)
+        a8 = FP.recolour(P0, niche, cscale=0.62, hto=62.0, w=wgt)
+        l = FP.tolab(a8)
+        Ln = np.where(l[..., 0] > 42, 42 + (l[..., 0] - 42) * 0.55, l[..., 0])
+        l[..., 0] = np.where(niche, l[..., 0] * (1 - wgt) + Ln * wgt, l[..., 0])
+        out["P2"] = np.where(niche[..., None], FP.torgb(l), out["P2"])
+        out["P2_regraded"] = True
+        rec["d2_plate_niche_graded_px"] = int(niche.sum())
     return out, rec
 
 
@@ -202,7 +216,12 @@ def run(work, repo, refit_d2=None, refit_d1=None, post=None, dump=None):
     H1, H2, P1, P2 = R["H1"], R["H2"], R["P1"], R["P2"]
     M1, M2, M2o, rm = masks(work, H2, H1)
     rec.update(rm)
-    regrade_niche(R, M2o, M2, dict(np.load(os.path.join(work, "seg", "d2", "seg.npz"))), rec)
+    if R.get("P2_regraded"):                                   # fix3: the plate is graded whole; the hero ring still needs it
+        P2keep = R["P2"]
+        regrade_niche(R, M2o, M2, dict(np.load(os.path.join(work, "seg", "d2", "seg.npz"))), rec)
+        R["P2"] = P2keep
+    else:
+        regrade_niche(R, M2o, M2, dict(np.load(os.path.join(work, "seg", "d2", "seg.npz"))), rec)
     H2, P2 = R["H2"], R["P2"]
     h, w = H2.shape[:2]
     sp = os.path.join(work, "split")
@@ -739,9 +758,21 @@ def niche_vacated(S, M2o, prep, rec):
     lg[..., 0] = np.where(hole & (lg[..., 0] > 42), 42 + (lg[..., 0] - 42) * 0.55, lg[..., 0])
     L[1][hole, :3] = FP.torgb(lg)[hole]
     hole = np.zeros_like(hole)                                    # nothing cut from the mugs
-    old = M2o["mug-set"] | M2o["tableware-set"]
+    old = M2o["mug-set"] | (M2o["tableware-set"] if TAG in ("fix1", "fix2") else np.zeros_like(hole))
     new = S["masks"]["mug-set"] | S["masks"]["tableware-set"]
     vac = (dil(old, 2) & ~new) | hole
+    if TAG not in ("fix1", "fix2"):                               # fix3: the orange shard between the rice bowls: alpha 0
+        Lb = layer_of(S, "tableware-set")
+        lb = lab(Lb[1][..., :3])
+        core = ero(S["masks"]["tableware-set"], 1)
+        shard = (Lb[1][..., 3] > 0) & ~core & (np.hypot(lb[..., 1], lb[..., 2]) > 22) & \
+                (np.degrees(np.arctan2(lb[..., 2], lb[..., 1])) < 70)
+        bb = bbox(S["masks"]["tableware-set"])
+        shard &= boxmask(shard.shape, bb)
+        Lb[1] = Lb[1].copy()
+        Lb[1][shard] = 0
+        S["masks"]["tableware-set"] = S["masks"]["tableware-set"] & ~shard
+        rec["bowl_shard_px"] = int(shard.sum())
     allm = np.any([m for m in S["masks"].values()], 0) | old
     ys, xs = np.nonzero(vac)
     bx = (max(xs.min() - 20, 0), max(ys.min() - 60, 0), min(xs.max() + 20, w), min(ys.max() + 30, h))
@@ -1263,6 +1294,17 @@ def make_refit_d1(work):
             S["masks"][k] = S["masks"][k] | fm
         S["m1a_fill"] = fill
         S["runner_fill"] = fill_r
+        if TAG not in ("fix1", "fix2"):                       # fix3: the bench top under the pad: alpha 0 (the plate's bench)
+            C.build()
+            ids_p = np.asarray(Image.open(os.path.join(MK.CLAY, "ids16-plate-d1j.png"))).astype(np.int32)
+            Lf = layer_of(S, "fixed-furniture")
+            sft = best_shift(S["masks"]["fixed-furniture"], MK.clay_ids("d1j").astype(np.int32), [30, 31, 32])
+            bt, _, _ = face_pixels(C.CAMS["D1-J"], Lf[1].shape[1], Lf[1].shape[0], (sft[1], sft[2]), "bench-top", ids_p, relax=0.01)
+            bt |= dil(S["hero_masks"]["bench-pad"], 2) & ~S["hero_masks"]["fixed-furniture"]
+            Lf[1] = Lf[1].copy()
+            Lf[1][bt] = 0
+            S["masks"]["fixed-furniture"] = S["masks"]["fixed-furniture"] & ~bt
+            rec["bench_top_alpha0_px"] = int(bt.sum())
         Lr = layer_of(S, "table-runner")                       # fix2: the runner's contact shadow on the table, in its own shadow
         Lr[2] = q8(np.minimum(f32(Lr[2]), S["runner_ao"][..., None]))
         rec["DJD_M1_ends"] = table_ends(S)
@@ -1290,7 +1332,9 @@ TAG = os.environ.get("HD_FIX_TAG", "fix1")
 def save_new(repo, rel, arr, rec):
     """the newest existing version (-fix1 for a fix2 round, else the original) when identical in pixels, else a new
     <name>-<TAG>.png (FB39: new files)"""
-    cands = [rel] if TAG == "fix1" else [fx(rel), rel]
+    b_, e_ = os.path.splitext(rel)
+    rounds = {"fix1": [""], "fix2": ["-fix1", ""], "fix3": ["-fix2", "-fix1", ""]}.get(TAG, [""])
+    cands = [f"{b_}{r}{e_}" for r in rounds]
     for c in cands:
         p = os.path.join(repo, c)
         if os.path.exists(p):

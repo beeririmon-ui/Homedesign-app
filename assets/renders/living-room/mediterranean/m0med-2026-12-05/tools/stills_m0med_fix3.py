@@ -2,7 +2,7 @@
   HD_SCRATCH=<root> python3.12 -I -B stills_m0med_fix3.py post <raw> <stem>        studio.from_raw (the code matte from the seamless
         backdrop, no remove-background call), writes $HD_SCRATCH/stills/out/<stem>.png, -mask.png, .json
   HD_SCRATCH=<root> python3.12 -I -B stills_m0med_fix3.py pieces <stem> '<json>'   per piece: the lit median Lab inside a box of the still
-        (fractions of the tile) and the dE00 against the SKU photo median (raw and exposure-matched, as check2.py), into <stem>-pieces.json
+        (fractions of the tile) and the dE00 against the SKU photo median (raw and exposure-matched, as check2.py), into <stem>-pieces-box.json
         json: {"<piece>": {"box": [x0, y0, x1, y1], "sku_hex": "#RRGGBB", "sel": "all" or "C<14&L>70" (C, L, a, b with < or >)}}
   HD_SCRATCH=<root> python3.12 -I -B stills_m0med_fix3.py fixpieces <stem> <masks.npy> '<json>'   the piece colours toward the SKU
         (see fixpieces); the masks are the scratch's piece masks of that still (by colour, or a hand polygon snapped by GrabCut)
@@ -97,14 +97,15 @@ def pieces(stem, spec):
         res[nm] = dict(box=b, sel=rule, px=int(sel.sum()), still_lab=[round(float(v), 1) for v in c_o], sku_hex=hx,
                        sku_lab=[round(float(v), 1) for v in c_s], de00=round(de00(c_o, c_s), 2),
                        de00_exposure_matched=round(de00(c_o, c_sk), 2), exposure_k=round(kx, 3))
-    json.dump(res, open(f'{ST}/out/{stem}-pieces.json', 'w'), indent=1)
+    json.dump(res, open(f'{ST}/out/{stem}-pieces-box.json', 'w'), indent=1)
     print(json.dumps(res))
 
 
 def fixpieces(stem, masks_npy, spec):
     """the piece colours toward their SKU photo medians (studio-stills ch. 4: dE00 3.5-5 is fixed in code): per piece (a mask from
     masks_npy, index i), the lit median's (a*, b*) is moved to the SKU photo's exposure-matched (a*, b*) by a rotation / scale of the
-    chroma plane (the texture's spread kept); L* unchanged unless "L": true. spec: {"<piece>": {"i": 0, "sku_hex": "#..", "fix": true}}.
+    chroma plane (the texture's spread kept), or by an additive (a*, b*) shift with "mode": "shift" (a near-neutral beige, where a rotation
+    tints the shaded crinkles); L* unchanged unless "L": true. spec: {"<piece>": {"i": 0, "sku_hex": "#..", "fix": true}}.
     The pre-fix still is kept as <stem>-prefix.png; the result is measured with the same masks into <stem>-pieces.json"""
     f = f'{ST}/out/{stem}.png'
     o = np.asarray(Image.open(f).convert('RGB')).astype(np.float32) / 255
@@ -133,7 +134,7 @@ def fixpieces(stem, masks_npy, spec):
             h0, C0 = np.arctan2(c_o[2], c_o[1]), np.hypot(c_o[1], c_o[2])
             h1, C1 = np.arctan2(c_sk[2], c_sk[1]), np.hypot(c_sk[1], c_sk[2])
             r, dh = C1 / max(C0, 1e-3), h1 - h0
-            if C0 > 4:
+            if C0 > 4 and it.get('mode') != 'shift':
                 cs, sn = np.cos(dh), np.sin(dh)
                 na = (L[..., 1] * cs - L[..., 2] * sn) * r
                 nb = (L[..., 1] * sn + L[..., 2] * cs) * r
