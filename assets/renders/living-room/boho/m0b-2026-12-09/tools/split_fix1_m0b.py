@@ -29,6 +29,10 @@ for k in ('sconce-L', 'sconce-R', 'wall-decor', 'planter', 'basket', 'waffle', '
 mm['waffle'] &= 1 - mm['table-only']; mm['waffle'] &= 1 - (mm['rust'] | mm['olive'] | mm['cream'] | mm['pecan'])
 for k in ('rust', 'olive', 'cream'): mm[k] &= 1 - mm['table-only']
 mm['pendant'] |= mk(ids == 53) & mk(dil(mk(ids == 53), 2))
+cold = mk(cv2.imread(f'{S3}/masks/candles.png', 0) > 127); Zt = mk(cv2.imread(f'{S5}/masks/Z-fix1.png', 0) > 127); oth = np.zeros((H, W), np.uint8)
+for k in mm:
+    if k not in ('fixed', 'table-only'): oth |= mm[k]
+mm['fixed'] |= mk((Zt | dil(cold, 8)) & (1 - oth))   # fix1: the empty table and the old candle place belong to the fixed layer (the base must not show through)
 LAY = [  # slot, key in PID, z, masks, public
  ('curtains', 'curtains', 10, ['curtains'], True), ('framed-art', 'art', 12, ['frames'], False), ('accent-sconces', 'sconce', 12, ['sconce-L', 'sconce-R'], True),
  ('wall-decor', 'decor', 12, ['wall-decor'], True), ('rug', 'rug', 20, ['rug'], True), ('planter', 'planter', 32, ['planter'], True),
@@ -162,6 +166,10 @@ zone = dil(RU, 40); d12 = np.abs(intf['r1'].astype(int) - intf['r2'].astype(int)
 dh = np.abs(intf['r1'].astype(np.int16) - Hg.astype(np.int16)).mean(2); nm = (zone == 0) & (excl == 0)
 chk = dict(rnd2_max_diff_outside_union40=[int(d12[zone == 0].max()), int(d13[zone == 0].max())], stack_vs_hero_mean=round(float(dh[nm].mean()), 2), stack_vs_hero_p99=round(float(np.percentile(dh[nm], 99)), 1),
            light_px_clip=int(sum((Lq >= 247).sum() for Lq in lights.values())), alloc_baked_mean=round(float((1 - alloc).mean()), 3))
+cov = np.zeros((H, W), np.float32)
+for sl, p, z, pb, g, s_ in final:
+    if sl != 'table-runner' or p == PID['r1']: cov = np.maximum(cov, g[..., 3].astype(np.float32) / 255)
+chk['uncovered_px_table_zone'] = int(((cov < .5) & (mk(dil(mm['table-only'], 6) | dil(cold, 8) | Zt) > 0)).sum())
 cv2.imwrite(f'{S5}/diff-vs-hero.png', np.clip(cv2.resize(dh, (1360, 765)) * 6, 0, 255).astype(np.uint8))
 np.save(f'{S5}/group-masks.npy', np.stack([partm[s] for s, *_ in zs]).astype(np.uint8))
 json.dump(dict(layers=man, lights=[dict(product=LP[k], light=f'light/{LP[k]}.png', z=90, blend='screen x (1 - every alpha)') for k in lights], checks=chk), open(f'{S5}/split-part.json', 'w'), indent=1)
