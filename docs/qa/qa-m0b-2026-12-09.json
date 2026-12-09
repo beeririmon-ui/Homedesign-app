@@ -1,0 +1,23 @@
+{
+ "scope": "M0-B boho living-room hero, before owner approval 3",
+ "date": "2026-12-09",
+ "overall": "FAIL (2 blockers, both fixed by the same 400 edit plus a code fix for the sheet)",
+ "numeric": {
+  "RND2": "pass: r1 vs r2 and r1 vs r3 max diff 0 outside the runner zone (independent recompose from repo layers, shadows, lights; public default matches the delivered frame, mean 0.37)",
+  "pix": "pass: 35 runs (pixcheck + pix3, layers x1/x3 + raw returns hb, e1, e2, pendant, runner-v3, plate2), 0 flagged, 0 errors. runner-v2-r1 skipped (coffee card has no SKU folder)",
+  "pix_not_checkable": ["curtains","framed-art","sconce","wall-decor","planter","sofa-cover","basket","candle-holders","tassel cushion","macrame runner","coffee runner"],
+  "sizes": "pass: tray 200px (card 195.5, +2%), bowl 167px (card 162.9, +2.5%), at alpha>127; within tolerance",
+  "Lab": "pass with notes: frame L p99 92.6, p99.9 94.1, 0.02% >96; shade wall median 82 (limit 82-top), left wedge median 86 (<90 sun target, stripes mixed), black point p1 11 / p0.1 4.6; bowl dark wood median 17 but sits in shade (the L>=25 rule is lit side), tray p50 33"
+ },
+ "findings": [
+  {"id":"M0B-B1","sev":"blocking","verdict":"FAIL","what":"Default frame (runner v1) at x2: smeared horizontal planks, misaligned slat steps right of the runner (~x1390-1480 in 2720 space), grey remnant patch and ghost fringe left of the runner on the table end. Contradicts handoff claim that v1 is clean. Also runner clearance to candles ~0-2 cm.","fix":"1 correction edit (var2) 'hero table without runner' on the plate-2 table, then re-split; move runner +4.5 cm (dx 52 px). Cost ~400 of 1,840 left."},
+  {"id":"M0B-B2","sev":"blocking","verdict":"FAIL","what":"owner-sheet-m0b.jpg: all Hebrew captions are visually reversed (RTL not shaped), so the owner reads gibberish.","fix":"code: reorder with python-bidi/arabic-reshaper or render the captions as HTML; regenerate sheet. 0 tokens."},
+  {"id":"M0B-B3","sev":"blocking-for-wheel","verdict":"FAIL (held)","what":"Runner v2/v3 show ghost remnants at x1-x2 (qa-sheet cols 3-4). Held out of the repo, but manifest-m0b-split.json lists them and the files are missing (broken references).","fix":"same 400 edit as B1, re-split v2/v3, then regenerate manifest. 0 extra."},
+  {"id":"M0B-L1","sev":"low","verdict":"backlog","what":"Pix not run on 11 cards (no SKU folders). Fetch photos (0 tokens), rerun tools/pix_m0b.py."},
+  {"id":"M0B-L2","sev":"low","verdict":"backlog","what":"Curtains/blinds baked in the base; layer equals base. OK as a single option, not a wheel."},
+  {"id":"M0B-L3","sev":"low","verdict":"backlog","what":"High-key grade: left wall wedge median L86 below sun 90-94; shade wall at the 82 top. Not visible as an error."},
+  {"id":"M0B-L4","sev":"low","verdict":"backlog","what":"Planter leaf tips thin at x2; pendant fill seam at x2.2; caramel runner stretched x1.27 (shadow stretched too); window view has magenta geraniums; manifest.json not updated."},
+  {"id":"M0B-I1","sev":"info","verdict":"accepted","what":"Plate sun-ring metric by eye accepted; pendant 'not yet for sale' (FB54) and rug 'soon' are as designed; runner v2/v3 hold as known."}
+ ],
+ "blockers_fix_cost": "one 400 edit (B1+B3) + 0-token code for B2; total 400 within the 1,840 left"
+}
