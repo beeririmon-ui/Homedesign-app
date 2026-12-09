@@ -23,6 +23,15 @@ const walk = (d: string): void => {
     else if (e.name.endsWith('.json')) cardFiles.set(e.name.slice(0, -5), join(d, e.name));
 };
 walk(repoPath('data/products'));
+// MOCK22: a card is its `id` too where its file is named otherwise (zendrop-2814530.json is the D2 jars' card)
+for (const [name, f] of [...cardFiles]) {
+  try {
+    const id = read<{ id?: unknown }>(f).id;
+    if (typeof id === 'string' && id !== name && !cardFiles.has(id)) cardFiles.set(id, f);
+  } catch {
+    // a card being written: by its file's name only
+  }
+}
 /** a card's options; a card being written (unreadable for the moment) has none here */
 const optionsOf = (id: string): ItemCardOptions | undefined => {
   const f = cardFiles.get(id);

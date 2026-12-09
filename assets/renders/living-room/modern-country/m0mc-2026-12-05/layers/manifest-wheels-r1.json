@@ -1,0 +1,80 @@
+{
+ "frame": "M0-MC",
+ "base_manifest": "manifest.json",
+ "wheels": {
+  "cushions": {
+   "slot": "cushions",
+   "z": 55,
+   "shadow_z": 54,
+   "default": "set-A",
+   "order": [
+    "set-A",
+    "set-C"
+   ],
+   "sets": {
+    "set-A": {
+     "default": true,
+     "layer": "layers/cushions/set-A.png",
+     "shadow": "shadows/cushions/set-A.png",
+     "source": "the frame's own default layer (unchanged)",
+     "products": [
+      {
+       "card_id": "cushions-aliexpress-farmhouse-floral-pillow-covers-166217",
+       "sku": "12000059675354795",
+       "role": "the floral pair (colour 2, 45x45)"
+      },
+      {
+       "card_id": "cushions-cj-knitted-chenille-bean-green",
+       "sku": "CJYD282217009IR",
+       "role": "centre, 45x45 cover"
+      },
+      {
+       "card_id": "sofa-cover-cj-cotton-muslin-fringe",
+       "sku": "CJYD205807538LO",
+       "role": "the throw on the armchair (Flax 150x200)"
+      }
+     ],
+     "studio": null,
+     "note": "the studio still failed the unit gate twice (flux r1, nano r2): backlog"
+    },
+    "set-C": {
+     "default": false,
+     "layer": "layers/cushions/set-C.png",
+     "shadow": "shadows/cushions/set-C.png",
+     "source": "nano-banana-2 2K in-room edit of the hero (text only), graded and cut in code (tools/slot_m0mc.py)",
+     "products": [
+      {
+       "card_id": "cushions-aliexpress-farmhouse-floral-pillow-covers-166217",
+       "sku": "12000059675354795",
+       "role": "the floral pair (same pixels as A)"
+      },
+      {
+       "card_id": "cushions-cj-wide-wale-corduroy",
+       "sku": "CJZT225803414NM",
+       "role": "centre, 30x50 lumbar cover, grass green (muted sage)"
+      },
+      {
+       "card_id": "bedspread-cj-muslin-blanket-beige-150x200",
+       "sku": "CJCS235508402BY",
+       "role": "the blanket on the armchair (beige, hemmed)"
+      }
+     ],
+     "rnd2": {
+      "outside_zone_px": 0,
+      "zone_px": 300264
+     },
+     "studio": null,
+     "prompt_record": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-run.json",
+     "note": "the studio still failed the unit gate twice: backlog"
+    }
+   },
+   "dropped": [
+    {
+     "set": "set-B",
+     "why": "the white waffle blanket CJZW275832201AZ has no price row (held at 239 above the market, data/economics/products.json 2026-12-09); brief ch. 7 / 13.3: a wheel of 2, no edit and no still spent"
+    }
+   ],
+   "status": "not QA'd; HD_PUBLIC=0 only; the wheel waits for its studio stills"
+  }
+ }
+}

@@ -1,0 +1,168 @@
+{
+  "note": "MOCK22 (2026-12-09, FB59: the owner's \"Approved, put it on the site\" for the Japandi kitchen and dining room): D1-J, the dining view, the room's rest frame (D2-J, the kitchen wall, is tools/tour/dining-d2.japandi.json, the same pattern as the warm-modern D1 and D2). The render folder assets/renders/dining/japandi/dj-2026-12-05/, final round fix3: layers/manifest-fix3.json (its frames nested: `manifest_frame`) and layers/manifest-wheels-fix3.json (the centerpiece vase, three options, each with our studio still: the meiping's own, the tapered Black L's (the warm-modern centerpiece still, the same SKU) and the coarse-sand Tall's (the work room's shelf-vase still, the same SKU)). QA: docs/qa/qa-dj-2026-12-05.json, qa-dj-fix1-2026-12-08.json, qa-dj-fix2-2026-12-08.json and qa-dj-fix3-2026-12-08.json; their `conditions_before_site` that are code: the branch (vase-sprig) enters and leaves with the vase (`reveal_with`: it never floats over an empty runner; the three vases share it), and the pears with their bowl; the empty room is the unlit plate (`empty_plate`: D1 fix1); the paper stand's slot is empty (no layer); the table, the chairs and the bench (one fixed layer), the pears and the branch are not sold (`fixed`: no mark, not counted); the two rugs are FB43 stand-ins (`sale` \"soon\": no price, no cart, their /soon/ page). DJ-M1 is closed (fix2, fix3), so the furniture and the runner enter apart; the furniture enters nearest (its bench's depth), before what stands on it. The gate (`stack`): the folder's own compose (tools/split_dj.py) gives default-frame-d1j-fix3.png, the approved public frame, to the value. The camera is the manifest's (24 mm, D1-J: yaw -56, a proposal until registration); the depths are the clay's plan points (clay/clay-dj.json) along this camera's axis, not the shared slots' (another house, DIR2). The layers name their cards alone, so the SKU the room shows is named here (`variants`: the runner in dark grey, the bench pad in rice gray, the vase option in Black L): their stills, their pages' `?v=` and their prices are those SKUs' (Black L ₪209, as QA's fb43 line says). Prices are data/economics/products.json's (FB55 for the holders, the pad, the bowl, the stone lamp and the towels); a card without a row reads \"עוד לא במכירה\". No depth map yet (the page's fallback, as M0-J). Pinned by content (tools/tour/dining.japandi.pin.json). Behind HD_PUBLIC=0.",
+  "room": "dining",
+  "group": "dining",
+  "frame_he": "פינת האוכל",
+  "style": "japandi",
+  "name_he": "מטבח",
+  "layers": "assets/renders/dining/japandi/dj-2026-12-05",
+  "manifest": "layers/manifest-fix3.json",
+  "manifest_frame": "D1-J",
+  "wheel_manifests": ["layers/manifest-wheels-fix3.json"],
+  "truth": "default-frame-d1j-fix3.png",
+  "gate": {
+    "kind": "stack",
+    "module": "tools/split_dj.py"
+  },
+  "plate": "plate-D1J-fix1.png",
+  "empty_plate": "plate-D1J-unlit-fix1.png",
+  "still": "default-frame-d1j-fix3.png",
+  "plan": "docs/house-plan.json",
+  "camera": "D1-J",
+  "camera_from_manifest": true,
+  "plan_depth": false,
+  "room_plan": "kitchen-dining",
+  "styles": false,
+  "pin": "tools/tour/dining.japandi.pin.json",
+  "slots_file": "data/slots/dining-room.json",
+  "sample": "centerpiece-vase",
+  "light_pages": "lossy",
+  "names": "slot-when-provisional",
+  "variants": {
+    "table-runner-aliexpress-french-linen-stonewash-40x140": "table-runner-aliexpress-french-linen-stonewash-40x140-dark-grey",
+    "bench-pad-aliexpress-linen-look-box-cushion-130x35x5": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-10-rice-gray",
+    "vase-cj-matte-frosted-tapered-28": "vase-cj-matte-frosted-tapered-28-black-l"
+  },
+  "slots": {
+    "dining-rug": {
+      "card": null,
+      "kind": "floor",
+      "depth_m": 1.6,
+      "name_he": "שטיח",
+      "anchors": [[0.48, 0.165]],
+      "sale": "soon",
+      "sale_he": "בקרוב",
+      "sale_why_he": "ממבחר החנויות השותפות"
+    },
+    "kitchen-runner": {
+      "card": null,
+      "kind": "floor",
+      "depth_m": 3.71,
+      "name_he": "שטיח ראנר במטבח",
+      "sale": "soon",
+      "sale_he": "בקרוב",
+      "sale_why_he": "ממבחר החנויות השותפות"
+    },
+    "curtains": {
+      "card": "curtains-aliexpress-linen-blend-s-fold-180502",
+      "kind": "wall",
+      "depth_m": 3.61,
+      "name_he": "וילון",
+      "anchors": [[0.5, 0.42]]
+    },
+    "open-shelf-ceramics": {
+      "card": "vase-cj-matte-moon-jar-white",
+      "kind": "surface",
+      "depth_m": 4.84,
+      "name_he": "כד ירח על המדף"
+    },
+    "kitchen-sconce": {
+      "card": "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468",
+      "kind": "wall",
+      "depth_m": 4.95
+    },
+    "cutting-boards": {
+      "card": "cutting-boards-cj-black-walnut-paddle-pair-39-34",
+      "kind": "surface",
+      "depth_m": 4.6
+    },
+    "sink-tray": {
+      "card": "key-tray-cj-black-walnut-tray-20x13",
+      "kind": "surface",
+      "depth_m": 4.7,
+      "name_he": "מגש אגוז ליד הכיור",
+      "anchors": [[0.9, 0.55]]
+    },
+    "condiment-cruet": {
+      "card": "condiment-set-cj-kiln-stoneware-oil-cruet-trio",
+      "kind": "surface",
+      "depth_m": 3.98,
+      "name_he": "בקבוק שמן"
+    },
+    "condiment-mills": {
+      "card": "condiment-set-cj-rubberwood-mill-pair-6in",
+      "kind": "surface",
+      "depth_m": 3.92,
+      "name_he": "מטחנות מלח ופלפל"
+    },
+    "sink-dispenser": {
+      "card": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle",
+      "kind": "surface",
+      "depth_m": 4.745,
+      "name_he": "מתקן סבון ליד הכיור",
+      "anchors": [[0.5, 0.35]]
+    },
+    "bowl": {
+      "card": "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23",
+      "kind": "surface",
+      "depth_m": 3.65,
+      "name_he": "קערה"
+    },
+    "bowl-pears": {
+      "card": null,
+      "kind": "surface",
+      "depth_m": 3.66,
+      "fixed": true,
+      "name_he": "אגסים בקערה",
+      "reveal_with": "bowl"
+    },
+    "fixed-furniture": {
+      "card": null,
+      "kind": "floor",
+      "depth_m": 2.2,
+      "fixed": true,
+      "name_he": "שולחן, כיסאות וספסל"
+    },
+    "table-runner": {
+      "card": "table-runner-aliexpress-french-linen-stonewash-40x140",
+      "kind": "surface",
+      "depth_m": 2.695,
+      "anchors": [[0.8, 0.18]]
+    },
+    "centerpiece-vase": {
+      "card": "vase-cj-white-plum-hand-thrown",
+      "kind": "surface",
+      "depth_m": 2.72
+    },
+    "candle-holders": {
+      "card": "candle-holders-aliexpress-black-lava-stone-candle-holders",
+      "kind": "surface",
+      "depth_m": 2.42,
+      "name_he": "פמוטים (זוג)",
+      "anchors": [[0.21, 0.65]]
+    },
+    "vase-sprig": {
+      "card": null,
+      "kind": "surface",
+      "depth_m": 2.73,
+      "fixed": true,
+      "name_he": "ענף זית באגרטל",
+      "reveal_with": "centerpiece-vase"
+    },
+    "bench-pad": {
+      "card": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5",
+      "kind": "surface",
+      "depth_m": 2.233
+    },
+    "dining-pendant": {
+      "card": "ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair",
+      "kind": "hang",
+      "depth_m": 2.69,
+      "name_he": "זוג מנורות תלויות מעל השולחן",
+      "anchors": [
+        [0.567, 0.665],
+        [0.881, 0.75]
+      ]
+    }
+  }
+}

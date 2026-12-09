@@ -1,0 +1,30 @@
+{
+  "note": "MOCK22 (2026-12-09, FB59): the products the tour shows and does not sell now, by card, in every frame and style that shows them. Read by tools/make-tour-room.ts: `unsold` reads \"עוד לא במכירה\" (no price, no product page, FB56's one state); `soon` is FB43's placeholder (\"בקרוב, ממבחר החנויות השותפות\", no price, no cart, its /soon/ page), on that option only. The shop's record of a held card is not read, so a price row added later does not put it on sale by itself: a line comes back by deleting it (the coordinator, when the owner's condition is met). A line no frame shows stops the build (tools/make-tour-rooms.ts). Prices are data/economics/products.json's and are not changed here.",
+  "cards": {
+    "pendant-cj-scalloped-pleated-bell": {
+      "state": "unsold",
+      "decision": "FB59",
+      "why": "the pleated pendant (the warm-modern D1 pendant wheel and the M0-W pendant wheel): ₪519 at 40% is above the market and the listing declares no CE (S2B); the owner: find another with CE at the market price, else lower ₪519 a little. Not for sale until then"
+    },
+    "coffee-table-idana-javorina-olia-natural": {
+      "state": "unsold",
+      "decision": "FB59 (FB12-T)",
+      "why": "an Israeli retailer's product (IDANA), M0-W: \"Replace them with our products\"; not for sale until our own replaces it"
+    },
+    "nightstand-objects-foxhome-hiba-ceramic-candle-500g-cream": {
+      "state": "unsold",
+      "decision": "FB59",
+      "why": "an Israeli retailer's product (Fox Home), W0's desk candle: \"Replace them with our products\"; not for sale until our own replaces it"
+    },
+    "rug-foxhome-connie-cotton-natural-160x240": {
+      "state": "soon",
+      "decision": "FB59 (FB43)",
+      "why": "an Israeli retailer's rug (Fox Home Connie), W0's rug wheel: the rugs are FB43's placeholders (\"בקרוב\"), as in the other rooms"
+    },
+    "rug-ikea-tidtabell-wool-beige-170x240": {
+      "state": "soon",
+      "decision": "FB59 (FB43)",
+      "why": "an Israeli retailer's rug (IKEA TIDTABELL), W0's rug wheel: the rugs are FB43's placeholders (\"בקרוב\"), as in the other rooms"
+    }
+  }
+}

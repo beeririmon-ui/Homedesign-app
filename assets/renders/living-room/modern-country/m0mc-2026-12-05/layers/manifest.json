@@ -1,0 +1,801 @@
+{
+ "id": "m0mc-living-room-modern-country",
+ "room": "living-room",
+ "style": "modern-country",
+ "frame": "M0-MC",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "base": "../plate-PMC.png",
+ "empty_state": "../plate-PMC.png (the same file: exposure A, the empty room, lesson 2)",
+ "camera": {
+  "position": [
+   0.1,
+   5.9,
+   1.1
+  ],
+  "lens_mm": 35,
+  "sensor_mm": [
+   36,
+   20.25
+  ],
+  "aspect": "16:9",
+  "tilt": 0,
+  "yaw": 0,
+  "u0": 0.5,
+  "v0": 0.56,
+  "canvas": [
+   2720,
+   1530
+  ],
+  "moved_from_start": {
+   "start": [
+    0.1,
+    5.75
+   ],
+   "dy": 0.15,
+   "why": "from Y 5.75 the full table (v 0.874 at v0 0.57) and the 4% beam band cannot both hold; at Y 5.90 / v0 0.56 all eight targets hold. Inside the brief box (Y 5.45-5.90), under 0.30"
+  }
+ },
+ "compose": "../plate-PMC.png; per row in z order: shadow (multiply, at shadow_z), then the layer (straight alpha); lights (screen, z 90) times (1 - every alpha)",
+ "status": "not QA'd; HD_PUBLIC=0 only",
+ "brief": "briefs/scene-modern-country-living-room-2026-12-05.md (ch. 0-13)",
+ "grade": {
+  "tool": "tools/split_m0mc.py (CURVE)",
+  "L_curve": [
+   [
+    0,
+    9
+   ],
+   [
+    5,
+    13
+   ],
+   [
+    12,
+    18.5
+   ],
+   [
+    25,
+    30
+   ],
+   [
+    40,
+    45
+   ],
+   [
+    55,
+    59.5
+   ],
+   [
+    61,
+    65.5
+   ],
+   [
+    70,
+    76
+   ],
+   [
+    77,
+    82
+   ],
+   [
+    83,
+    87
+   ],
+   [
+    90,
+    92.5
+   ],
+   [
+    100,
+    100
+   ]
+  ],
+  "note": "one L* curve on the hero and the plate alike; a*, b* kept"
+ },
+ "layers": [
+  {
+   "slot": "curtains",
+   "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "z": 10,
+   "public": true,
+   "layer": "layers/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "alpha_px": 251005,
+   "alpha_255_px": 238831,
+   "shadow": "shadows/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "shadow_z": 9,
+   "shadow_px": 1239,
+   "bbox_px": [
+    1673,
+    129,
+    2425,
+    1375
+   ],
+   "L_star": {
+    "mean": 72.3,
+    "p05": 43.9,
+    "p95": 92.2
+   },
+   "rnd2_outside_zone_px": 0,
+   "size_vs_clay": {
+    "clay_bbox": [
+     1675,
+     124,
+     2420,
+     1364
+    ],
+    "w": 0.01,
+    "h": 0.005
+   },
+   "sold": "yes: 299 the pair (SKU Pull Pleated Tape 132x270, ch. 4)",
+   "default": true,
+   "source": "hero-HMC (seedream H-MC r1 with E1 table, E2 textiles, E3 wall pasted by zone; the lamps code-scaled, prescale_m0mc.py)",
+   "sha256": "8f4adce276b160bc737fc5abe559272dc8e6de97edf8b1d8818e78b931d20d65"
+  },
+  {
+   "slot": "framed-art",
+   "product": "framed-art-aliexpress-misty-landscape-386242-work",
+   "z": 12,
+   "public": false,
+   "layer": "layers/framed-art/framed-art-aliexpress-misty-landscape-386242-work.png",
+   "alpha_px": 175566,
+   "alpha_255_px": 168076,
+   "shadow": "shadows/framed-art/framed-art-aliexpress-misty-landscape-386242-work.png",
+   "shadow_z": 11,
+   "shadow_px": 13115,
+   "bbox_px": [
+    797,
+    553,
+    1470,
+    818
+   ],
+   "L_star": {
+    "mean": 65.2,
+    "p05": 20.8,
+    "p95": 83.1
+   },
+   "size_vs_clay": {
+    "clay_bbox": [
+     802,
+     569,
+     1468,
+     812
+    ],
+    "w": 0.01,
+    "h": 0.089
+   },
+   "sold": "conditional PR1: internal view only",
+   "default": true,
+   "source": "hero-HMC (seedream H-MC r1 with E1 table, E2 textiles, E3 wall pasted by zone; the lamps code-scaled, prescale_m0mc.py)",
+   "sha256": "cc88ef0f6e526f611f553b5b40b975e4f9e73e315864ecfd829d65c7d2554a72"
+  },
+  {
+   "slot": "accent-sconces",
+   "product": "bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696",
+   "z": 12,
+   "public": true,
+   "layer": "layers/accent-sconces/bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696.png",
+   "alpha_px": 11308,
+   "alpha_255_px": 8465,
+   "shadow": "shadows/accent-sconces/bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696.png",
+   "shadow_z": 11,
+   "shadow_px": 5272,
+   "bbox_px": [
+    639,
+    569,
+    1613,
+    673
+   ],
+   "L_star": {
+    "mean": 74.3,
+    "p05": 47.5,
+    "p95": 93.7
+   },
+   "rnd2_outside_zone_px": 0,
+   "size_vs_clay": {
+    "clay_bbox": [
+     664,
+     583,
+     1620,
+     678
+    ],
+    "w": 0.018,
+    "h": 0.088
+   },
+   "sold": "yes (h.11): 549 the pair; polished brass, a documented exception (13.2)",
+   "default": true,
+   "source": "hero-HMC (seedream H-MC r1 with E1 table, E2 textiles, E3 wall pasted by zone; the lamps code-scaled, prescale_m0mc.py)",
+   "sha256": "d39330243bfbca931273a85f074a0e648feb1a6ba8acfcff0d03fbe43697d879"
+  },
+  {
+   "slot": "wall-decor",
+   "product": "wall-decor-cj-braided-corn-husk-round-40",
+   "z": 12,
+   "public": true,
+   "layer": "layers/wall-decor/wall-decor-cj-braided-corn-husk-round-40.png",
+   "alpha_px": 32138,
+   "alpha_255_px": 29186,
+   "shadow": "shadows/wall-decor/wall-decor-cj-braided-corn-husk-round-40.png",
+   "shadow_z": 11,
+   "shadow_px": 5856,
+   "bbox_px": [
+    363,
+    356,
+    565,
+    552
+   ],
+   "L_star": {
+    "mean": 75.2,
+    "p05": 54.9,
+    "p95": 86.7
+   },
+   "rnd2_outside_zone_px": 0,
+   "size_vs_clay": {
+    "clay_bbox": [
+     362,
+     362,
+     542,
+     542
+    ],
+    "w": 0.125,
+    "h": 0.091
+   },
+   "sold": "yes, to price: 89",
+   "default": true,
+   "source": "hero-HMC (seedream H-MC r1 with E1 table, E2 textiles, E3 wall pasted by zone; the lamps code-scaled, prescale_m0mc.py)",
+   "sha256": "e030266c4fb1acb9a319b7b94ad8fe25d65fc51000a3d12d5c15705bcd180624"
+  },
+  {
+   "slot": "picture-lights",
+   "product": "picture-lights-aliexpress-seediq-gold-rechargeable-40-701741",
+   "z": 13,
+   "public": false,
+   "layer": "layers/picture-lights/picture-lights-aliexpress-seediq-gold-rechargeable-40-701741.png",
+   "alpha_px": 9741,
+   "alpha_255_px": 6234,
+   "shadow": "shadows/picture-lights/picture-lights-aliexpress-seediq-gold-rechargeable-40-701741.png",
+   "shadow_z": 12,
+   "shadow_px": 2147,
+   "bbox_px": [
+    1024,
+    491,
+    1236,
+    570
+   ],
+   "L_star": {
+    "mean": 57.4,
+    "p05": 27.8,
+    "p95": 81.2
+   },
+   "size_vs_clay": {
+    "clay_bbox": [
+     1040,
+     515,
+     1224,
+     543
+    ],
+    "w": 0.152,
+    "h": 1.792
+   },
+   "sold": "yes (FB51): 329; internal view only with the trio",
+   "default": true,
+   "source": "hero-HMC (seedream H-MC r1 with E1 table, E2 textiles, E3 wall pasted by zone; the lamps code-scaled, prescale_m0mc.py)",
+   "sha256": "5f5c4e16daa1f34a3c266a0f3f377b5103ba69ab658096133704d801be44442a"
+  },
+  {
+   "slot": "vase",
+   "product": "vase-cj-whitewashed-terracotta-amphora-28",
+   "z": 16,
+   "public": true,
+   "layer": "layers/vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+   "alpha_px": 50561,
+   "alpha_255_px": 45845,
+   "shadow": "shadows/vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+   "shadow_z": 15,
+   "shadow_px": 0,
+   "bbox_px": [
+    1851,
+    629,
+    2070,
+    882
+   ],
+   "L_star": {
+    "mean": 72.2,
+    "p05": 38.4,
+    "p95": 91.4
+   },
+   "rnd2_outside_zone_px": 0,
+   "size_vs_clay": {
+    "clay_bbox": [
+     1809,
+     563,
+     2002,
+     857
+    ],
+    "w": 0.134,
+    "h": -0.139
+   },
+   "sold": "yes, to price (h.11): 229",
+   "default": true,
+   "source": "hero-HMC (seedream H-MC r1 with E1 table, E2 textiles, E3 wall pasted by zone; the lamps code-scaled, prescale_m0mc.py)",
+   "sha256": "3b03c6fd6fb3c0ba6976bac3dc693e6b0bcace7d429911cb0b5ed0d83383a47e"
+  },
+  {
+   "slot": "rug",
+   "product": "rug-placeholder-m0mc-faded-oriental-blue-grey",
+   "z": 20,
+   "public": true,
+   "layer": "layers/rug/rug-placeholder-m0mc-faded-oriental-blue-grey.png",
+   "alpha_px": 167822,
+   "alpha_255_px": 159478,
+   "bbox_px": [
+    300,
+    1418,
+    2049,
+    1529
+   ],
+   "L_star": {
+    "mean": 54.4,
+    "p05": 25.9,
+    "p95": 82.4
+   },
+   "rnd2_outside_zone_px": 0,
+   "sold": "coming soon (FB43): a text placeholder, no SKU",
+   "default": true,
+   "source": "hero-HMC (seedream H-MC r1 with E1 table, E2 textiles, E3 wall pasted by zone; the lamps code-scaled, prescale_m0mc.py)",
+   "sha256": "c05239d851d2efb52baf9dd9ed2062cfdf687b583ecf45101af2dc3d110a1b2f"
+  },
+  {
+   "slot": "floor-lamp",
+   "product": "floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated",
+   "z": 30,
+   "public": true,
+   "layer": "layers/floor-lamp/floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated.png",
+   "alpha_px": 67812,
+   "alpha_255_px": 57427,
+   "shadow": "shadows/floor-lamp/floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated.png",
+   "shadow_z": 29,
+   "shadow_px": 48101,
+   "bbox_px": [
+    296,
+    612,
+    520,
+    1403
+   ],
+   "L_star": {
+    "mean": 48.2,
+    "p05": 10.6,
+    "p95": 89.8
+   },
+   "rnd2_outside_zone_px": 0,
+   "size_vs_clay": {
+    "clay_bbox": [
+     301,
+     624,
+     502,
+     1392
+    ],
+    "w": 0.112,
+    "h": 0.029
+   },
+   "sold": "conditional (ch. 4.1): free China Post for 10 kg",
+   "default": true,
+   "source": "hero-HMC (seedream H-MC r1 with E1 table, E2 textiles, E3 wall pasted by zone; the lamps code-scaled, prescale_m0mc.py)",
+   "sha256": "23cd8f8d4bafeb71d2ee1281f7540363fdb6ce539d3cf4332f103af0084d9434"
+  },
+  {
+   "slot": "fixed-furniture",
+   "product": "fixed-furniture-m0mc-sofa-table-armchair",
+   "z": 40,
+   "public": true,
+   "layer": "layers/fixed-furniture/fixed-furniture-m0mc-sofa-table-armchair.png",
+   "alpha_px": 840358,
+   "alpha_255_px": 808524,
+   "shadow": "shadows/fixed-furniture/fixed-furniture-m0mc-sofa-table-armchair.png",
+   "shadow_z": 39,
+   "shadow_px": 50077,
+   "bbox_px": [
+    461,
+    914,
+    2719,
+    1529
+   ],
+   "L_star": {
+    "mean": 59.1,
+    "p05": 23.1,
+    "p95": 92.5
+   },
+   "rnd2_outside_zone_px": 0,
+   "sold": "fixed (plan B): not sold, no hotspot",
+   "default": true,
+   "source": "hero-HMC; under the cover, cushions and table group the lit plate (no ghosts)",
+   "sha256": "3097ada206267729cbb88c0c040664066ec5c79500f5b4f5a90a0a2c00c202c6"
+  },
+  {
+   "slot": "sofa-cover",
+   "product": "throw-cj-cotton-waffle-ruffle-khaki-150x200",
+   "z": 50,
+   "public": true,
+   "layer": "layers/sofa-cover/throw-cj-cotton-waffle-ruffle-khaki-150x200.png",
+   "alpha_px": 195670,
+   "alpha_255_px": 178143,
+   "shadow": "shadows/sofa-cover/throw-cj-cotton-waffle-ruffle-khaki-150x200.png",
+   "shadow_z": 49,
+   "shadow_px": 2538,
+   "bbox_px": [
+    573,
+    936,
+    1678,
+    1360
+   ],
+   "L_star": {
+    "mean": 57.4,
+    "p05": 28.2,
+    "p95": 83.1
+   },
+   "rnd2_outside_zone_px": 0,
+   "sold": "yes (h.11): 149",
+   "default": true,
+   "source": "hero-HMC (seedream H-MC r1 with E1 table, E2 textiles, E3 wall pasted by zone; the lamps code-scaled, prescale_m0mc.py)",
+   "sha256": "66ac4a64ba61917923418c571263e6b06031cf7070dee16cc89733f4fcb00d67"
+  },
+  {
+   "slot": "cushions",
+   "product": "set-A",
+   "z": 55,
+   "public": true,
+   "layer": "layers/cushions/set-A.png",
+   "alpha_px": 329676,
+   "alpha_255_px": 302287,
+   "shadow": "shadows/cushions/set-A.png",
+   "shadow_z": 54,
+   "shadow_px": 7032,
+   "bbox_px": [
+    597,
+    892,
+    2702,
+    1504
+   ],
+   "L_star": {
+    "mean": 54.5,
+    "p05": 27.1,
+    "p95": 82.4
+   },
+   "rnd2_outside_zone_px": 0,
+   "sold": "set A: floral pair ...795 129, chenille 49, muslin Flax CJYD205807538LO 199",
+   "default": true,
+   "source": "hero-HMC (seedream H-MC r1 with E1 table, E2 textiles, E3 wall pasted by zone; the lamps code-scaled, prescale_m0mc.py)",
+   "sha256": "22fbba0c119dbe5c17cfd52c54f0c23146dd9cc14b76adc35737ee11f287466b"
+  },
+  {
+   "slot": "basket",
+   "product": "basket-zendrop-seagrass-belly-38x34",
+   "z": 60,
+   "public": true,
+   "layer": "layers/basket/basket-zendrop-seagrass-belly-38x34.png",
+   "alpha_px": 39834,
+   "alpha_255_px": 35853,
+   "shadow": "shadows/basket/basket-zendrop-seagrass-belly-38x34.png",
+   "shadow_z": 59,
+   "shadow_px": 16719,
+   "bbox_px": [
+    1989,
+    1173,
+    2206,
+    1402
+   ],
+   "L_star": {
+    "mean": 40.5,
+    "p05": 18.8,
+    "p95": 72.5
+   },
+   "rnd2_outside_zone_px": 0,
+   "size_vs_clay": {
+    "clay_bbox": [
+     1954,
+     1204,
+     2138,
+     1394
+    ],
+    "w": 0.182,
+    "h": 0.201
+   },
+   "sold": "yes: 109",
+   "default": true,
+   "source": "hero-HMC (seedream H-MC r1 with E1 table, E2 textiles, E3 wall pasted by zone; the lamps code-scaled, prescale_m0mc.py)",
+   "sha256": "a8ee55d265c7f77389754104fbcd2f62cbf60c8cccd034ee9abe4e18bdb56fd0"
+  },
+  {
+   "slot": "table-runner",
+   "product": "table-runner-aliexpress-french-linen-stonewash-40x140",
+   "z": 62,
+   "public": true,
+   "layer": "layers/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
+   "alpha_px": 85348,
+   "alpha_255_px": 80150,
+   "shadow": "shadows/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
+   "shadow_z": 61,
+   "shadow_px": 168,
+   "bbox_px": [
+    848,
+    1208,
+    1164,
+    1510
+   ],
+   "L_star": {
+    "mean": 47.7,
+    "p05": 29.0,
+    "p95": 78.8
+   },
+   "rnd2_outside_zone_px": 0,
+   "sold": "yes: 109 (SKU sage-green 12000044133070183)",
+   "default": true,
+   "source": "hero-HMC (seedream H-MC r1 with E1 table, E2 textiles, E3 wall pasted by zone; the lamps code-scaled, prescale_m0mc.py)",
+   "sha256": "4b29f30e5070c1e66e67d5aec7ccedc6d7ce29b9a7049be3c7e8b1e594459296"
+  },
+  {
+   "slot": "tray",
+   "product": "desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge",
+   "z": 63,
+   "public": true,
+   "layer": "layers/tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge.png",
+   "alpha_px": 19484,
+   "alpha_255_px": 16650,
+   "shadow": "shadows/tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge.png",
+   "shadow_z": 62,
+   "shadow_px": 0,
+   "bbox_px": [
+    1160,
+    1208,
+    1441,
+    1290
+   ],
+   "L_star": {
+    "mean": 57.6,
+    "p05": 20.8,
+    "p95": 86.3
+   },
+   "rnd2_outside_zone_px": 0,
+   "size_vs_clay": {
+    "clay_bbox": [
+     1237,
+     1245,
+     1382,
+     1280
+    ],
+    "w": 0.931,
+    "h": 1.343
+   },
+   "sold": "yes, to price (h.11): 109",
+   "default": true,
+   "source": "hero-HMC (seedream H-MC r1 with E1 table, E2 textiles, E3 wall pasted by zone; the lamps code-scaled, prescale_m0mc.py)",
+   "sha256": "f63648448cc44f3f39ef2d2d577a91e1f42156c9560a339447623fc3c52614be"
+  },
+  {
+   "slot": "bowl",
+   "product": "bowl-cj-speckled-ivory-wide-bowl-21",
+   "z": 65,
+   "public": true,
+   "layer": "layers/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png",
+   "alpha_px": 11911,
+   "alpha_255_px": 9798,
+   "shadow": "shadows/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png",
+   "shadow_z": 64,
+   "shadow_px": 0,
+   "bbox_px": [
+    1202,
+    1178,
+    1405,
+    1260
+   ],
+   "L_star": {
+    "mean": 70.0,
+    "p05": 43.5,
+    "p95": 91.8
+   },
+   "rnd2_outside_zone_px": 0,
+   "size_vs_clay": {
+    "clay_bbox": [
+     1242,
+     1217,
+     1377,
+     1266
+    ],
+    "w": 0.506,
+    "h": 0.667
+   },
+   "sold": "yes (h.11): 79",
+   "default": true,
+   "source": "hero-HMC (seedream H-MC r1 with E1 table, E2 textiles, E3 wall pasted by zone; the lamps code-scaled, prescale_m0mc.py)",
+   "sha256": "15bc6ba1ffb30927faba4fae43cb1f7d80f3b51206c52bdf43f2e8d1beab71a5"
+  },
+  {
+   "slot": "candle-holders",
+   "product": "candle-holders-cj-ceramic-chamberstick-beige-pair",
+   "z": 65,
+   "public": true,
+   "layer": "layers/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair.png",
+   "alpha_px": 18628,
+   "alpha_255_px": 10324,
+   "shadow": "shadows/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair.png",
+   "shadow_z": 64,
+   "shadow_px": 0,
+   "bbox_px": [
+    914,
+    1071,
+    1112,
+    1269
+   ],
+   "L_star": {
+    "mean": 69.2,
+    "p05": 39.2,
+    "p95": 92.9
+   },
+   "rnd2_outside_zone_px": 0,
+   "size_vs_clay": {
+    "clay_bbox": [
+     957,
+     1089,
+     1131,
+     1275
+    ],
+    "w": 0.141,
+    "h": 0.067
+   },
+   "sold": "yes, to price (h.11): 199 the pair",
+   "default": true,
+   "source": "hero-HMC (seedream H-MC r1 with E1 table, E2 textiles, E3 wall pasted by zone; the lamps code-scaled, prescale_m0mc.py)",
+   "sha256": "6c45ce05ed494ad0797b796322730da6cbecba6f0a47398fd28f43481864ff3f"
+  },
+  {
+   "slot": "pendant",
+   "product": "pendant-aliexpress-pleated-cone-shade-41",
+   "z": 80,
+   "public": true,
+   "layer": "layers/pendant/pendant-aliexpress-pleated-cone-shade-41.png",
+   "alpha_px": 22503,
+   "alpha_255_px": 18477,
+   "bbox_px": [
+    894,
+    0,
+    1161,
+    265
+   ],
+   "L_star": {
+    "mean": 82.4,
+    "p05": 71.4,
+    "p95": 89.4
+   },
+   "rnd2_outside_zone_px": 0,
+   "size_vs_clay": {
+    "clay_bbox": [
+     914,
+     -347,
+     1173,
+     283
+    ],
+    "w": 0.029,
+    "h": -0.58
+   },
+   "sold": "conditional (ch. 4.1): the E27 set (IKEA HAVSDJUP)",
+   "default": true,
+   "source": "hero-HMC (seedream H-MC r1 with E1 table, E2 textiles, E3 wall pasted by zone; the lamps code-scaled, prescale_m0mc.py)",
+   "sha256": "9145f2384a888527e3367cb74e8b3dd9632c98fe50e19f66a6ec1b8f2c8b087b"
+  }
+ ],
+ "light": [
+  {
+   "product": "floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated",
+   "light": "light/floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated.png",
+   "public": true,
+   "z": 90,
+   "blend": "screen x (1 - every alpha)"
+  },
+  {
+   "product": "pendant-aliexpress-pleated-cone-shade-41",
+   "light": "light/pendant-aliexpress-pleated-cone-shade-41.png",
+   "public": true,
+   "z": 90,
+   "blend": "screen x (1 - every alpha)"
+  },
+  {
+   "product": "bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696",
+   "light": "light/bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696.png",
+   "public": true,
+   "z": 90,
+   "blend": "screen x (1 - every alpha)"
+  },
+  {
+   "product": "picture-lights-aliexpress-seediq-gold-rechargeable-40-701741",
+   "light": "light/picture-lights-aliexpress-seediq-gold-rechargeable-40-701741.png",
+   "public": false,
+   "z": 90,
+   "blend": "screen x (1 - every alpha)"
+  },
+  {
+   "product": "candle-holders-cj-ceramic-chamberstick-beige-pair",
+   "light": "light/candle-holders-cj-ceramic-chamberstick-beige-pair.png",
+   "public": true,
+   "z": 90,
+   "blend": "screen x (1 - every alpha)"
+  }
+ ],
+ "public_off": [
+  "framed-art",
+  "picture-lights",
+  "light/picture-lights-aliexpress-seediq-gold-rechargeable-40-701741.png"
+ ],
+ "not_on_sale": [
+  "rug (coming soon)",
+  "fixed-furniture"
+ ],
+ "conditional": [
+  "floor-lamp (China Post 10 kg)",
+  "pendant (the E27 set)",
+  "framed-art (PR1)"
+ ],
+ "coming_soon": [
+  "rug"
+ ],
+ "empty_slots": [
+  "wall-sconce (M1-MC)",
+  "planter",
+  "magazine-holder",
+  "pouf"
+ ],
+ "fillers": [
+  "two cream taper candles (lit)",
+  "cow parsley in the vase"
+ ],
+ "refit": [
+  {
+   "slot": "pendant",
+   "how": "x0.80 about the shade top (tools/prescale_m0mc.py)",
+   "why": "E3 +26%, E4 (nano) re-enlarged to +16%"
+  },
+  {
+   "slot": "accent-sconces",
+   "how": "x0.74 about each plate",
+   "why": "E3/E4 drums +34% / +27%"
+  },
+  {
+   "slot": "floor-lamp",
+   "how": "shade x0.90 in width",
+   "why": "E3 +13%"
+  },
+  {
+   "slot": "curtains",
+   "how": "stacks narrowed to the rod ends X 0.80-1.00 / 2.20-2.40 (x0.50 / x0.65 wide), the right one stretched to the floor behind the armchair",
+   "why": "the hero drew a narrower window; on the plate base the stacks covered the glass (brief ch. 4: the frame, not the glass)"
+  }
+ ],
+ "refit_waiver": "requested from the designer (lesson 4): two nano edits (E3, E4) missed the lamp sizes; the code scale keeps them on the card at the clay",
+ "checks": {
+  "stack_vs_hero_mean": 4.76,
+  "stack_vs_hero_p99": 43.7,
+  "light_px_clip": 0,
+  "fixed_extra_px": 22856,
+  "base_fix_px": 3137,
+  "walnut_pole_L": {
+   "p50": 20.0,
+   "p95": 64.3
+  },
+  "shares": {
+   "L_lt12": 0.842,
+   "L_gt97": 0.026
+  }
+ },
+ "sale_counts": {
+  "public": 15,
+  "internal": 17,
+  "plus": "the rug placeholder (coming soon)"
+ }
+}

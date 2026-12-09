@@ -18,7 +18,7 @@ import { navigate } from '../router';
 import { SHARE } from '../share';
 import { MEDIA_BASE } from '../media';
 import { NotFound } from './NotFound';
-import { ROOMS, GROUP_HE, cardFileUrl, groupOf, type RoomId, type TourData } from '../tour/data';
+import { ROOMS, GROUP_HE, cardFileUrl, groupOf, saleOf, type RoomId, type TourData } from '../tour/data';
 import { outside } from '../tour/pictures';
 import { LEGS } from '../tour/route';
 import { leaveTour, tourTicket } from '../tour/back';
@@ -40,7 +40,8 @@ export function Soon({ room, slot, pos }: { room: string; slot: string; pos: num
   const d = (ROOMS as Record<string, TourData | undefined>)[room];
   const s = d?.slots.find((x) => x.id === slot && !x.fixed);
   const o = s?.options[pos - 1];
-  const soon = !!s && (s.sale?.state === 'soon' || fixture());
+  // MOCK22 (FB59): the option's own placeholder line (W0's retailers' rugs), else its slot's
+  const soon = !!s && (saleOf(s, o)?.state === 'soon' || fixture());
   useEffect(() => {
     document.querySelector<HTMLElement>('#soon-title')?.focus({ preventScroll: true });
   }, [room, slot, pos]);

@@ -90,6 +90,9 @@ export type TourOption = {
   /** MOCK12 (FB29): the room cuts this option's `card` (an occluder over it, "occluded", or the frame's edge, "frame"):
    *  until it has a studio picture, outside the room it is named, never shown cut */
   cut?: 'occluded' | 'frame';
+  /** MOCK22 (FB59, tools/tour/holds.json): this option alone is the studio's placeholder (W0's Israeli retailers' rugs,
+   *  "בקרוב" as FB43's), where its slot's other options are not; the slot's own `sale` holds every option */
+  sale?: SaleHold;
 };
 export type TourSlot = {
   id: string;
@@ -352,17 +355,23 @@ export function roomHeld(group: GroupId, style: string = TOUR_STYLE_ID): number 
   const held = new Set<string>();
   // MOCK20: a placeholder of the studio's ("soon", FB43) waits for no standard: it is counted by roomSoon
   for (const f of framesIn(style, group))
-    for (const s of ROOMS[f].slots) if (!s.fixed && s.sale && s.sale.state !== 'soon') held.add(s.count_key ?? `${f}:${s.id}`);
+    for (const s of ROOMS[f].slots) {
+      const sale = saleOf(s);
+      if (!s.fixed && sale && sale.state !== 'soon') held.add(s.count_key ?? `${f}:${s.id}`);
+    }
   return held.size;
 }
 /** MOCK20 (FB43): how many of a room's products are the studio's placeholders ("בקרוב", the new living rooms' rug) */
 export function roomSoon(group: GroupId, style: string = TOUR_STYLE_ID): number {
   const soon = new Set<string>();
-  for (const f of framesIn(style, group)) for (const s of ROOMS[f].slots) if (!s.fixed && s.sale?.state === 'soon') soon.add(s.count_key ?? `${f}:${s.id}`);
+  for (const f of framesIn(style, group)) for (const s of ROOMS[f].slots) if (!s.fixed && saleOf(s)?.state === 'soon') soon.add(s.count_key ?? `${f}:${s.id}`);
   return soon.size;
 }
+/** MOCK22 (FB59): what holds an option: its own placeholder line (`o.sale`), else its slot's (MOCK6's safety rule, FB43's
+ *  placeholder); without an option, the slot's at rest (its first option's) */
+export const saleOf = (s: TourSlot, o: TourOption | undefined = s.options[0]): SaleHold | null => o?.sale ?? s.sale ?? null;
 /** MOCK6: what the visitor reads in a product's price place: the safety rule's line first, else the price's */
-export const saleLine = (s: TourSlot): string | null => s.sale?.label_he ?? null;
+export const saleLine = (s: TourSlot, o?: TourOption): string | null => saleOf(s, o)?.label_he ?? null;
 /**
  * MOCK6: the options the engine loads behind a room at rest (the skeleton: variants load in the background once the
  * room is shown). A wheel of many options is never loaded ahead: its options' patches load one at a time, when chosen.

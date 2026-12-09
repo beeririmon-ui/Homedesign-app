@@ -75,6 +75,8 @@ type TourFileShape = {
       price_agorot?: number | null;
       available?: boolean;
       studio?: { src: string; sprite?: number[]; sheet?: number[] } | null;
+      /** MOCK22 (FB59): the option's own placeholder line */
+      sale?: { state: string } | null;
     }[];
   }[];
 };
@@ -150,11 +152,13 @@ for (const id of cfg.order) {
     const key = o.product_id ?? `${liveId}:${sl.id}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    const priced = !sl.sale && !!o.price_agorot && !!o.available;
+    // MOCK22 (FB59): an option's own placeholder line (tools/tour/holds.json), else its slot's
+    const sale = o.sale ?? sl.sale;
+    const priced = !sale && !!o.price_agorot && !!o.available;
     look.push({
       name_he: o.name_he ?? sl.name_he,
       price_he: priced ? `₪ ${(o.price_agorot! / 100).toLocaleString('en-US')}` : null,
-      status: sl.sale?.state === 'soon' ? 'soon' : priced ? 'available' : o.product_id ? 'unavailable' : 'unpriced',
+      status: sale?.state === 'soon' ? 'soon' : priced ? 'available' : o.product_id ? 'unavailable' : 'unpriced',
     });
   }
   // a style without a frame that passed QA: its catalog's picks of the living room, by name (no price the shop has not set)

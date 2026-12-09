@@ -186,6 +186,14 @@ type Cfg = {
   /** MOCK6: where the shop's name is only composed (`name_provisional`: a slot's name, a material and a colour, the
    *  slot often the living room's: "כריות ושמיכה" for the girl's cushions), the tour shows the slot's name instead */
   names?: 'slot-when-provisional';
+  /** MOCK22: the frame of a manifest that nests its frames (the Japandi kitchen's `frames.<D1-J | D2-J>`: each frame's own
+   *  canvas, camera, base, layers and light), read as that one frame */
+  manifest_frame?: string;
+  /** MOCK22: the option of its card a layer shows, where the render folder names the layer by its card alone (the
+   *  Japandi kitchen's mugs in Dark brown, its runner in dark grey): `<the manifest's product>` → the product with the
+   *  option's words (`…-dark-brown-350ml`). That name is the option's SKU everywhere (its still, its page's `?v=`, its
+   *  name), and the option is priced as that SKU (Black L ₪209 where the card's White L is ₪199) */
+  variants?: Record<string, string>;
 };
 type Light = { file: string; blend: string; slot?: string; product?: string; lamps?: string[]; frame?: string; retired?: unknown };
 type MLayer = {
@@ -232,7 +240,14 @@ const fail = (msg: string): never => {
 };
 const c = read<Cfg>(sitePath(CFG));
 const dir = repoPath(c.layers);
-const m = read<Manifest>(join(dir, c.manifest));
+/** MOCK22: a manifest of several frames nested under `frames` (D1-J, D2-J) is read as the config's one frame, over the
+ *  manifest's own keys (its id, its compose note where the frame has none) */
+const mAll = read<Manifest & { frames?: Record<string, Partial<Manifest>> }>(join(dir, c.manifest));
+const m: Manifest = c.manifest_frame
+  ? ({ ...mAll, ...(mAll.frames?.[c.manifest_frame] ?? fail(`${c.manifest} has no frame ${c.manifest_frame}`)) } as Manifest)
+  : mAll;
+/** MOCK22: the option of its card a layer shows (`variants`), else the manifest's own name */
+const named = (product: string): string => c.variants?.[product] ?? product;
 const [W, H] = m.canvas;
 const PLATE = c.plate ?? 'plate.png';
 const GROUP = c.group ?? c.room;
@@ -376,7 +391,15 @@ const glowEntries = (f16?.glows ?? []).map((g) => {
 /** an option of a wheel: its product, its rows (MOCK14: one or several, composed together) and the one layer and shadow
  *  the page draws (a row's own files, or for several rows their merge: `virtual/…`, made after the gate) */
 type Opt = { product: string; rows: Row[]; layer: string; shadow: string; card: string | null };
-type WheelSet = { layer?: string; shadow?: string; rows?: Row[]; default?: boolean; products?: { card_id?: string }[] };
+type WheelSet = {
+  layer?: string;
+  shadow?: string;
+  rows?: Row[];
+  default?: boolean;
+  products?: { card_id?: string }[];
+  /** MOCK22: an option of a wheel of `options` (fromOptions): its key is its product and its card */
+  by_product?: boolean;
+};
 type WheelSpec = {
   slot: string;
   default: string;
@@ -389,6 +412,21 @@ const isSpec = (w: unknown): w is WheelSpec => {
   const x = w as Partial<WheelSpec> | null;
   return !!x && typeof x === 'object' && typeof x.slot === 'string' && !!x.sets && typeof x.sets === 'object' && Array.isArray(x.order);
 };
+/** MOCK22: render-agent's later wheel format (the Japandi kitchen's manifest-wheels-fix*.json: `wheels.<slot>` = { slot,
+ *  default, options: { <product>: { layer, shadow, … } } }): its options are named by product, which is the card's id */
+type OptionsWheel = { slot: string; default: string; options: Record<string, WheelSet>; frame?: string };
+const isOptionsWheel = (w: unknown): w is OptionsWheel => {
+  const x = w as Partial<OptionsWheel> | null;
+  return !!x && typeof x === 'object' && typeof x.slot === 'string' && typeof x.default === 'string' && !!x.options && typeof x.options === 'object';
+};
+/** MOCK22: such a wheel as the sets of the M0-W format, the default first and then the file's order */
+const fromOptions = (w: OptionsWheel): WheelSpec => ({
+  slot: w.slot,
+  default: w.default,
+  order: [w.default, ...Object.keys(w.options).filter((k) => k !== w.default)],
+  sets: Object.fromEntries(Object.entries(w.options).map(([k, v]) => [k, { ...v, default: k === w.default, by_product: true }])),
+  ...(w.frame ? { frame: w.frame } : {}),
+});
 /** MOCK14: this frame's name for a wheel's `frame` key (the kitchen's D1 / D2; else the camera: MB1, B1, M0-W) */
 const FRAME = c.frame_id ?? c.camera;
 /** wheels another frame's key names: said once each, never composed */
@@ -401,7 +439,9 @@ function wheelSpecs(mm: Record<string, unknown>, from: string): WheelSpec[] {
     v && typeof v === 'object' && isSpec((v as { wheel?: unknown }).wheel) ? [(v as { wheel: WheelSpec }).wheel] : [],
   );
   const more = mm.wheels;
-  for (const w of Array.isArray(more) ? more : more && typeof more === 'object' ? Object.values(more) : []) if (isSpec(w)) list.push(w);
+  for (const w of Array.isArray(more) ? more : more && typeof more === 'object' ? Object.values(more) : [])
+    if (isSpec(w)) list.push(w);
+    else if (isOptionsWheel(w)) list.push(fromOptions(w));
   return list.filter((w) => {
     if (w.frame === undefined || w.frame === FRAME) return true;
     const k = `${from} ${w.slot} (${w.frame})`;
@@ -456,6 +496,11 @@ function extras(mm: Manifest, ms: string, tourId: string, def: MLayer[], from: s
     for (const k of w.order.filter((x) => x !== w.default)) {
       const v = w.sets[k] ?? fail(`${from} ${ms}.wheel: no set ${k}`);
       // a set of one product is that product (its card); a set of several (the cushions) is `set-<key>`, without a card
+      // MOCK22: an option of a wheel of `options` is its product, and its card is that name (or the config's mapping)
+      if (v.by_product) {
+        out.push({ product: k, rows: setRows(v, `${from} ${ms}.wheel ${k}`), card: c.variant_cards?.[k] ?? k });
+        continue;
+      }
       const one = v.products?.length === 1 ? (v.products[0]!.card_id ?? null) : null;
       const product = one ? k : k.startsWith('set-') ? k : `set-${k}`;
       // FB56: a set that names its SKU for a card (MB1's round 2: the throw's colours, the vases' style and size) is the
@@ -512,9 +557,16 @@ for (const [id, ps] of pieces) {
   if (!uniq.length) continue;
   optsOf.set(
     id,
-    [def, ...uniq].map((o, i) => ({ ...o, ...drawn(id, i + 1, o.rows) })),
+    // MOCK22: an option named by its card alone is the option of it the config names (`variants`)
+    [def, ...uniq].map((o, i) => ({ ...o, product: named(o.product), ...drawn(id, i + 1, o.rows) })),
   );
 }
+// MOCK22: a `variants` line that names no product of the frame stops the build (a typo must not leave an option on its
+// card's default SKU unseen)
+const strayVariants = Object.entries(c.variants ?? {}).filter(
+  ([k, v]) => !layers.some((l) => l.product === k) && ![...optsOf.values()].flat().some((o) => o.product === v),
+);
+if (strayVariants.length) fail(`variants names no product of the frame: ${strayVariants.map(([k]) => k).join(', ')}`);
 /** the frame's wheels in order: the config's, else the sample first and then every slot with options */
 function wheelIds(): string[] {
   return c.wheels ?? [...new Set([...(c.sample ? [c.sample] : []), ...optsOf.keys()])];
@@ -624,7 +676,20 @@ let gateNote = '';
     // internal one with every layer, and (PR1) the public one without the `public: false` slots
     const mod = c.gate.module ?? fail("a stack gate names the folder's compose module (`module`)");
     const gate = (truth: string, skip: string[]) => {
-      const args = [sitePath('tools/tour/gate_stack.py'), dir, c.manifest, truth, '--module', mod, '--func', c.gate!.func ?? 'compose', '--plate', PLATE];
+      const args = [
+        sitePath('tools/tour/gate_stack.py'),
+        dir,
+        c.manifest,
+        truth,
+        '--module',
+        mod,
+        '--func',
+        c.gate!.func ?? 'compose',
+        '--plate',
+        PLATE,
+        // MOCK22: one frame of a manifest that nests its frames
+        ...(c.manifest_frame ? ['--frame', c.manifest_frame] : []),
+      ];
       const out = execFileSync('python3.12', ['-I', '-B', ...args, ...(skip.length ? ['--skip', skip.join(',')] : [])], { encoding: 'utf8' });
       const g = JSON.parse(out) as { max: number; differing: number; size: [number, number] };
       if (g.max > (c.gate!.max ?? 0)) fail(`the layers, as the folder composes them, miss ${truth} on ${g.differing} channel values (max ${g.max})`);
@@ -821,7 +886,19 @@ const walk = (d: string): void => {
     else if (e.name.endsWith('.json')) cardFiles.set(e.name.slice(0, -5), join(d, e.name));
 };
 walk(repoPath('data/products'));
+// MOCK22 (FB56's unpriced list): a card is its `id` too where its file is named otherwise (the D2 jars' card,
+// `canisters-zendrop-matte-ceramic-bamboo-lid-sml`, is the file zendrop-2814530.json): the shop knows a card by its id
+for (const [name, f] of [...cardFiles]) {
+  try {
+    const id = (read<{ id?: unknown }>(f).id as string | undefined) ?? name;
+    if (typeof id === 'string' && id !== name && !cardFiles.has(id)) cardFiles.set(id, f);
+  } catch {
+    // a card being written: by its file's name only
+  }
+}
 const cardJson = (id: string): Card | null => (cardFiles.has(id) ? read<Card>(cardFiles.get(id)!) : null);
+/** MOCK22: two names of one card (its id and its file's name: a still recorded by the file's, `zendrop-2814530`) */
+const sameCardFile = (a: string, b: string): boolean => a === b || (cardFiles.has(a) && cardFiles.get(a) === cardFiles.get(b));
 const mirrorOf = (card: Card | null): string | null => {
   const notes = Array.isArray(card?.notes) ? card!.notes.join(' ') : typeof card?.notes === 'string' ? card.notes : '';
   return /mirror_of:\s*([a-z0-9][a-z0-9-]*[a-z0-9])/.exec(notes)?.[1] ?? null;
@@ -885,10 +962,32 @@ type Shop = {
   availability: { status: string };
   dimensions_cm?: { width: number | null; depth: number | null; height: number | null };
   variants: { id: string; label_he: string }[];
+  /** MOCK22: every SKU the shop sells of the card, and its price (an option the config names a SKU of is priced so) */
+  variants_full?: {
+    id: string;
+    supplier_sku: string | null;
+    retail_agorot: number | null;
+    price_provisional: boolean;
+    active: boolean;
+    set_part?: boolean;
+    sale_excluded?: unknown;
+  }[];
 };
 const shopFile = join(GENERATED, 'catalog.tour-rooms.full.json');
 if (!existsSync(shopFile)) fail(`${shopFile} is missing: npm run tour builds it first`);
 const shop = new Map(read<{ products: Shop[] }>(shopFile).products.map((p) => [p.card_id ?? p.id, p]));
+/**
+ * MOCK22 (FB59, 2026-12-09): what the tour shows and does not sell now, by card (tools/tour/holds.json), in every frame
+ * and style. `unsold`: "עוד לא במכירה", no price, no page (the pleated pendant without CE, the Israeli retailers'
+ * table and candle until our own replace them); `soon`: FB43's placeholder, "בקרוב, ממבחר החנויות השותפות" and its
+ * /soon/ page (the Israeli retailers' rugs). A line comes back by deleting it; a line no frame shows stops the build
+ * (tools/make-tour-rooms.ts).
+ */
+type Hold = { state: 'unsold' | 'soon'; decision: string; why: string };
+const holds = read<{ cards: Record<string, Hold> }>(sitePath('tools/tour/holds.json')).cards;
+for (const [k, h] of Object.entries(holds))
+  if (h.state !== 'unsold' && h.state !== 'soon') fail(`tools/tour/holds.json ${k}: state ${String(h.state)}, not unsold or soon`);
+const holdsApplied = new Set<string>();
 /** MOCK13.2 (faithfulness): what the sale holds where the room shows more (data/catalog/names-he.json contents_he) */
 const contentsHe = read<{ contents_he?: Record<string, string> }>(repoPath('data/catalog/names-he.json')).contents_he ?? {};
 /** the shop's name of a card, with the option the layer shows (its colour, its size) when the shop has that option */
@@ -1033,7 +1132,7 @@ const shownList: Shown[] = order
             key: `${id}:1`,
             slot: id,
             n: 1,
-            product: slotPiece.get(id)!.product,
+            product: named(slotPiece.get(id)!.product),
             layer: slotPiece.get(id)!.layer,
             card: c.slots[id]!.card,
             rows: pieces.get(id)!.length,
@@ -1092,7 +1191,7 @@ const sameItem = (card: string, opt: ItemOpt, r: StudioRow): boolean => {
   const p = r.products[0]!;
   if (/\sx\s*\d|\+/i.test(p.sku ?? '') && p.card_id !== card) return false;
   const base = baseSku(p.sku);
-  if (rootOf(p.card_id) !== rootOf(card) && !opt.skus.has(base)) return false;
+  if (rootOf(p.card_id) !== rootOf(card) && !sameCardFile(p.card_id, card) && !opt.skus.has(base)) return false;
   if (base && base === opt.sku) return true;
   const choices = Object.entries(p.option ?? {});
   return choices.length > 0 && choices.every(([axis, v]) => axis === 'size' || opt.values[axis] === v);
@@ -1123,8 +1222,11 @@ const studioFor = (s: Shown): StudioRow | null => {
   // product is that card — only when no other option of the slot is that card (two colours of one card never share)
   if (!s.card) return null;
   const sameCard = shownList.filter((x) => x.slot === s.slot && x.card === s.card);
-  const rows = studioRows.filter((r) => r.room === GROUP && r.slot === ms && r.products.length === 1 && r.products[0]!.card_id === s.card);
-  if (sameCard.length === 1 && rows.length === 1) return rows[0]!;
+  const rows = studioRows.filter((r) => r.room === GROUP && r.slot === ms && r.products.length === 1 && sameCardFile(r.products[0]!.card_id, s.card!));
+  // MOCK22: an option whose SKU the config names (`variants`: the Japandi mugs in Dark brown) takes a still of that SKU
+  // only (below), never its room's still of the card in another colour (the warm-modern D2's Light brown)
+  const skuNamed = Object.values(c.variants ?? {}).includes(s.product);
+  if (!skuNamed && sameCard.length === 1 && rows.length === 1) return rows[0]!;
   // MOCK13.1: the same item shot for another room or slot, under its own card there (the bedroom's shelf vases are the
   // living room's, `shelf-vase-left-cj-charcoal-carved` a mirror of `vase-cj-charcoal-carved`; the kitchen's second sink
   // set is its soap pump): its own room's first, then the very SKU, then the manifest's latest
@@ -1581,10 +1683,21 @@ const onSheet = (kind: SheetKind, size: number, at: SheetRef, sheets: [number, n
   sprite: [at[1], at[2], at[3], at[4]] as Sprite,
   sheet: sheets[at[0] - 1]!,
 });
+/** MOCK22: the SKU the config names for an option (`variants`), as the shop sells it: its own price where it has one */
+const namedSku = (p: Shop | undefined, product: string, card: string | null): NonNullable<Shop['variants_full']>[number] | null => {
+  if (!p || !card || !Object.values(c.variants ?? {}).includes(product)) return null;
+  const sku = itemOf(card, product)?.sku;
+  const v = sku ? (p.variants_full ?? []).find((x) => x.supplier_sku === sku && x.active && !x.set_part && !x.sale_excluded) : undefined;
+  return v && v.retail_agorot ? v : null;
+};
 const option = (slot: string, n: number, product: string, card: string | null) => {
-  const p = card ? shop.get(card) : undefined;
+  // MOCK22 (FB59): a card the tour holds (tools/tour/holds.json) is shown and not sold: the shop's record is not read
+  const hold = card ? (holds[card] ?? holds[rootOf(card)]) : undefined;
+  if (hold) holdsApplied.add(holds[card!] ? card! : rootOf(card!));
+  const p = card && !hold ? shop.get(card) : undefined;
+  const sku = namedSku(p, product, card);
   // MOCK6, the safety rule: a product shown and not sold here (or waiting for its standard) has no price and no cart
-  const held = !!c.slots[slot]!.sale;
+  const held = !!c.slots[slot]!.sale || !!hold;
   const key = `${slot}:${n}`;
   const a = built.alpha[key]!;
   const st = built.studio.at[key];
@@ -1600,9 +1713,11 @@ const option = (slot: string, n: number, product: string, card: string | null) =
     card_id: card,
     name_he:
       c.option_names_he?.[product] ?? (p ? (c.names === 'slot-when-provisional' && p.name_provisional ? slotName(slot) : shopName(p, product, card!)) : null),
-    price_agorot: held ? null : (p?.price_agorot ?? null),
-    price_provisional: held ? false : (p?.price_provisional ?? false),
+    price_agorot: held ? null : (sku?.retail_agorot ?? p?.price_agorot ?? null),
+    price_provisional: held ? false : (sku?.price_provisional ?? p?.price_provisional ?? false),
     available: !held && !!p && p.availability.status === 'available',
+    // MOCK22 (FB59, FB43): a card held as the studio's placeholder ("בקרוב"): this option's own line, its /soon/ page
+    ...(hold?.state === 'soon' ? { sale: { state: 'soon' as const, label_he: 'בקרוב', why_he: 'ממבחר החנויות השותפות' } } : {}),
     dims_he: p ? dimsHe(p.dimensions_cm, c.slots[slot]!.kind) : null,
     // MOCK13.2: a candle cup sold empty, a diffuser sold without reeds or oil: the close-up says it beside the price
     ...(p && card && contentsHe[card] ? { contents_he: contentsHe[card] } : {}),
@@ -1630,7 +1745,7 @@ const slots = await Promise.all(
     const pc = slotPiece.get(id)!;
     const wheel = isWheel(id);
     const k = others.indexOf(id);
-    const opts = wheel ? wheelOpts.get(id)!.map((o, n) => option(id, n + 1, o.product, o.card)) : cfg.fixed ? [] : [option(id, 1, pc.product, cfg.card)];
+    const opts = wheel ? wheelOpts.get(id)!.map((o, n) => option(id, n + 1, o.product, o.card)) : cfg.fixed ? [] : [option(id, 1, named(pc.product), cfg.card)];
     const a0 = built.alpha[`${id}:1`]!;
     // one mark a layer where a product is drawn twice (MB1's two sconces), unless the config places them
     let anchors = cfg.anchors;
@@ -1659,7 +1774,9 @@ const slots = await Promise.all(
       closeup: x1.has(id) ? false : (cfg.closeup ?? true),
       shadows: wheel ? built.shadowOf[id] : undefined,
       // the owner's count: the key a product is counted by in its room, and its area here (counted where it is biggest)
-      count_key: cfg.fixed ? null : countKey(cfg.card),
+      // MOCK22: a product without a card (a stand-in rug: FB43) is its layer's product, so the same stand-in seen in two
+      // frames of a room (the Japandi kitchen's rugs in D1-J and D2-J) is one product of it
+      count_key: cfg.fixed ? null : (countKey(cfg.card) ?? createHash('sha256').update(`product:${pc.product}`).digest('hex').slice(0, 12)),
       area_px: built.area[id] ?? 0,
       // the atlas: [page, x, y, w, h] of this product and of its shadow, per width
       atlas: wheel ? undefined : Object.fromEntries(Object.values(WIDTHS).map((Wt) => [Wt, { product: at(Wt).product[k]!, shadow: at(Wt).shadow[k]! }])),
@@ -1804,6 +1921,8 @@ writeFileSync(
       frame: c.frame_id ?? c.room,
       excluded: [...excluded],
       hidden_options: hidden,
+      // MOCK22 (FB59): the cards of tools/tour/holds.json this frame shows (not sold, or "בקרוב")
+      holds: [...holdsApplied].sort(),
       used: Object.fromEntries(
         shownList.map((s) => [s.key, { product: s.product, card: s.card, still: studioOf.get(s.key) ? stillKey(studioOf.get(s.key)!) : null }]),
       ),
@@ -1835,7 +1954,7 @@ console.log(
     `×1 only: ${rights.length || x1.size ? [...x1].map((id) => `${id} (${rights.find((r) => r.slot === id)?.usage_rights ?? 'config'})`).join(', ') || 'none' : 'none'}; ` +
     `a phone's first load ${loFiles.reduce((n, f) => n + kb(f), 0).toFixed(0)} KB in ${loFiles.length} files ` +
     `(atlas pages ${data.atlas[lo]!.product.length}+${data.atlas[lo]!.shadow.length}); ${unsold.length} not priced by the shop yet (${unsold.join(', ')}); ` +
-    `held for safety: ${held.join(', ') || 'none'}; wheels: ${WHEELS.map((id) => `${id} (${wheelOpts.get(id)!.length})`).join(', ') || 'none'}` +
+    `held for safety: ${held.join(', ') || 'none'}; held by tools/tour/holds.json: ${[...holdsApplied].map((k) => `${k} (${holds[k]!.state})`).join(', ') || 'none'}; wheels: ${WHEELS.map((id) => `${id} (${wheelOpts.get(id)!.length})`).join(', ') || 'none'}` +
     `${wheelFiles.length ? ` from ${wheelFiles.join(' + ')}` : ''}; ` +
     `outside the room (FB29): ${shownList.filter((s) => studioOf.get(s.key)).length} studio, ${shownList.filter((s) => !studioOf.get(s.key) && !built.cut[s.key]).length} cut clean, ` +
     `${shownList.filter((s) => !studioOf.get(s.key) && built.cut[s.key]).length} by name (cut by the room: ${

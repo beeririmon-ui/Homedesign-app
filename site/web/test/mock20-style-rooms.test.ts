@@ -52,7 +52,8 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
         }
         if (!live.length) expect(D.roomCount(g, style).total).toBe(0);
       }
-    expect(D.liveRooms('japandi')).toEqual(['living-room']);
+    // MOCK22 (FB59): and the Japandi kitchen (D1-J, D2-J)
+    expect(D.liveRooms('japandi')).toEqual(['living-room', 'dining']);
     for (const s of ['nordic', 'modern-country', 'boho', 'mediterranean'])
       expect(D.liveRooms(s)).toEqual(files.filter((f) => f.style === s).map((f) => f.group));
   });
@@ -121,5 +122,35 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
     }
     // the tour style's rooms have none: their reveal is as it was
     for (const id of D.WM_ROOM_IDS) for (const s of D.ROOMS[id].slots) expect(s.reveal_with).toBeUndefined();
+  });
+
+  it('MOCK22 (FB59): the Japandi kitchen, D1-J then D2-J; the branch and the pears go with their vase and bowl; the rugs "soon"', () => {
+    expect(D.framesIn('japandi', 'dining')).toEqual(['dining--japandi', 'dining-d2--japandi']);
+    const [d1, d2] = D.framesIn('japandi', 'dining').map((id) => D.ROOMS[id]);
+    expect(d1).toMatchObject({ style: 'japandi', group: 'dining', frame: 'D1-J', frame_he: 'פינת האוכל', wheels: ['centerpiece-vase'] });
+    expect(d2).toMatchObject({ style: 'japandi', group: 'dining', frame: 'D2-J', frame_he: 'המטבח', wheels: [] });
+    for (const r of [d1!, d2!]) {
+      expect(r.empty?.src).toMatch(/\/empty$/);
+      const lead = (id: string) => D.revealLead(r.slots.find((s) => s.id === id)!, r.slots).id;
+      expect(lead('bowl-pears')).toBe('bowl');
+      for (const id of ['fixed-furniture', 'bowl-pears']) expect(r.slots.find((s) => s.id === id)!.fixed).toBe(true);
+      for (const id of ['dining-rug', 'kitchen-runner']) expect(D.saleOf(r.slots.find((s) => s.id === id)!)?.state).toBe('soon');
+    }
+    // QA: the branch never floats: it enters and leaves with the vase, at the vase's depth
+    const sprig = d1!.slots.find((s) => s.id === 'vase-sprig')!;
+    expect(sprig.fixed).toBe(true);
+    expect(D.revealLead(sprig, d1!.slots).id).toBe('centerpiece-vase');
+    expect(D.revealDepth(sprig, d1!.slots)).toBe(d1!.slots.find((s) => s.id === 'centerpiece-vase')!.depth_m);
+    // the room counts each product once (its biggest frame), the rugs as "בקרוב"
+    expect(D.roomSoon('dining', 'japandi')).toBe(2);
+    expect(D.roomCount('dining', 'japandi').total).toBeGreaterThan(Math.max(d1!.for_sale!, d2!.for_sale!) - 2);
+  });
+
+  it('MOCK22 (FB59): an option of its own "soon" (W0’s retailers’ rugs) reads so, its slot’s others do not', () => {
+    const rug = D.ROOMS.work.slots.find((s) => s.id === 'rug')!;
+    expect(rug.sale).toBeUndefined();
+    expect(rug.options.map((o) => D.saleOf(rug, o)?.state ?? null)).toEqual([null, 'soon', 'soon']);
+    expect(rug.options.map((o) => D.saleLine(rug, o))).toEqual([null, 'בקרוב', 'בקרוב']);
+    expect(D.saleOf(rug)).toBeNull();
   });
 });

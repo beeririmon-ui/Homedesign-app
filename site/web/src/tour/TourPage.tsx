@@ -51,6 +51,7 @@ import {
   roomHeld,
   roomSoon,
   saleLine,
+  saleOf,
   setRoom,
   skuOf,
   styleOfRoom,
@@ -316,7 +317,7 @@ const stripFiles = (r: TourData): string[] => [
 /** MOCK6: a product the safety rule holds says why first ("לא במכירה", "לא במכירה לחדר ילדים", "ממתין לתקן EN 71").
  *  FB56: what the visitor reads in a product's price place: the safety rule's or the placeholder's line, its price, or
  *  one clear state for everything without a price (no card, no price yet, not sold now): "עוד לא במכירה", never a blank */
-const priceHe = (s: TourSlot, o: TourOption): string => saleLine(s) ?? (o.price_agorot && o.available ? formatIls(o.price_agorot) : NOT_FOR_SALE_HE);
+const priceHe = (s: TourSlot, o: TourOption): string => saleLine(s, o) ?? (o.price_agorot && o.available ? formatIls(o.price_agorot) : NOT_FOR_SALE_HE);
 const nameHe = (s: TourSlot, o: TourOption): string => o.name_he ?? s.name_he;
 /** the slot as the wheel reads it: its options by name; the price and the way to the product are the panel's */
 const wheelSlot = (s: TourSlot): CatalogSlot =>
@@ -357,13 +358,15 @@ function wheelHouse(s: TourSlot, leave?: Leave): House {
       const o = s.options[pos - 1]!;
       // the product's own page, when the shop has one; FB45: on the very SKU the option shows (tools/make-tour-skus.ts)
       const page = o.product_id && product(o.product_id) ? productHref(o.product_id, skuOf(tour.room, s.id, pos)) : null;
+      // MOCK22 (FB59): the option's own placeholder line (W0's retailers' rugs), else its slot's
+      const sale = saleOf(s, o);
       // FB45 (FB43): a placeholder of the studio's: "בקרוב, ממבחר החנויות השותפות", no price, no cart, and its own page
-      if (s.sale?.state === 'soon')
+      if (sale?.state === 'soon')
         return (
           <div class="tour-info tour-held" key={pos} data-sale="soon">
             <p class="specs">
-              <span class="held">{s.sale.label_he}</span>
-              <span class="small">{s.sale.why_he}</span>
+              <span class="held">{sale.label_he}</span>
+              <span class="small">{sale.why_he}</span>
               <a href={`/soon/${tour.room}/${s.id}/${pos}/`} onClick={() => leave?.(pos, null)}>
                 לעמוד המוצר
               </a>
@@ -372,14 +375,14 @@ function wheelHouse(s: TourSlot, leave?: Leave): House {
         );
       // MOCK6, the safety rule: the line, why, and for a toy waiting for EN 71 the waiting list (PRE1: its offer shows
       // once an email provider sends it, S18; until then the line alone)
-      if (s.sale)
+      if (sale)
         return (
-          <div class="tour-info tour-held" key={pos} data-sale={s.sale.state}>
+          <div class="tour-info tour-held" key={pos} data-sale={sale.state}>
             <p class="specs">
-              <span class="held">{s.sale.label_he}</span>
+              <span class="held">{sale.label_he}</span>
             </p>
-            <p class="small muted">{s.sale.why_he}</p>
-            {s.sale.state === 'notify' && !SHARE ? (
+            <p class="small muted">{sale.why_he}</p>
+            {sale.state === 'notify' && !SHARE ? (
               <Waitlist room={groupOf(tour.room as RoomId)} slot={s.id} id={`wl-tour-${s.id}`} onStage status={null} />
             ) : null}
           </div>
@@ -3645,16 +3648,18 @@ export function TourPage() {
         <ul class="slot-list" key={`list-${room}`}>
           {shown.map((s) => {
             const o = optionOf(s, sel);
+            // MOCK22 (FB59): the chosen option's own placeholder line, else its slot's
+            const sale = saleOf(s, o);
             return (
               <li key={s.id} class="card slot-item">
                 <CardPic s={s} o={o} cls="thumb" size={64} />
                 <div class="meta">
                   <strong>{s.name_he}</strong>
-                  <span class="small">{o.name_he ?? <span class="muted">{s.sale ? s.sale.label_he : NOT_FOR_SALE_HE}</span>}</span>
+                  <span class="small">{o.name_he ?? <span class="muted">{sale ? sale.label_he : NOT_FOR_SALE_HE}</span>}</span>
                   <span class="row">
-                    {s.sale ? (
+                    {sale ? (
                       o.name_he ? (
-                        <span class="small muted">{s.sale.label_he}</span>
+                        <span class="small muted">{sale.label_he}</span>
                       ) : null
                     ) : o.price_agorot && o.available ? (
                       <Price agorot={o.price_agorot} provisional={o.price_provisional} />

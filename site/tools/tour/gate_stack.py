@@ -4,9 +4,11 @@ then the layer), the lights screen times (1 - every alpha), exactly as that func
 canvas) the folder's own downscale, cv2 INTER_AREA, as tools/fix1/fix1_build.py writes default-frame-m0j(-internal)-fix1.png.
 `--skip` leaves manifest slots out (PR1: the public frame is the stack without the frames over the sofa). Read only:
 nothing is written. Prints {"max": .., "differing": .., "values": .., "size": [w, h]} in channel values.
+MOCK22 (2026-12-09): `--frame` reads one frame of a manifest that nests its frames (the Japandi kitchen's
+`frames.D1-J` / `frames.D2-J`, composed by tools/split_dj.py `compose`).
 
 usage: python3.12 -I tools/tour/gate_stack.py <folder> <manifest> <truth> --module <folder-relative .py> [--func compose]
-         [--skip slot,slot] [--plate <file>]
+         [--skip slot,slot] [--plate <file>] [--frame <key>]
 """
 import importlib.util
 import json
@@ -26,6 +28,8 @@ compose = getattr(mod, opt.get("--func", "compose"))
 
 man_path = os.path.join(folder, manifest_rel)
 m = json.load(open(man_path))
+if opt.get("--frame"):
+    m = {**m, **m["frames"][opt["--frame"]]}
 skip = tuple(s for s in opt.get("--skip", "").split(",") if s)
 base_rel = opt.get("--plate") or os.path.relpath(os.path.normpath(os.path.join(os.path.dirname(man_path), m["base"])), folder)
 

@@ -96,6 +96,15 @@ const stray = hideLines.filter((k) => !hiddenAt.has(k));
 if (stray.length) throw new Error(`tools/studio-exclude.json hides options no frame has: ${stray.join(', ')}`);
 if (hideLines.length) console.log(`studio-exclude: wheel options hidden: ${hideLines.join(', ')}`);
 
+// ---------- MOCK22 (FB59): every card tools/tour/holds.json holds is shown in some frame (a typo stops here) ----------
+const holdCards = Object.keys((JSON.parse(readFileSync(sitePath('tools/tour/holds.json'), 'utf8')) as { cards: Record<string, unknown> }).cards);
+const heldAt = new Set(
+  built.flatMap(({ id, style }) => (JSON.parse(readFileSync(join(GENERATED, `studio-used.${id}.${style}.json`), 'utf8')) as { holds?: string[] }).holds ?? []),
+);
+const strayHolds = holdCards.filter((k) => !heldAt.has(k));
+if (strayHolds.length) throw new Error(`tools/tour/holds.json holds cards no frame shows: ${strayHolds.join(', ')}`);
+if (holdCards.length) console.log(`holds (FB59): ${holdCards.join(', ')}`);
+
 // ---------- MOCK12: the products still on the fallback outside the room ----------
 type Opt = { position: number; variant?: string; card_id?: string | null; name_he: string | null; studio?: unknown; cut?: 'occluded' | 'frame' };
 type Frame = { room: string; group?: string; frame?: string; slots: { id: string; name_he: string; fixed?: boolean; options: Opt[] }[] };

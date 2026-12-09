@@ -55,8 +55,9 @@ type Frame = {
   sample?: string;
 };
 const frame = (id: string) => read<Frame>(resolve(SITE, `.generated/tour.${id}.warm-modern.json`));
-/** the brief's counts (MOCK5 ch. 8; MOCK6: the bath 19, B1's ledge planter) */
-const COUNT: Record<string, number> = { 'living-room': 16, master: 22, bath: 19, dining: 23, work: 18 };
+/** the brief's counts (MOCK5 ch. 8; MOCK6: the bath 19, B1's ledge planter; SITE-L1, 2026-12-09: the living room is
+ *  M0-W since MOCK7, 14) */
+const COUNT: Record<string, number> = { 'living-room': 14, master: 22, bath: 19, dining: 23, work: 18 };
 /** MOCK5's rooms (MOCK6 added the kids' to the list: e2e/mock6.spec.ts) */
 const index = {
   rooms: read<{ rooms: { id: string; frames: string[] }[] }>(resolve(SITE, 'tools/tour/frames.json')).rooms.filter((r) => r.id in COUNT),
@@ -187,7 +188,7 @@ test.describe('MOCK5: every approved room', () => {
       await page.goto('/tour/?skip=1');
       await ready(page);
       await atRest(page);
-      await expect(page.locator('.tour-sale')).toHaveText(`${COUNT['living-room']} מוצרים למכירה בחדר`);
+      await expect(page.locator('.tour-sale[data-temp]')).toHaveText(`${COUNT['living-room']} מוצרים למכירה בחדר`);
       await more(page);
       await page.locator(`#tour-${r.id}`).click();
       const first = r.frames[0]!;
@@ -198,7 +199,7 @@ test.describe('MOCK5: every approved room', () => {
         expect(await hashes(page), `${f} rests on the plain composition of its layers`).toEqual(want[f]);
         await expect(page.locator('.tour-spot')).toHaveCount(d.for_sale);
         for (const s of d.slots.filter((x) => x.fixed)) await expect(page.locator(`.tour-spot[data-slot="${s.id}"]`)).toHaveCount(0);
-        await expect(page.locator('.tour-sale')).toHaveText(`${COUNT[r.id]} מוצרים למכירה בחדר`);
+        await expect(page.locator('.tour-sale[data-temp]')).toHaveText(`${COUNT[r.id]} מוצרים למכירה בחדר`);
         await expect(page.locator('#tour-title')).toHaveText(TITLE[r.id]!);
         // a frame with a ×1-only print has no zoom (the rights rule)
         if (!d.zoom) await expect(page.locator('#tour-zoom')).toBeHidden();

@@ -1,0 +1,176 @@
+{
+ "asset_id": "modern-country-living-room-m0mc",
+ "date": "2026-12-09",
+ "author": "render-agent",
+ "brief": "briefs/scene-modern-country-living-room-2026-12-05.md (ch. 0-12) + ch. 13 addendum 2026-12-09 (the floral ...795, the polished-brass down-only sconces, set B priced first, the four SKUs)",
+ "decision": "FB41 (cap 6,110 for modern-country), FB43 (the rug a text placeholder), PR1 (no prints in public), the coordinator 2026-12-09 (continue after step 0)",
+ "seed": "not exposed by var2 for seedream-5-pro / nano-banana-2 / flux-2: each job is pinned by its idempotency key (= the ledger key), its inputs and its prompt",
+ "supplier_images": "none in any call: the clay, the gate A.1920 (ours), our studio stills (warm-modern bowl v2, curtain 180502, muslin flax-brown; the Mediterranean set-B-fix3) and text only",
+ "settings": {
+  "plate": "seedream-5-pro 2K i2i aspect auto",
+  "hero": "seedream-5-pro 2K i2i aspect auto",
+  "edits": "nano-banana-2 2K i2i 16:9",
+  "stills": "flux-2 1K t2i 1:1; nano-banana-2 1K i2i 1:1"
+ },
+ "prompts": {
+  "pmc": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-pmc.txt",
+  "hmc": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-hmc.txt",
+  "e1": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-e1.txt",
+  "e2": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-e2.txt",
+  "e3": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-e3.txt",
+  "e4": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-e4.txt",
+  "setc": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-setc.txt",
+  "still-A": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-still-A.txt",
+  "still-C": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-still-C.txt",
+  "still-A2": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-still-A2.txt",
+  "still-C2": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-still-C2.txt"
+ },
+ "jobs": [
+  {
+   "key": "mc-m0mc-pmc-r1-20261209",
+   "model": "seedream-5-pro 2K i2i (aspect auto)",
+   "tokens": 650,
+   "pid": "6739ea88-54c4-4d43-91a7-b147055a9722",
+   "share": "https://www.var2.ai/image/6739ea88-54c4-4d43-91a7-b147055a9722",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/seedream5p-eb4334416bce50173469c53d766ad441-0-1796823407953-933a375d.png",
+   "input": "guide-plate 64e2e3ad (sha256 da9256b302b08f6b) + gate 7e90b834 (573847cb00fadfc2)",
+   "refs": null,
+   "state": "completed",
+   "verdict": "USED: P-MC, first send; the camera kept (cap rail y 0.562, corners x 0.109 / 0.896, window x 0.646-0.838 against the clay 0.56, 0.105 / 0.895, 0.648-0.846); two casements of 2x3 panes with rain, the sill on the cap rail, the rod with rings, five beams; the table legs came square and the armchair a square slipcover: restated in the hero prompt"
+  },
+  {
+   "key": "mc-m0mc-hmc-r1-20261209",
+   "model": "seedream-5-pro 2K i2i (aspect auto)",
+   "tokens": 650,
+   "pid": "77cd7d8b-97b2-48af-95ec-ce84527364e4",
+   "share": "https://www.var2.ai/image/77cd7d8b-97b2-48af-95ec-ce84527364e4",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/seedream5p-46c3617baf092e35db532fe2c4e7f36a-0-1796823802326-88fa474d.png",
+   "input": "image 1 = the plate P-MC return (pid 6739ea88, raw sha256 3345b183962571f8); refs gate 7e90b834, guide-hero 956584e1, still-bowl ad22a0f2, still-curtain 71ed7c5d, still-flax ea03c861",
+   "refs": null,
+   "state": "completed",
+   "verdict": "USED as the base of E1-E3: camera kept (plate->hero ECC scale 1.007, centre shift 4 px); walnut baluster lamp, the pleated cone, ceramic drums on polished brass, blank umber frames, the gold picture light, the faded rug, the khaki waffle with ruffle, the sage chenille, basket, sage runner, turned table legs. To fix: floral print drawn as large roses (E2), no flax throw on the armchair (E2), woven tray, plain bowl, white chambersticks (E1), pendant +44%, floor-lamp shade +27%, sconce drums +36%, the corn-husk disc tan (E3); the right curtain over the glass (code); exposure 3-5 L under the ch. 5 targets (grade in code)"
+  },
+  {
+   "key": "mc-m0mc-e1-r1-20261209",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "pid": "a60f22e0-02b9-411d-8184-ee73bb27174d",
+   "share": "https://www.var2.ai/image/a60f22e0-02b9-411d-8184-ee73bb27174d",
+   "url": null,
+   "input": "image 1 = scratch edits/e1-in.jpg (a crop of hero-HMC r1); refs: ad22a0f2 (ours)",
+   "refs": [
+    "ad22a0f2"
+   ],
+   "state": "completed",
+   "verdict": "USED: the flat bamboo tray with a fluted rim, the bowl with a brushed tan spiral, speckled sand-beige chambersticks; pasted by two rects round the group (scratch edits/zones/zone-e1.png)"
+  },
+  {
+   "key": "mc-m0mc-e2-r1-20261209",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "pid": "da49e0b0-9936-4582-95aa-94f24529791b",
+   "share": "https://www.var2.ai/image/da49e0b0-9936-4582-95aa-94f24529791b",
+   "url": null,
+   "input": "image 1 = scratch edits/e2-in.jpg (a crop of hero-HMC r1); refs: dfe3cfbe (ours)",
+   "refs": [
+    "dfe3cfbe",
+    "ea03c861"
+   ],
+   "state": "completed",
+   "verdict": "USED: the floral covers now in the ...795 block print (small dusty clay-rose sprigs, sage leaves, staggered rows), the flax muslin throw over the armchair back and near arm with fringe; pasted by the cover and throw silhouettes (zone-e2.png)"
+  },
+  {
+   "key": "mc-m0mc-e3-r1-20261209",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "pid": "b0918276-d260-4a84-b7ef-f37d8817d4f6",
+   "share": "https://www.var2.ai/image/b0918276-d260-4a84-b7ef-f37d8817d4f6",
+   "url": null,
+   "input": "image 1 = scratch edits/e3-in.jpg (a crop of hero-HMC r1); refs: none (ours)",
+   "refs": [],
+   "state": "completed",
+   "verdict": "USED in part: the corn-husk disc pale cream, the sconce light down-only, the pendant smaller; but sizes still over the gate (pendant +26%, sconce drums +34%, floor shade +13%) -> E4; pasted as the wall rect (zone-e3.png)"
+  },
+  {
+   "key": "mc-m0mc-e4-r1-20261209",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "pid": "3568a675-4947-4905-b07a-947e11c9b5be",
+   "share": "https://www.var2.ai/image/3568a675-4947-4905-b07a-947e11c9b5be",
+   "url": null,
+   "input": "image 1 = scratch edits/e4-in.jpg (the pasted hero after E1-E3 with the code pre-scale, crop 109,0-1795,948 x1.63) -> d598294e",
+   "refs": null,
+   "state": "completed",
+   "verdict": "NOT USED: nano re-enlarged the lamps (pendant 302 px = +16%, sconce drums about +27% against the card at the clay); the second nano failure on size after E3, so the method switches (wheel-pipeline 3): the lamps stay at the code pre-scale of tools/prescale_m0mc.py (pendant x0.80 to 264 px = +1.5%, sconces x0.74, floor shade x0.90 w), the fill round them the clean plate; the designer is asked for the waiver (lesson 4)"
+  },
+  {
+   "key": "mc-m0mc-studio-cushions-set-A-r1-20261209",
+   "model": "flux-2 1K t2i 1:1",
+   "tokens": 250,
+   "pid": "27a9c17d-8658-46f8-996a-df0cc414df3e",
+   "share": "https://www.var2.ai/image/27a9c17d-8658-46f8-996a-df0cc414df3e",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-6c3cf8ae0ceb59e6efe74cd98e0a73ec-0-1796824401349-50057324.jpg",
+   "input": "none (text only)",
+   "refs": null,
+   "state": "completed",
+   "verdict": "NOT USED: fails the unit gate by eye at x1: the two floral covers and the chenille drawn as stuffed cushions, two chenille pieces (one extra), a white backdrop, the print tulip-like (not the ...795 sprig); no matte bought. Method switch (the Mediterranean F10 evidence: flux draws covers as pillows): nano-banana-2 1K on our own Mediterranean set-B still"
+  },
+  {
+   "key": "mc-m0mc-studio-cushions-set-C-r1-20261209",
+   "model": "flux-2 1K t2i 1:1",
+   "tokens": 250,
+   "pid": "76793e1d-8447-4f79-8e78-ab98c08e732c",
+   "share": "https://www.var2.ai/image/76793e1d-8447-4f79-8e78-ab98c08e732c",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-1cb7905c7f752639b0f8c7f500a90ae3-0-1796824467944-bd123d62.jpg",
+   "input": "none (text only)",
+   "refs": null,
+   "state": "completed",
+   "verdict": "NOT USED: fails the unit gate by eye at x1: the floral covers drawn as plump pillows and no corduroy lumbar at all; no matte bought. Method switch as for A"
+  },
+  {
+   "key": "mc-m0mc-studio-cushions-set-A-r2-20261209",
+   "model": "nano-banana-2 1K i2i 1:1",
+   "tokens": 350,
+   "pid": "e48d59f2-a150-4ef1-8c3b-639459a179dd",
+   "share": "https://www.var2.ai/image/e48d59f2-a150-4ef1-8c3b-639459a179dd",
+   "url": null,
+   "input": "image 1 = assets/renders/wheel-studio/mediterranean/living-room/cushions/set-B-fix3.png (ours; dfe3cfbe), image 2 = our flax still (ea03c861)",
+   "refs": null,
+   "state": "completed",
+   "verdict": "NOT USED: the bottom throw was not replaced (still the beige muslin of image 1, no fringe): the wrong product for set A; the chenille folded flat and the floral pair flat were right. Second method failed: out of the wheel, to the backlog (wheel-pipeline 3); no matte bought"
+  },
+  {
+   "key": "mc-m0mc-studio-cushions-set-C-r2-20261209",
+   "model": "nano-banana-2 1K i2i 1:1",
+   "tokens": 350,
+   "pid": "f296fcea-e590-414a-8fa2-56ce47acc8ea",
+   "share": "https://www.var2.ai/image/f296fcea-e590-414a-8fa2-56ce47acc8ea",
+   "url": null,
+   "input": "image 1 = set-B-fix3.png (ours; dfe3cfbe)",
+   "refs": null,
+   "state": "completed",
+   "verdict": "NOT USED: fails the unit gate at 1:1: the corduroy 30x50 drawn as a domed filled lumbar pillow, and the floral covers slightly filled; second method failed: out of the wheel, to the backlog; no matte bought"
+  },
+  {
+   "key": "mc-m0mc-cushions-set-C-r1-20261209",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "pid": "8af237a0-1ee8-4acc-8d57-7b9744ddf1a2",
+   "share": "https://www.var2.ai/image/8af237a0-1ee8-4acc-8d57-7b9744ddf1a2",
+   "url": null,
+   "input": "image 1 = scratch edits/setc-in.jpg (crop 491,276-2720,1530 of the final hero h-pre4) -> af03b413",
+   "refs": null,
+   "state": "completed",
+   "verdict": "USED: set C in context: the muted-sage wide-wale corduroy 30x50 lumbar between the unchanged florals, the beige hemmed muslin blanket folded the same way on the armchair; cut in code (tools/slot_m0mc.py) inside its zone, RND2 0 outside it against set A"
+  }
+ ],
+ "tokens": 4500,
+ "outputs": [
+  "assets/renders/living-room/modern-country/m0mc-2026-12-05/ (plate-PMC, hero-HMC, layers/, shadows/, light/, default frames, sheets, clay/, tools/)"
+ ],
+ "post": "tools/: clay -> edit (prep/reg/paste) -> zones -> prescale (the lamps) -> masks + polycut -> split -> slot (set C) -> publish -> pix; ledger_m0mc.py",
+ "not_used": [
+  "E4 (re-enlarged the lamps)",
+  "stills A/C r1 flux and r2 nano (the unit gate)"
+ ]
+}

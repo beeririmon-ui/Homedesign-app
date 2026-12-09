@@ -1,0 +1,413 @@
+{
+  "id": "qa-share-bughunt-2026-12-09",
+  "date": "2026-12-09",
+  "agent": "qa-agent",
+  "request": "הבעלים, 2026-12-09: \"תביא לינק לשיתוף עם המעברונים, תבדוק באגים לפני\"",
+  "scope": "בניית השיתוף v14 (https://claude.ai/artifact/2ipGDRQM2sAvHaPAB9epXe). נבדק עותק של site/dist-share שהועתק ל-scratch לפני הבנייה המקבילה של frontend.",
+  "build_under_test": {
+    "copy": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/dist-share",
+    "files": 194,
+    "index_html_bytes": 1425234,
+    "media_bytes": 87300367,
+    "videos": "22 קבצים, 65.4MB: הגעה, רגליים 1–5 וזנבות, ב-1920@60 וב-1080@30. H.264 High, ‏moov לפני mdat (faststart)"
+  },
+  "method": {
+    "serving": "כמו tools/screens-artifact.ts: שרת סטטי של python, בלי byte ranges, והדף עטוף בשלד מסמך כמו אצל מארח ה-Artifact. נבדק גם בתוך iframe בסנדבוקס ממקור אחר (allow-scripts allow-same-origin).",
+    "browser": "Playwright Chromium 158 (swiftshader). מחשב 1440×900; טלפון: אמולציה של iPhone 13 ‏(390×664), ‏deviceScaleFactor 1, לפי ההנחיה.",
+    "walks": [
+      "הדלת וההגעה (גם גלילה ו\"דלג\"), שש רגלי המסלול ב\"הבא\", \"סוף המסלול\", קפיצות של 2 תחנות ויותר, וחזרה אחורה, במחשב ובטלפון",
+      "צילום מסך צפוף (CDP screencast, כ-50 פריימים לשנייה) של ההגעה, רגל, קפיצה ונסיגה. בדיקת פריים שחור, קפיצה ועצירה",
+      "בדיקה לא מקוונת של הקליפים: ffmpeg blackdetect, ‏freezedetect, ‏scene score, ‏PSNR בין זנב לסוף רגל, והשוואת הפריים הראשון והאחרון מול החדר במנוחה",
+      "כל ששת הסגנונות: התפריט, השער ופריימי המגזין, \"קנו את המראה\", וכפתורי כל שבעת החדרים",
+      "כל 11 הפריימים הבנויים: 175 נקודות במחשב, כל תקריב, כל אפשרות בכל גלגל (59 החלפות), מחיר או \"עוד לא במכירה\". בטלפון: הסלון, המטבח, השינה, הילד והסלון היפני",
+      "דף המוצר מהסיור ובחזרה, 22 דפי מוצר, דף \"בקרוב\", ודפים שאפשר להגיע אליהם בקישור (/, ‏/rooms/, דפים משפטיים, /cart/)",
+      "התמדת הסגנון: דף מוצר ובחזרה, קישור הסיור בכותרת, טעינה מחדש, ו\"אחורה\" של הדפדפן",
+      "סריקת טקסט: RTL, חריגה מהמסך, טקסט חתוך, פקדים חופפים ומילים באנגלית, ב-8 מצבים בכל מכשיר",
+      "ביצועים: בייטים בפועל (CDP), ורשת מוגבלת בטלפון ב-12 וב-5 Mbps"
+    ],
+    "scripts": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/ (h.js, t0–t11, probe1–7)",
+    "screenshots": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/ ו-cmp/ (deviceScaleFactor 1)"
+  },
+  "verdict": "נכשל לשיתוף: 3 ממצאים חוסמים. המעברונים עצמם עוברים.",
+  "counts": { "blocking": 3, "medium": 11, "low": 1 },
+  "console_and_network": "בכל הריצות (מחשב, טלפון ו-iframe ממקור אחר): 0 שגיאות קונסול, 0 שגיאות דף, 0 בקשות שנכשלו ו-0 תשובות 4xx/5xx. נרשמו רק אזהרות GPU stall של swiftshader, שהן מהסביבה.",
+  "transitions": {
+    "result": "עובר",
+    "plays": "ההגעה (11.2 ש') ורגליים 1–5 מתנגנות עד הסוף, במחשב (1920@60) ובטלפון (1080@30). אין פריים שחור, אין עצירה (0 דגימות שבהן הזמן לא התקדם בזמן ניגון) ואין קפיצה אחורה. ‏ffmpeg: ‏0 פריימים שחורים, ‏0 הקפאות, וציון חיתוך מקסימלי 0.11, כלומר אין חיתוך. גלילה ו\"דלג\" בהגעה עובדים.",
+    "continuity": "הפריים האחרון של כל קליפ יושב על פריים החדר: הזזה (0,0) בקורלציית פאזה, ו-PSNR של 27–29dB באזור העליון מול החדר במנוחה, כשהפרש בא מהדחיסה ומהנקודות. סוף הקליפ בהיר ב-2–3 רמות מהחדר, וזה מתחת לסף (לידיעה). הזנבות זהים לסוף הרגליים: ‏PSNR של 34–39dB.",
+    "jump": "קפיצה של 2 תחנות ויותר: 1.75 ש' של יציאה מהרגל הראשונה, דהייה באור, וזנב של 2.5 ש' שנוחת על החדר. סלון ← רחצה לוקח כ-5.0 ש', במקום 29 ש' ברצף. הקפיצה לא מאיצה את הקליפ (rate 1), אלא חותכת ומדהה, וזה מותר לפי FB32. נסיגה היא דהייה של כ-0.5 ש'.",
+    "gaps": "רגל 6 (ילדה ← עבודה) בלי קליפ (M5). רגליים 2–5 עוד לא עברו QA רינדור (לוח 2232). כאן נבדקו ניגון ורציפות בלבד, ולא נאמנות המוצרים בקליפ."
+  },
+  "performance": {
+    "desktop_localhost": "הדלת מוכנה אחרי 1.9 ש'. עד החדר הראשון 16.3 ש', כולל 11.2 ש' של הליכה. לפני \"היכנסו\" ירדו 17.2MB, מתוכם 13.5MB של קליפ ההגעה שירד פעמיים.",
+    "phone_localhost": "הדלת מוכנה אחרי 1.6–2.0 ש'. עד החדר 16.5 ש'. ‏8.9MB עד החדר, מתוכם 5.1MB של ההגעה שירדה פעמיים.",
+    "phone_12mbps_60ms": "הדלת נראית אחרי 0.7 ש'. \"היכנסו\" מוכן אחרי 4.3 ש' (6.3MB). החדר במנוחה אחרי 16.7 ש'. ב\"הבא\" הרגל מתחילה לזוז רק אחרי 2.6 ש'.",
+    "phone_5mbps_80ms": "\"היכנסו\" מוכן אחרי 8.6 ש'. החדר אחרי 21.2 ש'. ב\"הבא\" הרגל מתחילה לזוז רק אחרי 4.9 ש', ואין סימן טעינה.",
+    "spec": "השלד קובע טעינה ראשונה של חדר עד 3MB במובייל, וטעינה מראש של המעברים שאפשר להגיע אליהם. שניהם לא מתקיימים (M6, ‏M7).",
+    "video_sizes_mb": { "arrival": [7.08, 2.68], "leg1": [3.44, 1.29], "leg2": [7.99, 2.47], "leg3": [7.36, 2.5], "leg4": [7.59, 2.46], "leg5": [6.97, 2.46], "tails": [1.63, 0.6], "note": "[מחשב 1920@60, טלפון 1080@30]" }
+  },
+  "styles": {
+    "result": "עובר: FB53 ו-FB56 מתקיימים. הסגנון לא קופץ.",
+    "detail": "התפריט מציג 6 סגנונות. לנורדי, כפרי מודרני, בוהו וים-תיכוני יש שער מגזין, \"קנו את המראה\" ו\"בקרוב\" בכל 7 החדרים, תמיד בסגנון שנבחר ואף פעם לא בחדר מודרני חם. לנורדי 3 פריימים בשער. לג׳אפנדי סלון משלו (M0-J), ובשאר החדרים \"בקרוב\". הסגנון נשמר בדף מוצר ובחזרה (\"חזרה לחדר\"), בקישור הסיור בכותרת, ובטעינה מחדש של ה-Artifact (sessionStorage). מה שלא נשמר הוא \"אחורה\" של הדפדפן (M1)."
+  },
+  "bugs": [
+    {
+      "id": "SB1",
+      "severity": "blocking",
+      "title_he": "PR1: תקריב ×1.7 על השלישייה המודפסת בסלון, הדפס שזכויותיו \"unclear\"",
+      "style": "warm-modern",
+      "room": "living-room (M0-W)",
+      "viewport": "desktop + phone",
+      "repro": [
+        "פותחים את הקישור ולוחצים \"היכנסו\". ההגעה נוחתת בסלון.",
+        "במחשב: לוחצים על הנקודה במסגרת האמצעית מעל הספה. בטלפון: לוחצים על האריח \"תמונה ממוסגרת\" ברצועה.",
+        "המצלמה נכנסת לתקריב ×1.7 על שלושת ההדפסים, והם ממלאים את המסך."
+      ],
+      "evidence": {
+        "runtime": "window.__hdTour.cam.z = 1.696 אחרי פתיחת framed-art. בנתוני הבנייה closeup:true ו-hero:true.",
+        "data": "הכרטיס framed-art-aliexpress-frameless-minimalist-wall-art-631735: ‏images.usage_rights = \"unclear\". בשאר החדרים הדפס כזה הוא ×1 בלבד, closeup:false ו-z 1.06.",
+        "console": "אין",
+        "network": "אין"
+      },
+      "screenshots": [
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-cu-living-room-framed-art.jpg",
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/phone-cu-living-room-framed-art.jpg"
+      ],
+      "likely_area": [
+        "site/tools/tour/living-room-m0w.warm-modern.json: אין בו רשימת prints, ולכן כלל הזכויות של make-tour-room.ts (x1) לא חל על 631735",
+        "site/.generated/tour.living-room.warm-modern.json: ‏framed-art closeup:true. גם תקריבי accent-sconces ו-cushions מצלמים את ההדפסים"
+      ],
+      "owner": "frontend-dev",
+      "fix": "להכניס את 631735 לכלל ×1 בסלון M0-W: בלי תקריב, ותקריבי השכנים לא מראים אותו. לבנות מחדש את השיתוף."
+    },
+    {
+      "id": "SB2",
+      "severity": "blocking",
+      "title_he": "PR1: שכבות הדפס בבניית השיתוף ודפי מוצר של הדפסים: תמונה ריקה, \"ממוסגרת\" ובלי \"ללא מסגרת\"",
+      "style": "warm-modern (וגם נורדי ב\"קנו את המראה\")",
+      "room": "master / master-mb1 (תמונה מעל המיטה), ושער הנורדי",
+      "viewport": "desktop + phone",
+      "repro": [
+        "בפאנל \"המשך הסיור\" לוחצים \"חדר שינה\", ואז על הנקודה בתמונה שמעל המיטה. מופיע \"₪349 · לעמוד המוצר\".",
+        "לוחצים \"לעמוד המוצר\". נפתח /p/framed-art-japandi-bare-branch-pcu58/?v=70x100-no-frame.",
+        "אזור התמונה הראשית ריק לגמרי: קופסה בצבע קרם, בלי צילום ובלי שם.",
+        "הכותרת היא \"תמונה ממוסגרת קנבס, שיבולת שועל\", ויש אפשרויות \"עם מסגרת\". המילים \"ללא מסגרת\" לא מופיעות בדף.",
+        "ב\"עוד בעמדה הזו\" מוצגות 3 תמונות ממוזערות של שלישיות הדפסים, שהן שכבות הדפס של הסלון הנורדי הישן. הקישור הראשון פותח הדפס נוסף עם אותה תמונה ריקה.",
+        "בנוסף, בשער הנורדי \"קנו את המראה\" מוכר \"שלישיית הדפסים גאומטריים, שיבולת שועל ופחם ₪199\"."
+      ],
+      "evidence": {
+        "files_in_build": "dist-share/media/rooms/living-room/nordic/M0/slots/framed-art/{1,2,3}.product.1920.webp: שלוש שלישיות של הדפסים, 563×267. יש להן הפניות ב-index.html.",
+        "runtime": "בדף ההדפס: main figure img = [] (אין תמונה). ‏/rooms/living-room/, כלי העיצוב הנורדי הישן \"סלון · נורדי · תמונות זמניות\" עם גלגל של 3 הדפסים, נמצא בבנייה. מגיעים אליו מהקישור כשאין WebGL2, ומפירורי הלחם בדף מוצר בלי כרטיס חזרה.",
+        "console": "אין",
+        "network": "אין 404. הקבצים קיימים ונטענים."
+      },
+      "screenshots": [
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-pdp-master-print.png",
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-crawl-13.jpg",
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/cmp/nordic-m0-framed-art.png",
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-crawl-25.jpg",
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-s-nordic-0-gate.png"
+      ],
+      "likely_area": [
+        "site/tools/finalize-artifact.ts: מעתיק את כל הסצנה של scene.living-room.nordic, כולל slots/framed-art. ‏sharePrintsOut ב-web/vite.config.ts מסיר רק את studio-prints",
+        "site/web/src/pages/Product.tsx: ‏slot-more משתמש ב-optionImage מהסצנה הנורדית. אין fallback לתמונה ראשית כשהצילום של הדפס הוסר",
+        "site/web/src/catalog.ts: דפי ההדפסים מסומנים artifact",
+        "site/tools/make-styles.ts: ‏look של הנורדי כולל הדפס עם מחיר",
+        "site/tools/check-artifact.ts: לא נכשל על שכבות הדפס"
+      ],
+      "owner": "frontend-dev",
+      "fix": "בבניית השיתוף: בלי שכבות framed-art של הסצנה הנורדית, ובלי דפי מוצר להדפסים, או דף בשם עם \"ללא מסגרת\" ובלי מחיר. להוציא הדפסים מ\"קנו את המראה\". להוסיף ל-check-artifact בדיקה שנכשלת על שכבת הדפס."
+    },
+    {
+      "id": "SB3",
+      "severity": "blocking",
+      "title_he": "דף המוצר של השטיח: מחירים הפוכים (160×230 ב-₪5,149, ‏230×330 ב-₪1,299), והוא סותר את \"עוד לא במכירה\" בסיור",
+      "style": "warm-modern",
+      "room": "living-room, master-mb1, work (השטיח)",
+      "viewport": "desktop + phone",
+      "repro": [
+        "בסלון לוחצים על השטיח. בחלון כתוב \"עוד לא במכירה\" ויש קישור \"לעמוד המוצר\".",
+        "לוחצים \"לעמוד המוצר\". נפתח /p/rug-braided-wool-natural-jzzjv/?v=230x330+square, ושם \"₪1,299 כולל מע״מ\" ו-12 מידות.",
+        "בוחרים 200×300: ‏₪2,959. בוחרים 160×230: ‏₪5,149. השטיח הקטן יותר יקר פי 4.",
+        "בכל מידה התיאור נשאר \"מידות: 230 × 330 ס\"מ\". זמן האספקה 3–7 ימים, כי זה מוצר של קמעונאי ישראלי."
+      ],
+      "evidence": {
+        "runtime": "גם ב-MB1 וגם בחדר העבודה \"לעמוד המוצר\" של השטיח פותח את אותו דף, עם v=200x300 ו-v=160x230.",
+        "rules": "FB59 (היום): השטיחים של הקמעונאים מוחלפים וסומנו \"בקרוב\" לפי FB43. בג׳אפנדי זה כבר עובד (/soon/...). ‏FB56: מוצר בלי מחיר מוצג תמיד כ\"עוד לא במכירה\".",
+        "console": "אין",
+        "network": "אין"
+      },
+      "screenshots": [
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-pdp-rug.png",
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-crawl-19.jpg",
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-crawl-21.jpg"
+      ],
+      "likely_area": [
+        "השורות של וריאנטי השטיח בקטלוג או ב-data/economics: מחירים זמניים לא תקינים",
+        "site/web/src/tour/TourPage.tsx ו-.generated/tour-skus.json: שטיח \"עוד לא במכירה\" מקשר ל-/p/ ולא ל-/soon/",
+        "בתור של MOCK22 (FB59)"
+      ],
+      "owner": "frontend-dev + סוכן התמחור",
+      "fix": "ב-MOCK22: השטיח במודרני החם הוא ממלא מקום \"בקרוב\", ומקשר לדף /soon/ כמו בג׳אפנדי. הדף /p/ של הקמעונאי לא נכנס לשיתוף."
+    },
+    {
+      "id": "M1",
+      "severity": "medium",
+      "title_he": "\"אחורה\" של הדפדפן או תנועת החזרה בטלפון מדף מוצר: בפעם הראשונה כלום, בפעם השנייה יוצאים מהאתר",
+      "style": "כל הסגנונות",
+      "room": "כל דף מוצר",
+      "viewport": "phone (גם desktop)",
+      "repro": [
+        "בסלון פותחים את האגרטל ולוחצים \"לעמוד המוצר\".",
+        "מבצעים \"אחורה\" בדפדפן או תנועת חזרה בטלפון: נשארים בדף המוצר, וזה רק מוחק את רשומת ההיסטוריה של התקריב.",
+        "\"אחורה\" שוב: הדפדפן עוזב את ה-Artifact ועובר לדף הקודם. ב-claude.ai זה אומר לצאת מהאתר."
+      ],
+      "evidence": {
+        "runtime": "probe4: ‏history.length 4 בתקריב ו-4 בדף המוצר. אחרי back ראשון h1 עדיין של האגרטל. אחרי back שני מגיעים ל-'PREVIOUS SITE'.",
+        "console": "אין",
+        "network": "אין"
+      },
+      "screenshots": ["/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/phone-back1-from-pdp.png"],
+      "likely_area": ["site/web/src/router.ts: ב-MEMORY ‏navigate לא דוחף רשומת היסטוריה, ו-initRouter חוזר מיד בלי popstate", "רשומת ההיסטוריה של התקריב ב-TourPage.tsx"],
+      "owner": "frontend-dev",
+      "fix": "ב-Artifact לדחוף pushState (באותה כתובת) בכל מעבר דף, ולטפל ב-popstate בנתב הזיכרון, כך ש\"אחורה\" יחזור לסיור עם הכרטיס."
+    },
+    {
+      "id": "M2",
+      "severity": "medium",
+      "title_he": "בכל דף מוצר \"עוד בעמדה הזו\" מציג את העמדה של הסלון הנורדי הישן: מוצרים אחרים וחיתוכים מהרינדור (FB29), ומחירים שסותרים את הגלגל",
+      "style": "warm-modern, japandi",
+      "room": "כל 22 דפי המוצר",
+      "viewport": "desktop + phone",
+      "repro": [
+        "בסלון לוחצים על האגרטל ואז \"לעמוד המוצר\".",
+        "התמונה הראשית היא צילום סטודיו של אגרטל גבוה ומקומט. אבל ב\"עוד בעמדה הזו\" השורה \"הדף הזה\" מראה אגרטל עגול ונמוך, חתוך מהרינדור הנורדי וקטוע בחלקו העליון.",
+        "\"אגרטל קרמיקה, פחם\" עולה ₪199 בדף, ובגלגל של הסלון ₪219. השורה השלישית היא מוצר שלא נמצא בגלגל.",
+        "בדף של שמיכת חדר השינה או של מנורת חדר העבודה, השורה העליונה וה-run-head אומרים \"02 · סלון · כיסוי ספה\"."
+      ],
+      "evidence": {
+        "runtime": "t9: ‏fromRooms=3 בכל 22 הדפים. התמונות מ-media/rooms/living-room/nordic/M0/slots/<slot>/N.product.1920.webp (102×110 באגרטל). בשטיח \"גרסה 2/3: עוד לא במכירה\" עם פסים דקים.",
+        "console": "אין",
+        "network": "אין"
+      },
+      "screenshots": [
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-pdp-vase.png",
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/cmp/nordic-m0-vase.png",
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-pdp-rug.png"
+      ],
+      "likely_area": ["site/web/src/pages/Product.tsx (slot-more, run-head: ‏where = העמדה בקטלוג של הסלון הנורדי)", "site/web/src/catalog.ts (scene של ה-Artifact)"],
+      "owner": "frontend-dev",
+      "fix": "בדף שנפתח מהסיור, \"עוד בעמדה הזו\" מציג את אפשרויות הגלגל של אותה עמדה בסיור, עם תמונות סטודיו ומחירי הגלגל, וה-run-head מציג את החדר שממנו הגיעו. אחרת להסתיר את המקטע."
+    },
+    {
+      "id": "M3",
+      "severity": "medium",
+      "title_he": "דף המוצר לא מתעדכן לפי ה-SKU שנבחר: הכותרת קבועה, והמחיר סותר את הגלגל",
+      "style": "warm-modern",
+      "room": "master / master-mb1 (שמיכה), living (עציץ), work",
+      "viewport": "desktop + phone",
+      "repro": [
+        "ב-MB1 פותחים את השמיכה, בוחרים גרסה 2 (חום פשתן, ‏₪139 בגלגל) ולוחצים \"לעמוד המוצר\".",
+        "בדף הכותרת \"שמיכת מוסלין כותנה עם פרנזים, לבן שנהב\" והמחיר ₪119. גם בפקאן ובחימר הכותרת \"לבן שנהב\".",
+        "בעציץ עם v=beige+medium הכותרת \"...בז', גדול\" והמחיר ₪159.",
+        "באגרטל, אחרי מעבר למידה \"קטן\", התיאור עדיין \"16 × 16 × 32 ס\"מ\"."
+      ],
+      "evidence": { "runtime": "t9 crawl-16/17/18: ‏h1 זהה בשלושת הצבעים, ומחיר flax-brown ‏₪119 מול ₪139 בגלגל של t6", "console": "אין", "network": "אין" },
+      "screenshots": [
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-crawl-17.jpg",
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-crawl-12.jpg"
+      ],
+      "likely_area": ["site/web/src/pages/Product.tsx: ‏h1 = p.name_he, ‏description לא לפי וריאנט", "מחירי הווריאנטים ב-.generated/catalog.public.json מול מחירי האפשרויות ב-tour.*.json"],
+      "owner": "frontend-dev + סוכן התמחור",
+      "fix": "כותרת ומידות לפי הווריאנט הנבחר. מקור מחיר אחד לגלגל ולדף."
+    },
+    {
+      "id": "M4",
+      "severity": "medium",
+      "title_he": "לרוב המוצרים אין דף מוצר: 151 מתוך 196 אפשרויות עם מחיר בלי \"לעמוד המוצר\", ו\"קנו את המראה\" בשערים לא לחיץ",
+      "style": "כל הסגנונות",
+      "room": "כל החדרים, ושערי המגזין",
+      "viewport": "desktop + phone",
+      "repro": [
+        "בסלון לוחצים על מנורת הרצפה (₪769), הקערה (₪69) או התלויה (₪429): אין \"לעמוד המוצר\".",
+        "בגלגל האגרטל, לגרסה 2 (₪219) ולגרסה 3 (₪239) אין דף.",
+        "בשער הנורדי לוחצים על אריח ב\"קנו את המראה\": לא קורה כלום. האריח מציג את השם פעמיים, בלי תמונה."
+      ],
+      "evidence": { "runtime": "t6: ‏234 אפשרויות, 38 לא במכירה, 196 עם מחיר, מתוכן 151 בלי קישור. בבנייה 16 דפי מוצר שונים בלבד. ‏look-item הוא LI בלי קישור.", "console": "אין", "network": "אין" },
+      "screenshots": [
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-cu-living-room-floor-lamp.jpg",
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-s-nordic-0-gate.png"
+      ],
+      "likely_area": ["site/web/src/catalog.ts (‏__ARTIFACT__ && !f.artifact ← null)", "site/web/src/tour/TourPage.tsx (look-item)"],
+      "owner": "frontend-dev",
+      "fix": "להחליט עם המנהל: דף מוצר בשיתוף לכל מוצר עם מחיר, או טקסט אחיד כמו \"פרטים בקרוב\". אריח \"קנו את המראה\" צריך להיראות לא-לחיץ, או לפתוח משהו."
+    },
+    {
+      "id": "M5",
+      "severity": "medium",
+      "title_he": "רגל 6 (ילדה ← עבודה) בלי קליפ: דהייה של 0.9 ש' באור במקום הליכה",
+      "style": "warm-modern",
+      "room": "girl → work",
+      "viewport": "desktop + phone",
+      "repro": ["בחדר הילדה לוחצים \"הבא: חדר עבודה\". אין הליכה, רק דהייה קצרה דרך אור.", "קפיצה שנגמרת בחדר העבודה (מהסלון או מהילד) נגמרת באותה דהייה, בלי זנב."],
+      "evidence": { "runtime": "t2: ‏leg6 נמשכת 934 ms, בלי וידאו. ‏trip.hops[1] = {leg:'leg6', real:false, fade:800}. ב-route.json: ‏leg6 real=null.", "console": "אין", "network": "אין" },
+      "screenshots": ["/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/cmp/route-sheet-desktop.png"],
+      "likely_area": ["site/tools/tour/route.json (leg6)", "motion-agent: קליפ רגל 6 וזנב"],
+      "owner": "motion-agent",
+      "fix": "קליפ לרגל 6 וזנב שלה, לפי FB21 ו-FB27. עד אז לומר לבעלים במפורש ש-5 מתוך 6 רגליים אמיתיות."
+    },
+    {
+      "id": "M6",
+      "severity": "medium",
+      "title_he": "הרגל הבאה לא נטענת מראש: אחרי \"הבא\" יש עמידה של 2.6–4.9 ש' בטלפון, בלי סימן טעינה",
+      "style": "warm-modern",
+      "room": "כל רגל",
+      "viewport": "phone (ובמחשב ברשת איטית)",
+      "repro": [
+        "בטלפון ברשת של 5–12 Mbps מגיעים לסלון ומחכים במנוחה.",
+        "לוחצים \"הבא: מטבח\". רצועת המוצרים נעלמת, והכפתור כבר כתוב \"הבא: חדר רחצה\", אבל התמונה עומדת 2.6 ש' (ב-12Mbps) או 4.9 ש' (ב-5Mbps) עד שהרגל זזה."
+      ],
+      "evidence": {
+        "network": "t0: ‏leg1.1080.30.mp4 (1.26MB) מתבקש רק ברגע הלחיצה. רגל 2 במחשב שוקלת 8MB.",
+        "runtime": "t8: ‏leg1_first_move_ms 2614 ב-12Mbps ו-4867 ב-5Mbps",
+        "console": "אין"
+      },
+      "screenshots": ["/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/cmp/phone-wait.png"],
+      "likely_area": ["site/web/src/tour/media.ts (whole)", "site/web/src/tour/TourPage.tsx (travel/leg start)"],
+      "owner": "frontend-dev",
+      "fix": "לטעון ברקע את הרגל הבאה ואת הזנב כשהחדר במנוחה (שלד: \"טוענים מראש רק את המעברים שאפשר להגיע אליהם\"), ולהציג סימן המתנה עדין אם הקובץ עוד לא מוכן."
+    },
+    {
+      "id": "M7",
+      "severity": "medium",
+      "title_he": "קליפ ההגעה יורד פעמיים, ומשקל הטעינה הראשונה 8.9MB בטלפון ו-17.2MB במחשב",
+      "style": "warm-modern",
+      "room": "הדלת",
+      "viewport": "desktop + phone",
+      "repro": ["פותחים את הקישור ונשארים בדלת. לפני כל לחיצה הדפדפן מוריד את arrival.*.mp4 פעמיים."],
+      "evidence": {
+        "network": "לוג השרת: ‏GET /media/tour/arrival/arrival.1080.30.mp4 עם range=bytes=0- (רכיב הווידאו), ואחרי 1 ש' אותו קובץ עם range=None (fetch ל-blob). ‏CDP encodedDataLength: פעמיים 2613KB בטלפון, ופעמיים 6910KB במחשב.",
+        "spec": "השלד: טעינה ראשונה של חדר עד 3MB במובייל",
+        "console": "אין"
+      },
+      "screenshots": [],
+      "evidence_files": ["/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/t0-phone.json", "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/srv-5304.log"],
+      "likely_area": ["site/web/src/tour/TourPage.tsx או arrival.ts: ‏<video> עם src של הכתובת לפני שה-blob מוכן", "site/web/src/tour/media.ts (whole)"],
+      "owner": "frontend-dev",
+      "fix": "הורדה אחת: לא לתת לרכיב הווידאו את הכתובת לפני ה-blob, או להשתמש ב-preload=none או poster עד ההחלפה. אחרי זה למדוד שוב מול 3MB."
+    },
+    {
+      "id": "M8",
+      "severity": "medium",
+      "title_he": "טלפון: החלפת מוצר שנמצא מחוץ לחיתוך המסך לא נראית בחדר",
+      "style": "warm-modern",
+      "room": "living (אגרטל על האדן), master (אגרטל על אדן החלון), boy (תומכי ספרים וכלי עפרונות בקצה)",
+      "viewport": "phone",
+      "repro": [
+        "בטלפון, בחדר השינה, לוחצים על האריח \"אגרטל על אדן החלון\" ובוחרים גרסה 2 או 3 ב\"בחירה\".",
+        "המצלמה חוזרת למנוחה במרכז, והאדן מחוץ למסך. רק האריח ברצועה משתנה, ובחדר לא רואים את ההחלפה."
+      ],
+      "evidence": { "runtime": "t6 בטלפון: ‏sill-vase ו-vase: ‏selection 2/3, אבל המסך לא השתנה (hash זהה), כי המוצר מחוץ ל-window", "console": "אין", "network": "אין" },
+      "screenshots": ["/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/cmp/phone-master-sill.png"],
+      "likely_area": ["site/web/src/tour/TourPage.tsx: הבחירה סוגרת את התקריב ומחזירה את המצלמה למנוחה"],
+      "owner": "frontend-dev",
+      "fix": "בטלפון, אחרי בחירה לחשוף את המוצר במנוחה: להשאיר את המצלמה עליו או להזיז את ה-cu כך שייראה."
+    },
+    {
+      "id": "M9",
+      "severity": "medium",
+      "title_he": "במסך צר ב-deviceScaleFactor 1 הגרסה שנבחרה לא מצוירת: הקערה והפמוטים נשארים בגרסה 1",
+      "style": "warm-modern",
+      "room": "living (קערה, פמוטים), boy (תומכי ספרים, כלי עפרונות)",
+      "viewport": "phone emulation ב-DSF 1, וחלון מחשב של 390px ב-DSF 1. ב-DSF 2 וב-DSF 3 (אייפון אמיתי) זה עובד.",
+      "repro": [
+        "חלון ברוחב 900px ומטה ב-DSF 1. בסלון פותחים את הקערה, מסובבים לגרסה 2 \"קערת בטן קרמיקה, לבן חם\" ולוחצים \"בחירה\".",
+        "על השולחן נשארת הקערה השחורה."
+      ],
+      "evidence": { "runtime": "probe7: ב-DSF 1 ‏compositionChanged=true ו-screenChanged=false. ב-DSF 2 וב-DSF 3 שניהם true. ‏selection=2 בכל המקרים.", "console": "אין", "network": "אין" },
+      "screenshots": ["/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/cmp/bowl-probe.png"],
+      "likely_area": ["site/web/src/tour/engine.ts או gl.ts: ציור המסך מהקומפוזיציה ברוחב window קטן ב-DSF 1 (מטמון או mip)"],
+      "owner": "frontend-dev",
+      "fix": "לצייר את המסך מחדש אחרי ה-reveal גם ב-DSF 1. עדיפות נמוכה בתוך הבינוניים, כי בטלפונים אמיתיים זה תקין."
+    },
+    {
+      "id": "M10",
+      "severity": "medium",
+      "title_he": "טקסט פנימי או לא מדויק שהמבקר רואה",
+      "style": "warm-modern, japandi",
+      "room": "שונים",
+      "viewport": "desktop + phone",
+      "repro": [
+        "ג׳אפנדי ← חדר שלא נבנה (למשל עבודה): בשער כתוב \"הפריים עוד בבדיקה · חדר עבודה בסגנון ג׳אפנדי: בקרוב\", אף ש-M0-J אושר.",
+        "חדר רחצה (B2), מנורות ליד המראה: בכותרת התקריב \"זוג מנורות קיר ליד המראה (B2)\".",
+        "מטבח D2, סט הכלים: \"סט כלים (ערימה על המדף הימני) קרמיקה, אלון בהיר\". מטחנות מלח ופלפל: \"(קו אחד)\". אגרטל במדף בחדר השינה: \"(שמאל)\".",
+        "דף מנורת הרצפה בג׳אפנדי: \"תעודה: CE (seller Certification attribute; also RoHS, LVD, GS)\".",
+        "בסלון \"14 מוצרים למכירה בחדר\", אבל 4 מתוכם (השלישייה, השטיח, הכריות, שולחן הקפה) \"עוד לא במכירה\".",
+        "בגלגלים יש אפשרויות עם שם זהה: השמיכה בחדר הילד ובחדר הילדה, 3 פעמים \"שמיכה מקופלת\". השטיחון ברחצה. ההדפסים בחדר העבודה, שבהם שלושת הקלפים הם אותו טקסט \"תמונה ממוסגרת מעל השולחן\", בלי תמונה."
+      ],
+      "evidence": { "runtime": "t6: שמות העמדות והאפשרויות. ‏t5 ו-t10: טקסט השער. ‏t9: דף floor-lamp.", "console": "אין", "network": "אין" },
+      "screenshots": [
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/cmp/japandi-gate-crop.png",
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-cu-bath-vanity-sconces.jpg",
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/cmp/cu-tableware-crop.png",
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-crawl-23.jpg",
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-wheel-work-framed-art.jpg",
+        "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-03-living.png"
+      ],
+      "likely_area": [
+        "site/tools/make-styles.ts:204 (‏'הפריים עוד בבדיקה')",
+        "data/catalog/names-he.json ו-option-labels-he.json (שמות עם הערות מיקום, B2, צבע חסר)",
+        "הטקסט של תעודת המנורה בכרטיס",
+        "site/web/src/tour/TourPage.tsx ‏tour-sale (הספירה כוללת את מה שלא במכירה)"
+      ],
+      "owner": "frontend-dev + master-designer (שמות)",
+      "fix": "להסיר את הערות המיקום והקודים, להוסיף צבע לשם של כל אפשרות, לתרגם או להסתיר טקסט ספק באנגלית, לספור רק מה שבמכירה (או לכתוב \"מהם X עוד לא במכירה\"), ולהחליף את \"הפריים עוד בבדיקה\" בניסוח ציבורי."
+    },
+    {
+      "id": "M11",
+      "severity": "medium",
+      "title_he": "הסלון היפני: תקריב בלי פרלקסה (אין מפת עומק), ואין גלגלים",
+      "style": "japandi",
+      "room": "living-room--japandi (M0-J)",
+      "viewport": "desktop + phone",
+      "repro": ["סגנון ← ג׳אפנדי. לוחצים על כל מוצר: התקריב הוא הגדלה שטוחה ×1.6 בלי עומק.", "לכל 13 המוצרים יש אפשרות אחת, בלי גלגל."],
+      "evidence": { "runtime": "t6: בכל העמדות n=1. ‏docs/qa/site-closeups-2026-12-08.json: ‏depth_map:false ל-M0-J (ידוע).", "console": "אין", "network": "אין" },
+      "screenshots": ["/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-cu-living-room--japandi-vase.jpg"],
+      "likely_area": ["motion-agent: מפת עומק ל-M0-J", "תוכנית גלגלי הסלון היפני (FB52: מחוץ לתקרה)"],
+      "owner": "motion-agent (עומק), המנהל (גלגלים)",
+      "fix": "ידוע. לומר לבעלים שבג׳אפנדי התקריב שטוח ואין גלגל עד המפה והתוכנית."
+    },
+    {
+      "id": "L1",
+      "severity": "low",
+      "title_he": "דפי האתר הישן בבנייה: \"בית אחד. כל פריט בו אפשר לקנות\" (/) וכלי העיצוב הנורדי \"תמונות זמניות\" (/rooms/living-room/)",
+      "style": "nordic (ישן)",
+      "room": "—",
+      "viewport": "desktop + phone",
+      "repro": ["מגיעים לשם רק מהקישור \"לסלון בכלי העיצוב\" כשאין WebGL2, או מפירורי הלחם \"בית / סלון\" בדף מוצר שנפתח בלי כרטיס חזרה. במסלול רגיל מהסיור זה לא קורה (נבדק)."],
+      "evidence": { "runtime": "t9 crawl-24/25/26. החלק של ההדפסים נכלל ב-SB2.", "console": "אין", "network": "אין" },
+      "screenshots": ["/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/bughunt/shots/desktop-crawl-24.jpg"],
+      "likely_area": ["site/web/src/tour/TourPage.tsx (noGl link)", "site/web/src/pages/Product.tsx (crumbs בלי כרטיס)", "site/tools/finalize-artifact.ts (scene נורדי)"],
+      "owner": "frontend-dev",
+      "fix": "ל-backlog-low: בבניית השיתוף להפנות הכול לסיור, ולהוריד את הסצנה הנורדית הישנה."
+    }
+  ],
+  "info_below_threshold": [
+    "סוף כל קליפ בהיר ב-2–3 רמות RGB מפריים החדר. עם מיזוג של 180ms זה לא נראה.",
+    "בטלפון כפתור הזום חופף את האריח הראשון ב-7px. לא נראה.",
+    "בטלפון פס התחנות מוסתר בכוונה (design C, ‏MOCK10). קפיצה בטלפון עוברת דרך הפאנל, ועובדת.",
+    "ב-iframe בסנדבוקס בלי allow-same-origin (מקור אטום) הסיור לא נטען, כי המדיה חוצת מקור. זה תלוי במארח. גרסאות קודמות עבדו ב-claude.ai, ולכן לא נרשם כבאג.",
+    "השמיכה של הילד, גרסה 2: קלף הסטודיו בהיר מהשכבה בחדר. כנראה מהאור בפינה (QA r2 עבר). לידיעה לבדיקת הרינדור הבאה.",
+    "רגליים 2–5 והזנבות מסומנים ב-route.json ‏'pending (qa-agent)'. QA הרינדור שלהם מתוכנן לאבן הדרך שלפני HD_PUBLIC=1."
+  ],
+  "passed": [
+    "ההגעה, רגליים 1–5, הזנבות, הקפיצות והנסיגה מתנגנים חלק, בלי שחור ובלי עצירה, ונוחתים על פריים החדר",
+    "FB53 ו-FB56: הסגנון נשמר, ו\"בקרוב\" בסגנון הנכון בכל חדר",
+    "כל 175 הנקודות במחשב נפתחות ונסגרות. התקריב נכנס לכל מוצר מותר, וההדפסים ושכניהם נשארים ב-×1, חוץ מ-SB1",
+    "59 החלפות בגלגל במחשב: הבחירה והקומפוזיציה משתנות, והחזרה לגרסה 1 משחזרת בדיוק",
+    "\"חזרה לחדר\" מדף מוצר נוחת באותו פריים ובאותו סגנון. כך גם קישור \"הסיור\" בכותרת וטעינה מחדש",
+    "בשיתוף אין סל ואין קופה. בכל דף כתוב \"החנות נפתחת בקרוב\"",
+    "PR1 בג׳אפנדי: framed-art הוסר מהסלון היפני, ואין studio-prints או internal.* בבנייה",
+    "RTL: ‏dir=rtl ו-lang=he, בלי חריגה מהמסך, בלי טקסט עברי ב-LTR ובלי פקדים חופפים במצבי הסיור"
+  ]
+}

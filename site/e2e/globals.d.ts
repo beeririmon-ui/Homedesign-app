@@ -98,8 +98,10 @@ type TourEngineT = {
   toRoom(id: string, ms: number): Promise<void>;
   /** MOCK20: a slot in the room or out of it (the tests: the room empty, its reveal's first state) */
   settle(slot: string, visible: boolean): void;
-  /** MOCK20: the frame on the canvas (its style, its slots) */
-  room: { room: string; style: string; slots: { id: string; options: unknown[] }[] };
+  /** MOCK22: a slot's layers for the next frame of an effect (the tests watch the reveal: the branch with its vase) */
+  pose(slot: string, poses: { a?: number; s?: number; pos?: number }[]): void;
+  /** MOCK20: the frame on the canvas (its style, its slots); MOCK22: its frame (camera) id */
+  room: { room: string; style: string; frame?: string; slots: { id: string; options: unknown[] }[] };
   /** MOCK20: the layers of the next composition, by texture key (the tests: the empty base over the lit one) */
   debugList(): { key: string; opacity: number }[];
   camFor(box: TourBox, reserve: number): TourCamT;
