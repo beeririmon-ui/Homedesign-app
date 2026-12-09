@@ -5,7 +5,7 @@
  "cap": 23970,
  "caps_by_style": {
   "japandi": 6040,
-  "mediterranean": 6760,
+  "mediterranean": 7110,
   "modern-country": 6110
  },
  "estimate_by_style": {
@@ -60,6 +60,12 @@
    "style": "modern-country",
    "who": "the coordinator (FB41, FB53; the designer's addendum ch. 13 of 2026-12-09 after step 0)",
    "allowance": "M0-MC clay, plate, hero, up to 3 group edits, the cushions sample slot (sets B and C, B only with a non-losing blanket price by step 4) and 3 cushion studio stills, up to approval 3; estimate 4,260, hard stop at 6,110; every call priced first and logged as 'sending' before the send, its pid right after; no SKU photo as input or reference in any call"
+  },
+  {
+   "date": "2026-12-09",
+   "style": "mediterranean",
+   "who": "the coordinator (FB60: +350 for the set A cushion still; the cap 7,110)",
+   "allowance": "fix5: one still for set A, one attempt, the set C method (covers folded into quarters, only items sold with an insert stuffed; no SKU photo as input or reference); a unit-gate failure stops and is reported, no retry; hard stop at 7,110 (360 over the 6,750 spent)"
   }
  ],
  "estimate_tool": "var2_estimate_cost (2026-12-03): nano-banana-2 2K image-to-image 400; (2026-12-04): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50; (2026-12-05): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250; (2026-12-08 fix3): nano-banana-2 2K i2i 400, nano-banana-2 1K t2i / i2i 350, flux-2 1K t2i 250, remove-background 50",
@@ -1376,6 +1382,29 @@
    "raw_sha256": "13d0b5de801ac44c",
    "registration": "SIFT 133 inliers, median 1.05 px, unchanged 0.76",
    "verdict": "USED: set C in context: the muted-sage wide-wale corduroy 30x50 lumbar between the unchanged florals, the beige hemmed muslin blanket folded the same way on the armchair; cut in code (tools/slot_m0mc.py) inside its zone, RND2 0 outside it against set A"
+  },
+  {
+   "key": "med-m0med-fix5-studio-cushions-set-A-r8-20261209",
+   "date": "2026-12-09",
+   "style": "mediterranean",
+   "room": "living",
+   "frame": "studio still, cushions set A (fix5, FB60)",
+   "slot": "cushions",
+   "stage": "10 fix5 (FB60: the set A still)",
+   "model": "nano-banana-2 1K i2i 1:1",
+   "priced_tokens": 350,
+   "priced": "var2_estimate_cost 350 (2026-12-09)",
+   "why": "FB60: the set A still, one attempt, the set C method: nano-banana-2 on OUR OWN C r5 return (passed; its Earthy Orange cover, the same SKU, folded into quarters) as the reference for the studio and the fold only; the unit in words (four pieces: three covers WITHOUT inserts and one throw; nothing stuffed)",
+   "input": "image 1 = our C r5 return, https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-9b4c67c17a6300e779aca5c9498e7fff-0-1796822764224-4a79fed7.jpg",
+   "supplier_images": "none",
+   "prompt_file": "scratch m0-med/fix5/prompts/still-A-fix5.txt (sha256 b03842406448d34e)",
+   "forecast": "Mediterranean 6750 + 350 = 7100 of 7110",
+   "state": "sent",
+   "tokens": 0,
+   "pid": "1919b71c-c3db-4325-a530-dc910c19d0f1",
+   "task_id": "eaa930ac38de658bd355e2733ae2223d",
+   "share": "https://www.var2.ai/image/1919b71c-c3db-4325-a530-dc910c19d0f1",
+   "tokens_spent_reported": 350
   }
  ],
  "free_calls": [
@@ -1655,7 +1684,7 @@
  ],
  "left_by_style_cap": {
   "japandi": 1140,
-  "mediterranean": 10,
+  "mediterranean": 360,
   "modern-country": 1610
  }
 }
