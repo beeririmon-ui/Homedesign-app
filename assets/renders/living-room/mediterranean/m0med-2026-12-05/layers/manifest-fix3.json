@@ -1,0 +1,1435 @@
+{
+ "id": "mediterranean-living-room-m0med-2026-12-05-fix3",
+ "room": "living-room",
+ "style": "mediterranean",
+ "frame": "M0-MED",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "base": "../plate-PMED-fix1.png",
+ "empty_state": "../plate-PMED-unlit-fix1.png (the same picture as the base: the empty room is the base, QA F2b)",
+ "camera": {
+  "loc": [
+   0.83,
+   4.69,
+   1.0
+  ],
+  "yaw": 23.0,
+  "lens": 24.0,
+  "u0": 0.49,
+  "v0": 0.63,
+  "tilt": 0,
+  "status": "PROPOSAL (clay/clay-m0med.json): for registration after approval 3 (brief ch. 13)"
+ },
+ "compose": "../plate-PMED-fix1.png; per layer in z order: shadow (multiply, at shadow_z), then the layer (straight alpha); lights (screen, z 90) times (1 - every alpha)",
+ "status": "M0-MED fix3 (FB57: set A to the Earthy Orange 50 and the avocado-green French-flax lumbar). Not QA'd; HD_PUBLIC=0 only.",
+ "method": "clay (tools/clay_m0med.py; camera solved inside the plan's licence) -> guides (guide_m0med.py) -> P-MED seedream 2K (the clay plate guide + the mirrored gate ed7 and its window crop for the look) -> H-MED seedream 2K (hero_input_m0med.py: the plate with the clay products at their places; refs: the mirrored gate + 3 of OUR passed studio stills; no supplier image) -> E-left, E-pend and E12 nano 2K on crops (text only; SIFT/RANSAC zone paste) -> grok segment map (0) + masks_m0med.py -> split_m0med.py (niche lime-wash and the sconces' up-light out in code, relit base, layers, shadows, lights, card-size refits on the layers, shared finish) -> slot_m0med.py (cushion sets B and C: nano 2K in-context edits of the bench crop, registered, tone-fitted, cut in code) -> manifest_m0med.py",
+ "grade": {
+  "tool": "tools/grade_m0med_fix1.py",
+  "exposure": {
+   "lime_median_L": 46.4,
+   "spread_keep": 0.2,
+   "sigma_px": 90,
+   "c_p05": 0.85,
+   "c_p50": 1.0,
+   "c_p95": 1.337
+  },
+  "beams": {
+   "before_median": 29.2,
+   "before_p05": 15.7
+  },
+  "room_curve": [
+   [
+    0,
+    12
+   ],
+   [
+    5,
+    19.5
+   ],
+   [
+    10,
+    27.5
+   ],
+   [
+    20,
+    44
+   ],
+   [
+    30,
+    59
+   ],
+   [
+    40,
+    73
+   ],
+   [
+    46,
+    80.5
+   ],
+   [
+    52,
+    84.5
+   ],
+   [
+    60,
+    88.5
+   ],
+   [
+    70,
+    92
+   ],
+   [
+    80,
+    94.5
+   ],
+   [
+    90,
+    96.3
+   ],
+   [
+    96,
+    97.3
+   ],
+   [
+    100,
+    98.5
+   ]
+  ],
+  "product_curve": [
+   [
+    0,
+    12
+   ],
+   [
+    10,
+    19.5
+   ],
+   [
+    20,
+    30
+   ],
+   [
+    30,
+    41
+   ],
+   [
+    40,
+    51.5
+   ],
+   [
+    50,
+    61.5
+   ],
+   [
+    60,
+    70.5
+   ],
+   [
+    70,
+    78.5
+   ],
+   [
+    80,
+    86
+   ],
+   [
+    90,
+    92.5
+   ],
+   [
+    100,
+    98.5
+   ]
+  ],
+  "iron_curve": [
+   [
+    0,
+    11
+   ],
+   [
+    5,
+    13
+   ],
+   [
+    10,
+    15.5
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    30,
+    30.5
+   ],
+   [
+    40,
+    40
+   ],
+   [
+    100,
+    100
+   ]
+  ],
+  "chroma_exponents": {
+   "room": 0.5,
+   "warm": 0.75,
+   "prod": 0.6,
+   "iron": 0.3
+  }
+ },
+ "colour_fixes": {
+  "set_A": {
+   "white": {
+    "before": [
+     74.3,
+     1.1,
+     2.0
+    ],
+    "after": [
+     74.3,
+     0.9,
+     4.5
+    ]
+   },
+   "offset": {
+    "dL": -7.6866455078125,
+    "cast_ab": [
+     0.9312499761581421,
+     -4.5
+    ],
+    "white_room": [
+     74.3,
+     0.9,
+     4.5
+    ]
+   },
+   "rust": {
+    "words": "French flax rust red 50 x 50 (photo: a brick rust-rose)",
+    "photo_hex": "#AA554F",
+    "photo_Lab": [
+     46.4,
+     34.3,
+     19.7
+    ],
+    "target_in_room": [
+     38.7,
+     34.7,
+     17.5
+    ],
+    "before": [
+     38.8,
+     19.5,
+     20.3
+    ],
+    "dE00_before": 9.3,
+    "px": 21405,
+    "hue_shift_deg": -19.6,
+    "chroma_scale": 1.3,
+    "after": [
+     38.8,
+     32.8,
+     16.4
+    ],
+    "dE00_after": 0.8
+   },
+   "olive": {
+    "words": "French flax olive green 30 x 50 (photo: mustard-olive)",
+    "photo_hex": "#887144",
+    "photo_Lab": [
+     48.7,
+     3.0,
+     28.2
+    ],
+    "target_in_room": [
+     41.0,
+     3.5,
+     26.0
+    ],
+    "before": [
+     55.8,
+     2.3,
+     15.3
+    ],
+    "dE00_before": 15.7,
+    "px": 19591,
+    "L_shift": -14.8,
+    "hue_shift_deg": 0.8,
+    "chroma_scale": 1.3,
+    "after": [
+     41.3,
+     2.7,
+     19.9
+    ],
+    "dE00_after": 3.0
+   },
+   "pendant": {
+    "words": "dense woven rattan dome, honey (step 0: 'Honey #B98A55', the outer weave without the glow)",
+    "photo_hex": "#B98A55",
+    "photo_Lab": [
+     60.9,
+     11.6,
+     35.3
+    ],
+    "target_in_room": [
+     53.2,
+     12.0,
+     33.0
+    ],
+    "before": [
+     40.2,
+     19.1,
+     37.6
+    ],
+    "dE00_before": 13.3,
+    "px": 29618,
+    "L_shift": 13.0,
+    "after": [
+     53.1,
+     19.2,
+     37.6
+    ],
+    "dE00_after": 4.4
+   }
+  },
+  "B": {
+   "911182": {
+    "words": "solid cover C03 rust-orange 30 x 50 (photo: saturated rust)",
+    "photo_hex": "#D47231",
+    "photo_Lab": [
+     58.1,
+     33.9,
+     51.1
+    ],
+    "target_in_room": [
+     50.5,
+     34.4,
+     48.8
+    ],
+    "before": [
+     52.8,
+     22.8,
+     26.7
+    ],
+    "dE00_before": 8.7,
+    "px": 17905,
+    "hue_shift_deg": 5.3,
+    "chroma_scale": 1.3,
+    "after": [
+     52.8,
+     26.3,
+     37.3
+    ],
+    "dE00_after": 4.8
+   },
+   "florals_motif": {
+    "px": 6193,
+    "a_before": 11.7,
+    "a_after": 11.7,
+    "ground_a": 2.1,
+    "scale": 1.0,
+    "note": "F5: toned toward colourway 2's photo (a* 10-14); the SKU swap to ...795 is the coordinator's (hand-off)"
+   }
+  },
+  "C": {
+   "blue": {
+    "words": "linen-look Blue 50 x 50 (photo: a greyer heathered denim)",
+    "photo_hex": "#444B5F",
+    "photo_Lab": [
+     31.9,
+     2.3,
+     -12.6
+    ],
+    "target_in_room": [
+     24.2,
+     2.8,
+     -14.8
+    ],
+    "before": [
+     59.0,
+     -2.7,
+     -10.5
+    ],
+    "dE00_before": 32.1,
+    "px": 15210,
+    "L_shift": -34.8,
+    "hue_shift_deg": 25.0,
+    "chroma_scale": 1.3,
+    "after": [
+     24.5,
+     2.7,
+     -14.0
+    ],
+    "dE00_after": 0.6
+   },
+   "orange": {
+    "words": "washed cotton Earthy Orange 50 x 50 (photo: terracotta)",
+    "photo_hex": "#A65633",
+    "photo_Lab": [
+     45.6,
+     30.1,
+     34.7
+    ],
+    "target_in_room": [
+     37.9,
+     30.5,
+     32.4
+    ],
+    "before": [
+     43.9,
+     21.0,
+     22.6
+    ],
+    "dE00_before": 7.4,
+    "px": 22259,
+    "L_shift": -6.0,
+    "hue_shift_deg": -0.3,
+    "chroma_scale": 1.3,
+    "after": [
+     37.9,
+     27.5,
+     29.2
+    ],
+    "dE00_after": 1.5
+   },
+   "moss": {
+    "words": "washed cotton Moss Green 30 x 50 (photo: khaki olive-brown)",
+    "photo_hex": "#614C2B",
+    "photo_Lab": [
+     33.6,
+     4.3,
+     22.8
+    ],
+    "target_in_room": [
+     25.9,
+     4.7,
+     20.5
+    ],
+    "before": [
+     51.8,
+     0.4,
+     14.0
+    ],
+    "dE00_before": 23.1,
+    "px": 20821,
+    "L_shift": -25.9,
+    "hue_shift_deg": -11.3,
+    "chroma_scale": 1.3,
+    "after": [
+     26.3,
+     4.0,
+     17.8
+    ],
+    "dE00_after": 1.5
+   }
+  }
+ },
+ "layers": [
+  {
+   "slot": "curtains",
+   "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "z": 10,
+   "shadow_z": 9,
+   "default": true,
+   "layer": "layers/curtains/curtains-aliexpress-linen-blend-s-fold-180502-fix1.png",
+   "shadow": "shadows/curtains/curtains-aliexpress-linen-blend-s-fold-180502-fix1.png",
+   "alpha_px": 189425,
+   "shadow_px": 12613,
+   "bbox_px": [
+    0,
+    0,
+    148,
+    1525
+   ],
+   "sold": "yes (brief ch. 5): 299 the pair",
+   "source": "hero-HMED.png cut in code (tools/masks_m0med.py + split_m0med.py)",
+   "note": "one S-fold stack on the near side of the window niche; the sky glow on its window side",
+   "L_star": {
+    "mean": 45.1,
+    "p05": 23.2,
+    "p95": 74.7
+   },
+   "pix_gate": {
+    "cards": [
+     "curtains-aliexpress-linen-blend-s-fold-180502"
+    ],
+    "runs": 3,
+    "verdict": "no copy",
+    "max_inliers": 8
+   },
+   "fix1": "regraded (F1) and re-cut from the same hero; RND2 0"
+  },
+  {
+   "slot": "framed-art",
+   "product": "framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890",
+   "z": 12,
+   "shadow_z": 11,
+   "default": true,
+   "layer": "layers/framed-art/framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890-fix1.png",
+   "shadow": "shadows/framed-art/framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890-fix1.png",
+   "alpha_px": 157495,
+   "shadow_px": 20245,
+   "bbox_px": [
+    1410,
+    620,
+    2042,
+    915
+   ],
+   "sold": "on condition PR1 (no written rights): the layer is OFF on the public site; blank prints",
+   "source": "hero-HMED.png cut in code (tools/masks_m0med.py + split_m0med.py)",
+   "note": "three thin olive-wood frames 50 x 70, no mat, BLANK print areas (the model drew no print; no print layer until written rights, PR1)",
+   "L_star": {
+    "mean": 66.2,
+    "p05": 40.8,
+    "p95": 74.9
+   },
+   "pix_gate": {
+    "cards": [
+     "framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890"
+    ],
+    "runs": 3,
+    "verdict": "no copy",
+    "max_inliers": 8
+   },
+   "public": false,
+   "fix1": "regraded (F1) and re-cut from the same hero; RND2 0"
+  },
+  {
+   "slot": "accent-sconces",
+   "product": "accent-sconces-aliexpress-travertine-cylinder-walnut-choice",
+   "z": 12,
+   "shadow_z": 11,
+   "default": true,
+   "layer": "layers/accent-sconces/accent-sconces-aliexpress-travertine-cylinder-walnut-choice-fix1.png",
+   "shadow": "shadows/accent-sconces/accent-sconces-aliexpress-travertine-cylinder-walnut-choice-fix1.png",
+   "alpha_px": 3706,
+   "shadow_px": 2787,
+   "bbox_px": [
+    1334,
+    616,
+    2156,
+    724
+   ],
+   "sold": "yes: 659 the pair, 339 each",
+   "source": "hero-HMED.png cut in code (tools/masks_m0med.py + split_m0med.py)",
+   "note": "travertine cylinders on walnut blocks, refit to the card in code (L x0.74, R x0.70); light downward only (the upward glow removed in code)",
+   "L_star": {
+    "mean": 48.3,
+    "p05": 14.6,
+    "p95": 75.9
+   },
+   "pix_gate": {
+    "cards": [
+     "accent-sconces-aliexpress-travertine-cylinder-walnut-choice"
+    ],
+    "runs": 3,
+    "verdict": "no copy",
+    "max_inliers": 9
+   },
+   "fix1": "F2: the same downward cone under both lamps (light layer), a soft contact shadow only; no old-size block shadow"
+  },
+  {
+   "slot": "wall-decor",
+   "product": "wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524",
+   "z": 12,
+   "shadow_z": 11,
+   "default": true,
+   "layer": "layers/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix2.png",
+   "shadow": "shadows/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix2.png",
+   "alpha_px": 14329,
+   "shadow_px": 20030,
+   "bbox_px": [
+    2311,
+    837,
+    2539,
+    939
+   ],
+   "sold": "on condition: one shipping offer for the three SKUs as one parcel, then the price (step 0)",
+   "source": "hero-HMED.png cut in code (tools/masks_m0med.py + split_m0med.py)",
+   "note": "the niche trio 13K509 / 01K024 / 07K524 lime-washed in code (the hero drew beige stoneware); 13K509 x1.08 to its 24 cm",
+   "L_star": {
+    "mean": 68.3,
+    "p05": 57.9,
+    "p95": 79.5
+   },
+   "pix_gate": {
+    "cards": [
+     "vase-cj-whitewashed-terracotta-amphora-28"
+    ],
+    "runs": 3,
+    "verdict": "no copy",
+    "max_inliers": 7
+   },
+   "fix1": "F9 / F4: the vessels only (GrabCut + mirror), lime-washed after the grade (L wall + 6, b* 3), the red kept on the lips",
+   "fix2": {
+    "alpha_px_before": 14418,
+    "alpha_px_after": 14329,
+    "feet": [
+     [
+      2324,
+      2396,
+      937
+     ],
+     [
+      2430,
+      2457,
+      936
+     ],
+     [
+      2476,
+      2530,
+      936
+     ]
+    ],
+    "how": "anti-aliased re-trace (gaussian 2.4 field, slope 2.0), 7 px opening per vessel, a 22 % contact at each foot"
+   }
+  },
+  {
+   "slot": "vase",
+   "product": "vase-cj-whitewashed-terracotta-amphora-28",
+   "z": 16,
+   "shadow_z": 15,
+   "default": true,
+   "layer": "layers/vase/vase-cj-whitewashed-terracotta-amphora-28-fix1.png",
+   "shadow": "shadows/vase/vase-cj-whitewashed-terracotta-amphora-28-fix1.png",
+   "alpha_px": 9763,
+   "shadow_px": 23404,
+   "bbox_px": [
+    569,
+    901,
+    668,
+    1071
+   ],
+   "sold": "yes, to price (landing 116; not losing from 159)",
+   "source": "hero-HMED.png cut in code (tools/masks_m0med.py + split_m0med.py)",
+   "note": "the amphora 12K121 in white lime slip with loop handles (E-left), refit x0.79 to 28 cm; one dry olive branch (filler)",
+   "L_star": {
+    "mean": 74.7,
+    "p05": 50.4,
+    "p95": 96.4
+   },
+   "pix_gate": {
+    "cards": [
+     "vase-cj-whitewashed-terracotta-amphora-28"
+    ],
+    "runs": 3,
+    "verdict": "no copy",
+    "max_inliers": 9
+   },
+   "fix1": "regraded (F1) and re-cut from the same hero; RND2 0"
+  },
+  {
+   "slot": "rug",
+   "product": "rug-standin-mediterranean-jute-flatweave-240x340",
+   "z": 20,
+   "shadow_z": 19,
+   "default": true,
+   "layer": "layers/rug/rug-standin-mediterranean-jute-flatweave-240x340-fix1.png",
+   "shadow": "shadows/rug/rug-standin-mediterranean-jute-flatweave-240x340-fix1.png",
+   "alpha_px": 123114,
+   "shadow_px": 7221,
+   "bbox_px": [
+    508,
+    1361,
+    2376,
+    1530
+   ],
+   "sold": "coming soon (FB43 stand-in, no SKU, no price, no buy button)",
+   "source": "hero-HMED.png cut in code (tools/masks_m0med.py + split_m0med.py)",
+   "note": "jute flatweave stand-in 240 x 340, the frame for the partners' rugs",
+   "L_star": {
+    "mean": 70.9,
+    "p05": 35.4,
+    "p95": 96.6
+   },
+   "fix1": "regraded (F1) and re-cut from the same hero; RND2 0"
+  },
+  {
+   "slot": "planter",
+   "product": "planter-mashtelaadhabait-wide-lip-42",
+   "z": 32,
+   "shadow_z": 31,
+   "default": true,
+   "layer": "layers/planter/planter-mashtelaadhabait-wide-lip-42-fix1.png",
+   "shadow": "shadows/planter/planter-mashtelaadhabait-wide-lip-42-fix1.png",
+   "alpha_px": 34591,
+   "shadow_px": 134638,
+   "bbox_px": [
+    885,
+    763,
+    1139,
+    1341
+   ],
+   "sold": "yes, 459 (FB54: the Mashtela wide-lip 42 x 38 replaces the Villa Toscana pot)",
+   "source": "hero-HMED.png cut in code (tools/masks_m0med.py + split_m0med.py)",
+   "note": "the Mashtela wide-lip pot (E-left), the pot refit x0.72 to 42 x 38; the olive (filler) keeps its place, the trunk extended",
+   "L_star": {
+    "mean": 40.7,
+    "p05": 17.2,
+    "p95": 66.3
+   },
+   "pix_gate": {
+    "cards": [
+     "planter-mashtelaadhabait-wide-lip-42"
+    ],
+    "runs": 3,
+    "verdict": "no copy",
+    "max_inliers": 9
+   },
+   "fix1": "F4: the trunk is product now (no smear), extended into the smaller pot; the old outline's shadow hole filled smoothly"
+  },
+  {
+   "slot": "fixed-furniture",
+   "product": "fixed-furniture-m0med-mattress-table",
+   "z": 40,
+   "shadow_z": 34,
+   "default": true,
+   "layer": "layers/fixed-furniture/fixed-furniture-m0med-mattress-table-fix2.png",
+   "shadow": "shadows/fixed-furniture/fixed-furniture-m0med-mattress-table-fix2.png",
+   "alpha_px": 91354,
+   "shadow_px": 47049,
+   "bbox_px": [
+    1118,
+    1154,
+    2010,
+    1530
+   ],
+   "sold": "fixed (the bench is in the shell; mattress and table are the furniture layer)",
+   "source": "hero-HMED.png cut in code (tools/masks_m0med.py + split_m0med.py)",
+   "note": "the mattress and the oak table; the bench is in the shell; its shadow (z 34) sits above the rug (20)",
+   "L_star": {
+    "mean": 54.9,
+    "p05": 17.9,
+    "p95": 92.4
+   },
+   "fix1": "F2b / b1: the table is the base (the plate in the sun), its top shouldered to L 77 median",
+   "fix2": {
+    "table_part_px": 62729,
+    "off_products_diff_gt3L_before": 3013,
+    "off_products_diff_gt3L_after": 0,
+    "shadow_cleared_px": 1676
+   }
+  },
+  {
+   "slot": "sofa-cover",
+   "product": "throw-cj-cotton-gauze-fringe-200x230-linen",
+   "z": 50,
+   "shadow_z": 49,
+   "default": true,
+   "layer": "layers/sofa-cover/throw-cj-cotton-gauze-fringe-200x230-linen-fix1.png",
+   "shadow": "shadows/sofa-cover/throw-cj-cotton-gauze-fringe-200x230-linen-fix1.png",
+   "alpha_px": 35928,
+   "shadow_px": 2863,
+   "bbox_px": [
+    1202,
+    1099,
+    1467,
+    1283
+   ],
+   "sold": "yes, to price (landing 133; typical 179, an ex.11 exception)",
+   "source": "hero-HMED.png cut in code (tools/masks_m0med.py + split_m0med.py)",
+   "note": "the cotton gauze throw on the left half of the mattress; the gauze reads on the left end only (low)",
+   "L_star": {
+    "mean": 72.3,
+    "p05": 51.4,
+    "p95": 89.3
+   },
+   "pix_gate": {
+    "cards": [
+     "throw-cj-cotton-gauze-fringe-200x230-linen"
+    ],
+    "runs": 3,
+    "verdict": "no copy",
+    "max_inliers": 7
+   },
+   "fix1": "regraded (F1) and re-cut from the same hero; RND2 0"
+  },
+  {
+   "slot": "cushions",
+   "product": "set-A",
+   "z": 55,
+   "shadow_z": 54,
+   "default": true,
+   "layer": "layers/cushions/set-A-fix3.png",
+   "shadow": "shadows/cushions/set-A-fix3.png",
+   "alpha_px": 95939,
+   "shadow_px": 60680,
+   "bbox_px": [
+    1345,
+    957,
+    2210,
+    1338
+   ],
+   "sold": "set A: white 50 (CJZT218451503CX), Earthy Orange 50 (CJZT218451518RI), avocado-green lumbar 30 x 50 (12000048653852253); the flax throw to price",
+   "source": "nano-banana-2 2K in-context edit of the fix2 bench crop (text only), registered, tone-fitted, cut in code (tools/slot_m0med_fix3.py); the off-white keeps fix1's outline, the throw is fix1's own pixels",
+   "note": "set A (wheel default, FB57): white 50 + Earthy Orange 50 + avocado-green French-flax lumbar 30 x 50 + the flax-brown muslin throw",
+   "L_star": {
+    "mean": 42.9,
+    "p05": 14.1,
+    "p95": 74.6
+   },
+   "pix_gate": {
+    "cards": [
+     "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+     "cushions-cj-washed-cotton-frayed",
+     "sofa-cover-cj-cotton-muslin-fringe"
+    ],
+    "runs": 15,
+    "verdict": "no copy",
+    "note": "the layer at x1 and x3 (after the black toe) and the raw return; at most 5 inliers (pixcheck) and 8 (pix3), NCC <= 0.06"
+   },
+   "fix3": {
+    "colours": {
+     "white": {
+      "new": [
+       73.5,
+       0.1,
+       5.1
+      ],
+      "fix1": [
+       74.2,
+       0.9,
+       4.5
+      ],
+      "dE00_vs_fix1": 1.38
+     },
+     "orange": {
+      "target_in_room": [
+       37.9,
+       30.5,
+       32.4
+      ],
+      "before": [
+       38.0,
+       19.7,
+       24.3
+      ],
+      "after": [
+       38.0,
+       27.8,
+       29.6
+      ],
+      "dE00_before": 5.4,
+      "dE00_after": 1.4
+     },
+     "avocado": {
+      "target_in_room": [
+       33.5,
+       -7.0,
+       19.5
+      ],
+      "before": [
+       33.8,
+       -1.4,
+       14.3
+      ],
+      "after": [
+       33.8,
+       -6.4,
+       17.5
+      ],
+      "dE00_before": 6.1,
+      "dE00_after": 1.2
+     }
+    },
+    "black_toe": {
+     "rule": "L* < 24.0 mapped to 14.1 + L*/24.0 x 9.9 (the plate p0.5), group only",
+     "px": 15220
+    },
+    "rnd2": {
+     "changed_px": 106755,
+     "changed_outside_px": 0
+    },
+    "pasted": {
+     "score": 5.24,
+     "fails": [
+      "SHARP 0.84 (softer)",
+      "GRAIN 2.27 (noisier than the plate)",
+      "SHADOW x6"
+     ],
+     "sharp": 0.841,
+     "grain": 2.271,
+     "edge_x1": 0,
+     "shadow_x1": 6,
+     "edge_low": 1,
+     "shadow_low": 1,
+     "black": {
+      "p05_L": 15.58,
+      "plate_p05_L": 14.08,
+      "below_by": 0.0
+     }
+    }
+   }
+  },
+  {
+   "slot": "magazine-holder",
+   "product": "magazine-holder-cj-arch-iron-cane",
+   "z": 60,
+   "shadow_z": 59,
+   "default": true,
+   "layer": "layers/magazine-holder/magazine-holder-cj-arch-iron-cane-fix1.png",
+   "shadow": "shadows/magazine-holder/magazine-holder-cj-arch-iron-cane-fix1.png",
+   "alpha_px": 18070,
+   "shadow_px": 63543,
+   "bbox_px": [
+    2320,
+    1251,
+    2481,
+    1456
+   ],
+   "sold": "yes: 179 (2.3%, ex.11)",
+   "source": "hero-HMED.png cut in code (tools/masks_m0med.py + split_m0med.py)",
+   "note": "black iron double arch with the cane carrier; two papers without readable text (filler)",
+   "L_star": {
+    "mean": 26.4,
+    "p05": 10.5,
+    "p95": 53.3
+   },
+   "pix_gate": {
+    "cards": [
+     "magazine-holder-cj-arch-iron-cane"
+    ],
+    "runs": 3,
+    "verdict": "no copy",
+    "max_inliers": 6
+   },
+   "fix1": "F3: re-cut to the product (tube, rails, legs, sling, papers); the wall and floor through it are the base; iron by its own toe; x0.81 about the floor contact"
+  },
+  {
+   "slot": "table-runner",
+   "product": "table-runner-aliexpress-french-linen-stonewash-40x140",
+   "z": 62,
+   "shadow_z": 61,
+   "default": true,
+   "layer": "layers/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-fix1.png",
+   "shadow": "shadows/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-fix2.png",
+   "alpha_px": 56349,
+   "shadow_px": 676,
+   "bbox_px": [
+    1172,
+    1264,
+    1513,
+    1530
+   ],
+   "sold": "yes: 109",
+   "source": "hero-HMED.png cut in code (tools/masks_m0med.py + split_m0med.py)",
+   "note": "the linen runner across the table's left third, the front drop in the sun",
+   "L_star": {
+    "mean": 55.9,
+    "p05": 33.6,
+    "p95": 97.3
+   },
+   "pix_gate": {
+    "cards": [
+     "table-runner-aliexpress-french-linen-stonewash-40x140"
+    ],
+    "runs": 3,
+    "verdict": "no copy",
+    "max_inliers": 8
+   },
+   "fix1": "b1: re-cut from E-sun (in the sun)",
+   "fix2": "the four table products' shadows softened (sigma 3) and faded over the last 15 px of their 40 px zone"
+  },
+  {
+   "slot": "tray",
+   "product": "desk-tray-cj-acacia-organic-tray-30x20",
+   "z": 63,
+   "shadow_z": 62,
+   "default": true,
+   "layer": "layers/tray/desk-tray-cj-acacia-organic-tray-30x20-fix2.png",
+   "shadow": "shadows/tray/desk-tray-cj-acacia-organic-tray-30x20-fix2.png",
+   "alpha_px": 1479,
+   "shadow_px": 485,
+   "bbox_px": [
+    1556,
+    1292,
+    1737,
+    1327
+   ],
+   "sold": "yes, to price: 119",
+   "source": "hero-HMED.png cut in code (tools/masks_m0med.py + split_m0med.py)",
+   "note": "the acacia pebble tray (E12), refit x0.76 to 30 cm, the table under it filled by mirroring along the planks",
+   "L_star": {
+    "mean": 51.2,
+    "p05": 29.2,
+    "p95": 83.5
+   },
+   "pix_gate": {
+    "cards": [
+     "desk-tray-cj-acacia-organic-tray-30x20"
+    ],
+    "runs": 3,
+    "verdict": "no copy",
+    "max_inliers": 7
+   },
+   "fix1": "b1: re-cut from E-sun",
+   "fix2": {
+    "alpha_px_before": 1555,
+    "alpha_px_after": 1479,
+    "shadow_moved_px": 76,
+    "bbox_after": [
+     1557,
+     1293,
+     1736,
+     1326
+    ]
+   }
+  },
+  {
+   "slot": "candle-holders",
+   "product": "candle-holders-aliexpress-matte-black-iron-pillar-set2",
+   "z": 65,
+   "shadow_z": 64,
+   "default": true,
+   "layer": "layers/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2-fix1.png",
+   "shadow": "shadows/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2-fix2.png",
+   "alpha_px": 5573,
+   "shadow_px": 675,
+   "bbox_px": [
+    1577,
+    1220,
+    1712,
+    1313
+   ],
+   "sold": "yes: 59 (5.1%, ex.11; 5 in stock)",
+   "source": "hero-HMED.png cut in code (tools/masks_m0med.py + split_m0med.py)",
+   "note": "the iron pair on the tray, candles cream 7 x 10 and 7 x 14, unlit (filler)",
+   "L_star": {
+    "mean": 69.4,
+    "p05": 15.7,
+    "p95": 98.3
+   },
+   "pix_gate": {
+    "cards": [
+     "candle-holders-aliexpress-matte-black-iron-pillar-set2"
+    ],
+    "runs": 3,
+    "verdict": "no copy",
+    "max_inliers": 8
+   },
+   "fix1": "b1: re-cut from E-sun",
+   "fix2": "the four table products' shadows softened (sigma 3) and faded over the last 15 px of their 40 px zone"
+  },
+  {
+   "slot": "bowl",
+   "product": "bowl-aliexpress-carved-paulownia-dough-bowl-25-223208",
+   "z": 65,
+   "shadow_z": 64,
+   "default": true,
+   "layer": "layers/bowl/bowl-aliexpress-carved-paulownia-dough-bowl-25-223208-fix2.png",
+   "shadow": "shadows/bowl/bowl-aliexpress-carved-paulownia-dough-bowl-25-223208-fix2.png",
+   "alpha_px": 6139,
+   "shadow_px": 19,
+   "bbox_px": [
+    1612,
+    1302,
+    1773,
+    1363
+   ],
+   "sold": "yes, to price: 99 (FB54; render unchanged)",
+   "source": "hero-HMED.png cut in code (tools/masks_m0med.py + split_m0med.py)",
+   "note": "the carved paulownia dough bowl with figs (filler), on the blade's edge",
+   "L_star": {
+    "mean": 40.5,
+    "p05": 14.2,
+    "p95": 84.1
+   },
+   "pix_gate": {
+    "cards": [
+     "bowl-aliexpress-carved-paulownia-dough-bowl-25-223208"
+    ],
+    "runs": 3,
+    "verdict": "no copy",
+    "max_inliers": 8
+   },
+   "fix1": "b1: re-cut from E-sun (wood median L 56)",
+   "fix2": {
+    "alpha_px_before": 7178,
+    "alpha_px_after": 6139,
+    "shadow_moved_px": 1039,
+    "bbox_after": [
+     1613,
+     1303,
+     1772,
+     1362
+    ]
+   }
+  },
+  {
+   "slot": "pendant",
+   "product": "pendant-aliexpress-dense-woven-rattan-dome-pendant",
+   "z": 80,
+   "shadow_z": 79,
+   "default": true,
+   "layer": "layers/pendant/pendant-aliexpress-dense-woven-rattan-dome-pendant-fix1.png",
+   "shadow": "shadows/pendant/pendant-aliexpress-dense-woven-rattan-dome-pendant-fix1.png",
+   "alpha_px": 45769,
+   "shadow_px": 4521,
+   "bbox_px": [
+    1385,
+    0,
+    1629,
+    448
+   ],
+   "sold": "NOT YET ON SALE (FB54: rendered as briefed, marked 'עוד לא במכירה'); 74-day shipping without tracking to be written on the page",
+   "source": "hero-HMED.png cut in code (tools/masks_m0med.py + split_m0med.py)",
+   "note": "the dense honey dome (E-pend), 242 px against the clay's 237; no bulb seen; the diagonal swirl reads weak (low)",
+   "L_star": {
+    "mean": 56.0,
+    "p05": 30.8,
+    "p95": 85.1
+   },
+   "pix_gate": {
+    "cards": [
+     "pendant-aliexpress-dense-woven-rattan-dome-pendant"
+    ],
+    "runs": 3,
+    "verdict": "no copy",
+    "max_inliers": 8
+   },
+   "on_sale": false,
+   "badge_he": "עוד לא במכירה",
+   "fix1": "b2: the outer weave toward honey #B98A55 (dE00 4.4); not on sale, hotspot does not open the card (F8)",
+   "hotspot": {
+    "open_card": false,
+    "badge": "עוד לא במכירה",
+    "why": "QA M0MED-F8 / FB54: the render is not the SKU's shape; the mark must not open the 1005009205541527 card or its photos until the FB54 replacement"
+   }
+  }
+ ],
+ "light": [
+  {
+   "file": "light/pendant-aliexpress-dense-woven-rattan-dome-pendant-fix1.png",
+   "z": 90,
+   "blend": "screen",
+   "lamps": [
+    "pendant"
+   ],
+   "px": 249253,
+   "reach_px": 230
+  },
+  {
+   "file": "light/accent-sconces-aliexpress-travertine-cylinder-walnut-choice-fix1.png",
+   "z": 90,
+   "blend": "screen",
+   "lamps": [
+    "accent-sconces"
+   ],
+   "px": 41155,
+   "reach_px": 190
+  }
+ ],
+ "influence_radius_px": {
+  "curtains": 30,
+  "framed-art": 26,
+  "accent-sconces": 22,
+  "wall-decor": 24,
+  "vase": 40,
+  "rug": 30,
+  "planter": 120,
+  "fixed-furniture": 120,
+  "sofa-cover": 50,
+  "cushions": 90,
+  "magazine-holder": 60,
+  "table-runner": 40,
+  "tray": 30,
+  "candle-holders": 34,
+  "bowl": 34,
+  "pendant": 20
+ },
+ "public_off": [
+  "framed-art (PR1: no written rights; the public frame is default-frame-m0med.png, without it)"
+ ],
+ "not_on_sale": [
+  "pendant (FB54: rendered as briefed, the badge 'עוד לא במכירה')",
+  "pendant hotspot: open_card false (QA F8 condition)"
+ ],
+ "coming_soon": [
+  "rug (FB43 stand-in, no SKU; the slot is built as a wheel by frontend-dev, its first tile 'coming soon')"
+ ],
+ "empty_slots": [
+  "wall-sconce, floor-lamp, basket, pouf (M1-MED, brief ch. 5)"
+ ],
+ "fillers": [
+  "olive (planter)",
+  "one dry olive branch (vase)",
+  "two cream pillar candles 7 x 10 and 7 x 14, unlit (candle-holders)",
+  "up to five figs (bowl)",
+  "two papers without readable text (magazine-holder)"
+ ],
+ "files": {
+  "hero": "../hero-HMED.png",
+  "plate": "../plate-PMED-fix1.png",
+  "plate_unlit": "../plate-PMED-unlit-fix1.png",
+  "default_frame_public": "../default-frame-m0med-fix3.png",
+  "default_frame_internal": "../default-frame-m0med-internal-fix3.png",
+  "checks": "../checks-m0med-fix1.json",
+  "sheet": "../qa-sheet-m0med-fix1.jpg",
+  "owner_sheet": "../owner-sheet-m0med-fix2.jpg",
+  "gate_mirrored": "../gate-ref-mirrored-fix1.png",
+  "jobs": "../../../../../prompts/styles-hero-2026-12-03/jobs.json",
+  "wheel_sheet": "../cushions-wheel-m0med-fix3.jpg"
+ },
+ "refit": {
+  "tool": "tools/split_m0med.py (REFITS)",
+  "rows": [
+   {
+    "slot": "vase",
+    "part": "all",
+    "scale": [
+     0.79,
+     0.79
+    ],
+    "anchor": [
+     618.0,
+     1069.0
+    ],
+    "why": "amphora 12K121: body 147 px tall against the card's 116 (28 cm at the sill point)",
+    "bbox_before": [
+     557,
+     858,
+     680,
+     1070
+    ]
+   },
+   {
+    "slot": "planter",
+    "part": "pot",
+    "scale": [
+     0.72,
+     0.72
+    ],
+    "anchor": [
+     1026,
+     1339
+    ],
+    "why": "Mashtela pot: 215 x 208 px against the clay's 152 x 154 (42 x 38 at (-1.99, 0.33))",
+    "bbox_before": [
+     915,
+     1131,
+     1131,
+     1340
+    ]
+   },
+   {
+    "slot": "accent-sconces",
+    "part": "L",
+    "scale": [
+     0.74,
+     0.74
+    ],
+    "anchor": [
+     1349.6,
+     692.0
+    ],
+    "why": "left travertine cylinder: 78 px tall against 58 (16 cm)",
+    "bbox_before": [
+     1330,
+     652,
+     1371,
+     733
+    ]
+   },
+   {
+    "slot": "accent-sconces",
+    "part": "R",
+    "scale": [
+     0.7,
+     0.7
+    ],
+    "anchor": [
+     2135.4,
+     651.0
+    ],
+    "why": "right travertine cylinder: 98 px tall against 69 (16 cm)",
+    "bbox_before": [
+     2111,
+     603,
+     2162,
+     700
+    ]
+   },
+   {
+    "slot": "tray",
+    "part": "all",
+    "scale": [
+     0.76,
+     0.76
+    ],
+    "anchor": [
+     1631.9,
+     1307.8
+    ],
+    "why": "acacia tray: 236 px long against 180 (30 cm)",
+    "bbox_before": [
+     1532,
+     1282,
+     1768,
+     1332
+    ]
+   },
+   {
+    "slot": "wall-decor",
+    "part": "jar24",
+    "scale": [
+     1.08,
+     1.08
+    ],
+    "anchor": [
+     2367.5,
+     941.0
+    ],
+    "why": "13K509: 96 px tall against 104 (24 cm)",
+    "bbox_before": [
+     2318,
+     838,
+     2418,
+     942
+    ]
+   },
+   {
+    "slot": "cushions",
+    "part": "group",
+    "scale": [
+     0.9,
+     0.97
+    ],
+    "anchor": [
+     1528.0,
+     1157.0
+    ],
+    "why": "set A as one affine: the white 50 cushion 226 wide against the clay's 193 at its height (174 vs 178), the lumbar 228 x 130 against 204 x 118, the rust 213 x 194 against 204 x 191",
+    "bbox_before": [
+     1326,
+     952,
+     1731,
+     1158
+    ]
+   }
+  ]
+ },
+ "checks": {
+  "rnd2_hide_one": {
+   "curtains": {
+    "changed_px": 204443,
+    "changed_outside_its_region_px": 0
+   },
+   "framed-art": {
+    "changed_px": 191164,
+    "changed_outside_its_region_px": 0
+   },
+   "accent-sconces": {
+    "changed_px": 11954,
+    "changed_outside_its_region_px": 0
+   },
+   "wall-decor": {
+    "changed_px": 34931,
+    "changed_outside_its_region_px": 0
+   },
+   "vase": {
+    "changed_px": 29583,
+    "changed_outside_its_region_px": 0
+   },
+   "rug": {
+    "changed_px": 131911,
+    "changed_outside_its_region_px": 0
+   },
+   "planter": {
+    "changed_px": 142288,
+    "changed_outside_its_region_px": 0
+   },
+   "fixed-furniture": {
+    "changed_px": 145980,
+    "changed_outside_its_region_px": 0
+   },
+   "sofa-cover": {
+    "changed_px": 39472,
+    "changed_outside_its_region_px": 0
+   },
+   "cushions": {
+    "changed_px": 172067,
+    "changed_outside_its_region_px": 0
+   },
+   "magazine-holder": {
+    "changed_px": 63474,
+    "changed_outside_its_region_px": 0
+   },
+   "table-runner": {
+    "changed_px": 58616,
+    "changed_outside_its_region_px": 0
+   },
+   "tray": {
+    "changed_px": 1923,
+    "changed_outside_its_region_px": 0
+   },
+   "candle-holders": {
+    "changed_px": 7661,
+    "changed_outside_its_region_px": 0
+   },
+   "bowl": {
+    "changed_px": 6725,
+    "changed_outside_its_region_px": 0
+   },
+   "pendant": {
+    "changed_px": 54404,
+    "changed_outside_its_region_px": 0
+   }
+  },
+  "stack_vs_hero": {
+   "mean": 8.78,
+   "p99": 69.0,
+   "outside_refits_mean": 7.92,
+   "outside_refits_p99": 58.0,
+   "note": "the products are the hero's pixels (refit ones scaled to the card); the room between them is the plate relit to the hero at 40 px"
+  },
+  "base": {
+   "ratio_clip": [
+    0.35,
+    2.0
+   ],
+   "ratio_p50": 0.909,
+   "support": "room pixels 3 px off every product, off the lamps' reach, and the rings {'framed-art': 22, 'cushions': 80} (the trio: PR1, the public wall; the cushions: the wheel's wall); the 160 px ratio where the 40 px support is under 1e-3 (deep inside the pendant's hole)",
+   "far_px": 245632
+  },
+  "public_frame_matches_layers": true
+ },
+ "fix1": {
+  "date": "2026-12-08",
+  "qa": "docs/qa/qa-m0med-2026-12-05.json",
+  "record": "assets/prompts/styles-hero-2026-12-03/med-m0med-fix1.json",
+  "previous": "manifest.json (r1, unchanged)"
+ },
+ "fix2": {
+  "date": "2026-12-08",
+  "previous": "manifest-fix1.json (unchanged)",
+  "changed": [
+   "wall-decor",
+   "fixed-furniture",
+   "table-runner",
+   "tray",
+   "candle-holders",
+   "bowl"
+  ],
+  "tool": "tools/fix2_m0med.py",
+  "checks": "../checks-compose-fix2.json"
+ },
+ "fix3": {
+  "date": "2026-12-08",
+  "previous": "manifest-fix2.json (unchanged)",
+  "changed": [
+   "cushions"
+  ],
+  "decision": "FB57",
+  "tool": "tools/slot_m0med_fix3.py",
+  "checks": "../checks-compose-fix3.json",
+  "record": "assets/prompts/styles-hero-2026-12-03/med-m0med-fix3-cushions-set-A.json"
+ }
+}

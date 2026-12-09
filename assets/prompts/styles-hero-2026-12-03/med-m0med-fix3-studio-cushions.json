@@ -1,0 +1,267 @@
+{
+ "date": "2026-12-08",
+ "brief": "briefs/scene-mediterranean-living-room-2026-12-05.md",
+ "decision": "FB57 (2026-12-08): approval 3 on the fix2 public frame; set A to Earthy Orange and an olive lumbar in one edit; M0-MED cap 6,060",
+ "author": "render-agent",
+ "seed": "not exposed by var2 for nano-banana-2 / flux-2: each job is pinned by its idempotency key, input and prompt",
+ "supplier_images": "none in any call: text, the fix2 public stack (ours) and our own B r4 return",
+ "asset_id": "mediterranean-living-room-m0med-cushions-studio-stills-fix3",
+ "method": {
+  "id": "m0med-fix3-cushion-stills-method",
+  "date": "2026-12-08",
+  "why": "QA M0MED F10 (docs/qa/qa-m0med-fix1-2026-12-08.json, studio_stills): the fix1 flux-2 stills failed the unit gate: the covers drawn as full cushions (A, B, C) and set B one floral cover where the SKU is a set of two; across the house flux-2 drew empty covers as stuffed pillows 6 times out of 6 (M0-W pillowcases r1-r2, M0-MED B r1, A r4, B r4, C r4), nano-banana-2 drew them flat 2 of 2 (wm-stills pillowcases r3, ruffle r2)",
+  "sale_units": {
+   "set-A (fix3, FB57)": [
+    "cushions-cj-washed-cotton-frayed White 50x50 CJZT218451503CX: one cover, no insert (card name: 'cover only')",
+    "cushions-cj-washed-cotton-frayed Earthy Orange 50x50 CJZT218451518RI: one cover, no insert",
+    "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master avocado-green-1pcs 30x50 12000048653852253: one cover, no insert ('1Pcs'; card notes: 'Cover only (no insert)'); the olive lumbar tested in work/olive-test.json",
+    "sofa-cover-cj-cotton-muslin-fringe flax-brown 150x200 CJYD205807538LO: one throw"
+   ],
+   "set-B": [
+    "cushions-aliexpress-farmhouse-floral-pillow-covers-166217 colour 2 45x45 12000059675354795: ONE SKU = a set of TWO identical covers ('Pillow Covers Set of 2'), no inserts",
+    "armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182 C03 30x50 12000035593254184: one cover ('Cushion Cover ... Case'), no insert",
+    "bedspread-cj-muslin-blanket-beige-150x200 Beige 200x150 1pcs CJCS235508402BY: one blanket"
+   ],
+   "set-C": [
+    "cushions-cj-linen-look-charcoal Blue 50x50 'pillow core and pillowcase' CJZT113551604DW: ONE FULL CUSHION with its insert",
+    "cushions-cj-washed-cotton-frayed Earthy Orange 50x50 CJZT218451518RI: one cover, no insert",
+    "cushions-cj-washed-cotton-frayed Moss Green 30x50 CJZT218451513MN: one cover, no insert",
+    "sofa-cover-cj-cotton-muslin-fringe White 150x200 CJYD205807526ZA: one throw"
+   ]
+  },
+  "folding_FB29": "studio-stills ch. 1: the throw / blanket folded into a flat soft rectangle with one front corner turned back (its fringe, if any, at the front); every cover sold without an insert is a single thin layer of fabric (about 1 cm), folded once in half (or, for B's printed pair, laid flat so the print reads), like folded linen, never a filled shape; a cover sold WITH its insert (C's blue) is the only full cushion and stands upright behind the flat pieces",
+  "words": "no 'cushion-cover set' or 'pillow' opening (the fix1 prompts opened with it); the unit first ('one ... cover, without insert', 'TWO IDENTICAL ... sold together as one pair'), the fold in numbers (50 x 25 cm, 1 cm thick, the covers together 3 cm high), 'like a folded shirt' (the wording of the passed nano pillowcase stills)",
+  "models": {
+   "set-A": "flux-2 1K t2i, text only (its 2nd flux attempt: A r4 was the first with an image; r1-r3 were provider failures with none)",
+   "set-B": "nano-banana-2 1K i2i on OUR OWN B r4 return (flux, text only; no supplier pixels) as the reference for the fabrics, colours and print only: the studio-stills ch. 2 'other method', once, because flux t2i failed B twice (r1, r4)",
+   "set-C": "nano-banana-2 1K t2i, text only: the mixed set (one full cushion and two flat covers) is the case flux failed in C r4; nano follows the unit words"
+  },
+  "no_supplier_image": "no SKU photo in any call; the SKU photos read by eye in the scratch only (python3.12 -I)",
+  "post": "studio.py raw (code matte from the seamless backdrop, 0 tokens; remove-background only if the code edge fails), then check2.py per piece, pixcheck + pix3 on the still, its x3 crop and the raw return, the unit gate by eye at x1 and x2",
+  "retries": "at most one per still (the coordinator); the cap 6,060 leaves no room for a paid retry after the four planned calls (400 + 250 + 350 + 350 = 1,350 of 1,360): a still that fails is reported, not retaken",
+  "order": "A still -> its gate -> the set A in-room edit (nano 2K; image 2 = the A still if it passed, else text only) -> B still -> C still"
+ },
+ "stills": {
+  "set-A": {
+   "verdict": "NOT MADE: failed the unit gate twice in fix3, stopped (the coordinator)",
+   "jobs": [
+    {
+     "key": "med-m0med-fix3-studio-cushions-set-A-r5-20261208",
+     "date": "2026-12-08",
+     "style": "mediterranean",
+     "room": "living",
+     "frame": "studio still, cushions set A (fix3: Earthy Orange 50 + avocado-green French flax lumbar, FB57)",
+     "slot": "cushions",
+     "stage": "8 fix3 (FB57: set A and the cushion stills)",
+     "model": "flux-2 1K t2i 1:1",
+     "priced_tokens": 250,
+     "priced": "var2_estimate_cost 250 (2026-12-08 fix3)",
+     "why": "QA F10 / FB57: the set A still with the new SKUs, by the fix3 method (scratch m0-med/fix3/method-stills-fix3.json: the unit first, the covers folded flat in numbers, no pillow wording); the 2nd flux attempt for set A",
+     "input": "none (text only)",
+     "supplier_images": "none",
+     "prompt_file": "scratch m0-med/fix3/prompts/still-A-fix3.txt (sha256 2a30820dc34cabee)",
+     "forecast": "Mediterranean 4700 + 250 + 400 + 350 + 350 = 6050 of 6060",
+     "state": "completed",
+     "tokens": 250,
+     "pid": "6398773e-f043-4894-8dbf-20d5c2caba27",
+     "task_id": "4e44d22201326d30ae48d1e64429ae99",
+     "share": "https://www.var2.ai/image/6398773e-f043-4894-8dbf-20d5c2caba27",
+     "tokens_spent_reported": 250,
+     "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-4e44d22201326d30ae48d1e64429ae99-0-1796768406386-810a3805.jpg",
+     "created_at": "2026-12-08T22:19:01Z",
+     "verdict": "NOT USED: fails the unit gate by eye at x1: the terracotta and the olive drawn as thick filled shapes (not 1 cm folded covers), the olive a light sage crinkled muslin (not the French linen #62643D), stray white fringe on the off-white cover, a near-frontal camera; no matte bought. The 2nd flux failure for set A: flux t2i is done for set A (studio-stills ch. 7); the one retry goes to the other method (nano, text only)",
+     "matte": "not sent"
+    },
+    {
+     "key": "med-m0med-fix3-studio-cushions-set-A-r6-20261208",
+     "date": "2026-12-08",
+     "style": "mediterranean",
+     "room": "living",
+     "frame": "studio still, cushions set A (fix3)",
+     "slot": "cushions",
+     "stage": "8 fix3 (FB57: set A and the cushion stills)",
+     "model": "nano-banana-2 1K t2i 1:1",
+     "priced_tokens": 350,
+     "priced": "var2_estimate_cost 350 (2026-12-08 fix3)",
+     "why": "the one retry of the set A still (the coordinator: at most one per still), by the other method (studio-stills ch. 2 / ch. 7: flux t2i failed set A twice, r4 and r5): nano-banana-2, text only, the unit words of the passed nano pillowcase stills; set C's still gives way to it (the cap: 4950 + 400 edit + 350 + 350 = 6050 of 6060)",
+     "input": "none (text only)",
+     "supplier_images": "none",
+     "prompt_file": "scratch m0-med/fix3/prompts/still-A-fix3-nano.txt (sha256 7b73cdf297142f49)",
+     "forecast": "Mediterranean 4950 + 400 (edit, sent) + 350 + 350 (B) = 6050 of 6060",
+     "state": "completed",
+     "tokens": 350,
+     "pid": "1ed49fc3-db90-4a56-8fb2-0bdacad2e4c9",
+     "task_id": "03efb449fc9f28d7fd18d443ff2d9e21",
+     "share": "https://www.var2.ai/image/1ed49fc3-db90-4a56-8fb2-0bdacad2e4c9",
+     "tokens_spent_reported": 350,
+     "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-03efb449fc9f28d7fd18d443ff2d9e21-0-1796768544937-28b0f91b.png",
+     "created_at": "2026-12-08T22:21:50Z",
+     "verdict": "NOT USED: fails the unit gate by eye at x1 and x1.5: the olive French-flax lumbar reads right (a folded flat cover, plain hem, olive), but the off-white and the terracotta washed-cotton covers are drawn as thin filled cushions (domed, about 5 cm, fringe on every side, no fold line), the F10 failure; no matte bought. The 2nd failure of the set A still in this round (r5 flux, r6 nano): stopped and reported (the coordinator: a still that fails twice stops); the in-room edit used text only",
+     "matte": "not sent"
+    }
+   ],
+   "prompts": {
+    "r5": "Studio product photograph of four home textiles exactly as sold, each sold as one piece and three of them as covers without any insert, folded and stacked as one neat low pile on the floor of the backdrop, like folded linens on a shop table. (1, at the bottom) one throw blanket, 150 x 200 cm, crinkled double-layer cotton muslin with a fine waffle texture in a light warm taupe (#958372), folded into a flat soft rectangle about 50 x 38 cm and 8 cm thick, one front corner folded back, its short 4-5 cm frayed fringe hanging over the front edge. (2) lying on it, one square 50 x 50 cm cover of soft crinkled washed cotton in a warm off-white (#D3CBBB) with a 1.5 cm frayed self-edge all round, folded once in half into a flat 50 x 25 cm rectangle. (3) on that, one square 50 x 50 cm cover of the same washed cotton with the same frayed edge in an earthy terracotta orange (#A65633), folded the same way into a flat 50 x 25 cm rectangle. (4) on top, one 30 x 50 cm cover of stone-washed French linen in olive green (#62643D), with plain hemmed edges and an envelope opening on the back, folded once in half into a flat 30 x 25 cm rectangle. Each folded piece is shifted 3-5 cm from the one under it so all four colours and their edges show. The three covers are empty: each is a single thin layer of folded fabric only about 1 cm thick with a soft fold line and light creases, lying flat like a folded shirt; the three covers together are only about 3 cm high on the throw. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+    "r6": "Studio product photograph of four home textiles exactly as sold: one throw and three cushion covers that are sold WITHOUT inserts. Nothing is stuffed or filled: the three covers are empty and lie completely flat. (1, at the bottom) one throw blanket, 150 x 200 cm, crinkled double-layer cotton muslin with a fine waffle texture in a light warm taupe (#958372), folded into a flat soft rectangle about 50 x 38 cm and 8 cm thick, one front corner folded back, its short 4-5 cm frayed fringe along the front edge. (2) lying flat on it, one empty 50 x 50 cm cover of soft, lightly crinkled washed cotton in a warm off-white (#D3CBBB) with a short 1.5 cm frayed self-edge all round, folded once in half into a flat 50 x 25 cm rectangle about 1 cm thick. (3) on that, shifted 4 cm, one empty 50 x 50 cm cover of the same washed cotton with the same short frayed edge in an earthy terracotta orange (#A65633), folded the same way into a flat 50 x 25 cm rectangle about 1 cm thick. (4) on top, shifted 4 cm, one empty 30 x 50 cm cover of stone-washed French linen with a smooth, slightly slubbed weave (not crinkled muslin) in a muted olive green (#62643D), plain hemmed edges and no fringe, folded once in half into a flat 30 x 25 cm rectangle about 1 cm thick. Each cover is a single thin layer of folded fabric with a soft fold line and light creases, lying flat like a folded shirt in a linen shop, not a cushion and not a pillow; the three covers together are only about 3 cm high on the throw, and all four colours and their edges show. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light."
+   },
+   "input": "none (text only)",
+   "supplier_pixel_check": "the two raw returns: no copy (pixcheck <= 5 inliers, pix3 <= 9)"
+  },
+  "set-B": {
+   "verdict": "MADE: assets/renders/wheel-studio/mediterranean/living-room/cushions/set-B-fix3.png (+ .webp)",
+   "jobs": [
+    {
+     "key": "med-m0med-fix3-studio-cushions-set-B-r5-20261208",
+     "date": "2026-12-08",
+     "style": "mediterranean",
+     "room": "living",
+     "frame": "studio still, cushions set B (fix3; the florals as SKU ...795, colourway 2, a set of two)",
+     "slot": "cushions",
+     "stage": "8 fix3 (FB57: set A and the cushion stills)",
+     "model": "nano-banana-2 1K i2i 1:1",
+     "priced_tokens": 350,
+     "priced": "var2_estimate_cost 350 (2026-12-08 fix3, nano 1K i2i)",
+     "why": "QA F10: the set B still by the studio-stills ch. 2 other method, once: flux t2i failed set B twice (r1 plump pillows; r4 one floral cover, pillows, a horizon line); nano-banana-2 on OUR OWN B r4 return (flux, text only) as the reference for the fabrics, colours and print only; the unit words: TWO IDENTICAL floral covers sold as one pair, the rust lumbar a flat empty cover, the beige blanket folded",
+     "input": "image 1 = our B r4 return (flux-2 text only, 2026-12-08), https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/flux2-7d522c3ce3971008172df268252b6322-0-1796756093052-183e9bce.jpg",
+     "supplier_images": "none",
+     "prompt_file": "scratch m0-med/fix3/prompts/still-B-fix3.txt (sha256 b5db547bbc252af0)",
+     "forecast": "Mediterranean 5350 + 350 (A r6, sent) + 350 = 6050 of 6060",
+     "state": "completed",
+     "tokens": 350,
+     "pid": "0a6c45d0-60e0-4e75-baab-41bc5c69e587",
+     "task_id": "635823035722c5d9880dbc88822300c8",
+     "share": "https://www.var2.ai/image/0a6c45d0-60e0-4e75-baab-41bc5c69e587",
+     "tokens_spent_reported": 350,
+     "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-635823035722c5d9880dbc88822300c8-0-1796768633392-e46e458a.png",
+     "created_at": "2026-12-08T22:22:44Z",
+     "verdict": "USED: two identical floral covers (colourway 2) lying flat, the rust cover folded, the beige blanket folded; code matte (no remove-background), rust hue +10.9 deg, blanket and motif (a*, b*) shifts in code; dE00 exposure-matched 0.1 / 2.3 / 0.1 / 1.2; 2.1 in range; pix no copy on the still, x3 and the raw return",
+     "matte": "code (stills_m0med_fix3.py shadow_free_mask), 0 tokens"
+    }
+   ],
+   "prompt": "Image 1 is our own earlier studio photograph of these products; use it only as the reference for the fabrics, the colours and the block print, not for the shapes or the arrangement. Make a new studio product photograph of this set of three items exactly as sold, all of them folded or laid flat, nothing stuffed or filled. (1, at the bottom) one 150 x 200 cm blanket of six-layer crinkled cotton muslin in natural beige (#E2D3BC) with fine horizontal crinkle ribs and a soft hemmed edge, no fringe, folded into a flat soft rectangle about 55 x 40 cm and 8 cm thick, one front corner folded back. (2) lying flat on it, TWO IDENTICAL 45 x 45 cm floral cushion covers, sold together as one pair, empty, without inserts: cotton-linen in a cream ground (#F1EBDD), block-printed in neat staggered rows of small dusty-rose flower heads (#C48A8E) on sage olive-green stems and leaves (#7E8C6A), plain knife edges; both covers have exactly the same print and size; they lie flat and thin as two empty squares of fabric, the second overlapping the first by about a quarter so both printed faces show clearly. (3) on top, one 30 x 50 cm cover, empty, without insert, in a heathered linen-look weave in a saturated rust orange (#D47231), plain edges, folded once in half into a flat 30 x 25 cm rectangle. Every cover is a single thin layer of fabric only about 1 cm thick, lying flat like folded linen, not like a cushion; the whole set is about 12 cm high. Remove any horizon line or table edge: one seamless backdrop. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no real flowers or vases, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+   "input": "image 1 = our own B r4 return (flux-2, text only, 2026-12-08), as the reference for the fabrics, colours and print",
+   "earlier": [
+    {
+     "key": "med-m0med-studio-cushions-set-B-r1-20261205",
+     "model": "flux-2 1K t2i",
+     "verdict": "NOT USED: plump pillows"
+    },
+    {
+     "key": "med-m0med-fix1-studio-cushions-set-B-r4-20261208",
+     "model": "flux-2 1K t2i",
+     "verdict": "NOT USED: one floral cover, pillows, a horizon line"
+    }
+   ],
+   "seed": "not seedable (nano-banana-2)",
+   "settings": {
+    "type": "image-to-image",
+    "resolution": "1K",
+    "aspect_ratio": "1:1"
+   },
+   "post": {
+    "tool": "tools/stills_m0med_fix3.py (studio.from_raw with a shadow-free code matte; fixpieces)",
+    "pieces": {
+     "rust_911182": {
+      "px": 58141,
+      "sku_hex": "#D47333",
+      "before": [
+       55.1,
+       41.1,
+       41.7
+      ],
+      "de00_exposure_matched_before": 7.07,
+      "hue_shift_deg": 10.9,
+      "chroma_scale": 0.989,
+      "after": [
+       55.1,
+       32.2,
+       48.2
+      ],
+      "sku_lab": [
+       58.4,
+       33.5,
+       50.4
+      ],
+      "de00": 3.12,
+      "de00_exposure_matched": 0.08
+     },
+     "florals_ground": {
+      "px": 89930,
+      "sku_hex": "#E9E1CF",
+      "before": [
+       90.6,
+       1.6,
+       10.3
+      ],
+      "de00_exposure_matched_before": 2.29,
+      "after": [
+       90.6,
+       1.6,
+       10.3
+      ],
+      "sku_lab": [
+       89.6,
+       -0.3,
+       9.7
+      ],
+      "de00": 2.61,
+      "de00_exposure_matched": 2.29
+     },
+     "blanket_beige": {
+      "px": 76512,
+      "sku_hex": "#D5C8B5",
+      "before": [
+       80.9,
+       4.3,
+       11.4
+      ],
+      "de00_exposure_matched_before": 3.57,
+      "hue_shift_deg": 12.9,
+      "chroma_scale": 0.897,
+      "after": [
+       80.9,
+       1.5,
+       10.9
+      ],
+      "sku_lab": [
+       81.1,
+       1.4,
+       11.1
+      ],
+      "de00": 0.26,
+      "de00_exposure_matched": 0.11
+     },
+     "floral_motif": {
+      "px": 4919,
+      "sku_hex": "#947365",
+      "before": [
+       50.2,
+       9.3,
+       16.2
+      ],
+      "de00_exposure_matched_before": 3.57,
+      "hue_shift_deg": -11.5,
+      "chroma_scale": 0.886,
+      "after": [
+       50.2,
+       10.4,
+       13.7
+      ],
+      "sku_lab": [
+       51.1,
+       11.0,
+       12.8
+      ],
+      "de00": 1.4,
+      "de00_exposure_matched": 1.17
+     }
+    }
+   },
+   "supplier_pixel_check": "no copy on the still x1 and x3 and on the raw return, against the three cards (pixcheck <= 5, pix3 <= 10, NCC <= 0.05)"
+  },
+  "set-C": {
+   "verdict": "NOT SENT: the cap (6,050 of 6,060 spent after the edit and the A / B stills); its fix3 prompt is ready (scratch m0-med/fix3/prompts/still-C-fix3.txt, nano-banana-2 1K t2i, 350)"
+  }
+ },
+ "note": "the cushion wheel stays off the site until the three stills exist (QA F10)"
+}
