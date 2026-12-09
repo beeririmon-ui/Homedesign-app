@@ -37,7 +37,7 @@ cv2.imwrite(f'{O}/qa-sheet-m0b-fix1.jpg', np.vstack([pad(r1), pad(r2), pad(r3)])
 F = lambda n, b=False: ImageFont.truetype(f'/usr/share/fonts/truetype/dejavu/DejaVuSans{"-Bold" if b else ""}.ttf', n)
 def rtl(d, xy, t, f, fill): d.text(xy, t, font=f, fill=fill, anchor='ra', direction='rtl', language='he')
 Wd = 1600; top = Image.fromarray(cv2.cvtColor(cv2.resize(pub['r1'], (1600, 900), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB))
-strip = [Image.fromarray(cv2.cvtColor(cr(pub[k], (1000, 1000, 1700, 1480), 360), cv2.COLOR_BGR2RGB)) for k in ('r1', 'r2', 'r3')]
+strip = [Image.fromarray(cv2.cvtColor(cr(pub[k], (1000, 1000, 1700, 1480), 340), cv2.COLOR_BGR2RGB)) for k in ('r1', 'r2', 'r3')]
 L = [('הסלון הבוהו: פריים הסיור M0-B, אחרי תיקון 1', F(34, True), (30, 30, 30)),
  ('למכירה: 14 מוצרים ב-11 עמדות (סט הכריות הוא 4)', F(28), (30, 90, 40)),
  ('וילון קנים, זוג מנורות קיר, קישוט קיר, עציץ, כיסוי ספה, ארבע כריות ושמיכה, סל, ראנר, מגש, פמוטים, קערה', F(22), (60, 60, 60)),
