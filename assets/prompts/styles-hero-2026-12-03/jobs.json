@@ -79,12 +79,12 @@
  ],
  "estimate_tool": "var2_estimate_cost (2026-12-03): nano-banana-2 2K image-to-image 400; (2026-12-04): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50; (2026-12-05): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250; (2026-12-08 fix3): nano-banana-2 2K i2i 400, nano-banana-2 1K t2i / i2i 350, flux-2 1K t2i 250, remove-background 50",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error",
- "tokens_total": 19050,
+ "tokens_total": 21700,
  "by_style": {
   "japandi": 4900,
   "mediterranean": 7100,
   "modern-country": 5750,
-  "boho": 1300
+  "boho": 3950
  },
  "by_style_stage": {
   "japandi": {
@@ -118,10 +118,13 @@
   },
   "boho": {
    "1 plate": 650,
-   "2 hero": 650
+   "2 hero": 650,
+   "reserve: plate-2 from the hero (ch. 11/12, coordinator approval 2026-12-09)": 650,
+   "3 group edits": 1200,
+   "4 sample slot": 800
   }
  },
- "left_of_cap": 4920,
+ "left_of_cap": 2270,
  "jobs": [
   {
    "key": "jap-m0j-gate-ed6-e1-20261203",
@@ -1575,10 +1578,11 @@
    "supplier_images": "none",
    "prompt_file": "scratch m0-b/prompts/plate2.txt",
    "style": "boho",
-   "tokens": 0,
-   "state": "sent",
+   "tokens": 650,
+   "state": "completed",
    "pid": "e979c023-dcc3-41a0-947a-e4f67cb66f95",
-   "tokens_charged_at_send": 650
+   "tokens_charged_at_send": 650,
+   "output": "s2/raw/plate2-r1.png (registered: s2/plate-2.png)"
   },
   {
    "key": "boho-m0b-e1-r1-20261209",
@@ -1595,10 +1599,11 @@
    "supplier_images": "none",
    "prompt_file": "scratch m0-b/prompts/e1.txt",
    "style": "boho",
-   "tokens": 0,
-   "state": "sent",
+   "tokens": 400,
+   "state": "completed",
    "pid": "faa30336-1391-4328-af76-5470625e811b",
-   "tokens_charged_at_send": 400
+   "tokens_charged_at_send": 400,
+   "output": "s2/raw/e1-r1.jpg"
   },
   {
    "key": "boho-m0b-pendant-r1-20261209",
@@ -1615,10 +1620,74 @@
    "supplier_images": "none",
    "prompt_file": "scratch m0-b/prompts/pendant.txt",
    "style": "boho",
-   "tokens": 0,
-   "state": "sent",
+   "tokens": 400,
+   "state": "completed",
    "pid": "2884eff6-559e-461e-9370-5cb522132bcb",
-   "tokens_charged_at_send": 400
+   "tokens_charged_at_send": 400,
+   "output": "s2/raw/pendant-r1.jpg"
+  },
+  {
+   "key": "boho-m0b-e2-r1-20261209",
+   "date": "2026-12-09",
+   "room": "living",
+   "frame": "M0-B hero H-B",
+   "slot": "sofa-cover + throw",
+   "stage": "3 group edits",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "priced_tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-09)",
+   "why": "E2: Linen Brown waffle gauze over the left+middle seats (not a beige knit on the arm); pecan throw warm brown, not plum",
+   "input": "post-E1 hero crop (1060,800,2240,1464) a62288c7 + our studio stills (warm-modern wheel-studio: bedspread waffle-gauze linen-brown 72c49e95, sofa-cover muslin pecan e95504f5)",
+   "supplier_images": "none",
+   "prompt_file": "scratch m0-b/prompts/e2.txt",
+   "style": "boho",
+   "tokens": 400,
+   "state": "completed",
+   "pid": "efef7293-352e-4071-afbb-c7cdc073c7ca",
+   "tokens_charged_at_send": 400,
+   "output": "s2/raw/e2-r1.jpg"
+  },
+  {
+   "key": "boho-m0b-runner-v2-r1-20261209",
+   "date": "2026-12-09",
+   "room": "living",
+   "frame": "M0-B hero H-B",
+   "slot": "table-runner",
+   "stage": "4 sample slot",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "priced_tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-09)",
+   "why": "brief ch. 8 variant 2: table-runner-cj-woven-crochet-coffee-stripe-120 (card: fringe matte cotton-like), in-context on the E1 crop",
+   "input": "E1 output faa30336 (text only for the product)",
+   "supplier_images": "none",
+   "prompt_file": "scratch m0-b/prompts/runner-v2.txt",
+   "style": "boho",
+   "tokens": 400,
+   "state": "completed",
+   "pid": "197692b3-8acb-46e1-8f76-0831d198bd72",
+   "tokens_charged_at_send": 400,
+   "output": "s2/raw/runner-v2-r1.jpg"
+  },
+  {
+   "key": "boho-m0b-runner-v3-r1-20261209",
+   "date": "2026-12-09",
+   "room": "living",
+   "frame": "M0-B hero H-B",
+   "slot": "table-runner",
+   "stage": "4 sample slot",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "priced_tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-09)",
+   "why": "brief ch. 8 variant 3: table-runner-aliexpress-french-linen-stonewash-40x140 caramel, in-context on the E1 crop",
+   "input": "E1 output faa30336 + our studio still (wheel-studio dining table-runner stonewash) ed1d9e32",
+   "supplier_images": "none",
+   "prompt_file": "scratch m0-b/prompts/runner-v3.txt",
+   "style": "boho",
+   "tokens": 400,
+   "state": "completed",
+   "pid": "cc547d9c-7285-46f5-8472-3096b166cc1b",
+   "tokens_charged_at_send": 400,
+   "output": "s2/raw/runner-v3-r1.jpg"
   }
  ],
  "free_calls": [
@@ -1907,6 +1976,6 @@
   "japandi": 1140,
   "mediterranean": 10,
   "modern-country": 360,
-  "boho": 4490
+  "boho": 1840
  }
 }

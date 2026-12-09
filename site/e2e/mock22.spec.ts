@@ -261,9 +261,11 @@ test.describe('MOCK22: the Japandi kitchen in the tour (FB59) and FB59’s sale 
     await expect(dialog.locator('.tour-info')).toContainText('עוד לא במכירה');
     await expect(dialog.getByRole('link', { name: 'לעמוד המוצר' })).toHaveCount(0);
     await close(page);
-    // the rug wheel: the braided rug (not sold: express only) then the retailers' rugs, "בקרוב" with their page
+    // the rug wheel: the braided rug (MOCK23, QA SB3: held "בקרוב" too, no price on any route) then the retailers'
+    // rugs, "בקרוב" with their page
     await open(page, 'rug');
-    await expect(dialog.locator('.tour-info')).toContainText('עוד לא במכירה');
+    await expect(dialog.locator('.tour-info[data-sale="soon"]')).toContainText('בקרוב');
+    await expect(dialog.locator('.tour-info')).not.toContainText('₪');
     await page.keyboard.press('ArrowLeft');
     await expect.poll(() => checked(page)).toMatch(/^2 מתוך 3/);
     await expect(dialog.locator('.tour-info[data-sale="soon"]')).toContainText('בקרוב');

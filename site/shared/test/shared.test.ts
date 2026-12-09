@@ -80,7 +80,8 @@ describe('repo data against the derived schemas', () => {
     expect(bad).toEqual([]);
     // the drafts are not hidden: the count is asserted so a change is a visible, deliberate one (sourcing-agent fills them)
     console.info(`draft cards (DS API, colors / visual_weight unfilled): ${drafts.length}`);
-    expect(drafts.length).toBeLessThanOrEqual(68);
+    // 69 since 2026-12-09: the FB63 Nordic console-lamp lead (AE, cached, to check by API when the token is renewed)
+    expect(drafts.length).toBeLessThanOrEqual(69);
   });
 
   it('the card room enum is exactly the rooms of data/slots (schema 1.1)', () => {
