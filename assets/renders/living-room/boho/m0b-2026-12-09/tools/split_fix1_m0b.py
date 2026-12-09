@@ -5,7 +5,7 @@ light per lamp (screen, only near the lamps) -> layers (hero inside the silhouet
 -> shadows (residual ring; runner synthetic, confined to the runner union; none for pendant, rug, curtains) -> frames, RND2, hero diff."""
 import sys, hashlib
 from c3lib_m0b import *
-root = sys.argv[1]; Mk = lambda k: mk(cv2.imread(f'{S3}/masks/{k}.png', 0) > 127)
+root = sys.argv[1]; Mk = lambda k: mk(cv2.imread(f'{S5}/masks/candles-fix1.png' if k == 'candles' else f'{S3}/masks/{k}.png', 0) > 127)
 S5 = f'{SP}/s5'; hero3, plate = rd(f'{S5}/hero4.png'), rd(f'{S2}/plate-2.png')
 PID = dict(curtains='curtains-aliexpress-natural-reed-roller-blind', art='framed-art-aliexpress-boho-terracotta-sage-trio-718532',
   sconce='wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640', decor='wall-decor-cj-water-hyacinth-round-38', rug='rug-placeholder-m0b-kilim-terracotta',
@@ -14,7 +14,7 @@ PID = dict(curtains='curtains-aliexpress-natural-reed-roller-blind', art='framed
   tray='desk-tray-cj-acacia-organic-tray-30x20', candles='candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze', bowl='bowl-aliexpress-carved-paulownia-dough-bowl-25-223208',
   pendant='pendant-aliexpress-dense-woven-rattan-dome-pendant')
 # ---- masks patched here: frames filled, pecan by colour, the rest as made
-D = np.load(f'{S3}/D.npy').astype(np.float32); ids = cv2.imread(f'{SP}/clay/ids16-hero.png', -1)
+SC = json.load(open(f'{S5}/move.json'))['candles_shift_px']; D = np.load(f'{S5}/D-fix1.npy').astype(np.float32); ids = cv2.imread(f'{SP}/clay/ids16-hero.png', -1)
 m = clos(mk((D > 12) & (dil(mk(ids == 31), 6) > 0)), 2); fr = np.zeros((H, W), np.uint8)
 for c in cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]:
     if cv2.contourArea(c) > 3000: cv2.drawContours(fr, [c], -1, 1, -1)
@@ -59,7 +59,7 @@ Lt = np.clip(Lf * np.clip(wf * 3, 0, 1) + Lc * (1 - np.clip(wf * 3, 0, 1)), 0, .
 Lt *= (1 - cv2.GaussianBlur(excl.astype(np.float32), (0, 0), 12))[..., None]
 cen = lambda m: tuple(int(v) for v in np.argwhere(m).mean(0)[::-1])
 b = bb(mm['pendant']); pc = ((b[0] + b[2]) // 2, b[3] - 40)
-LAMPS = {'pendant': (pc, 560, .8), 'sconce': ([cen(mm['sconce-L']), cen(mm['sconce-R'])], 230, 1.0), 'candles': ([(1486, 1050), (1547, 1095)], 130, .3)}
+LAMPS = {'pendant': (pc, 560, .8), 'sconce': ([cen(mm['sconce-L']), cen(mm['sconce-R'])], 230, 1.0), 'candles': ([(1486 + SC, 1050), (1547 + SC, 1095)], 130, .3)}
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); Wt = {}
 for k, (c, r, s) in LAMPS.items():
     cs = c if isinstance(c, list) else [c]; Wt[k] = s * np.max([np.exp(-((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * r * r)) for cx, cy in cs], 0)
