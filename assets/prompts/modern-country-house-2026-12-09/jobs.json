@@ -17,18 +17,18 @@
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier image in any call (the one exception, FB67: a print's artwork, by code homography, never sent).",
- "tokens_total": 650,
+ "tokens_total": 3250,
  "by_room": {
-  "dining": 650
+  "dining": 3250
  },
  "by_room_stage": {
   "dining": {
-   "1 clay, plate and hero": 650
+   "1 clay, plate and hero": 3250
   }
  },
- "left_of_cap": 71240,
+ "left_of_cap": 68640,
  "left_by_room_cap": {
-  "dining": 11300
+  "dining": 8700
  },
  "free_calls": [],
  "jobs": [
@@ -48,6 +48,74 @@
    "room": "dining",
    "state": "sent",
    "pid": "29cc6297-b657-4d1d-8f72-5c1330d2e685"
+  },
+  {
+   "frame": "D1-MC plate P-D1MC",
+   "slot": null,
+   "stage": "1 clay, plate and hero",
+   "model": "seedream-5-pro 2K i2i (aspect auto)",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-09)",
+   "why": "retry of P-D1 (brief ch. 7 reserve): r1 put the sink under the hood (the clay drew the apron behind the units) and read 0.8 stop under the ch. 2 targets (wall 57 vs 72-80)",
+   "input": "image 1 guide-plate-D1 v2 449e74e7 (sha256 ae33dc91325cfaa5, the sink, hob and tap in front); image 2 M0-MC public frame fix1 ceb6696f; no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/dmc-pd1-r2.txt (sha256 c8114fb0b7f05e22)",
+   "key": "dmc-pd1-r2-20261209",
+   "date": "2026-12-09",
+   "style": "modern-country",
+   "room": "dining",
+   "state": "sent",
+   "pid": "d114a85c-a3a2-4923-890f-1ee1549dcdaa"
+  },
+  {
+   "frame": "D2-MC plate P-D2MC",
+   "slot": null,
+   "stage": "1 clay, plate and hero",
+   "model": "seedream-5-pro 2K i2i (aspect auto)",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-09)",
+   "why": "brief ch. 7 P-D2: the empty kitchen, LED on, lamps off, no products",
+   "input": "image 1 guide-plate-D2 v2 62d389d2 (sha256 b216c76dbe25db39); image 2 M0-MC public frame fix1 ceb6696f; no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/dmc-pd2.txt (sha256 bbded54a9e915751)",
+   "key": "dmc-pd2-r1-20261209",
+   "date": "2026-12-09",
+   "style": "modern-country",
+   "room": "dining",
+   "state": "sent",
+   "pid": "dc6de8d9-86c5-4832-9a4e-c98ce14e0969"
+  },
+  {
+   "frame": "D1-MC hero H-D1MC",
+   "slot": null,
+   "stage": "1 clay, plate and hero",
+   "model": "seedream-5-pro 2K i2i (aspect auto)",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-09)",
+   "why": "brief ch. 7 H-D1: the plate with every product at its clay box, lamps on",
+   "input": "image 1 plate P-D1MC r2 (pid d114a85c, sha256 f1ddb34070e64a17); refs M0-MC frame ceb6696f, guide-hero-D1 v2 c652a97d (06b62bafb165ad1f), our still bowl 0eee3c43 (765d09ca67f2cd7f), our still curtain 27a314ac (efc9aeff0c19ae9b); no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/dmc-hd1.txt (sha256 43d8c761ad3b5fcf)",
+   "key": "dmc-hd1-r1-20261209",
+   "date": "2026-12-09",
+   "style": "modern-country",
+   "room": "dining",
+   "state": "sent",
+   "pid": "4b87e190-7523-4f25-89ac-6b1f3a27b724"
+  },
+  {
+   "frame": "D2-MC hero H-D2MC",
+   "slot": null,
+   "stage": "1 clay, plate and hero",
+   "model": "seedream-5-pro 2K i2i (aspect auto)",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-09)",
+   "why": "brief ch. 7 H-D2: the plate with every product at its clay box, wall lamps on; the plate's coffee machine removed",
+   "input": "image 1 plate P-D2MC r1 (pid dc6de8d9, sha256 d838e9caaf1fde92); refs M0-MC frame ceb6696f, guide-hero-D2 v2 b1e85582 (04a73a081a9e6e3f), plate P-D1MC r2 (d114a85c, materials); no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/dmc-hd2.txt (sha256 436c032a04197ed1)",
+   "key": "dmc-hd2-r1-20261209",
+   "date": "2026-12-09",
+   "style": "modern-country",
+   "room": "dining",
+   "state": "sent",
+   "pid": "710e34fe-372f-4eab-b38f-996501bf5500"
   }
  ]
 }

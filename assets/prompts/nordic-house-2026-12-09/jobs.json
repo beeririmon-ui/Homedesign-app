@@ -22,13 +22,13 @@
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier (SKU) image in any call, as input or reference.",
- "tokens_total": 1300,
+ "tokens_total": 2600,
  "by_room": {
-  "dining": 1300
+  "dining": 2600
  },
- "left_of_cap": 48215,
+ "left_of_cap": 46915,
  "left_by_room_cap": {
-  "dining": 6050
+  "dining": 4750
  },
  "free_calls": [],
  "jobs": [
@@ -44,7 +44,11 @@
    "priced": "var2_estimate_cost 650 (2026-12-09)",
    "input": "our clay guide-plate-d1n + M0-N tour frame (look); no supplier image",
    "prompt_file": "assets/prompts/nordic-house-2026-12-09/dining/dn-pd1n-r1-20261209.json",
-   "state": "sending"
+   "state": "completed",
+   "pid": "62e12c82-0d3b-4f8b-9065-86c91f6158f5",
+   "task_id": "96b415cca06ebf2cede140b1b6d417c1",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/seedream5p-96b415cca06ebf2cede140b1b6d417c1-0-1796859119138-6aa75960.png",
+   "verdict": "FAIL: camera not kept (look reference dominated; window/table moved, D2 returned a D1-like view, coffee machine added); exposure about 0.9 stop under in D1. Kept in scratch only"
   },
   {
    "key": "dn-pd2n-r1-20261209",
@@ -58,6 +62,38 @@
    "priced": "var2_estimate_cost 650 (2026-12-09)",
    "input": "our clay guide-plate-d2n + M0-N tour frame (look); no supplier image",
    "prompt_file": "assets/prompts/nordic-house-2026-12-09/dining/dn-pd2n-r1-20261209.json",
+   "state": "completed",
+   "pid": "8e3d24d3-8418-4252-bff3-283d14c429c1",
+   "task_id": "ca7273e4caceb82a8e11873ac5bef32a",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/seedream5p-ca7273e4caceb82a8e11873ac5bef32a-0-1796859122778-b1e2fdb3.png",
+   "verdict": "FAIL: camera not kept (look reference dominated; window/table moved, D2 returned a D1-like view, coffee machine added); exposure about 0.9 stop under in D1. Kept in scratch only"
+  },
+  {
+   "key": "dn-pd1n-r2-20261209",
+   "date": "2026-12-09",
+   "style": "nordic",
+   "room": "dining",
+   "frame": "D1N plate retry",
+   "stage": "1 plate (reserve: one retry)",
+   "model": "seedream-5-pro 2K i2i 16:9",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-09)",
+   "input": "our clay guide-plate-d1n only; no reference; no supplier image",
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/dining/dn-pd1n-r2-20261209.json",
+   "state": "sending"
+  },
+  {
+   "key": "dn-pd2n-r2-20261209",
+   "date": "2026-12-09",
+   "style": "nordic",
+   "room": "dining",
+   "frame": "D2N plate retry",
+   "stage": "1 plate (reserve: one retry)",
+   "model": "seedream-5-pro 2K i2i 16:9",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-09)",
+   "input": "our clay guide-plate-d2n only; no reference; no supplier image",
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/dining/dn-pd2n-r2-20261209.json",
    "state": "sending"
   }
  ]
