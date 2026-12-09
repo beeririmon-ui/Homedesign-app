@@ -45,37 +45,45 @@ def main(hero, plate, md, out, omd):
     Hm = cv2.imread(hero); P = cv2.imread(plate); os.makedirs(omd, exist_ok=True)
     M = {f[:-4]: (cv2.imread(f'{md}/{f}', 0) > 127).astype(np.uint8) for f in os.listdir(md) if f.endswith('.png')}
     rep = {}
-    # 1. the table group and the cushions: fill the old silhouettes (Telea), lay the scaled patches back, lowest first
+    # 1. the table group and the cushions: fill the old silhouettes (Telea), lay the scaled patches back, lowest first.
+    # The chambersticks: per holder, only the saucer+cup (the bottom 45 rows) is filled and scaled
+    # x0.65 about the taper's foot; the taper and its flame stay where they are, their bottom 40 rows stretched down into the new cup.
+    cs = M['candles'].sum(0); cut = 1025 + int(np.argmin(cs[1025:1076]))   # the two holders touch: split at the emptiest column
+    halves = [M['candles'].copy(), M['candles'].copy()]; halves[0][:, cut:] = 0; halves[1][:, :cut] = 0
+    hold = []
+    for m in halves:
+        x0, y0, x1, y1 = bb(m); wid = m.sum(1)
+        yc = y1 - 45; base = m.copy(); base[:yc] = 0   # the saucer and cup: about 4 cm of a 94-101 px wide 10 cm saucer (the mask is blobby round the taper)
+        txs = np.nonzero(m[yc - 30:yc - 5].any(0))[0]; tcx = float(np.median(txs)) if len(txs) else (x0 + x1) / 2
+        hold.append((m, base, yc, y1, tcx))
     old = np.zeros((H, W), np.uint8)
-    for k in ('tray', 'bowl', 'candles', 'floral-L', 'floral-R', 'chenille'): old |= M[k]
+    for k in ('tray', 'bowl', 'floral-L', 'floral-R', 'chenille'): old |= M[k]
+    for _, base, _, _, _ in hold: old |= base
     img = cv2.inpaint(Hm, cv2.dilate(old, np.ones((7, 7), np.uint8)), 9, cv2.INPAINT_TELEA)
     new = {}
     for k in ('floral-L', 'floral-R', 'tray', 'bowl', 'chenille'):
         x0, y0, x1, y1 = bb(M[k]); s = SC[k]
         if k in ('tray', 'bowl'): A = S(s, (x0 + x1) / 2, (y0 + y1) / 2)
+        elif k == 'chenille': A = S(s, (x0 + x1) / 2, y1, 1.06)   # 45 x 45: as tall as the florals, not a lumbar
         else: A = S(s, (x0 + x1) / 2, y1)
         if k == 'bowl': A[0, 2] -= 6; A[1, 2] -= 3
         i2, m2 = warp(Hm, M[k], A); new[k] = m2
         a = cv2.GaussianBlur(m2.astype(np.float32), (0, 0), 0.7)[..., None]
         img = (i2 * a + img * (1 - a)).astype(np.uint8)
         nx0, ny0, nx1, ny1 = bb(m2); rep[k] = dict(old_w=int(x1 - x0 + 1), new_w=int(nx1 - nx0 + 1), new_h=int(ny1 - ny0 + 1), s=s)
-    # the chambersticks: per holder, the saucer+cup (rows wider than 26 px at the bottom) x0.65 about the taper foot; the taper kept
-    cs = M['candles'].sum(0); cut = 1025 + int(np.argmin(cs[1025:1076]))   # the two holders touch: split at the emptiest column
-    halves = [M['candles'].copy(), M['candles'].copy()]; halves[0][:, cut:] = 0; halves[1][:, :cut] = 0
     cm = np.zeros((H, W), np.uint8); rep['candles'] = []
-    for m in halves:
-        if m.sum() < 400: continue
-        x0, y0, x1, y1 = bb(m); wid = m.sum(1)
-        rows = [y for y in range(y0, y1 + 1) if wid[y] > 26]; yc = min(rows)   # the cup top (first wide row from the top)
-        tap = m.copy(); tap[yc:] = 0; base = m.copy(); base[:yc] = 0
-        txs = np.nonzero(tap[max(y0, yc - 30):yc].any(0))[0]; tcx = float(txs.mean()) if len(txs) else (x0 + x1) / 2
-        s = 0.65; A = S(s, tcx, y1); i2, mb = warp(Hm, base, A)
+    for m, base, yc, y1, tcx in hold:
+        s = 0.65; ycn = int(round(y1 - (y1 - yc) * s)); c0, c1 = int(tcx) - 11, int(tcx) + 12
+        strip = Hm[yc - 40:yc + 2, c0:c1]; sm = m[yc - 40:yc + 2, c0:c1].astype(np.float32)
+        hh = ycn + 2 - (yc - 40)
+        st = cv2.resize(strip, (c1 - c0, hh), interpolation=cv2.INTER_CUBIC); smm = cv2.resize(sm, (c1 - c0, hh), interpolation=cv2.INTER_LINEAR)
+        a = cv2.GaussianBlur(smm, (0, 0), 0.6)[..., None]; reg = img[yc - 40:ycn + 2, c0:c1]
+        img[yc - 40:ycn + 2, c0:c1] = (st * a + reg * (1 - a)).astype(np.uint8)
+        i2, mb = warp(Hm, base, S(s, tcx, y1))
         a = cv2.GaussianBlur(mb.astype(np.float32), (0, 0), 0.7)[..., None]; img = (i2 * a + img * (1 - a)).astype(np.uint8)
-        ycn = int(round(y1 - (y1 - yc) * s))   # the new cup top
-        ty0 = int(np.nonzero(tap.any(1))[0].min()); sy = (ycn + 2 - ty0) / max(yc + 2 - ty0, 1)
-        i3, mt = warp(Hm, tap, S(1.0, tcx, ty0, sy))
-        a = cv2.GaussianBlur(mt.astype(np.float32), (0, 0), 0.6)[..., None]; img = (i3 * a + img * (1 - a)).astype(np.uint8)
-        cm |= mb | mt; bx = bb(mb); rep['candles'].append(dict(saucer_old_w=int(max(wid[yc:]) if False else (bb(base)[2] - bb(base)[0] + 1)), saucer_new_w=int(bx[2] - bx[0] + 1), taper_stretch=round(sy, 3)))
+        tm = m.copy(); tm[yc:] = 0; tm[yc - 40:ycn + 2, c0:c1] |= (smm > 0.5).astype(np.uint8)
+        cm |= mb | tm; bx, bo = bb(mb), bb(base)
+        rep['candles'].append(dict(cup_top=int(yc), new_cup_top=ycn, taper_x=round(tcx, 1), saucer_old_w=int(bo[2] - bo[0] + 1), saucer_new_w=int(bx[2] - bx[0] + 1)))
     new['candles'] = cm
     # 2. the floor lamp: shade x0.87 in width about the pole axis, base x0.87 about its foot; the vacated area from the plate
     fl = M['floor-lamp']; x0, y0, x1, y1 = bb(fl); wid = fl.sum(1)

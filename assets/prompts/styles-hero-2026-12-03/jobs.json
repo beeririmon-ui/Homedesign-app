@@ -79,12 +79,12 @@
  ],
  "estimate_tool": "var2_estimate_cost (2026-12-03): nano-banana-2 2K image-to-image 400; (2026-12-04): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50; (2026-12-05): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250; (2026-12-08 fix3): nano-banana-2 2K i2i 400, nano-banana-2 1K t2i / i2i 350, flux-2 1K t2i 250, remove-background 50",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error",
- "tokens_total": 16500,
+ "tokens_total": 19050,
  "by_style": {
   "japandi": 4900,
   "mediterranean": 7100,
-  "modern-country": 4500,
-  "boho": 0
+  "modern-country": 5750,
+  "boho": 1300
  },
  "by_style_stage": {
   "japandi": {
@@ -113,11 +113,15 @@
    "3 group edits": 1200,
    "3b correction edit (ch. 11 reserve)": 400,
    "5 studio stills": 1200,
-   "4 sample slot": 400
+   "4 sample slot": 400,
+   "5 fix": 1250
   },
-  "boho": {}
+  "boho": {
+   "1 plate": 650,
+   "2 hero": 650
+  }
  },
- "left_of_cap": 7470,
+ "left_of_cap": 4920,
  "jobs": [
   {
    "key": "jap-m0j-gate-ed6-e1-20261203",
@@ -1438,12 +1442,119 @@
    "prompt_file": "scratch m0-b/prompts/pb.txt (sha256 6297a957b8dea40a)",
    "forecast": "boho 0 spent + 650 + hero 650 = 1300 this stage; brief estimate 3940, cap 5790",
    "style": "boho",
-   "tokens": 0,
-   "state": "sent",
+   "tokens": 650,
+   "state": "completed",
    "pid": "ff6baba0-4b45-4e5d-bc8a-f88e7e43e1cb",
    "task_id": "ccf2b6a3649d6274377f76dd2ce53634",
    "share": "https://www.var2.ai/image/ff6baba0-4b45-4e5d-bc8a-f88e7e43e1cb",
-   "tokens_spent_reported": 650
+   "tokens_spent_reported": 650,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/seedream5p-ccf2b6a3649d6274377f76dd2ce53634-0-1796851734618-ec85096f.png",
+   "created_at": "2026-12-09T21:26:38Z",
+   "raw_sha256": "2ef347776de1a500",
+   "verdict": "USED: P-B, first send; camera kept (ECC on edges to the clay plate guide: centre shift +4.4/+0.2 px, scale 0.997); doors, outside reed blinds, balcony, harbour, stripes on the back wall and left seat where the clay put them. Raw exposure HDR-like (shade wall L* 48, black 2.7, view 100): graded in code to the Bible 7 targets (scratch tools/grade_m0b.py) -> sun wall 92.5, shade wall p50 76.9, black 11.2, view 95.1, shade a/b 2.3/9.7"
+  },
+  {
+   "key": "mc-m0mc-e1fix1-20261209",
+   "date": "2026-12-09",
+   "room": "living",
+   "frame": "M0-MC fix round 1",
+   "slot": "e1fix1",
+   "stage": "5 fix",
+   "style": "modern-country",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "priced_tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-09)",
+   "why": "E1-fix1 (QA F2/F3)",
+   "input": "image 1 = scratch  the table group and the cushions at the card sizes, a repair edit over the code pre-scale (prescale3):edits/e1fix1-in.jpg (crop 560,690-1700,1331 of scratch fix1/h-fix1-pre.png); no refs; no supplier image",
+   "prompt": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-e1fix1.txt",
+   "tokens": 400,
+   "state": "sent",
+   "pid": "d2a6144a-a567-4e27-805d-bb9f5ed24a47",
+   "share": "https://www.var2.ai/image/d2a6144a-a567-4e27-805d-bb9f5ed24a47"
+  },
+  {
+   "key": "mc-m0mc-e3fix1-20261209",
+   "date": "2026-12-09",
+   "room": "living",
+   "frame": "M0-MC fix round 1",
+   "slot": "e3fix1",
+   "stage": "5 fix",
+   "style": "modern-country",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "priced_tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-09)",
+   "why": "E3-fix1 (QA F7)",
+   "input": "image 1 = scratch  the sconce drums as the straight Type C drum, same width, down-wash only:edits/e3fix1-in.jpg (crop 600,380-1650,971 of scratch fix1/h-fix1-pre.png); no refs; no supplier image",
+   "prompt": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-e3fix1.txt",
+   "tokens": 400,
+   "state": "sent",
+   "pid": "e2d3bff0-da1d-4ba4-95c9-170463fe42f4",
+   "share": "https://www.var2.ai/image/e2d3bff0-da1d-4ba4-95c9-170463fe42f4"
+  },
+  {
+   "key": "mc-m0mc-vasebg-20261209",
+   "date": "2026-12-09",
+   "room": "living",
+   "frame": "M0-MC fix round 1",
+   "slot": "vasebg",
+   "stage": "5 fix",
+   "style": "modern-country",
+   "model": "remove-background",
+   "priced_tokens": 50,
+   "priced": "var2_estimate_cost 50 (2026-12-09)",
+   "why": "QA F4",
+   "input": "image 1 = scratch  the vase cut to its silhouette (remove-bg of our hero crop, x4):fix1/vase-in.png (h-pre5 1830,600-2090,900 x4); no refs; no supplier image",
+   "prompt": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-vasebg.txt",
+   "tokens": 50,
+   "state": "sent",
+   "pid": "4dbaba14-82cf-4f9d-bbe8-7b7a9a9646dd",
+   "share": "https://www.var2.ai/image/4dbaba14-82cf-4f9d-bbe8-7b7a9a9646dd"
+  },
+  {
+   "key": "boho-m0b-hb-r1-20261209",
+   "date": "2026-12-09",
+   "room": "living",
+   "frame": "M0-B hero H-B",
+   "slot": null,
+   "stage": "2 hero",
+   "model": "seedream-5-pro 2K i2i (aspect auto)",
+   "priced_tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-09, with the input and 3 refs)",
+   "why": "brief ch. 11: the hero H-B, every default product in the 16:00 light on the graded plate; image 1 the hero input (P-B graded + the clay products at their places), image 2 fin7 mirrored (look), images 3-4 our warm-modern studio stills (linen-brown waffle gauze, pecan muslin throw); every other product by text only (no supplier image)",
+   "input": "hb-input e7cd2489 (sha256 d687d0c0aca4b147) + fin7 mirrored af3ae229 + stills 43a5e9f7 (8dbdeb9fa4fb0f5f), 3eab8ee9 (d689682ddd1c2f07)",
+   "supplier_images": "none",
+   "prompt_file": "scratch m0-b/prompts/hb.txt (sha256 a2fb94407c894040)",
+   "forecast": "boho 650 spent + 650 = 1300 (this stage); brief estimate 3940, cap 5790",
+   "style": "boho",
+   "tokens": 650,
+   "state": "completed",
+   "pid": "771c956d-edec-4947-8ac3-8bbed4ff05b0",
+   "task_id": "d828324b1fe0630d6141679a55dbc340",
+   "share": "https://www.var2.ai/image/771c956d-edec-4947-8ac3-8bbed4ff05b0",
+   "tokens_spent_reported": 650,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/seedream5p-d828324b1fe0630d6141679a55dbc340-0-1796852105432-b122302f.png",
+   "created_at": "2026-12-09T21:33:03Z",
+   "raw_sha256": "17f0485fa7937813",
+   "verdict": "USED as the stage-2 base: H-B, first send; camera kept (shift +10.3/-0.4 px, scale 0.996); reads like fin7 (sun wedge with leaf shadows, lamps on). Open: the sun pattern moved near 10 of 13 products vs P-B (ring disagreement 0.35-0.49 after <=24 px shift) -> brief ch. 11: plate-2 from the hero (650) needs the coordinator; tray missing; pendant a bell (w/h 1.08 vs 1.38, h +30%); pecan reads plum; waffle gauze reads as a knit on the left arm; raw shade wall L* 63 (graded preview 77)"
+  },
+  {
+   "key": "mc-m0mc-e1bfix1-20261209",
+   "date": "2026-12-09",
+   "room": "living",
+   "frame": "M0-MC fix round 1",
+   "slot": "e1bfix1",
+   "stage": "5 fix",
+   "style": "modern-country",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "priced_tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-09)",
+   "why": "E1-fix1 redrew the tray at ~280 px again (code re-laid the pre-scaled 146 px tray); the table top round it was refilled in code with streaks: one repair of the streaks only, pasted inside the refill zone",
+   "input": "image 1 = scratch edits/e1bfix1-in.jpg (crop 1050,1080-1570,1372 of scratch fix1/h-fix1.png); no refs; no supplier image",
+   "prompt": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-e1bfix1.txt",
+   "tokens": 400,
+   "state": "sent",
+   "pid": "cff56da1-61e0-4a65-81a6-e31558b75157",
+   "share": "https://www.var2.ai/image/cff56da1-61e0-4a65-81a6-e31558b75157"
   }
  ],
  "free_calls": [
@@ -1731,7 +1842,7 @@
  "left_by_style_cap": {
   "japandi": 1140,
   "mediterranean": 10,
-  "modern-country": 1610,
-  "boho": 5790
+  "modern-country": 360,
+  "boho": 4490
  }
 }
