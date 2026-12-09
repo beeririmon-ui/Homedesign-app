@@ -22,12 +22,43 @@
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier (SKU) image in any call, as input or reference.",
- "tokens_total": 0,
- "by_room": {},
- "left_of_cap": 49515,
+ "tokens_total": 1300,
+ "by_room": {
+  "dining": 1300
+ },
+ "left_of_cap": 48215,
  "left_by_room_cap": {
-  "dining": 7350
+  "dining": 6050
  },
  "free_calls": [],
- "jobs": []
+ "jobs": [
+  {
+   "key": "dn-pd1n-r1-20261209",
+   "date": "2026-12-09",
+   "style": "nordic",
+   "room": "dining",
+   "frame": "D1N plate",
+   "stage": "1 plate",
+   "model": "seedream-5-pro 2K i2i 16:9",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-09)",
+   "input": "our clay guide-plate-d1n + M0-N tour frame (look); no supplier image",
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/dining/dn-pd1n-r1-20261209.json",
+   "state": "sending"
+  },
+  {
+   "key": "dn-pd2n-r1-20261209",
+   "date": "2026-12-09",
+   "style": "nordic",
+   "room": "dining",
+   "frame": "D2N plate",
+   "stage": "1 plate",
+   "model": "seedream-5-pro 2K i2i 16:9",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-09)",
+   "input": "our clay guide-plate-d2n + M0-N tour frame (look); no supplier image",
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/dining/dn-pd2n-r1-20261209.json",
+   "state": "sending"
+  }
+ ]
 }

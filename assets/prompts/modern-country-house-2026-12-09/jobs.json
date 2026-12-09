@@ -1,0 +1,53 @@
+{
+ "id": "modern-country-house-2026-12-09",
+ "what": "the modern-country house after approval 3 of the living room (FB65): every other room in the FB21 order, one ledger with a room field per job and subtotals per room",
+ "decision": "FB65 (2026-12-09): approval 3 for M0-MC opens the house cap 71,890; the dining room first (brief ch. 7: cap 11,950 = expected 9,560 + 25%)",
+ "cap": 71890,
+ "caps_by_room": {
+  "dining": 11950
+ },
+ "estimate_by_room": {
+  "dining": 9560
+ },
+ "briefs": {
+  "dining": "briefs/scene-modern-country-dining-2026-12-09.md (with the FB67 addendum)"
+ },
+ "run_allowances": [
+  "brief ch. 7 reserve 2,390: one retry per step and one fix round (FB61)"
+ ],
+ "estimate_tool": "var2_estimate_cost before every paid call",
+ "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier image in any call (the one exception, FB67: a print's artwork, by code homography, never sent).",
+ "tokens_total": 650,
+ "by_room": {
+  "dining": 650
+ },
+ "by_room_stage": {
+  "dining": {
+   "1 clay, plate and hero": 650
+  }
+ },
+ "left_of_cap": 71240,
+ "left_by_room_cap": {
+  "dining": 11300
+ },
+ "free_calls": [],
+ "jobs": [
+  {
+   "frame": "D1-MC plate P-D1MC",
+   "slot": null,
+   "stage": "1 clay, plate and hero",
+   "model": "seedream-5-pro 2K i2i (aspect auto)",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-09)",
+   "why": "brief ch. 7 P-D1: the empty room, LED on, lamps off, no products",
+   "input": "image 1 guide-plate-D1 fdb07169 (sha256 7d0271e463b094fd); image 2 M0-MC public frame fix1 ceb6696f (30f6494501bf8df4); no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/dmc-pd1.txt (sha256 b7436605284f3c31)",
+   "key": "dmc-pd1-r1-20261209",
+   "date": "2026-12-09",
+   "style": "modern-country",
+   "room": "dining",
+   "state": "sent",
+   "pid": "29cc6297-b657-4d1d-8f72-5c1330d2e685"
+  }
+ ]
+}
