@@ -608,7 +608,12 @@ const mirrorOf = (card: ProductCard): string | null => {
 const tourHolds = (readJson(sitePath('tools/tour/holds.json')) as { cards: Record<string, { state: string; decision: string }> }).cards;
 function buildProduct(card: ProductCard, path: string, roomId: string, slot: Slot, fillerNames: string[]): FullProduct | HiddenProduct {
   const held = tourHolds[card.id] ?? (mirrorOf(card) ? tourHolds[mirrorOf(card)!] : undefined);
-  if (held) return { id: card.id, slot: slot.id, reason: `held by the tour (${held.decision}, site/tools/tour/holds.json): ${held.state === 'soon' ? 'בקרוב' : 'עוד לא במכירה'}` };
+  if (held)
+    return {
+      id: card.id,
+      slot: slot.id,
+      reason: `held by the tour (${held.decision}, site/tools/tour/holds.json): ${held.state === 'soon' ? 'בקרוב' : 'עוד לא במכירה'}`,
+    };
   // MOCK5: the economics of a copy are its original's (the same SKU and price)
   const econId = mirrorOf(card) ?? card.id;
   const econ = productEcon[econId];
