@@ -1061,10 +1061,14 @@ export function TourPage() {
           // phone): the element is not told to fetch the file while the copy is on its way; it fetches it itself only
           // where there is no copy (the site: blobs off) or the copy failed
           const wv = video.current;
-          const wu = wv?.getAttribute('src');
-          if (wv && wu && !wu.startsWith('blob:'))
+          const wu = wv?.getAttribute('data-walk');
+          if (wv && wu && !(wv.getAttribute('src') ?? '').startsWith('blob:'))
             void wholeFile(wu).then((b) => {
-              if (b === wu) return void (wv.preload = 'auto');
+              if (b === wu) {
+                // no copy (the site, or the copy failed): the element fetches the file itself
+                if (!wv.getAttribute('src')) wv.src = wu;
+                return void (wv.preload = 'auto');
+              }
               if (live.current.phase !== 'door' || live.current.busy || !wv.paused) return;
               setClip(wv, wu, b);
             });
@@ -1499,8 +1503,10 @@ export function TourPage() {
   /** MOCK7: the walk's last frame is on the canvas (the push into the living room starts from it) */
   const stilled = useRef(false);
   /** the walk's file has enough to play through (or 6 s have passed: it plays as it comes) */
-  const canPlay = (v: HTMLVideoElement): Promise<void> =>
-    v.readyState >= 3
+  const canPlay = (v: HTMLVideoElement): Promise<void> => {
+    // MOCK23 (QA M7): a visitor faster than the walk's copy: the element takes the file itself
+    if (!v.getAttribute('src') && v.dataset.walk) v.src = v.dataset.walk;
+    return v.readyState >= 3
       ? Promise.resolve()
       : new Promise((r) => {
           const t = window.setTimeout(r, 6000);
@@ -1514,6 +1520,7 @@ export function TourPage() {
             { once: true },
           );
         });
+  };
   const skipWalk = () => walkEnd.current?.();
   /** MOCK8: the walk's last frame as a picture (ka2), decoded; null when the walk ends on the room */
   async function loadStill(): Promise<HTMLImageElement | null> {
@@ -3055,7 +3062,10 @@ export function TourPage() {
             <video
               ref={video}
               class="tour-video"
-              src={walkSrc ? walkUrl(walkSrc) : undefined}
+              // MOCK23 (QA M7): where the page plays its own copy (the Artifact), the element is given the copy, never
+              // the file (`data-walk` names it): the walk comes down once
+              src={walkSrc && !copies() ? walkUrl(walkSrc) : undefined}
+              data-walk={walkSrc ? walkUrl(walkSrc) : undefined}
               // MOCK10 (FB26): the walk's first frame is the door (DOOR2): the poster a web view shows before a frame
               poster={walkSrc ? doorUrl(walkSrc.w <= 1080 ? 900 : 1920) : undefined}
               width={walkSrc?.w ?? 1920}
