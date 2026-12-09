@@ -1,0 +1,34 @@
+{
+ "rule": "pixcheck + pix3 at 1x, on a x3 crop and on each raw return; pass = 'no copy' from both tools in every run",
+ "layers": [
+  {
+   "frame": "D2",
+   "slot": "tableware-set",
+   "product": "tableware-set-cj-speckled-oat-stoneware-bowl-13",
+   "layer": "layers/D2/tableware-set/tableware-set-cj-speckled-oat-stoneware-bowl-13-fix3.png",
+   "runs": [
+    {
+     "img": "D2-tableware-set-tableware-set-cj-speckled-oat-stoneware--1x.png",
+     "card": "tableware-set-cj-speckled-oat-stoneware-bowl-13",
+     "out": "pixcheck: no copy 0 00.jpg None | pix3: no copy 3 02.jpg None None",
+     "pass_": true
+    },
+    {
+     "img": "D2-tableware-set-tableware-set-cj-speckled-oat-stoneware--x3.png",
+     "card": "tableware-set-cj-speckled-oat-stoneware-bowl-13",
+     "out": "pixcheck: no copy 2 02.jpg None | pix3: no copy 4 03.jpg 0.075 0.066",
+     "pass_": true
+    },
+    {
+     "img": "hd2j-r1.png",
+     "card": "tableware-set-cj-speckled-oat-stoneware-bowl-13",
+     "out": "pixcheck: no copy 8 02.jpg 0.012 | pix3: no copy 11 02.jpg 0.027 0.028",
+     "pass_": true
+    }
+   ],
+   "passed": true
+  }
+ ],
+ "passed": 1,
+ "failed": []
+}
