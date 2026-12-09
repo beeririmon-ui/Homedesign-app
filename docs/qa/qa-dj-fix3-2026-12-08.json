@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-09",
+ "by": "qa-agent",
+ "scope": "D1-J / D2-J fix3, narrow spot check of the items left open in docs/qa/qa-dj-fix2-2026-12-08.json: DJ-B8 b (the niche ghost and the shard between the rice bowls), the D1 bench top in the reveal (DJ-M1), RND2, the pix gate on the rice-bowl layer, the default frames at x1 and x2, the owner sheet's counts",
+ "handoff": "render-agent scratchpad japandi-dining/qa-handoff-dj-fix3.json; 23 entries, sha256 23/23; layers/manifest-fix3.json (plate-D2J-fix3 and its unlit twin, tableware-set-fix3, fixed-furniture D1 fix3, new shadows)",
+ "evidence_root": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/qa-dj-fix3/",
+ "verdict": "ready to report the room to the owner: DJ-B8 b closed in the lit frame and in the empty room, the shard gone, the bench top clean in the reveal; RND2 0; no supplier pixels; the frames reproduce the stack and changed only in the two fixed zones (mean L* unchanged); owner sheet counts correct. What stays open is low (backlog DJ-L) or a condition before the site, none blocks approval 3",
+ "ready_to_report_to_owner": true,
+ "findings": [
+  {
+   "id": "DJ-B8 b",
+   "status": "closed",
+   "measure": "at x2.2 (D2 x 1800-2000, y 395-475) the niche back panel shows its grain round the bowls with no smear, in plate-D2J-fix3 (lit) and plate-D2J-unlit-fix3 (empty room); the tableware layer now has 2 components, the two bowls (67 x 34 and 63 x 33 px): the shard is gone",
+   "evidence": [
+    "scratchpad/qa-dj-fix3/crops/d2-niche-bowls-fix2-fix3-lit-unlit-x2.2.png"
+   ]
+  },
+  {
+   "id": "DJ-M1 (bench top)",
+   "status": "closed",
+   "measure": "fixed-furniture D1 fix3 alpha in the bench-top zone mean 8.5 (fix2 56, original 11: only the edge rows); the empty room shows the plate's clean grained bench; the default frame unchanged under the pad, the oak end natural at x2",
+   "evidence": [
+    "scratchpad/qa-dj-fix3/crops/d1-empty-bench-fix3.png",
+    "scratchpad/qa-dj-fix3/crops/d1-bench-default-fix2-fix3-x2.png"
+   ]
+  }
+ ],
+ "rnd2": {
+  "hide_one_outside_px": {
+   "D1-J": 0,
+   "D2-J": 0
+  },
+  "layers": 36,
+  "vase_options_outside_union_px": {
+   "vase-cj-matte-frosted-tapered-28": 0,
+   "vase-cj-coarse-sand-white-tall": 0
+  },
+  "method": "qa-dj-fix3/tools/stack.py, repo files only"
+ },
+ "supplier_pixels": {
+  "verdict": "none",
+  "how": "repo pixcheck + QA pix3 on QA's x1 and x3 crops of tableware-set-fix3: 2/2 no copy, max 2 / 5 inliers"
+ },
+ "frames": "reproduced from QA's stack (INTER_AREA, max 1 level); against fix2 they changed only in the bench zone (D1, under the pad) and in the niche (D2); mean L* 28.94 / 22.78, as fix2; no new ghost or halo at x1 or x2",
+ "owner_sheet_fix3": "pass: 627 px changed against fix2 (the thumbnails); the text unchanged: '17 products for sale (the paper stand stays empty...), 8 at first glance, the rest in close-up', fill 11 % + rugs 9 % (D1) and 5 % + 4 % (D2), one question (approval 3)",
+ "still_open_low": [
+  "DJ-L8 (D2 exposure 22.8)",
+  "DJ-L16",
+  "DJ-L17",
+  "DJ-L18",
+  "DJ-L19",
+  "DJ-L20",
+  "DJ-L21",
+  "DJ-L22",
+  "DJ-L23",
+  "DJ-L24",
+  "and the earlier DJ-L lines in status/backlog-low.md"
+ ],
+ "conditions_before_site": [
+  {
+   "what": "tie vase-sprig to the centerpiece-vase slot; empty room from plate-D?J-unlit (D1 fix1, D2 fix3)",
+   "owner": "frontend-dev"
+  },
+  {
+   "what": "shipping rows for the runner dark grey, the lantern pair and the towels after the owner's AE re-auth; the E27 kit",
+   "owner": "the coordinator and sourcing"
+  },
+  {
+   "what": "write the assets/manifest.json entries with this QA status (fix3 manifest)",
+   "owner": "the coordinator"
+  }
+ ]
+}
