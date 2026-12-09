@@ -1,7 +1,7 @@
 # בריף קומפקטי: חדר השינה הנורדי, MB0-N ו-MB1-N (render-agent, ‏2026-12-09)
 
 > **מקור:** master-designer. הגיליון `docs/proposals/nordic-rooms-stage1-2026-12-09.md` §3 ו-§11; הבחירה `data/selections/master.nordic.json`. אישור 2: FB63. השני בתור, אחרי אישור 3 של המטבח.
-> **קלט:** הבריף הזה; הבחירה; ‏`data/slots/master.json` (התיבות, ‏plan_m); ‏`docs/house-plan.json` ‏1.3.9a (‏cameras.MB0); ‏`default-frame-m0n-tour.png` (רפרנס המראה); הכלים ב-`assets/renders/tools/`. לא קוראים בריפים אחרים (EFF2.3).
+> **קלט:** הבריף הזה; הבחירה; ‏`data/slots/master.json` (התיבות, ‏plan_m); ‏`docs/house-plan.json` ‏1.3.9a (‏cameras.MB0); ‏`assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/default-frame-m0n-tour.png` (רפרנס המראה); הכלים ב-`assets/renders/tools/`. לא קוראים בריפים אחרים (EFF2.3).
 > **חוקים לפי מזהה:** IMG1, ‏PR1, ‏RND2, ‏V7Q6, ‏EFF1.3, ‏EFF2, ‏FB43, ‏FB56, ‏FB61.
 
 ## 1. מצלמה ואדריכלות
