@@ -1,0 +1,818 @@
+{
+ "date": "2026-12-09",
+ "by": "qa-agent",
+ "scope": "M0-MC, the modern-country living-room hero: full independent review before owner approval 3 (milestone, EFF1.2); judged by FB61/EFF2 (blocking = visible at x1-x2, or a product mismatch)",
+ "handoff": "scratchpad m0-mc/qa-handoff-m0mc.json; 48 manifest entries, sha256 48 of 48",
+ "brief": "briefs/scene-modern-country-living-room-2026-12-05.md with ch. 13",
+ "evidence_root": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/qa-m0mc (out/, crops/, pix/, tools/)",
+ "verdict": "fail (blocking): not ready for owner approval 3. Product mismatches (table group +36-91 %, floral pair +22-41 % and chenille +21 %, floor-lamp shade and base +15-16 %), the vase cut as a box with the hero window and a white sill patch (x1), the empty room / base with the lamp-pool mound and a dark corner box (x1) and furniture that changes at the reveal, and the armchair-edge blocks (x2). Set C fails as a wheel option. Supplier pixels, RND2, frame reproduction and PR1 pass.",
+ "ready_for_owner_approval_3": false,
+ "ready_after": "one code pass (F1 a-b, F4, F5, F6) and the correction edit for F2 with F3 (400, second edit 400 if needed), the designer's waiver call (F6, F7), the price rows (F10), then one QA on what changed. If F1c takes the edit: +400. Spend: 4,500 + 400 (+400) (+400) = 4,900-5,700 of 6,110. Set B and the set C redo (800) fit only without the F3 fallback; QA suggests they go with the three stills in one wheel round after approval 3 (the wheel is off the site until the stills exist).",
+ "counts": {
+  "assets": 48,
+  "fail (blocking)": 11,
+  "minor": 3,
+  "fail (blocking), derived": 2,
+  "fail (medium)": 2,
+  "pass": 26,
+  "held": 1,
+  "medium (waiver)": 1,
+  "fail (blocking for the wheel)": 1,
+  "condition": 1
+ },
+ "findings": [
+  {
+   "id": "M0MC-F1",
+   "severity": "blocking",
+   "where": "plate-PMC.png (the base and the empty room, exposure A), fixed-furniture layer and shadow",
+   "what": "A and B do not read as one room. (a) The darken-only G field baked the hero lamp-pool pattern into the base: on the empty back wall a dark rounded mound above the sofa between two brighter flanks, visible at x1 (row y 780: 81.0 / 70.2 / 84.7 L*, the raw registered plate is smooth 83.7 -> 91.6). (b) A dark box in the bottom-right corner of the base (x 2580-2715, y 1440-1525: L* 20 against 58 beside it), visible at x1 whenever the base shows without the furniture layer. (c) The base furniture is the plate's (square-legged table, other sofa arms, slipcover armchair) while the lit room shows the hero's turned-leg table and sofa: at the reveal the furniture changes shape. The fixed-furniture layer on its own is a patchwork (cushion ghosts on the panelling above the sofa back, a tray-shaped patch on the table top, throw fragments on the armchair), so it cannot be the empty state either.",
+   "fix": "(a, b) code, 0: rebuild G as a very-low-frequency field (sigma >= 300 px or a plane fit) without the lamp-pool imprint, light layers re-solved against it; fill the corner box from the hero armchair. (c) one nano 2K edit, 400: the final hero with every product removed and the lamps off, same camera, used as the empty state and as the fill under the fixed-furniture layer; then re-split. 0-token fallback only with the designer's and owner's OK: the frontend reveals the furniture with the products (reveal_with) and the furniture change at the reveal is accepted.",
+   "tokens": "0 + 400",
+   "owner": "render-agent; frontend-dev for reveal_with"
+  },
+  {
+   "id": "M0MC-F2",
+   "severity": "blocking (product mismatch)",
+   "where": "tray, bowl, candle-holders (layers and the frames)",
+   "what": "The table group is oversized against the cards. Tray 278 px wide against 146 at the clay (23 cm at Y 1.72): +91 %, +74 % against the rendered table (which is itself about +8 %). Bowl 200 px against 135 (21.3 cm): +48 % / +36 %. Chamberstick saucers 94 and 101 px against 63 (10 cm): +49-60 % / +36-46 % with the handle; the cups are about 0.45 of the saucer against 0.33 in SKU photo 03 (round-dish-beige). The renderer's +60 / +21 / +15 % measured against the table front edge without the depth correction and understates. Shape, colour and material of all three match their SKU photos.",
+   "fix": "One correction edit, nano-banana-2 2K, 400, text only, on the E1 box of the final hero (h-pre5): tray 146 px, bowl 135 px, saucers 63 px with a 3.3 x 2 cm cup, same places; then split, slot, publish, pix; measure each against the clay (not the table). Can share one call with F3 if the crop holds both (the E2 box).",
+   "tokens": 400,
+   "owner": "render-agent (spend: coordinator, inside 6,110)"
+  },
+  {
+   "id": "M0MC-F3",
+   "severity": "blocking (product mismatch)",
+   "where": "cushions set-A and set-C (the floral pair, same pixels in both; the chenille)",
+   "what": "The floral pair and the chenille are oversized. Right floral cover 305 x 245 px (oriented box) against 214-231 px for 45 cm at the sofa back: +32-41 %; even with the rendered sofa as the ruler (1,222 px = 220 cm at its front) it is 55 cm, +22 %. Independent check: about 6.5 sprigs across the cover against 5 across a 40 cm cover in SKU photo 00 (colour 2), i.e. about 52-58 cm. The cushions rise about 100 px (21 cm) over the sofa back where a 45 cm cushion rises about 12 cm. Chenille 267 px against about 221: +21 %. Colour passes (13.1): clay-rose heads, sage leaves, ivory ground; the motif is a little sparser and simpler than the SKU's block print (for information).",
+   "fix": "In the F2 edit if one crop holds both (the E2 box), else a second nano edit (400): floral covers 45 cm = about 220 px at the sofa back, chenille about 221 px, the waffle continuing behind. Alternative at 0 tokens for the designer: sell the 50 x 50 option of the same listing (it exists on the card; price and shipping to check), which leaves about +4-20 % on the florals; the chenille still needs the edit.",
+   "tokens": "0-400",
+   "owner": "render-agent; master-designer for the 50 x 50 option"
+  },
+  {
+   "id": "M0MC-F4",
+   "severity": "blocking (x1)",
+   "where": "vase layer (and its empty shadow)",
+   "what": "The vase is cut as a box (the M0MED-F3 pattern): its alpha carries the hero's window behind the jar and bouquet (glass, bars, a second mullion) and a white sill patch over the plate's honey-oak sill. On the plate's wider window this reads as a pasted rectangle; the white patch on the oak sill shows at x1. The jar itself matches 12K121 (whitewashed, red clay at rim and handles, two loop handles; 122 px tall against 125) and the cow parsley has no pink.",
+   "fix": "Code, 0: alpha to the jar and the bouquet only (difference matte against the registered plate for the stems and umbels), glass, bars and sill from the plate, a soft contact shadow on the sill in the shadow layer; RND2, eye at x1 and x2.",
+   "tokens": 0,
+   "owner": "render-agent"
+  },
+  {
+   "id": "M0MC-F5",
+   "severity": "blocking (x2)",
+   "where": "fixed-furniture and cushions layers at the armchair (public frame and set C)",
+   "what": "Round the armchair back: rectangular tone patches on the panelling left of and above the back with hard vertical edges, the right curtain hem cut straight across above the armchair (the stack does not reach the floor as the manifest says), and small floating fragments right of the throw. Visible at x2 in sets A and C; the renderer logged only \"two ~6 px specks\" (low).",
+   "fix": "Code, 0: rebuild the panelling (straight V-grooves) and the curtain drop behind the armchair from the plate, trim the stray alpha of the furniture and cushion layers; eye at x1 and x2.",
+   "tokens": 0,
+   "owner": "render-agent"
+  },
+  {
+   "id": "M0MC-F6",
+   "severity": "blocking (product mismatch) unless the designer waives",
+   "where": "floor-lamp layer, its shadow and its light",
+   "what": "After the x0.90 width scale the shade is still 218 px against 190 (40 cm at Y 0.32): +15 %; the round base 165 against 142 (30 cm): +16 %; the height is right (+2-3 %). Round the shade a stepped box: the shadow layer stops at a hard rectangle with stair-stepped corners and the base under the old footprint is a few L* off (3-6 L* step), visible at x2.2 and faint at x1. Form, walnut tone and pleated ivory shade match Type A (SKU photo 09).",
+   "fix": "Code, 0 (under the waiver already asked): shade width x0.87 and base x0.86 about the pole, rebuild the wall and panelling fill from the plate, extend the lamp light over the old footprint and feather the shadow layer (24 px at least); eye at x2.",
+   "tokens": 0,
+   "owner": "render-agent; master-designer (waiver)"
+  },
+  {
+   "id": "M0MC-F7",
+   "severity": "medium (designer waiver needed; product mismatch on shape if refused)",
+   "where": "accent-sconces layer (and the waiver for the pendant)",
+   "what": "The x0.74 code scale put the drums on the card (right drum 65 px against 64.7 for 14 cm). But the drum is drawn as a ribbed dome, height/width about 0.74, while Type C (SKU photo 04: 14 x 8.5 cm, straight sides, rounded shoulder) is 0.61: about +20 % in height and a rounder silhouette. The brass reads polished (13.2) with no star highlight. The light is down only (light layer above the drums 5-8 against 20-34 below), and the wall above is quiet. Pendant x0.80: 264 px against 260 (+1.7 %), white knife-pleat cone as SKU photo 02, no filament, 0 % burn; QA supports the waiver for it.",
+   "fix": "master-designer decides: waive the dome at x1 (about 46 px on the site) together with the code-scale waiver, or one nano edit (400) with the drum's straight sides in words. QA supports the pendant waiver now, the floor-lamp waiver only after F6.",
+   "tokens": "0 or 400",
+   "owner": "master-designer, then render-agent"
+  },
+  {
+   "id": "M0MC-F8",
+   "severity": "blocking for set C (the wheel), not for the public frame",
+   "where": "cushions set-C layer and its place in manifest-wheels-r1",
+   "what": "(a) A floral sliver ghost between the left floral and the lumbar; (b) a notch bitten out of the lumbar's top edge; (c) the lumbar reads about 40 x 33 cm (197 x 160 px against 245 x 147 for 50 x 30; aspect 1.23 against 1.67): a product mismatch; (d) a grey smudge of the old texture round the right flame, about 20 x 40 px (not the 2-3 px logged); (e) a fringed fabric still hangs behind the armchair back while set C's beige muslin is hemmed. Visible at x2 (most already at x1.6). RND2 outside the zone is 0 as reported.",
+   "fix": "Redo set C in context, one nano 2K edit (400), on the corrected hero after F2/F3, the lumbar 50 x 30 in words, the throw region fully inside the zone; code for (a), (b), (d), (e) if the edit is held.",
+   "tokens": 400,
+   "owner": "render-agent"
+  },
+  {
+   "id": "M0MC-F9",
+   "severity": "medium",
+   "where": "manifest-wheels-r1.json, cushions-wheel sheet, data/economics row of the set B blanket",
+   "what": "Set B is unblocked: FB60 priced the white waffle blanket at 199 (31.6 %), so 13.3's gate is met and the wheel should be 3 sets (ג.3). But the FB60 row carries retail_sku CJZW275832213MN, the khaki in_room SKU, not the white CJZW275832201AZ of 13.3: as written the shop would sell the wrong colour. The wheel manifest and both sheets still say \"no price for the white blanket\".",
+   "fix": "Coordinator, 0: retail_sku of bench-throw-cj-cotton-waffle-blanket-150x200 to CJZW275832201AZ (check its cost and shipping). Then set B in context (400) with the set C redo, and the stills of all three sets in one separate approval (A and C failed twice; wheel-pipeline 3).",
+   "tokens": "0 now; 400 for B",
+   "owner": "the coordinator; render-agent"
+  },
+  {
+   "id": "M0MC-F10",
+   "severity": "medium (FB43, what the owner reads)",
+   "where": "owner-sheet-m0mc.jpg; data/economics/products.json; the tour file to come",
+   "what": "The owner sheet says \"15 מוצרים למכירה\", but 6 of the 15 public products have no price row: the sconce pair (brief 549), wall-decor-cj-braided-corn-husk-round-40 (the row exists only as -38), the vase (229), the floor lamp (849, also conditional), the tray (109) and the chambersticks (199); the pendant is conditional (E27 set). Wrong SKUs in existing rows: the Flax muslin row is the pecan CJYD205807508HS at 139 (the board says Flax 199 at 40.4 %, not written; the wheel manifest says 199), the runner row is caramel 12000044133070215 (13.4: sage 12000044133070183), and the curtain row SKU 12000059196236244 must be confirmed as the Pull Pleated Tape 132 x 270. The internal count (17) is not on the sheet, and its set B line is stale.",
+   "fix": "Coordinator, 0: write the six rows and the three SKUs (or sale \"blocked\" in the tour file with \"עוד לא במכירה\"); render-agent, 0: rebuild the sheet text after the fixes, plain Hebrew, for example \"בחדר 15 מוצרים (17 בתצוגה הפנימית). X כבר במחיר, ו-Y מסומנים 'עוד לא במכירה' עד שיתומחרו\", and the set B line per F9.",
+   "tokens": 0,
+   "owner": "the coordinator; render-agent"
+  }
+ ],
+ "low_findings": [
+  "M0MC-L1",
+  "M0MC-L2",
+  "M0MC-L3",
+  "M0MC-L4",
+  "M0MC-L5",
+  "M0MC-L6",
+  "M0MC-L7",
+  "M0MC-L8"
+ ],
+ "low_detail": [
+  {
+   "id": "M0MC-L1",
+   "what": "black point: p0.5 L* 10.6 (brief 12-15), L* < 12 on 0.84 % of the frame, 92 % of it in the bottom quarter under the sofa and table; not visible as a defect",
+   "owner": "render-agent, with the next grade pass"
+  },
+  {
+   "id": "M0MC-L2",
+   "what": "rug placeholder: L* p10-p90 31-81 (contrast 49, brief <= 12) and the field darker than L* 72-82; reads as the gate's faded oriental; no SKU, \"coming soon\"",
+   "owner": "master-designer at the partner swap"
+  },
+  {
+   "id": "M0MC-L3",
+   "what": "runner front drop ends near y 1503 (about 27 cm against 37.5) and does not leave the bottom edge (camera target 2); composition only",
+   "owner": "render-agent, only if the table group is re-cut anyway"
+  },
+  {
+   "id": "M0MC-L4",
+   "what": "right curtain stack: a thin grey outline along its right edge and a small step at the top right, x2.2 only",
+   "owner": "render-agent (0)"
+  },
+  {
+   "id": "M0MC-L5",
+   "what": "right sconce: a jagged old-size shadow fragment below-left of the drum, x3, faint at x2.2",
+   "owner": "render-agent (0), with F7"
+  },
+  {
+   "id": "M0MC-L6",
+   "what": "pendant: a slight kink in the left flank of the cone at x2.2",
+   "owner": "render-agent, only if re-edited"
+  },
+  {
+   "id": "M0MC-L7",
+   "what": "ledger: the uploads of the E4 input (d598294e) and the set C input (af03b413) are not in free_calls; the stills stage spent 1,200 against its 960 line without a stop-and-report (brief ch. 10)",
+   "owner": "render-agent; the coordinator"
+  },
+  {
+   "id": "M0MC-L8",
+   "what": "assets/manifest.json still lists the reference stills bowl-cj-speckled-ivory-wide-bowl-21-v2 and the flax-brown muslin still as \"not QA'd\", though QA passed them (qa-r2-pool-2026-12-03, qa-wheels-r1-stills-2026-12-01)",
+   "owner": "the coordinator"
+  }
+ ],
+ "renderer_open_items": [
+  {
+   "item": "table group size, one edit (400)",
+   "qa": "agree, larger than reported (F2); measure at the clay, not the table front"
+  },
+  {
+   "item": "code scales (pendant x0.80, sconces x0.74, floor shade x0.90), waiver",
+   "qa": "pendant: supported. Sconces: on the card in width, the dome silhouette is F7. Floor lamp: still +15-16 % and a stepped box: F6 before any waiver"
+  },
+  {
+   "item": "curtain stacks narrowed in code",
+   "qa": "pass at x2.2 (pleats natural, the window whole); the right drop behind the armchair is F5, a thin outline is M0MC-L4"
+  },
+  {
+   "item": "cushion stills A and C failed twice",
+   "qa": "agree: wheel off the site; backlog round with set B (F9)"
+  },
+  {
+   "item": "low: 2-3 px trail by the right flame in set C",
+   "qa": "larger: about 20 x 40 px smudge, part of F8"
+  },
+  {
+   "item": "low: two ~6 px specks by the armchair back",
+   "qa": "larger: tone blocks and a cut curtain hem, F5 (x2)"
+  },
+  {
+   "item": "low: the armchair a square slipcover (fixed)",
+   "qa": "agree, not sold; for information"
+  }
+ ],
+ "supplier_pixels": {
+  "verdict": "none",
+  "runs": 47,
+  "copies": 0,
+  "tool_errors": 1,
+  "max_inliers": {
+   "pixcheck": 6,
+   "pix3": 11
+  },
+  "scope": "QA's own crops at x1 (over mid grey with the alpha) and x3 of 13 product layers (pendant, sconces, floor lamp, vase, tray, bowl, chambersticks, set A against three cards, set C against two, waffle, runner, wall-decor, basket), the raw hero hmc-r1 against 8 cards, and the raw returns of E1, E2 and set C",
+  "results": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/qa-m0mc/out/pix-runs.txt",
+  "inputs": "all 11 modern-country jobs read: no SKU photo as input or reference in any call; uploads matched to our repo files",
+  "notes": [
+   "one pixcheck run timed out (raw hmc-r1 against the floral 166217 card, 900 s); pix3 on the same pair: no copy, 9 inliers, NCC 0.001; the floral print also clean in raw E2 and in set A at x1 and x3"
+  ]
+ },
+ "rnd2": {
+  "hide_one_outside_px": 0,
+  "layers": 17,
+  "set_C_outside_px": 0,
+  "set_A_equals_default": true,
+  "frames_reproduced_max_diff": 1,
+  "combinations": 16,
+  "method": "qa-m0mc/tools/stack.py, repo files only, no dilation"
+ },
+ "public_build_pr1": {
+  "verdict": "pass",
+  "what": "the public frame has no frame, print or picture light; the picture-light light layer is off; no frame-shaped residue on the wall. The mound in the base sits where the trio was, under the lamp pools it reads as the dim wall between them (F1 is about the empty room)"
+ },
+ "exposure": {
+  "wall_in_pool_L": {
+   "p10": 82.7,
+   "p50": 85.9,
+   "p90": 88.2
+  },
+  "wall_in_pool_R": {
+   "p10": 85.9,
+   "p50": 88.6,
+   "p90": 91.0
+  },
+  "wall_between_pools": {
+   "p10": 70.6,
+   "p50": 71.8,
+   "p90": 74.5
+  },
+  "panelling": {
+   "p10": 68.6,
+   "p50": 71.4,
+   "p90": 80.0
+  },
+  "glass": {
+   "p10": 73.3,
+   "p50": 84.7,
+   "p90": 91.4
+  },
+  "black_point": {
+   "p05": 10.6,
+   "share_lt12_pct": 0.84,
+   "share_lt5_pct": 0.01
+  },
+  "black_where": {
+   "y_p50": 1394,
+   "x_p50": 803,
+   "frac_bottom_quarter": 0.92
+  },
+  "pendant_shade": {
+   "p50": 84.3,
+   "p95": 89.4,
+   "burn_gt97_pct": 0.0
+  },
+  "floor_shade": {
+   "p50": 82.7,
+   "p95": 91.4,
+   "burn_gt97_pct": 0.0
+  },
+  "rug": {
+   "px": 122334,
+   "L_p10": 31.4,
+   "L_p50": 57.6,
+   "L_p90": 80.8,
+   "contrast_p90_p10": 49.4,
+   "chroma_p50": 5.7,
+   "hue_p50": 90.0
+  },
+  "plate_box": {
+   "empty_L": {
+    "p10": 16.5,
+    "p50": 19.6,
+    "p90": 22.0
+   },
+   "empty_left_of_box": {
+    "p10": 50.6,
+    "p50": 57.6,
+    "p90": 63.1
+   },
+   "furniture_alpha_cover_pct": 100.0,
+   "public_L": {
+    "p10": 43.1,
+    "p50": 54.1,
+    "p90": 62.4
+   }
+  },
+  "empty_wall_row_y780": [
+   78.5,
+   79.4,
+   81.0,
+   79.5,
+   73.9,
+   70.2,
+   70.6,
+   71.1,
+   73.0,
+   78.5,
+   83.4,
+   84.7,
+   84.2
+  ],
+  "raw_plate_row_y780": [
+   79.6,
+   81.2,
+   83.7,
+   84.8,
+   87.2,
+   88.3,
+   89.4,
+   89.7,
+   90.6,
+   91.3,
+   91.6,
+   91.8,
+   91.4
+  ],
+  "sconce_light_L": {
+   "above_mean": 5.4,
+   "below_mean": 19.5,
+   "max_step_px": 2,
+   "pool_centroid_dx": -16.0
+  },
+  "sconce_light_R": {
+   "above_mean": 8.0,
+   "below_mean": 33.9,
+   "max_step_px": 21,
+   "pool_centroid_dx": 24.6
+  },
+  "light_floor-lamp-a_max_step": 5,
+  "light_pendant-alie_max_step": 43,
+  "light_candle-holde_max_step": 3
+ },
+ "sizes": {
+  "file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/qa-m0mc/out/measure.json and measure2.json",
+  "camera": "clay (0.10, 5.90, 1.10), 35 mm, v0 0.56; f 2,644 px"
+ },
+ "placeholders": {
+  "rug": "pass: text placeholder, no SKU, coming soon in the manifest (coming_soon); the slot built as a wheel is frontend's",
+  "set_B": "not rendered; now priced (FB60) but the row's SKU is the khaki (F9)",
+  "wheel": "off the site: the A and C stills failed twice"
+ },
+ "conditions_before_site": [
+  {
+   "what": "FB43: price rows (or sale blocked with \"עוד לא במכירה\") for the sconces, wall-decor -40, the vase, the floor lamp, the tray and the chambersticks; the pendant until the E27 set is approved; the picture light only in the internal view",
+   "owner": "the coordinator"
+  },
+  {
+   "what": "retail_sku corrections: Flax muslin CJYD205807538LO (row is pecan at 139), runner 12000044133070183 (row is caramel), set B blanket CJZW275832201AZ (row is khaki), confirm the curtain SKU 12000059196236244 is the Pull Pleated Tape 132 x 270",
+   "owner": "the coordinator"
+  },
+  {
+   "what": "PR1: framed-art and picture-lights public: false, with the picture-light light layer and their marks",
+   "owner": "frontend-dev"
+  },
+  {
+   "what": "the empty state and the reveal per F1 (no plate-only furniture under the lit furniture)",
+   "owner": "frontend-dev with render-agent"
+  },
+  {
+   "what": "the 48 entries to assets/manifest.json only after the fix round, with the QA status",
+   "owner": "the coordinator"
+  }
+ ],
+ "for_information": [
+  "supplier inputs: every modern-country job read (11 jobs, 4,500); inputs only the clay guides, the gate A.1920, crops of our own hero, and four of our studio stills (bowl 21 v2, curtain 180502, flax-brown muslin, Mediterranean set-B-fix3); each upload matched to its repo source (NCC 0.998-1.000)",
+  "wall-decor 199 px against 180 (+8-11 % with the 2 px margin), vase with handles about 24 cm against 20-22: at the line, not visible as a mismatch",
+  "basket: height 171 px against 166 (+3 %); about a quarter hidden by the armchair throw (brief: a 2 % gap), still counted (V7Q6)",
+  "exposure: wall in the sconce pools L* 86-89 (85-90), between them 71.8 (72-80), panelling 71.4 (62-70), glass 84.7 (80-90), shades p95 89-91 with 0 % burn",
+  "the brass plate of the sconces reads about 8 cm against 10: hardware, not visible as a mismatch",
+  "the table (fixed) is about +8 % wide; not sold"
+ ],
+ "assets": [
+  {
+   "id": "m0mc-plate-PMC",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/plate-PMC.png",
+   "kind": "plate (base and empty room)",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (blocking)",
+   "finding": "M0MC-F1",
+   "reason": "lamp-pool imprint (dark mound) and a dark corner box at x1; furniture differs from the lit room"
+  },
+  {
+   "id": "m0mc-hero-HMC",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/hero-HMC.png",
+   "kind": "hero (reference)",
+   "sha256_matches_handoff": true,
+   "verdict": "minor",
+   "finding": "M0MC-F2, F3",
+   "reason": "reference only; holds the oversized table group and cushions as drawn"
+  },
+  {
+   "id": "m0mc-default-frame-m0mc",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/default-frame-m0mc.png",
+   "kind": "frame, public",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (blocking), derived",
+   "finding": "M0MC-F2, F3, F4, F5, F6",
+   "reason": "built from failing layers; PR1 passes (no frames, no picture light, no frame-shaped residue)"
+  },
+  {
+   "id": "m0mc-default-frame-m0mc-internal",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/default-frame-m0mc-internal.png",
+   "kind": "frame, internal",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (blocking), derived",
+   "finding": "M0MC-F2, F3, F4, F5, F6",
+   "reason": "as the public; the prints blank, the gold bar over the middle frame"
+  },
+  {
+   "id": "m0mc-owner-sheet-m0mc",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/owner-sheet-m0mc.jpg",
+   "kind": "owner sheet",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "M0MC-F10, F9",
+   "reason": "\"15 מוצרים למכירה\" overstates (6 unpriced); no internal count; set B line stale. Plain Hebrew otherwise; decisions 1-4 with defaults"
+  },
+  {
+   "id": "m0mc-qa-sheet-m0mc",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/qa-sheet-m0mc.jpg",
+   "kind": "QA sheet",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "gate, public, internal and empty room side by side"
+  },
+  {
+   "id": "m0mc-cushions-wheel-m0mc",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/cushions-wheel-m0mc.jpg",
+   "kind": "wheel sheet",
+   "sha256_matches_handoff": true,
+   "verdict": "minor",
+   "finding": "M0MC-F8, F9",
+   "reason": "shows set C's defects; set B line stale; rebuild after the redo"
+  },
+  {
+   "id": "m0mc-layers-manifest",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/manifest.json",
+   "kind": "manifest",
+   "sha256_matches_handoff": true,
+   "verdict": "held",
+   "finding": "rule ו.7",
+   "reason": "structure, z and compose rule correct and reproduce both frames (max 1 level); holds failing rows"
+  },
+  {
+   "id": "m0mc-layers-manifest-wheels-r1",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/manifest-wheels-r1.json",
+   "kind": "wheel manifest",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (medium)",
+   "finding": "M0MC-F8, F9",
+   "reason": "set C fails; set B \"dropped\" reason obsolete after FB60"
+  },
+  {
+   "id": "m0mc-layers-accent-sconces-bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/accent-sconces/bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696.png",
+   "kind": "layer",
+   "sha256_matches_handoff": true,
+   "verdict": "medium (waiver)",
+   "finding": "M0MC-F7",
+   "reason": "on the card in width; dome silhouette against Type C's drum"
+  },
+  {
+   "id": "m0mc-layers-basket-basket-zendrop-seagrass-belly-38x34",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/basket/basket-zendrop-seagrass-belly-38x34.png",
+   "kind": "layer",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "seagrass belly, handles, size +3 % in height"
+  },
+  {
+   "id": "m0mc-layers-bowl-bowl-cj-speckled-ivory-wide-bowl-21",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png",
+   "kind": "layer",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (blocking)",
+   "finding": "M0MC-F2",
+   "reason": "+36-48 %"
+  },
+  {
+   "id": "m0mc-layers-candle-holders-candle-holders-cj-ceramic-chamberstick-beige-pair",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair.png",
+   "kind": "layer",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (blocking)",
+   "finding": "M0MC-F2",
+   "reason": "saucers +36-60 %, cups too big"
+  },
+  {
+   "id": "m0mc-layers-curtains-curtains-aliexpress-linen-blend-s-fold-180502",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "kind": "layer",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "M0MC-L4",
+   "reason": "pinch pleats on rings, stacks on the rod ends, hems on the floor at x2.2; the right drop behind the armchair is F5"
+  },
+  {
+   "id": "m0mc-layers-fixed-furniture-fixed-furniture-m0mc-sofa-table-armchair",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/fixed-furniture/fixed-furniture-m0mc-sofa-table-armchair.png",
+   "kind": "layer",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (blocking)",
+   "finding": "M0MC-F1, F5",
+   "reason": "patchwork without the products; armchair-edge blocks"
+  },
+  {
+   "id": "m0mc-layers-floor-lamp-floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/floor-lamp/floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated.png",
+   "kind": "layer",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (blocking)",
+   "finding": "M0MC-F6",
+   "reason": "shade +15 %, base +16 %, stepped box round the shade"
+  },
+  {
+   "id": "m0mc-layers-framed-art-framed-art-aliexpress-misty-landscape-386242-work",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/framed-art/framed-art-aliexpress-misty-landscape-386242-work.png",
+   "kind": "layer",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "internal only (PR1), blank even print areas, umber frames"
+  },
+  {
+   "id": "m0mc-layers-pendant-pendant-aliexpress-pleated-cone-shade-41",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/pendant/pendant-aliexpress-pleated-cone-shade-41.png",
+   "kind": "layer",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "M0MC-L6",
+   "reason": "+1.7 %, white knife-pleat cone, no filament; waiver supported"
+  },
+  {
+   "id": "m0mc-layers-picture-lights-picture-lights-aliexpress-seediq-gold-rechargeable-40-701741",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/picture-lights/picture-lights-aliexpress-seediq-gold-rechargeable-40-701741.png",
+   "kind": "layer",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "internal only; no price row yet (F10)"
+  },
+  {
+   "id": "m0mc-layers-rug-rug-placeholder-m0mc-faded-oriental-blue-grey",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/rug/rug-placeholder-m0mc-faded-oriental-blue-grey.png",
+   "kind": "layer",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "M0MC-L2",
+   "reason": "placeholder, no SKU, coming soon"
+  },
+  {
+   "id": "m0mc-layers-sofa-cover-throw-cj-cotton-waffle-ruffle-khaki-150x200",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/sofa-cover/throw-cj-cotton-waffle-ruffle-khaki-150x200.png",
+   "kind": "layer",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "khaki waffle, single ruffle, seat and back only, arms bare"
+  },
+  {
+   "id": "m0mc-layers-table-runner-table-runner-aliexpress-french-linen-stonewash-40x140",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
+   "kind": "layer",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "M0MC-L3",
+   "reason": "sage stonewashed linen, width +7 % with the table; SKU row is caramel (F10)"
+  },
+  {
+   "id": "m0mc-layers-tray-desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge.png",
+   "kind": "layer",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (blocking)",
+   "finding": "M0MC-F2",
+   "reason": "+74-91 %"
+  },
+  {
+   "id": "m0mc-layers-vase-vase-cj-whitewashed-terracotta-amphora-28",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+   "kind": "layer",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (blocking)",
+   "finding": "M0MC-F4",
+   "reason": "box cut with the hero window and a white sill patch"
+  },
+  {
+   "id": "m0mc-layers-wall-decor-wall-decor-cj-braided-corn-husk-round-40",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/wall-decor/wall-decor-cj-braided-corn-husk-round-40.png",
+   "kind": "layer",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "pale cream spiral braid, +8-11 % at the line"
+  },
+  {
+   "id": "m0mc-layers-cushions-set-A",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/cushions/set-A.png",
+   "kind": "layer (cushions, default)",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (blocking)",
+   "finding": "M0MC-F3, F5",
+   "reason": "floral pair +22-41 %, chenille +21 %; colour of ...795 passes"
+  },
+  {
+   "id": "m0mc-layers-cushions-set-C",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/cushions/set-C.png",
+   "kind": "layer (cushions, option)",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (blocking for the wheel)",
+   "finding": "M0MC-F8, F3",
+   "reason": "ghost sliver, notch, lumbar proportions, flame smudge, fringe remnant"
+  },
+  {
+   "id": "m0mc-shadows-accent-sconces-bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/accent-sconces/bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696.png",
+   "kind": "shadow (multiply)",
+   "sha256_matches_handoff": true,
+   "verdict": "minor",
+   "finding": "M0MC-L5",
+   "reason": ""
+  },
+  {
+   "id": "m0mc-shadows-basket-basket-zendrop-seagrass-belly-38x34",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/basket/basket-zendrop-seagrass-belly-38x34.png",
+   "kind": "shadow (multiply)",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": ""
+  },
+  {
+   "id": "m0mc-shadows-bowl-bowl-cj-speckled-ivory-wide-bowl-21",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png",
+   "kind": "shadow (multiply)",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "empty (0 px); contact shade in the layer",
+   "reason": ""
+  },
+  {
+   "id": "m0mc-shadows-candle-holders-candle-holders-cj-ceramic-chamberstick-beige-pair",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair.png",
+   "kind": "shadow (multiply)",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "empty (0 px)",
+   "reason": ""
+  },
+  {
+   "id": "m0mc-shadows-curtains-curtains-aliexpress-linen-blend-s-fold-180502",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "kind": "shadow (multiply)",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": ""
+  },
+  {
+   "id": "m0mc-shadows-cushions-set-A",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/cushions/set-A.png",
+   "kind": "shadow (multiply)",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": ""
+  },
+  {
+   "id": "m0mc-shadows-cushions-set-C",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/cushions/set-C.png",
+   "kind": "shadow (multiply)",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": ""
+  },
+  {
+   "id": "m0mc-shadows-fixed-furniture-fixed-furniture-m0mc-sofa-table-armchair",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/fixed-furniture/fixed-furniture-m0mc-sofa-table-armchair.png",
+   "kind": "shadow (multiply)",
+   "sha256_matches_handoff": true,
+   "verdict": "condition",
+   "finding": "M0MC-F1 (open where the products sit; only with them)",
+   "reason": ""
+  },
+  {
+   "id": "m0mc-shadows-floor-lamp-floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/floor-lamp/floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated.png",
+   "kind": "shadow (multiply)",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (blocking)",
+   "finding": "M0MC-F6 (hard stepped rectangle)",
+   "reason": ""
+  },
+  {
+   "id": "m0mc-shadows-framed-art-framed-art-aliexpress-misty-landscape-386242-work",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/framed-art/framed-art-aliexpress-misty-landscape-386242-work.png",
+   "kind": "shadow (multiply)",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": ""
+  },
+  {
+   "id": "m0mc-shadows-picture-lights-picture-lights-aliexpress-seediq-gold-rechargeable-40-701741",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/picture-lights/picture-lights-aliexpress-seediq-gold-rechargeable-40-701741.png",
+   "kind": "shadow (multiply)",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": ""
+  },
+  {
+   "id": "m0mc-shadows-sofa-cover-throw-cj-cotton-waffle-ruffle-khaki-150x200",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/sofa-cover/throw-cj-cotton-waffle-ruffle-khaki-150x200.png",
+   "kind": "shadow (multiply)",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": ""
+  },
+  {
+   "id": "m0mc-shadows-table-runner-table-runner-aliexpress-french-linen-stonewash-40x140",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
+   "kind": "shadow (multiply)",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": ""
+  },
+  {
+   "id": "m0mc-shadows-tray-desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge.png",
+   "kind": "shadow (multiply)",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "empty (0 px)",
+   "reason": ""
+  },
+  {
+   "id": "m0mc-shadows-vase-vase-cj-whitewashed-terracotta-amphora-28",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+   "kind": "shadow (multiply)",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (blocking)",
+   "finding": "M0MC-F4 (empty; a sill contact shadow comes with the re-cut)",
+   "reason": ""
+  },
+  {
+   "id": "m0mc-shadows-wall-decor-wall-decor-cj-braided-corn-husk-round-40",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/wall-decor/wall-decor-cj-braided-corn-husk-round-40.png",
+   "kind": "shadow (multiply)",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": ""
+  },
+  {
+   "id": "m0mc-light-bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/light/bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696.png",
+   "kind": "light (screen)",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "down only (above 5-8, below 20-34 levels)"
+  },
+  {
+   "id": "m0mc-light-candle-holders-cj-ceramic-chamberstick-beige-pair",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/light/candle-holders-cj-ceramic-chamberstick-beige-pair.png",
+   "kind": "light (screen)",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "small, no halo"
+  },
+  {
+   "id": "m0mc-light-floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/light/floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated.png",
+   "kind": "light (screen)",
+   "sha256_matches_handoff": true,
+   "verdict": "fail (blocking)",
+   "finding": "M0MC-F6",
+   "reason": "must cover the old footprint"
+  },
+  {
+   "id": "m0mc-light-pendant-aliexpress-pleated-cone-shade-41",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/light/pendant-aliexpress-pleated-cone-shade-41.png",
+   "kind": "light (screen)",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "pool on table and centre cushions"
+  },
+  {
+   "id": "m0mc-light-picture-lights-aliexpress-seediq-gold-rechargeable-40-701741",
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/light/picture-lights-aliexpress-seediq-gold-rechargeable-40-701741.png",
+   "kind": "light (screen)",
+   "sha256_matches_handoff": true,
+   "verdict": "pass",
+   "finding": "-",
+   "reason": "internal only, off in public"
+  }
+ ]
+}
