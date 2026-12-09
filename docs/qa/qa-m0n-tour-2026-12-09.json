@@ -1,0 +1,163 @@
+{
+ "scope": "qa-m0n-tour",
+ "date": "2026-12-09",
+ "room": "living-room",
+ "style": "nordic",
+ "frame": "M0-N tour",
+ "stage": 4,
+ "overall": "FAIL",
+ "overall_note": "שני חוסמים: מנורת הרגל (הילה בהירה סביב הרגליים, נראית ב-x1) וצילום S7 (כתם רצפה משונן). כרטיסי הכריות: אי-התאמת SKU בנתונים. כל השאר עובר. שער RND2 ו-pix עברו בכל הריצות; pix הורץ שוב על המנורה ועל S1,S2,S7: no copy.",
+ "numbers": {
+  "rnd2": "pass: 8/8 px_outside=0 (checks.json)",
+  "pix": "pass: handoff 15/15 no copy; QA re-run lamp layer (4 inliers, ncc .015), S7, S2, S1 = no copy (HD_SCRATCH=m0-n/hd)",
+  "lamp_height_cm": 153.0,
+  "lamp_vs_clay_pct": -1.6,
+  "lamp_ghost_dL": 3.75,
+  "ghost_threshold": 3,
+  "cushion_ghost_dL": 0.28,
+  "burnt_pct": 0.014,
+  "black_p05": 10.9,
+  "room_dev_dE00": 1.71,
+  "repo_verify_script": "not found in assets/renders/tools; site test:all not run (no site changes)"
+ },
+ "findings": [
+  {
+   "id": "M0N-B1",
+   "item": "floor-lamp layer (scratch)",
+   "verdict": "FAIL",
+   "severity": "high",
+   "blocking": true,
+   "evidence": "x1 (sheet3, owner sheet) and x2: a pale translucent wedge beside the left leg and a pale slab under the right leg, plus speckle in the sofa-shadow between the legs. In the layer alpha: ~10.9k opaque px incl. a beige skirt wall/floor remnant fused to the legs. Ghost dL 3.75 > 3: the number agrees with the eye.",
+   "fix": [
+    {
+     "type": "code",
+     "what": "rebuild the leg alpha from leg centerlines (band ~5 px canvas half-width, feather 1 px), drop the pale skirt, re-run RND2, ghost and scan_edge_bleed. A plain colour threshold does not separate (C* 22-35 overlap), tried in scratch.",
+     "owner": "render-agent (Sonnet)",
+     "cost": "~10 actions, 0 credits, risk medium"
+    },
+    {
+     "type": "edit",
+     "what": "fallback: one E-L retry (nano 2K)",
+     "owner": "render-agent (Opus)",
+     "cost": "~400 credits from the 860 reserve (spent 2950 of 4300)"
+    }
+   ],
+   "do_not": "do not git add the lamp files until it passes"
+  },
+  {
+   "id": "M0N-B2",
+   "item": "still S7 floor-lamp",
+   "verdict": "FAIL",
+   "severity": "medium",
+   "blocking": true,
+   "evidence": "x1: the lamp matches the card (tripod, drum shade, lit) but a jagged pale floor patch with hard blocky edges surrounds the base (cutout look; FB1). L 95.3 is correct for a lit shade, class mismatch is not a product mismatch.",
+   "fix": [
+    {
+     "type": "code",
+     "what": "matte the lamp only, replace the patch by a soft contact shadow on the backdrop, then pix again",
+     "owner": "render-agent (Sonnet)",
+     "cost": "~6 actions, 0 credits"
+    }
+   ]
+  },
+  {
+   "id": "M0N-B3",
+   "item": "cards: cushions-cj-corduroy-patchwork and cushions-cj-linen-look-ivory",
+   "verdict": "FAIL (data)",
+   "severity": "medium",
+   "blocking": true,
+   "evidence": "in_room=true on CJZT189401911KP (reindeer-brown) and CJZT242978820TG (plaid-green), while the room and wheel show sage corduroy and ivory. The site would show the wrong colour/price as 'in the room'. The renders are fine.",
+   "fix": [
+    {
+     "type": "edit",
+     "what": "move in_room to the sage corduroy SKU and the ivory SKU; check the price/shipping fields move with it",
+     "owner": "sourcing-agent via coordinator (data/ is not mine)",
+     "cost": "2 JSON edits, 0 credits, blocks site release not the owner view"
+    }
+   ]
+  },
+  {
+   "id": "M0N-N1",
+   "item": "cushion sets B and C",
+   "verdict": "PASS",
+   "severity": "low",
+   "blocking": false,
+   "evidence": "charcoal L 40.9 (B) and 47.0 (C) vs A 35.4, but the supplier photo of the same SKU is L 47-49; lighter is the product, not a mismatch. Visible only as a slightly warmer grey at x2. B lumbar rests on the back above the throw, reads as 'behind the throw'. C chenille is darker olive than A (dE00 17.6, h 82): noted, not a mismatch to the card. RND2 union 0. Sizes by px in checks.json (w_cm 11-17) are a measuring artefact; by eye the cushions are in proportion to the sofa.",
+   "backlog": "M0N-L1, M0N-L2"
+  },
+  {
+   "id": "M0N-N2",
+   "item": "stills S1, S2",
+   "verdict": "PASS",
+   "severity": "low",
+   "blocking": false,
+   "evidence": "S2 L 69.9 vs class 84-90: the supplier photos are natural beige linen (the still folds it, same weave and colour), the class was an estimate; the brief itself says the photo decides (section 3). S1 L 68.3 stone with walnut plate: matches. pix no copy.",
+   "backlog": "M0N-L5"
+  },
+  {
+   "id": "M0N-N3",
+   "item": "stills S3-S6",
+   "verdict": "PASS",
+   "severity": "low",
+   "blocking": false,
+   "evidence": "in class, pix no copy, clean cutout on the sheet at x1."
+  },
+  {
+   "id": "M0N-N4",
+   "item": "PR1 framed-art",
+   "verdict": "PASS (for the owner to decide)",
+   "severity": "low",
+   "blocking": false,
+   "evidence": "3 empty canvases in dark frames, uniform mat tone, no prints: this is what IMG1/PR1 and the brief require; the slot is internal, not sold. It reads as 'empty frames' at x1, a design call for the owner, not a defect.",
+   "backlog": "M0N-L6"
+  },
+  {
+   "id": "M0N-N5",
+   "item": "layers planter, magazine-holder, framed-art, cushion shadows",
+   "verdict": "PASS",
+   "severity": "none",
+   "blocking": false,
+   "evidence": "RND2 0, pix no copy, sheet x1 clean (no halo at the basket)."
+  },
+  {
+   "id": "M0N-N6",
+   "item": "owner-sheet.md / owner-sheet.jpg",
+   "verdict": "PASS WITH EDIT",
+   "severity": "low",
+   "blocking": false,
+   "evidence": "plain Hebrew, one question, spend vs estimate given. Missing: counts (7 product stills, 3 cushion sets, 3 empty frames, 1 new lamp), and 'ב\"מ' is an unexplained abbreviation. The jpg shows the lamp defect: regenerate after B1.",
+   "fix": [
+    {
+     "type": "edit",
+     "what": "add one line of counts, spell out ב\"מ, regenerate the jpg after the lamp fix",
+     "owner": "render-agent",
+     "cost": "2 actions"
+    }
+   ]
+  },
+  {
+   "id": "M0N-N7",
+   "item": "exposure and misc",
+   "verdict": "PASS",
+   "severity": "low",
+   "blocking": false,
+   "evidence": "burnt 0.014%, black p0.5 10.9, lamp shade L 93.5 / 0% burnt, lit wall C 10.1 incl. sun bars, pasted_test not run, stills 1024px.",
+   "backlog": "M0N-L4"
+  },
+  {
+   "id": "M0N-N8",
+   "item": "lamp card height",
+   "verdict": "PASS (note)",
+   "severity": "low",
+   "blocking": false,
+   "evidence": "dimensions_cm.height is null; rendered 153 cm (-1.6% vs 155 assumed, in the 145-165 brief range). Coordinator: ask the supplier/sourcing for the height.",
+   "backlog": "M0N-L3"
+  }
+ ],
+ "for_coordinator": [
+  "cards in_room SKU (M0N-B3)",
+  "lamp card has no height (M0N-L3)",
+  "do not send owner-sheet before B1 and B2 are fixed; one fix round, then a quick re-check of the lamp, S7 and RND2 only"
+ ],
+ "backlog_file": "status/backlog-low.md (M0N-L1..L6)"
+}
