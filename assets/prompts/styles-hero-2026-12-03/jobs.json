@@ -70,10 +70,10 @@
  ],
  "estimate_tool": "var2_estimate_cost (2026-12-03): nano-banana-2 2K image-to-image 400; (2026-12-04): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50; (2026-12-05): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250; (2026-12-08 fix3): nano-banana-2 2K i2i 400, nano-banana-2 1K t2i / i2i 350, flux-2 1K t2i 250, remove-background 50",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error",
- "tokens_total": 16150,
+ "tokens_total": 16500,
  "by_style": {
   "japandi": 4900,
-  "mediterranean": 6750,
+  "mediterranean": 7100,
   "modern-country": 4500,
   "boho": 0
  },
@@ -95,7 +95,8 @@
    "4 sample slot": 800,
    "7 fix1 (QA F1-F10 and the design review)": 400,
    "8 fix3 (FB57: set A and the cushion stills)": 1350,
-   "9 fix4 (FB58: the A and C stills)": 700
+   "9 fix4 (FB58: the A and C stills)": 700,
+   "10 fix5 (FB60: the set A still)": 350
   },
   "modern-country": {
    "1 plate": 650,
@@ -106,7 +107,7 @@
    "4 sample slot": 400
   }
  },
- "left_of_cap": 7820,
+ "left_of_cap": 7470,
  "jobs": [
   {
    "key": "jap-m0j-gate-ed6-e1-20261203",
@@ -1399,12 +1400,17 @@
    "supplier_images": "none",
    "prompt_file": "scratch m0-med/fix5/prompts/still-A-fix5.txt (sha256 b03842406448d34e)",
    "forecast": "Mediterranean 6750 + 350 = 7100 of 7110",
-   "state": "sent",
-   "tokens": 0,
+   "state": "completed",
+   "tokens": 350,
    "pid": "1919b71c-c3db-4325-a530-dc910c19d0f1",
    "task_id": "eaa930ac38de658bd355e2733ae2223d",
    "share": "https://www.var2.ai/image/1919b71c-c3db-4325-a530-dc910c19d0f1",
-   "tokens_spent_reported": 350
+   "tokens_spent_reported": 350,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-eaa930ac38de658bd355e2733ae2223d-0-1796837154584-47df386a.png",
+   "created_at": "2026-12-09T17:24:41Z",
+   "verdict": "USED: assets/renders/wheel-studio/mediterranean/living-room/cushions/set-A-fix5.png; passes the unit gate by eye at x1, x1.5 and x2 (four pieces, the three covers folded flat into thin crisp rectangles, the throw folded under them, nothing stuffed); code matte; the avocado hue fixed in code (dE00 exposure-matched 10.4 -> 0.1) and brought to the set exposure (x0.806 linear); others 1.8 / 2.4 / 1.9; 2.1 in range; pix no copy on the still x1, x3 and the raw (max 5 / 9 inliers, NCC <= 0.09)",
+   "matte": "code (stills_m0med_fix3.py post: shadow_free_mask), 0 tokens",
+   "prompt_record": "assets/prompts/styles-hero-2026-12-03/med-m0med-fix5-studio-cushions.json"
   }
  ],
  "free_calls": [
@@ -1684,7 +1690,7 @@
  ],
  "left_by_style_cap": {
   "japandi": 1140,
-  "mediterranean": 360,
+  "mediterranean": 10,
   "modern-country": 1610
  }
 }

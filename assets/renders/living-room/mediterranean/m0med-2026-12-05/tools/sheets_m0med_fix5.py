@@ -1,6 +1,6 @@
 """sheets_m0med_fix5.py <m0med_dir>: the cushion wheel sheet of fix5, cushions-wheel-m0med-fix5.jpg (0 tokens; repo files only).
 Row 1: the bench at x1 on the fix4 frame (manifest-fix4.json) with sets A (fix3), B and C; row 2: the cushions at x2; row 3: the studio
-stills from manifest-wheels-fix5.json (A missing, with the reason)."""
+stills from manifest-wheels-fix5.json (A new in fix5: r8, FB60)."""
 import json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -24,7 +24,7 @@ h1 = round(cw * (r1[3] - r1[1]) / (r1[2] - r1[0])); h2 = round(cw * (r2[3] - r2[
 sheet = Image.new("RGB", (cw * 3 + 40, 70 + h1 + 40 + h2 + 40 + 470), BG)
 d = ImageDraw.Draw(sheet)
 d.text((10, 12), "M0-MED cushion wheel, fix5 (FB60: the set A still) - not QA'd, HD_PUBLIC=0 only. The fix4 frame (F11: the right candle plate restored)", fill=INK, font=f(20))
-d.text((10, 42), "row 1: the bench x1 / row 2: the cushions x2 / row 3: the studio stills (A missing: the wheel stays off the site)", fill=MUTE, font=f(16))
+d.text((10, 42), "row 1: the bench x1 / row 2: the cushions x2 / row 3: the studio stills (A new in fix5, r8; not QA'd)", fill=MUTE, font=f(16))
 for i, k in enumerate(("set-A", "set-B", "set-C")):
     st = sets[k]
     L8 = rgba8(os.path.join(M, st["layer"])); S8 = rgb8(os.path.join(M, st["shadow"]))
