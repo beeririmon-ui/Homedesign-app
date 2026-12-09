@@ -1,0 +1,196 @@
+{
+ "asset_id": "mediterranean-living-room-m0med-cushions-studio-stills-fix4",
+ "date": "2026-12-09",
+ "decision": "FB58 (2026-12-09): +700 for the cushion stills of sets A and C; M0-MED cap 6,760",
+ "author": "render-agent",
+ "brief": "briefs/scene-mediterranean-living-room-2026-12-05.md",
+ "seed": "not seedable (nano-banana-2): pinned by the idempotency key, the input and the prompt",
+ "supplier_images": "none in any call: our own returns (A r6, B r5) only",
+ "method": "the unit in words in each prompt (pieces, with / without insert), the textiles folded (FB29); nano-banana-2 1K i2i on our own passed return as the reference for the studio and the fold: A on A r6 (its olive cover already folded), C on B r5 (its rust cover folded crisp); C's covers folded into quarters; one attempt each (the coordinator)",
+ "stills": {
+  "set-A": {
+   "verdict": "NOT MADE: r7 failed the unit gate (the terracotta cover a thin filled cushion; the off-white now folded, the olive right); not retried",
+   "jobs": [
+    {
+     "key": "med-m0med-fix4-studio-cushions-set-A-r7-20261209",
+     "date": "2026-12-09",
+     "style": "mediterranean",
+     "room": "living",
+     "frame": "studio still, cushions set A (fix4, FB58)",
+     "slot": "cushions",
+     "stage": "9 fix4 (FB58: the A and C stills)",
+     "model": "nano-banana-2 1K i2i 1:1",
+     "priced_tokens": 350,
+     "priced": "var2_estimate_cost 350 (2026-12-09)",
+     "why": "FB58: the set A still, one attempt; nano-banana-2 on OUR OWN A r6 return (text only, pix clean), whose olive French-flax cover is already folded right: the off-white and the terracotta covers refolded like it (the unit: four pieces, three covers without inserts)",
+     "input": "image 1 = our A r6 return, https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-03efb449fc9f28d7fd18d443ff2d9e21-0-1796768544937-28b0f91b.png",
+     "supplier_images": "none",
+     "prompt_file": "scratch m0-med/fix4/prompts/still-A-fix4.txt (sha256 9055d68ba6a894d2)",
+     "forecast": "Mediterranean 6050 + 350 + 350 (C) = 6750 of 6760",
+     "state": "completed",
+     "tokens": 350,
+     "note_send_1": "the first POST returned Bad Gateway at the client (outcome unknown); resent once with the SAME idempotency key (var2 dedupes on it: no double bill)",
+     "pid": "93c2eb7a-9172-4e1d-bb9a-94ac4048b54c",
+     "task_id": "6ea801fa827ee2afd943aebab246a612",
+     "share": "https://www.var2.ai/image/93c2eb7a-9172-4e1d-bb9a-94ac4048b54c",
+     "tokens_spent_reported": 350,
+     "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-6ea801fa827ee2afd943aebab246a612-0-1796822676368-5ffe4f0b.jpg",
+     "created_at": "2026-12-09T13:24:20Z",
+     "verdict": "NOT USED: fails the unit gate by eye at x1 and x1.5: the off-white cover now folded (a fold toward the camera, fringe on the sides only) and the olive right, but the terracotta washed-cotton cover still drawn as a thin filled cushion (fringe along the front edge, a domed body), the F10 failure. One attempt (FB58 / the coordinator): stopped, not retried; no matte",
+     "matte": "not sent"
+    }
+   ],
+   "prompt": "Image 1 is our own studio photograph of this set of four home textiles. Keep the studio, the seamless warm off-white backdrop, the soft light from the upper left, the camera angle, the folded taupe waffle-muslin throw with its fringe at the bottom, and the folded olive-green linen cover on top exactly as they are. Change ONLY the off-white cover and the terracotta-orange cover in the middle of the pile. Each of them is an empty cushion cover sold WITHOUT an insert, so each must be folded exactly like the olive cover on top: one thin flat layer of soft washed cotton folded once in half, about 1 cm thick, lying completely flat, with a soft rounded fold line along its front edge facing the camera (no fringe on the fold) and its short 1.5 cm frayed self-edge showing only on the open back and the two short sides; no filling, no loft, no domed or rounded pillow shape. The off-white cover (#D3CBBB), folded to about 50 x 25 cm, lies flat on the throw; the terracotta-orange cover (#A65633), folded the same way, lies flat on it, shifted 4 cm; the olive cover stays on top. The set is exactly four pieces sold as one look: one throw, one off-white 50 x 50 cover, one terracotta 50 x 50 cover and one olive 30 x 50 cover, nothing else in the frame. One even seamless backdrop with no horizon line, no glow around the product, and one soft contact shadow falling to the lower right. Photorealistic catalogue product photograph, true-to-life colours.\n",
+   "supplier_pixel_check": [
+    "rawA7|x1|cushions-cj-washed-cotton-frayed|pixcheck: no copy 4 06.jpg 0.005|pix3: no copy 8 08.jpg 0.003 0.008",
+    "rawA7|x1|cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master|pixcheck: no copy 5 40.jpg 0.003|pix3: no copy 9 00.jpg 0.005 0.006",
+    "rawA7|x1|sofa-cover-cj-cotton-muslin-fringe|pixcheck: no copy 4 00.jpg 0.008|pix3: no copy 8 03.jpg 0.008 0.017"
+   ]
+  },
+  "set-C": {
+   "verdict": "MADE: assets/renders/wheel-studio/mediterranean/living-room/cushions/set-C-fix4.png",
+   "jobs": [
+    {
+     "key": "med-m0med-fix4-studio-cushions-set-C-r5-20261209",
+     "date": "2026-12-09",
+     "style": "mediterranean",
+     "room": "living",
+     "frame": "studio still, cushions set C (fix4, FB58)",
+     "slot": "cushions",
+     "stage": "9 fix4 (FB58: the A and C stills)",
+     "model": "nano-banana-2 1K i2i 1:1",
+     "priced_tokens": 350,
+     "priced": "var2_estimate_cost 350 (2026-12-09)",
+     "why": "FB58: the set C still, one attempt; nano-banana-2 on OUR OWN B r5 return (passed: its rust cover folded crisp and flat) as the reference for the studio and the fold only; the unit in words (one cushion WITH insert, two covers WITHOUT, one throw), the washed-cotton covers folded into quarters (the once-folded wording failed twice on the terracotta in set A)",
+     "input": "image 1 = our B r5 return, https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-635823035722c5d9880dbc88822300c8-0-1796768633392-e46e458a.png",
+     "supplier_images": "none",
+     "prompt_file": "scratch m0-med/fix4/prompts/still-C-fix4.txt (sha256 8dd5f8c4dfc95233)",
+     "forecast": "Mediterranean 6400 + 350 = 6750 of 6760",
+     "state": "completed",
+     "tokens": 350,
+     "pid": "73b2b415-b352-41fb-80e4-d11d82120f9d",
+     "task_id": "9b4c67c17a6300e779aca5c9498e7fff",
+     "share": "https://www.var2.ai/image/73b2b415-b352-41fb-80e4-d11d82120f9d",
+     "tokens_spent_reported": 350,
+     "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-9b4c67c17a6300e779aca5c9498e7fff-0-1796822764224-4a79fed7.jpg",
+     "created_at": "2026-12-09T13:25:46Z",
+     "verdict": "USED: the unit right (only the blue filled, upright; the terracotta and moss covers folded flat into crisp thin rectangles; the white throw folded, a corner back); code matte; the blue (a*, b*) shifted toward #444B5F (dE00 exposure-matched 6.5 -> 0.1), others 2.2 / 2.8 / 3.3; 2.1 in range; pix no copy on the still x1, x3 and the raw. Low: no frayed edge visible on the folded terracotta",
+     "matte": "code (stills_m0med_fix3.py shadow_free_mask), 0 tokens"
+    }
+   ],
+   "prompt": "Image 1 is our own earlier studio photograph of another set; use it only for the studio (the seamless warm off-white backdrop, the soft light from the upper left, the soft contact shadow to the lower right), the camera angle, and the way the rust-orange cover on top of it is folded: crisp, flat and thin, like a folded shirt in a shop. Do not keep its floral covers, its rust cover or its beige blanket. Make a new studio product photograph of this set of exactly four pieces, sold as one look: one cushion sold WITH its insert, two cushion covers sold WITHOUT inserts, and one throw. (1, at the bottom) one throw blanket, 150 x 200 cm, crinkled multi-layer cotton muslin with a small waffle grid in a warm white (#EEE8DD), folded into a flat soft rectangle about 50 x 38 cm, one front corner folded back, its short frayed fringe along the front edge. (2) lying flat on the front half of the throw, two EMPTY covers of soft washed cotton with a short 1.5 cm frayed self-edge, each folded into quarters exactly like the rust cover in image 1: a crisp flat square of thin fabric about 2 cm thick, its folded edges smooth and the thin layered fabric edges showing on the open sides, nothing inside it, no loft, no domed or pillow shape: one 50 x 50 cm cover in an earthy terracotta orange (#A65633), folded to about 25 x 25 cm, and on it, shifted 4 cm, one 30 x 50 cm cover in a khaki olive-brown moss (#614C2B), folded to about 25 x 15 cm. (3) standing upright on the back half of the throw, behind the two folded covers, one full 50 x 50 cm square cushion WITH its insert, gently plump, in a heathered linen-look slub weave in a deep greyish denim blue (#444B5F), not bright blue, not navy, not light, plain knife edges. Only the blue one is a filled cushion. Nothing else in the frame: no props, no plants, no flowers, no text. One even seamless backdrop with no horizon line and no glow around the product. Photorealistic catalogue product photograph, true-to-life colours.\n",
+   "earlier": [
+    {
+     "key": "med-m0med-fix1-studio-cushions-set-C-r4-20261208",
+     "verdict": "NOT USED: the orange cover filled, the blue light"
+    }
+   ],
+   "post": {
+    "tool": "tools/stills_m0med_fix3.py (post, fixpieces)",
+    "pieces": {
+     "blue": {
+      "px": 80490,
+      "sku_hex": "#444B5F",
+      "before": [
+       39.1,
+       1.3,
+       -5.3
+      ],
+      "de00_exposure_matched_before": 6.53,
+      "hue_shift_deg": -2.4,
+      "chroma_scale": 2.721,
+      "after": [
+       39.1,
+       2.9,
+       -14.5
+      ],
+      "sku_lab": [
+       31.9,
+       2.3,
+       -12.6
+      ],
+      "de00": 6.06,
+      "de00_exposure_matched": 0.13
+     },
+     "terracotta": {
+      "px": 30400,
+      "sku_hex": "#A65633",
+      "before": [
+       52.3,
+       38.3,
+       39.1
+      ],
+      "de00_exposure_matched_before": 2.24,
+      "after": [
+       52.3,
+       38.3,
+       39.1
+      ],
+      "sku_lab": [
+       45.6,
+       30.1,
+       34.7
+      ],
+      "de00": 7.51,
+      "de00_exposure_matched": 2.24
+     },
+     "moss": {
+      "px": 22327,
+      "sku_hex": "#614C2B",
+      "before": [
+       45.9,
+       8.4,
+       27.0
+      ],
+      "de00_exposure_matched_before": 2.77,
+      "after": [
+       45.9,
+       8.4,
+       27.0
+      ],
+      "sku_lab": [
+       33.6,
+       4.3,
+       22.8
+      ],
+      "de00": 11.41,
+      "de00_exposure_matched": 2.77
+     },
+     "throw_white": {
+      "px": 118550,
+      "sku_hex": "#EEE8DD",
+      "before": [
+       87.6,
+       1.2,
+       9.8
+      ],
+      "de00_exposure_matched_before": 3.28,
+      "after": [
+       87.6,
+       1.2,
+       9.8
+      ],
+      "sku_lab": [
+       92.0,
+       0.2,
+       6.0
+      ],
+      "de00": 4.14,
+      "de00_exposure_matched": 3.28
+     }
+    }
+   },
+   "supplier_pixel_check": [
+    "stillC|x1|cushions-cj-linen-look-charcoal|pixcheck: no copy 4 80.jpg 0.004|pix3: no copy 8 24.jpg 0.004 0.009",
+    "stillC|x3|cushions-cj-linen-look-charcoal|pixcheck: no copy 5 64.jpg 0.008|pix3: no copy 8 80.jpg 0.004 0.012",
+    "rawC|x1|cushions-cj-linen-look-charcoal|pixcheck: no copy 4 48.jpg 0.005|pix3: no copy 10 84.jpg 0.002 0.008",
+    "stillC|x1|cushions-cj-washed-cotton-frayed|pixcheck: no copy 5 00.jpg 0.005|pix3: no copy 9 04.jpg -0.003 0.008",
+    "stillC|x3|cushions-cj-washed-cotton-frayed|pixcheck: no copy 4 09.jpg 0.007|pix3: no copy 8 05.jpg 0.003 0.005",
+    "rawC|x1|cushions-cj-washed-cotton-frayed|pixcheck: no copy 5 00.jpg 0.0|pix3: no copy 8 10.jpg 0.005 0.002",
+    "stillC|x1|sofa-cover-cj-cotton-muslin-fringe|pixcheck: no copy 4 00.jpg 0.004|pix3: no copy 9 11.jpg 0.007 0.014",
+    "stillC|x3|sofa-cover-cj-cotton-muslin-fringe|pixcheck: no copy 4 00.jpg 0.001|pix3: no copy 8 13.jpg 0.002 0.004",
+    "rawC|x1|sofa-cover-cj-cotton-muslin-fringe|pixcheck: no copy 3 00.jpg None|pix3: no copy 8 02.jpg 0.003 0.016"
+   ]
+  }
+ }
+}

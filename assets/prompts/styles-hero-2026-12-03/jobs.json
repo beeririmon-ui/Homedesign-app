@@ -5,7 +5,7 @@
  "cap": 23970,
  "caps_by_style": {
   "japandi": 6040,
-  "mediterranean": 6060
+  "mediterranean": 6760
  },
  "estimate_by_style": {
   "japandi": 3700,
@@ -45,14 +45,20 @@
    "style": "mediterranean",
    "who": "the coordinator (FB57: approval 3 given; set A changed, the cap raised to 6,060)",
    "allowance": "fix3: one nano-banana-2 2K in-room edit of set A (Earthy Orange and the olive lumbar) and the three cushion studio stills (sets A, B, C), at most one retry per still; hard stop at 6,060 (1,360 over the 4,700 spent)"
+  },
+  {
+   "date": "2026-12-09",
+   "style": "mediterranean",
+   "who": "the coordinator (FB58: +700 for the cushion stills; the cap 6,760)",
+   "allowance": "fix4: one still for set A and one for set C, one attempt each (no retry: a unit-gate failure stops and is reported); hard stop at 6,760 (710 over the 6,050 spent)"
   }
  ],
  "estimate_tool": "var2_estimate_cost (2026-12-03): nano-banana-2 2K image-to-image 400; (2026-12-04): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50; (2026-12-05): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250; (2026-12-08 fix3): nano-banana-2 2K i2i 400, nano-banana-2 1K t2i / i2i 350, flux-2 1K t2i 250, remove-background 50",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error",
- "tokens_total": 10950,
+ "tokens_total": 11650,
  "by_style": {
   "japandi": 4900,
-  "mediterranean": 6050,
+  "mediterranean": 6750,
   "modern-country": 0,
   "boho": 0
  },
@@ -73,10 +79,11 @@
    "3 group edits": 1200,
    "4 sample slot": 800,
    "7 fix1 (QA F1-F10 and the design review)": 400,
-   "8 fix3 (FB57: set A and the cushion stills)": 1350
+   "8 fix3 (FB57: set A and the cushion stills)": 1350,
+   "9 fix4 (FB58: the A and C stills)": 700
   }
  },
- "left_of_cap": 13020,
+ "left_of_cap": 12320,
  "jobs": [
   {
    "key": "jap-m0j-gate-ed6-e1-20261203",
@@ -997,6 +1004,61 @@
    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-635823035722c5d9880dbc88822300c8-0-1796768633392-e46e458a.png",
    "created_at": "2026-12-08T22:22:44Z",
    "verdict": "USED: two identical floral covers (colourway 2) lying flat, the rust cover folded, the beige blanket folded; code matte (no remove-background), rust hue +10.9 deg, blanket and motif (a*, b*) shifts in code; dE00 exposure-matched 0.1 / 2.3 / 0.1 / 1.2; 2.1 in range; pix no copy on the still, x3 and the raw return",
+   "matte": "code (stills_m0med_fix3.py shadow_free_mask), 0 tokens"
+  },
+  {
+   "key": "med-m0med-fix4-studio-cushions-set-A-r7-20261209",
+   "date": "2026-12-09",
+   "style": "mediterranean",
+   "room": "living",
+   "frame": "studio still, cushions set A (fix4, FB58)",
+   "slot": "cushions",
+   "stage": "9 fix4 (FB58: the A and C stills)",
+   "model": "nano-banana-2 1K i2i 1:1",
+   "priced_tokens": 350,
+   "priced": "var2_estimate_cost 350 (2026-12-09)",
+   "why": "FB58: the set A still, one attempt; nano-banana-2 on OUR OWN A r6 return (text only, pix clean), whose olive French-flax cover is already folded right: the off-white and the terracotta covers refolded like it (the unit: four pieces, three covers without inserts)",
+   "input": "image 1 = our A r6 return, https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-03efb449fc9f28d7fd18d443ff2d9e21-0-1796768544937-28b0f91b.png",
+   "supplier_images": "none",
+   "prompt_file": "scratch m0-med/fix4/prompts/still-A-fix4.txt (sha256 9055d68ba6a894d2)",
+   "forecast": "Mediterranean 6050 + 350 + 350 (C) = 6750 of 6760",
+   "state": "completed",
+   "tokens": 350,
+   "note_send_1": "the first POST returned Bad Gateway at the client (outcome unknown); resent once with the SAME idempotency key (var2 dedupes on it: no double bill)",
+   "pid": "93c2eb7a-9172-4e1d-bb9a-94ac4048b54c",
+   "task_id": "6ea801fa827ee2afd943aebab246a612",
+   "share": "https://www.var2.ai/image/93c2eb7a-9172-4e1d-bb9a-94ac4048b54c",
+   "tokens_spent_reported": 350,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-6ea801fa827ee2afd943aebab246a612-0-1796822676368-5ffe4f0b.jpg",
+   "created_at": "2026-12-09T13:24:20Z",
+   "verdict": "NOT USED: fails the unit gate by eye at x1 and x1.5: the off-white cover now folded (a fold toward the camera, fringe on the sides only) and the olive right, but the terracotta washed-cotton cover still drawn as a thin filled cushion (fringe along the front edge, a domed body), the F10 failure. One attempt (FB58 / the coordinator): stopped, not retried; no matte",
+   "matte": "not sent"
+  },
+  {
+   "key": "med-m0med-fix4-studio-cushions-set-C-r5-20261209",
+   "date": "2026-12-09",
+   "style": "mediterranean",
+   "room": "living",
+   "frame": "studio still, cushions set C (fix4, FB58)",
+   "slot": "cushions",
+   "stage": "9 fix4 (FB58: the A and C stills)",
+   "model": "nano-banana-2 1K i2i 1:1",
+   "priced_tokens": 350,
+   "priced": "var2_estimate_cost 350 (2026-12-09)",
+   "why": "FB58: the set C still, one attempt; nano-banana-2 on OUR OWN B r5 return (passed: its rust cover folded crisp and flat) as the reference for the studio and the fold only; the unit in words (one cushion WITH insert, two covers WITHOUT, one throw), the washed-cotton covers folded into quarters (the once-folded wording failed twice on the terracotta in set A)",
+   "input": "image 1 = our B r5 return, https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-635823035722c5d9880dbc88822300c8-0-1796768633392-e46e458a.png",
+   "supplier_images": "none",
+   "prompt_file": "scratch m0-med/fix4/prompts/still-C-fix4.txt (sha256 8dd5f8c4dfc95233)",
+   "forecast": "Mediterranean 6400 + 350 = 6750 of 6760",
+   "state": "completed",
+   "tokens": 350,
+   "pid": "73b2b415-b352-41fb-80e4-d11d82120f9d",
+   "task_id": "9b4c67c17a6300e779aca5c9498e7fff",
+   "share": "https://www.var2.ai/image/73b2b415-b352-41fb-80e4-d11d82120f9d",
+   "tokens_spent_reported": 350,
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-9b4c67c17a6300e779aca5c9498e7fff-0-1796822764224-4a79fed7.jpg",
+   "created_at": "2026-12-09T13:25:46Z",
+   "verdict": "USED: the unit right (only the blue filled, upright; the terracotta and moss covers folded flat into crisp thin rectangles; the white throw folded, a corner back); code matte; the blue (a*, b*) shifted toward #444B5F (dE00 exposure-matched 6.5 -> 0.1), others 2.2 / 2.8 / 3.3; 2.1 in range; pix no copy on the still x1, x3 and the raw. Low: no frayed edge visible on the folded terracotta",
    "matte": "code (stills_m0med_fix3.py shadow_free_mask), 0 tokens"
   }
  ],
