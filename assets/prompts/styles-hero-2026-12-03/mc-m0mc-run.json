@@ -172,5 +172,95 @@
  "not_used": [
   "E4 (re-enlarged the lamps)",
   "stills A/C r1 flux and r2 nano (the unit gate)"
- ]
+ ],
+ "fix1": {
+  "date": "2026-12-09",
+  "jobs": [
+   {
+    "key": "mc-m0mc-e1fix1-20261209",
+    "date": "2026-12-09",
+    "room": "living",
+    "frame": "M0-MC fix round 1",
+    "slot": "e1fix1",
+    "stage": "5 fix",
+    "style": "modern-country",
+    "model": "nano-banana-2 2K i2i 16:9",
+    "priced_tokens": 400,
+    "priced": "var2_estimate_cost 400 (2026-12-09)",
+    "why": "E1-fix1 (QA F2/F3)",
+    "input": "image 1 = scratch  the table group and the cushions at the card sizes, a repair edit over the code pre-scale (prescale3):edits/e1fix1-in.jpg (crop 560,690-1700,1331 of scratch fix1/h-fix1-pre.png); no refs; no supplier image",
+    "prompt": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-e1fix1.txt",
+    "tokens": 400,
+    "state": "completed",
+    "pid": "d2a6144a-a567-4e27-805d-bb9f5ed24a47",
+    "share": "https://www.var2.ai/image/d2a6144a-a567-4e27-805d-bb9f5ed24a47",
+    "verdict": "USED for the cushions (florals 45 cm, chenille a 45 x 45 square) and the chambersticks; NOT for the tray (redrawn ~280 px): the code pre-scale re-laid"
+   },
+   {
+    "key": "mc-m0mc-e3fix1-20261209",
+    "date": "2026-12-09",
+    "room": "living",
+    "frame": "M0-MC fix round 1",
+    "slot": "e3fix1",
+    "stage": "5 fix",
+    "style": "modern-country",
+    "model": "nano-banana-2 2K i2i 16:9",
+    "priced_tokens": 400,
+    "priced": "var2_estimate_cost 400 (2026-12-09)",
+    "why": "E3-fix1 (QA F7)",
+    "input": "image 1 = scratch  the sconce drums as the straight Type C drum, same width, down-wash only:edits/e3fix1-in.jpg (crop 600,380-1650,971 of scratch fix1/h-fix1-pre.png); no refs; no supplier image",
+    "prompt": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-e3fix1.txt",
+    "tokens": 400,
+    "state": "completed",
+    "pid": "e2d3bff0-da1d-4ba4-95c9-170463fe42f4",
+    "share": "https://www.var2.ai/image/e2d3bff0-da1d-4ba4-95c9-170463fe42f4",
+    "verdict": "USED: straight ribbed drums, down-wash only; drawn ~72 x 65 px, scaled in code to 65 x 41 (h/w 0.61)"
+   },
+   {
+    "key": "mc-m0mc-vasebg-20261209",
+    "date": "2026-12-09",
+    "room": "living",
+    "frame": "M0-MC fix round 1",
+    "slot": "vasebg",
+    "stage": "5 fix",
+    "style": "modern-country",
+    "model": "remove-background",
+    "priced_tokens": 50,
+    "priced": "var2_estimate_cost 50 (2026-12-09)",
+    "why": "QA F4",
+    "input": "image 1 = scratch  the vase cut to its silhouette (remove-bg of our hero crop, x4):fix1/vase-in.png (h-pre5 1830,600-2090,900 x4); no refs; no supplier image",
+    "prompt": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-vasebg.txt",
+    "tokens": 50,
+    "state": "completed",
+    "pid": "4dbaba14-82cf-4f9d-bbe8-7b7a9a9646dd",
+    "share": "https://www.var2.ai/image/4dbaba14-82cf-4f9d-bbe8-7b7a9a9646dd",
+    "verdict": "USED: the vase alpha (jar and bouquet only)"
+   },
+   {
+    "key": "mc-m0mc-e1bfix1-20261209",
+    "date": "2026-12-09",
+    "room": "living",
+    "frame": "M0-MC fix round 1",
+    "slot": "e1bfix1",
+    "stage": "5 fix",
+    "style": "modern-country",
+    "model": "nano-banana-2 2K i2i 16:9",
+    "priced_tokens": 400,
+    "priced": "var2_estimate_cost 400 (2026-12-09)",
+    "why": "E1-fix1 redrew the tray at ~280 px again (code re-laid the pre-scaled 146 px tray); the table top round it was refilled in code with streaks: one repair of the streaks only, pasted inside the refill zone",
+    "input": "image 1 = scratch edits/e1bfix1-in.jpg (crop 1050,1080-1570,1372 of scratch fix1/h-fix1.png); no refs; no supplier image",
+    "prompt": "assets/prompts/styles-hero-2026-12-03/mc-m0mc-e1bfix1.txt",
+    "tokens": 400,
+    "state": "completed",
+    "pid": "cff56da1-61e0-4a65-81a6-e31558b75157",
+    "share": "https://www.var2.ai/image/cff56da1-61e0-4a65-81a6-e31558b75157",
+    "verdict": "USED inside the refill zone round the tray (the table top and the waffle); a pale square under the tray, low"
+   }
+  ],
+  "code": [
+   "tools/prescale3_m0mc.py",
+   "tools/split_fix1_m0mc.py (assemble, tidy, split)"
+  ],
+  "tokens": 1250
+ }
 }

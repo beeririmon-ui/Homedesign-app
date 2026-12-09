@@ -88,9 +88,12 @@ def furniture(base, Hf, M, allm, room):
     g2 = nc(np.clip(luma(Hd) / np.maximum(luma(base), 0.02), 0.3, 3.0), vis.astype(np.float32), 40)
     under = np.clip(base * g2[..., None], 0, 1)
     tabh = (M['table'] & prod).astype(np.uint8)
-    if tabh.any():
-        ti = cv2.inpaint((Hd * 255).astype(np.uint8), cv2.dilate(tabh, np.ones((5, 5), np.uint8)), 9, cv2.INPAINT_TELEA).astype(np.float32) / 255
-        under[tabh > 0] = ti[tabh > 0]
+    tv = (M['table'] & (1 - prod)).astype(bool)   # the table under the runner and the group: each row along the grain, from the
+    for y in np.nonzero(tabh.any(1))[0]:           # nearest visible table pixels left and right in the same row
+        xs = np.nonzero(tabh[y])[0]; L_ = np.nonzero(tv[y, :xs.min()])[0]; R_ = np.nonzero(tv[y, xs.max() + 1:])[0]
+        if len(L_) == 0 or len(R_) == 0: continue
+        xl, xr = int(L_.max()), int(xs.max() + 1 + R_.min()); t = ((xs - xl) / max(xr - xl, 1))[:, None]
+        under[y, xs] = Hd[y, xl] * (1 - t) + Hd[y, xr] * t
     a = cv2.GaussianBlur((vis | ghost).astype(np.float32), (0, 0), 2.0); a[vis > 0] = 1.0
     new = base * (1 - a[..., None]) + Hd * a[..., None]; new[hole > 0] = under[hole > 0]
     b8 = (np.clip(new, 0, 1) * 255).astype(np.uint8); L = S0.lab(b8)[..., 0] * 100 / 255
