@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-09",
+ "by": "qa-agent",
+ "scope": "M0-MED fix4 (F11) and fix5 (set A still, set C still, cushion wheel): spot QA on what changed only (EFF1.2)",
+ "handoffs": [
+  "scratchpad m0-med/qa-handoff-m0med-fix4.json",
+  "scratchpad m0-med/qa-handoff-m0med-fix5.json"
+ ],
+ "previous": "docs/qa/qa-m0med-fix23-2026-12-09.json",
+ "verdict": "pass with one medium: F11 closed; set A still (fix5) and set C still (fix4) pass the unit gate, colours and the pix gate; the wheel sheet reads right for A and B, but set C in the room (layer set-C-fix1, unchanged) shows a stair-stepped cut edge and a washed-out sun stripe at x2 (new medium M0MED-F12). The frame is ready for the site; the cushion wheel on with A and B, and C after F12.",
+ "ready_for_site": true,
+ "ready_for_site_after": {
+  "verdict": "frame: yes (F11 closed). Cushion wheel: on for sets A and B; set C only after M0MED-F12 (or C dropped from the wheel). The earlier non-render conditions of the fix23 report (pendant, planter sale flags, selections file, manifest entries) are not re-checked here and still stand.",
+  "conditions": [
+   "M0MED-F12: set C in-room edge (render-agent, code 0)",
+   "fix23 conditions on the tour config and selections (coordinator, frontend-dev), unchanged"
+  ]
+ },
+ "findings": [
+  {
+   "id": "M0MED-F11",
+   "severity": "medium (closed)",
+   "verdict": "pass",
+   "what": "the right iron candle plate rim is back under the candle; no light blot. Frame diff fix3 vs fix4: 114 px at 1920, all inside the patch (x 1175-1197, y 920-927). Layer patch alpha now carries 234 px (was 0 in the old patch region of the base file). Crop x6 of fix3 vs fix4 side by side: fix3 shows a grey blot under the candle, fix4 a dark plate rim, continuous with the plate. RND2 hide-one max 0 (handoff, the changed layer; options B and C changed outside 0)."
+  },
+  {
+   "id": "set A still (fix5)",
+   "verdict": "pass",
+   "what": "unit gate by eye: four pieces (green flax 30x50, orange cotton 50, off-white cotton 50, brown muslin throw), three covers folded flat, nothing stuffed; matches the card (no insert sold). Backdrop and fill match set B and C (fill 0.721, centred). Pix gate rerun by QA with the pool tools on x1, x3 and the raw for the cotton, flax and muslin cards: all 'no copy', ncc15 max 0.04 (raw, cotton card, pix3 ncc3 0.088, below any copy level and the raw is not shipped), x1/x3 max 0.013. Same numbers as the handoff. Colours exposure-matched: avocado 0.13, orange 1.76, white 2.38, throw 1.95 (all <= 3.5, hue and chroma right; raw dE00 3.7-6.6 is the set's exposure, as accepted for B in fix23).",
+   "low": [
+    "throw waffle coarser than the SKU's fine muslin, fringe hidden (not visible as a mismatch at x1-x2)",
+    "faint light line on top-left edges at x2 (low, backlog)"
+   ]
+  },
+  {
+   "id": "set C still (fix4)",
+   "verdict": "pass",
+   "what": "unit gate by eye: blue cushion filled (sold with insert), terracotta and moss folded flat, throw folded; four pieces as on the card. Pix gate rerun by QA on the washed-cotton card (x1, x3, raw) and the muslin card (x1): no copy, ncc15 <= 0.005; the rest of the C rows (charcoal, muslin x3/raw) were not re-run and rest on the handoff (no copy, ncc15 <= 0.008, ncc3 <= 0.016). Colours exposure-matched: blue 0.13, terracotta 2.24, moss 2.77, throw 3.28 (<= 3.5).",
+   "low": [
+    "the folded terracotta shows no frayed edge on its visible sides and a linen-like weave (handoff, low, agreed)"
+   ]
+  },
+  {
+   "id": "M0MED-F12 (new)",
+   "severity": "medium",
+   "verdict": "fail (medium)",
+   "what": "cushion wheel set C in the room (layers/cushions/set-C-fix1.png, not changed in fix4 or fix5): at x2 the navy cushion's right edge is stair-stepped and there is a light blotch at its lower left, and the sun stripe on the moss lumbar reads washed-out beige, close to a hole in the cushion. Seen in the sheet row 2 and in the layer composed on grey. Not visible as a defect at x1 (row 1). A customer who picks set C sees it at x2.",
+   "fix": "code 0: re-cut the navy edge and the lumbar's sunlit stripe from the set-C raw (or from the set A/B method); RND2 and a x2 crop. Owner: render-agent. Alternative: leave C out of the wheel until fixed."
+  },
+  {
+   "id": "wheel sheet fix5",
+   "verdict": "A and B read correctly, C reads at x1 only",
+   "what": "row 1 (x1): all three sets read as the right products, green/orange/off-white cushions with the brown throw (A), floral pair plus orange lumbar (B), navy/terracotta/moss (C). Row 2 (x2): A and B clean; C see F12. Row 3: the three studio stills match their in-room sets in colour and piece count (A 4, B 4, C 4)."
+  }
+ ],
+ "counts": {
+  "high": 0,
+  "medium": 1,
+  "low": 3,
+  "closed": 1
+ },
+ "tokens": 0,
+ "assets": {
+  "public_frame": "assets/renders/living-room/mediterranean/m0med-2026-12-05/default-frame-m0med-fix4.png",
+  "layer": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2-fix4.png",
+  "stills": [
+   "assets/renders/wheel-studio/mediterranean/living-room/cushions/set-A-fix5.png",
+   "assets/renders/wheel-studio/mediterranean/living-room/cushions/set-C-fix4.png"
+  ],
+  "sheet": "assets/renders/living-room/mediterranean/m0med-2026-12-05/cushions-wheel-m0med-fix5.jpg",
+  "wheels_manifest": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/manifest-wheels-fix5.json"
+ }
+}
