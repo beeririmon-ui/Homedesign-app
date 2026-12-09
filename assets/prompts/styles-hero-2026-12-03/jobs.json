@@ -79,12 +79,12 @@
  ],
  "estimate_tool": "var2_estimate_cost (2026-12-03): nano-banana-2 2K image-to-image 400; (2026-12-04): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50; (2026-12-05): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250; (2026-12-08 fix3): nano-banana-2 2K i2i 400, nano-banana-2 1K t2i / i2i 350, flux-2 1K t2i 250, remove-background 50",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error",
- "tokens_total": 21700,
+ "tokens_total": 22100,
  "by_style": {
   "japandi": 4900,
   "mediterranean": 7100,
   "modern-country": 5750,
-  "boho": 3950
+  "boho": 4350
  },
  "by_style_stage": {
   "japandi": {
@@ -121,7 +121,8 @@
    "2 hero": 650,
    "reserve: plate-2 from the hero (ch. 11/12, coordinator approval 2026-12-09)": 650,
    "3 group edits": 1200,
-   "4 sample slot": 800
+   "4 sample slot": 800,
+   "5 fix1 (QA M0B-B1, B3: empty table)": 400
   }
  },
  "left_of_cap": 2270,
@@ -1705,9 +1706,10 @@
    "prompt_file": "scratch m0-b/prompts/table-empty-fix1.txt",
    "style": "boho",
    "tokens": 400,
-   "state": "sent",
+   "state": "completed",
    "pid": "b2a964d0-65d3-4284-a8ab-469900e4bef2",
-   "tokens_charged_at_send": 400
+   "tokens_charged_at_send": 400,
+   "output": "s5/raw/table-empty-r1.jpg (2752x1536; registered ECC 0.981: s5/table-empty-reg.png)"
   }
  ],
  "free_calls": [
@@ -2003,6 +2005,6 @@
   "japandi": 1140,
   "mediterranean": 10,
   "modern-country": 360,
-  "boho": 1840
+  "boho": 1440
  }
 }

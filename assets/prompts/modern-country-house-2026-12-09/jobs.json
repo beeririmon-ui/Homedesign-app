@@ -17,18 +17,19 @@
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier image in any call (the one exception, FB67: a print's artwork, by code homography, never sent).",
- "tokens_total": 3900,
+ "tokens_total": 5100,
  "by_room": {
-  "dining": 3900
+  "dining": 5100
  },
  "by_room_stage": {
   "dining": {
-   "1 clay, plate and hero": 3900
+   "1 clay, plate and hero": 3900,
+   "2 group edits and sample slot": 1200
   }
  },
- "left_of_cap": 67990,
+ "left_of_cap": 66790,
  "left_by_room_cap": {
-  "dining": 8050
+  "dining": 6850
  },
  "free_calls": [],
  "jobs": [
@@ -133,6 +134,60 @@
    "room": "dining",
    "state": "sent",
    "pid": "044ec59e-67aa-491d-882e-6acdd95a00ee"
+  },
+  {
+   "frame": "E1 the table, bench and frame (D1-MC)",
+   "slot": "table-runner + bowl + bench-pad + framed-art (FB67 blank)",
+   "stage": "2 group edits and sample slot",
+   "model": "nano-banana-2 2K i2i 3:2",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-09)",
+   "why": "G0 D1 r2: runner laid across the table (front drop ~40 cm, card lengthwise 10 cm drops); bowl ~1.4x the 21.3 card; bench pad drawn as a rumpled cloth (card flat 3 cm slab); FB67 print window uneven (coordinator)",
+   "input": "crop of hero D1 r2 [8,355,1770,1530] 54b60459 + our bowl still 0eee3c43; no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/dmc-e1-table.txt",
+   "forecast": "3,900 spent + E1/E4/E5 1,200 now = 5,100; next R-F 400 (R-L only if recolour fails); stills 4,160 later; cap 11,950",
+   "key": "dmc-e1-table-20261209",
+   "date": "2026-12-09",
+   "style": "modern-country",
+   "room": "dining",
+   "state": "sending",
+   "pid": null
+  },
+  {
+   "frame": "E4 the left (D2-MC)",
+   "slot": "tableware-set + open-shelf-ceramics + table-runner end + bench-pad",
+   "stage": "2 group edits and sample slot",
+   "model": "nano-banana-2 2K i2i 3:4",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-09)",
+   "why": "G0 D2: extra leaning plate and extra bowls on the left shelf (card 2+2 plates, 2 bowls); runner end drops ~40 cm (10); bench pad end puffy (card flat 3 cm)",
+   "input": "crop of hero D2 r1 [0,300,870,1460] 712e5aaf; no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/dmc-e4-left.txt",
+   "forecast": "3,900 spent + E1/E4/E5 1,200 now = 5,100; next R-F 400 (R-L only if recolour fails); stills 4,160 later; cap 11,950",
+   "key": "dmc-e4-left-20261209",
+   "date": "2026-12-09",
+   "style": "modern-country",
+   "room": "dining",
+   "state": "sending",
+   "pid": null
+  },
+  {
+   "frame": "E5 the right (D2-MC)",
+   "slot": "herb-pots + condiment-set cruet + extra board removed",
+   "stage": "2 group edits and sample slot",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-09)",
+   "why": "G0 D2: herb pots ~1.25x and drawn cream (card red terracotta #C2723F, Sweep Green wash); cruet ~1.15x; an extra dark board behind the towel stand",
+   "input": "crop of hero D2 r1 [960,520,1648,907] ed707ba2; no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/dmc-e5-right.txt",
+   "forecast": "3,900 spent + E1/E4/E5 1,200 now = 5,100; next R-F 400 (R-L only if recolour fails); stills 4,160 later; cap 11,950",
+   "key": "dmc-e5-right-20261209",
+   "date": "2026-12-09",
+   "style": "modern-country",
+   "room": "dining",
+   "state": "sending",
+   "pid": null
   }
  ]
 }
