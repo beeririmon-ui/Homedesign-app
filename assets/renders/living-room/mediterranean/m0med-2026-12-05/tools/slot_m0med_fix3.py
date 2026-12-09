@@ -16,7 +16,8 @@ One nano-banana-2 2K in-context edit of the approved fix2 public stack's bench c
     the card) and the lumbar against the fix1 olive (both 30 x 50); a group refit only beyond 5 %;
  5. colours (cushcol_m0med_fix1.correct): the terracotta and the lumbar toward their SKU photo medians moved by the room's offset (set A's
     white), dE00 reported; the off-white measured against fix1;
- 6. RND2: the new A instead of fix2's A changes nothing outside the union of their regions; B and C against the new A likewise.
+ 6. the black point: a toe on the group (L* < 24 to the plate's p0.5), as fixes.py;
+ 7. RND2: the new A instead of fix2's A changes nothing outside the union of their regions; B and C against the new A likewise.
 Writes <stage>/layers/cushions/set-A-fix3.png, <stage>/shadows/cushions/set-A-fix3.png, <work>/stack-set-A-fix3.png and
 <stage>/slot-m0med-fix3.json."""
 import json
@@ -252,6 +253,15 @@ def main(mdir, stage, work, edit_p):
             cols[nm]["card_hex"] = hx
             cols[nm]["dE00_vs_card_plus_offset"] = round(CC.de00(CC.lit_median(Lg, mk), t), 2)
     rec["colours"] = cols
+    # the black point (room-wheel ch. 6, fixes.py toe): the group's L* below 24 lifted linearly to start at the plate's p0.5 (14.1,
+    # pasted_test plate_black_p05_L of the fix2 stack); the darkest creases of the darkened olive were at L* 7.6
+    TOE_T, TOE_B = 24.0, 14.1
+    Lt = lab(rgb)
+    gsel = (a > 0) & (xs_ < SPLIT_X) & (Lt[..., 0] < TOE_T)
+    Lt[..., 0] = np.where(gsel, TOE_B + (Lt[..., 0] / TOE_T) * (TOE_T - TOE_B), Lt[..., 0])
+    rgb = np.where(gsel[..., None], np.clip(cv2.cvtColor(Lt.astype(np.float32), cv2.COLOR_Lab2RGB), 0, 1), rgb)
+    rec["black_toe"] = dict(rule=f"L* < {TOE_T} mapped to {TOE_B} + L*/{TOE_T} x {TOE_T - TOE_B} (the plate p0.5), group only",
+                            px=int(gsel.sum()))
 
     # write
     L8 = np.dstack([np.clip(np.rint(rgb * 255), 0, 255).astype(np.uint8), np.rint(np.clip(a, 0, 1) * 255).astype(np.uint8)])
