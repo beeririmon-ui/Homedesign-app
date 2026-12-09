@@ -1045,6 +1045,8 @@ export function TourPage() {
         }
         e.background();
         otherCards(e);
+        // MOCK23 (QA M6): a room the page opens in (a reload, back from the shop, a link) fetches its next leg as well
+        preloadLeg();
       } else {
         // MOCK2 (FB1): the door waits until the room can be animated — every layer of it fetched, decoded, uploaded
         // and composed once, every program compiled. Until then the button says so and nothing moves: even the slow
@@ -2075,7 +2077,10 @@ export function TourPage() {
       const lv = t?.kind === 'ahead' ? legFile(t.hops[0]!.leg, innerWidth) : null;
       const v = legA.current;
       // reduced motion plays no leg: nothing to fetch
-      if (!lv || !v || L.busy || engine.current?.reduce) return;
+      if (!lv || !v || engine.current?.reduce) return;
+      // MOCK23 (QA M6: 2.6–4.9 s standing still after "הבא" on a phone): a moment that is busy (a ring, a label) puts
+      // the fetch off, never gives it up
+      if (L.busy) return void preloadLeg();
       if (v.getAttribute('data-url') === legUrl(lv)) return;
       // MOCK13: the page's own copy of the file (tour/media.ts whole), then the video holds it ready
       const url = legUrl(lv);
