@@ -1,0 +1,73 @@
+{
+  "room": "girl",
+  "style": "nordic",
+  "date": "2026-12-09",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-09; recorded after approval 2, no change)",
+  "approved": "FB63 2026-12-09",
+  "approval": "AP2-NORDIC = yes: 'Approved, 49,515' (owner, 2026-12-09; docs/studio-rules.md FB63; the sheet's question 1). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Fourth in the order (FB21, FB63), after the boy (its plate is built from the boy's in code). Gap sourcing per the gaps file",
+  "card_status": "NOT changed (precedent: data/selections/*.japandi.json, FB50; the field is shared by all styles)",
+  "source": "docs/proposals/nordic-rooms-stage1-2026-12-09.md section 4 (4.1 the shared table, the girl's cells; 4.2; 4.3), with sections 0, 1, 8 and 11",
+  "brief": "briefs/scene-nordic-girl-2026-12-09.md",
+  "bible": "docs/design-bible/nordic.md 1.9.2 (kids' rooms; the girl's pink exception); FB24: the tour in the look of M0-N ('story', Bible 1.9)",
+  "gaps": "data/leads/nordic-rooms-gaps-2026-12-09.json, array styles.nordic; gap_ref is a JSON pointer to the row",
+  "scores": "as in dining-room.nordic.json: score = the sheet's nordic score = card style_scores.nordic (score_src 'sheet'); price_ils null (ה.10); the sheet's ₪ and margin in 'buy'",
+  "buyable_legend": "as in dining-room.nordic.json. 'still': ✓ = a warm-modern studio still of the same SKU; recolour = in code; boy = the boy's new still; new = the room's new still",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "house_rules": "as in boy.nordic.json; antique pink only in the cushion (at most 2 slots), clay-pink wall band #E8D5CC",
+  "frames": ["K-girl-N"],
+  "camera": "K-girl-N = K-boy-N moved +3.63 in Y: (1.10, 16.63, 1.00), yaw 33, 24 mm, u0 0.52, v0 0.44. The same architecture as the boy, the wall band #E8D5CC. The plate is built in code from the boy's plate (the band swapped); if the code fails at the band, a new plate (650) beyond the cap, reported. The sheet, section 4.3",
+  "sample_slot": "bedspread",
+  "fb63": {
+    "spend": "SPEND2-NORDIC: the house cap 49,515, room by room; a report at the end of each room; an overrun goes back to the owner (FB37). This room (sheet section 11, row 4): the plate in code from the boy's, a hero, 2 edits, the bedspread in one edit: 1,850; 1 new still (the bunny): 320; forecast 2,170, cap 2,715"
+  },
+  "counts": "13 rows: 4 with 2 options (bedding, bedspread, wall-sconce, roman-blind), 7 single, 1 internal and empty in public (framed-prints), 1 placeholder (rug)",
+  "density": "the sheet: 11 sold; with the boy, the largest gap in the house (FB10)",
+  "slots": {
+    "bedding": {"axis": "texture", "buyable": "yes", "picks": [
+      {"card_id": "bedding-cj-muslin-cotton-duvet-dune", "score": 7.0, "score_src": "sheet", "buy": "yes (₪179, 20.3%)", "price_ils": null, "still": "✓", "why": "DEFAULT: a muslin cotton duvet in dune"},
+      {"card_id": "bedding-cj-stripe-cotton-single-set-light-brown", "score": 7.5, "score_src": "sheet", "buy": "yes (₪199, 7.1%, ה.11)", "price_ils": null, "still": "✓", "why": "the boy's default, option 2 here"}
+    ], "gap": "a third option (not named in the sheet)"},
+    "pillowcase": {"buyable": "yes", "picks": [
+      {"card_id": "pillowcase-cj-washed-linen-double-ruffle-48x74", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT: washed linen with a double ruffle, 'the ruffled edge'"}
+    ], "gap": "more options (not named in the sheet)"},
+    "bedspread": {"axis": "colour", "sample_slot": true, "buyable": "yes", "picks": [
+      {"card_id": "bedspread-cj-muslin-blanket-beige-150x200", "score": 8.0, "score_src": "sheet", "buy": "yes (₪199, 41.4%)", "price_ils": null, "still": "boy", "why": "DEFAULT: the beige muslin blanket 150 x 200, folded over the lower half of the bed"},
+      {"card_id": "bedspread-cj-six-layer-gauze-quilt", "option": {"color": "Beige Khaki"}, "score": 7.5, "score_src": "sheet", "buy": "yes (₪199, 47.3%)", "price_ils": null, "still": "recolour (from the boy's Matcha still)", "why": "six-layer gauze in Beige Khaki"}
+    ], "gap": "a third option (not named in the sheet)"},
+    "cushions": {"buyable": "yes", "picks": [
+      {"card_id": "cushions-cj-dusty-pink-corduroy-patchwork-45", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT: a dusty-pink corduroy patchwork 45 (#C9A497), the room's one pink slot"}
+    ], "gap": "more options (not named in the sheet)"},
+    "pendant": {"note_size": "diameter up to 28 (D5), bottom at 1.45; 30 is borderline (+7%)", "buyable": "conditional", "condition": "CE", "picks": [
+      {"card_id": "pendant-cj-silk-pumpkin-lantern-30", "score": 7.0, "score_src": "sheet", "buy": "conditional: CE", "price_ils": null, "still": "boy", "why": "DEFAULT: the small silk pumpkin lantern 30, hardwired"}
+    ], "gap": "CE", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/1"},
+    "wall-sconce": {"where": "an arm over the desk", "buyable": "to-price", "condition": "CE and hardwiring", "picks": [
+      {"card_id": "wall-sconce-aliexpress-telescopic-swing-arm-wall-176890", "score": 7.5, "score_src": "sheet", "buy": "to price, conditional on CE and hardwiring", "price_ils": null, "still": "boy", "why": "DEFAULT: the solid-wood telescopic arm"},
+      {"card_id": "wall-sconce-cj-black-swing-arm-fabric", "score": 7.0, "score_src": "sheet", "buy": "conditional: CE and hardwiring (₪519)", "price_ils": null, "why": "a black swing arm with a fabric shade"}
+    ], "gap": "a hardwired arm", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/4"},
+    "bookshelf": {"buyable": "to-price", "picks": [
+      {"card_id": "bookshelf-cj-natural-wood-ledge-pair-42-x2", "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: two face-out ledges 42, books as filler"}
+    ], "gap": "more options (not named in the sheet)"},
+    "toy-basket": {"buyable": "yes", "picks": [
+      {"card_id": "toy-basket-cj-cotton-rope-white", "score": 8.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT: a white cotton rope basket 40 x 45"}
+    ], "gap": "more options (not named in the sheet)"},
+    "desk-organizer": {"buyable": "to-price", "picks": [
+      {"card_id": "pen-cup-cj-walnut-beech-square-pen-cup-8x11", "option": {"wood": "beech"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: the beech pen cup 8 x 11"}
+    ], "gap": "more options (not named in the sheet)"},
+    "toys": {"buyable": "to-price", "condition": "ti 562 / EN 71 before the shop opens toys (FB50); not a selection or render blocker", "picks": [
+      {"card_id": "soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: a stuffed bunny in a cloth dress, sitting against the pillow"}
+    ], "gap": "the standard check", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/5"},
+    "roman-blind": {"axis": "texture", "buyable": "to-price", "picks": [
+      {"card_id": "roman-blind-aliexpress-cordless-linen-roman-shades-632151", "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "boy", "why": "DEFAULT: the cordless linen roman blind, raised to two thirds"},
+      {"card_id": "roman-blind-aliexpress-modern-beige-color-flat-868827", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "a flat beige roman blind"}
+    ], "gap": "a third option (not named in the sheet)"},
+    "framed-prints": {"buyable": "internal", "picks": [], "note": "empty in public: an oak frame with an empty field", "gap": "a wheel of 8-12 (FB12, PR1)", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/3"},
+    "rug": {"buyable": "coming-soon", "picks": [], "placeholder": {"spec": "the house rug spec, 140 x 200", "sku": null}, "gap": "none: a placeholder (FB43)"}
+  },
+  "fixed": "plan B (D7), not sold: the bed, the desk and the chair in light oak",
+  "accent_carriers": {
+    "pink": "antique pink in the cushion only (up to 2 slots), clay pink in the wall band #E8D5CC",
+    "sage": "one item: a small pot on the window (filler)",
+    "bridge": "the lit lantern, paper-fabric in warm white; the bridge to the corridor's lanterns"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "room": "dining-room",
+  "style": "nordic",
+  "date": "2026-12-09",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-09; recorded after approval 2, no change)",
+  "approved": "FB63 2026-12-09",
+  "approval": "AP2-NORDIC = yes: 'Approved, 49,515' (owner, 2026-12-09; docs/studio-rules.md FB63; the sheet's question 1). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). First room in the order (FB21, FB63); it starts after M0-N's approval 3. Gap sourcing per the gaps file",
+  "card_status": "NOT changed. Precedent: data/selections/*.japandi.json (FB50) and warm modern (WMP2): picked cards stay 'candidate'; the field is shared by all styles",
+  "source": "docs/proposals/nordic-rooms-stage1-2026-12-09.md section 2 (2.1 picks, 2.2 accent carriers, 2.3 scene brief), with sections 0, 1, 8, 9 and 11",
+  "brief": "briefs/scene-nordic-dining-2026-12-09.md",
+  "bible": "docs/design-bible/nordic.md 1.9.2 and nordic-dining.md 0.2.1; FB24: the tour in the look of M0-N ('story', Bible 1.9)",
+  "gaps": "data/leads/nordic-rooms-gaps-2026-12-09.json, array styles.nordic; gap_ref is a JSON pointer to the row; card checks are pointed to as #/card_checks/<i>",
+  "scores": "score = the sheet's nordic score = card style_scores.nordic (2026-10-11, 2026-11-26 or 2026-12-09; score_src 'sheet'). No retail price is approved (rule ה.10): price_ils null. The sheet's ₪ price and margin are in 'buy'",
+  "buyable_legend": "slot 'buyable' = the default's state in the sheet's buy column (FB43, FB55, FB59): yes = a price row in data/economics/products.json that does not lose (under 40% marked ה.11; FB55 exception named); to-price = listing and Israel shipping on the card, no price row: 'not yet for sale' until it is written (FB56); conditional = a price and one open condition, named in 'condition'; internal = PR1, no public layer; coming-soon = a placeholder with no SKU (FB43); fixed = not sold (plan B); none = an empty slot (a gap). 'still': ✓ = a studio still of the same SKU from warm modern (assets/renders/wheel-studio/warm-modern/manifest.json); recolour = the same SKU in another colour, in code (0); new = one of the room's new stills (sheet section 11)",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "house_rules": "the sheet, section 1: M0-N's day (15 February, 13:00; sun 16.4 deg, azimuth 195.3, colour (1.0, 0.88, 0.72); -X faces 220); this room has no sun (front -Y, about 310): sky light, the lamps are the warm island; lamps 2700K; the house curtain family (180502, the Japanese half-shade, 902882); lighting family: pleated fabric and linen shades; rugs are 'coming soon' placeholders (flat weave, wool-cotton, oat #E6DCCB or mist grey, no graphic pattern, delta L >= 6 against the floor); prints PR1: an empty field in the public frame, never from the SKU photo (IMG1); charcoal and sage at least twice in every combination",
+  "frames": ["D1-N", "D2-N"],
+  "camera": "point PD (2.80, 3.80, 1.10), 24 mm, u0 0.52, v0 0.43, tilt 0; D1-N yaw -56, D2-N yaw -91 (cameras.D2, Nordic). One projection centre: each product is rendered once in its home frame and projected to the other. Architecture (nordic-dining 3): the warm-white plastered hood ('the bone'), two oak shelves with LED, an oak-lined coffee niche, flat #EFEAE1 fronts with no handles, a honed light limestone counter; the east window in white casements with panes, cut at the left edge (to register: the casements). The sheet, section 2.3",
+  "sample_slot": "table-runner",
+  "fb63": {
+    "spend": "SPEND2-NORDIC: the house cap 49,515 (no living room, no clips), room by room after M0-N's approval 3; a report at the end of each room; an overrun goes back to the owner (FB37). This room (sheet section 11, row 1): D1-N and D2-N, 2 plates and 2 heroes, 4 group edits, the runner in one edit (White) and a recolour (light grey): 4,600; 4 new stills (the pendant, the kitchen sconce, the paper-towel holder, the tableware): 1,280; forecast 5,880, cap 7,350"
+  },
+  "counts": "24 rows: 3 full (dining-pendant, table-runner, curtains), 14 partial, 2 placeholders (dining-rug, kitchen-runner), 5 empty (floor-vase, utensil-crock, cutting-boards, herb-pots, step-stool)",
+  "density": "the sheet: 17 sold, each counted once in its home frame (about 9 in D1-N, about 8 in D2-N), plus the internal print and two placeholders. FB10 target 20: the shortfall is in the gaps file",
+  "slots": {
+    "dining-pendant": {"axis": "shape", "buyable": "conditional", "condition": "CE", "picks": [
+      {"card_id": "dining-pendant-aliexpress-pleated-cone-shade-41", "score": 7.5, "score_src": "sheet", "buy": "conditional: CE (₪199)", "price_ils": null, "still": "new", "why": "DEFAULT: a pleated fabric cone 41, bottom at 1.50 over the table centre; the bridge to M0-N's pleated lantern (T-LD)"},
+      {"card_id": "dining-pendant-cj-black-ring-cloth-lantern-50", "score": 7.0, "score_src": "sheet", "buy": "conditional: CE (₪359)", "price_ils": null, "why": "a flat cloth lantern 50 with black rings (adds charcoal)"},
+      {"card_id": "pendant-cj-silk-ribbed-pumpkin-40", "score": 7.5, "score_src": "sheet", "buy": "conditional: CE (₪369)", "price_ils": null, "still": "✓", "why": "a ribbed silk pumpkin 40"}
+    ], "note": "41 and 40 against 45-55 (nordic-dining 10): borderline, measured in the clay against D-HC2, not dropped silently", "gap": "CE documents", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/1"},
+    "table-runner": {"axis": "colour, within 12 L points (exception 9a)", "sample_slot": true, "buyable": "yes", "picks": [
+      {"card_id": "table-runner-aliexpress-french-linen-stonewash-40x140", "option": {"color": "linen"}, "score": 7.5, "score_src": "sheet", "buy": "yes (₪109, 43.4%)", "price_ils": null, "still": "recolour (from caramel)", "why": "DEFAULT: washed French linen in linen, in the pendant's pool"},
+      {"card_id": "table-runner-aliexpress-french-linen-stonewash-40x140", "option": {"color": "light grey"}, "score": 7.5, "score_src": "sheet", "buy": "yes (₪109)", "price_ils": null, "still": "recolour", "why": "the same SKU in light grey (recolour in code)"},
+      {"card_id": "table-runner-aliexpress-french-linen-stonewash-40x140", "option": {"color": "White"}, "score": 7.5, "score_src": "sheet", "buy": "yes (₪109)", "price_ils": null, "still": "recolour", "why": "the same SKU in White (one edit: a large lightening)"}
+    ], "note": "width 40 against 33-38: borderline, measured in the clay", "card_check": "data/leads/nordic-rooms-gaps-2026-12-09.json#/card_checks/3", "gap": "none"},
+    "centerpiece-vase": {"axis": "shape and texture", "buyable": "yes", "picks": [
+      {"card_id": "centerpiece-vase-cj-matte-frosted-tapered-28", "option": {"color": "white"}, "score": 7.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT: a matte white tapered bottle 28 with three olive branches"},
+      {"card_id": "floor-vase-aliexpress-capiron-zen-ceramic", "score": 7.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "why": "a fluted teardrop bottle 25 x 8 (scored 7.0 as a centerpiece; 3.0 as a floor vase, kept in the reason)"}
+    ], "filler": "three olive branches (sage carrier)", "note": "not the living room's vase", "gap": "a third option (not named in the sheet)"},
+    "candle-holders": {"axis": "material; charcoal is mandatory", "buyable": "yes", "picks": [
+      {"card_id": "candle-holders-aliexpress-matte-black-iron-pillar-set2", "score": 7.0, "score_src": "sheet", "buy": "yes (₪59, 5.1%, ה.11)", "price_ils": null, "still": "✓", "why": "DEFAULT: two matte black iron plates with pillar candles 7 x 10 and 7 x 15, unlit"},
+      {"card_id": "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "a pair of charcoal stoneware plates 9"}
+    ], "note": "the lava pair is out (stone in the kitchen, nordic-dining 6)", "gap": "a third option (not named in the sheet)"},
+    "curtains": {"role": "one panel", "axis": "the house family", "buyable": "yes", "picks": [
+      {"card_id": "curtains-aliexpress-linen-blend-s-fold-180502", "score": 8.0, "score_src": "sheet", "buy": "yes (₪299 a pair, 40.5%)", "price_ils": null, "still": "✓", "why": "DEFAULT: linen blend in S-folds"},
+      {"card_id": "curtains-cj-japanese-linen-half-shade", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "why": "the Japanese linen half-shade (M0-N's curtain)"},
+      {"card_id": "curtains-aliexpress-cotton-linen-curtain-look-902882", "score": 8.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "why": "cotton-linen look"}
+    ], "card_check": "data/leads/nordic-rooms-gaps-2026-12-09.json#/card_checks/5", "gap": "none"},
+    "bench-pad": {"axis": "thickness and colour", "buyable": "yes", "picks": [
+      {"card_id": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5", "option": {"color": "beige"}, "score": 7.0, "score_src": "sheet", "buy": "yes (₪299, 26.0%, FB55)", "price_ils": null, "still": "recolour (from khaki)", "why": "DEFAULT: a box cushion 130 x 35 x 5 in beige"},
+      {"card_id": "bench-pad-aliexpress-linen-look-flat-cushion-130x35x3", "option": {"color": "warm white"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "a flat cushion 130 x 35 x 3 in warm white"}
+    ], "gap": "a third option (not named in the sheet)"},
+    "open-shelf-ceramics": {"axis": "colour", "buyable": "yes", "picks": [
+      {"card_id": "vase-cj-matte-moon-jar-white", "score": 7.0, "score_src": "sheet", "buy": "yes (₪159, ה.11)", "price_ils": null, "still": "✓", "why": "DEFAULT: a matte white moon jar 23 x 25 on the left shelf"},
+      {"card_id": "vase-cj-black-matte-stoneware-jar-30", "score": 8.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "a matte black jar 15 x 30 (adds charcoal)"}
+    ], "note": "option 2 at 30 against 18-26: borderline, in the clay. The patina (6.0) and the Morandi (6.5) are out", "gap": "a third option (not named in the sheet)"},
+    "kitchen-sconce": {"buyable": "conditional", "condition": "CE; the unit price (the listing is a pair)", "picks": [
+      {"card_id": "bedside-sconces-cj-linen-wave-flush", "option": {"qty": "one unit"}, "score": 7.0, "score_src": "sheet", "buy": "conditional: CE (₪349 a pair; the unit price to price)", "price_ils": null, "still": "new", "why": "DEFAULT: the appendix's 'linen bell', one unit above the left shelf"}
+    ], "note": "the travertine sconce (7.0, still ✓) is out: stone in the kitchen", "card_check": "data/leads/nordic-rooms-gaps-2026-12-09.json#/card_checks/1", "gap": "2 options", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/1"},
+    "sink-set": {"role": "1 product", "buyable": "yes", "picks": [
+      {"card_id": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle", "score": 7.5, "score_src": "sheet", "buy": "yes (₪59, 19.7%)", "price_ils": null, "still": "✓", "why": "DEFAULT: the sand ribbed ceramic dispenser, right of the sink"}
+    ], "note": "the walnut tray is out (5.5)", "gap": "an oak tray and a brush", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/11"},
+    "condiment-set": {"role": "2 products, 'the same line', ceramic and not glass", "buyable": "yes", "picks": [
+      {"set_id": "A", "items": ["condiment-set-cj-rubberwood-mill-pair-6in", "condiment-set-cj-kiln-stoneware-oil-cruet-trio"], "item_scores": [7.0, 7.5], "buy": "yes (₪69) + yes (₪179 the trio)", "price_ils": null, "still": "✓ ✓", "why": "DEFAULT: the rubberwood mill pair and the stoneware cruet trio"}
+    ], "gap": "more options (not named in the sheet)"},
+    "bowl": {"axis": "shape", "buyable": "yes", "picks": [
+      {"card_id": "bowl-cj-glutinous-white-belly-bowl-21", "score": 8.0, "score_src": "sheet", "buy": "yes (₪79)", "price_ils": null, "still": "✓", "why": "DEFAULT: a white belly bowl 21 with pears"},
+      {"card_id": "bowl-cj-speckled-ivory-wide-bowl-21", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "the speckled ivory wide bowl (the living room's default, so an option here)"}
+    ], "filler": "pears", "gap": "a third option (not named in the sheet)"},
+    "paper-towel-holder": {"buyable": "yes", "picks": [
+      {"card_id": "paper-towel-holder-cj-beech-upright-31", "score": 7.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "new", "why": "DEFAULT: an upright beech holder 13 x 31"},
+      {"card_id": "paper-towel-holder-aliexpress-wood-upright-g4483a-078038", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "an upright light wood holder"}
+    ], "note": "beech and oak in range; the warm-modern acacia holder is out", "gap": "a third option (not named in the sheet)"},
+    "tableware-set": {"axis": "colour", "wheel": false, "buyable": "yes", "picks": [
+      {"card_id": "tableware-set-cj-speckled-oat-stoneware-bowl-13", "score": 7.0, "score_src": "sheet", "buy": "yes (₪79)", "price_ils": null, "still": "new", "why": "DEFAULT: speckled oat stoneware bowls, a stack on the right shelf"},
+      {"card_id": "tableware-set-cj-grey-sand-matte-plate", "score": 7.0, "score_src": "sheet", "buy": "yes (₪109)", "price_ils": null, "why": "grey sand matte plates"}
+    ], "note": "small: no wheel", "gap": "none (no wheel)"},
+    "mug-set": {"wheel": false, "buyable": "yes", "picks": [
+      {"card_id": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3", "score": 7.5, "score_src": "sheet", "buy": "yes (₪169, 22.9%)", "price_ils": null, "still": "✓", "why": "DEFAULT: sandy stoneware mugs, set of 3"},
+      {"card_id": "mug-set-aliexpress-oat-matte-cup-acacia-saucer-573382", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "an oat matte cup on a saucer"}
+    ], "note": "small: no wheel. Rust specks at most 5% (step 0)", "gap": "none (no wheel)"},
+    "canisters": {"where": "the coffee niche", "buyable": "yes", "picks": [
+      {"card_id": "canisters-zendrop-matte-ceramic-bamboo-lid-sml", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT: three matte ceramic jars, S, M, L, bamboo lids"}
+    ], "note": "heights below 22/18/14: borderline, in the clay", "gap": "more options (not named in the sheet)"},
+    "tea-towel": {"axis": "texture", "buyable": "yes", "picks": [
+      {"card_id": "tea-towel-cj-waffle-cotton-beige-45x65-pair", "score": 8.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT: waffle cotton in beige on the oven handle (D2-N)"},
+      {"card_id": "tea-towel-aliexpress-pure-linen-towel-38x55", "option": {"color": "linen"}, "score": 7.5, "score_src": "sheet", "buy": "yes (₪159 a pair, FB55: pricier)", "price_ils": null, "still": "recolour", "why": "pure linen in linen"}
+    ], "gap": "a third option (not named in the sheet)"},
+    "framed-art": {"where": "leaning on the left shelf", "buyable": "internal", "picks": [
+      {"card_id": "framed-art-cj-swinging-line-black-frame-mat-35x45", "score": 8.0, "score_src": "sheet", "buy": "internal (PR1)", "price_ils": null, "why": "DEFAULT: the appendix's fixed charcoal carrier; in public a black frame and an empty field"},
+      {"card_id": "framed-art-cj-charcoal-flower-silhouette-set3-30x40", "score": 7.0, "score_src": "sheet", "buy": "internal (PR1)", "price_ils": null, "why": "charcoal flower silhouettes"}
+    ], "note": "the print enters in code for the internal view only, never from the SKU photo (IMG1)", "gap": "PR1"},
+    "dining-rug": {"buyable": "coming-soon", "picks": [], "placeholder": {"spec": "the house rug spec (section 1)", "sku": null}, "gap": "none: a placeholder (FB43)"},
+    "kitchen-runner": {"buyable": "coming-soon", "picks": [], "placeholder": {"spec": "the house rug spec (section 1)", "sku": null}, "gap": "none: a placeholder (FB43)"},
+    "floor-vase": {"buyable": "none", "picks": [], "gap": "EMPTY: a floor vase 50-65", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/9"},
+    "utensil-crock": {"buyable": "none", "picks": [], "gap": "EMPTY", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/11"},
+    "cutting-boards": {"buyable": "none", "picks": [], "gap": "EMPTY: no oak or ash at 7 (acacia 5.5, 280363 6.0)", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/10"},
+    "herb-pots": {"buyable": "none", "picks": [], "gap": "EMPTY (to register as not used until found)", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/11"},
+    "step-stool": {"buyable": "none", "picks": [], "gap": "EMPTY: the IKEA stool is out (FB59)", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/11"}
+  },
+  "fixed": "plan B, not sold: the table, the bench and 2 chairs in oiled oak; not a Wishbone, CH24 or Windsor",
+  "accent_carriers": {
+    "charcoal": "the candle holders (both options), plus the tap, the oven handle and the hob (shell); the print is internal, so in public the candle holders are the mandatory carrier; pendant option 2 adds its black rings",
+    "sage": "the olive branches in the centerpiece (filler), and the herbs when the pots are found; no textile in sage",
+    "oak": "the floor, the table, the bench, the shelves and the coffee niche (up to 15%, nordic-dining 6); in products only the paper-towel holder",
+    "bridge": "T-LD: the pleated fabric of the pendant, as M0-N's pleated lantern"
+  }
+}

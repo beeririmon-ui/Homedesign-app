@@ -1,0 +1,106 @@
+{
+  "room": "master",
+  "style": "nordic",
+  "date": "2026-12-09",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-09; recorded after approval 2, no change)",
+  "approved": "FB63 2026-12-09",
+  "approval": "AP2-NORDIC = yes: 'Approved, 49,515' (owner, 2026-12-09; docs/studio-rules.md FB63; the sheet's question 1). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Second in the order (FB21, FB63), after the kitchen's approval 3. Gap sourcing per the gaps file",
+  "card_status": "NOT changed (precedent: data/selections/*.japandi.json, FB50; the field is shared by all styles)",
+  "source": "docs/proposals/nordic-rooms-stage1-2026-12-09.md section 3 (3.1 picks, 3.2 accent carriers, 3.3 scene brief), with sections 0, 1, 8, 9, 11 and 12",
+  "brief": "briefs/scene-nordic-master-2026-12-09.md",
+  "bible": "docs/design-bible/nordic.md 1.9.2; FB24: the tour in the look of M0-N ('story', Bible 1.9)",
+  "gaps": "data/leads/nordic-rooms-gaps-2026-12-09.json, array styles.nordic; gap_ref is a JSON pointer to the row; card checks as #/card_checks/<i>",
+  "scores": "as in dining-room.nordic.json: score = the sheet's nordic score = card style_scores.nordic (score_src 'sheet'); price_ils null (ה.10); the sheet's ₪ and margin in 'buy'",
+  "buyable_legend": "as in dining-room.nordic.json: yes, to-price ('not yet for sale' until priced, FB56), conditional (condition named), internal (PR1), coming-soon (FB43), fixed (plan B), none (a gap). 'still': ✓ = a warm-modern studio still of the same SKU; recolour = in code (0); new = one of the room's new stills; M0-N = shot once in M0-N's batch and reused at 0",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "house_rules": "the sheet, section 1: M0-N's day (15 February, 13:00; sun 16.4 deg, azimuth 195.3, colour (1.0, 0.88, 0.72)); this room has sun (front -X): soft-sharp sun stripes with the window's mullion shadows on the floor and the textiles; lamps 2700K; the house curtain family; rugs are 'coming soon' placeholders; prints PR1, never from the SKU photo (IMG1); charcoal and sage twice in every combination",
+  "frames": ["MB0-N", "MB1-N"],
+  "camera": "MB0-N at (-0.70, 21.05, 1.05), yaw 0, 24 mm, u0 0.50, v0 0.46 (cameras.MB0). MB1-N at (1.60, 21.20, 1.05), yaw 33.7, v0 0.418, as warm modern's MB1 (to register in Nordic). Architecture: 'the bed wall as a shrine', painted warm-white board panelling to 1.25 with a 3 cm oak cap (G-M4); light oak bed and nightstands; the window in the left wall in white casements; MB1-N: a low oak bench at the foot of the bed (fixed, to register). The sheet, section 3.3",
+  "sample_slot": "bedding",
+  "fb63": {
+    "spend": "SPEND2-NORDIC: the house cap 49,515, room by room; a report at the end of each room; an overrun goes back to the owner (FB37). This room (sheet section 11, row 2): MB0-N and MB1-N, 2 plates and 2 heroes, 4 edits, the bedding in 4 edits (2 variants x 2 frames): 5,800; 7 new stills (the two bedding variants, the lumbar cushion, the sconce pair, the floor lamp, the trinket dish, the planter): 2,240; forecast 8,040, cap 10,050"
+  },
+  "counts": "21 rows: 4 full (bedding, cushions, throw, curtains), 13 partial or single (the internal framed-art among them), 1 placeholder (rug), 3 empty (bedside-carafe, nightstand-tray, pendant)",
+  "density": "the sheet: 16 sold (13 in MB0-N, 3 more in MB1-N), plus the internal print and the placeholder",
+  "slots": {
+    "bedding": {"axis": "texture; 'linen in oat'", "sample_slot": true, "buyable": "yes", "picks": [
+      {"card_id": "bedding-cj-washed-linen-natural-set", "score": 8.0, "score_src": "sheet", "buy": "yes (₪799, 44.3%)", "price_ils": null, "still": "✓", "why": "DEFAULT: washed linen in natural, a duvet set, the sheet folded back at the head"},
+      {"card_id": "bedding-cj-cotton-linen-duvet-beige", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "new", "why": "a cotton-linen duvet in beige"},
+      {"card_id": "bedding-cj-cotton-linen-gauze-cover-natural-220x240", "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "a cotton-linen gauze cover in natural, 220 x 240"}
+    ], "gap": "none"},
+    "pillowcases": {"buyable": "yes", "picks": [
+      {"card_id": "pillowcases-cj-pure-linen-envelope-pair-48x74", "score": 8.0, "score_src": "sheet", "buy": "yes (₪129)", "price_ils": null, "still": "✓", "why": "DEFAULT: pure linen envelope pair 48 x 74"},
+      {"card_id": "pillowcases-cj-linen-pair-coconut-button", "score": 7.5, "score_src": "sheet", "buy": "yes (₪129)", "price_ils": null, "why": "a linen pair with coconut buttons"}
+    ], "gap": "a third option (not named in the sheet)"},
+    "cushions": {"axis": "colour", "buyable": "yes", "picks": [
+      {"card_id": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master", "option": {"color": "sage"}, "score": 8.0, "score_src": "sheet", "buy": "yes (₪119)", "price_ils": null, "still": "new", "why": "DEFAULT: a French flax lumbar 30 x 50 in sage, in front of the pillows"},
+      {"card_id": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master", "option": {"color": "dark grey"}, "score": 8.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "recolour", "why": "the same SKU in dark grey"},
+      {"card_id": "cushions-cj-linen-look-charcoal", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "linen-look charcoal"}
+    ], "card_check": "data/leads/nordic-rooms-gaps-2026-12-09.json#/card_checks/4", "gap": "none"},
+    "throw": {"role": "at the foot of the bed", "axis": "texture and colour", "buyable": "yes", "picks": [
+      {"card_id": "throw-cj-waffle-blanket-200x230-beige", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓ (the bench and chair cards, the same SKU)", "why": "DEFAULT: a waffle blanket in beige, folded across the foot"},
+      {"card_id": "throw-cj-cotton-linen-light-gray-200x230", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "cotton-linen in light grey"},
+      {"card_id": "bedspread-cj-six-layer-gauze-quilt", "option": {"color": "Matcha"}, "score": 7.5, "score_src": "sheet", "buy": "yes (₪199, 47.3%)", "price_ils": null, "why": "six-layer gauze in Matcha: the only sage throw"}
+    ], "gap": "none"},
+    "bedside-sconces": {"role": "a pair", "buyable": "conditional", "condition": "CE", "picks": [
+      {"card_id": "bedside-sconces-cj-linen-half-drum-black-trim", "score": 7.0, "score_src": "sheet", "buy": "conditional: CE (₪389 a pair)", "price_ils": null, "still": "new", "why": "DEFAULT: linen half-drums with charcoal piping, 'low and warm'"}
+    ], "note": "width 25 against 12-18: borderline, in the clay", "gap": "a second pair with CE", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/1"},
+    "floor-lamp": {"where": "the reading corner (MB1-N)", "buyable": "to-price", "picks": [
+      {"card_id": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361", "option": {"color": "log-color (oak, not walnut; step 0)"}, "score": 7.0, "score_src": "sheet", "buy": "to price (CE ✓; landed ₪455, 40% above the market: an FB55 case)", "price_ils": null, "still": "M0-N", "why": "DEFAULT: a tall fabric lantern on a thin wood tripod"}
+    ], "card_check": "data/leads/nordic-rooms-gaps-2026-12-09.json#/card_checks/0", "gap": "a second option", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/12"},
+    "nightstand-vase": {"axis": "colour", "buyable": "yes", "picks": [
+      {"card_id": "vase-cj-white-plum-hand-thrown", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT: a white hand-thrown bottle 33 with one dry stem"},
+      {"card_id": "vase-cj-black-matte-stoneware-jar-30", "score": 8.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "a matte black jar 30"}
+    ], "gap": "a third option (not named in the sheet)"},
+    "trinket-dish": {"axis": "colour", "buyable": "to-price", "picks": [
+      {"card_id": "trinket-dish-cj-organic-ceramic-tray-black", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: an organic black ceramic dish, charcoal in the sconce's pool"},
+      {"card_id": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5", "option": {"style": "Style B"}, "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓ (desk-dish)", "why": "a raw-rim dish 8.5"}
+    ], "note": "step 0: the Style B SKU", "gap": "a third option (not named in the sheet)"},
+    "candle-holders": {"where": "the right nightstand", "axis": "material", "buyable": "yes", "picks": [
+      {"card_id": "candle-holders-cj-travertine-pedestal", "score": 8.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT: travertine pedestals, the only travertine in the room"},
+      {"card_id": "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "charcoal stoneware plates"}
+    ], "note": "the ceramic taper (6.0) is out", "gap": "a third option (not named in the sheet)"},
+    "sill-vase": {"buyable": "yes", "picks": [
+      {"card_id": "sill-vase-cj-cream-fluted-column-25", "score": 7.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT: a cream fluted column 25, one stem, in the sun"},
+      {"card_id": "vase-cj-coarse-sand-white-tall", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "coarse sand white, tall"}
+    ], "gap": "a third option (not named in the sheet)"},
+    "planter": {"where": "the reading corner", "buyable": "yes", "picks": [
+      {"card_id": "planter-cj-seagrass-belly", "score": 7.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "M0-N", "why": "DEFAULT: a seagrass belly pot with an olive (filler, the sage carrier)"},
+      {"card_id": "planter-zendrop-seagrass-belly-38x34", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "seagrass belly 38 x 34"}
+    ], "note": "a marked repeat of the living room", "gap": "a matte ceramic pot", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/12"},
+    "basket": {"frame": "MB1-N", "axis": "colour", "buyable": "yes", "picks": [
+      {"card_id": "basket-cj-cotton-rope-white", "score": 8.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓ (through toy-basket)", "why": "DEFAULT: white cotton rope basket"},
+      {"card_id": "basket-cj-jute-rope-cylinder", "score": 8.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "a jute rope cylinder"}
+    ], "gap": "a third option (not named in the sheet)"},
+    "bench-throw": {"frame": "MB1-N", "to_register": true, "buyable": "yes", "picks": [
+      {"card_id": "sofa-cover-cj-cotton-muslin-fringe", "score": 8.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT: the fringed cotton muslin on the fixed oak bench at the foot of the bed"}
+    ], "gap": "more options (not named in the sheet)"},
+    "bench-basket": {"frame": "MB1-N", "to_register": true, "buyable": "yes", "picks": [
+      {"card_id": "basket-cj-two-tone-rope-jute-white-30", "score": 7.0, "score_src": "sheet", "buy": "yes (₪89, 35%, FB59)", "price_ils": null, "still": "✓ (bench-basket)", "why": "DEFAULT: a two-tone rope basket 30"}
+    ], "gap": "more options (not named in the sheet)"},
+    "magazine-holder": {"frame": "MB1-N", "to_register": true, "buyable": "yes", "picks": [
+      {"card_id": "magazine-holder-cj-felt-log-basket", "score": 7.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "M0-N", "why": "DEFAULT: the charcoal felt holder; a public charcoal carrier"}
+    ], "note": "a marked repeat of the living room", "gap": "more options (not named in the sheet)"},
+    "curtains": {"axis": "the house family", "buyable": "yes", "picks": [
+      {"card_id": "curtains-aliexpress-linen-blend-s-fold-180502", "score": 8.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT: linen blend in S-folds"},
+      {"card_id": "curtains-cj-japanese-linen-half-shade", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "why": "the family"},
+      {"card_id": "curtains-aliexpress-cotton-linen-curtain-look-902882", "score": 8.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "why": "the family"}
+    ], "card_check": "data/leads/nordic-rooms-gaps-2026-12-09.json#/card_checks/5", "gap": "none"},
+    "framed-art": {"where": "above the bed, on the axis", "buyable": "internal", "picks": [
+      {"card_id": "framed-art-cj-black-ink-abstract-wide-mat-50-pair", "score": 8.0, "score_src": "sheet", "buy": "internal (PR1)", "price_ils": null, "why": "DEFAULT: a pair 50 x 50 on the axis; in public the frames with an empty field"},
+      {"card_id": "framed-art-aliexpress-japandi-bare-branch-70x100-776445", "score": 7.5, "score_src": "sheet", "buy": "internal (PR1)", "price_ils": null, "why": "a bare branch 70 x 100"}
+    ], "gap": "PR1"},
+    "rug": {"buyable": "coming-soon", "picks": [], "placeholder": {"spec": "the house rug spec (section 1)", "sku": null}, "gap": "none: a placeholder (FB43)"},
+    "bedside-carafe": {"buyable": "none", "picks": [], "gap": "EMPTY: the glass carafe is forbidden; a stoneware carafe", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/12"},
+    "nightstand-tray": {"buyable": "none", "picks": [], "gap": "EMPTY: the trays are walnut and acacia (5.0-5.5); an oak tray", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/12"},
+    "pendant": {"buyable": "none", "picks": [], "gap": "none: 'only in the transition' (Bible); to register as not used"}
+  },
+  "fixed": "plan B, not sold: the bed, the nightstands, the panelling and the bench at the foot (oak and painted panelling)",
+  "accent_carriers": {
+    "charcoal": "the black trinket dish, the sconces' piping and the felt holder; with dish option 2 the charcoal stays in the piping and the holder; cushion options dark grey and charcoal add it",
+    "sage": "the lumbar cushion (default) and the olive; with a charcoal cushion the sage is the olive, and the Matcha throw when chosen",
+    "natural_fibre": "the seagrass pot and the rope basket",
+    "travertine": "the candle holders, one item"
+  }
+}
