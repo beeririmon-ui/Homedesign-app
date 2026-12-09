@@ -22,13 +22,13 @@
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier (SKU) image in any call, as input or reference.",
- "tokens_total": 2600,
+ "tokens_total": 3900,
  "by_room": {
-  "dining": 2600
+  "dining": 3900
  },
- "left_of_cap": 46915,
+ "left_of_cap": 45615,
  "left_by_room_cap": {
-  "dining": 4750
+  "dining": 3450
  },
  "free_calls": [],
  "jobs": [
@@ -80,7 +80,10 @@
    "priced": "var2_estimate_cost 650 (2026-12-09)",
    "input": "our clay guide-plate-d1n only; no reference; no supplier image",
    "prompt_file": "assets/prompts/nordic-house-2026-12-09/dining/dn-pd1n-r2-20261209.json",
-   "state": "sending"
+   "state": "completed",
+   "pid": "797a7a44-9ac8-44d6-b918-2877926cac55",
+   "task_id": "0497f57fe9db077f0f62d256c8b3c6b7",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/seedream5p-0497f57fe9db077f0f62d256c8b3c6b7-0-1796859383627-6c1660ff.png"
   },
   {
    "key": "dn-pd2n-r2-20261209",
@@ -94,7 +97,43 @@
    "priced": "var2_estimate_cost 650 (2026-12-09)",
    "input": "our clay guide-plate-d2n only; no reference; no supplier image",
    "prompt_file": "assets/prompts/nordic-house-2026-12-09/dining/dn-pd2n-r2-20261209.json",
-   "state": "sending"
+   "state": "completed",
+   "pid": "26325026-8416-4ece-82d5-e33ac1cea9aa",
+   "task_id": "c0bd9a23fb3ed4cef360cc7d537410a6",
+   "prompt_note": "sent prompt for D2 drops the table and chairs from the keep list (not in this view) and sets the left-wall exposure to L* 85-90; the prompt file keeps the first draft text plus this note",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/seedream5p-c0bd9a23fb3ed4cef360cc7d537410a6-0-1796859387105-a35d08cf.png"
+  },
+  {
+   "key": "dn-hd1n-r1-20261209",
+   "date": "2026-12-09",
+   "style": "nordic",
+   "room": "dining",
+   "frame": "D1N hero H-d1",
+   "stage": "1 hero",
+   "model": "seedream-5-pro 2K i2i 16:9",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-09)",
+   "input": "heroin-d1n (our plate + clay products) + board-d1n (our studio stills); no supplier image",
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/dining/dn-hd1n-r1-20261209.json",
+   "state": "queued",
+   "pid": "2968f9a5-f4ea-481a-a129-294f37833407",
+   "task_id": "7f379316eaf2778c3bd76a2b0c919ef4"
+  },
+  {
+   "key": "dn-hd2n-r1-20261209",
+   "date": "2026-12-09",
+   "style": "nordic",
+   "room": "dining",
+   "frame": "D2N hero H-d2",
+   "stage": "1 hero",
+   "model": "seedream-5-pro 2K i2i 16:9",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-09)",
+   "input": "heroin-d2n (our plate + clay products) + board-d2n (our studio stills); no supplier image",
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/dining/dn-hd2n-r1-20261209.json",
+   "state": "queued",
+   "pid": "e3c21b72-7429-4472-9316-da4398b595da",
+   "task_id": "361f4c62ce1c8aa3ce716bab4f173699"
   }
  ]
 }

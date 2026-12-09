@@ -1688,6 +1688,26 @@
    "pid": "cc547d9c-7285-46f5-8472-3096b166cc1b",
    "tokens_charged_at_send": 400,
    "output": "s2/raw/runner-v3-r1.jpg"
+  },
+  {
+   "key": "boho-m0b-table-empty-fix1-20261209",
+   "date": "2026-12-09",
+   "room": "living",
+   "frame": "M0-B hero H-B",
+   "slot": "fixed-furniture (table under the runner)",
+   "stage": "5 fix1 (QA M0B-B1, B3)",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "priced_tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-09)",
+   "why": "empty table without the runner, boards, slats and table edge clean; re-split table and runner v1/v2/v3, runner moved 4.5 cm (dx 52 px)",
+   "input": "hero3 crop (951, 1152, 1623, 1530) x3.05 (sha256 8bcbd427225028fb) -> dff5f255",
+   "supplier_images": "none",
+   "prompt_file": "scratch m0-b/prompts/table-empty-fix1.txt",
+   "style": "boho",
+   "tokens": 400,
+   "state": "sent",
+   "pid": "b2a964d0-65d3-4284-a8ab-469900e4bef2",
+   "tokens_charged_at_send": 400
   }
  ],
  "free_calls": [
@@ -1968,6 +1988,13 @@
    "date": "2026-12-09",
    "call": "var2_estimate_cost + var2_request_upload + PUT x3",
    "what": "seedream-5-pro 2K i2i priced 650; uploads: fin7 mirrored (ref/fin7-mirrored.png, sha256 1d0e1fafc89bf703) -> af3ae229; our warm-modern studio stills linen-brown waffle gauze (8dbdeb9fa4fb0f5f) -> 43a5e9f7 and pecan muslin throw (d689682ddd1c2f07) -> 3eab8ee9; no supplier image",
+   "style": "boho",
+   "tokens": 0
+  },
+  {
+   "date": "2026-12-09",
+   "call": "var2_estimate_cost + var2_request_upload + PUT x1",
+   "what": "nano-banana-2 2K i2i priced 400; upload table-in (hero3 crop, sha256 8bcbd427225028fb) -> dff5f255; no supplier image",
    "style": "boho",
    "tokens": 0
   }

@@ -17,18 +17,18 @@
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier image in any call (the one exception, FB67: a print's artwork, by code homography, never sent).",
- "tokens_total": 3250,
+ "tokens_total": 3900,
  "by_room": {
-  "dining": 3250
+  "dining": 3900
  },
  "by_room_stage": {
   "dining": {
-   "1 clay, plate and hero": 3250
+   "1 clay, plate and hero": 3900
   }
  },
- "left_of_cap": 68640,
+ "left_of_cap": 67990,
  "left_by_room_cap": {
-  "dining": 8700
+  "dining": 8050
  },
  "free_calls": [],
  "jobs": [
@@ -116,6 +116,23 @@
    "room": "dining",
    "state": "sent",
    "pid": "710e34fe-372f-4eab-b38f-996501bf5500"
+  },
+  {
+   "frame": "D1-MC hero H-D1MC",
+   "slot": null,
+   "stage": "1 clay, plate and hero",
+   "model": "seedream-5-pro 2K i2i (aspect auto)",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-09)",
+   "why": "retry of H-D1 (brief ch. 7 reserve): r1 failed G0, an evening light (glass L* 33 vs 80-90, units 37 vs 62-70); also the pad, holders, runner drop",
+   "input": "image 1 plate P-D1MC r2 (pid d114a85c); refs M0-MC frame ceb6696f (materials only), guide-hero-D1 v2 c652a97d, our still bowl 0eee3c43, our still curtain 27a314ac; no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/dmc-hd1-r2.txt (sha256 97f067fba704eca2)",
+   "key": "dmc-hd1-r2-20261209",
+   "date": "2026-12-09",
+   "style": "modern-country",
+   "room": "dining",
+   "state": "sent",
+   "pid": "044ec59e-67aa-491d-882e-6acdd95a00ee"
   }
  ]
 }
