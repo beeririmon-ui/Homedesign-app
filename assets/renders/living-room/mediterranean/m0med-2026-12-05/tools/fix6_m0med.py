@@ -86,7 +86,9 @@ open_edge = ((xx < 1470) & (yy < 1050)) | (xx < 1404)
 open_edge &= (yy < 1140) & (xx >= 1330)
 bm = np.where(open_edge, sm, bm)
 bm = cv2.morphologyEx(bm, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
-dil = cv2.dilate(bm, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
+dil0 = cv2.dilate(bm, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
+_blue_zone = cv2.dilate(((xx < 1530) & (yy < 1140) & (B < -4) & (a0 > 0.5)).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+dil = np.where(_blue_zone, dil0, bm)   # +2 px on the blue; the fringed covers keep their own edge (a pale rim shows on the fringe at x2)
 # colour extension: normalised blur of the solid colour
 wsol = cv2.erode((a0 > 0.5).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)
 num = cv2.GaussianBlur(rgb3 * wsol[..., None], (0, 0), 1.5); den = cv2.GaussianBlur(wsol, (0, 0), 1.5)[..., None]
