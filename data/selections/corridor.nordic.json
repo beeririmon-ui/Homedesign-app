@@ -1,0 +1,35 @@
+{
+  "room": "corridor",
+  "style": "nordic",
+  "date": "2026-12-09",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-09; recorded after approval 2, no change)",
+  "approved": "FB63 2026-12-09",
+  "approval": "AP2-NORDIC = yes: 'Approved, 49,515' (owner, 2026-12-09; docs/studio-rules.md FB63; the sheet's question 1). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). With the hall, sixth in the order (FB21, FB63)",
+  "card_status": "NOT changed (precedent: data/selections/*.japandi.json, FB50; the field is shared by all styles)",
+  "source": "docs/proposals/nordic-rooms-stage1-2026-12-09.md section 6 (the corridor rows of 6.1, and 6.3), with sections 8 and 11",
+  "station": "ENT20: the porch, the hall and the corridor count as one station, target 14-16. The station's spend, density and accent carriers are in data/selections/hall.nordic.json",
+  "brief": "not yet written (EFF2: compact briefs room by room, in the order)",
+  "bible": "docs/design-bible/nordic.md 1.9.2; FB24: the tour in the look of M0-N ('story', Bible 1.9)",
+  "gaps": "data/leads/nordic-rooms-gaps-2026-12-09.json, array styles.nordic; gap_ref is a JSON pointer to the row",
+  "scores": "as in dining-room.nordic.json: score = the sheet's nordic score = card style_scores.nordic (score_src 'sheet'); price_ils null (ה.10); the sheet's ₪ and margin in 'buy'",
+  "buyable_legend": "as in dining-room.nordic.json",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "frames": ["C0-N"],
+  "camera": "C0-N: cameras.C0 (2.397, 17.110, 1.20), yaw 0; the forward view on the walk girl -> work (FB8). Architecture: the milky light slot along the gallery wall ('the bone'). Hero: the slot's line of light leads to the lit hall and to the living room. Light: the two lanterns, dim. The sheet, section 6.3",
+  "fb63": {"spend": "inside the station: see hall.nordic.json (forecast 8,880, cap 11,100)"},
+  "counts": "5 rows: 1 with 2 options (ceiling-lights), 1 internal (gallery-art), 2 empty (picture-lights, gallery-stool), 1 placeholder (runner-rug)",
+  "density": "the sheet: 1 sold in the corridor (the lantern pair), plus the internal gallery and the placeholder",
+  "slots": {
+    "ceiling-lights": {"role": "a pair, semi-flush", "buyable": "conditional", "condition": "2 certified E27 kits", "picks": [
+      {"card_id": "ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair", "score": 8.5, "score_src": "sheet", "buy": "conditional: 2 E27 kits (₪279, 44.4%)", "price_ils": null, "still": "new", "why": "DEFAULT: a pair of flat oval paper lanterns 40, the bridge to the kids' rooms"},
+      {"card_id": "ceiling-lights-cj-silk-pumpkin-lantern-30", "score": 7.0, "score_src": "sheet", "buy": "conditional: CE", "price_ils": null, "why": "a pair of silk pumpkin lanterns 30"}
+    ], "gap": "a third option (not named in the sheet)"},
+    "gallery-art": {"buyable": "internal", "picks": [
+      {"card_id": "gallery-art-cj-black-ink-abstract-wide-mat-40-set3", "score": 8.0, "score_src": "sheet", "buy": "internal (PR1, ₪749)", "price_ils": null, "why": "DEFAULT: exactly three black-ink prints 40 with wide mats; in public the frames with an empty field"}
+    ], "gap": "PR1"},
+    "picture-lights": {"buyable": "none", "picks": [], "gap": "EMPTY: the rechargeable lamp (5.5) is not wired", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/13"},
+    "gallery-stool": {"buyable": "none", "picks": [], "gap": "EMPTY: the stools reach 6.0", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/13"},
+    "runner-rug": {"buyable": "coming-soon", "picks": [], "placeholder": {"spec": "the house rug spec, 60 wide", "sku": null}, "gap": "none: a placeholder (FB43)"}
+  }
+}

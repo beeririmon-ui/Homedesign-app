@@ -1,0 +1,921 @@
+{
+ "id": "mediterranean-living-room-m0med-wheels-fix6-2026-12-09",
+ "room": "living-room",
+ "style": "mediterranean",
+ "frame": "M0-MED",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "base": "../plate-PMED-fix1.png",
+ "empty_state": "../plate-PMED-unlit-fix1.png",
+ "camera": {
+  "loc": [
+   0.83,
+   4.69,
+   1.0
+  ],
+  "yaw": 23.0,
+  "lens": 24.0,
+  "u0": 0.49,
+  "v0": 0.63,
+  "tilt": 0,
+  "status": "PROPOSAL (clay/clay-m0med.json): for registration after approval 3 (brief ch. 13)"
+ },
+ "compose": "../plate-PMED.png; per layer in z order: shadow (multiply, at shadow_z), then the layer (straight alpha); lights (screen, z 90) times (1 - every alpha)",
+ "status": "M0-MED wheels fix6 (F12: set C in-room layer re-cut). Not QA'd; HD_PUBLIC=0 only.",
+ "method": "clay (tools/clay_m0med.py; camera solved inside the plan's licence) -> guides (guide_m0med.py) -> P-MED seedream 2K (the clay plate guide + the mirrored gate ed7 and its window crop for the look) -> H-MED seedream 2K (hero_input_m0med.py: the plate with the clay products at their places; refs: the mirrored gate + 3 of OUR passed studio stills; no supplier image) -> E-left, E-pend and E12 nano 2K on crops (text only; SIFT/RANSAC zone paste) -> grok segment map (0) + masks_m0med.py -> split_m0med.py (niche lime-wash and the sconces' up-light out in code, relit base, layers, shadows, lights, card-size refits on the layers, shared finish) -> slot_m0med.py (cushion sets B and C: nano 2K in-context edits of the bench crop, registered, tone-fitted, cut in code) -> manifest_m0med.py",
+ "grade": {
+  "file": "tools/split_m0med.py",
+  "note": "no separate grade pass: the plate and the hero came from one seedream look (the mirrored gate); the plate is relit to the hero at 40 px (ratio 0.35..2.0) and the shared finish (grain seed 1540, 0.15-stop vignette) is baked into the base, the unlit plate and every layer"
+ },
+ "colour_fixes": {
+  "wall-decor (the niche trio)": {
+   "niche_wall_L": 29.4,
+   "before_Lab": [
+    26.4,
+    2.4,
+    10.0
+   ],
+   "after_Lab": [
+    32.2,
+    1.5,
+    6.6
+   ],
+   "rule": "the SKU is a white lime slip over terracotta; L to the niche back wall + 3, chroma x 0.45, texture kept"
+  }
+ },
+ "public_off": [
+  "framed-art (PR1: no written rights; the public frame is default-frame-m0med.png, without it)"
+ ],
+ "not_on_sale": [
+  "pendant (FB54: rendered as briefed, the badge 'עוד לא במכירה')"
+ ],
+ "coming_soon": [
+  "rug (FB43 stand-in, no SKU; the slot is built as a wheel by frontend-dev, its first tile 'coming soon')"
+ ],
+ "files": {
+  "hero": "../hero-HMED.png",
+  "plate": "../plate-PMED.png",
+  "plate_unlit": "../plate-PMED-unlit.png",
+  "default_frame_public": "../default-frame-m0med.png",
+  "default_frame_internal": "../default-frame-m0med-internal.png",
+  "checks": "../checks-m0med.json",
+  "sheet": "../qa-sheet-m0med.jpg",
+  "owner_sheet": "../owner-sheet-m0med.jpg",
+  "gate_mirrored": "../gate-ref-mirrored.png",
+  "jobs": "../../../../../prompts/styles-hero-2026-12-03/jobs.json"
+ },
+ "wheels": {
+  "cushions": {
+   "slot": "cushions",
+   "z": 55,
+   "shadow_z": 54,
+   "default": "set-A",
+   "order": [
+    "set-A",
+    "set-B",
+    "set-C"
+   ],
+   "sets": {
+    "set-A": {
+     "products": [
+      {
+       "card_id": "cushions-cj-washed-cotton-frayed",
+       "card": "data/products/cushions/cushions-cj-washed-cotton-frayed.json",
+       "sku": "CJZT218451503CX",
+       "option": {
+        "size": "50x50",
+        "other": "white"
+       },
+       "unit": "one cover, no insert",
+       "role": "default"
+      },
+      {
+       "card_id": "cushions-cj-washed-cotton-frayed",
+       "card": "data/products/cushions/cushions-cj-washed-cotton-frayed.json",
+       "sku": "CJZT218451518RI",
+       "option": {
+        "size": "50x50",
+        "other": "earthy-orange"
+       },
+       "unit": "one cover, no insert",
+       "role": "default (FB57: in place of the French-flax rust red 50)"
+      },
+      {
+       "card_id": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+       "card": "data/products/master/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.json",
+       "sku": "12000048653852253",
+       "option": {
+        "color": "avocado-green-1pcs",
+        "size": "30x50"
+       },
+       "unit": "one cover, no insert",
+       "role": "default (FB57: the olive lumbar that passed the photo test, in place of olive-green-1pcs ...245, a mustard in its photo)"
+      },
+      {
+       "card_id": "sofa-cover-cj-cotton-muslin-fringe",
+       "card": "data/products/sofa-cover/sofa-cover-cj-cotton-muslin-fringe.json",
+       "sku": "CJYD205807538LO",
+       "option": {
+        "size": "150x200",
+        "other": "flax-brown"
+       },
+       "unit": "one throw",
+       "role": "default"
+      }
+     ],
+     "default": true,
+     "studio": "assets/renders/wheel-studio/mediterranean/living-room/cushions/set-A-fix5.png",
+     "layer": "layers/cushions/set-A-fix3.png",
+     "shadow": "shadows/cushions/set-A-fix3.png",
+     "source": "the frame's own default layer (fix3: FB57)",
+     "prompt_record": "assets/prompts/styles-hero-2026-12-03/med-m0med-fix3-cushions-set-A.json",
+     "alpha_px": 95939,
+     "bbox_px": [
+      1345,
+      957,
+      2210,
+      1338
+     ],
+     "shadow_px": 60680,
+     "registration": {
+      "matches": 658,
+      "inliers": 518,
+      "residual_px_at_x2": 0.719
+     },
+     "tone_fit": [
+      [
+       0.9873,
+       -2.28
+      ],
+      [
+       0.991,
+       0.27
+      ],
+      [
+       0.9939,
+       -1.22
+      ]
+     ],
+     "rnd2": {
+      "changed_px": 106755,
+      "changed_outside_px": 0
+     },
+     "pasted": {
+      "score": 5.24,
+      "fails": [
+       "SHARP 0.84 (softer)",
+       "GRAIN 2.27 (noisier than the plate)",
+       "SHADOW x6"
+      ],
+      "sharp": 0.841,
+      "grain": 2.271,
+      "edge_x1": 0,
+      "shadow_x1": 6,
+      "edge_low": 1,
+      "shadow_low": 1,
+      "black": {
+       "p05_L": 15.58,
+       "plate_p05_L": 14.08,
+       "below_by": 0.0
+      }
+     },
+     "sizes": {
+      "orange_vs_rust": {
+       "new_bbox": [
+        1505,
+        967,
+        1720,
+        1157
+       ],
+       "old_bbox": [
+        1511,
+        969,
+        1711,
+        1155
+       ],
+       "width_ratio": 1.075,
+       "height_ratio": 1.022,
+       "new_px": 24734,
+       "old_px": 21405
+      },
+      "lumbar_vs_olive": {
+       "new_bbox": [
+        1401,
+        1033,
+        1612,
+        1160
+       ],
+       "old_bbox": [
+        1376,
+        969,
+        1612,
+        1158
+       ],
+       "width_ratio": 0.894,
+       "height_ratio": 0.672,
+       "new_px": 20499,
+       "old_px": 19591
+      },
+      "white_vs_white": {
+       "new_bbox": [
+        1346,
+        958,
+        1704,
+        1156
+       ],
+       "old_bbox": [
+        1346,
+        963,
+        1536,
+        1130
+       ],
+       "width_ratio": 1.884,
+       "height_ratio": 1.186,
+       "new_px": 16460,
+       "old_px": 14705
+      }
+     },
+     "shadow_check": {
+      "shadow_px": 21494,
+      "max_dist_px": 105.4,
+      "p99_dist_px": 95.7,
+      "weighted_centroid_dx_from_group": 157.8,
+      "weighted_centroid_y": 1104.6,
+      "dark_px_lt085": 14244,
+      "min_S": 0.255,
+      "right_share": 0.878
+     },
+     "olive_lumbar_test": {
+      "how": "the SKU photos read in the scratch only (python3.12 -I): white-balanced by a neutral in the same photo, the median of the lit face (L p40-p90), HSL against the Bible's olive leaf 55-85 / 10-28 / 38-58 (design review b2: under H 50 is mustard or khaki)",
+      "candidates": {
+       "olive-green-1pcs ...245 (fix1)": "H 39 / S 35 / L 38, #836C40: mustard, fails",
+       "avocado-green-1pcs ...253": "H 63 / S 24 / L 31, #62643D: inside H and S, 7 L darker than the band: CHOSEN (the hue is what failed before)",
+       "pea-green-1pcs ...325": "H 52.5 / S 15 / L 53, #9A9576: 2.5 deg under the band (closest to #858A64 by dE00 6.6)",
+       "moss-green-1pcs ...237": "H 85 / S 19 / L 26, #444F36: a forest green at the band's edge",
+       "washed-cotton Moss Green CJZT218451513MN": "H 40 / S 32 / L 27: khaki, fails"
+      },
+      "price": "12000048653852253: $9.32, stock 670 (the card)"
+     },
+     "colour": {
+      "rule": "design review b2: each cushion within dE00 5 of its SKU photo median moved by the room's offset (set A's white)",
+      "orange": {
+       "words": "washed cotton Earthy Orange 50 x 50 (photo: terracotta, H 18)",
+       "photo_hex": "#A65633",
+       "photo_Lab": [
+        45.6,
+        30.1,
+        34.7
+       ],
+       "target_in_room": [
+        37.9,
+        30.5,
+        32.4
+       ],
+       "before": [
+        38.0,
+        19.7,
+        24.3
+       ],
+       "dE00_before": 5.4,
+       "px": 24734,
+       "hue_shift_deg": -4.3,
+       "chroma_scale": 1.3,
+       "after": [
+        38.0,
+        27.8,
+        29.6
+       ],
+       "dE00_after": 1.4,
+       "L_linear_scale": 0.533,
+       "L_before_scale": 50.5
+      },
+      "avocado": {
+       "words": "French flax avocado green 30 x 50 (photo: olive green, H 63 / S 24 / L 31)",
+       "photo_hex": "#62643D",
+       "photo_Lab": [
+        41.1,
+        -7.5,
+        21.8
+       ],
+       "target_in_room": [
+        33.5,
+        -7.0,
+        19.5
+       ],
+       "before": [
+        33.8,
+        -1.4,
+        14.3
+       ],
+       "dE00_before": 6.1,
+       "px": 20499,
+       "hue_shift_deg": 13.9,
+       "chroma_scale": 1.3,
+       "after": [
+        33.8,
+        -6.4,
+        17.5
+       ],
+       "dE00_after": 1.2,
+       "L_linear_scale": 0.335,
+       "L_before_scale": 55.2,
+       "card_hex": "#5E7D5A",
+       "dE00_vs_card_plus_offset": 11.94
+      },
+      "white": {
+       "how": "the edit's off-white, one linear gain to fix1's",
+       "overlap_px": 12527,
+       "revealed_px": 2494,
+       "gain_linear": [
+        0.646,
+        0.635,
+        0.607
+       ],
+       "new": [
+        73.5,
+        0.1,
+        5.1
+       ],
+       "fix1": [
+        74.2,
+        0.9,
+        4.5
+       ],
+       "dE00_vs_fix1": 1.38,
+       "revealed_dE00_vs_fix1": 7.01
+      }
+     },
+     "studio_note": "fix5 r8 (FB60): nano-banana-2 1K i2i on our C r5 return, the covers folded into quarters, the unit in words; passed the unit gate. Earlier: fix3 r5 and r6 and fix4 r7 failed it (the terracotta drawn as a thin filled cushion)",
+     "pix_gate": {
+      "cards": [
+       "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+       "cushions-cj-washed-cotton-frayed",
+       "sofa-cover-cj-cotton-muslin-fringe"
+      ],
+      "runs": 15,
+      "verdict": "no copy",
+      "note": "the layer at x1 and x3 (after the black toe) and the raw return; at most 5 inliers (pixcheck) and 8 (pix3), NCC <= 0.06"
+     }
+    },
+    "set-B": {
+     "products": [
+      {
+       "card_id": "cushions-aliexpress-farmhouse-floral-pillow-covers-166217",
+       "card": "data/products/cushions/cushions-aliexpress-farmhouse-floral-pillow-covers-166217.json",
+       "sku": "12000059675354795",
+       "option": {
+        "color": "2",
+        "size": "45x45"
+       },
+       "qty": 2,
+       "role": "option",
+       "note": "colourway 2 (dusty-rose flowers), as rendered; the card: ...795 = colour 2, 45 x 45, $12.86, stock 10,000; one SKU = a set of two covers (QA F5; fix1 sold ...792, colourway 1)"
+      },
+      {
+       "card_id": "armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182",
+       "card": "data/products/pool/cushions/armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182.json",
+       "sku": "12000035593254184",
+       "option": {
+        "style": "c03",
+        "size": "30x50"
+       },
+       "note": "the card's in-room SKU (the rust C03); no price yet, stock 2 (brief ch. 8: on condition; if sold out in step 0, the French-flax rust red 30 x 50 replaces it)",
+       "role": "option"
+      },
+      {
+       "card_id": "bedspread-cj-muslin-blanket-beige-150x200",
+       "card": "data/products/kids/bedspread/bedspread-cj-muslin-blanket-beige-150x200.json",
+       "sku": "CJCS235508402BY",
+       "option": {
+        "color": "beige",
+        "size": "200x150",
+        "set": "1pc"
+       },
+       "role": "option"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/mediterranean/living-room/cushions/set-B-fix3.png",
+     "layer": "layers/cushions/set-B-fix1.png",
+     "shadow": "shadows/cushions/set-B-fix1.png",
+     "alpha_px": 82755,
+     "bbox_px": [
+      1358,
+      969,
+      2208,
+      1282
+     ],
+     "source": "nano-banana-2 2K in-context edit of the bench crop x 1240-2290, y 820-1411 of the public stack (text only, no image reference, no supplier image), registered, tone-fitted and cut in code (tools/slot_m0med.py)",
+     "prompt_record": "assets/prompts/styles-hero-2026-12-03/med-m0med-cushions-set-B.json",
+     "registration": {
+      "matches": 530,
+      "inliers": 386,
+      "residual_px_at_x2": 0.76
+     },
+     "tone_fit": [
+      [
+       1.0032,
+       -2.79
+      ],
+      [
+       1.0089,
+       -1.37
+      ],
+      [
+       1.0198,
+       -4.35
+      ]
+     ],
+     "refit": [
+      {
+       "part": "group",
+       "scale": [
+        0.93,
+        0.95
+       ],
+       "anchor": [
+        1551.0,
+        1161.0
+       ],
+       "bbox_before": [
+        1345,
+        960,
+        1758,
+        1162
+       ]
+      }
+     ],
+     "rnd2": {
+      "changed_px": 187486,
+      "changed_outside_px": 0
+     },
+     "L_star": {
+      "mean": 55.6,
+      "p05": 23.6,
+      "p95": 85.9
+     },
+     "pix_gate": {
+      "cards": [
+       "armchair-cushion-aliexpress-solid-sofa-cushion-cover-911182",
+       "bedspread-cj-muslin-blanket-beige-150x200",
+       "cushions-aliexpress-farmhouse-floral-pillow-covers-166217"
+      ],
+      "runs": 9,
+      "verdict": "no copy",
+      "max_inliers": 9
+     },
+     "note": "the florals drawn 190 px wide against 174 for 45 cm (+9%): the group refit x0.93 / x0.95 in code; two pattern surfaces in the frame, the Bible 6 maximum",
+     "fix1": {
+      "colours": {
+       "911182": {
+        "words": "solid cover C03 rust-orange 30 x 50 (photo: saturated rust)",
+        "photo_hex": "#D47231",
+        "photo_Lab": [
+         58.1,
+         33.9,
+         51.1
+        ],
+        "target_in_room": [
+         50.5,
+         34.4,
+         48.8
+        ],
+        "before": [
+         52.8,
+         22.8,
+         26.7
+        ],
+        "dE00_before": 8.7,
+        "px": 17905,
+        "hue_shift_deg": 5.3,
+        "chroma_scale": 1.3,
+        "after": [
+         52.8,
+         26.3,
+         37.3
+        ],
+        "dE00_after": 4.8
+       },
+       "florals_motif": {
+        "px": 6193,
+        "a_before": 11.7,
+        "a_after": 11.7,
+        "ground_a": 2.1,
+        "scale": 1.0,
+        "note": "F5: toned toward colourway 2's photo (a* 10-14); the SKU swap to ...795 is the coordinator's (hand-off)"
+       }
+      },
+      "zone_edge": {
+       "rows": 48,
+       "median_darkening_at_edge_before": 0.0,
+       "step_L_after": 0.32
+      },
+      "fringe": {
+       "px": 9108,
+       "hem": {
+        "points": [
+         [
+          2012.5,
+          1264.0
+         ],
+         [
+          2037.5,
+          1276.0
+         ],
+         [
+          2087.5,
+          1272.0
+         ],
+         [
+          2112.5,
+          1269.0
+         ],
+         [
+          2137.5,
+          1275.0
+         ],
+         [
+          2162.5,
+          1282.0
+         ],
+         [
+          2187.5,
+          1279.0
+         ]
+        ],
+        "line": [
+         0.0687,
+         1129.2
+        ],
+        "x_range": [
+         1997,
+         2207
+        ]
+       },
+       "how": "the r1 layer had the fringe opaque; the hem found by texture (the strands' horizontal std), a line through 7 column groups; below it the bench front from the stack, the hem's last 3 px 8 % darker (the fold), a 10 % shadow over 4 px under it"
+      }
+     }
+    },
+    "set-C": {
+     "products": [
+      {
+       "card_id": "cushions-cj-linen-look-charcoal",
+       "card": "data/products/cushions/cushions-cj-linen-look-charcoal.json",
+       "sku": "CJZT113551604DW",
+       "option": {
+        "color": "blue",
+        "style": "pillow-core-and-pillowcase",
+        "size": "50x50"
+       },
+       "role": "option"
+      },
+      {
+       "card_id": "cushions-cj-washed-cotton-frayed",
+       "card": "data/products/cushions/cushions-cj-washed-cotton-frayed.json",
+       "sku": "CJZT218451518RI",
+       "option": {
+        "size": "50x50",
+        "other": "earthy-orange"
+       },
+       "role": "option"
+      },
+      {
+       "card_id": "cushions-cj-washed-cotton-frayed",
+       "card": "data/products/cushions/cushions-cj-washed-cotton-frayed.json",
+       "sku": "CJZT218451513MN",
+       "option": {
+        "size": "30x50",
+        "other": "moss-green"
+       },
+       "role": "option"
+      },
+      {
+       "card_id": "sofa-cover-cj-cotton-muslin-fringe",
+       "card": "data/products/sofa-cover/sofa-cover-cj-cotton-muslin-fringe.json",
+       "sku": "CJYD205807526ZA",
+       "option": {
+        "size": "150x200",
+        "other": "white"
+       },
+       "role": "option"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/mediterranean/living-room/cushions/set-C-fix4.png",
+     "layer": "layers/cushions/set-C-fix6.png",
+     "shadow": "shadows/cushions/set-C-fix6.png",
+     "alpha_px": 98037,
+     "bbox_px": [
+      1343,
+      963,
+      2208,
+      1333
+     ],
+     "source": "nano-banana-2 2K in-context edit of the bench crop x 1240-2290, y 820-1411 of the public stack (text only, no image reference, no supplier image), registered, tone-fitted and cut in code (tools/slot_m0med.py)",
+     "prompt_record": "assets/prompts/styles-hero-2026-12-03/med-m0med-cushions-set-C.json",
+     "registration": {
+      "matches": 479,
+      "inliers": 305,
+      "residual_px_at_x2": 0.715
+     },
+     "tone_fit": [
+      [
+       1.0012,
+       -2.78
+      ],
+      [
+       1.0055,
+       -0.97
+      ],
+      [
+       1.017,
+       -3.93
+      ]
+     ],
+     "refit": [],
+     "rnd2": {
+      "changed_px": 171820,
+      "changed_outside_px": 0
+     },
+     "L_star": {
+      "mean": 48.6,
+      "p05": 14.5,
+      "p95": 81.6
+     },
+     "pix_gate": {
+      "cards": [
+       "cushions-cj-linen-look-charcoal",
+       "cushions-cj-washed-cotton-frayed",
+       "sofa-cover-cj-cotton-muslin-fringe"
+      ],
+      "runs": 9,
+      "verdict": "no copy",
+      "max_inliers": 9
+     },
+     "note": "the Aegean blue drawn 7% under its 50 cm (left as drawn: a refit tore the set); blue about 1% of the frame",
+     "fix1": {
+      "colours": {
+       "blue": {
+        "words": "linen-look Blue 50 x 50 (photo: a greyer heathered denim)",
+        "photo_hex": "#444B5F",
+        "photo_Lab": [
+         31.9,
+         2.3,
+         -12.6
+        ],
+        "target_in_room": [
+         24.2,
+         2.8,
+         -14.8
+        ],
+        "before": [
+         59.0,
+         -2.7,
+         -10.5
+        ],
+        "dE00_before": 32.1,
+        "px": 15210,
+        "L_shift": -34.8,
+        "hue_shift_deg": 25.0,
+        "chroma_scale": 1.3,
+        "after": [
+         24.5,
+         2.7,
+         -14.0
+        ],
+        "dE00_after": 0.6
+       },
+       "orange": {
+        "words": "washed cotton Earthy Orange 50 x 50 (photo: terracotta)",
+        "photo_hex": "#A65633",
+        "photo_Lab": [
+         45.6,
+         30.1,
+         34.7
+        ],
+        "target_in_room": [
+         37.9,
+         30.5,
+         32.4
+        ],
+        "before": [
+         43.9,
+         21.0,
+         22.6
+        ],
+        "dE00_before": 7.4,
+        "px": 22259,
+        "L_shift": -6.0,
+        "hue_shift_deg": -0.3,
+        "chroma_scale": 1.3,
+        "after": [
+         37.9,
+         27.5,
+         29.2
+        ],
+        "dE00_after": 1.5
+       },
+       "moss": {
+        "words": "washed cotton Moss Green 30 x 50 (photo: khaki olive-brown)",
+        "photo_hex": "#614C2B",
+        "photo_Lab": [
+         33.6,
+         4.3,
+         22.8
+        ],
+        "target_in_room": [
+         25.9,
+         4.7,
+         20.5
+        ],
+        "before": [
+         51.8,
+         0.4,
+         14.0
+        ],
+        "dE00_before": 23.1,
+        "px": 20821,
+        "L_shift": -25.9,
+        "hue_shift_deg": -11.3,
+        "chroma_scale": 1.3,
+        "after": [
+         26.3,
+         4.0,
+         17.8
+        ],
+        "dE00_after": 1.5
+       }
+      },
+      "zone_edge": {
+       "rows": 48,
+       "median_darkening_at_edge_before": 0.0,
+       "step_L_after": 0.32
+      },
+      "fringe": null
+     },
+     "fix6": {
+      "fold": {
+       "px": 5228,
+       "blue_ab": [
+        2.6,
+        -13.8
+       ],
+       "blue_L": 23.7
+      },
+      "blot_px": 496,
+      "stripe": {
+       "L0": 17.9,
+       "ab0": [
+        4.0,
+        16.1
+       ],
+       "px_lit": 7329,
+       "L_p95_before": 52.6,
+       "L_p95_after": 41.4,
+       "G1": 3.5,
+       "knee": 0.3,
+       "a_x0_2_b_x1_25": true
+      },
+      "alpha_px_before": 94226,
+      "alpha_px_after": 98037,
+      "note": "M0MED-F12: code-only re-cut of the fix1 layer (tools/fix6_m0med.py); shadow unchanged (copy of fix1)"
+     }
+    }
+   }
+  }
+ },
+ "wheels_r1": {
+  "date": "2026-12-05",
+  "brief": "briefs/scene-mediterranean-living-room-2026-12-05.md ch. 8",
+  "status": "not QA'd; HD_PUBLIC=0 only (rule 7)",
+  "previous": "manifest.json",
+  "how": "room-wheel method: nano-banana-2 2K in-context edit of the bench crop, registered, tone-fitted, cut in code; RND2 0 outside the slot",
+  "lights": "the cushions are not lamps; the sconces' cones and the pendant glow are the same in every set",
+  "grade": "cut from the finished public stack (display space), as the frame's layers are baked",
+  "jobs": "../../../../../prompts/styles-hero-2026-12-03/jobs.json",
+  "qa_sheet": "../cushions-wheel-m0med.jpg",
+  "studio": "MISSING: the three cushion-set stills (brief ch. 10) failed at the provider (flux-2 provider_error on A r1-r3, B r2-r3, C r1-r3, refunded, 0 tokens; B r1 drew plump pillows, not used). The wheel tiles wait for them; the next run sends them again",
+  "rnd2": {
+   "B": {
+    "changed_px": 185446,
+    "changed_outside_px": 0
+   },
+   "C": {
+    "changed_px": 180104,
+    "changed_outside_px": 0
+   }
+  },
+  "notes": [
+   "the base under the cushions is the relit plate after the trio-ring fix (split_m0med.py FRAME_RING); B and C were re-composed and RND2 re-run on it here",
+   "911182 (set B lumbar) is on condition: no price, stock 2 (brief ch. 8)"
+  ]
+ },
+ "wheels_fix1": {
+  "date": "2026-12-08",
+  "status": "not QA'd; HD_PUBLIC=0 only",
+  "previous": "manifest-wheels-r1.json",
+  "studio": "none: the three flux-2 stills (2026-12-08) failed the unit gate (covers drawn as pillows); the wheel stays off the site until they exist (QA F10)",
+  "rnd2": {
+   "B": {
+    "changed_px": 187486,
+    "changed_outside_px": 0
+   },
+   "C": {
+    "changed_px": 182906,
+    "changed_outside_px": 0
+   }
+  }
+ },
+ "wheels_fix3": {
+  "date": "2026-12-08",
+  "decision": "FB57",
+  "status": "not QA'd; HD_PUBLIC=0 only",
+  "previous": "manifest-wheels-fix1.json (unchanged)",
+  "changed": [
+   "set-A (the default: layer, shadow, products)",
+   "set-B (the floral SKU ...795; its studio still)"
+  ],
+  "rnd2": {
+   "A_vs_fix2_A": {
+    "changed_px": 106755,
+    "changed_outside_px": 0
+   },
+   "B_vs_A": {
+    "changed_px": 176044,
+    "changed_outside_px": 0
+   },
+   "C_vs_A": {
+    "changed_px": 171226,
+    "changed_outside_px": 0
+   },
+   "hide_A": {
+    "changed_px": 157015,
+    "changed_outside_its_region_px": 0
+   },
+   "overlap": "one wheel in the slot: every option replaces the default whole; RND2 0 outside the union of each option's region with the default's"
+  },
+  "studio": {
+   "set-A": "MISSING: failed the unit gate twice (r5 flux-2: thick filled shapes; r6 nano-banana-2: the off-white and the terracotta as thin filled cushions); stopped per the coordinator",
+   "set-B": "assets/renders/wheel-studio/mediterranean/living-room/cushions/set-B-fix3.png (nano-banana-2 on our own B r4 return)",
+   "set-C": "MISSING: not shot (the cap 6,060 reached: 6,050 spent, a still is 250-350)"
+  },
+  "site": "the cushion wheel stays off the site until all three stills exist (QA F10)",
+  "jobs": "../../../../../prompts/styles-hero-2026-12-03/jobs.json",
+  "qa_sheet": "../cushions-wheel-m0med-fix3.jpg"
+ },
+ "wheels_fix4": {
+  "date": "2026-12-09",
+  "decision": "FB58",
+  "status": "not QA'd; HD_PUBLIC=0 only",
+  "previous": "manifest-wheels-fix3.json (unchanged)",
+  "frame_manifest": "manifest-fix4.json (QA M0MED-F11: the right candle plate restored; the cushion rows as fix3)",
+  "changed": [
+   "set-C studio still"
+  ],
+  "studio": {
+   "set-A": "MISSING (r7 failed the unit gate; one attempt, stopped)",
+   "set-B": "assets/renders/wheel-studio/mediterranean/living-room/cushions/set-B-fix3.png",
+   "set-C": "assets/renders/wheel-studio/mediterranean/living-room/cushions/set-C-fix4.png"
+  },
+  "site": "the cushion wheel stays off the site until set A has a still (QA F10)",
+  "qa_sheet": "../cushions-wheel-m0med-fix4.jpg",
+  "jobs": "../../../../../prompts/styles-hero-2026-12-03/jobs.json"
+ },
+ "wheels_fix5": {
+  "date": "2026-12-09",
+  "decision": "FB60",
+  "status": "not QA'd; HD_PUBLIC=0 only",
+  "previous": "manifest-wheels-fix4.json (unchanged)",
+  "frame_manifest": "manifest-fix4.json (unchanged)",
+  "changed": [
+   "set-A studio still"
+  ],
+  "studio": {
+   "set-A": "assets/renders/wheel-studio/mediterranean/living-room/cushions/set-A-fix5.png",
+   "set-B": "assets/renders/wheel-studio/mediterranean/living-room/cushions/set-B-fix3.png",
+   "set-C": "assets/renders/wheel-studio/mediterranean/living-room/cushions/set-C-fix4.png"
+  },
+  "site": "all three sets have a still; the cushion wheel may go to the site after QA (QA F10)",
+  "qa_sheet": "../cushions-wheel-m0med-fix5.jpg",
+  "jobs": "../../../../../prompts/styles-hero-2026-12-03/jobs.json"
+ },
+ "wheels_fix6": {
+  "date": "2026-12-09",
+  "finding": "M0MED-F12",
+  "status": "not QA'd; HD_PUBLIC=0 only",
+  "previous": "manifest-wheels-fix5.json (unchanged except set-C layer and shadow)",
+  "changed": [
+   "set-C in-room layer",
+   "set-C shadow file name"
+  ],
+  "tool": "tools/fix6_m0med.py"
+ }
+}

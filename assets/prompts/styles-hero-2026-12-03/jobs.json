@@ -6,17 +6,20 @@
  "caps_by_style": {
   "japandi": 6040,
   "mediterranean": 7110,
-  "modern-country": 6110
+  "modern-country": 6110,
+  "boho": 5790
  },
  "estimate_by_style": {
   "japandi": 3700,
   "mediterranean": 4260,
-  "modern-country": 4260
+  "modern-country": 4260,
+  "boho": 3940
  },
  "briefs": {
   "japandi": "briefs/scene-japandi-living-room-2026-12-03.md (ch. 12: estimate 3,700, cap 6,040)",
   "mediterranean": "briefs/scene-mediterranean-living-room-2026-12-05.md (ch. 12: estimate 4,260, cap 5,710)",
-  "modern-country": "briefs/scene-modern-country-living-room-2026-12-05.md (ch. 11: estimate 4,260, cap 6,110; ch. 13 addendum 2026-12-09)"
+  "modern-country": "briefs/scene-modern-country-living-room-2026-12-05.md (ch. 11: estimate 4,260, cap 6,110; ch. 13 addendum 2026-12-09)",
+  "boho": "briefs/scene-boho-living-room-2026-12-05.md (ch. 12: estimate 3,940, cap 5,790 within the FB41 row 6,110)"
  },
  "run_allowances": [
   {
@@ -66,6 +69,12 @@
    "style": "mediterranean",
    "who": "the coordinator (FB60: +350 for the set A cushion still; the cap 7,110)",
    "allowance": "fix5: one still for set A, one attempt, the set C method (covers folded into quarters, only items sold with an insert stuffed; no SKU photo as input or reference); a unit-gate failure stops and is reported, no retry; hard stop at 7,110 (360 over the 6,750 spent)"
+  },
+  {
+   "date": "2026-12-09",
+   "style": "boho",
+   "who": "the coordinator (FB41, FB53; room-pipeline stage 1)",
+   "allowance": "M0-B stage 1 only: clay (0), plate P-B and hero H-B, about 1,300; cap 5,790; every call priced first and logged 'sending' before the send, its pid right after; no SKU photo as input or reference"
   }
  ],
  "estimate_tool": "var2_estimate_cost (2026-12-03): nano-banana-2 2K image-to-image 400; (2026-12-04): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250, remove-background 50; (2026-12-05): seedream-5-pro 2K i2i 650, nano-banana-2 2K i2i 400, flux-2 1K t2i 250; (2026-12-08 fix3): nano-banana-2 2K i2i 400, nano-banana-2 1K t2i / i2i 350, flux-2 1K t2i 250, remove-background 50",
@@ -105,7 +114,8 @@
    "3b correction edit (ch. 11 reserve)": 400,
    "5 studio stills": 1200,
    "4 sample slot": 400
-  }
+  },
+  "boho": {}
  },
  "left_of_cap": 7470,
  "jobs": [
@@ -1686,11 +1696,19 @@
    "what": "edit inputs: e1-in (hero crop 762,933-1578,1392 x3.37; sha256 28809503253ff77e) -> 400a465c; e2-in (491,276-2720,1530 x1.23; 601b959b9e93a26f) -> 99cb40d0; e3-in (109,0-1795,948 x1.63; 17f5dffac5a8e95b) -> da6a4ac9; our Mediterranean studio still set-B-fix3 (the floral ...795 covers; 29bd8adae7c03492) -> dfe3cfbe",
    "style": "modern-country",
    "tokens": 0
+  },
+  {
+   "date": "2026-12-09",
+   "call": "var2_estimate_cost + var2_request_upload + PUT x3",
+   "what": "seedream-5-pro 2K i2i priced 650; uploads: fin7 mirrored (ref/fin7-mirrored.png, sha256 1d0e1fafc89bf703) -> af3ae229; our warm-modern studio stills linen-brown waffle gauze (8dbdeb9fa4fb0f5f) -> 43a5e9f7 and pecan muslin throw (d689682ddd1c2f07) -> 3eab8ee9; no supplier image",
+   "style": "boho",
+   "tokens": 0
   }
  ],
  "left_by_style_cap": {
   "japandi": 1140,
   "mediterranean": 10,
-  "modern-country": 1610
+  "modern-country": 1610,
+  "boho": 5790
  }
 }

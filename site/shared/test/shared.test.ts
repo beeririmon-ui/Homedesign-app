@@ -470,8 +470,8 @@ describe('standards and safety (D9)', () => {
 
   it("a certificate without a document (schema 1.2, source: seller-claim) is the seller's claim, never verified (SCH1)", () => {
     const s = publicSafety({ certificates: [{ name: 'CE (seller attribute)', verified: false, source: 'seller-claim' }] })!;
-    expect(s.certificates).toEqual([{ name: 'CE (seller attribute)', url: null, verified: false, seller_claim: true }]);
-    expect(safetyLinesHe(s)).toEqual([{ text: 'CE (seller attribute): טענת המוכר, אין מסמך', href: undefined }]);
+    expect(s.certificates).toEqual([{ name: 'CE', url: null, verified: false, seller_claim: true }]);
+    expect(safetyLinesHe(s)).toEqual([{ text: 'CE: טענת המוכר, אין מסמך', href: undefined }]);
     // the flag alone never makes a document: no url, no "verified"
     expect(publicSafety({ certificates: [{ name: 'CE', verified: true, source: 'seller-claim' }] })!.certificates[0]).toMatchObject({
       verified: false,

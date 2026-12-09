@@ -1,0 +1,78 @@
+{
+  "room": "hall",
+  "style": "nordic",
+  "date": "2026-12-09",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-09; recorded after approval 2, no change)",
+  "approved": "FB63 2026-12-09",
+  "approval": "AP2-NORDIC = yes: 'Approved, 49,515' (owner, 2026-12-09; docs/studio-rules.md FB63; the sheet's question 1). Question 2 (the console lamp): 'Find one with CE' = option (a), a focused sourcing round. Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Sixth in the order (FB21, FB63); H0-N waits for the console lamp. The hall may go earlier only if the owner wants the opening frame early (sheet section 11)",
+  "card_status": "NOT changed (precedent: data/selections/*.japandi.json, FB50; the field is shared by all styles)",
+  "source": "docs/proposals/nordic-rooms-stage1-2026-12-09.md section 6 (6.1 the hall and porch rows; the corridor rows are in corridor.nordic.json; 6.2; 6.3), with sections 0, 1, 8, 9, 11, 12 and 13",
+  "station": "ENT20: the porch, the hall and the corridor count as one station, target 14-16. Its corridor part: data/selections/corridor.nordic.json",
+  "brief": "not yet written (EFF2: compact briefs room by room, in the order)",
+  "bible": "docs/design-bible/nordic.md 1.9.2; FB5, FB6: 'a house people live in'; FB24: the tour in the look of M0-N ('story', Bible 1.9)",
+  "gaps": "data/leads/nordic-rooms-gaps-2026-12-09.json, array styles.nordic; gap_ref is a JSON pointer to the row; card checks as #/card_checks/<i>",
+  "scores": "as in dining-room.nordic.json: score = the sheet's nordic score = card style_scores.nordic (score_src 'sheet'); price_ils null (ה.10); the sheet's ₪ and margin in 'buy'",
+  "buyable_legend": "as in dining-room.nordic.json. 'still': ✓ = a warm-modern studio still of the same SKU; new = the station's new still",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "house_rules": "the sheet, section 1: M0-N's day; the hall and corridor under a milky top light, the sunny living room at the end is the brightest point; lamps 2700K; the flat paper lantern only in the hall and corridor ceilings (the bridge to the kids' rooms); rugs are 'coming soon' placeholders; prints PR1, never from the SKU photo (IMG1)",
+  "frames": ["D0-N", "H0-N"],
+  "camera": "D0-N, the porch and the door, the style's first frame on the site: point D0 (7.40, 8.15, 1.20), yaw 90, u0 0.36, v0 0.48 (registered in warm modern; to register in Nordic); by FB5 and FB6, two cheap concepts first, then a plate. H0-N, the products frame: cameras.H0 (2.877, 9.039, 1.20), yaw 12, u0 0.52, v0 0.46; the view to the sunny living room on the left third, the console vignette on the right third. C0-N is in corridor.nordic.json. Architecture: outside, white-painted vertical cladding, a solid oak door with a narrow glass strip, one birch and its shadow, snow (FB6); the hall, an oak portal to the living room and a milky roof light over the bench ('the bone'), white panelled doors, no mirror. The sheet, section 6.3",
+  "sample_slot": "bench-throw",
+  "hero_render": {"blocked_by": ["table-lamp"], "rule": "the sheet, section 8: the house's one hero-blocking gap; without the low lit lamp the console vignette on H0-N's right third is dark"},
+  "owner_answer": "FB63, question 2: 'Find one with CE'. A focused CJ sourcing round for a ceramic or oak base with a linen or paper shade, 45-55, CE, at a market price (gaps row 0). The fallback table-lamp-cj-white-teardrop-fabric-cone-25x45 (6.5, no CE) is NOT taken",
+  "fb63": {
+    "spend": "SPEND2-NORDIC: the house cap 49,515, room by room; a report at the end of each room; an overrun goes back to the owner (FB37). This station, porch, hall and corridor (sheet section 11, row 6): D0-N, 2 concepts (750), a plate and an edit (1,050); H0-N, a plate, a hero and 2 edits (2,100); C0-N, a plate and a hero (1,300); the bench throw in 2 edits (800): 6,000; 9 new stills (the wall lamp, the tray, the vessel, the pegs, the cushion, the white throw, the umbrella stand, the lantern pair, the console lamp): 2,880; forecast 8,880, cap 11,100"
+  },
+  "counts": "14 rows in the hall and porch: 1 full (bench-throw), 4 with 2 options (key-tray, console-vessel, wall-hooks, bench-cushion), 4 single (wall-sconce, basket, umbrella-stand, ceiling-light), 1 internal (framed-art), 4 empty (table-lamp, storage-boxes, door-mat, exterior-wall-light)",
+  "density": "the sheet, for the whole station: 9 sold (8 in the hall, 1 in the corridor), plus two internal prints and the placeholder; under ENT20's 14-16, the gaps in the file",
+  "to_register": "after approval 3: the porch of D0-N, the white casements and panelled doors, the camera D0-N in Nordic (sheet section 12)",
+  "slots": {
+    "table-lamp": {"where": "the console", "buyable": "none", "blocks_hero": true, "picks": [], "gap": "EMPTY, THE BLOCKING GAP: a ceramic or light-oak base, a linen or paper shade in warm white, height 45-55, CE (FB63: 'Find one with CE')", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/0"},
+    "wall-sconce": {"where": "above the bench", "buyable": "conditional", "condition": "CE", "picks": [
+      {"card_id": "wall-sconce-cj-white-fabric-cube-15-hall", "score": 7.0, "score_src": "sheet", "buy": "conditional: CE (₪279 a pair, through the work card)", "price_ils": null, "still": "new", "why": "DEFAULT: a white fabric cube 15, hardwired"}
+    ], "gap": "a second option", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/1"},
+    "key-tray": {"axis": "shape", "where": "the console, empty", "buyable": "to-price", "picks": [
+      {"card_id": "key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: a travertine tray"},
+      {"card_id": "key-tray-aliexpress-travertine-marble-jewelry-holder-099989", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "a travertine holder"}
+    ], "note": "the walnut tray (5.5) is out", "gap": "a third option (not named in the sheet)"},
+    "console-vessel": {"buyable": "yes", "picks": [
+      {"card_id": "vase-cj-french-matte-white-35", "score": 7.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "new", "why": "DEFAULT: a French matte white vase 35 with dried eucalyptus stems (filler)"},
+      {"card_id": "console-vessel-aliexpress-ceramic-wabi-sabi-vase-906575", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "a wabi-sabi ceramic vase"}
+    ], "filler": "dried eucalyptus stems (the sage carrier)", "gap": "a third option (not named in the sheet)"},
+    "framed-art": {"where": "above the console", "buyable": "internal", "picks": [
+      {"card_id": "framed-art-cj-taupe-block-black-line-30x40", "score": 7.5, "score_src": "sheet", "buy": "internal (PR1)", "price_ils": null, "why": "DEFAULT: a taupe block with a black line 30 x 40; in public the frame with an empty field"}
+    ], "gap": "PR1"},
+    "wall-hooks": {"where": "empty pegs", "buyable": "yes", "picks": [
+      {"card_id": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4", "score": 7.0, "score_src": "sheet", "buy": "yes (₪59)", "price_ils": null, "still": "new", "why": "DEFAULT: four raw-wood cylinder pegs"},
+      {"card_id": "wall-hooks-aliexpress-pine-oval-pegs-4pcs", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "four pine oval pegs"}
+    ], "note": "the brass rail (7.0) is out: brass only in candle holders and a floor lamp", "gap": "a third option (not named in the sheet)"},
+    "bench-cushion": {"axis": "thickness and colour", "buyable": "to-price", "picks": [
+      {"card_id": "bench-cushion-aliexpress-linen-look-box-cushion-110x35x5", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: a box cushion 110 x 35 x 5 on the 120 bench"},
+      {"card_id": "bench-cushion-aliexpress-linen-look-flat-cushion-110x35x3", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "a flat cushion 110 x 35 x 3"}
+    ], "gap": "a third option (not named in the sheet)"},
+    "bench-throw": {"axis": "texture and colour", "sample_slot": true, "buyable": "yes", "picks": [
+      {"card_id": "bench-throw-cj-cotton-waffle-blanket-150x200", "option": {"color": "white"}, "score": 8.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "new", "why": "DEFAULT: a white cotton waffle blanket"},
+      {"card_id": "sofa-cover-cj-cotton-muslin-fringe", "score": 8.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "the fringed cotton muslin"},
+      {"card_id": "throw-cj-cotton-linen-light-gray-200x230", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "cotton-linen in light grey"}
+    ], "gap": "none"},
+    "basket": {"where": "under the bench", "buyable": "to-price", "picks": [
+      {"card_id": "basket-cj-jute-cotton-rope-cylinder-30-hall", "option": {"color": "cream"}, "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓ (the work card)", "why": "DEFAULT: a jute-cotton rope cylinder 30 in cream"}
+    ], "gap": "more options (not named in the sheet)"},
+    "umbrella-stand": {"buyable": "to-price", "picks": [
+      {"card_id": "umbrella-stand-cj-solid-wood-umbrella-bucket-hex-19x49", "option": {"wood": "paulownia"}, "score": 7.0, "score_src": "sheet", "buy": "to price; verify the paulownia SKU", "price_ils": null, "still": "new", "why": "DEFAULT: a hexagonal solid-wood bucket 19 x 49 in paulownia, an umbrella as filler"}
+    ], "card_check": "data/leads/nordic-rooms-gaps-2026-12-09.json#/card_checks/2", "gap": "more options (not named in the sheet)"},
+    "ceiling-light": {"where": "seen only from C0-N", "layer": false, "buyable": "conditional", "condition": "the certified E27 kit", "picks": [
+      {"card_id": "ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40", "score": 8.5, "score_src": "sheet", "buy": "conditional: an E27 kit (₪169)", "price_ils": null, "why": "DEFAULT: a flat oval paper lantern 40; catalogue, no layer"}
+    ], "gap": "none"},
+    "storage-boxes": {"buyable": "none", "picks": [], "gap": "EMPTY", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/13"},
+    "door-mat": {"buyable": "none", "picks": [], "gap": "EMPTY: the IKEA mats are out (FB59)", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/13"},
+    "exterior-wall-light": {"buyable": "none", "picks": [], "gap": "EMPTY: the best outdoor lamp is 6.5", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/13"}
+  },
+  "fixed": "plan B, not sold: the bench and the console in oak",
+  "accent_carriers": {
+    "charcoal": "a KNOWN SHORTFALL in the public frame: the station's charcoal carriers are the gallery and the print above the console, both internal (PR1); the door handles are brass (shell). Until PR1 or a buyable charcoal item (a black iron tray or umbrella stand: a gap)",
+    "sage": "the stems in the vessel (filler, dried eucalyptus) and the plants outside",
+    "oak": "the bench, the console, the pegs, the umbrella stand"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "room": "bath",
+  "style": "nordic",
+  "date": "2026-12-09",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-09; recorded after approval 2, no change)",
+  "approved": "FB63 2026-12-09",
+  "approval": "AP2-NORDIC = yes: 'Approved, 49,515' (owner, 2026-12-09; docs/studio-rules.md FB63; the sheet's question 1). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Last in the order (FB50, FB63), until a buyable IP44 lamp exists. Gap sourcing per the gaps file",
+  "card_status": "NOT changed (precedent: data/selections/*.japandi.json, FB50; the field is shared by all styles)",
+  "source": "docs/proposals/nordic-rooms-stage1-2026-12-09.md section 7 (7.1 picks, 7.2 accent carriers, 7.3 scene brief), with sections 0, 1, 8 and 11",
+  "brief": "not yet written (EFF2: compact briefs room by room, in the order)",
+  "bible": "docs/design-bible/nordic.md 1.9.2 (the bath chapter; the shower white-balance exception); FB24: the tour in the look of M0-N ('story', Bible 1.9)",
+  "gaps": "data/leads/nordic-rooms-gaps-2026-12-09.json, array styles.nordic; gap_ref is a JSON pointer to the row",
+  "scores": "as in dining-room.nordic.json: score = the sheet's nordic score = card style_scores.nordic (score_src 'sheet'); price_ils null (ה.10); the sheet's ₪ and margin in 'buy'",
+  "buyable_legend": "as in dining-room.nordic.json. 'still': ✓ = a warm-modern studio still of the same SKU; recolour = in code; new = the room's new still",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "house_rules": "the sheet, section 1: M0-N's day; this room has no sun (front -Y): sky light through the fluted window; white balance 4,000 K +-200 (the Bible's shower exception); bath lighting IP44 and CE, opal glass, matte ceramic or plaster, no fabric or paper",
+  "frames": ["B1-N", "B2-N"],
+  "camera": "point CB (3.80, 13.20, 1.15), 24 mm, u0 0.52, v0 0.46; B1-N yaw -22, B2-N yaw -57. Architecture: 'limestone and fluted light': honed oat limestone on the shower walls, its floor and the ledge; washable mineral paint on the other walls; matte black details; one oak vanity and the U6 mirror (it reflects only the empty north wall); the fluted window. Hero (B1-N): the linen curtain gathered in the L corner on the right third, against the stone and the niche, in the soft sky light; B2-N: the mirror and the vanity between the two lit lamps. The sheet, section 7.3",
+  "sample_slot": "vanity-vase",
+  "fb63": {
+    "spend": "SPEND2-NORDIC: the house cap 49,515, room by room; a report at the end of each room; an overrun goes back to the owner (FB37). This room (sheet section 11, row 7): B1-N and B2-N, 2 plates and 2 heroes, 4 edits, the vanity vase in 2 edits: 5,000; 4 new stills (the lamps, the brush, the soap, the basket): 1,280; forecast 6,280, cap 7,850"
+  },
+  "counts": "20 rows: 1 full (shower-curtain), 5 with 2 options (candle, bath-towels, soap-dispenser, vanity-vase, towel-ring + hand-towel), 8 single, 1 catalogue-only (ceiling-light), 5 empty (shower-stool, towel-ladder, bin, floor-planter, ledge-planter)",
+  "density": "the sheet: 15 sold",
+  "slots": {
+    "shower-curtain": {"role": "B1-N's hero", "axis": "opacity and slub", "buyable": "to-price", "picks": [
+      {"card_id": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: a linen-blend slub panel 200 x 270, gathered in the L corner"},
+      {"card_id": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "a beige flax sheer 200 x 270"},
+      {"card_id": "shower-curtain-aliexpress-cotton-linen-look-panel-200x250", "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "a cotton-linen look panel 200 x 250"}
+    ], "note": "option 3 at 250: borderline (the ceiling rail at 2.70), in the clay", "gap": "none"},
+    "vanity-sconces": {"role": "a pair in B2-N, plus one wall-sconce in B1-N", "buyable": "conditional", "condition": "IP44 and CE", "picks": [
+      {"card_id": "vanity-sconces-cj-fluted-resin-updown-white", "score": 7.5, "score_src": "sheet", "buy": "conditional: IP44 and CE (₪259 a pair)", "price_ils": null, "still": "new", "why": "DEFAULT: a fluted white up-down 'matte plaster', beside the fluted window"}
+    ], "note": "THE FB50 GAP. The stone 430468 (7.0) is out: not in the bath's lighting materials", "gap": "a buyable IP44 lamp", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/2"},
+    "shower-dispensers": {"buyable": "yes", "picks": [
+      {"card_id": "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle", "score": 7.5, "score_src": "sheet", "buy": "yes (₪149)", "price_ils": null, "still": "✓", "why": "DEFAULT: sand ribbed ceramic pumps on the ledge"}
+    ], "gap": "more options (not named in the sheet)"},
+    "bath-mat": {"buyable": "yes", "picks": [
+      {"card_id": "bath-mat-cj-tufted-cotton-frame-beige-40x60", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓ (three colours)", "why": "DEFAULT: a tufted cotton frame mat 40 x 60 in beige"}
+    ], "gap": "more options (not named in the sheet)"},
+    "toilet-paper-stand": {"buyable": "to-price", "picks": [
+      {"card_id": "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with", "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: a matte black freestanding stand"}
+    ], "gap": "more options (not named in the sheet)"},
+    "toilet-brush": {"buyable": "to-price", "picks": [
+      {"card_id": "toilet-brush-aliexpress-matte-black-steel-cylinder-245996", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: a matte black steel cylinder, the stand's family"}
+    ], "gap": "more options (not named in the sheet)"},
+    "candle": {"where": "the ledge", "buyable": "yes", "picks": [
+      {"card_id": "candle-cj-ribbed-matte-ceramic-candle-cup-9", "score": 8.0, "score_src": "sheet", "buy": "yes (₪69, 40.4%)", "price_ils": null, "still": "✓", "why": "DEFAULT: a ribbed matte ceramic candle cup 9, unlit"},
+      {"card_id": "candle-cj-matte-footed-ceramic-cup-12", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "a matte footed ceramic cup 12"}
+    ], "gap": "a third option (not named in the sheet)"},
+    "reed-diffuser": {"where": "the ledge", "buyable": "yes", "picks": [
+      {"card_id": "reed-diffuser-cj-travertine-look-bamboo-lid-milktea", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT: a travertine-look diffuser with a bamboo lid"}
+    ], "gap": "more options (not named in the sheet)"},
+    "bath-towels": {"where": "on a wall bar (the ladder is a gap)", "buyable": "yes", "picks": [
+      {"card_id": "bath-towels-cj-waffle-cotton-milky-white-70x140", "score": 8.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT: milky white waffle cotton 70 x 140"},
+      {"card_id": "bath-towels-cj-cotton-waffle-white", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "why": "cotton waffle in white"}
+    ], "gap": "a third option (not named in the sheet)"},
+    "soap-dispenser": {"buyable": "yes", "picks": [
+      {"card_id": "soap-dispenser-cj-matte-ceramic-cream-black-pump", "score": 7.0, "score_src": "sheet", "buy": "yes (₪69)", "price_ils": null, "still": "new", "why": "DEFAULT: matte cream ceramic with a black pump"},
+      {"card_id": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "the kitchen's sink set, so not the default here"}
+    ], "gap": "a third option (not named in the sheet)"},
+    "toothbrush-cup": {"buyable": "yes", "picks": [
+      {"card_id": "toothbrush-cup-cj-silver-travertine-cup", "score": 8.0, "score_src": "sheet", "buy": "yes (₪149)", "price_ils": null, "still": "✓", "why": "DEFAULT: a honed silver travertine cup, a small stone item"}
+    ], "gap": "more options (not named in the sheet)"},
+    "vanity-vase": {"axis": "colour", "sample_slot": true, "buyable": "to-price", "picks": [
+      {"card_id": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series", "score": 8.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: a sand-oat bud vase with one green branch (filler)"},
+      {"card_id": "vanity-vase-cj-matte-black-pottery-bud-vase-10", "score": 7.0, "score_src": "sheet", "buy": "yes (₪49)", "price_ils": null, "still": "✓", "why": "a matte black pottery bud vase 10 (adds charcoal)"}
+    ], "note": "both stills exist (0)", "gap": "a third option (not named in the sheet)"},
+    "towel-ring": {"role": "a ring with a hand towel (2 products)", "buyable": "yes", "picks": [
+      {"set_id": "A", "items": ["towel-ring-aliexpress-1-2pcs-bathroom-towel-842335", "hand-towel-aliexpress-pure-linen-towel-38x55"], "item_options": [null, {"color": "linen"}], "item_scores": [8.0, 7.5], "buy": "yes + yes", "price_ils": null, "still": "✓ ✓ (the towel by recolour)", "why": "DEFAULT: the ring with a pure linen hand towel in linen"},
+      {"set_id": "B", "items": ["towel-ring-cj-matte-black-aluminium-ring-16"], "item_scores": [7.0], "buy": "to price", "price_ils": null, "why": "a matte black aluminium ring 16"}
+    ], "gap": "a third option (not named in the sheet)"},
+    "storage-basket": {"where": "the vanity's shelf", "buyable": "to-price", "picks": [
+      {"card_id": "storage-basket-cj-cotton-rope-basket-43x33x19", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: a cotton rope basket 43 x 33 x 19"}
+    ], "gap": "more options (not named in the sheet)"},
+    "ceiling-light": {"where": "only in the transition", "layer": false, "buyable": "conditional", "condition": "IP44", "picks": [
+      {"card_id": "ceiling-light-cj-opal-glass-drum-flush-32", "score": 7.5, "score_src": "sheet", "buy": "conditional: IP44", "price_ils": null, "why": "DEFAULT: an opal glass drum 32, flush; no layer"}
+    ], "gap": "IP44"},
+    "shower-stool": {"buyable": "none", "picks": [], "gap": "EMPTY: the IKEA stool is out (FB59); fixed (plan B) until found", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/14"},
+    "towel-ladder": {"buyable": "none", "picks": [], "gap": "EMPTY", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/14"},
+    "bin": {"buyable": "none", "picks": [], "gap": "EMPTY: the walnut bin (5.0) is out", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/14"},
+    "floor-planter": {"buyable": "none", "picks": [], "gap": "EMPTY", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/14"},
+    "ledge-planter": {"buyable": "none", "picks": [], "gap": "EMPTY", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/14"}
+  },
+  "fixed": "plan B or shell, not sold: the oak vanity with limestone, and the U6 mirror",
+  "accent_carriers": {
+    "charcoal": "all the black accessories (the stand, the brush, the taps, the rail), plus the black bud vase in option 2",
+    "sage": "the branch in the bud vase (filler); a pot is a gap",
+    "oak_and_limestone": "the vanity, the ledge, the floor and the walls (shell)"
+  }
+}

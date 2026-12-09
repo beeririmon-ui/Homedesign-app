@@ -1,0 +1,78 @@
+{
+  "room": "work",
+  "style": "nordic",
+  "date": "2026-12-09",
+  "author": "master-designer (picks: the stage-1 sheet of 2026-12-09; recorded after approval 2, no change)",
+  "approved": "FB63 2026-12-09",
+  "approval": "AP2-NORDIC = yes: 'Approved, 49,515' (owner, 2026-12-09; docs/studio-rules.md FB63; the sheet's question 1). Recorded as written in the sheet: no slot or option added, removed or reordered",
+  "status": "approved (approval 2). Fifth in the order (FB21, FB63). Gap sourcing per the gaps file",
+  "card_status": "NOT changed (precedent: data/selections/*.japandi.json, FB50; the field is shared by all styles)",
+  "source": "docs/proposals/nordic-rooms-stage1-2026-12-09.md section 5 (5.1 picks, 5.2 accent carriers, 5.3 scene brief), with sections 0, 1, 8, 11 and 12",
+  "brief": "not yet written (EFF2: compact briefs room by room, in the order)",
+  "bible": "docs/design-bible/nordic.md 1.9.2; FB24: the tour in the look of M0-N ('story', Bible 1.9)",
+  "gaps": "data/leads/nordic-rooms-gaps-2026-12-09.json, array styles.nordic; gap_ref is a JSON pointer to the row",
+  "scores": "as in dining-room.nordic.json: score = the sheet's nordic score = card style_scores.nordic (score_src 'sheet'); price_ils null (ה.10); the sheet's ₪ and margin in 'buy'",
+  "buyable_legend": "as in dining-room.nordic.json. 'still': ✓ = a warm-modern studio still of the same SKU; new = the room's new still; M0-N = shot once in M0-N's batch and reused at 0",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "house_rules": "the sheet, section 1: M0-N's day (15 February, 13:00); this room has sun (front -X); lamps 2700K; the house curtain family; rugs are 'coming soon' placeholders; prints PR1, never from the SKU photo (IMG1)",
+  "frames": ["W0-N"],
+  "camera": "W0-N at (-0.825, 9.85, 1.10), yaw 0, 24 mm, u0 0.50, v0 0.46; symmetric, the desk in the centre. Architecture: a built-in oak desk and shelf in the east wall ('the bone'), warm-white plaster above with the print in the centre; the window in the left wall, cut at the margin (u 0-0.136). Hero: one sharp sun stripe crosses the oak desk on a diagonal, the small desk lamp lit beside it. Lit: the desk lamp and the wall lamp (2 of 3; the pendant is a gap). The sheet, section 5.3",
+  "sample_slot": "chair-throw",
+  "fb63": {
+    "spend": "SPEND2-NORDIC: the house cap 49,515, room by room; a report at the end of each room; an overrun goes back to the owner (FB37). This room (sheet section 11, row 5): a plate and a hero, 3 edits, the chair throw in 2 edits (all three stills exist): 3,300; 2 new stills (the desk lamp, the wall lamp): 640; forecast 3,940, cap 4,925"
+  },
+  "counts": "16 rows: 2 full (chair-throw, curtains), 1 with 2 options (basket), 7 single, 1 internal (framed-art, 2 options), 1 placeholder (rug), 4 empty (pendant, waste-basket, shelf-boxes, planter)",
+  "density": "the sheet: 10 sold, plus the internal print and the placeholder",
+  "slots": {
+    "desk-lamp": {"buyable": "to-price", "picks": [
+      {"card_id": "desk-lamp-aliexpress-solid-wood-table-lamp-045552", "score": 6.5, "score_src": "sheet", "buy": "to price (CE ✓)", "price_ils": null, "still": "new", "why": "DEFAULT: a small solid-wood table lamp"}
+    ], "exception": "below 7, with a reason (sheet 1 and 5.1): the only lamp with CE at desk height; without it only the wall lamp is lit. Fox Home and IKEA (7.0) are out by FB59", "gap": "a desk lamp at 7", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/7"},
+    "wall-sconce": {"where": "by the window", "buyable": "conditional", "condition": "CE", "picks": [
+      {"card_id": "wall-sconce-cj-black-swing-arm-fabric", "score": 7.0, "score_src": "sheet", "buy": "conditional: CE (₪519)", "price_ils": null, "still": "new", "why": "DEFAULT: a black arm with a linen shade, a plug and a short cable to the socket (ג.6)"}
+    ], "gap": "CE", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/1"},
+    "pendant": {"buyable": "none", "picks": [], "gap": "EMPTY: no pendant up to 28 at 7", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/6"},
+    "desk-tray": {"buyable": "yes", "picks": [
+      {"card_id": "desk-tray-cj-travertine-organic-tray-24", "score": 7.5, "score_src": "sheet", "buy": "yes (the same SKU as pool-cj-travertine-organic-tray-24)", "price_ils": null, "still": "✓ (vanity-tray)", "why": "DEFAULT: an organic travertine tray 24"}
+    ], "note": "the acacia trays (5.0) are out", "gap": "more options (not named in the sheet)"},
+    "desk-organizer": {"buyable": "to-price", "picks": [
+      {"card_id": "desk-organizer-cj-cave-stone-pen-cup-8x11", "option": {"color": "speckled white"}, "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: a speckled white stone-look pen cup 8 x 11"}
+    ], "note": "with the tray: two stone items on the desk, the limit", "gap": "more options (not named in the sheet)"},
+    "bookends": {"buyable": "to-price", "picks": [
+      {"card_id": "bookends-aliexpress-solid-beech-arch-bookends-with-black-steel", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: solid beech arches on black steel: light wood and charcoal in one item"}
+    ], "note": "step 0: the beech at S 55 or less", "gap": "more options (not named in the sheet)"},
+    "basket": {"where": "under the desk", "axis": "colour", "buyable": "to-price", "picks": [
+      {"card_id": "basket-cj-jute-cotton-rope-cylinder-30-work", "option": {"color": "cream"}, "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: a jute-cotton rope cylinder 30 in cream"},
+      {"card_id": "basket-cj-two-tone-rope-jute-white-30", "score": 7.0, "score_src": "sheet", "buy": "yes (₪89, FB59)", "price_ils": null, "still": "✓", "why": "a two-tone rope basket 30"}
+    ], "gap": "a third option (not named in the sheet)"},
+    "magazine-holder": {"buyable": "yes", "picks": [
+      {"card_id": "magazine-holder-cj-felt-log-basket", "score": 7.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "M0-N", "why": "DEFAULT: the charcoal felt holder; the public charcoal carrier"}
+    ], "note": "a marked repeat of the living room", "gap": "more options (not named in the sheet)"},
+    "chair-throw": {"axis": "texture", "sample_slot": true, "buyable": "yes", "picks": [
+      {"card_id": "chair-throw-cj-cotton-linen-light-gray-200x230", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT: cotton-linen in light grey, folded straight over the chair back"},
+      {"card_id": "throw-cj-waffle-blanket-200x230-beige", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "a waffle blanket in beige"},
+      {"card_id": "sofa-cover-cj-cotton-muslin-fringe", "score": 8.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "the fringed cotton muslin"}
+    ], "gap": "none"},
+    "shelf-vase": {"buyable": "yes", "picks": [
+      {"card_id": "vase-cj-coarse-sand-white-tall", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓ (shelf-vase)", "why": "DEFAULT: a coarse sand white tall vase on the built-in shelf"}
+    ], "gap": "more options (not named in the sheet)"},
+    "curtains": {"axis": "the house family", "buyable": "yes", "picks": [
+      {"card_id": "curtains-aliexpress-linen-blend-s-fold-180502", "score": 8.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT: linen blend in S-folds"},
+      {"card_id": "curtains-cj-japanese-linen-half-shade", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "why": "the family"},
+      {"card_id": "curtains-aliexpress-cotton-linen-curtain-look-902882", "score": 8.0, "score_src": "sheet", "buy": "yes", "price_ils": null, "why": "the family"}
+    ], "card_check": "data/leads/nordic-rooms-gaps-2026-12-09.json#/card_checks/5", "gap": "none"},
+    "framed-art": {"where": "centred above the desk", "buyable": "internal", "picks": [
+      {"card_id": "framed-art-aliexpress-vintage-sketch-885707-work", "score": 7.5, "score_src": "sheet", "buy": "internal (PR1)", "price_ils": null, "why": "DEFAULT: a vintage sketch; in public the frame with an empty field"},
+      {"card_id": "framed-art-aliexpress-beige-reed-hills-919941-work", "score": 7.0, "score_src": "sheet", "buy": "internal (PR1)", "price_ils": null, "why": "beige reed hills"}
+    ], "gap": "PR1"},
+    "rug": {"buyable": "coming-soon", "picks": [], "placeholder": {"spec": "the house rug spec (section 1)", "sku": null}, "gap": "none: a placeholder (FB43)"},
+    "waste-basket": {"buyable": "none", "picks": [], "gap": "EMPTY: the kraft bin (6.5) reads too dark", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/8"},
+    "shelf-boxes": {"buyable": "none", "picks": [], "gap": "EMPTY: lead shelf-boxes-cj-felt-storage-bin-30x24-pair (mist grey felt, unscored, unpriced)", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/8"},
+    "planter": {"buyable": "none", "picks": [], "gap": "EMPTY: a matte ceramic pot with a plant (the room's sage)", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/8"}
+  },
+  "fixed": "plan B, not sold: the built-in oak desk and shelf, and the chair",
+  "accent_carriers": {
+    "charcoal": "the felt holder, the bookends' black legs and the black arm",
+    "sage": "no product: a gap (a pot with a plant)",
+    "oak": "the built-in desk and shelf, the bookends, the chair"
+  }
+}

@@ -377,6 +377,15 @@ export class DhashCache {
     }
     return Object.fromEntries(want.map((v) => [v, this.map.get(key(v)) ?? null]));
   }
+  /**
+   * MOCK23 (S17 R6): the variants of a picture made from another one (an original at a smaller width), keyed by the
+   * source's sha256 and how it was made; the picture is made only when a variant is missing
+   */
+  async derived(key: string, make: () => Promise<Buffer>, want: readonly Variant[]): Promise<Partial<Record<Variant, Fingerprint | null>>> {
+    const k = (v: Variant) => (v === 'plain' ? key : `${key}:${v}:${TRIM_VERSION}`);
+    if (want.some((v) => !this.map.has(k(v)))) return this.variants(await make(), key, want);
+    return Object.fromEntries(want.map((v) => [v, this.map.get(k(v)) ?? null]));
+  }
   save(): void {
     if (!this.file || !this.dirty) return;
     mkdirSync(dirname(this.file), { recursive: true });
@@ -484,6 +493,9 @@ export type SupplierSet = {
   };
 };
 
+/** MOCK23: the smaller widths the story makes of a supplier picture (make-story.ts), fingerprinted from the original too */
+const DERIVED_WIDTHS = [160, 480] as const;
+
 const RASTER = new Set(['.webp', '.avif', '.jpg', '.jpeg', '.png', '.gif', '.bmp', '.tif', '.tiff', '.bin']);
 
 /**
@@ -524,15 +536,16 @@ export async function supplierSet(o: { site: string; ledgers: Ledger[]; cacheDir
   }
   const pixels: SupplierPicture[] = [];
   let pictures = 0;
-  const add = async (buf: Buffer, sha: string, p: { picture: string; product: string; rights: Rights | 'unknown'; file: string }) => {
-    const v = await o.dhashes.variants(buf, sha, VARIANTS);
+  type Where = { picture: string; product: string; rights: Rights | 'unknown'; file: string };
+  const push = (v: Partial<Record<Variant, Fingerprint | null>>, p: Where, count = true) => {
     if (!v.plain) return;
-    pictures++;
+    if (count) pictures++;
     for (const k of VARIANTS) {
       const f = v[k];
       if (f) pixels.push({ ...p, ...prepare(f), variant: k });
     }
   };
+  const add = async (buf: Buffer, sha: string, p: Where) => push(await o.dhashes.variants(buf, sha, VARIANTS), p);
   for (const e of largest.values()) {
     const path = join(o.site, e.file);
     if (!existsSync(path)) continue;
@@ -541,7 +554,19 @@ export async function supplierSet(o: { site: string; ledgers: Ledger[]; cacheDir
   for (const c of cacheRows) {
     const what = bySha.get(c.sha)!;
     if (shipsPublicly(what.rights as Rights)) continue;
-    await add(c.buf, c.sha, { picture: c.file, product: what.product, rights: what.rights, file: c.file });
+    const where = { picture: c.file, product: what.product, rights: what.rights, file: c.file };
+    await add(c.buf, c.sha, where);
+    // MOCK23 (S17 R6): a finely textured picture's dHash drifts with its width (the braided rug: 40 at its own width,
+    // over the threshold at 480 and 160), and a held card has no shop copy to compare with; so the original is also
+    // fingerprinted at the story's smaller widths, the way the story makes them (same picture, not counted again)
+    let width = 0;
+    try {
+      width = (await sharp(c.buf).metadata()).width ?? 0;
+    } catch {
+      continue;
+    }
+    for (const w of DERIVED_WIDTHS)
+      if (width > w) push(await o.dhashes.derived(`${c.sha}@w${w}`, () => sharp(c.buf).resize({ width: w }).webp({ quality: 78 }).toBuffer(), VARIANTS), where, false);
   }
   return {
     bySha,

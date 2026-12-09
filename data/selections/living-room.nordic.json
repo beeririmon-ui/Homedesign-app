@@ -1,0 +1,96 @@
+{
+  "room": "living-room",
+  "style": "nordic",
+  "date": "2026-12-09",
+  "author": "master-designer (picks: M0-N's rendered layers, assets/renders/living-room/nordic/m0n-hero-2026-11-27/layers/manifest-v2.json, with the changes of the stage-1 sheet's section 10; recorded after approval 2)",
+  "approved": "FB63 2026-12-09",
+  "approval": "AP2 for M0-N's products = yes, inside the sheet's question 1 ('Approved, 4,300' for M0-N to the tour; owner, 2026-12-09; docs/studio-rules.md FB63). The display frame was approved earlier (FB35). Recorded as the layers plus section 10: the floor lamp swapped, the cushion wheel's sets B and C added, nothing else changed",
+  "status": "approved (approval 2). M0-N goes first and reaches approval 3 before the house rooms (FB63). Not QA'd yet; HD_PUBLIC=0 only",
+  "card_status": "NOT changed (precedent: data/selections/*.japandi.json, FB50; the field is shared by all styles)",
+  "source": "docs/proposals/nordic-rooms-stage1-2026-12-09.md section 10 (rows 1-9), with section 1; the layer list of manifest-v2.json",
+  "brief": "briefs/scene-nordic-m0n-tour-2026-12-09.md",
+  "bible": "docs/design-bible/nordic.md 1.9.2; FB24: the magazine-frame look; FB35: the display frame approved",
+  "gaps": "data/leads/nordic-rooms-gaps-2026-12-09.json, array styles.nordic, row 15 (coffee table and floor lamp); card checks as #/card_checks/<i>",
+  "scores": "score = card style_scores.nordic (2026-10-11 to 2026-12-09; score_src 'card'). No retail price is approved (rule ה.10): price_ils null",
+  "buyable_legend": "as in dining-room.nordic.json: yes = a price row in data/economics/products.json that does not lose; to-price = 'not yet for sale' until priced (FB56); conditional = one open condition, named; not-yet = 'not yet for sale' for a named reason; internal = PR1; coming-soon = shown as a placeholder (FB43). 'still': ✓ = a warm-modern studio still of the same SKU; m0n = one of the 7 new stills of section 10, row 7 (reused at 0 in the master and work rooms)",
+  "rule_variants": "every variant combines with every variant of every other slot; the first is the default and the defaults together are the strongest scene",
+  "frames": ["M0-N"],
+  "camera": "M0-N as rendered and approved (FB35): loc (0.60, 5.35, 1.00), yaw 8.0, 28 mm, u0 0.50, v0 0.50, canvas 2720 x 1530; base plate-PN-v2.png. Unchanged",
+  "sample_slot": "cushions",
+  "fb63": {
+    "spend": "M0-N to the tour: forecast 3,440, cap 4,300 (FB63); 3,050 of it already free in NRD1. Section 10: the floor-lamp edit with its new light layer (400); the cushion sets B and C, one in-context edit each (800); 7 new stills x 320 (2,240); the rest in code (0). The coffee-table swap (720: an edit and a still) is NOT in this cap: it waits for our own table (FB59) and goes back to the owner"
+  },
+  "counts": "19 layer slots (the cushions are a set of 3), 21 products; the sheet's count of 20 excludes the internal print",
+  "density": "on sale now (yes): 14 products; conditional on CE: 2 (the pendant, the stone sconces); to price: 1 (the floor lamp); not yet: 2 (the table, the pouf); coming soon: 1 (the rug); internal: 1 (the triptych)",
+  "slots": {
+    "curtains": {"axis": "the house family", "buyable": "yes", "picks": [
+      {"card_id": "curtains-cj-japanese-linen-half-shade", "option": {"color": "Linen", "size": "200 x 260"}, "score": 7.5, "score_src": "card", "buy": "yes, subject to the local photo check", "price_ils": null, "still": "m0n", "why": "DEFAULT, as rendered: the Japanese linen half-shade"},
+      {"card_id": "curtains-aliexpress-linen-blend-s-fold-180502", "score": 8.0, "score_src": "card", "buy": "yes", "price_ils": null, "still": "✓", "why": "the house family"},
+      {"card_id": "curtains-aliexpress-cotton-linen-curtain-look-902882", "score": 8.0, "score_src": "card", "buy": "yes", "price_ils": null, "why": "the house family"}
+    ], "card_check": "data/leads/nordic-rooms-gaps-2026-12-09.json#/card_checks/5", "gap": "none"},
+    "framed-art": {"buyable": "internal", "picks": [
+      {"card_id": "framed-art-cj-morandi-triptych-sage", "option": {"style": "D", "size": "3 x 50 x 70, gap 6"}, "score": 6.5, "score_src": "card", "buy": "internal (PR1)", "price_ils": null, "why": "DEFAULT, as rendered and approved (FB35); public: the three frames with an empty field"}
+    ], "change": "section 10, row 3: the prints were inserted from the SKU photo (IMG1); they leave every layer, the internal one too, until an approved file exists", "card_check": "data/leads/nordic-rooms-gaps-2026-12-09.json#/card_checks/6", "gap": "PR1"},
+    "wall-decor": {"buyable": "yes", "picks": [
+      {"card_id": "wall-decor-aliexpress-natural-raffia-woven-bohemian-763597", "score": 7.0, "score_src": "card", "buy": "yes", "price_ils": null, "still": "m0n", "why": "DEFAULT, as rendered: a natural raffia woven disc"}
+    ], "gap": "more options (wheel round, FB28)"},
+    "accent-sconces": {"role": "a pair", "buyable": "conditional", "condition": "CE", "picks": [
+      {"card_id": "accent-sconces-aliexpress-indoor-stone-wall-lamp", "score": 8.0, "score_src": "card", "buy": "conditional: CE", "price_ils": null, "still": "m0n", "why": "DEFAULT, as rendered: the travertine cylinders, lit"}
+    ], "gap": "CE", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/1"},
+    "vase": {"buyable": "yes", "picks": [
+      {"card_id": "vase-cj-textured-white-stoneware", "score": 8.5, "score_src": "card", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT, as rendered: textured white stoneware 16 x 32 with eucalyptus stems (filler) on the window seat"}
+    ], "gap": "more options (wheel round)"},
+    "rug": {"buyable": "coming-soon", "picks": [
+      {"card_id": "rug-cj-braided-wool-natural", "score": 8.0, "score_src": "card", "buy": "coming soon (FB43): kept as rendered", "price_ils": null, "why": "AS RENDERED: a braided wool rug in natural; the table's and the throw's shadows stay baked in it (one placeholder, never swapped: EFF1.3)"}
+    ], "gap": "none"},
+    "floor-lamp": {"buyable": "to-price", "picks": [
+      {"card_id": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361", "option": {"color": "log-color (light wood, not walnut)"}, "score": 7.0, "score_src": "card", "buy": "to price (CE ✓; an FB55 case)", "price_ils": null, "still": "m0n", "why": "DEFAULT (NEW, section 10 row 2): a tall fabric lantern on a thin light-wood tripod, at the same point (1.52, 0.26), lit"}
+    ], "replaces": "floor-lamp-cj-black-drum-linen (6.5): fails the electrical gate", "gap": "a second option", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/15"},
+    "planter": {"buyable": "yes", "picks": [
+      {"card_id": "planter-cj-seagrass-belly", "score": 7.0, "score_src": "card", "buy": "yes", "price_ils": null, "still": "m0n", "why": "DEFAULT, as rendered: a seagrass belly pot with an olive (filler, the sage carrier)"}
+    ], "change": "section 10, row 4: the layer is re-cut from the plate (the wall between the branches leaves the layer)", "gap": "more options (wheel round)"},
+    "sofa-cover": {"role": "the throw on the right arm", "buyable": "yes", "picks": [
+      {"card_id": "sofa-cover-cj-cotton-muslin-fringe", "score": 8.0, "score_src": "card", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT, as rendered: the fringed cotton muslin"}
+    ], "gap": "more options (wheel round)"},
+    "cushions": {"role": "a set of 3 on the sofa", "axis": "texture and tone weight; sage in every set, charcoal in every set", "sample_slot": true, "buyable": "yes", "picks": [
+      {"set_id": "A", "items": ["cushions-cj-knitted-chenille-bean-green", "cushions-cj-boucle-teddy", "cushions-cj-linen-look-charcoal"], "item_options": [{"size": "45 x 45"}, {"color": "White", "size": "50 x 50"}, {"color": "Dark Grey", "size": "30 x 50"}], "item_scores": [8.0, 8.5, 7.5], "buy": "yes x 3", "price_ils": null, "still": "✓ ✓ ✓", "why": "DEFAULT, as rendered: sage basket-weave chenille, white boucle, a charcoal linen lumbar"},
+      {"set_id": "B", "items": ["cushions-cj-corduroy-patchwork", "cushions-cj-linen-look-ivory", "cushions-cj-linen-look-charcoal"], "item_options": [{"size": "45 x 45"}, {"size": "45 x 45"}, {"color": "Dark Grey", "size": "30 x 50"}], "item_scores": [7.0, 7.0, 7.5], "buy": "yes x 3", "price_ils": null, "still": "✓ ✓ ✓", "why": "flat textures: a sage corduroy patchwork (the set's one pattern), ivory linen-look, the same charcoal lumbar"},
+      {"set_id": "C", "items": ["cushions-cj-linen-look-charcoal", "cushions-cj-knitted-chenille-bean-green", "cushions-cj-linen-look-ivory"], "item_options": [{"color": "Dark Grey", "size": "50 x 50"}, {"size": "45 x 45"}, {"size": "45 x 45"}], "item_scores": [7.5, 8.0, 7.0], "buy": "yes x 3", "price_ils": null, "still": "✓ ✓ ✓ (the charcoal 50 from its 30 x 50 still, in code)", "why": "the darker set: a charcoal linen 50 square leads, with the sage chenille and the ivory linen"}
+    ], "designer_note": "Section 10 names 'sets B and C' and says every cushion has a warm-modern still. The October ranking's B and C (wide-wale corduroy, washed-cotton White 6.0, bubble chenille) have no stills and one card under 7, so B and C are built from the five stilled cushions at 7 or more. Condition: the ivory cushion reads at least 8 L above the sofa (#E6DCCB, L 88) at step 0; if not, set B's ivory becomes the white boucle 50 and set C's becomes the white boucle 30 x 50", "gap": "none"},
+    "coffee-table": {"buyable": "not-yet", "picks": [
+      {"card_id": "coffee-table-idana-javorina-olia-natural", "score": 8.5, "score_src": "card", "buy": "not yet for sale: an Israeli retailer's product (FB59: replace with our product)", "price_ils": null, "why": "AS RENDERED (FB12-T), until our own table is found; then one edit and a still (720), outside this cap"}
+    ], "gap": "our own table", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/15"},
+    "basket": {"buyable": "yes", "picks": [
+      {"card_id": "basket-cj-jute-rope-cylinder", "score": 8.5, "score_src": "card", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT, as rendered: a jute rope cylinder"}
+    ], "gap": "more options (wheel round)"},
+    "magazine-holder": {"buyable": "yes", "picks": [
+      {"card_id": "magazine-holder-cj-felt-log-basket", "score": 7.0, "score_src": "card", "buy": "yes", "price_ils": null, "still": "m0n", "why": "DEFAULT, as rendered: the charcoal felt holder with plain folded paper (filler)"}
+    ], "change": "section 10, row 4: retouch the label's remnant", "gap": "more options (wheel round)"},
+    "table-runner": {"buyable": "yes", "picks": [
+      {"card_id": "table-runner-cj-linen-look-sage-fringe", "score": 7.0, "score_src": "card", "buy": "yes", "price_ils": null, "still": "m0n", "why": "DEFAULT, as rendered: a linen-look runner 33 x 122 with short fringes"}
+    ], "gap": "more options (wheel round)"},
+    "tray": {"buyable": "yes", "picks": [
+      {"card_id": "pool-cj-travertine-organic-tray-24", "score": 7.5, "score_src": "card", "buy": "yes", "price_ils": null, "still": "✓ (vanity-tray)", "why": "DEFAULT, as rendered: an organic travertine tray 24 x 17"}
+    ], "gap": "more options (wheel round)"},
+    "bowl": {"buyable": "yes", "picks": [
+      {"card_id": "bowl-cj-speckled-ivory-wide-bowl-21", "score": 7.5, "score_src": "card", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT, as rendered: a speckled ivory wide bowl 21"}
+    ], "gap": "more options (wheel round)"},
+    "candle-holders": {"buyable": "yes", "picks": [
+      {"card_id": "candle-holders-cj-travertine-pedestal", "score": 8.5, "score_src": "card", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT, as rendered: travertine pedestals with two pillar candles 10 and 15 (filler), unlit"}
+    ], "gap": "more options (wheel round)"},
+    "pouf": {"buyable": "not-yet", "picks": [
+      {"card_id": "pouf-cj-cotton-knit-ball-cover", "score": 7.5, "score_src": "card", "buy": "not yet for sale: the filled height is unknown", "price_ils": null, "why": "AS RENDERED: a cotton knit ball, cut by the bottom edge (V7Q8)"}
+    ], "gap": "the filled height from the supplier"},
+    "pendant": {"buyable": "conditional", "condition": "CE", "picks": [
+      {"card_id": "pendant-cj-pleated-pumpkin-lantern-40", "score": 8.5, "score_src": "card", "buy": "conditional: CE", "price_ils": null, "why": "DEFAULT, as rendered: the pleated pumpkin lantern 40 x 25, lit; the bridge to the kitchen (T-LD)"}
+    ], "gap": "CE", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/1"}
+  },
+  "not_in_frame": "wall-sconce: outside the frame; only its fixed pool on the armchair (Bible 1.8)",
+  "fixed": "not sold in the frame: the sofa, the armchair and the built-in window seat (as rendered)",
+  "accent_carriers": {
+    "charcoal": "the felt holder and the charcoal cushion (in all three sets); the triptych is internal",
+    "sage": "the olive, the sage cushion (all three sets), the eucalyptus",
+    "travertine": "the sconces, the tray and the candle holders",
+    "bridge": "the pleated pendant (T-LD) and the lit floor lantern"
+  }
+}
