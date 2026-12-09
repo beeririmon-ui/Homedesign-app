@@ -59,7 +59,11 @@ for (const f of files) {
   if (SHARE) check(!/\/studio-prints(-\d+)?\.\d+\.webp$/.test(rel), `a print's studio sheet in the share build: ${rel}`);
   // MOCK20 (PR1): an Artifact is a public build: never a page of the internal build's own (M0-J's frames over the sofa)
   check(!/\/internal\.(product|shadow)\.\d+\.\d+\.webp$/.test(rel), `an internal-only atlas page (PR1) in an Artifact build: ${rel}`);
+  // MOCK23 (QA SB2, PR1): nor the old Nordic room's prints (their layers and shadows)
+  check(!/^media\/rooms\/[^/]+\/[^/]+\/[^/]+\/slots\/(framed-art|framed-prints|gallery-art)(-\d+)?\//.test(rel), `a print's room layer (PR1) in an Artifact build: ${rel}`);
 }
+// MOCK23 (QA SB2, PR1): nor names one
+check(!/rooms\/[a-z-]+\/[a-z-]+\/[A-Za-z0-9-]+\/slots\/(framed-art|framed-prints|gallery-art)(-\d+)?\//.test(html), "an Artifact build names a print's room layer (PR1)");
 // MOCK20 (PR1): nor names one, nor a `public: false` slot (its layer, its shadow, its mark): web/vite.config.ts drops them
 check(!/\/internal\.(product|shadow)\.\d/.test(html), 'an Artifact build names an internal-only atlas page (PR1)');
 {

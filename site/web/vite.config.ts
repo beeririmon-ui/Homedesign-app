@@ -192,6 +192,26 @@ function publicOff(): Plugin {
 }
 
 /**
+ * MOCK23 (QA SB2, PR1, 2026-12-09): an Artifact is a public build: the old Nordic room's prints and wall art (no written
+ * rights) leave its scene before it is bundled (their layer, shadow and light sources), so nothing names or draws them;
+ * tools/finalize-artifact.ts never copies their files, and tools/check-artifact.ts fails on one.
+ */
+function publicPrintsOut(): Plugin {
+  const isScene = (id: string) => /[\\/]\.generated[\\/]scene\.[^\\/]+\.json$/.test(id.replace(/\?.*$/, ''));
+  const PRINT_SLOT = /^(framed-art|framed-prints|gallery-art)(-\d+)?$/;
+  return {
+    name: 'hd-public-prints-out',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!isScene(id)) return null;
+      const data = JSON.parse(code) as { slots?: Record<string, Record<string, unknown>> };
+      for (const [k, s] of Object.entries(data.slots ?? {})) if (PRINT_SLOT.test(k)) Object.assign(s, { product: null, shadow: null, light: null });
+      return { code: JSON.stringify(data), map: null };
+    },
+  };
+}
+
+/**
  * MOCK14 (SHARE-L1): in the share build the page's data names no supplier and no listing. Every .generated/*.json the
  * page imports goes through scripts/share-safe.ts: card and option ids become short stable aliases, a supplier's field
  * and a certificate naming a supplier go. The aliases (alias → id) are written beside the generated data for QA, never
@@ -284,7 +304,7 @@ export default defineConfig(({ mode }) => {
           },
         },
     plugins: artifact
-      ? [publicOff(), ...(SHARE ? [sharePrintsOut(), shareAliases()] : []), viteSingleFile({ removeViteModuleLoader: true })]
+      ? [publicOff(), publicPrintsOut(), ...(SHARE ? [sharePrintsOut(), shareAliases()] : []), viteSingleFile({ removeViteModuleLoader: true })]
       : PUBLIC
         ? [bundleGraph(), withoutTestPages()]
         : [bundleGraph()],

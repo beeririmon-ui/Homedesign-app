@@ -23,6 +23,8 @@ export function optionImage(productId: string, index: number): SupplierImage | n
   };
 }
 const fullScene = sceneJson as unknown as Scene;
+/** PR1: a slot of prints or wall art (the same rule as tools/make-tour-room.ts `isPrint` and tools/finalize-artifact.ts) */
+export const PRINT_SLOT = /^(framed-art|framed-prints|gallery-art)(-\d+)?$/;
 /**
  * The artifact preview ships a reduced media set (≤ 200 files, ≤ 12 MB): WebP only, layers at one width (lo),
  * shell and hall at ≤ lo. tools/finalize-artifact.ts copies exactly these files.
@@ -37,6 +39,7 @@ export const scene: Scene = __ARTIFACT__
       // MOCK1: the preview's files go to the tour's layers; the Nordic walk to the hall (T-E0, 61 frames) is not shipped
       // there, and the way to the hall is a plain navigation (components/Transition.tsx `go`)
       transitions: {},
+      // MOCK23 (QA SB2, PR1): the old Nordic room's prints are not in an Artifact (web/vite.config.ts publicPrintsOut)
     }
   : fullScene;
 

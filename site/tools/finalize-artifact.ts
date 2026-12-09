@@ -50,7 +50,10 @@ const files = new Set<string>();
 for (const b of scene.base) for (const w of b.widths.filter((x) => x <= lo)) files.add(`${b.src}.${w}.webp`);
 for (const w of scene.hall.widths.filter((x) => x <= lo)) files.add(`${scene.hall.src}.${w}.webp`);
 files.add(`${scene.depth.src}.webp`);
-for (const s of Object.values(scene.slots)) for (const set of [s.product, s.shadow, s.light]) for (const src of set?.src ?? []) files.add(`${src}.${lo}.webp`);
+// MOCK23 (QA SB2, PR1): never the old Nordic room's prints (an Artifact is a public build: web/src/catalog.ts drops them)
+const PRINT_SLOT = /^(framed-art|framed-prints|gallery-art)(-\d+)?$/;
+for (const [id, s] of Object.entries(scene.slots))
+  if (!PRINT_SLOT.test(id)) for (const set of [s.product, s.shadow, s.light]) for (const src of set?.src ?? []) files.add(`${src}.${lo}.webp`);
 // MOCK1: the walk to the hall (T-E0) is not shipped (web/src/catalog.ts: the Artifact's scene has no transitions); its
 // files' place goes to the tour: the warm-modern base and every layer, shadow and wheel picture of the mock-up
 type Tour = {
