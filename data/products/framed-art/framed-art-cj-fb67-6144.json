@@ -55,30 +55,27 @@
    "https://cf.cjdropshipping.com/24dd086d-0558-47ae-ac54-330ec122b09e.jpg"
   ],
   "quality": "medium",
-  "usage_rights": "FB67 (2026-12-09): the owner decided to show the print art on the site; the artist/seller owns it and it is removed on complaint (docs/studio-rules-digest.md FB67)"
+  "usage_rights": "unclear"
  },
  "style_scores": {},
  "options": {
   "axes": [
    {
-    "id": "design",
+    "id": "pattern",
     "name_he": "עיצוב",
     "values": [
      {
       "id": "d0",
-      "name_he": "עיצוב",
       "label_he": "אגם קומו",
       "label_src": "F6061"
      },
      {
       "id": "d3",
-      "name_he": "עיצוב",
       "label_he": "טנריף",
       "label_src": "F6064"
      },
      {
       "id": "d4",
-      "name_he": "עיצוב",
       "label_he": "סנטוריני",
       "label_src": "F6065"
      }
@@ -110,7 +107,7 @@
    {
     "id": "CJJT164217502BY",
     "values": {
-     "design": "d0",
+     "pattern": "d0",
      "size": "30x40"
     },
     "price": {
@@ -128,7 +125,7 @@
    {
     "id": "CJJT164217503CX",
     "values": {
-     "design": "d0",
+     "pattern": "d0",
      "size": "40x60"
     },
     "price": {
@@ -141,7 +138,7 @@
    {
     "id": "CJJT164217504DW",
     "values": {
-     "design": "d0",
+     "pattern": "d0",
      "size": "50x70"
     },
     "price": {
@@ -154,7 +151,7 @@
    {
     "id": "CJJT164217532FU",
     "values": {
-     "design": "d3",
+     "pattern": "d3",
      "size": "30x40"
     },
     "price": {
@@ -167,7 +164,7 @@
    {
     "id": "CJJT164217533GT",
     "values": {
-     "design": "d3",
+     "pattern": "d3",
      "size": "40x60"
     },
     "price": {
@@ -180,7 +177,7 @@
    {
     "id": "CJJT164217534HS",
     "values": {
-     "design": "d3",
+     "pattern": "d3",
      "size": "50x70"
     },
     "price": {
@@ -193,7 +190,7 @@
    {
     "id": "CJJT164217542PK",
     "values": {
-     "design": "d4",
+     "pattern": "d4",
      "size": "30x40"
     },
     "price": {
@@ -206,7 +203,7 @@
    {
     "id": "CJJT164217543QJ",
     "values": {
-     "design": "d4",
+     "pattern": "d4",
      "size": "40x60"
     },
     "price": {
@@ -219,7 +216,7 @@
    {
     "id": "CJJT164217544RI",
     "values": {
-     "design": "d4",
+     "pattern": "d4",
      "size": "50x70"
     },
     "price": {
@@ -234,5 +231,5 @@
   "source": "api"
  },
  "status": "candidate",
- "notes": "FB67 candidate (2026-12-09, הדפס ללא מסגרת, PR1: נמכר 'ללא מסגרת' ומרונדר ממוסגר בהומוגרפיה). עמדות מועמדות: corridor gallery-art (3×30x40); dining-room framed-art (30x40); living-room framed-art (3×50x70); master framed-art (pair 40x60); work framed-art-2 (30x40). סגנונות מועמדים (ללא ציון, למעצב): mediterranean. משלוח לישראל: CJPacket Eub $5.62 (12–50 יום), הצעה אחת למק\"ט F6061-30x40cm no frame; מידות 40x60 ומעלה +8% אמדן; סט של n לפי נוסחת החבילה המשולבת. לא נבדק: איכות הדפסה בפועל, גוון מדויק, מידה בפועל. הקובץ לא נוגע בבחירות ובמחירי products.json. קטלוג: data/leads/fb67-print-wheels-2026-12-09.md"
+ "notes": "FB67 candidate (2026-12-09, הדפס ללא מסגרת, PR1: נמכר 'ללא מסגרת' ומרונדר ממוסגר בהומוגרפיה). עמדות מועמדות: corridor gallery-art (3×30x40); dining-room framed-art (30x40); living-room framed-art (3×50x70); master framed-art (pair 40x60); work framed-art-2 (30x40). סגנונות מועמדים (ללא ציון, למעצב): mediterranean. משלוח לישראל: CJPacket Eub $5.62 (12–50 יום), הצעה אחת למק\"ט F6061-30x40cm no frame; מידות 40x60 ומעלה +8% אמדן; סט של n לפי נוסחת החבילה המשולבת. לא נבדק: איכות הדפסה בפועל, גוון מדויק, מידה בפועל. הקובץ לא נוגע בבחירות ובמחירי products.json. קטלוג: data/leads/fb67-print-wheels-2026-12-09.md | MOCK24 (2026-12-10, frontend-dev): made valid against data/product-card.schema.json (the shop skipped it as invalid, and shared/test/options.test.ts and shared.test.ts failed on it): the axis `design` is the schema's `pattern` (the same value ids), the values' own `name_he` dropped (the axis keeps its `name_he`), images.usage_rights `unclear` (the schema's enum); the basis it held, verbatim: \"FB67 (2026-12-09): the owner decided to show the print art on the site; the artist/seller owns it and it is removed on complaint (docs/studio-rules-digest.md FB67)\". No price, SKU or picture changed."
 }

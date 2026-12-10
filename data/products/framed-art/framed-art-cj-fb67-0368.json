@@ -55,30 +55,27 @@
    "https://cf.cjdropshipping.com/adc1ce6d-bd13-4dd7-b323-0233ff9df550.jpg"
   ],
   "quality": "medium",
-  "usage_rights": "FB67 (2026-12-09): the owner decided to show the print art on the site; the artist/seller owns it and it is removed on complaint (docs/studio-rules-digest.md FB67)"
+  "usage_rights": "unclear"
  },
  "style_scores": {},
  "options": {
   "axes": [
    {
-    "id": "design",
+    "id": "pattern",
     "name_he": "עיצוב",
     "values": [
      {
       "id": "d0",
-      "name_he": "עיצוב",
       "label_he": "מדריד",
       "label_src": "1 Style"
      },
      {
       "id": "d4",
-      "name_he": "עיצוב",
       "label_he": "קיאנטי",
       "label_src": "5 Style"
      },
      {
       "id": "d6",
-      "name_he": "עיצוב",
       "label_he": "גוואדלופ",
       "label_src": "7 Style"
      }
@@ -110,7 +107,7 @@
    {
     "id": "CJJT139837701AZ",
     "values": {
-     "design": "d0",
+     "pattern": "d0",
      "size": "30x40"
     },
     "price": {
@@ -128,7 +125,7 @@
    {
     "id": "CJJT139837702BY",
     "values": {
-     "design": "d0",
+     "pattern": "d0",
      "size": "40x50"
     },
     "price": {
@@ -141,7 +138,7 @@
    {
     "id": "CJJT139837703CX",
     "values": {
-     "design": "d0",
+     "pattern": "d0",
      "size": "50x70"
     },
     "price": {
@@ -154,7 +151,7 @@
    {
     "id": "CJJT139837717QJ",
     "values": {
-     "design": "d4",
+     "pattern": "d4",
      "size": "30x40"
     },
     "price": {
@@ -167,7 +164,7 @@
    {
     "id": "CJJT139837718RI",
     "values": {
-     "design": "d4",
+     "pattern": "d4",
      "size": "40x50"
     },
     "price": {
@@ -180,7 +177,7 @@
    {
     "id": "CJJT139837719SH",
     "values": {
-     "design": "d4",
+     "pattern": "d4",
      "size": "50x70"
     },
     "price": {
@@ -193,7 +190,7 @@
    {
     "id": "CJJT139837725YB",
     "values": {
-     "design": "d6",
+     "pattern": "d6",
      "size": "30x40"
     },
     "price": {
@@ -206,7 +203,7 @@
    {
     "id": "CJJT139837726ZA",
     "values": {
-     "design": "d6",
+     "pattern": "d6",
      "size": "40x50"
     },
     "price": {
@@ -219,7 +216,7 @@
    {
     "id": "CJJT139837727AZ",
     "values": {
-     "design": "d6",
+     "pattern": "d6",
      "size": "50x70"
     },
     "price": {
@@ -234,5 +231,5 @@
   "source": "api"
  },
  "status": "candidate",
- "notes": "FB67 candidate (2026-12-09, הדפס ללא מסגרת, PR1: נמכר 'ללא מסגרת' ומרונדר ממוסגר בהומוגרפיה). עמדות מועמדות: corridor gallery-art (3×30x40); dining-room framed-art (30x40); hall framed-art (40x50); living-room framed-art (3×50x70); work framed-art-2 (30x40). סגנונות מועמדים (ללא ציון, למעצב): mediterranean. משלוח לישראל: CJPacket Eub $7.12 (12–50 יום), הצעה אחת למק\"ט 1 Style-40x50cm; מידות 40x60 ומעלה +8% אמדן; סט של n לפי נוסחת החבילה המשולבת. הערה: מספר (1–9) בפינת התמונה ומסגרת לבנה: לחתוך. לא נבדק: איכות הדפסה בפועל, גוון מדויק, מידה בפועל. הקובץ לא נוגע בבחירות ובמחירי products.json. קטלוג: data/leads/fb67-print-wheels-2026-12-09.md"
+ "notes": "FB67 candidate (2026-12-09, הדפס ללא מסגרת, PR1: נמכר 'ללא מסגרת' ומרונדר ממוסגר בהומוגרפיה). עמדות מועמדות: corridor gallery-art (3×30x40); dining-room framed-art (30x40); hall framed-art (40x50); living-room framed-art (3×50x70); work framed-art-2 (30x40). סגנונות מועמדים (ללא ציון, למעצב): mediterranean. משלוח לישראל: CJPacket Eub $7.12 (12–50 יום), הצעה אחת למק\"ט 1 Style-40x50cm; מידות 40x60 ומעלה +8% אמדן; סט של n לפי נוסחת החבילה המשולבת. הערה: מספר (1–9) בפינת התמונה ומסגרת לבנה: לחתוך. לא נבדק: איכות הדפסה בפועל, גוון מדויק, מידה בפועל. הקובץ לא נוגע בבחירות ובמחירי products.json. קטלוג: data/leads/fb67-print-wheels-2026-12-09.md | MOCK24 (2026-12-10, frontend-dev): made valid against data/product-card.schema.json (the shop skipped it as invalid, and shared/test/options.test.ts and shared.test.ts failed on it): the axis `design` is the schema's `pattern` (the same value ids), the values' own `name_he` dropped (the axis keeps its `name_he`), images.usage_rights `unclear` (the schema's enum); the basis it held, verbatim: \"FB67 (2026-12-09): the owner decided to show the print art on the site; the artist/seller owns it and it is removed on complaint (docs/studio-rules-digest.md FB67)\". No price, SKU or picture changed."
 }

@@ -51,30 +51,27 @@
    "https://cf.cjdropshipping.com/8f01960e-5dd8-4deb-9881-5e642de3c052.jpg"
   ],
   "quality": "medium",
-  "usage_rights": "FB67 (2026-12-09): the owner decided to show the print art on the site; the artist/seller owns it and it is removed on complaint (docs/studio-rules-digest.md FB67)"
+  "usage_rights": "unclear"
  },
  "style_scores": {},
  "options": {
   "axes": [
    {
-    "id": "design",
+    "id": "pattern",
     "name_he": "עיצוב",
     "values": [
      {
       "id": "d0",
-      "name_he": "עיצוב",
       "label_he": "דוב בכובע",
       "label_src": "A"
      },
      {
       "id": "d1",
-      "name_he": "עיצוב",
       "label_he": "דוב עם כתר",
       "label_src": "B"
      },
      {
       "id": "d3",
-      "name_he": "עיצוב",
       "label_he": "דוב וציפורים",
       "label_src": "D"
      }
@@ -101,7 +98,7 @@
    {
     "id": "CJJT148932102BY",
     "values": {
-     "design": "d0",
+     "pattern": "d0",
      "size": "30x40"
     },
     "price": {
@@ -119,7 +116,7 @@
    {
     "id": "CJJT148932104DW",
     "values": {
-     "design": "d1",
+     "pattern": "d1",
      "size": "30x40"
     },
     "price": {
@@ -132,7 +129,7 @@
    {
     "id": "CJJT148932110JQ",
     "values": {
-     "design": "d1",
+     "pattern": "d1",
      "size": "40x60"
     },
     "price": {
@@ -145,7 +142,7 @@
    {
     "id": "CJJT148932108HS",
     "values": {
-     "design": "d3",
+     "pattern": "d3",
      "size": "30x40"
     },
     "price": {
@@ -158,7 +155,7 @@
    {
     "id": "CJJT148932131EV",
     "values": {
-     "design": "d3",
+     "pattern": "d3",
      "size": "40x60"
     },
     "price": {
@@ -173,5 +170,5 @@
   "source": "api"
  },
  "status": "candidate",
- "notes": "FB67 candidate (2026-12-09, הדפס ללא מסגרת, PR1: נמכר 'ללא מסגרת' ומרונדר ממוסגר בהומוגרפיה). עמדות מועמדות: kids framed-prints (3×30x40). סגנונות מועמדים (ללא ציון, למעצב): japandi, mediterranean, modern-country, nordic. משלוח לישראל: CJPacket Eub $6.49 (12–50 יום), הצעה אחת למק\"ט Core A-40x50cm; מידות 40x60 ומעלה +8% אמדן; סט של n לפי נוסחת החבילה המשולבת. לא נבדק: איכות הדפסה בפועל, גוון מדויק, מידה בפועל. הקובץ לא נוגע בבחירות ובמחירי products.json. קטלוג: data/leads/fb67-print-wheels-2026-12-09.md"
+ "notes": "FB67 candidate (2026-12-09, הדפס ללא מסגרת, PR1: נמכר 'ללא מסגרת' ומרונדר ממוסגר בהומוגרפיה). עמדות מועמדות: kids framed-prints (3×30x40). סגנונות מועמדים (ללא ציון, למעצב): japandi, mediterranean, modern-country, nordic. משלוח לישראל: CJPacket Eub $6.49 (12–50 יום), הצעה אחת למק\"ט Core A-40x50cm; מידות 40x60 ומעלה +8% אמדן; סט של n לפי נוסחת החבילה המשולבת. לא נבדק: איכות הדפסה בפועל, גוון מדויק, מידה בפועל. הקובץ לא נוגע בבחירות ובמחירי products.json. קטלוג: data/leads/fb67-print-wheels-2026-12-09.md | MOCK24 (2026-12-10, frontend-dev): made valid against data/product-card.schema.json (the shop skipped it as invalid, and shared/test/options.test.ts and shared.test.ts failed on it): the axis `design` is the schema's `pattern` (the same value ids), the values' own `name_he` dropped (the axis keeps its `name_he`), images.usage_rights `unclear` (the schema's enum); the basis it held, verbatim: \"FB67 (2026-12-09): the owner decided to show the print art on the site; the artist/seller owns it and it is removed on complaint (docs/studio-rules-digest.md FB67)\". No price, SKU or picture changed."
 }

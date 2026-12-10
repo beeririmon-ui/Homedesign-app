@@ -55,30 +55,27 @@
    "https://cf.cjdropshipping.com/8212688e-b2d2-46d3-8d4c-5e8f5554be05.jpg"
   ],
   "quality": "medium",
-  "usage_rights": "FB67 (2026-12-09): the owner decided to show the print art on the site; the artist/seller owns it and it is removed on complaint (docs/studio-rules-digest.md FB67)"
+  "usage_rights": "unclear"
  },
  "style_scores": {},
  "options": {
   "axes": [
    {
-    "id": "design",
+    "id": "pattern",
     "name_he": "עיצוב",
     "values": [
      {
       "id": "d0",
-      "name_he": "עיצוב",
       "label_he": "לוח עשבי תיבול א",
       "label_src": "A"
      },
      {
       "id": "d1",
-      "name_he": "עיצוב",
       "label_he": "לוח ב",
       "label_src": "B"
      },
      {
       "id": "d2",
-      "name_he": "עיצוב",
       "label_he": "לוח ג",
       "label_src": "C"
      }
@@ -110,7 +107,7 @@
    {
     "id": "CJZW143203803CX",
     "values": {
-     "design": "d0",
+     "pattern": "d0",
      "size": "30x40"
     },
     "price": {
@@ -128,7 +125,7 @@
    {
     "id": "CJZW143203805EV",
     "values": {
-     "design": "d0",
+     "pattern": "d0",
      "size": "40x50"
     },
     "price": {
@@ -141,7 +138,7 @@
    {
     "id": "CJZW143203806FU",
     "values": {
-     "design": "d0",
+     "pattern": "d0",
      "size": "50x70"
     },
     "price": {
@@ -154,7 +151,7 @@
    {
     "id": "CJZW143203809IR",
     "values": {
-     "design": "d1",
+     "pattern": "d1",
      "size": "30x40"
     },
     "price": {
@@ -167,7 +164,7 @@
    {
     "id": "CJZW143203811KP",
     "values": {
-     "design": "d1",
+     "pattern": "d1",
      "size": "40x50"
     },
     "price": {
@@ -180,7 +177,7 @@
    {
     "id": "CJZW143203812LO",
     "values": {
-     "design": "d1",
+     "pattern": "d1",
      "size": "50x70"
     },
     "price": {
@@ -193,7 +190,7 @@
    {
     "id": "CJZW143203815OL",
     "values": {
-     "design": "d2",
+     "pattern": "d2",
      "size": "30x40"
     },
     "price": {
@@ -206,7 +203,7 @@
    {
     "id": "CJZW143203817QJ",
     "values": {
-     "design": "d2",
+     "pattern": "d2",
      "size": "40x50"
     },
     "price": {
@@ -219,7 +216,7 @@
    {
     "id": "CJZW143203818RI",
     "values": {
-     "design": "d2",
+     "pattern": "d2",
      "size": "50x70"
     },
     "price": {
@@ -234,5 +231,5 @@
   "source": "api"
  },
  "status": "candidate",
- "notes": "FB67 candidate (2026-12-09, הדפס ללא מסגרת, PR1: נמכר 'ללא מסגרת' ומרונדר ממוסגר בהומוגרפיה). עמדות מועמדות: corridor gallery-art (3×30x40); dining-room framed-art (30x40); hall framed-art (40x50); living-room framed-art (3×50x70); work framed-art-2 (30x40). סגנונות מועמדים (ללא ציון, למעצב): mediterranean, modern-country. משלוח לישראל: CJPacket Eub $4.67 (12–50 יום), הצעה אחת למק\"ט A-40x50cm; מידות 40x60 ומעלה +8% אמדן; סט של n לפי נוסחת החבילה המשולבת. הערה: בתמונה אדם מחזיק את הפוסטר; יצירה לא נקייה, צריך תמונת לוח נקייה (מהתיאור) לפני הומוגרפיה. לא נבדק: איכות הדפסה בפועל, גוון מדויק, מידה בפועל. הקובץ לא נוגע בבחירות ובמחירי products.json. קטלוג: data/leads/fb67-print-wheels-2026-12-09.md"
+ "notes": "FB67 candidate (2026-12-09, הדפס ללא מסגרת, PR1: נמכר 'ללא מסגרת' ומרונדר ממוסגר בהומוגרפיה). עמדות מועמדות: corridor gallery-art (3×30x40); dining-room framed-art (30x40); hall framed-art (40x50); living-room framed-art (3×50x70); work framed-art-2 (30x40). סגנונות מועמדים (ללא ציון, למעצב): mediterranean, modern-country. משלוח לישראל: CJPacket Eub $4.67 (12–50 יום), הצעה אחת למק\"ט A-40x50cm; מידות 40x60 ומעלה +8% אמדן; סט של n לפי נוסחת החבילה המשולבת. הערה: בתמונה אדם מחזיק את הפוסטר; יצירה לא נקייה, צריך תמונת לוח נקייה (מהתיאור) לפני הומוגרפיה. לא נבדק: איכות הדפסה בפועל, גוון מדויק, מידה בפועל. הקובץ לא נוגע בבחירות ובמחירי products.json. קטלוג: data/leads/fb67-print-wheels-2026-12-09.md | MOCK24 (2026-12-10, frontend-dev): made valid against data/product-card.schema.json (the shop skipped it as invalid, and shared/test/options.test.ts and shared.test.ts failed on it): the axis `design` is the schema's `pattern` (the same value ids), the values' own `name_he` dropped (the axis keeps its `name_he`), images.usage_rights `unclear` (the schema's enum); the basis it held, verbatim: \"FB67 (2026-12-09): the owner decided to show the print art on the site; the artist/seller owns it and it is removed on complaint (docs/studio-rules-digest.md FB67)\". No price, SKU or picture changed."
 }
