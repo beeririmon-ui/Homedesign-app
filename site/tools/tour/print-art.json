@@ -1,0 +1,6 @@
+{
+  "note": "MOCK24 (2026-12-10, FB67): the print wheel's artwork, read by tools/make-tour-room.ts. Each design of a print card is its SKU's own picture in the card (`options.skus[].image`), the seller's listing picture, read from the site's supplier-image cache (.cache/supplier-images/<sha256(url)[:24]>.bin, the cache tools/supplier-images.ts keeps; never downloaded in a build, HD_OFFLINE). FB67 allows the artwork, and only the artwork, of a print's seller picture into the frame by homography and onto the product page; tools/tour/print_quads.py `strip` cuts the print out of the picture's white field. One contact sheet of every picture used was looked at (EFF2): a picture with text, letters, a person or a scene (a room, a mock-up) is dropped here, one line a `<card>:<design>`, and the option that needs it leaves the wheel. A line comes back by deleting it.",
+  "drop": {
+    "framed-art-cj-fb67-9504:d3": "the listing's picture of d3 is d1's (one picture for two designs): the triptych would show d1 twice (the master-designer's 9504 d1·d2·d3 leaves the modern-country wheel)"
+  }
+}

@@ -18,6 +18,12 @@ quad (WebGL, web/src/tour/gl.ts) and multiplied by that light.
           only the cleanliness of the largest interiors of a frame layer (a rendered print is not clean: it is listed,
           never rendered over)
 
+  strip   python3.12 -I tools/tour/print_quads.py strip <out.png> --aspect <w/h> --h <px> <art1> [<art2> …]
+          an option's artwork, one panel a print, side by side on the studio's cream (8 px apart): each print cut out of
+          its seller's picture (the box of what is not the white field round it, 2.5% in from its edge, so neither the
+          field nor the print's own shadow is kept), then cut to the size's shape about its centre. Prints JSON
+          {w, h, panels: [[x, y, w, h], …]}. The page warps each panel into its quad; the wheel shows the strip.
+
 The cleanliness of an interior: the standard deviation of L* (0-100) once its light (a blur of 6 px) is taken out, in
 the interior shrunk by 8%. Blank paper is under 2.5, a textured blank under 4, a print far over.
 """
@@ -173,6 +179,49 @@ def shade(layer, quads, out, ref):
     }
 
 
+CREAM = (243, 238, 230)
+GAP = 8
+
+
+def art_panel(path, aspect, ph):
+    im = Image.open(path).convert("RGB")
+    rgb = np.asarray(im)
+    m = (255 - rgb.astype(np.int16)).max(-1) > 10
+    cols = np.nonzero(m.mean(0) > 0.01)[0]
+    rows = np.nonzero(m.mean(1) > 0.01)[0]
+    x0, x1 = (cols[0], cols[-1] + 1) if len(cols) else (0, rgb.shape[1])
+    y0, y1 = (rows[0], rows[-1] + 1) if len(rows) else (0, rgb.shape[0])
+    tx, ty = int(round((x1 - x0) * 0.025)), int(round((y1 - y0) * 0.025))
+    x0, x1, y0, y1 = x0 + tx, x1 - tx, y0 + ty, y1 - ty
+    w, h = x1 - x0, y1 - y0
+    # the size's shape about the centre
+    if w / h > aspect:
+        nw = int(round(h * aspect))
+        x0 += (w - nw) // 2
+        w = nw
+    else:
+        nh = int(round(w / aspect))
+        y0 += (h - nh) // 2
+        h = nh
+    pw = int(round(ph * aspect))
+    return im.crop((x0, y0, x0 + w, y0 + h)).resize((pw, ph), Image.LANCZOS)
+
+
+def strip(out, aspect, ph, arts):
+    panels = [art_panel(a, aspect, ph) for a in arts]
+    pw = panels[0].width
+    W = len(panels) * pw + (len(panels) + 1) * GAP
+    H = ph + 2 * GAP
+    sheet = Image.new("RGB", (W, H), CREAM)
+    rects = []
+    for i, p in enumerate(panels):
+        x = GAP + i * (pw + GAP)
+        sheet.paste(p, (x, GAP))
+        rects.append([x, GAP, pw, ph])
+    sheet.save(out, optimize=True)
+    return {"w": W, "h": H, "panels": rects}
+
+
 def main(argv):
     cmd = argv[1]
     opt = {argv[i]: (argv[i + 1] if i + 1 < len(argv) and not argv[i + 1].startswith("--") else True) for i in range(2, len(argv)) if argv[i].startswith("--")}
@@ -181,6 +230,9 @@ def main(argv):
     elif cmd == "shade":
         quads = json.load(open(argv[3]))
         print(json.dumps(shade(argv[2], quads, argv[4], opt.get("--ref", "self"))))
+    elif cmd == "strip":
+        arts = [a for i, a in enumerate(argv[3:], 3) if not a.startswith("--") and not argv[i - 1] in ("--aspect", "--h")]
+        print(json.dumps(strip(argv[2], float(opt["--aspect"]), int(opt.get("--h", 560)), arts)))
     elif cmd == "clean":
         rgb, a = load(argv[2])
         print(json.dumps([cleanliness(rgb, quad_of(c)) for c in interiors(rgb, a, int(opt.get("--panels", 3)))]))

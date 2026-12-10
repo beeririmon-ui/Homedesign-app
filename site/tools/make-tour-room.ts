@@ -197,6 +197,18 @@ type Cfg = {
    *  option's words (`…-dark-brown-350ml`). That name is the option's SKU everywhere (its still, its page's `?v=`, its
    *  name), and the option is priced as that SKU (Black L ₪209 where the card's White L is ₪199) */
   variants?: Record<string, string>;
+  /** MOCK24 (FB67, 2026-12-09): the print wheel of a frame whose print areas the render left blank. `quads`: per panel the
+   *  inner quad the print fills (TL, TR, BR, BL, canvas px: tools/tour/print_quads.py detect), `ref`: what white paper is
+   *  under the room's light (`mat`: the mat round the window; `self`: the blank paper), `size`: the SKU's size of each
+   *  print, `options`: the master-designer's picks (docs/proposals/fb67-print-wheels-picks-2026-12-09.md) with a price
+   *  row, one design a panel. The page draws the option's artwork into the quads (homography, WebGL), times the light */
+  print_wheel?: {
+    slot: string;
+    size: string;
+    ref?: 'self' | 'mat';
+    quads: [number, number][][];
+    options: { card: string; designs: string[] }[];
+  };
 };
 type Light = { file: string; blend: string; slot?: string; product?: string; lamps?: string[]; frame?: string; retired?: unknown };
 type MLayer = {
@@ -1897,6 +1909,131 @@ const slots = await Promise.all(
     };
   }),
 );
+
+// ---------- MOCK24 (FB67): the print wheel, by homography at run time (no render) ----------
+/** a 3×3 homography (row-major) from the unit square's corners (0,0) (1,0) (1,1) (0,1) to a quad's, and its inverse: the
+ *  page maps a point of the frame (canvas uv) to the print's own uv with the inverse */
+const squareTo = (q: [number, number][]): number[] => {
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q as [[number, number], [number, number], [number, number], [number, number]];
+  const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
+  const dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+  const den = dx1 * dy2 - dx2 * dy1;
+  const g = (dx3 * dy2 - dx2 * dy3) / den;
+  const h = (dx1 * dy3 - dx3 * dy1) / den;
+  return [x1 - x0 + g * x1, x3 - x0 + h * x3, x0, y1 - y0 + g * y1, y3 - y0 + h * y3, y0, g, h, 1];
+};
+const inv3 = (m: number[]): number[] => {
+  const [a, b, c3, d, e, f, g, h, i] = m as [number, number, number, number, number, number, number, number, number];
+  const A = e * i - f * h, B = -(d * i - f * g), C = d * h - e * g;
+  const det = a * A + b * B + c3 * C;
+  const r = [A, -(b * i - c3 * h), b * f - c3 * e, B, a * i - c3 * g, -(a * f - c3 * d), C, -(a * h - b * g), a * e - b * d].map((x) => x / det);
+  return r.map((x) => x / r[8]!);
+};
+type PrintOut = {
+  quads: [number, number][][];
+  h: number[][];
+  shade: { src: string; box: [number, number, number, number] };
+  size: string;
+};
+const printSaid: string[] = [];
+let printWheel: { slot: string; out: PrintOut; options: Record<string, unknown>[] } | null = null;
+if (c.print_wheel) {
+  const pw = c.print_wheel;
+  const s0 = slots.find((x) => x.id === pw.slot) ?? fail(`print_wheel: no slot ${pw.slot}`);
+  if (isWheel(pw.slot)) fail(`print_wheel: ${pw.slot} has a wheel of layers already`);
+  if (!isPrint(pw.slot)) fail(`print_wheel: ${pw.slot} is not a print slot`);
+  const tmp = join(GEN_OUT, 'print', KEY);
+  rmSync(tmp, { recursive: true, force: true });
+  mkdirSync(tmp, { recursive: true });
+  mkdirSync(OUT, { recursive: true });
+  // the light on the blank print areas: the frame layer's own pixels (the layer covers the inside, so no light of the
+  // room's reaches it: every light is masked by every alpha), scaled to white paper, one file for the frame
+  const layer0 = pieces.get(pw.slot)![0]!.layer;
+  if (layer0.startsWith('virtual/')) fail(`print_wheel: ${pw.slot} is a merge of rows: not supported`);
+  writeFileSync(join(tmp, 'quads.json'), JSON.stringify(pw.quads));
+  const sh = JSON.parse(
+    execFileSync('python3.12', ['-I', '-B', sitePath('tools/tour/print_quads.py'), 'shade', join(dir, layer0), join(tmp, 'quads.json'), join(tmp, 'shade.png'), '--ref', pw.ref ?? 'self'], {
+      encoding: 'utf8',
+    }),
+  ) as { box: [number, number, number, number]; gain: number[]; hidden_px: number; clean: number[] };
+  // a print area that is not blank (a rendered print) is listed, never drawn over (FB67, MOCK24's brief)
+  const dirty = sh.clean.map((v, i) => [i + 1, v] as const).filter(([, v]) => v > 4);
+  if (dirty.length) fail(`print_wheel: the print area of panel ${dirty.map(([i, v]) => `${i} (${v})`).join(', ')} is not clean`);
+  await sharp(join(tmp, 'shade.png')).webp({ quality: 92, effort: 6 }).toFile(join(OUT, 'print-shade.webp'));
+  const [bx0, by0, bx1, by1] = sh.box;
+  const out: PrintOut = {
+    quads: pw.quads.map((q) => q.map(([x, y]) => [+(x / W).toFixed(6), +(y / H).toFixed(6)] as [number, number])),
+    h: pw.quads.map((q) => inv3(squareTo(q.map(([x, y]) => [x / W, y / H] as [number, number]))).map((x) => +x.toPrecision(9))),
+    shade: { src: `${REL}/print-shade`, box: [bx0 / W, bx1 / W, by0 / H, by1 / H] },
+    size: pw.size,
+  };
+  const [sw, sh2] = pw.size.split('x').map(Number) as [number, number];
+  const aspect = sw / sh2;
+  const art = read<{ drop: Record<string, string> }>(sitePath('tools/tour/print-art.json'));
+  const CACHE = sitePath('.cache/supplier-images');
+  type PCard = { id: string; options?: { axes?: { id: string; values: { id: string; label_he?: string }[] }[]; skus?: { id: string; values: Record<string, string>; image?: string }[] } };
+  const options: Record<string, unknown>[] = [];
+  const tpl = s0.options[0]! as Record<string, unknown>;
+  for (const o of pw.options) {
+    const label = `${o.card} ${o.designs.join('·')}`;
+    if (o.designs.length !== pw.quads.length) fail(`print_wheel ${label}: ${o.designs.length} designs for ${pw.quads.length} quads`);
+    const card = (cardJson(o.card) as PCard | null) ?? fail(`print_wheel: no card ${o.card}`);
+    const hold = holds[o.card];
+    const p = hold ? undefined : shop.get(o.card);
+    if (!p) {
+      printSaid.push(`${label}: ${hold ? 'held' : 'no shop record'}`);
+      continue;
+    }
+    const axis = card.options?.axes?.find((a) => a.id === 'design');
+    const parts = o.designs.map((d) => {
+      const sku = card.options?.skus?.find((k) => k.values.design === d && k.values.size === pw.size);
+      const v = sku ? p.variants_full?.find((x) => x.supplier_sku === sku.id && x.active !== false) : undefined;
+      const file = sku?.image ? join(CACHE, `${createHash('sha256').update(sku.image).digest('hex').slice(0, 24)}.bin`) : null;
+      return { d, sku, v, file, drop: art.drop[`${o.card}:${d}`], label_he: axis?.values.find((x) => x.id === d)?.label_he ?? d };
+    });
+    const why = parts.flatMap((x) =>
+      !x.sku ? [`${x.d}: no SKU at ${pw.size}`] : x.drop ? [`${x.d}: dropped (${x.drop})`] : !x.v || x.v.retail_agorot == null ? [`${x.d}: no price`] : !x.file || !existsSync(x.file) ? [`${x.d}: no picture in the cache`] : [],
+    );
+    if (why.length) {
+      printSaid.push(`${label}: ${why.join('; ')}`);
+      continue;
+    }
+    const n = options.length + 1;
+    const strip = JSON.parse(
+      execFileSync('python3.12', ['-I', '-B', sitePath('tools/tour/print_quads.py'), 'strip', join(tmp, `print-${n}.png`), '--aspect', String(aspect), '--h', '560', ...parts.map((x) => x.file!)], {
+        encoding: 'utf8',
+      }),
+    ) as { w: number; h: number; panels: [number, number, number, number][] };
+    await sharp(join(tmp, `print-${n}.png`)).webp({ quality: 84, effort: 6 }).toFile(join(OUT, `print-${n}.webp`));
+    const price = parts.reduce((a, x) => a + x.v!.retail_agorot!, 0);
+    const base = p.name_he.split(/,| · | — /)[0]!.trim();
+    const src = `${REL}/print-${n}`;
+    options.push({
+      ...tpl,
+      position: n,
+      variant: `print:${o.card}:${o.designs.join('.')}`,
+      product_id: p.id,
+      card_id: o.card,
+      name_he: `${base}: ${parts.map((x) => x.label_he).join(', ')}`,
+      price_agorot: c.slots[pw.slot]!.sale ? null : price,
+      price_provisional: parts.some((x) => x.v!.price_provisional),
+      available: !c.slots[pw.slot]!.sale && p.availability.status === 'available',
+      dims_he: `${parts.length} הדפסים ${pw.size.replace('x', '×')} ס״מ, ללא מסגרת`,
+      set: parts.length > 1,
+      cut: undefined,
+      studio: { src, w: strip.w, h: strip.h, source: 'studio' as const },
+      print: { src, w: strip.w, h: strip.h, panels: strip.panels, skus: parts.map((x) => x.sku!.id) },
+    });
+  }
+  if (options.length < 2) printSaid.push(`${options.length} option${options.length === 1 ? '' : 's'}: no wheel`);
+  else {
+    printWheel = { slot: pw.slot, out, options };
+    const t = s0 as unknown as Record<string, unknown>;
+    t.options = options;
+    t.print = out;
+  }
+}
+const WHEELS_OUT = printWheel ? [...WHEELS, printWheel.slot] : WHEELS;
 const avoid = [...x1].map((id) => uv(built.alpha[`${id}:1`]!));
 const data = {
   room: KEY,
@@ -1925,8 +2062,8 @@ const data = {
   depth: c.depth ? (await nearness(c.depth)).uri : null,
   cover: 0,
   // MOCK12: the frame's wheels (a ring each); `sample` is the first, for what read one wheel a frame
-  sample: WHEELS[0],
-  wheels: WHEELS,
+  sample: WHEELS_OUT[0],
+  wheels: WHEELS_OUT,
   // ×1 only: no zoom in a frame that shows a print whose rights are unclear
   zoom: x1.size ? false : c.zoom !== false,
   avoid,
@@ -2009,6 +2146,8 @@ const loFiles = [
   ...built.cards.sheets.map((_, i) => `${pageName('cards', i + 1)}.${CARD}.webp`),
   ...built.studio.sheets.map((_, i) => `${pageName('studio', i + 1)}.${STUDIO}.webp`),
   ...built.studio.prints.map((_, i) => `${pageName('studio-prints', i + 1)}.${STUDIO}.webp`),
+  // MOCK24 (FB67): the print wheel's light and its first option's artwork
+  ...(printWheel ? ['print-shade.webp', 'print-1.webp'] : []),
 ];
 const held = slots.filter((s) => s.sale).map((s) => `${s.id} (${s.sale!.state})`);
 const unsold = slots.filter((s) => !s.fixed).flatMap((s) => s.options.filter((o) => !o.product_id).map((o) => `${s.id} ${o.position}`));
@@ -2019,6 +2158,7 @@ console.log(
     `a phone's first load ${loFiles.reduce((n, f) => n + kb(f), 0).toFixed(0)} KB in ${loFiles.length} files ` +
     `(atlas pages ${data.atlas[lo]!.product.length}+${data.atlas[lo]!.shadow.length}); ${unsold.length} not priced by the shop yet (${unsold.join(', ')}); ` +
     `held for safety: ${held.join(', ') || 'none'}; held by tools/tour/holds.json: ${[...holdsApplied].map((k) => `${k} (${holds[k]!.state})`).join(', ') || 'none'}; wheels: ${WHEELS.map((id) => `${id} (${wheelOpts.get(id)!.length})`).join(', ') || 'none'}` +
+    `${printWheel ? `; print wheel (FB67): ${printWheel.slot} (${printWheel.options.length})` : ''}${printSaid.length ? `; print options left out: ${printSaid.join(', ')}` : ''}` +
     `${wheelFiles.length ? ` from ${wheelFiles.join(' + ')}` : ''}; ` +
     `outside the room (FB29): ${shownList.filter((s) => studioOf.get(s.key)).length} studio, ${shownList.filter((s) => !studioOf.get(s.key) && !built.cut[s.key]).length} cut clean, ` +
     `${shownList.filter((s) => !studioOf.get(s.key) && built.cut[s.key]).length} by name (cut by the room: ${
