@@ -246,6 +246,14 @@ const mAll = read<Manifest & { frames?: Record<string, Partial<Manifest>> }>(joi
 const m: Manifest = c.manifest_frame
   ? ({ ...mAll, ...(mAll.frames?.[c.manifest_frame] ?? fail(`${c.manifest} has no frame ${c.manifest_frame}`)) } as Manifest)
   : mAll;
+// MOCK24 (M0-MC): a manifest that names a light's file `light`, its lamp by `product` and its blend with the mask
+// ("screen x (1 - every alpha)"), and rows without a shadow (the rug placeholder, the pendant): read as the others
+const NO_SHADOW = 'virtual/no-shadow.png';
+for (const x of (Array.isArray(m.light) ? m.light : [m.light]) as (Light & { light?: string })[]) {
+  if (!x.file && x.light) x.file = x.light;
+  if (/^screen x \(1 - every alpha\)$/.test(x.blend)) x.blend = 'screen';
+}
+for (const l of m.layers) if (!l.shadow) l.shadow = NO_SHADOW;
 /** MOCK22: the option of its card a layer shows (`variants`), else the manifest's own name */
 const named = (product: string): string => c.variants?.[product] ?? product;
 const [W, H] = m.canvas;
@@ -308,6 +316,7 @@ const zOf = (id: string) => pieces.get(id)![0]!.z;
 
 // ---------- virtual layers: a slot's several layers of one product as one, and a light masked by every alpha ----------
 const virt = new Map<string, { data: Buffer; ch: 1 | 3 | 4 }>();
+if (m.layers.some((l) => l.shadow === NO_SHADOW)) virt.set(NO_SHADOW, { data: Buffer.alloc(W * H, 255), ch: 1 });
 const src = (f: string) => {
   const v = virt.get(f);
   return v ? sharp(v.data, { raw: { width: W, height: H, channels: v.ch } }) : sharp(join(dir, f));
@@ -1261,7 +1270,7 @@ const sources = [
     // MOCK14: every wheel manifest of the frame, in round order
     ...wheelFiles,
   ]),
-];
+].filter((f) => !f.startsWith('virtual/'));
 // ---------- MOCK7: the pin (content hashes of every file read for this frame) ----------
 if (c.pin) {
   const files = Object.fromEntries(

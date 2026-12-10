@@ -19,7 +19,8 @@ R0 = {v: cv2.imread(f'{S3}/runner-{v}.png', -1) for v in ('v1', 'v2', 'v3')}
 # strip of ungraded table right of the runner), keep holes inside the cloth (dark stripes, leaf shadows), straight alpha kept where the cloth is
 Le = lab(ed); TR = {}
 for v in R0:
-    al = R0[v][..., 3]; dE = np.linalg.norm(lab(np.ascontiguousarray(R0[v][..., :3])) - Le, axis=2); Lr = lab(np.ascontiguousarray(R0[v][..., :3])); wood = (dE <= 22) & (np.arange(H)[:, None] < 1245)   # the spill lies on the top; the hanging cloth over the dark face is left whole; keep = mk((al > 0) & ~wood)
+    al = R0[v][..., 3]; dE = np.linalg.norm(lab(np.ascontiguousarray(R0[v][..., :3])) - Le, axis=2); Lr = lab(np.ascontiguousarray(R0[v][..., :3])); wood = np.zeros((H, W), bool)   # trim OFF: a colour trim vs the empty table cut real cloth (v3 -12 %, the back ends near the candles)
+    keep = mk((al > 0) & ~wood)
     keep = biggest(cv2.morphologyEx(keep, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), .03); ff = mk(clos(keep, 3)).copy(); hm = np.zeros((H + 2, W + 2), np.uint8)
     inv = (1 - ff).astype(np.uint8); cv2.floodFill(inv, hm, (0, 0), 0); keep = mk(ff | inv)   # fill holes
     a2 = np.minimum(al.astype(np.float32), np.where(keep > 0, 255., cv2.GaussianBlur(keep.astype(np.float32), (0, 0), .8) * 255)); R0[v] = R0[v].copy(); R0[v][..., 3] = a2.astype(np.uint8)

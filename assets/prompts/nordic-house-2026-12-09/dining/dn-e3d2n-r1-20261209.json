@@ -1,0 +1,124 @@
+{
+ "asset_id": "dn-e3d2n-r1-20261209",
+ "date": "2026-12-09",
+ "stage": "2 group edit E3 (retry of E1 for soap, mills, bowl: code pre-shrink to card size + nano harmonize)",
+ "model": "nano-banana-2",
+ "type": "image-to-image",
+ "resolution": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "input": {
+  "url": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/f3050e20-9973-4d59-8d7e-2d249f72969f.png",
+  "local": "scratch n-dining/s2/send/e3-d2n-harmonize.png",
+  "what": "crop [440,250,1580,891] of our E1 composite after the code pre-shrink (soap 0.78, mills 0.78, bowl 0.765 about the contact point), x2.246 (no supplier image)"
+ },
+ "boxes_card_size": {
+  "soap dispenser (sink-set)": {
+   "card": "7.5 x 16.5 cm incl. pump",
+   "box_px_xyxy": [
+    132,
+    957,
+    204,
+    1114
+   ],
+   "box_norm_yxyx": [
+    665,
+    52,
+    774,
+    80
+   ]
+  },
+  "pepper mill 1": {
+   "card": "5.5 x 15.2 cm",
+   "box_px_xyxy": [
+    1264,
+    961,
+    1316,
+    1107
+   ],
+   "box_norm_yxyx": [
+    667,
+    494,
+    769,
+    514
+   ]
+  },
+  "pepper mill 2": {
+   "card": "5.5 x 15.2 cm",
+   "box_px_xyxy": [
+    1343,
+    961,
+    1395,
+    1107
+   ],
+   "box_norm_yxyx": [
+    667,
+    525,
+    769,
+    545
+   ]
+  },
+  "oil cruet 1": {
+   "card": "10 x 18 cm",
+   "box_px_xyxy": [
+    1433,
+    934,
+    1527,
+    1107
+   ],
+   "box_norm_yxyx": [
+    649,
+    560,
+    769,
+    596
+   ]
+  },
+  "oil cruet 2": {
+   "card": "10 x 18 cm",
+   "box_px_xyxy": [
+    1538,
+    934,
+    1633,
+    1107
+   ],
+   "box_norm_yxyx": [
+    649,
+    601,
+    769,
+    638
+   ]
+  },
+  "oil cruet 3": {
+   "card": "10 x 18 cm",
+   "box_px_xyxy": [
+    1648,
+    934,
+    1743,
+    1107
+   ],
+   "box_norm_yxyx": [
+    649,
+    644,
+    769,
+    681
+   ]
+  },
+  "belly bowl (with 2 pears)": {
+   "card": "21.2 x 6.4 cm",
+   "box_px_xyxy": [
+    1837,
+    1040,
+    2041,
+    1112
+   ],
+   "box_norm_yxyx": [
+    722,
+    718,
+    772,
+    797
+   ]
+  }
+ },
+ "prompt": "Photo edit of a Nordic kitchen counter (image 1, 2560x1440). Every object is already at its exact real size and position: do not resize, move, add or remove anything. Only repair the surfaces around the soap dispenser on the left, the two wooden pepper mills and the white bowl with pears: remove the light blotches, patches and faint ghost outlines on the wall, the backsplash and the countertop around them, continuing the matte plaster wall and the speckled quartz seamlessly, and give each of these objects a soft, natural contact shadow consistent with the soft daylight from the left. Sizes to keep (pixel boxes x0-x1, y0-y1 of image 1; on the countertop 1 cm = 9.5 px): soap dispenser 7.5 x 16.5 cm, box x132-204, y957-1114; pepper mills 5.5 x 15.2 cm each, boxes x1264-1316 and x1343-1395, y961-1107; three oil cruets 10 x 18 cm each, boxes x1433-1527, x1538-1633 and x1648-1743, y934-1107; belly bowl 21.2 x 6.4 cm with two pears, box x1837-2041, y1040-1112; the three mugs on the right shelf, 9.8 x 9 cm each, stay as they are. Keep the camera, light, exposure and all other pixels the same. No text, no outlines or boxes.",
+ "composite": "onto hero-D2N-e1 inside the counter zones only (changed pixels, feather 3)"
+}

@@ -28,13 +28,13 @@
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier (SKU) image in any call, as input or reference.",
- "tokens_total": 4700,
+ "tokens_total": 5100,
  "by_room": {
-  "dining": 4700
+  "dining": 5100
  },
- "left_of_cap": 44815,
+ "left_of_cap": 44415,
  "left_by_room_cap": {
-  "dining": 2650
+  "dining": 2250
  },
  "free_calls": [
   {
@@ -167,9 +167,11 @@
    "priced": "var2_estimate_cost 400 (2026-12-09)",
    "input": "our hero crop (scratch n-dining/s2/send); no supplier image",
    "prompt_file": "assets/prompts/nordic-house-2026-12-09/dining/dn-e1d2n-r1-20261209.json",
-   "state": "sent",
+   "state": "completed",
    "pid": "19c1357b-5729-43a9-bf59-2faa3fa1f12c",
-   "task_id": "9586b1736e3926bbc1466a71b74ed329"
+   "task_id": "9586b1736e3926bbc1466a71b74ed329",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-9586b1736e3926bbc1466a71b74ed329-0-1796860749631-d69d4cbe.jpg",
+   "verdict": "used: 3 cruets, 3 mugs; soap/mills/bowl still oversize -> E3"
   },
   {
    "key": "dn-e2d1n-r1-20261209",
@@ -184,9 +186,30 @@
    "priced": "var2_estimate_cost 400 (2026-12-09)",
    "input": "our hero crop (scratch n-dining/s2/send); no supplier image",
    "prompt_file": "assets/prompts/nordic-house-2026-12-09/dining/dn-e2d1n-r1-20261209.json",
-   "state": "sent",
+   "state": "completed",
    "pid": "d4c3b72c-f729-4dac-9e55-1902fc3d24dc",
-   "task_id": "139aa61fe6ceba1f4242cd98826d2632"
+   "task_id": "139aa61fe6ceba1f4242cd98826d2632",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-139aa61fe6ceba1f4242cd98826d2632-0-1796860744657-c91ff004.jpg",
+   "verdict": "used: plates +40% -> +10%"
+  },
+  {
+   "key": "dn-e3d2n-r1-20261209",
+   "date": "2026-12-09",
+   "style": "nordic",
+   "room": "dining",
+   "frame": "d2n",
+   "stage": "2 group edit E3",
+   "what": "retry of E1 for soap, mills, bowl (still +26-35%): code pre-shrink to card size, nano harmonize",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-09)",
+   "input": "our E1 composite crop, pre-shrunk in code; no supplier image",
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/dining/dn-e3d2n-r1-20261209.json",
+   "state": "completed",
+   "pid": "7a61b32a-775f-4b07-8ed6-a23d1981ff1f",
+   "task_id": "aa8c91cc645b07f28a57f7bd2b868126",
+   "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-aa8c91cc645b07f28a57f7bd2b868126-0-1796861104100-f59ac7b3.jpg",
+   "verdict": "used: soap h -3%, mills h -3/+3%, bowl w -2%; wall clean; composite in the counter zones only (RND2 0 outside)"
   }
  ]
 }

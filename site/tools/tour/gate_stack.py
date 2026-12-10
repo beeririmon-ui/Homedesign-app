@@ -7,6 +7,9 @@ nothing is written. Prints {"max": .., "differing": .., "values": .., "size": [w
 MOCK22 (2026-12-09): `--frame` reads one frame of a manifest that nests its frames (the Japandi kitchen's
 `frames.D1-J` / `frames.D2-J`, composed by tools/split_dj.py `compose`).
 
+MOCK24 (2026-12-10): `--module` may be an absolute path (a compose of the site's own, tools/tour/compose_stack.py, for a
+folder whose module has another signature or is not in the repo); a light's file may be named `light` (M0-MC).
+
 usage: python3.12 -I tools/tour/gate_stack.py <folder> <manifest> <truth> --module <folder-relative .py> [--func compose]
          [--skip slot,slot] [--plate <file>] [--frame <key>]
 """
@@ -43,8 +46,10 @@ def rgba(p):
 
 
 rows = [x for x in m["layers"] if x.get("default", True) is not False and not x.get("retired")]
-layers = [(x["slot"], rgba(x["layer"]), rgb(x["shadow"])) for x in rows]
-lights = [((x.get("lamps") or [x.get("slot")])[0], rgb(x["file"])) for x in (m["light"] if isinstance(m["light"], list) else [m["light"]])]
+# MOCK24: a row without a shadow (M0-MC's rug and pendant) darkens nothing
+layers = [(x["slot"], L, rgb(x["shadow"]) if x.get("shadow") else np.full(L.shape[:2] + (3,), 255, np.uint8)) for x in rows for L in [rgba(x["layer"])]]
+# MOCK24: M0-MC's manifest names a light's file `light` and its lamp by `product`
+lights = [((x.get("lamps") or [x.get("slot") or x.get("product")])[0], rgb(x.get("file") or x["light"])) for x in (m["light"] if isinstance(m["light"], list) else [m["light"]])]
 comp = compose(rgb(base_rel), layers, lights, skip=skip)
 truth = rgb(truth_rel)
 if truth.shape != comp.shape:
