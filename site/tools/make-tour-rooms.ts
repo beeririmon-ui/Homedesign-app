@@ -97,7 +97,9 @@ if (stray.length) throw new Error(`tools/studio-exclude.json hides options no fr
 if (hideLines.length) console.log(`studio-exclude: wheel options hidden: ${hideLines.join(', ')}`);
 
 // ---------- MOCK22 (FB59): every card tools/tour/holds.json holds is shown in some frame (a typo stops here) ----------
-const holdCards = Object.keys((JSON.parse(readFileSync(sitePath('tools/tour/holds.json'), 'utf8')) as { cards: Record<string, unknown> }).cards);
+// A hold whose rooms are not built yet carries `pending_room` (FB72, 2026-12-10): it already holds the card in the shop, and the check waits for its frame.
+const holdEntries = (JSON.parse(readFileSync(sitePath('tools/tour/holds.json'), 'utf8')) as { cards: Record<string, { pending_room?: string }> }).cards;
+const holdCards = Object.keys(holdEntries).filter((k) => !holdEntries[k].pending_room);
 const heldAt = new Set(
   built.flatMap(({ id, style }) => (JSON.parse(readFileSync(join(GENERATED, `studio-used.${id}.${style}.json`), 'utf8')) as { holds?: string[] }).holds ?? []),
 );
