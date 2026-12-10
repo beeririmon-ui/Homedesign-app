@@ -322,3 +322,5 @@
 - **M0N-L5 (2026-12-09):** צילום S1 (גלילי טרוורטין, L ‏68.3) ו-S2 (וילון, L ‏69.9) מחוץ לטווח המחלקה (שיבולת ‏84-90), אבל תואמים את צילום הספק (פשתן טבעי בז'). המחלקה הייתה הערכה. לא אי-התאמה.
 - **M0N-L6 (2026-12-09):** מסגרות ה-framed-art ריקות (בלי הדפס) לפי PR1/IMG1; העמדה פנימית ולא נמכרת. החלטת עיצוב של הבעלים, לא פגם.
 - M0B-L5 (2026-12-10, boho M0-B fix1): runner-to-chamberstick clearance 0–2 cm for v1/v2/v3 (the runner is flush with the table end, a code move of the candles leaves ghosts behind the old tapers). Accepted by the coordinator; a fix is one 400 edit "candles 7 cm right" if the owner asks.
+- M0B-QA2 (2026-12-10, QA fix1): linen runner v3 renders caramel while the card's dominant_hex is the default linen D3C6AF; the card names caramel as accepted carrier. Align the card hex or add a caramel variant entry. Not misleading.
+- M0B-QA3 (2026-12-10, QA fix1): candle-holders shadow layer is empty (shadow_px 0), shadow is baked in the plate. Not visible; revisit if the candles ever move.
