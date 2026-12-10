@@ -1,0 +1,78 @@
+{
+ "date": "2026-12-10",
+ "stage": 6,
+ "method": "w5build.py: alpha from hero minus rim-inpainted background in the product footprint, morphology + largest component + 1 px feather; edge RGB solved to the hero through the screen light and clamped to nearest-opaque +-40; nearest-opaque RGB for all semi-transparent px; D1 runner holes under candles/vase filled; D2 base rebuilt around re-cut slots. No generated pixels: pix gate not needed (alpha and decontam only).",
+ "recut": {},
+ "kept_old_alpha": {},
+ "D1N": {
+  "seam_gate_px_gt6_in_rings": {
+   "old": 0,
+   "new": 0,
+   "ring_px": 0
+  },
+  "pct_gt2_vs_hero_full_frame": {
+   "old": 31.8,
+   "new": 31.8
+  },
+  "ghost_box_dL": {
+   "candle-L": {
+    "old": 0.39,
+    "new": 0.39,
+    "px": 27200
+   },
+   "candle-R": {
+    "old": 0.39,
+    "new": 0.39,
+    "px": 18700
+   },
+   "vase": {
+    "old": 0.39,
+    "new": 0.39,
+    "px": 71775
+   }
+  },
+  "pct_gt2_outside_boxes": {
+   "old": 32.0,
+   "new": 32.0
+  }
+ },
+ "D2N": {
+  "seam_gate_px_gt6_in_rings": {
+   "old": 0,
+   "new": 0,
+   "ring_px": 0
+  },
+  "pct_gt2_vs_hero_full_frame": {
+   "old": 20.759,
+   "new": 20.721
+  },
+  "ghost_box_dL": {
+   "soap": {
+    "old": 0.0,
+    "new": 0.0,
+    "px": 3654
+   },
+   "bowl": {
+    "old": 0.0,
+    "new": 0.0,
+    "px": 8928
+   }
+  },
+  "pct_gt2_outside_boxes": {
+   "old": 20.714,
+   "new": 20.715
+  }
+ },
+ "RND2_runner_options_px_outside_footprint_union": {
+  "linen|light-grey": 0,
+  "linen|white": 0,
+  "light-grey|white": 0
+ },
+ "paths": {
+  "missing": [],
+  "checked": 20
+ },
+ "pix_gate": "not needed: no generated pixels, alpha and RGB decontam only",
+ "status": "PARTIAL: mask re-cut FAILED and was withdrawn (see handoff-6). Shipped fix2 = same alpha as fix1, black RGB=0 semi-alpha px replaced by nearest opaque RGB, bases/default frames copied; ghost boxes NOT fixed.",
+ "failed_attempt": "clay-id seeds registered ~30 px off the hero products; threshold/GrabCut masks tore low-contrast white objects (bowl, vase, candle); seam gate vs hero got worse (D1 7742->14601, D2 4938->15136 px >6 in rings); evidence sheet scratchpad n-dining/w5/FAILED-mask-attempt-sheet.jpg"
+}
