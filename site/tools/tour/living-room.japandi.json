@@ -1,21 +1,22 @@
 {
-  "note": "MOCK20 (2026-12-05, FB52: the owner's approval 3 on the public frame; FB53: the tour works per style): the Japandi living room, M0-J fix1 (assets/renders/living-room/japandi/m0j-2026-12-03/, its README and layers/manifest-fix1.json), the first frame of the Japandi style. QA: docs/qa/qa-m0j-2026-12-04.json and qa-m0j-fix1-2026-12-04.json (every row pass or minor; M0J-F5, the clay vase 589009, is hidden by its `option` line in tools/studio-exclude.json, so the vase wheel of manifest-wheels-r1-fix1.json has no second option yet and the vase shows alone). Built by tools/make-tour-room.ts; the file's existence makes the Japandi living room live (tools/make-tour-rooms.ts finds tools/tour/<room>.<style>.json for every style but the tour's). The gate (`stack`): the folder's own compose (tools/split_m0j.py) gives default-frame-m0j-internal-fix1.png with every layer and default-frame-m0j-fix1.png, the approved public frame, without the frames over the sofa, both to the value. PR1: `framed-art` is `public: false` (the manifest's row says so too): its layer, its shadow and its mark sit on pages of their own that only the internal build (HD_PUBLIC=0, not an Artifact) reads; the preview and share builds drop them, and the lights there are the ones masked without it. The reveal starts from the unlit plate (`empty_plate`: the lit base has lamp pools without lamps), and the cushions, the sofa cover and the table group enter and leave with the fixed sofa and table (`reveal_with`: M0J-L12, the furniture layer's ghost cushions and candle marks never show). The rug is the FB43 stand-in: `sale` \"soon\" (no price, no cart, its /soon/ page). The camera is the manifest's own (24 mm, a proposal until registration); depths are the clay's (1813 px focal at 2720), not the shared slots' plan places (another house, DIR2). The marks sit on the products: the pendant's layer holds its cord and its reflection in the glass, so its mark is placed on the shade; the tray and the candle holders share one cut, so their marks are apart (the tray's rim, the candles). Pinned by content (tools/tour/living-room.japandi.pin.json). Behind HD_PUBLIC=0.",
+  "note": "MOCK20 (2026-12-05, FB52: the owner's approval 3 on the public frame; FB53: the tour works per style): the Japandi living room, M0-J fix1 (assets/renders/living-room/japandi/m0j-2026-12-03/, its README and layers/manifest-fix1.json), the first frame of the Japandi style. QA: docs/qa/qa-m0j-2026-12-04.json and qa-m0j-fix1-2026-12-04.json (every row pass or minor; M0J-F5, the clay vase 589009, is hidden by its `option` line in tools/studio-exclude.json, so the vase wheel of manifest-wheels-r1-fix1.json has no second option yet and the vase shows alone). Built by tools/make-tour-room.ts; the file's existence makes the Japandi living room live (tools/make-tour-rooms.ts finds tools/tour/<room>.<style>.json for every style but the tour's). The gate (`stack`): the folder's own compose (tools/split_m0j.py) gives default-frame-m0j-internal-fix1.png with every layer and default-frame-m0j-fix1.png, the approved public frame, without the frames over the sofa, both to the value. PR1: `framed-art` is `public: false` (the manifest's row says so too): its layer, its shadow and its mark sit on pages of their own that only the internal build (HD_PUBLIC=0, not an Artifact) reads; the preview and share builds drop them, and the lights there are the ones masked without it. The reveal starts from the unlit plate (`empty_plate`: the lit base has lamp pools without lamps), and the cushions, the sofa cover and the table group enter and leave with the fixed sofa and table (`reveal_with`: M0J-L12, the furniture layer's ghost cushions and candle marks never show). The rug is the FB43 stand-in: `sale` \"soon\" (no price, no cart, its /soon/ page). The camera is the manifest's own (24 mm, a proposal until registration); depths are the clay's (1813 px focal at 2720), not the shared slots' plan places (another house, DIR2). The marks sit on the products: the pendant's layer holds its cord and its reflection in the glass, so its mark is placed on the shade; the tray and the candle holders share one cut, so their marks are apart (the tray's rim, the candles). Pinned by content (tools/tour/living-room.japandi.pin.json). Behind HD_PUBLIC=0. MOCK24 (FB67, 2026-12-09): the frames over the sofa are public: `public: false` and the public frame's gate are gone, and the room's picture is the frame with them. MOCK24 (2026-12-10, FB67): the print wheel (`print_wheel`): the master-designer's picks with a price row (docs/proposals/fb67-print-wheels-picks-2026-12-09.md, data/economics/prices-fb67-prints-2026-12-10.md), drawn at run time into the blank print areas' quads (tools/tour/print_quads.py detect, looked at on one sheet) times their light; the picks' default and the AliExpress picks wait for the AE token and are not offered. The artwork is the seller's picture of each design (tools/tour/print-art.json).",
   "room": "living-room",
   "group": "living-room",
   "style": "japandi",
   "name_he": "סלון",
   "layers": "assets/renders/living-room/japandi/m0j-2026-12-03",
   "manifest": "layers/manifest-fix1.json",
-  "wheel_manifests": ["layers/manifest-wheels-r1-fix1.json"],
+  "wheel_manifests": [
+    "layers/manifest-wheels-r1-fix1.json"
+  ],
   "truth": "default-frame-m0j-internal-fix1.png",
-  "public_truth": "default-frame-m0j-fix1.png",
   "gate": {
     "kind": "stack",
     "module": "tools/split_m0j.py"
   },
   "plate": "plate-PJ-fix1.png",
   "empty_plate": "plate-PJ-unlit-fix1.png",
-  "still": "default-frame-m0j-fix1.png",
+  "still": "default-frame-m0j-internal-fix1.png",
   "plan": "docs/house-plan.json",
   "camera": "M0-J",
   "camera_from_manifest": true,
@@ -33,36 +34,61 @@
       "kind": "wall",
       "depth_m": 4.2,
       "name_he": "וילון",
-      "anchors": [[0.5, 0.42]]
+      "anchors": [
+        [
+          0.5,
+          0.42
+        ]
+      ]
     },
     "framed-art": {
       "card": "framed-art-aliexpress-japanese-wabi-sabi-tree-176323",
       "kind": "wall",
       "depth_m": 4.75,
-      "public": false,
-      "anchors": [[0.5, 0.5]]
+      "anchors": [
+        [
+          0.5,
+          0.5
+        ]
+      ]
     },
     "accent-sconces": {
       "card": "accent-sconces-aliexpress-travertine-cylinder-walnut-choice",
       "kind": "wall",
       "depth_m": 4.7,
       "anchors": [
-        [0.03, 0.67],
-        [0.96, 0.36]
+        [
+          0.03,
+          0.67
+        ],
+        [
+          0.96,
+          0.36
+        ]
       ]
     },
     "vase": {
       "card": "vase-cj-black-matte-stoneware-jar-30",
       "kind": "surface",
       "depth_m": 3.94,
-      "anchors": [[0.5, 0.75]]
+      "anchors": [
+        [
+          0.5,
+          0.75
+        ]
+      ]
     },
     "rug": {
       "card": null,
       "kind": "floor",
       "depth_m": 2.6,
       "name_he": "שטיח",
-      "anchors": [[0.5, 0.5]],
+      "anchors": [
+        [
+          0.5,
+          0.5
+        ]
+      ],
       "sale": "soon",
       "sale_he": "בקרוב",
       "sale_why_he": "ממבחר החנויות השותפות"
@@ -71,13 +97,23 @@
       "card": "floor-lamp-aliexpress-wenyun-walnut-tripod-tube-415208",
       "kind": "floor",
       "depth_m": 4.25,
-      "anchors": [[0.5, 0.2]]
+      "anchors": [
+        [
+          0.5,
+          0.2
+        ]
+      ]
     },
     "planter": {
       "card": "planter-cj-cement-ribbed-belly",
       "kind": "floor",
       "depth_m": 3.45,
-      "anchors": [[0.5, 0.85]]
+      "anchors": [
+        [
+          0.5,
+          0.85
+        ]
+      ]
     },
     "fixed-furniture": {
       "card": null,
@@ -90,52 +126,166 @@
       "card": "sofa-cover-cj-washed-linen-flat-sheet-lead-grey-150x230",
       "kind": "surface",
       "depth_m": 3.95,
-      "anchors": [[0.5, 0.4]],
+      "anchors": [
+        [
+          0.5,
+          0.4
+        ]
+      ],
       "reveal_with": "fixed-furniture"
     },
     "cushions": {
       "card": null,
       "kind": "surface",
       "depth_m": 4.05,
-      "anchors": [[0.5, 0.35]],
+      "anchors": [
+        [
+          0.5,
+          0.35
+        ]
+      ],
       "reveal_with": "fixed-furniture"
     },
     "basket": {
       "card": "basket-zendrop-seagrass-belly-38x34",
       "kind": "floor",
       "depth_m": 2.6,
-      "anchors": [[0.5, 0.55]]
+      "anchors": [
+        [
+          0.5,
+          0.55
+        ]
+      ]
     },
     "tray": {
       "card": "nightstand-tray-cj-black-walnut-rect-tray",
       "kind": "surface",
       "depth_m": 3.0,
       "name_he": "מגש",
-      "anchors": [[0.8, 0.85]],
+      "anchors": [
+        [
+          0.8,
+          0.85
+        ]
+      ],
       "reveal_with": "fixed-furniture"
     },
     "candle-holders": {
       "card": "candle-holders-aliexpress-matte-black-iron-pillar-set2",
       "kind": "surface",
       "depth_m": 3.02,
-      "anchors": [[0.45, 0.45]],
+      "anchors": [
+        [
+          0.45,
+          0.45
+        ]
+      ],
       "reveal_with": "fixed-furniture"
     },
     "bowl": {
       "card": "bowl-cj-burnt-paulownia-footed-bowl-23-living",
       "kind": "surface",
       "depth_m": 3.04,
-      "anchors": [[0.5, 0.6]],
+      "anchors": [
+        [
+          0.5,
+          0.6
+        ]
+      ],
       "reveal_with": "fixed-furniture"
     },
     "pendant": {
       "card": "ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40",
       "kind": "hang",
       "depth_m": 3.41,
-      "anchors": [[0.77, 0.87]]
+      "anchors": [
+        [
+          0.77,
+          0.87
+        ]
+      ]
     }
   },
   "option_names_he": {
     "set-A": "כריות ושמיכה"
+  },
+  "print_wheel": {
+    "slot": "framed-art",
+    "size": "40x50",
+    "ref": "mat",
+    "quads": [
+      [
+        [
+          1180.4,
+          701.2
+        ],
+        [
+          1260.8,
+          696.5
+        ],
+        [
+          1260.8,
+          818.1
+        ],
+        [
+          1180.4,
+          821.0
+        ]
+      ],
+      [
+        [
+          1343.2,
+          691.7
+        ],
+        [
+          1425.6,
+          687.0
+        ],
+        [
+          1425.6,
+          810.9
+        ],
+        [
+          1343.2,
+          813.8
+        ]
+      ],
+      [
+        [
+          1511.2,
+          682.4
+        ],
+        [
+          1601.8,
+          676.9
+        ],
+        [
+          1601.8,
+          806.2
+        ],
+        [
+          1511.2,
+          809.3
+        ]
+      ]
+    ],
+    "options": [
+      {
+        "card": "framed-art-cj-fb67-7216",
+        "designs": [
+          "d2",
+          "d3",
+          "d4"
+        ]
+      },
+      {
+        "card": "framed-art-cj-fb67-4960",
+        "designs": [
+          "d3",
+          "d4",
+          "d5"
+        ]
+      }
+    ]
   }
 }

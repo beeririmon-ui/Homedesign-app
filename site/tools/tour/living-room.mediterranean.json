@@ -1,5 +1,5 @@
 {
-  "note": "MOCK24 (2026-12-10, FB57: the owner's approval 3; FB53: the tour works per style; FB67: prints are public): the Mediterranean living room, M0-MED fix4 (assets/renders/living-room/mediterranean/m0med-2026-12-05/, its README and layers/manifest-fix4.json). QA: docs/qa/qa-m0med-fix23-2026-12-09.json and qa-m0med-fix45-2026-12-09.json (F11 closed; the cushion wheel A, B and C after F12: layers/manifest-wheels-fix6.json, with the studio stills A fix5, B fix3, C fix4 of assets/renders/wheel-studio/mediterranean/). The gate (`stack`): the folder's own compose (tools/split_m0med.py) gives default-frame-m0med-internal-fix4.png, every layer with the frames over the bench, to the value. FB67: the frames are public (their print areas are blank in the render), and the print wheel (`print_wheel`) draws each print option into the frames' inner quads at run time (homography, multiplied by the blank paper's light: tools/tour/print_quads.py). The conditions of the QA reports: the pendant is shown and not sold (FB54: `sale` \"blocked\", \"עוד לא במכירה\", `open_card` false: no card, no photos of its listing); the pot is \"עוד לא במכירה\" (FB57: tools/tour/holds.json); the reveal starts from the unlit plate, and the furniture layer's group enters with it (`reveal_with`, M0MED-L5). The rug is the FB43 stand-in (\"בקרוב\"). Prices are data/economics/products.json's through the shop's record; a card without one shows \"עוד לא במכירה\" (FB56). The camera is the manifest's own (24 mm, a proposal until registration); depths are the clay's depth map (clay/depth16.png) at each layer. Pinned by content (tools/tour/living-room.mediterranean.pin.json).",
+  "note": "MOCK24 (2026-12-10, FB57: the owner's approval 3; FB53: the tour works per style; FB67: prints are public): the Mediterranean living room, M0-MED fix4 (assets/renders/living-room/mediterranean/m0med-2026-12-05/, its README and layers/manifest-fix4.json). QA: docs/qa/qa-m0med-fix23-2026-12-09.json and qa-m0med-fix45-2026-12-09.json (F11 closed; the cushion wheel A, B and C after F12: layers/manifest-wheels-fix6.json, with the studio stills A fix5, B fix3, C fix4 of assets/renders/wheel-studio/mediterranean/). The gate (`stack`): the folder's own compose (tools/split_m0med.py) gives default-frame-m0med-internal-fix4.png, every layer with the frames over the bench, to the value. FB67: the frames are public (their print areas are blank in the render), and the print wheel (`print_wheel`) draws each print option into the frames' inner quads at run time (homography, multiplied by the blank paper's light: tools/tour/print_quads.py). The conditions of the QA reports: the pendant is shown and not sold (FB54: `sale` \"blocked\", \"עוד לא במכירה\", `open_card` false: no card, no photos of its listing); the pot is \"עוד לא במכירה\" (FB57: tools/tour/holds.json); the reveal starts from the unlit plate, and the furniture layer's group enters with it (`reveal_with`, M0MED-L5). The rug is the FB43 stand-in (\"בקרוב\"). Prices are data/economics/products.json's through the shop's record; a card without one shows \"עוד לא במכירה\" (FB56). The camera is the manifest's own (24 mm, a proposal until registration); depths are the clay's depth map (clay/depth16.png) at each layer. Pinned by content (tools/tour/living-room.mediterranean.pin.json). MOCK24 (2026-12-10, FB67): the print wheel (`print_wheel`): the master-designer's picks with a price row (docs/proposals/fb67-print-wheels-picks-2026-12-09.md, data/economics/prices-fb67-prints-2026-12-10.md), drawn at run time into the blank print areas' quads (tools/tour/print_quads.py detect, looked at on one sheet) times their light; the picks' default and the AliExpress picks wait for the AE token and are not offered. The artwork is the seller's picture of each design (tools/tour/print-art.json).",
   "room": "living-room",
   "group": "living-room",
   "style": "mediterranean",
@@ -230,5 +230,84 @@
     "set-A": "כריות ושמיכה, סט A",
     "set-B": "כריות ושמיכה, סט B",
     "set-C": "כריות ושמיכה, סט C"
+  },
+  "print_wheel": {
+    "slot": "framed-art",
+    "size": "50x70",
+    "ref": "self",
+    "quads": [
+      [
+        [
+          1422.8,
+          671.1
+        ],
+        [
+          1579.3,
+          659.2
+        ],
+        [
+          1585.2,
+          904.9
+        ],
+        [
+          1419.8,
+          911.8
+        ]
+      ],
+      [
+        [
+          1625.7,
+          657.0
+        ],
+        [
+          1796.2,
+          645.2
+        ],
+        [
+          1796.2,
+          901.9
+        ],
+        [
+          1622.8,
+          901.9
+        ]
+      ],
+      [
+        [
+          1846.8,
+          642.0
+        ],
+        [
+          2028.3,
+          630.1
+        ],
+        [
+          2029.2,
+          898.9
+        ],
+        [
+          1846.8,
+          901.9
+        ]
+      ]
+    ],
+    "options": [
+      {
+        "card": "framed-art-cj-fb67-0224",
+        "designs": [
+          "d2",
+          "d3",
+          "d7"
+        ]
+      },
+      {
+        "card": "framed-art-cj-fb67-1072",
+        "designs": [
+          "d0",
+          "d3",
+          "d4"
+        ]
+      }
+    ]
   }
 }
