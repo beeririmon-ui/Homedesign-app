@@ -18,17 +18,23 @@
    "room": "dining",
    "who": "the coordinator",
    "allowance": "D1-N and D2-N, stage 1 of room-pipeline: the clay, the plates P-D1/P-D2 and the heroes H-D1/H-D2 (seedream 2K); stop after the heroes"
+  },
+  {
+   "date": "2026-12-09",
+   "room": "dining",
+   "who": "the coordinator",
+   "allowance": "stage 2 of room-pipeline: group edits E1-E4 (nano 2K, only where needed) and the runner sample slot (R-W only if needed); exposure by a code grade in stage 3 (no re-render)"
   }
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier (SKU) image in any call, as input or reference.",
- "tokens_total": 3900,
+ "tokens_total": 4700,
  "by_room": {
-  "dining": 3900
+  "dining": 4700
  },
- "left_of_cap": 45615,
+ "left_of_cap": 44815,
  "left_by_room_cap": {
-  "dining": 3450
+  "dining": 2650
  },
  "free_calls": [
   {
@@ -147,6 +153,40 @@
    "task_id": "361f4c62ce1c8aa3ce716bab4f173699",
    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/seedream5p-361f4c62ce1c8aa3ce716bab4f173699-0-1796859747760-dcb690da.png",
    "verdict": "delivered; gates in scratch n-dining/handoff-1.json (exposure under target; colour fixes open)"
+  },
+  {
+   "key": "dn-e1d2n-r1-20261209",
+   "date": "2026-12-09",
+   "style": "nordic",
+   "room": "dining",
+   "frame": "d2n",
+   "stage": "2 group edit E1",
+   "what": "D2N counter + right shelf: soap, mills, cruets x3, bowl, mugs x3 to card size",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-09)",
+   "input": "our hero crop (scratch n-dining/s2/send); no supplier image",
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/dining/dn-e1d2n-r1-20261209.json",
+   "state": "sent",
+   "pid": "19c1357b-5729-43a9-bf59-2faa3fa1f12c",
+   "task_id": "9586b1736e3926bbc1466a71b74ed329"
+  },
+  {
+   "key": "dn-e2d1n-r1-20261209",
+   "date": "2026-12-09",
+   "style": "nordic",
+   "room": "dining",
+   "frame": "d1n",
+   "stage": "2 group edit E2",
+   "what": "D1N candle plates + pillars to card size",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-09)",
+   "input": "our hero crop (scratch n-dining/s2/send); no supplier image",
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/dining/dn-e2d1n-r1-20261209.json",
+   "state": "sent",
+   "pid": "d4c3b72c-f729-4dac-9e55-1902fc3d24dc",
+   "task_id": "139aa61fe6ceba1f4242cd98826d2632"
   }
  ]
 }

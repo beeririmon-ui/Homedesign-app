@@ -15,20 +15,32 @@ hero4 = np.clip(h3 * (1 - a[..., None]) + ed * a[..., None] + .5, 0, 255).astype
 # chambersticks move right instead, by SC = the smallest even shift with runner v1 and v2 >= 24 px (4.5 cm) clear; the planks run along x,
 # so the exposed table is filled from the same rows 70 px to the left (hero4 there = the clean empty table), the candles' own band moves with them.
 R0 = {v: cv2.imread(f'{S3}/runner-{v}.png', -1) for v in ('v1', 'v2', 'v3')}
+# trim each runner layer to the cloth: drop the edge pixels that match the empty table (dE <= 22 vs the registered edit; the old layers carried a
+# strip of ungraded table right of the runner), keep holes inside the cloth (dark stripes, leaf shadows), straight alpha kept where the cloth is
+Le = lab(ed); TR = {}
+for v in R0:
+    al = R0[v][..., 3]; dE = np.linalg.norm(lab(np.ascontiguousarray(R0[v][..., :3])) - Le, axis=2); Lr = lab(np.ascontiguousarray(R0[v][..., :3])); wood = (dE <= 22) & (np.arange(H)[:, None] < 1245)   # the spill lies on the top; the hanging cloth over the dark face is left whole; keep = mk((al > 0) & ~wood)
+    keep = biggest(cv2.morphologyEx(keep, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), .03); ff = mk(clos(keep, 3)).copy(); hm = np.zeros((H + 2, W + 2), np.uint8)
+    inv = (1 - ff).astype(np.uint8); cv2.floodFill(inv, hm, (0, 0), 0); keep = mk(ff | inv)   # fill holes
+    a2 = np.minimum(al.astype(np.float32), np.where(keep > 0, 255., cv2.GaussianBlur(keep.astype(np.float32), (0, 0), .8) * 255)); R0[v] = R0[v].copy(); R0[v][..., 3] = a2.astype(np.uint8)
+    TR[v] = dict(alpha_px_before=int((al > 127).sum()), alpha_px_after=int((a2 > 127).sum()))
 for v in R0: cv2.imwrite(f'{S5}/runner-{v}-fix1.png', R0[v])
 cv2.imwrite(f'{S5}/masks/runner-union-t-fix1.png', RUo * 255)
 dish = mk(cand & (np.arange(H)[:, None] > 1190))
 def gaps(s):
     dt = cv2.distanceTransform((1 - np.roll(dish, s, 1)).astype(np.uint8), cv2.DIST_L2, 5); return [round(float(dt[R0[v][..., 3] > 127].min()), 1) for v in R0]
-SC = next(s for s in range(0, 121, 2) if min(gaps(s)[:2]) >= 24)   # v1, v2; v3 (40 cm) cannot reach 24 px without touching the tray (checked: 62 px -> 0 px to the tray)
+SC = 36   # coordinator decision 2026-12-09: the candle holders move 6.8 cm right, the runner stays; v3 below 4.5 cm accepted (M0B-L)   # v1, v2; v3 (40 cm) cannot reach 24 px without touching the tray (checked: 62 px -> 0 px to the tray)
 C = cand; A = cv2.GaussianBlur(dil(C, 6).astype(np.float32), (0, 0), 1.5); An = np.roll(A, SC, 1)
 E = mk(dil(C, 6) & (1 - dil(np.roll(C, SC, 1), 6))); aE = cv2.GaussianBlur(dil(E, 2).astype(np.float32), (0, 0), 1.2)[..., None]
-h = hero4.astype(np.float32); h = h * (1 - aE) + np.roll(h, 70, 1) * aE; h = h * (1 - An[..., None]) + np.roll(hero4.astype(np.float32), SC, 1) * An[..., None]
+h = hero4.astype(np.float32); K = 170; TBL = (np.arange(H)[:, None] >= 1188); ring = mk(dil(E, 6) & (1 - E) & (1 - dil(C, 6)) & (1 - dil(np.roll(C, SC, 1), 6)) & TBL)
+dyt = min(range(-20, 21), key=lambda dy: float(((np.roll(np.roll(h, K, 1), dy, 0) - h) ** 2).sum(2)[ring > 0].mean())); DY = dict(table=dyt, above='inpaint')
+aT = aE * TBL[..., None]; h = h * (1 - aT) + np.roll(np.roll(h, K, 1), dyt, 0) * aT   # the table: the same planks K px left, seams fitted
+Ea = mk(E & ~TBL); h = cv2.inpaint(np.clip(h + .5, 0, 255).astype(np.uint8), dil(Ea, 1), 5, cv2.INPAINT_TELEA).astype(np.float32)   # above the table: thin taper strips, inpainted (no copy of another object) h = h * (1 - An[..., None]) + np.roll(hero4.astype(np.float32), SC, 1) * An[..., None]
 hero5 = np.clip(h + .5, 0, 255).astype(np.uint8); cv2.imwrite(f'{S5}/hero4.png', hero5)   # the split reads hero4.png: the empty table + the moved candles
 Cn = np.roll(C, SC, 1); cv2.imwrite(f'{S5}/masks/candles-fix1.png', Cn * 255)
 D = np.load(f'{S3}/D.npy'); old = dil(C, 14); new = np.roll(old, SC, 1); D5 = D.copy(); D5[old > 0] = 0; D5[new > 0] = np.roll(D, SC, 1)[new > 0]; np.save(f'{S5}/D-fix1.npy', D5)
 dtb = cv2.distanceTransform((1 - (tray | bowl)).astype(np.uint8), cv2.DIST_L2, 5)
-rep = dict(runner='not moved: flush with the table end at the back corner, any shift left hangs it off the end', candles_shift_px=SC, candles_shift_cm=round(SC / 5.33, 1),
+rep = dict(trim=TR, fill_offset_px=dict(dx=-170, dy=DY), runner='not moved: flush with the table end at the back corner, any shift left hangs it off the end', candles_shift_px=SC, candles_shift_cm=round(SC / 5.33, 1),
            gaps_px_v123=gaps(SC), gaps_cm_v123=[round(g / 5.33, 1) for g in gaps(SC)], gaps_before_px=gaps(0), candles_to_tray_bowl_px=round(float(dtb[Cn > 0].min()), 1),
            candles_bbox_new=bb(Cn), table_right_px=bb(tab)[2], Z_px=int(Z.sum()), px_per_cm=5.33)
 json.dump(rep, open(f'{S5}/move.json', 'w'), indent=1); print(json.dumps(rep))

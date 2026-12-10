@@ -1,0 +1,79 @@
+{
+ "asset_id": "dn-e2d1n-r1-20261209",
+ "date": "2026-12-09",
+ "stage": "2 group edit E2",
+ "model": "nano-banana-2",
+ "type": "image-to-image",
+ "resolution": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "input": {
+  "url": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/68bc4846-119d-4bec-8fe3-277349993ca3.png",
+  "local": "scratch n-dining/s2/send/e2-d1n-candles.png",
+  "what": "our hero crop [400, 600, 1200, 1050] of hero-D1N x3.200 (no supplier image)"
+ },
+ "boxes_card_size": {
+  "left iron candle plate": {
+   "card": "Ø10.5 x 3 cm",
+   "box_px_xyxy": [
+    640,
+    938,
+    915,
+    1043
+   ],
+   "box_norm_yxyx": [
+    651,
+    250,
+    724,
+    357
+   ]
+  },
+  "right iron candle plate": {
+   "card": "Ø10.5 x 3 cm",
+   "box_px_xyxy": [
+    1030,
+    925,
+    1293,
+    1027
+   ],
+   "box_norm_yxyx": [
+    642,
+    402,
+    713,
+    505
+   ]
+  },
+  "short pillar candle (on the left plate)": {
+   "card": "Ø7 x 10 cm",
+   "box_px_xyxy": [
+    685,
+    704,
+    870,
+    966
+   ],
+   "box_norm_yxyx": [
+    489,
+    268,
+    671,
+    340
+   ]
+  },
+  "tall pillar candle (on the right plate)": {
+   "card": "Ø7 x 15 cm",
+   "box_px_xyxy": [
+    1075,
+    576,
+    1251,
+    950
+   ],
+   "box_norm_yxyx": [
+    400,
+    420,
+    660,
+    489
+   ]
+  }
+ },
+ "prompt": "Photo edit of a Nordic dining table (image 1, 2560x1440). Keep the camera, framing, light, exposure, colours and every other pixel the same: the oak table, the white linen runner and its creases, the white vase with olive branches, the chairs and the walls. Change only the candle group so that each object fills exactly its box (pixel boxes x0-x1, y0-y1 of image 1; on the table 1 cm = 26 px): 1. Left plate: matte black iron round candle plate, 10.5 cm wide x 3 cm tall with a low rim; box x640-915, y938-1043. 2. Right plate: the same plate; box x1030-1293, y925-1027. 3. Short ivory pillar candle, matte wax, unlit, 7 cm wide x 10 cm tall, standing centred on the left plate; box x685-870, y704-966. 4. Tall ivory pillar candle, matte wax, unlit, 7 cm wide x 15 cm tall, standing centred on the right plate; box x1075-1251, y576-950. The plates are clearly smaller than now: each plate is only 1.5 times the width of its candle, a narrow black rim around the candle. Where the plates shrink, show the white linen runner underneath, continuing its weave and soft creases, with a soft contact shadow under each plate. No new objects, no flames, no text, no outlines or boxes. Photorealistic, the same soft daylight from the left window.",
+ "composite": "back into the hero only inside the boxes' zones (old + new footprint), registered and tone-fitted"
+}

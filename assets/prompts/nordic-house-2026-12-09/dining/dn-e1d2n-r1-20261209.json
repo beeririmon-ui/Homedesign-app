@@ -1,0 +1,169 @@
+{
+ "asset_id": "dn-e1d2n-r1-20261209",
+ "date": "2026-12-09",
+ "stage": "2 group edit E1",
+ "model": "nano-banana-2",
+ "type": "image-to-image",
+ "resolution": "2K",
+ "aspect_ratio": "16:9",
+ "seed": null,
+ "input": {
+  "url": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/c07ea66e-dd7c-4d91-90a7-3e4a763ed2ce.png",
+  "local": "scratch n-dining/s2/send/e1-d2n-counter.png",
+  "what": "our hero crop [440, 250, 1580, 891] of hero-D2N x2.246 (no supplier image)"
+ },
+ "boxes_card_size": {
+  "soap dispenser (sink-set)": {
+   "card": "7.5 x 16.5 cm incl. pump",
+   "box_px_xyxy": [
+    135,
+    950,
+    207,
+    1107
+   ],
+   "box_norm_yxyx": [
+    660,
+    53,
+    769,
+    81
+   ]
+  },
+  "pepper mill 1": {
+   "card": "Ø5.5 x 15.2 cm",
+   "box_px_xyxy": [
+    1311,
+    968,
+    1363,
+    1114
+   ],
+   "box_norm_yxyx": [
+    672,
+    512,
+    774,
+    532
+   ]
+  },
+  "pepper mill 2": {
+   "card": "Ø5.5 x 15.2 cm",
+   "box_px_xyxy": [
+    1372,
+    968,
+    1424,
+    1114
+   ],
+   "box_norm_yxyx": [
+    672,
+    536,
+    774,
+    556
+   ]
+  },
+  "oil cruet 1": {
+   "card": "10 x 8 x 18 cm",
+   "box_px_xyxy": [
+    1437,
+    941,
+    1532,
+    1114
+   ],
+   "box_norm_yxyx": [
+    653,
+    561,
+    774,
+    598
+   ]
+  },
+  "oil cruet 2": {
+   "card": "10 x 8 x 18 cm",
+   "box_px_xyxy": [
+    1538,
+    941,
+    1633,
+    1114
+   ],
+   "box_norm_yxyx": [
+    653,
+    601,
+    774,
+    638
+   ]
+  },
+  "oil cruet 3": {
+   "card": "10 x 8 x 18 cm",
+   "box_px_xyxy": [
+    1639,
+    941,
+    1734,
+    1114
+   ],
+   "box_norm_yxyx": [
+    653,
+    640,
+    774,
+    677
+   ]
+  },
+  "belly bowl (with 2 pears)": {
+   "card": "Ø21.2 x 6.4 cm",
+   "box_px_xyxy": [
+    1776,
+    1044,
+    1981,
+    1116
+   ],
+   "box_norm_yxyx": [
+    725,
+    694,
+    775,
+    774
+   ]
+  },
+  "mug 1": {
+   "card": "Ø9.8 x 9 cm + handle",
+   "box_px_xyxy": [
+    1931,
+    368,
+    2052,
+    451
+   ],
+   "box_norm_yxyx": [
+    256,
+    754,
+    313,
+    802
+   ]
+  },
+  "mug 2": {
+   "card": "Ø9.8 x 9 cm + handle",
+   "box_px_xyxy": [
+    2061,
+    368,
+    2183,
+    451
+   ],
+   "box_norm_yxyx": [
+    256,
+    805,
+    313,
+    853
+   ]
+  },
+  "mug 3": {
+   "card": "Ø9.8 x 9 cm + handle",
+   "box_px_xyxy": [
+    2192,
+    368,
+    2313,
+    451
+   ],
+   "box_norm_yxyx": [
+    256,
+    856,
+    313,
+    904
+   ]
+  }
+ },
+ "prompt": "Photo edit of a Nordic kitchen (image 1, 2560x1440). Keep the camera, framing, light, exposure, colours and every other pixel the same: hood, LED strip, open shelves, wall, sink and tap, hob, countertop, cabinet fronts, the stack of oat bowls on the right shelf and the paper-towel holder. Change only these small objects so that each one fills exactly its box (pixel boxes x0-x1, y0-y1 of image 1; on the countertop 1 cm = 9.5 px): 1. Soap dispenser right of the sink: ribbed sand-colour ceramic pump bottle with a black pump, 7.5 cm wide x 16.5 cm tall including the pump; box x135-207, y950-1107 (smaller than now). 2. Two natural rubberwood pepper mills, each 5.5 cm wide x 15.2 cm tall: boxes x1311-1363 and x1372-1424, y968-1114 (shorter than now). 3. Three cream speckled stoneware oil cruets with a small loop handle and a cork stopper, each 10 cm wide x 18 cm tall, the tallest items of the group: boxes x1437-1532, x1538-1633 and x1639-1734, y941-1114. 4. Warm white glazed belly bowl, 21.2 cm wide x 6.4 cm tall, with two green pears in it: bowl box x1776-1981, y1044-1116 (narrower than now; the pears may rise above the box). 5. Right shelf: three sandy beige stoneware mugs with a glazed rim and a handle, each 9.8 cm wide x 9 cm tall, in a row: boxes x1931-2052, x2061-2183 and x2192-2313, y368-451, standing on the shelf. Where an object becomes smaller, continue the wall, backsplash or countertop behind it seamlessly, with only a soft contact shadow under each object; every object stands on its surface. No new objects, no text, no outlines or boxes. Photorealistic, the same soft daylight from the left.",
+ "composite": "back into the hero only inside the boxes' zones (old + new footprint), registered and tone-fitted"
+}

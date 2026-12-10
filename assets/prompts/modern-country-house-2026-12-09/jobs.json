@@ -17,19 +17,19 @@
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier image in any call (the one exception, FB67: a print's artwork, by code homography, never sent).",
- "tokens_total": 5100,
+ "tokens_total": 5900,
  "by_room": {
-  "dining": 5100
+  "dining": 5900
  },
  "by_room_stage": {
   "dining": {
    "1 clay, plate and hero": 3900,
-   "2 group edits and sample slot": 1200
+   "2 group edits and sample slot": 2000
   }
  },
- "left_of_cap": 66790,
+ "left_of_cap": 65990,
  "left_by_room_cap": {
-  "dining": 6850
+  "dining": 6050
  },
  "free_calls": [],
  "jobs": [
@@ -151,7 +151,8 @@
    "style": "modern-country",
    "room": "dining",
    "state": "sent",
-   "pid": "e44877be-4819-456a-a2d3-89e4e8ead57a"
+   "pid": "e44877be-4819-456a-a2d3-89e4e8ead57a",
+   "result": "kept: runner lengthwise, bench pad flat slab, FB67 window blank (L 74-83); NOT done: bowl still ~1.27x, left drop ~28 cm, patch under right apron"
   },
   {
    "frame": "E4 the left (D2-MC)",
@@ -169,7 +170,8 @@
    "style": "modern-country",
    "room": "dining",
    "state": "sent",
-   "pid": "c79ee954-3d51-43e8-8e38-244ddf4027eb"
+   "pid": "c79ee954-3d51-43e8-8e38-244ddf4027eb",
+   "result": "kept: shelf = 4-plate stack + 2 bowls + pitcher + jar (leaning plate gone), D2 pad flat slab; NOT done: runner end drop"
   },
   {
    "frame": "E5 the right (D2-MC)",
@@ -187,7 +189,46 @@
    "style": "modern-country",
    "room": "dining",
    "state": "sent",
-   "pid": "b67d3f4c-df0b-4e55-8e3f-6ec7764e10cc"
+   "pid": "b67d3f4c-df0b-4e55-8e3f-6ec7764e10cc",
+   "result": "kept: pots smaller and terracotta with green wash, cruet smaller, extra board removed"
+  },
+  {
+   "frame": "E1 retry (D1-MC)",
+   "slot": "bowl + table-runner ends",
+   "stage": "2 group edits and sample slot",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-09)",
+   "why": "E1 laid the runner lengthwise but kept the bowl at ~1.27x width (170 px vs ~132), left end drop ~28 cm (card 10), a stray fabric patch under the right apron; brief ch. 7 reserve: one retry",
+   "input": "crop of hero-D1MC-e1 [60,420,1560,1264] 72f157bd + our bowl still 0eee3c43; no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/dmc-e1b-table.txt",
+   "forecast": "5,100 spent + E1b/E4b retries 800 = 5,900; next R-F 400; stills 4,160 later = 10,460 of 11,950",
+   "key": "dmc-e1b-table-20261209",
+   "date": "2026-12-09",
+   "style": "modern-country",
+   "room": "dining",
+   "state": "sent",
+   "pid": "250ed184-5b3c-41ef-b427-6dd74fc3e3a7",
+   "result": "no usable change (output ~= input): bowl, drops and patch unchanged; result not used"
+  },
+  {
+   "frame": "E4 retry (D2-MC)",
+   "slot": "table-runner end",
+   "stage": "2 group edits and sample slot",
+   "model": "nano-banana-2 2K i2i 3:4",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-09)",
+   "why": "E4 fixed the shelf and the pad but left the runner end drop at ~30 cm (card 10); brief ch. 7 reserve: one retry",
+   "input": "crop of hero-D2MC-e45 [0,720,420,1280] 896e1a84; no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/dmc-e4b-runner-end.txt",
+   "forecast": "5,100 spent + E1b/E4b retries 800 = 5,900; next R-F 400; stills 4,160 later = 10,460 of 11,950",
+   "key": "dmc-e4b-runner-end-20261209",
+   "date": "2026-12-09",
+   "style": "modern-country",
+   "room": "dining",
+   "state": "sent",
+   "pid": "9924fdf0-7b61-41b7-b1f3-d5e4892d8031",
+   "result": "partial: D2 drop shortened ~30 -> ~24 cm (card 10); kept"
   }
  ]
 }
