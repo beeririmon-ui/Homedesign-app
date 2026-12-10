@@ -37,15 +37,15 @@
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier (SKU) image in any call, as input or reference.",
- "tokens_total": 8350,
+ "tokens_total": 9150,
  "by_room": {
   "dining": 7050,
-  "master": 1300
+  "master": 2100
  },
- "left_of_cap": 41165,
+ "left_of_cap": 40365,
  "left_by_room_cap": {
   "dining": 300,
-  "master": 8750
+  "master": 7950
  },
  "free_calls": [
   {
@@ -387,8 +387,9 @@
    "priced": "var2_estimate_cost 1,300 for 2 (2026-12-10)",
    "input": "our clay guide only, no supplier image",
    "prompt": "assets/prompts/nordic-house-2026-12-09/master/mbn-pmb0n-r1-20261210.json",
-   "state": "submitted",
-   "pid": "3c538ab9-5e8a-411d-a368-1d4d51e012e3"
+   "state": "done",
+   "pid": "3c538ab9-5e8a-411d-a368-1d4d51e012e3",
+   "result": "returned; FAILED the camera: seedream dollied back to show the whole bed (ECC 0.18 vs guide, wall scale ~0.82, bed foot ~0.57)"
   },
   {
    "key": "mbn-pmb1n-r1-20261210",
@@ -401,8 +402,35 @@
    "priced": "var2_estimate_cost 1,300 for 2 (2026-12-10)",
    "input": "our clay guide only, no supplier image",
    "prompt": "assets/prompts/nordic-house-2026-12-09/master/mbn-pmb1n-r1-20261210.json",
-   "state": "submitted",
-   "pid": "4921d218-041f-4bde-a9ef-0bd2635f5a9e"
+   "state": "done",
+   "pid": "4921d218-041f-4bde-a9ef-0bd2635f5a9e",
+   "result": "returned; FAILED the camera: ECC 0.52, scale 0.987, shift up to 84 px at the top, 24-52 px uncovered at the bottom after a warp"
+  },
+  {
+   "key": "mbn-pmb0n-r2-20261210",
+   "date": "2026-12-10",
+   "style": "nordic",
+   "room": "master",
+   "stage": "1 plate retry (P-MB0, reserve: one retry per step)",
+   "model": "nano-banana-2 i2i 2K",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 800 for 2 (2026-12-10)",
+   "input": "our clay guide + our r1 plate, no supplier image",
+   "prompt": "assets/prompts/nordic-house-2026-12-09/master/mbn-pmb0n-r2-20261210.json",
+   "state": "sending"
+  },
+  {
+   "key": "mbn-pmb1n-r2-20261210",
+   "date": "2026-12-10",
+   "style": "nordic",
+   "room": "master",
+   "stage": "1 plate retry (P-MB1, reserve: one retry per step)",
+   "model": "nano-banana-2 i2i 2K",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 800 for 2 (2026-12-10)",
+   "input": "our clay guide + our r1 plate, no supplier image",
+   "prompt": "assets/prompts/nordic-house-2026-12-09/master/mbn-pmb1n-r2-20261210.json",
+   "state": "sending"
   }
  ]
 }
