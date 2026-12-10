@@ -334,3 +334,5 @@
 - **DMC-L3 (2026-12-10, QA dmc):** boho `manifest-m0b-split-fix2.json` alpha_px for the two runners is the pre-fix2 value (53,966 vs 53,170; 55,507 vs 54,714); update the numbers.
 - **DMC-L4 (2026-12-10, QA dmc):** pix still uncovered, no cached photos (AliExpress): D2 kitchen-sconce, boho candle-holders ridged-chamberstick, boho macrame runner; needs owner-supplied photos or acceptance.
 - DMC-L5 (2026-12-10): במטבח הכפרי יש בבסיס פיקסלים "פתורים" בטבעות ה-feather של המוצרים (w6build). אם מסתירים מוצר מהערימה, עלול להישאר עקב קצה חלש. החלפות הראנר לא מושפעות. לבדוק אם וכשהאתר יאפשר להסתיר מוצר.
+- DN-L6 (2026-12-10): ‏D1-N fix3: ‏79 פיקסלים של עלי זית ליד האגרטל, מחוץ לאלפא, עם סטייה מעל 12. בטבעות החופפות של הנרות, האגרטל והראנר יש 1,593 פיקסלים עם סטייה מעל 6. ב-×2 זה לא נראה.
+- DN-L7 (2026-12-10): ‏בפריים ברירת המחדל הנורדי מופיע הראנר מהגיבור. אפשרות "linen" בגלגל (default_option) כהה יותר. צריך להשוות את הצבעים, או להגדיר את ראנר הגיבור כאפשרות ברירת המחדל.
