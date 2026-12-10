@@ -20,10 +20,10 @@
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier image in any call (the one exception, FB67: a print's artwork, by code homography, never sent).",
- "tokens_total": 10900,
+ "tokens_total": 12500,
  "by_room": {
   "dining": 7100,
-  "master": 3800
+  "master": 5400
  },
  "by_room_stage": {
   "dining": {
@@ -34,13 +34,13 @@
   },
   "master": {
    "1 clay, plate and hero": 2600,
-   "2 group edits and wheel": 1200
+   "2 group edits and wheel": 2800
   }
  },
- "left_of_cap": 60990,
+ "left_of_cap": 59390,
  "left_by_room_cap": {
   "dining": 4850,
-  "master": 7350
+  "master": 5750
  },
  "free_calls": [],
  "jobs": [
@@ -410,6 +410,74 @@
    "room": "master",
    "state": "sent",
    "pid": "b67269c4-c5e9-4ec8-a995-a49a15b7c8a1"
+  },
+  {
+   "frame": "MB1-MC E4 shelf vase (retry of E3 item 2 on its own crop)",
+   "slot": "shelf-vase-left",
+   "stage": "2 group edits and wheel",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 1600 for 4 (2026-12-10)",
+   "why": "E3 left the vase at ~0.5x its 35 cm box; SIZE > 10% is an edit",
+   "input": "image 1 crop of def1 (E3 pasted) (1960,0,2720,428) x3.37 ac1c16ec (sha 8b6586c3e36e5c2c); text only; no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mbmc-e4.txt (8a777fbb47e30183)",
+   "key": "mbmc-e4-r1-20261210",
+   "date": "2026-12-10",
+   "style": "modern-country",
+   "room": "master",
+   "state": "sent",
+   "pid": "784ad07b-ac50-49e7-be5b-fcc8962088c2"
+  },
+  {
+   "frame": "MB0-MC C-2 lumbar sage on the clean bed",
+   "slot": "cushions v2 cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master sage",
+   "stage": "2 group edits and wheel",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 1600 for 4 (2026-12-10)",
+   "why": "brief ch. 5 option 2, in context on the clean surface (E2)",
+   "input": "image 1 crop of clean0 (760,520,1960,1195) x2.13 deceb65e (sha b088fa493a64133a); text only; no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mbmc-c2-mb0.txt (c38bcbcc65b518ed)",
+   "key": "mbmc-c2-mb0-r1-20261210",
+   "date": "2026-12-10",
+   "style": "modern-country",
+   "room": "master",
+   "state": "sent",
+   "pid": "44c146d3-a0e4-498e-bcc0-13387b99f369"
+  },
+  {
+   "frame": "MB0-MC C-3 plaid green pair on the clean bed",
+   "slot": "cushions v3 cushions-cj-linen-look-ivory Plaid Green",
+   "stage": "2 group edits and wheel",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 1600 for 4 (2026-12-10)",
+   "why": "brief ch. 5 option 3, in the footprint of option 1, on the clean surface (E2)",
+   "input": "image 1 crop of clean0 deceb65e (sha b088fa493a64133a); text only; no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mbmc-c3-mb0.txt (a172cffe2ac32d9f)",
+   "key": "mbmc-c3-mb0-r1-20261210",
+   "date": "2026-12-10",
+   "style": "modern-country",
+   "room": "master",
+   "state": "sent",
+   "pid": "217766b9-99ea-448f-98c4-f38953c1a850"
+  },
+  {
+   "frame": "MB1-MC C-2 lumbar sage on the clean bed (room-wheel ch. 7 continuation)",
+   "slot": "cushions v2",
+   "stage": "2 group edits and wheel",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 1600 for 4 (2026-12-10)",
+   "why": "the option in the second frame, same batch (room-wheel 2.1/7)",
+   "input": "image 1 crop of clean1 (960,470,1880,988) x2.78 c2eca900 (sha 0110f07ccbd2aa04); text only; no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mbmc-c2-mb1.txt (21244585aba42f76)",
+   "key": "mbmc-c2-mb1-r1-20261210",
+   "date": "2026-12-10",
+   "style": "modern-country",
+   "room": "master",
+   "state": "sent",
+   "pid": "52c2d148-9678-4b03-a82b-1031145a7954"
   }
  ]
 }
