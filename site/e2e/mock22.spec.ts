@@ -24,7 +24,7 @@ type Frame = { room: string; style: string; slots: Slot[] };
 type ShopVariant = { supplier_sku: string | null; retail_agorot: number | null; active: boolean };
 type Shop = { id: string; card_id?: string; price_agorot: number | null; variants_full: ShopVariant[] };
 const shop = new Map(read<{ products: Shop[] }>('.generated/catalog.tour-rooms.full.json').products.map((p) => [p.card_id ?? p.id, p]));
-const holds = read<{ cards: Record<string, { state: 'unsold' | 'soon' }> }>('tools/tour/holds.json').cards;
+const holds = read<{ cards: Record<string, { state: 'unsold' | 'soon'; pending_room?: string }> }>('tools/tour/holds.json').cards;
 const wm = (id: string) => read<Frame>(`.generated/tour.${id}.warm-modern.json`);
 const styleFrames = read<{ frames: Record<string, Frame> }>('.generated/tour.styles.json').frames;
 const slot = (f: Frame, id: string) => f.slots.find((s) => s.id === id)!;
@@ -229,7 +229,8 @@ test.describe('MOCK22: the Japandi kitchen in the tour (FB59) and FB59’s sale 
           expect([o.product_id, o.price_agorot, o.available], `${f.room} ${s.id} ${o.position}`).toEqual([null, null, false]);
           expect(o.sale?.state ?? null, `${f.room} ${s.id} ${o.position}`).toBe(h.state === 'soon' ? 'soon' : null);
         }
-    expect([...seen].sort()).toEqual(Object.keys(holds).sort());
+    // a hold with pending_room (FB72) waits for a frame not built yet (tools/make-tour-rooms.ts)
+    expect([...seen].sort()).toEqual(Object.keys(holds).filter((k) => !holds[k].pending_room).sort());
     const pleated = (f: Frame, id: string) => slot(f, id).options.find((o) => o.card_id === 'pendant-cj-scalloped-pleated-bell');
     expect(pleated(wm('dining'), 'dining-pendant')).toBeTruthy();
     expect(pleated(wm('living-room'), 'pendant')).toBeTruthy();
