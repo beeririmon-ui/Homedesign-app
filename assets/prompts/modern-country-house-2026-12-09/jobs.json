@@ -20,10 +20,10 @@
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier image in any call (the one exception, FB67: a print's artwork, by code homography, never sent).",
- "tokens_total": 7100,
+ "tokens_total": 9700,
  "by_room": {
   "dining": 7100,
-  "master": 0
+  "master": 2600
  },
  "by_room_stage": {
   "dining": {
@@ -32,12 +32,14 @@
    "3 fixes": 800,
    "3 sample slot": 400
   },
-  "master": {}
+  "master": {
+   "1 clay, plate and hero": 2600
+  }
  },
- "left_of_cap": 64790,
+ "left_of_cap": 62190,
  "left_by_room_cap": {
   "dining": 4850,
-  "master": 11150
+  "master": 8550
  },
  "free_calls": [],
  "jobs": [
@@ -288,6 +290,74 @@
    "room": "dining",
    "state": "sent",
    "pid": "a3a6b520-5174-4047-9015-e484aa31ff36"
+  },
+  {
+   "frame": "MB0-MC plate P-MB0MC",
+   "slot": null,
+   "stage": "1 clay, plate and hero",
+   "model": "seedream-5-pro 2K i2i (aspect auto)",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-10)",
+   "why": "brief ch. 7 P-MB0: the empty room from the clay, lamps off, no products",
+   "input": "image 1 guide-plate-MB0 e96f746f (sha256 0e223209671b2852); image 2 M0-MC public frame fix1 ceb6696f; no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mbmc-pmb0.txt",
+   "key": "mbmc-pmb0-r1-20261210",
+   "date": "2026-12-10",
+   "style": "modern-country",
+   "room": "master",
+   "state": "sent",
+   "pid": "3fdb905e-cfa7-4ca3-b3e5-e6b87113e17f"
+  },
+  {
+   "frame": "MB1-MC plate P-MB1MC",
+   "slot": null,
+   "stage": "1 clay, plate and hero",
+   "model": "seedream-5-pro 2K i2i (aspect auto)",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 650 (2026-12-10)",
+   "why": "brief ch. 7 P-MB1: the empty room from the clay, lamps off, no products",
+   "input": "image 1 guide-plate-MB1 319abe89 (sha256 da4aa2dc86d8cce7); image 2 M0-MC public frame fix1 ceb6696f; no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mbmc-pmb1.txt",
+   "key": "mbmc-pmb1-r1-20261210",
+   "date": "2026-12-10",
+   "style": "modern-country",
+   "room": "master",
+   "state": "sent",
+   "pid": "6bcf7920-0781-481e-a709-f539fd36713d"
+  },
+  {
+   "frame": "MB0-MC hero H-MB0MC",
+   "slot": null,
+   "stage": "1 clay, plate and hero",
+   "model": "seedream-5-pro 2K i2i (aspect auto)",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 1300 for 2 (2026-12-10)",
+   "why": "brief ch. 7 H-MB0: the plate with every product at its clay box, lamps on, print areas blank (FB67)",
+   "input": "image 1 plate P-MB0MC r1 (pid 3fdb905e, sha256 0823a5f98e1b75de); refs M0-MC frame ceb6696f (materials only), guide-hero-MB0 71894f6d (56374d1136d7389c), our stills board MB0 54552e26 (bedding, sill vase; ef7ea742a667f61a), our stills board MB1 d5e7764d (jute basket, pitcher and jar; 6235b8ccd45d24d8); no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mbmc-hmb0.txt (sha256 cfb2ec51eae18406)",
+   "key": "mbmc-hmb0-r1-20261210",
+   "date": "2026-12-10",
+   "style": "modern-country",
+   "room": "master",
+   "state": "sent",
+   "pid": "c11c790d-ac19-4627-bfb9-4155c4ac059c"
+  },
+  {
+   "frame": "MB1-MC hero H-MB1MC",
+   "slot": null,
+   "stage": "1 clay, plate and hero",
+   "model": "seedream-5-pro 2K i2i (aspect auto)",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 1300 for 2 (2026-12-10)",
+   "why": "brief ch. 7 H-MB1: the plate with every product at its clay box, lamps on, print areas blank (FB67)",
+   "input": "image 1 plate P-MB1MC r1 (pid 6bcf7920, sha256 1fecb8dbb4f022c9); refs M0-MC frame ceb6696f (materials only), guide-hero-MB1 0ea6068a (b932e7b1bcdedde8), our stills boards MB0 54552e26 and MB1 d5e7764d; no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mbmc-hmb1.txt (sha256 0b8baf09883b0c02)",
+   "key": "mbmc-hmb1-r1-20261210",
+   "date": "2026-12-10",
+   "style": "modern-country",
+   "room": "master",
+   "state": "sent",
+   "pid": "cfe8265e-4110-4bf2-85f2-efecf1c1b399"
   }
  ]
 }

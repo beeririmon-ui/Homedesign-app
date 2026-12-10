@@ -123,7 +123,8 @@ test.describe('MOCK24: three living rooms in their styles, and the print wheel (
     await open(page, 'framed-art');
     const dialog = page.getByRole('dialog');
     await expect(dialog.locator('.arc.ring .arc-card')).toHaveCount(opts.length);
-    await expect(dialog.locator('.arc.ring .arc-card > [data-pic="studio"]')).toHaveCount(opts.length);
+    // each card is the option's artwork, the prints side by side (its own file: no sheet)
+    await expect(dialog.locator('.arc.ring .arc-card > img')).toHaveCount(opts.length);
     await expect(dialog.locator('.tour-info')).toContainText(ils(opts[0]!.price_agorot!));
     await page.keyboard.press('ArrowLeft');
     await expect.poll(() => checked(page)).toMatch(new RegExp(`^2 מתוך ${opts.length}`));

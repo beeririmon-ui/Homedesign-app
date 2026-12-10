@@ -4,13 +4,16 @@
  "decision": "FB63 (2026-12-09): approval 2 for all Nordic rooms and the house cap 49,515 ('Approved, 49,515'; no living room, no clips); FB66 (2026-12-09): approval 3 for M0-N opens it",
  "cap": 49515,
  "caps_by_room": {
-  "dining": 7350
+  "dining": 7350,
+  "master": 10050
  },
  "estimate_by_room": {
-  "dining": 5880
+  "dining": 5880,
+  "master": 8040
  },
  "briefs": {
-  "dining": "briefs/scene-nordic-dining-2026-12-09.md (ch. 6: estimate 5,880, cap 7,350)"
+  "dining": "briefs/scene-nordic-dining-2026-12-09.md (ch. 6: estimate 5,880, cap 7,350)",
+  "master": "briefs/scene-nordic-master-2026-12-09.md (ch. 6: estimate 8,040, cap 10,050)"
  },
  "run_allowances": [
   {
@@ -24,17 +27,25 @@
    "room": "dining",
    "who": "the coordinator",
    "allowance": "stage 2 of room-pipeline: group edits E1-E4 (nano 2K, only where needed) and the runner sample slot (R-W only if needed); exposure by a code grade in stage 3 (no re-render)"
+  },
+  {
+   "date": "2026-12-10",
+   "room": "master",
+   "who": "the coordinator",
+   "allowance": "MB0-N and MB1-N, stage 1 of room-pipeline: the clay, the plates P-MB0/P-MB1 and the heroes H-MB0/H-MB1 (seedream 2K); stop after the heroes"
   }
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier (SKU) image in any call, as input or reference.",
- "tokens_total": 7050,
+ "tokens_total": 8350,
  "by_room": {
-  "dining": 7050
+  "dining": 7050,
+  "master": 1300
  },
- "left_of_cap": 44415,
+ "left_of_cap": 41165,
  "left_by_room_cap": {
-  "dining": 2250
+  "dining": 300,
+  "master": 8750
  },
  "free_calls": [
   {
@@ -364,6 +375,34 @@
    "input": "our flux-2 still, no supplier image",
    "state": "submitted",
    "pid": "87fe3630-44fa-4b4e-b502-2ec09e952e9b"
+  },
+  {
+   "key": "mbn-pmb0n-r1-20261210",
+   "date": "2026-12-10",
+   "style": "nordic",
+   "room": "master",
+   "stage": "1 plate (P-MB0)",
+   "model": "seedream-5-pro i2i 2K",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 1,300 for 2 (2026-12-10)",
+   "input": "our clay guide only, no supplier image",
+   "prompt": "assets/prompts/nordic-house-2026-12-09/master/mbn-pmb0n-r1-20261210.json",
+   "state": "submitted",
+   "pid": "3c538ab9-5e8a-411d-a368-1d4d51e012e3"
+  },
+  {
+   "key": "mbn-pmb1n-r1-20261210",
+   "date": "2026-12-10",
+   "style": "nordic",
+   "room": "master",
+   "stage": "1 plate (P-MB1)",
+   "model": "seedream-5-pro i2i 2K",
+   "tokens": 650,
+   "priced": "var2_estimate_cost 1,300 for 2 (2026-12-10)",
+   "input": "our clay guide only, no supplier image",
+   "prompt": "assets/prompts/nordic-house-2026-12-09/master/mbn-pmb1n-r1-20261210.json",
+   "state": "submitted",
+   "pid": "4921d218-041f-4bde-a9ef-0bd2635f5a9e"
   }
  ]
 }
