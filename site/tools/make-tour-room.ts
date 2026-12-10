@@ -1984,9 +1984,10 @@ if (c.print_wheel) {
       printSaid.push(`${label}: ${hold ? 'held' : 'no shop record'}`);
       continue;
     }
-    const axis = card.options?.axes?.find((a) => a.id === 'design');
+    // the designs' axis: the schema's `pattern` (the sourcing tool wrote `design` first)
+    const axis = card.options?.axes?.find((a) => a.id === 'pattern' || a.id === 'design');
     const parts = o.designs.map((d) => {
-      const sku = card.options?.skus?.find((k) => k.values.design === d && k.values.size === pw.size);
+      const sku = card.options?.skus?.find((k) => (k.values.pattern ?? k.values.design) === d && k.values.size === pw.size);
       const v = sku ? p.variants_full?.find((x) => x.supplier_sku === sku.id && x.active !== false) : undefined;
       const file = sku?.image ? join(CACHE, `${createHash('sha256').update(sku.image).digest('hex').slice(0, 24)}.bin`) : null;
       return { d, sku, v, file, drop: art.drop[`${o.card}:${d}`], label_he: axis?.values.find((x) => x.id === d)?.label_he ?? d };

@@ -216,7 +216,7 @@ test.describe('MOCK8: the arrival by scroll, the cushion wheel, the studio pictu
       seen[id] = s.options.map((o) => (o.studio ? (o.studio.preview_only ?? false) : null));
     }
     note('studio-mock8.json', seen);
-    // every option has its studio picture; the work room's prints are the preview's only (rights, PR1)
+    // every option has its studio picture; MOCK24 (FB67): no print is the preview's only any more (PR1's rights rule is gone)
     for (const [id, v] of Object.entries(seen)) {
       expect(v.length, id).toBeGreaterThanOrEqual(2);
       expect(
@@ -224,8 +224,8 @@ test.describe('MOCK8: the arrival by scroll, the cushion wheel, the studio pictu
         `${id}: every option has its studio picture`,
       ).toBe(true);
       expect(
-        v.every((x) => x === (id === 'work')),
-        `${id}: preview only where the rights are not confirmed`,
+        v.every((x) => x === false),
+        `${id}: no picture is the preview's only (FB67)`,
       ).toBe(true);
     }
     // and the wheel shows them (the bedroom's throw)

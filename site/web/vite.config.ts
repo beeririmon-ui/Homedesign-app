@@ -118,33 +118,10 @@ function bundleGraph(): Plugin {
 }
 
 /**
- * MOCK13.1 (PR1: no public close-up of a print before the seller's written rights): in the share build no print or wall
- * art has a studio picture. tools/make-tour-room.ts puts those on sheets of their own (`studio-prints`); here every
- * reference to one (an option's `studio`, the product page's entry) leaves the room data before it is bundled, so the
- * product shows its name; tools/finalize-artifact.ts never copies those sheets, and tools/check-artifact.ts fails on one.
+ * MOCK24 (FB67, 2026-12-09): prints are public — in the room, up close and on the product page. MOCK13.1's share-build
+ * strip of the prints' studio pictures (`sharePrintsOut`) and MOCK23's removal of the old Nordic room's prints from an
+ * Artifact (`publicPrintsOut`) are gone; a print is sold "ללא מסגרת" (PR1), which the product page says.
  */
-function sharePrintsOut(): Plugin {
-  const isData = (id: string) => /[\\/]\.generated[\\/](tour\.[^\\/]+|studio-by-product)\.json$/.test(id.replace(/\?.*$/, ''));
-  const onPrints = (v: unknown) => !!v && typeof v === 'object' && /\/studio-prints(-\d+)?\.\d+$/.test(String((v as { src?: unknown }).src ?? ''));
-  const strip = (x: unknown): void => {
-    if (Array.isArray(x)) x.forEach(strip);
-    else if (x && typeof x === 'object')
-      for (const [k, v] of Object.entries(x as Record<string, unknown>)) {
-        if (onPrints(v)) delete (x as Record<string, unknown>)[k];
-        else strip(v);
-      }
-  };
-  return {
-    name: 'hd-share-prints-out',
-    enforce: 'pre',
-    transform(code, id) {
-      if (!isData(id)) return null;
-      const data: unknown = JSON.parse(code);
-      strip(data);
-      return { code: JSON.stringify(data), map: null };
-    },
-  };
-}
 
 /**
  * MOCK20 (PR1, 2026-12-05): an Artifact (the preview and the share build) is a public build: a `public: false` slot of a
@@ -186,26 +163,6 @@ function publicOff(): Plugin {
       if (!isData(id)) return null;
       const data: unknown = JSON.parse(code);
       walk(data);
-      return { code: JSON.stringify(data), map: null };
-    },
-  };
-}
-
-/**
- * MOCK23 (QA SB2, PR1, 2026-12-09): an Artifact is a public build: the old Nordic room's prints and wall art (no written
- * rights) leave its scene before it is bundled (their layer, shadow and light sources), so nothing names or draws them;
- * tools/finalize-artifact.ts never copies their files, and tools/check-artifact.ts fails on one.
- */
-function publicPrintsOut(): Plugin {
-  const isScene = (id: string) => /[\\/]\.generated[\\/]scene\.[^\\/]+\.json$/.test(id.replace(/\?.*$/, ''));
-  const PRINT_SLOT = /^(framed-art|framed-prints|gallery-art)(-\d+)?$/;
-  return {
-    name: 'hd-public-prints-out',
-    enforce: 'pre',
-    transform(code, id) {
-      if (!isScene(id)) return null;
-      const data = JSON.parse(code) as { slots?: Record<string, Record<string, unknown>> };
-      for (const [k, s] of Object.entries(data.slots ?? {})) if (PRINT_SLOT.test(k)) Object.assign(s, { product: null, shadow: null, light: null });
       return { code: JSON.stringify(data), map: null };
     },
   };
@@ -304,7 +261,7 @@ export default defineConfig(({ mode }) => {
           },
         },
     plugins: artifact
-      ? [publicOff(), publicPrintsOut(), ...(SHARE ? [sharePrintsOut(), shareAliases()] : []), viteSingleFile({ removeViteModuleLoader: true })]
+      ? [publicOff(), ...(SHARE ? [shareAliases()] : []), viteSingleFile({ removeViteModuleLoader: true })]
       : PUBLIC
         ? [bundleGraph(), withoutTestPages()]
         : [bundleGraph()],

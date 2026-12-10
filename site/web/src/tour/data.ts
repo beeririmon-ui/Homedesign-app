@@ -93,6 +93,19 @@ export type TourOption = {
   /** MOCK22 (FB59, tools/tour/holds.json): this option alone is the studio's placeholder (W0's Israeli retailers' rugs,
    *  "בקרוב" as FB43's), where its slot's other options are not; the slot's own `sale` holds every option */
   sale?: SaleHold;
+  /** MOCK24 (FB67): an option of a print wheel: its artwork, one panel a print side by side in one file (`src`, w × h),
+   *  each panel's place [x, y, w, h] px, and the SKU of each print. The room draws each panel into its quad (the slot's
+   *  `print`); the wheel shows the file itself (`studio`) */
+  print?: { src: string; w: number; h: number; panels: [number, number, number, number][]; skus: string[] };
+};
+/** MOCK24 (FB67): a print wheel's geometry and light (tools/make-tour-room.ts `print_wheel`): per panel its quad (canvas
+ *  uv: TL, TR, BR, BL) and the inverse homography (row-major 3×3) from canvas uv to the print's own uv, and the light on
+ *  the blank print areas (a file over `box`, canvas uv [u0, u1, v0, v1]) that the artwork is multiplied by */
+export type TourPrint = {
+  quads: [number, number][][];
+  h: number[][];
+  shade: { src: string; box: Box };
+  size: string;
 };
 export type TourSlot = {
   id: string;
@@ -136,6 +149,10 @@ export type TourSlot = {
   /** MOCK20 (M0J-L12): enters and leaves with this slot (the reveal, the gathering): the cushions and the table group
    *  with the fixed sofa and table, whose layer holds their ghosts */
   reveal_with?: string;
+  /** MOCK24 (FB54): false: the mark opens no card (M0-MED's pendant: shown, not sold, no card and no photos) */
+  open_card?: false;
+  /** MOCK24 (FB67): a print wheel: every option draws the slot's one frame layer, and its artwork into these quads */
+  print?: TourPrint;
 };
 /** FB45 (FB43, 2026-12-03): `soon`, a placeholder of the studio's (the new living rooms' rug, rendered to the style's
  *  Bible with no supplier's SKU): "בקרוב, ממבחר החנויות השותפות", no price, no cart, and a page of its own
@@ -438,6 +455,15 @@ export const skuOf = (room: string, slot: string, pos: number): string | null =>
 /** FB20: a card's file (the wheel's card may be the option's studio picture) */
 export const cardFileUrl = (c: TourCard): string => mediaUrl(c.src);
 /** MOCK4: an atlas page's file at a width */
+/** MOCK24 (FB67): a print wheel's textures for an option: its artwork (mip levels: it is drawn small) and the light */
+export const printDraws = (r: TourData, s: TourSlot, pos: number): Draw[] => {
+  const o = s.print ? s.options.find((x) => x.position === pos)?.print : undefined;
+  if (!s.print || !o) return [];
+  return [
+    { key: `${r.room}:print:${s.id}:${pos}`, url: mediaUrl(o.src), rect: s.rect, shadow: false, mips: true },
+    { key: `${r.room}:print:${s.id}:shade`, url: mediaUrl(s.print.shade.src), rect: s.print.shade.box, shadow: false, mips: false },
+  ];
+};
 export const atlasUrl = (r: TourData, kind: 'product' | 'shadow', page: number, width: number): string =>
   mediaUrl(r.atlas![String(width)]![kind][page - 1]!.src, width, 'webp');
 

@@ -7,8 +7,7 @@
  *     ("בקרוב"), never a frame of another style; the tour style's rooms are tools/tour/frames.json's, unchanged;
  *  2. the Japandi living room (M0-J) is the first: its own style and name, the rug the FB43 stand-in ("soon", no price),
  *     the clay vase 589009 hidden (M0J-F5: its wheel keeps the black jar alone), no option buyable without a price;
- *  3. PR1: the frames over the sofa are the internal build's only — a public build (every Artifact) drops the slot, its
- *     own atlas pages and the lights masked by it; the internal build keeps them and swaps in those lights;
+ *  3. FB67 (MOCK24; PR1 before it): the frames over the sofa are public, with their print wheel (homography at run time);
  *  4. M0J-L12: the cushions, the sofa cover and the table group enter and leave with the fixed sofa and table.
  */
 import { readdirSync, readFileSync } from 'node:fs';
@@ -85,29 +84,34 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
     for (const s of r.slots) for (const o of s.options) if (!o.price_agorot || !o.product_id) expect(o.available, `${s.id} ${o.position}`).toBe(false);
   });
 
-  it('PR1: a public build drops the frames over the sofa, their pages and their lights; the internal build keeps them', () => {
+  it('FB67 (MOCK24): the frames over the sofa are public, with their print wheel; no slot is the internal build\'s only', () => {
     const raw = read<{ frames: Record<string, import('../src/tour/data').TourData> }>('../../.generated/tour.styles.json').frames['living-room--japandi']!;
-    const off = raw.slots.filter((s) => s.public === false).map((s) => s.id);
-    expect(off).toEqual(['framed-art']);
+    expect(raw.slots.filter((s) => s.public === false)).toEqual([]);
     const pub = D.forBuild(raw, true);
-    expect(pub.slots.map((s) => s.id)).not.toContain('framed-art');
-    expect(pub.for_sale).toBe(raw.for_sale_public);
-    expect(pub.for_sale).toBe(raw.for_sale! - 1);
-    for (const a of Object.values(pub.atlas!)) for (const p of [...a.product, ...a.shadow]) expect(p.internal).toBeUndefined();
-    expect((pub.lights ?? []).some((l) => l.atlas_int)).toBe(false);
-    // every page a public slot or light points at is a public page (the internal ones come last)
-    for (const [w, a] of Object.entries(pub.atlas!)) {
-      for (const s of pub.slots) if (s.atlas) expect(s.atlas[w]!.product[0]).toBeLessThanOrEqual(a.product.length);
-      for (const s of pub.slots) if (s.atlas) expect(s.atlas[w]!.shadow[0]).toBeLessThanOrEqual(a.shadow.length);
-      for (const l of pub.lights ?? []) expect(l.atlas[w]![0]).toBeLessThanOrEqual(a.shadow.length);
+    const art = pub.slots.find((s) => s.id === 'framed-art')!;
+    expect(art, 'the frames in a public build').toBeTruthy();
+    expect(art.closeup).toBe(true);
+    // the print wheel: a quad and its inverse homography a panel, the light on the blank print areas, two options
+    expect(art.print!.quads).toHaveLength(3);
+    expect(art.print!.h).toHaveLength(3);
+    expect(art.print!.shade.src).toBe('tour/living-room/japandi/print-shade');
+    expect(art.options.length).toBeGreaterThanOrEqual(2);
+    for (const o of art.options) {
+      expect(o.print!.panels).toHaveLength(3);
+      expect(o.price_agorot).toBeGreaterThan(0);
+      expect(o.dims_he).toContain('ללא מסגרת');
     }
-    const int = D.forBuild(raw, false);
-    expect(int.slots.map((s) => s.id)).toContain('framed-art');
-    const swapped = (raw.lights ?? []).filter((l) => l.atlas_int);
-    expect(swapped.length).toBeGreaterThan(0);
-    for (const l of swapped) expect(int.lights!.find((x) => x.id === l.id)!.atlas).toEqual(l.atlas_int);
-    // the internal build of the page (this test's flags) is what ROOMS holds
-    expect(D.ROOMS['living-room--japandi' as never as keyof typeof D.ROOMS].slots.map((s) => s.id)).toContain('framed-art');
+    expect(pub.wheels).toContain('framed-art');
+    // each quad's corners map to the print's corners (the inverse homography the page draws with)
+    for (const [i, q] of art.print!.quads.entries()) {
+      const m = art.print!.h[i]!;
+      const map = ([u, v]: [number, number]) => {
+        const w = m[6]! * u + m[7]! * v + m[8]!;
+        return [(m[0]! * u + m[1]! * v + m[2]!) / w, (m[3]! * u + m[4]! * v + m[5]!) / w];
+      };
+      const want = [[0, 0], [1, 0], [1, 1], [0, 1]];
+      q.forEach((p, k) => map(p).forEach((x, j) => expect(x).toBeCloseTo(want[k]![j]!, 4)));
+    }
   });
 
   it('M0J-L12: the cushions, the sofa cover and the table group enter and leave with the fixed sofa and table', () => {

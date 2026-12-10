@@ -2449,6 +2449,8 @@ export function TourPage() {
   }
   const picker = () => stage.current?.querySelector<HTMLElement>('.picker') ?? null;
   const openSlot = (s: TourSlot, from?: HTMLElement | null) =>
+    // MOCK24 (FB54): a product shown and not sold, with no card (M0-MED's pendant): its mark reads its line only
+    s.open_card !== false &&
     live.current.phase === 'room' &&
     live.current.house === WM &&
     // MOCK20 (FB53): any style's room on the canvas (a gate has no products to open)

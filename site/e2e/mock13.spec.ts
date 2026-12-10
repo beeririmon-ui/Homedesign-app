@@ -254,11 +254,11 @@ test.describe('MOCK13: smooth legs, the jump, the style menu, a close-up that al
     note('mock20-style-rooms.json', seen);
   });
 
-  test('FB52: the Japandi living room — its reveal from the unlit plate, the rug "בקרוב" to its page, the vase alone, PR1', async ({ page }) => {
+  test('FB52: the Japandi living room — its reveal from the unlit plate, the rug "בקרוב" to its page, the vase alone, the frames (FB67)', async ({ page }) => {
     await noIntro(page);
     await at(page, 'living-room--japandi');
     expect(await state(page)).toMatchObject({ style: 'japandi', room: 'living-room--japandi' });
-    // the internal build (HD_PUBLIC=0): the frames over the sofa are drawn here, and only here (PR1)
+    // the frames over the sofa are drawn in every build (FB67; PR1 kept them to the internal one)
     const slots = await page.evaluate(() => window.__hdTour!.room.slots.map((s) => s.id));
     expect(slots).toContain('framed-art');
     await expect(page.locator('.tour-spot[data-slot="framed-art"]')).toBeAttached();
@@ -294,23 +294,23 @@ test.describe('MOCK13: smooth legs, the jump, the style menu, a close-up that al
     expect(empty).toEqual({ empty: 1, full: null });
   });
 
-  test('PR1: the share build carries no frame over the sofa (no slot, no page, no mark)', () => {
+  test('FB67 (MOCK24): the share build carries the frames over the sofa and their print wheel; no internal page', () => {
     const share = join(SITE, 'dist-share');
     const html = readFileSync(join(share, 'index.html'), 'utf8');
     const japandi = read<{ slots: { id: string; src: string; public?: false }[] }>(join(SITE, '.generated/tour.living-room.japandi.json'));
-    const off = japandi.slots.filter((x) => x.public === false);
-    expect(off.map((x) => x.id)).toEqual(['framed-art']);
-    for (const x of off) expect(html.includes(x.src)).toBe(false);
+    expect(japandi.slots.filter((x) => x.public === false)).toEqual([]);
+    expect(japandi.slots.map((x) => x.id)).toContain('framed-art');
     expect(/\/internal\.(product|shadow)\.\d/.test(html)).toBe(false);
     const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
     expect(walk(join(share, 'media')).filter((f) => /\/internal\./.test(f))).toEqual([]);
-    // the Japandi room itself is there: its public pages, its empty base and its picture
+    // the Japandi room itself is there: its pages, its empty base, its picture and the print wheel's light and prints
     expect(html).toContain('tour/living-room/japandi/atlas.product.1');
+    expect(html).toContain('tour/living-room/japandi/print-shade');
     expect(
       walk(join(share, 'media/tour/living-room/japandi'))
         .map((f) => f.split('/').pop())
         .sort(),
-    ).toEqual(expect.arrayContaining(['atlas.product.1.1920.webp', 'base.1920.webp', 'empty.1920.webp', 'still.1920.webp']));
+    ).toEqual(expect.arrayContaining(['atlas.product.1.1920.webp', 'base.1920.webp', 'empty.1920.webp', 'still.1920.webp', 'print-shade.webp', 'print-1.webp', 'print-2.webp']));
   });
 
   for (const vp of [

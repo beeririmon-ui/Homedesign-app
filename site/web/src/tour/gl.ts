@@ -46,6 +46,10 @@ export type LayerDraw = {
   screen?: boolean;
   /** MOCK8 (FB16): drawn over the graded frame (a glow), after the grade */
   post?: boolean;
+  /** MOCK24 (FB67): a print's artwork warped into its frame: `key` is the artwork's texture, `panel` its place there
+   *  [x, y, w, h] px; `h` the inverse homography (row-major 3×3) from canvas uv to the print's uv; the light (`shade`, a
+   *  texture over `box`, canvas uv [u0, u1, v0, v1]) multiplies it; `sheen`, a faint glass (0: none) */
+  warp?: { panel: [number, number, number, number]; h: number[]; shade: string; box: Box; sheen: number };
 };
 export const layer = (key: string, rect: Box, shadow: boolean, code = 0, sub?: [number, number, number, number], screen = false): LayerDraw => ({
   key,
@@ -188,6 +192,42 @@ void main() {
     if (t.a < 0.5) discard;
     o = vec4(1.0, uCode, 0.0, 1.0);
   } else o = vec4(min(t.rgb * uGain, vec3(t.a)), t.a) * uOpacity;
+}`;
+
+/** MOCK24 (FB67): a print in its frame. The quad is the print's box on the canvas; each fragment's canvas point is mapped
+ *  to the print's own uv by the inverse homography (perspective-correct, so the print lies flat on the wall), outside the
+ *  print it is not drawn (the edge antialiased over a pixel), and the artwork is multiplied by the light the render left
+ *  on the blank paper (the sun stripes, the picture light, the falloff): the print is lit as the room is */
+const WARP_FS = `#version 300 es
+precision highp float;
+in vec2 vTex;
+in vec2 vFrame;
+uniform sampler2D uTex;
+uniform sampler2D uShade;
+uniform mat3 uH;
+uniform vec4 uPanel;
+uniform vec4 uBox;
+uniform float uOpacity;
+uniform float uDy;
+uniform float uSheen;
+uniform vec2 uClip;
+out vec4 o;
+void main() {
+  if (vFrame.x < uClip.x || vFrame.x > uClip.y) discard;
+  vec2 f = vec2(vFrame.x, vFrame.y - uDy);
+  vec3 q = uH * vec3(f, 1.0);
+  vec2 t = q.xy / q.z;
+  vec2 fw = max(fwidth(t), vec2(1e-6));
+  vec2 e = min(t, 1.0 - t) / fw;
+  float cov = clamp(min(e.x, e.y) + 0.5, 0.0, 1.0);
+  if (cov <= 0.0) discard;
+  vec2 tc = clamp(t, 0.0, 1.0);
+  vec3 art = texture(uTex, uPanel.xy + tc * uPanel.zw).rgb;
+  vec3 light = texture(uShade, clamp((f - uBox.xy) / uBox.zw, 0.0, 1.0)).rgb;
+  vec3 c = art * light;
+  c = 1.0 - (1.0 - c) * (1.0 - uSheen * (1.0 - tc.y));
+  float a = cov * uOpacity;
+  o = vec4(c * a, a);
 }`;
 
 /** the mask's edge: where the coverage changes between a texel's neighbours, written beside the coverage and the code */
@@ -458,6 +498,8 @@ type Tex = { tex: WebGLTexture; w: number; h: number; mips: boolean };
 export class TourGL {
   private gl: WebGL2RenderingContext;
   private layerProg: WebGLProgram;
+  /** MOCK24 (FB67): the print warp */
+  private warpProg: WebGLProgram;
   private displayProgs = new Map<number, { prog: WebGLProgram; loc: Record<string, WebGLUniformLocation | null> }>();
   private vao: WebGLVertexArrayObject;
   private textures = new Map<string, Tex>();
@@ -517,6 +559,9 @@ export class TourGL {
     this.edgeProg = this.program(DISPLAY_VS, EDGE_FS);
     for (const n of ['uRect', 'uDy', 'uTex', 'uOpacity', 'uLod', 'uGain', 'uCode', 'uClip', 'uMode', 'uOrg', 'uSub'])
       this.loc[`l.${n}`] = gl.getUniformLocation(this.layerProg, n);
+    this.warpProg = this.program(LAYER_VS, WARP_FS);
+    for (const n of ['uRect', 'uDy', 'uTex', 'uShade', 'uH', 'uPanel', 'uBox', 'uOpacity', 'uSheen', 'uClip'])
+      this.loc[`w.${n}`] = gl.getUniformLocation(this.warpProg, n);
     const vao = gl.createVertexArray()!;
     gl.bindVertexArray(vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -748,6 +793,11 @@ export class TourGL {
     for (const [i, l] of layers.entries()) {
       const t = this.textures.get(l.key);
       if (!t || l.opacity <= 0) continue;
+      // MOCK24 (FB67): a print in its frame (never a product under a finger: its frame's layer is)
+      if (l.warp) {
+        if (mode === 'compose') this.drawWarp(l, t, w, h);
+        continue;
+      }
       if (mode === 'mask') {
         if (!l.code || l.shadow) continue;
         gl.disable(gl.BLEND);
@@ -783,6 +833,39 @@ export class TourGL {
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     gl.disable(gl.BLEND);
+  }
+
+  /** MOCK24 (FB67): one print warped into its quad, times its light, over what is drawn (premultiplied) */
+  private drawWarp(l: LayerDraw, t: Tex, w: number, h: number): void {
+    const gl = this.gl;
+    const wp = l.warp!;
+    const sh = this.textures.get(wp.shade);
+    if (!sh) return;
+    gl.useProgram(this.warpProg);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, sh.tex);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, t.tex);
+    gl.uniform1i(this.loc['w.uTex']!, 0);
+    gl.uniform1i(this.loc['w.uShade']!, 1);
+    const x0 = Math.floor(l.rect[0] * w) - 1;
+    const x1 = Math.ceil(l.rect[1] * w) + 1;
+    const y0 = Math.floor(l.rect[2] * h) - 1;
+    const y1 = Math.ceil(l.rect[3] * h) + 1;
+    gl.uniform4f(this.loc['w.uRect']!, x0 / w, x1 / w, y0 / h, y1 / h);
+    gl.uniform1f(this.loc['w.uDy']!, l.dy);
+    gl.uniform1f(this.loc['w.uOpacity']!, l.opacity);
+    gl.uniform1f(this.loc['w.uSheen']!, wp.sheen);
+    gl.uniform2f(this.loc['w.uClip']!, l.clip[0], l.clip[1]);
+    const m = wp.h;
+    // GLSL reads a mat3 by columns
+    gl.uniformMatrix3fv(this.loc['w.uH']!, false, [m[0]!, m[3]!, m[6]!, m[1]!, m[4]!, m[7]!, m[2]!, m[5]!, m[8]!]);
+    gl.uniform4f(this.loc['w.uPanel']!, wp.panel[0] / t.w, wp.panel[1] / t.h, wp.panel[2] / t.w, wp.panel[3] / t.h);
+    gl.uniform4f(this.loc['w.uBox']!, wp.box[0], wp.box[2], wp.box[1] - wp.box[0], wp.box[3] - wp.box[2]);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.useProgram(this.layerProg);
   }
 
   /**

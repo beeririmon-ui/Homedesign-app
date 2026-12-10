@@ -2,9 +2,8 @@
  * MOCK23 (2026-12-09, QA docs/qa/qa-share-bughunt-2026-12-09.json): the share build's blocking findings and the phone's
  * back, before the owner shares the link.
  *
- *  SB1 (PR1): the living room's print triptych (631735, rights "unclear") is ×1 only: no close-up of it, no zoom in the
- *      frame, and every other close-up keeps out of it;
- *  SB2 (PR1): no print's room layer of the old Nordic room in an Artifact, and a print's product page says "ללא מסגרת",
+ *  SB1 (PR1), undone by FB67 (MOCK24): the living room's print triptych is shown up close like any product;
+ *  SB2 (PR1): the old Nordic room's print layers ship in an Artifact (FB67), and a print's product page says "ללא מסגרת",
  *      never names it framed, offers no framed SKU, and never shows an empty picture;
  *  SB3 (FB59, FB43): the warm-modern rug is the studio's "בקרוב" placeholder everywhere: its slots lead to its /soon/
  *      page, and no build has a product page for a card the tour holds;
@@ -85,15 +84,12 @@ const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).fl
 test.describe('MOCK23: the share bug hunt (SB1–SB3) and the phone’s back', () => {
   test.describe.configure({ timeout: 300_000 });
 
-  test('SB1 (PR1): the living room’s print triptych is ×1 only — no close-up of it, no zoom, the others keep out of it', async ({ browser }) => {
+  test('SB1, undone by FB67 (MOCK24): the living room’s print triptych is shown up close like any product', async ({ browser }) => {
     const d = wm('living-room');
-    expect(d.x1).toContain('framed-art');
-    expect(d.zoom).toBe(false);
-    expect(slot(d, 'framed-art').closeup).toBe(false);
-    expect(d.avoid.length).toBeGreaterThan(0);
+    expect(d.x1).not.toContain('framed-art');
+    expect(slot(d, 'framed-art').closeup).toBe(true);
     const page = await newPage(browser);
     await at(page, 'living-room');
-    await expect(page.locator('#tour-zoom')).toBeHidden();
     await page
       .locator('.tour-spot[data-slot="framed-art"]')
       .first()
@@ -102,17 +98,16 @@ test.describe('MOCK23: the share bug hunt (SB1–SB3) and the phone’s back', (
     await atRest(page).catch(() => undefined);
     await page.waitForFunction(() => window.__hdTour?.busy === false, undefined, { timeout: 60_000 });
     const z = await page.evaluate(() => window.__hdTour!.cam.z / window.__hdTour!.rest.z);
-    expect(z, 'the print is shown where it is (×1), never closer').toBeLessThanOrEqual(1.1);
+    expect(z, 'the print comes up close').toBeGreaterThan(1.1);
     await page.context().close();
   });
 
-  test('SB2 (PR1): no print’s room layer in an Artifact; a print’s page says "ללא מסגרת", never framed, never an empty picture', async ({ browser }) => {
-    // the builds: no old Nordic room's print layer, shipped or named
+  test('SB2 (PR1), FB67: a print’s room layer ships in an Artifact; a print’s page says "ללא מסגרת", never framed, never an empty picture', async ({ browser }) => {
+    // MOCK24 (FB67): prints are public — the old Nordic room's print layers ship and are named (MOCK23's removal undone)
     for (const dist of ['dist-share', 'dist-artifact']) {
       const root = join(SITE, dist);
       const prints = walk(join(root, 'media')).filter((f) => /\/rooms\/[^/]+\/[^/]+\/[^/]+\/slots\/(framed-art|framed-prints|gallery-art)(-\d+)?\//.test(f));
-      expect(prints, dist).toEqual([]);
-      expect(/\/slots\/(framed-art|framed-prints|gallery-art)(-\d+)?\//.test(readFileSync(join(root, 'index.html'), 'utf8')), dist).toBe(false);
+      expect(prints.length, dist).toBeGreaterThan(0);
     }
     // a print's page in the share build, as the bedroom's mark leads to it
     const print = read<Full>('.generated/catalog.full.json').products.find((p) => PRINT.test(p.slot) && /ממוסגרת/.test(p.name_he));

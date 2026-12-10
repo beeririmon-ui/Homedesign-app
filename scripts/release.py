@@ -11,7 +11,7 @@
 
 What a run does, in order, and it stops with a clear error at the first failure:
   1. site/: prepare:data, build:artifact (dist-artifact/, the preview) and build:share (dist-share/, HD_SHARE=1), each
-     with check-artifact (limits, the page contract, PR1: no print sheet in the share build). HD_OFFLINE=1 throughout:
+     with check-artifact (limits, the page contract, FB67: prints are public, PR1 now only "ללא מסגרת"). HD_OFFLINE=1 throughout:
      a supplier image is never downloaded.
   2. the studio-exclude.json guard: no excluded still is shown in any frame, no excluded wheel option is offered.
   3. the admin page: python3.12 studio/build.py --offline (never downloads), its send and remove list read back.
@@ -73,7 +73,8 @@ LATER = re.compile(r"^media/tour/route/leg(?:[2-9]|\d\d+)\.")  # the heavy route
 E2E_SPECS = ["e2e/mock13.spec.ts", "e2e/mock7.spec.ts", "e2e/pdp.spec.ts",  # FB45: the product page, from the tour and back
              "e2e/fb56.spec.ts",  # FB56: the chosen style holds through every way in and out of the tour
              "e2e/mock22.spec.ts",  # MOCK22 (FB59): the Japandi kitchen in the tour, and FB59's sale states
-             "e2e/mock23.spec.ts"]  # MOCK23: the share bug hunt's SB1-SB3 (PR1, FB59) and the phone's back in the Artifact
+             "e2e/mock23.spec.ts",  # MOCK23: the share bug hunt's SB1-SB3 (PR1, FB59) and the phone's back in the Artifact
+             "e2e/mock24.spec.ts"]  # MOCK24: three living rooms in their styles, and the print wheel (FB67)
 KNOWN_FLAKES = [  # status/backlog-low.md: a failure here is reported as known, never as a pass or a block
     {"id": "MOCK11-L1", "file": "mock7.spec.ts", "title": re.compile(r"^FB20, the 3D wheel: the throw on a ring"),
      "why": "the reveal in the 3D wheel counts too few frames on a loaded machine (2026-11-27)"},
@@ -84,7 +85,8 @@ TEXT = re.compile(r"\.(html|js|mjs|css|json|txt|svg|xml|webmanifest|map)$")
 SUPPLIER_HOST = re.compile(
     r"(?i)\b(?:[a-z0-9-]+\.)*(?:alicdn|aliexpress(?:-media)?|alibaba|cjdropshipping|zendrop|yakkyofy|temu|dsers)"
     r"\.(?:com|us|ru|net|co)\b|\bae0\d\.alicdn|\bcbu0\d\.alicdn")
-SUPPLIER_PATH = re.compile(r"^media/(?:products|story/products)/|/studio-prints(?:-\d+)?\.\d+\.webp$")
+# MOCK24 (FB67): a print's studio sheet (our own still) ships in the share build too; PR1 kept it out
+SUPPLIER_PATH = re.compile(r"^media/(?:products|story/products)/")
 # MOCK14 (SHARE-L1): a supplier's name, a CJ card id or a listing's number in the share build's text. One list with the
 # share build's aliasing (site/web/scripts/share-safe.ts): site/tools/share/supplier-patterns.json. The preview keeps its
 # card ids (the owner's own view); the share build fails on any match.
@@ -367,7 +369,7 @@ def scan(names: list[str]) -> dict:
                 else:
                     supplier_photos += 1
             if name == "share" and SUPPLIER_PATH.search(path):
-                hit("print sheet (PR1)" if "studio-prints" in path else "supplier photo path", "a shipped file", path)
+                hit("supplier photo path", "a shipped file", path)
             if not TEXT.search(path):
                 continue
             text = p.read_text(encoding="utf-8", errors="replace")

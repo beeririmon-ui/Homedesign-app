@@ -25,6 +25,7 @@ import {
   emptyOf,
   layerUrl,
   nordicLayers,
+  printDraws,
   setRoom,
   tour,
   widthFor,
@@ -291,7 +292,10 @@ export class TourEngine {
   /** an option's layer and shadow, loaded and on the GPU */
   option(slotId: string, pos: number, priority = 0): Promise<void> {
     const s = this.slot(slotId);
-    return Promise.all(this.keys(s, pos).map((k) => this.ensure(k, priority, true))).then(() => undefined);
+    // MOCK24 (FB67): and a print option's artwork and its frame's light
+    return Promise.all([...this.keys(s, pos).map((k) => this.ensure(k, priority, true)), ...printDraws(tour, s, pos).map((k) => this.ensure(k, priority, k.mips ?? false))]).then(
+      () => undefined,
+    );
   }
   slot(id: string): TourSlot {
     return tour.slots.find((s) => s.id === id)!;
@@ -321,7 +325,12 @@ export class TourEngine {
     const pos = (s: TourSlot) => sel[s.id] ?? 1;
     // MOCK20: and the empty room's base (the unlit plate), which a reveal starts from
     const empty = emptyOf(w, r);
-    const draws = [baseOf(WM, this.ext, w, r), ...(empty ? [empty] : []), ...r.slots.flatMap((s) => this.keys(s, pos(s), r)), ...this.lights(r)];
+    const draws = [
+      baseOf(WM, this.ext, w, r),
+      ...(empty ? [empty] : []),
+      ...r.slots.flatMap((s) => [...this.keys(s, pos(s), r), ...printDraws(r, s, pos(s))]),
+      ...this.lights(r),
+    ];
     return Promise.all(draws.map((d) => this.ensure(d, priority, d.mips ?? !d.key.endsWith(':base')))).then(() => undefined);
   }
   /**
@@ -546,7 +555,29 @@ export class TourEngine {
         ] as [LayerDraw, LayerDraw];
       });
       // every shadow of the slot under every product of it (a swap draws two of each)
-      out.push(...made.map((m) => m[0]), ...made.map((m) => m[1]));
+      out.push(...made.map((m) => m[0]));
+      if (!s.print) out.push(...made.map((m) => m[1]));
+      else
+        // MOCK24 (FB67): a print wheel: the frame, then each pose's artwork in its quads (a swap cross-fades the prints)
+        poses.forEach((p, n) => {
+          const pos = p.pos ?? this.selection[s.id]!;
+          const o = s.options.find((x) => x.position === pos)?.print;
+          out.push(made[n]![1]);
+          if (!o) return;
+          const [art, shade] = printDraws(tour, s, pos);
+          o.panels.forEach((panel, i) => {
+            const q = s.print!.quads[i]!;
+            const xs = q.map((x) => x[0]);
+            const ys = q.map((x) => x[1]);
+            out.push({
+              ...layer(art!.key, [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)], false),
+              opacity: p.a ?? 1,
+              dy: p.dy ?? 0,
+              clip: p.clip ?? [0, 1],
+              warp: { panel, h: s.print!.h[i]!, shade: shade!.key, box: s.print!.shade.box, sheen: 0 },
+            });
+          });
+        });
     }
     // MOCK4: the light last, in screen, with its product (the render folder's formula: every product, then the light)
     for (const l of this.lights()) {
