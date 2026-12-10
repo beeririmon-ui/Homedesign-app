@@ -5,7 +5,7 @@
  *  - the engine's background load never takes a many-option slot ahead (data.ts `behind`);
  *  - the kids' rooms as generated: the owner's counts (boy 13, girl 12; the bath 19 with B1's planter), the safety rule
  *    (the Roman blind and the pendant shown and not sold, the toys waiting for EN 71), no mark for the plan-B furniture,
- *    the kids shell's cameras (the girl's the boy's plus girl_offset_y), and the prints at ×1 only.
+ *    the kids shell's cameras (the girl's the boy's plus girl_offset_y), and the prints (×1 only until FB67, MOCK24).
  * What the page does with them is held in the browser (e2e/mock6.spec.ts).
  */
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -195,7 +195,7 @@ describe('MOCK6: the kids’ rooms as built (tools/make-tour-room.ts)', () => {
     for (const s of girl.slots) expect(s.depth_m).toBeCloseTo(bd[s.id]!, 3);
   });
 
-  it('the throw is the wheel in each, V1–V3 on the frame’s own atlas pages; the prints are ×1 only, so no zoom', () => {
+  it('the throw is the wheel in each, V1–V3 on the frame’s own atlas pages; the prints up close like any product (FB67)', () => {
     for (const room of ['boy', 'girl'] as const) {
       const r = d.ROOMS[room];
       expect(r.sample).toBe('bedspread');
@@ -205,9 +205,10 @@ describe('MOCK6: the kids’ rooms as built (tools/make-tour-room.ts)', () => {
       expect(t.atlas_opts?.['1920']).toHaveLength(3);
       // the three share the default's shadow
       expect(new Set(t.shadows)).toEqual(new Set([1]));
-      expect(r.zoom).toBe(false);
-      expect(r.avoid).toHaveLength(1);
-      expect(r.slots.find((s) => s.id === 'framed-prints')!.closeup).toBe(false);
+      // MOCK24 (FB67): the written rights PR1 asked for are no longer a condition: no print is ×1 only any more
+      expect(r.zoom).toBe(true);
+      expect(r.avoid).toHaveLength(0);
+      expect(r.slots.find((s) => s.id === 'framed-prints')!.closeup).toBe(true);
       // a frame's pages: one for the products, one for the shadows (the sample's own pages are gone)
       expect(r.atlas!['1920']!.product.map((p) => p.src)).toEqual([`tour/${room}/warm-modern/atlas.product.1`]);
     }

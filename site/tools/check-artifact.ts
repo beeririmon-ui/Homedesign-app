@@ -80,7 +80,27 @@ if (SHARE) {
 // the publishes: one, or the page and the rest, then the route's new legs (MOCK11)
 const size = (fs: string[]) => fs.reduce((n, f) => n + statSync(f).size, 0);
 const later = (f: string) => /^media\/tour\/route\/leg(?:[2-9]|\d\d+)\./.test(relative(OUT, f));
-const batches = bytes <= PUBLISH.split ? [files] : [files.filter((f) => !later(f)), files.filter(later)];
+// MOCK24: as many publishes as the files take, as scripts/release.py `batches` sends them: the page in each, the small
+// files first and the route's heavy legs last, each publish at most 255 files (the page one of them) and 64 MB. Three
+// more living rooms and the print wheels (FB67) passed 255 in the first of two
+const pageFile = join(OUT, 'index.html');
+const batches: string[][] = [];
+{
+  const rest = files.filter((f) => f !== pageFile).sort((a, b) => Number(later(a)) - Number(later(b)) || relative(OUT, a).localeCompare(relative(OUT, b)));
+  let cur: string[] = [pageFile];
+  let curBytes = statSync(pageFile).size;
+  for (const f of rest) {
+    const n = statSync(f).size;
+    if (cur.length + 1 > PUBLISH.files || curBytes + n > PUBLISH.bytes) {
+      batches.push(cur);
+      cur = [pageFile];
+      curBytes = statSync(pageFile).size;
+    }
+    cur.push(f);
+    curBytes += n;
+  }
+  batches.push(cur);
+}
 batches.forEach((b, i) => {
   check(b.length <= PUBLISH.files, `publish ${i + 1}: ${b.length} files > ${PUBLISH.files}`);
   check(size(b) <= PUBLISH.bytes, `publish ${i + 1}: ${(size(b) / 1048576).toFixed(2)} MB > ${PUBLISH.bytes / 1048576} MB`);
