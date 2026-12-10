@@ -321,3 +321,4 @@
 - **M0N-L4 (2026-12-09):** הקיר המואר C* ‏10.1 (פסי שמש), ‏`pasted_test` לא רץ (חסרה רשומת ROOMS), צילומי הסטודיו ב-1024 ולא 2K. נמוך.
 - **M0N-L5 (2026-12-09):** צילום S1 (גלילי טרוורטין, L ‏68.3) ו-S2 (וילון, L ‏69.9) מחוץ לטווח המחלקה (שיבולת ‏84-90), אבל תואמים את צילום הספק (פשתן טבעי בז'). המחלקה הייתה הערכה. לא אי-התאמה.
 - **M0N-L6 (2026-12-09):** מסגרות ה-framed-art ריקות (בלי הדפס) לפי PR1/IMG1; העמדה פנימית ולא נמכרת. החלטת עיצוב של הבעלים, לא פגם.
+- M0B-L5 (2026-12-10, boho M0-B fix1): runner-to-chamberstick clearance 0–2 cm for v1/v2/v3 (the runner is flush with the table end, a code move of the candles leaves ghosts behind the old tapers). Accepted by the coordinator; a fix is one 400 edit "candles 7 cm right" if the owner asks.

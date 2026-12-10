@@ -28,7 +28,7 @@ for v in R0:
 # hand mask (coordinator 2026-12-09): v1 and v2 carry a strip of ungraded table between the cloth end and the old candle place; in the box
 # x 1370-1466, y 1184-1226 (2720 space) each row keeps the cloth up to its last cloth pixel (dE > 30 vs the empty table, median over 5 rows) and drops the rest
 BX0, BX1, BY0, BY1 = 1370, 1466, 1184, 1226; HM = {}
-for v in ('v1', 'v2'):
+for v in ():   # hand mask OFF (coordinator 2026-12-10)
     al = R0[v][..., 3].copy(); dE = np.linalg.norm(lab(np.ascontiguousarray(R0[v][..., :3])) - Le, axis=2); xb = []
     for y in range(BY0, BY1):
         xs = np.nonzero((al[y, BX0:BX1] > 127) & (dE[y, BX0:BX1] > 30))[0]; xb.append(BX0 + int(xs.max()) + 1 if len(xs) else BX0)
@@ -42,7 +42,7 @@ cv2.imwrite(f'{S5}/masks/runner-union-t-fix1.png', RUo * 255)
 dish = mk(cand & (np.arange(H)[:, None] > 1190))
 def gaps(s):
     dt = cv2.distanceTransform((1 - np.roll(dish, s, 1)).astype(np.uint8), cv2.DIST_L2, 5); return [round(float(dt[R0[v][..., 3] > 127].min()), 1) for v in R0]
-SC = 36   # coordinator decision 2026-12-09: the candle holders move 6.8 cm right, the runner stays; v3 below 4.5 cm accepted (M0B-L)   # v1, v2; v3 (40 cm) cannot reach 24 px without touching the tray (checked: 62 px -> 0 px to the tray)
+SC = 0   # coordinator decision 2026-12-10: the candle holders stay (a code move leaves ghosts behind the old tapers: no clean source); clearance logged as M0B-L5   # v1, v2; v3 (40 cm) cannot reach 24 px without touching the tray (checked: 62 px -> 0 px to the tray)
 C = cand; A = cv2.GaussianBlur(dil(C, 6).astype(np.float32), (0, 0), 1.5); An = np.roll(A, SC, 1)
 E = mk(dil(C, 6) & (1 - dil(np.roll(C, SC, 1), 6))); aE = cv2.GaussianBlur(dil(E, 2).astype(np.float32), (0, 0), 1.2)[..., None]
 h = hero4.astype(np.float32); K = 170; TBL = (np.arange(H)[:, None] >= 1188); ring = mk(dil(E, 6) & (1 - E) & (1 - dil(C, 6)) & (1 - dil(np.roll(C, SC, 1), 6)) & TBL)
