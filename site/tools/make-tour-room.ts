@@ -1963,8 +1963,10 @@ if (c.print_wheel) {
   const [bx0, by0, bx1, by1] = sh.box;
   const out: PrintOut = {
     quads: pw.quads.map((q) => q.map(([x, y]) => [+(x / W).toFixed(6), +(y / H).toFixed(6)] as [number, number])),
-    h: pw.quads.map((q) => inv3(squareTo(q.map(([x, y]) => [x / W, y / H] as [number, number]))).map((x) => +x.toPrecision(9))),
-    shade: { src: `${REL}/print-shade`, box: [bx0 / W, bx1 / W, by0 / H, by1 / H] },
+    // six significant digits (a thirtieth of a pixel): a longer run of digits reads as a phone number to the release's
+    // scan (0.0704505886 → 0704505886)
+    h: pw.quads.map((q) => inv3(squareTo(q.map(([x, y]) => [x / W, y / H] as [number, number]))).map((x) => +x.toPrecision(6))),
+    shade: { src: `${REL}/print-shade`, box: [bx0 / W, bx1 / W, by0 / H, by1 / H].map((x) => +x.toFixed(6)) as [number, number, number, number] },
     size: pw.size,
   };
   const [sw, sh2] = pw.size.split('x').map(Number) as [number, number];

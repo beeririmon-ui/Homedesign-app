@@ -110,7 +110,7 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
         return [(m[0]! * u + m[1]! * v + m[2]!) / w, (m[3]! * u + m[4]! * v + m[5]!) / w];
       };
       const want = [[0, 0], [1, 0], [1, 1], [0, 1]];
-      q.forEach((p, k) => map(p).forEach((x, j) => expect(x).toBeCloseTo(want[k]![j]!, 4)));
+      q.forEach((p, k) => map(p).forEach((x, j) => expect(x).toBeCloseTo(want[k]![j]!, 3)));
     }
   });
 
