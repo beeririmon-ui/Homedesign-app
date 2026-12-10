@@ -1,0 +1,116 @@
+{
+ "room": "master",
+ "style": "modern-country",
+ "frames": [
+  "MB0-MC",
+  "MB1-MC"
+ ],
+ "date": "2026-12-10",
+ "tokens": 0,
+ "brief": "briefs/scene-modern-country-bedroom-2026-12-09.md ch. 7 step 0",
+ "cards": {
+  "framed-art design 04 orientation": {
+   "source": "card notes: \"Landscape designs: 01, 02, 04, 05, 08 (03, 06, 07, 09 are portrait)\"",
+   "result": "landscape",
+   "applied": "brief branch: 73x53 each, Z 1.45-1.98, pair X -1.48 to -0.75 and -0.65 to 0.08 (gap 10, centred on the bed at X -0.70); print areas left blank ivory (FB67: art goes in by homography later)"
+  },
+  "framed-art-2 sketch 21x30": {
+   "source": "card size axis: 20x30, 30x40, 40x50, 40x60, 50x70, 55x80",
+   "result": "no 21x30; 20x30 exists",
+   "applied": "20x30 (1 cm narrower): frame 31x41 leaning at X 1.085-1.395. The brief fallback 30x40 (frame 41x51) would overlap the pitcher (X 1.36) and leave MB1 above the top edge",
+   "needs": "designer confirmation"
+  },
+  "basket 464380 L size": {
+   "source": "card dimensions null; package 26x25x17 (notes)",
+   "result": "a Ø24x20 body does not fit a 26x25x17 box; largest fit Ø24x17",
+   "applied": "clay box Ø24x17 at (0.95, 20.10)",
+   "conflict": "(0.95, 20.10) is off the rug (rug X -2.20 to 0.80) and outside both frames (MB1: top at v 1.23, under the bottom edge; MB0: u 1.66). Not drawn in the heroes; designer to re-place"
+  }
+ },
+ "clay": {
+  "files": [
+   "clay/guide-plate-MB0.png",
+   "clay/guide-hero-MB0.png",
+   "clay/guide-plate-MB1.png",
+   "clay/guide-hero-MB1.png",
+   "clay/ids-MB0.png",
+   "clay/ids-MB1.png",
+   "clay/clay-mbmc.json"
+  ],
+  "targets": {
+   "MB0": {
+    "window far jamb u 0.138": 0.138,
+    "sconce plates u 0.269 / 0.731": [
+     0.269,
+     0.731
+    ],
+    "bench under the bottom edge (seat top front v > 1)": 1.259,
+    "bed foot (duvet edge) v": 0.89,
+    "bed wall centre u": 0.5
+   },
+   "MB1": {
+    "bench u (left third)": [
+     [
+      0.0,
+      0.651,
+      0.382,
+      1.0
+     ]
+    ],
+    "bed wall centre u (centre)": 0.508,
+    "right nightstand u": [
+     0.622,
+     0.578,
+     0.735,
+     0.816
+    ],
+    "floor lamp u": [
+     0.713,
+     0.19,
+     0.808,
+     0.881
+    ],
+    "shelf u (right third)": [
+     0.757,
+     0.037,
+     0.96,
+     0.241
+    ],
+    "window u": [
+     0.061,
+     0.0,
+     0.25,
+     0.492
+    ]
+   }
+  },
+  "verdict": "MB0 window far jamb 0.138, sconce plates 0.269/0.731, bench under the bottom edge (v 1.26): match ch. 1. MB1 bench in the left third, bed wall centre 0.508, nightstand, lamp and shelf in the right third: match"
+ },
+ "shelf_margin": {
+  "rule": "shelf-vase top >= 4% under the top edge in MB0 and MB1, else the shelf drops to 1.70",
+  "measured": {
+   "MB0 shelf 1.78": {
+    "vase_top": 0.0588,
+    "print_top": 0.06
+   },
+   "MB1 shelf 1.78": {
+    "vase_top": 0.0066,
+    "print_top": -0.0252
+   },
+   "MB0 shelf 1.7": {
+    "vase_top": 0.0885,
+    "print_top": 0.0881
+   },
+   "MB1 shelf 1.7": {
+    "vase_top": 0.0371,
+    "print_top": 0.0059
+   }
+  },
+  "applied_shelf_top": 1.7,
+  "result": "1.78 fails in MB1 (0.66%); 1.70 applied (brief rule) but MB1 is still 3.71% (< 4%), and the leaning print top sits 0.59% from the top edge in MB1. MB0 8.8%. Open for the designer (shelf 1.65 or a lower print)"
+ },
+ "other": [
+  "MB0: the back edge of the bench throw rises 41 px into the bottom edge of MB0 (v 0.973): a thin sliver, rendered as is",
+  "MB0 shows the MB1 shelf group, floor lamp and right nightstand at the right (ch. 4 density note)"
+ ]
+}
