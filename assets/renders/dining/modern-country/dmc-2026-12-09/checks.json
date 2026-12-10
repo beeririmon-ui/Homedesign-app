@@ -1,0 +1,224 @@
+{
+ "build": {
+  "rf": {
+   "hem_v1_y": 1103,
+   "hem_rf_y": 1128,
+   "clipped_px": 3538
+  },
+  "D1": {
+   "ring_gt6_before": 9548,
+   "ring_gt6_after": 115,
+   "ring_fix_px": 11181,
+   "headroom_px": 15509,
+   "slots": {
+    "dining-pendant": 33755,
+    "table-runner": 67765,
+    "centerpiece-vase": 22895,
+    "candle-holders": 23590,
+    "bowl": 3227,
+    "bench-pad": 117048,
+    "curtains": 103731,
+    "framed-art": 56385
+   },
+   "composite_vs_hero": {
+    "max": 75,
+    "pct_gt2": 0.092,
+    "pct_gt0": 4.721
+   },
+   "outside_alpha_gt12": 0,
+   "gt12_total": 1391,
+   "tot_min": 0.6941176652908325,
+   "sh_min": 0.8500000238418579,
+   "where_gt2": {
+    "edge_feather": 1053,
+    "ring": 0,
+    "clamp": 0,
+    "glow": 0,
+    "full_alpha": 2771,
+    "other": 0
+   },
+   "fe_hist": [
+    3,
+    394,
+    170,
+    175,
+    311
+   ],
+   "fe_med": 3.0,
+   "fe_overlap": 595
+  },
+  "var3_runner": {
+   "lab_cloth_px": [
+    79.8,
+    0.2,
+    10.4
+   ]
+  },
+  "RND2_var2": {
+   "diff_px_outside_footprint_union": 0,
+   "diff_px_inside": 170232
+  },
+  "RND2_var3": {
+   "diff_px_outside_alpha_support": 0,
+   "diff_px_in_feather_ring": 7350,
+   "diff_px_full_alpha": 55349
+  },
+  "D2": {
+   "ring_gt6_before": 6982,
+   "ring_gt6_after": 46,
+   "ring_fix_px": 8002,
+   "headroom_px": 21617,
+   "slots": {
+    "kitchen-sconce": 9827,
+    "open-shelf-ceramics": 10226,
+    "tableware-set": 10466,
+    "mug-set": 5835,
+    "condiment-set": 9568,
+    "cutting-boards": 20605,
+    "paper-towel-holder": 13637,
+    "tea-towel": 23742,
+    "sink-set": 4139,
+    "herb-pots": 14039,
+    "counter-vessel": 12697,
+    "table-runner": 3126,
+    "bench-pad": 64932
+   },
+   "composite_vs_hero": {
+    "max": 60,
+    "pct_gt2": 0.03,
+    "pct_gt0": 22.108
+   },
+   "outside_alpha_gt12": 0,
+   "gt12_total": 470,
+   "tot_min": 0.7225000262260437,
+   "sh_min": 0.8500000238418579,
+   "where_gt2": {
+    "edge_feather": 552,
+    "ring": 0,
+    "clamp": 0,
+    "glow": 0,
+    "full_alpha": 715,
+    "other": 0
+   },
+   "fe_hist": [
+    8,
+    261,
+    102,
+    57,
+    124
+   ],
+   "fe_med": 3.0,
+   "fe_overlap": 211
+  }
+ },
+ "fix2": {
+  "before_fix1": {
+   "D1": {
+    "outside_alpha_gt12": 0,
+    "outside_alpha_gt25": 0,
+    "ring_gt6": 12062,
+    "pct_gt2": 0.358
+   },
+   "swap_ghost_px": {
+    "0-1": 0,
+    "0-2": 0,
+    "1-2": 0
+   },
+   "D2": {
+    "outside_alpha_gt12": 0,
+    "outside_alpha_gt25": 0,
+    "ring_gt6": 7789,
+    "pct_gt2": 0.223,
+    "region_vessel_herb": 0,
+    "region_sink": 0
+   }
+  },
+  "after_fix2": {
+   "D1": {
+    "outside_alpha_gt12": 0,
+    "outside_alpha_gt25": 0,
+    "ring_gt6": 2458,
+    "pct_gt2": 0.096
+   },
+   "swap_ghost_px": {
+    "0-1": 0,
+    "0-2": 0,
+    "1-2": 0
+   },
+   "D2": {
+    "outside_alpha_gt12": 0,
+    "outside_alpha_gt25": 0,
+    "ring_gt6": 768,
+    "pct_gt2": 0.033,
+    "region_vessel_herb": 0,
+    "region_sink": 0
+   }
+  },
+  "cause": "feather-ring pixels: layer RGB decomposed from hero with clipping (and alpha<=0.02 fallback), so stack missed hero; fixed by solving the base under ring pixels (stack == hero, sequential-alpha aware)",
+  "manifest_missing": [],
+  "fixes": [
+   "ring shadow floor 0.85 per slot (and runner var2)",
+   "clamp max(tot,0.6) removed",
+   "headroom: shadows raised by common exponent where base/tot would exceed 255 (the actual cause of the stains: un-shadowed base clipped at 255)",
+   "shadows are scalar luminance ratios (no hue); no colour cast",
+   "no post-clip of shadows"
+  ],
+  "pix_not_needed": "no new generated pixels in fix1: same masks, same hero, same plate; code-only rebuild of base/shadows/layers (pix from stage 3 stands)"
+ },
+ "pix": {
+  "runs": 49,
+  "copy_verdicts": [],
+  "tool_errors": 0
+ },
+ "fix1": {
+  "before": {
+   "D1": {
+    "outside_alpha_gt12": 5988,
+    "outside_alpha_gt25": 1472,
+    "pct_gt2": 0.662
+   },
+   "swap_ghost_px": {
+    "0-1": 0,
+    "0-2": 0,
+    "1-2": 0
+   },
+   "D2": {
+    "outside_alpha_gt12": 9882,
+    "outside_alpha_gt25": 4881,
+    "pct_gt2": 0.641,
+    "region_vessel_herb": 2474,
+    "region_sink": 2041
+   }
+  },
+  "after": {
+   "D1": {
+    "outside_alpha_gt12": 0,
+    "outside_alpha_gt25": 0,
+    "pct_gt2": 0.358
+   },
+   "swap_ghost_px": {
+    "0-1": 0,
+    "0-2": 0,
+    "1-2": 0
+   },
+   "D2": {
+    "outside_alpha_gt12": 0,
+    "outside_alpha_gt25": 0,
+    "pct_gt2": 0.223,
+    "region_vessel_herb": 0,
+    "region_sink": 0
+   }
+  },
+  "manifest_missing": [
+   "qa-sheet-dmc-fix1.jpg"
+  ],
+  "fixes": [
+   "ring shadow floor 0.85 per slot (and runner var2)",
+   "clamp max(tot,0.6) removed",
+   "headroom: shadows raised by common exponent where base/tot would exceed 255 (the actual cause of the stains: un-shadowed base clipped at 255)",
+   "shadows are scalar luminance ratios (no hue); no colour cast",
+   "no post-clip of shadows"
+  ],
+  "pix_not_needed": "no new generated pixels in fix1: same masks, same hero, same plate; code-only rebuild of base/shadows/layers (pix from stage 3 stands)"
+ }
+}
