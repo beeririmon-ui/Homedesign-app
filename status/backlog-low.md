@@ -329,3 +329,7 @@
 - **DN-L3 (2026-12-10, QA dn):** S2 sconce w/h -9.6%: code width x1.03 reaches -6.8%, no var2. S3 paper-towel stand +29.7%: needs a re-shoot (300 left = about one still). Both unpublished.
 - **DN-L4 (2026-12-10, QA dn):** canisters card is partial (status candidate, height null, no retail, usage_rights unclear) while the layer is `sale: yes`; complete it before sale.
 - **DN-L5 (2026-12-10, QA dn):** no shadow layers (baked); swapping options on other slots later leaves residue. Vase left contour is stair-stepped at x2 (canvas ~x825-840).
+- **DMC-L1 (2026-12-10, QA dmc):** R-F (var2) runner left-hem fringe stops half-way along the hem at x2; smallest fix: jittered alpha ramp on rows y>1085 or a few more beads. Not visible at x1.
+- **DMC-L2 (2026-12-10, QA dmc):** D2 bench-pad left edge has a thin pale zigzag line at the chair leg, x2 only; D2 counter-top slivers share cause with blocker B1 in `qa/qa-dmc-2026-12-10.md`.
+- **DMC-L3 (2026-12-10, QA dmc):** boho `manifest-m0b-split-fix2.json` alpha_px for the two runners is the pre-fix2 value (53,966 vs 53,170; 55,507 vs 54,714); update the numbers.
+- **DMC-L4 (2026-12-10, QA dmc):** pix still uncovered, no cached photos (AliExpress): D2 kitchen-sconce, boho candle-holders ridged-chamberstick, boho macrame runner; needs owner-supplied photos or acceptance.
