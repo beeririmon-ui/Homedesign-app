@@ -99,6 +99,9 @@ type SlotCfg = {
   /** MOCK20 (M0J-L12): the slot enters and leaves with another (the cushions and the table group with the fixed sofa and
    *  table, whose layer holds their ghosts): the reveal and the gathering move them as one */
   reveal_with?: string;
+  /** MOCK24 (FB54, QA docs/qa/qa-m0med-fix23-2026-12-09.json): false: the mark opens no card (M0-MED's pendant: shown, not
+   *  sold, no card and no photos of its listing); the mark reads its name and its `sale_he` only */
+  open_card?: false;
 };
 type Cfg = {
   room: string;
@@ -302,8 +305,12 @@ for (const id of c.prints ?? []) {
 }
 /** the tour's slots in the order of their first layer */
 const order = [...pieces.keys()];
-/** MOCK20 (PR1): the slots the preview and share builds drop (the config's `public: false`, or a manifest row's) */
-const pubOff = new Set(order.filter((id) => c.slots[id]!.public === false || pieces.get(id)!.some((l) => l.public === false)));
+/** MOCK20 (PR1): the slots the preview and share builds drop (the config's `public: false`). MOCK24 (FB67, 2026-12-09): a
+ *  print is public — in the room, up close and on its page — so a manifest row's own `public: false` (the render folders
+ *  wrote it on their frames over the sofa under PR1: M0-J, M0-MED, M0-MC) is no longer read, and a print slot never takes it */
+const pubOff = new Set(order.filter((id) => c.slots[id]!.public === false));
+for (const id of pubOff)
+  if (/^(framed-art|framed-prints|gallery-art|picture-lights)(-\d+)?$/.test(c.slots[id]!.of ?? id)) fail(`slot ${id}: public: false on a print (FB67: prints are public)`);
 // MOCK20 (M0J-L12): a slot that enters with another enters with one that is in the frame and enters on its own
 for (const id of order) {
   const w = c.slots[id]!.reveal_with;
@@ -436,6 +443,29 @@ const fromOptions = (w: OptionsWheel): WheelSpec => ({
   sets: Object.fromEntries(Object.entries(w.options).map(([k, v]) => [k, { ...v, default: k === w.default, by_product: true }])),
   ...(w.frame ? { frame: w.frame } : {}),
 });
+/** MOCK24: the Nordic tour folder's wheel (manifest-wheels.json: the file itself is the wheel, `{ slot, default, options:
+ *  [{ set, products: ["<card> <size>", …], layer, shadow }] }`), as the sets of the M0-W format: `set-<set>`, the default
+ *  first and then the file's order; a set of several products is a set without a card, as M0-W's */
+type ListWheel = { slot: string; default: string; options: { set: string; products?: string[]; layer: string; shadow: string }[]; frame?: string };
+const isListWheel = (w: unknown): w is ListWheel => {
+  const x = w as Partial<ListWheel> | null;
+  return !!x && typeof x.slot === 'string' && typeof x.default === 'string' && Array.isArray(x.options) && x.options.every((o) => typeof o?.set === 'string');
+};
+const fromList = (w: ListWheel): WheelSpec => {
+  const key = (k: string) => (k.startsWith('set-') ? k : `set-${k}`);
+  return {
+    slot: w.slot,
+    default: key(w.default),
+    order: [key(w.default), ...w.options.map((o) => key(o.set)).filter((k) => k !== key(w.default))],
+    sets: Object.fromEntries(
+      w.options.map((o) => [
+        key(o.set),
+        { layer: o.layer, shadow: o.shadow, default: key(o.set) === key(w.default), products: (o.products ?? []).map((p) => ({ card_id: p.split(' ')[0]! })) },
+      ]),
+    ),
+    ...(w.frame ? { frame: w.frame } : {}),
+  };
+};
 /** MOCK14: this frame's name for a wheel's `frame` key (the kitchen's D1 / D2; else the camera: MB1, B1, M0-W) */
 const FRAME = c.frame_id ?? c.camera;
 /** wheels another frame's key names: said once each, never composed */
@@ -447,6 +477,8 @@ function wheelSpecs(mm: Record<string, unknown>, from: string): WheelSpec[] {
   const list = Object.values(mm).flatMap((v) =>
     v && typeof v === 'object' && isSpec((v as { wheel?: unknown }).wheel) ? [(v as { wheel: WheelSpec }).wheel] : [],
   );
+  // MOCK24: a file that is one wheel (the Nordic tour folder's)
+  if (isListWheel(mm)) list.push(fromList(mm));
   const more = mm.wheels;
   for (const w of Array.isArray(more) ? more : more && typeof more === 'object' ? Object.values(more) : [])
     if (isSpec(w)) list.push(w);
@@ -683,7 +715,9 @@ let gateNote = '';
   } else if (c.gate?.kind === 'stack') {
     // MOCK20: the folder's own compose function (M0-J: tools/split_m0j.py), read only, against its default frames: the
     // internal one with every layer, and (PR1) the public one without the `public: false` slots
-    const mod = c.gate.module ?? fail("a stack gate names the folder's compose module (`module`)");
+    // MOCK24: a module of the site's own (`site/tools/tour/compose_stack.py`) is read from the repo, any other from the folder
+    const mod0 = c.gate.module ?? fail("a stack gate names the folder's compose module (`module`)");
+    const mod = mod0.startsWith('site/') ? repoPath(mod0) : mod0;
     const gate = (truth: string, skip: string[]) => {
       const args = [
         sitePath('tools/tour/gate_stack.py'),
@@ -835,7 +869,9 @@ const plan = read<Plan>(repoPath(c.plan));
 const shellKey = c.shell ?? c.room_plan;
 const shell = plan.style_shells_1_3_1?.[c.style]?.[shellKey];
 const shellCam = shell?.cameras?.[c.camera] as Camera | undefined;
-const mc = c.camera_from_manifest ? (m.camera ?? fail(`${c.manifest} has no camera`)) : null;
+// MOCK24: M0-MC's manifest names its camera's place `position` and its lens `lens_mm` (the clay's names)
+const mc0 = c.camera_from_manifest ? ((m.camera ?? fail(`${c.manifest} has no camera`)) as NonNullable<Manifest['camera']> & { position?: [number, number, number]; lens_mm?: number }) : null;
+const mc = mc0 ? { ...mc0, loc: mc0.loc ?? mc0.position ?? fail(`${c.manifest}: a camera without a place`), lens: mc0.lens ?? mc0.lens_mm } : null;
 const cam: Camera = mc
   ? { id: c.camera, loc: mc.loc, yaw_deg_left: mc.yaw, u0: mc.u0, v0: mc.v0 }
   : shellCam && Array.isArray(shellCam.loc)
@@ -953,7 +989,9 @@ for (const id of c.prints ?? []) {
   const r = card ? deepFind(card, 'usage_rights') : undefined;
   rights.push({ slot: id, card: s.card, usage_rights: typeof r === 'string' ? r : 'missing' });
 }
-const x1 = new Set([...rights.filter((r) => r.usage_rights !== 'confirmed').map((r) => r.slot), ...(c.avoid ? [c.avoid] : [])]);
+// MOCK24 (FB67, 2026-12-09): "no problem showing the pictures on the site, they are for sale": the written rights PR1 asked
+// for are no longer a condition, so a print is shown up close like any product (the rights are still read and said)
+const x1 = new Set(c.avoid ? [c.avoid] : []);
 /** MOCK13.1 (PR1): a print or wall art: the config's `prints`, and every framed-art, framed-prints or gallery-art slot */
 const isPrint = (slot: string): boolean =>
   (c.prints ?? []).includes(slot) ||
@@ -1114,8 +1152,19 @@ const STUDIO_MANIFEST = process.env.HD_WHEEL_STUDIO ?? repoPath(`assets/renders/
 // MOCK20: a style beside the tour's reuses the tour style's studio (the same backdrop, light and angle: the Japandi studio
 // manifest says so), its own stills first
 const STUDIO_TOUR = repoPath(`assets/renders/wheel-studio/${TOUR_STYLE}`, 'manifest.json');
+/** MOCK24: a studio manifest of `stills` (the Nordic one: `{ stills: { <product>: { file, pass } } }`, PNGs beside it, one
+ *  product each), as rows of the `variants` format: its room and slot are this frame's layer's of that product */
+const studioRowsOf = (f: string): StudioRow[] => {
+  const j = read<{ variants?: StudioRow[]; stills?: Record<string, { file: string; pass?: boolean }> }>(f);
+  if (j.variants) return j.variants;
+  return Object.entries(j.stills ?? {}).flatMap(([product, x]) => {
+    const l = layers.find((y) => y.product === product);
+    if (x.pass !== true || !l) return [];
+    return [{ variant: product, room: GROUP, slot: l.slot, webp: relative(REPO, join(f, '..', x.file)), products: [{ card_id: c.slots[tourSlotOf(l)]?.card ?? product, sku: null }] }];
+  });
+};
 const studioAll = [
-  ...(existsSync(STUDIO_MANIFEST) ? read<{ variants: StudioRow[] }>(STUDIO_MANIFEST).variants : []),
+  ...(existsSync(STUDIO_MANIFEST) ? studioRowsOf(STUDIO_MANIFEST) : []),
   ...(!process.env.HD_WHEEL_STUDIO && c.style !== TOUR_STYLE && existsSync(STUDIO_TOUR) ? read<{ variants: StudioRow[] }>(STUDIO_TOUR).variants : []),
 ];
 // MOCK13.1: the stills QA failed (supplier pixels, another shape) are never shown: tools/studio-exclude.json, one line a
@@ -1810,6 +1859,8 @@ const slots = await Promise.all(
       ...(pubOff.has(id) ? { public: false as const } : {}),
       // MOCK20 (M0J-L12): enters and leaves with this slot (the reveal, the gathering)
       ...(cfg.reveal_with ? { reveal_with: cfg.reveal_with } : {}),
+      // MOCK24 (FB54): the mark opens no card (shown, not sold, no card and no photos of its listing)
+      ...(cfg.open_card === false ? { open_card: false as const } : {}),
       // MOCK6, the safety rule: shown and not sold here, or waiting for its standard (the line the visitor reads, and why)
       sale: cfg.sale
         ? {

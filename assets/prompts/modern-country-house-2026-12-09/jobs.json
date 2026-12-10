@@ -17,20 +17,21 @@
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier image in any call (the one exception, FB67: a print's artwork, by code homography, never sent).",
- "tokens_total": 6700,
+ "tokens_total": 7100,
  "by_room": {
-  "dining": 6700
+  "dining": 7100
  },
  "by_room_stage": {
   "dining": {
    "1 clay, plate and hero": 3900,
    "2 group edits and sample slot": 2000,
-   "3 fixes": 800
+   "3 fixes": 800,
+   "3 sample slot": 400
   }
  },
- "left_of_cap": 65190,
+ "left_of_cap": 64790,
  "left_by_room_cap": {
-  "dining": 5250
+  "dining": 4850
  },
  "free_calls": [],
  "jobs": [
@@ -264,6 +265,23 @@
    "room": "dining",
    "state": "sent",
    "pid": "ee5a056b-8431-4f8d-868b-45ae1897d3b6"
+  },
+  {
+   "frame": "R-F (D1-MC)",
+   "slot": "table-runner variation 2",
+   "stage": "3 sample slot",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-10)",
+   "why": "sample slot variation 2: fringe runner on the fixed table (brief ch.5)",
+   "input": "crop of fixed hero D1 [60,420,1560,1264]; no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/dmc-rf-fringe.txt",
+   "key": "dmc-rf-fringe-20261210",
+   "date": "2026-12-09",
+   "style": "modern-country",
+   "room": "dining",
+   "state": "sent",
+   "pid": "a3a6b520-5174-4047-9015-e484aa31ff36"
   }
  ]
 }

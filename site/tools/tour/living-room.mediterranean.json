@@ -1,0 +1,234 @@
+{
+  "note": "MOCK24 (2026-12-10, FB57: the owner's approval 3; FB53: the tour works per style; FB67: prints are public): the Mediterranean living room, M0-MED fix4 (assets/renders/living-room/mediterranean/m0med-2026-12-05/, its README and layers/manifest-fix4.json). QA: docs/qa/qa-m0med-fix23-2026-12-09.json and qa-m0med-fix45-2026-12-09.json (F11 closed; the cushion wheel A, B and C after F12: layers/manifest-wheels-fix6.json, with the studio stills A fix5, B fix3, C fix4 of assets/renders/wheel-studio/mediterranean/). The gate (`stack`): the folder's own compose (tools/split_m0med.py) gives default-frame-m0med-internal-fix4.png, every layer with the frames over the bench, to the value. FB67: the frames are public (their print areas are blank in the render), and the print wheel (`print_wheel`) draws each print option into the frames' inner quads at run time (homography, multiplied by the blank paper's light: tools/tour/print_quads.py). The conditions of the QA reports: the pendant is shown and not sold (FB54: `sale` \"blocked\", \"עוד לא במכירה\", `open_card` false: no card, no photos of its listing); the pot is \"עוד לא במכירה\" (FB57: tools/tour/holds.json); the reveal starts from the unlit plate, and the furniture layer's group enters with it (`reveal_with`, M0MED-L5). The rug is the FB43 stand-in (\"בקרוב\"). Prices are data/economics/products.json's through the shop's record; a card without one shows \"עוד לא במכירה\" (FB56). The camera is the manifest's own (24 mm, a proposal until registration); depths are the clay's depth map (clay/depth16.png) at each layer. Pinned by content (tools/tour/living-room.mediterranean.pin.json).",
+  "room": "living-room",
+  "group": "living-room",
+  "style": "mediterranean",
+  "name_he": "סלון",
+  "layers": "assets/renders/living-room/mediterranean/m0med-2026-12-05",
+  "manifest": "layers/manifest-fix4.json",
+  "wheel_manifests": [
+    "layers/manifest-wheels-fix6.json"
+  ],
+  "truth": "default-frame-m0med-internal-fix4.png",
+  "gate": {
+    "kind": "stack",
+    "module": "tools/split_m0med.py"
+  },
+  "plate": "plate-PMED-fix1.png",
+  "empty_plate": "plate-PMED-unlit-fix1.png",
+  "still": "default-frame-m0med-internal-fix4.png",
+  "plan": "docs/house-plan.json",
+  "camera": "M0-MED",
+  "camera_from_manifest": true,
+  "plan_depth": false,
+  "room_plan": "living",
+  "styles": false,
+  "pin": "tools/tour/living-room.mediterranean.pin.json",
+  "slots_file": "data/slots/living-room.json",
+  "sample": null,
+  "light_pages": "lossy",
+  "names": "slot-when-provisional",
+  "slots": {
+    "curtains": {
+      "card": "curtains-aliexpress-linen-blend-s-fold-180502",
+      "kind": "wall",
+      "depth_m": 2.88,
+      "anchors": [
+        [
+          0.43,
+          0.51
+        ]
+      ],
+      "name_he": "וילון"
+    },
+    "framed-art": {
+      "card": "framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890",
+      "kind": "wall",
+      "depth_m": 4.63,
+      "anchors": [
+        [
+          0.51,
+          0.53
+        ]
+      ]
+    },
+    "accent-sconces": {
+      "card": "accent-sconces-aliexpress-travertine-cylinder-walnut-choice",
+      "kind": "wall",
+      "depth_m": 4.27,
+      "anchors": [
+        [
+          0.04,
+          0.4
+        ],
+        [
+          0.96,
+          0.4
+        ]
+      ],
+      "name_he": "זוג מנורות קיר"
+    },
+    "wall-decor": {
+      "card": null,
+      "kind": "wall",
+      "depth_m": 4.1,
+      "anchors": [
+        [
+          0.44,
+          0.59
+        ]
+      ],
+      "name_he": "שלוש גומחות טרקוטה"
+    },
+    "vase": {
+      "card": "vase-cj-whitewashed-terracotta-amphora-28",
+      "kind": "surface",
+      "depth_m": 4.34,
+      "anchors": [
+        [
+          0.5,
+          0.62
+        ]
+      ]
+    },
+    "rug": {
+      "card": null,
+      "kind": "floor",
+      "depth_m": 3.44,
+      "anchors": [
+        [
+          0.43,
+          0.68
+        ]
+      ],
+      "name_he": "שטיח",
+      "sale": "soon",
+      "sale_he": "בקרוב",
+      "sale_why_he": "ממבחר החנויות השותפות"
+    },
+    "planter": {
+      "card": "planter-mashtelaadhabait-wide-lip-42",
+      "kind": "floor",
+      "depth_m": 4.96,
+      "anchors": [
+        [
+          0.57,
+          0.56
+        ]
+      ]
+    },
+    "fixed-furniture": {
+      "card": null,
+      "kind": "floor",
+      "depth_m": 2.93,
+      "fixed": true,
+      "name_he": "מזרן הספסל ושולחן"
+    },
+    "sofa-cover": {
+      "card": "throw-cj-cotton-gauze-fringe-200x230-linen",
+      "kind": "surface",
+      "depth_m": 4.32,
+      "anchors": [
+        [
+          0.49,
+          0.53
+        ]
+      ],
+      "name_he": "שמיכת גזה",
+      "reveal_with": "fixed-furniture"
+    },
+    "cushions": {
+      "card": null,
+      "kind": "surface",
+      "depth_m": 4.55,
+      "anchors": [
+        [
+          0.45,
+          0.44
+        ]
+      ],
+      "reveal_with": "fixed-furniture"
+    },
+    "magazine-holder": {
+      "card": "magazine-holder-cj-arch-iron-cane",
+      "kind": "floor",
+      "depth_m": 3.94,
+      "anchors": [
+        [
+          0.51,
+          0.55
+        ]
+      ]
+    },
+    "table-runner": {
+      "card": "table-runner-aliexpress-french-linen-stonewash-40x140",
+      "kind": "surface",
+      "depth_m": 2.9,
+      "anchors": [
+        [
+          0.38,
+          0.51
+        ]
+      ],
+      "name_he": "ראנר",
+      "reveal_with": "fixed-furniture"
+    },
+    "tray": {
+      "card": "desk-tray-cj-acacia-organic-tray-30x20",
+      "kind": "surface",
+      "depth_m": 3.02,
+      "anchors": [
+        [
+          0.37,
+          0.54
+        ]
+      ],
+      "name_he": "מגש",
+      "reveal_with": "fixed-furniture"
+    },
+    "candle-holders": {
+      "card": "candle-holders-aliexpress-matte-black-iron-pillar-set2",
+      "kind": "surface",
+      "depth_m": 3.06,
+      "anchors": [
+        [
+          0.43,
+          0.61
+        ]
+      ],
+      "reveal_with": "fixed-furniture"
+    },
+    "bowl": {
+      "card": "bowl-aliexpress-carved-paulownia-dough-bowl-25-223208",
+      "kind": "surface",
+      "depth_m": 2.69,
+      "anchors": [
+        [
+          0.47,
+          0.53
+        ]
+      ],
+      "reveal_with": "fixed-furniture"
+    },
+    "pendant": {
+      "card": "pendant-aliexpress-dense-woven-rattan-dome-pendant",
+      "kind": "hang",
+      "depth_m": 2.96,
+      "anchors": [
+        [
+          0.5,
+          0.76
+        ]
+      ],
+      "sale": "blocked",
+      "sale_he": "עוד לא במכירה",
+      "sale_why_he": "מחפשים תלויה אחרת, עם משלוח מהיר ועם מעקב (FB54)",
+      "open_card": false
+    }
+  },
+  "option_names_he": {
+    "set-A": "כריות ושמיכה, סט A",
+    "set-B": "כריות ושמיכה, סט B",
+    "set-C": "כריות ושמיכה, סט C"
+  }
+}

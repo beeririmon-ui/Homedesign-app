@@ -1,5 +1,5 @@
 {
-  "note": "MOCK22 (2026-12-09, FB59): the products the tour shows and does not sell now, by card, in every frame and style that shows them. Read by tools/make-tour-room.ts: `unsold` reads \"עוד לא במכירה\" (no price, no product page, FB56's one state); `soon` is FB43's placeholder (\"בקרוב, ממבחר החנויות השותפות\", no price, no cart, its /soon/ page), on that option only. The shop's record of a held card is not read, so a price row added later does not put it on sale by itself: a line comes back by deleting it (the coordinator, when the owner's condition is met). A line no frame shows stops the build (tools/make-tour-rooms.ts). MOCK23 (QA SB3): tools/build-catalog.ts reads it too: a held card is sold nowhere, no product page in any build. Prices are data/economics/products.json's and are not changed here.",
+  "note": "MOCK22 (2026-12-09, FB59): the products the tour shows and does not sell now, by card, in every frame and style that shows them. Read by tools/make-tour-room.ts: `unsold` reads \"עוד לא במכירה\" (no price, no product page, FB56's one state); `soon` is FB43's placeholder (\"בקרוב, ממבחר החנויות השותפות\", no price, no cart, its /soon/ page), on that option only. The shop's record of a held card is not read, so a price row added later does not put it on sale by itself: a line comes back by deleting it (the coordinator, when the owner's condition is met). A line no frame shows stops the build (tools/make-tour-rooms.ts). MOCK23 (QA SB3): tools/build-catalog.ts reads it too: a held card is sold nowhere, no product page in any build. Prices are data/economics/products.json's and are not changed here. MOCK24 (2026-12-10): the M0-MED pot (FB57) and the M0-MC wall sconce pair (FB65).",
   "cards": {
     "pendant-cj-scalloped-pleated-bell": {
       "state": "unsold",
@@ -30,6 +30,16 @@
       "state": "soon",
       "decision": "FB59 (FB43)",
       "why": "an Israeli retailer's rug (IKEA TIDTABELL), W0's rug wheel: the rugs are FB43's placeholders (\"בקרוב\"), as in the other rooms"
+    },
+    "planter-mashtelaadhabait-wide-lip-42": {
+      "state": "unsold",
+      "decision": "FB57 (QA docs/qa/qa-m0med-fix23-2026-12-09.json)",
+      "why": "the Mediterranean living room's pot (M0-MED): \"Find another pot\": Mashtela sells it itself at ₪130, so it gives no margin; \"עוד לא במכירה\" until a terracotta pot at 40% with shipping to Israel is found"
+    },
+    "bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696": {
+      "state": "unsold",
+      "decision": "FB65",
+      "why": "the modern-country living room's wall sconce pair (M0-MC): at the FB55 rule P25 is ₪699, 12% over the market top (₪480–624), so it is not lowered; \"עוד לא במכירה\" until an alternative with CE is found"
     }
   }
 }

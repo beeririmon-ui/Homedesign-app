@@ -55,33 +55,25 @@ for (const f of files) {
   check(/^media\/[A-Za-z0-9/._-]+\.webp$/.test(rel) || /^media\/tour\/(arrival|route|styles\/x)\/[A-Za-z0-9._-]+\.mp4$/.test(rel), `unexpected file: ${rel}`);
   // MOCK13 (FB34): the share build ships no supplier photo (IMG1)
   if (SHARE) check(!/^media\/products\//.test(rel), `a supplier photo in the share build: ${rel}`);
-  // MOCK13.1 (PR1): nor a studio sheet of prints
-  if (SHARE) check(!/\/studio-prints(-\d+)?\.\d+\.webp$/.test(rel), `a print's studio sheet in the share build: ${rel}`);
-  // MOCK20 (PR1): an Artifact is a public build: never a page of the internal build's own (M0-J's frames over the sofa)
-  check(!/\/internal\.(product|shadow)\.\d+\.\d+\.webp$/.test(rel), `an internal-only atlas page (PR1) in an Artifact build: ${rel}`);
-  // MOCK23 (QA SB2, PR1): nor the old Nordic room's prints (their layers and shadows)
-  check(
-    !/^media\/rooms\/[^/]+\/[^/]+\/[^/]+\/slots\/(framed-art|framed-prints|gallery-art)(-\d+)?\//.test(rel),
-    `a print's room layer (PR1) in an Artifact build: ${rel}`,
-  );
+  // MOCK20 (PR1): an Artifact is a public build: never a page of the internal build's own (a `public: false` slot; FB67
+  // ended them for prints, and none is left, so this guards a slot that is not a print)
+  check(!/\/internal\.(product|shadow)\.\d+\.\d+\.webp$/.test(rel), `an internal-only atlas page in an Artifact build: ${rel}`);
+  // MOCK24 (FB67, 2026-12-09): prints are public — in the room, up close and on the product page — so a print's studio
+  // sheet, its room layer and the old Nordic room's prints ship in both builds (MOCK13.1's and MOCK23's bans are undone).
+  // Only a print's artwork from its seller's picture is allowed past "no supplier pixels", in the print wheel's files
+  // (media/tour/<frame>/<style>/print-*.webp), never elsewhere
 }
-// MOCK23 (QA SB2, PR1): nor names one
-check(
-  !/rooms\/[a-z-]+\/[a-z-]+\/[A-Za-z0-9-]+\/slots\/(framed-art|framed-prints|gallery-art)(-\d+)?\//.test(html),
-  "an Artifact build names a print's room layer (PR1)",
-);
-// MOCK20 (PR1): nor names one, nor a `public: false` slot (its layer, its shadow, its mark): web/vite.config.ts drops them
-check(!/\/internal\.(product|shadow)\.\d/.test(html), 'an Artifact build names an internal-only atlas page (PR1)');
+// MOCK20: nor names one, nor a `public: false` slot (its layer, its shadow, its mark): web/vite.config.ts drops them
+check(!/\/internal\.(product|shadow)\.\d/.test(html), 'an Artifact build names an internal-only atlas page');
 {
   type Frame = { slots: { src: string; public?: false }[] };
   const gen = readdirSync(GENERATED).filter((f) => /^tour\.[a-z0-9-]+\.[a-z0-9-]+\.json$/.test(f) && f !== 'tour.styles.json');
   const off = gen.flatMap((f) => (JSON.parse(readFileSync(join(GENERATED, f), 'utf8')) as Frame).slots.filter((x) => x.public === false).map((x) => x.src));
-  for (const src of off) check(!html.includes(src), `an Artifact build carries the internal-only slot ${src} (PR1)`);
+  for (const src of off) check(!html.includes(src), `an Artifact build carries the internal-only slot ${src}`);
 }
 // MOCK13 (FB34): nor names one, nor carries a test page, a fixture or the temporary panel
 if (SHARE) {
   check(!/media\/products\/[^"'\s]+\.webp/.test(html), 'the share build names a supplier photo');
-  check(!/studio-prints/.test(html), "the share build names a print's studio sheet (PR1)");
   check(!/בקרה זמנית|העתקת דוח|fixture-wheel/.test(html), 'the share build carries the temporary panel or a fixture');
 }
 

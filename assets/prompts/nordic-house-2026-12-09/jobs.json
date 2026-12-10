@@ -28,9 +28,9 @@
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier (SKU) image in any call, as input or reference.",
- "tokens_total": 5100,
+ "tokens_total": 6850,
  "by_room": {
-  "dining": 5100
+  "dining": 6850
  },
  "left_of_cap": 44415,
  "left_by_room_cap": {
@@ -210,6 +210,105 @@
    "task_id": "aa8c91cc645b07f28a57f7bd2b868126",
    "url": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-aa8c91cc645b07f28a57f7bd2b868126-0-1796861104100-f59ac7b3.jpg",
    "verdict": "used: soap h -3%, mills h -3/+3%, bowl w -2%; wall clean; composite in the counter zones only (RND2 0 outside)"
+  },
+  {
+   "key": "dn-s1-pendant-r1-20261209",
+   "date": "2026-12-10",
+   "style": "nordic",
+   "room": "dining",
+   "stage": "3 studio still S1-pendant",
+   "model": "flux-2 1K t2i 1:1",
+   "tokens": 250,
+   "priced": "var2_estimate_cost 250 each (1000 for 4), 2026-12-10",
+   "input": "text only, no image",
+   "state": "completed",
+   "pid": "6487a566-43a7-4f25-9f2f-988bcd9a53c6",
+   "task_id": "37717242049b3e42b452fe001f9407b7",
+   "verdict": "r1 failed the eye gate (shape/halo); one retry r2"
+  },
+  {
+   "key": "dn-s2-sconce-r1-20261209",
+   "date": "2026-12-10",
+   "style": "nordic",
+   "room": "dining",
+   "stage": "3 studio still S2-sconce",
+   "model": "flux-2 1K t2i 1:1",
+   "tokens": 250,
+   "priced": "var2_estimate_cost 250 each (1000 for 4), 2026-12-10",
+   "input": "text only, no image",
+   "state": "completed",
+   "pid": "0d181993-b82e-4542-a9a8-7ca2820bf678",
+   "task_id": "43e2a534d23f9c4defdfc92e94fea500",
+   "verdict": "r1 failed the eye gate (shape/halo); one retry r2"
+  },
+  {
+   "key": "dn-s3-towel-holder-r1-20261209",
+   "date": "2026-12-10",
+   "style": "nordic",
+   "room": "dining",
+   "stage": "3 studio still S3-towel-holder",
+   "model": "flux-2 1K t2i 1:1",
+   "tokens": 250,
+   "priced": "var2_estimate_cost 250 each (1000 for 4), 2026-12-10",
+   "input": "text only, no image",
+   "state": "completed",
+   "pid": "7fc9bfb3-af2e-4fee-a669-3c47c4361aef",
+   "task_id": "0e07c75bae89556d2a0390485b5e39f1",
+   "verdict": "r1 failed the eye gate (shape/halo); one retry r2"
+  },
+  {
+   "key": "dn-s4-tableware-r1-20261209",
+   "date": "2026-12-10",
+   "style": "nordic",
+   "room": "dining",
+   "stage": "3 studio still S4-tableware",
+   "model": "flux-2 1K t2i 1:1",
+   "tokens": 250,
+   "priced": "var2_estimate_cost 250 each (1000 for 4), 2026-12-10",
+   "input": "text only, no image",
+   "state": "completed",
+   "pid": "ba261647-9772-4352-ac46-38a9292b083f",
+   "task_id": "8684b9e179a41422b04f70fe3293598f",
+   "verdict": "candidate"
+  },
+  {
+   "key": "dn-s1-pendant-r2-20261210",
+   "date": "2026-12-10",
+   "style": "nordic",
+   "room": "dining",
+   "stage": "3 studio still retry",
+   "model": "flux-2 1K t2i 1:1",
+   "tokens": 250,
+   "priced": "var2_estimate_cost 250 each (2026-12-10)",
+   "input": "text only",
+   "state": "sending",
+   "pid": null
+  },
+  {
+   "key": "dn-s2-sconce-r2-20261210",
+   "date": "2026-12-10",
+   "style": "nordic",
+   "room": "dining",
+   "stage": "3 studio still retry",
+   "model": "flux-2 1K t2i 1:1",
+   "tokens": 250,
+   "priced": "var2_estimate_cost 250 each (2026-12-10)",
+   "input": "text only",
+   "state": "sending",
+   "pid": null
+  },
+  {
+   "key": "dn-s3-towel-holder-r2-20261210",
+   "date": "2026-12-10",
+   "style": "nordic",
+   "room": "dining",
+   "stage": "3 studio still retry",
+   "model": "flux-2 1K t2i 1:1",
+   "tokens": 250,
+   "priced": "var2_estimate_cost 250 each (2026-12-10)",
+   "input": "text only",
+   "state": "sending",
+   "pid": null
   }
  ]
 }
