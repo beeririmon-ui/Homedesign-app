@@ -905,6 +905,9 @@ for (const hr of house.rooms) {
     const candidates = cards
       .filter(({ card, path }) => card.slot === slot.id && cardRoom(card, path) === roomId && card.status !== 'rejected')
       .filter(({ card }) => typeof card.style_scores?.[STYLE]?.score === 'number')
+      // MOCK24 (FB67): a print-wheel card is sold through the tour's print wheels (tools/tour/rooms.products.json, drawn by
+      // homography), never in this room's wheel of rendered layers, which has no render of it
+      .filter(({ card }) => !/FB67 print wheel/.test(String((card as { category?: unknown }).category ?? '')))
       .sort((a, b) => b.card.style_scores![STYLE]!.score - a.card.style_scores![STYLE]!.score || a.card.id.localeCompare(b.card.id));
     const chosen: FullProduct[] = [];
     for (const { card, path } of candidates) {
