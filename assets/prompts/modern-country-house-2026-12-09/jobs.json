@@ -20,10 +20,10 @@
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier image in any call (the one exception, FB67: a print's artwork, by code homography, never sent).",
- "tokens_total": 9700,
+ "tokens_total": 10900,
  "by_room": {
   "dining": 7100,
-  "master": 2600
+  "master": 3800
  },
  "by_room_stage": {
   "dining": {
@@ -33,13 +33,14 @@
    "3 sample slot": 400
   },
   "master": {
-   "1 clay, plate and hero": 2600
+   "1 clay, plate and hero": 2600,
+   "2 group edits and wheel": 1200
   }
  },
- "left_of_cap": 62190,
+ "left_of_cap": 60990,
  "left_by_room_cap": {
   "dining": 4850,
-  "master": 8550
+  "master": 7350
  },
  "free_calls": [],
  "jobs": [
@@ -358,6 +359,57 @@
    "room": "master",
    "state": "sent",
    "pid": "cfe8265e-4110-4bf2-85f2-efecf1c1b399"
+  },
+  {
+   "frame": "MB0-MC E1 left (sill vase stem, amphora, petal dish)",
+   "slot": "sill-vase, nightstand-vase, trinket-dish",
+   "stage": "2 group edits and wheel",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 1200 for 3 (2026-12-10)",
+   "why": "stage 1 open HIGH amphora one-handle; MED petal dish, sill stem",
+   "input": "image 1 crop hero-MB0MC-r1 (60,560,1020,1100) x2.67 63518b61 (sha e1e093d7c80a9eb8); image 2 our MB1 hero amphora crop b8277f72 (09e2d8d90f217bbf); no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mbmc-e1.txt (0e4274c8f3ae1160)",
+   "key": "mbmc-e1-r1-20261210",
+   "date": "2026-12-10",
+   "style": "modern-country",
+   "room": "master",
+   "state": "sending",
+   "pid": null
+  },
+  {
+   "frame": "MB0-MC E2 bed clean (cushions removed)",
+   "slot": "cushions (clean surface for the wheel)",
+   "stage": "2 group edits and wheel",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 1200 for 3 (2026-12-10)",
+   "why": "room-wheel: one clean surface under all 3 cushion options; GHOST: pillowcases clean when cushions hidden",
+   "input": "image 1 crop hero-MB0MC-r1 (760,520,1960,1195) x2.13 c6cc512d (sha b98a76f62253a6ba); text only; no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mbmc-e2.txt (693902ef8cc8c92a)",
+   "key": "mbmc-e2-r1-20261210",
+   "date": "2026-12-10",
+   "style": "modern-country",
+   "room": "master",
+   "state": "sending",
+   "pid": null
+  },
+  {
+   "frame": "MB1-MC E3 right (tapers off, shelf vase 20x34, print lower, cushions removed)",
+   "slot": "candle-holders, shelf-vase-left, framed-art-2, cushions",
+   "stage": "2 group edits and wheel",
+   "model": "nano-banana-2 2K i2i 16:9",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 1200 for 3 (2026-12-10)",
+   "why": "stage 1 open HIGH tapers lit; MED shelf vase 0.5x; designer shelf headroom 4%; clean surface for the MB1 wheel",
+   "input": "image 1 crop hero-MB1MC-r1 (950,0,2720,996) x1.45 2b1f503e (sha 35681843c0050144); text only; no supplier image",
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mbmc-e3.txt (d065b24ab06641e3)",
+   "key": "mbmc-e3-r1-20261210",
+   "date": "2026-12-10",
+   "style": "modern-country",
+   "room": "master",
+   "state": "sending",
+   "pid": null
   }
  ]
 }
