@@ -1,7 +1,7 @@
 {
  "version": 1,
- "updated": "2026-12-09",
- "note": "מחיר התחלתי לפי שווי בישראל (חוקי הסטודיו ה.10–13). נבנה מ-data/economics/pricing/*-2026-10-11.json. retail_ils הוא המחיר לצרכן לכל המכירה; עריכה בסטודיו גוברת עליו. flag: ok ≥40%, below-floor 0–40%, loss = מפסיד, לא למכירה. 2026-10-18 (תיקון תמחור): 15 שורות לכרטיסים שהמכירה שלהם אינה N × העלות שבכרטיס (סטים, זוגות, אהיל + סט תלייה): sale_cost_usd ו-sale_shipping_usd הם העלות והמשלוח של המכירה כולה; הסטודיו והאתר קוראים את sale_cost_usd כעלות המכירה, ו-shipping_cost_usd הוא משלוח בלבד (2026-10-18: shipping_includes_usd הוסר מ-9 שורות: 7 אהילים, הקנקן והצנצנת ושלישיית הבקבוק). 2026-10-20 (אין מוצר מפסיד, ה.13 בתיקון 2026-10-20, מדיניות ההחלה): 91 מחירים הועלו למחיר הנמוך שבו המק\"ט שבחדר, ביחידות המכירה, בשיטת ברירת המחדל, לא מפסיד (retail_src initial-no-loss-2026-10-20; המחיר הקודם ב-retail_before_no_loss_ils). flag: ok ≥40%, below-floor 0–40%, above-market = מעל ההשוואה הגבוהה, express-only = רק אקספרס (לא למכירה עד NL2), cannot-compute; flags מוסיף variant-loses-on-site (SITE1) ו-owner-set; no_loss = תרחיש הכותרת, נקודת האיזון, הוריאנטים שמפסידים באתר והיחס להשוואה (data/economics/no-loss-changes-2026-10-20.json). 2026-11-03 (NL1, ישיבת ההחלטות): כרית הוואבי-סאבי ₪69 → ₪89 (retail_before_nl1_ils), המחיר שלא מפסיד בכל המידות; retail_src נשאר studio (החלטת המשתמש). 2026-11-25 (M6-L2, briefs/economics-kids-b1-2026-11-25.md): 10 שורות חדשות לחדרי הילדים ול-B1 (retail_src initial-2026-11-25, עם retail_sku): המחיר מהרשומה של הליקוט האחרון או מ-profit-fix 2026-10-11, והמשלוח רק ממה שכבר בריפו (shipping_il בכרטיס, מטמון הספק, או מק\"ט אח באותו ליסטינג ובאותו משקל, מסומן freight_from_sibling ב-freight-cj.json). כולן עוברות את scripts/economics/no_loss.py. ארבע מהן שורות של המקור שעותק mirror_of קורא (תומכי הספרים, הציפיות עם הסלסול, מנורת המשי 30 והכד השחור). הפירוט: data/leads/economics-kids-b1-2026-11-25.md. 2026-11-28 (גישת ה-API של CJ חזרה, briefs/economics-cj-reactivated-2026-11-28.md): 17 שורות חדשות למוצרי CJ שהסיור המודרני החם הציג 'עוד לא במכירה' (retail_src initial-2026-11-28, או initial-no-loss-2026-11-28 כשמחיר הרשומה הועלה למחיר שלא מפסיד, עם retail_sku). המק\"ט, העלות והמשלוח נבדקו מול ה-API של CJ דרך scripts/cj.py ב-2026-11-28; העלות לא השתנתה באף מוצר. המשלוח בשורה חדשה או מעודכנת ב-freight-cj.json (הצעת CJPacket Eub של היום; לסטים גם sale_quote). המחיר מהרשומה של הליקוט, מ-profit-fix 2026-10-11, או מהקטלוג המודרני החם של המעצב כשאין רשומה. הווילון הפשתני ומנורת קוביית הטרוורטין נבדקו ולא קיבלו שורה: עם מחיר הם נכנסים לקטלוג החנות, ותוויות האפשרויות שלהם באותיות לטיניות עוצרות את הבנייה (ת12). כולן עוברות את scripts/economics/no_loss.py. הפירוט: data/leads/economics-cj-2026-11-28.md. 2026-11-28 (המשך, briefs/cj-followup-labels-rebuild-2026-11-28.md): הווילון הפשתני (curtains-cj-linen-yarn-sheer-tab, ₪229) ומנורת קוביית הטרוורטין (wall-sconce-cj-travertine-cube-updown-12, ₪299) קיבלו שורה (retail_src initial-2026-11-28) אחרי שתוויות האפשרויות שלהם נכתבו בעברית ב-data/catalog/option-labels-he.json; המספרים מהיומן, ושורות המשלוח שלהם כבר היו ב-freight-cj.json. שמיכת המוסלין (sofa-cover-cj-cotton-muslin-fringe) ₪129 → ₪139, המחיר הנמוך שלא מפסיד במק\"ט שבחדר (retail_src initial-no-loss-2026-11-28; המחיר הקודם ב-retail_before_no_loss_ils). שלושתן עברו את refresh_rows של scripts/economics/no_loss.py. 2026-12-04 (FB48, החלטת הבעלים; data/economics/prices-fb48-2026-12-04.md): 6 שורות חדשות למוצרי AliExpress, עם retail_sku, sell_qty ו-price_for_qty. ארבע לפי FB48 (retail_src owner-fb48-2026-12-04): זוג וילוני הקנים של הבוהו ושלושת וילונות הגלגלים (קרמל, חום-טאן וחול-שיבולת), לזוג, במחיר הנמוך שמסתיים ב-9 ומשאיר 40%; החול-שיבולת ב-₪299 ופאנל אחד ב-₪169 (unit_retail_ils). שתיים מחיר התחלתי (retail_src initial-2026-12-04): מתקן הסבון מחרס (סט 3, מלאי 4 במק\"ט A) והפמוטים של הכפרי המודרני (זוג). המשלוח מהמק\"ט שבחדר בכרטיס (הצעת AliExpress של 2026-12-04), בלי שורה בקובצי המשלוח. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על השורות האלה. 2026-12-04 (FB49, החלטת הבעלים; data/economics/prices-fb48-2026-12-04.md): וילון החום-טאן (curtains-aliexpress-japanese-tan-linen-sheer-200x260) נמכר כפאנל בודד ב-₪349 (sell_qty 1, retail_src owner-fb49-2026-12-04); קודם זוג ב-₪679 (retail_before_fb49_ils). המרווח 40.1%. 2026-12-05 (סבב התמחור של הסלון היפני M0-J, FB43 ו-FB52): 8 שורות חדשות למוצרים 'לתמחור' בבריף (פרק 5), במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה, או במחיר שכבר הופיע בסטודיו כשהוא גבוה ממנו (לא מורידים); retail_src initial-2026-12-05 (data/economics/prices-m0j-2026-12-05.md). 2026-12-08 (סבב התמחור של המטבח ופינת האוכל היפניים D1-J/D2-J, FB43; data/economics/prices-dj-2026-12-08.md): 2 שורות חדשות, במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה: זוג קרשי האגוז (₪349, עם sale_cost_usd לשני המק\"טים B ו-F) והאגרטל המט המתרחב (₪199 ל-White L שבכרטיס; Black L, האפשרות שבחדר, ב-₪209 באתר); retail_src initial-2026-12-08. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על שתי השורות. חמישה מוצרים לא קיבלו שורה: ב-40% מחירם גבוה בבירור מהשוק בישראל, והם נשארים לבעלים (פמוטי הלבה, כרית הספסל, הקערה הגלית, מנורת האבן ומגבות המטבח). 2026-12-08 (FB55, החלטת הבעלים על חמשת המוצרים שנעצרו בסבב D1-J/D2-J; data/economics/prices-dj-2026-12-08.md): 5 שורות חדשות (retail_src owner-fb55-2026-12-08), לפי כלל המתאם: המחיר של 25% אם הוא עד הקצה העליון של השוק, אחרת המחיר של 40%. בכל החמישה המחיר של 25% מעל השוק, ולכן כולם במחיר של 40% ('יקר'): פמוטי הלבה ₪459, כרית הספסל ₪389, הקערה הגלית ₪199, מנורת האבן ₪559 וסט המגבות ₪159. בכרית, בקערה ובמגבות אין הצעה למק\"ט שבכרטיס (AE חסום), ולכן המשלוח של מק\"ט אח באותו ליסטינג נרשם ב-shipping_cost_usd, עם ship_estimated. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows, רק על חמש השורות. 2026-12-08 (FB55, התיקון של המתאם: המחיר של 25% נרשם עד 10% מעל הקצה העליון של השוק): שלוש מהשורות של FB55 ירדו למחיר של 25% כחריג FB55 (הרצפה 25%): כרית הספסל ₪389 → ₪299, הקערה הגלית ₪199 → ₪149, מנורת האבן ₪559 → ₪429. פמוטי הלבה (₪459) וסט המגבות (₪159) נשארו במחיר של 40%. refresh_rows רק על שלוש השורות. 2026-12-09 (סבב התמחור של המוצרים שמוצגים באתר בלי מחיר, FB56, FB43; data/economics/prices-site-unpriced-2026-12-09.md): 7 שורות חדשות, במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה: מנורת הקיר מבמבוק ₪169 (המחיר שהסטודיו כבר הציג), זוג מגבות חלת הדבש ₪149 (מגבת אחת ₪99), טבעת המגבת ₪99, האגרטל המט המתרחב ₪199 (תאום של vase-cj-matte-frosted-tapered-28; Black L ב-₪209 באתר), זוג קרשי החיתוך ₪249 (\"M L\", עם sale_cost_usd; קרש L אחד ₪169), אגרטל הוואבי-סאבי ₪269 (משלוח של מק\"ט אח ב-shipping_cost_usd, עם ship_estimated) וההדפס המופשט ₪69 (השלישייה TL2356-3pcs ב-₪129 באתר); retail_src initial-2026-12-09. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על שבע השורות. תשעה כרטיסים לא קיבלו שורה ונשארים לבעלים או למנהל: ב-40% יקרים בבירור מהשוק (העציץ במדף הרחצה, התלויה בקפלים, סל החבל D30), מוצרים של קמעונאים ישראליים (שולחן IDANA, הנר והשטיח של Fox Home, השטיח של IKEA), שלישיית ההדפסים הים-תיכונית (הסט לא הוגדר, PR1), והצנצנות, שיש להן שורה בשם הכרטיס (canisters-zendrop-matte-ceramic-bamboo-lid-sml) והסיור מפנה לשם הקובץ. 2026-12-09 (FB59 וסלון הכפרי המודרני M0-MC; data/economics/prices-site-unpriced-2026-12-09.md): הסל הדו-גוני (₪89, ‏35%) מסומן חריג FB59 (retail_src owner-fb59-2026-12-09), המחיר לא שונה. בשלוש כריות שברירת המחדל שלהן עברה למק\"ט של M0-MC נרשם retail_sku: הפרחונית …795, הקורדרוי CJZT225803414NM והמשבצת CJZT242978820TG; המחירים לא שונו. הראנר והמוסלין נשארו על ברירת המחדל של המודרני החם (קרמל, פקאן), והמק\"טים של M0-MC נרשמו בכרטיס כ-room_variants. שמיכת הוופל הלבנה (CJZW275832201AZ) לא קיבלה שורה: ב-40% ₪239, מעל השוק. refresh_rows רק על ארבע השורות. 2026-12-09 (המוסלין ב-Flax): sku_retail_ils ‏CJYD205807538LO ₪199 (40.4%), בתוך השוק; refresh_rows רק על השורה. 2026-12-09 (FB60): שמיכת הוופל הלבנה של סט B ב-M0-MC ב-₪199 (31.6%), חריג באישור הבעלים; השורה מעוגנת לחאקי שבכרטיס, והלבן נעול ב-sku_retail_ils. refresh_rows רק על השורה. 2026-12-09 (סלון הכפרי המודרני M0-MC, QA M0MC-F10; data/economics/prices-m0mc-2026-12-09.md): 4 שורות חדשות, retail_src initial-2026-12-09, עם retail_sku: הקליעה ₪89 (המחיר שכבר הוצג; ב-40% ₪79), הכד ₪279, פמוטי הצלחת, זוג ₪229, ומנורת הרצפה ₪1,259 (המשלוח הערכה, ship_estimated). זוג מנורות הקיר (₪909) והמגש (₪159) נעצרו: ב-40% מחירם גבוה בבירור מהשוק בישראל. refresh_rows רק על ארבע השורות. 2026-12-09 (FB65, data/economics/prices-m0mc-2026-12-09.md): שורה אחת, המגש ₪119 (P25, חריג FB65, retail_src owner-fb65-2026-12-09). זוג מנורות הקיר לא נרשם (P25 ₪699, 12% מעל ₪624). refresh_rows רק על השורה.",
+ "updated": "2026-12-10",
+ "note": "מחיר התחלתי לפי שווי בישראל (חוקי הסטודיו ה.10–13). נבנה מ-data/economics/pricing/*-2026-10-11.json. retail_ils הוא המחיר לצרכן לכל המכירה; עריכה בסטודיו גוברת עליו. flag: ok ≥40%, below-floor 0–40%, loss = מפסיד, לא למכירה. 2026-10-18 (תיקון תמחור): 15 שורות לכרטיסים שהמכירה שלהם אינה N × העלות שבכרטיס (סטים, זוגות, אהיל + סט תלייה): sale_cost_usd ו-sale_shipping_usd הם העלות והמשלוח של המכירה כולה; הסטודיו והאתר קוראים את sale_cost_usd כעלות המכירה, ו-shipping_cost_usd הוא משלוח בלבד (2026-10-18: shipping_includes_usd הוסר מ-9 שורות: 7 אהילים, הקנקן והצנצנת ושלישיית הבקבוק). 2026-10-20 (אין מוצר מפסיד, ה.13 בתיקון 2026-10-20, מדיניות ההחלה): 91 מחירים הועלו למחיר הנמוך שבו המק\"ט שבחדר, ביחידות המכירה, בשיטת ברירת המחדל, לא מפסיד (retail_src initial-no-loss-2026-10-20; המחיר הקודם ב-retail_before_no_loss_ils). flag: ok ≥40%, below-floor 0–40%, above-market = מעל ההשוואה הגבוהה, express-only = רק אקספרס (לא למכירה עד NL2), cannot-compute; flags מוסיף variant-loses-on-site (SITE1) ו-owner-set; no_loss = תרחיש הכותרת, נקודת האיזון, הוריאנטים שמפסידים באתר והיחס להשוואה (data/economics/no-loss-changes-2026-10-20.json). 2026-11-03 (NL1, ישיבת ההחלטות): כרית הוואבי-סאבי ₪69 → ₪89 (retail_before_nl1_ils), המחיר שלא מפסיד בכל המידות; retail_src נשאר studio (החלטת המשתמש). 2026-11-25 (M6-L2, briefs/economics-kids-b1-2026-11-25.md): 10 שורות חדשות לחדרי הילדים ול-B1 (retail_src initial-2026-11-25, עם retail_sku): המחיר מהרשומה של הליקוט האחרון או מ-profit-fix 2026-10-11, והמשלוח רק ממה שכבר בריפו (shipping_il בכרטיס, מטמון הספק, או מק\"ט אח באותו ליסטינג ובאותו משקל, מסומן freight_from_sibling ב-freight-cj.json). כולן עוברות את scripts/economics/no_loss.py. ארבע מהן שורות של המקור שעותק mirror_of קורא (תומכי הספרים, הציפיות עם הסלסול, מנורת המשי 30 והכד השחור). הפירוט: data/leads/economics-kids-b1-2026-11-25.md. 2026-11-28 (גישת ה-API של CJ חזרה, briefs/economics-cj-reactivated-2026-11-28.md): 17 שורות חדשות למוצרי CJ שהסיור המודרני החם הציג 'עוד לא במכירה' (retail_src initial-2026-11-28, או initial-no-loss-2026-11-28 כשמחיר הרשומה הועלה למחיר שלא מפסיד, עם retail_sku). המק\"ט, העלות והמשלוח נבדקו מול ה-API של CJ דרך scripts/cj.py ב-2026-11-28; העלות לא השתנתה באף מוצר. המשלוח בשורה חדשה או מעודכנת ב-freight-cj.json (הצעת CJPacket Eub של היום; לסטים גם sale_quote). המחיר מהרשומה של הליקוט, מ-profit-fix 2026-10-11, או מהקטלוג המודרני החם של המעצב כשאין רשומה. הווילון הפשתני ומנורת קוביית הטרוורטין נבדקו ולא קיבלו שורה: עם מחיר הם נכנסים לקטלוג החנות, ותוויות האפשרויות שלהם באותיות לטיניות עוצרות את הבנייה (ת12). כולן עוברות את scripts/economics/no_loss.py. הפירוט: data/leads/economics-cj-2026-11-28.md. 2026-11-28 (המשך, briefs/cj-followup-labels-rebuild-2026-11-28.md): הווילון הפשתני (curtains-cj-linen-yarn-sheer-tab, ₪229) ומנורת קוביית הטרוורטין (wall-sconce-cj-travertine-cube-updown-12, ₪299) קיבלו שורה (retail_src initial-2026-11-28) אחרי שתוויות האפשרויות שלהם נכתבו בעברית ב-data/catalog/option-labels-he.json; המספרים מהיומן, ושורות המשלוח שלהם כבר היו ב-freight-cj.json. שמיכת המוסלין (sofa-cover-cj-cotton-muslin-fringe) ₪129 → ₪139, המחיר הנמוך שלא מפסיד במק\"ט שבחדר (retail_src initial-no-loss-2026-11-28; המחיר הקודם ב-retail_before_no_loss_ils). שלושתן עברו את refresh_rows של scripts/economics/no_loss.py. 2026-12-04 (FB48, החלטת הבעלים; data/economics/prices-fb48-2026-12-04.md): 6 שורות חדשות למוצרי AliExpress, עם retail_sku, sell_qty ו-price_for_qty. ארבע לפי FB48 (retail_src owner-fb48-2026-12-04): זוג וילוני הקנים של הבוהו ושלושת וילונות הגלגלים (קרמל, חום-טאן וחול-שיבולת), לזוג, במחיר הנמוך שמסתיים ב-9 ומשאיר 40%; החול-שיבולת ב-₪299 ופאנל אחד ב-₪169 (unit_retail_ils). שתיים מחיר התחלתי (retail_src initial-2026-12-04): מתקן הסבון מחרס (סט 3, מלאי 4 במק\"ט A) והפמוטים של הכפרי המודרני (זוג). המשלוח מהמק\"ט שבחדר בכרטיס (הצעת AliExpress של 2026-12-04), בלי שורה בקובצי המשלוח. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על השורות האלה. 2026-12-04 (FB49, החלטת הבעלים; data/economics/prices-fb48-2026-12-04.md): וילון החום-טאן (curtains-aliexpress-japanese-tan-linen-sheer-200x260) נמכר כפאנל בודד ב-₪349 (sell_qty 1, retail_src owner-fb49-2026-12-04); קודם זוג ב-₪679 (retail_before_fb49_ils). המרווח 40.1%. 2026-12-05 (סבב התמחור של הסלון היפני M0-J, FB43 ו-FB52): 8 שורות חדשות למוצרים 'לתמחור' בבריף (פרק 5), במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה, או במחיר שכבר הופיע בסטודיו כשהוא גבוה ממנו (לא מורידים); retail_src initial-2026-12-05 (data/economics/prices-m0j-2026-12-05.md). 2026-12-08 (סבב התמחור של המטבח ופינת האוכל היפניים D1-J/D2-J, FB43; data/economics/prices-dj-2026-12-08.md): 2 שורות חדשות, במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה: זוג קרשי האגוז (₪349, עם sale_cost_usd לשני המק\"טים B ו-F) והאגרטל המט המתרחב (₪199 ל-White L שבכרטיס; Black L, האפשרות שבחדר, ב-₪209 באתר); retail_src initial-2026-12-08. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על שתי השורות. חמישה מוצרים לא קיבלו שורה: ב-40% מחירם גבוה בבירור מהשוק בישראל, והם נשארים לבעלים (פמוטי הלבה, כרית הספסל, הקערה הגלית, מנורת האבן ומגבות המטבח). 2026-12-08 (FB55, החלטת הבעלים על חמשת המוצרים שנעצרו בסבב D1-J/D2-J; data/economics/prices-dj-2026-12-08.md): 5 שורות חדשות (retail_src owner-fb55-2026-12-08), לפי כלל המתאם: המחיר של 25% אם הוא עד הקצה העליון של השוק, אחרת המחיר של 40%. בכל החמישה המחיר של 25% מעל השוק, ולכן כולם במחיר של 40% ('יקר'): פמוטי הלבה ₪459, כרית הספסל ₪389, הקערה הגלית ₪199, מנורת האבן ₪559 וסט המגבות ₪159. בכרית, בקערה ובמגבות אין הצעה למק\"ט שבכרטיס (AE חסום), ולכן המשלוח של מק\"ט אח באותו ליסטינג נרשם ב-shipping_cost_usd, עם ship_estimated. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows, רק על חמש השורות. 2026-12-08 (FB55, התיקון של המתאם: המחיר של 25% נרשם עד 10% מעל הקצה העליון של השוק): שלוש מהשורות של FB55 ירדו למחיר של 25% כחריג FB55 (הרצפה 25%): כרית הספסל ₪389 → ₪299, הקערה הגלית ₪199 → ₪149, מנורת האבן ₪559 → ₪429. פמוטי הלבה (₪459) וסט המגבות (₪159) נשארו במחיר של 40%. refresh_rows רק על שלוש השורות. 2026-12-09 (סבב התמחור של המוצרים שמוצגים באתר בלי מחיר, FB56, FB43; data/economics/prices-site-unpriced-2026-12-09.md): 7 שורות חדשות, במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה: מנורת הקיר מבמבוק ₪169 (המחיר שהסטודיו כבר הציג), זוג מגבות חלת הדבש ₪149 (מגבת אחת ₪99), טבעת המגבת ₪99, האגרטל המט המתרחב ₪199 (תאום של vase-cj-matte-frosted-tapered-28; Black L ב-₪209 באתר), זוג קרשי החיתוך ₪249 (\"M L\", עם sale_cost_usd; קרש L אחד ₪169), אגרטל הוואבי-סאבי ₪269 (משלוח של מק\"ט אח ב-shipping_cost_usd, עם ship_estimated) וההדפס המופשט ₪69 (השלישייה TL2356-3pcs ב-₪129 באתר); retail_src initial-2026-12-09. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על שבע השורות. תשעה כרטיסים לא קיבלו שורה ונשארים לבעלים או למנהל: ב-40% יקרים בבירור מהשוק (העציץ במדף הרחצה, התלויה בקפלים, סל החבל D30), מוצרים של קמעונאים ישראליים (שולחן IDANA, הנר והשטיח של Fox Home, השטיח של IKEA), שלישיית ההדפסים הים-תיכונית (הסט לא הוגדר, PR1), והצנצנות, שיש להן שורה בשם הכרטיס (canisters-zendrop-matte-ceramic-bamboo-lid-sml) והסיור מפנה לשם הקובץ. 2026-12-09 (FB59 וסלון הכפרי המודרני M0-MC; data/economics/prices-site-unpriced-2026-12-09.md): הסל הדו-גוני (₪89, ‏35%) מסומן חריג FB59 (retail_src owner-fb59-2026-12-09), המחיר לא שונה. בשלוש כריות שברירת המחדל שלהן עברה למק\"ט של M0-MC נרשם retail_sku: הפרחונית …795, הקורדרוי CJZT225803414NM והמשבצת CJZT242978820TG; המחירים לא שונו. הראנר והמוסלין נשארו על ברירת המחדל של המודרני החם (קרמל, פקאן), והמק\"טים של M0-MC נרשמו בכרטיס כ-room_variants. שמיכת הוופל הלבנה (CJZW275832201AZ) לא קיבלה שורה: ב-40% ₪239, מעל השוק. refresh_rows רק על ארבע השורות. 2026-12-09 (המוסלין ב-Flax): sku_retail_ils ‏CJYD205807538LO ₪199 (40.4%), בתוך השוק; refresh_rows רק על השורה. 2026-12-09 (FB60): שמיכת הוופל הלבנה של סט B ב-M0-MC ב-₪199 (31.6%), חריג באישור הבעלים; השורה מעוגנת לחאקי שבכרטיס, והלבן נעול ב-sku_retail_ils. refresh_rows רק על השורה. 2026-12-09 (סלון הכפרי המודרני M0-MC, QA M0MC-F10; data/economics/prices-m0mc-2026-12-09.md): 4 שורות חדשות, retail_src initial-2026-12-09, עם retail_sku: הקליעה ₪89 (המחיר שכבר הוצג; ב-40% ₪79), הכד ₪279, פמוטי הצלחת, זוג ₪229, ומנורת הרצפה ₪1,259 (המשלוח הערכה, ship_estimated). זוג מנורות הקיר (₪909) והמגש (₪159) נעצרו: ב-40% מחירם גבוה בבירור מהשוק בישראל. refresh_rows רק על ארבע השורות. 2026-12-09 (FB65, data/economics/prices-m0mc-2026-12-09.md): שורה אחת, המגש ₪119 (P25, חריג FB65, retail_src owner-fb65-2026-12-09). זוג מנורות הקיר לא נרשם (P25 ₪699, 12% מעל ₪624). refresh_rows רק על השורה. 2026-12-10 (FB67, data/economics/prices-fb67-prints-2026-12-10.md): 13 שורות חדשות להדפסים ללא מסגרת (11 כרטיסי framed-art ו-3 כרטיסי ילדים של FB67), בכל שורה המק\"ט שבכרטיס ו-sku_retail_ils למידות ולעיצובים האחרים שנבחרו. refresh_rows רק על השורות החדשות.",
  "sources": [
   "data/economics/pricing/living-room-2026-10-11.json",
   "data/economics/pricing/other-rooms-2026-10-11.json",
@@ -13,7 +13,8 @@
   "data/economics/prices-m0j-2026-12-05.md",
   "data/economics/prices-dj-2026-12-08.md",
   "data/economics/prices-site-unpriced-2026-12-09.md",
-  "data/economics/prices-m0mc-2026-12-09.md"
+  "data/economics/prices-m0mc-2026-12-09.md",
+  "data/economics/prices-fb67-prints-2026-12-10.md"
  ],
  "products": {
   "accent-sconces-aliexpress-indoor-stone-wall-lamp": {
@@ -23029,6 +23030,891 @@
    },
    "flags": [
     "below-floor"
+   ]
+  },
+  "framed-art-cj-fb67-0432": {
+   "retail_ils": 59,
+   "retail_src": "initial-2026-12-10",
+   "retail_sku": "CJZS168501702BY",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "sale_contains": "הדפס ללא מסגרת 30×40 ס\"מ (הדפס אחד, המק\"ט שבכרטיס CJZS168501702BY). כל הדפס בגלגל נמכר בנפרד; שלישייה או זוג הם כמה הדפסים מאותו כרטיס. מידות אחרות לפי sku_retail_ils: 30×40 ₪59 / 50×70 ₪79",
+   "sku_retail_ils": {
+    "CJZS168501704DW": 79,
+    "CJZS168501710JQ": 79,
+    "CJZS168501716PK": 79,
+    "CJZS168501722VE": 79,
+    "CJZS168501728BY": 79,
+    "CJZS168501740NM": 79,
+    "CJZS168501752ZA": 79,
+    "CJZS168501758FU": 79,
+    "CJZS168501708HS": 59,
+    "CJZS168501714NM": 59,
+    "CJZS168501720TG": 59,
+    "CJZS168501726ZA": 59,
+    "CJZS168501738LO": 59,
+    "CJZS168501750XC": 59,
+    "CJZS168501756DW": 59
+   },
+   "price_note": "₪59: המחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה (FB43) להדפס ללא מסגרת 30×40, ‏0432 (FB67, PR1). העלות $0.98, ועוד CJPacket Eub ‏$5.62, ‏12-50 יום. הנחיתה ₪21.78, והמרווח 43.7% לפני CAC. מידות אחרות בכרטיס מתומחרות כל אחת בנפרד (sku_retail_ils), לפי העלות והמשלוח של המידה. השוואה: הדפס ללא מסגרת בישראל, אמדן 75 (data/leads/fb67-print-wheels-2026-12-09.md).",
+   "source": {
+    "record": "docs/proposals/fb67-print-wheels-picks-2026-12-09.md",
+    "card": "data/products/framed-art/framed-art-cj-fb67-0432.json",
+    "added": "2026-12-10",
+    "by": "FB67 print-wheel pricing round, the coordinator's brief (2026-12-10)",
+    "log": "data/economics/prices-fb67-prints-2026-12-10.md",
+    "why": "גלגלי ההדפסים (FB67): אין שורה ב-products.json לכרטיס שנבחר",
+    "room_sku": {
+     "sku": "CJZS168501702BY",
+     "variant": "d0, 30x40",
+     "cost_usd": 0.98
+    },
+    "freight": {
+     "date": "cached",
+     "method": "CJPacket Eub",
+     "usd": 5.62,
+     "days": "12-50",
+     "tool": "scripts/sourcing/cj_source.py freight",
+     "where": "data/sources/cj (וגם shipping_il בכרטיס)"
+    }
+   },
+   "contribution_ils": 21.84,
+   "margin_pct": 43.7,
+   "margin_src": "studio",
+   "flag": "ok",
+   "customer_total_ils": 88,
+   "no_loss": {
+    "date": "2026-12-10",
+    "policy": "headline = room SKU, sale units, default method (BRIEF Apply 2026-10-20)",
+    "headline_scenario": "המכירה (1 יח'), המק\"ט שבחדר",
+    "method": "הסטודיו (card): המק\"ט שבחדר 12-50",
+    "units": 1,
+    "landed_ils": 21.78,
+    "contribution_ils": 21.84,
+    "margin_pct": 43.7,
+    "break_even_ils": 30.25,
+    "no_loss_room_sku_ils": 39,
+    "no_loss_all_scenarios_ils": 39,
+    "variants_losing_on_site": [],
+    "highest_comp_ils": null,
+    "ratio_to_highest_comp": null,
+    "above_market": false,
+    "estimated_inputs": [],
+    "scenarios": 27,
+    "variants_checked": 26
+   },
+   "flags": [
+    "ok"
+   ]
+  },
+  "framed-art-cj-fb67-7216": {
+   "retail_ils": 69,
+   "retail_src": "initial-2026-12-10",
+   "retail_sku": "CJJT176342501AZ",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "sale_contains": "הדפס ללא מסגרת 40×50 ס\"מ (הדפס אחד, המק\"ט שבכרטיס CJJT176342501AZ). כל הדפס בגלגל נמכר בנפרד; שלישייה או זוג הם כמה הדפסים מאותו כרטיס. מידות אחרות לפי sku_retail_ils: 40×50 ₪69 / 50×70 ₪79",
+   "sku_retail_ils": {
+    "CJJT176342508HS": 79,
+    "CJJT176342511KP": 79,
+    "CJJT176342514NM": 79,
+    "CJJT176342520TG": 79,
+    "CJJT176342507GT": 69,
+    "CJJT176342510JQ": 69,
+    "CJJT176342513MN": 69,
+    "CJJT176342519SH": 69
+   },
+   "price_note": "₪69: המחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה (FB43) להדפס ללא מסגרת 40×50, ‏7216 (FB67, PR1). העלות $1.1, ועוד CJPacket Eub ‏$7.12, ‏12-50 יום. הנחיתה ₪27.13, והמרווח 41.2% לפני CAC. מידות אחרות בכרטיס מתומחרות כל אחת בנפרד (sku_retail_ils), לפי העלות והמשלוח של המידה. השוואה: הדפס ללא מסגרת בישראל, אמדן 95 (data/leads/fb67-print-wheels-2026-12-09.md).",
+   "source": {
+    "record": "docs/proposals/fb67-print-wheels-picks-2026-12-09.md",
+    "card": "data/products/framed-art/framed-art-cj-fb67-7216.json",
+    "added": "2026-12-10",
+    "by": "FB67 print-wheel pricing round, the coordinator's brief (2026-12-10)",
+    "log": "data/economics/prices-fb67-prints-2026-12-10.md",
+    "why": "גלגלי ההדפסים (FB67): אין שורה ב-products.json לכרטיס שנבחר",
+    "room_sku": {
+     "sku": "CJJT176342501AZ",
+     "variant": "d0, 40x50",
+     "cost_usd": 1.1
+    },
+    "freight": {
+     "date": "cached",
+     "method": "CJPacket Eub",
+     "usd": 7.12,
+     "days": "12-50",
+     "tool": "scripts/sourcing/cj_source.py freight",
+     "where": "data/sources/cj (וגם shipping_il בכרטיס)"
+    }
+   },
+   "contribution_ils": 24.09,
+   "margin_pct": 41.2,
+   "margin_src": "studio",
+   "flag": "ok",
+   "customer_total_ils": 98,
+   "no_loss": {
+    "date": "2026-12-10",
+    "policy": "headline = room SKU, sale units, default method (BRIEF Apply 2026-10-20)",
+    "headline_scenario": "המכירה (1 יח'), המק\"ט שבחדר",
+    "method": "הסטודיו (card): המק\"ט שבחדר 12-50",
+    "units": 1,
+    "landed_ils": 27.13,
+    "contribution_ils": 24.09,
+    "margin_pct": 41.2,
+    "break_even_ils": 37.29,
+    "no_loss_room_sku_ils": 39,
+    "no_loss_all_scenarios_ils": 39,
+    "variants_losing_on_site": [],
+    "highest_comp_ils": null,
+    "ratio_to_highest_comp": null,
+    "above_market": false,
+    "estimated_inputs": [],
+    "scenarios": 12,
+    "variants_checked": 11
+   },
+   "flags": [
+    "ok"
+   ]
+  },
+  "framed-art-cj-fb67-4960": {
+   "retail_ils": 69,
+   "retail_src": "initial-2026-12-10",
+   "retail_sku": "CJZS164251614NM",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "sale_contains": "הדפס ללא מסגרת 30×40 ס\"מ (הדפס אחד, המק\"ט שבכרטיס CJZS164251614NM). כל הדפס בגלגל נמכר בנפרד; שלישייה או זוג הם כמה הדפסים מאותו כרטיס. מידות אחרות לפי sku_retail_ils: 30×40 ₪69 / 50×70 ₪79 / 40×50 ₪69",
+   "sku_retail_ils": {
+    "CJZS164251617QJ": 79,
+    "CJZS164251637KP": 79,
+    "CJZS164251647UF": 79,
+    "CJZS164251624XC": 69,
+    "CJZS164251634HS": 69,
+    "CJZS164251644RI": 69,
+    "CJZS164251654BY": 69,
+    "CJZS164251615OL": 69,
+    "CJZS164251625YB": 69,
+    "CJZS164251635IR": 69,
+    "CJZS164251645SH": 69,
+    "CJZS164251655CX": 69
+   },
+   "price_note": "₪69: המחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה (FB43) להדפס ללא מסגרת 30×40, ‏4960 (FB67, PR1). העלות $0.99, ועוד CJPacket Eub ‏$6.74, ‏12-50 יום. הנחיתה ₪25.51, והמרווח 44.0% לפני CAC. מידות אחרות בכרטיס מתומחרות כל אחת בנפרד (sku_retail_ils), לפי העלות והמשלוח של המידה. השוואה: הדפס ללא מסגרת בישראל, אמדן 75 (data/leads/fb67-print-wheels-2026-12-09.md).",
+   "source": {
+    "record": "docs/proposals/fb67-print-wheels-picks-2026-12-09.md",
+    "card": "data/products/framed-art/framed-art-cj-fb67-4960.json",
+    "added": "2026-12-10",
+    "by": "FB67 print-wheel pricing round, the coordinator's brief (2026-12-10)",
+    "log": "data/economics/prices-fb67-prints-2026-12-10.md",
+    "why": "גלגלי ההדפסים (FB67): אין שורה ב-products.json לכרטיס שנבחר",
+    "room_sku": {
+     "sku": "CJZS164251614NM",
+     "variant": "d1, 30x40",
+     "cost_usd": 0.99
+    },
+    "freight": {
+     "date": "cached",
+     "method": "CJPacket Eub",
+     "usd": 6.74,
+     "days": "12-50",
+     "tool": "scripts/sourcing/cj_source.py freight",
+     "where": "data/sources/cj (וגם shipping_il בכרטיס)"
+    }
+   },
+   "contribution_ils": 25.71,
+   "margin_pct": 44.0,
+   "margin_src": "studio",
+   "flag": "ok",
+   "customer_total_ils": 98,
+   "no_loss": {
+    "date": "2026-12-10",
+    "policy": "headline = room SKU, sale units, default method (BRIEF Apply 2026-10-20)",
+    "headline_scenario": "המכירה (1 יח'), המק\"ט שבחדר",
+    "method": "הסטודיו (card): המק\"ט שבחדר 12-50",
+    "units": 1,
+    "landed_ils": 25.51,
+    "contribution_ils": 25.71,
+    "margin_pct": 44.0,
+    "break_even_ils": 35.16,
+    "no_loss_room_sku_ils": 39,
+    "no_loss_all_scenarios_ils": 39,
+    "variants_losing_on_site": [],
+    "highest_comp_ils": null,
+    "ratio_to_highest_comp": null,
+    "above_market": false,
+    "estimated_inputs": [],
+    "scenarios": 20,
+    "variants_checked": 19
+   },
+   "flags": [
+    "ok"
+   ]
+  },
+  "framed-art-cj-fb67-l58": {
+   "retail_ils": 59,
+   "retail_src": "initial-2026-12-10",
+   "retail_sku": "CJJT134729703CX",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "sale_contains": "הדפס ללא מסגרת 40×60 ס\"מ (הדפס אחד, המק\"ט שבכרטיס CJJT134729703CX). כל הדפס בגלגל נמכר בנפרד; שלישייה או זוג הם כמה הדפסים מאותו כרטיס. מידות אחרות לפי sku_retail_ils: 40×60 ₪59 / 50×70 ₪69",
+   "sku_retail_ils": {
+    "CJJT134729704DW": 69,
+    "CJJT134729711KP": 69,
+    "CJJT134729718RI": 69,
+    "CJJT134729725YB": 69,
+    "CJJT134729732FU": 69,
+    "CJJT134729739MN": 69,
+    "CJJT134729746TG": 69
+   },
+   "price_note": "₪59: המחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה (FB43) להדפס ללא מסגרת 40×60, ‏l58 (FB67, PR1). העלות $1.77, ועוד CJPacket Eub ‏$5.21, ‏12-50 יום. הנחיתה ₪23.03, והמרווח 41.2% לפני CAC. מידות אחרות בכרטיס מתומחרות כל אחת בנפרד (sku_retail_ils), לפי העלות והמשלוח של המידה. השוואה: הדפס ללא מסגרת בישראל, אמדן 105 (data/leads/fb67-print-wheels-2026-12-09.md).",
+   "source": {
+    "record": "docs/proposals/fb67-print-wheels-picks-2026-12-09.md",
+    "card": "data/products/framed-art/framed-art-cj-fb67-l58.json",
+    "added": "2026-12-10",
+    "by": "FB67 print-wheel pricing round, the coordinator's brief (2026-12-10)",
+    "log": "data/economics/prices-fb67-prints-2026-12-10.md",
+    "why": "גלגלי ההדפסים (FB67): אין שורה ב-products.json לכרטיס שנבחר",
+    "room_sku": {
+     "sku": "CJJT134729703CX",
+     "variant": "d0, 40x60",
+     "cost_usd": 1.77
+    },
+    "freight": {
+     "date": "cached",
+     "method": "CJPacket Eub",
+     "usd": 5.21,
+     "days": "12-50",
+     "tool": "scripts/sourcing/cj_source.py freight",
+     "where": "data/sources/cj (וגם shipping_il בכרטיס)"
+    }
+   },
+   "contribution_ils": 20.59,
+   "margin_pct": 41.2,
+   "margin_src": "studio",
+   "flag": "ok",
+   "customer_total_ils": 88,
+   "no_loss": {
+    "date": "2026-12-10",
+    "policy": "headline = room SKU, sale units, default method (BRIEF Apply 2026-10-20)",
+    "headline_scenario": "המכירה (1 יח'), המק\"ט שבחדר",
+    "method": "הסטודיו (card): המק\"ט שבחדר 12-50",
+    "units": 1,
+    "landed_ils": 23.03,
+    "contribution_ils": 20.59,
+    "margin_pct": 41.2,
+    "break_even_ils": 31.9,
+    "no_loss_room_sku_ils": 39,
+    "no_loss_all_scenarios_ils": 39,
+    "variants_losing_on_site": [],
+    "highest_comp_ils": null,
+    "ratio_to_highest_comp": null,
+    "above_market": false,
+    "estimated_inputs": [],
+    "scenarios": 14,
+    "variants_checked": 13
+   },
+   "flags": [
+    "ok"
+   ]
+  },
+  "framed-art-cj-fb67-3472": {
+   "retail_ils": 79,
+   "retail_src": "initial-2026-12-10",
+   "retail_sku": "CJJT123254603CX",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "sale_contains": "הדפס ללא מסגרת 30×40 ס\"מ (הדפס אחד, המק\"ט שבכרטיס CJJT123254603CX). כל הדפס בגלגל נמכר בנפרד; שלישייה או זוג הם כמה הדפסים מאותו כרטיס. מידות אחרות לפי sku_retail_ils: 30×40 ₪79",
+   "sku_retail_ils": {
+    "CJJT123254615OL": 79,
+    "CJJT123254627AZ": 79,
+    "CJJT123254639MN": 79
+   },
+   "price_note": "₪79: המחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה (FB43) להדפס ללא מסגרת 30×40, ‏3472 (FB67, PR1). העלות $0.79, ועוד CJPacket Eub ‏$7.84, ‏12-50 יום. הנחיתה ₪28.48, והמרווח 45.3% לפני CAC. מידות אחרות בכרטיס מתומחרות כל אחת בנפרד (sku_retail_ils), לפי העלות והמשלוח של המידה. השוואה: הדפס ללא מסגרת בישראל, אמדן 75 (data/leads/fb67-print-wheels-2026-12-09.md).",
+   "source": {
+    "record": "docs/proposals/fb67-print-wheels-picks-2026-12-09.md",
+    "card": "data/products/framed-art/framed-art-cj-fb67-3472.json",
+    "added": "2026-12-10",
+    "by": "FB67 print-wheel pricing round, the coordinator's brief (2026-12-10)",
+    "log": "data/economics/prices-fb67-prints-2026-12-10.md",
+    "why": "גלגלי ההדפסים (FB67): אין שורה ב-products.json לכרטיס שנבחר",
+    "room_sku": {
+     "sku": "CJJT123254603CX",
+     "variant": "d0, 30x40",
+     "cost_usd": 0.79
+    },
+    "freight": {
+     "date": "cached",
+     "method": "CJPacket Eub",
+     "usd": 7.84,
+     "days": "12-50",
+     "tool": "scripts/sourcing/cj_source.py freight",
+     "where": "data/sources/cj (וגם shipping_il בכרטיס)"
+    }
+   },
+   "contribution_ils": 30.33,
+   "margin_pct": 45.3,
+   "margin_src": "studio",
+   "flag": "ok",
+   "customer_total_ils": 108,
+   "no_loss": {
+    "date": "2026-12-10",
+    "policy": "headline = room SKU, sale units, default method (BRIEF Apply 2026-10-20)",
+    "headline_scenario": "המכירה (1 יח'), המק\"ט שבחדר",
+    "method": "הסטודיו (card): המק\"ט שבחדר 12-50",
+    "units": 1,
+    "landed_ils": 28.48,
+    "contribution_ils": 30.33,
+    "margin_pct": 45.3,
+    "break_even_ils": 39.07,
+    "no_loss_room_sku_ils": 49,
+    "no_loss_all_scenarios_ils": 49,
+    "variants_losing_on_site": [],
+    "highest_comp_ils": null,
+    "ratio_to_highest_comp": null,
+    "above_market": false,
+    "estimated_inputs": [],
+    "scenarios": 12,
+    "variants_checked": 11
+   },
+   "flags": [
+    "ok"
+   ]
+  },
+  "framed-art-cj-fb67-98d8": {
+   "retail_ils": 79,
+   "retail_src": "initial-2026-12-10",
+   "retail_sku": "CJJJJTJT55410-A-30x40cm",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "sale_contains": "הדפס ללא מסגרת 30×40 ס\"מ (הדפס אחד, המק\"ט שבכרטיס CJJJJTJT55410-A-30x40cm). כל הדפס בגלגל נמכר בנפרד; שלישייה או זוג הם כמה הדפסים מאותו כרטיס. מידות אחרות לפי sku_retail_ils: 30×40 ₪79 / 40×50 ₪79",
+   "sku_retail_ils": {
+    "CJJJJTJT55410-B-30x40cm": 79,
+    "CJJJJTJT55410-A-40x50cm": 79,
+    "CJJJJTJT55410-B-40x50cm": 79
+   },
+   "price_note": "₪79: המחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה (FB43) להדפס ללא מסגרת 30×40, ‏98d8 (FB67, PR1). העלות $0.91, ועוד CJPacket Eub ‏$7.76, ‏12-50 יום. הנחיתה ₪28.61, והמרווח 45.1% לפני CAC. מידות אחרות בכרטיס מתומחרות כל אחת בנפרד (sku_retail_ils), לפי העלות והמשלוח של המידה. השוואה: הדפס ללא מסגרת בישראל, אמדן 75 (data/leads/fb67-print-wheels-2026-12-09.md).",
+   "source": {
+    "record": "docs/proposals/fb67-print-wheels-picks-2026-12-09.md",
+    "card": "data/products/framed-art/framed-art-cj-fb67-98d8.json",
+    "added": "2026-12-10",
+    "by": "FB67 print-wheel pricing round, the coordinator's brief (2026-12-10)",
+    "log": "data/economics/prices-fb67-prints-2026-12-10.md",
+    "why": "גלגלי ההדפסים (FB67): אין שורה ב-products.json לכרטיס שנבחר",
+    "room_sku": {
+     "sku": "CJJJJTJT55410-A-30x40cm",
+     "variant": "d0, 30x40",
+     "cost_usd": 0.91
+    },
+    "freight": {
+     "date": "cached",
+     "method": "CJPacket Eub",
+     "usd": 7.76,
+     "days": "12-50",
+     "tool": "scripts/sourcing/cj_source.py freight",
+     "where": "data/sources/cj (וגם shipping_il בכרטיס)"
+    }
+   },
+   "contribution_ils": 30.2,
+   "margin_pct": 45.1,
+   "margin_src": "studio",
+   "flag": "ok",
+   "customer_total_ils": 108,
+   "no_loss": {
+    "date": "2026-12-10",
+    "policy": "headline = room SKU, sale units, default method (BRIEF Apply 2026-10-20)",
+    "headline_scenario": "המכירה (1 יח'), המק\"ט שבחדר",
+    "method": "הסטודיו (card): המק\"ט שבחדר 12-50",
+    "units": 1,
+    "landed_ils": 28.61,
+    "contribution_ils": 30.2,
+    "margin_pct": 45.1,
+    "break_even_ils": 39.24,
+    "no_loss_room_sku_ils": 49,
+    "no_loss_all_scenarios_ils": 49,
+    "variants_losing_on_site": [],
+    "highest_comp_ils": null,
+    "ratio_to_highest_comp": null,
+    "above_market": false,
+    "estimated_inputs": [],
+    "scenarios": 8,
+    "variants_checked": 7
+   },
+   "flags": [
+    "ok"
+   ]
+  },
+  "framed-art-cj-fb67-1072": {
+   "retail_ils": 69,
+   "retail_src": "initial-2026-12-10",
+   "retail_sku": "CJZS159067302BY",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "sale_contains": "הדפס ללא מסגרת 30×40 ס\"מ (הדפס אחד, המק\"ט שבכרטיס CJZS159067302BY). כל הדפס בגלגל נמכר בנפרד; שלישייה או זוג הם כמה הדפסים מאותו כרטיס. מידות אחרות לפי sku_retail_ils: 30×40 ₪69 / 40×50 ₪69 / 50×70 ₪79",
+   "sku_retail_ils": {
+    "CJZS159067309IR": 69,
+    "CJZS159067316PK": 69,
+    "CJZS159067323WD": 69,
+    "CJZS159067330DW": 69,
+    "CJZS159067303CX": 69,
+    "CJZS159067310JQ": 69,
+    "CJZS159067317QJ": 69,
+    "CJZS159067324XC": 69,
+    "CJZS159067331EV": 69,
+    "CJZS159067305EV": 79,
+    "CJZS159067312LO": 79,
+    "CJZS159067319SH": 79,
+    "CJZS159067326ZA": 79,
+    "CJZS159067333GT": 79
+   },
+   "price_note": "₪69: המחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה (FB43) להדפס ללא מסגרת 30×40, ‏1072 (FB67, PR1). העלות $0.98, ועוד CJPacket Eub ‏$6.87, ‏12-50 יום. הנחיתה ₪25.9, והמרווח 43.3% לפני CAC. מידות אחרות בכרטיס מתומחרות כל אחת בנפרד (sku_retail_ils), לפי העלות והמשלוח של המידה. השוואה: הדפס ללא מסגרת בישראל, אמדן 75 (data/leads/fb67-print-wheels-2026-12-09.md).",
+   "source": {
+    "record": "docs/proposals/fb67-print-wheels-picks-2026-12-09.md",
+    "card": "data/products/framed-art/framed-art-cj-fb67-1072.json",
+    "added": "2026-12-10",
+    "by": "FB67 print-wheel pricing round, the coordinator's brief (2026-12-10)",
+    "log": "data/economics/prices-fb67-prints-2026-12-10.md",
+    "why": "גלגלי ההדפסים (FB67): אין שורה ב-products.json לכרטיס שנבחר",
+    "room_sku": {
+     "sku": "CJZS159067302BY",
+     "variant": "d0, 30x40",
+     "cost_usd": 0.98
+    },
+    "freight": {
+     "date": "cached",
+     "method": "CJPacket Eub",
+     "usd": 6.87,
+     "days": "12-50",
+     "tool": "scripts/sourcing/cj_source.py freight",
+     "where": "data/sources/cj (וגם shipping_il בכרטיס)"
+    }
+   },
+   "contribution_ils": 25.31,
+   "margin_pct": 43.3,
+   "margin_src": "studio",
+   "flag": "ok",
+   "customer_total_ils": 98,
+   "no_loss": {
+    "date": "2026-12-10",
+    "policy": "headline = room SKU, sale units, default method (BRIEF Apply 2026-10-20)",
+    "headline_scenario": "המכירה (1 יח'), המק\"ט שבחדר",
+    "method": "הסטודיו (card): המק\"ט שבחדר 12-50",
+    "units": 1,
+    "landed_ils": 25.9,
+    "contribution_ils": 25.31,
+    "margin_pct": 43.3,
+    "break_even_ils": 35.68,
+    "no_loss_room_sku_ils": 39,
+    "no_loss_all_scenarios_ils": 39,
+    "variants_losing_on_site": [],
+    "highest_comp_ils": null,
+    "ratio_to_highest_comp": null,
+    "above_market": false,
+    "estimated_inputs": [],
+    "scenarios": 20,
+    "variants_checked": 19
+   },
+   "flags": [
+    "ok"
+   ]
+  },
+  "framed-art-cj-fb67-9504": {
+   "retail_ils": 69,
+   "retail_src": "initial-2026-12-10",
+   "retail_sku": "CJSZ141981805EV",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "sale_contains": "הדפס ללא מסגרת 30×40 ס\"מ (הדפס אחד, המק\"ט שבכרטיס CJSZ141981805EV). כל הדפס בגלגל נמכר בנפרד; שלישייה או זוג הם כמה הדפסים מאותו כרטיס. מידות אחרות לפי sku_retail_ils: 30×40 ₪69 / 40×50 ₪69 / 50×70 ₪79",
+   "sku_retail_ils": {
+    "CJSZ141981814NM": 69,
+    "CJSZ141981823WD": 69,
+    "CJSZ141981832FU": 69,
+    "CJSZ141981850XC": 69,
+    "CJSZ141981806FU": 69,
+    "CJSZ141981815OL": 69,
+    "CJSZ141981824XC": 69,
+    "CJSZ141981833GT": 69,
+    "CJSZ141981851YB": 69,
+    "CJSZ141981817QJ": 79,
+    "CJSZ141981826ZA": 79,
+    "CJSZ141981835IR": 79
+   },
+   "price_note": "₪69: המחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה (FB43) להדפס ללא מסגרת 30×40, ‏9504 (FB67, PR1). העלות $1.0, ועוד CJPacket Eub ‏$6.87, ‏12-50 יום. הנחיתה ₪25.97, והמרווח 43.2% לפני CAC. מידות אחרות בכרטיס מתומחרות כל אחת בנפרד (sku_retail_ils), לפי העלות והמשלוח של המידה. השוואה: הדפס ללא מסגרת בישראל, אמדן 75 (data/leads/fb67-print-wheels-2026-12-09.md).",
+   "source": {
+    "record": "docs/proposals/fb67-print-wheels-picks-2026-12-09.md",
+    "card": "data/products/framed-art/framed-art-cj-fb67-9504.json",
+    "added": "2026-12-10",
+    "by": "FB67 print-wheel pricing round, the coordinator's brief (2026-12-10)",
+    "log": "data/economics/prices-fb67-prints-2026-12-10.md",
+    "why": "גלגלי ההדפסים (FB67): אין שורה ב-products.json לכרטיס שנבחר",
+    "room_sku": {
+     "sku": "CJSZ141981805EV",
+     "variant": "d0, 30x40",
+     "cost_usd": 1.0
+    },
+    "freight": {
+     "date": "cached",
+     "method": "CJPacket Eub",
+     "usd": 6.87,
+     "days": "12-50",
+     "tool": "scripts/sourcing/cj_source.py freight",
+     "where": "data/sources/cj (וגם shipping_il בכרטיס)"
+    }
+   },
+   "contribution_ils": 25.25,
+   "margin_pct": 43.2,
+   "margin_src": "studio",
+   "flag": "ok",
+   "customer_total_ils": 98,
+   "no_loss": {
+    "date": "2026-12-10",
+    "policy": "headline = room SKU, sale units, default method (BRIEF Apply 2026-10-20)",
+    "headline_scenario": "המכירה (1 יח'), המק\"ט שבחדר",
+    "method": "הסטודיו (card): המק\"ט שבחדר 12-50",
+    "units": 1,
+    "landed_ils": 25.97,
+    "contribution_ils": 25.25,
+    "margin_pct": 43.2,
+    "break_even_ils": 35.77,
+    "no_loss_room_sku_ils": 39,
+    "no_loss_all_scenarios_ils": 39,
+    "variants_losing_on_site": [],
+    "highest_comp_ils": null,
+    "ratio_to_highest_comp": null,
+    "above_market": false,
+    "estimated_inputs": [],
+    "scenarios": 20,
+    "variants_checked": 19
+   },
+   "flags": [
+    "ok"
+   ]
+  },
+  "framed-art-cj-fb67-0224": {
+   "retail_ils": 69,
+   "retail_src": "initial-2026-12-10",
+   "retail_sku": "CJZS159110302BY",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "sale_contains": "הדפס ללא מסגרת 30×40 ס\"מ (הדפס אחד, המק\"ט שבכרטיס CJZS159110302BY). כל הדפס בגלגל נמכר בנפרד; שלישייה או זוג הם כמה הדפסים מאותו כרטיס. מידות אחרות לפי sku_retail_ils: 30×40 ₪69 / 40×50 ₪69 / 50×70 ₪79",
+   "sku_retail_ils": {
+    "CJZS159110319SH": 69,
+    "CJZS159110327AZ": 69,
+    "CJZS159110335IR": 69,
+    "CJZS159110343QJ": 69,
+    "CJZS159110351YB": 69,
+    "CJZS159110359GT": 69,
+    "CJZS159110321UF": 79,
+    "CJZS159110329CX": 79,
+    "CJZS159110361IR": 79,
+    "CJZS159110318RI": 69,
+    "CJZS159110326ZA": 69,
+    "CJZS159110334HS": 69,
+    "CJZS159110342PK": 69,
+    "CJZS159110350XC": 69,
+    "CJZS159110358FU": 69
+   },
+   "price_note": "₪69: המחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה (FB43) להדפס ללא מסגרת 30×40, ‏0224 (FB67, PR1). העלות $0.98, ועוד CJPacket Eub ‏$6.87, ‏12-50 יום. הנחיתה ₪25.9, והמרווח 43.3% לפני CAC. מידות אחרות בכרטיס מתומחרות כל אחת בנפרד (sku_retail_ils), לפי העלות והמשלוח של המידה. השוואה: הדפס ללא מסגרת בישראל, אמדן 75 (data/leads/fb67-print-wheels-2026-12-09.md).",
+   "source": {
+    "record": "docs/proposals/fb67-print-wheels-picks-2026-12-09.md",
+    "card": "data/products/framed-art/framed-art-cj-fb67-0224.json",
+    "added": "2026-12-10",
+    "by": "FB67 print-wheel pricing round, the coordinator's brief (2026-12-10)",
+    "log": "data/economics/prices-fb67-prints-2026-12-10.md",
+    "why": "גלגלי ההדפסים (FB67): אין שורה ב-products.json לכרטיס שנבחר",
+    "room_sku": {
+     "sku": "CJZS159110302BY",
+     "variant": "d0, 30x40",
+     "cost_usd": 0.98
+    },
+    "freight": {
+     "date": "cached",
+     "method": "CJPacket Eub",
+     "usd": 6.87,
+     "days": "12-50",
+     "tool": "scripts/sourcing/cj_source.py freight",
+     "where": "data/sources/cj (וגם shipping_il בכרטיס)"
+    }
+   },
+   "contribution_ils": 25.31,
+   "margin_pct": 43.3,
+   "margin_src": "studio",
+   "flag": "ok",
+   "customer_total_ils": 98,
+   "no_loss": {
+    "date": "2026-12-10",
+    "policy": "headline = room SKU, sale units, default method (BRIEF Apply 2026-10-20)",
+    "headline_scenario": "המכירה (1 יח'), המק\"ט שבחדר",
+    "method": "הסטודיו (card): המק\"ט שבחדר 12-50",
+    "units": 1,
+    "landed_ils": 25.9,
+    "contribution_ils": 25.31,
+    "margin_pct": 43.3,
+    "break_even_ils": 35.68,
+    "no_loss_room_sku_ils": 39,
+    "no_loss_all_scenarios_ils": 39,
+    "variants_losing_on_site": [],
+    "highest_comp_ils": null,
+    "ratio_to_highest_comp": null,
+    "above_market": false,
+    "estimated_inputs": [],
+    "scenarios": 36,
+    "variants_checked": 35
+   },
+   "flags": [
+    "ok"
+   ]
+  },
+  "framed-prints-cj-fb67-5872": {
+   "retail_ils": 69,
+   "retail_src": "initial-2026-12-10",
+   "retail_sku": "CJZS161808104DW",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "sale_contains": "הדפס ללא מסגרת 30×40 ס\"מ (הדפס אחד, המק\"ט שבכרטיס CJZS161808104DW). כל הדפס בגלגל נמכר בנפרד; שלישייה או זוג הם כמה הדפסים מאותו כרטיס. מידות אחרות לפי sku_retail_ils: 30×40 ₪69",
+   "sku_retail_ils": {
+    "CJZS161808111KP": 69,
+    "CJZS161808118RI": 69,
+    "CJZS161808125YB": 69,
+    "CJZS161808132FU": 69,
+    "CJZS161808146TG": 69,
+    "CJZS161808153AZ": 69,
+    "CJZS161808160HS": 69
+   },
+   "price_note": "₪69: המחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה (FB43) להדפס ללא מסגרת 30×40, ‏5872 (FB67, PR1). העלות $0.99, ועוד CJPacket Eub ‏$6.87, ‏12-50 יום. הנחיתה ₪25.94, והמרווח 43.2% לפני CAC. מידות אחרות בכרטיס מתומחרות כל אחת בנפרד (sku_retail_ils), לפי העלות והמשלוח של המידה. השוואה: הדפס ללא מסגרת בישראל, אמדן 75 (data/leads/fb67-print-wheels-2026-12-09.md).",
+   "source": {
+    "record": "docs/proposals/fb67-print-wheels-picks-2026-12-09.md",
+    "card": "data/products/kids/framed-prints/framed-prints-cj-fb67-5872.json",
+    "added": "2026-12-10",
+    "by": "FB67 print-wheel pricing round, the coordinator's brief (2026-12-10)",
+    "log": "data/economics/prices-fb67-prints-2026-12-10.md",
+    "why": "גלגלי ההדפסים (FB67): אין שורה ב-products.json לכרטיס שנבחר",
+    "room_sku": {
+     "sku": "CJZS161808104DW",
+     "variant": "d0, 30x40",
+     "cost_usd": 0.99
+    },
+    "freight": {
+     "date": "cached",
+     "method": "CJPacket Eub",
+     "usd": 6.87,
+     "days": "12-50",
+     "tool": "scripts/sourcing/cj_source.py freight",
+     "where": "data/sources/cj (וגם shipping_il בכרטיס)"
+    }
+   },
+   "contribution_ils": 25.28,
+   "margin_pct": 43.2,
+   "margin_src": "studio",
+   "flag": "ok",
+   "customer_total_ils": 98,
+   "no_loss": {
+    "date": "2026-12-10",
+    "policy": "headline = room SKU, sale units, default method (BRIEF Apply 2026-10-20)",
+    "headline_scenario": "המכירה (1 יח'), המק\"ט שבחדר",
+    "method": "הסטודיו (card): המק\"ט שבחדר 12-50",
+    "units": 1,
+    "landed_ils": 25.94,
+    "contribution_ils": 25.28,
+    "margin_pct": 43.2,
+    "break_even_ils": 35.72,
+    "no_loss_room_sku_ils": 39,
+    "no_loss_all_scenarios_ils": 39,
+    "variants_losing_on_site": [],
+    "highest_comp_ils": null,
+    "ratio_to_highest_comp": null,
+    "above_market": false,
+    "estimated_inputs": [],
+    "scenarios": 32,
+    "variants_checked": 31
+   },
+   "flags": [
+    "ok"
+   ]
+  },
+  "framed-prints-cj-fb67-2960": {
+   "retail_ils": 69,
+   "retail_src": "initial-2026-12-10",
+   "retail_sku": "CJZS161809404DW",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "sale_contains": "הדפס ללא מסגרת 30×40 ס\"מ (הדפס אחד, המק\"ט שבכרטיס CJZS161809404DW). כל הדפס בגלגל נמכר בנפרד; שלישייה או זוג הם כמה הדפסים מאותו כרטיס. מידות אחרות לפי sku_retail_ils: 30×40 ₪69",
+   "sku_retail_ils": {
+    "CJZS161809411KP": 69,
+    "CJZS161809418RI": 69
+   },
+   "price_note": "₪69: המחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה (FB43) להדפס ללא מסגרת 30×40, ‏2960 (FB67, PR1). העלות $0.98, ועוד CJPacket Eub ‏$6.87, ‏12-50 יום. הנחיתה ₪25.9, והמרווח 43.3% לפני CAC. מידות אחרות בכרטיס מתומחרות כל אחת בנפרד (sku_retail_ils), לפי העלות והמשלוח של המידה. השוואה: הדפס ללא מסגרת בישראל, אמדן 75 (data/leads/fb67-print-wheels-2026-12-09.md).",
+   "source": {
+    "record": "docs/proposals/fb67-print-wheels-picks-2026-12-09.md",
+    "card": "data/products/kids/framed-prints/framed-prints-cj-fb67-2960.json",
+    "added": "2026-12-10",
+    "by": "FB67 print-wheel pricing round, the coordinator's brief (2026-12-10)",
+    "log": "data/economics/prices-fb67-prints-2026-12-10.md",
+    "why": "גלגלי ההדפסים (FB67): אין שורה ב-products.json לכרטיס שנבחר",
+    "room_sku": {
+     "sku": "CJZS161809404DW",
+     "variant": "d0, 30x40",
+     "cost_usd": 0.98
+    },
+    "freight": {
+     "date": "cached",
+     "method": "CJPacket Eub",
+     "usd": 6.87,
+     "days": "12-50",
+     "tool": "scripts/sourcing/cj_source.py freight",
+     "where": "data/sources/cj (וגם shipping_il בכרטיס)"
+    }
+   },
+   "contribution_ils": 25.31,
+   "margin_pct": 43.3,
+   "margin_src": "studio",
+   "flag": "ok",
+   "customer_total_ils": 98,
+   "no_loss": {
+    "date": "2026-12-10",
+    "policy": "headline = room SKU, sale units, default method (BRIEF Apply 2026-10-20)",
+    "headline_scenario": "המכירה (1 יח'), המק\"ט שבחדר",
+    "method": "הסטודיו (card): המק\"ט שבחדר 12-50",
+    "units": 1,
+    "landed_ils": 25.9,
+    "contribution_ils": 25.31,
+    "margin_pct": 43.3,
+    "break_even_ils": 35.68,
+    "no_loss_room_sku_ils": 39,
+    "no_loss_all_scenarios_ils": 39,
+    "variants_losing_on_site": [],
+    "highest_comp_ils": null,
+    "ratio_to_highest_comp": null,
+    "above_market": false,
+    "estimated_inputs": [],
+    "scenarios": 12,
+    "variants_checked": 11
+   },
+   "flags": [
+    "ok"
+   ]
+  },
+  "framed-prints-cj-fb67-7680": {
+   "retail_ils": 69,
+   "retail_src": "initial-2026-12-10",
+   "retail_sku": "CJZS170184504DW",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "sale_contains": "הדפס ללא מסגרת 30×40 ס\"מ (הדפס אחד, המק\"ט שבכרטיס CJZS170184504DW). כל הדפס בגלגל נמכר בנפרד; שלישייה או זוג הם כמה הדפסים מאותו כרטיס. מידות אחרות לפי sku_retail_ils: 30×40 ₪69",
+   "sku_retail_ils": {
+    "CJZS170184531EV": 69,
+    "CJZS170184540NM": 69,
+    "CJZS170184549WD": 69
+   },
+   "price_note": "₪69: המחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה (FB43) להדפס ללא מסגרת 30×40, ‏7680 (FB67, PR1). העלות $1.08, ועוד CJPacket Eub ‏$6.87, ‏12-50 יום. הנחיתה ₪26.23, והמרווח 42.7% לפני CAC. מידות אחרות בכרטיס מתומחרות כל אחת בנפרד (sku_retail_ils), לפי העלות והמשלוח של המידה. השוואה: הדפס ללא מסגרת בישראל, אמדן 75 (data/leads/fb67-print-wheels-2026-12-09.md).",
+   "source": {
+    "record": "docs/proposals/fb67-print-wheels-picks-2026-12-09.md",
+    "card": "data/products/kids/framed-prints/framed-prints-cj-fb67-7680.json",
+    "added": "2026-12-10",
+    "by": "FB67 print-wheel pricing round, the coordinator's brief (2026-12-10)",
+    "log": "data/economics/prices-fb67-prints-2026-12-10.md",
+    "why": "גלגלי ההדפסים (FB67): אין שורה ב-products.json לכרטיס שנבחר",
+    "room_sku": {
+     "sku": "CJZS170184504DW",
+     "variant": "d0, 30x40",
+     "cost_usd": 1.08
+    },
+    "freight": {
+     "date": "cached",
+     "method": "CJPacket Eub",
+     "usd": 6.87,
+     "days": "12-50",
+     "tool": "scripts/sourcing/cj_source.py freight",
+     "where": "data/sources/cj (וגם shipping_il בכרטיס)"
+    }
+   },
+   "contribution_ils": 24.98,
+   "margin_pct": 42.7,
+   "margin_src": "studio",
+   "flag": "ok",
+   "customer_total_ils": 98,
+   "no_loss": {
+    "date": "2026-12-10",
+    "policy": "headline = room SKU, sale units, default method (BRIEF Apply 2026-10-20)",
+    "headline_scenario": "המכירה (1 יח'), המק\"ט שבחדר",
+    "method": "הסטודיו (card): המק\"ט שבחדר 12-50",
+    "units": 1,
+    "landed_ils": 26.23,
+    "contribution_ils": 24.98,
+    "margin_pct": 42.7,
+    "break_even_ils": 36.11,
+    "no_loss_room_sku_ils": 39,
+    "no_loss_all_scenarios_ils": 39,
+    "variants_losing_on_site": [],
+    "highest_comp_ils": null,
+    "ratio_to_highest_comp": null,
+    "above_market": false,
+    "estimated_inputs": [],
+    "scenarios": 24,
+    "variants_checked": 23
+   },
+   "flags": [
+    "ok"
+   ]
+  },
+  "framed-art-cj-fb67-0720": {
+   "retail_ils": 69,
+   "retail_src": "initial-2026-12-10",
+   "retail_sku": "CJZS152207718RI",
+   "price_for_qty": 1,
+   "sell_qty": 1,
+   "sale_contains": "הדפס ללא מסגרת 30×40 ס\"מ (הדפס אחד, המק\"ט שבכרטיס CJZS152207718RI). כל הדפס בגלגל נמכר בנפרד; שלישייה או זוג הם כמה הדפסים מאותו כרטיס. מידות אחרות לפי sku_retail_ils: 30×40 ₪69 / 40×50 ₪69",
+   "sku_retail_ils": {
+    "CJZS152207720TG": 69,
+    "CJZS152207736JQ": 69,
+    "CJZS152207726ZA": 69,
+    "CJZS152207734HS": 69
+   },
+   "price_note": "₪69: המחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה (FB43) להדפס ללא מסגרת 30×40, ‏0720 (FB67, PR1). העלות $1.11, ועוד CJPacket Eub ‏$6.87, ‏12-50 יום. הנחיתה ₪26.33, והמרווח 42.6% לפני CAC. מידות אחרות בכרטיס מתומחרות כל אחת בנפרד (sku_retail_ils), לפי העלות והמשלוח של המידה. השוואה: הדפס ללא מסגרת בישראל, אמדן 75 (data/leads/fb67-print-wheels-2026-12-09.md).",
+   "source": {
+    "record": "docs/proposals/fb67-print-wheels-picks-2026-12-09.md",
+    "card": "data/products/framed-art/framed-art-cj-fb67-0720.json",
+    "added": "2026-12-10",
+    "by": "FB67 print-wheel pricing round, the coordinator's brief (2026-12-10)",
+    "log": "data/economics/prices-fb67-prints-2026-12-10.md",
+    "why": "גלגלי ההדפסים (FB67): אין שורה ב-products.json לכרטיס שנבחר",
+    "room_sku": {
+     "sku": "CJZS152207718RI",
+     "variant": "d2, 30x40",
+     "cost_usd": 1.11
+    },
+    "freight": {
+     "date": "cached",
+     "method": "CJPacket Eub",
+     "usd": 6.87,
+     "days": "12-50",
+     "tool": "scripts/sourcing/cj_source.py freight",
+     "where": "data/sources/cj (וגם shipping_il בכרטיס)"
+    }
+   },
+   "contribution_ils": 24.88,
+   "margin_pct": 42.6,
+   "margin_src": "studio",
+   "flag": "ok",
+   "customer_total_ils": 98,
+   "no_loss": {
+    "date": "2026-12-10",
+    "policy": "headline = room SKU, sale units, default method (BRIEF Apply 2026-10-20)",
+    "headline_scenario": "המכירה (1 יח'), המק\"ט שבחדר",
+    "method": "הסטודיו (card): המק\"ט שבחדר 12-50",
+    "units": 1,
+    "landed_ils": 26.33,
+    "contribution_ils": 24.88,
+    "margin_pct": 42.6,
+    "break_even_ils": 36.25,
+    "no_loss_room_sku_ils": 39,
+    "no_loss_all_scenarios_ils": 39,
+    "variants_losing_on_site": [],
+    "highest_comp_ils": null,
+    "ratio_to_highest_comp": null,
+    "above_market": false,
+    "estimated_inputs": [],
+    "scenarios": 12,
+    "variants_checked": 11
+   },
+   "flags": [
+    "ok"
    ]
   }
  }
