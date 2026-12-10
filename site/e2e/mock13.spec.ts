@@ -131,7 +131,7 @@ test.describe('MOCK13: smooth legs, the jump, the style menu, a close-up that al
     note('mock13-jump.json', { jump: s.trip, ms, chain: c.trip });
   });
 
-  test('the style menu: Nordic and its frames, boho, back to the room — each a designed transition', async ({ page }) => {
+  test('the style menu: Nordic’s living room, boho’s gate, back to the room — each a designed transition', async ({ page }) => {
     await noIntro(page);
     await at(page, 'living-room');
     const before = await page.evaluate(() => window.__hdTour!.cam);
@@ -160,18 +160,17 @@ test.describe('MOCK13: smooth legs, the jump, the style menu, a close-up that al
           canvas: getComputedStyle(document.querySelector('.room-canvas')!).opacity,
         };
       });
+    // MOCK24 (FB66, FB53): Nordic has its own living room (M0-N): from the living room it opens on the canvas, as Japandi's
+    expect(await state(page)).toMatchObject({ style: 'nordic', room: 'living-room--nordic', gateRoom: null });
+    expect((await pane()).canvas).toBe('1');
+    await expect(page.locator('.tour-spot').first()).toBeAttached();
+    await shot(page, 'mock24-nordic-1280.png');
+    // boho has none yet: its magazine gate, no marks
+    const tB = await go('boho');
     expect(await pane()).toMatchObject({ kind: 'frame', canvas: '0' });
-    expect((await pane()).src).toMatch(/tour\/styles\/nordic\/A\.1920\.webp$/);
+    expect((await pane()).src).toMatch(/tour\/styles\/boho\/A\.1920\.webp$/);
     await expect(page.locator('.tour-look .look-item').first()).toBeVisible();
     await expect(page.locator('.tour-spot').first()).toBeHidden();
-    await shot(page, 'mock13-nordic-1280.png');
-    // the gate's other frames: the window seat, the tour's living room to come (a draft)
-    await page.locator('[data-gate-frame="M0-N"]').click();
-    await page.waitForFunction(() => window.__hdTourState?.gate === 2, undefined, { timeout: 30_000 });
-    await atRest(page);
-    expect((await pane()).src).toMatch(/tour\/styles\/nordic\/M0-N\.1920\.webp$/);
-    const tB = await go('boho');
-    expect((await pane()).src).toMatch(/tour\/styles\/boho\/A\.1920\.webp$/);
     await shot(page, 'mock13-boho-1280.png');
     // MOCK20 (FB53): Japandi has its own living room (M0-J): from the living room it opens on the canvas, its marks on
     await go('japandi');
