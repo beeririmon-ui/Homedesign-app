@@ -324,3 +324,8 @@
 - M0B-L5 (2026-12-10, boho M0-B fix1): runner-to-chamberstick clearance 0–2 cm for v1/v2/v3 (the runner is flush with the table end, a code move of the candles leaves ghosts behind the old tapers). Accepted by the coordinator; a fix is one 400 edit "candles 7 cm right" if the owner asks.
 - M0B-QA2 (2026-12-10, QA fix1): linen runner v3 renders caramel while the card's dominant_hex is the default linen D3C6AF; the card names caramel as accepted carrier. Align the card hex or add a caramel variant entry. Not misleading.
 - M0B-QA3 (2026-12-10, QA fix1): candle-holders shadow layer is empty (shadow_px 0), shadow is baked in the plate. Not visible; revisit if the candles ever move.
+- **DN-L1 (2026-12-10, QA kitchen-dining Nordic):** D1 near-window wall median L 83.0/87.6 vs brief 90-94 (D2 wall 95.2); grade-only, code gain on the wall region if the owner asks.
+- **DN-L2 (2026-12-10, QA dn):** `manifest-wheels.json` and `assets/manifest.json` not updated for the runner wheel and layers.
+- **DN-L3 (2026-12-10, QA dn):** S2 sconce w/h -9.6%: code width x1.03 reaches -6.8%, no var2. S3 paper-towel stand +29.7%: needs a re-shoot (300 left = about one still). Both unpublished.
+- **DN-L4 (2026-12-10, QA dn):** canisters card is partial (status candidate, height null, no retail, usage_rights unclear) while the layer is `sale: yes`; complete it before sale.
+- **DN-L5 (2026-12-10, QA dn):** no shadow layers (baked); swapping options on other slots later leaves residue. Vase left contour is stair-stepped at x2 (canvas ~x825-840).
