@@ -1,0 +1,1105 @@
+{
+ "generated": "2026-12-12",
+ "balance_now": 162,
+ "topup": 200000,
+ "var2_models": {
+  "nano-banana-2 2K": 400,
+  "seedream-5-pro 2K": 650,
+  "flux-2 2K / 1K": "480 / 250 (brief plan 320)",
+  "remove-bg": 50
+ },
+ "houses": {
+  "nordic": {
+   "cap": 49515,
+   "spent": 9550
+  },
+  "modern-country": {
+   "cap": 71890,
+   "spent": 12500
+  }
+ },
+ "room_budgets": {
+  "mc-master": {
+   "cap": 11150,
+   "spent": 5400,
+   "planned": 4720,
+   "left_after": 1030
+  },
+  "n-master": {
+   "cap": 10050,
+   "spent": 2500,
+   "planned": 5840,
+   "left_after": 1710
+  },
+  "n-dining": {
+   "cap": 7350,
+   "spent": 7050,
+   "planned": 100,
+   "left_after": 200,
+   "note": "cap left 300: the 2 recuts (100) fit; any 400 fallback exceeds the cap -> owner approval"
+  },
+  "n-boy": {
+   "cap": 5525,
+   "spent": 0,
+   "planned": 1300,
+   "left_after": 4225
+  },
+  "n-girl": {
+   "cap": 2715,
+   "spent": 0,
+   "planned": 650,
+   "left_after": 2065
+  },
+  "mc-boy": {
+   "cap": 8125,
+   "spent": 0,
+   "planned": 1300,
+   "left_after": 6825
+  },
+  "mc-girl": {
+   "cap": 6615,
+   "spent": 0,
+   "planned": 650,
+   "left_after": 5965
+  },
+  "wm-fb77": {
+   "cap": null,
+   "spent": null,
+   "note": "no WM house cap; FB77 corrective work, owner HOUSE1 open budget",
+   "planned": 2200,
+   "left_after": null
+  }
+ },
+ "wave_totals": {
+  "1": 12560,
+  "2": 4200,
+  "3": 0
+ },
+ "total": 16760,
+ "contingency_fallbacks": 2400,
+ "agents": {
+  "A": "master bedrooms (Q01-04,Q16-19, then Q28-31)",
+  "B": "FB77 recuts and gap edits (Q05-15)",
+  "C": "kids stage 1 (clay first, then Q20-27)"
+ },
+ "rules": "price each job with var2_estimate_cost, log \"sending\" in the house jobs.json then pid; no supplier images; no retry beyond brief; stop at room cap",
+ "fire_order": "wave 1 all ready jobs in parallel; wave 2 after dependencies pass gates; wave 3 code only",
+ "jobs": [
+  {
+   "id": "Q01",
+   "wave": 1,
+   "room": "master",
+   "style": "modern-country",
+   "frame": "MB1 (shelf vase)",
+   "what": "E5: left shelf vase to 35 cm (2b)",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "fallback_credits": 0,
+   "ledger_key": "mbmc-e5-r3-20261210",
+   "room_budget": "mc-master",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/mb-mc/s2/s2b (crop comp def1 1960,0,2720,428)",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/f84f757c-fcd9-4e18-9beb-3c2150e6ae03.png"
+    },
+    "image2_mask": {
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/7a4a7dc8-38a9-4a50-bef1-6c354bff85e8.png"
+    }
+   },
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mbmc-e5.txt",
+   "mask": "(var2 image2 above; local copy in scratch mb-mc/s2/s2b)",
+   "gates": "pix (pixcheck x1 + crop), RND2 (0 px outside alpha), dE00 vs card <=5, stack/3.9 gate (no bg leak in alpha), QA on the changed layer only; headroom>=4%; then s2b.py post/final",
+   "depends_on": "-",
+   "priority": "P1",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "A"
+  },
+  {
+   "id": "Q02",
+   "wave": 1,
+   "room": "master",
+   "style": "modern-country",
+   "frame": "MB1 (cushions v3)",
+   "what": "C-3 plaid cushions on the MB1 clean crop (2b)",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "fallback_credits": 0,
+   "ledger_key": "mbmc-c3-mb1-r3-20261210",
+   "room_budget": "mc-master",
+   "inputs": {
+    "image1": {
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/c2eca900-f6c9-4be8-bdfd-d3f82c8608c4.png"
+    },
+    "image2_ref": {
+     "var2": "https://cqfxzynnlzsxugtwrsex.supabase.co/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/nano2-9e27984775b27c8990bd2da236026de9-0-1796876258695-a22667ee.jpg"
+    }
+   },
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mbmc-c3-mb1.txt",
+   "mask": "alpha c-mb1-bed on clean1 (1060,640,1620,940) built by s2b.py post",
+   "gates": "pix (pixcheck x1 + crop), RND2 (0 px outside alpha), dE00 vs card <=5, stack/3.9 gate (no bg leak in alpha), QA on the changed layer only; dE00 MB0-MB1 cushions",
+   "depends_on": "-",
+   "priority": "P1",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "A"
+  },
+  {
+   "id": "Q03",
+   "wave": 1,
+   "room": "master",
+   "style": "modern-country",
+   "frame": "MB1 (rug)",
+   "what": "E6: rug floor-crop edit, paste by diff alpha then LCh fit (2b)",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "fallback_credits": 0,
+   "ledger_key": "mbmc-e6-rug-r3-20261210",
+   "room_budget": "mc-master",
+   "inputs": {
+    "image1": {
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/22e75d70-daf2-4339-a176-02394f190eb2.png",
+     "crop": "comp def1 (0,450,1920,1530)->2560x1440"
+    }
+   },
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mbmc-e6-rug.txt",
+   "mask": "diff-alpha zone (0,1040,1920,1530) at post",
+   "gates": "pix (pixcheck x1 + crop), RND2 (0 px outside alpha), dE00 vs card <=5, stack/3.9 gate (no bg leak in alpha), QA on the changed layer only; rug L77/C5/h205",
+   "depends_on": "-",
+   "priority": "P1",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "A"
+  },
+  {
+   "id": "Q04",
+   "wave": 1,
+   "room": "master",
+   "style": "nordic",
+   "frame": "MB1N hero",
+   "what": "H-MB1: hero from plate + clay blocks (camera accepted on edge-fit 2026-12-10)",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "fallback_credits": 0,
+   "ledger_key": "mbn-hmb1n-r1b-20261212",
+   "room_budget": "n-master",
+   "inputs": {
+    "image_url": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/mb-nordic/heroin-mb1n.png",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/a3992080-2bca-44d1-a3a3-fe95af852614.png"
+    },
+    "image_refs": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/mb-nordic/board-mb1n.png",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/cdd04337-c1f5-43e5-b52c-8a4bd9c776e0.png"
+    }
+   },
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/master/mbn-hmb1n-r1b-20261210.txt (copy of scratch prompt-hmb1n.txt)",
+   "mask": "-",
+   "gates": "camera gate (architecture edges <=8 px), FB67 art field, pix x1+x3, bedding/throw dE00<=2.5 vs MB0, RND2 vs plate",
+   "depends_on": "-",
+   "priority": "P1",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "A"
+  },
+  {
+   "id": "Q05",
+   "wave": 1,
+   "room": "dining",
+   "style": "nordic",
+   "frame": "D2N",
+   "what": "FB77: Re-cut canisters (clean alpha)",
+   "model": "var2 remove-bg (fallback nano-banana-2 2K 400)",
+   "unit_credits": 50,
+   "qty": 1,
+   "credits": 50,
+   "fallback_credits": 400,
+   "ledger_key": "f77-d2n-canisters-r1-20261215",
+   "room_budget": "n-dining",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/q/crops/f77-d2n-canisters.png",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/8d05e1dd-1b22-4e54-9b03-9656d711c268.png",
+     "source_frame": "assets/renders/dining/nordic/dn-2026-12-09/base-D2N.png",
+     "crop_box": [
+      1674,
+      552,
+      2043,
+      854
+     ]
+    }
+   },
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/f77-d2n-canisters.txt",
+   "mask": null,
+   "gates": "remove-bg quality at x1.4 (no torn tubes), code recolour to card dE00<=5, RND2, stack/3.9 gate, pix",
+   "depends_on": "-",
+   "priority": "P1",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B"
+  },
+  {
+   "id": "Q06",
+   "wave": 1,
+   "room": "dining",
+   "style": "nordic",
+   "frame": "D2N",
+   "what": "FB77: Re-cut tableware set",
+   "model": "var2 remove-bg (fallback nano-banana-2 2K 400)",
+   "unit_credits": 50,
+   "qty": 1,
+   "credits": 50,
+   "fallback_credits": 400,
+   "ledger_key": "f77-d2n-tableware-r1-20261215",
+   "room_budget": "n-dining",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/q/crops/f77-d2n-tableware.png",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/26352239-3fcc-494e-a979-5e1740ec80dd.png",
+     "source_frame": "assets/renders/dining/nordic/dn-2026-12-09/base-D2N.png",
+     "crop_box": [
+      1102,
+      338,
+      1309,
+      524
+     ]
+    }
+   },
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/f77-d2n-tableware.txt",
+   "mask": null,
+   "gates": "remove-bg quality at x1.4 (no torn tubes), code recolour to card dE00<=5, RND2, stack/3.9 gate, pix",
+   "depends_on": "-",
+   "priority": "P1",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B"
+  },
+  {
+   "id": "Q07",
+   "wave": 1,
+   "room": "living-room",
+   "style": "warm-modern",
+   "frame": "M0-W",
+   "what": "FB77: Magazine holder clean re-cut + colour to card",
+   "model": "var2 remove-bg (fallback nano-banana-2 2K 400)",
+   "unit_credits": 50,
+   "qty": 1,
+   "credits": 50,
+   "fallback_credits": 400,
+   "ledger_key": "f77-m0w-magholder-r1-20261215",
+   "room_budget": "wm-fb77",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/q/crops/f77-m0w-magholder.png",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/0ae1a11c-fce8-423c-9e3b-cd007c6e57d0.png",
+     "source_frame": "assets/renders/living-room/warm-modern/fb13-2026-11-25/hero-HW.png",
+     "crop_box": [
+      2230,
+      1066,
+      2709,
+      1506
+     ]
+    }
+   },
+   "prompt_file": "assets/prompts/warm-modern-fb77-2026-12-12/f77-m0w-magholder.txt",
+   "mask": null,
+   "gates": "remove-bg quality at x1.4 (no torn tubes), code recolour to card dE00<=5, RND2, stack/3.9 gate, pix",
+   "depends_on": "-",
+   "priority": "P1",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B"
+  },
+  {
+   "id": "Q08",
+   "wave": 1,
+   "room": "master",
+   "style": "warm-modern",
+   "frame": "MB0",
+   "what": "FB77: Magazine holder clean re-cut + colour to card",
+   "model": "var2 remove-bg (fallback nano-banana-2 2K 400)",
+   "unit_credits": 50,
+   "qty": 1,
+   "credits": 50,
+   "fallback_credits": 400,
+   "ledger_key": "f77-mb0-magholder-r1-20261215",
+   "room_budget": "wm-fb77",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/q/crops/f77-mb0-magholder.png",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/bacc733c-a1f3-4601-a574-9714332aa56e.png",
+     "source_frame": "assets/renders/master/warm-modern/stage1-2026-11-17/mb0-defaults.png",
+     "crop_box": [
+      2252,
+      1038,
+      2720,
+      1530
+     ]
+    }
+   },
+   "prompt_file": "assets/prompts/warm-modern-fb77-2026-12-12/f77-mb0-magholder.txt",
+   "mask": null,
+   "gates": "remove-bg quality at x1.4 (no torn tubes), code recolour to card dE00<=5, RND2, stack/3.9 gate, pix",
+   "depends_on": "-",
+   "priority": "P1",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B"
+  },
+  {
+   "id": "Q09",
+   "wave": 1,
+   "room": "master",
+   "style": "warm-modern",
+   "frame": "MB1",
+   "what": "FB77: Magazine holder clean re-cut + colour to card",
+   "model": "var2 remove-bg (fallback nano-banana-2 2K 400)",
+   "unit_credits": 50,
+   "qty": 1,
+   "credits": 50,
+   "fallback_credits": 400,
+   "ledger_key": "f77-mb1-magholder-r1-20261215",
+   "room_budget": "wm-fb77",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/q/crops/f77-mb1-magholder.png",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/547a044b-830c-4388-90e1-f0af5bf1c24d.png",
+     "source_frame": "assets/renders/master/warm-modern/mb1-2026-11-19/mb1-defaults.png",
+     "crop_box": [
+      1813,
+      975,
+      2503,
+      1530
+     ]
+    }
+   },
+   "prompt_file": "assets/prompts/warm-modern-fb77-2026-12-12/f77-mb1-magholder.txt",
+   "mask": null,
+   "gates": "remove-bg quality at x1.4 (no torn tubes), code recolour to card dE00<=5, RND2, stack/3.9 gate, pix",
+   "depends_on": "-",
+   "priority": "P1",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B"
+  },
+  {
+   "id": "Q10",
+   "wave": 1,
+   "room": "work",
+   "style": "warm-modern",
+   "frame": "W0",
+   "what": "FB77: Magazine holder clean re-cut + colour to card",
+   "model": "var2 remove-bg (fallback nano-banana-2 2K 400)",
+   "unit_credits": 50,
+   "qty": 1,
+   "credits": 50,
+   "fallback_credits": 400,
+   "ledger_key": "f77-w0-magholder-r1-20261215",
+   "room_budget": "wm-fb77",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/q/crops/f77-w0-magholder.png",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/4fd3a6d8-76fd-444c-9f87-53ac99f1b8ef.png",
+     "source_frame": "assets/renders/work/warm-modern/stage1-2026-11-20/w0-defaults.png",
+     "crop_box": [
+      1777,
+      1063,
+      2199,
+      1452
+     ]
+    }
+   },
+   "prompt_file": "assets/prompts/warm-modern-fb77-2026-12-12/f77-w0-magholder.txt",
+   "mask": null,
+   "gates": "remove-bg quality at x1.4 (no torn tubes), code recolour to card dE00<=5, RND2, stack/3.9 gate, pix",
+   "depends_on": "-",
+   "priority": "P1",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B"
+  },
+  {
+   "id": "Q11",
+   "wave": 1,
+   "room": "boy",
+   "style": "warm-modern",
+   "frame": "K-boy",
+   "what": "FB77: bedding gaps (cut-outs) in K-boy default frame",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "fallback_credits": 0,
+   "ledger_key": "f77-kboy-bedding-r1-20261215",
+   "room_budget": "wm-fb77",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/q/crops/f77-kboy-bedding.png",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/32d55a97-916e-48b0-a071-7dc5b867781b.png",
+     "source_frame": "assets/renders/boy/warm-modern/stage1-2026-11-24/K-boy-defaults.png",
+     "crop_box": [
+      90,
+      444,
+      1823,
+      1530
+     ]
+    },
+    "image2_mask": {
+     "local": "assets/prompts/warm-modern-fb77-2026-12-12/masks/f77-kboy-bedding.png",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/6c1aa25e-40e5-4826-9080-35ca21db9c32.png"
+    }
+   },
+   "prompt_file": "assets/prompts/warm-modern-fb77-2026-12-12/f77-kboy-bedding.txt",
+   "mask": "assets/prompts/warm-modern-fb77-2026-12-12/masks/f77-kboy-bedding.png",
+   "gates": "pix (pixcheck x1 + crop), RND2 (0 px outside alpha), dE00 vs card <=5, stack/3.9 gate (no bg leak in alpha), QA on the changed layer only",
+   "depends_on": "-",
+   "priority": "P2",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B"
+  },
+  {
+   "id": "Q12",
+   "wave": 1,
+   "room": "girl",
+   "style": "warm-modern",
+   "frame": "K-girl",
+   "what": "FB77: bedding gaps in K-girl default frame",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "fallback_credits": 0,
+   "ledger_key": "f77-kgirl-bedding-r1-20261215",
+   "room_budget": "wm-fb77",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/q/crops/f77-kgirl-bedding.png",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/6855da5c-14a0-4228-b1d3-880287caa7c5.png",
+     "source_frame": "assets/renders/girl/warm-modern/stage1-2026-11-24/K-girl-defaults.png",
+     "crop_box": [
+      92,
+      443,
+      1785,
+      1530
+     ]
+    },
+    "image2_mask": {
+     "local": "assets/prompts/warm-modern-fb77-2026-12-12/masks/f77-kgirl-bedding.png",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/1e1ac2a3-ed04-40b2-948f-46f8ef4697a5.png"
+    }
+   },
+   "prompt_file": "assets/prompts/warm-modern-fb77-2026-12-12/f77-kgirl-bedding.txt",
+   "mask": "assets/prompts/warm-modern-fb77-2026-12-12/masks/f77-kgirl-bedding.png",
+   "gates": "pix (pixcheck x1 + crop), RND2 (0 px outside alpha), dE00 vs card <=5, stack/3.9 gate (no bg leak in alpha), QA on the changed layer only",
+   "depends_on": "-",
+   "priority": "P2",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B"
+  },
+  {
+   "id": "Q13",
+   "wave": 1,
+   "room": "master",
+   "style": "warm-modern",
+   "frame": "MB0",
+   "what": "FB77: MB0 left pillow end",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "fallback_credits": 0,
+   "ledger_key": "f77-mb0-pillow-left-r1-20261215",
+   "room_budget": "wm-fb77",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/q/crops/f77-mb0-pillow-left.png",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/a318c475-6cb0-4089-b305-db8122649966.png",
+     "source_frame": "assets/renders/master/warm-modern/stage1-2026-11-17/mb0-defaults.png",
+     "crop_box": [
+      555,
+      396,
+      2172,
+      1295
+     ]
+    },
+    "image2_mask": {
+     "local": "assets/prompts/warm-modern-fb77-2026-12-12/masks/f77-mb0-pillow-left.png",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/9be85342-2f12-4f88-af17-3900712f80b7.png"
+    }
+   },
+   "prompt_file": "assets/prompts/warm-modern-fb77-2026-12-12/f77-mb0-pillow-left.txt",
+   "mask": "assets/prompts/warm-modern-fb77-2026-12-12/masks/f77-mb0-pillow-left.png",
+   "gates": "pix (pixcheck x1 + crop), RND2 (0 px outside alpha), dE00 vs card <=5, stack/3.9 gate (no bg leak in alpha), QA on the changed layer only",
+   "depends_on": "-",
+   "priority": "P2",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B"
+  },
+  {
+   "id": "Q14",
+   "wave": 1,
+   "room": "master",
+   "style": "warm-modern",
+   "frame": "MB1",
+   "what": "FB77: MB1 pillow rim",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "fallback_credits": 0,
+   "ledger_key": "f77-mb1-pillow-rim-r1-20261215",
+   "room_budget": "wm-fb77",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/q/crops/f77-mb1-pillow-rim.png",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/98219b26-3299-4ea9-8796-a3477310a139.png",
+     "source_frame": "assets/renders/master/warm-modern/mb1-2026-11-19/mb1-defaults.png",
+     "crop_box": [
+      816,
+      382,
+      1984,
+      1125
+     ]
+    },
+    "image2_mask": {
+     "local": "assets/prompts/warm-modern-fb77-2026-12-12/masks/f77-mb1-pillow-rim.png",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/9aef1e2a-c246-4efe-a7bd-b3feb0341c14.png"
+    }
+   },
+   "prompt_file": "assets/prompts/warm-modern-fb77-2026-12-12/f77-mb1-pillow-rim.txt",
+   "mask": "assets/prompts/warm-modern-fb77-2026-12-12/masks/f77-mb1-pillow-rim.png",
+   "gates": "pix (pixcheck x1 + crop), RND2 (0 px outside alpha), dE00 vs card <=5, stack/3.9 gate (no bg leak in alpha), QA on the changed layer only",
+   "depends_on": "-",
+   "priority": "P2",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B"
+  },
+  {
+   "id": "Q15",
+   "wave": 1,
+   "room": "dining",
+   "style": "warm-modern",
+   "frame": "D1",
+   "what": "FB77: runner gaps near the candles (D1)",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "fallback_credits": 0,
+   "ledger_key": "f77-d1-runner-gaps-r1-20261215",
+   "room_budget": "wm-fb77",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/q/crops/f77-d1-runner-gaps.png",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/4dacfe1b-e468-45bd-bacd-dfd4826a2f12.png",
+     "source_frame": "assets/renders/dining/warm-modern/stage1-2026-11-20/D1-defaults.png",
+     "crop_box": [
+      43,
+      435,
+      1641,
+      1319
+     ]
+    },
+    "image2_mask": {
+     "local": "assets/prompts/warm-modern-fb77-2026-12-12/masks/f77-d1-runner-gaps.png",
+     "var2": "https://api.var2.ai/storage/v1/object/public/generated-images/09acbcfd-5936-4b44-9775-f842f767bcef/5a38d7db-eb8a-45a9-91de-0a65c30e928f.png"
+    }
+   },
+   "prompt_file": "assets/prompts/warm-modern-fb77-2026-12-12/f77-d1-runner-gaps.txt",
+   "mask": "assets/prompts/warm-modern-fb77-2026-12-12/masks/f77-d1-runner-gaps.png",
+   "gates": "pix (pixcheck x1 + crop), RND2 (0 px outside alpha), dE00 vs card <=5, stack/3.9 gate (no bg leak in alpha), QA on the changed layer only",
+   "depends_on": "-",
+   "priority": "P2",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B"
+  },
+  {
+   "id": "Q16",
+   "wave": 1,
+   "room": "master",
+   "style": "nordic",
+   "frame": "MB0N",
+   "what": "Stage 2 group edits E1,E2 (MB0)",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 2,
+   "credits": 800,
+   "fallback_credits": 0,
+   "ledger_key": "mbn-e1-r1-20261215 / mbn-e2-r1-20261215",
+   "room_budget": "n-master",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/mb-nordic/hero-MB0N.png (crops at fire)"
+    },
+    "image2": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/mb-nordic/board-mb0n.png"
+    }
+   },
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/master/mbn-e1e2-mb0-STUB.txt",
+   "mask": "per crop at fire",
+   "gates": "pix (pixcheck x1 + crop), RND2 (0 px outside alpha), dE00 vs card <=5, stack/3.9 gate (no bg leak in alpha), QA on the changed layer only; bedding/throw dE00<=2.5",
+   "depends_on": "-",
+   "priority": "P2",
+   "status": "prompt-stub",
+   "blocked_on": "prompts and crops (free, 1 agent step) from handoff-1 open items",
+   "agent": "A"
+  },
+  {
+   "id": "Q17",
+   "wave": 1,
+   "room": "master",
+   "style": "nordic",
+   "frame": "MB0N",
+   "what": "Wheel: bedding variants B2,B3 in MB0",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 2,
+   "credits": 800,
+   "fallback_credits": 0,
+   "ledger_key": "mbn-b2-mb0-r1 / mbn-b3-mb0-r1 (-20261215)",
+   "room_budget": "n-master",
+   "inputs": {
+    "image1": {
+     "local": "clean-bed crop of hero-MB0N (at fire)"
+    },
+    "image2": {
+     "local": "our still S1/S2 or board-mb0n.png"
+    }
+   },
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/master/mbn-b2b3-STUB.txt",
+   "mask": "bed alpha at fire",
+   "gates": "pix (pixcheck x1 + crop), RND2 (0 px outside alpha), dE00 vs card <=5, stack/3.9 gate (no bg leak in alpha), QA on the changed layer only; RND2 option differs only inside alpha",
+   "depends_on": "-",
+   "priority": "P2",
+   "status": "prompt-stub",
+   "blocked_on": "crops (free)",
+   "agent": "A"
+  },
+  {
+   "id": "Q18",
+   "wave": 1,
+   "room": "master",
+   "style": "nordic",
+   "frame": "MB0N/MB1N",
+   "what": "Studio stills S1-S7 (bedding 2/3, lumbar, lamp pair, petal dish)",
+   "model": "flux-2 (stills/studio.py)",
+   "unit_credits": 320,
+   "qty": 7,
+   "credits": 2240,
+   "fallback_credits": 0,
+   "ledger_key": "mbn-s1..s7-r1-20261215",
+   "room_budget": "n-master",
+   "inputs": {
+    "text_only": "our words + our cut, no supplier photo"
+   },
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/master/mbn-s1s7-stills-STUB.txt",
+   "mask": null,
+   "gates": "studio-stills skill: pixcheck, dE00 vs SKU, size ratio vs card, shadow side",
+   "depends_on": "-",
+   "priority": "P2",
+   "status": "prompt-stub",
+   "blocked_on": "step 0: sage H>=70 lumbar; Style B petal-dish SKU",
+   "agent": "A"
+  },
+  {
+   "id": "Q19",
+   "wave": 1,
+   "room": "master",
+   "style": "modern-country",
+   "frame": "MB0/MB1",
+   "what": "Studio stills S1-S11 (wheel options)",
+   "model": "flux-2 (stills/studio.py)",
+   "unit_credits": 320,
+   "qty": 11,
+   "credits": 3520,
+   "fallback_credits": 0,
+   "ledger_key": "mbmc-s1..s11-r1-20261215",
+   "room_budget": "mc-master",
+   "inputs": {
+    "text_only": "our crop + words"
+   },
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mbmc-s1s11-stills-STUB.txt",
+   "mask": null,
+   "gates": "studio-stills skill gates",
+   "depends_on": "after 2b only for pairing; generation itself is independent",
+   "priority": "P3",
+   "status": "prompt-stub",
+   "blocked_on": "prompts via studio.py (free)",
+   "agent": "A"
+  },
+  {
+   "id": "Q20",
+   "wave": 1,
+   "room": "boy",
+   "style": "nordic",
+   "frame": "K-boy room",
+   "what": "Stage 1: plate P (after clay)",
+   "model": "seedream-5-pro i2i 2K",
+   "unit_credits": 650,
+   "qty": 1,
+   "credits": 650,
+   "fallback_credits": 0,
+   "ledger_key": "nb-p-r1-20261215",
+   "room_budget": "n-boy",
+   "inputs": {
+    "image1": {
+     "local": "guide-plate from clay (to build, 0 cr)"
+    },
+    "image2": "M0-N public frame (look)"
+   },
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/boy/nb-p-r1-20261215.txt",
+   "mask": null,
+   "gates": "camera gate, pix, RND2 vs clay",
+   "depends_on": "clay (code)",
+   "priority": "P2",
+   "status": "blocked",
+   "blocked_on": "clay + guide plate not built (free, code)",
+   "agent": "C"
+  },
+  {
+   "id": "Q21",
+   "wave": 1,
+   "room": "boy",
+   "style": "modern-country",
+   "frame": "K-boy room",
+   "what": "Stage 1: plate P-KB (also girl)",
+   "model": "seedream-5-pro i2i 2K",
+   "unit_credits": 650,
+   "qty": 1,
+   "credits": 650,
+   "fallback_credits": 0,
+   "ledger_key": "mcb-p-kb-r1-20261215",
+   "room_budget": "mc-boy",
+   "inputs": {
+    "image1": {
+     "local": "guide-plate from clay (to build)"
+    },
+    "image2": "M0-MC frame"
+   },
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mcb-p-kb-r1-20261215.txt",
+   "mask": null,
+   "gates": "camera gate, pix, RND2",
+   "depends_on": "clay (code)",
+   "priority": "P2",
+   "status": "blocked",
+   "blocked_on": "clay + guide plate not built",
+   "agent": "C"
+  },
+  {
+   "id": "Q22",
+   "wave": 1,
+   "room": "girl",
+   "style": "nordic",
+   "frame": "K-girl room",
+   "what": "Stage 1: plate = boy plate recoloured in code (0)",
+   "model": "code",
+   "unit_credits": 0,
+   "qty": 1,
+   "credits": 0,
+   "fallback_credits": 0,
+   "ledger_key": "-",
+   "room_budget": "n-girl",
+   "inputs": {},
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/girl/ng-p-code.txt",
+   "mask": "stripe mask",
+   "gates": "x2 stripe/skirting/sun check",
+   "depends_on": "Q20",
+   "priority": "P3",
+   "status": "blocked",
+   "blocked_on": "Q20",
+   "agent": "C"
+  },
+  {
+   "id": "Q23",
+   "wave": 1,
+   "room": "girl",
+   "style": "modern-country",
+   "frame": "K-girl room",
+   "what": "Stage 1: plate = boy plate in code (0; 400 reserve)",
+   "model": "code",
+   "unit_credits": 0,
+   "qty": 1,
+   "credits": 0,
+   "fallback_credits": 0,
+   "ledger_key": "-",
+   "room_budget": "mc-girl",
+   "inputs": {},
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mcg-p-kg-code.txt",
+   "mask": null,
+   "gates": "diff vs boy plate",
+   "depends_on": "Q21",
+   "priority": "P3",
+   "status": "blocked",
+   "blocked_on": "Q21",
+   "agent": "C"
+  },
+  {
+   "id": "Q24",
+   "wave": 2,
+   "room": "boy",
+   "style": "nordic",
+   "frame": "K-boy room",
+   "what": "Stage 1: hero H",
+   "model": "seedream-5-pro i2i 2K",
+   "unit_credits": 650,
+   "qty": 1,
+   "credits": 650,
+   "fallback_credits": 0,
+   "ledger_key": "nb-h-r1-20261215",
+   "room_budget": "n-boy",
+   "inputs": {
+    "image1": "plate P-NB + clay blocks"
+   },
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/boy/nb-h-r1-20261215.txt",
+   "mask": null,
+   "gates": "camera gate, FB67, pix, RND2",
+   "depends_on": "Q20",
+   "priority": "P2",
+   "status": "blocked",
+   "blocked_on": "Q20",
+   "agent": "C"
+  },
+  {
+   "id": "Q25",
+   "wave": 2,
+   "room": "girl",
+   "style": "nordic",
+   "frame": "K-girl room",
+   "what": "Stage 1: hero H",
+   "model": "seedream-5-pro i2i 2K",
+   "unit_credits": 650,
+   "qty": 1,
+   "credits": 650,
+   "fallback_credits": 0,
+   "ledger_key": "ng-h-r1-20261215",
+   "room_budget": "n-girl",
+   "inputs": {
+    "image1": "girl plate + clay blocks",
+    "image2": "boy hero (look)"
+   },
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/girl/ng-h-r1-20261215.txt",
+   "mask": null,
+   "gates": "camera gate, pix, RND2",
+   "depends_on": "Q22,Q24",
+   "priority": "P3",
+   "status": "blocked",
+   "blocked_on": "Q22,Q24",
+   "agent": "C"
+  },
+  {
+   "id": "Q26",
+   "wave": 2,
+   "room": "boy",
+   "style": "modern-country",
+   "frame": "K-boy room",
+   "what": "Stage 1: hero H-KB",
+   "model": "seedream-5-pro i2i 2K",
+   "unit_credits": 650,
+   "qty": 1,
+   "credits": 650,
+   "fallback_credits": 0,
+   "ledger_key": "mcb-h-kb-r1-20261215",
+   "room_budget": "mc-boy",
+   "inputs": {
+    "image1": "plate P-KB + clay blocks"
+   },
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mcb-h-kb-r1-20261215.txt",
+   "mask": null,
+   "gates": "camera gate, pix, RND2",
+   "depends_on": "Q21",
+   "priority": "P2",
+   "status": "blocked",
+   "blocked_on": "Q21",
+   "agent": "C"
+  },
+  {
+   "id": "Q27",
+   "wave": 2,
+   "room": "girl",
+   "style": "modern-country",
+   "frame": "K-girl room",
+   "what": "Stage 1: hero H-KG",
+   "model": "seedream-5-pro i2i 2K",
+   "unit_credits": 650,
+   "qty": 1,
+   "credits": 650,
+   "fallback_credits": 0,
+   "ledger_key": "mcg-h-kg-r1-20261215",
+   "room_budget": "mc-girl",
+   "inputs": {
+    "image1": "girl plate + clay blocks"
+   },
+   "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mcg-h-kg-r1-20261215.txt",
+   "mask": null,
+   "gates": "camera gate, pix, RND2",
+   "depends_on": "Q23,Q26",
+   "priority": "P3",
+   "status": "blocked",
+   "blocked_on": "Q23,Q26",
+   "agent": "C"
+  },
+  {
+   "id": "Q28",
+   "wave": 2,
+   "room": "master",
+   "style": "nordic",
+   "frame": "MB1N",
+   "what": "Stage 2 group edits E3,E4 (MB1)",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 2,
+   "credits": 800,
+   "fallback_credits": 0,
+   "ledger_key": "mbn-e3-r1 / mbn-e4-r1 (-20261215)",
+   "room_budget": "n-master",
+   "inputs": {
+    "image1": "hero-MB1N crops"
+   },
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/master/mbn-e3e4-mb1-STUB.txt",
+   "mask": "at fire",
+   "gates": "pix (pixcheck x1 + crop), RND2 (0 px outside alpha), dE00 vs card <=5, stack/3.9 gate (no bg leak in alpha), QA on the changed layer only",
+   "depends_on": "Q04 passed gates",
+   "priority": "P2",
+   "status": "blocked",
+   "blocked_on": "Q04",
+   "agent": "A"
+  },
+  {
+   "id": "Q29",
+   "wave": 2,
+   "room": "master",
+   "style": "nordic",
+   "frame": "MB1N",
+   "what": "Wheel: bedding variants B2,B3 in MB1",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 2,
+   "credits": 800,
+   "fallback_credits": 0,
+   "ledger_key": "mbn-b2-mb1-r1 / mbn-b3-mb1-r1 (-20261215)",
+   "room_budget": "n-master",
+   "inputs": {
+    "image1": "clean-bed crop of hero-MB1N"
+   },
+   "prompt_file": "assets/prompts/nordic-house-2026-12-09/master/mbn-b2b3-STUB.txt",
+   "mask": "at fire",
+   "gates": "pix (pixcheck x1 + crop), RND2 (0 px outside alpha), dE00 vs card <=5, stack/3.9 gate (no bg leak in alpha), QA on the changed layer only",
+   "depends_on": "Q04, Q18",
+   "priority": "P2",
+   "status": "blocked",
+   "blocked_on": "Q04",
+   "agent": "A"
+  },
+  {
+   "id": "Q30",
+   "wave": 3,
+   "room": "master",
+   "style": "nordic",
+   "frame": "MB0N+MB1N",
+   "what": "Stage 3: split, shadow, light, pix, RND2, owner sheet (code)",
+   "model": "code (Sonnet agent)",
+   "unit_credits": 0,
+   "qty": 1,
+   "credits": 0,
+   "fallback_credits": 0,
+   "ledger_key": "-",
+   "room_budget": "n-master",
+   "inputs": {},
+   "prompt_file": "-",
+   "mask": null,
+   "gates": "pix, RND2, 3.9 split gates",
+   "depends_on": "Q04,Q16-Q18,Q28,Q29",
+   "priority": "P2",
+   "status": "blocked",
+   "blocked_on": "stage 2",
+   "agent": "A"
+  },
+  {
+   "id": "Q31",
+   "wave": 3,
+   "room": "master",
+   "style": "modern-country",
+   "frame": "MB0+MB1",
+   "what": "Stage 3: split, shadow, light, gates (code); MB1 throw -4.5 L*",
+   "model": "code (Sonnet agent)",
+   "unit_credits": 0,
+   "qty": 1,
+   "credits": 0,
+   "fallback_credits": 0,
+   "ledger_key": "-",
+   "room_budget": "mc-master",
+   "inputs": {},
+   "prompt_file": "-",
+   "mask": null,
+   "gates": "pix, RND2, 3.9 split gates",
+   "depends_on": "Q01-Q03",
+   "priority": "P2",
+   "status": "blocked",
+   "blocked_on": "2b returns",
+   "agent": "A"
+  },
+  {
+   "id": "Q32",
+   "wave": 3,
+   "room": "all",
+   "style": "all styles",
+   "frame": "rooms",
+   "what": "FB78: curtains 2-3 per style as wheel options (placeholder)",
+   "model": "nano-banana-2 / flux-2",
+   "unit_credits": 0,
+   "qty": 0,
+   "credits": 0,
+   "fallback_credits": 0,
+   "ledger_key": "-",
+   "room_budget": "-",
+   "inputs": {},
+   "prompt_file": "-",
+   "mask": null,
+   "gates": "studio-stills + room-wheel gates",
+   "depends_on": "sourcing agent output",
+   "priority": "P3",
+   "status": "placeholder",
+   "blocked_on": "after sourcing: data/leads/fb78-gaps-and-sourcing-2026-12-12.md not found",
+   "agent": "-",
+   "estimate_note": "unit price: still 320 + in-room edit 400 per option; quantity set after sourcing; not in totals"
+  },
+  {
+   "id": "Q33",
+   "wave": 3,
+   "room": "all",
+   "style": "all styles",
+   "frame": "rooms",
+   "what": "FB78: poufs as wheel options (placeholder)",
+   "model": "flux-2 still 320 + nano 400 in-room",
+   "unit_credits": 0,
+   "qty": 0,
+   "credits": 0,
+   "fallback_credits": 0,
+   "ledger_key": "-",
+   "room_budget": "-",
+   "inputs": {},
+   "prompt_file": "-",
+   "mask": null,
+   "gates": "studio-stills + room-wheel gates",
+   "depends_on": "sourcing agent output",
+   "priority": "P3",
+   "status": "placeholder",
+   "blocked_on": "after sourcing",
+   "agent": "-",
+   "estimate_note": "unit price: still 320 + in-room edit 400 per option; quantity set after sourcing; not in totals"
+  }
+ ]
+}
