@@ -1666,8 +1666,9 @@ else {
     const b = sharp(join(dir, PLATE)).removeAlpha();
     // the house's own base setting (tools/make-house.ts BASE_WEBP_Q: lossy q90 shows on plaster at 1:1)
     await (Wt === W ? b : b.resize({ width: Wt })).webp({ quality: 95, effort: 5 }).toFile(join(OUT, `base.${Wt}.webp`));
-    // MOCK20: the empty room's base (the unlit plate), the same way
-    if (c.empty_plate) {
+    // MOCK20: the empty room's base (the unlit plate), the same way. MOCK26b (FB77): a room whose empty plate is its own
+    // plate (the stage-1 or clean plate the stack is gated on) reads the base's file: no second copy to fetch
+    if (c.empty_plate && c.empty_plate !== PLATE) {
       const u = sharp(join(dir, c.empty_plate)).removeAlpha();
       await (Wt === W ? u : u.resize({ width: Wt })).webp({ quality: 95, effort: 5 }).toFile(join(OUT, `empty.${Wt}.webp`));
     }
@@ -2106,7 +2107,7 @@ const data = {
   mobile_center_u: 0.5,
   base: { src: `${REL}/base`, widths: [WIDTHS.lo, W], placeholder, formats: ['webp'] },
   // MOCK20: the empty room's base (the lamps off), drawn over the base while the room is empty
-  ...(c.empty_plate ? { empty: { src: `${REL}/empty`, widths: [WIDTHS.lo, W] } } : {}),
+  ...(c.empty_plate ? { empty: { src: `${REL}/${c.empty_plate === PLATE ? 'base' : 'empty'}`, widths: [WIDTHS.lo, W] } } : {}),
   // MOCK20: the room's picture outside the tour (the /soon/ page), the public default frame
   ...(c.still ? { still: { src: `${REL}/still`, w: STILL_W } } : {}),
   camera,

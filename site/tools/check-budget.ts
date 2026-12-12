@@ -251,7 +251,7 @@ if (existsSync(tourPage) && existsSync(tourData)) {
           [String(w)]: { product: r.atlas[String(w)]!.product.filter((p) => !p.internal), shadow: r.atlas[String(w)]!.shadow.filter((p) => !p.internal) },
         },
       };
-      const media = frameMedia(pub, w) + (r.empty ? file(r.empty.src, w, ['webp']) : 0);
+      const media = frameMedia(pub, w) + (r.empty && r.empty.src !== r.base.src ? file(r.empty.src, w, ['webp']) : 0);
       rows.push([`first load, ${id} (${r.frame ?? id}, a style's room), mobile`, page + media, BUDGET.firstLoad]);
     }
   }
