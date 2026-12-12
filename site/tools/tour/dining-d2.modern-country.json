@@ -1,0 +1,119 @@
+{
+  "style": "modern-country",
+  "name_he": "מטבח",
+  "group": "dining",
+  "canvas": [
+    2720,
+    1530
+  ],
+  "gate": {
+    "kind": "stack",
+    "module": "site/tools/tour/compose_stack.py",
+    "func": "compose",
+    "max": 12
+  },
+  "plan": "docs/house-plan.json",
+  "camera_from_manifest": true,
+  "plan_depth": false,
+  "room_plan": "kitchen-dining",
+  "styles": false,
+  "slots_file": "data/slots/dining-room.json",
+  "light_pages": "lossy",
+  "names": "slot-when-provisional",
+  "layers": "assets/renders/dining/modern-country/dmc-2026-12-09",
+  "manifest": "manifest-dmc-split.json",
+  "note": "MOCK26 (2026-12-12, FB69: the owner's approval of the modern-country kitchen, stage5 fix2): assets/renders/dining/modern-country/dmc-2026-12-09, manifest-dmc-split.json, read through the split-manifest adapter of tools/make-tour-room.ts as MOCK25 reads the Nordic kitchen: one frame of it by its rows' `frame` (`frame_id`), its lights under `lights` (each names its frame), its shadow rows, the config's canvas. The gate (`stack`): compose_stack.py `compose` against the folder's public default frame at 1920. The camera is the brief's (briefs/scene-modern-country-dining-2026-12-09.md: PD (2.80, 3.80, 1.10), 24 mm, u0 0.52, v0 0.43; D1 yaw -56, D2 yaw -91), not registered in the house plan; depths are estimates for the zoom. Prices are data/economics/products.json's (data/economics/prices-dmc-fb69-2026-12-10.md: the two runner names are options of existing cards, the sconce is the `-on` card). FB77 (2026-12-12): the lamps without CE are for sale (the FB72 holds are gone). D2-MC, the kitchen wall. The runner's end and the bench pad are D1's same products (the runner's default SKU by `variants`). No print here (no frame in D2-MC).",
+  "room": "dining-d2",
+  "frame_he": "קיר המטבח",
+  "frame_id": "D2",
+  "variants": {
+    "table-runner-aliexpress-french-linen-stonewash-40x180-sage": "table-runner-aliexpress-french-linen-stonewash-40x140-sage-green-40x180"
+  },
+  "truth": "default-frame-d2mc.png",
+  "plate": "D2/base.png",
+  "still": "default-frame-d2mc.png",
+  "camera": "D2-MC",
+  "camera_def": {
+    "loc": [
+      2.8,
+      3.8,
+      1.1
+    ],
+    "lens": 24,
+    "u0": 0.52,
+    "v0": 0.43,
+    "yaw": -91
+  },
+  "pin": "tools/tour/dining-d2.modern-country.pin.json",
+  "sample": null,
+  "slots": {
+    "kitchen-sconce": {
+      "card": "accent-sconces-aliexpress-scalloped-white-ceramic-flower-wall-sconce-on",
+      "kind": "wall",
+      "depth_m": 4.95,
+      "name_he": "מנורת קיר"
+    },
+    "open-shelf-ceramics": {
+      "card": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+      "kind": "surface",
+      "depth_m": 4.84
+    },
+    "tableware-set": {
+      "card": "tableware-set-aliexpress-kiln-corrugated-stoneware-set-300525",
+      "kind": "surface",
+      "depth_m": 4.8
+    },
+    "mug-set": {
+      "card": "mug-set-cj-speckled-stoneware-mug-raw-rim-set3",
+      "kind": "surface",
+      "depth_m": 4.8
+    },
+    "condiment-set": {
+      "card": "condiment-set-cj-rubberwood-mill-pair-6in",
+      "kind": "surface",
+      "depth_m": 3.95,
+      "name_he": "מטחנות מלח ופלפל"
+    },
+    "cutting-boards": {
+      "card": "cutting-boards-aliexpress-2pcs-1pc-wooden-cutting-280363",
+      "kind": "surface",
+      "depth_m": 4.6
+    },
+    "paper-towel-holder": {
+      "card": "paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand",
+      "kind": "surface",
+      "depth_m": 4.7
+    },
+    "tea-towel": {
+      "card": "tea-towel-aliexpress-pure-linen-towel-38x55",
+      "kind": "surface",
+      "depth_m": 4.5
+    },
+    "sink-set": {
+      "card": "soap-dispenser-cj-matte-ceramic-cream-black-pump",
+      "kind": "surface",
+      "depth_m": 4.75,
+      "name_he": "מתקן סבון ליד הכיור"
+    },
+    "herb-pots": {
+      "card": "herb-pots-cj-fern-print-terracotta-pot-11-pair",
+      "kind": "surface",
+      "depth_m": 4.7
+    },
+    "counter-vessel": {
+      "card": "vase-cj-textured-white-stoneware",
+      "kind": "surface",
+      "depth_m": 4.7
+    },
+    "table-runner": {
+      "card": "table-runner-aliexpress-french-linen-stonewash-40x140",
+      "kind": "surface",
+      "depth_m": 2.9
+    },
+    "bench-pad": {
+      "card": "bench-pad-aliexpress-linen-look-flat-cushion-130x35x3",
+      "kind": "surface",
+      "depth_m": 2.4
+    }
+  }
+}
