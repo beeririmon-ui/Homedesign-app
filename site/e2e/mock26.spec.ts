@@ -7,6 +7,9 @@
  *     own price, and a swap draws the second runner;
  *  3. the lamps (FB77, 2026-12-12, ends FB72): the pleated pendant and the flower sconce are shown and for sale, with no
  *     hold in tools/tour/holds.json.
+ *  4. MOCK26b (FB77, "the products' glow everywhere"): every room of every live style has its empty plate, and a style
+ *     change into one room of each live style plays the reveal: the plane of light (FX.scan, each product's outline
+ *     lit as it passes) from the empty base, which is gone at rest.
  */
 import { test, expect, type Browser, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
@@ -112,6 +115,54 @@ test.describe('MOCK26: the modern-country kitchen in its style, its runner wheel
     expect(await page.evaluate(() => window.__hdTour!.selection['table-runner'])).toBe(2);
     const after = await page.locator('canvas').first().screenshot();
     expect(after.equals(before), 'D1-MC draws the second runner').toBe(false);
+    await page.context().close();
+  });
+
+  test('MOCK26b (FB77): the glow, the reveal from the empty room, in one room of every live style', async ({ browser }) => {
+    const menu = read<{ order: string[]; tour: string }>('tools/tour/styles.json');
+    const tourRooms = read<{ rooms: { frames: string[] }[]; living_room?: string }>('tools/tour/frames.json');
+    // the data: every room of every live style has its empty base
+    for (const [id, f] of Object.entries(styleFrames)) expect((f as Frame & { empty?: unknown }).empty, id).toBeTruthy();
+    for (const id of ['living-room', ...tourRooms.rooms.flatMap((r) => r.frames)]) {
+      const f = read<{ empty?: unknown }>(`.generated/tour.${id}.${menu.tour}.json`);
+      expect(f.empty, `${id} (${menu.tour})`).toBeTruthy();
+    }
+    const live = menu.order.filter((st) => st === menu.tour || Object.values(styleFrames).some((f) => f.style === st));
+    expect(live.length).toBeGreaterThan(1);
+    const page = await newPage(browser);
+    for (const to of live) {
+      // from the living room of another style into this style's living room, by the style menu
+      const from = to === menu.tour ? live.find((st) => st !== menu.tour)! : menu.tour;
+      await page.goto(`/tour/?skip=1&style=${from}&room=${from === menu.tour ? 'living-room' : `living-room--${from}`}`);
+      await ready(page);
+      await atRest(page);
+      await page.evaluate(() => {
+        const w = window as unknown as { __scan: boolean; __empty: boolean; __run: boolean };
+        Object.assign(w, { __scan: false, __empty: false, __run: true });
+        const at0 = window.__hdTourState?.style;
+        const tick = () => {
+          const e = window.__hdTour;
+          if (e && window.__hdTourState?.style !== at0) {
+            if ((e as unknown as { d: { fx: number } }).d.fx === 1) w.__scan = true;
+            if (e.debugList().some((l) => l.key.endsWith(':empty') && l.opacity > 0.5)) w.__empty = true;
+          }
+          if (w.__run) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+      await page.locator('#tour-style').click();
+      await page.locator(`#tour-styles button[data-style="${to}"]`).click();
+      await page.waitForFunction((st) => window.__hdTourState?.style === st, to, { timeout: 60_000 });
+      await atRest(page);
+      const seen = await page.evaluate(() => {
+        const w = window as unknown as { __scan: boolean; __empty: boolean; __run: boolean };
+        w.__run = false;
+        return { scan: w.__scan, empty: w.__empty };
+      });
+      expect(seen, `${from} → ${to}`).toEqual({ scan: true, empty: true });
+      // at rest the whole room is in: the empty base is gone
+      expect(await page.evaluate(() => window.__hdTour!.debugList().some((l) => l.key.endsWith(':empty'))), to).toBe(false);
+    }
     await page.context().close();
   });
 });
