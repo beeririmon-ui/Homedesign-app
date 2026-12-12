@@ -28,8 +28,8 @@
   "n-master": {
    "cap": 10050,
    "spent": 2500,
-   "planned": 5840,
-   "left_after": 1710
+   "planned": 5200,
+   "left_after": 2350
   },
   "n-dining": {
    "cap": 7350,
@@ -68,19 +68,27 @@
    "note": "no WM house cap; FB77 corrective work, owner HOUSE1 open budget",
    "planned": 2200,
    "left_after": null
+  },
+  "fb78": {
+   "cap": null,
+   "spent": null,
+   "planned": 17600,
+   "left_after": null,
+   "note": "no room cap: FB78 is new work across houses; needs an owner budget line (SPEND2)"
   }
  },
  "wave_totals": {
-  "1": 12560,
-  "2": 4200,
+  "1": 15120,
+  "2": 18600,
   "3": 0
  },
- "total": 16760,
+ "total": 33720,
  "contingency_fallbacks": 2400,
  "agents": {
   "A": "master bedrooms (Q01-04,Q16-19, then Q28-31)",
   "B": "FB77 recuts and gap edits (Q05-15)",
-  "C": "kids stage 1 (clay first, then Q20-27)"
+  "C": "kids stage 1 (clay first, then Q20-27)",
+  "D": "FB78 curtains and poufs (Q32-Q36): stills first, then room options"
  },
  "rules": "price each job with var2_estimate_cost, log \"sending\" in the house jobs.json then pid; no supplier images; no retry beyond brief; stop at room cap",
  "fire_order": "wave 1 all ready jobs in parallel; wave 2 after dependencies pass gates; wave 3 code only",
@@ -642,19 +650,29 @@
    "room_budget": "n-master",
    "inputs": {
     "image1": {
-     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/mb-nordic/hero-MB0N.png (crops at fire)"
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/q/crops/nm-mb0-bed-hero.png",
+     "source": "assets/renders/master/nordic/mbn-2026-12-09/hero-MB0N.png",
+     "crop_box": [
+      48,
+      777,
+      2714,
+      1536
+     ]
+    },
+    "image1_clean": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/q/crops/nm-mb0-bed-plate.png"
     },
     "image2": {
      "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/mb-nordic/board-mb0n.png"
     }
    },
    "prompt_file": "assets/prompts/nordic-house-2026-12-09/master/mbn-e1e2-mb0-STUB.txt",
-   "mask": "per crop at fire",
+   "mask": "assets/prompts/nordic-house-2026-12-09/master/masks/nm-mb0-bed-textile.png (hero-minus-plate, bedding/throw/pillowcases/cushions boxes) and nm-mb0-bedding-throw.png",
    "gates": "pix (pixcheck x1 + crop), RND2 (0 px outside alpha), dE00 vs card <=5, stack/3.9 gate (no bg leak in alpha), QA on the changed layer only; bedding/throw dE00<=2.5",
    "depends_on": "-",
    "priority": "P2",
-   "status": "prompt-stub",
-   "blocked_on": "prompts and crops (free, 1 agent step) from handoff-1 open items",
+   "status": "partial",
+   "blocked_on": "crops + masks ready; the edit prompt (E-list) still to write at fire",
    "agent": "A"
   },
   {
@@ -673,19 +691,29 @@
    "room_budget": "n-master",
    "inputs": {
     "image1": {
-     "local": "clean-bed crop of hero-MB0N (at fire)"
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/q/crops/nm-mb0-bed-hero.png",
+     "source": "assets/renders/master/nordic/mbn-2026-12-09/hero-MB0N.png",
+     "crop_box": [
+      48,
+      777,
+      2714,
+      1536
+     ]
+    },
+    "image1_clean": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/q/crops/nm-mb0-bed-plate.png"
     },
     "image2": {
-     "local": "our still S1/S2 or board-mb0n.png"
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/mb-nordic/board-mb0n.png"
     }
    },
    "prompt_file": "assets/prompts/nordic-house-2026-12-09/master/mbn-b2b3-STUB.txt",
-   "mask": "bed alpha at fire",
+   "mask": "assets/prompts/nordic-house-2026-12-09/master/masks/nm-mb0-bed-textile.png (hero-minus-plate, bedding/throw/pillowcases/cushions boxes) and nm-mb0-bedding-throw.png",
    "gates": "pix (pixcheck x1 + crop), RND2 (0 px outside alpha), dE00 vs card <=5, stack/3.9 gate (no bg leak in alpha), QA on the changed layer only; RND2 option differs only inside alpha",
    "depends_on": "-",
    "priority": "P2",
-   "status": "prompt-stub",
-   "blocked_on": "crops (free)",
+   "status": "partial",
+   "blocked_on": "crops + masks ready; the edit prompt (E-list) still to write at fire",
    "agent": "A"
   },
   {
@@ -694,13 +722,13 @@
    "room": "master",
    "style": "nordic",
    "frame": "MB0N/MB1N",
-   "what": "Studio stills S1-S7 (bedding 2/3, lumbar, lamp pair, petal dish)",
+   "what": "Studio stills (5 new: bedding 2 and 3, lumbar sage, sconce pair, black dish); floor lamp, planter, dish B = 0",
    "model": "flux-2 (stills/studio.py)",
    "unit_credits": 320,
-   "qty": 7,
-   "credits": 2240,
+   "qty": 5,
+   "credits": 1600,
    "fallback_credits": 0,
-   "ledger_key": "mbn-s1..s7-r1-20261215",
+   "ledger_key": "mbn-s1..s5-r1-20261215",
    "room_budget": "n-master",
    "inputs": {
     "text_only": "our words + our cut, no supplier photo"
@@ -710,8 +738,8 @@
    "gates": "studio-stills skill: pixcheck, dE00 vs SKU, size ratio vs card, shadow side",
    "depends_on": "-",
    "priority": "P2",
-   "status": "prompt-stub",
-   "blocked_on": "step 0: sage H>=70 lumbar; Style B petal-dish SKU",
+   "status": "partial",
+   "blocked_on": "lumbar sage: no sage colour on the card (decision), the other 4 are ready from cards",
    "agent": "A"
   },
   {
@@ -756,17 +784,21 @@
    "room_budget": "n-boy",
    "inputs": {
     "image1": {
-     "local": "guide-plate from clay (to build, 0 cr)"
+     "local": "assets/blockout/kids-2026-12-12/guide-plate-nordic-boy.png"
     },
-    "image2": "M0-N public frame (look)"
+    "image2": {
+     "local": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/default-frame-m0n-tour.png"
+    },
+    "depth16_m5000": "assets/blockout/kids-2026-12-12/depth-plate-nordic-boy.png",
+    "band_mask": "assets/blockout/kids-2026-12-12/mask-band-nordic-boy.png"
    },
    "prompt_file": "assets/prompts/nordic-house-2026-12-09/boy/nb-p-r1-20261215.txt",
    "mask": null,
    "gates": "camera gate, pix, RND2 vs clay",
-   "depends_on": "clay (code)",
+   "depends_on": "-",
    "priority": "P2",
-   "status": "blocked",
-   "blocked_on": "clay + guide plate not built (free, code)",
+   "status": "ready",
+   "blocked_on": null,
    "agent": "C"
   },
   {
@@ -785,17 +817,21 @@
    "room_budget": "mc-boy",
    "inputs": {
     "image1": {
-     "local": "guide-plate from clay (to build)"
+     "local": "assets/blockout/kids-2026-12-12/guide-plate-modern-country-boy.png"
     },
-    "image2": "M0-MC frame"
+    "image2": {
+     "local": "assets/renders/living-room/modern-country/m0mc-2026-12-05/hero-HMC-fix1.png"
+    },
+    "depth16_m5000": "assets/blockout/kids-2026-12-12/depth-plate-modern-country-boy.png",
+    "band_mask": "assets/blockout/kids-2026-12-12/mask-band-modern-country-boy.png"
    },
    "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mcb-p-kb-r1-20261215.txt",
    "mask": null,
    "gates": "camera gate, pix, RND2",
-   "depends_on": "clay (code)",
+   "depends_on": "-",
    "priority": "P2",
-   "status": "blocked",
-   "blocked_on": "clay + guide plate not built",
+   "status": "ready",
+   "blocked_on": null,
    "agent": "C"
   },
   {
@@ -819,7 +855,7 @@
    "depends_on": "Q20",
    "priority": "P3",
    "status": "blocked",
-   "blocked_on": "Q20",
+   "blocked_on": "Q20 (clay test passed: girl derived from boy = 0 px diff outside the band, 0 in the band; real plate pending Q20)",
    "agent": "C"
   },
   {
@@ -843,7 +879,7 @@
    "depends_on": "Q21",
    "priority": "P3",
    "status": "blocked",
-   "blocked_on": "Q21",
+   "blocked_on": "Q21 (clay test passed: girl plate = boy plate, 0 px diff; real plate pending Q21)",
    "agent": "C"
   },
   {
@@ -861,7 +897,14 @@
    "ledger_key": "nb-h-r1-20261215",
    "room_budget": "n-boy",
    "inputs": {
-    "image1": "plate P-NB + clay blocks"
+    "image1": {
+     "local": "assets/blockout/kids-2026-12-12/guide-hero-nordic-boy.png"
+    },
+    "image2": {
+     "local": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/default-frame-m0n-tour.png"
+    },
+    "depth16_m5000": "assets/blockout/kids-2026-12-12/depth-plate-nordic-boy.png",
+    "band_mask": "assets/blockout/kids-2026-12-12/mask-band-nordic-boy.png"
    },
    "prompt_file": "assets/prompts/nordic-house-2026-12-09/boy/nb-h-r1-20261215.txt",
    "mask": null,
@@ -887,8 +930,14 @@
    "ledger_key": "ng-h-r1-20261215",
    "room_budget": "n-girl",
    "inputs": {
-    "image1": "girl plate + clay blocks",
-    "image2": "boy hero (look)"
+    "image1": {
+     "local": "assets/blockout/kids-2026-12-12/guide-hero-nordic-girl.png"
+    },
+    "image2": {
+     "local": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/default-frame-m0n-tour.png"
+    },
+    "depth16_m5000": "assets/blockout/kids-2026-12-12/depth-plate-nordic-girl.png",
+    "band_mask": "assets/blockout/kids-2026-12-12/mask-band-nordic-girl.png"
    },
    "prompt_file": "assets/prompts/nordic-house-2026-12-09/girl/ng-h-r1-20261215.txt",
    "mask": null,
@@ -914,7 +963,14 @@
    "ledger_key": "mcb-h-kb-r1-20261215",
    "room_budget": "mc-boy",
    "inputs": {
-    "image1": "plate P-KB + clay blocks"
+    "image1": {
+     "local": "assets/blockout/kids-2026-12-12/guide-hero-modern-country-boy.png"
+    },
+    "image2": {
+     "local": "assets/renders/living-room/modern-country/m0mc-2026-12-05/hero-HMC-fix1.png"
+    },
+    "depth16_m5000": "assets/blockout/kids-2026-12-12/depth-plate-modern-country-boy.png",
+    "band_mask": "assets/blockout/kids-2026-12-12/mask-band-modern-country-boy.png"
    },
    "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mcb-h-kb-r1-20261215.txt",
    "mask": null,
@@ -940,7 +996,14 @@
    "ledger_key": "mcg-h-kg-r1-20261215",
    "room_budget": "mc-girl",
    "inputs": {
-    "image1": "girl plate + clay blocks"
+    "image1": {
+     "local": "assets/blockout/kids-2026-12-12/guide-hero-modern-country-girl.png"
+    },
+    "image2": {
+     "local": "assets/renders/living-room/modern-country/m0mc-2026-12-05/hero-HMC-fix1.png"
+    },
+    "depth16_m5000": "assets/blockout/kids-2026-12-12/depth-plate-modern-country-girl.png",
+    "band_mask": "assets/blockout/kids-2026-12-12/mask-band-modern-country-girl.png"
    },
    "prompt_file": "assets/prompts/modern-country-house-2026-12-09/mcg-h-kg-r1-20261215.txt",
    "mask": null,
@@ -1053,53 +1116,146 @@
   },
   {
    "id": "Q32",
-   "wave": 3,
-   "room": "all",
-   "style": "all styles",
-   "frame": "rooms",
-   "what": "FB78: curtains 2-3 per style as wheel options (placeholder)",
-   "model": "nano-banana-2 / flux-2",
-   "unit_credits": 0,
-   "qty": 0,
-   "credits": 0,
+   "wave": 1,
+   "room": "various",
+   "style": "all",
+   "frame": "per room",
+   "what": "FB78 curtains: studio stills of the 4 new CJ cards (existing candidates with a still cost 0, checked at fire)",
+   "model": "flux-2 (stills/studio.py)",
+   "unit_credits": 320,
+   "qty": 4,
+   "credits": 1280,
    "fallback_credits": 0,
-   "ledger_key": "-",
-   "room_budget": "-",
+   "ledger_key": "fb78-curtain-stills-r1-20261215",
+   "room_budget": "fb78",
    "inputs": {},
-   "prompt_file": "-",
+   "prompt_file": "assets/prompts/fb78-2026-12-12/fb78-stills-prompts.md",
    "mask": null,
-   "gates": "studio-stills + room-wheel gates",
-   "depends_on": "sourcing agent output",
+   "gates": "studio-stills gates (pixcheck, dE00 vs SKU, size ratio, shadow side)",
+   "depends_on": "-",
    "priority": "P3",
-   "status": "placeholder",
-   "blocked_on": "after sourcing: data/leads/fb78-gaps-and-sourcing-2026-12-12.md not found",
-   "agent": "-",
-   "estimate_note": "unit price: still 320 + in-room edit 400 per option; quantity set after sourcing; not in totals"
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "D"
   },
   {
    "id": "Q33",
+   "wave": 1,
+   "room": "various",
+   "style": "all",
+   "frame": "per room",
+   "what": "FB78 poufs: studio stills of the 6 CJ pouf cards (2 new, 4 priced)",
+   "model": "flux-2 (stills/studio.py)",
+   "unit_credits": 320,
+   "qty": 6,
+   "credits": 1920,
+   "fallback_credits": 0,
+   "ledger_key": "fb78-pouf-stills-r1-20261215",
+   "room_budget": "fb78",
+   "inputs": {},
+   "prompt_file": "assets/prompts/fb78-2026-12-12/fb78-stills-prompts.md",
+   "mask": null,
+   "gates": "studio-stills gates (pixcheck, dE00 vs SKU, size ratio, shadow side)",
+   "depends_on": "-",
+   "priority": "P3",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "D"
+  },
+  {
+   "id": "Q34",
+   "wave": 2,
+   "room": "various",
+   "style": "all",
+   "frame": "per room",
+   "what": "FB78 curtain wheel options in rooms: 2 added options x 13 sold curtain slots (WM 5, nordic 2, japandi 2, boho 1, mediterranean 1, MC 2)",
+   "model": "nano-banana-2 i2i 2K (room-wheel)",
+   "unit_credits": 400,
+   "qty": 26,
+   "credits": 10400,
+   "fallback_credits": 0,
+   "ledger_key": "fb78-curtain-<slot>-<n>-r1-20261215",
+   "room_budget": "fb78",
+   "inputs": {},
+   "prompt_file": "assets/prompts/fb78-2026-12-12/fb78-stills-prompts.md",
+   "mask": null,
+   "gates": "room-wheel gates: RND2 per combination, pasted test, shadow, grading, fidelity; manifest-wheels publish",
+   "depends_on": "Q32 and the room hero frame",
+   "priority": "P3",
+   "status": "blocked",
+   "blocked_on": "Q32 stills; per-room frames exist; fits only if curtain length matches (244/240 too short for the living room, 274 only)",
+   "agent": "D"
+  },
+  {
+   "id": "Q35",
+   "wave": 2,
+   "room": "various",
+   "style": "all",
+   "frame": "per room",
+   "what": "FB78 pouf wheel options in rooms: japandi living +2, mediterranean living +2, boho living +2, japandi kids +2, boho kids +2",
+   "model": "nano-banana-2 i2i 2K (room-wheel)",
+   "unit_credits": 400,
+   "qty": 10,
+   "credits": 4000,
+   "fallback_credits": 0,
+   "ledger_key": "fb78-pouf-<slot>-<n>-r1-20261215",
+   "room_budget": "fb78",
+   "inputs": {},
+   "prompt_file": "assets/prompts/fb78-2026-12-12/fb78-stills-prompts.md",
+   "mask": null,
+   "gates": "room-wheel gates: RND2 per combination, pasted test, shadow, grading, fidelity; manifest-wheels publish",
+   "depends_on": "Q33",
+   "priority": "P3",
+   "status": "blocked",
+   "blocked_on": "Q33 stills; slot is not yet in the tour for these rooms (gap 1 in the lead file)",
+   "agent": "D"
+  },
+  {
+   "id": "Q36",
    "wave": 3,
-   "room": "all",
-   "style": "all styles",
-   "frame": "rooms",
-   "what": "FB78: poufs as wheel options (placeholder)",
-   "model": "flux-2 still 320 + nano 400 in-room",
-   "unit_credits": 0,
+   "room": "various",
+   "style": "all",
+   "frame": "per room",
+   "what": "FB78 poufs for warm-modern (0 options), nordic (+2), modern-country living and kids (+2 each), japandi master (+2): about 11 edits x 400 (placeholder, not in totals)",
+   "model": "nano-banana-2",
+   "unit_credits": 400,
    "qty": 0,
    "credits": 0,
    "fallback_credits": 0,
    "ledger_key": "-",
-   "room_budget": "-",
+   "room_budget": "fb78",
    "inputs": {},
-   "prompt_file": "-",
+   "prompt_file": null,
    "mask": null,
-   "gates": "studio-stills + room-wheel gates",
-   "depends_on": "sourcing agent output",
+   "gates": "room-wheel gates: RND2 per combination, pasted test, shadow, grading, fidelity; manifest-wheels publish",
+   "depends_on": "sourcing",
    "priority": "P3",
    "status": "placeholder",
-   "blocked_on": "after sourcing",
-   "agent": "-",
-   "estimate_note": "unit price: still 320 + in-room edit 400 per option; quantity set after sourcing; not in totals"
+   "blocked_on": "after sourcing: a boucle or leather pouf from Israel/AE (CJ has none); AE needs re-auth",
+   "agent": "D",
+   "estimate_note": "about 11 edits = 4,400 + stills, quantity set after sourcing; not in totals"
   }
- ]
+ ],
+ "updated": "2026-12-12 (free prep round 2)",
+ "free_prep_done": {
+  "kids_clay": "assets/blockout/kids-2026-12-12",
+  "girl_from_boy": {
+   "nordic": {
+    "boy_vs_girl_px_diff": 1264631,
+    "band_px": 1264631,
+    "derived_vs_direct_outside_band_px": 0,
+    "derived_vs_direct_in_band_max": 0.0,
+    "in_band_mean": 0.0
+   },
+   "modern-country": {
+    "boy_vs_girl_px_diff": 0,
+    "band_px": 1075875,
+    "derived_vs_direct_outside_band_px": 0,
+    "derived_vs_direct_in_band_max": 0.0,
+    "in_band_mean": 0.0
+   }
+  },
+  "nordic_master_step0": "assets/prompts/nordic-house-2026-12-09/master/step0-cards-2026-12-12.json",
+  "crops": "scratch q/crops (nm-mb0-*), masks in repo"
+ }
 }
