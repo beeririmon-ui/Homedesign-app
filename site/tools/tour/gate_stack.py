@@ -45,10 +45,24 @@ def rgba(p):
     return np.asarray(Image.open(os.path.join(folder, p)).convert("RGBA"))
 
 
-rows = [x for x in m["layers"] if x.get("default", True) is not False and not x.get("retired")]
+# MOCK25 (M0-B, the Nordic kitchen): `--frame-id` keeps one frame's rows of a split manifest (`frame` on each row);
+# `--rows slot=product,...` is the default product of a slot whose rows are all default (M0-B's runners)
+fid = opt.get("--frame-id")
+pick = dict(kv.split("=", 1) for kv in opt.get("--rows", "").split(",") if kv)
+rows = [
+    x
+    for x in m["layers"]
+    if x.get("default", True) is not False
+    and not x.get("retired")
+    and (not fid or x.get("frame") == fid)
+    and (x["slot"] not in pick or x["product"] == pick[x["slot"]])
+]
 # MOCK24: a row without a shadow (M0-MC's rug and pendant) darkens nothing
 layers = [(x["slot"], L, rgb(x["shadow"]) if x.get("shadow") else np.full(L.shape[:2] + (3,), 255, np.uint8)) for x in rows for L in [rgba(x["layer"])]]
 # MOCK24: M0-MC's manifest names a light's file `light` and its lamp by `product`
+# MOCK25: a split manifest's lights sit under `lights`, without a frame: a light is the frame's whose row draws its lamp
+if "light" not in m:
+    m["light"] = [x for x in m["lights"] if not fid or x.get("frame") == fid or (not x.get("frame") and any(r["product"] == x.get("product") for r in rows))]
 lights = [((x.get("lamps") or [x.get("slot") or x.get("product")])[0], rgb(x.get("file") or x["light"])) for x in (m["light"] if isinstance(m["light"], list) else [m["light"]])]
 comp = compose(rgb(base_rel), layers, lights, skip=skip)
 truth = rgb(truth_rel)

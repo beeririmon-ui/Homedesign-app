@@ -5,7 +5,7 @@
  *     station — no rest, no stop in the middle, whatever the scroll does;
  *  2. a jump of three stations: the first leg's departure, the light, the final leg's tail, landing on the room
  *     (`?jump=chain` keeps the chained run);
- *  3. the style menu: every style; Nordic opens its gate (the magazine frame, then its other frames), boho its own,
+ *  3. the style menu: every style; Nordic opens its gate (the magazine frame, then its other frames), boho its own (MOCK25: its living room, M0-B),
  *     each change a designed transition of about 1.4 s; back to the tour, the room as it was left;
  *  4. a close-up always closes: every product of every frame, on a wide screen and on a phone, closed in turn by the X,
  *     Esc, the browser's back and a tap outside the product;
@@ -165,13 +165,12 @@ test.describe('MOCK13: smooth legs, the jump, the style menu, a close-up that al
     expect((await pane()).canvas).toBe('1');
     await expect(page.locator('.tour-spot').first()).toBeAttached();
     await shot(page, 'mock24-nordic-1280.png');
-    // boho has none yet: its magazine gate, no marks
+    // MOCK25 (FB68, FB53): boho has its own living room (M0-B) now: from the living room it opens on the canvas, its marks on
     const tB = await go('boho');
-    expect(await pane()).toMatchObject({ kind: 'frame', canvas: '0' });
-    expect((await pane()).src).toMatch(/tour\/styles\/boho\/A\.1920\.webp$/);
-    await expect(page.locator('.tour-look .look-item').first()).toBeVisible();
-    await expect(page.locator('.tour-spot').first()).toBeHidden();
-    await shot(page, 'mock13-boho-1280.png');
+    expect(await state(page)).toMatchObject({ style: 'boho', room: 'living-room--boho', gateRoom: null });
+    expect((await pane()).canvas).toBe('1');
+    await expect(page.locator('.tour-spot').first()).toBeAttached();
+    await shot(page, 'mock25-boho-1280.png');
     // MOCK20 (FB53): Japandi has its own living room (M0-J): from the living room it opens on the canvas, its marks on
     await go('japandi');
     expect(await state(page)).toMatchObject({ style: 'japandi', room: 'living-room--japandi', gateRoom: null });

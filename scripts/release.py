@@ -74,7 +74,8 @@ E2E_SPECS = ["e2e/mock13.spec.ts", "e2e/mock7.spec.ts", "e2e/pdp.spec.ts",  # FB
              "e2e/fb56.spec.ts",  # FB56: the chosen style holds through every way in and out of the tour
              "e2e/mock22.spec.ts",  # MOCK22 (FB59): the Japandi kitchen in the tour, and FB59's sale states
              "e2e/mock23.spec.ts",  # MOCK23: the share bug hunt's SB1-SB3 (PR1, FB59) and the phone's back in the Artifact
-             "e2e/mock24.spec.ts"]  # MOCK24: three living rooms in their styles, and the print wheel (FB67)
+             "e2e/mock24.spec.ts",  # MOCK24: three living rooms in their styles, and the print wheel (FB67)
+             "e2e/mock25.spec.ts"]  # MOCK25: the boho living room and the Nordic kitchen, runner wheels, holds, a kitchen print wheel
 KNOWN_FLAKES = [  # status/backlog-low.md: a failure here is reported as known, never as a pass or a block
     {"id": "MOCK11-L1", "file": "mock7.spec.ts", "title": re.compile(r"^FB20, the 3D wheel: the throw on a ring"),
      "why": "the reveal in the 3D wheel counts too few frames on a loaded machine (2026-11-27)"},

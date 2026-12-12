@@ -1,5 +1,5 @@
 {
-  "note": "MOCK22 (2026-12-09, FB59): the products the tour shows and does not sell now, by card, in every frame and style that shows them. Read by tools/make-tour-room.ts: `unsold` reads \"עוד לא במכירה\" (no price, no product page, FB56's one state); `soon` is FB43's placeholder (\"בקרוב, ממבחר החנויות השותפות\", no price, no cart, its /soon/ page), on that option only. The shop's record of a held card is not read, so a price row added later does not put it on sale by itself: a line comes back by deleting it (the coordinator, when the owner's condition is met). A line no frame shows stops the build (tools/make-tour-rooms.ts). MOCK23 (QA SB3): tools/build-catalog.ts reads it too: a held card is sold nowhere, no product page in any build. Prices are data/economics/products.json's and are not changed here. MOCK24 (2026-12-10): the M0-MED pot (FB57) and the M0-MC wall sconce pair (FB65).",
+  "note": "MOCK22 (2026-12-09, FB59): the products the tour shows and does not sell now, by card, in every frame and style that shows them. Read by tools/make-tour-room.ts: `unsold` reads \"עוד לא במכירה\" (no price, no product page, FB56's one state); `soon` is FB43's placeholder (\"בקרוב, ממבחר החנויות השותפות\", no price, no cart, its /soon/ page), on that option only. The shop's record of a held card is not read, so a price row added later does not put it on sale by itself: a line comes back by deleting it (the coordinator, when the owner's condition is met). A line no frame shows stops the build (tools/make-tour-rooms.ts). MOCK23 (QA SB3): tools/build-catalog.ts reads it too: a held card is sold nowhere, no product page in any build. Prices are data/economics/products.json's and are not changed here. MOCK24 (2026-12-10): the M0-MED pot (FB57) and the M0-MC wall sconce pair (FB65). MOCK25 (2026-12-11): the Nordic kitchen (D1-N, D2-N) and the boho living room (M0-B) show the FB72 lamps: their `pending_room` is removed (the pleated pendant's country kitchen waits too; the pendant is shown in D1-N).",
   "cards": {
     "pendant-cj-scalloped-pleated-bell": {
       "state": "unsold",
@@ -44,20 +44,17 @@
     "dining-pendant-aliexpress-pleated-cone-shade-41": {
       "state": "unsold",
       "decision": "FB72",
-      "why": "swap pending (FB72): a lamp without CE and ת\"י 20 is not for sale; to be replaced with a certified alternative",
-      "pending_room": "dining-room: the Nordic and country kitchens (next batch)"
+      "why": "swap pending (FB72): a lamp without CE and ת\"י 20 is not for sale; to be replaced with a certified alternative"
     },
     "bedside-sconces-cj-linen-wave-flush": {
       "state": "unsold",
       "decision": "FB72",
-      "why": "swap pending (FB72): a lamp without CE and ת\"י 20 is not for sale; to be replaced with a certified alternative",
-      "pending_room": "dining-room: the Nordic kitchen (next batch)"
+      "why": "swap pending (FB72): a lamp without CE and ת\"י 20 is not for sale; to be replaced with a certified alternative"
     },
     "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640": {
       "state": "unsold",
       "decision": "FB72",
-      "why": "swap pending (FB72): a lamp without CE and ת\"י 20 is not for sale; to be replaced with a certified alternative",
-      "pending_room": "living-room: boho M0-B (next batch)"
+      "why": "swap pending (FB72): a lamp without CE and ת\"י 20 is not for sale; to be replaced with a certified alternative"
     },
     "pendant-aliexpress-dense-woven-rattan-dome-pendant": {
       "state": "unsold",

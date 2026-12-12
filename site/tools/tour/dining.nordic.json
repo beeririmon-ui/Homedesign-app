@@ -1,0 +1,96 @@
+{
+  "style": "nordic",
+  "name_he": "מטבח",
+  "group": "dining",
+  "layers": "assets/renders/dining/nordic/dn-2026-12-09",
+  "manifest": "layers/manifest.json",
+  "canvas": [
+    2720,
+    1530
+  ],
+  "gate": {
+    "kind": "stack",
+    "module": "site/tools/tour/compose_stack.py",
+    "func": "compose",
+    "max": 12
+  },
+  "plan": "docs/house-plan.json",
+  "camera_from_manifest": true,
+  "plan_depth": false,
+  "room_plan": "kitchen-dining",
+  "styles": false,
+  "slots_file": "data/slots/dining-room.json",
+  "light_pages": "lossy",
+  "names": "slot-when-provisional",
+  "note": "MOCK25 (2026-12-11, FB71: the owner's approval 3 on the Nordic kitchen, fix3, \"all for sale\"): assets/renders/dining/nordic/dn-2026-12-09, layers/manifest.json (the fix3 layers and bases), read through the split-manifest adapter of tools/make-tour-room.ts: one frame of it by its rows' `frame` (`frame_id`), its lights under `lights` (a light is the frame's whose row draws its lamp), no shadow rows (baked in the base), the config's canvas. The gate (`stack`): compose_stack.py `compose` against the folder's default frame at 1920, within 12 on a few hundred channel values of 6.2 million (the folder's own downscale and rounding; mean under 0.0003). The camera is the brief's (briefs/scene-nordic-dining-2026-12-09.md: PD (2.80, 3.80, 1.10), 24 mm, u0 0.52, v0 0.43), not registered in the house plan; depths are estimates for the zoom. Holds (tools/tour/holds.json): the pleated pendant and the linen-wave sconce (FB72); the rugs are FB43's \"בקרוב\". D1-N, the dining view, the room's rest frame (D2-N is tools/tour/dining-d2.nordic.json). The runner's three colours are the row's `options` (linen the default, light grey, white: the card's 40x140 SKUs by `variants`).",
+  "room": "dining",
+  "frame_he": "פינת האוכל",
+  "frame_id": "D1N",
+  "variants": {
+    "table-runner-aliexpress-french-linen-stonewash-40x140": "table-runner-aliexpress-french-linen-stonewash-40x140-linen"
+  },
+  "truth": "default-frame-d1n-fix3.png",
+  "plate": "base-D1N-fix3.png",
+  "still": "default-frame-d1n-fix3.png",
+  "camera": "D1-N",
+  "camera_def": {
+    "loc": [
+      2.8,
+      3.8,
+      1.1
+    ],
+    "lens": 24,
+    "u0": 0.52,
+    "v0": 0.43,
+    "yaw": -56
+  },
+  "pin": "tools/tour/dining.nordic.pin.json",
+  "sample": "table-runner",
+  "wheels": [
+    "table-runner"
+  ],
+  "slots": {
+    "curtains": {
+      "card": "curtains-aliexpress-linen-blend-s-fold-180502",
+      "kind": "wall",
+      "depth_m": 3.6,
+      "name_he": "וילון"
+    },
+    "dining-rug": {
+      "card": null,
+      "kind": "floor",
+      "depth_m": 1.6,
+      "name_he": "שטיח",
+      "sale": "soon",
+      "sale_he": "בקרוב",
+      "sale_why_he": "ממבחר החנויות השותפות"
+    },
+    "bench-pad": {
+      "card": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5",
+      "kind": "surface",
+      "depth_m": 2.23
+    },
+    "table-runner": {
+      "card": "table-runner-aliexpress-french-linen-stonewash-40x140",
+      "kind": "surface",
+      "depth_m": 2.7
+    },
+    "centerpiece-vase": {
+      "card": "centerpiece-vase-cj-matte-frosted-tapered-28",
+      "kind": "surface",
+      "depth_m": 2.72
+    },
+    "candle-holders": {
+      "card": "candle-holders-aliexpress-matte-black-iron-pillar-set2",
+      "kind": "surface",
+      "depth_m": 2.42,
+      "name_he": "פמוטים (זוג)"
+    },
+    "dining-pendant": {
+      "card": "dining-pendant-aliexpress-pleated-cone-shade-41",
+      "kind": "hang",
+      "depth_m": 2.69,
+      "name_he": "מנורה תלויה מעל השולחן"
+    }
+  }
+}

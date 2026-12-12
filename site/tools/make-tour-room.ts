@@ -202,6 +202,13 @@ type Cfg = {
    *  under the room's light (`mat`: the mat round the window; `self`: the blank paper), `size`: the SKU's size of each
    *  print, `options`: the master-designer's picks (docs/proposals/fb67-print-wheels-picks-2026-12-09.md) with a price
    *  row, one design a panel. The page draws the option's artwork into the quads (homography, WebGL), times the light */
+  /** MOCK25: the camera of a split manifest that names none, from its brief (`camera_from_manifest` reads it) */
+  camera_def?: { loc: [number, number, number]; yaw: number; lens?: number; u0: number; v0: number };
+  /** MOCK25: the canvas of a split manifest that names none (M0-B, the Nordic kitchen: the plate's size) */
+  canvas?: [number, number];
+  /** MOCK25 (M0-B): a manifest slot whose rows are all default (the runners): its default product; the others are its
+   *  wheel */
+  wheel_rows?: Record<string, string>;
   print_wheel?: {
     slot: string;
     size: string;
@@ -264,6 +271,39 @@ const m: Manifest = c.manifest_frame
 // MOCK24 (M0-MC): a manifest that names a light's file `light`, its lamp by `product` and its blend with the mask
 // ("screen x (1 - every alpha)"), and rows without a shadow (the rug placeholder, the pendant): read as the others
 const NO_SHADOW = 'virtual/no-shadow.png';
+// MOCK25 (FB68, FB71): the split manifests of M0-B and the Nordic kitchen (D1N / D2N) name no canvas, frame box or
+// compose; their lights sit under `lights`, a light names no frame (it is the frame of the row that draws its lamp), a
+// runner's other colours are a row's `options` (`{ <colour>: <layer> }`, `default_option` the row's own), and a slot's
+// several rows may all be default (M0-B's three runners): `wheel_rows` names the default product of such a slot, and
+// its other rows are that slot's wheel. The canvas is the config's (`canvas`), the frame box the whole canvas, and the
+// compose the stack's (shadow multiply, layer over, lights screen times (1 - every alpha): compose_stack.py)
+const splitFormat = !('light' in mAll) && Array.isArray((mAll as { lights?: unknown }).lights);
+if (splitFormat) {
+  const ls = (mAll as unknown as { lights: (Light & { light?: string; product?: string; frame?: string })[] }).lights;
+  m.light = ls.flatMap((x) => {
+    if (x.frame || !c.frame_id) return [x];
+    // a light without a frame is the frame's whose row draws its lamp; another frame's lamp is not this frame's
+    return m.layers.some((l) => l.product === x.product && l.frame === c.frame_id) ? [{ ...x, frame: c.frame_id }] : [];
+  });
+  if (!m.canvas) m.canvas = c.canvas ?? fail(`${c.manifest} names no canvas: the config's \`canvas\` gives it`);
+  m.frame_box ??= [0, 0, m.canvas[0], m.canvas[1]];
+  m.compose ??= 'per row in z order: shadow (multiply), then the layer (straight alpha); lights (screen, z 90) times (1 - every alpha)';
+  m.id ??= basename(c.manifest, '.json');
+  const more: MLayer[] = [];
+  for (const l of m.layers as (MLayer & { options?: Record<string, string>; default_option?: string })[]) {
+    if (!l.options) continue;
+    const def = l.default_option ?? fail(`${c.manifest}: ${l.slot} has options and no default_option`);
+    if (!(def in l.options)) fail(`${c.manifest}: ${l.slot}'s default_option ${def} is not among its options`);
+    for (const [k, f] of Object.entries(l.options))
+      if (k !== def) more.push({ slot: l.slot, product: `${l.product}-${k}`, z: l.z, layer: f, shadow: l.shadow, frame: l.frame, default: false });
+  }
+  m.layers.push(...more);
+}
+for (const [slot, product] of Object.entries(c.wheel_rows ?? {})) {
+  const rows = m.layers.filter((l) => l.slot === slot && (!c.frame_id || l.frame === c.frame_id));
+  if (!rows.some((l) => l.product === product)) fail(`wheel_rows: ${c.manifest} has no ${slot} row of ${product}`);
+  for (const l of rows) if (l.product !== product) l.default = false;
+}
 for (const x of (Array.isArray(m.light) ? m.light : [m.light]) as (Light & { light?: string })[]) {
   if (!x.file && x.light) x.file = x.light;
   if (/^screen x \(1 - every alpha\)$/.test(x.blend)) x.blend = 'screen';
@@ -744,6 +784,9 @@ let gateNote = '';
         PLATE,
         // MOCK22: one frame of a manifest that nests its frames
         ...(c.manifest_frame ? ['--frame', c.manifest_frame] : []),
+        // MOCK25: a split manifest's frame (its rows' `frame`) and the default rows of `wheel_rows`
+        ...(splitFormat && c.frame_id ? ['--frame-id', c.frame_id] : []),
+        ...(c.wheel_rows ? ['--rows', Object.entries(c.wheel_rows).map(([s, p]) => `${s}=${p}`).join(',')] : []),
       ];
       const out = execFileSync('python3.12', ['-I', '-B', ...args, ...(skip.length ? ['--skip', skip.join(',')] : [])], { encoding: 'utf8' });
       const g = JSON.parse(out) as { max: number; differing: number; size: [number, number] };
@@ -882,7 +925,8 @@ const shellKey = c.shell ?? c.room_plan;
 const shell = plan.style_shells_1_3_1?.[c.style]?.[shellKey];
 const shellCam = shell?.cameras?.[c.camera] as Camera | undefined;
 // MOCK24: M0-MC's manifest names its camera's place `position` and its lens `lens_mm` (the clay's names)
-const mc0 = c.camera_from_manifest ? ((m.camera ?? fail(`${c.manifest} has no camera`)) as NonNullable<Manifest['camera']> & { position?: [number, number, number]; lens_mm?: number }) : null;
+// MOCK25: a split manifest without a camera (M0-B, the Nordic kitchen): the brief's camera, in the config (`camera_def`)
+const mc0 = c.camera_from_manifest ? ((m.camera ?? c.camera_def ?? fail(`${c.manifest} has no camera`)) as NonNullable<Manifest['camera']> & { position?: [number, number, number]; lens_mm?: number }) : null;
 const mc = mc0 ? { ...mc0, loc: mc0.loc ?? mc0.position ?? fail(`${c.manifest}: a camera without a place`), lens: mc0.lens ?? mc0.lens_mm } : null;
 const cam: Camera = mc
   ? { id: c.camera, loc: mc.loc, yaw_deg_left: mc.yaw, u0: mc.u0, v0: mc.v0 }
@@ -1246,7 +1290,14 @@ const itemOf = (cardId: string, product: string): ItemOpt | null => {
   for (const a of o.axes ?? []) {
     const hit = a.values.map((v) => v.id).filter((v) => inName(name, v));
     const most = Math.max(0, ...hit.map((v) => words(v).length));
-    const best = hit.filter((v) => words(v).length === most);
+    let best = hit.filter((v) => words(v).length === most);
+    // MOCK25: a tie between a word of the card's own id and one of the option's suffix (`…-french-linen-…-40x140-white`:
+    // linen and white; `…-40x140-…-40x180`) is the suffix's: the option's words are the ones after the card's id
+    if (best.length > 1 && product.startsWith(`${cardId}-`)) {
+      const suffix = new Set(words(product.slice(cardId.length + 1)));
+      const own = best.filter((v) => inName(suffix, v));
+      if (own.length === 1) best = own;
+    }
     const v = best.length === 1 ? best[0] : home?.values[a.id];
     if (v) values[a.id] = v;
   }
