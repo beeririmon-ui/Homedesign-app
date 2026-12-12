@@ -4,8 +4,8 @@
  *
  *  1. the boho living room (M0-B, FB68) and the Nordic kitchen (D1-N and D2-N, FB71) open in their own style; each
  *     runner is a wheel of three (M0-B: macramé, coffee-stripe crochet, caramel linen; D1-N: linen, light grey, white),
- *     every option at its own price; the FB72 lamps are shown and held (tools/tour/holds.json: no `pending_room` left
- *     for them), and the Nordic canisters are for sale (FB71);
+ *     every option at its own price; the FB72 lamps are for sale since FB77 (2026-12-12: no hold in
+ *     tools/tour/holds.json), and the Nordic canisters are for sale (FB71);
  *  2. a runner swap in each room changes what the room draws;
  *  3. the print wheel (FB67) in the Nordic kitchen's D2-N: the shelf frame's mat window takes the second option's print.
  */
@@ -90,7 +90,7 @@ async function swapToSecond(page: Page, room: string, id: string, opts: Opt[]) {
 test.describe('MOCK25: the boho living room and the Nordic kitchen in their styles, their runner wheels, holds and prints', () => {
   test.describe.configure({ timeout: 420_000 });
 
-  test('M0-B, D1-N and D2-N: their own style, the runner wheels of three, the FB72 holds, the canisters for sale', async ({ browser }) => {
+  test('M0-B, D1-N and D2-N: their own style, the runner wheels of three, the FB72 lamps on sale (FB77), the canisters for sale', async ({ browser }) => {
     for (const [room, style] of Object.entries(ROOMS)) {
       const f = styleFrames[room]!;
       expect(f, room).toBeTruthy();
@@ -110,12 +110,11 @@ test.describe('MOCK25: the boho living room and the Nordic kitchen in their styl
     expect(nordic.map((o) => o.variant?.replace('table-runner-aliexpress-french-linen-stonewash-40x140-', ''))).toEqual(['linen', 'light-grey', 'white']);
     for (const o of [...boho, ...nordic]) expect([o.price_agorot! > 0, o.available], o.variant).toEqual([true, true]);
     for (const room of ['living-room--boho', 'dining--nordic']) expect(styleFrames[room]!.wheels, room).toContain('table-runner');
-    // FB72: the lamps are shown here, held, and their holds wait for no other frame
+    // FB77 (2026-12-12, ends FB72): the lamps without a declared CE are for sale: no hold, each at its shop price
     for (const [card, [room, id]] of Object.entries(FB72)) {
-      expect(holds[card], card).toMatchObject({ state: 'unsold' });
-      expect(holds[card]!.pending_room, card).toBeUndefined();
+      expect(holds[card], card).toBeUndefined();
       const o = slot(styleFrames[room]!, id).options;
-      expect(o.map((x) => [x.card_id, x.product_id, x.price_agorot, x.available]), card).toEqual([[card, null, null, false]]);
+      expect(o.map((x) => [x.card_id, !!x.product_id, x.price_agorot! > 0, x.available]), card).toEqual([[card, true, true, true]]);
     }
     // FB71: the canisters are for sale
     const can = slot(styleFrames['dining-d2--nordic']!, 'canisters').options[0]!;
