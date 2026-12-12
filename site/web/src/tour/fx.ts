@@ -100,12 +100,23 @@ export function doorPush(e: TourEngine): void {
 }
 
 // ---------- the reveal ----------
-export async function reveal(e: TourEngine, ui: Ui, kind: Reveal, short = false): Promise<void> {
+/**
+ * FB80 (2026-12-12): `present`, the room is on screen with its products already (it landed under a clip: a leg, a
+ * jump's tail, a style's gate): the plane of light passes over them and lights each one's outline, its ring and its
+ * label as it reaches it; nothing goes and comes back. Otherwise the room is empty (its unlit plate) and each product
+ * takes form as the plane passes.
+ */
+export async function reveal(e: TourEngine, ui: Ui, kind: Reveal, short = false, present = false): Promise<void> {
   await e.products();
   if (e.reduce) {
-    await e.between('reveal-fade', FADE, everything(e));
+    if (!present) await e.between('reveal-fade', FADE, everything(e));
     e.mask();
     ui.count(tour.slots.length, true);
+    return;
+  }
+  if (present) {
+    e.mask();
+    await revealScan(e, ui, short ? 1000 : 1600, short ? 400 : 600, true);
     return;
   }
   if (kind === 'c') return revealDim(e, ui);
@@ -156,7 +167,7 @@ function revealBurst(e: TourEngine, ui: Ui): Promise<void> {
 }
 
 /** B, the recommended one: a plane of light goes into the room's depth, and each product takes form as it passes */
-function revealScan(e: TourEngine, ui: Ui, scan: number, settle: number): Promise<void> {
+function revealScan(e: TourEngine, ui: Ui, scan: number, settle: number, present = false): Promise<void> {
   const total = scan + settle;
   const IN = 320;
   // MOCK20 (M0J-L12): a slot that enters with another takes form with it (its lead's depth)
@@ -180,7 +191,8 @@ function revealScan(e: TourEngine, ui: Ui, scan: number, settle: number): Promis
           ui.label(s, true);
           ui.count(++seen);
         });
-        if (was.get(s.id) === p + 2 * q) continue;
+        // FB80: over products already in the room, the plane only lights them (no pose: nothing fades out first)
+        if (present || was.get(s.id) === p + 2 * q) continue;
         was.set(s.id, p + 2 * q);
         if (p >= 1 && q >= 1) e.settle(s.id, true);
         else if (p > 0) e.pose(s.id, [{ a: p, s: q }]);

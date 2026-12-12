@@ -209,6 +209,9 @@ type Cfg = {
   /** MOCK25 (M0-B): a manifest slot whose rows are all default (the runners): its default product; the others are its
    *  wheel */
   wheel_rows?: Record<string, string>;
+  /** MOCK27 (FB79, the zoom rule): the frame's areas of small products, a chip each that zooms the room to them
+   *  (web/src/tour/zoom-areas.ts; the rule's test: shared/test or web tests, every small product in an area) */
+  zoom_areas?: { id: string; label_he: string; slots: string[] }[];
   print_wheel?: {
     slot: string;
     size: string;
@@ -1816,6 +1819,82 @@ const namedSku = (p: Shop | undefined, product: string, card: string | null): No
   const v = sku ? (p.variants_full ?? []).find((x) => x.supplier_sku === sku && x.active && !x.set_part && !x.sale_excluded) : undefined;
   return v && v.retail_agorot ? v : null;
 };
+/**
+ * MOCK27 (FB78, "למה לכל הכריות אין מחירים"): a set of the room's cushions and its throw (`set-<K>`, a slot without a
+ * card) is priced as the sum of its parts: the designer's picks of the slot (data/selections/<room>.<style>.json, its
+ * `picks`: set K's `items`, "<card> <its option in words>"), each part at its own SKU's price as the shop sells it (the
+ * same path as any option's: tools/build-catalog.ts through data/economics/products.json). A part the shop cannot price
+ * leaves the set without a price (never a guess), and the build says which.
+ */
+type SetPart = { product_id: string; card_id: string; sku: string | null; variant_id: string | null; name_he: string; price_agorot: number; price_provisional: boolean; available: boolean };
+const setSaid: string[] = [];
+const selectionOf = (() => {
+  const f = repoPath(`data/selections/${c.room}.${c.style}.json`);
+  if (!existsSync(f)) return null;
+  return read<{ slots?: Record<string, { picks?: { set_id?: string; items?: string[] }[] }> }>(f);
+})();
+/** a part's SKU by the pick's words ("Oatmeal 50x50", "Flax throw 150x200"): the shop's SKU whose option words they name
+ *  most (a word names an option word it begins: "flax" for flax-brown, "50" for 50x50); none named, the card's in the
+ *  room; a tie of SKUs at different prices is no answer ('ambiguous': the set stays without a price) */
+const partSku = (p: Shop, cardId: string, said: string): NonNullable<Shop['variants_full']>[number] | null | 'ambiguous' => {
+  const home = namedSku(p, cardId, cardId);
+  const ws = words(said.replace(/\(.*?\)/g, ' ')).filter((w) => !['throw', 'pair', 'colour', 'color', 'the'].includes(w));
+  const all = (p.variants_full ?? []).filter((v) => v.active && !v.set_part && !v.sale_excluded && v.retail_agorot);
+  if (!ws.length || !all.length) return home;
+  const vwOf = (v: (typeof all)[number]) => words(v.id.split(':').slice(1).join(' '));
+  // a word of the pick names an option word: itself, or a size it squares ("50": 50x50), 2; a word it begins, 1
+  const hitOf = (w: string, x: string) => (x === w || x === `${w}x${w}` ? 2 : x.startsWith(w) ? 1 : 0);
+  const named = (v: (typeof all)[number]) => ws.filter((w) => vwOf(v).some((x) => hitOf(w, x) > 0)).length;
+  const score = (v: (typeof all)[number]) => ws.reduce((a, w) => a + Math.max(0, ...vwOf(v).map((x) => hitOf(w, x))), 0);
+  // a pick whose words the listing does not all name (a colour it calls otherwise) is the card's own SKU in the room
+  if (!all.some((v) => named(v) === ws.length)) return home;
+  const full = all.filter((v) => named(v) === ws.length);
+  const best = Math.max(...full.map(score));
+  let top = full.filter((v) => score(v) === best);
+  if (home && top.some((v) => v.id === home.id)) return home;
+  // what the pick does not say (a size, a cover or a filled cushion) is the card's own SKU's; then the fewest words more
+  const hw = home ? vwOf(home) : [];
+  const extra = (v: (typeof all)[number]) => vwOf(v).filter((x) => !hw.includes(x) && !ws.some((w) => hitOf(w, x) > 0)).length;
+  const near = (v: (typeof all)[number]) => vwOf(v).filter((x) => hw.includes(x)).length;
+  const mostNear = Math.max(...top.map(near));
+  top = top.filter((v) => near(v) === mostNear);
+  const fewest = Math.min(...top.map(extra));
+  top = top.filter((v) => extra(v) === fewest);
+  return new Set(top.map((v) => v.retail_agorot)).size === 1 ? top[0]! : 'ambiguous';
+};
+const setParts = (slot: string, product: string): { parts: SetPart[]; missing: string[] } | null => {
+  const m = /^set-([A-Za-z0-9]+)$/.exec(product);
+  if (!m) return null;
+  const pick = selectionOf?.slots?.[c.slots[slot]!.of ?? slot]?.picks?.find((x) => x.set_id === m[1]);
+  if (!pick?.items?.length) return null;
+  const parts: SetPart[] = [];
+  const missing: string[] = [];
+  for (const item of pick.items) {
+    const [cardId, ...rest] = item.trim().split(/\s+/);
+    const hold = holds[cardId!] ?? holds[rootOf(cardId!)];
+    const p = hold ? undefined : shop.get(cardId!);
+    if (!p || !p.price_agorot) {
+      missing.push(`${cardId}${hold ? ' (held)' : p ? ' (no price)' : ' (no shop record)'}`);
+      continue;
+    }
+    const sku = partSku(p, cardId!, rest.join(' '));
+    if (sku === 'ambiguous') {
+      missing.push(`${cardId} (its option "${rest.join(' ')}" names no one SKU of the shop)`);
+      continue;
+    }
+    parts.push({
+      product_id: p.id,
+      card_id: cardId!,
+      sku: sku?.supplier_sku ?? null,
+      variant_id: sku?.id ?? null,
+      name_he: p.name_he,
+      price_agorot: sku?.retail_agorot ?? p.price_agorot,
+      price_provisional: sku?.price_provisional ?? p.price_provisional,
+      available: p.availability.status === 'available',
+    });
+  }
+  return { parts, missing };
+};
 const option = (slot: string, n: number, product: string, card: string | null) => {
   // MOCK22 (FB59): a card the tour holds (tools/tour/holds.json) is shown and not sold: the shop's record is not read
   const hold = card ? (holds[card] ?? holds[rootOf(card)]) : undefined;
@@ -1825,6 +1904,10 @@ const option = (slot: string, n: number, product: string, card: string | null) =
   // MOCK6, the safety rule: a product shown and not sold here (or waiting for its standard) has no price and no cart
   const held = !!c.slots[slot]!.sale || !!hold;
   const key = `${slot}:${n}`;
+  // MOCK27 (FB78): a set of the room's is the sum of its parts, every part priced, or no price at all
+  const set = !card ? setParts(slot, product) : null;
+  if (set?.missing.length) setSaid.push(`${slot} ${product}: ${set.missing.join(', ')}`);
+  const setOk = !!set && !set.missing.length && !held && set.parts.length > 0;
   const a = built.alpha[key]!;
   const st = built.studio.at[key];
   return {
@@ -1839,15 +1922,17 @@ const option = (slot: string, n: number, product: string, card: string | null) =
     card_id: card,
     name_he:
       c.option_names_he?.[product] ?? (p ? (c.names === 'slot-when-provisional' && p.name_provisional ? slotName(slot) : shopName(p, product, card!)) : null),
-    price_agorot: held ? null : (sku?.retail_agorot ?? p?.price_agorot ?? null),
-    price_provisional: held ? false : (sku?.price_provisional ?? p?.price_provisional ?? false),
-    available: !held && !!p && p.availability.status === 'available',
+    price_agorot: setOk ? set!.parts.reduce((a, x) => a + x.price_agorot, 0) : held ? null : (sku?.retail_agorot ?? p?.price_agorot ?? null),
+    price_provisional: setOk ? set!.parts.some((x) => x.price_provisional) : held ? false : (sku?.price_provisional ?? p?.price_provisional ?? false),
+    available: setOk ? set!.parts.every((x) => x.available) : !held && !!p && p.availability.status === 'available',
+    // MOCK27 (FB78): the set's parts, each its own product (the close-up lists them, each with its page)
+    ...(setOk ? { parts: set!.parts } : {}),
     // MOCK22 (FB59, FB43): a card held as the studio's placeholder ("בקרוב"): this option's own line, its /soon/ page
     ...(hold?.state === 'soon' ? { sale: { state: 'soon' as const, label_he: 'בקרוב', why_he: 'ממבחר החנויות השותפות' } } : {}),
     dims_he: p ? dimsHe(p.dimensions_cm, c.slots[slot]!.kind) : null,
     // MOCK13.2: a candle cup sold empty, a diffuser sold without reeds or oil: the close-up says it beside the price
     ...(p && card && contentsHe[card] ? { contents_he: contentsHe[card] } : {}),
-    set: false,
+    set: setOk,
     // MOCK8 (FB20): the option's studio picture (the product as sold), on the room's studio sheets; MOCK12 (FB29): every
     // product's, not the wheel's only. A print whose rights are not confirmed keeps its close-up in the preview (PR1)
     ...(st
@@ -2122,6 +2207,11 @@ const data = {
   // ×1 only: no zoom in a frame that shows a print whose rights are unclear
   zoom: x1.size ? false : c.zoom !== false,
   avoid,
+  // MOCK27 (FB79): the zoom areas, by their slots (each slot named must be the frame's)
+  zoom_areas: (c.zoom_areas ?? []).map((a) => {
+    for (const id of a.slots) if (!slots.some((s) => s.id === id)) fail(`zoom_areas ${a.id}: no slot ${id} in the frame`);
+    return a;
+  }),
   x1: [...x1],
   rights,
   atlas: Object.fromEntries(
@@ -2214,6 +2304,7 @@ console.log(
     `(atlas pages ${data.atlas[lo]!.product.length}+${data.atlas[lo]!.shadow.length}); ${unsold.length} not priced by the shop yet (${unsold.join(', ')}); ` +
     `held for safety: ${held.join(', ') || 'none'}; held by tools/tour/holds.json: ${[...holdsApplied].map((k) => `${k} (${holds[k]!.state})`).join(', ') || 'none'}; wheels: ${WHEELS.map((id) => `${id} (${wheelOpts.get(id)!.length})`).join(', ') || 'none'}` +
     `${printWheel ? `; print wheel (FB67): ${printWheel.slot} (${printWheel.options.length})` : ''}${printSaid.length ? `; print options left out: ${printSaid.join(', ')}` : ''}` +
+    `${setSaid.length ? `; sets without a price (FB78, a part the shop cannot price): ${setSaid.join('; ')}` : ''}` +
     `${wheelFiles.length ? ` from ${wheelFiles.join(' + ')}` : ''}; ` +
     `outside the room (FB29): ${shownList.filter((s) => studioOf.get(s.key)).length} studio, ${shownList.filter((s) => !studioOf.get(s.key) && !built.cut[s.key]).length} cut clean, ` +
     `${shownList.filter((s) => !studioOf.get(s.key) && built.cut[s.key]).length} by name (cut by the room: ${

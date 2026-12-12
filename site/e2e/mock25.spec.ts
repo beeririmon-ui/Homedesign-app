@@ -96,7 +96,7 @@ test.describe('MOCK25: the boho living room and the Nordic kitchen in their styl
       expect(f, room).toBeTruthy();
       expect(f.style).toBe(style);
       // FB56: nothing without the shop's price is sold
-      for (const s of f.slots) for (const o of s.options) if (!o.price_agorot || !o.product_id) expect(o.available, `${room} ${s.id} ${o.position}`).toBe(false);
+      for (const s of f.slots) for (const o of s.options) if ((!o.price_agorot || !o.product_id) && !(o as { parts?: unknown[] }).parts?.length) expect(o.available, `${room} ${s.id} ${o.position}`).toBe(false);
     }
     // the runner wheels: three options, each its own card's SKU at its own price
     const boho = slot(styleFrames['living-room--boho']!, 'table-runner').options;

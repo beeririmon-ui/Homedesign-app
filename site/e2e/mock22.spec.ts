@@ -170,7 +170,7 @@ test.describe('MOCK22: the Japandi kitchen in the tour (FB59) and FB59’s sale 
       expect(f.slots.map((s) => s.id)).not.toContain('paper-towel-holder');
       // FB43, FB56: nothing without the shop's price is sold
       for (const s of f.slots)
-        for (const o of s.options) if (!o.price_agorot || !o.product_id) expect(o.available, `${f.room} ${s.id} ${o.position}`).toBe(false);
+        for (const o of s.options) if ((!o.price_agorot || !o.product_id) && !(o as { parts?: unknown[] }).parts?.length) expect(o.available, `${f.room} ${s.id} ${o.position}`).toBe(false);
     }
     const vase = slot(d1, 'centerpiece-vase').options;
     expect(vase.map((o) => o.card_id)).toEqual(['vase-cj-white-plum-hand-thrown', 'vase-cj-matte-frosted-tapered-28', 'vase-cj-coarse-sand-white-tall']);

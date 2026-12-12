@@ -97,6 +97,9 @@ export type TourOption = {
    *  each panel's place [x, y, w, h] px, and the SKU of each print. The room draws each panel into its quad (the slot's
    *  `print`); the wheel shows the file itself (`studio`) */
   print?: { src: string; w: number; h: number; panels: [number, number, number, number][]; skus: string[] };
+  /** MOCK27 (FB78): a set of the room's (cushions and a throw): its parts, each its own product at its own SKU's price;
+   *  the option's price is their sum (tools/make-tour-room.ts setParts) */
+  parts?: { product_id: string; card_id: string; sku: string | null; variant_id?: string | null; name_he: string; price_agorot: number; price_provisional: boolean; available: boolean }[];
 };
 /** MOCK24 (FB67): a print wheel's geometry and light (tools/make-tour-room.ts `print_wheel`): per panel its quad (canvas
  *  uv: TL, TR, BR, BL) and the inverse homography (row-major 3×3) from canvas uv to the print's own uv, and the light on
@@ -218,6 +221,8 @@ export type TourData = {
   still?: { src: string; w: number };
   /** MOCK20 (PR1): the products for sale without the `public: false` slots (the preview and share builds) */
   for_sale_public?: number;
+  /** MOCK27 (FB79, the zoom rule): the frame's areas of small products, a chip each (tour/zoom-areas.ts) */
+  zoom_areas?: { id: string; label_he: string; slots: string[] }[];
 };
 
 /** MOCK5: a frame of the tour (a file name); the frames of a room are `FRAMES[group]` */

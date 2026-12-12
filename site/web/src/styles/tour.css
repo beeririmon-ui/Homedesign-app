@@ -109,6 +109,53 @@ section.stage.tour {
   opacity: 1;
 }
 /* the rubber of a pinch or a drag past the limits springs back; while the finger is down the picture follows it */
+/* MOCK27 (FB79, the zoom rule): the zoom areas' chips, low on the window's start edge: a dark pill with white type
+   (AA over any wall: 12.6 : 1 on its own ground), 44 px tall, shown at rest only */
+.tour-areas {
+  position: absolute;
+  inset-inline-start: var(--s-2);
+  bottom: var(--s-2);
+  z-index: 4;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--s-1);
+  max-width: calc(100% - 2 * var(--s-2));
+  overflow-x: auto;
+  scrollbar-width: none;
+  opacity: 0;
+  transition: opacity var(--tour-fb) var(--tour-leave);
+  pointer-events: none;
+}
+.tour-areas[data-on] {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--tour-ui) var(--tour-appear);
+}
+.tour[data-close] .tour-areas,
+.tour.moving .tour-areas {
+  opacity: 0;
+  pointer-events: none;
+}
+.tour-area {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 var(--s-3);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 22px;
+  background: rgb(28 24 20 / 0.78);
+  color: #fff;
+  font: 600 14px/1 var(--f-text);
+  white-space: nowrap;
+  flex: none;
+  cursor: pointer;
+}
+.tour-area:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.tour-area:disabled {
+  cursor: default;
+}
 .tour-win.spring .room-canvas {
   transition:
     opacity var(--tour-fb) linear,

@@ -134,6 +134,13 @@ declare global {
       gate?: number;
       /** MOCK20 (FB53): the house's room the visitor is at in a style's gate (a room it has not built); null on a frame */
       gateRoom?: string | null;
+      /** FB80: every room the glow opened (the reveal's plane of light, on each entry to a room), in order; `present`:
+       *  over products already there (a room landed under a clip), else from the empty room */
+      opened?: { room: string; style: string; present: boolean; via: string }[];
+      /** FB79: the zoom area zoomed to last */
+      area?: string;
+      /** FB79: the last edge swipe */
+      swipe?: { dir: 'next' | 'prev'; to: string | null; by: 'pointer' | 'wheel' };
       trip?: {
         to: string;
         kind: 'ahead' | 'back' | 'jump';
@@ -153,7 +160,7 @@ declare global {
       enter(e: TourEngineT): Promise<void>;
       leave(e: TourEngineT, d: { cx: number; cy: number; hw: number; hh: number; r: number }): Promise<void>;
       doorPush(e: TourEngineT): void;
-      reveal(e: TourEngineT, ui: TourUi, kind: 'a' | 'b' | 'c', short?: boolean): Promise<void>;
+      reveal(e: TourEngineT, ui: TourUi, kind: 'a' | 'b' | 'c', short?: boolean, present?: boolean): Promise<void>;
       collect(e: TourEngineT, ui: TourUi): Promise<void>;
       swap(e: TourEngineT, ui: TourUi, s: TourSlotT, to: number, dir: 1 | -1, kind: 's1' | 's2' | 's3'): Promise<void>;
       style(e: TourEngineT, ui: TourUi, to: 'nordic' | 'warm-modern', kind: 'y1' | 'y2', how: 'a' | 'b' | 'c'): Promise<void>;

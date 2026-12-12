@@ -82,7 +82,13 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
     expect(r.wheels ?? []).not.toContain('vase');
     for (const s of r.slots) for (const o of s.options) expect(`${o.variant ?? ''}${o.card_id ?? ''}`).not.toMatch(/589009/);
     // FB43: an option without the shop's price is never offered for sale (the page says "עוד לא במכירה")
-    for (const s of r.slots) for (const o of s.options) if (!o.price_agorot || !o.product_id) expect(o.available, `${s.id} ${o.position}`).toBe(false);
+    // MOCK27 (FB78): a cushion set is sold by its parts (each its own product): it has no product of its own
+    for (const s of r.slots)
+      for (const o of s.options) {
+        const parts = (o as { parts?: { product_id: string; price_agorot: number }[] }).parts;
+        if (parts?.length) expect([o.available, o.price_agorot, parts.every((x) => !!x.product_id)], `${s.id} ${o.position}`).toEqual([true, parts.reduce((a, x) => a + x.price_agorot, 0), true]);
+        else if (!o.price_agorot || !o.product_id) expect(o.available, `${s.id} ${o.position}`).toBe(false);
+      }
   });
 
   it('FB67 (MOCK24): the frames over the sofa are public, with their print wheel; no slot is the internal build\'s only', () => {

@@ -40,6 +40,8 @@ export const ROUTE: readonly GroupId[] = R.order;
 export const LEGS: readonly Leg[] = R.legs;
 export const stationOf = (g: GroupId): number => ROUTE.indexOf(g);
 export const nextOf = (g: GroupId): GroupId | null => ROUTE[stationOf(g) + 1] ?? null;
+/** FB79: the station before (the edge swipe back); null at the first */
+export const prevOf = (g: GroupId): GroupId | null => (stationOf(g) > 0 ? (ROUTE[stationOf(g) - 1] ?? null) : null);
 /** the fade through the light, back to a station behind (ms) */
 export const BACK_MS = 450;
 /** the soft blend at a leg's ends: the visitor's composition to the leg's first frame, its last frame to the room (ms;

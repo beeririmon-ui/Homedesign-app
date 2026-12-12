@@ -31,7 +31,8 @@ const styleFrames = read<{ frames: Record<string, Frame> }>('.generated/tour.sty
 const holds = read<{ cards: Record<string, { state: 'unsold' | 'soon' }> }>('tools/tour/holds.json').cards;
 const slot = (f: Frame, id: string) => f.slots.find((s) => s.id === id)!;
 const ils = (agorot: number) => (agorot / 100).toLocaleString('en-US');
-const ROOMS = { mediterranean: 2, 'modern-country': 3, nordic: 5 } as const;
+// MOCK27 (FB82 code lane): each print wheel takes the master-designer's eligible picks up to 8
+const ROOMS = { mediterranean: 8, 'modern-country': 8, nordic: 8 } as const;
 
 const ready = (page: Page) => page.waitForFunction(() => window.__hdTour?.ready === true, undefined, { timeout: 90_000 });
 const atRest = (page: Page) =>
@@ -70,7 +71,7 @@ test.describe('MOCK24: three living rooms in their styles, and the print wheel (
       expect(f, style).toBeTruthy();
       expect(f.style).toBe(style);
       // FB56: nothing without the shop's price is sold; FB67: the frames are a public slot with a print wheel
-      for (const s of f.slots) for (const o of s.options) if (!o.price_agorot || !o.product_id) expect(o.available, `${style} ${s.id} ${o.position}`).toBe(false);
+      for (const s of f.slots) for (const o of s.options) if ((!o.price_agorot || !o.product_id) && !(o as { parts?: unknown[] }).parts?.length) expect(o.available, `${style} ${s.id} ${o.position}`).toBe(false);
       const art = slot(f, 'framed-art');
       expect(art.print!.quads).toHaveLength(3);
       expect(art.options.length, `${style} print options`).toBe(ROOMS[style]);

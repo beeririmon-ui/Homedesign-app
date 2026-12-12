@@ -1449,7 +1449,8 @@ html[data-design='c'] .route-next {
 }
 html[data-design='c'] .route-next .k {
   color: var(--m10-dim);
-  font: 400 10px / 1 var(--f-text);
+  /* MOCK27 (QA debug low 2): "הבא" at 12 px (was 10) */
+  font: 400 12px / 1 var(--f-text);
   letter-spacing: 0.18em;
 }
 html[data-design='c'] .route-next .nm {
@@ -1968,7 +1969,8 @@ html[data-design='c'] .tour-tile .pic .vn {
   border-radius: 999px;
   background: rgba(36, 30, 24, 0.62);
   color: #f6ecd9;
-  font: 400 9.5px / 1.3 var(--f-text);
+  /* MOCK27 (QA debug low 2): 12 px at least on a phone (was 9.5) */
+  font: 400 12px / 1.3 var(--f-text);
   letter-spacing: 0.04em;
   pointer-events: none;
 }
@@ -2206,8 +2208,27 @@ html[data-design='c'] .tour-look .pr {
   html[data-design='c'] .tour[data-frame='whole'] .tour-sale {
     color: var(--m10-dim);
   }
+  /* MOCK27 (QA debug medium 4, WCAG AA): over a bright wall the caption sits on a dark glass of its own (white on it at
+     6.5 : 1 or more whatever the wall: rgba .72 over white is #545350), the room's line in full white */
+  html[data-design='c'] .tour[data-frame='whole'] .tour-t.t-room {
+    width: fit-content;
+    max-width: 100%;
+    padding: 6px 12px 8px;
+    border-radius: 14px;
+    background: rgba(18, 16, 14, 0.72);
+    text-shadow: none;
+  }
+  html[data-design='c'] .tour[data-frame='whole'] .tour-t.t-room .tour-sale {
+    white-space: normal;
+  }
+  html[data-design='c'] .tour[data-frame='whole'] .tour-t.t-room .eyebrow,
+  html[data-design='c'] .tour[data-frame='whole'] .tour-t.t-room .tour-sale,
+  html[data-design='c'] .tour[data-frame='whole'] .tour-t.t-room .tour-held-n {
+    color: #f7f2ea;
+  }
   html[data-design='c'] .tour[data-frame='whole'] .tour-frames.segmented button {
-    min-height: 36px;
+    /* MOCK27 (QA debug low 4): a finger's 44 px (was 36) */
+    min-height: 44px;
     background: rgba(18, 16, 14, 0.38);
     -webkit-backdrop-filter: var(--m10-blur);
     backdrop-filter: var(--m10-blur);

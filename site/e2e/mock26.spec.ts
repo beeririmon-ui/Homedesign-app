@@ -57,7 +57,7 @@ test.describe('MOCK26: the modern-country kitchen in its style, its runner wheel
       const f = styleFrames[room]!;
       expect(f, room).toBeTruthy();
       expect(f.style).toBe(style);
-      for (const s of f.slots) for (const o of s.options) if (!o.price_agorot || !o.product_id) expect(o.available, `${room} ${s.id} ${o.position}`).toBe(false);
+      for (const s of f.slots) for (const o of s.options) if ((!o.price_agorot || !o.product_id) && !(o as { parts?: unknown[] }).parts?.length) expect(o.available, `${room} ${s.id} ${o.position}`).toBe(false);
     }
     const runner = slot(styleFrames['dining--modern-country']!, 'table-runner').options;
     expect(runner.map((o) => o.card_id)).toEqual([

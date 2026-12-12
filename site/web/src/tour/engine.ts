@@ -292,6 +292,9 @@ export class TourEngine {
   /** an option's layer and shadow, loaded and on the GPU */
   option(slotId: string, pos: number, priority = 0): Promise<void> {
     const s = this.slot(slotId);
+    // MOCK27: a fetch queued in the background for a room the visitor has left (its slot is not this room's) is dropped;
+    // thrown inside the queue it stopped every later load (FB56's route stood still after a way back and a leg)
+    if (!s) return Promise.resolve();
     // MOCK24 (FB67): and a print option's artwork and its frame's light
     return Promise.all([...this.keys(s, pos).map((k) => this.ensure(k, priority, true)), ...printDraws(tour, s, pos).map((k) => this.ensure(k, priority, k.mips ?? false))]).then(
       () => undefined,
