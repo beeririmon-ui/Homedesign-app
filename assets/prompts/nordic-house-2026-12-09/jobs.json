@@ -37,15 +37,15 @@
  ],
  "estimate_tool": "var2_estimate_cost before every paid call",
  "rules": "every paid call priced first (var2_estimate_cost), written here with state 'sending' before it is sent, and its pid written right after; a failed or refunded call stays with tokens 0 and its error. No supplier (SKU) image in any call, as input or reference.",
- "tokens_total": 9550,
+ "tokens_total": 9950,
  "by_room": {
   "dining": 7050,
-  "master": 2500
+  "master": 2900
  },
- "left_of_cap": 39965,
+ "left_of_cap": 39565,
  "left_by_room_cap": {
   "dining": 300,
-  "master": 7550
+  "master": 7150
  },
  "free_calls": [
   {
@@ -455,6 +455,19 @@
    "prompt": "assets/prompts/nordic-house-2026-12-09/master/mbn-hmb0n-r1-20261210.json",
    "state": "submitted",
    "pid": "3bd55a0f-14df-4c6d-8bd8-6ded6ba3a641"
+  },
+  {
+   "key": "mbn-hmb1n-r1-20261210",
+   "date": "2026-12-10",
+   "style": "nordic",
+   "room": "master",
+   "stage": "1 hero (H-MB1)",
+   "model": "nano-banana-2 i2i 2K",
+   "tokens": 400,
+   "priced": "var2_estimate_cost 400 (2026-12-12)",
+   "input": "our plate r2 + clay blocks at the edge-fit camera, our studio stills board; no supplier image",
+   "prompt": "assets/prompts/nordic-house-2026-12-09/master/mbn-hmb1n-r1-20261210.json",
+   "state": "sending"
   }
  ]
 }
