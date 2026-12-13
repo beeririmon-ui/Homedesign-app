@@ -279,6 +279,12 @@ uniform vec4 uLoc; // camera x y height
 uniform vec4 uAxes; // the camera's forward and right on the plan
 uniform vec4 uRoomXY; // x0 x1 y0 y1
 uniform float uRoomH;
+// MOCK31 (FB86): the frame's zoom plate (its default room at the layers' own 2720), where it is valid
+uniform sampler2D uZ;
+uniform vec4 uZRect;
+uniform float uZOn;
+uniform vec4 uZHole[8];
+uniform int uZHoles;
 #ifdef PUSH
 uniform sampler2D uDA;
 uniform sampler2D uDB;
@@ -342,6 +348,20 @@ void main() {
 #endif
   vec2 st = vec2(uv.x, 1.0 - uv.y);
   vec3 a = texture(uA, st).rgb;
+  if (uZOn > 0.0) {
+    // MOCK31 (FB86): the plate in place of the composition: the same stack at 2720, so the zoom shows real pixels.
+    // Its edge and its holes (a print's artwork, an option that is not the plate's) blend over two device pixels
+    vec2 fw = max(fwidth(uv) * 2.0, vec2(1e-6));
+    vec2 ein = min(uv - uZRect.xz, uZRect.yw - uv) / fw;
+    float k = uZOn * clamp(min(ein.x, ein.y), 0.0, 1.0);
+    for (int i = 0; i < 8; i++) {
+      if (i >= uZHoles) break;
+      vec4 h = uZHole[i];
+      vec2 q = max(h.xz - uv, uv - h.yw) / fw;
+      k *= clamp(max(q.x, q.y), 0.0, 1.0);
+    }
+    if (k > 0.0) a = mix(a, texture(uZ, (uv - uZRect.xz) / (uZRect.yw - uZRect.xz)).rgb, k);
+  }
   vec3 c = a;
 #ifdef MIX
   if (uMix > 0.0) c = blend(a, texture(uB, st).rgb, uMix);
@@ -491,6 +511,12 @@ const DISPLAY_UNIFORMS = [
   // FB56: the close-up's parallax
   'uDP',
   'uPar',
+  // MOCK31 (FB86): the zoom plate
+  'uZ',
+  'uZRect',
+  'uZOn',
+  'uZHole',
+  'uZHoles',
 ] as const;
 type Target = { tex: WebGLTexture; fb: WebGLFramebuffer[]; w: number; h: number };
 type Tex = { tex: WebGLTexture; w: number; h: number; mips: boolean };
@@ -1112,9 +1138,26 @@ export class TourGL {
       gl.uniform1i(u['uDP']!, 6);
       gl.uniform3f(u['uPar']!, s.par[0], s.par[1], s.par[2]);
     }
+    // MOCK31 (FB86): the zoom plate (unit 7), or none
+    const zp = this.plate;
+    const zt = zp ? this.textures.get(zp.key) : undefined;
+    gl.activeTexture(gl.TEXTURE7);
+    gl.bindTexture(gl.TEXTURE_2D, zt?.tex ?? this.blank());
+    gl.uniform1i(u['uZ']!, 7);
+    gl.uniform1f(u['uZOn']!, zt && zp ? zp.on : 0);
+    if (zt && zp) {
+      gl.uniform4f(u['uZRect']!, zp.rect[0], zp.rect[1], zp.rect[2], zp.rect[3]);
+      const hs = new Float32Array(32);
+      zp.holes.slice(0, 8).forEach((h, i) => hs.set(h, i * 4));
+      gl.uniform4fv(u['uZHole']!, hs);
+      gl.uniform1i(u['uZHoles']!, Math.min(8, zp.holes.length));
+    }
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     gl.activeTexture(gl.TEXTURE0);
   }
+  /** MOCK31 (FB86): what the display draws of the zoom plate: its texture, its place on the canvas (UV), how much (0–1) and
+   *  where not (canvas UV boxes); null: none */
+  plate: { key: string; rect: Box; on: number; holes: Box[] } | null = null;
 
   /** MOCK7: the still (the arrival's last frame, from its video element): one texture, replaced each time */
   private still: { tex: WebGLTexture; w: number; h: number } | null = null;

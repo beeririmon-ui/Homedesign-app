@@ -24,6 +24,17 @@ export const AREA_ZMIN = 1.25;
 export const AREA_ZMAX = 2.5;
 /** past it, an area beside a ×1-only print may come closer, to keep the print out of its view (the engine's limit is 4) */
 export const AREA_ZCLOSE = 3.5;
+/**
+ * MOCK31 (FB86, "בזום אין טשטוש או פיקסלים"): an area's zoom goes no deeper than its pixels: at full zoom at least this
+ * many source pixels (the frame's zoom plate, 2720 across the canvas; else the composition's own width) for each CSS
+ * pixel — 1 on a desktop, 0.75 on a phone's 3× screen. An area that cannot come closer than that is shown wider (less
+ * zoom), never magnified past it; AREA_ZFLOOR is the least a chip zooms (on a very wide screen it may be a little past).
+ */
+export const SHARP_MIN = { desk: 1, phone: 0.75 } as const;
+export const AREA_ZFLOOR = 1.1;
+/** the deepest zoom over the rest camera that keeps `min` source px per CSS px: `srcW` source px across the canvas,
+ *  `fw` CSS px across it at camera zoom 1, the rest camera at `restZ` */
+export const sharpCap = (srcW: number, fw: number, restZ: number, min: number): number => srcW / (min * fw) / restZ;
 /** the margin round an area's products (UV) */
 const PAD = 0.02;
 
@@ -67,11 +78,14 @@ export function areaBox(d: Pick<TourData, 'slots'>, a: ZoomArea): Box {
  * camera); this is the rule's geometry, the same on every screen at rest. With `avoid` (what no zoom may show), the view
  * moves off the area's middle as far as it must, keeping the area's products whole in it, to stay clear of those boxes.
  */
-export function areaView(b: Box, avoid: Box[] = [], products: Box = b): { z: number; cu: number; cv: number; view: Box; clear: boolean } {
-  const z0 = Math.min(AREA_ZMAX, Math.max(AREA_ZMIN, AREA_FILL / Math.max(b[1] - b[0], b[3] - b[2], 1e-3)));
+export function areaView(b: Box, avoid: Box[] = [], products: Box = b, zMax = Infinity): { z: number; cu: number; cv: number; view: Box; clear: boolean } {
+  const zNat = Math.min(AREA_ZMAX, Math.max(AREA_ZMIN, AREA_FILL / Math.max(b[1] - b[0], b[3] - b[2], 1e-3)));
+  // MOCK31 (FB86): no deeper than the pixels allow (`zMax`): the area shown wider instead
+  const z0 = Math.min(zNat, Math.max(AREA_ZFLOOR, zMax));
   let first: { z: number; cu: number; cv: number; view: Box } | null = null;
-  // closer, a step at a time up to AREA_ZCLOSE, when every view at the area's own zoom would show a ×1-only box
-  for (const z of [z0, ...[3, 3.5].filter((x) => x > z0)]) {
+  // closer, a step at a time up to AREA_ZCLOSE, when every view at the area's own zoom would show a ×1-only box (the
+  // rights rule before the sharpness: a wider view that shows one comes back to the area's own zoom first)
+  for (const z of [z0, ...(z0 < zNat ? [zNat] : []), ...[3, 3.5].filter((x) => x > zNat)]) {
     const h = 0.5 / z;
     const hold = (x: number) => Math.min(1 - h, Math.max(h, x));
     const at = (cu: number, cv: number) => ({ z, cu, cv, view: [cu - h, cu + h, cv - h, cv + h] as Box });
@@ -95,7 +109,7 @@ export function areaView(b: Box, avoid: Box[] = [], products: Box = b): { z: num
 }
 
 /** an area's view in its frame, clear of the ×1-only boxes where it can be */
-export function viewOfArea(d: Pick<TourData, 'slots' | 'avoid'>, a: ZoomArea): ReturnType<typeof areaView> {
+export function viewOfArea(d: Pick<TourData, 'slots' | 'avoid'>, a: ZoomArea, zMax = Infinity): ReturnType<typeof areaView> {
   const bs = a.slots.flatMap((id) => {
     const s = d.slots.find((x) => x.id === id);
     return s ? [boxOf(s)] : [];
@@ -103,7 +117,7 @@ export function viewOfArea(d: Pick<TourData, 'slots' | 'avoid'>, a: ZoomArea): R
   const products: Box = bs.length
     ? [Math.min(...bs.map((x) => x[0])), Math.max(...bs.map((x) => x[1])), Math.min(...bs.map((x) => x[2])), Math.max(...bs.map((x) => x[3]))]
     : [0, 1, 0, 1];
-  return areaView(areaBox(d, a), noZoomBoxes(d), products);
+  return areaView(areaBox(d, a), noZoomBoxes(d), products, zMax);
 }
 
 const meets = (a: Box, b: Box): boolean => a[0] < b[1] && a[1] > b[0] && a[2] < b[3] && a[3] > b[2];

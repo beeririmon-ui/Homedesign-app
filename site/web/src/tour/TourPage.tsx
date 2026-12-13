@@ -65,7 +65,7 @@ import {
   type TourOption,
   type TourSlot,
 } from './data';
-import { AREA_ZMIN, areaAt, viewOfArea, zoomAreas, type ZoomArea } from './zoom-areas';
+import { SHARP_MIN, areaAt, sharpCap, viewOfArea, zoomAreas, type ZoomArea } from './zoom-areas';
 import { blocked, copies, onBlocked, play as playVideo, release, setClip, track, whole as wholeFile, wholeWithin } from './media';
 import { arrival, camAt, doorUrl, frameAt, hcUrl, labelOpacity, labelPose, layoutLabels, stillUrl, walkFor, walkUrl } from './arrival';
 import { GESTURE, Gesture, WALK, WalkPlay } from './walk';
@@ -146,6 +146,8 @@ declare global {
       area?: string;
       /** FB79: the last edge swipe (its direction, and the station it asked for) */
       swipe?: { dir: 'next' | 'prev'; to: string | null; by: 'pointer' | 'wheel' };
+      /** MOCK31 (FB87): the last stretch past the edge, as it was let go */
+      pull?: { over: number; threshold: number; go: boolean; flick: boolean };
       /** MOCK28 (FB85): how the last zoom-out of the room came (a tap beside the products, a swipe, a wheel) */
       zoomOut?: { by: 'tap' | 'swipe' | 'wheel'; t: number };
     };
@@ -675,6 +677,7 @@ export function TourPage() {
       swipe: window.__hdTourState?.swipe,
       area: window.__hdTourState?.area,
       zoomOut: window.__hdTourState?.zoomOut,
+      pull: window.__hdTourState?.pull,
       style: L.style,
       gate: window.__hdTourState?.gate ?? 0,
       gateRoom: L.gateG,
@@ -2478,6 +2481,7 @@ export function TourPage() {
     !live.current.open &&
     (z <= 1 || canZoom()) &&
     beat(async (e) => {
+      if (z > 1) void e.loadPlate(0);
       stage.current?.classList.add('moving');
       const to = z <= 1 ? e.rest : clampCam({ cu: at?.u ?? e.cam.cu, cv: at?.v ?? e.cam.cv, z }, e.vp, tour.aspect);
       // the marks are placed again when the camera lands (onCamera), and come back there
@@ -2494,10 +2498,14 @@ export function TourPage() {
     live.current.phase === 'room' &&
     !live.current.open &&
     beat(async (e) => {
-      const v = viewOfArea(tour, a);
+      // MOCK31 (FB86): the frame's sharp plate comes now (it fades in where it lands), and the zoom goes no deeper than
+      // its pixels: 1 source px a CSS px on a desktop, 0.75 on a phone
+      void e.loadPlate(0);
+      const cap = sharpCap(e.sourceWidth, coverSize(e.vp, tour.aspect).fw, e.rest.z, phoneScreen() ? SHARP_MIN.phone : SHARP_MIN.desk);
+      const v = viewOfArea(tour, a, cap);
       if (!v.clear) return;
       stage.current?.classList.add('moving');
-      const to = clampCam({ cu: v.cu, cv: v.cv, z: Math.max(e.rest.z * AREA_ZMIN, v.z * e.rest.z) }, e.vp, tour.aspect);
+      const to = clampCam({ cu: v.cu, cv: v.cv, z: v.z * e.rest.z }, e.vp, tour.aspect);
       await e.moveCam('zoom-area', to, ZOOM.ms);
       stage.current?.classList.remove('moving');
       setZoomed(e.zoomed);
@@ -2660,6 +2668,8 @@ export function TourPage() {
       const to = closeCam(e, s);
       const b = optionOf(s, e.selection).box;
       e.d.depthP = depth;
+      // MOCK31 (FB86): the close-up draws from the frame's sharp plate too, where the product is at its default
+      void e.loadPlate(0);
       await e.moveCam('zoom-in', to, 1000, (ease, t) => {
         // FB20: the room dims under the wheel while it is open (and darker away from the product)
         e.d.ev = DIM.ev * ease;
@@ -2825,7 +2835,7 @@ export function TourPage() {
    * right, so the pan's left end is where the room ends. A picture that does not pan (the whole frame) is always at its
    * edge. The trackpad's two fingers to the right are a negative deltaX (natural scrolling).
    */
-  const EDGE = { px: 56, swipePx: 90, wheelPx: 140, gap: 260 } as const;
+  const EDGE = { gap: 260 } as const;
   /** MOCK28 (FB85): how far one finger moves on a zoomed room before it is a swipe back out (any direction) */
   const ZOOM_OUT_PX = 24;
   const edgeOver = useRef(0);
@@ -2841,6 +2851,87 @@ export function TourPage() {
     else void travel(to, 'swipe');
     return true;
   }
+  /**
+   * MOCK31 (FB87, "שלוחצים ימינה... זה פתאום קופץ לחדר הבא. צריך להיות איזה חיווי... מתיחה של כל הפריים... ורק אם
+   * ממשיכים את הסלייד אז זה יעבור לחדר הבא"): the edge swipe never jumps. Past the pan's edge (or on a picture that does
+   * not pan) the finger, the mouse or the trackpad stretches the whole frame its way, with resistance, and a quiet sign on
+   * the side it opens says which room waits there. Only past PULL.share of the window (or a fast flick) does the tour go
+   * on, the frame still on its way; let go before it and the frame springs back. A transform and an opacity, no layout
+   * (FB84). In a zoom nothing changes: a swipe only zooms out (FB85).
+   */
+  const PULL = { share: 0.35, flick: 0.6, flickMin: 32, wheelShare: 0.18, wheelMin: 160, wheelMax: 280, idle: 260 } as const;
+  const peek = useRef<HTMLDivElement | null>(null);
+  const pullV = useRef<{ t: number; dx: number }[]>([]);
+  const pullTimer = useRef(0);
+  /** where the stretch leads: the room that waits, or none (the route's first or last station) */
+  const pullTarget = (over: number): GroupId | null => {
+    const L = live.current;
+    if (L.phase !== 'room' || L.busy || L.open || L.zoomed || L.more || L.gateG !== null || !over) return null;
+    const g = groupOf(L.room);
+    return over > 0 ? nextOf(g) : prevOf(g);
+  };
+  /** the frame stretched by `over` px of the hand (its sign: next or back), and the sign of the room that waits */
+  function pullTo(over: number, threshold: number) {
+    const e = engine.current;
+    const w = e?.vp.w ?? 1;
+    const to = pullTarget(over);
+    // with a room there: up to 42% of the window, easing; without one: 24 px of rubber, as at any edge
+    const shown = to ? Math.sign(over) * w * 0.42 * (1 - Math.exp(-Math.abs(over) / (w * 0.75))) : rubber(over);
+    stretch(over ? `translate3d(${shown.toFixed(1)}px, 0, 0)` : 'none');
+    const pk = peek.current;
+    if (!pk) return;
+    if (!to) {
+      pk.style.opacity = '0';
+      return;
+    }
+    const k = Math.min(1, Math.abs(over) / threshold);
+    const dir = over > 0 ? 'next' : 'prev';
+    if (pk.dataset['dir'] !== dir || pk.dataset['to'] !== to) {
+      pk.dataset['dir'] = dir;
+      pk.dataset['to'] = to;
+      const name = pk.querySelector('.tour-peek-name');
+      const lead = pk.querySelector('.tour-peek-lead');
+      if (name) name.textContent = GROUP_HE[to];
+      if (lead) lead.textContent = dir === 'next' ? 'הבא' : 'הקודם';
+    }
+    pk.toggleAttribute('data-ready', k >= 1);
+    pk.style.opacity = (0.25 + 0.75 * k).toFixed(3);
+    // the sign comes in with the frame, from the side the room opens on
+    pk.style.transform = `translate3d(${(Math.sign(over) * (1 - k) * -18).toFixed(1)}px, -50%, 0)`;
+  }
+  /** let go: on to the room past the threshold or on a flick, else the frame springs back */
+  function pullEnd(over: number, threshold: number, by: 'pointer' | 'wheel', v = 0): boolean {
+    const to = pullTarget(over);
+    const flick = by === 'pointer' && Math.abs(over) >= PULL.flickMin && Math.sign(v) === Math.sign(over) && Math.abs(v) >= PULL.flick;
+    const go = !!to && (Math.abs(over) >= threshold || flick);
+    if (window.__hdTourState) window.__hdTourState.pull = { over: Math.round(over), threshold: Math.round(threshold), go, flick };
+    const pk = peek.current;
+    if (pk) {
+      pk.style.opacity = '0';
+      pk.removeAttribute('data-ready');
+    }
+    if (go) {
+      // the frame goes on its way and fades into the tour's own move (the leg, the light)
+      const c = canvas.current;
+      const w = engine.current?.vp.w ?? 1;
+      if (c) {
+        win.current?.classList.add('spring');
+        c.style.transform = `translate3d(${(Math.sign(over) * w * 0.5).toFixed(1)}px, 0, 0)`;
+        window.setTimeout(() => stretch(''), 260);
+      }
+      return swipeTo(over > 0 ? 'next' : 'prev', by);
+    }
+    stretch('');
+    return false;
+  }
+  /** the hand's speed over its last 100 ms (px/ms, the sign its way) */
+  const pullSpeed = (now: number): number => {
+    const r = pullV.current.filter((x) => now - x.t <= 100);
+    if (r.length < 2) return 0;
+    const dt = Math.max(8, now - r[0]!.t);
+    return r.slice(1).reduce((a, x) => a + x.dx, 0) / dt;
+  };
+  const wheelThreshold = () => Math.min(PULL.wheelMax, Math.max(PULL.wheelMin, (engine.current?.vp.w ?? 1000) * PULL.wheelShare));
   /** FB79: a horizontal wheel (a trackpad's two fingers, a tilting wheel): it pans where the picture pans, and past
    *  the edge (or on a picture that does not pan) one gesture asks for one room */
   function wheelSwipe(ev: WheelEvent): boolean {
@@ -2874,10 +2965,24 @@ export function TourPage() {
       }
     }
     w.acc -= px;
-    if (!w.fired && Math.abs(w.acc) >= EDGE.wheelPx) {
+    // MOCK31 (FB87): the wheel stretches the frame as the finger does; past its threshold the tour goes on, and a pause
+    // in the gesture before it springs the frame back
+    if (w.fired) return true;
+    const th = wheelThreshold();
+    clearTimeout(pullTimer.current);
+    if (Math.abs(w.acc) >= th) {
       w.fired = true;
-      swipeTo(w.acc > 0 ? 'next' : 'prev', 'wheel');
+      const acc = w.acc;
+      w.acc = 0;
+      pullEnd(acc, th, 'wheel');
+      return true;
     }
+    pullTo(w.acc, th);
+    pullTimer.current = window.setTimeout(() => {
+      if (wheelX.current.fired) return;
+      wheelX.current.acc = 0;
+      pullEnd(0, th, 'wheel');
+    }, PULL.idle);
     return true;
   }
 
@@ -2932,6 +3037,8 @@ export function TourPage() {
     const L = live.current;
     const e = engine.current;
     if (!e || L.phase !== 'room' || L.busy || (ev.target as Element).closest('button, a')) return;
+    // MOCK31 (FB86): a phone fetches the frame's zoom plate at its first touch of the room (a desktop has it already)
+    void e.loadPlate(1);
     // the window's place on the glass now (the page may have scrolled since it was measured): read once, at the touch
     if (!ptrs.current.size) origin.current = metrics.dom(() => ({ x: box.current.x - scrollX, y: box.current.y - scrollY }));
     ptrs.current.set(ev.pointerId, { x: ev.clientX - origin.current.x, y: ev.clientY - origin.current.y, moved: 0 });
@@ -2973,6 +3080,11 @@ export function TourPage() {
       else if (!e.zoomed) g = gest.current = { kind: 'swipe', dx: 0, dy: 0 };
       if (g) win.current?.setPointerCapture(ev.pointerId);
       edgeOver.current = 0;
+      pullV.current = [];
+    }
+    if (g?.kind === 'pan' || g?.kind === 'swipe') {
+      pullV.current.push({ t: ev.timeStamp, dx });
+      if (pullV.current.length > 24) pullV.current.shift();
     }
     if (g?.kind === 'drag') {
       // one finger moves a zoomed picture, as far as the frame's edge; past it, 24 px of rubber at the most
@@ -2983,14 +3095,26 @@ export function TourPage() {
       const oy = rubber((e.cam.cv - g.v) * fh * e.cam.z);
       stretch(ox || oy ? `translate(${ox.toFixed(1)}px, ${oy.toFixed(1)}px)` : 'none');
     } else if (g?.kind === 'pan') {
-      // FB79: what the finger asks beyond the pan's edge counts toward the swipe that goes on with the tour
-      const cu = e.cam.cu;
-      e.panBy(dx);
-      if (dx && Math.abs(e.cam.cu - cu) < 1e-7 && !e.busy) edgeOver.current = Math.sign(dx) === Math.sign(edgeOver.current) ? edgeOver.current + dx : dx;
-      else if (dx) edgeOver.current = 0;
+      // FB79: what the finger asks beyond the pan's edge counts toward the swipe that goes on with the tour. MOCK31
+      // (FB87): it stretches the frame, and back toward the edge the stretch gives way before the picture pans again
+      const over = edgeOver.current;
+      if (over && dx && Math.sign(dx) !== Math.sign(over)) {
+        const left = over + dx;
+        if (Math.sign(left) === Math.sign(over)) edgeOver.current = left;
+        else {
+          edgeOver.current = 0;
+          e.panBy(left);
+        }
+      } else {
+        const cu = e.cam.cu;
+        e.panBy(dx);
+        if (dx && Math.abs(e.cam.cu - cu) < 1e-7 && !e.busy) edgeOver.current += dx;
+      }
+      pullTo(edgeOver.current, e.vp.w * PULL.share);
     } else if (g?.kind === 'swipe') {
       g.dx += dx;
       g.dy += dy;
+      pullTo(Math.abs(g.dx) > 1.2 * Math.abs(g.dy) ? g.dx : 0, e.vp.w * PULL.share);
     } else if (g?.kind === 'out') g.d += Math.hypot(dx, dy);
   }
   function onPointerUp(ev: PointerEvent) {
@@ -3010,7 +3134,7 @@ export function TourPage() {
       gest.current = null;
       const over = edgeOver.current;
       edgeOver.current = 0;
-      if (ev.type !== 'pointercancel' && Math.abs(over) >= EDGE.px) swipeTo(over > 0 ? 'next' : 'prev', 'pointer');
+      pullEnd(ev.type === 'pointercancel' ? 0 : over, e.vp.w * PULL.share, 'pointer', pullSpeed(ev.timeStamp));
       return;
     }
     if (g?.kind === 'out') {
@@ -3021,8 +3145,8 @@ export function TourPage() {
     }
     if (g?.kind === 'swipe') {
       gest.current = null;
-      if (ev.type !== 'pointercancel' && Math.abs(g.dx) >= EDGE.swipePx && Math.abs(g.dx) > 1.5 * Math.abs(g.dy))
-        swipeTo(g.dx > 0 ? 'next' : 'prev', 'pointer');
+      const ok = ev.type !== 'pointercancel' && Math.abs(g.dx) > 1.5 * Math.abs(g.dy);
+      pullEnd(ok ? g.dx : 0, e.vp.w * PULL.share, 'pointer', pullSpeed(ev.timeStamp));
       return;
     }
     if (ev.type === 'pointercancel' || p.moved > 6 || live.current.busy) return;
@@ -3241,7 +3365,9 @@ export function TourPage() {
               )}
             </div>
             <div class="tour-t t-room" {...(phase !== 'door' && !(open && phone) && !gate ? {} : off)}>
-              <p class="eyebrow tour-eyes">
+              {/* MOCK31 (FB88, "יש בנר למעלה שכתוב הסלון והמוצרים... הוא מסתיר את כל העניין"): nothing over the picture.
+                  The house and the room are the screen reader's (and the focus's) only; the count is in the rooms menu */}
+              <p class="eyebrow tour-eyes sr-only">
                 <span data-k={WM} aria-hidden={eye === WM ? undefined : 'true'}>
                   {houseHe}
                 </span>
@@ -3256,7 +3382,7 @@ export function TourPage() {
               {phase === 'door' || gate ? (
                 <p class="h">{ROOM_HE[room]}</p>
               ) : (
-                <h1 id="tour-title" tabIndex={-1} ref={title}>
+                <h1 id="tour-title" class="sr-only" tabIndex={-1} ref={title}>
                   {/* MOCK10: keyed by the room, so a new room's name comes in (a fade and a short rise, design C) */}
                   <span class="tour-name" key={room}>
                     {ROOM_HE[room]}
@@ -3264,14 +3390,6 @@ export function TourPage() {
                   <span class="sr-only"> · {house === WM ? houseHe : HOUSE_HE[house]}</span>
                 </h1>
               )}
-              {/* MOCK4, temporary, for the owner: how many products the room sells; MOCK5: the room's, every frame of it,
-                  a product once (in the frame where it is biggest) */}
-              <span class="tour-sale" data-temp="" {...(inRoom && wm ? {} : { hidden: true })}>
-                {count.total} מוצרים למכירה בחדר
-                {heldN ? <span class="tour-held-n"> · {heldN} מהם מחכים לתקן בטיחות</span> : null}
-                {soonN ? <span class="tour-held-n"> · {soonN} מהם בקרוב</span> : null}
-                {unsoldN ? <span class="tour-held-n"> · {unsoldN} מהם עוד לא במכירה</span> : null}
-              </span>
               {/* MOCK5: the frames of the room (TEMPORARY: a dissolve between them, never a zoom-in) */}
               {frames.length > 1 ? (
                 <div class="tour-frames segmented" role="group" aria-label="נקודת מבט בחדר" {...(inRoom && wm ? {} : { hidden: true })}>
@@ -3345,6 +3463,14 @@ export function TourPage() {
                     : 'הסלון בבית הנורדי, בתמונות זמניות.'
               }
             />
+            {/* MOCK31 (FB87): the room that waits past the edge, shown while the frame is stretched toward it */}
+            <div class="tour-peek" ref={peek} aria-hidden="true">
+              <span class="tour-peek-arrow" />
+              <span class="tour-peek-text">
+                <span class="tour-peek-lead" />
+                <span class="tour-peek-name" />
+              </span>
+            </div>
             {/* MOCK27 (FB79, the zoom rule): the frame's areas of small products, a chip each that zooms the room to them;
                 zoomed, one chip back to the whole room (web/src/tour/zoom-areas.ts) */}
             {inRoom && wm && gateG === null && !open && areas.length ? (
@@ -3741,6 +3867,14 @@ export function TourPage() {
             {dz === 'b' ? <PlanBig at={phase === 'door' || atEntry ? 'entry' : AT[group]} /> : null}
             <nav class="tour-rooms" aria-label="חדרים">
               <h2>חדרים</h2>
+              {/* MOCK4, for the owner: how many products the room sells (MOCK5: every frame of it, a product once). MOCK31
+              (FB88): in the rooms menu, never over the picture */}
+              <p class="tour-sale" data-temp="" {...(inRoom && wm ? {} : { hidden: true })}>
+                {count.total} מוצרים למכירה בחדר
+                {heldN ? <span class="tour-held-n"> · {heldN} מהם מחכים לתקן בטיחות</span> : null}
+                {soonN ? <span class="tour-held-n"> · {soonN} מהם בקרוב</span> : null}
+                {unsoldN ? <span class="tour-held-n"> · {unsoldN} מהם עוד לא במכירה</span> : null}
+              </p>
               <div>
                 {rooms.map((r, i) => (
                   <button

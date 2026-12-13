@@ -233,6 +233,18 @@ export type TourData = {
   for_sale_public?: number;
   /** MOCK27 (FB79, the zoom rule): the frame's areas of small products, a chip each (tour/zoom-areas.ts) */
   zoom_areas?: { id: string; label_he: string; slots: string[] }[];
+  /** MOCK31 (FB86): the frame's zoom plate, its default room at the layers' own width (tools/make-zoom-plates.ts):
+   *  its file, its place on the canvas (UV), the option of each slot it holds, and the prints' boxes it leaves out */
+  zoom_plate?: {
+    src: string;
+    width: number;
+    rect: [number, number, number, number];
+    w: number;
+    h: number;
+    slots: Record<string, number>;
+    holes: [number, number, number, number][];
+    bytes: number;
+  };
 };
 
 /** MOCK5: a frame of the tour (a file name); the frames of a room are `FRAMES[group]` */

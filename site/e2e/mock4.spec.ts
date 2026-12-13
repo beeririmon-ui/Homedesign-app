@@ -224,7 +224,7 @@ test.describe('MOCK4: the house as it stands', () => {
       expect(await hashes(page), 'the room rests on the plain composition of its layers').toEqual(want);
       await expect(page.locator('.tour-spot')).toHaveCount(count);
       for (const s of r.slots.filter((x) => x.fixed)) await expect(page.locator(`.tour-spot[data-slot="${s.id}"]`)).toHaveCount(0);
-      await expect(page.locator('.tour-sale')).toHaveText(`${room} מוצרים למכירה בחדר`);
+      await expect(page.locator('#tour-more .tour-sale')).toHaveText(`${room} מוצרים למכירה בחדר`);
       await expect(page.locator('#tour-title')).toHaveText(new RegExp(id === 'master' ? '^חדר שינה' : '^חדר רחצה'));
       // the sample slot's wheel: three options, and the room swaps the product
       await page.locator(`.tour-spot[data-slot="${r.sample}"]`).click({ force: true });

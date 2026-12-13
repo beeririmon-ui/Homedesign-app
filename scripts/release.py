@@ -78,7 +78,8 @@ E2E_SPECS = ["e2e/mock13.spec.ts", "e2e/mock7.spec.ts", "e2e/pdp.spec.ts",  # FB
              "e2e/mock25.spec.ts",  # MOCK25: the boho living room and the Nordic kitchen, runner wheels, holds, a kitchen print wheel
              "e2e/mock26.spec.ts",  # MOCK26: the modern-country kitchen, its runner wheel, the lamps on sale (FB77)
              "e2e/mock27.spec.ts",  # MOCK27: the glow on every entry (FB80), the edge swipe and the zoom rule (FB79), sets priced (FB78)
-             "e2e/mock28.spec.ts"]  # MOCK28: the zoom by a tap and out by a tap or a swipe (FB85), the phone tour never stalls (FB84)
+             "e2e/mock28.spec.ts",  # MOCK28: the zoom by a tap and out by a tap or a swipe (FB85), the phone tour never stalls (FB84)
+             "e2e/mock31.spec.ts"]  # MOCK31: a sharp zoom (FB86), the edge swipe stretches (FB87), nothing over the picture (FB88)
 KNOWN_FLAKES = [  # status/backlog-low.md: a failure here is reported as known, never as a pass or a block
     {"id": "MOCK11-L1", "file": "mock7.spec.ts", "title": re.compile(r"^FB20, the 3D wheel: the throw on a ring"),
      "why": "the reveal in the 3D wheel counts too few frames on a loaded machine (2026-11-27)"},

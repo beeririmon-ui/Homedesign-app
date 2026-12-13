@@ -135,6 +135,7 @@ type Room = {
   base: { src: string };
   empty?: { src: string };
   still?: { src: string; w: number };
+  zoom_plate?: { src: string; width: number };
   atlas: Record<string, { product: { src: string; internal?: true }[]; shadow: { src: string; internal?: true }[] }>;
   slots: {
     public?: false;
@@ -169,6 +170,8 @@ for (const r of [
   }
   // MOCK20: the room's picture for its /soon/ page
   if (r.still) files.add(`${r.still.src}.${r.still.w}.webp`);
+  // MOCK31 (FB86): the frame's zoom plate (tools/make-zoom-plates.ts), loaded only for a zoom: one file a frame
+  if (r.zoom_plate) files.add(`${r.zoom_plate.src}.${r.zoom_plate.width}.webp`);
   for (const s of r.slots) {
     // MOCK20 (PR1): a slot of the internal build only ships nothing here (web/vite.config.ts drops it from the data)
     if (s.public === false) continue;

@@ -2272,3 +2272,74 @@ section.stage.tour {
 .tour .picker > * {
   pointer-events: auto;
 }
+/* MOCK31 (FB88): the owner's count lives in the rooms menu, under its heading, never over the picture */
+.tour-more .tour-sale {
+  display: block;
+  margin: 0 0 var(--s-2);
+  white-space: normal;
+}
+/* MOCK31 (FB87): the room that waits past the edge. A quiet glass pill at the side the frame opens on, its arrow lit
+   once the stretch is enough; opacity and transform only (FB84) */
+.tour-peek {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: auto;
+  left: 14px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 10px 12px;
+  border: 1px solid rgba(251, 246, 238, 0.28);
+  border-radius: 999px;
+  background: rgba(28, 23, 18, 0.42);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  color: #fbf6ee;
+  opacity: 0;
+  transform: translate3d(0, -50%, 0);
+  pointer-events: none;
+  will-change: opacity, transform;
+  transition: opacity 160ms var(--tour-leave, ease);
+}
+.tour-peek[data-dir='prev'] {
+  left: auto;
+  right: 14px;
+  flex-direction: row-reverse;
+}
+.tour-peek-text {
+  display: grid;
+  line-height: 1.15;
+  text-align: start;
+}
+.tour-peek-lead {
+  font: 500 11px / 1.2 var(--f-text);
+  letter-spacing: 0.06em;
+  opacity: 0.72;
+}
+.tour-peek-name {
+  font: 600 16px / 1.2 var(--f-text);
+}
+.tour-peek-arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 246, 238, 0.55);
+  background: no-repeat center / 14px 14px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 3 5 8l5 5' fill='none' stroke='%23fbf6ee' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+.tour-peek[data-dir='prev'] .tour-peek-arrow {
+  transform: scaleX(-1);
+}
+.tour-peek[data-ready] .tour-peek-arrow {
+  background-color: rgba(251, 246, 238, 0.22);
+  border-color: #fbf6ee;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-peek {
+    transition: none;
+  }
+}

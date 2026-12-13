@@ -7,7 +7,7 @@
 import type { Box, Cam, Viewport } from '../engine/types';
 import { Loader } from '../engine/loader';
 import { camForBox, clampCam, lerpCam } from '../engine/camera';
-import { supportsAvif } from '../media';
+import { mediaUrl, supportsAvif } from '../media';
 import { timeScale } from '../motion';
 import type { TourGrade } from './grade';
 import { FX, MASK_PER_M, TourGL, layer, restDisplay, type Display, type LayerDraw, type Px } from './gl';
@@ -25,6 +25,7 @@ import {
   emptyOf,
   layerUrl,
   nordicLayers,
+  phoneScreen,
   printDraws,
   setRoom,
   tour,
@@ -512,6 +513,9 @@ export class TourEngine {
     for (const [id, pos] of behind(tour.slots, this.selection)) this.later(() => void this.option(id, pos, 2).catch(() => undefined));
     // MOCK7: a living room without the style change (M0-W: the Nordic house is the old M0's camera) loads no Nordic layers
     if (tour.room === 'living-room' && tour.styles !== false) this.later(() => void this.otherHouse().catch(() => undefined));
+    // MOCK31 (FB86): a desktop fetches the frame's zoom plate once the room rests; a phone waits for its first touch
+    // (TourPage), so its first load stays what it was (FB84, check-budget)
+    if (!phoneScreen()) this.later(() => void this.loadPlate(3));
   }
   /** runs `job` on the next frame where nothing is moving (the same queue the uploads wait in) */
   private later(job: () => void): void {
@@ -629,6 +633,72 @@ export class TourEngine {
     this.poses.set(slotId, poses);
     this.dirty.add(slotId);
   }
+  // ---------- MOCK31 (FB86): the zoom plate ----------
+  /** the plate of the frame shown: its texture key, or null when the frame has none (or the build shows other slots
+   *  or lights than the plate: the internal build's `public: false` slots, its own light pages) */
+  private plateKey(r: TourData = tour): string | null {
+    const z = r.zoom_plate;
+    if (!z || this.gl.width > z.width) return null;
+    if ((r.lights ?? []).some((l) => 'atlas_int' in l && l.atlas_int)) return null;
+    return `${r.room}:zoom`;
+  }
+  /** loads the plate of the frame shown (a zoom asks for it; a desktop fetches it once the room is ready, a phone at its
+   *  first touch: never in a phone's first load, FB84). It fades in where the room is zoomed. */
+  loadPlate(priority = 2): Promise<void> {
+    const key = this.plateKey();
+    const z = tour.zoom_plate;
+    if (!key || !z) return Promise.resolve();
+    if (this.gl.has(key)) return Promise.resolve();
+    const room = tour.room;
+    return this.ensure({ key, url: mediaUrl(z.src, z.width, 'webp'), rect: z.rect, shadow: false, mips: true }, priority, true)
+      .then(() => {
+        if (this.destroyed || tour.room !== room) return;
+        this.plateT = performance.now();
+        this.fadePlate();
+      })
+      .catch(() => undefined);
+  }
+  /** when the plate landed (its fade of 220 ms starts there) */
+  private plateT = 0;
+  private fadePlate(): void {
+    const tick = () => {
+      if (this.destroyed) return;
+      if (!this.anims.size) this.render();
+      if (performance.now() - this.plateT < 260) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  /** whether the plate is drawn now, and its holes: the room zoomed, nothing but the camera moving, the house's own
+   *  frame, every product in it at rest — a slot whose option is not the plate's (a wheel's choice), posed or out of the
+   *  room is a hole, with its lights; more than 8 holes, no plate */
+  private plateNow(): typeof this.gl.plate {
+    const key = this.plateKey();
+    const z = tour.zoom_plate;
+    if (!key || !z || !this.gl.has(key) || this.house !== WM) return null;
+    if (!(this.cam.z > this.rest.z * 1.001) || this.d.fx !== FX.none || this.d.mix > 0 || this.d.doorAmt > 0) return null;
+    if (tour.empty && this.unlitNow() > 0) return null;
+    const holes: Box[] = [...z.holes];
+    for (const s of tour.slots) {
+      const same = z.slots[s.id] !== undefined && z.slots[s.id] === this.selection[s.id] && !this.poses.has(s.id) && this.visible.has(s.id);
+      if (same) continue;
+      holes.push(s.rect);
+      for (const l of tour.lights ?? []) if (l.slot === s.id) holes.push(l.rect);
+    }
+    if (holes.length > 8) return null;
+    const on = Math.min(1, (performance.now() - this.plateT) / 220);
+    return { key, rect: z.rect, on, holes };
+  }
+  /** MOCK31 (FB86): the source pixels across the canvas a zoom of the frame shown can draw from: its plate's, else the
+   *  composition's own (a phone's 1280) */
+  get sourceWidth(): number {
+    return this.plateKey() ? tour.zoom_plate!.width : this.gl.width;
+  }
+  /** the tests and the evidence: the plate's state now */
+  zoomTileInfo(): { has: boolean; loaded: boolean; on: number; holes: number } {
+    const key = this.plateKey();
+    const p = this.plateNow();
+    return { has: !!key, loaded: !!key && this.gl.has(key), on: p?.on ?? 0, holes: p?.holes.length ?? 0 };
+  }
   /** the slot is at rest again: in the room or out of it */
   settle(slotId: string, visible: boolean): void {
     this.poses.delete(slotId);
@@ -697,6 +767,7 @@ export class TourEngine {
     const px = this.flush();
     this.d.cam = this.cam;
     this.d.vp = this.vp;
+    this.gl.plate = this.plateNow();
     this.gl.display(this.d, this.front, !LEGACY && this.anims.size ? this.scale : 1);
     return px;
   }

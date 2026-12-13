@@ -142,7 +142,7 @@ test.describe('MOCK6: the kids’ rooms and the wheel of many options', () => {
       expect(await hashes(page), `${room} rests on the plain composition of its layers`).toEqual(want);
       await expect(page.locator('.tour-spot')).toHaveCount(k.count);
       for (const id of ['bed', 'desk', 'desk-chair']) await expect(page.locator(`.tour-spot[data-slot="${id}"]`)).toHaveCount(0);
-      await expect(page.locator('.tour-sale')).toHaveText(saleLine(room));
+      await expect(page.locator('#tour-more .tour-sale')).toHaveText(saleLine(room));
       await expect(page.locator('#tour-title')).toHaveText(k.title);
       // the prints' rights are unclear: ×1 only, no zoom in the frame
       expect(d.zoom).toBe(false);
@@ -308,7 +308,7 @@ test.describe('MOCK6: the kids’ rooms and the wheel of many options', () => {
     await atRest(page);
     await expect(page.locator('.tour-spot[data-slot="ledge-planter"]')).toHaveCount(1);
     await expect(page.locator('.tour-spot')).toHaveCount(d.for_sale);
-    await expect(page.locator('.tour-sale')).toHaveText('19 מוצרים למכירה בחדר');
+    await expect(page.locator('#tour-more .tour-sale')).toHaveText('19 מוצרים למכירה בחדר');
   });
 
   // FB20 (2026-11-26): the wheel of many options is the 3D ring; its fixture of ten is tested in e2e/mock7.spec.ts
