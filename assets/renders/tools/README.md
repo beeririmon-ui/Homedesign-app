@@ -19,7 +19,7 @@ render-agent, ‏2026-12-01 (FB36). זה האינדקס של הכלים שהסק
 ## 1. `wheel/`: אפשרות גלגל בחדר
 | כלי | שימוש |
 | --- | --- |
-| `room.py` | `room.py <key>...`: טוען פריים מקובץ הסיור, מרכיב כמו השער של האתר, ומדפיס את ה-gate. המפתחות: ‏living, ‏dining, ‏dining-d2, ‏bath, ‏bath-b1, ‏master, ‏master-mb1, ‏boy, ‏girl, ‏work |
+| `room.py` | `room.py <key>...`: טוען פריים מקובץ הסיור, מרכיב כמו השער של האתר, ומדפיס את ה-gate. המפתחות: ‏living, ‏dining, ‏dining-d2, ‏bath, ‏bath-b1, ‏master, ‏master-mb1, ‏boy, ‏girl, ‏work. **מ-FB82 (2026-12-13):** כל קובץ סיור חי בכל סגנון, בשם `<config>.<style>` (למשל `living-room.nordic`, ‏`dining-d2.japandi`), לפי סוג השער שלו (stack, ‏finish, ‏fb16) |
 | `edit.py` | `prep <room> <name> <slot> x0 y0 x1 y1` · ‏`reg <name> [ret]` · ‏`cut <name> '<json>'` · ‏`verify <name> ['<json>']` |
 | `polycut.py` | `<name> '{"polys": [...], "refit": [{"center": [x,y], "height": h}], "cut": {...}}'`: מסכה ממצולע שנצמד ב-GrabCut, הגזירה, והתאמת גודל |
 | `gmask.py`, ‏`rmask.py`, ‏`hmask.py`, ‏`emask.py` | `<name> '<rects>' [...]`: מסכות של GrabCut, של יחס שלא מושפע מאור (מנורות), של שינוי טקסטורה, ושל קצוות |
@@ -27,13 +27,14 @@ render-agent, ‏2026-12-01 (FB36). זה האינדקס של הכלים שהסק
 | `homog.py` | `<name> <new> '<src quad>' '<dst quad>' <mask>`: חפץ שטוח על הרצפה, אל המתאר של ברירת המחדל |
 | `sconce_halo.py` | `<name> '{"lamps": [{"src": [cx,cy,r], "dst": [cx,cy,r]}], "glow_off": [k], "rho": [r0,r1]}'`: מנורת הילה בגודל הכרטיס, וההילה כאלפא נוסף |
 | `fixes.py` | `<name> '<json>'`: ‏`toe` (נקודת השחור) ו-`shadow_cap` |
-| `recolour_layer.py` | `<room> <slot> <out> <sku_from.jpg> '<box>' <sku_to.jpg> '<box>' [linear|lab [scale]]`: צבע אחר של אותו מוצר בחדר, עם האלפא והצל של ברירת המחדל |
-| `recolour.py` | `<src.png> <out.png> <sku_from.jpg> '<box>' <sku_to.jpg> '<box>' <note>`: אותו דבר לצילום סטודיו |
+| `recolour_layer.py` | `<room> <slot> <out> <sku_from.jpg> '<box>' <sku_to.jpg> '<box>' [linear|lab [scale]]`: צבע אחר של אותו מוצר בחדר, עם האלפא והצל של ברירת המחדל. **מ-FB82:** `--hex <room> <slot> <out> <from_hex> <to_hex> [linear|lab] [--product P] [--out D]`: הצבעים מערכי ה-hex של ה-SKU בכרטיס, בלי צילום. מקוד: `recolour_rgba` ו-`product_weight` (רק המוצר, לא שולי החדר שבגזירה) |
+| `recolour.py` | `<src.png> <out.png> <sku_from.jpg> '<box>' <sku_to.jpg> '<box>' <note>`: אותו דבר לצילום סטודיו. **מ-FB82:** `--hex <src.png> <out.png> <from_hex> <to_hex> <note> [--mask m.png]`; בלי מסכה, המוצר נמצא מהרקע הקרם (`backdrop_mask`) |
 | `colourfix.py`, ‏`colourfix2.py` | תיקון צבע מתועד, על המוצר בלבד |
 | `grid.py`, ‏`ovl.py` | תצוגה של העריכה עם רשת, או עם קו המסכה |
 | `qa.py` | `<room> <out.jpg> '{"slots": [{"slot", "box", "opts"}], "title"}'`: גיליון QA ב-×1 וב-×2 |
 | `repocheck.py` | `<room> <manifest>`: הרכבה מהריפו בלבד, ו-RND2 מול ברירת המחדל |
-| `publish.py` | `<config.json>`: שכבות, צללים, מניפסט הגלגלים, רשומות פרומפט ו-`assets/manifest.json`. ההגדרות של הסבב בקובץ התצורה (`room-wheel`, פרק 9): ‏`round`, ‏`base_manifest`, ‏`manifest_out`, ‏`date`, ‏`brief`, ‏`plan`, ‏`prompts_dir`. בלי ההגדרות האלה, ההתנהגות של סבב 1 |
+| `publish.py` | `<config.json>`: שכבות, צללים, מניפסט הגלגלים, רשומות פרומפט ו-`assets/manifest.json`. ההגדרות של הסבב בקובץ התצורה (`room-wheel`, פרק 9): ‏`round`, ‏`base_manifest`, ‏`manifest_out`, ‏`date`, ‏`brief`, ‏`plan`, ‏`prompts_dir`. בלי ההגדרות האלה, ההתנהגות של סבב 1. **מ-FB82:** כל סגנון, ‏`files_dir` (קבצים חדשים בלבד), ‏`minimal` (מניפסט גלגלים של הסבב בלבד), ‏`studio_manifest_out`, אפשרות `code_record` (מ-`recolour_batch.py`) וצילום `code_src` |
+| `recolour_batch.py` | `<spec.json> [--only cfg,...] [--out run.json]`: מנה של צביעות בקוד בכל פריים, עם השערים: נתונים, ‏ΔE מול צבע הכרטיס באור החדר, ‏RND2, צל, "מודבק" מול ברירת המחדל, ‏pixcheck ב-1× וב-×3. הכול ב-scratch (FB82) |
 | `ledger.py`, ‏`jobsout.py` | היומן ב-`$HD_SCRATCH/$HD_WHEEL_DIR/jobs.json` (‏`add '<json>'` · ‏`sum`; יומן חדש עם `HD_CAP`), והעתקה שלו לריפו. סיכום לפי `budget` כשיש |
 | `sup.py`, ‏`dl.sh`, ‏`conv.py`, ‏`csheet.py` | צילומי ה-SKU אל `$HD_SCRATCH/$HD_WHEEL_DIR/sup/<card>/`, וגיליון שלהם |
 

@@ -1,0 +1,56 @@
+{
+ "asset_id": "wheel-studio-boho-table-runner-aliexpress-french-linen-stonewash-40x140-moss-green",
+ "variant": "table-runner-aliexpress-french-linen-stonewash-40x140-moss-green",
+ "date": "2026-12-13",
+ "brief": "status/fb82-recolour-2026-12-13.md",
+ "plan": "status/var2-queue.md (FB82 code lane, Q56/Q58/Q60/Q62/Q64/Q65)",
+ "jobs": [
+  {
+   "model": "code",
+   "tokens": 0,
+   "tool": "assets/renders/tools/wheel/recolour.py --hex",
+   "input": "assets/renders/wheel-studio/warm-modern/dining/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png"
+  }
+ ],
+ "seed": "code (deterministic)",
+ "post": {
+  "recolour": {
+   "method": "colour-only, in code (0 tokens): our own still of the same model x the ratio of the card's two option colours (hex, no photograph) in linear light, on the product only (its matte; the backdrop and the contact shadow untouched), the fine grain kept",
+   "source_still": "/home/user/homedesign-app/assets/renders/wheel-studio/warm-modern/dining/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
+   "from_hex": "#B07A44",
+   "to_hex": "#6B7046",
+   "mode": "linear",
+   "ratio_linear": [
+    0.337,
+    0.8324,
+    1.0591
+   ],
+   "clipped_px": 0,
+   "matte": "backdrop_mask (chromaticity of the cream backdrop, darker-only)",
+   "product_px": 152671,
+   "source_lab": [
+    53.8,
+    20.0,
+    35.0
+   ],
+   "new_lab": [
+    43.5,
+    -5.1,
+    19.3
+   ],
+   "source_de00_exposure_matched": 3.65,
+   "de00_exposure_matched": 3.32,
+   "note": "from table-runner-aliexpress-french-linen-stonewash-40x140 (caramel)"
+  },
+  "fix": null
+ },
+ "check": {
+  "de00_exposure_matched_vs_card_hex": 3.32,
+  "source_de00_vs_its_card_hex": 3.65,
+  "rule": "<= 3.5, or <= 5 and no more than 1.5 over the source still's own",
+  "spec_2_1": "the source still's (same geometry, backdrop and shadow untouched)",
+  "aspect": "the source still's (same model)"
+ },
+ "supplier_pixel_check": "no copy",
+ "references": "none: the colours are the card's option values (hex); the source is our own studio still of the same model"
+}

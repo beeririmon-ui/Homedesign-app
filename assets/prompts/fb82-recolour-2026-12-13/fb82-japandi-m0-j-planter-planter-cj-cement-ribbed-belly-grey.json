@@ -1,0 +1,165 @@
+{
+ "asset_id": "fb82-japandi-m0-j-planter-planter-cj-cement-ribbed-belly-grey",
+ "date": "2026-12-13",
+ "brief": "status/fb82-recolour-2026-12-13.md",
+ "plan": "status/var2-queue.md (FB82 code lane, Q56/Q58/Q60/Q62/Q64/Q65)",
+ "room": "living-room.japandi",
+ "frame": "M0-J",
+ "slot": "planter",
+ "product": "planter-cj-cement-ribbed-belly-grey",
+ "card": "data/products/planter/planter-cj-cement-ribbed-belly.json",
+ "sku": "CJJT154204203CX",
+ "option": {
+  "color": "grey",
+  "size": "large"
+ },
+ "job": {
+  "model": "code",
+  "tokens": 0,
+  "tool": "assets/renders/tools/wheel/recolour_batch.py (recolour_layer.recolour_rgba, product_weight)",
+  "record": {
+   "key": "f82-j-m0-j-planter-1",
+   "cfg": "living-room.japandi",
+   "slot": "planter",
+   "card": "planter-cj-cement-ribbed-belly",
+   "colorway": "grey",
+   "sku": "CJJT154204203CX",
+   "from_hex": "#D9CBB3",
+   "to_hex": "#9A9A96",
+   "mode": "linear",
+   "gates": {
+    "pasted": {
+     "ok": true,
+     "score": 4.28,
+     "default_score": 5.5,
+     "fails": [
+      "SHARP 1.17 (sharper than the plate)",
+      "GRAIN 0.62 (smoother)",
+      "CONTACT -15.6 L* (indicative)",
+      "SHADOW x2"
+     ],
+     "default_fails": [
+      "GRAIN 0.57 (smoother)",
+      "CONTACT -15.6 L* (indicative)",
+      "EDGE x1",
+      "SHADOW x2"
+     ],
+     "sharp": 1.167,
+     "grain": 0.616,
+     "default_grain": 0.573,
+     "black": {
+      "p05_L": 6.43,
+      "plate_p05_L": 3.99,
+      "below_by": 0.0
+     },
+     "toe": null
+    },
+    "dE": {
+     "ok": true,
+     "de00_room": 0.68,
+     "option_lab": [
+      19.4,
+      0.5,
+      0.2
+     ],
+     "predicted_lab": [
+      19.7,
+      0.8,
+      0.7
+     ],
+     "default_lab": [
+      28.3,
+      1.6,
+      5.9
+     ],
+     "card_from_lab": [
+      82.1,
+      1.0,
+      13.7
+     ],
+     "card_to_lab": [
+      63.5,
+      -0.7,
+      2.1
+     ],
+     "default_vs_card_exp": 1.31,
+     "option_vs_card_exp": 1.41
+    },
+    "rnd2": {
+     "ok": true,
+     "pre_outside_px": 0,
+     "display_outside_px": 0,
+     "display_changed_px": 31112
+    },
+    "shadow": {
+     "ok": true,
+     "note": "the default's shadow, unchanged"
+    },
+    "pix": {
+     "ok": true,
+     "x1": {
+      "still": "f82-j-m0-j-planter-1-layer.png",
+      "card": "planter-cj-cement-ribbed-belly",
+      "photos": 11,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "04.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 6
+     },
+     "x3": {
+      "still": "f82-j-m0-j-planter-1-x3.png",
+      "card": "planter-cj-cement-ribbed-belly",
+      "photos": 11,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "05.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 4
+     }
+    }
+   },
+   "fails": [],
+   "source": "default",
+   "source_layers": [
+    "layers/planter/planter-cj-cement-ribbed-belly-fix1.png"
+   ],
+   "source_shadows": [
+    "shadows/planter/planter-cj-cement-ribbed-belly.png"
+   ],
+   "pot": "pot only: rows below 1118 (the trunk narrows to 73 px of the pot's 219)",
+   "factors": [
+    0.467,
+    0.542,
+    0.6773
+   ],
+   "clipped_px": 0,
+   "files": [
+    {
+     "layer": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/living-room.japandi/opt/f82-j-m0-j-planter-1-layer.png",
+     "shadow": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/living-room.japandi/opt/f82-j-m0-j-planter-1-shadow.png"
+    }
+   ],
+   "bbox_px": [
+    2334,
+    687,
+    2645,
+    1327
+   ],
+   "crop_box": [
+    2266,
+    619,
+    2714,
+    1396
+   ],
+   "method": "colour-only, in code (0 tokens): the default layer's pre-grade RGB x the two card option colours' (the SKU values' hex, no photograph) main-colour ratio in linear light, per channel; alpha and shadow the default's; on the product only (the room margin of the cut's edge band kept: product_weight), the fine grain (sigma 0.8 px) kept at its amplitude",
+   "secs": 13.8
+  }
+ },
+ "seed": "code (deterministic)",
+ "references_policy": "no photograph is an input: the colours are the card's own option values (hex); no supplier pixel is in a layer or a committed file"
+}

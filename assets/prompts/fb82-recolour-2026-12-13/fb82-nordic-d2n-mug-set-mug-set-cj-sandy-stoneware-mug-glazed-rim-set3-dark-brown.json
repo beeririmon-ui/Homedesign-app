@@ -1,0 +1,161 @@
+{
+ "asset_id": "fb82-nordic-d2n-mug-set-mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-dark-brown",
+ "date": "2026-12-13",
+ "brief": "status/fb82-recolour-2026-12-13.md",
+ "plan": "status/var2-queue.md (FB82 code lane, Q56/Q58/Q60/Q62/Q64/Q65)",
+ "room": "dining-d2.nordic",
+ "frame": "D2N",
+ "slot": "mug-set",
+ "product": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-dark-brown",
+ "card": "data/products/dining/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.json",
+ "sku": "CJHS114636402BY",
+ "option": {
+  "color": "dark-brown",
+  "size": "350ml"
+ },
+ "job": {
+  "model": "code",
+  "tokens": 0,
+  "tool": "assets/renders/tools/wheel/recolour_batch.py (recolour_layer.recolour_rgba, product_weight)",
+  "record": {
+   "key": "f82-n-d2-n-mug-set-1",
+   "cfg": "dining-d2.nordic",
+   "slot": "mug-set",
+   "card": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3",
+   "colorway": "dark-brown",
+   "sku": "CJHS114636402BY",
+   "from_hex": "#CDBFA6",
+   "to_hex": "#B9A58A",
+   "mode": "linear",
+   "gates": {
+    "pasted": {
+     "ok": true,
+     "score": 4.0,
+     "default_score": 4.06,
+     "fails": [
+      "SHARP 0.45 (softer)",
+      "LIGHT 120 deg (indicative)"
+     ],
+     "default_fails": [
+      "SHARP 0.37 (softer)",
+      "GRAIN 0.79 (smoother)",
+      "LIGHT 119 deg (indicative)"
+     ],
+     "sharp": 0.447,
+     "grain": 0.917,
+     "default_grain": 0.79,
+     "black": {
+      "p05_L": 27.37,
+      "plate_p05_L": 4.85,
+      "below_by": 0.0
+     },
+     "toe": null
+    },
+    "dE": {
+     "ok": true,
+     "de00_room": 0.51,
+     "option_lab": [
+      65.1,
+      4.7,
+      18.3
+     ],
+     "predicted_lab": [
+      64.5,
+      4.9,
+      18.4
+     ],
+     "default_lab": [
+      73.2,
+      2.8,
+      16.5
+     ],
+     "card_from_lab": [
+      77.8,
+      0.9,
+      14.3
+     ],
+     "card_to_lab": [
+      68.7,
+      3.0,
+      16.6
+     ],
+     "default_vs_card_exp": 2.88,
+     "option_vs_card_exp": 2.19
+    },
+    "rnd2": {
+     "ok": true,
+     "pre_outside_px": 0,
+     "display_outside_px": 0,
+     "display_changed_px": 4165
+    },
+    "shadow": {
+     "ok": true,
+     "note": "the default's shadow, unchanged"
+    },
+    "pix": {
+     "ok": true,
+     "x1": {
+      "still": "f82-n-d2-n-mug-set-1-layer.png",
+      "card": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3",
+      "photos": 6,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "00.jpg",
+       "inliers": 0,
+       "ncc_hf": null
+      },
+      "max_inliers": 0
+     },
+     "x3": {
+      "still": "f82-n-d2-n-mug-set-1-x3.png",
+      "card": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3",
+      "photos": 6,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "02.jpg",
+       "inliers": 2,
+       "ncc_hf": null
+      },
+      "max_inliers": 2
+     }
+    }
+   },
+   "fails": [],
+   "source": "default",
+   "source_layers": [
+    "layers/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-fix3.png"
+   ],
+   "source_shadows": [
+    null
+   ],
+   "factors": [
+    0.7956,
+    0.7229,
+    0.6672
+   ],
+   "clipped_px": 0,
+   "files": [
+    {
+     "layer": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/dining-d2.nordic/opt/f82-n-d2-n-mug-set-1-layer.png",
+     "shadow": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/dining-d2.nordic/opt/f82-n-d2-n-mug-set-1-shadow.png"
+    }
+   ],
+   "bbox_px": [
+    1306,
+    410,
+    1409,
+    459
+   ],
+   "crop_box": [
+    1238,
+    342,
+    1478,
+    528
+   ],
+   "method": "colour-only, in code (0 tokens): the default layer's pre-grade RGB x the two card option colours' (the SKU values' hex, no photograph) main-colour ratio in linear light, per channel; alpha and shadow the default's; on the product only (the room margin of the cut's edge band kept: product_weight), the fine grain (sigma 0.8 px) kept at its amplitude",
+   "secs": 9.8
+  }
+ },
+ "seed": "code (deterministic)",
+ "references_policy": "no photograph is an input: the colours are the card's own option values (hex); no supplier pixel is in a layer or a committed file"
+}

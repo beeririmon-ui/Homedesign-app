@@ -1,0 +1,306 @@
+{
+ "id": "manifest-fb82",
+ "style": "japandi",
+ "created": "2026-12-13",
+ "brief": "status/fb82-recolour-2026-12-13.md",
+ "status": "not QA'd; HD_PUBLIC=0 only (rule 7)",
+ "note": "a round's studio rows (variants format), beside the style's manifest.json, which is unchanged",
+ "variants": [
+  {
+   "variant": "planter-cj-cement-ribbed-belly-grey",
+   "room": "living-room",
+   "slot": "planter",
+   "default": false,
+   "products": [
+    {
+     "card_id": "planter-cj-cement-ribbed-belly",
+     "card": "data/products/planter/planter-cj-cement-ribbed-belly.json",
+     "sku": "CJJT154204203CX",
+     "option": {
+      "color": "grey",
+      "size": "large"
+     },
+     "role": "planter"
+    }
+   ],
+   "png": "assets/renders/wheel-studio/japandi/living-room/planter/planter-cj-cement-ribbed-belly-grey.png",
+   "webp": "assets/renders/wheel-studio/japandi/living-room/planter/planter-cj-cement-ribbed-belly-grey.webp",
+   "prompt_record": "assets/prompts/fb82-recolour-2026-12-13/studio-planter-cj-cement-ribbed-belly-grey.json",
+   "check": {
+    "de00_exposure_matched_vs_card_hex": 0.14,
+    "source_de00_vs_its_card_hex": 4.69,
+    "rule": "<= 3.5, or <= 5 and no more than 1.5 over the source still's own",
+    "spec_2_1": "the source still's (same geometry, backdrop and shadow untouched)",
+    "aspect": "the source still's (same model)"
+   },
+   "post": {
+    "recolour": {
+     "method": "colour-only, in code (0 tokens): our own still of the same model x the ratio of the card's two option colours (hex, no photograph) in linear light, on the product only (its matte; the backdrop and the contact shadow untouched), the fine grain kept",
+     "source_still": "/home/user/homedesign-app/assets/renders/wheel-studio/warm-modern/living-room/planter/planter-cj-cement-ribbed-belly.png",
+     "from_hex": "#D9CBB3",
+     "to_hex": "#9A9A96",
+     "mode": "linear",
+     "ratio_linear": [
+      0.467,
+      0.542,
+      0.6773
+     ],
+     "clipped_px": 0,
+     "matte": "backdrop_mask (chromaticity of the cream backdrop, darker-only)",
+     "product_px": 469086,
+     "source_lab": [
+      60.0,
+      1.3,
+      4.6
+     ],
+     "new_lab": [
+      45.4,
+      0.4,
+      -3.6
+     ],
+     "source_de00_exposure_matched": 4.69,
+     "de00_exposure_matched": 5.18,
+     "note": "from planter-cj-cement-ribbed-belly (beige)"
+    },
+    "fix": {
+     "factors_linear": [
+      1.0496,
+      1.0008,
+      0.8422
+     ],
+     "de00_before": 5.18,
+     "de00_after": 0.14
+    },
+    "supplier_pixel_check": "no copy",
+    "round": "wheels fb82 2026-12-13"
+   }
+  },
+  {
+   "variant": "tea-towel-aliexpress-pure-linen-towel-38x55-black",
+   "room": "dining",
+   "slot": "tea-towel",
+   "default": false,
+   "products": [
+    {
+     "card_id": "tea-towel-aliexpress-pure-linen-towel-38x55",
+     "card": "data/products/dining/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55.json",
+     "sku": "12000059652334999",
+     "option": {
+      "color": "black",
+      "set": "1pc"
+     },
+     "role": "tea-towel"
+    }
+   ],
+   "png": "assets/renders/wheel-studio/japandi/dining/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55-black.png",
+   "webp": "assets/renders/wheel-studio/japandi/dining/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55-black.webp",
+   "prompt_record": "assets/prompts/fb82-recolour-2026-12-13/studio-tea-towel-aliexpress-pure-linen-towel-38x55-black.json",
+   "check": {
+    "de00_exposure_matched_vs_card_hex": 0.24,
+    "source_de00_vs_its_card_hex": 5.43,
+    "rule": "<= 3.5, or <= 5 and no more than 1.5 over the source still's own",
+    "spec_2_1": "the source still's (same geometry, backdrop and shadow untouched)",
+    "aspect": "the source still's (same model)"
+   },
+   "post": {
+    "recolour": {
+     "method": "colour-only, in code (0 tokens): our own still of the same model x the ratio of the card's two option colours (hex, no photograph) in linear light, on the product only (its matte; the backdrop and the contact shadow untouched), the fine grain kept",
+     "source_still": "/home/user/homedesign-app/assets/renders/wheel-studio/warm-modern/dining/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55.png",
+     "from_hex": "#B07A44",
+     "to_hex": "#1E1E1E",
+     "mode": "linear",
+     "ratio_linear": [
+      0.0302,
+      0.0669,
+      0.2249
+     ],
+     "clipped_px": 0,
+     "matte": "backdrop_mask (chromaticity of the cream backdrop, darker-only)",
+     "product_px": 213810,
+     "source_lab": [
+      47.2,
+      20.2,
+      30.4
+     ],
+     "new_lab": [
+      8.1,
+      2.5,
+      -2.3
+     ],
+     "source_de00_exposure_matched": 5.43,
+     "de00_exposure_matched": 4.04,
+     "note": "from tea-towel-aliexpress-pure-linen-towel-38x55 (caramel)"
+    },
+    "fix": {
+     "factors_linear": [
+      0.8744,
+      1.054,
+      0.8181
+     ],
+     "de00_before": 4.04,
+     "de00_after": 0.24
+    },
+    "supplier_pixel_check": "no copy",
+    "round": "wheels fb82 2026-12-13"
+   }
+  },
+  {
+   "variant": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-1blue-green",
+   "room": "dining",
+   "slot": "bench-pad",
+   "default": false,
+   "products": [
+    {
+     "card_id": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5",
+     "card": "data/products/dining/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5.json",
+     "sku": "12000045641914188",
+     "option": {
+      "color": "color-1blue-green",
+      "size": "130x35x5"
+     },
+     "role": "bench-pad"
+    }
+   ],
+   "png": "assets/renders/wheel-studio/japandi/dining/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-1blue-green.png",
+   "webp": "assets/renders/wheel-studio/japandi/dining/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-1blue-green.webp",
+   "prompt_record": "assets/prompts/fb82-recolour-2026-12-13/studio-bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-1blue-green.json",
+   "check": {
+    "de00_exposure_matched_vs_card_hex": 0.17,
+    "source_de00_vs_its_card_hex": 8.83,
+    "rule": "<= 3.5, or <= 5 and no more than 1.5 over the source still's own",
+    "spec_2_1": "the source still's (same geometry, backdrop and shadow untouched)",
+    "aspect": "the source still's (same model)"
+   },
+   "post": {
+    "recolour": {
+     "method": "colour-only, in code (0 tokens): our own still of the same model x the ratio of the card's two option colours (hex, no photograph) in linear light, on the product only (its matte; the backdrop and the contact shadow untouched), the fine grain kept",
+     "source_still": "/home/user/homedesign-app/assets/renders/wheel-studio/warm-modern/dining/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5.png",
+     "from_hex": "#BFAE8A",
+     "to_hex": "#5E7D5A",
+     "mode": "linear",
+     "ratio_linear": [
+      0.2142,
+      0.4816,
+      0.3995
+     ],
+     "clipped_px": 0,
+     "matte": "backdrop_mask (chromaticity of the cream backdrop, darker-only)",
+     "product_px": 145706,
+     "source_lab": [
+      85.0,
+      2.4,
+      9.5
+     ],
+     "new_lab": [
+      59.0,
+      -18.9,
+      7.8
+     ],
+     "source_de00_exposure_matched": 8.83,
+     "de00_exposure_matched": 5.93,
+     "note": "from bench-pad-aliexpress-linen-look-box-cushion-130x35x5 (color-9-khaki)"
+    },
+    "fix": {
+     "factors_linear": [
+      1.0765,
+      1.0056,
+      0.7195
+     ],
+     "de00_before": 5.93,
+     "de00_after": 0.17
+    },
+    "supplier_pixel_check": "no copy",
+    "round": "wheels fb82 2026-12-13"
+   }
+  },
+  {
+   "variant": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-2-dark-blue",
+   "room": "dining",
+   "slot": "bench-pad",
+   "default": false,
+   "products": [
+    {
+     "card_id": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5",
+     "card": "data/products/dining/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5.json",
+     "sku": "12000045641914223",
+     "option": {
+      "color": "color-2-dark-blue",
+      "size": "130x35x5"
+     },
+     "role": "bench-pad"
+    }
+   ],
+   "png": "assets/renders/wheel-studio/japandi/dining/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-2-dark-blue.png",
+   "webp": "assets/renders/wheel-studio/japandi/dining/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-2-dark-blue.webp",
+   "prompt_record": "assets/prompts/fb82-recolour-2026-12-13/studio-bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-2-dark-blue.json",
+   "check": {
+    "de00_exposure_matched_vs_card_hex": 0.12,
+    "source_de00_vs_its_card_hex": 8.83,
+    "rule": "<= 3.5, or <= 5 and no more than 1.5 over the source still's own",
+    "spec_2_1": "the source still's (same geometry, backdrop and shadow untouched)",
+    "aspect": "the source still's (same model)"
+   },
+   "post": {
+    "recolour": {
+     "method": "colour-only, in code (0 tokens): our own still of the same model x the ratio of the card's two option colours (hex, no photograph) in linear light, on the product only (its matte; the backdrop and the contact shadow untouched), the fine grain kept",
+     "source_still": "/home/user/homedesign-app/assets/renders/wheel-studio/warm-modern/dining/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5.png",
+     "from_hex": "#BFAE8A",
+     "to_hex": "#25344F",
+     "mode": "linear",
+     "ratio_linear": [
+      0.0358,
+      0.0808,
+      0.3055
+     ],
+     "clipped_px": 0,
+     "matte": "backdrop_mask (chromaticity of the cream backdrop, darker-only)",
+     "product_px": 145706,
+     "source_lab": [
+      85.0,
+      2.4,
+      9.5
+     ],
+     "new_lab": [
+      27.9,
+      8.6,
+      -30.4
+     ],
+     "source_de00_exposure_matched": 8.83,
+     "de00_exposure_matched": 3.64,
+     "note": "from bench-pad-aliexpress-linen-look-box-cushion-130x35x5 (color-9-khaki)"
+    },
+    "fix": {
+     "factors_linear": [
+      1.1208,
+      1.0551,
+      0.7487
+     ],
+     "de00_before": 3.64,
+     "de00_after": 0.12
+    },
+    "supplier_pixel_check": "no copy",
+    "round": "wheels fb82 2026-12-13"
+   }
+  }
+ ],
+ "rounds": [
+  {
+   "round": "wheels fb82 2026-12-13",
+   "room": "living-room",
+   "brief": "status/fb82-recolour-2026-12-13.md",
+   "added": [
+    "planter-cj-cement-ribbed-belly-grey"
+   ]
+  },
+  {
+   "round": "wheels fb82 2026-12-13",
+   "room": "dining",
+   "brief": "status/fb82-recolour-2026-12-13.md",
+   "added": [
+    "tea-towel-aliexpress-pure-linen-towel-38x55-black",
+    "bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-1blue-green",
+    "bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-2-dark-blue"
+   ]
+  }
+ ]
+}

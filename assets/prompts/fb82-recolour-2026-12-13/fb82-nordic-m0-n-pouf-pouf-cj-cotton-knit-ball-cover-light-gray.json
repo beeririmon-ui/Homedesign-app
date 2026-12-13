@@ -1,0 +1,158 @@
+{
+ "asset_id": "fb82-nordic-m0-n-pouf-pouf-cj-cotton-knit-ball-cover-light-gray",
+ "date": "2026-12-13",
+ "brief": "status/fb82-recolour-2026-12-13.md",
+ "plan": "status/var2-queue.md (FB82 code lane, Q56/Q58/Q60/Q62/Q64/Q65)",
+ "room": "living-room.nordic",
+ "frame": "M0-N",
+ "slot": "pouf",
+ "product": "pouf-cj-cotton-knit-ball-cover-light-gray",
+ "card": "data/products/pouf/pouf-cj-cotton-knit-ball-cover.json",
+ "sku": "CJYD270221602BY",
+ "option": {
+  "color": "light-gray"
+ },
+ "job": {
+  "model": "code",
+  "tokens": 0,
+  "tool": "assets/renders/tools/wheel/recolour_batch.py (recolour_layer.recolour_rgba, product_weight)",
+  "record": {
+   "key": "f82-n-m0-n-pouf-1",
+   "cfg": "living-room.nordic",
+   "slot": "pouf",
+   "card": "pouf-cj-cotton-knit-ball-cover",
+   "colorway": "light-gray",
+   "sku": "CJYD270221602BY",
+   "from_hex": "#E6DCC8",
+   "to_hex": "#BDBDBB",
+   "mode": "linear",
+   "gates": {
+    "pasted": {
+     "ok": true,
+     "score": 0.89,
+     "default_score": 0.92,
+     "fails": [
+      "GRAIN 1.52 (noisier than the plate)"
+     ],
+     "default_fails": [
+      "SHARP 1.16 (sharper than the plate)",
+      "GRAIN 1.52 (noisier than the plate)"
+     ],
+     "sharp": 1.013,
+     "grain": 1.523,
+     "default_grain": 1.517,
+     "black": {
+      "p05_L": 19.0,
+      "plate_p05_L": 10.85,
+      "below_by": 0.0
+     },
+     "toe": null
+    },
+    "dE": {
+     "ok": true,
+     "de00_room": 0.23,
+     "option_lab": [
+      49.9,
+      2.5,
+      0.7
+     ],
+     "predicted_lab": [
+      49.8,
+      2.5,
+      0.9
+     ],
+     "default_lab": [
+      58.1,
+      3.3,
+      8.0
+     ],
+     "card_from_lab": [
+      87.9,
+      0.1,
+      11.0
+     ],
+     "card_to_lab": [
+      76.5,
+      -0.3,
+      1.0
+     ],
+     "default_vs_card_exp": 4.33,
+     "option_vs_card_exp": 3.88
+    },
+    "rnd2": {
+     "ok": true,
+     "pre_outside_px": 0,
+     "display_outside_px": 0,
+     "display_changed_px": 58396
+    },
+    "shadow": {
+     "ok": true,
+     "note": "the default's shadow, unchanged"
+    },
+    "pix": {
+     "ok": true,
+     "x1": {
+      "still": "f82-n-m0-n-pouf-1-layer.png",
+      "card": "pouf-cj-cotton-knit-ball-cover",
+      "photos": 5,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "00.jpg",
+       "inliers": 0,
+       "ncc_hf": null
+      },
+      "max_inliers": 0
+     },
+     "x3": {
+      "still": "f82-n-m0-n-pouf-1-x3.png",
+      "card": "pouf-cj-cotton-knit-ball-cover",
+      "photos": 5,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "00.jpg",
+       "inliers": 2,
+       "ncc_hf": null
+      },
+      "max_inliers": 2
+     }
+    }
+   },
+   "fails": [],
+   "source": "default",
+   "source_layers": [
+    "../layers/pouf/pouf-cj-cotton-knit-ball-cover.png"
+   ],
+   "source_shadows": [
+    "../shadows/pouf/pouf-cj-cotton-knit-ball-cover-v2.png"
+   ],
+   "factors": [
+    0.644,
+    0.7116,
+    0.8606
+   ],
+   "clipped_px": 0,
+   "files": [
+    {
+     "layer": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/living-room.nordic/opt/f82-n-m0-n-pouf-1-layer.png",
+     "shadow": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/living-room.nordic/opt/f82-n-m0-n-pouf-1-shadow.png"
+    }
+   ],
+   "bbox_px": [
+    2391,
+    1330,
+    2719,
+    1529
+   ],
+   "crop_box": [
+    2323,
+    1262,
+    2720,
+    1530
+   ],
+   "method": "colour-only, in code (0 tokens): the default layer's pre-grade RGB x the two card option colours' (the SKU values' hex, no photograph) main-colour ratio in linear light, per channel; alpha and shadow the default's; on the product only (the room margin of the cut's edge band kept: product_weight), the fine grain (sigma 0.8 px) kept at its amplitude",
+   "secs": 14.0
+  }
+ },
+ "seed": "code (deterministic)",
+ "references_policy": "no photograph is an input: the colours are the card's own option values (hex); no supplier pixel is in a layer or a committed file"
+}

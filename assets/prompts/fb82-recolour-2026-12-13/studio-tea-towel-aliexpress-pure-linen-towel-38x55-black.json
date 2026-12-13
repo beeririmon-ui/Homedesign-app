@@ -1,0 +1,64 @@
+{
+ "asset_id": "wheel-studio-japandi-tea-towel-aliexpress-pure-linen-towel-38x55-black",
+ "variant": "tea-towel-aliexpress-pure-linen-towel-38x55-black",
+ "date": "2026-12-13",
+ "brief": "status/fb82-recolour-2026-12-13.md",
+ "plan": "status/var2-queue.md (FB82 code lane, Q56/Q58/Q60/Q62/Q64/Q65)",
+ "jobs": [
+  {
+   "model": "code",
+   "tokens": 0,
+   "tool": "assets/renders/tools/wheel/recolour.py --hex",
+   "input": "assets/renders/wheel-studio/warm-modern/dining/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55.png"
+  }
+ ],
+ "seed": "code (deterministic)",
+ "post": {
+  "recolour": {
+   "method": "colour-only, in code (0 tokens): our own still of the same model x the ratio of the card's two option colours (hex, no photograph) in linear light, on the product only (its matte; the backdrop and the contact shadow untouched), the fine grain kept",
+   "source_still": "/home/user/homedesign-app/assets/renders/wheel-studio/warm-modern/dining/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55.png",
+   "from_hex": "#B07A44",
+   "to_hex": "#1E1E1E",
+   "mode": "linear",
+   "ratio_linear": [
+    0.0302,
+    0.0669,
+    0.2249
+   ],
+   "clipped_px": 0,
+   "matte": "backdrop_mask (chromaticity of the cream backdrop, darker-only)",
+   "product_px": 213810,
+   "source_lab": [
+    47.2,
+    20.2,
+    30.4
+   ],
+   "new_lab": [
+    8.1,
+    2.5,
+    -2.3
+   ],
+   "source_de00_exposure_matched": 5.43,
+   "de00_exposure_matched": 4.04,
+   "note": "from tea-towel-aliexpress-pure-linen-towel-38x55 (caramel)"
+  },
+  "fix": {
+   "factors_linear": [
+    0.8744,
+    1.054,
+    0.8181
+   ],
+   "de00_before": 4.04,
+   "de00_after": 0.24
+  }
+ },
+ "check": {
+  "de00_exposure_matched_vs_card_hex": 0.24,
+  "source_de00_vs_its_card_hex": 5.43,
+  "rule": "<= 3.5, or <= 5 and no more than 1.5 over the source still's own",
+  "spec_2_1": "the source still's (same geometry, backdrop and shadow untouched)",
+  "aspect": "the source still's (same model)"
+ },
+ "supplier_pixel_check": "no copy",
+ "references": "none: the colours are the card's option values (hex); the source is our own studio still of the same model"
+}

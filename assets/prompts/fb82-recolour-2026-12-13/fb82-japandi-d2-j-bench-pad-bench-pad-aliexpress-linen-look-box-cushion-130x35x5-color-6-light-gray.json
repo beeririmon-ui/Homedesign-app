@@ -1,0 +1,164 @@
+{
+ "asset_id": "fb82-japandi-d2-j-bench-pad-bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-6-light-gray",
+ "date": "2026-12-13",
+ "brief": "status/fb82-recolour-2026-12-13.md",
+ "plan": "status/var2-queue.md (FB82 code lane, Q56/Q58/Q60/Q62/Q64/Q65)",
+ "room": "dining-d2.japandi",
+ "frame": "D2-J",
+ "slot": "bench-pad",
+ "product": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-6-light-gray",
+ "card": "data/products/dining/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5.json",
+ "sku": "12000045641914293",
+ "option": {
+  "color": "color-6-light-gray",
+  "size": "130x35x5"
+ },
+ "job": {
+  "model": "code",
+  "tokens": 0,
+  "tool": "assets/renders/tools/wheel/recolour_batch.py (recolour_layer.recolour_rgba, product_weight)",
+  "record": {
+   "key": "f82-j-d2-j-bench-pad-4",
+   "cfg": "dining-d2.japandi",
+   "slot": "bench-pad",
+   "card": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5",
+   "colorway": "color-6-light-gray",
+   "sku": "12000045641914293",
+   "from_hex": "#9A9A96",
+   "to_hex": "#BDBDBB",
+   "mode": "lab",
+   "gates": {
+    "pasted": {
+     "ok": true,
+     "score": 7.0,
+     "default_score": 9.0,
+     "fails": [
+      "SHARP 0.56 (softer)",
+      "GRAIN 1.98 (noisier than the plate)",
+      "EDGE x1",
+      "SHADOW x1"
+     ],
+     "default_fails": [
+      "SHARP 0.51 (softer)",
+      "GRAIN 1.95 (noisier than the plate)",
+      "EDGE x3",
+      "SHADOW x1"
+     ],
+     "sharp": 0.556,
+     "grain": 1.979,
+     "default_grain": 1.951,
+     "black": {
+      "p05_L": 3.02,
+      "plate_p05_L": 0.81,
+      "below_by": 0.0
+     },
+     "toe": null
+    },
+    "dE": {
+     "ok": true,
+     "de00_room": 1.16,
+     "option_lab": [
+      60.0,
+      4.1,
+      9.6
+     ],
+     "predicted_lab": [
+      60.6,
+      4.4,
+      11.1
+     ],
+     "default_lab": [
+      49.9,
+      3.5,
+      10.4
+     ],
+     "card_from_lab": [
+      63.5,
+      -0.7,
+      2.1
+     ],
+     "card_to_lab": [
+      76.5,
+      -0.3,
+      1.0
+     ],
+     "default_vs_card_exp": 8.26,
+     "option_vs_card_exp": 8.76
+    },
+    "rnd2": {
+     "ok": true,
+     "pre_outside_px": 0,
+     "display_outside_px": 0,
+     "display_changed_px": 130894
+    },
+    "shadow": {
+     "ok": true,
+     "note": "the default's shadow, unchanged"
+    },
+    "pix": {
+     "ok": true,
+     "x1": {
+      "still": "f82-j-d2-j-bench-pad-4-layer.png",
+      "card": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5",
+      "photos": 13,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "239.jpg",
+       "inliers": 2,
+       "ncc_hf": null
+      },
+      "max_inliers": 2
+     },
+     "x3": {
+      "still": "f82-j-d2-j-bench-pad-4-x3.png",
+      "card": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5",
+      "photos": 13,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "239.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 3
+     }
+    }
+   },
+   "fails": [],
+   "source": "default",
+   "source_layers": [
+    "layers/D2/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5-fix1.png"
+   ],
+   "source_shadows": [
+    "shadows/D2/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5-fix3.png"
+   ],
+   "factors": [
+    1.2052,
+    0.3906,
+    -1.0781
+   ],
+   "clipped_px": 0,
+   "files": [
+    {
+     "layer": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/dining-d2.japandi/opt/f82-j-d2-j-bench-pad-4-layer.png",
+     "shadow": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/dining-d2.japandi/opt/f82-j-d2-j-bench-pad-4-shadow.png"
+    }
+   ],
+   "bbox_px": [
+    0,
+    1087,
+    725,
+    1529
+   ],
+   "crop_box": [
+    0,
+    1019,
+    794,
+    1530
+   ],
+   "method": "colour-only, in code (0 tokens): the default layer's pre-grade L* x the two card option colours' (the SKU values' hex, no photograph) L* ratio (a soft shoulder above 88), a* and b* shifted by their difference; alpha and shadow the default's; on the product only (the room margin of the cut's edge band kept: product_weight), the fine grain (sigma 0.8 px) kept at its amplitude",
+   "secs": 12.4
+  }
+ },
+ "seed": "code (deterministic)",
+ "references_policy": "no photograph is an input: the colours are the card's own option values (hex); no supplier pixel is in a layer or a committed file"
+}

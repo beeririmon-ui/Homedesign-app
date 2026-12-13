@@ -1,0 +1,169 @@
+{
+ "asset_id": "fb82-warm-modern-m0-w-planter-planter-cj-cement-ribbed-belly-red",
+ "date": "2026-12-13",
+ "brief": "status/fb82-recolour-2026-12-13.md",
+ "plan": "status/var2-queue.md (FB82 code lane, Q56/Q58/Q60/Q62/Q64/Q65)",
+ "room": "living-room-m0w.warm-modern",
+ "frame": "M0-W",
+ "slot": "planter",
+ "product": "planter-cj-cement-ribbed-belly-red",
+ "card": "data/products/planter/planter-cj-cement-ribbed-belly.json",
+ "sku": "CJJT154204206FU",
+ "option": {
+  "color": "red",
+  "size": "large"
+ },
+ "job": {
+  "model": "code",
+  "tokens": 0,
+  "tool": "assets/renders/tools/wheel/recolour_batch.py (recolour_layer.recolour_rgba, product_weight)",
+  "record": {
+   "key": "f82-wm-m0-w-planter-2",
+   "cfg": "living-room-m0w.warm-modern",
+   "slot": "planter",
+   "card": "planter-cj-cement-ribbed-belly",
+   "colorway": "red",
+   "sku": "CJJT154204206FU",
+   "from_hex": "#D9CBB3",
+   "to_hex": "#B23A32",
+   "mode": "linear",
+   "gates": {
+    "pasted": {
+     "ok": true,
+     "score": 9.99,
+     "default_score": 10.2,
+     "fails": [
+      "SHARP 1.23 (sharper than the plate)",
+      "GRAIN 8.28 (noisier than the plate)",
+      "LIGHT 176 deg (indicative)",
+      "CONTACT -0.4 L* (indicative)",
+      "EDGE x3",
+      "SHADOW x3"
+     ],
+     "default_fails": [
+      "SHARP 1.26 (sharper than the plate)",
+      "GRAIN 9.80 (noisier than the plate)",
+      "LIGHT 132 deg (indicative)",
+      "CONTACT -0.4 L* (indicative)",
+      "EDGE x3",
+      "SHADOW x3"
+     ],
+     "sharp": 1.227,
+     "grain": 8.282,
+     "default_grain": 9.8,
+     "black": {
+      "p05_L": 10.44,
+      "plate_p05_L": 10.01,
+      "below_by": 0.0
+     },
+     "toe": "toe: the black lifted to the plate's p0.5 L* 10.01 (it was 3.72)"
+    },
+    "dE": {
+     "ok": true,
+     "de00_room": 0.39,
+     "option_lab": [
+      25.0,
+      37.4,
+      26.7
+     ],
+     "predicted_lab": [
+      25.4,
+      36.8,
+      26.5
+     ],
+     "default_lab": [
+      50.7,
+      6.5,
+      15.1
+     ],
+     "card_from_lab": [
+      82.1,
+      1.0,
+      13.7
+     ],
+     "card_to_lab": [
+      42.3,
+      48.1,
+      32.0
+     ],
+     "default_vs_card_exp": 7.52,
+     "option_vs_card_exp": 2.08
+    },
+    "rnd2": {
+     "ok": true,
+     "pre_outside_px": 0,
+     "display_outside_px": 0,
+     "display_changed_px": 46449
+    },
+    "shadow": {
+     "ok": true,
+     "note": "the default's shadow, unchanged"
+    },
+    "pix": {
+     "ok": true,
+     "x1": {
+      "still": "f82-wm-m0-w-planter-2-layer.png",
+      "card": "planter-cj-cement-ribbed-belly",
+      "photos": 11,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "00.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 3
+     },
+     "x3": {
+      "still": "f82-wm-m0-w-planter-2-x3.png",
+      "card": "planter-cj-cement-ribbed-belly",
+      "photos": 11,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "00.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 3
+     }
+    }
+   },
+   "fails": [],
+   "source": "default",
+   "source_layers": [
+    "layers/planter/planter-cj-cement-ribbed-belly-fix1.png"
+   ],
+   "source_shadows": [
+    "shadows/planter/planter-cj-cement-ribbed-belly-fix1.png"
+   ],
+   "pot": "pot only: rows below 1137 (the trunk narrows to 63 px of the pot's 190)",
+   "factors": [
+    0.6422,
+    0.0708,
+    0.0705
+   ],
+   "clipped_px": 0,
+   "files": [
+    {
+     "layer": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/living-room-m0w.warm-modern/opt/f82-wm-m0-w-planter-2-layer.png",
+     "shadow": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/living-room-m0w.warm-modern/opt/f82-wm-m0-w-planter-2-shadow.png"
+    }
+   ],
+   "bbox_px": [
+    684,
+    407,
+    1096,
+    1323
+   ],
+   "crop_box": [
+    616,
+    339,
+    1165,
+    1392
+   ],
+   "method": "colour-only, in code (0 tokens): the default layer's pre-grade RGB x the two card option colours' (the SKU values' hex, no photograph) main-colour ratio in linear light, per channel; alpha and shadow the default's; on the product only (the room margin of the cut's edge band kept: product_weight), the fine grain (sigma 0.8 px) kept at its amplitude; toe: the black lifted to the plate's p0.5 L* 10.01 (it was 3.72)",
+   "secs": 17.6
+  }
+ },
+ "seed": "code (deterministic)",
+ "references_policy": "no photograph is an input: the colours are the card's own option values (hex); no supplier pixel is in a layer or a committed file"
+}

@@ -1,0 +1,64 @@
+{
+ "asset_id": "wheel-studio-japandi-bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-2-dark-blue",
+ "variant": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-2-dark-blue",
+ "date": "2026-12-13",
+ "brief": "status/fb82-recolour-2026-12-13.md",
+ "plan": "status/var2-queue.md (FB82 code lane, Q56/Q58/Q60/Q62/Q64/Q65)",
+ "jobs": [
+  {
+   "model": "code",
+   "tokens": 0,
+   "tool": "assets/renders/tools/wheel/recolour.py --hex",
+   "input": "assets/renders/wheel-studio/warm-modern/dining/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5.png"
+  }
+ ],
+ "seed": "code (deterministic)",
+ "post": {
+  "recolour": {
+   "method": "colour-only, in code (0 tokens): our own still of the same model x the ratio of the card's two option colours (hex, no photograph) in linear light, on the product only (its matte; the backdrop and the contact shadow untouched), the fine grain kept",
+   "source_still": "/home/user/homedesign-app/assets/renders/wheel-studio/warm-modern/dining/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5.png",
+   "from_hex": "#BFAE8A",
+   "to_hex": "#25344F",
+   "mode": "linear",
+   "ratio_linear": [
+    0.0358,
+    0.0808,
+    0.3055
+   ],
+   "clipped_px": 0,
+   "matte": "backdrop_mask (chromaticity of the cream backdrop, darker-only)",
+   "product_px": 145706,
+   "source_lab": [
+    85.0,
+    2.4,
+    9.5
+   ],
+   "new_lab": [
+    27.9,
+    8.6,
+    -30.4
+   ],
+   "source_de00_exposure_matched": 8.83,
+   "de00_exposure_matched": 3.64,
+   "note": "from bench-pad-aliexpress-linen-look-box-cushion-130x35x5 (color-9-khaki)"
+  },
+  "fix": {
+   "factors_linear": [
+    1.1208,
+    1.0551,
+    0.7487
+   ],
+   "de00_before": 3.64,
+   "de00_after": 0.12
+  }
+ },
+ "check": {
+  "de00_exposure_matched_vs_card_hex": 0.12,
+  "source_de00_vs_its_card_hex": 8.83,
+  "rule": "<= 3.5, or <= 5 and no more than 1.5 over the source still's own",
+  "spec_2_1": "the source still's (same geometry, backdrop and shadow untouched)",
+  "aspect": "the source still's (same model)"
+ },
+ "supplier_pixel_check": "no copy",
+ "references": "none: the colours are the card's option values (hex); the source is our own studio still of the same model"
+}

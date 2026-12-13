@@ -1,0 +1,81 @@
+{
+ "id": "manifest-fb82",
+ "style": "nordic",
+ "created": "2026-12-13",
+ "brief": "status/fb82-recolour-2026-12-13.md",
+ "status": "not QA'd; HD_PUBLIC=0 only (rule 7)",
+ "note": "a round's studio rows (variants format), beside the style's manifest.json, which is unchanged",
+ "variants": [
+  {
+   "variant": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-dark-brown",
+   "room": "dining",
+   "slot": "mug-set",
+   "default": false,
+   "products": [
+    {
+     "card_id": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3",
+     "card": "data/products/dining/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.json",
+     "sku": "CJHS114636402BY",
+     "option": {
+      "color": "dark-brown",
+      "size": "350ml"
+     },
+     "role": "mug-set"
+    }
+   ],
+   "png": "assets/renders/wheel-studio/nordic/dining/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-dark-brown.png",
+   "webp": "assets/renders/wheel-studio/nordic/dining/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-dark-brown.webp",
+   "prompt_record": "assets/prompts/fb82-recolour-2026-12-13/studio-mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-dark-brown.json",
+   "check": {
+    "de00_exposure_matched_vs_card_hex": 0.27,
+    "source_de00_vs_its_card_hex": 0.16,
+    "rule": "<= 3.5, or <= 5 and no more than 1.5 over the source still's own",
+    "spec_2_1": "the source still's (same geometry, backdrop and shadow untouched)",
+    "aspect": "the source still's (same model)"
+   },
+   "post": {
+    "recolour": {
+     "method": "colour-only, in code (0 tokens): our own still of the same model x the ratio of the card's two option colours (hex, no photograph) in linear light, on the product only (its matte; the backdrop and the contact shadow untouched), the fine grain kept",
+     "source_still": "/home/user/homedesign-app/assets/renders/wheel-studio/warm-modern/dining/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png",
+     "from_hex": "#CDBFA6",
+     "to_hex": "#B9A58A",
+     "mode": "linear",
+     "ratio_linear": [
+      0.7956,
+      0.7229,
+      0.6672
+     ],
+     "clipped_px": 0,
+     "matte": "backdrop_mask (chromaticity of the cream backdrop, darker-only)",
+     "product_px": 239902,
+     "source_lab": [
+      74.7,
+      0.9,
+      13.5
+     ],
+     "new_lab": [
+      65.9,
+      2.9,
+      15.9
+     ],
+     "source_de00_exposure_matched": 0.16,
+     "de00_exposure_matched": 0.27,
+     "note": "from mug-set-cj-sandy-stoneware-mug-glazed-rim-set3 (light-brown)"
+    },
+    "fix": null,
+    "supplier_pixel_check": "no copy",
+    "round": "wheels fb82 2026-12-13"
+   }
+  }
+ ],
+ "rounds": [
+  {
+   "round": "wheels fb82 2026-12-13",
+   "room": "dining",
+   "brief": "status/fb82-recolour-2026-12-13.md",
+   "added": [
+    "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-dark-brown"
+   ]
+  }
+ ]
+}

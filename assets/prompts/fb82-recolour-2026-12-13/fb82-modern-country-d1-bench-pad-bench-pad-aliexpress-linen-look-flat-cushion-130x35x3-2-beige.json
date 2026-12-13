@@ -1,0 +1,158 @@
+{
+ "asset_id": "fb82-modern-country-d1-bench-pad-bench-pad-aliexpress-linen-look-flat-cushion-130x35x3-2-beige",
+ "date": "2026-12-13",
+ "brief": "status/fb82-recolour-2026-12-13.md",
+ "plan": "status/var2-queue.md (FB82 code lane, Q56/Q58/Q60/Q62/Q64/Q65)",
+ "room": "dining.modern-country",
+ "frame": "D1",
+ "slot": "bench-pad",
+ "product": "bench-pad-aliexpress-linen-look-flat-cushion-130x35x3-2-beige",
+ "card": "data/products/dining/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3.json",
+ "sku": "12000051878164470",
+ "option": {
+  "color": "2-beige",
+  "size": "130x35x3"
+ },
+ "job": {
+  "model": "code",
+  "tokens": 0,
+  "tool": "assets/renders/tools/wheel/recolour_batch.py (recolour_layer.recolour_rgba, product_weight)",
+  "record": {
+   "key": "f82-mc-d1-mc-bench-pad-7",
+   "cfg": "dining.modern-country",
+   "slot": "bench-pad",
+   "card": "bench-pad-aliexpress-linen-look-flat-cushion-130x35x3",
+   "colorway": "2-beige",
+   "sku": "12000051878164470",
+   "from_hex": "#EEE9DF",
+   "to_hex": "#D9CBB3",
+   "mode": "linear",
+   "gates": {
+    "pasted": {
+     "ok": true,
+     "score": 1.0,
+     "default_score": 1.0,
+     "fails": [
+      "EDGE x1"
+     ],
+     "default_fails": [
+      "EDGE x1"
+     ],
+     "sharp": 1.138,
+     "grain": 0.945,
+     "default_grain": 0.94,
+     "black": {
+      "p05_L": 13.21,
+      "plate_p05_L": 12.66,
+      "below_by": 0.0
+     },
+     "toe": null
+    },
+    "dE": {
+     "ok": true,
+     "de00_room": 0.38,
+     "option_lab": [
+      49.7,
+      -0.9,
+      15.2
+     ],
+     "predicted_lab": [
+      49.8,
+      -1.0,
+      15.8
+     ],
+     "default_lab": [
+      56.6,
+      -2.2,
+      11.3
+     ],
+     "card_from_lab": [
+      92.3,
+      -0.0,
+      5.4
+     ],
+     "card_to_lab": [
+      82.1,
+      1.0,
+      13.7
+     ],
+     "default_vs_card_exp": 6.27,
+     "option_vs_card_exp": 4.43
+    },
+    "rnd2": {
+     "ok": true,
+     "pre_outside_px": 0,
+     "display_outside_px": 0,
+     "display_changed_px": 125972
+    },
+    "shadow": {
+     "ok": true,
+     "note": "the default's shadow, unchanged"
+    },
+    "pix": {
+     "ok": true,
+     "x1": {
+      "still": "f82-mc-d1-mc-bench-pad-7-layer.png",
+      "card": "bench-pad-aliexpress-linen-look-flat-cushion-130x35x3",
+      "photos": 15,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "243.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 3
+     },
+     "x3": {
+      "still": "f82-mc-d1-mc-bench-pad-7-x3.png",
+      "card": "bench-pad-aliexpress-linen-look-flat-cushion-130x35x3",
+      "photos": 15,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "108.jpg",
+       "inliers": 3,
+       "ncc_hf": null
+      },
+      "max_inliers": 3
+     }
+    }
+   },
+   "fails": [],
+   "source": "default",
+   "source_layers": [
+    "D1/layers/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3.png"
+   ],
+   "source_shadows": [
+    "D1/shadows/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3.png"
+   ],
+   "factors": [
+    0.812,
+    0.7334,
+    0.6117
+   ],
+   "clipped_px": 0,
+   "files": [
+    {
+     "layer": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/dining.modern-country/opt/f82-mc-d1-mc-bench-pad-7-layer.png",
+     "shadow": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/dining.modern-country/opt/f82-mc-d1-mc-bench-pad-7-shadow.png"
+    }
+   ],
+   "bbox_px": [
+    792,
+    1056,
+    1702,
+    1392
+   ],
+   "crop_box": [
+    724,
+    988,
+    1771,
+    1461
+   ],
+   "method": "colour-only, in code (0 tokens): the default layer's pre-grade RGB x the two card option colours' (the SKU values' hex, no photograph) main-colour ratio in linear light, per channel; alpha and shadow the default's; on the product only (the room margin of the cut's edge band kept: product_weight), the fine grain (sigma 0.8 px) kept at its amplitude",
+   "secs": 9.3
+  }
+ },
+ "seed": "code (deterministic)",
+ "references_policy": "no photograph is an input: the colours are the card's own option values (hex); no supplier pixel is in a layer or a committed file"
+}

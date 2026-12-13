@@ -1,0 +1,163 @@
+{
+ "asset_id": "fb82-warm-modern-mb0-planter-planter-cj-cement-ribbed-belly-grey",
+ "date": "2026-12-13",
+ "brief": "status/fb82-recolour-2026-12-13.md",
+ "plan": "status/var2-queue.md (FB82 code lane, Q56/Q58/Q60/Q62/Q64/Q65)",
+ "room": "master.warm-modern",
+ "frame": "MB0",
+ "slot": "planter",
+ "product": "planter-cj-cement-ribbed-belly-grey",
+ "card": "data/products/planter/planter-cj-cement-ribbed-belly.json",
+ "sku": "CJJT154204203CX",
+ "option": {
+  "color": "grey",
+  "size": "large"
+ },
+ "job": {
+  "model": "code",
+  "tokens": 0,
+  "tool": "assets/renders/tools/wheel/recolour_batch.py (recolour_layer.recolour_rgba, product_weight)",
+  "record": {
+   "key": "f82-wm-mb0-planter-1",
+   "cfg": "master.warm-modern",
+   "slot": "planter",
+   "card": "planter-cj-cement-ribbed-belly",
+   "colorway": "grey",
+   "sku": "CJJT154204203CX",
+   "from_hex": "#D9CBB3",
+   "to_hex": "#9A9A96",
+   "mode": "linear",
+   "gates": {
+    "pasted": {
+     "ok": true,
+     "score": 1.05,
+     "default_score": 1.39,
+     "fails": [
+      "LIGHT 28 deg (indicative)",
+      "EDGE x1"
+     ],
+     "default_fails": [
+      "LIGHT 45 deg (indicative)",
+      "EDGE x1"
+     ],
+     "sharp": 0.909,
+     "grain": 1.087,
+     "default_grain": 1.028,
+     "black": {
+      "p05_L": 15.14,
+      "plate_p05_L": 12.24,
+      "below_by": 0.0
+     },
+     "toe": null
+    },
+    "dE": {
+     "ok": true,
+     "de00_room": 0.4,
+     "option_lab": [
+      58.7,
+      0.7,
+      -0.3
+     ],
+     "predicted_lab": [
+      58.4,
+      1.0,
+      -0.3
+     ],
+     "default_lab": [
+      76.0,
+      2.5,
+      10.4
+     ],
+     "card_from_lab": [
+      82.1,
+      1.0,
+      13.7
+     ],
+     "card_to_lab": [
+      63.5,
+      -0.7,
+      2.1
+     ],
+     "default_vs_card_exp": 2.72,
+     "option_vs_card_exp": 2.78
+    },
+    "rnd2": {
+     "ok": true,
+     "pre_outside_px": 0,
+     "display_outside_px": 0,
+     "display_changed_px": 40037
+    },
+    "shadow": {
+     "ok": true,
+     "note": "the default's shadow, unchanged"
+    },
+    "pix": {
+     "ok": true,
+     "x1": {
+      "still": "f82-wm-mb0-planter-1-layer.png",
+      "card": "planter-cj-cement-ribbed-belly",
+      "photos": 11,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "03.jpg",
+       "inliers": 4,
+       "ncc_hf": 0.005,
+       "scale": 0.267
+      },
+      "max_inliers": 4
+     },
+     "x3": {
+      "still": "f82-wm-mb0-planter-1-x3.png",
+      "card": "planter-cj-cement-ribbed-belly",
+      "photos": 11,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "09.jpg",
+       "inliers": 4,
+       "ncc_hf": 0.007,
+       "scale": 0.555
+      },
+      "max_inliers": 4
+     }
+    }
+   },
+   "fails": [],
+   "source": "default",
+   "source_layers": [
+    "layers/planter/planter-cj-cement-ribbed-belly-beige-large-ficus-audrey-fb15.png"
+   ],
+   "source_shadows": [
+    "shadows/planter/planter-cj-cement-ribbed-belly-beige-large-ficus-audrey-fb15.png"
+   ],
+   "pot": "pot only: rows below 1064 (the trunk narrows to 94 px of the pot's 279)",
+   "factors": [
+    0.467,
+    0.542,
+    0.6773
+   ],
+   "clipped_px": 0,
+   "files": [
+    {
+     "layer": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/master.warm-modern/opt/f82-wm-mb0-planter-1-layer.png",
+     "shadow": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/master.warm-modern/opt/f82-wm-mb0-planter-1-shadow.png"
+    }
+   ],
+   "bbox_px": [
+    2312,
+    333,
+    2719,
+    1267
+   ],
+   "crop_box": [
+    2244,
+    265,
+    2720,
+    1336
+   ],
+   "method": "colour-only, in code (0 tokens): the default layer's pre-grade RGB x the two card option colours' (the SKU values' hex, no photograph) main-colour ratio in linear light, per channel; alpha and shadow the default's; on the product only (the room margin of the cut's edge band kept: product_weight), the fine grain (sigma 0.8 px) kept at its amplitude",
+   "secs": 22.1
+  }
+ },
+ "seed": "code (deterministic)",
+ "references_policy": "no photograph is an input: the colours are the card's own option values (hex); no supplier pixel is in a layer or a committed file"
+}

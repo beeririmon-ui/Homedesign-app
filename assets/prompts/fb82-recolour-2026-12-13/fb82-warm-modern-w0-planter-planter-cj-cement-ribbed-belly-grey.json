@@ -1,0 +1,163 @@
+{
+ "asset_id": "fb82-warm-modern-w0-planter-planter-cj-cement-ribbed-belly-grey",
+ "date": "2026-12-13",
+ "brief": "status/fb82-recolour-2026-12-13.md",
+ "plan": "status/var2-queue.md (FB82 code lane, Q56/Q58/Q60/Q62/Q64/Q65)",
+ "room": "work.warm-modern",
+ "frame": "W0",
+ "slot": "planter",
+ "product": "planter-cj-cement-ribbed-belly-grey",
+ "card": "data/products/planter/planter-cj-cement-ribbed-belly.json",
+ "sku": "CJJT154204203CX",
+ "option": {
+  "color": "grey",
+  "size": "large"
+ },
+ "job": {
+  "model": "code",
+  "tokens": 0,
+  "tool": "assets/renders/tools/wheel/recolour_batch.py (recolour_layer.recolour_rgba, product_weight)",
+  "record": {
+   "key": "f82-wm-w0-planter-1",
+   "cfg": "work.warm-modern",
+   "slot": "planter",
+   "card": "planter-cj-cement-ribbed-belly",
+   "colorway": "grey",
+   "sku": "CJJT154204203CX",
+   "from_hex": "#D9CBB3",
+   "to_hex": "#9A9A96",
+   "mode": "linear",
+   "gates": {
+    "pasted": {
+     "ok": true,
+     "score": 5.0,
+     "default_score": 5.0,
+     "fails": [
+      "GRAIN 3.11 (noisier than the plate)",
+      "SHADOW x13"
+     ],
+     "default_fails": [
+      "GRAIN 3.38 (noisier than the plate)",
+      "SHADOW x13"
+     ],
+     "sharp": 1.08,
+     "grain": 3.108,
+     "default_grain": 3.385,
+     "black": {
+      "p05_L": 13.01,
+      "plate_p05_L": 11.41,
+      "below_by": 0.0
+     },
+     "toe": "toe: the black lifted to the plate's p0.5 L* 11.41 (it was 8.15)"
+    },
+    "dE": {
+     "ok": true,
+     "de00_room": 0.36,
+     "option_lab": [
+      31.5,
+      2.4,
+      6.7
+     ],
+     "predicted_lab": [
+      31.6,
+      2.6,
+      6.6
+     ],
+     "default_lab": [
+      43.2,
+      5.0,
+      14.7
+     ],
+     "card_from_lab": [
+      82.1,
+      1.0,
+      13.7
+     ],
+     "card_to_lab": [
+      63.5,
+      -0.7,
+      2.1
+     ],
+     "default_vs_card_exp": 6.35,
+     "option_vs_card_exp": 5.84
+    },
+    "rnd2": {
+     "ok": true,
+     "pre_outside_px": 0,
+     "display_outside_px": 0,
+     "display_changed_px": 70452
+    },
+    "shadow": {
+     "ok": true,
+     "note": "the default's shadow, unchanged"
+    },
+    "pix": {
+     "ok": true,
+     "x1": {
+      "still": "f82-wm-w0-planter-1-layer.png",
+      "card": "planter-cj-cement-ribbed-belly",
+      "photos": 11,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "09.jpg",
+       "inliers": 4,
+       "ncc_hf": 0.025,
+       "scale": 0.378
+      },
+      "max_inliers": 4
+     },
+     "x3": {
+      "still": "f82-wm-w0-planter-1-x3.png",
+      "card": "planter-cj-cement-ribbed-belly",
+      "photos": 11,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "07.jpg",
+       "inliers": 4,
+       "ncc_hf": 0.001,
+       "scale": 3.104
+      },
+      "max_inliers": 4
+     }
+    }
+   },
+   "fails": [],
+   "source": "default",
+   "source_layers": [
+    "layers/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15.png"
+   ],
+   "source_shadows": [
+    "shadows/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15-fix1.png"
+   ],
+   "pot": "pot only: rows below 1095 (the trunk narrows to 88 px of the pot's 262)",
+   "factors": [
+    0.467,
+    0.542,
+    0.6773
+   ],
+   "clipped_px": 0,
+   "files": [
+    {
+     "layer": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/work.warm-modern/opt/f82-wm-w0-planter-1-layer.png",
+     "shadow": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/work.warm-modern/opt/f82-wm-w0-planter-1-shadow.png"
+    }
+   ],
+   "bbox_px": [
+    531,
+    570,
+    939,
+    1345
+   ],
+   "crop_box": [
+    463,
+    502,
+    1008,
+    1414
+   ],
+   "method": "colour-only, in code (0 tokens): the default layer's pre-grade RGB x the two card option colours' (the SKU values' hex, no photograph) main-colour ratio in linear light, per channel; alpha and shadow the default's; on the product only (the room margin of the cut's edge band kept: product_weight), the fine grain (sigma 0.8 px) kept at its amplitude; toe: the black lifted to the plate's p0.5 L* 11.41 (it was 8.15)",
+   "secs": 23.5
+  }
+ },
+ "seed": "code (deterministic)",
+ "references_policy": "no photograph is an input: the colours are the card's own option values (hex); no supplier pixel is in a layer or a committed file"
+}

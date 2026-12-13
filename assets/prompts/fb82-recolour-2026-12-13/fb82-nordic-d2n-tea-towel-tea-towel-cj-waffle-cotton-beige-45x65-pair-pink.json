@@ -1,0 +1,164 @@
+{
+ "asset_id": "fb82-nordic-d2n-tea-towel-tea-towel-cj-waffle-cotton-beige-45x65-pair-pink",
+ "date": "2026-12-13",
+ "brief": "status/fb82-recolour-2026-12-13.md",
+ "plan": "status/var2-queue.md (FB82 code lane, Q56/Q58/Q60/Q62/Q64/Q65)",
+ "room": "dining-d2.nordic",
+ "frame": "D2N",
+ "slot": "tea-towel",
+ "product": "tea-towel-cj-waffle-cotton-beige-45x65-pair-pink",
+ "card": "data/products/dining/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair.json",
+ "sku": "CJYD223761711KP",
+ "option": {
+  "color": "pink",
+  "size": "45x65"
+ },
+ "job": {
+  "model": "code",
+  "tokens": 0,
+  "tool": "assets/renders/tools/wheel/recolour_batch.py (recolour_layer.recolour_rgba, product_weight)",
+  "record": {
+   "key": "f82-n-d2-n-tea-towel-4",
+   "cfg": "dining-d2.nordic",
+   "slot": "tea-towel",
+   "card": "tea-towel-cj-waffle-cotton-beige-45x65-pair",
+   "colorway": "pink",
+   "sku": "CJYD223761711KP",
+   "from_hex": "#D9CBB3",
+   "to_hex": "#E3B7BC",
+   "mode": "linear",
+   "gates": {
+    "pasted": {
+     "ok": true,
+     "score": 8.3,
+     "default_score": 8.27,
+     "fails": [
+      "SHARP 1.64 (sharper than the plate)",
+      "GRAIN 6.08 (noisier than the plate)",
+      "BLACK -3.7",
+      "EDGE x3"
+     ],
+     "default_fails": [
+      "SHARP 1.64 (sharper than the plate)",
+      "GRAIN 6.11 (noisier than the plate)",
+      "BLACK -3.6",
+      "EDGE x3"
+     ],
+     "sharp": 1.643,
+     "grain": 6.084,
+     "default_grain": 6.107,
+     "black": {
+      "p05_L": 1.26,
+      "plate_p05_L": 5.0,
+      "below_by": 3.74
+     },
+     "toe": null
+    },
+    "dE": {
+     "ok": true,
+     "de00_room": 0.31,
+     "option_lab": [
+      63.2,
+      17.2,
+      7.9
+     ],
+     "predicted_lab": [
+      63.0,
+      17.0,
+      7.5
+     ],
+     "default_lab": [
+      66.2,
+      4.0,
+      15.6
+     ],
+     "card_from_lab": [
+      82.1,
+      1.0,
+      13.7
+     ],
+     "card_to_lab": [
+      78.3,
+      16.5,
+      3.5
+     ],
+     "default_vs_card_exp": 4.52,
+     "option_vs_card_exp": 3.88
+    },
+    "rnd2": {
+     "ok": true,
+     "pre_outside_px": 0,
+     "display_outside_px": 0,
+     "display_changed_px": 18279
+    },
+    "shadow": {
+     "ok": true,
+     "note": "the default's shadow, unchanged"
+    },
+    "pix": {
+     "ok": true,
+     "x1": {
+      "still": "f82-n-d2-n-tea-towel-4-layer.png",
+      "card": "tea-towel-cj-waffle-cotton-beige-45x65-pair",
+      "photos": 7,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "00.jpg",
+       "inliers": 0,
+       "ncc_hf": null
+      },
+      "max_inliers": 0
+     },
+     "x3": {
+      "still": "f82-n-d2-n-tea-towel-4-x3.png",
+      "card": "tea-towel-cj-waffle-cotton-beige-45x65-pair",
+      "photos": 7,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "06.jpg",
+       "inliers": 2,
+       "ncc_hf": null
+      },
+      "max_inliers": 2
+     }
+    }
+   },
+   "fails": [],
+   "source": "default",
+   "source_layers": [
+    "layers/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-fix3.png"
+   ],
+   "source_shadows": [
+    null
+   ],
+   "factors": [
+    1.1067,
+    0.7934,
+    1.1152
+   ],
+   "clipped_px": 0,
+   "files": [
+    {
+     "layer": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/dining-d2.nordic/opt/f82-n-d2-n-tea-towel-4-layer.png",
+     "shadow": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/dining-d2.nordic/opt/f82-n-d2-n-tea-towel-4-shadow.png"
+    }
+   ],
+   "bbox_px": [
+    2167,
+    519,
+    2305,
+    700
+   ],
+   "crop_box": [
+    2099,
+    451,
+    2374,
+    769
+   ],
+   "method": "colour-only, in code (0 tokens): the default layer's pre-grade RGB x the two card option colours' (the SKU values' hex, no photograph) main-colour ratio in linear light, per channel; alpha and shadow the default's; on the product only (the room margin of the cut's edge band kept: product_weight), the fine grain (sigma 0.8 px) kept at its amplitude",
+   "secs": 8.1
+  }
+ },
+ "seed": "code (deterministic)",
+ "references_policy": "no photograph is an input: the colours are the card's own option values (hex); no supplier pixel is in a layer or a committed file"
+}

@@ -1,0 +1,164 @@
+{
+ "asset_id": "fb82-boho-m0-b-table-runner-table-runner-aliexpress-french-linen-stonewash-40x140-moss-green",
+ "date": "2026-12-13",
+ "brief": "status/fb82-recolour-2026-12-13.md",
+ "plan": "status/var2-queue.md (FB82 code lane, Q56/Q58/Q60/Q62/Q64/Q65)",
+ "room": "living-room.boho",
+ "frame": "M0-B",
+ "slot": "table-runner",
+ "product": "table-runner-aliexpress-french-linen-stonewash-40x140-moss-green",
+ "card": "data/products/dining/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.json",
+ "sku": "12000044133070207",
+ "option": {
+  "color": "moss-green",
+  "size": "40x140"
+ },
+ "job": {
+  "model": "code",
+  "tokens": 0,
+  "tool": "assets/renders/tools/wheel/recolour_batch.py (recolour_layer.recolour_rgba, product_weight)",
+  "record": {
+   "key": "f82-b-m0-b-table-runner-1",
+   "cfg": "living-room.boho",
+   "slot": "table-runner",
+   "card": "table-runner-aliexpress-french-linen-stonewash-40x140",
+   "colorway": "moss-green",
+   "sku": "12000044133070207",
+   "from_hex": "#B07A44",
+   "to_hex": "#6B7046",
+   "mode": "linear",
+   "gates": {
+    "pasted": {
+     "ok": true,
+     "score": 0.4,
+     "default_score": 3.1,
+     "fails": [
+      "SHARP 0.82 (softer)"
+     ],
+     "default_fails": [
+      "SHARP 1.27 (sharper than the plate)",
+      "GRAIN 5.80 (noisier than the plate)",
+      "BLACK -2.0"
+     ],
+     "sharp": 0.822,
+     "grain": 0.887,
+     "default_grain": 5.803,
+     "black": {
+      "p05_L": 14.85,
+      "plate_p05_L": 7.8,
+      "below_by": 0.0
+     },
+     "toe": null
+    },
+    "dE": {
+     "ok": true,
+     "de00_room": 0.51,
+     "option_lab": [
+      39.3,
+      -6.8,
+      13.3
+     ],
+     "predicted_lab": [
+      39.4,
+      -7.2,
+      13.8
+     ],
+     "default_lab": [
+      48.1,
+      13.9,
+      27.3
+     ],
+     "card_from_lab": [
+      55.5,
+      15.5,
+      37.5
+     ],
+     "card_to_lab": [
+      45.7,
+      -9.2,
+      22.7
+     ],
+     "default_vs_card_exp": 3.03,
+     "option_vs_card_exp": 3.98
+    },
+    "rnd2": {
+     "ok": true,
+     "pre_outside_px": 0,
+     "display_outside_px": 0,
+     "display_changed_px": 88651
+    },
+    "shadow": {
+     "ok": true,
+     "note": "the default's shadow, unchanged"
+    },
+    "pix": {
+     "ok": true,
+     "x1": {
+      "still": "f82-b-m0-b-table-runner-1-layer.png",
+      "card": "table-runner-aliexpress-french-linen-stonewash-40x140",
+      "photos": 12,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "64.jpg",
+       "inliers": 2,
+       "ncc_hf": null
+      },
+      "max_inliers": 2
+     },
+     "x3": {
+      "still": "f82-b-m0-b-table-runner-1-x3.png",
+      "card": "table-runner-aliexpress-french-linen-stonewash-40x140",
+      "photos": 12,
+      "verdict": "no copy",
+      "worst": {
+       "photo": "48.jpg",
+       "inliers": 2,
+       "ncc_hf": null
+      },
+      "max_inliers": 2
+     }
+    }
+   },
+   "fails": [],
+   "source_row": {
+    "product": "table-runner-aliexpress-french-linen-stonewash-40x140",
+    "layer": "layers/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-fix1.png"
+   },
+   "source": "option-of-card",
+   "source_layers": [
+    "layers/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-fix1.png"
+   ],
+   "source_shadows": [
+    "shadows/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-fix1.png"
+   ],
+   "factors": [
+    0.337,
+    0.8324,
+    1.0591
+   ],
+   "clipped_px": 0,
+   "files": [
+    {
+     "layer": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/living-room.boho/opt/f82-b-m0-b-table-runner-1-layer.png",
+     "shadow": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb82-wr/rooms/living-room.boho/opt/f82-b-m0-b-table-runner-1-shadow.png"
+    }
+   ],
+   "bbox_px": [
+    1095,
+    1178,
+    1485,
+    1463
+   ],
+   "crop_box": [
+    1027,
+    1110,
+    1554,
+    1530
+   ],
+   "method": "colour-only, in code (0 tokens): the default layer's pre-grade RGB x the two card option colours' (the SKU values' hex, no photograph) main-colour ratio in linear light, per channel; alpha and shadow the default's; on the product only (the room margin of the cut's edge band kept: product_weight), the fine grain (sigma 0.8 px) kept at its amplitude",
+   "secs": 13.9
+  }
+ },
+ "seed": "code (deterministic)",
+ "references_policy": "no photograph is an input: the colours are the card's own option values (hex); no supplier pixel is in a layer or a committed file"
+}
