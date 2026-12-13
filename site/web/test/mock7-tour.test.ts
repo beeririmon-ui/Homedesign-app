@@ -75,12 +75,13 @@ describe('MOCK7: the living room is M0-W', () => {
     expect(living.slots.find((s) => s.id === 'cushions')!.options).toHaveLength(3);
     // MOCK13 (FB32): the wheels of round 1 (manifest-wheels-r1.json): the pendant, the vase and the accent sconces, three
     // options each, beside the cushions; MOCK15: round 2 batch 1 (manifest-wheels-r2.json): the bowl and the candle holders
-    const wheels = ['cushions', 'accent-sconces', 'vase', 'pendant', 'bowl', 'candle-holders'];
+    // MOCK29 (FB82): the planter's grey, QA passed (manifest-wheels-fb82-qa-M0-W.json)
+    const wheels = ['cushions', 'accent-sconces', 'vase', 'pendant', 'bowl', 'candle-holders', 'planter'];
     expect([...(living.wheels ?? [])].sort()).toEqual([...wheels].sort());
     // MOCK13.1: three options each, but an option tools/studio-exclude.json hides (QA failed its layer in the room)
     const hidden = read<{ exclude: { option?: string }[] }>('../../tools/studio-exclude.json').exclude.flatMap((x) => (x.option ? [x.option] : []));
     for (const w of wheels)
-      expect(living.slots.find((s) => s.id === w)!.options, w).toHaveLength(3 - hidden.filter((k) => k.startsWith(`living-room/${w}/`)).length);
+      expect(living.slots.find((s) => s.id === w)!.options, w).toHaveLength((w === 'planter' ? 2 : 3) - hidden.filter((k) => k.startsWith(`living-room/${w}/`)).length);
     expect(living.slots.filter((s) => !wheels.includes(s.id)).every((s) => s.options.length === 1)).toBe(true);
     expect(living.styles).toBe(false);
   });

@@ -1222,9 +1222,20 @@ const studioRowsOf = (f: string): StudioRow[] => {
     return [{ variant: product, room: GROUP, slot: l.slot, webp: relative(REPO, join(f, '..', x.file)), products: [{ card_id: c.slots[tourSlotOf(l)]?.card ?? product, sku: null }] }];
   });
 };
+/** MOCK29: a style's rounds QA passed, beside its manifest.json (tools/studio-rounds.json: FB82's planter grey); a line
+ *  that names no file stops the build */
+const studioRounds = read<{ rounds: Record<string, string[]> }>(sitePath('tools/studio-rounds.json')).rounds;
+const roundRows = (style: string): StudioRow[] =>
+  (studioRounds[style] ?? []).flatMap((f) => {
+    const file = repoPath(`assets/renders/wheel-studio/${style}`, f);
+    if (!existsSync(file)) fail(`tools/studio-rounds.json: ${relative(REPO, file)} is missing`);
+    return read<{ variants: StudioRow[] }>(file).variants;
+  });
 const studioAll = [
   ...(existsSync(STUDIO_MANIFEST) ? studioRowsOf(STUDIO_MANIFEST) : []),
+  ...(!process.env.HD_WHEEL_STUDIO ? roundRows(c.style) : []),
   ...(!process.env.HD_WHEEL_STUDIO && c.style !== TOUR_STYLE && existsSync(STUDIO_TOUR) ? read<{ variants: StudioRow[] }>(STUDIO_TOUR).variants : []),
+  ...(!process.env.HD_WHEEL_STUDIO && c.style !== TOUR_STYLE ? roundRows(TOUR_STYLE) : []),
 ];
 // MOCK13.1: the stills QA failed (supplier pixels, another shape) are never shown: tools/studio-exclude.json, one line a
 // still (`<room>/<slot>/<variant>`); a line that names no still of the manifest stops the build

@@ -1,0 +1,604 @@
+{
+ "id": "dining-d2.nordic-wheels-fb82-qa",
+ "frame": "D2N",
+ "room": "dining",
+ "style": "nordic",
+ "canvas": null,
+ "note": "MOCK29 (2026-12-13): only the FB82 options QA passed (qa/qa-fb82-recolour-2026-12-13.md, rows #9 pass, #10 pass), copied unchanged from manifest-wheels-fb82-D2N.json (that file is not edited); the defaults are the frame's own rows",
+ "tea-towel": {
+  "wheel": {
+   "slot": "tea-towel",
+   "z": 14,
+   "shadow_z": null,
+   "default": "tea-towel-cj-waffle-cotton-beige-45x65-pair",
+   "order": [
+    "tea-towel-cj-waffle-cotton-beige-45x65-pair",
+    "tea-towel-cj-waffle-cotton-beige-45x65-pair-pink",
+    "tea-towel-cj-waffle-cotton-beige-45x65-pair-white"
+   ],
+   "sets": {
+    "tea-towel-cj-waffle-cotton-beige-45x65-pair": {
+     "products": [
+      {
+       "card_id": "tea-towel-cj-waffle-cotton-beige-45x65-pair",
+       "card": "data/products/dining/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair.json",
+       "sku": "CJYD223761715OL",
+       "option": {},
+       "role": "tea-towel"
+      }
+     ],
+     "default": true,
+     "studio": null,
+     "layer": "layers/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-fix3.png",
+     "shadow": "virtual/no-shadow.png",
+     "alpha_px": 22069,
+     "shadow_px": null,
+     "bbox_px": [
+      2167,
+      519,
+      2305,
+      700
+     ],
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "tea-towel-cj-waffle-cotton-beige-45x65-pair-pink": {
+     "products": [
+      {
+       "card_id": "tea-towel-cj-waffle-cotton-beige-45x65-pair",
+       "card": "data/products/dining/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair.json",
+       "sku": "CJYD223761711KP",
+       "option": {
+        "color": "pink",
+        "size": "45x65"
+       },
+       "role": "tea-towel"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb82/layers/D2N/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-pink.png",
+     "shadow": "fb82/shadows/D2N/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-pink.png",
+     "alpha_px": 22069,
+     "alpha_255_px": 19086,
+     "shadow_px": 0,
+     "bbox_px": [
+      2167,
+      519,
+      2305,
+      700
+     ],
+     "source": "colour-only, in code (0 tokens): the default layer's pre-grade RGB x the two card option colours' (the SKU values' hex, no photograph) main-colour ratio in linear light, per channel; alpha and shadow the default's; on the product only (the room margin of the cut's edge band kept: product_weight), the fine grain (sigma 0.8 px) kept at its amplitude",
+     "prompt_record": "assets/prompts/fb82-recolour-2026-12-13/fb82-nordic-d2n-tea-towel-tea-towel-cj-waffle-cotton-beige-45x65-pair-pink.json",
+     "rnd2": {
+      "ok": true,
+      "pre_outside_px": 0,
+      "display_outside_px": 0,
+      "display_changed_px": 18279
+     },
+     "pasted": {
+      "ok": true,
+      "score": 8.3,
+      "default_score": 8.27,
+      "fails": [
+       "SHARP 1.64 (sharper than the plate)",
+       "GRAIN 6.08 (noisier than the plate)",
+       "BLACK -3.7",
+       "EDGE x3"
+      ],
+      "default_fails": [
+       "SHARP 1.64 (sharper than the plate)",
+       "GRAIN 6.11 (noisier than the plate)",
+       "BLACK -3.6",
+       "EDGE x3"
+      ],
+      "sharp": 1.643,
+      "grain": 6.084,
+      "default_grain": 6.107,
+      "black": {
+       "p05_L": 1.26,
+       "plate_p05_L": 5.0,
+       "below_by": 3.74
+      },
+      "toe": null
+     },
+     "pix": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "colour": {
+      "card_from_hex": "#D9CBB3",
+      "card_to_hex": "#E3B7BC",
+      "sku_from_lab": [
+       82.1,
+       1.0,
+       13.7
+      ],
+      "sku_to_lab": [
+       78.3,
+       16.5,
+       3.5
+      ],
+      "factors": [
+       1.1067,
+       0.7934,
+       1.1152
+      ],
+      "mode": "linear",
+      "de": {
+       "ok": true,
+       "de00_room": 0.31,
+       "option_lab": [
+        63.2,
+        17.2,
+        7.9
+       ],
+       "predicted_lab": [
+        63.0,
+        17.0,
+        7.5
+       ],
+       "default_lab": [
+        66.2,
+        4.0,
+        15.6
+       ],
+       "card_from_lab": [
+        82.1,
+        1.0,
+        13.7
+       ],
+       "card_to_lab": [
+        78.3,
+        16.5,
+        3.5
+       ],
+       "default_vs_card_exp": 4.52,
+       "option_vs_card_exp": 3.88
+      }
+     },
+     "cut": {
+      "refit": []
+     },
+     "source_layers": [
+      "layers/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-fix3.png"
+     ],
+     "note": "FB82 code colour of the same model: tea-towel-cj-waffle-cotton-beige-45x65-pair in pink (card hex #E3B7BC), from the layer in beige-2pcs (#D9CBB3); no studio still yet (no still of this model to recolour, or its still failed the gate)"
+    },
+    "tea-towel-cj-waffle-cotton-beige-45x65-pair-white": {
+     "products": [
+      {
+       "card_id": "tea-towel-cj-waffle-cotton-beige-45x65-pair",
+       "card": "data/products/dining/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair.json",
+       "sku": "CJYD223761713MN",
+       "option": {
+        "color": "white",
+        "size": "45x65"
+       },
+       "role": "tea-towel"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb82/layers/D2N/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-white.png",
+     "shadow": "fb82/shadows/D2N/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-white.png",
+     "alpha_px": 22069,
+     "alpha_255_px": 19086,
+     "shadow_px": 0,
+     "bbox_px": [
+      2167,
+      519,
+      2305,
+      700
+     ],
+     "source": "colour-only, in code (0 tokens): the default layer's pre-grade L* x the two card option colours' (the SKU values' hex, no photograph) L* ratio (a soft shoulder above 88), a* and b* shifted by their difference; alpha and shadow the default's; on the product only (the room margin of the cut's edge band kept: product_weight), the fine grain (sigma 0.8 px) kept at its amplitude",
+     "prompt_record": "assets/prompts/fb82-recolour-2026-12-13/fb82-nordic-d2n-tea-towel-tea-towel-cj-waffle-cotton-beige-45x65-pair-white.json",
+     "rnd2": {
+      "ok": true,
+      "pre_outside_px": 0,
+      "display_outside_px": 0,
+      "display_changed_px": 20387
+     },
+     "pasted": {
+      "ok": true,
+      "score": 7.01,
+      "default_score": 8.27,
+      "fails": [
+       "SHARP 1.60 (sharper than the plate)",
+       "GRAIN 6.25 (noisier than the plate)",
+       "BLACK -3.1",
+       "EDGE x2"
+      ],
+      "default_fails": [
+       "SHARP 1.64 (sharper than the plate)",
+       "GRAIN 6.11 (noisier than the plate)",
+       "BLACK -3.6",
+       "EDGE x3"
+      ],
+      "sharp": 1.605,
+      "grain": 6.25,
+      "default_grain": 6.107,
+      "black": {
+       "p05_L": 1.87,
+       "plate_p05_L": 5.0,
+       "below_by": 3.12
+      },
+      "toe": null
+     },
+     "pix": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "colour": {
+      "card_from_hex": "#D9CBB3",
+      "card_to_hex": "#F4F2EE",
+      "sku_from_lab": [
+       82.1,
+       1.0,
+       13.7
+      ],
+      "sku_to_lab": [
+       95.4,
+       -0.0,
+       2.2
+      ],
+      "factors": [
+       1.1616,
+       -0.9844,
+       -11.5312
+      ],
+      "mode": "lab",
+      "de": {
+       "ok": true,
+       "de00_room": 2.54,
+       "option_lab": [
+        76.3,
+        3.6,
+        4.1
+       ],
+       "predicted_lab": [
+        77.0,
+        3.1,
+        6.8
+       ],
+       "default_lab": [
+        66.2,
+        4.0,
+        15.6
+       ],
+       "card_from_lab": [
+        82.1,
+        1.0,
+        13.7
+       ],
+       "card_to_lab": [
+        95.4,
+        -0.0,
+        2.2
+       ],
+       "default_vs_card_exp": 4.52,
+       "option_vs_card_exp": 4.89
+      }
+     },
+     "cut": {
+      "refit": []
+     },
+     "source_layers": [
+      "layers/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-fix3.png"
+     ],
+     "note": "FB82 code colour of the same model: tea-towel-cj-waffle-cotton-beige-45x65-pair in white (card hex #F4F2EE), from the layer in beige-2pcs (#D9CBB3); no studio still yet (no still of this model to recolour, or its still failed the gate)"
+    }
+   },
+   "note": "FB82 (2026-12-13): same-model colours in code; the site merges this with the frame's earlier wheel manifests by slot",
+   "frame": "D2N"
+  }
+ },
+ "wheels": {
+  "tea-towel": {
+   "slot": "tea-towel",
+   "z": 14,
+   "shadow_z": null,
+   "default": "tea-towel-cj-waffle-cotton-beige-45x65-pair",
+   "order": [
+    "tea-towel-cj-waffle-cotton-beige-45x65-pair",
+    "tea-towel-cj-waffle-cotton-beige-45x65-pair-pink",
+    "tea-towel-cj-waffle-cotton-beige-45x65-pair-white"
+   ],
+   "sets": {
+    "tea-towel-cj-waffle-cotton-beige-45x65-pair": {
+     "products": [
+      {
+       "card_id": "tea-towel-cj-waffle-cotton-beige-45x65-pair",
+       "card": "data/products/dining/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair.json",
+       "sku": "CJYD223761715OL",
+       "option": {},
+       "role": "tea-towel"
+      }
+     ],
+     "default": true,
+     "studio": null,
+     "layer": "layers/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-fix3.png",
+     "shadow": "virtual/no-shadow.png",
+     "alpha_px": 22069,
+     "shadow_px": null,
+     "bbox_px": [
+      2167,
+      519,
+      2305,
+      700
+     ],
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "tea-towel-cj-waffle-cotton-beige-45x65-pair-pink": {
+     "products": [
+      {
+       "card_id": "tea-towel-cj-waffle-cotton-beige-45x65-pair",
+       "card": "data/products/dining/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair.json",
+       "sku": "CJYD223761711KP",
+       "option": {
+        "color": "pink",
+        "size": "45x65"
+       },
+       "role": "tea-towel"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb82/layers/D2N/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-pink.png",
+     "shadow": "fb82/shadows/D2N/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-pink.png",
+     "alpha_px": 22069,
+     "alpha_255_px": 19086,
+     "shadow_px": 0,
+     "bbox_px": [
+      2167,
+      519,
+      2305,
+      700
+     ],
+     "source": "colour-only, in code (0 tokens): the default layer's pre-grade RGB x the two card option colours' (the SKU values' hex, no photograph) main-colour ratio in linear light, per channel; alpha and shadow the default's; on the product only (the room margin of the cut's edge band kept: product_weight), the fine grain (sigma 0.8 px) kept at its amplitude",
+     "prompt_record": "assets/prompts/fb82-recolour-2026-12-13/fb82-nordic-d2n-tea-towel-tea-towel-cj-waffle-cotton-beige-45x65-pair-pink.json",
+     "rnd2": {
+      "ok": true,
+      "pre_outside_px": 0,
+      "display_outside_px": 0,
+      "display_changed_px": 18279
+     },
+     "pasted": {
+      "ok": true,
+      "score": 8.3,
+      "default_score": 8.27,
+      "fails": [
+       "SHARP 1.64 (sharper than the plate)",
+       "GRAIN 6.08 (noisier than the plate)",
+       "BLACK -3.7",
+       "EDGE x3"
+      ],
+      "default_fails": [
+       "SHARP 1.64 (sharper than the plate)",
+       "GRAIN 6.11 (noisier than the plate)",
+       "BLACK -3.6",
+       "EDGE x3"
+      ],
+      "sharp": 1.643,
+      "grain": 6.084,
+      "default_grain": 6.107,
+      "black": {
+       "p05_L": 1.26,
+       "plate_p05_L": 5.0,
+       "below_by": 3.74
+      },
+      "toe": null
+     },
+     "pix": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "colour": {
+      "card_from_hex": "#D9CBB3",
+      "card_to_hex": "#E3B7BC",
+      "sku_from_lab": [
+       82.1,
+       1.0,
+       13.7
+      ],
+      "sku_to_lab": [
+       78.3,
+       16.5,
+       3.5
+      ],
+      "factors": [
+       1.1067,
+       0.7934,
+       1.1152
+      ],
+      "mode": "linear",
+      "de": {
+       "ok": true,
+       "de00_room": 0.31,
+       "option_lab": [
+        63.2,
+        17.2,
+        7.9
+       ],
+       "predicted_lab": [
+        63.0,
+        17.0,
+        7.5
+       ],
+       "default_lab": [
+        66.2,
+        4.0,
+        15.6
+       ],
+       "card_from_lab": [
+        82.1,
+        1.0,
+        13.7
+       ],
+       "card_to_lab": [
+        78.3,
+        16.5,
+        3.5
+       ],
+       "default_vs_card_exp": 4.52,
+       "option_vs_card_exp": 3.88
+      }
+     },
+     "cut": {
+      "refit": []
+     },
+     "source_layers": [
+      "layers/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-fix3.png"
+     ],
+     "note": "FB82 code colour of the same model: tea-towel-cj-waffle-cotton-beige-45x65-pair in pink (card hex #E3B7BC), from the layer in beige-2pcs (#D9CBB3); no studio still yet (no still of this model to recolour, or its still failed the gate)"
+    },
+    "tea-towel-cj-waffle-cotton-beige-45x65-pair-white": {
+     "products": [
+      {
+       "card_id": "tea-towel-cj-waffle-cotton-beige-45x65-pair",
+       "card": "data/products/dining/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair.json",
+       "sku": "CJYD223761713MN",
+       "option": {
+        "color": "white",
+        "size": "45x65"
+       },
+       "role": "tea-towel"
+      }
+     ],
+     "default": false,
+     "studio": null,
+     "layer": "fb82/layers/D2N/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-white.png",
+     "shadow": "fb82/shadows/D2N/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-white.png",
+     "alpha_px": 22069,
+     "alpha_255_px": 19086,
+     "shadow_px": 0,
+     "bbox_px": [
+      2167,
+      519,
+      2305,
+      700
+     ],
+     "source": "colour-only, in code (0 tokens): the default layer's pre-grade L* x the two card option colours' (the SKU values' hex, no photograph) L* ratio (a soft shoulder above 88), a* and b* shifted by their difference; alpha and shadow the default's; on the product only (the room margin of the cut's edge band kept: product_weight), the fine grain (sigma 0.8 px) kept at its amplitude",
+     "prompt_record": "assets/prompts/fb82-recolour-2026-12-13/fb82-nordic-d2n-tea-towel-tea-towel-cj-waffle-cotton-beige-45x65-pair-white.json",
+     "rnd2": {
+      "ok": true,
+      "pre_outside_px": 0,
+      "display_outside_px": 0,
+      "display_changed_px": 20387
+     },
+     "pasted": {
+      "ok": true,
+      "score": 7.01,
+      "default_score": 8.27,
+      "fails": [
+       "SHARP 1.60 (sharper than the plate)",
+       "GRAIN 6.25 (noisier than the plate)",
+       "BLACK -3.1",
+       "EDGE x2"
+      ],
+      "default_fails": [
+       "SHARP 1.64 (sharper than the plate)",
+       "GRAIN 6.11 (noisier than the plate)",
+       "BLACK -3.6",
+       "EDGE x3"
+      ],
+      "sharp": 1.605,
+      "grain": 6.25,
+      "default_grain": 6.107,
+      "black": {
+       "p05_L": 1.87,
+       "plate_p05_L": 5.0,
+       "below_by": 3.12
+      },
+      "toe": null
+     },
+     "pix": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "colour": {
+      "card_from_hex": "#D9CBB3",
+      "card_to_hex": "#F4F2EE",
+      "sku_from_lab": [
+       82.1,
+       1.0,
+       13.7
+      ],
+      "sku_to_lab": [
+       95.4,
+       -0.0,
+       2.2
+      ],
+      "factors": [
+       1.1616,
+       -0.9844,
+       -11.5312
+      ],
+      "mode": "lab",
+      "de": {
+       "ok": true,
+       "de00_room": 2.54,
+       "option_lab": [
+        76.3,
+        3.6,
+        4.1
+       ],
+       "predicted_lab": [
+        77.0,
+        3.1,
+        6.8
+       ],
+       "default_lab": [
+        66.2,
+        4.0,
+        15.6
+       ],
+       "card_from_lab": [
+        82.1,
+        1.0,
+        13.7
+       ],
+       "card_to_lab": [
+        95.4,
+        -0.0,
+        2.2
+       ],
+       "default_vs_card_exp": 4.52,
+       "option_vs_card_exp": 4.89
+      }
+     },
+     "cut": {
+      "refit": []
+     },
+     "source_layers": [
+      "layers/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-fix3.png"
+     ],
+     "note": "FB82 code colour of the same model: tea-towel-cj-waffle-cotton-beige-45x65-pair in white (card hex #F4F2EE), from the layer in beige-2pcs (#D9CBB3); no studio still yet (no still of this model to recolour, or its still failed the gate)"
+    }
+   },
+   "note": "FB82 (2026-12-13): same-model colours in code; the site merges this with the frame's earlier wheel manifests by slot",
+   "frame": "D2N"
+  }
+ },
+ "wheels_fb82_qa": {
+  "date": "2026-12-13",
+  "qa": "qa/qa-fb82-recolour-2026-12-13.md",
+  "source": "manifest-wheels-fb82-D2N.json",
+  "passed": {
+   "tea-towel": {
+    "tea-towel-cj-waffle-cotton-beige-45x65-pair-pink": {
+     "qa_row": 9,
+     "verdict": "pass"
+    },
+    "tea-towel-cj-waffle-cotton-beige-45x65-pair-white": {
+     "qa_row": 10,
+     "verdict": "pass"
+    }
+   }
+  },
+  "left_out": [
+   "mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-dark-brown",
+   "tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-dark-gray",
+   "tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-khaki"
+  ]
+ }
+}

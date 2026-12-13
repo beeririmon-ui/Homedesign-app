@@ -221,8 +221,10 @@ describe('S22 ת69, ה25: sample contact values', () => {
     expect(samplePhoneReason('052-555-1234')).toMatch(/555/);
   });
   it('every address and phone in the site’s tests, fixtures and docs, the briefs and docs/ops is a sample', () => {
+    // MOCK29: published-files.json is a ledger of sha256 hashes (scripts/release.py refresh): a hash's hex can read as a
+    // phone (a MOCK28 font's hash did), and the ledger holds no text of ours
     const SKIP =
-      /(^|\/)(node_modules|dist|dist-artifact|\.generated|\.ssr|\.wrangler-state|\.wrangler|test-results|playwright-report|media|\.cache|prototype|screens)(\/|$)|^web\/story\/|^web\/test\/story\//;
+      /^published-files\.json$|(^|\/)(node_modules|dist|dist-artifact|\.generated|\.ssr|\.wrangler-state|\.wrangler|test-results|playwright-report|media|\.cache|prototype|screens)(\/|$)|^web\/story\/|^web\/test\/story\//;
     const TEXT = /\.(?:ts|tsx|mts|mjs|js|json|jsonc|md|html|sh|txt|css)$/;
     const EMAIL = /(?<![:\w.%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
     const PHONE = /(?<![\d.\w-])(?:\+972[-\s]?|0)(?:[2-489]|5\d|7\d)[-\s]?\d{3}[-\s]?\d{4}(?![\d-])/g;
