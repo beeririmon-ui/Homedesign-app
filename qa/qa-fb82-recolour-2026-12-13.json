@@ -1,0 +1,40 @@
+{
+  "id": "qa-fb82-recolour-2026-12-13",
+  "date": "2026-12-13",
+  "scope": "FB82 code recolours: 18 in-room options + 8 studio stills (EFF1, changed only); D2N mug dark-brown excluded (already rejected)",
+  "verdict": "fail (mostly)",
+  "summary": {"room": {"pass": 7, "low": 2, "fail": 9}, "studio": {"pass": 2, "fail": 6}},
+  "repo_checks": {"rnd2_outside_px_all": 0, "defaults_match_rows": true, "alpha_shadow_same_as_source": true},
+  "room": [
+    {"frame": "M0-N", "slot": "pouf", "colour": "light-gray", "verdict": "pass", "note": "soft grey fringe x3 only; studio null"},
+    {"frame": "M0-J", "slot": "planter", "colour": "grey", "verdict": "pass"},
+    {"frame": "M0-W", "slot": "planter", "colour": "grey", "verdict": "low", "reason": "trunk base tinted blue-grey with a horizontal line at x2; ~dL -7 vs SKU"},
+    {"frame": "M0-W", "slot": "planter", "colour": "red", "verdict": "fail", "reason": "SKU is rusty terracotta, render is saturated tomato red; soil, trunk base and left edge haze red", "owner": "render-agent + sourcing-agent (hex)"},
+    {"frame": "M0-B", "slot": "table-runner", "colour": "moss-green", "verdict": "fail", "reason": "sunlit dapple highlights turn mint/teal at x1; dE00 2.9 vs olive", "owner": "render-agent"},
+    {"frame": "M0-B", "slot": "table-runner", "colour": "olive-green", "verdict": "fail", "reason": "SKU is dark yellow-brown olive (h~92), card hex ~= moss (h~108); indistinguishable from moss", "owner": "sourcing-agent (hex) + render-agent"},
+    {"frame": "D2N", "slot": "tea-towel", "colour": "dark-gray", "verdict": "fail", "reason": "SKU charcoal, render mid grey (~dL +12 exposure-matched)", "owner": "sourcing-agent (hex) + render-agent"},
+    {"frame": "D2N", "slot": "tea-towel", "colour": "khaki", "verdict": "fail", "reason": "SKU and our QA'd studio still are taupe-brown; render sandy beige (~dL +18), dE00 7.9 from default", "owner": "sourcing-agent (hex) + render-agent"},
+    {"frame": "D2N", "slot": "tea-towel", "colour": "pink", "verdict": "pass", "note": "studio null"},
+    {"frame": "D2N", "slot": "tea-towel", "colour": "white", "verdict": "pass", "note": "studio null"},
+    {"frame": "D1-MC", "slot": "bench-pad", "colour": "3-light-grey", "verdict": "pass", "note": "studio null"},
+    {"frame": "D1-MC", "slot": "bench-pad", "colour": "2-beige", "verdict": "pass", "note": "studio null; slot missing from dining.modern-country wheels (frontend-dev)"},
+    {"frame": "D2-J", "slot": "tea-towel", "colour": "black", "verdict": "fail", "reason": "two towels shown but SKU 12000059652334999 is 1pc (2pc = 12000059652335000); grey outline at x2", "owner": "render-agent"},
+    {"frame": "D2-J", "slot": "bench-pad", "colour": "color-1blue-green", "verdict": "fail", "reason": "SKU teal (h~191) rendered grass green (h~130); green spill on bench top and rug at x1", "owner": "sourcing-agent (hex) + render-agent"},
+    {"frame": "D2-J", "slot": "bench-pad", "colour": "color-2-dark-blue", "verdict": "fail", "reason": "blue spill on bench end and dark blotch on rug at x2", "owner": "render-agent"},
+    {"frame": "D2-J", "slot": "bench-pad", "colour": "color-6-light-gray", "verdict": "fail", "reason": "renders lighter than default while SKU is darker; source hex rice-gray #9A9A96 wrong; khaki/rice-gray default inconsistency", "owner": "coordinator + sourcing-agent + render-agent"},
+    {"frame": "MB0", "slot": "planter", "colour": "grey", "verdict": "low", "reason": "trunk base blue band at x2; ~dL -10 vs SKU"},
+    {"frame": "W0", "slot": "planter", "colour": "grey", "verdict": "pass"}
+  ],
+  "studio": [
+    {"still": "warm-modern/living-room/planter/planter-cj-cement-ribbed-belly-grey.png", "verdict": "pass"},
+    {"still": "japandi/living-room/planter/planter-cj-cement-ribbed-belly-grey.png", "verdict": "pass"},
+    {"still": "warm-modern/living-room/planter/planter-cj-cement-ribbed-belly-red.png", "verdict": "fail", "reason": "tomato red, not the SKU's rusty terracotta"},
+    {"still": "boho/living-room/table-runner/...-moss-green.png", "verdict": "fail", "reason": "cyan halo along edge; ~= olive"},
+    {"still": "boho/living-room/table-runner/...-olive-green.png", "verdict": "fail", "reason": "cyan halo; hue not the SKU"},
+    {"still": "japandi/dining/tea-towel/...-black.png", "verdict": "fail", "reason": "contact shadow tinted blue; set of 2 vs 1pc SKU"},
+    {"still": "japandi/dining/bench-pad/...-color-1blue-green.png", "verdict": "fail", "reason": "green not teal; shadow tinted green"},
+    {"still": "japandi/dining/bench-pad/...-color-2-dark-blue.png", "verdict": "fail", "reason": "contact shadow tinted blue"}
+  ],
+  "mug_d2n_dark_brown": {"in_pass_list": false, "still_referenced_in": ["assets/renders/dining/nordic/dn-2026-12-09/layers/manifest-wheels-fb82-D2N.json", "assets/renders/wheel-studio/nordic/manifest-fb82.json", "assets/manifest.json"], "severity": "medium", "action": "do not wire D2N manifest as-is; coordinator to approve removal"},
+  "backlog_low": ["FB82QA-L1"]
+}
