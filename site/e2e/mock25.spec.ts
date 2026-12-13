@@ -104,8 +104,12 @@ test.describe('MOCK25: the boho living room and the Nordic kitchen in their styl
       'table-runner-aliexpress-boho-macrame-table-runners-263532',
       'table-runner-cj-woven-crochet-coffee-stripe-120',
       'table-runner-aliexpress-french-linen-stonewash-40x140',
+      // MOCK30 (FB82 round 2, QA passed): the linen's moss green, dark grey and sage green (manifest-wheels-fb82r2-qa-M0-B.json)
+      'table-runner-aliexpress-french-linen-stonewash-40x140',
+      'table-runner-aliexpress-french-linen-stonewash-40x140',
+      'table-runner-aliexpress-french-linen-stonewash-40x140',
     ]);
-    expect(boho[2]!.variant).toBe('table-runner-aliexpress-french-linen-stonewash-40x140-caramel');
+    expect(boho.slice(2).map((o) => o.variant?.replace('table-runner-aliexpress-french-linen-stonewash-40x140-', ''))).toEqual(['caramel', 'moss-green', 'dark-grey', 'sage-green']);
     const nordic = slot(styleFrames['dining--nordic']!, 'table-runner').options;
     expect(nordic.map((o) => o.variant?.replace('table-runner-aliexpress-french-linen-stonewash-40x140-', ''))).toEqual(['linen', 'light-grey', 'white']);
     for (const o of [...boho, ...nordic]) expect([o.price_agorot! > 0, o.available], o.variant).toEqual([true, true]);

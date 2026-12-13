@@ -169,6 +169,55 @@ function publicOff(): Plugin {
 }
 
 /**
+ * MOCK30 (2026-12-13): the preview (dist-artifact/, not the share build) ships no phone width (tools/make-phone-widths.ts,
+ * 1280): its version would pass 511 files (site/reports/mock30-2026-12-13.md). Here a frame's data loses `widths.phone`,
+ * the width in `base.widths` / `empty.widths`, its atlas pages and every piece's place at it, and the arrival its hall at
+ * it; a phone then composes the preview at `lo` (tour/data.ts widthFor), as before MOCK28. tools/finalize-artifact.ts
+ * copies none of those files there. The share build keeps them.
+ */
+function previewPhoneOff(): Plugin {
+  const isData = (id: string) => /[\\/]\.generated[\\/](tour\.[^\\/]+|arrival)\.json$/.test(id.replace(/\?.*$/, ''));
+  type Keyed = Record<string, unknown>;
+  type Frame = {
+    widths: { phone?: number };
+    base?: { widths?: number[] };
+    empty?: { widths?: number[] };
+    atlas?: Keyed;
+    slots?: { atlas?: Keyed; atlas_opts?: Keyed }[];
+    lights?: { atlas?: Keyed; atlas_int?: Keyed }[];
+  };
+  const frame = (f: Frame): void => {
+    const w = f.widths.phone!;
+    delete f.widths.phone;
+    for (const b of [f.base, f.empty]) if (b?.widths) b.widths = b.widths.filter((x) => x !== w);
+    const off = (k?: Keyed) => {
+      if (k && typeof k === 'object' && !Array.isArray(k)) delete k[String(w)];
+    };
+    off(f.atlas);
+    for (const s of f.slots ?? []) (off(s.atlas), off(s.atlas_opts));
+    for (const l of f.lights ?? []) (off(l.atlas), off(l.atlas_int));
+  };
+  const walk = (x: unknown): void => {
+    if (Array.isArray(x)) return x.forEach(walk);
+    if (!x || typeof x !== 'object') return;
+    const o = x as { widths?: { phone?: unknown }; hc?: { phone?: unknown } };
+    if (o.widths && typeof o.widths === 'object' && typeof o.widths.phone === 'number') frame(x as Frame);
+    if (o.hc && typeof o.hc === 'object' && 'phone' in o.hc) delete o.hc.phone;
+    Object.values(x).forEach(walk);
+  };
+  return {
+    name: 'hd-preview-phone-off',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!isData(id)) return null;
+      const data: unknown = JSON.parse(code);
+      walk(data);
+      return { code: JSON.stringify(data), map: null };
+    },
+  };
+}
+
+/**
  * MOCK14 (SHARE-L1): in the share build the page's data names no supplier and no listing. Every .generated/*.json the
  * page imports goes through scripts/share-safe.ts: card and option ids become short stable aliases, a supplier's field
  * and a certificate naming a supplier go. The aliases (alias → id) are written beside the generated data for QA, never
@@ -261,7 +310,7 @@ export default defineConfig(({ mode }) => {
           },
         },
     plugins: artifact
-      ? [publicOff(), ...(SHARE ? [shareAliases()] : []), viteSingleFile({ removeViteModuleLoader: true })]
+      ? [publicOff(), ...(SHARE ? [shareAliases()] : [previewPhoneOff()]), viteSingleFile({ removeViteModuleLoader: true })]
       : PUBLIC
         ? [bundleGraph(), withoutTestPages()]
         : [bundleGraph()],

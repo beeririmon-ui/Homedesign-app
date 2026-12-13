@@ -109,7 +109,8 @@ for (const v of Object.values(arrival.videos)) files.add(v.src);
 for (const w of arrival.door.widths) files.add(`${arrival.door.src}.${w}.webp`);
 files.add(`${arrival.hc.src}.${arrival.hc.width}.webp`);
 // MOCK28: and the hall at a phone's width (tools/make-phone-widths.ts)
-if (arrival.hc.phone) files.add(`${arrival.hc.src}.${arrival.hc.phone}.webp`);
+// MOCK30: the share build only (the preview has no phone width: web/vite.config.ts previewPhoneOff, 511 files a version)
+if (SHARE && arrival.hc.phone) files.add(`${arrival.hc.src}.${arrival.hc.phone}.webp`);
 // MOCK8: the walk's last frame (K-A2: the hall), where the push into the living room starts
 if (arrival.still) files.add(`${arrival.still.src}.${arrival.still.width}.webp`);
 // MOCK9 (FB21): the route's real legs (tools/make-route.ts), both files of each
@@ -158,7 +159,8 @@ for (const r of [
 ]) {
   const lo = r.widths.lo;
   // MOCK28: and a phone's width (tools/make-phone-widths.ts), its base, its empty plate and its atlas pages
-  for (const w of [lo, ...(r.widths.phone ? [r.widths.phone] : [])]) {
+  // MOCK30: the share build only (web/vite.config.ts previewPhoneOff)
+  for (const w of [lo, ...(SHARE && r.widths.phone ? [r.widths.phone] : [])]) {
     files.add(`${r.base.src}.${w}.webp`);
     // MOCK20: the empty room's base (the unlit plate)
     if (r.empty) files.add(`${r.empty.src}.${w}.webp`);
