@@ -1,0 +1,154 @@
+{
+ "id": "qa-fb82-r2-2026-12-13",
+ "date": "2026-12-13",
+ "scope": "FB82 round 2: 8 in-room options + 6 studio stills (EFF1, changed only)",
+ "brief": "status/fb82-r2-2026-12-13.md",
+ "verdict": "partial fail",
+ "summary": {
+  "room": {
+   "pass": 4,
+   "low": 0,
+   "fail": 4
+  },
+  "studio": {
+   "pass": 0,
+   "low": 1,
+   "fail": 5
+  }
+ },
+ "repo_checks": {
+  "rnd2_outside_px_all": 0,
+  "defaults_match_rows": true,
+  "alpha_shadow_same_as_source": true,
+  "manifest_paths_exist": true,
+  "wheel_min_de00": {
+   "pair": "M0-B moss-green vs sage-green",
+   "de00": 6.93
+  }
+ },
+ "room": [
+  {
+   "frame": "M0-W",
+   "slot": "planter",
+   "colour": "red",
+   "sku": "CJJT154204206FU",
+   "verdict": "pass",
+   "note": "fidelity fixed (C 25 h48); soil/trunk clean x2; FYI belly less saturated than ribs vs SKU (~3 dE00)"
+  },
+  {
+   "frame": "M0-B",
+   "slot": "table-runner",
+   "colour": "moss-green",
+   "sku": "12000044133070207",
+   "verdict": "pass",
+   "note": "no teal highlights"
+  },
+  {
+   "frame": "M0-B",
+   "slot": "table-runner",
+   "colour": "dark-grey",
+   "sku": "12000044133070167",
+   "verdict": "pass"
+  },
+  {
+   "frame": "M0-B",
+   "slot": "table-runner",
+   "colour": "sage-green",
+   "sku": "12000044133070183",
+   "verdict": "pass",
+   "note": "dE00 6.93 vs moss (at threshold)"
+  },
+  {
+   "frame": "D2N",
+   "slot": "tea-towel",
+   "colour": "dark-gray",
+   "sku": "CJYD223761705EV",
+   "verdict": "fail",
+   "reason": "black (L*0) 2-4 px outline around the towel against the oven (L*12), visible x2; 1471 edge px darker than background; edge unmixing clipping",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "D2N",
+   "slot": "tea-towel",
+   "colour": "khaki",
+   "sku": "CJYD223761707GT",
+   "verdict": "fail",
+   "reason": "same black outline (1315 px), visible x2",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "bench-pad",
+   "colour": "color-1blue-green",
+   "sku": "12000045641914188",
+   "verdict": "fail",
+   "reason": "rug at left edge (~0-60,1265-1300) recoloured teal, visible x2; dark notch above rear-right corner (~546-695,1088-1122) visible x2; both inside default alpha so spill gate missed them",
+   "owner": "render-agent (block or re-cut §3.9)"
+  },
+  {
+   "frame": "D2-J",
+   "slot": "bench-pad",
+   "colour": "color-2-dark-blue",
+   "sku": "12000045641914223",
+   "verdict": "fail",
+   "reason": "rug at left edge recoloured dark blue-grey (L*41->16); dark notch at rear-right corner, visible x2",
+   "owner": "render-agent"
+  }
+ ],
+ "studio": [
+  {
+   "file": "assets/renders/wheel-studio/warm-modern/fb82-r2/living-room/planter/planter-cj-cement-ribbed-belly-red.png",
+   "verdict": "fail",
+   "reason": "pink halo around rim and sides, visible x2"
+  },
+  {
+   "file": "assets/renders/wheel-studio/boho/fb82-r2/living-room/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-moss-green.png",
+   "verdict": "fail",
+   "reason": "lime halo along edges, visible x2"
+  },
+  {
+   "file": "assets/renders/wheel-studio/boho/fb82-r2/living-room/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-dark-grey.png",
+   "verdict": "fail",
+   "reason": "light blue-grey halo around outline, visible x2"
+  },
+  {
+   "file": "assets/renders/wheel-studio/boho/fb82-r2/living-room/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-sage-green.png",
+   "verdict": "low",
+   "reason": "1-2 px pale yellowish line on top edge, x3 (barely x2)",
+   "backlog": "FB82R2QA-L1"
+  },
+  {
+   "file": "assets/renders/wheel-studio/japandi/fb82-r2/dining/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-1blue-green.png",
+   "verdict": "fail",
+   "reason": "4-6 px cyan halo around whole cushion, visible x2; contact shadow now clean"
+  },
+  {
+   "file": "assets/renders/wheel-studio/japandi/fb82-r2/dining/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-2-dark-blue.png",
+   "verdict": "fail",
+   "reason": "light bluish-white halo around whole cushion, visible x2"
+  }
+ ],
+ "round1_followup": {
+  "hex_not_measured": "fixed",
+  "moss_olive_indistinct": "fixed (olive dropped)",
+  "runner_teal_highlights": "fixed",
+  "red_planter": "fixed",
+  "d2n_towel_colours": "colour fixed, new black outline",
+  "d2j_cushion_hue": "fixed",
+  "d2j_spill_bench_rug": "not fixed",
+  "d2j_black_towel_1pc": "not delivered",
+  "studio_shadow_tinted": "fixed",
+  "studio_halo": "not fixed (target-colour halo in 5/6)"
+ },
+ "ready_to_wire": {
+  "manifests": [
+   "manifest-wheels-fb82r2-M0-W.json",
+   "manifest-wheels-fb82r2-M0-B.json"
+  ],
+  "condition": "studio null for planter red, runner moss-green and dark-grey until a passing still; do not wire fb82r2 D2N or D2-J"
+ },
+ "low": [
+  "FB82R2QA-L1"
+ ],
+ "workdir": "scratch qa-fb82r2/"
+}
