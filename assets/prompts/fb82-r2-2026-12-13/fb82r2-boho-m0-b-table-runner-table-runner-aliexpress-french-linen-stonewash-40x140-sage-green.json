@@ -1,0 +1,194 @@
+{
+ "asset_id": "fb82r2-boho-m0-b-table-runner-table-runner-aliexpress-french-linen-stonewash-40x140-sage-green",
+ "date": "2026-12-13",
+ "brief": "status/fb82-r2-2026-12-13.md",
+ "room": "living-room.boho",
+ "frame": "M0-B",
+ "slot": "table-runner",
+ "product": "table-runner-aliexpress-french-linen-stonewash-40x140-sage-green",
+ "card": "data/products/dining/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.json",
+ "sku": "12000044133070183",
+ "option": {
+  "color": "sage-green",
+  "size": "40x140"
+ },
+ "job": {
+  "model": "code",
+  "tokens": 0,
+  "var2": false,
+  "tool": "assets/renders/tools/wheel/recolour_r2.py (spec: scratch fb82-r2/spec_r2.json)",
+  "measured": {
+   "source": {
+    "colour": "caramel",
+    "sku": "12000044133070215",
+    "main_lab": [
+     60.61,
+     30.09,
+     39.45
+    ],
+    "photo": "https://ae01.alicdn.com/kf/S0cf60eb6e8634640a5a28fe5c5794426P.jpg"
+   },
+   "target": {
+    "colour": "sage-green",
+    "sku": "12000044133070183",
+    "main_lab": [
+     49.76,
+     -0.23,
+     20.69
+    ],
+    "photo": "https://ae01.alicdn.com/kf/S20e921164b10412aa05e9ae2129e98222.jpg"
+   },
+   "file": "assets/renders/tools/wheel/measured-colours-2026-12-13.json"
+  },
+  "source_decision": "declared caramel read in the frame: exp-matched dE00 6.54 (closest yellow 6.15)",
+  "block": null,
+  "method": "colour-only, in code (0 tokens): the default layer x the ratio of the two MEASURED SKU colours (Lab of the SKU photographs' product area, measured-colours-2026-12-13.json; no photograph is an input) in linear light; a tight mask (product_weight x the product's own chromaticity, components touching the core); the edge band by unmixing; the hue held to the target as the room renders it, highlights chroma only",
+  "recolour": [
+   {
+    "cmask": {
+     "t1": 0.1155,
+     "t2": 0.231,
+     "chroma_core": [
+      0.6154,
+      0.2734,
+      0.1124
+     ],
+     "core_px": 62992
+    },
+    "predicted_room_lab": [
+     38.9,
+     -2.4,
+     12.6
+    ],
+    "room_light_T": [
+     0.4628,
+     0.6967,
+     0.777
+    ],
+    "ratio_linear": [
+     0.3441,
+     0.8935,
+     1.1541
+    ],
+    "weight_px": 71243,
+    "alpha_px": 74705,
+    "highlight_px": 15726,
+    "room_body_lab": [
+     48.1,
+     13.9,
+     27.3
+    ]
+   }
+  ],
+  "gates": {
+   "pasted": {
+    "ok": true,
+    "score": 0,
+    "default_score": 3.1,
+    "fails": [],
+    "default_fails": [
+     "SHARP 1.27 (sharper than the plate)",
+     "GRAIN 5.80 (noisier than the plate)",
+     "BLACK -2.0"
+    ],
+    "toe": null
+   },
+   "dE": {
+    "ok": true,
+    "de00_room": 1.75,
+    "option_lab": [
+     40.3,
+     -3.0,
+     14.4
+    ],
+    "predicted_lab": [
+     38.9,
+     -2.4,
+     12.6
+    ],
+    "default_lab": [
+     48.2,
+     13.9,
+     27.4
+    ],
+    "default_vs_measured_exp": 6.37,
+    "option_vs_measured_exp": 3.99
+   },
+   "rnd2": {
+    "ok": true,
+    "pre_outside_px": 0,
+    "display_outside_px": 0,
+    "display_changed_px": 88647
+   },
+   "shadow": {
+    "ok": true,
+    "note": "the default's shadow, unchanged"
+   },
+   "spill": {
+    "ok": true,
+    "masked_out_px": [
+     1383
+    ]
+   },
+   "pix": {
+    "ok": true,
+    "x1": "no copy",
+    "x3": "no copy",
+    "x1_worst": {
+     "photo": "74.jpg",
+     "inliers": 2,
+     "ncc_hf": null
+    },
+    "x3_worst": {
+     "photo": "73.jpg",
+     "inliers": 3,
+     "ncc_hf": null
+    }
+   }
+  },
+  "files": {
+   "layer": "assets/renders/living-room/boho/m0b-2026-12-09/fb82-r2/layers/M0-B/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-sage-green.png",
+   "shadow": "assets/renders/living-room/boho/m0b-2026-12-09/fb82-r2/shadows/M0-B/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-sage-green.png",
+   "studio": "assets/renders/wheel-studio/boho/fb82-r2/living-room/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-sage-green.png"
+  },
+  "source_layer": [
+   "layers/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-fix1.png"
+  ],
+  "source_shadow": [
+   "shadows/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-fix1.png"
+  ]
+ },
+ "supplier_pixels": "none: the SKU photographs were read in the scratch only to measure a Lab value",
+ "studio": {
+  "method": "colour-only, in code (0 tokens): our own still of the same model x the ratio of the two MEASURED SKU colours in linear light; the contact shadow separated from the product first (backdrop chromaticity, darker, smooth: never coloured); the edge band by unmixing against the rebuilt backdrop (no halo); the hue held to the target's",
+  "source_still": "/home/user/homedesign-app/assets/renders/wheel-studio/warm-modern/dining/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
+  "from_lab": [
+   60.61,
+   30.09,
+   39.45
+  ],
+  "to_lab": [
+   49.76,
+   -0.23,
+   20.69
+  ],
+  "product_px": 152224,
+  "shadow_px_excluded": 447,
+  "source_lab": [
+   53.8,
+   20.0,
+   35.0
+  ],
+  "new_lab": [
+   44.5,
+   -5.0,
+   16.1
+  ],
+  "source_de00_exposure_matched": 4.46,
+  "de00_exposure_matched": 5.83,
+  "outside_changed_px": 0,
+  "ring_changed_px": 0,
+  "note": "caramel still -> sage",
+  "tool": "assets/renders/tools/wheel/studio_recolour_r2.py"
+ }
+}

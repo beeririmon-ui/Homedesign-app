@@ -1,0 +1,168 @@
+{
+ "asset_id": "fb82r2-nordic-d2n-tea-towel-tea-towel-cj-waffle-cotton-beige-45x65-pair-khaki",
+ "date": "2026-12-13",
+ "brief": "status/fb82-r2-2026-12-13.md",
+ "room": "dining-d2.nordic",
+ "frame": "D2N",
+ "slot": "tea-towel",
+ "product": "tea-towel-cj-waffle-cotton-beige-45x65-pair-khaki",
+ "card": "data/products/dining/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair.json",
+ "sku": "CJYD223761707GT",
+ "option": {
+  "color": "khaki",
+  "size": "45x65"
+ },
+ "job": {
+  "model": "code",
+  "tokens": 0,
+  "var2": false,
+  "tool": "assets/renders/tools/wheel/recolour_r2.py (spec: scratch fb82-r2/spec_r2.json)",
+  "measured": {
+   "source": {
+    "colour": "beige",
+    "sku": "CJYD223761702BY",
+    "main_lab": [
+     72.22,
+     0.56,
+     10.7
+    ],
+    "photo": "https://cf.cjdropshipping.com/quick/product/f2cb4f8d-7377-4d0c-a259-631162cc03b3.jpg"
+   },
+   "target": {
+    "colour": "khaki",
+    "sku": "CJYD223761706FU",
+    "main_lab": [
+     44.84,
+     5.23,
+     15.16
+    ],
+    "photo": "https://cf.cjdropshipping.com/quick/product/69489dcb-f697-44b8-a8d6-7e3d05d46e17.jpg"
+   },
+   "file": "assets/renders/tools/wheel/measured-colours-2026-12-13.json"
+  },
+  "source_decision": "declared beige read in the frame: exp-matched dE00 5.26 (closest khaki 3.66)",
+  "block": null,
+  "method": "colour-only, in code (0 tokens): the default layer x the ratio of the two MEASURED SKU colours (Lab of the SKU photographs' product area, measured-colours-2026-12-13.json; no photograph is an input) in linear light; a tight mask (product_weight x the product's own chromaticity, components touching the core); the edge band by unmixing; the hue held to the target as the room renders it, highlights chroma only",
+  "recolour": [
+   {
+    "cmask": {
+     "t1": 0.0581,
+     "t2": 0.1162,
+     "chroma_core": [
+      0.447,
+      0.327,
+      0.2256
+     ],
+     "core_px": 16057
+    },
+    "predicted_room_lab": [
+     41.3,
+     7.8,
+     17.8
+    ],
+    "room_light_T": [
+     0.9359,
+     0.8115,
+     0.7236
+    ],
+    "ratio_linear": [
+     0.4072,
+     0.308,
+     0.2427
+    ],
+    "weight_px": 16911,
+    "alpha_px": 22069,
+    "highlight_px": 1989,
+    "room_body_lab": [
+     67.1,
+     3.7,
+     15.4
+    ]
+   }
+  ],
+  "gates": {
+   "pasted": {
+    "ok": true,
+    "score": 6.65,
+    "default_score": 8.27,
+    "fails": [
+     "SHARP 1.67 (sharper than the plate)",
+     "GRAIN 5.75 (noisier than the plate)",
+     "BLACK -5.0",
+     "EDGE x1"
+    ],
+    "default_fails": [
+     "SHARP 1.64 (sharper than the plate)",
+     "GRAIN 6.11 (noisier than the plate)",
+     "BLACK -3.6",
+     "EDGE x3"
+    ],
+    "toe": null
+   },
+   "dE": {
+    "ok": true,
+    "de00_room": 0.83,
+    "option_lab": [
+     42.0,
+     8.3,
+     17.6
+    ],
+    "predicted_lab": [
+     41.3,
+     7.8,
+     17.8
+    ],
+    "default_lab": [
+     67.1,
+     3.7,
+     15.4
+    ],
+    "default_vs_measured_exp": 4.9,
+    "option_vs_measured_exp": 3.25
+   },
+   "rnd2": {
+    "ok": true,
+    "pre_outside_px": 0,
+    "display_outside_px": 0,
+    "display_changed_px": 18932
+   },
+   "shadow": {
+    "ok": true,
+    "note": "the default's shadow, unchanged"
+   },
+   "spill": {
+    "ok": true,
+    "masked_out_px": [
+     3452
+    ]
+   },
+   "pix": {
+    "ok": true,
+    "x1": "no copy",
+    "x3": "no copy",
+    "x1_worst": {
+     "photo": "00.jpg",
+     "inliers": 0,
+     "ncc_hf": null
+    },
+    "x3_worst": {
+     "photo": "09.jpg",
+     "inliers": 3,
+     "ncc_hf": null
+    }
+   }
+  },
+  "files": {
+   "layer": "assets/renders/dining/nordic/dn-2026-12-09/fb82-r2/layers/D2N/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-khaki.png",
+   "shadow": "assets/renders/dining/nordic/dn-2026-12-09/fb82-r2/shadows/D2N/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-khaki.png",
+   "studio": "assets/renders/wheel-studio/warm-modern/bath/hand-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-khaki.png"
+  },
+  "source_layer": [
+   "layers/tea-towel/tea-towel-cj-waffle-cotton-beige-45x65-pair-fix3.png"
+  ],
+  "source_shadow": [
+   null
+  ]
+ },
+ "supplier_pixels": "none: the SKU photographs were read in the scratch only to measure a Lab value"
+}

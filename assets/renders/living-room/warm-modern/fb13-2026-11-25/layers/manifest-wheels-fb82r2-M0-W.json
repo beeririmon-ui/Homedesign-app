@@ -1,0 +1,515 @@
+{
+ "id": "manifest-wheels-fb82r2-M0-W",
+ "frame": "M0-W",
+ "room": "living-room",
+ "style": "warm-modern",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "note": "FB82 round 2 (2026-12-13): code recolours from MEASURED SKU colours (assets/renders/tools/wheel/measured-colours-2026-12-13.json); only options that passed every gate; the round-1 options that QA passed are carried as they are (their own files). Paths relative to the frame folder, as in round 1.",
+ "wheels": {
+  "planter": {
+   "slot": "planter",
+   "z": 32,
+   "shadow_z": 31,
+   "default": "planter-cj-cement-ribbed-belly",
+   "order": [
+    "planter-cj-cement-ribbed-belly",
+    "planter-cj-cement-ribbed-belly-grey",
+    "planter-cj-cement-ribbed-belly-red"
+   ],
+   "sets": {
+    "planter-cj-cement-ribbed-belly": {
+     "products": [
+      {
+       "card_id": "planter-cj-cement-ribbed-belly",
+       "card": "data/products/planter/planter-cj-cement-ribbed-belly.json",
+       "sku": "CJJT154204209IR",
+       "option": {},
+       "role": "planter"
+      }
+     ],
+     "default": true,
+     "studio": null,
+     "layer": "layers/planter/planter-cj-cement-ribbed-belly-fix1.png",
+     "shadow": "shadows/planter/planter-cj-cement-ribbed-belly-fix1.png",
+     "alpha_px": 134300,
+     "shadow_px": 337459,
+     "bbox_px": [
+      684,
+      407,
+      1096,
+      1323
+     ],
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "planter-cj-cement-ribbed-belly-grey": {
+     "products": [
+      {
+       "card_id": "planter-cj-cement-ribbed-belly",
+       "card": "data/products/planter/planter-cj-cement-ribbed-belly.json",
+       "sku": "CJJT154204203CX",
+       "option": {
+        "color": "grey",
+        "size": "large"
+       },
+       "role": "planter"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/living-room/planter/planter-cj-cement-ribbed-belly-grey.png",
+     "layer": "fb82/layers/M0-W/planter/planter-cj-cement-ribbed-belly-grey.png",
+     "shadow": "fb82/shadows/M0-W/planter/planter-cj-cement-ribbed-belly-grey.png",
+     "alpha_px": 134300,
+     "alpha_255_px": 113356,
+     "shadow_px": 337459,
+     "bbox_px": [
+      684,
+      407,
+      1096,
+      1323
+     ],
+     "source": "colour-only, in code (0 tokens): the default layer's pre-grade RGB x the two card option colours' (the SKU values' hex, no photograph) main-colour ratio in linear light, per channel; alpha and shadow the default's; on the product only (the room margin of the cut's edge band kept: product_weight), the fine grain (sigma 0.8 px) kept at its amplitude; toe: the black lifted to the plate's p0.5 L* 10.01 (it was 8.38)",
+     "prompt_record": "assets/prompts/fb82-recolour-2026-12-13/fb82-warm-modern-m0-w-planter-planter-cj-cement-ribbed-belly-grey.json",
+     "rnd2": {
+      "ok": true,
+      "pre_outside_px": 0,
+      "display_outside_px": 0,
+      "display_changed_px": 46400
+     },
+     "pasted": {
+      "ok": true,
+      "score": 10.13,
+      "default_score": 10.2,
+      "fails": [
+       "SHARP 1.25 (sharper than the plate)",
+       "GRAIN 9.05 (noisier than the plate)",
+       "LIGHT 159 deg (indicative)",
+       "CONTACT -0.4 L* (indicative)",
+       "EDGE x3",
+       "SHADOW x3"
+      ],
+      "default_fails": [
+       "SHARP 1.26 (sharper than the plate)",
+       "GRAIN 9.80 (noisier than the plate)",
+       "LIGHT 132 deg (indicative)",
+       "CONTACT -0.4 L* (indicative)",
+       "EDGE x3",
+       "SHADOW x3"
+      ],
+      "sharp": 1.251,
+      "grain": 9.051,
+      "default_grain": 9.8,
+      "black": {
+       "p05_L": 12.09,
+       "plate_p05_L": 10.01,
+       "below_by": 0.0
+      },
+      "toe": "toe: the black lifted to the plate's p0.5 L* 10.01 (it was 8.38)"
+     },
+     "pix": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "colour": {
+      "card_from_hex": "#D9CBB3",
+      "card_to_hex": "#9A9A96",
+      "sku_from_lab": [
+       82.1,
+       1.0,
+       13.7
+      ],
+      "sku_to_lab": [
+       63.5,
+       -0.7,
+       2.1
+      ],
+      "factors": [
+       0.467,
+       0.542,
+       0.6773
+      ],
+      "mode": "linear",
+      "de": {
+       "ok": true,
+       "de00_room": 0.56,
+       "option_lab": [
+        37.5,
+        3.4,
+        5.8
+       ],
+       "predicted_lab": [
+        37.8,
+        3.4,
+        6.4
+       ],
+       "default_lab": [
+        50.7,
+        6.5,
+        15.1
+       ],
+       "card_from_lab": [
+        82.1,
+        1.0,
+        13.7
+       ],
+       "card_to_lab": [
+        63.5,
+        -0.7,
+        2.1
+       ],
+       "default_vs_card_exp": 7.52,
+       "option_vs_card_exp": 6.31
+      }
+     },
+     "cut": {
+      "refit": []
+     },
+     "source_layers": [
+      "layers/planter/planter-cj-cement-ribbed-belly-fix1.png"
+     ],
+     "note": "FB82 round 1, passed QA (qa-fb82-recolour-2026-12-13); carried unchanged"
+    },
+    "planter-cj-cement-ribbed-belly-red": {
+     "products": [
+      {
+       "card_id": "planter-cj-cement-ribbed-belly",
+       "card": "data/products/planter/planter-cj-cement-ribbed-belly.json",
+       "sku": "CJJT154204206FU",
+       "option": {
+        "color": "red",
+        "size": "large"
+       },
+       "role": "planter"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/fb82-r2/living-room/planter/planter-cj-cement-ribbed-belly-red.png",
+     "layer": "fb82-r2/layers/M0-W/planter/planter-cj-cement-ribbed-belly-red.png",
+     "shadow": "fb82-r2/shadows/M0-W/planter/planter-cj-cement-ribbed-belly-red.png",
+     "bbox_px": [
+      684,
+      407,
+      1096,
+      1323
+     ],
+     "source": "colour-only, in code (0 tokens): colour-only, in code (0 tokens): the default layer x the ratio of the two MEASURED SKU colours (Lab of the SKU photographs' product area, measured-colours-2026-12-13.json; no photograph is an input) in linear light; a tight mask (product_weight x the product's own chromaticity, components touching the core, the pot below the trunk); the edge band by unmixing; the hue held to the target as the room renders it, highlights chroma only",
+     "prompt_record": "assets/prompts/fb82-r2-2026-12-13/fb82r2-warm-modern-m0-w-planter-planter-cj-cement-ribbed-belly-red.json",
+     "rnd2": {
+      "ok": true,
+      "pre_outside_px": 0,
+      "display_outside_px": 0,
+      "display_changed_px": 30887
+     },
+     "pasted": {
+      "ok": true,
+      "score": 10.19,
+      "default_score": 10.2,
+      "fails": [
+       "SHARP 1.26 (sharper than the plate)",
+       "GRAIN 9.85 (noisier than the plate)",
+       "LIGHT 148 deg (indicative)",
+       "CONTACT -0.4 L* (indicative)",
+       "EDGE x3",
+       "SHADOW x3"
+      ]
+     },
+     "colour": {
+      "sku_from_lab": [
+       61.24,
+       0.16,
+       5.34
+      ],
+      "sku_to_lab": [
+       51.65,
+       11.17,
+       10.78
+      ],
+      "source_colour": "beige",
+      "dE": {
+       "ok": true,
+       "de00_room": 0.5,
+       "option_lab": [
+        43.9,
+        17.1,
+        18.9
+       ],
+       "predicted_lab": [
+        43.4,
+        17.0,
+        19.1
+       ],
+       "default_lab": [
+        51.8,
+        6.5,
+        15.2
+       ],
+       "default_vs_measured_exp": 9.87,
+       "option_vs_measured_exp": 6.56
+      },
+      "measured_file": "assets/renders/tools/wheel/measured-colours-2026-12-13.json"
+     },
+     "note": ""
+    }
+   }
+  }
+ },
+ "planter": {
+  "wheel": {
+   "slot": "planter",
+   "z": 32,
+   "shadow_z": 31,
+   "default": "planter-cj-cement-ribbed-belly",
+   "order": [
+    "planter-cj-cement-ribbed-belly",
+    "planter-cj-cement-ribbed-belly-grey",
+    "planter-cj-cement-ribbed-belly-red"
+   ],
+   "sets": {
+    "planter-cj-cement-ribbed-belly": {
+     "products": [
+      {
+       "card_id": "planter-cj-cement-ribbed-belly",
+       "card": "data/products/planter/planter-cj-cement-ribbed-belly.json",
+       "sku": "CJJT154204209IR",
+       "option": {},
+       "role": "planter"
+      }
+     ],
+     "default": true,
+     "studio": null,
+     "layer": "layers/planter/planter-cj-cement-ribbed-belly-fix1.png",
+     "shadow": "shadows/planter/planter-cj-cement-ribbed-belly-fix1.png",
+     "alpha_px": 134300,
+     "shadow_px": 337459,
+     "bbox_px": [
+      684,
+      407,
+      1096,
+      1323
+     ],
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "planter-cj-cement-ribbed-belly-grey": {
+     "products": [
+      {
+       "card_id": "planter-cj-cement-ribbed-belly",
+       "card": "data/products/planter/planter-cj-cement-ribbed-belly.json",
+       "sku": "CJJT154204203CX",
+       "option": {
+        "color": "grey",
+        "size": "large"
+       },
+       "role": "planter"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/living-room/planter/planter-cj-cement-ribbed-belly-grey.png",
+     "layer": "fb82/layers/M0-W/planter/planter-cj-cement-ribbed-belly-grey.png",
+     "shadow": "fb82/shadows/M0-W/planter/planter-cj-cement-ribbed-belly-grey.png",
+     "alpha_px": 134300,
+     "alpha_255_px": 113356,
+     "shadow_px": 337459,
+     "bbox_px": [
+      684,
+      407,
+      1096,
+      1323
+     ],
+     "source": "colour-only, in code (0 tokens): the default layer's pre-grade RGB x the two card option colours' (the SKU values' hex, no photograph) main-colour ratio in linear light, per channel; alpha and shadow the default's; on the product only (the room margin of the cut's edge band kept: product_weight), the fine grain (sigma 0.8 px) kept at its amplitude; toe: the black lifted to the plate's p0.5 L* 10.01 (it was 8.38)",
+     "prompt_record": "assets/prompts/fb82-recolour-2026-12-13/fb82-warm-modern-m0-w-planter-planter-cj-cement-ribbed-belly-grey.json",
+     "rnd2": {
+      "ok": true,
+      "pre_outside_px": 0,
+      "display_outside_px": 0,
+      "display_changed_px": 46400
+     },
+     "pasted": {
+      "ok": true,
+      "score": 10.13,
+      "default_score": 10.2,
+      "fails": [
+       "SHARP 1.25 (sharper than the plate)",
+       "GRAIN 9.05 (noisier than the plate)",
+       "LIGHT 159 deg (indicative)",
+       "CONTACT -0.4 L* (indicative)",
+       "EDGE x3",
+       "SHADOW x3"
+      ],
+      "default_fails": [
+       "SHARP 1.26 (sharper than the plate)",
+       "GRAIN 9.80 (noisier than the plate)",
+       "LIGHT 132 deg (indicative)",
+       "CONTACT -0.4 L* (indicative)",
+       "EDGE x3",
+       "SHADOW x3"
+      ],
+      "sharp": 1.251,
+      "grain": 9.051,
+      "default_grain": 9.8,
+      "black": {
+       "p05_L": 12.09,
+       "plate_p05_L": 10.01,
+       "below_by": 0.0
+      },
+      "toe": "toe: the black lifted to the plate's p0.5 L* 10.01 (it was 8.38)"
+     },
+     "pix": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "colour": {
+      "card_from_hex": "#D9CBB3",
+      "card_to_hex": "#9A9A96",
+      "sku_from_lab": [
+       82.1,
+       1.0,
+       13.7
+      ],
+      "sku_to_lab": [
+       63.5,
+       -0.7,
+       2.1
+      ],
+      "factors": [
+       0.467,
+       0.542,
+       0.6773
+      ],
+      "mode": "linear",
+      "de": {
+       "ok": true,
+       "de00_room": 0.56,
+       "option_lab": [
+        37.5,
+        3.4,
+        5.8
+       ],
+       "predicted_lab": [
+        37.8,
+        3.4,
+        6.4
+       ],
+       "default_lab": [
+        50.7,
+        6.5,
+        15.1
+       ],
+       "card_from_lab": [
+        82.1,
+        1.0,
+        13.7
+       ],
+       "card_to_lab": [
+        63.5,
+        -0.7,
+        2.1
+       ],
+       "default_vs_card_exp": 7.52,
+       "option_vs_card_exp": 6.31
+      }
+     },
+     "cut": {
+      "refit": []
+     },
+     "source_layers": [
+      "layers/planter/planter-cj-cement-ribbed-belly-fix1.png"
+     ],
+     "note": "FB82 round 1, passed QA (qa-fb82-recolour-2026-12-13); carried unchanged"
+    },
+    "planter-cj-cement-ribbed-belly-red": {
+     "products": [
+      {
+       "card_id": "planter-cj-cement-ribbed-belly",
+       "card": "data/products/planter/planter-cj-cement-ribbed-belly.json",
+       "sku": "CJJT154204206FU",
+       "option": {
+        "color": "red",
+        "size": "large"
+       },
+       "role": "planter"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/warm-modern/fb82-r2/living-room/planter/planter-cj-cement-ribbed-belly-red.png",
+     "layer": "fb82-r2/layers/M0-W/planter/planter-cj-cement-ribbed-belly-red.png",
+     "shadow": "fb82-r2/shadows/M0-W/planter/planter-cj-cement-ribbed-belly-red.png",
+     "bbox_px": [
+      684,
+      407,
+      1096,
+      1323
+     ],
+     "source": "colour-only, in code (0 tokens): colour-only, in code (0 tokens): the default layer x the ratio of the two MEASURED SKU colours (Lab of the SKU photographs' product area, measured-colours-2026-12-13.json; no photograph is an input) in linear light; a tight mask (product_weight x the product's own chromaticity, components touching the core, the pot below the trunk); the edge band by unmixing; the hue held to the target as the room renders it, highlights chroma only",
+     "prompt_record": "assets/prompts/fb82-r2-2026-12-13/fb82r2-warm-modern-m0-w-planter-planter-cj-cement-ribbed-belly-red.json",
+     "rnd2": {
+      "ok": true,
+      "pre_outside_px": 0,
+      "display_outside_px": 0,
+      "display_changed_px": 30887
+     },
+     "pasted": {
+      "ok": true,
+      "score": 10.19,
+      "default_score": 10.2,
+      "fails": [
+       "SHARP 1.26 (sharper than the plate)",
+       "GRAIN 9.85 (noisier than the plate)",
+       "LIGHT 148 deg (indicative)",
+       "CONTACT -0.4 L* (indicative)",
+       "EDGE x3",
+       "SHADOW x3"
+      ]
+     },
+     "colour": {
+      "sku_from_lab": [
+       61.24,
+       0.16,
+       5.34
+      ],
+      "sku_to_lab": [
+       51.65,
+       11.17,
+       10.78
+      ],
+      "source_colour": "beige",
+      "dE": {
+       "ok": true,
+       "de00_room": 0.5,
+       "option_lab": [
+        43.9,
+        17.1,
+        18.9
+       ],
+       "predicted_lab": [
+        43.4,
+        17.0,
+        19.1
+       ],
+       "default_lab": [
+        51.8,
+        6.5,
+        15.2
+       ],
+       "default_vs_measured_exp": 9.87,
+       "option_vs_measured_exp": 6.56
+      },
+      "measured_file": "assets/renders/tools/wheel/measured-colours-2026-12-13.json"
+     },
+     "note": ""
+    }
+   }
+  }
+ },
+ "wheels_fb82r2": {
+  "date": "2026-12-13",
+  "brief": "status/fb82-r2-2026-12-13.md",
+  "status": "not QA'd; HD_PUBLIC=0 only (rule 7)",
+  "previous": "manifest-wheels-fb82-M0-W.json",
+  "how": "a new file (round 1 untouched); only passing options; defaults are the frame rows as round 1 wrote them",
+  "jobs": "none (code, 0 tokens)",
+  "qa_sheet": "assets/review/fb82-r2-2026-12-13/",
+  "measured": "assets/renders/tools/wheel/measured-colours-2026-12-13.json"
+ }
+}

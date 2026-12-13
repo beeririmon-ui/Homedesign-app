@@ -1,0 +1,223 @@
+{
+ "asset_id": "fb82r2-warm-modern-m0-w-planter-planter-cj-cement-ribbed-belly-red",
+ "date": "2026-12-13",
+ "brief": "status/fb82-r2-2026-12-13.md",
+ "room": "living-room-m0w.warm-modern",
+ "frame": "M0-W",
+ "slot": "planter",
+ "product": "planter-cj-cement-ribbed-belly-red",
+ "card": "data/products/planter/planter-cj-cement-ribbed-belly.json",
+ "sku": "CJJT154204206FU",
+ "option": {
+  "color": "red",
+  "size": "large"
+ },
+ "job": {
+  "model": "code",
+  "tokens": 0,
+  "var2": false,
+  "tool": "assets/renders/tools/wheel/recolour_r2.py (spec: scratch fb82-r2/spec_r2.json)",
+  "measured": {
+   "source": {
+    "colour": "beige",
+    "sku": "CJJT154204207GT",
+    "main_lab": [
+     61.24,
+     0.16,
+     5.34
+    ],
+    "photo": "https://cf.cjdropshipping.com/2587a5f8-29e4-4f11-ae17-acee3fd5733f.jpg"
+   },
+   "target": {
+    "colour": "red",
+    "sku": "CJJT154204204DW",
+    "main_lab": [
+     51.65,
+     11.17,
+     10.78
+    ],
+    "photo": "https://cf.cjdropshipping.com/440bad2a-10b1-477a-9e55-e469376cf50f.jpg"
+   },
+   "file": "assets/renders/tools/wheel/measured-colours-2026-12-13.json"
+  },
+  "source_decision": "declared beige read in the frame: exp-matched dE00 8.31 (closest beige 8.31)",
+  "block": [
+   [
+    [
+     881,
+     1095
+    ],
+    [
+     913,
+     1095
+    ],
+    [
+     913,
+     1147
+    ],
+    [
+     881,
+     1147
+    ]
+   ]
+  ],
+  "method": "colour-only, in code (0 tokens): the default layer x the ratio of the two MEASURED SKU colours (Lab of the SKU photographs' product area, measured-colours-2026-12-13.json; no photograph is an input) in linear light; a tight mask (product_weight x the product's own chromaticity, components touching the core, the pot below the trunk); the edge band by unmixing; the hue held to the target as the room renders it, highlights chroma only",
+  "recolour": [
+   {
+    "cmask": {
+     "t1": 0.0504,
+     "t2": 0.1009,
+     "chroma_core": [
+      0.4691,
+      0.3172,
+      0.214
+     ],
+     "core_px": 26500
+    },
+    "predicted_room_lab": [
+     43.4,
+     17.0,
+     19.1
+    ],
+    "room_light_T": [
+     0.8591,
+     0.6061,
+     0.4589
+    ],
+    "ratio_linear": [
+     0.9473,
+     0.5942,
+     0.5546
+    ],
+    "weight_px": 29669,
+    "alpha_px": 134300,
+    "highlight_px": 7353,
+    "room_body_lab": [
+     51.1,
+     6.6,
+     15.1
+    ]
+   }
+  ],
+  "gates": {
+   "pasted": {
+    "ok": true,
+    "score": 10.19,
+    "default_score": 10.2,
+    "fails": [
+     "SHARP 1.26 (sharper than the plate)",
+     "GRAIN 9.85 (noisier than the plate)",
+     "LIGHT 148 deg (indicative)",
+     "CONTACT -0.4 L* (indicative)",
+     "EDGE x3",
+     "SHADOW x3"
+    ],
+    "default_fails": [
+     "SHARP 1.26 (sharper than the plate)",
+     "GRAIN 9.80 (noisier than the plate)",
+     "LIGHT 132 deg (indicative)",
+     "CONTACT -0.4 L* (indicative)",
+     "EDGE x3",
+     "SHADOW x3"
+    ],
+    "toe": null
+   },
+   "dE": {
+    "ok": true,
+    "de00_room": 0.5,
+    "option_lab": [
+     43.9,
+     17.1,
+     18.9
+    ],
+    "predicted_lab": [
+     43.4,
+     17.0,
+     19.1
+    ],
+    "default_lab": [
+     51.8,
+     6.5,
+     15.2
+    ],
+    "default_vs_measured_exp": 9.87,
+    "option_vs_measured_exp": 6.56
+   },
+   "rnd2": {
+    "ok": true,
+    "pre_outside_px": 0,
+    "display_outside_px": 0,
+    "display_changed_px": 30887
+   },
+   "shadow": {
+    "ok": true,
+    "note": "the default's shadow, unchanged"
+   },
+   "spill": {
+    "ok": true,
+    "masked_out_px": [
+     103427
+    ]
+   },
+   "pix": {
+    "ok": true,
+    "x1": "no copy",
+    "x3": "no copy",
+    "x1_worst": {
+     "photo": "00.jpg",
+     "inliers": 3,
+     "ncc_hf": null
+    },
+    "x3_worst": {
+     "photo": "09.jpg",
+     "inliers": 3,
+     "ncc_hf": null
+    }
+   }
+  },
+  "files": {
+   "layer": "assets/renders/living-room/warm-modern/fb13-2026-11-25/fb82-r2/layers/M0-W/planter/planter-cj-cement-ribbed-belly-red.png",
+   "shadow": "assets/renders/living-room/warm-modern/fb13-2026-11-25/fb82-r2/shadows/M0-W/planter/planter-cj-cement-ribbed-belly-red.png",
+   "studio": "assets/renders/wheel-studio/warm-modern/fb82-r2/living-room/planter/planter-cj-cement-ribbed-belly-red.png"
+  },
+  "source_layer": [
+   "layers/planter/planter-cj-cement-ribbed-belly-fix1.png"
+  ],
+  "source_shadow": [
+   "shadows/planter/planter-cj-cement-ribbed-belly-fix1.png"
+  ]
+ },
+ "supplier_pixels": "none: the SKU photographs were read in the scratch only to measure a Lab value",
+ "studio": {
+  "method": "colour-only, in code (0 tokens): our own still of the same model x the ratio of the two MEASURED SKU colours in linear light; the contact shadow separated from the product first (backdrop chromaticity, darker, smooth: never coloured); the edge band by unmixing against the rebuilt backdrop (no halo); the hue held to the target's",
+  "source_still": "/home/user/homedesign-app/assets/renders/wheel-studio/warm-modern/living-room/planter/planter-cj-cement-ribbed-belly.png",
+  "from_lab": [
+   61.24,
+   0.16,
+   5.34
+  ],
+  "to_lab": [
+   51.65,
+   11.17,
+   10.78
+  ],
+  "product_px": 467846,
+  "shadow_px_excluded": 4748,
+  "source_lab": [
+   60.0,
+   1.3,
+   4.6
+  ],
+  "new_lab": [
+   50.5,
+   12.1,
+   10.3
+  ],
+  "source_de00_exposure_matched": 1.95,
+  "de00_exposure_matched": 1.13,
+  "outside_changed_px": 0,
+  "ring_changed_px": 0,
+  "note": "beige still -> red",
+  "tool": "assets/renders/tools/wheel/studio_recolour_r2.py"
+ }
+}

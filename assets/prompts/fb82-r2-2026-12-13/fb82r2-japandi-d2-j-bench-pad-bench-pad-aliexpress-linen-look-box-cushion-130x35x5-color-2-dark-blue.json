@@ -1,0 +1,231 @@
+{
+ "asset_id": "fb82r2-japandi-d2-j-bench-pad-bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-2-dark-blue",
+ "date": "2026-12-13",
+ "brief": "status/fb82-r2-2026-12-13.md",
+ "room": "dining-d2.japandi",
+ "frame": "D2-J",
+ "slot": "bench-pad",
+ "product": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-2-dark-blue",
+ "card": "data/products/dining/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5.json",
+ "sku": "12000045641914223",
+ "option": {
+  "color": "color-2-dark-blue",
+  "size": "130x35x5"
+ },
+ "job": {
+  "model": "code",
+  "tokens": 0,
+  "var2": false,
+  "tool": "assets/renders/tools/wheel/recolour_r2.py (spec: scratch fb82-r2/spec_r2.json)",
+  "measured": {
+   "source": {
+    "colour": "color-9-khaki",
+    "sku": "12000045641914375",
+    "main_lab": [
+     90.27,
+     1.31,
+     9.31
+    ],
+    "photo": "https://ae01.alicdn.com/kf/Sebb153f4647e4b5bb21ca45afce0f33cf.jpg"
+   },
+   "target": {
+    "colour": "color-2-dark-blue",
+    "sku": "12000045641914235",
+    "main_lab": [
+     44.26,
+     -0.77,
+     -13.7
+    ],
+    "photo": "https://ae01.alicdn.com/kf/S2bb38607363b458dbafb87d4e1b05ab4R.jpg"
+   },
+   "file": "assets/renders/tools/wheel/measured-colours-2026-12-13.json"
+  },
+  "source_decision": "declared color-9-khaki read in the frame: exp-matched dE00 4.56 (closest color-9-khaki 4.56)",
+  "block": [
+   [
+    [
+     695,
+     1095
+    ],
+    [
+     745,
+     1095
+    ],
+    [
+     745,
+     1165
+    ],
+    [
+     684,
+     1165
+    ],
+    [
+     685,
+     1140
+    ],
+    [
+     691,
+     1130
+    ],
+    [
+     694,
+     1118
+    ]
+   ]
+  ],
+  "method": "colour-only, in code (0 tokens): the default layer x the ratio of the two MEASURED SKU colours (Lab of the SKU photographs' product area, measured-colours-2026-12-13.json; no photograph is an input) in linear light; a tight mask (product_weight x the product's own chromaticity, components touching the core); the edge band by unmixing; the hue held to the target as the room renders it, highlights chroma only",
+  "recolour": [
+   {
+    "cmask": {
+     "t1": 0.2038,
+     "t2": 0.4077,
+     "chroma_core": [
+      0.4238,
+      0.3279,
+      0.2448
+     ],
+     "core_px": 115721
+    },
+    "predicted_room_lab": [
+     21.4,
+     -0.1,
+     -5.4
+    ],
+    "room_light_T": [
+     0.2765,
+     0.237,
+     0.2097
+    ],
+    "ratio_linear": [
+     0.1202,
+     0.1903,
+     0.3319
+    ],
+    "weight_px": 127411,
+    "alpha_px": 132061,
+    "highlight_px": 31621,
+    "room_body_lab": [
+     50.5,
+     3.5,
+     10.5
+    ]
+   }
+  ],
+  "gates": {
+   "pasted": {
+    "ok": true,
+    "score": 8.07,
+    "default_score": 9.0,
+    "fails": [
+     "SHARP 0.65 (softer)",
+     "GRAIN 1.96 (noisier than the plate)",
+     "EDGE x3",
+     "SHADOW x1"
+    ],
+    "default_fails": [
+     "SHARP 0.51 (softer)",
+     "GRAIN 1.95 (noisier than the plate)",
+     "EDGE x3",
+     "SHADOW x1"
+    ],
+    "toe": null
+   },
+   "dE": {
+    "ok": true,
+    "de00_room": 0.88,
+    "option_lab": [
+     21.8,
+     0.1,
+     -6.4
+    ],
+    "predicted_lab": [
+     21.4,
+     -0.1,
+     -5.4
+    ],
+    "default_lab": [
+     50.8,
+     3.6,
+     10.6
+    ],
+    "default_vs_measured_exp": 4.7,
+    "option_vs_measured_exp": 1.8
+   },
+   "rnd2": {
+    "ok": true,
+    "pre_outside_px": 0,
+    "display_outside_px": 0,
+    "display_changed_px": 130750
+   },
+   "shadow": {
+    "ok": true,
+    "note": "the default's shadow, unchanged"
+   },
+   "spill": {
+    "ok": true,
+    "masked_out_px": [
+     1722
+    ]
+   },
+   "pix": {
+    "ok": true,
+    "x1": "no copy",
+    "x3": "no copy",
+    "x1_worst": {
+     "photo": "00.jpg",
+     "inliers": 0,
+     "ncc_hf": null
+    },
+    "x3_worst": {
+     "photo": "242.jpg",
+     "inliers": 3,
+     "ncc_hf": null
+    }
+   }
+  },
+  "files": {
+   "layer": "assets/renders/dining/japandi/dj-2026-12-05/fb82-r2/layers/D2-J/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-2-dark-blue.png",
+   "shadow": "assets/renders/dining/japandi/dj-2026-12-05/fb82-r2/shadows/D2-J/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-2-dark-blue.png",
+   "studio": "assets/renders/wheel-studio/japandi/fb82-r2/dining/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5-color-2-dark-blue.png"
+  },
+  "source_layer": [
+   "layers/D2/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5-fix1.png"
+  ],
+  "source_shadow": [
+   "shadows/D2/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5-fix3.png"
+  ]
+ },
+ "supplier_pixels": "none: the SKU photographs were read in the scratch only to measure a Lab value",
+ "studio": {
+  "method": "colour-only, in code (0 tokens): our own still of the same model x the ratio of the two MEASURED SKU colours in linear light; the contact shadow separated from the product first (backdrop chromaticity, darker, smooth: never coloured); the edge band by unmixing against the rebuilt backdrop (no halo); the hue held to the target's",
+  "source_still": "/home/user/homedesign-app/assets/renders/wheel-studio/warm-modern/dining/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5.png",
+  "from_lab": [
+   90.27,
+   1.31,
+   9.31
+  ],
+  "to_lab": [
+   44.26,
+   -0.77,
+   -13.7
+  ],
+  "product_px": 144413,
+  "shadow_px_excluded": 1286,
+  "source_lab": [
+   85.0,
+   2.4,
+   9.5
+  ],
+  "new_lab": [
+   41.0,
+   -0.4,
+   -12.5
+  ],
+  "source_de00_exposure_matched": 1.49,
+  "de00_exposure_matched": 0.5,
+  "outside_changed_px": 0,
+  "ring_changed_px": 0,
+  "note": "khaki still -> dark-blue",
+  "tool": "assets/renders/tools/wheel/studio_recolour_r2.py"
+ }
+}
