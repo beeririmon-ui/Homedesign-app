@@ -77,7 +77,8 @@ E2E_SPECS = ["e2e/mock13.spec.ts", "e2e/mock7.spec.ts", "e2e/pdp.spec.ts",  # FB
              "e2e/mock24.spec.ts",  # MOCK24: three living rooms in their styles, and the print wheel (FB67)
              "e2e/mock25.spec.ts",  # MOCK25: the boho living room and the Nordic kitchen, runner wheels, holds, a kitchen print wheel
              "e2e/mock26.spec.ts",  # MOCK26: the modern-country kitchen, its runner wheel, the lamps on sale (FB77)
-             "e2e/mock27.spec.ts"]  # MOCK27: the glow on every entry (FB80), the edge swipe and the zoom rule (FB79), sets priced (FB78)
+             "e2e/mock27.spec.ts",  # MOCK27: the glow on every entry (FB80), the edge swipe and the zoom rule (FB79), sets priced (FB78)
+             "e2e/mock28.spec.ts"]  # MOCK28: the zoom by a tap and out by a tap or a swipe (FB85), the phone tour never stalls (FB84)
 KNOWN_FLAKES = [  # status/backlog-low.md: a failure here is reported as known, never as a pass or a block
     {"id": "MOCK11-L1", "file": "mock7.spec.ts", "title": re.compile(r"^FB20, the 3D wheel: the throw on a ring"),
      "why": "the reveal in the 3D wheel counts too few frames on a loaded machine (2026-11-27)"},
@@ -438,7 +439,14 @@ def tests() -> dict:
                SITE, {"PLAYWRIGHT_JSON_OUTPUT_NAME": str(report)}, ok_codes=(0, 1))
     if not report.exists():
         raise Fail(f"e2e: no JSON report (see {rel(LOGS / 'e2e.log')})")
-    return {"vitest": vitest, **e2e_result(report)}
+    res = e2e_result(report)
+    # MOCK28: a spec named here that Playwright's e2e project does not match (its testMatch) runs nothing, silently:
+    # MOCK25's and MOCK26's did not run from 2026-12-11 to MOCK28. Every spec must have run
+    ran = set(res["e2e"])
+    missing = [s for s in E2E_SPECS if Path(s).name not in ran]
+    if missing:
+        raise Fail("e2e: specs that did not run (add them to site/playwright.config.ts testMatch): " + ", ".join(missing))
+    return {"vitest": vitest, **res}
 
 
 def e2e_result(report: Path) -> dict:

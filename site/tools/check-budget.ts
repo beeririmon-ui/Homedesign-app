@@ -195,20 +195,29 @@ if (existsSync(tourPage) && existsSync(tourData)) {
           (n, sl) => n + file(`${sl.src}/1.product`, w, ['webp']) + file(`${sl.src}/1.shadow`, w, ['webp']) + file(`${sl.src}/1.card`, t.card_width, ['webp']),
           0,
         );
-  const page = gz(tourPage) + sum(js) + sum(css) + sum(chunks) + fonts;
+  // MOCK28 (QA debug blocker 1): the tour's first loads are counted with the page uncompressed (the Artifact's host
+  // serves it as it is), and a phone composes at the frames' phone width (tools/make-phone-widths.ts: 1280)
+  const raw = (f: string) => statSync(f).size;
+  const rawOf = (fs: string[]) => fs.reduce((n, f) => n + raw(join(DIST, 'assets', f)), 0);
+  const page =
+    raw(tourPage) +
+    rawOf(assets.filter((f) => /\.(js|css)$/.test(f) && referenced.has(f))) +
+    rawOf(assets.filter((f) => /^(TourPage|stage)-.*\.(js|css)$/.test(f))) +
+    fonts;
+  const phoneW = (r: { widths: { lo: number; phone?: number } }) => r.widths.phone ?? r.widths.lo;
   // MOCK4: the door is the arrival's first frame, the page's first paint (a phone takes the 1080 one)
   const door = file('tour/arrival/d0', 1080, ['webp']);
   rows.push(
     ["JS and CSS (gzip), the tour's own chunks (its page, its engine and effects)", sum(chunks), null],
     ["the door (the arrival's first frame @1080), a phone", door, null],
     [
-      `the tour's media on a phone (the empty room @${t.widths.lo}, ${t.slots.length} default products and their shadows)`,
-      tourMedia(['avif', 'webp'], t.widths.lo),
+      `the tour's media on a phone (the empty room @${phoneW(t)}, ${t.slots.length} default products and their shadows)`,
+      tourMedia(['avif', 'webp'], phoneW(t)),
       null,
     ],
     [`the same on a wide screen (@${t.widths.hi})`, tourMedia(['avif', 'webp'], t.widths.hi), null],
-    ['first load, the tour (the door, then the room), mobile', page + door + tourMedia(['avif', 'webp'], t.widths.lo), BUDGET.firstLoad],
-    ['first load, the tour, mobile, no AVIF', page + door + tourMedia(['webp'], t.widths.lo), BUDGET.firstLoad],
+    ['first load, the tour (the door, then the room), mobile, uncompressed', page + door + tourMedia(['avif', 'webp'], phoneW(t)), BUDGET.firstLoad],
+    ['first load, the tour, mobile, no AVIF, uncompressed', page + door + tourMedia(['webp'], phoneW(t)), BUDGET.firstLoad],
   );
   // MOCK4: the arrival's walk is a transition with its own budget (the brief: ≤ 3 MB on a phone, ≤ 8 MB on a wide
   // screen); the bedroom and the bathroom, each a room's first load on the same phone (its base, its atlas pages, the
@@ -233,8 +242,8 @@ if (existsSync(tourPage) && existsSync(tourData)) {
     const r = JSON.parse(readFileSync(f, 'utf8')) as typeof t & { frame?: string; room_he?: string };
     // MOCK5: the sample's options are on the room's sample pages (in the atlas list); a file of their own before. MOCK6:
     // on the frame's own atlas pages; a wheel of many options (`lazy`) loads its chosen option's patch, a file each
-    const media = frameMedia(r, r.widths.lo);
-    rows.push([`first load, ${id} (${r.frame ?? id}, a frame of the tour), mobile`, page + media, BUDGET.firstLoad]);
+    const media = frameMedia(r, phoneW(r));
+    rows.push([`first load, ${id} (${r.frame ?? id}, a frame of the tour), mobile, uncompressed`, page + media, BUDGET.firstLoad]);
   }
   // MOCK20 (FB53): every live room of the other styles, the same way (its public pages only: PR1's internal ones are not
   // a public build's), and its empty base, which a reveal starts from
@@ -243,7 +252,7 @@ if (existsSync(tourPage) && existsSync(tourData)) {
     type Page = { src: string; internal?: true };
     type StyleFrame = Omit<typeof t, 'atlas'> & { frame?: string; empty?: { src: string }; atlas: Record<string, { product: Page[]; shadow: Page[] }> };
     for (const [id, r] of Object.entries((JSON.parse(readFileSync(styleFile, 'utf8')) as { frames: Record<string, StyleFrame> }).frames)) {
-      const w = r.widths.lo;
+      const w = phoneW(r);
       const pub = {
         ...r,
         atlas: {
@@ -252,8 +261,24 @@ if (existsSync(tourPage) && existsSync(tourData)) {
         },
       };
       const media = frameMedia(pub, w) + (r.empty && r.empty.src !== r.base.src ? file(r.empty.src, w, ['webp']) : 0);
-      rows.push([`first load, ${id} (${r.frame ?? id}, a style's room), mobile`, page + media, BUDGET.firstLoad]);
+      rows.push([`first load, ${id} (${r.frame ?? id}, a style's room), mobile, uncompressed`, page + media, BUDGET.firstLoad]);
     }
+  }
+  // MOCK28 (QA debug blocker 1): the Artifact preview's own first load at the door on a phone (390 upright, 844 on its
+  // side: the same files), its page uncompressed: the page (its scripts and styles inlined), its web fonts
+  // (media/fonts, every face counted), the door, the hall (reduced motion's stop) and the living room at the phone's width
+  for (const dir of ['dist-artifact', 'dist-share']) {
+    const html = sitePath(dir, 'index.html');
+    if (!existsSync(html)) continue;
+    const fdir = sitePath(dir, 'media/fonts');
+    const webFonts = existsSync(fdir) ? readdirSync(fdir).reduce((n, f) => n + statSync(join(fdir, f)).size, 0) : 0;
+    const arr = JSON.parse(readFileSync(sitePath('.generated/arrival.json'), 'utf8')) as { hc: { src: string; width: number; phone?: number } };
+    const hall = file(arr.hc.src, arr.hc.phone ?? arr.hc.width, ['webp']);
+    rows.push([
+      `first load, the ${dir === 'dist-share' ? 'share' : 'preview'} Artifact at the door, a phone, uncompressed`,
+      statSync(html).size + webFonts + door + hall + frameMedia(t, phoneW(t)),
+      BUDGET.firstLoad,
+    ]);
   }
 }
 // S5: the story's pages (behind the flag; absent from the public build). A story page's own scripts and styles, and its

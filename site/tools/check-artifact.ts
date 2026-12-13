@@ -51,8 +51,13 @@ check(!/["'(]\/media\//.test(html), 'absolute /media/ path found (media must be 
 for (const f of files) {
   const rel = relative(OUT, f);
   if (rel === 'index.html') continue;
-  // WebP pictures, and (MOCK4) the arrival's two walks as H.264 MP4, (MOCK9) and the route's legs
-  check(/^media\/[A-Za-z0-9/._-]+\.webp$/.test(rel) || /^media\/tour\/(arrival|route|styles\/x)\/[A-Za-z0-9._-]+\.mp4$/.test(rel), `unexpected file: ${rel}`);
+  // WebP pictures, (MOCK28) the web fonts, and (MOCK4) the arrival's two walks as H.264 MP4, (MOCK9) and the route's legs
+  check(
+    /^media\/[A-Za-z0-9/._-]+\.webp$/.test(rel) ||
+      /^media\/fonts\/[a-p]{16}\.woff2$/.test(rel) ||
+      /^media\/tour\/(arrival|route|styles\/x)\/[A-Za-z0-9._-]+\.mp4$/.test(rel),
+    `unexpected file: ${rel}`,
+  );
   // MOCK13 (FB34): the share build ships no supplier photo (IMG1)
   if (SHARE) check(!/^media\/products\//.test(rel), `a supplier photo in the share build: ${rel}`);
   // MOCK20 (PR1): an Artifact is a public build: never a page of the internal build's own (a `public: false` slot; FB67

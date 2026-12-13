@@ -54,6 +54,7 @@ import {
   saleLine,
   saleOf,
   setRoom,
+  phoneScreen,
   skuOf,
   styleOfRoom,
   tour,
@@ -64,7 +65,7 @@ import {
   type TourOption,
   type TourSlot,
 } from './data';
-import { AREA_ZMIN, viewOfArea, zoomAreas, type ZoomArea } from './zoom-areas';
+import { AREA_ZMIN, areaAt, viewOfArea, zoomAreas, type ZoomArea } from './zoom-areas';
 import { blocked, copies, onBlocked, play as playVideo, release, setClip, track, whole as wholeFile, wholeWithin } from './media';
 import { arrival, camAt, doorUrl, frameAt, hcUrl, labelOpacity, labelPose, layoutLabels, stillUrl, walkFor, walkUrl } from './arrival';
 import { GESTURE, Gesture, WALK, WalkPlay } from './walk';
@@ -104,6 +105,8 @@ type Stage = typeof import('./stage');
 declare global {
   interface Window {
     __hdTour?: TourEngine;
+    /** MOCK28 (FB85): a point of the frame on the glass (client px), for the tests */
+    __hdFrameToScreen?: (u: number, v: number) => { x: number; y: number };
     /** the page's state for the tests and the evidence: where the visitor is, and whether anything is moving */
     __hdTourState?: {
       phase: Phase;
@@ -143,6 +146,8 @@ declare global {
       area?: string;
       /** FB79: the last edge swipe (its direction, and the station it asked for) */
       swipe?: { dir: 'next' | 'prev'; to: string | null; by: 'pointer' | 'wheel' };
+      /** MOCK28 (FB85): how the last zoom-out of the room came (a tap beside the products, a swipe, a wheel) */
+      zoomOut?: { by: 'tap' | 'swipe' | 'wheel'; t: number };
     };
     /** MOCK27: the visitor has made a gesture on the page (the phone's deferred fetches start then) */
     __hdEngaged?: boolean;
@@ -669,6 +674,7 @@ export function TourPage() {
       opened: window.__hdTourState?.opened,
       swipe: window.__hdTourState?.swipe,
       area: window.__hdTourState?.area,
+      zoomOut: window.__hdTourState?.zoomOut,
       style: L.style,
       gate: window.__hdTourState?.gate ?? 0,
       gateRoom: L.gateG,
@@ -1067,6 +1073,12 @@ export function TourPage() {
       }
       engine.current = e;
       window.__hdTour = e;
+      // MOCK28 (FB85): for the tests, a point of the frame (canvas UV) where it is on the glass now (client px)
+      window.__hdFrameToScreen = (u: number, v: number) => {
+        const p = frameToScreen(u, v, e.cam, e.vp, tour.aspect);
+        const r = win.current?.getBoundingClientRect();
+        return { x: (r?.left ?? 0) + p.x, y: (r?.top ?? 0) + p.y };
+      };
       window.__hdTourFx = { ...m, ui };
       e.observe();
       if (back && ticket) {
@@ -2218,6 +2230,15 @@ export function TourPage() {
       const t = n ? trip(groupOf(L.room), n) : null;
       const lv = t?.kind === 'ahead' ? legFile(t.hops[0]!.leg, innerWidth) : null;
       const v = legA.current;
+      // MOCK28 (FB84: no waiting between rooms on a phone): the next station's room itself — its base and its default
+      // composition — after its leg, at the lowest priority; its textures go up on frames where nothing moves, and
+      // the room it is not (a jump elsewhere) gives them back when it lands (engine.ts release)
+      const nextRoom = n ? FRAMES[n][0] : null;
+      if (nextRoom && nextRoom !== L.room && engine.current && !engine.current.reduce)
+        window.setTimeout(
+          () => !live.current.busy && live.current.room === L.room && void engine.current?.loadRoom(ROOMS[nextRoom], 3).catch(() => undefined),
+          1500 * timeScale(),
+        );
       // reduced motion plays no leg: nothing to fetch
       if (!lv || !v || engine.current?.reduce) return;
       // MOCK23 (QA M6: 2.6–4.9 s standing still after "הבא" on a phone): a moment that is busy (a ring, a label) puts
@@ -2805,6 +2826,8 @@ export function TourPage() {
    * edge. The trackpad's two fingers to the right are a negative deltaX (natural scrolling).
    */
   const EDGE = { px: 56, swipePx: 90, wheelPx: 140, gap: 260 } as const;
+  /** MOCK28 (FB85): how far one finger moves on a zoomed room before it is a swipe back out (any direction) */
+  const ZOOM_OUT_PX = 24;
   const edgeOver = useRef(0);
   const wheelX = useRef({ acc: 0, t: -1e9, fired: false });
   function swipeTo(dir: 'next' | 'prev', by: 'pointer' | 'wheel'): boolean {
@@ -2824,7 +2847,16 @@ export function TourPage() {
     const L = live.current;
     const e = engine.current;
     if (!e || L.phase !== 'room' || ev.ctrlKey || Math.abs(ev.deltaX) <= Math.abs(ev.deltaY)) return false;
-    if (L.open || L.busy || L.zoomed) return true;
+    if (L.zoomed && !L.open && !L.busy) {
+      // MOCK28 (FB85): in a zoom the first swipe only zooms out; the rest of the same gesture asks for nothing
+      wheelX.current = { acc: 0, t: ev.timeStamp, fired: true };
+      zoomOut('wheel');
+      return true;
+    }
+    if (L.open || L.busy || L.zoomed) {
+      wheelX.current.t = ev.timeStamp;
+      return true;
+    }
     const px = ev.deltaMode === 1 ? ev.deltaX * 40 : ev.deltaMode === 2 ? ev.deltaX * 800 : ev.deltaX;
     const w = wheelX.current;
     if (ev.timeStamp - w.t > EDGE.gap) {
@@ -2858,7 +2890,9 @@ export function TourPage() {
     | { kind: 'drag'; u: number; v: number }
     | { kind: 'pan' }
     // FB79: one finger (or the mouse) across a picture that does not pan: a swipe, counted until it lifts
-    | { kind: 'swipe'; dx: number; dy: number };
+    | { kind: 'swipe'; dx: number; dy: number }
+    // MOCK28 (FB85): one finger (or the mouse) across a zoomed room: a swipe in any direction zooms back out
+    | { kind: 'out'; d: number };
   const gest = useRef<Gesture | null>(null);
   const tapWait = useRef(0);
   const two = () => {
@@ -2933,7 +2967,8 @@ export function TourPage() {
     }
     if (live.current.open || live.current.busy) return;
     if (!g && p.moved > 6) {
-      if (e.zoomed && whole()) begin(e, (g = { kind: 'drag', u: e.cam.cu, v: e.cam.cv }), 'drag');
+      // MOCK28 (FB85): in a zoom, one finger asks to go back to the whole room (two fingers still pinch and move it)
+      if (e.zoomed) g = gest.current = { kind: 'out', d: 0 };
       else if (!whole() || tall()) g = gest.current = { kind: 'pan' };
       else if (!e.zoomed) g = gest.current = { kind: 'swipe', dx: 0, dy: 0 };
       if (g) win.current?.setPointerCapture(ev.pointerId);
@@ -2956,7 +2991,7 @@ export function TourPage() {
     } else if (g?.kind === 'swipe') {
       g.dx += dx;
       g.dy += dy;
-    }
+    } else if (g?.kind === 'out') g.d += Math.hypot(dx, dy);
   }
   function onPointerUp(ev: PointerEvent) {
     const p = ptrs.current.get(ev.pointerId);
@@ -2978,9 +3013,16 @@ export function TourPage() {
       if (ev.type !== 'pointercancel' && Math.abs(over) >= EDGE.px) swipeTo(over > 0 ? 'next' : 'prev', 'pointer');
       return;
     }
+    if (g?.kind === 'out') {
+      gest.current = null;
+      // never a room change from a zoom: the swipe only zooms out (FB85, FB79)
+      if (ev.type !== 'pointercancel' && g.d >= ZOOM_OUT_PX) zoomOut('swipe');
+      return;
+    }
     if (g?.kind === 'swipe') {
       gest.current = null;
-      if (ev.type !== 'pointercancel' && Math.abs(g.dx) >= EDGE.swipePx && Math.abs(g.dx) > 1.5 * Math.abs(g.dy)) swipeTo(g.dx > 0 ? 'next' : 'prev', 'pointer');
+      if (ev.type !== 'pointercancel' && Math.abs(g.dx) >= EDGE.swipePx && Math.abs(g.dx) > 1.5 * Math.abs(g.dy))
+        swipeTo(g.dx > 0 ? 'next' : 'prev', 'pointer');
       return;
     }
     if (ev.type === 'pointercancel' || p.moved > 6 || live.current.busy) return;
@@ -3020,12 +3062,15 @@ export function TourPage() {
       // a wide screen, and "מילוי וגרירה": the product under the pointer, by the mask, as before
       const hit = e.slotAt(at.u, at.v);
       if (hit) void openSlot(hit, spots.current.get(hit.id));
+      // MOCK28 (FB85): a click beside the products zooms to its area, or (zoomed) back out
+      else tapBeside(e, at);
       return;
     }
     // "נקודות בלבד" (a switch): the first tap always zooms ×2 to the place, the second opens the product
     if (L.cfg.pick === 'dots' && canZoom() && e.cam.z < e.rest.z * ZOOM.snap) return void zoomTo(ZOOM.step, at);
     const r = tapRule(x, y, marks(e));
-    if (!r) return;
+    // MOCK28 (FB85): a gentle tap beside the products: into its area, or (zoomed) back to the whole room
+    if (!r) return tapBeside(e, at);
     const from = (id: string) => (L.cfg.pick === 'list' ? tiles.current.get(id) : spots.current.get(id));
     if ('open' in r) return void openSlot(e.slot(r.open), from(r.open));
     // two marks too close to tell apart: ×2 to the point, where they stand apart (and once more, up to the limit);
@@ -3033,6 +3078,18 @@ export function TourPage() {
     const z = !canZoom() ? 0 : e.cam.z < ZOOM.step - 0.01 ? ZOOM.step : e.cam.z < ZOOM.max - 0.01 ? ZOOM.max : 0;
     if (z) void zoomTo(z, at);
     else void openSlot(e.slot(r.nearest), from(r.nearest));
+  }
+
+  /** MOCK28 (FB85): a tap or a click that is on no product: zoomed, the room goes back to the whole frame; at rest, it
+   *  zooms smoothly (ZOOM.ms, eased) to the area under it, the chips' own move */
+  function tapBeside(e: TourEngine, at: { u: number; v: number }) {
+    if (e.zoomed) return zoomOut('tap');
+    const a = areaAt(tour, at.u, at.v);
+    if (a) void zoomArea(a);
+  }
+  function zoomOut(by: 'tap' | 'swipe' | 'wheel') {
+    if (window.__hdTourState) window.__hdTourState.zoomOut = { by, t: performance.now() };
+    void zoomTo(1);
   }
 
   const inRoom = phase === 'room';
@@ -3338,7 +3395,7 @@ export function TourPage() {
               aria-hidden="true"
               tabIndex={-1}
             />
-            <img ref={hcImg} class="tour-hc" src={hcUrl()} alt="" loading="lazy" aria-hidden="true" />
+            <img ref={hcImg} class="tour-hc" src={hcUrl(phoneScreen())} alt="" loading="lazy" aria-hidden="true" />
             {/* MOCK9 (FB21): the route's legs (two videos: a chain alternates them) and the light a way back fades through */}
             <video ref={legA} class="tour-leg" muted playsInline preload="none" disablePictureInPicture aria-hidden="true" tabIndex={-1} />
             <video ref={legB} class="tour-leg" muted playsInline preload="none" disablePictureInPicture aria-hidden="true" tabIndex={-1} />

@@ -29,6 +29,7 @@ import {
   setRoom,
   tour,
   widthFor,
+  widthIn,
   type Draw,
   type HouseId,
   type RoomId,
@@ -239,7 +240,7 @@ export class TourEngine {
     requestAnimationFrame(tick);
   }
   private keys(s: TourSlot, pos: number, r: TourData = tour): [Draw, Draw] {
-    const w = this.gl.width;
+    const w = widthIn(r, this.gl.width);
     // MOCK4: a product of the bedroom or the bathroom that never changes is a place on its room's atlas pages; MOCK5:
     // and the sample's options, a place each on the room's sample pages (the wheel swaps the place)
     const a = s.atlas?.[String(w)] ?? s.atlas_opts?.[String(w)]?.[pos - 1];
@@ -270,7 +271,7 @@ export class TourEngine {
   }
   /** MOCK4: the room's lights (screen), on its shadows' atlas pages */
   private lights(r: TourData = tour): (Draw & { slot: string | null; post?: boolean; mul?: boolean; pos?: number })[] {
-    const w = this.gl.width;
+    const w = widthIn(r, this.gl.width);
     return (r.lights ?? []).map((l) => {
       const a = l.atlas[String(w)]!;
       return {
@@ -296,9 +297,10 @@ export class TourEngine {
     // thrown inside the queue it stopped every later load (FB56's route stood still after a way back and a leg)
     if (!s) return Promise.resolve();
     // MOCK24 (FB67): and a print option's artwork and its frame's light
-    return Promise.all([...this.keys(s, pos).map((k) => this.ensure(k, priority, true)), ...printDraws(tour, s, pos).map((k) => this.ensure(k, priority, k.mips ?? false))]).then(
-      () => undefined,
-    );
+    return Promise.all([
+      ...this.keys(s, pos).map((k) => this.ensure(k, priority, true)),
+      ...printDraws(tour, s, pos).map((k) => this.ensure(k, priority, k.mips ?? false)),
+    ]).then(() => undefined);
   }
   slot(id: string): TourSlot {
     return tour.slots.find((s) => s.id === id)!;
@@ -323,7 +325,7 @@ export class TourEngine {
   /** MOCK4: the textures of room `r` on the GPU: its base, every slot's option (the selection's, in the room shown;
    *  MOCK12: in another frame of it, the choice it opens with), and its lights */
   loadRoom(r: TourData, priority = 0): Promise<void> {
-    const w = this.gl.width;
+    const w = widthIn(r, this.gl.width);
     const sel = this.selectionFor(r);
     const pos = (s: TourSlot) => sel[s.id] ?? 1;
     // MOCK20: and the empty room's base (the unlit plate), which a reveal starts from
@@ -464,7 +466,7 @@ export class TourEngine {
   async start(): Promise<void> {
     this.ext = (await supportsAvif()) ? 'avif' : 'webp';
     this.measure();
-    await this.ensure(baseOf(WM, this.ext, this.gl.width), 0, false);
+    await this.ensure(baseOf(WM, this.ext, widthIn(tour, this.gl.width)), 0, false);
     if (this.destroyed) return;
     this.all = true;
     this.ready = true;
@@ -520,7 +522,7 @@ export class TourEngine {
   private inBackground = false;
   /** the default products are here (the reveal waits for them) */
   products(): Promise<void> {
-    const empty = emptyOf(this.gl.width);
+    const empty = emptyOf(widthIn(tour, this.gl.width));
     return (this.defaults ??= Promise.all([
       ...tour.slots.map((s) => this.option(s.id, this.selection[s.id]!, 1)),
       ...this.lights().map((l) => this.ensure(l, 1, false)),
@@ -541,9 +543,9 @@ export class TourEngine {
   private list(house: HouseId = this.house, everything = false): LayerDraw[] {
     if (house === NORDIC)
       return [layer(baseOf(NORDIC, this.ext, this.gl.width).key, [0, 1, 0, 1], false), ...(this.nordic ?? []).map((l) => layer(l.key, l.rect, l.shadow))];
-    const out = [layer(baseOf(WM, this.ext, this.gl.width).key, [0, 1, 0, 1], false)];
+    const out = [layer(baseOf(WM, this.ext, widthIn(tour, this.gl.width)).key, [0, 1, 0, 1], false)];
     // MOCK20: the empty room's base over it, as much as the room is empty (the lamps off until the products come)
-    const empty = everything ? null : emptyOf(this.gl.width);
+    const empty = everything ? null : emptyOf(widthIn(tour, this.gl.width));
     const u = empty ? this.unlitNow() : 0;
     if (empty && u > 0.001 && this.gl.has(empty.key)) out.push({ ...layer(empty.key, [0, 1, 0, 1], false), opacity: Math.min(1, u) });
     for (const s of tour.slots) {
@@ -786,8 +788,15 @@ export class TourEngine {
     this.cam = clampCam({ ...this.cam, cu: this.cam.cu - dxCss / fw }, this.vp, tour.aspect);
     this.rest = { ...this.cam };
     this.o.onCamera?.(this.cam, this.vp);
-    this.render();
+    // MOCK28 (FB84): one draw a frame, however many moves the finger sends (a phone sends two or three a frame: each
+    // drew the whole composition inside the touch handler, a long task each on a mid phone)
+    if (!this.panRaf)
+      this.panRaf = requestAnimationFrame(() => {
+        this.panRaf = 0;
+        this.render();
+      });
   }
+  private panRaf = 0;
 
   // ---------- the loop ----------
   /** Runs `step` from 0 to 1 over `ms` (the evidence's slow motion stretches it), then `done`. Never rejects. */

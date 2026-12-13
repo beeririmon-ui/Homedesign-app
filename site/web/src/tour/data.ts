@@ -99,7 +99,16 @@ export type TourOption = {
   print?: { src: string; w: number; h: number; panels: [number, number, number, number][]; skus: string[] };
   /** MOCK27 (FB78): a set of the room's (cushions and a throw): its parts, each its own product at its own SKU's price;
    *  the option's price is their sum (tools/make-tour-room.ts setParts) */
-  parts?: { product_id: string; card_id: string; sku: string | null; variant_id?: string | null; name_he: string; price_agorot: number; price_provisional: boolean; available: boolean }[];
+  parts?: {
+    product_id: string;
+    card_id: string;
+    sku: string | null;
+    variant_id?: string | null;
+    name_he: string;
+    price_agorot: number;
+    price_provisional: boolean;
+    available: boolean;
+  }[];
 };
 /** MOCK24 (FB67): a print wheel's geometry and light (tools/make-tour-room.ts `print_wheel`): per panel its quad (canvas
  *  uv: TL, TR, BR, BL) and the inverse homography (row-major 3×3) from canvas uv to the print's own uv, and the light on
@@ -178,7 +187,8 @@ export type TourData = {
   source: string;
   native: number;
   /** MOCK2: the widths a composition is made at — `lo` on a phone, `hi` (the layers' own) on a wider screen */
-  widths: { lo: number; hi: number };
+  /** MOCK28: `phone`, the width a phone composes at (tools/make-phone-widths.ts: 1280, a resize of the 1920 files) */
+  widths: { lo: number; hi: number; phone?: number };
   card_width: number;
   aspect: number;
   mobile_center_u: number;
@@ -448,7 +458,23 @@ export type Draw = {
  * phone downloads and the memory the card holds. It is chosen once, when the engine starts: changing it later would
  * mean uploading every texture again, in the middle of a tour.
  */
-export const widthFor = (cssWidth: number): number => (__ARTIFACT__ || cssWidth <= 900 ? tour.widths.lo : tour.widths.hi);
+export const widthFor = (cssWidth: number): number =>
+  phoneScreen() && tour.widths.phone ? tour.widths.phone : __ARTIFACT__ || cssWidth <= 900 ? tour.widths.lo : tour.widths.hi;
+/**
+ * MOCK28 (QA debug blocker 1): a phone — a coarse pointer, and a window whose short side is a phone's (500 CSS px or
+ * less: 390 upright, 844 × 390 on its side) — composes at the frames' `phone` width (1280), its first load at the door
+ * under 3 MB. A desktop, a tablet and a narrow desktop window keep `lo` / `hi` as before: no change in quality there.
+ */
+export function phoneScreen(): boolean {
+  try {
+    return Math.min(innerWidth, innerHeight) <= 500 && matchMedia('(pointer: coarse)').matches;
+  } catch {
+    return false;
+  }
+}
+/** MOCK28: the width a frame's files are read at, for a composition at `width`: its own, else (a frame without phone
+ *  files) its `lo` — a texture is drawn into its rectangle whatever its size */
+export const widthIn = (r: TourData, width: number): number => (r.atlas && !r.atlas[String(width)] ? r.widths.lo : width);
 
 export const layerUrl = (slot: TourSlot, position: number, kind: 'product' | 'shadow', width: number): string =>
   mediaUrl(`${slot.src}/${kind === 'shadow' ? (slot.shadows?.[position - 1] ?? position) : position}.${kind}`, width, 'webp');

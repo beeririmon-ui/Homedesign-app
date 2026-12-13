@@ -27,7 +27,8 @@ export type Arrival = {
   rest_60: [number, number];
   videos: Record<'desktop' | 'phone', { src: string; w: number; h: number; fps: number; frames: number; bytes: number }>;
   door: { src: string; widths: number[] };
-  hc: { src: string; width: number };
+  /** MOCK28: `phone`, the hall's width on a phone (tools/make-phone-widths.ts) */
+  hc: { src: string; width: number; phone?: number };
   proj: { kx: number; ky: number };
   labels: ArrivalLabel[];
   cams: { from: number; f: [number, number, number, number, number, number][] };
@@ -44,7 +45,7 @@ export const doorUrl = (cssWidth: number): string => {
   const w = cssWidth <= 900 ? arrival.door.widths[0]! : arrival.door.widths[arrival.door.widths.length - 1]!;
   return `${MEDIA_BASE}${arrival.door.src}.${w}.webp`;
 };
-export const hcUrl = (): string => `${MEDIA_BASE}${arrival.hc.src}.${arrival.hc.width}.webp`;
+export const hcUrl = (phone = false): string => `${MEDIA_BASE}${arrival.hc.src}.${phone && arrival.hc.phone ? arrival.hc.phone : arrival.hc.width}.webp`;
 /** MOCK8: the walk's last frame (end "still"), where the push into the living room starts */
 export const stillUrl = (): string | null => (arrival.still ? `${MEDIA_BASE}${arrival.still.src}.${arrival.still.width}.webp` : null);
 

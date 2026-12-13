@@ -4,6 +4,7 @@
  *   images as relative files next to the page (media/...), WebP only, the reduced set src/catalog.ts declares.
  */
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { sitePath } from './lib/paths';
 
@@ -16,7 +17,29 @@ const built = readFileSync(join(OUT, 'index.html'), 'utf8');
 const styles = [...built.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]!.trim());
 const scripts = [...built.matchAll(/<script type="module"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]!.trim());
 if (styles.length !== 1 || scripts.length !== 1) throw new Error(`expected one inlined style and one script, got ${styles.length}/${scripts.length}`);
-const css = styles[0]!;
+/**
+ * MOCK28 (QA debug blocker 1): the web fonts out of the page. Vite inlines every @font-face file as a data URI, a WOFF2
+ * and its WOFF fallback, and the two design stylesheets import the same faces twice: 0.47 MB of the page's 1.7 MB, which
+ * a phone read before anything showed. Each face is now a file of its own (media/fonts/<sha>.woff2, one per content, so
+ * the twice-imported ones are one file), which the browser fetches only for the weights and the unicode-ranges the
+ * page uses; the WOFF fallback goes (every browser the tour runs in reads WOFF2).
+ */
+const fonts = new Map<string, Buffer>();
+const css = styles[0]!.replace(
+  /url\(data:font\/woff2;base64,([A-Za-z0-9+/=]+)\) format\("woff2"\)(?:,url\(data:font\/woff;base64,[A-Za-z0-9+/=]+\) format\("woff"\))?/g,
+  (_, b64: string) => {
+    const buf = Buffer.from(b64, 'base64');
+    // letters only: a hex name's run of digits can read as a phone number to the scan (tools/test/s22.test.ts)
+    const name = `fonts/${createHash('sha256')
+      .update(buf)
+      .digest('hex')
+      .slice(0, 16)
+      .replace(/[0-9]/g, (d) => 'ghijklmnop'[+d]!)}.woff2`;
+    fonts.set(name, buf);
+    return `url(media/${name}) format("woff2")`;
+  },
+);
+if (/data:font\//.test(css)) throw new Error('a web font is still inlined in the page (MOCK28: every face is a file of its own)');
 if (!css.startsWith(':root{')) throw new Error('the stylesheet must start with the :root light tokens');
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Frank+Ruhl+Libre:wght@300;500&display=swap';
@@ -78,13 +101,15 @@ for (const s of tour.atlas ? [] : tour.slots)
 type Arrival = {
   videos: Record<string, { src: string }>;
   door: { src: string; widths: number[] };
-  hc: { src: string; width: number };
+  hc: { src: string; width: number; phone?: number };
   still?: { src: string; width: number } | null;
 };
 const arrival = JSON.parse(readFileSync(sitePath('.generated/arrival.json'), 'utf8')) as Arrival;
 for (const v of Object.values(arrival.videos)) files.add(v.src);
 for (const w of arrival.door.widths) files.add(`${arrival.door.src}.${w}.webp`);
 files.add(`${arrival.hc.src}.${arrival.hc.width}.webp`);
+// MOCK28: and the hall at a phone's width (tools/make-phone-widths.ts)
+if (arrival.hc.phone) files.add(`${arrival.hc.src}.${arrival.hc.phone}.webp`);
 // MOCK8: the walk's last frame (K-A2: the hall), where the push into the living room starts
 if (arrival.still) files.add(`${arrival.still.src}.${arrival.still.width}.webp`);
 // MOCK9 (FB21): the route's real legs (tools/make-route.ts), both files of each
@@ -105,7 +130,7 @@ const stylesData = JSON.parse(readFileSync(sitePath('.generated/styles.json'), '
 for (const st of stylesData.styles) for (const f of st.frames) for (const w of f.widths) files.add(`${f.src}.${w}.webp`);
 for (const t of Object.values(stylesData.transitions)) for (const v of Object.values(t ?? {})) files.add(v.src).add(v.poster);
 type Room = {
-  widths: { lo: number };
+  widths: { lo: number; phone?: number };
   base: { src: string };
   empty?: { src: string };
   still?: { src: string; w: number };
@@ -132,12 +157,16 @@ for (const r of [
   ...Object.values(styleFrames),
 ]) {
   const lo = r.widths.lo;
-  files.add(`${r.base.src}.${lo}.webp`);
-  // MOCK20: the empty room's base (the unlit plate), and the room's picture for its /soon/ page
-  if (r.empty) files.add(`${r.empty.src}.${lo}.webp`);
+  // MOCK28: and a phone's width (tools/make-phone-widths.ts), its base, its empty plate and its atlas pages
+  for (const w of [lo, ...(r.widths.phone ? [r.widths.phone] : [])]) {
+    files.add(`${r.base.src}.${w}.webp`);
+    // MOCK20: the empty room's base (the unlit plate)
+    if (r.empty) files.add(`${r.empty.src}.${w}.webp`);
+    // MOCK20 (PR1): never the internal build's own pages (the frames over the sofa): an Artifact is a public build
+    for (const p of [...r.atlas[String(w)]!.product, ...r.atlas[String(w)]!.shadow]) if (!p.internal) files.add(`${p.src}.${w}.webp`);
+  }
+  // MOCK20: the room's picture for its /soon/ page
   if (r.still) files.add(`${r.still.src}.${r.still.w}.webp`);
-  // MOCK20 (PR1): never the internal build's own pages (the frames over the sofa): an Artifact is a public build
-  for (const p of [...r.atlas[String(lo)]!.product, ...r.atlas[String(lo)]!.shadow]) if (!p.internal) files.add(`${p.src}.${lo}.webp`);
   for (const s of r.slots) {
     // MOCK20 (PR1): a slot of the internal build only ships nothing here (web/vite.config.ts drops it from the data)
     if (s.public === false) continue;
@@ -184,7 +213,12 @@ for (const f of files) {
   mkdirSync(dirname(to), { recursive: true });
   copyFileSync(from, to);
 }
+// MOCK28: the web fonts the page's stylesheet names (above)
+for (const [name, buf] of fonts) {
+  mkdirSync(join(OUT, 'media', 'fonts'), { recursive: true });
+  writeFileSync(join(OUT, 'media', name), buf);
+}
 // nothing else in the folder (vite may leave a favicon etc.)
 for (const name of readdirSync(OUT)) if (name !== 'index.html' && name !== 'media') rmSync(join(OUT, name), { recursive: true, force: true });
-console.log(`${SHARE ? 'share' : 'artifact'}: index.html + ${files.size - missing} media files${missing ? ` (${missing} missing)` : ''}`);
+console.log(`${SHARE ? 'share' : 'artifact'}: index.html + ${files.size - missing} media files + ${fonts.size} fonts${missing ? ` (${missing} missing)` : ''}`);
 if (missing) process.exit(1);

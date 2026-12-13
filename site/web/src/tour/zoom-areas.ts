@@ -11,6 +11,8 @@
 import type { TourData, TourSlot } from './data';
 
 export type ZoomArea = { id: string; label_he: string; slots: string[] };
+/** MOCK28 (FB85): every frame has at least this many areas (about four), and every product's mark is in one's view */
+export const MIN_AREAS = 3;
 type Box = [number, number, number, number];
 
 /** a product under 2% of the frame is small: it needs its area's zoom to be seen (the owner's rule, FB79) */
@@ -118,7 +120,12 @@ export function areaClear(d: Pick<TourData, 'slots' | 'avoid'>, a: ZoomArea): bo
  * and keeps clear of the ×1-only boxes. `missing`: small products in no area; `hidden`: in an area whose view does not
  * show them; `blocked`: areas whose view shows a ×1-only box.
  */
-export function zoomRule(d: Pick<TourData, 'slots' | 'avoid'> & { zoom_areas?: ZoomArea[] }): { small: string[]; missing: string[]; hidden: string[]; blocked: string[] } {
+export function zoomRule(d: Pick<TourData, 'slots' | 'avoid'> & { zoom_areas?: ZoomArea[] }): {
+  small: string[];
+  missing: string[];
+  hidden: string[];
+  blocked: string[];
+} {
   const small = smallSlots(d);
   const areas = zoomAreas(d);
   const missing: string[] = [];
@@ -130,4 +137,30 @@ export function zoomRule(d: Pick<TourData, 'slots' | 'avoid'> & { zoom_areas?: Z
   }
   const blocked = areas.filter((a) => !areaClear(d, a)).map((a) => a.id);
   return { small: small.map((s) => s.id), missing, hidden, blocked };
+}
+
+/** MOCK28 (FB85): a product's mark (its hotspot: the first anchor), canvas UV */
+export const hotspotOf = (s: TourSlot): [number, number] => (s.anchors?.[0] as [number, number] | undefined) ?? mid(boxOf(s));
+/** MOCK28 (FB85): the frame's products a zoom may show: not fixed furniture, a close-up allowed by their rights */
+export const zoomProducts = (d: Pick<TourData, 'slots'>): TourSlot[] => d.slots.filter((s) => !s.fixed && s.closeup !== false);
+/** MOCK28 (FB85): the products whose mark no area's view shows (the rule: none) */
+export function uncovered(d: Pick<TourData, 'slots' | 'avoid'> & { zoom_areas?: ZoomArea[] }): string[] {
+  const views = zoomAreas(d)
+    .map((a) => viewOfArea(d, a))
+    .filter((v) => v.clear)
+    .map((v) => v.view);
+  return zoomProducts(d)
+    .filter((s) => !views.some((v) => inside(hotspotOf(s), v)))
+    .map((s) => s.id);
+}
+/** MOCK28 (FB85): the area a tap at (u, v) zooms to: the smallest whose view holds the point (null: none does) */
+export function areaAt(d: Pick<TourData, 'slots' | 'avoid'> & { zoom_areas?: ZoomArea[] }, u: number, v: number): ZoomArea | null {
+  let best: { a: ZoomArea; n: number } | null = null;
+  for (const a of zoomAreas(d)) {
+    const b = areaBox(d, a);
+    if (!inside([u, v], b) || !viewOfArea(d, a).clear) continue;
+    const n = areaOfBox(b);
+    if (!best || n < best.n) best = { a, n };
+  }
+  return best?.a ?? null;
 }

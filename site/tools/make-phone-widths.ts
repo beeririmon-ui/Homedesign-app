@@ -100,8 +100,16 @@ async function page(kind: Kind, p: Page, pieces: Ref[]): Promise<{ page: Page; a
   const overlays: sharp.OverlayOptions[] = [];
   for (const [i, r] of uniq.entries()) {
     const src = sharp(bytes).extract({ left: r[1], top: r[2], width: r[3], height: r[4] });
-    const piece = await (ch === 4 ? src.ensureAlpha() : src.removeAlpha()).resize({ width: sizes[i]!.w, height: sizes[i]!.h }).raw().toBuffer({ resolveWithObject: true });
-    overlays.push({ input: piece.data, raw: { width: piece.info.width, height: piece.info.height, channels: piece.info.channels }, left: at[i]!.x, top: at[i]!.y });
+    const piece = await (ch === 4 ? src.ensureAlpha() : src.removeAlpha())
+      .resize({ width: sizes[i]!.w, height: sizes[i]!.h })
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    overlays.push({
+      input: piece.data,
+      raw: { width: piece.info.width, height: piece.info.height, channels: piece.info.channels },
+      left: at[i]!.x,
+      top: at[i]!.y,
+    });
   }
   const w = Math.max(1, ...uniq.map((_, i) => at[i]!.x + sizes[i]!.w));
   const h = Math.max(1, ...uniq.map((_, i) => at[i]!.y + sizes[i]!.h));
@@ -137,8 +145,14 @@ export async function phoneFrame(d: Frame): Promise<boolean> {
   const refs: Record<Kind, Ref[]> = { product: [], shadow: [] };
   for (const s of d.slots) {
     const a = s.atlas?.[String(LO)];
-    if (a) refs.product.push(a.product), refs.shadow.push(a.shadow);
-    for (const o of s.atlas_opts?.[String(LO)] ?? []) refs.product.push(o.product), refs.shadow.push(o.shadow);
+    if (a) {
+      refs.product.push(a.product);
+      refs.shadow.push(a.shadow);
+    }
+    for (const o of s.atlas_opts?.[String(LO)] ?? []) {
+      refs.product.push(o.product);
+      refs.shadow.push(o.shadow);
+    }
   }
   for (const l of d.lights ?? []) {
     refs.shadow.push(l.atlas[String(LO)]!);

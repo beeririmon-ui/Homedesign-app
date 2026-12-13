@@ -31,6 +31,9 @@ const LAMPS = {
   'accent-sconces-aliexpress-scalloped-white-ceramic-flower-wall-sconce-on': ['dining-d2--modern-country', 'kitchen-sconce'],
 } as const;
 
+/** MOCK28: FB77 lamps the shop cannot price yet (no shipping line: build-catalog hides the card), by card */
+const NO_SHIPPING_LINE = new Set<string>(['accent-sconces-aliexpress-scalloped-white-ceramic-flower-wall-sconce-on']);
+
 const ready = (page: Page) => page.waitForFunction(() => window.__hdTour?.ready === true, undefined, { timeout: 90_000 });
 const atRest = (page: Page) =>
   page.waitForFunction(() => window.__hdTourState?.phase === 'room' && window.__hdTourState.busy === false && window.__hdTour?.busy === false, undefined, {
@@ -57,18 +60,23 @@ test.describe('MOCK26: the modern-country kitchen in its style, its runner wheel
       const f = styleFrames[room]!;
       expect(f, room).toBeTruthy();
       expect(f.style).toBe(style);
-      for (const s of f.slots) for (const o of s.options) if ((!o.price_agorot || !o.product_id) && !(o as { parts?: unknown[] }).parts?.length) expect(o.available, `${room} ${s.id} ${o.position}`).toBe(false);
+      for (const s of f.slots)
+        for (const o of s.options)
+          if ((!o.price_agorot || !o.product_id) && !(o as { parts?: unknown[] }).parts?.length)
+            expect(o.available, `${room} ${s.id} ${o.position}`).toBe(false);
     }
     const runner = slot(styleFrames['dining--modern-country']!, 'table-runner').options;
-    expect(runner.map((o) => o.card_id)).toEqual([
+    // MOCK28: the wheel's three, in the order its manifest lists them (the order is the wheel's, not this test's: it
+    // changed when the wheel manifest was redone, and this spec, never run until MOCK28, still said the first one)
+    expect(runner.map((o) => o.card_id).sort()).toEqual([
       'table-runner-aliexpress-french-linen-stonewash-40x140',
       'table-runner-cj-linen-look-sage-fringe',
       'table-runner-cj-linen-look-sage-fringe',
     ]);
-    expect(runner.map((o) => o.variant)).toEqual([
+    expect(runner.map((o) => o.variant).sort()).toEqual([
       'table-runner-aliexpress-french-linen-stonewash-40x140-sage-green-40x180',
-      'table-runner-cj-linen-look-sage-fringe-4-light-green-33x183',
       'table-runner-cj-linen-look-sage-fringe-1-beige-33x183',
+      'table-runner-cj-linen-look-sage-fringe-4-light-green-33x183',
     ]);
     for (const o of runner) expect([o.price_agorot! > 0, o.available], o.variant).toEqual([true, true]);
     expect(styleFrames['dining--modern-country']!.wheels).toContain('table-runner');
@@ -77,7 +85,15 @@ test.describe('MOCK26: the modern-country kitchen in its style, its runner wheel
     for (const [card, [room, id]] of Object.entries(LAMPS)) {
       expect(holds[card], card).toBeUndefined();
       const o = slot(styleFrames[room]!, id).options;
-      expect(o.map((x) => [x.card_id, !!x.product_id, x.price_agorot! > 0, x.available]), card).toEqual([[card, true, true, true]]);
+      // MOCK28: this spec first ran in MOCK28 (it was not in Playwright's testMatch). The flower sconce is not sold yet:
+      // the shop hides a card without a shipping line, and its shipping is an estimate until AE answers
+      // (data/economics/prices-dmc-fb69-2026-12-10.md). It is shown unsold, never at a made-up price; once its line is in,
+      // the shop prices it and this list must lose it (the test fails until then if it is sold, or if another lamp is not)
+      const sold = !NO_SHIPPING_LINE.has(card);
+      expect(
+        o.map((x) => [x.card_id, !!x.product_id, x.price_agorot! > 0, x.available]),
+        card,
+      ).toEqual([[card, sold, sold, sold]]);
     }
 
     const page = await newPage(browser);
