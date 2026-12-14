@@ -1,0 +1,900 @@
+{
+ "id": "qa-fb94-edges-2026-12-14",
+ "date": "2026-12-14",
+ "scope": "FB94 full edge audit: every public product layer, every wheel option, 21 tour frames, as the engine composes them at 2720 (zoom plate)",
+ "verdict": "fail",
+ "checked": {
+  "frames": 21,
+  "products": 322,
+  "options": 439
+ },
+ "sanity_compose_vs_shipped_plate_mean_levels": [
+  1.62,
+  2.26
+ ],
+ "blocking_findings": 50,
+ "low_findings": 15,
+ "per_frame": {
+  "living-room.warm-modern": {
+   "products": 14,
+   "options": 27,
+   "blocking": 2,
+   "low": 0,
+   "verdict": "fail"
+  },
+  "living-room.nordic": {
+   "products": 19,
+   "options": 29,
+   "blocking": 1,
+   "low": 0,
+   "verdict": "fail"
+  },
+  "living-room.boho": {
+   "products": 15,
+   "options": 20,
+   "blocking": 1,
+   "low": 1,
+   "verdict": "fail"
+  },
+  "living-room.japandi": {
+   "products": 15,
+   "options": 21,
+   "blocking": 1,
+   "low": 1,
+   "verdict": "fail"
+  },
+  "living-room.mediterranean": {
+   "products": 16,
+   "options": 25,
+   "blocking": 4,
+   "low": 1,
+   "verdict": "fail"
+  },
+  "living-room.modern-country": {
+   "products": 17,
+   "options": 24,
+   "blocking": 2,
+   "low": 1,
+   "verdict": "fail"
+  },
+  "dining.warm-modern": {
+   "products": 20,
+   "options": 23,
+   "blocking": 6,
+   "low": 1,
+   "verdict": "fail"
+  },
+  "dining-d2.warm-modern": {
+   "products": 19,
+   "options": 19,
+   "blocking": 1,
+   "low": 0,
+   "verdict": "fail"
+  },
+  "dining.nordic": {
+   "products": 7,
+   "options": 9,
+   "blocking": 2,
+   "low": 0,
+   "verdict": "fail"
+  },
+  "dining-d2.nordic": {
+   "products": 13,
+   "options": 22,
+   "blocking": 2,
+   "low": 0,
+   "verdict": "fail"
+  },
+  "dining.japandi": {
+   "products": 19,
+   "options": 21,
+   "blocking": 5,
+   "low": 1,
+   "verdict": "fail"
+  },
+  "dining-d2.japandi": {
+   "products": 17,
+   "options": 17,
+   "blocking": 2,
+   "low": 1,
+   "verdict": "fail"
+  },
+  "dining.modern-country": {
+   "products": 8,
+   "options": 12,
+   "blocking": 0,
+   "low": 1,
+   "verdict": "pass"
+  },
+  "dining-d2.modern-country": {
+   "products": 13,
+   "options": 13,
+   "blocking": 0,
+   "low": 0,
+   "verdict": "pass"
+  },
+  "boy.warm-modern": {
+   "products": 13,
+   "options": 18,
+   "blocking": 3,
+   "low": 1,
+   "verdict": "fail"
+  },
+  "girl.warm-modern": {
+   "products": 12,
+   "options": 17,
+   "blocking": 4,
+   "low": 0,
+   "verdict": "fail"
+  },
+  "bath-b1.warm-modern": {
+   "products": 12,
+   "options": 15,
+   "blocking": 1,
+   "low": 2,
+   "verdict": "fail"
+  },
+  "bath.warm-modern": {
+   "products": 12,
+   "options": 19,
+   "blocking": 1,
+   "low": 1,
+   "verdict": "fail"
+  },
+  "master.warm-modern": {
+   "products": 20,
+   "options": 28,
+   "blocking": 4,
+   "low": 1,
+   "verdict": "fail"
+  },
+  "master-mb1.warm-modern": {
+   "products": 22,
+   "options": 29,
+   "blocking": 5,
+   "low": 1,
+   "verdict": "fail"
+  },
+  "work.warm-modern": {
+   "products": 19,
+   "options": 31,
+   "blocking": 3,
+   "low": 1,
+   "verdict": "fail"
+  }
+ },
+ "findings": [
+  {
+   "frame": "girl.warm-modern",
+   "slot": "pen-cup",
+   "options": "1,2",
+   "in_zoom_plate": true,
+   "finding": "patch+halo",
+   "severity": "blocking",
+   "cause": "old-plate-cutout",
+   "note_he": "כתם אפור מנומר סביב העפרונות ומשמאל לכוס: הבסיס מכיל צללית שטוחה של הכוס הישנה, רחבה מהאלפא, והצל מוסיף כתם",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "bedding",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "patch+jaggies",
+   "severity": "blocking",
+   "cause": "background-in-alpha",
+   "note_he": "כתמים לבנים בוהקים בצורת \"נייר קרוע\" על השמיכה מאחורי הסל והכדורים (נראה כבר ב-×1)",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "cushions",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "patch",
+   "severity": "blocking",
+   "cause": "old-plate-cutout",
+   "note_he": "ריבועים אפורים קטנים בפינות העליונות של הכריות ובצד הכרית השמאלית: שארית של הכריות הישנות שהאלפא לא מכסה",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "pillowcase",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "band+jaggies",
+   "severity": "blocking",
+   "cause": "old-plate-cutout",
+   "note_he": "האלפא של הציפית כולל את החלון ואת אדן החלון; לאורך קדמת האדן שורת סימנים מקווקווים, ופס בהיר במסגרת החלון",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "boy.warm-modern",
+   "slot": "pillowcase",
+   "options": "1,2",
+   "in_zoom_plate": true,
+   "finding": "band+jaggies",
+   "severity": "blocking",
+   "cause": "old-plate-cutout",
+   "note_he": "אותו פגם כמו אצל הילדה: סימנים מקווקווים על אדן החלון ופס במסגרת",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "boy.warm-modern",
+   "slot": "bedding / toy-basket",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "dark specks",
+   "severity": "blocking",
+   "cause": "edge-rgb-not-decontaminated",
+   "note_he": "נקודות שחורות על הסדין המפוספס ליד הסל: RGB=0 בפיקסלי קצה שקופים-למחצה (§3.9)",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "boy.warm-modern",
+   "slot": "cushions",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "halo",
+   "severity": "blocking",
+   "cause": "matte-other-background",
+   "note_he": "פס בהיר אנכי בין הקצה הימני של הכרית לקיר",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "bath-b1.warm-modern",
+   "slot": "shower-dispensers",
+   "options": "2",
+   "in_zoom_plate": false,
+   "finding": "patch",
+   "severity": "blocking",
+   "cause": "background-in-alpha",
+   "note_he": "כתם בהיר עם גבול משונן מימין לבקבוק השלישי ומעליו: האלפא של האפשרות רחבה מהמוצר ונושאת קיר מרונדר מחדש",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "bath.warm-modern",
+   "slot": "shower-dispensers",
+   "options": "2",
+   "in_zoom_plate": false,
+   "finding": "patch",
+   "severity": "blocking",
+   "cause": "background-in-alpha",
+   "note_he": "כתם בהיר מימין לבקבוקים, כמו ב-B1",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining-d2.japandi",
+   "slot": "tea-towel",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "jaggies",
+   "severity": "blocking",
+   "cause": "blocky-mask",
+   "note_he": "מדרגות חדות בקצה השמאלי של המגבת הלבנה",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining-d2.japandi",
+   "slot": "cutting-boards",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "jaggies+outline",
+   "severity": "blocking",
+   "cause": "blocky-mask",
+   "note_he": "שן משוננת בפינה הימנית התחתונה, קצה שמאלי גלי וצללית רפאים מתחת",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining-d2.nordic",
+   "slot": "canisters",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "patch+jaggies",
+   "severity": "blocking",
+   "cause": "matte-other-background",
+   "note_he": "טלאים משוננים בצבע הקיר סביב הקופסאות, על גב העץ (נראה כבר ב-×1)",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining-d2.nordic",
+   "slot": "tableware-set",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "patch+jaggies",
+   "severity": "blocking",
+   "cause": "matte-other-background",
+   "note_he": "טלאי בהיר משונן סביב ערימת הצלחות",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining-d2.warm-modern",
+   "slot": "sink-set, sink-set-2",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "shadow ghost",
+   "severity": "blocking",
+   "cause": "shadow",
+   "note_he": "ענן אפור-עשן גדול סביב מתקן הסבון (שכבת הצל בצורת הצללית הישנה, גדולה ומוסטת) ונקודה צפה מעל הפקק",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining.japandi",
+   "slot": "candle-holders",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "patch+jaggies",
+   "severity": "blocking",
+   "cause": "blocky-mask",
+   "note_he": "טלאים בהירים ומדורגים על הראנר ועל גב הכיסא בין הפמוטים (נראה ב-×1)",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining.japandi",
+   "slot": "centerpiece-vase",
+   "options": "1,2,3",
+   "in_zoom_plate": true,
+   "finding": "patch+jaggies",
+   "severity": "blocking",
+   "cause": "blocky-mask",
+   "note_he": "מדרגות וטלאים סביב בסיס האגרטל; גב הכיסא חתוך במדרגות",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining.japandi",
+   "slot": "cutting-boards",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "outline",
+   "severity": "blocking",
+   "cause": "matte-other-background",
+   "note_he": "קו מתאר אפור-בהיר לאורך כל קו המתאר של הקרשים",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining.japandi",
+   "slot": "bowl, bowl-pears",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "patch+jaggies",
+   "severity": "blocking",
+   "cause": "background-in-alpha",
+   "note_he": "טלאים לבנים משוננים סביב האגסים",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining.japandi",
+   "slot": "dining-pendant",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "patch",
+   "severity": "blocking",
+   "cause": "background-in-alpha",
+   "note_he": "אליפסה בהירה (רפאים של המנורה) על החלון",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining.nordic",
+   "slot": "table-runner (כשנבחר אפור/כחול)",
+   "options": "2,3",
+   "in_zoom_plate": false,
+   "finding": "patch (box)",
+   "severity": "blocking",
+   "cause": "old-plate-cutout",
+   "note_he": "מלבן לבן של הראנר המקורי סביב מגש הנר: שכבת הפמוטים שמעל נושאת פיקסלים של ראנר ברירת המחדל. נראה ב-×1 כשמחליפים ראנר",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining.nordic",
+   "slot": "dining-rug",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "patch",
+   "severity": "blocking",
+   "cause": "background-in-alpha",
+   "note_he": "בלוק בהיר על החצי התחתון של רגל הכיסא",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining.warm-modern",
+   "slot": "candle-holders, table-runner",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "outline+dark specks",
+   "severity": "blocking",
+   "cause": "edge-rgb-not-decontaminated",
+   "note_he": "קו מתאר שחור וקוצים שחורים מתחת למגשי הנרות",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining.warm-modern",
+   "slot": "centerpiece-vase",
+   "options": "2",
+   "in_zoom_plate": false,
+   "finding": "fringe",
+   "severity": "blocking",
+   "cause": "matte-other-background",
+   "note_he": "שוליים נחושתיים-כתומים סביב בסיס האגרטל וקו כתום על השולחן",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining.warm-modern",
+   "slot": "centerpiece-vase",
+   "options": "3",
+   "in_zoom_plate": false,
+   "finding": "patch+outline",
+   "severity": "blocking",
+   "cause": "background-in-alpha",
+   "note_he": "כתם חום סביב הבסיס וקו מתאר שחור של המגש משמאל",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining.warm-modern",
+   "slot": "centerpiece-vase",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "halo (ghost)",
+   "severity": "blocking",
+   "cause": "soft-alpha",
+   "note_he": "עלים כפולים: הילה אפורה מטושטשת סביב ענפי הזית",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining.warm-modern",
+   "slot": "sink-set, sink-set-2",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "shadow ghost",
+   "severity": "blocking",
+   "cause": "shadow",
+   "note_he": "ענן עשן סביב מתקן הסבון, כמו ב-D2",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining.warm-modern",
+   "slot": "curtains",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "patch",
+   "severity": "blocking",
+   "cause": "background-in-alpha",
+   "note_he": "כתמים לבנים משוננים בתחתית הווילון ליד הספסל",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "living-room.boho",
+   "slot": "table-runner",
+   "options": "3,4,5,6",
+   "in_zoom_plate": false,
+   "finding": "jaggies",
+   "severity": "blocking",
+   "cause": "blocky-mask",
+   "note_he": "הקצה העליון והפרנזים במדרגות חדות. ב-5 (הכהה) זה הכי בולט",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "living-room.japandi",
+   "slot": "accent-sconces",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "patch",
+   "severity": "blocking",
+   "cause": "background-in-alpha",
+   "note_he": "רצועה אנכית בהירה על הקיר משמאל למנורה",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "living-room.mediterranean",
+   "slot": "cushions",
+   "options": "3",
+   "in_zoom_plate": false,
+   "finding": "jaggies+patch",
+   "severity": "blocking",
+   "cause": "background-in-alpha",
+   "note_he": "כרית כחולה וכרית זית בחיתוך \"קרוע\", טלאי אפור על השמיכה ומריחה חומה בתחתית",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "living-room.mediterranean",
+   "slot": "cushions",
+   "options": "2",
+   "in_zoom_plate": false,
+   "finding": "band+outline",
+   "severity": "blocking",
+   "cause": "matte-other-background",
+   "note_he": "פס כהה וחיתוך חד בתחתית הכרית הפרחונית",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "living-room.mediterranean",
+   "slot": "tray",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "patch (ghost)",
+   "severity": "blocking",
+   "cause": "background-in-alpha",
+   "note_he": "מריחה אפורה (רפאים) סביב המגש על השולחן",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "living-room.mediterranean",
+   "slot": "bowl",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "jaggies",
+   "severity": "blocking",
+   "cause": "blocky-mask",
+   "note_he": "מדרגה בשפה הימנית-תחתונה של הקערה",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "living-room.modern-country",
+   "slot": "tray, bowl",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "band (veil)",
+   "severity": "blocking",
+   "cause": "soft-alpha",
+   "note_he": "פסים לבנים שקופים-למחצה (רפאים) סביב המגש",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "living-room.modern-country",
+   "slot": "cushions",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "patch",
+   "severity": "blocking",
+   "cause": "background-in-alpha",
+   "note_he": "מריחת \"תנועה\" מעל הכרית הימנית",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "living-room.nordic",
+   "slot": "cushions",
+   "options": "3",
+   "in_zoom_plate": false,
+   "finding": "fringe",
+   "severity": "blocking",
+   "cause": "matte-other-background",
+   "note_he": "פס לבנדר-אפור בקצה הימני של הכרית, מול השמיכה",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "living-room.warm-modern",
+   "slot": "vase",
+   "options": "2",
+   "in_zoom_plate": false,
+   "finding": "halo+fringe",
+   "severity": "blocking",
+   "cause": "matte-other-background",
+   "note_he": "קו בהיר לאורך הצד הימני של האגרטל השחור, וכתם כתום-טורקיז בבסיס",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "living-room.warm-modern",
+   "slot": "candle-holders",
+   "options": "2",
+   "in_zoom_plate": false,
+   "finding": "patch (ghost)",
+   "severity": "blocking",
+   "cause": "old-plate-cutout",
+   "note_he": "האלפא כוללת את צללית הפמוטים הגבוהים של ברירת המחדל: טקסטורת הספה מטושטשת בתוכה, ומריחה בהירה על השולחן",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "master-mb1.warm-modern",
+   "slot": "bedside-sconces",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "jaggies+patch",
+   "severity": "blocking",
+   "cause": "background-in-alpha",
+   "note_he": "לוח העץ והאהיל חתוכים בחיתוך \"קרוע\", עם נגיסה לבנה (נראה ב-×1)",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "master-mb1.warm-modern",
+   "slot": "bedside-sconces",
+   "options": "2",
+   "in_zoom_plate": false,
+   "finding": "halo",
+   "severity": "blocking",
+   "cause": "matte-other-background",
+   "note_he": "טבעת בהירה כפולה ומוסטת סביב הדיסק",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "master-mb1.warm-modern",
+   "slot": "shelf-vase-right (+framed-art-2)",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "patch (ghost)",
+   "severity": "blocking",
+   "cause": "old-plate-cutout",
+   "note_he": "קו מתאר כפול ואפור של האגרטל (רפאים) משמאלו",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "master-mb1.warm-modern",
+   "slot": "nightstand-tray / nightstand-vase / trinket-dish",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "jaggies",
+   "severity": "blocking",
+   "cause": "blocky-mask",
+   "note_he": "קו הכרית מעל השידה במדרגות חדות",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "master-mb1.warm-modern",
+   "slot": "throw",
+   "options": "2",
+   "in_zoom_plate": false,
+   "finding": "jaggies+patch",
+   "severity": "blocking",
+   "cause": "background-in-alpha",
+   "note_he": "פתיתים לבנים \"קרועים\" בקצה העליון של השמיכה",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "master.warm-modern",
+   "slot": "throw",
+   "options": "2,3",
+   "in_zoom_plate": false,
+   "finding": "patch",
+   "severity": "blocking",
+   "cause": "old-plate-cutout",
+   "note_he": "רסיס כתום של השמיכה של ברירת המחדל נשאר משמאל למיטה, בבסיס או בשכבה סמוכה",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "master.warm-modern",
+   "slot": "throw / bedding",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "jaggies+band",
+   "severity": "blocking",
+   "cause": "blocky-mask",
+   "note_he": "קו לבן חד במדרגות לאורך הקצה העליון של השמיכה (נראה ב-×1)",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "master.warm-modern",
+   "slot": "nightstand-tray / trinket-dish / bedding",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "patch",
+   "severity": "blocking",
+   "cause": "background-in-alpha",
+   "note_he": "טלאי לבן \"קרוע\" על המגש בשידה",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "master.warm-modern",
+   "slot": "sill-vase",
+   "options": "2,3",
+   "in_zoom_plate": false,
+   "finding": "patch (ghost)",
+   "severity": "blocking",
+   "cause": "old-plate-cutout",
+   "note_he": "עלים חיוורים של אפשרות אחרת נראים מאחורי הענפים",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "work.warm-modern",
+   "slot": "desk-tray",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "patch",
+   "severity": "blocking",
+   "cause": "background-in-alpha",
+   "note_he": "טלאי לבן \"קרוע\" ומריחה אפורה על המגש",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "work.warm-modern",
+   "slot": "desk-organizer",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "shadow ghost",
+   "severity": "blocking",
+   "cause": "shadow",
+   "note_he": "ענן עשן אפור מאחורי העפרונות",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "work.warm-modern",
+   "slot": "chair-throw",
+   "options": "1,2",
+   "in_zoom_plate": true,
+   "finding": "halo / fringe",
+   "severity": "blocking",
+   "cause": "matte-other-background",
+   "note_he": "ב-1 קו בהיר בקצה השמאלי; ב-2 קו מתאר כחלחל לאורך הקצה העליון",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "bath-b1.warm-modern",
+   "slot": "shower-dispensers",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "shadow smudge",
+   "severity": "low",
+   "cause": "shadow",
+   "note_he": "צל כהה ומרוח מימין לבקבוקים. אפשרי פיזיקלית, לא בולט",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "bath-b1.warm-modern",
+   "slot": "reed-diffuser",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "speck",
+   "severity": "low",
+   "cause": "soft-alpha",
+   "note_he": "נקודה כהה בודדת מימין",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "bath.warm-modern",
+   "slot": "vanity-vase",
+   "options": "3",
+   "in_zoom_plate": false,
+   "finding": "soft edge",
+   "severity": "low",
+   "cause": "soft-alpha",
+   "note_he": "קצה רך מעט",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "boy.warm-modern",
+   "slot": "bedspread",
+   "options": "2,3",
+   "in_zoom_plate": false,
+   "finding": "rim",
+   "severity": "low",
+   "cause": "feather",
+   "note_he": "שפה חומה דקה בקצה העליון",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining-d2.japandi",
+   "slot": "open-shelf-ceramic / sink-tray",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "patch / notch",
+   "severity": "low",
+   "cause": "background-in-alpha",
+   "note_he": "משולש בהיר קטן בבסיס; שן בקצה המגש",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining.japandi",
+   "slot": "table-runner / kitchen-runner",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "jaggies / rim",
+   "severity": "low",
+   "cause": "blocky-mask",
+   "note_he": "קצה רחוק מדורג ושפה בהירה דקה",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining.modern-country",
+   "slot": "bowl / table-runner",
+   "options": "1,2",
+   "in_zoom_plate": null,
+   "finding": "streak / smear",
+   "severity": "low",
+   "cause": "background-in-alpha",
+   "note_he": "סימנים לבנים אנכיים משמאל; מריחה קלה",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "dining.warm-modern",
+   "slot": "mug-set / bowl",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "edge / ghost",
+   "severity": "low",
+   "cause": "background-in-alpha",
+   "note_he": "קצה לבן משונן בספל הראשון; בסיס כפול מתחת לקערה",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "living-room.boho",
+   "slot": "pendant / sofa-cover",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "smudge / patch",
+   "severity": "low",
+   "cause": "background-in-alpha",
+   "note_he": "מריחה כהה בחיבור הכבל; מלבן לבן קטן על השולחן",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "living-room.japandi",
+   "slot": "tray / floor-lamp",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "speck / arc",
+   "severity": "low",
+   "cause": "soft-alpha",
+   "note_he": "קו לבן קצר ליד הנר; קשת בהירה",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "living-room.mediterranean",
+   "slot": "planter / pendant",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "halo / jaggies",
+   "severity": "low",
+   "cause": "feather",
+   "note_he": "שפה בהירה בכמה עלים; כבל מדורג",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "living-room.modern-country",
+   "slot": "wall-decor / curtains",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "halo / rim",
+   "severity": "low",
+   "cause": "matte-other-background",
+   "note_he": "סהר בהיר סביב הקליעה; שפה כהה בקצה הווילון",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "master-mb1.warm-modern",
+   "slot": "sill-vase / bedside-carafe",
+   "options": "3 / 1",
+   "in_zoom_plate": null,
+   "finding": "haze / outline",
+   "severity": "low",
+   "cause": "soft-alpha",
+   "note_he": "אובך לבן; קו מתאר כהה בידית",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "master.warm-modern",
+   "slot": "cushions / floor-lamp / bedside-sconces",
+   "options": "1",
+   "in_zoom_plate": true,
+   "finding": "notch / jaggies",
+   "severity": "low",
+   "cause": "blocky-mask",
+   "note_he": "נגיסה בתחתית הציפית; שן באהיל; קצה הדיסק מחוספס",
+   "owner": "render-agent"
+  },
+  {
+   "frame": "work.warm-modern",
+   "slot": "desk-vase / planter / bookends / framed-art-2",
+   "options": "1,2",
+   "in_zoom_plate": null,
+   "finding": "shadow smear / jaggies",
+   "severity": "low",
+   "cause": "shadow",
+   "note_he": "צל אפור לא סדיר מימין; פינה מדורגת במסגרת; קצה משונן במעמד הספרים",
+   "owner": "render-agent"
+  }
+ ],
+ "causes": {
+  "old-plate-cutout": "cut from the old plate: the base or a neighbouring layer keeps the old product (silhouette, fill, sliver), or a layer carries the default product's background",
+  "background-in-alpha": "the background of the hero/variant render inside the alpha (alpha wider than the product, not from the plate difference, §3.9)",
+  "blocky-mask": "blocky, stair-stepped mask (a coarse grid, no anti-aliasing)",
+  "edge-rgb-not-decontaminated": "semi-transparent edge pixels with black RGB, not the nearest opaque colour (§3.9)",
+  "matte-other-background": "matte against a background of a different colour: the edge carries the hero's background colour",
+  "shadow": "the shadow layer has the old silhouette (too large, offset, smoky)",
+  "soft-alpha": "a soft alpha / translucent veil",
+  "feather": "the feather ring"
+ },
+ "mechanical": {
+  "product_cut_at_rect_edge_px_max": 0,
+  "shadow_box_step_levels_max": 1.3,
+  "note": "no layer cut by its rectangle and no shadow boxes; the approved-frame ring diff does not discriminate (the approved frames are themselves stack composites at 1920, so the ring difference is the resampling; numbers in metrics.json)"
+ },
+ "worst10_sheet": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb94/fb94-worst10.png",
+ "working_files": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb94/ (audit.py, metrics.json, sheets/, osheets/, crops/)"
+}
