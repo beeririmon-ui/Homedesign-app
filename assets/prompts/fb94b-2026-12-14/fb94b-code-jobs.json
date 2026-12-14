@@ -1,0 +1,445 @@
+{
+ "id": "fb94b-2026-12-14-code-jobs",
+ "date": "2026-12-14",
+ "model": "code",
+ "tokens": 0,
+ "brief": [
+  "qa/qa-fb94-edges-2026-12-14.md",
+  "qa/qa-fb94-fix-a-2026-12-14.md"
+ ],
+ "report": "status/fb94-fix-b-2026-12-14.md",
+ "tools": "scratchpad fb94b/ (fx.py, dj_split2.py, finalize2.py, rnd2b.py, gates2.py, truths2.py, ring2.py) over part-1 fb94fix/ (fb94lib.py, fix.py, jobs.py)",
+ "jobs": {
+  "girl.warm-modern": [
+   {
+    "job": "g0_1",
+    "note": "girl pen-cup 1 shadow hole filled",
+    "mode": "shadow_fill",
+    "opts": {
+     "reach": "30",
+     "floor": "0.85"
+    },
+    "info": {}
+   },
+   {
+    "job": "g0_2",
+    "note": "girl pen-cup 2 shadow hole filled",
+    "mode": "shadow_fill",
+    "opts": {
+     "reach": "30",
+     "floor": "0.85"
+    },
+    "info": {}
+   },
+   {
+    "job": "g1",
+    "note": "girl bedding: fb77 holes restored from the pre-fb77 layer (tone matched)",
+    "mode": "restore_from",
+    "opts": {
+     "src": "layers/bedding/bedding-cj-muslin-cotton-duvet-dune-229x173.png",
+     "close": "41"
+    },
+    "info": {}
+   },
+   {
+    "job": "g2",
+    "note": "girl cushions: grey remnant at the top-left corner cut against the wall",
+    "mode": "blob_out",
+    "opts": {
+     "cmax": "7",
+     "lmin": "0",
+     "lmax": "100",
+     "box": "(870, 700, 925, 740)"
+    },
+    "info": {}
+   },
+   {
+    "job": "g2b",
+    "note": "girl cushions: grey remnant behind the right corner filled from the cushion",
+    "mode": "blob_out",
+    "opts": {
+     "cmax": "7",
+     "lmin": "0",
+     "lmax": "100",
+     "box": "None"
+    },
+    "info": {}
+   },
+   {
+    "job": "g2c",
+    "note": "girl cushions: grey remnant on the left side filled",
+    "mode": "blob_out",
+    "opts": {
+     "cmax": "7",
+     "lmin": "0",
+     "lmax": "100",
+     "box": "(830, 750, 875, 800)"
+    },
+    "info": {}
+   },
+   {
+    "job": "g3b",
+    "note": "girl base: dashed squares on the sill replaced from plate.png (registered, tone matched)",
+    "mode": "base_from",
+    "opts": {
+     "src": "plate.png",
+     "shift": "(0.06, 0.5)",
+     "band": "(400, 784, 640, 806)"
+    },
+    "info": {}
+   },
+   {
+    "job": "g3p",
+    "note": "girl pillowcase: the detached window-frame piece let go",
+    "mode": "+specks_out",
+    "opts": {},
+    "info": {}
+   }
+  ],
+  "boy.warm-modern": [
+   {
+    "job": "b4_1",
+    "note": "boy pillowcase 1: window/sill behind the pillow let go (hand-set piping and top line)",
+    "mode": "decon",
+    "opts": {
+     "lo": "-1",
+     "mid": "-1",
+     "hi": "1",
+     "project": "False",
+     "decon_all": "True"
+    },
+    "info": {
+     "layers/pillowcase/pillowcases-cj-pure-linen-envelope-pair-48x74-rain-and-dew-hemp.png": {
+      "removed_px": 7230,
+      "alpha_px_before": 61742,
+      "alpha_px_after": 55303,
+      "partial_rgb0_before": 0
+     }
+    }
+   },
+   {
+    "job": "b4_2",
+    "note": "boy pillowcase 2: same",
+    "mode": "decon",
+    "opts": {
+     "lo": "-1",
+     "mid": "-1",
+     "hi": "1",
+     "project": "False",
+     "decon_all": "True"
+    },
+    "info": {
+     "layers/pillowcase/pillowcases-cj-pure-linen-envelope-pair-48x74-light-khaki.png": {
+      "removed_px": 7230,
+      "alpha_px_before": 61742,
+      "alpha_px_after": 55303,
+      "partial_rgb0_before": 0
+     }
+    }
+   },
+   {
+    "job": "b4b",
+    "note": "boy base: dashed squares on the sill and the glass edge replaced from plate.png",
+    "mode": "base_from",
+    "opts": {
+     "src": "plate.png",
+     "shift": "(0.06, 0.52)",
+     "band": "(400, 764, 560, 808)"
+    },
+    "info": {}
+   }
+  ],
+  "bath-b1.warm-modern": [
+   {
+    "job": "ba1c",
+    "note": "B1 shower-dispensers 2: shadow gap at the right/top closed (luminance, darkest near)",
+    "mode": "shadow_close",
+    "opts": {
+     "r": "5"
+    },
+    "info": {}
+   }
+  ],
+  "bath.warm-modern": [
+   {
+    "job": "ba2c",
+    "note": "B2 shower-dispensers 2: same",
+    "mode": "shadow_close",
+    "opts": {
+     "r": "5"
+    },
+    "info": {}
+   }
+  ],
+  "dining.warm-modern": [
+   {
+    "job": "wm23",
+    "note": "D1-WM vase 3: copper corner left of the base let go (chroma blob touching outside)",
+    "mode": "blob_out",
+    "opts": {
+     "cmax": "7",
+     "lmin": "0",
+     "lmax": "100",
+     "box": "(876, 845, 904, 895)"
+    },
+    "info": {}
+   },
+   {
+    "job": "wm23b",
+    "note": "D1-WM vase 3: copper corner right of the base let go",
+    "mode": "blob_out",
+    "opts": {
+     "cmax": "7",
+     "lmin": "0",
+     "lmax": "100",
+     "box": "(950, 850, 976, 895)"
+    },
+    "info": {}
+   },
+   {
+    "job": "wm26",
+    "note": "D1-WM curtains: bottom edge carried down to the table top (the wall gap)",
+    "mode": "extend_down",
+    "opts": {
+     "box": "(330, 850, 720, 915)",
+     "maxd": "45",
+     "de": "9"
+    },
+    "info": {}
+   },
+   {
+    "job": "wm21",
+    "note": "D1-WM runner under the two trays: part-1 patchwork refilled as one smooth piece (tone from around, grain from a shifted copy)",
+    "mode": "smooth_fill",
+    "opts": {},
+    "info": {}
+   }
+  ],
+  "dining.japandi": [
+   {
+    "job": "dj",
+    "note": "D1-J table area split anew (base + fixed furniture from plate-D1J registered and tone matched; runner notches closed and filled from its own texture; ff/sprig shadows neutral in the zone)",
+    "mode": "dj_split2",
+    "opts": {
+     "zone": "(330, 640, 1300, 1000)",
+     "thr": "8.0"
+    },
+    "info": {}
+   },
+   {
+    "job": "djv2",
+    "note": "D1-J vase 2: light blob on the vase inpainted",
+    "mode": "inpaint_blob",
+    "opts": {
+     "box": "(843, 855, 866, 880)"
+    },
+    "info": {}
+   },
+   {
+    "job": "djp",
+    "note": "D1-J pendant: the detached ghost ellipse on the window let go",
+    "mode": "drop_pieces",
+    "opts": {
+     "box": "(30, 400, 260, 580)"
+    },
+    "info": {}
+   },
+   {
+    "job": "djb",
+    "note": "D1-J base: the old pears/bowl remnant above the bowl replaced from plate-D1J (registered, tone matched)",
+    "mode": "base_from",
+    "opts": {
+     "src": "plate-D1J.png",
+     "shift": "(0.1, 0.03)",
+     "band": "(2395, 660, 2505, 722)"
+    },
+    "info": {}
+   },
+   {
+    "job": "djcr",
+    "note": "D1-J cutting boards: light rim recoloured from the board inside (rim 5 px), alpha kept",
+    "mode": "decon",
+    "opts": {
+     "lo": "-1",
+     "mid": "-1",
+     "hi": "1",
+     "project": "False",
+     "decon_all": "True",
+     "rim": "5",
+     "rim_dE": "9"
+    },
+    "info": {
+     "layers/D1/cutting-boards/cutting-boards-cj-black-walnut-paddle-pair-39-34-fix1.png": {
+      "removed_px": 1,
+      "alpha_px_before": 15209,
+      "alpha_px_after": 15213,
+      "partial_rgb0_before": 0
+     }
+    }
+   }
+  ],
+  "dining-d2.japandi": [
+   {
+    "job": "d10s",
+    "note": "D2-J cutting boards: shadow rebuilt as a soft drop shadow from the boards own alpha (the ring of the old silhouette let go)",
+    "mode": "shadow_synth",
+    "opts": {
+     "dx": "4",
+     "dy": "3",
+     "sig": "4.0",
+     "amp": "0.15"
+    },
+    "info": {}
+   },
+   {
+    "job": "d10s",
+    "note": "D2-J cutting boards: shadow rebuilt as a soft drop shadow from the boards own alpha (part-1 layer), the old ring let go",
+    "mode": "shadow_synth",
+    "opts": {
+     "dx": "4",
+     "dy": "3",
+     "sig": "4.0",
+     "amp": "0.15"
+    },
+    "info": {}
+   }
+  ],
+  "dining-d2.nordic": [
+   {
+    "job": "d11",
+    "note": "D2-N base: the shelf lip under the canisters rebuilt flat between the clean sides (plank, white stripe gone)",
+    "mode": "base_rows_bridge",
+    "opts": {
+     "xa": "1766",
+     "xb": "1954",
+     "y0": "729",
+     "y1": "762"
+    },
+    "info": {}
+   },
+   {
+    "job": "d11d",
+    "note": "D2-N canisters: the dark dot between the first and second canister inpainted",
+    "mode": "inpaint_blob",
+    "opts": {
+     "box": "(1826, 735, 1842, 752)"
+    },
+    "info": {}
+   }
+  ],
+  "work.warm-modern": [
+   {
+    "job": "w48",
+    "note": "work desk-organizer: shadow = contact under the cup only (the ring round the pencils, against the light, let go)",
+    "mode": "shadow",
+    "opts": {
+     "d0": "3",
+     "d1": "10",
+     "floor": "0.85"
+    },
+    "info": {}
+   }
+  ]
+ },
+ "replaced": {
+  "girl.warm-modern": {
+   "manifest": [
+    "manifest-g1-fb16-fix2.json",
+    "manifest-g1-fb16-fix2-fb94.json",
+    6
+   ],
+   "wheel_manifest": [
+    "manifest-wheels-r2-pool.json",
+    "manifest-wheels-r2-pool-fb94.json",
+    8
+   ],
+   "plate": [
+    "plate-fb16.png",
+    "plate-fb16-fb94.png"
+   ]
+  },
+  "boy.warm-modern": {
+   "manifest": [
+    "manifest-fb16-fb94.json",
+    "manifest-fb16-fb94b.json",
+    3
+   ],
+   "wheel_manifest": [
+    "manifest-wheels-r2.json",
+    "manifest-wheels-r2-fb94b.json",
+    7
+   ],
+   "plate": [
+    "plate-fb16.png",
+    "plate-fb16-fb94b.png"
+   ]
+  },
+  "bath-b1.warm-modern": {
+   "wheel_manifests[1]": [
+    "layers/manifest-wheels-r2.json",
+    "layers/manifest-wheels-r2-fb94.json",
+    2
+   ]
+  },
+  "bath.warm-modern": {
+   "wheel_manifests[1]": [
+    "layers/manifest-wheels-r2.json",
+    "layers/manifest-wheels-r2-fb94.json",
+    2
+   ]
+  },
+  "dining.warm-modern": {
+   "manifest": [
+    "manifest-fb16-fb94.json",
+    "manifest-fb16-fb94b-D1.json",
+    4
+   ],
+   "wheel_manifest": [
+    "manifest-wheels-r1-fb94.json",
+    "manifest-wheels-r1-fb94b.json",
+    4
+   ]
+  },
+  "dining.japandi": {
+   "manifest": [
+    "layers/manifest-fix3.json",
+    "layers/manifest-fix3-fb94-D1J.json",
+    7
+   ],
+   "wheel_manifests[0]": [
+    "layers/manifest-wheels-fix3.json",
+    "layers/manifest-wheels-fix3-fb94-D1J.json",
+    1
+   ],
+   "plate": [
+    "plate-D1J-fix1.png",
+    "plate-D1J-fix1-fb94.png"
+   ]
+  },
+  "dining-d2.japandi": {
+   "manifest": [
+    "layers/manifest-fix3-fb94.json",
+    "layers/manifest-fix3-fb94b-D2J.json",
+    1
+   ]
+  },
+  "dining-d2.nordic": {
+   "manifest": [
+    "layers/manifest-fb94.json",
+    "layers/manifest-fb94b-D2N.json",
+    4
+   ],
+   "plate": [
+    "base-D2N-fix3.png",
+    "base-D2N-fix3-fb94b.png"
+   ]
+  },
+  "work.warm-modern": {
+   "manifest": [
+    "layers/manifest-fb16-fix1-fb94.json",
+    "layers/manifest-fb16-fix1-fb94b.json",
+    2
+   ]
+  }
+ }
+}
