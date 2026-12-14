@@ -1,0 +1,34 @@
+{
+ "id": "qa-fb89-2026-12-14",
+ "date": "2026-12-14",
+ "agent": "qa-agent",
+ "scope": "FB89 focused (EFF1.2): D2N nordic mug-set option mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-charcoal-rim, room layer + studio still",
+ "verdict": "pass",
+ "blocking": 0,
+ "inputs": {
+  "brief": "docs/proposals/fb89-mugs-charcoal-rim-2026-12-14.md",
+  "report": "status/fb89-mugs-2026-12-14.md",
+  "room_manifest": "assets/renders/dining/nordic/dn-2026-12-09/layers/manifest-wheels-fb89-D2N.json",
+  "studio_manifest": "assets/renders/wheel-studio/nordic/manifest-fb89.json",
+  "owner_sheet": "assets/review/fb89-2026-12-14/fb89-mugs-charcoal-rim-d2n.jpg",
+  "sku": "CJHS114636402BY"
+ },
+ "parts": [
+  {"n": 1, "part": "room: SKU fidelity (outer band only, charcoal)", "result": "pass", "core_lab_per_mug": {"left": [27.2, 0.9, 2.3], "middle": [25.9, 0.9, 1.8], "right": [29.0, 1.0, 2.3]}, "hsl_s": 4.7, "changed_px": 386, "rows": [416, 420], "lightened_px": 0},
+  {"n": 2, "part": "room: spill outside the band", "result": "info", "note": "middle mug row 420 partial edge darkens 6 handle-top px (x1422-1427) by dL* 9-17; invisible at x1/x2; ring 1-8 px changed 0"},
+  {"n": 3, "part": "room: outline/halo/jaggies x1/x2 on 2720", "result": "pass", "ring_changed_px": 0, "edge_darker_than_core_p05_minus2": 10, "L_min": 15.7},
+  {"n": 4, "part": "room: added baked-mug pixels", "result": "pass", "low": "L1", "added_px": 170, "raised_px": 13, "alpha_lowered_px": 0, "seam_visible": false},
+  {"n": 5, "part": "studio: shadow", "result": "pass", "changed_in_shadow_px": 0},
+  {"n": 6, "part": "studio: halo and edges", "result": "pass", "info": "stair-steps and specks only at x3 of 1024"},
+  {"n": 7, "part": "studio: SKU fidelity (band + dark interior)", "result": "pass", "low": "L2", "de00_exp_matched": 3.93},
+  {"n": 8, "part": "default vs option distinction", "result": "pass", "default_band_L": 73.7, "option_band_L": 27.6},
+  {"n": 9, "part": "owner sheet", "result": "pass"}
+ ],
+ "low": [
+  {"id": "L1", "severity": "low", "finding": "option layer holds 183 opaque px copied from base-D2N-fix3 (baked mugs); deviation from 'alpha unchanged'", "fix": "record the deviation in the brief; note the base dependency; re-run band_recolour.py on any D2N base change", "owner": "manager, render-agent", "to": "status/backlog-low.md"},
+  {"id": "L2", "severity": "low", "finding": "studio still dE00 3.93 (3.5-5 band) without a fix pass", "fix": "record as documented deviation (greenish reflection in SKU photo) or re-measure with a highlight-free mask; do not tint green", "owner": "render-agent", "to": "status/backlog-low.md"}
+ ],
+ "out_of_scope_for_manager": "D2N default-layer mugs look cylindrical; SKU and studio still are conical with a foot ring. Not graded here; master-designer to decide.",
+ "release": {"wheel_manifests_add": "layers/manifest-wheels-fb89-D2N.json", "studio_round": "assets/renders/wheel-studio/nordic/manifest-fb89.json", "label_he": "ספלים, שפה בפחם", "do_not_wire": "FB82 dark-brown"},
+ "not_run": ["site test:all (no site change in FB89)"]
+}
