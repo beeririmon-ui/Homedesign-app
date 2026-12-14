@@ -1,0 +1,365 @@
+{
+ "id": "manifest-wheels-fb89-D2N",
+ "frame": "D2N",
+ "room": "dining",
+ "style": "nordic",
+ "canvas": null,
+ "note": "FB89 (2026-12-14): the mug set's charcoal-rim option only (a band recolour in code). Paths relative to the frame folder, as in fb82/fb82r2. The FB82 dark-brown mug option is not carried (rejected by the FB89 brief).",
+ "wheels": {
+  "mug-set": {
+   "slot": "mug-set",
+   "z": 60,
+   "shadow_z": null,
+   "default": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3",
+   "order": [
+    "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3",
+    "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-charcoal-rim"
+   ],
+   "sets": {
+    "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3": {
+     "products": [
+      {
+       "card_id": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3",
+       "card": "data/products/dining/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.json",
+       "sku": "CJHS114636401AZ",
+       "option": {},
+       "role": "mug-set"
+      }
+     ],
+     "default": true,
+     "studio": null,
+     "layer": "layers/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-fix3.png",
+     "shadow": "virtual/no-shadow.png",
+     "alpha_px": 4384,
+     "shadow_px": null,
+     "bbox_px": [
+      1306,
+      410,
+      1409,
+      459
+     ],
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-charcoal-rim": {
+     "products": [
+      {
+       "card_id": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3",
+       "card": "data/products/dining/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.json",
+       "sku": "CJHS114636402BY",
+       "option": {
+        "color": "dark-brown",
+        "size": "350ml"
+       },
+       "role": "mug-set"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/nordic/dining/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-charcoal-rim.png",
+     "layer": "fb89/layers/D2N/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-charcoal-rim.png",
+     "shadow": "fb89/shadows/D2N/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-charcoal-rim.png",
+     "alpha_px": 4554,
+     "alpha_255_px": 3390,
+     "shadow_px": 0,
+     "bbox_px": [
+      1306,
+      410,
+      1483,
+      459
+     ],
+     "source": "the glaze band only, in code (0 tokens): the default layer's mug set with the outer rim band (by the mask of the existing band: the rows between the iron line and the band's lower edge, 1.0-1.2 cm from the lip, the mug's share read on the display) turned charcoal: each pixel's own luminance x k with the chromaticity the room gives a neutral dark (the black frame of the framed art); the iron line, body, handle, foot and every other pixel the default's. The middle mug's right part and the right mug are baked in the base: their band pixels are in this layer at alpha 255 with the intended display value",
+     "prompt_record": "assets/prompts/fb89-2026-12-14/fb89-nordic-d2n-mug-set-mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-charcoal-rim.json",
+     "rnd2": {
+      "ok": true,
+      "display_outside_px": 0,
+      "pre_outside_px": 0,
+      "display_changed_px": 386
+     },
+     "spill": {
+      "ok": true,
+      "changed_outside_band_px": 0,
+      "band_px": 386,
+      "band_full_px": 245
+     },
+     "outline": {
+      "ok": true,
+      "rule": "an edge pixel of the band (the mug's share 0.01-0.99) not darker than min(the band's interior beside it, the background beside it) - 2 L* (qa-fb82-r2 1, for a band darker than its background)",
+      "edge_px": 18,
+      "darker_px": 0,
+      "margin_min": 1.48,
+      "examples": []
+     },
+     "pasted": {
+      "ok": true,
+      "score": 4.0,
+      "default_score": 4.06,
+      "fails": [
+       "SHARP 0.53 (softer)",
+       "LIGHT 119 deg (indicative)"
+      ],
+      "default_fails": [
+       "SHARP 0.37 (softer)",
+       "GRAIN 0.79 (smoother)",
+       "LIGHT 119 deg (indicative)"
+      ]
+     },
+     "pix": {
+      "ok": true,
+      "x1": "no copy",
+      "x3": "no copy",
+      "photos": 6,
+      "x1_max_inliers": 0,
+      "x3_max_inliers": 0
+     },
+     "colour": {
+      "sku_to_lab": [
+       15.86,
+       -2.03,
+       0.53
+      ],
+      "sku_from_lab": [
+       62.51,
+       -4.38,
+       11.67
+      ],
+      "k": 0.1172,
+      "chroma": [
+       1.0896,
+       0.9826,
+       0.909
+      ],
+      "band_lab": [
+       27.6,
+       0.9,
+       2.3
+      ],
+      "band_C": 2.45,
+      "L_p05_p50_p95": [
+       17.6,
+       26.9,
+       33.8
+      ],
+      "L_min": 15.7,
+      "C_p95": 2.65,
+      "hsl_median": [
+       20,
+       4.7,
+       25.1
+      ],
+      "default_band_lab": [
+       73.7,
+       2.8,
+       15.8
+      ],
+      "predicted_room_lab": [
+       26.9,
+       1.0,
+       2.1
+      ],
+      "de00_room": 0.61,
+      "de00_exp_to_measured": 5.45,
+      "default_de00_exp_to_its_measured": 9.63,
+      "rule": "recolour_r2: dE00 to the target as the room renders it <= 5, and exposure-matched to the measured SKU colour no more than 5 above the default's to its own; brief FB89: L* >= 12, HSL S <= 8",
+      "ok": true
+     },
+     "alpha": {
+      "changed_px": 183,
+      "added_px": 170,
+      "raised_px": 13,
+      "note": "only band pixels: 255 where the mug is baked in the base or the default alpha was partial; every other pixel the default's"
+     },
+     "cut": {
+      "refit": []
+     },
+     "light": "the room's (unchanged)",
+     "note": "FB89: the charcoal rim option of the same set (the card's \"Dark brown\" SKU); replaces the FB82 dark-brown option, which is not in this manifest"
+    }
+   }
+  }
+ },
+ "mug-set": {
+  "wheel": {
+   "slot": "mug-set",
+   "z": 60,
+   "shadow_z": null,
+   "default": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3",
+   "order": [
+    "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3",
+    "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-charcoal-rim"
+   ],
+   "sets": {
+    "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3": {
+     "products": [
+      {
+       "card_id": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3",
+       "card": "data/products/dining/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.json",
+       "sku": "CJHS114636401AZ",
+       "option": {},
+       "role": "mug-set"
+      }
+     ],
+     "default": true,
+     "studio": null,
+     "layer": "layers/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-fix3.png",
+     "shadow": "virtual/no-shadow.png",
+     "alpha_px": 4384,
+     "shadow_px": null,
+     "bbox_px": [
+      1306,
+      410,
+      1409,
+      459
+     ],
+     "source": "the frame's own default layer (unchanged)"
+    },
+    "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-charcoal-rim": {
+     "products": [
+      {
+       "card_id": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3",
+       "card": "data/products/dining/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.json",
+       "sku": "CJHS114636402BY",
+       "option": {
+        "color": "dark-brown",
+        "size": "350ml"
+       },
+       "role": "mug-set"
+      }
+     ],
+     "default": false,
+     "studio": "assets/renders/wheel-studio/nordic/dining/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-charcoal-rim.png",
+     "layer": "fb89/layers/D2N/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-charcoal-rim.png",
+     "shadow": "fb89/shadows/D2N/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-charcoal-rim.png",
+     "alpha_px": 4554,
+     "alpha_255_px": 3390,
+     "shadow_px": 0,
+     "bbox_px": [
+      1306,
+      410,
+      1483,
+      459
+     ],
+     "source": "the glaze band only, in code (0 tokens): the default layer's mug set with the outer rim band (by the mask of the existing band: the rows between the iron line and the band's lower edge, 1.0-1.2 cm from the lip, the mug's share read on the display) turned charcoal: each pixel's own luminance x k with the chromaticity the room gives a neutral dark (the black frame of the framed art); the iron line, body, handle, foot and every other pixel the default's. The middle mug's right part and the right mug are baked in the base: their band pixels are in this layer at alpha 255 with the intended display value",
+     "prompt_record": "assets/prompts/fb89-2026-12-14/fb89-nordic-d2n-mug-set-mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-charcoal-rim.json",
+     "rnd2": {
+      "ok": true,
+      "display_outside_px": 0,
+      "pre_outside_px": 0,
+      "display_changed_px": 386
+     },
+     "spill": {
+      "ok": true,
+      "changed_outside_band_px": 0,
+      "band_px": 386,
+      "band_full_px": 245
+     },
+     "outline": {
+      "ok": true,
+      "rule": "an edge pixel of the band (the mug's share 0.01-0.99) not darker than min(the band's interior beside it, the background beside it) - 2 L* (qa-fb82-r2 1, for a band darker than its background)",
+      "edge_px": 18,
+      "darker_px": 0,
+      "margin_min": 1.48,
+      "examples": []
+     },
+     "pasted": {
+      "ok": true,
+      "score": 4.0,
+      "default_score": 4.06,
+      "fails": [
+       "SHARP 0.53 (softer)",
+       "LIGHT 119 deg (indicative)"
+      ],
+      "default_fails": [
+       "SHARP 0.37 (softer)",
+       "GRAIN 0.79 (smoother)",
+       "LIGHT 119 deg (indicative)"
+      ]
+     },
+     "pix": {
+      "ok": true,
+      "x1": "no copy",
+      "x3": "no copy",
+      "photos": 6,
+      "x1_max_inliers": 0,
+      "x3_max_inliers": 0
+     },
+     "colour": {
+      "sku_to_lab": [
+       15.86,
+       -2.03,
+       0.53
+      ],
+      "sku_from_lab": [
+       62.51,
+       -4.38,
+       11.67
+      ],
+      "k": 0.1172,
+      "chroma": [
+       1.0896,
+       0.9826,
+       0.909
+      ],
+      "band_lab": [
+       27.6,
+       0.9,
+       2.3
+      ],
+      "band_C": 2.45,
+      "L_p05_p50_p95": [
+       17.6,
+       26.9,
+       33.8
+      ],
+      "L_min": 15.7,
+      "C_p95": 2.65,
+      "hsl_median": [
+       20,
+       4.7,
+       25.1
+      ],
+      "default_band_lab": [
+       73.7,
+       2.8,
+       15.8
+      ],
+      "predicted_room_lab": [
+       26.9,
+       1.0,
+       2.1
+      ],
+      "de00_room": 0.61,
+      "de00_exp_to_measured": 5.45,
+      "default_de00_exp_to_its_measured": 9.63,
+      "rule": "recolour_r2: dE00 to the target as the room renders it <= 5, and exposure-matched to the measured SKU colour no more than 5 above the default's to its own; brief FB89: L* >= 12, HSL S <= 8",
+      "ok": true
+     },
+     "alpha": {
+      "changed_px": 183,
+      "added_px": 170,
+      "raised_px": 13,
+      "note": "only band pixels: 255 where the mug is baked in the base or the default alpha was partial; every other pixel the default's"
+     },
+     "cut": {
+      "refit": []
+     },
+     "light": "the room's (unchanged)",
+     "note": "FB89: the charcoal rim option of the same set (the card's \"Dark brown\" SKU); replaces the FB82 dark-brown option, which is not in this manifest"
+    }
+   }
+  }
+ },
+ "wheels_fb89": {
+  "date": "2026-12-14",
+  "brief": "docs/proposals/fb89-mugs-charcoal-rim-2026-12-14.md",
+  "report": "status/fb89-mugs-2026-12-14.md",
+  "status": "not QA'd; HD_PUBLIC=0 only (rule 7)",
+  "previous": "manifest-wheels-fb82r2-D2N.json (unchanged)",
+  "how": "a new file; the default is the frame row as earlier rounds wrote it",
+  "jobs": "none (code, 0 tokens)",
+  "qa_sheet": "assets/review/fb89-2026-12-14/",
+  "measured": "assets/renders/tools/wheel/measured-colours-fb89-2026-12-14.json",
+  "studio": "assets/renders/wheel-studio/nordic/manifest-fb89.json",
+  "notes": [
+   "a half wheel (2 options); a third (another model) waits for the manager's choice (brief §4)"
+  ]
+ }
+}

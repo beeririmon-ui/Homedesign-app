@@ -1,0 +1,196 @@
+{
+ "asset_id": "wheel-studio-nordic-dining-mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-charcoal-rim",
+ "variant": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-charcoal-rim",
+ "date": "2026-12-14",
+ "brief": "docs/proposals/fb89-mugs-charcoal-rim-2026-12-14.md",
+ "plan": "status/fb89-mugs-2026-12-14.md",
+ "jobs": [
+  {
+   "model": "code",
+   "tokens": 0,
+   "tool": "assets/renders/tools/wheel/studio_band_recolour.py <src> <out> <spec> (python3.12 -I -B)",
+   "input": "our own still of the same model (no supplier pixel)",
+   "source_still": "assets/renders/wheel-studio/warm-modern/dining/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3.png",
+   "spec": {
+    "to_lab": [
+     15.86,
+     -2.03,
+     0.53
+    ],
+    "band_L": 27.0,
+    "L_floor": 12.0,
+    "chroma": "neutral",
+    "warm": 0.25,
+    "front_lip": 2,
+    "lip_L": 84,
+    "iron_end_w": 0.3,
+    "edge_w": 0.4,
+    "mugs": [
+     {
+      "name": "left",
+      "x0": 143,
+      "x1": 416,
+      "lo": 306,
+      "hi": 350,
+      "hmin": 6,
+      "hmax": 16,
+      "dmax2": 2,
+      "interior_max": 90,
+      "backdrop_edges": [
+       {
+        "side": "left",
+        "rows": [
+         345,
+         420
+        ],
+        "win": [
+         120,
+         200
+        ],
+        "zone_rows": [
+         270,
+         365
+        ]
+       }
+      ],
+      "dmax1": 2
+     },
+     {
+      "name": "right",
+      "x0": 523,
+      "x1": 793,
+      "lo": 312,
+      "hi": 352,
+      "hmin": 6,
+      "hmax": 42,
+      "dmax2": 3,
+      "interior_max": 90,
+      "backdrop_edges": [
+       {
+        "side": "left",
+        "rows": [
+         318,
+         352
+        ],
+        "win": [
+         510,
+         560
+        ],
+        "zone_rows": [
+         270,
+         380
+        ]
+       }
+      ],
+      "dmax1": 2
+     },
+     {
+      "name": "front",
+      "x0": 334,
+      "x1": 636,
+      "lo": 436,
+      "hi": 482,
+      "hmin": 6,
+      "hmax": 18,
+      "dmax2": 2,
+      "interior_max": 90,
+      "dmax1": 2
+     }
+    ]
+   },
+   "earlier": [
+    {
+     "file": "assets/renders/wheel-studio/nordic/dining/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-dark-brown.png",
+     "verdict": "rejected (FB89 brief): the whole body darkened, the rim left cream; kept untouched, not used"
+    }
+   ]
+  }
+ ],
+ "prompt": "none (code)",
+ "seed": "none (code)",
+ "settings": {
+  "size": [
+   1024,
+   1024
+  ],
+  "webp": {
+   "size": 512,
+   "quality": 90,
+   "method": 6
+  }
+ },
+ "post": {
+  "to_lab": [
+   15.86,
+   -2.03,
+   0.53
+  ],
+  "k": 0.09057,
+  "chroma": [
+   1.0196,
+   0.9973,
+   0.9692
+  ],
+  "band_lab": [
+   28.4,
+   0.2,
+   0.8
+  ],
+  "band_L_p05_p50_p95": [
+   19.8,
+   27.1,
+   34.0
+  ],
+  "interior_lab": [
+   25.3,
+   0.2,
+   0.8
+  ],
+  "band_px": 8334,
+  "interior_px": 32284,
+  "changed_px": 48837,
+  "shadow_px_excluded": 17969,
+  "changed_in_shadow_px": 0,
+  "changed_outside_weight_px": 0,
+  "ring_px": 46,
+  "backdrop_edges": [
+   {
+    "mug": "left",
+    "side": "left",
+    "x_of_y": [
+     0.2034,
+     80.63
+    ]
+   },
+   {
+    "mug": "right",
+    "side": "left",
+    "x_of_y": [
+     0.1101,
+     493.64
+    ]
+   }
+  ],
+  "de00_exposure_matched": 3.93,
+  "trace": {
+   "left": {
+    "x0": 143,
+    "x1": 416,
+    "band_h_median": 10.0
+   },
+   "right": {
+    "x0": 523,
+    "x1": 793,
+    "band_h_median": 17.0
+   },
+   "front": {
+    "x0": 334,
+    "x1": 636,
+    "band_h_median": 13.0
+   }
+  }
+ },
+ "references": "the SKU photographs only measured (Lab), never an input",
+ "supplier_pixel_check": "pixcheck x1 no copy (6 photos, max 4 inliers), x3 crop of the rims no copy (max 6)",
+ "note": "the glaze only: the outer band (between the iron line and the band's own lower edge, the drips followed) and the glazed interior (the SKU shows it charcoal); body, handle, foot ring, iron line, the lip's highlight, backdrop and contact shadow untouched"
+}

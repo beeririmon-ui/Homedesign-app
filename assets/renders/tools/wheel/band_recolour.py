@@ -1,4 +1,4 @@
-"""band_recolour.py <spec.json> [--out <run.json>]: FB89 (render-agent 2026-12-14). A glaze band ONLY recoloured in code (0 tokens, no var2):
+"""band_recolour.py <spec.json> <out_dir>: FB89 (render-agent 2026-12-14). A glaze band ONLY recoloured in code (0 tokens, no var2):
 the cream rim band of the D2N mugs turned charcoal, the body, handle, foot ring, the iron line at the lip, every other product, the
 shadow and the light untouched. Written to the scratch ($WR/band/); the repo is read only (publish copies what passed).
 
@@ -30,7 +30,7 @@ import room  # noqa: E402
 import recolour_batch as RB  # noqa: E402
 from recolour_layer import lin, srgb, lab_lin  # noqa: E402
 from hd_paths import WR  # noqa: E402
-from common import de00  # noqa: E402
+from common import de00, main_colour  # noqa: E402
 
 LUM = np.array([0.2126, 0.7152, 0.0722])
 lab_of = lambda rgb01: cv2.cvtColor(np.clip(rgb01, 0, 1).astype(np.float32), cv2.COLOR_RGB2Lab).astype(np.float64)
@@ -145,3 +145,102 @@ def run(spec):
     pre1, disp1 = r.compose(swap={i0: (Ln, S0)})
     return dict(r=r, L0=L0, S0=S0, Ln=Ln, disp0=disp0, disp1=disp1, pre0=pre0, pre1=pre1, wv=wv, lbl=lbl, cover=cover, base_c=base_c,
                 k=k, chrom=chrom, T=T, Ymed=Ymed, i0=i0, f=f)
+
+
+def gates(spec, res, out_dir):
+    """the gates on a run -> dict; writes <out_dir>/layer.png, the crops (x1, x2, x6) and run.json"""
+    import colorsys
+    r, Ln, L0 = res['r'], res['Ln'], res['L0']; disp0, disp1 = res['disp0'], res['disp1']; wv, cover = res['wv'], res['cover']
+    g = {}
+    a_new, a_old = Ln[..., 3] > 0, L0[..., 3] > 0
+    chg = (disp1 != disp0).any(2); chgp = (res['pre1'] != res['pre0']).any(2)
+    reg = a_new | a_old | (res['S0'] < 255).any(2)
+    g['rnd2'] = dict(ok=bool(not (chg & ~reg).any() and not (chgp & ~reg).any()), display_outside_px=int((chg & ~reg).sum()),
+                     pre_outside_px=int((chgp & ~reg).sum()), display_changed_px=int(chg.sum()))
+    band = (wv > 0) & (cover > 0)
+    g['spill'] = dict(ok=bool(not (chg & ~band).any()), changed_outside_band_px=int((chg & ~band).sum()), band_px=int(band.sum()),
+                      band_full_px=int(((wv > .99) & (cover > .99)).sum()))
+    l1 = lab_of(disp1.astype(np.float64) / 255); l0 = lab_of(disp0.astype(np.float64) / 255)
+    edge = band & (cover < 0.99) & (cover > 0.01)
+    bad, worst = [], 99.0
+    for y, x in zip(*np.nonzero(edge)):
+        rin = [xx for xx in range(x - 3, x + 4) if 0 <= xx < disp0.shape[1] and wv[y, xx] > 0 and cover[y, xx] > 0.99]
+        rbg = [xx for xx in range(x - 3, x + 4) if 0 <= xx < disp0.shape[1] and cover[y, xx] == 0]
+        if not rin or not rbg:
+            continue
+        lim = min(min(l1[y, xx, 0] for xx in rin), min(l0[y, xx, 0] for xx in rbg)) - 2
+        worst = min(worst, float(l1[y, x, 0] - lim))
+        if l1[y, x, 0] < lim:
+            bad.append([int(x), int(y), round(float(l1[y, x, 0]), 1), round(float(lim), 1)])
+    g['outline'] = dict(ok=not bad, rule='an edge pixel of the band (the mug\'s share 0.01-0.99) not darker than min(the band\'s interior beside it, '
+                        'the background beside it) - 2 L* (qa-fb82-r2 1, for a band darker than its background)',
+                        edge_px=int(edge.sum()), darker_px=len(bad), margin_min=round(worst, 2), examples=bad[:5])
+    full = (wv > .99) & (cover > .99)
+    bl, bl0 = main_colour(l1[full]), main_colour(l0[full])
+    Ls = l1[full][:, 0]; C = np.hypot(l1[full][:, 1], l1[full][:, 2])
+    pred = np.array([float(np.median(Ls)), *lab_of(srgb(res['chrom'] * L_to_Y(float(np.median(Ls))))[None, None])[0, 0][1:]])
+    rgbm = np.median(disp1[full].astype(float), 0) / 255
+    hh, ll, ss = colorsys.rgb_to_hls(*rgbm)
+    col = dict(band_lab=[round(float(v), 1) for v in bl], band_C=round(float(np.hypot(bl[1], bl[2])), 2),
+               L_p05_p50_p95=[round(float(v), 1) for v in np.percentile(Ls, [5, 50, 95])], L_min=round(float(Ls.min()), 1),
+               C_p95=round(float(np.percentile(C, 95)), 2), hsl_median=[round(hh * 360), round(ss * 100, 1), round(ll * 100, 1)],
+               default_band_lab=[round(float(v), 1) for v in bl0], predicted_room_lab=[round(float(v), 1) for v in pred],
+               de00_room=round(float(de00(bl, pred)), 2),
+               de00_exp_to_measured=RB.exp_matched(np.array(bl), np.array(spec['to_lab'])),
+               default_de00_exp_to_its_measured=RB.exp_matched(np.array(bl0), np.array(spec['from_lab'])), per_mug={})
+    for k, m in enumerate(spec['mugs']):
+        sel = full & (res['lbl'] == k + 1)
+        mm = main_colour(l1[sel])
+        col['per_mug'][m['name']] = dict(lab=[round(float(v), 1) for v in mm], px=int(sel.sum()), de00_exp=RB.exp_matched(np.array(mm), np.array(spec['to_lab'])))
+    col['rule'] = ('recolour_r2: dE00 to the target as the room renders it <= 5, and exposure-matched to the measured SKU colour no more than 5 '
+                   'above the default\'s to its own; brief FB89: L* >= 12, HSL S <= 8')
+    col['ok'] = bool(col['de00_room'] <= 5 and col['de00_exp_to_measured'] <= col['default_de00_exp_to_its_measured'] + 5
+                     and col['L_min'] >= 12 and ss * 100 <= 8)
+    g['colour'] = col
+    g['shadow'] = dict(ok=True, note="the default's shadow, unchanged (D2N: no shadow row, the shadow is baked in the base)")
+    g['alpha'] = dict(changed_px=int((Ln[..., 3] != L0[..., 3]).sum()), added_px=int(((Ln[..., 3] > 0) & (L0[..., 3] == 0)).sum()),
+                      raised_px=int(((Ln[..., 3] > L0[..., 3]) & (L0[..., 3] > 0)).sum()),
+                      note='only band pixels: 255 where the mug is baked in the base or the default alpha was partial; every other pixel the default\'s')
+    os.makedirs(out_dir, exist_ok=True)
+    Image.fromarray(Ln, 'RGBA').save(f'{out_dir}/layer.png')
+    below = RB.below_of(r, res['i0'])
+    p_def = RB.pasted(r, res['i0'], L0, res['S0'], below); p_opt = RB.pasted(r, res['i0'], Ln, res['S0'], below)
+    g['pasted'] = dict(ok=bool((p_opt.get('score', 0) or 0) <= (p_def.get('score', 0) or 0) + 0.05), score=p_opt.get('score'),
+                       default_score=p_def.get('score'), fails=p_opt.get('fails'), default_fails=p_def.get('fails'))
+    ys, xs = np.nonzero(Ln[..., 3] > 0)
+    x0, y0, x1, y1 = xs.min() - 8, ys.min() - 8, xs.max() + 9, ys.max() + 9
+    Image.fromarray(cv2.resize(Ln[y0:y1, x0:x1], ((x1 - x0) * 3, (y1 - y0) * 3), interpolation=cv2.INTER_CUBIC), 'RGBA').save(f'{out_dir}/x3.png')
+    p1, p3 = RB.pixcheck(f'{out_dir}/layer.png', spec['card']), RB.pixcheck(f'{out_dir}/x3.png', spec['card'])
+    g['pix'] = dict(ok=RB.verdict_of(p1) == 'no copy' and RB.verdict_of(p3) == 'no copy', x1=RB.verdict_of(p1), x3=RB.verdict_of(p3),
+                    photos=p1.get('photos'), x1_max_inliers=p1.get('max_inliers'), x3_max_inliers=p3.get('max_inliers'))
+    os.remove(f'{out_dir}/x3.png')
+    bx = spec['crop_box']
+    for nm, im in (('default', disp0), ('option', disp1)):
+        cr = im[bx[1]:bx[3], bx[0]:bx[2]]
+        Image.fromarray(cr).save(f'{out_dir}/crop-{nm}-x1.png')
+        Image.fromarray(cv2.resize(cr, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)).save(f'{out_dir}/crop-{nm}-x2.png')
+        Image.fromarray(cv2.resize(cr, None, fx=6, fy=6, interpolation=cv2.INTER_NEAREST)).save(f'{out_dir}/crop-{nm}-x6.png')
+    rec = dict(spec=spec, k=round(float(res['k']), 5), chroma=[round(float(v), 4) for v in res['chrom']], gates=g,
+               bbox_px=[int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())],
+               alpha_px=int((Ln[..., 3] > 0).sum()), alpha_255_px=int((Ln[..., 3] == 255).sum()))
+    json.dump(rec, open(f'{out_dir}/run.json', 'w'), indent=1, default=float)
+    return rec
+
+
+def prepare(spec):
+    """fill the spec's measured room values: each mug's wall colour (the median of its `wall_boxes` on the display) and the default body"""
+    r = room.Room(spec['cfg']).load()
+    _, d0 = r.compose()
+    for m in spec['mugs']:
+        m['wall_rgb'] = [float(v) for v in np.mean([np.median(d0[b[1]:b[3], b[0]:b[2]].reshape(-1, 3), 0) for b in m['wall_boxes']], 0)]
+    b = spec['body_box']
+    spec['room_body_lab'] = [round(float(v), 2) for v in main_colour(lab_of(d0[b[1]:b[3], b[0]:b[2]].astype(np.float64) / 255).reshape(-1, 3))]
+    return spec
+
+
+if __name__ == '__main__':
+    if sys.argv[1:2] in (['-h'], ['--help'], []):
+        print(__doc__); raise SystemExit(0)
+    sp = prepare(json.load(open(sys.argv[1])))
+    rec = gates(sp, run(sp), sys.argv[2])
+    print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk not in ('examples', 'fails', 'default_fails', 'rule')} for k, v in rec['gates'].items()}, default=float))
