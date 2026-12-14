@@ -1,0 +1,368 @@
+{
+ "id": "fb94c-2026-12-14-code-jobs",
+ "date": "2026-12-14",
+ "model": "code",
+ "tokens": 0,
+ "brief": [
+  "qa/qa-fb94-edges-2026-12-14.md",
+  "qa/qa-fb94-fix-b-2026-12-14.md"
+ ],
+ "report": "status/fb94-fix-c-2026-12-14.md",
+ "tools": "scratchpad fb94c/ (lib3.py, fx3.py, finalize3.py, rnd3.py, gates3.py, truths3.py, boytruth.py, ring3.py, sheet3.py) over part-1/2 tools",
+ "jobs": {
+  "living-room.japandi": [
+   {
+    "job": "j1",
+    "note": "#28 M0-J: framed-art shadow gap right of the left sconce bridged, hard edge softened",
+    "mode": "shadow_gap",
+    "opts": {
+     "box": "(1095, 610, 1145, 740)",
+     "maxgap": "14"
+    },
+    "info": {}
+   },
+   {
+    "job": "j2",
+    "note": "#28 M0-J: left sconce right edge rebuilt as a smooth line (wall rim out, decontaminated)",
+    "mode": "edge_line",
+    "opts": {
+     "box": "(1095, 616, 1130, 717)",
+     "side": "right",
+     "lgap": "12"
+    },
+    "info": {}
+   }
+  ],
+  "living-room.mediterranean": [
+   {
+    "job": "m1",
+    "note": "#31 M0-MED tray: shadow rebuilt as a soft drop shadow from the alpha (old silhouette ghost out)",
+    "mode": "shadow_synth",
+    "opts": {
+     "dx": "3",
+     "dy": "3",
+     "sig": "3.5",
+     "amp": "0.18"
+    },
+    "info": {}
+   },
+   {
+    "job": "m2",
+    "note": "#31 M0-MED tray: tone step of the old fill box (base + fixed-furniture) ramped out, seam blended",
+    "mode": "comp_step",
+    "opts": {
+     "xe": "1542",
+     "y0": "1310",
+     "y1": "1332",
+     "W": "70",
+     "slots": "['fixed-furniture']"
+    },
+    "info": {}
+   },
+   {
+    "job": "c1",
+    "note": "#29 M0-MED cushions 3: the contact shadow under the cushions rebuilt from the set-C alpha (the old hard-edged block out)",
+    "mode": "contact_shadow",
+    "opts": {
+     "box": "(1395, 1125, 1695, 1178)",
+     "dx": "0",
+     "dy": "2",
+     "sig": "2.5",
+     "amp": "0.35"
+    },
+    "info": {}
+   },
+   {
+    "job": "c3",
+    "note": "#29 M0-MED cushions 3: lower edge of set C set to one smooth contact line (olive smear cut, terracotta recess carried down 5-10 px), contact shadow rebuilt from the new alpha",
+    "mode": "contact_shadow",
+    "opts": {
+     "box": "(1395, 1125, 1695, 1178)",
+     "dx": "0",
+     "dy": "2",
+     "sig": "2.5",
+     "amp": "0.4"
+    },
+    "info": {}
+   },
+   {
+    "job": "c4",
+    "note": "#29 M0-MED cushions 3: reddish rim under the olive lumbar recoloured from the cushion (L kept)",
+    "mode": "rim_ab",
+    "opts": {
+     "box": "(1400, 1100, 1600, 1160)",
+     "w": "5"
+    },
+    "info": {}
+   },
+   {
+    "job": "c6",
+    "note": "#29 M0-MED set C: partial edge pixels with black RGB take the near cushion colour (sec. 3.9)",
+    "mode": "decon_rgb0",
+    "opts": {},
+    "info": {}
+   }
+  ],
+  "living-room.modern-country": [
+   {
+    "job": "t1",
+    "note": "#33 M0-MC tray: alpha rebuilt to the tray only (scalloped ellipse, chroma) - the translucent runner/fill veil out",
+    "mode": "matte_by",
+    "opts": {
+     "box": "(np.int64(1212), np.int64(1214), np.int64(1390), np.int64(1285))"
+    },
+    "info": {}
+   },
+   {
+    "job": "t2",
+    "note": "#33 M0-MC: the smeared old-tray fill box in the fixed-furniture table rebuilt per row between the clean plank ends (tone blend + mirrored grain)",
+    "mode": "row_bridge",
+    "opts": {
+     "slot": "fixed-furniture",
+     "side": "10"
+    },
+    "info": {}
+   },
+   {
+    "job": "t4",
+    "note": "#33 M0-MC tray: soft contact shadow from the new tray alpha (luminance only)",
+    "mode": "contact_shadow",
+    "opts": {
+     "box": "(1245, 1240, 1360, 1278)",
+     "dx": "1",
+     "dy": "2",
+     "sig": "2.5",
+     "amp": "0.35"
+    },
+    "info": {}
+   },
+   {
+    "job": "t5",
+    "note": "#33 M0-MC: the bridge left edge blended (seam)",
+    "mode": "comp_step",
+    "opts": {
+     "xe": "1228",
+     "y0": "1236",
+     "y1": "1275",
+     "W": "8",
+     "slots": "['fixed-furniture']"
+    },
+    "info": {}
+   },
+   {
+    "job": "k1",
+    "note": "#34 M0-MC: the pale diagonal streaks on the wall right of the armchair throw (in the base, from the render) bridged per column from the boards above and below",
+    "mode": "col_bridge",
+    "opts": {
+     "side": "6"
+    },
+    "info": {}
+   }
+  ],
+  "living-room-m0w.warm-modern": [
+   {
+    "job": "w1",
+    "note": "#37 M0-W: the default travertine holders baked into the coffee-table layer let go above the table top (the base sofa shows), the dashed alpha holes on the table top filled",
+    "mode": "ct_clean",
+    "opts": {
+     "box": "(1395, 1125, 1610, 1300)"
+    },
+    "info": {}
+   },
+   {
+    "job": "w2",
+    "note": "#37 M0-W candle-holders 2: alpha rebuilt to the iron holders and candles only (candles, saucers, feet), the sofa/table patch of the default silhouette out",
+    "mode": "matte_by",
+    "opts": {
+     "box": "(1380, 1150, 1620, 1300)"
+    },
+    "info": {}
+   },
+   {
+    "job": "w2b",
+    "note": "#37 M0-W candle-holders 2: feet kept by darkness only (no box between them)",
+    "mode": "matte_by",
+    "opts": {
+     "box": "(1380, 1150, 1620, 1300)"
+    },
+    "info": {}
+   },
+   {
+    "job": "w3",
+    "note": "#37 M0-W candle-holders 2: shadow rebuilt as a soft drop shadow from the new alpha (luminance only, room light to the right/down)",
+    "mode": "shadow_synth",
+    "opts": {
+     "dx": "5",
+     "dy": "3",
+     "sig": "3.0",
+     "amp": "0.3"
+    },
+    "info": {}
+   },
+   {
+    "job": "w2c",
+    "note": "#37 M0-W candle-holders 2: the matte box extended up to 1090 (the old top of the default silhouette out)",
+    "mode": "matte_by",
+    "opts": {
+     "box": "(1370, 1090, 1630, 1310)"
+    },
+    "info": {}
+   },
+   {
+    "job": "w5",
+    "note": "#37 M0-W: base under the default holders (never seen before, now exposed by option 2) rebuilt per row from the sofa beside; only where the default is opaque",
+    "mode": "row_bridge",
+    "opts": {
+     "slot": "None",
+     "side": "4"
+    },
+    "info": {}
+   },
+   {
+    "job": "w7",
+    "note": "#37 M0-W candle-holders 2: the top of the old cover kept (ramped out by y 1172) so the flat never-seen sofa above the default candle does not show",
+    "mode": "restore_top",
+    "opts": {},
+    "info": {}
+   },
+   {
+    "job": "w8",
+    "note": "#37 M0-W: the coffee-table change kept only under the default holders opaque alpha (the default frame identical)",
+    "mode": "restrict_to_default_opaque",
+    "opts": {},
+    "info": {}
+   }
+  ],
+  "master.warm-modern": [
+   {
+    "job": "t1",
+    "note": "#43 MB0 throw 2,3: the Pecan throw tip baked into the curtain layer moved into the default throw layer (pos 1 identical), the curtain under it inpainted",
+    "mode": "move_fragment",
+    "opts": {},
+    "info": {}
+   }
+  ],
+  "master-mb1.warm-modern": [
+   {
+    "job": "s1",
+    "note": "#38 MB1 sconce west: the disc right edge re-cut as a smooth line (stairs out)",
+    "mode": "edge_line",
+    "opts": {
+     "box": "(1020, 516, 1062, 578)",
+     "side": "right",
+     "lgap": "18"
+    },
+    "info": {}
+   },
+   {
+    "job": "s2",
+    "note": "#38 MB1 sconce west: the light bite in its shadow under the disc smoothed out",
+    "mode": "shadow_smooth",
+    "opts": {
+     "box": "(1028, 574, 1066, 604)",
+     "sig": "5"
+    },
+    "info": {}
+   }
+  ],
+  "boy.warm-modern": [
+   {
+    "job": "b1",
+    "note": "#4 boy pillowcase: the rectangle of shadowed wall carried in its alpha under the sill cut along the cushion edge",
+    "mode": "left_cut",
+    "opts": {
+     "pts": "[(740, 501.5), (800, 515.5), (836, 523.5), (858, 519), (878, 508.5)]"
+    },
+    "info": {}
+   },
+   {
+    "job": "b2",
+    "note": "#4 boy: the pillowcase shadow on the wall continued from its old cut (x 486) to the new cushion edge, luminance only (the light block out)",
+    "mode": "shadow_extend",
+    "opts": {
+     "box": "(470, 818, 540, 890)"
+    },
+    "info": {}
+   },
+   {
+    "job": "b3",
+    "note": "#4 boy pillowcase 1: the left flap strip (edge to piping) smoothed along the edge (teeth out)",
+    "mode": "edge_strip_smooth",
+    "opts": {
+     "y0": "716",
+     "y1": "842"
+    },
+    "info": {}
+   },
+   {
+    "job": "b4",
+    "note": "#4 boy pillowcase 2: the shadowed-wall rectangle under the sill cut along the cushion edge",
+    "mode": "left_cut",
+    "opts": {
+     "pts": "[(740, 501.5), (800, 515.5), (836, 523.5), (858, 519), (878, 506.5)]"
+    },
+    "info": {}
+   },
+   {
+    "job": "b5",
+    "note": "#4 boy pillowcase 2: its shadow continued to the new edge",
+    "mode": "shadow_extend",
+    "opts": {
+     "box": "(470, 818, 540, 890)",
+     "pos": "2"
+    },
+    "info": {}
+   },
+   {
+    "job": "b6",
+    "note": "#4 boy pillowcase 2: the flap strip smoothed along the edge",
+    "mode": "edge_strip_smooth",
+    "opts": {
+     "pos": "2"
+    },
+    "info": {}
+   }
+  ],
+  "dining.japandi": [
+   {
+    "job": "v2",
+    "note": "B-15+ D1-J vase 2: the stair-stepped left silhouette re-cut as a smooth line",
+    "mode": "edge_line",
+    "opts": {
+     "box": "(838, 655, 890, 888)",
+     "side": "left",
+     "lgap": "14"
+    },
+    "info": {}
+   },
+   {
+    "job": "v3",
+    "note": "B-15+ D1-J vase 3: the stair-stepped left silhouette re-cut as a smooth line",
+    "mode": "edge_line",
+    "opts": {
+     "box": "(838, 660, 900, 888)",
+     "side": "left",
+     "lgap": "14"
+    },
+    "info": {}
+   },
+   {
+    "job": "v4",
+    "note": "B-15+ D1-J vase 3: the light square of table carried in the alpha left of the base cut",
+    "mode": "strip_bg",
+    "opts": {
+     "w": "10",
+     "ratio": "1.0",
+     "mindE": "10"
+    },
+    "info": {}
+   }
+  ]
+ },
+ "truths_new": [
+  "assets/renders/living-room/japandi/m0j-2026-12-03/default-frame-m0j-internal-fix1-fb94c.png",
+  "assets/renders/living-room/mediterranean/m0med-2026-12-05/default-frame-m0med-internal-fix4-fb94c.png",
+  "assets/renders/living-room/modern-country/m0mc-2026-12-05/default-frame-m0mc-internal-fix1-fb94c.png",
+  "assets/renders/boy/warm-modern/stage1-2026-11-24/K-boy-defaults-fb16-frame-fb94c.png"
+ ]
+}
