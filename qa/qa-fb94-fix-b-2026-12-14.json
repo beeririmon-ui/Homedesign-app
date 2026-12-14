@@ -1,0 +1,1818 @@
+{
+ "id": "qa-fb94-fix-b-2026-12-14",
+ "date": "2026-12-14",
+ "scope": "FB94 part 2: 17 edge fixes + #47, 9 new manifests (status/fb94-fix-b-2026-12-14.md)",
+ "verdict": "partial pass: 14 of 18 pass (3 with low residue), 3 fail medium (#4, #21, #26), #47 low",
+ "findings": [
+  {
+   "id": "0",
+   "frame": "girl.warm-modern",
+   "slot": "pen-cup",
+   "options": [
+    1,
+    2
+   ],
+   "defect_gone": true,
+   "new_defect": null,
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  },
+  {
+   "id": "2",
+   "frame": "girl.warm-modern",
+   "slot": "cushions",
+   "options": [
+    1
+   ],
+   "defect_gone": true,
+   "new_defect": "right corner: stripe fill with stepped edge + small grey dot, x3-x5 only",
+   "result": "pass",
+   "severity": "low",
+   "owner": "render-agent"
+  },
+  {
+   "id": "3",
+   "frame": "girl.warm-modern",
+   "slot": "pillowcase+sill",
+   "options": [
+    1
+   ],
+   "defect_gone": true,
+   "new_defect": "faint dash ghosts at x3 only",
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  },
+  {
+   "id": "4",
+   "frame": "boy.warm-modern",
+   "slot": "pillowcase+sill",
+   "options": [
+    1,
+    2
+   ],
+   "defect_gone": true,
+   "new_defect": "light block + dark rectangle on wall under the sill left of the pillow (~x455-505,y808-830 @2720), sawtooth on the pillow left edge by the frame; visible x2, faint x1",
+   "result": "fail",
+   "severity": "medium",
+   "owner": "render-agent"
+  },
+  {
+   "id": "7",
+   "frame": "bath-b1.warm-modern",
+   "slot": "shower-dispensers",
+   "options": [
+    2
+   ],
+   "defect_gone": true,
+   "new_defect": null,
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  },
+  {
+   "id": "8",
+   "frame": "bath.warm-modern",
+   "slot": "shower-dispensers",
+   "options": [
+    2
+   ],
+   "defect_gone": true,
+   "new_defect": null,
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  },
+  {
+   "id": "23",
+   "frame": "dining.warm-modern (D1-WM)",
+   "slot": "centerpiece-vase",
+   "options": [
+    3
+   ],
+   "defect_gone": true,
+   "new_defect": null,
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  },
+  {
+   "id": "26",
+   "frame": "dining.warm-modern (D1-WM)",
+   "slot": "curtains",
+   "options": [
+    1
+   ],
+   "defect_gone": "partial",
+   "new_defect": "white vertical comb along the table back edge right of the chair + vertical step at the extension edge; blobs above the seat remain; visible x2",
+   "result": "fail",
+   "severity": "medium",
+   "owner": "render-agent"
+  },
+  {
+   "id": "21",
+   "frame": "dining.warm-modern (D1-WM)",
+   "slot": "table-runner under trays",
+   "options": [
+    1
+   ],
+   "defect_gone": true,
+   "new_defect": "flat textureless block under the right tray with a vertical right edge, two dark specks, trays lose contact shadow; visible x2, faint x1",
+   "result": "fail",
+   "severity": "medium",
+   "owner": "render-agent"
+  },
+  {
+   "id": "47",
+   "frame": "work.warm-modern",
+   "slot": "desk-tray",
+   "options": [
+    1
+   ],
+   "defect_gone": false,
+   "new_defect": "not fixed; stepped rim and light dots only at x3-x4, no smear at x2",
+   "result": "low",
+   "severity": "low",
+   "owner": "render-agent"
+  },
+  {
+   "id": "48",
+   "frame": "work.warm-modern",
+   "slot": "desk-organizer",
+   "options": [
+    1
+   ],
+   "defect_gone": true,
+   "new_defect": null,
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  },
+  {
+   "id": "10",
+   "frame": "dining-d2.japandi",
+   "slot": "cutting-boards",
+   "options": [
+    1
+   ],
+   "defect_gone": true,
+   "new_defect": null,
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  },
+  {
+   "id": "11",
+   "frame": "dining-d2.nordic",
+   "slot": "canisters",
+   "options": [
+    1
+   ],
+   "defect_gone": true,
+   "new_defect": "small light wedge at the base between canister 1 and 2, grey speck, no contact shadow; x3",
+   "result": "pass",
+   "severity": "low",
+   "owner": "render-agent"
+  },
+  {
+   "id": "B-14",
+   "frame": "dining.japandi (D1-J)",
+   "slot": "candle-holders",
+   "options": [
+    1
+   ],
+   "defect_gone": true,
+   "new_defect": "none (candle double edge = known var2)",
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  },
+  {
+   "id": "B-15",
+   "frame": "dining.japandi (D1-J)",
+   "slot": "centerpiece-vase",
+   "options": [
+    1,
+    2,
+    3
+   ],
+   "defect_gone": true,
+   "new_defect": null,
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  },
+  {
+   "id": "B-15+",
+   "frame": "dining.japandi (D1-J)",
+   "slot": "centerpiece-vase",
+   "options": [
+    2,
+    3
+   ],
+   "defect_gone": null,
+   "new_defect": "existing, not from this round: stepped left silhouette, light square left of the base, white step at vase 3 base; visible x2; already on the site, does not block the switch",
+   "result": "existing",
+   "severity": "medium",
+   "owner": "render-agent"
+  },
+  {
+   "id": "B-16",
+   "frame": "dining.japandi (D1-J)",
+   "slot": "cutting-boards",
+   "options": [
+    1
+   ],
+   "defect_gone": true,
+   "new_defect": "dark nub above the hole (alpha bump unmasked by the repaint), dotted dark contour on the handle; x3+, nub barely x2",
+   "result": "pass",
+   "severity": "low",
+   "owner": "render-agent"
+  },
+  {
+   "id": "B-17",
+   "frame": "dining.japandi (D1-J)",
+   "slot": "bowl, bowl-pears",
+   "options": [
+    1
+   ],
+   "defect_gone": true,
+   "new_defect": null,
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  },
+  {
+   "id": "B-18",
+   "frame": "dining.japandi (D1-J)",
+   "slot": "dining-pendant",
+   "options": [
+    1
+   ],
+   "defect_gone": true,
+   "new_defect": null,
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  },
+  {
+   "id": "D1J-plate",
+   "frame": "dining.japandi (D1-J)",
+   "slot": "base rectangle 310-1318 x 622-1016",
+   "options": null,
+   "defect_gone": null,
+   "new_defect": "no seam at the rectangle borders (mean step 0.0-1.5)",
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  }
+ ],
+ "source_outside_area": {
+  "boy.warm-modern": {
+   "combos": 2,
+   "changed_px": 20883,
+   "outside_area_px": 0,
+   "max_change": 203
+  },
+  "dining.warm-modern": {
+   "combos": 3,
+   "changed_px": 26569,
+   "outside_area_px": 0,
+   "max_change": 175
+  },
+  "dining.japandi": {
+   "combos": 3,
+   "changed_px": 851165,
+   "outside_area_px": 0,
+   "max_change": 217
+  },
+  "girl.warm-modern": {
+   "combos": 2,
+   "changed_px": 20076,
+   "outside_area_px": 0,
+   "max_change": 147
+  },
+  "bath-b1.warm-modern": {
+   "combos": 2,
+   "changed_px": 2471,
+   "outside_area_px": 0,
+   "max_change": 45
+  },
+  "bath.warm-modern": {
+   "combos": 2,
+   "changed_px": 2711,
+   "outside_area_px": 0,
+   "max_change": 44
+  },
+  "work.warm-modern": {
+   "combos": 2,
+   "changed_px": 5754,
+   "outside_area_px": 0,
+   "max_change": 44
+  },
+  "dining-d2.nordic": {
+   "combos": 1,
+   "changed_px": 4368,
+   "outside_area_px": 0,
+   "max_change": 189
+  },
+  "dining-d2.japandi": {
+   "combos": 1,
+   "changed_px": 12260,
+   "outside_area_px": 0,
+   "max_change": 85
+  }
+ },
+ "engine_outside": {
+  "girl.warm-modern": {
+   "inside_max": 116,
+   "outside_px": 451319,
+   "outside_max": 15,
+   "outside_p999": 4.0,
+   "outside_over4": 4091,
+   "outside_over8": 85,
+   "outside_mean_on_changed": 1.59,
+   "clusters_over8": [
+    {
+     "box": [
+      1076,
+      1518,
+      1091,
+      1530
+     ],
+     "px_over8": 1,
+     "max": 15
+    },
+    {
+     "box": [
+      973,
+      943,
+      1115,
+      1005
+     ],
+     "px_over8": 27,
+     "max": 14
+    },
+    {
+     "box": [
+      857,
+      950,
+      920,
+      996
+     ],
+     "px_over8": 16,
+     "max": 13
+    },
+    {
+     "box": [
+      910,
+      949,
+      971,
+      997
+     ],
+     "px_over8": 12,
+     "max": 11
+    },
+    {
+     "box": [
+      833,
+      973,
+      849,
+      991
+     ],
+     "px_over8": 2,
+     "max": 11
+    },
+    {
+     "box": [
+      759,
+      991,
+      774,
+      1006
+     ],
+     "px_over8": 1,
+     "max": 11
+    },
+    {
+     "box": [
+      2312,
+      1237,
+      2327,
+      1252
+     ],
+     "px_over8": 1,
+     "max": 11
+    },
+    {
+     "box": [
+      2645,
+      1330,
+      2660,
+      1345
+     ],
+     "px_over8": 1,
+     "max": 11
+    },
+    {
+     "box": [
+      807,
+      967,
+      831,
+      985
+     ],
+     "px_over8": 2,
+     "max": 10
+    },
+    {
+     "box": [
+      1035,
+      969,
+      1062,
+      988
+     ],
+     "px_over8": 5,
+     "max": 10
+    },
+    {
+     "box": [
+      1791,
+      979,
+      1807,
+      1005
+     ],
+     "px_over8": 2,
+     "max": 10
+    },
+    {
+     "box": [
+      2238,
+      1266,
+      2253,
+      1281
+     ],
+     "px_over8": 1,
+     "max": 10
+    }
+   ]
+  },
+  "boy.warm-modern": {
+   "inside_max": 191,
+   "outside_px": 469030,
+   "outside_max": 12,
+   "outside_p999": 4.0,
+   "outside_over4": 3220,
+   "outside_over8": 32,
+   "outside_mean_on_changed": 1.61,
+   "clusters_over8": [
+    {
+     "box": [
+      92,
+      811,
+      114,
+      827
+     ],
+     "px_over8": 3,
+     "max": 12
+    },
+    {
+     "box": [
+      353,
+      793,
+      393,
+      815
+     ],
+     "px_over8": 5,
+     "max": 11
+    },
+    {
+     "box": [
+      250,
+      801,
+      295,
+      826
+     ],
+     "px_over8": 7,
+     "max": 11
+    },
+    {
+     "box": [
+      865,
+      1133,
+      883,
+      1150
+     ],
+     "px_over8": 2,
+     "max": 10
+    },
+    {
+     "box": [
+      509,
+      1441,
+      524,
+      1456
+     ],
+     "px_over8": 1,
+     "max": 10
+    },
+    {
+     "box": [
+      142,
+      807,
+      170,
+      827
+     ],
+     "px_over8": 5,
+     "max": 9
+    },
+    {
+     "box": [
+      179,
+      807,
+      199,
+      829
+     ],
+     "px_over8": 4,
+     "max": 9
+    },
+    {
+     "box": [
+      302,
+      807,
+      325,
+      823
+     ],
+     "px_over8": 2,
+     "max": 9
+    },
+    {
+     "box": [
+      837,
+      1061,
+      852,
+      1076
+     ],
+     "px_over8": 1,
+     "max": 9
+    },
+    {
+     "box": [
+      812,
+      1079,
+      827,
+      1094
+     ],
+     "px_over8": 1,
+     "max": 9
+    },
+    {
+     "box": [
+      839,
+      1081,
+      854,
+      1096
+     ],
+     "px_over8": 1,
+     "max": 9
+    }
+   ]
+  },
+  "bath-b1.warm-modern": {
+   "inside_max": 9,
+   "outside_px": 14805,
+   "outside_max": 10,
+   "outside_p999": 2.0,
+   "outside_over4": 223,
+   "outside_over8": 5,
+   "outside_mean_on_changed": 1.78,
+   "clusters_over8": [
+    {
+     "box": [
+      2085,
+      708,
+      2100,
+      723
+     ],
+     "px_over8": 1,
+     "max": 10
+    },
+    {
+     "box": [
+      2115,
+      716,
+      2137,
+      746
+     ],
+     "px_over8": 2,
+     "max": 9
+    },
+    {
+     "box": [
+      2160,
+      742,
+      2175,
+      757
+     ],
+     "px_over8": 1,
+     "max": 9
+    },
+    {
+     "box": [
+      807,
+      748,
+      822,
+      763
+     ],
+     "px_over8": 1,
+     "max": 9
+    }
+   ]
+  },
+  "bath.warm-modern": {
+   "inside_max": 0,
+   "outside_px": 0,
+   "outside_max": 0,
+   "outside_p999": 0.0,
+   "outside_over4": 0,
+   "outside_over8": 0,
+   "outside_mean_on_changed": 0,
+   "clusters_over8": []
+  },
+  "dining.warm-modern": {
+   "inside_max": 134,
+   "outside_px": 1128,
+   "outside_max": 7,
+   "outside_p999": 0.0,
+   "outside_over4": 12,
+   "outside_over8": 0,
+   "outside_mean_on_changed": 1.69,
+   "clusters_over8": []
+  },
+  "dining.japandi": {
+   "inside_max": 216,
+   "outside_px": 929477,
+   "outside_max": 9,
+   "outside_p999": 5.0,
+   "outside_over4": 4105,
+   "outside_over8": 5,
+   "outside_mean_on_changed": 1.91,
+   "clusters_over8": [
+    {
+     "box": [
+      1554,
+      822,
+      1569,
+      837
+     ],
+     "px_over8": 1,
+     "max": 9
+    },
+    {
+     "box": [
+      1846,
+      1469,
+      1871,
+      1490
+     ],
+     "px_over8": 2,
+     "max": 9
+    },
+    {
+     "box": [
+      2363,
+      1490,
+      2378,
+      1505
+     ],
+     "px_over8": 1,
+     "max": 9
+    },
+    {
+     "box": [
+      2295,
+      1500,
+      2310,
+      1515
+     ],
+     "px_over8": 1,
+     "max": 9
+    }
+   ]
+  },
+  "dining-d2.japandi": {
+   "inside_max": 81,
+   "outside_px": 107194,
+   "outside_max": 4,
+   "outside_p999": 3.0,
+   "outside_over4": 0,
+   "outside_over8": 0,
+   "outside_mean_on_changed": 1.9,
+   "clusters_over8": []
+  },
+  "dining-d2.nordic": {
+   "inside_max": 187,
+   "outside_px": 435699,
+   "outside_max": 9,
+   "outside_p999": 5.0,
+   "outside_over4": 4829,
+   "outside_over8": 4,
+   "outside_mean_on_changed": 1.8,
+   "clusters_over8": [
+    {
+     "box": [
+      1521,
+      1165,
+      1536,
+      1180
+     ],
+     "px_over8": 1,
+     "max": 9
+    },
+    {
+     "box": [
+      1174,
+      1263,
+      1189,
+      1278
+     ],
+     "px_over8": 1,
+     "max": 9
+    },
+    {
+     "box": [
+      375,
+      1447,
+      390,
+      1462
+     ],
+     "px_over8": 1,
+     "max": 9
+    },
+    {
+     "box": [
+      423,
+      1474,
+      438,
+      1489
+     ],
+     "px_over8": 1,
+     "max": 9
+    }
+   ]
+  },
+  "work.warm-modern": {
+   "inside_max": 67,
+   "outside_px": 21929,
+   "outside_max": 9,
+   "outside_p999": 2.0,
+   "outside_over4": 330,
+   "outside_over8": 1,
+   "outside_mean_on_changed": 1.78,
+   "clusters_over8": [
+    {
+     "box": [
+      1484,
+      298,
+      1499,
+      313
+     ],
+     "px_over8": 1,
+     "max": 9
+    }
+   ]
+  }
+ },
+ "ring": [
+  {
+   "frame": "girl.warm-modern",
+   "slot": "pen-cup",
+   "pos": {},
+   "before": {
+    "light_run": 62,
+    "dark_run": 38,
+    "fringe_run": 89,
+    "band_light_run": 65,
+    "band_dark_run": 16,
+    "contam": 7.2,
+    "patch_big": 0,
+    "min_shadow": 0.549
+   },
+   "after": {
+    "light_run": 62,
+    "dark_run": 38,
+    "fringe_run": 89,
+    "band_light_run": 13,
+    "band_dark_run": 24,
+    "contam": 7.2,
+    "patch_big": 0,
+    "min_shadow": 0.592
+   }
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "pen-cup",
+   "pos": {
+    "pen-cup": 2
+   },
+   "before": {
+    "light_run": 63,
+    "dark_run": 151,
+    "fringe_run": 92,
+    "band_light_run": 52,
+    "band_dark_run": 15,
+    "contam": 10.0,
+    "patch_big": 82,
+    "min_shadow": 0.549
+   },
+   "after": {
+    "light_run": 63,
+    "dark_run": 151,
+    "fringe_run": 92,
+    "band_light_run": 12,
+    "band_dark_run": 24,
+    "contam": 10.0,
+    "patch_big": 82,
+    "min_shadow": 0.592
+   }
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "cushions",
+   "pos": {},
+   "before": {
+    "light_run": 5,
+    "dark_run": 23,
+    "fringe_run": 1,
+    "band_light_run": 6,
+    "band_dark_run": 161,
+    "contam": 2.6,
+    "patch_big": 2131,
+    "min_shadow": 0.608
+   },
+   "after": {
+    "light_run": 5,
+    "dark_run": 5,
+    "fringe_run": 1,
+    "band_light_run": 6,
+    "band_dark_run": 161,
+    "contam": 2.5,
+    "patch_big": 2098,
+    "min_shadow": 0.608
+   }
+  },
+  {
+   "frame": "girl.warm-modern",
+   "slot": "pillowcase",
+   "pos": {},
+   "before": {
+    "light_run": 12,
+    "dark_run": 45,
+    "fringe_run": 1,
+    "band_light_run": 93,
+    "band_dark_run": 376,
+    "contam": 1.7,
+    "patch_big": 2091,
+    "min_shadow": 0.914
+   },
+   "after": {
+    "light_run": 10,
+    "dark_run": 35,
+    "fringe_run": 1,
+    "band_light_run": 93,
+    "band_dark_run": 322,
+    "contam": 1.3,
+    "patch_big": 2091,
+    "min_shadow": 0.914
+   }
+  },
+  {
+   "frame": "boy.warm-modern",
+   "slot": "pillowcase",
+   "pos": {},
+   "before": {
+    "light_run": 20,
+    "dark_run": 77,
+    "fringe_run": 2,
+    "band_light_run": 66,
+    "band_dark_run": 119,
+    "contam": 1.4,
+    "patch_big": 8024,
+    "min_shadow": 0.89
+   },
+   "after": {
+    "light_run": 18,
+    "dark_run": 27,
+    "fringe_run": 1,
+    "band_light_run": 60,
+    "band_dark_run": 80,
+    "contam": 0.8,
+    "patch_big": 8024,
+    "min_shadow": 0.89
+   }
+  },
+  {
+   "frame": "boy.warm-modern",
+   "slot": "pillowcase",
+   "pos": {
+    "pillowcase": 2
+   },
+   "before": {
+    "light_run": 18,
+    "dark_run": 104,
+    "fringe_run": 33,
+    "band_light_run": 66,
+    "band_dark_run": 109,
+    "contam": 1.0,
+    "patch_big": 1806,
+    "min_shadow": 0.89
+   },
+   "after": {
+    "light_run": 9,
+    "dark_run": 27,
+    "fringe_run": 2,
+    "band_light_run": 60,
+    "band_dark_run": 80,
+    "contam": 0.6,
+    "patch_big": 1806,
+    "min_shadow": 0.89
+   }
+  },
+  {
+   "frame": "bath-b1.warm-modern",
+   "slot": "shower-dispensers",
+   "pos": {
+    "shower-dispensers": 2
+   },
+   "before": {
+    "light_run": 18,
+    "dark_run": 39,
+    "fringe_run": 26,
+    "band_light_run": 72,
+    "band_dark_run": 18,
+    "contam": 0.0,
+    "patch_big": 45,
+    "min_shadow": 0.671
+   },
+   "after": {
+    "light_run": 18,
+    "dark_run": 39,
+    "fringe_run": 26,
+    "band_light_run": 76,
+    "band_dark_run": 29,
+    "contam": 0.0,
+    "patch_big": 45,
+    "min_shadow": 0.671
+   }
+  },
+  {
+   "frame": "bath.warm-modern",
+   "slot": "shower-dispensers",
+   "pos": {
+    "shower-dispensers": 2
+   },
+   "before": {
+    "light_run": 0,
+    "dark_run": 51,
+    "fringe_run": 25,
+    "band_light_run": 0,
+    "band_dark_run": 127,
+    "contam": 0.0,
+    "patch_big": 0,
+    "min_shadow": 0.682
+   },
+   "after": {
+    "light_run": 0,
+    "dark_run": 51,
+    "fringe_run": 25,
+    "band_light_run": 0,
+    "band_dark_run": 39,
+    "contam": 0.0,
+    "patch_big": 0,
+    "min_shadow": 0.682
+   }
+  },
+  {
+   "frame": "dining.warm-modern",
+   "slot": "centerpiece-vase",
+   "pos": {
+    "centerpiece-vase": 3
+   },
+   "before": {
+    "light_run": 44,
+    "dark_run": 12,
+    "fringe_run": 50,
+    "band_light_run": 13,
+    "band_dark_run": 264,
+    "contam": 9.6,
+    "patch_big": 28,
+    "min_shadow": 0.349
+   },
+   "after": {
+    "light_run": 2,
+    "dark_run": 5,
+    "fringe_run": 3,
+    "band_light_run": 14,
+    "band_dark_run": 259,
+    "contam": 9.1,
+    "patch_big": 28,
+    "min_shadow": 0.349
+   }
+  },
+  {
+   "frame": "dining.warm-modern",
+   "slot": "centerpiece-vase",
+   "pos": {},
+   "before": {
+    "light_run": 493,
+    "dark_run": 101,
+    "fringe_run": 28,
+    "band_light_run": 31,
+    "band_dark_run": 219,
+    "contam": 35.8,
+    "patch_big": 178,
+    "min_shadow": 0.251
+   },
+   "after": {
+    "light_run": 493,
+    "dark_run": 101,
+    "fringe_run": 28,
+    "band_light_run": 31,
+    "band_dark_run": 219,
+    "contam": 35.8,
+    "patch_big": 178,
+    "min_shadow": 0.251
+   }
+  },
+  {
+   "frame": "dining.warm-modern",
+   "slot": "table-runner",
+   "pos": {},
+   "before": {
+    "light_run": 29,
+    "dark_run": 38,
+    "fringe_run": 5,
+    "band_light_run": 239,
+    "band_dark_run": 111,
+    "contam": 1.2,
+    "patch_big": 377,
+    "min_shadow": 0.251
+   },
+   "after": {
+    "light_run": 36,
+    "dark_run": 22,
+    "fringe_run": 5,
+    "band_light_run": 239,
+    "band_dark_run": 111,
+    "contam": 0.8,
+    "patch_big": 377,
+    "min_shadow": 0.251
+   }
+  },
+  {
+   "frame": "dining.warm-modern",
+   "slot": "candle-holders",
+   "pos": {},
+   "before": {
+    "light_run": 7,
+    "dark_run": 20,
+    "fringe_run": 11,
+    "band_light_run": 56,
+    "band_dark_run": 234,
+    "contam": 2.2,
+    "patch_big": 325,
+    "min_shadow": 0.376
+   },
+   "after": {
+    "light_run": 9,
+    "dark_run": 20,
+    "fringe_run": 10,
+    "band_light_run": 56,
+    "band_dark_run": 217,
+    "contam": 2.2,
+    "patch_big": 325,
+    "min_shadow": 0.376
+   }
+  },
+  {
+   "frame": "dining.warm-modern",
+   "slot": "curtains",
+   "pos": {},
+   "before": {
+    "light_run": 0,
+    "dark_run": 4635,
+    "fringe_run": 5047,
+    "band_light_run": 1485,
+    "band_dark_run": 353,
+    "contam": 14.9,
+    "patch_big": 336,
+    "min_shadow": 1.0
+   },
+   "after": {
+    "light_run": 0,
+    "dark_run": 4635,
+    "fringe_run": 5047,
+    "band_light_run": 1485,
+    "band_dark_run": 353,
+    "contam": 14.9,
+    "patch_big": 336,
+    "min_shadow": 1.0
+   }
+  },
+  {
+   "frame": "dining.japandi",
+   "slot": "cutting-boards",
+   "pos": {},
+   "before": {
+    "light_run": 1,
+    "dark_run": 52,
+    "fringe_run": 32,
+    "band_light_run": 50,
+    "band_dark_run": 192,
+    "contam": 8.7,
+    "patch_big": 0,
+    "min_shadow": 0.481
+   },
+   "after": {
+    "light_run": 0,
+    "dark_run": 1,
+    "fringe_run": 0,
+    "band_light_run": 52,
+    "band_dark_run": 192,
+    "contam": 1.8,
+    "patch_big": 0,
+    "min_shadow": 0.481
+   }
+  },
+  {
+   "frame": "dining.japandi",
+   "slot": "dining-pendant",
+   "pos": {},
+   "before": {
+    "light_run": 25,
+    "dark_run": 3,
+    "fringe_run": 17,
+    "band_light_run": 712,
+    "band_dark_run": 38,
+    "contam": 2.8,
+    "patch_big": 1681,
+    "min_shadow": 0.984
+   },
+   "after": {
+    "light_run": 25,
+    "dark_run": 3,
+    "fringe_run": 17,
+    "band_light_run": 712,
+    "band_dark_run": 0,
+    "contam": 2.8,
+    "patch_big": 34,
+    "min_shadow": 0.984
+   }
+  },
+  {
+   "frame": "dining.japandi",
+   "slot": "centerpiece-vase",
+   "pos": {},
+   "before": {
+    "light_run": 20,
+    "dark_run": 0,
+    "fringe_run": 1,
+    "band_light_run": 96,
+    "band_dark_run": 15,
+    "contam": 2.7,
+    "patch_big": 1254,
+    "min_shadow": 0.939
+   },
+   "after": {
+    "light_run": 20,
+    "dark_run": 0,
+    "fringe_run": 0,
+    "band_light_run": 94,
+    "band_dark_run": 15,
+    "contam": 2.7,
+    "patch_big": 558,
+    "min_shadow": 0.939
+   }
+  },
+  {
+   "frame": "dining.japandi",
+   "slot": "centerpiece-vase",
+   "pos": {
+    "centerpiece-vase": 2
+   },
+   "before": {
+    "light_run": 13,
+    "dark_run": 39,
+    "fringe_run": 0,
+    "band_light_run": 39,
+    "band_dark_run": 109,
+    "contam": 4.4,
+    "patch_big": 248,
+    "min_shadow": 0.92
+   },
+   "after": {
+    "light_run": 13,
+    "dark_run": 39,
+    "fringe_run": 0,
+    "band_light_run": 18,
+    "band_dark_run": 109,
+    "contam": 4.6,
+    "patch_big": 180,
+    "min_shadow": 0.92
+   }
+  },
+  {
+   "frame": "dining.japandi",
+   "slot": "centerpiece-vase",
+   "pos": {
+    "centerpiece-vase": 3
+   },
+   "before": {
+    "light_run": 62,
+    "dark_run": 21,
+    "fringe_run": 5,
+    "band_light_run": 179,
+    "band_dark_run": 86,
+    "contam": 1.3,
+    "patch_big": 456,
+    "min_shadow": 0.92
+   },
+   "after": {
+    "light_run": 63,
+    "dark_run": 21,
+    "fringe_run": 6,
+    "band_light_run": 127,
+    "band_dark_run": 86,
+    "contam": 1.3,
+    "patch_big": 377,
+    "min_shadow": 0.92
+   }
+  },
+  {
+   "frame": "dining.japandi",
+   "slot": "candle-holders",
+   "pos": {},
+   "before": {
+    "light_run": 11,
+    "dark_run": 7,
+    "fringe_run": 11,
+    "band_light_run": 16,
+    "band_dark_run": 104,
+    "contam": 4.0,
+    "patch_big": 0,
+    "min_shadow": 0.703
+   },
+   "after": {
+    "light_run": 12,
+    "dark_run": 7,
+    "fringe_run": 10,
+    "band_light_run": 27,
+    "band_dark_run": 104,
+    "contam": 4.0,
+    "patch_big": 0,
+    "min_shadow": 0.703
+   }
+  },
+  {
+   "frame": "dining.japandi",
+   "slot": "bowl-pears",
+   "pos": {},
+   "before": {
+    "light_run": 17,
+    "dark_run": 5,
+    "fringe_run": 0,
+    "band_light_run": 44,
+    "band_dark_run": 39,
+    "contam": 3.0,
+    "patch_big": 0,
+    "min_shadow": 0.382
+   },
+   "after": {
+    "light_run": 18,
+    "dark_run": 5,
+    "fringe_run": 0,
+    "band_light_run": 43,
+    "band_dark_run": 39,
+    "contam": 3.0,
+    "patch_big": 0,
+    "min_shadow": 0.382
+   }
+  },
+  {
+   "frame": "dining.japandi",
+   "slot": "table-runner",
+   "pos": {},
+   "before": {
+    "light_run": 23,
+    "dark_run": 217,
+    "fringe_run": 3,
+    "band_light_run": 51,
+    "band_dark_run": 186,
+    "contam": 5.8,
+    "patch_big": 275,
+    "min_shadow": 0.537
+   },
+   "after": {
+    "light_run": 5,
+    "dark_run": 119,
+    "fringe_run": 0,
+    "band_light_run": 21,
+    "band_dark_run": 16,
+    "contam": 6.8,
+    "patch_big": 269,
+    "min_shadow": 0.918
+   }
+  },
+  {
+   "frame": "dining-d2.japandi",
+   "slot": "cutting-boards",
+   "pos": {},
+   "before": {
+    "light_run": 2,
+    "dark_run": 27,
+    "fringe_run": 27,
+    "band_light_run": 2,
+    "band_dark_run": 253,
+    "contam": 2.0,
+    "patch_big": 0,
+    "min_shadow": 0.478
+   },
+   "after": {
+    "light_run": 0,
+    "dark_run": 27,
+    "fringe_run": 27,
+    "band_light_run": 0,
+    "band_dark_run": 218,
+    "contam": 2.0,
+    "patch_big": 0,
+    "min_shadow": 0.851
+   }
+  },
+  {
+   "frame": "dining-d2.nordic",
+   "slot": "canisters",
+   "pos": {},
+   "before": {
+    "light_run": 30,
+    "dark_run": 13,
+    "fringe_run": 8,
+    "band_light_run": 95,
+    "band_dark_run": 7,
+    "contam": 1.6,
+    "patch_big": 0,
+    "min_shadow": 1.0
+   },
+   "after": {
+    "light_run": 30,
+    "dark_run": 0,
+    "fringe_run": 13,
+    "band_light_run": 19,
+    "band_dark_run": 329,
+    "contam": 1.6,
+    "patch_big": 0,
+    "min_shadow": 1.0
+   }
+  },
+  {
+   "frame": "work.warm-modern",
+   "slot": "desk-organizer",
+   "pos": {},
+   "before": {
+    "light_run": 0,
+    "dark_run": 44,
+    "fringe_run": 12,
+    "band_light_run": 47,
+    "band_dark_run": 13,
+    "contam": 1.1,
+    "patch_big": 44,
+    "min_shadow": 0.796
+   },
+   "after": {
+    "light_run": 0,
+    "dark_run": 39,
+    "fringe_run": 12,
+    "band_light_run": 49,
+    "band_dark_run": 14,
+    "contam": 1.1,
+    "patch_big": 44,
+    "min_shadow": 0.859
+   }
+  },
+  {
+   "frame": "work.warm-modern",
+   "slot": "desk-tray",
+   "pos": {},
+   "before": {
+    "light_run": 0,
+    "dark_run": 0,
+    "fringe_run": 0,
+    "band_light_run": 35,
+    "band_dark_run": 57,
+    "contam": 1.2,
+    "patch_big": 0,
+    "min_shadow": 0.839
+   },
+   "after": {
+    "light_run": 0,
+    "dark_run": 0,
+    "fringe_run": 0,
+    "band_light_run": 36,
+    "band_dark_run": 57,
+    "contam": 1.2,
+    "patch_big": 0,
+    "min_shadow": 0.839
+   }
+  }
+ ],
+ "shadows": {
+  "luminance_only": true,
+  "files": {
+   "boy.warm-modern": {},
+   "dining.warm-modern": {},
+   "dining.japandi": {
+    "shadows/D1/fixed-furniture/fixed-furniture-dj-table-chairs-bench-fix1.png": {
+     "px": 49193,
+     "bbox": [
+      317,
+      676,
+      1313,
+      1012
+     ],
+     "chroma_max": 144,
+     "min": 38,
+     "min_old": 38,
+     "border_min": 71,
+     "brighter_than_old_px": 48296,
+     "darker_than_old_px": 0
+    },
+    "shadows/D1/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-fix2.png": {
+     "px": 12295,
+     "bbox": [
+      328,
+      834,
+      1291,
+      983
+     ],
+     "chroma_max": 0,
+     "min": 234,
+     "min_old": 137,
+     "border_min": 255,
+     "brighter_than_old_px": 12295,
+     "darker_than_old_px": 0
+    }
+   },
+   "girl.warm-modern": {
+    "shadows/pen-cup/desk-organizer-cj-walnut-beech-square-pen-cup-8x11-beech.png": {
+     "px": 3018,
+     "bbox": [
+      2282,
+      775,
+      2391,
+      900
+     ],
+     "chroma_max": 0,
+     "min": 151,
+     "min_old": 140,
+     "border_min": 255,
+     "brighter_than_old_px": 2967,
+     "darker_than_old_px": 51
+    },
+    "shadows/pen-cup/pen-cup-cj-walnut-beech-square-pen-cup-8x11-walnut.png": {
+     "px": 3018,
+     "bbox": [
+      2282,
+      775,
+      2391,
+      900
+     ],
+     "chroma_max": 0,
+     "min": 151,
+     "min_old": 140,
+     "border_min": 255,
+     "brighter_than_old_px": 2967,
+     "darker_than_old_px": 51
+    }
+   },
+   "bath-b1.warm-modern": {
+    "shadows/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.png": {
+     "px": 2472,
+     "bbox": [
+      2074,
+      667,
+      2198,
+      770
+     ],
+     "chroma_max": 0,
+     "min": 171,
+     "min_old": 171,
+     "border_min": 255,
+     "brighter_than_old_px": 573,
+     "darker_than_old_px": 1899
+    }
+   },
+   "bath.warm-modern": {
+    "shadows/shower-dispensers/shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3.png": {
+     "px": 2716,
+     "bbox": [
+      957,
+      673,
+      1077,
+      767
+     ],
+     "chroma_max": 0,
+     "min": 174,
+     "min_old": 174,
+     "border_min": 255,
+     "brighter_than_old_px": 835,
+     "darker_than_old_px": 1881
+    }
+   },
+   "work.warm-modern": {
+    "shadows/desk-organizer/desk-organizer-cj-cave-stone-pen-cup-8x11-cream-yellow.png": {
+     "px": 3240,
+     "bbox": [
+      1088,
+      775,
+      1157,
+      891
+     ],
+     "chroma_max": 0,
+     "min": 219,
+     "min_old": 203,
+     "border_min": 255,
+     "brighter_than_old_px": 3036,
+     "darker_than_old_px": 204
+    }
+   },
+   "dining-d2.nordic": {},
+   "dining-d2.japandi": {
+    "shadows/D2/cutting-boards/cutting-boards-cj-black-walnut-paddle-pair-39-34-fix3.png": {
+     "px": 12403,
+     "bbox": [
+      761,
+      531,
+      952,
+      758
+     ],
+     "chroma_max": 0,
+     "min": 217,
+     "min_old": 108,
+     "border_min": 255,
+     "brighter_than_old_px": 11156,
+     "darker_than_old_px": 1086
+    }
+   }
+  },
+  "note": "D1-J fixed-furniture shadow is split_dj colour-ratio shadow (chroma 144 before and after); the change only brightens it"
+ },
+ "boy_fb16": {
+  "approved": {
+   "mean": 1.32,
+   "p99": 10.0,
+   "over8": 0.01468
+  },
+  "p1": {
+   "mean": 1.32,
+   "p99": 10.0,
+   "over8": 0.01468
+  },
+  "new": {
+   "mean": 1.374,
+   "p99": 12.0,
+   "over8": 0.01653
+  },
+  "changed_px": 6879,
+  "bbox": [
+   240,
+   477,
+   542,
+   686
+  ],
+  "judgement": "window change correct (approved truth bakes in the ghost glass block and dashes); new truth justified only after the new under-sill block (#4) is fixed; candidate truth (approved + changed area only) gives mean 1.317, p99 10"
+ },
+ "d1j_empty_plate": {
+  "torn_chair_back": false,
+  "note": "plate-D1J-unlit-fix1.png == plate-D1J-unlit.png within 3 levels, chair back intact; the tear was only in the lit plate-D1J-fix1.png; nothing visible during the glow; no new unlit plate needed"
+ },
+ "truths": {
+  "dining-d2.nordic": {
+   "prev": "default-frame-d2n-fix3-fb94.png",
+   "new": "default-frame-d2n-fix3-fb94b.png",
+   "px": 2287,
+   "outside_px": 0,
+   "outside_max": 0
+  },
+  "dining-d2.japandi": {
+   "prev": "default-frame-d2j-fix3-fb94.png",
+   "new": "default-frame-d2j-fix3-fb94b.png",
+   "px": 6564,
+   "outside_px": 4,
+   "outside_max": 14
+  },
+  "dining.japandi": {
+   "prev": "default-frame-d1j-fix3.png",
+   "new": "default-frame-d1j-fix3-fb94.png",
+   "px": 140704,
+   "outside_px": 0,
+   "outside_max": 0
+  }
+ },
+ "part1_frames": {
+  "rebuild_identical": true,
+  "media_files": 77,
+  "tour_json": 5,
+  "pins_untouched": true
+ },
+ "config_switch": [
+  {
+   "config": "boy.warm-modern.json",
+   "switch": true,
+   "changes": {
+    "manifest": [
+     "manifest-fb16.json",
+     "manifest-fb16-fb94.json"
+    ]
+   },
+   "pin": false,
+   "note": "part 1 only; NOT -fb94b (#4 fail, fb16 gate p99 12)"
+  },
+  {
+   "config": "girl.warm-modern.json",
+   "switch": true,
+   "changes": {
+    "manifest": [
+     "manifest-g1-fb16-fix2.json",
+     "manifest-g1-fb16-fix2-fb94.json"
+    ],
+    "wheel_manifest": [
+     "manifest-wheels-r2-pool.json",
+     "manifest-wheels-r2-pool-fb94.json"
+    ],
+    "plate": [
+     "plate-fb16.png",
+     "plate-fb16-fb94.png"
+    ],
+    "empty_plate": [
+     "plate-fb16.png",
+     "plate-fb16-fb94.png"
+    ]
+   },
+   "pin": false
+  },
+  {
+   "config": "bath-b1.warm-modern.json",
+   "switch": true,
+   "changes": {
+    "wheel_manifests[1]": [
+     "layers/manifest-wheels-r2.json",
+     "layers/manifest-wheels-r2-fb94.json"
+    ]
+   },
+   "pin": false
+  },
+  {
+   "config": "bath.warm-modern.json",
+   "switch": true,
+   "changes": {
+    "wheel_manifests[1]": [
+     "layers/manifest-wheels-r2.json",
+     "layers/manifest-wheels-r2-fb94.json"
+    ]
+   },
+   "pin": false
+  },
+  {
+   "config": "dining-d2.warm-modern.json",
+   "switch": true,
+   "changes": {
+    "manifest": [
+     "manifest-fb16.json",
+     "manifest-fb16-fb94.json"
+    ]
+   },
+   "pin": false,
+   "note": "part 1"
+  },
+  {
+   "config": "dining.nordic.json",
+   "switch": true,
+   "changes": {
+    "manifest": [
+     "layers/manifest.json",
+     "layers/manifest-fb94.json"
+    ],
+    "truth": [
+     "default-frame-d1n-fix3.png",
+     "default-frame-d1n-fix3-fb94.png"
+    ]
+   },
+   "pin": true,
+   "note": "part 1"
+  },
+  {
+   "config": "dining-d2.nordic.json",
+   "switch": true,
+   "changes": {
+    "manifest": [
+     "layers/manifest.json",
+     "layers/manifest-fb94b-D2N.json"
+    ],
+    "plate": [
+     "base-D2N-fix3.png",
+     "base-D2N-fix3-fb94b.png"
+    ],
+    "empty_plate": [
+     "base-D2N-fix3.png",
+     "base-D2N-fix3-fb94b.png"
+    ],
+    "truth": [
+     "default-frame-d2n-fix3.png",
+     "default-frame-d2n-fix3-fb94b.png"
+    ]
+   },
+   "pin": true
+  },
+  {
+   "config": "dining-d2.japandi.json",
+   "switch": true,
+   "changes": {
+    "manifest": [
+     "layers/manifest-fix3.json",
+     "layers/manifest-fix3-fb94b-D2J.json"
+    ],
+    "truth": [
+     "default-frame-d2j-fix3.png",
+     "default-frame-d2j-fix3-fb94b.png"
+    ]
+   },
+   "pin": true,
+   "note": "supersedes part 1 -fb94"
+  },
+  {
+   "config": "dining.japandi.json",
+   "switch": true,
+   "changes": {
+    "manifest": [
+     "layers/manifest-fix3.json",
+     "layers/manifest-fix3-fb94-D1J.json"
+    ],
+    "wheel_manifests[0]": [
+     "layers/manifest-wheels-fix3.json",
+     "layers/manifest-wheels-fix3-fb94-D1J.json"
+    ],
+    "plate": [
+     "plate-D1J-fix1.png",
+     "plate-D1J-fix1-fb94.png"
+    ],
+    "truth": [
+     "default-frame-d1j-fix3.png",
+     "default-frame-d1j-fix3-fb94.png"
+    ]
+   },
+   "pin": true,
+   "note": "empty_plate stays plate-D1J-unlit-fix1.png"
+  },
+  {
+   "config": "living-room.mediterranean.json",
+   "switch": true,
+   "changes": {
+    "manifest": [
+     "layers/manifest-fix4.json",
+     "layers/manifest-fix4-fb94.json"
+    ],
+    "truth": [
+     "default-frame-m0med-internal-fix4.png",
+     "default-frame-m0med-internal-fix4-fb94.png"
+    ]
+   },
+   "pin": true,
+   "note": "part 1"
+  },
+  {
+   "config": "work.warm-modern.json",
+   "switch": true,
+   "changes": {
+    "manifest": [
+     "layers/manifest-fb16-fix1.json",
+     "layers/manifest-fb16-fix1-fb94b.json"
+    ],
+    "wheel_manifest": [
+     "layers/manifest-wheels-r2-pool.json",
+     "layers/manifest-wheels-r2-pool-fb94.json"
+    ]
+   },
+   "pin": false,
+   "note": "wheel_manifests (fb82-qa-W0) unchanged"
+  },
+  {
+   "config": "dining.warm-modern.json",
+   "switch": false,
+   "note": "#21 and #26 fail; option: interim manifest with part-1 sink + vase 3 only"
+  }
+ ],
+ "repo_checks": {
+  "test_all": "not run: no config switched; run after frontend-dev switches",
+  "git": "read-only git status/log/show at the start only; no changes",
+  "repo_files_changed_by_qa": 0
+ },
+ "working_files": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/qa-fb94fix-b"
+}
