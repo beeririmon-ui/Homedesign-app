@@ -8,10 +8,14 @@ path along the most orange row (the iron line at the lip, |dy| <= 1 per column),
 path below it along the band's own lower edge (the row under which the glaze turns browner or darker: the cream band's end; |dy| <= 1,
 or <= 3 for a mug whose glaze runs down in drips, so the drips are followed, not straightened). The band is the rows between the iron
 line's end and that edge; the interior is the rows above the iron line's top (less the front lip's highlight, `front_lip`) up to the
-back lip's highlight (the first `lip_L`-bright rows: the glossy lip edge stays light, as the SKU photograph shows it).
+inner edge of the back lip's highlight (an ellipse through the iron line's top gives the rim opening; near its upper arc a
+dynamic-programming path along the strongest fall of L* from the lip's highlight into the interior, |dy| <= 1): the glossy lip edge stays light, as the SKU photograph shows it.
+Each band pixel is weighted by its glaze-likeness (its b* between its own column's cream and iron), so the edge to the iron line and
+to an orange drip follows the pixels, not a stair of rows; iron flecks inside the glaze stay as they are.
 The contact shadow is separated first (studio_recolour_r2.product_without_shadow) and never changed; at the band's two ends against
-the backdrop the pixel's backdrop share keeps the REBUILT backdrop colour (inpainted from the ring round the product), and only the
-product's share takes the new colour (qa-fb82-r2 3: no halo).
+the backdrop (spec `backdrop_edges`: the mug's outline fitted on the rows below as a straight line) the pixel's backdrop share keeps the
+REBUILT backdrop colour (inpainted from the ring round the product), and only the product's share takes the new colour (qa-fb82-r2 3:
+no halo).
 Colour: per pixel, its own luminance (linear) x k with the target's chromaticity (`chroma`: the measured SKU colour's, pulled
 `warm` of the way to the backdrop's: the band is a gloss that mirrors the warm sweep); k sets the band's median L* (`band_L`); a soft
 toe keeps L* >= `L_floor`. Writes <out>, <out>-mask.png (the recoloured weight) and <out>.json."""
@@ -65,16 +69,21 @@ def trace(lab, mugs):
     out = {}
     for m in mugs:
         xs = np.arange(m['x0'], m['x1'] + 1); n = len(xs)
-        it = dp(orange[:, xs], [m['lo']] * n, [m['hi']] * n, 1, 3.0)
-        ie = []
+        im_ = dp(orange[:, xs], [m['lo']] * n, [m['hi']] * n, m.get('dmax1', 1), 3.0)      # the iron line's most orange row
+        ie, it = [], []
         for j, x in enumerate(xs):
-            y = it[j]
-            while y + 1 < Lc.shape[0] and orange[y + 1, x] > 6 and y - it[j] < 10:
+            y = im_[j]
+            while y + 1 < Lc.shape[0] and orange[y + 1, x] > 6 and y - im_[j] < 10:
                 y += 1
             ie.append(y)
-        ie = np.array([int(np.median(ie[max(0, j - 3):j + 4])) for j in range(n)])
+            y = im_[j]
+            while y - 1 > 0 and orange[y - 1, x] > 6 and im_[j] - y < 10:
+                y -= 1
+            it.append(y)
+        med = lambda v: np.array([int(np.median(v[max(0, j - 3):j + 4])) for j in range(n)])
+        ie, it = med(ie), med(it)
         be = dp(edge[:, xs], ie + m['hmin'], ie + m['hmax'], m['dmax2'], 1.0 if m['dmax2'] > 1 else 2.0)
-        out[m['name']] = dict(x=xs, iron_top=it, iron_end=ie, band_end=be)
+        out[m['name']] = dict(x=xs, iron_mid=im_, iron_top=it, iron_end=ie, band_end=be)
     return out
 
 
@@ -83,41 +92,78 @@ def run(src, out, spec):
     o = im.astype(np.float64) / 255
     lab = lab_of(o)
     m, shadow_px, shm = product_without_shadow(o.astype(np.float32))
+    # the contact shadow: the shadow-like regions of some size (a few smooth glaze pixels of the backdrop's tint are not a shadow)
+    n_, lb_, st_, _ = cv2.connectedComponentsWithStats(shm.astype(np.uint8), 8)
+    shm = np.isin(lb_, [i for i in range(1, n_) if st_[i, cv2.CC_STAT_AREA] >= spec.get('shadow_min_px', 300)])
+    shadow_px = int(shm.sum())
     a = cv2.dilate(m.astype(np.uint8), np.ones((5, 5), np.uint8))
     B = cv2.inpaint(im, cv2.dilate(a, np.ones((9, 9), np.uint8)), 9, cv2.INPAINT_TELEA)       # the rebuilt backdrop under the product
     Bl = lin(B.astype(np.float64) / 255)
     bd = np.median(np.concatenate([lab[:24].reshape(-1, 3), lab[-24:].reshape(-1, 3)]), 0)       # the backdrop's own colour
     tr = trace(lab, spec['mugs'])
     H, W = im.shape[:2]
+    bc = cv2.GaussianBlur(lab[..., 2], (0, 0), 0.6)
     wb = np.zeros((H, W)); wi = np.zeros((H, W))
     for mg in spec['mugs']:
         t = tr[mg['name']]
-        for x, yt, ye, yb in zip(t['x'], t['iron_top'], t['iron_end'], t['band_end']):
-            wb[ye, x] = max(wb[ye, x], spec.get('iron_end_w', 0.3))
-            wb[ye + 1:yb + 1, x] = 1.0
-            wb[yb + 1, x] = max(wb[yb + 1, x], spec.get('edge_w', 0.4))
-            if mg.get('interior', True):
-                y = yt - spec.get('front_lip', 3)
-                while y > yt - mg.get('interior_max', 120):
-                    if lab[y, x, 0] >= spec.get('lip_L', 87) and lab[y - 1, x, 0] >= spec.get('lip_L', 87):
-                        break
-                    wi[y, x] = 1.0
-                    y -= 1
-                if y < yt - spec.get('front_lip', 3):
-                    wi[y + 1, x] = 0.5
-    # the product's share of each pixel: 1 inside; on the product's outline (against the backdrop) by the projection between the rebuilt
-    # backdrop and the product's colour two pixels inside (its silhouette from the shadow-free mask)
+        # the band: the rows from the iron line's middle to the band's edge (+1), each pixel by its glaze-likeness against the iron in
+        # its own column (b* between the column's cream and its iron: a soft, true-to-pixel edge to the iron line and to an orange drip)
+        bcre = np.array([np.median(bc[ye + 1:yb + 1, x]) for x, ye, yb in zip(t['x'], t['iron_end'], t['band_end'])])
+        biro = np.array([np.median(bc[yt:ye + 1, x]) for x, yt, ye in zip(t['x'], t['iron_top'], t['iron_end'])])
+        sm = lambda v: np.array([np.median(v[max(0, j - 6):j + 7]) for j in range(len(v))])
+        bcre, biro = sm(bcre), sm(biro)
+        for j, (x, ym, yb) in enumerate(zip(t['x'], t['iron_mid'], t['band_end'])):
+            span = max(biro[j] - bcre[j], 6.0)
+            for y in range(ym, yb + 2):
+                g = 1 - np.clip((bc[y, x] - bcre[j] - 2) / span, 0, 1)
+                wb[y, x] = max(wb[y, x], g * (spec.get('edge_w', 0.4) if y == yb + 1 else 1.0))
+        if mg.get('interior', True):
+            # the rim opening: an ellipse through the iron line's top (its lower arc); its upper arc moved down by the back lip's own
+            # thickness (the median offset of a DP path along the fall of L* from the lip's highlight into the interior): the
+            # interior's top. Its bottom: the iron line's top less the front lip's highlight (`front_lip` rows)
+            x = t['x'].astype(float); yt = t['iron_top'].astype(float)
+            cx = (x[0] + x[-1]) / 2; A = (x[-1] - x[0]) / 2 + 2
+            sv = np.sqrt(np.clip(1 - ((x - cx) / A) ** 2, 0, 1))
+            (cy, Bv), *_ = np.linalg.lstsq(np.stack([np.ones_like(sv), sv], 1), yt, rcond=None)
+            up = cy - Bv * sv
+            Lb = cv2.GaussianBlur(lab[..., 0], (0, 0), 0.8)
+            drop = np.zeros_like(Lb); drop[1:-1] = Lb[:-2] - Lb[2:]
+            ua = np.round(up).astype(int)
+            tops = dp(drop[:, t['x']], ua - spec.get('lip_search_up', 8), ua + spec.get('lip_search_down', 14), 1, 2.0) + 1
+            off = float(np.median((tops - up)[(sv > 0.3)])) + mg.get('lip_extra', 0.0)
+            itop = up + off
+            for xx, ytop, yt_ in zip(t['x'], itop, t['iron_top']):
+                ybot = yt_ - spec.get('front_lip', 2) - 0.5
+                for y in range(int(np.floor(ytop)), int(np.ceil(ybot)) + 1):
+                    cov = max(0.0, min(y + 0.5, ybot) - max(y - 0.5, ytop))
+                    if cov > 0:
+                        wi[y, xx] = max(wi[y, xx], cov)
+            t['interior_offset'] = off
     w = np.clip(np.maximum(wb, wi), 0, 1)
     w *= (~shm).astype(np.float64)                                             # the contact shadow is never coloured
+    # the product's share of each pixel: 1, except at a band end that meets the backdrop (spec `backdrop_edges`: the mug's outline there,
+    # a straight line fitted to the first pixel further than 6 dE76 from the backdrop on the rows given): by the pixel's distance to that
+    # line (its backdrop share keeps the REBUILT backdrop colour, qa-fb82-r2 3)
     ol = lin(o)
-    dist = cv2.distanceTransform(m.astype(np.uint8), cv2.DIST_L2, 3)
-    share = np.ones((H, W))
-    ring = (dist < 2.5) & (w > 0)
-    inner = cv2.GaussianBlur(ol * (dist >= 3)[..., None], (0, 0), 2) / np.maximum(cv2.GaussianBlur((dist >= 3).astype(np.float64), (0, 0), 2), 1e-4)[..., None]
-    v = inner - Bl
-    t = np.sum((ol - Bl) * v, 2) / np.maximum(np.sum(v * v, 2), 1e-9)
-    share = np.where(ring, np.clip(t, 0, 1), share)
-    share = np.where(m | ring, share, 0.0)
+    far = np.linalg.norm(lab - bd, axis=2) > 6
+    share = np.ones((H, W)); ring = np.zeros((H, W), bool); edges_fit = []
+    for mg in spec['mugs']:
+        for e in mg.get('backdrop_edges', []):
+            ys_ = np.arange(e['rows'][0], e['rows'][1] + 1); xs_ = []
+            for y in ys_:
+                r = np.nonzero(far[y, e['win'][0]:e['win'][1]])[0]
+                xs_.append(e['win'][0] + (r[0] if e['side'] == 'left' else r[-1]) if len(r) else np.nan)
+            xs_ = np.array(xs_, float); ok = ~np.isnan(xs_)
+            ka, kb = np.polyfit(ys_[ok], xs_[ok], 1)
+            edges_fit.append(dict(mug=mg['name'], side=e['side'], x_of_y=[round(float(ka), 4), round(float(kb), 2)]))
+            yy, xx = np.mgrid[0:H, 0:W]
+            xe = ka * yy + kb - 0.5                    # the outline: the first product pixel's left edge
+            dd = (xx - xe) if e['side'] == 'left' else (xe + 1 - xx)
+            zone = (np.abs(xx - xe) < 12) & (yy >= e['zone_rows'][0]) & (yy <= e['zone_rows'][1])
+            sh = np.clip(dd, 0, 1)
+            share = np.where(zone, np.minimum(share, sh), share)
+            ring |= zone & (sh > 0) & (sh < 1)
+    Bl = lin(B.astype(np.float64) / 255)
     # the colour
     bd_lin = lab_lin(bd); bd_ch = bd_lin / float(bd_lin @ LUM)
     to_lin = lab_lin(np.array(spec['to_lab'], float)); to_ch = to_lin / float(to_lin @ LUM)
@@ -145,7 +191,7 @@ def run(src, out, spec):
                band_px=int(band_full.sum()), interior_px=int(((wi > 0.99) & (share > 0.99)).sum()), changed_px=int(chg.sum()),
                shadow_px_excluded=shadow_px, changed_in_shadow_px=int((chg & shm).sum()),
                changed_outside_weight_px=int((chg & (w * share <= 0.004)).sum()),
-               ring_px=int(ring.sum()), de00_exposure_matched=RB.exp_matched(main_colour(bandL), np.array(spec['to_lab'], float)),
+               ring_px=int((ring & (w > 0)).sum()), backdrop_edges=edges_fit, de00_exposure_matched=RB.exp_matched(main_colour(bandL), np.array(spec['to_lab'], float)),
                trace={k2: dict(x0=int(v2['x'][0]), x1=int(v2['x'][-1]), band_h_median=float(np.median(v2['band_end'] - v2['iron_end'])))
                       for k2, v2 in tr.items()}, spec=spec)
     json.dump(rec, open(out.replace('.png', '.json'), 'w'), indent=1)
