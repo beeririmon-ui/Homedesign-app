@@ -1,0 +1,376 @@
+{
+ "id": "qa-fb94-fix-a-2026-12-14",
+ "date": "2026-12-14",
+ "scope": "focused re-check (EFF1.2) of the 12 FB94 edge fixes, status/fb94-fix-2026-12-14.md",
+ "verdict": "partial pass",
+ "summary": {
+  "fixes": 12,
+  "passed": 8,
+  "passed_with_low": 6,
+  "failed": 4,
+  "failed_new_defect": [
+   11,
+   21
+  ],
+  "failed_remaining": [
+   48,
+   10
+  ]
+ },
+ "method": {
+  "build": "make-tour-room.ts on scratch copies of the configs (pin removed), HD_TOUR_MEDIA/HD_TOUR_GENERATED in the scratchpad; old build identical to the shipped media (0 diff, 8 frames); all 8 new builds pass their gate",
+  "compose": "make-zoom-plates drawsOf at 2720 incl. grade, lights, glows; every wheel option of every slot, old vs new",
+  "source": "repo -fb94 files per the manifests fb94.replaced; identical to the fixer staging; manifests differ by file names only",
+  "eye": "x1 with context, x2 with changed-pixel map, x3; x4-x5 where suspect; all wheel combinations of the touched slots"
+ },
+ "findings": [
+  {
+   "n": 11,
+   "frame": "dining-d2.nordic",
+   "slot": "canisters",
+   "options": "1",
+   "defect_gone": true,
+   "new_defect": "blurred raised plank under the canisters in the rebuilt base (base-D2N-fix3-fb94.png), horizontal smear at its ends, white streak under the shelf lip, dark speck between canister 1 and 2; visible at x1",
+   "result": "fail",
+   "severity": "medium",
+   "owner": "render-agent"
+  },
+  {
+   "n": 12,
+   "frame": "dining-d2.nordic",
+   "slot": "tableware-set",
+   "options": "1",
+   "defect_gone": true,
+   "new_defect": "small light wedge right of the stack at shelf level, x3 only",
+   "result": "pass",
+   "severity": "low",
+   "owner": "render-agent"
+  },
+  {
+   "n": 19,
+   "frame": "dining.nordic",
+   "slot": "table-runner (candle-holders over it)",
+   "options": "1,2,3",
+   "defect_gone": true,
+   "new_defect": "slightly lighter blotch under the tray feet on the grey/white runner, x3 only",
+   "result": "pass",
+   "severity": "low",
+   "owner": "render-agent"
+  },
+  {
+   "n": 20,
+   "frame": "dining.nordic",
+   "slot": "dining-rug",
+   "options": "1",
+   "defect_gone": true,
+   "new_defect": "horizontal tone step on the middle chair leg at the rug line, flat strip with a notch on the left leg edge; reads as shading at x2 (borderline)",
+   "result": "pass",
+   "severity": "low",
+   "owner": "render-agent"
+  },
+  {
+   "n": 5,
+   "frame": "boy.warm-modern",
+   "slot": "bedding (near toy-basket)",
+   "options": "1",
+   "defect_gone": true,
+   "new_defect": "faint brown smudge from the inpaint, x3 only",
+   "result": "pass",
+   "severity": "low",
+   "owner": "render-agent"
+  },
+  {
+   "n": 21,
+   "frame": "dining.warm-modern",
+   "slot": "candle-holders + table-runner",
+   "options": "1",
+   "defect_gone": true,
+   "new_defect": "lighter rectangular fill under the right tray with a sharp vertical seam and straight top edge, blur blotches under both trays; visible at x1",
+   "result": "fail",
+   "severity": "medium",
+   "owner": "render-agent"
+  },
+  {
+   "n": 13,
+   "frame": "dining-d2.warm-modern",
+   "slot": "sink-set-2",
+   "options": "1",
+   "defect_gone": true,
+   "new_defect": "none; the pump spout dot (unchanged layer, joined only by a low-alpha bridge) still reads as a separate dot at x2",
+   "result": "pass",
+   "severity": "low (spout dot)",
+   "owner": "render-agent"
+  },
+  {
+   "n": 25,
+   "frame": "dining.warm-modern",
+   "slot": "sink-set-2",
+   "options": "1",
+   "defect_gone": true,
+   "new_defect": "none; same spout note",
+   "result": "pass",
+   "severity": "low (spout dot)",
+   "owner": "render-agent"
+  },
+  {
+   "n": 48,
+   "frame": "work.warm-modern",
+   "slot": "desk-organizer",
+   "options": "1",
+   "defect_gone": "partly: the large smoke cloud is gone",
+   "new_defect": "ghost shadow of the pencils up and to the left on the wall, against the room light (which falls from the left); drawn by the new shadow file (10 px ring round the pencils, min 208); visible at x1-x2",
+   "result": "fail",
+   "severity": "medium",
+   "owner": "render-agent"
+  },
+  {
+   "n": "48+",
+   "frame": "work.warm-modern",
+   "slot": "desk-tray, desk-vase (rebuilt without a finding)",
+   "options": "1; desk-vase 1,2",
+   "defect_gone": null,
+   "new_defect": "none: contact and wall shadow to the right in both vase options, luminance only",
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  },
+  {
+   "n": 9,
+   "frame": "dining-d2.japandi",
+   "slot": "tea-towel",
+   "options": "1",
+   "defect_gone": true,
+   "new_defect": "none",
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  },
+  {
+   "n": 10,
+   "frame": "dining-d2.japandi",
+   "slot": "cutting-boards",
+   "options": "1",
+   "defect_gone": "partly: tooth and steps smoothed",
+   "new_defect": "no new defect; the grey ghost halo (~10 px round the boards, also above the handle) remains, visible at x2",
+   "result": "fail",
+   "severity": "medium (remaining, not new)",
+   "owner": "render-agent"
+  },
+  {
+   "n": 32,
+   "frame": "living-room.mediterranean",
+   "slot": "bowl",
+   "options": "1",
+   "defect_gone": true,
+   "new_defect": "faint dotted bottom contour, x3-x5 only",
+   "result": "pass",
+   "severity": "low",
+   "owner": "render-agent"
+  }
+ ],
+ "outside_fixed_area": {
+  "pregrade_stack_px_outside": {
+   "boy.warm-modern": 0,
+   "dining-d2.japandi": 0,
+   "dining-d2.nordic": 0,
+   "dining-d2.warm-modern": 0,
+   "dining.nordic": 0,
+   "dining.warm-modern": 0,
+   "living-room.mediterranean": 0,
+   "work.warm-modern": 0
+  },
+  "engine": {
+   "boy.warm-modern": {
+    "max": 6,
+    "over8": 0,
+    "mean_on_changed": 1.59
+   },
+   "dining-d2.japandi": {
+    "max": 4,
+    "over8": 0,
+    "mean_on_changed": 1.74
+   },
+   "dining-d2.nordic": {
+    "max": 11,
+    "over8": 18,
+    "mean_on_changed": 1.75
+   },
+   "dining-d2.warm-modern": {
+    "max": 8,
+    "over8": 0,
+    "mean_on_changed": 1.79
+   },
+   "dining.nordic": {
+    "max": 11,
+    "over8": 4,
+    "mean_on_changed": 1.25
+   },
+   "dining.warm-modern": {
+    "max": 9,
+    "over8": 1,
+    "mean_on_changed": 1.79
+   },
+   "work.warm-modern": {
+    "max": 10,
+    "over8": 8,
+    "mean_on_changed": 1.85
+   },
+   "living-room.mediterranean": {
+    "max": 4,
+    "over8": 0,
+    "mean_on_changed": 1.95
+   }
+  },
+  "note": "engine-level differences outside the fixed areas are WebP re-encode noise of the changed atlas/base pages (max 11, single pixels); below the x1-x2 threshold, for information"
+ },
+ "truths": {
+  "dining.nordic": {
+   "new_vs_truth_fb94_max": 0,
+   "new_vs_old_stack_outside_px": 0,
+   "truthdiff_outside_px": 43,
+   "truthdiff_outside_where_old_stack_eq_T0": 0,
+   "old_stack_vs_T0_max": 11,
+   "truthdiff_outside_max": 4
+  },
+  "dining-d2.nordic": {
+   "new_vs_truth_fb94_max": 0,
+   "new_vs_old_stack_outside_px": 0,
+   "truthdiff_outside_px": 139,
+   "truthdiff_outside_where_old_stack_eq_T0": 0,
+   "old_stack_vs_T0_max": 12,
+   "truthdiff_outside_max": 12
+  },
+  "dining-d2.japandi": {
+   "new_vs_truth_fb94_max": 0,
+   "new_vs_old_stack_outside_px": 0,
+   "truthdiff_outside_px": 0,
+   "truthdiff_outside_where_old_stack_eq_T0": 0,
+   "old_stack_vs_T0_max": 0,
+   "truthdiff_outside_max": 0
+  },
+  "living-room.mediterranean": {
+   "new_vs_truth_fb94_max": 0,
+   "new_vs_old_stack_outside_px": 0,
+   "truthdiff_outside_px": 0,
+   "truthdiff_outside_where_old_stack_eq_T0": 0,
+   "old_stack_vs_T0_max": 0,
+   "truthdiff_outside_max": 0
+  }
+ },
+ "shadows": {
+  "luminance_only": true,
+  "chroma_max": 0,
+  "border": 255,
+  "files": {
+   "shadows/D2/sink-set/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle-striped.png": {
+    "px": 2096,
+    "bbox": [
+     715,
+     682,
+     772,
+     741
+    ],
+    "chroma_max": 0,
+    "chroma_old": 0,
+    "min": 165,
+    "min_old": 64,
+    "border_min": 255
+   },
+   "shadows/D1/sink-set/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle-striped.png": {
+    "px": 1782,
+    "bbox": [
+     1647,
+     681,
+     1698,
+     737
+    ],
+    "chroma_max": 0,
+    "chroma_old": 0,
+    "min": 167,
+    "min_old": 64,
+    "border_min": 255
+   },
+   "shadows/desk-organizer/desk-organizer-cj-cave-stone-pen-cup-8x11-cream-yellow.png": {
+    "px": 7266,
+    "bbox": [
+     1074,
+     760,
+     1173,
+     905
+    ],
+    "chroma_max": 0,
+    "chroma_old": 0,
+    "min": 203,
+    "min_old": 140,
+    "border_min": 255
+   },
+   "shadows/desk-tray/pool-cj-travertine-organic-tray-24.png": {
+    "px": 5604,
+    "bbox": [
+     1037,
+     847,
+     1213,
+     916
+    ],
+    "chroma_max": 0,
+    "chroma_old": 0,
+    "min": 214,
+    "min_old": 140,
+    "border_min": 255
+   },
+   "shadows/desk-vase/vase-cj-faceted-cream-large.png": {
+    "px": 5247,
+    "bbox": [
+     969,
+     705,
+     1100,
+     913
+    ],
+    "chroma_max": 0,
+    "chroma_old": 0,
+    "min": 180,
+    "min_old": 152,
+    "border_min": 255
+   }
+  }
+ },
+ "config_switch": {
+  "boy.warm-modern": {
+   "switch": true
+  },
+  "dining.nordic": {
+   "switch": true,
+   "then": "--write-pin",
+   "note": "layers/manifest-fb94.json is shared with D2-N: a D2-N re-fix must go to a new manifest so D1-N pin holds"
+  },
+  "dining-d2.nordic": {
+   "switch": false,
+   "why": "#11 new plank patch in base-D2N-fix3-fb94.png"
+  },
+  "dining-d2.warm-modern": {
+   "switch": true,
+   "note": "D2 frame uses only the D2 sink rows of the shared manifest-fb16-fb94.json"
+  },
+  "dining.warm-modern": {
+   "switch": false,
+   "why": "#21 new fill rectangle and seam under the right tray; option: an interim manifest swapping only the D1 sink files"
+  },
+  "dining-d2.japandi": {
+   "switch": true,
+   "then": "--write-pin",
+   "note": "#10 remains open as before; the fix adds no defect"
+  },
+  "living-room.mediterranean": {
+   "switch": true,
+   "then": "--write-pin"
+  },
+  "work.warm-modern": {
+   "switch": false,
+   "why": "#48 pencil ghost shadow against the light"
+  }
+ },
+ "repo_checks": {
+  "test_all": "not run: no site change yet (configs not switched); run after frontend-dev switches the approved configs"
+ },
+ "working_files": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/qa-fb94fix-a"
+}
