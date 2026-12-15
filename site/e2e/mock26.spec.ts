@@ -31,8 +31,9 @@ const LAMPS = {
   'accent-sconces-aliexpress-scalloped-white-ceramic-flower-wall-sconce-on': ['dining-d2--modern-country', 'kitchen-sconce'],
 } as const;
 
-/** MOCK28: FB77 lamps the shop cannot price yet (no shipping line: build-catalog hides the card), by card */
-const NO_SHIPPING_LINE = new Set<string>(['accent-sconces-aliexpress-scalloped-white-ceramic-flower-wall-sconce-on']);
+/** MOCK28: FB77 lamps the shop cannot price yet (no shipping line: build-catalog hides the card), by card. MOCK32: empty:
+ *  the flower sconce got its line in FB90 (an estimate from the black SKU) and is sold at ₪609, its 40% price */
+const NO_SHIPPING_LINE = new Set<string>([]);
 
 const ready = (page: Page) => page.waitForFunction(() => window.__hdTour?.ready === true, undefined, { timeout: 90_000 });
 const atRest = (page: Page) =>
