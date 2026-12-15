@@ -1,0 +1,381 @@
+{
+ "id": "qa-fb94-fix-c-2026-12-14",
+ "date": "2026-12-14",
+ "scope": "FB94 part 3: 10 fixes (status/fb94-fix-c-2026-12-14.md), 8 frames, -fb94c manifests",
+ "verdict": "partial pass: 9 of 10 pass (5 with low residue); #37 M0-W candle-holders 2 fails medium -> M0-W config not switched",
+ "findings": [
+  {
+   "id": "28",
+   "frame": "living-room.japandi",
+   "slot": "accent-sconces",
+   "options": [
+    1
+   ],
+   "defect_gone": true,
+   "new_defect": null,
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  },
+  {
+   "id": "29",
+   "frame": "living-room.mediterranean",
+   "slot": "cushions",
+   "options": [
+    3
+   ],
+   "defect_gone": true,
+   "new_defect": "tufted seam blue/olive remains (as brief)",
+   "result": "pass",
+   "severity": "low",
+   "owner": "render-agent"
+  },
+  {
+   "id": "31",
+   "frame": "living-room.mediterranean",
+   "slot": "tray",
+   "options": [
+    1
+   ],
+   "defect_gone": true,
+   "new_defect": null,
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  },
+  {
+   "id": "33",
+   "frame": "living-room.modern-country",
+   "slot": "tray",
+   "options": [
+    1
+   ],
+   "defect_gone": true,
+   "new_defect": "small dark crescent under left tray rim (~17x6 px), barely x2",
+   "result": "pass",
+   "severity": "low",
+   "owner": "render-agent"
+  },
+  {
+   "id": "33b",
+   "frame": "living-room.modern-country",
+   "slot": "bowl",
+   "options": [
+    1
+   ],
+   "defect_gone": false,
+   "new_defect": "existing ghost double bowl (product fidelity), queued to var2",
+   "result": "open-existing",
+   "severity": "medium",
+   "owner": "render-agent (var2)"
+  },
+  {
+   "id": "34",
+   "frame": "living-room.modern-country",
+   "slot": "cushions",
+   "options": [
+    1
+   ],
+   "defect_gone": true,
+   "new_defect": "small white edge by armchair, x3 only",
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  },
+  {
+   "id": "37",
+   "frame": "living-room-m0w.warm-modern",
+   "slot": "candle-holders",
+   "options": [
+    2
+   ],
+   "defect_gone": "partial",
+   "new_defect": "grey ghost rectangle of the default tall holder on the sofa above the right candle (~x1490-1530,y1150-1200) + grey outline round the left candle, visible x1/x2; feet deformed (irregular blobs, grey ghost feet, white specks) = product mismatch (3 ball feet)",
+   "result": "fail",
+   "severity": "medium",
+   "owner": "render-agent"
+  },
+  {
+   "id": "37-default",
+   "frame": "living-room-m0w.warm-modern",
+   "slot": "candle-holders",
+   "options": [
+    1
+   ],
+   "defect_gone": null,
+   "new_defect": "pre-grade 0; engine codec noise max 9",
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  },
+  {
+   "id": "38",
+   "frame": "master-mb1.warm-modern",
+   "slot": "bedside-sconces",
+   "options": [
+    1
+   ],
+   "defect_gone": true,
+   "new_defect": "thin light rim on disc right edge, faint x2; bottom step remains",
+   "result": "pass",
+   "severity": "low",
+   "owner": "render-agent"
+  },
+  {
+   "id": "43",
+   "frame": "master.warm-modern",
+   "slot": "throw",
+   "options": [
+    2,
+    3
+   ],
+   "defect_gone": true,
+   "new_defect": "tiny white wedge + dark dot at curtain/throw junction (~8x4 px), thin orange line; x5 clear, x2 barely",
+   "result": "pass",
+   "severity": "low",
+   "owner": "render-agent"
+  },
+  {
+   "id": "B-4",
+   "frame": "boy.warm-modern",
+   "slot": "pillowcase",
+   "options": [
+    1,
+    2
+   ],
+   "defect_gone": true,
+   "new_defect": null,
+   "result": "pass",
+   "severity": null,
+   "owner": null
+  },
+  {
+   "id": "B-15+",
+   "frame": "dining.japandi",
+   "slot": "centerpiece-vase",
+   "options": [
+    2,
+    3
+   ],
+   "defect_gone": true,
+   "new_defect": "faint remnant square left of vase 3 base (~x845-865,y856-870), x3 clear, x2 barely",
+   "result": "pass",
+   "severity": "low",
+   "owner": "render-agent"
+  },
+  {
+   "id": "B-15+b",
+   "frame": "dining.japandi",
+   "slot": "centerpiece-vase",
+   "options": [
+    3
+   ],
+   "defect_gone": false,
+   "new_defect": "white step at vase-3 base still reads as a cut at x2 (existing, not addressed)",
+   "result": "open-existing",
+   "severity": "medium",
+   "owner": "render-agent / var2"
+  }
+ ],
+ "source_outside_area": {
+  "living-room.japandi": 0,
+  "living-room.mediterranean": 0,
+  "living-room.modern-country": 0,
+  "living-room-m0w.warm-modern": 0,
+  "master.warm-modern": 0,
+  "master-mb1.warm-modern": 0,
+  "boy.warm-modern": 0,
+  "dining.japandi": 0
+ },
+ "default_identical": {
+  "living-room-m0w.warm-modern": {
+   "pre_grade_px": 0,
+   "engine_max": 9,
+   "engine_mean": 0.038,
+   "finish_gate": "within 1"
+  },
+  "dining.japandi": {
+   "pre_grade_px": 0,
+   "engine_px": 0
+  }
+ },
+ "engine_outside_max": {
+  "living-room.japandi": 13,
+  "living-room.mediterranean": 9,
+  "living-room.modern-country": 9,
+  "living-room-m0w.warm-modern": 8,
+  "master.warm-modern": 3,
+  "master-mb1.warm-modern": 5,
+  "boy.warm-modern": 12,
+  "dining.japandi": 4
+ },
+ "shadows": "all 7 changed shadow files: chroma 0, border 255, light direction or contact",
+ "boy_truth": {
+  "file": "K-boy-defaults-fb16-frame-fb94c.png",
+  "recomputed_equal": true,
+  "changed_box_1920": [
+   240,
+   477,
+   542,
+   686
+  ],
+  "outside_box_px": 0,
+  "gate": {
+   "mean": 1.32,
+   "p99": 10,
+   "over8": 0.0147
+  }
+ },
+ "stack_truths_outside_area_px": {
+  "m0j": 0,
+  "m0med": 0,
+  "m0mc": 0
+ },
+ "mock32_frames": {
+  "rebuilt": 11,
+  "tour_json_identical": 8,
+  "tour_json_other": "bath, work: catalog prices/availability; D2-N: FB89 mug wheel (separate)",
+  "media_identical": 151,
+  "media_total": 166,
+  "media_differ": "11 stamp.json + 4 D2-N atlas/cards/studio pages repacked by FB89 (default max 4)",
+  "fb94_assets_changed": 0
+ },
+ "config_switch": {
+  "living-room.japandi.json": {
+   "manifest": [
+    "layers/manifest-fix1.json",
+    "layers/manifest-fix1-fb94c.json"
+   ],
+   "wheel_manifests[0]": [
+    "layers/manifest-wheels-r1-fix1.json",
+    "layers/manifest-wheels-r1-fix1-fb94c.json"
+   ],
+   "truth": [
+    "default-frame-m0j-internal-fix1.png",
+    "default-frame-m0j-internal-fix1-fb94c.png"
+   ],
+   "pin": true
+  },
+  "living-room.mediterranean.json": {
+   "manifest": [
+    "layers/manifest-fix4-fb94.json",
+    "layers/manifest-fix4-fb94c.json"
+   ],
+   "wheel_manifests[0]": [
+    "layers/manifest-wheels-fix6.json",
+    "layers/manifest-wheels-fix6-fb94c.json"
+   ],
+   "plate": [
+    "plate-PMED-fix1.png",
+    "plate-PMED-fix1-fb94c.png"
+   ],
+   "truth": [
+    "default-frame-m0med-internal-fix4-fb94.png",
+    "default-frame-m0med-internal-fix4-fb94c.png"
+   ],
+   "empty_plate": "unchanged",
+   "pin": true
+  },
+  "living-room.modern-country.json": {
+   "manifest": [
+    "layers/manifest.json",
+    "layers/manifest-fb94c.json"
+   ],
+   "plate": [
+    "plate-PMC-fix1.png",
+    "plate-PMC-fix1-fb94c.png"
+   ],
+   "empty_plate": [
+    "plate-PMC-fix1.png",
+    "plate-PMC-fix1-fb94c.png"
+   ],
+   "truth": [
+    "default-frame-m0mc-internal-fix1.png",
+    "default-frame-m0mc-internal-fix1-fb94c.png"
+   ],
+   "pin": true
+  },
+  "master.warm-modern.json": {
+   "manifest": [
+    "layers/manifest-fb16.json",
+    "layers/manifest-fb16-fb94c.json"
+   ],
+   "wheel_manifests[0]": [
+    "layers/manifest-wheels-r1.json",
+    "layers/manifest-wheels-r1-fb94c.json"
+   ],
+   "wheel_manifests[1]": [
+    "layers/manifest-wheels-r2.json",
+    "layers/manifest-wheels-r2-fb94c.json"
+   ],
+   "pin": false
+  },
+  "master-mb1.warm-modern.json": {
+   "manifest": [
+    "layers/manifest-fb16-fix1.json",
+    "layers/manifest-fb16-fix1-fb94c.json"
+   ],
+   "wheel_manifest": [
+    "layers/manifest-wheels-r2-nodisc.json",
+    "layers/manifest-wheels-r2-nodisc-fb94c.json"
+   ],
+   "pin": false
+  },
+  "boy.warm-modern.json": {
+   "manifest": [
+    "manifest-fb16-fb94.json",
+    "manifest-fb16-fb94c.json"
+   ],
+   "wheel_manifest": [
+    "manifest-wheels-r2.json",
+    "manifest-wheels-r2-fb94c.json"
+   ],
+   "plate": [
+    "plate-fb16.png",
+    "plate-fb16-fb94b.png"
+   ],
+   "empty_plate": [
+    "plate-fb16.png",
+    "plate-fb16-fb94b.png"
+   ],
+   "truth": [
+    "K-boy-defaults-fb16-frame.png",
+    "K-boy-defaults-fb16-frame-fb94c.png"
+   ],
+   "pin": false
+  },
+  "dining.japandi.json": {
+   "manifest": [
+    "layers/manifest-fix3-fb94-D1J.json",
+    "layers/manifest-fix3-fb94c-D1J.json"
+   ],
+   "wheel_manifests[0]": [
+    "layers/manifest-wheels-fix3-fb94-D1J.json",
+    "layers/manifest-wheels-fix3-fb94c-D1J.json"
+   ],
+   "pin": true
+  },
+  "living-room-m0w.warm-modern.json": "NO SWITCH (#37 fail)",
+  "dining.warm-modern.json": "no change"
+ },
+ "after_switch": [
+  "npm run tour",
+  "--write-pin for M0-J, M0-MED, M0-MC, D1-J",
+  "test:all",
+  "compare site/web/public/media/tour with /tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/qa-fb94fix-c/media (ignore stamp.json)"
+ ],
+ "low_for_backlog": [
+  "#29 seam",
+  "#33 crescent",
+  "#38 disc rim",
+  "#43 wedge/orange line",
+  "B-15+ remnant square",
+  "M0-MED empty_plate not fixed",
+  "still of M0-J and M0-MC points at the old frame"
+ ],
+ "repo_checks": {
+  "test_all": "not run (no config switched)",
+  "git": "not run"
+ },
+ "working_files": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/qa-fb94fix-c"
+}
