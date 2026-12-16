@@ -108,6 +108,8 @@ export type TourOptions = {
   width?: number;
 };
 
+/** MOCK33 (FB96): how soft the room round a close-up's product is (a mip level of the composition: about 3 px) */
+export const FOCUS_LOD = 1.6;
 export class TourEngine {
   readonly loader = new Loader(6);
   readonly gl: TourGL;
@@ -750,7 +752,8 @@ export class TourEngine {
       this.front,
       this.list(),
       this.all ? null : [...this.dirty].flatMap((id) => this.rects(id)),
-      this.gl.needMips(this.frameDevicePx()),
+      // MOCK33 (FB96): the close-up's focus reads the composition's mip levels (the room's blur round the product)
+      this.gl.needMips(this.frameDevicePx()) || this.d.focus[0] > 0,
       this.gradeNow(),
     );
     this.all = false;
@@ -770,6 +773,14 @@ export class TourEngine {
     this.gl.plate = this.plateNow();
     this.gl.display(this.d, this.front, !LEGACY && this.anims.size ? this.scale : 1);
     return px;
+  }
+  /**
+   * MOCK33 (FB96): the close-up's focus (gl.ts `focus`): the room round the products soft by `amt` (0–1), the products
+   * sharp. Turning it on composes the whole frame once with its mip levels (a phone's portrait skips them at rest).
+   */
+  setFocus(amt: number, lod = FOCUS_LOD): void {
+    if (amt > 0 && !(this.d.focus[0] > 0)) this.all = true;
+    this.d.focus = [Math.max(0, Math.min(1, amt)), lod];
   }
   /** the resolution of the display pass while moving: 1, or less on a device that cannot keep up */
   scale = 1;

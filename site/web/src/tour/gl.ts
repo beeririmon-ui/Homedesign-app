@@ -116,6 +116,12 @@ export type Display = {
    */
   par: [number, number, number];
   depthP: string | null;
+  /**
+   * MOCK33 (FB96, "המוצר תמיד חד... טשטוש עומק רק לסביבה"): the close-up's focus: how much the room round the products
+   * is drawn soft (0: none, 1: all of it), and how soft (a mip level of the composition). The products themselves (the
+   * mask, widened over their contact shadows) are never softened and never dimmed by `ev`: only the room around them.
+   */
+  focus: [number, number];
 };
 export const restDisplay = (cam: Cam, vp: Viewport, aspect: number): Display => ({
   cam,
@@ -143,13 +149,14 @@ export const restDisplay = (cam: Cam, vp: Viewport, aspect: number): Display => 
   depthB: null,
   par: [0, 0.5, 0.5],
   depthP: null,
+  focus: [0, 0],
 });
 
 const QUAD = new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]);
 const LEVELS = 5;
 /** every display variant the tour's effects ask for: rest and camera (0), the door (1), the plane (2), the mask (4),
  *  the plane with the mask (6), a dissolve (8), and a dissolve with the mask (12, the calm reveal) */
-const WARM_FLAGS = [0, 1, 2, 4, 6, 8, 12, 16, 32] as const;
+const WARM_FLAGS = [0, 1, 2, 4, 6, 8, 12, 16, 32, 64, 96] as const;
 
 const LAYER_VS = `#version 300 es
 in vec2 aPos;
@@ -298,6 +305,9 @@ uniform vec2 uDOn;
 #ifdef PAR
 uniform sampler2D uDP;
 uniform vec3 uPar;
+#endif
+#ifdef FOCUS
+uniform vec2 uFocus;
 #endif
 out vec4 o;
 const vec3 WARM = vec3(1.0, 0.86, 0.66);
@@ -454,11 +464,24 @@ void main() {
     float span = smoothstep(uLine.y - 0.01, uLine.y + 0.01, uv.y) * (1.0 - smoothstep(uLine.z - 0.01, uLine.z + 0.01, uv.y));
     c += WARM * (smoothstep(1.6, 0.0, dx) * 0.85 + smoothstep(7.0, 0.0, dx) * 0.16) * span * uLine.w;
   }
+  float keep = 0.0;
+#ifdef FOCUS
+  {
+    // MOCK33 (FB96): where the products are (the mask, widened by three of its texels: their contact shadows and edges
+    // stay with them), nothing is softened or dimmed; the room around them takes the focus's blur
+    vec2 mt = 3.0 / vec2(textureSize(uMask, 0));
+    float pm = 0.0;
+    for (int i = -1; i <= 1; i++)
+      for (int j = -1; j <= 1; j++) pm = max(pm, texture(uMask, st + vec2(float(i), float(j)) * mt).r);
+    keep = smoothstep(0.04, 0.5, pm);
+    if (uFocus.x > 0.0) c = mix(c, textureLod(uA, st, uFocus.y).rgb, uFocus.x * (1.0 - keep));
+  }
+#endif
   if (uVig > 0.0) {
     vec2 q = max(vec2(uVigBox.x - uv.x, uVigBox.z - uv.y), vec2(uv.x - uVigBox.y, uv.y - uVigBox.w));
-    c *= 1.0 - uVig * smoothstep(0.0, 0.22, length(max(q, 0.0)));
+    c *= 1.0 - uVig * (1.0 - keep) * smoothstep(0.0, 0.22, length(max(q, 0.0)));
   }
-  if (uEv != 0.0) c *= exp2(uEv);
+  if (uEv != 0.0) c *= exp2(uEv * (1.0 - 0.9 * keep));
 #ifdef DOOR
   if (uDoorR.y > 0.0) {
     // the door (temporary, in code): a plaster wall with a rounded portal, a walnut line round it, the jamb's shade
@@ -475,6 +498,7 @@ void main() {
 }`;
 
 const DISPLAY_UNIFORMS = [
+  'uFocus',
   'uA',
   'uB',
   'uMask',
@@ -657,7 +681,7 @@ export class TourGL {
     let p = this.displayProgs.get(flags);
     if (!p) {
       const gl = this.gl;
-      const defines = ['DOOR', 'BOX', 'MASK', 'MIX', 'PUSH', 'PAR'].filter((_, i) => flags & (1 << i)).map((d) => `#define ${d}\n`);
+      const defines = ['DOOR', 'BOX', 'MASK', 'MIX', 'PUSH', 'PAR', 'FOCUS'].filter((_, i) => flags & (1 << i)).map((d) => `#define ${d}\n`);
       const prog = this.program(DISPLAY_VS, DISPLAY_FS(defines.join('')));
       const loc: Record<string, WebGLUniformLocation | null> = {};
       for (const n of DISPLAY_UNIFORMS) loc[n] = gl.getUniformLocation(prog, n);
@@ -1024,7 +1048,8 @@ export class TourGL {
       (s.fx === FX.scan || s.fx === FX.dim || s.outline > 0 || s.pulse[1] > 0 || s.tint > 0 ? 4 : 0) |
       (s.mix > 0 ? 8 : 0) |
       (s.fx === FX.push ? 16 : 0) |
-      (s.par[0] !== 0 && s.depthP ? 32 : 0)
+      (s.par[0] !== 0 && s.depthP ? 32 : 0) |
+      (s.focus[0] > 0 ? 64 : 0)
     );
   }
 
@@ -1138,6 +1163,7 @@ export class TourGL {
       gl.uniform1i(u['uDP']!, 6);
       gl.uniform3f(u['uPar']!, s.par[0], s.par[1], s.par[2]);
     }
+    if (flags & 64) gl.uniform2f(u['uFocus']!, s.focus[0], s.focus[1]);
     // MOCK31 (FB86): the zoom plate (unit 7), or none
     const zp = this.plate;
     const zt = zp ? this.textures.get(zp.key) : undefined;

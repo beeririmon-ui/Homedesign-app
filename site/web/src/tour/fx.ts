@@ -394,6 +394,7 @@ export async function select(e: TourEngine, s: TourSlot, to: number, ms: number)
   if (change) await e.option(s.id, to);
   const ev0 = e.d.ev;
   const vig0 = e.d.vig;
+  const f0 = e.d.focus[0];
   await e.run(
     'select-reveal',
     e.reduce ? 0 : ms,
@@ -402,6 +403,7 @@ export async function select(e: TourEngine, s: TourSlot, to: number, ms: number)
       const light = EASE.out(t);
       e.d.ev = ev0 * (1 - light);
       e.d.vig = vig0 * (1 - light);
+      e.setFocus(f0 * (1 - light));
       if (!change) return;
       const k = EASE.camera(clamp01((t - 0.04) / 0.76));
       e.pose(s.id, [
@@ -412,6 +414,7 @@ export async function select(e: TourEngine, s: TourSlot, to: number, ms: number)
     () => {
       e.d.ev = 0;
       e.d.vig = 0;
+      e.setFocus(0);
       if (!change) return;
       e.selection = { ...e.selection, [s.id]: to };
       e.settle(s.id, true);

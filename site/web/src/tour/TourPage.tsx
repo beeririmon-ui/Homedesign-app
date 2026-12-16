@@ -2675,6 +2675,8 @@ export function TourPage() {
         e.d.ev = DIM.ev * ease;
         e.d.vig = DIM.vig * ease;
         e.d.vigBox = s.rect;
+        // MOCK33 (FB96): the room round the product goes soft, the product itself stays sharp and lit
+        e.setFocus(ease);
         // FB56: the camera moves in through the room: the near slides past the far (none at the start and at rest)
         e.d.par = [t >= 1 || to.z <= e.rest.z * 1.001 ? 0 : CLOSE_PAR * Math.sin(Math.PI * ease), (b[0] + b[1]) / 2, (b[2] + b[3]) / 2];
         // the wheel rises 0.15 s before the camera lands
@@ -2714,6 +2716,7 @@ export function TourPage() {
           if (live.current.open) {
             e.d.ev = 0;
             e.d.vig = 0;
+            e.setFocus(0);
             e.cam = { ...e.rest };
             e.render();
             stage.current?.classList.remove('zoomed');
@@ -2733,12 +2736,14 @@ export function TourPage() {
     const back = (lift: boolean) => {
       const ev0 = e.d.ev;
       const vig0 = e.d.vig;
+      const f0 = e.d.focus[0];
       const b = optionOf(o.slot, e.selection).box;
       const moves = e.cam.z > e.rest.z * 1.001;
       const also = (ease: number, t: number) => {
         if (lift) {
           e.d.ev = ev0 * (1 - ease);
           e.d.vig = vig0 * (1 - ease);
+          e.setFocus(f0 * (1 - ease));
         }
         // FB56: the camera moves back through the room: the near slides the other way (none at rest)
         e.d.par = [t >= 1 || !moves ? 0 : -CLOSE_PAR * Math.sin(Math.PI * ease), (b[0] + b[1]) / 2, (b[2] + b[3]) / 2];
@@ -2762,6 +2767,7 @@ export function TourPage() {
     } else await back(true);
     e.d.ev = 0;
     e.d.vig = 0;
+    e.setFocus(0);
     stage.current?.classList.remove('zoomed');
     setOpen(null);
     setZoomed(false);
