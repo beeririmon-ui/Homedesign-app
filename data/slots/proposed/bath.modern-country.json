@@ -1,0 +1,20 @@
+{
+  "room": "bath",
+  "style": "modern-country",
+  "base": "data/slots/bath.json",
+  "status": "proposal 2026-12-16 (master-designer, 0 tokens). Pending owner approval BIB-FB91. Not binding. Not rendered; blocked by IP44 lighting (FB50). See briefs/scene-modern-country-bath-2026-12-16.md.",
+  "source": ["docs/design-bible/modern-country.md 13", "docs/proposals/fb91-style-signatures-2026-12-14.md 3.3", "docs/proposals/modern-country-rooms-stage1-2026-12-04.md 6"],
+  "frames": ["B1-MC", "B2-MC"],
+  "signatures_in_frame": ["C12 (washstand set, ticking towels)", "C2 (sill jug)", "honey oak towel ladder"],
+  "unchanged_slots": ["shower-dispensers", "wall-sconce", "vanity-sconces", "bath-mat", "shower-stool", "shower-curtain", "floor-planter", "bath-towels", "storage-basket", "toilet-paper-stand", "bin", "toilet-brush", "ledge-planter", "reed-diffuser", "candle", "soap-dispenser", "toothbrush-cup", "vanity-vase", "towel-ring", "ceiling-light", "vanity-tray"],
+  "changed_slots": {
+    "window-sill-vase": {"typology": "C2 small milk jug", "replaces": "vase-cj-whitewashed-terracotta-amphora-28 and vase-aliexpress-vintage-distressed-clay-vase-589009", "envelope_cm": {"h": [18, 26]}, "status": "conditional (the C2 leads)"},
+    "towel-ladder": {"typology": "honey oak ladder (Bible: towels on a wooden ladder)", "replaces": "empty slot", "envelope_cm": {"w": [40, 50], "h": [150, 170]}, "status": "gap"},
+    "hand-towel": {"typology": "C12 ticking-stripe towel (1 cm stripe) as a wheel option", "replaces": null, "note": "the sage linen towel stays the default (the sage carrier)", "status": "gap"}
+  },
+  "new_slots": {
+    "washstand-set": {"typology": "C12 cream ceramic pitcher and basin", "replaces": null, "position": "B2: on the vanity top, beside the basin, away from the tap", "envelope_cm": {"pitcher_h": [20, 25], "basin_d": [25, 32]}, "frames": ["B2-MC"], "status": "gap"}
+  },
+  "removed_slots": {},
+  "count_note": "16 sold in the approved sheet; 8 empty, 3 of them lighting (IP44)"
+}

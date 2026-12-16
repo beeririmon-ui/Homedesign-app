@@ -1,0 +1,26 @@
+{
+  "room": "living",
+  "style": "mediterranean",
+  "base": "data/slots/living-room.json",
+  "status": "proposal 2026-12-16 (master-designer, 0 tokens). Pending owner approval BIB-FB91 (c: the FB100 layout). Not binding. M0-MED rendered and approved (FB57); FB92.1 reopened its wall; FB100 sets prints + small painted plates; FB99 approved Q83 on the eye-gate condition.",
+  "source": ["docs/design-bible/mediterranean.md 13 (proposal 1.1)", "docs/proposals/fb91-style-signatures-2026-12-14.md 3.1", "docs/proposals/fb91-picks-2026-12-16.md 3", "data/leads/fb98-med-plates-2026-12-16.md"],
+  "frames": ["M0-MED", "M1-MED"],
+  "signatures_in_frame": ["M2 (wall-plates)", "M3 (pendant)", "M6 (sofa-cover)", "M7 (sconces, candle-holders)", "M1 (floor-amphora)", "M5 (basket, pouf)", "M8 (M1 frame)"],
+  "unchanged_slots": ["curtains", "wall-decor", "wall-sconce", "vase", "rug", "floor-lamp", "planter", "cushions", "magazine-holder", "table-runner", "bowl"],
+  "changed_slots": {
+    "framed-art": {"typology": "prints, pair (was a trio)", "replaces": "the left two of the three olive frames stay; the right frame leaves for the plates", "position": "two thin olive frames 50 x 70 portrait, gap 8, on the left part of the trio's envelope (about 165 x 70, centre Z 1.47)", "default": "framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890 x2", "wheel": "prints in code (homography, FB67), 0 tokens", "status": "approved card; the layer is re-cut from the empty wall plate"},
+    "accent-sconces": {"typology": "M7 thin forged-iron arm with a linen shade, or limewashed ceramic", "replaces": "the travertine pair (W2)", "status": "gap"},
+    "pendant": {"typology": "M3 wicker bell", "replaces": "pendant-aliexpress-dense-woven-rattan-dome-pendant (stays in the wheel)", "default": "2411131016551618000 d 50 (d 40 if the 50 freight loses)", "wheel": ["2609110955101603300 True Colours D-40", "2611190132581606700 Type A-35cm"], "status": "conditional: the weave hides the bulb; bell not hat"},
+    "sofa-cover": {"typology": "M6 peshtemal on the built bench", "replaces": "the rendered throw", "status": "lead (AE, old)"},
+    "basket": {"typology": "M5 esparto with leather handles", "replaces": "the seagrass basket", "status": "gap"},
+    "candle-holders": {"typology": "M7 tall forged-iron candlesticks 25-40", "replaces": "candle-holders-aliexpress-matte-black-iron-pillar-set2 (japandi)", "status": "gap"},
+    "pouf": {"typology": "M5 esparto or woven palm", "replaces": "the Q35 pouf", "status": "gap"}
+  },
+  "new_slots": {
+    "wall-plates": {"typology": "M2 hand-painted plates, set of 3 (FB100)", "replaces": null, "position": "right of the frame pair, 12 from its edge, towards the window niche: d 22 on top, two d 19 below with a 4 gap; cluster about 42 x 45, centre at the frames' centre height (Z 1.47); invisible spring hangers; soft 1-2 cm contact shadow in the 17:00 sun direction", "envelope_cm": {"plate_d": [19, 22], "cluster": "<= 45 x 48"}, "frames": ["M0-MED"], "default": "2506280442591617300 7.6in (green leaves, terracotta flowers on cream; est. 7.0)", "wheel": ["A0FA5C69-D5F5-449D-84BF-F5ACB69AD918 (terracotta rim; only if the chosen code is visible in a photo; navy <= 3%)", "a d 28-40 single plate from IL or AE when found"], "rule": "one plate with blue at most; if a set has blue, no other blue in that combination", "status": "conditional: the designer's eye gate on the CJ photos (FB99)"},
+    "floor-amphora": {"typology": "M1 floor amphora h 55-75", "replaces": null, "position": "the window corner; the fibre cap is not affected", "frames": ["M0-MED"], "status": "gap (IL potter or nursery, through the owner)"},
+    "side-stool": {"typology": "M8 cork stool or side table d 35-40, h 40-45", "replaces": null, "position": "M1-MED: at the bench end", "frames": ["M1-MED"], "status": "gap"}
+  },
+  "removed_slots": {},
+  "count_note": "the print pair and the plate set are one product each (V7Q6)"
+}

@@ -1,0 +1,24 @@
+{
+  "rooms": ["kitchen-dining", "master", "work", "hall"],
+  "style": "warm-modern",
+  "base": ["data/slots/dining-room.json", "data/slots/master.json", "data/slots/work.json", "data/slots/hall.json"],
+  "status": "proposal 2026-12-16 (master-designer, 0 tokens). Pending owner approval BIB-FB91. Not binding. Every room here is rendered and approved; nothing changes without a costed round approved by the owner (fb91-style-signatures 5.2: 'warm modern, other rooms' about 2,900). One file for the four rooms because each has one or two rows; the bath and the kids rooms do not change.",
+  "source": ["docs/design-bible/warm-modern.md 'חתימה מוצרית'", "docs/proposals/fb91-style-signatures-2026-12-14.md 3.2-3.3"],
+  "changes": {
+    "kitchen-dining": {"centerpiece-vase": {"typology": "W9 stone pedestal bowl d 25-30", "replaces": "the rendered centerpiece", "status": "gap"}},
+    "master": {
+      "framed-art": {"typology": "W5 relief art", "replaces": "the rendered prints (stay in the wheel)", "status": "the M0-W relief SKU in another size"},
+      "bedside-lamp": {"typology": "W4 mushroom lamp on the nightstands, wheel only (the sconces are approved)", "replaces": null, "status": "gap"},
+      "bench-throw": {"typology": "W3 boucle", "replaces": "the rendered throw", "status": "gap"}
+    },
+    "work": {
+      "framed-art": {"typology": "W5 relief, in the wheel", "replaces": null, "status": "option"},
+      "desk-sculpture": {"typology": "W1", "replaces": null, "status": "leads (AE)"}
+    },
+    "hall": {
+      "framed-art": {"typology": "W5 relief", "replaces": "the rendered print", "status": "option"},
+      "umbrella-stand": {"typology": "W2 travertine", "replaces": null, "status": "gap"},
+      "runner-rug": {"typology": "wool loop", "replaces": "placeholder", "status": "placeholder"}
+    }
+  }
+}

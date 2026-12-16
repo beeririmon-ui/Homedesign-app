@@ -1,0 +1,21 @@
+{
+  "room": "master",
+  "style": "modern-country",
+  "base": "data/slots/master.json",
+  "status": "proposal 2026-12-16 (master-designer, 0 tokens). Pending owner approval BIB-FB91. Not binding. In the queue (Q01-Q03 plates and heroes, Q19, Q31): 0 tokens if it enters before the heroes. See briefs/scene-modern-country-master-2026-12-16.md.",
+  "source": ["docs/design-bible/modern-country.md 13", "docs/proposals/fb91-style-signatures-2026-12-14.md 3.3", "briefs/scene-modern-country-bedroom-2026-12-09.md 4"],
+  "frames": ["MB0-MC", "MB1-MC"],
+  "signatures_in_frame": ["C2 (nightstand jug)", "C3 (ladder, MB1)", "C6 (floor-lamp, gap)", "C7 (bench-basket)", "C9 (throw option)"],
+  "unchanged_slots": ["framed-art", "bedside-sconces", "sill-vase", "planter", "nightstand-tray", "trinket-dish", "bedside-carafe", "candle-holders", "pillowcases", "bedding", "cushions", "throw", "rug", "pendant", "framed-art-2", "shelf-vase-left", "shelf-vase-right", "bench-throw", "basket", "magazine-holder"],
+  "changed_slots": {
+    "nightstand-vase": {"typology": "C2 small milk jug", "replaces": "nightstand-vase-cj-unglazed-white-amphora-26 (amphora family is mediterranean)", "envelope_cm": {"h": [20, 28], "d": [10, 15]}, "position": "unchanged: on the tray, back (-1.95, 17.80); about half the nightstand height", "default": "2602251352141629400 relief jug (size to confirm) or 2602190754471608600 White 28 x 15", "status": "conditional: visual gate and size"},
+    "floor-lamp": {"typology": "C6 empire pleated shade on an antique brass stem", "replaces": "floor-lamp-aliexpress-pleated-walnut-37x158-062736 (the warm-modern lamp)", "envelope_cm": {"shade_d": [35, 45], "h": [150, 165]}, "status": "gap (gap sheet 12-04 11: 'full gap'); owner point in the brief"},
+    "bench-basket": {"typology": "C7 willow basket", "replaces": "basket-cj-jute-rope-cylinder Large (shared 6/6)", "envelope_cm": {"d": [33, 40], "h": [35, 42]}, "default": "basket-aliexpress-plant-basket-handles-wicker-464380 L already sits in the room; a second wicker basket of another weave", "status": "gap"},
+    "curtains": {"typology": "linen curtains (country default)", "replaces": "curtains-aliexpress-linen-blend-s-fold-180502 (default in nordic and warm modern)", "default": "curtains-aliexpress-natural-linen-curtains-84-784378 (7.5, already in the country work room)", "status": "price to confirm (yes* in the 12-04 sheet)"}
+  },
+  "new_slots": {
+    "blanket-ladder": {"typology": "C3 blanket ladder, honey oak", "replaces": null, "position": "MB1: leaning on the wall beside the bench end, about (-1.55, 20.05); the throw folded over a rung (the throw card)", "envelope_cm": {"w": [40, 45], "h": [150, 170]}, "frames": ["MB1-MC"], "status": "gap (IL carpenter through the owner)"}
+  },
+  "removed_slots": {},
+  "count_note": "20 slots; +1 ladder when found"
+}

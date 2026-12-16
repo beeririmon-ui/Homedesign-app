@@ -1,0 +1,21 @@
+{
+  "room": "master",
+  "style": "nordic",
+  "base": "data/slots/master.json",
+  "status": "proposal 2026-12-16 (master-designer, 0 tokens). Pending owner approval BIB-FB91. Not binding. The room is in the queue (plates and H-MB0 done; Q16-Q18, Q28-Q30 not fired): changes are 0 tokens if they enter before the group edits. See briefs/scene-nordic-master-2026-12-16.md.",
+  "source": ["docs/design-bible/nordic.md 13", "docs/proposals/fb91-style-signatures-2026-12-14.md 3.3", "briefs/scene-nordic-master-2026-12-09.md 4"],
+  "frames": ["MB0-N", "MB1-N"],
+  "signatures_in_frame": ["N1 (basket, bench-basket)", "N8 (throw, wheel)", "N7 (new peg)", "N2 (trinket box option)"],
+  "unchanged_slots": ["curtains", "framed-art", "bedside-sconces", "sill-vase", "planter", "floor-lamp", "nightstand-tray", "nightstand-vase", "trinket-dish", "bedside-carafe", "pillowcases", "bedding", "cushions", "throw", "rug", "pendant", "bench-throw", "magazine-holder"],
+  "changed_slots": {
+    "basket": {"typology": "N1 wood-chip basket", "replaces": "basket-cj-cotton-rope-white (MB1)", "envelope_cm": {"d": [35, 42], "h": [35, 45]}, "default": "1375325419217227776 (size to confirm) or 1373172854669053952 Khaki-L", "status": "conditional: visual gate and size"},
+    "bench-basket": {"typology": "N1 wood-chip basket, small", "replaces": "basket-cj-two-tone-rope-jute-white-30", "envelope_cm": {"d": [28, 32], "h": [28, 32]}, "default": "FC22024B-379E-4E08-9064-D0FFEAC6FB4F Big (size to confirm)", "status": "conditional"},
+    "candle-holders": {"typology": "white matte ceramic dish holders (pillar)", "replaces": "candle-holders-cj-travertine-pedestal (W2)", "envelope_cm": {"h": [1, 12]}, "status": "gap; owner point BIB-FB91 (b)"}
+  },
+  "new_slots": {
+    "wall-pegs": {"typology": "N7 round oak or ash pegs, set of 3", "replaces": null, "position": "MB1: the wall beside the reading corner, Z 1.55-1.65, empty pegs (nothing that is not a product hangs on them)", "envelope_cm": {"head_d": [4, 6], "set": 3}, "frames": ["MB1-N"], "default": "3256801712626120 beech (AE, waits for the API)", "status": "lead only; not drawn until a closed card (FB43)"}
+  },
+  "wheel_only": {"throw": {"typology": "N8 striped woven wool throw", "note": "option; the waffle stays the default", "status": "gap"}},
+  "removed_slots": {},
+  "count_note": "16 sold in the defaults; +1 if the pegs get a card"
+}

@@ -1,0 +1,20 @@
+{
+  "room": "hall",
+  "style": "nordic",
+  "base": "data/slots/hall.json",
+  "status": "proposal 2026-12-16 (master-designer, 0 tokens). Pending owner approval BIB-FB91. Not binding. Not rendered: all changes 0 tokens. See briefs/scene-nordic-entry-2026-12-16.md.",
+  "source": ["docs/design-bible/nordic.md 13", "docs/proposals/fb91-style-signatures-2026-12-14.md 3.3", "docs/proposals/nordic-rooms-stage1-2026-12-09.md 6"],
+  "frames": ["H0-N", "D0-N (to register)"],
+  "signatures_in_frame": ["N7 (wall-hooks)", "N4 (runner-rug, transit)", "N1 (basket)", "N8 (bench-throw option)"],
+  "unchanged_slots": ["framed-art", "table-lamp", "console-vessel", "storage-boxes", "bench-cushion", "bench-throw", "wall-sconce", "planter", "umbrella-stand", "door-mat", "exterior-wall-light"],
+  "changed_slots": {
+    "wall-hooks": {"typology": "N7 round oak or ash pegs (knagg), set of 3-5, single", "replaces": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4 (a cylinder peg rail reads generic)", "envelope_cm": {"head_d": [4, 6]}, "default": "3256801712626120 beech (AE, waits for the API); fallback the approved cylinder set", "status": "lead only"},
+    "basket": {"typology": "N1 wood-chip basket under the bench", "replaces": "basket-cj-jute-cotton-rope-cylinder-30-hall", "envelope_cm": {"d": [28, 34], "h": [26, 30]}, "status": "conditional (size); fallback the approved cream rope"},
+    "key-tray": {"typology": "light oak or white matte ceramic tray, always empty", "replaces": "key-tray-aliexpress-travertine-* (W2)", "envelope_cm": {"w": [16, 22], "d": [10, 14], "h": [2, 4]}, "status": "gap; owner point BIB-FB91 (b)"},
+    "runner-rug": {"typology": "N4 rag-rug runner", "replaces": "placeholder flat weave (FB43)", "envelope_cm": {"w": [60, 70], "l": [200, 240]}, "status": "placeholder 'soon' in the N4 language until a SKU is found"},
+    "ceiling-light": {"typology": "N6 wood drum close-to-ceiling, or a linen drum", "replaces": "ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40 (paper lantern exclusive to japandi, FB92.3)", "status": "gap (transit only, no layer)"}
+  },
+  "new_slots": {},
+  "removed_slots": {},
+  "count_note": "the station (hall + corridor) 9 sold in the approved defaults; ENT20 target 14-16"
+}
