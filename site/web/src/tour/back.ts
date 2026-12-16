@@ -31,7 +31,8 @@ export function asTicket(x: unknown): TourTicket | null {
   const sel: Record<string, number> = {};
   for (const [k, v] of Object.entries(t.sel as Record<string, unknown>)) if (typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 64) sel[k] = v;
   const v = t.view as { cu?: unknown; cv?: unknown } | undefined;
-  const view = v && typeof v.cu === 'number' && typeof v.cv === 'number' && v.cu >= 0 && v.cu <= 1 && v.cv >= 0 && v.cv <= 1 ? { cu: v.cu, cv: v.cv } : undefined;
+  const view =
+    v && typeof v.cu === 'number' && typeof v.cv === 'number' && v.cu >= 0 && v.cu <= 1 && v.cv >= 0 && v.cv <= 1 ? { cu: v.cu, cv: v.cv } : undefined;
   return { room: t.room, sel, slot: t.slot, product: typeof t.product === 'string' ? t.product : null, ...(view ? { view } : {}) };
 }
 

@@ -45,7 +45,7 @@ export function CartDrawer() {
   };
   return (
     <div class="cart-drawer" data-open={open ? '' : undefined} aria-hidden={open ? undefined : 'true'}>
-      <div class="cd-veil" onClick={() => (cartOpen.value = false)} />
+      <div class="cd-veil" aria-hidden="true" onClick={() => (cartOpen.value = false)} />
       <div class="cd-panel" ref={panel} role="dialog" aria-modal="true" aria-labelledby="cd-title" inert={!open}>
         <div class="cd-head">
           <h2 id="cd-title">
@@ -117,7 +117,7 @@ export function CartDrawer() {
                 <Price agorot={c!.subtotal_agorot} class="num" />
               </dd>
               <dt>משלוח</dt>
-              <dd>{eco ? (shippingFor('economy', c!.subtotal_agorot) === 0 ? 'חינם' : <Price agorot={eco.price_agorot} class="num" />) : 'בשלב הבא'}</dd>
+              <dd>{eco ? shippingFor('economy', c!.subtotal_agorot) === 0 ? 'חינם' : <Price agorot={eco.price_agorot} class="num" /> : 'בשלב הבא'}</dd>
             </dl>
             <p class="cd-note">המחירים כוללים מע״מ. ביטולים והחזרות לפי חוק הגנת הצרכן.</p>
             <button type="button" class="cd-pay" onClick={() => go('/checkout/')}>

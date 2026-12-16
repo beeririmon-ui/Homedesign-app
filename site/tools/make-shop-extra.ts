@@ -35,7 +35,12 @@ if (!existsSync(join(GENERATED, 'catalog.tour-rooms.public.json'))) {
  * page shows a crop of the plate round it. `.generated/shop-in-room.json`: { [product id]: { src, w, h, rect, box, frame } }
  */
 type Opt = { position: number; product_id: string | null; box: number[] };
-type Frame = { room: string; style?: string; slots: { id: string; fixed?: boolean; options: Opt[] }[]; zoom_plate?: { src: string; width: number; h: number; w: number; rect: number[]; slots: Record<string, number> } };
+type Frame = {
+  room: string;
+  style?: string;
+  slots: { id: string; fixed?: boolean; options: Opt[] }[];
+  zoom_plate?: { src: string; width: number; h: number; w: number; rect: number[]; slots: Record<string, number> };
+};
 const frames: Frame[] = [];
 for (const f of readdirSync(GENERATED).sort())
   if (/^tour\.[a-z0-9-]+\.[a-z-]+\.json$/.test(f) && !f.startsWith('tour.styles') && !f.includes('fixture')) {

@@ -2553,7 +2553,8 @@ export function TourPage() {
     const b = optionOf(s, e.selection).box;
     const reserve = closeReserve(live.current.lay, e.vp.h, !whole(), tall());
     const rails = live.current.lay === 'rails' && whole();
-    const at: [number, number] = (b[1] - b[0]) * fw * cap <= e.vp.w ? [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2] : (s.anchors[0] ?? [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2]);
+    const at: [number, number] =
+      (b[1] - b[0]) * fw * cap <= e.vp.w ? [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2] : (s.anchors[0] ?? [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2]);
     let c = clampCam({ cu: at[0], cv: at[1] + (e.vp.h * reserve) / 2 / (fh * cap), z: cap }, e.vp, tour.aspect);
     if (rails) c = overArc(c, b, e.vp, tour.aspect);
     return clear(e, c, b, at) ?? { ...e.rest };
@@ -3734,7 +3735,9 @@ export function TourPage() {
                   קנה את כל המראה
                 </button>
               ) : null}
-              {lookOpen ? <BuyLook frame={tour.room} slots={tour.slots} selection={engine.current?.selection ?? sel} onClose={() => setLookOpen(false)} /> : null}
+              {lookOpen ? (
+                <BuyLook frame={tour.room} slots={tour.slots} selection={engine.current?.selection ?? sel} onClose={() => setLookOpen(false)} />
+              ) : null}
             </div>
 
             <div class="tour-cell">

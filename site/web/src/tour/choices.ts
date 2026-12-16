@@ -54,7 +54,8 @@ export function keptChoices(): Map<string, Choices> {
       for (const [k, v] of Object.entries(o as Record<string, unknown>)) {
         if (!v || typeof v !== 'object' || !/^[a-z0-9-]+\|[a-z0-9-]+$/.test(k)) continue;
         const m: Choices = new Map();
-        for (const [slot, variant] of Object.entries(v as Record<string, unknown>)) if (typeof variant === 'string' && variant.length < 200) m.set(slot, variant);
+        for (const [slot, variant] of Object.entries(v as Record<string, unknown>))
+          if (typeof variant === 'string' && variant.length < 200) m.set(slot, variant);
         mem.set(k, m);
       }
   } catch {

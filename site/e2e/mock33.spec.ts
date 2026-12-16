@@ -38,7 +38,14 @@ const atRest = (page: Page) =>
     timeout: 120_000,
   });
 async function phone(browser: Browser, viewport = PHONE, reduce = true): Promise<Page> {
-  const ctx = await browser.newContext({ viewport, locale: 'he-IL', hasTouch: true, isMobile: true, deviceScaleFactor: 3, reducedMotion: reduce ? 'reduce' : 'no-preference' });
+  const ctx = await browser.newContext({
+    viewport,
+    locale: 'he-IL',
+    hasTouch: true,
+    isMobile: true,
+    deviceScaleFactor: 3,
+    reducedMotion: reduce ? 'reduce' : 'no-preference',
+  });
   const page = await ctx.newPage();
   await page.addInitScript(() => sessionStorage.setItem('hd-intro', '1'));
   return page;
@@ -227,7 +234,10 @@ test.describe('MOCK33: the phone first (FB96, FB97)', () => {
     await atRest(page);
     await page.keyboard.press('ArrowLeft');
     await page.waitForTimeout(300);
-    await page.getByRole('dialog').locator('.arc.ring .arc-card[aria-checked="true"]').evaluate((b: HTMLElement) => b.click());
+    await page
+      .getByRole('dialog')
+      .locator('.arc.ring .arc-card[aria-checked="true"]')
+      .evaluate((b: HTMLElement) => b.click());
     await page.waitForFunction(() => !window.__hdTourState?.open, undefined, { timeout: 30_000 });
     await atRest(page);
     const sel = () => page.evaluate(() => window.__hdTour!.selection['framed-art']);
@@ -343,8 +353,13 @@ test.describe('MOCK33: the phone first (FB96, FB97)', () => {
         const p = document.querySelector('.tour-peek') as HTMLElement;
         const r = p.getBoundingClientRect();
         const w = document.querySelector('.tour-win')!.getBoundingClientRect();
-        const name = p.querySelector('.tour-peek-name')!.getBoundingClientRect();
-        return { op: Number(p.style.opacity || getComputedStyle(p).opacity), edge: Math.min(Math.abs(r.left - w.left), Math.abs(w.right - r.right)), w: r.width, nameW: name.width };
+        const name = p.querySelector('.tour-peek-text')!.getBoundingClientRect();
+        return {
+          op: Number(p.style.opacity || getComputedStyle(p).opacity),
+          edge: Math.min(Math.abs(r.left - w.left), Math.abs(w.right - r.right)),
+          w: r.width,
+          nameW: name.width,
+        };
       });
       expect(sign.op, 'the sign shows while stretched').toBeGreaterThan(0.2);
       expect(sign.edge, 'at the very edge').toBeLessThanOrEqual(8);

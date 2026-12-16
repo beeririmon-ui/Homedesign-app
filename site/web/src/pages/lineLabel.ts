@@ -19,7 +19,12 @@ export function hebrewOption(s: string | null | undefined): string {
     .replace(/(\d(?:[.,]\d+)?)\s*cm\b/gi, '$1 ס"מ')
     .replace(/(\d(?:[.,]\d+)?)\s*mm\b/gi, '$1 מ"מ')
     .split(/\s*·\s*/)
-    .map((part) => part.replace(/(^|[\s,])(?=[0-9A-Z]*[A-Z])(?=[0-9A-Z]*\d)[0-9A-Z]{4,}(?=$|[\s,])/g, '$1').replace(/^[\s,]+|[\s,]+$/g, '').replace(/,\s*,/g, ','))
+    .map((part) =>
+      part
+        .replace(/(^|[\s,])(?=[0-9A-Z]*[A-Z])(?=[0-9A-Z]*\d)[0-9A-Z]{4,}(?=$|[\s,])/g, '$1')
+        .replace(/^[\s,]+|[\s,]+$/g, '')
+        .replace(/,\s*,/g, ','),
+    )
     .filter(Boolean)
     .join(' · ')
     .replace(/\s*·\s*,\s*/g, ', ');

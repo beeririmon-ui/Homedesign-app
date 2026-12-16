@@ -9,7 +9,7 @@
  * What an option sells is the shop's own record (web/src/catalog.ts, with the tour's products: MOCK33 FB97.1): a line
  * the shop cannot sell (no product, no price, out of stock) is left out with its reason, never added at a made-up price.
  */
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { formatIls } from '@hd/shared/money';
 import { product } from '../catalog';
 import { variantFromKey } from '../pdp/options';
@@ -63,7 +63,8 @@ export function AddToCart({ frame, s, o }: { frame: string; s: TourSlot; o: Tour
         {SHOP_SOON_HE}
       </span>
     );
-  const done = line.items.every((x) => justAdded.value === `${x.variant}:set`) || (line.items.length > 1 && justAdded.value === `${line.items.at(-1)!.variant}:set`);
+  const done =
+    line.items.every((x) => justAdded.value === `${x.variant}:set`) || (line.items.length > 1 && justAdded.value === `${line.items.at(-1)!.variant}:set`);
   return (
     <button type="button" class="tour-add" data-add={s.id} disabled={cartBusy.value} onClick={() => void add(line.items)}>
       {done ? 'נוסף לסל' : 'הוספה לסל'}
@@ -73,18 +74,36 @@ export function AddToCart({ frame, s, o }: { frame: string; s: TourSlot; o: Tour
 
 /** FB97.3: the frame's look, as it is on screen: every for-sale product at its wheel's option */
 export function lookOf(frame: string, slots: readonly TourSlot[], selection: Readonly<Record<string, number>>): { lines: BuyLine[]; total: number } {
-  const lines = slots
-    .filter((s) => !s.fixed && s.options.length)
-    .map((s) => buyLine(frame, s, s.options[(selection[s.id] ?? 1) - 1] ?? s.options[0]!));
+  const lines = slots.filter((s) => !s.fixed && s.options.length).map((s) => buyLine(frame, s, s.options[(selection[s.id] ?? 1) - 1] ?? s.options[0]!));
   return { lines, total: lines.reduce((a, l) => a + ('items' in l ? l.price : 0), 0) };
 }
 
 /** FB97.3: the sheet: the lines and the total, the left-out ones and why, then all of it into the cart */
-export function BuyLook({ frame, slots, selection, onClose }: { frame: string; slots: readonly TourSlot[]; selection: Readonly<Record<string, number>>; onClose: () => void }) {
+export function BuyLook({
+  frame,
+  slots,
+  selection,
+  onClose,
+}: {
+  frame: string;
+  slots: readonly TourSlot[];
+  selection: Readonly<Record<string, number>>;
+  onClose: () => void;
+}) {
   const { lines, total } = lookOf(frame, slots, selection);
   const sold = lines.filter((l): l is Extract<BuyLine, { items: BuyItem[] }> => 'items' in l);
   const left = lines.filter((l): l is Extract<BuyLine, { skip: string }> => 'skip' in l);
   const [busy, setBusy] = useState(false);
+  // Escape closes the sheet (and nothing under it)
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      onClose();
+    };
+    addEventListener('keydown', key, true);
+    return () => removeEventListener('keydown', key, true);
+  }, [onClose]);
   const all = async () => {
     setBusy(true);
     const ok = await add(sold.flatMap((l) => l.items));
@@ -96,7 +115,7 @@ export function BuyLook({ frame, slots, selection, onClose }: { frame: string; s
   };
   return (
     <div class="buy-look" role="dialog" aria-modal="true" aria-labelledby="bl-title">
-      <div class="bl-veil" onClick={onClose} />
+      <div class="bl-veil" aria-hidden="true" onClick={onClose} />
       <div class="bl-panel">
         <div class="bl-head">
           <h2 id="bl-title">קנה את כל המראה</h2>
