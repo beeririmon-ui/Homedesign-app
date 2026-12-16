@@ -1,0 +1,3308 @@
+{
+ "id": "estimate-all-rooms-2026-12-16",
+ "date": "2026-12-16",
+ "author": "general-purpose (stage 1 of \"הערכה לכל החדרים ושתכיני הכל לפני הרינדור\")",
+ "rules": "no var2 call, no estimate call; prices from status/var2-queue.json and the skills: seedream 2K 650, nano-banana-2 2K 400, flux-2 1K 250 (320 planned per still with matte), remove-bg 50, kling-3-omni 324/s, topaz x2 300",
+ "budget": {
+  "available": 200162,
+  "approved_queue": 170620,
+  "fallback_reserve": 2400,
+  "left_after_queue": 27142,
+  "note": "available = 200,000 top-up + 162; approved queue = 156,280 (status/var2-queue.md) + FB99 13,440 (Q80-Q88) + 900 (Q78)"
+ },
+ "coverage": {
+  "warm-modern": {
+   "hall": [
+    "site",
+    "D0, HT2 and the arrival walk FB19 on site",
+    [],
+    "all"
+   ],
+   "living": [
+    "site",
+    "M0-W on site",
+    [
+     "Q07",
+     "Q48",
+     "Q62",
+     "Q63",
+     "Q73",
+     "Q78",
+     "Q80",
+     "Q85",
+     "Q40"
+    ],
+    "all; FB82 wheels and FB91 W5 queued"
+   ],
+   "kitchen": [
+    "site",
+    "D1, D2 on site",
+    [
+     "Q49",
+     "Q67",
+     "Q68",
+     "Q78"
+    ],
+    "all; FB82 wheels queued"
+   ],
+   "master": [
+    "site",
+    "MB0, MB1 on site",
+    [
+     "Q08",
+     "Q09",
+     "Q13",
+     "Q14",
+     "Q50",
+     "Q69",
+     "Q72",
+     "Q75",
+     "Q76",
+     "Q78"
+    ],
+    "all; FB82 wheels queued"
+   ],
+   "boy": [
+    "site",
+    "K-boy on site",
+    [
+     "Q11",
+     "Q52"
+    ],
+    "all; FB82 wheels queued"
+   ],
+   "girl": [
+    "site",
+    "K-girl on site",
+    [
+     "Q71",
+     "Q52"
+    ],
+    "all"
+   ],
+   "bath": [
+    "site",
+    "B1, B2 on site",
+    [
+     "Q51"
+    ],
+    "all"
+   ],
+   "work": [
+    "site",
+    "W0 on site",
+    [
+     "Q10",
+     "Q53"
+    ],
+    "all"
+   ],
+   "transitions": [
+    "partial",
+    "arrival + legs 1-5 on site; leg 6 (girl>work) is a code fade",
+    [],
+    "leg 6 waits for the owner (~7,100 bare)"
+   ]
+  },
+  "nordic": {
+   "living": [
+    "site",
+    "M0-N on site",
+    [
+     "Q37",
+     "Q42",
+     "Q56",
+     "Q57",
+     "Q86"
+    ],
+    "all; FB82 + FB91 N6 queued"
+   ],
+   "kitchen": [
+    "site",
+    "D1-N, D2-N on site (FB71)",
+    [
+     "Q05",
+     "Q06",
+     "Q43",
+     "Q87"
+    ],
+    "all"
+   ],
+   "master": [
+    "queue",
+    "plates P-MB0/P-MB1 and H-MB0 done (2,500); H-MB1 failed at 0",
+    [
+     "Q04",
+     "Q16",
+     "Q17",
+     "Q18",
+     "Q28",
+     "Q29",
+     "Q30"
+    ],
+    "stage 0, stage 1 (partial)"
+   ],
+   "boy": [
+    "queue",
+    "clay, guide plate/hero, depth done (0)",
+    [
+     "Q20",
+     "Q24"
+    ],
+    "stage 0, clay; stage 2 not queued"
+   ],
+   "girl": [
+    "queue",
+    "clay done (0)",
+    [
+     "Q22",
+     "Q25"
+    ],
+    "stage 0, clay; stage 2 not queued"
+   ],
+   "work": [
+    "none",
+    "selection approved (FB63), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "bath": [
+    "none",
+    "selection approved (FB63), last in the queue (FB50: IP44 lamp)",
+    [],
+    "approval 2 only"
+   ],
+   "hall": [
+    "none",
+    "selection approved (FB63); H0-N waits for a CE console lamp",
+    [],
+    "approval 2 only"
+   ],
+   "transitions": [
+    "none",
+    "FB53: at the end",
+    [],
+    "-"
+   ]
+  },
+  "modern-country": {
+   "living": [
+    "site",
+    "M0-MC on site",
+    [
+     "Q38",
+     "Q44",
+     "Q58",
+     "Q59",
+     "Q70",
+     "Q80",
+     "Q82",
+     "Q88"
+    ],
+    "all"
+   ],
+   "kitchen": [
+    "site",
+    "D1-MC, D2-MC on site (FB69)",
+    [
+     "Q45"
+    ],
+    "all"
+   ],
+   "master": [
+    "queue",
+    "stages 1-2 done (5,400): plates, heroes, 4 group edits, 3 wheel edits",
+    [
+     "Q01",
+     "Q02",
+     "Q03",
+     "Q19",
+     "Q31"
+    ],
+    "stages 0-2"
+   ],
+   "boy": [
+    "queue",
+    "clay done (0)",
+    [
+     "Q21",
+     "Q26"
+    ],
+    "stage 0, clay; stage 2 not queued"
+   ],
+   "girl": [
+    "queue",
+    "clay done (0)",
+    [
+     "Q23",
+     "Q27"
+    ],
+    "stage 0, clay; stage 2 not queued"
+   ],
+   "work": [
+    "none",
+    "selection approved (FB50); waits for the AE picture-light draft",
+    [],
+    "approval 2 only"
+   ],
+   "bath": [
+    "none",
+    "selection approved (FB50); 3 lighting slots empty",
+    [],
+    "approval 2 only"
+   ],
+   "hall": [
+    "none",
+    "selection approved (FB50)",
+    [],
+    "approval 2 only"
+   ],
+   "transitions": [
+    "none",
+    "FB53",
+    [],
+    "-"
+   ]
+  },
+  "boho": {
+   "living": [
+    "site",
+    "M0-B on site (FB68)",
+    [
+     "Q41",
+     "Q54",
+     "Q64",
+     "Q80",
+     "Q81"
+    ],
+    "all"
+   ],
+   "kitchen": [
+    "none",
+    "selection approved (FB50), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "master": [
+    "none",
+    "selection approved (FB50), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "boy": [
+    "none",
+    "selection approved (FB50), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "girl": [
+    "none",
+    "selection approved (FB50), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "work": [
+    "none",
+    "selection approved (FB50), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "bath": [
+    "none",
+    "selection approved (FB50), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "hall": [
+    "none",
+    "selection approved (FB50), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "transitions": [
+    "none",
+    "FB53",
+    [],
+    "-"
+   ]
+  },
+  "mediterranean": {
+   "living": [
+    "site",
+    "M0-MED on site (FB57)",
+    [
+     "Q55",
+     "Q65",
+     "Q66",
+     "Q80",
+     "Q83"
+    ],
+    "all"
+   ],
+   "kitchen": [
+    "none",
+    "brief written (briefs/scene-mediterranean-dining-2026-12-08.md), no clay",
+    [],
+    "stage 0"
+   ],
+   "master": [
+    "none",
+    "selection approved (FB50), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "boy": [
+    "none",
+    "selection approved (FB50), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "girl": [
+    "none",
+    "selection approved (FB50), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "work": [
+    "none",
+    "selection approved (FB50), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "bath": [
+    "none",
+    "selection approved (FB50), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "hall": [
+    "none",
+    "selection approved (FB50), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "transitions": [
+    "none",
+    "FB53",
+    [],
+    "-"
+   ]
+  },
+  "japandi": {
+   "living": [
+    "site",
+    "M0-J on site (FB52)",
+    [
+     "Q39",
+     "Q46",
+     "Q60",
+     "Q61",
+     "Q80",
+     "Q84"
+    ],
+    "all"
+   ],
+   "kitchen": [
+    "site",
+    "D1-J, D2-J on site (FB59)",
+    [
+     "Q47",
+     "Q74",
+     "Q77"
+    ],
+    "all"
+   ],
+   "master": [
+    "none",
+    "brief written (briefs/scene-japandi-master-2026-12-08.md), no clay",
+    [],
+    "stage 0"
+   ],
+   "boy": [
+    "none",
+    "selection approved (FB50), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "girl": [
+    "none",
+    "selection approved (FB50), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "work": [
+    "none",
+    "selection approved (FB50), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "bath": [
+    "none",
+    "selection approved (FB50), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "hall": [
+    "none",
+    "selection approved (FB50), no brief",
+    [],
+    "approval 2 only"
+   ],
+   "transitions": [
+    "none",
+    "FB53",
+    [],
+    "-"
+   ]
+  }
+ },
+ "history": {
+  "source_ledgers": [
+   "assets/prompts/nordic-house-2026-12-09/jobs.json",
+   "assets/prompts/modern-country-house-2026-12-09/jobs.json",
+   "assets/prompts/japandi-house-2026-12-05/jobs.json",
+   "assets/prompts/styles-hero-2026-12-03/jobs.json",
+   "assets/renders/*/warm-modern/*/jobs.json",
+   "assets/prompts/wm-stills-2026-11-28/jobs.json",
+   "assets/prompts/wm-wheels-r1-2026-11-28/jobs.json",
+   "assets/prompts/wm-wheels-r2-2026-12-01/jobs.json",
+   "assets/prompts/transitions.warm-modern/jobs-fb19.json",
+   "assets/prompts/transitions.warm-modern/jobs-fb21.json",
+   "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/jobs-m0n-tour.json",
+   "status/var2-queue.json (FB82 planned)"
+  ],
+  "rooms_actual": {
+   "kitchen D1+D2": {
+    "nordic": 7050,
+    "modern-country": 7100,
+    "japandi": 8200,
+    "warm-modern": 7300
+   },
+   "master MB0+MB1": {
+    "warm-modern": 9550,
+    "modern-country": 6600,
+    "nordic": 6100
+   },
+   "bath B1+B2": {
+    "warm-modern": 5000
+   },
+   "boy": {
+    "warm-modern": 3450
+   },
+   "girl": {
+    "warm-modern": 1200
+   },
+   "work": {
+    "warm-modern": 2650
+   },
+   "hall/arrival stills": {
+    "warm-modern": 12260
+   },
+   "living hero (reference)": {
+    "japandi": 4900,
+    "mediterranean": 7100,
+    "modern-country": 5750,
+    "boho": 4350,
+    "nordic tour": 2950
+   }
+  },
+  "notes_rooms_actual": "build only (stages 1-2 + fix, no product-page stills and no wheel rounds); MC master and Nordic master include their queued Q rows (Q01-Q03; Q04, Q16, Q17, Q28, Q29), stills excluded",
+  "stages": {
+   "stage0_brief": {
+    "credits": 0,
+    "note": "master-designer, tokens only"
+   },
+   "stage1_clay_plate_hero": {
+    "kitchen": [
+     1700,
+     3250,
+     3900
+    ],
+    "master": [
+     2350,
+     2600,
+     2900
+    ],
+    "bath": [
+     2600
+    ],
+    "boy": [
+     650
+    ],
+    "girl": [
+     0
+    ],
+    "work": [
+     650
+    ],
+    "living": [
+     1300,
+     1300,
+     2100
+    ],
+    "note": "clay 0; plate/hero seedream 650 (nano 400 as retry); WM rooms had no separate hero (defaults by edits), so their stage 1 is low and stage 2 high"
+   },
+   "stage2_group_edits_sample": {
+    "kitchen": [
+     1200,
+     4000,
+     5600
+    ],
+    "master": [
+     2800,
+     3200,
+     4000
+    ],
+    "bath": [
+     2400
+    ],
+    "boy": [
+     2800
+    ],
+    "girl": [
+     1200
+    ],
+    "work": [
+     2000
+    ],
+    "living": [
+     1600,
+     2000,
+     2000
+    ]
+   },
+   "studio_stills_per_room_wm": {
+    "living": 6050,
+    "dining": 6850,
+    "bath": 6800,
+    "master": 4750,
+    "boy": 2950,
+    "girl": 2250,
+    "work": 5300,
+    "note": "FB29 round: 34,950 vs 28,800 cap (+21%); ~136 variants in the WM studio manifest + FB20 6,440; per still ~300-330 incl. matte; N dining 1,950 for 4 SKUs (488 per SKU with 3 retries)"
+   },
+   "wheels_to_3_wm_r1_r2": {
+    "living": 9150,
+    "dining": 4350,
+    "bath": 8900,
+    "master": 7550,
+    "work": 7900,
+    "boy": 1000,
+    "girl": 1200
+   },
+   "wheels_to_8_fb82_planned_per_frame": {
+    "values": [
+     10800,
+     4600,
+     6800,
+     3600,
+     12800,
+     14000,
+     4000,
+     6000,
+     5200,
+     800,
+     800,
+     6400,
+     8800,
+     7600
+    ],
+    "min": 800,
+    "median": 6200,
+    "max": 14000,
+    "average_incl_stills": 7032,
+    "note": "Q42-Q55 before the FB92 freeze, edits only, divided by frames; + stills 20,480 / 21 frames"
+   },
+   "fix_round": {
+    "values": [
+     800,
+     1200,
+     400,
+     1250,
+     400,
+     1600
+    ],
+    "min": 400,
+    "median": 1000,
+    "max": 1600,
+    "note": "MC dining, J living, MED living fix1, MC living, B living, WM living fix1; FB94 fixes 400 each"
+   },
+   "retry_overhead": {
+    "nordic dining": 0.29,
+    "modern-country dining": 0.3,
+    "japandi dining": 0.2,
+    "modern-country master": 0.0,
+    "warm-modern MB1": 0.47,
+    "wm stills round": 0.21,
+    "actual_vs_sheet_render": {
+     "nordic dining": 1.11,
+     "modern-country dining": 1.31,
+     "japandi dining": 1.64,
+     "modern-country master": 1.22,
+     "nordic master": 1.05
+    },
+    "median_factor": 1.22,
+    "note": "failed calls are 0 credits (MC master: 6 failed, 0 paid)"
+   },
+   "transitions_wm": {
+    "arrival_fb19": 5832,
+    "pilot_clips": 2592,
+    "legs": {
+     "1": 3242,
+     "2": 12320,
+     "3": 11650,
+     "4": 4214,
+     "5": 5838
+    },
+    "corridor_stills_CM_CK": 2600,
+    "leg_min": 3242,
+    "leg_median": 5838,
+    "leg_max": 12320,
+    "total_spent": 48288,
+    "leg6_bare_projection": 7100,
+    "plan_factor": "1.4-1.5 (room-transitions §7)"
+   }
+  }
+ },
+ "model": {
+  "base": "build left = stage-1 sheet plan (render + new stills) x 1.25 (actual/plan median 1.22), less what is spent and what the approved queue already buys; + wheels to 3 = wheel frames x 3,665 x 1.25 (FB82 tier 1: 76,960 / 21 live frames)",
+  "lean": "build left only (the sample slot keeps its 3 options): every room on the site with its defaults",
+  "full": "base + wheels 3 -> 8 = wheel frames x 3,368 x 1.25 (FB82 tiers 2-3: 70,720 / 21), kids x 9/5 for 12 + transitions per house = arrival 5,832 + 6 legs x 5,838 (WM median leg)",
+  "ceiling": "every wheel slot of the selection to 8 (12 kids) at 271 per option (FB82 147,680 / 545), x 1.25: an upper bound, candidate-limited in practice (FB82 found 63%)",
+  "params": {
+   "TIER1_PER_FRAME": 3665,
+   "TIER3_MINUS_1_PER_FRAME": 3368,
+   "OVER": 1.25,
+   "OPT": {
+    "1": 240,
+    "2": 300,
+    "3": 240
+   },
+   "CAND": 0.63,
+   "LEG_MEDIAN": 5838,
+   "ARRIVAL": 5832
+  }
+ },
+ "cells": [
+  {
+   "style": "nordic",
+   "room": "master",
+   "frames": 2,
+   "wheel_frames": 2,
+   "model_base": 11512,
+   "model_wheels_to3": 9162,
+   "model_wheels_3_to_target": 8420,
+   "model_full_no_transitions": 19932,
+   "sheet": "docs/proposals/nordic-rooms-stage1-2026-12-09.md §11",
+   "selection": "data/selections/master.nordic.json",
+   "wheel_slots": 19,
+   "empty_slots": 3,
+   "unpriced_slots": 6,
+   "queued": [
+    "Q04",
+    "Q16",
+    "Q17",
+    "Q18",
+    "Q28",
+    "Q29",
+    "Q30"
+   ],
+   "spent": 2500,
+   "plan_render": 5800,
+   "plan_stills": 2240,
+   "base_render_left": 1150,
+   "base_stills_left": 1200,
+   "to3_options": 13,
+   "to3_credits": 4875,
+   "to3_source_options": 23,
+   "to3_source_credits": 8625,
+   "base_total": 15850,
+   "base_now": 7225,
+   "to_target_options": 95,
+   "to_target_credits": 35625,
+   "to_target_likely": 22444,
+   "topaz_optional": 600,
+   "lean": 2350
+  },
+  {
+   "style": "nordic",
+   "room": "boy",
+   "frames": 1,
+   "wheel_frames": 1,
+   "model_base": 8806,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 7578,
+   "model_full_no_transitions": 16384,
+   "sheet": "docs/proposals/nordic-rooms-stage1-2026-12-09.md §11",
+   "selection": "data/selections/boy.nordic.json",
+   "wheel_slots": 11,
+   "empty_slots": 0,
+   "unpriced_slots": 6,
+   "queued": [
+    "Q20",
+    "Q24"
+   ],
+   "spent": 0,
+   "plan_render": 2500,
+   "plan_stills": 1920,
+   "base_render_left": 1825,
+   "base_stills_left": 2400,
+   "to3_options": 2,
+   "to3_credits": 600,
+   "to3_source_options": 18,
+   "to3_source_credits": 5400,
+   "base_total": 10225,
+   "base_now": 4825,
+   "to_target_options": 99,
+   "to_target_credits": 29700,
+   "to_target_likely": 18711,
+   "topaz_optional": 300,
+   "lean": 4225
+  },
+  {
+   "style": "nordic",
+   "room": "girl",
+   "frames": 1,
+   "wheel_frames": 1,
+   "model_base": 6643,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 7578,
+   "model_full_no_transitions": 14221,
+   "sheet": "docs/proposals/nordic-rooms-stage1-2026-12-09.md §11",
+   "selection": "data/selections/girl.nordic.json",
+   "wheel_slots": 11,
+   "empty_slots": 0,
+   "unpriced_slots": 6,
+   "queued": [
+    "Q22",
+    "Q25"
+   ],
+   "spent": 0,
+   "plan_render": 1850,
+   "plan_stills": 320,
+   "base_render_left": 1662,
+   "base_stills_left": 400,
+   "to3_options": 2,
+   "to3_credits": 600,
+   "to3_source_options": 18,
+   "to3_source_credits": 5400,
+   "base_total": 8062,
+   "base_now": 2662,
+   "to_target_options": 99,
+   "to_target_credits": 29700,
+   "to_target_likely": 18711,
+   "topaz_optional": 300,
+   "lean": 2062
+  },
+  {
+   "style": "nordic",
+   "room": "work",
+   "frames": 1,
+   "wheel_frames": 1,
+   "model_base": 9506,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 4210,
+   "model_full_no_transitions": 13716,
+   "sheet": "docs/proposals/nordic-rooms-stage1-2026-12-09.md §11",
+   "selection": "data/selections/work.nordic.json",
+   "wheel_slots": 14,
+   "empty_slots": 4,
+   "unpriced_slots": 9,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 3300,
+   "plan_stills": 640,
+   "base_render_left": 4125,
+   "base_stills_left": 800,
+   "to3_options": 3,
+   "to3_credits": 900,
+   "to3_source_options": 23,
+   "to3_source_credits": 6900,
+   "base_total": 12725,
+   "base_now": 5825,
+   "to_target_options": 70,
+   "to_target_credits": 21000,
+   "to_target_likely": 13230,
+   "topaz_optional": 300,
+   "lean": 4925
+  },
+  {
+   "style": "nordic",
+   "room": "bath",
+   "frames": 2,
+   "wheel_frames": 2,
+   "model_base": 17012,
+   "model_wheels_to3": 9162,
+   "model_wheels_3_to_target": 8420,
+   "model_full_no_transitions": 25432,
+   "sheet": "docs/proposals/nordic-rooms-stage1-2026-12-09.md §11",
+   "selection": "data/selections/bath.nordic.json",
+   "wheel_slots": 20,
+   "empty_slots": 5,
+   "unpriced_slots": 12,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 5000,
+   "plan_stills": 1280,
+   "base_render_left": 6250,
+   "base_stills_left": 1600,
+   "to3_options": 5,
+   "to3_credits": 1875,
+   "to3_source_options": 33,
+   "to3_source_credits": 12375,
+   "base_total": 22100,
+   "base_now": 9725,
+   "to_target_options": 100,
+   "to_target_credits": 37500,
+   "to_target_likely": 23625,
+   "topaz_optional": 600,
+   "lean": 7850
+  },
+  {
+   "style": "nordic",
+   "room": "hall",
+   "frames": 3,
+   "wheel_frames": 1,
+   "model_base": 15681,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 4210,
+   "model_full_no_transitions": 19891,
+   "sheet": "docs/proposals/nordic-rooms-stage1-2026-12-09.md §11",
+   "selection": "data/selections/hall.nordic.json",
+   "wheel_slots": 16,
+   "empty_slots": 6,
+   "unpriced_slots": 13,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 6000,
+   "plan_stills": 2880,
+   "base_render_left": 7500,
+   "base_stills_left": 3600,
+   "to3_options": 5,
+   "to3_credits": 1500,
+   "to3_source_options": 25,
+   "to3_source_credits": 7500,
+   "base_total": 20100,
+   "base_now": 12600,
+   "to_target_options": 80,
+   "to_target_credits": 24000,
+   "to_target_likely": 15120,
+   "topaz_optional": 900,
+   "lean": 11100
+  },
+  {
+   "style": "modern-country",
+   "room": "master",
+   "frames": 2,
+   "wheel_frames": 2,
+   "model_base": 10192,
+   "model_wheels_to3": 9162,
+   "model_wheels_3_to_target": 8420,
+   "model_full_no_transitions": 18612,
+   "sheet": "docs/proposals/modern-country-rooms-stage1-2026-12-04.md §12",
+   "selection": "data/selections/master.modern-country.json",
+   "wheel_slots": 23,
+   "empty_slots": 3,
+   "unpriced_slots": 6,
+   "queued": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q19",
+    "Q31"
+   ],
+   "spent": 5400,
+   "plan_render": 5400,
+   "plan_stills": 3520,
+   "base_render_left": 150,
+   "base_stills_left": 880,
+   "to3_options": 18,
+   "to3_credits": 6750,
+   "to3_source_options": 26,
+   "to3_source_credits": 9750,
+   "base_total": 17530,
+   "base_now": 7780,
+   "to_target_options": 115,
+   "to_target_credits": 43125,
+   "to_target_likely": 27169,
+   "topaz_optional": 600,
+   "lean": 1030
+  },
+  {
+   "style": "modern-country",
+   "room": "boy",
+   "frames": 1,
+   "wheel_frames": 1,
+   "model_base": 11406,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 7578,
+   "model_full_no_transitions": 18984,
+   "sheet": "docs/proposals/modern-country-rooms-stage1-2026-12-04.md §12",
+   "selection": "data/selections/kids.modern-country.json#rooms.boy",
+   "wheel_slots": 19,
+   "empty_slots": 3,
+   "unpriced_slots": 6,
+   "queued": [
+    "Q21",
+    "Q26"
+   ],
+   "spent": 0,
+   "plan_render": 3300,
+   "plan_stills": 3200,
+   "base_render_left": 2825,
+   "base_stills_left": 4000,
+   "to3_options": 6,
+   "to3_credits": 1800,
+   "to3_source_options": 30,
+   "to3_source_credits": 9000,
+   "base_total": 17625,
+   "base_now": 8625,
+   "to_target_options": 171,
+   "to_target_credits": 51300,
+   "to_target_likely": 32319,
+   "topaz_optional": 300,
+   "lean": 6825
+  },
+  {
+   "style": "modern-country",
+   "room": "girl",
+   "frames": 1,
+   "wheel_frames": 1,
+   "model_base": 10543,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 7578,
+   "model_full_no_transitions": 18121,
+   "sheet": "docs/proposals/modern-country-rooms-stage1-2026-12-04.md §12",
+   "selection": "data/selections/kids.modern-country.json#rooms.girl",
+   "wheel_slots": 19,
+   "empty_slots": 3,
+   "unpriced_slots": 6,
+   "queued": [
+    "Q23",
+    "Q27"
+   ],
+   "spent": 0,
+   "plan_render": 3050,
+   "plan_stills": 2240,
+   "base_render_left": 3162,
+   "base_stills_left": 2800,
+   "to3_options": 6,
+   "to3_credits": 1800,
+   "to3_source_options": 30,
+   "to3_source_credits": 9000,
+   "base_total": 16762,
+   "base_now": 7762,
+   "to_target_options": 171,
+   "to_target_credits": 51300,
+   "to_target_likely": 32319,
+   "topaz_optional": 300,
+   "lean": 5962
+  },
+  {
+   "style": "modern-country",
+   "room": "work",
+   "frames": 1,
+   "wheel_frames": 1,
+   "model_base": 12706,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 4210,
+   "model_full_no_transitions": 16916,
+   "sheet": "docs/proposals/modern-country-rooms-stage1-2026-12-04.md §12",
+   "selection": "data/selections/work.modern-country.json",
+   "wheel_slots": 21,
+   "empty_slots": 2,
+   "unpriced_slots": 6,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 3300,
+   "plan_stills": 3200,
+   "base_render_left": 4125,
+   "base_stills_left": 4000,
+   "to3_options": 10,
+   "to3_credits": 3000,
+   "to3_source_options": 30,
+   "to3_source_credits": 9000,
+   "base_total": 20125,
+   "base_now": 11125,
+   "to_target_options": 105,
+   "to_target_credits": 31500,
+   "to_target_likely": 19845,
+   "topaz_optional": 300,
+   "lean": 8125
+  },
+  {
+   "style": "modern-country",
+   "room": "bath",
+   "frames": 2,
+   "wheel_frames": 2,
+   "model_base": 21912,
+   "model_wheels_to3": 9162,
+   "model_wheels_3_to_target": 8420,
+   "model_full_no_transitions": 30332,
+   "sheet": "docs/proposals/modern-country-rooms-stage1-2026-12-04.md §12",
+   "selection": "data/selections/bath.modern-country.json",
+   "wheel_slots": 24,
+   "empty_slots": 8,
+   "unpriced_slots": 2,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 5400,
+   "plan_stills": 4800,
+   "base_render_left": 6750,
+   "base_stills_left": 6000,
+   "to3_options": 9,
+   "to3_credits": 3375,
+   "to3_source_options": 37,
+   "to3_source_credits": 13875,
+   "base_total": 30000,
+   "base_now": 16125,
+   "to_target_options": 120,
+   "to_target_credits": 45000,
+   "to_target_likely": 28350,
+   "topaz_optional": 600,
+   "lean": 12750
+  },
+  {
+   "style": "modern-country",
+   "room": "hall",
+   "frames": 3,
+   "wheel_frames": 1,
+   "model_base": 17756,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 4210,
+   "model_full_no_transitions": 21966,
+   "sheet": "docs/proposals/modern-country-rooms-stage1-2026-12-04.md §12",
+   "selection": "data/selections/hall.modern-country.json",
+   "wheel_slots": 19,
+   "empty_slots": 5,
+   "unpriced_slots": 7,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 6700,
+   "plan_stills": 3840,
+   "base_render_left": 8375,
+   "base_stills_left": 4800,
+   "to3_options": 12,
+   "to3_credits": 3600,
+   "to3_source_options": 24,
+   "to3_source_credits": 7200,
+   "base_total": 23975,
+   "base_now": 16775,
+   "to_target_options": 95,
+   "to_target_credits": 28500,
+   "to_target_likely": 17955,
+   "topaz_optional": 900,
+   "lean": 13175
+  },
+  {
+   "style": "boho",
+   "room": "kitchen",
+   "frames": 2,
+   "wheel_frames": 2,
+   "model_base": 16112,
+   "model_wheels_to3": 9162,
+   "model_wheels_3_to_target": 8420,
+   "model_full_no_transitions": 24532,
+   "sheet": "docs/proposals/boho-rooms-stage1-2026-12-04.md §9",
+   "selection": "data/selections/dining-room.boho.json",
+   "wheel_slots": 22,
+   "empty_slots": 2,
+   "unpriced_slots": 16,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 4600,
+   "plan_stills": 960,
+   "base_render_left": 5750,
+   "base_stills_left": 1200,
+   "to3_options": 18,
+   "to3_credits": 6750,
+   "to3_source_options": 24,
+   "to3_source_credits": 9000,
+   "base_total": 22700,
+   "base_now": 13700,
+   "to_target_options": 110,
+   "to_target_credits": 41250,
+   "to_target_likely": 25988,
+   "topaz_optional": 600,
+   "lean": 6950
+  },
+  {
+   "style": "boho",
+   "room": "master",
+   "frames": 2,
+   "wheel_frames": 2,
+   "model_base": 15812,
+   "model_wheels_to3": 9162,
+   "model_wheels_3_to_target": 8420,
+   "model_full_no_transitions": 24232,
+   "sheet": "docs/proposals/boho-rooms-stage1-2026-12-04.md §9",
+   "selection": "data/selections/master.boho.json",
+   "wheel_slots": 20,
+   "empty_slots": 2,
+   "unpriced_slots": 14,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 5000,
+   "plan_stills": 320,
+   "base_render_left": 6250,
+   "base_stills_left": 400,
+   "to3_options": 20,
+   "to3_credits": 7500,
+   "to3_source_options": 18,
+   "to3_source_credits": 6750,
+   "base_total": 20900,
+   "base_now": 14150,
+   "to_target_options": 100,
+   "to_target_credits": 37500,
+   "to_target_likely": 23625,
+   "topaz_optional": 600,
+   "lean": 6650
+  },
+  {
+   "style": "boho",
+   "room": "boy",
+   "frames": 1,
+   "wheel_frames": 1,
+   "model_base": 8206,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 7578,
+   "model_full_no_transitions": 15784,
+   "sheet": "docs/proposals/boho-rooms-stage1-2026-12-04.md §9",
+   "selection": "data/selections/kids.boho.json#rooms.boy",
+   "wheel_slots": 18,
+   "empty_slots": 3,
+   "unpriced_slots": 9,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 2900,
+   "plan_stills": 0,
+   "base_render_left": 3625,
+   "base_stills_left": 0,
+   "to3_options": 7,
+   "to3_credits": 2100,
+   "to3_source_options": 27,
+   "to3_source_credits": 8100,
+   "base_total": 13825,
+   "base_now": 5725,
+   "to_target_options": 162,
+   "to_target_credits": 48600,
+   "to_target_likely": 30618,
+   "topaz_optional": 300,
+   "lean": 3625
+  },
+  {
+   "style": "boho",
+   "room": "girl",
+   "frames": 1,
+   "wheel_frames": 1,
+   "model_base": 8293,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 7578,
+   "model_full_no_transitions": 15871,
+   "sheet": "docs/proposals/boho-rooms-stage1-2026-12-04.md §9",
+   "selection": "data/selections/kids.boho.json#rooms.girl",
+   "wheel_slots": 18,
+   "empty_slots": 2,
+   "unpriced_slots": 11,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 2650,
+   "plan_stills": 320,
+   "base_render_left": 3312,
+   "base_stills_left": 400,
+   "to3_options": 7,
+   "to3_credits": 2100,
+   "to3_source_options": 27,
+   "to3_source_credits": 8100,
+   "base_total": 13912,
+   "base_now": 5812,
+   "to_target_options": 162,
+   "to_target_credits": 48600,
+   "to_target_likely": 30618,
+   "topaz_optional": 300,
+   "lean": 3712
+  },
+  {
+   "style": "boho",
+   "room": "work",
+   "frames": 1,
+   "wheel_frames": 1,
+   "model_base": 8606,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 4210,
+   "model_full_no_transitions": 12816,
+   "sheet": "docs/proposals/boho-rooms-stage1-2026-12-04.md §9",
+   "selection": "data/selections/work.boho.json",
+   "wheel_slots": 19,
+   "empty_slots": 2,
+   "unpriced_slots": 13,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 2900,
+   "plan_stills": 320,
+   "base_render_left": 3625,
+   "base_stills_left": 400,
+   "to3_options": 10,
+   "to3_credits": 3000,
+   "to3_source_options": 26,
+   "to3_source_credits": 7800,
+   "base_total": 14825,
+   "base_now": 7025,
+   "to_target_options": 95,
+   "to_target_credits": 28500,
+   "to_target_likely": 17955,
+   "topaz_optional": 300,
+   "lean": 4025
+  },
+  {
+   "style": "boho",
+   "room": "bath",
+   "frames": 2,
+   "wheel_frames": 2,
+   "model_base": 15712,
+   "model_wheels_to3": 9162,
+   "model_wheels_3_to_target": 8420,
+   "model_full_no_transitions": 24132,
+   "sheet": "docs/proposals/boho-rooms-stage1-2026-12-04.md §9",
+   "selection": "data/selections/bath.boho.json",
+   "wheel_slots": 24,
+   "empty_slots": 11,
+   "unpriced_slots": 8,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 4600,
+   "plan_stills": 640,
+   "base_render_left": 5750,
+   "base_stills_left": 800,
+   "to3_options": 10,
+   "to3_credits": 3750,
+   "to3_source_options": 36,
+   "to3_source_credits": 13500,
+   "base_total": 23800,
+   "base_now": 10300,
+   "to_target_options": 120,
+   "to_target_credits": 45000,
+   "to_target_likely": 28350,
+   "topaz_optional": 600,
+   "lean": 6550
+  },
+  {
+   "style": "boho",
+   "room": "hall",
+   "frames": 3,
+   "wheel_frames": 1,
+   "model_base": 14569,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 4210,
+   "model_full_no_transitions": 18779,
+   "sheet": "docs/proposals/boho-rooms-stage1-2026-12-04.md §9",
+   "selection": "data/selections/hall.boho.json",
+   "wheel_slots": 19,
+   "empty_slots": 6,
+   "unpriced_slots": 13,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 7350,
+   "plan_stills": 640,
+   "base_render_left": 9188,
+   "base_stills_left": 800,
+   "to3_options": 11,
+   "to3_credits": 3300,
+   "to3_source_options": 25,
+   "to3_source_credits": 7500,
+   "base_total": 20788,
+   "base_now": 13288,
+   "to_target_options": 95,
+   "to_target_credits": 28500,
+   "to_target_likely": 17955,
+   "topaz_optional": 900,
+   "lean": 9988
+  },
+  {
+   "style": "mediterranean",
+   "room": "kitchen",
+   "frames": 2,
+   "wheel_frames": 2,
+   "model_base": 18212,
+   "model_wheels_to3": 9162,
+   "model_wheels_3_to_target": 8420,
+   "model_full_no_transitions": 26632,
+   "sheet": "docs/proposals/mediterranean-rooms-stage1-2026-12-04.md §10",
+   "selection": "data/selections/dining-room.mediterranean.json",
+   "wheel_slots": 22,
+   "empty_slots": 3,
+   "unpriced_slots": 13,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 5000,
+   "plan_stills": 2240,
+   "base_render_left": 6250,
+   "base_stills_left": 2800,
+   "to3_options": 25,
+   "to3_credits": 9375,
+   "to3_source_options": 17,
+   "to3_source_credits": 6375,
+   "base_total": 24800,
+   "base_now": 18425,
+   "to_target_options": 110,
+   "to_target_credits": 41250,
+   "to_target_likely": 25988,
+   "topaz_optional": 600,
+   "lean": 9050
+  },
+  {
+   "style": "mediterranean",
+   "room": "master",
+   "frames": 2,
+   "wheel_frames": 2,
+   "model_base": 17812,
+   "model_wheels_to3": 9162,
+   "model_wheels_3_to_target": 8420,
+   "model_full_no_transitions": 26232,
+   "sheet": "docs/proposals/mediterranean-rooms-stage1-2026-12-04.md §10",
+   "selection": "data/selections/master.mediterranean.json",
+   "wheel_slots": 21,
+   "empty_slots": 4,
+   "unpriced_slots": 10,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 5000,
+   "plan_stills": 1920,
+   "base_render_left": 6250,
+   "base_stills_left": 2400,
+   "to3_options": 21,
+   "to3_credits": 7875,
+   "to3_source_options": 19,
+   "to3_source_credits": 7125,
+   "base_total": 23650,
+   "base_now": 16525,
+   "to_target_options": 105,
+   "to_target_credits": 39375,
+   "to_target_likely": 24806,
+   "topaz_optional": 600,
+   "lean": 8650
+  },
+  {
+   "style": "mediterranean",
+   "room": "boy",
+   "frames": 1,
+   "wheel_frames": 1,
+   "model_base": 10606,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 7578,
+   "model_full_no_transitions": 18184,
+   "sheet": "docs/proposals/mediterranean-rooms-stage1-2026-12-04.md §10",
+   "selection": "data/selections/boy.mediterranean.json",
+   "wheel_slots": 16,
+   "empty_slots": 2,
+   "unpriced_slots": 12,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 2900,
+   "plan_stills": 1920,
+   "base_render_left": 3625,
+   "base_stills_left": 2400,
+   "to3_options": 15,
+   "to3_credits": 4500,
+   "to3_source_options": 15,
+   "to3_source_credits": 4500,
+   "base_total": 15025,
+   "base_now": 10525,
+   "to_target_options": 144,
+   "to_target_credits": 43200,
+   "to_target_likely": 27216,
+   "topaz_optional": 300,
+   "lean": 6025
+  },
+  {
+   "style": "mediterranean",
+   "room": "girl",
+   "frames": 1,
+   "wheel_frames": 1,
+   "model_base": 8593,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 7578,
+   "model_full_no_transitions": 16171,
+   "sheet": "docs/proposals/mediterranean-rooms-stage1-2026-12-04.md §10",
+   "selection": "data/selections/girl.mediterranean.json",
+   "wheel_slots": 16,
+   "empty_slots": 2,
+   "unpriced_slots": 13,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 2250,
+   "plan_stills": 960,
+   "base_render_left": 2812,
+   "base_stills_left": 1200,
+   "to3_options": 14,
+   "to3_credits": 4200,
+   "to3_source_options": 16,
+   "to3_source_credits": 4800,
+   "base_total": 13012,
+   "base_now": 8212,
+   "to_target_options": 144,
+   "to_target_credits": 43200,
+   "to_target_likely": 27216,
+   "topaz_optional": 300,
+   "lean": 4012
+  },
+  {
+   "style": "mediterranean",
+   "room": "work",
+   "frames": 1,
+   "wheel_frames": 1,
+   "model_base": 9006,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 4210,
+   "model_full_no_transitions": 13216,
+   "sheet": "docs/proposals/mediterranean-rooms-stage1-2026-12-04.md §10",
+   "selection": "data/selections/work.mediterranean.json",
+   "wheel_slots": 17,
+   "empty_slots": 3,
+   "unpriced_slots": 12,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 2900,
+   "plan_stills": 640,
+   "base_render_left": 3625,
+   "base_stills_left": 800,
+   "to3_options": 7,
+   "to3_credits": 2100,
+   "to3_source_options": 25,
+   "to3_source_credits": 7500,
+   "base_total": 14025,
+   "base_now": 6525,
+   "to_target_options": 85,
+   "to_target_credits": 25500,
+   "to_target_likely": 16065,
+   "topaz_optional": 300,
+   "lean": 4425
+  },
+  {
+   "style": "mediterranean",
+   "room": "bath",
+   "frames": 2,
+   "wheel_frames": 2,
+   "model_base": 17312,
+   "model_wheels_to3": 9162,
+   "model_wheels_3_to_target": 8420,
+   "model_full_no_transitions": 25732,
+   "sheet": "docs/proposals/mediterranean-rooms-stage1-2026-12-04.md §10",
+   "selection": "data/selections/bath.mediterranean.json",
+   "wheel_slots": 22,
+   "empty_slots": 5,
+   "unpriced_slots": 17,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 4600,
+   "plan_stills": 1920,
+   "base_render_left": 5750,
+   "base_stills_left": 2400,
+   "to3_options": 17,
+   "to3_credits": 6375,
+   "to3_source_options": 25,
+   "to3_source_credits": 9375,
+   "base_total": 23900,
+   "base_now": 14525,
+   "to_target_options": 110,
+   "to_target_credits": 41250,
+   "to_target_likely": 25988,
+   "topaz_optional": 600,
+   "lean": 8150
+  },
+  {
+   "style": "mediterranean",
+   "room": "hall",
+   "frames": 3,
+   "wheel_frames": 1,
+   "model_base": 15181,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 4210,
+   "model_full_no_transitions": 19391,
+   "sheet": "docs/proposals/mediterranean-rooms-stage1-2026-12-04.md §10",
+   "selection": "data/selections/hall.mediterranean.json",
+   "wheel_slots": 15,
+   "empty_slots": 3,
+   "unpriced_slots": 12,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 7200,
+   "plan_stills": 1280,
+   "base_render_left": 9000,
+   "base_stills_left": 1600,
+   "to3_options": 10,
+   "to3_credits": 3000,
+   "to3_source_options": 18,
+   "to3_source_credits": 5400,
+   "base_total": 19000,
+   "base_now": 13600,
+   "to_target_options": 75,
+   "to_target_credits": 22500,
+   "to_target_likely": 14175,
+   "topaz_optional": 900,
+   "lean": 10600
+  },
+  {
+   "style": "japandi",
+   "room": "master",
+   "frames": 2,
+   "wheel_frames": 2,
+   "model_base": 19212,
+   "model_wheels_to3": 9162,
+   "model_wheels_3_to_target": 8420,
+   "model_full_no_transitions": 27632,
+   "sheet": "docs/proposals/japandi-rooms-stage1-2026-12-04.md §9",
+   "selection": "data/selections/master.japandi.json",
+   "wheel_slots": 19,
+   "empty_slots": 3,
+   "unpriced_slots": 11,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 5800,
+   "plan_stills": 2240,
+   "base_render_left": 7250,
+   "base_stills_left": 2800,
+   "to3_options": 21,
+   "to3_credits": 7875,
+   "to3_source_options": 15,
+   "to3_source_credits": 5625,
+   "base_total": 23550,
+   "base_now": 17925,
+   "to_target_options": 95,
+   "to_target_credits": 35625,
+   "to_target_likely": 22444,
+   "topaz_optional": 600,
+   "lean": 10050
+  },
+  {
+   "style": "japandi",
+   "room": "boy",
+   "frames": 1,
+   "wheel_frames": 1,
+   "model_base": 8506,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 7578,
+   "model_full_no_transitions": 16084,
+   "sheet": "docs/proposals/japandi-rooms-stage1-2026-12-04.md §9",
+   "selection": "data/selections/boy.japandi.json",
+   "wheel_slots": 14,
+   "empty_slots": 1,
+   "unpriced_slots": 8,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 2500,
+   "plan_stills": 640,
+   "base_render_left": 3125,
+   "base_stills_left": 800,
+   "to3_options": 4,
+   "to3_credits": 1200,
+   "to3_source_options": 22,
+   "to3_source_credits": 6600,
+   "base_total": 11725,
+   "base_now": 5125,
+   "to_target_options": 126,
+   "to_target_credits": 37800,
+   "to_target_likely": 23814,
+   "topaz_optional": 300,
+   "lean": 3925
+  },
+  {
+   "style": "japandi",
+   "room": "girl",
+   "frames": 1,
+   "wheel_frames": 1,
+   "model_base": 7706,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 7578,
+   "model_full_no_transitions": 15284,
+   "sheet": "docs/proposals/japandi-rooms-stage1-2026-12-04.md §9",
+   "selection": "data/selections/girl.japandi.json",
+   "wheel_slots": 15,
+   "empty_slots": 2,
+   "unpriced_slots": 9,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 2500,
+   "plan_stills": 0,
+   "base_render_left": 3125,
+   "base_stills_left": 0,
+   "to3_options": 4,
+   "to3_credits": 1200,
+   "to3_source_options": 24,
+   "to3_source_credits": 7200,
+   "base_total": 11525,
+   "base_now": 4325,
+   "to_target_options": 135,
+   "to_target_credits": 40500,
+   "to_target_likely": 25515,
+   "topaz_optional": 300,
+   "lean": 3125
+  },
+  {
+   "style": "japandi",
+   "room": "work",
+   "frames": 1,
+   "wheel_frames": 1,
+   "model_base": 10306,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 4210,
+   "model_full_no_transitions": 14516,
+   "sheet": "docs/proposals/japandi-rooms-stage1-2026-12-04.md §9",
+   "selection": "data/selections/work.japandi.json",
+   "wheel_slots": 17,
+   "empty_slots": 3,
+   "unpriced_slots": 14,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 3300,
+   "plan_stills": 1280,
+   "base_render_left": 4125,
+   "base_stills_left": 1600,
+   "to3_options": 6,
+   "to3_credits": 1800,
+   "to3_source_options": 26,
+   "to3_source_credits": 7800,
+   "base_total": 15325,
+   "base_now": 7525,
+   "to_target_options": 85,
+   "to_target_credits": 25500,
+   "to_target_likely": 16065,
+   "topaz_optional": 300,
+   "lean": 5725
+  },
+  {
+   "style": "japandi",
+   "room": "bath",
+   "frames": 2,
+   "wheel_frames": 2,
+   "model_base": 17812,
+   "model_wheels_to3": 9162,
+   "model_wheels_3_to_target": 8420,
+   "model_full_no_transitions": 26232,
+   "sheet": "docs/proposals/japandi-rooms-stage1-2026-12-04.md §9",
+   "selection": "data/selections/bath.japandi.json",
+   "wheel_slots": 22,
+   "empty_slots": 5,
+   "unpriced_slots": 18,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 5000,
+   "plan_stills": 1920,
+   "base_render_left": 6250,
+   "base_stills_left": 2400,
+   "to3_options": 8,
+   "to3_credits": 3000,
+   "to3_source_options": 34,
+   "to3_source_credits": 12750,
+   "base_total": 24400,
+   "base_now": 11650,
+   "to_target_options": 110,
+   "to_target_credits": 41250,
+   "to_target_likely": 25988,
+   "topaz_optional": 600,
+   "lean": 8650
+  },
+  {
+   "style": "japandi",
+   "room": "hall",
+   "frames": 3,
+   "wheel_frames": 1,
+   "model_base": 16081,
+   "model_wheels_to3": 4581,
+   "model_wheels_3_to_target": 4210,
+   "model_full_no_transitions": 20291,
+   "sheet": "docs/proposals/japandi-rooms-stage1-2026-12-04.md §9",
+   "selection": "data/selections/hall.japandi.json",
+   "wheel_slots": 16,
+   "empty_slots": 2,
+   "unpriced_slots": 14,
+   "queued": [],
+   "spent": 0,
+   "plan_render": 6000,
+   "plan_stills": 3200,
+   "base_render_left": 7500,
+   "base_stills_left": 4000,
+   "to3_options": 14,
+   "to3_credits": 4200,
+   "to3_source_options": 16,
+   "to3_source_credits": 4800,
+   "base_total": 20500,
+   "base_now": 15700,
+   "to_target_options": 80,
+   "to_target_credits": 24000,
+   "to_target_likely": 15120,
+   "topaz_optional": 900,
+   "lean": 11500
+  }
+ ],
+ "houses": {
+  "nordic": {
+   "rooms_missing": 6,
+   "lean": 32512,
+   "base": 69160,
+   "wheels_3_to_target": 40416,
+   "transitions": 40860,
+   "full": 150436,
+   "house_cap": 49515,
+   "cap_spent": 9550,
+   "cap_left": 39965,
+   "ceiling_every_slot_to_target": 307447
+  },
+  "modern-country": {
+   "rooms_missing": 6,
+   "lean": 47867,
+   "base": 84515,
+   "wheels_3_to_target": 40416,
+   "transitions": 40860,
+   "full": 165791,
+   "house_cap": 71890,
+   "cap_spent": 12500,
+   "cap_left": 59390,
+   "ceiling_every_slot_to_target": 417602
+  },
+  "boho": {
+   "rooms_missing": 7,
+   "lean": 41500,
+   "base": 87310,
+   "wheels_3_to_target": 48836,
+   "transitions": 40860,
+   "full": 177006,
+   "house_cap": 41500,
+   "cap_spent": 0,
+   "cap_left": 41500,
+   "ceiling_every_slot_to_target": 449560
+  },
+  "mediterranean": {
+   "rooms_missing": 7,
+   "lean": 50912,
+   "base": 96722,
+   "wheels_3_to_target": 48836,
+   "transitions": 40860,
+   "full": 186418,
+   "house_cap": 50915,
+   "cap_spent": 0,
+   "cap_left": 50915,
+   "ceiling_every_slot_to_target": 430547
+  },
+  "japandi": {
+   "rooms_missing": 6,
+   "lean": 42975,
+   "base": 79623,
+   "wheels_3_to_target": 40416,
+   "transitions": 40860,
+   "full": 160899,
+   "house_cap": 51225,
+   "cap_spent": 8200,
+   "cap_left": 43025,
+   "ceiling_every_slot_to_target": 352560
+  },
+  "warm-modern": {
+   "rooms_missing": 0,
+   "lean": 0,
+   "base": 0,
+   "wheels_3_to_target": 0,
+   "transitions": 10295,
+   "full": 10295,
+   "note": "leg 6 only (7,100 bare x 1.45); the FB91 rest of the WM rooms (~2,900) is inside the 16,500 FB91 line"
+  }
+ },
+ "grand": {
+  "lean": 215766,
+  "base": 417330,
+  "full": 850845,
+  "extras": {
+   "fb91_rest_built_frames": 16500,
+   "fb86_q79": 5400
+  },
+  "full_with_extras": 872745,
+  "ceiling": 1989911
+ },
+ "checklist": [
+  {
+   "style": "nordic",
+   "room": "master",
+   "bible": {
+    "exists": "docs/design-bible/nordic.md 1.9.2 (rooms 1.6) + nordic-dining.md",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": "briefs/scene-nordic-master-2026-12-09.md",
+    "missing": null,
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": "existing briefs predate FB91: an addendum with the signature slots is needed"
+   },
+   "slots_fb91": {
+    "exists": "data/slots/master.json (by_style) and data/selections/master.nordic.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/master.nordic.json",
+    "gaps": "data/leads/nordic-rooms-gaps-2026-12-09.json",
+    "wheel_slots": 19,
+    "empty_slots": 3,
+    "unpriced_or_conditional": 6,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-nordic-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras MB0 (+ MB1, house-plan.md 1.3.x); style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": "assets/renders/master/nordic/mbn-2026-12-09/ (+ plates, H-MB0); assets/prompts/nordic-house-2026-12-09/master/ (E/B/stills are STUBs)",
+    "missing": "stage-2 edit texts, still prompts, masks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "nordic",
+   "room": "boy",
+   "bible": {
+    "exists": "docs/design-bible/nordic.md 1.9.2 (rooms 1.6) + nordic-dining.md",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": "briefs/scene-nordic-boy-2026-12-09.md",
+    "missing": null,
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": "existing briefs predate FB91: an addendum with the signature slots is needed"
+   },
+   "slots_fb91": {
+    "exists": "data/slots/kids.json (by_style) and data/selections/boy.nordic.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/boy.nordic.json",
+    "gaps": "data/leads/nordic-rooms-gaps-2026-12-09.json",
+    "wheel_slots": 11,
+    "empty_slots": 0,
+    "unpriced_or_conditional": 6,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-nordic-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras K-boy; style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": "assets/renders/kids/nordic/boy-2026-12-12/clay/; assets/prompts/nordic-house-2026-12-09/boy/nb-p, nb-h",
+    "missing": "stage-2 edit texts, still prompts, masks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "nordic",
+   "room": "girl",
+   "bible": {
+    "exists": "docs/design-bible/nordic.md 1.9.2 (rooms 1.6) + nordic-dining.md",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": "briefs/scene-nordic-girl-2026-12-09.md",
+    "missing": null,
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": "existing briefs predate FB91: an addendum with the signature slots is needed"
+   },
+   "slots_fb91": {
+    "exists": "data/slots/kids.json (by_style) and data/selections/girl.nordic.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/girl.nordic.json",
+    "gaps": "data/leads/nordic-rooms-gaps-2026-12-09.json",
+    "wheel_slots": 11,
+    "empty_slots": 0,
+    "unpriced_or_conditional": 6,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-nordic-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras K-girl (girl_offset_y); style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": "assets/renders/kids/nordic/girl-2026-12-12/clay/; assets/prompts/nordic-house-2026-12-09/girl/ng-p-code, ng-h",
+    "missing": "stage-2 edit texts, still prompts, masks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "nordic",
+   "room": "work",
+   "bible": {
+    "exists": "docs/design-bible/nordic.md 1.9.2 (rooms 1.6) + nordic-dining.md",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-nordic-work-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/work.json (by_style) and data/selections/work.nordic.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/work.nordic.json",
+    "gaps": "data/leads/nordic-rooms-gaps-2026-12-09.json",
+    "wheel_slots": 14,
+    "empty_slots": 4,
+    "unpriced_or_conditional": 9,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-nordic-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras W0; style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "nordic",
+   "room": "bath",
+   "bible": {
+    "exists": "docs/design-bible/nordic.md 1.9.2 (rooms 1.6) + nordic-dining.md",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-nordic-bath-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/bath.json (by_style) and data/selections/bath.nordic.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/bath.nordic.json",
+    "gaps": "data/leads/nordic-rooms-gaps-2026-12-09.json",
+    "wheel_slots": 20,
+    "empty_slots": 5,
+    "unpriced_or_conditional": 12,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-nordic-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras B1, B2 (point CB); style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": "IP44 lamp to buy (FB50)"
+  },
+  {
+   "style": "nordic",
+   "room": "hall",
+   "bible": {
+    "exists": "docs/design-bible/nordic.md 1.9.2 (rooms 1.6) + nordic-dining.md",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-nordic-hall-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/hall.json + corridor.json (by_style) and data/selections/hall.nordic.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/hall.nordic.json",
+    "gaps": "data/leads/nordic-rooms-gaps-2026-12-09.json",
+    "wheel_slots": 16,
+    "empty_slots": 6,
+    "unpriced_or_conditional": 13,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-nordic-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras H0 (+H0x/H0e), C0, D0 per style; style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": "CE console lamp (FB63)"
+  },
+  {
+   "style": "modern-country",
+   "room": "master",
+   "bible": {
+    "exists": "docs/design-bible/modern-country.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": "briefs/scene-modern-country-bedroom-2026-12-09.md",
+    "missing": null,
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": "existing briefs predate FB91: an addendum with the signature slots is needed"
+   },
+   "slots_fb91": {
+    "exists": "data/slots/master.json (by_style) and data/selections/master.modern-country.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/master.modern-country.json",
+    "gaps": "data/leads/modern-country-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 23,
+    "empty_slots": 3,
+    "unpriced_or_conditional": 6,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-modern-country-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras MB0 (+ MB1, house-plan.md 1.3.x); style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": "assets/renders/master/modern-country/mbmc-2026-12-09/clay/; assets/prompts/modern-country-house-2026-12-09/mbmc-* (S1-S11 STUB)",
+    "missing": "stage-2 edit texts, still prompts, masks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "modern-country",
+   "room": "boy",
+   "bible": {
+    "exists": "docs/design-bible/modern-country.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": "briefs/scene-modern-country-boy-2026-12-09.md",
+    "missing": null,
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": "existing briefs predate FB91: an addendum with the signature slots is needed"
+   },
+   "slots_fb91": {
+    "exists": "data/slots/kids.json (by_style) and data/selections/kids.modern-country.json#rooms.boy",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/kids.modern-country.json#rooms.boy",
+    "gaps": "data/leads/modern-country-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 19,
+    "empty_slots": 3,
+    "unpriced_or_conditional": 6,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-modern-country-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras K-boy; style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": "assets/renders/kids/modern-country/boy-2026-12-12/clay/; assets/prompts/modern-country-house-2026-12-09/mcb-p/h-kb",
+    "missing": "stage-2 edit texts, still prompts, masks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "modern-country",
+   "room": "girl",
+   "bible": {
+    "exists": "docs/design-bible/modern-country.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": "briefs/scene-modern-country-girl-2026-12-09.md",
+    "missing": null,
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": "existing briefs predate FB91: an addendum with the signature slots is needed"
+   },
+   "slots_fb91": {
+    "exists": "data/slots/kids.json (by_style) and data/selections/kids.modern-country.json#rooms.girl",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/kids.modern-country.json#rooms.girl",
+    "gaps": "data/leads/modern-country-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 19,
+    "empty_slots": 3,
+    "unpriced_or_conditional": 6,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-modern-country-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras K-girl (girl_offset_y); style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": "assets/renders/kids/modern-country/girl-2026-12-12/clay/; assets/prompts/modern-country-house-2026-12-09/mcg-*",
+    "missing": "stage-2 edit texts, still prompts, masks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "modern-country",
+   "room": "work",
+   "bible": {
+    "exists": "docs/design-bible/modern-country.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-modern-country-work-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/work.json (by_style) and data/selections/work.modern-country.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/work.modern-country.json",
+    "gaps": "data/leads/modern-country-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 21,
+    "empty_slots": 2,
+    "unpriced_or_conditional": 6,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-modern-country-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras W0; style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": "AE picture-light draft (sheet §12)"
+  },
+  {
+   "style": "modern-country",
+   "room": "bath",
+   "bible": {
+    "exists": "docs/design-bible/modern-country.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-modern-country-bath-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/bath.json (by_style) and data/selections/bath.modern-country.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/bath.modern-country.json",
+    "gaps": "data/leads/modern-country-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 24,
+    "empty_slots": 8,
+    "unpriced_or_conditional": 2,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-modern-country-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras B1, B2 (point CB); style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": "IP44 lamp; 3 lighting slots empty"
+  },
+  {
+   "style": "modern-country",
+   "room": "hall",
+   "bible": {
+    "exists": "docs/design-bible/modern-country.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-modern-country-hall-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/hall.json + corridor.json (by_style) and data/selections/hall.modern-country.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/hall.modern-country.json",
+    "gaps": "data/leads/modern-country-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 19,
+    "empty_slots": 5,
+    "unpriced_or_conditional": 7,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-modern-country-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras H0 (+H0x/H0e), C0, D0 per style; style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": "AE picture-light draft (sheet §12)"
+  },
+  {
+   "style": "boho",
+   "room": "kitchen",
+   "bible": {
+    "exists": "docs/design-bible/boho.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-boho-kitchen-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/dining-room.json (by_style) and data/selections/dining-room.boho.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/dining-room.boho.json",
+    "gaps": "data/leads/boho-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 22,
+    "empty_slots": 2,
+    "unpriced_or_conditional": 16,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-boho-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras D1, D2; style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "boho",
+   "room": "master",
+   "bible": {
+    "exists": "docs/design-bible/boho.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-boho-master-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/master.json (by_style) and data/selections/master.boho.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/master.boho.json",
+    "gaps": "data/leads/boho-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 20,
+    "empty_slots": 2,
+    "unpriced_or_conditional": 14,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-boho-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras MB0 (+ MB1, house-plan.md 1.3.x); style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "boho",
+   "room": "boy",
+   "bible": {
+    "exists": "docs/design-bible/boho.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-boho-boy-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/kids.json (by_style) and data/selections/kids.boho.json#rooms.boy",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/kids.boho.json#rooms.boy",
+    "gaps": "data/leads/boho-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 18,
+    "empty_slots": 3,
+    "unpriced_or_conditional": 9,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-boho-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras K-boy; style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "boho",
+   "room": "girl",
+   "bible": {
+    "exists": "docs/design-bible/boho.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-boho-girl-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/kids.json (by_style) and data/selections/kids.boho.json#rooms.girl",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/kids.boho.json#rooms.girl",
+    "gaps": "data/leads/boho-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 18,
+    "empty_slots": 2,
+    "unpriced_or_conditional": 11,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-boho-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras K-girl (girl_offset_y); style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "boho",
+   "room": "work",
+   "bible": {
+    "exists": "docs/design-bible/boho.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-boho-work-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/work.json (by_style) and data/selections/work.boho.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/work.boho.json",
+    "gaps": "data/leads/boho-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 19,
+    "empty_slots": 2,
+    "unpriced_or_conditional": 13,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-boho-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras W0; style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "boho",
+   "room": "bath",
+   "bible": {
+    "exists": "docs/design-bible/boho.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-boho-bath-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/bath.json (by_style) and data/selections/bath.boho.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/bath.boho.json",
+    "gaps": "data/leads/boho-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 24,
+    "empty_slots": 11,
+    "unpriced_or_conditional": 8,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-boho-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras B1, B2 (point CB); style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": "IP44; 11 empty slots"
+  },
+  {
+   "style": "boho",
+   "room": "hall",
+   "bible": {
+    "exists": "docs/design-bible/boho.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-boho-hall-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/hall.json + corridor.json (by_style) and data/selections/hall.boho.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/hall.boho.json",
+    "gaps": "data/leads/boho-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 19,
+    "empty_slots": 6,
+    "unpriced_or_conditional": 13,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-boho-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras H0 (+H0x/H0e), C0, D0 per style; style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": "door concept (FB5/FB6)"
+  },
+  {
+   "style": "mediterranean",
+   "room": "kitchen",
+   "bible": {
+    "exists": "docs/design-bible/mediterranean.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": "briefs/scene-mediterranean-dining-2026-12-08.md",
+    "missing": null,
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": "existing briefs predate FB91: an addendum with the signature slots is needed"
+   },
+   "slots_fb91": {
+    "exists": "data/slots/dining-room.json (by_style) and data/selections/dining-room.mediterranean.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/dining-room.mediterranean.json",
+    "gaps": "data/leads/mediterranean-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 22,
+    "empty_slots": 3,
+    "unpriced_or_conditional": 13,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-mediterranean-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras D1, D2; style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "mediterranean",
+   "room": "master",
+   "bible": {
+    "exists": "docs/design-bible/mediterranean.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-mediterranean-master-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/master.json (by_style) and data/selections/master.mediterranean.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/master.mediterranean.json",
+    "gaps": "data/leads/mediterranean-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 21,
+    "empty_slots": 4,
+    "unpriced_or_conditional": 10,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-mediterranean-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras MB0 (+ MB1, house-plan.md 1.3.x); style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "mediterranean",
+   "room": "boy",
+   "bible": {
+    "exists": "docs/design-bible/mediterranean.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-mediterranean-boy-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/kids.json (by_style) and data/selections/boy.mediterranean.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/boy.mediterranean.json",
+    "gaps": "data/leads/mediterranean-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 16,
+    "empty_slots": 2,
+    "unpriced_or_conditional": 12,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-mediterranean-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras K-boy; style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "mediterranean",
+   "room": "girl",
+   "bible": {
+    "exists": "docs/design-bible/mediterranean.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-mediterranean-girl-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/kids.json (by_style) and data/selections/girl.mediterranean.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/girl.mediterranean.json",
+    "gaps": "data/leads/mediterranean-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 16,
+    "empty_slots": 2,
+    "unpriced_or_conditional": 13,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-mediterranean-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras K-girl (girl_offset_y); style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "mediterranean",
+   "room": "work",
+   "bible": {
+    "exists": "docs/design-bible/mediterranean.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-mediterranean-work-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/work.json (by_style) and data/selections/work.mediterranean.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/work.mediterranean.json",
+    "gaps": "data/leads/mediterranean-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 17,
+    "empty_slots": 3,
+    "unpriced_or_conditional": 12,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-mediterranean-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras W0; style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "mediterranean",
+   "room": "bath",
+   "bible": {
+    "exists": "docs/design-bible/mediterranean.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-mediterranean-bath-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/bath.json (by_style) and data/selections/bath.mediterranean.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/bath.mediterranean.json",
+    "gaps": "data/leads/mediterranean-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 22,
+    "empty_slots": 5,
+    "unpriced_or_conditional": 17,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-mediterranean-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras B1, B2 (point CB); style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": "IP44"
+  },
+  {
+   "style": "mediterranean",
+   "room": "hall",
+   "bible": {
+    "exists": "docs/design-bible/mediterranean.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-mediterranean-hall-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/hall.json + corridor.json (by_style) and data/selections/hall.mediterranean.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/hall.mediterranean.json",
+    "gaps": "data/leads/mediterranean-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 15,
+    "empty_slots": 3,
+    "unpriced_or_conditional": 12,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-mediterranean-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras H0 (+H0x/H0e), C0, D0 per style; style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": "door concept (FB5/FB6)"
+  },
+  {
+   "style": "japandi",
+   "room": "master",
+   "bible": {
+    "exists": "docs/design-bible/japandi.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": "briefs/scene-japandi-master-2026-12-08.md",
+    "missing": null,
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": "existing briefs predate FB91: an addendum with the signature slots is needed"
+   },
+   "slots_fb91": {
+    "exists": "data/slots/master.json (by_style) and data/selections/master.japandi.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/master.japandi.json",
+    "gaps": "data/leads/japandi-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 19,
+    "empty_slots": 3,
+    "unpriced_or_conditional": 11,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-japandi-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras MB0 (+ MB1, house-plan.md 1.3.x); style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "japandi",
+   "room": "boy",
+   "bible": {
+    "exists": "docs/design-bible/japandi.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-japandi-boy-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/kids.json (by_style) and data/selections/boy.japandi.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/boy.japandi.json",
+    "gaps": "data/leads/japandi-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 14,
+    "empty_slots": 1,
+    "unpriced_or_conditional": 8,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-japandi-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras K-boy; style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "japandi",
+   "room": "girl",
+   "bible": {
+    "exists": "docs/design-bible/japandi.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-japandi-girl-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/kids.json (by_style) and data/selections/girl.japandi.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/girl.japandi.json",
+    "gaps": "data/leads/japandi-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 15,
+    "empty_slots": 2,
+    "unpriced_or_conditional": 9,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-japandi-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras K-girl (girl_offset_y); style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "japandi",
+   "room": "work",
+   "bible": {
+    "exists": "docs/design-bible/japandi.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-japandi-work-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/work.json (by_style) and data/selections/work.japandi.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/work.japandi.json",
+    "gaps": "data/leads/japandi-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 17,
+    "empty_slots": 3,
+    "unpriced_or_conditional": 14,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-japandi-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras W0; style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": null
+  },
+  {
+   "style": "japandi",
+   "room": "bath",
+   "bible": {
+    "exists": "docs/design-bible/japandi.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-japandi-bath-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/bath.json (by_style) and data/selections/bath.japandi.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/bath.japandi.json",
+    "gaps": "data/leads/japandi-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 22,
+    "empty_slots": 5,
+    "unpriced_or_conditional": 18,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-japandi-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras B1, B2 (point CB); style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": "IP44"
+  },
+  {
+   "style": "japandi",
+   "room": "hall",
+   "bible": {
+    "exists": "docs/design-bible/japandi.md 1.0 §2.2, §10",
+    "missing": "FB91/FB92 signature changes (+FB98 for nordic) not written into the Bible",
+    "who": "master-designer (owner sees it with the FB91 sheet)"
+   },
+   "scene_brief": {
+    "exists": null,
+    "missing": "briefs/scene-japandi-hall-<date>.md",
+    "who": "master-designer (stage 0, ~30 actions)",
+    "note": null
+   },
+   "slots_fb91": {
+    "exists": "data/slots/hall.json + corridor.json (by_style) and data/selections/hall.japandi.json",
+    "missing": "FB91 §3.2-3.3 typology changes not registered; selection is pre-FB91 (2026-12-04/09)",
+    "who": "master-designer"
+   },
+   "products": {
+    "exists": "data/selections/hall.japandi.json",
+    "gaps": "data/leads/japandi-rooms-gaps-2026-12-04.json",
+    "wheel_slots": 16,
+    "empty_slots": 2,
+    "unpriced_or_conditional": 14,
+    "who": "sourcing-agent (gaps + FB91 leads data/leads/fb91-japandi-2026-12-14.md) -> master-designer ranking -> sourcing-agent cards with real cost and IL shipping (data/economics/products.json, no_loss.py)"
+   },
+   "camera_plan": {
+    "exists": "docs/house-plan.json cameras H0 (+H0x/H0e), C0, D0 per style; style shell: the Bible §2 (DIR2/ARC1)",
+    "missing": "per-style shell registration of this room (only warm-modern is in style_shells_1_3_1)",
+    "who": "master-designer + render-agent clay (0)"
+   },
+   "clay_prompts_masks": {
+    "exists": null,
+    "missing": "clay, plate/hero prompts, masks, step0-checks",
+    "who": "render-agent (0 credits)"
+   },
+   "owner_points": {
+    "done": "approval 1 (Bible: BIB4/FB35, nordic earlier), approval 2 (FB50 / FB63), house cap open (FB50/FB52/FB57/FB63/FB65/FB68)",
+    "open": "mini approval 2 for the FB91 deltas; approval 3 per room after render; a budget line for wheels beyond the sample slot (FB82/FB83 covers live frames only); transitions (FB53) separately"
+   },
+   "blocker": "door concept (FB5/FB6)"
+  }
+ ],
+ "order": [
+  {
+   "step": "1. finish the half-paid rooms (N and MC master + kids, lean)",
+   "rooms": [
+    "nordic/master",
+    "nordic/girl",
+    "nordic/boy",
+    "modern-country/master",
+    "modern-country/girl",
+    "modern-country/boy"
+   ],
+   "stations": 6,
+   "credits": 22454,
+   "per_station": 3742,
+   "cumulative": 22454,
+   "fits_in_27k": true
+  },
+  {
+   "step": "2. complete the Nordic house (lean)",
+   "rooms": [
+    "nordic/work",
+    "nordic/bath",
+    "nordic/hall"
+   ],
+   "stations": 3,
+   "credits": 23875,
+   "per_station": 7958,
+   "cumulative": 46329,
+   "fits_in_27k": false
+  },
+  {
+   "step": "3. complete the modern-country house (lean)",
+   "rooms": [
+    "modern-country/work",
+    "modern-country/bath",
+    "modern-country/hall"
+   ],
+   "stations": 3,
+   "credits": 34050,
+   "per_station": 11350,
+   "cumulative": 80379,
+   "fits_in_27k": false
+  },
+  {
+   "step": "4. boho house (lean, FB61 order)",
+   "rooms": [
+    "boho/kitchen",
+    "boho/master",
+    "boho/boy",
+    "boho/girl",
+    "boho/work",
+    "boho/bath",
+    "boho/hall"
+   ],
+   "stations": 7,
+   "credits": 41500,
+   "per_station": 5929,
+   "cumulative": 121879,
+   "fits_in_27k": false
+  },
+  {
+   "step": "5. mediterranean house (lean)",
+   "rooms": [
+    "mediterranean/kitchen",
+    "mediterranean/master",
+    "mediterranean/boy",
+    "mediterranean/girl",
+    "mediterranean/work",
+    "mediterranean/bath",
+    "mediterranean/hall"
+   ],
+   "stations": 7,
+   "credits": 50912,
+   "per_station": 7273,
+   "cumulative": 172791,
+   "fits_in_27k": false
+  },
+  {
+   "step": "6. japandi house (lean)",
+   "rooms": [
+    "japandi/master",
+    "japandi/boy",
+    "japandi/girl",
+    "japandi/work",
+    "japandi/bath",
+    "japandi/hall"
+   ],
+   "stations": 6,
+   "credits": 42975,
+   "per_station": 7162,
+   "cumulative": 215766,
+   "fits_in_27k": false
+  },
+  {
+   "step": "7. wheels to 3 options in every new room",
+   "credits": 201564,
+   "cumulative": 417330
+  },
+  {
+   "step": "8. transitions: 5 houses + WM leg 6 (FB53, at the end)",
+   "credits": 214595,
+   "cumulative": 631925
+  },
+  {
+   "step": "9. wheels 3 -> 8 (kids 12), FB91 rest in built frames, FB86 Q79",
+   "credits": 240820,
+   "cumulative": 872745
+  }
+ ],
+ "recommendation": "finish the half-paid rooms first (step 1, fits the 27K), then whole houses at the lean level in the FB61 order (Nordic, country, boho, Mediterranean, Japandi); wheels to 3 per style in the same release batch once its house is complete; transitions and wheels to 8 last (FB53)."
+}
