@@ -1,0 +1,73 @@
+{
+ "key": "fb94-m0mc-bowl",
+ "ledger_key": "fb94-m0mc-bowl-r1-20261216",
+ "idempotency_key": "fb94-m0mc-bowl-r1-20261216",
+ "frame": "M0-MC (living-room.modern-country)",
+ "tour_config": "site/tools/tour/living-room.modern-country.json",
+ "render_folder": "assets/renders/living-room/modern-country/m0mc-2026-12-05",
+ "finding": "FB94 #33b (ghost bowl; qa/qa-fb94-fix-c-2026-12-14.md row 33b, open, fidelity)",
+ "slot": "bowl",
+ "slots_in_mask": [
+  "bowl"
+ ],
+ "product": "bowl-cj-speckled-ivory-wide-bowl-21",
+ "card": "data/products/bowl/bowl-cj-speckled-ivory-wide-bowl-21.json",
+ "layers_now": {
+  "bowl": [
+   "layers/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png"
+  ]
+ },
+ "option": null,
+ "model": "nano-banana-2 i2i 2K, 16:9",
+ "credits": 400,
+ "image1": {
+  "file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-m0mc-bowl/image1.png",
+  "crop_1x": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-m0mc-bowl/crop-1x.png",
+  "sheet": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-m0mc-bowl/sheet.png",
+  "rebuild": "python3 build.py <key> (scratch v2q; deterministic from the repo stack)",
+  "what": "the stack compose the tour gate uses (pre-grade = display)",
+  "crop_box_canvas_2720": [
+   818,
+   946,
+   1778,
+   1486
+  ],
+  "scale": 2.6667,
+  "px": [
+   2560,
+   1440
+  ],
+  "sha256": "edb976980d34dfdc27d4b6f9c27ca29efca90cc0c12e8da9c144c5418d07fd2b",
+  "gate_of_compose": {
+   "max": 0,
+   "mean": 0.0
+  }
+ },
+ "image2_mask": {
+  "file": "image2-mask.png",
+  "white": "edit zone",
+  "px": [
+   2560,
+   1440
+  ],
+  "area_px_canvas": 10681,
+  "sha256": "b5f77112aacd33a1eec364cfb148887c6604bd111798cdb9d8f6dc0a876f6510",
+  "crop_npy": "mask-crop.npy: np.packbits of a bool array of shape [540, 960] (crop-local at 1x); np.unpackbits(np.load(f))[:518400].reshape(540,960); place at crop_box_canvas_2720"
+ },
+ "image3_reference": {
+  "file": "assets/renders/wheel-studio/warm-modern/living-room/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png",
+  "kind": "our own studio still (studio-stills gate passed); not a supplier photo"
+ },
+ "upload": "var2_request_upload + PUT for image1, image2 (and image3) at fire time; write the returned public_url here before the create call",
+ "after": "reg (SIFT affine / ECC) to crop-1x, tone fit on unchanged pixels, cut by diff alpha inside the mask only (sec. 3.9: alpha from the difference, edge RGB from the nearest opaque product pixel), shadow luminance-only, write new files with suffix -v2q; never overwrite the live layer",
+ "gates": [
+  "RND2: 0 px changed outside the mask (+3 px), before and after the grade",
+  "FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant",
+  "pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default",
+  "fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default",
+  "pixcheck no copy at x1 and on a x3 crop",
+  "frame gate: {\"kind\": \"stack\", \"module\": \"site/tools/tour/compose_stack.py\", \"func\": \"compose64\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA"
+ ],
+ "retry": "max 2 takes of the same method (studio-stills 7); then the finding stays open in backlog",
+ "merges": null
+}

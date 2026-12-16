@@ -85,21 +85,21 @@
   }
  },
  "wave_totals": {
-  "1": 35600,
-  "2": 145800,
+  "1": 34880,
+  "2": 121400,
   "3": 0,
   "code": 0
  },
- "total": 181400,
+ "total": 156280,
  "contingency_fallbacks": 2400,
  "agents": {
-  "A": "master bedrooms (Q01-04,Q16-19, then Q28-31)",
-  "B": "FB77 recuts and gap edits (Q05-15)",
-  "C": "kids stage 1 (clay first, then Q20-27)",
-  "D": "FB78 curtains and poufs (Q32-Q36): stills first, then room options"
+  "A": "heavy: master bedrooms (Q01-04, Q16-19, Q28-31), then kids (Q20-27)",
+  "B": "light: FB77 + FB94 fixes (Q05-11, Q13-14, Q67-77)",
+  "C": "heavy: FB78 + FB82 wheels (Q32-35, Q37-55), a fresh agent per style batch",
+  "D_retired_2026_12_16": "FB78 curtains and poufs (Q32-Q36): stills first, then room options"
  },
  "rules": "price each job with var2_estimate_cost, log \"sending\" in the house jobs.json then pid; no supplier images; no retry beyond brief; stop at room cap",
- "fire_order": "wave 1 all ready jobs in parallel; wave 2 after dependencies pass gates; wave 3 code only",
+ "fire_order": "status/var2-run-plan-2026-12-16.md: wave 1 (A, B, C in parallel, at most 2 heavy) -> gate -> wave 2 -> code wave 3",
  "jobs": [
   {
    "id": "Q01",
@@ -492,7 +492,7 @@
    "model": "nano-banana-2 i2i 2K",
    "unit_credits": 400,
    "qty": 1,
-   "credits": 400,
+   "credits": 0,
    "fallback_credits": 0,
    "ledger_key": "f77-kgirl-bedding-r1-20261215",
    "room_budget": "wm-fb77",
@@ -518,9 +518,12 @@
    "gates": "pix (pixcheck x1 + crop), RND2 (0 px outside alpha), dE00 vs card <=5, stack/3.9 gate (no bg leak in alpha), QA on the changed layer only",
    "depends_on": "-",
    "priority": "P2",
-   "status": "ready",
+   "status": "merged",
    "blocked_on": null,
-   "agent": "B"
+   "agent": "B",
+   "credits_before_merge": 400,
+   "merged_into": "Q71",
+   "merge_note": "2026-12-16: same pixels as the FB94 finding; Q71 edits the current stack (after the FB94 code rounds) with a tighter mask. Fired once, under Q71; this row is kept for history."
   },
   {
    "id": "Q13",
@@ -612,7 +615,7 @@
    "model": "nano-banana-2 i2i 2K",
    "unit_credits": 400,
    "qty": 1,
-   "credits": 400,
+   "credits": 0,
    "fallback_credits": 0,
    "ledger_key": "f77-d1-runner-gaps-r1-20261215",
    "room_budget": "wm-fb77",
@@ -638,9 +641,12 @@
    "gates": "pix (pixcheck x1 + crop), RND2 (0 px outside alpha), dE00 vs card <=5, stack/3.9 gate (no bg leak in alpha), QA on the changed layer only",
    "depends_on": "-",
    "priority": "P2",
-   "status": "ready",
+   "status": "merged",
    "blocked_on": null,
-   "agent": "B"
+   "agent": "B",
+   "credits_before_merge": 400,
+   "merged_into": "Q67",
+   "merge_note": "2026-12-16: same pixels as the FB94 finding; Q67 edits the current stack (after the FB94 code rounds) with a tighter mask. Fired once, under Q67; this row is kept for history."
   },
   {
    "id": "Q16",
@@ -748,7 +754,8 @@
    "priority": "P2",
    "status": "partial",
    "blocked_on": "lumbar sage: no sage colour on the card (decision), the other 4 are ready from cards",
-   "agent": "A"
+   "agent": "A",
+   "fb92_note": "2026-12-16: the sage block is answered by FB81 ('Switch to linen'): the lumbar is the linen colourway of the same card. Re-check the still prompt before fire."
   },
   {
    "id": "Q19",
@@ -807,7 +814,8 @@
    "priority": "P2",
    "status": "ready",
    "blocked_on": null,
-   "agent": "C"
+   "agent": "A",
+   "agent_before_2026_12_16": "C"
   },
   {
    "id": "Q21",
@@ -840,7 +848,8 @@
    "priority": "P2",
    "status": "ready",
    "blocked_on": null,
-   "agent": "C"
+   "agent": "A",
+   "agent_before_2026_12_16": "C"
   },
   {
    "id": "Q22",
@@ -864,7 +873,8 @@
    "priority": "P3",
    "status": "blocked",
    "blocked_on": "Q20 (clay test passed: girl derived from boy = 0 px diff outside the band, 0 in the band; real plate pending Q20)",
-   "agent": "C"
+   "agent": "A",
+   "agent_before_2026_12_16": "C"
   },
   {
    "id": "Q23",
@@ -888,7 +898,8 @@
    "priority": "P3",
    "status": "blocked",
    "blocked_on": "Q21 (clay test passed: girl plate = boy plate, 0 px diff; real plate pending Q21)",
-   "agent": "C"
+   "agent": "A",
+   "agent_before_2026_12_16": "C"
   },
   {
    "id": "Q24",
@@ -921,7 +932,8 @@
    "priority": "P2",
    "status": "blocked",
    "blocked_on": "Q20",
-   "agent": "C"
+   "agent": "A",
+   "agent_before_2026_12_16": "C"
   },
   {
    "id": "Q25",
@@ -954,7 +966,8 @@
    "priority": "P3",
    "status": "blocked",
    "blocked_on": "Q22,Q24",
-   "agent": "C"
+   "agent": "A",
+   "agent_before_2026_12_16": "C"
   },
   {
    "id": "Q26",
@@ -987,7 +1000,8 @@
    "priority": "P2",
    "status": "blocked",
    "blocked_on": "Q21",
-   "agent": "C"
+   "agent": "A",
+   "agent_before_2026_12_16": "C"
   },
   {
    "id": "Q27",
@@ -1020,7 +1034,8 @@
    "priority": "P3",
    "status": "blocked",
    "blocked_on": "Q23,Q26",
-   "agent": "C"
+   "agent": "A",
+   "agent_before_2026_12_16": "C"
   },
   {
    "id": "Q28",
@@ -1144,7 +1159,8 @@
    "priority": "P3",
    "status": "ready",
    "blocked_on": null,
-   "agent": "D"
+   "agent": "C",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q33",
@@ -1168,7 +1184,8 @@
    "priority": "P3",
    "status": "ready",
    "blocked_on": null,
-   "agent": "D"
+   "agent": "C",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q34",
@@ -1192,7 +1209,9 @@
    "priority": "P3",
    "status": "blocked",
    "blocked_on": "Q32 stills; per-room frames exist; fits only if curtain length matches (244/240 too short for the living room, 274 only)",
-   "agent": "D"
+   "agent": "C",
+   "fb92_note": "Not frozen (FB81 line). Before fire: the M0-B curtain options vs B11 (reed roll-up, FB91 3.1); designer confirms or swaps the SKU, cost unchanged.",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q35",
@@ -1216,7 +1235,9 @@
    "priority": "P3",
    "status": "blocked",
    "blocked_on": "Q33 stills; slot is not yet in the tour for these rooms (gap 1 in the lead file)",
-   "agent": "D"
+   "agent": "C",
+   "fb92_note": "Not frozen (FB81 line). FB91 5.3 re-aims it: boho leather pouf (B2), japandi zabuton (J5), mediterranean esparto; cost unchanged. Fire only after the designer names the SKUs; their stills replace the matching Q33 stills.",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q36",
@@ -1240,8 +1261,9 @@
    "priority": "P3",
    "status": "placeholder",
    "blocked_on": "after sourcing: a boucle or leather pouf from Israel/AE (CJ has none); AE needs re-auth",
-   "agent": "D",
-   "estimate_note": "about 11 edits = 4,400 + stills, quantity set after sourcing; not in totals"
+   "agent": "C",
+   "estimate_note": "about 11 edits = 4,400 + stills, quantity set after sourcing; not in totals",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q37",
@@ -1250,11 +1272,11 @@
    "room": "various",
    "style": "nordic",
    "frame": "studio, all frames of the style",
-   "what": "FB82 studio stills, nordic: 9 new SKUs for wheel options 4..8 (no still exists yet; FB78 curtain/pouf SKUs excluded, they are in Q32/Q33)",
+   "what": "FB82 studio stills, nordic: 9 new SKUs for wheel options 4..8 (no still exists yet; FB78 curtain/pouf SKUs excluded, they are in Q32/Q33) [FB92 2026-12-16: 4 frozen, 5 left]",
    "model": "flux-2 (stills/studio.py)",
    "unit_credits": 320,
-   "qty": 9,
-   "credits": 2880,
+   "qty": 5,
+   "credits": 1600,
    "fallback_credits": 0,
    "ledger_key": "fb82-n-stills-r1-20261215",
    "room_budget": "fb82",
@@ -1262,11 +1284,11 @@
    "prompt_file": "assets/prompts/nordic-house-2026-12-09/fb82-stills-prompts.md",
    "mask": null,
    "gates": "studio-stills gates (pixcheck, dE00 vs SKU, size ratio, shadow side)",
-   "depends_on": "owner approval of line fb82",
+   "depends_on": "-",
    "priority": "P3",
-   "status": "needs-budget",
-   "blocked_on": "no cap yet for FB82: owner budget line",
-   "agent": "D",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "C",
    "skus": [
     "basket-cj-cotton-rope-white",
     "basket-cj-seagrass-belly-xl",
@@ -1277,7 +1299,20 @@
     "table-runner-zendrop-ben-white-linen-look-33x183",
     "tea-towel-zendrop-cotton-linen-washed-60x45",
     "vase-cj-matte-frosted-tapered-28"
-   ]
+   ],
+   "credits_before_fb92": 2880,
+   "qty_before_fb92": 9,
+   "skus_frozen": {
+    "basket-cj-cotton-rope-white": "FB92: every wheel option that needs this still sits in a slot FB91 changes",
+    "basket-cj-seagrass-belly-xl": "FB92: every wheel option that needs this still sits in a slot FB91 changes",
+    "pendant-aliexpress-pleated-cone-shade-41": "FB92: every wheel option that needs this still sits in a slot FB91 changes",
+    "pendant-cj-wabi-pleated-fabric-lantern-50": "FB92: every wheel option that needs this still sits in a slot FB91 changes"
+   },
+   "frozen_qty": 4,
+   "frozen_credits": 1280,
+   "fb92": "4 stills (1280) frozen (FB92); listed in skus_frozen, kept in skus",
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q38",
@@ -1298,11 +1333,11 @@
    "prompt_file": "assets/prompts/modern-country-house-2026-12-09/fb82-stills-prompts.md",
    "mask": null,
    "gates": "studio-stills gates (pixcheck, dE00 vs SKU, size ratio, shadow side)",
-   "depends_on": "owner approval of line fb82",
+   "depends_on": "-",
    "priority": "P3",
-   "status": "needs-budget",
-   "blocked_on": "no cap yet for FB82: owner budget line",
-   "agent": "D",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "C",
    "skus": [
     "accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on",
     "accent-sconces-aliexpress-scalloped-white-ceramic-flower-wall-sconce-on",
@@ -1314,7 +1349,9 @@
     "throw-cj-cotton-gauze-fringe-200x230-linen",
     "throw-cj-waffle-blanket-200x230-beige",
     "vase-cj-whitewashed-terracotta-amphora-28"
-   ]
+   ],
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q39",
@@ -1335,11 +1372,11 @@
    "prompt_file": "assets/prompts/japandi-house-2026-12-05/fb82-stills-prompts.md",
    "mask": null,
    "gates": "studio-stills gates (pixcheck, dE00 vs SKU, size ratio, shadow side)",
-   "depends_on": "owner approval of line fb82",
+   "depends_on": "-",
    "priority": "P3",
-   "status": "needs-budget",
-   "blocked_on": "no cap yet for FB82: owner budget line",
-   "agent": "D",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "C",
    "skus": [
     "bench-pad-aliexpress-linen-look-flat-cushion-130x35x3",
     "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23",
@@ -1360,7 +1397,9 @@
     "wall-sconce-aliexpress-telescopic-swing-arm-wall-176890",
     "wall-sconce-cj-black-swing-arm-wood-shade",
     "wall-sconce-cj-white-fabric-cube-15"
-   ]
+   ],
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q40",
@@ -1381,11 +1420,11 @@
    "prompt_file": "assets/prompts/warm-modern-fb82-2026-12-12/fb82-stills-prompts.md",
    "mask": null,
    "gates": "studio-stills gates (pixcheck, dE00 vs SKU, size ratio, shadow side)",
-   "depends_on": "owner approval of line fb82",
+   "depends_on": "-",
    "priority": "P3",
-   "status": "needs-budget",
-   "blocked_on": "no cap yet for FB82: owner budget line",
-   "agent": "D",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "C",
    "skus": [
     "curtains-aliexpress-caramel-linen-sheer-hook-260",
     "curtains-aliexpress-sand-linen-look-sheer-hook-265",
@@ -1402,7 +1441,9 @@
     "vase-cj-french-matte-white-35",
     "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468",
     "wall-sconce-cj-black-swing-arm-fabric"
-   ]
+   ],
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q41",
@@ -1411,11 +1452,11 @@
    "room": "various",
    "style": "boho",
    "frame": "studio, all frames of the style",
-   "what": "FB82 studio stills, boho: 11 new SKUs for wheel options 4..8 (no still exists yet; FB78 curtain/pouf SKUs excluded, they are in Q32/Q33)",
+   "what": "FB82 studio stills, boho: 11 new SKUs for wheel options 4..8 (no still exists yet; FB78 curtain/pouf SKUs excluded, they are in Q32/Q33) [FB92 2026-12-16: 7 frozen, 4 left]",
    "model": "flux-2 (stills/studio.py)",
    "unit_credits": 320,
-   "qty": 11,
-   "credits": 3520,
+   "qty": 4,
+   "credits": 1280,
    "fallback_credits": 0,
    "ledger_key": "fb82-b-stills-r1-20261215",
    "room_budget": "fb82",
@@ -1423,11 +1464,11 @@
    "prompt_file": "assets/prompts/boho-house-2026-12-12/fb82-stills-prompts.md",
    "mask": null,
    "gates": "studio-stills gates (pixcheck, dE00 vs SKU, size ratio, shadow side)",
-   "depends_on": "owner approval of line fb82",
+   "depends_on": "-",
    "priority": "P3",
-   "status": "needs-budget",
-   "blocked_on": "no cap yet for FB82: owner budget line",
-   "agent": "D",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "C",
    "skus": [
     "basket-cj-seagrass-belly",
     "basket-cj-two-tone-rope-jute-white-30",
@@ -1440,7 +1481,23 @@
     "wall-decor-cj-corn-husk-round-38",
     "wall-decor-cj-macrame-dowel-50x70",
     "wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943"
-   ]
+   ],
+   "credits_before_fb92": 3520,
+   "qty_before_fb92": 11,
+   "skus_frozen": {
+    "basket-cj-seagrass-belly": "FB92: every wheel option that needs this still sits in a slot FB91 changes",
+    "basket-cj-two-tone-rope-jute-white-30": "FB92: every wheel option that needs this still sits in a slot FB91 changes",
+    "basket-zendrop-seagrass-belly-38x34": "FB92: every wheel option that needs this still sits in a slot FB91 changes",
+    "basket-zendrop-seagrass-belly-foldable-38": "FB92: every wheel option that needs this still sits in a slot FB91 changes",
+    "wall-decor-cj-braided-corn-husk-round-40": "FB92: every wheel option that needs this still sits in a slot FB91 changes",
+    "wall-decor-cj-corn-husk-round-38": "FB92: every wheel option that needs this still sits in a slot FB91 changes",
+    "wall-decor-cj-macrame-dowel-50x70": "FB92: every wheel option that needs this still sits in a slot FB91 changes"
+   },
+   "frozen_qty": 7,
+   "frozen_credits": 2240,
+   "fb92": "7 stills (2240) frozen (FB92); listed in skus_frozen, kept in skus",
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q42",
@@ -1449,11 +1506,11 @@
    "room": "living-room",
    "style": "nordic",
    "frame": "M0-N",
-   "what": "FB82 wheel options in living room (nordic): 27 nano edits (1 are light colorways of the same model, edit not code)",
+   "what": "FB82 wheel options in living room (nordic): 27 nano edits (1 are light colorways of the same model, edit not code) [FB92 2026-12-16: 13 frozen, 14 left]",
    "model": "nano-banana-2 i2i 2K (room-wheel)",
    "unit_credits": 400,
-   "qty": 27,
-   "credits": 10800,
+   "qty": 14,
+   "credits": 5600,
    "fallback_credits": 0,
    "ledger_key": "fb82-n-living-room-edits-r1-20261215",
    "room_budget": "fb82",
@@ -1465,8 +1522,8 @@
    "depends_on": "Q37",
    "priority": "P3",
    "status": "blocked",
-   "blocked_on": "stills + owner approval of line fb82",
-   "agent": "D",
+   "blocked_on": "stills (the row's studio still SKUs) and the FB92 re-check against the live manifest",
+   "agent": "C",
    "items": [
     {
      "key": "f82-n-m0-n-accent-sconces-1",
@@ -1598,7 +1655,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 229,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (sofa-cover -> woven striped wool throw; target N8). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-m0-n-basket-1",
@@ -1610,7 +1669,9 @@
      "colorway": null,
      "score": 8.0,
      "ils": 169,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (basket -> spankorg chip basket (replaces rope basket); target N1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-m0-n-basket-2",
@@ -1622,7 +1683,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 99,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (basket -> spankorg chip basket (replaces rope basket); target N1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-m0-n-basket-3",
@@ -1634,7 +1697,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 109,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (basket -> spankorg chip basket (replaces rope basket); target N1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-m0-n-basket-4",
@@ -1646,7 +1711,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 89,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (basket -> spankorg chip basket (replaces rope basket); target N1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-m0-n-basket-5",
@@ -1658,7 +1725,9 @@
      "colorway": null,
      "score": 7,
      "ils": 89,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (basket -> spankorg chip basket (replaces rope basket); target N1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-m0-n-basket-6",
@@ -1670,7 +1739,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 129,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (basket -> spankorg chip basket (replaces rope basket); target N1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-m0-n-magazine-holder-1",
@@ -1730,7 +1801,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 79,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (candle-holders -> white ceramic plate or birch (travertine is the WM card); target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-m0-n-pendant-1",
@@ -1742,7 +1815,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 199,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (pendant -> wood-slat/veneer (FB92-3); target N6). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-m0-n-pendant-2",
@@ -1754,7 +1829,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 369,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (pendant -> wood-slat/veneer (FB92-3); target N6). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-m0-n-pendant-3",
@@ -1766,7 +1843,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 299,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (pendant -> wood-slat/veneer (FB92-3); target N6). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-m0-n-pendant-4",
@@ -1778,7 +1857,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 369,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (pendant -> wood-slat/veneer (FB92-3); target N6). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-m0-n-pendant-5",
@@ -1790,9 +1871,18 @@
      "colorway": null,
      "score": 7.0,
      "ils": 299,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (pendant -> wood-slat/veneer (FB92-3); target N6). A same-typology add would be rendered and then replaced."
     }
-   ]
+   ],
+   "credits_before_fb92": 10800,
+   "qty_before_fb92": 27,
+   "frozen_qty": 13,
+   "frozen_credits": 5200,
+   "fb92": "13 edits (5200) and 0 code items frozen (FB92); they stay in `items` with frozen: \"FB92\"",
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q43",
@@ -1801,11 +1891,11 @@
    "room": "dining",
    "style": "nordic",
    "frame": "D1-N, D2-N",
-   "what": "FB82 wheel options in kitchen D1+D2 (nordic): 23 nano edits (4 are light colorways of the same model, edit not code)",
+   "what": "FB82 wheel options in kitchen D1+D2 (nordic): 23 nano edits (4 are light colorways of the same model, edit not code) [FB92 2026-12-16: 2 frozen, 21 left]",
    "model": "nano-banana-2 i2i 2K (room-wheel)",
    "unit_credits": 400,
-   "qty": 23,
-   "credits": 9200,
+   "qty": 21,
+   "credits": 8400,
    "fallback_credits": 0,
    "ledger_key": "fb82-n-dining-edits-r1-20261215",
    "room_budget": "fb82",
@@ -1817,8 +1907,8 @@
    "depends_on": "Q37",
    "priority": "P3",
    "status": "blocked",
-   "blocked_on": "stills + owner approval of line fb82",
-   "agent": "D",
+   "blocked_on": "stills (the row's studio still SKUs) and the FB92 re-check against the live manifest",
+   "agent": "C",
    "items": [
     {
      "key": "f82-n-d2-n-kitchen-sconce-1",
@@ -2034,7 +2124,9 @@
      "colorway": "color-8-rice-white",
      "score": 7.0,
      "ils": 299,
-     "kind": "recolor-edit"
+     "kind": "recolor-edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (bench-pad -> wool felt; target N5). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-d1-n-bench-pad-6",
@@ -2046,7 +2138,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 259,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (bench-pad -> wool felt; target N5). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-d1-n-table-runner-5",
@@ -2096,7 +2190,14 @@
      "ils": 259,
      "kind": "still+edit"
     }
-   ]
+   ],
+   "credits_before_fb92": 9200,
+   "qty_before_fb92": 23,
+   "frozen_qty": 2,
+   "frozen_credits": 800,
+   "fb92": "2 edits (800) and 0 code items frozen (FB92); they stay in `items` with frozen: \"FB92\"",
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q44",
@@ -2105,11 +2206,11 @@
    "room": "living-room",
    "style": "modern-country",
    "frame": "M0-MC",
-   "what": "FB82 wheel options in living room (modern-country): 17 nano edits (3 are light colorways of the same model, edit not code)",
+   "what": "FB82 wheel options in living room (modern-country): 17 nano edits (3 are light colorways of the same model, edit not code) [FB92 2026-12-16: 10 frozen, 7 left]",
    "model": "nano-banana-2 i2i 2K (room-wheel)",
    "unit_credits": 400,
-   "qty": 17,
-   "credits": 6800,
+   "qty": 7,
+   "credits": 2800,
    "fallback_credits": 0,
    "ledger_key": "fb82-mc-living-room-edits-r1-20261215",
    "room_budget": "fb82",
@@ -2121,8 +2222,8 @@
    "depends_on": "Q38",
    "priority": "P3",
    "status": "blocked",
-   "blocked_on": "stills + owner approval of line fb82",
-   "agent": "D",
+   "blocked_on": "stills (the row's studio still SKUs) and the FB92 re-check against the live manifest",
+   "agent": "C",
    "items": [
     {
      "key": "f82-mc-m0-mc-accent-sconces-1",
@@ -2158,7 +2259,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 229,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (sill vase -> jug / milk pitcher; target C2). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-vase-2",
@@ -2170,7 +2273,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 299,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (sill vase -> jug / milk pitcher; target C2). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-vase-3",
@@ -2182,7 +2287,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 579,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (sill vase -> jug / milk pitcher; target C2). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-floor-lamp-1",
@@ -2242,7 +2349,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 149,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (basket -> willow / wicker; target C7). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-table-runner-5",
@@ -2254,7 +2363,9 @@
      "colorway": "white",
      "score": 8.0,
      "ils": 109,
-     "kind": "recolor-edit"
+     "kind": "recolor-edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (table-runner -> ticking or block print; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-table-runner-6",
@@ -2266,7 +2377,9 @@
      "colorway": "yellow",
      "score": 8.0,
      "ils": 109,
-     "kind": "recolor-edit"
+     "kind": "recolor-edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (table-runner -> ticking or block print; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-table-runner-7",
@@ -2278,7 +2391,9 @@
      "colorway": "linen",
      "score": 8.0,
      "ils": 109,
-     "kind": "recolor-edit"
+     "kind": "recolor-edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (table-runner -> ticking or block print; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-bowl-1",
@@ -2290,7 +2405,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 109,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (bowl -> cake stand / footed bowl; target C10). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-bowl-2",
@@ -2302,7 +2419,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 149,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (bowl -> cake stand / footed bowl; target C10). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-candle-holders-4",
@@ -2314,7 +2433,8 @@
      "colorway": null,
      "score": 7.5,
      "ils": 119,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "fb92_note": "already C5 (turned wood), the new country typology: stays live"
     },
     {
      "key": "f82-mc-m0-mc-candle-holders-5",
@@ -2326,9 +2446,18 @@
      "colorway": null,
      "score": 7.5,
      "ils": 129,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (candle-holders -> turned-wood bobbin; target C5). A same-typology add would be rendered and then replaced."
     }
-   ]
+   ],
+   "credits_before_fb92": 6800,
+   "qty_before_fb92": 17,
+   "frozen_qty": 10,
+   "frozen_credits": 4000,
+   "fb92": "10 edits (4000) and 0 code items frozen (FB92); they stay in `items` with frozen: \"FB92\"",
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q45",
@@ -2353,8 +2482,8 @@
    "depends_on": "Q38",
    "priority": "P3",
    "status": "blocked",
-   "blocked_on": "stills + owner approval of line fb82",
-   "agent": "D",
+   "blocked_on": "stills (the row's studio still SKUs) and the FB92 re-check against the live manifest",
+   "agent": "C",
    "items": [
     {
      "key": "f82-mc-d2-mc-kitchen-sconce-2",
@@ -2572,7 +2701,9 @@
      "ils": 149,
      "kind": "still+edit"
     }
-   ]
+   ],
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q46",
@@ -2581,11 +2712,11 @@
    "room": "living-room",
    "style": "japandi",
    "frame": "M0-J",
-   "what": "FB82 wheel options in living room (japandi): 32 nano edits (5 are light colorways of the same model, edit not code)",
+   "what": "FB82 wheel options in living room (japandi): 32 nano edits (5 are light colorways of the same model, edit not code) [FB92 2026-12-16: 12 frozen, 20 left]",
    "model": "nano-banana-2 i2i 2K (room-wheel)",
    "unit_credits": 400,
-   "qty": 32,
-   "credits": 12800,
+   "qty": 20,
+   "credits": 8000,
    "fallback_credits": 0,
    "ledger_key": "fb82-j-living-room-edits-r1-20261215",
    "room_budget": "fb82",
@@ -2597,8 +2728,8 @@
    "depends_on": "Q39",
    "priority": "P3",
    "status": "blocked",
-   "blocked_on": "stills + owner approval of line fb82",
-   "agent": "D",
+   "blocked_on": "stills (the row's studio still SKUs) and the FB92 re-check against the live manifest",
+   "agent": "C",
    "items": [
     {
      "key": "f82-j-m0-j-curtains-1",
@@ -2634,7 +2765,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 299,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (sconces -> fabric/paper panel; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-j-m0-j-accent-sconces-2",
@@ -2646,7 +2779,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 599,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (sconces -> fabric/paper panel; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-j-m0-j-accent-sconces-3",
@@ -2658,7 +2793,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 649,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (sconces -> fabric/paper panel; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-j-m0-j-vase-1",
@@ -2670,7 +2807,9 @@
      "colorway": null,
      "score": 8.0,
      "ils": 229,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (sill-shelf vase -> ikebana suiban + kenzan; target J1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-j-m0-j-vase-2",
@@ -2682,7 +2821,9 @@
      "colorway": null,
      "score": 8.0,
      "ils": 429,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (sill-shelf vase -> ikebana suiban + kenzan; target J1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-j-m0-j-vase-3",
@@ -2694,7 +2835,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 219,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (sill-shelf vase -> ikebana suiban + kenzan; target J1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-j-m0-j-vase-4",
@@ -2706,7 +2849,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 229,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (sill-shelf vase -> ikebana suiban + kenzan; target J1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-j-m0-j-vase-5",
@@ -2718,7 +2863,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 299,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (sill-shelf vase -> ikebana suiban + kenzan; target J1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-j-m0-j-vase-6",
@@ -2730,7 +2877,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 199,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (sill-shelf vase -> ikebana suiban + kenzan; target J1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-j-m0-j-floor-lamp-1",
@@ -2814,7 +2963,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 149,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (basket -> low paper-rope in ink; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-j-m0-j-basket-2",
@@ -2826,7 +2977,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 89,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (basket -> low paper-rope in ink; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-j-m0-j-basket-3",
@@ -2838,7 +2991,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 99,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (basket -> low paper-rope in ink; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-j-m0-j-candle-holders-1",
@@ -2984,7 +3139,14 @@
      "ils": 269,
      "kind": "still+edit"
     }
-   ]
+   ],
+   "credits_before_fb92": 12800,
+   "qty_before_fb92": 32,
+   "frozen_qty": 12,
+   "frozen_credits": 4800,
+   "fb92": "12 edits (4800) and 0 code items frozen (FB92); they stay in `items` with frozen: \"FB92\"",
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q47",
@@ -2993,11 +3155,11 @@
    "room": "dining",
    "style": "japandi",
    "frame": "D1-J, D2-J",
-   "what": "FB82 wheel options in kitchen D1+D2 (japandi): 70 nano edits (13 are light colorways of the same model, edit not code)",
+   "what": "FB82 wheel options in kitchen D1+D2 (japandi): 70 nano edits (13 are light colorways of the same model, edit not code) [FB92 2026-12-16: 5 frozen, 65 left]",
    "model": "nano-banana-2 i2i 2K (room-wheel)",
    "unit_credits": 400,
-   "qty": 70,
-   "credits": 28000,
+   "qty": 65,
+   "credits": 26000,
    "fallback_credits": 0,
    "ledger_key": "fb82-j-dining-edits-r1-20261215",
    "room_budget": "fb82",
@@ -3009,8 +3171,8 @@
    "depends_on": "Q39",
    "priority": "P3",
    "status": "blocked",
-   "blocked_on": "stills + owner approval of line fb82",
-   "agent": "D",
+   "blocked_on": "stills (the row's studio still SKUs) and the FB92 re-check against the live manifest",
+   "agent": "C",
    "items": [
     {
      "key": "f82-j-d2-j-open-shelf-ceramics-1",
@@ -3742,7 +3904,9 @@
      "colorway": null,
      "score": 8.5,
      "ils": 199,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (centerpiece -> ikebana; target J1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-j-d1-j-centerpiece-vase-2",
@@ -3754,7 +3918,9 @@
      "colorway": null,
      "score": 8.5,
      "ils": 229,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (centerpiece -> ikebana; target J1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-j-d1-j-centerpiece-vase-3",
@@ -3766,7 +3932,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 219,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (centerpiece -> ikebana; target J1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-j-d1-j-centerpiece-vase-4",
@@ -3778,7 +3946,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 229,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (centerpiece -> ikebana; target J1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-j-d1-j-centerpiece-vase-5",
@@ -3790,7 +3960,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 299,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (centerpiece -> ikebana; target J1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-j-d1-j-candle-holders-1",
@@ -3852,7 +4024,14 @@
      "ils": 219,
      "kind": "still+edit"
     }
-   ]
+   ],
+   "credits_before_fb92": 28000,
+   "qty_before_fb92": 70,
+   "frozen_qty": 5,
+   "frozen_credits": 2000,
+   "fb92": "5 edits (2000) and 0 code items frozen (FB92); they stay in `items` with frozen: \"FB92\"",
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q48",
@@ -3877,8 +4056,8 @@
    "depends_on": "Q40",
    "priority": "P3",
    "status": "blocked",
-   "blocked_on": "stills + owner approval of line fb82",
-   "agent": "D",
+   "blocked_on": "stills (the row's studio still SKUs) and the FB92 re-check against the live manifest",
+   "agent": "C",
    "items": [
     {
      "key": "f82-wm-m0-w-vase-1",
@@ -4000,7 +4179,9 @@
      "ils": 349,
      "kind": "still+edit"
     }
-   ]
+   ],
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q49",
@@ -4025,8 +4206,8 @@
    "depends_on": "Q40",
    "priority": "P3",
    "status": "blocked",
-   "blocked_on": "stills + owner approval of line fb82",
-   "agent": "D",
+   "blocked_on": "stills (the row's studio still SKUs) and the FB92 re-check against the live manifest",
+   "agent": "C",
    "items": [
     {
      "key": "f82-wm-d2-open-shelf-ceramics-1",
@@ -4388,7 +4569,9 @@
      "ils": 429,
      "kind": "still+edit"
     }
-   ]
+   ],
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q50",
@@ -4413,8 +4596,8 @@
    "depends_on": "Q40",
    "priority": "P3",
    "status": "blocked",
-   "blocked_on": "stills + owner approval of line fb82",
-   "agent": "D",
+   "blocked_on": "stills (the row's studio still SKUs) and the FB92 re-check against the live manifest",
+   "agent": "C",
    "items": [
     {
      "key": "f82-wm-mb1-curtains-1",
@@ -4728,7 +4911,9 @@
      "ils": 229,
      "kind": "still+edit"
     }
-   ]
+   ],
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q51",
@@ -4753,8 +4938,8 @@
    "depends_on": "Q40",
    "priority": "P3",
    "status": "blocked",
-   "blocked_on": "stills + owner approval of line fb82",
-   "agent": "D",
+   "blocked_on": "stills (the row's studio still SKUs) and the FB92 re-check against the live manifest",
+   "agent": "C",
    "items": [
     {
      "key": "f82-wm-b1-wall-sconce-1",
@@ -4804,7 +4989,9 @@
      "ils": 149,
      "kind": "recolor-edit"
     }
-   ]
+   ],
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q52",
@@ -4829,8 +5016,8 @@
    "depends_on": "Q40",
    "priority": "P3",
    "status": "blocked",
-   "blocked_on": "stills + owner approval of line fb82",
-   "agent": "D",
+   "blocked_on": "stills (the row's studio still SKUs) and the FB92 re-check against the live manifest",
+   "agent": "C",
    "items": [
     {
      "key": "f82-wm-k-boy-pendant-2",
@@ -4880,7 +5067,9 @@
      "ils": 429,
      "kind": "still+edit"
     }
-   ]
+   ],
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q53",
@@ -4905,8 +5094,8 @@
    "depends_on": "Q40",
    "priority": "P3",
    "status": "blocked",
-   "blocked_on": "stills + owner approval of line fb82",
-   "agent": "D",
+   "blocked_on": "stills (the row's studio still SKUs) and the FB92 re-check against the live manifest",
+   "agent": "C",
    "items": [
     {
      "key": "f82-wm-w0-curtains-1",
@@ -5100,7 +5289,9 @@
      "ils": 429,
      "kind": "still+edit"
     }
-   ]
+   ],
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q54",
@@ -5109,11 +5300,11 @@
    "room": "living-room",
    "style": "boho",
    "frame": "M0-B",
-   "what": "FB82 wheel options in living room (boho): 22 nano edits (5 are light colorways of the same model, edit not code)",
+   "what": "FB82 wheel options in living room (boho): 22 nano edits (5 are light colorways of the same model, edit not code) [FB92 2026-12-16: 13 frozen, 9 left]",
    "model": "nano-banana-2 i2i 2K (room-wheel)",
    "unit_credits": 400,
-   "qty": 22,
-   "credits": 8800,
+   "qty": 9,
+   "credits": 3600,
    "fallback_credits": 0,
    "ledger_key": "fb82-b-living-room-edits-r1-20261215",
    "room_budget": "fb82",
@@ -5125,8 +5316,8 @@
    "depends_on": "Q41",
    "priority": "P3",
    "status": "blocked",
-   "blocked_on": "stills + owner approval of line fb82",
-   "agent": "D",
+   "blocked_on": "stills (the row's studio still SKUs) and the FB92 re-check against the live manifest",
+   "agent": "C",
    "items": [
     {
      "key": "f82-b-m0-b-curtains-1",
@@ -5138,7 +5329,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 299,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (curtains -> reed/bamboo roll-up; target B11). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-b-m0-b-curtains-2",
@@ -5150,7 +5343,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 449,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (curtains -> reed/bamboo roll-up; target B11). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-b-m0-b-accent-sconces-1",
@@ -5174,7 +5369,9 @@
      "colorway": null,
      "score": 8.0,
      "ils": 89,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (wall-decor absorbed into the basket wall; target B1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-b-m0-b-wall-decor-2",
@@ -5186,7 +5383,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 89,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (wall-decor absorbed into the basket wall; target B1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-b-m0-b-wall-decor-3",
@@ -5198,7 +5397,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 89,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (wall-decor absorbed into the basket wall; target B1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-b-m0-b-wall-decor-4",
@@ -5210,7 +5411,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 119,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (wall-decor absorbed into the basket wall; target B1). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-b-m0-b-sofa-cover-3",
@@ -5282,7 +5485,9 @@
      "colorway": "white",
      "score": 8.5,
      "ils": 129,
-     "kind": "recolor-edit"
+     "kind": "recolor-edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (basket -> sea-grass with leather handles, or natural Bolga; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-b-m0-b-basket-3",
@@ -5294,7 +5499,9 @@
      "colorway": null,
      "score": 8.5,
      "ils": 99,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (basket -> sea-grass with leather handles, or natural Bolga; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-b-m0-b-basket-4",
@@ -5306,7 +5513,9 @@
      "colorway": null,
      "score": 8.0,
      "ils": 89,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (basket -> sea-grass with leather handles, or natural Bolga; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-b-m0-b-basket-5",
@@ -5318,7 +5527,9 @@
      "colorway": null,
      "score": 8.0,
      "ils": 109,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (basket -> sea-grass with leather handles, or natural Bolga; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-b-m0-b-basket-6",
@@ -5330,7 +5541,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 149,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (basket -> sea-grass with leather handles, or natural Bolga; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-b-m0-b-basket-7",
@@ -5342,7 +5555,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 89,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (basket -> sea-grass with leather handles, or natural Bolga; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-b-m0-b-table-runner-5",
@@ -5366,7 +5581,9 @@
      "colorway": "silver",
      "score": 7.0,
      "ils": 129,
-     "kind": "recolor-edit"
+     "kind": "recolor-edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (candle-holders -> aged brass; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-b-m0-b-bowl-1",
@@ -5392,7 +5609,14 @@
      "ils": 149,
      "kind": "still+edit"
     }
-   ]
+   ],
+   "credits_before_fb92": 8800,
+   "qty_before_fb92": 22,
+   "frozen_qty": 13,
+   "frozen_credits": 5200,
+   "fb92": "13 edits (5200) and 0 code items frozen (FB92); they stay in `items` with frozen: \"FB92\"",
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q55",
@@ -5401,11 +5625,11 @@
    "room": "living-room",
    "style": "mediterranean",
    "frame": "M0-MED",
-   "what": "FB82 wheel options in living room (mediterranean): 19 nano edits (3 are light colorways of the same model, edit not code)",
+   "what": "FB82 wheel options in living room (mediterranean): 19 nano edits (3 are light colorways of the same model, edit not code) [FB92 2026-12-16: 6 frozen, 13 left]",
    "model": "nano-banana-2 i2i 2K (room-wheel)",
    "unit_credits": 400,
-   "qty": 19,
-   "credits": 7600,
+   "qty": 13,
+   "credits": 5200,
    "fallback_credits": 0,
    "ledger_key": "fb82-med-living-room-edits-r1-20261215",
    "room_budget": "fb82",
@@ -5417,8 +5641,8 @@
    "depends_on": "-",
    "priority": "P3",
    "status": "blocked",
-   "blocked_on": "stills + owner approval of line fb82",
-   "agent": "D",
+   "blocked_on": "stills (the row's studio still SKUs) and the FB92 re-check against the live manifest",
+   "agent": "C",
    "items": [
     {
      "key": "f82-med-m0-med-curtains-1",
@@ -5454,7 +5678,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 299,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (sconces -> wrought-iron arm with linen, or limewash ceramic; target M7). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-med-m0-med-accent-sconces-2",
@@ -5466,7 +5692,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 599,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (sconces -> wrought-iron arm with linen, or limewash ceramic; target M7). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-med-m0-med-accent-sconces-3",
@@ -5478,7 +5706,9 @@
      "colorway": null,
      "score": 7.5,
      "ils": 649,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (sconces -> wrought-iron arm with linen, or limewash ceramic; target M7). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-med-m0-med-vase-1",
@@ -5586,7 +5816,9 @@
      "colorway": null,
      "score": 8.0,
      "ils": 259,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (candle-holders -> tall wrought iron; target M7). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-med-m0-med-candle-holders-2",
@@ -5598,7 +5830,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 119,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (candle-holders -> tall wrought iron; target M7). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-med-m0-med-candle-holders-3",
@@ -5610,7 +5844,9 @@
      "colorway": null,
      "score": 7.0,
      "ils": 229,
-     "kind": "still+edit"
+     "kind": "still+edit",
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (candle-holders -> tall wrought iron; target M7). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-med-m0-med-bowl-1",
@@ -5648,7 +5884,14 @@
      "ils": 149,
      "kind": "still+edit"
     }
-   ]
+   ],
+   "credits_before_fb92": 7600,
+   "qty_before_fb92": 19,
+   "frozen_qty": 6,
+   "frozen_credits": 2400,
+   "fb92": "6 edits (2400) and 0 code items frozen (FB92); they stay in `items` with frozen: \"FB92\"",
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q56",
@@ -5657,10 +5900,10 @@
    "room": "various",
    "style": "nordic",
    "frame": "all live frames of the style",
-   "what": "FB82 code recolors, nordic: 34 same-model colorways (recolour_layer.py, linear/lab, dL* <= 20) from the rendered default layer",
+   "what": "FB82 code recolors, nordic: 34 same-model colorways (recolour_layer.py, linear/lab, dL* <= 20) from the rendered default layer [FB92 2026-12-16: 11 frozen, 23 left]",
    "model": "code (recolour_layer.py)",
    "unit_credits": 0,
-   "qty": 34,
+   "qty": 23,
    "credits": 0,
    "fallback_credits": 0,
    "ledger_key": "-",
@@ -5673,7 +5916,7 @@
    "priority": "P2",
    "status": "ready",
    "blocked_on": null,
-   "agent": "D",
+   "agent": "C",
    "items": [
     {
      "key": "f82-n-d2-n-tea-towel-1",
@@ -5781,7 +6024,9 @@
      "to_hex": "#9A9A96",
      "from_hex": "#BFAE8A",
      "dL": -8.2,
-     "ils": 299
+     "ils": 299,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (bench-pad -> wool felt; target N5). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-d1-n-bench-pad-2",
@@ -5793,7 +6038,9 @@
      "to_hex": "#5E7D5A",
      "from_hex": "#BFAE8A",
      "dL": -22.4,
-     "ils": 299
+     "ils": 299,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (bench-pad -> wool felt; target N5). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-d1-n-bench-pad-3",
@@ -5805,7 +6052,9 @@
      "to_hex": "#25344F",
      "from_hex": "#BFAE8A",
      "dL": -50.0,
-     "ils": 299
+     "ils": 299,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (bench-pad -> wool felt; target N5). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-d1-n-bench-pad-4",
@@ -5817,7 +6066,9 @@
      "to_hex": "#BDBDBB",
      "from_hex": "#BFAE8A",
      "dL": 4.9,
-     "ils": 299
+     "ils": 299,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (bench-pad -> wool felt; target N5). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-d1-n-table-runner-1",
@@ -5877,7 +6128,9 @@
      "to_hex": "#D9CBB3",
      "from_hex": "#F4F2EE",
      "dL": -13.3,
-     "ils": 199
+     "ils": 199,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (kitchen pendant shares the paper lantern with M0-N -> wood-slat (FB92-3); target N6). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-d1-n-dining-pendant-2",
@@ -5889,7 +6142,9 @@
      "to_hex": "#6B1F2A",
      "from_hex": "#F4F2EE",
      "dL": -71.0,
-     "ils": 199
+     "ils": 199,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (kitchen pendant shares the paper lantern with M0-N -> wood-slat (FB92-3); target N6). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-d1-n-dining-pendant-3",
@@ -5901,7 +6156,9 @@
      "to_hex": "#9A9A96",
      "from_hex": "#F4F2EE",
      "dL": -32.0,
-     "ils": 199
+     "ils": 199,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (kitchen pendant shares the paper lantern with M0-N -> wood-slat (FB92-3); target N6). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-d1-n-dining-pendant-4",
@@ -5913,7 +6170,9 @@
      "to_hex": "#D5CAB3",
      "from_hex": "#F4F2EE",
      "dL": -13.9,
-     "ils": 199
+     "ils": 199,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (kitchen pendant shares the paper lantern with M0-N -> wood-slat (FB92-3); target N6). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-d1-n-dining-pendant-5",
@@ -5925,7 +6184,9 @@
      "to_hex": "#2F4A35",
      "from_hex": "#F4F2EE",
      "dL": -66.7,
-     "ils": 199
+     "ils": 199,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (kitchen pendant shares the paper lantern with M0-N -> wood-slat (FB92-3); target N6). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-d1-n-dining-pendant-6",
@@ -5937,7 +6198,9 @@
      "to_hex": "#25344F",
      "from_hex": "#F4F2EE",
      "dL": -73.9,
-     "ils": 199
+     "ils": 199,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (kitchen pendant shares the paper lantern with M0-N -> wood-slat (FB92-3); target N6). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-d1-n-dining-pendant-7",
@@ -5949,7 +6212,9 @@
      "to_hex": "#6F4E37",
      "from_hex": "#F4F2EE",
      "dL": -59.4,
-     "ils": 199
+     "ils": 199,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (kitchen pendant shares the paper lantern with M0-N -> wood-slat (FB92-3); target N6). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-n-m0-n-curtains-1",
@@ -6083,7 +6348,14 @@
      "dL": -47.1,
      "ils": 179
     }
-   ]
+   ],
+   "credits_before_fb92": 0,
+   "qty_before_fb92": 34,
+   "frozen_qty": 11,
+   "frozen_credits": 0,
+   "fb92": "0 edits (0) and 11 code items frozen (FB92); they stay in `items` with frozen: \"FB92\"",
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q57",
@@ -6108,7 +6380,7 @@
    "priority": "P2",
    "status": "ready",
    "blocked_on": "frontend entry in print-art.json per print",
-   "agent": "D",
+   "agent": "C",
    "items": [
     {
      "key": "f82-n-d2-n-framed-art-1",
@@ -6236,7 +6508,9 @@
      "score": 7.5,
      "ils": 69
     }
-   ]
+   ],
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q58",
@@ -6245,10 +6519,10 @@
    "room": "various",
    "style": "modern-country",
    "frame": "all live frames of the style",
-   "what": "FB82 code recolors, modern-country: 62 same-model colorways (recolour_layer.py, linear/lab, dL* <= 20) from the rendered default layer",
+   "what": "FB82 code recolors, modern-country: 62 same-model colorways (recolour_layer.py, linear/lab, dL* <= 20) from the rendered default layer [FB92 2026-12-16: 15 frozen, 47 left]",
    "model": "code (recolour_layer.py)",
    "unit_credits": 0,
-   "qty": 62,
+   "qty": 47,
    "credits": 0,
    "fallback_credits": 0,
    "ledger_key": "-",
@@ -6261,7 +6535,7 @@
    "priority": "P2",
    "status": "ready",
    "blocked_on": null,
-   "agent": "D",
+   "agent": "C",
    "items": [
     {
      "key": "f82-mc-d2-mc-kitchen-sconce-1",
@@ -6789,7 +7063,9 @@
      "to_hex": "#1E1E1E",
      "from_hex": "#C9A54A",
      "dL": -58.1,
-     "ils": 269
+     "ils": 269,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (picture-lights leave the living room (move to hall); target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-sofa-cover-1",
@@ -6849,7 +7125,9 @@
      "to_hex": "#6B7046",
      "from_hex": "#B07A44",
      "dL": -9.8,
-     "ils": 109
+     "ils": 109,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (table-runner -> ticking or block print; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-table-runner-2",
@@ -6861,7 +7139,9 @@
      "to_hex": "#646462",
      "from_hex": "#B07A44",
      "dL": -13.3,
-     "ils": 109
+     "ils": 109,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (table-runner -> ticking or block print; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-table-runner-3",
@@ -6873,7 +7153,9 @@
      "to_hex": "#A3AE92",
      "from_hex": "#B07A44",
      "dL": 13.9,
-     "ils": 109
+     "ils": 109,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (table-runner -> ticking or block print; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-table-runner-4",
@@ -6885,7 +7167,9 @@
      "to_hex": "#77784A",
      "from_hex": "#B07A44",
      "dL": -6.3,
-     "ils": 109
+     "ils": 109,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (table-runner -> ticking or block print; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-candle-holders-1",
@@ -6897,7 +7181,9 @@
      "to_hex": "#F4F2EE",
      "from_hex": "#D9CBB3",
      "dL": 13.3,
-     "ils": 229
+     "ils": 229,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (candle-holders -> turned-wood bobbin; target C5). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-candle-holders-2",
@@ -6909,7 +7195,9 @@
      "to_hex": "#4A6A94",
      "from_hex": "#D9CBB3",
      "dL": -38.1,
-     "ils": 229
+     "ils": 229,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (candle-holders -> turned-wood bobbin; target C5). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-candle-holders-3",
@@ -6921,7 +7209,9 @@
      "to_hex": "#E3B7BC",
      "from_hex": "#D9CBB3",
      "dL": -3.9,
-     "ils": 229
+     "ils": 229,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (candle-holders -> turned-wood bobbin; target C5). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-pendant-1",
@@ -6933,7 +7223,9 @@
      "to_hex": "#D9CBB3",
      "from_hex": "#F4F2EE",
      "dL": -13.3,
-     "ils": 199
+     "ils": 199,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (pendant -> wavy-rim pleated shade (FB92-3); target C6). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-pendant-2",
@@ -6945,7 +7237,9 @@
      "to_hex": "#6B1F2A",
      "from_hex": "#F4F2EE",
      "dL": -71.0,
-     "ils": 199
+     "ils": 199,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (pendant -> wavy-rim pleated shade (FB92-3); target C6). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-pendant-3",
@@ -6957,7 +7251,9 @@
      "to_hex": "#9A9A96",
      "from_hex": "#F4F2EE",
      "dL": -32.0,
-     "ils": 199
+     "ils": 199,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (pendant -> wavy-rim pleated shade (FB92-3); target C6). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-pendant-4",
@@ -6969,7 +7265,9 @@
      "to_hex": "#D5CAB3",
      "from_hex": "#F4F2EE",
      "dL": -13.9,
-     "ils": 199
+     "ils": 199,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (pendant -> wavy-rim pleated shade (FB92-3); target C6). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-pendant-5",
@@ -6981,7 +7279,9 @@
      "to_hex": "#2F4A35",
      "from_hex": "#F4F2EE",
      "dL": -66.7,
-     "ils": 199
+     "ils": 199,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (pendant -> wavy-rim pleated shade (FB92-3); target C6). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-pendant-6",
@@ -6993,7 +7293,9 @@
      "to_hex": "#25344F",
      "from_hex": "#F4F2EE",
      "dL": -73.9,
-     "ils": 199
+     "ils": 199,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (pendant -> wavy-rim pleated shade (FB92-3); target C6). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-mc-m0-mc-pendant-7",
@@ -7005,9 +7307,18 @@
      "to_hex": "#6F4E37",
      "from_hex": "#F4F2EE",
      "dL": -59.4,
-     "ils": 199
+     "ils": 199,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (pendant -> wavy-rim pleated shade (FB92-3); target C6). A same-typology add would be rendered and then replaced."
     }
-   ]
+   ],
+   "credits_before_fb92": 0,
+   "qty_before_fb92": 62,
+   "frozen_qty": 15,
+   "frozen_credits": 0,
+   "fb92": "0 edits (0) and 15 code items frozen (FB92); they stay in `items` with frozen: \"FB92\"",
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q59",
@@ -7032,7 +7343,7 @@
    "priority": "P2",
    "status": "ready",
    "blocked_on": "frontend entry in print-art.json per print",
-   "agent": "D",
+   "agent": "C",
    "items": [
     {
      "key": "f82-mc-d1-mc-framed-art-1",
@@ -7142,7 +7453,9 @@
      "score": 7.0,
      "ils": 69
     }
-   ]
+   ],
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q60",
@@ -7167,7 +7480,7 @@
    "priority": "P2",
    "status": "ready",
    "blocked_on": null,
-   "agent": "D",
+   "agent": "C",
    "items": [
     {
      "key": "f82-j-d2-j-mug-set-1",
@@ -7541,7 +7854,9 @@
      "dL": null,
      "ils": 79
     }
-   ]
+   ],
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q61",
@@ -7566,7 +7881,7 @@
    "priority": "P2",
    "status": "ready",
    "blocked_on": "frontend entry in print-art.json per print",
-   "agent": "D",
+   "agent": "C",
    "items": [
     {
      "key": "f82-j-m0-j-framed-art-1",
@@ -7613,7 +7928,9 @@
      "score": 7.0,
      "ils": 69
     }
-   ]
+   ],
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q62",
@@ -7638,7 +7955,7 @@
    "priority": "P2",
    "status": "ready",
    "blocked_on": null,
-   "agent": "D",
+   "agent": "C",
    "items": [
     {
      "key": "f82-wm-b1-floor-planter-1",
@@ -7844,7 +8161,9 @@
      "dL": -39.9,
      "ils": 229
     }
-   ]
+   ],
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q63",
@@ -7869,7 +8188,7 @@
    "priority": "P2",
    "status": "ready",
    "blocked_on": "frontend entry in print-art.json per print",
-   "agent": "D",
+   "agent": "C",
    "items": [
     {
      "key": "f82-wm-k-boy-framed-prints-1",
@@ -8168,7 +8487,9 @@
      "score": 7.5,
      "ils": 69
     }
-   ]
+   ],
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q64",
@@ -8177,10 +8498,10 @@
    "room": "various",
    "style": "boho",
    "frame": "all live frames of the style",
-   "what": "FB82 code recolors, boho: 8 same-model colorways (recolour_layer.py, linear/lab, dL* <= 20) from the rendered default layer",
+   "what": "FB82 code recolors, boho: 8 same-model colorways (recolour_layer.py, linear/lab, dL* <= 20) from the rendered default layer [FB92 2026-12-16: 1 frozen, 7 left]",
    "model": "code (recolour_layer.py)",
    "unit_credits": 0,
-   "qty": 8,
+   "qty": 7,
    "credits": 0,
    "fallback_credits": 0,
    "ledger_key": "-",
@@ -8193,7 +8514,7 @@
    "priority": "P2",
    "status": "ready",
    "blocked_on": null,
-   "agent": "D",
+   "agent": "C",
    "items": [
     {
      "key": "f82-b-m0-b-sofa-cover-1",
@@ -8229,7 +8550,9 @@
      "to_hex": "#5E7D5A",
      "from_hex": "#A57C52",
      "dL": -5.9,
-     "ils": 129
+     "ils": 129,
+     "frozen": "FB92",
+     "frozen_reason": "FB92(4): FB91 changes this slot's typology (basket -> sea-grass with leather handles, or natural Bolga; target -). A same-typology add would be rendered and then replaced."
     },
     {
      "key": "f82-b-m0-b-table-runner-1",
@@ -8289,9 +8612,17 @@
      "to_hex": "#C9A54A",
      "from_hex": "#8F7A63",
      "dL": 16.8,
-     "ils": 129
+     "ils": 129,
+     "fb92_note": "gold colourway of the default reads as aged brass (the FB91 target); code, 0; designer confirms"
     }
-   ]
+   ],
+   "credits_before_fb92": 0,
+   "qty_before_fb92": 8,
+   "frozen_qty": 1,
+   "frozen_credits": 0,
+   "fb92": "0 edits (0) and 1 code items frozen (FB92); they stay in `items` with frozen: \"FB92\"",
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q65",
@@ -8316,7 +8647,7 @@
    "priority": "P2",
    "status": "ready",
    "blocked_on": null,
-   "agent": "D",
+   "agent": "C",
    "items": [
     {
      "key": "f82-med-m0-med-table-runner-1",
@@ -8366,7 +8697,9 @@
      "dL": -6.3,
      "ils": 109
     }
-   ]
+   ],
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
   },
   {
    "id": "Q66",
@@ -8391,7 +8724,7 @@
    "priority": "P2",
    "status": "ready",
    "blocked_on": "frontend entry in print-art.json per print",
-   "agent": "D",
+   "agent": "C",
    "items": [
     {
      "key": "f82-med-m0-med-framed-art-1",
@@ -8456,10 +8789,893 @@
      "score": 7.0,
      "ils": 69
     }
-   ]
+   ],
+   "approved": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "agent_before_2026_12_16": "D"
+  },
+  {
+   "id": "Q67",
+   "wave": 1,
+   "lane": "fb94-fix",
+   "room": "dining",
+   "style": "warm-modern",
+   "frame": "D1",
+   "what": "FB94 #21 + #26: runner continuous under the right candle tray, no black spikes; curtain bottom hem (one edit, one crop)",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "fallback_credits": 0,
+   "ledger_key": "fb94-d1wm-runner-curtain-r1-20261216",
+   "room_budget": "fb83-fix",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-d1wm-runner-curtain/image1.png",
+     "var2": null,
+     "source": "site/tools/tour/dining.warm-modern.json",
+     "crop_box": [
+      246,
+      603,
+      1383,
+      1243
+     ],
+     "sha256": "4d1673d09d1942bddaa24ea130554fb75cfc72740392c4a60329705bda9fa688"
+    },
+    "image2_mask": {
+     "local": "assets/prompts/var2-2026-12-16/fb94-d1wm-runner-curtain/image2-mask.png",
+     "var2": null,
+     "crop_npy": "assets/prompts/var2-2026-12-16/fb94-d1wm-runner-curtain/mask-crop.npy"
+    },
+    "image3_reference": {
+     "local": "assets/renders/wheel-studio/warm-modern/dining/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
+     "var2": null,
+     "kind": "our own studio still"
+    },
+    "layers_now": {
+     "table-runner": [
+      "layers/D1/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-caramel-fb77.png"
+     ],
+     "candle-holders": [
+      "layers/D1/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2-fb77.png"
+     ],
+     "curtains": [
+      "layers/D1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
+     ]
+    }
+   },
+   "prompt_file": "assets/prompts/var2-2026-12-16/fb94-d1wm-runner-curtain/prompt.txt",
+   "prompt_folder": "assets/prompts/var2-2026-12-16/fb94-d1wm-runner-curtain/",
+   "mask": "assets/prompts/var2-2026-12-16/fb94-d1wm-runner-curtain/image2-mask.png",
+   "gates": "RND2: 0 px changed outside the mask (+3 px), before and after the grade; FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant; pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default; fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default; pixcheck no copy at x1 and on a x3 crop; frame gate: {\"kind\": \"fb16\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA",
+   "depends_on": "-",
+   "priority": "P1",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B",
+   "approved": "inside the FB83 ceiling (fix of approved, live content; the manager's allocation 2026-12-16, no new owner approval recorded)",
+   "finding": "FB94 #21 + #26 (qa/qa-fb94-edges-2026-12-14.md rows 21, 26; status/fb94-fix-c-2026-12-14.md, var2 3)",
+   "merges": "Q15"
+  },
+  {
+   "id": "Q68",
+   "wave": 1,
+   "lane": "fb94-fix",
+   "room": "dining",
+   "style": "warm-modern",
+   "frame": "D1",
+   "what": "FB94 #24: amphora + olive branch without the doubled ghost leaves",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "fallback_credits": 0,
+   "ledger_key": "fb94-d1wm-vase1-r1-20261216",
+   "room_budget": "fb83-fix",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-d1wm-vase1/image1.png",
+     "var2": null,
+     "source": "site/tools/tour/dining.warm-modern.json",
+     "crop_box": [
+      446,
+      476,
+      1406,
+      1016
+     ],
+     "sha256": "c7a61cd63df0afa1135e0a021d32ebcdfee1e00b323cf5740bb9cdb02b7f311a"
+    },
+    "image2_mask": {
+     "local": "assets/prompts/var2-2026-12-16/fb94-d1wm-vase1/image2-mask.png",
+     "var2": null,
+     "crop_npy": "assets/prompts/var2-2026-12-16/fb94-d1wm-vase1/mask-crop.npy"
+    },
+    "image3_reference": {
+     "local": "assets/renders/wheel-studio/warm-modern/dining/centerpiece-vase/nightstand-vase-cj-unglazed-white-amphora-26.png",
+     "var2": null,
+     "kind": "our own studio still"
+    },
+    "layers_now": {
+     "centerpiece-vase": [
+      "layers/D1/centerpiece-vase/nightstand-vase-cj-unglazed-white-amphora-26-type-c.png"
+     ]
+    }
+   },
+   "prompt_file": "assets/prompts/var2-2026-12-16/fb94-d1wm-vase1/prompt.txt",
+   "prompt_folder": "assets/prompts/var2-2026-12-16/fb94-d1wm-vase1/",
+   "mask": "assets/prompts/var2-2026-12-16/fb94-d1wm-vase1/image2-mask.png",
+   "gates": "RND2: 0 px changed outside the mask (+3 px), before and after the grade; FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant; pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default; fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default; pixcheck no copy at x1 and on a x3 crop; frame gate: {\"kind\": \"fb16\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA",
+   "depends_on": "-",
+   "priority": "P1",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B",
+   "approved": "inside the FB83 ceiling (fix of approved, live content; the manager's allocation 2026-12-16, no new owner approval recorded)",
+   "finding": "FB94 #24 (ghost doubled olive leaves; status/fb94-fix-b-2026-12-14.md var2 2)",
+   "merges": null
+  },
+  {
+   "id": "Q69",
+   "wave": 1,
+   "lane": "fb94-fix",
+   "room": "master",
+   "style": "warm-modern",
+   "frame": "MB1",
+   "what": "FB94 #40: shelf vase right without the crescent of the old vase",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "fallback_credits": 0,
+   "ledger_key": "fb94-mb1-shelf-vase-r1-20261216",
+   "room_budget": "fb83-fix",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-mb1-shelf-vase/image1.png",
+     "var2": null,
+     "source": "site/tools/tour/master-mb1.warm-modern.json",
+     "crop_box": [
+      1148,
+      98,
+      2108,
+      638
+     ],
+     "sha256": "24a94bc999c3bd08a36825a232c7ca1f318808297413c4a1f35adf7db300c5d1"
+    },
+    "image2_mask": {
+     "local": "assets/prompts/var2-2026-12-16/fb94-mb1-shelf-vase/image2-mask.png",
+     "var2": null,
+     "crop_npy": "assets/prompts/var2-2026-12-16/fb94-mb1-shelf-vase/mask-crop.npy"
+    },
+    "image3_reference": {
+     "local": "assets/renders/wheel-studio/warm-modern/living-room/vase/vase-cj-white-plum-hand-thrown.png",
+     "var2": null,
+     "kind": "our own studio still"
+    },
+    "layers_now": {
+     "shelf-vase-right": [
+      "layers/shelf-vase-right/vase-cj-white-plum-hand-thrown-m-fb15.png"
+     ]
+    }
+   },
+   "prompt_file": "assets/prompts/var2-2026-12-16/fb94-mb1-shelf-vase/prompt.txt",
+   "prompt_folder": "assets/prompts/var2-2026-12-16/fb94-mb1-shelf-vase/",
+   "mask": "assets/prompts/var2-2026-12-16/fb94-mb1-shelf-vase/image2-mask.png",
+   "gates": "RND2: 0 px changed outside the mask (+3 px), before and after the grade; FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant; pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default; fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default; pixcheck no copy at x1 and on a x3 crop; frame gate: {\"kind\": \"fb16\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA",
+   "depends_on": "-",
+   "priority": "P1",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B",
+   "approved": "inside the FB83 ceiling (fix of approved, live content; the manager's allocation 2026-12-16, no new owner approval recorded)",
+   "finding": "FB94 #40 (crescent of the old vase inside the alpha; status/fb94-fix-c-2026-12-14.md var2 2)",
+   "merges": null
+  },
+  {
+   "id": "Q70",
+   "wave": 1,
+   "lane": "fb94-fix",
+   "room": "living-room",
+   "style": "modern-country",
+   "frame": "M0-MC",
+   "what": "FB94 #33b: one bowl, no ghost bowl (fidelity: the card is one bowl)",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "fallback_credits": 0,
+   "ledger_key": "fb94-m0mc-bowl-r1-20261216",
+   "room_budget": "fb83-fix",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-m0mc-bowl/image1.png",
+     "var2": null,
+     "source": "site/tools/tour/living-room.modern-country.json",
+     "crop_box": [
+      818,
+      946,
+      1778,
+      1486
+     ],
+     "sha256": "edb976980d34dfdc27d4b6f9c27ca29efca90cc0c12e8da9c144c5418d07fd2b"
+    },
+    "image2_mask": {
+     "local": "assets/prompts/var2-2026-12-16/fb94-m0mc-bowl/image2-mask.png",
+     "var2": null,
+     "crop_npy": "assets/prompts/var2-2026-12-16/fb94-m0mc-bowl/mask-crop.npy"
+    },
+    "image3_reference": {
+     "local": "assets/renders/wheel-studio/warm-modern/living-room/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png",
+     "var2": null,
+     "kind": "our own studio still"
+    },
+    "layers_now": {
+     "bowl": [
+      "layers/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png"
+     ]
+    }
+   },
+   "prompt_file": "assets/prompts/var2-2026-12-16/fb94-m0mc-bowl/prompt.txt",
+   "prompt_folder": "assets/prompts/var2-2026-12-16/fb94-m0mc-bowl/",
+   "mask": "assets/prompts/var2-2026-12-16/fb94-m0mc-bowl/image2-mask.png",
+   "gates": "RND2: 0 px changed outside the mask (+3 px), before and after the grade; FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant; pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default; fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default; pixcheck no copy at x1 and on a x3 crop; frame gate: {\"kind\": \"stack\", \"module\": \"site/tools/tour/compose_stack.py\", \"func\": \"compose64\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA",
+   "depends_on": "-",
+   "priority": "P1",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B",
+   "approved": "inside the FB83 ceiling (fix of approved, live content; the manager's allocation 2026-12-16, no new owner approval recorded)",
+   "finding": "FB94 #33b (ghost bowl; qa/qa-fb94-fix-c-2026-12-14.md row 33b, open, fidelity)",
+   "merges": null
+  },
+  {
+   "id": "Q71",
+   "wave": 1,
+   "lane": "fb94-fix",
+   "room": "girl",
+   "style": "warm-modern",
+   "frame": "K-girl",
+   "what": "FB94 #1: duvet continuous behind the basket (the fb77 holes)",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "fallback_credits": 0,
+   "ledger_key": "fb94-kgirl-blanket-r1-20261216",
+   "room_budget": "fb83-fix",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-kgirl-blanket/image1.png",
+     "var2": null,
+     "source": "site/tools/tour/girl.warm-modern.json",
+     "crop_box": [
+      458,
+      705,
+      1418,
+      1245
+     ],
+     "sha256": "747c3b555dd26bf792c8e5988e17902fe7f7a60a07edd1b9ecf8c6762469721b"
+    },
+    "image2_mask": {
+     "local": "assets/prompts/var2-2026-12-16/fb94-kgirl-blanket/image2-mask.png",
+     "var2": null,
+     "crop_npy": "assets/prompts/var2-2026-12-16/fb94-kgirl-blanket/mask-crop.npy"
+    },
+    "image3_reference": {
+     "local": "assets/renders/wheel-studio/warm-modern/girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "var2": null,
+     "kind": "our own studio still"
+    },
+    "layers_now": {
+     "bedding": [
+      "layers/bedding/bedding-cj-muslin-cotton-duvet-dune-229x173-fb77.png"
+     ]
+    }
+   },
+   "prompt_file": "assets/prompts/var2-2026-12-16/fb94-kgirl-blanket/prompt.txt",
+   "prompt_folder": "assets/prompts/var2-2026-12-16/fb94-kgirl-blanket/",
+   "mask": "assets/prompts/var2-2026-12-16/fb94-kgirl-blanket/image2-mask.png",
+   "gates": "RND2: 0 px changed outside the mask (+3 px), before and after the grade; FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant; pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default; fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default; pixcheck no copy at x1 and on a x3 crop; frame gate: {\"kind\": \"fb16\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA",
+   "depends_on": "-",
+   "priority": "P1",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B",
+   "approved": "inside the FB83 ceiling (fix of approved, live content; the manager's allocation 2026-12-16, no new owner approval recorded)",
+   "finding": "FB94 #1 (holes fb77 cut in the duvet; status/fb94-fix-b-2026-12-14.md var2 1)",
+   "merges": "Q12"
+  },
+  {
+   "id": "Q72",
+   "wave": 1,
+   "lane": "fb94-fix",
+   "room": "master",
+   "style": "warm-modern",
+   "frame": "MB0",
+   "what": "FB94 #45: the travertine trinket dish re-rendered (now a flat white patch)",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "fallback_credits": 0,
+   "ledger_key": "fb94-mb0-trinket-dish-r1-20261216",
+   "room_budget": "fb83-fix",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-mb0-trinket-dish/image1.png",
+     "var2": null,
+     "source": "site/tools/tour/master.warm-modern.json",
+     "crop_box": [
+      288,
+      700,
+      1248,
+      1240
+     ],
+     "sha256": "9fd775b90765485dc41384659c50254ffe34ba0b7959e222d378c6c14e0ad5e0"
+    },
+    "image2_mask": {
+     "local": "assets/prompts/var2-2026-12-16/fb94-mb0-trinket-dish/image2-mask.png",
+     "var2": null,
+     "crop_npy": "assets/prompts/var2-2026-12-16/fb94-mb0-trinket-dish/mask-crop.npy"
+    },
+    "image3_reference": {
+     "local": "assets/renders/wheel-studio/warm-modern/master/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png",
+     "var2": null,
+     "kind": "our own studio still"
+    },
+    "layers_now": {
+     "trinket-dish": [
+      "layers/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png"
+     ]
+    }
+   },
+   "prompt_file": "assets/prompts/var2-2026-12-16/fb94-mb0-trinket-dish/prompt.txt",
+   "prompt_folder": "assets/prompts/var2-2026-12-16/fb94-mb0-trinket-dish/",
+   "mask": "assets/prompts/var2-2026-12-16/fb94-mb0-trinket-dish/image2-mask.png",
+   "gates": "RND2: 0 px changed outside the mask (+3 px), before and after the grade; FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant; pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default; fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default; pixcheck no copy at x1 and on a x3 crop; frame gate: {\"kind\": \"fb16\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA",
+   "depends_on": "-",
+   "priority": "P1",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B",
+   "approved": "inside the FB83 ceiling (fix of approved, live content; the manager's allocation 2026-12-16, no new owner approval recorded)",
+   "finding": "FB94 #45 (travertine dish rendered as a flat white blob; status/fb94-fix-b-2026-12-14.md var2 4)",
+   "merges": null
+  },
+  {
+   "id": "Q73",
+   "wave": 1,
+   "lane": "fb94-fix",
+   "room": "living-room",
+   "style": "warm-modern",
+   "frame": "M0-W",
+   "what": "FB94 #37: wheel option 2 (ceramic pedestal trays) without the ghost of the default tall candles, clean ball legs",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "fallback_credits": 0,
+   "ledger_key": "fb94-m0w-candle2-r1-20261216",
+   "room_budget": "fb83-fix",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-m0w-candle2/image1.png",
+     "var2": null,
+     "source": "site/tools/tour/living-room-m0w.warm-modern.json",
+     "crop_box": [
+      1007,
+      940,
+      1967,
+      1480
+     ],
+     "sha256": "f6d129500ed4af99f52d39bb4ca4123b3d4d60562a89b1a733c5ea7424cb26cd"
+    },
+    "image2_mask": {
+     "local": "assets/prompts/var2-2026-12-16/fb94-m0w-candle2/image2-mask.png",
+     "var2": null,
+     "crop_npy": "assets/prompts/var2-2026-12-16/fb94-m0w-candle2/mask-crop.npy"
+    },
+    "image3_reference": {
+     "local": "assets/renders/wheel-studio/warm-modern/living-room/candle-holders/candle-holders-cj-ceramic-pedestal-tray.png",
+     "var2": null,
+     "kind": "our own studio still"
+    },
+    "layers_now": {
+     "candle-holders": [
+      "layers/candle-holders/candle-holders-cj-ceramic-pedestal-tray.png"
+     ]
+    }
+   },
+   "prompt_file": "assets/prompts/var2-2026-12-16/fb94-m0w-candle2/prompt.txt",
+   "prompt_folder": "assets/prompts/var2-2026-12-16/fb94-m0w-candle2/",
+   "mask": "assets/prompts/var2-2026-12-16/fb94-m0w-candle2/image2-mask.png",
+   "gates": "RND2: 0 px changed outside the mask (+3 px), before and after the grade; FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant; pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default; fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default; pixcheck no copy at x1 and on a x3 crop; frame gate: {\"kind\": \"finish\", \"frame_box_from\": \"m0w-depth.json\", \"max\": 1} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA",
+   "depends_on": "-",
+   "priority": "P1",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B",
+   "approved": "inside the FB83 ceiling (fix of approved, live content; the manager's allocation 2026-12-16, no new owner approval recorded)",
+   "finding": "FB94 #37 (ghost of the default tall candles, distorted ball legs; qa/qa-fb94-fix-c-2026-12-14.md row 37, failed)",
+   "merges": null
+  },
+  {
+   "id": "Q74",
+   "wave": 1,
+   "lane": "fb94-fix",
+   "room": "dining",
+   "style": "japandi",
+   "frame": "D1-J",
+   "what": "FB94-b B-14: taper candles without the pale doubled edge",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "fallback_credits": 0,
+   "ledger_key": "fb94-d1j-candles-r1-20261216",
+   "room_budget": "fb83-fix",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-d1j-candles/image1.png",
+     "var2": null,
+     "source": "site/tools/tour/dining.japandi.json",
+     "crop_box": [
+      177,
+      553,
+      1137,
+      1093
+     ],
+     "sha256": "ca33987d48d83ebea41095d4572ab6245e20fd3191f05c1ecc4fc8857d391132"
+    },
+    "image2_mask": {
+     "local": "assets/prompts/var2-2026-12-16/fb94-d1j-candles/image2-mask.png",
+     "var2": null,
+     "crop_npy": "assets/prompts/var2-2026-12-16/fb94-d1j-candles/mask-crop.npy"
+    },
+    "image3_reference": {
+     "local": "assets/renders/wheel-studio/warm-modern/dining/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders.png",
+     "var2": null,
+     "kind": "our own studio still"
+    },
+    "layers_now": {
+     "candle-holders": [
+      "layers/D1/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders-fix1.png"
+     ]
+    }
+   },
+   "prompt_file": "assets/prompts/var2-2026-12-16/fb94-d1j-candles/prompt.txt",
+   "prompt_folder": "assets/prompts/var2-2026-12-16/fb94-d1j-candles/",
+   "mask": "assets/prompts/var2-2026-12-16/fb94-d1j-candles/image2-mask.png",
+   "gates": "RND2: 0 px changed outside the mask (+3 px), before and after the grade; FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant; pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default; fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default; pixcheck no copy at x1 and on a x3 crop; frame gate: {\"kind\": \"stack\", \"module\": \"tools/split_dj.py\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA",
+   "depends_on": "-",
+   "priority": "P2",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B",
+   "approved": "inside the FB83 ceiling (fix of approved, live content; the manager's allocation 2026-12-16, no new owner approval recorded)",
+   "finding": "FB94-b B-14 (pale doubled edge on the candles, baked in RGB; status/fb94-fix-b-2026-12-14.md var2 3)",
+   "merges": null
+  },
+  {
+   "id": "Q75",
+   "wave": 1,
+   "lane": "fb94-fix",
+   "room": "master",
+   "style": "warm-modern",
+   "frame": "MB1",
+   "what": "FB94 #42 (part-1 suspect, still open): throw option 2 top edge without white flakes",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "fallback_credits": 0,
+   "ledger_key": "fb94-mb1-throw2-r1-20261216",
+   "room_budget": "fb83-fix",
+   "inputs": {
+    "image1": {
+     "local": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-mb1-throw2/image1.png",
+     "var2": null,
+     "source": "site/tools/tour/master-mb1.warm-modern.json",
+     "crop_box": [
+      409,
+      582,
+      1422,
+      1152
+     ],
+     "sha256": "7655c522c7ee32ba398311469204a70c86ea4a82b192cd33eabbee8605409176"
+    },
+    "image2_mask": {
+     "local": "assets/prompts/var2-2026-12-16/fb94-mb1-throw2/image2-mask.png",
+     "var2": null,
+     "crop_npy": "assets/prompts/var2-2026-12-16/fb94-mb1-throw2/mask-crop.npy"
+    },
+    "image3_reference": {
+     "local": "assets/renders/wheel-studio/warm-modern/master/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200.png",
+     "var2": null,
+     "kind": "our own studio still"
+    },
+    "layers_now": {
+     "throw": [
+      "layers/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200.png"
+     ]
+    }
+   },
+   "prompt_file": "assets/prompts/var2-2026-12-16/fb94-mb1-throw2/prompt.txt",
+   "prompt_folder": "assets/prompts/var2-2026-12-16/fb94-mb1-throw2/",
+   "mask": "assets/prompts/var2-2026-12-16/fb94-mb1-throw2/image2-mask.png",
+   "gates": "RND2: 0 px changed outside the mask (+3 px), before and after the grade; FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant; pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default; fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default; pixcheck no copy at x1 and on a x3 crop; frame gate: {\"kind\": \"fb16\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA",
+   "depends_on": "-",
+   "priority": "P2",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B",
+   "approved": "inside the FB83 ceiling (fix of approved, live content; the manager's allocation 2026-12-16, no new owner approval recorded)",
+   "finding": "FB94 #42 (white torn flakes on the top edge; suspect from part 1, not reached in parts 2-3)",
+   "merges": null
+  },
+  {
+   "id": "Q76",
+   "wave": 2,
+   "lane": "code",
+   "room": "master",
+   "style": "warm-modern",
+   "frame": "MB1",
+   "what": "FB77: MB1 pillowcases default-frame rebuild (pending since FB77), after Q14",
+   "model": "code (room.py compose + boytruth method)",
+   "unit_credits": 0,
+   "qty": 1,
+   "credits": 0,
+   "fallback_credits": 0,
+   "ledger_key": "-",
+   "room_budget": "wm-fb77",
+   "inputs": {},
+   "prompt_file": null,
+   "prompt_folder": "assets/prompts/var2-2026-12-16/fb77-mb1-pillows-rebuild/",
+   "mask": "pillowcases alpha dilated 6 px (inputs.json)",
+   "gates": "RND2 0 outside the box; fb16 gate back to 1.29/10/1.41% on the rebuilt truth; dE00 core vs card <= 5; FB94 ring x2",
+   "depends_on": "Q14",
+   "priority": "P2",
+   "status": "blocked",
+   "blocked_on": "Q14 return",
+   "agent": "B",
+   "approved": "0 credits"
+  },
+  {
+   "id": "Q77",
+   "wave": 1,
+   "lane": "code",
+   "room": "dining",
+   "style": "japandi",
+   "frame": "D2-J",
+   "what": "FB77: D2-J tea towel recolour re-applied on the FB94 #9 edge layer + default-frame rebuild (pending since FB77)",
+   "model": "code (recolour_layer.py + split_dj.py compose)",
+   "unit_credits": 0,
+   "qty": 1,
+   "credits": 0,
+   "fallback_credits": 0,
+   "ledger_key": "-",
+   "room_budget": "-",
+   "inputs": {},
+   "prompt_file": null,
+   "prompt_folder": "assets/prompts/var2-2026-12-16/fb77-d2j-tea-towel-rebuild/",
+   "mask": "tea-towel alpha dilated 4 px",
+   "gates": "RND2 0 outside; stack gate exact on the new truth; dE00 <= 5; FB94 ring x2",
+   "depends_on": "-",
+   "priority": "P2",
+   "status": "ready",
+   "blocked_on": null,
+   "agent": "B",
+   "approved": "0 credits"
+  },
+  {
+   "id": "Q78",
+   "wave": "proposed",
+   "lane": "proposed",
+   "room": "living-room",
+   "style": "all",
+   "frame": "3 frames: M0-W, D1, MB0",
+   "what": "FB86 pilot: topaz-upscale x2 of the 2720 zoom plate, then atlas tiles in code",
+   "model": "topaz-upscale x2",
+   "unit_credits": 300,
+   "qty": 3,
+   "credits": 900,
+   "credits_rough": true,
+   "fallback_credits": 0,
+   "ledger_key": "q78-<slot>-r1-<date>",
+   "room_budget": "fb86",
+   "inputs": {},
+   "prompt_file": null,
+   "mask": null,
+   "gates": "room-wheel / studio-stills gates; owner sheet (collage of stills, 0) before any spend",
+   "depends_on": "owner approval of the line",
+   "priority": "P3",
+   "status": "proposed",
+   "blocked_on": "owner approval (not given)",
+   "agent": "-",
+   "approved": null,
+   "source": "status/var2-queue-fb86-proposal.md (option A)"
+  },
+  {
+   "id": "Q79",
+   "wave": "proposed",
+   "lane": "proposed",
+   "room": "various",
+   "style": "all",
+   "frame": "the other 18 tour frames",
+   "what": "FB86 full: topaz x2 on the remaining frames (full run 21 x 300 = 6,300 with Q78)",
+   "model": "topaz-upscale x2",
+   "unit_credits": 300,
+   "qty": 18,
+   "credits": 5400,
+   "credits_rough": true,
+   "fallback_credits": 0,
+   "ledger_key": "q79-<slot>-r1-<date>",
+   "room_budget": "fb86",
+   "inputs": {},
+   "prompt_file": null,
+   "mask": null,
+   "gates": "room-wheel / studio-stills gates; owner sheet (collage of stills, 0) before any spend",
+   "depends_on": "owner approval of the line",
+   "priority": "P3",
+   "status": "proposed",
+   "blocked_on": "owner approval (not given)",
+   "agent": "-",
+   "approved": null,
+   "source": "status/var2-queue-fb86-proposal.md; after the Q78 pilot passes QA"
+  },
+  {
+   "id": "Q80",
+   "wave": "proposed",
+   "lane": "proposed",
+   "room": "living-room",
+   "style": "boho, modern-country, mediterranean, japandi, warm-modern",
+   "frame": "M0-B, M0-MC, M0-MED, M0-J, M0-W",
+   "what": "FB93 empty wall plates (wall above the sofa clear, for wheels that mix signature and prints); 0 where the plate wall is already clean (code check first)",
+   "model": "nano-banana-2 i2i 2K",
+   "unit_credits": 400,
+   "qty": 5,
+   "credits": 2000,
+   "credits_rough": true,
+   "fallback_credits": 0,
+   "ledger_key": "q80-<slot>-r1-<date>",
+   "room_budget": "fb93",
+   "inputs": {},
+   "prompt_file": null,
+   "mask": null,
+   "gates": "room-wheel / studio-stills gates; owner sheet (collage of stills, 0) before any spend",
+   "depends_on": "owner approval of the line",
+   "priority": "P3",
+   "status": "proposed",
+   "blocked_on": "owner approval (not given)",
+   "agent": "-",
+   "approved": null,
+   "source": "FB93; at most 2,000"
+  },
+  {
+   "id": "Q81",
+   "wave": "proposed",
+   "lane": "proposed",
+   "room": "living-room",
+   "style": "boho",
+   "frame": "M0-B",
+   "what": "B1 basket wall (5-7 pieces sold as one set; E+: still + 2 edits) + 2 more walls for the wheel (E); product TBD (designer ranking, FB91 ch.4 sourcing)",
+   "model": "flux-2 still + nano-banana-2 2K",
+   "unit_credits": null,
+   "qty": null,
+   "credits": 2560,
+   "credits_rough": true,
+   "fallback_credits": 0,
+   "ledger_key": "q81-<slot>-r1-<date>",
+   "room_budget": "fb91",
+   "inputs": {},
+   "prompt_file": null,
+   "mask": null,
+   "gates": "room-wheel / studio-stills gates; owner sheet (collage of stills, 0) before any spend",
+   "depends_on": "owner approval of the line",
+   "priority": "P3",
+   "status": "proposed",
+   "blocked_on": "owner approval (not given)",
+   "agent": "-",
+   "approved": null,
+   "source": "FB91 3.1/5.2; 1,120 + 2 x 720"
+  },
+  {
+   "id": "Q82",
+   "wave": "proposed",
+   "lane": "proposed",
+   "room": "living-room",
+   "style": "modern-country",
+   "frame": "M0-MC",
+   "what": "C1 plate and wicker wall (E+) + 2 more walls (E); product TBD (designer ranking, FB91 ch.4 sourcing)",
+   "model": "flux-2 still + nano-banana-2 2K",
+   "unit_credits": null,
+   "qty": null,
+   "credits": 2560,
+   "credits_rough": true,
+   "fallback_credits": 0,
+   "ledger_key": "q82-<slot>-r1-<date>",
+   "room_budget": "fb91",
+   "inputs": {},
+   "prompt_file": null,
+   "mask": null,
+   "gates": "room-wheel / studio-stills gates; owner sheet (collage of stills, 0) before any spend",
+   "depends_on": "owner approval of the line",
+   "priority": "P3",
+   "status": "proposed",
+   "blocked_on": "owner approval (not given)",
+   "agent": "-",
+   "approved": null,
+   "source": "FB91 3.1/5.2, FB92(2)"
+  },
+  {
+   "id": "Q83",
+   "wave": "proposed",
+   "lane": "proposed",
+   "room": "living-room",
+   "style": "mediterranean",
+   "frame": "M0-MED",
+   "what": "M2 painted plates (E+) + 2 more walls (E); product TBD (designer ranking, FB91 ch.4 sourcing)",
+   "model": "flux-2 still + nano-banana-2 2K",
+   "unit_credits": null,
+   "qty": null,
+   "credits": 2560,
+   "credits_rough": true,
+   "fallback_credits": 0,
+   "ledger_key": "q83-<slot>-r1-<date>",
+   "room_budget": "fb91",
+   "inputs": {},
+   "prompt_file": null,
+   "mask": null,
+   "gates": "room-wheel / studio-stills gates; owner sheet (collage of stills, 0) before any spend",
+   "depends_on": "owner approval of the line",
+   "priority": "P3",
+   "status": "proposed",
+   "blocked_on": "owner approval (not given)",
+   "agent": "-",
+   "approved": null,
+   "source": "FB91 3.1/5.2"
+  },
+  {
+   "id": "Q84",
+   "wave": "proposed",
+   "lane": "proposed",
+   "room": "living-room",
+   "style": "japandi",
+   "frame": "M0-J",
+   "what": "J3 scroll: hardware edit (E), the artwork drawn in code by homography; product TBD (designer ranking, FB91 ch.4 sourcing)",
+   "model": "flux-2 still + nano-banana-2 2K",
+   "unit_credits": null,
+   "qty": null,
+   "credits": 720,
+   "credits_rough": true,
+   "fallback_credits": 0,
+   "ledger_key": "q84-<slot>-r1-<date>",
+   "room_budget": "fb91",
+   "inputs": {},
+   "prompt_file": null,
+   "mask": null,
+   "gates": "room-wheel / studio-stills gates; owner sheet (collage of stills, 0) before any spend",
+   "depends_on": "owner approval of the line",
+   "priority": "P3",
+   "status": "proposed",
+   "blocked_on": "owner approval (not given)",
+   "agent": "-",
+   "approved": null,
+   "source": "FB91 3.1/5.2"
+  },
+  {
+   "id": "Q85",
+   "wave": "proposed",
+   "lane": "proposed",
+   "room": "living-room",
+   "style": "warm-modern",
+   "frame": "M0-W",
+   "what": "W5 plaster relief (E+); the prints stay in the same wheel (FB93); product TBD (designer ranking, FB91 ch.4 sourcing)",
+   "model": "flux-2 still + nano-banana-2 2K",
+   "unit_credits": null,
+   "qty": null,
+   "credits": 1120,
+   "credits_rough": true,
+   "fallback_credits": 0,
+   "ledger_key": "q85-<slot>-r1-<date>",
+   "room_budget": "fb91",
+   "inputs": {},
+   "prompt_file": null,
+   "mask": null,
+   "gates": "room-wheel / studio-stills gates; owner sheet (collage of stills, 0) before any spend",
+   "depends_on": "owner approval of the line",
+   "priority": "P3",
+   "status": "proposed",
+   "blocked_on": "owner approval (not given)",
+   "agent": "-",
+   "approved": null,
+   "source": "FB91 3.1/5.2"
+  },
+  {
+   "id": "Q86",
+   "wave": "proposed",
+   "lane": "proposed",
+   "room": "living-room",
+   "style": "nordic",
+   "frame": "M0-N",
+   "what": "pendant -> N6 wood-slat / veneer drum (card exists: pendant-cj-light-wood-slat-drum-43; no still yet) + light layer in code; designer confirms the SKU",
+   "model": "flux-2 still + nano-banana-2 2K",
+   "unit_credits": null,
+   "qty": null,
+   "credits": 720,
+   "credits_rough": true,
+   "fallback_credits": 0,
+   "ledger_key": "q86-<slot>-r1-<date>",
+   "room_budget": "fb92(3)",
+   "inputs": {},
+   "prompt_file": null,
+   "mask": null,
+   "gates": "room-wheel / studio-stills gates; owner sheet (collage of stills, 0) before any spend",
+   "depends_on": "owner approval of the line",
+   "priority": "P3",
+   "status": "proposed",
+   "blocked_on": "owner approval (not given)",
+   "agent": "-",
+   "approved": null,
+   "source": "FB92(3)"
+  },
+  {
+   "id": "Q87",
+   "wave": "proposed",
+   "lane": "proposed",
+   "room": "dining",
+   "style": "nordic",
+   "frame": "D1-N, D2-N",
+   "what": "kitchen pendant -> the same N6 (shares the paper lantern with M0-N today); 2 edits, still from Q86",
+   "model": "nano-banana-2 2K",
+   "unit_credits": 400,
+   "qty": 2,
+   "credits": 800,
+   "credits_rough": true,
+   "fallback_credits": 0,
+   "ledger_key": "q87-<slot>-r1-<date>",
+   "room_budget": "fb92(3)",
+   "inputs": {},
+   "prompt_file": null,
+   "mask": null,
+   "gates": "room-wheel / studio-stills gates; owner sheet (collage of stills, 0) before any spend",
+   "depends_on": "owner approval of the line",
+   "priority": "P3",
+   "status": "proposed",
+   "blocked_on": "owner approval (not given)",
+   "agent": "-",
+   "approved": null,
+   "source": "FB92(3)"
+  },
+  {
+   "id": "Q88",
+   "wave": "proposed",
+   "lane": "proposed",
+   "room": "living-room",
+   "style": "modern-country",
+   "frame": "M0-MC",
+   "what": "pendant -> C6 wavy-rim pleated shade (card exists: pendant-cj-scalloped-pleated-bell; our still exists); 1 edit",
+   "model": "nano-banana-2 2K",
+   "unit_credits": 400,
+   "qty": 1,
+   "credits": 400,
+   "credits_rough": true,
+   "fallback_credits": 0,
+   "ledger_key": "q88-<slot>-r1-<date>",
+   "room_budget": "fb92(3)",
+   "inputs": {},
+   "prompt_file": null,
+   "mask": null,
+   "gates": "room-wheel / studio-stills gates; owner sheet (collage of stills, 0) before any spend",
+   "depends_on": "owner approval of the line",
+   "priority": "P3",
+   "status": "proposed",
+   "blocked_on": "owner approval (not given)",
+   "agent": "-",
+   "approved": null,
+   "source": "FB92(3)"
   }
  ],
- "updated": "2026-12-12 (FB82 rows added)",
+ "updated": "2026-12-16 (FB92 freeze, FB94 adds, proposed FB86/FB91 rows; run plan status/var2-run-plan-2026-12-16.md)",
  "free_prep_done": {
   "kids_clay": "assets/renders/kids/{nordic,modern-country}/{boy,girl}-2026-12-12/clay",
   "girl_from_boy": {
@@ -8494,8 +9710,8 @@
    "rows": "Q32-Q35"
   },
   "fb82_wheels_over_3": {
-   "approved": null,
-   "planned": 147680,
+   "approved": 148000,
+   "planned": 119760,
    "stills": 20480,
    "edits": 127200,
    "code": 0,
@@ -8520,7 +9736,10 @@
      "credits": 147680
     }
    },
-   "note": "FB82: no cap yet, own line for the owner. Tier 1 = up to 2 added options per slot after FB78; tier 2 = up to 4; tier 3 = up to the 8 cap (12 in kids)."
+   "note": "FB82: no cap yet, own line for the owner. Tier 1 = up to 2 added options per slot after FB78; tier 2 = up to 4; tier 3 = up to the 8 cap (12 in kids).",
+   "approval": "FB83 (2026-12-12, owner: \"Everything, 148K\")",
+   "planned_before_fb92": 147680,
+   "frozen_fb92": 27920
   },
   "other_lines_before_fb82": {
    "mc-master": 4720,
@@ -8530,12 +9749,20 @@
    "n-boy": 1300,
    "mc-boy": 1300,
    "n-girl": 650,
-   "mc-girl": 650
+   "mc-girl": 650,
+   "wm-fb77_note": "Q12 and Q15 (800) merged into Q71/Q67 on the FB83 fix line"
+  },
+  "fb83_fix_fb94": {
+   "approved": "inside the FB83 ceiling",
+   "planned": 3600,
+   "rows": "Q67-Q75",
+   "fb83_ceiling_used": 123360,
+   "fb83_ceiling_left": 24640
   }
  },
  "total_before_fb82": 33720,
- "topup_share_pct": 90.7,
- "topup_left_after_queue": 18600,
+ "topup_share_pct": 78.1,
+ "topup_left_after_queue": 43720,
  "fb82": {
   "rule": "eligible: card + price row (economics/products.json), status candidate, not held, ships to IL, style score >= 7; cap 8 per slot, 12 in kids; excluded: rugs and cushion sets (own tracks), slots not in the live tour; same-model colorways first (code, 0), then new models by score; FB78 reserves the top 2 curtains per slot (Q34)",
   "live_frames": [
@@ -8600,5 +9827,233 @@
    }
   },
   "options_added": 545
- }
+ },
+ "wave_totals_before_2026_12_16": {
+  "1": 35600,
+  "2": 145800,
+  "3": 0,
+  "code": 0
+ },
+ "total_before_2026_12_16": 181400,
+ "fb92_freeze": {
+  "date": "2026-12-16",
+  "rule": "FB92(4): FB82 adds in slots whose typology FB91 changes (proposal ch.3.1/3.2 for the rendered frames; ch.5.2 only for the other warm-modern rooms, per the ch.3.3 note). Prints in framed-art slots are not frozen (FB93: they stay as options in the same wall wheel). Items already of the new typology stay live.",
+  "edits": 61,
+  "edit_credits": 24400,
+  "stills": 11,
+  "still_credits": 3520,
+  "code_items": 27,
+  "credits": 27920,
+  "by_row": {
+   "Q42": {
+    "edits": 13,
+    "code": 0,
+    "credits": 5200
+   },
+   "Q43": {
+    "edits": 2,
+    "code": 0,
+    "credits": 800
+   },
+   "Q44": {
+    "edits": 10,
+    "code": 0,
+    "credits": 4000
+   },
+   "Q46": {
+    "edits": 12,
+    "code": 0,
+    "credits": 4800
+   },
+   "Q47": {
+    "edits": 5,
+    "code": 0,
+    "credits": 2000
+   },
+   "Q54": {
+    "edits": 13,
+    "code": 0,
+    "credits": 5200
+   },
+   "Q55": {
+    "edits": 6,
+    "code": 0,
+    "credits": 2400
+   },
+   "Q56": {
+    "edits": 0,
+    "code": 11,
+    "credits": 0
+   },
+   "Q58": {
+    "edits": 0,
+    "code": 15,
+    "credits": 0
+   },
+   "Q64": {
+    "edits": 0,
+    "code": 1,
+    "credits": 0
+   },
+   "Q37": {
+    "edits": 0,
+    "code": 0,
+    "credits": 1280
+   },
+   "Q41": {
+    "edits": 0,
+    "code": 0,
+    "credits": 2240
+   }
+  },
+  "map": "scratch v2q/freezemap.py (copied into this block below)",
+  "slots": {
+   "M0-N/wall-decor": "wall-decor -> chip basket / birch pocket",
+   "M0-N/pendant": "pendant -> wood-slat/veneer (FB92-3)",
+   "M0-N/basket": "basket -> spankorg chip basket (replaces rope basket)",
+   "M0-N/candle-holders": "candle-holders -> white ceramic plate or birch (travertine is the WM card)",
+   "M0-N/sofa-cover": "sofa-cover -> woven striped wool throw",
+   "D1-N/bench-pad": "bench-pad -> wool felt",
+   "D2-N/bench-pad": "bench-pad -> wool felt",
+   "D1-N/dining-pendant": "kitchen pendant shares the paper lantern with M0-N -> wood-slat (FB92-3)",
+   "D2-N/dining-pendant": "kitchen pendant -> wood-slat (FB92-3)",
+   "D1-N/kitchen-runner": "kitchen-runner -> rag rug",
+   "D1-N/canisters": "canisters -> bentwood/birch boxes",
+   "D2-N/canisters": "canisters -> bentwood/birch boxes",
+   "M0-MC/wall-decor": "wall-decor absorbed into the plate wall",
+   "M0-MC/vase": "sill vase -> jug / milk pitcher",
+   "M0-MC/pendant": "pendant -> wavy-rim pleated shade (FB92-3)",
+   "M0-MC/candle-holders": "candle-holders -> turned-wood bobbin",
+   "M0-MC/bowl": "bowl -> cake stand / footed bowl",
+   "M0-MC/basket": "basket -> willow / wicker",
+   "M0-MC/table-runner": "table-runner -> ticking or block print",
+   "M0-MC/picture-lights": "picture-lights leave the living room (move to hall)",
+   "M0-MC/magazine-holder": "magazine-holder -> wicker box",
+   "D1-MC/utensil-crock": "utensil-crock -> stoneware crock",
+   "D2-MC/utensil-crock": "utensil-crock -> stoneware crock",
+   "D1-MC/centerpiece-vase": "centerpiece -> cake stand",
+   "D2-MC/canisters": "canisters -> stoneware jars",
+   "M0-MED/accent-sconces": "sconces -> wrought-iron arm with linen, or limewash ceramic",
+   "M0-MED/pendant": "pendant -> wicker bell",
+   "M0-MED/sofa-cover": "sofa-cover -> peshtemal",
+   "M0-MED/basket": "basket -> esparto",
+   "M0-MED/candle-holders": "candle-holders -> tall wrought iron",
+   "M0-J/wall-decor": "wall-decor out (scroll takes the wall)",
+   "M0-J/accent-sconces": "sconces -> fabric/paper panel",
+   "M0-J/vase": "sill-shelf vase -> ikebana suiban + kenzan",
+   "M0-J/table-runner": "table-runner leaves (second tray)",
+   "M0-J/basket": "basket -> low paper-rope in ink",
+   "D1-J/centerpiece-vase": "centerpiece -> ikebana",
+   "D1-J/cutting-boards": "cutting boards -> yakisugi",
+   "D2-J/cutting-boards": "cutting boards -> yakisugi",
+   "D1-J/canisters": "canisters -> black clay tea caddies",
+   "D2-J/canisters": "canisters -> black clay tea caddies",
+   "M0-B/wall-decor": "wall-decor absorbed into the basket wall",
+   "M0-B/basket": "basket -> sea-grass with leather handles, or natural Bolga",
+   "M0-B/vase": "vase -> rust-glaze bottle with handles",
+   "M0-B/candle-holders": "candle-holders -> aged brass",
+   "M0-B/curtains": "curtains -> reed/bamboo roll-up",
+   "D1/centerpiece-vase": "centerpiece -> stone bowl on pedestal",
+   "M0-W/basket": "basket -> cognac leather"
+  },
+  "exceptions": {
+   "M0-MC/candle-holders/candle-holders-cj-turned-wood-pedestal-15": "already C5 (turned wood), the new country typology: stays live",
+   "M0-B/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze/gold": "gold colourway of the default reads as aged brass (the FB91 target); code, 0; designer confirms"
+  }
+ },
+ "fb94_adds": {
+  "date": "2026-12-16",
+  "jobs": [
+   "Q67",
+   "Q68",
+   "Q69",
+   "Q70",
+   "Q71",
+   "Q72",
+   "Q73",
+   "Q74",
+   "Q75",
+   "Q76",
+   "Q77"
+  ],
+  "var2_jobs": 9,
+  "credits": 3600,
+  "merged": [
+   "Q12 -> Q71",
+   "Q15 -> Q67"
+  ],
+  "net_new": 2800,
+  "budget": "inside the FB83 ceiling (148K): fix and re-render of approved, live content. No new owner approval is recorded here.",
+  "closed_suspects": {
+   "MB1 bedside-sconces 1": "fixed in FB94-c #38, QA passed (low)",
+   "M0-MED cushions 3": "fixed in FB94-c #29, QA passed (low)"
+  },
+  "open_suspects_added": {
+   "MB1 throw 2": "Q75",
+   "K-girl bedding 1": "Q71",
+   "M0-W candle-holders 2": "Q73"
+  },
+  "not_added": {
+   "D1-J centerpiece vase 3 white step": "open, medium (qa-fb94-fix-c B-15+b); next code round first, var2 only if that fails",
+   "#41 #42 #44 #46 (MB1 nightstand line, MB0 throw/bedding line, sill-vase 2,3)": "code round (fb94-fix-c: not reached)"
+  }
+ },
+ "proposed": {
+  "status": "NOT approved. Shown to the owner; nothing here may be fired.",
+  "total": 19740,
+  "fb86": {
+   "pilot": 900,
+   "full": 6300,
+   "rows": [
+    "Q78",
+    "Q79"
+   ]
+  },
+  "fb91_fb93": {
+   "total": 13440,
+   "walls_and_plates": 11520,
+   "pendants": 1920,
+   "rows": [
+    "Q80",
+    "Q81",
+    "Q82",
+    "Q83",
+    "Q84",
+    "Q85",
+    "Q86",
+    "Q87",
+    "Q88"
+   ],
+   "rest_of_fb91_5_2": "~16,500 more (jugs, ikebana, sculptures, runners, boxes ...), not queued: after sourcing and the designer ranking",
+   "costs": "FB91 5.1: E = 320 still + 400 edit = 720; E+ = 720-1,120; N = 720; rough"
+  },
+  "net_vs_freeze": {
+   "fb91_fb93_minus_frozen": -14480,
+   "all_proposed_minus_frozen": -8180
+  }
+ },
+ "balance_check_2026_12_16": {
+  "topup": 200000,
+  "balance_now": 162,
+  "available": 200162,
+  "approved_run": 156280,
+  "contingency_fallbacks": 2400,
+  "approved_with_contingency": 158680,
+  "left_for_proposed": 41482,
+  "proposed_total": 19740,
+  "left_if_all_proposed": 21742,
+  "retake_note": "studio-stills 7 plans +25% for retakes per batch; the run stops at each line/room cap, so retakes come out of what is left here, not out of another line",
+  "share_of_topup_pct": 78.1
+ },
+ "history": [
+  {
+   "date": "2026-12-12",
+   "what": "queue built (FB77/FB78/kids/masters), then FB82 rows Q37-Q66: 66 jobs, 181,400",
+   "updated": "2026-12-12 (FB82 rows added)"
+  },
+  {
+   "date": "2026-12-16",
+   "what": "FB92 freeze (27920), FB94 adds Q67-Q77 (3600; Q12/Q15 merged), proposed Q78-Q88 (19740, not approved); total 156280"
+  }
+ ]
 }

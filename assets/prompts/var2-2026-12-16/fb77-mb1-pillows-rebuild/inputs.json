@@ -1,0 +1,23 @@
+{
+ "key": "fb77-mb1-pillows-rebuild",
+ "ledger_key": "-",
+ "frame": "MB1 (master-mb1.warm-modern)",
+ "tour_config": "site/tools/tour/master-mb1.warm-modern.json",
+ "render_folder": "assets/renders/master/warm-modern/mb1-2026-11-19",
+ "why": "FB77 (2026-12-12): the MB1 pillowcase fix went back to the pre-FB77 layer because the fb16 gate read p99 11 against 10 and the default frame was not rebuilt (status/board.md 2026-12-12, 'pins rewritten'). Pending since FB77.",
+ "model": "code (0 credits)",
+ "credits": 0,
+ "depends_on": "Q14 (FB77 MB1 pillow rim, nano 400): the rim edit lands first, so the frame is rebuilt once",
+ "inputs": {
+  "layer_now": "layers/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs.png (live, manifest layers/manifest-fb16-fix1-fb94c.json)",
+  "layer_fb77": "layers/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-caramel-pairs-fb77.png (leak 24 px removed; fb77-checks-warm-modern-mb1.json)",
+  "layer_q14": "the Q14 return, cut by diff alpha (suffix -v2q) — replaces layer_fb77 when it passes",
+  "truth_now": "mb1-defaults-fb16-frame.png",
+  "card": "data/products/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.json"
+ },
+ "mask": "the pillowcases alpha (old OR new) dilated 6 px: the only box where the frame may change",
+ "method": "1) new manifest layers/manifest-fb16-fix1-fb94c-v2q.json with the pillowcase row on the new layer; 2) compose with room.py (FB16 grade + glows); 3) new truth mb1-defaults-fb16-frame-v2q.png = approved truth + (new display - old display) inside the mask box only (the boytruth.py method of FB94-c), 0 px changed outside; 4) fb16 gate against the new truth back to the recorded values (mean 1.29, p99 10, 1.41%).",
+ "gates": ["RND2 0 px outside the mask box", "fb16 gate within the recorded values against the rebuilt truth", "dE00 core vs card <= 5 (the FB77 check read 28: colour fit in code, linear, before the rebuild)", "FB94 ring at x2: no halo or band on the pillow rim", "qa-agent: the changed layer only (EFF1)"],
+ "prompt_file": null,
+ "agent": "B"
+}

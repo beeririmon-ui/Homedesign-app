@@ -1,0 +1,22 @@
+{
+ "key": "fb77-d2j-tea-towel-rebuild",
+ "ledger_key": "-",
+ "frame": "D2-J (dining-d2.japandi)",
+ "tour_config": "site/tools/tour/dining-d2.japandi.json",
+ "render_folder": "assets/renders/dining/japandi/dj-2026-12-05",
+ "why": "FB77 (2026-12-12): the D2-J tea towel was recoloured to the card (dE00 20.2 -> 4.98, fb77-checks-japandi-d2.json) but went back to the pre-FB77 colour because the default frame was not rebuilt. FB94 #9 then fixed its stepped left edge on the pre-FB77 layer (-fix1-fb94). Pending since FB77.",
+ "model": "code (0 credits)",
+ "credits": 0,
+ "depends_on": "-",
+ "inputs": {
+  "layer_now": "layers/D2/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55-fix1-fb94.png (live, manifest layers/manifest-fix3-fb94b-D2J.json; FB94 #9 edge fix)",
+  "layer_fb77": "layers/D2/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55-fix1-fb77.png (colour only, hex #A0663A, strength 0.75)",
+  "truth_now": "default-frame-d2j-fix3-fb94b.png",
+  "card": "data/products/dining/tea-towel/tea-towel-aliexpress-pure-linen-towel-38x55.json"
+ },
+ "mask": "the tea-towel alpha of layer_now dilated 4 px",
+ "method": "1) re-apply the FB77 recolour (recolour_layer.py, same parameters as fb77-checks-japandi-d2.json) to layer_now, so the FB94 edge stays: tea-towel-...-fix1-fb94-fb77c.png; 2) new manifest layers/manifest-fix3-fb94b-D2J-v2q.json; 3) new truth default-frame-d2j-fix3-fb94b-v2q.png from tools/split_dj.py compose (the stack gate is exact, so the truth is the compose itself) and check 0 px changed outside the mask; 4) frontend-dev: config manifest + truth, then --write-pin after QA.",
+ "gates": ["RND2 0 px outside the mask", "stack gate exact (max 0) on the new truth", "dE00 core vs card <= 5", "FB94 ring at x2 on the left edge (the #9 fix kept)", "qa-agent: the changed layer only"],
+ "prompt_file": null,
+ "agent": "B"
+}

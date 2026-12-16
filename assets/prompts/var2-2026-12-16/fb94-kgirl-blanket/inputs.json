@@ -1,0 +1,75 @@
+{
+ "key": "fb94-kgirl-blanket",
+ "ledger_key": "fb94-kgirl-blanket-r1-20261216",
+ "idempotency_key": "fb94-kgirl-blanket-r1-20261216",
+ "frame": "K-girl (girl.warm-modern)",
+ "tour_config": "site/tools/tour/girl.warm-modern.json",
+ "render_folder": "assets/renders/girl/warm-modern/stage1-2026-11-24",
+ "finding": "FB94 #1 (holes fb77 cut in the duvet; status/fb94-fix-b-2026-12-14.md var2 1)",
+ "slot": "bedding",
+ "slots_in_mask": [
+  "bedding"
+ ],
+ "product": "bedding-cj-muslin-cotton-duvet-dune-229x173",
+ "card": "data/products/kids/bedding/bedding-cj-muslin-cotton-duvet-dune.json",
+ "layers_now": {
+  "bedding": [
+   "layers/bedding/bedding-cj-muslin-cotton-duvet-dune-229x173-fb77.png"
+  ]
+ },
+ "option": null,
+ "model": "nano-banana-2 i2i 2K, 16:9",
+ "credits": 400,
+ "image1": {
+  "file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-kgirl-blanket/image1.png",
+  "crop_1x": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-kgirl-blanket/crop-1x.png",
+  "sheet": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-kgirl-blanket/sheet.png",
+  "rebuild": "python3 build.py <key> (scratch v2q; deterministic from the repo stack)",
+  "what": "display composite (FB16 grade + glows), as the site shows it",
+  "crop_box_canvas_2720": [
+   458,
+   705,
+   1418,
+   1245
+  ],
+  "scale": 2.6667,
+  "px": [
+   2560,
+   1440
+  ],
+  "sha256": "747c3b555dd26bf792c8e5988e17902fe7f7a60a07edd1b9ecf8c6762469721b",
+  "gate_of_compose": {
+   "max": 159,
+   "mean": 0.942,
+   "p99": 6.0,
+   "over8": 0.00975
+  }
+ },
+ "image2_mask": {
+  "file": "image2-mask.png",
+  "white": "edit zone",
+  "px": [
+   2560,
+   1440
+  ],
+  "area_px_canvas": 48520,
+  "sha256": "b3145588312d81f48b2f62bb6bb87d689a02b8b6ca9ac29f02b3b7d97cbb151a",
+  "crop_npy": "mask-crop.npy: np.packbits of a bool array of shape [540, 960] (crop-local at 1x); np.unpackbits(np.load(f))[:518400].reshape(540,960); place at crop_box_canvas_2720"
+ },
+ "image3_reference": {
+  "file": "assets/renders/wheel-studio/warm-modern/girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+  "kind": "our own studio still (studio-stills gate passed); not a supplier photo"
+ },
+ "upload": "var2_request_upload + PUT for image1, image2 (and image3) at fire time; write the returned public_url here before the create call",
+ "after": "reg (SIFT affine / ECC) to crop-1x, tone fit on unchanged pixels, cut by diff alpha inside the mask only (sec. 3.9: alpha from the difference, edge RGB from the nearest opaque product pixel), shadow luminance-only, write new files with suffix -v2q; never overwrite the live layer",
+ "gates": [
+  "RND2: 0 px changed outside the mask (+3 px), before and after the grade",
+  "FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant",
+  "pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default",
+  "fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default",
+  "pixcheck no copy at x1 and on a x3 crop",
+  "frame gate: {\"kind\": \"fb16\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA"
+ ],
+ "retry": "max 2 takes of the same method (studio-stills 7); then the finding stays open in backlog",
+ "merges": "Q12"
+}

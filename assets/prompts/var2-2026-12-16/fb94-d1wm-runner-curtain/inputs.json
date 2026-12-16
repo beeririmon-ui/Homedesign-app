@@ -1,0 +1,83 @@
+{
+ "key": "fb94-d1wm-runner-curtain",
+ "ledger_key": "fb94-d1wm-runner-curtain-r1-20261216",
+ "idempotency_key": "fb94-d1wm-runner-curtain-r1-20261216",
+ "frame": "D1 (dining.warm-modern)",
+ "tour_config": "site/tools/tour/dining.warm-modern.json",
+ "render_folder": "assets/renders/dining/warm-modern/stage1-2026-11-20",
+ "finding": "FB94 #21 + #26 (qa/qa-fb94-edges-2026-12-14.md rows 21, 26; status/fb94-fix-c-2026-12-14.md, var2 3)",
+ "slot": "table-runner",
+ "slots_in_mask": [
+  "table-runner",
+  "candle-holders",
+  "curtains"
+ ],
+ "product": "table-runner-aliexpress-french-linen-stonewash-40x140-caramel",
+ "card": "data/products/dining/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.json",
+ "layers_now": {
+  "table-runner": [
+   "layers/D1/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-caramel-fb77.png"
+  ],
+  "candle-holders": [
+   "layers/D1/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2-fb77.png"
+  ],
+  "curtains": [
+   "layers/D1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
+  ]
+ },
+ "option": null,
+ "model": "nano-banana-2 i2i 2K, 16:9",
+ "credits": 400,
+ "image1": {
+  "file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-d1wm-runner-curtain/image1.png",
+  "crop_1x": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-d1wm-runner-curtain/crop-1x.png",
+  "sheet": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-d1wm-runner-curtain/sheet.png",
+  "rebuild": "python3 build.py <key> (scratch v2q; deterministic from the repo stack)",
+  "what": "display composite (FB16 grade + glows), as the site shows it",
+  "crop_box_canvas_2720": [
+   246,
+   603,
+   1383,
+   1243
+  ],
+  "scale": 2.2515,
+  "px": [
+   2560,
+   1441
+  ],
+  "sha256": "4d1673d09d1942bddaa24ea130554fb75cfc72740392c4a60329705bda9fa688",
+  "gate_of_compose": {
+   "max": 183,
+   "mean": 1.194,
+   "p99": 9.0,
+   "over8": 0.01141
+  }
+ },
+ "image2_mask": {
+  "file": "image2-mask.png",
+  "white": "edit zone",
+  "px": [
+   2560,
+   1441
+  ],
+  "area_px_canvas": 105585,
+  "sha256": "39a440f926a2936b084f45dc67758e9453dd05efd5b373f5efe65b53200ad6b3",
+  "crop_npy": "mask-crop.npy: np.packbits of a bool array of shape [640, 1137] (crop-local at 1x); np.unpackbits(np.load(f))[:727680].reshape(640,1137); place at crop_box_canvas_2720"
+ },
+ "image3_reference": {
+  "file": "assets/renders/wheel-studio/warm-modern/dining/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
+  "kind": "our own studio still (studio-stills gate passed); not a supplier photo"
+ },
+ "upload": "var2_request_upload + PUT for image1, image2 (and image3) at fire time; write the returned public_url here before the create call",
+ "after": "reg (SIFT affine / ECC) to crop-1x, tone fit on unchanged pixels, cut by diff alpha inside the mask only (sec. 3.9: alpha from the difference, edge RGB from the nearest opaque product pixel), shadow luminance-only, write new files with suffix -v2q; never overwrite the live layer",
+ "gates": [
+  "RND2: 0 px changed outside the mask (+3 px), before and after the grade",
+  "FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant",
+  "pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default",
+  "fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default",
+  "pixcheck no copy at x1 and on a x3 crop",
+  "frame gate: {\"kind\": \"fb16\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA"
+ ],
+ "retry": "max 2 takes of the same method (studio-stills 7); then the finding stays open in backlog",
+ "merges": "Q15"
+}

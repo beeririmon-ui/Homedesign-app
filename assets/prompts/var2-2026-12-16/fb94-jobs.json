@@ -1,0 +1,684 @@
+[
+ {
+  "key": "fb94-d1wm-runner-curtain",
+  "ledger_key": "fb94-d1wm-runner-curtain-r1-20261216",
+  "idempotency_key": "fb94-d1wm-runner-curtain-r1-20261216",
+  "frame": "D1 (dining.warm-modern)",
+  "tour_config": "site/tools/tour/dining.warm-modern.json",
+  "render_folder": "assets/renders/dining/warm-modern/stage1-2026-11-20",
+  "finding": "FB94 #21 + #26 (qa/qa-fb94-edges-2026-12-14.md rows 21, 26; status/fb94-fix-c-2026-12-14.md, var2 3)",
+  "slot": "table-runner",
+  "slots_in_mask": [
+   "table-runner",
+   "candle-holders",
+   "curtains"
+  ],
+  "product": "table-runner-aliexpress-french-linen-stonewash-40x140-caramel",
+  "card": "data/products/dining/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.json",
+  "layers_now": {
+   "table-runner": [
+    "layers/D1/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-caramel-fb77.png"
+   ],
+   "candle-holders": [
+    "layers/D1/candle-holders/candle-holders-aliexpress-matte-black-iron-pillar-set2-fb77.png"
+   ],
+   "curtains": [
+    "layers/D1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
+   ]
+  },
+  "option": null,
+  "model": "nano-banana-2 i2i 2K, 16:9",
+  "credits": 400,
+  "image1": {
+   "file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-d1wm-runner-curtain/image1.png",
+   "crop_1x": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-d1wm-runner-curtain/crop-1x.png",
+   "sheet": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-d1wm-runner-curtain/sheet.png",
+   "rebuild": "python3 build.py <key> (scratch v2q; deterministic from the repo stack)",
+   "what": "display composite (FB16 grade + glows), as the site shows it",
+   "crop_box_canvas_2720": [
+    246,
+    603,
+    1383,
+    1243
+   ],
+   "scale": 2.2515,
+   "px": [
+    2560,
+    1441
+   ],
+   "sha256": "4d1673d09d1942bddaa24ea130554fb75cfc72740392c4a60329705bda9fa688",
+   "gate_of_compose": {
+    "max": 183,
+    "mean": 1.194,
+    "p99": 9.0,
+    "over8": 0.01141
+   }
+  },
+  "image2_mask": {
+   "file": "image2-mask.png",
+   "white": "edit zone",
+   "px": [
+    2560,
+    1441
+   ],
+   "area_px_canvas": 105585,
+   "sha256": "39a440f926a2936b084f45dc67758e9453dd05efd5b373f5efe65b53200ad6b3",
+   "crop_npy": "mask-crop.npy: np.packbits of a bool array of shape [640, 1137] (crop-local at 1x); np.unpackbits(np.load(f))[:727680].reshape(640,1137); place at crop_box_canvas_2720"
+  },
+  "image3_reference": {
+   "file": "assets/renders/wheel-studio/warm-modern/dining/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140.png",
+   "kind": "our own studio still (studio-stills gate passed); not a supplier photo"
+  },
+  "upload": "var2_request_upload + PUT for image1, image2 (and image3) at fire time; write the returned public_url here before the create call",
+  "after": "reg (SIFT affine / ECC) to crop-1x, tone fit on unchanged pixels, cut by diff alpha inside the mask only (sec. 3.9: alpha from the difference, edge RGB from the nearest opaque product pixel), shadow luminance-only, write new files with suffix -v2q; never overwrite the live layer",
+  "gates": [
+   "RND2: 0 px changed outside the mask (+3 px), before and after the grade",
+   "FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant",
+   "pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default",
+   "fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default",
+   "pixcheck no copy at x1 and on a x3 crop",
+   "frame gate: {\"kind\": \"fb16\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA"
+  ],
+  "retry": "max 2 takes of the same method (studio-stills 7); then the finding stays open in backlog",
+  "merges": "Q15"
+ },
+ {
+  "key": "fb94-d1wm-vase1",
+  "ledger_key": "fb94-d1wm-vase1-r1-20261216",
+  "idempotency_key": "fb94-d1wm-vase1-r1-20261216",
+  "frame": "D1 (dining.warm-modern)",
+  "tour_config": "site/tools/tour/dining.warm-modern.json",
+  "render_folder": "assets/renders/dining/warm-modern/stage1-2026-11-20",
+  "finding": "FB94 #24 (ghost doubled olive leaves; status/fb94-fix-b-2026-12-14.md var2 2)",
+  "slot": "centerpiece-vase",
+  "slots_in_mask": [
+   "centerpiece-vase"
+  ],
+  "product": "nightstand-vase-cj-unglazed-white-amphora-26-type-c",
+  "card": "data/products/master/nightstand-vase/nightstand-vase-cj-unglazed-white-amphora-26.json",
+  "layers_now": {
+   "centerpiece-vase": [
+    "layers/D1/centerpiece-vase/nightstand-vase-cj-unglazed-white-amphora-26-type-c.png"
+   ]
+  },
+  "option": null,
+  "model": "nano-banana-2 i2i 2K, 16:9",
+  "credits": 400,
+  "image1": {
+   "file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-d1wm-vase1/image1.png",
+   "crop_1x": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-d1wm-vase1/crop-1x.png",
+   "sheet": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-d1wm-vase1/sheet.png",
+   "rebuild": "python3 build.py <key> (scratch v2q; deterministic from the repo stack)",
+   "what": "display composite (FB16 grade + glows), as the site shows it",
+   "crop_box_canvas_2720": [
+    446,
+    476,
+    1406,
+    1016
+   ],
+   "scale": 2.6667,
+   "px": [
+    2560,
+    1440
+   ],
+   "sha256": "c7a61cd63df0afa1135e0a021d32ebcdfee1e00b323cf5740bb9cdb02b7f311a",
+   "gate_of_compose": {
+    "max": 183,
+    "mean": 1.194,
+    "p99": 9.0,
+    "over8": 0.01141
+   }
+  },
+  "image2_mask": {
+   "file": "image2-mask.png",
+   "white": "edit zone",
+   "px": [
+    2560,
+    1440
+   ],
+   "area_px_canvas": 48098,
+   "sha256": "bbb665cdd82bf09221009e00bac5a1160c852a5e83bc38f143836a6adc5b17cf",
+   "crop_npy": "mask-crop.npy: np.packbits of a bool array of shape [540, 960] (crop-local at 1x); np.unpackbits(np.load(f))[:518400].reshape(540,960); place at crop_box_canvas_2720"
+  },
+  "image3_reference": {
+   "file": "assets/renders/wheel-studio/warm-modern/dining/centerpiece-vase/nightstand-vase-cj-unglazed-white-amphora-26.png",
+   "kind": "our own studio still (studio-stills gate passed); not a supplier photo"
+  },
+  "upload": "var2_request_upload + PUT for image1, image2 (and image3) at fire time; write the returned public_url here before the create call",
+  "after": "reg (SIFT affine / ECC) to crop-1x, tone fit on unchanged pixels, cut by diff alpha inside the mask only (sec. 3.9: alpha from the difference, edge RGB from the nearest opaque product pixel), shadow luminance-only, write new files with suffix -v2q; never overwrite the live layer",
+  "gates": [
+   "RND2: 0 px changed outside the mask (+3 px), before and after the grade",
+   "FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant",
+   "pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default",
+   "fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default",
+   "pixcheck no copy at x1 and on a x3 crop",
+   "frame gate: {\"kind\": \"fb16\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA"
+  ],
+  "retry": "max 2 takes of the same method (studio-stills 7); then the finding stays open in backlog",
+  "merges": null
+ },
+ {
+  "key": "fb94-mb1-shelf-vase",
+  "ledger_key": "fb94-mb1-shelf-vase-r1-20261216",
+  "idempotency_key": "fb94-mb1-shelf-vase-r1-20261216",
+  "frame": "MB1 (master-mb1.warm-modern)",
+  "tour_config": "site/tools/tour/master-mb1.warm-modern.json",
+  "render_folder": "assets/renders/master/warm-modern/mb1-2026-11-19",
+  "finding": "FB94 #40 (crescent of the old vase inside the alpha; status/fb94-fix-c-2026-12-14.md var2 2)",
+  "slot": "shelf-vase-right",
+  "slots_in_mask": [
+   "shelf-vase-right"
+  ],
+  "product": "vase-cj-white-plum-hand-thrown-m",
+  "card": "data/products/master/shelf-vase-right/shelf-vase-right-cj-white-plum-hand-thrown.json",
+  "layers_now": {
+   "shelf-vase-right": [
+    "layers/shelf-vase-right/vase-cj-white-plum-hand-thrown-m-fb15.png"
+   ]
+  },
+  "option": null,
+  "model": "nano-banana-2 i2i 2K, 16:9",
+  "credits": 400,
+  "image1": {
+   "file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-mb1-shelf-vase/image1.png",
+   "crop_1x": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-mb1-shelf-vase/crop-1x.png",
+   "sheet": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-mb1-shelf-vase/sheet.png",
+   "rebuild": "python3 build.py <key> (scratch v2q; deterministic from the repo stack)",
+   "what": "display composite (FB16 grade + glows), as the site shows it",
+   "crop_box_canvas_2720": [
+    1148,
+    98,
+    2108,
+    638
+   ],
+   "scale": 2.6667,
+   "px": [
+    2560,
+    1440
+   ],
+   "sha256": "24a94bc999c3bd08a36825a232c7ca1f318808297413c4a1f35adf7db300c5d1",
+   "gate_of_compose": {
+    "max": 187,
+    "mean": 1.29,
+    "p99": 10.0,
+    "over8": 0.01409
+   }
+  },
+  "image2_mask": {
+   "file": "image2-mask.png",
+   "white": "edit zone",
+   "px": [
+    2560,
+    1440
+   ],
+   "area_px_canvas": 18559,
+   "sha256": "4cd82c1022fdc7d04c3b14eef71ef8b667a7adf1685e17b3b21874caba0a805b",
+   "crop_npy": "mask-crop.npy: np.packbits of a bool array of shape [540, 960] (crop-local at 1x); np.unpackbits(np.load(f))[:518400].reshape(540,960); place at crop_box_canvas_2720"
+  },
+  "image3_reference": {
+   "file": "assets/renders/wheel-studio/warm-modern/living-room/vase/vase-cj-white-plum-hand-thrown.png",
+   "kind": "our own studio still (studio-stills gate passed); not a supplier photo",
+   "note": "still of the same model (vase-cj-white-plum-hand-thrown, M0-W); the room shows size M: shape and glaze only, the size stays the layer's"
+  },
+  "upload": "var2_request_upload + PUT for image1, image2 (and image3) at fire time; write the returned public_url here before the create call",
+  "after": "reg (SIFT affine / ECC) to crop-1x, tone fit on unchanged pixels, cut by diff alpha inside the mask only (sec. 3.9: alpha from the difference, edge RGB from the nearest opaque product pixel), shadow luminance-only, write new files with suffix -v2q; never overwrite the live layer",
+  "gates": [
+   "RND2: 0 px changed outside the mask (+3 px), before and after the grade",
+   "FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant",
+   "pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default",
+   "fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default",
+   "pixcheck no copy at x1 and on a x3 crop",
+   "frame gate: {\"kind\": \"fb16\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA"
+  ],
+  "retry": "max 2 takes of the same method (studio-stills 7); then the finding stays open in backlog",
+  "merges": null
+ },
+ {
+  "key": "fb94-m0mc-bowl",
+  "ledger_key": "fb94-m0mc-bowl-r1-20261216",
+  "idempotency_key": "fb94-m0mc-bowl-r1-20261216",
+  "frame": "M0-MC (living-room.modern-country)",
+  "tour_config": "site/tools/tour/living-room.modern-country.json",
+  "render_folder": "assets/renders/living-room/modern-country/m0mc-2026-12-05",
+  "finding": "FB94 #33b (ghost bowl; qa/qa-fb94-fix-c-2026-12-14.md row 33b, open, fidelity)",
+  "slot": "bowl",
+  "slots_in_mask": [
+   "bowl"
+  ],
+  "product": "bowl-cj-speckled-ivory-wide-bowl-21",
+  "card": "data/products/bowl/bowl-cj-speckled-ivory-wide-bowl-21.json",
+  "layers_now": {
+   "bowl": [
+    "layers/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png"
+   ]
+  },
+  "option": null,
+  "model": "nano-banana-2 i2i 2K, 16:9",
+  "credits": 400,
+  "image1": {
+   "file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-m0mc-bowl/image1.png",
+   "crop_1x": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-m0mc-bowl/crop-1x.png",
+   "sheet": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-m0mc-bowl/sheet.png",
+   "rebuild": "python3 build.py <key> (scratch v2q; deterministic from the repo stack)",
+   "what": "the stack compose the tour gate uses (pre-grade = display)",
+   "crop_box_canvas_2720": [
+    818,
+    946,
+    1778,
+    1486
+   ],
+   "scale": 2.6667,
+   "px": [
+    2560,
+    1440
+   ],
+   "sha256": "edb976980d34dfdc27d4b6f9c27ca29efca90cc0c12e8da9c144c5418d07fd2b",
+   "gate_of_compose": {
+    "max": 0,
+    "mean": 0.0
+   }
+  },
+  "image2_mask": {
+   "file": "image2-mask.png",
+   "white": "edit zone",
+   "px": [
+    2560,
+    1440
+   ],
+   "area_px_canvas": 10681,
+   "sha256": "b5f77112aacd33a1eec364cfb148887c6604bd111798cdb9d8f6dc0a876f6510",
+   "crop_npy": "mask-crop.npy: np.packbits of a bool array of shape [540, 960] (crop-local at 1x); np.unpackbits(np.load(f))[:518400].reshape(540,960); place at crop_box_canvas_2720"
+  },
+  "image3_reference": {
+   "file": "assets/renders/wheel-studio/warm-modern/living-room/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png",
+   "kind": "our own studio still (studio-stills gate passed); not a supplier photo"
+  },
+  "upload": "var2_request_upload + PUT for image1, image2 (and image3) at fire time; write the returned public_url here before the create call",
+  "after": "reg (SIFT affine / ECC) to crop-1x, tone fit on unchanged pixels, cut by diff alpha inside the mask only (sec. 3.9: alpha from the difference, edge RGB from the nearest opaque product pixel), shadow luminance-only, write new files with suffix -v2q; never overwrite the live layer",
+  "gates": [
+   "RND2: 0 px changed outside the mask (+3 px), before and after the grade",
+   "FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant",
+   "pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default",
+   "fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default",
+   "pixcheck no copy at x1 and on a x3 crop",
+   "frame gate: {\"kind\": \"stack\", \"module\": \"site/tools/tour/compose_stack.py\", \"func\": \"compose64\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA"
+  ],
+  "retry": "max 2 takes of the same method (studio-stills 7); then the finding stays open in backlog",
+  "merges": null
+ },
+ {
+  "key": "fb94-kgirl-blanket",
+  "ledger_key": "fb94-kgirl-blanket-r1-20261216",
+  "idempotency_key": "fb94-kgirl-blanket-r1-20261216",
+  "frame": "K-girl (girl.warm-modern)",
+  "tour_config": "site/tools/tour/girl.warm-modern.json",
+  "render_folder": "assets/renders/girl/warm-modern/stage1-2026-11-24",
+  "finding": "FB94 #1 (holes fb77 cut in the duvet; status/fb94-fix-b-2026-12-14.md var2 1)",
+  "slot": "bedding",
+  "slots_in_mask": [
+   "bedding"
+  ],
+  "product": "bedding-cj-muslin-cotton-duvet-dune-229x173",
+  "card": "data/products/kids/bedding/bedding-cj-muslin-cotton-duvet-dune.json",
+  "layers_now": {
+   "bedding": [
+    "layers/bedding/bedding-cj-muslin-cotton-duvet-dune-229x173-fb77.png"
+   ]
+  },
+  "option": null,
+  "model": "nano-banana-2 i2i 2K, 16:9",
+  "credits": 400,
+  "image1": {
+   "file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-kgirl-blanket/image1.png",
+   "crop_1x": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-kgirl-blanket/crop-1x.png",
+   "sheet": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-kgirl-blanket/sheet.png",
+   "rebuild": "python3 build.py <key> (scratch v2q; deterministic from the repo stack)",
+   "what": "display composite (FB16 grade + glows), as the site shows it",
+   "crop_box_canvas_2720": [
+    458,
+    705,
+    1418,
+    1245
+   ],
+   "scale": 2.6667,
+   "px": [
+    2560,
+    1440
+   ],
+   "sha256": "747c3b555dd26bf792c8e5988e17902fe7f7a60a07edd1b9ecf8c6762469721b",
+   "gate_of_compose": {
+    "max": 159,
+    "mean": 0.942,
+    "p99": 6.0,
+    "over8": 0.00975
+   }
+  },
+  "image2_mask": {
+   "file": "image2-mask.png",
+   "white": "edit zone",
+   "px": [
+    2560,
+    1440
+   ],
+   "area_px_canvas": 48520,
+   "sha256": "b3145588312d81f48b2f62bb6bb87d689a02b8b6ca9ac29f02b3b7d97cbb151a",
+   "crop_npy": "mask-crop.npy: np.packbits of a bool array of shape [540, 960] (crop-local at 1x); np.unpackbits(np.load(f))[:518400].reshape(540,960); place at crop_box_canvas_2720"
+  },
+  "image3_reference": {
+   "file": "assets/renders/wheel-studio/warm-modern/girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+   "kind": "our own studio still (studio-stills gate passed); not a supplier photo"
+  },
+  "upload": "var2_request_upload + PUT for image1, image2 (and image3) at fire time; write the returned public_url here before the create call",
+  "after": "reg (SIFT affine / ECC) to crop-1x, tone fit on unchanged pixels, cut by diff alpha inside the mask only (sec. 3.9: alpha from the difference, edge RGB from the nearest opaque product pixel), shadow luminance-only, write new files with suffix -v2q; never overwrite the live layer",
+  "gates": [
+   "RND2: 0 px changed outside the mask (+3 px), before and after the grade",
+   "FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant",
+   "pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default",
+   "fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default",
+   "pixcheck no copy at x1 and on a x3 crop",
+   "frame gate: {\"kind\": \"fb16\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA"
+  ],
+  "retry": "max 2 takes of the same method (studio-stills 7); then the finding stays open in backlog",
+  "merges": "Q12"
+ },
+ {
+  "key": "fb94-mb0-trinket-dish",
+  "ledger_key": "fb94-mb0-trinket-dish-r1-20261216",
+  "idempotency_key": "fb94-mb0-trinket-dish-r1-20261216",
+  "frame": "MB0 (master.warm-modern)",
+  "tour_config": "site/tools/tour/master.warm-modern.json",
+  "render_folder": "assets/renders/master/warm-modern/stage1-2026-11-17",
+  "finding": "FB94 #45 (travertine dish rendered as a flat white blob; status/fb94-fix-b-2026-12-14.md var2 4)",
+  "slot": "trinket-dish",
+  "slots_in_mask": [
+   "trinket-dish"
+  ],
+  "product": "trinket-dish-cj-travertine-rough-edge-10x10",
+  "card": "data/products/master/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.json",
+  "layers_now": {
+   "trinket-dish": [
+    "layers/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png"
+   ]
+  },
+  "option": null,
+  "model": "nano-banana-2 i2i 2K, 16:9",
+  "credits": 400,
+  "image1": {
+   "file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-mb0-trinket-dish/image1.png",
+   "crop_1x": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-mb0-trinket-dish/crop-1x.png",
+   "sheet": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-mb0-trinket-dish/sheet.png",
+   "rebuild": "python3 build.py <key> (scratch v2q; deterministic from the repo stack)",
+   "what": "display composite (FB16 grade + glows), as the site shows it",
+   "crop_box_canvas_2720": [
+    288,
+    700,
+    1248,
+    1240
+   ],
+   "scale": 2.6667,
+   "px": [
+    2560,
+    1440
+   ],
+   "sha256": "9fd775b90765485dc41384659c50254ffe34ba0b7959e222d378c6c14e0ad5e0",
+   "gate_of_compose": {
+    "max": 94,
+    "mean": 1.12,
+    "p99": 6.0,
+    "over8": 0.00567
+   }
+  },
+  "image2_mask": {
+   "file": "image2-mask.png",
+   "white": "edit zone",
+   "px": [
+    2560,
+    1440
+   ],
+   "area_px_canvas": 2690,
+   "sha256": "c4ee41561e33b517fc9815fa49a45c70a77a3ed9cdf86623cd4fa7c01bf347be",
+   "crop_npy": "mask-crop.npy: np.packbits of a bool array of shape [540, 960] (crop-local at 1x); np.unpackbits(np.load(f))[:518400].reshape(540,960); place at crop_box_canvas_2720"
+  },
+  "image3_reference": {
+   "file": "assets/renders/wheel-studio/warm-modern/master/trinket-dish/trinket-dish-cj-travertine-rough-edge-10x10.png",
+   "kind": "our own studio still (studio-stills gate passed); not a supplier photo"
+  },
+  "upload": "var2_request_upload + PUT for image1, image2 (and image3) at fire time; write the returned public_url here before the create call",
+  "after": "reg (SIFT affine / ECC) to crop-1x, tone fit on unchanged pixels, cut by diff alpha inside the mask only (sec. 3.9: alpha from the difference, edge RGB from the nearest opaque product pixel), shadow luminance-only, write new files with suffix -v2q; never overwrite the live layer",
+  "gates": [
+   "RND2: 0 px changed outside the mask (+3 px), before and after the grade",
+   "FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant",
+   "pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default",
+   "fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default",
+   "pixcheck no copy at x1 and on a x3 crop",
+   "frame gate: {\"kind\": \"fb16\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA"
+  ],
+  "retry": "max 2 takes of the same method (studio-stills 7); then the finding stays open in backlog",
+  "merges": null
+ },
+ {
+  "key": "fb94-m0w-candle2",
+  "ledger_key": "fb94-m0w-candle2-r1-20261216",
+  "idempotency_key": "fb94-m0w-candle2-r1-20261216",
+  "frame": "M0-W (living-room-m0w.warm-modern), wheel option 2",
+  "tour_config": "site/tools/tour/living-room-m0w.warm-modern.json",
+  "render_folder": "assets/renders/living-room/warm-modern/fb13-2026-11-25",
+  "finding": "FB94 #37 (ghost of the default tall candles, distorted ball legs; qa/qa-fb94-fix-c-2026-12-14.md row 37, failed)",
+  "slot": "candle-holders",
+  "slots_in_mask": [
+   "candle-holders"
+  ],
+  "product": "candle-holders-cj-ceramic-pedestal-tray",
+  "card": "data/products/candle-holders/candle-holders-cj-ceramic-pedestal-tray.json",
+  "layers_now": {
+   "candle-holders": [
+    "layers/candle-holders/candle-holders-cj-ceramic-pedestal-tray.png"
+   ]
+  },
+  "option": {
+   "slot": "candle-holders",
+   "product": "candle-holders-cj-ceramic-pedestal-tray",
+   "manifest": "layers/manifest-wheels-r2.json",
+   "layer": "layers/candle-holders/candle-holders-cj-ceramic-pedestal-tray.png",
+   "shadow": "shadows/candle-holders/candle-holders-cj-ceramic-pedestal-tray.png"
+  },
+  "model": "nano-banana-2 i2i 2K, 16:9",
+  "credits": 400,
+  "image1": {
+   "file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-m0w-candle2/image1.png",
+   "crop_1x": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-m0w-candle2/crop-1x.png",
+   "sheet": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-m0w-candle2/sheet.png",
+   "rebuild": "python3 build.py <key> (scratch v2q; deterministic from the repo stack)",
+   "what": "the stack compose the tour gate uses (pre-grade = display), with the wheel option in place",
+   "crop_box_canvas_2720": [
+    1007,
+    940,
+    1967,
+    1480
+   ],
+   "scale": 2.6667,
+   "px": [
+    2560,
+    1440
+   ],
+   "sha256": "f6d129500ed4af99f52d39bb4ca4123b3d4d60562a89b1a733c5ea7424cb26cd",
+   "gate_of_compose": "option in place (no truth)"
+  },
+  "image2_mask": {
+   "file": "image2-mask.png",
+   "white": "edit zone",
+   "px": [
+    2560,
+    1440
+   ],
+   "area_px_canvas": 31111,
+   "sha256": "335c29a775cb254502f4225a50aa4a9a829e540fc858437e0f9ee8b56af47ed8",
+   "crop_npy": "mask-crop.npy: np.packbits of a bool array of shape [540, 960] (crop-local at 1x); np.unpackbits(np.load(f))[:518400].reshape(540,960); place at crop_box_canvas_2720"
+  },
+  "image3_reference": {
+   "file": "assets/renders/wheel-studio/warm-modern/living-room/candle-holders/candle-holders-cj-ceramic-pedestal-tray.png",
+   "kind": "our own studio still (studio-stills gate passed); not a supplier photo"
+  },
+  "upload": "var2_request_upload + PUT for image1, image2 (and image3) at fire time; write the returned public_url here before the create call",
+  "after": "reg (SIFT affine / ECC) to crop-1x, tone fit on unchanged pixels, cut by diff alpha inside the mask only (sec. 3.9: alpha from the difference, edge RGB from the nearest opaque product pixel), shadow luminance-only, write new files with suffix -v2q; never overwrite the live layer",
+  "gates": [
+   "RND2: 0 px changed outside the mask (+3 px), before and after the grade",
+   "FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant",
+   "pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default",
+   "fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default",
+   "pixcheck no copy at x1 and on a x3 crop",
+   "frame gate: {\"kind\": \"finish\", \"frame_box_from\": \"m0w-depth.json\", \"max\": 1} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA"
+  ],
+  "retry": "max 2 takes of the same method (studio-stills 7); then the finding stays open in backlog",
+  "merges": null
+ },
+ {
+  "key": "fb94-d1j-candles",
+  "ledger_key": "fb94-d1j-candles-r1-20261216",
+  "idempotency_key": "fb94-d1j-candles-r1-20261216",
+  "frame": "D1-J (dining.japandi)",
+  "tour_config": "site/tools/tour/dining.japandi.json",
+  "render_folder": "assets/renders/dining/japandi/dj-2026-12-05",
+  "finding": "FB94-b B-14 (pale doubled edge on the candles, baked in RGB; status/fb94-fix-b-2026-12-14.md var2 3)",
+  "slot": "candle-holders",
+  "slots_in_mask": [
+   "candle-holders"
+  ],
+  "product": "candle-holders-aliexpress-black-lava-stone-candle-holders",
+  "card": "data/products/dining/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders.json",
+  "layers_now": {
+   "candle-holders": [
+    "layers/D1/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders-fix1.png"
+   ]
+  },
+  "option": null,
+  "model": "nano-banana-2 i2i 2K, 16:9",
+  "credits": 400,
+  "image1": {
+   "file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-d1j-candles/image1.png",
+   "crop_1x": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-d1j-candles/crop-1x.png",
+   "sheet": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-d1j-candles/sheet.png",
+   "rebuild": "python3 build.py <key> (scratch v2q; deterministic from the repo stack)",
+   "what": "the stack compose the tour gate uses (pre-grade = display)",
+   "crop_box_canvas_2720": [
+    177,
+    553,
+    1137,
+    1093
+   ],
+   "scale": 2.6667,
+   "px": [
+    2560,
+    1440
+   ],
+   "sha256": "ca33987d48d83ebea41095d4572ab6245e20fd3191f05c1ecc4fc8857d391132",
+   "gate_of_compose": {
+    "max": 0,
+    "mean": 0.0
+   }
+  },
+  "image2_mask": {
+   "file": "image2-mask.png",
+   "white": "edit zone",
+   "px": [
+    2560,
+    1440
+   ],
+   "area_px_canvas": 14831,
+   "sha256": "6c88ac84529b935498fecb4ae96a16acfe8c01b34e2fce93e68874bb4dbe8fb2",
+   "crop_npy": "mask-crop.npy: np.packbits of a bool array of shape [540, 960] (crop-local at 1x); np.unpackbits(np.load(f))[:518400].reshape(540,960); place at crop_box_canvas_2720"
+  },
+  "image3_reference": {
+   "file": "assets/renders/wheel-studio/warm-modern/dining/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders.png",
+   "kind": "our own studio still (studio-stills gate passed); not a supplier photo"
+  },
+  "upload": "var2_request_upload + PUT for image1, image2 (and image3) at fire time; write the returned public_url here before the create call",
+  "after": "reg (SIFT affine / ECC) to crop-1x, tone fit on unchanged pixels, cut by diff alpha inside the mask only (sec. 3.9: alpha from the difference, edge RGB from the nearest opaque product pixel), shadow luminance-only, write new files with suffix -v2q; never overwrite the live layer",
+  "gates": [
+   "RND2: 0 px changed outside the mask (+3 px), before and after the grade",
+   "FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant",
+   "pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default",
+   "fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default",
+   "pixcheck no copy at x1 and on a x3 crop",
+   "frame gate: {\"kind\": \"stack\", \"module\": \"tools/split_dj.py\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA"
+  ],
+  "retry": "max 2 takes of the same method (studio-stills 7); then the finding stays open in backlog",
+  "merges": null
+ },
+ {
+  "key": "fb94-mb1-throw2",
+  "ledger_key": "fb94-mb1-throw2-r1-20261216",
+  "idempotency_key": "fb94-mb1-throw2-r1-20261216",
+  "frame": "MB1 (master-mb1.warm-modern), wheel option 2",
+  "tour_config": "site/tools/tour/master-mb1.warm-modern.json",
+  "render_folder": "assets/renders/master/warm-modern/mb1-2026-11-19",
+  "finding": "FB94 #42 (white torn flakes on the top edge; suspect from part 1, not reached in parts 2-3)",
+  "slot": "throw",
+  "slots_in_mask": [
+   "throw"
+  ],
+  "product": "sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200",
+  "card": "data/products/sofa-cover/sofa-cover-cj-cotton-muslin-fringe.json",
+  "layers_now": {
+   "throw": [
+    "layers/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200.png"
+   ]
+  },
+  "option": {
+   "slot": "throw",
+   "product": "sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200",
+   "manifest": "layers/manifest-wheels-r2-nodisc-fb94c.json",
+   "layer": "layers/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200.png",
+   "shadow": "shadows/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200.png"
+  },
+  "model": "nano-banana-2 i2i 2K, 16:9",
+  "credits": 400,
+  "image1": {
+   "file": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-mb1-throw2/image1.png",
+   "crop_1x": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-mb1-throw2/crop-1x.png",
+   "sheet": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/v2q/send/fb94-mb1-throw2/sheet.png",
+   "rebuild": "python3 build.py <key> (scratch v2q; deterministic from the repo stack)",
+   "what": "display composite (FB16 grade + glows), as the site shows it, with the wheel option in place",
+   "crop_box_canvas_2720": [
+    409,
+    582,
+    1422,
+    1152
+   ],
+   "scale": 2.5271,
+   "px": [
+    2560,
+    1440
+   ],
+   "sha256": "7655c522c7ee32ba398311469204a70c86ea4a82b192cd33eabbee8605409176",
+   "gate_of_compose": "option in place (no truth)"
+  },
+  "image2_mask": {
+   "file": "image2-mask.png",
+   "white": "edit zone",
+   "px": [
+    2560,
+    1440
+   ],
+   "area_px_canvas": 45450,
+   "sha256": "dd2d493701878a75c38ea924ebddaf3a28771e12f5a559d8d0c15898fe79e5be",
+   "crop_npy": "mask-crop.npy: np.packbits of a bool array of shape [570, 1013] (crop-local at 1x); np.unpackbits(np.load(f))[:577410].reshape(570,1013); place at crop_box_canvas_2720"
+  },
+  "image3_reference": {
+   "file": "assets/renders/wheel-studio/warm-modern/master/throw/sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200.png",
+   "kind": "our own studio still (studio-stills gate passed); not a supplier photo"
+  },
+  "upload": "var2_request_upload + PUT for image1, image2 (and image3) at fire time; write the returned public_url here before the create call",
+  "after": "reg (SIFT affine / ECC) to crop-1x, tone fit on unchanged pixels, cut by diff alpha inside the mask only (sec. 3.9: alpha from the difference, edge RGB from the nearest opaque product pixel), shadow luminance-only, write new files with suffix -v2q; never overwrite the live layer",
+  "gates": [
+   "RND2: 0 px changed outside the mask (+3 px), before and after the grade",
+   "FB94 ring at x2 (2720 zoom plate): no halo, band, outline or bg remnant",
+   "pasted test (EDGE/SHADOW/SHARP/GRAIN/BLACK) not worse than the default",
+   "fidelity to the SKU: shape, ratio +-8%, size +-5%, colour (dE00 vs studio still) as the default",
+   "pixcheck no copy at x1 and on a x3 crop",
+   "frame gate: {\"kind\": \"fb16\"} within the recorded values; truth rebuilt only in the changed box (boytruth method) after QA"
+  ],
+  "retry": "max 2 takes of the same method (studio-stills 7); then the finding stays open in backlog",
+  "merges": null
+ }
+]
