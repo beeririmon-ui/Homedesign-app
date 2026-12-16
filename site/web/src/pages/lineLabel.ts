@@ -7,5 +7,20 @@ import { packLabelHe } from '@hd/shared/packs';
  */
 export function lineLabelHe(l: Pick<CartLine, 'pack' | 'pack_qty'> & { option_he?: string | null }): string {
   const pack = l.pack === 'unit' ? packLabelHe('unit', 1) : l.pack_qty > 1 ? packLabelHe('set', l.pack_qty) : '';
-  return [l.option_he, pack].filter(Boolean).join(', ');
+  return [hebrewOption(l.option_he), pack].filter(Boolean).join(', ');
+}
+/**
+ * MOCK33 (ת12, no Latin in a label): a supplier's option as the visitor reads it: "40cm" in Hebrew units, and a
+ * supplier's model code (letters and digits, "12K121") left out; the option's own words stay as they are
+ */
+export function hebrewOption(s: string | null | undefined): string {
+  if (!s) return '';
+  return s
+    .replace(/(\d(?:[.,]\d+)?)\s*cm\b/gi, '$1 ס"מ')
+    .replace(/(\d(?:[.,]\d+)?)\s*mm\b/gi, '$1 מ"מ')
+    .split(/\s*·\s*/)
+    .map((part) => part.replace(/(^|[\s,])(?=[0-9A-Z]*[A-Z])(?=[0-9A-Z]*\d)[0-9A-Z]{4,}(?=$|[\s,])/g, '$1').replace(/^[\s,]+|[\s,]+$/g, '').replace(/,\s*,/g, ','))
+    .filter(Boolean)
+    .join(' · ')
+    .replace(/\s*·\s*,\s*/g, ', ');
 }

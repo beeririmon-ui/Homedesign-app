@@ -19,6 +19,7 @@
  * as chips (a select only for a long list); a value that cannot be chosen says why in short Hebrew ("לא קיים בשילוב
  * הזה", "אזל אצל הספק"); an axis of one value is a plain line, not a choice.
  */
+import { hebrewOption } from '../pages/lineLabel';
 import { useLayoutEffect, useRef } from 'preact/hooks';
 import type { PublicProduct } from '@hd/shared';
 import { pickSku, selectionOf } from '@hd/shared/picker';
@@ -90,7 +91,7 @@ export function OptionPicker({ p, value, onChange, id, imageOf }: Props) {
         if (a.values.length === 1)
           return (
             <p class="opt-fixed" key={a.id}>
-              <span class="opt-legend">{a.name_he}:</span> <span class="opt-current">{current?.label_he ?? a.values[0]!.label_he}</span>
+              <span class="opt-legend">{a.name_he}:</span> <span class="opt-current">{hebrewOption(current?.label_he ?? a.values[0]!.label_he)}</span>
             </p>
           );
         const states = valueStates(o.axes, o.skus, sel, i);
@@ -130,7 +131,7 @@ export function OptionPicker({ p, value, onChange, id, imageOf }: Props) {
                   const st = states.get(v.id)!;
                   return (
                     <option key={v.id} value={v.id} disabled={st !== 'ok'}>
-                      {v.label_he}
+                      {hebrewOption(v.label_he)}
                       {st === 'ok' ? '' : ` (${OFF_HE[st]})`}
                     </option>
                   );
@@ -141,7 +142,7 @@ export function OptionPicker({ p, value, onChange, id, imageOf }: Props) {
         return (
           <fieldset class="opt-axis" key={a.id} aria-describedby={note ? `${fid}-why` : undefined}>
             <legend class="opt-legend">
-              {a.name_he}: <span class="opt-current">{current?.label_he}</span>
+              {a.name_he}: <span class="opt-current">{hebrewOption(current?.label_he)}</span>
             </legend>
             <div class={`opt-values${swatches ? ' is-swatches' : ''}`}>
               {a.values.map((v, k) => {
@@ -162,7 +163,7 @@ export function OptionPicker({ p, value, onChange, id, imageOf }: Props) {
                     ) : v.hex ? (
                       <span class="opt-swatch" style={{ background: v.hex }} aria-hidden="true" />
                     ) : null}
-                    <span class={swatches ? 'sr-only' : 'opt-text'}>{v.label_he}</span>
+                    <span class={swatches ? 'sr-only' : 'opt-text'}>{hebrewOption(v.label_he)}</span>
                     {st === 'out' && !swatches ? (
                       <span class="opt-tag" aria-hidden="true">
                         אזל

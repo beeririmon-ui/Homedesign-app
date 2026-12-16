@@ -279,7 +279,7 @@ html[data-design='c'] .picker .tour-info {
   align-items: center;
   gap: 8px 14px;
 }
-html[data-design='c'] .tour-look {
+html[data-design='c'] .tour-buylook {
   flex: none;
   min-height: 34px;
   padding: 0 14px;
@@ -292,12 +292,12 @@ html[data-design='c'] .tour-look {
   white-space: nowrap;
   cursor: pointer;
 }
-html[data-design='c'] .tour:not([data-phase='room']) .tour-look {
+html[data-design='c'] :is(.tour:not([data-phase='room']), .tour[data-close], .tour.zoomed) .tour-buylook {
   visibility: hidden;
 }
 
 /* the zoom chips: in the band under the picture (FB88, FB97.6), a quiet row the finger scrolls */
-html[data-design='c'] .tour-bot .tour-areas {
+html[data-design='c'] .tour-row .tour-areas {
   position: static;
   inset: auto;
   z-index: auto;
@@ -308,7 +308,7 @@ html[data-design='c'] .tour-bot .tour-areas {
   gap: 6px;
   align-items: center;
 }
-html[data-design='c'] .tour-bot .tour-area {
+html[data-design='c'] .tour-row .tour-area {
   min-height: 34px;
   padding: 0 12px;
   border: 0;
@@ -318,19 +318,19 @@ html[data-design='c'] .tour-bot .tour-area {
   color: var(--dz-light);
   font: 500 13px / 1 var(--f-text);
 }
-html[data-design='c'] .tour-bot .tour-area[data-area='all'] {
+html[data-design='c'] .tour-row .tour-area[data-area='all'] {
   box-shadow: inset 0 0 0 1px var(--dz-brass);
   color: var(--dz-brass);
 }
 /* a wide screen: the band's row is the grid's (display: contents); the chips sit under the picture at its start */
 @media (min-aspect-ratio: 11/10) and (min-height: 501px) {
-  html[data-design='c'] .tour-bot .tour-areas {
+  html[data-design='c'] .tour-row .tour-areas {
     grid-area: top;
     align-self: center;
     justify-self: start;
     margin-inline: 0;
   }
-  html[data-design='c'] .tour-look {
+  html[data-design='c'] .tour-buylook {
     grid-area: count;
     justify-self: start;
     align-self: center;
@@ -341,8 +341,9 @@ html[data-design='c'] .tour-bot .tour-area[data-area='all'] {
     flex: none;
     font-size: 12px;
   }
-  html[data-design='c'] .tour[data-frame='whole'] .picker {
-    grid-template: 'head' var(--wy) 'win' var(--wh) 'arc' minmax(0, 1fr) 'name' auto 'info' auto 'go' auto / 100%;
+  /* the close-up's price row holds "הוספה לסל" too: its rows grow with it (c.css's 16 px each was for a line of text) */
+  html[data-design='c'] .tour[data-frame='whole'] .picker:is(.picker) {
+    grid-template: 'head' auto 'win' minmax(0, 1fr) 'arc' 150px 'name' auto 'info' auto 'go' auto / 100%;
   }
   html[data-design='c'] .tour[data-frame='whole'] .picker .tour-info {
     justify-content: center;
@@ -571,8 +572,7 @@ html[data-design='c'] .product-info .buy-row .btn-primary {
 }
 /* the phone: the cart bar is always there, under the thumb (the page's own row stays for the wide screen) */
 @media (max-width: 700px) {
-  html[data-design='c'] .buy-bar,
-  html[data-design='c'] .buy-bar[hidden] {
+  html[data-design='c'] .buy-bar:not([hidden]) {
     display: flex;
     position: sticky;
     bottom: 0;
@@ -592,5 +592,67 @@ html[data-design='c'] .product-info .buy-row .btn-primary {
   }
   html[data-design='c'] .product-info .buy-row .btn-primary {
     display: none;
+  }
+}
+
+/* ---------- MOCK33 (FB97.6, FB88): the picture clean on a phone ---------- */
+html[data-design='c'] .tour-views {
+  display: none;
+}
+@media (max-aspect-ratio: 11/10) {
+  /* the room's views (D1 / D2, B2 / B1, MB0 / MB1) move to the rooms menu: none over the picture */
+  html[data-design='c'] .tour-top .tour-frames {
+    display: none;
+  }
+  html[data-design='c'] .tour-views:not([hidden]) {
+    display: flex;
+    gap: 6px;
+    margin: 0 0 12px;
+  }
+  html[data-design='c'] .tour-views button {
+    flex: 1;
+    min-height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(241, 236, 228, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(241, 236, 228, 0.28);
+    color: #f7f2ea;
+    font: 500 14px / 1 var(--f-text);
+  }
+  html[data-design='c'] .tour-views button[aria-pressed='true'] {
+    background: #f7f2ea;
+    color: var(--dz-night);
+    box-shadow: none;
+  }
+  /* the caption's glass held nothing on the picture since FB88 (its words are the screen reader's): no glass */
+  html[data-design='c'] .tour[data-frame='whole'] .tour-t.t-room:is(.t-room) {
+    background: none;
+    padding: 0;
+  }
+  /* the band's row: the count, the zoom chips (a row the finger scrolls), the look and the zoom button; the band's
+     one column never grows past the screen for them */
+  html[data-design='c'] .tour-bot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-design='c'] .tour-row {
+    min-width: 0;
+    overflow: hidden;
+    gap: 6px;
+    padding-inline: var(--s-4) 4px;
+  }
+  html[data-design='c'] .tour-row .tour-areas {
+    order: 1;
+    align-self: center;
+    padding-block: 4px;
+  }
+  html[data-design='c'] .tour-row .tour-buylook {
+    order: 2;
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  html[data-design='c'] .tour-row .tour-zoom {
+    order: 3;
+    flex: none;
   }
 }

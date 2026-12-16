@@ -2,7 +2,7 @@ import { shopPath } from '@hd/shared/product-url';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Pack, PublicProduct } from '@hd/shared';
 import { packLabelHe } from '@hd/shared/packs';
-import { catalog, product, slotOf, optionImage as optionPhoto } from '../catalog';
+import { catalog, product, slotOf, optionImage as optionPhoto, isTourProduct } from '../catalog';
 import { mediaUrl } from '../media';
 import { Price, galleryImages, optionImage } from '../components/Media';
 import { ProductGallery } from '../components/ProductGallery';
@@ -108,6 +108,9 @@ export function Product({ p: shop, variant }: { p: PublicProduct; variant?: stri
   useEffect(() => {
     const el = buy.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
+    // MOCK33 (FB97.2): on a phone the bar is always there, under the thumb (its "הוספה לסל" is the page's)
+    const phone = typeof matchMedia !== 'undefined' && matchMedia('(max-width: 700px)').matches;
+    if (phone) return void setBarOn(true);
     const io = new IntersectionObserver(([e]) => setBarOn(!!e && !e.isIntersecting && e.boundingClientRect.top < 0));
     io.observe(el);
     return () => io.disconnect();
@@ -129,7 +132,7 @@ export function Product({ p: shop, variant }: { p: PublicProduct; variant?: stri
   };
   // FB45: back to the tour's frame, on the choice the visitor left it with (tour/back.ts; the tour takes the ticket)
   const toRoom =
-    back || fromTour ? (
+    back || fromTour || (TOUR && isTourProduct(p.id)) ? (
       <button type="button" class="btn btn-ghost" onClick={() => navigate('/tour/')} data-back={back?.room ?? heldPlace()?.room}>
         חזרה לחדר
       </button>
@@ -336,15 +339,24 @@ export function Product({ p: shop, variant }: { p: PublicProduct; variant?: stri
               {toRoom}
             </div>
           )}
-          <p class="small muted">
-            ביטול עסקה והחזרות לפי חוק הגנת הצרכן. <a href="/returns/">פרטים</a>
-          </p>
+          {/* MOCK33 (FB97.2): the service, said plainly under the buy row */}
+          <ul class="pdp-service" aria-label="משלוח והחזרות">
+            <li>
+              <b>משלוח</b>
+              {v.shipping_days ? `${v.shipping_days[0]}–${v.shipping_days[1]} ימים במשלוח החסכוני, או משלוח מהיר בתשלום. ` : ''}
+              {catalog.shipping.find((x) => x.id === 'economy')?.free_over_agorot ? 'משלוח חסכוני חינם מעל סכום מינימום, לפי הסל.' : 'דמי המשלוח מחושבים בסל.'}
+            </li>
+            <li>
+              <b>החזרות</b>
+              ביטול עסקה והחזרות לפי חוק הגנת הצרכן. <a href="/returns/">פרטים</a>
+            </li>
+          </ul>
         </div>
       </article>
       {!SHARE && p.availability.status === 'available' && v.available ? (
         <div class="buy-bar" hidden={!barOn}>
           <Price class="price-big" agorot={price} />
-          <button type="button" class="btn btn-primary" disabled={cartBusy.value} onClick={add} tabIndex={barOn ? 0 : -1}>
+          <button type="button" class="btn btn-primary" disabled={cartBusy.value} onClick={add}>
             {added ? 'נוסף לסל' : 'הוספה לסל'}
           </button>
         </div>

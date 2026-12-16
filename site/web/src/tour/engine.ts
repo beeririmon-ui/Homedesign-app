@@ -190,8 +190,13 @@ export class TourEngine {
     let p = this.loading.get(dr.key);
     if (!p) {
       this.urls.set(dr.key, dr.url);
+      // MOCK33 (FB97, every scene on a phone): a layer that has no file at the phone's width (a wheel's own files,
+      // made at 1920 and 2720 only: the boho runner) is fetched at 1920 instead, never left missing (its failure held
+      // the whole room busy, so no product of it opened)
+      const lo = dr.url.replace(/\.1280\.(webp|avif)$/, '.1920.$1');
       p = this.loader
         .load(dr.url, priority)
+        .catch((err: unknown) => (lo !== dr.url ? this.loader.load(lo, priority) : Promise.reject(err)))
         .then((img) => {
           metrics.count('decode');
           return this.upload(() => this.gl.upload(dr.key, img, dr.mips ?? mips));

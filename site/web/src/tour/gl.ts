@@ -477,15 +477,20 @@ void main() {
       for (int j = -2; j <= 2; j++) pm += texture(uMask, st + vec2(float(i), float(j)) * mt).r;
     pm /= 25.0;
     float sharp = smoothstep(0.08, 0.55, pm);
-    keep = smoothstep(0.0, 0.8, pm);
-    if (uFocus.x > 0.0) c = mix(c, textureLod(uA, st, uFocus.y).rgb, uFocus.x * (1.0 - sharp));
+    // the light is kept on the product itself only (its mask's inside), and only part of the way: a softer step, no
+    // lit ring round it, no cut-out look
+    keep = smoothstep(0.35, 0.8, pm);
+    // the blur reads the composition's mip level, which carries the product's own light a few pixels out: right round
+    // a product the room stays as sharp as the product, so no bright ring of it bleeds into the soft room
+    float near = smoothstep(0.0, 0.2, pm);
+    if (uFocus.x > 0.0) c = mix(c, textureLod(uA, st, uFocus.y).rgb, uFocus.x * (1.0 - near));
   }
 #endif
   if (uVig > 0.0) {
     vec2 q = max(vec2(uVigBox.x - uv.x, uVigBox.z - uv.y), vec2(uv.x - uVigBox.y, uv.y - uVigBox.w));
     c *= 1.0 - uVig * (1.0 - keep) * smoothstep(0.0, 0.22, length(max(q, 0.0)));
   }
-  if (uEv != 0.0) c *= exp2(uEv * (1.0 - 0.7 * keep));
+  if (uEv != 0.0) c *= exp2(uEv * (1.0 - 0.6 * keep));
 #ifdef DOOR
   if (uDoorR.y > 0.0) {
     // the door (temporary, in code): a plaster wall with a rounded portal, a walnut line round it, the jamb's shade

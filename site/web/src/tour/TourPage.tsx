@@ -3710,32 +3710,32 @@ export function TourPage() {
               >
                 <IconZoom out={zoomed} />
               </button>
+              {/* MOCK27 (FB79, the zoom rule): the frame's areas of small products, a chip each that zooms the room to them;
+                  zoomed, one chip back to the whole room (web/src/tour/zoom-areas.ts). MOCK33 (FB97.6, FB88): under the
+                  picture, in the band, never over it */}
+              {inRoom && wm && gateG === null && !open && areas.length ? (
+                <div class="tour-areas" role="group" aria-label="תקריב לאזור בחדר" data-on={busy ? undefined : ''}>
+                  {zoomed ? (
+                    <button type="button" class="tour-area" data-area="all" disabled={busy} onClick={() => void zoomTo(1)}>
+                      כל החדר
+                    </button>
+                  ) : (
+                    areas.map((a) => (
+                      <button key={`${room}:${a.id}`} type="button" class="tour-area" data-area={a.id} disabled={busy} onClick={() => void zoomArea(a)}>
+                        {a.label_he}
+                      </button>
+                    ))
+                  )}
+                </div>
+              ) : null}
               {/* MOCK33 (FB97.3): the frame's whole look, at the options its wheels are on, into the cart */}
               {inRoom && wm && gateG === null && lookN > 0 ? (
-                <button type="button" class="tour-look" data-n={lookN} disabled={busy || !!open} onClick={() => setLookOpen(true)}>
+                <button type="button" class="tour-buylook" data-n={lookN} disabled={busy || !!open} onClick={() => setLookOpen(true)}>
                   קנה את כל המראה
                 </button>
               ) : null}
               {lookOpen ? <BuyLook frame={tour.room} slots={tour.slots} selection={engine.current?.selection ?? sel} onClose={() => setLookOpen(false)} /> : null}
             </div>
-            {/* MOCK27 (FB79, the zoom rule): the frame's areas of small products, a chip each that zooms the room to them;
-                zoomed, one chip back to the whole room (web/src/tour/zoom-areas.ts). MOCK33 (FB97.6, FB88): under the
-                picture, in the band, never over it */}
-            {inRoom && wm && gateG === null && !open && areas.length ? (
-              <div class="tour-areas" role="group" aria-label="תקריב לאזור בחדר" data-on={busy ? undefined : ''}>
-                {zoomed ? (
-                  <button type="button" class="tour-area" data-area="all" disabled={busy} onClick={() => void zoomTo(1)}>
-                    כל החדר
-                  </button>
-                ) : (
-                  areas.map((a) => (
-                    <button key={`${room}:${a.id}`} type="button" class="tour-area" data-area={a.id} disabled={busy} onClick={() => void zoomArea(a)}>
-                      {a.label_he}
-                    </button>
-                  ))
-                )}
-              </div>
-            ) : null}
 
             <div class="tour-cell">
               {/* the role is said outright: a list without markers loses it in Safari's screen reader */}
@@ -3918,6 +3918,23 @@ export function TourPage() {
               <h2>חדרים</h2>
               {/* MOCK4, for the owner: how many products the room sells (MOCK5: every frame of it, a product once). MOCK31
               (FB88): in the rooms menu, never over the picture */}
+              {/* MOCK33 (FB97.6, FB88): on a phone the room's views are here, in the menu, never over the picture */}
+              {frames.length > 1 ? (
+                <div class="tour-views segmented" role="group" aria-label="נקודת מבט בחדר" {...(inRoom && wm ? {} : { hidden: true })}>
+                  {frames.map((f) => (
+                    <button
+                      key={f}
+                      type="button"
+                      data-frame={f}
+                      aria-pressed={room === f}
+                      disabled={busy || !!open}
+                      onClick={() => void setMore(false).then(() => void (room !== f && goRoom(f, true)))}
+                    >
+                      {ROOMS[f].frame_he ?? ROOMS[f].frame}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
               <p class="tour-sale" data-temp="" {...(inRoom && wm ? {} : { hidden: true })}>
                 {count.total} מוצרים למכירה בחדר
                 {heldN ? <span class="tour-held-n"> · {heldN} מהם מחכים לתקן בטיחות</span> : null}
