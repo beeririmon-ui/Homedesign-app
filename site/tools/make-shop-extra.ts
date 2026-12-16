@@ -8,24 +8,41 @@
  * prerender gives each its /p/ page) and for the seed (api/scripts/seed.ts: the cart and the checkout sell them):
  *
  *   .generated/catalog.extra.public.json   { products: PublicProduct[] }   browser-safe, like catalog.public.json
+ *   web/public/media/shop/extra-<hash>.json the same, the file the browser fetches once the room is shown
+ *   .generated/shop-extra-file.json        { src, n }: that file's name (web/src/catalog.ts, tools/finalize-artifact.ts)
  *
  * Run by `npm run tour`, after the tour's catalog. No network.
  */
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { GENERATED } from './lib/paths';
+import { GENERATED, sitePath } from './lib/paths';
 
 type P = { id: string; availability: { status: string } };
 const read = <T>(f: string): T => JSON.parse(readFileSync(join(GENERATED, f), 'utf8')) as T;
 const out = join(GENERATED, 'catalog.extra.public.json');
 if (!existsSync(join(GENERATED, 'catalog.tour-rooms.public.json'))) {
   writeFileSync(out, JSON.stringify({ products: [] }));
+  writeFileSync(join(GENERATED, 'shop-extra-file.json'), JSON.stringify({ src: null, n: 0 }));
   console.log('shop extra: no tour catalog, none');
 } else {
   const shop = new Set(read<{ products: P[] }>('catalog.public.json').products.map((p) => p.id));
   const tour = read<{ products: P[] }>('catalog.tour-rooms.public.json').products;
   const extra = tour.filter((p) => !shop.has(p.id));
   writeFileSync(out, JSON.stringify({ products: extra }));
+  // the browser's copy: a file of its own the shop fetches after the room is shown (never in the page's first load:
+  // tools/check-budget.ts), named by its content (letters only: a run of digits can read as a phone number to the scan)
+  const body = JSON.stringify({ products: extra });
+  const name = `shop/extra-${createHash('sha256')
+    .update(body)
+    .digest('hex')
+    .slice(0, 12)
+    .replace(/[0-9]/g, (d) => 'ghijklmnop'[+d]!)}.json`;
+  const dir = sitePath('web/public/media/shop');
+  mkdirSync(dir, { recursive: true });
+  for (const f of readdirSync(dir)) if (/^extra-[a-z]+\.json$/.test(f)) rmSync(join(dir, f));
+  writeFileSync(sitePath(`web/public/media/${name}`), body);
+  writeFileSync(join(GENERATED, 'shop-extra-file.json'), JSON.stringify({ src: name, n: extra.length }));
   console.log(`shop extra: ${extra.length} tour products the shop did not have (${extra.filter((p) => p.availability.status === 'available').length} on sale)`);
 }
 

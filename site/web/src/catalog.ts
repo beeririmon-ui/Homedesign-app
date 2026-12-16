@@ -1,7 +1,9 @@
 /** The public catalog and the room scene, bundled at build time from site/.generated (built from the repo). */
 import type { CatalogRoom, CatalogSlot, PublicCatalog, PublicProduct, SlotOption, SupplierImage, SupplierImageManifest } from '@hd/shared';
 import catalogJson from '@generated/catalog.public.json';
-import extraJson from '@generated/catalog.extra.public.json';
+import extraFile from '@generated/shop-extra-file.json';
+import { signal } from '@preact/signals';
+import { MEDIA_BASE } from './media';
 import sceneJson from '@generated/scene.living-room.nordic.json';
 import supplierJson from '@generated/supplier-images.json';
 import type { Scene } from './engine/types';
@@ -10,15 +12,36 @@ const shopCatalog = catalogJson as unknown as PublicCatalog;
 /**
  * MOCK33 (FB97.1): the shop and the tour's products (tools/make-shop-extra.ts): every product the tour sells has its
  * page, its cart line and its checkout, not only the old Nordic room's 49. The shop's own record wins where both are.
+ * The tour's are a file of their own (about 240 KB), fetched once the page has shown (main.tsx), and by whatever needs
+ * them first (a product's page, the cart): never part of the page's first load (tools/check-budget.ts).
  */
-const extraProducts = (extraJson as unknown as { products: PublicProduct[] }).products;
-export const catalog: PublicCatalog = {
-  ...shopCatalog,
-  products: [...shopCatalog.products, ...extraProducts.filter((p) => !shopCatalog.products.some((x) => x.id === p.id))],
-};
+export const catalog: PublicCatalog = { ...shopCatalog, products: [...shopCatalog.products] };
 /** MOCK33: a product of the tour's alone (no slot in the shop's rooms: its page names no old room's place) */
-const tourOnly = new Set(extraProducts.map((p) => p.id));
+const tourOnly = new Set<string>();
 export const isTourProduct = (id: string): boolean => tourOnly.has(id);
+/** MOCK33: the tour's products are in (a signal: the tour's panel and a product's page draw again with them) */
+export const shopExtraReady = signal(!(extraFile as { src: string | null }).src);
+export function addShopExtra(products: PublicProduct[]): void {
+  for (const p of products) {
+    if (byId.has(p.id)) continue;
+    catalog.products.push(p);
+    byId.set(p.id, p);
+    tourOnly.add(p.id);
+  }
+  shopExtraReady.value = true;
+}
+let extraLoad: Promise<void> | null = null;
+export function loadShopExtra(): Promise<void> {
+  const src = (extraFile as { src: string | null }).src;
+  if (shopExtraReady.value || !src || typeof fetch === 'undefined') return Promise.resolve();
+  return (extraLoad ??= fetch(`${MEDIA_BASE}${src}`)
+    .then((r) => (r.ok ? (r.json() as Promise<{ products: PublicProduct[] }>) : Promise.reject(new Error(String(r.status)))))
+    .then((j) => addShopExtra(j.products))
+    .catch(() => {
+      // a network that failed: asked again the next time it is needed
+      extraLoad = null;
+    }));
+}
 /** The supplier's original photo of a product, served from our media (FR-I; tools/supplier-images.ts). */
 const supplierManifest = supplierJson as unknown as SupplierImageManifest;
 const supplierImages = supplierManifest.products;

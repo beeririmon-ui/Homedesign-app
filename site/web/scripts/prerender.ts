@@ -11,7 +11,7 @@ import { ANALYTICS_TOKEN, analyticsTag } from '@hd/shared/analytics';
 const here = dirname(fileURLToPath(import.meta.url));
 const dist = resolve(here, '../dist');
 const ssrDir = resolve(here, '../.ssr');
-const { render, ORIGIN, HOUSES, NORDIC, loadHouses, TOUR, loadTour } = (await import(
+const { render, ORIGIN, HOUSES, NORDIC, loadHouses, TOUR, loadTour, addShopExtra } = (await import(
   pathToFileURL(resolve(ssrDir, 'entry-server.js')).href
 )) as typeof import('../src/entry-server');
 const catalog = JSON.parse(readFileSync(resolve(here, '../../.generated/catalog.public.json'), 'utf8')) as {
@@ -26,7 +26,9 @@ const redirects = cardRedirects(
   { public: process.env.HD_PUBLIC === '1' },
 );
 const extraFile = resolve(here, '../../.generated/catalog.extra.public.json');
-const extraIds = existsSync(extraFile) ? (JSON.parse(readFileSync(extraFile, 'utf8')) as { products: { id: string }[] }).products.map((p) => p.id) : [];
+const extraProducts = existsSync(extraFile) ? (JSON.parse(readFileSync(extraFile, 'utf8')) as { products: Parameters<typeof addShopExtra>[0] }).products : [];
+addShopExtra(extraProducts);
+const extraIds = extraProducts.map((p) => p.id);
 const template = readFileSync(resolve(dist, 'index.html'), 'utf8');
 const routes = [
   '/',

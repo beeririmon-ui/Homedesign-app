@@ -205,6 +205,9 @@ if (!SHARE)
   for (const [pid, o] of Object.entries(supplier.options ?? {}))
     for (const f of o.files) if (f.artifact) files.add(`products/${pid}/${f.name}.${supplier.width}.webp`);
 
+// MOCK33 (FB97.1): the tour's products the shop fetches after the room is shown (tools/make-shop-extra.ts)
+const shopExtra = JSON.parse(readFileSync(sitePath('.generated/shop-extra-file.json'), 'utf8')) as { src: string | null };
+if (shopExtra.src) files.add(shopExtra.src);
 rmSync(join(OUT, 'media'), { recursive: true, force: true });
 let missing = 0;
 for (const f of files) {

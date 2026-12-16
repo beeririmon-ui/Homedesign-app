@@ -9,6 +9,7 @@ import { hydrate, render } from 'preact';
 import { App } from './App';
 import { initRouter, match, onLinkClick, path, setBeforeDocumentLoad } from './router';
 import { cartMounted, cartPageShown, leaveFor, loadCart } from './state/cart';
+import { loadShopExtra, productBySegment } from './catalog';
 import { preloadRoute } from './pages/lazy';
 import { loadHouse } from './house';
 import { applyDesign } from './design/design';
@@ -45,13 +46,24 @@ const root = document.getElementById('app')!;
 // S13: the page's own chunk is in before the first render, so hydration meets the prerendered markup.
 // S14, QA ת29: so is the house a room's address names (its page is prerendered as that house, poster and all).
 const first = match(path.value);
-void Promise.all([preloadRoute(first), first.name === 'room' && first.style ? loadHouse(first.style) : null, designed]).then(() => {
+// MOCK33 (FB97.1): a page of one of the tour's products waits for their file (its prerendered markup has it)
+const needsExtra = first.name === 'product' && !productBySegment(first.id);
+void Promise.all([
+  preloadRoute(first),
+  first.name === 'room' && first.style ? loadHouse(first.style) : null,
+  designed,
+  needsExtra ? loadShopExtra() : null,
+]).then(() => {
   if (root.firstElementChild && !__ARTIFACT__ && !location.pathname.startsWith('/order/')) hydrate(<App />, root);
   else render(<App />, root);
   // S21, QA ת63: the cart is shown from here on (the first render matched the prerendered page, in its loading state)
   cartMounted();
   if (intro) void playIntro();
   else window.__hdIntro = 'none';
+  // MOCK33 (FB97.1): the tour's products come in the background once the page has shown (the skeleton's rule:
+  // what is not needed for the first view loads after it)
+  const later = (fn: () => void) => (typeof requestIdleCallback === 'function' ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 1500));
+  later(() => void loadShopExtra());
 });
 
 // the saved cart is fetched from the start, beside the page's chunk (shown once the app is mounted)

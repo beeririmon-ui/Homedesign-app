@@ -6,7 +6,7 @@
 import type { Cart, CheckoutRequest, OrderView, Pack, WaitlistRequest } from '@hd/shared';
 import { ORDER_STATUS_HE, type OrderStatus } from '@hd/shared/constants';
 import { lineName } from '@hd/shared/lines';
-import { catalog } from '../catalog';
+import { catalog, loadShopExtra } from '../catalog';
 import { validateCheckout } from '../validate';
 import { optionsOf, variantView } from '../variants';
 import { ApiError, type StoreApi } from './types';
@@ -52,9 +52,20 @@ const rid = (n = 18) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) =
 const delay = (ms = 120) => new Promise((r) => setTimeout(r, ms));
 
 // every variant: the product's own, and each supplier option (derived from the compact options, 2026-10-11)
-const variantIndex = new Map(
-  catalog.products.flatMap((p) => [...p.variants.map((v) => v.id), ...(optionsOf(p)?.skus.map((s) => s.variant_id) ?? [])].map((id) => [id, p] as const)),
-);
+// MOCK33 (FB97.1): rebuilt when the tour's products come in (web/src/catalog.ts loadShopExtra)
+let indexed = -1;
+let index = new Map<string, (typeof catalog.products)[number]>();
+const variantIndex = {
+  get(id: string) {
+    if (indexed !== catalog.products.length) {
+      index = new Map(
+        catalog.products.flatMap((p) => [...p.variants.map((v) => v.id), ...(optionsOf(p)?.skus.map((s) => s.variant_id) ?? [])].map((id) => [id, p] as const)),
+      );
+      indexed = catalog.products.length;
+    }
+    return index.get(id);
+  },
+};
 
 function view(c: MockCart): Cart {
   // same rules as the Worker (api/src/lib/store.ts): the set by default, one piece only where the product has it
@@ -106,12 +117,12 @@ export const mockApi: StoreApi = {
     return view(c);
   },
   async getCart(id) {
-    await delay(40);
+    await Promise.all([delay(40), loadShopExtra()]);
     return view(cartOr404(id));
   },
   async setItem(cartId, variant_id, pack, qty) {
     // the preview's mock does not draw "החדר שלך" (its order lines carry no ids), so the house is not kept
-    await delay();
+    await Promise.all([delay(), loadShopExtra()]);
     const c = cartOr404(cartId);
     const p = variantIndex.get(variant_id);
     if (!p || p.availability.status !== 'available' || !variantView(p, variant_id)?.available) throw new ApiError(404, 'variant_not_found', 'המוצר לא זמין.');
@@ -126,7 +137,7 @@ export const mockApi: StoreApi = {
     return view(c);
   },
   async checkout(req: CheckoutRequest) {
-    await delay(300);
+    await Promise.all([delay(300), loadShopExtra()]);
     if (Object.keys(validateCheckout(req)).length) throw new ApiError(422, 'invalid_body', 'חלק מהפרטים חסרים או לא תקינים.');
     const c = cartOr404(req.cart_id);
     const v = view(c);

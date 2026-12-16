@@ -1,7 +1,7 @@
 import { useEffect } from 'preact/hooks';
 import { match, path, type Route } from './router';
 import { SHARE, SHOP_SOON_HE } from './share';
-import { productBySegment, room } from './catalog';
+import { loadShopExtra, productBySegment, room, shopExtraReady } from './catalog';
 import { headFor } from './head';
 import { Layout } from './components/Layout';
 import { TransitionOverlay } from './components/Transition';
@@ -50,7 +50,13 @@ export function Page({ route }: { route: Route }) {
     case 'product': {
       // S7: /p/<public id>/ (an old address by card id moves there by dist/_redirects, 301)
       const hit = productBySegment(route.id);
-      return hit ? <Product p={hit.product} variant={route.v ?? null} /> : <NotFound />;
+      if (hit) return <Product p={hit.product} variant={route.v ?? null} />;
+      // MOCK33 (FB97.1): one of the tour's products, before their file is in: a quiet page until it is
+      if (!shopExtraReady.value) {
+        void loadShopExtra();
+        return <div class="wrap page" aria-busy="true" />;
+      }
+      return <NotFound />;
     }
     case 'cart':
       return SHARE ? <ShopSoon /> : <CartPage />;

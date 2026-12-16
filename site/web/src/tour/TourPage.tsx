@@ -21,7 +21,7 @@ import '../styles/tour.css';
 import '../styles/route.css';
 import { clampCam, coverSize, frameToScreen, screenToFrame } from '../engine/camera';
 import type { Cam } from '../engine/types';
-import { product } from '../catalog';
+import { loadShopExtra, product, shopExtraReady } from '../catalog';
 import type { House } from '../house';
 import { prefersReducedMotion, timeScale } from '../motion';
 import { MEDIA_BASE } from '../media';
@@ -375,6 +375,8 @@ function wheelHouse(s: TourSlot, leave?: Leave): House {
     cardGround: s.ground,
     info: (pos) => {
       const o = s.options[pos - 1]!;
+      // MOCK33 (FB97.1): the link and the cart come once the tour's products are in (read here: drawn again then)
+      void shopExtraReady.value;
       // the product's own page, when the shop has one; FB45: on the very SKU the option shows (tools/make-tour-skus.ts)
       const page = o.product_id && product(o.product_id) ? productHref(o.product_id, skuOf(tour.room, s.id, pos)) : null;
       // MOCK22 (FB59): the option's own placeholder line (W0's retailers' rugs), else its slot's
@@ -2678,6 +2680,7 @@ export function TourPage() {
     !live.current.open &&
     beat(async (e) => {
       opener.current = from ?? (document.activeElement as HTMLElement | null);
+      void loadShopExtra();
       // FB20: every slot, 3 to 12 options, takes the 3D ring (the arc stays the room page's; the scroll-snap carousel is retired)
       const W = await wheelFor();
       clearTimeout(turn.current);
@@ -3257,7 +3260,7 @@ export function TourPage() {
 
   const inRoom = phase === 'room';
   /** MOCK33 (FB97.3): how many products of the frame on screen the look would add (the for-sale ones) */
-  const lookN = inRoom ? lookOf(tour.room, tour.slots, sel).lines.filter((l) => 'items' in l).length : 0;
+  const lookN = inRoom && shopExtraReady.value ? lookOf(tour.room, tour.slots, sel).lines.filter((l) => 'items' in l).length : 0;
   /** MOCK27 (FB79): the frame's zoom areas (its tour file's, as this build shows the frame) */
   const areas = zoomAreas(tour);
   const wm = house === WM;

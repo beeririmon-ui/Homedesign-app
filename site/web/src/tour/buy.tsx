@@ -11,7 +11,7 @@
  */
 import { useEffect, useState } from 'preact/hooks';
 import { formatIls } from '@hd/shared/money';
-import { product } from '../catalog';
+import { product, shopExtraReady } from '../catalog';
 import { variantFromKey } from '../pdp/options';
 import { defaultVariantId, variantView } from '../variants';
 import { addToCart, cartBusy, cartOpen, justAdded } from '../state/cart';
@@ -55,6 +55,8 @@ const add = async (items: BuyItem[]): Promise<boolean> => {
 
 /** FB97.5: the close-up's "הוספה לסל" (its option's line); nothing for an option the shop cannot sell */
 export function AddToCart({ frame, s, o }: { frame: string; s: TourSlot; o: TourOption }) {
+  // the tour's products may still be on their way (web/src/catalog.ts): the button comes with them
+  if (!shopExtraReady.value) return null;
   const line = buyLine(frame, s, o);
   if (!('items' in line)) return null;
   if (SHARE)
@@ -90,6 +92,7 @@ export function BuyLook({
   selection: Readonly<Record<string, number>>;
   onClose: () => void;
 }) {
+  void shopExtraReady.value;
   const { lines, total } = lookOf(frame, slots, selection);
   const sold = lines.filter((l): l is Extract<BuyLine, { items: BuyItem[] }> => 'items' in l);
   const left = lines.filter((l): l is Extract<BuyLine, { skip: string }> => 'skip' in l);

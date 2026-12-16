@@ -19,6 +19,8 @@ export const loadTour = async (): Promise<void> => {
 };
 
 export { ORIGIN } from './head';
+// MOCK33 (FB97.1): the prerender gives the tour's products their pages (the browser fetches them, scripts/prerender.ts reads them)
+export { addShopExtra } from './catalog';
 // S10 question 7 (S11): the houses of the room engine, for a prerendered page per house (scripts/prerender.ts)
 export { HOUSES, NORDIC } from './house';
 import { HOUSES as ALL, NORDIC as N, loadHouse } from './house';
