@@ -2,7 +2,8 @@ import type { Ref } from 'preact';
 import { formatIls } from '@hd/shared/money';
 import type { PublicProduct } from '@hd/shared';
 import { mediaUrl } from '../media';
-import { scene, slotOf, supplierImage, optionImage as optionPhoto, product as productById } from '../catalog';
+import { scene, slotOf, supplierImage, optionImage as optionPhoto, product as productById, isTourProduct } from '../catalog';
+import inRoomJson from '@generated/shop-in-room.json';
 import { optionLabelHe, optionsOf } from '../variants';
 import type { GalleryImage } from './ProductGallery';
 import studioByProduct from '@generated/studio-by-product.json';
@@ -10,6 +11,26 @@ import studioByProduct from '@generated/studio-by-product.json';
 /** MOCK13 (FB32): the preview's product page shows the product's studio picture (tools/make-styles.ts), never the
  *  room's crop of it (the site's page keeps FR-I's render); `{}` outside an artifact build (web/vite.config.ts) */
 const STUDIO = studioByProduct as unknown as Record<string, { src: string; sprite: number[]; sheet: number[] }>;
+
+/** MOCK33 (FB97.2): where the product sits in the tour (tools/make-shop-extra.ts): a frame's zoom plate and its box */
+type InRoom = { src: string; w: number; h: number; rect: number[]; box: number[]; frame: string };
+const IN_ROOM = inRoomJson as unknown as Record<string, InRoom>;
+/** MOCK33 (FB97.2): the crop of the product's room round it, as a place on the plate (a square, the product in its
+ *  middle with the room round it; held inside the picture) */
+export function roomCrop(id: string): { src: string; at: number[]; sheet: number[] } | null {
+  const r = IN_ROOM[id];
+  if (!r) return null;
+  const [r0, r1, r2, r3] = r.rect as [number, number, number, number];
+  const [u0, u1, v0, v1] = r.box as [number, number, number, number];
+  const x = (u: number) => ((u - r0) / (r1 - r0)) * r.w;
+  const y = (v: number) => ((v - r2) / (r3 - r2)) * r.h;
+  const bw = x(u1) - x(u0);
+  const bh = y(v1) - y(v0);
+  const side = Math.round(Math.min(r.h, r.w, Math.max(bw * 1.6, bh * 1.35, r.h * 0.22)));
+  const cx = Math.min(r.w - side / 2, Math.max(side / 2, (x(u0) + x(u1)) / 2));
+  const cy = Math.min(r.h - side / 2, Math.max(side / 2, (y(v0) + y(v1)) / 2));
+  return { src: mediaUrl(r.src, r.w, 'webp'), at: [Math.round(cx - side / 2), Math.round(cy - side / 2), side, side], sheet: [r.w, r.h] };
+}
 
 const FORMATS: ('avif' | 'webp')[] = __ARTIFACT__ ? ['webp'] : scene.formats;
 
@@ -66,7 +87,9 @@ export function optionImage(slotId: string, position: number): string | null {
 
 export function productImage(id: string): string | null {
   const p = productById(id);
-  const where = p ? slotOf(p) : undefined;
+  // MOCK33: a tour product has no layer in the old Nordic room's scene (its slot name there is another product's)
+  if (!p || isTourProduct(id)) return null;
+  const where = slotOf(p);
   return where ? optionImage(where.slot.id, where.option.position) : null;
 }
 
@@ -97,8 +120,22 @@ export function galleryImages(p: PublicProduct, variantId?: string): GalleryImag
       caption: 'המוצר כפי שהוא נמכר.',
       sprite: { at: st.sprite, sheet: st.sheet },
     });
+  // MOCK33 (FB97.2, "דף מוצר שנראה מכבד"): the product in its room, a crop of the tour's frame round it (the default
+  // room at 2720: its own pixels, no layer cut out of it)
+  const crop = roomCrop(p.id);
+  if (crop)
+    out.push({
+      kind: 'room',
+      src: crop.src,
+      alt: `${p.name_he} בחדר`,
+      width: crop.at[2]!,
+      height: crop.at[3]!,
+      label: 'בחדר',
+      caption: 'המוצר בחדר שלו בסיור (הדמיה).',
+      sprite: { at: crop.at, sheet: crop.sheet },
+    });
   // MOCK13 (FB32: no crop outside the room): the preview shows no crop of the room on the product's page
-  if (render && !__ARTIFACT__)
+  if (render && !__ARTIFACT__ && !crop)
     out.push({
       kind: 'render',
       src: render,
@@ -131,4 +168,24 @@ export function Price({ agorot, provisional, class: cls }: { agorot: number; pro
       {provisional ? <span class="sr-only"> (מחיר זמני)</span> : null}
     </span>
   );
+}
+
+/** a place on a sheet as a CSS background (the studio sheets, the room's plate): the sheet scaled to the box */
+export function sheetStyle(src: string, at: number[], sheet: number[]): Record<string, string> {
+  const [x, y, w, h] = at as [number, number, number, number];
+  const [sw, sh] = sheet as [number, number];
+  return {
+    backgroundImage: `url("${src}")`,
+    backgroundSize: `${(sw / w) * 100}% ${(sh / h) * 100}%`,
+    backgroundPosition: `${sw === w ? 0 : (x / (sw - w)) * 100}% ${sh === h ? 0 : (y / (sh - h)) * 100}%`,
+  };
+}
+/** MOCK33 (FB97.5): a product's small picture (the cart, the drawer, "קנה את כל המראה"): its studio still where the
+ *  build has it, else its crop in the room, else the room's render, else an empty tile */
+export function ProductThumb({ id, class: cls = 'line-thumb' }: { id: string; class?: string }) {
+  const st = __ARTIFACT__ ? STUDIO[id] : undefined;
+  const pic = st ? { src: mediaUrl(st.src, undefined, 'webp'), at: st.sprite, sheet: st.sheet } : roomCrop(id);
+  if (pic) return <span class={`${cls} sheet`} aria-hidden="true" style={sheetStyle(pic.src, pic.at, pic.sheet)} />;
+  const img = productImage(id);
+  return img ? <img class={cls} src={img} alt="" width={64} height={64} loading="lazy" /> : <span class={cls} aria-hidden="true" />;
 }

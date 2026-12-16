@@ -243,6 +243,18 @@ if (isMain) {
     cat.products = [...cat.products, ...extra];
     console.log(`seed.sql: + ${extra.length} story products (catalog.story ${story.version})`);
   }
+  // MOCK33 (FB97.1): the tour's products the shop did not have (tools/make-shop-extra.ts): the cart and the checkout
+  // sell them, from the tour's own record (catalog.tour-rooms, the same pricing path)
+  const extraFile = resolve(GENERATED, 'catalog.extra.public.json');
+  const tourFile = resolve(GENERATED, 'catalog.tour-rooms.full.json');
+  if (existsSync(extraFile) && existsSync(tourFile)) {
+    const want = new Set((JSON.parse(readFileSync(extraFile, 'utf8')) as { products: { id: string }[] }).products.map((p) => p.id));
+    const have = new Set(cat.products.map((p) => p.id));
+    const tour = JSON.parse(readFileSync(tourFile, 'utf8')) as FullCatalog;
+    const extra = tour.products.filter((p) => want.has(p.id) && !have.has(p.id));
+    cat.products = [...cat.products, ...extra];
+    console.log(`seed.sql: + ${extra.length} tour products (catalog.tour-rooms ${tour.version})`);
+  }
   const text = buildSeedSql(cat);
   writeFileSync(resolve(GENERATED, 'seed.sql'), text);
   console.log(`seed.sql: ${cat.products.length} products, ${cat.rooms.length} rooms (catalog ${cat.version})`);

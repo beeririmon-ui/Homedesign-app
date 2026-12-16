@@ -13,7 +13,7 @@ import type { TourGrade } from './grade';
 import { FX, MASK_PER_M, TourGL, layer, restDisplay, type Display, type LayerDraw, type Px } from './gl';
 import { metrics, type EffectStat } from './metrics';
 import { pushGeometry } from './push';
-import { openWith, remember as rememberChoices, type Choices } from './choices';
+import { keepChoices, keptChoices, memKey, openWith, remember as rememberChoices, type Choices } from './choices';
 import {
   NORDIC,
   ROOMS,
@@ -121,7 +121,8 @@ export class TourEngine {
   /** what the display adds over the composition; an effect sets it and puts it back */
   d: Display;
   house: HouseId = WM;
-  private sel: Record<string, number> = Object.fromEntries(tour.slots.map((s) => [s.id, 1]));
+  /** MOCK33 (FB97.4): the frame opens on the visitor's kept choices (this visit, or one before it: storage) */
+  private sel: Record<string, number> = openWith(keptChoices().get(memKey(tour)), tour.slots);
   /** MOCK14: the slots whose choice the visitor changed in the frame shown (only those go to the room's memory) */
   private touched = new Set<string>();
   /** the choice of every slot of the frame shown (1-based); a new value marks the slots it changes as chosen here */
@@ -131,6 +132,8 @@ export class TourEngine {
   set selection(v: Record<string, number>) {
     for (const k of Object.keys(v)) if (v[k] !== this.sel[k]) this.touched.add(k);
     this.sel = v;
+    // MOCK33 (FB97.4): every choice is kept at once (a reload, a product's page and back, another room and back)
+    this.remember();
   }
   /** the slots whose product is in the room now */
   visible = new Set<string>();
@@ -315,15 +318,19 @@ export class TourEngine {
    * opens on its defaults). MOCK14 (tour/choices.ts): by slot and option id, and a frame records only what the visitor
    * chose in it, so a choice the other frame could not show (a half wheel there) is still the first frame's on return.
    */
-  private chosen = new Map<string, Choices>();
+  // MOCK33 (FB97.4, "הבחירות בגלגל נשמרות"): every room's choices are kept, per style (a room's frames share them, as
+  // before), for the whole visit and the next one: no room forgets, and they are in storage (tour/choices.ts keep)
+  private chosen: Map<string, Choices> = keptChoices();
   private remember(): void {
-    const g = tour.group ?? tour.room;
-    this.chosen.set(g, rememberChoices(this.chosen.get(g) ?? new Map<string, string>(), tour.slots, this.selection, this.touched));
+    const g = memKey(tour);
+    if (!this.chosen) return;
+    this.chosen.set(g, rememberChoices(this.chosen.get(g) ?? new Map<string, string>(), tour.slots, this.sel, this.touched));
+    keepChoices(this.chosen);
   }
   /** MOCK12: the selection a frame opens with (the frame shown: its own) */
   selectionFor(r: TourData): Record<string, number> {
     if (r === tour) return this.selection;
-    return openWith(this.chosen.get(r.group ?? r.room), r.slots);
+    return openWith(this.chosen.get(memKey(r)), r.slots);
   }
   /** MOCK4: the textures of room `r` on the GPU: its base, every slot's option (the selection's, in the room shown;
    *  MOCK12: in another frame of it, the choice it opens with), and its lights */
@@ -377,7 +384,6 @@ export class TourEngine {
     const camA = { ...this.cam };
     // MOCK12: the choices of the room the visitor is in go with them to its other frame; another room forgets them
     this.remember();
-    for (const g of [...this.chosen.keys()]) if (g !== (next.group ?? next.room)) this.chosen.delete(g);
     const nextSel = this.selectionFor(next);
     await this.loadRoom(next, 0);
     if (this.destroyed) return;
@@ -694,6 +700,17 @@ export class TourEngine {
    *  composition's own (a phone's 1280) */
   get sourceWidth(): number {
     return this.plateKey() ? tour.zoom_plate!.width : this.gl.width;
+  }
+  /**
+   * MOCK33 (FB96): the source px across the canvas a close-up of `slotId` draws its product from: the plate's where the
+   * slot is on it at its option now and cannot change under the camera (one option, no wheel), else the composition's
+   * own (a phone's 1280): a wheel's other options are holes in the plate, and the close-up is never deeper than them
+   */
+  sourceFor(slotId: string): number {
+    const z = tour.zoom_plate;
+    const s = tour.slots.find((x) => x.id === slotId);
+    if (this.plateKey() && z && s && s.options.length <= 1 && z.slots[slotId] === this.selection[slotId]) return z.width;
+    return this.gl.width;
   }
   /** the tests and the evidence: the plate's state now */
   zoomTileInfo(): { has: boolean; loaded: boolean; on: number; holes: number } {

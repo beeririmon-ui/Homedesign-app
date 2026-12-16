@@ -88,6 +88,7 @@ import {
 } from './route';
 import { RouteBanner } from './RouteBanner';
 import { leaveTour, selectionBack, takeTicket } from './back';
+import { AddToCart, BuyLook, lookOf } from './buy';
 import { addressAt, heldPlace, keepPlace, placeOf, type Place } from './place';
 import { firstLoad, memoryState, path as address, replacePath } from '../router';
 import { productHref } from '../pdp/options';
@@ -427,12 +428,15 @@ function wheelHouse(s: TourSlot, leave?: Leave): House {
                 </li>
               ))}
             </ul>
+            <AddToCart frame={tour.room} s={s} o={o} />
           </div>
         );
       return (
         <p class="specs tour-info" key={pos}>
           {o.price_agorot && o.available ? <Price agorot={o.price_agorot} provisional={o.price_provisional} /> : <span data-unpriced="">{priceHe(s, o)}</span>}
           {o.contents_he ? <span class="tour-contents">{o.contents_he}</span> : null}
+          {/* MOCK33 (FB97.5): the same "הוספה לסל" in every scene */}
+          <AddToCart frame={tour.room} s={s} o={o} />
           {page ? (
             <a href={page} onClick={() => leave?.(pos, o.product_id)}>
               לעמוד המוצר
@@ -619,6 +623,8 @@ export function TourPage() {
    *  canvas shows the style's own frame of the room (the tour style's, or a style's live room) */
   const [gateG, setGateGState] = useState<GateId | null>(null);
   const [stylesOpen, setStylesOpen] = useState(false);
+  /** MOCK33 (FB97.3): the "קנה את כל המראה" sheet */
+  const [lookOpen, setLookOpen] = useState(false);
   type Pane = { style: string | null; frame: number; group: GateId | null };
   const [panes, setPanes] = useState<[Pane, Pane]>([
     { style: null, frame: 0, group: null },
@@ -1087,7 +1093,7 @@ export function TourPage() {
       if (back && ticket) {
         e.selection = selectionBack(tour.slots, ticket.sel);
         setSel({ ...e.selection });
-      }
+      } else setSel({ ...e.selection });
       const way = live.current.cfg.way;
       const skip = live.current.cfg.skip || !!back || !!was;
       // FB80: a page that opens in a room (a shared link, a reload, ?skip=1) opens it with the glow, from the empty room;
@@ -1098,6 +1104,11 @@ export function TourPage() {
       e.d.doorAmt = 0;
       e.doorCu = DOOR_CU;
       await e.start();
+      // MOCK33 (FB97.2): back from a product's page, the room rests where the visitor left it (a phone's pan)
+      if (back && ticket?.view) {
+        e.rest = clampCam({ ...e.rest, cu: ticket.view.cu, cv: ticket.view.cv }, e.vp, tour.aspect);
+        e.cam = { ...e.rest };
+      }
       place();
       e.render();
       setReady(true);
@@ -2483,7 +2494,9 @@ export function TourPage() {
     beat(async (e) => {
       if (z > 1) void e.loadPlate(0);
       stage.current?.classList.add('moving');
-      const to = z <= 1 ? e.rest : clampCam({ cu: at?.u ?? e.cam.cu, cv: at?.v ?? e.cam.cv, z }, e.vp, tour.aspect);
+      // MOCK33 (FB96): the free zoom too stops where the pixels do (the frame's plate, else the composition's)
+      const deep = e.rest.z * Math.max(1, sharpCap(e.sourceWidth, coverSize(e.vp, tour.aspect).fw, e.rest.z, phoneScreen() ? SHARP_MIN.phone : SHARP_MIN.desk));
+      const to = z <= 1 ? e.rest : clampCam({ cu: at?.u ?? e.cam.cu, cv: at?.v ?? e.cam.cv, z: Math.min(z, deep) }, e.vp, tour.aspect);
       // the marks are placed again when the camera lands (onCamera), and come back there
       await e.moveCam(z <= 1 ? 'zoom-back' : 'zoom', to, ZOOM.ms);
       stage.current?.classList.remove('moving');
@@ -2514,7 +2527,8 @@ export function TourPage() {
       if (window.__hdTourState) window.__hdTourState.area = a.id;
     });
   /** the sharpness switch (temporary): while the picture rests zoomed, the canvas is drawn at the screen's own pixels */
-  const sharpen = (e: TourEngine) => e.setDprCap(live.current.cfg.sharp && e.zoomed ? 3 : 2);
+  // MOCK33 (FB96): on by default: a phone of DPR 3 drew the zoom at 2 and stretched it, a second blur over the first
+  const sharpen = (e: TourEngine) => e.setDprCap(e.cam.z > e.rest.z * 1.001 ? 3 : 2);
 
   // ---------- the close-up and the wheel ----------
   const opener = useRef<HTMLElement | null>(null);
@@ -2526,7 +2540,25 @@ export function TourPage() {
    * height) got the rest camera — no close-up at all. Now a close-up always comes in at least CLOSE_MIN: the whole
    * product where it fits, else its detail at its mark (the shade, the fabric). The rights rule holds as before (`clear`).
    */
+  /**
+   * MOCK33 (FB96, "שהזומין לא יהיה כזה עמוק... שהמוצר יראה טוב"): the close-up goes no deeper than the pixels its product
+   * is drawn from (engine.sourceFor: the plate's 2720, or the composition's on a wheel), at SHARP_MIN source px a CSS px:
+   * a gentler close-up that frames the product, centred in what the wheel leaves free, never a magnified blur
+   */
   function closeCam(e: TourEngine, s: TourSlot): Cam {
+    const cam = closeCamDeep(e, s);
+    const { fw, fh } = coverSize(e.vp, tour.aspect);
+    const cap = e.rest.z * Math.max(1, sharpCap(e.sourceFor(s.id), fw, e.rest.z, phoneScreen() ? SHARP_MIN.phone : SHARP_MIN.desk));
+    if (cam.z <= cap * 1.0001) return cam;
+    const b = optionOf(s, e.selection).box;
+    const reserve = closeReserve(live.current.lay, e.vp.h, !whole(), tall());
+    const rails = live.current.lay === 'rails' && whole();
+    const at: [number, number] = (b[1] - b[0]) * fw * cap <= e.vp.w ? [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2] : (s.anchors[0] ?? [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2]);
+    let c = clampCam({ cu: at[0], cv: at[1] + (e.vp.h * reserve) / 2 / (fh * cap), z: cap }, e.vp, tour.aspect);
+    if (rails) c = overArc(c, b, e.vp, tour.aspect);
+    return clear(e, c, b, at) ?? { ...e.rest };
+  }
+  function closeCamDeep(e: TourEngine, s: TourSlot): Cam {
     // MOCK4: a product shown at ×1 only (its rights) opens its card where it is: the camera stays at the rest
     if (s.closeup === false) return { ...e.rest };
     const b = optionOf(s, e.selection).box;
@@ -3223,6 +3255,8 @@ export function TourPage() {
   }
 
   const inRoom = phase === 'room';
+  /** MOCK33 (FB97.3): how many products of the frame on screen the look would add (the for-sale ones) */
+  const lookN = inRoom ? lookOf(tour.room, tour.slots, sel).lines.filter((l) => 'items' in l).length : 0;
   /** MOCK27 (FB79): the frame's zoom areas (its tour file's, as this build shows the frame) */
   const areas = zoomAreas(tour);
   const wm = house === WM;
@@ -3477,23 +3511,6 @@ export function TourPage() {
                 <span class="tour-peek-name" />
               </span>
             </div>
-            {/* MOCK27 (FB79, the zoom rule): the frame's areas of small products, a chip each that zooms the room to them;
-                zoomed, one chip back to the whole room (web/src/tour/zoom-areas.ts) */}
-            {inRoom && wm && gateG === null && !open && areas.length ? (
-              <div class="tour-areas" role="group" aria-label="תקריב לאזור בחדר" data-on={busy ? undefined : ''}>
-                {zoomed ? (
-                  <button type="button" class="tour-area" data-area="all" disabled={busy} onClick={() => void zoomTo(1)}>
-                    כל החדר
-                  </button>
-                ) : (
-                  areas.map((a) => (
-                    <button key={`${room}:${a.id}`} type="button" class="tour-area" data-area={a.id} disabled={busy} onClick={() => void zoomArea(a)}>
-                      {a.label_he}
-                    </button>
-                  ))
-                )}
-              </div>
-            ) : null}
             {/* MOCK4: the door (DOOR2: the arrival's first frame, the page's first paint) and the arrival's walk over
                 the canvas; the rest on HC for reduced motion; the names on the doors at that rest (ARR-M1) */}
             <picture>
@@ -3693,7 +3710,33 @@ export function TourPage() {
               >
                 <IconZoom out={zoomed} />
               </button>
+              {/* MOCK33 (FB97.3): the frame's whole look, at the options its wheels are on, into the cart */}
+              {inRoom && wm && gateG === null && lookN > 0 ? (
+                <button type="button" class="tour-look" data-n={lookN} disabled={busy || !!open} onClick={() => setLookOpen(true)}>
+                  קנה את כל המראה
+                </button>
+              ) : null}
+              {lookOpen ? <BuyLook frame={tour.room} slots={tour.slots} selection={engine.current?.selection ?? sel} onClose={() => setLookOpen(false)} /> : null}
             </div>
+            {/* MOCK27 (FB79, the zoom rule): the frame's areas of small products, a chip each that zooms the room to them;
+                zoomed, one chip back to the whole room (web/src/tour/zoom-areas.ts). MOCK33 (FB97.6, FB88): under the
+                picture, in the band, never over it */}
+            {inRoom && wm && gateG === null && !open && areas.length ? (
+              <div class="tour-areas" role="group" aria-label="תקריב לאזור בחדר" data-on={busy ? undefined : ''}>
+                {zoomed ? (
+                  <button type="button" class="tour-area" data-area="all" disabled={busy} onClick={() => void zoomTo(1)}>
+                    כל החדר
+                  </button>
+                ) : (
+                  areas.map((a) => (
+                    <button key={`${room}:${a.id}`} type="button" class="tour-area" data-area={a.id} disabled={busy} onClick={() => void zoomArea(a)}>
+                      {a.label_he}
+                    </button>
+                  ))
+                )}
+              </div>
+            ) : null}
+
             <div class="tour-cell">
               {/* the role is said outright: a list without markers loses it in Safari's screen reader */}
               {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
@@ -4083,7 +4126,13 @@ export function TourPage() {
           {open && Wheel ? (
             <Wheel
               house={wheelHouse(open.slot, (pos, pid) =>
-                leaveTour({ room: tour.room, sel: { ...(engine.current?.selection ?? sel), [open.slot.id]: pos }, slot: open.slot.id, product: pid }),
+                leaveTour({
+                  room: tour.room,
+                  sel: { ...(engine.current?.selection ?? sel), [open.slot.id]: pos },
+                  slot: open.slot.id,
+                  product: pid,
+                  ...(engine.current ? { view: { cu: engine.current.rest.cu, cv: engine.current.rest.cv } } : {}),
+                }),
               )}
               slot={wheelSlot(open.slot)}
               roomId={tour.room}

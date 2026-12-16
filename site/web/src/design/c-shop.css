@@ -1,0 +1,596 @@
+/* MOCK33 (2026-12-15, FB97): the shop inside the tour and the product page, in direction C's tokens (c.css):
+   the night round the picture, the light serif for names, the sans for labels and numbers, brass for the one accent.
+   - FB97.5: the header's bag with its count, and the cart drawer (components/CartDrawer.tsx), the same everywhere;
+   - FB97.3: "קנה את כל המראה" under the picture and its sheet (tour/buy.tsx); the close-up's "הוספה לסל";
+   - FB97.6 / FB88: nothing over the picture: the zoom chips in the band under it, the edge-swipe sign a sliver at the
+     very edge, with no room name on the picture;
+   - FB97.2: the product page, richer and calmer (large pictures, the hierarchy, swatches, a sticky cart bar).
+   Imported first by c.css, so everything is scoped by html[data-design='c'] like the rest of it. */
+
+/* ---------- the bag ---------- */
+html[data-design='c'] .nav a.cart-bag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 8px;
+  position: relative;
+}
+html[data-design='c'] .cart-bag svg {
+  width: 22px;
+  height: 22px;
+}
+html[data-design='c'] .cart-bag .cart-word {
+  font: 500 13px / 1 var(--f-text);
+}
+html[data-design='c'] .cart-bag .cart-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  background: rgba(241, 236, 228, 0.14);
+  color: var(--dz-light);
+  font: 600 12px / 1 var(--f-text);
+}
+html[data-design='c'] .cart-bag .cart-count:not([data-n='0']) {
+  background: var(--dz-brass);
+  color: var(--dz-night);
+}
+
+/* ---------- the drawer ---------- */
+html[data-design='c'] .cart-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s linear 320ms;
+}
+html[data-design='c'] .cart-drawer[data-open] {
+  pointer-events: auto;
+  visibility: visible;
+  transition: none;
+}
+html[data-design='c'] .cd-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 9, 8, 0.55);
+  opacity: 0;
+  transition: opacity 320ms var(--dz-ease);
+}
+html[data-design='c'] .cart-drawer[data-open] .cd-veil {
+  opacity: 1;
+}
+html[data-design='c'] .cd-panel {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  background: var(--dz-night-2);
+  color: var(--dz-light);
+  box-shadow: -1px 0 0 var(--dz-hair);
+  transform: translateX(-100%);
+  transition: transform 320ms var(--dz-ease);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+html[data-design='c'] .cart-drawer[data-open] .cd-panel {
+  transform: none;
+}
+html[data-design='c'] .cd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--dz-hair);
+}
+html[data-design='c'] .cd-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font: 300 26px / 1.1 var(--dz-serif);
+}
+html[data-design='c'] .cd-head h2 svg {
+  width: 22px;
+  height: 22px;
+  color: var(--dz-brass);
+}
+html[data-design='c'] .cd-n {
+  font: 500 13px / 1 var(--f-text);
+  color: var(--dz-light-2);
+}
+html[data-design='c'] .cd-close,
+html[data-design='c'] .bl-close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  box-shadow: inset 0 0 0 1px rgba(241, 236, 228, 0.4);
+  color: var(--dz-light);
+  cursor: pointer;
+}
+html[data-design='c'] .cd-empty,
+html[data-design='c'] .cd-error {
+  padding: 24px 20px;
+  margin: 0;
+  color: var(--dz-light-2);
+  font: 400 15px / 1.6 var(--f-text);
+}
+html[data-design='c'] .cd-lines {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 8px 20px;
+  list-style: none;
+}
+html[data-design='c'] .cd-line {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--dz-hair);
+}
+html[data-design='c'] :is(.cd-thumb, .bl-thumb, .cart-line .line-thumb.sheet) {
+  display: block;
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  background-color: #efe9df;
+  background-repeat: no-repeat;
+  object-fit: cover;
+}
+html[data-design='c'] .cd-body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+html[data-design='c'] .cd-name {
+  color: var(--dz-light);
+  font: 400 16px / 1.35 var(--dz-serif);
+  text-decoration: none;
+}
+html[data-design='c'] .cd-opt {
+  color: var(--dz-light-2);
+  font: 400 13px / 1.4 var(--f-text);
+}
+html[data-design='c'] .cd-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+html[data-design='c'] .cd-qty {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(241, 236, 228, 0.3);
+}
+html[data-design='c'] .cd-qty button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+  color: var(--dz-light);
+  font: 500 18px / 1 var(--f-text);
+  cursor: pointer;
+}
+html[data-design='c'] .cd-qty button:disabled {
+  opacity: 0.35;
+}
+html[data-design='c'] .cd-qty output {
+  min-width: 22px;
+  text-align: center;
+  font: 600 14px / 1 var(--f-text);
+}
+html[data-design='c'] .cd-remove {
+  border: 0;
+  background: none;
+  color: var(--dz-light-2);
+  font: 400 13px / 1 var(--f-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  min-height: 36px;
+}
+html[data-design='c'] .cd-total {
+  margin-inline-start: auto;
+  font: 600 15px / 1 var(--f-text);
+}
+html[data-design='c'] .cd-foot {
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--dz-hair);
+  display: grid;
+  gap: 10px;
+}
+html[data-design='c'] .cd-foot dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  margin: 0;
+  font: 400 15px / 1.4 var(--f-text);
+}
+html[data-design='c'] .cd-foot dt {
+  color: var(--dz-light-2);
+}
+html[data-design='c'] .cd-foot dd {
+  margin: 0;
+  text-align: end;
+  font-weight: 600;
+}
+html[data-design='c'] .cd-note {
+  margin: 0;
+  color: var(--dz-light-2);
+  font: 400 12px / 1.5 var(--f-text);
+}
+html[data-design='c'] :is(.cd-pay, .bl-go) {
+  min-height: 52px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--dz-light);
+  color: var(--dz-night);
+  font: 600 16px / 1 var(--f-text);
+  cursor: pointer;
+}
+html[data-design='c'] .cd-full {
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  box-shadow: inset 0 0 0 1px rgba(241, 236, 228, 0.35);
+  color: var(--dz-light);
+  font: 500 14px / 1 var(--f-text);
+  cursor: pointer;
+}
+
+/* ---------- the tour: "הוספה לסל" in the close-up, "קנה את כל המראה" under the picture ---------- */
+html[data-design='c'] .tour-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--dz-brass);
+  color: var(--dz-night);
+  font: 600 14px / 1 var(--f-text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+html[data-design='c'] .tour-add[data-closed] {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--dz-hair);
+  color: var(--dz-light-2);
+}
+html[data-design='c'] .tour-add:disabled {
+  opacity: 0.6;
+}
+html[data-design='c'] .picker .tour-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+html[data-design='c'] .tour-look {
+  flex: none;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--dz-brass);
+  color: var(--dz-brass);
+  font: 600 13px / 1 var(--f-text);
+  white-space: nowrap;
+  cursor: pointer;
+}
+html[data-design='c'] .tour:not([data-phase='room']) .tour-look {
+  visibility: hidden;
+}
+
+/* the zoom chips: in the band under the picture (FB88, FB97.6), a quiet row the finger scrolls */
+html[data-design='c'] .tour-bot .tour-areas {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+  margin-inline: 8px;
+  gap: 6px;
+  align-items: center;
+}
+html[data-design='c'] .tour-bot .tour-area {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(241, 236, 228, 0.08);
+  box-shadow: inset 0 0 0 1px var(--dz-hair);
+  color: var(--dz-light);
+  font: 500 13px / 1 var(--f-text);
+}
+html[data-design='c'] .tour-bot .tour-area[data-area='all'] {
+  box-shadow: inset 0 0 0 1px var(--dz-brass);
+  color: var(--dz-brass);
+}
+/* a wide screen: the band's row is the grid's (display: contents); the chips sit under the picture at its start */
+@media (min-aspect-ratio: 11/10) and (min-height: 501px) {
+  html[data-design='c'] .tour-bot .tour-areas {
+    grid-area: top;
+    align-self: center;
+    justify-self: start;
+    margin-inline: 0;
+  }
+  html[data-design='c'] .tour-look {
+    grid-area: count;
+    justify-self: start;
+    align-self: center;
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  html[data-design='c'] .tour-row .tour-count {
+    flex: none;
+    font-size: 12px;
+  }
+  html[data-design='c'] .tour[data-frame='whole'] .picker {
+    grid-template: 'head' var(--wy) 'win' var(--wh) 'arc' minmax(0, 1fr) 'name' auto 'info' auto 'go' auto / 100%;
+  }
+  html[data-design='c'] .tour[data-frame='whole'] .picker .tour-info {
+    justify-content: center;
+    padding: 6px var(--s-4) 10px;
+  }
+}
+
+/* the edge swipe's sign (FB87, FB97.6): a sliver at the very edge of the picture, its arrow only, and gone when the
+   finger lets go; never a room name across the picture */
+html[data-design='c'] .tour-peek {
+  left: 0;
+  top: 50%;
+  gap: 0;
+  padding: 18px 4px;
+  border: 0;
+  border-radius: 0 999px 999px 0;
+  background: rgba(18, 17, 15, 0.5);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-design='c'] .tour-peek[data-dir='prev'] {
+  left: auto;
+  right: 0;
+  border-radius: 999px 0 0 999px;
+}
+html[data-design='c'] .tour-peek-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+html[data-design='c'] .tour-peek-arrow {
+  width: 22px;
+  height: 22px;
+  border: 0;
+}
+
+/* ---------- "קנה את כל המראה": the sheet ---------- */
+html[data-design='c'] .buy-look {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+}
+html[data-design='c'] .bl-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 9, 8, 0.6);
+}
+html[data-design='c'] .bl-panel {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: 86svh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px 18px 0 0;
+  background: var(--dz-night-2);
+  color: var(--dz-light);
+  padding: 18px 20px calc(18px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -1px 0 var(--dz-hair);
+}
+@media (min-width: 700px) {
+  html[data-design='c'] .buy-look {
+    align-items: center;
+  }
+  html[data-design='c'] .bl-panel {
+    border-radius: 18px;
+  }
+}
+html[data-design='c'] .bl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+html[data-design='c'] .bl-head h2 {
+  margin: 0;
+  font: 300 28px / 1.1 var(--dz-serif);
+}
+html[data-design='c'] .bl-sub {
+  margin: 4px 0 10px;
+  color: var(--dz-light-2);
+  font: 400 13px / 1.5 var(--f-text);
+}
+html[data-design='c'] .bl-lines {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html[data-design='c'] .bl-lines li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--dz-hair);
+}
+html[data-design='c'] .bl-lines .bl-thumb {
+  width: 56px;
+  height: 56px;
+}
+html[data-design='c'] .bl-name {
+  font: 400 15px / 1.35 var(--dz-serif);
+}
+html[data-design='c'] .bl-price {
+  font: 600 14px / 1 var(--f-text);
+}
+html[data-design='c'] .bl-left {
+  margin: 10px 0 0;
+  color: var(--dz-light-2);
+  font: 400 12px / 1.5 var(--f-text);
+}
+html[data-design='c'] .bl-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+}
+html[data-design='c'] .bl-total {
+  display: grid;
+  gap: 2px;
+  font: 600 22px / 1 var(--f-text);
+}
+html[data-design='c'] .bl-total small {
+  color: var(--dz-light-2);
+  font: 500 12px / 1 var(--f-text);
+}
+html[data-design='c'] .bl-go {
+  flex: 1;
+  max-width: 260px;
+}
+html[data-design='c'] .bl-closed {
+  color: var(--dz-light-2);
+  font: 500 14px / 1.4 var(--f-text);
+}
+
+/* ---------- the product page (FB97.2): premium, calm, Hebrew first ---------- */
+html[data-design='c'] .product {
+  gap: clamp(20px, 4vw, 56px);
+}
+html[data-design='c'] .product-media .gallery-slide {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #efe9df;
+}
+html[data-design='c'] .product-media .gallery-slide .sheet-pic,
+html[data-design='c'] .product-media .gallery-slide img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+html[data-design='c'] .product-media .gallery-slide[data-kind='room'] .sheet-pic,
+html[data-design='c'] .product-media .gallery-slide[data-kind='studio'] .sheet-pic {
+  aspect-ratio: 1 / 1;
+}
+html[data-design='c'] .product-info h1 {
+  margin: 4px 0 8px;
+  font: 300 clamp(30px, 7vw, 44px) / 1.12 var(--dz-serif);
+  letter-spacing: 0;
+}
+html[data-design='c'] .product-info .run-head {
+  color: var(--ink-2);
+  font: 500 12px / 1 var(--f-text);
+  letter-spacing: 0.14em;
+}
+html[data-design='c'] .product-info .price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  padding: 12px 0 16px;
+  border-bottom: 1px solid rgba(23, 21, 15, 0.12);
+}
+html[data-design='c'] .product-info .price-big {
+  font: 500 28px / 1 var(--f-text);
+}
+html[data-design='c'] .product-info .lede {
+  font: 400 16px / 1.7 var(--f-text);
+  color: var(--ink);
+}
+html[data-design='c'] .product-info .specs-list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px 18px;
+  padding: 16px 0;
+  border-block: 1px solid rgba(23, 21, 15, 0.12);
+  font: 400 15px / 1.5 var(--f-text);
+}
+html[data-design='c'] .product-info .specs-list dt {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+html[data-design='c'] .product-info .specs-list dd {
+  margin: 0;
+}
+html[data-design='c'] .pdp-service {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+html[data-design='c'] .pdp-service li {
+  display: grid;
+  gap: 2px;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--dz-brass);
+  font: 400 14px / 1.55 var(--f-text);
+  color: var(--ink-2);
+}
+html[data-design='c'] .pdp-service b {
+  color: var(--ink);
+  font: 600 15px / 1.4 var(--f-text);
+}
+html[data-design='c'] .product-info .buy-row .btn-primary {
+  min-height: 52px;
+  padding-inline: 28px;
+  font: 600 16px / 1 var(--f-text);
+}
+/* the phone: the cart bar is always there, under the thumb (the page's own row stays for the wide screen) */
+@media (max-width: 700px) {
+  html[data-design='c'] .buy-bar,
+  html[data-design='c'] .buy-bar[hidden] {
+    display: flex;
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 0 calc(-1 * var(--s-4, 16px));
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: rgba(243, 239, 232, 0.96);
+    box-shadow: 0 -1px 0 rgba(23, 21, 15, 0.12);
+  }
+  html[data-design='c'] .buy-bar .btn-primary {
+    flex: 1;
+    min-height: 50px;
+    font: 600 16px / 1 var(--f-text);
+  }
+  html[data-design='c'] .product-info .buy-row .btn-primary {
+    display: none;
+  }
+}

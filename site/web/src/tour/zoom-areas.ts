@@ -30,7 +30,9 @@ export const AREA_ZCLOSE = 3.5;
  * pixel — 1 on a desktop, 0.75 on a phone's 3× screen. An area that cannot come closer than that is shown wider (less
  * zoom), never magnified past it; AREA_ZFLOOR is the least a chip zooms (on a very wide screen it may be a little past).
  */
-export const SHARP_MIN = { desk: 1, phone: 0.75 } as const;
+// MOCK33 (FB96, "הכל מתכאב והמוצר נהיה לא ברור"): a phone too keeps at least 1 source px a CSS px (at DPR 3 that is a
+// source px over three device px at most: soft is the limit, never past it); 0.75 was too deep on the owner's phone
+export const SHARP_MIN = { desk: 1, phone: 1 } as const;
 export const AREA_ZFLOOR = 1.1;
 /** the deepest zoom over the rest camera that keeps `min` source px per CSS px: `srcW` source px across the canvas,
  *  `fw` CSS px across it at camera zoom 1, the rest camera at `restZ` */

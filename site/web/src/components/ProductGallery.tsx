@@ -10,7 +10,7 @@ import { prefersReducedMotion } from '../motion';
 
 export type GalleryImage = {
   /** MOCK13: `studio`, the product's studio picture (the preview's product page: never a crop of the room) */
-  kind: 'render' | 'supplier' | 'studio';
+  kind: 'render' | 'supplier' | 'studio' | 'room';
   /** MOCK13: a picture on a sheet ([x, y, w, h] of a sheet [w, h]): drawn as its place on the sheet */
   sprite?: { at: number[]; sheet: number[] };
   src: string;
@@ -112,7 +112,7 @@ export function ProductGallery({ images, id }: { images: GalleryImage[]; id: str
       </div>
       {/* the note under the picture in view: the render says it is a render (FR-I); the alt text says it too */}
       <p class="gallery-caption" data-kind={images[index]?.kind}>
-        {images[index]?.kind === 'render' ? <span class="badge badge-temp">הדמיה</span> : null}
+        {images[index]?.kind === 'render' || images[index]?.kind === 'room' ? <span class="badge badge-temp">הדמיה</span> : null}
         <span>{images[index]?.caption}</span>
       </p>
       {n > 1 ? (

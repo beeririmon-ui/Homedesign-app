@@ -469,19 +469,23 @@ void main() {
   {
     // MOCK33 (FB96): where the products are (the mask, widened by three of its texels: their contact shadows and edges
     // stay with them), nothing is softened or dimmed; the room around them takes the focus's blur
-    vec2 mt = 3.0 / vec2(textureSize(uMask, 0));
+    // a soft mean of the mask over five by five of its texels (1.5 apart), never its hard steps: the product's edge
+    // holds its sharpness, and the change to the soft room runs over a few pixels round it, no cut-out ring
+    vec2 mt = 1.5 / vec2(textureSize(uMask, 0));
     float pm = 0.0;
-    for (int i = -1; i <= 1; i++)
-      for (int j = -1; j <= 1; j++) pm = max(pm, texture(uMask, st + vec2(float(i), float(j)) * mt).r);
-    keep = smoothstep(0.04, 0.5, pm);
-    if (uFocus.x > 0.0) c = mix(c, textureLod(uA, st, uFocus.y).rgb, uFocus.x * (1.0 - keep));
+    for (int i = -2; i <= 2; i++)
+      for (int j = -2; j <= 2; j++) pm += texture(uMask, st + vec2(float(i), float(j)) * mt).r;
+    pm /= 25.0;
+    float sharp = smoothstep(0.08, 0.55, pm);
+    keep = smoothstep(0.0, 0.8, pm);
+    if (uFocus.x > 0.0) c = mix(c, textureLod(uA, st, uFocus.y).rgb, uFocus.x * (1.0 - sharp));
   }
 #endif
   if (uVig > 0.0) {
     vec2 q = max(vec2(uVigBox.x - uv.x, uVigBox.z - uv.y), vec2(uv.x - uVigBox.y, uv.y - uVigBox.w));
     c *= 1.0 - uVig * (1.0 - keep) * smoothstep(0.0, 0.22, length(max(q, 0.0)));
   }
-  if (uEv != 0.0) c *= exp2(uEv * (1.0 - 0.9 * keep));
+  if (uEv != 0.0) c *= exp2(uEv * (1.0 - 0.7 * keep));
 #ifdef DOOR
   if (uDoorR.y > 0.0) {
     // the door (temporary, in code): a plaster wall with a rounded portal, a walnut line round it, the jamb's shade

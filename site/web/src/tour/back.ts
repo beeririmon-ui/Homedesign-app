@@ -16,6 +16,8 @@ export type TourTicket = {
   slot: string;
   /** the product page it went to (its public id), or null (a "coming soon" page) */
   product: string | null;
+  /** MOCK33 (FB97.2, "חזרה לחדר" to the exact view): where the room rested on the screen (its pan), canvas UV */
+  view?: { cu: number; cv: number };
 };
 const KEY = 'hd-tour-back';
 let held: TourTicket | null = null;
@@ -28,7 +30,9 @@ export function asTicket(x: unknown): TourTicket | null {
   if (!t.sel || typeof t.sel !== 'object') return null;
   const sel: Record<string, number> = {};
   for (const [k, v] of Object.entries(t.sel as Record<string, unknown>)) if (typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 64) sel[k] = v;
-  return { room: t.room, sel, slot: t.slot, product: typeof t.product === 'string' ? t.product : null };
+  const v = t.view as { cu?: unknown; cv?: unknown } | undefined;
+  const view = v && typeof v.cu === 'number' && typeof v.cv === 'number' && v.cu >= 0 && v.cu <= 1 && v.cv >= 0 && v.cv <= 1 ? { cu: v.cu, cv: v.cv } : undefined;
+  return { room: t.room, sel, slot: t.slot, product: typeof t.product === 'string' ? t.product : null, ...(view ? { view } : {}) };
 }
 
 /** the tour leaves for a product's page */

@@ -9,6 +9,8 @@ export const cart = signal<Cart | null>(null);
 export const cartBusy = signal(false);
 export const cartError = signal<string | null>(null);
 export const cartCount = computed(() => cart.value?.count ?? 0);
+/** MOCK33 (FB97.5): the cart drawer (components/CartDrawer.tsx), the same in every scene of the tour and on a product's page */
+export const cartOpen = signal(false);
 /**
  * S21, QA ת63: whether this document knows its cart yet. Since S19 (ת55) the cart and the checkout are always a full
  * page load, so every entry starts without the cart and the saved one is fetched again.

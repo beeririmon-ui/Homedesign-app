@@ -1,6 +1,8 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
-import { cartCount, cartStatus } from '../state/cart';
+import { cartCount, cartOpen, cartStatus } from '../state/cart';
+import { CartDrawer } from './CartDrawer';
+import { IconBag } from './Icons';
 import { SHARE } from '../share';
 import { announcement } from '../state/ui';
 import type { Route } from '../router';
@@ -13,6 +15,8 @@ import { Wordmark } from '../design/Wordmark';
  * chose — not to the room tool's Nordic house (/rooms/living-room/), which changed the style under them.
  */
 const TOUR = typeof __TOUR__ !== 'undefined' && __TOUR__;
+/** MOCK33 (FB97.5): the pages whose bag opens the cart drawer (the tour, a product's page) */
+const DRAWER = new Set<string>(['tour', 'product']);
 
 export function Layout({ route, children }: { route: Route; children: ComponentChildren }) {
   const first = useRef(true);
@@ -55,25 +59,35 @@ export function Layout({ route, children }: { route: Route; children: ComponentC
             {SHARE ? null : (
               <a
                 href="/cart/"
+                class="cart-bag"
                 aria-current={route.name === 'cart' ? 'page' : undefined}
                 aria-label={known ? `סל הקניות, ${count} פריטים` : 'סל הקניות'}
                 aria-busy={cartStatus.value === 'loading' ? 'true' : undefined}
+                aria-haspopup={DRAWER.has(route.name) ? 'dialog' : undefined}
+                onClick={(e) => {
+                  // MOCK33 (FB97.5): in the tour and on a product's page the bag opens the drawer, the visitor stays put
+                  if (!DRAWER.has(route.name) || e.metaKey || e.ctrlKey) return;
+                  e.preventDefault();
+                  cartOpen.value = true;
+                }}
               >
+                <IconBag />
+                <span class="cart-word" aria-hidden="true">
+                  סל
+                </span>
                 {known ? (
-                  <span aria-hidden="true">
-                    סל (<span class="cart-count num">{count}</span>)
+                  <span class="cart-count num" aria-hidden="true" data-n={count}>
+                    {count}
                   </span>
                 ) : (
-                  <span aria-hidden="true">
-                    סל
-                    <span class="cart-count-slot" />
-                  </span>
+                  <span class="cart-count-slot" aria-hidden="true" />
                 )}
               </a>
             )}
           </nav>
         </div>
       </header>
+      {SHARE ? null : <CartDrawer />}
       <main id="main" tabIndex={-1}>
         {children}
       </main>

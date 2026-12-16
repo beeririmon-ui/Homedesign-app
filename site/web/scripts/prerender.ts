@@ -2,7 +2,7 @@
  * Writes a static, crawlable HTML page per public route into web/dist (then the client hydrates it).
  * Routes: home, built rooms, every shown product, legal pages, cart/checkout shells, the order shell and 404.
  */
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { cardRedirects, shopPath } from '@hd/shared/product-url';
@@ -25,12 +25,16 @@ const redirects = cardRedirects(
   (JSON.parse(readFileSync(resolve(here, '../../.generated/catalog.full.json'), 'utf8')) as { products: { id: string; card_id?: string }[] }).products,
   { public: process.env.HD_PUBLIC === '1' },
 );
+const extraFile = resolve(here, '../../.generated/catalog.extra.public.json');
+const extraIds = existsSync(extraFile) ? (JSON.parse(readFileSync(extraFile, 'utf8')) as { products: { id: string }[] }).products.map((p) => p.id) : [];
 const template = readFileSync(resolve(dist, 'index.html'), 'utf8');
 const routes = [
   '/',
   ...catalog.rooms.filter((r) => r.built).map((r) => `/rooms/${r.id}/`),
   // S5: the neutral address (@hd/shared/product-url); the old one by card id moves there (_redirects below)
   ...catalog.products.map((p) => shopPath(p.id)),
+  // MOCK33 (FB97.1): the tour's products the shop did not have (tools/make-shop-extra.ts): a page each
+  ...extraIds.filter((id) => !catalog.products.some((p) => p.id === id)).map((id) => shopPath(id)),
   '/accessibility/',
   '/terms/',
   '/privacy/',

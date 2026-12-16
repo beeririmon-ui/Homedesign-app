@@ -1,11 +1,24 @@
 /** The public catalog and the room scene, bundled at build time from site/.generated (built from the repo). */
 import type { CatalogRoom, CatalogSlot, PublicCatalog, PublicProduct, SlotOption, SupplierImage, SupplierImageManifest } from '@hd/shared';
 import catalogJson from '@generated/catalog.public.json';
+import extraJson from '@generated/catalog.extra.public.json';
 import sceneJson from '@generated/scene.living-room.nordic.json';
 import supplierJson from '@generated/supplier-images.json';
 import type { Scene } from './engine/types';
 
-export const catalog = catalogJson as unknown as PublicCatalog;
+const shopCatalog = catalogJson as unknown as PublicCatalog;
+/**
+ * MOCK33 (FB97.1): the shop and the tour's products (tools/make-shop-extra.ts): every product the tour sells has its
+ * page, its cart line and its checkout, not only the old Nordic room's 49. The shop's own record wins where both are.
+ */
+const extraProducts = (extraJson as unknown as { products: PublicProduct[] }).products;
+export const catalog: PublicCatalog = {
+  ...shopCatalog,
+  products: [...shopCatalog.products, ...extraProducts.filter((p) => !shopCatalog.products.some((x) => x.id === p.id))],
+};
+/** MOCK33: a product of the tour's alone (no slot in the shop's rooms: its page names no old room's place) */
+const tourOnly = new Set(extraProducts.map((p) => p.id));
+export const isTourProduct = (id: string): boolean => tourOnly.has(id);
 /** The supplier's original photo of a product, served from our media (FR-I; tools/supplier-images.ts). */
 const supplierManifest = supplierJson as unknown as SupplierImageManifest;
 const supplierImages = supplierManifest.products;
@@ -57,7 +70,14 @@ export function slotOf(p: PublicProduct): { room: CatalogRoom; slot: CatalogSlot
   const r = room(p.room);
   const s = r?.slots.find((x) => x.id === p.slot);
   const o = s?.options.find((x) => x.product_id === p.id);
-  return r && s && o ? { room: r, slot: s, option: o } : undefined;
+  if (r && s && o) return { room: r, slot: s, option: o };
+  // MOCK33 (FB97.1): a tour product: its room and a slot of its own name, with itself as the one option (the page's
+  // crumbs and running head; the old room's other options and its render are not this product's)
+  const home = r ?? livingRoom;
+  if (!home || !tourOnly.has(p.id)) return undefined;
+  const same = home.slots.find((x) => x.id === p.slot);
+  const option = { position: 1, product_id: p.id, placeholder: false, label_he: p.name_he, is_default: true } as unknown as SlotOption;
+  return { room: home, slot: { ...(same ?? ({ id: p.slot, name_he: p.name_he } as CatalogSlot)), id: p.slot, options: [option] } as CatalogSlot, option };
 }
 
 /** Default selection: position of the default option for each slot (1-based). */

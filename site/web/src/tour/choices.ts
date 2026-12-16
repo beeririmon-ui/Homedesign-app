@@ -34,3 +34,43 @@ export function remember(mem: Choices, slots: readonly ChoiceSlot[], selection: 
   }
   return mem;
 }
+
+/**
+ * MOCK33 (FB97.4, 2026-12-15: "הבחירות בגלגל נשמרות... במעבר קדימה/אחורה בסיור, בין פריימים ובחזרה לחדר"): the
+ * choices of every room, by its room and its style (`living-room|modern-country`: a room's frames share them, two
+ * styles never), kept for the visit and the next one in localStorage. Storage can be missing or refuse a write (a
+ * private window, a blocked site): every read and write is wrapped, and the tour then keeps them in the page alone.
+ */
+const STORE = 'hd-tour-choices';
+export const memKey = (r: { room: string; group?: string; style?: string }): string => `${r.group ?? r.room.split('--')[0]}|${r.style ?? 'warm-modern'}`;
+let mem: Map<string, Choices> | null = null;
+export function keptChoices(): Map<string, Choices> {
+  if (mem) return mem;
+  mem = new Map();
+  try {
+    const raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(STORE);
+    const o = raw ? (JSON.parse(raw) as unknown) : null;
+    if (o && typeof o === 'object')
+      for (const [k, v] of Object.entries(o as Record<string, unknown>)) {
+        if (!v || typeof v !== 'object' || !/^[a-z0-9-]+\|[a-z0-9-]+$/.test(k)) continue;
+        const m: Choices = new Map();
+        for (const [slot, variant] of Object.entries(v as Record<string, unknown>)) if (typeof variant === 'string' && variant.length < 200) m.set(slot, variant);
+        mem.set(k, m);
+      }
+  } catch {
+    // nothing kept, or unreadable: the tour opens on its defaults
+  }
+  return mem;
+}
+export function keepChoices(all: Map<string, Choices>): void {
+  mem = all;
+  try {
+    localStorage.setItem(STORE, JSON.stringify(Object.fromEntries([...all].map(([k, m]) => [k, Object.fromEntries(m)]))));
+  } catch {
+    // no storage: kept in the page only
+  }
+}
+/** the tests: forget what is kept in the page (storage stays as it is) */
+export function resetKeptChoices(): void {
+  mem = null;
+}
