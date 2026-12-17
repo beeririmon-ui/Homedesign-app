@@ -430,3 +430,21 @@ def main(argv):
 
 if __name__ == '__main__':
     sys.exit(main(sys.argv[1:]))
+
+
+def camfit(photo_png, clay_png, med_max=5.0, p90_max=30.0):
+    """camera-fit of a PHOTO (plate/hero) against its flat CLAY guide (2026-12-17, owner OK).
+    Distance from each clay edge to the nearest photo edge, so texture inside the photo's surfaces
+    (wood grain, plaster, sun stripes) does not count. Calibrated on the approved var2 plates
+    mbmc-2026-12-09 plate-MB0MC (3.69 / 23.9) and plate-MB1MC (3.82 / 19.3). edgefit() stays for
+    photo-vs-photo checks (hero vs plate), where the 4 px gate was meant."""
+    _need_cv2()
+    a, b = to_canvas(read(photo_png)), to_canvas(read(clay_png))
+    ea = cv2.Canny(cv2.cvtColor(a, cv2.COLOR_BGR2GRAY), 60, 160) > 0
+    eb = cv2.Canny(cv2.cvtColor(b, cv2.COLOR_BGR2GRAY), 20, 60) > 0
+    if not ea.any() or not eb.any():
+        return dict(median_px=None, p90_px=None, gate='fail (no edges)')
+    d = cv2.distanceTransform((~ea).astype(np.uint8), cv2.DIST_L2, 3)[eb]
+    med, p90 = float(np.median(d)), float(np.percentile(d, 90))
+    return dict(median_px=round(med, 2), p90_px=round(p90, 1),
+                gate='pass' if med <= med_max and p90 <= p90_max else 'fail')
