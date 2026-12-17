@@ -22,7 +22,7 @@ import type { WheelProps } from './VariantWheel';
 /** how long the ring rests on a card before it is announced (a fling passes cards without fetching them) */
 const REST_MS = 140;
 
-export function RingWheel({ house, slot, initial, onPreview, onChoose, onCancel, chooseLabel, closeLabel }: WheelProps) {
+export function RingWheel({ house, slot, initial, onPreview, onChoose, onCancel, chooseLabel, closeLabel, to }: WheelProps) {
   const n = slot.options.length;
   const physics = useRef(new RingPhysics(n));
   const arc = useRef<HTMLDivElement>(null);
@@ -112,6 +112,10 @@ export function RingWheel({ house, slot, initial, onPreview, onChoose, onCancel,
     raf.current = requestAnimationFrame(tick);
   }
 
+  // MOCK34 (FB110): the product sheet's option turns the ring to it (the room previews it; nothing is chosen)
+  useEffect(() => {
+    if (to && to - 1 !== indexRef.current && to <= n) goTo(to - 1, false);
+  }, [to]);
   function goTo(i: number, focus = true) {
     const k = ((i % n) + n) % n;
     if (reduce) {

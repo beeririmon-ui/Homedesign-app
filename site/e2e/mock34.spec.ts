@@ -148,6 +148,8 @@ test.describe('MOCK34: MOCK33 on a phone, in every frame', () => {
           continue;
         }
         await link.click();
+        // MOCK34 (FB110): the product's page opens as a sheet over the room; its full page is its "לעמוד המלא"
+        await page.locator('.psheet .psheet-full').click();
         await page.waitForURL(/\/p\//);
         await expect(page.locator('h1').first(), `${frame} ${s.id}`).toBeVisible();
         await expect(page.locator('.price-big').first(), `${frame} ${s.id}`).toContainText('₪');
@@ -190,6 +192,98 @@ test.describe('MOCK34: MOCK33 on a phone, in every frame', () => {
     await expect(drawer.locator('.cd-line').first()).toContainText('זוג');
     await expect(drawer.locator('.cd-line').first()).not.toContainText('סט של 2');
     await expect(drawer.locator('.cd-line').first()).toContainText('89');
+    await page.context().close();
+  });
+
+  // ---------- MOCK34 (FB110): the product page as a sheet over the room ----------
+  const SHEET_FRAME = 'dining-d2--nordic';
+  const sheetLink = (page: Page) => page.locator('.picker .tour-info a', { hasText: 'לעמוד המוצר' }).first();
+  async function openSheet(page: Page) {
+    await sheetLink(page).click();
+    await expect(page.locator('.psheet [role="dialog"][aria-modal="true"]')).toBeVisible();
+    await expect(page.locator('.psheet h1#product-title')).toBeVisible({ timeout: 30_000 });
+  }
+  const checkedCard = (page: Page) => page.locator('.picker .arc-card[aria-checked="true"]').first().getAttribute('aria-label');
+
+  test('FB110: the sheet opens over the close-up, and closes by X, a tap outside, Esc, back and a swipe; the room stays', async ({ browser }) => {
+    const page = await phone(browser);
+    await at(page, SHEET_FRAME);
+    await openSlot(page, 'tea-towel');
+    const before = await page.evaluate(() => ({ sel: JSON.stringify(window.__hdTour!.selection), cam: JSON.stringify(window.__hdTour!.cam) }));
+    await openSheet(page);
+    // the page's content, in the sheet, and the room's address unchanged
+    expect(new URL(page.url()).pathname).toBe('/tour/');
+    await expect(page.locator('.psheet .price-big').first()).toContainText('₪');
+    await expect(page.locator('.psheet .pdp-ship li')).toHaveCount(2);
+    await expect(page.locator('.psheet .pdp-service')).toContainText('החזרות');
+    await expect(page.locator('.psheet .psheet-full')).toHaveAttribute('href', /^\/p\/tea-towel-/);
+    await expect(page.locator('.psheet .buy-bar .btn-primary')).toBeVisible();
+    expect(await page.evaluate(() => !!document.activeElement?.closest('.psheet'))).toBe(true);
+    // the focus stays inside: Tab round the sheet
+    for (let i = 0; i < 30; i++) await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => !!document.activeElement?.closest('.psheet')), 'the focus never leaves the sheet').toBe(true);
+    const ways: [string, () => Promise<void>][] = [
+      ['X', () => page.locator('.psheet-close').tap()],
+      ['a tap outside', () => page.touchscreen.tap(195, 24)],
+      ['Esc', () => page.keyboard.press('Escape')],
+      ['back', () => page.evaluate(() => history.back())],
+      [
+        'a swipe down',
+        async () => {
+          const h = (await page.locator('.psheet-head').boundingBox())!;
+          await page.mouse.move(h.x + h.width / 2, h.y + h.height / 2);
+          await page.mouse.down();
+          for (let k = 1; k <= 12; k++) await page.mouse.move(h.x + h.width / 2, h.y + h.height / 2 + k * 30);
+          await page.mouse.up();
+        },
+      ],
+    ];
+    for (const [i, [name, way]] of ways.entries()) {
+      if (i > 0) await openSheet(page);
+      await way();
+      await expect(page.locator('.psheet'), name).toHaveCount(0);
+      // the close-up under it is as it was: open on the same product, the room's choices and camera untouched
+      expect(await openNow(page), `${name}: the close-up stays`).toBe('tea-towel');
+      expect(new URL(page.url()).pathname, name).toBe('/tour/');
+      const now = await page.evaluate(() => ({ sel: JSON.stringify(window.__hdTour!.selection), cam: JSON.stringify(window.__hdTour!.cam) }));
+      expect(now, `${name}: the room as it was`).toEqual(before);
+      if (name !== 'a tap outside' && name !== 'a swipe down')
+        expect(await page.evaluate(() => document.activeElement?.textContent?.trim()), `${name}: the focus back on the link`).toBe('לעמוד המוצר');
+    }
+    // and the close-up still closes as before
+    await shut(page);
+    expect(await openNow(page)).toBeNull();
+    await page.context().close();
+  });
+
+  test('FB110: an option chosen in the sheet turns the wheel; the sheet and the close-up add that SKU to the cart (FB95 pair)', async ({ browser }) => {
+    const page = await phone(browser);
+    await at(page, SHEET_FRAME);
+    await openSlot(page, 'tea-towel');
+    expect(await checkedCard(page)).toMatch(/^1 מתוך/);
+    await openSheet(page);
+    const pink = page.locator('.psheet').getByRole('radio', { name: 'ורוד' });
+    await page.locator('.psheet .opt-picker[data-hydrated]').waitFor();
+    await pink.evaluate((r: HTMLElement) => r.scrollIntoView({ block: 'center' }));
+    await pink.tap();
+    await expect(page.locator('.psheet .price-row [data-sale-qty="2"]')).toHaveText('זוג');
+    await expect(page.locator('.psheet .price-big').first()).toContainText('89');
+    // the wheel under the sheet turned to the pink pair
+    await expect.poll(() => checkedCard(page)).toMatch(/^2 מתוך/);
+    await page.locator('.psheet .buy-bar .btn-primary').tap();
+    await expect(page.locator('.cart-count')).toHaveText('1', { timeout: 30_000 });
+    await page.locator('.psheet-close').tap();
+    await expect(page.locator('.psheet')).toHaveCount(0);
+    // the close-up's own "הוספה לסל" on that option: the same SKU (the pink pair), a second of it
+    await page.locator('.picker .tour-add').tap();
+    await expect(page.locator('.cart-count')).toHaveText('2', { timeout: 30_000 });
+    await shut(page);
+    await page.locator('.site-header a.cart-bag').tap();
+    const drawer = page.locator('.cart-drawer[data-open]');
+    await expect(drawer).toBeVisible();
+    await expect(drawer.locator('.cd-line')).toHaveCount(1);
+    await expect(drawer.locator('.cd-line').first()).toContainText('ורוד');
+    await expect(drawer.locator('.cd-line').first()).toContainText('זוג');
     await page.context().close();
   });
 });

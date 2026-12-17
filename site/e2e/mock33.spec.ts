@@ -256,6 +256,8 @@ test.describe('MOCK33: the phone first (FB96, FB97)', () => {
     await page.locator('.tour-strip button[data-slot="framed-art"]').evaluate((b: HTMLElement) => b.click());
     await atRest(page);
     await page.getByRole('dialog').getByRole('link', { name: 'לעמוד המוצר' }).click();
+    // MOCK34 (FB110): the product's page opens as a sheet over the room; its full page is its "לעמוד המלא"
+    await page.locator('.psheet .psheet-full').click();
     await page.waitForURL(/\/p\//);
     await page.getByRole('button', { name: 'חזרה לחדר' }).click();
     await ready(page);
@@ -306,6 +308,8 @@ test.describe('MOCK33: the phone first (FB96, FB97)', () => {
     await page.locator('.tour-strip button[data-slot="vase"]').evaluate((b: HTMLElement) => b.click());
     await atRest(page);
     await page.getByRole('dialog').getByRole('link', { name: 'לעמוד המוצר' }).click();
+    // MOCK34 (FB110): the product's page opens as a sheet over the room; its full page is its "לעמוד המלא"
+    await page.locator('.psheet .psheet-full').click();
     await page.waitForURL(/\/p\//);
     await expect(page.locator('.buy-bar .btn-primary')).toBeVisible();
     await page.locator('.buy-bar .btn-primary').tap();

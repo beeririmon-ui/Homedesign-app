@@ -88,6 +88,7 @@ import {
 } from './route';
 import { RouteBanner } from './RouteBanner';
 import { leaveTour, selectionBack, takeTicket } from './back';
+import { ProductSheet, sheetState } from './ProductSheet';
 import { AddToCart, BuyLook, lookOf } from './buy';
 import { addressAt, heldPlace, keepPlace, placeOf, type Place } from './place';
 import { firstLoad, memoryState, path as address, replacePath } from '../router';
@@ -348,7 +349,9 @@ const wheelSlot = (s: TourSlot): CatalogSlot =>
   }) as unknown as CatalogSlot;
 /** FB45: the visitor follows option `pos` of the open slot to its page (the tour leaves a ticket to come back by) */
 type Leave = (pos: number, product: string | null) => void;
-function wheelHouse(s: TourSlot, leave?: Leave): House {
+/** MOCK34 (FB110): option `pos`'s product page opens as a sheet over the room (tour/ProductSheet.tsx), not as a page */
+type OpenSheet = (pos: number, product: string, variant: string | null, from: HTMLElement) => void;
+function wheelHouse(s: TourSlot, leave?: Leave, openSheet?: OpenSheet): House {
   return {
     style: WM,
     name_he: tour.name_he,
@@ -420,7 +423,14 @@ function wheelHouse(s: TourSlot, leave?: Leave): House {
               {o.parts.map((x, i) => (
                 <li key={`${x.product_id}:${i}`}>
                   {product(x.product_id) ? (
-                    <a href={productHref(x.product_id, x.variant_id ?? undefined)} onClick={() => leave?.(pos, x.product_id)}>
+                    <a
+                      href={productHref(x.product_id, x.variant_id ?? undefined)}
+                      onClick={(ev) => {
+                        if (!openSheet) return void leave?.(pos, x.product_id);
+                        ev.preventDefault();
+                        openSheet(pos, x.product_id, x.variant_id ?? null, ev.currentTarget as HTMLElement);
+                      }}
+                    >
                       {x.name_he}
                     </a>
                   ) : (
@@ -440,7 +450,14 @@ function wheelHouse(s: TourSlot, leave?: Leave): House {
           {/* MOCK33 (FB97.5): the same "הוספה לסל" in every scene */}
           <AddToCart frame={tour.room} s={s} o={o} />
           {page ? (
-            <a href={page} onClick={() => leave?.(pos, o.product_id)}>
+            <a
+              href={page}
+              onClick={(ev) => {
+                if (!openSheet) return void leave?.(pos, o.product_id);
+                ev.preventDefault();
+                openSheet(pos, o.product_id!, skuOf(tour.room, s.id, pos), ev.currentTarget as HTMLElement);
+              }}
+            >
               לעמוד המוצר
             </a>
           ) : null}
@@ -592,6 +609,23 @@ export function TourPage() {
   const [cfg, setCfgState] = useState<Cfg>(DEFAULTS);
   const [sel, setSel] = useState<Record<string, number>>(() => Object.fromEntries(tour.slots.map((s) => [s.id, 1])));
   const [open, setOpenState] = useState<{ slot: TourSlot; before: number } | null>(null);
+  // MOCK34 (FB110): the product page's sheet over the room, and the wheel position it turns the open wheel to
+  const [sheet, setSheet] = useState<{ product: string; variant: string | null; from: HTMLElement; slot: string; pos: number } | null>(null);
+  const [wheelTo, setWheelTo] = useState<number | null>(null);
+  /** FB45: the visitor follows an option of the open slot to its full page: the ticket back to this room and choice */
+  const leaveFor = (slot: TourSlot, pos: number, pid: string | null) =>
+    leaveTour({
+      room: tour.room,
+      sel: { ...(engine.current?.selection ?? sel), [slot.id]: pos },
+      slot: slot.id,
+      product: pid,
+      ...(engine.current ? { view: { cu: engine.current.rest.cu, cv: engine.current.rest.cv } } : {}),
+    });
+  // a new close-up starts on its own choice; the sheet goes with the close-up
+  useEffect(() => {
+    setWheelTo(null);
+    if (!open) setSheet(null);
+  }, [open?.slot.id ?? null]);
   const [Wheel, setWheel] = useState<typeof WheelComponent | null>(null);
   /** MOCK6: the fixture of the wheel of many options, open over the room at rest (?fixture=wheel10) */
   const [fixture, setFixture] = useState<{ W: typeof WheelComponent; mod: typeof import('./fixture-wheel'); load: (pos: number) => void } | null>(null);
@@ -2844,6 +2878,8 @@ export function TourPage() {
   }
   useEffect(() => {
     const onPop = () => {
+      // MOCK34 (FB110): the back gesture closes the product sheet first (its own entry); the close-up stays
+      if (sheetState.open) return;
       if (skipPop.current > 0) return void skipPop.current--;
       if (!zoomEntry.current) return;
       zoomEntry.current = false;
@@ -4151,15 +4187,12 @@ export function TourPage() {
 
           {open && Wheel ? (
             <Wheel
-              house={wheelHouse(open.slot, (pos, pid) =>
-                leaveTour({
-                  room: tour.room,
-                  sel: { ...(engine.current?.selection ?? sel), [open.slot.id]: pos },
-                  slot: open.slot.id,
-                  product: pid,
-                  ...(engine.current ? { view: { cu: engine.current.rest.cu, cv: engine.current.rest.cv } } : {}),
-                }),
+              house={wheelHouse(
+                open.slot,
+                (pos, pid) => leaveFor(open.slot, pos, pid),
+                (pos, product, variant, from) => setSheet({ product, variant, from, slot: open.slot.id, pos }),
               )}
+              to={wheelTo}
               slot={wheelSlot(open.slot)}
               roomId={tour.room}
               initial={sel[open.slot.id] ?? 1}
@@ -4170,6 +4203,22 @@ export function TourPage() {
               inline
               chooseLabel={phone ? 'בחירה' : undefined}
               closeLabel="סגירת התקריב"
+            />
+          ) : null}
+          {sheet ? (
+            <ProductSheet
+              key={`${sheet.slot}:${sheet.product}`}
+              productId={sheet.product}
+              variantId={sheet.variant}
+              opener={sheet.from}
+              onVariant={(variant) => {
+                // the option chosen in the sheet turns the wheel to the same SKU of the same product, when it has one
+                const s = open?.slot;
+                const pos = s?.options.find((o) => o.product_id === sheet.product && skuOf(tour.room, s.id, o.position) === variant)?.position;
+                if (pos) setWheelTo(pos);
+              }}
+              onFull={() => (open ? leaveFor(open.slot, wheelTo ?? sheet.pos, sheet.product) : undefined)}
+              onClosed={() => setSheet(null)}
             />
           ) : null}
           {/* MOCK6: the fixture of the wheel of many options (a demo: ten numbered swatches, nothing in the room changes) */}

@@ -9,9 +9,10 @@ import { lineName } from '@hd/shared/lines';
 import { catalog, loadShopExtra } from '../catalog';
 import { validateCheckout } from '../validate';
 import { optionsOf, variantView } from '../variants';
+import type { OwnerCart } from '@hd/shared/account';
 import { ApiError, type StoreApi } from './types';
 
-type MockCart = { id: string; open: boolean; items: { variant_id: string; pack?: Pack; qty: number }[] };
+type MockCart = { id: string; open: boolean; items: { variant_id: string; pack?: Pack; qty: number; seen?: number }[] };
 type MockOrder = {
   id: string;
   token: string;
@@ -110,6 +111,43 @@ function saveCart(c: MockCart) {
 }
 const orders = () => read<Record<string, MockOrder>>('hd.mock.orders', {});
 
+// MOCK35 (FB112): the preview's stand-in for the owner's cart: one cart per browser ('hd.mock.mine'), the same
+// verification and the same answers as the Worker (api/src/lib/owner-cart.ts), in its Hebrew words
+const MINE = 'hd.mock.mine';
+function mineOrNull(): MockCart | null {
+  const id = store.get(MINE);
+  const c = id ? read<Record<string, MockCart>>('hd.mock.carts', {})[id] : undefined;
+  return c && c.open ? c : null;
+}
+function mineOrNew(): MockCart {
+  const have = mineOrNull();
+  if (have) return have;
+  const c: MockCart = { id: rid(32), open: true, items: [] };
+  saveCart(c);
+  store.set(MINE, c.id);
+  return c;
+}
+function ownerView(c: MockCart): OwnerCart {
+  const v = view(c);
+  const lines = v.lines.map((l) => {
+    const seen = c.items.find((i) => i.variant_id === l.variant_id && (i.pack ?? 'set') === l.pack)?.seen;
+    // the preview has no supplier reading: every line's availability is confirmed at checkout
+    return { ...l, availability: 'to_confirm' as const, ...(seen !== undefined && seen !== l.unit_price_agorot ? { price_was_agorot: seen } : {}) };
+  });
+  return { ...v, lines, price_changes: lines.filter((l) => l.price_was_agorot !== undefined).length, to_confirm: lines.length };
+}
+/** the verified price of a variant in a pack, or the Worker's refusal in its words */
+function verified(variant_id: string, pack: Pack): number {
+  const p = variantIndex.get(variant_id);
+  if (!p) throw new ApiError(404, 'variant_not_found', 'המוצר הזה לא נמצא בקטלוג.');
+  if (p.availability.status !== 'available') throw new ApiError(409, 'not_for_sale', 'המוצר הזה לא זמין כרגע להזמנה.');
+  const v = variantView(p, variant_id);
+  if (!v || !v.available) throw new ApiError(409, 'option_unavailable', 'האפשרות שבחרתם אזלה אצל הספק. אפשר לבחור אפשרות אחרת.');
+  if (pack === 'unit' && (!p.pack || v.unit_price_agorot === null)) throw new ApiError(422, 'pack_unavailable', 'המוצר הזה נמכר רק כסט.');
+  return pack === 'unit' ? v.unit_price_agorot! : v.price_agorot;
+}
+const shekel = (a: number) => `₪${(a / 100).toLocaleString('he-IL', { maximumFractionDigits: 2 })}`;
+
 export const mockApi: StoreApi = {
   kind: 'mock',
   async createCart() {
@@ -191,6 +229,85 @@ export const mockApi: StoreApi = {
     if (!req.email || !(req.product_id || (req.room && req.slot))) throw new ApiError(422, 'invalid_body', 'חלק מהפרטים חסרים או לא תקינים.');
     const list = read<WaitlistRequest[]>('hd.mock.waitlist', []);
     write('hd.mock.waitlist', [...list, req]);
+  },
+  async myCart(known) {
+    await Promise.all([delay(40), loadShopExtra()]);
+    if (known && !mineOrNull()) {
+      const k = read<Record<string, MockCart>>('hd.mock.carts', {})[known];
+      if (k?.open) store.set(MINE, known);
+    }
+    const c = mineOrNull();
+    return { cart: c ? ownerView(c) : null, me: { kind: c ? 'guest' : 'anonymous', login_available: false } };
+  },
+  async addItem(input) {
+    await Promise.all([delay(), loadShopExtra()]);
+    const pack: Pack = input.pack ?? 'set';
+    const add = input.qty ?? 1;
+    const price = verified(input.variant_id, pack);
+    const c = mineOrNew();
+    const at = c.items.findIndex((i) => i.variant_id === input.variant_id && (i.pack ?? 'set') === pack);
+    const qty = (at >= 0 ? c.items[at]!.qty : 0) + add;
+    if (qty > 20) throw new ApiError(422, 'qty_limit', 'אפשר להזמין עד 20 מאותו פריט.');
+    const item = { variant_id: input.variant_id, pack, qty, seen: price };
+    if (at >= 0) c.items[at] = item;
+    else c.items.push(item);
+    saveCart(c);
+    const cart = ownerView(c);
+    const changed = input.seen_price_agorot !== undefined && input.seen_price_agorot !== price;
+    return {
+      result: changed ? 'price_changed' : 'added',
+      line: cart.lines.find((l) => l.variant_id === input.variant_id && l.pack === pack)!,
+      notice_he: `${changed ? `נוסף לסל. המחיר עודכן ל-${shekel(price)} (במקום ${shekel(input.seen_price_agorot!)}).` : 'נוסף לסל.'} הזמינות אצל הספק תאושר לפני התשלום.`,
+      cart,
+    };
+  },
+  async patchItem(variant_id, pack, qty) {
+    await Promise.all([delay(), loadShopExtra()]);
+    if (!Number.isInteger(qty) || qty < 0 || qty > 20) throw new ApiError(422, 'invalid_body', 'חלק מהפרטים חסרים או לא תקינים.');
+    const c = mineOrNew();
+    const same = (i: MockCart['items'][number]) => i.variant_id === variant_id && (i.pack ?? 'set') === pack;
+    if (qty === 0) c.items = c.items.filter((i) => !same(i));
+    else {
+      const price = verified(variant_id, pack);
+      const at = c.items.findIndex(same);
+      if (at >= 0) c.items[at] = { variant_id, pack, qty, seen: price };
+      else c.items.push({ variant_id, pack, qty, seen: price });
+    }
+    saveCart(c);
+    return ownerView(c);
+  },
+  async ackPrices() {
+    await delay(40);
+    const c = mineOrNew();
+    const v = view(c);
+    for (const i of c.items) i.seen = v.lines.find((l) => l.variant_id === i.variant_id && l.pack === (i.pack ?? 'set'))?.unit_price_agorot ?? i.seen;
+    saveCart(c);
+    return ownerView(c);
+  },
+  async mergeCart(cart_id) {
+    return this.myCart(cart_id);
+  },
+  // the preview keeps the wheel choices in this browser only (tour/choices.ts)
+  async getChoices() {
+    return { choices: {}, updated_at: null };
+  },
+  async putChoices(choices) {
+    return { choices, updated_at: new Date().toISOString() };
+  },
+  async me() {
+    return { kind: mineOrNull() ? 'guest' : 'anonymous', login_available: false };
+  },
+  async authCode() {
+    await delay();
+    throw new ApiError(503, 'login_unavailable', 'בתצוגה המקדימה אין התחברות. אפשר להמשיך כאורח, והסל נשמר בדפדפן הזה.');
+  },
+  async authVerify() {
+    await delay();
+    throw new ApiError(503, 'login_unavailable', 'בתצוגה המקדימה אין התחברות. אפשר להמשיך כאורח.');
+  },
+  async logout() {},
+  async checkoutStatus() {
+    return { payment: 'simulated', message_he: 'זו תצוגה מקדימה: התשלום מדומה, ואף כרטיס לא מחויב. ספק הסליקה האמיתי עוד לא נבחר.' };
   },
   mockPay: {
     async info(session) {

@@ -726,3 +726,150 @@ html[data-design='c'] .tour-views {
     white-space: normal;
   }
 }
+
+/* ---------- MOCK34 (FB110): the product page as a sheet over the tour's room (tour/ProductSheet.tsx) ----------
+   Unscoped (the sheet is the tour's, and the tour is direction C); here, not in styles/shop.css, whose values are the
+   magazine's tokens only (tools/test/design-system.test.ts).
+   A bottom sheet on a phone (a handle to swipe it down), a centred panel on a wide screen; the room stays under it. */
+.psheet {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+}
+.psheet-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 9, 8, 0.55);
+  animation: psheet-fade 0.22s ease-out;
+}
+.psheet-panel {
+  position: relative;
+  width: 100%;
+  max-height: 92svh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px 18px 0 0;
+  background: var(--paper, #f3efe8);
+  color: var(--ink, #17150f);
+  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.35);
+  animation: psheet-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+  touch-action: pan-y;
+  transition: transform 0.18s ease-out;
+}
+.psheet[data-shut] .psheet-panel {
+  transform: translateY(105%) !important;
+}
+.psheet[data-shut] .psheet-veil {
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.psheet-head {
+  position: relative;
+  flex: none;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  cursor: grab;
+}
+.psheet-handle {
+  width: 44px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(23, 21, 15, 0.25);
+}
+.psheet-close {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 2px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 400 28px / 1 var(--f-text, system-ui);
+  cursor: pointer;
+}
+.psheet-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+.psheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 16px;
+}
+.psheet-loading {
+  padding: 48px 0;
+  text-align: center;
+}
+.psheet-page .product {
+  margin: 0;
+}
+.psheet-page .buy-bar {
+  position: sticky;
+  bottom: 0;
+  margin: 0 -16px;
+  z-index: 2;
+}
+.psheet-page .psheet-full {
+  min-height: 44px;
+}
+.pdp-ship ul {
+  margin: 8px 0 16px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.pdp-ship li {
+  display: grid;
+  gap: 2px;
+}
+.pdp-ship h2 {
+  font-size: 1rem;
+  margin: 16px 0 0;
+}
+@media (min-width: 720px) {
+  .psheet {
+    align-items: center;
+  }
+  .psheet-panel {
+    width: min(980px, calc(100% - 48px));
+    max-height: 88vh;
+    border-radius: 18px;
+  }
+  .psheet-body {
+    padding: 0 28px 24px;
+  }
+}
+@keyframes psheet-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+@keyframes psheet-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .psheet-panel,
+  .psheet-veil {
+    animation: none;
+    transition: none;
+  }
+}
+/* the sheet's name: the page's large serif, sized for a panel */
+html .psheet-page h1#product-title {
+  font-size: clamp(26px, 2.6vw + 12px, 40px);
+  line-height: 1.15;
+}
