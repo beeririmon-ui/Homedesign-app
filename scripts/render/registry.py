@@ -229,13 +229,45 @@ def ip_ok(c):
     return bool(m) and int(m.group(1)) >= 4 and int(m.group(2)) >= 4
 
 
+# the card 'rooms' words that belong to each registry room (cards use the selection stems and older words)
+CARD_ROOMS = {
+    'master': {'master', 'bedroom'},
+    'boy': {'kids', 'kids-boy', 'boy'},
+    'girl': {'kids', 'kids-girl', 'girl'},
+    'kitchen': {'kitchen', 'dining-room', 'dining', 'kitchen-dining'},
+    'work': {'work', 'study', 'office'},
+    'bath': {'bath', 'bathroom'},
+    'hall': {'hall', 'corridor', 'hallway', 'entrance'},
+    'living-room': {'living-room', 'living'},
+}
+
+
+def card_fits(c, room, style):
+    """a pool card belongs to the job's room (card 'rooms') and style (card 'style'/'styles', if it has one).
+    A card with no rooms (or no style) field keeps the old slot-id-only match (loose-ends 2026-12-17: the boho
+    living-room basket walls leaked into framed-art wheels of the bedroom, kitchen, work room and hall)."""
+    rooms = c.get('rooms')
+    if room and rooms:
+        rooms = [rooms] if isinstance(rooms, str) else rooms
+        if not CARD_ROOMS.get(room, {room}) & {str(r).lower() for r in rooms}:
+            return False
+    st = c.get('styles') or c.get('style')
+    if style and st:
+        st = [st] if isinstance(st, str) else st
+        if style not in {str(x).lower() for x in st}:
+            return False
+    return True
+
+
 def card_pool(sid, style, taken, room=None):
     """FB82 rule: candidate cards of the slot, style score >= 7, a price row, not already picked; by score.
-    The pool matches on the slot id only, so a lamp card of another room could reach the bath: there it must be IP44+."""
+    Matched on the slot id AND the card's rooms/style (card_fits); a lamp card in the bath must also be IP44+."""
     econ = C.economics()
     pool = []
     for cid, c in C.cards().items():
         if c.get('slot') != sid or cid in taken or c.get('status') != 'candidate' or cid not in econ:
+            continue
+        if not card_fits(c, room, style):
             continue
         if room == 'bath' and (c.get('lighting') or 'light' in sid or 'sconce' in sid) and not ip_ok(c):
             continue
@@ -659,6 +691,34 @@ QSTAGE = [('still', 'still'), ('re-cut', 'q-recut'), ('recolour', 'code'), ('cod
           ('wheel', 'wheel'), ('group edits', 'edit'), ('topaz', 'upscale')]
 
 
+def queue_row_cards(q, room):
+    """product cards a queue row names by supplier pid (its 'what' and eye_gate.sku text): [(card_id, role)].
+    The queue rows carry no card ids, so without this the living-room signature walls (FB91/FB99 rows Q81-Q85)
+    had no product in any job once sourcing wrote their cards (loose-ends 2026-12-17). Role: 'reserve' when the
+    pid stands after the word 'reserve' in eye_gate.sku, 'fallback' after 'fallback', else 'row'."""
+    import re
+    sku = str((q.get('eye_gate') or {}).get('sku') or '')
+    text = ' '.join([str(q.get('what') or ''), sku])
+    pids = set(re.findall(r'\b\d{19}\b', text))
+    if not pids:
+        return []
+    econ = C.economics()
+    out = []
+    for cid, c in sorted(C.cards().items()):
+        m = re.search(r'-p-(\d{19})', str((c.get('supplier') or {}).get('product_url') or ''))
+        if not m or m.group(1) not in pids or c.get('status') != 'candidate' or cid not in econ:
+            continue
+        if not card_fits(c, room if room in CARD_ROOMS else None, None):
+            continue
+        role = 'row'
+        for word in ('reserve', 'fallback'):
+            i = sku.lower().find(word)
+            if i >= 0 and m.group(1) in sku[i:i + 60]:
+                role = word
+        out.append((cid, role))
+    return out
+
+
 def add_queue_row(R, q):
     what = (q.get('what') or '').lower()
     model = (q.get('model') or '').lower()
@@ -694,6 +754,12 @@ def add_queue_row(R, q):
         c1 = costs(gstage if gstage in CFG['stage_output'] else 'edit', 2)
         rec['estimated_cost'] = dict(google_usd=round(c1['google_usd'] * n, 4), google_usd_with_retakes=round(c1['google_usd_with_retakes'] * n, 4),
                                      var2_credits=q.get('credits') or 0, var2_credits_with_retakes=round((q.get('credits') or 0) * CFG['retake_factor']))
+    cards = queue_row_cards(q, room)
+    if cards:
+        rec['products'] = [dict(card_id=cid, card=C.cards()[cid].get('_path'), role=role) for cid, role in cards]
+        if 'product card' in str(q.get('blocked_on') or '') and any(r != 'reserve' for _, r in cards):
+            rec['cards_note'] = ('the queue row still says blocked_on ' + repr(q.get('blocked_on')) +
+                                 ', but these product cards now exist (candidate, price row): the row can move on its other deps')
     if status.startswith('blocked'):
         rec['blocked'] = dict(reason='product', slot=str(q.get('blocked_on') or q.get('depends_on') or 'see the queue row'), queue_row=q['id'])
     if status == 'merged':
