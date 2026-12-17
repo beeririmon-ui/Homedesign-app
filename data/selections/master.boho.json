@@ -72,9 +72,9 @@
     ], "buyable": ["placeholder", "check"], "gap": "none: the placeholder waits for partners (FB43)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/master/7"},
     "planter": {"axis": "shape and size", "picks": [
       {"card_id": "planter-zendrop-seagrass-belly-38x34", "option": {"size": "d45-h36"}, "sku": "1802719464228282376", "sheet_name": "zendrop-2784524 (file of planter-zendrop-seagrass-belly-basket-45, rejected: MERGED 2026-11-10 into this card, size d45-h36; pointer fixed FB101-fix 2026-12-17)", "score": 8.0, "why": "DEFAULT: seagrass belly 45x36"},
-      {"card_id": "planter-zendrop-seagrass-belly-38x34", "score": 8.0, "why": "seagrass belly 38x34"},
+      {"card_id": "planter-aliexpress-tall-natural-seagrass-planter-basket-with-rope", "score": 7.0, "score_src": "card", "buy": "ae-reverify (₪139, 27.2%: FB55 exception, floor 25%, if the price is in the market range)", "price_ils": null, "why": "option 2 (docs/proposals/eye-gate-2026-12-17.md 4.2): a real shape axis, tall and narrow against the belly; replaces the 38x34 size of the default card (two sizes of one product are not two wheel variations)"},
       {"card_id": "planter-aliexpress-nordic-style-natural-seagrass-839727", "score": 7.0, "why": "natural seagrass"}
-    ], "buyable": ["yes-low", "check", "check"], "gap": "none"},
+    ], "buyable": ["yes-low", "check (FB55)", "check"], "gap": "none", "exclude_note": "planter-cj-seagrass-belly (8.5) is not added: the same belly typology as the default"},
     "pendant": {"where": "transit", "lighting": true, "picks": [
       {"card_id": "pendant-aliexpress-handwoven-bamboo-wave-pendant", "score": 8.0, "why": "DEFAULT: bamboo wave"},
       {"card_id": "pendant-aliexpress-rustic-woven-pendant-light-200914", "score": 8.0, "why": "rustic rattan"}
@@ -84,29 +84,28 @@
       {"card_id": "pool-cj-acacia-notched-corner-tray-30x20", "score": 7.0, "why": "acacia with notched corners"}
     ], "buyable": ["check", "check"], "gap": "a third tray", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/master/6"},
     "nightstand-vase": {"axis": "tone", "picks": [
-      {"card_id": "nightstand-vase-cj-unglazed-white-amphora-26", "score": 7.0, "why": "DEFAULT: unglazed white amphora"},
-      {"card_id": "nightstand-vase-cj-wabi-stoneware-flared-23", "score": 7.0, "why": "flared wabi stoneware"}
-    ], "buyable": ["yes, ws", "check"], "gap": "none"},
+      {"card_id": "nightstand-vase-cj-wabi-stoneware-flared-23", "score": 7.0, "why": "DEFAULT (FB106(6), docs/proposals/eye-gate-2026-12-17.md 4.3 #40): replaces nightstand-vase-cj-unglazed-white-amphora-26. flared wabi stoneware"}
+    ], "buyable": ["check"], "gap": "none", "exclude": ["nightstand-vase-cj-unglazed-white-amphora-26"], "fb106_dup": {"nightstand-vase-cj-unglazed-white-amphora-26": {"rule": "swap (FB106(6): not a default in more than two styles)", "was": "nightstand-vase-cj-unglazed-white-amphora-26", "now": "nightstand-vase-cj-wabi-stoneware-flared-23", "keeper": "mediterranean", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #40"}}},
     "sill-vase": {"filler": "a stem", "picks": [
       {"card_id": "vase-cj-coarse-sand-white-tall", "score": 7.0, "why": "DEFAULT: coarse sand-white, tall"},
       {"card_id": "vase-cj-textured-white-stoneware", "score": 7.0, "why": "textured white stoneware"}
-    ], "buyable": ["yes-low, ws", "yes-low, ws"], "gap": "none"},
+    ], "buyable": ["yes-low, ws", "yes-low, ws"], "gap": "none", "fb106_dup": {"vase-cj-coarse-sand-white-tall": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "nordic", "target": "B12 terracotta vase", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #26"}}},
     "trinket-dish": {"note": "small", "picks": [
       {"card_id": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5", "option": {"style": "Style B"}, "score": 7.0, "why": "DEFAULT: raw rim dish, Style B"}
     ], "buyable": ["check"], "gap": "none"},
     "candle-holders": {"picks": [
       {"card_id": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze", "score": 7.0, "why": "DEFAULT: aged brass chamberstick, the only brass in the frame"}
     ], "buyable": ["check"], "gap": "a pair of brass candle holders", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/master/3"},
-    "basket": {"picks": [
-      {"card_id": "basket-aliexpress-plant-basket-handles-wicker-464380", "score": 7.0, "why": "DEFAULT: wicker with handles"}
-    ], "buyable": ["check (stock 5)"], "gap": "a second basket", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/master/5"},
+    "pouf": {"sheet_name": "basket (the sheet's slot id; renamed to pouf 2026-12-17, FB104 CJ round + FB106, so the pool matches the pouf cards by slot id; the proposal and the brief already read basket -> pouf)", "where": "MB1, the corner (brief: d 45 x 35)", "axis": "material", "buyable": "conditional", "condition": "genuine leather in writing from CJ (not PU)", "picks": [
+      {"card_id": "pouf-cj-moroccan-oiled-leather-cognac-45", "score": 7.0, "score_src": "brief 12-17", "buy": "conditional: genuine leather in writing", "price_ils": null, "why": "DEFAULT (FB91 B2, briefs/scene-boho-master-2026-12-17.md): Moroccan oiled leather pouf in cognac, d 45"}
+    ], "excluded_was": {"card_id": "basket-aliexpress-plant-basket-handles-wicker-464380", "score": 7.0, "why": "DEFAULT: wicker with handles"}, "exclude": ["basket-aliexpress-plant-basket-handles-wicker-464380"], "exclude_note": "the wicker basket was the default of the old basket slot; it is a basket card (slot 'basket'), so it does not stay in a pouf slot", "geometry_note": "data/slots/master.json has no 'pouf' slot: master-designer adds its plan_m (the old basket position (0.95, 20.10) is transit-only) before the MB1 jobs", "gap": "more pouf options: FB104 CJ round (data/leads/fb104-cj-2026-12-17.md)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/master/5"},
     "magazine-holder": {"slot_note": "to register for boho (sheet section 10)", "picks": [
       {"card_id": "magazine-holder-aliexpress-macrame-x-frame-rack-547915", "score": 7.5, "why": "DEFAULT: macrame on an X frame, the frame's macrame"}
     ], "buyable": ["check"], "gap": "a woven or leather magazine basket", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/master/4"},
     "bench-throw": {"frame": "MB1-B", "slot_note": "to register for boho (sheet section 10)", "picks": [
-      {"card_id": "bedspread-cj-muslin-blanket-beige-150x200", "score": 7.5, "why": "DEFAULT: beige muslin"},
+      {"card_id": "bench-throw-cj-openwork-knit-fringe-throw", "score": 7.0, "score_src": "card", "buy": "to check (FB106 swap)", "price_ils": null, "why": "DEFAULT (FB106(6), docs/proposals/eye-gate-2026-12-17.md 4.3 #2): replaces bedspread-cj-muslin-blanket-beige-150x200"},
       {"card_id": "throw-cj-waffle-blanket-200x230-beige", "score": 7.0, "why": "beige waffle"}
-    ], "buyable": ["yes", "yes-low"], "note": "no turmeric: with the olive and the rust it would be a third accent in the frame", "gap": "none"},
+    ], "buyable": ["check (FB106 swap)", "yes-low"], "note": "no turmeric: with the olive and the rust it would be a third accent in the frame", "gap": "none", "exclude": ["bedspread-cj-muslin-blanket-beige-150x200"], "fb106_dup": {"bedspread-cj-muslin-blanket-beige-150x200": {"rule": "swap (FB106(6): not a default in more than two styles)", "was": "bedspread-cj-muslin-blanket-beige-150x200", "now": "bench-throw-cj-openwork-knit-fringe-throw", "keeper": "nordic", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #2"}}},
     "bench-basket": {"frame": "MB1-B", "slot_note": "to register for boho (sheet section 10)", "picks": [
       {"card_id": "bench-basket-cj-two-tone-rope-jute-white-30", "score": 7.0, "why": "DEFAULT: two-tone rope and jute"},
       {"card_id": "basket-cj-jute-rope-cylinder", "score": 7.5, "why": "jute rope cylinder"}

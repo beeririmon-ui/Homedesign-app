@@ -43,7 +43,7 @@
     ], "exclude": ["bath-towels-cj-striped-peshtemal-cotton-90x180"], "excluded_was": {"card_id": "bath-towels-cj-striped-peshtemal-cotton-90x180", "option": {"color": "rust"}, "score": 8.5, "why": "was the DEFAULT (striped peshtemal, rust); out: M6 exclusive to mediterranean (Bible boho 13.3, FB92.1)"}, "buyable": ["check", "ws"], "buyable_was": ["yes (41.5%)", "check", "ws"], "gap": "a third hammam towel (rust or ochre, fringed, not striped rigato)"},
     "hand-towel": {"picks": [
       {"card_id": "hand-towel-aliexpress-pure-linen-towel-38x55", "option": {"color": "rust"}, "score": 7.5, "why": "DEFAULT: pure linen in rust"}
-    ], "buyable": ["ws"], "gap": "a second hand towel", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/12"},
+    ], "buyable": ["ws"], "gap": "a second hand towel", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/12", "fb106_dup": {"hand-towel-aliexpress-pure-linen-towel-38x55": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "warm-modern", "target": "B hammam diamond-weave hand towel (hand size)", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #1"}}},
     "bath-mat": {"axis": "tone and material", "picks": [
       {"card_id": "bath-mat-aliexpress-waffle-bath-mat-rug-487304", "option": {"color": "Khaki"}, "score": 7.5, "why": "DEFAULT: waffle with fringes"},
       {"card_id": "bath-mat-aliexpress-waffle-bath-mat-248198", "option": {"color": "olive green"}, "score": 7.5, "why": "waffle in olive green"},
@@ -57,11 +57,11 @@
       {"card_id": "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3", "score": 8.5, "why": "DEFAULT: ribbed terracotta"},
       {"card_id": "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3", "score": 7.5, "why": "coarse pottery in sand"},
       {"card_id": "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle", "score": 7.0, "why": "ribbed ceramic in sand"}
-    ], "buyable": ["check", "ws", "yes-low"], "gap": "none"},
+    ], "buyable": ["check", "ws", "yes-low"], "gap": "none", "fb106_dup": {"shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "mediterranean", "target": "B12 rust-glaze dispensers", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #44"}}},
     "soap-dispenser": {"axis": "tone", "picks": [
       {"card_id": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle", "score": 7.0, "why": "DEFAULT: ribbed ceramic in sand"},
       {"card_id": "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3", "option": {"unit": "one terracotta bottle of the set"}, "score": 8.5, "why": "a terracotta unit"}
-    ], "buyable": ["yes-low, ws", "check"], "deliberate": "the default is in sand, so B2 does not show two identical terracotta dispensers", "gap": "none"},
+    ], "buyable": ["yes-low, ws", "check"], "deliberate": "the default is in sand, so B2 does not show two identical terracotta dispensers", "gap": "none", "fb106_dup": {"soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "warm-modern", "target": "B12 rust-glaze pump bottle", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #8"}}},
     "toothbrush-cup": {"note": "small", "picks": [
       {"card_id": "toothbrush-cup-cj-reactive-glaze-tumbler-7", "option": {"color": "Luminous"}, "score": 7.0, "why": "DEFAULT: reactive glaze tumbler"}
     ], "buyable": ["check"], "gap": "a second tumbler", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/11"},
@@ -70,9 +70,9 @@
       {"card_id": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series", "score": 7.0, "why": "sand-oat bud vase"}
     ], "buyable": ["ws", "ws"], "gap": "none"},
     "vanity-tray": {"slot_note": "to register for boho (sheet section 10)", "axis": "shape", "picks": [
-      {"card_id": "key-tray-cj-oval-solid-wood-tray-20x12", "option": {"color": "acacia"}, "score": 7.5, "why": "DEFAULT: oval acacia tray"},
+      {"card_id": "key-tray-aliexpress-acacia-oval-tray-590290", "score": 7.5, "score_src": "card", "buy": "to check (FB106 swap)", "price_ils": null, "why": "DEFAULT (FB106(6), docs/proposals/eye-gate-2026-12-17.md 4.3 #39): replaces key-tray-cj-oval-solid-wood-tray-20x12"},
       {"card_id": "nightstand-tray-aliexpress-acacia-wood-rectangular-tray-with-low-rim", "score": 7.0, "why": "rectangular acacia tray with a low rim"}
-    ], "buyable": ["check", "yes (40%, stock 4)"], "note": "the warm-modern travertine tray is 6.0", "gap": "none"},
+    ], "buyable": ["check (FB106 swap)", "yes (40%, stock 4)"], "note": "the warm-modern travertine tray is 6.0", "gap": "none", "exclude": ["key-tray-cj-oval-solid-wood-tray-20x12"], "fb106_dup": {"key-tray-cj-oval-solid-wood-tray-20x12": {"rule": "swap (FB106(6): not a default in more than two styles)", "was": "key-tray-cj-oval-solid-wood-tray-20x12", "now": "key-tray-aliexpress-acacia-oval-tray-590290", "keeper": "modern-country", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #39"}}},
     "towel-ring": {"picks": [
       {"card_id": "towel-ring-aliexpress-antique-brass-towel-ring", "score": 7.0, "why": "DEFAULT: aged brass, 18"}
     ], "buyable": ["yes-low (29%)"], "note": "the only brass item in the bath", "gap": "none"},
@@ -81,7 +81,7 @@
     ], "buyable": ["ws"], "gap": "none"},
     "window-sill-vase": {"slot_note": "to register for boho (sheet section 10)", "picks": [
       {"card_id": "nightstand-vase-cj-unglazed-white-amphora-26", "score": 7.0, "why": "DEFAULT: a bottle with handles"}
-    ], "buyable": ["yes"], "gap": "none"},
+    ], "buyable": ["yes"], "gap": "none", "fb106_dup": {"nightstand-vase-cj-unglazed-white-amphora-26": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "mediterranean", "target": "boho sill vase (the brief 12-17 draws none)", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #40"}}},
     "vanity-sconces": {"frame": "B2-B", "role": "pair, the hero of B2", "lighting": true, "blocks_hero": true, "picks": [], "buyable": [], "gap": "EMPTY, blocks the hero of B2: a pair of IP44 lamps beside the mirror", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/0"},
     "wall-sconce": {"frame": "B1-B", "lighting": true, "picks": [], "buyable": [], "gap": "EMPTY: an IP44 wall lamp", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/1"},
     "floor-planter": {"picks": [], "buyable": [], "gap": "EMPTY: a terracotta floor pot; seagrass is out here (5.0)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/2"},

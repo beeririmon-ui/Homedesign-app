@@ -51,3 +51,11 @@
 - **א'. מנורת הרצפה:** אין עדיין C6 לרצפה. (1) להשאיר את מנורת האגוז המקופלת כחריג מתועד עד שתימצא (ההמלצה: היא "רגע הגיבור" של MB1, ובלעדיה הפינה כבויה); או (2) לרנדר את MB1 בלי מנורת רצפה.
 - **ב'. הווילון:** להחליף ל-784378 (ההמלצה), כדי ש-180502 יישאר רק בנורדי ובמודרני החם.
 - **אישור 3**, כמו ב-12-09.
+
+## FB106 (2026-12-17): שער העין
+> המקור: `docs/proposals/eye-gate-2026-12-17.md` (4.1–4.3) והחלטות הבעלים FB106. כפילויות (13.1.3) לפי שלושת הכללים של FB106(6). הבחירה (`data/selections/`) כבר מעודכנת; השורות למעלה בטבלה לא שוכתבו, והסעיף הזה גובר עליהן.
+- **curtains:** ברירת המחדל עוברת ל-`curtains-aliexpress-natural-linen-curtains-84-784378` (7.5); `curtains-aliexpress-linen-blend-s-fold-180502` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **bench-basket:** `basket-cj-jute-rope-cylinder` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: C7 willow log basket (AE 3256812572854378, 3256811986686966).
+- **bedding:** `bedding-cj-washed-linen-natural-set` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: country double bedding (ticking / small floral), FB104 colours.
+- **nightstand-vase:** `nightstand-vase-cj-unglazed-white-amphora-26` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: C2 small milk jug (2602190754471608600 or 2602251352141629400, no card yet).
+- **shelf-vase-right:** `open-shelf-ceramics-cj-patina-clay-pitcher-and-jar` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: C11 or C2 jug.

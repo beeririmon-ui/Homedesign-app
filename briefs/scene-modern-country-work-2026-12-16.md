@@ -106,3 +106,11 @@
 - **מנורת התמונה (החוסם):** טיוטת ה-AE צריכה את ההתחברות של הבעלים (FB44). בלעדיה: לרנדר בלי מנורת תמונה, והנוף מואר ממנורת השולחן ומהתלויה (ההמלצה, כדי שהחדר לא ייעצר), ולהוסיף אותה כעריכה כשיש כרטיס.
 - **BIB-FB91:** הכדים C2 במקום האמפורה, והחוסר בוורד-חימר עד שיימצא עציץ טרקוטה.
 - **קרדיט:** שלב 3 של ההערכה. **אישור 3.**
+
+## FB106 (2026-12-17): שער העין
+> המקור: `docs/proposals/eye-gate-2026-12-17.md` (4.1–4.3) והחלטות הבעלים FB106. כפילויות (13.1.3) לפי שלושת הכללים של FB106(6). הבחירה (`data/selections/`) כבר מעודכנת; השורות למעלה בטבלה לא שוכתבו, והסעיף הזה גובר עליהן.
+- **shelf-vase:** ברירת המחדל עוברת ל-`vase-cj-french-matte-white-35` (7.0); `nightstand-vase-cj-unglazed-white-amphora-26` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **basket:** `basket-cj-jute-cotton-rope-cylinder-30-work` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: C7 willow basket.
+- **chair-throw:** `bedspread-cj-six-layer-gauze-quilt` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: C9 quilt.
+- **desk-lamp:** `desk-lamp-aliexpress-solid-wood-table-lamp-045552` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: C6 pleated shade on a brass base.
+- **desk-vase:** `vase-cj-whitewashed-terracotta-amphora-28` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: C2 milk jug 2602190754471608600 (or the relief jug 2602251352141629400), no card yet.

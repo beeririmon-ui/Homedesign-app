@@ -31,20 +31,20 @@
       {"card_id": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270", "score": 7.5, "why": "DEFAULT: slub stripes"},
       {"card_id": "shower-curtain-aliexpress-cotton-linen-look-panel-200x250", "score": 7.0, "why": "cotton linen look"},
       {"card_id": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270", "score": 7.0, "why": "beige flax sheer"}
-    ], "buyable": ["yes", "yes*", "yes*"], "buy_note": "the default is sold in warm-modern", "gap": "real cotton ticking with a 1 cm stripe", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/5"},
+    ], "buyable": ["yes", "yes*", "yes*"], "buy_note": "the default is sold in warm-modern", "gap": "real cotton ticking with a 1 cm stripe", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/5", "fb106_dup": {"shower-curtain-aliexpress-linen-blend-slub-panel-200x270": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "warm-modern", "target": "country ticking or seersucker shower curtain", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #7"}}},
     "vanity-sconces": {"role": "the pair in the hero of B2", "lighting": true, "blocks_hero": true, "picks": [], "buyable": [], "gap": "EMPTY, lighting, blocks B2: opal on antique brass, IP44, CE, 2700K", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/0"},
     "wall-sconce": {"frame": "B1", "lighting": true, "blocks_hero": true, "picks": [], "buyable": [], "gap": "EMPTY, lighting, blocks B1: without a lamp the frame loses 'the lamps are the exposure'", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/1"},
     "ceiling-light": {"lighting": true, "picks": [], "buyable": [], "gap": "EMPTY, lighting: the CJ opal drum scored 6.5; the silver trim is out and CE is not declared", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/2"},
     "bath-mat": {"picks": [
-      {"card_id": "bath-mat-cj-tufted-cotton-frame-beige-40x60", "score": 7.0, "why": "DEFAULT: tufted cotton"}
-    ], "buyable": ["yes*"], "buy_note": "in warm-modern in the khaki SKU", "gap": "a cotton waffle mat (the AE waffle is microfibre)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/4"},
+      {"card_id": "bath-mat-aliexpress-waffle-bath-mat-rug-487304", "score": null, "score_src": "pending (designer scores it for the style)", "buy": "to check (FB106 swap)", "price_ils": null, "why": "DEFAULT (FB106(6), docs/proposals/eye-gate-2026-12-17.md 4.3 #13): replaces bath-mat-cj-tufted-cotton-frame-beige-40x60"}
+    ], "buyable": ["check (FB106 swap)"], "buy_note": "in warm-modern in the khaki SKU", "gap": "a cotton waffle mat (the AE waffle is microfibre)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/4", "exclude": ["bath-mat-cj-tufted-cotton-frame-beige-40x60"], "fb106_dup": {"bath-mat-cj-tufted-cotton-frame-beige-40x60": {"rule": "swap (FB106(6): not a default in more than two styles)", "was": "bath-mat-cj-tufted-cotton-frame-beige-40x60", "now": "bath-mat-aliexpress-waffle-bath-mat-rug-487304", "keeper": "warm-modern", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #13", "score_check": "bath-mat-aliexpress-waffle-bath-mat-rug-487304 has modern-country score None: the designer scores it before render"}}},
     "bath-towels": {"axis": "the tone of white", "picks": [
       {"card_id": "bath-towels-cj-waffle-cotton-milky-white-70x140", "score": 7.5, "why": "DEFAULT: milky white waffle"},
       {"card_id": "bath-towels-cj-cotton-waffle-white", "score": 7.0, "why": "white waffle"}
     ], "buyable": ["yes", "yes*"], "gap": "none"},
     "hand-towel": {"sample_slot": "the wheel: sage, natural and milk (the sheet)", "picks": [
       {"card_id": "hand-towel-aliexpress-pure-linen-towel-38x55", "option": {"color": "sage"}, "score": 7.5, "why": "DEFAULT: pure linen in sage, the sage carrier"}
-    ], "buyable": ["yes"], "gap": "none"},
+    ], "buyable": ["yes"], "gap": "none", "fb106_dup": {"hand-towel-aliexpress-pure-linen-towel-38x55": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "warm-modern", "target": "C12 ticking hand towel", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #1"}}},
     "towel-ring": {"axis": "the base", "picks": [
       {"card_id": "towel-ring-aliexpress-antique-brass-towel-ring", "score": 8.0, "why": "DEFAULT: antique brass ring"},
       {"card_id": "towel-ring-aliexpress-antique-brass-towel-ring-with-engraved-round", "score": 7.0, "why": "engraved round base"},
@@ -52,11 +52,11 @@
     ], "buyable": ["cond", "yes*", "cond"], "buy_note": "about 29%; 22% for v3", "note": "the brass carrier", "gap": "none"},
     "toilet-paper-stand": {"picks": [
       {"card_id": "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with", "option": {"color": "brushed gold only"}, "score": 7.0, "why": "DEFAULT: the brushed gold SKU only"}
-    ], "buyable": ["cond"], "buy_note": "verify the SKU and the satin", "gap": "none"},
+    ], "buyable": ["cond"], "buy_note": "verify the SKU and the satin", "gap": "none", "fb106_dup": {"toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with": {"rule": "infra (FB106(6) rule 2: bath infrastructure is outside 13.1.3)", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #10"}}},
     "bin": {"axis": "material", "picks": [
       {"card_id": "bin-cj-bent-walnut-round-swing-lid", "option": {"color": "willow"}, "score": 7.0, "why": "DEFAULT: bent wood in the willow SKU"},
       {"card_id": "bin-aliexpress-natural-water-hyacinth-waste-basket", "score": 7.0, "why": "water hyacinth"}
-    ], "buyable": ["yes", "yes*"], "buy_note": "the default is sold in warm-modern, in walnut", "gap": "none"},
+    ], "buyable": ["yes", "yes*"], "buy_note": "the default is sold in warm-modern, in walnut", "gap": "none", "fb106_dup": {"bin-cj-bent-walnut-round-swing-lid": {"rule": "infra (FB106(6) rule 2: bath infrastructure is outside 13.1.3)", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #32"}}},
     "toilet-brush": {"axis": "tone", "picks": [
       {"card_id": "toilet-brush-aliexpress-striped-ceramic-holder-165620", "score": 7.0, "why": "DEFAULT: cream stripes"},
       {"card_id": "toilet-brush-cj-fluted-ceramic-holder-black-handle", "score": 7.0, "why": "terracotta"}
@@ -76,19 +76,18 @@
       {"card_id": "toothbrush-cup-cj-reactive-glaze-tumbler-7", "option": {"color": "white with an olive band"}, "score": 7.0, "why": "DEFAULT: the white SKU with an olive band"}
     ], "buyable": ["yes*"], "gap": "a cream or sage cup", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/11"},
     "vanity-vase": {"picks": [
-      {"card_id": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series", "score": 7.0, "why": "DEFAULT: sand-oat bud vase"},
-      {"card_id": "vanity-vase-cj-textured-white-glaze-bud-vase-10", "score": 7.0, "why": "textured white glaze"}
-    ], "buyable": ["yes*", "yes*"], "gap": "none"},
+      {"card_id": "vanity-vase-cj-textured-white-glaze-bud-vase-10", "score": 7.0, "why": "DEFAULT (FB106(6), docs/proposals/eye-gate-2026-12-17.md 4.3 #48): replaces vanity-vase-aliexpress-sand-oat-bud-vase-g-series. textured white glaze"}
+    ], "buyable": ["yes*"], "gap": "none", "exclude": ["vanity-vase-aliexpress-sand-oat-bud-vase-g-series"], "fb106_dup": {"vanity-vase-aliexpress-sand-oat-bud-vase-g-series": {"rule": "swap (FB106(6): not a default in more than two styles)", "was": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series", "now": "vanity-vase-cj-textured-white-glaze-bud-vase-10", "keeper": "nordic", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #48"}}},
     "vanity-tray": {"picks": [
       {"card_id": "desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge", "score": 7.5, "why": "DEFAULT: scalloped rim"}
     ], "buyable": ["yes*"], "gap": "none"},
     "shower-dispensers": {"picks": [
       {"card_id": "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3", "score": 7.5, "why": "DEFAULT: ribbed terracotta, the clay-rose carrier"}
-    ], "buyable": ["yes"], "buy_note": "a wheel in warm-modern", "gap": "none"},
+    ], "buyable": ["yes"], "buy_note": "a wheel in warm-modern", "gap": "none", "fb106_dup": {"shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "mediterranean", "target": "cream ceramic dispensers", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #44"}}},
     "window-sill-vase": {"picks": [
       {"card_id": "vase-cj-whitewashed-terracotta-amphora-28", "score": 7.5, "why": "DEFAULT: whitewashed terracotta amphora"},
       {"card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009", "score": 7.5, "why": "combed clay"}
-    ], "buyable": ["yes*", "yes*"], "gap": "none"},
+    ], "buyable": ["yes*", "yes*"], "gap": "none", "fb106_dup": {"vase-cj-whitewashed-terracotta-amphora-28": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "mediterranean", "target": "small C2 milk jug (2602190754471608600, no card yet)", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #49"}}},
     "towel-ladder": {"picks": [], "buyable": [], "gap": "EMPTY: a honey oak ladder 150-170 (the Bible: 'towels on a wooden ladder')", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/3"},
     "floor-planter": {"picks": [], "buyable": [], "gap": "EMPTY: terracotta", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/6"},
     "ledge-planter": {"picks": [], "buyable": [], "gap": "EMPTY: terracotta", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/bath/8"},

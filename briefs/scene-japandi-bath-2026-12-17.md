@@ -88,3 +88,13 @@
 - **השערים:** כמו ב-12-08 של חדר השינה (§11): הבסיס המואר מהפלייט, ‏RND2, ‏PIX, ‏SIZE, ‏GHOST, ‏CUT, כלל המוצר (L ‏35); ועוד ביקורת קצוות FB94 בזום המלא, ומוצר חד בתקריב (FB96), נבדק בטלפון.
 - **התוצרים:** `assets/renders/bath/japandi/bj-<date>/`, ‏`frame_id` ‏B1, ‏B2; ‏`manifest-wheels.json`: האגרטלון.
 - **אישור 2 ו-3** במנה.
+
+## FB106 (2026-12-17): שער העין
+> המקור: `docs/proposals/eye-gate-2026-12-17.md` (4.1–4.3) והחלטות הבעלים FB106. כפילויות (13.1.3) לפי שלושת הכללים של FB106(6). הבחירה (`data/selections/`) כבר מעודכנת; השורות למעלה בטבלה לא שוכתבו, והסעיף הזה גובר עליהן.
+- **shower-curtain:** ברירת המחדל עוברת ל-`shower-curtain-aliexpress-beige-flax-sheer-panel-200x270` (7.0); `shower-curtain-aliexpress-linen-blend-slub-panel-200x270` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **hand-towel:** `hand-towel-aliexpress-pure-linen-towel-38x55` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: J honeycomb waffle hand towel in coffee.
+- **toothbrush-cup:** `toothbrush-cup-cj-silver-travertine-cup` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: J9 black clay cup (the brief 12-17 draws none).
+- **soap-dispenser:** `soap-dispenser-cj-matte-ceramic-cream-black-pump` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: J9 black clay pump.
+- **toilet-paper-stand:** `toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with` הוא תשתית רחצה, מחוץ לכלל (כלל 2). בלי שינוי.
+- **bin:** `bin-cj-bent-walnut-round-swing-lid` הוא תשתית רחצה, מחוץ לכלל (כלל 2). בלי שינוי.
+- **bath-bucket (4.1):** הדלי זז לצד השני של השרפרף: x ‏5.60–5.84, ‏y ‏10.60–10.84; לפחות 0.02 מהווילון. אם אין מקום, הדלי עומד על השרפרף.

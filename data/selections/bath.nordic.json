@@ -28,7 +28,7 @@
       {"card_id": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: a linen-blend slub panel 200 x 270, gathered in the L corner"},
       {"card_id": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "a beige flax sheer 200 x 270"},
       {"card_id": "shower-curtain-aliexpress-cotton-linen-look-panel-200x250", "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "a cotton-linen look panel 200 x 250"}
-    ], "note": "option 3 at 250: borderline (the ceiling rail at 2.70), in the clay", "gap": "none"},
+    ], "note": "option 3 at 250: borderline (the ceiling rail at 2.70), in the clay", "gap": "none", "fb106_dup": {"shower-curtain-aliexpress-linen-blend-slub-panel-200x270": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "warm-modern", "target": "nordic shower curtain (white waffle or plain linen-look)", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #7"}}},
     "vanity-sconces": {"role": "a pair in B2-N, plus one wall-sconce in B1-N", "buyable": "conditional", "condition": "IP44 and CE", "picks": [
       {"card_id": "vanity-sconces-cj-fluted-resin-updown-white", "score": 7.5, "score_src": "sheet", "buy": "conditional: IP44 and CE (₪259 a pair)", "price_ils": null, "still": "new", "why": "DEFAULT: a fluted white up-down 'matte plaster', beside the fluted window"}
     ], "note": "THE FB50 GAP. The stone 430468 (7.0) is out: not in the bath's lighting materials", "gap": "a buyable IP44 lamp", "gap_ref": "data/leads/nordic-rooms-gaps-2026-12-09.json#/styles/nordic/2"},
@@ -36,18 +36,17 @@
       {"card_id": "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle", "score": 7.5, "score_src": "sheet", "buy": "yes (₪149)", "price_ils": null, "still": "✓", "why": "DEFAULT: sand ribbed ceramic pumps on the ledge"}
     ], "gap": "more options (not named in the sheet)"},
     "bath-mat": {"buyable": "yes", "picks": [
-      {"card_id": "bath-mat-cj-tufted-cotton-frame-beige-40x60", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓ (three colours)", "why": "DEFAULT: a tufted cotton frame mat 40 x 60 in beige"}
-    ], "gap": "more options (not named in the sheet)"},
+      {"card_id": "bath-mat-aliexpress-waffle-bath-mat-248198", "score": 7.0, "score_src": "card", "buy": "to check (FB106 swap)", "price_ils": null, "why": "DEFAULT (FB106(6), docs/proposals/eye-gate-2026-12-17.md 4.3 #13): replaces bath-mat-cj-tufted-cotton-frame-beige-40x60"}
+    ], "gap": "more options (not named in the sheet)", "exclude": ["bath-mat-cj-tufted-cotton-frame-beige-40x60"], "fb106_dup": {"bath-mat-cj-tufted-cotton-frame-beige-40x60": {"rule": "swap (FB106(6): not a default in more than two styles)", "was": "bath-mat-cj-tufted-cotton-frame-beige-40x60", "now": "bath-mat-aliexpress-waffle-bath-mat-248198", "keeper": "warm-modern", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #13"}}},
     "toilet-paper-stand": {"buyable": "to-price", "picks": [
       {"card_id": "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with", "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: a matte black freestanding stand"}
-    ], "gap": "more options (not named in the sheet)"},
+    ], "gap": "more options (not named in the sheet)", "fb106_dup": {"toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with": {"rule": "infra (FB106(6) rule 2: bath infrastructure is outside 13.1.3)", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #10"}}},
     "toilet-brush": {"buyable": "to-price", "picks": [
       {"card_id": "toilet-brush-aliexpress-matte-black-steel-cylinder-245996", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: a matte black steel cylinder, the stand's family"}
     ], "gap": "more options (not named in the sheet)"},
     "candle": {"where": "the ledge", "buyable": "yes", "picks": [
-      {"card_id": "candle-cj-ribbed-matte-ceramic-candle-cup-9", "score": 8.0, "score_src": "sheet", "buy": "yes (₪69, 40.4%)", "price_ils": null, "still": "✓", "why": "DEFAULT: a ribbed matte ceramic candle cup 9, unlit"},
-      {"card_id": "candle-cj-matte-footed-ceramic-cup-12", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "a matte footed ceramic cup 12"}
-    ], "gap": "a third option (not named in the sheet)"},
+      {"card_id": "candle-cj-matte-footed-ceramic-cup-12", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "DEFAULT (FB106(6), docs/proposals/eye-gate-2026-12-17.md 4.3 #33): replaces candle-cj-ribbed-matte-ceramic-candle-cup-9. a matte footed ceramic cup 12"}
+    ], "gap": "a third option (not named in the sheet)", "exclude": ["candle-cj-ribbed-matte-ceramic-candle-cup-9"], "fb106_dup": {"candle-cj-ribbed-matte-ceramic-candle-cup-9": {"rule": "swap (FB106(6): not a default in more than two styles)", "was": "candle-cj-ribbed-matte-ceramic-candle-cup-9", "now": "candle-cj-matte-footed-ceramic-cup-12", "keeper": "warm-modern", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #33"}}},
     "reed-diffuser": {"where": "the ledge", "buyable": "yes", "picks": [
       {"card_id": "reed-diffuser-cj-travertine-look-bamboo-lid-milktea", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "DEFAULT: a travertine-look diffuser with a bamboo lid"}
     ], "gap": "more options (not named in the sheet)"},
@@ -58,10 +57,10 @@
     "soap-dispenser": {"buyable": "yes", "picks": [
       {"card_id": "soap-dispenser-cj-matte-ceramic-cream-black-pump", "score": 7.0, "score_src": "sheet", "buy": "yes (₪69)", "price_ils": null, "still": "new", "why": "DEFAULT: matte cream ceramic with a black pump"},
       {"card_id": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle", "score": 7.5, "score_src": "sheet", "buy": "yes", "price_ils": null, "still": "✓", "why": "the kitchen's sink set, so not the default here"}
-    ], "gap": "a third option (not named in the sheet)"},
+    ], "gap": "a third option (not named in the sheet)", "fb106_dup": {"soap-dispenser-cj-matte-ceramic-cream-black-pump": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "modern-country", "target": "white matte ceramic pump", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #45"}}},
     "toothbrush-cup": {"buyable": "yes", "picks": [
       {"card_id": "toothbrush-cup-cj-silver-travertine-cup", "score": 8.0, "score_src": "sheet", "buy": "yes (₪149)", "price_ils": null, "still": "✓", "why": "DEFAULT: a honed silver travertine cup, a small stone item"}
-    ], "gap": "more options (not named in the sheet)"},
+    ], "gap": "more options (not named in the sheet)", "fb106_dup": {"toothbrush-cup-cj-silver-travertine-cup": {"rule": "exception on record", "why": "FB102 (\"גם וגם\"): the travertine stays the nordic default as an exception; a nordic wood / light ceramic option joins the wheel", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #24"}}},
     "vanity-vase": {"axis": "colour", "sample_slot": true, "buyable": "to-price", "picks": [
       {"card_id": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series", "score": 8.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: a sand-oat bud vase with one green branch (filler)"},
       {"card_id": "vanity-vase-cj-matte-black-pottery-bud-vase-10", "score": 7.0, "score_src": "sheet", "buy": "yes (₪49)", "price_ils": null, "still": "✓", "why": "a matte black pottery bud vase 10 (adds charcoal)"}
@@ -69,7 +68,7 @@
     "towel-ring": {"role": "a ring with a hand towel (2 products)", "buyable": "yes", "picks": [
       {"set_id": "A", "items": ["towel-ring-aliexpress-1-2pcs-bathroom-towel-842335", "hand-towel-aliexpress-pure-linen-towel-38x55"], "item_options": [null, {"color": "linen"}], "item_scores": [8.0, 7.5], "buy": "yes + yes", "price_ils": null, "still": "✓ ✓ (the towel by recolour)", "why": "DEFAULT: the ring with a pure linen hand towel in linen"},
       {"set_id": "B", "items": ["towel-ring-cj-matte-black-aluminium-ring-16"], "item_scores": [7.0], "buy": "to price", "price_ils": null, "why": "a matte black aluminium ring 16"}
-    ], "gap": "a third option (not named in the sheet)"},
+    ], "gap": "a third option (not named in the sheet)", "fb106_dup": {"hand-towel-aliexpress-pure-linen-towel-38x55": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "warm-modern", "target": "white waffle hand towel (the towel in the towel-ring set)", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #1"}}},
     "storage-basket": {"where": "the vanity's shelf", "buyable": "to-price", "picks": [
       {"card_id": "storage-basket-cj-cotton-rope-basket-43x33x19", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: a cotton rope basket 43 x 33 x 19"}
     ], "gap": "more options (not named in the sheet)"},

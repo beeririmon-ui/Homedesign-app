@@ -97,3 +97,14 @@
 - **התאורה (FB50, החוסם):** אין מנורת IP44 על פליז עם אופל שאפשר לקנות. (1) לחכות לליקוט (ההמלצה: הרחצה היא בכל מקרה אחרונה); (2) לרנדר עם מנורות "עוד לא במכירה" כשיימצא מועמד בלי הצהרה (FB73).
 - **BIB-FB91:** ערכת הכיור C12 כעמדה חדשה, והקנקן במקום האמפורה.
 - **קרדיט:** שלב 3. **אישור 3** לשני הפריימים.
+
+## FB106 (2026-12-17): שער העין
+> המקור: `docs/proposals/eye-gate-2026-12-17.md` (4.1–4.3) והחלטות הבעלים FB106. כפילויות (13.1.3) לפי שלושת הכללים של FB106(6). הבחירה (`data/selections/`) כבר מעודכנת; השורות למעלה בטבלה לא שוכתבו, והסעיף הזה גובר עליהן.
+- **bath-mat:** ברירת המחדל עוברת ל-`bath-mat-aliexpress-waffle-bath-mat-rug-487304` (ציון לסגנון חסר: המעצב מדרג לפני רינדור); `bath-mat-cj-tufted-cotton-frame-beige-40x60` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **vanity-vase:** ברירת המחדל עוברת ל-`vanity-vase-cj-textured-white-glaze-bud-vase-10` (7.0); `vanity-vase-aliexpress-sand-oat-bud-vase-g-series` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **hand-towel:** `hand-towel-aliexpress-pure-linen-towel-38x55` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: C12 ticking hand towel.
+- **shower-curtain:** `shower-curtain-aliexpress-linen-blend-slub-panel-200x270` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: country ticking or seersucker shower curtain.
+- **shower-dispensers:** `shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: cream ceramic dispensers.
+- **window-sill-vase:** `vase-cj-whitewashed-terracotta-amphora-28` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: small C2 milk jug (2602190754471608600, no card yet).
+- **toilet-paper-stand:** `toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with` הוא תשתית רחצה, מחוץ לכלל (כלל 2). בלי שינוי.
+- **bin:** `bin-cj-bent-walnut-round-swing-lid` הוא תשתית רחצה, מחוץ לכלל (כלל 2). בלי שינוי.

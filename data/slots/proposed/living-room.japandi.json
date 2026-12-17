@@ -2,19 +2,21 @@
   "room": "living",
   "style": "japandi",
   "base": "data/slots/living-room.json",
-  "status": "proposal 2026-12-16 (master-designer, 0 tokens). Pending owner approval BIB-FB91. Not binding. M0-J rendered and approved (FB52, without frames); FB92.1 reopened its wall; FB99 approved R6 and R7 on the eye-gate condition.",
+  "status": "proposal 2026-12-16 (master-designer, 0 tokens). Pending owner approval BIB-FB91. Not binding. M0-J rendered and approved (FB52, without frames); FB92.1 reopened its wall; FB99 approved R6 and R7 on the eye-gate condition. FB106 (2026-12-17): the eye gate (docs/proposals/eye-gate-2026-12-17.md) and the owner decisions FB106 are applied here.",
   "source": ["docs/design-bible/japandi.md 13 (proposal 1.1)", "docs/proposals/fb91-style-signatures-2026-12-14.md 3.1", "docs/proposals/fb91-picks-2026-12-16.md 5"],
   "frames": ["M0-J", "M1-J"],
   "signatures_in_frame": ["J3 (scroll)", "the paper / pleated lantern (exclusive)", "J1 (ikebana)", "J4 (igusa)", "J5 (zabuton)", "J11 (incense)"],
   "unchanged_slots": ["curtains", "wall-sconce", "floor-lamp", "planter", "sofa-cover", "cushions", "magazine-holder", "bowl", "candle-holders", "pendant"],
   "changed_slots": {
-    "framed-art": {"typology": "J3 one hanging scroll (kakejiku)", "replaces": "the print trio (in the wheel; each print needs its own edit, FB52)", "position": "right wall between the sconce pair (u about 0.80-0.93), 40 x 120, centre Z 1.40, about 25 from each sconce; the bottom rod free 1-2 cm off the wall", "default": "1478623064148283392 40x120, the design chosen at the visual gate from A-I (ink abstract, branch or stone; any letter fails)", "wheel": "up to 5 designs of the same SKU in code (homography), then framed-art-aliexpress-japandi-bare-branch-70x100-776445 and framed-art-aliexpress-japanese-wabi-sabi-tree-176323", "status": "conditional: visual gate"},
+    "framed-art": {"typology": "J3 one hanging scroll (kakejiku)", "replaces": "the print trio (in the wheel; each print needs its own edit, FB52)", "position": "right wall between the sconce pair (u about 0.80-0.93), 40 x 120, centre Z 1.40, about 25 from each sconce; the bottom rod free 1-2 cm off the wall", "default": "a blank natural linen hanging scroll 40 x 120 on walnut rods (the product; sourcing: 'blank linen scroll walnut rod 40x120', no card yet) + the studio's own ink print (FB78, our rights): ink abstract, branch or stone; no letter", "wheel": "more studio ink designs on the same scroll in code (homography, 0 tokens), then framed-art-aliexpress-japandi-bare-branch-70x100-776445 and framed-art-aliexpress-japanese-wabi-sabi-tree-176323", "status": "decided FB106(4) 2026-12-17 (owner); R6 = Q84 waits on the blank scroll's card", "print_art": {"job": "print-art", "registry": "slot framed-art + PR1: registry.is_print() -> executor 'code' (assets/renders/tools/print-art.json + site/tools/tour/print_quads.py; FB67/FB93), 0 credits", "hardware": "Q84 (R6) is the only token job: the blank scroll's rods and linen edited into M0-J from a studio still of the real card"}, "rejected": {"1478623064148283392 (all 9 designs)": "light-wood rods, not walnut; design A a coloured landscape with a bridge, another Fuji and a blue sea (6.0)"}},
     "accent-sconces": {"typology": "fabric panel cube", "replaces": "travertine-cylinder-walnut-choice (same card as warm modern, W2)", "default": "bedside-sconces-cj-white-fabric-cube-15", "wheel": ["travertine-block-updown-8x16 (stays)"], "status": "yes (FB99 R7)"},
     "vase": {"typology": "J1 suiban with kenzan on the sill shelf", "replaces": "the clay jar (589009 leaves)", "status": "lead AE 3256810215663471 (~6.5): gap at 7"},
     "rug": {"typology": "J4 igusa rush with a linen border", "replaces": "placeholder", "status": "placeholder 'soon'; real igusa leads weak (PP core)"},
     "pouf": {"typology": "J5 zabuton / zafu", "replaces": "the Q35 pouf", "status": "leads (AE, old)"},
     "basket": {"typology": "low paper-cord basket in ink", "replaces": "the seagrass basket", "status": "gap (existing)"}
   },
-  "new_slots": {"incense-holder": {"typology": "J11 iron or black clay incense holder 8-12", "replaces": null, "position": "on the sill shelf, beside the ikebana", "frames": ["M1-J"], "status": "gap"}},
+  "new_slots": {
+    "incense-holder": {"typology": "J11 iron or black clay incense holder 8-12", "replaces": null, "position": "on the sill shelf, beside the ikebana", "frames": ["M1-J"], "status": "gap"}
+  },
   "removed_slots": {"wall-decor": "absorbed: the scroll closes the old wall-decor gap", "table-runner": "the Bible already allows a second tray instead"}
 }

@@ -91,3 +91,11 @@
 - **א'. B2-B:** לרנדר את B1 עכשיו ואת B2 כשיש IP44 (ההמלצה), או לחכות עם החדר כולו.
 - ~~**ב'. מגבות החמאם**~~ **נסגרה ב-FB103(4), 2026-12-17 (הבעלים): כן, חמאם בוהו.** המגבת היהלומית היא ברירת המחדל.
 - **אישור 2 ו-3** במנה.
+
+## FB106 (2026-12-17): שער העין
+> המקור: `docs/proposals/eye-gate-2026-12-17.md` (4.1–4.3) והחלטות הבעלים FB106. כפילויות (13.1.3) לפי שלושת הכללים של FB106(6). הבחירה (`data/selections/`) כבר מעודכנת; השורות למעלה בטבלה לא שוכתבו, והסעיף הזה גובר עליהן.
+- **vanity-tray:** ברירת המחדל עוברת ל-`key-tray-aliexpress-acacia-oval-tray-590290` (7.5); `key-tray-cj-oval-solid-wood-tray-20x12` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **hand-towel:** `hand-towel-aliexpress-pure-linen-towel-38x55` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: B hammam diamond-weave hand towel (hand size).
+- **soap-dispenser:** `soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: B12 rust-glaze pump bottle.
+- **window-sill-vase:** `nightstand-vase-cj-unglazed-white-amphora-26` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: boho sill vase (the brief 12-17 draws none).
+- **shower-dispensers:** `shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: B12 rust-glaze dispensers.

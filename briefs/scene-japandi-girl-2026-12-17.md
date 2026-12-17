@@ -44,3 +44,11 @@
 
 ## 6. השערים, התוצרים והאישורים
 כמו אצל הילד. ‏`assets/renders/girl/japandi/kgj-<date>/`. אישור 2 ו-3 במנה.
+
+## FB106 (2026-12-17): שער העין
+> המקור: `docs/proposals/eye-gate-2026-12-17.md` (4.1–4.3) והחלטות הבעלים FB106. כפילויות (13.1.3) לפי שלושת הכללים של FB106(6). הבחירה (`data/selections/`) כבר מעודכנת; השורות למעלה בטבלה לא שוכתבו, והסעיף הזה גובר עליהן.
+- **desk-lamp:** ברירת המחדל עוברת ל-`wall-sconce-cj-black-swing-arm-wood-shade` (7.5); `desk-lamp-aliexpress-solid-wood-table-lamp-045552` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **bookshelf:** `bookshelf-cj-natural-wood-ledge-pair-42-x2` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: japandi ledge in smoked oak or walnut.
+- **roman-blind:** `roman-blind-aliexpress-cordless-linen-roman-shades-632151` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: roman-blind-aliexpress-modern-cotton-linen-farbic-488628 once sourcing confirms cordless (FB50) and the designer scores it for japandi; then it swaps in.
+- **doll:** `doll-aliexpress-linen-bunny-doll-063285` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: japandi toy (toy wheel).
+- **floor-cushion:** כמו בחדר הילד: J5 ברירת מחדל (פער), כריות הקש בגלגל.

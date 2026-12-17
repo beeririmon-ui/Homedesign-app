@@ -75,3 +75,10 @@
 - **א'. D0:** בחירה בין שני הקונספטים לפני פלייט.
 - **ב'. HT בלי אמפורה ובלי מנורה:** ההמלצה, לרנדר את D0 ואת HDx עכשיו, ואת HT כשהאמפורה הישראלית והמנורה סגורות (הן נושאות את הפריים). ‏HC מחכה למנורת תקרה.
 - **אישור 2 ו-3** במנה.
+
+## FB106 (2026-12-17): שער העין
+> המקור: `docs/proposals/eye-gate-2026-12-17.md` (4.1–4.3) והחלטות הבעלים FB106. כפילויות (13.1.3) לפי שלושת הכללים של FB106(6). הבחירה (`data/selections/`) כבר מעודכנת; השורות למעלה בטבלה לא שוכתבו, והסעיף הזה גובר עליהן.
+- **console-vessel:** ברירת המחדל עוברת ל-`vase-cj-whitewashed-terracotta-amphora-28` (9.0); `vase-cj-textured-white-stoneware` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **bench-cushion:** `bench-cushion-aliexpress-linen-look-flat-cushion-110x35x3` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: M6 striped bench cushion.
+- **gallery-stool:** `gallery-stool-cj-cane-seat-round-stool-32x45` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: M8 cork stool.
+- **key-tray:** `key-tray-cj-oval-solid-wood-tray-20x12` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: M4 olive-wood tray.

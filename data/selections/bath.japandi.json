@@ -27,9 +27,8 @@
   "slots": {
     "bath-bucket": {"frame": "B1", "signature": "J10", "fb103": "FB103(1) 2026-12-17: the second signature type of the room (J9 is the first); slot proposed in data/slots/proposed/bath.japandi.json", "picks": [], "buyable": "gap", "gap": "a hinoki bath bucket (yuoke), d 22-28, h 13-17, pale hinoki", "gap_ref": "data/leads/prep-gaps-2026-12-16.md#fb103"},
     "shower-curtain": {"axis": "opacity and slub", "half_wheel": true, "buyable": "to-price", "picks": [
-      {"card_id": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: linen-blend slub panel, gathered in the corner (B1 hero)"},
-      {"card_id": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "beige flax sheer panel"}
-    ], "gap": "a curtain in dark stone (the wheel's third option)", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/16"},
+      {"card_id": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "DEFAULT (FB106(6), docs/proposals/eye-gate-2026-12-17.md 4.3 #7): replaces shower-curtain-aliexpress-linen-blend-slub-panel-200x270. beige flax sheer panel"}
+    ], "gap": "a curtain in dark stone (the wheel's third option)", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/16", "exclude": ["shower-curtain-aliexpress-linen-blend-slub-panel-200x270"], "fb106_dup": {"shower-curtain-aliexpress-linen-blend-slub-panel-200x270": {"rule": "swap (FB106(6): not a default in more than two styles)", "was": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270", "now": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270", "keeper": "warm-modern", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #7"}}},
     "vanity-sconces": {"frame": "B2", "role": "pair", "axis": "material", "buyable": "to-price", "picks": [
       {"card_id": "vanity-sconces-aliexpress-ip65-updown-white-175", "option": {"sku": "black", "size": "175 x 90 x 28", "power": "12 W warm"}, "score": 7.5, "score_src": "sheet", "buy": "yes, to price (CE declared, IP65; landed ₪53, 40% of ₪129 per unit)", "price_ils": null, "still": "new", "why": "DEFAULT: the black up-down pair by the mirror: 'matte black fittings' (Bible 2.1); no paper or fabric"},
       {"card_id": "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468", "score": 7.0, "score_src": "sheet", "buy": "yes, to price (CE declared, IP65)", "price_ils": null, "why": "natural stone cube"}
@@ -49,10 +48,10 @@
     "storage-basket": {"buyable": "none", "picks": [], "gap": "EMPTY: the three cream baskets are 6.0-6.5", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/15"},
     "toilet-paper-stand": {"buyable": "to-price", "picks": [
       {"card_id": "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: matte black freestanding stand"}
-    ], "note": "763442 (6.5) joins the stand and the brush into one busy body", "gap": "not named in the sheet (one option)"},
+    ], "note": "763442 (6.5) joins the stand and the brush into one busy body", "gap": "not named in the sheet (one option)", "fb106_dup": {"toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with": {"rule": "infra (FB106(6) rule 2: bath infrastructure is outside 13.1.3)", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #10"}}},
     "bin": {"buyable": "to-price", "picks": [
       {"card_id": "bin-cj-bent-walnut-round-swing-lid", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: bent walnut, the room's dark wood"}
-    ], "gap": "not named in the sheet (one option)"},
+    ], "gap": "not named in the sheet (one option)", "fb106_dup": {"bin-cj-bent-walnut-round-swing-lid": {"rule": "infra (FB106(6) rule 2: bath infrastructure is outside 13.1.3)", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #32"}}},
     "toilet-brush": {"buyable": "to-price", "picks": [
       {"card_id": "toilet-brush-aliexpress-matte-black-steel-cylinder-245996", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "new", "why": "DEFAULT: matte black steel cylinder"},
       {"card_id": "toilet-brush-cj-fluted-ceramic-holder-black-handle", "option": {"color": "charcoal"}, "score": 7.0, "score_src": "sheet", "buy": "yes (₪89, 6.7%)", "price_ils": null, "still": "recolour", "why": "fluted ceramic in charcoal"}
@@ -68,10 +67,10 @@
     "soap-dispenser": {"buyable": "yes", "picks": [
       {"card_id": "soap-dispenser-cj-matte-ceramic-cream-black-pump", "score": 7.0, "score_src": "sheet", "buy": "yes (₪69, 6.4%)", "price_ils": null, "still": "new", "why": "DEFAULT: matte cream ceramic, black pump"},
       {"card_id": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle", "score": 7.0, "score_src": "sheet", "buy": "yes (₪59, 19.7%)", "price_ils": null, "why": "the kitchen sink set's dispenser, so not the default here"}
-    ], "gap": "not named in the sheet (2 options)"},
+    ], "gap": "not named in the sheet (2 options)", "fb106_dup": {"soap-dispenser-cj-matte-ceramic-cream-black-pump": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "modern-country", "target": "J9 black clay pump", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #45"}}},
     "toothbrush-cup": {"buyable": "yes", "picks": [
       {"card_id": "toothbrush-cup-cj-silver-travertine-cup", "score": 7.5, "score_src": "sheet", "buy": "yes (₪149, 6.0%)", "price_ils": null, "still": "✓", "why": "DEFAULT: grey stone"}
-    ], "gap": "not named in the sheet (one option)"},
+    ], "gap": "not named in the sheet (one option)", "fb106_dup": {"toothbrush-cup-cj-silver-travertine-cup": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "warm-modern", "target": "J9 black clay cup (the brief 12-17 draws none)", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #24"}}},
     "vanity-vase": {"axis": "colour and texture", "sample_slot": true, "buyable": "yes", "picks": [
       {"card_id": "vanity-vase-cj-matte-black-pottery-bud-vase-10", "score": 8.0, "score_src": "sheet", "buy": "yes (₪49, 14.8%)", "price_ils": null, "still": "✓", "why": "DEFAULT: matte black pottery bud vase"},
       {"card_id": "vanity-vase-cj-wood-fired-stoneware-bud-vase-12", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "wood-fired stoneware"},
@@ -82,7 +81,7 @@
     ], "note": "brass and stainless were rejected", "gap": "not named in the sheet (one option)"},
     "hand-towel": {"buyable": "to-price", "picks": [
       {"card_id": "hand-towel-aliexpress-pure-linen-towel-38x55", "option": {"color": "khaki"}, "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "recolour", "why": "DEFAULT: pure linen in khaki"}
-    ], "gap": "not named in the sheet (one option)"},
+    ], "gap": "not named in the sheet (one option)", "fb106_dup": {"hand-towel-aliexpress-pure-linen-towel-38x55": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "warm-modern", "target": "J honeycomb waffle hand towel in coffee", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #1"}}},
     "shower-dispensers": {"role": "3 bottles", "buyable": "to-price", "picks": [
       {"card_id": "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3", "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: sand coarse pottery, the three bottles in the niche"},
       {"card_id": "shower-dispensers-cj-sand-ribbed-ceramic-pump-bottle", "score": 7.5, "score_src": "sheet", "buy": "yes (₪149, 27.9%)", "price_ils": null, "still": "✓", "why": "sand ribbed ceramic"}

@@ -49,3 +49,13 @@
 
 ## 6. השערים, התוצרים והאישורים
 כמו אצל הילד. ‏`assets/renders/girl/mediterranean/kgmed-<date>/`. אישור 2 ו-3 במנה.
+
+## FB106 (2026-12-17): שער העין
+> המקור: `docs/proposals/eye-gate-2026-12-17.md` (4.1–4.3) והחלטות הבעלים FB106. כפילויות (13.1.3) לפי שלושת הכללים של FB106(6). הבחירה (`data/selections/`) כבר מעודכנת; השורות למעלה בטבלה לא שוכתבו, והסעיף הזה גובר עליהן.
+- **bookshelf:** ברירת המחדל עוברת ל-`bookshelf-aliexpress-natural-wood-floating-bookshelf-230106` (7.0); `bookshelf-cj-natural-wood-ledge-pair-42-x2` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **toy-basket:** ברירת המחדל עוברת ל-`toy-basket-cj-cotton-rope-white` (7.0); `toy-basket-cj-jute-rope-cylinder` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **soft-toy:** ברירת המחדל עוברת ל-`soft-toy-aliexpress-30cm-lovely-curly-teddy-548628` (7.0); `soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **bedding:** `bedding-cj-muslin-cotton-duvet-dune` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: mediterranean single bedding, FB104 colours.
+- **bedspread:** `bedspread-cj-six-layer-gauze-quilt` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: mediterranean bedspread, FB104 colours.
+- **bench-cushion:** `bench-cushion-aliexpress-linen-look-flat-cushion-110x35x3` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: M6 striped bench cushion.
+- **doll:** `doll-aliexpress-linen-bunny-doll-063285` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: mediterranean toy (toy wheel).

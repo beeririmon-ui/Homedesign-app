@@ -86,3 +86,13 @@
 - **החוסם, IP44 (FB50):** אין מנורת רחצה עם IP44 מוצהר שאפשר לקנות. האפשרויות: (1) לחכות לליקוט (ההמלצה); (2) לרנדר עם `vanity-sconces-cj-fluted-resin-updown-white` כ"עוד לא במכירה" עד שתגיע הצהרה מהספק (FB73).
 - **BIB-FB91 (ב'):** הכוס והדיפיוזר מטרוורטין יוצאים (ההמלצה), או נשארים ברחצה כחריג, כי האבן כאן היא חלק מהאדריכלות.
 - **קרדיט:** שלב 2 של ההערכה. **אישור 3** לשני הפריימים.
+
+## FB106 (2026-12-17): שער העין
+> המקור: `docs/proposals/eye-gate-2026-12-17.md` (4.1–4.3) והחלטות הבעלים FB106. כפילויות (13.1.3) לפי שלושת הכללים של FB106(6). הבחירה (`data/selections/`) כבר מעודכנת; השורות למעלה בטבלה לא שוכתבו, והסעיף הזה גובר עליהן.
+- **bath-mat:** ברירת המחדל עוברת ל-`bath-mat-aliexpress-waffle-bath-mat-248198` (7.0); `bath-mat-cj-tufted-cotton-frame-beige-40x60` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **candle:** ברירת המחדל עוברת ל-`candle-cj-matte-footed-ceramic-cup-12` (7.0); `candle-cj-ribbed-matte-ceramic-candle-cup-9` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **towel-ring:** `hand-towel-aliexpress-pure-linen-towel-38x55` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: white waffle hand towel (the towel in the towel-ring set).
+- **shower-curtain:** `shower-curtain-aliexpress-linen-blend-slub-panel-200x270` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: nordic shower curtain (white waffle or plain linen-look).
+- **soap-dispenser:** `soap-dispenser-cj-matte-ceramic-cream-black-pump` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: white matte ceramic pump.
+- **toilet-paper-stand:** `toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with` הוא תשתית רחצה, מחוץ לכלל (כלל 2). בלי שינוי.
+- **toothbrush-cup:** `toothbrush-cup-cj-silver-travertine-cup` נשאר: החריג של FB102 ("גם וגם"), וחלופה נורדית נכנסת לגלגל.

@@ -37,7 +37,7 @@
     ], "buyable": ["cond"], "buy_note": "a draft AE card, as in the corridor", "gap": "lighting, blocks W0", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/work/0"},
     "desk-lamp": {"lighting": true, "picks": [
       {"card_id": "desk-lamp-aliexpress-solid-wood-table-lamp-045552", "score": 7.5, "why": "DEFAULT: wood with a pleated shade, the Bible's 'linen and wood desk lamp'"}
-    ], "buyable": ["yes"], "buy_note": "CE, 42% at the price of the hall's card", "gap": "none"},
+    ], "buyable": ["yes"], "buy_note": "CE, 42% at the price of the hall's card", "gap": "none", "fb106_dup": {"desk-lamp-aliexpress-solid-wood-table-lamp-045552": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "nordic", "target": "C6 pleated shade on a brass base", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #35"}}},
     "wall-sconce": {"lighting": true, "picks": [
       {"card_id": "accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on", "score": 7.5, "why": "DEFAULT: ceramic tulip"},
       {"card_id": "wall-sconce-aliexpress-cream-glazed-ceramic-wall-lamp-on-brass", "score": 7.0, "why": "cream ceramic on brass"}
@@ -68,14 +68,13 @@
     "desk-vase": {"note": "the clay-rose carrier", "picks": [
       {"card_id": "vase-cj-whitewashed-terracotta-amphora-28", "score": 7.5, "why": "DEFAULT: whitewashed terracotta amphora"},
       {"card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009", "score": 7.5, "why": "combed clay"}
-    ], "buyable": ["yes*", "yes*"], "gap": "none"},
+    ], "buyable": ["yes*", "yes*"], "gap": "none", "fb106_dup": {"vase-cj-whitewashed-terracotta-amphora-28": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "mediterranean", "target": "C2 milk jug 2602190754471608600 (or the relief jug 2602251352141629400), no card yet", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #49"}}},
     "framed-art-2": {"picks": [
       {"card_id": "framed-art-aliexpress-vintage-sketch-885707-work", "option": {"design": "another design"}, "score": 7.5, "why": "DEFAULT: botanical sketch, another design"}
     ], "buyable": ["PR1"], "gap": "none"},
     "shelf-vase": {"picks": [
-      {"card_id": "nightstand-vase-cj-unglazed-white-amphora-26", "score": 7.0, "why": "DEFAULT: unglazed white amphora"},
-      {"card_id": "vase-cj-french-matte-white-35", "score": 7.0, "why": "matte white"}
-    ], "buyable": ["yes", "yes*"], "buy_note": "the sheet gives 'yes; yes*' for shelf-vase and shelf-object together", "gap": "none"},
+      {"card_id": "vase-cj-french-matte-white-35", "score": 7.0, "why": "DEFAULT (FB106(6), docs/proposals/eye-gate-2026-12-17.md 4.3 #40): replaces nightstand-vase-cj-unglazed-white-amphora-26. matte white"}
+    ], "buyable": ["yes*"], "buy_note": "the sheet gives 'yes; yes*' for shelf-vase and shelf-object together", "gap": "none", "exclude": ["nightstand-vase-cj-unglazed-white-amphora-26"], "fb106_dup": {"nightstand-vase-cj-unglazed-white-amphora-26": {"rule": "swap (FB106(6): not a default in more than two styles)", "was": "nightstand-vase-cj-unglazed-white-amphora-26", "now": "vase-cj-french-matte-white-35", "keeper": "mediterranean", "src": "briefs/scene-modern-country-work-2026-12-16.md"}}},
     "shelf-object": {"picks": [
       {"card_id": "bowl-cj-speckled-stoneware-rattan-handle-bowl-19", "score": 7.0, "why": "DEFAULT: speckled stoneware bowl with rattan handles"}
     ], "buyable": ["yes*"], "buy_note": "the sheet gives 'yes; yes*' for shelf-vase and shelf-object together", "gap": "none"},
@@ -88,14 +87,14 @@
     ], "buyable": ["yes*"], "gap": "brass or honey oak", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/work/3"},
     "basket": {"picks": [
       {"card_id": "basket-cj-jute-cotton-rope-cylinder-30-work", "score": 7.0, "why": "DEFAULT: jute and cotton rope cylinder"}
-    ], "buyable": ["yes*"], "gap": "none"},
+    ], "buyable": ["yes*"], "gap": "none", "fb106_dup": {"basket-cj-jute-cotton-rope-cylinder-30-work": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "japandi", "target": "C7 willow basket", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #27"}}},
     "waste-basket": {"picks": [
       {"card_id": "waste-basket-aliexpress-water-hyacinth-bin-19x28-pair-057684", "score": 7.0, "why": "DEFAULT: water hyacinth bin"}
     ], "buyable": ["yes*"], "gap": "none"},
     "chair-throw": {"picks": [
       {"card_id": "bedspread-cj-six-layer-gauze-quilt", "score": 7.5, "why": "DEFAULT: six-layer gauze (choose a sage SKU, per the accent note)"},
       {"card_id": "bench-throw-cj-waffle-blanket-200x230-beige", "score": 7.0, "why": "beige waffle"}
-    ], "buyable": ["yes*", "yes"], "gap": "none"},
+    ], "buyable": ["yes*", "yes"], "gap": "none", "fb106_dup": {"bedspread-cj-six-layer-gauze-quilt": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "japandi", "target": "C9 quilt", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #29"}}},
     "rug": {"picks": [
       {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: flat wool in cream with a thin umber stripe, 160 x 230"}
     ], "buyable": ["placeholder"], "gap": "none: a wheel slot for partner rugs (FB43)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/placeholder_rugs_FB43/work rug"},

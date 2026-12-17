@@ -87,3 +87,14 @@
 - **התוצרים:** `assets/renders/bath/mediterranean/bmed-<date>/`, ‏`frame_id` ‏B1, ‏B2; ‏`manifest-wheels.json`: הפשטמל.
 - ~~**א'. החתימה השנייה**~~ **נסגרה ב-FB103(1), 2026-12-17:** שני סוגים שונים. נוספה העמדה `olive-wood-soap-dish` (M4), והחדר מחכה לסוג השני (סבונייה, שרפרף או שטיחון).
 - **אישור 2 ו-3** במנה.
+
+## FB106 (2026-12-17): שער העין
+> המקור: `docs/proposals/eye-gate-2026-12-17.md` (4.1–4.3) והחלטות הבעלים FB106. כפילויות (13.1.3) לפי שלושת הכללים של FB106(6). הבחירה (`data/selections/`) כבר מעודכנת; השורות למעלה בטבלה לא שוכתבו, והסעיף הזה גובר עליהן.
+- **hand-towel:** `hand-towel-aliexpress-pure-linen-towel-38x55` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: M6 peshtemal hand towel.
+- **shower-curtain:** `shower-curtain-aliexpress-linen-blend-slub-panel-200x270` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: M6 striped peshtemal shower curtain.
+- **soap-dispenser:** `soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: one bottle of shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3, if CJ sells it singly (sourcing checks); else a terracotta pump.
+- **bath-mat:** `bath-mat-cj-tufted-cotton-frame-beige-40x60` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: M5 esparto bath mat.
+- **toothbrush-cup:** `toothbrush-cup-cj-silver-travertine-cup` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: cream / reactive-glaze cup; toothbrush-cup-cj-reactive-glaze-tumbler-7 is mediterranean 6.0 (under 7), so it does not swap in (the brief 12-17 draws none).
+- **candle:** `candle-cj-ribbed-matte-ceramic-candle-cup-9` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: terracotta candle cup.
+- **toilet-paper-stand:** `toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with` הוא תשתית רחצה, מחוץ לכלל (כלל 2). בלי שינוי.
+- **olive-wood-soap-dish (4.1):** במקום סבונייה, עדיף מגש כיור קטן מעץ זית מתחת למתקן הסבון ולכוס, ‏22–26 × 12–14 × 2–3, מרכז (6.09, 12.63); המתקן והכוס עולים 1.8 ס"מ. החלופה: סבונייה ב-(6.12, 12.48), לפחות 0.05 מ-Y ‏12.39. מעודכן ב-`data/slots/proposed/bath.mediterranean.json`.

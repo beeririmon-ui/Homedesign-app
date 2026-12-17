@@ -2,7 +2,7 @@
   "room": "bath",
   "style": "mediterranean",
   "base": "data/slots/bath.json",
-  "status": "proposal 2026-12-16 (master-designer, 0 tokens). Pending owner approval BIB-FB91. Not binding. Not rendered; IP44 (FB50). Brief not written (third group).",
+  "status": "proposal 2026-12-16 (master-designer, 0 tokens). Pending owner approval BIB-FB91. Not binding. Not rendered; IP44 (FB50). Brief not written (third group). FB106 (2026-12-17): the eye gate (docs/proposals/eye-gate-2026-12-17.md) and the owner decisions FB106 are applied here.",
   "source": ["docs/design-bible/mediterranean.md 13", "docs/proposals/fb91-style-signatures-2026-12-14.md 3.3"],
   "frames": ["B1-MED", "B2-MED"],
   "unchanged_slots": ["shower-dispensers", "wall-sconce", "vanity-sconces", "bath-mat", "shower-curtain", "floor-planter", "towel-ladder", "storage-basket", "toilet-paper-stand", "bin", "toilet-brush", "ledge-planter", "reed-diffuser", "candle", "soap-dispenser", "toothbrush-cup", "vanity-vase", "towel-ring", "ceiling-light"],
@@ -12,7 +12,7 @@
     "shower-stool": {"typology": "M4 olive wood stool", "replaces": "empty slot", "status": "gap (IL)"}
   },
   "new_slots": {
-    "olive-wood-soap-dish": {"typology": "M4 olive wood: a soap dish or small vanity tray in real olive wood (Bible 13.6 bath: \"an olive-wood accessory\")", "replaces": null, "category": "ceramics-tableware", "placement": "surface", "placement_detail": "vanity top", "position": "B2: on the vanity top, left of the soap dispenser, clear of the tap", "plan_m": {"center": [6.07, 12.46], "z": [0.88, 0.91]}, "envelope_cm": {"w": [11, 14], "d": [8, 10], "h": [2, 3]}, "frames": ["B2"], "z": 46, "variants": 3, "status": "gap ([IL] olive wood, or AE through the API)", "note": "FB103(1), 2026-12-17 (coordinator, code only): the second signature TYPE of a non-living room; plan_m proposed, master-designer confirms it in the clay ids map"}
+    "olive-wood-soap-dish": {"typology": "M4 olive wood: preferred a small olive-wood sink tray under the soap dispenser and the toothbrush cup (as the rendered warm-modern vanity-tray); fallback a soap dish", "replaces": null, "category": "ceramics-tableware", "placement": "surface", "placement_detail": "vanity top", "position": "B2: on the vanity top under the dispenser and the cup; the dispenser and the cup rise 1.8 cm and their z goes up by 1", "plan_m": {"center": [6.09, 12.63], "z": [0.88, 0.91]}, "envelope_cm": {"w": [22, 26], "d": [12, 14], "h": [2, 3]}, "frames": ["B2"], "z": 46, "variants": 3, "status": "gap ([IL] olive wood, or AE through the API)", "note": "FB103(1), 2026-12-17 (coordinator, code only): the second signature TYPE of a non-living room; plan_m proposed, master-designer confirms it in the clay ids map", "fallback": {"typology": "olive-wood soap dish", "plan_m": {"center": [6.12, 12.48], "z": [0.88, 0.91]}, "envelope_cm": {"w": [11, 14], "d": [8, 10], "h": [2, 3]}, "rule": "long axis along X, at least 0.05 from Y 12.39 (the reflection zone); the clay checks at least 50% visible"}, "eye_gate": "docs/proposals/eye-gate-2026-12-17.md 4.1: at (6.07, 12.46) the 18 cm dispenser hides part of the dish from CB and its edge touches the reflection zone"}
   },
   "removed_slots": {}
 }

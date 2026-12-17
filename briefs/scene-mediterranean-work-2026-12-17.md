@@ -70,3 +70,10 @@
 - **התוצרים:** `assets/renders/work/mediterranean/w0med-<date>/`; ‏`manifest-wheels.json`: השמיכה; ההדפס (פנימי).
 - ~~**א'. החדר עם חתימה אחת**~~ **נסגרה ב-FB103(1), 2026-12-17:** שני סוגים שונים. נוספה העמדה `candle-holder` (M7), והחדר מחכה לסוג השני.
 - **אישור 2 ו-3** במנה.
+
+## FB106 (2026-12-17): שער העין
+> המקור: `docs/proposals/eye-gate-2026-12-17.md` (4.1–4.3) והחלטות הבעלים FB106. כפילויות (13.1.3) לפי שלושת הכללים של FB106(6). הבחירה (`data/selections/`) כבר מעודכנת; השורות למעלה בטבלה לא שוכתבו, והסעיף הזה גובר עליהן.
+- **curtains:** ברירת המחדל עוברת ל-`curtains-aliexpress-cotton-linen-curtain-look-902882-work` (7.5); `curtains-aliexpress-linen-blend-s-fold-180502` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **shelf-vase:** ברירת המחדל עוברת ל-`vase-cj-whitewashed-terracotta-amphora-28` (9.0); `vase-cj-coarse-sand-white-tall` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **chair-throw:** `bedspread-cj-muslin-blanket-beige-150x200` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: M6 peshtemal / fouta throw.
+- **candle-holder (4.1):** ‏x ‏−1.165…−1.065, ‏y ‏6.45–6.53, ‏h עד 30 (עד Z ‏1.92): 3.5 ס"מ מהקופסה ומהתומכים.

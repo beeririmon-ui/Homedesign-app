@@ -48,16 +48,15 @@
       {"card_id": "pendant-cj-silk-pumpkin-lantern-30", "score": 7.5, "score_src": "sheet", "buy": "conditional: CE", "price_ils": null, "why": "silk pumpkin lantern 30 (the kids' card)"}
     ], "card_check": "data/leads/japandi-rooms-gaps-2026-12-04.json#/card_checks/1", "gap": "CE for the silk lantern", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/5"},
     "desk-lamp": {"to_register": true, "replaces": "wall-sconce", "role": "the low lamp", "buyable": "to-price", "picks": [
-      {"card_id": "desk-lamp-aliexpress-solid-wood-table-lamp-045552", "score": 6.5, "score_src": "sheet", "buy": "yes, to price (CE declared)", "price_ils": null, "why": "DEFAULT, an exception under 7 with a reason: the only lamp with CE that suits a kids' desk; without it the room has one lit lamp. The shade is pleated, not paper"},
-      {"card_id": "wall-sconce-cj-black-swing-arm-wood-shade", "score": 7.5, "score_src": "sheet", "buy": "conditional: CE (₪429, 0.8%, 'pricier than the market')", "price_ils": null, "why": "black swing arm with a wood shade"}
-    ], "gap": "CE for the swing arm", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/5"},
+      {"card_id": "wall-sconce-cj-black-swing-arm-wood-shade", "score": 7.5, "score_src": "sheet", "buy": "conditional: CE (₪429, 0.8%, 'pricier than the market')", "price_ils": null, "why": "DEFAULT (FB106(6), docs/proposals/eye-gate-2026-12-17.md 4.3 #35): replaces desk-lamp-aliexpress-solid-wood-table-lamp-045552. black swing arm with a wood shade"}
+    ], "gap": "CE for the swing arm", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/5", "exclude": ["desk-lamp-aliexpress-solid-wood-table-lamp-045552"], "fb106_dup": {"desk-lamp-aliexpress-solid-wood-table-lamp-045552": {"rule": "swap (FB106(6): not a default in more than two styles)", "was": "desk-lamp-aliexpress-solid-wood-table-lamp-045552", "now": "wall-sconce-cj-black-swing-arm-wood-shade", "keeper": "nordic", "src": "as the japandi boy room (eye-gate #35)"}}},
     "toy-basket": {"buyable": "to-price", "picks": [
       {"card_id": "toy-basket-cj-jute-rope-cylinder", "score": 7.5, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓ (the same listing as basket-cj-jute-rope-cylinder)", "why": "DEFAULT: jute rope cylinder"}
     ], "gap": "not named in the sheet (one option)"},
     "bookshelf": {"buyable": "to-price", "picks": [
       {"card_id": "bookshelf-cj-natural-wood-ledge-pair-42-x2", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: the room's light wood"},
       {"card_id": "bookshelf-aliexpress-natural-wood-floating-bookshelf-230106", "score": 7.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "why": "natural wood floating shelf"}
-    ], "gap": "not named in the sheet (2 options)"},
+    ], "gap": "not named in the sheet (2 options)", "fb106_dup": {"bookshelf-cj-natural-wood-ledge-pair-42-x2": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "nordic", "target": "japandi ledge in smoked oak or walnut", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #3"}}},
     "pen-cup": {"buyable": "to-price", "picks": [
       {"card_id": "pen-cup-cj-walnut-beech-square-pen-cup-8x11", "option": {"wood": "walnut"}, "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "DEFAULT: walnut (the dark-wood carrier, 5.2)"},
       {"card_id": "pen-cup-cj-walnut-beech-square-pen-cup-8x11", "option": {"wood": "beech"}, "score": 8.0, "score_src": "sheet", "buy": "to price", "price_ils": null, "still": "✓", "why": "the same card in beech"}
@@ -70,12 +69,16 @@
     ], "gap": "a wheel of 8-12 children's prints with rights", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/1"},
     "roman-blind": {"buyable": "no", "reason": "until EN 13120 (the sheet; FB50 lifts it for selection and rendering, see fb50)", "picks": [
       {"card_id": "roman-blind-aliexpress-cordless-linen-roman-shades-632151", "score": 8.0, "score_src": "sheet", "buy": "no, until EN 13120", "price_ils": null, "why": "DEFAULT: cordless flat linen roman"}
-    ], "note": "until then the window stays bare and blue, which suits the blue hour", "gap": "EN 13120 for the cordless blind", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/3"},
+    ], "note": "until then the window stays bare and blue, which suits the blue hour", "gap": "EN 13120 for the cordless blind", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/3", "fb106_dup": {"roman-blind-aliexpress-cordless-linen-roman-shades-632151": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "nordic", "target": "roman-blind-aliexpress-modern-cotton-linen-farbic-488628 once sourcing confirms cordless (FB50) and the designer scores it for japandi; then it swaps in", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #6"}}},
     "doll": {"buyable": "no", "reason": "until EN 71 (the sheet; FB50 moves it to the pre-launch list, see fb50)", "picks": [
       {"card_id": "doll-aliexpress-linen-bunny-doll-063285", "score": 7.0, "score_src": "sheet", "buy": "no, until EN 71", "price_ils": null, "why": "DEFAULT: the linen bunny doll; not drawn in the hero (FB43), as the sheet"}
-    ], "gap": "wooden toys and a linen doll with EN 71", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/2"},
+    ], "gap": "wooden toys and a linen doll with EN 71", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/2", "fb106_dup": {"doll-aliexpress-linen-bunny-doll-063285": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "modern-country", "target": "japandi toy (toy wheel)", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #36"}}},
     "rug": {"buyable": "coming-soon", "picks": [], "placeholder": {"spec": "flat weave in stone (the house spec, section 1)", "sku": null}, "gap": "none: a placeholder, not a gap (FB43)"},
-    "floor-cushion": {"buyable": "none", "picks": [], "slot_note": "from the sheet's section 8 (not in its table); in data/slots/kids.json floor-cushion is a warm-modern slot", "gap": "EMPTY: a round floor cushion", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/4"},
+    "floor-cushion": {"buyable": "none", "picks": [
+      {"card_id": null, "gap": "J5 linen zabuton (13.6: the kids default)", "why": "DEFAULT: gap (J5); the rush cushions are wheel options only"},
+      {"card_id": "floor-cushion-cj-rush-straw-futon-40-half-braid", "score": 7.5, "score_src": "eye gate", "why": "wheel: thick rush futon cushion 40, half braid (a black iron frame shows only when opened)"},
+      {"card_id": "floor-cushion-cj-rush-woven-round-pouf-30x10", "score": 7.5, "score_src": "eye gate", "why": "wheel: flat rush seat d 30"}
+    ], "slot_note": "from the sheet's section 8 (not in its table); in data/slots/kids.json floor-cushion is a warm-modern slot", "gap": "EMPTY: a round floor cushion", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/4", "fb106_note": "docs/proposals/eye-gate-2026-12-17.md 2"},
     "doll-pram": {"buyable": "none", "picks": [], "slot_note": "from the gaps file's toys row (toy-cars, doll, doll-pram); not in the sheet's table", "gap": "EMPTY: a wooden doll's pram with EN 71", "gap_ref": "data/leads/japandi-rooms-gaps-2026-12-04.json#/styles/japandi/2"}
   },
   "fixed": "plan B, not sold: a low bed and a desk in natural oak",

@@ -80,3 +80,10 @@
 ## 11. נקודות אישור של הבעלים
 - **הפוף:** אותה שאלת עור כמו בחדר השינה.
 - **אישור 2 ו-3** במנה.
+
+## FB106 (2026-12-17): שער העין
+> המקור: `docs/proposals/eye-gate-2026-12-17.md` (4.1–4.3) והחלטות הבעלים FB106. כפילויות (13.1.3) לפי שלושת הכללים של FB106(6). הבחירה (`data/selections/`) כבר מעודכנת; השורות למעלה בטבלה לא שוכתבו, והסעיף הזה גובר עליהן.
+- **bookshelf:** `bookshelf-cj-natural-wood-ledge-pair-42-x2` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: boho wall ledge (mango / rattan front).
+- **roman-blind:** `roman-blind-aliexpress-cordless-linen-roman-shades-632151` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: curtains-aliexpress-bamboo-roller-blind-beige-tape once sourcing confirms it has no cord loop (FB50); then it swaps in.
+- **bedding:** `bedding-cj-stripe-cotton-single-set-light-brown` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: boho single bedding, FB104 colours.
+- **pillowcase:** `pillowcase-cj-pure-linen-envelope-pair-48x74` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: goes with the new boho kids bedding (FB104).

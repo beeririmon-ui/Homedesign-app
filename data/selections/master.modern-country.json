@@ -41,7 +41,7 @@
       {"card_id": "bedding-cj-washed-linen-natural-set", "score": 8.0, "why": "DEFAULT: washed natural linen"},
       {"card_id": "bedding-cj-cotton-linen-gauze-cover-natural-220x240", "score": 7.5, "why": "cotton-linen gauze"},
       {"card_id": "bedding-cj-cotton-linen-duvet-beige", "score": 7.0, "why": "beige cotton-linen"}
-    ], "buyable": ["yes", "yes*", "yes*"], "buy_note": "the default is sold in warm-modern", "gap": "none"},
+    ], "buyable": ["yes", "yes*", "yes*"], "buy_note": "the default is sold in warm-modern", "gap": "none", "fb106_dup": {"bedding-cj-washed-linen-natural-set": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "nordic", "target": "country double bedding (ticking / small floral), FB104 colours", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #16"}}},
     "pillowcases": {"axis": "detail", "picks": [
       {"card_id": "pillowcases-cj-linen-pair-coconut-button", "score": 8.0, "why": "DEFAULT: coconut buttons"},
       {"card_id": "pillowcases-cj-washed-linen-double-ruffle-48x74", "score": 8.0, "why": "ruffle"},
@@ -58,10 +58,9 @@
       {"card_id": "bedspread-cj-muslin-blanket-beige-150x200", "score": 7.5, "why": "beige muslin"}
     ], "buyable": ["yes*", "yes*", "yes*"], "note": "the CJ scalloped quilt loses money on freight, so it was not picked", "gap": "a quilt with a scalloped edge (the gap file)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/master/4"},
     "curtains": {"axis": "texture", "hardware": "brass rod at 2.85", "picks": [
-      {"card_id": "curtains-aliexpress-linen-blend-s-fold-180502", "score": 7.5, "why": "DEFAULT: linen blend, S-fold"},
-      {"card_id": "curtains-aliexpress-natural-linen-curtains-84-784378", "score": 7.5, "why": "natural linen"},
+      {"card_id": "curtains-aliexpress-natural-linen-curtains-84-784378", "score": 7.5, "why": "DEFAULT (FB106(6), docs/proposals/eye-gate-2026-12-17.md 4.3 #5): replaces curtains-aliexpress-linen-blend-s-fold-180502. natural linen"},
       {"card_id": "curtains-aliexpress-natural-linen-s-fold-613202", "score": 7.0, "why": "natural linen, S-fold"}
-    ], "buyable": ["yes", "yes*", "yes*"], "gap": "none"},
+    ], "buyable": ["yes*", "yes*"], "gap": "none", "exclude": ["curtains-aliexpress-linen-blend-s-fold-180502"], "fb106_dup": {"curtains-aliexpress-linen-blend-s-fold-180502": {"rule": "swap (FB106(6): not a default in more than two styles)", "was": "curtains-aliexpress-linen-blend-s-fold-180502", "now": "curtains-aliexpress-natural-linen-curtains-84-784378", "keeper": "nordic + warm-modern (existing exception in both Bibles)", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #5"}}},
     "sill-vase": {"axis": "shape", "filler": "one stem", "picks": [
       {"card_id": "sill-vase-cj-cream-fluted-column-25", "score": 7.5, "why": "DEFAULT: fluted column"},
       {"card_id": "vase-cj-whitewashed-terracotta-amphora-28", "score": 7.5, "why": "whitewashed terracotta amphora"},
@@ -80,7 +79,7 @@
     ], "buyable": ["yes*"], "gap": "honey oak with a scalloped rim (the Bible's 'scalloped tray')", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/rooms/master/2"},
     "nightstand-vase": {"picks": [
       {"card_id": "nightstand-vase-cj-unglazed-white-amphora-26", "score": 7.0, "why": "DEFAULT: unglazed white amphora"}
-    ], "buyable": ["yes"], "gap": "none"},
+    ], "buyable": ["yes"], "gap": "none", "fb106_dup": {"nightstand-vase-cj-unglazed-white-amphora-26": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "mediterranean", "target": "C2 small milk jug (2602190754471608600 or 2602251352141629400, no card yet)", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #40"}}},
     "trinket-dish": {"picks": [
       {"card_id": "trinket-dish-cj-cream-petal-dish-9", "score": 8.0, "why": "DEFAULT: petal rim"},
       {"card_id": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5", "score": 7.0, "why": "raw rim"}
@@ -100,13 +99,13 @@
     ], "buyable": ["yes*"], "gap": "none"},
     "shelf-vase-right": {"frame": "MB1", "note": "heights in a triangle", "picks": [
       {"card_id": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar", "score": 7.0, "why": "DEFAULT: jug and jar"}
-    ], "buyable": ["yes"], "gap": "none"},
+    ], "buyable": ["yes"], "gap": "none", "fb106_dup": {"open-shelf-ceramics-cj-patina-clay-pitcher-and-jar": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "mediterranean (until M10, then boho)", "target": "C11 or C2 jug", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #41"}}},
     "bench-throw": {"frame": "MB1", "picks": [
       {"card_id": "bench-throw-cj-waffle-blanket-200x230-beige", "score": 7.0, "why": "DEFAULT: beige waffle"}
     ], "buyable": ["yes"], "gap": "none"},
     "bench-basket": {"frame": "MB1", "picks": [
       {"card_id": "basket-cj-jute-rope-cylinder", "score": 7.0, "why": "DEFAULT: rope cylinder"}
-    ], "buyable": ["yes"], "gap": "none"},
+    ], "buyable": ["yes"], "gap": "none", "fb106_dup": {"basket-cj-jute-rope-cylinder": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "japandi", "target": "C7 willow log basket (AE 3256812572854378, 3256811986686966)", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #12"}}},
     "rug": {"picks": [
       {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: faded wool in blue-grey (the exception of chapter 3, contrast up to 12 L), 200 x 300"}
     ], "buyable": ["placeholder"], "gap": "none: a wheel slot for partner rugs (FB43)", "gap_ref": "data/leads/modern-country-rooms-gaps-2026-12-04.json#/placeholder_rugs_FB43/master rug"},

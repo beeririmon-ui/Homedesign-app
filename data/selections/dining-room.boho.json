@@ -42,10 +42,9 @@
       {"card_id": "table-runner-aliexpress-french-linen-stonewash-40x140", "option": {"color": "caramel"}, "score": 7.5, "why": "plain linen"}
     ], "buyable": ["yes-low", "check", "ws"], "note": "the only macrame in the frame", "gap": "none"},
     "centerpiece-vase": {"axis": "tone", "filler": "olive branches", "picks": [
-      {"card_id": "vase-cj-whitewashed-terracotta-amphora-28", "score": 7.0, "why": "DEFAULT: terracotta amphora with handles, olive branches"},
-      {"card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009", "score": 7.5, "why": "combed clay in cream"},
-      {"card_id": "vase-cj-white-textured-jar", "score": 7.5, "why": "coarse jar in warm white"}
-    ], "buyable": ["check", "yes-low, ws", "yes-low"], "deliberate": "the default is half a point lower because it is the Bible's 'terracotta amphora with olive branches' and carries the terracotta on the table", "gap": "an amphora without whitewash", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/dining/2"},
+      {"card_id": "vase-cj-white-textured-jar", "score": 7.5, "why": "DEFAULT (FB106(6), docs/proposals/eye-gate-2026-12-17.md 4.3 #49): replaces vase-cj-whitewashed-terracotta-amphora-28. coarse jar in warm white"},
+      {"card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009", "score": 7.5, "why": "combed clay in cream"}
+    ], "buyable": ["yes-low", "yes-low, ws"], "deliberate": "the default is half a point lower because it is the Bible's 'terracotta amphora with olive branches' and carries the terracotta on the table", "gap": "an amphora without whitewash", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/dining/2", "exclude": ["vase-cj-whitewashed-terracotta-amphora-28"], "fb106_dup": {"vase-cj-whitewashed-terracotta-amphora-28": {"rule": "swap (FB106(6): not a default in more than two styles)", "was": "vase-cj-whitewashed-terracotta-amphora-28", "now": "vase-cj-white-textured-jar", "keeper": "mediterranean", "src": "briefs/scene-boho-dining-2026-12-17.md"}}},
     "candle-holders": {"picks": [
       {"card_id": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze", "score": 7.0, "why": "DEFAULT: chamberstick with a handle in aged brass-bronze"}
     ], "buyable": ["check"], "note": "the only brass item in the frame", "gap": "a pair of brass candle holders", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/dining/3"},
@@ -74,7 +73,7 @@
     ], "buyable": ["check (CE)", "check (CE)"], "note": "small (0.08% in warm-modern): no wheel", "gap": "none"},
     "sink-set": {"picks": [
       {"card_id": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle", "score": 7.0, "why": "DEFAULT: ribbed ceramic in sand"}
-    ], "buyable": ["yes-low, ws"], "note": "the black pump is a small iron detail", "gap": "a dish brush and a tray", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/dining/7"},
+    ], "buyable": ["yes-low, ws"], "note": "the black pump is a small iron detail", "gap": "a dish brush and a tray", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/dining/7", "fb106_dup": {"soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "warm-modern", "target": "B12 rust-glaze pump bottle", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #8"}}},
     "utensil-crock": {"picks": [
       {"card_id": "desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819", "score": 7.0, "why": "DEFAULT: a rattan holder for wooden utensils"}
     ], "buyable": ["yes-low (37%)"], "gap": "a terracotta crock for wooden utensils", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/dining/8"},
@@ -89,7 +88,7 @@
     "condiment-set": {"note": "small: no wheel", "picks": [
       {"card_id": "condiment-set-cj-kiln-stoneware-oil-cruet-trio", "score": 7.5, "why": "DEFAULT: a stoneware bottle with a handle and a stopper"},
       {"card_id": "condiment-set-ikea-intressant-acacia-mill-27", "score": 7.0, "why": "acacia mill"}
-    ], "buyable": ["yes-low, ws", "check"], "gap": "none"},
+    ], "buyable": ["yes-low, ws", "check"], "gap": "none", "fb106_dup": {"condiment-set-cj-kiln-stoneware-oil-cruet-trio": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "mediterranean", "target": "B12 terracotta / rust-glaze cruet", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #4"}}},
     "bowl": {"where": "on the counter", "axis": "material", "filler": "pears", "picks": [
       {"card_id": "bowl-cj-speckled-stoneware-rattan-handle-bowl-19", "score": 8.0, "why": "DEFAULT: stoneware with rattan handles"},
       {"card_id": "bowl-cj-vietnam-rattan-fruit-plate-25", "score": 7.5, "why": "rattan plate"},
@@ -107,14 +106,13 @@
     "mug-set": {"note": "small", "picks": [
       {"card_id": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3", "score": 7.0, "why": "DEFAULT: sandy stoneware with a glazed rim"},
       {"card_id": "mug-set-cj-speckled-stoneware-mug-raw-rim-set3", "option": {"color": "Warm White"}, "score": 7.0, "why": "speckled, raw rim"}
-    ], "buyable": ["yes-low, ws", "check"], "gap": "none"},
+    ], "buyable": ["yes-low, ws", "check"], "gap": "none", "fb106_dup": {"mug-set-cj-sandy-stoneware-mug-glazed-rim-set3": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "nordic", "target": "B12 terracotta / rust-glaze mugs", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #20"}}},
     "herb-pots": {"filler": "kitchen herbs", "picks": [
       {"card_id": "herb-pots-cj-fern-print-terracotta-pot-11-pair", "score": 7.5, "why": "DEFAULT: a pair of terracotta pots"}
-    ], "buyable": ["check"], "gap": "none"},
+    ], "buyable": ["check"], "gap": "none", "fb106_dup": {"herb-pots-cj-fern-print-terracotta-pot-11-pair": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "mediterranean", "target": "B12 herb pots", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #38"}}},
     "tea-towel": {"axis": "texture", "picks": [
-      {"card_id": "tea-towel-aliexpress-pure-linen-towel-38x55", "option": {"color": "rust"}, "score": 7.5, "why": "DEFAULT: plain linen in rust"},
-      {"card_id": "tea-towel-cj-herringbone-fringe-cotton-38x60", "option": {"color": "Brown"}, "score": 7.0, "why": "with fringes; the brown has no photo"}
-    ], "buyable": ["ws", "check"], "gap": "none"},
+      {"card_id": "tea-towel-cj-herringbone-fringe-cotton-38x60", "option": {"color": "Brown"}, "score": 7.0, "why": "DEFAULT (FB106(6), docs/proposals/eye-gate-2026-12-17.md 4.3 #23): replaces tea-towel-aliexpress-pure-linen-towel-38x55. with fringes; the brown has no photo"}
+    ], "buyable": ["check"], "gap": "none", "exclude": ["tea-towel-aliexpress-pure-linen-towel-38x55"], "fb106_dup": {"tea-towel-aliexpress-pure-linen-towel-38x55": {"rule": "swap (FB106(6): not a default in more than two styles)", "was": "tea-towel-aliexpress-pure-linen-towel-38x55", "now": "tea-towel-cj-herringbone-fringe-cotton-38x60", "keeper": "japandi", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #23"}}},
     "kitchen-runner": {"picks": [
       {"card_id": null, "placeholder": "coming soon (FB43)", "why": "DEFAULT: a kilim runner 55x260, from text"}
     ], "buyable": ["placeholder"], "note": "LOHALS 80 is wider than the envelope (6.0)", "gap": "none: the placeholder waits for partners (FB43)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/dining/9"},

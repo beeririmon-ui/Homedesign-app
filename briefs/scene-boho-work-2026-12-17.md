@@ -76,3 +76,9 @@
 - **השערים:** כמו בבריף המטבח הבוהו (§9); הפסים על השולחן רכים ורציפים.
 - **התוצרים:** `assets/renders/work/boho/w0b-<date>/`. ‏`manifest-wheels.json`: השמיכה; הקיר: הסל, ובגלגל (FB93) ההדפסים `framed-art-aliexpress-frameless-minimalist-wall-art-631735` ו-`framed-art-aliexpress-boho-palm-arch-pair-658063` (PR1, פנימי).
 - **אישור 2 ו-3** במנה.
+
+## FB106 (2026-12-17): שער העין
+> המקור: `docs/proposals/eye-gate-2026-12-17.md` (4.1–4.3) והחלטות הבעלים FB106. כפילויות (13.1.3) לפי שלושת הכללים של FB106(6). הבחירה (`data/selections/`) כבר מעודכנת; השורות למעלה בטבלה לא שוכתבו, והסעיף הזה גובר עליהן.
+- **desk-vase:** ברירת המחדל עוברת ל-`vanity-vase-cj-wood-fired-stoneware-bud-vase-12` (7.5); `vanity-vase-aliexpress-sand-oat-bud-vase-g-series` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **chair-throw:** `sofa-cover-cj-cotton-muslin-fringe` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: kilim or bogolan throw.
+- **shelf-vase:** `vase-cj-coarse-sand-white-tall` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: B12 terracotta vase.

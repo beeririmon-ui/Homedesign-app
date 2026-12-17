@@ -71,3 +71,13 @@
 - **התוצרים:** `assets/renders/boy/mediterranean/kbmed-<date>/`; ‏`manifest-wheels.json`: השמיכה; ההדפסים (פנימי).
 - **א'. שתי החתימות בחדרי הילדים** (ב-13.6 אין): הפשטמל על ספסל החלון, והפעמון הקטן בחריג מידה. ההמלצה: כן. אם לא, החדר בלי חתימה, וזה לא עומד ב-FB102.
 - **אישור 2 ו-3** במנה.
+
+## FB106 (2026-12-17): שער העין
+> המקור: `docs/proposals/eye-gate-2026-12-17.md` (4.1–4.3) והחלטות הבעלים FB106. כפילויות (13.1.3) לפי שלושת הכללים של FB106(6). הבחירה (`data/selections/`) כבר מעודכנת; השורות למעלה בטבלה לא שוכתבו, והסעיף הזה גובר עליהן.
+- **bookshelf:** ברירת המחדל עוברת ל-`bookshelf-aliexpress-natural-wood-floating-bookshelf-230106` (7.0); `bookshelf-cj-natural-wood-ledge-pair-42-x2` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **framed-prints:** ברירת המחדל עוברת ל-`framed-prints-aliexpress-watercolour-bunny-nursery-prints` (7.0); `framed-prints-aliexpress-watercolour-sun-and-rainbow-nursery-prints` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **soft-toy:** ברירת המחדל עוברת ל-`soft-toy-aliexpress-30cm-lovely-curly-teddy-548628` (7.0); `soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **bedspread:** `bedspread-cj-muslin-blanket-beige-150x200` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: M6 striped cotton bedspread (FB104 colours).
+- **roman-blind:** `roman-blind-aliexpress-cordless-linen-roman-shades-632151` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: M6 striped cordless blind.
+- **bedding:** `bedding-cj-stripe-cotton-single-set-light-brown` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: mediterranean single bedding (M6 stripe), FB104 colours.
+- **bench-cushion:** `bench-cushion-aliexpress-linen-look-flat-cushion-110x35x3` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: M6 striped bench cushion.

@@ -39,3 +39,11 @@
 ## 9. נקודות אישור של הבעלים
 - **א'. לרנדר עם סל היוטה אם הערבה לא נמצאה עד הירי?** ההמלצה: כן, כחריג מתועד, והערבה נכנסת לגלגל.
 - **אישור 3**, כמו ב-12-09.
+
+## FB106 (2026-12-17): שער העין
+> המקור: `docs/proposals/eye-gate-2026-12-17.md` (4.1–4.3) והחלטות הבעלים FB106. כפילויות (13.1.3) לפי שלושת הכללים של FB106(6). הבחירה (`data/selections/`) כבר מעודכנת; השורות למעלה בטבלה לא שוכתבו, והסעיף הזה גובר עליהן.
+- **bookshelf:** `bookshelf-cj-natural-wood-ledge-pair-42-x2` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: country ledge with a painted plate rail.
+- **roman-blind:** `roman-blind-aliexpress-cordless-linen-roman-shades-632151` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: C8 cafe curtain with a ruffle, no cord.
+- **framed-prints:** `framed-prints-aliexpress-watercolour-sun-and-rainbow-nursery-prints` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: country nursery prints (FB12 wheel, PR1).
+- **pillowcase:** `pillowcase-cj-pure-linen-envelope-pair-48x74` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: goes with the new country kids bedding (FB104).
+- **toy-basket:** `toy-basket-cj-jute-rope-cylinder` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: C7 willow basket.

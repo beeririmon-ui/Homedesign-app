@@ -81,3 +81,10 @@
 - **השערים:** כמו בבריף הרחצה הים-תיכונית (§9), ובנוסף: הלהב אחד ומלבני, לא שניים; הפשטמל נקרא כשמיכה מקופלת, לא כמגבת תלויה.
 - **התוצרים:** `assets/renders/master/mediterranean/mbmed-<date>/`; ‏`manifest-wheels.json`: השמיכה בשני הפריימים.
 - **אישור 2 ו-3** במנה.
+
+## FB106 (2026-12-17): שער העין
+> המקור: `docs/proposals/eye-gate-2026-12-17.md` (4.1–4.3) והחלטות הבעלים FB106. כפילויות (13.1.3) לפי שלושת הכללים של FB106(6). הבחירה (`data/selections/`) כבר מעודכנת; השורות למעלה בטבלה לא שוכתבו, והסעיף הזה גובר עליהן.
+- **throw:** ברירת המחדל עוברת ל-`bath-towels-cj-striped-peshtemal-cotton-90x180` (9.0); `sofa-cover-cj-cotton-muslin-fringe` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **shelf-vase-right:** ברירת המחדל עוברת ל-`nightstand-vase-cj-unglazed-white-amphora-26` (8.5); `vase-cj-textured-white-stoneware` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **bedding:** `bedding-cj-washed-linen-natural-set` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: mediterranean double bedding, FB104 colours.
+- **cushions:** `cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: M6 striped lumbar cover.

@@ -111,3 +111,12 @@
 - **אישור 2 במנה (FB101):** הבחירה כאן, כולל היציאה של האמפורות ושל הפעמון.
 - **קרדיט:** רק אחרי אישור 3 של M0-B (FB50).
 - **אישור 3** במנה, עם מעטפות שאר החדרים.
+
+## FB106 (2026-12-17): שער העין
+> המקור: `docs/proposals/eye-gate-2026-12-17.md` (4.1–4.3) והחלטות הבעלים FB106. כפילויות (13.1.3) לפי שלושת הכללים של FB106(6). הבחירה (`data/selections/`) כבר מעודכנת; השורות למעלה בטבלה לא שוכתבו, והסעיף הזה גובר עליהן.
+- **tea-towel:** ברירת המחדל עוברת ל-`tea-towel-cj-herringbone-fringe-cotton-38x60` (7.0); `tea-towel-aliexpress-pure-linen-towel-38x55` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **centerpiece-vase:** ברירת המחדל עוברת ל-`vase-cj-white-textured-jar` (7.5); `vase-cj-whitewashed-terracotta-amphora-28` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
+- **condiment-set:** `condiment-set-cj-kiln-stoneware-oil-cruet-trio` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: B12 terracotta / rust-glaze cruet.
+- **sink-set:** `soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: B12 rust-glaze pump bottle.
+- **mug-set:** `mug-set-cj-sandy-stoneware-mug-glazed-rim-set3` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: B12 terracotta / rust-glaze mugs.
+- **herb-pots:** `herb-pots-cj-fern-print-terracotta-pot-11-pair` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: B12 herb pots.

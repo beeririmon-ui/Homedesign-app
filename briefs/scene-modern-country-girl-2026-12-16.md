@@ -40,3 +40,12 @@
 ## 9. נקודות אישור של הבעלים
 - **ההחלטה על הסל** אחת לשני החדרים (הבריף של הילד, שאלה א').
 - **אישור 3**, כמו ב-12-09.
+
+## FB106 (2026-12-17): שער העין
+> המקור: `docs/proposals/eye-gate-2026-12-17.md` (4.1–4.3) והחלטות הבעלים FB106. כפילויות (13.1.3) לפי שלושת הכללים של FB106(6). הבחירה (`data/selections/`) כבר מעודכנת; השורות למעלה בטבלה לא שוכתבו, והסעיף הזה גובר עליהן.
+- **bedspread:** `bedspread-cj-muslin-blanket-beige-150x200` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: C9 quilt (lead AE 3256811495646149).
+- **bookshelf:** `bookshelf-cj-natural-wood-ledge-pair-42-x2` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: country ledge with a painted plate rail.
+- **roman-blind:** `roman-blind-aliexpress-cordless-linen-roman-shades-632151` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: C8 cafe curtain with a ruffle, no cord.
+- **framed-prints:** `framed-prints-aliexpress-watercolour-sun-and-rainbow-nursery-prints` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: country nursery prints (FB12 wheel, PR1).
+- **toy-basket:** `toy-basket-cj-jute-rope-cylinder` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: C7 willow basket.
+- **soft-toy:** `soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: country soft toy (the country doll is already a bunny).
