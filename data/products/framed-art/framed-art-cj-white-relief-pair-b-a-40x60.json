@@ -59,12 +59,12 @@
   "options": {
     "axes": [
       {
-        "id": "variant",
+        "id": "other",
         "name_he": "דגם",
         "values": [
           {
             "id": "room",
-            "label_he": "Minimal relief wall art pair 40 × 60 cm: B (copper-tan vertical lines on cream) + A (white grid), thin natural wood frame",
+            "label_he": "זוג 40×60: קווים (ב') ורשת (א')",
             "label_src": "Simple B-Varnish-40x60cm ×1 + Simple A-Varnish-40x60cm ×1"
           }
         ]
@@ -74,7 +74,7 @@
       {
         "id": "CJJT279978604DW",
         "values": {
-          "variant": "room"
+          "other": "room"
         },
         "price": {
           "amount": 29.18,
@@ -83,29 +83,10 @@
         "shipping_il": {
           "amount": 33.94,
           "currency": "USD",
-          "days": "12-50",
-          "method": "CJPacket Eub"
+          "days": "12-50"
         },
         "image": "https://oss-cf.cjdropshipping.com/product/2026/03/23/01/dfeb836a-db74-4d5a-8286-c5d7f5bc264a.jpg",
-        "in_room": true,
-        "set_parts": [
-          {
-            "pid": "2603230131431637000",
-            "vid": "2603230131431637900",
-            "sku": "CJJT279978604DW",
-            "qty": 1,
-            "cost_usd": 14.59,
-            "variant": "Simple B-Varnish-40x60cm"
-          },
-          {
-            "pid": "2603230131431637000",
-            "vid": "2603230131431637300",
-            "sku": "CJJT279978602BY",
-            "qty": 1,
-            "cost_usd": 14.59,
-            "variant": "Simple A-Varnish-40x60cm"
-          }
-        ]
+        "in_room": true
       }
     ],
     "default_sku": "CJJT279978604DW",
@@ -118,6 +99,6 @@
       "source": "design-round-2026-12-17"
     }
   },
-  "status": "candidate",
-  "notes": "FB104b 2026-12-17 (sourcing-agent, CJ only): CJ /product/query (cache data/sources/cj/2603230131431637000.json) pid 2603230131431637000 vid 2603230131431637900 ('Simple B-Varnish-40x60cm', SKU CJJT279978604DW, $14.59) ×1; pid 2603230131431637000 vid 2603230131431637300 ('Simple A-Varnish-40x60cm', SKU CJJT279978602BY, $14.59) ×1. Verbatim (listing): 'Product information: Style: Modern Minimalist Pattern Theme: Abstract Frame Type: Natural Wood Color [Aluminum Frame], Space Gray [Aluminum Frame], Modern Black [Aluminum Frame], Light Luxury Gold [Aluminum Frame] Size: 40 x 60 cm Color Options: “Simple White”'. Freight IL (CJ freight API 2026-12-17): CJJT279978604DW ×1: CJPacket Eub 12-50 d $16.97/pc; CJJT279978602BY ×1: CJPacket Eub 12-50 d $16.97/pc. Images: CJ listing URLs only; local copies for the eye gate in the session scratchpad (fb104b-cj/), not in the repo. Note: frame colour (natural wood / grey / black / gold aluminium) is in the listing text but not a SKU: the order must state natural wood; varnish SKUs (ceramic-glaze SKUs cost more)."
+  "status": "rejected",
+  "notes": "FB104b 2026-12-17 (sourcing-agent, CJ only): CJ /product/query (cache data/sources/cj/2603230131431637000.json) pid 2603230131431637000 vid 2603230131431637900 ('Simple B-Varnish-40x60cm', SKU CJJT279978604DW, $14.59) ×1; pid 2603230131431637000 vid 2603230131431637300 ('Simple A-Varnish-40x60cm', SKU CJJT279978602BY, $14.59) ×1. Verbatim (listing): 'Product information: Style: Modern Minimalist Pattern Theme: Abstract Frame Type: Natural Wood Color [Aluminum Frame], Space Gray [Aluminum Frame], Modern Black [Aluminum Frame], Light Luxury Gold [Aluminum Frame] Size: 40 x 60 cm Color Options: “Simple White”'. Freight IL (CJ freight API 2026-12-17): CJJT279978604DW ×1: CJPacket Eub 12-50 d $16.97/pc; CJJT279978602BY ×1: CJPacket Eub 12-50 d $16.97/pc. Images: CJ listing URLs only; local copies for the eye gate in the session scratchpad (fb104b-cj/), not in the repo. Note: frame colour (natural wood / grey / black / gold aluminium) is in the listing text but not a SKU: the order must state natural wood; varnish SKUs (ceramic-glaze SKUs cost more). | 2026-12-17 repo-data fix: options.skus[CJJT279978604DW].set_parts (not in the schema) moved here: CJJT279978604DW x1 (pid 2603230131431637000, vid 2603230131431637900, $14.59, 'Simple B-Varnish-40x60cm'); CJJT279978602BY x1 (pid 2603230131431637000, vid 2603230131431637300, $14.59, 'Simple A-Varnish-40x60cm') | 2026-12-17 repo-data fix: status candidate -> rejected (out of the shop): a set of different SKUs in fixed quantities has no place in the card schema, and the shop would order the room SKU alone. Back to candidate once the set can be expressed (one supplier SKU for the set, or a set the build and fulfilment support)."
 }

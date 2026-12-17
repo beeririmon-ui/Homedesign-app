@@ -1,6 +1,5 @@
 {
   "id": "wall-plates-cj-med-set-a-green-and-painted-19",
-  "room": "living-room",
   "slot": "wall-plates",
   "name": "Mediterranean wall plate set A: one sage-speckled clay plate Ø21.6 with a braided rim, two hand-painted leaf plates Ø19 (set of 3)",
   "category": "wall-plates",
@@ -59,12 +58,12 @@
   "options": {
     "axes": [
       {
-        "id": "variant",
+        "id": "other",
         "name_he": "דגם",
         "values": [
           {
             "id": "room",
-            "label_he": "Mediterranean wall plate set A: one sage-speckled clay plate Ø21.6 with a braided rim, two hand-painted leaf plates Ø19 (set of 3)",
+            "label_he": "ירוק ×1 + צלחת מצוירת 19 ×2",
             "label_src": "Green ×1 + 7.6inches Round Plate ×2"
           }
         ]
@@ -74,7 +73,7 @@
       {
         "id": "CJCF143663904DW",
         "values": {
-          "variant": "room"
+          "other": "room"
         },
         "price": {
           "amount": 11.1,
@@ -83,29 +82,10 @@
         "shipping_il": {
           "amount": 26.53,
           "currency": "USD",
-          "days": "12-50",
-          "method": "CJPacket Eub"
+          "days": "12-50"
         },
         "image": "https://cf.cjdropshipping.com/cc9654a5-21db-49d5-9b04-f43f0e9eff2f.jpg",
-        "in_room": true,
-        "set_parts": [
-          {
-            "pid": "1502881349227786240",
-            "vid": "1502881349374586880",
-            "sku": "CJCF143663904DW",
-            "qty": 1,
-            "cost_usd": 5.46,
-            "variant": "Green"
-          },
-          {
-            "pid": "2506280442591617300",
-            "vid": "2506280442591617500",
-            "sku": "CJYD241334301AZ",
-            "qty": 2,
-            "cost_usd": 2.82,
-            "variant": "7.6inches Round Plate"
-          }
-        ]
+        "in_room": true
       }
     ],
     "default_sku": "CJCF143663904DW",
@@ -119,5 +99,5 @@
     }
   },
   "status": "candidate",
-  "notes": "FB104b 2026-12-17 (sourcing-agent, CJ only): CJ /product/query (cache data/sources/cj/1502881349227786240.json) pid 1502881349227786240 vid 1502881349374586880 ('Green', SKU CJCF143663904DW, $5.46) ×1; pid 2506280442591617300 vid 2506280442591617500 ('7.6inches Round Plate', SKU CJYD241334301AZ, $2.82) ×2. Verbatim (listing): 'Product information: Material: Pottery Style: Japanese Shape: round Popular elements: small fresh Color classification: Clay-lace deep plate (brown) Clay-lace deep plate (yellow) Clay-lace deep plate (gray) Clay-lace deep plate (green) Type: Soup Plate Tea tab'. Freight IL (CJ freight API 2026-12-17): CJCF143663904DW ×1: CJPacket Eub 12-50 d $12.21/pc; CJYD241334301AZ ×2: CJPacket Eub 12-50 d $9.02/pc, ×2 quote $14.31, used $14.32 (higher of that and the combined-parcel formula). Images: CJ listing URLs only; local copies for the eye gate in the session scratchpad (fb104b-cj/), not in the repo. Note: one set card from two CJ listings (V7Q6); spring hangers not included."
+  "notes": "FB104b 2026-12-17 (sourcing-agent, CJ only): CJ /product/query (cache data/sources/cj/1502881349227786240.json) pid 1502881349227786240 vid 1502881349374586880 ('Green', SKU CJCF143663904DW, $5.46) ×1; pid 2506280442591617300 vid 2506280442591617500 ('7.6inches Round Plate', SKU CJYD241334301AZ, $2.82) ×2. Verbatim (listing): 'Product information: Material: Pottery Style: Japanese Shape: round Popular elements: small fresh Color classification: Clay-lace deep plate (brown) Clay-lace deep plate (yellow) Clay-lace deep plate (gray) Clay-lace deep plate (green) Type: Soup Plate Tea tab'. Freight IL (CJ freight API 2026-12-17): CJCF143663904DW ×1: CJPacket Eub 12-50 d $12.21/pc; CJYD241334301AZ ×2: CJPacket Eub 12-50 d $9.02/pc, ×2 quote $14.31, used $14.32 (higher of that and the combined-parcel formula). Images: CJ listing URLs only; local copies for the eye gate in the session scratchpad (fb104b-cj/), not in the repo. Note: one set card from two CJ listings (V7Q6); spring hangers not included. | 2026-12-17 repo-data fix: options.skus[CJCF143663904DW].set_parts (not in the schema) moved here: CJCF143663904DW x1 (pid 1502881349227786240, vid 1502881349374586880, $5.46, 'Green'); CJYD241334301AZ x2 (pid 2506280442591617300, vid 2506280442591617500, $2.82, '7.6inches Round Plate') | 2026-12-17 repo-data fix: moved to the shared pool (data/products/pool/wall-plates/): its slot living-room/wall-plates is proposed only (data/slots/proposed/, FB103), not in data/slots/living-room.json. When the slot is registered: \"room\": \"living-room\", and the card back under its room folder."
 }
