@@ -386,7 +386,12 @@ def build():
                 if r:
                     opts.append(dict(src='card pool (FB82 rule: candidate, style score >= 7, price row; designer ranking pending)', products=[r], missing=[]))
             sdef = sdefs.get(sid)
-            single = (sdef or {}).get('variants') == 1 or str(s.get('buyable')) == 'no'
+            if isinstance(s.get('plan_m'), dict) and not (sdef or {}).get('plan_m'):
+                # geometry the designer proposed for a slot the approved base has not registered yet (the
+                # selection carries a copy of data/slots/proposed/<file>.<style>.json; the base is not edited)
+                sdef = dict(sdef or {'id': sid}, plan_m=s['plan_m'], envelope_cm=s.get('envelope_cm'),
+                            _proposed=s.get('geometry_src') or 'selection plan_m')
+            single =(sdef or {}).get('variants') == 1 or str(s.get('buyable')) == 'no'
             slots.append(dict(id=sid, sel=s, sdef=sdef, opts=opts, print=is_print(sid, s), single=single, placeholder=ph,
                               name=(sdef or {}).get('name_he') and sid.replace('-', ' ') or sid.replace('-', ' ')))
 

@@ -44,6 +44,11 @@ export const PublicOptionsSchema = z.object({
   u: z.array(z.number().int().positive()).nullable(),
   /** a SKU's own shipping days where they differ from the product's; null when none differ */
   d: z.array(z.tuple([z.number(), z.number()]).nullable()).nullable(),
+  /**
+   * MOCK34 (FB95): per SKU the supplier units in one sale (products.json `sku_sell_qty`); absent when every SKU is sold
+   * in the product's units. A SKU whose count differs from the room's says so on the page ("זוג").
+   */
+  q: z.array(z.number().int().min(1)).optional(),
 });
 export type PublicOptions = z.infer<typeof PublicOptionsSchema>;
 

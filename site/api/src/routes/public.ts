@@ -177,7 +177,7 @@ publicApi.post('/checkout', async (c) => {
   // cost snapshots for real per-order margin
   const { results: costs } = await c.env.DB.prepare(
     `SELECT v.id AS variant_id, COALESCE(v.cost_usd_cents, p.cost_usd_cents) AS cost_usd_cents,
-            COALESCE(v.shipping_usd_cents, p.shipping_usd_cents) AS shipping_usd_cents, p.sell_qty, v.fulfillment_source, v.supplier_sku,
+            COALESCE(v.shipping_usd_cents, p.shipping_usd_cents) AS shipping_usd_cents, COALESCE(v.sell_qty, p.sell_qty) AS sell_qty, v.fulfillment_source, v.supplier_sku,
             v.set_skus_json, v.set_incomplete
      FROM product_variants v JOIN products p ON p.id = v.product_id
      WHERE v.id IN (${cart.lines.map(() => '?').join(',')})`,
@@ -298,7 +298,8 @@ publicApi.get('/orders/:id', async (c) => {
     .first<{ id: string; token_hash: string; status: OrderStatus; created_at: string; total_agorot: number; shipping_method: 'economy' | 'express' }>();
   if (!o || !timingSafeEqualHex(o.token_hash, await sha256Hex(token))) throw new HttpError(404, 'order_not_found');
   const { results } = await c.env.DB.prepare(
-    'SELECT name_he, product_id, variant_id, house, pack, unit_sell_qty, qty, unit_price_agorot FROM order_items WHERE order_id = ? ORDER BY line',
+    `SELECT oi.name_he, oi.product_id, oi.variant_id, oi.house, oi.pack, oi.unit_sell_qty, oi.qty, oi.unit_price_agorot, v.sell_qty AS sku_sell_qty
+     FROM order_items oi LEFT JOIN product_variants v ON v.id = oi.variant_id WHERE oi.order_id = ? ORDER BY oi.line`,
   )
     .bind(id)
     .all<{
@@ -308,6 +309,7 @@ publicApi.get('/orders/:id', async (c) => {
       house: string | null;
       pack: 'set' | 'unit';
       unit_sell_qty: number;
+      sku_sell_qty: number | null;
       qty: number;
       unit_price_agorot: number;
     }>();
@@ -325,6 +327,8 @@ publicApi.get('/orders/:id', async (c) => {
       house: r.house,
       pack: r.pack,
       pack_qty: r.pack === 'unit' ? 1 : r.unit_sell_qty,
+      // MOCK34 (FB95): the variant sold in its own units (a pair), named as the cart named it
+      ...(r.pack !== 'unit' && r.sku_sell_qty && r.sku_sell_qty === r.unit_sell_qty ? { sale_qty: r.sku_sell_qty } : {}),
       qty: r.qty,
       line_total_agorot: r.qty * r.unit_price_agorot,
     })),

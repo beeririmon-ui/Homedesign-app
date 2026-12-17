@@ -1,7 +1,7 @@
 import { shopPath } from '@hd/shared/product-url';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Pack, PublicProduct } from '@hd/shared';
-import { packLabelHe } from '@hd/shared/packs';
+import { packLabelHe, saleQtyLabelHe } from '@hd/shared/packs';
 import { catalog, product, slotOf, optionImage as optionPhoto, isTourProduct } from '../catalog';
 import { mediaUrl } from '../media';
 import { Price, galleryImages, optionImage } from '../components/Media';
@@ -124,7 +124,7 @@ export function Product({ p: shop, variant }: { p: PublicProduct; variant?: stri
       print ? printTitle(p.name_he) : p.name_he,
       qty,
       pack,
-      [v.option_he, p.pack ? packLabelHe(pack, p.pack.set_qty) : null].filter(Boolean).join(', ') || undefined,
+      [v.option_he, p.pack ? packLabelHe(pack, p.pack.set_qty) : null, saleQtyLabelHe(v.sale_qty) || null].filter(Boolean).join(', ') || undefined,
     );
   const showInRoom = () => {
     pendingOpen.value = { slot: where.slot.id, option: where.option.position };
@@ -204,6 +204,12 @@ export function Product({ p: shop, variant }: { p: PublicProduct; variant?: stri
             <Price class="price-big" agorot={price} provisional={v.price_provisional && !estimated} />
             {estimated ? <span class="small">מחיר משוער</span> : null}
             {p.pack ? <span class="small">{packLabelHe(pack, p.pack.set_qty)}</span> : null}
+            {/* MOCK34 (FB95): a SKU sold in its own units, a pair of the same colour */}
+            {v.sale_qty ? (
+              <span class="small" data-sale-qty={v.sale_qty}>
+                {saleQtyLabelHe(v.sale_qty)}
+              </span>
+            ) : null}
             {p.compare_at_agorot && pack === 'set' && v.in_room ? (
               <span class="price-old">
                 <span class="sr-only">מחיר קודם: </span>

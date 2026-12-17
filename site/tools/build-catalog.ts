@@ -401,20 +401,34 @@ function buildOptions(
     unit: number | null;
     days: [number, number] | null;
     available: boolean;
+    /** MOCK34 (FB95): the SKU's own units per sale, null when it is the product's */
+    qty: number | null;
   }[] = [];
   const n = p.sellQty;
+  // MOCK34 (FB95): a SKU sold in other units than the product (a single towel sold as a pair): only on a product sold
+  // as itself, and never the room's SKU (that is the product's sell_qty)
+  const skuQty = econ.sku_sell_qty ?? {};
+  for (const [sku, q] of Object.entries(skuQty)) {
+    if (!o.skus.some((k) => k.id === sku)) throw new Error(`${card.id}: sku_sell_qty names ${sku}, which is not a SKU of the card`);
+    if (sku === dflt.id && q !== n) throw new Error(`${card.id}: sku_sell_qty on the room's SKU ${sku} (${q}) is not the product's sell_qty (${n})`);
+    if (q !== n && (p.pack || set)) throw new Error(`${card.id}: sku_sell_qty needs a product sold as itself (no single piece, no set of distinct SKUs)`);
+  }
   for (const s of o.skus) {
     const isDefault = s === dflt;
     if (s.price.currency !== 'USD') continue;
+    const ownQty = !isDefault && typeof skuQty[s.id] === 'number' && skuQty[s.id] !== n ? skuQty[s.id]! : null;
+    const nq = ownQty ?? n;
     const cost = isDefault ? p.cost : skuCostCents(p.cost, dfltCents, usdToCents(s.price.amount));
     // the supplier's own difference between this SKU and the room's moves both one piece's freight and the sale's
     const unitShip = isDefault ? p.freight.unit_cents : skuShippingCents(p.freight.unit_cents, dflt.shipping_il, s.shipping_il);
     const delta = unitShip - p.freight.unit_cents;
     const saleShip = isDefault
       ? p.freight.sale_cents
-      : p.freight.quoted_for_sale
-        ? Math.max(0, p.freight.sale_cents + n * delta)
-        : shipForQtyCents(unitShip, n);
+      : ownQty !== null
+        ? shipForQtyCents(unitShip, nq) // the combined parcel for the SKU's own units (no_loss.py reads it the same way)
+        : p.freight.quoted_for_sale
+          ? Math.max(0, p.freight.sale_cents + n * delta)
+          : shipForQtyCents(unitShip, n);
     const r = skuRetail(
       {
         is_default: isDefault,
@@ -427,14 +441,14 @@ function buildOptions(
         default_cost_usd_cents: p.cost,
         default_shipping_usd_cents: p.freight.unit_cents,
         fx_usd_ils: settings.fx_usd_ils,
-        sell_qty: n,
+        sell_qty: nq,
         strict: STRICT,
       },
       settings,
     );
     if (!r) continue; // strict build: an option without a studio price is not sold
     // the floor (SITE1): the option's own landed cost in the sale's units, and the lowest price that does not lose there
-    const landed = isDefault ? landedOf(p.cost, p.freight.sale_cents, n) : landedOf(cost, saleShip, n);
+    const landed = isDefault ? landedOf(p.cost, p.freight.sale_cents, n) : landedOf(cost, saleShip, nq);
     const noLoss = noLossOf(landed);
     const studioSet = isDefault || (typeof econ.sku_retail_ils?.[s.id] === 'number' && econ.sku_retail_ils[s.id]! > 0);
     let retail = r.retail_agorot;
@@ -521,6 +535,7 @@ function buildOptions(
       set_incomplete: comp?.incomplete ?? null,
       sale_excluded: sale.excluded,
       supplier_sku: s.id,
+      sell_qty: ownQty,
       cost_usd_cents: cost,
       shipping_usd_cents: saleShip,
       unit_shipping_usd_cents: unitShip,
@@ -548,6 +563,7 @@ function buildOptions(
       unit,
       days: days && (!p.days || days[0] !== p.days[0] || days[1] !== p.days[1]) ? days : null,
       available,
+      qty: ownQty,
     });
   }
   if (new Set(full.map((v) => v.id)).size !== full.length) throw new Error(`${card.id}: two options share a variant id`);
@@ -577,6 +593,8 @@ function buildOptions(
       px: rows.flatMap((r, i) => (r.provisional !== pv ? [i] : [])),
       u: p.pack ? rows.map((r) => r.unit!) : null,
       d: rows.some((r) => r.days) ? rows.map((r) => r.days) : null,
+      // MOCK34 (FB95): per SKU the units of its sale, only when one differs from the product's
+      ...(rows.some((r) => r.qty !== null) ? { q: rows.map((r) => r.qty ?? n) } : {}),
     },
     full,
   };

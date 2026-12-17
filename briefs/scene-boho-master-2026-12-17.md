@@ -47,7 +47,7 @@
 | candle-holders | פמוט ידית בפליז מיושן | `candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze` (7.0) | לבדוק | על השידה הימנית; נר שמנת (מילוי) | MB0 |
 | sill-vase | חול גס | `vase-cj-coarse-sand-white-tall` (7.0) | מתומחר (ה.11) | על לוח האדן, בפס השמש; ענף זית (מילוי) | MB0 |
 | magazine-holder (לרישום) | מקרמה על מסגרת X (המקרמה האחד בפריים) | `magazine-holder-aliexpress-macrame-x-frame-rack-547915` (7.5) | לבדוק | ליד השידה הימנית; 2 עיתונים בלי טקסט. **יוצא כש-B6 נכנס** (B6 הוא "המקרמה האחד") | MB0 |
-| pouf (היה basket; המזהה שונה בבחירה ב-2026-12-17, ‏`sheet_name`) | **FB91: B2** פוף עור מרוקאי אמיתי | `pouf-cj-moroccan-oiled-leather-cognac-45` (7.0), **בתנאי עור אמיתי** | עוד לא (אישור בכתב מ-CJ שזה לא PU) | ‏Ø45×35, ב-MB1, פינת החלון; **בגוון שונה מהפוף של הסלון** אם הכרטיס מציע (חלודה או חום כהה), אחרת קוניאק | MB1 |
+| pouf (היה basket; המזהה שונה בבחירה ב-2026-12-17, ‏`sheet_name`) | **FB91: B2** פוף עור מרוקאי אמיתי | `pouf-cj-moroccan-oiled-leather-cognac-45` (7.0), **בתנאי עור אמיתי** | עוד לא (אישור בכתב מ-CJ שזה לא PU) | ‏Ø45×35, ב-MB1, **פינת הקריאה מימין, ‏(1.30, 19.15), על הלוחות ומחוץ לשטיח** (27 ס"מ מקצה השטיח, לפני מחזיק העיתונים; סבב העיצוב 2026-12-17 §1, הגאומטריה ב-`data/selections/master.boho.json` עמדה pouf); **בגוון שונה מהפוף של הסלון** אם הכרטיס מציע (חלודה או חום כהה), אחרת קוניאק | MB1 |
 | bench-throw (לרישום) | מוסלין בבז' | `bedspread-cj-muslin-blanket-beige-150x200` (7.5) | מתומחר | מקופלת לשליש על הספסל | MB1 |
 | bench-basket (לרישום) | חבל דו-גוני | `bench-basket-cj-two-tone-rope-jute-white-30` (7.0) | מתומחר (ה.11) | מתחת לספסל, בצד | MB1 |
 | rug | ברבר או קילים (B3 בגלגל) | ממלא מקום | בקרוב | ‏200×300, חול וחלודה, מתחת לשני שלישים מהמיטה | MB1 |
@@ -104,4 +104,4 @@
 - **nightstand-vase:** ברירת המחדל עוברת ל-`nightstand-vase-cj-wabi-stoneware-flared-23` (7.0); `nightstand-vase-cj-unglazed-white-amphora-26` יוצא מהעמדה (13.1.3, מוחרג בבחירה).
 - **sill-vase:** `vase-cj-coarse-sand-white-tall` נשאר כ**חריג זמני מתועד** (כלל 3); ליקוט: B12 terracotta vase.
 - **planter (4.2):** אפשרות 2 (אותו כרטיס במידה אחרת) מוחלפת ב-`planter-aliexpress-tall-natural-seagrass-planter-basket-with-rope` ‏(7.0, ‏₪139, ‏27.2%: חריג FB55 אם המחיר בטווח השוק).
-- **pouf:** מזהה העמדה בבחירה שונה מ-`basket` ל-`pouf` (‏`sheet_name` שומר את השם הישן), כדי שכרטיסי הפוף של FB104 ייכנסו למאגר. ל-`data/slots/master.json` אין עמדת pouf: המעצב מוסיף plan_m.
+- **pouf:** מזהה העמדה בבחירה שונה מ-`basket` ל-`pouf` (‏`sheet_name` שומר את השם הישן), כדי שכרטיסי הפוף של FB104 ייכנסו למאגר. ל-`data/slots/master.json` אין עמדת pouf: המעצב מוסיף plan_m. **עודכן 2026-12-17:** ה-plan_m של המעצב (`data/slots/proposed/master.boho.json`) הועתק לבחירה, ו-`data/slots/master.json` לא שונה.

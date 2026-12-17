@@ -196,6 +196,8 @@ export function skuSize(o: PickerOptions, sku: OptionSku): SkuSize | null {
 
 /** how many pieces one sale unit of the SKU is: a pair is two (by its pair axis, or the product's name) */
 export function piecesPerUnit(o: PickerOptions | null, sku: OptionSku | null, name_he: string): number {
+  // MOCK34 (FB95): a SKU sold in its own units (a single towel sold as a pair) says it in the catalog
+  if (sku?.sale_qty) return sku.sale_qty;
   const set = o && sku ? o.axes.find((a) => a.id === 'set')?.values.find((v) => v.id === sku.values.set)?.label_he : undefined;
   const text = `${set ?? ''} ${o && sku ? o.axes.map((a) => a.values.find((v) => v.id === sku.values[a.id])?.label_he ?? '').join(' ') : ''}`;
   const n = /(\d+)\s*(?:יח|יריעות|פאנלים)/.exec(text);

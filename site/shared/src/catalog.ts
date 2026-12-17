@@ -158,6 +158,11 @@ export type FullVariant = {
   /** the manager's sale decisions (data/catalog/sale-exclusions.json): why this variant is not offered; null when it is */
   sale_excluded: string | null;
   supplier_sku: string | null;
+  /**
+   * MOCK34 (FB95): supplier units in one sale of this variant when it is not the product's sell_qty (products.json
+   * `sku_sell_qty`: a single towel sold as a pair); absent or null: the product's. cost_usd_cents stays one unit's.
+   */
+  sell_qty?: number | null;
   cost_usd_cents: number;
   shipping_usd_cents: number;
   retail_agorot: number;

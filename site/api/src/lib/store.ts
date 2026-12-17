@@ -16,6 +16,8 @@ type LineRow = {
   unit_retail_agorot: number | null;
   unit_price_estimated: number;
   sell_qty: number;
+  /** MOCK34 (FB95): the variant's own units per sale, null when they are the product's */
+  sku_sell_qty: number | null;
   price_provisional: number;
 };
 
@@ -55,7 +57,7 @@ export async function readCart(db: D1Database, id: string, opts: { prune?: boole
   const { results } = await db
     .prepare(
       `SELECT ci.variant_id, ci.pack, ci.qty, p.id AS product_id, COALESCE(v.line_name_he, p.name_he) AS name_he,
-              v.option_label_he AS option_he, p.sell_qty,
+              v.option_label_he AS option_he, COALESCE(v.sell_qty, p.sell_qty) AS sell_qty, v.sell_qty AS sku_sell_qty,
               ${VARIANT_PRICE_SQL},
               CASE WHEN v.id IS NOT NULL AND v.active = 1 AND v.set_part = 0 AND v.set_incomplete IS NULL AND p.visible = 1
                         AND p.retail_agorot IS NOT NULL AND p.availability = 'available' THEN 1 ELSE 0 END AS sold
@@ -84,6 +86,7 @@ export async function readCart(db: D1Database, id: string, opts: { prune?: boole
       option_he: r.option_he,
       pack: r.pack,
       pack_qty: unit ? 1 : r.sell_qty,
+      ...(!unit && r.sku_sell_qty ? { sale_qty: r.sku_sell_qty } : {}),
       qty: r.qty,
       unit_price_agorot: price,
       line_total_agorot: price * r.qty,

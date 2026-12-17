@@ -624,6 +624,9 @@ def product_scenarios(p: dict, e: dict, ctx: Ctx, n_override: int | None = None)
             rec_d = recommended((unit_cost + eco_unit) * n * fx, s)
             ae = _ae_item((p.get("supplier") or {}).get("product_url") or "")
             cache = source_quotes("aliexpress", ae) if ae else {}
+            # MOCK34 (FB95): a SKU sold in its own units (sku_sell_qty: a single towel sold as a pair), as the site
+            # builds it (build-catalog.ts buildOptions): only on a product sold as itself, never the room's SKU
+            sku_qty = row.get("sku_sell_qty") if isinstance(row.get("sku_sell_qty"), dict) else {}
             for x in skus:
                 if x is dflt:
                     continue
@@ -638,7 +641,11 @@ def product_scenarios(p: dict, e: dict, ctx: Ctx, n_override: int | None = None)
                 if isnum(xq.get("amount")) and isnum(dq.get("amount")) and str(xq.get("currency")).upper() == str(dq.get("currency")).upper() == "USD":
                     delta = float(xq["amount"]) - float(dq["amount"])
                 site_unit = max(0.0, eco_unit + delta)
-                rec_x = recommended((xc + site_unit) * n * fx, s)
+                xq_n = sku_qty.get(str(x.get("id")))
+                xn = int(xq_n) if isnum(xq_n) and int(xq_n) >= 1 and n == 1 and not unit_retail else n
+                if xn != n:
+                    flags.append("sku-sell-qty")
+                rec_x = recommended((xc + site_unit) * xn * fx, s)
                 ov = (row.get("sku_retail_ils") or {}).get(str(x.get("id")))
                 if isnum(ov) and ov > 0:
                     xprice = (lambda P, v=ov: v)
@@ -654,14 +661,21 @@ def product_scenarios(p: dict, e: dict, ctx: Ctx, n_override: int | None = None)
                         own = default_quote(opts)
                 lab = ", ".join(f"{k}={v}" for k, v in (x.get("values") or {}).items())[:80]
                 u = max(0.0, fm["single_usd"] + delta)
-                sale_usd = max(0.0, fm["sale_usd"] + n * delta)
+                if xn != n:
+                    # the combined parcel for the SKU's own units, on one piece's freight moved by the SKU difference
+                    sale_usd = ship_for_qty(u, xn)
+                    if own and not own["express"]:
+                        sale_usd = max(sale_usd, ship_for_qty(own["usd"], xn))
+                else:
+                    sale_usd = max(0.0, fm["sale_usd"] + n * delta)
                 if own and not own["express"]:
                     u = max(u, own["usd"])
-                    sale_usd = max(sale_usd, ship_for_qty(own["usd"], n))
-                scen.append({"id": f"variant/{x.get('id')}", "kind": "variant", "quantity": n, "variant": lab, "variant_sku": x.get("id"),
-                             "method": fm["label"], "label_he": f"אפשרות {lab} ({n} יח'; מחיר האפשרות לפי האתר)",
-                             "landed_ils": (xc * n + sale_usd) * fx, "freight_usd": sale_usd,
-                             "freight_src": "ההפרש של המק\"ט + " + str(fm["single_src"]), "estimated": n > 1 or not own,
+                    if xn == n:
+                        sale_usd = max(sale_usd, ship_for_qty(own["usd"], n))
+                scen.append({"id": f"variant/{x.get('id')}", "kind": "variant", "quantity": xn, "variant": lab, "variant_sku": x.get("id"),
+                             "method": fm["label"], "label_he": f"אפשרות {lab} ({xn} יח'; מחיר האפשרות לפי האתר)",
+                             "landed_ils": (xc * xn + sale_usd) * fx, "freight_usd": sale_usd,
+                             "freight_src": "ההפרש של המק\"ט + " + str(fm["single_src"]), "estimated": xn > 1 or not own,
                              "price": xprice})
                 if n > 1:
                     scen.append({"id": f"variant-single/{x.get('id')}", "kind": "variant-single", "quantity": 1, "variant": lab,

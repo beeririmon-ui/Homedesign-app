@@ -86,6 +86,13 @@ export const ProductEconomicsSchema = z.looseObject({
    * Without it the site prices an option by the economics (provisional); a strict build sells only priced options.
    */
   sku_retail_ils: z.record(z.string(), NonNeg).nullable().optional(),
+  /**
+   * MOCK34 (FB95, 2026-12-17): supplier units in one sale of a SKU when it is not the product's sell_qty, by supplier
+   * SKU id (a towel sold singly by the supplier, sold here as a pair of the same colour: 2). The SKU's price
+   * (sku_retail_ils) is for these units; the supplier order carries qty × these units. Only on a product sold as itself
+   * (no single-piece choice, no set of distinct SKUs), and never on the room's SKU (that is the product's sell_qty).
+   */
+  sku_sell_qty: z.record(z.string(), z.number().int().min(1).max(50)).nullable().optional(),
   /** the Israeli comparables the price was set against (ה.10); the highest one drives NL2 */
   il_value: IlValueSchema.nullable().optional(),
 });

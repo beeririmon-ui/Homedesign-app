@@ -37,6 +37,11 @@ export function unitPriceEstimateIls(setIls: number, n: number): number {
 }
 
 export const packLabelHe = (pack: Pack, setQty: number): string => (pack === 'set' ? `סט של ${setQty}` : 'יחידה אחת');
+/**
+ * MOCK34 (FB95): what one sale of a SKU sold in its own units holds (products.json `sku_sell_qty`), in the customer's
+ * words: a pair of the same colour ("זוג"), or "N יחידות"; empty for one.
+ */
+export const saleQtyLabelHe = (n: number | null | undefined): string => (!n || n < 2 ? '' : n === 2 ? 'זוג' : `${n} יחידות`);
 
 // ---------- the studio's default sell quantity (studio/build.py, sell_qty_default) ----------
 const QTY_PER_PIECE = [

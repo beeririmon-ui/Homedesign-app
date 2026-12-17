@@ -18,6 +18,8 @@ export type OptionSku = {
   shipping_days: [number, number] | null;
   available: boolean;
   in_room: boolean;
+  /** MOCK34 (FB95): the SKU's own units per sale when they differ from the room's SKU (a pair: 2); null otherwise */
+  sale_qty?: number | null;
 };
 export type ExpandedOptions = {
   axes: { id: AxisId; name_he: string; values: { id: string; label_he: string; hex: string | null }[] }[];
@@ -40,6 +42,7 @@ export function expandOptions(productId: string, o: PublicOptions): ExpandedOpti
       shipping_days: o.d?.[i] ?? null,
       available: !off.has(i),
       in_room: i === o.room,
+      sale_qty: o.q && o.q[i] !== o.q[o.room] ? o.q[i]! : null,
     };
   });
   return { axes, skus, default_variant: skus[o.room]!.variant_id };

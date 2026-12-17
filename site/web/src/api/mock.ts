@@ -83,7 +83,9 @@ function view(c: MockCart): Cart {
         name_he: p.name_he,
         option_he: v.option_he,
         pack,
-        pack_qty: pack === 'unit' ? 1 : (p.pack?.set_qty ?? 1),
+        // MOCK34 (FB95): a variant sold in its own units (a pair) carries them
+        pack_qty: pack === 'unit' ? 1 : (v.sale_qty ?? p.pack?.set_qty ?? 1),
+        ...(v.sale_qty ? { sale_qty: v.sale_qty } : {}),
         qty: i.qty,
         unit_price_agorot: price,
         line_total_agorot: price * i.qty,
@@ -159,6 +161,7 @@ export const mockApi: StoreApi = {
         name_he: lineName(l.name_he, l.option_he),
         pack: l.pack,
         pack_qty: l.pack_qty,
+        ...(l.sale_qty ? { sale_qty: l.sale_qty } : {}),
         qty: l.qty,
         line_total_agorot: l.line_total_agorot,
       })),

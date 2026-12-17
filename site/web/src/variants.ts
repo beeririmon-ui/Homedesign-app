@@ -27,6 +27,8 @@ export type VariantView = {
   shipping_days: [number, number] | null;
   available: boolean;
   in_room: boolean;
+  /** MOCK34 (FB95): the SKU's own units per sale (a pair: 2) when they differ from the room's SKU; null otherwise */
+  sale_qty: number | null;
 };
 
 /** The variant the room shows (and the default everywhere a product is bought without choosing). */
@@ -51,6 +53,7 @@ export function variantView(p: PublicProduct, variantId: string = defaultVariant
       shipping_days: p.shipping_days,
       available: true,
       in_room: true,
+      sale_qty: null,
     };
   }
   const s = o.skus.find((x) => x.variant_id === variantId);
@@ -65,6 +68,7 @@ export function variantView(p: PublicProduct, variantId: string = defaultVariant
     shipping_days: s.shipping_days ?? p.shipping_days,
     available: s.available,
     in_room: s.in_room,
+    sale_qty: s.sale_qty ?? null,
   };
 }
 

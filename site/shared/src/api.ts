@@ -36,6 +36,8 @@ export const CartLineSchema = z.object({
   pack: z.enum(PACKS),
   /** pieces in one of this line's sale units: the set size for 'set' (1 when not sold as a set), 1 for 'unit' */
   pack_qty: z.number().int().min(1),
+  /** MOCK34 (FB95): set when the variant is sold in its own units (products.json sku_sell_qty: a pair), = pack_qty */
+  sale_qty: z.number().int().min(2).nullable().optional(),
   qty: z.number().int(),
   unit_price_agorot: z.number().int(),
   line_total_agorot: z.number().int(),
@@ -112,6 +114,8 @@ export const OrderViewSchema = z.object({
       house: z.string().nullable().optional(),
       pack: z.enum(PACKS),
       pack_qty: z.number().int().min(1),
+      /** MOCK34 (FB95): the variant's own units (a pair), as on the cart line */
+      sale_qty: z.number().int().min(2).nullable().optional(),
       qty: z.number().int(),
       line_total_agorot: z.number().int(),
     }),
