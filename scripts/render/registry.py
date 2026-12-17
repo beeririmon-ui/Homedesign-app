@@ -151,12 +151,22 @@ def pick_products(pick):
     return out
 
 
-def card_pool(sid, style, taken):
-    """FB82 rule: candidate cards of the slot, style score >= 7, a price row, not already picked; by score."""
+def ip_ok(c):
+    """FB50/FB101: a lamp in the bath needs a declared IP44 or higher (card safety.ip_rating)."""
+    import re
+    m = re.match(r'IP\s*(\d)(\d)', str((c.get('safety') or {}).get('ip_rating') or '').upper())
+    return bool(m) and int(m.group(1)) >= 4 and int(m.group(2)) >= 4
+
+
+def card_pool(sid, style, taken, room=None):
+    """FB82 rule: candidate cards of the slot, style score >= 7, a price row, not already picked; by score.
+    The pool matches on the slot id only, so a lamp card of another room could reach the bath: there it must be IP44+."""
     econ = C.economics()
     pool = []
     for cid, c in C.cards().items():
         if c.get('slot') != sid or cid in taken or c.get('status') != 'candidate' or cid not in econ:
+            continue
+        if room == 'bath' and (c.get('lighting') or 'light' in sid or 'sconce' in sid) and not ip_ok(c):
             continue
         sc = ((c.get('style_scores') or {}).get(style) or {}).get('score')
         if isinstance(sc, (int, float)) and sc >= 7:
@@ -295,7 +305,7 @@ def build():
                 taken.update(cid for cid, _ in prods)
                 opts.append(dict(src='selection', pick_why=(pk.get('why') or '')[:160], products=[r for r in recs if r],
                                  missing=[cid for (cid, _), r in zip(prods, recs) if not r] or ([] if prods else ['(no card in the pick)'])))
-            for cid in card_pool(sid, style, taken):
+            for cid in card_pool(sid, style, taken, room):
                 r = product_record(cid, None)
                 if r:
                     opts.append(dict(src='card pool (FB82 rule: candidate, style score >= 7, price row; designer ranking pending)', products=[r], missing=[]))
