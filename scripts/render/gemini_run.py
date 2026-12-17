@@ -76,7 +76,12 @@ class Ledger:
 def approvals(path):
     if not os.path.exists(path):
         return {}
-    return {k: bool(v.get('granted')) for k, v in C.load(path).get('batches', {}).items()}
+    out = {}
+    for k, v in C.load(path).get('batches', {}).items():
+        out[k] = bool(v.get('granted'))
+        for st in v.get('granted_stages') or []:  # a partial grant: only these stages of the batch
+            out[f'{k}:{st}'] = True
+    return out
 
 
 # ---------------------------------------------------------------- dependency state
@@ -132,7 +137,7 @@ class State:
         if j.get('conditional') and not e.get('need'):
             return 'conditional (not marked need)'
         w = (j.get('approval') or {}).get('waits_on')
-        if w in ('AP2-BATCH', 'AP3-BATCH') and not (self.sim or self.appr.get(w) or (self.smoke and j['stage'] == 'still')):
+        if w in ('AP2-BATCH', 'AP3-BATCH') and not (self.sim or self.appr.get(w) or self.appr.get(f"{w}:{j['stage']}") or (self.smoke and j['stage'] == 'still')):
             return f'waits on the owner: {w}'
         if j.get('missing_inputs') and not self.sim:
             return 'missing input: ' + ', '.join(j['missing_inputs'])
