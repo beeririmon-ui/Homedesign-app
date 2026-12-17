@@ -13,7 +13,11 @@ Ids are deterministic: the same data gives the same ids (slots in selection orde
 the card pool by score).
 
 Rules (FB101, room-pipeline, room-wheel, studio-stills): no image API here; no supplier image is an input of any
-job; prints (PR1) are code-only; a slot or option without a product card is 'blocked: product' with its slot id.
+job; prints (PR1) are code-only; a slot or option without a product card is 'blocked: product' with its slot id,
+EXCEPT a rug slot (RUG_SLOTS) whose default has no card: FB43 makes it a 'coming soon' placeholder. It is drawn in
+the hero from a text description (the selection's words, else the Bible's house rug of the style; the brief row is
+kept in the record), its records carry status 'placeholder: FB43 ...' and tags ['placeholder: FB43'], and its empty
+wheel options wait for partner rugs instead of being blocked (FB101-fix 2026-12-17).
 """
 from __future__ import annotations
 
@@ -29,6 +33,67 @@ from prompts import fill as P  # noqa: E402
 CFG = C.config()
 SCR = '$HD_SCRATCH/fb101'
 PRINT_SLOTS = ('framed-art', 'gallery-art', 'print', 'framed-prints', 'wall-art')
+
+# FB43: rugs are 'coming soon' placeholders, rendered from text, no supplier SKU, no price, no buy button
+RUG_SLOTS = ('rug', 'runner-rug', 'dining-rug', 'kitchen-runner')
+PH_TAG = 'placeholder: FB43'
+# the Bible's house rug of each style, in prompt words; used when the selection only points at a spec
+STYLE_RUG = {
+    'nordic': dict(rug='a flat-woven wool rug in warm white and oat with fine tone-on-tone lines in charcoal (under 10% of the area), low pile, no long fringe, light (L* 60 or more), at least 6 L* lighter or darker than the floor',
+                   runner='a cotton rag-weave (trasmatta) runner in oat #E6DCCB with a thin charcoal #3A3A3A stripe, tone on tone'),
+    'modern-country': dict(rug='a faded flat-woven wool rug in cream with a soft sage border, contrast up to 12 L*',
+                           runner='a faded flat-woven wool runner in cream with a soft sage border'),
+    'boho': dict(rug='a flat-woven wool kilim, sand ground with terracotta and rust, woven not printed',
+                 runner='a flat-woven wool kilim runner in sand, terracotta and rust, woven not printed'),
+    'mediterranean': dict(rug='a flat jute rug with plain edges, natural honey jute',
+                          runner='a flat jute runner with plain edges, natural honey jute'),
+    'japandi': dict(rug='a flat weave rug in stone #A39D93, plain, no pattern',
+                    runner='a flat weave runner in stone #A39D93, plain, no pattern'),
+}
+_WEAK = ('the sheet', 'the house rug spec', "placeholder' only", 'the house spec')
+
+
+def is_rug(sid):
+    return sid in RUG_SLOTS
+
+
+def _brief_row(brief_text, sid):
+    import re
+    for line in (brief_text or '').splitlines():
+        if re.match(r'\|\s*' + re.escape(sid) + r'(\s|\||\()', line):
+            return re.sub(r'\s+', ' ', line.strip())[:300]
+    return None
+
+
+def rug_placeholder(sid, s, style, brief_path, brief_text):
+    """FB43: the placeholder of a rug slot whose default pick has no card (or that has no picks); None otherwise."""
+    import re
+    if not is_rug(sid):
+        return None
+    picks = s.get('picks') or []
+    if picks and (picks[0].get('card_id') or picks[0].get('items')):
+        return None
+    ph = s.get('placeholder')
+    spec = ph.get('spec') if isinstance(ph, dict) else None
+    why = (picks[0].get('why') if picks else None) or ''
+    words = re.sub(r'^\s*DEFAULT:\s*', '', why)
+    words = re.sub(r',?\s*from text\b', '', words).strip(' ,;') or (spec or '')
+    size = re.search(r'\d{2,3}\s*[x×]\s*\d{2,3}(?:\s*-\s*\d{2,3})?', words)
+    if not words or any(w in words for w in _WEAK):
+        base = STYLE_RUG.get(style, {}).get('runner' if 'runner' in sid else 'rug', 'a plain flat-woven rug in the colours of the house')
+        size = size or re.search(r'\d{2,3}\s*[x×]\s*\d{2,3}', spec or '')
+        src = f'Bible {style} house rug (the selection only points at a spec: "{(spec or why)[:80]}")'
+        words = base + (f', {size.group(0)}' if size else '')
+    else:
+        src = 'selection: ' + ('the default pick' if picks else 'placeholder.spec')
+    line = (f'a "coming soon" placeholder rug: {words}; lying flat on the floor at its plan size, edges straight, '
+            'no logo, no label, no supplier pattern copied; the furniture legs stand on it as in the plate')
+    facts = dict(name=f'placeholder rug ({words[:60]})', line=line, size_words='at its plan size', material='', colour_words='',
+                 hex='no card', lamp=False, size_cm={}, proportion='', texture='')
+    return dict(rule='FB43', tag=PH_TAG, text=words, text_src=src, brief=brief_path, brief_row=_brief_row(brief_text, sid),
+                site='"coming soon": no price, no buy button; the slot is a wheel for partner rugs',
+                gates='hero gates without dE00/pixcheck vs a card: the Bible rug spec (colour, L*, size in the box) and no copied pattern',
+                _facts=facts)
 
 # What already exists or is already queued on var2 for the half-paid rooms (status/estimate-all-rooms-2026-12-16 1,
 # status/var2-queue.json). key: (style, room) -> {(stage, frame): ('done', path|None) | ('Q', 'Qnn')}
@@ -120,6 +185,12 @@ def slot_defs(room, style):
             pst = (pd.get('by_style') or {}).get(style, pd)
             for sid, ov in (pst.get('slots') or {}).items() if isinstance(pst.get('slots'), dict) else []:
                 out[sid] = dict(out.get(sid, {'id': sid}), **ov, _proposed=C.rel(prop))
+        # the style's proposal (data/slots/proposed/<file>.<style>.json): its new slots that carry a plan_m
+        sprop = C.rp('data', 'slots', 'proposed', f'{fn}.{style}.json')
+        if os.path.exists(sprop):
+            for sid, ns in (C.load(sprop).get('new_slots') or {}).items():
+                if isinstance(ns, dict) and isinstance(ns.get('plan_m'), dict) and sid not in out:
+                    out[sid] = dict(ns, id=sid, _proposed=C.rel(sprop))
     return out, wm, views
 
 
@@ -293,12 +364,17 @@ def build():
 
         # ---- products of every slot
         slots = []
+        btxt = open(C.rp(brief), encoding='utf-8').read() if brief_ok else ''
         for sid, s in sel.items():
             if str(s.get('buyable')) == 'no' and not s.get('picks'):
                 continue
             picks = s.get('picks') or []
             opts = []
-            taken = set()
+            taken = set(s.get('exclude') or [])  # cards a Bible rule keeps out of this slot (also out of the pool)
+            ph = rug_placeholder(sid, s, style, brief, btxt)
+            if ph:  # FB43: option 1 is the text placeholder; the pick (if any) is not a card
+                opts.append(dict(src=PH_TAG, products=[], missing=[], placeholder=ph))
+                picks = picks[1:]
             for pk in picks:
                 prods = pick_products(pk)
                 recs = [product_record(cid, op, pk) for cid, op in prods]
@@ -311,7 +387,7 @@ def build():
                     opts.append(dict(src='card pool (FB82 rule: candidate, style score >= 7, price row; designer ranking pending)', products=[r], missing=[]))
             sdef = sdefs.get(sid)
             single = (sdef or {}).get('variants') == 1 or str(s.get('buyable')) == 'no'
-            slots.append(dict(id=sid, sel=s, sdef=sdef, opts=opts, print=is_print(sid, s), single=single,
+            slots.append(dict(id=sid, sel=s, sdef=sdef, opts=opts, print=is_print(sid, s), single=single, placeholder=ph,
                               name=(sdef or {}).get('name_he') and sid.replace('-', ' ') or sid.replace('-', ' ')))
 
         main = frames[0]
@@ -369,11 +445,16 @@ def build():
             stills_in = []
             for sl in vis:
                 b = geo[(sl['id'], fr)][0]
+                if sl['placeholder']:
+                    items.append((sl['id'].replace('-', ' '), b, sl['placeholder']['_facts'], None))
+                    continue
                 if not sl['opts'] or not sl['opts'][0]['products']:
                     continue
                 d0 = sl['opts'][0]['products'][0]
                 if sl['print']:
-                    items.append((sl['id'].replace('-', ' '), b, dict(d0['_facts'], name='a frame with a blank even print area (the print is added in code, PR1)'), None))
+                    hw = sl['sel'].get('hero_words')  # e.g. a scroll (J3) instead of a frame; the design still in code
+                    items.append((sl['id'].replace('-', ' '), b, dict(d0['_facts'], line=hw) if hw else
+                                  dict(d0['_facts'], name='a frame with a blank even print area (the print is added in code, PR1)'), None))
                     continue
                 for prod in sl['opts'][0]['products']:
                     jid, path = still_job(sl, 1, prod, 'AP2-BATCH')
@@ -384,7 +465,9 @@ def build():
                         if jid:
                             deps.append(jid)
                     items.append((sl['id'].replace('-', ' '), b, prod['_facts'], idx))
+            phs = {sl['id']: PH_TAG for sl in vis if sl['placeholder']}
             hero = mark(R.job(style, room, fr, 'hero', 'all', 0, depends_on=sorted(set(deps)),
+                              **({'placeholder_slots': phs, 'tags': [PH_TAG]} if phs else {}),
                               prompt=dict(template='scripts/render/prompts/hero.txt', filled=P.hero(ctx, items)),
                               inputs=[dict(role='image1 the plate', produced_by=plate['id']),
                                       dict(role='image2 materials and colours of the house', path=look_ref(style)),
@@ -420,6 +503,14 @@ def build():
                 grp_ids.append(g['id'])
             # defaults without a product: blocked edit records (they enter the frame by an edit once a card exists)
             for sl in vis:
+                if sl['placeholder']:  # FB43: drawn in the hero from text; this record only numbers the default
+                    ph = strip(sl['placeholder'])
+                    R.job(style, room, fr, 'edit', sl['id'], 1, executor='code', depends_on=[hero['id']], products=[],
+                          prompt=dict(template=None, filled=None, note='in the hero prompt: ' + sl['placeholder']['_facts']['line']),
+                          inputs=[], mask=mask_spec(hero['id'], [sl['id']], geo[(sl['id'], fr)][0], fr, clay['id'], 'single'),
+                          output=f'part of {hero["id"]}', status=f'{PH_TAG} (in the hero, from text)', placeholder=ph, tags=[PH_TAG],
+                          approval=dict(waits_on='AP2-BATCH', reviewed_at='AP3-BATCH'), **common)
+                    continue
                 if not sl['opts'] or not sl['opts'][0]['products']:
                     rec = R.job(style, room, fr, 'edit', sl['id'], 1, depends_on=[hero['id']], products=[],
                                 prompt=dict(template='scripts/render/prompts/group_edit.txt', filled=None),
@@ -471,7 +562,16 @@ def option_job(R, style, room, fr, stage, sl, oi, geo, fj, still_job, waits, com
     b = geo[(sl['id'], fr)][0]
     parent = parent or fj['hero']['id']
     deps = [parent] + ([] if stage == 'wheel' else fj['edits'])
-    if oi > len(sl['opts']) or not sl['opts'][oi - 1]['products'] or sl['opts'][oi - 1]['missing']:
+    empty = oi > len(sl['opts']) or not sl['opts'][oi - 1]['products'] or sl['opts'][oi - 1]['missing']
+    if empty and sl.get('placeholder'):  # FB43: an empty option of a placeholder rug waits for a partner rug
+        rec = R.job(style, room, fr, stage, sl['id'], oi, executor='code', depends_on=deps, products=[], prompt=None,
+                    inputs=[dict(role='image1 crop of the frame', produced_by=parent)],
+                    mask=mask_spec(parent, [sl['id']], b, fr, fj['clay']['id'], 'option'), output=f'{SCR}/{style}/{room}/{fr}/{stage}/{sl["id"]}-{oi}.png',
+                    status=f'{PH_TAG} (partner slot: no render until a partner rug has a card)', tags=[PH_TAG],
+                    placeholder=dict(rule='FB43', tag=PH_TAG, waits_on='a partner rug card (then it is a normal wheel option)'),
+                    approval=dict(waits_on=waits, reviewed_at='AP3-BATCH' if stage == 'sample' else 'wheel release QA'), **common)
+        return [rec['id']]
+    if empty:
         opt = sl['opts'][oi - 1] if oi <= len(sl['opts']) else None
         rec = R.job(style, room, fr, stage, sl['id'], oi, depends_on=deps, products=[strip(p) for p in (opt or {}).get('products', [])],
                     prompt=dict(template='scripts/render/prompts/wheel_option.txt', filled=None),
@@ -484,6 +584,8 @@ def option_job(R, style, room, fr, stage, sl, oi, geo, fj, still_job, waits, com
         return [rec['id']]
     opt = sl['opts'][oi - 1]
     d0 = sl['opts'][0]['products'][0] if sl['opts'][0]['products'] else None
+    if not d0 and sl.get('placeholder'):
+        d0 = dict(_facts=dict(sl['placeholder']['_facts'], name='the placeholder rug'))
     if sl['print']:
         rec = R.job(style, room, fr, stage, sl['id'], oi, executor='code', depends_on=deps, products=[strip(p) for p in opt['products']],
                     command='print wheel in code: assets/renders/tools/print-art.json + site/tools/tour/print_quads.py (PR1; FB67/FB93)',

@@ -112,6 +112,8 @@ class State:
     def why_not(self, j):
         """None if runnable now, else the reason."""
         st = str(j.get('status'))
+        if st.startswith('placeholder'):  # FB43 rug: drawn in the hero from text, or a partner slot
+            return st
         if j['executor'] != 'gemini' and not (self.include_q and j['executor'] == 'var2-queue'):
             return 'code job (mark it done when the code has run)' if j['executor'] == 'code' else 'var2-queue row (--include-q to run it here)'
         if st.startswith('blocked'):

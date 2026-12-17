@@ -104,6 +104,8 @@ def facts(card: dict | None, option=None, slot_name: str = '') -> dict:
 
 def product_line(slot_name: str, box, f: dict, still_idx: int | None) -> str:
     where = f'(x {box[0]:.3f}-{box[1]:.3f}, y {box[2]:.3f}-{box[3]:.3f})' if box else '(at its slot; the box of image 3)'
+    if f.get('line'):  # a text-only item (FB43 rug placeholder): no card, no still
+        return f'- {slot_name} {where}: {f["line"]};'
     ref = f', exactly as in image {still_idx}' if still_idx else ''
     lit = '; switched on at 50%, warm light only, soft pools where the brief puts them' if f.get('lamp') else ''
     return (f'- {slot_name} {where}: {f["name"]}, {f["size_words"]}, {f["material"]}, {f["colour_words"]} '

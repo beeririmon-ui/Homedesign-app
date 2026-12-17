@@ -37,11 +37,10 @@
       {"card_id": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270", "score": 7.0, "why": "linen blend with a slub stripe"},
       {"card_id": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270", "score": 7.0, "why": "sheer linen"}
     ], "buyable": ["yes-low (9.5%)", "ws", "check"], "note": "the 180x210 hangs on a chain of rings up to the rail", "gap": "none"},
-    "bath-towels": {"role": "pair", "axis": "pattern", "picks": [
-      {"card_id": "bath-towels-cj-striped-peshtemal-cotton-90x180", "option": {"color": "rust"}, "score": 8.5, "why": "DEFAULT: striped peshtemal, the rust SKU and not the saturated red (verify in the photo)"},
-      {"card_id": "bath-towels-cj-diamond-peshtemal-cotton-90x180", "option": {"color": "Dark Orange"}, "score": 8.0, "why": "diamond peshtemal"},
+    "bath-towels": {"role": "pair", "axis": "pattern", "fb103": "FB103(4) 2026-12-17 (owner): the orange diamond-weave towel is the boho hammam signature; it is the default, as in briefs/scene-boho-bath-2026-12-17.md. The striped peshtemal is M6, exclusive to mediterranean (Bible boho 13.3), so it leaves the default and the wheel (exclude; it stays a card)", "picks": [
+      {"card_id": "bath-towels-cj-diamond-peshtemal-cotton-90x180", "option": {"color": "Dark Orange"}, "score": 8.0, "why": "DEFAULT (FB103(4)): diamond-weave hammam in dark orange, fringes 5-8; visual gate on the hue (S up to 60, not saturated red)"},
       {"card_id": "bath-towels-cj-honeycomb-waffle-cotton-70x140", "option": {"color": "Coffee"}, "score": 7.5, "why": "plain waffle"}
-    ], "buyable": ["yes (41.5%)", "check", "ws"], "gap": "none"},
+    ], "exclude": ["bath-towels-cj-striped-peshtemal-cotton-90x180"], "excluded_was": {"card_id": "bath-towels-cj-striped-peshtemal-cotton-90x180", "option": {"color": "rust"}, "score": 8.5, "why": "was the DEFAULT (striped peshtemal, rust); out: M6 exclusive to mediterranean (Bible boho 13.3, FB92.1)"}, "buyable": ["check", "ws"], "buyable_was": ["yes (41.5%)", "check", "ws"], "gap": "a third hammam towel (rust or ochre, fringed, not striped rigato)"},
     "hand-towel": {"picks": [
       {"card_id": "hand-towel-aliexpress-pure-linen-towel-38x55", "option": {"color": "rust"}, "score": 7.5, "why": "DEFAULT: pure linen in rust"}
     ], "buyable": ["ws"], "gap": "a second hand towel", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/bath/12"},

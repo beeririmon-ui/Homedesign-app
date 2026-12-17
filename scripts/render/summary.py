@@ -8,7 +8,7 @@ STAGES = ['clay', 'still', 'plate', 'hero', 'edit', 'sample', 'split', 'wheel', 
 
 
 def _acc():
-    return dict(jobs=0, image_jobs=0, planned=0, blocked=0, done_prior=0, queued_var2=0, conditional=0,
+    return dict(jobs=0, image_jobs=0, planned=0, blocked=0, placeholder=0, done_prior=0, queued_var2=0, conditional=0,
                 google_usd=0.0, google_usd_r=0.0, var2=0, var2_r=0)
 
 
@@ -19,6 +19,9 @@ def _add(a, j):
     a['image_jobs'] += img
     if st.startswith('blocked'):
         a['blocked'] += 1
+        return
+    if st.startswith('placeholder'):  # FB43 rugs: in the hero from text, or a partner slot; no cost of its own
+        a['placeholder'] += 1
         return
     if st == 'done-prior':
         a['done_prior'] += 1
@@ -78,12 +81,12 @@ def _round(a):
 
 
 def _row(name, a):
-    return (f"| {name} | {a['jobs']} | {a['planned']} | {a['conditional']} | {a['blocked']} | {a['done_prior']} | {a['queued_var2']} | "
+    return (f"| {name} | {a['jobs']} | {a['planned']} | {a['conditional']} | {a['blocked']} | {a.get('placeholder', 0)} | {a['done_prior']} | {a['queued_var2']} | "
             f"${a['google_usd']:,.2f} | ${a['google_usd_r']:,.2f} | {a['var2']:,} | {a['var2_r']:,} |")
 
 
-HDR = ('| | jobs | planned | of them conditional | blocked | done before | on the var2 queue | Google $ | Google $ ×1.25 | var2 credits | var2 ×1.25 |\n'
-       '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |')
+HDR = ('| | jobs | planned | of them conditional | blocked | placeholder (FB43) | done before | on the var2 queue | Google $ | Google $ ×1.25 | var2 credits | var2 ×1.25 |\n'
+       '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |')
 
 
 def markdown(doc):
@@ -94,7 +97,7 @@ def markdown(doc):
          '> נוצר בקוד: `python3 scripts/render/registry.py`. הנתונים המלאים לכל משימה (תלויות, מודל, פרומפט, קלטים, מסכה, פלט, שערים, עלות, נקודת אישור, סטטוס): `status/render-jobs.json`. ההרצה: `scripts/render/gemini_run.py`, ההוראות: `docs/render-runbook-2026-12-16.md`. **לא נקראה שום API של תמונות.**',
          '', '## 0. בקצרה', '',
          f"- **{a['jobs']:,} משימות** במספור קבוע `{doc['id_format']}`; {a['image_jobs']:,} מהן קריאות תמונה, והשאר קוד (clay, פיצול, הדפסים).",
-         f"- **מוכנות להרצה (planned):** {a['planned']:,}; **חסומות במוצר חסר:** {a['blocked']:,}; כבר נעשו: {a['done_prior']}; בתור של var2 (שורות Q): {a['queued_var2']}.",
+         f"- **מוכנות להרצה (planned):** {a['planned']:,}; **חסומות במוצר חסר:** {a['blocked']:,}; **ממלאי מקום של שטיח (FB43):** {a.get('placeholder', 0):,} (ברירת המחדל מצוירת בגיבור מטקסט; אפשרויות ריקות מחכות לשטיח של שותף); כבר נעשו: {a['done_prior']}; בתור של var2 (שורות Q): {a['queued_var2']}.",
          f"- **עלות משוערת של כל ה-planned:** Google ‏${a['google_usd']:,.2f} (×1.25 לטייקים: ${a['google_usd_r']:,.2f}) מול var2 ‏{a['var2']:,} קרדיט (×1.25: {a['var2_r']:,}).",
          (f"- **עריכות הקבוצה מותנות:** {g['planned']} רשומות, אבל לפי גיליונות שלב 1 צפויות כ-{g['expected']} (2 לפריים, {g['frames']} פריימים). "
           f"הצפי: ${g['google_usd_expected']:,.2f} במקום ${g['google_usd_if_all']:,.2f} ב-Google, {g['var2_expected']:,} במקום {g['var2_if_all']:,} ב-var2.") if g else '',
@@ -132,12 +135,12 @@ def markdown(doc):
 def short(doc):
     t = doc['totals']
     a = t['all']
-    lines = [f"jobs {a['jobs']} (image {a['image_jobs']}), planned {a['planned']}, blocked {a['blocked']}, done-prior {a['done_prior']}, var2-queue {a['queued_var2']}",
+    lines = [f"jobs {a['jobs']} (image {a['image_jobs']}), planned {a['planned']}, blocked {a['blocked']}, placeholder {a.get('placeholder', 0)}, done-prior {a['done_prior']}, var2-queue {a['queued_var2']}",
              f"cost planned: google ${a['google_usd']:.2f} (x1.25 ${a['google_usd_r']:.2f}) vs var2 {a['var2']} credits (x1.25 {a['var2_r']})"]
     for s in STAGES:
         v = t['stage'].get(s)
         if v:
-            lines.append(f"  {s:7s} jobs {v['jobs']:5d} planned {v['planned']:5d} blocked {v['blocked']:5d} google ${v['google_usd']:9.2f} var2 {v['var2']:8d}")
+            lines.append(f"  {s:7s} jobs {v['jobs']:5d} planned {v['planned']:5d} blocked {v['blocked']:5d} placeholder {v.get('placeholder', 0):4d} google ${v['google_usd']:9.2f} var2 {v['var2']:8d}")
     for k, v in t['batch'].items():
         lines.append(f"  batch {k}: jobs {v['jobs']} planned {v['planned']} blocked {v['blocked']} google ${v['google_usd']:.2f}")
     if t.get('group_edits_expected'):
