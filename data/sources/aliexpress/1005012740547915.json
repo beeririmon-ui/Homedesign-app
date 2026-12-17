@@ -3,7 +3,7 @@
  "id": "1005012740547915",
  "sections": {
   "product": {
-   "fetched_at": "2026-10-11T17:16:53+00:00",
+   "fetched_at": "2026-12-17T16:05:17+00:00",
    "endpoint": "aliexpress.ds.product.get",
    "params": {
     "ship_to_country": "IL",
@@ -16,13 +16,13 @@
      "ae_item_sku_info_dtos": [
       {
        "sku_attr": "14:200002130;200007763:201336100",
-       "offer_sale_price": "12.33",
+       "offer_sale_price": "12.29",
        "sku_id": "12000059243838118",
        "price_include_tax": false,
        "currency_code": "USD",
-       "sku_price": "24.66",
-       "offer_bulk_sale_price": "12.33",
-       "sku_available_stock": 288,
+       "sku_price": "24.59",
+       "offer_bulk_sale_price": "12.29",
+       "sku_available_stock": 269,
        "id": "14:200002130;200007763:201336100",
        "sku_bulk_order": 5,
        "ae_sku_property_dtos": [
@@ -65,7 +65,7 @@
       "mobile_detail": "<removed; use --full>",
       "subject": "Nordic Cotton Rope Woven Storage Rack Foldable Magazine Rack Desktop Book Stand Floor Shelf Multi Layer Organizer Home Decor",
       "evaluation_count": "3",
-      "sales_count": "12",
+      "sales_count": "27",
       "product_status_type": "onSelling",
       "avg_evaluation_rating": "5.0",
       "separated_listing": false,
@@ -84,6 +84,12 @@
        "attr_value": "NONE"
       },
       {
+       "attr_name_id": 400093608,
+       "attr_value_id": 24097551176,
+       "attr_name": "Is stain resistant",
+       "attr_value": "Yes"
+      },
+      {
        "attr_name_id": 43,
        "attr_value_id": 365414,
        "attr_name": "Function",
@@ -99,7 +105,7 @@
        "attr_name_id": 400000603,
        "attr_value_id": 23399591357,
        "attr_name": "High-concerned chemical",
-       "attr_value": "none"
+       "attr_value": "None"
       },
       {
        "attr_name_id": 906,
@@ -176,18 +182,21 @@
      ],
      "ae_store_info": {
       "store_id": 1105709195,
+      "shipping_speed_rating": "5.0",
+      "communication_rating": "4.7",
       "store_name": "Dwellio Store",
-      "store_country_code": "CN"
+      "store_country_code": "CN",
+      "item_as_described_rating": "4.9"
      }
     },
     "rsp_code": 200,
     "rsp_msg": "Call succeeds",
-    "request_id": "212e398317917390129036702",
-    "_trace_id_": "2140f89017917390129014850e0d64"
+    "request_id": "0baf053b17975235173484937",
+    "_trace_id_": "2140da8b17975235173452012e102a"
    }
   },
   "freight:12000059243838118:IL:1": {
-   "fetched_at": "2026-10-11T17:16:54+00:00",
+   "fetched_at": "2026-12-17T16:05:19+00:00",
    "endpoint": "aliexpress.ds.freight.query",
    "params": {
     "quantity": 1,
@@ -203,29 +212,29 @@
      {
       "code": "CAINIAO_STANDARD",
       "company": "AliExpress standard shipping",
-      "fee": 15.03,
+      "fee": 14.98,
       "currency": "USD",
-      "days_min": 8,
-      "days_max": 18,
-      "estimated": "Oct 19 - 29",
+      "days_min": 11,
+      "days_max": 19,
+      "estimated": "Dec. 28 - Jan. 05",
       "tracking": true,
       "free_shipping": false,
       "ship_from": "CN",
-      "stock": null,
+      "stock": "269",
       "guaranteed_days": "60"
      },
      {
       "code": "CAINIAO_PREMIUM",
       "company": "AliExpress Premium shipping",
-      "fee": 56.26,
+      "fee": 53.36,
       "currency": "USD",
-      "days_min": 11,
-      "days_max": 13,
-      "estimated": "Oct 22 - 24",
+      "days_min": 6,
+      "days_max": 18,
+      "estimated": "Dec. 23 - Jan. 04",
       "tracking": true,
       "free_shipping": false,
       "ship_from": "CN",
-      "stock": null,
+      "stock": "269",
       "guaranteed_days": "60"
      }
     ],
@@ -236,47 +245,7 @@
     "sku_id": "12000059243838118",
     "country": "IL",
     "qty": 1,
-    "raw": {
-     "result": {
-      "msg": "Call succeeds",
-      "code": 200,
-      "success": true,
-      "delivery_options": [
-       {
-        "code": "CAINIAO_STANDARD",
-        "shipping_fee_currency": "USD",
-        "free_shipping": false,
-        "mayHavePFS": false,
-        "guaranteed_delivery_days": "60",
-        "max_delivery_days": 18,
-        "tracking": true,
-        "shipping_fee_format": "US $15.03",
-        "delivery_date_desc": "Oct 19 - 29",
-        "company": "AliExpress standard shipping",
-        "ship_from_country": "CN",
-        "min_delivery_days": 8,
-        "shipping_fee_cent": "15.03"
-       },
-       {
-        "code": "CAINIAO_PREMIUM",
-        "shipping_fee_currency": "USD",
-        "free_shipping": false,
-        "mayHavePFS": false,
-        "guaranteed_delivery_days": "60",
-        "max_delivery_days": 13,
-        "tracking": true,
-        "shipping_fee_format": "US $56.26",
-        "delivery_date_desc": "Oct 22 - 24",
-        "company": "AliExpress Premium shipping",
-        "ship_from_country": "CN",
-        "min_delivery_days": 11,
-        "shipping_fee_cent": "56.26"
-       }
-      ]
-     },
-     "request_id": "2140c5a217917390143368101",
-     "_trace_id_": "21013cc017917390143356157e0f1e"
-    }
+    "raw": null
    }
   }
  }

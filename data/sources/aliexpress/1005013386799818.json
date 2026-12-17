@@ -3,7 +3,7 @@
  "id": "1005013386799818",
  "sections": {
   "product": {
-   "fetched_at": "2026-11-20T11:36:59+00:00",
+   "fetched_at": "2026-12-17T16:12:05+00:00",
    "endpoint": "aliexpress.ds.product.get",
    "params": {
     "ship_to_country": "IL",
@@ -16,13 +16,13 @@
      "ae_item_sku_info_dtos": [
       {
        "sku_attr": "14:29#Light Filter",
-       "offer_sale_price": "31.32",
+       "offer_sale_price": "32.17",
        "sku_id": "12000061001981537",
        "price_include_tax": false,
        "currency_code": "USD",
        "sku_price": "42.90",
-       "offer_bulk_sale_price": "31.32",
-       "sku_available_stock": 999,
+       "offer_bulk_sale_price": "32.17",
+       "sku_available_stock": 989,
        "id": "14:29#Light Filter",
        "ae_sku_property_dtos": [
         {
@@ -37,12 +37,12 @@
       },
       {
        "sku_attr": "14:366#Blackout",
-       "offer_sale_price": "40.08",
+       "offer_sale_price": "41.17",
        "sku_id": "12000061001981538",
        "price_include_tax": false,
        "currency_code": "USD",
        "sku_price": "54.90",
-       "offer_bulk_sale_price": "40.08",
+       "offer_bulk_sale_price": "41.17",
        "sku_available_stock": 996,
        "id": "14:366#Blackout",
        "ae_sku_property_dtos": [
@@ -79,10 +79,10 @@
      "ae_item_base_info_dto": {
       "mobile_detail": "<removed; use --full>",
       "subject": "New Arrival Natural Cotton Linen Fabric Modern Flat Roman Shades Customized Roman Blinds With Installation Included",
-      "evaluation_count": "0",
-      "sales_count": "5",
+      "evaluation_count": "2",
+      "sales_count": "9",
       "product_status_type": "onSelling",
-      "avg_evaluation_rating": "0.0",
+      "avg_evaluation_rating": "5.0",
       "separated_listing": false,
       "currency_code": "USD",
       "sl_product": false,
@@ -227,12 +227,12 @@
     },
     "rsp_code": 200,
     "rsp_msg": "Call succeeds",
-    "request_id": "213ba8d017951746197154173",
-    "_trace_id_": "2140d36217951746197135892e0ea8"
+    "request_id": "2154147317975239252226777",
+    "_trace_id_": "21013cc017975239252216943e0df8"
    }
   },
   "freight:12000061001981537:IL:1": {
-   "fetched_at": "2026-11-20T11:37:01+00:00",
+   "fetched_at": "2026-12-17T16:12:08+00:00",
    "endpoint": "aliexpress.ds.freight.query",
    "params": {
     "quantity": 1,
@@ -244,14 +244,30 @@
     "currency": "USD"
    },
    "payload": {
-    "options": [],
-    "success": false,
-    "code": 508,
-    "msg": "DELIVERY_RATE_LIMIT_FOR_SINGLE_PRODUCT",
+    "options": [
+     {
+      "code": "FEDEX",
+      "company": "Fedex IP",
+      "fee": 0.0,
+      "currency": null,
+      "days_min": 17,
+      "days_max": 35,
+      "estimated": "Jan 03 - 21",
+      "tracking": true,
+      "free_shipping": true,
+      "ship_from": "CN",
+      "stock": null,
+      "guaranteed_days": "35"
+     }
+    ],
+    "success": true,
+    "code": 200,
+    "msg": "Call succeeds",
     "item_id": "1005013386799818",
     "sku_id": "12000061001981537",
     "country": "IL",
-    "qty": 1
+    "qty": 1,
+    "raw": null
    }
   }
  }
