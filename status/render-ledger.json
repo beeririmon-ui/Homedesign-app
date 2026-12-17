@@ -1,0 +1,34 @@
+{
+ "id": "render-ledger-fb101",
+ "created": "2026-12-17T19:01:41+00:00",
+ "spent_usd": 0.0675,
+ "jobs": {
+  "R-boho-master-studio-still-curtains-1": {
+   "state": "gate-fail",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 2,
+   "started": "2026-12-17T19:02:28+00:00",
+   "inputs": [],
+   "prompt_sha": "e4f4ad02d81581c1",
+   "updated": "2026-12-17T19:02:35+00:00",
+   "http": 400,
+   "note": "{\"error\":{\"message\":\"The 'type' parameter is required at 'response_format'.\",\"code\":\"invalid_request\"}}",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb101/stills/curtains-aliexpress-natural-reed-roller-blind.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (9.27; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-66.4%)",
+    "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-17T19:02:35+00:00",
+   "response_id": "v1_Chd4REVrYTRQcUo4RzgzOUlQX05DNXlBZxIXeERFa2E0UHFKOEc4MzlJUF9OQzV5QWc"
+  }
+ },
+ "events": []
+}

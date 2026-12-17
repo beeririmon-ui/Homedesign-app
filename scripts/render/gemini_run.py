@@ -211,7 +211,7 @@ def body(j, prompt, image_paths, dry):
         return model, dict(contents=[dict(parts=parts)], generationConfig=dict(responseModalities=['IMAGE'],
                                                                            imageConfig=dict(aspectRatio=out['aspect_ratio'], imageSize=out['image_size'])))
     return model, dict(model=model, input=[dict(type='text', text=prompt)] + imgs, response_modalities=['image'],
-                       response_format=dict(aspect_ratio=out['aspect_ratio'], image_size=out['image_size']))
+                       response_format=dict(type='image', aspect_ratio=out['aspect_ratio'], image_size=out['image_size']))
 
 
 def call(model, payload):
