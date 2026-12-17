@@ -124,6 +124,8 @@ test.describe('FB56: the chosen style holds through every way in and out of the 
           const link = page.getByRole('dialog').getByRole('link', { name: 'לעמוד המוצר' });
           if ((await link.count()) && /\/p\//.test((await link.first().getAttribute('href')) ?? '')) {
             await link.first().click();
+            // MOCK34 (FB110): the product's page opens as a sheet over the room; its full page is its "לעמוד המלא"
+            await page.locator('.psheet .psheet-full').click();
             break;
           }
           await page.keyboard.press('Escape');

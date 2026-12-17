@@ -69,6 +69,8 @@ test.describe('FB45: the product page with options and sizes', () => {
     await page.keyboard.press('ArrowLeft');
     await expect.poll(() => page.locator('.arc.ring .arc-card[aria-checked="true"]').getAttribute('aria-label')).toMatch(/^2 מתוך 3/);
     await page.getByRole('dialog').getByRole('link', { name: 'לעמוד המוצר' }).click();
+    // MOCK34 (FB110): the product's page opens as a sheet over the room; its full page is its "לעמוד המלא"
+    await page.locator('.psheet .psheet-full').click();
 
     // the page, on that very SKU
     await expect(page).toHaveURL(new RegExp(`/p/${pid}/\\?v=${encodeURIComponent(key).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));

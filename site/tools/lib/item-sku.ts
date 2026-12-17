@@ -26,7 +26,7 @@ const sameWord = (w: string, t: string): boolean => {
 const inName = (name: Set<string>, v: string): boolean => words(v).every((t) => [...name].some((w) => sameWord(w, t)));
 
 /** the supplier SKU a product (its render folder's name) is of its card; null when the card has no options */
-export function itemSku(o: ItemCardOptions | undefined, product: string): string | null {
+export function itemSku(o: ItemCardOptions | undefined, product: string, cardId?: string | null): string | null {
   const skus = o?.skus ?? [];
   if (!o || skus.length < 2) return null;
   const inRoom = skus.filter((k) => k.in_room);
@@ -36,7 +36,18 @@ export function itemSku(o: ItemCardOptions | undefined, product: string): string
   for (const a of o.axes ?? []) {
     const hit = a.values.map((v) => v.id).filter((v) => inName(name, v));
     const most = Math.max(0, ...hit.map((v) => words(v).length));
-    const best = hit.filter((v) => words(v).length === most);
+    let best = hit.filter((v) => words(v).length === most);
+    // MOCK34 (as make-tour-room.ts itemOf, MOCK25): a tie between a word of the card's own id and one of the option's
+    // suffix (`…-beige-45x65-pair-pink`: beige and pink) is the suffix's
+    if (best.length > 1 && cardId && product.startsWith(`${cardId}-`)) {
+      const suffix = new Set(words(product.slice(cardId.length + 1)));
+      const own = best.filter((v) => inName(suffix, v));
+      if (own.length === 1) best = own;
+    }
+    // MOCK34: the product named by its card alone, on a value the room's own SKU extends (`beige` and the room's
+    // `beige-2pcs`: the card `…-beige-45x65-pair` is the beige pair, never the single beige towel), is the room's
+    const h = home?.values[a.id];
+    if (cardId && product === cardId && best.length === 1 && h && h.startsWith(`${best[0]}-`)) best = [h];
     const v = best.length === 1 ? best[0] : home?.values[a.id];
     if (v) values[a.id] = v;
   }

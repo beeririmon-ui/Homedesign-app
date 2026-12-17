@@ -67,7 +67,7 @@ for (const [f, frame] of all) {
     for (const o of s.options) {
       const p = o.product_id ? shop.get(o.product_id) : undefined;
       if (!p || !o.card_id || !o.variant || (p.variants_full?.length ?? 0) < 2) continue;
-      const sku = itemSku(optionsOf(o.card_id), o.variant);
+      const sku = itemSku(optionsOf(o.card_id), o.variant, o.card_id);
       const v = sku ? p.variants_full!.find((x) => x.supplier_sku === sku && x.active) : undefined;
       if (!v) continue;
       ((out[f] ??= {})[s.id] ??= {})[String(o.position)] = v.id;

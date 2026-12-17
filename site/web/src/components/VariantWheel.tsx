@@ -46,6 +46,8 @@ export type WheelProps = {
   /** MOCK3: the tour's words for the two buttons */
   chooseLabel?: string;
   closeLabel?: string;
+  /** MOCK34 (FB110): a position the wheel turns to from outside (the product sheet's option), without choosing it */
+  to?: number | null;
 };
 
 export function VariantWheel({ house, slot, roomId, initial, onPreview, onChoose, onCancel, arc: fixed, inline, chooseLabel, closeLabel }: WheelProps) {

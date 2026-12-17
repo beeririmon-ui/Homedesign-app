@@ -17,7 +17,8 @@ import { Waitlist } from '../components/Waitlist';
 import { defaultVariantId, variantPackPrice, variantView } from '../variants';
 import { knownValues, visibleNotes } from './productNotes';
 import { fitKind, piecesPerUnit, skuSize } from '../pdp/axes';
-import { pickerOptionsOf, variantFromKey } from '../pdp/options';
+import { pickerOptionsOf, productHref, variantFromKey } from '../pdp/options';
+import { formatIls } from '@hd/shared/money';
 import { SizeGuide } from '../pdp/SizeGuide';
 import { tourTicket, type TourTicket } from '../tour/back';
 import { heldPlace } from '../tour/place';
@@ -52,8 +53,15 @@ const swatchOf =
     return f ? mediaUrl(f.src, undefined, 'webp') : null;
   };
 
+/**
+ * MOCK34 (FB110): the product page drawn inside the tour's sheet (tour/ProductSheet.tsx) over the room: no crumbs and
+ * no way back (the sheet closes instead), the bar with "הוספה לסל" always at the bottom, and a link to the full page.
+ * `onVariant`: the option chosen here, so the room's wheel follows it; `onFull`: before the full page opens.
+ */
+export type SheetMode = { onVariant?: (variantId: string) => void; onFull?: (variantId: string) => void };
+
 /** `variant`: the SKU a link names (`?v=`, the tour's wheel); the page opens on the room's and takes it once hydrated */
-export function Product({ p: shop, variant }: { p: PublicProduct; variant?: string | null }) {
+export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant?: string | null; sheet?: SheetMode }) {
   // MOCK23 (QA SB2, PR1): a print is sold without a frame: its framed SKUs are not offered, and its page says so
   const print = isPrint(shop);
   const p = useMemo(() => (print ? withoutFrames(shop) : shop), [shop, print]);
@@ -61,7 +69,8 @@ export function Product({ p: shop, variant }: { p: PublicProduct; variant?: stri
   // P1: the set is the default; a single piece is the other choice (only for products sold as a set)
   const [pack, setPack] = useState<Pack>('set');
   // supplier options (2026-10-11): the room's option first; the customer may choose any other
-  const [variantId, setVariantId] = useState(() => defaultVariantId(p));
+  // MOCK34 (FB110): the sheet is drawn in the browser only, so it starts on its SKU at once (no prerender to match)
+  const [variantId, setVariantId] = useState(() => (sheet ? variantFromKey(p, variant) : null) ?? defaultVariantId(p));
   // another product in the same page component starts at its room's option; S23 (QA S22 ת83, ת84): not on the first
   // render, where it ran after hydration and undid a choice made in between
   const shownId = useRef(p.id);
@@ -83,6 +92,12 @@ export function Product({ p: shop, variant }: { p: PublicProduct; variant?: stri
   const [fromTour, setFromTour] = useState(false);
   useEffect(() => setFromTour(TOUR && (!!tourTicket() || !!heldPlace())), [p.id]);
   const v = variantView(p, variantId) ?? variantView(p)!;
+  // MOCK34 (FB110): in the sheet, the option chosen here moves the room's wheel (not on the first draw: that is the wheel's)
+  const firstVariant = useRef(true);
+  useEffect(() => {
+    if (firstVariant.current) return void (firstVariant.current = false);
+    sheet?.onVariant?.(v.variant_id);
+  }, [v.variant_id]);
   const price = variantPackPrice(v, pack);
   const estimated = pack === 'unit' && v.unit_price_estimated;
   const where = slotOf(shop)!;
@@ -108,7 +123,8 @@ export function Product({ p: shop, variant }: { p: PublicProduct; variant?: stri
   useEffect(() => {
     // MOCK33 (FB97.2): on a phone the bar is always there, under the thumb (its "הוספה לסל" is the page's)
     const phone = typeof matchMedia !== 'undefined' && matchMedia('(max-width: 700px)').matches;
-    if (phone) return void setBarOn(true);
+    // MOCK34 (FB110): in the sheet the bar is its sticky bottom, everywhere
+    if (phone || sheet) return void setBarOn(true);
     const el = buy.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver(([e]) => setBarOn(!!e && !e.isIntersecting && e.boundingClientRect.top < 0));
@@ -131,8 +147,12 @@ export function Product({ p: shop, variant }: { p: PublicProduct; variant?: stri
     navigate(`/rooms/${where.room.id}/`);
   };
   // FB45: back to the tour's frame, on the choice the visitor left it with (tour/back.ts; the tour takes the ticket)
-  const toRoom =
-    back || fromTour || (TOUR && isTourProduct(p.id)) ? (
+  const toRoom = sheet ? (
+    // MOCK34 (FB110): the full page, to share and for search engines (the sheet itself closes by X, Esc, back, a swipe)
+    <a class="btn btn-ghost psheet-full" href={productHref(p.id, v.variant_id)} onClick={() => sheet.onFull?.(v.variant_id)}>
+      לעמוד המלא
+    </a>
+  ) : back || fromTour || (TOUR && isTourProduct(p.id)) ? (
       <button type="button" class="btn btn-ghost" onClick={() => navigate('/tour/')} data-back={back?.room ?? heldPlace()?.room}>
         חזרה לחדר
       </button>
@@ -142,8 +162,8 @@ export function Product({ p: shop, variant }: { p: PublicProduct; variant?: stri
       </button>
     );
   return (
-    <div class="wrap page">
-      <nav class="crumbs" aria-label="פירורי לחם">
+    <div class={sheet ? 'psheet-page' : 'wrap page'}>
+      <nav class="crumbs" aria-label="פירורי לחם" hidden={!!sheet}>
         <ol>
           {fromTour ? (
             <>
@@ -182,7 +202,7 @@ export function Product({ p: shop, variant }: { p: PublicProduct; variant?: stri
         <div class="product-info">
           <div class="page-head" style={{ marginBottom: 0 }}>
             {/* §9.1: the running head, "02 · הסלון · אגרטל"; the temporary names are said once, in the footer (§6.6) */}
-            {fromRoomHe ? (
+            {sheet ? null : fromRoomHe ? (
               // MOCK23 (QA M2): from the tour: the room the visitor came from, not the old Nordic room's place
               <p class="run-head">{fromRoomHe}</p>
             ) : (
@@ -345,13 +365,29 @@ export function Product({ p: shop, variant }: { p: PublicProduct; variant?: stri
               {toRoom}
             </div>
           )}
+          {/* MOCK34 (FB110): the ways it ships, each with its days (this option's own, where the supplier says them) and price */}
+          <section class="pdp-ship" aria-labelledby={`ship-${p.id}`}>
+            <h2 id={`ship-${p.id}`}>שיטות משלוח</h2>
+            <ul>
+              {catalog.shipping.map((m) => (
+                <li key={m.id} data-ship={m.id}>
+                  <b>{m.label_he}</b>
+                  <span class="small">
+                    {m.id === 'economy' && v.shipping_days ? `${v.shipping_days[0]}–${v.shipping_days[1]} ימים (הערכה של הספק)` : m.days_he}
+                  </span>
+                  <span class="num">
+                    {m.price_agorot === 0
+                      ? 'חינם'
+                      : m.free_over_agorot !== null
+                        ? `${formatIls(m.price_agorot)}, חינם בהזמנה מעל ${formatIls(m.free_over_agorot)}`
+                        : formatIls(m.price_agorot)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
           {/* MOCK33 (FB97.2): the service, said plainly under the buy row */}
           <ul class="pdp-service" aria-label="משלוח והחזרות">
-            <li>
-              <b>משלוח</b>
-              {v.shipping_days ? `${v.shipping_days[0]}–${v.shipping_days[1]} ימים במשלוח החסכוני, או משלוח מהיר בתשלום. ` : ''}
-              {catalog.shipping.find((x) => x.id === 'economy')?.free_over_agorot ? 'משלוח חסכוני חינם מעל סכום מינימום, לפי הסל.' : 'דמי המשלוח מחושבים בסל.'}
-            </li>
             <li>
               <b>החזרות</b>
               ביטול עסקה והחזרות לפי חוק הגנת הצרכן. <a href="/returns/">פרטים</a>

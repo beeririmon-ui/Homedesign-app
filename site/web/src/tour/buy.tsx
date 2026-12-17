@@ -39,7 +39,10 @@ export function buyLine(frame: string, s: TourSlot, o: TourOption): BuyLine {
   } else {
     const p = product(o.product_id);
     if (!p || !o.available || !o.price_agorot || p.availability.status !== 'available') return { slot: s.id, name, skip: 'עוד לא במכירה' };
-    const v = variantFromKey(p, skuOf(frame, s.id, o.position)) ?? defaultVariantId(p);
+    // MOCK34: the option's own SKU (skuOf is a variant id, `<product>:<values>`, not a page's `?v=` key: read as a key it
+    // was never found, and every option went to the cart as the room's SKU: the pink towel pair as the beige one)
+    const sku = skuOf(frame, s.id, o.position);
+    const v = (sku && variantView(p, sku) ? sku : null) ?? variantFromKey(p, sku) ?? defaultVariantId(p);
     const view = variantView(p, v);
     if (!view?.available) return { slot: s.id, name, skip: 'אזל אצל הספק' };
     items.push({ variant: v, product: p.id, name: p.name_he, price: view.price_agorot });
