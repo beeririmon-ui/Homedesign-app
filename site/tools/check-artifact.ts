@@ -55,7 +55,9 @@ for (const f of files) {
   check(
     /^media\/[A-Za-z0-9/._-]+\.webp$/.test(rel) ||
       /^media\/fonts\/[a-p]{16}\.woff2$/.test(rel) ||
-      /^media\/tour\/(arrival|route|styles\/x)\/[A-Za-z0-9._-]+\.mp4$/.test(rel),
+      /^media\/tour\/(arrival|route|styles\/x)\/[A-Za-z0-9._-]+\.mp4$/.test(rel) ||
+      // MOCK33 (FB97.1): the tour's products, the one data file the shop fetches (tools/make-shop-extra.ts)
+      /^media\/shop\/extra-[a-z]{12}\.json$/.test(rel),
     `unexpected file: ${rel}`,
   );
   // MOCK13 (FB34): the share build ships no supplier photo (IMG1)

@@ -3,7 +3,6 @@ import type { CatalogRoom, CatalogSlot, PublicCatalog, PublicProduct, SlotOption
 import catalogJson from '@generated/catalog.public.json';
 import extraFile from '@generated/shop-extra-file.json';
 import { signal } from '@preact/signals';
-import { MEDIA_BASE } from './media';
 import sceneJson from '@generated/scene.living-room.nordic.json';
 import supplierJson from '@generated/supplier-images.json';
 import type { Scene } from './engine/types';
@@ -34,7 +33,9 @@ let extraLoad: Promise<void> | null = null;
 export function loadShopExtra(): Promise<void> {
   const src = (extraFile as { src: string | null }).src;
   if (shopExtraReady.value || !src || typeof fetch === 'undefined') return Promise.resolve();
-  return (extraLoad ??= fetch(`${MEDIA_BASE}${src}`)
+  // the media base read here (not through ./media): a unit test imports the catalog without the build's defines
+  const base = typeof __MEDIA_BASE__ !== 'undefined' ? __MEDIA_BASE__ : '/media/';
+  return (extraLoad ??= fetch(`${base}${src}`)
     .then((r) => (r.ok ? (r.json() as Promise<{ products: PublicProduct[] }>) : Promise.reject(new Error(String(r.status)))))
     .then((j) => addShopExtra(j.products))
     .catch(() => {

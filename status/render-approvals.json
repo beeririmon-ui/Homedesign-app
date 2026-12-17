@@ -1,0 +1,18 @@
+{
+ "id": "render-approvals-fb101",
+ "rule": "FB101: the owner's approval points stay, collected in batches. Only the manager writes here, and only with the owner's explicit answer (verbatim, with the date and the source). gemini_run.py --live runs a job only when its batch is granted.",
+ "batches": {
+  "AP2-BATCH": {
+   "granted": false,
+   "what": "approval 2 for all the briefs and products together: every room's brief (briefs/scene-<style>-<room>-*.md), the slot lists (data/slots + data/slots/proposed) and the products of every slot and wheel option (data/selections, the card pool rows of status/render-jobs.json)",
+   "opens": "clay, the studio stills of the defaults and of the sample slot, plates, heroes, group edits, the sample-slot options and the stage-3 split",
+   "owner_answer": null, "date": null, "source": null
+  },
+  "AP3-BATCH": {
+   "granted": false,
+   "what": "approval 3 for all the room shells and the sample slot together: the owner sheets of every frame (plate, hero with the defaults, the sample slot with 3 options) after QA",
+   "opens": "the wheel options 2..8 (kids 12) of every slot and their studio stills",
+   "owner_answer": null, "date": null, "source": null
+  }
+ }
+}

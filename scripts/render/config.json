@@ -1,0 +1,67 @@
+{
+ "id": "fb101-render-config",
+ "date": "2026-12-16",
+ "note": "FB101: the image calls go straight to Google Gemini. No key in this file or anywhere in the repo: the runner reads GEMINI_API_KEY from the environment, or sends no key header when the session proxy injects the credential (auth: 'proxy'). Source of the API shape: Google AI Studio docs (aistudio.google.com/docs/image-generation and /docs/pricing, read 2026-12-16): the Interactions API, model ids without a -preview suffix.",
+ "google": {
+  "api": "interactions",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "api_revision": "2026-05-20",
+  "key_env": "GEMINI_API_KEY",
+  "key_header": "x-goog-api-key",
+  "auth": "env",
+  "auth_note": "'env': read the key from GEMINI_API_KEY; 'proxy': send no key, the agent proxy injects it for generativelanguage.googleapis.com. The key is never printed or logged.",
+  "legacy_generate_content": {
+   "use": false,
+   "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+   "note": "fallback shape (contents/parts/inline_data + generationConfig.imageConfig {aspectRatio, imageSize}); only if the Interactions endpoint is refused for this key"
+  },
+  "timeout_s": 300,
+  "mask_mode": "none",
+  "mask_mode_note": "'none' = the room-wheel practice: the edit is prompt-guided and the mask is applied in code after registration (masks.py). 'hard_mask' sends the mask as a second image with annotations [{type: image_metadata, reference_type: mask}] (the docs show it for gemini-nano-banana-3 only)."
+ },
+ "models": {
+  "nano-banana-2": {"id": "gemini-3.1-flash-image", "label": "Nano Banana 2", "max_object_images": 10},
+  "nano-banana-pro": {"id": "gemini-3-pro-image", "label": "Nano Banana Pro", "max_object_images": 6}
+ },
+ "stage_model": {
+  "plate": "nano-banana-2",
+  "hero": "nano-banana-2",
+  "edit": "nano-banana-2",
+  "sample": "nano-banana-2",
+  "wheel": "nano-banana-2",
+  "still": "nano-banana-2",
+  "note": "one config value per stage. Pipeline equivalents on var2 (room-pipeline 1, studio-stills 2): plate/hero seedream-5-pro 2K, edits and wheel nano-banana-2 2K, stills flux-2 1K t2i. A stage can be moved to nano-banana-pro here without touching the registry."
+ },
+ "stage_output": {
+  "plate": {"aspect_ratio": "16:9", "image_size": "2K"},
+  "hero": {"aspect_ratio": "16:9", "image_size": "2K"},
+  "edit": {"aspect_ratio": "16:9", "image_size": "2K"},
+  "sample": {"aspect_ratio": "16:9", "image_size": "2K"},
+  "wheel": {"aspect_ratio": "16:9", "image_size": "2K"},
+  "still": {"aspect_ratio": "1:1", "image_size": "1K"}
+ },
+ "prices_usd": {
+  "source": "aistudio.google.com/docs/pricing, read 2026-12-16 (standard tier; no batch price listed for these models)",
+  "gemini-3.1-flash-image": {"out": {"0.5K": 0.045, "1K": 0.067, "2K": 0.101, "4K": 0.151}, "in_per_mtok": 0.5},
+  "gemini-3-pro-image": {"out": {"1K": 0.134, "2K": 0.134, "4K": 0.24}, "in_per_mtok": 2.0},
+  "input_tokens_per_image": 1120,
+  "text_tokens_per_job": 900
+ },
+ "var2_credits": {
+  "source": "status/var2-queue.json var2_models + studio-stills 7 (planning prices)",
+  "plate": 650, "hero": 650, "edit": 400, "sample": 400, "wheel": 400, "still": 320, "code": 0
+ },
+ "retake_factor": 1.25,
+ "retake_note": "the estimate's rule (status/estimate-all-rooms-2026-12-16.md 2: actual/plan median 1.22, x1.25)",
+ "runner": {
+  "rpm": 8,
+  "max_retries": 3,
+  "backoff_s": [10, 30, 90],
+  "retry_on_http": [408, 429, 500, 502, 503, 504],
+  "cap_usd_default": 0,
+  "cap_note": "a live run needs --cap-usd > 0; the run stops before any call that would pass the cap (spend counted from the ledger, 'sending' entries included)"
+ },
+ "approvals_file": "status/render-approvals.json",
+ "ledger_file": "status/render-ledger.json",
+ "jobs_file": "status/render-jobs.json"
+}

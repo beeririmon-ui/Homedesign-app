@@ -3714,33 +3714,36 @@ export function TourPage() {
               >
                 <IconZoom out={zoomed} />
               </button>
-              {/* MOCK27 (FB79, the zoom rule): the frame's areas of small products, a chip each that zooms the room to them;
-                  zoomed, one chip back to the whole room (web/src/tour/zoom-areas.ts). MOCK33 (FB97.6, FB88): under the
-                  picture, in the band, never over it */}
-              {inRoom && wm && gateG === null && !open && areas.length ? (
-                <div class="tour-areas" role="group" aria-label="תקריב לאזור בחדר" data-on={busy ? undefined : ''}>
-                  {zoomed ? (
-                    <button type="button" class="tour-area" data-area="all" disabled={busy} onClick={() => void zoomTo(1)}>
-                      כל החדר
-                    </button>
-                  ) : (
-                    areas.map((a) => (
-                      <button key={`${room}:${a.id}`} type="button" class="tour-area" data-area={a.id} disabled={busy} onClick={() => void zoomArea(a)}>
-                        {a.label_he}
+              {/* MOCK33: the zoom chips and the look, one group under the picture (a phone's row; a wide screen's bar) */}
+              <div class="tour-shop-row">
+                {/* MOCK27 (FB79, the zoom rule): the frame's areas of small products, a chip each that zooms the room to them;
+                    zoomed, one chip back to the whole room (web/src/tour/zoom-areas.ts). MOCK33 (FB97.6, FB88): under the
+                    picture, in the band, never over it */}
+                {inRoom && wm && gateG === null && !open && areas.length ? (
+                  <div class="tour-areas" role="group" aria-label="תקריב לאזור בחדר" data-on={busy ? undefined : ''}>
+                    {zoomed ? (
+                      <button type="button" class="tour-area" data-area="all" disabled={busy} onClick={() => void zoomTo(1)}>
+                        כל החדר
                       </button>
-                    ))
-                  )}
-                </div>
-              ) : null}
-              {/* MOCK33 (FB97.3): the frame's whole look, at the options its wheels are on, into the cart */}
-              {inRoom && wm && gateG === null && lookN > 0 ? (
-                <button type="button" class="tour-buylook" data-n={lookN} disabled={busy || !!open} onClick={() => setLookOpen(true)}>
-                  קנה את כל המראה
-                </button>
-              ) : null}
-              {lookOpen ? (
-                <BuyLook frame={tour.room} slots={tour.slots} selection={engine.current?.selection ?? sel} onClose={() => setLookOpen(false)} />
-              ) : null}
+                    ) : (
+                      areas.map((a) => (
+                        <button key={`${room}:${a.id}`} type="button" class="tour-area" data-area={a.id} disabled={busy} onClick={() => void zoomArea(a)}>
+                          {a.label_he}
+                        </button>
+                      ))
+                    )}
+                  </div>
+                ) : null}
+                {/* MOCK33 (FB97.3): the frame's whole look, at the options its wheels are on, into the cart */}
+                {inRoom && wm && gateG === null && lookN > 0 ? (
+                  <button type="button" class="tour-buylook" data-n={lookN} disabled={busy || !!open} onClick={() => setLookOpen(true)}>
+                    קנה את כל המראה
+                  </button>
+                ) : null}
+                {lookOpen ? (
+                  <BuyLook frame={tour.room} slots={tour.slots} selection={engine.current?.selection ?? sel} onClose={() => setLookOpen(false)} />
+                ) : null}
+              </div>
             </div>
 
             <div class="tour-cell">

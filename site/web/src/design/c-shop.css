@@ -309,7 +309,7 @@ html[data-design='c'] .tour-row .tour-areas {
   align-items: center;
 }
 html[data-design='c'] .tour-row .tour-area {
-  min-height: 34px;
+  min-height: 44px;
   padding: 0 12px;
   border: 0;
   border-radius: 999px;
@@ -323,17 +323,26 @@ html[data-design='c'] .tour-row .tour-area[data-area='all'] {
   color: var(--dz-brass);
 }
 /* a wide screen: the band's row is the grid's (display: contents); the chips sit under the picture at its start */
+/* the group of the chips and the look: a phone's row takes its children (display: contents); a wide screen's bar
+   (the band's cells are the stage grid's) holds it in its bottom row, centred, under the picture */
+html[data-design='c'] .tour-shop-row {
+  display: contents;
+}
 @media (min-aspect-ratio: 11/10) and (min-height: 501px) {
-  html[data-design='c'] .tour-row .tour-areas {
-    grid-area: top;
+  html[data-design='c'] .tour-shop-row {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
     align-self: center;
-    justify-self: start;
-    margin-inline: 0;
+    align-items: center;
+    gap: 10px;
+    max-width: min(70%, 900px);
+    min-width: 0;
+    z-index: 4;
   }
-  html[data-design='c'] .tour-buylook {
-    grid-area: count;
-    justify-self: start;
-    align-self: center;
+  html[data-design='c'] .tour-shop-row .tour-areas {
+    margin-inline: 0;
   }
 }
 @media (max-aspect-ratio: 11/10) {
@@ -573,14 +582,7 @@ html[data-design='c'] .product-info .buy-row .btn-primary {
 /* the phone: the cart bar is always there, under the thumb (the page's own row stays for the wide screen) */
 @media (max-width: 700px) {
   html[data-design='c'] .buy-bar:not([hidden]) {
-    display: flex;
-    position: sticky;
-    bottom: 0;
-    z-index: 20;
-    align-items: center;
-    justify-content: space-between;
     gap: 14px;
-    margin: 0 calc(-1 * var(--s-4, 16px));
     padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
     background: rgba(243, 239, 232, 0.96);
     box-shadow: 0 -1px 0 rgba(23, 21, 15, 0.12);
@@ -592,6 +594,10 @@ html[data-design='c'] .product-info .buy-row .btn-primary {
   }
   html[data-design='c'] .product-info .buy-row .btn-primary {
     display: none;
+  }
+  /* the page's end stays above the bar */
+  html[data-design='c'] .wrap.page:has(.buy-bar:not([hidden])) {
+    padding-bottom: 96px;
   }
 }
 
@@ -643,16 +649,80 @@ html[data-design='c'] .tour-views {
   html[data-design='c'] .tour-row .tour-areas {
     order: 1;
     align-self: center;
-    padding-block: 4px;
+  }
+  /* the band's first row is 30 px on a phone (c.css): the chips and the look are that tall, never over the picture */
+  html[data-design='c'] .tour-row .tour-area {
+    min-height: 30px;
+    padding: 0 11px;
+    font-size: 12.5px;
   }
   html[data-design='c'] .tour-row .tour-buylook {
     order: 2;
-    min-height: 32px;
+    min-height: 30px;
     padding: 0 10px;
     font-size: 12px;
   }
   html[data-design='c'] .tour-row .tour-zoom {
     order: 3;
     flex: none;
+  }
+}
+
+/* ---------- MOCK33 (FB97.6, FB88): a phone on its side (the rails): the picture clean there too ---------- */
+@media (min-aspect-ratio: 11/10) and (max-height: 500px) {
+  /* the look, in the start rail's middle (the rail is 88 px: the words on two lines); the zoom chips are a finger's
+     tap beside the products here (FB85), the rail has no room for their row */
+  html[data-design='c'] .tour-shop-row {
+    display: block;
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    inset-inline-start: calc(var(--safe-s, 0px) + 4px);
+    width: 80px;
+    transform: translateY(-50%);
+  }
+  html[data-design='c'] .tour-shop-row .tour-areas {
+    display: none;
+  }
+  html[data-design='c'] .tour-shop-row .tour-buylook {
+    width: 100%;
+    min-height: 56px;
+    padding: 6px 4px;
+    white-space: normal;
+    line-height: 1.2;
+    font-size: 12px;
+    border-radius: 14px;
+  }
+  /* the way on: out of the picture, into the start rail's foot, above the menu: the next room's name under its arrow */
+  html[data-design='c'] .tour .route {
+    top: auto;
+    bottom: calc(var(--safe-b, 0px) + 76px);
+    inset-inline-end: auto;
+    inset-inline-start: calc(var(--safe-s, 0px) + 4px);
+    max-width: 80px;
+    padding: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    transform: none;
+  }
+  html[data-design='c'] .tour .route-rail {
+    display: none;
+  }
+  html[data-design='c'] .tour .route-next {
+    flex-direction: column;
+    gap: 4px;
+    width: 80px;
+    padding: 6px 4px;
+    border-radius: 16px;
+  }
+  html[data-design='c'] .tour .route-next .k {
+    display: none;
+  }
+  html[data-design='c'] .tour .route-next .nm {
+    font-size: 13px;
+    text-align: center;
+    white-space: normal;
   }
 }

@@ -47,6 +47,9 @@ import { existsSync } from 'node:fs';
 import { generate } from '../scripts/gen-product-card-schema';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
+// MOCK33: the rooms' slot files only (data/slots/proposed/ holds proposals pending the owner's approval: not slot files)
+const slotFiles = (): string[] =>
+  readdirSync(resolve(REPO, 'data/slots')).filter((f) => f.endsWith('.json') && statSync(resolve(REPO, 'data/slots', f)).isFile());
 const walk = (d: string): string[] =>
   readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : n.endsWith('.json') ? [join(d, n)] : []));
 
@@ -56,7 +59,7 @@ describe('repo data against the derived schemas', () => {
   });
 
   it('every slots file parses', () => {
-    for (const f of readdirSync(resolve(REPO, 'data/slots'))) {
+    for (const f of slotFiles()) {
       const raw = JSON.parse(readFileSync(resolve(REPO, 'data/slots', f), 'utf8')) as Record<string, unknown>;
       // data/slots also holds lists about the slots (e.g. filler-replacements.json); only room files have `slots`
       if (!Array.isArray(raw.slots)) continue;
@@ -85,7 +88,7 @@ describe('repo data against the derived schemas', () => {
   });
 
   it('the card room enum is exactly the rooms of data/slots (schema 1.1)', () => {
-    const ids = readdirSync(resolve(REPO, 'data/slots')).flatMap((f) => {
+    const ids = slotFiles().flatMap((f) => {
       const raw = JSON.parse(readFileSync(resolve(REPO, 'data/slots', f), 'utf8')) as { room?: string; slots?: unknown };
       if (!Array.isArray(raw.slots)) return [];
       expect(raw.room, f).toBe(f.replace(/\.json$/, ''));

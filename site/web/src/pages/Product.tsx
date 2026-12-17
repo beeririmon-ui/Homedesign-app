@@ -106,11 +106,11 @@ export function Product({ p: shop, variant }: { p: PublicProduct; variant?: stri
   const buy = useRef<HTMLDivElement>(null);
   const [barOn, setBarOn] = useState(false);
   useEffect(() => {
-    const el = buy.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
     // MOCK33 (FB97.2): on a phone the bar is always there, under the thumb (its "הוספה לסל" is the page's)
     const phone = typeof matchMedia !== 'undefined' && matchMedia('(max-width: 700px)').matches;
     if (phone) return void setBarOn(true);
+    const el = buy.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver(([e]) => setBarOn(!!e && !e.isIntersecting && e.boundingClientRect.top < 0));
     io.observe(el);
     return () => io.disconnect();

@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readd
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { sitePath } from './lib/paths';
+import { shareSafe } from '../web/scripts/share-safe';
 
 /** MOCK13 (FB34): `HD_SHARE=1` finalizes the share-safe preview (dist-share/): no supplier photo, a title of its own */
 const SHARE = process.env.HD_SHARE === '1';
@@ -220,6 +221,12 @@ for (const f of files) {
   const to = join(OUT, 'media', f);
   mkdirSync(dirname(to), { recursive: true });
   copyFileSync(from, to);
+}
+// MOCK33 (FB97.1): the share build's copy of the tour's products goes through the same share-safe pass as the data
+// the page imports (web/scripts/share-safe.ts: no supplier's field, no certificate naming one; stable aliases)
+if (SHARE && shopExtra.src) {
+  const to = join(OUT, 'media', shopExtra.src);
+  writeFileSync(to, JSON.stringify(shareSafe(JSON.parse(readFileSync(join(MEDIA, shopExtra.src), 'utf8')) as unknown, new Map<string, string>())));
 }
 // MOCK28: the web fonts the page's stylesheet names (above)
 for (const [name, buf] of fonts) {
