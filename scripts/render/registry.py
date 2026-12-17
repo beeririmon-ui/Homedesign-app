@@ -392,6 +392,10 @@ def build():
                 sdef = dict(sdef or {'id': sid}, plan_m=s['plan_m'], envelope_cm=s.get('envelope_cm'),
                             _proposed=s.get('geometry_src') or 'selection plan_m')
             single =(sdef or {}).get('variants') == 1 or str(s.get('buyable')) == 'no'
+            if is_rug(sid):
+                # FB109 (owner, 2026-12-17): rugs have no wheel for now (no real product to embed); the default only
+                opts = opts[:1]
+                single = True
             slots.append(dict(id=sid, sel=s, sdef=sdef, opts=opts, print=is_print(sid, s), single=single, placeholder=ph,
                               name=(sdef or {}).get('name_he') and sid.replace('-', ' ') or sid.replace('-', ' ')))
 
