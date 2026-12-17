@@ -19,7 +19,176 @@
   ],
   "result": "fail"
  },
- "passing_plates": [],
- "rooms_run": [],
- "note": "pilot failed the edgefit gate after 1 retake; plate jobs not started; nothing published to the site"
+ "passing_plates": [
+  "assets/renders/fb101-seedream-plates-2026-12-17/plate-boho-kitchen-D1.jpg"
+ ],
+ "rooms_run": [
+  "kitchen"
+ ],
+ "note": "pilot failed the edgefit gate after 1 retake; plate jobs not started; nothing published to the site",
+ "gate": "masks.camfit (clay edges -> photo edges) median <= 5 px and p90 <= 30 px; edgefit recorded",
+ "rooms": {
+  "kitchen": {
+   "n": 4,
+   "passed": 1,
+   "retakes": 4,
+   "sheet": "sheet-kitchen.jpg",
+   "results": [
+    {
+     "job": "R-boho-kitchen-D1-plate-all-0",
+     "style": "boho",
+     "frame": "D1",
+     "best": "r1",
+     "camfit": {
+      "median_px": 4.23,
+      "p90_px": 25.8,
+      "gate": "pass"
+     },
+     "result": "pass",
+     "tries": [
+      {
+       "tag": "t0",
+       "camfit": {
+        "median_px": 5.73,
+        "p90_px": 41.8,
+        "gate": "fail"
+       },
+       "edgefit": {
+        "median_px": 105.05,
+        "gate": "fail"
+       }
+      },
+      {
+       "tag": "r1",
+       "camfit": {
+        "median_px": 4.23,
+        "p90_px": 25.8,
+        "gate": "pass"
+       },
+       "edgefit": {
+        "median_px": 68.76,
+        "gate": "fail"
+       }
+      }
+     ],
+     "jpg": "assets/renders/fb101-seedream-plates-2026-12-17/plate-boho-kitchen-D1.jpg"
+    },
+    {
+     "job": "R-boho-kitchen-D2-plate-all-0",
+     "style": "boho",
+     "frame": "D2",
+     "best": "t0",
+     "camfit": {
+      "median_px": 4.78,
+      "p90_px": 37.2,
+      "gate": "fail"
+     },
+     "result": "fail",
+     "tries": [
+      {
+       "tag": "t0",
+       "camfit": {
+        "median_px": 4.78,
+        "p90_px": 37.2,
+        "gate": "fail"
+       },
+       "edgefit": {
+        "median_px": 152.8,
+        "gate": "fail"
+       }
+      },
+      {
+       "tag": "r1",
+       "camfit": {
+        "median_px": 16.24,
+        "p90_px": 79.3,
+        "gate": "fail"
+       },
+       "edgefit": {
+        "median_px": 196.64,
+        "gate": "fail"
+       }
+      }
+     ]
+    },
+    {
+     "job": "R-mediterranean-kitchen-D1-plate-all-0",
+     "style": "mediterranean",
+     "frame": "D1",
+     "best": "r1",
+     "camfit": {
+      "median_px": 5.6,
+      "p90_px": 15.7,
+      "gate": "fail"
+     },
+     "result": "fail",
+     "tries": [
+      {
+       "tag": "t0",
+       "camfit": {
+        "median_px": 5.73,
+        "p90_px": 17.2,
+        "gate": "fail"
+       },
+       "edgefit": {
+        "median_px": 42.85,
+        "gate": "fail"
+       }
+      },
+      {
+       "tag": "r1",
+       "camfit": {
+        "median_px": 5.6,
+        "p90_px": 15.7,
+        "gate": "fail"
+       },
+       "edgefit": {
+        "median_px": 41.07,
+        "gate": "fail"
+       }
+      }
+     ]
+    },
+    {
+     "job": "R-mediterranean-kitchen-D2-plate-all-0",
+     "style": "mediterranean",
+     "frame": "D2",
+     "best": "t0",
+     "camfit": {
+      "median_px": 2.87,
+      "p90_px": 38.0,
+      "gate": "fail"
+     },
+     "result": "fail",
+     "tries": [
+      {
+       "tag": "t0",
+       "camfit": {
+        "median_px": 2.87,
+        "p90_px": 38.0,
+        "gate": "fail"
+       },
+       "edgefit": {
+        "median_px": 184.32,
+        "gate": "fail"
+       }
+      },
+      {
+       "tag": "r1",
+       "camfit": {
+        "median_px": 29.45,
+        "p90_px": 198.9,
+        "gate": "fail"
+       },
+       "edgefit": {
+        "median_px": 131.67,
+        "gate": "fail"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "spent_usd": 0.93
 }
