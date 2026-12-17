@@ -20,6 +20,7 @@
  *   and a person checks at the supplier ("בדיקה אצל הספק", lib/cancel.ts `recordSupplierCheck`): "found" records it as
  *   submitted, "none" sends it again (unless a cancellation is waiting on that check).
  */
+import { setPartsOf } from '@hd/shared/set-parts';
 import type { Env, SupplierJob } from '../env';
 import { nowIso } from './http';
 import { refuseLoudly } from './config';
@@ -63,7 +64,8 @@ export function supplierLines(items: ItemRow[]): SupplierOrderInput['lines'] {
     const parts = i.supplier_lines_json
       ? (JSON.parse(i.supplier_lines_json) as { supplier_sku: string; qty: number }[])
       : i.pack === 'set' && i.set_skus_json
-        ? (JSON.parse(i.set_skus_json) as string[]).map((supplier_sku) => ({ supplier_sku, qty: 1 }))
+        ? // MOCK35: S12's SKUs (one of each) or a set's parts at their own quantities (@hd/shared/set-parts)
+          (setPartsOf(i.set_skus_json)?.map(({ supplier_sku, qty }) => ({ supplier_sku, qty })) ?? null)
         : null;
     if (parts) {
       // never N × the same print: a set's parts are distinct SKUs

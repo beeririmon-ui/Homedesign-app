@@ -86,6 +86,13 @@ export const ProductCardSchema = z.looseObject({
         "amount": z.number().min(0),
         "currency": z.string().regex(new RegExp("^[A-Z]{3}$")),
       }).describe("עלות ה-SKU אצל הספק, בלי משלוח"),
+      "set_parts": z.array(z.strictObject({
+        "sku": z.string().min(1).describe("המק\"ט של החלק אצל הספק"),
+        "qty": z.number().int().min(1).max(50).describe("כמה יחידות של החלק בסט אחד"),
+        "label_he": z.string().min(1).describe("שם החלק בדף המוצר ובסל, למשל צלחת 18 ס\"מ").optional(),
+        "cost_usd": z.number().min(0).describe("עלות יחידה אחת של החלק, בדולר (בדיקת no_loss.py: סכום החלקים מול price)").optional(),
+        "shipping_usd": z.number().min(0).describe("המשלוח לישראל של כל יחידות החלק בסט, בדולר (סכום החלקים: המשלוח המשולב)").optional(),
+      })).min(2).describe("MOCK35 (2026-12-17): סט של כמה מק\"טים שונים בכמויות קבועות (קיר הצלחות: 1+2+4; זוג התבליטים: 1+1). כל חלק הוא מק\"ט אצל הספק וכמותו בסט אחד. price של ה-SKU הוא עלות הסט כולו (סכום החלקים), ו-shipping_il המשלוח המשולב שלו (סכום הצעות החלקים). ההזמנה לספק נשלחת לפי החלקים, כל מק\"ט בכמות שלו, ולא לפי id").optional(),
       "shipping_il": z.strictObject({
         "amount": z.number().min(0),
         "currency": z.string().regex(new RegExp("^[A-Z]{3}$")),

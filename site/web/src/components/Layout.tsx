@@ -2,6 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import { cartCount, cartOpen, cartStatus } from '../state/cart';
 import { CartDrawer } from './CartDrawer';
+import { AddResult } from './AddResult';
 import { IconBag } from './Icons';
 import { SHARE } from '../share';
 import { announcement } from '../state/ui';
@@ -88,6 +89,7 @@ export function Layout({ route, children }: { route: Route; children: ComponentC
         </div>
       </header>
       {SHARE ? null : <CartDrawer />}
+      {SHARE ? null : <AddResult />}
       <main id="main" tabIndex={-1}>
         {children}
       </main>

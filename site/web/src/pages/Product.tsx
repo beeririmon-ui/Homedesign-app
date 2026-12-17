@@ -1,4 +1,5 @@
 import { shopPath } from '@hd/shared/product-url';
+import { setPieces } from '@hd/shared/set-parts';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Pack, PublicProduct } from '@hd/shared';
 import { packLabelHe, saleQtyLabelHe } from '@hd/shared/packs';
@@ -153,14 +154,14 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
       לעמוד המלא
     </a>
   ) : back || fromTour || (TOUR && isTourProduct(p.id)) ? (
-      <button type="button" class="btn btn-ghost" onClick={() => navigate('/tour/')} data-back={back?.room ?? heldPlace()?.room}>
-        חזרה לחדר
-      </button>
-    ) : (
-      <button type="button" class="btn btn-ghost" onClick={showInRoom}>
-        הצגה בחדר
-      </button>
-    );
+    <button type="button" class="btn btn-ghost" onClick={() => navigate('/tour/')} data-back={back?.room ?? heldPlace()?.room}>
+      חזרה לחדר
+    </button>
+  ) : (
+    <button type="button" class="btn btn-ghost" onClick={showInRoom}>
+      הצגה בחדר
+    </button>
+  );
   return (
     <div class={sheet ? 'psheet-page' : 'wrap page'}>
       <nav class="crumbs" aria-label="פירורי לחם" hidden={!!sheet}>
@@ -239,6 +240,19 @@ export function Product({ p: shop, variant, sheet }: { p: PublicProduct; variant
             <span class="small muted">כולל מע״מ</span>
           </div>
           <p class="lede">{p.description_he}</p>
+          {/* MOCK35: a set of different pieces (the plate wall): "סט של 7" and what is in it */}
+          {p.set_parts ? (
+            <div class="pdp-set" data-set-pieces={setPieces(p.set_parts)}>
+              <p class="pdp-set-title">סט של {setPieces(p.set_parts)} פריטים</p>
+              <ul>
+                {p.set_parts.map((x, i) => (
+                  <li key={i}>
+                    {x.label_he} <span class="num">×{x.qty}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <OptionPicker p={p} value={v.variant_id} onChange={setVariantId} id={`opt-${p.id}`} imageOf={swatchOf(p)} />
           <PackPicker
             p={p}

@@ -29,7 +29,11 @@ const fake = {
   createCart: vi.fn<() => Promise<Cart>>(),
   setItem: vi.fn<(id: string, v: string, pack: string, qty: number) => Promise<Cart>>(),
 };
-vi.mock('../src/api', async () => ({ api: { kind: 'http', ...fake }, ApiError: (await import('../src/api/types')).ApiError }));
+// MOCK35: the owner's calls (myCart, addItem, patchItem) onto the fake server by cart id (./owner-api-fake.ts)
+vi.mock('../src/api', async () => ({
+  api: { kind: 'http', ...fake, ...(await import('./owner-api-fake')).ownerOver(fake, () => m) },
+  ApiError: (await import('../src/api/types')).ApiError,
+}));
 const announced: string[] = [];
 vi.mock('../src/state/ui', () => ({ announce: (t: string) => void announced.push(t) }));
 

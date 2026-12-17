@@ -63,13 +63,88 @@ export function keptChoices(): Map<string, Choices> {
   }
   return mem;
 }
-export function keepChoices(all: Map<string, Choices>): void {
-  mem = all;
+const asObject = (all: Map<string, Choices>): Record<string, Record<string, string>> =>
+  Object.fromEntries([...all].filter(([, m]) => m.size).map(([k, m]) => [k, Object.fromEntries(m)]));
+function store(all: Map<string, Choices>): void {
   try {
-    localStorage.setItem(STORE, JSON.stringify(Object.fromEntries([...all].map(([k, m]) => [k, Object.fromEntries(m)]))));
+    localStorage.setItem(STORE, JSON.stringify(asObject(all)));
   } catch {
     // no storage: kept in the page only
   }
+}
+export function keepChoices(all: Map<string, Choices>): void {
+  mem = all;
+  store(all);
+  pushSoon();
+}
+
+/**
+ * MOCK35 (FB112, "כל שינוי בגלגלים יישמר בדאטה בייס"): the choices are the owner's on the server too (PUT /api/choices,
+ * D1 `wheel_choices`, by the guest's cookie or the account), so they hold on another visit without this browser's
+ * storage, on another device after a login, and in a browser that keeps no storage. localStorage stays the offline
+ * cache, read synchronously when a frame opens.
+ *  - every keep sends them, after a pause (PUSH_MS: a turn of the wheel sends once), with keepalive;
+ *  - at the start (main.tsx `syncChoices`), the server's choices fill this browser's for every slot it names, unless a
+ *    keep of this page is still on its way; rooms only this browser has are sent up;
+ *  - the engine waits for that start at most SYNC_WAIT_MS (tour/stage.ts), so the first frame opens on them.
+ * The API is imported on demand: this module stays pure for its unit tests (web/test/mock14-choices.test.ts).
+ */
+const PUSH_MS = 600;
+export const SYNC_WAIT_MS = 1500;
+let pushTimer: ReturnType<typeof setTimeout> | undefined;
+let pushing = false;
+function pushSoon(): void {
+  if (typeof window === 'undefined') return;
+  pushing = true;
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(() => void push(), PUSH_MS);
+}
+async function push(): Promise<void> {
+  try {
+    const { api } = await import('../api');
+    await api.putChoices(asObject(keptChoices()));
+  } catch {
+    // offline or refused: kept in this browser; the next keep or the next visit sends them
+  } finally {
+    pushing = false;
+  }
+}
+/**
+ * the server's choices into this browser's (the same Map the engine holds: changed in place). TODO(TourPage, MOCK34's
+ * file): an answer later than SYNC_WAIT_MS, or a login in the checkout, reaches the frame shown only on its next opening;
+ * the tour page could re-open the frame on its kept choices when this returns.
+ */
+export function applyServerChoices(server: Record<string, Record<string, string>>): boolean {
+  const all = keptChoices();
+  let missingUp = false;
+  for (const [k, slots] of Object.entries(server)) {
+    if (!/^[a-z0-9-]+\|[a-z0-9-]+$/.test(k)) continue;
+    const m = all.get(k) ?? new Map<string, string>();
+    for (const [slot, v] of Object.entries(slots)) if (typeof v === 'string' && v.length < 200) m.set(slot, v);
+    all.set(k, m);
+  }
+  for (const [k, m] of all) if (m.size && !server[k]) missingUp = true;
+  store(all);
+  return missingUp;
+}
+let synced: Promise<void> | null = null;
+export function syncChoices(): Promise<void> {
+  return (synced ??= (async () => {
+    try {
+      const [{ api }, { serverKnowsUs }] = await Promise.all([import('../api'), import('../state/me')]);
+      // a first visit has nothing on the server: only what it chooses goes up (keepChoices)
+      if (!serverKnowsUs()) return;
+      const view = await api.getChoices();
+      if (pushing) return;
+      if (applyServerChoices(view.choices)) pushSoon();
+    } catch {
+      // the server could not be asked: this browser's choices stand
+    }
+  })());
+}
+/** resolves when the start's sync is done, or after `ms` (the engine never waits longer) */
+export function choicesSettled(ms = SYNC_WAIT_MS): Promise<void> {
+  return Promise.race([syncChoices(), new Promise<void>((r) => setTimeout(r, ms))]);
 }
 /** the tests: forget what is kept in the page (storage stays as it is) */
 export function resetKeptChoices(): void {

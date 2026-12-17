@@ -28,7 +28,12 @@ export const PatchCartInputSchema = z.union([
 ]);
 
 /** POST /api/cart/merge: a cart this browser kept (made before the owner's cookie) into the owner's cart */
-export const MergeInputSchema = z.object({ cart_id: z.string().regex(/^[A-Za-z0-9_-]{24,64}$/).optional() });
+export const MergeInputSchema = z.object({
+  cart_id: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{24,64}$/)
+    .optional(),
+});
 
 /** the room engine's memory key (tour/choices.ts memKey): `<room>|<style>` */
 export const CHOICE_KEY = /^[a-z0-9-]{1,60}\|[a-z0-9-]{1,40}$/;

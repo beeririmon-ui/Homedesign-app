@@ -545,6 +545,28 @@ def _sku_cost(card_unit: float, default_sku: float, sku: float) -> float:
 ROOM_SKU_HE = "המק\"ט שבחדר"
 
 
+def room_set_parts(p: dict) -> list[dict] | None:
+    """MOCK35 (2026-12-17): the room SKU as a set of different SKUs in fixed quantities (options.skus[].set_parts: the
+    country plate wall 1+2+4, the relief pair 1+1), or None."""
+    o = p.get("options") if isinstance(p.get("options"), dict) else None
+    if not o:
+        return None
+    room = next((x for x in o.get("skus") or [] if isinstance(x, dict) and x.get("id") == o.get("default_sku")), None)
+    parts = (room or {}).get("set_parts")
+    return [x for x in parts if isinstance(x, dict)] if isinstance(parts, list) and len(parts) >= 2 else None
+
+
+def set_parts_landed(parts: list[dict]) -> dict:
+    """MOCK35: a set's landed cost in USD: the sum of its parts (cost x qty) plus the combined shipping (the sum of each
+    part's quote for all its pieces). `cost_usd` / `shipping_usd` are None when a part does not carry its figure."""
+    costs = [x.get("cost_usd") for x in parts]
+    ships = [x.get("shipping_usd") for x in parts]
+    cost = round(sum(float(c) * int(x.get("qty") or 1) for c, x in zip(costs, parts)), 4) if all(isnum(c) for c in costs) else None
+    ship = round(sum(float(v) for v in ships), 4) if all(isnum(v) for v in ships) else None
+    return {"cost_usd": cost, "shipping_usd": ship, "pieces": sum(int(x.get("qty") or 1) for x in parts),
+            "landed_usd": (cost + ship) if cost is not None and ship is not None else None}
+
+
 def product_scenarios(p: dict, e: dict, ctx: Ctx, n_override: int | None = None) -> dict:
     """Inputs and scenarios of one product. Each scenario: {id, kind, quantity, variant, variant_sku, method, label_he,
     landed_ils, freight_usd, freight_src, estimated, price(P) -> the price it is sold at when the product is priced P}."""
@@ -589,6 +611,20 @@ def product_scenarios(p: dict, e: dict, ctx: Ctx, n_override: int | None = None)
     if fr.get("missing"):
         return {"n": n, "studio_n": studio_n, "missing": "אין משלוח ואין הערכה", "flags": flags, "notes": notes, "scenarios": []}
     fm = fr["method"]
+    # MOCK35: a set of different SKUs (one sale = its parts): the sale's cost is the sum of the parts and its freight the
+    # combined shipping (the sum of the parts' quotes), whichever is higher than what the card and the Studio say
+    parts = room_set_parts(p)
+    if parts:
+        flags.append("set-parts")
+        sp = set_parts_landed(parts)
+        if sp["cost_usd"] is not None and n == 1:
+            if sale_cost is None and abs(sp["cost_usd"] - unit_cost) > 0.005:
+                flags.append("set-parts-cost-differs")
+                notes.append(f"סכום החלקים ${sp['cost_usd']:.2f}, ועלות הכרטיס ${unit_cost:.2f}: נלקח הגבוה")
+            unit_cost = max(unit_cost, sp["cost_usd"])
+        if sp["shipping_usd"] is not None and sp["shipping_usd"] > fm["sale_usd"] + 0.005:
+            fm = {**fm, "sale_usd": sp["shipping_usd"], "sale_src": "המשלוח המשולב של חלקי הסט (סכום ההצעות)", "sale_estimated": False}
+        notes.append(f"סט של {sp['pieces']} פריטים מ-{len(parts)} מק\"טים: עלות ${unit_cost:.2f} + משלוח ${fm['sale_usd']:.2f}")
     unit_retail = row.get("unit_retail_ils")
     unit_retail = unit_retail if isnum(unit_retail) and unit_retail > 0 else None
     scen = [{"id": "sale", "kind": "sale", "quantity": n, "variant": ROOM_SKU_HE, "variant_sku": None, "method": fm["label"],

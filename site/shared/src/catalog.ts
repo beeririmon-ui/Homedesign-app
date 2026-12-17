@@ -64,6 +64,14 @@ export const PublicProductSchema = z.object({
    */
   options: PublicOptionsSchema.nullable(),
   /**
+   * MOCK35: the room's option is a set of different pieces (the plate wall: 25 cm ×1, 22 cm ×2, 18 cm ×4): the product
+   * page says "סט של 7" with its parts. Absent for anything else.
+   */
+  set_parts: z
+    .array(z.object({ label_he: z.string(), qty: z.number().int().min(1) }))
+    .min(2)
+    .optional(),
+  /**
    * Whether the product is sold (2026-11-03). 'unavailable' is shown as "המלאי אינו זמין כעת" with the waiting list
    * (PRE1) and is never added to a cart: NL2 (the no-loss price is more than twice the highest Israeli comparable, or
    * the supplier ships express only), or the slot itself is on hold (AU2, R6Q2). The stored price never changes.
@@ -153,6 +161,11 @@ export type FullVariant = {
    * supplier order carries for it, never N × the set's own SKU. Null for anything that is not such a set.
    */
   set_skus?: string[] | null;
+  /**
+   * MOCK35: a set of different SKUs in fixed quantities (the card's `options.skus[].set_parts`): each part's supplier
+   * SKU, its quantity in one set and its Hebrew name. The seed stores it in set_skus_json in place of set_skus.
+   */
+  set_parts?: { supplier_sku: string; qty: number; label_he: string | null }[] | null;
   /** why such a set cannot be sold: the card does not name the SKUs of its parts (a list for sourcing); null when it can */
   set_incomplete?: string | null;
   /** the manager's sale decisions (data/catalog/sale-exclusions.json): why this variant is not offered; null when it is */

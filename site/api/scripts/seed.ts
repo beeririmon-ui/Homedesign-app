@@ -171,7 +171,8 @@ export function buildSeedSql(cat: FullCatalog): string {
         v.line_name_he ?? null,
         v.set_part ?? false,
         // S12: a set of distinct SKUs carries its parts' SKUs, or why it cannot be sold
-        'set_skus' in v && v.set_skus ? JSON.stringify(v.set_skus) : null,
+        // MOCK35: a set of different SKUs in fixed quantities keeps its parts here (@hd/shared/set-parts reads both forms)
+        'set_parts' in v && v.set_parts?.length ? JSON.stringify(v.set_parts) : 'set_skus' in v && v.set_skus ? JSON.stringify(v.set_skus) : null,
         'set_incomplete' in v ? (v.set_incomplete ?? null) : null,
         v.supplier_sku,
         p.fulfillment_source,

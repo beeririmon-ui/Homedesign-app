@@ -14,6 +14,7 @@ import { cart, cartBusy, cartError, cartOpen, cartStatus, loadCart, setQty } fro
 import { lineLabelHe } from '../pages/lineLabel';
 import { shippingFor } from '../pages/shipping';
 import { navigate } from '../router';
+import { PriceChanges, ToConfirm } from './PriceChanges';
 
 export function CartDrawer() {
   const open = cartOpen.value;
@@ -61,6 +62,8 @@ export function CartDrawer() {
             {cartError.value}
           </p>
         ) : null}
+        {/* MOCK35 (FB112): a price that moved since the line was added, and the availability still to confirm */}
+        {open ? <PriceChanges cart={c} /> : null}
         {cartStatus.value === 'loading' && !c ? (
           <p class="cd-empty" aria-busy="true">
             טוענים את הסל…
@@ -120,6 +123,7 @@ export function CartDrawer() {
               <dd>{eco ? shippingFor('economy', c!.subtotal_agorot) === 0 ? 'חינם' : <Price agorot={eco.price_agorot} class="num" /> : 'בשלב הבא'}</dd>
             </dl>
             <p class="cd-note">המחירים כוללים מע״מ. ביטולים והחזרות לפי חוק הגנת הצרכן.</p>
+            <ToConfirm cart={c} />
             <button type="button" class="cd-pay" onClick={() => go('/checkout/')}>
               לתשלום
             </button>
