@@ -2,7 +2,8 @@
   "room": "work",
   "house_room_id": "work",
   "views": ["W0"],
-  "version": "1.1.0",
+  "version": "1.2.0",
+  "update_1_2_0": "2026-12-17: FB114 (owner approved registering the proposed slots): the style proposals in data/slots/proposed/work.*.json (and rooms.warm-modern.json) are merged; see by_style.rule_fb114. Was 1.1.0.",
   "update_1_1_0": "2026-11-24: house plan 1.3.9, owner decision AP3-KW (approval 3 for the work room and the registration). Added by_style.warm-modern: W0 unchanged, positions, z and frames as rendered and QA-passed in assets/renders/work/warm-modern/stage1-2026-11-20/ (layers/manifest.json; qa/reports/2026-11-20-work-w0), the wall-sconce point on the built-out wall (-1.92, 6.50, 1.65) (10.3; W-HC4 no longer applies in warm modern), shelf-boxes not used, the desk lamp without a frame until its card passes, the walnut desk, shelf and chair of plan B, the art wheel, the counting; and the warm-modern-only slots framed-art-2 (placement wall), shelf-vase, shelf-object, desk-vase, desk-candle, desk-dish and chair-throw (placement surface). Every Nordic value, slot and set_of unchanged. Reasons: docs/proposals/wm-registration-1-3-9-2026-11-24.md.",
   "approved": "Frame W0 (W-A: frontal desk wall, built-in oak desk + shelf on the east wall) with the S11/S12 additions approved 2026-10-08 (verbatim: \"סבב 2 נראה מעולה\", on assets/blockout/house/framing/round2/all-round2.jpg, tile W-A-lit), with the density decision (verbatim: \"כתוב מינימום מוצרים..לדעתי כמה שיותר שהמעצב יחליט שזה לא גורע. ו3 וואריציות מתאימות לנורדי לכל מוצר\"). Designer addition under that decision, not in the clay: desk-organizer (completes the desk group of 3; approved 2026-10-09: docs/studio-rules.md ג.0). Rules: docs/design-bible/nordic.md 1.6 (rooms: work); geometry: docs/house-plan.md/json 1.1 (6.5). 1.0.1 (2026-10-13, QA round-2 consistency fixes, no design change; assets/qa/round2-binding-docs-qa.md): category per slot (Q8), wall-sconce plate Y 6.75 as built in the approved clay and in house-plan electrical_points_1_1 (Q7), magazine-holder z 34 -> 36 off the fixed-furniture-shadow z and tie-break rule (Q10), bridge note (Q18); density rule per user decision D1B (2026-10-11). 1.0.2 (2026-10-13, art-director decision on assets/qa/round2-binding-docs-recheck-2026-10-13.md): W-HC4 restored to the strict wording (Bible 1.2 living rule: the sconce stays >= 0.20 from the curtain stack) and marked FAILED on the approved clay; 1.1.x fix within the designer's authority (moves <= 0.10, reported): wall-sconce plate Y 6.75 -> 6.65, arm sconce (projection 18-20), curtain rod and east stack start 0.10 later; to verify in the next clay (motion-agent). 1.0.3 (2026-10-17, user decision R5Q2, docs/studio-rules.md ז, on data/leads/final-2026-10-13/round5/designer-audit.md Q2): shelf-boxes, both boxes h 12-18 (was one 20-26 and one 12-18); plan top Z 1.80 (stack variant 1.88); no other change. 1.0.4 (2026-10-17, user decision AU5, docs/studio-rules.md ז 'מוצרים שנחסמו בגלל מידה'; review data/leads/final-2026-10-13/round5/designer-audit-5d.md): magazine-holder w 24-35, d 20-40, h 32-42 (was 24-30 / 20-25 / 36-42); waste-basket d 19-26 (was 22-26). wall-sconce unchanged: its 1.1.x clearance from the curtain stack (canopy <= 8, shade <= 13) stays binding.",
   "notes": "Structure as living-room.json. category = Bible controlled vocabulary (textile, lighting, ceramics-tableware, storage-function, art-decor-toys); fixed-product furniture is storage-function. placement uses the product-card enum; placement_detail names the surface. z = layer order bottom to top; shadow at z-1 unless has_shadow_layer is false. Tie-break: product layers that share a z never overlap by design (if they do, the one nearer the camera goes on top); shadow layers are multiply and order-independent; no product shares its z with a shadow layer. plan_m in house coordinates, Z from the floor. envelope_cm = max envelope per variant; 3 variants within +-15%. frames = master frames where the product is visible by design. hotspot and zoom_frame after the shell render. fillers = unsold contents (Bible 1.5).",
@@ -18,6 +19,7 @@
   },
   "by_style": {
     "rule": "by_style.<style>.slots.<slot> overrides only the fields it lists; everything else comes from the slot's base entry below. A slot whose base entry has \"styles\" exists only in those styles. 'frames' here are that style's frames; frames [] = no frame in that style. Positions are the rendered, QA-passed ones (house plan 1.3.9, AP3-KW); 'rendered_default' is the default layer's product id in layers/manifest.json, for tracing only.",
+    "rule_fb114": "FB114 (2026-12-17, owner): the proposals of FB91-FB108 (data/slots/proposed/) are registered here. A style's new slot is a base entry with \"styles\" (that style only); a changed typology is by_style.<style>.slots.<slot> with typology/replaces (the slot id stays: mixed wheels FB92/FB93); a slot a style removes has frames [] and variants 0 there. Where a field already had a value, the proposal's value sits beside it as fb114_<field>. Every approved base value is unchanged.",
     "warm-modern": {
       "source": "docs/house-plan.json 1.3.9 style_shells_1_3_1.warm-modern.work; docs/proposals/wm-work-render-2026-11-19.md 1.2-1.6, 2.1, 3.2, 10.1-10.7; assets/renders/work/warm-modern/stage1-2026-11-20/layers/manifest.json (z, frame membership, boxes in canvas pixels), README.md, w0-checks.json",
       "views": ["W0"],
@@ -27,7 +29,7 @@
       "base_layers": {"shell": "the warm-modern shell above", "fixed-furniture": "the walnut desk and shelf of plan B, not sold, in the plate", "fixed-chair": "the walnut chair of plan B, not sold, in the plate (so z 60 holds chair-throw in warm modern)"},
       "slots": {
         "curtains": {"position": "the visible stack Y 7.03-7.25 by the window's east jamb, cut by the left edge; track recessed at 2.86, fabric top 2.82; sold length: at 270 the hem 12 above the floor (the hem cut to the folds' edge, M1)", "frames": ["W0"], "z": 10, "rendered_default": "curtains-aliexpress-linen-blend-s-fold-180502"},
-        "framed-art": {"position": "on the niche's back wall over the desk, X -1.125..-0.525, Z 0.98-1.48: a 40 x 30 landscape print with a bone mat in a walnut float frame 60 x 50; W0 u 0.443-0.557, v 0.331-0.501", "envelope_cm": {"w": 60, "h": 50, "frame_depth": [2, 3.5], "note": "the 30 x 40 SKU of the listing, landscape (PR1: sold unframed)"}, "frames": ["W0"], "z": 12, "rendered_default": "framed-art-aliexpress-misty-landscape-386242-work-08-30x40", "sample_slot": true, "rights": "386242: usage rights unclear; room exposure only, no close-up, no WK-z"},
+        "framed-art": {"position": "on the niche's back wall over the desk, X -1.125..-0.525, Z 0.98-1.48: a 40 x 30 landscape print with a bone mat in a walnut float frame 60 x 50; W0 u 0.443-0.557, v 0.331-0.501", "envelope_cm": {"w": 60, "h": 50, "frame_depth": [2, 3.5], "note": "the 30 x 40 SKU of the listing, landscape (PR1: sold unframed)"}, "frames": ["W0"], "z": 12, "rendered_default": "framed-art-aliexpress-misty-landscape-386242-work-08-30x40", "sample_slot": true, "rights": "386242: usage rights unclear; room exposure only, no close-up, no WK-z", "typology": "W5 relief, in the wheel", "replaces": null, "status": "option", "registered": "FB114 2026-12-17: data/slots/proposed/rooms.warm-modern.json changes.work.framed-art"},
         "wall-sconce": {"position": "on the built-out wall between the rounded corner and the niche's left jamb, above the plant: plate (-1.92, 6.50, 1.65); the travertine cube lights up and down along the plaster; lit; W0 plate u 0.282, v 0.265, the cube u 0.270-0.294", "plan_m": {"plate": [-1.92, 6.50, 1.65], "z": [1.59, 1.71]}, "envelope_cm": {"shade_d_max": 24, "projection_max": 26, "note": "10.3: in warm modern up to 24 wide and 26 projection (the arm sconces V2 / V3 fit there); the default cube 12"}, "frames": ["W0"], "z": 14, "rendered_default": "wall-sconce-cj-travertine-cube-updown-12-type-a-indoor", "note": "W-HC4 no longer applies (no curtain stack near it)"},
         "rug": {"position": "in front of the desk and under the chair, X -1.725..0.075, Y 6.95-9.05, cut by the bottom edge", "envelope_cm": {"w": 160, "l": 230, "note": "the braided wool 160 x 230 square SKU; 230 is +4.5% over the base 220 (borderline, accepted in the frame)"}, "frames": ["W0"], "z": 20, "rendered_default": "rug-cj-braided-wool-natural-160x230", "note": "a temporary repeat (the living room and MB1)"},
         "basket": {"frames": ["W0"], "z": 30, "rendered_default": "basket-cj-two-tone-rope-jute-white-30", "note": "under the desk on the left, (-1.25, 6.62)"},
@@ -47,6 +49,144 @@
       "wheel": {"slot": "framed-art", "frame": "W0", "options": [{"position": 1, "product": "framed-art-aliexpress-misty-landscape-386242-work-08-30x40", "default": true}, {"position": 2, "product": "framed-art-aliexpress-misty-landscape-386242-work-01-30x40", "frame": "w0-variant-art-01.png"}, {"position": 3, "product": "framed-art-aliexpress-misty-landscape-386242-work-02-30x40", "frame": "w0-variant-art-02.png"}], "method": "one frame layer, the prints set in code from the flat files (0 tokens); the alpha and shadow identical", "source": "layers/manifest.json"},
       "density": {"rule": "F10 / V7Q6 for visibility; FB10 target 20 per room in the manager's card count", "rendered_sold": 18, "with_desk_lamp": 19, "unique_to_house": 12, "v7q6": 10, "note": "386242-08 and -03 are one card; 6 cards are shown in other rooms too (QA)", "source": "qa/reports/2026-11-20-work-w0"},
       "light_layers": {"z": 90, "blend": "screen", "active": {"W0": ["pendant", "wall-sconce"]}, "lit_typologies": {"W0": ["ceiling", "wall"]}, "note": "the task typology (desk-lamp) waits for its card"}
+    },
+    "boho": {
+      "slots": {
+        "framed-art": {
+          "typology": "B1 single woven basket d 45 over the desk",
+          "replaces": "the print",
+          "default": "wall-decor-cj-water-hyacinth-round-38 (moved from M0-B) or 1492094641875587072",
+          "status": "conditional",
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.boho.json changed_slots.framed-art"
+        },
+        "desk-tray": {
+          "typology": "B9 mango wood tray with bark edge",
+          "replaces": "the rendered tray",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.boho.json changed_slots.desk-tray"
+        }
+      }
+    },
+    "japandi": {
+      "slots": {
+        "framed-art": {
+          "typology": "J3 scroll, narrow",
+          "replaces": "the print",
+          "envelope_cm": {
+            "w": [30, 45],
+            "h": [90, 110]
+          },
+          "status": "no card for the blank scroll yet; the M0-J listing 1478623064148283392 failed the eye gate",
+          "default": "a blank linen scroll 30-45 x 90-110 on walnut rods + the studio's ink print (FB106(4)); a design different from M0-J",
+          "print_art": {
+            "job": "print-art"
+          },
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.japandi.json changed_slots.framed-art"
+        },
+        "desk-tray": {
+          "typology": "J8 charred wood tray",
+          "replaces": "the approved tray",
+          "status": "weak leads",
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.japandi.json changed_slots.desk-tray"
+        },
+        "bookends": {
+          "typology": "J8 charred wood",
+          "replaces": "the walnut bookends",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.japandi.json changed_slots.bookends"
+        }
+      }
+    },
+    "mediterranean": {
+      "slots": {
+        "desk-tray": {
+          "typology": "M4 olive wood tray",
+          "replaces": "the approved tray",
+          "status": "gap (IL)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.mediterranean.json changed_slots.desk-tray"
+        }
+      }
+    },
+    "modern-country": {
+      "slots": {
+        "desk-candle": {
+          "typology": "C5 turned-wood bobbin candlestick, single or pair, h 15-20",
+          "replaces": "candle-cj-embossed-floral-cream-jar-8 (stays in the wheel)",
+          "status": "gap; the embossed jar stays the default until found",
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.modern-country.json changed_slots.desk-candle"
+        },
+        "desk-vase": {
+          "typology": "C2 milk jug",
+          "replaces": "vase-cj-whitewashed-terracotta-amphora-28 and 589009 (amphora family / boho)",
+          "envelope_cm": {
+            "d": [16, 21],
+            "h": [26, 34]
+          },
+          "default": "2602190754471608600 White Milk Jug 28 x 15",
+          "status": "conditional: visual gate; the rose-clay carrier moves to the landscape and the bowl (see the brief)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.modern-country.json changed_slots.desk-vase"
+        },
+        "shelf-vase": {
+          "typology": "C2 jug or cream stoneware vase",
+          "replaces": "nightstand-vase-cj-unglazed-white-amphora-26",
+          "default": "vase-cj-french-matte-white-35 (the approved v2)",
+          "status": "yes",
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.modern-country.json changed_slots.shelf-vase"
+        },
+        "basket": {
+          "typology": "C7 willow basket",
+          "replaces": "basket-cj-jute-cotton-rope-cylinder-30-work",
+          "status": "gap; fallback the approved cotton rope",
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.modern-country.json changed_slots.basket"
+        }
+      }
+    },
+    "nordic": {
+      "slots": {
+        "shelf-boxes": {
+          "typology": "N2 bentwood birch boxes (pair of one height, R5Q2)",
+          "replaces": "empty slot (felt bins had no score)",
+          "envelope_cm": {
+            "w": [28, 32],
+            "d": [20, 24],
+            "h": [12, 18]
+          },
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.nordic.json changed_slots.shelf-boxes"
+        },
+        "basket": {
+          "typology": "N1 wood-chip basket",
+          "replaces": "basket-cj-jute-cotton-rope-cylinder-30-work",
+          "envelope_cm": {
+            "d": [28, 32],
+            "h": [28, 32]
+          },
+          "default": "FC22024B-379E-4E08-9064-D0FFEAC6FB4F Big (size to confirm)",
+          "status": "conditional; fallback the cream rope basket (approved)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.nordic.json changed_slots.basket"
+        },
+        "desk-tray": {
+          "typology": "light oak or white ceramic tray",
+          "replaces": "desk-tray-cj-travertine-organic-tray-24 (W2)",
+          "envelope_cm": {
+            "w": [22, 28],
+            "d": [18, 26],
+            "h": [2, 4]
+          },
+          "status": "gap; owner point BIB-FB91 (b)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.nordic.json changed_slots.desk-tray"
+        },
+        "pendant": {
+          "typology": "N6 small wood drum, d <= 28 (D5), bottom diffuser",
+          "replaces": "empty slot",
+          "envelope_cm": {
+            "d_max": 28,
+            "h_max": 18
+          },
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/work.nordic.json changed_slots.pendant"
+        }
+      }
     }
   },
   "base_layers": [
@@ -79,7 +219,72 @@
     { "id": "desk-vase", "styles": ["warm-modern"], "category": "ceramics-tableware", "name_he": "אגרטל על השולחן", "placement": "surface", "placement_detail": "built-in desk", "position": "בפינה האחורית-שמאלית של השולחן, 1.5 ס\"מ מלוח הצד: (‎−1.48, 6.47)", "plan_m": { "center": [-1.48, 6.47], "z": [0.76, 1.06] }, "envelope_cm": { "d": [16, 21], "h": [26, 34] }, "frames": ["W0"], "z": 44, "variants": 3, "rendered_default": "vase-cj-faceted-cream-large", "status_1_1_0": "1.3.9 (work 3.2 #15, 10.1): new in warm modern; its base kept to the clay's footprint", "hotspot": null, "zoom_frame": null },
     { "id": "desk-candle", "styles": ["warm-modern"], "category": "ceramics-tableware", "name_he": "נר בקערית על השולחן", "placement": "surface", "placement_detail": "built-in desk", "position": "על השולחן מימין למקום המנורה, לא מתחת לתמונה: (‎−0.12, 6.55)", "plan_m": { "center": [-0.12, 6.55], "z": [0.76, 0.84] }, "envelope_cm": { "d": [14, 19], "h": [6, 10] }, "frames": ["W0"], "z": 46, "variants": 3, "rendered_default": "nightstand-objects-foxhome-hiba-ceramic-candle-500g-cream", "status_1_1_0": "1.3.9 (work 3.2 #17, 10.1): new in warm modern; Hiba (Fox Home) is a low candle bowl about 8 high, not an 18 vessel; rendered x0.70 and moved 20 px into place; its card is filed under master/nightstand-objects and must move to work/desk-candle (sourcing)", "hotspot": null, "zoom_frame": null },
     { "id": "desk-dish", "styles": ["warm-modern"], "category": "ceramics-tableware", "name_he": "צלוחית על השולחן", "placement": "surface", "placement_detail": "built-in desk", "position": "לפני מקום המנורה: (‎−0.45, 6.78); נשא קרמל עמום", "plan_m": { "center": [-0.45, 6.78], "z": [0.76, 0.78] }, "envelope_cm": { "d": [8, 10], "h": [1.5, 3] }, "frames": ["W0"], "z": 46, "variants": 3, "rendered_default": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5-style-a", "status_1_1_0": "1.3.9 (work 3.2 #18, 10.1-10.2): new in warm modern; Style A, a muted caramel (L* 48, C* 21, h 58), accepted as Pecan is; rendered at the card's size (x0.62) and C* brought to the photo", "hotspot": null, "zoom_frame": null },
-    { "id": "chair-throw", "styles": ["warm-modern"], "category": "textile", "name_he": "שמיכה על גב הכיסא", "placement": "surface", "placement_detail": "chair back", "position": "מקופלת לאורך ותלויה על גב הכיסא, אל המצלמה, מתחת לתחתית התמונה; ב-W0 ‏u ‏0.435–0.565, ‏v ‏0.57–0.80", "plan_m": { "center": [-0.825, 7.30], "center_note": "the chair's centre; the throw hangs on its camera-side back", "z": [0.45, 0.88] }, "envelope_cm": { "folded_w": [40, 50], "drop": [40, 45] }, "frames": ["W0"], "z": 60, "variants": 3, "rendered_default": "throw-cj-cotton-linen-light-gray-200x230-brown", "status_1_1_0": "1.3.9 (work 3.2 #20, 10.1): new in warm modern; Brown 200 x 230 (L* 50, C* 28, h 66), the caramel carrier; V2 Pecan; Clay out of the wheel; z 60 is free in warm modern because the chair is in the plate", "hotspot": null, "zoom_frame": null }
+    { "id": "chair-throw", "styles": ["warm-modern"], "category": "textile", "name_he": "שמיכה על גב הכיסא", "placement": "surface", "placement_detail": "chair back", "position": "מקופלת לאורך ותלויה על גב הכיסא, אל המצלמה, מתחת לתחתית התמונה; ב-W0 ‏u ‏0.435–0.565, ‏v ‏0.57–0.80", "plan_m": { "center": [-0.825, 7.30], "center_note": "the chair's centre; the throw hangs on its camera-side back", "z": [0.45, 0.88] }, "envelope_cm": { "folded_w": [40, 50], "drop": [40, 45] }, "frames": ["W0"], "z": 60, "variants": 3, "rendered_default": "throw-cj-cotton-linen-light-gray-200x230-brown", "status_1_1_0": "1.3.9 (work 3.2 #20, 10.1): new in warm modern; Brown 200 x 230 (L* 50, C* 28, h 66), the caramel carrier; V2 Pecan; Clay out of the wheel; z 60 is free in warm modern because the chair is in the plate", "hotspot": null, "zoom_frame": null },
+    {
+      "id": "desk-sculpture",
+      "styles": ["warm-modern"],
+      "category": "art-decor-toys",
+      "name_he": "פסל לשולחן",
+      "placement": "surface",
+      "typology": "W1",
+      "replaces": null,
+      "status": "leads (AE)",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/rooms.warm-modern.json changes.work.desk-sculpture"
+    },
+    {
+      "id": "desk-ikebana",
+      "styles": ["japandi"],
+      "category": "ceramics-tableware",
+      "name_he": "כלי איקבנה לשולחן",
+      "placement": "surface",
+      "typology": "J1 small suiban",
+      "replaces": null,
+      "frames": ["W0-J"],
+      "status": "lead (AE)",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/work.japandi.json new_slots.desk-ikebana"
+    },
+    {
+      "id": "candle-holder",
+      "styles": ["mediterranean"],
+      "category": "candle-holders",
+      "name_he": "פמוט",
+      "placement": "surface",
+      "typology": "M7 thin wrought iron: one tall candlestick, 25-35, matte black, straight (no scrolls: brief 6), the candle unlit (Bible 13.2 M7; the brief already holds M7 in the wall sconce)",
+      "replaces": null,
+      "placement_detail": "built-in shelf",
+      "position": "W0: on the shelf between the left box and the bookends, 3.5 from each; box, candlestick and bookends in three heights",
+      "plan_m": {
+        "x": [-1.165, -1.065],
+        "y": [6.45, 6.53],
+        "z": [1.62, 1.92]
+      },
+      "envelope_cm": {
+        "d": [8, 11],
+        "h": [25, 30]
+      },
+      "frames": ["W0"],
+      "z": 44,
+      "variants": 3,
+      "status": "gap (CJ or AE through the API); iron up to 3% of the frame with the magazine holder and the bookends",
+      "note": "FB103(1), 2026-12-17 (coordinator, code only): the second signature TYPE of a non-living room; plan_m proposed, master-designer confirms it in the clay ids map",
+      "eye_gate": "docs/proposals/eye-gate-2026-12-17.md 4.1: x -1.22..-1.14 overlapped the left shelf box (-1.50..-1.20) by 2 cm; h up to 30 including the candle (Z 1.92); iron up to 3%",
+      "registered": "FB114 2026-12-17: data/slots/proposed/work.mediterranean.json new_slots.candle-holder"
+    },
+    {
+      "id": "picture-light",
+      "styles": ["modern-country"],
+      "category": "lighting",
+      "name_he": "מנורת תמונה",
+      "placement": "wall",
+      "typology": "antique brass picture light over the landscape (the room's move)",
+      "replaces": null,
+      "note": "already proposed for registration in the 12-04 sheet; not a FB91 typology",
+      "status": "conditional: AE draft card (satin gold), CE, 2700K",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/work.modern-country.json new_slots.picture-light"
+    }
   ],
   "fillers": [
     { "id": "plant", "name_he": "צמח בעציץ", "slot": "planter", "sold": false, "spec": "upright soft-leaved plant, crown in the sage range, top <= Z 1.30" },

@@ -80,6 +80,29 @@
           "amount": 9.35,
           "currency": "USD"
         },
+        "set_parts": [
+          {
+            "sku": "CJYD257831112LO",
+            "qty": 1,
+            "label_he": "צלחת שמנת 25 ס\"מ",
+            "cost_usd": 2.37,
+            "shipping_usd": 13.66
+          },
+          {
+            "sku": "CJYD257831110JQ",
+            "qty": 2,
+            "label_he": "צלחת שטוחה שמנת 22 ס\"מ",
+            "cost_usd": 1.51,
+            "shipping_usd": 16.84
+          },
+          {
+            "sku": "CJYD257831109IR",
+            "qty": 4,
+            "label_he": "צלחת שמנת 18 ס\"מ",
+            "cost_usd": 0.99,
+            "shipping_usd": 19.6
+          }
+        ],
         "shipping_il": {
           "amount": 50.1,
           "currency": "USD",
@@ -99,6 +122,6 @@
       "source": "design-round-2026-12-17"
     }
   },
-  "status": "rejected",
-  "notes": "FB104b 2026-12-17 (sourcing-agent, CJ only): CJ /product/query (cache data/sources/cj/2511020920411632600.json) pid 2511020920411632600 vid 2511020920411634500 ('Yellow-10 inch plate', SKU CJYD257831112LO, $2.37) ×1; pid 2511020920411632600 vid 2511020920411634200 ('Yellow-8.6inch shallow dish', SKU CJYD257831110JQ, $1.51) ×2; pid 2511020920411632600 vid 2511020920411634000 ('Yellow-7inch plate', SKU CJYD257831109IR, $0.99) ×4. Verbatim (listing): 'Product information: Color: 7-inch board yellow, 7-inch board White, 8.6-inch light board yellow, 8.6-inch light board White, 9-inch deep Board yellow, 9-inch deep Board White, 10-inch plate yellow, 10-inch plate White, 9-inch fruit tray combination yellow, 9-'. Freight IL (CJ freight API 2026-12-17): CJYD257831112LO ×1: CJPacket Eub 12-50 d $13.66/pc; CJYD257831110JQ ×2: CJPacket Eub 12-50 d $10.27/pc, ×2 quote $16.84, used $16.84 (higher of that and the combined-parcel formula); CJYD257831109IR ×4: CJPacket Eub 12-50 d $7.69/pc, ×4 quote $19.57, used $19.60 (higher of that and the combined-parcel formula). Images: CJ listing URLs only; local copies for the eye gate in the session scratchpad (fb104b-cj/), not in the repo. Note: FB98(2)/R1: /product/query confirms 10\", 8.6\" and 7\" all exist in Yellow; the layout 22/25/22 + four 18 is the designer's; dims = the wall envelope (max 150 x 75), not one plate; hangers not included. | 2026-12-17 repo-data fix: options.skus[CJYD257831112LO].set_parts (not in the schema) moved here: CJYD257831112LO x1 (pid 2511020920411632600, vid 2511020920411634500, $2.37, 'Yellow-10 inch plate'); CJYD257831110JQ x2 (pid 2511020920411632600, vid 2511020920411634200, $1.51, 'Yellow-8.6inch shallow dish'); CJYD257831109IR x4 (pid 2511020920411632600, vid 2511020920411634000, $0.99, 'Yellow-7inch plate') | 2026-12-17 repo-data fix: status candidate -> rejected (out of the shop): a set of different SKUs in fixed quantities has no place in the card schema, and the shop would order the room SKU alone. Back to candidate once the set can be expressed (one supplier SKU for the set, or a set the build and fulfilment support)."
+  "status": "candidate",
+  "notes": "FB104b 2026-12-17 (sourcing-agent, CJ only): CJ /product/query (cache data/sources/cj/2511020920411632600.json) pid 2511020920411632600 vid 2511020920411634500 ('Yellow-10 inch plate', SKU CJYD257831112LO, $2.37) ×1; pid 2511020920411632600 vid 2511020920411634200 ('Yellow-8.6inch shallow dish', SKU CJYD257831110JQ, $1.51) ×2; pid 2511020920411632600 vid 2511020920411634000 ('Yellow-7inch plate', SKU CJYD257831109IR, $0.99) ×4. Verbatim (listing): 'Product information: Color: 7-inch board yellow, 7-inch board White, 8.6-inch light board yellow, 8.6-inch light board White, 9-inch deep Board yellow, 9-inch deep Board White, 10-inch plate yellow, 10-inch plate White, 9-inch fruit tray combination yellow, 9-'. Freight IL (CJ freight API 2026-12-17): CJYD257831112LO ×1: CJPacket Eub 12-50 d $13.66/pc; CJYD257831110JQ ×2: CJPacket Eub 12-50 d $10.27/pc, ×2 quote $16.84, used $16.84 (higher of that and the combined-parcel formula); CJYD257831109IR ×4: CJPacket Eub 12-50 d $7.69/pc, ×4 quote $19.57, used $19.60 (higher of that and the combined-parcel formula). Images: CJ listing URLs only; local copies for the eye gate in the session scratchpad (fb104b-cj/), not in the repo. Note: FB98(2)/R1: /product/query confirms 10\", 8.6\" and 7\" all exist in Yellow; the layout 22/25/22 + four 18 is the designer's; dims = the wall envelope (max 150 x 75), not one plate; hangers not included. | 2026-12-17 repo-data fix: options.skus[CJYD257831112LO].set_parts (not in the schema) moved here: CJYD257831112LO x1 (pid 2511020920411632600, vid 2511020920411634500, $2.37, 'Yellow-10 inch plate'); CJYD257831110JQ x2 (pid 2511020920411632600, vid 2511020920411634200, $1.51, 'Yellow-8.6inch shallow dish'); CJYD257831109IR x4 (pid 2511020920411632600, vid 2511020920411634000, $0.99, 'Yellow-7inch plate') | 2026-12-17 repo-data fix: status candidate -> rejected (out of the shop): a set of different SKUs in fixed quantities has no place in the card schema, and the shop would order the room SKU alone. Back to candidate once the set can be expressed (one supplier SKU for the set, or a set the build and fulfilment support). | 2026-12-17 MOCK35: options.skus[CJYD257831112LO].set_parts in the schema (sku, qty, label_he, cost_usd, shipping_usd from the notes above); status rejected -> candidate. The supplier order carries each part SKU at its own quantity (1, 2, 4)."
 }

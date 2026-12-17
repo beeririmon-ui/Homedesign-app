@@ -80,6 +80,22 @@
           "amount": 29.18,
           "currency": "USD"
         },
+        "set_parts": [
+          {
+            "sku": "CJJT279978604DW",
+            "qty": 1,
+            "label_he": "תבליט קווים (ב') 40×60 ס\"מ",
+            "cost_usd": 14.59,
+            "shipping_usd": 16.97
+          },
+          {
+            "sku": "CJJT279978602BY",
+            "qty": 1,
+            "label_he": "תבליט רשת (א') 40×60 ס\"מ",
+            "cost_usd": 14.59,
+            "shipping_usd": 16.97
+          }
+        ],
         "shipping_il": {
           "amount": 33.94,
           "currency": "USD",
@@ -99,6 +115,6 @@
       "source": "design-round-2026-12-17"
     }
   },
-  "status": "rejected",
-  "notes": "FB104b 2026-12-17 (sourcing-agent, CJ only): CJ /product/query (cache data/sources/cj/2603230131431637000.json) pid 2603230131431637000 vid 2603230131431637900 ('Simple B-Varnish-40x60cm', SKU CJJT279978604DW, $14.59) ×1; pid 2603230131431637000 vid 2603230131431637300 ('Simple A-Varnish-40x60cm', SKU CJJT279978602BY, $14.59) ×1. Verbatim (listing): 'Product information: Style: Modern Minimalist Pattern Theme: Abstract Frame Type: Natural Wood Color [Aluminum Frame], Space Gray [Aluminum Frame], Modern Black [Aluminum Frame], Light Luxury Gold [Aluminum Frame] Size: 40 x 60 cm Color Options: “Simple White”'. Freight IL (CJ freight API 2026-12-17): CJJT279978604DW ×1: CJPacket Eub 12-50 d $16.97/pc; CJJT279978602BY ×1: CJPacket Eub 12-50 d $16.97/pc. Images: CJ listing URLs only; local copies for the eye gate in the session scratchpad (fb104b-cj/), not in the repo. Note: frame colour (natural wood / grey / black / gold aluminium) is in the listing text but not a SKU: the order must state natural wood; varnish SKUs (ceramic-glaze SKUs cost more). | 2026-12-17 repo-data fix: options.skus[CJJT279978604DW].set_parts (not in the schema) moved here: CJJT279978604DW x1 (pid 2603230131431637000, vid 2603230131431637900, $14.59, 'Simple B-Varnish-40x60cm'); CJJT279978602BY x1 (pid 2603230131431637000, vid 2603230131431637300, $14.59, 'Simple A-Varnish-40x60cm') | 2026-12-17 repo-data fix: status candidate -> rejected (out of the shop): a set of different SKUs in fixed quantities has no place in the card schema, and the shop would order the room SKU alone. Back to candidate once the set can be expressed (one supplier SKU for the set, or a set the build and fulfilment support)."
+  "status": "candidate",
+  "notes": "FB104b 2026-12-17 (sourcing-agent, CJ only): CJ /product/query (cache data/sources/cj/2603230131431637000.json) pid 2603230131431637000 vid 2603230131431637900 ('Simple B-Varnish-40x60cm', SKU CJJT279978604DW, $14.59) ×1; pid 2603230131431637000 vid 2603230131431637300 ('Simple A-Varnish-40x60cm', SKU CJJT279978602BY, $14.59) ×1. Verbatim (listing): 'Product information: Style: Modern Minimalist Pattern Theme: Abstract Frame Type: Natural Wood Color [Aluminum Frame], Space Gray [Aluminum Frame], Modern Black [Aluminum Frame], Light Luxury Gold [Aluminum Frame] Size: 40 x 60 cm Color Options: “Simple White”'. Freight IL (CJ freight API 2026-12-17): CJJT279978604DW ×1: CJPacket Eub 12-50 d $16.97/pc; CJJT279978602BY ×1: CJPacket Eub 12-50 d $16.97/pc. Images: CJ listing URLs only; local copies for the eye gate in the session scratchpad (fb104b-cj/), not in the repo. Note: frame colour (natural wood / grey / black / gold aluminium) is in the listing text but not a SKU: the order must state natural wood; varnish SKUs (ceramic-glaze SKUs cost more). | 2026-12-17 repo-data fix: options.skus[CJJT279978604DW].set_parts (not in the schema) moved here: CJJT279978604DW x1 (pid 2603230131431637000, vid 2603230131431637900, $14.59, 'Simple B-Varnish-40x60cm'); CJJT279978602BY x1 (pid 2603230131431637000, vid 2603230131431637300, $14.59, 'Simple A-Varnish-40x60cm') | 2026-12-17 repo-data fix: status candidate -> rejected (out of the shop): a set of different SKUs in fixed quantities has no place in the card schema, and the shop would order the room SKU alone. Back to candidate once the set can be expressed (one supplier SKU for the set, or a set the build and fulfilment support). | 2026-12-17 MOCK35: options.skus[CJJT279978604DW].set_parts in the schema (from the notes above); status rejected -> candidate. The supplier order carries both SKUs, one each."
 }
