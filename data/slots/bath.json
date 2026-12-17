@@ -3,7 +3,8 @@
   "house_room_id": "bath",
   "views": ["B1", "B2"],
   "camera_point": "CB",
-  "version": "1.1.0",
+  "version": "1.2.0",
+  "update_1_2_0": "2026-12-17: FB114 (owner approved registering the proposed slots): the style proposals in data/slots/proposed/bath.*.json (and rooms.warm-modern.json) are merged; see by_style.rule_fb114. Was 1.1.0.",
   "update_1_1_0": "2026-11-24: house plan 1.3.9, owner decision AP3-KW (registration; the bath's approval 3 incl. B1 is AP3-HOUSE2, 2026-11-19). Added by_style.warm-modern (B2 as the rest frame and B1; positions, z and frames as rendered and QA-passed in assets/renders/bath/warm-modern/stage1-2026-11-17/ and b1-2026-11-19/; the ledge slots at the 1.00 ledge; towel-ring Y 13.07; the curtain stack centre X 5.34; the towels and basket on the vanity's open shelf; towel-ladder not used; the wheels; the counting) and the warm-modern-only slots vanity-tray (placement surface) and window-sill-vase (placement sill). Not registered (not rendered): shelf-canister (IKEA out, 6.6a.3), wall-art (gap), the shower-stool move. Every Nordic value, slot and set_of unchanged. Reasons: docs/proposals/wm-registration-1-3-9-2026-11-24.md.",
   "approved": "Frames B1 and B2 (one point CB, pan 35 deg; linen shower curtain on a ceiling L-track instead of the fluted screen, single oak vanity on the south wall, window X 3.45-4.25, wall-hung WC under it) with their slots approved 2026-10-08 (verbatim: \"סבב 2 נראה מעולה\", on assets/blockout/house/framing/round2/all-round2.jpg, tiles B1 and B2), with the density decision (verbatim: \"כתוב מינימום מוצרים..לדעתי כמה שיותר שהמעצב יחליט שזה לא גורע. ו3 וואריציות מתאימות לנורדי לכל מוצר\"). 1.0 includes the clay fixes: curtain gather point (B2 corner line), floor-group order (toilet brush), and the bath lighting / white-balance intent. Rules: docs/design-bible/nordic.md 1.6 (U6 in 'room exceptions' + rooms: bath); geometry: docs/house-plan.md/json 1.1 (6.8). 1.0.1 (2026-10-13, QA round-2 consistency fixes, no design change; assets/qa/round2-binding-docs-qa.md): category per slot (Q8), the cut east mirror sconce in B1 documented (Q9), bath-towels z 34 -> 36, towel-ring 48 -> 50, hand-towel 49 -> 52 off the shadow z values, bin 44 -> 42 and toilet-brush 44 -> 48 (the floor group overlaps by design), and tie-break rule (Q10), electrician install on every lamp and no visible cable on the ceiling light (Q14), bridge note for T-CBath (Q18); density rule per user decision D1B (2026-10-11). 1.0.2 (2026-10-17, user decision R5C1, docs/studio-rules.md ז): shower-curtain drop 200-265 (was 255-265), with extension hooks under 255; no other change.",
   "notes": "Both frames share camera point CB, so ONE z-order serves both, and ONE mirror reflection pass (F8) covers both. frames = master frames where the product is visible by design. category = Bible controlled vocabulary (textile, lighting, ceramics-tableware, storage-function, art-decor-toys); fixed-product furniture is storage-function. placement uses the product-card enum; placement_detail names the surface. z = layer order bottom to top; shadow at z-1 unless has_shadow_layer is false. Tie-break: product layers that share a z never overlap by design (if they do, the one nearer the camera goes on top); shadow layers are multiply and order-independent; no product shares its z with a shadow layer. plan_m in house coordinates, Z from the floor. envelope_cm = max envelope per variant; 3 variants within +-15%. Nothing may stand in the mirror reflection zone (north wall Y 9.95-12.39 up to the ceiling, and the ceiling above it). Every bath lamp is IP44+, hardwired, no visible cable, electrician install, no fabric or paper shade. hotspot and zoom_frame after the shell render.",
@@ -31,6 +32,7 @@
   },
   "by_style": {
     "rule": "by_style.<style>.slots.<slot> overrides only the fields it lists; everything else comes from the slot's base entry below. A slot whose base entry has \"styles\" exists only in those styles. 'frames' here are that style's frames; frames [] = no frame in that style. Positions are the rendered, QA-passed ones (house plan 1.3.9, AP3-KW); 'rendered_default' is the default layer's product id in the frame's layers/manifest.json, for tracing only.",
+    "rule_fb114": "FB114 (2026-12-17, owner): the proposals of FB91-FB108 (data/slots/proposed/) are registered here. A style's new slot is a base entry with \"styles\" (that style only); a changed typology is by_style.<style>.slots.<slot> with typology/replaces (the slot id stays: mixed wheels FB92/FB93); a slot a style removes has frames [] and variants 0 there. Where a field already had a value, the proposal's value sits beside it as fb114_<field>. Every approved base value is unchanged.",
     "warm-modern": {
       "source": "docs/house-plan.json 1.3.9 style_shells_1_3_1.warm-modern.bath; docs/proposals/wm-bath-render-2026-11-17.md 0א, 2 ([1]-[16]), 7.6, 12.2-12.6; docs/proposals/wm-house-20-2026-11-19.md 2, 6.6a, 8.1; renders assets/renders/bath/warm-modern/stage1-2026-11-17/ (B2) and b1-2026-11-19/ (B1), each layers/manifest.json (z, frame membership, boxes in canvas pixels)",
       "views": ["B2", "B1"],
@@ -70,6 +72,121 @@
       },
       "density": {"rule": "F10 / V7Q6 for visibility; FB10 target 20 per room in the manager's card count (house-20 0א; 6.6a.2: the niche set and the dispenser are one page; the B1 light is the pair's SKU)", "room": {"unique_sold_products": 18, "B2": 11, "B1_new": 7}, "v7q6": {"B2": 8, "B1": "7 of 11"}, "to_20": ["shower-stool (row 8)", "wall-art (row 9)"], "source": "qa/reports/2026-11-18-bath-fb10, 2026-11-19-bath-b1"},
       "light_layers": {"z": 90, "blend": "screen", "active": {"B1": ["wall-sconce"], "B2": ["vanity-sconces"]}, "shell_constant": "the shower downlight (low) and the niche LED, lit in every variation", "lit_typologies": {"B1": ["wall"], "B2": ["wall"]}}
+    },
+    "boho": {
+      "slots": {
+        "bath-towels": {
+          "typology": "hammam towels with fringes, rust and ochre",
+          "replaces": "the peshtemal (exclusive to mediterranean, M6)",
+          "default": "bath-towels-cj-diamond-peshtemal-cotton-90x180 Dark Orange (diamond weave)",
+          "status": "decided FB103(4), owner 2026-12-17: the orange diamond-weave towel is the boho hammam signature, not the M6 striped peshtemal; visual gate on the hue (S up to 60)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/bath.boho.json changed_slots.bath-towels"
+        },
+        "hand-towel": {
+          "typology": "hammam hand towel, rust",
+          "replaces": "the peshtemal / linen",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/bath.boho.json changed_slots.hand-towel"
+        }
+      }
+    },
+    "japandi": {
+      "slots": {
+        "shower-stool": {
+          "typology": "J10 hinoki stool",
+          "replaces": "empty slot",
+          "envelope_cm": {
+            "w": 30,
+            "h": 20
+          },
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/bath.japandi.json changed_slots.shower-stool"
+        },
+        "bath-mat": {
+          "typology": "J10 slatted hinoki mat",
+          "replaces": "the textile mat",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/bath.japandi.json changed_slots.bath-mat"
+        }
+      }
+    },
+    "mediterranean": {
+      "slots": {
+        "bath-towels": {
+          "typology": "M6 peshtemal (exclusive)",
+          "replaces": "the approved towels if not peshtemal",
+          "status": "lead (AE, old)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/bath.mediterranean.json changed_slots.bath-towels"
+        },
+        "hand-towel": {
+          "typology": "M6 peshtemal",
+          "replaces": "the approved hand towel",
+          "status": "lead (AE)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/bath.mediterranean.json changed_slots.hand-towel"
+        },
+        "shower-stool": {
+          "typology": "M4 olive wood stool",
+          "replaces": "empty slot",
+          "status": "gap (IL)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/bath.mediterranean.json changed_slots.shower-stool"
+        }
+      }
+    },
+    "modern-country": {
+      "slots": {
+        "window-sill-vase": {
+          "typology": "C2 small milk jug",
+          "replaces": "vase-cj-whitewashed-terracotta-amphora-28 and vase-aliexpress-vintage-distressed-clay-vase-589009",
+          "envelope_cm": {
+            "h": [18, 26]
+          },
+          "status": "conditional (the C2 leads)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/bath.modern-country.json changed_slots.window-sill-vase"
+        },
+        "towel-ladder": {
+          "typology": "honey oak ladder (Bible: towels on a wooden ladder)",
+          "replaces": "empty slot",
+          "envelope_cm": {
+            "w": [40, 50],
+            "h": [150, 170]
+          },
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/bath.modern-country.json changed_slots.towel-ladder"
+        },
+        "hand-towel": {
+          "typology": "C12 ticking-stripe towel (1 cm stripe) as a wheel option",
+          "replaces": null,
+          "note": "the sage linen towel stays the default (the sage carrier)",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/bath.modern-country.json changed_slots.hand-towel"
+        }
+      }
+    },
+    "nordic": {
+      "slots": {
+        "towel-ladder": {
+          "typology": "light oak ladder, leaning (the nordic bath signature)",
+          "replaces": "empty slot",
+          "envelope_cm": {
+            "w": [40, 50],
+            "h": [150, 170]
+          },
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/bath.nordic.json changed_slots.towel-ladder"
+        },
+        "toothbrush-cup": {
+          "typology": "white or sand matte ceramic cup",
+          "replaces": "toothbrush-cup-cj-silver-travertine-cup (W2)",
+          "status": "gap; owner point BIB-FB91 (b)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/bath.nordic.json changed_slots.toothbrush-cup"
+        },
+        "reed-diffuser": {
+          "typology": "matte ceramic diffuser",
+          "replaces": "reed-diffuser-cj-travertine-look-bamboo-lid-milktea (reads as travertine, W2)",
+          "status": "gap; owner point BIB-FB91 (b)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/bath.nordic.json changed_slots.reed-diffuser"
+        }
+      }
     }
   },
   "base_layers": [
@@ -102,7 +219,92 @@
     { "id": "ceiling-light", "category": "lighting", "name_he": "מנורת תקרה צמודה", "placement": "ceiling", "position": "מרכז החדר (4.75, 11.80); לא בפריימים הראשיים (התקרה מעליהם), ולא משתקפת; נראית רק במעבר; כבויה בפריימים", "plan_m": { "center": [4.75, 11.80], "z": [2.60, 2.70] }, "envelope_cm": { "d": [28, 34], "h": [6, 10] }, "frames": [], "seen_in": ["T-CBath"], "electrical": "IP44+, CE, 220-240V, hardwired, no visible cable, electrician install; 2700K; opal glass or matte ceramic", "shared": "bridge (T-CBath; transitions are rendered with the defaults, Bible FR-D): no fabric or paper shade in the bath (U6), so the bridge is a body material: the default of this light or of the B1 wall-sconce shares a body finish (matte warm white or matte black) with the default of the corridor ceiling-lights or picture-lights", "z": 80, "variants": 3, "has_light_layer": true, "has_shadow_layer": false, "shadow_note": "צמודה לתקרה, מחוץ לפריימים", "visible_in": "transition", "hotspot": { "visible": false, "points": [] }, "sales_note": "D3 (2026-10-10): נמכרת כמו כל מוצר. לא ב-B1 ולא ב-B2 (התקרה מעליהם), נראית רק ב-T-CBath, ולכן בלי נקודה בתמונה; נמכרת דרך רשימת 'מה יש בחדר' ודף המוצר", "zoom_frame": null },
     { "id": "vanity", "kind": "fixed-product", "category": "storage-function", "name_he": "ארון כיור (כמו בחדר)", "placement": "floor", "position": "קיר דרומי, X 5.77–6.25, ‏Y 11.75–12.85, מתחת למראה; הגיבור של B2 (מרכז המראה u 0.672)", "plan_m": { "x": [5.77, 6.25], "y": [11.75, 12.85], "z": [0.0, 0.88] }, "base_layer": "fixed-furniture", "as_shown": "ארון כיור יחיד מאלון בשמן מט 110×48 עם מגירה ומדף פתוח למטה, משטח באבן גיר מושחזת (או משטח שנראה כמוה, מט), כיור מונח עגול. ברז הקיר בשחור מט והמראה לא בכלל המוצר (המראה מעטפת, U6)", "frames": ["B2"], "variants": 1, "set_of": 1, "options": [ { "id": "as-shown", "placeholder": true, "product_id": null } ], "hotspot": { "visible": true, "provisional": true, "points": [ { "frame": "B2", "u": 0.58, "v": 0.69 } ] }, "sales_note": "F3 (2026-10-10, ג.00): נמכר כמוצר אחד, בלי וריאציות, דגם תואם מספק ישראלי; הרינדור לא משתנה. ב-B1 נכנסת רק פינת המשטח, ולכן בלי נקודה שם. הנקודה על חזית המגירה, מעל הסל שבמדף", "zoom_frame": null },
     { "id": "vanity-tray", "styles": ["warm-modern"], "category": "storage-function", "name_he": "מגש על משטח הכיור", "placement": "surface", "placement_detail": "vanity top", "position": "מתחת למתקן הסבון ולכוס המברשות, שעולים עליו ב-1.8 ס\"מ; האגרטלון נשאר מימינו. הופך את שלושת הפריטים הקטנים לוויניטה אחת", "plan_m": { "x": [5.98, 6.15], "y": [12.50, 12.74], "z": [0.88, 0.90] }, "envelope_cm": { "w": [22, 26], "d": [15, 19], "h": [1.5, 2.5] }, "frames": ["B2"], "z": 44, "variants": 3, "group": "vanity-top: the tray with soap-dispenser, toothbrush-cup and vanity-vase", "rendered_default": "pool-cj-travertine-organic-tray-24", "status_1_1_0": "1.3.9 (wm-bath-render 12.2 #5, 12.6): new in warm modern; travertine 24 x 17 x 1.8, the stone carrier's third piece; flat, counted through the group", "hotspot": null, "zoom_frame": null },
-    { "id": "window-sill-vase", "styles": ["warm-modern"], "category": "ceramics-tableware", "name_he": "כד על אדן החלון", "placement": "sill", "placement_detail": "the limestone ledge slab inside the window reveal", "position": "החלק השמאלי של אדן החלון המחורץ, צללית כהה מול הזכוכית המוארת; לא מאחורי קבוצת המדף (הנר מתחיל ב-X ‏3.99)", "plan_m": { "x": [3.52, 3.68], "y": [9.65, 9.85], "z": [1.00, 1.30] }, "envelope_cm": { "h": [25, 32], "d": [12, 16] }, "frames": ["B1"], "z": 46, "variants": 3, "rendered_default": "vase-cj-black-matte-stoneware-jar-30-style4", "status_1_1_0": "1.3.9 (wm-bath-render 12.6 ד, house-20 2.2 and 8.1): new in warm modern; neutral black (L* 18), not warmed to espresso; Black L (vase-cj-matte-frosted-tapered-28) the marked backup", "hotspot": null, "zoom_frame": null }
+    { "id": "window-sill-vase", "styles": ["warm-modern"], "category": "ceramics-tableware", "name_he": "כד על אדן החלון", "placement": "sill", "placement_detail": "the limestone ledge slab inside the window reveal", "position": "החלק השמאלי של אדן החלון המחורץ, צללית כהה מול הזכוכית המוארת; לא מאחורי קבוצת המדף (הנר מתחיל ב-X ‏3.99)", "plan_m": { "x": [3.52, 3.68], "y": [9.65, 9.85], "z": [1.00, 1.30] }, "envelope_cm": { "h": [25, 32], "d": [12, 16] }, "frames": ["B1"], "z": 46, "variants": 3, "rendered_default": "vase-cj-black-matte-stoneware-jar-30-style4", "status_1_1_0": "1.3.9 (wm-bath-render 12.6 ד, house-20 2.2 and 8.1): new in warm modern; neutral black (L* 18), not warmed to espresso; Black L (vase-cj-matte-frosted-tapered-28) the marked backup", "hotspot": null, "zoom_frame": null },
+    {
+      "id": "bath-bucket",
+      "styles": ["japandi"],
+      "category": "storage-function",
+      "name_he": "דלי עץ",
+      "placement": "floor",
+      "typology": "J10 hinoki for the bath: a hinoki bath bucket (yuoke), pale hinoki with a dark band (Bible 13.2 J10: \"stool, bucket, slatted mat\")",
+      "replaces": null,
+      "placement_detail": "shower floor",
+      "position": "B1: on the shower floor on the other side of the stool from the camera (left of it in the frame); the clay checks at least 0.02 from the gathered curtain; if the floor has no room, the bucket stands ON the stool and the stool counts without it",
+      "plan_m": {
+        "x": [5.6, 5.84],
+        "y": [10.6, 10.84],
+        "z": [0.0, 0.16]
+      },
+      "envelope_cm": {
+        "d": [22, 28],
+        "h": [13, 17]
+      },
+      "frames": ["B1"],
+      "z": 22,
+      "variants": 3,
+      "status": "gap (AE through the API, or [IL])",
+      "note": "FB103(1), 2026-12-17 (coordinator, code only): the second signature TYPE of a non-living room; plan_m proposed, master-designer confirms it in the clay ids map",
+      "eye_gate": "docs/proposals/eye-gate-2026-12-17.md 4.1: at x 5.94-6.18 the bucket hid most of the stool (the 50% visible count)",
+      "registered": "FB114 2026-12-17: data/slots/proposed/bath.japandi.json new_slots.bath-bucket"
+    },
+    {
+      "id": "olive-wood-soap-dish",
+      "styles": ["mediterranean"],
+      "category": "ceramics-tableware",
+      "name_he": "סבונייה מעץ זית",
+      "placement": "surface",
+      "typology": "M4 olive wood: preferred a small olive-wood sink tray under the soap dispenser and the toothbrush cup (as the rendered warm-modern vanity-tray); fallback a soap dish",
+      "replaces": null,
+      "placement_detail": "vanity top",
+      "position": "B2: on the vanity top under the dispenser and the cup; the dispenser and the cup rise 1.8 cm and their z goes up by 1",
+      "plan_m": {
+        "center": [6.09, 12.63],
+        "z": [0.88, 0.91]
+      },
+      "envelope_cm": {
+        "w": [22, 26],
+        "d": [12, 14],
+        "h": [2, 3]
+      },
+      "frames": ["B2"],
+      "z": 46,
+      "variants": 3,
+      "status": "gap ([IL] olive wood, or AE through the API)",
+      "note": "FB103(1), 2026-12-17 (coordinator, code only): the second signature TYPE of a non-living room; plan_m proposed, master-designer confirms it in the clay ids map",
+      "fallback": {
+        "typology": "olive-wood soap dish",
+        "plan_m": {
+          "center": [6.12, 12.48],
+          "z": [0.88, 0.91]
+        },
+        "envelope_cm": {
+          "w": [11, 14],
+          "d": [8, 10],
+          "h": [2, 3]
+        },
+        "rule": "long axis along X, at least 0.05 from Y 12.39 (the reflection zone); the clay checks at least 50% visible"
+      },
+      "eye_gate": "docs/proposals/eye-gate-2026-12-17.md 4.1: at (6.07, 12.46) the 18 cm dispenser hides part of the dish from CB and its edge touches the reflection zone",
+      "registered": "FB114 2026-12-17: data/slots/proposed/bath.mediterranean.json new_slots.olive-wood-soap-dish"
+    },
+    {
+      "id": "washstand-set",
+      "styles": ["modern-country"],
+      "category": "ceramics-tableware",
+      "name_he": "קנקן וקערת רחצה",
+      "placement": "surface",
+      "typology": "C12 cream ceramic pitcher and basin",
+      "replaces": null,
+      "position": "B2: on the vanity top, beside the basin, away from the tap",
+      "envelope_cm": {
+        "pitcher_h": [20, 25],
+        "basin_d": [25, 32]
+      },
+      "frames": ["B2-MC"],
+      "status": "gap",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/bath.modern-country.json new_slots.washstand-set"
+    }
   ],
   "fillers": [
     { "id": "liquids", "name_he": "נוזלים במתקני הנישה", "slot": "shower-dispensers", "sold": false, "spec": "no label, milky or warm-white" },

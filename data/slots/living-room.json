@@ -1,7 +1,8 @@
 {
   "room": "living-room",
   "view": "main",
-  "version": "1.9.4",
+  "version": "1.10.0",
+  "update_1_10_0": "2026-12-17: FB114 (owner approved registering the proposed slots): the style proposals in data/slots/proposed/living-room.*.json (and rooms.warm-modern.json) are merged; see by_style.rule_fb114. Was 1.9.4.",
   "update_1_9_4": "2026-11-12: owner answers WM-T2, WM-FL3, WM-C3 and SUP-C1 (studio rules ז 'תשובות הבעלים על שאלות 1–8 (2026-11-12)'; status/decisions.json); house plan 1.3.6. by_style.warm-modern only: (1) WM-T2: the table group moves left, under the pendant. candle-holders: B (right) always ends at X 0.39, Y 1.68; A (left) at Y 1.74 with 8 cm clear between the two; per variant A / B X: travertine 0.205 / 0.355, iron plates 0.15 / 0.34, ceramic trays 0.055 / 0.305. bowl: (0.62, 1.94) for all three bowls. Designer's hand projections with the plan camera (M0 1.2): A-B 0.021-0.022, B-bowl >= 0.022, bowl-throw ~0.032-0.036, candles-cushions >= 0.022, nothing under 0.02; render-agent confirms in step0_clay_checks.py (0 tokens) before passes 6' and 7'. (2) WM-FL3: the floor lamp's three accepted exceptions recorded as text; geometry unchanged. (3) WM-C3 / SUP-C1: the curtains drop to their sold length, not to the floor: fabric top Z 2.82, hem 0.12 (270) or 0.22 (260) where the stack hangs free beyond the bench end; over the bench the panels rest on its 0.45 top. No Nordic value changed. Reasons: docs/proposals/owner-answers-applied-2026-11-12.md.",
   "update_1_9_3": "2026-11-07: house plan 1.3.4, designer decision WMC9 on the warm-modern-r3 clay (assets/blockout/house/framing/warm-modern-r3/clay-checks-2026-11-07.json). by_style.warm-modern only: magazine holder (-0.47, 2.59) -> (-0.47, 2.57) at the real size 35 x 19 x 27.5 (gunmetal leather strap, small); armchair gap 0.018 -> ~0.021; box top v 0.861 -> 0.925. No Nordic value changed.",
   "update_1_9_2": "2026-11-07: house plan 1.3.3, designer decisions on the warm-modern-r2 clay (assets/blockout/house/framing/warm-modern-r2/clay-checks-2026-11-07.json). by_style.warm-modern only: WMC6 bench Y 1.00-2.85; WMC7 front curtain stack Y 2.65-2.95; WMC8 magazine holder (-0.47, 2.59); accepted tangencies: corner-arc start next to the pot, pot rim vs basket top (1.30%). Reasons: docs/proposals/clay-r2-and-ged-verdicts-2026-11-07.md. No Nordic value changed.",
@@ -17,13 +18,14 @@
   "m0_1_2_camera": { "loc": [0.83, 4.64, 1.20], "yaw_deg_left": 25, "lens": 24, "u0": 0.47, "v0": 0.50, "source": "docs/house-plan.json 1.2, cameras.M0", "in_frame_slots": 17, "of_slots": 18, "in_frame_note": "1.8: 17 (magazine-holder moved, still in); 1.7: 17 (magazine-holder and basket back in, M0S2 a; only wall-sconce out); 1.5: 15 (pouf re-placed in frame, V7Q8); 1.4: 14" },
   "by_style": {
     "rule": "by_style.<style>.<slot> overrides only the fields it lists; everything else comes from the slot's base entry below. 'variants': 0 = the slot is empty in that style (TR3: no generic item in the tool). Boxes are M0 1.2 projections of the plan, to be replaced by the style's own clay values. Sources: the style's Bible and house plan (style_shells_1_3_1).",
+    "rule_fb114": "FB114 (2026-12-17, owner): the proposals of FB91-FB108 (data/slots/proposed/) are registered here. A style's new slot is a base entry with \"styles\" (that style only); a changed typology is by_style.<style>.slots.<slot> with typology/replaces (the slot id stays: mixed wheels FB92/FB93); a slot a style removes has frames [] and variants 0 there. Where a field already had a value, the proposal's value sits beside it as fb114_<field>. Every approved base value is unchanged.",
     "warm-modern": {
       "source": "docs/design-bible/warm-modern.md 1.0 (WMB1, 2026-11-07); house plan 1.3.1 section 0א / style_shells_1_3_1.warm-modern.living; docs/proposals/warm-modern-living-room-slots-2026-11-07.md",
       "shell": {"W-living": {"y": [0.75, 2.85], "sill": 0.45, "head": 2.70}, "window_bench": {"x": [-2.30, -1.98], "y": [1.00, 2.85], "z_top": 0.45, "note_1_9_1": "WMC4: depth 0.32 (1.9: X to -1.90)", "note_1_9_2": "WMC6: starts at Y 1.00 (1.9.1: 0.75); the glazing Y 0.75-1.00 rests on the reveal sill only"}, "accepted_tangencies_1_9_2": ["corner-arc start (u 0.3428) next to the planter pot's left side: continuous curve, no edge", "planter pot rim vs basket top 1.30% (above QA's 1% line); basket hides ~75% of the pot by design", "1.9.4 (designer, R5 planter, 2026-11-12): with the re-rendered pot (opening 35.5) the strip above the basket rim is ~0.8% of the frame height (QA R5 3.3); ACCEPTED as documented: decisive overlap, a dark soil band between the two light rims, the true sizes of the two sold products. QA x2: a continuous dark band >= 4 px (at 2160) between the rims; light rims touching (<= 2 px over >= 20 px) return to the designer"], "corner_radius": 0.30, "corner_radius_1_9": 0.15, "soffit_band": {"x": [-2.30, -2.05], "underside_z": 2.82, "slot_x": [-2.26, -2.18], "slot_top_z": 2.88, "track_z": 2.86, "note": "WMC5: confirmed as render-agent read it; 1 cm shadow gap to the 3.00 ceiling"}, "ceiling_edge": "shadow gap", "floor": "#8B6F55 smoked oak 22"},
       "slots": {
         "vase": {"placement": "window-bench", "position": "on the limestone window bench (the new sill): base centre (-2.42, 1.35, 0.45); body 25-35, diameter 12-22, branches to Z 1.05", "m0_1_2": {"in_frame": true, "box": [0.210, 0.255, 0.541, 0.704], "note": "plan projection; possible tangent with the armchair back top (v 0.710): clay check; levers: vase to Y 1.00 (u ~0.27, box ~[0.25, 0.29, 0.53, 0.69]) or bench 0.50"}},
         "curtains": {"position": "1.9.1 (WMC1): wave pleats on a track at 2.86 in the slot of the dropped band (WMC5); ONE-WAY draw: both panels stack to the front, 1.9.2 (WMC7): Y 2.65-2.95 (covering 0.20 of the glazing at its front end; decisive ~0.038 overlap behind the armchair; 1.9.1: Y 2.70-3.00, overlap 0.027); no back stack; drop 280-285, touching the floor (void since 1.9.4, see drop_1_9_4). (1.9: back stack Y 0.60-0.75 and front stack Y 2.85-3.00; the back stack was 9 px from the planter in the r1 clay)", "drop_1_9_4": "WM-C3 / SUP-C1 (owner, 2026-11-12): the render shows the sold length, not a curtain touching the floor. Fabric top Z 2.82 (the band's underside; the heading hidden in the slot, track 2.86); hem Z = 2.82 - length, +-0.01: 270 (default curtains-aliexpress-linen-blend-s-fold-180502 132 x 270, variant 2 curtains-aliexpress-beige-linen-sheer-curtains-554205 150 x 270) -> hem 0.12 above the floor; 260 (variant 3 curtains-cj-japanese-linen-half-shade) -> hem 0.22. The stack hangs free only beyond the bench end (Y 2.85-2.95; in M0 its room-side face X -2.15 runs u 0.000-0.020); over the bench (Y 2.65-2.85, u 0.020-0.065) the panels rest on the limestone top at 0.45 with a soft break, the excess staged folded back along the glazing. Below the hem the base shows the bench's plaster end face and, at the bottom edge, the floor. The universal rule 'fabric touches the floor or almost' does not apply here (owner decision). Code instruction for the rendered layers: docs/proposals/owner-answers-applied-2026-11-12.md section 6", "m0_1_2": {"in_frame": true, "parts": {"front_stack": [0.000, 0.060, 0.000, 0.990]}, "note": "front stack runs off the left edge (decisive crop); estimate, replace with the r2 clay value. 1.9.4: the stack's lower boundary is now the hem (u 0.000-0.020: v 0.956-0.944 at 270, 0.914-0.903 at 260) and the bench-top contact (u 0.020-0.065: v 0.8085-0.7902); the armchair hides the rest"}},
-        "basket": {"position": "(-1.62, 0.78) in the back-left corner, off the rug: +0.08 from the base point (-1.70, 0.75), because the window bench (X <= -1.90) left only 0.025", "hotspot_points": [{"frame": "M0", "u": 0.383, "v": 0.76}], "m0_1_2": {"in_frame": true, "box": [0.357, 0.410, 0.686, 0.822], "note": "plan estimate; clay: >= 0.03 from the bench and still a decisive overlap with the planter"}},
+        "basket": {"position": "(-1.62, 0.78) in the back-left corner, off the rug: +0.08 from the base point (-1.70, 0.75), because the window bench (X <= -1.90) left only 0.025", "hotspot_points": [{"frame": "M0", "u": 0.383, "v": 0.76}], "m0_1_2": {"in_frame": true, "box": [0.357, 0.410, 0.686, 0.822], "note": "plan estimate; clay: >= 0.03 from the bench and still a decisive overlap with the planter"}, "typology": "W6 leather-strap basket", "replaces": "basket-cj-jute-rope-cylinder", "status": "lead (AE)", "registered": "FB114 2026-12-17: data/slots/proposed/living-room.warm-modern.json changed_slots.basket"},
         "planter": {"position": "1.9.1 (WMC2): pot centre (-1.95, 0.42) (base -2.00, 0.47; moved 0.07); warm-modern pot d 42 x 35.5; olive-tree crown (filler) r <= 0.28, Z 0.70-1.65, X >= -2.23, Y <= 0.70", "hotspot_points": [{"frame": "M0", "u": 0.372, "v": 0.75}], "m0_1_2": {"in_frame": true, "box": [0.335, 0.409, 0.38, 0.80], "pot": [0.344, 0.400, 0.700, 0.80], "note": "plan estimate; QA: the basket's decisive overlap in front of the pot and the pot rim (v ~0.700) vs the basket top (~0.704); lever: basket (-1.55, 0.80)"}},
         "wall-sconce": {"note": "unchanged and transition-only; plate (-2.30, 3.17, 1.47) is 0.32 from the glazing edge and 0.17 from the front curtain stack (rule >= 0.10)"},
         "magazine-holder": {"position": "1.9.3 (WMC9, 2026-11-07): (-0.47, 2.57) on the rug (1.9.2 WMC8: (-0.47, 2.59); base (-0.54, 2.52); total move 0.086 <= 0.10), long side to the camera; real size of the warm-modern default magazine-holder-cj-gunmetal-leather-strap small: 35 x 19 x 27.5 (the 32 x 22 x 40 proxy is retired)", "hotspot_points": [{"frame": "M0", "u": 0.387, "v": 0.96}], "m0_1_2": {"in_frame": true, "box": [0.331, 0.442, 0.925, 1.0], "note": "1.9.3 (WMC9): from the r3 clay box at the real size [0.3279, 0.4388, 0.9269, 1.0301] (assets/blockout/house/framing/warm-modern-r3/clay-checks-2026-11-07.json) shifted by the 0.02 move back: ~+0.003 u, ~-0.002 v. Expected: armchair ~0.021 (r3 at 2.59: 0.018 clay / 0.0195 render self-check), coffee-table front-left corner ~0.032 (r3: 0.0349), basket ~0.06 (r3: 0.0593). The r2 top v 0.861 belonged to the 40 cm proxy and is void. To confirm in the r4 clay within 0.005; if the armchair gap stays < 0.02 the next lever is u (X +0.02), not Y."}},
@@ -33,13 +35,344 @@
         "table-runner": {"variants": 0, "note": "WM-R1 (owner, 2026-11-07): no runner in warm modern; the walnut table stays bare"},
         "wall-decor": {"variants": 0, "note": "no warm-modern product (raffia and macramé are forbidden); the wall stays bare until sourcing (target: plaster relief disc 35-45 or walnut plate)"},
         "sofa-cover": {"variants": 0, "note": "R5Q1: a draped fabric only; no card qualifies; the sofa shows its own griege bouclé"},
-        "pouf": {"variants": 0, "note": "no warm-modern product (target: round bouclé or cognac leather 42-45 x 35-36, Israeli supplier)"},
+        "pouf": {"variants": 0, "note": "no warm-modern product (target: round bouclé or cognac leather 42-45 x 35-36, Israeli supplier)", "typology": "W3 boucle pouf", "replaces": "the rendered pouf", "status": "gap (US warehouse only; IL)", "registered": "FB114 2026-12-17: data/slots/proposed/living-room.warm-modern.json changed_slots.pouf"},
         "sofa": {"as_shown": "same footprint 220 x 92 x 78, seat 44; griege bouclé #CDC2B3; track arms 14 with radius-6 corners; recessed walnut plinth 6 instead of oak legs (Bible warm-modern 1.0)", "note": "contact shadow and the coffee-table / sofa-base overlap (M0 exception 0.023) re-checked on the style's clay"},
         "coffee-table": {"as_shown": "same super-ellipse 140 x 70 x 38; walnut oil #6B4A33; 5 cm top; two recessed oval drum bases instead of four legs"},
-        "armchair": {"as_shown": "WM-F1 (owner, 2026-11-07): Nordic armchair geometry 72 x 78 x 70, walnut frame, bone bouclé #ECE5DA cushions", "note": "~0.17 from the window bench"}
+        "armchair": {"as_shown": "WM-F1 (owner, 2026-11-07): Nordic armchair geometry 72 x 78 x 70, walnut frame, bone bouclé #ECE5DA cushions", "note": "~0.17 from the window bench"},
+        "framed-art": {
+          "typology": "W5 textured plaster relief art",
+          "replaces": "the print trio (stays in the wheel, FB93)",
+          "position": "portrait 70 x 100, centred on the trio's axis, centre Z 1.47; one third of the sofa on its own, but lamp + relief + lamp read as about 150 (two thirds) on purpose; the clay checks that the group does not float, and if it does the pair B + A replaces it",
+          "default": "1626456667011428352 '1 Style' 70x100: thick paste relief in sand-beige (about #CDB8A0), combed arches, frameless, an inner stretcher depth (8.0)",
+          "wheel": ["2603230131431637000 pair B + A (8.0): copper-tan vertical lines on cream + white grid; thin natural wood frame (not dark aluminium: the card text needs that fix); not A + C (two whites read cold)", "framed-art-aliexpress-frameless-minimalist-wall-art-631735", "framed-art-aliexpress-modern-minimalist-neutral-gallery-802995", "the third current print"],
+          "status": "eye gate passed; R5 = Q85 with the new SKU (same cost); no product card yet (docs/proposals/eye-gate-2026-12-17.md 1.3)",
+          "rejected": {
+            "1385531682882457600 '1 color' and '2 color'": "a palette-knife flower painting (white blossom on blue-grey / on orange-brown tiles), not a relief; hotel art (5.0)"
+          },
+          "carrier_note": "the espresso carrier moves to a bowl or a jug (fb91-picks 4.1)",
+          "before_card": "a freight row for the 70 x 100",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.warm-modern.json changed_slots.framed-art"
+        }
       },
       "light_layers": "unchanged (ARC2): same lamps, pools and hierarchy as the base",
       "products": "not set here; data/selections/living-room.warm-modern.json (approved WMP2, 2026-11-07; updates to 2026-11-12)"
+    },
+    "boho": {
+      "slots": {
+        "framed-art": {
+          "typology": "B1 woven wall-plate cluster, sold as one set (one woven object for the fibre cap, Bible 13.4.1)",
+          "replaces": "the earth-print trio (stays in the wheel, FB93)",
+          "position": "asymmetric: the d 35 on the wall's right third line, 30/25/20/20 stepping down-left; envelope about 115 x 80, centre u about 0.42 at Z 1.47; >= 0.13 from each sconce (AU5); bottom >= 20 above the sofa back",
+          "default": "1482958901287718912 Straw 5PCS",
+          "wheel": ["1523870844781604864 (premium, 8.5): the d 55 anchor that closes the d 50-60 gap; combination 55 + 40 + 37 + 35 (photo 3, the fewest black baskets), 4 pieces, inside the cap of 7 (13.4.1)", "1570684523589939200 set 4 (7.5): conditional, the clay checks that the black does not read as a leading tone (ch. 3)", "2512300410591604900 Combination (7.5): open-lattice rattan flowers, the shape axis (not a spiral with an eye, so not the default); also fits the boho girl's wall-basket (13.6)", "framed-art-aliexpress-boho-terracotta-sage-trio-718532", "gallery-art-aliexpress-boho-leaves-abstract-set3-575303"],
+          "status": "eye gate passed (R4 = Q81, docs/proposals/eye-gate-2026-12-17.md 1.2); no product cards yet (sourcing)",
+          "rejected": {
+            "2611220348231602100": "every photo shows another set, saturated mustard and green fringes, 13 pieces (6.0)"
+          },
+          "default_note": "1482958901287718912 (8.5): terracotta on 3 of 5 is a small centre ring, not a band, so it passes 13.2 'one terracotta band at most'; the Bible clarification is to be recorded",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.boho.json changed_slots.framed-art"
+        },
+        "pouf": {
+          "typology": "B2 genuine Moroccan leather pouf (cover)",
+          "replaces": "the knit pouf of Q35",
+          "default": "pouf-cj-moroccan-oiled-leather-cognac-45",
+          "status": "conditional: written confirmation of genuine leather (supplier question through the owner, ד.8)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.boho.json changed_slots.pouf"
+        },
+        "basket": {
+          "typology": "seagrass with leather handles, or a natural Bolga",
+          "replaces": "basket-cj-jute-rope-cylinder",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.boho.json changed_slots.basket"
+        },
+        "candle-holders": {
+          "typology": "aged brass",
+          "replaces": "empty slot",
+          "status": "gap (existing)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.boho.json changed_slots.candle-holders"
+        },
+        "curtains": {
+          "typology": "B11 reed roller blind",
+          "replaces": "curtains-aliexpress-linen-blend-s-fold-180502",
+          "default": "curtains-aliexpress-natural-reed-roller-blind (FB48)",
+          "status": "yes",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.boho.json changed_slots.curtains"
+        },
+        "rug": {
+          "typology": "B3 Berber wool",
+          "replaces": "placeholder",
+          "status": "placeholder 'soon' (FB43)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.boho.json changed_slots.rug"
+        },
+        "wall-decor": {
+          "frames": [],
+          "variants": 0,
+          "removed_in_style": "absorbed by the B1 cluster; the three discs move to the boho hall and work room",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.boho.json removed_slots.wall-decor"
+        }
+      }
+    },
+    "japandi": {
+      "slots": {
+        "framed-art": {
+          "typology": "J3 one hanging scroll (kakejiku)",
+          "replaces": "the print trio (in the wheel; each print needs its own edit, FB52)",
+          "position": "right wall between the sconce pair (u about 0.80-0.93), 40 x 120, centre Z 1.40, about 25 from each sconce; the bottom rod free 1-2 cm off the wall",
+          "default": "a blank natural linen hanging scroll 40 x 120 on walnut rods (the product; sourcing: 'blank linen scroll walnut rod 40x120', no card yet) + the studio's own ink print (FB78, our rights): ink abstract, branch or stone; no letter",
+          "wheel": "more studio ink designs on the same scroll in code (homography, 0 tokens), then framed-art-aliexpress-japandi-bare-branch-70x100-776445 and framed-art-aliexpress-japanese-wabi-sabi-tree-176323",
+          "status": "decided FB106(4) 2026-12-17 (owner); R6 = Q84 waits on the blank scroll's card",
+          "print_art": {
+            "job": "print-art",
+            "registry": "slot framed-art + PR1: registry.is_print() -> executor 'code' (assets/renders/tools/print-art.json + site/tools/tour/print_quads.py; FB67/FB93), 0 credits",
+            "hardware": "Q84 (R6) is the only token job: the blank scroll's rods and linen edited into M0-J from a studio still of the real card"
+          },
+          "rejected": {
+            "1478623064148283392 (all 9 designs)": "light-wood rods, not walnut; design A a coloured landscape with a bridge, another Fuji and a blue sea (6.0)"
+          },
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.japandi.json changed_slots.framed-art"
+        },
+        "accent-sconces": {
+          "typology": "fabric panel cube",
+          "replaces": "travertine-cylinder-walnut-choice (same card as warm modern, W2)",
+          "default": "bedside-sconces-cj-white-fabric-cube-15",
+          "wheel": ["travertine-block-updown-8x16 (stays)"],
+          "status": "yes (FB99 R7)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.japandi.json changed_slots.accent-sconces"
+        },
+        "vase": {
+          "typology": "J1 suiban with kenzan on the sill shelf",
+          "replaces": "the clay jar (589009 leaves)",
+          "status": "lead AE 3256810215663471 (~6.5): gap at 7",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.japandi.json changed_slots.vase"
+        },
+        "rug": {
+          "typology": "J4 igusa rush with a linen border",
+          "replaces": "placeholder",
+          "status": "placeholder 'soon'; real igusa leads weak (PP core)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.japandi.json changed_slots.rug"
+        },
+        "pouf": {
+          "typology": "J5 zabuton / zafu",
+          "replaces": "the Q35 pouf",
+          "status": "leads (AE, old)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.japandi.json changed_slots.pouf"
+        },
+        "basket": {
+          "typology": "low paper-cord basket in ink",
+          "replaces": "the seagrass basket",
+          "status": "gap (existing)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.japandi.json changed_slots.basket"
+        },
+        "wall-decor": {
+          "frames": [],
+          "variants": 0,
+          "removed_in_style": "absorbed: the scroll closes the old wall-decor gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.japandi.json removed_slots.wall-decor"
+        },
+        "table-runner": {
+          "frames": [],
+          "variants": 0,
+          "removed_in_style": "the Bible already allows a second tray instead",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.japandi.json removed_slots.table-runner"
+        }
+      }
+    },
+    "mediterranean": {
+      "slots": {
+        "framed-art": {
+          "typology": "prints, pair (was a trio)",
+          "replaces": "the left two of the three olive frames stay; the right frame leaves for the plates",
+          "position": "two thin olive frames 50 x 70 portrait, gap 8, on the left part of the trio's envelope (about 165 x 70, centre Z 1.47)",
+          "default": "framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890 x2",
+          "wheel": "prints in code (homography, FB67), 0 tokens",
+          "status": "approved card; the layer is re-cut from the empty wall plate",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.mediterranean.json changed_slots.framed-art"
+        },
+        "accent-sconces": {
+          "typology": "M7 thin forged-iron arm with a linen shade, or limewashed ceramic",
+          "replaces": "the travertine pair (W2)",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.mediterranean.json changed_slots.accent-sconces"
+        },
+        "pendant": {
+          "typology": "M3 wicker bell",
+          "replaces": "pendant-aliexpress-dense-woven-rattan-dome-pendant (stays in the wheel: the rendered layer, 0)",
+          "default": "2609110955101603300 D-40 Warm: a dense woven straw dome-bell 40 x 19 with a small dark wood crown (under 1% of the frame); also 50 x 25 (R10 with the new SKU)",
+          "wheel": ["2411131016551618000 the wild-straw nest d 50 / d 40 (Ibiza look, 7.5; its card dining-pendant-cj-wild-grass-shade-40 is written for the kitchen slot)", "the rendered rattan dome (existing layer, 0)"],
+          "rejected": {
+            "2611190132581606700 Type A-35": "dark brown rattan, off the palette (5.5)"
+          },
+          "rule": "the nest is not allowed in boho (keeps the styles apart)",
+          "checks": "CE; E27 and not a built-in LED ('Includes LED light source')",
+          "status": "eye gate passed (FB106; docs/proposals/eye-gate-2026-12-17.md 1.6); no product card yet (sourcing); R10 waits on the card",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.mediterranean.json changed_slots.pendant"
+        },
+        "sofa-cover": {
+          "typology": "M6 peshtemal on the built bench",
+          "replaces": "the rendered throw",
+          "status": "lead (AE, old)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.mediterranean.json changed_slots.sofa-cover"
+        },
+        "basket": {
+          "typology": "M5 esparto with leather handles",
+          "replaces": "the seagrass basket",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.mediterranean.json changed_slots.basket"
+        },
+        "candle-holders": {
+          "typology": "M7 tall forged-iron candlesticks 25-40",
+          "replaces": "candle-holders-aliexpress-matte-black-iron-pillar-set2 (japandi)",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.mediterranean.json changed_slots.candle-holders"
+        },
+        "pouf": {
+          "typology": "M5 esparto or woven palm",
+          "replaces": "the Q35 pouf",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.mediterranean.json changed_slots.pouf"
+        }
+      }
+    },
+    "modern-country": {
+      "slots": {
+        "framed-art": {
+          "typology": "C1 cream ceramic plate wall, sold as one set (V7Q6: one product)",
+          "replaces": "the trio of oil landscapes (they stay in the wheel, FB93)",
+          "position": "symmetric ellipse on the sofa axis (u0 0.50): middle row 22 / 25 / 22 with 6 gaps, two 18 above the gaps and two 18 at the ends at centre height; envelope about 140 x 62; centre of the middle plate at Z 1.47; bottom >= 22 above the sofa back; invisible spring hangers",
+          "envelope_cm": {
+            "w_max": 150,
+            "h_max": 75
+          },
+          "default": "2511020920411632600 Yellow (10\" / 8.6\" / 7\"), set of 7",
+          "wheel": ["wall B: 1569933429851041792 Cream yellow 8\" x5, quincunx about 80 x 80 (7.5; check in R-wheel that the glossier glaze shows no window reflection)", "wall C: 1656906695987175424 White-7inch (7.5): cream, wavy relief rim, a thin terracotta line and tiny clay-rose flowers (provence, so country and not mediterranean); replaces 1380356325057368064", "prints: misty-landscape-386242-work, vintage-sketch-885707-work, beige-reed-hills-919941-work"],
+          "status": "eye gate passed (R1, docs/proposals/eye-gate-2026-12-17.md 1.1); no product card yet (sourcing)",
+          "rejected": {
+            "1380356325057368064 White": "a flower plate with a lace-doily relief centre, cold white (6.5)",
+            "2611070959021636900 (wall D)": "plain cold white coupe, no rim, reads restaurant (5.5)",
+            "W1-W4 wicker (2611270822531608000, 1408658229457719296, 2609021032301602300, 1364445089664995328)": "read as trays on the wall; the gap stays 'wicker charger 40cm willow' (AE)"
+          },
+          "condition": "before the card: /product/query confirms that the 10\" and the 8.6\" exist in Yellow with the same rim (the sheet shows only the 7\", 17.7)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.modern-country.json changed_slots.framed-art"
+        },
+        "pendant": {
+          "typology": "C6 fabric petal pendant with a wavy rim",
+          "replaces": "pendant-cj-pleated-pumpkin-lantern-40 (japandi, FB92.3)",
+          "position": "the current hook, top centre, cut by the top edge by up to 30% of the shade; raise the bottom 5-8 if more",
+          "envelope_cm": {
+            "d": 50
+          },
+          "default": "2507210801351606000 White-50CM + an E27 G95 matte opal globe sold as an accessory (the bulb shows under the petals)",
+          "wheel": ["pendant-aliexpress-pleated-cone-shade-41 with an E27 kit"],
+          "status": "approved (FB106(5)); R2 = Q88 goes with this SKU; no product card yet (the card named in Q88, pendant-cj-scalloped-pleated-bell, is another listing and is rejected: chrome); CE not declared (FB77)",
+          "rejected": {
+            "2507210801351606000 Khaki-50CM": "reads peach-salmon in the photo, not linen (6.0): pink-peach on a large surface (ch. 3); the recolour-in-code option leaves with it"
+          },
+          "exception": "FB106(5), owner 2026-12-17: the visible opal globe is approved, as in nordic (FB98.1); 8.5 with the opal, 6.0 without",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.modern-country.json changed_slots.pendant"
+        },
+        "vase": {
+          "typology": "C2 milk jug on the sill",
+          "replaces": "the amphora / clay jar (amphora family is mediterranean)",
+          "position": "right third of the sill (u about 0.78), h 28, one fresh stem (filler)",
+          "default": "2602190754471608600 White Milk Jug 28 x 15",
+          "wheel": ["2602251352141629400 relief jug (7.5: a little ornate, so not the default; no animals)"],
+          "status": "eye gate passed (R3, 8.5; docs/proposals/eye-gate-2026-12-17.md 1.1); no product card yet",
+          "rejected": {
+            "2604101200111628700 Green": "white with painted magnolias and a dark navy handle; 'Green' is the leaves, not a sage glaze (5.5)"
+          },
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.modern-country.json changed_slots.vase"
+        },
+        "candle-holders": {
+          "typology": "C5 turned-wood bobbin candlesticks, heights 15/20/25",
+          "replaces": "the brass candle-holders",
+          "status": "gap (not searched)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.modern-country.json changed_slots.candle-holders"
+        },
+        "bowl": {
+          "typology": "C10 footed bowl / cake stand, cream or sage, d 22-28",
+          "replaces": "bowl-cj-speckled-ivory-wide-bowl-21 (shared 4/6)",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.modern-country.json changed_slots.bowl"
+        },
+        "basket": {
+          "typology": "C7 willow log basket or trug",
+          "replaces": "the jute / seagrass basket",
+          "status": "lead only (AE 3256812572854378, 3256811986686966)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.modern-country.json changed_slots.basket"
+        },
+        "magazine-holder": {
+          "typology": "C7 wicker box",
+          "replaces": "empty slot",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.modern-country.json changed_slots.magazine-holder"
+        },
+        "table-runner": {
+          "typology": "ticking or block print runner",
+          "replaces": "table-runner-aliexpress-french-linen-stonewash-40x140 (shared 4/6)",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.modern-country.json changed_slots.table-runner"
+        },
+        "wall-decor": {
+          "frames": [],
+          "variants": 0,
+          "removed_in_style": "absorbed by the C1 plate wall",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.modern-country.json removed_slots.wall-decor"
+        }
+      }
+    },
+    "nordic": {
+      "slots": {
+        "wall-decor": {
+          "typology": "N1 wood-chip basket on the wall (spånkorg)",
+          "replaces": "woven raffia disc (goes to boho)",
+          "position": "unchanged envelope (-1.20, 0.02, 1.20), up to 45 x 45; frame box [0.510, 0.556, 0.415, 0.505]; hung by its handle on a hidden hook, mouth up, dried grass (filler)",
+          "envelope_cm": {
+            "d": [30, 40],
+            "max": "45 x 45"
+          },
+          "default": null,
+          "wheel": [],
+          "status": "gap: the rendered raffia disc stays in M0-N (13.3, FB106(6) rule 1); R8 is not sent. Sourcing: 'spånkorg', 'chip basket 35cm handle', 'pine woodchip basket wall'",
+          "rejected": {
+            "1375325419217227776 C": "21 x 9.5 rectangular-oval, shallow, no hanging handle (6.0 for the wall; a nordic kitchen bread basket)",
+            "1373172854669053952 Honey-L / Khaki-L": "printed text 'la vie normale' on the band (CR7, 4.0)",
+            "FC22024B-379E-4E08-9064-D0FFEAC6FB4F Big": "small and not true to a hanging basket (6.0 for the wall; kitchen reserve)",
+            "1375325419217227776 square": "the same listing"
+          },
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.nordic.json changed_slots.wall-decor"
+        },
+        "pendant": {
+          "typology": "N6 wood-slat drum, opal globe visible between the slats (FB98.1 exception)",
+          "replaces": "pendant-cj-pleated-pumpkin-lantern-40 (now exclusive to japandi, FB92.3)",
+          "position": "same hook and height: shade bottom 1.90, u 0.565-0.68, >= 0.063 above the art",
+          "envelope_cm": {
+            "d": 43,
+            "h": 28,
+            "within": "40-50 x 22-32"
+          },
+          "default": "pendant-cj-light-wood-slat-drum-43 Natural (CJYD286020701AZ) + E27 G95 matte opal globe sold as an accessory",
+          "wheel": [],
+          "status": "kept: FB106(2) 2026-12-17, the owner does not see a copy of Umage Clava; approved exception FB98.1, spend FB99 (Q86, and Q87 for the kitchen). The card's nordic score is still 5.0 (2026-10-11): sourcing records 8.5 (eye gate 5)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.nordic.json changed_slots.pendant"
+        },
+        "basket": {
+          "typology": "N1 wood-chip basket on the floor",
+          "replaces": "basket-cj-jute-rope-cylinder (shared 6/6)",
+          "envelope_cm": {
+            "d": [35, 38],
+            "h": [35, 42]
+          },
+          "default": "the N1 leads, only if size L reaches the envelope",
+          "status": "gap: the N1 chip-basket leads failed the eye gate; the jute basket stays as rendered (FB106(6) rule 1)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.nordic.json changed_slots.basket"
+        },
+        "candle-holders": {
+          "typology": "white matte ceramic dish or birch holder",
+          "replaces": "candle-holders-cj-travertine-pedestal (travertine is W2, warm modern)",
+          "status": "gap; the rendered travertine stays in the frame until a wheel round",
+          "registered": "FB114 2026-12-17: data/slots/proposed/living-room.nordic.json changed_slots.candle-holders"
+        }
+      }
     }
   },
   "base_layers": [
@@ -101,7 +434,163 @@
     { "id": "coffee-table", "kind": "fixed-product", "category": "storage-function", "name_he": "שולחן קפה (כמו בחדר)", "placement": "floor", "position": "מרכז (0.20, 1.72), ‏Y 1.37–2.07; בפריים u 0.512–0.762 (M0 1.1, היסטוריה; 1.2: m0_1_2)", "base_layer": "fixed-furniture", "as_shown": "סופר-אליפסה, משטח 3, ‏4 רגליים עגולות בקוטר 5 שנסוגות 12 מהקצה; אלון מלא בשמן טבעי #C8A27A, מט; 140×70, גובה 38 (Design Bible, 'רהיטים קבועים')", "frames": ["M0"], "variants": 1, "set_of": 1, "options": [ { "id": "as-shown", "placeholder": true, "product_id": null } ], "hotspot": { "visible": true, "provisional": true, "points": [ { "frame": "M0", "u": 0.615, "v": 0.88 } ], "points_1_1": [ { "frame": "M0", "u": 0.645, "v": 0.74 } ] }, "sales_note": "F3 (2026-10-10): נמכר כמוצר אחד, בלי וריאציות, דגם תואם מספק ישראלי; הרינדור לא משתנה. הנקודה על השפה הקדמית, בין הראנר לפמוטים", "zoom_frame": null,
       "m0_1_2": { "in_frame": true, "box": [0.442, 0.803, 0.776, 1.000], "note": "1.6: השפה האחורית של המשטח ב-v ‏0.776 (‏0.782 ב-clay; ב-1.5 נכתב 0.836, שגוי); u0 ‏0.458 ב-clay (פינה מעוגלת). הרגליים חתוכות בשוליים התחתונים. F3: חפיפה של 0.023 עם בסיס הספה (12.8% מהספה), מתקבלת כחריג של M0 (תוכנית הבית 1.2.2): אף הזזה עד 0.10 לא משנה אותה ביותר מכ-0.007" } },
     { "id": "armchair", "kind": "fixed-product", "category": "storage-function", "name_he": "כורסה (כמו בחדר)", "placement": "floor", "position": "1.6 (house plan 1.2.2): מרכז (−1.23, 2.73), מוטה 25° (היה (−1.27, 2.82)); בפריים [0.190, 0.387, 0.622, 0.905] (M0 1.1, היסטוריה; 1.2: m0_1_2)", "base_layer": "fixed-furniture", "as_shown": "כורסת טרקלין, מסגרת אלון גלויה בשמן #C8A27A, משענות יד שטוחות (6) שמסתיימות מעל הרגליים הקדמיות, כרית מושב וגב בבוקלה צמר באפור ערפל #D9D6D0; 72×78, גובה 70, מושב 40 (Design Bible, 'רהיטים קבועים')", "frames": ["M0"], "variants": 1, "set_of": 1, "options": [ { "id": "as-shown", "placeholder": true, "product_id": null } ], "hotspot": { "visible": true, "provisional": true, "points": [ { "frame": "M0", "u": 0.20, "v": 0.86 } ], "points_1_5": [ { "frame": "M0", "u": 0.17, "v": 0.87 } ], "points_1_1": [ { "frame": "M0", "u": 0.31, "v": 0.74 } ] }, "sales_note": "F3 (2026-10-10): נמכרת כמוצר אחד, בלי וריאציות, דגם תואם מספק ישראלי; הרינדור לא משתנה. הנקודה על כרית המושב", "zoom_frame": null,
-      "m0_1_2": { "in_frame": true, "box": [0.023, 0.315, 0.710, 1.000], "position_1_6": { "centre": [-1.23, 2.73], "rotation_deg": 25, "was": [-1.27, 2.82], "move_m": 0.098 }, "note": "1.6 (house plan 1.2.2): המרכז זז ל-(−1.23, 2.73), כדי שקצה משענת היד ועמוד הגב יהיו כ-0.02–0.025 בתוך השוליים השמאליים (ב-clay של סבב 5, במיקום הקודם: 0.010, והעמוד נחתך לאורכו); לבדיקה ב-clay. שכבת החזית החתוכה בשוליים התחתונים (F4); הגב לפחות 0.038 מתחת לקו האדן; הרגליים הקדמיות על השטיח. (1.5: ‏[0.050, 0.290, 0.720, 1.000], הערכה)" } }
+      "m0_1_2": { "in_frame": true, "box": [0.023, 0.315, 0.710, 1.000], "position_1_6": { "centre": [-1.23, 2.73], "rotation_deg": 25, "was": [-1.27, 2.82], "move_m": 0.098 }, "note": "1.6 (house plan 1.2.2): המרכז זז ל-(−1.23, 2.73), כדי שקצה משענת היד ועמוד הגב יהיו כ-0.02–0.025 בתוך השוליים השמאליים (ב-clay של סבב 5, במיקום הקודם: 0.010, והעמוד נחתך לאורכו); לבדיקה ב-clay. שכבת החזית החתוכה בשוליים התחתונים (F4); הגב לפחות 0.038 מתחת לקו האדן; הרגליים הקדמיות על השטיח. (1.5: ‏[0.050, 0.290, 0.720, 1.000], הערכה)" } },
+    {
+      "id": "hanging-planter",
+      "styles": ["boho"],
+      "category": "ceramics-tableware",
+      "name_he": "עציץ תלוי",
+      "placement": "ceiling",
+      "typology": "B7 terracotta or reactive-glaze pot d 15-20 on a leather strap",
+      "replaces": null,
+      "position": "by the double doors; ceiling hook; pot bottom >= 1.70; not over the light stripes",
+      "frames": ["M0-B"],
+      "status": "3 weak leads; gap",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/living-room.boho.json new_slots.hanging-planter"
+    },
+    {
+      "id": "accent-armchair",
+      "styles": ["boho"],
+      "category": "storage-function",
+      "name_he": "כורסת הדגשה",
+      "placement": "floor",
+      "typology": "B8 peacock / fan rattan chair",
+      "replaces": "the fixed armchair in M1-B",
+      "frames": ["M1-B"],
+      "status": "IL only; plan B if no supplier",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/living-room.boho.json new_slots.accent-armchair"
+    },
+    {
+      "id": "incense-holder",
+      "styles": ["japandi"],
+      "category": "ceramics-tableware",
+      "name_he": "מחזיק קטורת",
+      "placement": "surface",
+      "typology": "J11 iron or black clay incense holder 8-12",
+      "replaces": null,
+      "position": "on the sill shelf, beside the ikebana",
+      "frames": ["M1-J"],
+      "status": "gap",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/living-room.japandi.json new_slots.incense-holder"
+    },
+    {
+      "id": "wall-plates",
+      "styles": ["mediterranean"],
+      "category": "art-decor-toys",
+      "name_he": "צלחות קיר",
+      "placement": "wall",
+      "typology": "M2 hand-painted plates, set of 3 (FB100)",
+      "replaces": null,
+      "position": "right of the frame pair, 12 from its edge, towards the window niche: d 22 on top, two d 19 below with a 4 gap; cluster about 42 x 45, centre at the frames' centre height (Z 1.47); invisible spring hangers; soft 1-2 cm contact shadow in the 17:00 sun direction",
+      "envelope_cm": {
+        "plate_d": [19, 22],
+        "cluster": "<= 45 x 48"
+      },
+      "frames": ["M0-MED"],
+      "default": {
+        "set": "A, sold as one set of 3 (V7Q6) from two CJ listings; price by no_loss.py on the combination",
+        "top_d22": "1502881349227786240 Green (vid 1502881349374586880), d 21.6: sage-speckled clay, braided relief rim, matte (7.5 as part of the set)",
+        "bottom_left_d19": "2506280442591617300 7.6in (vid 2506280442591617500), d 19: leaf branches, orange flowers and brown pods on cream (7.0)",
+        "bottom_right_d19": "2506280442591617300, the same: a symmetric pair under the anchor"
+      },
+      "wheel": [
+        {
+          "set": "B",
+          "top_d22": "1502881349227786240 Brown (d 21.6, terracotta-brown)",
+          "bottom_d20": "1505490782109839360 8inch x2 (speckled clay with dark green branches; 7.0 as part of the set)"
+        }
+      ],
+      "rule": "no blue in this slot (13.4.4 keeps room for blue elsewhere)",
+      "status": "approved (FB106(3), 2026-12-17); no product card yet: sourcing writes one set card from the two listings",
+      "rejected": {
+        "A0FA5C69-D5F5-449D-84BF-F5ACB69AD918": "one photo only (the gate needs 2); returns to the wheel only if sourcing brings photos of the code",
+        "fb98 #3 (1656906695987175424)": "provence, goes to the country wall C",
+        "fb98 #5 mandala": "moroccan, boho",
+        "fb98 #6": "mushroom",
+        "fb98 #8": "blue, country wavy rim",
+        "fb98 #9 footed bowl": "C10, exclusive to country: not the mediterranean bowl slot either",
+        "fb98 #10": "strawberries"
+      },
+      "deviations": ["M2 says painted plates: in set A 2 of 3 are painted (recorded)", "13.4.1 caps the orange at S 58: in 2506280442591617300 it reads about S 75-85, under 10% of the plate and under 0.05% of the frame; accepted as a small accent, not graded down (fidelity). Owner approved the set FB106(3); qa-agent measures on the still"],
+      "render_notes": "the plates are 4 cm deep: spring hangers, faces to the camera, no deep inner shadow",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/living-room.mediterranean.json new_slots.wall-plates"
+    },
+    {
+      "id": "floor-amphora",
+      "styles": ["mediterranean"],
+      "category": "ceramics-tableware",
+      "name_he": "אמפורה רצפתית",
+      "placement": "floor",
+      "typology": "M1 floor amphora h 55-75",
+      "replaces": null,
+      "position": "the window corner; the fibre cap is not affected",
+      "frames": ["M0-MED"],
+      "status": "gap (IL potter or nursery, through the owner)",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/living-room.mediterranean.json new_slots.floor-amphora"
+    },
+    {
+      "id": "side-stool",
+      "styles": ["mediterranean"],
+      "category": "storage-function",
+      "name_he": "שרפרף צד",
+      "placement": "floor",
+      "typology": "M8 cork stool or side table d 35-40, h 40-45",
+      "replaces": null,
+      "position": "M1-MED: at the bench end",
+      "frames": ["M1-MED"],
+      "status": "gap",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/living-room.mediterranean.json new_slots.side-stool"
+    },
+    {
+      "id": "blanket-ladder",
+      "styles": ["modern-country"],
+      "category": "storage-function",
+      "name_he": "סולם שמיכות",
+      "placement": "floor",
+      "typology": "C3 blanket ladder, honey oak or milk paint",
+      "replaces": null,
+      "position": "M1-MC: leaning in the armchair corner; the throw on it is the existing product",
+      "envelope_cm": {
+        "w": [40, 45],
+        "h": [150, 170]
+      },
+      "frames": ["M1-MC"],
+      "status": "gap (CJ: US warehouse only; IL carpenter through the owner)",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/living-room.modern-country.json new_slots.blanket-ladder"
+    },
+    {
+      "id": "sculpture",
+      "styles": ["warm-modern"],
+      "category": "art-decor-toys",
+      "name_he": "פסל",
+      "placement": "surface",
+      "typology": "W1 abstract sculpture 20-35",
+      "replaces": null,
+      "position": "on the limestone bench by the window",
+      "status": "leads (AE)",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/living-room.warm-modern.json new_slots.sculpture"
+    },
+    {
+      "id": "table-lamp",
+      "styles": ["warm-modern"],
+      "category": "lighting",
+      "name_he": "מנורת שולחן",
+      "placement": "surface",
+      "typology": "W4 mushroom lamp, no Panthella / Atollo / Nessino",
+      "replaces": null,
+      "position": "the same bench, h <= 45; its light casts no shadow (ARC2)",
+      "status": "gap",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/living-room.warm-modern.json new_slots.table-lamp"
+    }
   ],
   "fillers": [
     { "id": "branches", "name_he": "ענפי אקליפטוס באגרטל", "slot": "vase", "sold": false },

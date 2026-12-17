@@ -3,7 +3,8 @@
   "house_room_id": "kitchen-dining",
   "views": ["D1", "D2"],
   "camera_point": "PD",
-  "version": "0.3.0",
+  "version": "0.4.0",
+  "update_0_4_0": "2026-12-17: FB114 (owner approved registering the proposed slots): the style proposals in data/slots/proposed/dining-room.*.json (and rooms.warm-modern.json) are merged; see by_style.rule_fb114. Was 0.3.0.",
   "update_0_3_0": "2026-11-24: house plan 1.3.9, owner decision AP3-KW (approval 3 for the kitchen-dining and the registration). Added by_style.warm-modern: D1 unchanged and D2 at yaw -86 [KD-15] (the Nordic D2 above stays -91), positions, z and frames as rendered and QA-passed in assets/renders/dining/warm-modern/stage1-2026-11-20/ (manifest.json; qa/reports/2026-11-20-kitchen-dining and 2026-11-24-kitchen-d2-stage), [KD-13] and [KD-17] (the frame 64 x 49 at Y 0.80-1.44, the moon jar at Y 1.735, the tableware and canisters in the widened niche, the tea towels a set of 2, mugs at Y 3.50-3.70), herb-pots not used, the empty slots, the walnut table, chairs and bench of plan B, the pendant wheel V1 / V3, the counting; and the warm-modern-only slots serving-boards and counter-vessel (placement surface for both). Not registered (not rendered): dining-rug, kitchen-runner, utensil-crock, step-stool (gaps), the AE mills, boards, bench pad and silk dome. Every Nordic value, slot and set_of unchanged. Reasons: docs/proposals/wm-registration-1-3-9-2026-11-24.md.",
   "approved": "Frames D1/D2, layout, lighting and slot list approved 2026-10-08 (verbatim: \"סבב 2 נראה מעולה\", on assets/blockout/house/framing/round2/all-round2.jpg) together with the density decision (verbatim: \"כתוב מינימום מוצרים..לדעתי כמה שיותר שהמעצב יחליט שזה לא גורע. ו3 וואריציות מתאימות לנורדי לכל מוצר\"). step-stool is a designer addition under that decision (not in the clay; first to go if busy). Rules: docs/design-bible/nordic.md 1.6 + docs/design-bible/nordic-dining.md 0.2; geometry: docs/house-plan.md/json 1.1. Replaces 0.1 (single frame D0, 12 slots). 0.2.1 (QA assets/qa/round2-binding-docs-qa.md): category per slot, rug z, tie-break rule, status field name. 0.2.2 (2026-10-13, QA round-2 consistency fixes, no design change): category on the fixed-product slots; density rule per user decision D1B (2026-10-11); open items closed by studio decisions marked resolved. 0.2.3 (2026-10-17, user decision AU5, docs/studio-rules.md ז 'מוצרים שנחסמו בגלל מידה'; review data/leads/final-2026-10-13/round5/designer-audit-5d.md): envelopes widened where size-blocked products work in the frame: kitchen-sconce (shade_d 14-24, projection <= 25, h 15-28), bowl (h 5-11, oval allowed with short side >= 15), tableware-set (dinner_d 23-28, side_d 17-22, bowl_d 12-16), canisters (h 18-24 / 14-20 / 11-16, d 8-15). Nordic keeps its own values in docs/design-bible/nordic-dining.md (top of the envelope in D2). No position, z or frame changed.",
   "notes": "Same structure as living-room.json, extended for two frames. Both frames share camera point PD, so ONE z-order serves both (same centre of projection). frames = the master frames in which the product is visible by design; density.not_counted lists the in-frame products that missed the (rejected) Bible 1.6 counting rule; the binding rule is Bible 1.7 S11 (D1). category = Bible 1.6 controlled vocabulary (textile, lighting, ceramics-tableware, storage-function, art-decor-toys). placement uses the product-card enum (floor, wall, window, surface, sofa, ceiling); placement_detail names the surface. z = layer order bottom to top; a product's shadow sits at z-1 unless has_shadow_layer is false. Tie-break: product layers that share a z never overlap by design (if they do, the one nearer the camera goes on top); shadow layers are multiply and order-independent; no product shares its z with a shadow layer. plan_m = position in house coordinates (docs/house-plan.json), Z from the floor. envelope_cm = maximum envelope per variant; the 3 variants stay within +-15%. hotspot and zoom_frame are set after the shell render. fillers = unsold contents (Bible 1.5), identical in all variants. set_of = each variant is a set of that many pieces. status_note marks what changed in this version.",
@@ -21,6 +22,7 @@
   },
   "by_style": {
     "rule": "by_style.<style>.slots.<slot> overrides only the fields it lists; everything else comes from the slot's base entry below. A slot whose base entry has \"styles\" exists only in those styles. 'frames' here are that style's frames; frames [] = empty in that style (TR3). Positions are the rendered, QA-passed ones (house plan 1.3.9, AP3-KW); 'rendered_default' is the default layer's product id in manifest.json, for tracing only.",
+    "rule_fb114": "FB114 (2026-12-17, owner): the proposals of FB91-FB108 (data/slots/proposed/) are registered here. A style's new slot is a base entry with \"styles\" (that style only); a changed typology is by_style.<style>.slots.<slot> with typology/replaces (the slot id stays: mixed wheels FB92/FB93); a slot a style removes has frames [] and variants 0 there. Where a field already had a value, the proposal's value sits beside it as fb114_<field>. Every approved base value is unchanged.",
     "warm-modern": {
       "source": "docs/house-plan.json 1.3.9 style_shells_1_3_1.warm-modern.kitchen-dining; docs/proposals/wm-kitchen-dining-render-2026-11-19.md 1.7, 3.2, 10.1-10.7, 10.9; assets/renders/dining/warm-modern/stage1-2026-11-20/manifest.json (z, frame membership, boxes in canvas pixels; retired layers kept for the record only), checks.json, README.md",
       "views": ["D1", "D2"],
@@ -35,7 +37,7 @@
       "slots": {
         "dining-pendant": {"position": "the hook (4.60, 1.65, 3.00), shade bottom at Z 1.50; V1 the flat ribbed silk pumpkin 50 x 19 on a 30 cm rod and a thin line, V3 the scalloped pleated bell 45; lit", "frames": ["D1"], "z": 80, "has_shadow_layer": true, "rendered_default": "pendant-cj-silk-ribbed-pumpkin-40-50cm-warm-light", "sample_slot": true, "note": "V1 has its own shadow layer at z 79 (in warm modern the base's 'no shadow layer' does not hold); the satin ring at the bottom, no chrome glint, the bulb unseen"},
         "table-runner": {"position": "along the table's axis, X 3.90-5.30; the caramel carrier of D1", "envelope_cm": {"w": [33, 40], "l": [135, 145], "t_mm_max": 3, "note": "[KD-13]: width up to 40 in warm modern"}, "frames": ["D1", "D2"], "z": 52, "rendered_default": "table-runner-aliexpress-french-linen-stonewash-40x140-caramel", "note": "D2 shows its end cut at the left edge (the rotation)"},
-        "centerpiece-vase": {"position": "on the runner under the pendant, (4.60, 1.65); olive sprigs (filler) to Z 1.20", "frames": ["D1"], "z": 56, "rendered_default": "nightstand-vase-cj-unglazed-white-amphora-26-type-c"},
+        "centerpiece-vase": {"position": "on the runner under the pendant, (4.60, 1.65); olive sprigs (filler) to Z 1.20", "frames": ["D1"], "z": 56, "rendered_default": "nightstand-vase-cj-unglazed-white-amphora-26-type-c", "typology": "W9 stone pedestal bowl d 25-30", "replaces": "the rendered centerpiece", "status": "gap", "registered": "FB114 2026-12-17: data/slots/proposed/rooms.warm-modern.json changes.kitchen-dining.centerpiece-vase"},
         "candle-holders": {"position": "on the runner left of the vase: (4.22, 1.61) and (4.34, 1.70); espresso in every variant", "frames": ["D1"], "z": 56, "rendered_default": "candle-holders-aliexpress-matte-black-iron-pillar-set2"},
         "curtains": {"position": "one panel by the south jamb, X 4.75-4.95, nominal stack 20-25; rendered partly open up to 70 wide (KD-L1 accepted: at most 5% of the glass covered); track recessed at 2.86, fabric top 2.82, sold length (at 270 the hem 12 above the floor)", "frames": ["D1"], "z": 10, "rendered_default": "curtains-aliexpress-linen-blend-s-fold-180502"},
         "floor-vase": {"position": "in the rounded SE corner's niche, (6.92, 0.24), on D1's corner line; dried eucalyptus (filler) to Z 1.40", "envelope_cm": {"h": [45, 65], "d": [25, 32], "note": "[KD-13]: height 45-65 in warm modern (temporary; the default is 45 x 28)"}, "frames": ["D1", "D2"], "z": 30, "rendered_default": "pool-cj-wabi-sabi-floor-vase-white", "note": "in D2 cut at the left edge (the rotation); counted in D2 where it is largest (QA)"},
@@ -64,6 +66,180 @@
       "wheel": {"slot": "dining-pendant", "frame": "D1", "options": [{"position": 1, "product": "pendant-cj-silk-ribbed-pumpkin-40-50cm-warm-light", "default": true}, {"position": 3, "product": "pendant-cj-scalloped-pleated-bell-45", "frame": "D1-V3.png"}], "retired": "V2 pendant-cj-silk-pumpkin-lantern-50cm-warm-light (KD-L3: the same shade as V1)", "pending": "the new V2, the AE silk dome 337877: not rendered until a CE declaration (the manager, 2026-11-24)", "source": "manifest.json sample_slot"},
       "density": {"rule": "F10 / V7Q6 for visibility; FB10 target 20 per room in the manager's card count", "room": {"sold_products": 23, "D1": 11, "D2": 12}, "v7q6": {"D1": 12, "D2": 9, "strict": "12 / 8 (KD-I5)"}, "coverage": {"D1": "10.75%", "D2": "7.8%"}, "source": "qa/reports/2026-11-24-kitchen-d2-stage 5"},
       "light_layers": {"z": 90, "blend": "screen", "active": {"D1": ["dining-pendant", "kitchen-sconce"], "D2": ["kitchen-sconce", "dining-pendant (its light projected from D1)"]}, "shell_constant": "the opal LED lines under the shelves and in the niche, identical in every variation", "lit_typologies": {"D1": ["ceiling", "wall", "cabinet"], "D2": ["wall", "cabinet"]}}
+    },
+    "boho": {
+      "slots": {
+        "framed-art": {
+          "typology": "B1 single woven basket d 40-50 leaning on the open shelf",
+          "replaces": "the leaning print",
+          "status": "candidates: the three discs from M0-B (wall-decor-cj-water-hyacinth-round-38, corn-husk-round-38, raffia-bohemian-763597)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.boho.json changed_slots.framed-art"
+        },
+        "floor-vase": {
+          "typology": "tall seagrass basket",
+          "replaces": "the amphora (mediterranean)",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.boho.json changed_slots.floor-vase"
+        },
+        "kitchen-runner": {
+          "typology": "flat-woven kilim runner (woven, not printed)",
+          "replaces": "placeholder",
+          "status": "placeholder 'soon'",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.boho.json changed_slots.kitchen-runner"
+        },
+        "tableware-set": {
+          "typology": "B12 tagine and rust-glaze terracotta",
+          "replaces": "the rendered tableware",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.boho.json changed_slots.tableware-set"
+        },
+        "cutting-boards": {
+          "typology": "B9 mango wood with bark edge",
+          "replaces": "the acacia boards",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.boho.json changed_slots.cutting-boards"
+        }
+      }
+    },
+    "japandi": {
+      "slots": {
+        "centerpiece-vase": {
+          "typology": "J1 ikebana suiban",
+          "replaces": "the rendered vase",
+          "status": "lead (AE)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.japandi.json changed_slots.centerpiece-vase"
+        },
+        "cutting-boards": {
+          "typology": "J8 charred wood",
+          "replaces": "the rendered boards",
+          "status": "3 weak leads",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.japandi.json changed_slots.cutting-boards"
+        },
+        "canisters": {
+          "typology": "black clay tea caddies",
+          "replaces": "the rendered canisters",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.japandi.json changed_slots.canisters"
+        }
+      }
+    },
+    "mediterranean": {
+      "slots": {
+        "framed-art": {
+          "typology": "M2 one painted plate leaning on the shelf, d 28-40",
+          "replaces": "the leaning print",
+          "status": "gap (no d 28+ in CJ, fb98)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.mediterranean.json changed_slots.framed-art"
+        },
+        "floor-vase": {
+          "typology": "M1 amphora (exclusive)",
+          "replaces": "the approved floor vase",
+          "status": "gap (IL)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.mediterranean.json changed_slots.floor-vase"
+        },
+        "table-runner": {
+          "typology": "M6 peshtemal / fouta runner",
+          "replaces": "the French linen runner (shared 4/6)",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.mediterranean.json changed_slots.table-runner"
+        },
+        "cutting-boards": {
+          "typology": "M4 olive wood with handle",
+          "replaces": "the approved boards",
+          "status": "gap (IL)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.mediterranean.json changed_slots.cutting-boards"
+        },
+        "open-shelf-ceramics": {
+          "typology": "M10 unglazed clay water jug",
+          "replaces": "the approved shelf ceramics",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.mediterranean.json changed_slots.open-shelf-ceramics"
+        },
+        "dining-pendant": {
+          "typology": "M3 wicker bell; default d 50 (inside the 45-55 dining envelope, no exception)",
+          "replaces": "the approved dining pendant",
+          "default": "2609110955101603300 50 x 25 (the dense woven straw dome-bell of the living room, in 50)",
+          "product_page_sizes": ["50 x 25, default", "D-40 Warm 40 x 19"],
+          "status": "no product card for the dome yet (sourcing; the 50 needs its own freight row before it is sold); the nest has a card",
+          "wheel": ["2411131016551618000 the wild-straw nest, d 40 / d 50 (card dining-pendant-cj-wild-grass-shade-40, being written by sourcing)"],
+          "decision": "FB106(1) 2026-12-17 (owner, 'גם וגם'): replaces FB103(3), which was decided on the wrong description ('bell')",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.mediterranean.json changed_slots.dining-pendant"
+        },
+        "placemats": {
+          "typology": "M5 esparto placemats",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.mediterranean.json new_slots.placemats"
+        }
+      }
+    },
+    "modern-country": {
+      "slots": {
+        "framed-art": {
+          "typology": "C4 plate rack with 2-3 cream plates",
+          "replaces": "the print leaning on the shelf (30-35 x 40-45)",
+          "envelope_cm": {
+            "w_max": 45
+          },
+          "status": "gap (rack); the plates can come from the C1 set",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.modern-country.json changed_slots.framed-art"
+        },
+        "utensil-crock": {
+          "typology": "C11 stoneware crock, cream",
+          "replaces": "the rendered crock",
+          "envelope_cm": {
+            "d": [18, 25],
+            "h": [25, 45]
+          },
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.modern-country.json changed_slots.utensil-crock"
+        },
+        "centerpiece-vase": {
+          "typology": "C10 cake stand",
+          "replaces": "the rendered vase",
+          "envelope_cm": {
+            "d": [22, 28]
+          },
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.modern-country.json changed_slots.centerpiece-vase"
+        },
+        "canisters": {
+          "typology": "stoneware crocks",
+          "replaces": "the rendered canisters",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.modern-country.json changed_slots.canisters"
+        }
+      }
+    },
+    "nordic": {
+      "slots": {
+        "kitchen-runner": {
+          "typology": "N4 rag-rug runner (trasmatta)",
+          "replaces": "the rendered cotton runner",
+          "envelope_cm": {
+            "w": 70,
+            "l": [200, 240]
+          },
+          "spec": "cotton rag weave, tone-on-tone stripes, oat #E6DCCB with a charcoal #3A3A3A stripe",
+          "status": "gap (all CJ woven rugs checked; AE after OAuth, or IL)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.nordic.json changed_slots.kitchen-runner"
+        },
+        "canisters": {
+          "typology": "N2 bentwood birch boxes, set of 3",
+          "replaces": "the rendered canisters",
+          "envelope_cm": {
+            "h": [10, 25]
+          },
+          "status": "gap (not searched)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.nordic.json changed_slots.canisters"
+        },
+        "bench-pad": {
+          "typology": "N5 wool felt",
+          "replaces": "the rendered linen pad",
+          "spec": "100% wool felt, fog grey #D9D6D0",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.nordic.json changed_slots.bench-pad"
+        }
+      }
     }
   },
   "base_layers": [
@@ -102,7 +278,90 @@
     { "id": "dining-chairs", "kind": "fixed-product", "category": "storage-function", "name_he": "כיסאות אוכל (זוג, כמו בחדר)", "placement": "floor", "position": "שניים בצד החלון: (4.10, 0.90) ו-(4.90, 0.90), פונים ל-+Y", "plan_m": { "centers": [[4.10, 0.90], [4.90, 0.90]], "z": [0.0, 0.76] }, "base_layer": "fixed-chairs", "as_shown": "משענת קשת רכה על שני עמודים, מושב אלון שטוח בלי ריפוד; לא העתק (לא Wishbone/CH24, לא Windsor מחורט, לא Cesca); אלון בשמן #C8A27A; מושב 45, גב 76 (nordic-dining.md, סעיף 4)", "frames": ["D1"], "variants": 1, "set_of": 2, "options": [ { "id": "as-shown", "placeholder": true, "product_id": null } ], "hotspot": { "visible": true, "provisional": true, "points": [ { "frame": "D1", "u": 0.075, "v": 0.615 } ] }, "sales_note": "F3 (2026-10-10): נמכרים כזוג (P1: אפשר גם יחידה), בלי וריאציות, דגם תואם מספק ישראלי; הרינדור לא משתנה. הנקודה על גב הכיסא הקרוב לחלון; הכיסא השני מוסתר ברובו מאחורי השולחן", "zoom_frame": null },
     { "id": "dining-bench", "kind": "fixed-product", "category": "storage-function", "name_he": "ספסל אוכל (כמו בחדר)", "placement": "floor", "position": "X 3.90–5.30, ‏Y 2.30–2.65, בצד המצלמה; החזית של D1, חתוך בשוליים השמאליים של D2", "plan_m": { "x": [3.90, 5.30], "y": [2.30, 2.65], "z": [0.0, 0.45] }, "base_layer": "fixed-bench", "as_shown": "ספסל אלון בלי גב, רגליים עגולות, אלון בשמן #C8A27A; 140×35×45 (nordic-dining.md, סעיף 4). הכרית שעליו היא עמדת bench-pad ונמכרת בנפרד", "frames": ["D1", "D2"], "variants": 1, "set_of": 1, "options": [ { "id": "as-shown", "placeholder": true, "product_id": null } ], "hotspot": { "visible": true, "provisional": true, "points": [ { "frame": "D1", "u": 0.58, "v": 0.84 }, { "frame": "D2", "u": 0.135, "v": 0.89 } ] }, "sales_note": "F3 (2026-10-10): נמכר כמוצר אחד, בלי וריאציות, דגם תואם מספק ישראלי; הרינדור לא משתנה. הנקודות על רגל הקצה, לא על הכרית (bench-pad)", "zoom_frame": null },
     { "id": "serving-boards", "styles": ["warm-modern"], "category": "storage-function", "name_he": "קרשי הגשה מאחורי הקרש", "placement": "surface", "placement_detail": "counter, leaning on the backsplash behind cutting-boards", "position": "זוג האגוז הכהה (B המשוט עם הידית, ו-F המעוגל עם החור) נשען על החיפוי מאחורי 280363, בגבהים מדורגים, משמאל לכיריים; כהה בכוונה (הכלל 'קרשים בגוון אגוז כהה' חל רק על cutting-boards)", "plan_m": { "x": [7.14, 7.25], "y": [1.85, 2.13], "z_note": "standing on the counter top; the zone is cutting-boards' base zone, the boards behind 280363" }, "envelope_cm": { "h": [[37, 42], [32, 38]], "w": [17, 20], "note": "B 39 x 18.5 (rendered about 41 x 17.9 after x0.78), F 34 x 19.5 (rendered top width short, KD-L6 in the backlog)" }, "frames": ["D1", "D2"], "z": 15, "variants": 3, "rendered_default": "cutting-boards-cj-black-walnut-paddle-pair-39-34-b-spliced-39x18-f-34x19", "status_1_1_0": "1.3.9 ([KD-17], 10.9.2 #5): new in warm modern; 48% of its alpha visible behind 280363 (V7Q6 borderline, KD-I5); counted in D2", "hotspot": null, "zoom_frame": null },
-    { "id": "counter-vessel", "styles": ["warm-modern"], "category": "ceramics-tableware", "name_he": "כלי עם ענפים בקצה המשטח", "placement": "surface", "placement_detail": "counter end, by the tall unit", "position": "בפינה שבין קצה המדף הימני לצד הארון הגבוה, ב-(6.95, 3.88) כמו שרונדר (לא (7.00, 4.00) של 10.9: שם הוא התנגש במעמד הנייר); ענפי אשור מיובשים (מילוי) עד Z ‏2.00, נוטים ימינה; ב-D1 חצי כלי בשוליים הימניים, הטלה מכוונת (הכרעת המנהל)", "plan_m": { "center": [6.95, 3.88], "z": [0.94, 2.00], "z_note": "on the 4 cm stone top (the backsplash starts at Z 0.94, [KD-8]); the branches' top 2.00" }, "envelope_cm": { "h": [28, 32], "d": [15, 18], "note": "the jar 30 x 17.4 rendered (the SKU 28 x 16, x1.07 / x1.09, QA passed)" }, "frames": ["D1", "D2"], "z": 18, "variants": 3, "fillers": ["beech-branches"], "rendered_default": "vase-cj-white-textured-jar-medium-bottle", "status_1_1_0": "1.3.9 ([KD-17], 10.9.2 #4): new in warm modern; the branches u 0.565-0.638 in D2, never over the mugs or the niche", "hotspot": null, "zoom_frame": null }
+    { "id": "counter-vessel", "styles": ["warm-modern"], "category": "ceramics-tableware", "name_he": "כלי עם ענפים בקצה המשטח", "placement": "surface", "placement_detail": "counter end, by the tall unit", "position": "בפינה שבין קצה המדף הימני לצד הארון הגבוה, ב-(6.95, 3.88) כמו שרונדר (לא (7.00, 4.00) של 10.9: שם הוא התנגש במעמד הנייר); ענפי אשור מיובשים (מילוי) עד Z ‏2.00, נוטים ימינה; ב-D1 חצי כלי בשוליים הימניים, הטלה מכוונת (הכרעת המנהל)", "plan_m": { "center": [6.95, 3.88], "z": [0.94, 2.00], "z_note": "on the 4 cm stone top (the backsplash starts at Z 0.94, [KD-8]); the branches' top 2.00" }, "envelope_cm": { "h": [28, 32], "d": [15, 18], "note": "the jar 30 x 17.4 rendered (the SKU 28 x 16, x1.07 / x1.09, QA passed)" }, "frames": ["D1", "D2"], "z": 18, "variants": 3, "fillers": ["beech-branches"], "rendered_default": "vase-cj-white-textured-jar-medium-bottle", "status_1_1_0": "1.3.9 ([KD-17], 10.9.2 #4): new in warm modern; the branches u 0.565-0.638 in D2, never over the mugs or the niche", "hotspot": null, "zoom_frame": null },
+    {
+      "id": "placemats",
+      "styles": ["boho", "mediterranean"],
+      "category": "textile",
+      "name_he": "פלייסמטים",
+      "placement": "surface",
+      "typology": "B10 round rattan placemats d 35-38, set of 4 or 6",
+      "replaces": null,
+      "frames": ["D1-B"],
+      "status": "lead: water-hyacinth discs 3256810021286111 (d 30-38), waits for AE",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.boho.json new_slots.placemats"
+    },
+    {
+      "id": "kettle",
+      "styles": ["japandi"],
+      "category": "ceramics-tableware",
+      "name_he": "קומקום",
+      "placement": "surface",
+      "typology": "J7 cast-iron tetsubin with trivet",
+      "replaces": null,
+      "position": "on the counter, away from the hob",
+      "frames": ["D2-J"],
+      "status": "leads in enamel only",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.japandi.json new_slots.kettle"
+    },
+    {
+      "id": "noren",
+      "styles": ["japandi"],
+      "category": "textile",
+      "name_he": "נורן (וילון פתח)",
+      "placement": "wall",
+      "typology": "J6 split doorway curtain, plain linen",
+      "replaces": null,
+      "position": "the kitchen opening; check in clay that it is seen in D1 and hides no product",
+      "frames": ["D1-J"],
+      "status": "lead AE 3256811438841763 (~7)",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.japandi.json new_slots.noren"
+    },
+    {
+      "id": "cazuela-set",
+      "styles": ["mediterranean"],
+      "category": "ceramics-tableware",
+      "name_he": "סט קערות קסואלה",
+      "placement": "surface",
+      "typology": "M9 terracotta cazuela set of 3",
+      "replaces": null,
+      "status": "gap (IL)",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.mediterranean.json new_slots.cazuela-set"
+    },
+    {
+      "id": "bread-bin",
+      "styles": ["modern-country"],
+      "category": "storage-function",
+      "name_he": "קופסת לחם",
+      "placement": "surface",
+      "typology": "painted wood or stoneware bread bin on the counter",
+      "replaces": null,
+      "frames": ["D2-MC"],
+      "status": "gap",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.modern-country.json new_slots.bread-bin"
+    },
+    {
+      "id": "seat-pads",
+      "styles": ["nordic"],
+      "category": "textile",
+      "name_he": "כריות ישיבה לכיסאות",
+      "placement": "surface",
+      "typology": "N5 round wool felt seat pads, set of 4",
+      "replaces": null,
+      "was": "filler",
+      "envelope_cm": {
+        "d": 35
+      },
+      "frames": ["D1-N"],
+      "status": "gap",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/dining-room.nordic.json new_slots.seat-pads"
+    }
   ],
   "removed_in_0_2": [
     { "id": "seat-pads", "why": "chair seats are hidden behind the table in D1; replaced by bench-pad and dining-rug" },

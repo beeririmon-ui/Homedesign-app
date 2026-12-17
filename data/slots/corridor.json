@@ -2,7 +2,8 @@
   "room": "corridor",
   "house_room_id": "corridor",
   "views": ["C0"],
-  "version": "1.1.0",
+  "version": "1.2.0",
+  "update_1_2_0": "2026-12-17: FB114 (owner approved registering the proposed slots): the style proposals in data/slots/proposed/corridor.*.json (and rooms.warm-modern.json) are merged; see by_style.rule_fb114. Was 1.1.0.",
   "update_1_1_0": "2026-11-24: house plan 1.3.9, owner decision AP3-KW (registration), with ENT20 (the hall and the corridor are one station, 'הכניסה'). Added by_style.warm-modern: the corridor's warm-modern frame is HC (from the hall's point HX, yaw 180), which passed QA empty; every corridor slot is a gap at 1.3.9 (no product rendered), picture-lights not used in warm modern. Not registered (not rendered): the gallery-art move to Y 10.4-12.0, the gallery-stool move, the ceiling-lights envelope Z 2.30-2.70 of the paper lantern. No new slot; every Nordic value unchanged. Reasons: docs/proposals/wm-registration-1-3-9-2026-11-24.md.",
   "approved": "Frame C0 (C-B: roof-light slot, gallery Y 14.0-15.6, oak portal) with the S11/S12 additions approved 2026-10-08 (verbatim: \"סבב 2 נראה מעולה\", on assets/blockout/house/framing/round2/all-round2.jpg, tile C-B-lit), with the density decision (verbatim: \"כתוב מינימום מוצרים..לדעתי כמה שיותר שהמעצב יחליט שזה לא גורע. ו3 וואריציות מתאימות לנורדי לכל מוצר\"). Designer addition under that decision, not in the clay: gallery-stool (runner narrowed to 60 so that it clears the stool; approved 2026-10-09: docs/studio-rules.md ג.0). The optional picture-ledge of plan 1.0 is dropped. Rules: docs/design-bible/nordic.md 1.6 (rooms: corridor); geometry: docs/house-plan.md/json 1.1 (6.4). 1.0.1 (2026-10-13, QA round-2 consistency fixes, no design change; assets/qa/round2-binding-docs-qa.md): category per slot (Q8), tie-break rule (Q10), electrician install on the ceiling and picture lights (Q14), bridge notes (Q18); density rule per user decision D1B (2026-10-11). 1.0.2 (2026-10-17, user decision AU5, docs/studio-rules.md ז 'מוצרים שנחסמו בגלל מידה'; review data/leads/final-2026-10-13/round5/designer-audit-5d.md): gallery-art h_each 40-50 (was 45-50), so a series of three 40 x 40 squares counts; no other change.",
   "notes": "Structure as living-room.json. category = Bible controlled vocabulary (textile, lighting, ceramics-tableware, storage-function, art-decor-toys). placement uses the product-card enum. z = layer order bottom to top; shadow at z-1 unless has_shadow_layer is false. Tie-break: product layers that share a z never overlap by design (if they do, the one nearer the camera goes on top); shadow layers are multiply and order-independent; no product shares its z with a shadow layer. plan_m in house coordinates, Z from the floor. envelope_cm = max envelope per variant; 3 variants within +-15%. frames = master frames where the product is visible by design. The hall and living products seen at the end of the enfilade are neighbouring-room products (rendered with their defaults, U9), not counted here. hotspot and zoom_frame after the shell render.",
@@ -19,6 +20,7 @@
   },
   "by_style": {
     "rule": "by_style.<style>.slots.<slot> overrides only the fields it lists; everything else comes from the slot's base entry below. 'frames' here are that style's frames; frames [] = no frame yet in that style.",
+    "rule_fb114": "FB114 (2026-12-17, owner): the proposals of FB91-FB108 (data/slots/proposed/) are registered here. A style's new slot is a base entry with \"styles\" (that style only); a changed typology is by_style.<style>.slots.<slot> with typology/replaces (the slot id stays: mixed wheels FB92/FB93); a slot a style removes has frames [] and variants 0 there. Where a field already had a value, the proposal's value sits beside it as fb114_<field>. Every approved base value is unchanged.",
     "warm-modern": {
       "source": "docs/house-plan.json 1.3.9 style_shells_1_3_1.warm-modern.entrance (cameras.HC, corridor); docs/proposals/wm-house-20-2026-11-19.md 5 and 8.3; assets/renders/hall/warm-modern/hall-2026-11-18/ (hc.png, hc-lock.json); qa/reports/2026-11-18-arrival-v2",
       "station": "ENT20: 'הכניסה' = data/slots/hall.json and this file, one station, target 14-16 sold products",
@@ -37,6 +39,55 @@
       },
       "density": {"rule": "ENT20 (with hall.json)", "rendered_sold": 0, "note": "HC passed QA empty by design; the full version is 4 products, 6 with a gallery of three artists (house-20 5.4)"},
       "light_layers": {"active": {"HC": []}, "note": "the roof slot only; no lamp lit in HC"}
+    },
+    "japandi": {
+      "slots": {
+        "gallery-art": {
+          "typology": "J3 three narrow scrolls 30 x 90",
+          "replaces": "the three ink prints (gallery-art-*, 40 x 50)",
+          "envelope_cm": {
+            "each": "30 x 90",
+            "count": 3
+          },
+          "default": "1711671651236061184 plant series (7.0), three designs, only after its own eye gate; otherwise three blank linen scrolls 30 x 90 on walnut rods + three studio ink prints (FB106(4))",
+          "status": "conditional: visual gate",
+          "registered": "FB114 2026-12-17: data/slots/proposed/corridor.japandi.json changed_slots.gallery-art"
+        }
+      }
+    },
+    "modern-country": {
+      "slots": {
+        "runner-rug": {
+          "typology": "braided wool runner (exclusive to country)",
+          "replaces": "placeholder flat weave with an umber stripe",
+          "envelope_cm": {
+            "w": 80,
+            "l": 250
+          },
+          "status": "placeholder 'soon'",
+          "registered": "FB114 2026-12-17: data/slots/proposed/corridor.modern-country.json changed_slots.runner-rug"
+        }
+      }
+    },
+    "nordic": {
+      "slots": {
+        "runner-rug": {
+          "typology": "N4 rag-rug runner, 60 wide",
+          "replaces": "placeholder flat weave",
+          "envelope_cm": {
+            "w": 60,
+            "l": [200, 250]
+          },
+          "status": "placeholder 'soon' in the N4 language",
+          "registered": "FB114 2026-12-17: data/slots/proposed/corridor.nordic.json changed_slots.runner-rug"
+        },
+        "ceiling-lights": {
+          "typology": "N6 wood drum close-to-ceiling pair, or a linen drum pair",
+          "replaces": "ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair and ceiling-lights-cj-silk-pumpkin-lantern-30 (japandi, FB92.3)",
+          "status": "gap; the corridor has no other lit fitting, so C0-N waits for it or for the owner point in the brief",
+          "registered": "FB114 2026-12-17: data/slots/proposed/corridor.nordic.json changed_slots.ceiling-lights"
+        }
+      }
     }
   },
   "base_layers": [

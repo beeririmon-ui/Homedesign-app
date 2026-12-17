@@ -2,7 +2,8 @@
   "room": "master",
   "house_room_id": "master",
   "views": ["MB0"],
-  "version": "1.1.0",
+  "version": "1.2.0",
+  "update_1_2_0": "2026-12-17: FB114 (owner approved registering the proposed slots): the style proposals in data/slots/proposed/master.*.json (and rooms.warm-modern.json) are merged; see by_style.rule_fb114. Was 1.1.0.",
   "update_1_1_0": "2026-11-24: house plan 1.3.9, owner decision AP3-KW (registration of the approved warm-modern rooms; the master bedroom's approval 3 incl. MB1 is AP3-HOUSE2, 2026-11-19). Added by_style.warm-modern (frames MB0 and MB1, the MB1 camera, positions, z and frames as rendered and QA-passed in assets/renders/master/warm-modern/stage1-2026-11-17/ and mb1-2026-11-19/, the throw wheel, the counting) and the warm-modern-only slots wall-shelf (fixed, not sold), framed-art-2, shelf-vase-left, shelf-vase-right, magazine-holder, bench (fixed, not sold), bench-throw and bench-basket, with the filler magazines. Placement of the new slots: wall-shelf wall, framed-art-2 wall, shelf-vase-left / -right surface, magazine-holder floor, bench floor, bench-throw surface, bench-basket floor. Not registered (not rendered): pouf (MB1, 13.8 'pending'), sill-plant (gap 2). Every Nordic value, slot and set_of unchanged. Reasons: docs/proposals/wm-registration-1-3-9-2026-11-24.md.",
   "approved": "Frame MB0 (MB-A: frontal bed wall, bed at X -0.70, wainscot G-M4) with the S11/S12 additions (floor-lamp, nightstand-tray) approved 2026-10-08 (verbatim: \"סבב 2 נראה מעולה\", on assets/blockout/house/framing/round2/all-round2.jpg, tile MB-A-lit), with the density decision (verbatim: \"כתוב מינימום מוצרים..לדעתי כמה שיותר שהמעצב יחליט שזה לא גורע. ו3 וואריציות מתאימות לנורדי לכל מוצר\"). Designer additions under that decision, not in the clay: bedside-carafe, sill-vase, trinket-dish (they make each nightstand a group of 3; approved 2026-10-09: docs/studio-rules.md ג.0). Rules: docs/design-bible/nordic.md 1.6 (rooms: master); geometry: docs/house-plan.md/json 1.1 (6.7). Full route (U11). 1.0.1 (2026-10-13, QA round-2 consistency fixes, no design change; assets/qa/round2-binding-docs-qa.md): category per slot (Q8), floor-lamp z 34 -> 36 off the fixed-furniture-shadow z and tie-break rule (Q10), electrician install on the pendant (Q14), bridge note (Q18); density rule per user decision D1B (2026-10-11). 1.0.2 (2026-10-17, user decision AU5, docs/studio-rules.md ז 'מוצרים שנחסמו בגלל מידה'; review data/leads/final-2026-10-13/round5/designer-audit-5d.md): bedside-sconces w 12-24, h 15-26 (was 12-18 / 15-22); projection unchanged. Nordic keeps its Bible values.",
   "notes": "Structure as living-room.json. category = Bible controlled vocabulary (textile, lighting, ceramics-tableware, storage-function, art-decor-toys); fixed-product furniture is storage-function. placement uses the product-card enum; placement_detail names the surface. z = layer order bottom to top; shadow at z-1 unless has_shadow_layer is false. Tie-break: product layers that share a z never overlap by design (if they do, the one nearer the camera goes on top); shadow layers are multiply and order-independent; no product shares its z with a shadow layer. plan_m in house coordinates, Z from the floor. envelope_cm = max envelope per variant; 3 variants within +-15%. frames = master frames where the product is visible by design; seen_in = transit only. hotspot and zoom_frame after the shell render. fillers = unsold contents (Bible 1.5).",
@@ -19,6 +20,7 @@
   },
   "by_style": {
     "rule": "by_style.<style>.slots.<slot> overrides only the fields it lists; everything else comes from the slot's base entry below. A slot whose base entry has \"styles\" exists only in those styles. 'frames' here are that style's frames; frames [] = no frame in that style (catalog only). Positions are the rendered, QA-passed ones (house plan 1.3.9, AP3-KW); 'rendered_default' is the product id of the default layer in the frame's layers/manifest.json, for tracing only (the selection is not set here).",
+    "rule_fb114": "FB114 (2026-12-17, owner): the proposals of FB91-FB108 (data/slots/proposed/) are registered here. A style's new slot is a base entry with \"styles\" (that style only); a changed typology is by_style.<style>.slots.<slot> with typology/replaces (the slot id stays: mixed wheels FB92/FB93); a slot a style removes has frames [] and variants 0 there. Where a field already had a value, the proposal's value sits beside it as fb114_<field>. Every approved base value is unchanged.",
     "warm-modern": {
       "source": "docs/house-plan.json 1.3.9 style_shells_1_3_1.warm-modern.master; docs/proposals/wm-master-bedroom-render-2026-11-17.md 1-2, 12.2-12.9, 13.2-13.11; docs/proposals/wm-house-20-2026-11-19.md 1.2-1.3; renders assets/renders/master/warm-modern/stage1-2026-11-17/ (MB0) and mb1-2026-11-19/ (MB1), each layers/manifest.json (z, frame membership, boxes in canvas pixels); MB1 positions as built in assets/blockout/house/framing_wm_master_mb1.py at the places the passed MB0 render has them",
       "views": ["MB0", "MB1"],
@@ -35,7 +37,7 @@
       },
       "slots": {
         "curtains": {"position": "the house curtain family: one stack by the east (bed-side) jamb, seen in MB0 against the left nightstand (gathered to 0.820, edge 0.0207 clear of the nightstand, M5) and in MB1; track recessed at 2.86, fabric top 2.82; sold length: at 270 the hem 12 above the floor (WM-C3)", "frames": ["MB0", "MB1"], "z": 10, "rendered_default": "curtains-aliexpress-linen-blend-s-fold-180502"},
-        "framed-art": {"position": "print A, the tall one: stands in the shelf's groove leaning on the bed wall, left of the bed axis; 6 cm from B", "plan_m": {"x": [-1.244, -0.695], "y": [17.70, 17.73], "z": [1.50, 2.243]}, "envelope_cm": {"w": 54, "h": 74, "frame_depth": [2, 3], "note": "50 x 70 portrait print in a walnut float frame 54 x 74 (PR1: sold unframed); the frame top <= Z 2.28 keeps v >= 0.03 in MB0 (13.6)"}, "frames": ["MB0", "MB1"], "z": 12, "rendered_default": "framed-art-aliexpress-japandi-bare-branch-70x100-776445-50x70-walnut-float", "rights": "776445: usage rights unclear; x1 room exposure only, no close-up or zoom frame (FB10 instruction)"},
+        "framed-art": {"position": "print A, the tall one: stands in the shelf's groove leaning on the bed wall, left of the bed axis; 6 cm from B", "plan_m": {"x": [-1.244, -0.695], "y": [17.70, 17.73], "z": [1.50, 2.243]}, "envelope_cm": {"w": 54, "h": 74, "frame_depth": [2, 3], "note": "50 x 70 portrait print in a walnut float frame 54 x 74 (PR1: sold unframed); the frame top <= Z 2.28 keeps v >= 0.03 in MB0 (13.6)"}, "frames": ["MB0", "MB1"], "z": 12, "rendered_default": "framed-art-aliexpress-japandi-bare-branch-70x100-776445-50x70-walnut-float", "rights": "776445: usage rights unclear; x1 room exposure only, no close-up or zoom frame (FB10 instruction)", "typology": "W5 relief art", "replaces": "the rendered prints (stay in the wheel)", "status": "the M0-W relief SKU in another size", "registered": "FB114 2026-12-17: data/slots/proposed/rooms.warm-modern.json changes.master.framed-art"},
         "bedside-sconces": {"position": "plates at (-1.875, 17.66, 1.34) and (0.475, 17.66, 1.34), on the plaster ([MB-1]: no wainscot, the height stays); both lit", "frames": ["MB0", "MB1"], "z": 14, "rendered_default": "wall-sconce-cj-travertine-cone-walnut"},
         "sill-vase": {"position": "on the 4 cm limestone sill slab by the east jamb, (-2.45, 18.30); base on the slab top (Z about 0.79); nothing else on the sill", "plan_m": {"center": [-2.45, 18.30], "z": [0.79, 1.20]}, "frames": ["MB0", "MB1"], "z": 16, "rendered_default": "sill-vase-cj-cream-fluted-column-25", "note": "rebuilt to the SKU silhouette (M3, round 9)"},
         "planter": {"position": "the right corner, 2 cm off the bed wall: pot centre (1.45, 17.88), cut by the right edge of MB0, whole in MB1; ficus 'Audrey' (filler) crown centre (1.38, 17.98), Z 0.95-1.75, its left leaves behind the lamp shade", "plan_m": {"center": [1.45, 17.88], "z": [0.0, 1.75]}, "envelope_cm": {"pot_d": 42, "pot_h": 35.5, "plant_top_max": 175, "note": "[MB-15] pot height 34-45; the default is the living pot (temporary repeat, sourcing row 4)"}, "frames": ["MB0", "MB1"], "z": 30, "rendered_default": "planter-cj-cement-ribbed-belly-beige-large-ficus-audrey", "note": "registered at the rendered place (the MB1 clay's (1.45, 17.88), not 13.2's proposed (1.60, 17.92)); 13.11: the pot lightened to R5 (dL* -8.06 against the plaster), the crown's C* x0.80"},
@@ -53,12 +55,191 @@
         "basket": {"frames": [], "note": "no frame in warm modern (3.4): catalog only (D3, FR-B); the basket under the MB1 bench is the separate slot bench-basket"},
         "pendant": {"frames": [], "note": "no frame in warm modern (above MB1, out of MB0): catalog only (D3)"},
         "bed": {"sold": false, "as_shown": "the walnut bed of plan B (style_shells_1_3_1.warm-modern.master.fixed.bed): solid walnut headboard 180 x 115, recessed plinth, flush base", "frames": ["MB0", "MB1"], "hotspot": {"visible": false, "points": []}, "note": "fixed, not sold, no dot, not counted until a real bed passes WG1"},
-        "nightstands": {"sold": false, "as_shown": "the walnut pair of plan B (style_shells ... master.fixed.nightstands): 45 x 40 x 55, two drawers, finger recesses", "frames": ["MB0", "MB1"], "hotspot": {"visible": false, "points": []}, "note": "fixed, not sold, no dot, not counted"}
+        "nightstands": {"sold": false, "as_shown": "the walnut pair of plan B (style_shells ... master.fixed.nightstands): 45 x 40 x 55, two drawers, finger recesses", "frames": ["MB0", "MB1"], "hotspot": {"visible": false, "points": []}, "note": "fixed, not sold, no dot, not counted"},
+        "bench-throw": {
+          "typology": "W3 boucle",
+          "replaces": "the rendered throw",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/rooms.warm-modern.json changes.master.bench-throw"
+        }
       },
       "not_in_warm_modern_frames": ["basket", "pendant"],
       "wheel": {"slot": "throw", "frame": "MB0 (MB1 shows the default)", "options": [{"position": 1, "product": "sofa-cover-cj-cotton-muslin-fringe-pecan-150x200", "default": true}, {"position": 2, "product": "sofa-cover-cj-cotton-muslin-fringe-flax-brown-150x200", "frame": "mb0-variant-throw-flax.png"}, {"position": 3, "product": "sofa-cover-cj-cotton-muslin-fringe-clay-150x200", "frame": "mb0-variant-throw-clay.png"}], "alpha": "identical to the default's", "source": "stage1-2026-11-17/layers/manifest.json variants"},
       "density": {"rule": "F10 / V7Q6 for visibility; FB10 target 20 per room in the manager's card count (one card = one product, once per room where it is largest; house-20 0א, 6.6a.1)", "room": {"sold_products": 22, "v7q6": 19, "source": "qa/reports/2026-11-19-master-mb1"}, "MB0": {"sold_in_frame": 19, "v7q6": 15, "source": "qa/reports/2026-11-18-master-fb10"}, "MB1_new_to_room": ["rug", "bench-throw", "bench-basket"], "not_counted": ["wall-shelf (fixed)", "bench (fixed)", "bed and nightstands (fixed, plan B)"]},
       "light_layers": {"z": 90, "blend": "screen", "active": {"MB0": ["bedside-sconces", "floor-lamp"], "MB1": ["bedside-sconces", "floor-lamp"]}, "lit_typologies": {"MB0": ["wall", "floor"], "MB1": ["wall", "floor"]}, "note": "MB1 has two light files (p2-right: the east sconce and the lamp; p3-wall: the west sconce); the pendant has no frame"}
+    },
+    "boho": {
+      "slots": {
+        "framed-art": {
+          "typology": "B6 tufted or woven wall hanging on a wood rod, inside the terracotta arch",
+          "replaces": "the pair of prints (110-120 x 55-65)",
+          "envelope_cm": {
+            "w": [60, 100],
+            "h": [60, 90]
+          },
+          "note": "the frame's one macrame-like piece; no macrame runner in this frame",
+          "status": "gap (all leads macrame)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.boho.json changed_slots.framed-art"
+        },
+        "floor-lamp": {
+          "typology": "rattan",
+          "replaces": "the approved floor lamp",
+          "status": "gap",
+          "note_2026_12_17": "keeps the base place (0.95, 18.25) and base_d_max 30: the pouf's clearances are measured against it",
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.boho.json changed_slots.floor-lamp"
+        },
+        "rug": {
+          "typology": "the 'coming soon' Berber or kilim placeholder, 200 x 300 (data/selections/master.boho.json rug)",
+          "plan_m": {
+            "x": [-2.2, 0.8],
+            "y": [18.9, 20.9],
+            "z": [0.0, 0.012]
+          },
+          "why": "design round 2 (2026-12-17): the boho rug is 200 deep, not the base 220: the front edge stays at Y 20.90 and the back edge comes to 18.90, which gives the moved pouf 34.5 cm of floor behind the rug instead of a tangent at 18.70",
+          "status": "proposed with the pouf",
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.boho.json changed_slots.rug"
+        }
+      }
+    },
+    "japandi": {
+      "slots": {
+        "framed-art": {
+          "typology": "J3 scroll 40x60 over the bed (FB103(2), owner 2026-12-17)",
+          "replaces": "the approved print",
+          "default": "a blank natural linen hanging scroll 40 x 60 on walnut rods (no card yet; sourcing: 'blank linen scroll walnut rod 40x60') + the studio's ink print (FB78), a design different from the hall, corridor, work room and M0-J",
+          "position": "centred on the axis on the headboard band, Z 1.10-1.70, hidden hook, walnut rods, the lower rod free of the wall (1-2)",
+          "envelope_cm": {
+            "w": 40,
+            "h": 60
+          },
+          "status": "decided FB103(2) + FB106(4) 2026-12-17 (owner); no card for the blank scroll yet",
+          "wheel": "more studio ink designs in code; CJ 1711671651236061184 (Plant Series 40x60) only after its own eye gate (rods walnut, ink, no letter, no Fuji, no cherry blossom)",
+          "print_art": {
+            "job": "print-art",
+            "registry": "slot framed-art + condition PR1: registry.is_print() -> executor 'code', 0 credits"
+          },
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.japandi.json changed_slots.framed-art"
+        },
+        "floor-lamp": {
+          "typology": "J2 andon (floor or table on the nightstand)",
+          "replaces": "the approved lamp",
+          "status": "gap (no non-Akari andon with CE)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.japandi.json changed_slots.floor-lamp"
+        },
+        "bench-throw": {
+          "typology": "J5 zabuton on the bench end",
+          "replaces": "the approved throw",
+          "status": "leads (AE)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.japandi.json changed_slots.bench-throw"
+        }
+      }
+    },
+    "mediterranean": {
+      "slots": {
+        "framed-art": {
+          "typology": "M2 one painted plate over the plaster shelf, d 28-40",
+          "replaces": "the pair of prints",
+          "status": "gap; until found the approved print stays (FB93: the plate is the default, the print an option)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.mediterranean.json changed_slots.framed-art"
+        },
+        "floor-lamp": {
+          "typology": "M11 limewashed ceramic lamp base with a linen shade (or on the nightstand as bedside)",
+          "replaces": "the approved lamp",
+          "status": "one AE lead, waits for the API",
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.mediterranean.json changed_slots.floor-lamp"
+        },
+        "bedside-sconces": {
+          "typology": "M7 iron arm with linen, or woven",
+          "replaces": "travertine (if chosen)",
+          "status": "check the approved pick against W2",
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.mediterranean.json changed_slots.bedside-sconces"
+        },
+        "bench-throw": {
+          "typology": "M6 peshtemal",
+          "replaces": "the approved throw",
+          "status": "lead (AE)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.mediterranean.json changed_slots.bench-throw"
+        }
+      }
+    },
+    "modern-country": {
+      "slots": {
+        "nightstand-vase": {
+          "typology": "C2 small milk jug",
+          "replaces": "nightstand-vase-cj-unglazed-white-amphora-26 (amphora family is mediterranean)",
+          "envelope_cm": {
+            "h": [20, 28],
+            "d": [10, 15]
+          },
+          "position": "unchanged: on the tray, back (-1.95, 17.80); about half the nightstand height",
+          "default": "2602251352141629400 relief jug (size to confirm) or 2602190754471608600 White 28 x 15",
+          "status": "conditional: visual gate and size",
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.modern-country.json changed_slots.nightstand-vase"
+        },
+        "floor-lamp": {
+          "typology": "C6 empire pleated shade on an antique brass stem",
+          "replaces": "floor-lamp-aliexpress-pleated-walnut-37x158-062736 (the warm-modern lamp)",
+          "envelope_cm": {
+            "shade_d": [35, 45],
+            "h": [150, 165]
+          },
+          "status": "gap (gap sheet 12-04 11: 'full gap'); owner point in the brief",
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.modern-country.json changed_slots.floor-lamp"
+        },
+        "bench-basket": {
+          "typology": "C7 willow basket",
+          "replaces": "basket-cj-jute-rope-cylinder Large (shared 6/6)",
+          "envelope_cm": {
+            "d": [33, 40],
+            "h": [35, 42]
+          },
+          "default": "basket-aliexpress-plant-basket-handles-wicker-464380 L already sits in the room; a second wicker basket of another weave",
+          "status": "gap",
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.modern-country.json changed_slots.bench-basket"
+        },
+        "curtains": {
+          "typology": "linen curtains (country default)",
+          "replaces": "curtains-aliexpress-linen-blend-s-fold-180502 (default in nordic and warm modern)",
+          "default": "curtains-aliexpress-natural-linen-curtains-84-784378 (7.5, already in the country work room)",
+          "status": "price to confirm (yes* in the 12-04 sheet)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.modern-country.json changed_slots.curtains"
+        }
+      }
+    },
+    "nordic": {
+      "slots": {
+        "basket": {
+          "typology": "N1 wood-chip basket",
+          "replaces": "basket-cj-cotton-rope-white (MB1)",
+          "envelope_cm": {
+            "d": [35, 42],
+            "h": [35, 45]
+          },
+          "default": "1375325419217227776 (size to confirm) or 1373172854669053952 Khaki-L",
+          "status": "conditional: visual gate and size",
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.nordic.json changed_slots.basket"
+        },
+        "bench-basket": {
+          "typology": "N1 wood-chip basket, small",
+          "replaces": "basket-cj-two-tone-rope-jute-white-30",
+          "envelope_cm": {
+            "d": [28, 32],
+            "h": [28, 32]
+          },
+          "default": "FC22024B-379E-4E08-9064-D0FFEAC6FB4F Big (size to confirm)",
+          "status": "conditional",
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.nordic.json changed_slots.bench-basket"
+        },
+        "candle-holders": {
+          "typology": "white matte ceramic dish holders (pillar)",
+          "replaces": "candle-holders-cj-travertine-pedestal (W2)",
+          "envelope_cm": {
+            "h": [1, 12]
+          },
+          "status": "gap; owner point BIB-FB91 (b)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/master.nordic.json changed_slots.candle-holders"
+        }
+      }
     }
   },
   "base_layers": [
@@ -94,7 +275,119 @@
     { "id": "magazine-holder", "styles": ["warm-modern"], "category": "storage-function", "name_he": "מחזיק עיתונים בפינה הימנית", "placement": "floor", "position": "הרצפה בפינה הימנית, הצד הארוך מול המצלמה, מסובב כך שהקצה השמאלי פונה אל המיטה (ציר 72°); מסתיר את קצה בסיס המנורה ואת תחתית העציץ; פינת הציפה מסתירה פחות מ-15% ממנו. ב-MB0 חוצה את השוליים הימניים ב-24.5 פיקסלים (13.11 5ב: לא הוזז)", "plan_m": { "center": [1.04, 18.50], "z": [0.0, 0.275], "axis_deg": 72 }, "envelope_cm": { "w": [30, 40], "d": [17, 22], "h": [25, 40] }, "frames": ["MB0", "MB1"], "z": 38, "variants": 3, "fillers": ["magazines"], "rendered_default": "magazine-holder-cj-gunmetal-leather-strap-orange", "status_1_1_0": "1.3.9 ([MB-16]): new in warm modern; the caramel carrier in every combination; registered at the rendered place (the MB1 clay's (1.04, 18.50)); a temporary repeat of the living default", "hotspot": null, "zoom_frame": null },
     { "id": "bench", "kind": "fixed-product", "styles": ["warm-modern"], "category": "storage-function", "name_he": "ספסל לרגלי המיטה (כמו בחדר)", "placement": "floor", "position": "לרגלי המיטה, 10 ס\"מ ממנה, על השטיח: ספסל הסטודיו מאגוז 130×40×45, לוח מושב בעובי 5 על שתי דפנות מלאות, פתוח ביניהן; רק ב-MB1 (בתוך הפלייט)", "plan_m": { "x": [-1.35, -0.05], "y": [19.76, 20.16], "z": [0.0, 0.45] }, "frames": ["MB1"], "variants": 1, "options": [ { "id": "as-shown", "placeholder": true, "product_id": null } ], "hotspot": { "visible": false, "points": [] }, "status_1_1_0": "1.3.9 (house-20 1.3, the manager's 6.6a.6): plan B, fixed and not sold, no dot; a matching bench with real-unit photos (WG1) is sourcing row 1 and takes the dot without a re-render", "zoom_frame": null },
     { "id": "bench-throw", "styles": ["warm-modern"], "category": "textile", "name_he": "שמיכה על הספסל", "placement": "surface", "placement_detail": "bench seat", "position": "מקופלת לרבע לאורך על החצי השמאלי של הספסל, וקצה אחד יורד 15–20 ס\"מ מעבר לשפה הקדמית", "plan_m": { "x": [-1.30, -0.75], "y": [19.80, 20.16], "z": [0.45, 0.47], "drop_m": 0.18 }, "envelope_cm": { "folded_w": [50, 60], "folded_d": [34, 40] }, "frames": ["MB1"], "z": 60, "variants": 3, "rendered_default": "throw-cj-waffle-blanket-200x230-beige", "status_1_1_0": "1.3.9 (house-20 1.2): new in warm modern; not in the throw wheel, so no duplicate", "hotspot": null, "zoom_frame": null },
-    { "id": "bench-basket", "styles": ["warm-modern"], "category": "storage-function", "name_he": "סל מתחת לספסל", "placement": "floor", "position": "מתחת לחצי הימני של הספסל, על השטיח", "plan_m": { "center": [-0.40, 19.96], "z": [0.0, 0.30] }, "envelope_cm": { "d": [28, 32], "h": [28, 32] }, "frames": ["MB1"], "z": 62, "variants": 3, "rendered_default": "basket-cj-two-tone-rope-jute-white-30", "status_1_1_0": "1.3.9 (house-20 1.2): new in warm modern", "hotspot": null, "zoom_frame": null }
+    { "id": "bench-basket", "styles": ["warm-modern"], "category": "storage-function", "name_he": "סל מתחת לספסל", "placement": "floor", "position": "מתחת לחצי הימני של הספסל, על השטיח", "plan_m": { "center": [-0.40, 19.96], "z": [0.0, 0.30] }, "envelope_cm": { "d": [28, 32], "h": [28, 32] }, "frames": ["MB1"], "z": 62, "variants": 3, "rendered_default": "basket-cj-two-tone-rope-jute-white-30", "status_1_1_0": "1.3.9 (house-20 1.2): new in warm modern", "hotspot": null, "zoom_frame": null },
+    {
+      "id": "pouf",
+      "styles": ["boho"],
+      "category": "storage-function",
+      "name_he": "פוף עור",
+      "placement": "floor",
+      "typology": "B2 leather pouf instead of the basket",
+      "replaces": "basket",
+      "sheet_name": "basket (slot id renamed to pouf 2026-12-17 in data/selections/master.boho.json)",
+      "default": "pouf-cj-moroccan-oiled-leather-cognac-45",
+      "status": "conditional (the living pouf card, genuine leather in writing). Geometry proposed 2026-12-17 (design round FB105, docs/proposals/design-round-2026-12-17.md 1); data/slots/master.json is NOT changed: this enters the base only with the boho registration (sheet section 10)",
+      "position": "design round 2 (2026-12-17), MOVED from (1.30, 19.15): the old place projects the base below the MB1 frame (common.project: v 1.04-1.17). New place: the right bedside, on the boards, tucked in front of the right nightstand between the bed and the reading lamp, so the pouf, the lamp and the magazine rack read as one reading nook. Clear: 3.5 cm from the bed frame (X 0.20; the duvet's side drop may just touch it), 4.5 cm in front of the nightstand drawers (Y 18.06), 12 cm from the lamp base (r 0.15 at (0.95, 18.25)), >= 18 cm from the rack (1.04, 18.50), 34.5 cm behind the rug's back edge (Y 18.90, see changed_slots.rug). This is the only free floor deep enough for MB1 (base v <= 0.95 needs the pouf front at d >= 2.34, i.e. Y <= about 18.4 on this side); the reading corner itself is taken by the lamp, the rack and the plant",
+      "position_was": "the reading corner (1.30, 19.15), in front of the magazine holder: base out of MB1 (design-round-apply 2026-12-17 9.2)",
+      "plan_m": {
+        "center": [0.46, 18.33],
+        "z": [0.0, 0.35]
+      },
+      "envelope_cm": {
+        "d": [45, 50],
+        "h": [33, 38],
+        "note": "Bible boho B2: d 45-50 x 35; the card is d 45 (r 0.225 used for the clearances; the registry box uses r 0.25)"
+      },
+      "frames": ["MB1-B"],
+      "seen_in": ["MB0-B (partly: behind the bed's right side; drawn as the room has it, not counted)"],
+      "z": 64,
+      "shadow_z": 63,
+      "frame_est": {
+        "MB1-B": {
+          "box_registry": [0.567, 0.714, 0.664, 0.884],
+          "physical": {
+            "u": [0.59, 0.69],
+            "v_top": [0.67, 0.72],
+            "v_base_front": 0.863
+          },
+          "share_of_frame_pct": 2.3,
+          "method": "scripts/render/common.py project() with cameras.MB1 (1.60, 21.20, 1.05), yaw 33.7, u0 0.50, v0 0.418; centre d 3.02, u 0.642"
+        },
+        "MB0-B": {
+          "box_registry": [0.704, 0.881, 0.739, 0.964],
+          "physical": {
+            "u": [0.73, 0.84],
+            "v_base_front": 0.959
+          },
+          "note": "cameras.MB0 (-0.70, 21.05, 1.05) yaw 0: the rays to the pouf cross X 0.20 inside the bed footprint below the mattress top, so the bed's right side hides its left part; visible right part about u 0.78-0.84, its right edge 0.018 from the lamp base (0.857): measure in the clay"
+        }
+      },
+      "occludes": {
+        "magazine-holder": "none (the rack is at u 0.77 in MB1, right of the pouf)",
+        "floor-lamp": "none in MB1: pouf right edge u 0.692, lamp base left edge u 0.724 (gap 0.032)",
+        "nightstand": "the lower front of the right nightstand (fixed, not sold) in MB1, v 0.71-0.82; the carafe on top stays clear (its base v about 0.62)"
+      },
+      "light": "the 16:00 sun from the west window (left in MB1): the pouf sits in the bed's shade, a soft contact shadow on the boards toward +X; the reading lamp, lit, gives the top a warm satin highlight on its left; no specular on the oiled leather",
+      "placement_detail": "seam line level, the top's stitched panel toward the camera in MB1 (rotated about 34 deg so it faces MB1); no tilt; nothing on it",
+      "clay_checks": ["MB1-B: pouf whole, base front v <= 0.95 and u <= 0.95 (estimate 0.863 / 0.69)", "MB1-B: >= 0.02 in u between the pouf and the lamp base (estimate 0.032)", "MB1-B: the rug's back edge (Y 18.90) >= 0.02 in v below the pouf base front (estimate 0.911 against 0.863)", "MB0-B: whatever shows of the pouf right of the bed is drawn; if its right edge comes within 0.02 of the lamp base, slide the pouf 4 cm toward the bed (X 0.42)", "not touching the nightstand front in plan (>= 3 cm)"],
+      "hotspot_est": {
+        "frame": "MB1-B",
+        "u": 0.642,
+        "v": 0.79
+      },
+      "brief_fix": "design round 2 (2026-12-17): the brief row 'pouf' in briefs/scene-boho-master-2026-12-17.md must now read 'ליד המיטה מימין, (0.46, 18.33), מול השידה הימנית, בין המיטה למנורת הקריאה, על הלוחות ומאחורי השטיח' (the manager or render prep; this round did not edit briefs)",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/master.boho.json changed_slots.pouf"
+    },
+    {
+      "id": "blanket-ladder",
+      "styles": ["modern-country"],
+      "category": "storage-function",
+      "name_he": "סולם שמיכות",
+      "placement": "floor",
+      "typology": "C3 blanket ladder, honey oak",
+      "replaces": null,
+      "position": "MB1: leaning on the wall beside the bench end, about (-1.55, 20.05); the throw folded over a rung (the throw card)",
+      "envelope_cm": {
+        "w": [40, 45],
+        "h": [150, 170]
+      },
+      "frames": ["MB1-MC"],
+      "status": "gap (IL carpenter through the owner)",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/master.modern-country.json new_slots.blanket-ladder"
+    },
+    {
+      "id": "wall-pegs",
+      "styles": ["nordic"],
+      "category": "storage-function",
+      "name_he": "קולבי עץ לקיר",
+      "placement": "wall",
+      "typology": "N7 round oak or ash pegs, set of 3",
+      "replaces": null,
+      "position": "MB1: the wall beside the reading corner, Z 1.55-1.65, empty pegs (nothing that is not a product hangs on them)",
+      "envelope_cm": {
+        "head_d": [4, 6],
+        "set": 3
+      },
+      "frames": ["MB1-N"],
+      "default": "3256801712626120 beech (AE, waits for the API)",
+      "status": "lead only; not drawn until a closed card (FB43)",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/master.nordic.json new_slots.wall-pegs"
+    },
+    {
+      "id": "bedside-lamp",
+      "styles": ["warm-modern"],
+      "category": "lighting",
+      "name_he": "מנורת לילה",
+      "placement": "surface",
+      "typology": "W4 mushroom lamp on the nightstands, wheel only (the sconces are approved)",
+      "replaces": null,
+      "status": "gap",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/rooms.warm-modern.json changes.master.bedside-lamp"
+    }
   ],
   "fillers": [
     { "id": "stems", "name_he": "גבעולים באגרטל השידה", "slot": "nightstand-vase", "sold": false, "spec": "2-3 stems, sage or oat range, top <= Z 1.00" },

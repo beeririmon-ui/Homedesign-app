@@ -2,7 +2,8 @@
   "room": "kids",
   "house_room_id": ["boy", "girl"],
   "views": ["K-boy", "K-girl"],
-  "version": "1.1.0",
+  "version": "1.2.0",
+  "update_1_2_0": "2026-12-17: FB114 (owner approved registering the proposed slots): the style proposals in data/slots/proposed/kids.*.json (and rooms.warm-modern.json) are merged; see by_style.rule_fb114. Was 1.1.0.",
   "update_1_1_0": "2026-11-25: house plan 1.3.9a, owner decision AP3-KIDS (approval 3 for the boy's and the girl's rooms, warm modern, stage one, and their registration as in 1.3.9 / AP3-KW). Added by_style.warm-modern (frames K-boy and K-girl, cameras unchanged; positions, frame boxes, z and frames as rendered and QA-passed in assets/renders/boy/warm-modern/stage1-2026-11-24/ and assets/renders/girl/warm-modern/stage1-2026-11-24/; the throw wheel V1-V3 in both rooms; the counting; the plan-B walnut bed, desk and chair, not sold) and six warm-modern-only slots: pen-cup and bookends (the split of desk-organizer, rendered), pillowcase (the split of bedding, rendered), and the planned, NOT rendered floor-cushion, night-light and under-desk-bin (frames [], planned_frames), with the fillers pen-cup-pencils and bookend-books. The base slots wall-sconce, rug, skateboard, doll and doll-pram are planned and NOT rendered in warm modern (frames [] there); desk-organizer is not used in warm modern. The proposal's working name 'desk-bin' is registered as under-desk-bin, the name its sourced cards already carry. Placement of the new slots: pen-cup surface, bookends surface, pillowcase surface, floor-cushion floor, night-light surface, under-desk-bin floor. Every Nordic value, slot and set_of unchanged. Reasons: docs/proposals/wm-registration-1-3-9-kids-2026-11-25.md.",
   "approved":"Frames K-boy and K-girl (K2: single bed in the window corner, desk + chair, bookshelf, ceiling + wall light, sage / clay-pink colour block) with their slots approved 2026-10-08 (verbatim: \"סבב 2 נראה מעולה\", on assets/blockout/house/framing/round2/all-round2.jpg, tiles K2-boy and K2-girl), with the density decision (verbatim: \"כתוב מינימום מוצרים..לדעתי כמה שיותר שהמעצב יחליט שזה לא גורע. ו3 וואריציות מתאימות לנורדי לכל מוצר\"). 1.0 includes the clay fixes of the toy basket, doll pram, desk chair and prints (designer nudges, house-plan frame_fixes_1_1_x). Rules: docs/design-bible/nordic.md 1.6 (rooms: kids, incl. the girl palette exception and the toy safety gate); geometry: docs/house-plan.md/json 1.1 (6.6). 1.0.1 (2026-10-13, QA round-2 consistency fixes, no design change; assets/qa/round2-binding-docs-qa.md): category per slot (Q8), tie-break rule (Q10), electrician install on the pendant (Q14), OEKO-TEX on the kids' textiles (Q15); density rule per user decision D1B (2026-10-11). 1.0.2 (2026-10-13, QA re-check N7): bed and desk safety worded per docs/studio-rules.md ג.0 (a standard and a test report from the supplier before sale). 1.0.3 (2026-10-17, user decision R5C1, docs/studio-rules.md ז): bookshelf length 40-80 (was 80), shelves of 40-50 two per row; no other change. 1.0.4 (2026-10-17, user decision AU5, docs/studio-rules.md ז 'מוצרים שנחסמו בגלל מידה', with the owner's approval of a range instead of a single value for the kids' bookshelf and rug; review data/leads/final-2026-10-13/round5/designer-audit-5d.md): bookshelf per tier 45-84, one ledge or two side by side, each ledge 40-80 per R5C1; rug w 120-160, l 170-220 (was 140 x 200 exactly).",
   "notes": "One file for both rooms: identical shell, furniture, camera and slot positions; the girl room is the boy room shifted exactly +3.63 in Y. plan_m is given for the boy room (girl: add 3.63 to every Y). Slots with 'rooms' exist in one room only. category = Bible controlled vocabulary (textile, lighting, ceramics-tableware, storage-function, art-decor-toys); fixed-product furniture is storage-function. placement uses the product-card enum; placement_detail names the surface. z = layer order bottom to top; shadow at z-1 unless has_shadow_layer is false. Tie-break: product layers that share a z never overlap by design (if they do, the one nearer the camera goes on top; toy-cars and doll share z 46 but never share a room); shadow layers are multiply and order-independent; no product shares its z with a shadow layer. envelope_cm = max envelope per variant; 3 variants within +-15%. frames = master frames where the product is visible by design. Every toy and kid product passes the safety gate (Bible 1.6) before rating. hotspot and zoom_frame after the shell render.",
@@ -25,6 +26,7 @@
   },
   "by_style": {
     "rule": "by_style.<style>.slots.<slot> overrides only the fields it lists; everything else comes from the slot's base entry below. A slot whose base entry has \"styles\" exists only in those styles. 'frames' here are that style's frames; frames [] = no frame in that style yet (catalog only, or a planned slot not rendered yet: see 'status' and 'planned_frames'). plan_m in the boy's house coordinates (girl: add girl_offset_y to every Y). 'box' = [u0, u1, v0, v1] of the default layer's alpha in the 16:9 frame, from bbox_px in the room's manifest.json (canvas 2720 x 1530, frame_box [77.49, 43.43, 2642.51, 1486.57]), the same in both rooms unless 'box_girl' is given; 'planned_box' = the designer's projection for a slot not rendered yet. Positions are the rendered, QA-passed ones (house plan 1.3.9a, AP3-KIDS); 'rendered_default' (and 'rendered_default_girl') is the product id of the default layer in the manifest, for tracing only (the selection is not set here).",
+    "rule_fb114": "FB114 (2026-12-17, owner): the proposals of FB91-FB108 (data/slots/proposed/) are registered here. A style's new slot is a base entry with \"styles\" (that style only); a changed typology is by_style.<style>.slots.<slot> with typology/replaces (the slot id stays: mixed wheels FB92/FB93); a slot a style removes has frames [] and variants 0 there. Where a field already had a value, the proposal's value sits beside it as fb114_<field>. Every approved base value is unchanged.",
     "warm-modern": {
       "source": "docs/house-plan.json 1.3.9a style_shells_1_3_1.warm-modern.kids; docs/proposals/wm-kids-rooms-render-2026-11-19.md א.1-א.3.2, ב.1-ב.4, ג.3 and ch. ד (over א-ג); clay assets/blockout/house/framing/wm-kids-2026-11-24/ (selfcheck.json); renders assets/renders/boy/warm-modern/stage1-2026-11-24/ and assets/renders/girl/warm-modern/stage1-2026-11-24/ (manifest.json: z, frame membership, bbox_px); qa/reports/2026-11-24-kids-stage1 (both rooms passed after re-check 2)",
       "views": ["K-boy", "K-girl"],
@@ -81,6 +83,68 @@
       },
       "light_layers": {"z": 90, "blend": "screen", "active": {"K-boy": ["pendant"], "K-girl": ["pendant"]}, "lit_typologies": {"K-boy": ["ceiling"], "K-girl": ["ceiling"]}, "file": "light/PB3-window-lamps.png in each room (the girl's is the boy's: the same lamp in the same place)", "planned": "wall-sconce lit when rendered (gap ג1); night-light off in the tour"},
       "fillers": {"childrens-books": "on the shelf: 3 on the upper ledge, 4 on the lower, no text", "pen-cup-pencils": "in pen-cup (the base 'pencils' belong to desk-organizer, not used here)", "bookend-books": "4 between the bookends, no text", "football": "the boy's basket", "knitted-balls": "the girl's basket", "pillow-inserts": "in the cushion pair"}
+    },
+    "japandi": {
+      "slots": {
+        "floor-cushion": {
+          "typology": "J5 zabuton",
+          "replaces": "the generic floor cushion (kids.json style slot)",
+          "envelope_cm": {
+            "w": 55,
+            "d": 59
+          },
+          "position": "on the rug in front of the bed",
+          "status": "leads (AE 32753825478, 32763549018)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/kids.japandi.json changed_slots.floor-cushion"
+        }
+      }
+    },
+    "modern-country": {
+      "slots": {
+        "toy-basket": {
+          "typology": "C7 wicker or willow basket",
+          "replaces": "toy-basket-cj-jute-rope-cylinder Large (shared 6/6)",
+          "envelope_cm": {
+            "d": [33, 40],
+            "h": [30, 40]
+          },
+          "position": "unchanged, cut by the bottom edge",
+          "status": "gap; fallback: the jute basket stays as a documented exception until found",
+          "registered": "FB114 2026-12-17: data/slots/proposed/kids.modern-country.json changed_slots.toy-basket"
+        }
+      }
+    },
+    "nordic": {
+      "slots": {
+        "toy-basket": {
+          "typology": "N1 wood-chip basket (the room's one signature)",
+          "replaces": {
+            "boy": "toy-basket-cj-jute-rope-cylinder",
+            "girl": "toy-basket-cj-cotton-rope-white"
+          },
+          "envelope_cm": {
+            "d": [33, 40],
+            "h": [30, 40]
+          },
+          "position": "unchanged: on the rug (-0.62, 11.58) / girl +3.63 in Y, cut by the bottom edge",
+          "default": {
+            "boy": "1375325419217227776 (size L to confirm)",
+            "girl": "1373172854669053952 Khaki-L"
+          },
+          "status": "conditional: visual gate and size; if it fails, the boy keeps the jute basket as a documented exception and the girl keeps the white cotton rope",
+          "registered": "FB114 2026-12-17: data/slots/proposed/kids.nordic.json changed_slots.toy-basket"
+        },
+        "pendant": {
+          "typology": "small linen drum or N6 wood drum, d <= 30, bottom diffuser",
+          "replaces": "pendant-cj-silk-pumpkin-lantern-30 (pumpkin-lantern family, now exclusive to japandi, FB92.3)",
+          "envelope_cm": {
+            "d_max": 30,
+            "h_max": 22
+          },
+          "status": "gap; owner point in the brief (keep the silk lantern as a kids-only exception, or leave the slot for the gap)",
+          "registered": "FB114 2026-12-17: data/slots/proposed/kids.nordic.json changed_slots.pendant"
+        }
+      }
     }
   },
   "base_layers": [
@@ -113,7 +177,21 @@
     { "id": "pillowcase", "styles": ["warm-modern"], "category": "textile", "name_he": "ציפיות לכריות השינה (זוג)", "placement": "surface", "placement_detail": "bed head", "position": "שתי כריות בראש המיטה: כרית עומדת צמודה ללוח הראש, חוצה את קו האדן בבירור, ולפניה כרית שוכבת. ילד: זוג המעטפות מפשתן על הכרית העומדת (השוכבת בציפית של סט הפסים, ב-bedding). ילדה: זוג הסלסול על שתי הכריות, והעומדת נשענת לכיוון הפינה כמו שצוירה (QA: נקראת טבעית)", "plan_m": { "standing": { "x": [-2.24, -2.14], "y": [10.47, 11.21], "z": [0.42, 0.92] }, "lying": { "x": [-2.22, -1.80], "y": [10.55, 11.15], "z": [0.42, 0.58] } }, "envelope_cm": { "w": 48, "l": 74 }, "frames": ["K-boy", "K-girl"], "box": [0.144, 0.300, 0.442, 0.635], "box_girl": [0.143, 0.366, 0.440, 0.639], "z": 51, "variants": 3, "set_of": 2, "safety": "OEKO-TEX Standard 100 preferred", "rendered_default": { "boy": "pillowcases-cj-pure-linen-envelope-pair-48x74-rain-and-dew-hemp", "girl": "pillowcases-cj-washed-linen-double-ruffle-48x74-primary-color" }, "card": "data/products/master/pillowcases/ (shared cards)", "status_1_1_0": "1.3.9a (AP3-KIDS): new in warm modern (the split of bedding), rendered and QA-passed; the girl's layer is wider than the pillows (K-L1, low)", "hotspot": null, "zoom_frame": null },
     { "id": "floor-cushion", "styles": ["warm-modern"], "category": "textile", "name_he": "פוף / כרית רצפה", "placement": "floor", "position": "על הרצפה משמאל לסל, מרכז (‎−1.35, 11.70), כ-0.04 משמאל לסל בפריים; תלוי כ-10 ס\"מ מעבר לקצה השטיח; בשכבת החזית, לפני הנפילה של הציפה. לא רונדר", "plan_m": { "center": [-1.35, 11.70], "z": [0.0, 0.35] }, "envelope_cm": { "d": [45, 55], "h": [20, 35] }, "frames": [], "planned_frames": ["K-boy", "K-girl"], "planned_box": [0.08, 0.22, 0.80, 0.96], "z": 66, "variants": 3, "colour": { "boy": "caramel-cognac #A0663A (+-), corduroy, boucle or leather: the boy's third caramel carrier", "girl": "bone or oat, boucle or heavy linen (not pink, not caramel: both carriers are full)" }, "safety": "OEKO-TEX Standard 100 preferred; a removable cover with a hidden zip", "status_1_1_0": "1.3.9a: planned, NOT rendered (gaps ג6 boy / ג15 girl, ד.6). IKEA SANDARED beige 45 (6.0) only as a marked alternative, nearer the girl's colour. At render: >= 0.02 from the girl's rendered basket (its left edge u 0.240); the layer over the bedding's front fall", "hotspot": null, "zoom_frame": null },
     { "id": "night-light", "styles": ["warm-modern"], "category": "lighting", "name_he": "מנורת לילה", "placement": "surface", "placement_detail": "bookshelf, lower ledge", "position": "על המדף התחתון, מימין לספרים, X ‎−0.62…‎−0.50, Z 1.25–1.40; כבויה בסיור. לא רונדרה", "plan_m": { "x": [-0.62, -0.50], "y": [10.26, 10.35], "z": [1.25, 1.40] }, "envelope_cm": { "h_max": 15, "base_fits": "the ledge, 8-12 deep with a 3-5 lip" }, "frames": [], "planned_frames": ["K-boy", "K-girl"], "planned_box": [0.530, 0.545, 0.29, 0.35], "z": 16, "variants": 3, "has_light_layer": false, "light_note": "off in the tour (א.1 light)", "electrical": "rechargeable, no cable, cool to the touch, CE; silicone, wood or linen, no glass and no heavy ceramic; 2700 K", "status_1_1_0": "1.3.9a: planned, NOT rendered (gap ג7, ד.6). The one card (night-light-bug-bbluv-silicone-owl) was rejected in ד.6 (4.0). At render: the spot on the lower ledge clear of the rendered books. V7Q6 will not count it (about 0.15%)", "hotspot": null, "zoom_frame": null },
-    { "id": "under-desk-bin", "styles": ["warm-modern"], "category": "storage-function", "name_he": "פח / קופסה מתחת לשולחן", "placement": "floor", "placement_detail": "under the desk", "position": "מתחת לשולחן, מרכז (0.80, 10.45), בין הרגליים; חפיפה ברורה של כ-0.02 עם הכיסא, בלי רצועה. הכיסא והרגל הימנית-קדמית של השולחן בפלייט, לפניה: השכבה נחתכת שם. לא רונדר", "plan_m": { "center": [0.80, 10.45], "z": [0.0, 0.40] }, "envelope_cm": { "w": [25, 30], "h": [30, 40] }, "frames": [], "planned_frames": ["K-boy", "K-girl"], "planned_box": [0.81, 0.89, 0.75, 0.97], "z": 44, "variants": 3, "colour": "cognac (L* 35-58, C* 26-55) in leather, felt or canvas, soft and light: the boy's second caramel carrier; a family slot, the same product in both rooms (ד.1, ד.6 ג16)", "status_1_1_0": "1.3.9a: planned, NOT rendered (gap ג16, ד.6). The proposal's working name 'desk-bin' (א.3.1 #21, ג.3 [K-9]) is registered as under-desk-bin, the name the five sourced cards already carry (data/products/kids/under-desk-bin/): no card moves. The work room's kraft bin is a back-up only (ד.1: it is the work default)", "hotspot": null, "zoom_frame": null }
+    { "id": "under-desk-bin", "styles": ["warm-modern"], "category": "storage-function", "name_he": "פח / קופסה מתחת לשולחן", "placement": "floor", "placement_detail": "under the desk", "position": "מתחת לשולחן, מרכז (0.80, 10.45), בין הרגליים; חפיפה ברורה של כ-0.02 עם הכיסא, בלי רצועה. הכיסא והרגל הימנית-קדמית של השולחן בפלייט, לפניה: השכבה נחתכת שם. לא רונדר", "plan_m": { "center": [0.80, 10.45], "z": [0.0, 0.40] }, "envelope_cm": { "w": [25, 30], "h": [30, 40] }, "frames": [], "planned_frames": ["K-boy", "K-girl"], "planned_box": [0.81, 0.89, 0.75, 0.97], "z": 44, "variants": 3, "colour": "cognac (L* 35-58, C* 26-55) in leather, felt or canvas, soft and light: the boy's second caramel carrier; a family slot, the same product in both rooms (ד.1, ד.6 ג16)", "status_1_1_0": "1.3.9a: planned, NOT rendered (gap ג16, ד.6). The proposal's working name 'desk-bin' (א.3.1 #21, ג.3 [K-9]) is registered as under-desk-bin, the name the five sourced cards already carry (data/products/kids/under-desk-bin/): no card moves. The work room's kraft bin is a back-up only (ד.1: it is the work default)", "hotspot": null, "zoom_frame": null },
+    {
+      "id": "wall-basket",
+      "styles": ["boho"],
+      "category": "art-decor-toys",
+      "name_he": "סל קיר",
+      "placement": "wall",
+      "typology": "B1 single small woven basket on the wall, d 25-35",
+      "replaces": null,
+      "position": "above the bed head on the hero corner wall, Z 1.30-1.65, clear of the pendant and the prints",
+      "frames": ["K-boy-B", "K-girl-B"],
+      "status": "candidates from the B1 family (1492094641875587072 open basket with a leather handle, 7.5) after the visual gate",
+      "variants": 3,
+      "registered": "FB114 2026-12-17: data/slots/proposed/kids.boho.json new_slots.wall-basket"
+    }
   ],
   "fillers": [
     { "id": "childrens-books", "name_he": "ספרי ילדים במדף", "slot": "bookshelf", "sold": false, "spec": "7 picture books face-out, covers in the palette (boy: sage, oat, charcoal; girl: blush, oat, warm white), no readable text, identical in every variant" },
