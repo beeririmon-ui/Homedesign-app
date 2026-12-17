@@ -5,8 +5,8 @@
 ## 0. בקצרה
 
 - **7,508 משימות** במספור קבוע `R-<style>-<room>-<frame>-<stage>-<slot>-<option>`; 7,082 מהן קריאות תמונה, והשאר קוד (clay, פיצול, הדפסים).
-- **מוכנות להרצה (planned):** 2,665; **חסומות במוצר חסר:** 4,667; **ממלאי מקום של שטיח (FB43):** 39 (ברירת המחדל מצוירת בגיבור מטקסט; אפשרויות ריקות מחכות לשטיח של שותף); כבר נעשו: 19; בתור של var2 (שורות Q): 118.
-- **עלות משוערת של כל ה-planned:** Google ‏$222.65 (×1.25 לטייקים: $278.19) מול var2 ‏916,000 קרדיט (×1.25: 1,144,952).
+- **מוכנות להרצה (planned):** 2,667; **חסומות במוצר חסר:** 4,665; **ממלאי מקום של שטיח (FB43):** 39 (ברירת המחדל מצוירת בגיבור מטקסט; אפשרויות ריקות מחכות לשטיח של שותף); כבר נעשו: 19; בתור של var2 (שורות Q): 118.
+- **עלות משוערת של כל ה-planned:** Google ‏$222.86 (×1.25 לטייקים: $278.44) מול var2 ‏916,800 קרדיט (×1.25: 1,145,952).
 - **עריכות הקבוצה מותנות:** 156 רשומות, אבל לפי גיליונות שלב 1 צפויות כ-104 (2 לפריים, 52 פריימים). הצפי: $10.81 במקום $16.22 ב-Google, 41,600 במקום 62,400 ב-var2.
 
 ## 1. לפי שלב
@@ -20,7 +20,7 @@
 | edit | 357 | 156 | 156 | 145 | 39 | 4 | 13 | $16.22 | $20.27 | 62,400 | 78,000 |
 | sample | 92 | 88 | 0 | 0 | 0 | 0 | 4 | $9.03 | $11.28 | 35,200 | 44,000 |
 | split | 56 | 52 | 0 | 0 | 0 | 0 | 4 | $0.00 | $0.00 | 0 | 0 |
-| wheel | 6296 | 1775 | 0 | 4521 | 0 | 0 | 0 | $156.98 | $196.15 | 612,000 | 765,000 |
+| wheel | 6296 | 1777 | 0 | 4519 | 0 | 0 | 0 | $157.18 | $196.40 | 612,800 | 766,000 |
 | q | 68 | 0 | 0 | 1 | 0 | 0 | 67 | $0.00 | $0.00 | 0 | 0 |
 
 ## 2. לפי נקודת אישור (FB101: מנות)
@@ -31,7 +31,7 @@
 | | jobs | planned | of them conditional | blocked | placeholder (FB43) | done before | on the var2 queue | Google $ | Google $ ×1.25 | var2 credits | var2 ×1.25 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | AP2-BATCH | 907 | 653 | 156 | 145 | 39 | 19 | 51 | $49.68 | $62.06 | 228,160 | 285,152 |
-| AP3-BATCH | 6533 | 2012 | 0 | 4521 | 0 | 0 | 0 | $172.98 | $216.13 | 687,840 | 859,800 |
+| AP3-BATCH | 6533 | 2014 | 0 | 4519 | 0 | 0 | 0 | $173.18 | $216.38 | 688,640 | 860,800 |
 | approved (var2 queue) | 66 | 0 | 0 | 1 | 0 | 0 | 65 | $0.00 | $0.00 | 0 | 0 |
 | owner approval of the line | 2 | 0 | 0 | 0 | 0 | 0 | 2 | $0.00 | $0.00 | 0 | 0 |
 
@@ -39,7 +39,7 @@
 
 | | jobs | planned | of them conditional | blocked | placeholder (FB43) | done before | on the var2 queue | Google $ | Google $ ×1.25 | var2 credits | var2 ×1.25 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| nordic | 1337 | 530 | 23 | 753 | 7 | 7 | 40 | $44.52 | $55.62 | 182,760 | 228,444 |
+| nordic | 1337 | 532 | 23 | 751 | 7 | 7 | 40 | $44.72 | $55.88 | 183,560 | 229,444 |
 | modern-country | 1620 | 501 | 25 | 1072 | 7 | 12 | 28 | $41.46 | $51.81 | 169,640 | 212,044 |
 | boho | 1753 | 633 | 42 | 1106 | 9 | 0 | 5 | $52.28 | $65.32 | 217,140 | 271,412 |
 | mediterranean | 1603 | 596 | 36 | 993 | 10 | 0 | 4 | $50.15 | $62.66 | 205,620 | 257,012 |
@@ -52,11 +52,11 @@
 | | jobs | planned | of them conditional | blocked | placeholder (FB43) | done before | on the var2 queue | Google $ | Google $ ×1.25 | var2 credits | var2 ×1.25 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | nordic/master | 327 | 151 | 0 | 142 | 2 | 5 | 27 | $12.62 | $15.76 | 51,520 | 64,400 |
-| nordic/boy | 165 | 79 | 3 | 82 | 1 | 1 | 2 | $7.03 | $8.78 | 28,800 | 36,000 |
-| nordic/girl | 142 | 56 | 3 | 82 | 1 | 1 | 2 | $5.47 | $6.84 | 21,440 | 26,800 |
+| nordic/boy | 166 | 81 | 3 | 81 | 1 | 1 | 2 | $7.20 | $8.99 | 29,520 | 36,900 |
+| nordic/girl | 142 | 57 | 3 | 81 | 1 | 1 | 2 | $5.58 | $6.97 | 21,840 | 27,300 |
 | nordic/work | 120 | 51 | 3 | 68 | 1 | 0 | 0 | $4.14 | $5.18 | 16,900 | 21,124 |
 | nordic/bath | 228 | 45 | 5 | 183 | 0 | 0 | 0 | $3.59 | $4.49 | 15,960 | 19,948 |
-| nordic/hall | 346 | 148 | 9 | 196 | 2 | 0 | 0 | $11.67 | $14.58 | 48,140 | 60,172 |
+| nordic/hall | 345 | 147 | 9 | 196 | 2 | 0 | 0 | $11.60 | $14.49 | 47,820 | 59,772 |
 | modern-country/master | 360 | 159 | 0 | 173 | 2 | 10 | 16 | $13.55 | $16.93 | 54,640 | 68,300 |
 | modern-country/boy | 243 | 74 | 4 | 165 | 1 | 1 | 2 | $6.41 | $8.01 | 26,240 | 32,800 |
 | modern-country/girl | 225 | 57 | 4 | 164 | 1 | 1 | 2 | $5.30 | $6.63 | 20,880 | 26,100 |
@@ -115,8 +115,8 @@
 | חדר | משימות חסומות | עמדות |
 | --- | --- | --- |
 | nordic/master | 142 | bedside-carafe, bedside-sconces, bench-basket, bench-throw, candle-holders, floor-lamp, magazine-holder, nightstand-tray, nightstand-vase, pillowcases, planter, sill-vase, throw, trinket-dish |
-| nordic/boy | 82 | bedding, bedspread, bookshelf, desk-organizer, framed-prints, pendant, pillowcase, roman-blind, toy-basket, toys, wall-sconce |
-| nordic/girl | 82 | bedding, bedspread, bookshelf, desk-organizer, framed-prints, pendant, pillowcase, roman-blind, toy-basket, toys, wall-sconce |
+| nordic/boy | 81 | bedding, bedspread, bookshelf, desk-organizer, framed-prints, pendant, pillowcase, roman-blind, toy-basket, toys, wall-sconce |
+| nordic/girl | 81 | bedding, bedspread, bookshelf, desk-organizer, framed-prints, pendant, pillowcase, roman-blind, toy-basket, toys, wall-sconce |
 | nordic/work | 68 | bookends, chair-throw, desk-lamp, desk-organizer, desk-tray, magazine-holder, planter, shelf-boxes, shelf-vase, wall-sconce, waste-basket |
 | nordic/bath | 183 | bath-mat, bath-towels, bin, candle, ceiling-light, floor-planter, ledge-planter, reed-diffuser, shower-curtain, shower-dispensers, shower-stool, soap-dispenser, storage-basket, toilet-brush, toilet-paper-stand, toothbrush-cup, towel-ladder, towel-ring, vanity-sconces, vanity-vase |
 | nordic/hall | 196 | bench-cushion, bench-throw, ceiling-light, ceiling-lights, console-vessel, door-mat, exterior-wall-light, gallery-art, gallery-stool, key-tray, picture-lights, storage-boxes, table-lamp, umbrella-stand, wall-hooks, wall-sconce |

@@ -80,6 +80,22 @@
           "amount": 11.1,
           "currency": "USD"
         },
+        "set_parts": [
+          {
+            "sku": "CJCF143663904DW",
+            "qty": 1,
+            "label_he": "צלחת חימר ירוקה 21.6 ס\"מ",
+            "cost_usd": 5.46,
+            "shipping_usd": 12.21
+          },
+          {
+            "sku": "CJYD241334301AZ",
+            "qty": 2,
+            "label_he": "צלחת מצוירת 19 ס\"מ",
+            "cost_usd": 2.82,
+            "shipping_usd": 14.32
+          }
+        ],
         "shipping_il": {
           "amount": 26.53,
           "currency": "USD",
@@ -100,5 +116,5 @@
     }
   },
   "status": "candidate",
-  "notes": "FB104b 2026-12-17 (sourcing-agent, CJ only): CJ /product/query (cache data/sources/cj/1502881349227786240.json) pid 1502881349227786240 vid 1502881349374586880 ('Green', SKU CJCF143663904DW, $5.46) ×1; pid 2506280442591617300 vid 2506280442591617500 ('7.6inches Round Plate', SKU CJYD241334301AZ, $2.82) ×2. Verbatim (listing): 'Product information: Material: Pottery Style: Japanese Shape: round Popular elements: small fresh Color classification: Clay-lace deep plate (brown) Clay-lace deep plate (yellow) Clay-lace deep plate (gray) Clay-lace deep plate (green) Type: Soup Plate Tea tab'. Freight IL (CJ freight API 2026-12-17): CJCF143663904DW ×1: CJPacket Eub 12-50 d $12.21/pc; CJYD241334301AZ ×2: CJPacket Eub 12-50 d $9.02/pc, ×2 quote $14.31, used $14.32 (higher of that and the combined-parcel formula). Images: CJ listing URLs only; local copies for the eye gate in the session scratchpad (fb104b-cj/), not in the repo. Note: one set card from two CJ listings (V7Q6); spring hangers not included. | 2026-12-17 repo-data fix: options.skus[CJCF143663904DW].set_parts (not in the schema) moved here: CJCF143663904DW x1 (pid 1502881349227786240, vid 1502881349374586880, $5.46, 'Green'); CJYD241334301AZ x2 (pid 2506280442591617300, vid 2506280442591617500, $2.82, '7.6inches Round Plate') | 2026-12-17 repo-data fix: moved to the shared pool (data/products/pool/wall-plates/): its slot living-room/wall-plates is proposed only (data/slots/proposed/, FB103), not in data/slots/living-room.json. When the slot is registered: \"room\": \"living-room\", and the card back under its room folder. | 2026-12-17 FB114: slot living-room/wall-plates registered in data/slots/living-room.json; the card is back under its room folder (data/products/wall-plates/) with \"room\": \"living-room\"."
+  "notes": "FB104b 2026-12-17 (sourcing-agent, CJ only): CJ /product/query (cache data/sources/cj/1502881349227786240.json) pid 1502881349227786240 vid 1502881349374586880 ('Green', SKU CJCF143663904DW, $5.46) ×1; pid 2506280442591617300 vid 2506280442591617500 ('7.6inches Round Plate', SKU CJYD241334301AZ, $2.82) ×2. Verbatim (listing): 'Product information: Material: Pottery Style: Japanese Shape: round Popular elements: small fresh Color classification: Clay-lace deep plate (brown) Clay-lace deep plate (yellow) Clay-lace deep plate (gray) Clay-lace deep plate (green) Type: Soup Plate Tea tab'. Freight IL (CJ freight API 2026-12-17): CJCF143663904DW ×1: CJPacket Eub 12-50 d $12.21/pc; CJYD241334301AZ ×2: CJPacket Eub 12-50 d $9.02/pc, ×2 quote $14.31, used $14.32 (higher of that and the combined-parcel formula). Images: CJ listing URLs only; local copies for the eye gate in the session scratchpad (fb104b-cj/), not in the repo. Note: one set card from two CJ listings (V7Q6); spring hangers not included. | 2026-12-17 repo-data fix: options.skus[CJCF143663904DW].set_parts (not in the schema) moved here: CJCF143663904DW x1 (pid 1502881349227786240, vid 1502881349374586880, $5.46, 'Green'); CJYD241334301AZ x2 (pid 2506280442591617300, vid 2506280442591617500, $2.82, '7.6inches Round Plate') | 2026-12-17 repo-data fix: moved to the shared pool (data/products/pool/wall-plates/): its slot living-room/wall-plates is proposed only (data/slots/proposed/, FB103), not in data/slots/living-room.json. When the slot is registered: \"room\": \"living-room\", and the card back under its room folder. | 2026-12-17 FB114: slot living-room/wall-plates registered in data/slots/living-room.json; the card is back under its room folder (data/products/wall-plates/) with \"room\": \"living-room\". | 2026-12-17 loose-ends (data/leads/loose-ends-2026-12-17.md): options.skus[0].set_parts written from the FB104b CJ API figures (cost and Eub freight of each part, 2026-12-17); sum of parts = price 11.10, shipping_il 26.53."
 }
