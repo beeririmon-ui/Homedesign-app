@@ -374,6 +374,7 @@ def run(a):
     interval = 60.0 / max(1, CFG['runner']['rpm'])
     last = 0.0
     progressed = True
+    retaken = set()
     while progressed:
         progressed = False
         for j in sel:
@@ -381,14 +382,15 @@ def run(a):
                 continue
             if live and a.retry_sending and L.get(j['id']).get('state') == 'sending':
                 L.set(j['id'], state='failed-billed', note='re-sent by --retry-sending')
-            if live and a.retake and L.get(j['id']).get('state') == 'gate-fail':
+            if live and a.retake and L.get(j['id']).get('state') == 'gate-fail' and j['id'] not in retaken:
+                retaken.add(j['id'])  # one retake per job per invocation (the loop repeats passes)
                 L.set(j['id'], state='retake', note='retake by decision')
             why = S.why_not(j)
             if why:
                 waits[j['id']] = why
                 continue
             waits.pop(j['id'], None)
-            est = j['estimated_cost']['google_usd']
+            est = live_price(j)
             if a.max_jobs and len(ran) >= a.max_jobs:
                 break
             if not live:
@@ -417,6 +419,18 @@ def run(a):
     return 0
 
 
+def live_price(j):
+    """the price of one call with the model the config names NOW (a stage moved to another model costs that model's price)"""
+    if j['stage'] in ('clay', 'split', 'code'):
+        return 0.0
+    mk = CFG['models'][CFG['stage_model'].get(j['stage'], 'nano-banana-2')]['id']
+    pr = CFG['prices_usd'][mk]
+    size = (CFG['stage_output'].get(j['stage']) or CFG['stage_output']['edit'])['image_size']
+    n = sum(1 for i in j.get('inputs') or [] if i.get('role') != 'text')
+    tok = n * CFG['prices_usd']['input_tokens_per_image'] + CFG['prices_usd']['text_tokens_per_job']
+    return round(max(pr['out'].get(size) or max(pr['out'].values()), j['estimated_cost']['google_usd'] if mk == CFG['models']['nano-banana-2']['id'] else 0) + tok * pr['in_per_mtok'] / 1e6, 4)
+
+
 def run_one(j, S, L, est, interval, last):
     wait = interval - (time.time() - last)
     if wait > 0:
@@ -434,7 +448,8 @@ def run_one(j, S, L, est, interval, last):
     prompt = fill_runtime_prompt(j, prep_dir)
     model, payload = body(j, prompt, paths, dry=False)
     attempts = L.get(j['id']).get('attempts', 0)
-    L.set(j['id'], state='sending', model=model, cost_usd=est, attempts=attempts + 1, started=now(), inputs=paths, prompt_sha=_sha(prompt))
+    billed = L.get(j['id']).get('billed_prior_usd', 0)  # cost of earlier billed attempts of this job
+    L.set(j['id'], state='sending', model=model, cost_usd=round(billed + est, 4), attempts=attempts + 1, started=now(), inputs=paths, prompt_sha=_sha(prompt))
     backoff = CFG['runner']['backoff_s']
     for k in range(CFG['runner']['max_retries'] + 1):
         try:
@@ -446,7 +461,9 @@ def run_one(j, S, L, est, interval, last):
             if code in CFG['runner']['retry_on_http'] and k < CFG['runner']['max_retries']:
                 time.sleep(backoff[min(k, len(backoff) - 1)])
                 continue
-            L.set(j['id'], state='failed' if code >= 400 and code < 500 and code != 429 else 'failed-billed', http=code, note=msg)
+            unbilled = code >= 400 and code < 500 and code != 429
+            L.set(j['id'], state='failed' if unbilled else 'failed-billed', http=code, note=msg,
+                  cost_usd=billed if unbilled else round(billed + est, 4), billed_prior_usd=billed if unbilled else round(billed + est, 4))
             print(f"{j['id']}: HTTP {code}: {msg[:160]}")
             return 'http-stop' if code in (401, 403) or k >= CFG['runner']['max_retries'] else 'fail'
         except (urllib.error.URLError, TimeoutError) as e:
@@ -456,13 +473,13 @@ def run_one(j, S, L, est, interval, last):
             L.set(j['id'], state='sending', note='network error after retries: ' + _redact(str(e))[:200])
             return 'http-stop'
     if not img:
-        L.set(j['id'], state='failed-billed', note='no image in the response: ' + json.dumps(resp)[:300])
+        L.set(j['id'], state='failed-billed', note='no image in the response: ' + json.dumps(resp)[:300], billed_prior_usd=round(billed + est, 4))
         return 'fail'
     with open(out_png, 'wb') as f:
         f.write(img)
     res = auto_gates(j, out_png, S, prep_dir)
     ok = gates_pass(res)
-    L.set(j['id'], state='generated' if ok else 'gate-fail', output=out_png, gates=res, finished=now(),
+    L.set(j['id'], state='generated' if ok else 'gate-fail', output=out_png, gates=res, finished=now(), http=None, billed_prior_usd=round(billed + est, 4),
           response_id=resp.get('id') if isinstance(resp, dict) else None)
     print(f"{j['id']}: {'generated' if ok else 'GATE-FAIL'} {json.dumps({k: v for k, v in res.items() if k != 'deferred'})}")
     return 'ok'
