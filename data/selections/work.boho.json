@@ -37,13 +37,12 @@
       {"card_id": "pool-cj-linen-look-tassel-curtain", "score": 7.5, "why": "oat with tassels"}
     ], "buyable": ["check (size 120)", "check", "yes-low"], "fb48": "FB48 (2026-12-04) prices the 90x250 blind as a pair at about ₪1,099 (40%). The window W-work (house plan) is 120 wide, sill 0.75, head 2.70, so 195 high; the priced pair is 180 wide, 30 cm over each side of the opening, so FB48's price does not cover this window. The same card fits closer as 2 x 60x200 (SKU 12000059845228724) or 2 x 70x200 (SKU 12000059845228734); either needs its own 40% price (scripts/economics/no_loss.py) before it is 'yes'. Cord lift: fine here, not in the kids' rooms", "gap": "the reed blind for the 120 window (blocks the hero)", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/work/0"},
     "pendant": {"lighting": true, "limit": "diameter up to 28 (D5)", "picks": [
-      {"card_id": "pendant-aliexpress-joyinled-dia-25-modern-115646", "score": 8.0, "why": "DEFAULT: rattan 25, the only boho pendant up to 28"}
-    ], "buyable": ["check (CE)"], "gap": "a second pendant up to 28", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/work/2"},
+      {"card_id": "pendant-aliexpress-joyinled-paper-rope-woven-24-190149", "score": 7.0, "score_src": "card", "buy": "yes (₪299)", "why": "DEFAULT (design round 2, 2026-12-17; promoted from the pool): a woven paper-rope shade 24 x 18, inside D5 (d <= 28, h <= 18). Replaces 115646 (delisted). 7.0 against the old 8.0: paper rope reads flatter than rattan; the only pendant up to 28 in the pool"}
+    ], "excluded_was": {"card_id": "pendant-aliexpress-joyinled-dia-25-modern-115646", "why": "delisted (FB101-AE)"}, "buyable": ["yes"], "gap": "a second pendant up to 28", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/work/2"},
     "wall-sconce": {"lighting": true, "axis": "shape", "picks": [
-      {"card_id": "kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685", "score": 7.5, "why": "DEFAULT: bamboo ball with a plug"},
-      {"card_id": "kitchen-sconce-aliexpress-joyinled-e27-rustic-rattan-568607", "score": 7.5, "why": "rustic rattan"},
+      {"card_id": "kitchen-sconce-aliexpress-joyinled-e27-rustic-rattan-568607", "score": 7.5, "why": "DEFAULT (design round 2, 2026-12-17; was option 2): rustic rattan. Chosen over 632341 because 632341 is already the boho dining default (one lamp per room in the house)"},
       {"card_id": "kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341", "score": 7.5, "why": "bamboo lantern"}
-    ], "buyable": ["check (CE)", "check (CE)", "check (CE)"], "gap": "none"},
+    ], "excluded_was": {"card_id": "kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685", "why": "delisted (FB101-AE)"}, "buyable": ["yes (priced)", "yes (priced)"], "gap": "a third sconce"},
     "framed-art": {"note": "placed by homography in code", "picks": [
       {"card_id": "framed-art-aliexpress-frameless-minimalist-wall-art-631735", "score": 7.0, "why": "DEFAULT: shapes in brown and beige"},
       {"card_id": "framed-art-aliexpress-boho-palm-arch-pair-658063", "score": 7.5, "why": "arches and a palm"}
@@ -60,9 +59,9 @@
       {"card_id": "waste-basket-aliexpress-water-hyacinth-bin-19x28-pair-057684", "score": 8.0, "why": "DEFAULT: water hyacinth bin"}
     ], "buyable": ["check (two bins in the order?)"], "gap": "a second bin", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/work/4"},
     "planter": {"picks": [
-      {"card_id": "floor-planter-aliexpress-seagrass-straight-planter-basket-30", "score": 7.5, "why": "DEFAULT: straight seagrass planter"},
+      {"card_id": "planter-aliexpress-seagrass-belly-plant-basket-xxl-38x35-827737", "option": {"size": "xxl-diameter-30cm"}, "sku": "12000060799827737", "score": 7.5, "score_src": "design round 2 eye gate 2026-12-17", "buy": "yes (₪119, 43.2%)", "why": "DEFAULT (design round 2, 2026-12-17): replaces the delisted straight seagrass planter. Seagrass belly with two twisted handles, XXL: belly 38 (inside 34-38), H 35 (1 under 36: accepted, invisible at x1). The shape changes from straight to belly; the basket in the same frame is a belly too (basket-zendrop-seagrass-belly-38x34), so the two must read as a deliberate pair: the planter on the floor by the shelf, the basket under the desk, never side by side (check in the clay)"},
       {"card_id": "planter-aliexpress-nordic-style-natural-seagrass-839727", "score": 7.0, "why": "natural seagrass"}
-    ], "buyable": ["check", "check"], "gap": "none"},
+    ], "excluded_was": {"card_id": "floor-planter-aliexpress-seagrass-straight-planter-basket-30", "why": "delisted (FB101-AE)"}, "buyable": ["yes", "check"], "gap": "none"},
     "magazine-holder": {"picks": [
       {"card_id": "magazine-holder-aliexpress-macrame-x-frame-rack-547915", "score": 7.5, "why": "DEFAULT: macrame on an X frame, the frame's macrame"}
     ], "buyable": ["check"], "gap": "a second magazine holder", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/work/7"},
@@ -70,16 +69,15 @@
       {"card_id": "shelf-boxes-aliexpress-seagrass-lidded-box-32x22-pair", "score": 8.0, "why": "DEFAULT: seagrass lidded boxes, a pair"}
     ], "buyable": ["check"], "gap": "second shelf boxes", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/work/5"},
     "bookends": {"filler": "books", "picks": [
-      {"card_id": "bookends-aliexpress-bamboo-bookends-897382", "score": 7.0, "why": "DEFAULT: bamboo bookends"}
-    ], "buyable": ["check"], "gap": "second bookends", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/work/7"},
+    ], "excluded_was": {"card_id": "bookends-aliexpress-bamboo-bookends-897382", "why": "delisted (FB101-AE); no AE replacement (fb101-ae-r2 1): EMPTY until [IL] or CJ (FB43: no unbuyable default)"}, "buyable": [], "gap": "second bookends", "gap_ref": "data/leads/boho-rooms-gaps-2026-12-04.json#/rooms/work/7"},
     "desk-tray": {"picks": [
       {"card_id": "desk-tray-cj-acacia-organic-tray-30x20", "score": 8.0, "why": "DEFAULT: acacia pebble tray"},
       {"card_id": "pool-cj-acacia-notched-corner-tray-30x20", "score": 7.0, "why": "acacia with notched corners"}
     ], "buyable": ["check", "check"], "gap": "none"},
     "desk-organizer": {"picks": [
-      {"card_id": "desk-organizer-aliexpress-woven-rattan-pen-cup-8x10", "score": 8.0, "why": "DEFAULT: woven rattan pen cup"},
+      {"card_id": "desk-organizer-aliexpress-rattan-pen-cup-8x10-763231", "score": 8.0, "score_src": "design round 2 eye gate 2026-12-17", "buy": "yes (₪79, 40.6%)", "why": "DEFAULT (design round 2, 2026-12-17): replaces the delisted rattan cup; the same honey hand-woven rattan cylinder 8 x 10, tight weave"},
       {"card_id": "desk-organizer-aliexpress-hand-woven-straw-cord-pen-cup", "score": 7.0, "why": "straw pen cup"}
-    ], "buyable": ["check", "yes-low"], "gap": "none"},
+    ], "excluded_was": {"card_id": "desk-organizer-aliexpress-woven-rattan-pen-cup-8x10", "why": "delisted (FB101-AE)"}, "buyable": ["yes", "yes-low"], "gap": "none"},
     "shelf-vase": {"slot_note": "to register for boho (sheet section 10)", "picks": [
       {"card_id": "vase-cj-coarse-sand-white-tall", "score": 7.0, "why": "DEFAULT: coarse sand-white, tall"}
     ], "buyable": ["yes-low, ws"], "gap": "none", "fb106_dup": {"vase-cj-coarse-sand-white-tall": {"rule": "temp (FB106(6) rule 3: no alternative in the pool yet; a documented temporary exception)", "keeper": "nordic", "target": "B12 terracotta vase", "lead": "data/leads/eye-gate-apply-2026-12-17.md", "src": "docs/proposals/eye-gate-2026-12-17.md 4.3 #26"}}},
