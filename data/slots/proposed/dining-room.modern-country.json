@@ -16,5 +16,24 @@
   "new_slots": {
     "bread-bin": {"typology": "painted wood or stoneware bread bin on the counter", "replaces": null, "frames": ["D2-MC"], "status": "gap"}
   },
-  "removed_slots": {}
+  "removed_slots": {},
+  "rendered_frame_correction_2026-12-17": {
+    "finding": "D1-MC / D2-MC are rendered and owner-approved (FB69; assets/renders/dining/modern-country/dmc-2026-12-09/manifest-dmc-split.json). FB106(6) rule 1 applies: the frame keeps what it shows until its wheels round. The eye-gate list of rendered frames (docs/proposals/eye-gate-2026-12-17.md 4.3, reading 1) left D1/2-MC out, so the apply (data/leads/eye-gate-apply-2026-12-17.md B.1) swapped 4 rows here by mistake",
+    "revert_to_R": {
+      "curtains": "curtains-aliexpress-linen-blend-s-fold-180502 (as rendered) is the default again; curtains-aliexpress-natural-linen-curtains-84-784378 becomes wheel option 1",
+      "condiment-set": "set A as rendered (condiment-set-cj-rubberwood-mill-pair-6in + condiment-set-cj-kiln-stoneware-oil-cruet-trio Kiln Baked Green); condiment-set-zendrop-wood-mills-black-white-21 becomes a wheel option",
+      "tea-towel": "tea-towel-aliexpress-pure-linen-towel-38x55 in moss green (the brief's 'sage', as rendered) is the default again; tea-towel-zendrop-cotton-linen-washed-60x45 White becomes a wheel option"
+    },
+    "selection_edit": "data/selections/dining-room.modern-country.json: picks order and fb106_dup rule 'R' on these 3 slots (manager / sourcing applies; this file does not edit the selection)"
+  },
+  "sage_carriers_2026-12-17": {
+    "question": "the country kitchen lost its sage carriers (eye-gate apply B, note)",
+    "answer": "they come back by the R correction above, at 0 credits and with the sold SKUs: the moss-green linen tea towel on the oven bar (D2) and the Kiln Baked Green cruet (D2). With the Shaker cabinets and the wainscot (#B9BCA8, shell) and the sage runner (D1, default and option 2), sage is in every wheel combination at least twice: the cabinets (shell) and the cruet (set A is the only condiment pick)",
+    "fidelity_flag": "bench-pad-aliexpress-linen-look-flat-cushion-130x35x3 is rendered in 'sage' (brief scene-modern-country-dining-2026-12-09 row bench-pad), but the card has no sage SKU (colours: rose red, dark grey, light blue, white, light grey, off white, christmas red, beige, grey). QA / sourcing check: if the listing has no sage, the D1-MC layer is not faithful to the sold product (נאמנות): recolour in code to a real SKU (beige, 0 credits) or replace with a real green pad (bench-pad-aliexpress-custom-bench-cushions-thick-975302 'Light green', to score). Until then the pad is not counted as a sage carrier",
+    "wheel_additions": [
+      {"slot": "tea-towel", "card_id": "tea-towel-aliexpress-pure-linen-towel-38x55", "option": {"color": "linen"}, "why": "a calm second tone of the same rendered towel (recolour of the layer, 0)"},
+      {"slot": "utensil-crock", "card_id": "utensil-crock-cj-stoneware-straight-jar-15-moss-green", "score_mc": 6.5, "why": "NOT added: seen in the contact sheet (fb104-cj/k2.jpg, 619600 Yamarashi Green) it is a deep bottle-moss glaze (well above C2's S 20) and only Ø8.5 x 15.3 against 12-14 x 16-20; a spoon jar this narrow reads as a vase"},
+      {"slot": "counter-vessel", "target": "C2 jug in sage glaze, S <= 20, h 18-28 (sourcing; the two C2 jugs carded today are white and cream)"}
+    ]
+  }
 }
