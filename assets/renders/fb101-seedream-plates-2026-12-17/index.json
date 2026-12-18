@@ -20,10 +20,16 @@
   "result": "fail"
  },
  "passing_plates": [
-  "assets/renders/fb101-seedream-plates-2026-12-17/plate-boho-kitchen-D1.jpg"
+  "assets/renders/fb101-seedream-plates-2026-12-17/plate-boho-kitchen-D1.jpg",
+  "assets/renders/fb101-seedream-plates-2026-12-17/plate-nordic-work-W0.jpg",
+  "assets/renders/fb101-seedream-plates-2026-12-17/plate-modern-country-work-W0.jpg",
+  "assets/renders/fb101-seedream-plates-2026-12-17/plate-boho-work-W0.jpg",
+  "assets/renders/fb101-seedream-plates-2026-12-17/plate-mediterranean-work-W0.jpg",
+  "assets/renders/fb101-seedream-plates-2026-12-17/plate-japandi-work-W0.jpg"
  ],
  "rooms_run": [
-  "kitchen"
+  "kitchen",
+  "work"
  ],
  "note": "pilot failed the edgefit gate after 1 retake; plate jobs not started; nothing published to the site",
  "gate": "masks.camfit (clay edges -> photo edges) median <= 5 px and p90 <= 30 px; edgefit recorded",
@@ -188,7 +194,179 @@
      ]
     }
    ]
+  },
+  "work": {
+   "n": 5,
+   "passed": 5,
+   "retakes": 2,
+   "sheet": "sheet-work.jpg",
+   "results": [
+    {
+     "job": "R-nordic-work-W0-plate-all-0",
+     "style": "nordic",
+     "frame": "W0",
+     "best": "r1",
+     "camfit": {
+      "median_px": 3.82,
+      "p90_px": 13.4,
+      "gate": "pass"
+     },
+     "result": "pass",
+     "tries": [
+      {
+       "tag": "t0",
+       "camfit": {
+        "median_px": 5.73,
+        "p90_px": 29.9,
+        "gate": "fail"
+       },
+       "edgefit": {
+        "median_px": 24.83,
+        "gate": "fail"
+       }
+      },
+      {
+       "tag": "r1",
+       "camfit": {
+        "median_px": 3.82,
+        "p90_px": 13.4,
+        "gate": "pass"
+       },
+       "edgefit": {
+        "median_px": 16.24,
+        "gate": "fail"
+       }
+      }
+     ],
+     "jpg": "assets/renders/fb101-seedream-plates-2026-12-17/plate-nordic-work-W0.jpg"
+    },
+    {
+     "job": "R-modern-country-work-W0-plate-all-0",
+     "style": "modern-country",
+     "frame": "W0",
+     "best": "t0",
+     "camfit": {
+      "median_px": 2.87,
+      "p90_px": 7.6,
+      "gate": "pass"
+     },
+     "result": "pass",
+     "tries": [
+      {
+       "tag": "t0",
+       "camfit": {
+        "median_px": 2.87,
+        "p90_px": 7.6,
+        "gate": "pass"
+       },
+       "edgefit": {
+        "median_px": 38.2,
+        "gate": "fail"
+       }
+      }
+     ],
+     "jpg": "assets/renders/fb101-seedream-plates-2026-12-17/plate-modern-country-work-W0.jpg"
+    },
+    {
+     "job": "R-boho-work-W0-plate-all-0",
+     "style": "boho",
+     "frame": "W0",
+     "best": "t0",
+     "camfit": {
+      "median_px": 2.87,
+      "p90_px": 12.4,
+      "gate": "pass"
+     },
+     "result": "pass",
+     "tries": [
+      {
+       "tag": "t0",
+       "camfit": {
+        "median_px": 2.87,
+        "p90_px": 12.4,
+        "gate": "pass"
+       },
+       "edgefit": {
+        "median_px": 68.77,
+        "gate": "fail"
+       }
+      }
+     ],
+     "jpg": "assets/renders/fb101-seedream-plates-2026-12-17/plate-boho-work-W0.jpg"
+    },
+    {
+     "job": "R-mediterranean-work-W0-plate-all-0",
+     "style": "mediterranean",
+     "frame": "W0",
+     "best": "t0",
+     "camfit": {
+      "median_px": 3.82,
+      "p90_px": 17.9,
+      "gate": "pass"
+     },
+     "result": "pass",
+     "tries": [
+      {
+       "tag": "t0",
+       "camfit": {
+        "median_px": 3.82,
+        "p90_px": 17.9,
+        "gate": "pass"
+       },
+       "edgefit": {
+        "median_px": 40.11,
+        "gate": "fail"
+       }
+      }
+     ],
+     "jpg": "assets/renders/fb101-seedream-plates-2026-12-17/plate-mediterranean-work-W0.jpg"
+    },
+    {
+     "job": "R-japandi-work-W0-plate-all-0",
+     "style": "japandi",
+     "frame": "W0",
+     "best": "r1",
+     "camfit": {
+      "median_px": 2.32,
+      "p90_px": 22.0,
+      "gate": "pass"
+     },
+     "result": "pass",
+     "tries": [
+      {
+       "tag": "t0",
+       "camfit": {
+        "median_px": 1.91,
+        "p90_px": 43.9,
+        "gate": "fail"
+       },
+       "edgefit": {
+        "median_px": 42.97,
+        "gate": "fail"
+       }
+      },
+      {
+       "tag": "r1",
+       "camfit": {
+        "median_px": 2.32,
+        "p90_px": 22.0,
+        "gate": "pass"
+       },
+       "edgefit": {
+        "median_px": 30.56,
+        "gate": "fail"
+       }
+      }
+     ],
+     "jpg": "assets/renders/fb101-seedream-plates-2026-12-17/plate-japandi-work-W0.jpg"
+    }
+   ]
   }
  },
- "spent_usd": 0.93
+ "spent_usd": 1.581,
+ "flags": {
+  "R-mediterranean-work-W0-plate-all-0": "passes camfit but a jug sits in the wall niche (object in the empty room); the arch over the desk and the niche are not in the clay",
+  "R-japandi-work-W0-plate-all-0": "passes; the window view reads dark/dusk, check the light against the brief",
+  "R-boho-kitchen-D1-plate-all-0": "passes; round table and cane chairs per the job (not the clay boxes); under-shelf LED lit per the job text"
+ }
 }
