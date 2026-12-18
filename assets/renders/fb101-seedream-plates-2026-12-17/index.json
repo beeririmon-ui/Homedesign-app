@@ -20,6 +20,10 @@
   "result": "fail"
  },
  "passing_plates": [
+  "assets/renders/fb101-seedream-plates-2026-12-17/plate-nordic-bath-B1.jpg",
+  "assets/renders/fb101-seedream-plates-2026-12-17/plate-modern-country-bath-B1.jpg",
+  "assets/renders/fb101-seedream-plates-2026-12-17/plate-modern-country-bath-B2.jpg",
+  "assets/renders/fb101-seedream-plates-2026-12-17/plate-boho-bath-B1.jpg",
   "assets/renders/fb101-seedream-plates-2026-12-17/plate-boho-kitchen-D1.jpg",
   "assets/renders/fb101-seedream-plates-2026-12-17/plate-boho-master-MB1.jpg",
   "assets/renders/fb101-seedream-plates-2026-12-17/plate-nordic-work-W0.jpg",
@@ -29,6 +33,7 @@
   "assets/renders/fb101-seedream-plates-2026-12-17/plate-japandi-work-W0.jpg"
  ],
  "rooms_run": [
+  "bath",
   "boy",
   "girl",
   "kitchen",
@@ -38,6 +43,207 @@
  "note": "pilot failed the edgefit gate after 1 retake; plate jobs not started; nothing published to the site",
  "gate": "masks.camfit (clay edges -> photo edges) median <= 5 px and p90 <= 30 px; edgefit recorded",
  "rooms": {
+  "bath": {
+   "n": 10,
+   "passed": 4,
+   "retakes": 2,
+   "sheet": "sheet-bath.jpg",
+   "results": [
+    {
+     "job": "R-nordic-bath-B1-plate-all-0",
+     "style": "nordic",
+     "frame": "B1",
+     "best": "t0",
+     "camfit": {
+      "median_px": 2.87,
+      "p90_px": 24.8,
+      "gate": "pass"
+     },
+     "result": "pass",
+     "tries": [
+      {
+       "tag": "t0",
+       "camfit": {
+        "median_px": 2.87,
+        "p90_px": 24.8,
+        "gate": "pass"
+       },
+       "edgefit": {
+        "median_px": 16.24,
+        "gate": "fail"
+       }
+      }
+     ],
+     "jpg": "assets/renders/fb101-seedream-plates-2026-12-17/plate-nordic-bath-B1.jpg"
+    },
+    {
+     "job": "R-nordic-bath-B2-plate-all-0",
+     "style": "nordic",
+     "frame": "B2",
+     "best": "r1",
+     "camfit": {
+      "median_px": 2.87,
+      "p90_px": 37.0,
+      "gate": "fail"
+     },
+     "result": "fail",
+     "tries": [
+      {
+       "tag": "t0",
+       "camfit": {
+        "median_px": 3.82,
+        "p90_px": 56.6,
+        "gate": "fail"
+       },
+       "edgefit": {
+        "median_px": 63.99,
+        "gate": "fail"
+       }
+      },
+      {
+       "tag": "r1",
+       "camfit": {
+        "median_px": 2.87,
+        "p90_px": 37.0,
+        "gate": "fail"
+       },
+       "edgefit": {
+        "median_px": 68.22,
+        "gate": "fail"
+       }
+      }
+     ]
+    },
+    {
+     "job": "R-modern-country-bath-B1-plate-all-0",
+     "style": "modern-country",
+     "frame": "B1",
+     "best": "r1",
+     "camfit": {
+      "median_px": 3.82,
+      "p90_px": 29.6,
+      "gate": "pass"
+     },
+     "result": "pass",
+     "tries": [
+      {
+       "tag": "t0",
+       "camfit": {
+        "median_px": 5.73,
+        "p90_px": 22.9,
+        "gate": "fail"
+       },
+       "edgefit": {
+        "median_px": 78.31,
+        "gate": "fail"
+       }
+      },
+      {
+       "tag": "r1",
+       "camfit": {
+        "median_px": 3.82,
+        "p90_px": 29.6,
+        "gate": "pass"
+       },
+       "edgefit": {
+        "median_px": 60.17,
+        "gate": "fail"
+       }
+      }
+     ],
+     "jpg": "assets/renders/fb101-seedream-plates-2026-12-17/plate-modern-country-bath-B1.jpg"
+    },
+    {
+     "job": "R-modern-country-bath-B2-plate-all-0",
+     "style": "modern-country",
+     "frame": "B2",
+     "best": "t0",
+     "camfit": {
+      "median_px": 3.69,
+      "p90_px": 11.5,
+      "gate": "pass"
+     },
+     "result": "pass",
+     "tries": [
+      {
+       "tag": "t0",
+       "camfit": {
+        "median_px": 3.69,
+        "p90_px": 11.5,
+        "gate": "pass"
+       },
+       "edgefit": {
+        "median_px": 72.58,
+        "gate": "fail"
+       }
+      }
+     ],
+     "jpg": "assets/renders/fb101-seedream-plates-2026-12-17/plate-modern-country-bath-B2.jpg"
+    },
+    {
+     "job": "R-boho-bath-B1-plate-all-0",
+     "style": "boho",
+     "frame": "B1",
+     "best": "t0",
+     "camfit": {
+      "median_px": 4.23,
+      "p90_px": 17.2,
+      "gate": "pass"
+     },
+     "result": "pass",
+     "tries": [
+      {
+       "tag": "t0",
+       "camfit": {
+        "median_px": 4.23,
+        "p90_px": 17.2,
+        "gate": "pass"
+       },
+       "edgefit": {
+        "median_px": 80.22,
+        "gate": "fail"
+       }
+      }
+     ],
+     "jpg": "assets/renders/fb101-seedream-plates-2026-12-17/plate-boho-bath-B1.jpg"
+    },
+    {
+     "job": "R-boho-bath-B2-plate-all-0",
+     "style": "boho",
+     "frame": "B2",
+     "result": "not run (paused FB118)",
+     "tries": []
+    },
+    {
+     "job": "R-mediterranean-bath-B2-plate-all-0",
+     "style": "mediterranean",
+     "frame": "B2",
+     "result": "not run (paused FB118)",
+     "tries": []
+    },
+    {
+     "job": "R-mediterranean-bath-B1-plate-all-0",
+     "style": "mediterranean",
+     "frame": "B1",
+     "result": "not run (paused FB118)",
+     "tries": []
+    },
+    {
+     "job": "R-japandi-bath-B1-plate-all-0",
+     "style": "japandi",
+     "frame": "B1",
+     "result": "not run (paused FB118)",
+     "tries": []
+    },
+    {
+     "job": "R-japandi-bath-B2-plate-all-0",
+     "style": "japandi",
+     "frame": "B2",
+     "result": "not run (paused FB118)",
+     "tries": []
+    }
+   ]
+  },
   "boy": {
    "n": 3,
    "passed": 0,
@@ -848,7 +1054,7 @@
    ]
   }
  },
- "spent_usd": 3.627,
+ "spent_usd": 4.278,
  "flags": {
   "R-mediterranean-work-W0-plate-all-0": "passes camfit but a jug sits in the wall niche (object in the empty room); the arch over the desk and the niche are not in the clay",
   "R-japandi-work-W0-plate-all-0": "passes; the window view reads dark/dusk, check the light against the brief",
@@ -864,6 +1070,8 @@
   "R-mediterranean-master-MB1-plate-all-0": "near-pass (p90 30.7 vs 30); bed, nightstands and window sit on the clay",
   "R-mediterranean-master-MB0-plate-all-0": "fail; a plaster ledge across the bed wall not in the clay, bed wider",
   "R-japandi-master-MB0-plate-all-0": "fail; bed lower and wider than the clay",
-  "R-japandi-master-MB1-plate-all-0": "fail on p90; bed and window close by eye, a dark ceiling slab top right not in the clay"
+  "R-japandi-master-MB1-plate-all-0": "fail on p90; bed and window close by eye, a dark ceiling slab top right not in the clay",
+  "R-boho-bath-B1-plate-all-0": "passes camfit, but a shell-framed mirror hangs on the left wall (product in the empty room). The call returned and the image was saved, but the ledger entry was left as 'sending' (interrupted at the FB118 pause); $0.093 counted",
+  "R-nordic-bath-B2-plate-all-0": "fail on p90; shell, mirror and vanity sit on the clay by eye"
  }
 }
