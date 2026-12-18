@@ -15,12 +15,20 @@ export type Env = {
   SUPPLIER_QUEUE: Queue<SupplierJob>;
   RL_WRITE?: RateLimiter;
   RL_CHECKOUT?: RateLimiter;
+  /** MOCK35: the login code requests and checks, by IP and by email */
+  RL_AUTH?: RateLimiter;
   ENVIRONMENT: 'development' | 'preview' | 'production' | 'preview-local' | 'test';
   PAYMENT_PROVIDER: string;
   SUPPLIER_PROVIDER: string;
   ACCESS_TEAM_DOMAIN: string;
   ACCESS_AUD: string;
   // secrets
+  /**
+   * MOCK35 (FB112): signs the guest cookie and the login codes (lib/identity.ts), at least 32 characters. A wrangler
+   * secret in preview and production; api/.dev.vars locally (scripts/reset-local-db.ts). Without it the owner's cart,
+   * the choices and the login answer 503: they fail closed.
+   */
+  SESSION_SECRET?: string;
   PAYMENT_WEBHOOK_SECRET?: string;
   PAYMENT_API_KEY?: string;
   CJ_API_KEY?: string;

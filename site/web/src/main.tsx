@@ -14,6 +14,7 @@ import { preloadRoute } from './pages/lazy';
 import { loadHouse } from './house';
 import { applyDesign } from './design/design';
 import { introWanted, playIntro } from './design/intro';
+import { syncChoices } from './tour/choices';
 
 // The artifact has no <html> tag of its own: set language and direction here (the site's index.html has them too).
 document.documentElement.lang = 'he';
@@ -68,3 +69,5 @@ void Promise.all([
 
 // the saved cart is fetched from the start, beside the page's chunk (shown once the app is mounted)
 void loadCart();
+// MOCK35 (FB112): the wheel choices the server keeps for this owner, before the tour's engine opens a frame
+if (!__ARTIFACT__) void syncChoices();

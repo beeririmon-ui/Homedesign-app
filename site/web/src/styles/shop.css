@@ -691,3 +691,81 @@
 .cart-unavailable {
   padding-block: var(--s-4);
 }
+
+/* MOCK35 (FB112): what "הוספה לסל" came to, at the foot of the screen in every scene (components/AddResult.tsx) */
+.add-result {
+  position: fixed;
+  inset-inline: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  margin-inline: auto;
+  max-width: 420px;
+  z-index: 70;
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+  font: var(--t-detail) var(--f-body);
+  cursor: pointer;
+  animation: add-result-in var(--d-ui-in) var(--e-approach);
+}
+.add-result[data-kind='price_changed'] {
+  border-inline-start: 4px solid var(--accent-ink);
+}
+.add-result[data-kind='unavailable'] {
+  border-inline-start: 4px solid var(--danger);
+}
+@keyframes add-result-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .add-result {
+    animation: none;
+  }
+}
+/* the re-priced cart (components/PriceChanges.tsx) and the checkout's entry and payment step (pages/Checkout.tsx) */
+.price-changes ul {
+  margin: 6px 0 10px;
+  padding-inline-start: 18px;
+}
+.cart-drawer .price-changes {
+  margin: 0 16px 12px;
+}
+.checkout-entry {
+  margin-bottom: 18px;
+}
+.checkout-entry .entry-choice {
+  display: grid;
+  gap: 8px;
+}
+.checkout-entry .login-step {
+  margin-top: 12px;
+}
+.checkout-entry .login-step .btn {
+  margin-top: 8px;
+}
+
+.pay-placeholder h2 {
+  font: var(--t-h3) var(--f-body);
+  margin: 0 0 6px;
+}
+/* MOCK35: a set of different pieces on the product page (pages/Product.tsx) */
+.pdp-set {
+  margin: 8px 0 16px;
+}
+.pdp-set-title {
+  font: var(--t-detail) var(--f-body);
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+.pdp-set ul {
+  margin: 0;
+  padding-inline-start: 18px;
+  font: var(--t-detail) var(--f-body);
+}

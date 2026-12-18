@@ -11,6 +11,8 @@ Usage:
       # /product/list: browse a whole category page by page (see docs/suppliers/cj-categories.md)
   python3 scripts/cj.py product <pid>
   python3 scripts/cj.py freight <vid> [--to IL] [--qty 1]
+  python3 scripts/cj.py stock <vid>
+      # GET /product/stock/queryByVid: the variant's stock by warehouse (MOCK36, the stock refresh)
   python3 scripts/cj.py source <image_url> --name "<n>" [--url U] [--price P] [--remark R]
       # POST /product/sourcing/create (productName + productImage required, each <= 200 chars)
   python3 scripts/cj.py source-status <cjSourcingId> [...]
@@ -98,6 +100,23 @@ def _ok(d):
     return bool(d.get("result", d.get("success")))
 
 
+def stock(vid):
+    """MOCK36: a variant's stock, by warehouse (GET /product/stock/queryByVid). The response shape is read tolerantly:
+    each row's storageNum (else totalInventoryNum, else inventoryNum) is summed; `total` is None when no row has a
+    number. To check against the live answer at the first real run (docs/suppliers/stock-refresh.md)."""
+    d = _req("GET", "/product/stock/queryByVid", {"vid": vid}, token=token())
+    rows = d.get("data") or []
+    if isinstance(rows, dict):
+        rows = [rows]
+    wh, total = [], None
+    for r in rows:
+        n = next((r.get(k) for k in ("storageNum", "totalInventoryNum", "inventoryNum") if isinstance(r.get(k), (int, float))), None)
+        wh.append({"area": r.get("areaEn") or r.get("areaId"), "country": r.get("countryCode"), "qty": n})
+        if n is not None:
+            total = (total or 0) + int(n)
+    return {"vid": vid, "ok": _ok(d), "code": d.get("code"), "message": d.get("message"), "total": total, "warehouses": wh}
+
+
 def sourcing_create(name, image, url=None, price=None, remark=None):
     """CJ Sourcing request (doc 5.1). Returns cjSourcingId on success. Needs the user's approval (studio rules)."""
     body = {"productName": name, "productImage": image}
@@ -125,12 +144,14 @@ if __name__ == "__main__":
     f = sub.add_parser("freight"); f.add_argument("vid"); f.add_argument("--to", default="IL"); f.add_argument("--qty", type=int, default=1)
     so = sub.add_parser("source"); so.add_argument("image"); so.add_argument("--name", required=True); so.add_argument("--url"); so.add_argument("--price"); so.add_argument("--remark")
     ss = sub.add_parser("source-status"); ss.add_argument("ids", nargs="+")
+    st = sub.add_parser("stock"); st.add_argument("vid")
     a = ap.parse_args()
     if a.cmd == "search": res = search(a.q, a.page, a.size)
     elif a.cmd == "list": res = listing(a.q, a.page, a.size, a.category)
     elif a.cmd == "product": res = product(a.pid)
     elif a.cmd == "source": res = sourcing_create(a.name, a.image, a.url, a.price, a.remark)
     elif a.cmd == "source-status": res = sourcing_query(a.ids)
+    elif a.cmd == "stock": res = stock(a.vid)
     else: res = freight(a.vid, a.to, a.qty)
     json.dump(res, sys.stdout, ensure_ascii=False, indent=1)
     print()

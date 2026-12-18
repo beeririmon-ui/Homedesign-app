@@ -16,6 +16,9 @@ Same CLI shape for every source (see aliexpress_source.py, google_vision_source.
           # sends the entries with status "pending" from a record file such as data/leads/cj/sourcing-requests-<date>.json
           # (fields slot, productName, productImage, remark, productUrl?, price?) and writes cjSourcingId/status back into it.
           # CJ allows 5 sourcing requests per day: the batch stops at the limit (code 1600000) and the rest stay "pending".
+  stock   <vid> [...]                                  # MOCK36: GET /product/stock/queryByVid, charged "stock" (10) each,
+          # never cached (stock is read fresh); no registry write. The stock refresh (scripts/sourcing/stock_snapshot.py)
+          # calls read_stock() below
   check   <pid|vid|sku> [...]                          # registry only, no call
   options <pid> [--sku <variantSku>]                    # no call: the `options` object (every variant, studio rules ג,
           # 2026-10-11) built from the cached /product/query response, for a card being written by hand
@@ -162,6 +165,19 @@ def do_freight(a):
 
 SRC_SOURCING = "cj-sourcing"
 MAXLEN = 200  # CJ: productName, productImage, productUrl, remark are each <= 200 chars
+
+
+def read_stock(a, vid):
+    """MOCK36: one variant's stock now (sum over CJ's warehouses), through the budget. Dry run: the cost only, no call.
+    Never cached and never registered: a stock reading is not sourcing."""
+    if a.dry_run:
+        return {"vid": vid, "dry_run": True, "budget": spend(a, "stock")}
+    spend(a, "stock")
+    return cj().stock(vid)
+
+
+def do_stock(a):
+    out([read_stock(a, v) for v in a.vids])
 
 
 def do_source(a):
@@ -538,6 +554,7 @@ def main(argv=None):
     ss = sub.add_parser("source-status"); ss.add_argument("ids", nargs="+")
     sb = sub.add_parser("source-batch"); sb.add_argument("file"); sb.add_argument("--approved"); sb.add_argument("--count", type=int, default=5)
     c = sub.add_parser("check"); c.add_argument("ids", nargs="+")
+    st = sub.add_parser("stock"); st.add_argument("vids", nargs="+")
     op = sub.add_parser("options"); op.add_argument("pid"); op.add_argument("--sku")
     bo = sub.add_parser("backfill-options"); bo.add_argument("paths", nargs="*")
     ic = sub.add_parser("import-cache"); ic.add_argument("dir")
@@ -551,6 +568,8 @@ def main(argv=None):
             do_product(a)
         elif a.cmd == "freight":
             do_freight(a)
+        elif a.cmd == "stock":
+            do_stock(a)
         elif a.cmd == "check":
             reg = registry.load()
             out([{k: v for k, v in registry.check(x, reg, a.force).items() if k != "entry"} for x in a.ids])

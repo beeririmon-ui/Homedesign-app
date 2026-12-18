@@ -1,5 +1,6 @@
 /** D1 queries shared by the routes. Prepared statements only; never string-built SQL with input. */
 import type { Cart, CartLine, Pack } from '@hd/shared';
+import { setPartsOf } from '@hd/shared/set-parts';
 import { HttpError, nowIso } from './http';
 
 const CART_TTL_DAYS = 30;
@@ -19,6 +20,8 @@ type LineRow = {
   /** MOCK34 (FB95): the variant's own units per sale, null when they are the product's */
   sku_sell_qty: number | null;
   price_provisional: number;
+  /** MOCK35: the set's parts (@hd/shared/set-parts) */
+  set_skus_json: string | null;
 };
 
 export async function createCart(db: D1Database, id: string): Promise<void> {
@@ -57,7 +60,7 @@ export async function readCart(db: D1Database, id: string, opts: { prune?: boole
   const { results } = await db
     .prepare(
       `SELECT ci.variant_id, ci.pack, ci.qty, p.id AS product_id, COALESCE(v.line_name_he, p.name_he) AS name_he,
-              v.option_label_he AS option_he, COALESCE(v.sell_qty, p.sell_qty) AS sell_qty, v.sell_qty AS sku_sell_qty,
+              v.option_label_he AS option_he, COALESCE(v.sell_qty, p.sell_qty) AS sell_qty, v.sell_qty AS sku_sell_qty, v.set_skus_json,
               ${VARIANT_PRICE_SQL},
               CASE WHEN v.id IS NOT NULL AND v.active = 1 AND v.set_part = 0 AND v.set_incomplete IS NULL AND p.visible = 1
                         AND p.retail_agorot IS NOT NULL AND p.availability = 'available' THEN 1 ELSE 0 END AS sold
@@ -91,6 +94,7 @@ export async function readCart(db: D1Database, id: string, opts: { prune?: boole
       unit_price_agorot: price,
       line_total_agorot: price * r.qty,
       price_provisional: r.price_provisional === 1 || (unit && r.unit_price_estimated === 1),
+      ...partsOf(r.set_skus_json),
     });
   }
   if (opts.prune && dead.length)
@@ -109,6 +113,13 @@ export async function readCart(db: D1Database, id: string, opts: { prune?: boole
   };
 }
 
+/** MOCK35: a set of different pieces names its parts on the line (S12's unnamed SKUs, the triptych's, do not) */
+function partsOf(json: string | null): { set_parts?: { label_he: string; qty: number }[] } {
+  const parts = setPartsOf(json);
+  if (!parts || parts.length < 2 || !parts.every((p) => p.label_he)) return {};
+  return { set_parts: parts.map((p) => ({ label_he: p.label_he!, qty: p.qty })) };
+}
+
 export async function setCartItem(db: D1Database, cartId: string, variantId: string, pack: Pack, qty: number, house: string | null = null): Promise<void> {
   const now = nowIso();
   if (qty === 0) {
@@ -116,11 +127,11 @@ export async function setCartItem(db: D1Database, cartId: string, variantId: str
   } else {
     const row = await db
       .prepare(
-        `SELECT ${VARIANT_PRICE_SQL}, v.set_part, v.set_incomplete FROM product_variants v JOIN products p ON p.id = v.product_id
+        `SELECT ${VARIANT_PRICE_SQL}, v.set_part, v.set_incomplete, COALESCE(v.sell_qty, p.sell_qty) AS sell_qty FROM product_variants v JOIN products p ON p.id = v.product_id
          WHERE v.id = ? AND v.active = 1 AND p.visible = 1 AND p.retail_agorot IS NOT NULL AND p.availability = 'available'`,
       )
       .bind(variantId)
-      .first<{ unit_retail_agorot: number | null; set_part: number; set_incomplete: string | null }>();
+      .first<{ retail_agorot: number; unit_retail_agorot: number | null; set_part: number; set_incomplete: string | null; sell_qty: number }>();
     if (!row) throw new HttpError(404, 'variant_not_found', 'המוצר לא זמין.');
     // ת9: a part of a set of distinct SKUs (one print of a triptych) is not sold on its own
     if (row.set_part === 1) throw new HttpError(422, 'set_part', 'הפריט הזה נמכר רק כחלק מהסט.');
@@ -130,10 +141,12 @@ export async function setCartItem(db: D1Database, cartId: string, variantId: str
     if (pack === 'unit' && row.unit_retail_agorot === null) throw new HttpError(422, 'pack_unavailable', 'המוצר הזה נמכר רק כסט.');
     await db
       .prepare(
-        `INSERT INTO cart_items (cart_id, variant_id, pack, qty, added_at, house) VALUES (?, ?, ?, ?, ?, ?)
-         ON CONFLICT(cart_id, variant_id, pack) DO UPDATE SET qty = excluded.qty, house = COALESCE(excluded.house, cart_items.house)`,
+        // MOCK35 (FB112): the line's snapshot (its price and units now), which the owner's cart compares on every read
+        `INSERT INTO cart_items (cart_id, variant_id, pack, qty, added_at, house, unit_price_agorot, sell_qty) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(cart_id, variant_id, pack) DO UPDATE SET qty = excluded.qty, house = COALESCE(excluded.house, cart_items.house),
+           unit_price_agorot = excluded.unit_price_agorot, sell_qty = excluded.sell_qty`,
       )
-      .bind(cartId, variantId, pack, qty, now, house)
+      .bind(cartId, variantId, pack, qty, now, house, pack === 'unit' ? row.unit_retail_agorot : row.retail_agorot, pack === 'unit' ? 1 : row.sell_qty)
       .run();
   }
   await db.prepare('UPDATE carts SET updated_at = ? WHERE id = ?').bind(now, cartId).run();

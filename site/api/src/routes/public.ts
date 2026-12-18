@@ -17,12 +17,15 @@ import {
 } from '@hd/shared';
 import { canEmail } from '@hd/shared/email';
 import { lineName, removedHe } from '@hd/shared/lines';
+import { setPartsOf } from '@hd/shared/set-parts';
 import type { AppEnv } from '../env';
 import { HttpError, clientKey, nowIso, orderId, rateLimit, readJson } from '../lib/http';
 import { createCart, economics, openCartOr404, readCart, setCartItem, shippingOptions } from '../lib/store';
 import { paymentProvider } from '../lib/payments';
 import { deliveryView } from '../lib/shipments';
 import { refundTotals } from '../lib/refunds';
+import { identityConfigured, resolveOwner } from '../lib/identity';
+import { ownerCartId, unseenPriceChanges } from '../lib/owner-cart';
 
 export const publicApi = new Hono<AppEnv>();
 
@@ -126,8 +129,16 @@ const view = ({ pruned: _pruned, ...cart }: Awaited<ReturnType<typeof readCart>>
 
 publicApi.post('/cart', async (c) => {
   await rateLimit(c.env.RL_WRITE, `cart:${clientKey(c)}`);
+  // MOCK35 (FB112): a request with an owner (the cookie) has one open cart: it gets that one, and a new one is the owner's
+  const owner = identityConfigured(c.env) ? await resolveOwner(c) : null;
+  const have = owner ? await ownerCartId(c.env.DB, owner) : null;
+  if (have) return c.json(view(await readCart(c.env.DB, have, { prune: true })), 201);
   const id = randomToken(24);
   await createCart(c.env.DB, id);
+  if (owner)
+    await c.env.DB.prepare(`UPDATE carts SET ${owner.kind === 'account' ? 'account_id' : 'guest_id'} = ? WHERE id = ?`)
+      .bind(owner.id, id)
+      .run();
   return c.json(view(await readCart(c.env.DB, id)), 201);
 });
 
@@ -156,6 +167,9 @@ publicApi.post('/checkout', async (c) => {
   // ת11: a line stopped being sold since the buyer last saw the cart: never an order other than the one they saw
   if (cart.pruned) throw new HttpError(409, 'cart_changed', `${removedHe(cart.pruned)} בדקו את ההזמנה ושלחו שוב.`);
   if (!cart.lines.length) throw new HttpError(409, 'cart_empty', 'הסל ריק.');
+  // MOCK35 (FB112): a price that moved since the line was added is charged only once the customer has seen it
+  if (await unseenPriceChanges(c.env.DB, req.cart_id))
+    throw new HttpError(409, 'price_changed', 'המחיר של פריט בסל השתנה מאז שהוספתם אותו. בדקו את הסל ואשרו את המחיר החדש.');
 
   const ship = (await shippingOptions(c.env.DB)).find((s) => s.id === req.shipping_method);
   if (!ship) throw new HttpError(422, 'shipping_unavailable');
@@ -199,8 +213,9 @@ publicApi.post('/checkout', async (c) => {
   if (cart.lines.some((l) => l.pack === 'set' && costOf.get(l.variant_id)?.set_incomplete))
     throw new HttpError(422, 'set_unavailable', 'הסט הזה עוד לא זמין להזמנה.');
   const supplierLinesOf = (l: (typeof cart.lines)[number]): string | null => {
-    const skus = l.pack === 'set' ? costOf.get(l.variant_id)?.set_skus_json : null;
-    return skus ? JSON.stringify((JSON.parse(skus) as string[]).map((supplier_sku) => ({ supplier_sku, qty: 1 }))) : null;
+    // MOCK35: S12's SKUs (one of each) or a set's parts at their own quantities (@hd/shared/set-parts)
+    const parts = l.pack === 'set' ? setPartsOf(costOf.get(l.variant_id)?.set_skus_json) : null;
+    return parts ? JSON.stringify(parts.map(({ supplier_sku, qty }) => ({ supplier_sku, qty }))) : null;
   };
   // ת21: the house each line was added in (the cart keeps it; the order line snapshots it)
   const { results: houses } = await c.env.DB.prepare('SELECT variant_id, pack, house FROM cart_items WHERE cart_id = ?')

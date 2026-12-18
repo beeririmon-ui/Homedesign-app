@@ -13,7 +13,7 @@ import type { TourGrade } from './grade';
 import { FX, MASK_PER_M, TourGL, layer, restDisplay, type Display, type LayerDraw, type Px } from './gl';
 import { metrics, type EffectStat } from './metrics';
 import { pushGeometry } from './push';
-import { keepChoices, keptChoices, memKey, openWith, remember as rememberChoices, type Choices } from './choices';
+import { changedInVisit, keepChoices, keptChoices, lateChoices, markChanged, memKey, openWith, remember as rememberChoices, type Choices } from './choices';
 import {
   NORDIC,
   ROOMS,
@@ -130,7 +130,14 @@ export class TourEngine {
     return this.sel;
   }
   set selection(v: Record<string, number>) {
-    for (const k of Object.keys(v)) if (v[k] !== this.sel[k]) this.touched.add(k);
+    const now: string[] = [];
+    for (const k of Object.keys(v))
+      if (v[k] !== this.sel[k]) {
+        this.touched.add(k);
+        now.push(k);
+      }
+    // MOCK36: and in this visit (a late answer of the server never overrides them: tour/choices.ts)
+    if (now.length) markChanged(memKey(tour), now);
     this.sel = v;
     // MOCK33 (FB97.4): every choice is kept at once (a reload, a product's page and back, another room and back)
     this.remember();
@@ -331,6 +338,22 @@ export class TourEngine {
     if (!this.chosen) return;
     this.chosen.set(g, rememberChoices(this.chosen.get(g) ?? new Map<string, string>(), tour.slots, this.sel, this.touched));
     keepChoices(this.chosen);
+  }
+  /** MOCK36: the key the frame shown keeps its choices under (`<room group>|<style>`: the tests) */
+  get choiceKey(): string {
+    return memKey(tour);
+  }
+  /**
+   * MOCK36: the room's kept choices that came after the frame shown opened (the server's late answer), by slot: the
+   * position the frame should show. Never a slot the visitor changed in this frame or in this visit.
+   */
+  lateChoices(): Record<string, number> {
+    const g = memKey(tour);
+    return lateChoices(this.chosen.get(g), tour.slots, this.sel, (id) => this.touched.has(id) || changedInVisit(g, id));
+  }
+  /** MOCK36: the frame shows these (the server's choices, fx.ts adopt): not the visitor's, so not marked as changed */
+  adopt(changes: Record<string, number>): void {
+    this.sel = { ...this.sel, ...changes };
   }
   /** MOCK12: the selection a frame opens with (the frame shown: its own) */
   selectionFor(r: TourData): Record<string, number> {

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-14",
+ "updated": "2026-12-17",
  "note": "מחיר התחלתי לפי שווי בישראל (חוקי הסטודיו ה.10–13). נבנה מ-data/economics/pricing/*-2026-10-11.json. retail_ils הוא המחיר לצרכן לכל המכירה; עריכה בסטודיו גוברת עליו. flag: ok ≥40%, below-floor 0–40%, loss = מפסיד, לא למכירה. 2026-10-18 (תיקון תמחור): 15 שורות לכרטיסים שהמכירה שלהם אינה N × העלות שבכרטיס (סטים, זוגות, אהיל + סט תלייה): sale_cost_usd ו-sale_shipping_usd הם העלות והמשלוח של המכירה כולה; הסטודיו והאתר קוראים את sale_cost_usd כעלות המכירה, ו-shipping_cost_usd הוא משלוח בלבד (2026-10-18: shipping_includes_usd הוסר מ-9 שורות: 7 אהילים, הקנקן והצנצנת ושלישיית הבקבוק). 2026-10-20 (אין מוצר מפסיד, ה.13 בתיקון 2026-10-20, מדיניות ההחלה): 91 מחירים הועלו למחיר הנמוך שבו המק\"ט שבחדר, ביחידות המכירה, בשיטת ברירת המחדל, לא מפסיד (retail_src initial-no-loss-2026-10-20; המחיר הקודם ב-retail_before_no_loss_ils). flag: ok ≥40%, below-floor 0–40%, above-market = מעל ההשוואה הגבוהה, express-only = רק אקספרס (לא למכירה עד NL2), cannot-compute; flags מוסיף variant-loses-on-site (SITE1) ו-owner-set; no_loss = תרחיש הכותרת, נקודת האיזון, הוריאנטים שמפסידים באתר והיחס להשוואה (data/economics/no-loss-changes-2026-10-20.json). 2026-11-03 (NL1, ישיבת ההחלטות): כרית הוואבי-סאבי ₪69 → ₪89 (retail_before_nl1_ils), המחיר שלא מפסיד בכל המידות; retail_src נשאר studio (החלטת המשתמש). 2026-11-25 (M6-L2, briefs/economics-kids-b1-2026-11-25.md): 10 שורות חדשות לחדרי הילדים ול-B1 (retail_src initial-2026-11-25, עם retail_sku): המחיר מהרשומה של הליקוט האחרון או מ-profit-fix 2026-10-11, והמשלוח רק ממה שכבר בריפו (shipping_il בכרטיס, מטמון הספק, או מק\"ט אח באותו ליסטינג ובאותו משקל, מסומן freight_from_sibling ב-freight-cj.json). כולן עוברות את scripts/economics/no_loss.py. ארבע מהן שורות של המקור שעותק mirror_of קורא (תומכי הספרים, הציפיות עם הסלסול, מנורת המשי 30 והכד השחור). הפירוט: data/leads/economics-kids-b1-2026-11-25.md. 2026-11-28 (גישת ה-API של CJ חזרה, briefs/economics-cj-reactivated-2026-11-28.md): 17 שורות חדשות למוצרי CJ שהסיור המודרני החם הציג 'עוד לא במכירה' (retail_src initial-2026-11-28, או initial-no-loss-2026-11-28 כשמחיר הרשומה הועלה למחיר שלא מפסיד, עם retail_sku). המק\"ט, העלות והמשלוח נבדקו מול ה-API של CJ דרך scripts/cj.py ב-2026-11-28; העלות לא השתנתה באף מוצר. המשלוח בשורה חדשה או מעודכנת ב-freight-cj.json (הצעת CJPacket Eub של היום; לסטים גם sale_quote). המחיר מהרשומה של הליקוט, מ-profit-fix 2026-10-11, או מהקטלוג המודרני החם של המעצב כשאין רשומה. הווילון הפשתני ומנורת קוביית הטרוורטין נבדקו ולא קיבלו שורה: עם מחיר הם נכנסים לקטלוג החנות, ותוויות האפשרויות שלהם באותיות לטיניות עוצרות את הבנייה (ת12). כולן עוברות את scripts/economics/no_loss.py. הפירוט: data/leads/economics-cj-2026-11-28.md. 2026-11-28 (המשך, briefs/cj-followup-labels-rebuild-2026-11-28.md): הווילון הפשתני (curtains-cj-linen-yarn-sheer-tab, ₪229) ומנורת קוביית הטרוורטין (wall-sconce-cj-travertine-cube-updown-12, ₪299) קיבלו שורה (retail_src initial-2026-11-28) אחרי שתוויות האפשרויות שלהם נכתבו בעברית ב-data/catalog/option-labels-he.json; המספרים מהיומן, ושורות המשלוח שלהם כבר היו ב-freight-cj.json. שמיכת המוסלין (sofa-cover-cj-cotton-muslin-fringe) ₪129 → ₪139, המחיר הנמוך שלא מפסיד במק\"ט שבחדר (retail_src initial-no-loss-2026-11-28; המחיר הקודם ב-retail_before_no_loss_ils). שלושתן עברו את refresh_rows של scripts/economics/no_loss.py. 2026-12-04 (FB48, החלטת הבעלים; data/economics/prices-fb48-2026-12-04.md): 6 שורות חדשות למוצרי AliExpress, עם retail_sku, sell_qty ו-price_for_qty. ארבע לפי FB48 (retail_src owner-fb48-2026-12-04): זוג וילוני הקנים של הבוהו ושלושת וילונות הגלגלים (קרמל, חום-טאן וחול-שיבולת), לזוג, במחיר הנמוך שמסתיים ב-9 ומשאיר 40%; החול-שיבולת ב-₪299 ופאנל אחד ב-₪169 (unit_retail_ils). שתיים מחיר התחלתי (retail_src initial-2026-12-04): מתקן הסבון מחרס (סט 3, מלאי 4 במק\"ט A) והפמוטים של הכפרי המודרני (זוג). המשלוח מהמק\"ט שבחדר בכרטיס (הצעת AliExpress של 2026-12-04), בלי שורה בקובצי המשלוח. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על השורות האלה. 2026-12-04 (FB49, החלטת הבעלים; data/economics/prices-fb48-2026-12-04.md): וילון החום-טאן (curtains-aliexpress-japanese-tan-linen-sheer-200x260) נמכר כפאנל בודד ב-₪349 (sell_qty 1, retail_src owner-fb49-2026-12-04); קודם זוג ב-₪679 (retail_before_fb49_ils). המרווח 40.1%. 2026-12-05 (סבב התמחור של הסלון היפני M0-J, FB43 ו-FB52): 8 שורות חדשות למוצרים 'לתמחור' בבריף (פרק 5), במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה, או במחיר שכבר הופיע בסטודיו כשהוא גבוה ממנו (לא מורידים); retail_src initial-2026-12-05 (data/economics/prices-m0j-2026-12-05.md). 2026-12-08 (סבב התמחור של המטבח ופינת האוכל היפניים D1-J/D2-J, FB43; data/economics/prices-dj-2026-12-08.md): 2 שורות חדשות, במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה: זוג קרשי האגוז (₪349, עם sale_cost_usd לשני המק\"טים B ו-F) והאגרטל המט המתרחב (₪199 ל-White L שבכרטיס; Black L, האפשרות שבחדר, ב-₪209 באתר); retail_src initial-2026-12-08. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על שתי השורות. חמישה מוצרים לא קיבלו שורה: ב-40% מחירם גבוה בבירור מהשוק בישראל, והם נשארים לבעלים (פמוטי הלבה, כרית הספסל, הקערה הגלית, מנורת האבן ומגבות המטבח). 2026-12-08 (FB55, החלטת הבעלים על חמשת המוצרים שנעצרו בסבב D1-J/D2-J; data/economics/prices-dj-2026-12-08.md): 5 שורות חדשות (retail_src owner-fb55-2026-12-08), לפי כלל המתאם: המחיר של 25% אם הוא עד הקצה העליון של השוק, אחרת המחיר של 40%. בכל החמישה המחיר של 25% מעל השוק, ולכן כולם במחיר של 40% ('יקר'): פמוטי הלבה ₪459, כרית הספסל ₪389, הקערה הגלית ₪199, מנורת האבן ₪559 וסט המגבות ₪159. בכרית, בקערה ובמגבות אין הצעה למק\"ט שבכרטיס (AE חסום), ולכן המשלוח של מק\"ט אח באותו ליסטינג נרשם ב-shipping_cost_usd, עם ship_estimated. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows, רק על חמש השורות. 2026-12-08 (FB55, התיקון של המתאם: המחיר של 25% נרשם עד 10% מעל הקצה העליון של השוק): שלוש מהשורות של FB55 ירדו למחיר של 25% כחריג FB55 (הרצפה 25%): כרית הספסל ₪389 → ₪299, הקערה הגלית ₪199 → ₪149, מנורת האבן ₪559 → ₪429. פמוטי הלבה (₪459) וסט המגבות (₪159) נשארו במחיר של 40%. refresh_rows רק על שלוש השורות. 2026-12-09 (סבב התמחור של המוצרים שמוצגים באתר בלי מחיר, FB56, FB43; data/economics/prices-site-unpriced-2026-12-09.md): 7 שורות חדשות, במחיר הנמוך שמסתיים ב-9 ונותן 40% ומעלה: מנורת הקיר מבמבוק ₪169 (המחיר שהסטודיו כבר הציג), זוג מגבות חלת הדבש ₪149 (מגבת אחת ₪99), טבעת המגבת ₪99, האגרטל המט המתרחב ₪199 (תאום של vase-cj-matte-frosted-tapered-28; Black L ב-₪209 באתר), זוג קרשי החיתוך ₪249 (\"M L\", עם sale_cost_usd; קרש L אחד ₪169), אגרטל הוואבי-סאבי ₪269 (משלוח של מק\"ט אח ב-shipping_cost_usd, עם ship_estimated) וההדפס המופשט ₪69 (השלישייה TL2356-3pcs ב-₪129 באתר); retail_src initial-2026-12-09. שדות הרווחיות וה-no_loss נכתבו ב-refresh_rows של scripts/economics/no_loss.py, רק על שבע השורות. תשעה כרטיסים לא קיבלו שורה ונשארים לבעלים או למנהל: ב-40% יקרים בבירור מהשוק (העציץ במדף הרחצה, התלויה בקפלים, סל החבל D30), מוצרים של קמעונאים ישראליים (שולחן IDANA, הנר והשטיח של Fox Home, השטיח של IKEA), שלישיית ההדפסים הים-תיכונית (הסט לא הוגדר, PR1), והצנצנות, שיש להן שורה בשם הכרטיס (canisters-zendrop-matte-ceramic-bamboo-lid-sml) והסיור מפנה לשם הקובץ. 2026-12-09 (FB59 וסלון הכפרי המודרני M0-MC; data/economics/prices-site-unpriced-2026-12-09.md): הסל הדו-גוני (₪89, ‏35%) מסומן חריג FB59 (retail_src owner-fb59-2026-12-09), המחיר לא שונה. בשלוש כריות שברירת המחדל שלהן עברה למק\"ט של M0-MC נרשם retail_sku: הפרחונית …795, הקורדרוי CJZT225803414NM והמשבצת CJZT242978820TG; המחירים לא שונו. הראנר והמוסלין נשארו על ברירת המחדל של המודרני החם (קרמל, פקאן), והמק\"טים של M0-MC נרשמו בכרטיס כ-room_variants. שמיכת הוופל הלבנה (CJZW275832201AZ) לא קיבלה שורה: ב-40% ₪239, מעל השוק. refresh_rows רק על ארבע השורות. 2026-12-09 (המוסלין ב-Flax): sku_retail_ils ‏CJYD205807538LO ₪199 (40.4%), בתוך השוק; refresh_rows רק על השורה. 2026-12-09 (FB60): שמיכת הוופל הלבנה של סט B ב-M0-MC ב-₪199 (31.6%), חריג באישור הבעלים; השורה מעוגנת לחאקי שבכרטיס, והלבן נעול ב-sku_retail_ils. refresh_rows רק על השורה. 2026-12-09 (סלון הכפרי המודרני M0-MC, QA M0MC-F10; data/economics/prices-m0mc-2026-12-09.md): 4 שורות חדשות, retail_src initial-2026-12-09, עם retail_sku: הקליעה ₪89 (המחיר שכבר הוצג; ב-40% ₪79), הכד ₪279, פמוטי הצלחת, זוג ₪229, ומנורת הרצפה ₪1,259 (המשלוח הערכה, ship_estimated). זוג מנורות הקיר (₪909) והמגש (₪159) נעצרו: ב-40% מחירם גבוה בבירור מהשוק בישראל. refresh_rows רק על ארבע השורות. 2026-12-09 (FB65, data/economics/prices-m0mc-2026-12-09.md): שורה אחת, המגש ₪119 (P25, חריג FB65, retail_src owner-fb65-2026-12-09). זוג מנורות הקיר לא נרשם (P25 ₪699, 12% מעל ₪624). refresh_rows רק על השורה. 2026-12-10 (FB67, data/economics/prices-fb67-prints-2026-12-10.md): 13 שורות חדשות להדפסים ללא מסגרת (11 כרטיסי framed-art ו-3 כרטיסי ילדים של FB67), בכל שורה המק\"ט שבכרטיס ו-sku_retail_ils למידות ולעיצובים האחרים שנבחרו. refresh_rows רק על השורות החדשות. 2026-12-14 (MOCK32, FB43/FB55/FB90; status/fb90-audit-2026-12-14.md): 2 prices raised to the 40% price, both within the market: מגש הטרוורטין (pool-cj-travertine-organic-tray-24, read by the bath and work copies) ₪169 → ₪299, מנורת הקיר 'פרח' ב-D2-MC ₪539 → ₪609 (המחיר הקודם ב-retail_before_mock32_ils). שורה חדשה: סל החבל D30 (basket-cj-jute-cotton-rope-cylinder-30-work): ₪139 לשמנת שבכרטיס, ו-sku_retail_ils ‏₪159 ליוטה D30 (CJYD195774305EV) שבגלגלי W0 ו-MB1; שניהם 40% לפי FB55 ('יקר'). refresh_rows רק על שלוש השורות.",
  "sources": [
   "data/economics/pricing/living-room-2026-10-11.json",
@@ -25901,18 +25901,18 @@
    }
   },
   "framed-prints-aliexpress-watercolour-sun-and-rainbow-nursery-prints": {
-   "retail_ils": 69,
-   "retail_src": "fb101-ae-2026-12-17 (FB43 40%)",
-   "price_for_qty": 1,
-   "customer_total_ils": 98,
-   "margin_pct": 44.0,
-   "contribution_ils": 25.71,
+   "retail_ils": 109,
+   "retail_src": "mock35-2026-12-17 (FB43 40%)",
+   "price_for_qty": 2,
+   "customer_total_ils": 138,
+   "margin_pct": 40.2,
+   "contribution_ils": 37.15,
    "flag": "ok",
    "flags": [
     "ok"
    ],
    "ship_estimated": false,
-   "price_note": "FB101-AE (2026-12-17): ₪69 ל-1 יח'. FB43 40%. נחיתה ₪25.51 (עלות $5.74, משלוח: הסטודיו (card): המק\"ט שבחדר 6-13), תרומה ₪25.71, 44.0% לפני CAC. שוק: עד ₪140.0. AE: ליסטינג, מחיר, מלאי (491) ומשלוח ל-IL אומתו חי ב-API ב-2026-12-17 (AliExpress Selection Standard $1.99, 6-13 יום).",
+   "price_note": "MOCK35 (2026-12-17): ₪109 לזוג (2 הדפסים של המק\"ט שבחדר; העמדה דורשת סט של 2). FB43 40%. נחיתה ₪44.45 (עלות $5.74 × 2, משלוח AliExpress Selection Standard $1.99 לזוג, 6-13 יום), תרומה ₪37.15, 40.2% לפני CAC. שוק: עד ₪140.0. קודם ₪69 להדפס אחד (FB101-AE).",
    "retail_sku": "12000036933576048",
    "source": {
     "fb101_ae": {
@@ -25935,6 +25935,11 @@
    "il_value": {
     "high": 140.0,
     "basis": "no_loss.py highest comp"
+   },
+   "retail_before_mock35_ils": 69,
+   "sell_qty": 2,
+   "sku_sell_qty": {
+    "12000036933576048": 2
    }
   },
   "doll-aliexpress-cotton-filled-waldorf-doll-512465": {
@@ -32221,7 +32226,7 @@
     "pdp-size-pending"
    ],
    "ship_estimated": false,
-   "price_note": "FB101-AE (2026-12-17): ₪469 ל-1 יח'. FB43 40%. נחיתה ₪194.24 (עלות $22.39, משלוח: הסטודיו (card): המק\"ט שבחדר 22-27), תרומה ₪160.84, 40.5% לפני CAC. שוק: לא נבדק (market-check-pending). CJ: מהמטמון בלבד (product ו-freight של 2026-12-14; בלי קריאה חדשה, FB105). Ø50 לא נמכר עד שורת freight משלו.",
+   "price_note": "FB101-AE (2026-12-17): ₪469 ל-1 יח'. FB43 40%. נחיתה ₪194.24 (עלות $22.39, משלוח: הסטודיו (card): המק\"ט שבחדר 22-27), תרומה ₪160.84, 40.5% לפני CAC. שוק: לא נבדק (market-check-pending). CJ: מהמטמון בלבד (product ו-freight של 2026-12-14; בלי קריאה חדשה, FB105). Ø50 לא נמכר עד שורת freight משלו. loose-ends 2026-12-17: אפשרות Ø50 (CJYD219411302BY, ₪689 ב-40%): בתוך שוק התלויות הקלועות Ø45–60 ₪530–799; FB55 לא נדרש. השורה (Ø40 ₪469) לא נבדקה כאן.",
    "retail_sku": "CJYD219411301AZ",
    "source": {
     "fb101_cjcache": {
@@ -32347,14 +32352,14 @@
    "customer_total_ils": 308,
    "margin_pct": 41.7,
    "contribution_ils": 98.58,
-   "flag": "ok",
+   "flag": "above-market",
    "flags": [
-    "ok",
-    "market-check-pending",
-    "above-market-check"
+    "above-market-check",
+    "above-market",
+    "alt-search-open"
    ],
    "ship_estimated": false,
-   "price_note": "FB101-AE r2 (2026-12-17): ₪279 ל-1 יח'. FB43 40%. נחיתה ₪112.17 (עלות $16.00, משלוח $17.99, 11-19 יום), תרומה ₪98.58, 41.7% לפני CAC. שוק: לא נבדק (market-check-pending). AE: ליסטינג, מחיר, מלאי ומשלוח ל-IL אומתו חי ב-API ב-2026-12-17.",
+   "price_note": "FB101-AE r2 (2026-12-17): ₪279 ל-1 יח'. FB43 40%. נחיתה ₪112.17 (עלות $16.00, משלוח $17.99, 11-19 יום), תרומה ₪98.58, 41.7% לפני CAC.  AE: ליסטינג, מחיר, מלאי ומשלוח ל-IL אומתו חי ב-API ב-2026-12-17. loose-ends 2026-12-17: שוק: עציץ קרמיקה קטן ₪11–20 (הום סנטר), עבודת יד קטן כ-$32 (כ-₪105–120). FB55 25% (₪209) הוא 1.7x הקצה העליון ₪120: נשאר ₪279 (יקר), חיפוש חלופה פתוח.",
    "retail_sku": "12000058389302453",
    "source": {
     "fb101_ae_r2": {
@@ -32371,7 +32376,11 @@
      }
     }
    },
-   "updated_at": "2026-12-17T00:00:00Z"
+   "updated_at": "2026-12-17T00:00:00Z",
+   "il_value": {
+    "high": 120,
+    "basis": "web check 2026-12-17 (data/leads/loose-ends-2026-12-17.md)"
+   }
   },
   "pillowcases-cj-washed-linen-envelope-pair-48x74-caramel": {
    "retail_ils": 179,
@@ -34015,10 +34024,10 @@
    "flag": "ok",
    "flags": [
     "ok",
-    "market-check-pending"
+    "market-checked"
    ],
    "ship_estimated": false,
-   "price_note": "FB104b (2026-12-17): ₪679. FB43 40%. נחיתה ₪283.96 (עלות $31.25, משלוח $54.80: CJYD315620823WD ×1: CJPacket Eub 12-50 d $54.8/pc), תרומה ₪230.64, 40.1% לפני CAC. שוק: לא נבדק (market-check-pending). CJ: ליסטינג, מחיר ומשלוח אומתו ב-API ב-2026-12-17.",
+   "price_note": "FB104b (2026-12-17): ₪679. FB43 40%. נחיתה ₪283.96 (עלות $31.25, משלוח $54.80: CJYD315620823WD ×1: CJPacket Eub 12-50 d $54.8/pc), תרומה ₪230.64, 40.1% לפני CAC.  CJ: ליסטינג, מחיר ומשלוח אומתו ב-API ב-2026-12-17. loose-ends 2026-12-17: שוק: תלויות ראטן/קש Ø45–60 בישראל ₪530–799 (משו משו ₪530–640 במבצע, מחירון ₪757–914; in and out ₪799; ברק ₪650 מחירון); ₪679 בתוך הטווח. FB55 לא נדרש: 40% נשאר.",
    "source": {
     "fb104b": {
      "date": "2026-12-17",
@@ -34037,7 +34046,11 @@
    },
    "updated_at": "2026-12-17T00:00:00Z",
    "retail_sku": "CJYD315620823WD",
-   "shipping_cost_usd": 54.8
+   "shipping_cost_usd": 54.8,
+   "il_value": {
+    "high": 799,
+    "basis": "web check 2026-12-17 (data/leads/loose-ends-2026-12-17.md)"
+   }
   },
   "pendant-cj-woven-straw-dome-40": {
    "retail_ils": 509,
@@ -34363,10 +34376,11 @@
    "flag": "ok",
    "flags": [
     "ok",
-    "market-check-pending"
+    "market-checked",
+    "alt-search-open"
    ],
    "ship_estimated": false,
-   "price_note": "FB104b (2026-12-17): ₪849. FB43 40%. נחיתה ₪353.86 (עלות $65.42, משלוח $41.81: CJJT147992703CX ×1: CJPacket Eub 12-50 d $41.81/pc), תרומה ₪289.89, 40.3% לפני CAC. שוק: לא נבדק (market-check-pending). CJ: ליסטינג, מחיר ומשלוח אומתו ב-API ב-2026-12-17.",
+   "price_note": "FB104b (2026-12-17): ₪849. FB43 40%. נחיתה ₪353.86 (עלות $65.42, משלוח $41.81: CJJT147992703CX ×1: CJPacket Eub 12-50 d $41.81/pc), תרומה ₪289.89, 40.3% לפני CAC.  CJ: ליסטינג, מחיר ומשלוח אומתו ב-API ב-2026-12-17. loose-ends 2026-12-17: שוק: קישוטי קש קלועים לקיר בעבודת יד בישראל ₪450 (Ø30–35), ₪590 (Ø50), ₪890 (Ø78), לפריט בודד; ₪849 לאשכול של 4 עם Ø55 בתוך הטווח. סלי קש מיובאים בודדים ₪20–80 זולים בהרבה, ולכן חיפוש חלופה זולה פתוח. FB55 לא נדרש: 40% נשאר.",
    "source": {
     "fb104b": {
      "date": "2026-12-17",
@@ -34385,7 +34399,11 @@
    },
    "updated_at": "2026-12-17T00:00:00Z",
    "retail_sku": "CJJT147992703CX",
-   "shipping_cost_usd": 41.81
+   "shipping_cost_usd": 41.81,
+   "il_value": {
+    "high": 890,
+    "basis": "web check 2026-12-17 (data/leads/loose-ends-2026-12-17.md)"
+   }
   },
   "framed-art-cj-straw-woven-wall-plates-set4": {
    "retail_ils": 259,
@@ -34465,10 +34483,10 @@
    "flag": "ok",
    "flags": [
     "ok",
-    "market-check-pending"
+    "market-checked"
    ],
    "ship_estimated": false,
-   "price_note": "FB104b (2026-12-17): ₪819. FB43 40%. נחיתה ₪342.21 (עלות $59.36, משלוח $44.34: CJJT168607003CX ×1: CJPacket Eub 12-50 d $44.34/pc), תרומה ₪278.75, 40.2% לפני CAC. שוק: לא נבדק (market-check-pending). CJ: ליסטינג, מחיר ומשלוח אומתו ב-API ב-2026-12-17.",
+   "price_note": "FB104b (2026-12-17): ₪819. FB43 40%. נחיתה ₪342.21 (עלות $59.36, משלוח $44.34: CJJT168607003CX ×1: CJPacket Eub 12-50 d $44.34/pc), תרומה ₪278.75, 40.2% לפני CAC.  CJ: ליסטינג, מחיר ומשלוח אומתו ב-API ב-2026-12-17. loose-ends 2026-12-17: שוק: ציור תבליט/שפכטל בעבודת יד 70×100 בישראל ₪719–1,000 (OLA ₪719–799, Maayan-Art ₪1,000); ₪819 בתוך הטווח. FB55 לא נדרש: 40% נשאר.",
    "source": {
     "fb104b": {
      "date": "2026-12-17",
@@ -34487,7 +34505,11 @@
    },
    "updated_at": "2026-12-17T00:00:00Z",
    "retail_sku": "CJJT168607003CX",
-   "shipping_cost_usd": 44.34
+   "shipping_cost_usd": 44.34,
+   "il_value": {
+    "high": 1000,
+    "basis": "web check 2026-12-17 (data/leads/loose-ends-2026-12-17.md)"
+   }
   },
   "framed-art-cj-white-relief-pair-b-a-40x60": {
    "retail_ils": 499,
@@ -34813,15 +34835,15 @@
    "customer_total_ils": 479,
    "margin_pct": 40.1,
    "contribution_ils": 162.8,
-   "flag": "ok",
+   "flag": "above-market",
    "flags": [
-    "ok",
-    "market-check-pending",
     "new-store-0-reviews",
-    "qty-freight-estimated"
+    "qty-freight-estimated",
+    "above-market",
+    "alt-search-open"
    ],
    "ship_estimated": false,
-   "price_note": "FB101-AE r2 (2026-12-17): ₪479 ל-2 יח'. FB43 40%. נחיתה ₪199.88 (עלות $29.29, משלוח $1.99, 6-13 יום), תרומה ₪162.80, 40.1% לפני CAC. שוק: לא נבדק (market-check-pending). AE: ליסטינג, מחיר, מלאי ומשלוח ל-IL אומתו חי ב-API ב-2026-12-17.",
+   "price_note": "FB101-AE r2 (2026-12-17): ₪479 ל-2 יח'. FB43 40%. נחיתה ₪199.88 (עלות $29.29, משלוח $1.99, 6-13 יום), תרומה ₪162.80, 40.1% לפני CAC.  AE: ליסטינג, מחיר, מלאי ומשלוח ל-IL אומתו חי ב-API ב-2026-12-17. loose-ends 2026-12-17: שוק: מדף אורן פשוט ₪44.90–119.90 (הום סנטר), מדף ספרים לילדים עומד ₪285 (SASSI); הזוג הנורדי הקודם נבדק מול קצה ₪158 (fb55-2026-12-11). קצה לזוג כ-₪240. FB55 25% (₪369) הוא 1.54x: נשאר ₪479 (יקר), חיפוש חלופה פתוח.",
    "retail_sku": "12000040803689823",
    "source": {
     "fb101_ae_r2": {
@@ -34838,7 +34860,11 @@
      }
     }
    },
-   "updated_at": "2026-12-17T00:00:00Z"
+   "updated_at": "2026-12-17T00:00:00Z",
+   "il_value": {
+    "high": 240,
+    "basis": "web check 2026-12-17 (data/leads/loose-ends-2026-12-17.md)"
+   }
   },
   "dining-pendant-aliexpress-handwoven-bamboo-wave-50x27-317791": {
    "retail_ils": 299,
@@ -35516,6 +35542,45 @@
       "days": "13-20"
      }
     }
+   },
+   "updated_at": "2026-12-17T00:00:00Z"
+  },
+  "pendant-cj-oak-stem-fabric-drum": {
+   "retail_ils": 659,
+   "retail_src": "loose-ends-2026-12-17 (FB43 40%; FB55 25% ₪509 still >10% over the market top ₪219: stays expensive, alternative search open)",
+   "price_for_qty": 1,
+   "customer_total_ils": 659,
+   "margin_pct": 40.1,
+   "contribution_ils": 223.7,
+   "flag": "above-market",
+   "flags": [
+    "above-market",
+    "alt-search-open",
+    "no-ce-declared"
+   ],
+   "ship_estimated": false,
+   "price_note": "loose-ends (2026-12-17): ₪659 ל-1 יח'. FB43 40%; FB55 25% (₪509) is 2.3x the closest IL comparable (אהיל בד תלוי 30–35, ₪169–219; תלויות עץ/קש 40 מ-₪599.90 הן קטגוריה אחרת): stays expensive, חיפוש חלופה פתוח. נחיתה ₪275.71 (עלות $21.70, משלוח CJPacket Sensitive 22-27 d $61.85), תרומה ₪223.70, 40.1% לפני CAC. שוק: עד ₪219 (השוואה ישירה). CJ: ליסטינג, מחיר ומשלוח אומתו חי ב-API ב-2026-12-17. בלי CE מוצהר (FB77/FB83).",
+   "retail_sku": "CJTH119845602BY",
+   "shipping_cost_usd": 61.85,
+   "source": {
+    "loose_ends": {
+     "date": "2026-12-17",
+     "log": "data/leads/loose-ends-2026-12-17.md",
+     "cj_api": [
+      {
+       "pid": "1410516049559949312",
+       "vid": "1410516051044732928",
+       "sku": "CJTH119845602BY",
+       "qty": 1,
+       "cost_usd": 21.7
+      }
+     ],
+     "freight_quote": "CJTH119845602BY ×1: CJPacket Sensitive 22-27 d $61.85/pc (cheapest; no Eub line)"
+    }
+   },
+   "il_value": {
+    "high": 219,
+    "basis": "web check 2026-12-17 (mixmax fabric drum pendant 30–35 ₪169–219)"
    },
    "updated_at": "2026-12-17T00:00:00Z"
   }

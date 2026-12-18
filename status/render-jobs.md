@@ -4,23 +4,23 @@
 
 ## 0. בקצרה
 
-- **7,499 משימות** במספור קבוע `R-<style>-<room>-<frame>-<stage>-<slot>-<option>`; 7,073 מהן קריאות תמונה, והשאר קוד (clay, פיצול, הדפסים).
-- **מוכנות להרצה (planned):** 2,656; **חסומות במוצר חסר:** 4,667; **ממלאי מקום של שטיח (FB43):** 39 (ברירת המחדל מצוירת בגיבור מטקסט; אפשרויות ריקות מחכות לשטיח של שותף); כבר נעשו: 19; בתור של var2 (שורות Q): 118.
-- **עלות משוערת של כל ה-planned:** Google ‏$221.76 (×1.25 לטייקים: $277.08) מול var2 ‏912,480 קרדיט (×1.25: 1,140,552).
-- **עריכות הקבוצה מותנות:** 155 רשומות, אבל לפי גיליונות שלב 1 צפויות כ-104 (2 לפריים, 52 פריימים). הצפי: $10.82 במקום $16.12 ב-Google, 41,600 במקום 62,000 ב-var2.
+- **7,503 משימות** במספור קבוע `R-<style>-<room>-<frame>-<stage>-<slot>-<option>`; 7,099 מהן קריאות תמונה, והשאר קוד (clay, פיצול, הדפסים).
+- **מוכנות להרצה (planned):** 2,133; **חסומות במוצר חסר:** 5,194; **ממלאי מקום של שטיח (FB43):** 39 (ברירת המחדל מצוירת בגיבור מטקסט; אפשרויות ריקות מחכות לשטיח של שותף); כבר נעשו: 19; בתור של var2 (שורות Q): 118.
+- **עלות משוערת של כל ה-planned:** Google ‏$170.61 (×1.25 לטייקים: $213.15) מול var2 ‏712,640 קרדיט (×1.25: 890,752).
+- **עריכות הקבוצה מותנות:** 155 רשומות, אבל לפי גיליונות שלב 1 צפויות כ-104 (2 לפריים, 52 פריימים). הצפי: $10.81 במקום $16.12 ב-Google, 41,600 במקום 62,000 ב-var2.
 
 ## 1. לפי שלב
 
 | | jobs | planned | of them conditional | blocked | placeholder (FB43) | done before | on the var2 queue | Google $ | Google $ ×1.25 | var2 credits | var2 ×1.25 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | clay | 56 | 48 | 0 | 0 | 0 | 8 | 0 | $0.00 | $0.00 | 0 | 0 |
-| still | 470 | 449 | 0 | 0 | 0 | 0 | 21 | $30.31 | $37.85 | 143,680 | 179,600 |
+| still | 463 | 442 | 0 | 0 | 0 | 0 | 21 | $29.83 | $37.26 | 141,440 | 176,800 |
 | plate | 56 | 48 | 0 | 0 | 0 | 4 | 4 | $4.92 | $6.15 | 31,200 | 38,976 |
 | hero | 56 | 48 | 0 | 0 | 0 | 3 | 5 | $5.13 | $6.40 | 31,200 | 38,976 |
-| edit | 356 | 155 | 155 | 145 | 39 | 4 | 13 | $16.12 | $20.14 | 62,000 | 77,500 |
+| edit | 360 | 155 | 155 | 149 | 39 | 4 | 13 | $16.12 | $20.14 | 62,000 | 77,500 |
 | sample | 92 | 88 | 0 | 0 | 0 | 0 | 4 | $9.03 | $11.28 | 35,200 | 44,000 |
 | split | 56 | 52 | 0 | 0 | 0 | 0 | 4 | $0.00 | $0.00 | 0 | 0 |
-| wheel | 6289 | 1768 | 0 | 4521 | 0 | 0 | 0 | $156.26 | $195.25 | 609,200 | 761,500 |
+| wheel | 6296 | 1252 | 0 | 5044 | 0 | 0 | 0 | $105.58 | $131.92 | 411,600 | 514,500 |
 | q | 68 | 0 | 0 | 1 | 0 | 0 | 67 | $0.00 | $0.00 | 0 | 0 |
 
 ## 2. לפי נקודת אישור (FB101: מנות)
@@ -30,8 +30,8 @@
 
 | | jobs | planned | of them conditional | blocked | placeholder (FB43) | done before | on the var2 queue | Google $ | Google $ ×1.25 | var2 credits | var2 ×1.25 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| AP2-BATCH | 906 | 652 | 155 | 145 | 39 | 19 | 51 | $49.58 | $61.93 | 227,760 | 284,652 |
-| AP3-BATCH | 6525 | 2004 | 0 | 4521 | 0 | 0 | 0 | $172.19 | $215.14 | 684,720 | 855,900 |
+| AP2-BATCH | 910 | 652 | 155 | 149 | 39 | 19 | 51 | $49.57 | $61.93 | 227,760 | 284,652 |
+| AP3-BATCH | 6525 | 1481 | 0 | 5044 | 0 | 0 | 0 | $121.03 | $151.22 | 484,880 | 606,100 |
 | approved (var2 queue) | 66 | 0 | 0 | 1 | 0 | 0 | 65 | $0.00 | $0.00 | 0 | 0 |
 | owner approval of the line | 2 | 0 | 0 | 0 | 0 | 0 | 2 | $0.00 | $0.00 | 0 | 0 |
 
@@ -39,11 +39,11 @@
 
 | | jobs | planned | of them conditional | blocked | placeholder (FB43) | done before | on the var2 queue | Google $ | Google $ ×1.25 | var2 credits | var2 ×1.25 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| nordic | 1337 | 530 | 23 | 753 | 7 | 7 | 40 | $44.52 | $55.62 | 182,760 | 228,444 |
-| modern-country | 1620 | 501 | 25 | 1072 | 7 | 12 | 28 | $41.46 | $51.81 | 169,640 | 212,044 |
-| boho | 1744 | 624 | 41 | 1106 | 9 | 0 | 5 | $51.40 | $64.21 | 213,620 | 267,012 |
-| mediterranean | 1603 | 596 | 36 | 993 | 10 | 0 | 4 | $50.15 | $62.66 | 205,620 | 257,012 |
-| japandi | 1161 | 405 | 30 | 742 | 6 | 0 | 8 | $34.24 | $42.78 | 140,840 | 176,040 |
+| nordic | 1336 | 396 | 23 | 886 | 7 | 7 | 40 | $30.87 | $38.57 | 129,400 | 161,744 |
+| modern-country | 1621 | 412 | 25 | 1162 | 7 | 12 | 28 | $32.81 | $40.99 | 135,960 | 169,944 |
+| boho | 1750 | 540 | 42 | 1196 | 9 | 0 | 5 | $43.36 | $54.17 | 182,180 | 227,712 |
+| mediterranean | 1601 | 479 | 36 | 1108 | 10 | 0 | 4 | $38.32 | $47.87 | 159,380 | 199,212 |
+| japandi | 1161 | 306 | 29 | 841 | 6 | 0 | 8 | $25.24 | $31.54 | 105,720 | 132,140 |
 | warm-modern | 27 | 0 | 0 | 0 | 0 | 0 | 27 | $0.00 | $0.00 | 0 | 0 |
 | all | 7 | 0 | 0 | 1 | 0 | 0 | 6 | $0.00 | $0.00 | 0 | 0 |
 
@@ -51,38 +51,38 @@
 
 | | jobs | planned | of them conditional | blocked | placeholder (FB43) | done before | on the var2 queue | Google $ | Google $ ×1.25 | var2 credits | var2 ×1.25 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| nordic/master | 327 | 151 | 0 | 142 | 2 | 5 | 27 | $12.62 | $15.76 | 51,520 | 64,400 |
-| nordic/boy | 165 | 79 | 3 | 82 | 1 | 1 | 2 | $7.03 | $8.78 | 28,800 | 36,000 |
-| nordic/girl | 142 | 56 | 3 | 82 | 1 | 1 | 2 | $5.47 | $6.84 | 21,440 | 26,800 |
-| nordic/work | 120 | 51 | 3 | 68 | 1 | 0 | 0 | $4.14 | $5.18 | 16,900 | 21,124 |
+| nordic/master | 322 | 133 | 0 | 155 | 2 | 5 | 27 | $10.95 | $13.68 | 44,720 | 55,900 |
+| nordic/boy | 164 | 49 | 3 | 111 | 1 | 1 | 2 | $3.98 | $4.98 | 16,880 | 21,100 |
+| nordic/girl | 142 | 27 | 3 | 111 | 1 | 1 | 2 | $2.50 | $3.12 | 9,840 | 12,300 |
+| nordic/work | 125 | 36 | 3 | 88 | 1 | 0 | 0 | $2.50 | $3.12 | 10,660 | 13,324 |
 | nordic/bath | 228 | 45 | 5 | 183 | 0 | 0 | 0 | $3.59 | $4.49 | 15,960 | 19,948 |
-| nordic/hall | 346 | 148 | 9 | 196 | 2 | 0 | 0 | $11.67 | $14.58 | 48,140 | 60,172 |
-| modern-country/master | 360 | 159 | 0 | 173 | 2 | 10 | 16 | $13.55 | $16.93 | 54,640 | 68,300 |
-| modern-country/boy | 243 | 74 | 4 | 165 | 1 | 1 | 2 | $6.41 | $8.01 | 26,240 | 32,800 |
-| modern-country/girl | 225 | 57 | 4 | 164 | 1 | 1 | 2 | $5.30 | $6.63 | 20,880 | 26,100 |
-| modern-country/work | 166 | 50 | 4 | 115 | 1 | 0 | 0 | $3.83 | $4.79 | 15,860 | 19,824 |
+| nordic/hall | 346 | 106 | 9 | 238 | 2 | 0 | 0 | $7.36 | $9.19 | 31,340 | 39,172 |
+| modern-country/master | 354 | 129 | 0 | 197 | 2 | 10 | 16 | $10.68 | $13.35 | 43,120 | 53,900 |
+| modern-country/boy | 245 | 61 | 4 | 180 | 1 | 1 | 2 | $5.01 | $6.26 | 20,880 | 26,100 |
+| modern-country/girl | 226 | 45 | 4 | 177 | 1 | 1 | 2 | $4.04 | $5.04 | 16,000 | 20,000 |
+| modern-country/work | 168 | 38 | 4 | 129 | 1 | 0 | 0 | $2.74 | $3.42 | 11,700 | 14,624 |
 | modern-country/bath | 257 | 44 | 5 | 213 | 0 | 0 | 0 | $3.59 | $4.49 | 15,800 | 19,748 |
-| modern-country/hall | 361 | 117 | 8 | 242 | 2 | 0 | 0 | $8.77 | $10.96 | 36,220 | 45,272 |
-| boho/master | 324 | 174 | 8 | 149 | 1 | 0 | 0 | $14.48 | $18.09 | 59,880 | 74,848 |
-| boho/boy | 230 | 74 | 4 | 155 | 1 | 0 | 0 | $6.39 | $7.98 | 26,500 | 33,124 |
-| boho/girl | 212 | 56 | 4 | 155 | 1 | 0 | 0 | $5.14 | $6.42 | 20,660 | 25,824 |
-| boho/kitchen | 286 | 119 | 8 | 163 | 4 | 0 | 0 | $9.22 | $11.52 | 38,760 | 48,448 |
-| boho/work | 149 | 50 | 4 | 98 | 1 | 0 | 0 | $4.08 | $5.09 | 16,580 | 20,724 |
+| modern-country/hall | 363 | 95 | 8 | 266 | 2 | 0 | 0 | $6.75 | $8.43 | 28,460 | 35,572 |
+| boho/master | 329 | 165 | 9 | 163 | 1 | 0 | 0 | $13.66 | $17.07 | 56,520 | 70,648 |
+| boho/boy | 230 | 57 | 4 | 172 | 1 | 0 | 0 | $4.64 | $5.80 | 19,700 | 24,624 |
+| boho/girl | 212 | 39 | 4 | 172 | 1 | 0 | 0 | $3.39 | $4.24 | 13,860 | 17,324 |
+| boho/kitchen | 284 | 109 | 8 | 171 | 4 | 0 | 0 | $8.47 | $10.59 | 35,720 | 44,648 |
+| boho/work | 151 | 40 | 4 | 110 | 1 | 0 | 0 | $3.08 | $3.85 | 12,820 | 16,024 |
 | boho/bath | 254 | 43 | 5 | 211 | 0 | 0 | 0 | $3.67 | $4.58 | 15,800 | 19,748 |
-| boho/hall | 284 | 108 | 8 | 175 | 1 | 0 | 0 | $8.42 | $10.52 | 35,440 | 44,296 |
-| mediterranean/master | 321 | 154 | 8 | 165 | 2 | 0 | 0 | $13.38 | $16.72 | 54,040 | 67,548 |
-| mediterranean/boy | 198 | 71 | 3 | 126 | 1 | 0 | 0 | $6.22 | $7.77 | 25,460 | 31,824 |
-| mediterranean/girl | 186 | 57 | 3 | 128 | 1 | 0 | 0 | $5.10 | $6.38 | 20,420 | 25,524 |
-| mediterranean/kitchen | 282 | 108 | 7 | 170 | 4 | 0 | 0 | $8.52 | $10.64 | 35,320 | 44,148 |
-| mediterranean/work | 141 | 55 | 4 | 85 | 1 | 0 | 0 | $4.55 | $5.69 | 18,500 | 23,124 |
-| mediterranean/bath | 244 | 57 | 6 | 187 | 0 | 0 | 0 | $5.03 | $6.29 | 21,240 | 26,548 |
-| mediterranean/hall | 227 | 94 | 5 | 132 | 1 | 0 | 0 | $7.34 | $9.17 | 30,640 | 38,296 |
-| japandi/master | 286 | 140 | 8 | 144 | 2 | 0 | 0 | $11.87 | $14.83 | 48,280 | 60,348 |
-| japandi/boy | 143 | 45 | 3 | 97 | 1 | 0 | 0 | $4.04 | $5.05 | 16,340 | 20,424 |
-| japandi/girl | 154 | 44 | 3 | 109 | 1 | 0 | 0 | $3.97 | $4.97 | 16,020 | 20,024 |
-| japandi/work | 135 | 48 | 4 | 86 | 1 | 0 | 0 | $3.80 | $4.75 | 15,620 | 19,524 |
+| boho/hall | 285 | 87 | 8 | 197 | 1 | 0 | 0 | $6.44 | $8.04 | 27,760 | 34,696 |
+| mediterranean/master | 320 | 129 | 8 | 189 | 2 | 0 | 0 | $10.85 | $13.56 | 44,120 | 55,148 |
+| mediterranean/boy | 197 | 52 | 3 | 144 | 1 | 0 | 0 | $4.41 | $5.51 | 18,340 | 22,924 |
+| mediterranean/girl | 186 | 39 | 3 | 146 | 1 | 0 | 0 | $3.26 | $4.07 | 13,220 | 16,524 |
+| mediterranean/kitchen | 282 | 102 | 7 | 176 | 4 | 0 | 0 | $7.90 | $9.87 | 32,920 | 41,148 |
+| mediterranean/work | 141 | 35 | 4 | 105 | 1 | 0 | 0 | $2.50 | $3.13 | 10,500 | 13,124 |
+| mediterranean/bath | 246 | 59 | 6 | 187 | 0 | 0 | 0 | $5.17 | $6.46 | 21,880 | 27,348 |
+| mediterranean/hall | 225 | 63 | 5 | 161 | 1 | 0 | 0 | $4.23 | $5.28 | 18,400 | 22,996 |
+| japandi/master | 284 | 108 | 8 | 174 | 2 | 0 | 0 | $9.07 | $11.33 | 37,240 | 46,548 |
+| japandi/boy | 144 | 36 | 3 | 107 | 1 | 0 | 0 | $3.08 | $3.85 | 12,660 | 15,824 |
+| japandi/girl | 154 | 34 | 3 | 119 | 1 | 0 | 0 | $2.95 | $3.68 | 12,020 | 15,024 |
+| japandi/work | 136 | 29 | 3 | 106 | 1 | 0 | 0 | $2.26 | $2.83 | 9,620 | 12,024 |
 | japandi/bath | 257 | 36 | 6 | 221 | 0 | 0 | 0 | $3.02 | $3.77 | 13,160 | 16,448 |
-| japandi/hall | 178 | 92 | 6 | 85 | 1 | 0 | 0 | $7.53 | $9.41 | 31,420 | 39,272 |
+| japandi/hall | 178 | 63 | 6 | 114 | 1 | 0 | 0 | $4.86 | $6.08 | 21,020 | 26,272 |
 | nordic/dining | 4 | 0 | 0 | 0 | 0 | 0 | 4 | $0.00 | $0.00 | 0 | 0 |
 | warm-modern/living-room | 4 | 0 | 0 | 0 | 0 | 0 | 4 | $0.00 | $0.00 | 0 | 0 |
 | warm-modern/master | 9 | 0 | 0 | 0 | 0 | 0 | 9 | $0.00 | $0.00 | 0 | 0 |
@@ -114,38 +114,38 @@
 
 | חדר | משימות חסומות | עמדות |
 | --- | --- | --- |
-| nordic/master | 142 | bedside-carafe, bedside-sconces, bench-basket, bench-throw, candle-holders, floor-lamp, magazine-holder, nightstand-tray, nightstand-vase, pillowcases, planter, sill-vase, throw, trinket-dish |
-| nordic/boy | 82 | bedding, bedspread, bookshelf, desk-organizer, framed-prints, pendant, pillowcase, roman-blind, toy-basket, toys, wall-sconce |
-| nordic/girl | 82 | bedding, bedspread, bookshelf, desk-organizer, framed-prints, pendant, pillowcase, roman-blind, toy-basket, toys, wall-sconce |
-| nordic/work | 68 | bookends, chair-throw, desk-lamp, desk-organizer, desk-tray, magazine-holder, planter, shelf-boxes, shelf-vase, wall-sconce, waste-basket |
+| nordic/master | 155 | basket, bedding, bedside-carafe, bedside-sconces, bench-basket, bench-throw, candle-holders, floor-lamp, magazine-holder, nightstand-tray, nightstand-vase, pillowcases, planter, sill-vase, throw, trinket-dish |
+| nordic/boy | 111 | bedding, bedspread, bookshelf, cushions, desk-organizer, framed-prints, pendant, pillowcase, roman-blind, toy-basket, toys, wall-sconce |
+| nordic/girl | 111 | bedding, bedspread, bookshelf, cushions, desk-organizer, framed-prints, pendant, pillowcase, roman-blind, toy-basket, toys, wall-sconce |
+| nordic/work | 88 | basket, bookends, chair-throw, desk-lamp, desk-organizer, desk-tray, magazine-holder, pendant, planter, shelf-boxes, shelf-vase, wall-sconce, waste-basket |
 | nordic/bath | 183 | bath-mat, bath-towels, bin, candle, ceiling-light, floor-planter, ledge-planter, reed-diffuser, shower-curtain, shower-dispensers, shower-stool, soap-dispenser, storage-basket, toilet-brush, toilet-paper-stand, toothbrush-cup, towel-ladder, towel-ring, vanity-sconces, vanity-vase |
-| nordic/hall | 196 | bench-cushion, bench-throw, ceiling-light, ceiling-lights, console-vessel, door-mat, exterior-wall-light, gallery-art, gallery-stool, key-tray, picture-lights, storage-boxes, table-lamp, umbrella-stand, wall-hooks, wall-sconce |
-| modern-country/master | 173 | basket, bedside-carafe, bedside-sconces, bench-basket, bench-throw, candle-holders, floor-lamp, framed-art-2, magazine-holder, nightstand-tray, nightstand-vase, pendant, pillowcases, planter, shelf-vase-left, shelf-vase-right, sill-vase, trinket-dish |
-| modern-country/boy | 165 | bedspread, bookends, bookshelf, cushions, desk-organizer, floor-cushion, framed-prints, night-light, peg-rail, pendant, pillowcase, roman-blind, skateboard, soft-toy, toy-basket, toy-cars, under-desk-bin, wall-sconce |
-| modern-country/girl | 164 | bedspread, bookends, bookshelf, cushions, desk-organizer, doll, doll-pram, floor-cushion, framed-prints, night-light, peg-rail, pendant, pillowcase, roman-blind, soft-toy, toy-basket, under-desk-bin, wall-sconce |
-| modern-country/work | 115 | basket, bookends, chair-throw, desk-candle, desk-dish, desk-lamp, desk-organizer, desk-tray, desk-vase, framed-art-2, magazine-holder, pendant, picture-light, planter, shelf-boxes, shelf-object, shelf-vase, wall-sconce, waste-basket |
+| nordic/hall | 238 | basket, bench-cushion, bench-throw, ceiling-light, ceiling-lights, console-vessel, door-mat, exterior-wall-light, gallery-art, gallery-stool, key-tray, picture-lights, storage-boxes, table-lamp, umbrella-stand, wall-hooks, wall-sconce |
+| modern-country/master | 197 | basket, bedding, bedside-carafe, bedside-sconces, bench-basket, bench-throw, candle-holders, curtains, floor-lamp, framed-art-2, magazine-holder, nightstand-tray, nightstand-vase, pendant, pillowcases, planter, shelf-vase-left, shelf-vase-right, sill-vase, trinket-dish |
+| modern-country/boy | 180 | bedding, bedspread, bookends, bookshelf, cushions, desk-organizer, floor-cushion, framed-prints, night-light, peg-rail, pendant, pillowcase, roman-blind, skateboard, soft-toy, toy-basket, toy-cars, under-desk-bin, wall-sconce |
+| modern-country/girl | 177 | bedspread, bookends, bookshelf, cushions, desk-organizer, doll, doll-pram, floor-cushion, framed-prints, night-light, peg-rail, pendant, pillowcase, roman-blind, soft-toy, toy-basket, under-desk-bin, wall-sconce |
+| modern-country/work | 129 | basket, bookends, chair-throw, curtains, desk-candle, desk-dish, desk-lamp, desk-organizer, desk-tray, desk-vase, framed-art, framed-art-2, magazine-holder, pendant, picture-light, planter, shelf-boxes, shelf-object, shelf-vase, wall-sconce, waste-basket |
 | modern-country/bath | 213 | bath-mat, bath-towels, bin, candle, ceiling-light, floor-planter, hand-towel, ledge-planter, reed-diffuser, shower-dispensers, shower-stool, soap-dispenser, storage-basket, toilet-brush, toilet-paper-stand, toothbrush-cup, towel-ladder, towel-ring, vanity-sconces, vanity-tray, vanity-vase, wall-sconce, window-sill-vase |
-| modern-country/hall | 242 | basket, bench-cushion, ceiling-light, ceiling-lights, console-vessel, door-mat, exterior-wall-light, gallery-art, gallery-stool, key-tray, picture-lights, planter, storage-boxes, table-lamp, umbrella-stand, wall-hooks, wall-sconce |
-| boho/master | 149 | bedside-carafe, bedside-sconces, bench-basket, bench-throw, candle-holders, floor-lamp, magazine-holder, nightstand-tray, nightstand-vase, pendant, pillowcases, planter, pouf, sill-vase, trinket-dish |
-| boho/boy | 155 | bedding, bedspread, bookends, bookshelf, cushions, desk-organizer, floor-cushion, framed-prints, night-light, pendant, pillowcase, roman-blind, skateboard, soft-toy, toy-basket, toy-cars, under-desk-bin, wall-sconce |
-| boho/girl | 155 | bedding, bedspread, bookends, bookshelf, cushions, desk-organizer, doll, doll-pram, floor-cushion, framed-prints, night-light, pendant, pillowcase, roman-blind, soft-toy, toy-basket, under-desk-bin, wall-sconce |
-| boho/kitchen | 163 | bowl, candle-holders, canisters, centerpiece-vase, condiment-set, cutting-boards, dining-pendant, floor-vase, herb-pots, kitchen-sconce, mug-set, open-shelf-ceramics, paper-towel-holder, serving-boards, sink-set, step-stool, table-runner, tableware-set, tea-towel, utensil-crock |
-| boho/work | 98 | bookends, chair-throw, desk-candle, desk-dish, desk-lamp, desk-organizer, desk-tray, desk-vase, magazine-holder, pendant, planter, shelf-boxes, shelf-object, shelf-vase, wall-sconce, waste-basket |
+| modern-country/hall | 266 | basket, bench-cushion, bench-throw, ceiling-light, ceiling-lights, console-vessel, door-mat, exterior-wall-light, framed-art, gallery-art, gallery-stool, key-tray, picture-lights, planter, storage-boxes, table-lamp, umbrella-stand, wall-hooks, wall-sconce |
+| boho/master | 163 | basket, bedding, bedside-carafe, bedside-sconces, bench-basket, bench-throw, candle-holders, cushions, floor-lamp, magazine-holder, nightstand-tray, nightstand-vase, pendant, pillowcases, planter, pouf, sill-vase, trinket-dish |
+| boho/boy | 172 | bedding, bedspread, bookends, bookshelf, cushions, desk-organizer, floor-cushion, framed-prints, night-light, pendant, pillowcase, roman-blind, skateboard, soft-toy, toy-basket, toy-cars, under-desk-bin, wall-sconce |
+| boho/girl | 172 | bedding, bedspread, bookends, bookshelf, cushions, desk-organizer, doll, doll-pram, floor-cushion, framed-prints, night-light, pendant, pillowcase, roman-blind, soft-toy, toy-basket, under-desk-bin, wall-sconce |
+| boho/kitchen | 171 | bowl, candle-holders, canisters, centerpiece-vase, condiment-set, cutting-boards, dining-pendant, floor-vase, framed-art, herb-pots, kitchen-sconce, mug-set, open-shelf-ceramics, paper-towel-holder, serving-boards, sink-set, step-stool, table-runner, tableware-set, tea-towel, utensil-crock |
+| boho/work | 110 | basket, bookends, chair-throw, desk-candle, desk-dish, desk-lamp, desk-organizer, desk-tray, desk-vase, framed-art, magazine-holder, pendant, planter, shelf-boxes, shelf-object, shelf-vase, wall-sconce, waste-basket |
 | boho/bath | 211 | bath-mat, bath-towels, bin, candle, ceiling-light, floor-planter, hand-towel, ledge-planter, reed-diffuser, shower-curtain, shower-dispensers, shower-stool, soap-dispenser, storage-basket, toilet-brush, toilet-paper-stand, toothbrush-cup, towel-ladder, towel-ring, vanity-sconces, vanity-tray, vanity-vase, wall-sconce, window-sill-vase |
-| boho/hall | 175 | bench-cushion, bench-throw, ceiling-light, ceiling-lights, console-vessel, door-mat, exterior-wall-light, gallery-art, gallery-stool, hanging-planter, key-tray, picture-lights, planter, storage-boxes, table-lamp, umbrella-stand, wall-hooks, wall-sconce |
-| mediterranean/master | 165 | bedside-carafe, bedside-sconces, candle-holders, floor-lamp, framed-art-2, magazine-holder, nightstand-tray, nightstand-vase, pendant, pillowcases, planter, shelf-vase-left, shelf-vase-right, sill-vase, throw, trinket-dish |
-| mediterranean/boy | 126 | bedding, bedspread, bench-cushion, bookends, bookshelf, cushions, desk-organizer, framed-prints, pendant, pillowcase, roman-blind, skateboard, soft-toy, toy-basket, toy-cars, wall-sconce |
-| mediterranean/girl | 128 | bedding, bedspread, bench-cushion, bookends, bookshelf, cushions, desk-organizer, doll, doll-pram, framed-prints, pendant, pillowcase, roman-blind, soft-toy, toy-basket, wall-sconce |
-| mediterranean/kitchen | 170 | bench-pad, bowl, candle-holders, canisters, centerpiece-vase, condiment-set, cutting-boards, dining-pendant, floor-vase, herb-pots, kitchen-sconce, mug-set, open-shelf-ceramics, paper-towel-holder, sink-set, step-stool, table-runner, tableware-set, tea-towel, utensil-crock |
-| mediterranean/work | 85 | bookends, candle-holder, chair-throw, desk-lamp, desk-organizer, desk-tray, desk-vase, framed-art-2, magazine-holder, pendant, planter, shelf-boxes, shelf-vase, wall-sconce, waste-basket |
+| boho/hall | 197 | basket, bench-cushion, bench-throw, ceiling-light, ceiling-lights, console-vessel, door-mat, exterior-wall-light, framed-art, gallery-art, gallery-stool, hanging-planter, key-tray, picture-lights, planter, storage-boxes, table-lamp, umbrella-stand, wall-hooks, wall-sconce |
+| mediterranean/master | 189 | basket, bedding, bedside-carafe, bedside-sconces, candle-holders, curtains, cushions, floor-lamp, framed-art-2, magazine-holder, nightstand-tray, nightstand-vase, pendant, pillowcases, planter, shelf-vase-left, shelf-vase-right, sill-vase, throw, trinket-dish |
+| mediterranean/boy | 144 | bedding, bedspread, bench-cushion, bookends, bookshelf, cushions, desk-organizer, framed-prints, pendant, pillowcase, roman-blind, skateboard, soft-toy, toy-basket, toy-cars, wall-sconce |
+| mediterranean/girl | 146 | bedding, bedspread, bench-cushion, bookends, bookshelf, cushions, desk-organizer, doll, doll-pram, framed-prints, pendant, pillowcase, roman-blind, soft-toy, toy-basket, wall-sconce |
+| mediterranean/kitchen | 176 | bench-pad, bowl, candle-holders, canisters, centerpiece-vase, condiment-set, curtains, cutting-boards, dining-pendant, floor-vase, herb-pots, kitchen-sconce, mug-set, open-shelf-ceramics, paper-towel-holder, sink-set, step-stool, table-runner, tableware-set, tea-towel, utensil-crock |
+| mediterranean/work | 105 | basket, bookends, candle-holder, chair-throw, curtains, desk-lamp, desk-organizer, desk-tray, desk-vase, framed-art-2, magazine-holder, pendant, planter, shelf-boxes, shelf-vase, wall-sconce, waste-basket |
 | mediterranean/bath | 187 | bath-mat, bath-towels, bin, candle, ceiling-light, floor-planter, hand-towel, ledge-planter, olive-wood-soap-dish, reed-diffuser, shower-dispensers, shower-stool, soap-dispenser, storage-basket, toilet-brush, toilet-paper-stand, toothbrush-cup, towel-ladder, towel-ring, vanity-sconces, vanity-vase, wall-sconce |
-| mediterranean/hall | 132 | bench-cushion, bench-throw, ceiling-light, ceiling-lights, console-vessel, gallery-art, gallery-stool, key-tray, planter, storage-boxes, table-lamp, umbrella-stand, wall-hooks, wall-sconce |
-| japandi/master | 144 | basket, bedding, bedside-carafe, bedside-sconces, candle-holders, cushions, floor-cushion, floor-lamp, magazine-holder, nightstand-tray, nightstand-vase, pendant, pillowcases, planter, sill-vase, throw, trinket-dish |
-| japandi/boy | 97 | bedding, bedspread, bookends, bookshelf, cushions, desk-lamp, floor-cushion, framed-prints, pen-cup, pendant, pillowcase, toy-basket |
-| japandi/girl | 109 | bedding, bedspread, bookends, bookshelf, cushions, desk-lamp, doll-pram, floor-cushion, framed-prints, pen-cup, pendant, pillowcase, toy-basket |
-| japandi/work | 86 | basket, bookends, chair-throw, desk-dish, desk-lamp, desk-organizer, desk-tray, magazine-holder, pendant, planter, shelf-boxes, shelf-object, shelf-vase, waste-basket |
+| mediterranean/hall | 161 | basket, bench-cushion, bench-throw, ceiling-light, ceiling-lights, console-vessel, gallery-art, gallery-stool, key-tray, planter, storage-boxes, table-lamp, umbrella-stand, wall-hooks, wall-sconce |
+| japandi/master | 174 | basket, bedding, bedside-carafe, bedside-sconces, candle-holders, curtains, cushions, floor-cushion, floor-lamp, framed-art, magazine-holder, nightstand-tray, nightstand-vase, pendant, pillowcases, planter, sill-vase, throw, trinket-dish |
+| japandi/boy | 107 | bedding, bedspread, bookends, bookshelf, cushions, desk-lamp, floor-cushion, framed-prints, pen-cup, pendant, pillowcase, toy-basket |
+| japandi/girl | 119 | bedding, bedspread, bookends, bookshelf, cushions, desk-lamp, doll-pram, floor-cushion, framed-prints, pen-cup, pendant, pillowcase, toy-basket |
+| japandi/work | 106 | basket, bookends, chair-throw, curtains, desk-dish, desk-lamp, desk-organizer, desk-tray, framed-art, magazine-holder, pendant, planter, shelf-boxes, shelf-object, shelf-vase, wall-sconce, waste-basket |
 | japandi/bath | 221 | bath-bucket, bath-mat, bath-towels, bin, candle, ceiling-light, floor-planter, hand-towel, ledge-planter, reed-diffuser, shower-curtain, shower-dispensers, shower-stool, soap-dispenser, storage-basket, toilet-brush, toilet-paper-stand, toothbrush-cup, towel-ladder, towel-ring, vanity-sconces, vanity-tray, vanity-vase, wall-sconce |
-| japandi/hall | 85 | basket, bench-cushion, ceiling-light, ceiling-lights, console-vessel, gallery-art, gallery-stool, key-tray, picture-lights, storage-boxes, table-lamp, umbrella-stand, wall-hooks |
+| japandi/hall | 114 | basket, bench-cushion, bench-throw, ceiling-light, ceiling-lights, console-vessel, framed-art, gallery-art, gallery-stool, key-tray, picture-lights, storage-boxes, table-lamp, umbrella-stand, wall-hooks, wall-sconce |
 | all/various | 1 | after sourcing: a boucle or leather pouf from Israel/AE (CJ has none); AE needs re-auth |
 
 ## 6. החדרים

@@ -81,7 +81,9 @@ E2E_SPECS = ["e2e/mock13.spec.ts", "e2e/mock7.spec.ts", "e2e/pdp.spec.ts",  # FB
              "e2e/mock28.spec.ts",  # MOCK28: the zoom by a tap and out by a tap or a swipe (FB85), the phone tour never stalls (FB84)
              "e2e/mock31.spec.ts",  # MOCK31: a sharp zoom (FB86), the edge swipe stretches (FB87), nothing over the picture (FB88)
              "e2e/mock33.spec.ts",  # MOCK33: the phone first: every product opens (FB97.1), the look, the choices kept, one cart, a clean picture (FB97), a close-up within its pixels (FB96)
-             "e2e/mock34.spec.ts"]  # MOCK34: MOCK33 on a phone in every frame (the look, the choices kept, the product page, a clean picture); FB95 the towel pair
+             "e2e/mock34.spec.ts",  # MOCK34: MOCK33 on a phone in every frame (the look, the choices kept, the product page, a clean picture); FB95 the towel pair
+             "e2e/mock35.spec.ts",  # MOCK35 (FB112): the cart and the wheel choices on the server, verified adds, reload without storage, the checkout entry
+             "e2e/mock36.spec.ts"]  # MOCK36: the server's late wheel choices reach the frame shown, except a slot changed in this visit
 KNOWN_FLAKES = [  # status/backlog-low.md: a failure here is reported as known, never as a pass or a block
     {"id": "MOCK11-L1", "file": "mock7.spec.ts", "title": re.compile(r"^FB20, the 3D wheel: the throw on a ring"),
      "why": "the reveal in the 3D wheel counts too few frames on a loaded machine (2026-11-27)"},

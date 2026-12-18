@@ -42,6 +42,8 @@ export const CartLineSchema = z.object({
   unit_price_agorot: z.number().int(),
   line_total_agorot: z.number().int(),
   price_provisional: z.boolean(),
+  /** MOCK35: a set of different pieces (the plate wall): one line, its parts in the details; absent otherwise */
+  set_parts: z.array(z.object({ label_he: z.string(), qty: z.number().int().min(1) })).optional(),
 });
 export type CartLine = z.infer<typeof CartLineSchema>;
 

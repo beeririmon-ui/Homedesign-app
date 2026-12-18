@@ -1,11 +1,27 @@
 import { batch, signal, computed } from '@preact/signals';
-import type { Cart, Pack } from '@hd/shared';
+import type { Cart, CartLine, Pack } from '@hd/shared';
+import type { AddItemResponse, OwnerCartLine } from '@hd/shared/account';
 import { api, ApiError } from '../api';
+import { product } from '../catalog';
+import { variantPackPrice, variantView } from '../variants';
 import { announce } from './ui';
+import { me, serverKnowsUs } from './me';
 import { CART_ID, REREAD_MS, carriedCartId, carryCartId, markWrite, settleForeignWrites, writesNotLanded } from './carrier';
 
+/**
+ * MOCK35 (FB112): the cart is the owner's on the server (D1): a guest by its cookie, or an account. Every read is
+ * re-priced there; every add is verified there (the SKU is sold, its availability, its price now). This module keeps
+ * the cart id in localStorage as before, as a cache and for the pages that still name a cart by its id (the checkout,
+ * the story): the server is the truth, and a browser without storage still has its cart through the cookie.
+ */
+export type CartView = Omit<Cart, 'lines'> & {
+  lines: (CartLine & Partial<Pick<OwnerCartLine, 'availability' | 'price_was_agorot'>>)[];
+  price_changes?: number;
+  to_confirm?: number;
+};
+
 const KEY = 'hd.cart';
-export const cart = signal<Cart | null>(null);
+export const cart = signal<CartView | null>(null);
 export const cartBusy = signal(false);
 export const cartError = signal<string | null>(null);
 export const cartCount = computed(() => cart.value?.count ?? 0);
@@ -22,6 +38,28 @@ export const cartOpen = signal(false);
  */
 export type CartStatus = 'loading' | 'ready' | 'failed';
 export const cartStatus = signal<CartStatus>('loading');
+/**
+ * MOCK35 (FB112): what the last press of "הוספה לסל" came to, in the server's words, for a few seconds: added, added at
+ * a new price, or refused (sold out, not for sale, "בקרוב"). components/AddResult.tsx shows it in every scene.
+ */
+export type AddOutcome = { kind: 'added' | 'price_changed' | 'unavailable'; message_he: string; variant_id: string; pack: Pack; at: number };
+export const addOutcome = signal<AddOutcome | null>(null);
+let outcomeTimer: ReturnType<typeof setTimeout> | undefined;
+function tell(o: Omit<AddOutcome, 'at'>): void {
+  addOutcome.value = { ...o, at: Date.now() };
+  clearTimeout(outcomeTimer);
+  outcomeTimer = setTimeout(() => (addOutcome.value = null), o.kind === 'added' ? 3500 : 7000);
+}
+/** the price the page shows for a variant in a pack (the bundled catalog), so the server can say when it moved */
+function seenPrice(variantId: string, pack: Pack): number | undefined {
+  try {
+    const p = product(variantId.split(':')[0]);
+    const v = p ? variantView(p, variantId) : null;
+    return v ? variantPackPrice(v, pack) : undefined;
+  } catch {
+    return undefined;
+  }
+}
 /** S6, §7.2: the line just added ("variant:pack"), for 2.5 s: the button that added it says "נוסף לסל" */
 export const justAdded = signal<string | null>(null);
 let addedTimer: ReturnType<typeof setTimeout> | undefined;
@@ -140,10 +178,14 @@ export function cartMounted(): void {
 const whenMounted = (): Promise<void> => (mounted ? Promise.resolve() : new Promise((r) => onMounted.push(r)));
 
 let inflight: Promise<void> | null = null;
-type Got = { c: Cart } | { e: unknown } | null;
-const fetchCart = (id: string): Promise<Got> =>
-  api.getCart(id).then(
-    (c) => ({ c }),
+type Got = { c: CartView | null } | { e: unknown } | null;
+/** MOCK35: the owner's cart (the cookie), handing the server the id this browser kept (it claims or merges it) */
+const fetchCart = (id: string | null): Promise<Got> =>
+  api.myCart(id).then(
+    (r) => {
+      me.value = r.me;
+      return { c: r.cart };
+    },
     (e: unknown) => ({ e }),
   );
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -152,21 +194,29 @@ export function loadCart(): Promise<void> {
   if (inflight) return inflight;
   adoptFragmentId();
   const id = savedId();
-  const got: Promise<Got> = id ? fetchCart(id) : Promise.resolve(null);
+  // MOCK35: a first visit (no id kept, no flag cookie) asks nothing: it has no cart anywhere
+  const got: Promise<Got> = id || serverKnowsUs() ? fetchCart(id) : Promise.resolve(null);
   const p = (async () => {
     let r = await got;
     // S23, ה29: a write a page before this one left on its way (it took over the 4 s the move waits): the cart is read
     // again until it shows the write, at most PENDING_WAIT_MS after the write began; meanwhile nothing new is shown (the
     // first load stays in its loading state: never "empty", never "סל (0)")
-    while (id && r && 'c' in r && writesNotLanded(r.c, ownMarks).length) {
+    while (id && r && 'c' in r && r.c && writesNotLanded(r.c, ownMarks).length) {
       await pause(REREAD_MS);
       r = await fetchCart(id);
     }
     settleForeignWrites(ownMarks);
     await whenMounted();
     batch(() => {
-      if (r && 'c' in r) {
+      if (r && 'c' in r && r.c) {
         cart.value = r.c;
+        cartError.value = null;
+        cartStatus.value = 'ready';
+        if (savedId() !== r.c.id) saveId(r.c.id);
+      } else if (r && 'c' in r) {
+        // MOCK35: the owner has no open cart (ordered, expired, or never): the empty cart is the truth now
+        if (id && savedId() === id) saveId(null);
+        cart.value = null;
         cartError.value = null;
         cartStatus.value = 'ready';
       } else if (r) {
@@ -201,18 +251,6 @@ export function cartPageShown(e: { persisted: boolean }): void {
   if (e.persisted) void loadCart();
 }
 
-/** the cart's id: the one shown, else the one saved (a load that failed still knows it), else a new cart */
-async function ensureCart(): Promise<string> {
-  if (inflight) await inflight;
-  if (cart.value) return cart.value.id;
-  const known = savedId();
-  if (known) return known;
-  const c = await api.createCart();
-  saveId(c.id);
-  cart.value = c;
-  return c.id;
-}
-
 export function setQty(variantId: string, pack: Pack, qty: number, label?: string, house?: string): Promise<boolean> {
   // S23, ה29: the write leaves its mark for the next page until it has its answer
   const mark = markWrite(variantId, pack, qty);
@@ -228,8 +266,9 @@ async function write(variantId: string, pack: Pack, qty: number, label?: string,
   cartBusy.value = true;
   cartError.value = null;
   try {
-    const id = await ensureCart();
-    const c = await api.setItem(id, variantId, pack, qty, house);
+    if (inflight) await inflight;
+    // MOCK35: the owner's cart (the cookie); the server verifies a quantity that grows or stays
+    const c = await api.patchItem(variantId, pack, qty, house);
     batch(() => {
       cart.value = c;
       cartStatus.value = 'ready';
@@ -239,11 +278,6 @@ async function write(variantId: string, pack: Pack, qty: number, label?: string,
     if (label) announce(qty > 0 ? label : `הוסר מהסל`);
     return true;
   } catch (e) {
-    if (e instanceof ApiError && (e.status === 404 || e.status === 409) && e.code.startsWith('cart')) {
-      saveId(null);
-      cart.value = null;
-      return write(variantId, pack, qty, label, house);
-    }
     cartError.value = e instanceof ApiError ? (e.messageHe ?? 'לא הצלחנו לעדכן את הסל.') : 'לא הצלחנו לעדכן את הסל.';
     announce(cartError.value);
     return false;
@@ -272,7 +306,13 @@ export function addToCart(variantId: string, name: string, qty = 1, pack: Pack =
         }
       }
       const current = cart.value?.lines.find((l) => l.variant_id === variantId && l.pack === pack)?.qty ?? 0;
-      const ok = await setQty(variantId, pack, Math.min(20, current + qty), `נוסף לסל: ${name}${packLabel ? `, ${packLabel}` : ''}`, house);
+      const more = Math.min(20, current + qty) - current;
+      if (more <= 0) {
+        tell({ kind: 'unavailable', message_he: 'אפשר להזמין עד 20 מאותו פריט.', variant_id: variantId, pack });
+        announce('אפשר להזמין עד 20 מאותו פריט.');
+        return false;
+      }
+      const ok = await addVerified(variantId, pack, more, current + more, `נוסף לסל: ${name}${packLabel ? `, ${packLabel}` : ''}`, house);
       if (ok) {
         justAdded.value = `${variantId}:${pack}`;
         clearTimeout(addedTimer);
@@ -281,6 +321,65 @@ export function addToCart(variantId: string, name: string, qty = 1, pack: Pack =
       return ok;
     })(),
   );
+}
+
+/**
+ * MOCK35 (FB112): the verified add (POST /api/cart/items). It leaves its mark like any write (ה29: `target` is the
+ * line's quantity once it lands), and says what came of it: added, added at a new price, or refused in the server's
+ * words (addOutcome, the live region).
+ */
+function addVerified(variantId: string, pack: Pack, more: number, target: number, label: string, house?: string): Promise<boolean> {
+  const mark = markWrite(variantId, pack, target);
+  ownMarks.add(mark.key);
+  return track(
+    (async () => {
+      cartBusy.value = true;
+      cartError.value = null;
+      try {
+        const r: AddItemResponse = await api.addItem({ variant_id: variantId, pack, qty: more, house, seen_price_agorot: seenPrice(variantId, pack) });
+        batch(() => {
+          cart.value = r.cart;
+          cartStatus.value = 'ready';
+        });
+        if (memId !== r.cart.id || stored() !== r.cart.id) saveId(r.cart.id);
+        if (me.value?.kind === 'anonymous' || !me.value) me.value = { kind: 'guest', login_available: me.value?.login_available ?? false };
+        tell({ kind: r.result, message_he: r.notice_he, variant_id: variantId, pack });
+        announce(r.result === 'added' ? label : `${label}. ${r.notice_he}`);
+        return true;
+      } catch (e) {
+        const msg = e instanceof ApiError ? (e.messageHe ?? 'לא הצלחנו להוסיף לסל.') : 'לא הצלחנו להוסיף לסל.';
+        tell({ kind: 'unavailable', message_he: msg, variant_id: variantId, pack });
+        announce(msg);
+        return false;
+      } finally {
+        cartBusy.value = false;
+        mark.done();
+        ownMarks.delete(mark.key);
+      }
+    })(),
+  );
+}
+
+/** MOCK35: the customer accepts the new prices (the checkout waits for it) */
+export async function acceptPrices(): Promise<boolean> {
+  try {
+    cart.value = await api.ackPrices();
+    announce('המחירים המעודכנים אושרו.');
+    return true;
+  } catch (e) {
+    cartError.value = e instanceof ApiError ? (e.messageHe ?? 'לא הצלחנו לעדכן את הסל.') : 'לא הצלחנו לעדכן את הסל.';
+    return false;
+  }
+}
+
+/** MOCK35: after a login (state/account.ts): the account's cart, the guest's merged into it by the server */
+export function adoptCart(c: CartView | null): void {
+  batch(() => {
+    cart.value = c;
+    cartError.value = null;
+    cartStatus.value = 'ready';
+  });
+  saveId(c?.id ?? null);
 }
 
 export function forgetCart(): void {

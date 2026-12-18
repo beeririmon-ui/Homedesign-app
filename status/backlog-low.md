@@ -350,3 +350,4 @@
 - FB94A-L (2026-12-14): שאריות נמוכות אחרי תיקון קצוות: #12 D2-N tableware, #19 D1-N runners, #20 D1-N rug, #5 boy bedding, #32 M0-MED bowl, נקודת פיית הסבון D1/D2-WM (qa/qa-fb94-fix-a-2026-12-14.md).
 - FB94B-L (2026-12-14): נמוכים אחרי תיקון ב': #2 ילדה כריות, #11 D2-N, B-16 D1-J קרשים, #47 מגש עבודה.
 - FB94C-L (2026-12-15): נמוכים אחרי תיקון ג': #29 M0-MED תפר כריות, #33 M0-MC סהר מתחת למגש, #38 MB1 שפה בהירה, #43 MB0 טריז/פס, B-15+ D1-J שריד ריבוע; empty_plate של M0-MED; still של M0-J/M0-MC מצביע לפריים הישן. בינוני פתוח: אגרטל 3 D1-J מדרגה לבנה. #37 M0-W נכשל (render).
+- REG-L1 (2026-12-17): var2-queue.json Q81/Q82/Q83/Q85 still have the outdated note "blocked_on: product card(s)". The cards are now linked through render-jobs (queue_row_cards); clear the note.

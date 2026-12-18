@@ -91,6 +91,8 @@ function view(c: MockCart): Cart {
         unit_price_agorot: price,
         line_total_agorot: price * i.qty,
         price_provisional: v.price_provisional || (pack === 'unit' && v.unit_price_estimated),
+        // MOCK35: a set of different pieces names its parts on the line, as the Worker does (the room's option)
+        ...(p.set_parts && v.in_room && pack === 'set' ? { set_parts: p.set_parts } : {}),
       },
     ];
   });

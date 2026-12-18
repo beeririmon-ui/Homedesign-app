@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import type { AppEnv } from './env';
 import { HttpError, PRIVATE_PAGE_CSP, SITE_CSP, securityHeaders } from './lib/http';
 import { publicApi } from './routes/public';
+import { accountApi } from './routes/account';
 import { webhooks, mockPay } from './routes/payments';
 import { admin } from './routes/admin';
 import { adminList, adminUi } from './routes/admin-ui';
@@ -17,6 +18,8 @@ app.use('*', async (c, next) => {
   await next();
 });
 app.use('*', securityHeaders);
+// MOCK35 (FB112): the owner's cart, the wheel choices and the account (before the legacy /cart/:id routes)
+app.route('/api', accountApi);
 app.route('/api', publicApi);
 app.route('/api/webhooks', webhooks);
 app.route('/api/admin', admin);

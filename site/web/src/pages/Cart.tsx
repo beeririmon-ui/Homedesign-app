@@ -7,6 +7,7 @@ import { cart, cartBusy, cartError, cartStatus, loadCart, setQty } from '../stat
 import { CartLoading, CartUnavailable } from '../components/CartState';
 import { removedNoteHe } from '@hd/shared/lines';
 import { lineLabelHe } from './lineLabel';
+import { PriceChanges, ToConfirm } from '../components/PriceChanges';
 
 export function CartPage() {
   useEffect(() => {
@@ -26,6 +27,9 @@ export function CartPage() {
           {cartError.value}
         </p>
       ) : null}
+      {/* MOCK35 (FB112): re-priced on every read */}
+      <PriceChanges cart={c} />
+      <ToConfirm cart={c} />
       {c?.removed ? (
         // ת11: a product stopped being sold after it was added: it left the cart, quietly said, never charged
         <p class="notice removed-note" role="status">

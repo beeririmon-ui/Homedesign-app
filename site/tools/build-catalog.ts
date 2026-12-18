@@ -532,6 +532,8 @@ function buildOptions(
       line_name_he: line.base,
       set_part: sale.set_part,
       set_skus: comp?.skus ?? null,
+      // MOCK35: a set of different SKUs in fixed quantities, named on the card's SKU
+      set_parts: s.set_parts ? s.set_parts.map((x) => ({ supplier_sku: x.sku, qty: x.qty, label_he: x.label_he ?? null })) : null,
       set_incomplete: comp?.incomplete ?? null,
       sale_excluded: sale.excluded,
       supplier_sku: s.id,
@@ -784,9 +786,12 @@ function buildProduct(card: ProductCard, path: string, roomId: string, slot: Slo
   if (collapsed) {
     defaultVariant.supplier_sku = collapsed.supplier_sku;
     defaultVariant.set_skus = collapsed.set_skus ?? null;
+    defaultVariant.set_parts = collapsed.set_parts ?? null;
     defaultVariant.set_incomplete = collapsed.set_incomplete ?? null;
   }
   const variantsFull = opts?.public ? opts.full : [defaultVariant];
+  // MOCK35: the room's option as a set of different pieces, for the product page ("סט של 7" and its parts)
+  const roomParts = (variantsFull.find((v) => v.in_room) ?? variantsFull[0])?.set_parts ?? null;
   // NL2 (2026-11-03): the no-loss price more than twice the highest Israeli comparable, or express only: not sold,
   // shown "המלאי אינו זמין כעת" with the waiting list (PRE1); the stored price stays. A slot on hold (AU2, R6Q2) too.
   const highest = highestComparableIls(econ);
@@ -824,6 +829,7 @@ function buildProduct(card: ProductCard, path: string, roomId: string, slot: Slo
     pack,
     safety,
     options: opts?.public ?? null,
+    ...(roomParts && roomParts.length > 1 ? { set_parts: roomParts.map((x, i) => ({ label_he: x.label_he ?? `חלק ${i + 1}`, qty: x.qty })) } : {}),
     availability,
     variants_full: variantsFull,
     name_supplier: card.name,
@@ -1100,6 +1106,7 @@ const publicProducts = fullProducts.map((p) => ({
   pack: p.pack,
   safety: p.safety,
   options: p.options,
+  ...(p.set_parts ? { set_parts: p.set_parts } : {}),
   availability: p.availability,
 }));
 
