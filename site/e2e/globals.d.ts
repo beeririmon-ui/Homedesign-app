@@ -74,6 +74,9 @@ type TourEngineT = {
   frames: Record<string, { dt: number[]; js: number[]; px: number[] }>;
   selection: Record<string, number>;
   visible: Set<string>;
+  /** MOCK36: the key the frame keeps its choices under (`<group>|<style>`), and the kept ones it does not show yet */
+  choiceKey: string;
+  lateChoices(): Record<string, number>;
   cam: TourCamT;
   rest: TourCamT;
   vp: { w: number; h: number };

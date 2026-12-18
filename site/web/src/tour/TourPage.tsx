@@ -88,6 +88,7 @@ import {
 } from './route';
 import { RouteBanner } from './RouteBanner';
 import { leaveTour, selectionBack, takeTicket } from './back';
+import { onServerChoices } from './choices';
 import { ProductSheet, sheetState } from './ProductSheet';
 import { AddToCart, BuyLook, lookOf } from './buy';
 import { addressAt, heldPlace, keepPlace, placeOf, type Place } from './place';
@@ -696,6 +697,38 @@ export function TourPage() {
   const hint = useRef(0);
   const idleLoad = useRef(0);
   const resized = useRef(false);
+  /**
+   * MOCK36 (MOCK35's TODO, FB112): the owner's choices kept on the server can come after the frame opened (an answer
+   * later than SYNC_WAIT_MS, a login in the checkout). The frame shown takes them live, a soft cross-fade of the
+   * variant (0.3 s), once the room rests (nothing moving, no close-up, no gate); never a slot the visitor changed in this
+   * visit (tour/choices.ts lateChoices). Another frame of the room opens on them anyway (they are in the kept choices).
+   */
+  const lateTimer = useRef(0);
+  useEffect(() => {
+    let alive = true;
+    const lateServerChoices = () => {
+      clearTimeout(lateTimer.current);
+      const e = engine.current;
+      if (!alive || !e || !mod.current) return;
+      const L = live.current;
+      if (L.busy || e.busy || L.open || closing.current || L.phase !== 'room' || L.gateG) {
+        lateTimer.current = window.setTimeout(lateServerChoices, 400);
+        return;
+      }
+      if (!Object.keys(e.lateChoices()).length) return;
+      void beat(async (e2, m) => {
+        // read again inside the beat: the visitor may have chosen in between
+        await m.adopt(e2, e2.lateChoices(), 300);
+        setSel({ ...e2.selection });
+      }, lateServerChoices);
+    };
+    const off = onServerChoices(lateServerChoices);
+    return () => {
+      alive = false;
+      off();
+      clearTimeout(lateTimer.current);
+    };
+  }, []);
   const tell = () => {
     const L = live.current;
     window.__hdTourState = {

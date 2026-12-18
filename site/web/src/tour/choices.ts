@@ -110,21 +110,71 @@ async function push(): Promise<void> {
   }
 }
 /**
- * the server's choices into this browser's (the same Map the engine holds: changed in place). TODO(TourPage, MOCK34's
- * file): an answer later than SYNC_WAIT_MS, or a login in the checkout, reaches the frame shown only on its next opening;
- * the tour page could re-open the frame on its kept choices when this returns.
+ * MOCK36 (the TODO of MOCK35): the slots the visitor changed in this visit, as `<memKey>#<slot>` (the engine marks them
+ * as the wheel, a swap or the way back from a product's page changes them). The server's choices never override those:
+ * an answer that comes late (after SYNC_WAIT_MS, or a login in the checkout) is older than what the visitor just did.
+ */
+const changedHere = new Set<string>();
+export function markChanged(key: string, slots: Iterable<string>): void {
+  for (const s of slots) changedHere.add(`${key}#${s}`);
+}
+export const changedInVisit = (key: string, slot: string): boolean => changedHere.has(`${key}#${slot}`);
+/** MOCK36: who hears of server choices that changed what this browser keeps (the tour page: the frame shown) */
+type ServerListener = (keys: ReadonlySet<string>) => void;
+const listeners = new Set<ServerListener>();
+export function onServerChoices(fn: ServerListener): () => void {
+  listeners.add(fn);
+  return () => void listeners.delete(fn);
+}
+/**
+ * MOCK36: what the frame shown takes from the room's kept choices that came after it opened: per slot of a wheel (2+
+ * options), the kept option's position where the frame has it and it differs from the one shown, unless the visitor
+ * changed that slot in this visit (`changed`). Pure, for its unit test (web/test/mock36-late-choices.test.ts).
+ */
+export function lateChoices(
+  mem: Choices | undefined,
+  slots: readonly ChoiceSlot[],
+  selection: Record<string, number>,
+  changed: (slot: string) => boolean,
+): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (!mem) return out;
+  for (const s of slots) {
+    if (s.options.length < 2 || changed(s.id)) continue;
+    const v = mem.get(s.id);
+    const i = v ? s.options.findIndex((o) => o.variant === v) : -1;
+    if (i >= 0 && i + 1 !== (selection[s.id] ?? 1)) out[s.id] = i + 1;
+  }
+  return out;
+}
+/**
+ * the server's choices into this browser's (the same Map the engine holds: changed in place), except the slots the
+ * visitor changed in this visit (MOCK36). The rooms whose kept choices changed are told to the listeners (the tour
+ * page applies them to the frame shown, live: TourPage `lateServerChoices`).
  */
 export function applyServerChoices(server: Record<string, Record<string, string>>): boolean {
   const all = keptChoices();
   let missingUp = false;
+  const changed = new Set<string>();
   for (const [k, slots] of Object.entries(server)) {
-    if (!/^[a-z0-9-]+\|[a-z0-9-]+$/.test(k)) continue;
+    if (!/^[a-z0-9-]+\|[a-z0-9-]+$/.test(k) || !slots || typeof slots !== 'object') continue;
     const m = all.get(k) ?? new Map<string, string>();
-    for (const [slot, v] of Object.entries(slots)) if (typeof v === 'string' && v.length < 200) m.set(slot, v);
+    for (const [slot, v] of Object.entries(slots)) {
+      if (typeof v !== 'string' || v.length >= 200 || changedInVisit(k, slot)) continue;
+      if (m.get(slot) !== v) changed.add(k);
+      m.set(slot, v);
+    }
     all.set(k, m);
   }
   for (const [k, m] of all) if (m.size && !server[k]) missingUp = true;
   store(all);
+  if (changed.size)
+    for (const fn of [...listeners])
+      try {
+        fn(changed);
+      } catch {
+        // a listener's failure is its own: the choices are kept all the same
+      }
   return missingUp;
 }
 let synced: Promise<void> | null = null;
@@ -149,4 +199,6 @@ export function choicesSettled(ms = SYNC_WAIT_MS): Promise<void> {
 /** the tests: forget what is kept in the page (storage stays as it is) */
 export function resetKeptChoices(): void {
   mem = null;
+  changedHere.clear();
+  listeners.clear();
 }

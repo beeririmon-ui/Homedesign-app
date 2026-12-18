@@ -4,6 +4,6 @@ import { choicesSettled } from './choices';
 // main.tsx began the request at the start, so it is usually in already)
 await choicesSettled();
 export { LEGACY, TourEngine } from './engine';
-export { collect, doorPush, enter, leave, reveal, select, style, swap } from './fx';
+export { adopt, collect, doorPush, enter, leave, reveal, select, style, swap } from './fx';
 /** MOCK2: the counters of every effect, which the tests and the evidence read (tour/metrics.ts) */
 export { metrics } from './metrics';

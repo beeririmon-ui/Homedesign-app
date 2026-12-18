@@ -25,7 +25,10 @@ SOURCES = {
     "cj": {
         "unit": "points", "daily_cap": 50000, "soft_ratio": 0.8, "endpoint_daily_calls": 1000,
         "cost": {"search": 50, "list": 50, "product": 10, "freight": 10, "image": 1000,
-                 "variant": 10, "sourcing_create": 50, "sourcing_query": 50},
+                 "variant": 10, "sourcing_create": 50, "sourcing_query": 50,
+                 # MOCK36: /product/stock/queryByVid (the stock refresh). Its points are not on the points page we read:
+                 # charged as a product call (10) until the account's usage shows the real figure
+                 "stock": 10},
         # Verified 2026-10-10: the 6th POST /product/sourcing/create of the day is refused (code 1600000,
         # "Exceeded the daily source limit"), the same 5/day as the website's free tier.
         "endpoint_caps": {"sourcing_create": 5},

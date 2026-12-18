@@ -423,6 +423,39 @@ export async function select(e: TourEngine, s: TourSlot, to: number, ms: number)
   if (change) e.mask();
 }
 
+// ---------- MOCK36: the server's late choices ----------
+/**
+ * The owner's choices kept on the server came after the frame opened (later than SYNC_WAIT_MS, or a login): the frame
+ * takes them live. Each changed slot in the room cross-fades from the option shown to the kept one, all in one effect
+ * of `ms` (the variant change's 0.3 s); a slot that is not in the room now only changes its choice. Reduced motion: at
+ * once. Not the visitor's choice: the slots are not marked as changed (engine.adopt).
+ */
+export async function adopt(e: TourEngine, changes: Record<string, number>, ms: number): Promise<void> {
+  const ids = Object.keys(changes).filter((id) => e.slot(id) && changes[id] !== e.selection[id]);
+  if (!ids.length) return;
+  const from = Object.fromEntries(ids.map((id) => [id, e.selection[id] ?? 1]));
+  const shown = ids.filter((id) => e.visible.has(id));
+  await Promise.all(shown.map((id) => e.option(id, changes[id]!)));
+  const only = Object.fromEntries(ids.map((id) => [id, changes[id]!]));
+  await e.run(
+    'late-choices',
+    e.reduce ? 0 : ms,
+    (t) => {
+      const k = EASE.camera(t);
+      for (const id of shown)
+        e.pose(id, [
+          { pos: from[id]!, a: 1 - k, s: 1 - k },
+          { pos: only[id]!, a: k, s: k },
+        ]);
+    },
+    () => {
+      e.adopt(only);
+      for (const id of shown) e.settle(id, true);
+    },
+  );
+  e.mask();
+}
+
 // ---------- the style change ----------
 export async function style(e: TourEngine, ui: Ui, to: HouseId, kind: Style, how: Reveal): Promise<void> {
   if (to === e.house) return;
