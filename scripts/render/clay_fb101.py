@@ -216,7 +216,8 @@ def holes_for(hp, axis, plane, lo, hi):
         a = _rng(w, along)
         if not a or a[1] <= lo or a[0] >= hi:
             continue
-        out.append(dict(id=w['id'], kind='window', a=a, z=[float(w.get('sill', 0.75)), float(w.get('head', 2.7))], plane=[pv, pv]))
+        out.append(dict(id=w['id'], kind='window', a=a, z=[float(w.get('sill', 0.75)), float(w.get('head', 2.7))], plane=[pv, pv],
+                        reveal=w.get('reveal_m'), head_shape=w.get('head_shape'), spring=w.get('spring_m')))
     return sorted(out, key=lambda h: h['a'][0])
 
 
@@ -244,7 +245,8 @@ def draw_shell(rs, hp, rooms):
         porch = rm['id'] == 'porch'
         fc = COL['porch'] if porch else COL['floor']
         rs.face([(X0, Y0, 0), (X1, Y0, 0), (X1, Y1, 0), (X0, Y1, 0)], fc, 'shell-floor', shade=False)
-        rs.face([(X0, Y0, zt), (X1, Y0, zt), (X1, Y1, zt), (X0, Y1, zt)], COL['ceiling'], 'shell-ceiling', shade=False)
+        if not rm.get('ceil_custom'):
+            rs.face([(X0, Y0, zt), (X1, Y0, zt), (X1, Y1, zt), (X0, Y1, zt)], COL['ceiling'], 'shell-ceiling', shade=False)
         walls = [('x', X0, Y0, Y1, -1), ('x', X1, Y0, Y1, +1), ('y', Y0, X0, X1, -1), ('y', Y1, X0, X1, +1)]
         for axis, pl, lo, hi, out_sign in walls:
             if rm.get('open_side') == 'x1' and axis == 'x' and pl == X1:
@@ -265,7 +267,7 @@ def draw_shell(rs, hp, rooms):
                 done_reveal.add(key)
                 pr = sorted(map(float, h['plane']))
                 if h['kind'] == 'window':
-                    t = EXT_T * out_sign
+                    t = float(h.get('reveal') or EXT_T) * out_sign
                     p0, p1 = sorted([pl, pl + t])
                     glass_pl = pl + t
                 else:
@@ -638,13 +640,162 @@ def products_for(job, sel, sdefs, rooms):
     return prods, missing, nop
 
 
+# ---------------------------------------------------------------- FB119: per style x room architecture (clay_fields_new)
+ARCH_JSON = 'docs/proposals/fb118-room-architecture-2026-12-18.json'
+COL.update(vault=hexc('#E9E1D3'), beam=hexc('#7A5A3E'), builtin=hexc('#D8CFC0'), stone=hexc('#BFAE93'),
+           wainscot=hexc('#C3C7B4'), rail=hexc('#B5AE9F'), step=hexc('#8E6E50'))
+
+
+def arch_for(job, hp, rooms):
+    """FB118/FB119 architecture of this style and room (env HD_ARCH_JSON, else ARCH_JSON). Patches, in place, the room's
+    ceiling height and its windows (sill, head, head shape, reveal); returns what draw_arch adds. None when absent."""
+    path = os.environ.get('HD_ARCH_JSON') or os.path.join(C.ROOT if hasattr(C, 'ROOT') else os.getcwd(), ARCH_JSON)
+    if not os.path.exists(path):
+        return None
+    spec = (json.load(open(path)).get('styles', {}).get(job['style'], {}).get('rooms', {}) or {}).get(job['room'])
+    if not spec:
+        return None
+    rm = next((r for r in rooms if r['id'] == job['room']), None)
+    if rm is None:
+        return None
+    drawn = []
+    ce = spec.get('ceiling') or {}
+    det = ce.get('details') or {}
+    form = det.get('form', 'flat')
+    top = float(ce.get('height_m') or rm['h'])
+    if form == 'barrel':
+        top = float(det.get('apex_m', top))
+    if form == 'monopitch':
+        hs = re.findall(r'at (\d\.\d+)', str(det.get('high_side', ''))) + re.findall(r'at (\d\.\d+)', str(det.get('low_side', '')))
+        top = max([top] + [float(v) for v in hs])
+    rm['h'] = top
+    if form in ('barrel', 'monopitch'):
+        rm['ceil_custom'] = True
+    drawn.append(f'ceiling {form} to {top}')
+    w = spec.get('window') or {}
+    for win in hp['windows']:
+        if win.get('room') == job['room']:
+            for k_src, k_dst in (('sill_m', 'sill'), ('head_m', 'head')):
+                if w.get(k_src) is not None:
+                    win[k_dst] = float(w[k_src])
+            for k in ('reveal_m', 'head_shape', 'spring_m'):
+                if w.get(k) is not None:
+                    win[k] = w[k]
+            drawn.append(f"window {win['id']} sill {win.get('sill')} head {win.get('head')} {win.get('head_shape', 'flat')} reveal {win.get('reveal_m', EXT_T)}")
+    return dict(src=os.path.relpath(path) if path.startswith(os.getcwd()) else ARCH_JSON, spec=spec, room=rm, form=form, det=det,
+                drawn=drawn)
+
+
+def draw_arch(rs, hp, rooms, arch):
+    """ceiling forms and members, built-in boxes, a lowered floor zone, wainscot / rails / stone patches, arched window heads;
+    every piece is a shell-* label, so masks.camfit (with ids) counts its lines as shell lines."""
+    spec, rm, form, det = arch['spec'], arch['room'], arch['form'], arch['det']
+    (X0, X1), (Y0, Y1), zt = rm['x'], rm['y'], rm['h']
+    d = arch['drawn']
+    if form == 'barrel':
+        ax = det.get('axis', 'Y'); sp = float(det.get('spring_m', zt - 0.4)); ap = float(det.get('apex_m', zt))
+        lo, hi = (X0, X1) if ax == 'Y' else (Y0, Y1)
+        c = float(det.get('apex_x', (lo + hi) / 2)) if ax == 'Y' else (lo + hi) / 2
+        half = max(c - lo, hi - c)
+        n = 24
+        ts = [lo + (hi - lo) * i / n for i in range(n + 1)]
+        z = lambda t: sp + (ap - sp) * math.sqrt(max(0.0, 1 - ((t - c) / half) ** 2))
+        for t0, t1 in zip(ts, ts[1:]):
+            q = [(t0, Y0, z(t0)), (t1, Y0, z(t1)), (t1, Y1, z(t1)), (t0, Y1, z(t0))] if ax == 'Y' else \
+                [(X0, t0, z(t0)), (X0, t1, z(t1)), (X1, t1, z(t1)), (X1, t0, z(t0))]
+            rs.face(q, COL['vault'], 'shell-vault')
+        d.append(f'barrel vault axis {ax} spring {sp} apex {ap}')
+    elif form == 'monopitch':
+        zl = float((re.findall(r'at (\d\.\d+)', str(det.get('low_side', ''))) or [zt])[0])
+        zh = float((re.findall(r'at (\d\.\d+)', str(det.get('high_side', ''))) or [zt])[0])
+        low_x0 = 'X -2.30' in str(det.get('low_side', '')) or str(X0) in str(det.get('low_side', ''))
+        za, zb = (zl, zh) if low_x0 else (zh, zl)
+        rs.face([(X0, Y0, za), (X1, Y0, zb), (X1, Y1, zb), (X0, Y1, za)], COL['ceiling'], 'shell-ceiling', shade=False)
+        d.append(f'monopitch {za} at X {X0} to {zb} at X {X1}')
+        slope = lambda x: za + (zb - za) * (x - X0) / (X1 - X0)
+    for m in det.get('members') or []:
+        kind = m.get('kind', 'beam'); wcm, hcm = (m.get('size_cm') or [14, 20])[:2]
+        bw, bh = wcm / 100, hcm / 100; spc = float(m.get('spacing_m') or 0)
+        ax = m.get('axis', 'Y')
+        if kind == 'wall-plate':
+            if form == 'monopitch':
+                xw = X0 if low_x0 else X1 - bw
+                rs.box((xw, xw + bw, Y0, Y1, slope(xw) - bh, slope(xw)), COL['beam'], 'shell-beam')
+            continue
+        if not spc:
+            continue
+        if form == 'monopitch' and ax == 'X':   # rafters along X, following the slope
+            y = Y0 + spc / 2
+            while y < Y1 - 1e-6:
+                y0, y1 = y - bw / 2, y + bw / 2
+                for yy in (y0, y1):
+                    rs.face([(X0, yy, slope(X0)), (X1, yy, slope(X1)), (X1, yy, slope(X1) - bh), (X0, yy, slope(X0) - bh)], COL['beam'], 'shell-beam')
+                rs.face([(X0, y0, slope(X0) - bh), (X1, y0, slope(X1) - bh), (X1, y1, slope(X1) - bh), (X0, y1, slope(X0) - bh)], COL['beam'], 'shell-beam')
+                y += spc
+            d.append(f'{kind}s {wcm}x{hcm} every {spc} along X under the slope')
+            continue
+        zb_ = float(m.get('bottom_m', zt - bh))
+        lo, hi = (X0, X1) if ax == 'Y' else (Y0, Y1)
+        t = lo + spc / 2
+        while t < hi - 1e-6:
+            b = (t - bw / 2, t + bw / 2, Y0, Y1, zb_, zb_ + bh) if ax == 'Y' else (X0, X1, t - bw / 2, t + bw / 2, zb_, zb_ + bh)
+            rs.box(b, COL['beam'], 'shell-beam')
+            t += spc
+        d.append(f'{kind}s {wcm}x{hcm} every {spc} axis {ax} bottom {zb_}')
+    for b in spec.get('builtins') or []:
+        if b.get('box') and len(b['box']) == 6:
+            rs.box(tuple(float(v) for v in b['box']), COL['builtin'], 'shell-builtin')
+            d.append(f"builtin {b.get('name')} {b['box']}")
+    fl = spec.get('floor')
+    st = (fl.get('step') if isinstance(fl, dict) else None) or spec.get('floor_step')
+    if isinstance(st, dict) and st.get('x') and st.get('y'):
+        (sx0, sx1), (sy0, sy1), dz = st['x'], st['y'], float(st.get('dz', 0.12))
+        rs.face([(sx0, sy0, 0.002), (sx1, sy0, 0.002), (sx1, sy1, 0.002), (sx0, sy1, 0.002)], COL['step'], 'shell-step', shade=False)
+        d.append(f'lowered floor {st}')
+    walls = str(spec.get('walls', ''))
+    # east (desk) wall of the work room is the Y0 plane; patches sit 5 mm proud of it
+    ye = Y0 + 0.005
+    mw = re.search(r'wainscot[^;]*?to (\d\.\d+)', walls)
+    if mw:
+        zw = float(mw.group(1))
+        for q in ([(X0, ye, 0), (X1, ye, 0), (X1, ye, zw), (X0, ye, zw)], [(X0, Y1 - .005, 0), (X1, Y1 - .005, 0), (X1, Y1 - .005, zw), (X0, Y1 - .005, zw)],
+                  [(X0 + .005, Y0, 0), (X0 + .005, Y1, 0), (X0 + .005, Y1, zw), (X0 + .005, Y0, zw)], [(X1 - .005, Y0, 0), (X1 - .005, Y1, 0), (X1 - .005, Y1, zw), (X1 - .005, Y0, zw)]):
+            rs.face(q, COL['wainscot'], 'shell-wainscot', shade=False)
+        for b in ((X0, X1, Y0, Y0 + .04, zw, zw + .04), (X0, X1, Y1 - .04, Y1, zw, zw + .04), (X0, X0 + .04, Y0, Y1, zw, zw + .04), (X1 - .04, X1, Y0, Y1, zw, zw + .04)):
+            rs.box(b, COL['rail'], 'shell-rail')
+        d.append(f'wainscot to {zw} with cap rail on all walls')
+    mr = re.search(r'rails at ([\d., and]+)', walls)
+    if mr:
+        zs = [float(v) for v in re.findall(r'\d\.\d+', mr.group(1))]
+        for zr in zs:
+            rs.box((X0, X1, Y0, Y0 + .045, zr - .02, zr + .02), COL['rail'], 'shell-rail')
+        d.append(f'panel rails at {zs} on the east wall')
+    ms = re.search(r'X (-?\d+\.\d+)\.\.(-?\d+\.\d+), Z (\d+\.\d+)-(\d+\.\d+)', walls)
+    if ms and ('stone' in walls or 'rubble' in walls):
+        x0_, x1_, z0_, z1_ = map(float, ms.groups())
+        rs.face([(x0_, ye, z0_), (x1_, ye, z0_), (x1_, ye, z1_), (x0_, ye, z1_)], COL['stone'], 'shell-stone', shade=False)
+        d.append(f'stone patch X {x0_}..{x1_} Z {z0_}-{z1_} on the east wall')
+    # arched window heads: fill the head corners above the arc with wall, on the inner wall plane
+    for win in hp['windows']:
+        if win.get('room') != rm['id'] or win.get('head_shape') not in ('segmental', 'round') or win.get('plane_x') is None:
+            continue
+        px = float(win['plane_x']) + (0.004 if abs(float(win['plane_x']) - X0) < 0.02 else -0.004)
+        ya, yb = map(float, win['y']); zh = float(win['head']); zs = float(win.get('spring_m') or (zh - (yb - ya) / 2))
+        n = 16; ys = [ya + (yb - ya) * i / n for i in range(n + 1)]; c, hw = (ya + yb) / 2, (yb - ya) / 2
+        arc = [(px, y, zs + (zh - zs) * math.sqrt(max(0.0, 1 - ((y - c) / hw) ** 2))) for y in ys]
+        rs.face([(px, ya, zh)] + arc + [(px, yb, zh)], COL['wall'], 'shell-wall', shade=False)
+        d.append(f"{win.get('head_shape')} head on {win['id']}, spring {zs}")
+
+
 def colour_of(sid):
     return PROD_PAL[int(hashlib.md5(sid.encode()).hexdigest(), 16) % len(PROD_PAL)]
 
 
-def render(cam, hp, rooms, fixed, prods):
+def render(cam, hp, rooms, fixed, prods, arch=None):
     rs = Raster(cam)
     draw_shell(rs, hp, rooms)
+    if arch:
+        draw_arch(rs, hp, rooms, arch)
     for name, b, rgb, _ in fixed:
         rs.box(b, rgb, name)
     for p in prods or []:
@@ -690,9 +841,10 @@ def build_job(job, out_dir=None):
     cam, sel, sel_files, meta, sdefs = scene_for(job)
     fixed, fnotes = fixed_items(job['room'], sdefs, hp, job['frame'], job['style'], meta)
     prods, missing, nop = products_for(job, sel, sdefs, rooms)
-    plate = render(cam, hp, rooms, fixed, None)
+    arch = arch_for(job, hp, rooms)
+    plate = render(cam, hp, rooms, fixed, None, arch)
     cv2.imwrite(os.path.join(out, 'guide-plate.png'), cv2.cvtColor(plate.rgb, cv2.COLOR_RGB2BGR))
-    hero = render(cam, hp, rooms, fixed, prods)
+    hero = render(cam, hp, rooms, fixed, prods, arch)
     cv2.imwrite(os.path.join(out, 'guide-hero.png'), cv2.cvtColor(hero.rgb, cv2.COLOR_RGB2BGR))
     fr = job['frame']
     lab, ids = write_ids(os.path.join(out, f'ids-{fr}.png'), hero.lab, hero.names)
@@ -741,7 +893,9 @@ def build_job(job, out_dir=None):
                             method='clay_mbmc.py / clay_kids.py, generalised'),
                shell_note='house-plan base geometry (interior faces, 0.35 window reveals, closed leaves per the plan); style finishes '
                           '(panelling, colour blocks, stone, arches) are the brief\'s words for the plate, not drawn here',
-               plate_labels=sorted(plate_lab))
+               plate_labels=sorted(plate_lab),
+               architecture=(dict(src=arch['src'], drawn=list(dict.fromkeys(arch['drawn'])),
+                                  in_view=sorted(n for n in ids if n.startswith('shell-'))) if arch else None))
     C.save_json(os.path.join(out, 'clay.json'), doc)
     return doc, out
 
