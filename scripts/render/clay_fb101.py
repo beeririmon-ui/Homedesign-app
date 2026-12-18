@@ -766,9 +766,11 @@ def draw_arch(rs, hp, rooms, arch):
         for q in ([(X0, ye, 0), (X1, ye, 0), (X1, ye, zw), (X0, ye, zw)], [(X0, Y1 - .005, 0), (X1, Y1 - .005, 0), (X1, Y1 - .005, zw), (X0, Y1 - .005, zw)],
                   [(X0 + .005, Y0, 0), (X0 + .005, Y1, 0), (X0 + .005, Y1, zw), (X0 + .005, Y0, zw)], [(X1 - .005, Y0, 0), (X1 - .005, Y1, 0), (X1 - .005, Y1, zw), (X1 - .005, Y0, zw)]):
             rs.face(q, COL['wainscot'], 'shell-wainscot', shade=False)
-        for b in ((X0, X1, Y0, Y0 + .04, zw, zw + .04), (X0, X1, Y1 - .04, Y1, zw, zw + .04), (X0, X0 + .04, Y0, Y1, zw, zw + .04), (X1 - .04, X1, Y0, Y1, zw, zw + .04)):
-            rs.box(b, COL['rail'], 'shell-rail')
-        d.append(f'wainscot to {zw} with cap rail on all walls')
+        cap = bool(re.search(r'wainscot|\bcap\b', mw.group(0)))   # a painted band / block has no rail, only its line
+        if cap:
+            for b in ((X0, X1, Y0, Y0 + .04, zw, zw + .04), (X0, X1, Y1 - .04, Y1, zw, zw + .04), (X0, X0 + .04, Y0, Y1, zw, zw + .04), (X1 - .04, X1, Y0, Y1, zw, zw + .04)):
+                rs.box(b, COL['rail'], 'shell-rail')
+        d.append(f"{'wainscot' if cap else 'painted band'} to {zw}{' with cap rail' if cap else ''} on all walls")
     mr = re.search(r'rails at ([\d., and]+)', walls) if arch.get('job_room') == 'work' else None
     if mr:
         zs = [float(v) for v in re.findall(r'\d\.\d+', mr.group(1))]
