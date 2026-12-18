@@ -1,0 +1,117 @@
+{
+ "room": "girl",
+ "scope": "FB119/FB120 plates: architecture + fixed furniture only; nothing published",
+ "model": "dola-seedream-5-0-pro-260628",
+ "watermark": false,
+ "rule": "PASS by eye (FB119 parent rule 2026-12-18 15:23): shell and fixed furniture on the clay lines in the overlay, no props, the spec signature visible; camfit advisory",
+ "camfit": "masks.camfit with ids (shell: median<=4, p90<=20; all clay edges 5/30 when <2000 shell px)",
+ "overlay": "red = clay shell lines (gated), yellow = other clay edges",
+ "arch_src": "docs/proposals/fb118-room-architecture-2026-12-18.json (claude/agent-system-brand-launch-ax87dv)",
+ "frames": [
+  {
+   "job": "R-nordic-girl-K-girl-plate-all-0",
+   "style": "nordic",
+   "frame": "K-girl",
+   "best": "t0",
+   "takes": [
+    "t0"
+   ],
+   "camfit": {
+    "median_px": 7.64,
+    "p90_px": 127.6,
+    "scope": "shell edges only",
+    "gate": "fail"
+   },
+   "edgefit": 54.31,
+   "result": "retake",
+   "camfit_gate_advisory": "fail",
+   "plate": "plate-nordic-girl-K-girl.jpg",
+   "note": "bed, desk and window on the clay; but the colour block reads inverted: pink above the 1.25 line, white below, plus a second low pink band; the spec asks one block to 1.25 with a crisp line"
+  },
+  {
+   "job": "R-modern-country-girl-K-girl-plate-all-0",
+   "style": "modern-country",
+   "frame": "K-girl",
+   "best": "t0",
+   "takes": [
+    "t0"
+   ],
+   "camfit": {
+    "median_px": 6.68,
+    "p90_px": 20.1,
+    "scope": "shell edges only",
+    "gate": "fail"
+   },
+   "edgefit": 92.64,
+   "result": "pass",
+   "camfit_gate_advisory": "fail",
+   "plate": "plate-modern-country-girl-K-girl.jpg",
+   "note": "scalloped pink V-groove wainscot to 1.25, spindle bed, desk and chair on the clay; a scalloped timber pelmet over the window (architecture, not fabric)"
+  },
+  {
+   "job": "R-boho-girl-K-girl-plate-all-0",
+   "style": "boho",
+   "frame": "K-girl",
+   "best": "t0",
+   "takes": [
+    "t0"
+   ],
+   "camfit": {
+    "median_px": 35.03,
+    "p90_px": 60.8,
+    "scope": "shell edges only",
+    "gate": "fail"
+   },
+   "edgefit": 76.4,
+   "result": "pass",
+   "camfit_gate_advisory": "fail",
+   "plate": "plate-boho-girl-K-girl.jpg",
+   "note": "scalloped band on the 1.25 line, bed, desk and chair on the clay; the window has an arched head and reads a little wider (camfit 35 px advisory, mostly the window)"
+  },
+  {
+   "job": "R-mediterranean-girl-K-girl-plate-all-0",
+   "style": "mediterranean",
+   "frame": "K-girl",
+   "best": "t0",
+   "takes": [
+    "t0"
+   ],
+   "camfit": {
+    "median_px": 7.1,
+    "p90_px": 97.7,
+    "scope": "shell edges only",
+    "gate": "fail"
+   },
+   "edgefit": 128.06,
+   "result": "pass",
+   "camfit_gate_advisory": "fail",
+   "plate": "plate-mediterranean-girl-K-girl.jpg",
+   "note": "pink band to 1.25, built-in plaster desk, arched niche and pier on the clay corner lines, green shutters, cotto"
+  },
+  {
+   "job": "R-japandi-girl-K-girl-plate-all-0",
+   "style": "japandi",
+   "frame": "K-girl",
+   "best": "t0",
+   "takes": [
+    "t0"
+   ],
+   "camfit": {
+    "median_px": 5.73,
+    "p90_px": 27.6,
+    "scope": "shell edges only",
+    "gate": "fail"
+   },
+   "edgefit": 69.72,
+   "result": "pass",
+   "camfit_gate_advisory": "fail",
+   "plate": "plate-japandi-girl-K-girl.jpg",
+   "note": "paper-and-oak shoji wainscot to 1.25, low bed and desk on the clay, blue-hour window"
+  }
+ ],
+ "passed": 4,
+ "n": 5,
+ "calls": 5,
+ "spent_total_usd": 7.254,
+ "notes": null
+}
