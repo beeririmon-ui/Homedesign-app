@@ -37,23 +37,98 @@ def _fmt(x):
 
 
 def option_value(card: dict, option) -> dict | None:
-    """The colour value of the card's options matching the pick's option ({'color': ...} or a label)."""
-    want = None
+    """The option value of the card that the pick's option names ({'color': ...}, {'wood': ...}, {'style': ...} or a
+    label). Colour axes first, then any axis (CJ cards keep colours on an axis called 'other'). FB122: the matched
+    value carries '_axis', so the hex and the SKU photo come from the option, not from the base card."""
+    wants = []
     if isinstance(option, dict):
-        want = option.get('color') or option.get('colour')
+        wants = [str(v) for k, v in option.items() if v and k in ('color', 'colour')] + \
+                [str(v) for k, v in option.items() if v and k not in ('color', 'colour')]
     elif isinstance(option, str):
-        want = option
-    if not want:
+        wants = [option]
+    if not wants or not isinstance(card.get('options'), dict):
         return None
-    w = str(want).lower().strip()
-    for ax in ((card.get('options') or {}).get('axes') or []) if isinstance(card.get('options'), dict) else []:
-        if ax.get('id') not in ('color', 'colour'):
-            continue
-        for v in ax.get('values') or []:
-            keys = [str(v.get(k, '')).lower() for k in ('id', 'label_src', 'label_he')]
-            if any(w == k or (w and w in k) for k in keys if k):
-                return v
+    axes = (card['options'].get('axes') or [])
+    axes = sorted(axes, key=lambda ax: 0 if ax.get('id') in ('color', 'colour') else 1)
+    for mode in ('exact', 'in-label', 'label-in'):
+        for want in wants:
+            w = want.lower().strip()
+            ws, wf = _slug(w), _slug(w).replace('-', '')
+            for ax in axes:
+                for v in ax.get('values') or []:
+                    keys = [str(v.get(k, '')).lower() for k in ('id', 'label_src', 'label_he') if v.get(k)]
+                    if mode == 'exact':
+                        hit = any(w == k or ws == _slug(k) for k in keys)
+                    elif mode == 'in-label':
+                        hit = any(ws and ws in _slug(k) for k in keys)
+                    else:  # free text that names the value ('a charcoal tone (4.2)', 'brushed gold only', '(20 x 10)')
+                        hit = any(len(_slug(k).replace('-', '')) >= 3 and re.search(r'(^|-)' + re.escape(_slug(k)) + r'($|-)', ws)
+                                  or (len(_slug(k)) >= 4 and _slug(k).replace('-', '') == wf) for k in keys)
+                    if hit:
+                        return dict(v, _axis=ax.get('id'))
     return None
+
+
+def _slug(s):
+    return re.sub(r'[^a-z0-9]+', '-', str(s).lower()).strip('-')
+
+
+def _sidecar(name):
+    p = os.path.join(HERE, '..', '..', '..', 'status', name)
+    if not os.path.exists(p):
+        return {}
+    import json
+    with open(p, encoding='utf-8') as f:
+        return json.load(f)
+
+
+_SIDE = {}
+
+
+def sidecar(name):
+    if name not in _SIDE:
+        _SIDE[name] = _sidecar(name)
+    return _SIDE[name]
+
+
+def is_base_option(card: dict, ov: dict) -> bool:
+    """the option is the card's own colour (the one its dominant_hex was measured on): the in-room SKU, or its label in
+    the card name or id."""
+    skus = (card.get('options') or {}).get('skus') or []
+    if any(s.get('in_room') and ov.get('id') in (s.get('values') or {}).values() for s in skus):
+        return True
+    lab = _slug(ov.get('label_src') or ov.get('id') or '')
+    return bool(lab) and (lab in _slug(card.get('name') or '') or card.get('id', '').endswith('-' + lab))
+
+
+def option_hex(card: dict, option, ov: dict | None):
+    """(hex, source). The option's own hex; else the hex measured on the option's SKU photo
+    (status/stills-measured-hex.json); the base card hex only for the base colour; else none (FB122)."""
+    meas = sidecar('stills-measured-hex.json').get('entries') or {}
+    cols = card.get('colors') or {}
+    if ov:
+        if ov.get('hex'):
+            return ov['hex'], 'option hex'
+        m = meas.get(f"{card['id']}|{ov.get('id')}")
+        if m:
+            return m['hex'], 'measured on the option SKU photo'
+        if is_base_option(card, ov) and cols.get('dominant_hex'):
+            return cols['dominant_hex'], 'card dominant_hex (the base colour)'
+        return None, 'no hex for this option'
+    if option and not ov:  # an option the card axes do not name (free text): measured, else none
+        m = meas.get(f"{card['id']}|{_slug(next(iter(option.values())) if isinstance(option, dict) else option)}")
+        if m:
+            return m['hex'], 'measured on the option SKU photo'
+        txt = _slug(' '.join(str(v) for v in option.values()) if isinstance(option, dict) else option)
+        if cols.get('dominant_hex') and txt and txt in _slug(card.get('name') or ''):
+            return cols['dominant_hex'], 'card dominant_hex (the option is the colour in the card name)'
+        return None, 'no hex for this option (free text option)'
+    if cols.get('dominant_hex'):
+        return cols['dominant_hex'], 'card dominant_hex'
+    m = meas.get(f"{card['id']}|")
+    if m:
+        return m['hex'], 'measured on the SKU photo'
+    return None, 'no hex on the card'
 
 
 FLAT = ('textile', 'rug', 'curtain', 'bedding', 'bedspread', 'throw', 'quilt', 'runner', 'towel', 'blind', 'mat', 'sheet', 'pillowcase', 'cushion cover')
@@ -67,7 +142,9 @@ def facts(card: dict | None, option=None, slot_name: str = '') -> dict:
     w, d, h = _num(dims.get('width')), _num(dims.get('depth')), _num(dims.get('height'))
     size = {k: v for k, v in (('width', w), ('depth', d), ('height', h)) if v}
     cat = str(card.get('category') or '') + ' ' + str(card.get('slot') or '')
-    flat = any(k in cat for k in FLAT) and not d and w and h
+    flat = any(k in cat for k in FLAT) and w and h and not (d and d > 2 and h > 2)
+    if flat and h and h <= 2 and d:  # FB122: a blanket listed as 200 x 230 x 1 is a 200 x 230 textile, not a 1 cm slab
+        h = d
     if flat:
         size_words = f'{_fmt(w)} x {_fmt(h)} cm (a flat textile)'
         proportion = ''
@@ -83,12 +160,22 @@ def facts(card: dict | None, option=None, slot_name: str = '') -> dict:
         size_words, proportion = 'at the size of the default it replaces (the card has no dimensions)', ''
     cols = card.get('colors') or {}
     ov = option_value(card, option)
-    hexc = (ov or {}).get('hex') or cols.get('dominant_hex') or 'no hex on the card'
+    alias = shape_for(card['id'], None, option).get('alias')  # a pick that names a value the card spells otherwise
+    if alias and not ov:
+        ov = option_value(card, {'color': alias})
+    hexc, hex_src = option_hex(card, option, ov)
     colour_words = ''
     if ov:
         colour_words = str(ov.get('label_src') or ov.get('id') or '').replace('-', ' ').lower()
-    if not colour_words and isinstance(option, dict) and option.get('color'):
-        colour_words = str(option['color']).replace('-', ' ')
+    if not colour_words and isinstance(option, dict) and (option.get('color') or option.get('colour')):
+        colour_words = str(option.get('color') or option.get('colour')).replace('-', ' ')
+    if not colour_words and isinstance(option, dict) and option:
+        colour_words = ' '.join(str(v) for v in option.values()).replace('-', ' ')
+    shp = shape_for(card['id'], ov, option)
+    if shp.get('colour'):
+        colour_words = shp['colour']
+    if shp.get('hex'):
+        hexc, hex_src = shp['hex'], 'stills-shape.json (set by eye from the SKU photo)'
     if not colour_words:
         colour_words = (cols.get('temperature') or 'its card') + ' tone'
     mats = card.get('materials') or []
@@ -96,10 +183,32 @@ def facts(card: dict | None, option=None, slot_name: str = '') -> dict:
     lighting = card.get('lighting')
     is_lamp = bool(lighting) and lighting not in ('none', 'no') or card.get('category') == 'lighting'
     name = re.sub(r'\s+', ' ', card.get('name') or card['id']).strip()
+    if ov and not is_base_option(card, ov):  # FB122: the title names the base colour; keep only the option's
+        for ax in card['options'].get('axes') or []:
+            if ax.get('id') != ov.get('_axis'):
+                continue
+            for v in ax.get('values') or []:
+                lab = str(v.get('label_src') or v.get('label_he') or '')
+                for cand in {lab, ' '.join(lab.split()[:-1]) if len(lab.split()) > 1 else ''}:
+                    if len(cand) > 2 and v.get('id') != ov.get('id'):
+                        name = re.sub(r'(?i),?\s*\b' + re.escape(cand) + r'\b', '', name).strip(' ,')
     return dict(card_id=card['id'], card=card.get('_path'), name=name, size_cm=size, size_words=size_words,
-                proportion=proportion, hex=hexc, colour_words=colour_words, material=material,
+                proportion=proportion, hex=hexc, hex_src=hex_src, colour_words=colour_words, material=material,
                 texture=card.get('texture') or '', finish=card.get('finish') or '', lamp=is_lamp,
-                placement=card.get('placement'), option=option)
+                placement=card.get('placement'), option=option, option_value=(ov or {}).get('id'),
+                category=str(card.get('category') or ''), slot=str(card.get('slot') or ''), shape=shp)
+
+
+def shape_for(card_id: str, ov, option) -> dict:
+    """the per-card override of status/stills-shape.json (studio-stills 8): shape, not, unit, staging, colour, hex.
+    A key '<card_id>|<option value id>' wins over '<card_id>'."""
+    d = sidecar('stills-shape.json').get('cards') or {}
+    out = dict(d.get(card_id) or {})
+    txt = _slug(' '.join(str(v) for v in option.values()) if isinstance(option, dict) else option) if option else ''
+    for k in ([f'{card_id}|{txt}'] if txt else []) + ([f"{card_id}|{ov.get('id')}"] if ov else []):
+        if d.get(k):
+            out.update(d[k])
+    return out
 
 
 def product_line(slot_name: str, box, f: dict, still_idx: int | None) -> str:
@@ -109,7 +218,7 @@ def product_line(slot_name: str, box, f: dict, still_idx: int | None) -> str:
     ref = f', exactly as in image {still_idx}' if still_idx else ''
     lit = '; switched on at 50%, warm light only, soft pools where the brief puts them' if f.get('lamp') else ''
     return (f'- {slot_name} {where}: {f["name"]}, {f["size_words"]}, {f["material"]}, {f["colour_words"]} '
-            f'({f["hex"]}){ref}{lit};')
+            f'{_hx(f)}{ref}{lit};')
 
 
 def plate(ctx: dict) -> str:
@@ -141,7 +250,7 @@ def group_edit(ctx: dict, items: list) -> str:
         out.append(f'{i}. The {sn}{where}: make it exactly {f["name"]}{ref}: {f["size_words"]}'
                    + (f', {f["proportion"]}' if f.get('proportion') else '') +
                    f', {f["material"]}' + (f', {f["texture"]}' if f.get('texture') else '') +
-                   f', {f["colour_words"]} ({f["hex"]}). Same place, true to its size.'
+                   f', {f["colour_words"]}{_hx(f)}. Same place, true to its size.'
                    + (' Switched on, its glow where the brief puts it.' if f.get('lamp') else ''))
     return fill('group_edit', refs_line=refs_line, n=len(items), edit_lines='\n'.join(out), **ctx)
 
@@ -163,19 +272,64 @@ def wheel_option(default_f: dict, opt_f: dict, slot: dict) -> str:
                 default_short=(default_f.get('name') or 'old one').split(',')[0],
                 product_words=f'{opt_f["name"]} ({opt_f["colour_words"]})',
                 size_words=opt_f['size_words'] + (f', {opt_f["proportion"]}' if opt_f.get('proportion') else ''),
-                material=opt_f['material'], colour_words=f'{opt_f["colour_words"]}, {opt_f["hex"]}',
+                material=opt_f['material'], colour_words=opt_f["colour_words"] + (f', {opt_f["hex"]}' if opt_f.get('hex') else ''),
                 not_line='', size_ratio=size_ratio, surface=surface, lamp_line=lamp, branch_line=branch)
 
 
-def still(f: dict, unit: str = 'one product') -> str:
-    shape = f'{f["size_words"]}' + (f', {f["proportion"]}' if f.get('proportion') else '') + '. '
-    lit = 'The lamp is switched on and glows a warm 2700 K from within; the light stays inside the shade and does not light the backdrop around it. ' if f.get('lamp') else ''
-    place = {'wall': 'It is shown upright against the backdrop wall. ', 'ceiling': 'It hangs from above on its cord, the whole cord not shown. ',
-             'window': 'Textiles are shown folded neatly as sold, in a clean pile on the floor of the backdrop. '}.get(f.get('placement'), 'It stands on the floor of the backdrop. ')
-    return fill('still', unit=unit, name=f['name'], shape_words=shape,
+def _hx(f):
+    return f' ({f["hex"]})' if f.get('hex') else ''
+
+
+# FB122 (QA 2026-12-18): staging by kind (studio-stills 1 and spec 2.3). Folded textiles never lie flat as a slab or
+# stand up as a panel, and no bed or mattress is drawn: a bedding set is a stepped folded stack.
+STAGING = [
+    (('shower-curtain',), 'The shower curtain is shown folded as sold: a neat folded stack about a third of its width, on the floor of the backdrop, the top hem with its eyelets or hooks facing the camera; not hung, no rod, no wire, no rings running out of the frame, no floor line. '),
+    (('bedding',), 'Shown folded as sold, never on a bed: a neat stepped stack on the floor of the backdrop, the folded duvet cover at the bottom, then the folded sheet, then the pillowcases on top, each layer set back 3 to 5 cm so every piece shows; no bed, no mattress, no headboard, no pillows inside. '),
+    (('pillowcase', 'pillowcases'), 'Shown as flat empty covers, folded once and stacked, on the floor of the backdrop; not pillows, nothing inside, no bed. '),
+    (('throw', 'bedspread', 'bench-throw', 'sofa-cover'), 'The blanket is shown folded as sold: folded into a soft rectangle in several layers so the folded edges and the layers show, one top corner folded back, lying on the floor of the backdrop; not laid flat as one sheet, not a mattress or a pad, not stood up as a panel, no bed, no sofa. '),
+    (('bath-towels', 'hand-towel', 'tea-towel'), 'The towel is shown folded as sold: folded in thirds and stacked, the whole towel well inside the frame with empty backdrop around it; not hung, not cropped by the frame. '),
+    (('curtains', 'roman-blind'), 'Textiles are shown folded neatly as sold, in a clean pile on the floor of the backdrop, the heading tape facing the camera. '),
+]
+
+
+def staging(f: dict) -> str:
+    sh = f.get('shape') or {}
+    if sh.get('staging'):
+        return sh['staging'].rstrip() + ' '
+    slot, cat = f.get('slot') or '', f.get('category') or ''
+    for words, line in STAGING:
+        if slot in words or cat in words:
+            return line
+    return {'wall': 'It is shown upright against the backdrop wall. ', 'ceiling': 'It hangs from above on its cord, the whole cord not shown. ',
+            'window': 'Textiles are shown folded neatly as sold, in a clean pile on the floor of the backdrop. '}.get(f.get('placement'), 'It stands on the floor of the backdrop. ')
+
+
+def unit_of(f: dict) -> str:
+    sh = f.get('shape') or {}
+    if sh.get('unit'):
+        return sh['unit']
+    n = (f.get('name') or '').lower() + ' ' + (f.get('card_id') or '')
+    if re.search(r'\bset ?of ?3\b|set3\b|\b3 ?pcs\b|\btrio\b|three-piece', n):
+        return 'a set of three (exactly three pieces, no more)'
+    if re.search(r'\bpair\b|set ?of ?2\b|set2\b|\b2 ?pcs\b', n):
+        return 'a pair (exactly two pieces)'
+    return 'one product (a single piece)'
+
+
+def still(f: dict, unit: str | None = None) -> str:
+    sh = f.get('shape') or {}
+    shape = (sh['size'].rstrip('. ') if sh.get('size') else f'{f["size_words"]}' + (f', {f["proportion"]}' if f.get('proportion') else '')) + '. '
+    if sh.get('shape'):
+        shape = sh['shape'].rstrip('. ') + '. ' + shape
+    if sh.get('not'):
+        shape += 'It is not ' + sh['not'].rstrip('. ') + '. '
+    lit = 'The lamp is switched on and glows a warm 2700 K from within; the light stays inside the shade and does not light the backdrop around it. ' if f.get('lamp') and not sh.get('unlit') else ''
+    if sh.get('unlit'):
+        lit = 'The lamp is switched off. '
+    return fill('still', unit=unit or unit_of(f), name=sh.get('name') or f['name'], shape_words=shape,
                 material_words=f'Material: {f["material"]}. ', texture_words=(f'Texture: {f["texture"]}. ' if f.get('texture') else ''),
-                colour_words=f['colour_words'], hex=f['hex'] or 'card colour',
-                unit_note='', placement_words=place, lit=lit)
+                colour_words=f['colour_words'], hex=_hx(f),
+                unit_note=(' ' + sh['unit_note'].rstrip('. ') + '.') if sh.get('unit_note') else '', placement_words=staging(f), lit=lit)
 
 
 def clay(ctx: dict) -> str:

@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import glob
 import os
+import json
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -345,7 +346,7 @@ class Reg:
         return self.add(rec)
 
 
-def build():
+def build(pin=True):
     R = Reg()
     est = C.load('status/estimate-all-rooms-2026-12-16.json')
     queue = {q['id']: q for q in C.load('status/var2-queue.json')['jobs']}
@@ -454,7 +455,7 @@ def build():
             f = prod['_facts']
             rec = R.job(style, room, 'studio', 'still', sl['id'], opt_i,
                         product=strip(prod), variant=vkey,
-                        prompt=dict(template='scripts/render/prompts/still.txt', filled=P.still(f, 'a pair' if 'pair' in f['name'].lower() else 'one product')),
+                        prompt=dict(template='scripts/render/prompts/still.txt', filled=P.still(f)),
                         inputs=[dict(role='text', note='t2i: no image in the call (studio-stills 2)')],
                         mask=None, output=f'{SCR}/stills/{vkey}.png',
                         publish_to=f'assets/renders/wheel-studio/{style}/{C.ROOM_FILES[room][2]}/{sl["id"]}/{vkey}.png',
@@ -596,7 +597,91 @@ def build():
         if qid in LINKED_Q:
             continue
         add_queue_row(R, q)
+    if pin:
+        pin_stills(R)
     return R, blocked
+
+
+STYLES = ('modern-country', 'mediterranean', 'nordic', 'boho', 'japandi')
+
+
+def parse_still_id(jid):
+    """(style, room, slot, option) of R-<style>-<room>-studio-still-<slot>-<option>."""
+    head, _, tail = jid[2:].partition('-studio-still-')
+    style = next(s for s in STYLES if head.startswith(s + '-'))
+    slot, _, opt = tail.rpartition('-')
+    return style, head[len(style) + 1:], slot, int(opt) if opt.isdigit() else opt
+
+
+def pin_stills(R):
+    """FB122 QA (2026-12-18): a studio-still id names the card it rendered. The ids the ledger already holds are pinned
+    to their variant by status/stills-jobmap.json (stills_sidecars.py jobmap); a build still of a pinned variant takes the
+    pinned id, an unpinned still whose id a pinned one holds moves to the next free option number, a second ledger id of
+    one variant stays as a 'duplicate' record, and a pinned variant the selection no longer has stays as a 'pinned' record."""
+    p = C.rp('status', 'stills-jobmap.json')
+    if not os.path.exists(p):
+        return
+    jm = C.load(p)['jobs']
+    by_var = {}
+    for jid, e in jm.items():  # the map is in render order: the first id of a variant is canonical
+        by_var.setdefault(e['variant'], []).append(jid)
+    stills = [j for j in R.jobs if j['stage'] == 'still' and j.get('variant')]
+    ren = {}
+    for j in stills:
+        ids = by_var.get(j['variant'])
+        if ids:
+            ren[j['id']] = j['id'] if j['id'] in ids else ids[0]
+    taken = set(jm) | {j['id'] for j in R.jobs if j['stage'] != 'still'} | set(ren.values())
+    taken |= {j['id'] for j in stills if j['id'] not in ren and j['id'] not in jm}
+    for j in stills:
+        if j['id'] in ren or j['id'] not in jm:
+            continue
+        st, rm, sl, op = parse_still_id(j['id'])
+        n = op if isinstance(op, int) else 1
+        while f'R-{st}-{rm}-studio-still-{sl}-{n}' in taken:
+            n += 1
+        ren[j['id']] = f'R-{st}-{rm}-studio-still-{sl}-{n}'
+        taken.add(ren[j['id']])
+    for j in R.jobs:
+        if j['id'] in ren and ren[j['id']] != j['id']:
+            new = ren[j['id']]
+            st, rm, sl, op = parse_still_id(new)
+            j['pin'] = dict(was=j['id'], rule='FB122 stills-jobmap' + (' (pinned)' if new in jm else ' (moved off a pinned id)'))
+            j.update(id=new, style=st, room=rm, slot=sl, option=op)
+            if j.get('publish_to'):
+                j['publish_to'] = f'assets/renders/wheel-studio/{st}/{C.ROOM_FILES[rm][2]}/{sl}/{j["variant"]}.png'
+        j['depends_on'] = [ren.get(d, d) for d in j['depends_on']]
+        for i in j.get('inputs') or []:
+            if i.get('produced_by') in ren:
+                i['produced_by'] = ren[i['produced_by']]
+    R.by_id = {j['id']: j for j in R.jobs}
+    canon = {j['variant']: j for j in R.jobs if j['stage'] == 'still' and j.get('variant') and j['id'] in jm}
+    for jid, e in jm.items():
+        if jid in R.by_id:
+            continue
+        st, rm, sl, op = parse_still_id(jid)
+        c = canon.get(e['variant'])
+        if c:
+            rec = json.loads(json.dumps(c))
+            rec.pop('pin', None)
+            rec.update(id=jid, style=st, room=rm, slot=sl, option=op, duplicate_of=c['id'],
+                       status=f'duplicate (same variant as {c["id"]}; not run again)',
+                       publish_to=f'assets/renders/wheel-studio/{st}/{C.ROOM_FILES[rm][2]}/{sl}/{e["variant"]}.png')
+        else:
+            prod = product_record(e['card_id'], e.get('option')) if e.get('card_id') else None
+            if not prod:
+                continue
+            f = prod['_facts']
+            rec = dict(id=jid, style=st, room=rm, frame='studio', stage='still', slot=sl, option=op, executor='gemini',
+                       model=f"nano-banana-2 ({CFG['models']['nano-banana-2']['id']}); var2 equivalent flux-2 1K t2i",
+                       output_spec=CFG['stage_output']['still'], depends_on=[],
+                       inputs=[dict(role='text', note='t2i: no image in the call (studio-stills 2)')], product=strip(prod),
+                       variant=e['variant'], prompt=dict(template='scripts/render/prompts/still.txt', filled=P.still(f)),
+                       mask=None, output=f'{SCR}/stills/{e["variant"]}.png',
+                       publish_to=f'assets/renders/wheel-studio/{st}/{C.ROOM_FILES[rm][2]}/{sl}/{e["variant"]}.png',
+                       approval=dict(waits_on='AP3-BATCH', reviewed_at='wheel release QA'), gates='gates.still',
+                       estimated_cost=costs('still', 0), status='pinned: not in the current selection (rendered earlier; kept so the id keeps its card)')
+        R.add(rec)
 
 
 def option_job(R, style, room, fr, stage, sl, oi, geo, fj, still_job, waits, common, mark, blocked, parent=None):
