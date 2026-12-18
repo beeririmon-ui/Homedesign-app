@@ -3,16 +3,29 @@
  "rule": "FB101: the owner's approval points stay, collected in batches. Only the manager writes here, and only with the owner's explicit answer (verbatim, with the date and the source). gemini_run.py --live runs a job only when its batch is granted.",
  "batches": {
   "AP2-BATCH": {
-   "granted": false,
+   "granted": true,
    "what": "approval 2 for all the briefs and products together: every room's brief (briefs/scene-<style>-<room>-*.md), the slot lists (data/slots + data/slots/proposed) and the products of every slot and wheel option (data/selections, the card pool rows of status/render-jobs.json)",
    "opens": "clay, the studio stills of the defaults and of the sample slot, plates, heroes, group edits, the sample-slot options and the stage-3 split",
-   "owner_answer": null, "date": null, "source": null
+   "owner_answer": "כן",
+   "date": "2026-12-17",
+   "source": "owner, render session session_01HvHhtvxGdkDJRKih4GKKbJ, answering: 'לאשר את אישור 2 ואת תקרת ההוצאה למנה AP2 (מוצע: $62)?'; also FB111 to the coordinator: 'מאשר.. טענתי 300 ש\"ח כרגע'",
+   "cap_usd": 62,
+   "cap_note": "run cap $62 (this session); overall Google top-up ILS 300 (~$80, FB111)"
   },
   "AP3-BATCH": {
    "granted": false,
    "what": "approval 3 for all the room shells and the sample slot together: the owner sheets of every frame (plate, hero with the defaults, the sample slot with 3 options) after QA",
    "opens": "the wheel options 2..8 (kids 12) of every slot and their studio stills",
-   "owner_answer": null, "date": null, "source": null
+   "owner_answer": null,
+   "date": null,
+   "source": null,
+   "granted_stages": [
+    "still"
+   ],
+   "stages_answer": "אז תעבדו על הגלגלים והמוצרים ותכתבי כמה צריך לסידרים",
+   "stages_date": "2026-12-17",
+   "stages_source": "owner, render session session_01HvHhtvxGdkDJRKih4GKKbJ",
+   "stages_note": "only the studio stills of the wheel options (t2i, no hero needed), inside the FB111 cap; the wheel edits stay behind approval 3 per room (FB115) and a further top-up"
   }
  }
 }

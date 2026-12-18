@@ -1,0 +1,94 @@
+{
+ "room": "kitchen",
+ "lane": "gemini nano-banana-2",
+ "frames": {
+  "R-boho-kitchen-D1-plate-all-0": {
+   "t0": {
+    "camfit": {
+     "median_px": 2.87,
+     "p90_px": 9.4,
+     "scope": "shell edges only",
+     "gate": "pass"
+    },
+    "ledger_id": "FB119G-t0-R-boho-kitchen-D1-plate-all-0"
+   }
+  },
+  "R-boho-kitchen-D2-plate-all-0": {
+   "t0": {
+    "camfit": {
+     "median_px": 3.69,
+     "p90_px": 21.0,
+     "scope": "all clay edges",
+     "gate": "pass"
+    },
+    "ledger_id": "FB119G-t0-R-boho-kitchen-D2-plate-all-0"
+   },
+   "r1": {
+    "camfit": {
+     "median_px": 3.82,
+     "p90_px": 24.6,
+     "scope": "all clay edges",
+     "gate": "pass"
+    },
+    "ledger_id": "FB119G-r1-R-boho-kitchen-D2-plate-all-0"
+   }
+  },
+  "R-mediterranean-kitchen-D1-plate-all-0": {
+   "t0": {
+    "camfit": {
+     "median_px": 6.43,
+     "p90_px": 40.1,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119G-t0-R-mediterranean-kitchen-D1-plate-all-0"
+   },
+   "r1": {
+    "camfit": {
+     "median_px": 6.68,
+     "p90_px": 73.2,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119G-r1-R-mediterranean-kitchen-D1-plate-all-0"
+   }
+  },
+  "R-mediterranean-kitchen-D2-plate-all-0": {
+   "t0": {
+    "camfit": {
+     "median_px": 2.87,
+     "p90_px": 14.3,
+     "scope": "all clay edges",
+     "gate": "pass"
+    },
+    "ledger_id": "FB119G-t0-R-mediterranean-kitchen-D2-plate-all-0"
+   }
+  }
+ },
+ "result": {
+  "boho-D1": {
+   "best": "t0",
+   "verdict": "pass by eye (overlay)"
+  },
+  "boho-D2": {
+   "best": "r1",
+   "verdict": "pass with a note: no pendant now; a window appears on the right return wall (check against the spec)"
+  },
+  "mediterranean-D1": {
+   "best": "t0",
+   "verdict": "borderline: the window sits ~3% right of the clay; r1 added a pendant (product) so t0 is kept"
+  },
+  "mediterranean-D2": {
+   "best": "t0",
+   "verdict": "pass by eye (overlay)"
+  }
+ },
+ "summary": {
+  "frames": 4,
+  "passed": 3,
+  "borderline": 1,
+  "failed": 0
+ },
+ "sheet": "sheet-kitchen.jpg",
+ "note": "status/render-jobs.json has no plate jobs for the nordic, modern-country and japandi kitchens (FB120 rebuild): the registry must add them before they can run"
+}

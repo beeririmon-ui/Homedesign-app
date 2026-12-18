@@ -430,3 +430,51 @@ def main(argv):
 
 if __name__ == '__main__':
     sys.exit(main(sys.argv[1:]))
+
+
+def camfit(photo_png, clay_png, med_max=5.0, p90_max=30.0, ids_png=None, ids_json=None):
+    """camera-fit of a PHOTO (plate/hero) against its flat CLAY guide (2026-12-17, owner OK).
+    Distance from each clay edge to the nearest photo edge, so texture inside the photo's surfaces
+    (wood grain, plaster, sun stripes) does not count. Calibrated on the approved var2 plates
+    mbmc-2026-12-09 plate-MB0MC (3.69 / 23.9) and plate-MB1MC (3.82 / 19.3). With ids_png/ids_json only the
+    shell lines count (wall/floor/ceiling/window/door meeting lines): median <= 4, p90 <= 20 (approved 0.95/12.7,
+    1.91/6.7), because the clay's fixed furniture is house-plan base geometry, not the style's pieces. edgefit() stays for
+    photo-vs-photo checks (hero vs plate), where the 4 px gate was meant."""
+    _need_cv2()
+    a, b = to_canvas(read(photo_png)), to_canvas(read(clay_png))
+    ea = cv2.Canny(cv2.cvtColor(a, cv2.COLOR_BGR2GRAY), 60, 160) > 0
+    eb = cv2.Canny(cv2.cvtColor(b, cv2.COLOR_BGR2GRAY), 20, 60) > 0
+    scope = 'all clay edges'
+    if ids_png and ids_json:
+        # shell only: keep clay edges that border a shell-* label (walls, floor, ceiling, window, door, reveal).
+        # Fixed furniture is drawn from the house-plan base geometry, not the style's own pieces (round table,
+        # bench...), so its lines are not the camera test.
+        ids = cv2.imread(ids_png, cv2.IMREAD_UNCHANGED)
+        ids = ids[..., 0] if ids.ndim == 3 else ids
+        if (ids.shape[1], ids.shape[0]) != C.CANVAS:
+            ids = cv2.resize(ids, C.CANVAS, interpolation=cv2.INTER_NEAREST)
+        names = json.load(open(ids_json))
+        es = eb & _shell_shell(ids, names)
+        if es.sum() >= 2000:  # enough shell lines in view; else (a frame filled by furniture) keep all clay edges
+            eb, scope = es, 'shell edges only'
+            med_max, p90_max = min(med_max, 4.0), min(p90_max, 20.0)  # shell-only scale: approved plates 0.95/12.7, 1.91/6.7
+    if not ea.any() or not eb.any():
+        return dict(median_px=None, p90_px=None, gate='fail (no edges)')
+    d = cv2.distanceTransform((~ea).astype(np.uint8), cv2.DIST_L2, 3)[eb]
+    med, p90 = float(np.median(d)), float(np.percentile(d, 90))
+    return dict(median_px=round(med, 2), p90_px=round(p90, 1), scope=scope,
+                gate='pass' if med <= med_max and p90 <= p90_max else 'fail')
+
+
+def _is_shell(name):
+    """shell labels: clay_fb101 'shell-*'; the older clays name them floor, ceiling, wall-*, window-*, door-*"""
+    n = str(name)
+    return n.startswith(('shell-', 'wall', 'window', 'door', 'floor', 'ceiling', 'reveal', 'opening'))
+
+
+def _shell_shell(ids, names):
+    """pixels where two different shell labels meet (wall/floor, wall/window ...): the lines a plate must keep"""
+    sh = {v for k, v in names.items() if _is_shell(k)}
+    m = np.isin(ids, list(sh))
+    mx = cv2.dilate(ids.astype(np.uint8), np.ones((5, 5), np.uint8)); mn = cv2.erode(ids.astype(np.uint8), np.ones((5, 5), np.uint8))
+    return m & (mx != mn) & np.isin(mx, list(sh)) & np.isin(mn, list(sh))

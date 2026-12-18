@@ -1,0 +1,213 @@
+{
+ "id": "fb119-w0-2026-12-18",
+ "rule": "FB119: clay first, then W0 only, one sheet for the owner; nothing published",
+ "arch_src": "docs/proposals/fb118-room-architecture-2026-12-18.json (claude/agent-system-brand-launch-ax87dv, read, not merged)",
+ "model": "dola-seedream-5-0-pro-260628",
+ "watermark": false,
+ "size": "2816x1584",
+ "gate": "masks.camfit(plate, guide-plate, ids_png, ids_json): shell edges, median <= 4 and p90 <= 20 (all clay edges 5/30 under 2000 shell px)",
+ "clay_sheet": "clay-sheet-W0.jpg",
+ "sheet": "sheet-W0.jpg",
+ "clay_note": "the W0 frame top reaches only ~2.46 m on the desk wall, so ceilings, vault, beams and rafters are out of view; the visible differences are windows (sill/head/reveal), wainscot, panel rails, stone patch and builtins",
+ "styles": {
+  "nordic": {
+   "best": "r2",
+   "plate": "plate-nordic-work-W0.jpg",
+   "takes": [
+    {
+     "tag": "t0",
+     "camfit": {
+      "median_px": 17.19,
+      "p90_px": 102.3,
+      "scope": "shell edges only",
+      "gate": "fail"
+     },
+     "diag_without_top_edge": {
+      "median_px": 10.38,
+      "p90_px": 46.8
+     },
+     "score": 27.42
+    },
+    {
+     "tag": "r1",
+     "camfit": {
+      "median_px": 8.76,
+      "p90_px": 129.0,
+      "scope": "shell edges only",
+      "gate": "fail"
+     },
+     "diag_without_top_edge": {
+      "median_px": 7.64,
+      "p90_px": 25.8
+     },
+     "score": 21.66
+    },
+    {
+     "tag": "r2",
+     "camfit": {
+      "median_px": 9.96,
+      "p90_px": 106.6,
+      "scope": "shell edges only",
+      "gate": "fail"
+     },
+     "diag_without_top_edge": {
+      "median_px": 3.82,
+      "p90_px": 24.7
+     },
+     "score": 20.62
+    }
+   ],
+   "flag": "architecture right (Gustavian panelling, rails on the clay, birch snow view); the window reads wider than the clay sliver (x 0-0.2 vs 0-0.12); the clay's builtin top edge at the frame top costs p90 too: without the top 3% rows 3.82/24.7"
+  },
+  "modern-country": {
+   "best": "r1",
+   "plate": "plate-modern-country-work-W0.jpg",
+   "takes": [
+    {
+     "tag": "t0",
+     "camfit": {
+      "median_px": 4.78,
+      "p90_px": 11.9,
+      "scope": "shell edges only",
+      "gate": "fail"
+     },
+     "diag_without_top_edge": {
+      "median_px": 4.78,
+      "p90_px": 11.9
+     },
+     "score": 5.970000000000001
+    },
+    {
+     "tag": "r1",
+     "camfit": {
+      "median_px": 2.87,
+      "p90_px": 10.5,
+      "scope": "shell edges only",
+      "gate": "pass"
+     },
+     "diag_without_top_edge": {
+      "median_px": 2.87,
+      "p90_px": 10.5
+     },
+     "score": 3.92
+    }
+   ],
+   "flag": "pass; sage wainscot and cap rail on the clay line; nothing on shelf or desk"
+  },
+  "boho": {
+   "best": "r2",
+   "plate": "plate-boho-work-W0.jpg",
+   "takes": [
+    {
+     "tag": "t0",
+     "camfit": {
+      "median_px": 16.97,
+      "p90_px": 66.6,
+      "scope": "shell edges only",
+      "gate": "fail"
+     },
+     "diag_without_top_edge": {
+      "median_px": 15.98,
+      "p90_px": 63.3
+     },
+     "score": 23.63
+    },
+    {
+     "tag": "r1",
+     "camfit": {
+      "median_px": 9.42,
+      "p90_px": 25.8,
+      "scope": "shell edges only",
+      "gate": "fail"
+     },
+     "diag_without_top_edge": {
+      "median_px": 8.76,
+      "p90_px": 25.8
+     },
+     "score": 12.0
+    },
+    {
+     "tag": "r2",
+     "camfit": {
+      "median_px": 6.43,
+      "p90_px": 21.1,
+      "scope": "shell edges only",
+      "gate": "fail"
+     },
+     "diag_without_top_edge": {
+      "median_px": 6.02,
+      "p90_px": 21.2
+     },
+     "score": 8.54
+    }
+   ],
+   "flag": "near-pass (6.43/21.1); stone patch and French window right, but a reed blind is still drawn at the top of the window (product) in all 3 takes - reject as a plate until painted out"
+  },
+  "mediterranean": {
+   "best": "r1",
+   "plate": "plate-mediterranean-work-W0.jpg",
+   "takes": [
+    {
+     "tag": "t0",
+     "camfit": {
+      "median_px": 132.49,
+      "p90_px": 261.1,
+      "scope": "shell edges only",
+      "gate": "fail"
+     },
+     "diag_without_top_edge": null,
+     "score": 158.60000000000002
+    },
+    {
+     "tag": "r1",
+     "camfit": {
+      "median_px": 109.72,
+      "p90_px": 366.7,
+      "scope": "shell edges only",
+      "gate": "fail"
+     },
+     "diag_without_top_edge": null,
+     "score": 146.39
+    },
+    {
+     "tag": "r2",
+     "camfit": {
+      "median_px": 116.64,
+      "p90_px": 371.5,
+      "scope": "shell edges only",
+      "gate": "fail"
+     },
+     "diag_without_top_edge": null,
+     "score": 153.79
+    }
+   ],
+   "flag": "by eye the camera fits (corners, floor, window, plaster desk on one pier, cotto, shutter on the reveal); fails only on the lunette band line the clay puts along the top edge (y 0-0.02), which no take draws: without the top 3% rows 2.3/13.6 (1277 px, under the 2000 px shell threshold). t0 drew an arched alcove over the desk instead (rejected). Reads plainer than the others"
+  },
+  "japandi": {
+   "best": "t0",
+   "plate": "plate-japandi-work-W0.jpg",
+   "takes": [
+    {
+     "tag": "t0",
+     "camfit": {
+      "median_px": 3.82,
+      "p90_px": 22.0,
+      "scope": "all clay edges",
+      "gate": "pass"
+     },
+     "diag_without_top_edge": null,
+     "score": 6.02
+    }
+   ],
+   "flag": "pass (all-clay scope: shell edges under 2000 px); low picture window with the deep sill, smoked oak, blue-hour light as the spec"
+  }
+ },
+ "spend": {
+  "sheet_usd": 1.116,
+  "calls": 12,
+  "total_usd": 5.394,
+  "cap_sheet_usd": 1.5,
+  "cap_total_usd": 10.0
+ },
+ "ledger_note": "the 5 first takes ran in parallel and raced on the ledger; 4 entries were reconstructed from the saved images (note on each)"
+}
