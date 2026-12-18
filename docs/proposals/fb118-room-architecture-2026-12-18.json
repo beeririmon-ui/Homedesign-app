@@ -2,7 +2,8 @@
   "id": "FB118",
   "date": "2026-12-18",
   "author": "master-designer",
-  "status": "proposal; nothing binding edited; owner questions Q1-Q4 in the .md section 9",
+  "status": "APPROVED by the owner, FB119 (2026-12-18): Q1 'register' (house-plan 1.4, architecture_by_style), Q2 'approve' (each Bible: section 'אדריכלות החדרים (FB118/FB119)'), Q3 'rebuild' (the nordic, modern-country and japandi kitchens get full specs below, not reference only), Q4 clay first, then one W0 sheet in all five styles. Was: proposal; owner questions Q1-Q4 in the .md section 9",
+  "approval": {"id": "FB119", "date": "2026-12-18", "q1": "לרשום", "q2": "לאשר", "q3": "לבנות מחדש", "q4": "כן, קודם חדר עבודה"},
   "source": "owner feedback FB118 (studio-rules-digest): empty W0 too similar across styles; rooms must carry each style's living-room architecture",
   "doc": "docs/proposals/fb118-room-architecture-2026-12-18.md",
   "binding_kept": [
@@ -132,7 +133,29 @@
           "negative": ["dark stone", "beams", "arches"],
           "house_plan_changes_requested": []
         },
-        "kitchen": {"status": "built and approved (D1-N / D2-N): reference only, not reopened (Q3)", "window": {"type": "tall white casements with glazing bars", "count": 1, "width_m": 1.80, "height_m": 1.95, "sill_m": 0.75, "frame": "white timber"}, "ceiling": {"type": "flat with cornice", "height_m": 3.00, "details": {"form": "flat"}}, "wow": "white flat fronts with oak finger pulls, plaster hood, oak LED shelves"}
+        "kitchen": {
+          "status": "FB119 (3), 2026-12-18: REBUILD to this spec. The built D1-N / D2-N (briefs/scene-nordic-dining-2026-12-09.md) stay on the site only until the rebuilt frames pass QA and the owner's approval 3; their plates are void for new work",
+          "previous_build": "white flat fronts with oak finger pulls, plaster hood, oak LED shelves, two-leaf casement with transom",
+          "camera": "PD (2.80, 3.80, 1.10): D1 yaw -56; D2 at the yaw of the approved brief (unchanged)",
+          "window": {"type": "three-leaf painted timber casement, 3 panes high per leaf, no transom, glazing bars 2.5 cm", "count": 1, "width_m": 1.80, "height_m": 1.95, "sill_m": 0.75, "head_m": 2.70, "head_shape": "flat", "reveal_m": 0.35, "frame": "painted #F4F1EC 6 cm, small brass catch; sill board in honed oat limestone #D9CDB8, 3 cm (the sill slot unchanged)"},
+          "ceiling": {"type": "flat with the house's deepest cornice", "height_m": 3.00, "details": {"form": "flat", "cornice": "stepped plaster 18 cm with a 4 cm bead (work 12, master cove 18 without bead)"}},
+          "floor": "whitened oak boards 22 along Y, white oil #D6BF9E, continuous from the living through O-living-dining",
+          "walls": "mineral #F4F1EC with faint hand movement, skirting 15 in the wall colour; behind the run (Y 0.75-4.20) satin crackle-glazed warm-white kakel tiles 13 x 13 #EEE8DD (<= 25 GU, never #FFFFFF), stack bond, to the shelf line 1.55; dining walls plain plaster",
+          "door": "O-living-dining: a pair of 4-panel painted leaves with brass knobs, folded 180 deg against the dining side (as in the plan)",
+          "builtins": [
+            {"name": "the kakel hood: the plan hood re-clad as a tiled-stove chimney, warm-white crackle-glazed kakel 13 x 13 in stack bond, a stepped tiled crown cornice 12 cm under the ceiling cornice and a 10 cm moulded tile band at the base (LED in its underside), soft arrises r 1; inside the plan hood box", "box": [6.75, 7.25, 2.15, 3.05, 1.55, 3.00]},
+            {"name": "coffee niche lined in whitened oak, LED at the top (plan niche)", "box": [6.95, 7.25, 4.55, 5.20, 0.90, 1.60]}
+          ],
+          "fixed_furniture": {"lower_units": "inset flat-panel fronts painted eggshell #ECE6DC with a 1 cm bead, whitened-oak finger pulls (kept from the approved build), recessed plinth 10; honed oat limestone worktop 3 cm at 0.90; sink and flush hob per plan", "shelves": "whitened oak 3 cm, depth 0.25, at 1.55, sitting on the top course of the kakel, hidden LED under (plan Y 0.75-2.05 and 3.15-4.20)", "tall_units": "as the lower fronts, Y 4.20-6.20 to 2.40; oven bar matte black", "table": "whitened oak 160 x 85, square tapered legs, centre (4.60, 1.65)", "chairs": "whitened-oak chairs, curved top rail, three vertical slats (as the W0 chair; no copy of a known design)", "bench": "whitened-oak plank bench (plan)"},
+          "wow": "the kakel hood: a warm-white glazed tiled chimney with a stepped crown, the tiled stove of an old Stockholm flat brought into the kitchen; the soft window light grazes its crackle and relief, the oak shelves glowing either side on the kakel splash",
+          "light": {"time": "13:00, 15 Feb", "sun_dir": "none (east facade): soft sky from the left window, wb 4600 K; the glaze takes a long soft highlight, never a hotspot", "lamps": "pendant 70%, shelf and hood LEDs, kitchen sconce 50%"},
+          "camera_note": "D1: the table under the pendant on the left third, the kakel hood the bright vertical in the right half (u ~0.75); D2: the hood on the left third, the lit oak niche on the right third",
+          "prompt_keywords": ["old Scandinavian apartment kitchen", "warm-white crackle-glazed kakel tiled chimney hood with a stepped crown", "kakel tile splash to the shelf line", "white three-leaf timber casement with glazing bars", "inset painted flat-panel kitchen fronts", "whitened oak shelves with hidden LED", "whitened wide oak floorboards", "soft winter daylight"],
+          "negative": ["glossy white subway tiles", "blue delft tiles", "black tiles", "chrome", "upper wall cabinets", "beams", "arches", "pure white"],
+          "trace_to_living": "M0-N's old-apartment DNA: white painted casement with glazing bars and a brass catch, the plain stepped cornice, whitened wide oak, warm white walls; the kakel is the old flat's tiled stove",
+          "house_plan_changes_requested": [],
+          "bible_changes_requested": ["nordic kitchen: the plastered hood ('the bone', nordic-dining 0.2) re-clad in warm-white kakel; kakel splash to 1.55"]
+        }
       }
     },
     "modern-country": {
@@ -238,7 +261,29 @@
           "negative": ["shiplap", "mason jars", "farmhouse signs"],
           "house_plan_changes_requested": []
         },
-        "kitchen": {"status": "built (D1-MC / D2-MC): reference only, not reopened (Q3)", "window": {"type": "small-pane cream casements", "count": 1, "width_m": 1.80, "height_m": 1.95, "sill_m": 0.75, "frame": "cream"}, "ceiling": {"type": "flat with a honey beam", "height_m": 3.00, "details": {"form": "flat"}}, "wow": "sage Shaker run, belfast sink, cream tile splash, curved plaster hood"}
+        "kitchen": {
+          "status": "FB119 (3), 2026-12-18: REBUILD to this spec. The built D1-MC / D2-MC (briefs/scene-modern-country-dining-2026-12-09.md) stay on the site only until the rebuilt frames pass QA and the owner's approval 3; their plates are void for new work",
+          "previous_build": "sage Shaker run, belfast sink, cream tile splash, curved plaster hood, honey beams 14 x 18 along Y, two-leaf casement",
+          "camera": "PD (2.80, 3.80, 1.10): D1 yaw -56; D2 at the yaw of the approved brief (unchanged)",
+          "window": {"type": "three-leaf casement, 3x2 small panes per leaf, glazing bars 2.5 cm", "count": 1, "width_m": 1.80, "height_m": 1.95, "sill_m": 0.75, "head_m": 2.70, "head_shape": "flat", "reveal_m": 0.35, "frame": "cream #EDE6D6, honey-oak sill board 4 cm (slot unchanged); antique-brass rod with rings at 2.85, X 2.75-4.95, clear of the first joist (Y 0.45-0.55)"},
+          "ceiling": {"type": "joisted", "height_m": 3.00, "details": {"form": "flat", "members": [{"kind": "joist", "size_cm": [10, 14], "spacing_m": 0.45, "axis": "X", "bottom_m": 2.86, "first_centre_y": 0.50, "extent": "X 2.65 to the run; the joists at Y 2.30 and 2.75 die into the chimney breast", "finish": "hewn honey oak #B8895A, matte oil; milk plaster between"}], "pendant": "hook (4.60, 1.65) mid-bay between the joists at Y 1.40 and 1.85"}},
+          "floor": "wide honey-oak boards 20-24 along Y, matte oil with soft knots",
+          "walls": "milk #F3ECDF; sage V-groove wainscot #B9BCA8 to 1.10 with a 4 cm cap on the dining walls (Y 0 to X 6.63, and X 2.65), as the Bible; behind the run cream matte tiles 7.5 x 15 in brick bond (<= 30 GU) to 1.55",
+          "door": "O-living-dining: a pair of 4-panel milk leaves, brass knobs, folded against the dining side",
+          "builtins": [
+            {"name": "chimney breast (the plan hood rebuilt): milk plaster, flat front, rounded vertical arrises r 3, rising to the ceiling between the joists; at its base a hewn honey-oak mantel beam 14 x 20 across the front and both returns, 3 cm proud each side (Y 2.12-3.08), LED in its underside", "box": [6.75, 7.25, 2.15, 3.05, 1.55, 3.00], "mantel_box": [6.73, 7.25, 2.12, 3.08, 1.55, 1.75]},
+            {"name": "coffee niche lined in honey oak, LED at the top (plan niche)", "box": [6.95, 7.25, 4.55, 5.20, 0.90, 1.60]}
+          ],
+          "fixed_furniture": {"lower_units": "sage Shaker fronts #B9BCA8 (recessed panel), antique-brass round knobs d 3, recessed plinth 10; honey-oak worktop 4 cm at 0.90; belfast fireclay sink with an exposed front, antique-brass bridge tap; flush hob per plan", "shelves": "honey-oak planks 3 cm, depth 0.25, at 1.55 (their bottom line meets the mantel bottom), hidden LED under", "tall_units": "sage Shaker, Y 4.20-6.20 to 2.40", "table": "honey oak 160 x 85, turned legs (plain, no Victorian carving)", "chairs": "honey-oak Shaker ladder-back chairs, rush seats", "bench": "honey-oak plank bench (plan)"},
+          "wow": "the cottage chimney breast in milk plaster with a hewn honey-oak mantel beam, the close honey joists dying into it, the sage Shaker run either side and rain on the small panes",
+          "light": {"time": "10:00, rainy March morning", "sun_dir": "none: grey-blue rain light from the left window; wb 4400 K", "lamps": "pleated pendant 70% (the exposure), mantel and shelf LEDs, kitchen sconces 50%"},
+          "camera_note": "D1: the table on the left third, the breast the warm vertical in the right half; the joists read as a fine rhythm overhead; D2: breast and mantel on the left third, the lit niche on the right third",
+          "prompt_keywords": ["English cottage kitchen", "milk plaster chimney breast with a hewn honey oak mantel beam", "close-spaced honey oak ceiling joists", "sage Shaker cabinets with brass knobs", "belfast sink", "cream brick-bond tiles", "small-pane cream casement with rain", "sage V-groove wainscot in the dining corner"],
+          "negative": ["shiplap", "brick slips", "range cooker", "barn boards", "galvanised metal", "mason jars", "polished gold", "upper wall cabinets"],
+          "trace_to_living": "M0-MC's cottage DNA: hewn honey oak, sage V-groove wainscot, the small-pane cream window with rain, milk walls, antique brass and the pleated lamps",
+          "house_plan_changes_requested": [],
+          "bible_changes_requested": ["modern-country 2.1: the kitchen-dining ceiling is joisted (10 x 14 @0.45 along X) instead of beams 14 x 18 @1.00", "modern-country kitchen: the curved plaster hood becomes a chimney breast with a honey mantel beam"]
+        }
       }
     },
     "boho": {
@@ -585,7 +630,30 @@
           "negative": ["ryokan", "spa", "torii", "white walls"],
           "house_plan_changes_requested": ["genkan floor 0.15 down (Bible 'for registration'; changes HT camera height above floor)", "hall ceiling 2.85"]
         },
-        "kitchen": {"status": "built and approved (D1-J / D2-J, FB59): reference only", "window": {"type": "ribbon window, bronze-black", "count": 1, "width_m": 1.80, "height_m": 1.95, "sill_m": 0.75, "frame": "bronze-black"}, "ceiling": {"type": "clay plaster", "height_m": 3.00, "details": {"form": "flat"}}, "wow": "ink fronts, limestone top and splash, clay hood, oak LED shelf"}
+        "kitchen": {
+          "status": "FB119 (3), 2026-12-18: REBUILD to this spec. The built D1-J / D2-J (FB59, briefs/scene-japandi-dining-2026-12-05.md) stay on the site only until the rebuilt frames pass QA and the owner's approval 3; their plates are void for new work",
+          "previous_build": "ink fronts, limestone top and splash, clay hood, one oak LED shelf, continuous LED line at 1.55, two fixed fields 0.90, plaster ceiling",
+          "camera": "PD (2.80, 3.80, 1.10): D1 yaw -56; D2 at the yaw of the approved brief (unchanged)",
+          "window": {"type": "two fixed fields 0.90 split by a slim bronze-black mullion at X 3.85 (outside D1)", "count": 1, "width_m": 1.80, "height_m": 1.95, "sill_m": 0.75, "head_m": 2.70, "head_shape": "flat", "reveal_m": 0.35, "frame": "bronze-black #2B2825 40 mm; reveals and sill wrapped in clay plaster, no board (slot unchanged)"},
+          "ceiling": {"type": "clay plaster with one round log beam (hari)", "height_m": 3.00, "details": {"form": "flat", "edge": "1 cm shadow gap at the walls", "members": [{"kind": "log", "size_cm": [24, 24], "section": "round, debarked, hand-planed, slightly irregular", "count": 1, "axis": "X", "centre_y": 2.60, "bottom_m": 2.68, "extent": "from the wall X 2.65 (bearing pocket, Y 2.48-2.72) to the face of the hood at X 6.75", "finish": "oiled chestnut, smoked tone #4A3A2E"}], "pendants": "the two paper lanterns (4.27, 1.65) and (4.87, 1.65), bottoms 1.38, cables from the plaster, 0.95 from the log"}},
+          "floor": "smoked oak 18-20 #4E3D30 along Y, continuous from the living, no threshold",
+          "walls": "warm grey clay plaster #CDC3B4, 1 cm shadow gap at the floor; splash honed grey limestone #A39D93 to 1.55 behind the run",
+          "door": "n/a; the living opening as built",
+          "builtins": [
+            {"name": "clay hood (plan hood) in the wall plaster, r 1 corners, straight bottom with the LED line on its front edge; the hari ends into its face so the hood reads as hung from the log", "box": [6.75, 7.25, 2.15, 3.05, 1.55, 3.00]},
+            {"name": "coffee niche lined in smoked oak with a shelf at 1.50 and two opal LED lines (as built in D2-J, FB59)", "box": [6.85, 7.25, 4.30, 5.20, 0.90, 2.05]},
+            {"name": "continuous LED line at Z 1.55: under the shelf (Y 0.75-2.05), the hood's front bottom edge (2.15-3.05) and a 3 x 3 cm shadow slot right of the hood (3.05-4.20) (as built)", "box": [6.95, 7.25, 0.75, 4.20, 1.52, 1.55]}
+          ],
+          "fixed_furniture": {"lower_units": "flush matte ink fronts #2B2825, handle-less (finger recess), shadow-gap plinth; honed grey limestone worktop 4 cm at 0.90", "shelf": "one smoked-oak shelf 3 cm, depth 0.25, at 1.55, Y 0.75-2.05", "tall_units": "flush ink, Y 4.20-6.20 to 2.40", "table": "natural oak rectangle r 1, 160 x 85, centre (4.60, 1.65)", "chairs": "natural oak, paper-cord seats (not Wishbone)", "bench": "natural oak plank bench (plan)"},
+          "wow": "the hari: one debarked round log crossing the clay ceiling straight into the clay hood, as if the hood hangs from it; two low paper lanterns over the light-oak table against the blue window",
+          "light": {"time": "17:05, mid-January, blue hour", "sun_dir": "none: ~12000 K blue in the window, wb 3800 K", "lamps": "two paper lanterns (key, low), the 1.55 LED line, niche LEDs; the log takes a warm rim from the lanterns on its underside"},
+          "camera_note": "D1: lanterns and table on the left third, the log a dark diagonal leading into the hood (u ~0.65-0.81) in the upper right; D2: the log enters from the top-left and lands on the hood on the left third, the lit niche on the right third",
+          "prompt_keywords": ["japandi kitchen at blue hour", "single debarked round log beam crossing a clay plaster ceiling", "clay plaster hood meeting the log", "flush matte ink cabinets", "honed grey limestone worktop and splash", "continuous opal LED line", "low paper lanterns over a light oak table", "thin bronze-black window"],
+          "negative": ["beam grid", "bamboo near walnut", "brass", "white walls", "upper wall cabinets", "torii", "calligraphy", "chrome"],
+          "trace_to_living": "M0-J's blue-hour DNA: the smoked-oak tone of the slat ceiling, warm grey clay plaster with a shadow gap, the bronze-black profile, smoked oak floor, the paper lanterns",
+          "house_plan_changes_requested": ["coffee niche Y 4.30-5.20, Z 0.90-2.05, depth ~0.40, shelf at 1.50 (as built and approved in D2-J, FB59; plan niche was Y 4.55-5.20, Z 0.90-1.60)", "continuous LED line at Z 1.55 with a shadow slot right of the hood (as built)"],
+          "bible_changes_requested": ["japandi 2.1: ceilings plaster outside the living -> the kitchen carries one round log beam (hari)"]
+        }
       }
     }
   },
@@ -597,13 +665,13 @@
     "girl": {"nordic": "2 + transom | picture rail + pink lid", "modern-country": "3x2 + scalloped pelmet | beams | rose scallop", "boho": "round-arched | beams | arcade band", "mediterranean": "round-arched niche | cove | arched bed alcove", "japandi": "vertical split | shadow gap | lattice"},
     "bath": {"nordic": "white 3-light fluted | flat | limestone wall", "modern-country": "cream reeded 2x2 | cornice | beadboard + washstand", "boho": "dark reeded | hand cove | terracotta wainscot + seat", "mediterranean": "arched niche fluted | barrel vault | arched tadelakt niche", "japandi": "frosted bands | oak slats | micro-cement monolith"},
     "entry": {"nordic": "white well | cornice | panelling + glazed doors", "modern-country": "sage-lined well | cornice | Shaker settle", "boho": "plaster well | beams | tile rug + timber portal", "mediterranean": "lime well | corridor vault | semicircle arch", "japandi": "well + frosted side panel | 2.85 | genkan + slat screen"},
-    "kitchen": {"boho": "dark casements + reed | beams Y | terracotta chimney panel", "mediterranean": "arched niche + shutters | beams + reed X | lime chimney + arched niche", "nordic": "built", "modern-country": "built", "japandi": "built"}
+    "kitchen": {"nordic": "white three-leaf casement, no transom | flat, deep beaded cornice | kakel tiled-stove hood + kakel splash", "modern-country": "cream three-leaf 3x2 small panes | close honey joists along X @0.45 | plaster chimney breast with honey mantel beam", "boho": "dark casements + reed | beams Y | terracotta chimney panel", "mediterranean": "arched niche + shutters | beams + reed X | lime chimney + arched niche", "japandi": "two bronze fields | plaster + one round log beam | clay hood hung from the hari", "warm-modern": "built: taupe + limestone, walnut niche"}
   },
-  "void_plates": ["W0 x5 (sheet-work.jpg)", "boho MB0 pilot", "boho D1/D2", "mediterranean D1/D2", "kids sheets (boho, mediterranean, japandi)"],
+  "void_plates": ["W0 x5 (sheet-work.jpg)", "boho MB0 pilot", "boho D1/D2", "mediterranean D1/D2", "kids sheets (boho, mediterranean, japandi)", "FB119 (3): nordic, modern-country and japandi D1/D2 plates and heroes for new work (the approved frames stay on the site until the rebuild passes QA and approval 3)"],
   "owner_questions": [
-    {"id": "Q1", "topic": "FB118-REG: register the 'for registration' items in house-plan (no camera, opening position/width or slot position/height moves)", "recommendation": "yes, one bundle, F3 per room on the new clay"},
-    {"id": "Q2", "topic": "Bible 1.2 room addenda per style (listed under bible_changes_requested)", "recommendation": "yes"},
-    {"id": "Q3", "topic": "leave the approved nordic, modern-country and japandi kitchens as built", "recommendation": "yes"},
-    {"id": "Q4", "topic": "update the clay first (0 tokens), then one W0 sheet in all five styles for the owner, inside the FB117 Seedream cap, before the other rooms", "recommendation": "yes"}
+    {"id": "Q1", "topic": "FB118-REG: register the 'for registration' items in house-plan (no camera, opening position/width or slot position/height moves)", "recommendation": "yes, one bundle, F3 per room on the new clay", "answer": "FB119: 'לרשום'. Registered in docs/house-plan.json 1.4 architecture_by_style"},
+    {"id": "Q2", "topic": "Bible room addenda per style (listed under bible_changes_requested)", "recommendation": "yes", "answer": "FB119: 'לאשר'. Each Bible: section 'אדריכלות החדרים (FB118/FB119)'"},
+    {"id": "Q3", "topic": "leave the approved nordic, modern-country and japandi kitchens as built", "recommendation": "yes", "answer": "FB119: 'לבנות מחדש', against the recommendation. Full kitchen specs added in styles.<style>.rooms.kitchen"},
+    {"id": "Q4", "topic": "update the clay first (0 tokens), then one W0 sheet in all five styles for the owner, inside the FB117 Seedream cap, before the other rooms", "recommendation": "yes", "answer": "FB119: yes"}
   ]
 }
