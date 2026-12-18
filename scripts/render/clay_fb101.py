@@ -652,10 +652,13 @@ def arch_for(job, hp, rooms):
     path = os.environ.get('HD_ARCH_JSON') or os.path.join(C.ROOT if hasattr(C, 'ROOT') else os.getcwd(), ARCH_JSON)
     if not os.path.exists(path):
         return None
-    spec = (json.load(open(path)).get('styles', {}).get(job['style'], {}).get('rooms', {}) or {}).get(job['room'])
+    spec_key = {'hall': 'entry'}.get(job['room'], job['room'])
+    spec = (json.load(open(path)).get('styles', {}).get(job['style'], {}).get('rooms', {}) or {}).get(spec_key)
     if not spec:
         return None
-    rm = next((r for r in rooms if r['id'] == job['room']), None)
+    # plan room: kitchen -> kitchen-dining; K-girl is drawn with the K-boy camera in boy coordinates (registry convention)
+    plan_room = {'kitchen': 'kitchen-dining', 'girl': 'boy'}.get(job['room'], job['room'])
+    rm = next((r for r in rooms if r['id'] == plan_room), None)
     if rm is None:
         return None
     drawn = []
@@ -674,7 +677,7 @@ def arch_for(job, hp, rooms):
     drawn.append(f'ceiling {form} to {top}')
     w = spec.get('window') or {}
     for win in hp['windows']:
-        if win.get('room') == job['room']:
+        if win.get('room') == plan_room and w.get('sill_m') is not None:
             for k_src, k_dst in (('sill_m', 'sill'), ('head_m', 'head')):
                 if w.get(k_src) is not None:
                     win[k_dst] = float(w[k_src])
@@ -682,8 +685,10 @@ def arch_for(job, hp, rooms):
                 if w.get(k) is not None:
                     win[k] = w[k]
             drawn.append(f"window {win['id']} sill {win.get('sill')} head {win.get('head')} {win.get('head_shape', 'flat')} reveal {win.get('reveal_m', EXT_T)}")
+    if form in ('tray', 'drop-panel'):
+        drawn.append(f'ceiling {form}: not drawn (flat at {top})')
     return dict(src=os.path.relpath(path) if path.startswith(os.getcwd()) else ARCH_JSON, spec=spec, room=rm, form=form, det=det,
-                drawn=drawn)
+                drawn=drawn, job_room=job['room'])
 
 
 def draw_arch(rs, hp, rooms, arch):
@@ -755,7 +760,7 @@ def draw_arch(rs, hp, rooms, arch):
     walls = str(spec.get('walls', ''))
     # east (desk) wall of the work room is the Y0 plane; patches sit 5 mm proud of it
     ye = Y0 + 0.005
-    mw = re.search(r'wainscot[^;]*?to (\d\.\d+)', walls)
+    mw = re.search(r'(?:wainscot|block|band|panel|tiles?|tadelakt|splash)[^;.]*?\bto (\d\.\d+)', walls)
     if mw:
         zw = float(mw.group(1))
         for q in ([(X0, ye, 0), (X1, ye, 0), (X1, ye, zw), (X0, ye, zw)], [(X0, Y1 - .005, 0), (X1, Y1 - .005, 0), (X1, Y1 - .005, zw), (X0, Y1 - .005, zw)],
@@ -764,14 +769,14 @@ def draw_arch(rs, hp, rooms, arch):
         for b in ((X0, X1, Y0, Y0 + .04, zw, zw + .04), (X0, X1, Y1 - .04, Y1, zw, zw + .04), (X0, X0 + .04, Y0, Y1, zw, zw + .04), (X1 - .04, X1, Y0, Y1, zw, zw + .04)):
             rs.box(b, COL['rail'], 'shell-rail')
         d.append(f'wainscot to {zw} with cap rail on all walls')
-    mr = re.search(r'rails at ([\d., and]+)', walls)
+    mr = re.search(r'rails at ([\d., and]+)', walls) if arch.get('job_room') == 'work' else None
     if mr:
         zs = [float(v) for v in re.findall(r'\d\.\d+', mr.group(1))]
         for zr in zs:
             rs.box((X0, X1, Y0, Y0 + .045, zr - .02, zr + .02), COL['rail'], 'shell-rail')
         d.append(f'panel rails at {zs} on the east wall')
     ms = re.search(r'X (-?\d+\.\d+)\.\.(-?\d+\.\d+), Z (\d+\.\d+)-(\d+\.\d+)', walls)
-    if ms and ('stone' in walls or 'rubble' in walls):
+    if ms and ('stone' in walls or 'rubble' in walls) and arch.get('job_room') == 'work':
         x0_, x1_, z0_, z1_ = map(float, ms.groups())
         rs.face([(x0_, ye, z0_), (x1_, ye, z0_), (x1_, ye, z1_), (x0_, ye, z1_)], COL['stone'], 'shell-stone', shade=False)
         d.append(f'stone patch X {x0_}..{x1_} Z {z0_}-{z1_} on the east wall')
