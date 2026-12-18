@@ -1,0 +1,79 @@
+{
+ "room": "work",
+ "scope": "FB119/FB120 plates: architecture + fixed furniture only; nothing published",
+ "model": "dola-seedream-5-0-pro-260628",
+ "watermark": false,
+ "rule": "PASS by eye (FB119 parent rule 2026-12-18 15:23): shell and fixed furniture on the clay lines in the overlay, no props, the spec signature visible; camfit advisory",
+ "camfit": "masks.camfit with ids (shell: median<=4, p90<=20; all clay edges 5/30 when <2000 shell px)",
+ "overlay": "red = clay shell lines (gated), yellow = other clay edges",
+ "arch_src": "docs/proposals/fb118-room-architecture-2026-12-18.json (claude/agent-system-brand-launch-ax87dv)",
+ "frames": [
+  {
+   "job": "R-nordic-work-W0-plate-all-0",
+   "style": "nordic",
+   "frame": "W0",
+   "best": "r3",
+   "takes": [
+    "r3"
+   ],
+   "camfit": {
+    "median_px": 32.86,
+    "p90_px": 169.7,
+    "scope": "shell edges only",
+    "gate": "fail"
+   },
+   "edgefit": 65.89,
+   "result": "fail",
+   "camfit_gate_advisory": "fail",
+   "plate": "plate-nordic-work-W0.jpg",
+   "note": "panelling right, but a wider camera: window and panelled wall larger than the clay"
+  },
+  {
+   "job": "R-boho-work-W0-plate-all-0",
+   "style": "boho",
+   "frame": "W0",
+   "best": "r3",
+   "takes": [
+    "r3"
+   ],
+   "camfit": {
+    "median_px": 19.17,
+    "p90_px": 89.5,
+    "scope": "shell edges only",
+    "gate": "fail"
+   },
+   "edgefit": 71.62,
+   "result": "fail",
+   "camfit_gate_advisory": "fail",
+   "plate": "plate-boho-work-W0.jpg",
+   "note": "no blind now, but the stone patch shrank to a low strip (spec: x 0.29-0.71 to the top) and beams enter the top"
+  },
+  {
+   "job": "R-japandi-work-W0-plate-all-0",
+   "style": "japandi",
+   "frame": "W0",
+   "best": "r3",
+   "takes": [
+    "r3"
+   ],
+   "camfit": {
+    "median_px": 2.87,
+    "p90_px": 26.1,
+    "scope": "all clay edges",
+    "gate": "pass"
+   },
+   "edgefit": 42.02,
+   "result": "pass",
+   "camfit_gate_advisory": "pass",
+   "plate": "plate-japandi-work-W0.jpg",
+   "note": "low window with the deep sill on the clay, smoked oak, blue hour; desk and shelf still not wall to wall"
+  }
+ ],
+ "passed": 1,
+ "n": 3,
+ "calls": 3,
+ "spent_total_usd": 9.579,
+ "notes": {
+  "note": "last-credit W0 takes (r3); earlier W0 takes are in assets/renders/fb119-w0-2026-12-18; mediterranean W0 left to the coordinator (vault above the frame top)"
+ }
+}
