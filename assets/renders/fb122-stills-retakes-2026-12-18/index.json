@@ -1,0 +1,3665 @@
+{
+ "id": "fb122-stills-retakes-2026-12-18",
+ "note": "FB122 QA retakes of studio stills on Gemini (nano-banana-2, t2i: no image in any call). Review only: nothing here is published; each still still needs studio.py matte + check2.py and QA before the site.",
+ "qa_source": "qa/qa-fb122-stills-2026-12-18.json (branch claude/agent-system-brand-launch-ax87dv)",
+ "fixes": "status/stills-shape.json, status/stills-measured-hex.json, status/stills-jobmap.json; scripts/render/prompts/fill.py",
+ "count": 116,
+ "auto_pass": 24,
+ "items": [
+  {
+   "id": "R-boho-bath-studio-still-bath-towels-1",
+   "card_id": "bath-towels-cj-diamond-peshtemal-cotton-90x180",
+   "option": {
+    "color": "Dark Orange"
+   },
+   "option_value": "5-15-dark-orange",
+   "hex_used": "#DE9C88",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "soft coral pink (salmon pink) diamond weave with the white band and white fringe; not burnt orange, not rust",
+   "unit": "one product (a single piece)",
+   "shape_line": "A flat-woven Turkish peshtemal towel with a small diamond pattern, one wide plain white band across it near one end, and white knotted tassel fringe on both short ends",
+   "not_line": null,
+   "staging": "The towel is shown folded as sold: folded lengthwise and then in thirds into a neat rectangle on the floor of the backdrop, the white band and one fringed end visible on top; the whole towel well inside the frame, not hung, not cropped.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-bath-studio-still-bath-towels-1.png",
+   "previous_qa": {
+    "R-boho-bath-studio-still-bath-towels-1": "fail"
+   },
+   "previous_qa_reason": "colour: SKU 'Dark Orange' photo reads coral-pink, the still is burnt orange (dE00 24 vs the SKU photo)",
+   "covers_job_ids": [
+    "R-boho-bath-studio-still-bath-towels-1"
+   ],
+   "prompt_sha": "004dc1e91e792bb3",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (7.06; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-46.8%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-bath-studio-still-ledge-planter-1",
+   "card_id": "ledge-planter-aliexpress-ribbed-stoneware-pot-13x11-302453",
+   "option": {
+    "color": "26681-1"
+   },
+   "option_value": "26681-1",
+   "hex_used": "#8A6A55",
+   "hex_source": "card dominant_hex (the base colour)",
+   "colour_words": "a distressed crackle glaze: pale sage grey-green over patches of rust brown, mottled and worn",
+   "unit": "one product (a single piece)",
+   "shape_line": "A small round stoneware pot built of three stacked rounded rings that bulge outward like a stack of wavy tiers, a narrow waist at the foot and a slightly flared rim, 13.5 cm across at the widest ring and 11 cm tall, with a drainage hole",
+   "not_line": "a smooth cylinder, not a plain ribbed cup",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-bath-studio-still-ledge-planter-1.png",
+   "previous_qa": {
+    "R-boho-bath-studio-still-ledge-planter-1": "fail"
+   },
+   "previous_qa_reason": "shape and glaze: SKU 26681-1 is a stacked, wavy-ribbed pot with a distressed sage/rust crackle glaze; the still is a smooth brown ribbed cylinder",
+   "covers_job_ids": [
+    "R-boho-bath-studio-still-ledge-planter-1"
+   ],
+   "prompt_sha": "f6d3851735fc8368",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (11.67; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+62.8%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-bath-studio-still-shower-stool-1",
+   "card_id": "shower-stool-ikea-skogsta-acacia-round-28x45",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#B08A5E",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A tall narrow round stool: a solid round acacia seat 28 cm across with a small hole in its centre, four slim legs that splay slightly outward to a 39 cm footprint, joined by a low cross stretcher; 45 cm tall, clearly taller than it is wide",
+   "not_line": "a low squat stool",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-bath-studio-still-shower-stool-1.png",
+   "previous_qa": {
+    "R-boho-bath-studio-still-shower-stool-1": "fail"
+   },
+   "previous_qa_reason": "proportion: reads as a low squat stool (-21% vs the card 28 x 45); SKOGSTA is tall and narrow",
+   "covers_job_ids": [
+    "R-boho-bath-studio-still-shower-stool-1"
+   ],
+   "prompt_sha": "5927544fe4b61243",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (20.83; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-13.3%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "reject: a room corner and window light in the top-left backdrop (not a seamless studio)"
+  },
+  {
+   "id": "R-boho-bath-studio-still-shower-stool-2",
+   "card_id": "shower-stool-ikea-storedamm-acacia-bench-63x31",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#A8784A",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A small acacia bench: the seat is made of six parallel slats running lengthwise with gaps between them, on four square legs, joined by a stretcher rail low down on each short side and one along the length",
+   "not_line": "a solid slab bench, no panel legs",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-bath-studio-still-shower-stool-2.png",
+   "previous_qa": {
+    "R-boho-bath-studio-still-shower-stool-2": "fail"
+   },
+   "previous_qa_reason": "shape: SKU STOREDAMM has a slatted seat on four legs with stretchers; the still is a solid slab bench with panel legs",
+   "covers_job_ids": [
+    "R-boho-bath-studio-still-shower-stool-2"
+   ],
+   "prompt_sha": "c2213d8ecdc8f3d1",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (8.42; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+43.7%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-kitchen-studio-still-utensil-crock-1",
+   "card_id": "desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#C9973F",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "honey natural rattan",
+   "unit": "one product (a single piece)",
+   "shape_line": "A single round tall cylinder of tightly woven honey rattan, about 10 cm across and 14 cm tall, one open compartment, straight sides and a woven base",
+   "not_line": "a rectangular box, no compartments or dividers",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-utensil-crock-1.png",
+   "previous_qa": {
+    "R-boho-kitchen-studio-still-utensil-crock-1": "fail",
+    "R-boho-boy-studio-still-desk-organizer-3": "fail"
+   },
+   "previous_qa_reason": "shape: SKU style A is a round rattan cylinder; the still is a 4-compartment rectangular box",
+   "covers_job_ids": [
+    "R-boho-kitchen-studio-still-utensil-crock-1",
+    "R-boho-boy-studio-still-desk-organizer-3"
+   ],
+   "prompt_sha": "870cef38851d7b2d",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (10.81; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-boy-studio-still-pendant-1",
+   "card_id": "pendant-aliexpress-joyinled-dia-25-modern-115646",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#D6BF9C",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A rattan dome shade 25 cm across and 20 cm tall, woven as an open lace of small looped rattan circles that interlock, with a small white round ceiling cap and a white cord",
+   "not_line": "a tight banded weave",
+   "staging": "It hangs from above on its cord, the whole cord not shown.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-boy-studio-still-pendant-1.png",
+   "previous_qa": {
+    "R-boho-boy-studio-still-pendant-1": "fail"
+   },
+   "previous_qa_reason": "weave: SKU is a loose looped-circle rattan dome with a white base; the still is a tight banded weave",
+   "covers_job_ids": [
+    "R-boho-boy-studio-still-pendant-1"
+   ],
+   "prompt_sha": "b7553f2bb221be92",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (7.19; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+25.0%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-boy-studio-still-pendant-2",
+   "card_id": "pendant-aliexpress-rustic-woven-pendant-light-200914-kids",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#B98B57",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "natural honey paper rope",
+   "unit": "one product (a single piece)",
+   "shape_line": "A tapered woven paper-rope shade: narrow at the top and flaring out to a wide open bottom, with gently faceted sides like a lantern, about 20 cm across at the bottom and 22 cm tall, hung from a black round ceiling cap on a black cord",
+   "not_line": "a round dome, not a bell, not a globe",
+   "staging": "It hangs from above on its cord, the whole cord not shown.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-boy-studio-still-pendant-2.png",
+   "previous_qa": {
+    "R-boho-boy-studio-still-pendant-2": "fail",
+    "R-boho-master-studio-still-pendant-4": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a narrow-top flared woven cone; the still is a round dome",
+   "covers_job_ids": [
+    "R-boho-boy-studio-still-pendant-2",
+    "R-boho-master-studio-still-pendant-4"
+   ],
+   "prompt_sha": "922e406918a89376",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (20.70; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-boy-studio-still-pendant-3",
+   "card_id": "pendant-aliexpress-joyinled-paper-rope-woven-24-190149",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#D69E6B",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A faceted geometric woven paper-rope shade like a cut gem: a short narrow top that widens in flat angled facets to its widest ring two thirds of the way down, then tapers in briefly to an open bottom; 24 cm across and 18 cm tall, wider than it is tall; a black ceiling cap and black cord",
+   "not_line": "a rounded dome, not a geodesic ball",
+   "staging": "It hangs from above on its cord, the whole cord not shown.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-boy-studio-still-pendant-3.png",
+   "previous_qa": {
+    "R-boho-boy-studio-still-pendant-3": "fail",
+    "R-boho-master-studio-still-pendant-5": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a faceted woven cone 24 x 18 (wider than tall); the still is a rounded geodesic dome",
+   "covers_job_ids": [
+    "R-boho-boy-studio-still-pendant-3",
+    "R-boho-master-studio-still-pendant-5"
+   ],
+   "prompt_sha": "5cd9dc8562d36681",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (7.34; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+33.3%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-boy-studio-still-toy-basket-3",
+   "card_id": "basket-aliexpress-seaweed-wicker-basket-rattan-977022",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#B18F63",
+   "hex_source": "measured on the SKU photo",
+   "colour_words": "natural pale seagrass, straw beige with a faint green cast",
+   "unit": "one product (a single piece)",
+   "shape_line": "A soft seagrass belly basket: a bulging round belly, widest across the middle (32 cm), that narrows toward a rolled rim 26 cm across, 28 cm tall, with two twisted seagrass rope handles at the rim; fine plaited seagrass",
+   "not_line": "a straight cylinder, not a chunky braided basket",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-boy-studio-still-toy-basket-3.png",
+   "previous_qa": {
+    "R-boho-boy-studio-still-toy-basket-3": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a seagrass belly basket that narrows to a rolled rim; the still is a straight chunky-braid basket",
+   "covers_job_ids": [
+    "R-boho-boy-studio-still-toy-basket-3"
+   ],
+   "prompt_sha": "bab059ee7467f62c",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (8.70; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-boy-studio-still-under-desk-bin-1",
+   "card_id": "under-desk-bin-aliexpress-minimalist-saddle-leather-storage-966693",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#A8693C",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "tan cognac saddle leather",
+   "unit": "one product (a single piece)",
+   "shape_line": "A round straight cylinder bin in smooth saddle leather, about 25 cm across and 30 cm tall, open top, one vertical stitched seam, a small slot handle cut near the rim",
+   "not_line": "a rectangular box, not a square basket",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-boy-studio-still-under-desk-bin-1.png",
+   "previous_qa": {
+    "R-boho-boy-studio-still-under-desk-bin-1": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a round saddle-leather cylinder bin; the still is a rectangular leather box",
+   "covers_job_ids": [
+    "R-boho-boy-studio-still-under-desk-bin-1"
+   ],
+   "prompt_sha": "56da5696021e7b3c",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (4.88; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-boy-studio-still-wall-sconce-1",
+   "card_id": "kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#C9A877",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A plug-in wall lamp: a wooden wall plate that rises into a curved wooden arm like a hook; from the tip of the arm a round woven bamboo globe shade hangs on a short twisted cord; the plug cord with an inline switch runs down from the plate, coiled neatly below, fully inside the frame",
+   "not_line": "a cylindrical lantern",
+   "staging": "It is shown upright against the backdrop wall.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-boy-studio-still-wall-sconce-1.png",
+   "previous_qa": {
+    "R-boho-boy-studio-still-wall-sconce-1": "fail"
+   },
+   "previous_qa_reason": "shape: SKU shade is a round bamboo globe on a curved wooden arm; the still has a cylindrical lantern",
+   "covers_job_ids": [
+    "R-boho-boy-studio-still-wall-sconce-1"
+   ],
+   "prompt_sha": "b3a914534245d2c9",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (13.90; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+14.5%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "reject: the wall plate and arm are dark walnut; the SKU arm is pale natural wood"
+  },
+  {
+   "id": "R-boho-girl-studio-still-doll-pram-1",
+   "card_id": "doll-pram-bug-hape-sweet-walks-wood",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#7FCDC0",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "natural birch wood, mint turquoise fabric, pink wheels",
+   "unit": "one product (a single piece)",
+   "shape_line": "A child's wooden doll stroller: a natural birch wood frame with a push handle, a mint turquoise fabric sling seat and canopy hung in the frame, and four pink wheels",
+   "not_line": null,
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-girl-studio-still-doll-pram-1.png",
+   "previous_qa": {
+    "R-boho-girl-studio-still-doll-pram-1": "fail"
+   },
+   "previous_qa_reason": "colour/material: Hape Sweet Walks has a mint canopy and seat and pink wheels; the still is all natural wood and beige fabric",
+   "covers_job_ids": [
+    "R-boho-girl-studio-still-doll-pram-1"
+   ],
+   "prompt_sha": "2fec53bee8794fd7",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (25.43; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-kitchen-studio-still-dining-pendant-1",
+   "card_id": "dining-pendant-aliexpress-handwoven-bamboo-wave-50x27-317791",
+   "option": {
+    "color": "white-line",
+    "size": "50"
+   },
+   "option_value": "white-line",
+   "hex_used": "#D9A957",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "natural honey bamboo (only the cord is white)",
+   "unit": "one product (a single piece)",
+   "shape_line": "A flat woven bamboo wave pendant shaped like a flying saucer: a wide, low, oval disc whose rim rises and falls in one soft wave, open lattice bamboo weave, hung on a thin cord from a small round ceiling cap, 50 cm across and about 20 cm tall, about 2.5 times as wide as tall",
+   "not_line": "a dome, not a drum, not a cylinder, not a globe",
+   "staging": "It hangs from above on its cord, the whole cord not shown.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-dining-pendant-1.png",
+   "previous_qa": {
+    "R-boho-kitchen-studio-still-dining-pendant-1": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a flat bamboo wave/UFO disc (50 cm, honey); the still is a white openwork drum",
+   "covers_job_ids": [
+    "R-boho-kitchen-studio-still-dining-pendant-1"
+   ],
+   "prompt_sha": "2155b2cf196da560",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (14.86; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+85.2%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-kitchen-studio-still-dining-pendant-3",
+   "card_id": "pendant-aliexpress-dense-woven-rattan-dome-pendant",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#B98A55",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A low wide dome shade, 40 cm across and 29 cm tall: a rounded crown that flares gently outward to a wide open hem, in a dense diagonal rattan weave with banded zigzag rows",
+   "not_line": "a tall bell, not a half sphere taller than wide",
+   "staging": "It hangs from above on its cord, the whole cord not shown.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-dining-pendant-3.png",
+   "previous_qa": {
+    "R-boho-kitchen-studio-still-dining-pendant-3": "fail",
+    "R-boho-master-studio-still-pendant-3": "fail"
+   },
+   "previous_qa_reason": "proportion/shape: SKU is a low flared dome 40 x 29; the still is a tall bell (+20%)",
+   "covers_job_ids": [
+    "R-boho-kitchen-studio-still-dining-pendant-3",
+    "R-boho-master-studio-still-pendant-3"
+   ],
+   "prompt_sha": "5ddce7a55ef7c210",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (2.64; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+55.9%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-kitchen-studio-still-kitchen-sconce-1",
+   "card_id": "kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#D2B07A",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A plug-in wall lamp: a wooden wall plate that rises into a curved wooden arm like a hook; from the tip of the arm a round woven bamboo globe shade hangs on a short twisted cord; the plug cord with an inline switch runs down from the plate, coiled neatly below, fully inside the frame",
+   "not_line": "a globe mounted flush on a wall plate",
+   "staging": "It is shown upright against the backdrop wall.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-kitchen-sconce-1.png",
+   "previous_qa": {
+    "R-boho-kitchen-studio-still-kitchen-sconce-1": "fail"
+   },
+   "previous_qa_reason": "shape: SKU hangs the bamboo globe from a curved wooden arm; the still mounts the globe flush on a wall plate",
+   "covers_job_ids": [
+    "R-boho-kitchen-studio-still-kitchen-sconce-1"
+   ],
+   "prompt_sha": "235cbbdecaa7dafe",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (11.29; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+84.1%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-kitchen-studio-still-kitchen-sconce-5",
+   "card_id": "kitchen-sconce-aliexpress-joyinled-e27-rustic-rattan-568607",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#BE9465",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A wall sconce of two stacked straight drums made of vertical natural jute cords: a wider upper drum and a slightly narrower lower drum below it, 23 cm across and 25 cm tall overall, mounted directly on a flat wall plate with no arm",
+   "not_line": "a flared cone, no black arm",
+   "staging": "It is shown upright against the backdrop wall.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-kitchen-sconce-5.png",
+   "previous_qa": {
+    "R-boho-kitchen-studio-still-kitchen-sconce-5": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a stacked straight rattan drum on a flat plate; the still is a flared cone on a black arm",
+   "covers_job_ids": [
+    "R-boho-kitchen-studio-still-kitchen-sconce-5"
+   ],
+   "prompt_sha": "0cb349ecfa6c2c48",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (1.64; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-kitchen-studio-still-mug-set-2",
+   "card_id": "mug-set-cj-speckled-stoneware-mug-raw-rim-set3",
+   "option": {
+    "color": "Warm White"
+   },
+   "option_value": "warm-white",
+   "hex_used": "#DCD6CB",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "plain warm white matte glaze with fine dark speckles, all three the same colour",
+   "unit": "a set of three identical mugs (exactly three)",
+   "shape_line": "Each mug is a straight, slightly tapering stoneware cylinder 7.8 cm across and 9 cm tall with a loop handle, a band of raw unglazed clay at the foot",
+   "not_line": "no coloured drip bands, no green or blue glaze",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-mug-set-2.png",
+   "previous_qa": {
+    "R-boho-kitchen-studio-still-mug-set-2": "fail"
+   },
+   "previous_qa_reason": "colour option: Warm White should be plain speckled warm white; the still adds green/blue drip bands (mixes the colour options); also touches the right edge",
+   "covers_job_ids": [
+    "R-boho-kitchen-studio-still-mug-set-2"
+   ],
+   "prompt_sha": "7fc77d179f864b51",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (3.36; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+37.7%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-kitchen-studio-still-paper-towel-holder-1",
+   "card_id": "paper-towel-holder-aliexpress-1pc-bamboo-paper-towel-316063",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#D9B98A",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "light natural bamboo",
+   "unit": "one product (a single piece)",
+   "shape_line": "One single round bamboo dowel 28.5 cm tall standing upright in the centre of a flat round bamboo base 11.5 cm across",
+   "not_line": "a two-post frame, no second post, no arm",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-paper-towel-holder-1.png",
+   "previous_qa": {
+    "R-boho-kitchen-studio-still-paper-towel-holder-1": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a single bamboo dowel on a round base; the still is a two-post frame",
+   "covers_job_ids": [
+    "R-boho-kitchen-studio-still-paper-towel-holder-1"
+   ],
+   "prompt_sha": "2cf80d1090af7f19",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (1.87; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-kitchen-studio-still-paper-towel-holder-2",
+   "card_id": "paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand",
+   "option": {
+    "color": "acacia"
+   },
+   "option_value": null,
+   "hex_used": "#6B3F22",
+   "hex_source": "card dominant_hex (the option is the colour in the card name)",
+   "colour_words": "acacia",
+   "unit": "one product (a single piece)",
+   "shape_line": "A paper towel stand: one flat upright wooden board with a rounded top and a single long narrow oval slot cut through it from near the top to near the base, standing in the centre of a round wooden base 13 cm across; 31 cm tall",
+   "not_line": "a comb or several slots, not a block, not a round dowel",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-paper-towel-holder-2.png",
+   "previous_qa": {
+    "R-boho-kitchen-studio-still-paper-towel-holder-2": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is an upright panel with one oval slot on a base; the still is a comb-slotted block (ratio -34%)",
+   "covers_job_ids": [
+    "R-boho-kitchen-studio-still-paper-towel-holder-2"
+   ],
+   "prompt_sha": "f4f0d099c9721b27",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (22.25; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-54.4%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-kitchen-studio-still-tableware-set-3",
+   "card_id": "tableware-set-cj-speckled-oat-stoneware-bowl-13",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#E2D6BE",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "a pair: exactly two identical bowls",
+   "shape_line": "Each bowl is 13.6 cm across and 6 cm tall, a rounded bowl on a small dark brown raw-clay foot ring; the two bowls stand side by side, one slightly behind the other",
+   "not_line": null,
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-tableware-set-3.png",
+   "previous_qa": {
+    "R-boho-kitchen-studio-still-tableware-set-3": "fail"
+   },
+   "previous_qa_reason": "unit: sold as a pair (pack of 2), the still shows one bowl",
+   "covers_job_ids": [
+    "R-boho-kitchen-studio-still-tableware-set-3"
+   ],
+   "prompt_sha": "3fbb24f023f63a07",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (21.12; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+80.4%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-master-studio-still-basket-2",
+   "card_id": "basket-aliexpress-plant-basket-handles-wicker-464380",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#AE8C60",
+   "hex_source": "measured on the SKU photo",
+   "colour_words": "natural pale seagrass, straw beige with a faint green cast",
+   "unit": "one product (a single piece)",
+   "shape_line": "A soft seagrass belly basket: a bulging round belly, widest across the middle (32 cm), that narrows toward a rolled rim 26 cm across, 28 cm tall, with two twisted seagrass rope handles at the rim; fine plaited seagrass",
+   "not_line": "a straight cylinder",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-basket-2.png",
+   "previous_qa": {
+    "R-boho-master-studio-still-basket-2": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a seagrass belly basket (26 x 28, narrows to the rim); the still is a straight cylinder basket",
+   "covers_job_ids": [
+    "R-boho-master-studio-still-basket-2"
+   ],
+   "prompt_sha": "13ebcc06e69db979",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (10.36; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-master-studio-still-bedside-sconces-1",
+   "card_id": "wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#C9A36E",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "honey rattan globe, pale natural wood plate",
+   "unit": "one product (a single piece)",
+   "shape_line": "A wall lamp: a round pale wooden disc wall plate, a short horizontal wooden arm with a wooden lamp holder, and a round open-weave rattan globe shade hanging just below it",
+   "not_line": "a cylinder shade, not a bracket",
+   "staging": "It is shown upright against the backdrop wall.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-bedside-sconces-1.png",
+   "previous_qa": {
+    "R-boho-master-studio-still-bedside-sconces-1": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is an open-weave rattan globe on a round wooden plate; the still is a cylinder shade on a bracket",
+   "covers_job_ids": [
+    "R-boho-master-studio-still-bedside-sconces-1"
+   ],
+   "prompt_sha": "07dfb517631e5a86",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (9.50; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-master-studio-still-bedside-sconces-3",
+   "card_id": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#BE9166",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A wall lamp: a round wooden wall plate with a short horizontal wooden arm wrapped in black rope; a black cord drops from the end of the arm to a rounded woven paper-rope lantern shade (an openwork dome about 17 cm across and 16 cm tall) hanging below",
+   "not_line": "a square box shade, nothing standing on a base",
+   "staging": "It is shown upright against the backdrop wall.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-bedside-sconces-3.png",
+   "previous_qa": {
+    "R-boho-master-studio-still-bedside-sconces-3": "fail"
+   },
+   "previous_qa_reason": "shape: SKU hangs a rattan lantern from a wooden arm; the still is a square rattan box shade standing on a wooden base",
+   "covers_job_ids": [
+    "R-boho-master-studio-still-bedside-sconces-3"
+   ],
+   "prompt_sha": "03eebbcee2c9ae95",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (8.74; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-master-studio-still-cushions-3",
+   "card_id": "cushions-cj-washed-cotton-frayed",
+   "option": {
+    "color": "Rust Orange"
+   },
+   "option_value": "rust-orange",
+   "hex_used": "#B5553A",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "rust orange, a warm terracotta red-orange",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-cushions-3.png",
+   "previous_qa": {
+    "R-boho-master-studio-still-cushions-3": "fail"
+   },
+   "previous_qa_reason": "colour option: the job sells Rust Orange, the still is sage green; the prompt says 'Rust Orange (#9EB09E)', the base card hex",
+   "covers_job_ids": [
+    "R-boho-master-studio-still-cushions-3"
+   ],
+   "prompt_sha": "48a74251153c0a8a",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (2.13; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+21.2%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-master-studio-still-pendant-1",
+   "card_id": "pendant-aliexpress-handwoven-bamboo-wave-pendant",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#D9A957",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "natural honey bamboo, white cord",
+   "unit": "one product (a single piece)",
+   "shape_line": "A flat woven bamboo wave pendant shaped like a flying saucer: a wide, low, oval disc whose rim rises and falls in one soft wave, open lattice bamboo weave, hung on a thin cord from a small round ceiling cap, 50 cm across and about 20 cm tall, about 2.5 times as wide as tall",
+   "not_line": "a dome, not a drum, not a round lattice globe",
+   "staging": "It hangs from above on its cord, the whole cord not shown.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-pendant-1.png",
+   "previous_qa": {
+    "R-boho-master-studio-still-pendant-1": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a flat bamboo wave/UFO disc (50 cm); the still is a round lattice globe",
+   "covers_job_ids": [
+    "R-boho-master-studio-still-pendant-1"
+   ],
+   "prompt_sha": "b2e0207b5aef2c7d",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (16.51; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+113.8%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-master-studio-still-pendant-2",
+   "card_id": "pendant-aliexpress-rustic-woven-pendant-light-200914",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#B98B57",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "natural honey paper rope",
+   "unit": "one product (a single piece)",
+   "shape_line": "A tapered woven paper-rope shade: narrow at the top and flaring out to a wide open bottom, with gently faceted sides like a lantern, about 20 cm across at the bottom and 22 cm tall, hung from a black round ceiling cap on a black cord",
+   "not_line": "a round dome, not a bell, not a globe",
+   "staging": "It hangs from above on its cord, the whole cord not shown.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-pendant-2.png",
+   "previous_qa": {
+    "R-boho-master-studio-still-pendant-2": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a narrow-top flared woven cone; the still is a round dome",
+   "covers_job_ids": [
+    "R-boho-master-studio-still-pendant-2"
+   ],
+   "prompt_sha": "922e406918a89376",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (21.64; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-master-studio-still-planter-2",
+   "card_id": "planter-aliexpress-tall-natural-seagrass-planter-basket-with-rope",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#B08A5A",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A tall seagrass planter basket 23 cm across and 40 cm tall (about 1.7 times as tall as wide), the sides tapering slightly toward the base, made of thick coiled twisted seagrass rope, with two rope loop handles at the rim and a black liner inside",
+   "not_line": "a squat basket",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-planter-2.png",
+   "previous_qa": {
+    "R-boho-master-studio-still-planter-2": "fail"
+   },
+   "previous_qa_reason": "proportion: the card is a tall tapered 23 x 40 basket; the still is squat (-23%)",
+   "covers_job_ids": [
+    "R-boho-master-studio-still-planter-2"
+   ],
+   "prompt_sha": "bb2e556c3e14cfd4",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (3.62; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-22.5%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-master-studio-still-pouf-1",
+   "card_id": "pouf-cj-moroccan-oiled-leather-cognac-45",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#B5632E",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A square cube pouf 45 x 45 cm and 30 cm high with softly rounded edges, cognac leather with white stitched Moroccan geometric embroidery on the top and on every side",
+   "not_line": "round, not a drum",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-pouf-1.png",
+   "previous_qa": {
+    "R-boho-master-studio-still-pouf-1": "fail"
+   },
+   "previous_qa_reason": "shape: SKU and card are a square 45 x 45 x 30 leather pouf; the still is round",
+   "covers_job_ids": [
+    "R-boho-master-studio-still-pouf-1"
+   ],
+   "prompt_sha": "be03494543facc9b",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (8.69; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+52.8%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-master-studio-still-throw-2",
+   "card_id": "sofa-cover-cj-cotton-muslin-fringe",
+   "option": {
+    "color": "Clay"
+   },
+   "option_value": "clay",
+   "hex_used": "#7B5A44",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "clay, a warm mid-dark brown",
+   "unit": "one product (a single piece)",
+   "shape_line": "A soft waffle-gauze cotton throw with short frayed fringe on the edges",
+   "not_line": null,
+   "staging": "The blanket is shown folded as sold: folded into a soft rectangle in several layers so the folded edges and the layers show, one top corner folded back, lying on the floor of the backdrop; not laid flat as one sheet, not a mattress or a pad, not stood up as a panel, no bed, no sofa.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-throw-2.png",
+   "previous_qa": {
+    "R-boho-master-studio-still-throw-2": "fail"
+   },
+   "previous_qa_reason": "colour option and staging: the job sells Clay, the still is an off-white sheet laid flat",
+   "covers_job_ids": [
+    "R-boho-master-studio-still-throw-2"
+   ],
+   "prompt_sha": "0914599a9aae18e0",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (12.64; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-18.9%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "check: Clay reads the same deep brown as Pecan (chair-throw-1); Clay should be a lighter warm brown (colourfix in code)"
+  },
+  {
+   "id": "R-boho-master-studio-still-throw-5",
+   "card_id": "throw-aliexpress-muslin-6-layer-matcha-green-200x230-556353",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#B3BC9C",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "pale matcha sage green",
+   "unit": "one product (a single piece)",
+   "shape_line": "A six-layer crinkled cotton muslin blanket with a fine grid texture",
+   "not_line": null,
+   "staging": "The blanket is shown folded as sold: folded into a soft rectangle in four layers so the crinkled muslin layers and the folded edges show, one top corner folded back, lying on the floor of the backdrop; not laid flat as one sheet, not a mattress or a pad, not stood up as a panel, no bed.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-throw-5.png",
+   "previous_qa": {
+    "R-boho-master-studio-still-throw-5": "fail"
+   },
+   "previous_qa_reason": "staging: a flat green slab that reads as a mattress pad, not a folded muslin throw; touches the right edge",
+   "covers_job_ids": [
+    "R-boho-master-studio-still-throw-5"
+   ],
+   "prompt_sha": "12d7b2596bdd2832",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.10; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+21550.8%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-work-studio-still-basket-3",
+   "card_id": "basket-aliexpress-seaweed-wicker-basket-rattan-442162",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#B48F64",
+   "hex_source": "measured on the SKU photo",
+   "colour_words": "natural pale seagrass, straw beige with a faint green cast",
+   "unit": "one product (a single piece)",
+   "shape_line": "A soft seagrass belly basket: a bulging round belly, widest across the middle (32 cm), that narrows toward a rolled rim 26 cm across, 28 cm tall, with two twisted seagrass rope handles at the rim; fine plaited seagrass",
+   "not_line": "a straight cylinder, not a chunky braided basket",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-work-studio-still-basket-3.png",
+   "previous_qa": {
+    "R-boho-work-studio-still-basket-3": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a seagrass belly basket; the still is a straight cylinder basket",
+   "covers_job_ids": [
+    "R-boho-work-studio-still-basket-3"
+   ],
+   "prompt_sha": "3329cf7d21941ed5",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (14.83; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-work-studio-still-chair-throw-1",
+   "card_id": "sofa-cover-cj-cotton-muslin-fringe",
+   "option": {
+    "color": "Pecan"
+   },
+   "option_value": "pecan",
+   "hex_used": "#6E4B35",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "pecan, a deep warm brown",
+   "unit": "one product (a single piece)",
+   "shape_line": "A soft waffle-gauze cotton throw with short frayed fringe on the edges",
+   "not_line": null,
+   "staging": "The blanket is shown folded as sold: folded into a soft rectangle in several layers so the folded edges and the layers show, one top corner folded back, lying on the floor of the backdrop; not laid flat as one sheet, not a mattress or a pad, not stood up as a panel, no bed, no sofa.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-work-studio-still-chair-throw-1.png",
+   "previous_qa": {
+    "R-boho-work-studio-still-chair-throw-1": "fail"
+   },
+   "previous_qa_reason": "colour option: the job sells Pecan (brown), the still is cream; the prompt carries the base card hex",
+   "covers_job_ids": [
+    "R-boho-work-studio-still-chair-throw-1"
+   ],
+   "prompt_sha": "8f3c7b7ea6e8cde8",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (13.65; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-17.6%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-japandi-bath-studio-still-ledge-planter-1",
+   "card_id": "ledge-planter-aliexpress-pebble-flowerpot-geometry-flower-167228",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#2B2A28",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "matte black",
+   "unit": "one product (a single piece)",
+   "shape_line": "A low flat pebble-shaped pot: a wide smooth flattened round disc 17.2 cm across and only 6 cm tall with a round opening 10.3 cm across in the top and a small recessed foot",
+   "not_line": "a tall pot, not faceted or geometric",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-japandi-bath-studio-still-ledge-planter-1.png",
+   "previous_qa": {
+    "R-japandi-bath-studio-still-ledge-planter-1": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a flat black pebble pot 17.2 x 6; the still is a tall faceted geometric pot",
+   "covers_job_ids": [
+    "R-japandi-bath-studio-still-ledge-planter-1"
+   ],
+   "prompt_sha": "dc8bb2e219cffc14",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (10.86; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-japandi-bath-studio-still-ledge-planter-2",
+   "card_id": "ledge-planter-aliexpress-ribbed-stoneware-pot-13x11-302453",
+   "option": {
+    "color": "26681-3"
+   },
+   "option_value": "26681-3",
+   "hex_used": "#B9B4AA",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "a distressed glaze of grey-white swirled with dark brown-black streaks, mottled and worn",
+   "unit": "one product (a single piece)",
+   "shape_line": "A small round stoneware pot built of three stacked rounded rings that bulge outward like a stack of wavy tiers, a narrow waist at the foot and a slightly flared rim, 13.5 cm across at the widest ring and 11 cm tall, with a drainage hole",
+   "not_line": "a smooth cylinder, not a plain ribbed cup",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-japandi-bath-studio-still-ledge-planter-2.png",
+   "previous_qa": {
+    "R-japandi-bath-studio-still-ledge-planter-2": "fail"
+   },
+   "previous_qa_reason": "shape and glaze: SKU 26681-3 is a stacked wavy pot with a distressed white/black glaze; the still is a smooth brown ribbed pot",
+   "covers_job_ids": [
+    "R-japandi-bath-studio-still-ledge-planter-2"
+   ],
+   "prompt_sha": "92b478e027f4b04a",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (15.93; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+35.9%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-japandi-bath-studio-still-toilet-brush-2",
+   "card_id": "toilet-brush-cj-fluted-ceramic-holder-black-handle",
+   "option": {
+    "color": "charcoal"
+   },
+   "option_value": "dark",
+   "hex_used": "#4A4A47",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "charcoal: a dark grey-black glaze with lighter grey on the flute ridges",
+   "unit": "one product (a single piece)",
+   "shape_line": "A round ceramic holder 11 cm across and about 15 cm tall with fine vertical flutes all round, a black brush with a long straight black handle standing up out of it, 40 cm tall overall",
+   "not_line": null,
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-japandi-bath-studio-still-toilet-brush-2.png",
+   "previous_qa": {
+    "R-japandi-bath-studio-still-toilet-brush-2": "fail"
+   },
+   "previous_qa_reason": "colour option: the job sells charcoal, the still holder is terracotta-brown",
+   "covers_job_ids": [
+    "R-japandi-bath-studio-still-toilet-brush-2"
+   ],
+   "prompt_sha": "545b576bae697e5d",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (48.71; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-54.6%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-japandi-bath-studio-still-wall-sconce-1",
+   "card_id": "vanity-sconces-aliexpress-ip65-updown-white-175",
+   "option": {
+    "sku": "black",
+    "size": "175 x 90 x 28",
+    "power": "12 W warm"
+   },
+   "option_value": "black",
+   "hex_used": "#1E1E1E",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "matte black aluminium",
+   "unit": "one product (a single piece)",
+   "shape_line": "A slim wall light mounted horizontally: a low rectangle 17.5 cm wide and 9 cm tall, only 2.8 cm deep, its front gently curved outward, open slots along the top and bottom edges",
+   "not_line": "a tall vertical slab",
+   "staging": "It is shown upright against the backdrop wall.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-japandi-bath-studio-still-wall-sconce-1.png",
+   "previous_qa": {
+    "R-japandi-bath-studio-still-wall-sconce-1": "fail"
+   },
+   "previous_qa_reason": "colour option: the job sells black, the still is white",
+   "covers_job_ids": [
+    "R-japandi-bath-studio-still-wall-sconce-1"
+   ],
+   "prompt_sha": "a1497f654199a713",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (53.37; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-58.2%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "reject: a deep boxy black housing; the SKU is a slim 2.8 cm curved plate"
+  },
+  {
+   "id": "R-japandi-master-studio-still-cushions-3",
+   "card_id": "cushions-cj-washed-cotton-frayed",
+   "option": {
+    "color": "a charcoal tone (4.2)"
+   },
+   "option_value": "ultimate-dark-gray",
+   "hex_used": "#4C4645",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "charcoal, a dark warm grey",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-japandi-master-studio-still-cushions-3.png",
+   "previous_qa": {
+    "R-japandi-master-studio-still-cushions-3": "fail"
+   },
+   "previous_qa_reason": "colour option: the job sells charcoal, the still is sage green",
+   "covers_job_ids": [
+    "R-japandi-master-studio-still-cushions-3"
+   ],
+   "prompt_sha": "5e398d86485eee95",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.24; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+21.8%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-japandi-master-studio-still-pendant-2",
+   "card_id": "pendant-aliexpress-wabi-sabi-cloth-pendant-979993",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#DDD4BF",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A tiered linen pendant: one wide shallow linen drum 40 cm across on top, and below it two smaller shallow linen rings stepped inward, like an upside-down tiered cake, overall clearly wider than tall; a small wooden knob at the very bottom",
+   "not_line": "a tall stack of equal drums",
+   "staging": "It hangs from above on its cord, the whole cord not shown.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-japandi-master-studio-still-pendant-2.png",
+   "previous_qa": {
+    "R-japandi-master-studio-still-pendant-2": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a wide (58 cm) stack of flat stepped discs; the still is a tall stacked drum",
+   "covers_job_ids": [
+    "R-japandi-master-studio-still-pendant-2"
+   ],
+   "prompt_sha": "9a6883fcf3156136",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (4.91; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+60.0%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-japandi-work-studio-still-desk-lamp-1",
+   "card_id": "table-lamp-aliexpress-ceramic-table-lamp-bedside-570257",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#5F5854",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "dark charcoal-brown stoneware base, off-white linen shade",
+   "unit": "one product (a single piece)",
+   "shape_line": "A table lamp 40 cm tall: a round bulbous stoneware base with a rough dark charcoal-brown textured glaze, a short black neck, and a plain smooth off-white linen cone shade, wide and shallow like a coolie hat",
+   "not_line": "no pleats on the shade, not a brown shade",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-japandi-work-studio-still-desk-lamp-1.png",
+   "previous_qa": {
+    "R-japandi-work-studio-still-desk-lamp-1": "fail"
+   },
+   "previous_qa_reason": "shade: SKU has a plain white linen cone shade; the still has a pleated brown shade",
+   "covers_job_ids": [
+    "R-japandi-work-studio-still-desk-lamp-1"
+   ],
+   "prompt_sha": "4552af8542225b27",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (40.06; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-mediterranean-bath-studio-still-bath-towels-4",
+   "card_id": "bath-towels-cj-diamond-peshtemal-cotton-90x180",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#DE9C88",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "soft coral pink (salmon pink) diamond weave with the white band and white fringe; not burnt orange, not rust",
+   "unit": "one product (a single piece)",
+   "shape_line": "A flat-woven Turkish peshtemal towel with a small diamond pattern, one wide plain white band across it near one end, and white knotted tassel fringe on both short ends",
+   "not_line": null,
+   "staging": "The towel is shown folded as sold: folded lengthwise and then in thirds into a neat rectangle on the floor of the backdrop, the white band and one fringed end visible on top; the whole towel well inside the frame, not hung, not cropped.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-bath-studio-still-bath-towels-4.png",
+   "previous_qa": {
+    "R-mediterranean-bath-studio-still-bath-towels-4": "fail"
+   },
+   "previous_qa_reason": "colour: the SKU photo reads coral-pink, the still is burnt orange (dE00 21.6)",
+   "covers_job_ids": [
+    "R-mediterranean-bath-studio-still-bath-towels-4"
+   ],
+   "prompt_sha": "004dc1e91e792bb3",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (9.57; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-44.4%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-mediterranean-bath-studio-still-hand-towel-2",
+   "card_id": "hand-towel-aliexpress-pure-linen-towel-38x55",
+   "option": {
+    "color": "olive"
+   },
+   "option_value": "moss-green",
+   "hex_used": "#6B7046",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "moss green, a muted olive green",
+   "unit": "a pair (exactly two pieces)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "The towel is shown folded as sold: folded in thirds and stacked, the whole towel well inside the frame with empty backdrop around it; not hung, not cropped by the frame.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-bath-studio-still-hand-towel-2.png",
+   "previous_qa": {
+    "R-mediterranean-bath-studio-still-hand-towel-2": "fail"
+   },
+   "previous_qa_reason": "not whole: the towel hangs off the top and right edges; colour reads mustard-brown for olive",
+   "covers_job_ids": [
+    "R-mediterranean-bath-studio-still-hand-towel-2"
+   ],
+   "prompt_sha": "b733931ddaa7b96e",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (10.03; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-24.2%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-mediterranean-bath-studio-still-wall-sconce-1",
+   "card_id": "wall-sconce-aliexpress-travertine-slab-updown-ip65-22-483334",
+   "option": {
+    "size": "220mm",
+    "other": "warm-white-3000k"
+   },
+   "option_value": "220mm",
+   "hex_used": "#D3BC97",
+   "hex_source": "card dominant_hex (the base colour)",
+   "colour_words": "height 220mm",
+   "unit": "one product (a single piece)",
+   "shape_line": "A slim vertical slab of porous beige travertine 22 cm tall, 8 cm wide and 6 cm deep, fixed on a thin black metal back plate whose black edge shows at the sides; it washes light up and down the wall",
+   "not_line": "no metal box or frame around the stone",
+   "staging": "It is shown upright against the backdrop wall.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-bath-studio-still-wall-sconce-1.png",
+   "previous_qa": {
+    "R-mediterranean-bath-studio-still-wall-sconce-1": "fail",
+    "R-mediterranean-boy-studio-still-wall-sconce-3": "borderline"
+   },
+   "previous_qa_reason": "shape: the travertine slab is set inside a tan metal box frame; the SKU is a slim slab with a black edge",
+   "covers_job_ids": [
+    "R-mediterranean-bath-studio-still-wall-sconce-1",
+    "R-mediterranean-boy-studio-still-wall-sconce-3"
+   ],
+   "prompt_sha": "187ff9e45e0c04c4",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (6.05; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-42.6%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "check: shape right, but shown standing free, not on the wall (angle C)"
+  },
+  {
+   "id": "R-mediterranean-bath-studio-still-wall-sconce-2",
+   "card_id": "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#DCC4A8",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A small cube of porous beige travertine about 12 x 12 cm, open at the top and bottom so it washes light up and down, fixed flat to the wall",
+   "not_line": "a tall slab, not a rough rock",
+   "staging": "It is shown upright against the backdrop wall.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-bath-studio-still-wall-sconce-2.png",
+   "previous_qa": {
+    "R-mediterranean-bath-studio-still-wall-sconce-2": "fail",
+    "R-nordic-boy-studio-still-wall-sconce-4": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a 12 x 12 travertine cube; the still is a tall rough stone slab",
+   "covers_job_ids": [
+    "R-mediterranean-bath-studio-still-wall-sconce-2",
+    "R-nordic-boy-studio-still-wall-sconce-4"
+   ],
+   "prompt_sha": "115f77a4b004ae5e",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (2.04; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-24.9%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "reject: a tall upright box (about 1.5 x taller than wide); the SKU is a squat cube"
+  },
+  {
+   "id": "R-mediterranean-boy-studio-still-cushions-1",
+   "card_id": "cushions-cj-washed-cotton-frayed",
+   "option": {
+    "color": "Earthy Orange"
+   },
+   "option_value": "earthy-orange",
+   "hex_used": "#B8622E",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "earthy orange, a burnt orange",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-boy-studio-still-cushions-1.png",
+   "previous_qa": {
+    "R-mediterranean-boy-studio-still-cushions-1": "fail"
+   },
+   "previous_qa_reason": "colour option: the job sells Earthy Orange, the still is sage green",
+   "covers_job_ids": [
+    "R-mediterranean-boy-studio-still-cushions-1"
+   ],
+   "prompt_sha": "3bdd425dd464e78f",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.73; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+23.8%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-mediterranean-kitchen-studio-still-condiment-set-1",
+   "card_id": "condiment-set-cj-kiln-stoneware-oil-cruet-trio",
+   "option": {
+    "color": "Kiln Baked White"
+   },
+   "option_value": "kiln-baked-white",
+   "hex_used": "#E8E4DC",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "kiln baked white: an off-white glaze with fine dark speckles, the whole bottle one colour",
+   "unit": "one single bottle (exactly one)",
+   "shape_line": "One stoneware oil cruet 10 cm across and 18 cm tall: a cylindrical body with rounded shoulders, a short narrow neck with a cork stopper, and a small loop handle on the shoulder; a gently uneven hand-thrown surface",
+   "not_line": "two bottles, not a pair",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-kitchen-studio-still-condiment-set-1.png",
+   "previous_qa": {
+    "R-mediterranean-kitchen-studio-still-condiment-set-1": "fail"
+   },
+   "previous_qa_reason": "unit and colour: one cruet is sold (Kiln Baked White); the still shows two cruets, one white and one green",
+   "covers_job_ids": [
+    "R-mediterranean-kitchen-studio-still-condiment-set-1"
+   ],
+   "prompt_sha": "3dea3f80af3b889b",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (8.02; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-16.1%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-mediterranean-kitchen-studio-still-condiment-set-2",
+   "card_id": "condiment-set-cj-kiln-stoneware-oil-cruet-trio",
+   "option": {
+    "color": "Kiln Baked Green"
+   },
+   "option_value": "kiln-baked-green",
+   "hex_used": "#9EAD9C",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "kiln baked green: a pale grey-green celadon reactive glaze, the whole bottle one colour",
+   "unit": "one single bottle (exactly one)",
+   "shape_line": "One stoneware oil cruet 10 cm across and 18 cm tall: a cylindrical body with rounded shoulders, a short narrow neck with a cork stopper, and a small loop handle on the shoulder; a gently uneven hand-thrown surface",
+   "not_line": "two bottles, not a pair",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-kitchen-studio-still-condiment-set-2.png",
+   "previous_qa": {
+    "R-mediterranean-kitchen-studio-still-condiment-set-2": "fail"
+   },
+   "previous_qa_reason": "unit and colour: one cruet is sold (Kiln Baked Green); the still shows two cruets, one white and one green",
+   "covers_job_ids": [
+    "R-mediterranean-kitchen-studio-still-condiment-set-2"
+   ],
+   "prompt_sha": "274ec6b97dbc3390",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (13.77; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-12.8%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-mediterranean-kitchen-studio-still-dining-pendant-3",
+   "card_id": "dining-pendant-aliexpress-hand-woven-bamboo-wave-pendant",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#D9A957",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "natural honey bamboo",
+   "unit": "one product (a single piece)",
+   "shape_line": "A flat woven bamboo wave pendant shaped like a flying saucer: a wide, low, oval disc whose rim rises and falls in one soft wave, open lattice bamboo weave, hung on a thin cord from a small round ceiling cap, 60 cm across and 20 cm tall, three times as wide as tall; black cord and black ceiling cap",
+   "not_line": "a horizontal cylinder lantern, not a dome",
+   "staging": "It hangs from above on its cord, the whole cord not shown.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-kitchen-studio-still-dining-pendant-3.png",
+   "previous_qa": {
+    "R-mediterranean-kitchen-studio-still-dining-pendant-3": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a flat bamboo wave disc 60 x 20; the still is a horizontal cylinder lantern",
+   "covers_job_ids": [
+    "R-mediterranean-kitchen-studio-still-dining-pendant-3"
+   ],
+   "prompt_sha": "a16ccfdc581477f8",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (16.91; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+200.0%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-mediterranean-kitchen-studio-still-dining-pendant-6",
+   "card_id": "dining-pendant-aliexpress-handwoven-bamboo-wave-50x27-317791",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#D9A957",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "natural honey bamboo (only the cord is white)",
+   "unit": "one product (a single piece)",
+   "shape_line": "A flat woven bamboo wave pendant shaped like a flying saucer: a wide, low, oval disc whose rim rises and falls in one soft wave, open lattice bamboo weave, hung on a thin cord from a small round ceiling cap, 50 cm across and about 20 cm tall, about 2.5 times as wide as tall",
+   "not_line": "a dome, not a drum, not a cylinder, not a globe",
+   "staging": "It hangs from above on its cord, the whole cord not shown.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-kitchen-studio-still-dining-pendant-6.png",
+   "previous_qa": {
+    "R-mediterranean-kitchen-studio-still-dining-pendant-6": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a flat bamboo wave/UFO disc; the still is a lattice dome",
+   "covers_job_ids": [
+    "R-mediterranean-kitchen-studio-still-dining-pendant-6"
+   ],
+   "prompt_sha": "2155b2cf196da560",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (17.50; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+113.3%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-mediterranean-kitchen-studio-still-mug-set-3",
+   "card_id": "mug-set-aliexpress-oat-matte-cup-acacia-saucer-573382",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#C8B79A",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "a set of three (exactly three cups, each on its own saucer)",
+   "shape_line": "Each cup is a round bulbous matte oat stoneware cup 7.6 cm tall with one large open ring handle, sitting on a round flat acacia wood saucer; the three stand in a loose triangle",
+   "not_line": "four cups",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-kitchen-studio-still-mug-set-3.png",
+   "previous_qa": {
+    "R-mediterranean-kitchen-studio-still-mug-set-3": "fail"
+   },
+   "previous_qa_reason": "unit: sold as a set of 3; the still shows 4 cups and saucers",
+   "covers_job_ids": [
+    "R-mediterranean-kitchen-studio-still-mug-set-3"
+   ],
+   "prompt_sha": "77f15de439b5114a",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (21.00; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+76.2%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-mediterranean-kitchen-studio-still-paper-towel-holder-2",
+   "card_id": "paper-towel-holder-aliexpress-slotted-wood-round-base-31",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#5E3E2A",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A paper towel stand: one flat upright wooden board with a rounded top and a single long narrow oval slot cut through it from near the top to near the base, standing in the centre of a round wooden base 13 cm across; 31 cm tall",
+   "not_line": "a plain round dowel, not a comb",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-kitchen-studio-still-paper-towel-holder-2.png",
+   "previous_qa": {
+    "R-mediterranean-kitchen-studio-still-paper-towel-holder-2": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a flat slotted upright on a round base; the still is a plain round dowel",
+   "covers_job_ids": [
+    "R-mediterranean-kitchen-studio-still-paper-towel-holder-2"
+   ],
+   "prompt_sha": "c9cd0fc7349f8941",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (21.63; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-45.3%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-mediterranean-kitchen-studio-still-sink-set-1",
+   "card_id": "trinket-dish-cj-travertine-rough-edge-10x10",
+   "option": {
+    "color": "(20 x 10)"
+   },
+   "option_value": null,
+   "hex_used": "#DCCBAF",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "pale beige travertine",
+   "unit": "one product (a single piece)",
+   "shape_line": "A rectangular slab of beige travertine 20 cm long and 10 cm wide (twice as long as wide), about 1.5 cm thick, with rough chipped natural edges and open pores, lying flat",
+   "not_line": "square, not a tray with a rim",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-kitchen-studio-still-sink-set-1.png",
+   "previous_qa": {
+    "R-mediterranean-kitchen-studio-still-sink-set-1": "fail"
+   },
+   "previous_qa_reason": "proportion: the sold option is 20 x 10; the still slab is near-square",
+   "covers_job_ids": [
+    "R-mediterranean-kitchen-studio-still-sink-set-1"
+   ],
+   "prompt_sha": "08778c34ca66557f",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (2.41; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-bath-studio-still-bin-1",
+   "card_id": "bin-cj-bent-walnut-round-swing-lid",
+   "option": {
+    "color": "willow"
+   },
+   "option_value": "willow-swing-lid",
+   "hex_used": "#C9A27A",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "willow: a light natural wood veneer with a pale golden grain",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-bin-1.png",
+   "previous_qa": {
+    "R-modern-country-bath-studio-still-bin-1": "fail"
+   },
+   "previous_qa_reason": "colour option: the job sells willow (light wood), the still is walnut",
+   "covers_job_ids": [
+    "R-modern-country-bath-studio-still-bin-1"
+   ],
+   "prompt_sha": "4d0747b05a3a4bbf",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.72; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+11.1%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-bath-studio-still-hand-towel-1",
+   "card_id": "hand-towel-aliexpress-pure-linen-towel-38x55",
+   "option": {
+    "color": "sage"
+   },
+   "option_value": "moss-green",
+   "hex_used": "#6B7046",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "moss green, a muted olive green",
+   "unit": "a pair (exactly two pieces)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "The towel is shown folded as sold: folded in thirds and stacked, the whole towel well inside the frame with empty backdrop around it; not hung, not cropped by the frame.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-hand-towel-1.png",
+   "previous_qa": {
+    "R-modern-country-bath-studio-still-hand-towel-1": "fail"
+   },
+   "previous_qa_reason": "colour option: the job sells sage, the still is dark brown-olive",
+   "covers_job_ids": [
+    "R-modern-country-bath-studio-still-hand-towel-1"
+   ],
+   "prompt_sha": "b733931ddaa7b96e",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (9.28; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-23.6%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-bath-studio-still-shower-curtain-8",
+   "card_id": "shower-curtain-cj-linen-look-jacquard-180x200-small-plaid-brown",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#8E8479",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "grey-brown taupe with thin white grid lines",
+   "unit": "one product (a single piece)",
+   "shape_line": "A linen-look jacquard shower curtain in a grey-brown taupe with a small grid of thin white lines (small plaid) and a white pompom trim along the bottom hem",
+   "not_line": "plain brown",
+   "staging": "The shower curtain is shown folded as sold: a neat folded stack about a third of its width, on the floor of the backdrop, the top hem with its eyelets or hooks facing the camera; not hung, no rod, no wire, no rings running out of the frame, no floor line.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-shower-curtain-8.png",
+   "previous_qa": {
+    "R-modern-country-bath-studio-still-shower-curtain-8": "fail"
+   },
+   "previous_qa_reason": "pattern: SKU is a small grey-brown plaid with white lines; the still is plain brown with a tassel hem",
+   "covers_job_ids": [
+    "R-modern-country-bath-studio-still-shower-curtain-8"
+   ],
+   "prompt_sha": "785e23f69dd18717",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (6.13; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "pass (-1.4%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-bath-studio-still-shower-dispensers-1",
+   "card_id": "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#B07656",
+   "hex_source": "card dominant_hex",
+   "colour_words": "light brown terracotta, all three exactly the same colour",
+   "unit": "a set of three identical bottles (exactly three)",
+   "shape_line": "Each bottle is a tall round ceramic pump bottle 6.3 cm across and 18 cm tall with fine vertical ribs and a black pump",
+   "not_line": "three different colours",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-shower-dispensers-1.png",
+   "previous_qa": {
+    "R-modern-country-bath-studio-still-shower-dispensers-1": "fail"
+   },
+   "previous_qa_reason": "colour: the set of 3 is one colour (Light Brown); the still shows three different colours",
+   "covers_job_ids": [
+    "R-modern-country-bath-studio-still-shower-dispensers-1"
+   ],
+   "prompt_sha": "c728e9a9e2c41fbf",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (4.39; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-50.3%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-bath-studio-still-toilet-paper-stand-1",
+   "card_id": "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with",
+   "option": {
+    "color": "brushed gold only"
+   },
+   "option_value": "gold",
+   "hex_used": "#C6A25E",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "brushed gold metal all over",
+   "unit": "one product (a single piece)",
+   "shape_line": "A slim freestanding stand: a round weighted base 17 cm across, one straight vertical rod 60 cm tall, and an L-shaped arm at the top that holds the roll",
+   "not_line": "black, no black parts",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-toilet-paper-stand-1.png",
+   "previous_qa": {
+    "R-modern-country-bath-studio-still-toilet-paper-stand-1": "fail"
+   },
+   "previous_qa_reason": "colour option: the job sells brushed gold, the still is matte black; the prompt says 'brushed gold only (#1C1C1C)'",
+   "covers_job_ids": [
+    "R-modern-country-bath-studio-still-toilet-paper-stand-1"
+   ],
+   "prompt_sha": "4350c33ff90997f3",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (16.99; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-54.3%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-bath-studio-still-towel-ring-2",
+   "card_id": "towel-ring-aliexpress-antique-brass-towel-ring-with-engraved-round",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#A68B57",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A wall-mounted towel ring: a round engraved antique brass wall rose fixed on the wall, a short post with a knuckle, and an 18 cm brass ring hanging down from it",
+   "not_line": "no floor base, not standing",
+   "staging": "It is mounted on the backdrop wall, shown in a three-quarter view at the height of the ring, with a soft shadow on the wall to the lower right.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-towel-ring-2.png",
+   "previous_qa": {
+    "R-modern-country-bath-studio-still-towel-ring-2": "fail"
+   },
+   "previous_qa_reason": "mounting: SKU is a wall ring hanging from an engraved post; the still stands it on a floor base like a mirror stand",
+   "covers_job_ids": [
+    "R-modern-country-bath-studio-still-towel-ring-2"
+   ],
+   "prompt_sha": "540239f816480f67",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (21.28; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-35.2%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-boy-studio-still-bedding-7",
+   "card_id": "bedding-aliexpress-washed-cotton-duvet-lv-150x200-553306",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#A3AD7C",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "sage olive green",
+   "unit": "one duvet cover (cover only)",
+   "shape_line": "One duvet cover of washed brushed cotton, plain with no pattern",
+   "not_line": null,
+   "staging": "The duvet cover is shown folded as sold: folded into a neat soft rectangle in several layers, lying on the floor of the backdrop, the folded edges showing; no bed, no mattress, no pillows, no label or tag.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-boy-studio-still-bedding-7.png",
+   "previous_qa": {
+    "R-modern-country-boy-studio-still-bedding-7": "fail",
+    "R-modern-country-boy-studio-still-bedding-10": "fail"
+   },
+   "previous_qa_reason": "colour: the 'lv' (green) duvet is rendered cream; the card has no hex ('its card tone')",
+   "covers_job_ids": [
+    "R-modern-country-boy-studio-still-bedding-7",
+    "R-modern-country-boy-studio-still-bedding-10"
+   ],
+   "prompt_sha": "7ea2a6a31fd7dff3",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.53; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-boy-studio-still-bedding-6",
+   "card_id": "bedding-aliexpress-washed-cotton-duvet-huang-150x200-553306",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#EDE1B2",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "pale butter yellow",
+   "unit": "one duvet cover (cover only)",
+   "shape_line": "One duvet cover of washed brushed cotton, plain with no pattern",
+   "not_line": null,
+   "staging": "The duvet cover is shown folded as sold: folded into a neat soft rectangle in several layers, lying on the floor of the backdrop, the folded edges showing; no bed, no mattress, no pillows, no label or tag.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-boy-studio-still-bedding-6.png",
+   "previous_qa": {
+    "R-modern-country-boy-studio-still-bedding-6": "fail",
+    "R-modern-country-boy-studio-still-bedding-9": "fail"
+   },
+   "previous_qa_reason": "colour: the 'huang' (yellow) duvet is rendered dusty pink; the card has no hex ('its card tone')",
+   "covers_job_ids": [
+    "R-modern-country-boy-studio-still-bedding-6",
+    "R-modern-country-boy-studio-still-bedding-9"
+   ],
+   "prompt_sha": "78d54bba6a8f4bed",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.11; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-boy-studio-still-bedspread-8",
+   "card_id": "bedspread-aliexpress-muslin-6-layer-yellow-150x200-556353",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#EDE0A8",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "pale butter yellow",
+   "unit": "one product (a single piece)",
+   "shape_line": "A six-layer crinkled cotton muslin blanket with a fine grid texture",
+   "not_line": null,
+   "staging": "The blanket is shown folded as sold: folded into a soft rectangle in four layers so the crinkled muslin layers and the folded edges show, one top corner folded back, lying on the floor of the backdrop; not laid flat as one sheet, not a mattress or a pad, not stood up as a panel, no bed.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-boy-studio-still-bedspread-8.png",
+   "previous_qa": {
+    "R-modern-country-boy-studio-still-bedspread-8": "fail"
+   },
+   "previous_qa_reason": "colour: the yellow muslin blanket is rendered beige-tan",
+   "covers_job_ids": [
+    "R-modern-country-boy-studio-still-bedspread-8"
+   ],
+   "prompt_sha": "0c584a53e12d6b0a",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (6.27; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-boy-studio-still-desk-organizer-1",
+   "card_id": "desk-organizer-aliexpress-hand-woven-straw-cord-pen-cup",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#C9A066",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A round straight cylinder pen cup 9.5 cm across and 10 cm tall, woven from twisted natural straw cord in horizontal rows",
+   "not_line": "square, not a basket with corners",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-boy-studio-still-desk-organizer-1.png",
+   "previous_qa": {
+    "R-modern-country-boy-studio-still-desk-organizer-1": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a round straw-cord cup; the still is a square basket",
+   "covers_job_ids": [
+    "R-modern-country-boy-studio-still-desk-organizer-1"
+   ],
+   "prompt_sha": "7580a76bc8180c1f",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (6.99; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-15.5%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-boy-studio-still-toy-cars-1",
+   "card_id": "toy-cars-aliexpress-4pc-wooden-baby-car-754833",
+   "option": {
+    "sku": "the car SKU"
+   },
+   "option_value": "car",
+   "hex_used": "#E0B98E",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "smooth natural pale beech wood",
+   "unit": "one single wooden car (exactly one)",
+   "shape_line": "One flat cut-out beech wood toy car teether 8.5 cm long and 4.3 cm tall, about 2 cm thick, with a round hole through the cabin as its window and two round wooden wheels on axles",
+   "not_line": "dogs or animals, not several pieces",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-boy-studio-still-toy-cars-1.png",
+   "previous_qa": {
+    "R-modern-country-boy-studio-still-toy-cars-1": "fail"
+   },
+   "previous_qa_reason": "wrong item: the SKU is one beech car teether (with a ring hole); the still shows three wooden dogs",
+   "covers_job_ids": [
+    "R-modern-country-boy-studio-still-toy-cars-1"
+   ],
+   "prompt_sha": "561760b14a328156",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (3.88; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-boy-studio-still-under-desk-bin-1",
+   "card_id": "bin-aliexpress-natural-water-hyacinth-waste-basket",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#C9A46E",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A round open waste basket 19 cm across and 28 cm tall, slightly wider at the top than at the base, in a chunky braided water hyacinth weave",
+   "not_line": "square",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-boy-studio-still-under-desk-bin-1.png",
+   "previous_qa": {
+    "R-modern-country-boy-studio-still-under-desk-bin-1": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a round tapered water-hyacinth bin; the still is a square basket",
+   "covers_job_ids": [
+    "R-modern-country-boy-studio-still-under-desk-bin-1"
+   ],
+   "prompt_sha": "0643b7c507d343c4",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.67; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-14.8%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-master-studio-still-cushions-8",
+   "card_id": "cushions-cj-wide-wale-corduroy",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#7A9A4E",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "grass green, a fresh medium green",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-master-studio-still-cushions-8.png",
+   "previous_qa": {
+    "R-modern-country-master-studio-still-cushions-8": "fail",
+    "R-modern-country-girl-studio-still-cushions-10": "fail"
+   },
+   "previous_qa_reason": "colour: the card sells Grass Green (deep green in the SKU photo); the still is pale sage-olive",
+   "covers_job_ids": [
+    "R-modern-country-master-studio-still-cushions-8",
+    "R-modern-country-girl-studio-still-cushions-10"
+   ],
+   "prompt_sha": "43108023914c94d8",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (4.71; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "pass (+6.9%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-girl-studio-still-bedding-1",
+   "card_id": "bedding-cj-cream-ruffle-rosebud-set",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#F2EADB",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "Shown folded as sold, never on a bed: a neat stepped stack on the floor of the backdrop, the folded duvet cover at the bottom, then the folded flat sheet, then two flat pillowcases on top, each layer set back 3 to 5 cm so the ruffled lace edges and the small embroidered rosebuds on every piece show; no bed, no mattress, no headboard, no pillows inside.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-girl-studio-still-bedding-1.png",
+   "previous_qa": {
+    "R-modern-country-girl-studio-still-bedding-1": "pass",
+    "R-modern-country-master-studio-still-bedding-4": "fail"
+   },
+   "previous_qa_reason": "staging: a made bed (a mattress/bed shape is implied and not sold); spec 2.3 wants a stepped folded stack",
+   "covers_job_ids": [
+    "R-modern-country-girl-studio-still-bedding-1",
+    "R-modern-country-master-studio-still-bedding-4"
+   ],
+   "prompt_sha": "5393ccb469b6a01a",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (9.83; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-master-studio-still-bedside-sconces-2",
+   "card_id": "bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#F0EBE3",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "a pair (exactly two identical wall lamps)",
+   "shape_line": "Each lamp: a round brass wall plate, a short curved brass arm and brass lamp holder, and a white vertically fluted ceramic drum shade hanging below; the two lamps side by side on the wall with clear space around them",
+   "not_line": null,
+   "staging": "It is shown upright against the backdrop wall.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-master-studio-still-bedside-sconces-2.png",
+   "previous_qa": {
+    "R-modern-country-master-studio-still-bedside-sconces-2": "fail"
+   },
+   "previous_qa_reason": "artifact: a black vertical band at the right edge of the frame (visible at x1)",
+   "covers_job_ids": [
+    "R-modern-country-master-studio-still-bedside-sconces-2"
+   ],
+   "prompt_sha": "ef25a23d67db4cd5",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (12.46; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-21.8%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-master-studio-still-bench-throw-2",
+   "card_id": "bench-throw-aliexpress-muslin-6-layer-sage-green-130x150-556353",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#93AE98",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "soft sage green",
+   "unit": "one product (a single piece)",
+   "shape_line": "A six-layer crinkled cotton muslin blanket with a fine grid texture",
+   "not_line": null,
+   "staging": "The blanket is shown folded as sold: folded into a soft rectangle in four layers so the crinkled muslin layers and the folded edges show, one top corner folded back, lying on the floor of the backdrop; not laid flat as one sheet, not a mattress or a pad, not stood up as a panel, no bed.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-master-studio-still-bench-throw-2.png",
+   "previous_qa": {
+    "R-modern-country-master-studio-still-bench-throw-2": "fail"
+   },
+   "previous_qa_reason": "staging: a flat slab that reads as a mattress pad, not a folded muslin throw",
+   "covers_job_ids": [
+    "R-modern-country-master-studio-still-bench-throw-2"
+   ],
+   "prompt_sha": "f3c21a5ec73f2118",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (6.60; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+13943.3%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-bath-studio-still-toilet-brush-1",
+   "card_id": "toilet-brush-aliexpress-matte-black-steel-cylinder-245996",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#1E1E1E",
+   "hex_source": "card dominant_hex",
+   "colour_words": "neutral tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A matte black steel cylinder holder 8 cm across and 14.5 cm tall with a small wall bracket on its back, and the brush inside with its long straight black handle standing up out of the cylinder, 38 cm tall overall; the handle clearly visible",
+   "not_line": "a bare tube without a handle",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-bath-studio-still-toilet-brush-1.png",
+   "previous_qa": {
+    "R-nordic-bath-studio-still-toilet-brush-1": "fail"
+   },
+   "previous_qa_reason": "detail: the brush handle is missing (a bare black tube); the SKU has the handle standing out of the cylinder",
+   "covers_job_ids": [
+    "R-nordic-bath-studio-still-toilet-brush-1"
+   ],
+   "prompt_sha": "1c790fa4524428d7",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (72.72; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-64.9%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-bath-studio-still-towel-ring-3",
+   "card_id": "towel-ring-aliexpress-minimalist-oval-towel-ring-663845",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#1E1E1E",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "matte black",
+   "unit": "one product (a single piece)",
+   "shape_line": "A wall-mounted matte black towel ring: a horizontal oval loop (wider than tall, about 20 x 14 cm) hanging from a small rounded rectangular wall mount",
+   "not_line": "round",
+   "staging": "It is mounted on the backdrop wall, shown in a three-quarter view at the height of the ring, with a soft shadow on the wall to the lower right.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-bath-studio-still-towel-ring-3.png",
+   "previous_qa": {
+    "R-nordic-bath-studio-still-towel-ring-3": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is an oval ring; the still is round",
+   "covers_job_ids": [
+    "R-nordic-bath-studio-still-towel-ring-3"
+   ],
+   "prompt_sha": "e228036fce93e87f",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (70.95; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-bath-studio-still-vanity-vase-3",
+   "card_id": "vanity-vase-aliexpress-white-ceramic-mini-vase-529337",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#F2F0EC",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "matte white",
+   "unit": "one product (a single piece)",
+   "shape_line": "A tall slim baluster bud vase about 6 cm across and 15 cm tall (2.5 times as tall as wide): a small flared lip on a narrow neck, a high rounded shoulder, and a body that tapers down to a narrow foot",
+   "not_line": "a squat round jar",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-bath-studio-still-vanity-vase-3.png",
+   "previous_qa": {
+    "R-nordic-bath-studio-still-vanity-vase-3": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a tall slim baluster bud vase; the still is a squat round jar",
+   "covers_job_ids": [
+    "R-nordic-bath-studio-still-vanity-vase-3"
+   ],
+   "prompt_sha": "15530dfc04119ac4",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (8.40; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-boy-studio-still-bedding-4",
+   "card_id": "bedding-aliexpress-washed-cotton-duvet-bai-150x200-553306",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#F3F2EE",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "pure white",
+   "unit": "one duvet cover (cover only)",
+   "shape_line": "One duvet cover of washed brushed cotton, plain with no pattern",
+   "not_line": null,
+   "staging": "The duvet cover is shown folded as sold: folded into a neat soft rectangle in several layers, lying on the floor of the backdrop, the folded edges showing; no bed, no mattress, no pillows, no label or tag.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-boy-studio-still-bedding-4.png",
+   "previous_qa": {
+    "R-nordic-boy-studio-still-bedding-4": "fail",
+    "R-nordic-master-studio-still-bedding-6": "fail"
+   },
+   "previous_qa_reason": "colour: the 'bai' (white) duvet is rendered terracotta pink; the card has no hex ('its card tone')",
+   "covers_job_ids": [
+    "R-nordic-boy-studio-still-bedding-4",
+    "R-nordic-master-studio-still-bedding-6"
+   ],
+   "prompt_sha": "e614e2a0ee45310d",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (9.77; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-boy-studio-still-bedding-5",
+   "card_id": "bedding-aliexpress-washed-cotton-duvet-hui-150x200-553306",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#6C6C6C",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "mid charcoal grey",
+   "unit": "one duvet cover (cover only)",
+   "shape_line": "One duvet cover of washed brushed cotton, plain with no pattern",
+   "not_line": null,
+   "staging": "The duvet cover is shown folded as sold: folded into a neat soft rectangle in several layers, lying on the floor of the backdrop, the folded edges showing; no bed, no mattress, no pillows, no label or tag.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-boy-studio-still-bedding-5.png",
+   "previous_qa": {
+    "R-nordic-boy-studio-still-bedding-5": "fail",
+    "R-nordic-master-studio-still-bedding-7": "fail"
+   },
+   "previous_qa_reason": "colour: the 'hui' (grey) duvet is rendered cream; the card has no hex",
+   "covers_job_ids": [
+    "R-nordic-boy-studio-still-bedding-5",
+    "R-nordic-master-studio-still-bedding-7"
+   ],
+   "prompt_sha": "3042c3f35ca4e4e1",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (9.91; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-boy-studio-still-bedding-6",
+   "card_id": "bedding-aliexpress-washed-cotton-duvet-lan-150x200-553306",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#1F7A8C",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "deep teal blue",
+   "unit": "one duvet cover (cover only)",
+   "shape_line": "One duvet cover of washed brushed cotton, plain with no pattern",
+   "not_line": null,
+   "staging": "The duvet cover is shown folded as sold: folded into a neat soft rectangle in several layers, lying on the floor of the backdrop, the folded edges showing; no bed, no mattress, no pillows, no label or tag.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-boy-studio-still-bedding-6.png",
+   "previous_qa": {
+    "R-nordic-boy-studio-still-bedding-6": "fail",
+    "R-nordic-master-studio-still-bedding-8": "fail"
+   },
+   "previous_qa_reason": "colour: the 'lan' (blue) duvet is rendered grey; the card has no hex",
+   "covers_job_ids": [
+    "R-nordic-boy-studio-still-bedding-6",
+    "R-nordic-master-studio-still-bedding-8"
+   ],
+   "prompt_sha": "9368213a7b99177d",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (7.61; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-boy-studio-still-bedspread-3",
+   "card_id": "bedspread-aliexpress-muslin-6-layer-light-gray-150x200-556353",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#C4C5C3",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "light cool grey",
+   "unit": "one product (a single piece)",
+   "shape_line": "A six-layer crinkled cotton muslin blanket with a fine grid texture",
+   "not_line": null,
+   "staging": "The blanket is shown folded as sold: folded into a soft rectangle in four layers so the crinkled muslin layers and the folded edges show, one top corner folded back, lying on the floor of the backdrop; not laid flat as one sheet, not a mattress or a pad, not stood up as a panel, no bed.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-boy-studio-still-bedspread-3.png",
+   "previous_qa": {
+    "R-nordic-boy-studio-still-bedspread-3": "fail"
+   },
+   "previous_qa_reason": "colour: the light-grey muslin is rendered beige-cream",
+   "covers_job_ids": [
+    "R-nordic-boy-studio-still-bedspread-3"
+   ],
+   "prompt_sha": "6d576d7d3ef39433",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (6.01; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+14900.0%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-boy-studio-still-bookshelf-2",
+   "card_id": "bookshelf-aliexpress-pine-book-ledge-dowel-rail-50-pair-689823",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#E3CDA4",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "a pair: exactly two identical wall ledges",
+   "shape_line": "Each ledge is a long shallow open pine wall shelf 50 cm long, 8 cm deep: a back board, a narrow bottom, two end panels 20 cm tall with rounded tops, and one round dowel rail across the front; the two ledges are mounted one above the other on the backdrop wall, empty",
+   "not_line": "one ledge, no books",
+   "staging": "It is shown upright against the backdrop wall.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-boy-studio-still-bookshelf-2.png",
+   "previous_qa": {
+    "R-nordic-boy-studio-still-bookshelf-2": "fail"
+   },
+   "previous_qa_reason": "unit: sold as a pair; the still shows one ledge",
+   "covers_job_ids": [
+    "R-nordic-boy-studio-still-bookshelf-2"
+   ],
+   "prompt_sha": "2047d9c972e18329",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (8.16; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+118.3%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-boy-studio-still-desk-organizer-1",
+   "card_id": "pen-cup-cj-walnut-beech-square-pen-cup-8x11",
+   "option": {
+    "wood": "beech"
+   },
+   "option_value": "beech",
+   "hex_used": "#D9B48A",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "beech: a pale honey natural wood",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-boy-studio-still-desk-organizer-1.png",
+   "previous_qa": {
+    "R-nordic-boy-studio-still-desk-organizer-1": "fail"
+   },
+   "previous_qa_reason": "colour option: the job sells beech, the still is black walnut",
+   "covers_job_ids": [
+    "R-nordic-boy-studio-still-desk-organizer-1"
+   ],
+   "prompt_sha": "cd3e4dbc7cb43180",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (2.58; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-39.2%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-boy-studio-still-wall-sconce-1",
+   "card_id": "wall-sconce-aliexpress-telescopic-swing-arm-wall-176890",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#E6E1D8",
+   "hex_source": "card dominant_hex",
+   "colour_words": "neutral tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A swing-arm wall lamp: a round walnut wood wall disc, a long horizontal telescopic brass double-bar arm with a small walnut knuckle, and at its end an opal white glass globe shade",
+   "not_line": "no pleated shade, no drum",
+   "staging": "It is shown upright against the backdrop wall.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-boy-studio-still-wall-sconce-1.png",
+   "previous_qa": {
+    "R-nordic-boy-studio-still-wall-sconce-1": "fail"
+   },
+   "previous_qa_reason": "shade: SKU option E is an opal globe on a walnut arm; the still has a pleated drum shade",
+   "covers_job_ids": [
+    "R-nordic-boy-studio-still-wall-sconce-1"
+   ],
+   "prompt_sha": "a888364eb21c6e93",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (7.64; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-work-studio-still-wall-sconce-3",
+   "card_id": "wall-sconce-aliexpress-led-wall-lamp-wood-262208",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#D8C6A8",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A wall lamp: a round walnut wood wall disc, a short curved brass arm bending down, a small walnut cylinder lamp holder, and a white pleated cone shade that opens downward (narrow at the top, about 22 cm across at the bottom)",
+   "not_line": "an upward shade, not a cylinder, no wooden arm",
+   "staging": "It is shown upright against the backdrop wall.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-work-studio-still-wall-sconce-3.png",
+   "previous_qa": {
+    "R-nordic-work-studio-still-wall-sconce-3": "fail",
+    "R-nordic-boy-studio-still-wall-sconce-3": "fail"
+   },
+   "previous_qa_reason": "shape: SKU is a downward white pleated cone under a walnut disc; the still is an upward cylindrical pleated shade on a wooden arm",
+   "covers_job_ids": [
+    "R-nordic-work-studio-still-wall-sconce-3",
+    "R-nordic-boy-studio-still-wall-sconce-3"
+   ],
+   "prompt_sha": "8a661d8a9db633e2",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (4.51; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-work-studio-still-desk-lamp-1",
+   "card_id": "desk-lamp-aliexpress-solid-wood-table-lamp-045552",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#A57C52",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "light natural wood base, white pleated shade",
+   "unit": "one product (a single piece)",
+   "shape_line": "A table lamp: a turned wooden base made of four stacked wooden balls getting smaller toward the top, on a round wooden plinth, with a white pleated cone shade",
+   "not_line": "a slim baluster stem",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-work-studio-still-desk-lamp-1.png",
+   "previous_qa": {
+    "R-nordic-work-studio-still-desk-lamp-1": "fail"
+   },
+   "previous_qa_reason": "base: SKU has a stacked-ball turned base; the still has a slim baluster stem",
+   "covers_job_ids": [
+    "R-nordic-work-studio-still-desk-lamp-1"
+   ],
+   "prompt_sha": "a3d6c8da0d3f0bb8",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (25.89; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-bath-studio-still-shower-curtain-1",
+   "card_id": "shower-curtain-aliexpress-beige-tufted-chevron-shower-curtain-with-tassel",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#E2D5C0",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A beige shower curtain with a tufted chevron (zigzag) relief pattern and a tassel trim along the bottom hem",
+   "not_line": null,
+   "staging": "The shower curtain is shown folded as sold: a neat folded stack about a third of its width, on the floor of the backdrop, the top hem with its eyelets or hooks facing the camera; not hung, no rod, no wire, no rings running out of the frame, no floor line.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-bath-studio-still-shower-curtain-1.png",
+   "previous_qa": {
+    "R-boho-bath-studio-still-shower-curtain-1": "borderline"
+   },
+   "previous_qa_reason": "staging: hung on a wire that runs out of the frame, with a visible floor line; spec 2.3 and the published warm-modern shower curtain use a folded stack. master-designer to rule; fidelity is fine",
+   "covers_job_ids": [
+    "R-boho-bath-studio-still-shower-curtain-1"
+   ],
+   "prompt_sha": "3613ad38b71930e7",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (6.01; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-8.8%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-girl-studio-still-bedspread-1",
+   "card_id": "bedspread-cj-waffle-gauze-fringe-150x200",
+   "option": {
+    "color": "Linen Brown"
+   },
+   "option_value": "linen-brown",
+   "hex_used": "#A38E72",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "linen brown, a light warm khaki taupe",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "The blanket is shown folded as sold: folded into a soft rectangle in four layers so the crinkled muslin layers and the folded edges show, one top corner folded back, lying on the floor of the backdrop; not laid flat as one sheet, not a mattress or a pad, not stood up as a panel, no bed.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-girl-studio-still-bedspread-1.png",
+   "previous_qa": {
+    "R-boho-girl-studio-still-bedspread-1": "borderline"
+   },
+   "previous_qa_reason": "staging: laid flat, reads as a rug (spec 2.3: blanket folded, one corner back); colour darker than Linen Brown",
+   "covers_job_ids": [
+    "R-boho-girl-studio-still-bedspread-1"
+   ],
+   "prompt_sha": "ec381c5a6fd79ac5",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (1.95; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-20.0%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-kitchen-studio-still-bowl-3",
+   "card_id": "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#E2D3B8",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A wide shallow serving bowl 23 cm across and 7.5 cm tall, glossy cream-oat glaze, its wall rippled with soft radial waves (corrugated) and a slightly wavy rim with a thin raw brown edge",
+   "not_line": "a smooth plain bowl",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-bowl-3.png",
+   "previous_qa": {
+    "R-boho-kitchen-studio-still-bowl-3": "borderline"
+   },
+   "previous_qa_reason": "texture: the card's corrugated wall is not visible (smooth speckled bowl)",
+   "covers_job_ids": [
+    "R-boho-kitchen-studio-still-bowl-3"
+   ],
+   "prompt_sha": "318f3187543b1b09",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (9.73; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+243.2%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-kitchen-studio-still-centerpiece-vase-1",
+   "card_id": "vase-cj-white-textured-jar",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#ECE8E0",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A tall jar vase 16 cm across and 28 cm tall (1.75 times as tall as wide): a high rounded shoulder, a short narrow neck with a 10 cm opening, and a body that tapers gently toward the base, in rough sandy unglazed white ceramic",
+   "not_line": "squat",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-centerpiece-vase-1.png",
+   "previous_qa": {
+    "R-boho-kitchen-studio-still-centerpiece-vase-1": "borderline"
+   },
+   "previous_qa_reason": "proportion: squatter than the 16 x 28 jar (about -12% front view)",
+   "covers_job_ids": [
+    "R-boho-kitchen-studio-still-centerpiece-vase-1"
+   ],
+   "prompt_sha": "7a927d5be92cb352",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (7.96; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-14.4%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-kitchen-studio-still-cutting-boards-3",
+   "card_id": "cutting-boards-aliexpress-acacia-wood-cutting-board-987626",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#D6A281",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A rectangular acacia cutting board 35 x 25 cm and 1.5 cm thick with rounded corners and one round hang hole near one top corner, with light and dark wood stripes",
+   "not_line": "no handle, no cut-out grip",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-cutting-boards-3.png",
+   "previous_qa": {
+    "R-boho-kitchen-studio-still-cutting-boards-3": "borderline"
+   },
+   "previous_qa_reason": "detail: a cut-out handle at the end; the SKU board has a corner hang hole and no handle",
+   "covers_job_ids": [
+    "R-boho-kitchen-studio-still-cutting-boards-3"
+   ],
+   "prompt_sha": "cc0b83b08b48db34",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.35; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+2795.2%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-boho-master-studio-still-bedside-sconces-2",
+   "card_id": "kitchen-sconce-aliexpress-plug-wall-sconce-handcrafted-159685",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#C8A877",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "It is shown upright against the backdrop wall.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-bedside-sconces-2.png",
+   "previous_qa": {
+    "R-boho-master-studio-still-bedside-sconces-2": "borderline"
+   },
+   "previous_qa_reason": "the plug cord runs off the left edge (product not whole in frame); shape matches",
+   "covers_job_ids": [
+    "R-boho-master-studio-still-bedside-sconces-2"
+   ],
+   "prompt_sha": "3294fd0138e1d549",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (14.07; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+22.5%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "check: the wooden beam reads darker than the pale SKU block; the coiled black cord reads like a base"
+  },
+  {
+   "id": "R-japandi-master-studio-still-pendant-1",
+   "card_id": "ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#EEEAE2",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "a pair (exactly two pieces)",
+   "shape_line": "A flattened oval white rice paper lantern 40 cm across and only 22 cm tall (almost twice as wide as tall), with fine horizontal ribs",
+   "not_line": "round, not a ball",
+   "staging": "It hangs from above on its cord, the whole cord not shown.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-japandi-master-studio-still-pendant-1.png",
+   "previous_qa": {
+    "R-japandi-master-studio-still-pendant-1": "borderline"
+   },
+   "previous_qa_reason": "proportion: rounder than the flat 40 x 22 oval lantern (+27%)",
+   "covers_job_ids": [
+    "R-japandi-master-studio-still-pendant-1"
+   ],
+   "prompt_sha": "7f5931d32b9d5c58",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (9.68; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+113.5%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "check: better, still a little rounder than 40 x 22"
+  },
+  {
+   "id": "R-japandi-work-studio-still-desk-tray-3",
+   "card_id": "desk-tray-aliexpress-tableware-solid-walnut-wooden-861163",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#5A3B28",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "dark walnut",
+   "unit": "one product (a single piece)",
+   "shape_line": "A long narrow rectangular walnut tray 28.5 cm long and 11.4 cm wide (2.5 times as long as wide), 5.5 cm tall, with a low raised rim and two block feet underneath that lift it off the floor like a small bench",
+   "not_line": "wide, not flat without feet",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-japandi-work-studio-still-desk-tray-3.png",
+   "previous_qa": {
+    "R-japandi-work-studio-still-desk-tray-3": "borderline"
+   },
+   "previous_qa_reason": "proportion/detail: SKU is a long narrow footed tray (28.5 x 11.4); the still is a wide flat tray without feet",
+   "covers_job_ids": [
+    "R-japandi-work-studio-still-desk-tray-3"
+   ],
+   "prompt_sha": "c38c7d155961e1e6",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (18.74; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-mediterranean-bath-studio-still-floor-planter-1",
+   "card_id": "planter-mashtelaadhabait-wide-lip-42",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#B4683F",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A terracotta flower pot 42 cm across and 38 cm tall (almost as tall as wide): a tapered body narrower at the base and a wide thick rolled lip band at the top",
+   "not_line": "squat, not a bowl",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-bath-studio-still-floor-planter-1.png",
+   "previous_qa": {
+    "R-mediterranean-bath-studio-still-floor-planter-1": "borderline"
+   },
+   "previous_qa_reason": "proportion: squatter than the SKU wide-lip pot (-26%)",
+   "covers_job_ids": [
+    "R-mediterranean-bath-studio-still-floor-planter-1"
+   ],
+   "prompt_sha": "936583420063fabd",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (19.15; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+10.5%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-mediterranean-bath-studio-still-shower-curtain-7",
+   "card_id": "shower-curtain-aliexpress-waffle-navy-180x200-083857",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#2A3657",
+   "hex_source": "card dominant_hex",
+   "colour_words": "cool tone",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "The shower curtain is shown folded as sold: a neat folded stack about a third of its width, on the floor of the backdrop, the top hem with its eyelets or hooks facing the camera; not hung, no rod, no wire, no rings running out of the frame, no floor line.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-bath-studio-still-shower-curtain-7.png",
+   "previous_qa": {
+    "R-mediterranean-bath-studio-still-shower-curtain-7": "borderline"
+   },
+   "previous_qa_reason": "staging: hung on a wire that runs out of the frame, with a visible floor line; spec 2.3 and the published warm-modern shower curtain use a folded stack. master-designer to rule; fidelity is fine",
+   "covers_job_ids": [
+    "R-mediterranean-bath-studio-still-shower-curtain-7"
+   ],
+   "prompt_sha": "7f36c95992988079",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (23.54; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "pass (+1.6%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "reject: mid denim blue; the SKU is navy"
+  },
+  {
+   "id": "R-mediterranean-bath-studio-still-shower-curtain-8",
+   "card_id": "shower-curtain-cj-waffle-weave-180x200-cream",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#EFE8D4",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "The shower curtain is shown folded as sold: a neat folded stack about a third of its width, on the floor of the backdrop, the top hem with its eyelets or hooks facing the camera; not hung, no rod, no wire, no rings running out of the frame, no floor line.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-bath-studio-still-shower-curtain-8.png",
+   "previous_qa": {
+    "R-mediterranean-bath-studio-still-shower-curtain-8": "borderline"
+   },
+   "previous_qa_reason": "staging: hung on a wire that runs out of the frame, with a visible floor line; spec 2.3 and the published warm-modern shower curtain use a folded stack. master-designer to rule; fidelity is fine",
+   "covers_job_ids": [
+    "R-mediterranean-bath-studio-still-shower-curtain-8"
+   ],
+   "prompt_sha": "fab30bae2735e74a",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (15.76; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-20.5%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-mediterranean-bath-studio-still-storage-basket-3",
+   "card_id": "storage-basket-foxhome-maui-straw-29x19x9",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#CDB589",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A shallow open rectangular straw basket 29 x 19 cm and only 9 cm deep, slightly flared sides, woven natural straw",
+   "not_line": "deep, not a box",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-bath-studio-still-storage-basket-3.png",
+   "previous_qa": {
+    "R-mediterranean-bath-studio-still-storage-basket-3": "borderline"
+   },
+   "previous_qa_reason": "proportion: deeper than the shallow 29 x 19 x 9 Maui basket (+32%)",
+   "covers_job_ids": [
+    "R-mediterranean-bath-studio-still-storage-basket-3"
+   ],
+   "prompt_sha": "2ca44067c40f8955",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (16.34; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+259.5%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-mediterranean-kitchen-studio-still-dining-pendant-5",
+   "card_id": "dining-pendant-cj-woven-straw-dome-50",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#C8A46E",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A low wide dome-bell shade 50 cm across and 25 cm tall (twice as wide as tall), a small dark wood crown at the top, flaring gently to a wide open hem, densely woven pale straw",
+   "not_line": "tall, not a half sphere",
+   "staging": "It hangs from above on its cord, the whole cord not shown.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-kitchen-studio-still-dining-pendant-5.png",
+   "previous_qa": {
+    "R-mediterranean-kitchen-studio-still-dining-pendant-5": "borderline"
+   },
+   "previous_qa_reason": "proportion: taller than the low 50 x 25 dome-bell",
+   "covers_job_ids": [
+    "R-mediterranean-kitchen-studio-still-dining-pendant-5"
+   ],
+   "prompt_sha": "2771b17b03e3f358",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (9.54; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+100.0%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-mediterranean-master-studio-still-nightstand-tray-3",
+   "card_id": "pool-cj-travertine-organic-tray-24",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#DCCDB4",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "An organic freeform tray of beige travertine 24 x 17 cm and 1.8 cm thick: its outline is an irregular soft pebble shape (not symmetric), with a low soft raised rim and open stone pores",
+   "not_line": "a regular oval, not a circle",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-master-studio-still-nightstand-tray-3.png",
+   "previous_qa": {
+    "R-mediterranean-master-studio-still-nightstand-tray-3": "borderline"
+   },
+   "previous_qa_reason": "shape: a regular oval; the SKU 'Beige Hole' tray is an organic pebble outline",
+   "covers_job_ids": [
+    "R-mediterranean-master-studio-still-nightstand-tray-3"
+   ],
+   "prompt_sha": "4dc83ce0d18ce1c9",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (3.54; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+1390.7%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-mediterranean-work-studio-still-desk-lamp-1",
+   "card_id": "table-lamp-foxhome-dora-cream-ceramic",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#E6DDCB",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A small table lamp 32.5 cm tall: a domed bell-shaped base like a rounded cone (wide at the bottom, rounded top), in a cream-grey stone-look ceramic, with a small tapered cream linen drum shade",
+   "not_line": "a round ball base",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-work-studio-still-desk-lamp-1.png",
+   "previous_qa": {
+    "R-mediterranean-work-studio-still-desk-lamp-1": "borderline"
+   },
+   "previous_qa_reason": "base shape: the SKU photo shows a domed bell base; the still has a round ball base",
+   "covers_job_ids": [
+    "R-mediterranean-work-studio-still-desk-lamp-1"
+   ],
+   "prompt_sha": "cca253596952da9f",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (4.09; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-32.3%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-mediterranean-work-studio-still-desk-lamp-3",
+   "card_id": "table-lamp-foxhome-lian-stone-ceramic-fabric-shade",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#CFC5B5",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A small table lamp 31 cm tall: a round speckled stone-colour ceramic base with fine horizontal grooves all round it, and a light linen cone shade",
+   "not_line": "a plain smooth base",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-work-studio-still-desk-lamp-3.png",
+   "previous_qa": {
+    "R-mediterranean-work-studio-still-desk-lamp-3": "borderline"
+   },
+   "previous_qa_reason": "base: the SKU base is speckled and grooved; the still base is plain",
+   "covers_job_ids": [
+    "R-mediterranean-work-studio-still-desk-lamp-3"
+   ],
+   "prompt_sha": "863a8b99f50b5be6",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (4.22; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-26.3%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-bath-studio-still-shower-curtain-4",
+   "card_id": "shower-curtain-cj-linen-look-jacquard-180x200-large-plaid-beige",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#DCD3C2",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "The shower curtain is shown folded as sold: a neat folded stack about a third of its width, on the floor of the backdrop, the top hem with its eyelets or hooks facing the camera; not hung, no rod, no wire, no rings running out of the frame, no floor line.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-shower-curtain-4.png",
+   "previous_qa": {
+    "R-modern-country-bath-studio-still-shower-curtain-4": "borderline"
+   },
+   "previous_qa_reason": "staging: hung on a wire that runs out of the frame, with a visible floor line; spec 2.3 and the published warm-modern shower curtain use a folded stack. master-designer to rule; fidelity is fine",
+   "covers_job_ids": [
+    "R-modern-country-bath-studio-still-shower-curtain-4"
+   ],
+   "prompt_sha": "f93a28206590eef6",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (6.46; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "pass (-3.2%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "check: the pompom trim of the SKU is missing"
+  },
+  {
+   "id": "R-modern-country-bath-studio-still-shower-curtain-5",
+   "card_id": "shower-curtain-aliexpress-linen-look-khaki-180x200-363264",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#9E8B72",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "The shower curtain is shown folded as sold: a neat folded stack about a third of its width, on the floor of the backdrop, the top hem with its eyelets or hooks facing the camera; not hung, no rod, no wire, no rings running out of the frame, no floor line.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-shower-curtain-5.png",
+   "previous_qa": {
+    "R-modern-country-bath-studio-still-shower-curtain-5": "borderline"
+   },
+   "previous_qa_reason": "staging: hung on a wire that runs out of the frame, with a visible floor line; spec 2.3 and the published warm-modern shower curtain use a folded stack. master-designer to rule; fidelity is fine",
+   "covers_job_ids": [
+    "R-modern-country-bath-studio-still-shower-curtain-5"
+   ],
+   "prompt_sha": "bac9f14abc1c5bf0",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (3.14; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "pass (+0.6%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-bath-studio-still-shower-curtain-6",
+   "card_id": "shower-curtain-aliexpress-waffle-cream-180x200-083847",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#EDE8D3",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "The shower curtain is shown folded as sold: a neat folded stack about a third of its width, on the floor of the backdrop, the top hem with its eyelets or hooks facing the camera; not hung, no rod, no wire, no rings running out of the frame, no floor line.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-shower-curtain-6.png",
+   "previous_qa": {
+    "R-modern-country-bath-studio-still-shower-curtain-6": "borderline"
+   },
+   "previous_qa_reason": "staging: hung on a wire that runs out of the frame, with a visible floor line; spec 2.3 and the published warm-modern shower curtain use a folded stack. master-designer to rule; fidelity is fine",
+   "covers_job_ids": [
+    "R-modern-country-bath-studio-still-shower-curtain-6"
+   ],
+   "prompt_sha": "ebb450c0e8100872",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (7.31; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "pass (-2.2%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-bath-studio-still-shower-curtain-7",
+   "card_id": "shower-curtain-aliexpress-waffle-olive-180x200-083841",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#7C855E",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "The shower curtain is shown folded as sold: a neat folded stack about a third of its width, on the floor of the backdrop, the top hem with its eyelets or hooks facing the camera; not hung, no rod, no wire, no rings running out of the frame, no floor line.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-shower-curtain-7.png",
+   "previous_qa": {
+    "R-modern-country-bath-studio-still-shower-curtain-7": "borderline"
+   },
+   "previous_qa_reason": "staging: hung on a wire that runs out of the frame, with a visible floor line; spec 2.3 and the published warm-modern shower curtain use a folded stack. master-designer to rule; fidelity is fine",
+   "covers_job_ids": [
+    "R-modern-country-bath-studio-still-shower-curtain-7"
+   ],
+   "prompt_sha": "db579ac4d9c65dcf",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (12.79; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "pass (-2.3%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "check: darker olive than the SKU sage-olive (colourfix in code)"
+  },
+  {
+   "id": "R-modern-country-bath-studio-still-vanity-vase-1",
+   "card_id": "vanity-vase-cj-textured-white-glaze-bud-vase-10",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#F0EDE6",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A small bud vase 7.9 cm across and 10 cm tall: a rounded white textured-glaze body on the lower half and a tall straight raw sand-clay neck on top, the neck about as tall as the body",
+   "not_line": "a short neck",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-vanity-vase-1.png",
+   "previous_qa": {
+    "R-modern-country-bath-studio-still-vanity-vase-1": "borderline"
+   },
+   "previous_qa_reason": "shape: the neck is short; the SKU has a tall raw sand-clay neck",
+   "covers_job_ids": [
+    "R-modern-country-bath-studio-still-vanity-vase-1"
+   ],
+   "prompt_sha": "4da814474b3ee34b",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (12.43; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+19.7%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-boy-studio-still-bedspread-2",
+   "card_id": "bedspread-cj-six-layer-gauze-quilt",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#C9C7B2",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A six-layer crinkled cotton gauze blanket with hemmed edges",
+   "not_line": null,
+   "staging": "The blanket is shown folded as sold: folded into a soft rectangle in four layers so the crinkled muslin layers and the folded edges show, one top corner folded back, lying on the floor of the backdrop; not laid flat as one sheet, not a mattress or a pad, not stood up as a panel, no bed.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-boy-studio-still-bedspread-2.png",
+   "previous_qa": {
+    "R-modern-country-boy-studio-still-bedspread-2": "borderline"
+   },
+   "previous_qa_reason": "staging: stood up as a flat rigid panel; spec 2.3 wants the blanket folded",
+   "covers_job_ids": [
+    "R-modern-country-boy-studio-still-bedspread-2"
+   ],
+   "prompt_sha": "9a5e592a785029c8",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (6.46; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-19.3%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-girl-studio-still-doll-1",
+   "card_id": "doll-aliexpress-linen-bunny-doll-063285",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#E6D8C3",
+   "hex_source": "card dominant_hex",
+   "colour_words": "oatmeal linen bunny, brown and white striped overalls",
+   "unit": "one product (a single piece)",
+   "shape_line": "A soft linen bunny doll 35 cm tall with long ears, a small red nose, a small brown bow at the neck, wearing brown and white vertically striped overalls",
+   "not_line": "blue stripes",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-girl-studio-still-doll-1.png",
+   "previous_qa": {
+    "R-modern-country-girl-studio-still-doll-1": "borderline"
+   },
+   "previous_qa_reason": "colour: the bunny's striped outfit is grey-blue; the SKU 'Diversity Brown' has brown stripes",
+   "covers_job_ids": [
+    "R-modern-country-girl-studio-still-doll-1"
+   ],
+   "prompt_sha": "aa2b4f4b72059641",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (3.08; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-41.5%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-girl-studio-still-doll-2",
+   "card_id": "doll-aliexpress-cotton-filled-waldorf-doll-512465",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#E2D5C2",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A soft cotton Waldorf doll with long blonde yarn hair, wearing a small floral print dress under a cream knit cardigan, cloth shoes",
+   "not_line": "no box",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-girl-studio-still-doll-2.png",
+   "previous_qa": {
+    "R-modern-country-girl-studio-still-doll-2": "borderline"
+   },
+   "previous_qa_reason": "outfit: cream knit cardigan; the SKU doll wears a floral dress (handmade, but the listing shows the floral look)",
+   "covers_job_ids": [
+    "R-modern-country-girl-studio-still-doll-2"
+   ],
+   "prompt_sha": "08f9d8c605afe459",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (2.90; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-master-studio-still-nightstand-vase-2",
+   "card_id": "nightstand-vase-cj-white-milk-jug-28",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#F0ECE2",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A tall white ceramic milk jug vase 28 cm tall and 15 cm across the body (almost twice as tall as the body is wide), a pouring lip and a loop handle; the handle sticks out beyond the 15 cm body",
+   "not_line": "squat",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-master-studio-still-nightstand-vase-2.png",
+   "previous_qa": {
+    "R-modern-country-master-studio-still-nightstand-vase-2": "borderline"
+   },
+   "previous_qa_reason": "proportion: the handle widens it; the jug reads slightly squat vs 28 x 15",
+   "covers_job_ids": [
+    "R-modern-country-master-studio-still-nightstand-vase-2"
+   ],
+   "prompt_sha": "306bfe3b4050e482",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (7.45; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-19.6%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-modern-country-work-studio-still-desk-vase-3",
+   "card_id": "desk-vase-cj-white-milk-jug-28",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#F0ECE2",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A tall white ceramic milk jug vase 28 cm tall and 15 cm across the body (almost twice as tall as the body is wide), a pouring lip and a loop handle; the handle sticks out beyond the 15 cm body",
+   "not_line": "squat",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-work-studio-still-desk-vase-3.png",
+   "previous_qa": {
+    "R-modern-country-work-studio-still-desk-vase-3": "borderline"
+   },
+   "previous_qa_reason": "proportion: the handle widens it; the jug reads slightly squat vs 28 x 15",
+   "covers_job_ids": [
+    "R-modern-country-work-studio-still-desk-vase-3"
+   ],
+   "prompt_sha": "306bfe3b4050e482",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (9.95; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-21.0%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-bath-studio-still-ceiling-light-1",
+   "card_id": "ceiling-light-cj-opal-glass-drum-flush-32",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#F3F0EA",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "A flush ceiling light: a ribbed opal white glass drum 32 cm across and 13 cm tall with two soft rounded tiers, fixed directly to the ceiling with no stem, a small metal centre finial underneath",
+   "not_line": "no stem, not semi-flush",
+   "staging": "It is shown from slightly below and to the front-left, as if fixed to a ceiling just above the frame, the whole drum in frame.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-bath-studio-still-ceiling-light-1.png",
+   "previous_qa": {
+    "R-nordic-bath-studio-still-ceiling-light-1": "borderline"
+   },
+   "previous_qa_reason": "mount: a short stem (semi-flush); the SKU is a flush drum",
+   "covers_job_ids": [
+    "R-nordic-bath-studio-still-ceiling-light-1"
+   ],
+   "prompt_sha": "8baf39c7f7dcbea5",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (11.14; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+146.2%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "reject: still shown on a short metal stem (semi-flush); the SKU is a flush drum"
+  },
+  {
+   "id": "R-nordic-bath-studio-still-shower-curtain-2",
+   "card_id": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#DCCFBA",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "The shower curtain is shown folded as sold: a neat folded stack about a third of its width, on the floor of the backdrop, the top hem with its eyelets or hooks facing the camera; not hung, no rod, no wire, no rings running out of the frame, no floor line.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-bath-studio-still-shower-curtain-2.png",
+   "previous_qa": {
+    "R-nordic-bath-studio-still-shower-curtain-2": "borderline"
+   },
+   "previous_qa_reason": "staging: hung on a wire that runs out of the frame, with a visible floor line; spec 2.3 and the published warm-modern shower curtain use a folded stack. master-designer to rule; fidelity is fine",
+   "covers_job_ids": [
+    "R-nordic-bath-studio-still-shower-curtain-2"
+   ],
+   "prompt_sha": "6472a459fcc35a77",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.82; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-37.1%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-bath-studio-still-shower-curtain-3",
+   "card_id": "shower-curtain-aliexpress-cotton-linen-look-panel-200x250",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#E7DFD2",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "The shower curtain is shown folded as sold: a neat folded stack about a third of its width, on the floor of the backdrop, the top hem with its eyelets or hooks facing the camera; not hung, no rod, no wire, no rings running out of the frame, no floor line.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-bath-studio-still-shower-curtain-3.png",
+   "previous_qa": {
+    "R-nordic-bath-studio-still-shower-curtain-3": "borderline"
+   },
+   "previous_qa_reason": "staging: hung on a wire that runs out of the frame, with a visible floor line; spec 2.3 and the published warm-modern shower curtain use a folded stack. master-designer to rule; fidelity is fine",
+   "covers_job_ids": [
+    "R-nordic-bath-studio-still-shower-curtain-3"
+   ],
+   "prompt_sha": "60f68ba1bb5710a6",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (11.47; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-11.9%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-bath-studio-still-shower-curtain-4",
+   "card_id": "shower-curtain-aliexpress-linen-look-beige-180x200-363262",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#D6CBB3",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "The shower curtain is shown folded as sold: a neat folded stack about a third of its width, on the floor of the backdrop, the top hem with its eyelets or hooks facing the camera; not hung, no rod, no wire, no rings running out of the frame, no floor line.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-bath-studio-still-shower-curtain-4.png",
+   "previous_qa": {
+    "R-nordic-bath-studio-still-shower-curtain-4": "borderline"
+   },
+   "previous_qa_reason": "staging: hung on a wire that runs out of the frame, with a visible floor line; spec 2.3 and the published warm-modern shower curtain use a folded stack. master-designer to rule; fidelity is fine",
+   "covers_job_ids": [
+    "R-nordic-bath-studio-still-shower-curtain-4"
+   ],
+   "prompt_sha": "55f30e6671e42d41",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.18; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "pass (+0.3%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-bath-studio-still-shower-curtain-5",
+   "card_id": "shower-curtain-aliexpress-linen-look-light-grey-180x200-363260",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#B9B9B6",
+   "hex_source": "card dominant_hex",
+   "colour_words": "neutral tone",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "The shower curtain is shown folded as sold: a neat folded stack about a third of its width, on the floor of the backdrop, the top hem with its eyelets or hooks facing the camera; not hung, no rod, no wire, no rings running out of the frame, no floor line.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-bath-studio-still-shower-curtain-5.png",
+   "previous_qa": {
+    "R-nordic-bath-studio-still-shower-curtain-5": "borderline"
+   },
+   "previous_qa_reason": "staging: hung on a wire that runs out of the frame, with a visible floor line; spec 2.3 and the published warm-modern shower curtain use a folded stack. master-designer to rule; fidelity is fine",
+   "covers_job_ids": [
+    "R-nordic-bath-studio-still-shower-curtain-5"
+   ],
+   "prompt_sha": "89f2787cb11422fe",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (7.18; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "pass (-0.8%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-bath-studio-still-shower-curtain-6",
+   "card_id": "shower-curtain-aliexpress-linen-look-white-180x200-363254",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#ECEBE6",
+   "hex_source": "card dominant_hex",
+   "colour_words": "neutral tone",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "The shower curtain is shown folded as sold: a neat folded stack about a third of its width, on the floor of the backdrop, the top hem with its eyelets or hooks facing the camera; not hung, no rod, no wire, no rings running out of the frame, no floor line.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-bath-studio-still-shower-curtain-6.png",
+   "previous_qa": {
+    "R-nordic-bath-studio-still-shower-curtain-6": "borderline"
+   },
+   "previous_qa_reason": "staging: hung on a wire that runs out of the frame, with a visible floor line; spec 2.3 and the published warm-modern shower curtain use a folded stack. master-designer to rule; fidelity is fine",
+   "covers_job_ids": [
+    "R-nordic-bath-studio-still-shower-curtain-6"
+   ],
+   "prompt_sha": "c4ab4ee8f418a7cc",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (8.58; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "pass (-1.3%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-girl-studio-still-bedspread-2",
+   "card_id": "bedspread-cj-six-layer-gauze-quilt",
+   "option": {
+    "color": "Beige Khaki"
+   },
+   "option_value": "04-beige-khaki",
+   "hex_used": "#E4DCD4",
+   "hex_source": "measured on the option SKU photo",
+   "colour_words": "04 beige khaki",
+   "unit": "one product (a single piece)",
+   "shape_line": "A six-layer crinkled cotton gauze blanket with hemmed edges",
+   "not_line": null,
+   "staging": "The blanket is shown folded as sold: folded into a soft rectangle in four layers so the crinkled muslin layers and the folded edges show, one top corner folded back, lying on the floor of the backdrop; not laid flat as one sheet, not a mattress or a pad, not stood up as a panel, no bed.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-girl-studio-still-bedspread-2.png",
+   "previous_qa": {
+    "R-nordic-girl-studio-still-bedspread-2": "borderline"
+   },
+   "previous_qa_reason": "staging: laid flat as one panel; spec 2.3 wants the blanket folded with one corner back",
+   "covers_job_ids": [
+    "R-nordic-girl-studio-still-bedspread-2"
+   ],
+   "prompt_sha": "13bffe03a9a04dc6",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (8.77; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-18.8%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-master-studio-still-throw-6",
+   "card_id": "throw-aliexpress-muslin-6-layer-beige-200x230-556353",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#D9C7AE",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "warm sand beige",
+   "unit": "one product (a single piece)",
+   "shape_line": "A six-layer crinkled cotton muslin blanket with a fine grid texture",
+   "not_line": null,
+   "staging": "The blanket is shown folded as sold: folded into a soft rectangle in four layers so the crinkled muslin layers and the folded edges show, one top corner folded back, lying on the floor of the backdrop; not laid flat as one sheet, not a mattress or a pad, not stood up as a panel, no bed.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-master-studio-still-throw-6.png",
+   "previous_qa": {
+    "R-nordic-master-studio-still-throw-6": "borderline"
+   },
+   "previous_qa_reason": "staging: laid flat as one panel; spec 2.3 wants it folded",
+   "covers_job_ids": [
+    "R-nordic-master-studio-still-throw-6"
+   ],
+   "prompt_sha": "9a9ccbdf97d39b19",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (4.45; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+21642.8%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-work-studio-still-basket-1",
+   "card_id": "basket-cj-jute-cotton-rope-cylinder-30-work",
+   "option": {
+    "color": "cream"
+   },
+   "option_value": null,
+   "hex_used": "#EDE8DE",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "plain cream cotton rope all over, no jute stripes",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-work-studio-still-basket-1.png",
+   "previous_qa": {
+    "R-nordic-work-studio-still-basket-1": "borderline"
+   },
+   "previous_qa_reason": "colour: cream with jute stripes; the cream cotton option is plain cream",
+   "covers_job_ids": [
+    "R-nordic-work-studio-still-basket-1"
+   ],
+   "prompt_sha": "cbcb5994715e7d4b",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (7.52; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "pass (+0.0%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-nordic-work-studio-still-desk-tray-1",
+   "card_id": "desk-tray-cj-travertine-organic-tray-24",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#DCCDB4",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm tone",
+   "unit": "one product (a single piece)",
+   "shape_line": "An organic freeform tray of beige travertine 24 x 17 cm and 1.8 cm thick: its outline is an irregular soft pebble shape (not symmetric), with a low soft raised rim and open stone pores",
+   "not_line": "a regular oval, not a circle",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-work-studio-still-desk-tray-1.png",
+   "previous_qa": {
+    "R-nordic-work-studio-still-desk-tray-1": "borderline"
+   },
+   "previous_qa_reason": "shape: a regular oval; the SKU 'Beige Hole' tray is an organic pebble outline",
+   "covers_job_ids": [
+    "R-nordic-work-studio-still-desk-tray-1"
+   ],
+   "prompt_sha": "4dc83ce0d18ce1c9",
+   "state": "generated",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (4.85; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+1412.2%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  },
+  {
+   "id": "R-mediterranean-bath-studio-still-shower-curtain-6",
+   "card_id": "shower-curtain-aliexpress-waffle-light-blue-180x200-083851",
+   "option": null,
+   "option_value": null,
+   "hex_used": "#A7C3CF",
+   "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+   "colour_words": "light dusty blue waffle",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "The shower curtain is shown folded as sold: a neat folded stack about a third of its width, on the floor of the backdrop, the top hem with its eyelets or hooks facing the camera; not hung, no rod, no wire, no rings running out of the frame, no floor line.",
+   "png": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-bath-studio-still-shower-curtain-6.png",
+   "previous_qa": {
+    "R-mediterranean-bath-studio-still-shower-curtain-6": "borderline"
+   },
+   "previous_qa_reason": "staging: reads as a small hanging towel (no rings, no scale); confirm against the 180 x 200 curtain",
+   "covers_job_ids": [
+    "R-mediterranean-bath-studio-still-shower-curtain-6"
+   ],
+   "prompt_sha": "607ff9908178fe83",
+   "state": "gate-fail",
+   "new_auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.73; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "pass (+0.6%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok by eye at x1 vs the SKU photos (render-agent); QA still to confirm"
+  }
+ ],
+ "eye_summary": {
+  "reject": 6,
+  "check": 6
+ },
+ "auto_gate_note": "dE00_vs_card here is the raw median of every non-backdrop pixel (shadow, lit shade, highlights) against one hex, exposure not matched; it reads 40-70 on black products and fails most textiles. It is not the colour verdict: check2.py after studio.py matte decides (studio-stills 4)."
+}
