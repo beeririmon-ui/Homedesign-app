@@ -2,7 +2,7 @@
  "id": "seedream-ledger",
  "created": "2026-12-17T22:35:38+00:00",
  "note": "direct BytePlus ModelArk calls; status/render-ledger.json is separate",
- "spent_usd": 6.045,
+ "spent_usd": 6.324,
  "calls": [
   {
    "job": "R-boho-master-MB0-plate-all-0",
@@ -2549,6 +2549,96 @@
     },
     "edgefit": {
      "median_px": 17.19,
+     "gate": "fail"
+    }
+   }
+  },
+  {
+   "job": "R-nordic-boy-K-boy-plate-all-0",
+   "model": "dola-seedream-5-0-pro-260628",
+   "size": "2816x1584",
+   "inputs": [
+    "/tmp/claude-0/s/966193675408/scratchpad/hd/fb101/nordic/boy/K-boy/clay/guide-plate.png",
+    "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/default-frame-m0n-tour.png"
+   ],
+   "prompt_file": "/tmp/claude-0/s/966193675408/scratchpad/hd/fb101/nordic/boy/K-boy/prompt-fb119-t0.txt",
+   "prompt_sha": "4947770634752408",
+   "state": "sending",
+   "cost_usd": 0.093,
+   "started": "2026-12-18T15:22:40+00:00"
+  },
+  {
+   "job": "R-boho-master-MB0-plate-all-0",
+   "model": "dola-seedream-5-0-pro-260628",
+   "size": "2816x1584",
+   "inputs": [
+    "/tmp/claude-0/s/966193675408/scratchpad/hd/fb101/boho/master/MB0/clay/guide-plate.png",
+    "assets/renders/living-room/boho/m0b-2026-12-09/default-frame-m0b-internal-fix2.png"
+   ],
+   "prompt_file": "/tmp/claude-0/s/966193675408/scratchpad/hd/fb101/boho/master/MB0/prompt-fb119-r1.txt",
+   "prompt_sha": "f53bc21f118bd557",
+   "state": "generated",
+   "cost_usd": 0.093,
+   "started": "2026-12-18T15:24:40+00:00",
+   "http": 200,
+   "updated": "2026-12-18T15:25:44+00:00",
+   "request_id": "",
+   "usage": {
+    "input_images": 2,
+    "generated_images": 1,
+    "output_tokens": 17424,
+    "total_tokens": 17424
+   },
+   "output": "/tmp/claude-0/s/966193675408/scratchpad/hd/fb101/boho/master/MB0/fb119-r1.png",
+   "out_size": "2816x1584",
+   "gate": {
+    "tag": "fb119-r1",
+    "camfit": {
+     "median_px": 9.17,
+     "p90_px": 90.9,
+     "scope": "all clay edges",
+     "gate": "fail"
+    },
+    "edgefit": {
+     "median_px": 68.76,
+     "gate": "fail"
+    }
+   }
+  },
+  {
+   "job": "R-boho-master-MB1-plate-all-0",
+   "model": "dola-seedream-5-0-pro-260628",
+   "size": "2816x1584",
+   "inputs": [
+    "/tmp/claude-0/s/966193675408/scratchpad/hd/fb101/boho/master/MB1/clay/guide-plate.png",
+    "assets/renders/living-room/boho/m0b-2026-12-09/default-frame-m0b-internal-fix2.png"
+   ],
+   "prompt_file": "/tmp/claude-0/s/966193675408/scratchpad/hd/fb101/boho/master/MB1/prompt-fb119-r1.txt",
+   "prompt_sha": "8b48eb94fab6b983",
+   "state": "generated",
+   "cost_usd": 0.093,
+   "started": "2026-12-18T15:25:45+00:00",
+   "http": 200,
+   "updated": "2026-12-18T15:26:47+00:00",
+   "request_id": "",
+   "usage": {
+    "input_images": 2,
+    "generated_images": 1,
+    "output_tokens": 17424,
+    "total_tokens": 17424
+   },
+   "output": "/tmp/claude-0/s/966193675408/scratchpad/hd/fb101/boho/master/MB1/fb119-r1.png",
+   "out_size": "2816x1584",
+   "gate": {
+    "tag": "fb119-r1",
+    "camfit": {
+     "median_px": 7.64,
+     "p90_px": 39.2,
+     "scope": "all clay edges",
+     "gate": "fail"
+    },
+    "edgefit": {
+     "median_px": 66.72,
      "gate": "fail"
     }
    }
