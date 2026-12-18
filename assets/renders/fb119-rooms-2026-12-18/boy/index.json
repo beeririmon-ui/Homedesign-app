@@ -1,0 +1,100 @@
+{
+ "room": "boy",
+ "scope": "FB119/FB120 plates: architecture + fixed furniture only; nothing published",
+ "model": "dola-seedream-5-0-pro-260628",
+ "watermark": false,
+ "rule": "PASS by eye (FB119 parent rule 2026-12-18 15:23): shell and fixed furniture on the clay lines in the overlay, no props, the spec signature visible; camfit advisory",
+ "camfit": "masks.camfit with ids (shell: median<=4, p90<=20; all clay edges 5/30 when <2000 shell px)",
+ "overlay": "red = clay shell lines (gated), yellow = other clay edges",
+ "arch_src": "docs/proposals/fb118-room-architecture-2026-12-18.json (claude/agent-system-brand-launch-ax87dv)",
+ "frames": [
+  {
+   "job": "R-nordic-boy-K-boy-plate-all-0",
+   "style": "nordic",
+   "frame": "K-boy",
+   "best": "t0",
+   "takes": [
+    "t0"
+   ],
+   "camfit": {
+    "median_px": 2.32,
+    "p90_px": 6.6,
+    "scope": "shell edges only",
+    "gate": "pass"
+   },
+   "edgefit": 91.68,
+   "result": "pass",
+   "camfit_gate_advisory": "pass",
+   "plate": "plate-nordic-boy-K-boy.jpg",
+   "note": "sage block to 1.25 and the whitewashed monopitch boards (signature) visible; bed, desk, chair and window on the clay lines"
+  },
+  {
+   "job": "R-boho-boy-K-boy-plate-all-0",
+   "style": "boho",
+   "frame": "K-boy",
+   "best": "t0",
+   "takes": [
+    "t0"
+   ],
+   "camfit": {
+    "median_px": 8.6,
+    "p90_px": 27.7,
+    "scope": "shell edges only",
+    "gate": "fail"
+   },
+   "edgefit": 61.12,
+   "result": "retake",
+   "camfit_gate_advisory": "fail",
+   "plate": "plate-boho-boy-K-boy.jpg",
+   "note": "olive band with the hill line right, bed and desk on the clay; but a dark wooden rail is drawn above the band, from a cap-rail line the clay wrongly added to the painted band (clay fixed: bands get no rail); no chair"
+  },
+  {
+   "job": "R-mediterranean-boy-K-boy-plate-all-0",
+   "style": "mediterranean",
+   "frame": "K-boy",
+   "best": "t0",
+   "takes": [
+    "t0"
+   ],
+   "camfit": {
+    "median_px": 8.6,
+    "p90_px": 37.2,
+    "scope": "shell edges only",
+    "gate": "fail"
+   },
+   "edgefit": 66.85,
+   "result": "pass",
+   "camfit_gate_advisory": "fail",
+   "plate": "plate-mediterranean-boy-K-boy.jpg",
+   "note": "built-in plaster bed and desk, louvred shutters, cotto; on the clay lines"
+  },
+  {
+   "job": "R-japandi-boy-K-boy-plate-all-0",
+   "style": "japandi",
+   "frame": "K-boy",
+   "best": "t0",
+   "takes": [
+    "t0"
+   ],
+   "camfit": {
+    "median_px": 2.87,
+    "p90_px": 20.9,
+    "scope": "shell edges only",
+    "gate": "fail"
+   },
+   "edgefit": 79.27,
+   "result": "pass",
+   "camfit_gate_advisory": "fail",
+   "plate": "plate-japandi-boy-K-boy.jpg",
+   "note": "oak slat wainscot on dark felt to 1.25 (spec), low window, bed and desk on the clay"
+  }
+ ],
+ "passed": 3,
+ "n": 4,
+ "calls": 4,
+ "spent_total_usd": 6.789,
+ "notes": {
+  "modern-country": "R-modern-country-boy-K-boy: the call failed with a connection reset; ledger entry left 'sending' ($0.093 counted), no image; not retried",
+  "nordic_first_call": "the earlier R-nordic-boy call cut off by the 15:22 interrupt is also left 'sending'"
+ }
+}
