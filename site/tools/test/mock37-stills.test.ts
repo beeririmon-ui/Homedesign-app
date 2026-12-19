@@ -41,6 +41,7 @@ describe.skipIf(!built)('MOCK37: the stills and the new products on the built si
       expect(r.job, r.webp).toBeTruthy();
       expect(existsSync(r.webp), r.webp).toBe(true);
       if (!qa) continue;
+      if (r.qa && r.qa !== 'qa/qa-fb122-stills-2026-12-18.json') continue; // MOCK38: a retake, checked in mock38-retakes.test.ts
       const v = qa.get(r.job!);
       expect(passed(v), r.job).toBe(true);
       expect(v!.card_id).toBe(r.products[0]!.card_id);

@@ -42,6 +42,15 @@ export const POST = process.env.HD_STILLS_POST ?? repoPath('assets/renders/fb122
 /** the coordinator, 2026-12-18: shower curtains are borderline (folded vs hanging), left out for now */
 const HELD_SLOTS = new Set(['shower-curtain']);
 export const FOLDERS = ['assets/renders/fb101-ap2-stills-2026-12-17', 'assets/renders/fb101-ap3-stills-2026-12-17', 'assets/renders/fb119-stills-2026-12-18'];
+/** MOCK38 (2026-12-19): QA's verdicts on the Gemini retakes ({ <QA id>: { card_id, verdict, src_path, retake_id? } }: a
+ *  still that serves two ids is one file, `src_path`), and their studio post (the same studio.py + check2.py, then the eye),
+ *  keyed by QA id. A retake fills a product MOCK37 skipped; a still MOCK37 published is never replaced. Shower curtains
+ *  are no longer held here: every retake was shot folded (spec 2.3, QA FB122 retakes). */
+export const RETAKES_QA = process.env.HD_STILLS_RETAKES_QA ?? repoPath('qa/qa-fb122-retakes-2026-12-19.json');
+export const RETAKES_POST = process.env.HD_STILLS_RETAKES_POST ?? repoPath('assets/renders/fb122-post-retakes-2026-12-19');
+export const RETAKES_FOLDER = 'assets/renders/fb122-stills-retakes-2026-12-18';
+/** a QA borderline still enters only with a recorded colourfix2 that brought it within this of the SKU-option photo */
+export const COLOUR_FIX_MAX_DE00 = 3.5;
 const CELL = 512;
 const GAP = 2;
 const PER_ROW = 4;
@@ -53,7 +62,7 @@ const slug = (s: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
-type Verdict = { card_id?: string; verdict?: string; reason?: string };
+type Verdict = { card_id?: string; verdict?: string; reason?: string; src_path?: string; retake_id?: string };
 /** QA's verdicts, whatever wraps them ({ <job>: … }, or under `verdicts` / `jobs` / `items`, or a list with `job_id`) */
 export function verdictsOf(raw: unknown): Map<string, Verdict> {
   const out = new Map<string, Verdict>();
@@ -83,6 +92,9 @@ export type StudioRow = {
   /** MOCK37: the job, its style, and the file QA passed */
   job?: string;
   style?: string;
+  /** MOCK38: the QA file whose verdict let it in, and the colourfix2 record of a borderline colour */
+  qa?: string;
+  colour_fix?: { de00_after: number; fix: string; sku_photo: string };
 };
 /** the render registry's room → the tour's room group (tools/tour/*.json `group`) */
 const GROUP_OF: Record<string, string> = { kitchen: 'dining' };
@@ -90,10 +102,11 @@ const GROUP_OF: Record<string, string> = { kitchen: 'dining' };
 type Job = { id: string; style: string; room: string; slot: string; option: number; variant?: string; product?: { card_id: string; sku: string | null; option: Record<string, string> | null } };
 
 async function rowsPhase(): Promise<void> {
-  const report: { used: Record<string, string>[]; skipped: Record<string, string>[]; qa: string; qa_complete: boolean } = {
+  const report: { used: Record<string, string>[]; skipped: Record<string, string>[]; qa: string; retakes_qa: string; qa_complete: boolean } = {
     used: [],
     skipped: [],
     qa: relative(REPO, QA_FILE),
+    retakes_qa: relative(REPO, RETAKES_QA),
     qa_complete: existsSync(QA_FILE.replace(/\.json$/, '.md')),
   };
   const rows: StudioRow[] = [];
@@ -101,6 +114,7 @@ async function rowsPhase(): Promise<void> {
   if (!existsSync(QA_FILE)) console.warn(`stills: no QA verdicts yet (${relative(REPO, QA_FILE)}): no still enters the site`);
   const jobs = new Map<string, Job>(read<{ jobs: Job[] }>(repoPath('status/render-jobs.json')).jobs.map((j) => [j.id, j]));
   const ledger = read<{ jobs: Record<string, { output?: string }> }>(repoPath('status/render-ledger.json')).jobs;
+  const qaRel = relative(REPO, QA_FILE);
   const postIndex = existsSync(join(POST, 'index.json'))
     ? read<{ items: Record<string, { ok: boolean; why?: string; raw_sha256?: string; webp?: string }> }>(join(POST, 'index.json')).items
     : {};
@@ -110,6 +124,19 @@ async function rowsPhase(): Promise<void> {
     if (!existsSync(dir)) continue;
     for (const n of readdirSync(dir)) if (n.endsWith('.png')) files.set(n.slice(0, -4), join(dir, n));
   }
+  /** the variant the still was made of (the ledger's output, the prompt's own product), else the registry's when it is
+   *  of the same card; null when it is of another card than QA named */
+  const variantOf = (job: string, card: string) => {
+    const reg = jobs.get(job);
+    const out = ledger[job]?.output;
+    const fromLedger = out ? out.replace(/^.*\//, '').replace(/\.png$/, '') : null;
+    const fromReg = reg?.product?.card_id === card ? (reg.variant ?? card) : null;
+    const variant = [fromLedger, fromReg].find((x): x is string => !!x && (x === card || x.startsWith(`${card}-`))) ?? (fromLedger || fromReg ? null : card);
+    const option = variant && fromReg === variant && reg?.product?.option ? reg.product.option : undefined;
+    const sku = variant && fromReg === variant ? (reg?.product?.sku ?? null) : null;
+    return { variant, option, sku, other: fromLedger ?? fromReg };
+  };
+  const ID = /^R-([a-z-]+?)-(bath|boy|girl|kitchen|master|work|living-room|entrance|corridor|dining)-studio-still-(.+)-(\d+)$/;
   for (const [job, file] of files) {
     const v = verdicts.get(job);
     const skip = (reason: string) => report.skipped.push({ job, reason, ...(v?.card_id ? { card_id: v.card_id } : {}) });
@@ -128,7 +155,7 @@ async function rowsPhase(): Promise<void> {
     }
     // the job id says the style, the room, the slot and the option; the variant is what the still was made of (the
     // ledger's output, the prompt's own product), else the registry's when it is of the same card
-    const m = /^R-([a-z-]+?)-(bath|boy|girl|kitchen|master|work|living-room|entrance|corridor|dining)-studio-still-(.+)-(\d+)$/.exec(job);
+    const m = ID.exec(job);
     if (!m) {
       skip('not a studio still id');
       continue;
@@ -151,24 +178,93 @@ async function rowsPhase(): Promise<void> {
       skip('the raw file changed since the post');
       continue;
     }
-    const reg = jobs.get(job);
-    const out = ledger[job]?.output;
-    const fromLedger = out ? out.replace(/^.*\//, '').replace(/\.png$/, '') : null;
-    const fromReg = reg?.product?.card_id === card ? (reg.variant ?? card) : null;
-    const variant = [fromLedger, fromReg].find((x): x is string => !!x && (x === card || x.startsWith(`${card}-`))) ?? (fromLedger || fromReg ? null : card);
+    const { variant, option, sku, other } = variantOf(job, card);
     if (!variant) {
-      skip(`the still is of another card (${fromLedger ?? fromReg}) than QA named`);
+      skip(`the still is of another card (${other}) than QA named`);
       continue;
     }
-    const option = fromReg === variant && reg?.product?.option ? reg.product.option : undefined;
-    const sku = fromReg === variant ? (reg?.product?.sku ?? null) : null;
     const webp = join(POST, post.webp);
     if (!existsSync(webp)) {
       skip('the post file is missing');
       continue;
     }
-    rows.push({ variant, room: GROUP_OF[room] ?? room, slot, webp, products: [{ card_id: card, sku, ...(option ? { option } : {}) }], job, style });
+    rows.push({ variant, room: GROUP_OF[room] ?? room, slot, webp, products: [{ card_id: card, sku, ...(option ? { option } : {}) }], job, style, qa: qaRel });
     report.used.push({ job, card_id: card, variant });
+  }
+
+  // MOCK38: the Gemini retakes, by QA id (a shared still serves each id QA passed with it); never one MOCK37 published
+  const retakes = existsSync(RETAKES_QA) ? verdictsOf(read<unknown>(RETAKES_QA)) : new Map<string, Verdict>();
+  const retakeQaRel = relative(REPO, RETAKES_QA);
+  const retakePost = existsSync(join(RETAKES_POST, 'index.json'))
+    ? read<{ items: Record<string, { ok: boolean; why?: string; raw_sha256?: string; webp?: string; src?: string; colour_fix?: { de00_after: number; fix: string; sku_photo: string } }> }>(join(RETAKES_POST, 'index.json')).items
+    : {};
+  const retakeOpt = new Map<string, Record<string, string>>();
+  const rIndex = repoPath(`${RETAKES_FOLDER}/index.json`);
+  if (existsSync(rIndex))
+    for (const it of read<{ items: { id: string; option?: Record<string, string> | null; covers_job_ids?: string[] }[] }>(rIndex).items)
+      for (const id of [it.id, ...(it.covers_job_ids ?? [])]) if (it.option) retakeOpt.set(id, it.option);
+  const published = new Set(rows.map((r) => r.job));
+  let retakeUsed = 0;
+  for (const [job, v] of [...retakes.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+    const skip = (reason: string) => report.skipped.push({ job, reason, qa: retakeQaRel, ...(v.card_id ? { card_id: v.card_id } : {}) });
+    const post = retakePost[job];
+    // a borderline colour enters only with its recorded fix within the limit (QA's own re-measure step)
+    const fixed = !!post?.ok && !!post.colour_fix && post.colour_fix.de00_after <= COLOUR_FIX_MAX_DE00 && /^borderline\b/i.test(String(v.verdict ?? ''));
+    if (!passed(v) && !fixed) {
+      if (passed(verdicts.get(job))) continue; // the retake QA left as it was: MOCK37's verdict stands
+      skip(`QA: ${String(v.verdict ?? 'no verdict')}`);
+      continue;
+    }
+    const card = v.card_id;
+    const src = v.src_path;
+    if (!card || !src) {
+      skip('QA named no card or no file');
+      continue;
+    }
+    if (published.has(job)) {
+      skip('already published (MOCK37): never replaced');
+      continue;
+    }
+    const m = ID.exec(job);
+    if (!m || !src.startsWith(`${RETAKES_FOLDER}/`) || !existsSync(repoPath(src))) {
+      skip(!m ? 'not a studio still id' : 'the file QA passed is not in the retakes folder');
+      continue;
+    }
+    const [, style, room, slot] = m as unknown as [string, string, string, string];
+    if (!post) {
+      skip('not through the studio post (studio.py + check2.py) yet');
+      continue;
+    }
+    if (!post.ok || !post.webp) {
+      skip(`${/^eye\b|^colour\b/.test(post.why ?? '') ? '' : 'check2: '}${post.why ?? 'did not clear'}`);
+      continue;
+    }
+    if (post.src !== src || (post.raw_sha256 && createHash('sha256').update(readFileSync(repoPath(src))).digest('hex') !== post.raw_sha256)) {
+      skip('the raw file changed since the post');
+      continue;
+    }
+    const webp = join(RETAKES_POST, post.webp);
+    if (!existsSync(webp)) {
+      skip('the post file is missing');
+      continue;
+    }
+    const found = variantOf(job, card);
+    const variant = found.variant ?? card;
+    const option = found.option ?? retakeOpt.get(job);
+    rows.push({
+      variant,
+      room: GROUP_OF[room] ?? room,
+      slot,
+      webp,
+      products: [{ card_id: card, sku: found.sku, ...(option ? { option } : {}) }],
+      job,
+      style,
+      qa: retakeQaRel,
+      ...(fixed && post.colour_fix ? { colour_fix: post.colour_fix } : {}),
+    });
+    published.add(job);
+    retakeUsed++;
+    report.used.push({ job, card_id: card, variant, qa: retakeQaRel, ...(fixed ? { colour_fix: `dE00 ${post.colour_fix!.de00_after} after colourfix2 (QA borderline)` } : {}) });
   }
   // the cards these stills show, the ones the no-loss audit sells (every scenario at the site's price), for the shop
   const audit = join(GENERATED, 'no-loss.mock37.json');
@@ -188,7 +284,7 @@ async function rowsPhase(): Promise<void> {
   );
   writeFileSync(join(GENERATED, 'stills.report.json'), JSON.stringify({ ...report, cards: cards.length, sold: sold.length, unsold }, null, 1));
   console.log(
-    `stills: ${rows.length} passed QA of ${files.size} (${report.skipped.length} not used${report.qa_complete ? '' : '; QA report not written yet'}); ${sold.length} of their ${cards.length} cards sold without a loss → .generated/stills.rows.json, mock37.products.json`,
+    `stills: ${rows.length} passed QA (${retakeUsed} of them MOCK38 retakes) of ${files.size} + ${retakes.size} retake ids (${report.skipped.length} not used${report.qa_complete ? '' : '; QA report not written yet'}); ${sold.length} of their ${cards.length} cards sold without a loss → .generated/stills.rows.json, mock37.products.json`,
   );
 }
 

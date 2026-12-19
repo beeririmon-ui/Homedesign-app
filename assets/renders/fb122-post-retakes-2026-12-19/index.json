@@ -1,0 +1,4366 @@
+{
+ "id": "fb122-post-retakes-2026-12-19",
+ "date": "2026-12-19",
+ "note": "MOCK38: the studio post of the Gemini retakes QA passed (qa/qa-fb122-retakes-2026-12-19.json, verdict pass; keyed by QA id, a shared still serves each id QA passed with it), plus the 4 borderline colour ids put through colourfix2 and re-measured (dE00 <= 3.5, exposure-matched, vs the SKU-option photo; marked colour_fix). Same post as fb122-post-2026-12-18: studio.py from_raw (code mask), check2.py spec 2.1 (backdrop 92/1/7 +-1, halo up/left dL p99 <= 1.0 (1.5 a lamp), product r <= 0.46, shadow r <= 0.48, fill 0.68-0.76, centre +-2%), then the eye at x1-x2. 512 WebP, LANCZOS, q90, method 6. Read by site/tools/make-stills.ts.",
+ "counts": {
+  "ids": 108,
+  "clear": 74,
+  "webp": 66,
+  "eye_dropped": 6,
+  "colour_fixed": 3
+ },
+ "items": {
+  "R-boho-bath-studio-still-bath-towels-1": {
+   "card_id": "bath-towels-cj-diamond-peshtemal-cotton-90x180",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-bath-studio-still-bath-towels-1.png",
+   "raw_sha256": "9642a237564e378f35970c9069c7a2f9c289246e4e763d562ea4b0a309da3ed2",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -4.65,
+      "dL_p99": 0.0
+     },
+     "down": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.373,
+    "shadow_rmax_p999": 0.399,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-bath-studio-still-bath-towels-1.webp"
+  },
+  "R-boho-bath-studio-still-ledge-planter-1": {
+   "card_id": "ledge-planter-aliexpress-ribbed-stoneware-pot-13x11-302453",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-bath-studio-still-ledge-planter-1.png",
+   "raw_sha256": "85f42ca73088e227a58b0d3f8355437b563964f886f6e90060feb136ec61716b",
+   "ok": false,
+   "why": "product r 0.465; shadow r 0.518",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.89,
+      "dL_p99": -1.05
+     },
+     "down": {
+      "dL_p50": -4.3,
+      "dL_p99": -0.02
+     }
+    },
+    "product_rmax": 0.465,
+    "shadow_rmax_p999": 0.518,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-boho-bath-studio-still-shower-curtain-1": {
+   "card_id": "shower-curtain-aliexpress-beige-tufted-chevron-shower-curtain-with-tassel",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-bath-studio-still-shower-curtain-1.png",
+   "raw_sha256": "096ed97b6a4c2246b1964869edf3d08d2fb7c3452bf0cf90d8b75d3c832d5e93",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.46,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.369,
+    "shadow_rmax_p999": 0.371,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-bath-studio-still-shower-curtain-1.webp"
+  },
+  "R-boho-bath-studio-still-shower-stool-2": {
+   "card_id": "shower-stool-ikea-storedamm-acacia-bench-63x31",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-bath-studio-still-shower-stool-2.png",
+   "raw_sha256": "d985504d6676a74fabf30c45f0184578c6ce15ce25c40ef6a86bcaacb98a8460",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.16,
+      "dL_p99": -0.7
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.405,
+    "shadow_rmax_p999": 0.445,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-bath-studio-still-shower-stool-2.webp"
+  },
+  "R-boho-boy-studio-still-desk-organizer-3": {
+   "card_id": "desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-utensil-crock-1.png",
+   "raw_sha256": "54ec82beea029c6d0ad94edcd0e66a045988d4d1cab0c98e0c6bf69bf3353d59",
+   "retake_id": "R-boho-kitchen-studio-still-utensil-crock-1",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -2.81,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.415,
+    "shadow_rmax_p999": 0.449,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-kitchen-studio-still-utensil-crock-1.webp"
+  },
+  "R-boho-boy-studio-still-pendant-2": {
+   "card_id": "pendant-aliexpress-rustic-woven-pendant-light-200914-kids",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-boy-studio-still-pendant-2.png",
+   "raw_sha256": "9d6a6a0613e6853fb9f6b49965b6c72077d96d6a3765bab521373c062aff94a9",
+   "ok": false,
+   "why": "product r 0.588; shadow r 0.617; fill 0.999",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -2.46,
+      "dL_p99": -0.35
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.46,
+      "dL_p99": -1.05
+     },
+     "down": {
+      "dL_p50": -2.46,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.588,
+    "shadow_rmax_p999": 0.617,
+    "fill": 0.999,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-boho-boy-studio-still-toy-basket-3": {
+   "card_id": "basket-aliexpress-seaweed-wicker-basket-rattan-977022",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-boy-studio-still-toy-basket-3.png",
+   "raw_sha256": "5c5f5d7eb7f1205b7c5be6202ec44ca07ae87b2bc58d9aaed802025a766e5e92",
+   "ok": false,
+   "why": "product r 0.474; shadow r 0.521",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.14,
+      "dL_p99": -0.7
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.474,
+    "shadow_rmax_p999": 0.521,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-boho-boy-studio-still-under-desk-bin-1": {
+   "card_id": "under-desk-bin-aliexpress-minimalist-saddle-leather-storage-966693",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-boy-studio-still-under-desk-bin-1.png",
+   "raw_sha256": "a893a94f8b44412d8bc42ca3894f39d3d481561c9031bab55a6e85c83d91b623",
+   "ok": false,
+   "why": "product r 0.473; shadow r 0.506",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.66
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.51,
+      "dL_p99": -1.05
+     },
+     "down": {
+      "dL_p50": -3.16,
+      "dL_p99": -0.7
+     }
+    },
+    "product_rmax": 0.473,
+    "shadow_rmax_p999": 0.506,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-boho-girl-studio-still-bedspread-1": {
+   "card_id": "bedspread-cj-waffle-gauze-fringe-150x200",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-girl-studio-still-bedspread-1.png",
+   "raw_sha256": "bb73c6f8fe89b8afb1cf298ba8d2a16bda74bf9f8ce51ed43ab4c189e90b73bb",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": -0.27,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -7.46,
+      "dL_p99": -0.7
+     },
+     "down": {
+      "dL_p50": -3.94,
+      "dL_p99": -0.35
+     }
+    },
+    "product_rmax": 0.382,
+    "shadow_rmax_p999": 0.417,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-girl-studio-still-bedspread-1.webp"
+  },
+  "R-boho-girl-studio-still-doll-pram-1": {
+   "card_id": "doll-pram-bug-hape-sweet-walks-wood",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-girl-studio-still-doll-pram-1.png",
+   "raw_sha256": "7c8faebc3b27a2475f179d025e098e6104c640e37b8f5866a13e60585714028f",
+   "ok": false,
+   "why": "shadow r 0.494",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.37,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.4,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.452,
+    "shadow_rmax_p999": 0.494,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-boho-kitchen-studio-still-bowl-3": {
+   "card_id": "bowl-aliexpress-kiln-corrugated-raw-rim-bowl-23",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-bowl-3.png",
+   "raw_sha256": "800d4b99e210377f0e40fabad452bd8c45b220102af74e5928a679697eed71a2",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -5.33,
+      "dL_p99": -0.7
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.386,
+    "shadow_rmax_p999": 0.435,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-kitchen-studio-still-bowl-3.webp"
+  },
+  "R-boho-kitchen-studio-still-centerpiece-vase-1": {
+   "card_id": "vase-cj-white-textured-jar",
+   "qa": "borderline",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-centerpiece-vase-1.png",
+   "raw_sha256": "437626fe6f0e6488884d57620c2384b31b3b1e5af9a6f2ac400575ee7b6e5c1d",
+   "ok": false,
+   "why": "shadow r 0.489",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.89,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -3.59,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.457,
+    "shadow_rmax_p999": 0.489,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-boho-kitchen-studio-still-dining-pendant-1": {
+   "card_id": "dining-pendant-aliexpress-handwoven-bamboo-wave-50x27-317791",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-dining-pendant-1.png",
+   "raw_sha256": "bbb5774b39a0b9406e5e687aa94be17d4c0d161ffccacb9786f2d228a0c19c19",
+   "ok": false,
+   "why": "product r 0.502; centre [0.5, 0.335]",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.502,
+    "shadow_rmax_p999": 0.403,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.335
+    ]
+   }
+  },
+  "R-boho-kitchen-studio-still-dining-pendant-3": {
+   "card_id": "pendant-aliexpress-dense-woven-rattan-dome-pendant",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-dining-pendant-3.png",
+   "raw_sha256": "96f78e3a7f41ec15e186d3dd22cd378fbe8654905a571ce07a5eb3fc162cd664",
+   "ok": false,
+   "why": "product r 0.503; shadow r 0.503; centre [0.5, 0.374]",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.503,
+    "shadow_rmax_p999": 0.503,
+    "fill": 0.748,
+    "centre": [
+     0.5,
+     0.374
+    ]
+   }
+  },
+  "R-boho-kitchen-studio-still-kitchen-sconce-1": {
+   "card_id": "kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-kitchen-sconce-1.png",
+   "raw_sha256": "316ed7fd55547462d12a4c970457b3d836100635026044acc7f72ea64df0b67c",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -7.82,
+      "dL_p99": -1.4
+     },
+     "down": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.393,
+    "shadow_rmax_p999": 0.438,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-kitchen-studio-still-kitchen-sconce-1.webp"
+  },
+  "R-boho-kitchen-studio-still-kitchen-sconce-5": {
+   "card_id": "kitchen-sconce-aliexpress-joyinled-e27-rustic-rattan-568607",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-kitchen-sconce-5.png",
+   "raw_sha256": "d2ffd26e087560d272c7f56434eba8cbf5de31c35814ad3c7b495022de07f89e",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.27,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -12.82,
+      "dL_p99": -4.3
+     },
+     "down": {
+      "dL_p50": -5.96,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.415,
+    "shadow_rmax_p999": 0.419,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-kitchen-studio-still-kitchen-sconce-5.webp"
+  },
+  "R-boho-kitchen-studio-still-mug-set-2": {
+   "card_id": "mug-set-cj-speckled-stoneware-mug-raw-rim-set3",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-mug-set-2.png",
+   "raw_sha256": "aa69224f1bc08a99f85be9da84f139370a5f2aef98405ec23dffc2de7dbb0a98",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.32
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.14,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.371,
+    "shadow_rmax_p999": 0.379,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-kitchen-studio-still-mug-set-2.webp"
+  },
+  "R-boho-kitchen-studio-still-paper-towel-holder-1": {
+   "card_id": "paper-towel-holder-aliexpress-1pc-bamboo-paper-towel-316063",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-paper-towel-holder-1.png",
+   "raw_sha256": "a6a8aed4707ea4d41f37177dd682c67740277c100a54c59a806acbd61356bcd3",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.37,
+    "shadow_rmax_p999": 0.398,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-kitchen-studio-still-paper-towel-holder-1.webp"
+  },
+  "R-boho-kitchen-studio-still-paper-towel-holder-2": {
+   "card_id": "paper-towel-holder-aliexpress-solid-wood-slotted-paper-towel-stand",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-paper-towel-holder-2.png",
+   "raw_sha256": "2ffc1f5aadcef32db2a33ad3e464d560d9cd2b70e7aae97925d9551c23ed11fb",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": -6.04,
+      "dL_p99": -0.7
+     },
+     "right": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -2.53,
+      "dL_p99": 0.32
+     }
+    },
+    "product_rmax": 0.414,
+    "shadow_rmax_p999": 0.436,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-kitchen-studio-still-paper-towel-holder-2.webp"
+  },
+  "R-boho-kitchen-studio-still-tableware-set-3": {
+   "card_id": "tableware-set-cj-speckled-oat-stoneware-bowl-13",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-tableware-set-3.png",
+   "raw_sha256": "96c3effc34f0ca7345ca780b5820339f4047169ba507ff81768a28c1547fad25",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.53,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -2.46,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.369,
+    "shadow_rmax_p999": 0.376,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-kitchen-studio-still-tableware-set-3.webp"
+  },
+  "R-boho-kitchen-studio-still-utensil-crock-1": {
+   "card_id": "desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-utensil-crock-1.png",
+   "raw_sha256": "54ec82beea029c6d0ad94edcd0e66a045988d4d1cab0c98e0c6bf69bf3353d59",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -2.81,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.415,
+    "shadow_rmax_p999": 0.449,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-kitchen-studio-still-utensil-crock-1.webp"
+  },
+  "R-boho-master-studio-still-basket-2": {
+   "card_id": "basket-aliexpress-plant-basket-handles-wicker-464380",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-basket-2.png",
+   "raw_sha256": "582183045cbaff5fd478aa3370da8d746466da7124da32ed94cc9cc9cfc3c940",
+   "ok": false,
+   "why": "product r 0.472; shadow r 0.519",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -2.44,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.59,
+      "dL_p99": -1.38
+     },
+     "down": {
+      "dL_p50": -4.3,
+      "dL_p99": 0.32
+     }
+    },
+    "product_rmax": 0.472,
+    "shadow_rmax_p999": 0.519,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-boho-master-studio-still-bedside-sconces-1": {
+   "card_id": "wall-sconce-aliexpress-rattan-bamboo-wall-lamp-671943",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-bedside-sconces-1.png",
+   "raw_sha256": "e918f064d52f8e3795169c467f6e1d0fcec41c5a4242453ddf73444e91d76c9e",
+   "ok": false,
+   "why": "product r 0.467; shadow r 0.518",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -7.84,
+      "dL_p99": -1.75
+     },
+     "right": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -6.42,
+      "dL_p99": -2.19
+     }
+    },
+    "product_rmax": 0.467,
+    "shadow_rmax_p999": 0.518,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-boho-master-studio-still-bedside-sconces-3": {
+   "card_id": "wall-sconce-aliexpress-handwoven-rattan-wall-lamp-915640",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-bedside-sconces-3.png",
+   "raw_sha256": "9d5e087c294c0c2716f65b67eab8d260c790585974ab245918537d02e90de7a9",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -3.51,
+      "dL_p99": -0.7
+     },
+     "right": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -2.19,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.397,
+    "shadow_rmax_p999": 0.433,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-master-studio-still-bedside-sconces-3.webp"
+  },
+  "R-boho-master-studio-still-cushions-3": {
+   "card_id": "cushions-cj-washed-cotton-frayed",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-cushions-3.png",
+   "raw_sha256": "bb8b7c93bd7d3f908d0d69f38b18a957183db1d0b17a3ea08ef915eea94e32b9",
+   "ok": false,
+   "why": "product r 0.477; shadow r 0.522",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.16,
+      "dL_p99": -1.05
+     },
+     "down": {
+      "dL_p50": -3.94,
+      "dL_p99": -0.7
+     }
+    },
+    "product_rmax": 0.477,
+    "shadow_rmax_p999": 0.522,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-boho-master-studio-still-pendant-1": {
+   "card_id": "pendant-aliexpress-handwoven-bamboo-wave-pendant",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-pendant-1.png",
+   "raw_sha256": "f48811ccd71870d16d271b83faeb8cb148c9f357445a67d5df0f58a0b7200c65",
+   "ok": false,
+   "why": "centre [0.5, 0.547]",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.37,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -6.32,
+      "dL_p99": -1.75
+     },
+     "down": {
+      "dL_p50": -9.97,
+      "dL_p99": -1.05
+     }
+    },
+    "product_rmax": 0.387,
+    "shadow_rmax_p999": 0.438,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.547
+    ]
+   }
+  },
+  "R-boho-master-studio-still-pendant-2": {
+   "card_id": "pendant-aliexpress-rustic-woven-pendant-light-200914",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-pendant-2.png",
+   "raw_sha256": "e2a029d84f67c5e48d9dd510a1161b7caed29f0259cbbc86cf28b9274837c0b9",
+   "ok": false,
+   "why": "product r 0.515; shadow r 0.51; fill 0.771; centre [0.5, 0.385]",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.83,
+      "dL_p99": -0.1
+     },
+     "down": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.515,
+    "shadow_rmax_p999": 0.51,
+    "fill": 0.771,
+    "centre": [
+     0.5,
+     0.385
+    ]
+   }
+  },
+  "R-boho-master-studio-still-pendant-3": {
+   "card_id": "pendant-aliexpress-dense-woven-rattan-dome-pendant",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-dining-pendant-3.png",
+   "raw_sha256": "96f78e3a7f41ec15e186d3dd22cd378fbe8654905a571ce07a5eb3fc162cd664",
+   "retake_id": "R-boho-kitchen-studio-still-dining-pendant-3",
+   "ok": false,
+   "why": "product r 0.503; shadow r 0.503; centre [0.5, 0.374]",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.503,
+    "shadow_rmax_p999": 0.503,
+    "fill": 0.748,
+    "centre": [
+     0.5,
+     0.374
+    ]
+   }
+  },
+  "R-boho-master-studio-still-pendant-4": {
+   "card_id": "pendant-aliexpress-rustic-woven-pendant-light-200914-kids",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-boy-studio-still-pendant-2.png",
+   "raw_sha256": "9d6a6a0613e6853fb9f6b49965b6c72077d96d6a3765bab521373c062aff94a9",
+   "retake_id": "R-boho-boy-studio-still-pendant-2",
+   "ok": false,
+   "why": "product r 0.588; shadow r 0.617; fill 0.999",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -2.46,
+      "dL_p99": -0.35
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.46,
+      "dL_p99": -1.05
+     },
+     "down": {
+      "dL_p50": -2.46,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.588,
+    "shadow_rmax_p999": 0.617,
+    "fill": 0.999,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-boho-master-studio-still-planter-2": {
+   "card_id": "planter-aliexpress-tall-natural-seagrass-planter-basket-with-rope",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-planter-2.png",
+   "raw_sha256": "36ec90c5669726f191cf0158f3bb0b9557eb7645b2c61229856ed9bd7b63d023",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.11,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -2.89,
+      "dL_p99": 0.32
+     }
+    },
+    "product_rmax": 0.442,
+    "shadow_rmax_p999": 0.467,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-master-studio-still-planter-2.webp"
+  },
+  "R-boho-master-studio-still-pouf-1": {
+   "card_id": "pouf-cj-moroccan-oiled-leather-cognac-45",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-pouf-1.png",
+   "raw_sha256": "67db6b4a3665ca716a216887f0f620482db30f21424148706001a875b5f0bbab",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -6.32,
+      "dL_p99": -1.05
+     },
+     "down": {
+      "dL_p50": -2.08,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.415,
+    "shadow_rmax_p999": 0.466,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-master-studio-still-pouf-1.webp"
+  },
+  "R-boho-master-studio-still-throw-2": {
+   "card_id": "sofa-cover-cj-cotton-muslin-fringe",
+   "qa": "borderline",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-throw-2.png",
+   "raw_sha256": "8d2384da20efa1e08ec433e191ffc02e69815a5407f8c20d072125a6626d746d",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.44,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.363,
+    "shadow_rmax_p999": 0.374,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-master-studio-still-throw-2.webp",
+   "colour_fix": {
+    "tool": "assets/renders/tools/wheel/colourfix2.py",
+    "fix": "L* x 1.001 (main L* 42.4 -> 42.4), a* +15.8 -> 10.7, b* +22.1 -> 12.3 (shift)",
+    "sku_photo": "14.jpg",
+    "sel": "boxc:0.1,0.4,0.75,0.95",
+    "de00_before": 5.78,
+    "de00_after": 0.33,
+    "de00_raw_after": 9.59,
+    "measure": "check2.py exposure-matched dE00 vs the SKU-option photo"
+   }
+  },
+  "R-boho-master-studio-still-throw-5": {
+   "card_id": "throw-aliexpress-muslin-6-layer-matcha-green-200x230-556353",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-master-studio-still-throw-5.png",
+   "raw_sha256": "e1eee51a564a11dfca9745a1fa9696d3de19bb4412ebec12a8d1ffe98c0a6c94",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.13,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.364,
+    "shadow_rmax_p999": 0.375,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-master-studio-still-throw-5.webp"
+  },
+  "R-boho-work-studio-still-basket-3": {
+   "card_id": "basket-aliexpress-seaweed-wicker-basket-rattan-442162",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-work-studio-still-basket-3.png",
+   "raw_sha256": "e47d40127d55fbc63ca007791655e73e51e0a88abf0e1796d291fd673f9332d6",
+   "ok": false,
+   "why": "shadow r 0.488",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.84,
+      "dL_p99": -0.7
+     },
+     "down": {
+      "dL_p50": -2.78,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.45,
+    "shadow_rmax_p999": 0.488,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-boho-work-studio-still-chair-throw-1": {
+   "card_id": "sofa-cover-cj-cotton-muslin-fringe",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-work-studio-still-chair-throw-1.png",
+   "raw_sha256": "77801d295b3a8a85643d6ef1bef8b62c2247bdcd3ff7a5c2ebeebcf456b13f58",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.94,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.37,
+    "shadow_rmax_p999": 0.418,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-boho-work-studio-still-chair-throw-1.webp"
+  },
+  "R-japandi-bath-studio-still-ledge-planter-1": {
+   "card_id": "ledge-planter-aliexpress-pebble-flowerpot-geometry-flower-167228",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-japandi-bath-studio-still-ledge-planter-1.png",
+   "raw_sha256": "7e0dde7e26c7b6219b001c931bdd56e31490824a4884481e24c9bc3f276534ff",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -4.3,
+      "dL_p99": -0.7
+     },
+     "right": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -4.3,
+      "dL_p99": -1.05
+     }
+    },
+    "product_rmax": 0.372,
+    "shadow_rmax_p999": 0.412,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-japandi-bath-studio-still-ledge-planter-1.webp"
+  },
+  "R-japandi-bath-studio-still-ledge-planter-2": {
+   "card_id": "ledge-planter-aliexpress-ribbed-stoneware-pot-13x11-302453",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-japandi-bath-studio-still-ledge-planter-2.png",
+   "raw_sha256": "be5559b2474d6da7e5dd264d9e8f0ad6d9bd96233010eeb3023594c1e725b5b0",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -6.75,
+      "dL_p99": -0.7
+     },
+     "down": {
+      "dL_p50": -3.94,
+      "dL_p99": -1.05
+     }
+    },
+    "product_rmax": 0.413,
+    "shadow_rmax_p999": 0.454,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-japandi-bath-studio-still-ledge-planter-2.webp"
+  },
+  "R-japandi-bath-studio-still-toilet-brush-2": {
+   "card_id": "toilet-brush-cj-fluted-ceramic-holder-black-handle",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-japandi-bath-studio-still-toilet-brush-2.png",
+   "raw_sha256": "f3403edecad6b191b8cb2e1f3d615b022765ec8870b1887a73c51b721b0d2a2d",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -2.11,
+      "dL_p99": -0.35
+     },
+     "left": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.0
+     },
+     "down": {
+      "dL_p50": -3.24,
+      "dL_p99": -0.35
+     }
+    },
+    "product_rmax": 0.386,
+    "shadow_rmax_p999": 0.424,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-japandi-bath-studio-still-toilet-brush-2.webp"
+  },
+  "R-japandi-master-studio-still-cushions-3": {
+   "card_id": "cushions-cj-washed-cotton-frayed",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-japandi-master-studio-still-cushions-3.png",
+   "raw_sha256": "7fe2b45edd7e151c7fbb9db1b93ea5eb0688daa508dad1e4f1ee3b63df4d14da",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.78,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -3.14,
+      "dL_p99": -0.35
+     }
+    },
+    "product_rmax": 0.457,
+    "shadow_rmax_p999": 0.46,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-japandi-master-studio-still-cushions-3.webp"
+  },
+  "R-japandi-master-studio-still-pendant-1": {
+   "card_id": "ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-japandi-master-studio-still-pendant-1.png",
+   "raw_sha256": "0e3a895a14b80b42a97fffcfff0cb84fdbd032cdc5024d7ef03fa8cb1e6da2b1",
+   "ok": false,
+   "why": "product r 0.502; shadow r 0.501; fill 0.807; centre [0.5, 0.403]",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.51,
+      "dL_p99": -1.4
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.502,
+    "shadow_rmax_p999": 0.501,
+    "fill": 0.807,
+    "centre": [
+     0.5,
+     0.403
+    ]
+   }
+  },
+  "R-japandi-work-studio-still-desk-lamp-1": {
+   "card_id": "table-lamp-aliexpress-ceramic-table-lamp-bedside-570257",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-japandi-work-studio-still-desk-lamp-1.png",
+   "raw_sha256": "e1b080638fbe781a0965db83097da8ebf373eac98d10f96c24b2fff29cdad3ca",
+   "ok": false,
+   "why": "product r 0.467; shadow r 0.519",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -4.19,
+      "dL_p99": -0.7
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.94,
+      "dL_p99": -1.05
+     },
+     "down": {
+      "dL_p50": -3.94,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.467,
+    "shadow_rmax_p999": 0.519,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-japandi-work-studio-still-desk-tray-3": {
+   "card_id": "desk-tray-aliexpress-tableware-solid-walnut-wooden-861163",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-japandi-work-studio-still-desk-tray-3.png",
+   "raw_sha256": "c24ecfbec678f53941a90be93d22b529b1cd460464ce8804a409d0397b56f3a9",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.51,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -3.84,
+      "dL_p99": -0.35
+     }
+    },
+    "product_rmax": 0.362,
+    "shadow_rmax_p999": 0.368,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-japandi-work-studio-still-desk-tray-3.webp"
+  },
+  "R-mediterranean-bath-studio-still-bath-towels-4": {
+   "card_id": "bath-towels-cj-diamond-peshtemal-cotton-90x180",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-bath-studio-still-bath-towels-4.png",
+   "raw_sha256": "3ad6aaa4030240b23044c0a97d3054221a91c470507862d99a35830b15052a24",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.11,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.362,
+    "shadow_rmax_p999": 0.403,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-mediterranean-bath-studio-still-bath-towels-4.webp"
+  },
+  "R-mediterranean-bath-studio-still-floor-planter-1": {
+   "card_id": "planter-mashtelaadhabait-wide-lip-42",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-bath-studio-still-floor-planter-1.png",
+   "raw_sha256": "c9ddb43214e625b9f71b10ee329129d682ddc28efc80c2a9c7eb4710efe79bfa",
+   "ok": false,
+   "why": "product r 0.469; shadow r 0.526",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -7.82,
+      "dL_p99": -3.51
+     },
+     "down": {
+      "dL_p50": -5.36,
+      "dL_p99": -0.35
+     }
+    },
+    "product_rmax": 0.469,
+    "shadow_rmax_p999": 0.526,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-mediterranean-bath-studio-still-hand-towel-2": {
+   "card_id": "hand-towel-aliexpress-pure-linen-towel-38x55",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-bath-studio-still-hand-towel-2.png",
+   "raw_sha256": "363524f512950a4c6e37c04f90420f7c80eec0ac93da75f04046e85e176dbb61",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -4.98,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -2.46,
+      "dL_p99": -0.35
+     }
+    },
+    "product_rmax": 0.369,
+    "shadow_rmax_p999": 0.411,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-mediterranean-bath-studio-still-hand-towel-2.webp"
+  },
+  "R-mediterranean-bath-studio-still-shower-curtain-6": {
+   "card_id": "shower-curtain-aliexpress-waffle-light-blue-180x200-083851",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-bath-studio-still-shower-curtain-6.png",
+   "raw_sha256": "b26f1db7b2bcc5b4b471318dfbc413beb86c5c96e172ff6807e20fb25c652776",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -8.18,
+      "dL_p99": -0.7
+     },
+     "down": {
+      "dL_p50": -2.19,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.363,
+    "shadow_rmax_p999": 0.412,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-mediterranean-bath-studio-still-shower-curtain-6.webp"
+  },
+  "R-mediterranean-bath-studio-still-shower-curtain-7": {
+   "card_id": "shower-curtain-aliexpress-waffle-navy-180x200-083857",
+   "qa": "borderline",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-bath-studio-still-shower-curtain-7.png",
+   "raw_sha256": "2c49f22bac05a716221f5e69bf64033893e0916e914435c077760c058cf74a9a",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.81,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.361,
+    "shadow_rmax_p999": 0.398,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-mediterranean-bath-studio-still-shower-curtain-7.webp",
+   "colour_fix": {
+    "tool": "assets/renders/tools/wheel/colourfix2.py",
+    "fix": "L* x 0.997 (main L* 41.4 -> 41.3), a* +2.7 -> 0.6, b* -20.7 -> -18.7 (shift)",
+    "sku_photo": "0f468671a701bb3d.jpg",
+    "sel": "boxc:0.1,0.15,0.95,0.95",
+    "de00_before": 2.06,
+    "de00_after": 0.16,
+    "de00_raw_after": 0.28,
+    "measure": "check2.py exposure-matched dE00 vs the SKU-option photo"
+   }
+  },
+  "R-mediterranean-bath-studio-still-shower-curtain-8": {
+   "card_id": "shower-curtain-cj-waffle-weave-180x200-cream",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-bath-studio-still-shower-curtain-8.png",
+   "raw_sha256": "1ccbc5f8ec9977b5b4897a3cd8bcd4381e601e74f605aefc78c12341b5e1b8e8",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.78,
+      "dL_p99": 0.0
+     },
+     "down": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.376,
+    "shadow_rmax_p999": 0.416,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-mediterranean-bath-studio-still-shower-curtain-8.webp"
+  },
+  "R-mediterranean-bath-studio-still-storage-basket-3": {
+   "card_id": "storage-basket-foxhome-maui-straw-29x19x9",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-bath-studio-still-storage-basket-3.png",
+   "raw_sha256": "fd0e63fb7af27f18d4cafdccbea1286f720d8e6a136d5d4e9f52650800a755a0",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.37,
+    "shadow_rmax_p999": 0.378,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-mediterranean-bath-studio-still-storage-basket-3.webp"
+  },
+  "R-mediterranean-boy-studio-still-cushions-1": {
+   "card_id": "cushions-cj-washed-cotton-frayed",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-boy-studio-still-cushions-1.png",
+   "raw_sha256": "e35f42934c38562a88b0e6aa1ad48e655718bc6ea91ae629dfecbd8a501fc044",
+   "ok": false,
+   "why": "product r 0.474; shadow r 0.516",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -3.94,
+      "dL_p99": -1.4
+     },
+     "right": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -4.3,
+      "dL_p99": -0.78
+     }
+    },
+    "product_rmax": 0.474,
+    "shadow_rmax_p999": 0.516,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-mediterranean-kitchen-studio-still-condiment-set-1": {
+   "card_id": "condiment-set-cj-kiln-stoneware-oil-cruet-trio",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-kitchen-studio-still-condiment-set-1.png",
+   "raw_sha256": "f292a220b8e37c857dd4b5af3de5dfed18ffc302a28a913f406e62698c21d460",
+   "ok": false,
+   "why": "eye x1-x2 (frontend-dev, MOCK38): product torn: a bite out of the bottle beside the handle",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.83,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": -3.16,
+      "dL_p99": -1.05
+     },
+     "right": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.43
+     },
+     "down": {
+      "dL_p50": -3.16,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.395,
+    "shadow_rmax_p999": 0.445,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-mediterranean-kitchen-studio-still-condiment-set-2": {
+   "card_id": "condiment-set-cj-kiln-stoneware-oil-cruet-trio",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-kitchen-studio-still-condiment-set-2.png",
+   "raw_sha256": "fa214b93d04a7eba53a1d711f35d6d5a96794a721ff866b900f2dea197d4be43",
+   "ok": false,
+   "why": "shadow r 0.498",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -2.78,
+      "dL_p99": -0.7
+     },
+     "left": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     },
+     "right": {
+      "dL_p50": -9.94,
+      "dL_p99": -1.48
+     },
+     "down": {
+      "dL_p50": -3.51,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.449,
+    "shadow_rmax_p999": 0.498,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-mediterranean-kitchen-studio-still-dining-pendant-3": {
+   "card_id": "dining-pendant-aliexpress-hand-woven-bamboo-wave-pendant",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-kitchen-studio-still-dining-pendant-3.png",
+   "raw_sha256": "341592957fb48848a606b27aacc5c1155838b10bbed82413aec41326334f1dd4",
+   "ok": false,
+   "why": "product r 0.503; shadow r 0.503; centre [0.5, 0.346]",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -4.3,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -2.44,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.503,
+    "shadow_rmax_p999": 0.503,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.346
+    ]
+   }
+  },
+  "R-mediterranean-kitchen-studio-still-dining-pendant-6": {
+   "card_id": "dining-pendant-aliexpress-handwoven-bamboo-wave-50x27-317791",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-kitchen-studio-still-dining-pendant-6.png",
+   "raw_sha256": "904e8d0e24e3d7c1fe9d1ffa3932300f17254d63c378fca58675e265550bb7ff",
+   "ok": false,
+   "why": "product r 0.5; shadow r 0.499; centre [0.5, 0.365]",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -6.67,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -3.14,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.5,
+    "shadow_rmax_p999": 0.499,
+    "fill": 0.729,
+    "centre": [
+     0.5,
+     0.365
+    ]
+   }
+  },
+  "R-mediterranean-kitchen-studio-still-mug-set-3": {
+   "card_id": "mug-set-aliexpress-oat-matte-cup-acacia-saucer-573382",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-kitchen-studio-still-mug-set-3.png",
+   "raw_sha256": "ea20cbd6c39ce06732e5ba633caa1d91be24094ff620425cee1afa5245167292",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.08,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.387,
+    "shadow_rmax_p999": 0.402,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-mediterranean-kitchen-studio-still-mug-set-3.webp"
+  },
+  "R-mediterranean-kitchen-studio-still-paper-towel-holder-2": {
+   "card_id": "paper-towel-holder-aliexpress-slotted-wood-round-base-31",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-kitchen-studio-still-paper-towel-holder-2.png",
+   "raw_sha256": "ed8280c0d424d64442f68c1ad5cea28a5904df3de84135a03bb77c4e565e9662",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.0
+     },
+     "right": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.415,
+    "shadow_rmax_p999": 0.435,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-mediterranean-kitchen-studio-still-paper-towel-holder-2.webp"
+  },
+  "R-mediterranean-kitchen-studio-still-sink-set-1": {
+   "card_id": "trinket-dish-cj-travertine-rough-edge-10x10",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-kitchen-studio-still-sink-set-1.png",
+   "raw_sha256": "c36f25e11fccbb1e7e4071e2d509cf86cd74335945979f58133f31bc51720aeb",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.0
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.361,
+    "shadow_rmax_p999": 0.389,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-mediterranean-kitchen-studio-still-sink-set-1.webp"
+  },
+  "R-mediterranean-work-studio-still-desk-lamp-1": {
+   "card_id": "table-lamp-foxhome-dora-cream-ceramic",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-work-studio-still-desk-lamp-1.png",
+   "raw_sha256": "9467382c729c1918ea6ca87f04d1482b6b0b87718182bec8fd4c5434c7c27af7",
+   "ok": false,
+   "why": "product r 0.466; shadow r 0.495",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -5.96,
+      "dL_p99": -0.7
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.466,
+    "shadow_rmax_p999": 0.495,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-mediterranean-work-studio-still-desk-lamp-3": {
+   "card_id": "table-lamp-foxhome-lian-stone-ceramic-fabric-shade",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-mediterranean-work-studio-still-desk-lamp-3.png",
+   "raw_sha256": "88bb04253bc01791bd579579fea85d48af31760e15d77e6167485bd164b70495",
+   "ok": false,
+   "why": "eye x1-x2 (frontend-dev, MOCK38): product torn: a jagged bite out of the left of the linen shade",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.08,
+      "dL_p99": 0.68
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.447,
+    "shadow_rmax_p999": 0.463,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-modern-country-bath-studio-still-bin-1": {
+   "card_id": "bin-cj-bent-walnut-round-swing-lid",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-bin-1.png",
+   "raw_sha256": "47e2b425c380bc7d8599bc9e1127859e7dae34ab616b1daa72357f697d06e275",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.13,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -7.46,
+      "dL_p99": -1.05
+     },
+     "down": {
+      "dL_p50": -2.89,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.448,
+    "shadow_rmax_p999": 0.46,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-bath-studio-still-bin-1.webp"
+  },
+  "R-modern-country-bath-studio-still-hand-towel-1": {
+   "card_id": "hand-towel-aliexpress-pure-linen-towel-38x55",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-hand-towel-1.png",
+   "raw_sha256": "45f5fe99866218e6abb4b8cc6f5ba75a782a1a07db06f0234aeed01af1552e3b",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.83,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.37,
+    "shadow_rmax_p999": 0.382,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-bath-studio-still-hand-towel-1.webp"
+  },
+  "R-modern-country-bath-studio-still-shower-curtain-5": {
+   "card_id": "shower-curtain-aliexpress-linen-look-khaki-180x200-363264",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-shower-curtain-5.png",
+   "raw_sha256": "a0f9f6edebbda5d3231774e69b3b4b18c66837ab3b99480cff9d9e0afa7e6653",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -4.65,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.37,
+    "shadow_rmax_p999": 0.417,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-bath-studio-still-shower-curtain-5.webp"
+  },
+  "R-modern-country-bath-studio-still-shower-curtain-6": {
+   "card_id": "shower-curtain-aliexpress-waffle-cream-180x200-083847",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-shower-curtain-6.png",
+   "raw_sha256": "86d8051e074a6767f3d422a9e681944be20b878b4d3d80a4e2dc64f1df9e6db0",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.19,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.363,
+    "shadow_rmax_p999": 0.369,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-bath-studio-still-shower-curtain-6.webp"
+  },
+  "R-modern-country-bath-studio-still-shower-curtain-7": {
+   "card_id": "shower-curtain-aliexpress-waffle-olive-180x200-083841",
+   "qa": "borderline",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-shower-curtain-7.png",
+   "raw_sha256": "dea72e7cf2e7e21c330ef787069c0a336b3d2e1c5fce2ccbcb30858f6dcb4d62",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.362,
+    "shadow_rmax_p999": 0.367,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-bath-studio-still-shower-curtain-7.webp",
+   "colour_fix": {
+    "tool": "assets/renders/tools/wheel/colourfix2.py",
+    "fix": "L* x 1.000 (main L* 45.4 -> 45.4), a* -2.0 -> -7.6, b* +23.3 -> 10.8 (shift)",
+    "sku_photo": "a715a10a39c483bc.jpg",
+    "sel": "boxc:0.45,0.1,0.95,0.95",
+    "de00_before": 10.31,
+    "de00_after": 0.08,
+    "de00_raw_after": 0.27,
+    "measure": "check2.py exposure-matched dE00 vs the SKU-option photo"
+   }
+  },
+  "R-modern-country-bath-studio-still-shower-curtain-8": {
+   "card_id": "shower-curtain-cj-linen-look-jacquard-180x200-small-plaid-brown",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-shower-curtain-8.png",
+   "raw_sha256": "0ea3bc72cea0423419bf07681614b32cff60e5c3987bfb45a71cfbe63018044a",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -11.76,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.406,
+    "shadow_rmax_p999": 0.435,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-bath-studio-still-shower-curtain-8.webp"
+  },
+  "R-modern-country-bath-studio-still-shower-dispensers-1": {
+   "card_id": "shower-dispensers-cj-ribbed-terracotta-pump-bottle-set3",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-shower-dispensers-1.png",
+   "raw_sha256": "e5d629fca63b5c4320bd6bbf286050a565d7c862aef429cf671e28d928a7d259",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.49,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -2.89,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.446,
+    "shadow_rmax_p999": 0.462,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-bath-studio-still-shower-dispensers-1.webp"
+  },
+  "R-modern-country-bath-studio-still-towel-ring-2": {
+   "card_id": "towel-ring-aliexpress-antique-brass-towel-ring-with-engraved-round",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-towel-ring-2.png",
+   "raw_sha256": "c079bb0677b18a484da55f2e8715c3411a7271ba1082fef42b58cde44180c383",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -1.75,
+      "dL_p99": -0.35
+     },
+     "right": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -2.11,
+      "dL_p99": -0.35
+     }
+    },
+    "product_rmax": 0.374,
+    "shadow_rmax_p999": 0.419,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-bath-studio-still-towel-ring-2.webp"
+  },
+  "R-modern-country-bath-studio-still-vanity-vase-1": {
+   "card_id": "vanity-vase-cj-textured-white-glaze-bud-vase-10",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-bath-studio-still-vanity-vase-1.png",
+   "raw_sha256": "ace2bb558ebeb22c48ad803e84af92e8ab73219126595a0bc3c8426b2bf537fb",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.24,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.426,
+    "shadow_rmax_p999": 0.476,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-bath-studio-still-vanity-vase-1.webp"
+  },
+  "R-modern-country-boy-studio-still-bedding-10": {
+   "card_id": "bedding-aliexpress-washed-cotton-duvet-lv-150x200-553306",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-boy-studio-still-bedding-7.png",
+   "raw_sha256": "80a184ebd14f64473fa66f11eb1bc488e15209b96b6a968c4244834377b65477",
+   "retake_id": "R-modern-country-boy-studio-still-bedding-7",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.83,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.364,
+    "shadow_rmax_p999": 0.371,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-boy-studio-still-bedding-7.webp"
+  },
+  "R-modern-country-boy-studio-still-bedding-6": {
+   "card_id": "bedding-aliexpress-washed-cotton-duvet-huang-150x200-553306",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-boy-studio-still-bedding-6.png",
+   "raw_sha256": "f40ef5834f7d4847fee35577a9c1172dc9993dea5883d2336ec4f1da416107c7",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -4.65,
+      "dL_p99": -0.7
+     },
+     "right": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.368,
+    "shadow_rmax_p999": 0.412,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-boy-studio-still-bedding-6.webp"
+  },
+  "R-modern-country-boy-studio-still-bedding-7": {
+   "card_id": "bedding-aliexpress-washed-cotton-duvet-lv-150x200-553306",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-boy-studio-still-bedding-7.png",
+   "raw_sha256": "80a184ebd14f64473fa66f11eb1bc488e15209b96b6a968c4244834377b65477",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.83,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.364,
+    "shadow_rmax_p999": 0.371,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-boy-studio-still-bedding-7.webp"
+  },
+  "R-modern-country-boy-studio-still-bedding-9": {
+   "card_id": "bedding-aliexpress-washed-cotton-duvet-huang-150x200-553306",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-boy-studio-still-bedding-6.png",
+   "raw_sha256": "f40ef5834f7d4847fee35577a9c1172dc9993dea5883d2336ec4f1da416107c7",
+   "retake_id": "R-modern-country-boy-studio-still-bedding-6",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -4.65,
+      "dL_p99": -0.7
+     },
+     "right": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.368,
+    "shadow_rmax_p999": 0.412,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-boy-studio-still-bedding-6.webp"
+  },
+  "R-modern-country-boy-studio-still-bedspread-2": {
+   "card_id": "bedspread-cj-six-layer-gauze-quilt",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-boy-studio-still-bedspread-2.png",
+   "raw_sha256": "19246f52dbc0a42c171b0d8f1c8a84cb4b350ac577bc1962b92180122da767bd",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -5.62,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -2.08,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.368,
+    "shadow_rmax_p999": 0.411,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-boy-studio-still-bedspread-2.webp"
+  },
+  "R-modern-country-boy-studio-still-bedspread-8": {
+   "card_id": "bedspread-aliexpress-muslin-6-layer-yellow-150x200-556353",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-boy-studio-still-bedspread-8.png",
+   "raw_sha256": "cd0dfba942fb85f0771fa3d0eaa4daa70542e77cf819757e359f4105005bee38",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -4.19,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.369,
+    "shadow_rmax_p999": 0.415,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-boy-studio-still-bedspread-8.webp"
+  },
+  "R-modern-country-boy-studio-still-desk-organizer-1": {
+   "card_id": "desk-organizer-aliexpress-hand-woven-straw-cord-pen-cup",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-boy-studio-still-desk-organizer-1.png",
+   "raw_sha256": "778c9cb066bccce83bf23831a3ba1330d159efacb1487495724c1e9d327357e6",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -4.3,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -3.16,
+      "dL_p99": -0.35
+     }
+    },
+    "product_rmax": 0.444,
+    "shadow_rmax_p999": 0.463,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-boy-studio-still-desk-organizer-1.webp"
+  },
+  "R-modern-country-boy-studio-still-toy-cars-1": {
+   "card_id": "toy-cars-aliexpress-4pc-wooden-baby-car-754833",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-boy-studio-still-toy-cars-1.png",
+   "raw_sha256": "3eee1ce268b45e77e7720dc4fb0ee5f83739b8b56d383502ce282b4774744868",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.32
+     },
+     "left": {
+      "dL_p50": -2.11,
+      "dL_p99": -0.35
+     },
+     "right": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -2.11,
+      "dL_p99": -0.35
+     }
+    },
+    "product_rmax": 0.401,
+    "shadow_rmax_p999": 0.446,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-boy-studio-still-toy-cars-1.webp"
+  },
+  "R-modern-country-girl-studio-still-bedding-1": {
+   "card_id": "bedding-cj-cream-ruffle-rosebud-set",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-girl-studio-still-bedding-1.png",
+   "raw_sha256": "2f2977eb168d3582ca3529bb75b7ebad516bad8633b2dcb7d5c6ca88d12f5380",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.81,
+      "dL_p99": 0.0
+     },
+     "down": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.388,
+    "shadow_rmax_p999": 0.43,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-girl-studio-still-bedding-1.webp"
+  },
+  "R-modern-country-girl-studio-still-doll-1": {
+   "card_id": "doll-aliexpress-linen-bunny-doll-063285",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-girl-studio-still-doll-1.png",
+   "raw_sha256": "86a424275327394d130226e820bbce3aa0a8747d7b74f430f2e9d668873057ab",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.83,
+      "dL_p99": -0.35
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.11,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.376,
+    "shadow_rmax_p999": 0.41,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-girl-studio-still-doll-1.webp"
+  },
+  "R-modern-country-girl-studio-still-doll-2": {
+   "card_id": "doll-aliexpress-cotton-filled-waldorf-doll-512465",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-girl-studio-still-doll-2.png",
+   "raw_sha256": "7622e9a0a3f51fadedaa2b3bdb72eab5dc659a7b07df24f58a031737e42f0cd7",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.0
+     },
+     "down": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.43
+     }
+    },
+    "product_rmax": 0.434,
+    "shadow_rmax_p999": 0.473,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-girl-studio-still-doll-2.webp"
+  },
+  "R-modern-country-master-studio-still-bedding-4": {
+   "card_id": "bedding-cj-cream-ruffle-rosebud-set",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-girl-studio-still-bedding-1.png",
+   "raw_sha256": "2f2977eb168d3582ca3529bb75b7ebad516bad8633b2dcb7d5c6ca88d12f5380",
+   "retake_id": "R-modern-country-girl-studio-still-bedding-1",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.81,
+      "dL_p99": 0.0
+     },
+     "down": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.388,
+    "shadow_rmax_p999": 0.43,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-girl-studio-still-bedding-1.webp"
+  },
+  "R-modern-country-master-studio-still-bedside-sconces-2": {
+   "card_id": "bedside-sconces-aliexpress-ceramic-drum-brass-pair-543696",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-master-studio-still-bedside-sconces-2.png",
+   "raw_sha256": "43881ad4c1e3559515fd380d6e26c39703aa9cc67df49c98034552083e80f85e",
+   "ok": false,
+   "why": "eye x1-x2 (frontend-dev, MOCK38): backdrop: the wall shadow ends in a hard rectangular block round the pair",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": -5.96,
+      "dL_p99": 0.35
+     },
+     "right": {
+      "dL_p50": -0.37,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -4.55,
+      "dL_p99": -1.05
+     }
+    },
+    "product_rmax": 0.436,
+    "shadow_rmax_p999": 0.46,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-modern-country-master-studio-still-bench-throw-2": {
+   "card_id": "bench-throw-aliexpress-muslin-6-layer-sage-green-130x150-556353",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-master-studio-still-bench-throw-2.png",
+   "raw_sha256": "d73adc4440571064cfb667c0630d80980e8c068955278a384055ca8e731bb821",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.362,
+    "shadow_rmax_p999": 0.37,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-modern-country-master-studio-still-bench-throw-2.webp"
+  },
+  "R-modern-country-master-studio-still-nightstand-vase-2": {
+   "card_id": "nightstand-vase-cj-white-milk-jug-28",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-master-studio-still-nightstand-vase-2.png",
+   "raw_sha256": "b1a918082140217f5e74beb54996b815eb7fdfbb5b6a930a264f9638b77a1b17",
+   "ok": false,
+   "why": "eye x1-x2 (frontend-dev, MOCK38): product torn: the code matte lost the lit side of the white pitcher (a backdrop-coloured bite down its front)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.37,
+      "dL_p99": 0.68
+     },
+     "right": {
+      "dL_p50": -2.44,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -2.46,
+      "dL_p99": 0.32
+     }
+    },
+    "product_rmax": 0.425,
+    "shadow_rmax_p999": 0.434,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-modern-country-work-studio-still-desk-vase-3": {
+   "card_id": "desk-vase-cj-white-milk-jug-28",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-work-studio-still-desk-vase-3.png",
+   "raw_sha256": "cb7e5cc79ca176eadba4f83e93ac82bfc954515a441d0ef7ea41dde04e25ce46",
+   "ok": false,
+   "why": "eye x1-x2 (frontend-dev, MOCK38): product torn: the code matte lost the lit side of the white pitcher (a backdrop-coloured bite down its front)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "right": {
+      "dL_p50": -1.83,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -2.81,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.439,
+    "shadow_rmax_p999": 0.438,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-nordic-bath-studio-still-shower-curtain-2": {
+   "card_id": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-bath-studio-still-shower-curtain-2.png",
+   "raw_sha256": "fc8251f54381d74eaec5df6fa8f5005586fdd1a6bc18aa951c5d0f5c57349c60",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.363,
+    "shadow_rmax_p999": 0.368,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-bath-studio-still-shower-curtain-2.webp"
+  },
+  "R-nordic-bath-studio-still-shower-curtain-3": {
+   "card_id": "shower-curtain-aliexpress-cotton-linen-look-panel-200x250",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-bath-studio-still-shower-curtain-3.png",
+   "raw_sha256": "aae6242ccbc9137baa8ae6efcfeaf2c801ec4b7f725cb78fb6bdaed4efea02f0",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -7.74,
+      "dL_p99": -0.78
+     },
+     "down": {
+      "dL_p50": -1.48,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.398,
+    "shadow_rmax_p999": 0.445,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-bath-studio-still-shower-curtain-3.webp"
+  },
+  "R-nordic-bath-studio-still-shower-curtain-4": {
+   "card_id": "shower-curtain-aliexpress-linen-look-beige-180x200-363262",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-bath-studio-still-shower-curtain-4.png",
+   "raw_sha256": "8d3a79e5eb2fb6ee58557e9da49552ad01cd04449a0c1bec3402dda152847f7f",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.83,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.365,
+    "shadow_rmax_p999": 0.368,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-bath-studio-still-shower-curtain-4.webp"
+  },
+  "R-nordic-bath-studio-still-shower-curtain-5": {
+   "card_id": "shower-curtain-aliexpress-linen-look-light-grey-180x200-363260",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-bath-studio-still-shower-curtain-5.png",
+   "raw_sha256": "2933bb54a55b98e82bbf6b40836e81335d43b0778d845407be17183f49ed47e9",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -7.46,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -1.13,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.388,
+    "shadow_rmax_p999": 0.421,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-bath-studio-still-shower-curtain-5.webp"
+  },
+  "R-nordic-bath-studio-still-shower-curtain-6": {
+   "card_id": "shower-curtain-aliexpress-linen-look-white-180x200-363254",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-bath-studio-still-shower-curtain-6.png",
+   "raw_sha256": "7b80a5069af732181e18218b406be7af5f807e86d8de1e54e375d90236c325ab",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -6.32,
+      "dL_p99": -0.7
+     },
+     "down": {
+      "dL_p50": -1.83,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.381,
+    "shadow_rmax_p999": 0.419,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-bath-studio-still-shower-curtain-6.webp"
+  },
+  "R-nordic-bath-studio-still-toilet-brush-1": {
+   "card_id": "toilet-brush-aliexpress-matte-black-steel-cylinder-245996",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-bath-studio-still-toilet-brush-1.png",
+   "raw_sha256": "98cfd89ab98098df5b95bdaffa0a0c13d7b91709a9525ff42999f46aac3d4735",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -2.11,
+      "dL_p99": -0.35
+     },
+     "left": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -2.81,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.378,
+    "shadow_rmax_p999": 0.413,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-bath-studio-still-toilet-brush-1.webp"
+  },
+  "R-nordic-bath-studio-still-towel-ring-3": {
+   "card_id": "towel-ring-aliexpress-minimalist-oval-towel-ring-663845",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-bath-studio-still-towel-ring-3.png",
+   "raw_sha256": "c89ea419ccb1c48c305206dc12b8c644a1425fe1f775152fba570c88f26b2452",
+   "ok": false,
+   "why": "shadow r 0.494",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": -3.59,
+      "dL_p99": -0.78
+     },
+     "right": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -5.26,
+      "dL_p99": -0.7
+     }
+    },
+    "product_rmax": 0.449,
+    "shadow_rmax_p999": 0.494,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-nordic-bath-studio-still-vanity-vase-3": {
+   "card_id": "vanity-vase-aliexpress-white-ceramic-mini-vase-529337",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-bath-studio-still-vanity-vase-3.png",
+   "raw_sha256": "c0c421dfe56c93be28c5e0dc1b356649cc0b33c1eef6f2341177703a7cd97834",
+   "ok": false,
+   "why": "eye x1-x2 (frontend-dev, MOCK38): product torn: the code matte lost the lit left side of the white vase",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": -0.37,
+      "dL_p99": 0.68
+     },
+     "right": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -2.46,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.412,
+    "shadow_rmax_p999": 0.463,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-nordic-boy-studio-still-bedding-4": {
+   "card_id": "bedding-aliexpress-washed-cotton-duvet-bai-150x200-553306",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-boy-studio-still-bedding-4.png",
+   "raw_sha256": "750b9bab404e279757227d78199a5228d148d973fa9ebe7ffc5917ccf3f0abd5",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -6.67,
+      "dL_p99": -1.05
+     },
+     "down": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.369,
+    "shadow_rmax_p999": 0.412,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-boy-studio-still-bedding-4.webp"
+  },
+  "R-nordic-boy-studio-still-bedding-5": {
+   "card_id": "bedding-aliexpress-washed-cotton-duvet-hui-150x200-553306",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-boy-studio-still-bedding-5.png",
+   "raw_sha256": "e4a9ccc8b5a01fb8d03374ebc28388192e08d10b308292c32a7a93a27090dcf2",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -9.25,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": -0.02
+     }
+    },
+    "product_rmax": 0.38,
+    "shadow_rmax_p999": 0.414,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-boy-studio-still-bedding-5.webp"
+  },
+  "R-nordic-boy-studio-still-bedding-6": {
+   "card_id": "bedding-aliexpress-washed-cotton-duvet-lan-150x200-553306",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-boy-studio-still-bedding-6.png",
+   "raw_sha256": "697557d5f5b6635007e3c34f225add99227cd1a8bf5c155e94aac5504a12eff8",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.27,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -5.26,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -2.08,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.373,
+    "shadow_rmax_p999": 0.411,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-boy-studio-still-bedding-6.webp"
+  },
+  "R-nordic-boy-studio-still-bedspread-3": {
+   "card_id": "bedspread-aliexpress-muslin-6-layer-light-gray-150x200-556353",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-boy-studio-still-bedspread-3.png",
+   "raw_sha256": "ec5b009b9e51d2e17463b0568b156885cab7677cd98cd37e1b492a2babd01002",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.27,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.364,
+    "shadow_rmax_p999": 0.369,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-boy-studio-still-bedspread-3.webp"
+  },
+  "R-nordic-boy-studio-still-bookshelf-2": {
+   "card_id": "bookshelf-aliexpress-pine-book-ledge-dowel-rail-50-pair-689823",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-boy-studio-still-bookshelf-2.png",
+   "raw_sha256": "01a9cc8e4d9e36fb1ef0f55397a5586fa22b6cce5d71d40639846477a0566023",
+   "ok": false,
+   "why": "shadow r 0.498",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -10.69,
+      "dL_p99": 0.0
+     },
+     "right": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "down": {
+      "dL_p50": -7.46,
+      "dL_p99": -0.8
+     }
+    },
+    "product_rmax": 0.455,
+    "shadow_rmax_p999": 0.498,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-nordic-boy-studio-still-desk-organizer-1": {
+   "card_id": "pen-cup-cj-walnut-beech-square-pen-cup-8x11",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-boy-studio-still-desk-organizer-1.png",
+   "raw_sha256": "81eedec09142ea2730759abc84af67afaacd0a710c621c352dd74dc987ba2dea",
+   "ok": false,
+   "why": "shadow r 0.489",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -1.75,
+      "dL_p99": -0.35
+     },
+     "right": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -1.48,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.44,
+    "shadow_rmax_p999": 0.489,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-nordic-boy-studio-still-wall-sconce-3": {
+   "card_id": "wall-sconce-aliexpress-led-wall-lamp-wood-262208",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-work-studio-still-wall-sconce-3.png",
+   "raw_sha256": "f49a52e96b86fb8d142f7e366f5ae83aa832c87b1265965f651239b79a08fc52",
+   "retake_id": "R-nordic-work-studio-still-wall-sconce-3",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "right": {
+      "dL_p50": -4.55,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -2.46,
+      "dL_p99": -0.7
+     }
+    },
+    "product_rmax": 0.408,
+    "shadow_rmax_p999": 0.441,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-work-studio-still-wall-sconce-3.webp"
+  },
+  "R-nordic-girl-studio-still-bedspread-2": {
+   "card_id": "bedspread-cj-six-layer-gauze-quilt",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-girl-studio-still-bedspread-2.png",
+   "raw_sha256": "26c23f07911720367c27e148e3958b336ff4a89911948992fe0f8402b302f50c",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.94,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.373,
+    "shadow_rmax_p999": 0.42,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-girl-studio-still-bedspread-2.webp"
+  },
+  "R-nordic-master-studio-still-bedding-6": {
+   "card_id": "bedding-aliexpress-washed-cotton-duvet-bai-150x200-553306",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-boy-studio-still-bedding-4.png",
+   "raw_sha256": "750b9bab404e279757227d78199a5228d148d973fa9ebe7ffc5917ccf3f0abd5",
+   "retake_id": "R-nordic-boy-studio-still-bedding-4",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -6.67,
+      "dL_p99": -1.05
+     },
+     "down": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.369,
+    "shadow_rmax_p999": 0.412,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-boy-studio-still-bedding-4.webp"
+  },
+  "R-nordic-master-studio-still-bedding-7": {
+   "card_id": "bedding-aliexpress-washed-cotton-duvet-hui-150x200-553306",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-boy-studio-still-bedding-5.png",
+   "raw_sha256": "e4a9ccc8b5a01fb8d03374ebc28388192e08d10b308292c32a7a93a27090dcf2",
+   "retake_id": "R-nordic-boy-studio-still-bedding-5",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -9.25,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": -0.02
+     }
+    },
+    "product_rmax": 0.38,
+    "shadow_rmax_p999": 0.414,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-boy-studio-still-bedding-5.webp"
+  },
+  "R-nordic-master-studio-still-bedding-8": {
+   "card_id": "bedding-aliexpress-washed-cotton-duvet-lan-150x200-553306",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-boy-studio-still-bedding-6.png",
+   "raw_sha256": "697557d5f5b6635007e3c34f225add99227cd1a8bf5c155e94aac5504a12eff8",
+   "retake_id": "R-nordic-boy-studio-still-bedding-6",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.27,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -5.26,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -2.08,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.373,
+    "shadow_rmax_p999": 0.411,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-boy-studio-still-bedding-6.webp"
+  },
+  "R-nordic-master-studio-still-throw-6": {
+   "card_id": "throw-aliexpress-muslin-6-layer-beige-200x230-556353",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-master-studio-still-throw-6.png",
+   "raw_sha256": "2648ef279a410ad008317406ab4f6c2938e39e7707198b2b62d20d6669bcb1a2",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.363,
+    "shadow_rmax_p999": 0.37,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-master-studio-still-throw-6.webp"
+  },
+  "R-nordic-work-studio-still-basket-1": {
+   "card_id": "basket-cj-jute-cotton-rope-cylinder-30-work",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-work-studio-still-basket-1.png",
+   "raw_sha256": "5ba51f11db828b2ed396b96c1de7a545c5b261b6ac107b1ef18fa9a7e32e297a",
+   "ok": false,
+   "why": "product r 0.467; shadow r 0.511",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.78,
+      "dL_p99": 0.43
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -4.65,
+      "dL_p99": -1.4
+     },
+     "down": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.7
+     }
+    },
+    "product_rmax": 0.467,
+    "shadow_rmax_p999": 0.511,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "R-nordic-work-studio-still-desk-lamp-1": {
+   "card_id": "desk-lamp-aliexpress-solid-wood-table-lamp-045552",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-work-studio-still-desk-lamp-1.png",
+   "raw_sha256": "13d8b922b6484eb10b7f2e3e96fe6f31a8554edfc719533014a8497463b11699",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "right": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.0
+     },
+     "down": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.39,
+    "shadow_rmax_p999": 0.433,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-work-studio-still-desk-lamp-1.webp"
+  },
+  "R-nordic-work-studio-still-desk-tray-1": {
+   "card_id": "desk-tray-cj-travertine-organic-tray-24",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-work-studio-still-desk-tray-1.png",
+   "raw_sha256": "7e5036299267bc4d13f119f2e0ffb0a8757c392535ff3891c6206df31743304e",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -4.19,
+      "dL_p99": -0.7
+     },
+     "down": {
+      "dL_p50": -2.46,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.363,
+    "shadow_rmax_p999": 0.406,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-work-studio-still-desk-tray-1.webp"
+  },
+  "R-nordic-work-studio-still-wall-sconce-3": {
+   "card_id": "wall-sconce-aliexpress-led-wall-lamp-wood-262208",
+   "qa": "pass",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-nordic-work-studio-still-wall-sconce-3.png",
+   "raw_sha256": "f49a52e96b86fb8d142f7e366f5ae83aa832c87b1265965f651239b79a08fc52",
+   "ok": true,
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "right": {
+      "dL_p50": -4.55,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -2.46,
+      "dL_p99": -0.7
+     }
+    },
+    "product_rmax": 0.408,
+    "shadow_rmax_p999": 0.441,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   "webp": "R-nordic-work-studio-still-wall-sconce-3.webp"
+  }
+ }
+}
