@@ -1,7 +1,7 @@
 {
  "id": "render-ledger-fb101",
  "created": "2026-12-17T19:01:41+00:00",
- "spent_usd": 54.6369,
+ "spent_usd": 57.3369,
  "jobs": {
   "R-boho-master-studio-still-curtains-1": {
    "state": "gate-fail",
@@ -830,25 +830,58 @@
   "R-nordic-girl-studio-still-toys-1": {
    "state": "gate-fail",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.0675,
-   "attempts": 1,
-   "started": "2026-12-17T19:13:37+00:00",
+   "cost_usd": 0.135,
+   "attempts": 2,
+   "started": "2026-12-19T01:48:32+00:00",
    "inputs": [],
-   "prompt_sha": "8f4e18330696a38e",
-   "updated": "2026-12-17T19:13:44+00:00",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb101/stills/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285.png",
+   "prompt_sha": "b2883cb63b275a40",
+   "updated": "2026-12-19T01:48:40+00:00",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-girl-studio-still-toys-1.png",
    "gates": {
     "decode_aspect": "pass",
-    "dE00_vs_card": "fail (8.00; exposure not matched: check2.py decides)",
-    "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)",
+    "dE00_vs_card": "fail (5.29; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)",
     "deferred": [
      "shadow side (check2.py halo_by_side)",
      "spec 2.1 (check2.py)",
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-17T19:13:44+00:00",
-   "response_id": "v1_ChdZalFrYTl5UEFaWFUtc0FQdnFIaTZBcxIXWWpRa2E5eVBBWlhVLXNBUHZxSGk2QXM"
+   "finished": "2026-12-19T01:48:40+00:00",
+   "response_id": "v1_ChdjT0lsYTRiR0VfeWJfdU1QNHFlYTZBaxIXY09JbGE0YkdFX3liX3VNUDRxZWE2QWs",
+   "billed_prior_usd": 0.135,
+   "earlier": [
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/take1/R-nordic-girl-studio-still-toys-1.png",
+     "state": "gate-fail",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "fail (8.00; exposure not matched: check2.py decides)",
+      "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "8f4e18330696a38e",
+     "finished": "2026-12-17T19:13:44+00:00",
+     "cost_usd": 0.0675,
+     "qa_verdict": "borderline",
+     "qa_reasons": [
+      "colour/outfit: a brown bunny in an orange dress; the SKU photo is a cream bunny in a polka-dot dress; confirm the option",
+      "info: dE00 14.01 (exposure-matched) vs SKU photo (gal); eye decided (whole-photo main colour includes props/lighting)",
+      "info: pixcheck no copy (2 inliers max)",
+      "post (studio.py matte + check2 before publish): backdrop dE00 1.52 vs 92/1/7; ring up/left lighter dL 1.29"
+     ],
+     "round": null
+    }
+   ],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "http": null
   },
   "R-nordic-girl-studio-still-bedspread-2": {
    "state": "gate-fail",
@@ -3987,26 +4020,60 @@
   "R-boho-kitchen-studio-still-tableware-set-1": {
    "state": "gate-fail",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.0675,
-   "attempts": 1,
-   "started": "2026-12-17T19:35:00+00:00",
+   "cost_usd": 0.135,
+   "attempts": 2,
+   "started": "2026-12-19T01:48:16+00:00",
    "inputs": [],
-   "prompt_sha": "4b743bf6efc17e01",
-   "updated": "2026-12-17T19:35:06+00:00",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb101/stills/tableware-set-cj-swirl-coarse-pottery-set-23.png",
+   "prompt_sha": "7f095f22ed3290ae",
+   "updated": "2026-12-19T01:48:24+00:00",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-boho-kitchen-studio-still-tableware-set-1.png",
    "gates": {
     "decode_aspect": "pass",
-    "dE00_vs_card": "fail (29.31; exposure not matched: check2.py decides)",
-    "ratio_vs_card": "check (3/4 view) (+85.5%)",
-    "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)",
+    "dE00_vs_card": "fail (11.92; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+83.3%)",
+    "pixcheck": "pass (no copy)",
     "deferred": [
      "shadow side (check2.py halo_by_side)",
      "spec 2.1 (check2.py)",
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-17T19:35:06+00:00",
-   "response_id": "v1_ChdaRGtrYThmdEtNMjE5TW9QOGFUcnlRSRIXWkRra2E4ZnRLTTIxOU1vUDhhVHJ5UUk"
+   "finished": "2026-12-19T01:48:24+00:00",
+   "response_id": "v1_ChdZZUlsYTRlYUJvV2JfdU1QeHF6SG1RVRIXWWVJbGE0ZWFCb1diX3VNUHhxekhtUVU",
+   "billed_prior_usd": 0.135,
+   "earlier": [
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/take1/R-boho-kitchen-studio-still-tableware-set-1.png",
+     "state": "gate-fail",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "fail (29.31; exposure not matched: check2.py decides)",
+      "ratio_vs_card": "check (3/4 view) (+85.5%)",
+      "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "4b743bf6efc17e01",
+     "finished": "2026-12-17T19:35:06+00:00",
+     "cost_usd": 0.0675,
+     "qa_verdict": "borderline",
+     "qa_reasons": [
+      "colour: mostly brown pieces vs the SKU's cream centre with a brown swirl (dE00 14); colourfix or retake",
+      "info: dE00 14.21 (exposure-matched) vs SKU photo (sku); eye decided (whole-photo main colour includes props/lighting)",
+      "info: pixcheck no copy (5 inliers max)",
+      "post (studio.py matte + check2 before publish): backdrop dE00 2.84 vs 92/1/7; ring up/left lighter dL 2.08"
+     ],
+     "round": null
+    }
+   ],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "tableware-set-cj-swirl-coarse-pottery-set-23",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "http": null
   },
   "R-boho-kitchen-studio-still-paper-towel-holder-1": {
    "state": "generated",
@@ -8544,26 +8611,57 @@
   "R-nordic-bath-studio-still-soap-dispenser-3": {
    "state": "generated",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.068,
-   "attempts": 1,
-   "started": "2026-12-17T21:19:12+00:00",
+   "cost_usd": 0.1355,
+   "attempts": 2,
+   "started": "2026-12-19T01:41:38+00:00",
    "inputs": [],
-   "prompt_sha": "7b9c572856dbdba5",
-   "updated": "2026-12-17T21:19:19+00:00",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb101/stills/soap-dispenser-aliexpress-beige-travertine-bathroom-accessorie-528496.png",
+   "prompt_sha": "5e4c987709420480",
+   "updated": "2026-12-19T01:41:46+00:00",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-bath-studio-still-soap-dispenser-3.png",
    "gates": {
     "decode_aspect": "pass",
-    "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)",
+    "dE00_vs_card": "fix-in-code (4.47; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)",
     "deferred": [
      "shadow side (check2.py halo_by_side)",
      "spec 2.1 (check2.py)",
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-17T21:19:19+00:00",
+   "finished": "2026-12-19T01:41:46+00:00",
    "http": null,
-   "billed_prior_usd": 0.068,
-   "response_id": "v1_ChcwRkVrYTUycUVOVFBfdU1QcXBLS3lROBIXMEZFa2E1MnFFTlRQX3VNUHFwS0t5UTg"
+   "billed_prior_usd": 0.1355,
+   "response_id": "v1_ChcwdUFsYTc3c0o1WFYtc0FQMjk3aThBcxIXMHVBbGE3N3NKNVhWLXNBUDI5N2k4QXM",
+   "earlier": [
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/take1/R-nordic-bath-studio-still-soap-dispenser-3.png",
+     "state": "generated",
+     "gates": {
+      "decode_aspect": "pass",
+      "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "7b9c572856dbdba5",
+     "finished": "2026-12-17T21:19:19+00:00",
+     "cost_usd": 0.068,
+     "qa_verdict": "borderline",
+     "qa_reasons": [
+      "unit: the still shows the 4-piece travertine set on a tray; the slot is soap-dispenser; confirm what the SKU includes",
+      "info: dE00 9.14 (exposure-matched) vs SKU photo (sku); eye decided (whole-photo main colour includes props/lighting)",
+      "info: pixcheck no copy (3 inliers max)",
+      "post (studio.py matte + check2 before publish): backdrop dE00 1.61 vs 92/1/7; ring up/left lighter dL 1.46"
+     ],
+     "round": null
+    }
+   ],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "soap-dispenser-aliexpress-beige-travertine-bathroom-accessorie-528496",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)"
   },
   "R-modern-country-master-studio-still-throw-4": {
    "state": "gate-fail",
@@ -18152,6 +18250,1155 @@
    "finished": "2026-12-19T01:35:34+00:00",
    "http": null,
    "response_id": "v1_ChdYdDhsYTdDaEZKYkEtOFlQbUlqeGtRNBIXWHQ4bGE3Q2hGSmJBLThZUG1JanhrUTQ"
+  },
+  "R-nordic-dining-studio-still-dining-pendant-2": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "dining-pendant-cj-black-ring-cloth-lantern-50",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:41:00+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:40:53+00:00",
+   "inputs": [],
+   "prompt_sha": "6c00fed20be384f7",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-dining-studio-still-dining-pendant-2.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.72; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+71.8%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:41:00+00:00",
+   "http": null,
+   "response_id": "v1_ChdwZUFsYTR2ZEQ0bWNfdU1QaTV5czBRWRIXcGVBbGE0dmRENG1jX3VNUGk1eXMwUVk"
+  },
+  "R-warm-modern-bath-studio-still-toothbrush-cup-2": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "toothbrush-cup-cj-travertine-look-cup-milktea",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:41:16+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:41:07+00:00",
+   "inputs": [],
+   "prompt_sha": "9dd9832deca84e85",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-warm-modern-bath-studio-still-toothbrush-cup-2.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (13.38; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:41:16+00:00",
+   "http": null,
+   "response_id": "v1_ChdzLUFsYTZtRVBmNjgzOUlQNklPRGdRRRIXcy1BbGE2bUVQZjY4MzlJUDZJT0RnUUU"
+  },
+  "R-warm-modern-bath-studio-still-vanity-sconces-3": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "vanity-sconces-aliexpress-walnut-color-yellow-travertine-332886",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:41:31+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:41:23+00:00",
+   "inputs": [],
+   "prompt_sha": "cb900450a757bb4c",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-warm-modern-bath-studio-still-vanity-sconces-3.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (10.13; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-74.1%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:41:31+00:00",
+   "http": null,
+   "response_id": "v1_Chd4T0FsYTlYQkFlZjBqckVQNTZpODBBYxIXeE9BbGE5WEJBZWYwanJFUDU2aTgwQWM"
+  },
+  "R-boho-hall-studio-still-ceiling-light-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "ceiling-lights-aliexpress-retro-led-bamboo-woven-086617",
+   "option": {
+    "unit": "one unit"
+   },
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:42:03+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:41:54+00:00",
+   "inputs": [],
+   "prompt_sha": "35babe6e657f9b8e",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-boho-hall-studio-still-ceiling-light-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (10.99; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:42:03+00:00",
+   "http": null,
+   "response_id": "v1_Chc0dUFsYTYzVElyQ1QzOUlQek5TX3FBNBIXNHVBbGE2M1RJckNUMzlJUHpOU19xQTQ"
+  },
+  "R-boho-hall-studio-still-gallery-stool-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "gallery-stool-cj-cane-seat-round-stool-32x45",
+   "option": {
+    "color": "Walnut Color"
+   },
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:42:18+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:42:11+00:00",
+   "inputs": [],
+   "prompt_sha": "a57505f43fafa74d",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-boho-hall-studio-still-gallery-stool-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (14.12; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-48.4%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:42:18+00:00",
+   "http": null,
+   "response_id": "v1_ChY4LUFsYV9qMUlyN2lfdU1QaGI2VENBEhY4LUFsYV9qMUlyN2lfdU1QaGI2VENB"
+  },
+  "R-boho-hall-studio-still-hanging-planter-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "hanging-planter-aliexpress-leather-sling-planter-pair-brown-580237",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:42:33+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:42:26+00:00",
+   "inputs": [],
+   "prompt_sha": "bf6d8b1df909273b",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-boho-hall-studio-still-hanging-planter-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (21.27; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:42:33+00:00",
+   "http": null,
+   "response_id": "v1_ChdBdUVsYV9pTUVNM2Ytc0FQLW8yWHFRaxIXQXVFbGFfaU1FTTNmLXNBUC1vMlhxUWs"
+  },
+  "R-boho-hall-studio-still-wall-hooks-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "wall-hooks-cj-walnut-block-peg-set-of-4",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:42:49+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:42:41+00:00",
+   "inputs": [],
+   "prompt_sha": "20b155f7e626e5b3",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-boho-hall-studio-still-wall-hooks-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.37; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-77.1%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:42:49+00:00",
+   "http": null,
+   "response_id": "v1_ChdFZUVsYTZubkhOcWVfdU1QNm8tbXlRYxIXRWVFbGE2bm5ITnFlX3VNUDZvLW15UWM"
+  },
+  "R-boho-master-studio-still-framed-art-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "wall-decor-aliexpress-woven-seagrass-leaf-662874",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:43:07+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:42:56+00:00",
+   "inputs": [],
+   "prompt_sha": "894880b45e0bf4cb",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-boho-master-studio-still-framed-art-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (16.85; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-34.0%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:43:07+00:00",
+   "http": null,
+   "response_id": "v1_ChdJT0VsYTVqeE5hckFzT0lQbE1UV3lRMBIXSU9FbGE1anhOYXJBc09JUGxNVFd5UTA"
+  },
+  "R-japandi-hall-studio-still-key-tray-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "key-tray-aliexpress-oval-metal-tray-693779",
+   "option": {
+    "color": "matte black"
+   },
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:43:23+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:43:15+00:00",
+   "inputs": [],
+   "prompt_sha": "58091fcd989c4723",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-japandi-hall-studio-still-key-tray-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (8.20; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+1380.0%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:43:23+00:00",
+   "http": null,
+   "response_id": "v1_ChdNLUVsYTZxZUlvYVMzOUlQMXA3TTRBSRIXTS1FbGE2cWVJb2FTMzlJUDFwN000QUk"
+  },
+  "R-japandi-hall-studio-still-table-lamp-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "table-lamp-aliexpress-wabi-sabi-retro-ceramic-533166",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:43:38+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:43:30+00:00",
+   "inputs": [],
+   "prompt_sha": "0faab2512771fb54",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-japandi-hall-studio-still-table-lamp-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (48.60; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:43:38+00:00",
+   "http": null,
+   "response_id": "v1_ChdRLUVsYTRyZ0FaeWJfdU1Qcl82Um9BURIXUS1FbGE0cmdBWnliX3VNUHJfNlJvQVE"
+  },
+  "R-japandi-hall-studio-still-umbrella-stand-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "umbrella-stand-cj-solid-wood-umbrella-bucket-hex-19x49",
+   "option": {
+    "shape": "square",
+    "color": "walnut"
+   },
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:43:55+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:43:45+00:00",
+   "inputs": [],
+   "prompt_sha": "1b1a99ee727ba181",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-japandi-hall-studio-still-umbrella-stand-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (18.44; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-61.1%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:43:55+00:00",
+   "http": null,
+   "response_id": "v1_ChdVdUVsYV9USUJ1NjczOUlQNVBTZ3dRTRIXVXVFbGFfVElCdTY3MzlJUDVQU2d3UU0"
+  },
+  "R-modern-country-hall-studio-still-ceiling-lights-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "ceiling-lights-aliexpress-scalloped-pleated-shade-26-pair",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:44:11+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:44:02+00:00",
+   "inputs": [],
+   "prompt_sha": "e55f0b03a6a60c02",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-modern-country-hall-studio-still-ceiling-lights-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (6.70; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+40.5%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:44:11+00:00",
+   "http": null,
+   "response_id": "v1_ChdZdUVsYTdieUtvbWNfdU1QaTV5czBRWRIXWXVFbGE3YnlLb21jX3VNUGk1eXMwUVk"
+  },
+  "R-modern-country-hall-studio-still-gallery-stool-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "gallery-stool-cj-cane-seat-round-stool-32x45",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:44:26+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:44:19+00:00",
+   "inputs": [],
+   "prompt_sha": "8408bdeec1e0927f",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-modern-country-hall-studio-still-gallery-stool-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (7.66; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "pass (-2.9%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:44:26+00:00",
+   "http": null,
+   "response_id": "v1_ChdjLUVsYTVMN0VzMmRfdU1QbjZ1R2lBWRIXYy1FbGE1TDdFczJkX3VNUG42dUdpQVk"
+  },
+  "R-modern-country-hall-studio-still-table-lamp-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "table-lamp-aliexpress-solid-wood-table-lamp-045552",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:44:42+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:44:34+00:00",
+   "inputs": [],
+   "prompt_sha": "0196f5e9b34a3288",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-modern-country-hall-studio-still-table-lamp-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (13.54; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:44:42+00:00",
+   "http": null,
+   "response_id": "v1_ChdndUVsYTZieUtKek5qTWNQdGFXRS1BNBIXZ3VFbGE2YnlLSnpOak1jUHRhV0UtQTQ"
+  },
+  "R-modern-country-master-studio-still-floor-lamp-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "floor-lamp-aliexpress-pleated-walnut-37x158-062736",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:44:57+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:44:50+00:00",
+   "inputs": [],
+   "prompt_sha": "b2011e76e6ed730d",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-modern-country-master-studio-still-floor-lamp-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.49; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-76.6%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:44:57+00:00",
+   "http": null,
+   "response_id": "v1_ChZrdUVsYV9uMUdJLTgzOUlQMWQyU1FREhZrdUVsYV9uMUdJLTgzOUlQMWQyU1FR"
+  },
+  "R-modern-country-master-studio-still-trinket-dish-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "trinket-dish-cj-cream-petal-dish-9",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:45:13+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:45:05+00:00",
+   "inputs": [],
+   "prompt_sha": "39ab18de3b281ef6",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-modern-country-master-studio-still-trinket-dish-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (15.79; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:45:13+00:00",
+   "http": null,
+   "response_id": "v1_ChdvZUVsYTlqSUxjM2Ytc0FQM1BQcTZRMBIXb2VFbGE5aklMYzNmLXNBUDNQUHE2UTA"
+  },
+  "R-nordic-hall-studio-still-basket-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "basket-cj-jute-cotton-rope-cylinder-30-hall",
+   "option": {
+    "color": "cream"
+   },
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:45:31+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:45:21+00:00",
+   "inputs": [],
+   "prompt_sha": "2449bc091a3d1aca",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-hall-studio-still-basket-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (13.61; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+21.9%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:45:31+00:00",
+   "http": null,
+   "response_id": "v1_ChdzZUVsYTdEMEhlNllfdU1QLXRYVjZROBIXc2VFbGE3RDBIZTZZX3VNUC10WFY2UTg"
+  },
+  "R-nordic-hall-studio-still-bench-cushion-1": {
+   "state": "generated",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "bench-cushion-aliexpress-linen-look-box-cushion-110x35x5",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:45:48+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:45:39+00:00",
+   "inputs": [],
+   "prompt_sha": "8ded0166141181c5",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-hall-studio-still-bench-cushion-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (4.45; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+2254.2%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:45:48+00:00",
+   "http": null,
+   "response_id": "v1_Chd3LUVsYTdXcEs0WGNqTWNQM3VhdC1BZxIXdy1FbGE3V3BLNFhjak1jUDN1YXQtQWc"
+  },
+  "R-nordic-hall-studio-still-exterior-wall-light-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "exterior-wall-light-cj-microcement-up-down-wall-lamp-32-white",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:46:04+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:45:56+00:00",
+   "inputs": [],
+   "prompt_sha": "4d949aa5dcb4c946",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-hall-studio-still-exterior-wall-light-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (20.52; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+101.3%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:46:04+00:00",
+   "http": null,
+   "response_id": "v1_ChcxT0VsYTVyckRkakxfdU1QbU5IOGtBaxIXMU9FbGE1cnJEZGpMX3VNUG1OSDhrQWs"
+  },
+  "R-nordic-hall-studio-still-key-tray-1": {
+   "state": "generated",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:46:19+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:46:12+00:00",
+   "inputs": [],
+   "prompt_sha": "71a4672293e42c1e",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-hall-studio-still-key-tray-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (2.10; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+1320.8%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:46:19+00:00",
+   "http": null,
+   "response_id": "v1_Chc1T0VsYTUzU0dhckFzT0lQbE1UV3lRMBIXNU9FbGE1M1NHYXJBc09JUGxNVFd5UTA"
+  },
+  "R-nordic-hall-studio-still-storage-boxes-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "storage-boxes-cj-cotton-rope-lidded-basket-46x36-white",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:46:34+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:46:26+00:00",
+   "inputs": [],
+   "prompt_sha": "2bf9a76d46e4b1bb",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-hall-studio-still-storage-boxes-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (8.72; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+53.6%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:46:34+00:00",
+   "http": null,
+   "response_id": "v1_Chc4dUVsYTdUd09lNzItOFlQMXRHOG9BbxIXOHVFbGE3VHdPZTcyLThZUDF0RzhvQW8"
+  },
+  "R-nordic-hall-studio-still-umbrella-stand-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "umbrella-stand-cj-solid-wood-umbrella-bucket-hex-19x49",
+   "option": {
+    "wood": "paulownia"
+   },
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:46:50+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:46:41+00:00",
+   "inputs": [],
+   "prompt_sha": "8bfbeeef52e7e2e6",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-hall-studio-still-umbrella-stand-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (10.46; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-42.8%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:46:50+00:00",
+   "http": null,
+   "response_id": "v1_ChdBZUlsYTU2X09lWExqTWNQZy1xRmdBaxIXQWVJbGE1Nl9PZVhMak1jUGctcUZnQWs"
+  },
+  "R-nordic-hall-studio-still-wall-hooks-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:47:05+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:46:57+00:00",
+   "inputs": [],
+   "prompt_sha": "178dd4f339786ab0",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-hall-studio-still-wall-hooks-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.35; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:47:05+00:00",
+   "http": null,
+   "response_id": "v1_ChdFZUlsYS16dE03V285TW9QblkyRS1RNBIXRWVJbGEtenRNN1dvOU1vUG5ZMkUtUTQ"
+  },
+  "R-nordic-master-studio-still-basket-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "basket-cj-cotton-rope-white",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:47:21+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:47:12+00:00",
+   "inputs": [],
+   "prompt_sha": "d545c113bcb77f5f",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-master-studio-still-basket-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (15.00; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+13.4%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:47:21+00:00",
+   "http": null,
+   "response_id": "v1_ChZJZUlsYTRVRDZyXzg5UV9FaXMtb0R3EhZJZUlsYTRVRDZyXzg5UV9FaXMtb0R3"
+  },
+  "R-nordic-master-studio-still-bedside-sconces-1": {
+   "state": "generated",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "bedside-sconces-cj-linen-half-drum-black-trim",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:47:36+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:47:28+00:00",
+   "inputs": [],
+   "prompt_sha": "82b349d0fcebb0ce",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-master-studio-still-bedside-sconces-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (1.29; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+19.0%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:47:36+00:00",
+   "http": null,
+   "response_id": "v1_ChdNT0lsYTRQN000Q2JfdU1Qb3NmU3lRbxIXTU9JbGE0UDdNNENiX3VNUG9zZlN5UW8"
+  },
+  "R-nordic-master-studio-still-pendant-1": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "pendant-cj-light-wood-slat-drum-43",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:47:51+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:47:43+00:00",
+   "inputs": [],
+   "prompt_sha": "7e56a3d60dc99e7f",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-master-studio-still-pendant-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (6.58; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+84.0%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:47:51+00:00",
+   "http": null,
+   "response_id": "v1_ChdQLUlsYTZQY01kcWVfdU1QNm8tbXlRYxIXUC1JbGE2UGNNZHFlX3VNUDZvLW15UWM"
+  },
+  "R-nordic-master-studio-still-throw-1": {
+   "state": "generated",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "throw-cj-waffle-blanket-200x230-beige",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:48:09+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:47:58+00:00",
+   "inputs": [],
+   "prompt_sha": "e69974a6d3e77214",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-master-studio-still-throw-1.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (4.66; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:48:09+00:00",
+   "http": null,
+   "response_id": "v1_ChdULUlsYS1xUUJfcjRqckVQOE9TcGlBVRIXVC1JbGEtcVFCX3I0anJFUDhPU3BpQVU"
+  },
+  "R-boho-hall-studio-still-basket-3": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "basket-cj-jute-cotton-rope-cylinder-30-hall",
+   "option": {
+    "color": "jute"
+   },
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:48:57+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:48:47+00:00",
+   "inputs": [],
+   "prompt_sha": "01c204c4c6f9e33e",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-boho-hall-studio-still-basket-3.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.12; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+19.4%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:48:57+00:00",
+   "http": null,
+   "response_id": "v1_ChdmLUlsYThuMk5iYXYtOFlQOU0tam1RTRIXZi1JbGE4bjJOYmF2LThZUDlNLWptUU0"
+  },
+  "R-boho-hall-studio-still-basket-4": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "basket-cj-seagrass-linen-band-basket-large-32",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:49:13+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:49:04+00:00",
+   "inputs": [],
+   "prompt_sha": "bd89bd8ae4bfe82c",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-boho-hall-studio-still-basket-4.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (6.32; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+26.3%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:49:13+00:00",
+   "http": null,
+   "response_id": "v1_ChdrZUlsYTZyR0JaRFZfUFVQcmQ3WjZROBIXa2VJbGE2ckdCWkRWX1BVUHJkN1o2UTg"
+  },
+  "R-boho-hall-studio-still-wall-hooks-2": {
+   "state": "generated",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "wall-hooks-cj-rattan-oval-frame-3-hooks-40",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:49:28+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:49:20+00:00",
+   "inputs": [],
+   "prompt_sha": "08df24991c9d74f6",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-boho-hall-studio-still-wall-hooks-2.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (3.73; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+45.4%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:49:28+00:00",
+   "http": null,
+   "response_id": "v1_ChdvZUlsYTk3WUJMN2Utc0FQcnVIVzZBVRIXb2VJbGE5N1lCTDdlLXNBUHJ1SFc2QVU"
+  },
+  "R-japandi-hall-studio-still-ceiling-light-2": {
+   "state": "generated",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "ceiling-light-cj-waxwood-dome-ash-40",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:49:43+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:49:35+00:00",
+   "inputs": [],
+   "prompt_sha": "0de00a0d37fd4cbf",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-japandi-hall-studio-still-ceiling-light-2.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (3.30; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+53.8%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:49:43+00:00",
+   "http": null,
+   "response_id": "v1_ChdyLUlsYTkyTk5NU01qckVQekpfU3FBVRIXci1JbGE5Mk5OTVNNanJFUHpKX1NxQVU"
+  },
+  "R-japandi-hall-studio-still-table-lamp-2": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "table-lamp-aliexpress-chuban-wabi-sabi-ceramic-392322",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:49:59+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:49:51+00:00",
+   "inputs": [],
+   "prompt_sha": "0d827f8651ad1a19",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-japandi-hall-studio-still-table-lamp-2.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (49.85; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:49:59+00:00",
+   "http": null,
+   "response_id": "v1_Chd2LUlsYTlMSUNPYXVqckVQN3YzVnFBcxIXdi1JbGE5TElDT2F1anJFUDd2M1ZxQXM"
+  },
+  "R-japandi-hall-studio-still-table-lamp-4": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "table-lamp-fb63-aliexpress-chuban-wabi-sabi-ceramic-392322",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:50:15+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:50:06+00:00",
+   "inputs": [],
+   "prompt_sha": "0d827f8651ad1a19",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-japandi-hall-studio-still-table-lamp-4.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (50.31; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:50:15+00:00",
+   "http": null,
+   "response_id": "v1_Chd6LUlsYThieENvZVlfdU1QdDhYYS1RcxIXei1JbGE4YnhDb2VZX3VNUHQ4WGEtUXM"
+  },
+  "R-japandi-hall-studio-still-table-lamp-5": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "table-lamp-fb63-aliexpress-wabi-sabi-retro-ceramic-fabric-533166",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:50:30+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:50:22+00:00",
+   "inputs": [],
+   "prompt_sha": "0faab2512771fb54",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-japandi-hall-studio-still-table-lamp-5.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (47.35; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:50:30+00:00",
+   "http": null,
+   "response_id": "v1_ChczLUlsYTRlX0FlVFRqTWNQNktTd3lRYxIXMy1JbGE0ZV9BZVRUak1jUDZLU3d5UWM"
+  },
+  "R-modern-country-boy-studio-still-bedding-11": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "bedding-cj-seersucker-shell-edge-single-set-150x200-cream-powder",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:50:46+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:50:37+00:00",
+   "inputs": [],
+   "prompt_sha": "13358f5871dba1f8",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-modern-country-boy-studio-still-bedding-11.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (7.37; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:50:46+00:00",
+   "http": null,
+   "response_id": "v1_Chc3dUlsYS15ZEI1TEktc0FQdU1HQThRdxIXN3VJbGEteWRCNUxJLXNBUHVNR0E4UXc"
+  },
+  "R-modern-country-boy-studio-still-bedding-13": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "bedding-cj-seersucker-shell-edge-single-set-150x200-matcha-green",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:51:01+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:50:53+00:00",
+   "inputs": [],
+   "prompt_sha": "1e5d6ffb0dddffe1",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-modern-country-boy-studio-still-bedding-13.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (7.53; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:51:01+00:00",
+   "http": null,
+   "response_id": "v1_ChdfZUlsYS16ZUxKWEJfUFVQLVotdy1BURIXX2VJbGEtemVMSlhCX1BVUC1aLXctQVE"
+  },
+  "R-modern-country-hall-studio-still-bench-cushion-2": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.0675,
+   "earlier": [],
+   "round": "fb123-stills-new-2026-12-19",
+   "card_id": "bench-cushion-aliexpress-double-piping-cushion-110x35x5",
+   "option": null,
+   "note": "FB123 new studio still (no passed still)",
+   "updated": "2026-12-19T01:51:17+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.0675,
+   "attempts": 1,
+   "started": "2026-12-19T01:51:09+00:00",
+   "inputs": [],
+   "prompt_sha": "f369f6026875c3ab",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-modern-country-hall-studio-still-bench-cushion-2.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.61; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+2296.8%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T01:51:17+00:00",
+   "http": null,
+   "response_id": "v1_ChdEZU1sYTRLUEtkakxfdU1QbU5IOGtBaxIXRGVNbGE0S1BLZGpMX3VNUG1OSDhrQWs"
   }
  },
  "events": []

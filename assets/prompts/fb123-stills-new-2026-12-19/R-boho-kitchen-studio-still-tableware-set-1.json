@@ -1,0 +1,69 @@
+{
+ "asset_id": "R-boho-kitchen-studio-still-tableware-set-1",
+ "round": "fb123-stills-new-2026-12-19",
+ "date": "2026-12-19",
+ "card_id": "tableware-set-cj-swirl-coarse-pottery-set-23",
+ "option": null,
+ "sku": null,
+ "model": "nano-banana-2 (gemini-3.1-flash-image)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "image_size": "1K"
+ },
+ "input": "none (text only)",
+ "seed": "not seedable (Gemini image API: no seed parameter)",
+ "prompt": "Studio product photograph of one platter exactly as described (same shape, colours and materials): coarse pottery swirl-glaze platter, 23 cm. A round shallow platter 23 cm across and 3 cm tall with a wide flat rim and a shallow well. 23 cm wide and 14 cm tall, about 1.6 times as wide as it is tall. It is not a bowl, not a set of pieces. Material: coarse pottery with iron speckle, brushed swirl glaze, cream over rust-brown. Texture: hand-brushed spiral of cream glaze over rust-brown clay, dark speckle, raw edge. Colour: a creamy white centre with a soft brown spiral swirl in the glaze, the rim speckled warm brown (#E9DFCF). It stands on the floor of the backdrop. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "7f095f22ed3290ae",
+ "hex": "#E9DFCF",
+ "hex_source": "card dominant_hex",
+ "shape": {
+  "name": "coarse pottery swirl-glaze platter, 23 cm",
+  "shape": "A round shallow platter 23 cm across and 3 cm tall with a wide flat rim and a shallow well",
+  "unit": "one platter",
+  "colour": "a creamy white centre with a soft brown spiral swirl in the glaze, the rim speckled warm brown",
+  "not": "a bowl, not a set of pieces",
+  "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
+ },
+ "take": 2,
+ "earlier": [
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/take1/R-boho-kitchen-studio-still-tableware-set-1.png",
+   "state": "gate-fail",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (29.31; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+85.5%)",
+    "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "4b743bf6efc17e01",
+   "finished": "2026-12-17T19:35:06+00:00",
+   "cost_usd": 0.0675,
+   "qa_verdict": "borderline",
+   "qa_reasons": [
+    "colour: mostly brown pieces vs the SKU's cream centre with a brown swirl (dE00 14); colourfix or retake",
+    "info: dE00 14.21 (exposure-matched) vs SKU photo (sku); eye decided (whole-photo main colour includes props/lighting)",
+    "info: pixcheck no copy (5 inliers max)",
+    "post (studio.py matte + check2 before publish): backdrop dE00 2.84 vs 92/1/7; ring up/left lighter dL 2.08"
+   ],
+   "round": null
+  }
+ ],
+ "ledger": "status/render-ledger.json#R-boho-kitchen-studio-still-tableware-set-1",
+ "state": "gate-fail",
+ "gates": {
+  "decode_aspect": "pass",
+  "dE00_vs_card": "fail (11.92; exposure not matched: check2.py decides)",
+  "ratio_vs_card": "check (3/4 view) (+83.3%)",
+  "pixcheck": "pass (no copy)",
+  "deferred": [
+   "shadow side (check2.py halo_by_side)",
+   "spec 2.1 (check2.py)",
+   "eye x1 + x2 vs every SKU photo"
+  ]
+ }
+}
