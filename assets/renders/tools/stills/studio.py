@@ -153,7 +153,7 @@ def balance(rgb, m, kind='flat'):
     return to_srgb(lin_g), [round(float(v), 4) for v in g]
 
 
-def reframe(rgb, m, fill=0.72, kind='flat', size=1024, field=None):
+def reframe(rgb, m, fill=0.72, kind='flat', size=1024, field=None, offset=(0.0, 0.0)):
     h, w = rgb.shape[:2]
     ys, xs = np.nonzero(m)
     x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
@@ -165,7 +165,7 @@ def reframe(rgb, m, fill=0.72, kind='flat', size=1024, field=None):
         M = np.float32([[s, 0, size / 2 - s * cx], [0, s, min(0.0, size / 2 - s * cy)]])
     else:
         s = fill * size / max(x1 - x0, y1 - y0); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-        M = np.float32([[s, 0, size / 2 - s * cx], [0, s, size / 2 - s * cy]])
+        M = np.float32([[s, 0, size / 2 - s * cx + offset[0] * size], [0, s, size / 2 - s * cy + offset[1] * size]])
     bv = [float(v) for v in (field if field is not None else TARGET_RGB)]
     o = cv2.warpAffine(rgb.astype(np.float32), M, (size, size), flags=cv2.INTER_AREA if s < 1 else cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_CONSTANT, borderValue=bv)
     mo = cv2.warpAffine(m.astype(np.uint8), M, (size, size), flags=cv2.INTER_NEAREST, borderValue=0).astype(bool)
@@ -225,22 +225,175 @@ def from_matte(raw, matte, out, kind='flat', fill=0.72, t_px=(15, 150)):
     return rec, mo
 
 
-def from_raw(raw, out, kind='flat', fill=0.72, box=None):
+def texture_mask(rgb, t=0.45, sig=4, close=15):
+    """MOCK39: a product of the backdrop's own colour (a cream cushion on the cream) by its weave: the high-pass L* energy
+    against the generated backdrop's smooth field, closed, holes filled, the largest part. For product_mask(protect=...)"""
+    L = lab(rgb)[..., 0]
+    hp = L - cv2.GaussianBlur(L, (0, 0), 1.5)
+    tex = np.sqrt(cv2.GaussianBlur(hp ** 2, (0, 0), sig))
+    m = cv2.morphologyEx((tex > t).astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (close, close)))
+    n, lb, st, _ = cv2.connectedComponentsWithStats(m, 8)
+    if n < 2:
+        return np.zeros(L.shape, bool)
+    m = (lb == 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))).astype(np.uint8)
+    ff = np.pad(m.copy(), 1); cv2.floodFill(ff, None, (0, 0), 1); m = m | (1 - ff[1:-1, 1:-1])
+    return cv2.erode(m, np.ones((5, 5), np.uint8)).astype(bool)
+
+
+def frame_of(src_hw, size=1024):
+    """the raw frame's footprint in the reframed square (1 inside the raw, 0 where reframe filled the border), from LAST_M"""
+    return cv2.warpAffine(np.ones(src_hw, np.float32), LAST_M, (size, size), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+
+
+def shadow_like(o, field_lin=TARGET_LIN, texture=True, within=None):
+    """0-1: how much a pixel reads as the backdrop or its cast shadow, not as the product: the field's own hue (a shadow on the
+    cream is darker and a little warmer, never lighter), smooth (no texture). What the border fade may soften inside a code
+    mask that took the cast shadow in with the product. within: the texture is measured over these pixels only (the mask,
+    inside the raw frame), so a cut edge (the mask's own step, the raw border) adds no texture"""
+    Lab = lab(o); L, a, b = Lab[..., 0], Lab[..., 1], Lab[..., 2]
+    fL, fa, fb = [float(v) for v in lab(to_srgb(field_lin)[None, None])[0, 0]]
+    hue = np.degrees(np.arctan2(b, a)); fh = float(np.degrees(np.arctan2(fb, fa)))
+    C = np.hypot(a, b)
+    dh = np.abs((hue - fh + 180) % 360 - 180)
+    s = (np.clip((20 - dh) / 6, 0, 1) * np.clip((9 + 0.7 * np.clip(fL - L, 0, None) - C) / 3, 0, 1)
+         * np.clip((L - 40) / 8, 0, 1) * np.clip((fL + 1.5 - L) / 1.0, 0, 1))
+    if texture:
+        s = s * np.clip((2.5 - texture_of(L, within)) / 1.0, 0, 1)
+    return cv2.GaussianBlur(s.astype(np.float32), (0, 0), 1.5)
+
+
+def texture_of(L, within=None, sig=2):
+    """the local std of L* (sigma 2 px); with `within`, over those pixels only (normalised convolution)"""
+    if within is None:
+        return np.sqrt(np.clip(cv2.GaussianBlur(L ** 2, (0, 0), sig) - cv2.GaussianBlur(L, (0, 0), sig) ** 2, 0, None))
+    w = within.astype(np.float32)
+    m1 = nconv(L, w, sig); m2 = nconv(L ** 2, w, sig)
+    return np.where(within, np.sqrt(np.clip(m2 - m1 ** 2, 0, None)), 0)
+
+
+def product_core(o, m, field_lin=TARGET_LIN, frame=None):
+    """the product proper inside a code mask: off the field's hue, or textured (the texture measured inside the mask and the
+    raw frame only: a cut edge is no texture, a thin speckled handle is). Small smooth fragments of the shadow's colour, off
+    the product's main part, are shadow. -> (core, s_colour)"""
+    within = m & cv2.erode((frame > 0.99).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool) if frame is not None else m
+    s = shadow_like(o, field_lin, within=within); sc = shadow_like(o, field_lin, texture=False)
+    core = cv2.morphologyEx((m & (s < 0.5)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)).astype(bool)
+    n, lb, st, _ = cv2.connectedComponentsWithStats(core.astype(np.uint8), 8)
+    if n > 2:
+        big = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+        near = cv2.dilate((lb == big).astype(np.uint8), np.ones((13, 13), np.uint8)).astype(bool)
+        tex = texture_of(lab(o)[..., 0], within)
+        for i in range(1, n):
+            if i == big or st[i, cv2.CC_STAT_AREA] > 0.004 * core.size: continue
+            sel = lb == i
+            if (sel & near).any(): continue
+            if float(sc[sel].mean()) > 0.35 and float(tex[sel].mean()) < 2.0:
+                core[sel] = False
+    return cv2.dilate(core.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & m, sc
+
+
+def border_fade(o, frame, m, ramp=96, field_lin=TARGET_LIN, grain_seed=11, seam_px=8, soft_sig=4.0, core=None):
+    """MOCK39: the cast shadow and the backdrop fade softly to the even field toward the raw frame's border, so no edge shows
+    where the raw ends inside the square; and where the code mask took the cast shadow in with the product, the mask's cut
+    through that shadow is softened (no jagged block edge). o: sRGB 0-1 square; frame: frame_of(); m: the product mask.
+    The product (the mask's pixels that are not shadow-like) is never touched. Returns (out, rec)"""
+    inside = frame > 0.5
+    k = o.shape[0] / 1024
+    pc, s = product_core(o, m, field_lin, frame)
+    core = pc if core is None else (core & m)        # core: the product as found before a colour fix tinted the shadow
+    # the seam: the mask's own edge where it runs through the shadow, not round the product
+    me = m & ~cv2.erode(m.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+    seam = me & (s > 0.5) & ~cv2.dilate(core.astype(np.uint8), np.ones((7, 7), np.uint8)).astype(bool)
+    b_seam = np.clip(cv2.GaussianBlur(cv2.dilate(seam.astype(np.uint8), np.ones((2 * seam_px + 1,) * 2, np.uint8)).astype(np.float32), (0, 0), seam_px / 2) * 1.5, 0, 1)
+    if inside.all():
+        w = np.ones(inside.shape, np.float32)
+    else:
+        d = cv2.distanceTransform(inside.astype(np.uint8), cv2.DIST_L2, 5) / k
+        t = np.clip(d / ramp, 0, 1); w = (t * t * (3 - 2 * t)).astype(np.float32)
+        w[~inside] = 0
+    if not seam.any() and inside.all():
+        return o, dict(present=False, seam_px=0)
+    lin = to_lin(o)
+    soft = nconv(lin, (~core).astype(np.float32), soft_sig * k)
+    bl = np.maximum(b_seam, 1 - w)[..., None]
+    lin2 = lin * (1 - bl) + soft * bl
+    lin2 = field_lin[None, None] + (lin2 - field_lin[None, None]) * w[..., None]
+    out_lin = np.where(core[..., None], lin, lin2)
+    out = np.clip(to_srgb(out_lin), 0, 1)
+    g = np.random.default_rng(grain_seed).normal(0, 0.9 / 255, out.shape[:2] + (1,)).astype(np.float32)
+    out = np.where(core[..., None], out, np.clip(out + g * bl, 0, 1))
+    changed = np.abs(lab(out)[..., 0] - lab(o)[..., 0])
+    return out, dict(present=True, ramp_px=ramp, raw_border=bool(not inside.all()), seam_px=int(seam.sum()),
+                     px_changed_over_1L=int((changed > 1).sum()), max_dL=round(float(changed.max()), 2))
+
+
+def backdrop_edge(o, m):
+    """the cheap generic check (no footprint needed): the steepest L* step on the backdrop and its shadow, off the product
+    (4 px clear), over 2 px after a 1 px blur. A soft shadow is < ~1 L*/px; a cut edge is several"""
+    L = cv2.GaussianBlur(lab(o)[..., 0], (0, 0), 1.0)
+    gx = np.abs(L[:, 2:] - L[:, :-2])[1:-1] / 2; gy = np.abs(L[2:] - L[:-2])[:, 1:-1] / 2
+    g = np.maximum(gx, gy)
+    core = product_core(o, m)[0] if m is not None else np.zeros(L.shape, bool)
+    off = ~cv2.dilate(core.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool)
+    off[:8], off[-8:], off[:, :8], off[:, -8:] = False, False, False, False
+    v = g[off[1:-1, 1:-1]]
+    return dict(grad_max=round(float(v.max()), 2), grad_p9999=round(float(np.percentile(v, 99.99)), 2), px_over_1=int((v > 1.0).sum()))
+
+
+def raw_edge(o, frame, m=None, band=3):
+    """the cheap check for a hard edge at the raw frame's border: L* just inside the footprint minus L* just outside,
+    blurred along the border, sampled on the border; rec: dL_max / dL_p99 (0 when the raw fills the square). A pixel the
+    product covers (not shadow-like, from the mask) is left out: a product cut by the raw frame is the fill check's"""
+    inside = frame > 0.5
+    if inside.all() or not inside.any():
+        return dict(present=False, dL_max=0.0, dL_p99=0.0, n=0)
+    L = cv2.GaussianBlur(lab(o)[..., 0], (0, 0), 1.2)
+    di = cv2.distanceTransform(inside.astype(np.uint8), cv2.DIST_L2, 5)
+    do = cv2.distanceTransform((~inside).astype(np.uint8), cv2.DIST_L2, 5)
+    ring_in = (di > 1) & (di <= 1 + band); ring_out = (do > 1) & (do <= 1 + band)
+    def nmean(r):
+        num = cv2.GaussianBlur(np.where(r, L, 0).astype(np.float32), (0, 0), 3); den = cv2.GaussianBlur(r.astype(np.float32), (0, 0), 3)
+        return num / np.maximum(den, 1e-4), den
+    Li, wi = nmean(ring_in); Lo, wo = nmean(ring_out)
+    edge = (di >= 1) & (di <= 1.5) & (wi > 0.02) & (wo > 0.02)
+    # the border inside the square only (not its own outer edge), off the product
+    h = o.shape[0]; e = 6
+    edge[:e], edge[-e:], edge[:, :e], edge[:, -e:] = False, False, False, False
+    if m is not None:
+        edge &= ~cv2.dilate(product_core(o, m, frame=frame)[0].astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool)
+    if not edge.any():
+        return dict(present=True, dL_max=0.0, dL_p99=0.0, n=0)
+    dl = np.abs(Li - Lo)[edge]
+    return dict(present=True, dL_max=round(float(dl.max()), 2), dL_p99=round(float(np.percentile(dl, 99)), 2), n=int(edge.sum()))
+
+
+RAW_EDGE_MAX = 1.0      # dL* across the raw border, like the halo ring's limit: no edge at x1-x2
+
+
+def from_raw(raw, out, kind='flat', fill=0.72, box=None, fade=96, protect=None, clip=None, offset=(0.0, 0.0)):
     rgb = load(raw)
     if rgb.shape[0] > 1100:
         k = 1024 / max(rgb.shape[:2]) * 1.5
         rgb = cv2.resize(rgb, (int(rgb.shape[1] * k), int(rgb.shape[0] * k)), interpolation=cv2.INTER_AREA)
-    m, _ = product_mask(rgb)
+    m, _ = product_mask(rgb, protect=protect(rgb) if callable(protect) else protect)
     if box is not None:
         h, w = m.shape; bx = np.zeros_like(m)
         bx[int(box[1] * h):int(box[3] * h), int(box[0] * w):int(box[2] * w)] = True
         m &= bx
+    if clip is not None:            # MOCK39: keep the mask near the product proper (a floor the code mask took in stays backdrop)
+        m &= clip(rgb) if callable(clip) else clip
     m = refine(rgb, m)
     bal, gain = balance(rgb, m, 'lamp' if kind == 'pendant' else 'flat')
     o, rec = dehalo(bal, m, field_lin=TARGET_LIN)
-    o2, mo, frec = reframe(o, m, fill, kind)
+    o2, mo, frec = reframe(o, m, fill, kind, offset=offset)
     # the reframe's new margins and the resample keep the field; re-run the de-halo on the 1024 square (no light rim from the resample)
     o3, rec2 = dehalo(o2, refine(o2, mo), field_lin=TARGET_LIN)
+    frame = frame_of(rgb.shape[:2], o3.shape[0])
+    if fade:
+        rec['border_before'] = dict(raw_edge(o3, frame, mo), **backdrop_edge(o3, mo))
+        o3, rec['border_fade'] = border_fade(o3, frame, mo, fade)
+    rec['raw_edge'] = dict(raw_edge(o3, frame, mo), **backdrop_edge(o3, mo))
+    Image.fromarray(np.clip(np.rint(frame * 255), 0, 255).astype(np.uint8)).save(out.replace('.png', '-frame.png'))
     save(out, o3)
     rec.update(frec, gain=gain, post_square=rec2)
     rec.update(stats(o3, mo))

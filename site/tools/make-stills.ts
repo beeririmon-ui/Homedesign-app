@@ -49,6 +49,13 @@ export const FOLDERS = ['assets/renders/fb101-ap2-stills-2026-12-17', 'assets/re
 export const RETAKES_QA = process.env.HD_STILLS_RETAKES_QA ?? repoPath('qa/qa-fb122-retakes-2026-12-19.json');
 export const RETAKES_POST = process.env.HD_STILLS_RETAKES_POST ?? repoPath('assets/renders/fb122-post-retakes-2026-12-19');
 export const RETAKES_FOLDER = 'assets/renders/fb122-stills-retakes-2026-12-18';
+/** MOCK39 (2026-12-19): every published still re-posted with studio.from_raw's border fade (the cast shadow and the backdrop
+ *  fade softly to the 92/1/7 field toward the raw frame's border; the code mask's cut through the shadow softened), by QA id.
+ *  Its index overrides the two above: `use` "fade" (this folder's webp), "old" (the old file stands: unchanged, or kept because
+ *  the faded still failed the gate or the eye) or "none" (off the site, e.g. a torn matte that could not be fixed). */
+export const FADE_POST = process.env.HD_STILLS_FADE_POST ?? repoPath('assets/renders/fb122-post-fade-2026-12-19');
+/** the hard-edge check (check2.py raw_edge, studio.RAW_EDGE_MAX): dL* across the raw frame's border inside the square */
+export const RAW_EDGE_MAX = 1.0;
 /** a QA borderline still enters only with a recorded colourfix2 that brought it within this of the SKU-option photo */
 export const COLOUR_FIX_MAX_DE00 = 3.5;
 const CELL = 512;
@@ -62,13 +69,50 @@ const slug = (s: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
+type ColourFix = { de00_after: number; fix: string; sku_photo: string };
+export type PostRec = { ok: boolean; why?: string; raw_sha256?: string; webp?: string; src?: string; colour_fix?: ColourFix };
+export type FadeRec = {
+  use: 'fade' | 'old' | 'none';
+  decision?: string;
+  why?: string;
+  webp?: string;
+  src?: string;
+  raw_sha256?: string;
+  colour_fix?: ColourFix;
+  check2?: { raw_edge?: { dL_max: number } | null } | null;
+};
+/** MOCK39: the hard-edge check of a re-posted still: its raw-border step must be measured and within RAW_EDGE_MAX */
+export const rawEdgeOk = (f: FadeRec | undefined): boolean => typeof f?.check2?.raw_edge?.dL_max === 'number' && f.check2.raw_edge.dL_max <= RAW_EDGE_MAX;
+/** the post record a still is published from (webp as an absolute path): the MOCK39 fade record when there is one, else the
+ *  older post's. A faded still whose raw-border edge fails the check falls back to the old file when that one was published */
+export function effectivePost(old: PostRec | undefined, fade: FadeRec | undefined, oldDir: string, fadeDir: string = FADE_POST): PostRec | undefined {
+  const fromOld = old ? { ...old, ...(old.webp ? { webp: join(oldDir, old.webp) } : {}) } : undefined;
+  if (!fade) return fromOld;
+  if (fade.use === 'none') return { ok: false, why: `MOCK39 (${fade.decision ?? 'out'}): ${fade.why || 'off the site'}` };
+  if (fade.use === 'fade') {
+    if (!fade.webp || !rawEdgeOk(fade)) {
+      if (fromOld?.ok) return fromOld;
+      return { ok: false, why: `raw edge: dL ${fade.check2?.raw_edge?.dL_max ?? 'not measured'} > ${RAW_EDGE_MAX}` };
+    }
+    return {
+      ok: true,
+      webp: join(fadeDir, fade.webp),
+      raw_sha256: fade.raw_sha256,
+      src: fade.src,
+      ...(fade.colour_fix ? { colour_fix: fade.colour_fix } : {}),
+    };
+  }
+  return fromOld ?? { ok: false, why: 'MOCK39: no older post to keep' };
+}
+
 type Verdict = { card_id?: string; verdict?: string; reason?: string; src_path?: string; retake_id?: string };
 /** QA's verdicts, whatever wraps them ({ <job>: … }, or under `verdicts` / `jobs` / `items`, or a list with `job_id`) */
 export function verdictsOf(raw: unknown): Map<string, Verdict> {
   const out = new Map<string, Verdict>();
   const take = (x: unknown) => {
     if (Array.isArray(x)) {
-      for (const v of x) if (v && typeof v === 'object' && typeof (v as { job_id?: unknown }).job_id === 'string') out.set((v as { job_id: string }).job_id, v as Verdict);
+      for (const v of x)
+        if (v && typeof v === 'object' && typeof (v as { job_id?: unknown }).job_id === 'string') out.set((v as { job_id: string }).job_id, v as Verdict);
       return;
     }
     if (!x || typeof x !== 'object') return;
@@ -99,7 +143,15 @@ export type StudioRow = {
 /** the render registry's room → the tour's room group (tools/tour/*.json `group`) */
 const GROUP_OF: Record<string, string> = { kitchen: 'dining' };
 
-type Job = { id: string; style: string; room: string; slot: string; option: number; variant?: string; product?: { card_id: string; sku: string | null; option: Record<string, string> | null } };
+type Job = {
+  id: string;
+  style: string;
+  room: string;
+  slot: string;
+  option: number;
+  variant?: string;
+  product?: { card_id: string; sku: string | null; option: Record<string, string> | null };
+};
 
 async function rowsPhase(): Promise<void> {
   const report: { used: Record<string, string>[]; skipped: Record<string, string>[]; qa: string; retakes_qa: string; qa_complete: boolean } = {
@@ -115,9 +167,8 @@ async function rowsPhase(): Promise<void> {
   const jobs = new Map<string, Job>(read<{ jobs: Job[] }>(repoPath('status/render-jobs.json')).jobs.map((j) => [j.id, j]));
   const ledger = read<{ jobs: Record<string, { output?: string }> }>(repoPath('status/render-ledger.json')).jobs;
   const qaRel = relative(REPO, QA_FILE);
-  const postIndex = existsSync(join(POST, 'index.json'))
-    ? read<{ items: Record<string, { ok: boolean; why?: string; raw_sha256?: string; webp?: string }> }>(join(POST, 'index.json')).items
-    : {};
+  const postIndex = existsSync(join(POST, 'index.json')) ? read<{ items: Record<string, PostRec> }>(join(POST, 'index.json')).items : {};
+  const fadeIndex = existsSync(join(FADE_POST, 'index.json')) ? read<{ items: Record<string, FadeRec> }>(join(FADE_POST, 'index.json')).items : {};
   const files = new Map<string, string>();
   for (const f of FOLDERS) {
     const dir = repoPath(f);
@@ -165,13 +216,13 @@ async function rowsPhase(): Promise<void> {
       skip('held: shower curtains are borderline (folded vs hanging)');
       continue;
     }
-    const post = postIndex[job];
+    const post = effectivePost(postIndex[job], fadeIndex[job], POST);
     if (!post) {
       skip('not through the studio post (studio.py + check2.py) yet');
       continue;
     }
     if (!post.ok || !post.webp) {
-      skip(`check2: ${post.why ?? 'did not clear'}`);
+      skip(`${/^MOCK39\b|^raw edge\b/.test(post.why ?? '') ? '' : 'check2: '}${post.why ?? 'did not clear'}`);
       continue;
     }
     if (post.raw_sha256 && createHash('sha256').update(readFileSync(file)).digest('hex') !== post.raw_sha256) {
@@ -183,7 +234,7 @@ async function rowsPhase(): Promise<void> {
       skip(`the still is of another card (${other}) than QA named`);
       continue;
     }
-    const webp = join(POST, post.webp);
+    const webp = post.webp;
     if (!existsSync(webp)) {
       skip('the post file is missing');
       continue;
@@ -195,9 +246,7 @@ async function rowsPhase(): Promise<void> {
   // MOCK38: the Gemini retakes, by QA id (a shared still serves each id QA passed with it); never one MOCK37 published
   const retakes = existsSync(RETAKES_QA) ? verdictsOf(read<unknown>(RETAKES_QA)) : new Map<string, Verdict>();
   const retakeQaRel = relative(REPO, RETAKES_QA);
-  const retakePost = existsSync(join(RETAKES_POST, 'index.json'))
-    ? read<{ items: Record<string, { ok: boolean; why?: string; raw_sha256?: string; webp?: string; src?: string; colour_fix?: { de00_after: number; fix: string; sku_photo: string } }> }>(join(RETAKES_POST, 'index.json')).items
-    : {};
+  const retakePost = existsSync(join(RETAKES_POST, 'index.json')) ? read<{ items: Record<string, PostRec> }>(join(RETAKES_POST, 'index.json')).items : {};
   const retakeOpt = new Map<string, Record<string, string>>();
   const rIndex = repoPath(`${RETAKES_FOLDER}/index.json`);
   if (existsSync(rIndex))
@@ -207,7 +256,7 @@ async function rowsPhase(): Promise<void> {
   let retakeUsed = 0;
   for (const [job, v] of [...retakes.entries()].sort(([a], [b]) => a.localeCompare(b))) {
     const skip = (reason: string) => report.skipped.push({ job, reason, qa: retakeQaRel, ...(v.card_id ? { card_id: v.card_id } : {}) });
-    const post = retakePost[job];
+    const post = effectivePost(retakePost[job], fadeIndex[job], RETAKES_POST);
     // a borderline colour enters only with its recorded fix within the limit (QA's own re-measure step)
     const fixed = !!post?.ok && !!post.colour_fix && post.colour_fix.de00_after <= COLOUR_FIX_MAX_DE00 && /^borderline\b/i.test(String(v.verdict ?? ''));
     if (!passed(v) && !fixed) {
@@ -236,14 +285,20 @@ async function rowsPhase(): Promise<void> {
       continue;
     }
     if (!post.ok || !post.webp) {
-      skip(`${/^eye\b|^colour\b/.test(post.why ?? '') ? '' : 'check2: '}${post.why ?? 'did not clear'}`);
+      skip(`${/^eye\b|^colour\b|^MOCK39\b|^raw edge\b/.test(post.why ?? '') ? '' : 'check2: '}${post.why ?? 'did not clear'}`);
       continue;
     }
-    if (post.src !== src || (post.raw_sha256 && createHash('sha256').update(readFileSync(repoPath(src))).digest('hex') !== post.raw_sha256)) {
+    if (
+      post.src !== src ||
+      (post.raw_sha256 &&
+        createHash('sha256')
+          .update(readFileSync(repoPath(src)))
+          .digest('hex') !== post.raw_sha256)
+    ) {
       skip('the raw file changed since the post');
       continue;
     }
-    const webp = join(RETAKES_POST, post.webp);
+    const webp = post.webp;
     if (!existsSync(webp)) {
       skip('the post file is missing');
       continue;
@@ -264,12 +319,21 @@ async function rowsPhase(): Promise<void> {
     });
     published.add(job);
     retakeUsed++;
-    report.used.push({ job, card_id: card, variant, qa: retakeQaRel, ...(fixed ? { colour_fix: `dE00 ${post.colour_fix!.de00_after} after colourfix2 (QA borderline)` } : {}) });
+    report.used.push({
+      job,
+      card_id: card,
+      variant,
+      qa: retakeQaRel,
+      ...(fixed ? { colour_fix: `dE00 ${post.colour_fix!.de00_after} after colourfix2 (QA borderline)` } : {}),
+    });
   }
   // the cards these stills show, the ones the no-loss audit sells (every scenario at the site's price), for the shop
   const audit = join(GENERATED, 'no-loss.mock37.json');
   try {
-    execFileSync('python3.12', ['-I', repoPath('scripts/economics/no_loss.py'), '--check', '--check-derived', '--json', audit], { cwd: REPO, stdio: ['ignore', 'ignore', 'inherit'] });
+    execFileSync('python3.12', ['-I', repoPath('scripts/economics/no_loss.py'), '--check', '--check-derived', '--json', audit], {
+      cwd: REPO,
+      stdio: ['ignore', 'ignore', 'inherit'],
+    });
   } catch {
     throw new Error('stills: scripts/economics/no_loss.py --check --check-derived failed: no new product is added while a product loses');
   }
@@ -280,7 +344,11 @@ async function rowsPhase(): Promise<void> {
   writeFileSync(join(GENERATED, 'stills.rows.json'), JSON.stringify({ rows }, null, 1));
   writeFileSync(
     join(GENERATED, 'mock37.products.json'),
-    JSON.stringify({ note: 'MOCK37: the cards of the stills QA passed that the no-loss audit sells (tools/make-stills.ts)', points: sold.map((product) => ({ product })) }, null, 1),
+    JSON.stringify(
+      { note: 'MOCK37: the cards of the stills QA passed that the no-loss audit sells (tools/make-stills.ts)', points: sold.map((product) => ({ product })) },
+      null,
+      1,
+    ),
   );
   writeFileSync(join(GENERATED, 'stills.report.json'), JSON.stringify({ ...report, cards: cards.length, sold: sold.length, unsold }, null, 1));
   console.log(
@@ -373,7 +441,8 @@ async function shopPhase(): Promise<void> {
   const at = new Map<string, Sprite>();
   const sheets: string[] = [];
   const byStyle = new Map<string, StudioRow[]>();
-  for (const r of [...need.values()].sort((a, b) => (a.job ?? '').localeCompare(b.job ?? ''))) byStyle.set(r.style ?? 'x', [...(byStyle.get(r.style ?? 'x') ?? []), r]);
+  for (const r of [...need.values()].sort((a, b) => (a.job ?? '').localeCompare(b.job ?? '')))
+    byStyle.set(r.style ?? 'x', [...(byStyle.get(r.style ?? 'x') ?? []), r]);
   for (const [style, list] of [...byStyle.entries()].sort()) {
     for (let k = 0; k * PER_ROW * PER_ROW < list.length; k++) {
       const part = list.slice(k * PER_ROW * PER_ROW, (k + 1) * PER_ROW * PER_ROW);
@@ -388,7 +457,9 @@ async function shopPhase(): Promise<void> {
         .webp({ quality: 84, effort: 5 })
         .toFile(join(MEDIA_OUT, `${src}.webp`));
       sheets.push(src);
-      part.forEach((r, i) => at.set(r.job ?? r.webp, { src, sprite: [(i % PER_ROW) * (CELL + GAP), Math.floor(i / PER_ROW) * (CELL + GAP), CELL, CELL], sheet: [W, H] }));
+      part.forEach((r, i) =>
+        at.set(r.job ?? r.webp, { src, sprite: [(i % PER_ROW) * (CELL + GAP), Math.floor(i / PER_ROW) * (CELL + GAP), CELL, CELL], sheet: [W, H] }),
+      );
     }
   }
   for (const [pid, r] of main) byProduct[pid] = at.get(r.job ?? r.webp)!;

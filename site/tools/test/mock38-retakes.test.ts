@@ -12,7 +12,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { GENERATED, REPO } from '../lib/paths';
-import { COLOUR_FIX_MAX_DE00, RETAKES_FOLDER, RETAKES_POST, RETAKES_QA, passed, verdictsOf, type StudioRow } from '../make-stills';
+import { COLOUR_FIX_MAX_DE00, FADE_POST, RETAKES_FOLDER, RETAKES_POST, RETAKES_QA, passed, verdictsOf, type FadeRec, type StudioRow } from '../make-stills';
 
 const read = <T>(f: string): T => JSON.parse(readFileSync(f, 'utf8')) as T;
 const built = existsSync(join(GENERATED, 'stills.rows.json')) && existsSync(join(RETAKES_POST, 'index.json'));
@@ -22,7 +22,14 @@ type Post = {
   why?: string;
   src?: string;
   webp?: string;
-  check2?: { backdrop_lab: number[]; halo_by_side: Record<string, { dL_p99: number }>; product_rmax: number; shadow_rmax_p999: number; fill: number; centre: number[] };
+  check2?: {
+    backdrop_lab: number[];
+    halo_by_side: Record<string, { dL_p99: number }>;
+    product_rmax: number;
+    shadow_rmax_p999: number;
+    fill: number;
+    centre: number[];
+  };
   colour_fix?: { de00_after: number };
 };
 
@@ -31,6 +38,10 @@ describe.skipIf(!built)('MOCK38: the retakes on the built site', () => {
   const retakes = rows.filter((r) => r.qa === QA_REL);
   const qa = verdictsOf(read<unknown>(RETAKES_QA));
   const post = read<{ items: Record<string, Post> }>(join(RETAKES_POST, 'index.json')).items;
+  // MOCK39: a retake may be published from the border-fade re-post (fb122-post-fade-2026-12-19), by the same QA id
+  const fade = existsSync(join(FADE_POST, 'index.json'))
+    ? read<{ items: Record<string, FadeRec & { src?: string }> }>(join(FADE_POST, 'index.json')).items
+    : {};
 
   it('some retakes are in', () => {
     expect(retakes.length).toBeGreaterThan(0);
@@ -47,10 +58,16 @@ describe.skipIf(!built)('MOCK38: the retakes on the built site', () => {
         expect(r.colour_fix!.de00_after, r.job).toBeLessThanOrEqual(COLOUR_FIX_MAX_DE00);
       }
       const p = post[r.job!]!;
-      expect(p.ok, r.job).toBe(true);
+      const f = fade[r.job!];
       expect(p.src, r.job).toBe(v!.src_path);
       expect(v!.src_path!.startsWith(`${RETAKES_FOLDER}/`), r.job).toBe(true);
-      expect(r.webp).toBe(join(RETAKES_POST, p.webp!));
+      if (f?.use === 'fade') {
+        expect(f.src, r.job).toBe(v!.src_path);
+        expect(r.webp).toBe(join(FADE_POST, f.webp!));
+      } else {
+        expect(p.ok, r.job).toBe(true);
+        expect(r.webp).toBe(join(RETAKES_POST, p.webp!));
+      }
       expect(existsSync(r.webp), r.webp).toBe(true);
     }
     expect(retakes.filter((r) => r.colour_fix).length).toBeLessThanOrEqual(4);
@@ -81,7 +98,8 @@ describe.skipIf(!built)('MOCK38: the retakes on the built site', () => {
     // MOCK37's published stills are all still there, from MOCK37's post
     const report = read<{ used: { job: string; qa?: string }[] }>(join(GENERATED, 'stills.report.json'));
     for (const u of report.used.filter((x) => !x.qa)) expect(old.includes(u.job), u.job).toBe(true);
-    for (const r of rows.filter((x) => x.qa !== QA_REL)) expect(r.webp.startsWith(join(REPO, 'assets/renders/fb122-post-2026-12-18')), r.job).toBe(true);
+    for (const r of rows.filter((x) => x.qa !== QA_REL))
+      expect(r.webp.startsWith(join(REPO, 'assets/renders/fb122-post-2026-12-18')) || r.webp.startsWith(FADE_POST), r.job).toBe(true);
   });
 
   it("the retakes' cards the no-loss audit sells are among the shop's new products", () => {
