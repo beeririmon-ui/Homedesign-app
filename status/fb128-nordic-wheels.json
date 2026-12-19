@@ -9172,13 +9172,13 @@
   "FB128-H0-d-hooks": 0.1026
  },
  "spend": {
-  "fb128_usd": 4.8276,
-  "calls": 47,
-  "render_ledger": 66.8899,
+  "fb128_usd": 5.3406,
+  "calls": 52,
+  "render_ledger": 67.4029,
   "sweep_ledger": 6.0561,
-  "total": 72.946,
+  "total": 73.459,
   "cap": 77.0,
-  "left": 4.054,
+  "left": 3.541,
   "this_pass": "3 nano-banana-2 2K retakes at $0.1026 each (estimate per call; ledger ids FB128-MB0-v-jar-r, FB128-MB1-d-pillowcases-r, FB128-MB1-v-pillowcases-2r)"
  },
  "open": [
@@ -9351,5 +9351,147 @@
   "repocheck": "recomposed from the repo files only (scratch/fb128/tools/repocheck128.py): MB0 3 combos, MB1 18 combos (curtains x pillowcases x throw), 0 px changed outside the union of the swapped regions",
   "left_out": "MB1 d-rug and the dropped d-pillowcases / v-pillowcases-2 (QA G5); every failed or held layer",
   "frontend": "the frames have no layer manifest (MOCK42): the manifest carries its default stack (`layers`, z = the FB128 cut order) and the wheels; wheel_manifest rows for MB0/MB1 are frontend-dev's, after the manager accepts this format"
+ },
+ "round3": {
+  "date": "2026-12-19",
+  "status": "code fixes and retakes in scratch; NOT published; waiting for re-QA (EFF1.2: only these layers)",
+  "tools": [
+   "scripts/render/fb128_r3/ (g1mask.py, g1fix.py, postfix.py + spec*.json, settle.py, sconce.py, h0throw.py, mb1lamp.py, view.py, grid.py)",
+   "scripts/render/wheel_fb128_finish.py: per-step cfg flags no_edge_fix and true_black (G3)"
+  ],
+  "start": "every fix starts from the QA-checked files (scratch <step>/qa1/), so it can be re-run; the published files are not touched",
+  "G1": {
+   "how": "throw alpha cut to the throw only: a colour class seeded by the change against the stack below, refined with GrabCut on the layer's own pixels, the untouched-duvet pixels (dE<5 to the stack below) dropped, holes closed; the throw shadow kept to 30 px; every bedding option filled under the old support of the throw / pillowcases / cushions (and the dropped steps) from the default bedding with a local two-scale gain to the option (MB1 also the bench box from the plate). MB0 v-throw-2: a stepped flap removed by a documented box; MB0 band: a horizontal close for the sun-lit waffle",
+   "check": "every bedding x throw combination composed (3 x 3 per frame) and read at x1 and on 1:1 crops: assets/renders/fb128-nordic-wheels-2026-12-19/combos-bedding-throw-nordic-MB0-r3.jpg and -MB1-r3.jpg; RND2 18 combos per frame 0",
+   "residual": [
+    "MB0 v-bedding-3/4 x v-throw-2: the old band area under the default throw shows the default sun stripes in the option colour (a soft lighter band); the options still fail QA on their own (hem, colour)",
+    "MB1 v-bedding-4: a faint box behind the bench end"
+   ]
+  },
+  "G3": {
+   "decision": "EXCEPTION (manager, FB128 round 3, under the rule that product fidelity beats the gate): a product whose card colour is black keeps a true black; the BLACK toe applies to its shadow and contact only, not to the body",
+   "applied": {
+    "MB0 v-jar-r": "core L* median 34.9 -> 16.1, a*/b* 0.75 toward neutral (no blue cast); pasted BLACK -19.0 is the recorded exception",
+    "MB0/MB1 d-bedwall-r": "the black piping kept black (cfg true_black)"
+   },
+   "not_black": "the magazine basket is Dark Gray on its card: unchanged"
+  },
+  "G5": "load_cfg() already leaves every dropped step out of all_defaults(), the stack and the sheet; the round-3 defaults and sheets are rebuilt from it (no d-pillowcases, no d-bedwall, no black d-trinket)",
+  "retakes": [
+   {
+    "id": "FB128-MB0-d-trinket-r",
+    "of": "d-trinket",
+    "sku": "CJYD314160101AZ (Sand)",
+    "ref": "R-nordic-master-studio-still-trinket-dish-2 (fb122-post-fade)",
+    "usd": 0.1026,
+    "result": "sand organic tray, refit 0.73 to the card 16 cm (97 px)"
+   },
+   {
+    "id": "FB128-MB1-d-trinket-r",
+    "of": "d-trinket",
+    "sku": "CJYD314160101AZ (Sand)",
+    "ref": "R-nordic-master-studio-still-trinket-dish-2",
+    "usd": 0.1026,
+    "result": "sand tray left of the vase, refit 0.654 to 68 px; edge kill off for its light inner rim"
+   },
+   {
+    "id": "FB128-MB0-d-bedwall-r",
+    "of": "d-bedwall",
+    "ref": "R-nordic-master-studio-still-bedside-sconces-1 (fb123-post)",
+    "usd": 0.1026,
+    "result": "flush half-drums with black piping, no stem; drawn 1.25x and 177 px low: in code scaled 0.79-0.80 to 138 px and hung at the clay sconce centres"
+   },
+   {
+    "id": "FB128-MB1-d-bedwall-r",
+    "of": "d-bedwall",
+    "ref": "R-nordic-master-studio-still-bedside-sconces-1",
+    "usd": 0.1026,
+    "result": "right sconce good shape, drawn standing on the nightstand: scaled to 133 px and hung at the clay centre; the left one was hidden by the headboard: the right one scaled to 98 px and hung at the left clay centre"
+   },
+   {
+    "id": "FB128-H0-d-bench-cushion-r",
+    "of": "d-bench-cushion",
+    "ref": "R-nordic-hall-studio-still-bench-cushion-1 (fb123-post)",
+    "usd": 0.1026,
+    "result": "matte woven linen-look, no sheen; the bench throws re-cut to the throw only so they sit on it"
+   }
+  ],
+  "awaits_reQA": {
+   "MB0": [
+    "d-bedding (blotches and hem gaps inpainted, small blobs only)",
+    "d-pillowcases (the dark notch beside the cushion inpainted; still 1.26x wide)",
+    "d-cushions (old-pillow fragment removed by its sage colour)",
+    "d-throw",
+    "v-throw-2",
+    "v-throw-5 (G1)",
+    "v-bedding-3",
+    "v-bedding-4 (G1 fill)",
+    "d-bedwall-r (retake, lit in code)",
+    "d-trinket-r (retake, Sand)",
+    "d-vase (hand outline: no notch, no slab, no foot ghost)",
+    "v-jar-r (outline filled, true black, G3)",
+    "v-trinket-3 (fringe, colour to our still)",
+    "d-candles (fringe)",
+    "d-right (rail strip, shadow box, lamp alpha)",
+    "d-magazine (basket re-cut: rim moved from the lamp layer, holes filled, floor rectangle and duvet strips out)"
+   ],
+   "MB1": [
+    "d-rug (not a wheel; kept under the bed frame at the foot)",
+    "d-throw",
+    "v-throw-2",
+    "v-throw-5 (G1; the published files of these three are unchanged)",
+    "v-bedding-3",
+    "v-bedding-4 (G1 fill)",
+    "d-bedwall-r (retake, lit in code: no block mask)",
+    "d-trinket-r (retake, Sand)",
+    "d-vase (the old black tray edge at its foot removed: see published_issue)",
+    "v-smalls (colour to our still)",
+    "d-candles (grey bar removed)",
+    "d-right (glow box out, shade outline, lit in code)"
+   ],
+   "H0": [
+    "d-bench-cushion-r (retake)",
+    "d-bench-throw",
+    "v-bench-throw-3 (cut to the throw only)",
+    "d-basket (box edge and staircase shadow)",
+    "d-storage (blotch, shadow)",
+    "d-hooks2 (halo: the crescent shadow closed, white overshoot out)",
+    "v-key-tray-2 (base outline, dark residue)"
+   ]
+  },
+  "published_issue": "MB1 d-vase as published (step A) carries a thin dark edge of the old black tray at its foot (about 70 x 6 px at 1035-1110, 826-834): QA saw it covered by the black tray, but the published stack has no trinket row, so it shows. The fixed d-vase is in scratch for re-QA; the published file was not changed (as asked).",
+  "gates_after": {
+   "rnd2": "0 everywhere; combos 18 (MB0), 18 (MB1), 2 (H0) all 0 outside the union",
+   "pasted": "SHARP and GRAIN in bounds after settle on every changed layer except H0 v-key-tray-2 SHARP 0.84 and MB0 v-bedding-4 1.16; LAMP and LIGHT/CONTACT flags indicative; MB1 d-right EDGE x2 and v-bedding-3 EDGE x1 left for the eye; MB0 v-jar-r BLACK is the G3 exception",
+   "logs": "scratch <frame>/stack-r3c.log, gates.json"
+  },
+  "sheets": [
+   "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-MB0-r3.jpg",
+   "sheet-nordic-MB1-r3.jpg",
+   "sheet-nordic-H0-r3.jpg",
+   "defaults-nordic-<frame>-r3.jpg",
+   "combos-bedding-throw-nordic-MB0-r3.jpg",
+   "combos-bedding-throw-nordic-MB1-r3.jpg"
+  ],
+  "open": [
+   "v-sconces-2 (both frames): still 1.45-1.8x and unlit, and now hangs at the old default point, not at the new d-bedwall-r point: needs its own retake from our still",
+   "raw-rim dish (MB0 v-trinket-3, MB1 v-smalls): too small after the refit to read as the dish at x2; needs a retake (not in this round's list)",
+   "v-candles-2 (both frames): known fringe / pedestal stick, not in the list",
+   "H0 v-basket-2 (box patch, ghost, h 0.67) and d-basket h 0.86 (refit cannot enlarge)",
+   "H0 d-console w 0.89 of the card: master-designer decision",
+   "MB0 d-pillowcases / v-pillowcases-2 size (1.26x / 1.18x wide): retake",
+   "MB0 v-bedding-4 colour more saturated than our still",
+   "d-hooks2: the 4th peg sits small and close to the 3rd (geometry; not moved)",
+   "G6 magazine-holder frame (master-designer)"
+  ],
+  "spend": {
+   "this_round_usd": 0.513,
+   "calls": 5,
+   "render_ledger": 67.4029,
+   "sweep_ledger": 6.0561,
+   "total": 73.459,
+   "cap": 77.0,
+   "left": 3.541
+  }
  }
 }

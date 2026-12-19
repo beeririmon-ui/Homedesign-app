@@ -1,0 +1,169 @@
+{
+ "id": "FB128-H0-d-bench-cushion-r",
+ "step": "d-bench-cushion-r",
+ "frame": "H0",
+ "room": "hall",
+ "style": "nordic",
+ "kind": "default",
+ "slot": "bench-cushion",
+ "product": "bench-cushion-aliexpress-linen-look-box-cushion-110x35x5",
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "crop_px": [
+  0,
+  900,
+  1100,
+  1519
+ ],
+ "image1": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-bench-cushion-r/crop.png",
+ "image1_sha256": "a1fbdd3da5edbb1bc6489360127637b5516938f65920aea4dfd88ef192277947",
+ "refs": [
+  {
+   "path": "/home/user/homedesign-app/assets/renders/fb123-post-2026-12-19/R-nordic-hall-studio-still-bench-cushion-1.webp",
+   "src": "fb123-post-2026-12-19",
+   "card_id": "bench-cushion-aliexpress-linen-look-box-cushion-110x35x5",
+   "sha256": "cbc671ef5f11bf3589de5135fb9c2df456e0c98bab221f9c3f07ca81a250f4fb"
+  }
+ ],
+ "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY the bench cushion of image 2 on the seat of the whitened-oak bench at the left: a linen-look box cushion 110 x 35 cm and 5 cm thick, exactly its colour, piping and weave as in image 2: a MATTE woven linen-look fabric in warm light greige with a visible fine slub weave, soft and dry like linen upholstery; NOT shiny, no sheen, no highlights, no streaks, not vinyl, not leather, not plastic; lying flat along the seat from the back panel end toward the right, its front edge flush with the seat's front edge. Soft milky daylight from the roof light above; soft contact shadows; no hard shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the panelled wainscot, the doors, the floor, the bench, the console, the soft daylight from the roof light and the exposure. No text, no logo, no extra objects.",
+ "usd": 0.1026,
+ "ledger": "status/render-ledger.json",
+ "register": {
+  "method": "sift-affine",
+  "inliers": 58,
+  "median_residual_px": 0.342,
+  "unchanged_share": 0.9141,
+  "affine": [
+   [
+    0.99994,
+    9e-05,
+    0.03159
+   ],
+   [
+    -0.00017,
+    0.99123,
+    2.34001
+   ]
+  ]
+ },
+ "cut": {
+  "alpha_px": 66261,
+  "alpha_255_px": 57313,
+  "shadow_px": 4420,
+  "bbox_px": [
+   4,
+   1169,
+   638,
+   1344
+  ],
+  "shadow_min": 0.957,
+  "opts": {
+   "t_hi": 9.0,
+   "t_lo": 4,
+   "close": 21,
+   "open": 3,
+   "min_area": 400,
+   "feather": 1.2,
+   "influence": 60,
+   "shadow_floor": 0.35,
+   "keep_largest": 0,
+   "shade_ab": 0
+  },
+  "recon_vs_edit_pct_gt8_in_zone": 2.28
+ },
+ "finish": {
+  "step": "d-bench-cushion-r",
+  "refit": null,
+  "recolour_ab": null,
+  "drop_dark": null,
+  "keep_hue": null,
+  "before": {
+   "sharp": 1.291,
+   "grain": 7.674,
+   "p05": 16.25,
+   "plate_p05": 24.207
+  },
+  "black_toe": {
+   "rule": "L* < 43.4 mapped to 23.4 + L*/43.4 x 20.0 (the plate p0.5 - 0.8)",
+   "px": 6327
+  },
+  "grain": [
+   {
+    "before": 7.355,
+    "after": 0.957,
+    "how": "a flat-interior gaussian sigma 0.7"
+   },
+   {
+    "before": 0.418,
+    "after": 1.007,
+    "how": "grain field seed 1541, 1.45 (8-bit) x midtone weight"
+   }
+  ],
+  "sharp": [
+   {
+    "before": 1.236,
+    "after": 0.963,
+    "how": "premultiplied blur sigma 0.77"
+   }
+  ],
+  "edge_fix": [
+   {
+    "rows": 1,
+    "px": 119,
+    "how": "carried background inside the edge made transparent"
+   },
+   {
+    "rows": 1,
+    "px": 177,
+    "how": "carried background inside the edge made transparent"
+   }
+  ],
+  "core_mean_dE76": 0.2,
+  "alpha_px_before": 62831,
+  "alpha_px_after": 62831,
+  "after": {
+   "sharp": 0.816,
+   "grain": 1.0,
+   "p05": 35.608
+  }
+ },
+ "postcut": {
+  "step": "d-bench-cushion-r",
+  "src": "",
+  "ops": [
+   {
+    "op": "fill_from_below",
+    "args": {
+     "box": [
+      250,
+      1150,
+      660,
+      1205
+     ],
+     "dE": 6
+    },
+    "px": 18240
+   },
+   {
+    "op": "keep_largest",
+    "args": {
+     "n": 1
+    }
+   },
+   {
+    "op": "shadow_ring",
+    "args": 30
+   }
+  ],
+  "alpha_px_before": 66261,
+  "alpha_px_after": 62831
+ },
+ "retake_of": "d-bench-cushion",
+ "refit": null,
+ "sku": null,
+ "option": null,
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the reference and the settings are kept",
+ "references_policy": "image 2 is our QA-passed studio still only; no SKU photo was sent",
+ "round": "FB128 round 3 (one retake per id, studio-stills 7)"
+}
