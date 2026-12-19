@@ -1,0 +1,2657 @@
+{
+ "id": "fb123-post-retake-2026-12-19",
+ "date": "2026-12-19",
+ "note": "FB123 retakes of the stills that failed MOCK40's studio post (nano-banana-2, 1K 1:1, text only: no image in any call; one take each). The shape, size, not and colour lines that passed QA are unchanged; only framing, shadow, separation and lamp-state lines were added (added_line). new_gates: the auto gates of the take, then the post (studio.from_raw with the MOCK39 fade, the brand-launch studio.py, the post recipe of that id) and check2.py spec 2.1 with the MOCK40 gate. Review only: nothing here is published; QA decides.",
+ "plan": "status/stills-fb123-post-retake-jobs.json",
+ "auto_gate_note": "dE00_vs_card is the raw median of every non-backdrop pixel against one hex, exposure not matched; it fails most dark products and textiles and is not the colour verdict (check2.py after studio.py decides, studio-stills 4). ratio_vs_card in a 3/4 view reads the projected box, so it is \"check\", not a fail.",
+ "count": 24,
+ "auto_pass": 6,
+ "eye_summary": {
+  "ok": 7,
+  "check": 3,
+  "reject": 14
+ },
+ "items": [
+  {
+   "id": "R-japandi-hall-studio-still-umbrella-stand-1",
+   "card_id": "umbrella-stand-cj-solid-wood-umbrella-bucket-hex-19x49",
+   "sku": null,
+   "option": {
+    "shape": "square",
+    "color": "walnut"
+   },
+   "option_value": "walnut",
+   "hex_used": "#6B4A33",
+   "hex_source": "option hex",
+   "colour_words": "warm walnut brown",
+   "unit": "one product (a single piece)",
+   "shape_line": "A tall hollow square wooden umbrella stand, 19 x 19 cm and 49 cm tall, four straight solid walnut sides, open at the top; shown empty",
+   "not_line": "a vase, not with umbrellas",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-japandi-hall-studio-still-umbrella-stand-1.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-japandi-hall-studio-still-umbrella-stand-1.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": false,
+   "previous_qa": "pass",
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (16.73; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-43.6%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok: x1-x2 the shadow now falls to the lower right, the left of the stand is clean; square walnut stand whole",
+   "note": null,
+   "style": "japandi",
+   "qa_id": "post 1: shadow side",
+   "post_cause": "eye x1-x2: shadow side: a dark cast shadow on the left of the stand (the house light falls from the left, the shadow goes right and down); a raw matter, not the mask: a retake (frontend-dev, MOCK40)",
+   "group": "shadow",
+   "added_line": "Light and shadow, strictly: the one key light is high on the upper left of the frame, so the product's lit side faces left and its only shadow falls to the lower right of it, soft and short (a contact shadow on the floor, to the lower right). Nothing darkens the backdrop on the left side of the product: no shadow to the left, no second shadow.",
+   "prompt_notes": [],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-hall-studio-still-umbrella-stand-1.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (16.73; exposure not matched: check2.py decides)",
+     "ratio_vs_card": "check (3/4 view) (-43.6%)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "default",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -1.05,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.7
+      },
+      "right": {
+       "dL_p50": -1.48,
+       "dL_p99": -0.35
+      },
+      "down": {
+       "dL_p50": -2.81,
+       "dL_p99": 0.35
+      }
+     },
+     "product_rmax": 0.381,
+     "shadow_rmax_p999": 0.424,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.2,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-japandi-hall-studio-still-umbrella-stand-1.png",
+   "eye_verdict": "ok"
+  },
+  {
+   "id": "R-modern-country-master-studio-still-bedside-sconces-1",
+   "card_id": "accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#F4F1EA",
+   "hex_source": "card dominant_hex",
+   "colour_words": "white glossy ceramic and polished brass",
+   "unit": "a pair (exactly two identical sconces)",
+   "shape_line": "Each sconce: a small round brass wall plate, a thin brass arm that curves up and over like a swan neck, and a white glossy ceramic tulip shade hanging mouth-down from it; the shade is a long bell with vertical flutes that flares to a wavy scalloped hem; 29 cm tall, 15 cm wide",
+   "not_line": "a drum shade, not a glass shade",
+   "staging": "The two identical sconces are fixed side by side on the backdrop wall about 30 cm apart, at the height of the camera, with soft shadows on the wall to the lower right.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-modern-country-master-studio-still-bedside-sconces-1.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-modern-country-master-studio-still-bedside-sconces-1.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": true,
+   "previous_qa": "pass",
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (9.87; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-48.2%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok: x1-x2 the wall shadows fall to the lower right of each sconce, none on the left; the pair whole",
+   "note": null,
+   "style": "modern-country",
+   "qa_id": "post 1: shadow side",
+   "post_cause": "eye x1-x2: shadow side: a dark wall shadow on the left of the left sconce (the house light falls from the left, the shadow goes right and down); a raw matter, not the mask: a retake (frontend-dev, MOCK40)",
+   "group": "shadow",
+   "added_line": "Light and shadow, strictly: the one key light is high on the upper left of the frame, so the product's lit side faces left and its only shadow falls to the lower right of it, soft and short (on the wall, to the lower right). Nothing darkens the backdrop on the left side of the product: no shadow to the left, no second shadow.",
+   "prompt_notes": [],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-master-studio-still-bedside-sconces-1.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (9.87; exposure not matched: check2.py decides)",
+     "ratio_vs_card": "check (3/4 view) (-48.2%)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "default",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -0.7,
+       "dL_p99": 0.7
+      },
+      "left": {
+       "dL_p50": -0.02,
+       "dL_p99": 0.7
+      },
+      "right": {
+       "dL_p50": -5.62,
+       "dL_p99": -1.4
+      },
+      "down": {
+       "dL_p50": -8.54,
+       "dL_p99": -0.35
+      }
+     },
+     "product_rmax": 0.376,
+     "shadow_rmax_p999": 0.413,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.21,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-modern-country-master-studio-still-bedside-sconces-1.png",
+   "eye_verdict": "ok"
+  },
+  {
+   "id": "R-nordic-hall-studio-still-umbrella-stand-1",
+   "card_id": "umbrella-stand-cj-solid-wood-umbrella-bucket-hex-19x49",
+   "sku": null,
+   "option": {
+    "wood": "paulownia"
+   },
+   "option_value": "paulownia-dark",
+   "hex_used": "#7A5A3E",
+   "hex_source": "option hex",
+   "colour_words": "warm mid-brown paulownia wood with a visible grain",
+   "unit": "one product (a single piece)",
+   "shape_line": "A tall hollow hexagonal wooden umbrella stand, 19 cm across and 49 cm tall, six straight sides of solid paulownia wood, open at the top; shown empty",
+   "not_line": "a vase, not with umbrellas",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-nordic-hall-studio-still-umbrella-stand-1.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-nordic-hall-studio-still-umbrella-stand-1.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": false,
+   "previous_qa": "pass",
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (10.72; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-61.5%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok: x1-x2 the shadow now falls to the lower right; hex stand whole",
+   "note": null,
+   "style": "nordic",
+   "qa_id": "post 1: shadow side",
+   "post_cause": "eye x1-x2: shadow side: a dark cast shadow on the left of the stand (the house light falls from the left, the shadow goes right and down); a raw matter, not the mask: a retake (frontend-dev, MOCK40)",
+   "group": "shadow",
+   "added_line": "Light and shadow, strictly: the one key light is high on the upper left of the frame, so the product's lit side faces left and its only shadow falls to the lower right of it, soft and short (a contact shadow on the floor, to the lower right). Nothing darkens the backdrop on the left side of the product: no shadow to the left, no second shadow.",
+   "prompt_notes": [],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-umbrella-stand-1.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (10.72; exposure not matched: check2.py decides)",
+     "ratio_vs_card": "check (3/4 view) (-61.5%)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "default",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -2.44,
+       "dL_p99": 0.0
+      },
+      "left": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.35
+      },
+      "right": {
+       "dL_p50": -2.89,
+       "dL_p99": -1.05
+      },
+      "down": {
+       "dL_p50": -4.55,
+       "dL_p99": 0.0
+      }
+     },
+     "product_rmax": 0.395,
+     "shadow_rmax_p999": 0.427,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.18,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-nordic-hall-studio-still-umbrella-stand-1.png",
+   "eye_verdict": "ok"
+  },
+  {
+   "id": "R-nordic-hall-studio-still-wall-hooks-2",
+   "card_id": "wall-hooks-aliexpress-pine-oval-pegs-4pcs",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#D9B98C",
+   "hex_source": "card dominant_hex",
+   "colour_words": "pale natural pine",
+   "unit": "a set of four pegs (exactly four)",
+   "shape_line": "Four identical upright wall pegs, each an elongated rounded oval of pale pine about 10 cm tall with carved vertical grooves on the front, mounted on a small dark wood spacer so it stands off the wall",
+   "not_line": null,
+   "staging": "The four pegs are fixed in a straight horizontal row on the backdrop wall, evenly spaced, with soft shadows to the lower right.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-nordic-hall-studio-still-wall-hooks-2.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-nordic-hall-studio-still-wall-hooks-2.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": false,
+   "previous_qa": "pass",
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (6.08; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "reject: x2 each peg still casts a soft shadow to its lower left (check2 left dL p50 -1.4 vs right -0.35): the post cause is not fixed",
+   "note": null,
+   "style": "nordic",
+   "qa_id": "post 1: shadow side",
+   "post_cause": "eye x1-x2: shadow side: the hooks cast their shadow to the left (the house light falls from the left, the shadow goes right and down); a raw matter, not the mask: a retake (frontend-dev, MOCK40)",
+   "group": "shadow",
+   "added_line": "Light and shadow, strictly: the one key light is high on the upper left of the frame, so the product's lit side faces left and its only shadow falls to the lower right of it, soft and short (on the wall, to the lower right). Nothing darkens the backdrop on the left side of the product: no shadow to the left, no second shadow.",
+   "prompt_notes": [],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-wall-hooks-2.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (6.08; exposure not matched: check2.py decides)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "default",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -0.7,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": -1.4,
+       "dL_p99": 0.35
+      },
+      "right": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.68
+      },
+      "down": {
+       "dL_p50": -1.75,
+       "dL_p99": 0.35
+      }
+     },
+     "product_rmax": 0.381,
+     "shadow_rmax_p999": 0.408,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.21,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-nordic-hall-studio-still-wall-hooks-2.png",
+   "eye_verdict": "reject"
+  },
+  {
+   "id": "R-warm-modern-bath-studio-still-vanity-sconces-3",
+   "card_id": "vanity-sconces-aliexpress-walnut-color-yellow-travertine-332886",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#D8C3A5",
+   "hex_source": "card dominant_hex",
+   "colour_words": "beige travertine and walnut-coloured wood",
+   "unit": "one product (a single piece)",
+   "shape_line": "A slim vertical cylinder of beige travertine 6.5 cm across and 28 cm tall, open at the top and the bottom for up and down light, held off the wall by a narrow rectangular walnut-coloured wooden back block; a thin vertical slot runs down the front",
+   "not_line": null,
+   "staging": "It is fixed to the backdrop wall at the height of the camera, with a soft shadow on the wall to the lower right.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-warm-modern-bath-studio-still-vanity-sconces-3.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-warm-modern-bath-studio-still-vanity-sconces-3.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": true,
+   "previous_qa": "pass",
+   "state": "generated",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (4.29; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-67.4%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok: x1-x2 the wall shadow falls to the right of the sconce; tube and walnut plate whole",
+   "note": null,
+   "style": "warm-modern",
+   "qa_id": "post 1: shadow side",
+   "post_cause": "eye x1-x2: shadow side: the sconce casts its shadow to the left (the house light falls from the left, the shadow goes right and down); a raw matter, not the mask: a retake (frontend-dev, MOCK40)",
+   "group": "shadow",
+   "added_line": "Light and shadow, strictly: the one key light is high on the upper left of the frame, so the product's lit side faces left and its only shadow falls to the lower right of it, soft and short (on the wall, to the lower right). Nothing darkens the backdrop on the left side of the product: no shadow to the left, no second shadow.",
+   "prompt_notes": [],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-warm-modern-bath-studio-still-vanity-sconces-3.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fix-in-code (4.29; exposure not matched: check2.py decides)",
+     "ratio_vs_card": "check (3/4 view) (-67.4%)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "default",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.7
+      },
+      "left": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.68
+      },
+      "right": {
+       "dL_p50": -11.74,
+       "dL_p99": -3.84
+      },
+      "down": {
+       "dL_p50": -3.84,
+       "dL_p99": -0.35
+      }
+     },
+     "product_rmax": 0.378,
+     "shadow_rmax_p999": 0.415,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.2,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-warm-modern-bath-studio-still-vanity-sconces-3.png",
+   "eye_verdict": "ok"
+  },
+  {
+   "id": "R-japandi-hall-studio-still-table-lamp-1",
+   "card_id": "table-lamp-aliexpress-wabi-sabi-retro-ceramic-533166",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#4B463F",
+   "hex_source": "card dominant_hex",
+   "colour_words": "matte black ceramic and cream fabric",
+   "unit": "one product (a single piece)",
+   "shape_line": "A round, squat matte black ceramic jar base with a slightly rough wabi-sabi surface and a short neck, topped by a wide cream fabric shade shaped like a shallow cone (a coolie shade) 40 cm across; 46 cm tall overall",
+   "not_line": "a drum shade",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-japandi-hall-studio-still-table-lamp-1.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-japandi-hall-studio-still-table-lamp-1.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": false,
+   "previous_qa": "pass",
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (49.03; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "reject: check2 clears only with lit+rim at fill 0.68, and that post leaves pale backdrop patches beside the jar and a cast shadow cut square at its right end; the default post fails shadow r",
+   "note": null,
+   "style": "japandi",
+   "qa_id": "post 2: torn matte",
+   "post_cause": "eye x1-x2: torn matte at x1: the shade torn at its top left and the cast shadow cut to a jagged block at its right end; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "group": "matte",
+   "added_line": "For a clean cut-out: the product stands clearly apart from the backdrop, with a gentle tonal separation all round its outline; its lightest edges and faces read a touch darker and warmer than the paper (soft light, never blown out), so no edge of the product melts into the off-white backdrop. No glow, no bright rim, no light spill on the backdrop. One soft, short, continuous contact shadow directly under it, falling slightly to the lower right, its edge soft and unbroken, ending close to the product.",
+   "prompt_notes": [
+    "lamp switched off: the card has no lighting record (lit only if the card says so)"
+   ],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-hall-studio-still-table-lamp-1.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (49.03; exposure not matched: check2.py decides)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "__lit_rim__f0.68",
+    "kind": "flat",
+    "recipe": "lit+rim",
+    "fill": 0.68,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -2.46,
+       "dL_p99": 0.0
+      },
+      "left": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.68
+      },
+      "right": {
+       "dL_p50": -4.3,
+       "dL_p99": -1.4
+      },
+      "down": {
+       "dL_p50": -3.16,
+       "dL_p99": 0.0
+      }
+     },
+     "product_rmax": 0.426,
+     "shadow_rmax_p999": 0.475,
+     "fill": 0.68,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.21,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": false,
+      "why": "product r 0.465; shadow r 0.515"
+     },
+     {
+      "variant": "__f0.68",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.68,
+      "check2_ok": false,
+      "why": "shadow r 0.488"
+     },
+     {
+      "variant": "__lit_rim",
+      "kind": "flat",
+      "recipe": "lit+rim",
+      "fill": 0.72,
+      "check2_ok": false,
+      "why": "shadow r 0.501"
+     },
+     {
+      "variant": "__lit_rim__f0.68",
+      "kind": "flat",
+      "recipe": "lit+rim",
+      "fill": 0.68,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-japandi-hall-studio-still-table-lamp-1.png",
+   "eye_verdict": "reject"
+  },
+  {
+   "id": "R-japandi-hall-studio-still-table-lamp-2",
+   "card_id": "table-lamp-aliexpress-chuban-wabi-sabi-ceramic-392322",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#484238",
+   "hex_source": "card dominant_hex",
+   "colour_words": "matte black ceramic and cream fabric",
+   "unit": "one product (a single piece)",
+   "shape_line": "A round matte black ceramic jar base with a rough textured surface, widest at the shoulder, under a wide cream textured fabric cone shade 40 cm across; 46 cm tall overall",
+   "not_line": "a drum shade",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-japandi-hall-studio-still-table-lamp-2.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-japandi-hall-studio-still-table-lamp-2.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": false,
+   "previous_qa": "pass",
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (41.90; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "reject: x1 the cream shade torn at its left and right (default and lit+rim)",
+   "note": null,
+   "style": "japandi",
+   "qa_id": "post 2: torn matte",
+   "post_cause": "eye x1-x2: torn matte at x1: the cast shadow cut to a jagged block at its right end; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "group": "matte",
+   "added_line": "For a clean cut-out: the product stands clearly apart from the backdrop, with a gentle tonal separation all round its outline; its lightest edges and faces read a touch darker and warmer than the paper (soft light, never blown out), so no edge of the product melts into the off-white backdrop. No glow, no bright rim, no light spill on the backdrop. One soft, short, continuous contact shadow directly under it, falling slightly to the lower right, its edge soft and unbroken, ending close to the product.",
+   "prompt_notes": [
+    "lamp switched off: the card has no lighting record (lit only if the card says so)"
+   ],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-hall-studio-still-table-lamp-2.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (41.90; exposure not matched: check2.py decides)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "default",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -1.75,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.68
+      },
+      "right": {
+       "dL_p50": -2.81,
+       "dL_p99": -1.05
+      },
+      "down": {
+       "dL_p50": -4.3,
+       "dL_p99": -0.35
+      }
+     },
+     "product_rmax": 0.405,
+     "shadow_rmax_p999": 0.453,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.19,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     },
+     {
+      "variant": "__lit_rim",
+      "kind": "flat",
+      "recipe": "lit+rim",
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-japandi-hall-studio-still-table-lamp-2.png",
+   "eye_verdict": "reject"
+  },
+  {
+   "id": "R-japandi-hall-studio-still-table-lamp-4",
+   "card_id": "table-lamp-fb63-aliexpress-chuban-wabi-sabi-ceramic-392322",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#484238",
+   "hex_source": "card dominant_hex",
+   "colour_words": "matte black ceramic and cream fabric",
+   "unit": "one product (a single piece)",
+   "shape_line": "A round matte black ceramic jar base with a rough textured surface, widest at the shoulder, under a wide cream textured fabric cone shade 40 cm across; 46 cm tall overall",
+   "not_line": "a drum shade",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-japandi-hall-studio-still-table-lamp-4.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-japandi-hall-studio-still-table-lamp-4.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": false,
+   "previous_qa": "pass",
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (39.69; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "reject: x1 the shade torn at its top left (default 0.68 and lit+rim)",
+   "note": null,
+   "style": "japandi",
+   "qa_id": "post 2: torn matte",
+   "post_cause": "eye x1-x2: torn matte at x1: the lit shade torn at its left; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "group": "matte",
+   "added_line": "For a clean cut-out: the product stands clearly apart from the backdrop, with a gentle tonal separation all round its outline; its lightest edges and faces read a touch darker and warmer than the paper (soft light, never blown out), so no edge of the product melts into the off-white backdrop. No glow, no bright rim, no light spill on the backdrop. One soft, short, continuous contact shadow directly under it, falling slightly to the lower right, its edge soft and unbroken, ending close to the product.",
+   "prompt_notes": [
+    "lamp switched off: the card has no lighting record (lit only if the card says so)"
+   ],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-hall-studio-still-table-lamp-4.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (39.69; exposure not matched: check2.py decides)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "__f0.68",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.68,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -2.46,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.7
+      },
+      "right": {
+       "dL_p50": -2.44,
+       "dL_p99": 0.35
+      },
+      "down": {
+       "dL_p50": -3.24,
+       "dL_p99": 0.0
+      }
+     },
+     "product_rmax": 0.452,
+     "shadow_rmax_p999": 0.446,
+     "fill": 0.68,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.22,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": false,
+      "why": "product r 0.479"
+     },
+     {
+      "variant": "__f0.68",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.68,
+      "check2_ok": true,
+      "why": ""
+     },
+     {
+      "variant": "__lit_rim",
+      "kind": "flat",
+      "recipe": "lit+rim",
+      "fill": 0.72,
+      "check2_ok": false,
+      "why": "product r 0.478"
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-japandi-hall-studio-still-table-lamp-4.png",
+   "eye_verdict": "reject"
+  },
+  {
+   "id": "R-japandi-hall-studio-still-table-lamp-5",
+   "card_id": "table-lamp-fb63-aliexpress-wabi-sabi-retro-ceramic-fabric-533166",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#4B463F",
+   "hex_source": "card dominant_hex",
+   "colour_words": "matte black ceramic and cream fabric",
+   "unit": "one product (a single piece)",
+   "shape_line": "A round, squat matte black ceramic jar base with a slightly rough wabi-sabi surface and a short neck, topped by a wide cream fabric shade shaped like a shallow cone (a coolie shade) 40 cm across; 46 cm tall overall",
+   "not_line": "a drum shade",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-japandi-hall-studio-still-table-lamp-5.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-japandi-hall-studio-still-table-lamp-5.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": false,
+   "previous_qa": "pass",
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (48.76; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "reject: x1 the shade torn at its left (default 0.68); lit+rim fails shadow r and leaves a pale patch at the jar",
+   "note": null,
+   "style": "japandi",
+   "qa_id": "post 2: torn matte",
+   "post_cause": "eye x1-x2: torn matte at x1: the cast shadow cut to a jagged block at its right end; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "group": "matte",
+   "added_line": "For a clean cut-out: the product stands clearly apart from the backdrop, with a gentle tonal separation all round its outline; its lightest edges and faces read a touch darker and warmer than the paper (soft light, never blown out), so no edge of the product melts into the off-white backdrop. No glow, no bright rim, no light spill on the backdrop. One soft, short, continuous contact shadow directly under it, falling slightly to the lower right, its edge soft and unbroken, ending close to the product.",
+   "prompt_notes": [
+    "lamp switched off: the card has no lighting record (lit only if the card says so)"
+   ],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-hall-studio-still-table-lamp-5.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (48.76; exposure not matched: check2.py decides)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "__f0.68",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.68,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -2.81,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.68
+      },
+      "right": {
+       "dL_p50": -4.55,
+       "dL_p99": -1.4
+      },
+      "down": {
+       "dL_p50": -5.26,
+       "dL_p99": -1.05
+      }
+     },
+     "product_rmax": 0.412,
+     "shadow_rmax_p999": 0.464,
+     "fill": 0.68,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.16,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": false,
+      "why": "shadow r 0.49"
+     },
+     {
+      "variant": "__f0.68",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.68,
+      "check2_ok": true,
+      "why": ""
+     },
+     {
+      "variant": "__lit_rim",
+      "kind": "flat",
+      "recipe": "lit+rim",
+      "fill": 0.72,
+      "check2_ok": false,
+      "why": "product r 0.476; shadow r 0.53"
+     },
+     {
+      "variant": "__lit_rim__f0.68",
+      "kind": "flat",
+      "recipe": "lit+rim",
+      "fill": 0.68,
+      "check2_ok": false,
+      "why": "shadow r 0.502"
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-japandi-hall-studio-still-table-lamp-5.png",
+   "eye_verdict": "reject"
+  },
+  {
+   "id": "R-modern-country-dining-studio-still-kitchen-sconce-2",
+   "card_id": "kitchen-sconce-aliexpress-ceramic-brass-arm-036025",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#F1ECE2",
+   "hex_source": "card dominant_hex",
+   "colour_words": "cream glazed ceramic and brass",
+   "unit": "one product (a single piece)",
+   "shape_line": "A round white ceramic wall plate 12 cm across, a short straight brass arm angled out from it, and a small cream ceramic shade hanging down from the arm: a straight ribbed cylinder 13 cm across and 14 cm tall with fine vertical ribs, open at the bottom",
+   "not_line": "a cone shade, not glass",
+   "staging": "It is fixed to the backdrop wall at the height of the camera, with a soft shadow on the wall to the lower right.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-modern-country-dining-studio-still-kitchen-sconce-2.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-modern-country-dining-studio-still-kitchen-sconce-2.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": true,
+   "previous_qa": "pass",
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (20.00; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-28.9%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "reject: x1 the shade's right side cut, and a dark wall shadow on the left of the backplate",
+   "note": null,
+   "style": "modern-country",
+   "qa_id": "post 2: torn matte",
+   "post_cause": "eye x1-x2: torn matte at x1: the cream backplate torn, and a loose shadow patch under the shade; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "group": "matte",
+   "added_line": "For a clean cut-out: the product stands clearly apart from the backdrop, with a gentle tonal separation all round its outline; its lightest edges and faces read a touch darker and warmer than the paper (soft light, never blown out), so no edge of the product melts into the off-white backdrop. No glow, no bright rim, no light spill on the backdrop. One soft, short, continuous shadow on the wall to the lower right of it, its edge soft and unbroken, ending close to the product.",
+   "prompt_notes": [],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-dining-studio-still-kitchen-sconce-2.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (20.00; exposure not matched: check2.py decides)",
+     "ratio_vs_card": "check (3/4 view) (-28.9%)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "default",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -0.02,
+       "dL_p99": 0.7
+      },
+      "left": {
+       "dL_p50": -4.57,
+       "dL_p99": -0.35
+      },
+      "right": {
+       "dL_p50": -0.02,
+       "dL_p99": 0.7
+      },
+      "down": {
+       "dL_p50": -3.14,
+       "dL_p99": 0.35
+      }
+     },
+     "product_rmax": 0.405,
+     "shadow_rmax_p999": 0.45,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.22,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     },
+     {
+      "variant": "__lit_rim",
+      "kind": "flat",
+      "recipe": "lit+rim",
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-modern-country-dining-studio-still-kitchen-sconce-2.png",
+   "eye_verdict": "reject"
+  },
+  {
+   "id": "R-modern-country-dining-studio-still-mug-set-2",
+   "card_id": "mug-set-cj-cream-matte-breakfast-cup",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#EFE9DC",
+   "hex_source": "card dominant_hex",
+   "colour_words": "cream matte",
+   "unit": "one product (a single piece)",
+   "shape_line": "A wide, low porcelain cup 12.6 cm across and 6.3 cm tall, like a small bowl, with a softly rolled rim and one flat ear-shaped handle on the side",
+   "not_line": "a tall mug",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-modern-country-dining-studio-still-mug-set-2.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-modern-country-dining-studio-still-mug-set-2.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": true,
+   "previous_qa": "pass",
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (16.62; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+145.3%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "reject: x1 the cream cup torn through its front (default and lit+rim)",
+   "note": null,
+   "style": "modern-country",
+   "qa_id": "post 2: torn matte",
+   "post_cause": "eye x1-x2: torn matte at x1: the cream cup torn at its left rim; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "group": "matte",
+   "added_line": "For a clean cut-out: the product stands clearly apart from the backdrop, with a gentle tonal separation all round its outline; its lightest edges and faces read a touch darker and warmer than the paper (soft light, never blown out), so no edge of the product melts into the off-white backdrop. No glow, no bright rim, no light spill on the backdrop. One soft, short, continuous contact shadow directly under it, falling slightly to the lower right, its edge soft and unbroken, ending close to the product.",
+   "prompt_notes": [],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-dining-studio-still-mug-set-2.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (16.62; exposure not matched: check2.py decides)",
+     "ratio_vs_card": "check (3/4 view) (+145.3%)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "default",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -0.7,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.7
+      },
+      "right": {
+       "dL_p50": -2.89,
+       "dL_p99": 0.35
+      },
+      "down": {
+       "dL_p50": -1.5,
+       "dL_p99": 0.35
+      }
+     },
+     "product_rmax": 0.39,
+     "shadow_rmax_p999": 0.407,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.17,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     },
+     {
+      "variant": "__lit_rim",
+      "kind": "flat",
+      "recipe": "lit+rim",
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-modern-country-dining-studio-still-mug-set-2.png",
+   "eye_verdict": "reject"
+  },
+  {
+   "id": "R-modern-country-dining-studio-still-bench-pad-2",
+   "card_id": "bench-pad-aliexpress-double-piping-cushion-130x35x5",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#EEE7D9",
+   "hex_source": "card dominant_hex",
+   "colour_words": "rice white linen-look woven fabric",
+   "unit": "one product (a single piece)",
+   "shape_line": "A long flat boxed cushion 130 cm long, 35 cm deep and 5 cm thick, with crisp straight sides and a neat piped seam along both the top and the bottom edges",
+   "not_line": "a pillow, not a mattress",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-modern-country-dining-studio-still-bench-pad-2.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-modern-country-dining-studio-still-bench-pad-2.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": true,
+   "previous_qa": "pass",
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.83; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+2500.0%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "check: x1 clean, the top edge whole (the post cause fixed); x2 a small dark tab stays under the right end",
+   "note": null,
+   "style": "modern-country",
+   "qa_id": "post 2: torn matte",
+   "post_cause": "eye x1-x2: torn matte at x1: the cream pad torn along its top edge; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "group": "matte",
+   "added_line": "For a clean cut-out: the product stands clearly apart from the backdrop, with a gentle tonal separation all round its outline; its lightest edges and faces read a touch darker and warmer than the paper (soft light, never blown out), so no edge of the product melts into the off-white backdrop. No glow, no bright rim, no light spill on the backdrop. One soft, short, continuous contact shadow directly under it, falling slightly to the lower right, its edge soft and unbroken, ending close to the product.",
+   "prompt_notes": [],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-dining-studio-still-bench-pad-2.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (5.83; exposure not matched: check2.py decides)",
+     "ratio_vs_card": "check (3/4 view) (+2500.0%)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "default",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.68
+      },
+      "left": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.7
+      },
+      "right": {
+       "dL_p50": -1.05,
+       "dL_p99": 0.35
+      },
+      "down": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.7
+      }
+     },
+     "product_rmax": 0.363,
+     "shadow_rmax_p999": 0.352,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.2,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     },
+     {
+      "variant": "__lit_rim",
+      "kind": "flat",
+      "recipe": "lit+rim",
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-modern-country-dining-studio-still-bench-pad-2.png",
+   "eye_verdict": "check"
+  },
+  {
+   "id": "R-modern-country-hall-studio-still-console-vessel-4",
+   "card_id": "console-vessel-cj-white-milk-jug-28",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#F0ECE2",
+   "hex_source": "card dominant_hex",
+   "colour_words": "glossy white ceramic",
+   "unit": "one product (a single piece)",
+   "shape_line": "A classic milk jug 28 cm tall and 15 cm across: a rounded belly, a narrowing neck that opens to a wide pouring lip, and a large curved loop handle on the back",
+   "not_line": null,
+   "staging": "It stands on the floor of the backdrop, empty, the spout to the left and the handle to the right.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-modern-country-hall-studio-still-console-vessel-4.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-modern-country-hall-studio-still-console-vessel-4.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": false,
+   "previous_qa": "pass",
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (9.70; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-34.9%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "reject: x1 the white jug torn at the spout and the left of the body (default and lit+rim)",
+   "note": null,
+   "style": "modern-country",
+   "qa_id": "post 2: torn matte",
+   "post_cause": "eye x1-x2: torn matte at x1: the white jug torn through its body; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "group": "matte",
+   "added_line": "For a clean cut-out: the product stands clearly apart from the backdrop, with a gentle tonal separation all round its outline; its lightest edges and faces read a touch darker and warmer than the paper (soft light, never blown out), so no edge of the product melts into the off-white backdrop. No glow, no bright rim, no light spill on the backdrop. One soft, short, continuous contact shadow directly under it, falling slightly to the lower right, its edge soft and unbroken, ending close to the product.",
+   "prompt_notes": [],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-hall-studio-still-console-vessel-4.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (9.70; exposure not matched: check2.py decides)",
+     "ratio_vs_card": "check (3/4 view) (-34.9%)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "default",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -1.75,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.7
+      },
+      "right": {
+       "dL_p50": -2.11,
+       "dL_p99": -0.35
+      },
+      "down": {
+       "dL_p50": -2.89,
+       "dL_p99": 0.35
+      }
+     },
+     "product_rmax": 0.455,
+     "shadow_rmax_p999": 0.477,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.19,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     },
+     {
+      "variant": "__f0.68",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.68,
+      "check2_ok": true,
+      "why": ""
+     },
+     {
+      "variant": "__lit_rim",
+      "kind": "flat",
+      "recipe": "lit+rim",
+      "fill": 0.72,
+      "check2_ok": false,
+      "why": "shadow r 0.482"
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-modern-country-hall-studio-still-console-vessel-4.png",
+   "eye_verdict": "reject"
+  },
+  {
+   "id": "R-nordic-dining-studio-still-centerpiece-vase-2",
+   "card_id": "floor-vase-aliexpress-capiron-zen-ceramic",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#E9E8E4",
+   "hex_source": "card dominant_hex",
+   "colour_words": "matte white with faint horizontal throwing lines",
+   "unit": "one product (a single piece)",
+   "shape_line": "A slim teardrop bottle vase 8 cm across and 25 cm tall: a rounded lower body that tapers smoothly up into a long narrow neck with a small opening",
+   "not_line": null,
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-nordic-dining-studio-still-centerpiece-vase-2.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-nordic-dining-studio-still-centerpiece-vase-2.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": true,
+   "previous_qa": "pass",
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (9.36; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-49.1%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "check: recipe lit+rim: x1 clean; x2 two small nicks on the left contour of the body; the default post tears it at the left",
+   "note": null,
+   "style": "nordic",
+   "qa_id": "post 2: torn matte",
+   "post_cause": "eye x1-x2: torn matte at x1: the white vase torn at its left; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "group": "matte",
+   "added_line": "For a clean cut-out: the product stands clearly apart from the backdrop, with a gentle tonal separation all round its outline; its lightest edges and faces read a touch darker and warmer than the paper (soft light, never blown out), so no edge of the product melts into the off-white backdrop. No glow, no bright rim, no light spill on the backdrop. One soft, short, continuous contact shadow directly under it, falling slightly to the lower right, its edge soft and unbroken, ending close to the product.",
+   "prompt_notes": [],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-dining-studio-still-centerpiece-vase-2.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (9.36; exposure not matched: check2.py decides)",
+     "ratio_vs_card": "check (3/4 view) (-49.1%)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "__lit_rim",
+    "kind": "flat",
+    "recipe": "lit+rim",
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -2.44,
+       "dL_p99": -0.43
+      },
+      "left": {
+       "dL_p50": -1.05,
+       "dL_p99": 0.35
+      },
+      "right": {
+       "dL_p50": -4.65,
+       "dL_p99": -1.83
+      },
+      "down": {
+       "dL_p50": -3.24,
+       "dL_p99": 0.35
+      }
+     },
+     "product_rmax": 0.393,
+     "shadow_rmax_p999": 0.437,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.19,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     },
+     {
+      "variant": "__lit_rim",
+      "kind": "flat",
+      "recipe": "lit+rim",
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-nordic-dining-studio-still-centerpiece-vase-2.png",
+   "eye_verdict": "check"
+  },
+  {
+   "id": "R-nordic-hall-studio-still-bench-cushion-2",
+   "card_id": "bench-cushion-aliexpress-linen-look-flat-cushion-110x35x3",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#E6DFD0",
+   "hex_source": "card dominant_hex",
+   "colour_words": "off-white linen-look weave",
+   "unit": "one product (a single piece)",
+   "shape_line": "A long thin flat cushion 110 cm long, 35 cm deep and 3 cm thick with softly rounded edges",
+   "not_line": "a pillow",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-nordic-hall-studio-still-bench-cushion-2.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-nordic-hall-studio-still-bench-cushion-2.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": false,
+   "previous_qa": "pass",
+   "state": "generated",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (3.18; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+3865.1%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "reject: x1 the cream cushion torn along its top and left half (default and lit+rim)",
+   "note": null,
+   "style": "nordic",
+   "qa_id": "post 2: torn matte",
+   "post_cause": "eye x1-x2: torn matte at x1: the cream cushion torn along its top; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "group": "matte",
+   "added_line": "For a clean cut-out: the product stands clearly apart from the backdrop, with a gentle tonal separation all round its outline; its lightest edges and faces read a touch darker and warmer than the paper (soft light, never blown out), so no edge of the product melts into the off-white backdrop. No glow, no bright rim, no light spill on the backdrop. One soft, short, continuous contact shadow directly under it, falling slightly to the lower right, its edge soft and unbroken, ending close to the product.",
+   "prompt_notes": [],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-bench-cushion-2.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "pass (3.18; exposure not matched: check2.py decides)",
+     "ratio_vs_card": "check (3/4 view) (+3865.1%)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "default",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -0.7,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.7
+      },
+      "right": {
+       "dL_p50": -1.75,
+       "dL_p99": 0.35
+      },
+      "down": {
+       "dL_p50": -0.7,
+       "dL_p99": 0.7
+      }
+     },
+     "product_rmax": 0.369,
+     "shadow_rmax_p999": 0.361,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.2,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     },
+     {
+      "variant": "__lit_rim",
+      "kind": "flat",
+      "recipe": "lit+rim",
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-nordic-hall-studio-still-bench-cushion-2.png",
+   "eye_verdict": "reject"
+  },
+  {
+   "id": "R-nordic-hall-studio-still-exterior-wall-light-1",
+   "card_id": "exterior-wall-light-cj-microcement-up-down-wall-lamp-32-white",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#E3DFD7",
+   "hex_source": "card dominant_hex",
+   "colour_words": "white sand micro-cement, finely textured",
+   "unit": "one product (a single piece)",
+   "shape_line": "A half-round curved wall lamp 32 cm wide, 13.5 cm tall and 13.5 cm deep, its front a smooth curve, open at the top and at the bottom, where three stepped thin rings show inside",
+   "not_line": "a box, not a flat plate",
+   "staging": "It is fixed to the backdrop wall at the height of the camera, with a soft shadow on the wall to the lower right.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-nordic-hall-studio-still-exterior-wall-light-1.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-nordic-hall-studio-still-exterior-wall-light-1.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": false,
+   "previous_qa": "pass",
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (8.26; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+208.1%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "reject: x1 the top right of the light torn (default and lit+rim)",
+   "note": null,
+   "style": "nordic",
+   "qa_id": "post 2: torn matte",
+   "post_cause": "eye x1-x2: torn matte at x1: the lit top right of the light torn; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "group": "matte",
+   "added_line": "For a clean cut-out: the product stands clearly apart from the backdrop, with a gentle tonal separation all round its outline; its lightest edges and faces read a touch darker and warmer than the paper (soft light, never blown out), so no edge of the product melts into the off-white backdrop. No glow, no bright rim, no light spill on the backdrop. One soft, short, continuous shadow on the wall to the lower right of it, its edge soft and unbroken, ending close to the product.",
+   "prompt_notes": [],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-exterior-wall-light-1.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (8.26; exposure not matched: check2.py decides)",
+     "ratio_vs_card": "check (3/4 view) (+208.1%)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "default",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.7
+      },
+      "left": {
+       "dL_p50": -10.33,
+       "dL_p99": 0.32
+      },
+      "right": {
+       "dL_p50": -1.48,
+       "dL_p99": 0.43
+      },
+      "down": {
+       "dL_p50": -13.18,
+       "dL_p99": -1.15
+      }
+     },
+     "product_rmax": 0.397,
+     "shadow_rmax_p999": 0.444,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.0,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     },
+     {
+      "variant": "__lit_rim",
+      "kind": "flat",
+      "recipe": "lit+rim",
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-nordic-hall-studio-still-exterior-wall-light-1.png",
+   "eye_verdict": "reject"
+  },
+  {
+   "id": "R-boho-hall-studio-still-console-vessel-1",
+   "card_id": "nightstand-vase-cj-wabi-stoneware-flared-23",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#6E5444",
+   "hex_source": "card dominant_hex",
+   "colour_words": "dark brown coarse clay belly and a lighter grey-brown speckled funnel neck, raw and matte",
+   "unit": "one product (a single piece)",
+   "shape_line": "A round, squat belly of dark brown coarse clay at the bottom, a narrow waist above it, then a tall wide funnel-shaped neck that flares straight out to the mouth (like an upside-down cone), the mouth the widest point; the neck in a lighter grey-brown speckled raw clay, the belly darker brown",
+   "not_line": "a round moon jar, not a smooth glazed vase",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-boho-hall-studio-still-console-vessel-1.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-boho-hall-studio-still-console-vessel-1.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": true,
+   "previous_qa": "pass",
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (34.06; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-13.8%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok: default post: x1-x2 clean outline, no sliver of the backdrop beside it; lit+rim leaves a pale rim, so the default",
+   "note": null,
+   "style": "boho",
+   "qa_id": "post 2: torn matte",
+   "post_cause": "eye x1-x2: torn matte at x1: a loose sliver of the raw backdrop (its sweep edge) stands beside the vessel as product; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "group": "matte",
+   "added_line": "For a clean cut-out: the product stands clearly apart from the backdrop, with a gentle tonal separation all round its outline; its lightest edges and faces read a touch darker and warmer than the paper (soft light, never blown out), so no edge of the product melts into the off-white backdrop. No glow, no bright rim, no light spill on the backdrop. One soft, short, continuous contact shadow directly under it, falling slightly to the lower right, its edge soft and unbroken, ending close to the product.",
+   "prompt_notes": [],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-boho-hall-studio-still-console-vessel-1.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (34.06; exposure not matched: check2.py decides)",
+     "ratio_vs_card": "check (3/4 view) (-13.8%)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "default",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -2.81,
+       "dL_p99": 0.0
+      },
+      "left": {
+       "dL_p50": -0.7,
+       "dL_p99": 0.35
+      },
+      "right": {
+       "dL_p50": -4.19,
+       "dL_p99": -1.4
+      },
+      "down": {
+       "dL_p50": -5.0,
+       "dL_p99": -0.35
+      }
+     },
+     "product_rmax": 0.441,
+     "shadow_rmax_p999": 0.453,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.18,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     },
+     {
+      "variant": "__lit_rim",
+      "kind": "flat",
+      "recipe": "lit+rim",
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-boho-hall-studio-still-console-vessel-1.png",
+   "eye_verdict": "ok"
+  },
+  {
+   "id": "R-japandi-hall-studio-still-ceiling-light-2",
+   "card_id": "ceiling-light-cj-waxwood-dome-ash-40",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#E9DCC4",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm cream fabric and walnut-coloured wood",
+   "unit": "one product (a single piece)",
+   "shape_line": "A wide shallow dome shade 40 cm across, a scalloped hem, made of cream translucent fabric stretched over thin vertical ribs, topped by a small round walnut-coloured ash wood cap, hanging from a thin cord",
+   "not_line": null,
+   "staging": "It hangs from above on its cord, the cord running straight up out of the frame, the whole shade in frame; no ceiling shown.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-japandi-hall-studio-still-ceiling-light-2.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-japandi-hall-studio-still-ceiling-light-2.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": false,
+   "previous_qa": "pass",
+   "state": "generated",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (3.59; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+53.8%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "reject: check2 passes, but x1 the lit pool on the backdrop under the shade is kept as a pale patch",
+   "note": null,
+   "style": "japandi",
+   "qa_id": "post 3: check2 raw edge",
+   "post_cause": "product r 0.485; shadow r 0.544; raw edge dL 4.33",
+   "group": "edge",
+   "added_line": "Framing: the whole product sits well inside the square, filling about 68 percent of the frame, with wide, even, empty backdrop margins on every side; the backdrop keeps one even tone right out to all four edges of the frame, no vignette, no darker corners, no edge or end of the paper visible. No shadow on the backdrop: the lamp hangs well clear of it.",
+   "prompt_notes": [
+    "staging line replaced by the pendant framing line"
+   ],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-hall-studio-still-ceiling-light-2.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fix-in-code (3.59; exposure not matched: check2.py decides)",
+     "ratio_vs_card": "check (3/4 view) (+53.8%)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "default",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -1.4,
+       "dL_p99": 0.0
+      },
+      "left": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.7
+      },
+      "right": {
+       "dL_p50": -2.89,
+       "dL_p99": -0.35
+      },
+      "down": {
+       "dL_p50": -1.05,
+       "dL_p99": 0.35
+      }
+     },
+     "product_rmax": 0.429,
+     "shadow_rmax_p999": 0.452,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.2,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-japandi-hall-studio-still-ceiling-light-2.png",
+   "eye_verdict": "reject"
+  },
+  {
+   "id": "R-modern-country-dining-studio-still-dining-pendant-1",
+   "card_id": "dining-pendant-aliexpress-pleated-cone-shade-41",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#EEEBE6",
+   "hex_source": "card dominant_hex",
+   "colour_words": "white",
+   "unit": "one product (a single piece)",
+   "shape_line": "A wide cone-shaped lampshade 41 cm across the bottom rim and about 22 cm tall, made of crisp, closely spaced accordion pleats of stiff fabric, a small round top opening with a metal E27 ring; the shade only, no bulb, no cord, no lamp base",
+   "not_line": "a lamp with a base, not a drum shade",
+   "staging": "It rests upright on its bottom rim on the floor of the backdrop.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-modern-country-dining-studio-still-dining-pendant-1.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-modern-country-dining-studio-still-dining-pendant-1.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": true,
+   "previous_qa": "pass",
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (8.74; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "ok: x1-x2 the shade whole and centred (check2 centre 0.5, 0.5)",
+   "note": null,
+   "style": "modern-country",
+   "qa_id": "post 3: check2 pendant framing",
+   "post_cause": "centre [0.5, 0.472]",
+   "group": "pendant",
+   "added_line": "Framing: the whole product centred in the square both ways, filling about 72 percent of the frame, with even empty margins on every side; one soft, short contact shadow just under it to the lower right.",
+   "prompt_notes": [],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-dining-studio-still-dining-pendant-1.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (8.74; exposure not matched: check2.py decides)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "default",
+    "kind": "pendant",
+    "recipe": null,
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -1.05,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": -0.02,
+       "dL_p99": 0.7
+      },
+      "right": {
+       "dL_p50": -6.75,
+       "dL_p99": -0.7
+      },
+      "down": {
+       "dL_p50": -0.37,
+       "dL_p99": 0.7
+      }
+     },
+     "product_rmax": 0.403,
+     "shadow_rmax_p999": 0.45,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.489
+     ]
+    },
+    "raw_edge_dL_max": 0.22,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "pendant",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-modern-country-dining-studio-still-dining-pendant-1.png",
+   "eye_verdict": "ok"
+  },
+  {
+   "id": "R-nordic-dining-studio-still-dining-pendant-2",
+   "card_id": "dining-pendant-cj-black-ring-cloth-lantern-50",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#EEE6D6",
+   "hex_source": "card dominant_hex",
+   "colour_words": "warm cream fabric with black rings and ribs",
+   "unit": "one product (a single piece)",
+   "shape_line": "A round flattened cloth lantern 50 cm across and 36 cm tall: cream fabric panels stretched between thin vertical black ribs, a black ring at the top and the bottom, hanging from a thin cord",
+   "not_line": "a paper ball, not a drum",
+   "staging": "It hangs from above on its cord, the cord running straight up out of the frame, the whole shade in frame; no ceiling shown.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-nordic-dining-studio-still-dining-pendant-2.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-nordic-dining-studio-still-dining-pendant-2.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": true,
+   "previous_qa": "pass",
+   "state": "generated",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (4.26; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+38.9%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "ok: x1-x2 clean, canopy, cord and lantern whole and centred, but only with the post's kind flat: post.py picks kind pendant by slot (the shade's rows) and that fails product r 0.50 and centre",
+   "note": null,
+   "style": "nordic",
+   "qa_id": "post 3: check2 pendant framing",
+   "post_cause": "product r 0.505; shadow r 0.506; fill 0.812; centre [0.5, 0.406]",
+   "group": "pendant",
+   "added_line": "No shadow on the backdrop: the lamp hangs well clear of it.",
+   "prompt_notes": [
+    "staging line replaced by the pendant framing line (cord out of frame -> short cord and canopy in frame)"
+   ],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-dining-studio-still-dining-pendant-2.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fix-in-code (4.26; exposure not matched: check2.py decides)",
+     "ratio_vs_card": "check (3/4 view) (+38.9%)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "__flat",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -0.7,
+       "dL_p99": 0.68
+      },
+      "left": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.7
+      },
+      "right": {
+       "dL_p50": -2.19,
+       "dL_p99": 0.35
+      },
+      "down": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.7
+      }
+     },
+     "product_rmax": 0.369,
+     "shadow_rmax_p999": 0.411,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.17,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "pendant",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": false,
+      "why": "product r 0.5; shadow r 0.5; fill 0.762; centre [0.5, 0.381]"
+     },
+     {
+      "variant": "__flat",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-nordic-dining-studio-still-dining-pendant-2.png",
+   "eye_verdict": "ok"
+  },
+  {
+   "id": "R-nordic-master-studio-still-pendant-1",
+   "card_id": "pendant-cj-light-wood-slat-drum-43",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#D2A877",
+   "hex_source": "card dominant_hex",
+   "colour_words": "natural honey wood",
+   "unit": "one product (a single piece)",
+   "shape_line": "A wide, low rounded drum pendant 43 cm across and 28 cm tall made of many thin vertical natural wood slats arranged in a ring, the shape flaring in a soft bulge at its middle, a small wooden cap on top, hanging from a thin cord",
+   "not_line": null,
+   "staging": "It hangs from above on its cord, the cord running straight up out of the frame, the whole shade in frame; no ceiling shown.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-nordic-master-studio-still-pendant-1.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-nordic-master-studio-still-pendant-1.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": false,
+   "previous_qa": "pass",
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (10.40; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+34.4%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "reject: the raw shows the paper's sweep edge at the right and the post keeps a sliver of it beside the lamp; the cord much longer than asked",
+   "note": null,
+   "style": "nordic",
+   "qa_id": "post 3: check2 pendant framing",
+   "post_cause": "product r 0.503; shadow r 0.504; centre [0.5, 0.361]",
+   "group": "pendant",
+   "added_line": "No shadow on the backdrop: the lamp hangs well clear of it.",
+   "prompt_notes": [
+    "staging line replaced by the pendant framing line (cord out of frame -> short cord and canopy in frame)"
+   ],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-master-studio-still-pendant-1.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (10.40; exposure not matched: check2.py decides)",
+     "ratio_vs_card": "check (3/4 view) (+34.4%)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "__flat",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -1.4,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.68
+      },
+      "right": {
+       "dL_p50": -4.3,
+       "dL_p99": 0.35
+      },
+      "down": {
+       "dL_p50": -1.75,
+       "dL_p99": 0.35
+      }
+     },
+     "product_rmax": 0.426,
+     "shadow_rmax_p999": 0.44,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.19,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "pendant",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": false,
+      "why": "product r 0.57; shadow r 0.586; centre [0.5, 0.334]"
+     },
+     {
+      "variant": "__flat",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-nordic-master-studio-still-pendant-1.png",
+   "eye_verdict": "reject"
+  },
+  {
+   "id": "R-nordic-master-studio-still-pendant-9",
+   "card_id": "pendant-cj-oak-stem-fabric-drum",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#EFE6D8",
+   "hex_source": "card dominant_hex",
+   "colour_words": "cream fabric and light oak",
+   "unit": "one product (a single piece)",
+   "shape_line": "A plain cylindrical drum shade of cream fabric 40 cm across and about 20 cm tall, open at the bottom, hanging from a short straight light oak stem with a small white canopy cap above it",
+   "not_line": null,
+   "staging": "It hangs from above on its cord, the cord running straight up out of the frame, the whole shade in frame; no ceiling shown.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-nordic-master-studio-still-pendant-9.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-nordic-master-studio-still-pendant-9.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": false,
+   "previous_qa": "pass",
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.35; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "eye": "reject: x1 the cream drum torn at its left and a ghost patch round the canopy",
+   "note": null,
+   "style": "nordic",
+   "qa_id": "post 3: check2 pendant framing",
+   "post_cause": "product r 0.509; shadow r 0.508; fill 0.771; centre [0.5, 0.386]",
+   "group": "pendant",
+   "added_line": "No shadow on the backdrop: the lamp hangs well clear of it.",
+   "prompt_notes": [
+    "staging line replaced by the pendant framing line (cord out of frame -> short cord and canopy in frame)"
+   ],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-master-studio-still-pendant-9.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (5.35; exposure not matched: check2.py decides)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "__flat",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.68
+      },
+      "left": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.7
+      },
+      "right": {
+       "dL_p50": -1.4,
+       "dL_p99": 0.68
+      },
+      "down": {
+       "dL_p50": -0.7,
+       "dL_p99": 0.68
+      }
+     },
+     "product_rmax": 0.415,
+     "shadow_rmax_p999": 0.468,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.17,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "pendant",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": false,
+      "why": "product r 0.501; shadow r 0.488; centre [0.5, 0.373]"
+     },
+     {
+      "variant": "__flat",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-nordic-master-studio-still-pendant-9.png",
+   "eye_verdict": "reject"
+  },
+  {
+   "id": "R-nordic-master-studio-still-planter-1",
+   "card_id": "planter-cj-seagrass-belly",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#C29A66",
+   "hex_source": "card dominant_hex",
+   "colour_words": "natural warm honey seagrass",
+   "unit": "one product (a single piece)",
+   "shape_line": "A round woven seagrass basket that bulges out in a soft belly and narrows to a folded rolled rim, two thin twisted seagrass loop handles on the rim; 35 cm across and 37 cm tall",
+   "not_line": "a straight bin",
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-nordic-master-studio-still-planter-1.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-nordic-master-studio-still-planter-1.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": true,
+   "previous_qa": "pass",
+   "state": "generated",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (2.82; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+21.3%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": true,
+   "eye": "reject: check2 shadow r 0.518 at 0.72 and 0.491 at 0.68: the shadow still too long; x1 the basket itself whole",
+   "note": null,
+   "style": "nordic",
+   "qa_id": "post 3: check2 shadow length",
+   "post_cause": "product r 0.467; shadow r 0.488",
+   "group": "shadowlen",
+   "added_line": "Framing and shadow: the whole product, handles included, sits well inside the square, filling about 68 percent of the frame with wide even margins; its only shadow is a small, tight, soft contact shadow just under the base, reaching no further than about a tenth of its width to the lower right; no long cast shadow.",
+   "prompt_notes": [],
+   "post_src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-master-studio-still-planter-1.png",
+   "post_recipe": null,
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "pass (2.82; exposure not matched: check2.py decides)",
+     "ratio_vs_card": "check (3/4 view) (+21.3%)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "__f0.68",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.68,
+    "check2_ok": false,
+    "check2_why": "shadow r 0.491",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -1.05,
+       "dL_p99": 0.35
+      },
+      "left": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.7
+      },
+      "right": {
+       "dL_p50": -2.46,
+       "dL_p99": -0.7
+      },
+      "down": {
+       "dL_p50": -2.81,
+       "dL_p99": 0.32
+      }
+     },
+     "product_rmax": 0.44,
+     "shadow_rmax_p999": 0.491,
+     "fill": 0.68,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.16,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": false,
+      "why": "product r 0.467; shadow r 0.518"
+     },
+     {
+      "variant": "__f0.68",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.68,
+      "check2_ok": false,
+      "why": "shadow r 0.491"
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-nordic-master-studio-still-planter-1.png",
+   "eye_verdict": "reject"
+  },
+  {
+   "id": "R-mediterranean-kitchen-studio-still-bench-pad-1",
+   "card_id": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5",
+   "sku": null,
+   "option": {
+    "color": "Khaki"
+   },
+   "option_value": "color-9-khaki",
+   "hex_used": "#BFAE8A",
+   "hex_source": "option hex",
+   "colour_words": "color 9 khaki",
+   "unit": "one product (a single piece)",
+   "shape_line": null,
+   "not_line": null,
+   "staging": "It stands on the floor of the backdrop.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-mediterranean-kitchen-studio-still-bench-pad-1.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-mediterranean-kitchen-studio-still-bench-pad-1.json",
+   "kind": "post retake (framing / shadow / separation line added; shape and colour lines unchanged)",
+   "tour": false,
+   "previous_qa": null,
+   "state": "generated",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (3.23; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+2939.8%)",
+    "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)"
+   },
+   "auto_gates_pass": true,
+   "eye": "check: recipe pad: x1 the corners whole and the shadow continuous (the post cause fixed); x2 two small light nicks on the top edge at the left; the pad stands on its long edge where the old take lay flat (master-designer to decide)",
+   "note": null,
+   "style": "mediterranean",
+   "qa_id": "post 4: MOCK39/40 pad",
+   "post_cause": "eye x1-x2: not clean at x1-x2: the pad keeps a torn notch at its top left corner and a broken shadow edge at the left (recipe pad) (frontend-dev, MOCK40)",
+   "group": "pad",
+   "added_line": "The whole pad sits well inside the square with wide even margins, all four corners crisp, square and complete, nothing cut or notched. For a clean cut-out: the product stands clearly apart from the backdrop, with a gentle tonal separation all round its outline; its lightest edges and faces read a touch darker and warmer than the paper (soft light, never blown out), so no edge of the product melts into the off-white backdrop. No glow, no bright rim, no light spill on the backdrop. One soft, short, continuous contact shadow directly under it, falling slightly to the lower right, its edge soft and unbroken, ending close to the product.",
+   "prompt_notes": [],
+   "post_src": "assets/renders/fb101-ap2-stills-2026-12-17/R-mediterranean-kitchen-studio-still-bench-pad-1.png",
+   "post_recipe": "pad",
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "pass (3.23; exposure not matched: check2.py decides)",
+     "ratio_vs_card": "check (3/4 view) (+2939.8%)",
+     "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)"
+    },
+    "post_tool": "studio.from_raw (brand-launch 965405f1, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (post.py gate())",
+    "post_variant": "__pad",
+    "kind": "flat",
+    "recipe": "pad",
+    "fill": 0.72,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -0.02,
+       "dL_p99": 0.7
+      },
+      "left": {
+       "dL_p50": 0.0,
+       "dL_p99": 0.7
+      },
+      "right": {
+       "dL_p50": -2.44,
+       "dL_p99": -0.35
+      },
+      "down": {
+       "dL_p50": -0.7,
+       "dL_p99": 0.35
+      }
+     },
+     "product_rmax": 0.413,
+     "shadow_rmax_p999": 0.459,
+     "fill": 0.721,
+     "centre": [
+      0.5,
+      0.5
+     ]
+    },
+    "raw_edge_dL_max": 0.14,
+    "tried": [
+     {
+      "variant": "default",
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     },
+     {
+      "variant": "__pad",
+      "kind": "flat",
+      "recipe": "pad",
+      "fill": 0.72,
+      "check2_ok": true,
+      "why": ""
+     }
+    ]
+   },
+   "earlier_take": "$HD_SCRATCH/fb123-post-retake/take1/R-mediterranean-kitchen-studio-still-bench-pad-1.png",
+   "eye_verdict": "check"
+  }
+ ],
+ "post": "assets/renders/fb123-post-2026-12-19/index.json (branch claude/agent-system-brand-launch-ax87dv, commit 965405f1)",
+ "second_rejects_not_shot": [
+  {
+   "qa_id": "post 3: check2 raw edge",
+   "id": "R-boho-hall-studio-still-hanging-planter-1",
+   "card_id": "hanging-planter-aliexpress-leather-sling-planter-pair-brown-580237",
+   "cause": "product r 0.478; raw edge dL 4.4",
+   "why": "second reject: already had its one retake (ledger attempts 2, an earlier take in fb123-stills-new-2026-12-19); studio-stills 7: no third take of one method"
+  }
+ ],
+ "second_rejects_after_retake": [
+  {
+   "qa_id": "post 1: shadow side",
+   "id": "R-nordic-hall-studio-still-wall-hooks-2",
+   "card_id": "wall-hooks-aliexpress-pine-oval-pegs-4pcs",
+   "post_cause": "eye x1-x2: shadow side: the hooks cast their shadow to the left (the house light falls from the left, the shadow goes right and down); a raw matter, not the mask: a retake (frontend-dev, MOCK40)",
+   "why": "second reject after this one retake (studio-stills 7): x2 each peg still casts a soft shadow to its lower left (check2 left dL p50 -1.4 vs right -0.35): the post cause is not fixed"
+  },
+  {
+   "qa_id": "post 2: torn matte",
+   "id": "R-japandi-hall-studio-still-table-lamp-1",
+   "card_id": "table-lamp-aliexpress-wabi-sabi-retro-ceramic-533166",
+   "post_cause": "eye x1-x2: torn matte at x1: the shade torn at its top left and the cast shadow cut to a jagged block at its right end; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "why": "second reject after this one retake (studio-stills 7): check2 clears only with lit+rim at fill 0.68, and that post leaves pale backdrop patches beside the jar and a cast shadow cut square at its right end; the default post fails shadow r"
+  },
+  {
+   "qa_id": "post 2: torn matte",
+   "id": "R-japandi-hall-studio-still-table-lamp-2",
+   "card_id": "table-lamp-aliexpress-chuban-wabi-sabi-ceramic-392322",
+   "post_cause": "eye x1-x2: torn matte at x1: the cast shadow cut to a jagged block at its right end; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "why": "second reject after this one retake (studio-stills 7): x1 the cream shade torn at its left and right (default and lit+rim)"
+  },
+  {
+   "qa_id": "post 2: torn matte",
+   "id": "R-japandi-hall-studio-still-table-lamp-4",
+   "card_id": "table-lamp-fb63-aliexpress-chuban-wabi-sabi-ceramic-392322",
+   "post_cause": "eye x1-x2: torn matte at x1: the lit shade torn at its left; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "why": "second reject after this one retake (studio-stills 7): x1 the shade torn at its top left (default 0.68 and lit+rim)"
+  },
+  {
+   "qa_id": "post 2: torn matte",
+   "id": "R-japandi-hall-studio-still-table-lamp-5",
+   "card_id": "table-lamp-fb63-aliexpress-wabi-sabi-retro-ceramic-fabric-533166",
+   "post_cause": "eye x1-x2: torn matte at x1: the cast shadow cut to a jagged block at its right end; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "why": "second reject after this one retake (studio-stills 7): x1 the shade torn at its left (default 0.68); lit+rim fails shadow r and leaves a pale patch at the jar"
+  },
+  {
+   "qa_id": "post 2: torn matte",
+   "id": "R-modern-country-dining-studio-still-kitchen-sconce-2",
+   "card_id": "kitchen-sconce-aliexpress-ceramic-brass-arm-036025",
+   "post_cause": "eye x1-x2: torn matte at x1: the cream backplate torn, and a loose shadow patch under the shade; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "why": "second reject after this one retake (studio-stills 7): x1 the shade's right side cut, and a dark wall shadow on the left of the backplate"
+  },
+  {
+   "qa_id": "post 2: torn matte",
+   "id": "R-modern-country-dining-studio-still-mug-set-2",
+   "card_id": "mug-set-cj-cream-matte-breakfast-cup",
+   "post_cause": "eye x1-x2: torn matte at x1: the cream cup torn at its left rim; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "why": "second reject after this one retake (studio-stills 7): x1 the cream cup torn through its front (default and lit+rim)"
+  },
+  {
+   "qa_id": "post 2: torn matte",
+   "id": "R-modern-country-hall-studio-still-console-vessel-4",
+   "card_id": "console-vessel-cj-white-milk-jug-28",
+   "post_cause": "eye x1-x2: torn matte at x1: the white jug torn through its body; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "why": "second reject after this one retake (studio-stills 7): x1 the white jug torn at the spout and the left of the body (default and lit+rim)"
+  },
+  {
+   "qa_id": "post 2: torn matte",
+   "id": "R-nordic-hall-studio-still-bench-cushion-2",
+   "card_id": "bench-cushion-aliexpress-linen-look-flat-cushion-110x35x3",
+   "post_cause": "eye x1-x2: torn matte at x1: the cream cushion torn along its top; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "why": "second reject after this one retake (studio-stills 7): x1 the cream cushion torn along its top and left half (default and lit+rim)"
+  },
+  {
+   "qa_id": "post 2: torn matte",
+   "id": "R-nordic-hall-studio-still-exterior-wall-light-1",
+   "card_id": "exterior-wall-light-cj-microcement-up-down-wall-lamp-32-white",
+   "post_cause": "eye x1-x2: torn matte at x1: the lit top right of the light torn; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "why": "second reject after this one retake (studio-stills 7): x1 the top right of the light torn (default and lit+rim)"
+  },
+  {
+   "qa_id": "post 3: check2 raw edge",
+   "id": "R-japandi-hall-studio-still-ceiling-light-2",
+   "card_id": "ceiling-light-cj-waxwood-dome-ash-40",
+   "post_cause": "product r 0.485; shadow r 0.544; raw edge dL 4.33",
+   "why": "second reject after this one retake (studio-stills 7): check2 passes, but x1 the lit pool on the backdrop under the shade is kept as a pale patch"
+  },
+  {
+   "qa_id": "post 3: check2 pendant framing",
+   "id": "R-nordic-master-studio-still-pendant-1",
+   "card_id": "pendant-cj-light-wood-slat-drum-43",
+   "post_cause": "product r 0.503; shadow r 0.504; centre [0.5, 0.361]",
+   "why": "second reject after this one retake (studio-stills 7): the raw shows the paper's sweep edge at the right and the post keeps a sliver of it beside the lamp; the cord much longer than asked"
+  },
+  {
+   "qa_id": "post 3: check2 pendant framing",
+   "id": "R-nordic-master-studio-still-pendant-9",
+   "card_id": "pendant-cj-oak-stem-fabric-drum",
+   "post_cause": "product r 0.509; shadow r 0.508; fill 0.771; centre [0.5, 0.386]",
+   "why": "second reject after this one retake (studio-stills 7): x1 the cream drum torn at its left and a ghost patch round the canopy"
+  },
+  {
+   "qa_id": "post 3: check2 shadow length",
+   "id": "R-nordic-master-studio-still-planter-1",
+   "card_id": "planter-cj-seagrass-belly",
+   "post_cause": "product r 0.467; shadow r 0.488",
+   "why": "second reject after this one retake (studio-stills 7): check2 shadow r 0.518 at 0.72 and 0.491 at 0.68: the shadow still too long; x1 the basket itself whole"
+  }
+ ],
+ "spend": {
+  "calls": 24,
+  "usd": 1.62,
+  "model": "gemini-3.1-flash-image (nano-banana-2) 1K 1:1, text only",
+  "render_ledger_usd": 61.9948,
+  "sweep_ledger_usd": 6.0561,
+  "both_usd": 68.0509,
+  "cap_both_usd": 77
+ },
+ "post_sheet": "sheet-post.jpg (the chosen post of each take at x1, 512 px)"
+}
