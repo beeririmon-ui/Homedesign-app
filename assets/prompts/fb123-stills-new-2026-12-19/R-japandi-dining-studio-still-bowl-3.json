@@ -12,25 +12,48 @@
  },
  "input": "none (text only)",
  "seed": "not seedable (Gemini image API: no seed parameter)",
- "prompt": "Studio product photograph of one product (a single piece) exactly as described (same shape, colours and materials): charred paulownia footed bowl, 23 cm. A wide shallow wooden bowl 23 cm across and 9 cm tall on a short round pedestal foot; the bowl has a slightly thickened rim and a softly curved wall. 23 cm wide and 9 cm tall, about 2.6 times as wide as it is tall. It is not a plate, not a deep bowl. Material: paulownia wood, charred / black finish. Texture: turned solid paulownia with open grain under a charred matte finish; wide shallow bowl on a low turned foot. Colour: burnt fire-colour wood: charred near-black with warm brown grain showing through (#2B2622). It stands on the floor of the backdrop. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
- "prompt_sha": "0b3e6f3b81a307bc",
- "hex": "#2B2622",
- "hex_source": "card dominant_hex",
+ "prompt": "Studio product photograph of one product (a single piece) exactly as described (same shape, colours and materials): charred paulownia footed bowl, 23 cm. A wide shallow wooden bowl 23 cm across and 9 cm tall on a short round pedestal foot; the bowl has a slightly thickened rim and a softly curved wall. 23 cm wide and 9 cm tall, about 2.6 times as wide as it is tall. It is not a plate, not a deep bowl. Material: paulownia wood, charred / black finish. Texture: turned solid paulownia with open grain under a charred matte finish; wide shallow bowl on a low turned foot. Colour: \"fire colour\": deep warm brown charred wood whose burnt grain shows as lighter honey-brown streaks and rings; not a uniform black (#4A3426). It stands on the floor of the backdrop. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "f65b06028069e517",
+ "hex": "#4A3426",
+ "hex_source": "stills-shape.json (set by eye from the SKU photo)",
  "shape": {
   "name": "charred paulownia footed bowl, 23 cm",
   "shape": "A wide shallow wooden bowl 23 cm across and 9 cm tall on a short round pedestal foot; the bowl has a slightly thickened rim and a softly curved wall",
-  "colour": "burnt fire-colour wood: charred near-black with warm brown grain showing through",
+  "colour": "\"fire colour\": deep warm brown charred wood whose burnt grain shows as lighter honey-brown streaks and rings; not a uniform black",
   "not": "a plate, not a deep bowl",
-  "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
+  "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH",
+  "hex": "#4A3426"
  },
  "take": 1,
- "earlier": [],
+ "earlier": [
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/take1/R-japandi-dining-studio-still-bowl-3.png",
+   "state": "gate-fail",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (8.93; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+156.2%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "0b3e6f3b81a307bc",
+   "finished": "2026-12-19T01:32:28+00:00",
+   "cost_usd": 0.0675,
+   "qa_verdict": null,
+   "qa_reasons": null,
+   "round": "fb123-stills-new-2026-12-19"
+  }
+ ],
  "ledger": "status/render-ledger.json#R-japandi-dining-studio-still-bowl-3",
  "state": "gate-fail",
  "gates": {
   "decode_aspect": "pass",
-  "dE00_vs_card": "fail (8.93; exposure not matched: check2.py decides)",
-  "ratio_vs_card": "check (3/4 view) (+156.2%)",
+  "dE00_vs_card": "fail (9.94; exposure not matched: check2.py decides)",
+  "ratio_vs_card": "check (3/4 view) (+152.8%)",
   "pixcheck": "pass (no copy)",
   "deferred": [
    "shadow side (check2.py halo_by_side)",

@@ -12,25 +12,47 @@
  },
  "input": "none (text only)",
  "seed": "not seedable (Gemini image API: no seed parameter)",
- "prompt": "Studio product photograph of one product (a single piece) exactly as described (same shape, colours and materials): double-piped boxed bench cushion, rice white, 110 x 35 x 5 cm. A long flat boxed cushion 110 cm long, 35 cm deep and 5 cm thick, with crisp straight sides and a neat piped seam along both the top and the bottom edges. 110 cm wide and 5 cm tall, 35 cm deep, about 22.0 times as wide as it is tall. It is not a pillow. Material: linen-look woven canvas, PE / high-density foam, zipped removable cover, anti-slip bottom. Texture: linen-look basket weave, boxed 5 cm with self piping on both edges. Colour: rice white linen-look woven fabric (#EEE7D9). It stands on the floor of the backdrop. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
- "prompt_sha": "f369f6026875c3ab",
+ "prompt": "Studio product photograph of one product (a single piece) exactly as described (same shape, colours and materials): double-piped boxed bench cushion, rice white, 110 x 35 x 5 cm. A long flat boxed cushion 110 cm long, 35 cm deep and 5 cm thick, with crisp straight sides and a neat piped seam along both the top and the bottom edges. 110 cm wide and 5 cm tall, 35 cm deep, about 22.0 times as wide as it is tall. It is not a pillow; no dark band, no plinth and no base under it: the whole cushion, its sides and its underside edge, is one fabric colour. Material: linen-look woven canvas, PE / high-density foam, zipped removable cover, anti-slip bottom. Texture: linen-look basket weave, boxed 5 cm with self piping on both edges. Colour: rice white linen-look woven fabric (#EEE7D9). It stands on the floor of the backdrop. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "80cd85128aac81c7",
  "hex": "#EEE7D9",
  "hex_source": "card dominant_hex",
  "shape": {
   "name": "double-piped boxed bench cushion, rice white, 110 x 35 x 5 cm",
   "shape": "A long flat boxed cushion 110 cm long, 35 cm deep and 5 cm thick, with crisp straight sides and a neat piped seam along both the top and the bottom edges",
   "colour": "rice white linen-look woven fabric",
-  "not": "a pillow",
+  "not": "a pillow; no dark band, no plinth and no base under it: the whole cushion, its sides and its underside edge, is one fabric colour",
   "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
  },
  "take": 1,
- "earlier": [],
+ "earlier": [
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/take1/R-modern-country-hall-studio-still-bench-cushion-2.png",
+   "state": "gate-fail",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.61; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+2296.8%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "f369f6026875c3ab",
+   "finished": "2026-12-19T01:51:17+00:00",
+   "cost_usd": 0.0675,
+   "qa_verdict": null,
+   "qa_reasons": null,
+   "round": "fb123-stills-new-2026-12-19"
+  }
+ ],
  "ledger": "status/render-ledger.json#R-modern-country-hall-studio-still-bench-cushion-2",
- "state": "gate-fail",
+ "state": "generated",
  "gates": {
   "decode_aspect": "pass",
-  "dE00_vs_card": "fail (5.61; exposure not matched: check2.py decides)",
-  "ratio_vs_card": "check (3/4 view) (+2296.8%)",
+  "dE00_vs_card": "fix-in-code (4.90; exposure not matched: check2.py decides)",
+  "ratio_vs_card": "check (3/4 view) (+2100.0%)",
   "pixcheck": "pass (no copy)",
   "deferred": [
    "shadow side (check2.py halo_by_side)",

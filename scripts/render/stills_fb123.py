@@ -298,7 +298,9 @@ def review(a):
     out = a.out if os.path.isabs(a.out) else C.rp(a.out)
     os.makedirs(out, exist_ok=True)
     items = []
-    rows = list(doc['jobs']) + list(doc.get('reject_retries') or []) + list(extra.get('jobs') or [])
+    ex = list(extra.get('jobs') or [])
+    ex_ids = {r['id'] for r in ex}  # a code-fixed version replaces the raw take of the same job
+    rows = [r for r in list(doc['jobs']) + list(doc.get('reject_retries') or []) if r['id'] not in ex_ids] + ex
     for r in rows:
         e = L.get(r['id']) or {}
         src = r.get('png_src') or (e.get('output') if e.get('round') == ROUND else None)
@@ -308,13 +310,14 @@ def review(a):
         f = P.facts(card, r.get('pick_option'))
         dst = os.path.join(out, r['id'] + '.png')
         shutil.copy2(src, dst)
-        ear = (e.get('earlier') or [{}])[-1] if r.get('take', 1) > 1 or r.get('png_src') else {}
+        own2 = any(x.get('round') == ROUND for x in (e.get('earlier') or []))  # a second take within FB123 (after the eye check)
+        ear = (e.get('earlier') or [{}])[-1] if r.get('take', 1) > 1 or r.get('png_src') or own2 else {}
         g = r.get('gates') or {k: v for k, v in (e.get('gates') or {}).items() if k != 'deferred'}
         it = dict(id=r['id'], card_id=r['card_id'], sku=r.get('sku'), option=r.get('pick_option'), option_value=f.get('option_value'),
                   hex_used=f.get('hex'), hex_source=f.get('hex_src'), colour_words=f.get('colour_words'), unit=P.unit_of(f),
                   shape_line=(f.get('shape') or {}).get('shape'), not_line=(f.get('shape') or {}).get('not'), staging=P.staging(f).strip(),
                   png=os.path.relpath(dst, C.rp()), prompt_record=f'assets/prompts/{ROUND}/{r["id"]}.json' if not r.get('png_src') else None,
-                  kind=r.get('kind') or ('second take' if r.get('take') == 2 else 'first take'), tour=r.get('tour'),
+                  kind=r.get('kind') or ('second take (FB123 eye reject or check)' if own2 else 'second take' if r.get('take') == 2 else 'first take'), tour=r.get('tour'),
                   previous_qa=r.get('prev_qa'), state=r.get('state') or e.get('state'), auto_gates=g,
                   auto_gates_pass=(r.get('auto_pass') if 'auto_pass' in r else e.get('state') == 'generated'),
                   eye=eye.get(r['id']), note=r.get('note'),

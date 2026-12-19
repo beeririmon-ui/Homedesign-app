@@ -96,6 +96,34 @@ def fix_stool(src, dst):
                 changed_px=int(region.sum()))
 
 
+def fix_corner(src, dst, x1=0.22, y1=0.40):
+    """a studio prop (a softbox edge) in the top-left corner: the same backdrop model as fix_stool, on x < x1, y < y1"""
+    im = cv2.imread(src)
+    h, w = im.shape[:2]
+    lab = lab_of(im)
+    dark = (lab[..., 0] < 80) | (np.abs(lab[..., 1]) > 6)
+    region = np.zeros((h, w), bool)
+    region[: int(y1 * h), : int(x1 * w)] = True
+    prod = product_mask(im) & ~region
+    keep = cv2.dilate(prod.astype(np.uint8), np.ones((25, 25), np.uint8)) > 0
+    region &= ~keep
+    fitm = ~keep & ~cv2.dilate(region.astype(np.uint8), np.ones((41, 41), np.uint8)).astype(bool) & ~dark
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    xn, yn = xx / w, yy / h
+    A = np.stack([np.ones_like(xn), xn, yn, xn * yn, xn ** 2, yn ** 2], -1)
+    sel = fitm[::4, ::4]
+    model = np.zeros_like(im, dtype=np.float32)
+    for c in range(3):
+        coef, *_ = np.linalg.lstsq(A[::4, ::4][sel], im[::4, ::4, c][sel].astype(np.float32), rcond=None)
+        model[..., c] = A @ coef
+    wgt = cv2.GaussianBlur(cv2.dilate(region.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 8)[..., None]
+    wgt[keep] = 0
+    out = model * wgt + im.astype(np.float32) * (1 - wgt)
+    cv2.imwrite(dst, np.clip(np.rint(out), 0, 255).astype(np.uint8))
+    return dict(method=f'top-left corner (x < {x1}, y < {y1}) outside the product replaced by a smooth 2nd-order backdrop model fitted on the '
+                       'clean backdrop of the same take, 8 px soft seam; the product pixels unchanged', changed_px=int(region.sum()))
+
+
 def fix_sconce(src, dst):
     im = cv2.imread(src)
     lab = lab_of(im)
@@ -144,15 +172,20 @@ def fix_curtain(src, dst):
 FIXES = {'R-boho-bath-studio-still-shower-stool-1': fix_stool, 'R-mediterranean-bath-studio-still-shower-curtain-7': fix_curtain}
 
 
+# FB123 takes with a studio prop in the frame (the raw take in $HD_SCRATCH/fb123-new/raw)
+FIXES_NEW = {'R-modern-country-hall-studio-still-ceiling-lights-1': fix_corner}
+
+
 def main(argv):
     out = argv[0] if os.path.isabs(argv[0]) else C.rp(argv[0])
     os.makedirs(out, exist_ok=True)
     todo = dict(FIXES, **({'R-boho-boy-studio-still-wall-sconce-1': fix_sconce} if '--sconce' in argv else {}))
+    todo.update(FIXES_NEW)
     for jid, fn in todo.items():
-        src = os.path.join(SRC, jid + '.png')
+        src = os.path.join(SRC, jid + '.png') if jid not in FIXES_NEW else os.path.join(C.scratch_root(), 'fb123-new', 'raw', jid + '.png')
         dst = os.path.join(out, jid + '.png')
         rec = fn(src, dst)
-        rec.update(job=jid, input=os.path.relpath(src, C.rp()), input_sha256=sha(src), output_sha256=sha(dst), calls=0, date='2026-12-19')
+        rec.update(job=jid, input=os.path.relpath(src, C.rp()) if src.startswith(C.rp()) else '$HD_SCRATCH/fb123-new/raw/' + jid + '.png', input_sha256=sha(src), output_sha256=sha(dst), calls=0, date='2026-12-19')
         C.save_json(os.path.join(out, jid + '.fix.json'), rec)
         print(jid, json.dumps(rec)[:300])
 

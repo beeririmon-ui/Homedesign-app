@@ -12,13 +12,13 @@
  },
  "input": "none (text only)",
  "seed": "not seedable (Gemini image API: no seed parameter)",
- "prompt": "Studio product photograph of a pair (exactly two slings) exactly as described (same shape, colours and materials): brown leather sling planters, a pair. Each: a flat square of tan-brown leather whose corners are pulled up by two long thin leather straps that loop over each other to form a hanging sling cradle for a pot; shown empty, no pot. each leather square about 25 cm across, the straps about 60 cm long. Material: Leather. Colour: tan cognac brown leather (#B5854D). The two slings hang from above side by side on their straps, the straps running up out of the frame, empty. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
- "prompt_sha": "bf6d8b1df909273b",
+ "prompt": "Studio product photograph of a pair (exactly two slings) exactly as described (same shape, colours and materials): brown leather sling planters, a pair. Each: one flat soft square of tan-brown leather, like a handkerchief, whose four corners are lifted by two long thin leather straps that cross above it, so the leather sags into a shallow open cradle; no sides, no seams, not a box or a bag. each leather square about 25 cm across, the straps about 60 cm long. Material: Leather. Colour: tan cognac brown leather (#B5854D). The two slings hang from above side by side on their straps, the straps running up out of the frame, empty. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "9fa1f4f823e446e2",
  "hex": "#B5854D",
  "hex_source": "stills-shape.json (set by eye from the SKU photo)",
  "shape": {
   "name": "brown leather sling planters, a pair",
-  "shape": "Each: a flat square of tan-brown leather whose corners are pulled up by two long thin leather straps that loop over each other to form a hanging sling cradle for a pot; shown empty, no pot",
+  "shape": "Each: one flat soft square of tan-brown leather, like a handkerchief, whose four corners are lifted by two long thin leather straps that cross above it, so the leather sags into a shallow open cradle; no sides, no seams, not a box or a bag",
   "unit": "a pair (exactly two slings)",
   "staging": "The two slings hang from above side by side on their straps, the straps running up out of the frame, empty.",
   "colour": "tan cognac brown leather",
@@ -27,12 +27,33 @@
   "size": "each leather square about 25 cm across, the straps about 60 cm long"
  },
  "take": 1,
- "earlier": [],
+ "earlier": [
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/take1/R-boho-hall-studio-still-hanging-planter-1.png",
+   "state": "gate-fail",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (21.27; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "bf6d8b1df909273b",
+   "finished": "2026-12-19T01:42:33+00:00",
+   "cost_usd": 0.0675,
+   "qa_verdict": null,
+   "qa_reasons": null,
+   "round": "fb123-stills-new-2026-12-19"
+  }
+ ],
  "ledger": "status/render-ledger.json#R-boho-hall-studio-still-hanging-planter-1",
  "state": "gate-fail",
  "gates": {
   "decode_aspect": "pass",
-  "dE00_vs_card": "fail (21.27; exposure not matched: check2.py decides)",
+  "dE00_vs_card": "fail (21.70; exposure not matched: check2.py decides)",
   "pixcheck": "pass (no copy)",
   "deferred": [
    "shadow side (check2.py halo_by_side)",
