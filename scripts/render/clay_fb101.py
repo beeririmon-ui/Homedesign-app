@@ -852,13 +852,28 @@ def draw_arch(rs, hp, rooms, arch):
         mw = None
     if mw:
         zw = float(mw.group(1))
-        for q in ([(X0, ye, 0), (X1, ye, 0), (X1, ye, zw), (X0, ye, zw)], [(X0, Y1 - .005, 0), (X1, Y1 - .005, 0), (X1, Y1 - .005, zw), (X0, Y1 - .005, zw)],
-                  [(X0 + .005, Y0, 0), (X0 + .005, Y1, 0), (X0 + .005, Y1, zw), (X0 + .005, Y0, zw)], [(X1 - .005, Y0, 0), (X1 - .005, Y1, 0), (X1 - .005, Y1, zw), (X1 - .005, Y0, zw)]):
-            rs.face(q, COL['wainscot'], 'shell-wainscot', shade=False)
         cap = bool(re.search(r'wainscot|beadboard|\bcap\b', mw.group(0)))   # a painted band / block has no rail, only its line
-        if cap:
-            for b in ((X0, X1, Y0, Y0 + .04, zw, zw + .04), (X0, X1, Y1 - .04, Y1, zw, zw + .04), (X0, X0 + .04, Y0, Y1, zw, zw + .04), (X1 - .04, X1, Y0, Y1, zw, zw + .04)):
-                rs.box(b, COL['rail'], 'shell-rail')
+        # FB125: the band and its cap stop at the door openings of each wall (hall H0: the band ran across the living opening
+        # at 0.23-0.48 and closed it to the cap line); windows are left as before
+        for axis, pl, lo, hi, off in (('y', Y0, X0, X1, .005), ('y', Y1, X0, X1, -.005), ('x', X0, Y0, Y1, .005), ('x', X1, Y0, Y1, -.005)):
+            doors = [h for h in holes_for(hp, axis, pl, lo, hi) if h['kind'] == 'door']
+            segs, a = [], lo
+            for h in doors:
+                if h['a'][0] > a:
+                    segs.append((a, h['a'][0]))
+                a = max(a, h['a'][1])
+            if a < hi:
+                segs.append((a, hi))
+            for a0, a1 in segs:
+                if axis == 'y':
+                    q = [(a0, pl + off, 0), (a1, pl + off, 0), (a1, pl + off, zw), (a0, pl + off, zw)]
+                    b = (a0, a1, min(pl, pl + 8 * off), max(pl, pl + 8 * off), zw, zw + .04)
+                else:
+                    q = [(pl + off, a0, 0), (pl + off, a1, 0), (pl + off, a1, zw), (pl + off, a0, zw)]
+                    b = (min(pl, pl + 8 * off), max(pl, pl + 8 * off), a0, a1, zw, zw + .04)
+                rs.face(q, COL['wainscot'], 'shell-wainscot', shade=False)
+                if cap:
+                    rs.box(b, COL['rail'], 'shell-rail')
         d.append(f"{'wainscot' if cap else 'painted band'} to {zw}{' with cap rail' if cap else ''} on all walls")
     mr = re.search(r'rails at ([\d., and]+)', walls) if arch.get('job_room') == 'work' else None
     if mr:
