@@ -1,0 +1,388 @@
+{
+ "id": "fb128-nordic-wheels-qa",
+ "date": "2026-12-19",
+ "by": "qa-agent",
+ "scope": "FB128 nordic wheels MB0/MB1/H0, changed layers only (EFF1.2); input status/fb128-nordic-wheels.json",
+ "method": [
+  "independent recomposite from the scratch layers (plate x shadow, layer over, light.png screen) per option and per overlapping combination; dropped steps excluded (MB0 v-smalls; MB1 d-pillowcases, v-pillowcases-2)",
+  "eye at canvas x1 and x1.4-2.2 crops, plate | composite | alpha/shadow overlay",
+  "fidelity vs product card, data/selections/*.nordic.json, our studio stills (fb122/fb123, wheel-studio) and the SKU photos read only in scratch (python3 -I); nothing from SKU photos written to the repo",
+  "size vs card from status size_check / scratch size2.json, plus a headboard-scale check for pillowcases (MB0 headboard 180 cm = 970 px)",
+  "RND2: taken from the status gates (0 everywhere, 18 combos per MB frame); not re-run. Note: RND2 0 does not catch seams inside the overlap union, see the bedding x throw findings"
+ ],
+ "bottom_line": "FAIL for the batch: 21 of 54 layers pass. What fails is mostly visible at x1: cut and shadow boxes (MB0 floor lamp, sconce, magazine basket), seams in the bedding x throw combinations in both frames, the wrong SKU for the trinket tray, and the known fails. Publish only the list in publishable_now.",
+ "general_findings": [
+  {
+   "id": "G1",
+   "severity": "high",
+   "owner": "render-agent",
+   "text": "Overlap group bedding x throw: with any bedding option, d-throw / v-throw-5 carry strips of the default duvet in their alpha edge (light band under the throw, stepped edges behind the pillows), and v-throw-2 shows a box patch beside its fringe. Visible at x1 in MB0 and MB1. RND2 0 in all 18 combos, but the combinations were not checked by eye (room-wheel 6, 'check the overlap by eye at x1-x2')."
+  },
+  {
+   "id": "G2",
+   "severity": "high",
+   "owner": "render-agent + master-designer",
+   "text": "trinket-dish default is the wrong SKU: data/selections/master.nordic.json and docs/proposals/design-round-2026-12-17.md 4.1 #12 (FB108(1)) set the nordic wheel-round default to the Sand SKU CJYD314160101AZ (studio still R-nordic-master-studio-still-trinket-dish-2 is sand). MB0 and MB1 both render the black SKU (japandi keeper)."
+  },
+  {
+   "id": "G3",
+   "severity": "medium",
+   "owner": "render-agent",
+   "text": "The black question: true black does not read black. The BLACK toe holds every core at about L* 30-34 (the plate p0.5 is 30.6), so the black jar reads as flat slate blue-grey and the tray as flat charcoal. The magazine basket is fine: its card is Dark Gray #646462, so dark grey is the correct colour. For a black SKU, the gate and the fidelity rule conflict; the manager or master-designer decides (suggested: keep the black point but restore the contrast inside the core, and neutralise the blue cast)."
+  },
+  {
+   "id": "G4",
+   "severity": "medium",
+   "owner": "render-agent",
+   "text": "Lamp lights by eye. MB0: d-right reads lit; d-bedwall reads lit only weakly (tan shade with sun stripes); v-sconces-2 does not read lit. MB1: d-bedwall left reads lit, but the right drum is lit in a stepped block mask. v-sconces-2 left is unlit and right is part-lit in blocks. d-right shade is grey and not lit, and a hard-edged cream glow box shows behind the tripod."
+  },
+  {
+   "id": "G5",
+   "severity": "low",
+   "owner": "render-agent",
+   "text": "wheel_fb128.py all_defaults() stacks every 'default' step in cfg, so the MB1 defaults.png and sheet include the dropped d-pillowcases under d-pillowcases-r. Exclude it at publish (backlog-low)."
+  },
+  {
+   "id": "G6",
+   "severity": "low",
+   "owner": "master-designer",
+   "text": "selections list magazine-holder as frame MB1-N, but it is rendered in MB0 (clipped at the right edge). Confirm the frame (backlog-low)."
+  }
+ ],
+ "layers": {
+  "MB0": {
+   "d-curtains3": {
+    "verdict": "PASS",
+    "note": "low: soft vertical ghost by the sill and the known notch at the nightstand corner, under the x2 threshold"
+   },
+   "v-curtains-2": {
+    "verdict": "PASS"
+   },
+   "v-curtains-3": {
+    "verdict": "PASS",
+    "note": "beige, matches our still curtains-3"
+   },
+   "d-bedding": {
+    "verdict": "FAIL",
+    "reason": "x1: ragged, bitten hem at the bed foot with white gaps, and dark stain-like blotches left on the lower-left duvet",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "v-bedding-3": {
+    "verdict": "FAIL",
+    "reason": "G1 seams with every throw at x1 (and the same foot hem as the default)",
+    "severity": "high",
+    "owner": "render-agent"
+   },
+   "v-bedding-4": {
+    "verdict": "FAIL",
+    "reason": "G1 seams at x1; also more saturated tan/mustard than our still bedding-4 (pale oat)",
+    "severity": "high",
+    "owner": "render-agent"
+   },
+   "d-pillowcases": {
+    "verdict": "FAIL",
+    "reason": "size ~1.26x wide vs the card (2 x 74 cm on a 180 cm headboard; known)",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "v-pillowcases-2": {
+    "verdict": "FAIL",
+    "reason": "size ~1.18x wide (not measured in size_check); with the option, the default-pillow fragment carried by d-cushions shows on the right pillow at x1",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "d-cushions": {
+    "verdict": "FAIL",
+    "reason": "colour PASS (sage matches the pea-green SKU, hue 102 deg), but the layer carries a jagged fragment of the old pillow at the right of the cushion: a notch at x1, a white patch over v-pillowcases-2",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "d-throw": {
+    "verdict": "PASS",
+    "note": "with the default bedding only; G1 blocks it with any bedding option. HOLD for publish while d-bedding fails, because the throw edge carries default-duvet pixels"
+   },
+   "v-throw-2": {
+    "verdict": "PASS",
+    "note": "with the default bedding; G1 with the options"
+   },
+   "v-throw-5": {
+    "verdict": "PASS",
+    "note": "code recolour of d-throw; same G1 caveat"
+   },
+   "d-bedwall": {
+    "verdict": "FAIL",
+    "reason": "fidelity: drawn as a full drum on a long stem to the nightstand, with no black piping on the vertical edges (the card is a flush half-drum with black piping); 1.55x wide (known); a jagged hard-edged shadow blob right of the right sconce at x1; lit only weakly (G4)",
+    "severity": "high",
+    "owner": "render-agent"
+   },
+   "v-sconces-2": {
+    "verdict": "FAIL",
+    "reason": "size 1.7-1.8x wide (known); not lit by eye",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "d-vase": {
+    "verdict": "FAIL",
+    "reason": "x2: ragged notch on the left shoulder, a smeared foot where the old tray was inpainted, a straight-edged block at the right; size h 0.93 / w 1.06 (outside +-5%)",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "v-jar-r": {
+    "verdict": "FAIL",
+    "reason": "retake: the shape is the right Style 4, but at x1 the right silhouette is bitten, a white ghost blob sits at the left foot, and a light line runs down the left edge; the black reads slate blue-grey (G3)",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "d-trinket": {
+    "verdict": "FAIL",
+    "reason": "G2 wrong SKU (black instead of the Sand default); the black also reads flat charcoal (G3)",
+    "severity": "high",
+    "owner": "render-agent + master-designer"
+   },
+   "v-trinket-3": {
+    "verdict": "FAIL",
+    "reason": "at x2 a soft tan blob that does not read as the raw-rim dish (8.5 cm); the d-vase foot smear sits beside it",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "d-candles": {
+    "verdict": "FAIL",
+    "reason": "x2: light ragged fringe at the bases of both pedestals",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "v-candles-2": {
+    "verdict": "FAIL",
+    "reason": "known: light ragged fringe, the plates do not read charcoal",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "d-right": {
+    "verdict": "FAIL",
+    "reason": "x1: the shadow is a hard-edged box on the wall (vertical and bottom edges at the zone box, a staircase edge); the layer carries a stretch of the wall rail and fragments. Shape and colour of the lamp PASS, reads lit",
+    "severity": "high",
+    "owner": "render-agent"
+   },
+   "d-magazine": {
+    "verdict": "FAIL",
+    "reason": "x1: broken cut (staircase holes, a white rectangle on the floor at the bottom right, a grey-white blotch inside the basket). The colour is right (card Dark Gray)",
+    "severity": "high",
+    "owner": "render-agent"
+   }
+  },
+  "MB1": {
+   "d-rug": {
+    "verdict": "FAIL",
+    "reason": "not a wheel, but it is in the default stack: a hard horizontal cut across the duvet hem and the bed frame at y~1390 (the rug covers the bed foot), visible at x1",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "d-curtains3": {
+    "verdict": "PASS"
+   },
+   "v-curtains-2": {
+    "verdict": "PASS",
+    "note": "SHARP 0.85, indicative, nothing visible"
+   },
+   "v-curtains-3": {
+    "verdict": "PASS"
+   },
+   "d-bedding": {
+    "verdict": "PASS",
+    "note": "the bed-foot cut belongs to d-rug"
+   },
+   "v-bedding-3": {
+    "verdict": "FAIL",
+    "reason": "G1: ragged stepped seams at the throw end at x1",
+    "severity": "high",
+    "owner": "render-agent"
+   },
+   "v-bedding-4": {
+    "verdict": "FAIL",
+    "reason": "G1: white default-duvet strips and steps along the throw, a white box at the lower left; colour too saturated vs our still",
+    "severity": "high",
+    "owner": "render-agent"
+   },
+   "d-pillowcases-r": {
+    "verdict": "PASS",
+    "note": "retake OK: the headboard stays put. Size ~1.06x by headboard scale (pillows in front of it), within tolerance; log it in size_check"
+   },
+   "v-pillowcases-2r": {
+    "verdict": "PASS",
+    "note": "retake OK: coconut buttons, no vase ghost; size as the default"
+   },
+   "d-cushions": {
+    "verdict": "PASS",
+    "note": "sage recolour matches the SKU"
+   },
+   "d-throw": {
+    "verdict": "PASS"
+   },
+   "v-throw-2": {
+    "verdict": "PASS"
+   },
+   "v-throw-5": {
+    "verdict": "PASS"
+   },
+   "d-bedwall": {
+    "verdict": "FAIL",
+    "reason": "the right drum is lit in a stepped block mask (x1), a whitish smear under the left drum; 1.44x tall (known). Shape with black piping PASS",
+    "severity": "high",
+    "owner": "render-agent"
+   },
+   "v-sconces-2": {
+    "verdict": "FAIL",
+    "reason": "known: the right lamp is part-lit in rectangles; the left is not lit; 1.45x tall",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "d-vase": {
+    "verdict": "PASS"
+   },
+   "d-trinket": {
+    "verdict": "FAIL",
+    "reason": "G2 wrong SKU (black instead of Sand)",
+    "severity": "high",
+    "owner": "render-agent + master-designer"
+   },
+   "v-smalls": {
+    "verdict": "FAIL",
+    "reason": "the raw-rim dish reads as a dark grey sliver at x2, not the cream speckled dish of our still trinket-dish-3",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "d-candles": {
+    "verdict": "FAIL",
+    "reason": "x2: a grey vertical bar (a piece of the old pedestal) left of the left holder, inside the d-candles layer",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "v-candles-2": {
+    "verdict": "FAIL",
+    "reason": "known: the pedestal stick; the charcoal plates themselves read well",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "d-right": {
+    "verdict": "FAIL",
+    "reason": "the shade is grey and not lit; a hard-edged cream glow box behind the tripod and a box edge left of the shade at x1",
+    "severity": "high",
+    "owner": "render-agent"
+   }
+  },
+  "H0": {
+   "d-bench-cushion": {
+    "verdict": "FAIL",
+    "reason": "fidelity: reads as glossy vinyl with specular streaks, lighter and greyer than our still (matte sand) and the woven SKU; a straight horizontal cut line at the bench front",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "d-bench-throw": {
+    "verdict": "PASS",
+    "note": "publish blocked while d-bench-cushion fails (the throw sits on it)"
+   },
+   "v-bench-throw-3": {
+    "verdict": "PASS",
+    "note": "the layer also carries the cushion pixels: same block"
+   },
+   "d-basket": {
+    "verdict": "FAIL",
+    "reason": "x1: a hard rectangular box edge at the right and bottom, a staircase shadow on the left; size h 0.86 (outside +-5%)",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "v-basket-2": {
+    "verdict": "FAIL",
+    "reason": "known: a box patch and a ghost of the old basket; h 0.67",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "d-console": {
+    "verdict": "FAIL",
+    "reason": "size w 0.89 of the card (24.5 cm), outside +-5%. Look and fidelity PASS; low visibility, so the manager may take it as a documented exception",
+    "severity": "low-medium",
+    "owner": "render-agent"
+   },
+   "v-key-tray-3": {
+    "verdict": "PASS",
+    "note": "publish blocked while d-console fails (the default of the wheel)"
+   },
+   "v-key-tray-2": {
+    "verdict": "FAIL",
+    "reason": "x2: ragged white base and a dark residue of the old tray under its front edge",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "d-storage": {
+    "verdict": "FAIL",
+    "reason": "x1: ragged white and grey blotches in the shadow at the base, bottom right",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "d-hooks2": {
+    "verdict": "FAIL",
+    "reason": "x2: a white halo round each peg after the 0.45 refit; the 4th peg sits small and close to the 3rd",
+    "severity": "medium",
+    "owner": "render-agent"
+   },
+   "v-hooks-3": {
+    "verdict": "PASS",
+    "note": "publish blocked while d-hooks2 fails (the default of the wheel)"
+   }
+  }
+ },
+ "publishable_now": {
+  "rule": "HD_PUBLIC=0, manifest-wheels only. A wheel goes in only when its default and every option in it pass, and nothing it sits on fails",
+  "MB0": {
+   "curtains": [
+    "d-curtains3",
+    "v-curtains-2",
+    "v-curtains-3"
+   ]
+  },
+  "MB1": {
+   "curtains": [
+    "d-curtains3",
+    "v-curtains-2",
+    "v-curtains-3"
+   ],
+   "bedding": [
+    "d-bedding (default only, no options)"
+   ],
+   "throw": [
+    "d-throw",
+    "v-throw-2",
+    "v-throw-5"
+   ],
+   "pillowcases": [
+    "d-pillowcases-r",
+    "v-pillowcases-2r"
+   ],
+   "cushions": [
+    "d-cushions"
+   ],
+   "nightstand-vase": [
+    "d-vase"
+   ]
+  },
+  "H0": {},
+  "notes": [
+   "MB1: leave d-rug and the dropped d-pillowcases out of the stack",
+   "everything else waits for its fix; the throws in MB0 and the bench throws in H0 pass themselves, but wait for d-bedding / d-bench-cushion"
+  ]
+ },
+ "fix_list": [
+  "render-agent: re-cut the MB0 d-right / d-bedwall / d-magazine shadows and alphas without zone-box edges ($0, in code); retake the magazine basket if the cut cannot be saved",
+  "render-agent: the bedding x throw seams (G1): cut the throw alphas to the throw only, and check every bedding x throw x pillow combination by eye",
+  "render-agent + master-designer: re-do the trinket default as the Sand SKU (G2), from our still trinket-dish-2",
+  "render-agent: the sconce retake in both frames to the card size and shape (MB0 a flush half-drum without a stem); lit masks without blocks; light the MB1 floor lamp and remove its glow box",
+  "render-agent: code fixes for the fringes and residues: MB0 d-vase foot and edge, d-candles fringe, v-jar-r edge and ghost, d-cushions fragment, d-bedding hem; MB1 d-candles bar, d-rug cut; H0 d-basket box, d-storage base, d-hooks2 halos, v-key-tray-2 base",
+  "master-designer: decide G3 (how black reads for black SKUs under the BLACK toe) and the H0 bench cushion material; decide d-console -11% (exception or retake)"
+ ],
+ "counts": {
+  "layers": 54,
+  "pass": 21,
+  "fail": 33
+ }
+}
