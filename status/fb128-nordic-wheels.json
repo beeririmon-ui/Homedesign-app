@@ -22,8 +22,11 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-d-curtains3",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-curtains3/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-curtains3/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-curtains3/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-curtains3.json",
       "gates": {
        "rnd2_changed_outside": 0,
@@ -79,6 +82,46 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 3.06,
+       "fails": [
+        "SHARP 0.62 (softer)",
+        "GRAIN 1.31 (noisier than the plate)",
+        "BLACK -2.4"
+       ]
+      },
+      "finish": {
+       "step": "d-curtains3",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.63,
+        "grain": 1.31,
+        "p05": 27.966,
+        "plate_p05": 29.968
+       },
+       "black_toe": {
+        "rule": "L* < 49.2 mapped to 29.2 + L*/49.2 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 46944
+       },
+       "sharp": [
+        {
+         "before": 0.629,
+         "after": 0.912,
+         "how": "alpha ramp x1.4, edge unsharp 1.6 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "core_mean_dE76": 1.42,
+       "alpha_px_before": 192842,
+       "alpha_px_after": 188859,
+       "after": {
+        "sharp": 0.912,
+        "grain": 1.075,
+        "p05": 40.381
+       }
+      },
       "note": "third take (3:4 crop); take 1 hem stopped above the floor (crop too short), take 2 hung the panel on the bed wall (full-frame crop); small dark notch at the nightstand corner, low"
      },
      {
@@ -89,8 +132,11 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-v-curtains-2",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-curtains-2/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-curtains-2/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-curtains-2/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-curtains-2.json",
       "gates": {
        "rnd2_changed_outside": 0,
@@ -165,6 +211,48 @@
        ],
        "eye": "pass x1; hem at y 1174 vs the default 1329: QA to check at x2 that it reaches the floor"
       },
+      "gates_before_code_pass": {
+       "score": 5.0,
+       "fails": [
+        "SHARP 0.57 (softer)",
+        "GRAIN 2.90 (noisier than the plate)"
+       ]
+      },
+      "finish": {
+       "step": "v-curtains-2",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.561,
+        "grain": 2.915,
+        "p05": 27.283,
+        "plate_p05": 28.241
+       },
+       "sharp": [
+        {
+         "before": 0.561,
+         "after": 0.907,
+         "how": "alpha ramp x2.0, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 2.939,
+         "after": 1.096,
+         "how": "0.25 x (the layer) + 0.75 x (a flat-interior gaussian sigma 0.7)"
+        }
+       ],
+       "core_mean_dE76": 0.0,
+       "alpha_px_before": 155794,
+       "alpha_px_after": 150747,
+       "after": {
+        "sharp": 0.908,
+        "grain": 1.096,
+        "p05": 27.277
+       }
+      },
       "note": null
      },
      {
@@ -175,8 +263,11 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-v-curtains-3",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-curtains-3/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-curtains-3/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-curtains-3/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-curtains-3.json",
       "gates": {
        "rnd2_changed_outside": 0,
@@ -254,6 +345,55 @@
        ],
        "eye": "pass x1; hem at y 1174 vs the default 1329: QA to check at x2"
       },
+      "gates_before_code_pass": {
+       "score": 8.83,
+       "fails": [
+        "SHARP 0.62 (softer)",
+        "GRAIN 2.53 (noisier than the plate)",
+        "BLACK -7.1",
+        "EDGE x1",
+        "SHADOW x2"
+       ]
+      },
+      "finish": {
+       "step": "v-curtains-3",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.6,
+        "grain": 2.527,
+        "p05": 23.113,
+        "plate_p05": 29.767
+       },
+       "black_toe": {
+        "rule": "L* < 49.0 mapped to 29.0 + L*/49.0 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 51549
+       },
+       "sharp": [
+        {
+         "before": 0.594,
+         "after": 1.047,
+         "how": "alpha ramp x2.0, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 1.961,
+         "after": 1.148,
+         "how": "0.5 x (the layer) + 0.5 x (a flat-interior gaussian sigma 0.7)"
+        }
+       ],
+       "core_mean_dE76": 1.44,
+       "alpha_px_before": 176255,
+       "alpha_px_after": 172451,
+       "after": {
+        "sharp": 1.051,
+        "grain": 1.148,
+        "p05": 38.452
+       }
+      },
       "note": null
      }
     ],
@@ -266,8 +406,11 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-d-bedding",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-bedding/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-bedding/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-bedding/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-bedding.json",
       "gates": {
        "rnd2_changed_outside": 0,
@@ -323,6 +466,42 @@
        ],
        "eye": "pass by eye x1/x2 after a documented code fix"
       },
+      "gates_before_code_pass": {
+       "score": 5.31,
+       "fails": [
+        "SHARP 0.48 (softer)",
+        "BLACK -1.5",
+        "EDGE x2"
+       ]
+      },
+      "finish": {
+       "step": "d-bedding",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.452,
+        "grain": 0.986,
+        "p05": 28.821,
+        "plate_p05": 29.968
+       },
+       "sharp": [
+        {
+         "before": 0.452,
+         "after": 0.915,
+         "how": "alpha ramp x2.0, edge unsharp 1.6 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "core_mean_dE76": 0.0,
+       "alpha_px_before": 1239863,
+       "alpha_px_after": 1232461,
+       "after": {
+        "sharp": 0.915,
+        "grain": 0.986,
+        "p05": 28.741
+       }
+      },
       "note": "brown stain-like streaks the edit drew on the lower-left duvet: a*/b* set to the local median there (neutral_ab), folds kept"
      },
      {
@@ -333,8 +512,11 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-v-bedding-3",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-bedding-3/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-bedding-3/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-bedding-3/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-bedding-3.json",
       "gates": {
        "rnd2_changed_outside": 0,
@@ -408,6 +590,57 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 3.0,
+       "fails": [
+        "SHARP 0.37 (softer)"
+       ]
+      },
+      "finish": {
+       "step": "v-bedding-3",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.428,
+        "grain": 1.245,
+        "p05": 29.083,
+        "plate_p05": 28.987
+       },
+       "sharp": [
+        {
+         "before": 0.428,
+         "after": 1.179,
+         "how": "alpha ramp x3.0, edge unsharp 2.4 (r 0.8, 0-5 px band)"
+        },
+        {
+         "before": 1.179,
+         "after": 1.056,
+         "how": "premultiplied blur sigma 0.45"
+        }
+       ],
+       "grain": [
+        {
+         "before": 1.262,
+         "after": 1.124,
+         "how": "0.75 x (the layer) + 0.25 x (a flat-interior gaussian sigma 0.7)"
+        },
+        {
+         "before": 0.725,
+         "after": 0.91,
+         "how": "grain field seed 1541, 1.81 (8-bit) x midtone weight"
+        }
+       ],
+       "core_mean_dE76": 0.02,
+       "alpha_px_before": 941902,
+       "alpha_px_after": 930915,
+       "after": {
+        "sharp": 1.065,
+        "grain": 0.91,
+        "p05": 28.877
+       }
+      },
       "note": "gauze off-white is close to the oat default: weak contrast in the wheel (designer note)"
      },
      {
@@ -418,8 +651,11 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-v-bedding-4",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-bedding-4/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-bedding-4/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-bedding-4/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-bedding-4.json",
       "gates": {
        "rnd2_changed_outside": 0,
@@ -495,6 +731,58 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 5.45,
+       "fails": [
+        "SHARP 0.43 (softer)",
+        "BLACK -7.3",
+        "EDGE x1"
+       ]
+      },
+      "finish": {
+       "step": "v-bedding-4",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.446,
+        "grain": 1.166,
+        "p05": 22.662,
+        "plate_p05": 28.979
+       },
+       "black_toe": {
+        "rule": "L* < 48.2 mapped to 28.2 + L*/48.2 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 450309
+       },
+       "sharp": [
+        {
+         "before": 0.446,
+         "after": 0.84,
+         "how": "alpha ramp x2.0, edge unsharp 2.4 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 0.84,
+         "after": 1.134,
+         "how": "alpha ramp x1.4, edge unsharp 2.4 (r 0.8, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 0.805,
+         "after": 0.89,
+         "how": "grain field seed 1541, 0.69 (8-bit) x midtone weight"
+        }
+       ],
+       "core_mean_dE76": 2.51,
+       "alpha_px_before": 946995,
+       "alpha_px_after": 932691,
+       "after": {
+        "sharp": 1.134,
+        "grain": 0.903,
+        "p05": 37.36
+       }
+      },
       "note": null
      }
     ],
@@ -507,8 +795,11 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-d-pillowcases",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-pillowcases/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-pillowcases/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-pillowcases/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-pillowcases.json",
       "gates": {
        "rnd2_changed_outside": 0,
@@ -565,6 +856,54 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 8.69,
+       "fails": [
+        "SHARP 1.33 (sharper than the plate)",
+        "GRAIN 1.55 (noisier than the plate)",
+        "BLACK -18.4",
+        "EDGE x5"
+       ]
+      },
+      "finish": {
+       "step": "d-pillowcases",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 1.405,
+        "grain": 1.549,
+        "p05": 11.975,
+        "plate_p05": 29.919
+       },
+       "black_toe": {
+        "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 26521
+       },
+       "sharp": [
+        {
+         "before": 1.253,
+         "after": 1.085,
+         "how": "premultiplied blur sigma 0.87"
+        }
+       ],
+       "grain": [
+        {
+         "before": 0.394,
+         "after": 1.056,
+         "how": "grain field seed 1541, 1.97 (8-bit) x midtone weight"
+        }
+       ],
+       "core_mean_dE76": 1.18,
+       "alpha_px_before": 142655,
+       "alpha_px_after": 147736,
+       "after": {
+        "sharp": 1.094,
+        "grain": 1.056,
+        "p05": 34.85
+       }
+      },
       "note": null
      },
      {
@@ -575,8 +914,11 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-v-pillowcases-2",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-pillowcases-2/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-pillowcases-2/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-pillowcases-2/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-pillowcases-2.json",
       "gates": {
        "rnd2_changed_outside": 0,
@@ -654,6 +996,54 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 9.65,
+       "fails": [
+        "SHARP 0.73 (softer)",
+        "GRAIN 2.45 (noisier than the plate)",
+        "BLACK -17.0",
+        "EDGE x3"
+       ]
+      },
+      "finish": {
+       "step": "v-pillowcases-2",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.701,
+        "grain": 2.451,
+        "p05": 13.373,
+        "plate_p05": 29.919
+       },
+       "black_toe": {
+        "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 32292
+       },
+       "sharp": [
+        {
+         "before": 0.711,
+         "after": 0.962,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 1.947,
+         "after": 1.031,
+         "how": "0.375 x (the layer) + 0.625 x (a flat-interior gaussian sigma 0.7)"
+        }
+       ],
+       "core_mean_dE76": 2.21,
+       "alpha_px_before": 115049,
+       "alpha_px_after": 111186,
+       "after": {
+        "sharp": 0.953,
+        "grain": 1.031,
+        "p05": 34.766
+       }
+      },
       "note": null
      }
     ],
@@ -666,8 +1056,11 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-d-cushions",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-cushions/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-cushions/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-cushions/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-cushions.json",
       "gates": {
        "rnd2_changed_outside": 0,
@@ -724,6 +1117,58 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 8.46,
+       "fails": [
+        "SHARP 1.24 (sharper than the plate)",
+        "BLACK -24.7",
+        "EDGE x1",
+        "SHADOW x2"
+       ]
+      },
+      "finish": {
+       "step": "d-cushions",
+       "refit": null,
+       "recolour_ab": {
+        "da": -0.88,
+        "db": 11.06,
+        "source": "SKU pea-green 30x50 (12000048653852325) shaded front median Lab 58.54/-4.05/19.31 vs the MB0 cut's core median 50.73/-3.17/8.25: dE00 10.1 (chroma only 6.9), hue 111 vs 102 deg; a*/b* offset, L* kept (the room's light); MB1 takes the MB0 offset (room-wheel 7)"
+       },
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 1.274,
+        "grain": 1.245,
+        "p05": 5.701,
+        "plate_p05": 29.919
+       },
+       "black_toe": {
+        "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 24323
+       },
+       "sharp": [
+        {
+         "before": 1.225,
+         "after": 1.072,
+         "how": "premultiplied blur sigma 0.64"
+        }
+       ],
+       "grain": [
+        {
+         "before": 0.449,
+         "after": 1.014,
+         "how": "grain field seed 1541, 1.49 (8-bit) x midtone weight"
+        }
+       ],
+       "core_mean_dE76": 4.44,
+       "alpha_px_before": 51645,
+       "alpha_px_after": 53122,
+       "after": {
+        "sharp": 1.094,
+        "grain": 1.014,
+        "p05": 31.788
+       }
+      },
       "note": "the reference is our QA still of the SAME card in its dark-grey option (cushions-2); sage is from the text: dE vs the sage SKU not measured (no sage still exists)"
      }
     ],
@@ -736,8 +1181,11 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-d-throw",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-throw/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-throw/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-throw/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-throw.json",
       "gates": {
        "rnd2_changed_outside": 0,
@@ -794,6 +1242,59 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 12.26,
+       "fails": [
+        "SHARP 0.68 (softer)",
+        "GRAIN 2.19 (noisier than the plate)",
+        "BLACK -27.2",
+        "EDGE x3"
+       ]
+      },
+      "finish": {
+       "step": "d-throw",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.784,
+        "grain": 2.206,
+        "p05": 3.107,
+        "plate_p05": 29.919
+       },
+       "black_toe": {
+        "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 47775
+       },
+       "sharp": [
+        {
+         "before": 0.74,
+         "after": 0.923,
+         "how": "alpha ramp x1.4, edge unsharp 1.6 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 0.885,
+         "after": 1.051,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 1.932,
+         "after": 0.919,
+         "how": "0.25 x (the layer) + 0.75 x (a flat-interior gaussian sigma 0.7)"
+        }
+       ],
+       "core_mean_dE76": 1.81,
+       "alpha_px_before": 209156,
+       "alpha_px_after": 202566,
+       "after": {
+        "sharp": 1.051,
+        "grain": 0.919,
+        "p05": 30.505
+       }
+      },
       "note": null
      },
      {
@@ -804,8 +1305,11 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-v-throw-2",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-throw-2/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-throw-2/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-throw-2/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-throw-2.json",
       "gates": {
        "rnd2_changed_outside": 0,
@@ -883,6 +1387,54 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 10.59,
+       "fails": [
+        "SHARP 0.51 (softer)",
+        "GRAIN 1.89 (noisier than the plate)",
+        "BLACK -13.7",
+        "EDGE x4"
+       ]
+      },
+      "finish": {
+       "step": "v-throw-2",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.518,
+        "grain": 1.917,
+        "p05": 16.533,
+        "plate_p05": 29.791
+       },
+       "black_toe": {
+        "rule": "L* < 49.0 mapped to 29.0 + L*/49.0 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 63297
+       },
+       "sharp": [
+        {
+         "before": 0.475,
+         "after": 0.939,
+         "how": "alpha ramp x3.0, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 1.753,
+         "after": 1.097,
+         "how": "0.5 x (the layer) + 0.5 x (a flat-interior gaussian sigma 0.7)"
+        }
+       ],
+       "core_mean_dE76": 1.26,
+       "alpha_px_before": 302535,
+       "alpha_px_after": 292093,
+       "after": {
+        "sharp": 0.945,
+        "grain": 1.097,
+        "p05": 36.176
+       }
+      },
       "note": "drawn as a loose drape, not the folded band of the default"
      },
      {
@@ -891,10 +1443,13 @@
       "product": "throw-cj-waffle-blanket-200x230-light-grey",
       "state": "cut, review",
       "cost_usd": 0,
-      "ledger_id": "FB128-MB0-v-throw-5",
+      "ledger_id": null,
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-throw-5/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-throw-5/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-throw-5/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-throw-5.json",
       "gates": {
        "rnd2_changed_outside": 0,
@@ -955,6 +1510,64 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 13.51,
+       "fails": [
+        "SHARP 0.51 (softer)",
+        "GRAIN 2.01 (noisier than the plate)",
+        "BLACK -27.6",
+        "EDGE x6"
+       ]
+      },
+      "finish": {
+       "step": "v-throw-5",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.898,
+        "grain": 0.991,
+        "p05": 26.27,
+        "plate_p05": 29.919
+       },
+       "black_toe": {
+        "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 64641
+       },
+       "sharp": [
+        {
+         "before": 0.873,
+         "after": 1.134,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 1.131,
+         "after": 1.085,
+         "how": "premultiplied blur sigma 0.31"
+        }
+       ],
+       "grain": [
+        {
+         "before": 0.816,
+         "after": 0.901,
+         "how": "grain field seed 1541, 0.49 (8-bit) x midtone weight"
+        },
+        {
+         "before": 0.878,
+         "after": 0.937,
+         "how": "grain field seed 1541, 0.24 (8-bit) x midtone weight"
+        }
+       ],
+       "core_mean_dE76": 1.61,
+       "alpha_px_before": 202566,
+       "alpha_px_after": 202566,
+       "after": {
+        "sharp": 1.083,
+        "grain": 0.937,
+        "p05": 39.496
+       }
+      },
       "note": "$0 code recolour of the default waffle (chroma scaling; the first offset version read blue and was replaced)"
      }
     ],
@@ -967,8 +1580,11 @@
       "cost_usd": 0.1043,
       "ledger_id": "FB128-MB0-d-bedwall",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-bedwall/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-bedwall/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-bedwall/shadow.png",
+      "light": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-bedwall/light.png",
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-bedwall.json",
       "gates": {
        "rnd2_changed_outside": 0,
@@ -1026,6 +1642,145 @@
        ],
        "eye": "pass by eye x1/x2 (shape: half drum, black piping)"
       },
+      "gates_before_code_pass": {
+       "score": 8.48,
+       "fails": [
+        "SHARP 0.54 (softer)",
+        "GRAIN 1.63 (noisier than the plate)",
+        "BLACK -11.4",
+        "SHADOW x1",
+        "LAMP lit, but no light layer round it"
+       ]
+      },
+      "finish": {
+       "step": "d-bedwall",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.518,
+        "grain": 1.634,
+        "p05": 18.951,
+        "plate_p05": 29.919
+       },
+       "black_toe": {
+        "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 11279
+       },
+       "sharp": [
+        {
+         "before": 0.52,
+         "after": 0.949,
+         "how": "alpha ramp x2.0, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 1.426,
+         "after": 1.105,
+         "how": "0.75 x (the layer) + 0.25 x (a flat-interior gaussian sigma 0.7)"
+        }
+       ],
+       "lamp": {
+        "kind": "sconce",
+        "shade_px": 42742,
+        "screen_A": 0.1,
+        "colour": [
+         1.0,
+         0.8,
+         0.55
+        ],
+        "shade_top_quarter_L": 93.1,
+        "light": "light.png (RGB screen x 255; publish as light/<product>.png)",
+        "strength": 0.22,
+        "pieces": [
+         {
+          "centre": [
+           742.0,
+           622.5
+          ],
+          "radius_px": 90.0
+         },
+         {
+          "centre": [
+           2020.0,
+           623.0
+          ],
+          "radius_px": 75.0
+         }
+        ],
+        "lamp_check": {
+         "shade_L": 92.4,
+         "H": 36.3,
+         "S": 21.1,
+         "light_layer_mean": 11.83,
+         "verdict": "looks lit, outside G1.10's H/S"
+        }
+       },
+       "core_mean_dE76": 0.52,
+       "alpha_px_before": 57567,
+       "alpha_px_after": 55735,
+       "after": {
+        "sharp": 0.955,
+        "grain": 1.105,
+        "p05": 36.706
+       }
+      },
+      "size_vs_card": {
+       "slot": "bedside-sconces",
+       "product": "bedside-sconces-cj-linen-half-drum-black-trim",
+       "card_cm": {
+        "width": 25,
+        "height": 21
+       },
+       "support": [
+        "wy",
+        17.77
+       ],
+       "items": [
+        {
+         "bbox": [
+          653,
+          553,
+          214,
+          135
+         ],
+         "contact_px": [
+          760,
+          620
+         ],
+         "d_m": 3.28,
+         "px_per_cm": 5.53,
+         "h_card_px": 116.1,
+         "h_ratio": 1.163,
+         "w_card_px": 138.2,
+         "w_ratio": 1.548,
+         "aspect_ratio_vs_card": 0.751
+        },
+        {
+         "bbox": [
+          1936,
+          554,
+          220,
+          134
+         ],
+         "contact_px": [
+          2046,
+          621
+         ],
+         "d_m": 3.28,
+         "px_per_cm": 5.53,
+         "h_card_px": 116.1,
+         "h_ratio": 1.154,
+         "w_card_px": 138.2,
+         "w_ratio": 1.592,
+         "aspect_ratio_vs_card": 0.725
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
       "note": "switched off: the light layer in code (sconce_halo) is not made; designer note: the shades line up with the wainscot stiles and can read as table lamps on stems"
      },
      {
@@ -1036,8 +1791,11 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-v-sconces-2",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-sconces-2/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-sconces-2/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-sconces-2/shadow.png",
+      "light": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-sconces-2/light.png",
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-sconces-2.json",
       "gates": {
        "rnd2_changed_outside": 0,
@@ -1117,6 +1875,159 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 11.47,
+       "fails": [
+        "SHARP 0.56 (softer)",
+        "GRAIN 2.25 (noisier than the plate)",
+        "BLACK -17.3",
+        "SHADOW x1",
+        "LAMP NOT lit"
+       ]
+      },
+      "finish": {
+       "step": "v-sconces-2",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.543,
+        "grain": 2.248,
+        "p05": 13.025,
+        "plate_p05": 29.919
+       },
+       "black_toe": {
+        "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 18034
+       },
+       "sharp": [
+        {
+         "before": 0.542,
+         "after": 0.94,
+         "how": "alpha ramp x2.0, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 1.703,
+         "after": 1.055,
+         "how": "0.5 x (the layer) + 0.5 x (a flat-interior gaussian sigma 0.7)"
+        }
+       ],
+       "lamp": {
+        "kind": "sconce",
+        "shade_px": 34589,
+        "screen_A": 0.225,
+        "colour": [
+         1.0,
+         0.8,
+         0.55
+        ],
+        "shade_top_quarter_L": 93.2,
+        "light": "light.png (RGB screen x 255; publish as light/<product>.png)",
+        "strength": 0.22,
+        "pieces": [
+         {
+          "centre": [
+           703.5,
+           621.0
+          ],
+          "radius_px": 68.0
+         },
+         {
+          "centre": [
+           813.5,
+           622.0
+          ],
+          "radius_px": 67.0
+         },
+         {
+          "centre": [
+           1969.5,
+           622.5
+          ],
+          "radius_px": 66.5
+         },
+         {
+          "centre": [
+           2038.0,
+           666.0
+          ],
+          "radius_px": 23.0
+         }
+        ],
+        "lamp_check": {
+         "shade_L": 90.9,
+         "H": 36.6,
+         "S": 23.9,
+         "light_layer_mean": 9.69,
+         "verdict": "looks lit, outside G1.10's H/S"
+        }
+       },
+       "core_mean_dE76": 1.99,
+       "alpha_px_before": 59926,
+       "alpha_px_after": 58155,
+       "after": {
+        "sharp": 0.94,
+        "grain": 1.055,
+        "p05": 34.534
+       }
+      },
+      "size_vs_card": {
+       "slot": "bedside-sconces",
+       "product": "bedside-sconces-cj-linen-wave-flush",
+       "card_cm": {
+        "width": 24,
+        "height": 20
+       },
+       "support": [
+        "wy",
+        17.77
+       ],
+       "items": [
+        {
+         "bbox": [
+          1932,
+          551,
+          236,
+          137
+         ],
+         "contact_px": [
+          2050,
+          620
+         ],
+         "d_m": 3.28,
+         "px_per_cm": 5.53,
+         "h_card_px": 110.5,
+         "h_ratio": 1.24,
+         "w_card_px": 132.7,
+         "w_ratio": 1.778,
+         "aspect_ratio_vs_card": 0.697
+        },
+        {
+         "bbox": [
+          644,
+          554,
+          223,
+          134
+         ],
+         "contact_px": [
+          756,
+          621
+         ],
+         "d_m": 3.28,
+         "px_per_cm": 5.53,
+         "h_card_px": 110.5,
+         "h_ratio": 1.213,
+         "w_card_px": 132.7,
+         "w_ratio": 1.68,
+         "aspect_ratio_vs_card": 0.721
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
       "note": "switched off; light layer not made"
      }
     ],
@@ -1129,8 +2040,11 @@
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "d-bedwall",
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-vase/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-vase/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-vase/shadow.png",
+      "light": null,
       "prompt_record": null,
       "gates": {
        "rnd2_changed_outside": 0,
@@ -1177,20 +2091,113 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 9.95,
+       "fails": [
+        "SHARP 0.54 (softer)",
+        "GRAIN 0.63 (smoother)",
+        "CONTACT -8.4 L* (indicative)",
+        "BLACK -24.3"
+       ]
+      },
+      "finish": {
+       "step": "d-vase",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": {
+        "box": [
+         540,
+         950,
+         725,
+         1000
+        ],
+        "L_max": 35,
+        "why": "the shared edit drew the old black tray behind the vase foot; it showed once the tray was refit to its card size",
+        "px": 2403
+       },
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.582,
+        "grain": 0.621,
+        "p05": 39.795,
+        "plate_p05": 30.243
+       },
+       "sharp": [
+        {
+         "before": 0.582,
+         "after": 0.9,
+         "how": "alpha ramp x1.4, edge unsharp 2.4 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 0.634,
+         "after": 0.886,
+         "how": "grain field seed 1541, 1.77 (8-bit) x midtone weight"
+        }
+       ],
+       "core_mean_dE76": 0.01,
+       "alpha_px_before": 18388,
+       "alpha_px_after": 17889,
+       "after": {
+        "sharp": 0.9,
+        "grain": 0.886,
+        "p05": 39.035
+       }
+      },
+      "size_vs_card": {
+       "slot": "nightstand-vase",
+       "product": "vase-cj-white-plum-hand-thrown",
+       "card_cm": {
+        "width": 22.4,
+        "depth": 22.4,
+        "height": 33
+       },
+       "support": [
+        "z",
+        0.55
+       ],
+       "items": [
+        {
+         "bbox": [
+          569,
+          812,
+          132,
+          170
+         ],
+         "contact_px": [
+          647,
+          981
+         ],
+         "d_m": 3.271,
+         "px_per_cm": 5.54,
+         "h_card_px": 182.9,
+         "h_ratio": 0.929,
+         "w_card_px": 124.2,
+         "w_ratio": 1.063,
+         "aspect_ratio_vs_card": 0.874
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
       "note": null
      },
      {
       "step": "v-smalls",
       "kind": "option",
       "product": "vase-cj-black-matte-stoneware-jar-30",
-      "state": "FAIL (eye)",
+      "state": "dropped: replaced by the retake v-jar-r (FB128 task 4: the jar drawn 1.4x wide, a ghost of the white vase)",
       "cost_usd": 0.1037,
       "ledger_id": "FB128-MB0-v-smalls",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-smalls/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-smalls/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-smalls/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-smalls.json",
-      "gates": {
+      "gates_before_drop": {
        "rnd2_changed_outside": 0,
        "pasted": {
         "score": 11.05,
@@ -1283,6 +2290,122 @@
        "eye": "fail: hard dark step at the jar lower left, and part of the new raw-rim dish inside the jar layer"
       },
       "note": "nightstand-vase option 2 (black jar) needs a retake on its own crop with the dish excluded"
+     },
+     {
+      "step": "v-jar-r",
+      "kind": "option",
+      "product": "vase-cj-black-matte-stoneware-jar-30",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB0-v-jar-r",
+      "shares_edit": null,
+      "retake_of": "v-smalls",
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-jar-r/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-jar-r/layer.cut.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-jar-r/shadow.png",
+      "light": null,
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-jar-r.json",
+      "gates": {
+       "rnd2_changed_outside": null,
+       "pasted": null,
+       "pasted_default": null,
+       "pixcheck": {},
+       "register": {
+        "method": "sift-affine",
+        "inliers": 481,
+        "median_residual_px": 0.285,
+        "unchanged_share": 0.9007,
+        "affine": [
+         [
+          1.00004,
+          -0.00046,
+          0.15057
+         ],
+         [
+          1e-05,
+          0.99228,
+          2.06124
+         ]
+        ]
+       },
+       "bbox_px": null,
+       "eye": null
+      },
+      "gates_before_code_pass": null,
+      "finish": {
+       "step": "v-jar-r",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.448,
+        "grain": 1.741,
+        "p05": 3.898,
+        "plate_p05": 30.267
+       },
+       "black_toe": {
+        "rule": "L* < 49.5 mapped to 29.5 + L*/49.5 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 13705
+       },
+       "sharp": [
+        {
+         "before": 0.444,
+         "after": 0.876,
+         "how": "alpha ramp x2.0, edge unsharp 2.4 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 0.876,
+         "after": 1.119,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "core_mean_dE76": 16.26,
+       "alpha_px_before": 15848,
+       "alpha_px_after": 14975,
+       "after": {
+        "sharp": 1.119,
+        "grain": 0.915,
+        "p05": 30.707
+       }
+      },
+      "size_vs_card": {
+       "slot": "nightstand-vase",
+       "product": "vase-cj-black-matte-stoneware-jar-30",
+       "card_cm": {
+        "width": 15,
+        "depth": 15,
+        "height": 30
+       },
+       "support": [
+        "z",
+        0.55
+       ],
+       "items": [
+        {
+         "bbox": [
+          569,
+          819,
+          117,
+          163
+         ],
+         "contact_px": [
+          631,
+          981
+         ],
+         "d_m": 3.271,
+         "px_per_cm": 5.54,
+         "h_card_px": 166.3,
+         "h_ratio": 0.98,
+         "w_card_px": 83.1,
+         "w_ratio": 1.408,
+         "aspect_ratio_vs_card": 0.697
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
+      "note": null
      }
     ],
     "trinket-dish": [
@@ -1294,8 +2417,11 @@
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "d-bedwall",
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-trinket/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-trinket/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-trinket/shadow.png",
+      "light": null,
       "prompt_record": null,
       "gates": {
        "rnd2_changed_outside": 0,
@@ -1343,6 +2469,102 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 11.98,
+       "fails": [
+        "SHARP 0.52 (softer)",
+        "GRAIN 1.40 (noisier than the plate)",
+        "LIGHT 144 deg (indicative)",
+        "BLACK -27.3",
+        "EDGE x2"
+       ]
+      },
+      "finish": {
+       "step": "d-trinket",
+       "refit": {
+        "scale": 0.71,
+        "anchor": "bottom",
+        "pieces": [
+         {
+          "anchor_px": [
+           662.2,
+           1012.0
+          ],
+          "px": 2895
+         }
+        ],
+        "why": "card width 16 cm; drawn 1.41-1.47x (size/size2.json)"
+       },
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.533,
+        "grain": 1.365,
+        "p05": 3.332,
+        "plate_p05": 29.919
+       },
+       "black_toe": {
+        "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 1620
+       },
+       "sharp": [
+        {
+         "before": 0.531,
+         "after": 0.918,
+         "how": "alpha ramp x2.0, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 0.58,
+         "after": 0.99,
+         "how": "grain field seed 1541, 1.35 (8-bit) x midtone weight"
+        }
+       ],
+       "core_mean_dE76": 21.32,
+       "alpha_px_before": 2185,
+       "alpha_px_after": 1829,
+       "after": {
+        "sharp": 0.925,
+        "grain": 0.99,
+        "p05": 29.993
+       }
+      },
+      "size_vs_card": {
+       "slot": "trinket-dish",
+       "product": "trinket-dish-cj-organic-ceramic-tray-black",
+       "card_cm": {
+        "width": 16,
+        "depth": 11.3,
+        "height": 4.1
+       },
+       "support": [
+        "z",
+        0.55
+       ],
+       "items": [
+        {
+         "bbox": [
+          615,
+          974,
+          139,
+          38
+         ],
+         "contact_px": [
+          665,
+          1011
+         ],
+         "d_m": 2.951,
+         "px_per_cm": 6.14,
+         "w_card_px": 98.3,
+         "w_ratio": 1.414,
+         "aspect_ratio_vs_card": 1.067
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
       "note": null
      },
      {
@@ -1353,8 +2575,11 @@
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "v-smalls",
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-trinket-3/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-trinket-3/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-trinket-3/shadow.png",
+      "light": null,
       "prompt_record": null,
       "gates": {
        "rnd2_changed_outside": 0,
@@ -1430,6 +2655,100 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 11.29,
+       "fails": [
+        "SHARP 0.55 (softer)",
+        "GRAIN 1.77 (noisier than the plate)",
+        "LIGHT 151 deg (indicative)",
+        "BLACK -28.7"
+       ]
+      },
+      "finish": {
+       "step": "v-trinket-3",
+       "refit": {
+        "scale": 0.33,
+        "anchor": "bottom",
+        "pieces": [
+         {
+          "anchor_px": [
+           669.2,
+           1011.0
+          ],
+          "px": 3850
+         }
+        ],
+        "why": "card 8.5 cm; drawn 3.0x"
+       },
+       "recolour_ab": null,
+       "drop_dark": {
+        "box": [
+         540,
+         940,
+         800,
+         1015
+        ],
+        "L_max": 35,
+        "why": "a remnant of the old black tray beside the dish",
+        "px": 256
+       },
+       "keep_hue": null,
+       "before": {
+        "sharp": 1.818,
+        "grain": null,
+        "p05": 39.054,
+        "plate_p05": 29.968
+       },
+       "sharp": [
+        {
+         "before": 1.818,
+         "after": 1.002,
+         "how": "premultiplied blur sigma 1.11"
+        }
+       ],
+       "core_mean_dE76": 1.92,
+       "alpha_px_before": 366,
+       "alpha_px_after": 652,
+       "after": {
+        "sharp": 1.002,
+        "grain": null,
+        "p05": null
+       }
+      },
+      "size_vs_card": {
+       "slot": "trinket-dish",
+       "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+       "card_cm": {
+        "width": 8.5,
+        "depth": 8.5,
+        "height": 2.5
+       },
+       "support": [
+        "z",
+        0.55
+       ],
+       "items": [
+        {
+         "bbox": [
+          602,
+          974,
+          158,
+          37
+         ],
+         "contact_px": [
+          670,
+          1010
+         ],
+         "d_m": 2.961,
+         "px_per_cm": 6.12,
+         "w_card_px": 52.0,
+         "w_ratio": 3.038,
+         "aspect_ratio_vs_card": 0.796
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
       "note": null
      }
     ],
@@ -1442,8 +2761,11 @@
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "d-bedwall",
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-candles/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-candles/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-candles/shadow.png",
+      "light": null,
       "prompt_record": null,
       "gates": {
        "rnd2_changed_outside": 0,
@@ -1488,6 +2810,122 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 3.7,
+       "fails": [
+        "SHARP 0.31 (softer)",
+        "LIGHT 60 deg (indicative)"
+       ]
+      },
+      "finish": {
+       "step": "d-candles",
+       "refit": {
+        "scale": 0.7,
+        "anchor": "bottom",
+        "pieces": [
+         {
+          "anchor_px": [
+           2060.4,
+           1007.0
+          ],
+          "px": 11460
+         }
+        ],
+        "why": "card base 7 cm; drawn 1.3-1.56x (the pair scaled alike)"
+       },
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.251,
+        "grain": 1.133,
+        "p05": 36.7,
+        "plate_p05": 29.895
+       },
+       "sharp": [
+        {
+         "before": 0.251,
+         "after": 0.578,
+         "how": "alpha ramp x6.5, edge unsharp 2.4 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 0.575,
+         "after": 0.87,
+         "how": "alpha ramp x6.5, edge unsharp 2.4 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 1.295,
+         "after": 1.055,
+         "how": "0.75 x (the layer) + 0.25 x (a flat-interior gaussian sigma 0.7)"
+        },
+        {
+         "before": 1.239,
+         "after": 1.065,
+         "how": "0.75 x (the layer) + 0.25 x (a flat-interior gaussian sigma 0.7)"
+        }
+       ],
+       "core_mean_dE76": 0.29,
+       "alpha_px_before": 7529,
+       "alpha_px_after": 6227,
+       "after": {
+        "sharp": 0.873,
+        "grain": 1.04,
+        "p05": 34.145
+       }
+      },
+      "size_vs_card": {
+       "slot": "candle-holders",
+       "product": "candle-holders-cj-travertine-pedestal",
+       "card_cm": {
+        "width": 7,
+        "depth": 7,
+        "height": 11
+       },
+       "support": [
+        "z",
+        0.55
+       ],
+       "items": [
+        {
+         "bbox": [
+          2097,
+          846,
+          66,
+          160
+         ],
+         "contact_px": [
+          2122,
+          1005
+         ],
+         "d_m": 3.01,
+         "px_per_cm": 6.02,
+         "w_card_px": 42.2,
+         "w_ratio": 1.564,
+         "aspect_ratio_vs_card": 1.543
+        },
+        {
+         "bbox": [
+          2018,
+          872,
+          55,
+          136
+         ],
+         "contact_px": [
+          2054,
+          1007
+         ],
+         "d_m": 2.99,
+         "px_per_cm": 6.06,
+         "w_card_px": 42.4,
+         "w_ratio": 1.297,
+         "aspect_ratio_vs_card": 1.574
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
       "note": null
      },
      {
@@ -1498,8 +2936,11 @@
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "v-smalls",
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-candles-2/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-candles-2/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-candles-2/shadow.png",
+      "light": null,
       "prompt_record": null,
       "gates": {
        "rnd2_changed_outside": 0,
@@ -1572,6 +3013,123 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 11.14,
+       "fails": [
+        "SHARP 0.40 (softer)",
+        "GRAIN 0.59 (smoother)",
+        "LIGHT 77 deg (indicative)",
+        "BLACK -29.0"
+       ]
+      },
+      "finish": {
+       "step": "v-candles-2",
+       "refit": {
+        "scale": 0.61,
+        "anchor": "bottom",
+        "pieces": [
+         {
+          "anchor_px": [
+           2072.5,
+           1006.0
+          ],
+          "px": 7633
+         }
+        ],
+        "why": "card 9 cm plate; drawn 1.5-1.75x"
+       },
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.273,
+        "grain": 0.688,
+        "p05": 1.812,
+        "plate_p05": 29.895
+       },
+       "black_toe": {
+        "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 1869
+       },
+       "sharp": [
+        {
+         "before": 0.252,
+         "after": 0.532,
+         "how": "alpha ramp x6.5, edge unsharp 2.4 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 0.538,
+         "after": 0.884,
+         "how": "alpha ramp x4.5, edge unsharp 2.4 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 0.688,
+         "after": 0.89,
+         "how": "grain field seed 1541, 1.23 (8-bit) x midtone weight"
+        }
+       ],
+       "core_mean_dE76": 6.54,
+       "alpha_px_before": 4080,
+       "alpha_px_after": 3225,
+       "after": {
+        "sharp": 0.847,
+        "grain": 0.766,
+        "p05": 31.34
+       }
+      },
+      "size_vs_card": {
+       "slot": "candle-holders",
+       "product": "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair",
+       "card_cm": {
+        "width": 9,
+        "depth": 9,
+        "height": 2
+       },
+       "support": [
+        "z",
+        0.55
+       ],
+       "items": [
+        {
+         "bbox": [
+          2079,
+          909,
+          95,
+          97
+         ],
+         "contact_px": [
+          2115,
+          1005
+         ],
+         "d_m": 3.01,
+         "px_per_cm": 6.02,
+         "w_card_px": 54.2,
+         "w_ratio": 1.753,
+         "aspect_ratio_vs_card": 4.595
+        },
+        {
+         "bbox": [
+          1992,
+          930,
+          83,
+          77
+         ],
+         "contact_px": [
+          2050,
+          1006
+         ],
+         "d_m": 3.0,
+         "px_per_cm": 6.04,
+         "w_card_px": 54.4,
+         "w_ratio": 1.526,
+         "aspect_ratio_vs_card": 4.175
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
       "note": null
      }
     ],
@@ -1584,8 +3142,11 @@
       "cost_usd": 0.1031,
       "ledger_id": "FB128-MB0-d-right",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-right/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-right/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-right/shadow.png",
+      "light": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-right/light.png",
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-right.json",
       "gates": {
        "rnd2_changed_outside": 0,
@@ -1642,6 +3203,76 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 10.38,
+       "fails": [
+        "SHARP 0.64 (softer)",
+        "BLACK -26.1",
+        "SHADOW x1",
+        "LAMP NOT lit"
+       ]
+      },
+      "finish": {
+       "step": "d-right",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.658,
+        "grain": 1.231,
+        "p05": 4.26,
+        "plate_p05": 29.919
+       },
+       "black_toe": {
+        "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 63953
+       },
+       "sharp": [
+        {
+         "before": 0.686,
+         "after": 0.924,
+         "how": "alpha ramp x1.4, edge unsharp 1.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "lamp": {
+        "kind": "floor",
+        "shade_px": 85976,
+        "screen_A": 0.875,
+        "colour": [
+         1.0,
+         0.8,
+         0.55
+        ],
+        "shade_top_quarter_L": 93.1,
+        "light": "light.png (RGB screen x 255; publish as light/<product>.png)",
+        "strength": 0.28,
+        "pieces": [
+         {
+          "centre": [
+           2398.5,
+           647.0
+          ],
+          "radius_px": 220.0
+         }
+        ],
+        "lamp_check": {
+         "shade_L": 92.9,
+         "H": 37.1,
+         "S": 23.6,
+         "light_layer_mean": 18.56,
+         "verdict": "looks lit, outside G1.10's H/S"
+        }
+       },
+       "core_mean_dE76": 2.78,
+       "alpha_px_before": 157078,
+       "alpha_px_after": 152401,
+       "after": {
+        "sharp": 0.924,
+        "grain": 0.953,
+        "p05": 30.792
+       }
+      },
       "note": "floor lamp switched off; its light layer not made"
      }
     ],
@@ -1654,8 +3285,11 @@
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "d-right",
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-magazine/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-magazine/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-magazine/shadow.png",
+      "light": null,
       "prompt_record": null,
       "gates": {
        "rnd2_changed_outside": 0,
@@ -1704,6 +3338,66 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 13.19,
+       "fails": [
+        "SHARP 1.32 (sharper than the plate)",
+        "GRAIN 2.86 (noisier than the plate)",
+        "LIGHT 106 deg (indicative)",
+        "BLACK -26.0",
+        "EDGE x1",
+        "SHADOW x6"
+       ]
+      },
+      "finish": {
+       "step": "d-magazine",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 1.213,
+        "grain": 2.827,
+        "p05": 4.327,
+        "plate_p05": 29.919
+       },
+       "black_toe": {
+        "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 38409
+       },
+       "sharp": [
+        {
+         "before": 1.301,
+         "after": 1.098,
+         "how": "premultiplied blur sigma 1.09"
+        },
+        {
+         "before": 1.102,
+         "after": 1.058,
+         "how": "premultiplied blur sigma 0.44"
+        }
+       ],
+       "grain": [
+        {
+         "before": 0.343,
+         "after": 0.944,
+         "how": "grain field seed 1541, 1.39 (8-bit) x midtone weight"
+        },
+        {
+         "before": 0.669,
+         "after": 0.899,
+         "how": "grain field seed 1541, 0.40 (8-bit) x midtone weight"
+        }
+       ],
+       "core_mean_dE76": 12.99,
+       "alpha_px_before": 47635,
+       "alpha_px_after": 52963,
+       "after": {
+        "sharp": 1.057,
+        "grain": 0.899,
+        "p05": 30.383
+       }
+      },
       "note": "felt reads mottled grey (advisory)"
      }
     ]
@@ -1725,28 +3419,31 @@
       "cost_usd": 0.102,
       "ledger_id": "FB128-MB1-d-rug",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-rug/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-rug/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-rug/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-rug.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 4.0,
+        "score": 3.0,
         "fails": [
-         "GRAIN 7.21 (noisier than the plate)",
-         "EDGE x2"
+         "EDGE x3"
         ],
-        "edge_rows_x1": 2,
+        "edge_rows_x1": 3,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.041,
-        "grain_ratio": 7.208,
+        "sharp_ratio": 0.908,
+        "grain_ratio": 0.927,
         "black": {
-         "p05_L": 11.21,
+         "p05_L": 12.75,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": null,
         "frame_px": 344383,
         "note": null
        },
@@ -1778,6 +3475,41 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 4.0,
+       "fails": [
+        "GRAIN 7.21 (noisier than the plate)",
+        "EDGE x2"
+       ]
+      },
+      "finish": {
+       "step": "d-rug",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.962,
+        "grain": 7.208,
+        "p05": 11.206,
+        "plate_p05": 3.51
+       },
+       "grain": [
+        {
+         "before": 7.208,
+         "after": 0.927,
+         "how": "a flat-interior gaussian sigma 1.0"
+        }
+       ],
+       "core_mean_dE76": 0.04,
+       "alpha_px_before": 355995,
+       "alpha_px_after": 355995,
+       "after": {
+        "sharp": 0.908,
+        "grain": 0.927,
+        "p05": 12.75
+       }
+      },
       "note": "'coming soon' placeholder from text (FB43), no product id, not a wheel"
      }
     ],
@@ -1790,29 +3522,32 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-d-curtains3",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-curtains3/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-curtains3/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-curtains3/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-curtains3.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 6.2,
+        "score": 2.08,
         "fails": [
-         "SHARP 0.64 (softer)",
-         "GRAIN 3.43 (noisier than the plate)",
+         "SHARP 0.86 (softer)",
          "EDGE x2"
         ],
         "edge_rows_x1": 2,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.639,
-        "grain_ratio": 3.431,
+        "sharp_ratio": 0.86,
+        "grain_ratio": 1.031,
         "black": {
-         "p05_L": 43.43,
+         "p05_L": 43.58,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": null,
         "frame_px": 130825,
         "note": null
        },
@@ -1847,6 +3582,54 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 6.2,
+       "fails": [
+        "SHARP 0.64 (softer)",
+        "GRAIN 3.43 (noisier than the plate)",
+        "EDGE x2"
+       ]
+      },
+      "finish": {
+       "step": "d-curtains3",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.739,
+        "grain": 3.431,
+        "p05": 43.427,
+        "plate_p05": 3.51
+       },
+       "sharp": [
+        {
+         "before": 0.739,
+         "after": 0.923,
+         "how": "alpha ramp x1.4, edge unsharp 0.5 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 0.892,
+         "after": 0.892,
+         "how": "none"
+        }
+       ],
+       "grain": [
+        {
+         "before": 3.446,
+         "after": 1.031,
+         "how": "a flat-interior gaussian sigma 0.7"
+        }
+       ],
+       "core_mean_dE76": 0.01,
+       "alpha_px_before": 136328,
+       "alpha_px_after": 133540,
+       "after": {
+        "sharp": 0.892,
+        "grain": 1.031,
+        "p05": 43.579
+       }
+      },
       "note": null
      },
      {
@@ -1857,50 +3640,52 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-v-curtains-2",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-curtains-2/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-curtains-2/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-curtains-2/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-curtains-2.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 3.43,
+        "score": 1.0,
         "fails": [
-         "SHARP 0.82 (softer)",
-         "GRAIN 4.40 (noisier than the plate)",
          "SHADOW x1"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 1,
-        "sharp_ratio": 0.819,
-        "grain_ratio": 4.4,
+        "sharp_ratio": 0.886,
+        "grain_ratio": 1.0,
         "black": {
-         "p05_L": 39.9,
+         "p05_L": 39.92,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": null,
         "frame_px": 114429,
         "note": null
        },
        "pasted_default": {
-        "score": 6.2,
+        "score": 2.08,
         "fails": [
-         "SHARP 0.64 (softer)",
-         "GRAIN 3.43 (noisier than the plate)",
+         "SHARP 0.86 (softer)",
          "EDGE x2"
         ],
         "edge_rows_x1": 2,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.639,
-        "grain_ratio": 3.431,
+        "sharp_ratio": 0.86,
+        "grain_ratio": 1.031,
         "black": {
-         "p05_L": 43.43,
+         "p05_L": 43.58,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": null,
         "frame_px": 130825,
         "note": null
        },
@@ -1934,6 +3719,49 @@
        ],
        "eye": "pass x1"
       },
+      "gates_before_code_pass": {
+       "score": 3.43,
+       "fails": [
+        "SHARP 0.82 (softer)",
+        "GRAIN 4.40 (noisier than the plate)",
+        "SHADOW x1"
+       ]
+      },
+      "finish": {
+       "step": "v-curtains-2",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.796,
+        "grain": 4.4,
+        "p05": 39.899,
+        "plate_p05": 3.51
+       },
+       "sharp": [
+        {
+         "before": 0.796,
+         "after": 0.996,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 4.4,
+         "after": 1.012,
+         "how": "a flat-interior gaussian sigma 0.7"
+        }
+       ],
+       "core_mean_dE76": 0.01,
+       "alpha_px_before": 124593,
+       "alpha_px_after": 119413,
+       "after": {
+        "sharp": 1.077,
+        "grain": 1.012,
+        "p05": 39.923
+       }
+      },
       "note": null
      },
      {
@@ -1944,50 +3772,52 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-v-curtains-3",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-curtains-3/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-curtains-3/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-curtains-3/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-curtains-3.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 5.59,
+        "score": 3.0,
         "fails": [
-         "SHARP 0.80 (softer)",
-         "GRAIN 5.30 (noisier than the plate)",
-         "SHADOW x4"
+         "SHADOW x5"
         ],
         "edge_rows_x1": 0,
-        "shadow_rows_x1": 4,
-        "sharp_ratio": 0.801,
-        "grain_ratio": 5.3,
+        "shadow_rows_x1": 5,
+        "sharp_ratio": 1.081,
+        "grain_ratio": 1.071,
         "black": {
-         "p05_L": 40.64,
-         "plate_p05_L": 3.59,
+         "p05_L": 41.06,
+         "plate_p05_L": 3.53,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 78931,
+        "lamp": null,
+        "frame_px": 78845,
         "note": null
        },
        "pasted_default": {
-        "score": 6.2,
+        "score": 2.08,
         "fails": [
-         "SHARP 0.64 (softer)",
-         "GRAIN 3.43 (noisier than the plate)",
+         "SHARP 0.86 (softer)",
          "EDGE x2"
         ],
         "edge_rows_x1": 2,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.639,
-        "grain_ratio": 3.431,
+        "sharp_ratio": 0.86,
+        "grain_ratio": 1.031,
         "black": {
-         "p05_L": 43.43,
+         "p05_L": 43.58,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": null,
         "frame_px": 130825,
         "note": null
        },
@@ -2021,6 +3851,54 @@
        ],
        "eye": "pass x1"
       },
+      "gates_before_code_pass": {
+       "score": 5.59,
+       "fails": [
+        "SHARP 0.80 (softer)",
+        "GRAIN 5.30 (noisier than the plate)",
+        "SHADOW x4"
+       ]
+      },
+      "finish": {
+       "step": "v-curtains-3",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.833,
+        "grain": 5.3,
+        "p05": 40.643,
+        "plate_p05": 3.534
+       },
+       "sharp": [
+        {
+         "before": 0.833,
+         "after": 1.179,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 1.178,
+         "after": 0.979,
+         "how": "premultiplied blur sigma 0.38"
+        }
+       ],
+       "grain": [
+        {
+         "before": 5.3,
+         "after": 1.143,
+         "how": "a flat-interior gaussian sigma 0.7"
+        }
+       ],
+       "core_mean_dE76": 0.01,
+       "alpha_px_before": 87520,
+       "alpha_px_after": 86860,
+       "after": {
+        "sharp": 0.979,
+        "grain": 1.071,
+        "p05": 41.06
+       }
+      },
       "note": null
      }
     ],
@@ -2033,28 +3911,31 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-d-bedding",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-bedding/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-bedding/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-bedding/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-bedding.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 5.0,
+        "score": 3.0,
         "fails": [
-         "GRAIN 2.91 (noisier than the plate)",
          "EDGE x4"
         ],
         "edge_rows_x1": 4,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.914,
-        "grain_ratio": 2.911,
+        "sharp_ratio": 1.087,
+        "grain_ratio": 0.975,
         "black": {
-         "p05_L": 5.41,
+         "p05_L": 5.55,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": null,
         "frame_px": 511029,
         "note": null
        },
@@ -2089,6 +3970,48 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 5.0,
+       "fails": [
+        "GRAIN 2.91 (noisier than the plate)",
+        "EDGE x4"
+       ]
+      },
+      "finish": {
+       "step": "d-bedding",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.907,
+        "grain": 2.911,
+        "p05": 5.414,
+        "plate_p05": 3.534
+       },
+       "grain": [
+        {
+         "before": 2.911,
+         "after": 0.975,
+         "how": "a flat-interior gaussian sigma 0.7"
+        }
+       ],
+       "sharp": [
+        {
+         "before": 0.842,
+         "after": 0.993,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "core_mean_dE76": 0.06,
+       "alpha_px_before": 521372,
+       "alpha_px_after": 516142,
+       "after": {
+        "sharp": 0.993,
+        "grain": 0.975,
+        "p05": 5.554
+       }
+      },
       "note": null
      },
      {
@@ -2099,49 +4022,51 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-v-bedding-3",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-bedding-3/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-bedding-3/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-bedding-3/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-bedding-3.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 4.35,
+        "score": 2.0,
         "fails": [
-         "SHARP 0.83 (softer)",
-         "GRAIN 3.09 (noisier than the plate)",
          "EDGE x2"
         ],
         "edge_rows_x1": 2,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.828,
-        "grain_ratio": 3.089,
+        "sharp_ratio": 1.1,
+        "grain_ratio": 1.09,
         "black": {
-         "p05_L": 6.29,
+         "p05_L": 6.35,
          "plate_p05_L": 3.53,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 263402,
+        "lamp": null,
+        "frame_px": 263325,
         "note": null
        },
        "pasted_default": {
-        "score": 5.0,
+        "score": 3.0,
         "fails": [
-         "GRAIN 2.91 (noisier than the plate)",
          "EDGE x4"
         ],
         "edge_rows_x1": 4,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.914,
-        "grain_ratio": 2.911,
+        "sharp_ratio": 1.087,
+        "grain_ratio": 0.975,
         "black": {
-         "p05_L": 5.41,
+         "p05_L": 5.55,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": null,
         "frame_px": 511029,
         "note": null
        },
@@ -2175,6 +4100,54 @@
        ],
        "eye": "pass x1"
       },
+      "gates_before_code_pass": {
+       "score": 4.35,
+       "fails": [
+        "SHARP 0.83 (softer)",
+        "GRAIN 3.09 (noisier than the plate)",
+        "EDGE x2"
+       ]
+      },
+      "finish": {
+       "step": "v-bedding-3",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.87,
+        "grain": 3.169,
+        "p05": 6.287,
+        "plate_p05": 3.65
+       },
+       "sharp": [
+        {
+         "before": 0.87,
+         "after": 1.123,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 1.101,
+         "after": 1.084,
+         "how": "premultiplied blur sigma 0.33"
+        }
+       ],
+       "grain": [
+        {
+         "before": 3.169,
+         "after": 1.117,
+         "how": "a flat-interior gaussian sigma 0.7"
+        }
+       ],
+       "core_mean_dE76": 0.02,
+       "alpha_px_before": 275647,
+       "alpha_px_after": 273593,
+       "after": {
+        "sharp": 1.084,
+        "grain": 1.104,
+        "p05": 6.354
+       }
+      },
       "note": null
      },
      {
@@ -2185,49 +4158,51 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-v-bedding-4",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-bedding-4/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-bedding-4/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-bedding-4/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-bedding-4.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 3.96,
+        "score": 1.0,
         "fails": [
-         "SHARP 0.76 (softer)",
-         "GRAIN 3.24 (noisier than the plate)",
          "EDGE x1"
         ],
         "edge_rows_x1": 1,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.76,
-        "grain_ratio": 3.241,
+        "sharp_ratio": 1.07,
+        "grain_ratio": 1.026,
         "black": {
-         "p05_L": 6.34,
+         "p05_L": 6.4,
          "plate_p05_L": 3.58,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": null,
         "frame_px": 265767,
         "note": null
        },
        "pasted_default": {
-        "score": 5.0,
+        "score": 3.0,
         "fails": [
-         "GRAIN 2.91 (noisier than the plate)",
          "EDGE x4"
         ],
         "edge_rows_x1": 4,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.914,
-        "grain_ratio": 2.911,
+        "sharp_ratio": 1.087,
+        "grain_ratio": 0.975,
         "black": {
-         "p05_L": 5.41,
+         "p05_L": 5.55,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": null,
         "frame_px": 511029,
         "note": null
        },
@@ -2261,6 +4236,49 @@
        ],
        "eye": "pass x1"
       },
+      "gates_before_code_pass": {
+       "score": 3.96,
+       "fails": [
+        "SHARP 0.76 (softer)",
+        "GRAIN 3.24 (noisier than the plate)",
+        "EDGE x1"
+       ]
+      },
+      "finish": {
+       "step": "v-bedding-4",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.767,
+        "grain": 3.325,
+        "p05": 6.342,
+        "plate_p05": 3.687
+       },
+       "sharp": [
+        {
+         "before": 0.767,
+         "after": 1.054,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 3.325,
+         "after": 1.026,
+         "how": "a flat-interior gaussian sigma 0.7"
+        }
+       ],
+       "core_mean_dE76": 0.03,
+       "alpha_px_before": 277902,
+       "alpha_px_after": 271725,
+       "after": {
+        "sharp": 1.013,
+        "grain": 1.026,
+        "p05": 6.403
+       }
+      },
       "note": null
      }
     ],
@@ -2269,14 +4287,17 @@
       "step": "d-pillowcases",
       "kind": "default",
       "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
-      "state": "cut, QA hold",
+      "state": "dropped: replaced by the retake d-pillowcases-r (FB128 task 4: the edit had moved the headboard ~25 px)",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-d-pillowcases",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-pillowcases/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-pillowcases/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-pillowcases/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-pillowcases.json",
-      "gates": {
+      "gates_before_drop": {
        "rnd2_changed_outside": 0,
        "pasted": {
         "score": 3.11,
@@ -2333,17 +4354,126 @@
       "note": "the edit moved the headboard ~25 px: re-aligned locally (phase correlation on the headboard band) and the zone narrowed to the pillows; a retake is the clean fix"
      },
      {
+      "step": "d-pillowcases-r",
+      "kind": "default",
+      "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB1-d-pillowcases-r",
+      "shares_edit": null,
+      "retake_of": "d-pillowcases",
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-pillowcases-r/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-pillowcases-r/layer.cut.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-pillowcases-r/shadow.png",
+      "light": null,
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-pillowcases-r.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 1.68,
+        "fails": [
+         "SHARP 1.26 (sharper than the plate)",
+         "EDGE x1"
+        ],
+        "edge_rows_x1": 1,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.265,
+        "grain_ratio": 1.13,
+        "black": {
+         "p05_L": 7.08,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "lamp": null,
+        "frame_px": 101689,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 107,
+        "median_residual_px": 0.345,
+        "unchanged_share": 0.9036,
+        "affine": [
+         [
+          0.99987,
+          -0.00033,
+          0.19705
+         ],
+         [
+          -5e-05,
+          0.99187,
+          2.0795
+         ]
+        ]
+       },
+       "bbox_px": [
+        1091,
+        730,
+        1734,
+        974
+       ],
+       "eye": null
+      },
+      "gates_before_code_pass": null,
+      "finish": {
+       "step": "d-pillowcases-r",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 1.215,
+        "grain": 3.957,
+        "p05": 6.773,
+        "plate_p05": 3.51
+       },
+       "sharp": [
+        {
+         "before": 1.215,
+         "after": 1.086,
+         "how": "premultiplied blur sigma 0.36"
+        }
+       ],
+       "grain": [
+        {
+         "before": 3.942,
+         "after": 1.13,
+         "how": "a flat-interior gaussian sigma 0.7"
+        }
+       ],
+       "core_mean_dE76": 0.01,
+       "alpha_px_before": 106321,
+       "alpha_px_after": 106443,
+       "after": {
+        "sharp": 1.082,
+        "grain": 1.13,
+        "p05": 7.081
+       }
+      },
+      "note": null
+     },
+     {
       "step": "v-pillowcases-2",
       "kind": "option",
       "product": "pillowcases-cj-linen-pair-coconut-button",
-      "state": "FAIL (eye)",
+      "state": "dropped: replaced by the retake v-pillowcases-2r (FB128 task 4: a ghost of the vase and tray on the left pillow)",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-v-pillowcases-2",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-pillowcases-2/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-pillowcases-2/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-pillowcases-2/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-pillowcases-2.json",
-      "gates": {
+      "gates_before_drop": {
        "rnd2_changed_outside": 0,
        "pasted": {
         "score": 2.62,
@@ -2417,6 +4547,124 @@
        "eye": "fail: a ghost second vase and dish at the left (the edit moved the whole crop, unchanged share 0.08)"
       },
       "note": "needs a retake"
+     },
+     {
+      "step": "v-pillowcases-2r",
+      "kind": "option",
+      "product": "pillowcases-cj-linen-pair-coconut-button",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB1-v-pillowcases-2r",
+      "shares_edit": null,
+      "retake_of": "v-pillowcases-2",
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-pillowcases-2r/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-pillowcases-2r/layer.cut.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-pillowcases-2r/shadow.png",
+      "light": null,
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-pillowcases-2r.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 1.0,
+        "fails": [
+         "EDGE x1"
+        ],
+        "edge_rows_x1": 1,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.949,
+        "grain_ratio": 1.0,
+        "black": {
+         "p05_L": 7.47,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "lamp": null,
+        "frame_px": 68390,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 1.68,
+        "fails": [
+         "SHARP 1.26 (sharper than the plate)",
+         "EDGE x1"
+        ],
+        "edge_rows_x1": 1,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.265,
+        "grain_ratio": 1.13,
+        "black": {
+         "p05_L": 7.08,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "lamp": null,
+        "frame_px": 101689,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 554,
+        "median_residual_px": 0.215,
+        "unchanged_share": 0.9568,
+        "affine": [
+         [
+          0.99991,
+          2e-05,
+          -0.00407
+         ],
+         [
+          3e-05,
+          0.99229,
+          1.91847
+         ]
+        ]
+       },
+       "bbox_px": [
+        1085,
+        738,
+        1725,
+        974
+       ],
+       "eye": null
+      },
+      "gates_before_code_pass": null,
+      "finish": {
+       "step": "v-pillowcases-2r",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.951,
+        "grain": 5.847,
+        "p05": 7.257,
+        "plate_p05": 3.51
+       },
+       "grain": [
+        {
+         "before": 5.847,
+         "after": 1.0,
+         "how": "0.5 x (a flat-interior gaussian sigma 0.7) + 0.5 x (a flat-interior gaussian sigma 1.0)"
+        }
+       ],
+       "core_mean_dE76": 0.0,
+       "alpha_px_before": 76088,
+       "alpha_px_after": 76088,
+       "after": {
+        "sharp": 0.941,
+        "grain": 1.0,
+        "p05": 7.474
+       }
+      },
+      "note": null
      }
     ],
     "cushions": [
@@ -2428,29 +4676,30 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-d-cushions",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-cushions/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-cushions/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-cushions/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-cushions.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 3.7,
-        "fails": [
-         "SHARP 0.69 (softer)",
-         "GRAIN 5.21 (noisier than the plate)"
-        ],
+        "score": 0.0,
+        "fails": [],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.686,
-        "grain_ratio": 5.213,
+        "sharp_ratio": 1.112,
+        "grain_ratio": 1.1,
         "black": {
-         "p05_L": 9.81,
+         "p05_L": 24.73,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 40635,
+        "lamp": null,
+        "frame_px": 31312,
         "note": null
        },
        "pasted_default": null,
@@ -2484,6 +4733,70 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 3.7,
+       "fails": [
+        "SHARP 0.69 (softer)",
+        "GRAIN 5.21 (noisier than the plate)"
+       ]
+      },
+      "finish": {
+       "step": "d-cushions",
+       "refit": null,
+       "recolour_ab": {
+        "da": -0.88,
+        "db": 11.06,
+        "source": "SKU pea-green 30x50 (12000048653852325) shaded front median Lab 58.54/-4.05/19.31 vs the MB0 cut's core median 50.73/-3.17/8.25: dE00 10.1 (chroma only 6.9), hue 111 vs 102 deg; a*/b* offset, L* kept (the room's light); MB1 takes the MB0 offset (room-wheel 7)"
+       },
+       "drop_dark": null,
+       "keep_hue": {
+        "hue_from": 92,
+        "hue_to": 200,
+        "why": "the cut held a strip of the old pillows, which the retake d-pillowcases-r replaced",
+        "open": 7,
+        "close": 7,
+        "shadow_px": 14,
+        "px": 31277
+       },
+       "before": {
+        "sharp": 0.802,
+        "grain": 8.869,
+        "p05": 23.608,
+        "plate_p05": 3.51
+       },
+       "sharp": [
+        {
+         "before": 0.802,
+         "after": 1.111,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 1.103,
+         "after": 1.099,
+         "how": "premultiplied blur sigma 0.27"
+        }
+       ],
+       "grain": [
+        {
+         "before": 9.0,
+         "after": 1.1,
+         "how": "a flat-interior gaussian sigma 1.0"
+        }
+       ],
+       "edge_fix": {
+        "rows": 1,
+        "px": 103,
+        "how": "carried background inside the edge made transparent"
+       },
+       "core_mean_dE76": 0.26,
+       "alpha_px_before": 33362,
+       "alpha_px_after": 32191,
+       "after": {
+        "sharp": 1.099,
+        "grain": 1.1,
+        "p05": 24.667
+       }
+      },
       "note": "as MB0: sage from text, reference is the dark-grey still of the same card"
      }
     ],
@@ -2496,30 +4809,32 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-d-throw",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-throw/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-throw/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-throw/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-throw.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 5.23,
+        "score": 3.0,
         "fails": [
-         "SHARP 1.19 (sharper than the plate)",
-         "GRAIN 7.03 (noisier than the plate)",
-         "EDGE x8"
+         "EDGE x6"
         ],
-        "edge_rows_x1": 8,
+        "edge_rows_x1": 6,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.187,
-        "grain_ratio": 7.028,
+        "sharp_ratio": 0.989,
+        "grain_ratio": 1.127,
         "black": {
-         "p05_L": 5.53,
+         "p05_L": 6.71,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 185036,
+        "lamp": null,
+        "frame_px": 184944,
         "note": null
        },
        "pasted_default": null,
@@ -2553,6 +4868,49 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 5.23,
+       "fails": [
+        "SHARP 1.19 (sharper than the plate)",
+        "GRAIN 7.03 (noisier than the plate)",
+        "EDGE x8"
+       ]
+      },
+      "finish": {
+       "step": "d-throw",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 1.272,
+        "grain": 7.028,
+        "p05": 5.53,
+        "plate_p05": 3.51
+       },
+       "sharp": [
+        {
+         "before": 1.272,
+         "after": 1.074,
+         "how": "premultiplied blur sigma 0.54"
+        }
+       ],
+       "grain": [
+        {
+         "before": 3.352,
+         "after": 1.127,
+         "how": "a flat-interior gaussian sigma 1.0"
+        }
+       ],
+       "core_mean_dE76": 0.08,
+       "alpha_px_before": 192565,
+       "alpha_px_after": 195416,
+       "after": {
+        "sharp": 0.981,
+        "grain": 1.127,
+        "p05": 6.708
+       }
+      },
       "note": null
      },
      {
@@ -2563,50 +4921,52 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-v-throw-2",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-throw-2/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-throw-2/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-throw-2/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-throw-2.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 4.0,
+        "score": 2.0,
         "fails": [
-         "GRAIN 14.94 (noisier than the plate)",
          "EDGE x2"
         ],
         "edge_rows_x1": 2,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.013,
-        "grain_ratio": 14.944,
+        "sharp_ratio": 1.04,
+        "grain_ratio": 1.07,
         "black": {
-         "p05_L": 7.4,
+         "p05_L": 8.18,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": null,
         "frame_px": 190535,
         "note": null
        },
        "pasted_default": {
-        "score": 5.23,
+        "score": 3.0,
         "fails": [
-         "SHARP 1.19 (sharper than the plate)",
-         "GRAIN 7.03 (noisier than the plate)",
-         "EDGE x8"
+         "EDGE x6"
         ],
-        "edge_rows_x1": 8,
+        "edge_rows_x1": 6,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.187,
-        "grain_ratio": 7.028,
+        "sharp_ratio": 0.989,
+        "grain_ratio": 1.127,
         "black": {
-         "p05_L": 5.53,
+         "p05_L": 6.71,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 185036,
+        "lamp": null,
+        "frame_px": 184944,
         "note": null
        },
        "pixcheck": {
@@ -2639,6 +4999,48 @@
        ],
        "eye": "pass x1"
       },
+      "gates_before_code_pass": {
+       "score": 4.0,
+       "fails": [
+        "GRAIN 14.94 (noisier than the plate)",
+        "EDGE x2"
+       ]
+      },
+      "finish": {
+       "step": "v-throw-2",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.962,
+        "grain": 14.944,
+        "p05": 7.404,
+        "plate_p05": 3.51
+       },
+       "grain": [
+        {
+         "before": 14.944,
+         "after": 1.07,
+         "how": "a flat-interior gaussian sigma 1.0"
+        }
+       ],
+       "sharp": [
+        {
+         "before": 0.882,
+         "after": 1.045,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "core_mean_dE76": 0.08,
+       "alpha_px_before": 197944,
+       "alpha_px_after": 194177,
+       "after": {
+        "sharp": 1.045,
+        "grain": 1.07,
+        "p05": 8.179
+       }
+      },
       "note": null
      },
      {
@@ -2647,52 +5049,54 @@
       "product": "throw-cj-waffle-blanket-200x230-light-grey",
       "state": "cut, review",
       "cost_usd": 0,
-      "ledger_id": "FB128-MB1-v-throw-5",
+      "ledger_id": null,
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-throw-5/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-throw-5/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-throw-5/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-throw-5.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 3.0,
+        "score": 1.0,
         "fails": [
-         "GRAIN 6.24 (noisier than the plate)",
          "EDGE x1"
         ],
         "edge_rows_x1": 1,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.996,
-        "grain_ratio": 6.239,
+        "sharp_ratio": 0.987,
+        "grain_ratio": 1.0,
         "black": {
-         "p05_L": 4.75,
+         "p05_L": 5.91,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 185036,
+        "lamp": null,
+        "frame_px": 184944,
         "note": null
        },
        "pasted_default": {
-        "score": 5.23,
+        "score": 3.0,
         "fails": [
-         "SHARP 1.19 (sharper than the plate)",
-         "GRAIN 7.03 (noisier than the plate)",
-         "EDGE x8"
+         "EDGE x6"
         ],
-        "edge_rows_x1": 8,
+        "edge_rows_x1": 6,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.187,
-        "grain_ratio": 7.028,
+        "sharp_ratio": 0.989,
+        "grain_ratio": 1.127,
         "black": {
-         "p05_L": 5.53,
+         "p05_L": 6.71,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 185036,
+        "lamp": null,
+        "frame_px": 184944,
         "note": null
        },
        "pixcheck": {
@@ -2708,6 +5112,48 @@
        ],
        "eye": "pass x1"
       },
+      "gates_before_code_pass": {
+       "score": 3.0,
+       "fails": [
+        "GRAIN 6.24 (noisier than the plate)",
+        "EDGE x1"
+       ]
+      },
+      "finish": {
+       "step": "v-throw-5",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.821,
+        "grain": 1.775,
+        "p05": 5.908,
+        "plate_p05": 3.51
+       },
+       "sharp": [
+        {
+         "before": 0.821,
+         "after": 0.988,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 1.775,
+         "after": 1.0,
+         "how": "a flat-interior gaussian sigma 0.7"
+        }
+       ],
+       "core_mean_dE76": 0.03,
+       "alpha_px_before": 195416,
+       "alpha_px_after": 188898,
+       "after": {
+        "sharp": 0.98,
+        "grain": 1.0,
+        "p05": 5.908
+       }
+      },
       "note": "$0 recolour with the MB0 coefficients"
      }
     ],
@@ -2720,30 +5166,38 @@
       "cost_usd": 0.1043,
       "ledger_id": "FB128-MB1-d-bedwall",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-bedwall/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-bedwall/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-bedwall/shadow.png",
+      "light": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-bedwall/light.png",
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-bedwall.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 6.86,
+        "score": 2.0,
         "fails": [
-         "SHARP 0.58 (softer)",
-         "GRAIN 4.10 (noisier than the plate)",
          "LAMP NOT lit"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.583,
-        "grain_ratio": 4.098,
+        "sharp_ratio": 1.138,
+        "grain_ratio": 1.032,
         "black": {
-         "p05_L": 5.38,
+         "p05_L": 5.47,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 29382,
+        "lamp": {
+         "shade_L": 88.0,
+         "H": 37.6,
+         "S": 21.9,
+         "light_layer_mean": 3.64,
+         "verdict": "NOT lit"
+        },
+        "frame_px": 29364,
         "note": null
        },
        "pasted_default": null,
@@ -2777,6 +5231,163 @@
        ],
        "eye": "pass x1"
       },
+      "gates_before_code_pass": {
+       "score": 6.86,
+       "fails": [
+        "SHARP 0.58 (softer)",
+        "GRAIN 4.10 (noisier than the plate)",
+        "LAMP NOT lit"
+       ]
+      },
+      "finish": {
+       "step": "d-bedwall",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.622,
+        "grain": 4.098,
+        "p05": 5.384,
+        "plate_p05": 3.51
+       },
+       "sharp": [
+        {
+         "before": 0.622,
+         "after": 1.137,
+         "how": "alpha ramp x2.0, edge unsharp 2.4 (r 0.8, 0-5 px band)"
+        },
+        {
+         "before": 1.138,
+         "after": 1.084,
+         "how": "premultiplied blur sigma 0.34"
+        }
+       ],
+       "grain": [
+        {
+         "before": 4.194,
+         "after": 1.145,
+         "how": "a flat-interior gaussian sigma 0.7"
+        }
+       ],
+       "lamp": {
+        "kind": "sconce",
+        "shade_px": 16021,
+        "screen_A": 0.475,
+        "colour": [
+         1.0,
+         0.8,
+         0.55
+        ],
+        "shade_top_quarter_L": 93.2,
+        "light": "light.png (RGB screen x 255; publish as light/<product>.png)",
+        "strength": 0.22,
+        "pieces": [
+         {
+          "centre": [
+           1927.0,
+           434.0
+          ],
+          "radius_px": 63.0
+         },
+         {
+          "centre": [
+           1071.5,
+           504.0
+          ],
+          "radius_px": 44.0
+         }
+        ],
+        "lamp_check": {
+         "shade_L": 88.0,
+         "H": 37.6,
+         "S": 21.9,
+         "light_layer_mean": 3.22,
+         "verdict": "NOT lit"
+        }
+       },
+       "core_mean_dE76": 0.01,
+       "alpha_px_before": 32164,
+       "alpha_px_after": 31522,
+       "after": {
+        "sharp": 1.084,
+        "grain": 1.113,
+        "p05": 5.174
+       }
+      },
+      "size_vs_card": {
+       "slot": "bedside-sconces",
+       "product": "bedside-sconces-cj-linen-half-drum-black-trim",
+       "card_cm": {
+        "width": 25,
+        "height": 21
+       },
+       "support": [
+        "wy",
+        17.77
+       ],
+       "items": [
+        {
+         "bbox": [
+          1883,
+          366,
+          122,
+          161
+         ],
+         "contact_px": [
+          1944,
+          446
+         ],
+         "d_m": 3.394,
+         "px_per_cm": 5.34,
+         "h_card_px": 112.2,
+         "h_ratio": 1.435,
+         "w_card_px": 133.5,
+         "w_ratio": 0.914,
+         "aspect_ratio_vs_card": 1.571
+        },
+        {
+         "bbox": [
+          1035,
+          459,
+          73,
+          112
+         ],
+         "contact_px": [
+          1072,
+          515
+         ],
+         "d_m": 4.612,
+         "px_per_cm": 3.93,
+         "h_card_px": 82.5,
+         "h_ratio": 1.358,
+         "w_card_px": 98.3,
+         "w_ratio": 0.743,
+         "aspect_ratio_vs_card": 1.826
+        },
+        {
+         "bbox": [
+          1769,
+          611,
+          53,
+          47
+         ],
+         "contact_px": [
+          1796,
+          634
+         ],
+         "d_m": 3.554,
+         "px_per_cm": 5.1,
+         "h_card_px": 107.1,
+         "h_ratio": 0.439,
+         "w_card_px": 127.5,
+         "w_ratio": 0.416,
+         "aspect_ratio_vs_card": 1.056
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
       "note": "the sconces sit ~25 cm higher on the wall than in MB0 (continuation advisory)"
      },
      {
@@ -2787,51 +5398,64 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-v-sconces-2",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-sconces-2/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-sconces-2/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-sconces-2/shadow.png",
+      "light": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-sconces-2/light.png",
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-sconces-2.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 7.0,
+        "score": 1.0,
         "fails": [
-         "SHARP 0.57 (softer)",
-         "GRAIN 6.71 (noisier than the plate)",
-         "LAMP NOT lit"
+         "LAMP looks lit, outside G1.10's H/S"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.569,
-        "grain_ratio": 6.71,
+        "sharp_ratio": 1.078,
+        "grain_ratio": 0.839,
         "black": {
-         "p05_L": 21.89,
+         "p05_L": 27.21,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": {
+         "shade_L": 91.5,
+         "H": 37.2,
+         "S": 24.9,
+         "light_layer_mean": 3.59,
+         "verdict": "looks lit, outside G1.10's H/S"
+        },
         "frame_px": 34856,
         "note": null
        },
        "pasted_default": {
-        "score": 6.86,
+        "score": 2.0,
         "fails": [
-         "SHARP 0.58 (softer)",
-         "GRAIN 4.10 (noisier than the plate)",
          "LAMP NOT lit"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.583,
-        "grain_ratio": 4.098,
+        "sharp_ratio": 1.138,
+        "grain_ratio": 1.032,
         "black": {
-         "p05_L": 5.38,
+         "p05_L": 5.47,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 29382,
+        "lamp": {
+         "shade_L": 88.0,
+         "H": 37.6,
+         "S": 21.9,
+         "light_layer_mean": 3.64,
+         "verdict": "NOT lit"
+        },
+        "frame_px": 29364,
         "note": null
        },
        "pixcheck": {
@@ -2864,6 +5488,165 @@
        ],
        "eye": "pass x1"
       },
+      "gates_before_code_pass": {
+       "score": 7.0,
+       "fails": [
+        "SHARP 0.57 (softer)",
+        "GRAIN 6.71 (noisier than the plate)",
+        "LAMP NOT lit"
+       ]
+      },
+      "finish": {
+       "step": "v-sconces-2",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.54,
+        "grain": 6.71,
+        "p05": 21.886,
+        "plate_p05": 3.51
+       },
+       "sharp": [
+        {
+         "before": 0.54,
+         "after": 1.058,
+         "how": "alpha ramp x2.0, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 6.669,
+         "after": 0.984,
+         "how": "a flat-interior gaussian sigma 1.0"
+        }
+       ],
+       "lamp": {
+        "kind": "sconce",
+        "shade_px": 14024,
+        "screen_A": 0.85,
+        "colour": [
+         1.0,
+         0.8,
+         0.55
+        ],
+        "shade_top_quarter_L": 93.1,
+        "light": "light.png (RGB screen x 255; publish as light/<product>.png)",
+        "strength": 0.22,
+        "pieces": [
+         {
+          "centre": [
+           1927.5,
+           422.0
+          ],
+          "radius_px": 49.0
+         },
+         {
+          "centre": [
+           1981.5,
+           446.0
+          ],
+          "radius_px": 73.0
+         },
+         {
+          "centre": [
+           1878.0,
+           410.5
+          ],
+          "radius_px": 33.5
+         }
+        ],
+        "lamp_check": {
+         "shade_L": 91.5,
+         "H": 37.2,
+         "S": 24.9,
+         "light_layer_mean": 2.85,
+         "verdict": "looks lit, outside G1.10's H/S"
+        }
+       },
+       "core_mean_dE76": 0.03,
+       "alpha_px_before": 37479,
+       "alpha_px_after": 35988,
+       "after": {
+        "sharp": 1.056,
+        "grain": 0.984,
+        "p05": 21.973
+       }
+      },
+      "size_vs_card": {
+       "slot": "bedside-sconces",
+       "product": "bedside-sconces-cj-linen-wave-flush",
+       "card_cm": {
+        "width": 24,
+        "height": 20
+       },
+       "support": [
+        "wy",
+        17.77
+       ],
+       "items": [
+        {
+         "bbox": [
+          1857,
+          369,
+          148,
+          154
+         ],
+         "contact_px": [
+          1931,
+          446
+         ],
+         "d_m": 3.407,
+         "px_per_cm": 5.32,
+         "h_card_px": 106.4,
+         "h_ratio": 1.447,
+         "w_card_px": 127.7,
+         "w_ratio": 1.159,
+         "aspect_ratio_vs_card": 1.249
+        },
+        {
+         "bbox": [
+          1012,
+          452,
+          96,
+          115
+         ],
+         "contact_px": [
+          1060,
+          510
+         ],
+         "d_m": 4.634,
+         "px_per_cm": 3.91,
+         "h_card_px": 78.2,
+         "h_ratio": 1.471,
+         "w_card_px": 93.9,
+         "w_ratio": 1.022,
+         "aspect_ratio_vs_card": 1.438
+        },
+        {
+         "bbox": [
+          1768,
+          611,
+          49,
+          47
+         ],
+         "contact_px": [
+          1792,
+          634
+         ],
+         "d_m": 3.557,
+         "px_per_cm": 5.1,
+         "h_card_px": 101.9,
+         "h_ratio": 0.461,
+         "w_card_px": 122.3,
+         "w_ratio": 0.401,
+         "aspect_ratio_vs_card": 1.151
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
       "note": null
      }
     ],
@@ -2876,22 +5659,24 @@
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "d-bedwall",
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-vase/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-vase/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-vase/shadow.png",
+      "light": null,
       "prompt_record": null,
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 1.31,
+        "score": 1.21,
         "fails": [
-         "GRAIN 1.28 (noisier than the plate)",
          "LIGHT 36 deg (indicative)",
          "EDGE x1"
         ],
         "edge_rows_x1": 1,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.06,
-        "grain_ratio": 1.277,
+        "sharp_ratio": 1.062,
+        "grain_ratio": 0.97,
         "black": {
          "p05_L": 48.59,
          "plate_p05_L": 3.51,
@@ -2906,6 +5691,7 @@
          "band_px": 8,
          "px_per_cm": 4.09
         },
+        "lamp": null,
         "frame_px": 12052,
         "note": null
        },
@@ -2923,6 +5709,78 @@
        ],
        "eye": "pass by eye x1/x2 after zone fix"
       },
+      "gates_before_code_pass": {
+       "score": 1.31,
+       "fails": [
+        "GRAIN 1.28 (noisier than the plate)",
+        "LIGHT 36 deg (indicative)",
+        "EDGE x1"
+       ]
+      },
+      "finish": {
+       "step": "d-vase",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 1.069,
+        "grain": 1.258,
+        "p05": 48.592,
+        "plate_p05": 3.51
+       },
+       "grain": [
+        {
+         "before": 1.258,
+         "after": 0.97,
+         "how": "0.25 x (the layer) + 0.75 x (a flat-interior gaussian sigma 0.7)"
+        }
+       ],
+       "core_mean_dE76": 0.0,
+       "alpha_px_before": 13212,
+       "alpha_px_after": 13212,
+       "after": {
+        "sharp": 1.065,
+        "grain": 0.97,
+        "p05": 48.592
+       }
+      },
+      "size_vs_card": {
+       "slot": "nightstand-vase",
+       "product": "vase-cj-white-plum-hand-thrown",
+       "card_cm": {
+        "width": 22.4,
+        "depth": 22.4,
+        "height": 33
+       },
+       "support": [
+        "z",
+        0.55
+       ],
+       "items": [
+        {
+         "bbox": [
+          964,
+          713,
+          116,
+          131
+         ],
+         "contact_px": [
+          976,
+          843
+         ],
+         "d_m": 4.456,
+         "px_per_cm": 4.07,
+         "h_card_px": 134.3,
+         "h_ratio": 0.975,
+         "w_card_px": 91.1,
+         "w_ratio": 1.273,
+         "aspect_ratio_vs_card": 0.767
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
       "note": null
      }
     ],
@@ -2935,37 +5793,39 @@
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "d-bedwall",
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-trinket/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-trinket/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-trinket/shadow.png",
+      "light": null,
       "prompt_record": null,
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 3.03,
+        "score": 0.5,
         "fails": [
-         "SHARP 0.77 (softer)",
-         "GRAIN 1.84 (noisier than the plate)",
-         "LIGHT 46 deg (indicative)"
+         "LIGHT 50 deg (indicative)"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.771,
-        "grain_ratio": 1.843,
+        "sharp_ratio": 1.051,
+        "grain_ratio": null,
         "black": {
-         "p05_L": 5.96,
+         "p05_L": 6.75,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": {
-         "span_L": 50.58,
-         "angle_deg": 46.5
+         "span_L": 35.62,
+         "angle_deg": 50.0
         },
         "contact": {
          "verdict": "n/a (no free floor under it in frame)",
-         "band_px": 18,
-         "px_per_cm": 9.02
+         "band_px": 12,
+         "px_per_cm": 6.1
         },
-        "frame_px": 2118,
+        "lamp": null,
+        "frame_px": 963,
         "note": null
        },
        "pasted_default": null,
@@ -2982,6 +5842,82 @@
        ],
        "eye": "pass by eye x1/x2 after zone fix"
       },
+      "gates_before_code_pass": {
+       "score": 3.03,
+       "fails": [
+        "SHARP 0.77 (softer)",
+        "GRAIN 1.84 (noisier than the plate)",
+        "LIGHT 46 deg (indicative)"
+       ]
+      },
+      "finish": {
+       "step": "d-trinket",
+       "refit": {
+        "scale": 0.68,
+        "anchor": "bottom",
+        "pieces": [
+         {
+          "anchor_px": [
+           1045.0,
+           852.0
+          ],
+          "px": 1772
+         }
+        ],
+        "why": "card width 16 cm; drawn 1.41-1.47x (size/size2.json)"
+       },
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 1.015,
+        "grain": null,
+        "p05": 6.746,
+        "plate_p05": 3.51
+       },
+       "core_mean_dE76": 0.22,
+       "alpha_px_before": 1328,
+       "alpha_px_after": 1314,
+       "after": {
+        "sharp": 1.015,
+        "grain": null,
+        "p05": 6.746
+       }
+      },
+      "size_vs_card": {
+       "slot": "trinket-dish",
+       "product": "trinket-dish-cj-organic-ceramic-tray-black",
+       "card_cm": {
+        "width": 16,
+        "depth": 11.3,
+        "height": 4.1
+       },
+       "support": [
+        "z",
+        0.55
+       ],
+       "items": [
+        {
+         "bbox": [
+          1006,
+          820,
+          100,
+          33
+         ],
+         "contact_px": [
+          1045,
+          852
+         ],
+         "d_m": 4.268,
+         "px_per_cm": 4.25,
+         "w_card_px": 68.0,
+         "w_ratio": 1.471,
+         "aspect_ratio_vs_card": 1.288
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
       "note": null
      },
      {
@@ -2992,65 +5928,61 @@
       "cost_usd": 0.1031,
       "ledger_id": "FB128-MB1-v-smalls",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-smalls/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-smalls/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-smalls/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-smalls.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 0.64,
-        "fails": [
-         "SHARP 0.86 (softer)",
-         "GRAIN 1.30 (noisier than the plate)",
-         "LIGHT 43 deg (indicative)"
-        ],
+        "score": 0.0,
+        "fails": [],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.857,
-        "grain_ratio": 1.3,
+        "sharp_ratio": 1.005,
+        "grain_ratio": null,
         "black": {
-         "p05_L": 54.55,
+         "p05_L": 54.3,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
-        "light": {
-         "span_L": 6.25,
-         "angle_deg": 43.1
-        },
+        "light": null,
         "contact": {
          "verdict": "n/a (no free floor under it in frame)",
-         "band_px": 31,
-         "px_per_cm": 15.6
+         "band_px": 14,
+         "px_per_cm": 6.8
         },
-        "frame_px": 1776,
+        "lamp": null,
+        "frame_px": 330,
         "note": null
        },
        "pasted_default": {
-        "score": 3.03,
+        "score": 0.5,
         "fails": [
-         "SHARP 0.77 (softer)",
-         "GRAIN 1.84 (noisier than the plate)",
-         "LIGHT 46 deg (indicative)"
+         "LIGHT 50 deg (indicative)"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.771,
-        "grain_ratio": 1.843,
+        "sharp_ratio": 1.051,
+        "grain_ratio": null,
         "black": {
-         "p05_L": 5.96,
+         "p05_L": 6.75,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": {
-         "span_L": 50.58,
-         "angle_deg": 46.5
+         "span_L": 35.62,
+         "angle_deg": 50.0
         },
         "contact": {
          "verdict": "n/a (no free floor under it in frame)",
-         "band_px": 18,
-         "px_per_cm": 9.02
+         "band_px": 12,
+         "px_per_cm": 6.1
         },
-        "frame_px": 2118,
+        "lamp": null,
+        "frame_px": 963,
         "note": null
        },
        "pixcheck": {
@@ -3083,6 +6015,82 @@
        ],
        "eye": "pass x1"
       },
+      "gates_before_code_pass": {
+       "score": 0.64,
+       "fails": [
+        "SHARP 0.86 (softer)",
+        "GRAIN 1.30 (noisier than the plate)",
+        "LIGHT 43 deg (indicative)"
+       ]
+      },
+      "finish": {
+       "step": "v-smalls",
+       "refit": {
+        "scale": 0.43,
+        "anchor": "bottom",
+        "pieces": [
+         {
+          "anchor_px": [
+           1069.9,
+           852.0
+          ],
+          "px": 1448
+         }
+        ],
+        "why": "card 8.5 cm; drawn 2.34x"
+       },
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.999,
+        "grain": null,
+        "p05": 54.303,
+        "plate_p05": 3.51
+       },
+       "core_mean_dE76": 0.16,
+       "alpha_px_before": 465,
+       "alpha_px_after": 463,
+       "after": {
+        "sharp": 0.999,
+        "grain": null,
+        "p05": 54.303
+       }
+      },
+      "size_vs_card": {
+       "slot": "trinket-dish",
+       "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+       "card_cm": {
+        "width": 8.5,
+        "depth": 8.5,
+        "height": 2.5
+       },
+       "support": [
+        "z",
+        0.55
+       ],
+       "items": [
+        {
+         "bbox": [
+          1002,
+          817,
+          84,
+          35
+         ],
+         "contact_px": [
+          1070,
+          851
+         ],
+         "d_m": 4.288,
+         "px_per_cm": 4.23,
+         "w_card_px": 35.9,
+         "w_ratio": 2.34,
+         "aspect_ratio_vs_card": 1.417
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
       "note": "MB1 trinket-dish option 3 (raw-rim dish)"
      }
     ],
@@ -3095,38 +6103,40 @@
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "d-bedwall",
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-candles/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-candles/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-candles/shadow.png",
+      "light": null,
       "prompt_record": null,
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 6.0,
+        "score": 0.76,
         "fails": [
-         "SHARP 0.48 (softer)",
-         "GRAIN 2.17 (noisier than the plate)",
-         "LIGHT 52 deg (indicative)",
-         "CONTACT 0.5 L* (indicative)"
+         "LIGHT 38 deg (indicative)",
+         "CONTACT -0.1 L* (indicative)"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.477,
-        "grain_ratio": 2.169,
+        "sharp_ratio": 1.019,
+        "grain_ratio": 1.127,
         "black": {
-         "p05_L": 38.83,
+         "p05_L": 38.89,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": {
-         "span_L": 6.61,
-         "angle_deg": 51.7
+         "span_L": 9.4,
+         "angle_deg": 37.6
         },
         "contact": {
-         "dark_L": 0.54,
-         "band_px": 29,
-         "px_per_cm": 14.64
+         "dark_L": -0.15,
+         "band_px": 19,
+         "px_per_cm": 9.36
         },
-        "frame_px": 11727,
+        "lamp": null,
+        "frame_px": 4772,
         "note": null
        },
        "pasted_default": null,
@@ -3143,6 +6153,136 @@
        ],
        "eye": "pass by eye x1/x2 after zone fix"
       },
+      "gates_before_code_pass": {
+       "score": 6.0,
+       "fails": [
+        "SHARP 0.48 (softer)",
+        "GRAIN 2.17 (noisier than the plate)",
+        "LIGHT 52 deg (indicative)",
+        "CONTACT 0.5 L* (indicative)"
+       ]
+      },
+      "finish": {
+       "step": "d-candles",
+       "refit": {
+        "scale": 0.64,
+        "anchor": "bottom",
+        "pieces": [
+         {
+          "anchor_px": [
+           1916.0,
+           918.0
+          ],
+          "px": 9932
+         }
+        ],
+        "why": "card base 7 cm; drawn 1.3-1.56x (the pair scaled alike)"
+       },
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.543,
+        "grain": 2.906,
+        "p05": 39.321,
+        "plate_p05": 3.51
+       },
+       "sharp": [
+        {
+         "before": 0.543,
+         "after": 0.904,
+         "how": "alpha ramp x2.0, edge unsharp 1.6 (r 0.8, 0-5 px band)"
+        },
+        {
+         "before": 0.881,
+         "after": 0.972,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 3.445,
+         "after": 1.102,
+         "how": "a flat-interior gaussian sigma 1.0"
+        }
+       ],
+       "core_mean_dE76": 0.27,
+       "alpha_px_before": 6300,
+       "alpha_px_after": 5079,
+       "after": {
+        "sharp": 0.972,
+        "grain": 1.127,
+        "p05": 38.89
+       }
+      },
+      "size_vs_card": {
+       "slot": "candle-holders",
+       "product": "candle-holders-cj-travertine-pedestal",
+       "card_cm": {
+        "width": 7,
+        "depth": 7,
+        "height": 11
+       },
+       "support": [
+        "z",
+        0.55
+       ],
+       "items": [
+        {
+         "bbox": [
+          1797,
+          762,
+          6,
+          63
+         ],
+         "contact_px": [
+          1797,
+          824
+         ],
+         "d_m": 4.915,
+         "px_per_cm": 3.69,
+         "w_card_px": 25.8,
+         "w_ratio": 0.233,
+         "aspect_ratio_vs_card": 6.682
+        },
+        {
+         "bbox": [
+          1797,
+          775,
+          96,
+          135
+         ],
+         "contact_px": [
+          1828,
+          909
+         ],
+         "d_m": 3.365,
+         "px_per_cm": 5.39,
+         "w_card_px": 37.7,
+         "w_ratio": 2.546,
+         "aspect_ratio_vs_card": 0.895
+        },
+        {
+         "bbox": [
+          1894,
+          790,
+          61,
+          129
+         ],
+         "contact_px": [
+          1916,
+          918
+         ],
+         "d_m": 3.256,
+         "px_per_cm": 5.57,
+         "w_card_px": 39.0,
+         "w_ratio": 1.564,
+         "aspect_ratio_vs_card": 1.346
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
       "note": null
      },
      {
@@ -3153,67 +6293,69 @@
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "v-smalls",
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-candles-2/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-candles-2/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-candles-2/shadow.png",
+      "light": null,
       "prompt_record": null,
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 6.98,
+        "score": 3.95,
         "fails": [
-         "SHARP 0.49 (softer)",
-         "GRAIN 2.00 (noisier than the plate)",
-         "LIGHT 74 deg (indicative)",
-         "EDGE x1"
+         "LIGHT 73 deg (indicative)",
+         "CONTACT -38.0 L* (indicative)",
+         "EDGE x2"
         ],
-        "edge_rows_x1": 1,
+        "edge_rows_x1": 2,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.489,
-        "grain_ratio": 2.0,
+        "sharp_ratio": 0.968,
+        "grain_ratio": 1.086,
         "black": {
-         "p05_L": 13.57,
+         "p05_L": 15.5,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": {
-         "span_L": 60.06,
-         "angle_deg": 74.1
+         "span_L": 61.77,
+         "angle_deg": 72.7
         },
         "contact": {
-         "verdict": "n/a (no free floor under it in frame)",
-         "band_px": 159,
-         "px_per_cm": 79.5
+         "dark_L": -38.02,
+         "band_px": 98,
+         "px_per_cm": 49.0
         },
-        "frame_px": 9774,
+        "lamp": null,
+        "frame_px": 3693,
         "note": null
        },
        "pasted_default": {
-        "score": 6.0,
+        "score": 0.76,
         "fails": [
-         "SHARP 0.48 (softer)",
-         "GRAIN 2.17 (noisier than the plate)",
-         "LIGHT 52 deg (indicative)",
-         "CONTACT 0.5 L* (indicative)"
+         "LIGHT 38 deg (indicative)",
+         "CONTACT -0.1 L* (indicative)"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.477,
-        "grain_ratio": 2.169,
+        "sharp_ratio": 1.019,
+        "grain_ratio": 1.127,
         "black": {
-         "p05_L": 38.83,
+         "p05_L": 38.89,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": {
-         "span_L": 6.61,
-         "angle_deg": 51.7
+         "span_L": 9.4,
+         "angle_deg": 37.6
         },
         "contact": {
-         "dark_L": 0.54,
-         "band_px": 29,
-         "px_per_cm": 14.64
+         "dark_L": -0.15,
+         "band_px": 19,
+         "px_per_cm": 9.36
         },
-        "frame_px": 11727,
+        "lamp": null,
+        "frame_px": 4772,
         "note": null
        },
        "pixcheck": {
@@ -3229,6 +6371,114 @@
        ],
        "eye": "pass by eye x1/x2 after zone fix"
       },
+      "gates_before_code_pass": {
+       "score": 6.98,
+       "fails": [
+        "SHARP 0.49 (softer)",
+        "GRAIN 2.00 (noisier than the plate)",
+        "LIGHT 74 deg (indicative)",
+        "EDGE x1"
+       ]
+      },
+      "finish": {
+       "step": "v-candles-2",
+       "refit": {
+        "scale": 0.62,
+        "anchor": "bottom",
+        "pieces": [
+         {
+          "anchor_px": [
+           1962.1,
+           918.0
+          ],
+          "px": 8596
+         }
+        ],
+        "why": "card 9 cm plate; drawn 1.5-1.75x"
+       },
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.678,
+        "grain": 2.544,
+        "p05": 15.673,
+        "plate_p05": 3.51
+       },
+       "sharp": [
+        {
+         "before": 0.678,
+         "after": 0.914,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 2.509,
+         "after": 1.105,
+         "how": "a flat-interior gaussian sigma 0.7"
+        }
+       ],
+       "core_mean_dE76": 0.2,
+       "alpha_px_before": 4758,
+       "alpha_px_after": 4185,
+       "after": {
+        "sharp": 0.916,
+        "grain": 1.105,
+        "p05": 15.497
+       }
+      },
+      "size_vs_card": {
+       "slot": "candle-holders",
+       "product": "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair",
+       "card_cm": {
+        "width": 9,
+        "depth": 9,
+        "height": 2
+       },
+       "support": [
+        "z",
+        0.55
+       ],
+       "items": [
+        {
+         "bbox": [
+          1797,
+          818,
+          78,
+          92
+         ],
+         "contact_px": [
+          1832,
+          909
+         ],
+         "d_m": 3.365,
+         "px_per_cm": 5.39,
+         "w_card_px": 48.5,
+         "w_ratio": 1.608,
+         "aspect_ratio_vs_card": 5.308
+        },
+        {
+         "bbox": [
+          1883,
+          847,
+          127,
+          71
+         ],
+         "contact_px": [
+          1962,
+          917
+         ],
+         "d_m": 3.268,
+         "px_per_cm": 5.55,
+         "w_card_px": 49.9,
+         "w_ratio": 2.545,
+         "aspect_ratio_vs_card": 2.516
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
       "note": null
      }
     ],
@@ -3241,29 +6491,38 @@
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-d-right",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-right/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-right/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-right/shadow.png",
+      "light": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-right/light.png",
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-right.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 7.0,
+        "score": 2.63,
         "fails": [
-         "SHARP 0.48 (softer)",
-         "GRAIN 2.05 (noisier than the plate)",
+         "SHARP 1.25 (sharper than the plate)",
          "LAMP NOT lit"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.48,
-        "grain_ratio": 2.048,
+        "sharp_ratio": 1.255,
+        "grain_ratio": 1.0,
         "black": {
-         "p05_L": 26.76,
+         "p05_L": 26.92,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": {
+         "shade_L": 85.1,
+         "H": 35.4,
+         "S": 16.0,
+         "light_layer_mean": 8.06,
+         "verdict": "NOT lit"
+        },
         "frame_px": 156717,
         "note": null
        },
@@ -3298,6 +6557,90 @@
        ],
        "eye": "pass by eye x1/x2"
       },
+      "gates_before_code_pass": {
+       "score": 7.0,
+       "fails": [
+        "SHARP 0.48 (softer)",
+        "GRAIN 2.05 (noisier than the plate)",
+        "LAMP NOT lit"
+       ]
+      },
+      "finish": {
+       "step": "d-right",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.414,
+        "grain": 2.048,
+        "p05": 26.758,
+        "plate_p05": 3.51
+       },
+       "sharp": [
+        {
+         "before": 0.414,
+         "after": 0.922,
+         "how": "alpha ramp x3.0, edge unsharp 1.0 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 0.897,
+         "after": 0.924,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 2.065,
+         "after": 0.984,
+         "how": "a flat-interior gaussian sigma 0.7"
+        }
+       ],
+       "lamp": {
+        "kind": "floor",
+        "shade_px": 38945,
+        "screen_A": 0.125,
+        "colour": [
+         1.0,
+         0.8,
+         0.55
+        ],
+        "shade_top_quarter_L": 93.2,
+        "light": "light.png (RGB screen x 255; publish as light/<product>.png)",
+        "strength": 0.28,
+        "pieces": [
+         {
+          "centre": [
+           2262.0,
+           1041.0
+          ],
+          "radius_px": 115.0
+         },
+         {
+          "centre": [
+           2122.5,
+           991.0
+          ],
+          "radius_px": 39.5
+         }
+        ],
+        "lamp_check": {
+         "shade_L": 85.1,
+         "H": 35.4,
+         "S": 16.0,
+         "light_layer_mean": 8.06,
+         "verdict": "NOT lit"
+        }
+       },
+       "core_mean_dE76": 0.01,
+       "alpha_px_before": 165477,
+       "alpha_px_after": 157083,
+       "after": {
+        "sharp": 0.924,
+        "grain": 0.984,
+        "p05": 26.923
+       }
+      },
       "note": "floor lamp off; no light layer"
      }
     ]
@@ -3315,34 +6658,34 @@
       "step": "d-bench-cushion",
       "kind": "default",
       "product": "bench-cushion-aliexpress-linen-look-box-cushion-110x35x5",
-      "state": "cut, review",
+      "state": "code pass done; all measured gates in bounds; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-H0-d-bench-cushion",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-bench-cushion/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-bench-cushion/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-bench-cushion/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-d-bench-cushion.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 4.48,
-        "fails": [
-         "SHARP 1.25 (sharper than the plate)",
-         "GRAIN 7.13 (noisier than the plate)",
-         "BLACK -9.5"
-        ],
+        "score": 0.0,
+        "fails": [],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.248,
-        "grain_ratio": 7.128,
+        "sharp_ratio": 1.013,
+        "grain_ratio": 0.964,
         "black": {
-         "p05_L": 14.69,
-         "plate_p05_L": 24.18,
-         "below_by": 9.49
+         "p05_L": 31.87,
+         "plate_p05_L": 24.21,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 68311,
+        "lamp": null,
+        "frame_px": 68287,
         "note": null
        },
        "pasted_default": null,
@@ -3374,7 +6717,54 @@
         645,
         1344
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass; x2 the linen reads smoother than the SKU weave (the plate is very smooth)"
+      },
+      "gates_before_code_pass": {
+       "score": 4.48,
+       "fails": [
+        "SHARP 1.25 (sharper than the plate)",
+        "GRAIN 7.13 (noisier than the plate)",
+        "BLACK -9.5"
+       ]
+      },
+      "finish": {
+       "step": "d-bench-cushion",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 1.253,
+        "grain": 7.128,
+        "p05": 14.685,
+        "plate_p05": 24.243
+       },
+       "black_toe": {
+        "rule": "L* < 43.4 mapped to 23.4 + L*/43.4 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 7549
+       },
+       "sharp": [
+        {
+         "before": 1.252,
+         "after": 1.015,
+         "how": "premultiplied blur sigma 0.61"
+        }
+       ],
+       "grain": [
+        {
+         "before": 1.496,
+         "after": 0.964,
+         "how": "0.5 x (the layer) + 0.5 x (a flat-interior gaussian sigma 0.7)"
+        }
+       ],
+       "core_mean_dE76": 0.19,
+       "alpha_px_before": 71619,
+       "alpha_px_after": 72639,
+       "after": {
+        "sharp": 1.019,
+        "grain": 0.964,
+        "p05": 31.866
+       }
       },
       "note": null
      }
@@ -3384,33 +6774,33 @@
       "step": "d-bench-throw",
       "kind": "default",
       "product": "bench-throw-cj-cotton-waffle-blanket-150x200",
-      "state": "cut, review",
+      "state": "code pass done; all measured gates in bounds; review",
       "cost_usd": 0.1031,
       "ledger_id": "FB128-H0-d-bench-throw",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-bench-throw/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-bench-throw/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-bench-throw/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-d-bench-throw.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 5.87,
-        "fails": [
-         "SHARP 0.63 (softer)",
-         "GRAIN 5.07 (noisier than the plate)",
-         "BLACK -7.6"
-        ],
+        "score": 0.0,
+        "fails": [],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.627,
-        "grain_ratio": 5.074,
+        "sharp_ratio": 0.879,
+        "grain_ratio": 1.015,
         "black": {
-         "p05_L": 16.55,
-         "plate_p05_L": 24.18,
-         "below_by": 7.63
+         "p05_L": 31.13,
+         "plate_p05_L": 24.21,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": null,
         "frame_px": 42476,
         "note": null
        },
@@ -3443,7 +6833,54 @@
         655,
         1344
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
+      },
+      "gates_before_code_pass": {
+       "score": 5.87,
+       "fails": [
+        "SHARP 0.63 (softer)",
+        "GRAIN 5.07 (noisier than the plate)",
+        "BLACK -7.6"
+       ]
+      },
+      "finish": {
+       "step": "d-bench-throw",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.622,
+        "grain": 5.074,
+        "p05": 16.551,
+        "plate_p05": 24.243
+       },
+       "black_toe": {
+        "rule": "L* < 43.4 mapped to 23.4 + L*/43.4 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 3934
+       },
+       "sharp": [
+        {
+         "before": 0.622,
+         "after": 0.914,
+         "how": "alpha ramp x1.4, edge unsharp 1.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 4.919,
+         "after": 1.015,
+         "how": "0.75 x (a flat-interior gaussian sigma 0.7) + 0.25 x (a flat-interior gaussian sigma 1.0)"
+        }
+       ],
+       "core_mean_dE76": 0.64,
+       "alpha_px_before": 45188,
+       "alpha_px_after": 43815,
+       "after": {
+        "sharp": 0.922,
+        "grain": 1.015,
+        "p05": 31.128
+       }
       },
       "note": null
      },
@@ -3451,55 +6888,51 @@
       "step": "v-bench-throw-3",
       "kind": "option",
       "product": "throw-cj-cotton-linen-light-gray-200x230",
-      "state": "cut, review",
+      "state": "code pass done; all measured gates in bounds; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-H0-v-bench-throw-3",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-bench-throw-3/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-bench-throw-3/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-bench-throw-3/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-v-bench-throw-3.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 6.04,
-        "fails": [
-         "SHARP 0.85 (softer)",
-         "GRAIN 5.81 (noisier than the plate)",
-         "BLACK -14.6",
-         "EDGE x1"
-        ],
-        "edge_rows_x1": 1,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.854,
-        "grain_ratio": 5.813,
+        "sharp_ratio": 0.98,
+        "grain_ratio": 1.0,
         "black": {
-         "p05_L": 9.62,
-         "plate_p05_L": 24.18,
-         "below_by": 14.56
+         "p05_L": 28.18,
+         "plate_p05_L": 24.21,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 61336,
+        "lamp": null,
+        "frame_px": 61214,
         "note": null
        },
        "pasted_default": {
-        "score": 5.87,
-        "fails": [
-         "SHARP 0.63 (softer)",
-         "GRAIN 5.07 (noisier than the plate)",
-         "BLACK -7.6"
-        ],
+        "score": 0.0,
+        "fails": [],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.627,
-        "grain_ratio": 5.074,
+        "sharp_ratio": 0.879,
+        "grain_ratio": 1.015,
         "black": {
-         "p05_L": 16.55,
-         "plate_p05_L": 24.18,
-         "below_by": 7.63
+         "p05_L": 31.13,
+         "plate_p05_L": 24.21,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": null,
         "frame_px": 42476,
         "note": null
        },
@@ -3531,7 +6964,60 @@
         664,
         1344
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1/x2 pass"
+      },
+      "gates_before_code_pass": {
+       "score": 6.04,
+       "fails": [
+        "SHARP 0.85 (softer)",
+        "GRAIN 5.81 (noisier than the plate)",
+        "BLACK -14.6",
+        "EDGE x1"
+       ]
+      },
+      "finish": {
+       "step": "v-bench-throw-3",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.785,
+        "grain": 5.813,
+        "p05": 9.62,
+        "plate_p05": 24.243
+       },
+       "black_toe": {
+        "rule": "L* < 43.4 mapped to 23.4 + L*/43.4 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 9700
+       },
+       "sharp": [
+        {
+         "before": 0.873,
+         "after": 0.97,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 5.185,
+         "after": 1.0,
+         "how": "0.062 x (the layer) + 0.938 x (a flat-interior gaussian sigma 0.7)"
+        }
+       ],
+       "edge_fix": {
+        "rows": 1,
+        "px": 117,
+        "how": "carried background inside the edge made transparent"
+       },
+       "core_mean_dE76": 0.89,
+       "alpha_px_before": 64080,
+       "alpha_px_after": 62682,
+       "after": {
+        "sharp": 0.906,
+        "grain": 1.0,
+        "p05": 28.206
+       }
       },
       "note": null
      }
@@ -3541,43 +7027,44 @@
       "step": "d-basket",
       "kind": "default",
       "product": "basket-cj-jute-cotton-rope-cylinder-30-hall",
-      "state": "cut, review",
+      "state": "code pass done; SHARP 1.43 out of bounds (eye choice); review",
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "d-bench-throw",
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-basket/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-basket/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-basket/shadow.png",
+      "light": null,
       "prompt_record": null,
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 11.75,
+        "score": 2.06,
         "fails": [
-         "SHARP 1.84 (sharper than the plate)",
-         "GRAIN 3.72 (noisier than the plate)",
-         "LIGHT 52 deg (indicative)",
-         "BLACK -21.1",
-         "SHADOW x2"
+         "SHARP 1.43 (sharper than the plate)",
+         "LIGHT 51 deg (indicative)"
         ],
         "edge_rows_x1": 0,
-        "shadow_rows_x1": 2,
-        "sharp_ratio": 1.839,
-        "grain_ratio": 3.719,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.426,
+        "grain_ratio": 0.921,
         "black": {
-         "p05_L": 3.09,
-         "plate_p05_L": 24.18,
-         "below_by": 21.08
+         "p05_L": 24.37,
+         "plate_p05_L": 24.21,
+         "below_by": 0.0
         },
         "light": {
-         "span_L": 38.86,
-         "angle_deg": 51.6
+         "span_L": 28.63,
+         "angle_deg": 50.9
         },
         "contact": {
          "verdict": "n/a (no free floor under it in frame)",
          "band_px": 12,
-         "px_per_cm": 5.93
+         "px_per_cm": 5.9
         },
-        "frame_px": 26216,
+        "lamp": null,
+        "frame_px": 26165,
         "note": null
        },
        "pasted_default": null,
@@ -3592,81 +7079,180 @@
         559,
         1514
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass; a 1.2 px blur cap kept the rope crisp: the SHARP estimator saturates at s 1.45 (its 12 px window) and the plate under the bench is s 1.7, so only a smear would reach 1.15"
       },
-      "note": null
+      "gates_before_code_pass": {
+       "score": 11.75,
+       "fails": [
+        "SHARP 1.84 (sharper than the plate)",
+        "GRAIN 3.72 (noisier than the plate)",
+        "LIGHT 52 deg (indicative)",
+        "BLACK -21.1",
+        "SHADOW x2"
+       ]
+      },
+      "finish": {
+       "step": "d-basket",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 1.812,
+        "grain": 3.738,
+        "p05": 3.094,
+        "plate_p05": 24.172
+       },
+       "black_toe": {
+        "rule": "L* < 43.4 mapped to 23.4 + L*/43.4 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 10284
+       },
+       "sharp": [
+        {
+         "before": 1.884,
+         "after": 1.495,
+         "how": "premultiplied blur sigma 1.20"
+        },
+        {
+         "before": 1.504,
+         "after": 1.386,
+         "how": "premultiplied blur sigma 1.05"
+        }
+       ],
+       "grain": [
+        {
+         "before": 0.271,
+         "after": 0.911,
+         "how": "grain field seed 1541, 1.62 (8-bit) x midtone weight"
+        },
+        {
+         "before": 0.288,
+         "after": 0.941,
+         "how": "grain field seed 1541, 1.63 (8-bit) x midtone weight"
+        }
+       ],
+       "shadow_fix": {
+        "rows": 2,
+        "far_px": 12.0,
+        "how": "darkening capped at 0.14 beyond the far distance, 0.44 outside the product (fixes.py shadow_cap)"
+       },
+       "core_mean_dE76": 2.78,
+       "alpha_px_before": 27983,
+       "alpha_px_after": 29601,
+       "after": {
+        "sharp": 1.404,
+        "grain": 0.941,
+        "p05": 24.371
+       }
+      },
+      "size_vs_card": {
+       "slot": "basket",
+       "product": "basket-cj-jute-cotton-rope-cylinder-30-hall",
+       "card_cm": {
+        "width": 30,
+        "depth": 30,
+        "height": 30
+       },
+       "support": [
+        "z",
+        0.0
+       ],
+       "items": [
+        {
+         "bbox": [
+          368,
+          1339,
+          190,
+          174
+         ],
+         "contact_px": [
+          517,
+          1512
+         ],
+         "d_m": 2.692,
+         "px_per_cm": 6.73,
+         "h_card_px": 202.0,
+         "h_ratio": 0.861,
+         "w_card_px": 202.0,
+         "w_ratio": 0.941,
+         "aspect_ratio_vs_card": 0.916
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
+      "note": "size h 0.86 / w 0.94 of the card (30 cm): under, not fixable by a code scale inside the zone"
      },
      {
       "step": "v-basket-2",
       "kind": "option",
       "product": "basket-cj-jute-rope-cylinder",
-      "state": "cut, review",
+      "state": "FAIL (eye): a box-shaped patch and a ghost of the old basket beside it; SHARP 1.37",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-H0-v-basket-2",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-basket-2/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-basket-2/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-basket-2/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-v-basket-2.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 10.75,
+        "score": 2.01,
         "fails": [
-         "SHARP 1.90 (sharper than the plate)",
-         "GRAIN 7.78 (noisier than the plate)",
-         "LIGHT 61 deg (indicative)",
-         "BLACK -20.1",
-         "SHADOW x1"
+         "SHARP 1.37 (sharper than the plate)",
+         "LIGHT 63 deg (indicative)"
         ],
         "edge_rows_x1": 0,
-        "shadow_rows_x1": 1,
-        "sharp_ratio": 1.9,
-        "grain_ratio": 7.778,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.37,
+        "grain_ratio": 0.935,
         "black": {
-         "p05_L": 4.26,
+         "p05_L": 25.93,
          "plate_p05_L": 24.41,
-         "below_by": 20.15
+         "below_by": 0.0
         },
         "light": {
-         "span_L": 18.97,
-         "angle_deg": 60.8
+         "span_L": 11.21,
+         "angle_deg": 62.7
         },
         "contact": {
          "verdict": "n/a (no free floor under it in frame)",
          "band_px": 9,
          "px_per_cm": 4.62
         },
-        "frame_px": 30278,
+        "lamp": null,
+        "frame_px": 30240,
         "note": null
        },
        "pasted_default": {
-        "score": 11.75,
+        "score": 2.06,
         "fails": [
-         "SHARP 1.84 (sharper than the plate)",
-         "GRAIN 3.72 (noisier than the plate)",
-         "LIGHT 52 deg (indicative)",
-         "BLACK -21.1",
-         "SHADOW x2"
+         "SHARP 1.43 (sharper than the plate)",
+         "LIGHT 51 deg (indicative)"
         ],
         "edge_rows_x1": 0,
-        "shadow_rows_x1": 2,
-        "sharp_ratio": 1.839,
-        "grain_ratio": 3.719,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.426,
+        "grain_ratio": 0.921,
         "black": {
-         "p05_L": 3.09,
-         "plate_p05_L": 24.18,
-         "below_by": 21.08
+         "p05_L": 24.37,
+         "plate_p05_L": 24.21,
+         "below_by": 0.0
         },
         "light": {
-         "span_L": 38.86,
-         "angle_deg": 51.6
+         "span_L": 28.63,
+         "angle_deg": 50.9
         },
         "contact": {
          "verdict": "n/a (no free floor under it in frame)",
          "band_px": 12,
-         "px_per_cm": 5.93
+         "px_per_cm": 5.9
         },
-        "frame_px": 26216,
+        "lamp": null,
+        "frame_px": 26165,
         "note": null
        },
        "pixcheck": {
@@ -3697,9 +7283,109 @@
         559,
         1514
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x2 fail"
       },
-      "note": null
+      "gates_before_code_pass": {
+       "score": 10.75,
+       "fails": [
+        "SHARP 1.90 (sharper than the plate)",
+        "GRAIN 7.78 (noisier than the plate)",
+        "LIGHT 61 deg (indicative)",
+        "BLACK -20.1",
+        "SHADOW x1"
+       ]
+      },
+      "finish": {
+       "step": "v-basket-2",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 2.021,
+        "grain": 7.817,
+        "p05": 4.262,
+        "plate_p05": 24.408
+       },
+       "black_toe": {
+        "rule": "L* < 43.6 mapped to 23.6 + L*/43.6 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 18860
+       },
+       "sharp": [
+        {
+         "before": 1.931,
+         "after": 1.502,
+         "how": "premultiplied blur sigma 1.19"
+        },
+        {
+         "before": 1.528,
+         "after": 1.383,
+         "how": "premultiplied blur sigma 1.20"
+        }
+       ],
+       "grain": [
+        {
+         "before": 0.272,
+         "after": 0.939,
+         "how": "grain field seed 1541, 1.70 (8-bit) x midtone weight"
+        },
+        {
+         "before": 0.271,
+         "after": 0.935,
+         "how": "grain field seed 1541, 1.71 (8-bit) x midtone weight"
+        }
+       ],
+       "shadow_fix": {
+        "rows": 1,
+        "far_px": 12.0,
+        "how": "darkening capped at 0.14 beyond the far distance, 0.44 outside the product (fixes.py shadow_cap)"
+       },
+       "core_mean_dE76": 3.16,
+       "alpha_px_before": 32177,
+       "alpha_px_after": 33695,
+       "after": {
+        "sharp": 1.417,
+        "grain": 0.935,
+        "p05": 25.934
+       }
+      },
+      "size_vs_card": {
+       "slot": "basket",
+       "product": "basket-cj-jute-rope-cylinder",
+       "card_cm": {
+        "width": 35,
+        "depth": 35,
+        "height": 39
+       },
+       "support": [
+        "z",
+        0.0
+       ],
+       "items": [
+        {
+         "bbox": [
+          352,
+          1337,
+          206,
+          176
+         ],
+         "contact_px": [
+          516,
+          1512
+         ],
+         "d_m": 2.692,
+         "px_per_cm": 6.73,
+         "h_card_px": 262.6,
+         "h_ratio": 0.67,
+         "w_card_px": 235.7,
+         "w_ratio": 0.874,
+         "aspect_ratio_vs_card": 0.767
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
+      "note": "size h 0.67 of the card (39 cm): drawn too small; a retake (not in this pass) is the fix"
      }
     ],
     "key-tray": [
@@ -3707,34 +7393,35 @@
       "step": "d-console",
       "kind": "default",
       "product": "key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621",
-      "state": "cut, review",
+      "state": "code pass done; all measured gates in bounds; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-H0-d-console",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-console/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-console/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-console/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-d-console.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 5.84,
+        "score": 0.84,
         "fails": [
-         "SHARP 0.52 (softer)",
-         "GRAIN 2.61 (noisier than the plate)",
          "LIGHT 55 deg (indicative)",
          "CONTACT 4.2 L* (indicative)"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.521,
-        "grain_ratio": 2.614,
+        "sharp_ratio": 0.917,
+        "grain_ratio": 0.987,
         "black": {
-         "p05_L": 29.2,
-         "plate_p05_L": 24.18,
+         "p05_L": 29.26,
+         "plate_p05_L": 24.21,
          "below_by": 0.0
         },
         "light": {
-         "span_L": 40.66,
+         "span_L": 40.37,
          "angle_deg": 54.8
         },
         "contact": {
@@ -3742,6 +7429,7 @@
          "band_px": 41,
          "px_per_cm": 20.5
         },
+        "lamp": null,
         "frame_px": 6413,
         "note": null
        },
@@ -3774,71 +7462,149 @@
         2099,
         1018
        ],
-       "eye": "pass x1 (small: QA to confirm it reads as travertine, not wood)"
+       "eye": "x1 pass"
       },
-      "note": null
+      "gates_before_code_pass": {
+       "score": 5.84,
+       "fails": [
+        "SHARP 0.52 (softer)",
+        "GRAIN 2.61 (noisier than the plate)",
+        "LIGHT 55 deg (indicative)",
+        "CONTACT 4.2 L* (indicative)"
+       ]
+      },
+      "finish": {
+       "step": "d-console",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.521,
+        "grain": 2.614,
+        "p05": 29.204,
+        "plate_p05": 24.243
+       },
+       "sharp": [
+        {
+         "before": 0.521,
+         "after": 0.935,
+         "how": "alpha ramp x2.0, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 2.618,
+         "after": 0.987,
+         "how": "0.25 x (the layer) + 0.75 x (a flat-interior gaussian sigma 0.7)"
+        }
+       ],
+       "core_mean_dE76": 0.02,
+       "alpha_px_before": 7293,
+       "alpha_px_after": 6798,
+       "after": {
+        "sharp": 0.919,
+        "grain": 0.987,
+        "p05": 29.26
+       }
+      },
+      "size_vs_card": {
+       "slot": "key-tray",
+       "product": "key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621",
+       "card_cm": {
+        "width": 24.5,
+        "depth": 12.0,
+        "height": 2.0
+       },
+       "support": [
+        "z",
+        0.8
+       ],
+       "items": [
+        {
+         "bbox": [
+          1928,
+          980,
+          170,
+          37
+         ],
+         "contact_px": [
+          2039,
+          1016
+         ],
+         "d_m": 2.323,
+         "px_per_cm": 7.8,
+         "w_card_px": 191.2,
+         "w_ratio": 0.889,
+         "aspect_ratio_vs_card": 2.666
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
+      "note": "size w 0.89 of the card (24.5 cm): under, not fixable inside the zone"
      },
      {
       "step": "v-key-tray-3",
       "kind": "option",
       "product": "key-tray-aliexpress-acacia-oval-tray-590290",
-      "state": "cut, review",
+      "state": "code pass done; all measured gates in bounds; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-H0-v-key-tray-3",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-key-tray-3/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-key-tray-3/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-key-tray-3/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-v-key-tray-3.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 3.23,
+        "score": 1.14,
         "fails": [
-         "SHARP 0.81 (softer)",
-         "LIGHT 47 deg (indicative)",
-         "CONTACT -11.0 L* (indicative)",
-         "BLACK -6.4"
+         "LIGHT 32 deg (indicative)",
+         "CONTACT -21.2 L* (indicative)"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.81,
-        "grain_ratio": 1.177,
+        "sharp_ratio": 1.106,
+        "grain_ratio": 0.925,
         "black": {
-         "p05_L": 17.76,
-         "plate_p05_L": 24.18,
-         "below_by": 6.41
+         "p05_L": 30.41,
+         "plate_p05_L": 24.21,
+         "below_by": 0.0
         },
         "light": {
-         "span_L": 10.75,
-         "angle_deg": 47.1
+         "span_L": 5.51,
+         "angle_deg": 32.0
         },
         "contact": {
-         "dark_L": -10.99,
+         "dark_L": -21.19,
          "band_px": 2,
-         "px_per_cm": 0.72
+         "px_per_cm": 0.61
         },
-        "frame_px": 7491,
+        "lamp": null,
+        "frame_px": 5322,
         "note": null
        },
        "pasted_default": {
-        "score": 5.84,
+        "score": 0.84,
         "fails": [
-         "SHARP 0.52 (softer)",
-         "GRAIN 2.61 (noisier than the plate)",
          "LIGHT 55 deg (indicative)",
          "CONTACT 4.2 L* (indicative)"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.521,
-        "grain_ratio": 2.614,
+        "sharp_ratio": 0.917,
+        "grain_ratio": 0.987,
         "black": {
-         "p05_L": 29.2,
-         "plate_p05_L": 24.18,
+         "p05_L": 29.26,
+         "plate_p05_L": 24.21,
          "below_by": 0.0
         },
         "light": {
-         "span_L": 40.66,
+         "span_L": 40.37,
          "angle_deg": 54.8
         },
         "contact": {
@@ -3846,6 +7612,7 @@
          "band_px": 41,
          "px_per_cm": 20.5
         },
+        "lamp": null,
         "frame_px": 6413,
         "note": null
        },
@@ -3877,71 +7644,173 @@
         2106,
         1021
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
-      "note": null
+      "gates_before_code_pass": {
+       "score": 3.23,
+       "fails": [
+        "SHARP 0.81 (softer)",
+        "LIGHT 47 deg (indicative)",
+        "CONTACT -11.0 L* (indicative)",
+        "BLACK -6.4"
+       ]
+      },
+      "finish": {
+       "step": "v-key-tray-3",
+       "refit": {
+        "scale": 0.84,
+        "anchor": "bottom",
+        "pieces": [
+         {
+          "anchor_px": [
+           2030.1,
+           1020.0
+          ],
+          "px": 6971
+         }
+        ],
+        "why": "card 19 cm; drawn 1.19x"
+       },
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.898,
+        "grain": 0.795,
+        "p05": 20.669,
+        "plate_p05": 24.243
+       },
+       "black_toe": {
+        "rule": "L* < 43.4 mapped to 23.4 + L*/43.4 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 2658
+       },
+       "sharp": [
+        {
+         "before": 0.628,
+         "after": 0.961,
+         "how": "alpha ramp x1.4, edge unsharp 1.6 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 0.882,
+         "after": 1.12,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 0.778,
+         "after": 0.891,
+         "how": "grain field seed 1541, 0.71 (8-bit) x midtone weight"
+        },
+        {
+         "before": 0.864,
+         "after": 0.894,
+         "how": "grain field seed 1541, 0.27 (8-bit) x midtone weight"
+        }
+       ],
+       "core_mean_dE76": 1.31,
+       "alpha_px_before": 6132,
+       "alpha_px_after": 5474,
+       "after": {
+        "sharp": 1.119,
+        "grain": 0.894,
+        "p05": 30.411
+       }
+      },
+      "size_vs_card": {
+       "slot": "key-tray",
+       "product": "key-tray-aliexpress-acacia-oval-tray-590290",
+       "card_cm": {
+        "width": 19,
+        "depth": 10.5
+       },
+       "support": [
+        "z",
+        0.8
+       ],
+       "items": [
+        {
+         "bbox": [
+          1927,
+          976,
+          178,
+          44
+         ],
+         "contact_px": [
+          2030,
+          1019
+         ],
+         "d_m": 2.301,
+         "px_per_cm": 7.88,
+         "w_card_px": 149.7,
+         "w_ratio": 1.189
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
+      "note": "refit 0.84 (drawn 1.19x the 19 cm card)"
      },
      {
       "step": "v-key-tray-2",
       "kind": "option",
       "product": "key-tray-aliexpress-travertine-marble-jewelry-holder-099989",
-      "state": "cut, review",
+      "state": "code pass done; all measured gates in bounds; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-H0-v-key-tray-2",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-key-tray-2/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-key-tray-2/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-key-tray-2/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-v-key-tray-2.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 6.63,
+        "score": 1.0,
         "fails": [
-         "SHARP 0.39 (softer)",
-         "GRAIN 1.98 (noisier than the plate)",
-         "LIGHT 56 deg (indicative)",
-         "CONTACT -15.2 L* (indicative)"
+         "CONTACT -18.9 L* (indicative)"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.392,
-        "grain_ratio": 1.983,
+        "sharp_ratio": 0.9,
+        "grain_ratio": 1.182,
         "black": {
-         "p05_L": 33.95,
-         "plate_p05_L": 24.18,
+         "p05_L": 63.66,
+         "plate_p05_L": 24.21,
          "below_by": 0.0
         },
         "light": {
-         "span_L": 67.32,
-         "angle_deg": 56.4
+         "span_L": 4.71,
+         "angle_deg": 20.4
         },
         "contact": {
-         "dark_L": -15.17,
+         "dark_L": -18.95,
          "band_px": 2,
-         "px_per_cm": 0.61
+         "px_per_cm": 0.51
         },
-        "frame_px": 6466,
+        "lamp": null,
+        "frame_px": 3433,
         "note": null
        },
        "pasted_default": {
-        "score": 5.84,
+        "score": 0.84,
         "fails": [
-         "SHARP 0.52 (softer)",
-         "GRAIN 2.61 (noisier than the plate)",
          "LIGHT 55 deg (indicative)",
          "CONTACT 4.2 L* (indicative)"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.521,
-        "grain_ratio": 2.614,
+        "sharp_ratio": 0.917,
+        "grain_ratio": 0.987,
         "black": {
-         "p05_L": 29.2,
-         "plate_p05_L": 24.18,
+         "p05_L": 29.26,
+         "plate_p05_L": 24.21,
          "below_by": 0.0
         },
         "light": {
-         "span_L": 40.66,
+         "span_L": 40.37,
          "angle_deg": 54.8
         },
         "contact": {
@@ -3949,6 +7818,7 @@
          "band_px": 41,
          "px_per_cm": 20.5
         },
+        "lamp": null,
         "frame_px": 6413,
         "note": null
        },
@@ -3980,9 +7850,108 @@
         2118,
         1021
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass; x2 a dark residue of the old tray under its front edge (QA to judge)"
       },
-      "note": null
+      "gates_before_code_pass": {
+       "score": 6.63,
+       "fails": [
+        "SHARP 0.39 (softer)",
+        "GRAIN 1.98 (noisier than the plate)",
+        "LIGHT 56 deg (indicative)",
+        "CONTACT -15.2 L* (indicative)"
+       ]
+      },
+      "finish": {
+       "step": "v-key-tray-2",
+       "refit": {
+        "scale": 0.83,
+        "anchor": "bottom",
+        "pieces": [
+         {
+          "anchor_px": [
+           2054.1,
+           1019.0
+          ],
+          "px": 5908
+         }
+        ],
+        "why": "card long side 20 cm; drawn 1.21x"
+       },
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.478,
+        "grain": 1.157,
+        "p05": 36.97,
+        "plate_p05": 24.243
+       },
+       "sharp": [
+        {
+         "before": 0.478,
+         "after": 0.916,
+         "how": "alpha ramp x2.0, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 0.816,
+         "after": 0.934,
+         "how": "alpha ramp x1.4, edge unsharp 0.5 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "edge_fix": [
+        {
+         "rows": 1,
+         "px": 894,
+         "how": "carried background inside the edge made transparent"
+        },
+        {
+         "rows": 1,
+         "px": 102,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
+       "core_mean_dE76": 0.11,
+       "alpha_px_before": 5338,
+       "alpha_px_after": 4737,
+       "after": {
+        "sharp": 0.934,
+        "grain": 1.145,
+        "p05": 63.656
+       }
+      },
+      "size_vs_card": {
+       "slot": "key-tray",
+       "product": "key-tray-aliexpress-travertine-marble-jewelry-holder-099989",
+       "card_cm": {
+        "width": 10.0,
+        "depth": 20.0
+       },
+       "support": [
+        "z",
+        0.8
+       ],
+       "items": [
+        {
+         "bbox": [
+          1924,
+          983,
+          191,
+          37
+         ],
+         "contact_px": [
+          2057,
+          1019
+         ],
+         "d_m": 2.301,
+         "px_per_cm": 7.88,
+         "w_card_px": 78.8,
+         "w_ratio": 2.424
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
+      "note": "refit 0.83 (long side drawn 1.21x the 20 cm card)"
      }
     ],
     "storage-boxes": [
@@ -3990,43 +7959,43 @@
       "step": "d-storage",
       "kind": "default",
       "product": "storage-boxes-cj-cotton-rope-lidded-basket-46x36-white",
-      "state": "cut, review",
+      "state": "code pass done; all measured gates in bounds (EDGE and SHADOW fixed in code); review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-H0-d-storage",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-storage/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-storage/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-storage/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-d-storage.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 10.66,
+        "score": 0.32,
         "fails": [
-         "SHARP 0.47 (softer)",
-         "GRAIN 2.45 (noisier than the plate)",
-         "LIGHT 38 deg (indicative)",
-         "BLACK -17.0",
-         "SHADOW x2"
+         "LIGHT 41 deg (indicative)"
         ],
         "edge_rows_x1": 0,
-        "shadow_rows_x1": 2,
-        "sharp_ratio": 0.47,
-        "grain_ratio": 2.453,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.116,
+        "grain_ratio": 0.894,
         "black": {
-         "p05_L": 7.19,
-         "plate_p05_L": 24.18,
-         "below_by": 16.99
+         "p05_L": 27.53,
+         "plate_p05_L": 24.21,
+         "below_by": 0.0
         },
         "light": {
-         "span_L": 49.83,
-         "angle_deg": 38.0
+         "span_L": 46.28,
+         "angle_deg": 41.0
         },
         "contact": {
          "verdict": "n/a (no free floor under it in frame)",
          "band_px": 15,
          "px_per_cm": 7.36
         },
-        "frame_px": 56524,
+        "lamp": null,
+        "frame_px": 56170,
         "note": null
        },
        "pasted_default": null,
@@ -4058,7 +8027,102 @@
         2086,
         1507
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
+      },
+      "gates_before_code_pass": {
+       "score": 10.66,
+       "fails": [
+        "SHARP 0.47 (softer)",
+        "GRAIN 2.45 (noisier than the plate)",
+        "LIGHT 38 deg (indicative)",
+        "BLACK -17.0",
+        "SHADOW x2"
+       ]
+      },
+      "finish": {
+       "step": "d-storage",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.457,
+        "grain": 2.453,
+        "p05": 7.19,
+        "plate_p05": 24.243
+       },
+       "black_toe": {
+        "rule": "L* < 43.4 mapped to 23.4 + L*/43.4 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 5590
+       },
+       "sharp": [
+        {
+         "before": 0.465,
+         "after": 0.905,
+         "how": "alpha ramp x2.0, edge unsharp 1.6 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 2.394,
+         "after": 0.898,
+         "how": "0.25 x (the layer) + 0.75 x (a flat-interior gaussian sigma 0.7)"
+        }
+       ],
+       "edge_fix": {
+        "rows": 1,
+        "px": 344,
+        "how": "carried background inside the edge made transparent"
+       },
+       "shadow_fix": {
+        "rows": 2,
+        "far_px": 14.3,
+        "how": "darkening capped at 0.14 beyond the far distance, 0.44 outside the product (fixes.py shadow_cap)"
+       },
+       "core_mean_dE76": 0.66,
+       "alpha_px_before": 59079,
+       "alpha_px_after": 57537,
+       "after": {
+        "sharp": 0.905,
+        "grain": 0.898,
+        "p05": 26.245
+       }
+      },
+      "size_vs_card": {
+       "slot": "storage-boxes",
+       "product": "storage-boxes-cj-cotton-rope-lidded-basket-46x36-white",
+       "card_cm": {
+        "width": 46,
+        "depth": 46,
+        "height": 36
+       },
+       "support": [
+        "z",
+        0.0
+       ],
+       "items": [
+        {
+         "bbox": [
+          1765,
+          1245,
+          320,
+          261
+         ],
+         "contact_px": [
+          1912,
+          1505
+         ],
+         "d_m": 2.716,
+         "px_per_cm": 6.68,
+         "h_card_px": 240.3,
+         "h_ratio": 1.086,
+         "w_card_px": 307.1,
+         "w_ratio": 1.042,
+         "aspect_ratio_vs_card": 1.042
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
       "note": null
      }
@@ -4068,33 +8132,34 @@
       "step": "d-hooks2",
       "kind": "default",
       "product": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
-      "state": "cut, review",
+      "state": "code pass done; all measured gates in bounds; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-H0-d-hooks2",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-hooks2/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-hooks2/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-hooks2/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-d-hooks2.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 5.0,
-        "fails": [
-         "SHARP 0.38 (softer)",
-         "GRAIN 2.48 (noisier than the plate)"
-        ],
+        "score": 0.0,
+        "fails": [],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.382,
-        "grain_ratio": 2.485,
+        "sharp_ratio": 1.085,
+        "grain_ratio": 1.043,
         "black": {
-         "p05_L": 36.15,
-         "plate_p05_L": 24.18,
+         "p05_L": 29.7,
+         "plate_p05_L": 24.21,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 7547,
+        "lamp": null,
+        "frame_px": 1522,
         "note": null
        },
        "pasted_default": null,
@@ -4126,61 +8191,206 @@
         559,
         541
        ],
-       "eye": "pass by eye x1/x2 (4 pegs)"
+       "eye": "x1 pass; the pegs are small now (3 cm, the card)"
       },
-      "note": "second take: take 1 drew 2 of the set of 4 (fidelity fail, dropped)"
+      "gates_before_code_pass": {
+       "score": 5.0,
+       "fails": [
+        "SHARP 0.38 (softer)",
+        "GRAIN 2.48 (noisier than the plate)"
+       ]
+      },
+      "finish": {
+       "step": "d-hooks2",
+       "refit": {
+        "scale": 0.45,
+        "anchor": "left",
+        "pieces": [
+         {
+          "anchor_px": [
+           276.0,
+           481.1
+          ],
+          "px": 2020
+         },
+         {
+          "anchor_px": [
+           365.0,
+           492.7
+          ],
+          "px": 1793
+         },
+         {
+          "anchor_px": [
+           445.0,
+           506.7
+          ],
+          "px": 2727
+         }
+        ],
+        "why": "card peg diameter 3 cm; drawn 2.1-2.5x (each peg about its wall end)"
+       },
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.476,
+        "grain": 2.317,
+        "p05": 37.83,
+        "plate_p05": 24.243
+       },
+       "sharp": [
+        {
+         "before": 0.476,
+         "after": 0.83,
+         "how": "alpha ramp x6.5, edge unsharp 2.4 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 0.827,
+         "after": 1.055,
+         "how": "alpha ramp x1.4, edge unsharp 0.5 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 3.005,
+         "after": 0.952,
+         "how": "a flat-interior gaussian sigma 0.7"
+        }
+       ],
+       "core_mean_dE76": 0.12,
+       "alpha_px_before": 1964,
+       "alpha_px_after": 1536,
+       "after": {
+        "sharp": 1.055,
+        "grain": 1.043,
+        "p05": 29.697
+       }
+      },
+      "size_vs_card": {
+       "slot": "wall-hooks",
+       "product": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
+       "card_cm": {
+        "width": 3,
+        "depth": 8
+       },
+       "support": [
+        "wx",
+        0.8400000000000001
+       ],
+       "items": [
+        {
+         "bbox": [
+          277,
+          462,
+          66,
+          47
+         ],
+         "contact_px": [
+          310,
+          486
+         ],
+         "d_m": 2.535,
+         "px_per_cm": 7.15
+        },
+        {
+         "bbox": [
+          366,
+          474,
+          60,
+          46
+         ],
+         "contact_px": [
+          396,
+          497
+         ],
+         "d_m": 2.69,
+         "px_per_cm": 6.74
+        },
+        {
+         "bbox": [
+          445,
+          485,
+          56,
+          45
+         ],
+         "contact_px": [
+          473,
+          508
+         ],
+         "d_m": 2.846,
+         "px_per_cm": 6.37
+        },
+        {
+         "bbox": [
+          521,
+          496,
+          37,
+          44
+         ],
+         "contact_px": [
+          540,
+          518
+         ],
+         "d_m": 2.996,
+         "px_per_cm": 6.05
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
+      "note": "refit 0.45 in code: the edit drew the pegs 2.1-2.5x the card diameter (3 cm)"
      },
      {
       "step": "v-hooks-3",
       "kind": "option",
       "product": "wall-hooks-cj-light-wood-rail-5-brass-pegs-58",
-      "state": "cut, review",
+      "state": "code pass done; all measured gates in bounds; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-H0-v-hooks-3",
       "shares_edit": null,
+      "retake_of": null,
       "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-hooks-3/layer.png",
+      "layer_cut": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-hooks-3/layer.cut.png",
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-hooks-3/shadow.png",
+      "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-v-hooks-3.json",
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 4.57,
-        "fails": [
-         "SHARP 0.43 (softer)",
-         "GRAIN 1.77 (noisier than the plate)"
-        ],
+        "score": 0.0,
+        "fails": [],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.427,
-        "grain_ratio": 1.775,
+        "sharp_ratio": 1.063,
+        "grain_ratio": 1.052,
         "black": {
-         "p05_L": 27.86,
-         "plate_p05_L": 24.13,
+         "p05_L": 28.7,
+         "plate_p05_L": 24.19,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": null,
         "frame_px": 15485,
         "note": null
        },
        "pasted_default": {
-        "score": 5.0,
-        "fails": [
-         "SHARP 0.38 (softer)",
-         "GRAIN 2.48 (noisier than the plate)"
-        ],
+        "score": 0.0,
+        "fails": [],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.382,
-        "grain_ratio": 2.485,
+        "sharp_ratio": 1.085,
+        "grain_ratio": 1.043,
         "black": {
-         "p05_L": 36.15,
-         "plate_p05_L": 24.18,
+         "p05_L": 29.7,
+         "plate_p05_L": 24.21,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 7547,
+        "lamp": null,
+        "frame_px": 1522,
         "note": null
        },
        "pixcheck": {
@@ -4211,9 +8421,80 @@
         559,
         542
        ],
-       "eye": "pass by eye x1/x2 (5 brass pegs)"
+       "eye": "x1/x2 pass"
       },
-      "note": null
+      "gates_before_code_pass": {
+       "score": 4.57,
+       "fails": [
+        "SHARP 0.43 (softer)",
+        "GRAIN 1.77 (noisier than the plate)"
+       ]
+      },
+      "finish": {
+       "step": "v-hooks-3",
+       "refit": null,
+       "recolour_ab": null,
+       "drop_dark": null,
+       "keep_hue": null,
+       "before": {
+        "sharp": 0.415,
+        "grain": 1.775,
+        "p05": 27.86,
+        "plate_p05": 24.225
+       },
+       "sharp": [
+        {
+         "before": 0.415,
+         "after": 1.048,
+         "how": "alpha ramp x3.0, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        }
+       ],
+       "grain": [
+        {
+         "before": 1.766,
+         "after": 1.059,
+         "how": "0.5 x (the layer) + 0.5 x (a flat-interior gaussian sigma 0.7)"
+        }
+       ],
+       "core_mean_dE76": 0.02,
+       "alpha_px_before": 16983,
+       "alpha_px_after": 15711,
+       "after": {
+        "sharp": 1.051,
+        "grain": 1.059,
+        "p05": 28.7
+       }
+      },
+      "size_vs_card": {
+       "slot": "wall-hooks",
+       "product": "wall-hooks-cj-light-wood-rail-5-brass-pegs-58",
+       "card_cm": {
+        "width": 58
+       },
+       "support": [
+        "wx",
+        0.8400000000000001
+       ],
+       "items": [
+        {
+         "bbox": [
+          278,
+          459,
+          280,
+          82
+         ],
+         "contact_px": [
+          418,
+          500
+         ],
+         "d_m": 2.733,
+         "px_per_cm": 6.63
+        }
+       ],
+       "after_code_pass": null,
+       "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
+      },
+      "note": "rail 57 cm by back-projection on the wall plane vs the 58 cm card"
      }
     ]
    }
@@ -4225,13 +8506,14 @@
   "FB128-H0-d-hooks": 0.1026
  },
  "spend": {
-  "fb128_usd": 4.5198,
-  "calls": 44,
-  "render_ledger": 66.5821,
+  "fb128_usd": 4.8276,
+  "calls": 47,
+  "render_ledger": 66.8899,
   "sweep_ledger": 6.0561,
-  "total": 72.6382,
+  "total": 72.946,
   "cap": 77.0,
-  "left": 4.3618
+  "left": 4.054,
+  "this_pass": "3 nano-banana-2 2K retakes at $0.1026 each (estimate per call; ledger ids FB128-MB0-v-jar-r, FB128-MB1-d-pillowcases-r, FB128-MB1-v-pillowcases-2r)"
  },
  "open": [
   "PASTED test (room-wheel 6) outside bounds on every layer: SHARP mostly 0.3-0.7 (softer than the plate; a few 1.2-1.9), GRAIN up to 7.8 in H0 (the H0 plate is very smooth), BLACK below the plate p0.5 on dark or shadowed products (the MB0 plate p0.5 is L* 30.9): blocks publishing; needs a grain/edge-match pass in code (finish/fixes.py toe, a grain match, a 1 px softer alpha or a sharpen) and QA judgement on BLACK for genuinely dark products",
@@ -4243,5 +8525,19 @@
   "Not made (no QA-passed studio still): master pendant (empty slot), master bench-throw / bench-basket / basket / sill-vase / planter / magazine in MB1; hall wall-sconce, console-vessel, umbrella-stand; framed art (PR1); hall runner (no slot in the H0 clay, placeholder only), mirror (the nordic hall has none by design)",
   "D0 not done: its clay ids hold only exterior-wall-light (a porch clay), which does not match the approved interior D0 plate (bench, console, double doors): the clay needs a rebuild before any D0 slot can be cut"
  ],
- "next": "QA (EFF1: only what changed): the three review sheets; then a code pass for the pasted test (grain/edge match), the lamp light layers in code, two retakes (MB0 jar, MB1 coconut pillowcases), then publish manifest-wheels for MB0/MB1/H0 with HD_PUBLIC=0"
+ "next": "QA (EFF1: only what changed): the three review sheets; then a code pass for the pasted test (grain/edge match), the lamp light layers in code, two retakes (MB0 jar, MB1 coconut pillowcases), then publish manifest-wheels for MB0/MB1/H0 with HD_PUBLIC=0",
+ "code_pass": {
+  "date": "2026-12-19",
+  "tool": "scripts/render/wheel_fb128_finish.py (+ wheel_fb128_lamp.py); $0",
+  "how": [
+   "every pass starts from the cut (layer.cut.png / shadow.cut.png kept beside the layer): idempotent, finish.json per step",
+   "measured exactly as pasted_test.run_test, in the step's own stack (the defaults with the option in its slot)",
+   "BLACK: the fixes.py toe, L* below b + 20 mapped to b + L*/t x (t - b), b = the plate p0.5 - 0.8",
+   "SHARP: softer -> alpha ramp steepened and a small edge unsharp (0-5 px band, at most 2.4); sharper -> a premultiplied blur (cap 3 px, or the step's max_blur)",
+   "GRAIN: noisier -> a gaussian on the flat interior only (the weave, the waffle and the folds kept), then a mild nl-means only if needed, mixed back into the band; smoother -> a positional grain field (seed 1541)",
+   "EDGE: the edit's background carried inside the alpha edge, only in the rows visible at x1-x2, made transparent; then one more sharp pass",
+   "SHADOW: far darkening capped (0.14 beyond the test distance, 0.44 outside the product) only where a row is visible (fixes.py shadow_cap)",
+   "the alpha never grows beyond the cut's support + 2 px (4 px for a blur), inside the step's zone: RND2 0 outside the zone in every frame and every combination"
+  ]
+ }
 }

@@ -51,6 +51,9 @@ def X(p):
 
 def load_cfg(p):
     c = json.load(open(p))
+    # a step replaced by a retake keeps its files and its record, but leaves the stack ("dropped": "<why>")
+    c['_dropped'] = {k: v for k, v in c['steps'].items() if v.get('dropped')}
+    c['steps'] = {k: v for k, v in c['steps'].items() if not v.get('dropped')}
     c['_path'] = p
     c['_dir'] = os.path.dirname(os.path.abspath(p))
     return c
@@ -307,7 +310,10 @@ def cut(c, sid, over=None):
     inside[y0 + 4:y1 - 4, x0 + 4:x1 - 4] = True
     Z &= inside
     up = upper_alpha(c, sid) if st['kind'] != 'default' else np.zeros((H, W), np.float32)
-    upm = cv2.dilate((up > 0.02).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    if o.get('upper_core'):   # FB128: the option may run under the soft edge of the layers above (no white gap at their edge)
+        upm = cv2.erode((up > 0.98).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
+    else:
+        upm = cv2.dilate((up > 0.02).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
     Z &= ~upm
     lE, lU = lab(E), lab(U)
     dE = np.linalg.norm(lE - lU, axis=2)
@@ -384,6 +390,9 @@ def cut(c, sid, over=None):
     Sh = (s * 255 + 0.5).astype(np.uint8)
     cv2.imwrite(os.path.join(d, 'layer.png'), Lr)
     cv2.imwrite(os.path.join(d, 'shadow.png'), Sh)
+    for stale in ('layer.cut.png', 'finish.json'):   # a new cut drops the finish pass (wheel_fb128_finish.py starts from the cut)
+        if os.path.exists(os.path.join(d, stale)):
+            os.remove(os.path.join(d, stale))
     C = compose(U, [(Lr, Sh)])
     diff = np.abs(C.astype(int) - E.astype(int)).max(2)
     zz = Z & (cv2.dilate(m, k(2 * o['influence'] + 1)) > 0)
@@ -448,7 +457,16 @@ def stack(c):
     for k in defaults:
         L, S = lay(c, k)
         layers.append((cv2.cvtColor(L, cv2.COLOR_BGRA2RGBA), np.dstack([S] * 3)))
-    pt = PT.run_test(dict(key=c['frame'], frame_box=c['frame_box'], entries=entries), cv2.cvtColor(plate, cv2.COLOR_BGR2RGB), layers, [])
+
+    def lights_of(steps):   # the lamp light rows in code (wheel_fb128_lamp.py), RGB
+        out_l = []
+        for k in steps:
+            lp = os.path.join(sdir(c, k), 'light.png')
+            if os.path.exists(lp):
+                out_l.append(cv2.cvtColor(cv2.imread(lp), cv2.COLOR_BGR2RGB))
+        return out_l
+    pt = PT.run_test(dict(key=c['frame'], frame_box=c['frame_box'], entries=entries), cv2.cvtColor(plate, cv2.COLOR_BGR2RGB), layers,
+                     lights_of(defaults))
     rows = {r['layer']: r for r in pt['rows']}
     by_slot = {}
     for k, v in c['steps'].items():
@@ -478,7 +496,8 @@ def stack(c):
                     ents[i] = dict(name=k, slot=v['slot'], product=v.get('product'))
                     lys[i] = (cv2.cvtColor(L, cv2.COLOR_BGRA2RGBA), np.dstack([S] * 3))
             pr = {x['layer']: x for x in PT.run_test(dict(key=c['frame'], frame_box=c['frame_box'], entries=ents),
-                                                         cv2.cvtColor(plate, cv2.COLOR_BGR2RGB), lys, [])['rows']}
+                                                         cv2.cvtColor(plate, cv2.COLOR_BGR2RGB), lys,
+                                                         lights_of([e['name'] for e in ents]))['rows']}
             r['pasted'] = slim(pr.get(k))
             r['pasted_default'] = slim(rows.get(dflt[0])) if dflt else None
         else:
@@ -525,7 +544,7 @@ def stack(c):
 def slim(r):
     if not r:
         return None
-    return {k: r.get(k) for k in ('score', 'fails', 'edge_rows_x1', 'shadow_rows_x1', 'sharp_ratio', 'grain_ratio', 'black', 'light', 'contact', 'frame_px', 'note')}
+    return {k: r.get(k) for k in ('score', 'fails', 'edge_rows_x1', 'shadow_rows_x1', 'sharp_ratio', 'grain_ratio', 'black', 'light', 'contact', 'lamp', 'frame_px', 'note')}
 
 
 def pixcheck(c, sid, card):
@@ -554,21 +573,42 @@ def pixcheck(c, sid, card):
 
 
 # ------------------------------------------------------------------ sheet
+def lit(c, im, swap=None):
+    """the site's light rows over a composite: screen of each lamp step's light.png, x (1 - every alpha)"""
+    steps = []
+    for k in order(c):
+        kk = (swap or {}).get(c['steps'][k]['slot'], k)
+        if os.path.exists(os.path.join(sdir(c, kk), 'layer.png')):
+            steps.append(kk)
+    A = np.zeros(im.shape[:2], np.float64)
+    S = np.zeros(im.shape, np.float64)
+    for k in steps:
+        A = np.maximum(A, lay(c, k)[0][..., 3] / 255.0)
+        lp = os.path.join(sdir(c, k), 'light.png')
+        if os.path.exists(lp):
+            S = 1 - (1 - S) * (1 - cv2.imread(lp).astype(np.float64) / 255.0)
+    if not S.any():
+        return im
+    S = S * (1 - A)[..., None]
+    return np.clip(255 - (255 - im.astype(np.float64)) * (1 - S) + 0.5, 0, 255).astype(np.uint8)
+
+
 def sheet(c, outp, steps=None):
     from PIL import Image, ImageDraw
-    full = all_defaults(c)
+    full = lit(c, all_defaults(c))
     plate = canvas_of(c, c['plate'])
-    tiles = [('plate', plate), ('defaults', full)]
+    tiles = [('plate', plate), ('defaults (lamps lit in code)', full)]
     for k in steps or [k for k in c['steps'] if c['steps'][k]['kind'] != 'default']:
         if os.path.exists(os.path.join(sdir(c, k), 'layer.png')):
-            tiles.append((k, all_defaults(c, {c['steps'][k]['slot']: k})))
+            sw = {c['steps'][k]['slot']: k}
+            tiles.append((k, lit(c, all_defaults(c, sw), sw)))
     W = 800
     H = 450
     rows = []
     for name, im in tiles:
         a = cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA)
         b = None
-        if name not in ('plate', 'defaults'):
+        if not name.startswith(('plate', 'defaults')):
             L, S = lay(c, name)
             ys, xs = np.nonzero((L[..., 3] > 0) | (S < 255))
             cx, cy = (xs.min() + xs.max()) // 2, (ys.min() + ys.max()) // 2
