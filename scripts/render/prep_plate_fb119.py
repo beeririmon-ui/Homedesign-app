@@ -261,7 +261,23 @@ OVR = {
         'shell-builtin#0': dict(hex='#B9BCA8', tex='paint', src='light well lined in sage V-groove boards')},
     ('boho', 'boy'): {
         'shell-wainscot': dict(hex='#969879', tex='plaster', src='light olive plaster band (L ~62)')},
+    # FB126 (2026-12-19): nordic master MB0 (G-M4). materials() read #E7E2D9 (the moulded-panel infill) as the wall and the
+    # wainscot, the cap as paint and the wall-colour nightstands as oak; the floor is herringbone, not boards
+    ('nordic', 'master'): {
+        'shell-wall': dict(hex='#F4F1EC', tex='plaster', src='rest #F4F1EC'),
+        'shell-reveal': dict(hex='#F4F1EC', tex='plaster', src='rest #F4F1EC'),
+        'shell-wainscot': dict(hex='#ECE6DC', tex='paint', src='G-M4 frame-and-panel wainscot to 1.25, painted #ECE6DC eggshell (Bible)'),
+        'shell-rail': dict(hex='#D6BF9E', tex='wood', src='3 cm oak cap (whitened oak)'),
+        'shell-floor': dict(hex='#D6BF9E', tex='herringbone', size_m=0.09, length_m=0.54, src='whitened oak herringbone 9 x 54 at 45 deg'),
+        'fixed-nightstands': dict(hex='#F4F1EC', tex='paint', src='painted wall-colour boxes')},
 }
+# FB126: panel work the clay draws as one flat band / wall, drawn in the prep so image 1 carries it (the model then has no
+# need to take it from image 2): the wainscot as frame-and-panel fields, and one applied-moulding panel on the bed wall
+PANELS = {('nordic', 'master'): dict(
+    wainscot=dict(label='shell-wainscot', z=(0.24, 1.10), pitch=0.62, stile=0.10),
+    moulding=[dict(label='shell-wall', axis=1, val=17.66, u=(-1.80, 0.40), z=(1.45, 2.45), inside='#E7E2D9', width=0.035,
+                   src='G-M4: applied-moulding panel 2.20 x 1.00 centred on the bed (X -0.70), bottom 1.45, #E7E2D9 limewash inside')],
+    headboard=dict(label='fixed-bed', x=-0.70, y=17.71, z_min=0.62, src='low headboard 1.15 in two flat panels'))}
 # FB125: one wall of a label in another material (nordic B2: the vanity wall X 6.25 is full-height honed limestone)
 WALL_OVR = {('nordic', 'bath'): [('shell-wall', 0, 6.25, 0.06, dict(hex='#D9CDB8', tex='honed',
                                                                     src='FB125: honed oat limestone #D9CDB8 floor to ceiling on the vanity wall (X 6.25)'))]}
@@ -323,6 +339,20 @@ def texture(mat, m, X, Y, Z, d, plane):
         grain = noise(m.shape, 3, 11) * 0.6
         dL = tone * 5.0 + grain - seam * 9.0
         db = tone * 1.6
+    elif tex == 'herringbone' and plane == 'floor':   # FB126: planks w x l at 45 deg, columns of width l cos45 along Y
+        w = float(mat.get('size_m') or 0.09); l = float(mat.get('length_m') or 0.54)
+        cw = l * 0.7071
+        c = np.floor(X / cw)
+        par = np.mod(c, 2)
+        q = np.where(par == 0, X + Y, X - Y) / 1.4142 + par * w / 2       # across the planks of the column
+        pi = np.floor(q / w)
+        tone = hashn(c, pi, 5) - 0.5
+        fq = np.abs(q / w - np.round(q / w)) * w
+        fc = np.abs(X / cw - np.round(X / cw)) * cw
+        px_m = d / (CF.FX * CF.W)
+        seam = np.clip(1.4 - np.minimum(fq, fc) / np.maximum(px_m, 1e-4), 0, 1)
+        dL = tone * 5.0 + noise(m.shape, 3, 11) * 0.6 - seam * 8.0
+        db = tone * 1.6
     elif tex == 'tile':
         s = float(mat.get('size_m') or 0.3)
         if plane == 'floor':
@@ -364,6 +394,54 @@ def plane_of(rs, X, Y, Z):
     gx = [np.abs(cv2.Sobel(v.astype(np.float32), cv2.CV_32F, 1, 0)) + np.abs(cv2.Sobel(v.astype(np.float32), cv2.CV_32F, 0, 1)) for v in (X, Y, Z)]
     k = np.argmin(np.stack(gx), 0)          # the coordinate that stays constant on the face
     return k   # 0: X const (wallx), 1: Y const (wally), 2: Z const (floor/ceiling/tops)
+
+
+def draw_panels(pn, rs, names, X, Y, Z, d, pk, out, shade, ao, lf):
+    """FB126: frame-and-panel fields in the wainscot and applied-moulding panels, in world metres (L* steps only)"""
+    px_m = d / (CF.FX * CF.W)
+    rec = {}
+    wn = pn.get('wainscot')
+    if wn and wn['label'] in names:
+        mm = rs.lab == names[wn['label']]
+        u = np.where(pk == 0, Y, X)                       # along the wall
+        z0, z1 = wn['z']
+        p, st = wn['pitch'], wn['stile']
+        fu = np.mod(u, p)
+        field = mm & (Z > z0) & (Z < z1) & (fu > st / 2) & (fu < p - st / 2)
+        dz = np.minimum(Z - z0, z1 - Z); du = np.minimum(fu - st / 2, p - st / 2 - fu)
+        edge = field & (np.minimum(dz, du) < 2.2 * px_m + 0.012)
+        near = np.argmin(np.stack([z1 - Z, fu - st / 2, Z - z0, p - st / 2 - fu]), 0)   # top, left, bottom, right
+        top_left = edge & (near <= 1)
+        out[field, 0] -= 1.5
+        out[edge & top_left, 0] -= 7.0
+        out[edge & ~top_left, 0] += 3.0
+        rec['wainscot_fields'] = dict(px=int(field.sum()), z=wn['z'], pitch_m=p, stile_m=st)
+    for mo in pn.get('moulding', []):
+        if mo['label'] not in names:
+            continue
+        mm = (rs.lab == names[mo['label']]) & (pk == mo['axis']) & (np.abs((X, Y)[mo['axis']] - mo['val']) < 0.06)
+        u = X if mo['axis'] == 1 else Y
+        (u0, u1), (z0, z1), wd = mo['u'], mo['z'], mo['width']
+        ins = mm & (u > u0) & (u < u1) & (Z > z0) & (Z < z1)
+        dist = np.minimum(np.minimum(u - u0, u1 - u), np.minimum(Z - z0, z1 - Z))
+        band = ins & (dist < wd)
+        inner = ins & ~band
+        t = hex_lab(mo['inside'])
+        f = shade[inner] ** 1.3 / 0.93 * (0.88 + 0.16 * lf[inner]) * ao[inner]
+        out[inner, 0] = np.clip(116 * np.cbrt(np.clip(((t[0] + 16) / 116) ** 3 * f, 1e-6, 1)) - 16 + noise(inner.shape, 60, 24)[inner] * 0.8, 2, 99)
+        out[inner, 1], out[inner, 2] = t[1], t[2]
+        lo = band & ((Z - z0 < wd) | (u - u0 < wd))
+        out[band, 0] += 2.5                                   # the moulding catches the light
+        out[band & (dist > wd - 2.2 * px_m), 0] -= 8.0        # its inner shadow line
+        out[lo & (dist < 2.2 * px_m), 0] -= 5.0
+        rec[f"moulding@{'XY'[mo['axis']]}={mo['val']}"] = dict(px=int(ins.sum()), u=mo['u'], z=mo['z'], src=mo['src'])
+    hb = pn.get('headboard')
+    if hb and hb['label'] in names:   # the low headboard in two flat panels: one groove on the bed axis
+        mm = (rs.lab == names[hb['label']]) & (Z > hb['z_min']) & (pk == 1) & (np.abs(Y - hb['y']) < 0.08)
+        g = mm & (np.abs(X - hb['x']) < np.maximum(1.6 * px_m, 0.006))
+        out[g, 0] -= 9.0
+        rec['headboard_groove'] = dict(px=int(g.sum()), x=hb['x'], src=hb['src'])
+    return rec
 
 
 def prep(job, arch_doc, wide=None):
@@ -468,6 +546,9 @@ def _prep(job, arch_doc, wide, cd, fr, rs, cam, arch, clay):
         out[mm, 1] = t[1] + da[mm]
         out[mm, 2] = t[2] + dbb[mm]
         rec[f'{n}@{"XY"[axis]}={val}'] = dict(mat, px=int(mm.sum()), target_lab=[round(float(x), 1) for x in t])
+    pn = PANELS.get((job['style'], job['room']))
+    if pn:
+        rec['panels'] = draw_panels(pn, rs, names, X, Y, Z, d, pk, out, shade, ao, lf)
     # glass: bright, cool, a soft vertical gradient (sky above, a paler band below); kept plain so no view is invented
     if glass.any():
         yy = np.mgrid[0:clay.shape[0], 0:clay.shape[1]][0] / clay.shape[0]

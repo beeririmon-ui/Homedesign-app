@@ -1,0 +1,148 @@
+{
+ "room": "master",
+ "lane": "gemini nano-banana-2",
+ "frames": {
+  "R-nordic-master-MB0-plate-all-0": {
+   "p0": {
+    "camfit": {
+     "median_px": 0.95,
+     "p90_px": 2.9,
+     "scope": "shell edges only",
+     "gate": "pass"
+    },
+    "ledger_id": "FB119P-p0-R-nordic-master-MB0-plate-all-0",
+    "usd": 0.1029,
+    "lens": "19 mm",
+    "prep": true,
+    "wide": 1.25,
+    "image2": "assets/renders/fb119-rooms-2026-12-18/master/plate-nordic-master-MB1.jpg",
+    "adhoc": null,
+    "compose": {
+     "relight": {
+      "K": 0.6405,
+      "sigma": 120,
+      "clamp": [
+       1.0,
+       1.6
+      ],
+      "off": "window glass (25 px dilate, 6 px feather)",
+      "gain_p5_p50_p95": [
+       1.0,
+       1.0,
+       1.355
+      ]
+     },
+     "plaster": [
+      0.62,
+      3.35
+     ]
+    },
+    "eye": "fail: the bed is shortened (its near corners at u 0.16/0.84 vs the clay 0.08/0.92) and the bench beyond the frame (drawn only in the wide clay) is brought up into the 24 mm frame; window-grid sun patches on the window wall's own wainscot (physically impossible)",
+    "overlay": "ov-nordic-MB0-p0.jpg"
+   },
+   "r1": {
+    "camfit": {
+     "median_px": 2.87,
+     "p90_px": 9.6,
+     "scope": "shell edges only",
+     "gate": "pass"
+    },
+    "ledger_id": "FB119P-r1-R-nordic-master-MB0-plate-all-0",
+    "usd": 0.1029,
+    "lens": "19 mm",
+    "prep": true,
+    "wide": 1.25,
+    "image2": "assets/renders/fb119-rooms-2026-12-18/master/plate-nordic-master-MB1.jpg",
+    "adhoc": null,
+    "compose": {
+     "relight": {
+      "K": 0.6768,
+      "sigma": 120,
+      "clamp": [
+       1.0,
+       1.6
+      ],
+      "off": "window glass (25 px dilate, 6 px feather)",
+      "gain_p5_p50_p95": [
+       1.0,
+       1.0,
+       1.352
+      ]
+     },
+     "plaster": [
+      0.72,
+      3.89
+     ]
+    },
+    "eye": "pass by eye: bed and two-panel whitened-oak headboard, both painted nightstands (one drawer, brass knob), the oak wainscot cap at 1.25 and the window on the clay lines; G-M4 frame-and-panel wainscot, the empty applied-moulding panel centred over the bed (top cut by the frame, as the 24 mm geometry gives), herringbone at the right floor edge; low sun from the left window across the bed, headboard and bed wall, none on the window wall; no sconces, no art, no bedding layers, no props. Advisory: the whitened oak reads grey-washed (headboard b* ~6 vs the #D6BF9E target ~20), low",
+    "overlay": "ov-nordic-MB0-r1.jpg"
+   }
+  }
+ },
+ "method": {
+  "clay": "python3 scripts/render/clay_fb101.py R-nordic-master-MB0-clay-all-0 (rebuilt, FB119 clay: wainscot band + oak cap)",
+  "prep": "scripts/render/prep_plate_fb119.py --wide 1.25 (19 mm, centre crop back to 24 mm); FB126 nordic-master material row (walls #F4F1EC, wainscot #ECE6DC frame-and-panel, oak cap, painted wall-colour nightstands, whitened-oak herringbone 9 x 54 at 45 deg) and PANELS: the frame-and-panel fields, the G-M4 applied-moulding panel 2.20 x 1.00 at X -0.70, bottom 1.45, #E7E2D9 inside, and the two-panel headboard groove drawn in image 1 so nothing is taken from image 2",
+  "send": "plates_gemini --prep --wide 1.25 --lens '19 mm' with --lead (no sconces / art / bedding / props; wainscot as image 1 draws it) and --framing from the clay lines; r1 adds the bed length (do not bring the bench in) and no sun on the window wall",
+  "ref": "image 2 = assets/renders/fb119-rooms-2026-12-18/master/plate-nordic-master-MB1.jpg (FB119 pass, same room)",
+  "compose": "compose_plate_fb119.py inside plates_gemini (clay-relative relight, plaster a*/b*)",
+  "gate": "masks.camfit with the clay ids (advisory) + the eye on the overlay; one take + one retake"
+ },
+ "result": {
+  "nordic-MB0": {
+   "job": "R-nordic-master-MB0-plate-all-0",
+   "best": "r1",
+   "plate": "plate-nordic-master-MB0.jpg",
+   "src_jpg": "plate-nordic-master-MB0-r1.jpg",
+   "camfit": {
+    "median_px": 2.87,
+    "p90_px": 9.6,
+    "scope": "shell edges only",
+    "gate": "pass"
+   },
+   "verdict": "pass",
+   "eye": "pass by eye: bed and two-panel whitened-oak headboard, both painted nightstands (one drawer, brass knob), the oak wainscot cap at 1.25 and the window on the clay lines; G-M4 frame-and-panel wainscot, the empty applied-moulding panel centred over the bed (top cut by the frame, as the 24 mm geometry gives), herringbone at the right floor edge; low sun from the left window across the bed, headboard and bed wall, none on the window wall; no sconces, no art, no bedding layers, no props. Advisory: the whitened oak reads grey-washed (headboard b* ~6 vs the #D6BF9E target ~20), low",
+   "takes": [
+    "p0",
+    "r1"
+   ],
+   "overlay": "ov-nordic-MB0-r1.jpg",
+   "ledger_ids": {
+    "p0": "FB119P-p0-R-nordic-master-MB0-plate-all-0",
+    "r1": "FB119P-r1-R-nordic-master-MB0-plate-all-0"
+   },
+   "usd": 0.2058,
+   "replaces": "assets/renders/master/nordic/mbn-2026-12-09/plate-MB0N.png (FB120: did not match the FB118 spec: V-groove boards with a ledge cap, plain casement, plain boards)"
+  }
+ },
+ "modern_country_MB1": {
+  "plate": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB1MC.png",
+  "spec": "docs/proposals/fb118-room-architecture-2026-12-18.json styles.modern-country.rooms.master",
+  "overlay": "ov-modern-country-MB1-existing.jpg (the existing plate over the rebuilt FB119 clay)",
+  "verdict": "does not match the spec signature; not rendered (kept pending a decision)",
+  "matches": [
+   "walls: sage V-groove wainscot to ~1.25 with a cap, milk above",
+   "floor: wide honey-oak boards along Y",
+   "window: cream two-leaf casement with small panes and a honey-oak sill board, rain outside (10:00 rain)",
+   "bed: milk-painted headboard with a soft arched top and turned posts",
+   "ceiling: out of frame (beams bottom 2.82), so no conflict",
+   "light: soft overcast, no sun; lamps unlit (correct for a plate)",
+   "camera: the existing plate sits on the old clay; the FB119 clay shell lines (window, wainscot cap, corners) fall on it"
+  ],
+  "differs": [
+   "builtins (the spec wow \"cottage box-bed wall\"): no full-height sage Shaker cupboards flanking the bed, no open bedside niches, no honey-oak header beam 14 x 20; the FB119 clay draws all three at u ~0.29-0.40 / 0.62-0.78 with the header over the bed",
+   "nightstands: free-standing honey-oak tables on legs; the spec makes them the niche bases",
+   "window reveal: plain milk plaster; the spec lines it in honey-oak boards",
+   "bed legs: milk-painted turned legs; the spec says turned honey-oak legs (small)"
+  ],
+  "why_not_rendered": "the kept MC MB0 plate (mbmc-2026-12-09/plate-MB0MC.png, FB119 'matches') and both MC heroes show the same room with no cupboards; a new MB1 with the box-bed wall would no longer match its own MB0 and the paid heroes (FB120: the new should match the old). So the miss is in the spec (house_plan_changes_requested 'full-height built-in cupboards and header over the bed') vs FB120's keep, not in MB1 alone: either the MC master spec drops the box-bed wall (MB0 + MB1 kept), or MB0 and MB1 are both re-rendered with it. Manager / owner decision; 0 spent on it"
+ },
+ "sheet": "sheet-master-prep.jpg",
+ "spend": {
+  "usd": 0.2058,
+  "ledger": "status/render-ledger-sweep.json",
+  "render_ledger_usd": 60.3748,
+  "sweep_ledger_usd": 5.7484,
+  "total_usd": 66.1232,
+  "cap_usd": 77
+ }
+}
