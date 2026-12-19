@@ -1,7 +1,7 @@
 {
  "id": "render-ledger-fb101",
  "created": "2026-12-19T01:24:58+00:00",
- "spent_usd": 5.7484,
+ "spent_usd": 6.0561,
  "jobs": {
   "FB119G-v24-R-nordic-work-W0-plate-all-0": {
    "state": "generated",
@@ -1162,6 +1162,75 @@
     }
    },
    "finished": "2026-12-19T11:16:48+00:00"
+  },
+  "FB125B-e1-R-nordic-hall-H0-plate-all-0": {
+   "state": "generated",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.1019,
+   "attempts": 1,
+   "started": "2026-12-19T11:22:47+00:00",
+   "note": "FB124 edit of our own take /tmp/claude-0/s/100825359818/scratchpad/hd/fb101/nordic/hall/H0/plate-fb119g-r2.png; FB125 ruling 5.3 (docs/reviews/fb119-stuck-plates-2026-12-19.md): one mask edit of hall-gemini r2, the bench opened below the seat rail",
+   "updated": "2026-12-19T11:23:04+00:00",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb101/nordic/hall/H0/plate-fb125b-e1.png",
+   "finished": "2026-12-19T11:23:04+00:00",
+   "gates": {
+    "register": {
+     "method": "sift-affine",
+     "inliers": 182,
+     "median_residual_px": 0.453,
+     "unchanged_share": 0.8774,
+     "affine": [
+      [
+       1.00006,
+       -0.00012,
+       0.0554
+      ],
+      [
+       5e-05,
+       0.99982,
+       0.0468
+      ]
+     ]
+    }
+   }
+  },
+  "FB119P-r3-ADHOC-nordic-kitchen-D1-plate": {
+   "state": "generated",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.1029,
+   "attempts": 1,
+   "started": "2026-12-19T11:26:33+00:00",
+   "note": "FB119 plate on Gemini (FB121/FB122); FB123 prep method, image 2 assets/renders/fb119-rooms-2026-12-18/master/plate-nordic-master-MB1.jpg; FB125 ruling 5.4: r3 = r2 settings + the plain-inside-corner lead; corner right, camera/pieces off; fb124-e1 kept and its corner rebuilt in code",
+   "updated": "2026-12-19T11:26:54+00:00",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb101/nordic/kitchen/D1/plate-fb119p-r3-c.png",
+   "gates": {
+    "camfit": {
+     "median_px": 12.83,
+     "p90_px": 42.0,
+     "scope": "shell edges only",
+     "gate": "fail"
+    }
+   },
+   "finished": "2026-12-19T11:26:54+00:00"
+  },
+  "FB119P-r3-ADHOC-japandi-kitchen-D1-plate": {
+   "state": "generated",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.1029,
+   "attempts": 1,
+   "started": "2026-12-19T11:26:55+00:00",
+   "note": "FB119 plate on Gemini (FB121/FB122); FB123 prep method, image 2 assets/renders/fb119-rooms-2026-12-18/master/plate-japandi-master-MB1.jpg; FB125 ruling 5.4: r3 = r2 settings + the plain-inside-corner lead, image 2 the japandi MB1 plate; corner right, chairs as cubes and the hood lost; fb124-e1 kept and its corner rebuilt in code",
+   "updated": "2026-12-19T11:27:15+00:00",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb101/japandi/kitchen/D1/plate-fb119p-r3-c.png",
+   "gates": {
+    "camfit": {
+     "median_px": 10.51,
+     "p90_px": 181.9,
+     "scope": "shell edges only",
+     "gate": "fail"
+    }
+   },
+   "finished": "2026-12-19T11:27:15+00:00"
   }
  },
  "events": []

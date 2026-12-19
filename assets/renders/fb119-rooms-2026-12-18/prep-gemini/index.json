@@ -634,6 +634,61 @@
     "eye": "fail (partial), back to master-designer: the tall column is gone, the corner floor is clear plaster with skirting and continuous oak (the floor-vase slot is free) and the fronts now have oak finger pulls; but the model kept the column's side face as a plaster pier from the worktop to the cornice at the run start (u ~0.467-0.515), the splash and the left shelf start after it, and the visible corner line sits at u ~0.395 (the column's old left edge), not on the clay corner at u 0.443. camfit 3.82/13.4 passes only because the shell lines elsewhere hold. No second edit (one per plate; EFF1.3)",
     "overlay": "ov-nordic-D1-fb124.jpg",
     "prompt": "prompts/nordic-D1-fb124-e1.json"
+   },
+   "r3": {
+    "camfit": {
+     "median_px": 12.83,
+     "p90_px": 42.0,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119P-r3-ADHOC-nordic-kitchen-D1-plate",
+    "usd": 0.1029,
+    "lens": "24 mm",
+    "prep": true,
+    "wide": null,
+    "image2": "assets/renders/fb119-rooms-2026-12-18/master/plate-nordic-master-MB1.jpg",
+    "adhoc": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb101/nordic/kitchen/D1/clay/adhoc-job.json",
+    "compose": {
+     "relight": {
+      "K": 0.5012,
+      "sigma": 120,
+      "clamp": [
+       1.0,
+       1.6
+      ],
+      "off": "window glass (25 px dilate, 6 px feather)",
+      "gain_p5_p50_p95": [
+       1.0,
+       1.0,
+       1.387
+      ]
+     },
+     "plaster": [
+      1.04,
+      4.3
+     ]
+    },
+    "eye": "fail (camera), corner pass: the corner is now one plain plaster inside corner at u ~0.446 from the cornice to the floor, skirting and boards into it, no pier; but the take moved the camera and the pieces: table, bench and chairs off their boxes, the run and worktop low, the kakel hood narrower and shorter, the window narrower (camfit 12.83/42.0). Ruling 5.4 (fail elsewhere): choose the take closer to the clay = fb124-e1 (3.82/13.4), then its corner in code",
+    "overlay": "ov-nordic-D1-r3.jpg",
+    "prompt": "prompts/nordic-D1-r3.json",
+    "lead": "The run ends at a plain inside corner: no tall unit, no column, no pier, no boxing and no return at the corner; the window wall and the run wall meet in one straight plaster corner at 44.3% of the frame width (where image 1 draws it), from the cornice to the floor, the skirting and the floor boards continue into it, and the corner floor is empty.",
+    "note": "r3 = r2 settings (image 2 the MB1 plate of the style, 24 mm, the D1 tall-units line already dropped in FB124) + the ruling 5.4 lead first, with the corner at 44.3% of the width"
+   },
+   "fb125-corner": {
+    "camfit": {
+     "median_px": 3.82,
+     "p90_px": 7.6,
+     "scope": "shell edges only",
+     "gate": "pass"
+    },
+    "usd": 0.0,
+    "edit_of": "fb124-e1",
+    "tool": "scripts/render/corner_fb125.py --style nordic",
+    "code": "0 tokens",
+    "record": "scratch fb101/nordic/kitchen/D1/plate-fb125-corner.json (every parameter; the CFG block in the script)",
+    "eye": "pass by eye (x1, x2): one plain inside corner at u 0.4475 on the cornice apex (clay 0.443), the window-wall plaster carried to it along its own cornice and skirting lines, a soft tone step at the corner, the run wall plaster from the corner to the run start (0.467), the skirting turns the corner with the window wall profile onto the corner floor line (v 0.658), the floor boards brought up to it under the table; the oak shelf now starts at the run start with its own end and the kakel splash runs to 0.4704 by three whole tiles, grout on grout; the pier and its cast shadow on the wall and the splash are gone; the corner floor is clear for the floor vase. Small: under the table the boards behind the corner are slightly sheared (x3+ only), one grout line at 0.5285 a touch heavier",
+    "overlay": "ov-nordic-D1-fb125.jpg"
    }
   },
   "ADHOC-japandi-kitchen-D1-plate": {
@@ -763,6 +818,155 @@
     "eye": "fail (partial), back to master-designer: the same result as nordic D1 despite the explicit u 0.443 / 0.467 wording: the black column is gone and the corner reads as clay plaster to the floor with smoked oak (slot free), blue hour, log, chairs unchanged; but its side face is left as a plaster pier above the run start (u ~0.467-0.515) and the corner is drawn at u ~0.385, ~6% left of the clay (camfit p90 91.7 -> 150.7). No second edit",
     "overlay": "ov-japandi-D1-fb124.jpg",
     "prompt": "prompts/japandi-D1-fb124-e1.json"
+   },
+   "r3": {
+    "camfit": {
+     "median_px": 10.51,
+     "p90_px": 181.9,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119P-r3-ADHOC-japandi-kitchen-D1-plate",
+    "usd": 0.1029,
+    "lens": "24 mm",
+    "prep": true,
+    "wide": null,
+    "image2": "assets/renders/fb119-rooms-2026-12-18/master/plate-japandi-master-MB1.jpg",
+    "adhoc": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb101/japandi/kitchen/D1/clay/adhoc-job.json",
+    "compose": {
+     "relight": {
+      "K": 0.1328,
+      "sigma": 120,
+      "clamp": [
+       1.0,
+       1.6
+      ],
+      "off": "window glass (25 px dilate, 6 px feather)",
+      "gain_p5_p50_p95": [
+       1.0,
+       1.0,
+       1.6
+      ]
+     },
+     "plaster": [
+      3.07,
+      7.03
+     ]
+    },
+    "eye": "fail (camera and pieces), corner pass: the corner is a plain inside corner at u ~0.446, no pier; but the chairs came back as solid wooden cubes, the clay plaster hood is missing under the log (the signature hari into the hood is lost), the log and the window moved (camfit 10.51/181.9). Ruling 5.4: fb124-e1 (4.78/150.7) is closer to the clay, then its corner in code",
+    "overlay": "ov-japandi-D1-r3.jpg",
+    "prompt": "prompts/japandi-D1-r3.json",
+    "lead": "The run ends at a plain inside corner: no tall unit, no column, no pier, no boxing and no return at the corner; the window wall and the run wall meet in one straight plaster corner at 44.3% of the frame width (where image 1 draws it), from the cornice to the floor, the skirting and the floor boards continue into it, and the corner floor is empty.",
+    "note": "r3 = r2 settings (image 2 the MB1 plate of the style, 24 mm, the D1 tall-units line already dropped in FB124) + the ruling 5.4 lead first, with the corner at 44.3% of the width"
+   },
+   "fb125-corner": {
+    "camfit": {
+     "median_px": 4.23,
+     "p90_px": 152.8,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "usd": 0.0,
+    "edit_of": "fb124-e1",
+    "tool": "scripts/render/corner_fb125.py --style japandi",
+    "code": "0 tokens",
+    "record": "scratch fb101/japandi/kitchen/D1/plate-fb125-corner.json (every parameter; the CFG block in the script)",
+    "eye": "pass by eye (x1, x2): one plain inside corner at u 0.443 (clay) from the log to the floor, the log untouched above; the window-wall clay plaster carried to it with the log shadow row by row, a tone step at the corner, the run-wall plaster to the run start, the 1 cm shadow gap bent onto the corner floor line (v 0.664, mostly behind the right chair); the smoked-oak shelf with its LED now starts at the run start with its own end, the grey limestone splash runs to 0.467; the pier and its light on the stone are gone. camfit p90 stays ~150: it comes from the clay wainscot line drawn across the walls at v ~0.33 and the hood edges, not the corner",
+    "overlay": "ov-japandi-D1-fb125.jpg",
+    "de00_vs_D2_w4": {
+     "method": "Lab medians on the clay labels (fronts: kitchen-run L*<30; plaster: shell-wall eroded 8 px, L*<58, no glass, 20-80th pct; hood: shell-builtin); dE00 full and exposure-matched (L* set to D2: the paint, not the frame light), as the FB124 panel check",
+     "ref": "D2 w4 (plate-fb124-w4n, = plate-japandi-kitchen-D2-fb124.jpg)",
+     "log": "n/a: the hari is above the D2 24 mm frame (no log in D2)",
+     "r3": {
+      "fronts": {
+       "d1": [
+        5.88,
+        0.0,
+        0.0
+       ],
+       "d2": [
+        10.2,
+        1.0,
+        -1.0
+       ],
+       "de00_full": 3.17,
+       "de00_exposure_matched": 1.73
+      },
+      "plaster": {
+       "d1": [
+        33.33,
+        3.0,
+        7.0
+       ],
+       "d2": [
+        42.75,
+        4.0,
+        7.0
+       ],
+       "de00_full": 8.16,
+       "de00_exposure_matched": 1.28
+      },
+      "hood": {
+       "d1": [
+        40.78,
+        3.0,
+        7.0
+       ],
+       "d2": [
+        45.88,
+        5.0,
+        9.0
+       ],
+       "de00_full": 5.37,
+       "de00_exposure_matched": 2.58
+      }
+     },
+     "fb124-e1+corner": {
+      "fronts": {
+       "d1": [
+        6.67,
+        0.0,
+        0.0
+       ],
+       "d2": [
+        10.2,
+        1.0,
+        -1.0
+       ],
+       "de00_full": 2.78,
+       "de00_exposure_matched": 1.73
+      },
+      "plaster": {
+       "d1": [
+        33.33,
+        4.0,
+        8.0
+       ],
+       "d2": [
+        42.75,
+        4.0,
+        7.0
+       ],
+       "de00_full": 8.1,
+       "de00_exposure_matched": 0.79
+      },
+      "hood": {
+       "d1": [
+        45.49,
+        3.0,
+        9.0
+       ],
+       "d2": [
+        45.88,
+        5.0,
+        9.0
+       ],
+       "de00_full": 2.53,
+       "de00_exposure_matched": 2.5
+      }
+     },
+     "grade": "none: plaster dE00 exposure-matched 0.79 (paint matches), fronts 1.73, hood 2.50; the full dE00 of the plaster (8.1) is L* only, the frame light (the D1 window wall in blue-hour shade vs the LED-lit D2 run wall). A first pass that kept the blue window-lit wall pixels in the D2 median read b* +1 (dE 6.1) and an a*/b* grade to it was tried and dropped: it measured the window light, not the paint, and greyed the D1 walls away from #CDC3B4"
+    }
    }
   },
   "ADHOC-japandi-kitchen-D2-plate": {
@@ -971,7 +1175,8 @@
   "compose": "scripts/render/compose_plate_fb119.py: clay-relative relight L* only (K = median raw/clay on the plaster, sigma 120, gain 1.0-1.6), plaster a*/b* 60% of the way to the spec hex (cap 6), an L* curve fitted half-way to image 2 (records next to each raw in the scratch)",
   "lunette": "FB123 2026-12-19: clay_fb101.lunette_band draws the mediterranean work builtin \"lunette band on the east wall\" as a 15 cm band, 5 cm proud, on the vault curve (spring 2.75, apex 3.20 at X -0.825) with corner returns down to the box bottom 2.40, not the spec bounding box drawn solid; prep_plate_fb119 keeps its built-in number on the faces. In the 24 mm frame only the bottom 4 cm of the two returns show at the top corners (rows 0-30); the wide 1.25 prep shows the returns to about 2.77",
   "strip2": "FB123 2026-12-19: plates_gemini --prep also strips the product clauses of the light line (boho: \"through the French window's reed blind\"), drops the ceiling keywords when no ceiling is seen and an empty signature line; --lead puts one sentence first",
-  "fb124": "FB124 2026-12-19 (master-designer docs/reviews/fb119-stuck-plates-2026-12-19.md): an edit = one nano-banana-2 call on OUR best take as the only image, a narrow change prompt; scripts/render/edit_own_take.py registers the result to the take and pastes it inside a mask only (everything else stays the take's own pixels). New plates are written as plate-*-fb124.jpg; the earlier files stay (FB39). plates_gemini spec_text drops the tall_units line for D1 (NOT_IN_FRAME)"
+  "fb124": "FB124 2026-12-19 (master-designer docs/reviews/fb119-stuck-plates-2026-12-19.md): an edit = one nano-banana-2 call on OUR best take as the only image, a narrow change prompt; scripts/render/edit_own_take.py registers the result to the take and pastes it inside a mask only (everything else stays the take's own pixels). New plates are written as plate-*-fb124.jpg; the earlier files stay (FB39). plates_gemini spec_text drops the tall_units line for D1 (NOT_IN_FRAME)",
+  "fb125": "FB125 2026-12-19 (master-designer ruling 5.4): r3 = r2 settings + a lead sentence first (one plain inside corner); when a take fails elsewhere the closer one to the clay is kept and its corner rebuilt in code (scripts/render/corner_fb125.py: window wall continued along its lines, tone step, run-wall plaster, skirting/shadow gap onto the corner floor line, the shelf and splash carried to the run start; furniture protected); japandi D1 then checked by dE00 against D2 w4 (fronts, plaster, hood; log not in D2)"
  },
  "refs": {
   "nordic": "master/plate-nordic-master-MB1.jpg",
@@ -1046,30 +1251,92 @@
   },
   "nordic-D1": {
    "job": "ADHOC-nordic-kitchen-D1-plate",
-   "best": "r2",
-   "plate": "plate-nordic-kitchen-D1.jpg",
-   "camfit": "5.13/42.8",
-   "verdict": "open: the tall column (spec 2.3) is still in r2, and the FB124 column edit is a partial fail (pier left, corner off), back to master-designer; pass by eye: window, table, bench, run, kakel splash and kakel hood on the clay; a tall unit at the run end (the spec tall units, Y 4.20-6.20; the D1 clay draws only the lower run). FB124: the tall-column edit is a partial fail (fb124_edit), back to master-designer; best stays r2",
-   "takes": 4,
-   "usd": 0.4106,
+   "best": "fb124-e1 + fb125 corner (code)",
+   "plate": "plate-nordic-kitchen-D1-fb125.jpg",
+   "camfit": "3.82/7.6",
+   "verdict": "pass by eye (x1, x2): one plain inside corner at u 0.4475 on the cornice apex (clay 0.443), the window-wall plaster carried to it along its own cornice and skirting lines, a soft tone step at the corner, the run wall plaster from the corner to the run start (0.467), the skirting turns the corner with the window wall profile onto the corner floor line (v 0.658), the floor boards brought up to it under the table; the oak shelf now starts at the run start with its own end and the kakel splash runs to 0.4704 by three whole tiles, grout on grout; the pier and its cast shadow on the wall and the splash are gone; the corner floor is clear for the floor vase. Small: under the table the boards behind the corner are slightly sheared (x3+ only), one grout line at 0.5285 a touch heavier",
+   "takes": 5,
+   "usd": 0.5135,
    "fb124_edit": {
     "plate": "plate-nordic-kitchen-D1-fb124.jpg",
     "camfit": "3.82/13.4",
     "verdict": "fail (partial), back to master-designer: the tall column is gone, the corner floor is clear plaster with skirting and continuous oak (the floor-vase slot is free) and the fronts now have oak finger pulls; but the model kept the column's side face as a plaster pier from the worktop to the cornice at the run start (u ~0.467-0.515), the splash and the left shelf start after it, and the visible corner line sits at u ~0.395 (the column's old left edge), not on the clay corner at u 0.443. camfit 3.82/13.4 passes only because the shell lines elsewhere hold. No second edit (one per plate; EFF1.3)"
-   }
+   },
+   "verdict_source": "docs/reviews/fb119-stuck-plates-2026-12-19.md 5.1/5.4 (master-designer FB125 ruling, branch claude/agent-system-brand-launch-ax87dv, commit 965405f1)",
+   "r3": {
+    "camfit": "12.83/42.0",
+    "verdict": "fail (camera), corner pass",
+    "plate": "plate-nordic-kitchen-D1-r3.jpg"
+   },
+   "superseded_plate": "plate-nordic-kitchen-D1-fb124.jpg",
+   "fb125": "ruling 5.4: one take r3 (corner right, camera/pieces off) -> fb124-e1 closer to the clay -> the corner rebuilt in code on fb124-e1; no further take"
   },
   "japandi-D1": {
    "job": "ADHOC-japandi-kitchen-D1-plate",
-   "best": "r2",
-   "plate": "plate-japandi-kitchen-D1.jpg",
-   "camfit": "6.68/92.4",
-   "verdict": "open: the tall column (spec 2.3) is still in r2, and the FB124 column edit is a partial fail (pier left, corner off), back to master-designer; pass by eye: window, table, bench, run, splash and hood on the clay, the log (spec hari) crossing to the hood, no lanterns; a tall unit at the run end (spec tall units). FB124: the tall-column edit is a partial fail (fb124_edit), back to master-designer; best stays r2",
-   "takes": 4,
-   "usd": 0.4106,
+   "best": "fb124-e1 + fb125 corner (code)",
+   "plate": "plate-japandi-kitchen-D1-fb125.jpg",
+   "camfit": "4.23/152.8",
+   "verdict": "pass by eye (x1, x2): one plain inside corner at u 0.443 (clay) from the log to the floor, the log untouched above; the window-wall clay plaster carried to it with the log shadow row by row, a tone step at the corner, the run-wall plaster to the run start, the 1 cm shadow gap bent onto the corner floor line (v 0.664, mostly behind the right chair); the smoked-oak shelf with its LED now starts at the run start with its own end, the grey limestone splash runs to 0.467; the pier and its light on the stone are gone. camfit p90 stays ~150: it comes from the clay wainscot line drawn across the walls at v ~0.33 and the hood edges, not the corner",
+   "takes": 5,
+   "usd": 0.5135,
    "fb124_edit": {
     "plate": "plate-japandi-kitchen-D1-fb124.jpg",
     "camfit": "4.78/150.7",
     "verdict": "fail (partial), back to master-designer: the same result as nordic D1 despite the explicit u 0.443 / 0.467 wording: the black column is gone and the corner reads as clay plaster to the floor with smoked oak (slot free), blue hour, log, chairs unchanged; but its side face is left as a plaster pier above the run start (u ~0.467-0.515) and the corner is drawn at u ~0.385, ~6% left of the clay (camfit p90 91.7 -> 150.7). No second edit"
+   },
+   "verdict_source": "docs/reviews/fb119-stuck-plates-2026-12-19.md 5.1/5.4 (master-designer FB125 ruling, branch claude/agent-system-brand-launch-ax87dv, commit 965405f1)",
+   "r3": {
+    "camfit": "10.51/181.9",
+    "verdict": "fail (camera and pieces), corner pass",
+    "plate": "plate-japandi-kitchen-D1-r3.jpg"
+   },
+   "superseded_plate": "plate-japandi-kitchen-D1-fb124.jpg",
+   "fb125": "ruling 5.4: one take r3 (corner right, camera/pieces off) -> fb124-e1 closer to the clay -> the corner rebuilt in code on fb124-e1; no further take",
+   "de00_vs_D2_w4": {
+    "fronts": {
+     "d1": [
+      6.67,
+      0.0,
+      0.0
+     ],
+     "d2": [
+      10.2,
+      1.0,
+      -1.0
+     ],
+     "de00_full": 2.78,
+     "de00_exposure_matched": 1.73
+    },
+    "plaster": {
+     "d1": [
+      33.33,
+      4.0,
+      8.0
+     ],
+     "d2": [
+      42.75,
+      4.0,
+      7.0
+     ],
+     "de00_full": 8.1,
+     "de00_exposure_matched": 0.79
+    },
+    "hood": {
+     "d1": [
+      45.49,
+      3.0,
+      9.0
+     ],
+     "d2": [
+      45.88,
+      5.0,
+      9.0
+     ],
+     "de00_full": 2.53,
+     "de00_exposure_matched": 2.5
+    },
+    "log": "n/a: the hari is above the D2 24 mm frame (no log in D2)",
+    "grade": "none: plaster dE00 exposure-matched 0.79 (paint matches), fronts 1.73, hood 2.50; the full dE00 of the plaster (8.1) is L* only, the frame light (the D1 window wall in blue-hour shade vs the LED-lit D2 run wall). A first pass that kept the blue window-lit wall pixels in the D2 median read b* +1 (dE 6.1) and an a*/b* grade to it was tried and dropped: it measured the window light, not the paint, and greyed the D1 walls away from #CDC3B4"
    }
   },
   "japandi-D2": {
@@ -1101,6 +1368,13 @@
    "usd": 0.6124,
    "ledger": "status/render-ledger-sweep.json",
    "note": "five edits of our own takes (boho W0, mediterranean W0, nordic K-girl, nordic D1, japandi D1) and one prepared take (japandi D2 w4); code steps 0 tokens"
+  },
+  "fb125": {
+   "date": "2026-12-19",
+   "calls": 2,
+   "usd": 0.2058,
+   "ledger": "status/render-ledger-sweep.json",
+   "note": "r3 of nordic D1 and japandi D1 (ruling 5.4); the corner rebuild in code 0 tokens"
   }
  }
 }

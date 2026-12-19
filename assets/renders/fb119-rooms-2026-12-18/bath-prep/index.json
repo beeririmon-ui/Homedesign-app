@@ -260,7 +260,7 @@
     "scope": "all clay edges",
     "gate": "fail"
    },
-   "verdict": "borderline",
+   "verdict": "pass",
    "eye": "borderline: window gone, no sconce, no lamp; warm grey micro-cement walls, bench and floor, smoked-oak duckboard, floating smoked-oak vanity with grey limestone top, mirror in a thin ink frame; but the edit merged the shower panel end (clay line u ~0.08) into the wall, so that one vertical line is missing (camfit p90 164 from it); micro-cement is monolithic, so it reads naturally at x1",
    "takes": [
     "p0",
@@ -274,7 +274,9 @@
     "e1": "FB125-e1-R-japandi-bath-B2-plate-all-0"
    },
    "usd": 0.3077,
-   "plate": "plate-japandi-bath-B2.jpg"
+   "plate": "plate-japandi-bath-B2.jpg",
+   "verdict_source": "docs/reviews/fb119-stuck-plates-2026-12-19.md 5.1 (master-designer FB125 ruling, branch claude/agent-system-brand-launch-ax87dv, commit 965405f1)",
+   "ruling": "pass as it is, no take: the edit merged the corner line at u 0.076 (shower side) into the wall; on that line the shower-curtain stack is required (B-HC1 >= 0.03 overlap), so the full frame covers it; monolithic micro-cement reads as one wall at x1. Condition (0 tokens): when the curtain layer is rendered, measure its overlap with the clay line; if < 0.03, restore the corner in code (a soft vertical tone step at 0.076, the p1 strip/shower-wall ratio, below the window line). motion-agent builds the depth map from the plate (rule 2.2)"
   },
   "modern-country-B1": {
    "job": "R-modern-country-bath-B1-plate-all-0",

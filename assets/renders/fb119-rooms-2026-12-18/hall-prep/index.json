@@ -74,6 +74,28 @@
      ]
     },
     "eye": "fail: the hall layout is kept, but the living opening is drawn wider (u ~0.27-0.58 vs the clay 0.23-0.48), the console and settle are off their boxes, and a furnished living room (sofa, lamps, table) shows through the opening"
+   },
+   "fb125-e1": {
+    "camfit": {
+     "median_px": 6.68,
+     "p90_px": 39.8,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "camfit_bench_box": {
+     "median_px": 6.85,
+     "p90_px": 7.9,
+     "n": 622,
+     "label": "fixed-bench"
+    },
+    "ledger_id": "FB125B-e1-R-nordic-hall-H0-plate-all-0",
+    "usd": 0.1019,
+    "edit_of": "hall-gemini r2 (FB119G-r2, plate-fb119g-r2.png)",
+    "tool": "scripts/render/edit_own_take.py",
+    "note": "bench opened below the seat rail (ruling 5.3); in code, 0 tokens: the thin ceiling slot at the top edge removed",
+    "overlay": "ov-nordic-H0-e1.jpg",
+    "prompt": "prompts/nordic-H0-fb125-e1.json",
+    "eye": "pass by eye (x1, x2): the whitened-oak seat and its front rail kept, below the rail the bench is open between the far panelled end frame and the left edge, the floor and the wainscot skirting behind it in soft shadow, empty: the basket slot (under the seat at the corner end, top >= 0.02 below the seat edge) now reads; the paste edge follows the seat line, no step; ceiling slot gone, plain ceiling; everything else the r2 pixels (registered paste, 87% unchanged). camfit 6.68/39.8 on the current clay (r2 read 9.55/52.5 on the pre-FB125 clay), bench box 6.85/7.9"
    }
   },
   "R-modern-country-hall-H0-plate-all-0": {
@@ -217,27 +239,32 @@
  "result": {
   "nordic-H0": {
    "job": "R-nordic-hall-H0-plate-all-0",
-   "best": "p1",
-   "src_jpg": "plate-nordic-hall-H0-p1.jpg",
+   "best": "hall-gemini r2 + fb125-e1",
+   "src_jpg": "plate-nordic-hall-H0-e1.jpg",
    "camfit": {
-    "median_px": 25.78,
-    "p90_px": 104.1,
+    "median_px": 6.68,
+    "p90_px": 39.8,
     "scope": "shell edges only",
     "gate": "fail"
    },
-   "verdict": "fail",
-   "eye": "fail: the hall layout is kept, but the living opening is drawn wider (u ~0.27-0.58 vs the clay 0.23-0.48), the console and settle are off their boxes, and a furnished living room (sofa, lamps, table) shows through the opening",
+   "verdict": "pass",
+   "verdict_source": "docs/reviews/fb119-stuck-plates-2026-12-19.md 5.1/5.3 (master-designer FB125 ruling, branch claude/agent-system-brand-launch-ax87dv, commit 965405f1)",
+   "eye": "pass by eye (x1, x2): the whitened-oak seat and its front rail kept, below the rail the bench is open between the far panelled end frame and the left edge, the floor and the wainscot skirting behind it in soft shadow, empty: the basket slot (under the seat at the corner end, top >= 0.02 below the seat edge) now reads; the paste edge follows the seat line, no step; ceiling slot gone, plain ceiling; everything else the r2 pixels (registered paste, 87% unchanged). camfit 6.68/39.8 on the current clay (r2 read 9.55/52.5 on the pre-FB125 clay), bench box 6.85/7.9",
    "takes": [
-    "p0",
-    "p1"
+    "r2",
+    "fb125-e1"
    ],
-   "overlay": "ov-nordic-H0-p1.jpg",
-   "note": "no pass; the earlier hall-gemini r2 (borderline, ~1-2% shift) stays the best existing take",
+   "overlay": "ov-nordic-H0-e1.jpg",
    "ledger_ids": {
-    "p0": "FB119P-p0-R-nordic-hall-H0-plate-all-0",
-    "p1": "FB119P-p1-R-nordic-hall-H0-plate-all-0"
+    "r2": "FB119G-r2-R-nordic-hall-H0-plate-all-0",
+    "fb125-e1": "FB125B-e1-R-nordic-hall-H0-plate-all-0"
    },
-   "usd": 0.2058,
+   "rejected": {
+    "p1": "ruling 5.1: the living opening ~10% wide and a furnished living room beyond it (U9, the empty room); console and settle off their boxes"
+   },
+   "accepted_as_is": "ruling 5.3: the skylight well and opening shift 1-2% (no slot on the line); the rail and frieze at ~2.1 on the back and right walls; the glazed leaves open ~45 deg into the living room (U9 cut to the plate opening); the limestone mat well before the living doors. Condition for motion-agent: if the passed D0 shows a well by the entrance door, paint the H0 well out in code (oak boards continued), same 0-token round",
+   "note": "hall-gemini r2 adopted per the ruling, not p1",
+   "usd": 0.2043,
    "plate": "plate-nordic-hall-H0.jpg"
   },
   "modern-country-H0": {
@@ -272,7 +299,7 @@
     "scope": "shell edges only",
     "gate": "fail"
    },
-   "verdict": "borderline",
+   "verdict": "pass",
    "eye": "borderline: the bench is gone (mask-only edit, the rest is p1); the corridor, openings, sage V-groove wainscot, the sage-lined skylight well (the signature) and the end console on the clay, no hooks, no picture lights; one extra element: a door casing and a dark opening at the right edge (u ~0.91-1.0) that the clay does not draw",
    "takes": [
     "p0",
@@ -286,12 +313,15 @@
     "e1": "FB125-e1-R-modern-country-hall-C0-plate-all-0"
    },
    "usd": 0.3077,
-   "plate": "plate-modern-country-hall-C0.jpg"
+   "plate": "plate-modern-country-hall-C0.jpg",
+   "verdict_source": "docs/reviews/fb119-stuck-plates-2026-12-19.md 5.1 (master-designer FB125 ruling, branch claude/agent-system-brand-launch-ax87dv, commit 965405f1)",
+   "ruling": "pass as it is, logged in backlog-low (FB125R-L1): the casing and dark opening at the right edge (u 0.91-1.0) carry no slot (all five C0 slots are on the left wall and the centre), read as a real door at x1, and leave the frame at once in T-CGirl; the door leaf at 0.648-0.686 drawn as a panelled pilaster and the near left wall 3% wide are accepted with it"
   }
  },
  "sheet": "sheet-hall-prep.jpg",
  "spend": {
-  "usd": 0.6164,
-  "ledger": "status/render-ledger-sweep.json"
+  "usd": 0.6149,
+  "ledger": "status/render-ledger-sweep.json",
+  "note": "nordic-H0 r2 (FB119G-r2, 0.1024) was billed in status/render-ledger.json on 2026-12-18; the FB125 edit (FB125B-e1, 0.1019) in the sweep ledger"
  }
 }
