@@ -691,6 +691,43 @@ def arch_for(job, hp, rooms):
                 drawn=drawn, job_room=job['room'])
 
 
+LUNETTE_W = 0.15   # the band's face width (m); the spec gives 5 cm proud and the box, not the width
+
+
+def lunette_band(rs, b, det, xs, n=48):
+    """FB123 (mediterranean work, spec builtins 'lunette band on the east wall'): the vault section on the end wall as a
+    5 cm proud plaster band, not the spec's bounding box drawn solid. The band follows the vault's own curve (draw_arch: an
+    ellipse from spring_m at the side walls to apex_m at apex_x), LUNETTE_W wide below it, and comes down the two corners as
+    plain returns to the box bottom (z0). Its front face is at the box's camera side, its soffit (the underside, which the
+    camera sees) between the wall and that face. The first piece goes through rs.box (prep_plate_fb119 numbers each built-in
+    by its box call), the rest through rs.face with the same label."""
+    x0, x1, y0, y1, z0, z1 = b
+    X0, X1 = xs
+    sp, ap = float(det.get('spring_m', z1 - 0.45)), float(det.get('apex_m', z1))
+    c = float(det.get('apex_x', (X0 + X1) / 2))
+    half = max(c - X0, X1 - c)
+    w = LUNETTE_W
+    z = lambda t: sp + (ap - sp) * math.sqrt(max(0.0, 1 - ((t - c) / half) ** 2))
+    col, name = COL['builtin'], 'shell-builtin'
+    # the two corner returns: from z0 up into the band (their top hidden behind the band face)
+    rs.box((X0, X0 + w, y0, y1, z0, z(X0 + w) - w + 0.01), col, name)
+    _box_faces(rs, (X1 - w, X1, y0, y1, z0, z(X1 - w) - w + 0.01), col, name)
+    yw, yf = (y0, y1) if abs(y0 - (rs.cam.C[1])) > abs(y1 - rs.cam.C[1]) else (y1, y0)   # wall side, camera side
+    ts = [X0 + (X1 - X0) * i / n for i in range(n + 1)]
+    for t0, t1 in zip(ts, ts[1:]):
+        a0, a1 = z(t0), z(t1)
+        rs.face([(t0, yf, a0 - w), (t1, yf, a1 - w), (t1, yf, a1), (t0, yf, a0)], col, name)            # front face
+        rs.face([(t0, yw, a0 - w), (t1, yw, a1 - w), (t1, yf, a1 - w), (t0, yf, a0 - w)], col, name)    # soffit
+    return f'lunette band {w} m wide, {abs(y1 - y0) * 100:.0f} cm proud, on the vault curve (spring {sp}, apex {ap} at {c}), corner returns to {z0}'
+
+
+def _box_faces(rs, b, rgb, name):
+    x0, x1, y0, y1, z0, z1 = b
+    v = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
+    for f in [(0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (3, 2, 6, 7), (0, 3, 7, 4), (1, 2, 6, 5)]:
+        rs.face([v[i] for i in f], rgb, name)
+
+
 def draw_arch(rs, hp, rooms, arch):
     """ceiling forms and members, built-in boxes, a lowered floor zone, wainscot / rails / stone patches, arched window heads;
     every piece is a shell-* label, so masks.camfit (with ids) counts its lines as shell lines."""
@@ -749,6 +786,9 @@ def draw_arch(rs, hp, rooms, arch):
         d.append(f'{kind}s {wcm}x{hcm} every {spc} axis {ax} bottom {zb_}')
     for b in spec.get('builtins') or []:
         if b.get('box') and len(b['box']) == 6:
+            if 'lunette' in str(b.get('name', '')) and form == 'barrel' and det.get('axis', 'Y') == 'Y':
+                d.append(lunette_band(rs, tuple(float(v) for v in b['box']), det, (X0, X1)))
+                continue
             rs.box(tuple(float(v) for v in b['box']), COL['builtin'], 'shell-builtin')
             d.append(f"builtin {b.get('name')} {b['box']}")
     fl = spec.get('floor')

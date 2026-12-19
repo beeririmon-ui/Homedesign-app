@@ -99,7 +99,15 @@ def plate_render(job):
             name = f'shell-builtin#{self._bi}'
         return orig(self, b, rgb, name)
 
+    oface = CF.Raster.face
+
+    def face(self, poly, rgb, name, shade=True):   # FB123: a built-in drawn as faces (the lunette band) keeps its box's number
+        if name == 'shell-builtin' and getattr(self, '_bi', -1) >= 0:
+            name = f'shell-builtin#{self._bi}'
+        return oface(self, poly, rgb, name, shade)
+
     CF.Raster.box = box
+    CF.Raster.face = face
     try:
         hp, rooms = CF.house()
         cam, sel, sf, meta, sdefs = CF.scene_for(job)
@@ -108,6 +116,7 @@ def plate_render(job):
         rs = CF.render(cam, hp, rooms, fixed, None, arch)
     finally:
         CF.Raster.box = orig
+        CF.Raster.face = oface
     return rs, cam, arch
 
 

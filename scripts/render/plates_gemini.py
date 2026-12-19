@@ -79,6 +79,9 @@ def spec_text(arch, style, room, strip=False, ceiling=True):
         ce = dict(ce, details={k: v for k, v in (ce.get('details') or {}).items() if not PRODUCT_WORDS.search(k + ' ' + json.dumps(v))})
         w = dict(w, frame=_strip(str(w.get('frame', '')).replace(', ', '; '))) if w else w
     lt = s.get('light') or {}
+    # FB123 (2026-12-19): in prep mode the light line is stripped too (boho W0: "through the French window's reed blind"
+    # brought the blind back), the ceiling words leave the keywords when no ceiling is seen, and an empty signature is dropped
+    sig = (_strip(s.get('wow', ''), None if ceiling else CEIL_WORDS) if strip else s.get('wow', '')).strip()
     neg = list(arch.get('negative_common') or []) + list(s.get('negative') or [])
     parts = [
         f"Window: {w.get('type', '')}; frame {w.get('frame', '')}." if w else '',
@@ -87,9 +90,9 @@ def spec_text(arch, style, room, strip=False, ceiling=True):
         f"Floor: {s.get('floor', '')}.", f"Walls: {s.get('walls', '')}.", (f"Doors: {s.get('door', '')}." if not strip else
                                                                           "Doors and openings: only where image 1 shows them; no other door or doorway."),
         f"Fixed furniture, part of the room, not sold: {ff}." if ff else '',
-        'Character: ' + ', '.join(k for k in (s.get('prompt_keywords') or []) if not (strip and PRODUCT_WORDS.search(k))) + '.',
-        f"The signature of this room: {_strip(s.get('wow', ''), None if ceiling else CEIL_WORDS) if strip else s.get('wow', '')}.",
-        f"Light: {lt.get('time', '')}; {lt.get('sun_dir', '')}." if lt else '',
+        'Character: ' + ', '.join(k for k in (s.get('prompt_keywords') or []) if not (strip and (PRODUCT_WORDS.search(k) or (not ceiling and CEIL_WORDS.search(k))))) + '.',
+        sig and f"The signature of this room: {sig}.",
+        f"Light: {lt.get('time', '')}; {_strip(lt.get('sun_dir', '')) if strip else lt.get('sun_dir', '')}." if lt else '',
         ('Avoid: ' + '; '.join(neg) + '.') if neg else '',
     ]
     return '\n'.join(p for p in parts if p)
@@ -125,6 +128,7 @@ def main():
     ap.add_argument('--adhoc', help='comma-separated clay_fb101 ad-hoc job files (their plate jobs are made from them)')
     ap.add_argument('--wide', type=float, help='with --prep: send <clay>-wF/prep-plate.png (prep_plate_fb119.py --wide F) and crop back')
     ap.add_argument('--max-usd', type=float, help='stop before a call that would take the --ledger file alone past this')
+    ap.add_argument('--lead', default='', help='a sentence put FIRST in the prompt, before the head (FB123: "No pendant, no lantern" on japandi D2)')
     a = ap.parse_args()
     os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
     arch = json.load(open(ARCH))
@@ -158,7 +162,7 @@ def main():
             print(j['id'], 'no prep-plate (run prep_plate_fb119.py)'); continue
         ref = a.ref or REF_PLATE.get(j['style'])
         tid = f"FB119{'P' if a.prep else 'G'}-{a.tag}-{j['id']}"
-        prompt = ((HEAD_PREP if a.prep else HEAD) + '\n'.join('- ' + x for x in LN.lines(cin, j['frame'])) + '\n' +
+        prompt = ((a.lead.strip() + '\n' if a.lead.strip() else '') + (HEAD_PREP if a.prep else HEAD) + '\n'.join('- ' + x for x in LN.lines(cin, j['frame'])) + '\n' +
                   (a.framing + '\n' if a.framing else '') +
                   f"Empty {a.room} of the {j['style']} house, frame {j['frame']}.\n" + spec_text(arch, j['style'], a.room, strip=a.prep,
                                                                                                 ceiling=not a.prep or ceiling_seen(cin, j['frame'])) + TAIL.replace('24 mm', a.lens))
@@ -170,7 +174,7 @@ def main():
         L.set(tid, state='sending', model=model, cost_usd=est, attempts=1, started=g.now(),
               note='FB119 plate on Gemini (FB121/FB122)' + (f'; FB123 prep method, image 2 {ref}' if a.prep else ''))
         os.makedirs(os.path.join(a.out, 'prompts'), exist_ok=True)
-        json.dump(dict(id=tid, job=j['id'], model=model, image_size='2K', aspect_ratio='16:9', lens=a.lens, framing=a.framing,
+        json.dump(dict(id=tid, job=j['id'], model=model, image_size='2K', aspect_ratio='16:9', lens=a.lens, framing=a.framing, lead=a.lead or None, wide=a.wide,
                        image1=f'{cin}/prep-plate.png' if a.prep else f'{clay}/guide-plate.png', image2=ref if a.prep else None,
                        prompt=prompt), open(os.path.join(a.out, 'prompts', f"{j['style']}-{j['frame']}-{a.tag}.json"), 'w'), indent=1, ensure_ascii=False)
         try:

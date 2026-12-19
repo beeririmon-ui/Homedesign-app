@@ -1,7 +1,7 @@
 {
  "id": "render-ledger-fb101",
  "created": "2026-12-19T01:24:58+00:00",
- "spent_usd": 3.1839,
+ "spent_usd": 3.4926,
  "jobs": {
   "FB119G-v24-R-nordic-work-W0-plate-all-0": {
    "state": "generated",
@@ -591,6 +591,63 @@
     }
    },
    "finished": "2026-12-19T01:56:15+00:00"
+  },
+  "FB119P-w3-R-boho-work-W0-plate-all-0": {
+   "state": "generated",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.1029,
+   "attempts": 1,
+   "started": "2026-12-19T03:47:31+00:00",
+   "note": "FB119 plate on Gemini (FB121/FB122); FB123 prep method, image 2 assets/renders/fb119-rooms-2026-12-18/master/plate-boho-master-MB1.jpg",
+   "updated": "2026-12-19T03:47:52+00:00",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb101/boho/work/W0/plate-fb119p-w3-c.png",
+   "gates": {
+    "camfit": {
+     "median_px": 1.91,
+     "p90_px": 14.3,
+     "scope": "shell edges only",
+     "gate": "pass"
+    }
+   },
+   "finished": "2026-12-19T03:47:52+00:00"
+  },
+  "FB119P-w3-R-mediterranean-work-W0-plate-all-0": {
+   "state": "generated",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.1029,
+   "attempts": 1,
+   "started": "2026-12-19T03:48:03+00:00",
+   "note": "FB119 plate on Gemini (FB121/FB122); FB123 prep method, image 2 assets/renders/fb119-rooms-2026-12-18/master/plate-mediterranean-master-MB1.jpg",
+   "updated": "2026-12-19T03:48:21+00:00",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb101/mediterranean/work/W0/plate-fb119p-w3-c.png",
+   "gates": {
+    "camfit": {
+     "median_px": 5.73,
+     "p90_px": 27.7,
+     "scope": "all clay edges",
+     "gate": "fail"
+    }
+   },
+   "finished": "2026-12-19T03:48:21+00:00"
+  },
+  "FB119P-w3-ADHOC-japandi-kitchen-D2-plate": {
+   "state": "generated",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.1029,
+   "attempts": 1,
+   "started": "2026-12-19T03:48:43+00:00",
+   "note": "FB119 plate on Gemini (FB121/FB122); FB123 prep method, image 2 assets/renders/fb119-rooms-2026-12-18/master/plate-japandi-master-MB1.jpg",
+   "updated": "2026-12-19T03:49:05+00:00",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb101/japandi/kitchen/D2/plate-fb119p-w3-c.png",
+   "gates": {
+    "camfit": {
+     "median_px": 2.87,
+     "p90_px": 33.4,
+     "scope": "shell edges only",
+     "gate": "fail"
+    }
+   },
+   "finished": "2026-12-19T03:49:05+00:00"
   }
  },
  "events": []
