@@ -1,0 +1,44 @@
+{
+ "asset_id": "R-nordic-hall-studio-still-ceiling-lights-1",
+ "round": "fb123-stills-new-2026-12-19",
+ "date": "2026-12-19",
+ "card_id": "ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair",
+ "option": null,
+ "sku": null,
+ "model": "nano-banana-2 (gemini-3.1-flash-image)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "image_size": "1K"
+ },
+ "input": "none (text only)",
+ "seed": "not seedable (Gemini image API: no seed parameter)",
+ "prompt": "Studio product photograph of a pair (exactly two shades) exactly as described (same shape, colours and materials): flat oval rice-paper lantern shades, 40 cm, a pair (shades only). Each shade: a flattened oval rice-paper lantern 40 cm across and 22 cm tall, made of thin white paper over fine horizontal wire ribs, a small round opening at the top and bottom; shades only, no bulb, no cord. 40 cm wide and 22 cm tall, about 1.8 times as wide as it is tall. It is not a round ball lantern. Material: rice paper, steel-wire ribs and expander frame. Texture: thin white rice paper over horizontal wire ribs, matte; flat ellipse with a small top ring and a small bottom opening. Colour: white rice paper (#EEEAE2). The two shades rest on the floor of the backdrop, one set behind and to the right of the other. The lamp is switched off. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "ccb19107aa4e22cb",
+ "hex": "#EEEAE2",
+ "hex_source": "card dominant_hex",
+ "shape": {
+  "name": "flat oval rice-paper lantern shades, 40 cm, a pair (shades only)",
+  "shape": "Each shade: a flattened oval rice-paper lantern 40 cm across and 22 cm tall, made of thin white paper over fine horizontal wire ribs, a small round opening at the top and bottom; shades only, no bulb, no cord",
+  "unit": "a pair (exactly two shades)",
+  "staging": "The two shades rest on the floor of the backdrop, one set behind and to the right of the other.",
+  "colour": "white rice paper",
+  "unlit": true,
+  "not": "a round ball lantern",
+  "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
+ },
+ "take": 1,
+ "earlier": [],
+ "ledger": "status/render-ledger.json#R-nordic-hall-studio-still-ceiling-lights-1",
+ "state": "gate-fail",
+ "gates": {
+  "decode_aspect": "pass",
+  "dE00_vs_card": "fail (8.05; exposure not matched: check2.py decides)",
+  "ratio_vs_card": "check (3/4 view) (+109.5%)",
+  "pixcheck": "pass (no copy)",
+  "deferred": [
+   "shadow side (check2.py halo_by_side)",
+   "spec 2.1 (check2.py)",
+   "eye x1 + x2 vs every SKU photo"
+  ]
+ }
+}

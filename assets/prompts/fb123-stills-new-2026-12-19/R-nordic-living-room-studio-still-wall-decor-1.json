@@ -1,0 +1,42 @@
+{
+ "asset_id": "R-nordic-living-room-studio-still-wall-decor-1",
+ "round": "fb123-stills-new-2026-12-19",
+ "date": "2026-12-19",
+ "card_id": "wall-decor-aliexpress-natural-raffia-woven-bohemian-763597",
+ "option": null,
+ "sku": null,
+ "model": "nano-banana-2 (gemini-3.1-flash-image)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "image_size": "1K"
+ },
+ "input": "none (text only)",
+ "seed": "not seedable (Gemini image API: no seed parameter)",
+ "prompt": "Studio product photograph of one product (a single piece) exactly as described (same shape, colours and materials): natural raffia woven wall decoration, 30 cm. A round wall decoration 30 cm across: a central disc of coiled natural seagrass ringed by a band of small white cowrie shells, a woven raffia flower medallion at the very centre, and a wide fringe of loose natural raffia straws radiating outward all around like a sun. 30 cm wide and 30 cm tall, about as tall as it is wide. It is not a mirror, not a basket. Material: Wicker, Wicker.. Colour: natural straw beige and honey with white shells (#916C44). It is shown hung flat on the backdrop wall, upright, with a soft shadow on the wall to the lower right. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "b32a62953128b31e",
+ "hex": "#916C44",
+ "hex_source": "card dominant_hex",
+ "shape": {
+  "name": "natural raffia woven wall decoration, 30 cm",
+  "shape": "A round wall decoration 30 cm across: a central disc of coiled natural seagrass ringed by a band of small white cowrie shells, a woven raffia flower medallion at the very centre, and a wide fringe of loose natural raffia straws radiating outward all around like a sun",
+  "colour": "natural straw beige and honey with white shells",
+  "staging": "It is shown hung flat on the backdrop wall, upright, with a soft shadow on the wall to the lower right.",
+  "not": "a mirror, not a basket",
+  "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
+ },
+ "take": 1,
+ "earlier": [],
+ "ledger": "status/render-ledger.json#R-nordic-living-room-studio-still-wall-decor-1",
+ "state": "gate-fail",
+ "gates": {
+  "decode_aspect": "pass",
+  "dE00_vs_card": "fail (24.40; exposure not matched: check2.py decides)",
+  "ratio_vs_card": "check (3/4 view) (+24.0%)",
+  "pixcheck": "pass (no copy)",
+  "deferred": [
+   "shadow side (check2.py halo_by_side)",
+   "spec 2.1 (check2.py)",
+   "eye x1 + x2 vs every SKU photo"
+  ]
+ }
+}

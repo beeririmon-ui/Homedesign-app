@@ -1,0 +1,44 @@
+{
+ "asset_id": "R-mediterranean-living-room-studio-still-wall-plates-1",
+ "round": "fb123-stills-new-2026-12-19",
+ "date": "2026-12-19",
+ "card_id": "wall-plates-cj-med-set-a-green-and-painted-19",
+ "option": null,
+ "sku": null,
+ "model": "nano-banana-2 (gemini-3.1-flash-image)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "image_size": "1K"
+ },
+ "input": "none (text only)",
+ "seed": "not seedable (Gemini image API: no seed parameter)",
+ "prompt": "Studio product photograph of a set of three plates (exactly three) exactly as described (same shape, colours and materials): Mediterranean wall plate set A (three plates). Three round shallow clay plates, each about 21.6 cm across: one plate in a sage-green speckled matte glaze with a raised braided (rope-twist) rim, and two white plates hand-painted with loose sprigs of green leaves and small orange fruit. 22 cm wide and 22 cm tall, about as tall as it is wide. It is not printed plates with a photographic pattern, not bowls. Material: stoneware, porcelain, underglaze. Texture: matte speckled clay; underglaze painted branches. Colour: sage green speckled glaze; white glaze with green and orange hand painting (#8C9070). The three plates are hung on the backdrop wall in a loose triangle, slightly apart, each flat to the wall, with soft shadows to the lower right. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "23551fd2b3d65fd8",
+ "hex": "#8C9070",
+ "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+ "shape": {
+  "name": "Mediterranean wall plate set A (three plates)",
+  "shape": "Three round shallow clay plates, each about 21.6 cm across: one plate in a sage-green speckled matte glaze with a raised braided (rope-twist) rim, and two white plates hand-painted with loose sprigs of green leaves and small orange fruit",
+  "unit": "a set of three plates (exactly three)",
+  "staging": "The three plates are hung on the backdrop wall in a loose triangle, slightly apart, each flat to the wall, with soft shadows to the lower right.",
+  "colour": "sage green speckled glaze; white glaze with green and orange hand painting",
+  "hex": "#8C9070",
+  "not": "printed plates with a photographic pattern, not bowls",
+  "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
+ },
+ "take": 1,
+ "earlier": [],
+ "ledger": "status/render-ledger.json#R-mediterranean-living-room-studio-still-wall-plates-1",
+ "state": "gate-fail",
+ "gates": {
+  "decode_aspect": "pass",
+  "dE00_vs_card": "fail (19.00; exposure not matched: check2.py decides)",
+  "ratio_vs_card": "pass (+0.0%)",
+  "pixcheck": "pass (no copy)",
+  "deferred": [
+   "shadow side (check2.py halo_by_side)",
+   "spec 2.1 (check2.py)",
+   "eye x1 + x2 vs every SKU photo"
+  ]
+ }
+}

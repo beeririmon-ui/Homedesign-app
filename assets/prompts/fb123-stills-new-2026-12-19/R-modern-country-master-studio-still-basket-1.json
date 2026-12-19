@@ -1,0 +1,43 @@
+{
+ "asset_id": "R-modern-country-master-studio-still-basket-1",
+ "round": "fb123-stills-new-2026-12-19",
+ "date": "2026-12-19",
+ "card_id": "basket-aliexpress-seagrass-belly-handles-l-32x27-827735",
+ "option": {
+  "size": "xxl-diameter-30cm"
+ },
+ "sku": "12000060799827737",
+ "model": "nano-banana-2 (gemini-3.1-flash-image)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "image_size": "1K"
+ },
+ "input": "none (text only)",
+ "seed": "not seedable (Gemini image API: no seed parameter)",
+ "prompt": "Studio product photograph of one product (a single piece) exactly as described (same shape, colours and materials): seagrass belly basket with two handles, 30 cm. A round woven seagrass basket that bulges out in a soft belly in the middle and narrows to a folded-over rolled rim, two long thin twisted seagrass loop handles rising from the rim; about 30 cm across and 35 cm tall without the handles. 32 cm wide and 27 cm tall, about 1.2 times as wide as it is tall. It is not a straight-sided bin. Material: Plant Fiber. Texture: seagrass hand weave, herringbone belly band, twisted handles. Colour: natural warm honey seagrass (#B79468). It stands on the floor of the backdrop. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "cb9b4b8527c7cda9",
+ "hex": "#B79468",
+ "hex_source": "measured on the option SKU photo",
+ "shape": {
+  "name": "seagrass belly basket with two handles, 30 cm",
+  "shape": "A round woven seagrass basket that bulges out in a soft belly in the middle and narrows to a folded-over rolled rim, two long thin twisted seagrass loop handles rising from the rim; about 30 cm across and 35 cm tall without the handles",
+  "colour": "natural warm honey seagrass",
+  "not": "a straight-sided bin",
+  "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
+ },
+ "take": 1,
+ "earlier": [],
+ "ledger": "status/render-ledger.json#R-modern-country-master-studio-still-basket-1",
+ "state": "gate-fail",
+ "gates": {
+  "decode_aspect": "pass",
+  "dE00_vs_card": "fail (5.12; exposure not matched: check2.py decides)",
+  "ratio_vs_card": "check (3/4 view) (+48.2%)",
+  "pixcheck": "pass (no copy)",
+  "deferred": [
+   "shadow side (check2.py halo_by_side)",
+   "spec 2.1 (check2.py)",
+   "eye x1 + x2 vs every SKU photo"
+  ]
+ }
+}
