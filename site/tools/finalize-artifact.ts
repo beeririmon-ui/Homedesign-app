@@ -192,6 +192,12 @@ for (const r of [
     }
   }
 }
+// MOCK42 (FB128): the styles' empty rooms (tools/make-empty-rooms.ts): their sheets, one file for many frames, at 1920
+// in both builds (a phone reads them too: the 500-file limit has no room for a phone's copy)
+const emptyRooms = sitePath('.generated/tour.empty.json');
+if (existsSync(emptyRooms))
+  for (const sh of (JSON.parse(readFileSync(emptyRooms, 'utf8')) as { sheets: { src: string; width: number }[] }).sheets)
+    files.add(`${sh.src}.${sh.width}.webp`);
 // FR-I: the supplier's photo of every shown product (one per product, encoded by tools/supplier-images.ts)
 type SupplierManifest = {
   width: number;

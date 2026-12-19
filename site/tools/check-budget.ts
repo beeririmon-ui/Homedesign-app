@@ -264,6 +264,15 @@ if (existsSync(tourPage) && existsSync(tourData)) {
       rows.push([`first load, ${id} (${r.frame ?? id}, a style's room), mobile, uncompressed`, page + media, BUDGET.firstLoad]);
     }
   }
+  // MOCK42 (FB128): the styles' empty rooms: a frame's first load is its sheet (tools/make-empty-rooms.ts), whole
+  const emptyFile = sitePath('.generated/tour.empty.json');
+  if (existsSync(emptyFile))
+    for (const sh of (JSON.parse(readFileSync(emptyFile, 'utf8')) as { sheets: { src: string; width: number; frames: string[] }[] }).sheets)
+      rows.push([
+        `first load, an empty room of ${sh.src} (${sh.frames.length} frames, one sheet), mobile, uncompressed`,
+        page + file(sh.src, sh.width, ['webp']),
+        BUDGET.firstLoad,
+      ]);
   // MOCK28 (QA debug blocker 1): the Artifact preview's own first load at the door on a phone (390 upright, 844 on its
   // side: the same files), its page uncompressed: the page (its scripts and styles inlined), its web fonts
   // (media/fonts, every face counted), the door, the hall (reduced motion's stop) and the living room at the phone's width

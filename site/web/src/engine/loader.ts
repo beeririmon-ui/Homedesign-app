@@ -112,6 +112,22 @@ export async function decodeBlob(blob: Blob): Promise<Decoded> {
   }
 }
 
+/**
+ * MOCK42 (FB128): one rectangle [x, y, w, h] of a picture's compressed bytes, decoded to a drawable of its own (a frame
+ * of a sheet of frames): createImageBitmap's crop where it exists (the sheet's decode is let go once it is cut), else
+ * a canvas the rectangle is drawn into.
+ */
+export async function cropBlob(blob: Blob, r: readonly [number, number, number, number]): Promise<Decoded> {
+  if (typeof createImageBitmap === 'function') return createImageBitmap(blob, r[0], r[1], r[2], r[3], { premultiplyAlpha: 'premultiply' });
+  const img = await decodeBlob(blob);
+  const c = document.createElement('canvas');
+  c.width = r[2];
+  c.height = r[3];
+  c.getContext('2d')!.drawImage(img, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]);
+  // a canvas uploads like a picture (texImage2D takes either); it is not premultiplied, as an <img> is not
+  return c as unknown as HTMLImageElement;
+}
+
 export function release(d: Decoded | undefined): void {
   if (d && 'close' in d) d.close();
 }

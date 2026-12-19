@@ -192,7 +192,11 @@ test.describe('MOCK13: smooth legs, the jump, the style menu, a close-up that al
     await noIntro(page);
     await at(page, 'living-room');
     const menu = read<{ order: string[]; tour: string }>(join(SITE, 'tools/tour/styles.json'));
-    const live = read<{ styles: Record<string, { rooms: Record<string, string[]> }> }>(join(SITE, '.generated/tour.styles.json')).styles;
+    type Live = Record<string, { rooms: Record<string, string[]> }>;
+    const live = read<{ styles: Live }>(join(SITE, '.generated/tour.styles.json')).styles;
+    // MOCK42 (FB128): and the styles' empty rooms where a style has no tour file for the room (web/src/tour/data.ts)
+    for (const [s, v] of Object.entries(read<{ styles: Live }>(join(SITE, '.generated/tour.empty.json')).styles))
+      for (const [g, ids] of Object.entries(v.rooms)) if (!(live[s] ??= { rooms: {} }).rooms[g]?.length) live[s]!.rooms[g] = ids;
     const groups = ['living-room', 'dining', 'bath', 'master', 'boy', 'girl', 'work'];
     const pickStyle = async (style: string) => {
       if (!(await page.locator('#tour-styles').isVisible())) await page.locator('#tour-style').click();
