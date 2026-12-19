@@ -11,7 +11,11 @@
  "budget": {
   "cap_usd_both_ledgers": 77.0,
   "start_usd": 64.4798,
-  "ledger": "status/render-ledger-sweep.json"
+  "ledger": "status/render-ledger-sweep.json",
+  "end_usd": 65.9174,
+  "main_ledger_usd": 60.3748,
+  "sweep_ledger_usd": 5.5426,
+  "spent_fb125_usd": 1.4376
  },
  "order": "bath, then hall, then boy",
  "render": [
@@ -241,5 +245,61 @@
   "bath-B2-sconces": "nordic and japandi B2: the spec wow asks for sconces (a product slot, bath wall-sconce). The plate is rendered WITHOUT sconces: the sconce clause of the wow is stripped as the blind and the lanterns were (the wow is split on commas too, so \"a full-height honed limestone wall behind the vanity\" / \"a dark slatted oak ceiling over a monolithic micro-cement room\" stay); the sconces belong to the product layer",
   "bath-mirror": "the bath mirror is fixed shell (U6, fixed-mirror); the TAIL no-props list names \"mirror\", so the bath lead keeps the mirror explicitly",
   "mc-entry-picture-lights": "modern-country entry light line: \"brass picture lights over the corridor gallery\" was not caught by the product filter and is the likely source of the brass lights/hooks in the earlier H0/C0 takes; stripped (picture light, hook added to the filter)"
+ },
+ "result": {
+  "nordic-B2": {
+   "room": "bath",
+   "folder": "assets/renders/fb119-rooms-2026-12-18/bath-prep/",
+   "best": "p1",
+   "verdict": "pass",
+   "camfit": "3.82/27.8"
+  },
+  "japandi-B2": {
+   "room": "bath",
+   "folder": "assets/renders/fb119-rooms-2026-12-18/bath-prep/",
+   "best": "p1+e1",
+   "verdict": "borderline",
+   "camfit": "4.65/163.7"
+  },
+  "modern-country-B1": {
+   "room": "bath",
+   "folder": "assets/renders/fb119-rooms-2026-12-18/bath-prep/",
+   "best": "p0+e1",
+   "verdict": "pass",
+   "camfit": "0.95/5.7"
+  },
+  "nordic-H0": {
+   "room": "hall",
+   "folder": "assets/renders/fb119-rooms-2026-12-18/hall-prep/",
+   "best": "p1",
+   "verdict": "fail",
+   "camfit": "25.78/104.1"
+  },
+  "modern-country-H0": {
+   "room": "hall",
+   "folder": "assets/renders/fb119-rooms-2026-12-18/hall-prep/",
+   "best": "p0",
+   "verdict": "pass",
+   "camfit": "1.91/50.1"
+  },
+  "modern-country-C0": {
+   "room": "hall",
+   "folder": "assets/renders/fb119-rooms-2026-12-18/hall-prep/",
+   "best": "p1+e1",
+   "verdict": "borderline",
+   "camfit": "6.14/57.3"
+  },
+  "boho-K-boy": {
+   "room": "boy",
+   "folder": "assets/renders/fb119-rooms-2026-12-18/boy-prep/",
+   "best": "p0",
+   "verdict": "pass",
+   "camfit": "13.69/65.9"
+  }
+ },
+ "fail_list": {
+  "japandi-B2": "borderline",
+  "nordic-H0": "fail",
+  "modern-country-C0": "borderline"
  }
 }

@@ -71,7 +71,7 @@ def ceiling_seen(clay_dir, frame, min_px=4000):
     return bool(v) and int(np.isin(ids, v).sum()) >= min_px
 
 
-NOT_IN_FRAME = {'D1': ('tall_units',)}   # FB124 (master-designer fb119 review 2.3): the D1 clay draws only the lower run; the
+NOT_IN_FRAME = {'D1': ('tall_units',), 'K-boy': ('chair',)}   # FB125: the K-boy clay draws no chair (bed and desk only)   # FB124 (master-designer fb119 review 2.3): the D1 clay draws only the lower run; the
 # "tall units" line made the model put a tall column at the run end, on the floor-vase slot (D-HC5). Dropped like the products.
 
 

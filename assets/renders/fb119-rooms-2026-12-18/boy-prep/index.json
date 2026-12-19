@@ -1,0 +1,78 @@
+{
+ "room": "boy",
+ "lane": "gemini nano-banana-2",
+ "frames": {
+  "R-boho-boy-K-boy-plate-all-0": {
+   "p0": {
+    "camfit": {
+     "median_px": 13.69,
+     "p90_px": 65.9,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119P-p0-R-boho-boy-K-boy-plate-all-0",
+    "usd": 0.1029,
+    "lens": "19 mm",
+    "prep": true,
+    "wide": 1.25,
+    "image2": "assets/renders/fb119-rooms-2026-12-18/master/plate-boho-master-MB1.jpg",
+    "adhoc": null,
+    "compose": {
+     "relight": {
+      "K": 0.5393,
+      "sigma": 120,
+      "clamp": [
+       1.0,
+       1.6
+      ],
+      "off": "window glass (25 px dilate, 6 px feather)",
+      "gain_p5_p50_p95": [
+       1.0,
+       1.0,
+       1.6
+      ]
+     },
+     "plaster": [
+      1.53,
+      8.38
+     ]
+    },
+    "eye": "pass by eye: dark-oak casement on the left (head cut by the top edge), the window-wall corner and the floor-wall line on the clay, the oiled pine bed (bare mattress) and the mango desk on their boxes; the olive lime band with a soft hand-painted hill-line top as the spec (no rail, no cap, no moulding); no chair (the K-boy clay has none), no blind, no lamp, no rug; low sun patches on the back wall. The camfit median 13.7 comes mainly from the band top: the spec hill line waves about +-8 cm round the clay's straight 1.25 line"
+   }
+  }
+ },
+ "method": {
+  "prep": "prep_plate_fb119 --wide 1.25 (olive band L ~62 #969879, FB125 override)",
+  "send": "plates_gemini --prep --wide 1.25 --lens \"19 mm\"; image 2 master/plate-boho-master-MB1.jpg (no wainscot; the girl plate has a scalloped band); the cane chair line dropped (NOT_IN_FRAME K-boy: the clay draws no chair)",
+  "gate": "masks.camfit (advisory) + the eye on the overlay"
+ },
+ "result": {
+  "boho-K-boy": {
+   "job": "R-boho-boy-K-boy-plate-all-0",
+   "best": "p0",
+   "src_jpg": "plate-boho-boy-K-boy-p0.jpg",
+   "camfit": {
+    "median_px": 13.69,
+    "p90_px": 65.9,
+    "scope": "shell edges only",
+    "gate": "fail"
+   },
+   "verdict": "pass",
+   "eye": "pass by eye: dark-oak casement on the left (head cut by the top edge), the window-wall corner and the floor-wall line on the clay, the oiled pine bed (bare mattress) and the mango desk on their boxes; the olive lime band with a soft hand-painted hill-line top as the spec (no rail, no cap, no moulding); no chair (the K-boy clay has none), no blind, no lamp, no rug; low sun patches on the back wall. The camfit median 13.7 comes mainly from the band top: the spec hill line waves about +-8 cm round the clay's straight 1.25 line",
+   "takes": [
+    "p0"
+   ],
+   "ledger_ids": {
+    "p0": "FB119P-p0-R-boho-boy-K-boy-plate-all-0"
+   },
+   "overlay": "ov-boho-K-boy-p0.jpg",
+   "usd": 0.1029,
+   "plate": "plate-boho-boy-K-boy.jpg"
+  }
+ },
+ "sheet": "sheet-boy-prep.jpg",
+ "spend": {
+  "usd": 0.1029,
+  "ledger": "status/render-ledger-sweep.json"
+ }
+}
