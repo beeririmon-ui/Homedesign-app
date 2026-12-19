@@ -1,0 +1,121 @@
+<title>אישור 3: חדרים ריקים</title>
+<meta name="claude:search" content="Owner review page in Hebrew for approval 3: the empty-room plates of every room in five house styles, shown side by side per camera frame. Each render has a status chip (ready, borderline, back to the designer, failed) and opens larger on tap. A gallery and contact sheet for signing off architecture, materials and light.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.lang="he";document.documentElement.dir="rtl";</script>
+<style>
+html{direction:rtl}
+:root{color-scheme:light dark;
+--bg:light-dark(#f3efe8,#16130f);--panel:light-dark(#fbf9f5,#201c17);--ink:light-dark(#1f1a14,#efe8dd);--soft:light-dark(#6a6056,#aea392);--rule:light-dark(#ddd4c6,#3a332a);
+--oak:light-dark(#8a5a2b,#d29a5c);--ok:light-dark(#2f6a3e,#8fcf9c);--okb:light-dark(#e2efe3,#1d3323);--mid:light-dark(#8a5a00,#f0c46a);--midb:light-dark(#f7ead0,#3a2c10);--back:light-dark(#3d4f8f,#a9b7ee);--backb:light-dark(#e3e7f6,#212945);--bad:light-dark(#a3271c,#ff9b8f);--badb:light-dark(#f8e0dc,#401b17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,"Arial Hebrew",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,52px)}
+h2{font-size:clamp(26px,4vw,38px)}
+header.band{padding-bottom:12px}
+.lead{max-width:62ch;font-size:17px;margin:14px 0 0}
+.hero{margin-top:22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;border-radius:10px;overflow:hidden}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.tally{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;align-items:baseline}
+.tally b{font-size:30px;font-family:"Frank Ruhl Libre",Georgia,serif;margin-inline-end:6px}
+.toc{display:flex;gap:8px;overflow-x:auto;padding-block:12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:3;border-bottom:1px solid var(--rule)}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:4}
+.toc a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:9px 14px;min-height:44px;display:inline-flex;align-items:center;background:var(--panel)}
+.toc a:focus-visible,button:focus-visible{outline:3px solid var(--oak);outline-offset:2px}
+html{scroll-padding-top:80px}
+section.room{border-top:1px solid var(--rule)}
+.what{color:var(--soft);margin:8px 0 0;max-width:70ch}
+.frame{margin-top:26px}
+.frame h3{font-size:16px;margin:0 0 10px;font-weight:500;color:var(--soft)}
+.frame h3 span{color:var(--ink);font-weight:700}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px}.row>*{flex:0 0 min(78vw,420px);scroll-snap-align:start}}
+.cell{background:var(--panel);border:1px solid var(--rule);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.cell button{all:unset;cursor:zoom-in;display:block}
+.cell img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--rule)}
+.meta{padding:9px 10px 11px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.meta strong{font-weight:700;margin-inline-end:auto}
+.chip{font-size:13px;font-weight:500;border-radius:99px;padding:2px 10px}
+.pass{color:var(--ok);background:var(--okb)}.borderline{color:var(--mid);background:var(--midb)}.designer{color:var(--back);background:var(--backb)}.fail{color:var(--bad);background:var(--badb)}
+.note{flex-basis:100%;font-size:14px;color:var(--soft);margin:0}
+.none{display:grid;place-items:center;aspect-ratio:16/9;color:var(--soft);font-size:14px;text-align:center;padding:10px}
+.empty{background:transparent;border-style:dashed}
+footer.band{color:var(--soft);font-size:14px;border-top:1px solid var(--rule)}
+dialog{border:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;background:rgba(10,8,6,.94);color:#efe8dd}
+dialog::backdrop{background:rgba(10,8,6,.94)}
+.lb{height:100%;display:grid;grid-template-rows:1fr auto;padding:calc(env(safe-area-inset-top,0px) + 8px) max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 8px) max(12px,env(safe-area-inset-left,0px))}
+.lb img{width:100%;height:100%;object-fit:contain;min-height:0}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:8px}
+.bar p{margin:0;margin-inline-end:auto}
+.bar button{font:inherit;color:inherit;background:#2b251e;border:1px solid #4a4136;border-radius:8px;min-width:44px;min-height:44px;padding:0 14px;cursor:pointer}
+</style>
+
+<header class="band"><div class="wrap">
+<h1>אישור 3: החדרים הריקים בחמשת הסגנונות</h1>
+<p class="lead">כל החדרים בבית, בחמישה סגנונות, לפני שנכנסים המוצרים. מה שמאשרים כאן הוא האדריכלות, החומרים והאור. מה שמסומן "חוזר למעצב" או "נכשל" עוד לא מוכן ולא מבקש אישור.</p>
+<div class="hero" id="hero"></div>
+<div class="tally" id="tally"></div>
+</div></header>
+<nav class="toc band" id="toc" style="padding-block:10px" aria-label="חדרים"></nav>
+<main id="rooms"></main>
+<footer class="band"><div class="wrap">
+<p>הסלון לא נכלל בסבב הזה: אין לו plates חדשים מסבב FB119. הכול רינדורים שלנו, בלי תמונות ספקים ובלי מוצרים. הפרטים של כל פריים, כולל המקור ו-camfit, נמצאים ב-manifest.json שבאותה תיקייה.</p>
+</div></footer>
+
+<dialog id="lb" aria-label="תמונה מוגדלת"><div class="lb">
+<img id="lbimg" alt="">
+<div class="bar"><p id="lbcap"></p>
+<button id="prev" aria-label="הקודם">→</button><button id="next" aria-label="הבא">←</button><button id="close">סגירה</button></div>
+</div></dialog>
+
+<script>
+{
+const D=[{"style":"nordic","room":"entrance","frame":"D0","status":"pass","image":"entrance-D0-nordic.webp","image_large":"entrance-D0-nordic-xl.webp","note_he":"","camfit":"1.91/19.1"},{"style":"nordic","room":"entrance","frame":"H0","status":"fail","image":"entrance-H0-nordic.webp","image_large":"entrance-H0-nordic-xl.webp","note_he":"הטייק החוזר נכשל; מוצג הטייק הטוב הקיים, עם הסטה קלה של הפתח והחלון בגג.","camfit":"9.55/52.5"},{"style":"nordic","room":"entrance","frame":"C0","status":"pass","image":"entrance-C0-nordic.webp","image_large":"entrance-C0-nordic-xl.webp","note_he":"","camfit":"2.87/19.3"},{"style":"modern-country","room":"entrance","frame":"H0","status":"pass","image":"entrance-H0-modern-country.webp","image_large":"entrance-H0-modern-country-xl.webp","note_he":"","camfit":"1.91/50.1"},{"style":"modern-country","room":"entrance","frame":"D0","status":"pass","image":"entrance-D0-modern-country.webp","image_large":"entrance-D0-modern-country-xl.webp","note_he":"","camfit":"1.91/67.2"},{"style":"modern-country","room":"entrance","frame":"C0","status":"borderline","image":"entrance-C0-modern-country.webp","image_large":"entrance-C0-modern-country-xl.webp","note_he":"משקוף ופתח נוסף בקצה הימני, שלא מופיעים בתוכנית.","camfit":"6.14/57.3"},{"style":"boho","room":"entrance","frame":"D0","status":"pass","image":"entrance-D0-boho.webp","image_large":"entrance-D0-boho-xl.webp","note_he":"","camfit":"2.87/15.3"},{"style":"boho","room":"entrance","frame":"HDx","status":"pass","image":"entrance-HDx-boho.webp","image_large":"entrance-HDx-boho-xl.webp","note_he":"","camfit":"1.91/24.3"},{"style":"boho","room":"entrance","frame":"HT","status":"pass","image":"entrance-HT-boho.webp","image_large":"entrance-HT-boho-xl.webp","note_he":"","camfit":"3.82/42.0"},{"style":"boho","room":"entrance","frame":"HC","status":"pass","image":"entrance-HC-boho.webp","image_large":"entrance-HC-boho-xl.webp","note_he":"","camfit":"1.91/9.6"},{"style":"mediterranean","room":"entrance","frame":"D0","status":"pass","image":"entrance-D0-mediterranean.webp","image_large":"entrance-D0-mediterranean-xl.webp","note_he":"","camfit":"13.37/62.5"},{"style":"mediterranean","room":"entrance","frame":"HDx","status":"pass","image":"entrance-HDx-mediterranean.webp","image_large":"entrance-HDx-mediterranean-xl.webp","note_he":"","camfit":"2.87/90.0"},{"style":"mediterranean","room":"entrance","frame":"HT","status":"pass","image":"entrance-HT-mediterranean.webp","image_large":"entrance-HT-mediterranean-xl.webp","note_he":"","camfit":"4.23/98.4"},{"style":"mediterranean","room":"entrance","frame":"HC","status":"pass","image":"entrance-HC-mediterranean.webp","image_large":"entrance-HC-mediterranean-xl.webp","note_he":"","camfit":"2.87/107.7"},{"style":"japandi","room":"entrance","frame":"D0","status":"pass","image":"entrance-D0-japandi.webp","image_large":"entrance-D0-japandi-xl.webp","note_he":"","camfit":"1.91/25.8"},{"style":"japandi","room":"entrance","frame":"HT","status":"pass","image":"entrance-HT-japandi.webp","image_large":"entrance-HT-japandi-xl.webp","note_he":"","camfit":"2.87/12.5"},{"style":"japandi","room":"entrance","frame":"HC","status":"pass","image":"entrance-HC-japandi.webp","image_large":"entrance-HC-japandi-xl.webp","note_he":"","camfit":"2.74/38.2"},{"style":"nordic","room":"kitchen","frame":"D1","status":"designer","image":"kitchen-D1-nordic.webp","image_large":"kitchen-D1-nordic-xl.webp","note_he":"ארון גבוה בפינה שבה אמור לעמוד אגרטל רצפה. התיקון הצליח רק בחלקו, ולכן הפריים חוזר למעצב.","camfit":"5.13/42.8"},{"style":"nordic","room":"kitchen","frame":"D2","status":"pass","image":"kitchen-D2-nordic.webp","image_large":"kitchen-D2-nordic-xl.webp","note_he":"","camfit":"5.73/18.1"},{"style":"modern-country","room":"kitchen","frame":"D1","status":"pass","image":"kitchen-D1-modern-country.webp","image_large":"kitchen-D1-modern-country-xl.webp","note_he":"","camfit":"7.64/27.7"},{"style":"modern-country","room":"kitchen","frame":"D2","status":"pass","image":"kitchen-D2-modern-country.webp","image_large":"kitchen-D2-modern-country-xl.webp","note_he":"מוט וילון מפליז מעל החלון. כדאי להחליט אם הוא נשאר.","camfit":"7.64/27.7"},{"style":"boho","room":"kitchen","frame":"D1","status":"pass","image":"kitchen-D1-boho.webp","image_large":"kitchen-D1-boho-xl.webp","note_he":"","camfit":"7.64/70.8"},{"style":"boho","room":"kitchen","frame":"D2","status":"pass","image":"kitchen-D2-boho.webp","image_large":"kitchen-D2-boho-xl.webp","note_he":"","camfit":"6.68/34.3"},{"style":"mediterranean","room":"kitchen","frame":"D1","status":"pass","image":"kitchen-D1-mediterranean.webp","image_large":"kitchen-D1-mediterranean-xl.webp","note_he":"","camfit":"10.79/69.5"},{"style":"mediterranean","room":"kitchen","frame":"D2","status":"pass","image":"kitchen-D2-mediterranean.webp","image_large":"kitchen-D2-mediterranean-xl.webp","note_he":"","camfit":"21.97/81.2"},{"style":"japandi","room":"kitchen","frame":"D1","status":"designer","image":"kitchen-D1-japandi.webp","image_large":"kitchen-D1-japandi-xl.webp","note_he":"אותו ארון גבוה כמו בנורדי. התיקון הצליח רק בחלקו, ולכן הפריים חוזר למעצב.","camfit":"6.68/92.4"},{"style":"japandi","room":"kitchen","frame":"D2","status":"pass","image":"kitchen-D2-japandi.webp","image_large":"kitchen-D2-japandi-xl.webp","note_he":"","camfit":"2.87/34.4"},{"style":"nordic","room":"master","frame":"MB0","status":"fail","image":"master-MB0-nordic.webp","image_large":"master-MB0-nordic-xl.webp","note_he":"נשאר מהסבב של 09.12, ולא תואם לאדריכלות החדשה (חיפוי, חלון ורצפה).","camfit":"n/a"},{"style":"nordic","room":"master","frame":"MB1","status":"pass","image":"master-MB1-nordic.webp","image_large":"master-MB1-nordic-xl.webp","note_he":"","camfit":"13.37/34.4"},{"style":"modern-country","room":"master","frame":"MB0","status":"pass","image":"master-MB0-modern-country.webp","image_large":"master-MB0-modern-country-xl.webp","note_he":"","camfit":"n/a"},{"style":"modern-country","room":"master","frame":"MB1","status":"borderline","image":"master-MB1-modern-country.webp","image_large":"master-MB1-modern-country-xl.webp","note_he":"נשאר מהסבב של 09.12, ולא נבדק מחדש מול האדריכלות החדשה.","camfit":"n/a"},{"style":"boho","room":"master","frame":"MB0","status":"pass","image":"master-MB0-boho.webp","image_large":"master-MB0-boho-xl.webp","note_he":"","camfit":"5.73/75.4"},{"style":"boho","room":"master","frame":"MB1","status":"pass","image":"master-MB1-boho.webp","image_large":"master-MB1-boho-xl.webp","note_he":"","camfit":"7.64/39.2"},{"style":"mediterranean","room":"master","frame":"MB0","status":"pass","image":"master-MB0-mediterranean.webp","image_large":"master-MB0-mediterranean-xl.webp","note_he":"","camfit":"5.73/26.7"},{"style":"mediterranean","room":"master","frame":"MB1","status":"pass","image":"master-MB1-mediterranean.webp","image_large":"master-MB1-mediterranean-xl.webp","note_he":"","camfit":"12.41/50.6"},{"style":"japandi","room":"master","frame":"MB0","status":"pass","image":"master-MB0-japandi.webp","image_large":"master-MB0-japandi-xl.webp","note_he":"","camfit":"22.16/64.7"},{"style":"japandi","room":"master","frame":"MB1","status":"pass","image":"master-MB1-japandi.webp","image_large":"master-MB1-japandi-xl.webp","note_he":"","camfit":"7.64/112.7"},{"style":"nordic","room":"boy","frame":"K-boy","status":"pass","image":"boy-K-boy-nordic.webp","image_large":"boy-K-boy-nordic-xl.webp","note_he":"","camfit":"2.32/6.6"},{"style":"modern-country","room":"boy","frame":"K-boy","status":"pass","image":"boy-K-boy-modern-country.webp","image_large":"boy-K-boy-modern-country-xl.webp","note_he":"","camfit":"2.87/21.0"},{"style":"boho","room":"boy","frame":"K-boy","status":"pass","image":"boy-K-boy-boho.webp","image_large":"boy-K-boy-boho-xl.webp","note_he":"","camfit":"13.69/65.9"},{"style":"mediterranean","room":"boy","frame":"K-boy","status":"pass","image":"boy-K-boy-mediterranean.webp","image_large":"boy-K-boy-mediterranean-xl.webp","note_he":"","camfit":"8.6/37.2"},{"style":"japandi","room":"boy","frame":"K-boy","status":"pass","image":"boy-K-boy-japandi.webp","image_large":"boy-K-boy-japandi-xl.webp","note_he":"","camfit":"2.87/20.9"},{"style":"nordic","room":"girl","frame":"K-girl","status":"pass","image":"girl-K-girl-nordic.webp","image_large":"girl-K-girl-nordic-xl.webp","note_he":"","camfit":"0.95/83.1"},{"style":"modern-country","room":"girl","frame":"K-girl","status":"pass","image":"girl-K-girl-modern-country.webp","image_large":"girl-K-girl-modern-country-xl.webp","note_he":"","camfit":"6.68/20.1"},{"style":"boho","room":"girl","frame":"K-girl","status":"pass","image":"girl-K-girl-boho.webp","image_large":"girl-K-girl-boho-xl.webp","note_he":"","camfit":"35.03/60.8"},{"style":"mediterranean","room":"girl","frame":"K-girl","status":"pass","image":"girl-K-girl-mediterranean.webp","image_large":"girl-K-girl-mediterranean-xl.webp","note_he":"","camfit":"7.1/97.7"},{"style":"japandi","room":"girl","frame":"K-girl","status":"pass","image":"girl-K-girl-japandi.webp","image_large":"girl-K-girl-japandi-xl.webp","note_he":"","camfit":"5.73/27.6"},{"style":"nordic","room":"work","frame":"W0","status":"pass","image":"work-W0-nordic.webp","image_large":"work-W0-nordic-xl.webp","note_he":"","camfit":"5.73/28.4"},{"style":"modern-country","room":"work","frame":"W0","status":"pass","image":"work-W0-modern-country.webp","image_large":"work-W0-modern-country-xl.webp","note_he":"","camfit":"2.87/10.5"},{"style":"boho","room":"work","frame":"W0","status":"pass","image":"work-W0-boho.webp","image_large":"work-W0-boho-xl.webp","note_he":"","camfit":"3.69/27.0"},{"style":"mediterranean","room":"work","frame":"W0","status":"pass","image":"work-W0-mediterranean.webp","image_large":"work-W0-mediterranean-xl.webp","note_he":"","camfit":"5.06/22.9"},{"style":"japandi","room":"work","frame":"W0","status":"pass","image":"work-W0-japandi.webp","image_large":"work-W0-japandi-xl.webp","note_he":"","camfit":"2.87/26.1"},{"style":"nordic","room":"bath","frame":"B1","status":"pass","image":"bath-B1-nordic.webp","image_large":"bath-B1-nordic-xl.webp","note_he":"","camfit":"1.91/8.4"},{"style":"nordic","room":"bath","frame":"B2","status":"pass","image":"bath-B2-nordic.webp","image_large":"bath-B2-nordic-xl.webp","note_he":"","camfit":"3.82/27.8"},{"style":"modern-country","room":"bath","frame":"B1","status":"pass","image":"bath-B1-modern-country.webp","image_large":"bath-B1-modern-country-xl.webp","note_he":"","camfit":"0.95/5.7"},{"style":"modern-country","room":"bath","frame":"B2","status":"pass","image":"bath-B2-modern-country.webp","image_large":"bath-B2-modern-country-xl.webp","note_he":"","camfit":"2.87/78.2"},{"style":"boho","room":"bath","frame":"B1","status":"pass","image":"bath-B1-boho.webp","image_large":"bath-B1-boho-xl.webp","note_he":"","camfit":"3.82/148.0"},{"style":"boho","room":"bath","frame":"B2","status":"pass","image":"bath-B2-boho.webp","image_large":"bath-B2-boho-xl.webp","note_he":"","camfit":"3.82/127.8"},{"style":"mediterranean","room":"bath","frame":"B1","status":"pass","image":"bath-B1-mediterranean.webp","image_large":"bath-B1-mediterranean-xl.webp","note_he":"","camfit":"5.48/39.7"},{"style":"mediterranean","room":"bath","frame":"B2","status":"pass","image":"bath-B2-mediterranean.webp","image_large":"bath-B2-mediterranean-xl.webp","note_he":"","camfit":"3.82/215.2"},{"style":"japandi","room":"bath","frame":"B1","status":"pass","image":"bath-B1-japandi.webp","image_large":"bath-B1-japandi-xl.webp","note_he":"","camfit":"3.82/87.9"},{"style":"japandi","room":"bath","frame":"B2","status":"borderline","image":"bath-B2-japandi.webp","image_large":"bath-B2-japandi-xl.webp","note_he":"הקו של קצה מחיצת המקלחת נבלע בקיר.","camfit":"4.65/163.7"}];
+const ST=[["nordic","נורדי"],["modern-country","כפרי מודרני"],["boho","בוהו"],["mediterranean","ים-תיכוני"],["japandi","ג'פנדי"]];
+const SN=Object.fromEntries(ST);
+const CH={pass:"מוכן לאישור",borderline:"גבולי",designer:"חוזר למעצב",fail:"נכשל"};
+const RM=[
+["entrance","כניסה ומסדרון","דלת הכניסה, המבואה והמסדרון: הקירות, החיפוי, הרצפה, הפתחים והאור. הרהיטים הקבועים בלבד; המוצרים נכנסים אחר כך."],
+["kitchen","מטבח ופינת אוכל","הריצה, הקולט, החיפוי, הנישות, השולחן והספסל הקבועים, והאור. כלים, תאורה ואביזרים נכנסים אחר כך."],
+["master","חדר הורים","הקירות, החיפוי, החלון, הרצפה והמיטה הקבועה עם השידות, והאור. מצעים, מנורות ואביזרים נכנסים אחר כך."],
+["boy","חדר ילד","הקירות והפס הצבוע, החלון, הרצפה, המיטה והשולחן הקבועים, והאור. המוצרים נכנסים אחר כך."],
+["girl","חדר ילדה","הקירות והחיפוי, החלון, הרצפה, המיטה והשולחן הקבועים, והאור. המוצרים נכנסים אחר כך."],
+["work","חדר עבודה","הקירות, החיפוי, החלון, השולחן והמדף הקבועים, והאור. המוצרים נכנסים אחר כך."],
+["bath","חדר רחצה","האבן, האריחים, המקלחת, הכיור והמראה הקבועים, והאור. מנורות קיר ואביזרים נכנסים אחר כך."]];
+const FO=["D0","H0","C0","HDx","HT","HC","D1","D2","MB0","MB1","K-boy","K-girl","W0","B1","B2"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const order=[];
+const cnt={pass:0,borderline:0,designer:0,fail:0};D.forEach(d=>cnt[d.status]++);
+document.getElementById('tally').innerHTML=Object.keys(CH).map(k=>`<span><b>${cnt[k]}</b><span class="chip ${k}">${CH[k]}</span></span>`).join('')+`<span style="color:var(--soft)">מתוך ${D.length} פריימים</span>`;
+const pick=["entrance-H0-modern-country","kitchen-D2-boho","master-MB0-boho","girl-K-girl-japandi","bath-B1-mediterranean"];
+document.getElementById('hero').innerHTML=pick.map(p=>`<img src="${p}.webp" alt="">`).join('');
+document.getElementById('toc').innerHTML=RM.map(r=>`<a href="#${r[0]}">${r[1]}</a>`).join('');
+document.getElementById('rooms').innerHTML=RM.map(([id,name,what])=>{
+  const fr=FO.filter(f=>D.some(d=>d.room===id&&d.frame===f));
+  return `<section class="room band" id="${id}"><div class="wrap"><h2>${name}</h2><p class="what">מה מאשרים: ${what}</p>`+
+  fr.map(f=>`<div class="frame"><h3>פריים <span>${esc(f)}</span></h3><div class="row">`+ST.map(([s,sn])=>{
+    const d=D.find(x=>x.room===id&&x.frame===f&&x.style===s);
+    if(!d)return `<div class="cell empty"><div class="none">אין פריים ${esc(f)} בסגנון ${sn}</div><div class="meta"><strong>${sn}</strong></div></div>`;
+    const i=order.push(d)-1;
+    return `<figure class="cell" style="margin:0"><button data-i="${i}" aria-label="הגדלה: ${sn}, ${esc(f)}"><img src="${esc(d.image)}" alt="${sn}, ${name}, פריים ${esc(f)}" loading="lazy" decoding="async" width="1200" height="675"></button><figcaption class="meta"><strong>${sn}</strong><span class="chip ${d.status}">${CH[d.status]}</span>${d.note_he?`<p class="note">${esc(d.note_he)}</p>`:''}</figcaption></figure>`;
+  }).join('')+`</div></div>`).join('')+`</div></section>`;
+}).join('');
+const lb=document.getElementById('lb'),im=document.getElementById('lbimg'),cap=document.getElementById('lbcap');
+let cur=0;
+const RN=Object.fromEntries(RM.map(r=>[r[0],r[1]]));
+function show(i){cur=(i+order.length)%order.length;const d=order[cur];im.src=d.image_large;im.alt=`${SN[d.style]}, ${RN[d.room]}, פריים ${d.frame}`;cap.textContent=`${RN[d.room]} · ${d.frame} · ${SN[d.style]} · ${CH[d.status]}`;}
+document.getElementById('rooms').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;show(+b.dataset.i);lb.showModal();});
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('close').onclick=()=>lb.close();
+im.onclick=()=>lb.close();
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur+1);if(e.key==='ArrowRight')show(cur-1);});
+let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(cur+(dx>0?1:-1));x0=null;});
+}
+</script>
