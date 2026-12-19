@@ -112,6 +112,7 @@ def plate_render(job):
         hp, rooms = CF.house()
         cam, sel, sf, meta, sdefs = CF.scene_for(job)
         fixed, _ = CF.fixed_items(job['room'], sdefs, hp, job['frame'], job['style'], meta)
+        fixed, _ = CF.fixed_fix(fixed, [], job)
         arch = CF.arch_for(job, hp, rooms)
         rs = CF.render(cam, hp, rooms, fixed, None, arch)
     finally:

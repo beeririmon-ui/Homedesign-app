@@ -1,0 +1,52 @@
+{
+ "id": "FB124E-e1-R-mediterranean-work-W0-plate-all-0",
+ "job": "R-mediterranean-work-W0-plate-all-0",
+ "kind": "edit of our own take (nano-banana-2)",
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "image1": "$HD_SCRATCH/fb101/mediterranean/work/W0/plate-fb119p-w3-c.png",
+ "image1_sha256": "8244f488af949a84dc4e2a8b9873b2dfc06c9f8844e474733386c14c923b1d6e",
+ "prompt": "Edit this photograph of an empty Mediterranean study. Change only one thing and keep every other pixel, the camera, framing, light, shadows, colours, window, olive shutters, plaster desk, ladder chair, shelf and terracotta floor exactly as they are.\nRemove the curved plaster arch moulding on the back wall entirely, including its two legs that end just above the shelf. Where it was, the back wall is plain, smooth lime-wash plaster in the same tone, with the same soft hand-trowelled movement and the same soft light as the rest of the wall. No arch, no curve, no moulding, no niche, no frame on that wall.\nAt the very top edge of the frame, in the two back corners only, the bottom ends of two short plaster corner returns remain: small proud plaster blocks hugging each back corner, about 30 cm wide, visible only in the top 2 percent of the frame (left one at about x 0.21-0.25, right one at about x 0.75-0.78). Nothing else is added. Empty room: no objects, no products.",
+ "mask_spec": {
+  "ids_png": "$HD_SCRATCH/fb101/mediterranean/work/W0/clay/ids-plate-W0.png",
+  "ids_json": "$HD_SCRATCH/fb101/mediterranean/work/W0/clay/ids-plate-W0.json",
+  "boxes": [
+   [
+    0.185,
+    0.0,
+    0.815,
+    0.268
+   ]
+  ],
+  "exclude": [
+   {
+    "name": "fixed-shelf",
+    "dilate": 3
+   }
+  ],
+  "feather": 14
+ },
+ "register": {
+  "method": "sift-affine",
+  "inliers": 283,
+  "median_residual_px": 0.777,
+  "unchanged_share": 0.8389,
+  "affine": [
+   [
+    0.99932,
+    -0.00015,
+    0.07482
+   ],
+   [
+    -2e-05,
+    0.99113,
+    5.6625
+   ]
+  ]
+ },
+ "code_after": [
+  "scripts/render/trim_returns_fb124.py (the two corner returns moved up 82 px: bottom at row ~30 as the clay, from ~112)"
+ ],
+ "tool": "scripts/render/edit_own_take.py"
+}

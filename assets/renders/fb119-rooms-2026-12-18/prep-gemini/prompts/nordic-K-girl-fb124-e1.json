@@ -1,0 +1,60 @@
+{
+ "id": "FB124E-e1-R-nordic-girl-K-girl-plate-all-0",
+ "job": "R-nordic-girl-K-girl-plate-all-0",
+ "kind": "edit of our own take (nano-banana-2)",
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "image1": "$HD_SCRATCH/fb101/nordic/girl/K-girl/plate-fb119p-w1-c.png",
+ "image1_sha256": "58501b446ed1d05ba7cf514f4ec59b1ced14a8d02acef8fed2d38688e343b27e",
+ "prompt": "Edit this photograph of an empty Nordic girl's bedroom. Change only the lower part of the walls and keep every other pixel, the camera, framing, light, sun patches, shadows, window, bed, desk, floor and the upper white wall exactly as they are.\nReplace the pink frame-and-panel wainscoting with a flat painted band: the lower wall is simply painted flat matte dusty pink #E8D5CC from the floor up to 1.25 m, ending in one crisp straight horizontal paint line at exactly the height where the panelling top is now. No panels, no frames, no mouldings, no rails, no cap, no cornice, no relief at all: just a smooth painted plaster wall. The skirting board is a simple plain board painted the same pink. The same on the wall under the window. The light and shadows that fall on the lower wall stay the same.\nEmpty room: add nothing, no objects, no products.",
+ "mask_spec": {
+  "ids_png": "$HD_SCRATCH/fb101/nordic/girl/K-girl/clay/ids-plate-K-girl.png",
+  "ids_json": "$HD_SCRATCH/fb101/nordic/girl/K-girl/clay/ids-plate-K-girl.json",
+  "labels": [
+   {
+    "name": "shell-wainscot",
+    "dilate": 28
+   },
+   {
+    "name": "fixed-bed",
+    "dilate": 28
+   },
+   {
+    "name": "fixed-desk",
+    "dilate": 28
+   }
+  ],
+  "exclude": [
+   {
+    "name": "shell-window"
+   },
+   {
+    "name": "shell-window-glass"
+   }
+  ],
+  "feather": 12
+ },
+ "register": {
+  "method": "sift-affine",
+  "inliers": 79,
+  "median_residual_px": 0.675,
+  "unchanged_share": 0.8365,
+  "affine": [
+   [
+    0.99923,
+    -0.0002,
+    0.06331
+   ],
+   [
+    6e-05,
+    0.99082,
+    5.92847
+   ]
+  ]
+ },
+ "code_after": [
+  "scripts/render/band_ab_fb124.py (the band a*/b* 60% of the way to #E8D5CC, as compose: median a/b 5.34/11.74 -> 5.50/9.24, L* untouched)"
+ ],
+ "tool": "scripts/render/edit_own_take.py"
+}

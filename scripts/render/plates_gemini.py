@@ -69,10 +69,16 @@ def ceiling_seen(clay_dir, frame, min_px=4000):
     return bool(v) and int(np.isin(ids, v).sum()) >= min_px
 
 
-def spec_text(arch, style, room, strip=False, ceiling=True):
+NOT_IN_FRAME = {'D1': ('tall_units',)}   # FB124 (master-designer fb119 review 2.3): the D1 clay draws only the lower run; the
+# "tall units" line made the model put a tall column at the run end, on the floor-vase slot (D-HC5). Dropped like the products.
+
+
+def spec_text(arch, style, room, strip=False, ceiling=True, frame=None):
     s = arch['styles'][style]['rooms'][ROOM_KEY.get(room, room)]
     w = s.get('window') or {}
     ff = s.get('fixed_furniture') or {}
+    if isinstance(ff, dict) and frame in NOT_IN_FRAME:
+        ff = {k: v for k, v in ff.items() if k not in NOT_IN_FRAME[frame]}
     ff = '; '.join(f'{k}: {v}' for k, v in ff.items()) if isinstance(ff, dict) else str(ff)
     ce = s.get('ceiling') or {}
     if strip:   # prep mode: the spec's product lines (pendants hung from the ceiling, a blind on the window) are not the plate's
@@ -165,7 +171,8 @@ def main():
         prompt = ((a.lead.strip() + '\n' if a.lead.strip() else '') + (HEAD_PREP if a.prep else HEAD) + '\n'.join('- ' + x for x in LN.lines(cin, j['frame'])) + '\n' +
                   (a.framing + '\n' if a.framing else '') +
                   f"Empty {a.room} of the {j['style']} house, frame {j['frame']}.\n" + spec_text(arch, j['style'], a.room, strip=a.prep,
-                                                                                                ceiling=not a.prep or ceiling_seen(cin, j['frame'])) + TAIL.replace('24 mm', a.lens))
+                                                                                                ceiling=not a.prep or ceiling_seen(cin, j['frame']),
+                                                                                                frame=j['frame']) + TAIL.replace('24 mm', a.lens))
         imgs = [dict(type='image', mime_type='image/png', data=g._b64(f'{cin}/prep-plate.png' if a.prep else f'{clay}/guide-plate.png'))]
         if a.prep:
             imgs.append(dict(type='image', mime_type='image/jpeg', data=g._b64(ref)))

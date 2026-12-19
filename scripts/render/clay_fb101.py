@@ -570,6 +570,20 @@ def fixed_items(room, sdefs, hp, frame, style=None, meta=None):
     return out, notes
 
 
+def fixed_fix(fixed, notes, job):
+    """FB124: a job's own correction of the fixed list (ad-hoc kitchen jobs): job['fixed_fix'] = {"drop": [src, ...],
+    "add": [{"name", "box", "col", "src"}, ...]}. E.g. japandi D2: the tall units split round the open coffee niche of the
+    spec (Y 4.30-5.20, Z 0.90-2.05) and the west tall run dropped (the side wall is plaster)."""
+    fx = job.get('fixed_fix')
+    if not fx:
+        return fixed, notes
+    drop = set(fx.get('drop') or [])
+    out = [f for f in fixed if f[3] not in drop]
+    for a in fx.get('add') or []:
+        out.append((a['name'], tuple(float(v) for v in a['box']), COL[a.get('col', 'fixed2')], a.get('src', 'fixed_fix')))
+    return out, list(notes) + [f"fixed_fix: dropped {sorted(drop)}, added {[a.get('src') for a in fx.get('add') or []]}"]
+
+
 # ---------------------------------------------------------------- one job
 def scene_for(job):
     style, room, frame = job['style'], job['room'], job['frame']
@@ -764,6 +778,29 @@ def draw_arch(rs, hp, rooms, arch):
                 xw = X0 if low_x0 else X1 - bw
                 rs.box((xw, xw + bw, Y0, Y1, slope(xw) - bh, slope(xw)), COL['beam'], 'shell-beam')
             continue
+        if not spc and int(m.get('count') or 0) == 1 and m.get('bottom_m') is not None and (m.get('centre_y') is not None or m.get('centre_x') is not None):
+            # FB124: one member placed by the spec (the japandi kitchen hari, round log 24 along X at Y 2.60, bottom 2.68, from the
+            # bearing pocket to the hood face); before this it was skipped (no spacing) and the model invented its own log
+            xs_ = [float(v) for v in re.findall(r'X (-?\d+\.\d+)', str(m.get('extent', '')))]
+            ys_ = [float(v) for v in re.findall(r'Y (-?\d+\.\d+)', str(m.get('extent', '')))]
+            zb_ = float(m['bottom_m']); r_ = bw / 2
+            if ax == 'X':
+                a0, a1 = (min(xs_), max(xs_)) if len(xs_) >= 2 else (X0, X1)
+                cc = float(m['centre_y'])
+            else:
+                a0, a1 = (min(ys_), max(ys_)) if len(ys_) >= 2 else (Y0, Y1)
+                cc = float(m['centre_x'])
+            zc = zb_ + bh / 2
+            if 'round' in str(m.get('section', '')):   # an 8-sided prism: the clay reads it as a log, not a square beam
+                pts = [(cc + r_ * np.cos(t), zc + (bh / 2) * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 9)[:-1] + np.pi / 8]
+                for (c0, z0), (c1, z1) in zip(pts, pts[1:] + pts[:1]):
+                    q = ([(a0, c0, z0), (a1, c0, z0), (a1, c1, z1), (a0, c1, z1)] if ax == 'X' else
+                         [(c0, a0, z0), (c0, a1, z0), (c1, a1, z1), (c1, a0, z1)])
+                    rs.face(q, COL['beam'], 'shell-beam')
+            else:
+                rs.box((a0, a1, cc - r_, cc + r_, zb_, zb_ + bh) if ax == 'X' else (cc - r_, cc + r_, a0, a1, zb_, zb_ + bh), COL['beam'], 'shell-beam')
+            d.append(f'one {kind} {wcm}x{hcm} axis {ax} at {cc} from {a0} to {a1}, bottom {zb_}')
+            continue
         if not spc:
             continue
         if form == 'monopitch' and ax == 'X':   # rafters along X, following the slope
@@ -801,6 +838,16 @@ def draw_arch(rs, hp, rooms, arch):
     # east (desk) wall of the work room is the Y0 plane; patches sit 5 mm proud of it
     ye = Y0 + 0.005
     mw = re.search(r'(?:wainscot|block|band|panel|tiles?|tadelakt|splash)[^;.]*?\bto (\d\.\d+)', walls)
+    clause = next((c for c in re.split(r';', walls) if mw and mw.group(0) in c), '')
+    if mw and arch.get('job_room') == 'kitchen' and 'behind the run' in clause:
+        # FB124 (master-designer fb119 review 2.5): a splash "behind the run" is on the run wall (X1) over the run only, not a
+        # band on all walls (the japandi D2 side wall drew a limestone band where the spec has plain clay plaster)
+        zw = float(mw.group(1))
+        yr = re.search(r'Y (\d+\.\d+)-(\d+\.\d+)', clause)
+        ya, yb = (float(yr.group(1)), float(yr.group(2))) if yr else (0.75, 4.20)
+        rs.face([(X1 - .005, ya, 0), (X1 - .005, yb, 0), (X1 - .005, yb, zw), (X1 - .005, ya, zw)], COL['wainscot'], 'shell-wainscot', shade=False)
+        d.append(f'splash to {zw} behind the run only (X {X1}, Y {ya}-{yb})')
+        mw = None
     if mw:
         zw = float(mw.group(1))
         for q in ([(X0, ye, 0), (X1, ye, 0), (X1, ye, zw), (X0, ye, zw)], [(X0, Y1 - .005, 0), (X1, Y1 - .005, 0), (X1, Y1 - .005, zw), (X0, Y1 - .005, zw)],
@@ -887,6 +934,7 @@ def build_job(job, out_dir=None):
     hp, rooms = house()
     cam, sel, sel_files, meta, sdefs = scene_for(job)
     fixed, fnotes = fixed_items(job['room'], sdefs, hp, job['frame'], job['style'], meta)
+    fixed, fnotes = fixed_fix(fixed, fnotes, job)
     prods, missing, nop = products_for(job, sel, sdefs, rooms)
     arch = arch_for(job, hp, rooms)
     plate = render(cam, hp, rooms, fixed, None, arch)

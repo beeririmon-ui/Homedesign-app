@@ -1,0 +1,44 @@
+{
+ "id": "FB124E-e1-ADHOC-japandi-kitchen-D1-plate",
+ "job": "ADHOC-japandi-kitchen-D1-plate",
+ "kind": "edit of our own take (nano-banana-2)",
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "image1": "$HD_SCRATCH/fb101/japandi/kitchen/D1/plate-fb119p-r2-c.png",
+ "image1_sha256": "f1e9953a34ff101882a7beee4293180c2e177c5497e18ac8acefa7257a288d8a",
+ "prompt": "Edit this photograph of an empty Japandi kitchen at blue hour. Change only one thing and keep every other pixel, the camera, framing, blue-hour light, LED lines, window, table, paper-cord chairs, bench, round log, hood, splash, worktop, ink lower units and floor exactly as they are.\nRemove the whole tall black cabinet column at the left end of the kitchen run, all of it: its front, its side face and its top. Where it was, show the plain far corner of the room: the left wall and the kitchen wall, both clay plaster #CDC3B4 with soft hand movement, meeting in one straight vertical corner line at x = 0.443 of the frame width that runs from the ceiling all the way down to the floor, with a fine shadow gap where the walls meet the floor. The smoked oak floor runs continuously into the corner. The low ink kitchen run starts at x = 0.467 with a plain flush end, and the stone splash, the LED shelf and the worktop begin at that same point; between the corner and the run there is only plaster wall down to the floor. No cabinet, no pier, no boxing, no tall unit, no fridge, no door, no object in the corner.\nEmpty room: add nothing, no objects, no products.",
+ "mask_spec": {
+  "ids_png": "$HD_SCRATCH/fb101/japandi/kitchen/D1/clay/ids-plate-D1.png",
+  "ids_json": "$HD_SCRATCH/fb101/japandi/kitchen/D1/clay/ids-plate-D1.json",
+  "boxes": [
+   [
+    0.365,
+    0.17,
+    0.53,
+    0.72
+   ]
+  ],
+  "feather": 14
+ },
+ "register": {
+  "method": "sift-affine",
+  "inliers": 155,
+  "median_residual_px": 0.882,
+  "unchanged_share": 0.855,
+  "affine": [
+   [
+    0.99985,
+    0.00107,
+    -2.03236
+   ],
+   [
+    -0.00027,
+    0.99104,
+    6.40725
+   ]
+  ]
+ },
+ "code_after": [],
+ "tool": "scripts/render/edit_own_take.py"
+}

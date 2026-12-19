@@ -1,0 +1,50 @@
+{
+ "id": "FB124E-e1-ADHOC-nordic-kitchen-D1-plate",
+ "job": "ADHOC-nordic-kitchen-D1-plate",
+ "kind": "edit of our own take (nano-banana-2)",
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "image1": "$HD_SCRATCH/fb101/nordic/kitchen/D1/plate-fb119p-r2-c.png",
+ "image1_sha256": "ca6829b37448dfc4216253bc79777d90388ad2d9f3dbf56a5ad5cf45e1bd44c7",
+ "prompt": "Edit this photograph of an empty Nordic kitchen. Change only what is listed and keep every other pixel, the camera, framing, light, shadows, colours, window, table, chairs, bench, kakel splash, kakel hood, shelves, worktop and floor exactly as they are.\n1. Remove the tall cabinet column that stands in the far corner, at the left end of the kitchen run. Where it was, show the plain room corner: two walls of mineral plaster #F4F1EC with faint hand movement meeting in one straight vertical corner line that runs from the cornice all the way down to the floor; a plain 15 cm skirting in the wall colour along both walls; the whitened oak floorboards run continuously into the corner. The kitchen run of low cabinets now simply starts a little right of the corner with a plain painted end panel, its worktop ending there; the kakel splash and the left oak shelf stay as they are. No cabinet, no fridge, no tall unit, no door, no object in the corner.\n2. On the low cabinet fronts, replace the small metal handles with simple whitened-oak finger pulls (a slim oak grip along the top edge of each front). Everything else on the fronts stays.\nEmpty room: add nothing, no objects, no products.",
+ "mask_spec": {
+  "ids_png": "$HD_SCRATCH/fb101/nordic/kitchen/D1/clay/ids-plate-D1.png",
+  "ids_json": "$HD_SCRATCH/fb101/nordic/kitchen/D1/clay/ids-plate-D1.json",
+  "boxes": [
+   [
+    0.385,
+    0.075,
+    0.525,
+    0.715
+   ],
+   [
+    0.465,
+    0.48,
+    1.0,
+    0.64
+   ]
+  ],
+  "feather": 14
+ },
+ "register": {
+  "method": "sift-affine",
+  "inliers": 430,
+  "median_residual_px": 0.637,
+  "unchanged_share": 0.7681,
+  "affine": [
+   [
+    0.99934,
+    -0.0001,
+    -0.00467
+   ],
+   [
+    1e-05,
+    0.99101,
+    5.78664
+   ]
+  ]
+ },
+ "code_after": [],
+ "tool": "scripts/render/edit_own_take.py"
+}
