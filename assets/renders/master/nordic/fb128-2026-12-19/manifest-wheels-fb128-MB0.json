@@ -1,0 +1,365 @@
+{
+ "id": "nordic-master-MB0-wheels-fb128",
+ "frame": "MB0",
+ "room": "master",
+ "style": "nordic",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/fb119-rooms-2026-12-18/master-prep/plate-nordic-master-MB0.jpg",
+ "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json); HD_PUBLIC=0 only (rule 7)",
+ "note": "MOCK42: the frame has no layer manifest yet; this file carries its default stack (`layers`, z = the FB128 cut order) and the wheels on it. Compose: the plate, then per row its shadow (multiply) and its layer (straight alpha) in z order. No light rows (no lamp published).",
+ "layers": [
+  {
+   "slot": "curtains",
+   "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "step": "d-curtains3",
+   "z": 10,
+   "shadow_z": 9,
+   "layer": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "shadow": "shadows/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  }
+ ],
+ "wheels": {
+  "curtains": {
+   "slot": "curtains",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "order": [
+    "curtains-aliexpress-linen-blend-s-fold-180502",
+    "curtains-cj-japanese-linen-half-shade",
+    "curtains-aliexpress-cotton-linen-curtain-look-902882"
+   ],
+   "sets": {
+    "curtains-aliexpress-linen-blend-s-fold-180502": {
+     "step": "d-curtains3",
+     "slot": "curtains",
+     "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+     "card": "data/products/curtains/curtains-aliexpress-linen-blend-s-fold-180502.json",
+     "layer": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "shadow": "shadows/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/living-room/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-curtains3.json",
+     "source": "the frame's default row of this manifest (unchanged)",
+     "alpha_px": null,
+     "bbox_px": [
+      331,
+      4,
+      565,
+      1329
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 133,
+      "median_residual_px": 0.648,
+      "unchanged_share": 0.5237
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.911,
+      "grain_ratio": 1.08
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "refit": null,
+     "qa": {
+      "verdict": "PASS",
+      "note": "low: soft vertical ghost by the sill and the known notch at the nightstand corner, under the x2 threshold"
+     },
+     "light": null,
+     "default": true
+    },
+    "curtains-cj-japanese-linen-half-shade": {
+     "step": "v-curtains-2",
+     "slot": "curtains",
+     "product": "curtains-cj-japanese-linen-half-shade",
+     "card": "data/products/curtains/curtains-cj-japanese-linen-half-shade.json",
+     "layer": "layers/MB0/curtains/curtains-cj-japanese-linen-half-shade.png",
+     "shadow": "shadows/MB0/curtains/curtains-cj-japanese-linen-half-shade.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-curtains-2.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-curtains-2.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py)",
+     "alpha_px": null,
+     "bbox_px": [
+      364,
+      4,
+      562,
+      1174
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 326,
+      "median_residual_px": 0.547,
+      "unchanged_share": 0.5187
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.879,
+      "grain_ratio": 1.096
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "refit": null,
+     "qa": {
+      "verdict": "PASS"
+     },
+     "light": null,
+     "default": false
+    },
+    "curtains-aliexpress-cotton-linen-curtain-look-902882": {
+     "step": "v-curtains-3",
+     "slot": "curtains",
+     "product": "curtains-aliexpress-cotton-linen-curtain-look-902882",
+     "card": "data/products/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.json",
+     "layer": "layers/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
+     "shadow": "shadows/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-curtains-3.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-curtains-3.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py)",
+     "alpha_px": null,
+     "bbox_px": [
+      341,
+      4,
+      565,
+      1174
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 406,
+      "median_residual_px": 0.546,
+      "unchanged_share": 0.7963
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.019,
+      "grain_ratio": 0.897
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "refit": null,
+     "qa": {
+      "verdict": "PASS",
+      "note": "beige, matches our still curtains-3"
+     },
+     "light": null,
+     "default": false
+    }
+   }
+  }
+ },
+ "curtains": {
+  "wheel": {
+   "slot": "curtains",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "order": [
+    "curtains-aliexpress-linen-blend-s-fold-180502",
+    "curtains-cj-japanese-linen-half-shade",
+    "curtains-aliexpress-cotton-linen-curtain-look-902882"
+   ],
+   "sets": {
+    "curtains-aliexpress-linen-blend-s-fold-180502": {
+     "step": "d-curtains3",
+     "slot": "curtains",
+     "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+     "card": "data/products/curtains/curtains-aliexpress-linen-blend-s-fold-180502.json",
+     "layer": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "shadow": "shadows/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/living-room/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-curtains3.json",
+     "source": "the frame's default row of this manifest (unchanged)",
+     "alpha_px": null,
+     "bbox_px": [
+      331,
+      4,
+      565,
+      1329
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 133,
+      "median_residual_px": 0.648,
+      "unchanged_share": 0.5237
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.911,
+      "grain_ratio": 1.08
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "refit": null,
+     "qa": {
+      "verdict": "PASS",
+      "note": "low: soft vertical ghost by the sill and the known notch at the nightstand corner, under the x2 threshold"
+     },
+     "light": null,
+     "default": true
+    },
+    "curtains-cj-japanese-linen-half-shade": {
+     "step": "v-curtains-2",
+     "slot": "curtains",
+     "product": "curtains-cj-japanese-linen-half-shade",
+     "card": "data/products/curtains/curtains-cj-japanese-linen-half-shade.json",
+     "layer": "layers/MB0/curtains/curtains-cj-japanese-linen-half-shade.png",
+     "shadow": "shadows/MB0/curtains/curtains-cj-japanese-linen-half-shade.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-curtains-2.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-curtains-2.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py)",
+     "alpha_px": null,
+     "bbox_px": [
+      364,
+      4,
+      562,
+      1174
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 326,
+      "median_residual_px": 0.547,
+      "unchanged_share": 0.5187
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.879,
+      "grain_ratio": 1.096
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "refit": null,
+     "qa": {
+      "verdict": "PASS"
+     },
+     "light": null,
+     "default": false
+    },
+    "curtains-aliexpress-cotton-linen-curtain-look-902882": {
+     "step": "v-curtains-3",
+     "slot": "curtains",
+     "product": "curtains-aliexpress-cotton-linen-curtain-look-902882",
+     "card": "data/products/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.json",
+     "layer": "layers/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
+     "shadow": "shadows/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-curtains-3.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-curtains-3.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py)",
+     "alpha_px": null,
+     "bbox_px": [
+      341,
+      4,
+      565,
+      1174
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 406,
+      "median_residual_px": 0.546,
+      "unchanged_share": 0.7963
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.019,
+      "grain_ratio": 0.897
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "refit": null,
+     "qa": {
+      "verdict": "PASS",
+      "note": "beige, matches our still curtains-3"
+     },
+     "light": null,
+     "default": false
+    }
+   }
+  }
+ },
+ "wheels_fb128": {
+  "date": "2026-12-19",
+  "brief": "status/fb128-nordic-wheels.json",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json); HD_PUBLIC=0 only (rule 7)",
+  "previous": null,
+  "how": "per slot: `<slot>.wheel` and `wheels.<slot>`; each option changes only its own slot region (RND2 0)",
+  "lights": "none published (the lamps wait for their fixes)",
+  "jobs": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-cfg.json",
+  "qa_sheet": "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-MB0.jpg",
+  "held": [
+   "d-bedding",
+   "d-bedwall",
+   "d-candles",
+   "d-cushions",
+   "d-magazine",
+   "d-pillowcases",
+   "d-right",
+   "d-throw",
+   "d-trinket",
+   "d-vase",
+   "v-bedding-3",
+   "v-bedding-4",
+   "v-candles-2",
+   "v-jar-r",
+   "v-pillowcases-2",
+   "v-sconces-2",
+   "v-throw-2",
+   "v-throw-5",
+   "v-trinket-3"
+  ],
+  "dropped": [
+   "v-smalls"
+  ],
+  "notes": []
+ }
+}

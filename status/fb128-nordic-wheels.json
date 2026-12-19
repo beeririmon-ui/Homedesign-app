@@ -9304,5 +9304,52 @@
    }
   },
   "how": "a*/b* offset -0.88 / +11.06 measured on MB0 and applied to both frames (room-wheel 7), weighted by the cushion's own hue (92-200 deg); L* kept (the room light); $0"
+ },
+ "published": {
+  "date": "2026-12-19",
+  "tool": "scripts/render/wheel_fb128_publish.py",
+  "status": "QA-passed; HD_PUBLIC=0 only (rule 7)",
+  "folder": "assets/renders/master/nordic/fb128-2026-12-19",
+  "manifests": {
+   "MB0": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB0.json",
+   "MB1": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB1.json"
+  },
+  "MB0": {
+   "curtains": [
+    "d-curtains3",
+    "v-curtains-2",
+    "v-curtains-3"
+   ]
+  },
+  "MB1": {
+   "curtains": [
+    "d-curtains3",
+    "v-curtains-2",
+    "v-curtains-3"
+   ],
+   "bedding": [
+    "d-bedding (default row only)"
+   ],
+   "pillowcases": [
+    "d-pillowcases-r",
+    "v-pillowcases-2r"
+   ],
+   "cushions": [
+    "d-cushions (default row only)"
+   ],
+   "throw": [
+    "d-throw",
+    "v-throw-2",
+    "v-throw-5"
+   ],
+   "nightstand-vase": [
+    "d-vase (default row only)"
+   ]
+  },
+  "H0": "nothing (no wheel passes)",
+  "lights": "none: no lamp is in the publishable list",
+  "repocheck": "recomposed from the repo files only (scratch/fb128/tools/repocheck128.py): MB0 3 combos, MB1 18 combos (curtains x pillowcases x throw), 0 px changed outside the union of the swapped regions",
+  "left_out": "MB1 d-rug and the dropped d-pillowcases / v-pillowcases-2 (QA G5); every failed or held layer",
+  "frontend": "the frames have no layer manifest (MOCK42): the manifest carries its default stack (`layers`, z = the FB128 cut order) and the wheels; wheel_manifest rows for MB0/MB1 are frontend-dev's, after the manager accepts this format"
  }
 }
