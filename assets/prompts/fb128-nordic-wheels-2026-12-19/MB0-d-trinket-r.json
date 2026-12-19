@@ -1,0 +1,182 @@
+{
+ "id": "FB128-MB0-d-trinket-r",
+ "step": "d-trinket-r",
+ "frame": "MB0",
+ "room": "master",
+ "style": "nordic",
+ "kind": "default",
+ "slot": "trinket-dish",
+ "product": "trinket-dish-cj-organic-ceramic-tray-black",
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "crop_px": [
+  240,
+  640,
+  1200,
+  1180
+ ],
+ "image1": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-trinket-r/crop.png",
+ "image1_sha256": "2745c90d968c44c08c79bf46f013ec03751043da0a418fcc54d3ab5573f9c1e2",
+ "refs": [
+  {
+   "path": "/home/user/homedesign-app/assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2.webp",
+   "src": "fb122-post-fade-2026-12-19",
+   "card_id": "trinket-dish-cj-organic-ceramic-tray-black",
+   "sha256": "4a8e5103b87dd23f6dc49c0877cfff482086cc257fce1e8d814d768236fa8e48"
+  }
+ ],
+ "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY one small sand-coloured organic ceramic tray, the product in image 2: a hand-formed oval stoneware tray 16 x 11 cm and 4 cm high, sand beige with fine dark speckles, a soft wavy raised rim and a matte glaze, exactly its colour, shape and texture as in image 2 (not black, not white, not glossy). It lies flat on the top of the LEFT nightstand, just in front of the white vase, its long side parallel to the nightstand front, about four fifths of the vase's width. Lit by the room's soft daylight, with a soft contact shadow on the nightstand top. Everything else in image 1 stays exactly the same: the vase, the nightstand, the wall, the bed and the bedding, the camera, the framing and the exposure. No text, no logo, no extra objects.",
+ "usd": 0.1026,
+ "ledger": "status/render-ledger.json",
+ "register": {
+  "method": "sift-affine",
+  "inliers": 518,
+  "median_residual_px": 0.318,
+  "unchanged_share": 0.9062,
+  "affine": [
+   [
+    1.00018,
+    -0.00036,
+    0.10495
+   ],
+   [
+    -0.0,
+    0.99278,
+    1.87408
+   ]
+  ]
+ },
+ "cut": {
+  "alpha_px": 5702,
+  "alpha_255_px": 3570,
+  "shadow_px": 2580,
+  "bbox_px": [
+   580,
+   968,
+   732,
+   1013
+  ],
+  "shadow_min": 0.922,
+  "opts": {
+   "t_hi": 9.0,
+   "t_lo": 4.5,
+   "close": 7,
+   "open": 3,
+   "min_area": 400,
+   "feather": 1.2,
+   "influence": 15,
+   "shadow_floor": 0.35,
+   "keep_largest": 1,
+   "shade_ab": 3.5
+  },
+  "recon_vs_edit_pct_gt8_in_zone": 9.84
+ },
+ "finish": {
+  "step": "d-trinket-r",
+  "refit": {
+   "scale": 0.73,
+   "anchor": "bottom",
+   "pieces": [
+    {
+     "anchor_px": [
+      646.4,
+      1009.0
+     ],
+     "px": 5118
+    }
+   ],
+   "why": "card width 16 cm = 97 px at the contact (size2 back-projection); drawn 133 px (1.37x)"
+  },
+  "recolour_ab": null,
+  "drop_dark": null,
+  "keep_hue": null,
+  "before": {
+   "sharp": 0.991,
+   "grain": 2.058,
+   "p05": 4.698,
+   "plate_p05": 29.749
+  },
+  "black_toe": {
+   "rule": "L* < 48.9 mapped to 28.9 + L*/48.9 x 20.0 (the plate p0.5 - 0.8)",
+   "px": 1751
+  },
+  "sharp": [
+   {
+    "before": 1.115,
+    "after": 1.033,
+    "how": "premultiplied blur sigma 0.44"
+   }
+  ],
+  "grain": [
+   {
+    "before": 0.734,
+    "after": 0.917,
+    "how": "grain field seed 1541, 0.87 (8-bit) x midtone weight"
+   }
+  ],
+  "core_mean_dE76": 4.93,
+  "alpha_px_before": 2933,
+  "alpha_px_after": 3106,
+  "after": {
+   "sharp": 1.043,
+   "grain": 0.917,
+   "p05": 30.944
+  }
+ },
+ "postcut": {
+  "step": "d-trinket-r",
+  "src": "",
+  "ops": [
+   {
+    "op": "keep_hue",
+    "args": {
+     "hue_from": 55,
+     "hue_to": 100,
+     "chroma_min": 9,
+     "close": 7,
+     "open": 2,
+     "grow": 2,
+     "hull": true
+    },
+    "px": 5509
+   },
+   {
+    "op": "minus",
+    "args": [
+     [
+      713,
+      955,
+      800,
+      1024
+     ]
+    ]
+   },
+   {
+    "op": "keep_largest",
+    "args": {
+     "n": 1
+    }
+   },
+   {
+    "op": "shadow_ring",
+    "args": 14
+   }
+  ],
+  "alpha_px_before": 5702,
+  "alpha_px_after": 5295
+ },
+ "retake_of": "d-trinket",
+ "refit": {
+  "scale": 0.73,
+  "anchor": "bottom",
+  "why": "card width 16 cm = 97 px at the contact (size2 back-projection); drawn 133 px (1.37x)"
+ },
+ "sku": "CJYD314160101AZ",
+ "option": {
+  "color": "sand-color"
+ },
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the reference and the settings are kept",
+ "references_policy": "image 2 is our QA-passed studio still only; no SKU photo was sent",
+ "round": "FB128 round 3 (one retake per id, studio-stills 7)"
+}

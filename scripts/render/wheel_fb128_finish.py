@@ -34,6 +34,8 @@ import pasted_test as PT  # noqa: E402
 
 BAND_SHARP = [0.90, 1.10]   # per step (cfg 'band_sharp'): the full-stack test samples its own points; a narrower band leaves margin
 BAND_GRAIN = (0.88, 1.15)
+NO_TOE = [False]   # per step (cfg 'true_black'): G3 (FB128 round 3) a black product or trim keeps a true black; the toe goes to its shadow only
+NO_EDGE = [False]   # per step (cfg 'no_edge_fix'): the product's own light inner rim reads as carried background (FB128 round 3, the sand tray)
 MAX_BLUR = [3.0]   # per step (cfg 'max_blur'): a softer cap where the eye prefers a crisp product to the SHARP bound
 
 
@@ -369,7 +371,7 @@ def edge_shadow_fix(ctx, out, S, rec):
     seb = PT.seb
     below = np.clip(ctx['below'] + 0.5, 0, 255).astype(np.uint8)
     L = out.copy()
-    er = [r for r in seb.edge_check(L, below) if seb.visible('EDGE', r) == 'x1-x2']
+    er = [] if NO_EDGE[0] else [r for r in seb.edge_check(L, below) if seb.visible('EDGE', r) == 'x1-x2']
     if er:
         a = L[..., 3].astype(np.float32) / 255.0
         inside = a >= 0.5
@@ -424,6 +426,8 @@ def finish_step(c, sid):
         shutil.copy(os.path.join(d, 'layer.png'), os.path.join(d, 'layer.cut.png'))
         shutil.copy(os.path.join(d, 'shadow.png'), os.path.join(d, 'shadow.cut.png'))
     MAX_BLUR[0] = float(st.get('max_blur', 3.0))
+    NO_EDGE[0] = bool(st.get('no_edge_fix'))
+    NO_TOE[0] = bool(st.get('true_black'))
     BAND_SHARP[:] = st.get('band_sharp', [0.90, 1.10])
     lp, cp = os.path.join(d, 'layer.png'), os.path.join(d, 'layer.cut.png')
     if not os.path.exists(cp):
@@ -500,7 +504,7 @@ def finish_step(c, sid):
     m0 = measure(ctx, L0, S)
     rec = dict(step=sid, refit=refit_rec, recolour_ab=recol_rec, drop_dark=st.get('_drop_dark'), keep_hue=st.get('_keep_hue'), before=dict(sharp=m0.get('sharp'), grain=m0.get('grain'), p05=m0.get('p05'), plate_p05=ctx['bp']))
     L = L0
-    if m0.get('p05') is not None and m0['p05'] < ctx['bp'] - 1.5:
+    if not NO_TOE[0] and m0.get('p05') is not None and m0['p05'] < ctx['bp'] - 1.5:
         b = ctx['bp'] - 0.8
         t = b + 20.0
         L, n = toe(L, b, t)
@@ -512,7 +516,7 @@ def finish_step(c, sid):
         L, _ = fix_sharp(ctx, L, S, allow, rec, allow_blur)
         L, _ = fix_grain(ctx, L, S, rec)
         m = measure(ctx, L, S)
-    if m.get('p05') is not None and m['p05'] < ctx['bp'] - 1.5:     # the sharpen can dip the black again
+    if not NO_TOE[0] and m.get('p05') is not None and m['p05'] < ctx['bp'] - 1.5:     # the sharpen can dip the black again
         b = ctx['bp'] - 0.8
         L, n = toe(L, b, b + 20.0)
         m = measure(ctx, L, S)
@@ -548,9 +552,9 @@ def finish_step(c, sid):
         cv2.imwrite(lp, cv2.cvtColor(out, cv2.COLOR_RGBA2BGRA))
     # the last settle: the edge choke and the lamp can move BLACK and GRAIN again
     m = measure(ctx, out.astype(np.float32), S)
-    if (m.get('p05') is not None and m['p05'] < ctx['bp'] - 1.5) or not inband(m.get('grain'), BAND_GRAIN):
+    if (not NO_TOE[0] and m.get('p05') is not None and m['p05'] < ctx['bp'] - 1.5) or not inband(m.get('grain'), BAND_GRAIN):
         Lr = out.astype(np.float32)
-        if m.get('p05') is not None and m['p05'] < ctx['bp'] - 1.5:
+        if not NO_TOE[0] and m.get('p05') is not None and m['p05'] < ctx['bp'] - 1.5:
             b = ctx['bp'] - 0.8
             Lr, n = toe(Lr, b, b + 20.0)
             rec['black_toe_final'] = n

@@ -1,0 +1,235 @@
+{
+ "id": "FB128-MB0-d-bedwall-r",
+ "step": "d-bedwall-r",
+ "frame": "MB0",
+ "room": "master",
+ "style": "nordic",
+ "kind": "default",
+ "slot": "bedside-sconces",
+ "product": "bedside-sconces-cj-linen-half-drum-black-trim",
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "crop_px": [
+  440,
+  380,
+  2280,
+  1415
+ ],
+ "image1": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-bedwall-r/crop.png",
+ "image1_sha256": "6d0fd78d81a3087ebb8e8159ae5450afbe2b9a198d6d2aec45a08de7d8596082",
+ "refs": [
+  {
+   "path": "/home/user/homedesign-app/assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-bedside-sconces-1.webp",
+   "src": "fb123-post-2026-12-19",
+   "card_id": "bedside-sconces-cj-linen-half-drum-black-trim",
+   "sha256": "33567a3d55bcffb7bd105dfb0c9fc17d4541605633d9424d42dc983733861d66"
+  }
+ ],
+ "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY two wall sconces, one on the wall above each nightstand, each the product in image 2: a flush half-drum wall sconce, a half cylinder of slubby oat linen 25 cm wide and 21 cm tall, its flat back fixed directly and flat against the wall, with NO arm, NO stem, NO rod and NO base under it, thin black piping along its top and bottom edges and along both vertical edges, exactly its shape, linen and piping as in image 2. Each sconce is centred over its nightstand, at the same places and heights as the two lamp shades now in the picture would be if they were flush on the wall: their centres just above the wainscot's top rail. Each sconce is 25 cm wide, about one seventh of the headboard's width, and a little wider than it is tall. Both are switched on: a soft warm glow inside the linen only. The soft daylight on the wall stays exactly as it is; no new pool of light on the wall and no hard shadows. Everything else in image 1 stays exactly the same: the walls, the wainscot and its rail, the headboard, the bed, the bedding, the pillows, the nightstands, the curtain, the camera, the framing and the exposure. No text, no logo, no extra objects.",
+ "usd": 0.1026,
+ "ledger": "status/render-ledger.json",
+ "register": {
+  "method": "sift-affine",
+  "inliers": 475,
+  "median_residual_px": 0.618,
+  "unchanged_share": 0.6946,
+  "affine": [
+   [
+    1.00005,
+    -9e-05,
+    0.02083
+   ],
+   [
+    0.00016,
+    0.99216,
+    3.93918
+   ]
+  ]
+ },
+ "cut": {
+  "alpha_px": 32386,
+  "alpha_255_px": 29030,
+  "shadow_px": 9841,
+  "bbox_px": [
+   638,
+   482,
+   2082,
+   600
+  ],
+  "sconce_place": [
+   {
+    "name": "left",
+    "drawn_bbox": [
+     643,
+     644,
+     815,
+     793
+    ],
+    "drawn_w": 173,
+    "drawn_h": 150,
+    "scale": 0.798,
+    "source": "left",
+    "centre_from": [
+     729.0,
+     718.5
+    ],
+    "centre_to": [
+     706,
+     541
+    ],
+    "target_w": 138,
+    "target_h": 119.7,
+    "why": "card 25 cm = 138 px (5.53 px/cm, size2); hung at the clay sconce centre (the edit drew it 177 px low, just over the nightstand)"
+   },
+   {
+    "name": "right",
+    "drawn_bbox": [
+     1917,
+     644,
+     2091,
+     793
+    ],
+    "drawn_w": 175,
+    "drawn_h": 150,
+    "scale": 0.789,
+    "source": "right",
+    "centre_from": [
+     2004.0,
+     718.5
+    ],
+    "centre_to": [
+     2014,
+     541
+    ],
+    "target_w": 138,
+    "target_h": 118.3,
+    "why": "card 25 cm = 138 px; hung at the clay sconce centre"
+   }
+  ]
+ },
+ "finish": {
+  "step": "d-bedwall-r",
+  "refit": null,
+  "recolour_ab": null,
+  "drop_dark": null,
+  "keep_hue": null,
+  "before": {
+   "sharp": 1.103,
+   "grain": 1.415,
+   "p05": 9.089,
+   "plate_p05": 29.724
+  },
+  "grain": [
+   {
+    "before": 1.415,
+    "after": 0.921,
+    "how": "0.5 x (the layer) + 0.5 x (a flat-interior gaussian sigma 0.7)"
+   },
+   {
+    "before": 0.695,
+    "after": 0.963,
+    "how": "grain field seed 1541, 1.78 (8-bit) x midtone weight"
+   },
+   {
+    "before": 0.285,
+    "after": 1.048,
+    "how": "grain field seed 1541, 3.28 (8-bit) x midtone weight"
+   }
+  ],
+  "lamp": {
+   "kind": "sconce",
+   "shade_px": 28264,
+   "screen_A": 0.35,
+   "colour": [
+    1.0,
+    0.8,
+    0.55
+   ],
+   "shade_top_quarter_L": 93.2,
+   "light": "light.png (RGB screen x 255; publish as light/<product>.png)",
+   "strength": 0.22,
+   "pieces": [
+    {
+     "centre": [
+      711.5,
+      540.5
+     ],
+     "radius_px": 62.5
+    },
+    {
+     "centre": [
+      2014.0,
+      541.0
+     ],
+     "radius_px": 68.0
+    }
+   ],
+   "lamp_check": {
+    "shade_L": 93.1,
+    "H": 37.5,
+    "S": 21.7,
+    "light_layer_mean": 9.02,
+    "verdict": "looks lit, outside G1.10's H/S"
+   }
+  },
+  "sharp": [
+   {
+    "before": 1.322,
+    "after": 1.085,
+    "how": "premultiplied blur sigma 1.00"
+   }
+  ],
+  "core_mean_dE76": 7.66,
+  "alpha_px_before": 32386,
+  "alpha_px_after": 32386,
+  "after": {
+   "sharp": 1.147,
+   "grain": 1.048,
+   "p05": 45.41
+  }
+ },
+ "retake_of": "d-bedwall",
+ "refit": null,
+ "sku": null,
+ "option": null,
+ "sconce_place": {
+  "items": [
+   {
+    "name": "left",
+    "search": [
+     600,
+     600,
+     880,
+     830
+    ],
+    "min_w": 60,
+    "target_w": 138,
+    "to": [
+     706,
+     541
+    ],
+    "why": "card 25 cm = 138 px (5.53 px/cm, size2); hung at the clay sconce centre (the edit drew it 177 px low, just over the nightstand)"
+   },
+   {
+    "name": "right",
+    "search": [
+     1900,
+     600,
+     2170,
+     830
+    ],
+    "min_w": 60,
+    "target_w": 138,
+    "to": [
+     2014,
+     541
+    ],
+    "why": "card 25 cm = 138 px; hung at the clay sconce centre"
+   }
+  ]
+ },
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the reference and the settings are kept",
+ "references_policy": "image 2 is our QA-passed studio still only; no SKU photo was sent",
+ "round": "FB128 round 3 (one retake per id, studio-stills 7)"
+}

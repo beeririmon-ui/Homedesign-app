@@ -303,7 +303,59 @@
    "lamp": {
     "kind": "sconce",
     "strength": 0.22
-   }
+   },
+   "dropped": "replaced by the retake d-bedwall-r (FB128 round 3: the card's flush half-drum shape and size, QA d-bedwall)"
+  },
+  "d-bedwall-r": {
+   "kind": "default",
+   "slot": "bedside-sconces",
+   "product": "bedside-sconces-cj-linen-half-drum-black-trim",
+   "retake_of": "d-bedwall",
+   "crop": [
+    440,
+    380,
+    2280,
+    1415
+   ],
+   "refs": [
+    "R-nordic-master-studio-still-bedside-sconces-1"
+   ],
+   "zone": {
+    "labels": [
+     [
+      "bedside-sconces",
+      70
+     ]
+    ],
+    "boxes": [
+     [
+      560,
+      420,
+      860,
+      690
+     ],
+     [
+      1880,
+      420,
+      2180,
+      690
+     ]
+    ]
+   },
+   "lamp": {
+    "kind": "sconce",
+    "strength": 0.22
+   },
+   "cut": {
+    "keep_largest": 2
+   },
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY two wall sconces, one on the wall above each nightstand, each the product in image 2: a flush half-drum wall sconce, a half cylinder of slubby oat linen 25 cm wide and 21 cm tall, its flat back fixed directly and flat against the wall, with NO arm, NO stem, NO rod and NO base under it, thin black piping along its top and bottom edges and along both vertical edges, exactly its shape, linen and piping as in image 2. Each sconce is centred over its nightstand, at the same places and heights as the two lamp shades now in the picture would be if they were flush on the wall: their centres just above the wainscot's top rail. Each sconce is 25 cm wide, about one seventh of the headboard's width, and a little wider than it is tall. Both are switched on: a soft warm glow inside the linen only. The soft daylight on the wall stays exactly as it is; no new pool of light on the wall and no hard shadows. Everything else in image 1 stays exactly the same: the walls, the wainscot and its rail, the headboard, the bed, the bedding, the pillows, the nightstands, the curtain, the camera, the framing and the exposure. No text, no logo, no extra objects.",
+   "true_black": true,
+   "max_blur": 1.2,
+   "band_sharp": [
+    0.9,
+    1.1
+   ]
   },
   "d-vase": {
    "kind": "default",
@@ -366,7 +418,82 @@
     "scale": 0.71,
     "anchor": "bottom",
     "why": "card width 16 cm; drawn 1.41-1.47x (size/size2.json)"
-   }
+   },
+   "dropped": "replaced by the retake d-trinket-r (FB128 round 3: the Sand SKU CJYD314160101AZ, QA G2)"
+  },
+  "d-trinket-r": {
+   "kind": "default",
+   "slot": "trinket-dish",
+   "product": "trinket-dish-cj-organic-ceramic-tray-black",
+   "option": {
+    "color": "sand-color"
+   },
+   "sku": "CJYD314160101AZ",
+   "retake_of": "d-trinket",
+   "crop": [
+    240,
+    640,
+    1200,
+    1180
+   ],
+   "refs": [
+    "R-nordic-master-studio-still-trinket-dish-2"
+   ],
+   "zone": {
+    "boxes": [
+     [
+      566,
+      955,
+      792,
+      1024
+     ]
+    ]
+   },
+   "cut": {
+    "influence": 15,
+    "keep_largest": 1
+   },
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY one small sand-coloured organic ceramic tray, the product in image 2: a hand-formed oval stoneware tray 16 x 11 cm and 4 cm high, sand beige with fine dark speckles, a soft wavy raised rim and a matte glaze, exactly its colour, shape and texture as in image 2 (not black, not white, not glossy). It lies flat on the top of the LEFT nightstand, just in front of the white vase, its long side parallel to the nightstand front, about four fifths of the vase's width. Lit by the room's soft daylight, with a soft contact shadow on the nightstand top. Everything else in image 1 stays exactly the same: the vase, the nightstand, the wall, the bed and the bedding, the camera, the framing and the exposure. No text, no logo, no extra objects.",
+   "refit": {
+    "scale": 0.73,
+    "anchor": "bottom",
+    "why": "card width 16 cm = 97 px at the contact (size2 back-projection); drawn 133 px (1.37x)"
+   },
+   "postcut": [
+    [
+     "keep_hue",
+     {
+      "hue_from": 55,
+      "hue_to": 100,
+      "chroma_min": 9,
+      "close": 7,
+      "open": 2,
+      "grow": 2,
+      "hull": true
+     }
+    ],
+    [
+     "minus",
+     [
+      [
+       713,
+       955,
+       800,
+       1024
+      ]
+     ]
+    ],
+    [
+     "keep_largest",
+     {
+      "n": 1
+     }
+    ],
+    [
+     "shadow_ring",
+     14
+    ]
+   ]
   },
   "d-candles": {
    "kind": "default",
@@ -931,7 +1058,9 @@
    "band_sharp": [
     0.96,
     1.08
-   ]
+   ],
+   "true_black": true,
+   "true_black_why": "G3 (FB128 round 3, the manager under the fidelity rule): the card is black; the BLACK toe goes to its shadow and contact only"
   }
  }
 }
