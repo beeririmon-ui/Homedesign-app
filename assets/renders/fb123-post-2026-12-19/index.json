@@ -1,0 +1,6842 @@
+{
+ "id": "fb123-post-2026-12-19",
+ "date": "2026-12-19",
+ "raw_edge_max": 1.0,
+ "note": "MOCK40: (1) the FB123 stills QA passed (qa/qa-fb123-stills-2026-12-19.json; the raws stay in the session scratch, their sha256 here), and boho-hall/basket-3 (QA borderline colour) with a colourfix2 toward the card dominant #B5A68C (colour_fix, exposure-matched dE00 after the fade); (2) the stills on the site whose matte tore and the two Mediterranean kitchen bench pads, re-posted from their raws with a code-mask recipe (tools/recipes.py). Post: studio.from_raw with the MOCK39 border fade (fill 0.72, or 0.68 for a still whose corners or shadow left the circle: spec 2.1 runs 0.68-0.76); gate: check2.py spec 2.1 as MOCK39 (backdrop 92/1/7 +-1, halo up/left dL p99 <= 1.0 (1.5 a lamp), product r <= 0.46, shadow r <= 0.48, fill 0.68-0.76, centre +-2%, raw_edge dL <= 1.0), then the eye at x1-x2 (tools/eye.json). 512 WebP, LANCZOS, q90, method 6. Read by site/tools/make-stills.ts: \"remask\" records override the MOCK39 fade index by QA id; \"fb123\" records are a new source keyed by QA id.",
+ "counts": {
+  "new": 59,
+  "out": 25,
+  "remade": 7,
+  "kept": 1,
+  "off": 7,
+  "ids": 99,
+  "webp": 66
+ },
+ "items": {
+  "R-boho-bath-studio-still-shower-stool-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -2.81,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.14,
+      "dL_p99": -1.05
+     },
+     "down": {
+      "dL_p50": -2.89,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.377,
+    "shadow_rmax_p999": 0.419,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.16,
+     "n": 1012
+    },
+    "backdrop_edge": {
+     "grad_max": 1.22,
+     "grad_p9999": 0.64,
+     "px_over_1": 23
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 18,
+    "px_changed_over_1L": 4024,
+    "max_dL": 7.4
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "shower-stool-ikea-skogsta-acacia-round-28x45",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-boho-bath-studio-still-shower-stool-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "5a51c695b385e3ee109f2455649a5090ade442befadd0416d90023e8675f3802",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-boho-bath-studio-still-shower-stool-1.webp",
+   "ok": true
+  },
+  "R-boho-hall-studio-still-basket-3": {
+   "set": "fb123",
+   "why": "eye x1-x2: QA borderline is colour and detail (the side loops are not the SKU's tall upright loops; QA: the handles can't be fixed): a colour fix does not make it faithful to the product (coordinator, MOCK40 correction)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -5.62,
+      "dL_p99": -0.7
+     },
+     "right": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -1.83,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.444,
+    "shadow_rmax_p999": 0.465,
+    "fill": 0.68,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.23,
+     "dL_p99": 0.17,
+     "n": 1911
+    },
+    "backdrop_edge": {
+     "grad_max": 0.91,
+     "grad_p9999": 0.8,
+     "px_over_1": 0
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 279,
+    "px_changed_over_1L": 10031,
+    "max_dL": 8.11
+   },
+   "recipe": null,
+   "fill": 0.68,
+   "first": {
+    "fill": 0.72,
+    "why": "product r 0.471; shadow r 0.493"
+   },
+   "card_id": "basket-cj-jute-cotton-rope-cylinder-30-hall",
+   "qa": "borderline",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-boho-hall-studio-still-basket-3.png",
+   "sku": null,
+   "option": {
+    "color": "jute"
+   },
+   "raw_sha256": "a9e3f49d752865514ea882f72c27b84c5ed1383a16be4177a9bbe0e6db8c69df",
+   "colour_fix": {
+    "tool": "assets/renders/tools/wheel/colourfix2.py",
+    "fix": "L* x 1.001 (main L* 63.8 -> 63.8), a* +10.3 -> 1.1, b* +26.7 -> 14.7 (shift)",
+    "target": "card dominant_hex #B5A68C",
+    "sku_photo": "none: the card hex #B5A68C (check2 sel hex:)",
+    "de00_before": 9.66,
+    "de00_after": 0.16,
+    "de00_raw_after": 4.07,
+    "history": [
+     {
+      "step": 0,
+      "render": [
+       63.8,
+       10.3,
+       26.7
+      ],
+      "target_hex": "#B5A68C",
+      "de00": 10.15,
+      "de00_exp": 9.66
+     },
+     {
+      "step": 1,
+      "target": [
+       63.8,
+       1.1,
+       14.7
+      ],
+      "render": [
+       63.7,
+       1.2,
+       14.6
+      ],
+      "de00": 4.07,
+      "de00_exp": 0.15
+     }
+    ],
+    "measure": "check2.py exposure-matched dE00 vs the card hex, after the border fade"
+   },
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-boho-hall-studio-still-ceiling-light-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.0
+     },
+     "right": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "down": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     }
+    },
+    "product_rmax": 0.413,
+    "shadow_rmax_p999": 0.437,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.19,
+     "dL_p99": 0.14,
+     "n": 2935
+    },
+    "backdrop_edge": {
+     "grad_max": 1.3,
+     "grad_p9999": 0.56,
+     "px_over_1": 2
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 151,
+    "px_changed_over_1L": 6526,
+    "max_dL": 5.08
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "ceiling-lights-aliexpress-retro-led-bamboo-woven-086617",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-boho-hall-studio-still-ceiling-light-1.png",
+   "sku": null,
+   "option": {
+    "unit": "one unit"
+   },
+   "raw_sha256": "937d07c46a5c518f3926724bc9cff78b9c8ca1f31fe921fad9c876550bc14c8a",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-boho-hall-studio-still-ceiling-light-1.webp",
+   "ok": true
+  },
+  "R-boho-hall-studio-still-console-vessel-1": {
+   "set": "fb123",
+   "why": "eye x1-x2: torn matte at x1: a loose sliver of the raw backdrop (its sweep edge) stands beside the vessel as product; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -3.51,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.55
+     },
+     "right": {
+      "dL_p50": -2.19,
+      "dL_p99": 0.68
+     },
+     "down": {
+      "dL_p50": -3.51,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.413,
+    "shadow_rmax_p999": 0.408,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.26,
+     "dL_p99": 0.15,
+     "n": 2362
+    },
+    "backdrop_edge": {
+     "grad_max": 1.6,
+     "grad_p9999": 0.92,
+     "px_over_1": 20
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 659,
+    "px_changed_over_1L": 49004,
+    "max_dL": 45.05
+   },
+   "recipe": null,
+   "fill": 0.72,
+   "card_id": "nightstand-vase-cj-wabi-stoneware-flared-23",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-boho-hall-studio-still-console-vessel-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "ed15dbd4066f93cc5fa79870aa75295c00f30cb6e61f2d2963dc7efb8860fe7e",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-boho-hall-studio-still-gallery-stool-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     },
+     "right": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "down": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.392,
+    "shadow_rmax_p999": 0.416,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.19,
+     "dL_p99": 0.17,
+     "n": 1012
+    },
+    "backdrop_edge": {
+     "grad_max": 2.6,
+     "grad_p9999": 1.04,
+     "px_over_1": 97
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 218,
+    "px_changed_over_1L": 5509,
+    "max_dL": 8.93
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "gallery-stool-cj-cane-seat-round-stool-32x45",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-boho-hall-studio-still-gallery-stool-1.png",
+   "sku": null,
+   "option": {
+    "color": "Walnut Color"
+   },
+   "raw_sha256": "a2cc7794b8ebc313f61a11f6d2e0b8b573dd543302182c7e7666f4ea01c06ae9",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-boho-hall-studio-still-gallery-stool-1.webp",
+   "ok": true
+  },
+  "R-boho-hall-studio-still-hanging-planter-1": {
+   "set": "fb123",
+   "why": "product r 0.478; raw edge dL 4.4",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.84,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.478,
+    "shadow_rmax_p999": 0.48,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 4.4,
+     "dL_p99": 0.21,
+     "n": 3115
+    },
+    "backdrop_edge": {
+     "grad_max": 1.11,
+     "grad_p9999": 1.01,
+     "px_over_1": 104
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 1362,
+    "px_changed_over_1L": 38114,
+    "max_dL": 36.24
+   },
+   "recipe": null,
+   "fill": 0.72,
+   "card_id": "hanging-planter-aliexpress-leather-sling-planter-pair-brown-580237",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-boho-hall-studio-still-hanging-planter-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "f0e69604ef30080269db0bdf82f5f29864c58e559e4fa36ad554ebfd7556c334",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-boho-hall-studio-still-wall-hooks-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.32
+     },
+     "left": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     },
+     "right": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "down": {
+      "dL_p50": -2.44,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.381,
+    "shadow_rmax_p999": 0.402,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.21,
+     "dL_p99": 0.15,
+     "n": 3394
+    },
+    "backdrop_edge": {
+     "grad_max": 6.38,
+     "grad_p9999": 0.96,
+     "px_over_1": 33
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 794,
+    "px_changed_over_1L": 34271,
+    "max_dL": 13.71
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "wall-hooks-cj-walnut-block-peg-set-of-4",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-boho-hall-studio-still-wall-hooks-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "b0fb3fbbd972a3cac635bb1d848ee5648976bf04fc34b087aa41289fc3feb23c",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-boho-hall-studio-still-wall-hooks-1.webp",
+   "ok": true
+  },
+  "R-boho-kitchen-studio-still-kitchen-sconce-1": {
+   "set": "remask",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -6.67,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.408,
+    "shadow_rmax_p999": 0.448,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.18,
+     "dL_p99": 0.15,
+     "n": 3592
+    },
+    "backdrop_edge": {
+     "grad_max": 0.7,
+     "grad_p9999": 0.56,
+     "px_over_1": 0
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 6,
+    "px_changed_over_1L": 18918,
+    "max_dL": 8.17
+   },
+   "recipe": "texclip+rim",
+   "fill": 0.72,
+   "rim_clamp": {
+    "band_px": 6,
+    "px": 50
+   },
+   "card_id": "kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-boho-kitchen-studio-still-kitchen-sconce-1.png",
+   "raw_sha256": "316ed7fd55547462d12a4c970457b3d836100635026044acc7f72ea64df0b67c",
+   "before": {
+    "set": "mock38",
+    "decision": "faded",
+    "webp": "R-boho-kitchen-studio-still-kitchen-sconce-1.webp"
+   },
+   "qa": "pass",
+   "decision": "remade",
+   "use": "fade",
+   "webp": "R-boho-kitchen-studio-still-kitchen-sconce-1.webp",
+   "ok": true
+  },
+  "R-boho-kitchen-studio-still-tableware-set-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.48,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.362,
+    "shadow_rmax_p999": 0.366,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.22,
+     "dL_p99": 0.16,
+     "n": 3354
+    },
+    "backdrop_edge": {
+     "grad_max": 2.23,
+     "grad_p9999": 1.27,
+     "px_over_1": 248
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 594,
+    "px_changed_over_1L": 32997,
+    "max_dL": 16.0
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "tableware-set-cj-swirl-coarse-pottery-set-23",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-boho-kitchen-studio-still-tableware-set-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "61d0bab47baea725af6f6b4aeeb15846420a83ee65e8ad32cc018d744a17fc2f",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-boho-kitchen-studio-still-tableware-set-1.webp",
+   "ok": true
+  },
+  "R-boho-living-room-studio-still-planter-2": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.16,
+      "dL_p99": -0.7
+     },
+     "down": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.436,
+    "shadow_rmax_p999": 0.48,
+    "fill": 0.68,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.21,
+     "dL_p99": 0.16,
+     "n": 3836
+    },
+    "backdrop_edge": {
+     "grad_max": 0.97,
+     "grad_p9999": 0.8,
+     "px_over_1": 0
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 336,
+    "px_changed_over_1L": 8446,
+    "max_dL": 8.72
+   },
+   "recipe": null,
+   "fill": 0.68,
+   "first": {
+    "fill": 0.72,
+    "why": "product r 0.462; shadow r 0.506"
+   },
+   "card_id": "floor-planter-aliexpress-seagrass-straight-planter-basket-30",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-boho-living-room-studio-still-planter-2.png",
+   "sku": null,
+   "option": {
+    "size": "41x42"
+   },
+   "raw_sha256": "8d06ddfbacdf02d3237f40c22c2466047707a84bbbf0c5b989e9754653d0d6b3",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-boho-living-room-studio-still-planter-2.webp",
+   "ok": true
+  },
+  "R-boho-living-room-studio-still-wall-decor-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.73,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.449,
+    "shadow_rmax_p999": 0.456,
+    "fill": 0.68,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.18,
+     "dL_p99": 0.15,
+     "n": 2591
+    },
+    "backdrop_edge": {
+     "grad_max": 1.15,
+     "grad_p9999": 1.03,
+     "px_over_1": 116
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 920,
+    "px_changed_over_1L": 25086,
+    "max_dL": 13.1
+   },
+   "recipe": null,
+   "fill": 0.68,
+   "first": {
+    "fill": 0.72,
+    "why": "product r 0.476; shadow r 0.483"
+   },
+   "card_id": "wall-decor-cj-water-hyacinth-round-38",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-boho-living-room-studio-still-wall-decor-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "bd1739c92a83bf3f80fdb379852eee71d016da305afb38db8664646ca6aec157",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-boho-living-room-studio-still-wall-decor-1.webp",
+   "ok": true
+  },
+  "R-boho-living-room-studio-still-wall-decor-2": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -3.86,
+      "dL_p99": -0.7
+     },
+     "right": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -4.19,
+      "dL_p99": -0.35
+     }
+    },
+    "product_rmax": 0.402,
+    "shadow_rmax_p999": 0.45,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.16,
+     "dL_p99": 0.14,
+     "n": 1012
+    },
+    "backdrop_edge": {
+     "grad_max": 1.6,
+     "grad_p9999": 0.94,
+     "px_over_1": 24
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 582,
+    "px_changed_over_1L": 4801,
+    "max_dL": 6.15
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "wall-decor-cj-corn-husk-round-38",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-boho-living-room-studio-still-wall-decor-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "d1771d63ab36c4d78a376ef1148de323d5d13638a1ab59227bc32d526984f1d1",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-boho-living-room-studio-still-wall-decor-2.webp",
+   "ok": true
+  },
+  "R-boho-master-studio-still-framed-art-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -5.36,
+      "dL_p99": -1.4
+     },
+     "down": {
+      "dL_p50": -4.3,
+      "dL_p99": -0.7
+     }
+    },
+    "product_rmax": 0.364,
+    "shadow_rmax_p999": 0.406,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.18,
+     "dL_p99": 0.14,
+     "n": 2885
+    },
+    "backdrop_edge": {
+     "grad_max": 1.79,
+     "grad_p9999": 1.04,
+     "px_over_1": 125
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 891,
+    "px_changed_over_1L": 12201,
+    "max_dL": 8.4
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "wall-decor-aliexpress-woven-seagrass-leaf-662874",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-boho-master-studio-still-framed-art-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "0a3411b97f29e5a4d13e3634f6b33dc6ae01376fac459701fa08bf0016fabcee",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-boho-master-studio-still-framed-art-1.webp",
+   "ok": true
+  },
+  "R-japandi-bath-studio-still-wall-sconce-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.37,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -7.03,
+      "dL_p99": -2.08
+     },
+     "right": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -7.82,
+      "dL_p99": -2.11
+     }
+    },
+    "product_rmax": 0.415,
+    "shadow_rmax_p999": 0.468,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": false,
+     "dL_max": 0.0,
+     "dL_p99": 0.0,
+     "n": 0
+    },
+    "backdrop_edge": {
+     "grad_max": 1.29,
+     "grad_p9999": 1.11,
+     "px_over_1": 413
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": false,
+    "seam_px": 1306,
+    "px_changed_over_1L": 7705,
+    "max_dL": 8.95
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "vanity-sconces-aliexpress-ip65-updown-white-175",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-bath-studio-still-wall-sconce-1.png",
+   "sku": null,
+   "option": {
+    "sku": "black",
+    "size": "175 x 90 x 28",
+    "power": "12 W warm"
+   },
+   "raw_sha256": "d45a83d5efdfe9ef9b28e2135ce0e912e87f5d48cdbba69d28cd0197937e816f",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-japandi-bath-studio-still-wall-sconce-1.webp",
+   "ok": true
+  },
+  "R-japandi-dining-studio-still-bowl-3": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.84,
+      "dL_p99": -1.05
+     },
+     "down": {
+      "dL_p50": -4.3,
+      "dL_p99": -0.35
+     }
+    },
+    "product_rmax": 0.393,
+    "shadow_rmax_p999": 0.432,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.21,
+     "dL_p99": 0.16,
+     "n": 2782
+    },
+    "backdrop_edge": {
+     "grad_max": 1.58,
+     "grad_p9999": 1.48,
+     "px_over_1": 1570
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 601,
+    "px_changed_over_1L": 11127,
+    "max_dL": 16.12
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "bowl-cj-burnt-paulownia-footed-bowl-23",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-dining-studio-still-bowl-3.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "293b94579ea27a8f75e9e7c13b97f6c6023abe9f7200b35a5db3107cc9d462d3",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-japandi-dining-studio-still-bowl-3.webp",
+   "ok": true
+  },
+  "R-japandi-dining-studio-still-centerpiece-vase-2": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.32
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.35
+     },
+     "right": {
+      "dL_p50": -2.44,
+      "dL_p99": -0.78
+     },
+     "down": {
+      "dL_p50": -3.94,
+      "dL_p99": -0.35
+     }
+    },
+    "product_rmax": 0.382,
+    "shadow_rmax_p999": 0.428,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.19,
+     "dL_p99": 0.14,
+     "n": 1935
+    },
+    "backdrop_edge": {
+     "grad_max": 0.95,
+     "grad_p9999": 0.79,
+     "px_over_1": 0
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 499,
+    "px_changed_over_1L": 6663,
+    "max_dL": 10.39
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "vase-cj-matte-frosted-tapered-28",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-dining-studio-still-centerpiece-vase-2.png",
+   "sku": null,
+   "option": {
+    "color": "Black",
+    "size": "L"
+   },
+   "raw_sha256": "88363a566c7b27c16dcc698a410295203984da54fa3f69de629471b66c9d3553",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-japandi-dining-studio-still-centerpiece-vase-2.webp",
+   "ok": true
+  },
+  "R-japandi-dining-studio-still-condiment-set-2": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.08,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.437,
+    "shadow_rmax_p999": 0.455,
+    "fill": 0.68,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.18,
+     "dL_p99": 0.15,
+     "n": 1890
+    },
+    "backdrop_edge": {
+     "grad_max": 2.45,
+     "grad_p9999": 0.96,
+     "px_over_1": 58
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 700,
+    "px_changed_over_1L": 14186,
+    "max_dL": 10.88
+   },
+   "recipe": null,
+   "fill": 0.68,
+   "first": {
+    "fill": 0.72,
+    "why": "product r 0.462; shadow r 0.482"
+   },
+   "card_id": "condiment-set-zendrop-wood-mills-black-white-21",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-dining-studio-still-condiment-set-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "be325596d705da12544eb3fb271dbb11c179ce1f11319362ed654c3d34ba6112",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-japandi-dining-studio-still-condiment-set-2.webp",
+   "ok": true
+  },
+  "R-japandi-dining-studio-still-cutting-boards-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.48,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.43
+     },
+     "right": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "down": {
+      "dL_p50": -2.81,
+      "dL_p99": 0.32
+     }
+    },
+    "product_rmax": 0.451,
+    "shadow_rmax_p999": 0.448,
+    "fill": 0.68,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.23,
+     "dL_p99": 0.16,
+     "n": 2492
+    },
+    "backdrop_edge": {
+     "grad_max": 1.14,
+     "grad_p9999": 0.92,
+     "px_over_1": 19
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 449,
+    "px_changed_over_1L": 34658,
+    "max_dL": 19.42
+   },
+   "recipe": null,
+   "fill": 0.68,
+   "first": {
+    "fill": 0.72,
+    "why": "product r 0.478"
+   },
+   "card_id": "cutting-boards-cj-black-walnut-paddle-pair-39-34",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-dining-studio-still-cutting-boards-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "c40b359a67f5b0599f3cadd2f2f5e85fa2402acec0ad1e63295f10b1786aa526",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-japandi-dining-studio-still-cutting-boards-1.webp",
+   "ok": true
+  },
+  "R-japandi-dining-studio-still-mug-set-2": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -4.65,
+      "dL_p99": -0.78
+     },
+     "down": {
+      "dL_p50": -4.22,
+      "dL_p99": -1.05
+     }
+    },
+    "product_rmax": 0.371,
+    "shadow_rmax_p999": 0.402,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.18,
+     "dL_p99": 0.16,
+     "n": 1891
+    },
+    "backdrop_edge": {
+     "grad_max": 3.3,
+     "grad_p9999": 1.05,
+     "px_over_1": 92
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 377,
+    "px_changed_over_1L": 15721,
+    "max_dL": 13.02
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "mug-set-cj-oat-speckled-round-mug-wood-saucer",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-dining-studio-still-mug-set-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "c07154d95ba54a01583a7eb1a906e33dc1395842c41d89e49841df5917535a02",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-japandi-dining-studio-still-mug-set-2.webp",
+   "ok": true
+  },
+  "R-japandi-dining-studio-still-open-shelf-ceramics-3": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.46,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -4.3,
+      "dL_p99": -0.7
+     }
+    },
+    "product_rmax": 0.408,
+    "shadow_rmax_p999": 0.411,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.15,
+     "n": 1813
+    },
+    "backdrop_edge": {
+     "grad_max": 1.85,
+     "grad_p9999": 1.05,
+     "px_over_1": 185
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 1308,
+    "px_changed_over_1L": 29096,
+    "max_dL": 17.42
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "open-shelf-ceramics-cj-morandi-matte-bottle-set",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-dining-studio-still-open-shelf-ceramics-3.png",
+   "sku": null,
+   "option": {
+    "sizes": "M and L: the grey oval and the charcoal bottle only (not the pink ball)"
+   },
+   "raw_sha256": "fca986e5536ffea66cac66d00a5956b3e40e7799b6ff85ec57fd58bf6d2d1479",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-japandi-dining-studio-still-open-shelf-ceramics-3.webp",
+   "ok": true
+  },
+  "R-japandi-hall-studio-still-ceiling-light-2": {
+   "set": "fb123",
+   "why": "product r 0.485; shadow r 0.544; raw edge dL 4.33",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.48,
+      "dL_p99": 0.29
+     }
+    },
+    "product_rmax": 0.485,
+    "shadow_rmax_p999": 0.544,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 4.33,
+     "dL_p99": 0.17,
+     "n": 2719
+    },
+    "backdrop_edge": {
+     "grad_max": 1.35,
+     "grad_p9999": 0.69,
+     "px_over_1": 5
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 0,
+    "px_changed_over_1L": 9362,
+    "max_dL": 27.43
+   },
+   "recipe": null,
+   "fill": 0.72,
+   "card_id": "ceiling-light-cj-waxwood-dome-ash-40",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-hall-studio-still-ceiling-light-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "140d5238f65aeae27ef304f24e642859dff83a649e748a8770931cf8f06bbf44",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-japandi-hall-studio-still-key-tray-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -2.53,
+      "dL_p99": -0.35
+     },
+     "right": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -3.51,
+      "dL_p99": -0.7
+     }
+    },
+    "product_rmax": 0.373,
+    "shadow_rmax_p999": 0.404,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.15,
+     "n": 3704
+    },
+    "backdrop_edge": {
+     "grad_max": 1.57,
+     "grad_p9999": 0.78,
+     "px_over_1": 15
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 372,
+    "px_changed_over_1L": 17430,
+    "max_dL": 9.85
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "key-tray-aliexpress-oval-metal-tray-693779",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-hall-studio-still-key-tray-1.png",
+   "sku": null,
+   "option": {
+    "color": "matte black"
+   },
+   "raw_sha256": "034a9c7143fac3ff67e3c18245df09199b1027312d9064470b44b305142778a4",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-japandi-hall-studio-still-key-tray-1.webp",
+   "ok": true
+  },
+  "R-japandi-hall-studio-still-table-lamp-1": {
+   "set": "fb123",
+   "why": "eye x1-x2: torn matte at x1: the shade torn at its top left and the cast shadow cut to a jagged block at its right end; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -2.44,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "right": {
+      "dL_p50": -3.14,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -4.19,
+      "dL_p99": -0.35
+     }
+    },
+    "product_rmax": 0.44,
+    "shadow_rmax_p999": 0.449,
+    "fill": 0.68,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.54,
+     "dL_p99": 0.15,
+     "n": 2582
+    },
+    "backdrop_edge": {
+     "grad_max": 1.81,
+     "grad_p9999": 1.05,
+     "px_over_1": 180
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 415,
+    "px_changed_over_1L": 21497,
+    "max_dL": 19.01
+   },
+   "recipe": null,
+   "fill": 0.68,
+   "first": {
+    "fill": 0.72,
+    "why": "product r 0.465"
+   },
+   "card_id": "table-lamp-aliexpress-wabi-sabi-retro-ceramic-533166",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-hall-studio-still-table-lamp-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "6bbee40f923ad34b7f186a71191300760bae738175509798052d72d31be66c18",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-japandi-hall-studio-still-table-lamp-2": {
+   "set": "fb123",
+   "why": "eye x1-x2: torn matte at x1: the cast shadow cut to a jagged block at its right end; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -3.24,
+      "dL_p99": -0.35
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "right": {
+      "dL_p50": -4.19,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -3.49,
+      "dL_p99": -0.35
+     }
+    },
+    "product_rmax": 0.442,
+    "shadow_rmax_p999": 0.474,
+    "fill": 0.68,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.24,
+     "dL_p99": 0.16,
+     "n": 2640
+    },
+    "backdrop_edge": {
+     "grad_max": 2.1,
+     "grad_p9999": 1.71,
+     "px_over_1": 660
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 220,
+    "px_changed_over_1L": 26029,
+    "max_dL": 21.8
+   },
+   "recipe": null,
+   "fill": 0.68,
+   "first": {
+    "fill": 0.72,
+    "why": "product r 0.468; shadow r 0.502"
+   },
+   "card_id": "table-lamp-aliexpress-chuban-wabi-sabi-ceramic-392322",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-hall-studio-still-table-lamp-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "6ac19d3f356eabde21aca0087cb983b7a5e931786966dec4104cbc270eb3920d",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-japandi-hall-studio-still-table-lamp-4": {
+   "set": "fb123",
+   "why": "eye x1-x2: torn matte at x1: the lit shade torn at its left; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -2.81,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.94,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -3.86,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.453,
+    "shadow_rmax_p999": 0.472,
+    "fill": 0.68,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.16,
+     "n": 2638
+    },
+    "backdrop_edge": {
+     "grad_max": 1.35,
+     "grad_p9999": 1.13,
+     "px_over_1": 510
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 301,
+    "px_changed_over_1L": 26380,
+    "max_dL": 18.04
+   },
+   "recipe": null,
+   "fill": 0.68,
+   "first": {
+    "fill": 0.72,
+    "why": "product r 0.48; shadow r 0.5"
+   },
+   "card_id": "table-lamp-fb63-aliexpress-chuban-wabi-sabi-ceramic-392322",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-hall-studio-still-table-lamp-4.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "53a0cdff39ec9986abcb692d8e0e47711f16714d0722405fcab5faf090a9f198",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-japandi-hall-studio-still-table-lamp-5": {
+   "set": "fb123",
+   "why": "eye x1-x2: torn matte at x1: the cast shadow cut to a jagged block at its right end; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -4.3,
+      "dL_p99": -0.37
+     },
+     "left": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     },
+     "right": {
+      "dL_p50": -3.94,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -4.19,
+      "dL_p99": -0.7
+     }
+    },
+    "product_rmax": 0.45,
+    "shadow_rmax_p999": 0.449,
+    "fill": 0.68,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.16,
+     "n": 2576
+    },
+    "backdrop_edge": {
+     "grad_max": 2.09,
+     "grad_p9999": 1.65,
+     "px_over_1": 603
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 403,
+    "px_changed_over_1L": 32321,
+    "max_dL": 22.47
+   },
+   "recipe": null,
+   "fill": 0.68,
+   "first": {
+    "fill": 0.72,
+    "why": "product r 0.477"
+   },
+   "card_id": "table-lamp-fb63-aliexpress-wabi-sabi-retro-ceramic-fabric-533166",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-hall-studio-still-table-lamp-5.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "2c98cfec3e13655d8428bfda892e3b90756de0b1f29c26679ff50fdc59e15daa",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-japandi-hall-studio-still-umbrella-stand-1": {
+   "set": "fb123",
+   "why": "eye x1-x2: shadow side: a dark cast shadow on the left of the stand (the house light falls from the left, the shadow goes right and down); a raw matter, not the mask: a retake (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.13,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -8.89,
+      "dL_p99": -0.7
+     },
+     "right": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -3.59,
+      "dL_p99": -0.7
+     }
+    },
+    "product_rmax": 0.432,
+    "shadow_rmax_p999": 0.466,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.16,
+     "dL_p99": 0.13,
+     "n": 1012
+    },
+    "backdrop_edge": {
+     "grad_max": 1.02,
+     "grad_p9999": 0.81,
+     "px_over_1": 1
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 670,
+    "px_changed_over_1L": 5732,
+    "max_dL": 11.72
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "umbrella-stand-cj-solid-wood-umbrella-bucket-hex-19x49",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-japandi-hall-studio-still-umbrella-stand-1.png",
+   "sku": null,
+   "option": {
+    "shape": "square",
+    "color": "walnut"
+   },
+   "raw_sha256": "e4909205069b6c4ddd9d6188b21af7c533fdc4e4253b90d66e4b0aa30977e196",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-mediterranean-bath-studio-still-shower-curtain-7": {
+   "set": "fb123",
+   "why": "already on the site (mock38, faded): never replaced",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.361,
+    "shadow_rmax_p999": 0.367,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.19,
+     "dL_p99": 0.16,
+     "n": 3412
+    },
+    "backdrop_edge": {
+     "grad_max": 0.59,
+     "grad_p9999": 0.46,
+     "px_over_1": 0
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 0,
+    "px_changed_over_1L": 18979,
+    "max_dL": 16.69
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "shower-curtain-aliexpress-waffle-navy-180x200-083857",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-mediterranean-bath-studio-still-shower-curtain-7.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "a5bf8b088bff09b4bb742aa94acb05744779cc97809727d56be137f81b3315c0",
+   "decision": "kept",
+   "use": "old",
+   "ok": false
+  },
+  "R-mediterranean-kitchen-studio-still-bench-pad-1": {
+   "set": "remask",
+   "why": "eye x1-x2: not clean at x1-x2: the pad keeps a torn notch at its top left corner and a broken shadow edge at the left (recipe pad) (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     },
+     "right": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.376,
+    "shadow_rmax_p999": 0.385,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.23,
+     "dL_p99": 0.15,
+     "n": 3272
+    },
+    "backdrop_edge": {
+     "grad_max": 7.39,
+     "grad_p9999": 1.51,
+     "px_over_1": 1513
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 179,
+    "px_changed_over_1L": 24911,
+    "max_dL": 23.74
+   },
+   "recipe": "pad",
+   "fill": null,
+   "card_id": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5",
+   "src": "assets/renders/fb101-ap2-stills-2026-12-17/R-mediterranean-kitchen-studio-still-bench-pad-1.png",
+   "raw_sha256": "c8364d7ad8ead48bd593afd6bc7cfe0a2317253c461bba67a5436eb99f65db4f",
+   "before": {
+    "set": "mock37",
+    "decision": "kept-old",
+    "webp": null
+   },
+   "note": "off the site: its product falls back as before MOCK37 (no studio still)",
+   "decision": "off",
+   "use": "none",
+   "ok": false
+  },
+  "R-mediterranean-kitchen-studio-still-bench-pad-2": {
+   "set": "remask",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.46,
+      "dL_p99": 0.32
+     },
+     "down": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.366,
+    "shadow_rmax_p999": 0.38,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.18,
+     "dL_p99": 0.15,
+     "n": 3258
+    },
+    "backdrop_edge": {
+     "grad_max": 0.96,
+     "grad_p9999": 0.83,
+     "px_over_1": 0
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 949,
+    "px_changed_over_1L": 28927,
+    "max_dL": 18.09
+   },
+   "recipe": "pad+rim",
+   "fill": 0.72,
+   "rim_clamp": {
+    "band_px": 6,
+    "px": 1
+   },
+   "card_id": "bench-pad-aliexpress-linen-look-flat-cushion-130x35x3",
+   "src": "assets/renders/fb101-ap3-stills-2026-12-17/R-mediterranean-kitchen-studio-still-bench-pad-2.png",
+   "raw_sha256": "d9a5db648aafa7f3fb262fe3e1770e81c69ad8b5a45450e48df3be3d2e022edc",
+   "before": {
+    "set": "mock37",
+    "decision": "kept-old",
+    "webp": null
+   },
+   "decision": "remade",
+   "use": "fade",
+   "webp": "R-mediterranean-kitchen-studio-still-bench-pad-2.webp",
+   "ok": true
+  },
+  "R-mediterranean-living-room-studio-still-wall-plates-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -6.4,
+      "dL_p99": -1.4
+     },
+     "down": {
+      "dL_p50": -5.26,
+      "dL_p99": -1.05
+     }
+    },
+    "product_rmax": 0.412,
+    "shadow_rmax_p999": 0.459,
+    "fill": 0.68,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.18,
+     "dL_p99": 0.15,
+     "n": 3500
+    },
+    "backdrop_edge": {
+     "grad_max": 5.08,
+     "grad_p9999": 1.04,
+     "px_over_1": 104
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 470,
+    "px_changed_over_1L": 34945,
+    "max_dL": 14.58
+   },
+   "recipe": null,
+   "fill": 0.68,
+   "first": {
+    "fill": 0.72,
+    "why": "shadow r 0.485"
+   },
+   "card_id": "wall-plates-cj-med-set-a-green-and-painted-19",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-mediterranean-living-room-studio-still-wall-plates-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "3113133c486720185dd56e416dfab24479d628c9403b9b9c0cb79d2c742979d4",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-mediterranean-living-room-studio-still-wall-plates-1.webp",
+   "ok": true
+  },
+  "R-mediterranean-living-room-studio-still-wall-plates-2": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "right": {
+      "dL_p50": -4.55,
+      "dL_p99": 0.0
+     },
+     "down": {
+      "dL_p50": -2.53,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.427,
+    "shadow_rmax_p999": 0.465,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.22,
+     "dL_p99": 0.16,
+     "n": 3644
+    },
+    "backdrop_edge": {
+     "grad_max": 2.16,
+     "grad_p9999": 1.1,
+     "px_over_1": 91
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 383,
+    "px_changed_over_1L": 29797,
+    "max_dL": 14.1
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "wall-plates-cj-med-set-b-brown-and-painted-20",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-mediterranean-living-room-studio-still-wall-plates-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "43b410fc01904f9d6d3e90897d3092dd11a66f2c835ee12171383f7857d6e1cd",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-mediterranean-living-room-studio-still-wall-plates-2.webp",
+   "ok": true
+  },
+  "R-mediterranean-master-studio-still-throw-1": {
+   "set": "remask",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.27,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.0
+     },
+     "down": {
+      "dL_p50": -0.37,
+      "dL_p99": 0.69
+     }
+    },
+    "product_rmax": 0.362,
+    "shadow_rmax_p999": 0.394,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.23,
+     "dL_p99": 0.16,
+     "n": 3470
+    },
+    "backdrop_edge": {
+     "grad_max": 2.02,
+     "grad_p9999": 0.97,
+     "px_over_1": 66
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 299,
+    "px_changed_over_1L": 19550,
+    "max_dL": 10.16
+   },
+   "recipe": "texclip+rim",
+   "fill": 0.72,
+   "rim_clamp": {
+    "band_px": 6,
+    "px": 87
+   },
+   "card_id": "bath-towels-cj-striped-peshtemal-cotton-90x180",
+   "src": "assets/renders/fb101-ap2-stills-2026-12-17/R-mediterranean-master-studio-still-throw-1.png",
+   "raw_sha256": "0e08cde9976cd06ba6c717b98755c8f7ec038697773976f150af655fc5c308d9",
+   "before": {
+    "set": "mock37",
+    "decision": "faded",
+    "webp": "R-mediterranean-master-studio-still-throw-1.webp"
+   },
+   "decision": "remade",
+   "use": "fade",
+   "webp": "R-mediterranean-master-studio-still-throw-1.webp",
+   "ok": true
+  },
+  "R-modern-country-bath-studio-still-towel-ring-1": {
+   "set": "remask",
+   "why": "eye x1-x2: not clean at x1-x2: the seam inside the ring goes, but a pale contour stays inside the ring at x2 (recipe ring) (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.37,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.48,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -0.27,
+      "dL_p99": 0.7
+     }
+    },
+    "product_rmax": 0.379,
+    "shadow_rmax_p999": 0.385,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": false,
+     "dL_max": 0.0,
+     "dL_p99": 0.0,
+     "n": 0
+    },
+    "backdrop_edge": {
+     "grad_max": 2.86,
+     "grad_p9999": 1.29,
+     "px_over_1": 359
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": false,
+    "seam_px": 208,
+    "px_changed_over_1L": 1719,
+    "max_dL": 8.42
+   },
+   "recipe": "ring",
+   "fill": null,
+   "card_id": "towel-ring-aliexpress-antique-brass-towel-ring",
+   "src": "assets/renders/fb101-ap2-stills-2026-12-17/R-modern-country-bath-studio-still-towel-ring-1.png",
+   "raw_sha256": "cfc3e2aecc8633ecd411445f4bcb1e74ae8db202878df2659739bf092e008e97",
+   "before": {
+    "set": "mock37",
+    "decision": "faded",
+    "webp": "R-modern-country-bath-studio-still-towel-ring-1.webp"
+   },
+   "note": "off the site: its product falls back as before MOCK37 (no studio still)",
+   "decision": "off",
+   "use": "none",
+   "ok": false
+  },
+  "R-modern-country-boy-studio-still-bedding-13": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.68
+     },
+     "right": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.0
+     },
+     "down": {
+      "dL_p50": -1.15,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.4,
+    "shadow_rmax_p999": 0.436,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.19,
+     "dL_p99": 0.14,
+     "n": 3420
+    },
+    "backdrop_edge": {
+     "grad_max": 0.89,
+     "grad_p9999": 0.73,
+     "px_over_1": 0
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 338,
+    "px_changed_over_1L": 30301,
+    "max_dL": 13.87
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "bedding-cj-seersucker-shell-edge-single-set-150x200-matcha-green",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-boy-studio-still-bedding-13.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "a0c44db96cf959e78e387655ceb3d19704bba38622ba82f9f7c3b9491600afab",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-modern-country-boy-studio-still-bedding-13.webp",
+   "ok": true
+  },
+  "R-modern-country-boy-studio-still-desk-organizer-2": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -5.62,
+      "dL_p99": -0.7
+     },
+     "down": {
+      "dL_p50": -3.59,
+      "dL_p99": -0.7
+     }
+    },
+    "product_rmax": 0.411,
+    "shadow_rmax_p999": 0.446,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.15,
+     "n": 1012
+    },
+    "backdrop_edge": {
+     "grad_max": 1.16,
+     "grad_p9999": 0.74,
+     "px_over_1": 4
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 705,
+    "px_changed_over_1L": 10367,
+    "max_dL": 12.75
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "desk-organizer-aliexpress-woven-rattan-pen-cup-8x10",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-boy-studio-still-desk-organizer-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "89a8833eb344edd0ed146d3623e1b799e9c414acfe0e73ef19baffc62a0fecab",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-modern-country-boy-studio-still-desk-organizer-2.webp",
+   "ok": true
+  },
+  "R-modern-country-dining-studio-still-bench-pad-2": {
+   "set": "fb123",
+   "why": "eye x1-x2: torn matte at x1: the cream pad torn along its top edge; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.78,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     },
+     "right": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.371,
+    "shadow_rmax_p999": 0.365,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.25,
+     "dL_p99": 0.16,
+     "n": 3226
+    },
+    "backdrop_edge": {
+     "grad_max": 1.37,
+     "grad_p9999": 1.11,
+     "px_over_1": 151
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 1143,
+    "px_changed_over_1L": 39658,
+    "max_dL": 24.65
+   },
+   "recipe": null,
+   "fill": 0.72,
+   "card_id": "bench-pad-aliexpress-double-piping-cushion-130x35x5",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-dining-studio-still-bench-pad-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "90d717ceb327e2ad71bd579dd58737ef7aebb9250ccb916f35cdfefcfb972487",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-modern-country-dining-studio-still-dining-pendant-1": {
+   "set": "fb123",
+   "why": "centre [0.5, 0.472]",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -4.9,
+      "dL_p99": -0.7
+     },
+     "down": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     }
+    },
+    "product_rmax": 0.386,
+    "shadow_rmax_p999": 0.432,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.472
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.14,
+     "n": 2796
+    },
+    "backdrop_edge": {
+     "grad_max": 2.33,
+     "grad_p9999": 1.39,
+     "px_over_1": 1359
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 542,
+    "px_changed_over_1L": 15508,
+    "max_dL": 8.71
+   },
+   "recipe": null,
+   "fill": 0.72,
+   "card_id": "dining-pendant-aliexpress-pleated-cone-shade-41",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-dining-studio-still-dining-pendant-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "17e7f26b69355adb0bd36b0ecbba0d8fc852ce2e7b1ab4a9d5f810d3a9a9c578",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-modern-country-dining-studio-still-kitchen-sconce-2": {
+   "set": "fb123",
+   "why": "eye x1-x2: torn matte at x1: the cream backplate torn, and a loose shadow patch under the shade; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -5.96,
+      "dL_p99": 0.0
+     },
+     "down": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.442,
+    "shadow_rmax_p999": 0.471,
+    "fill": 0.68,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": false,
+     "dL_max": 0.0,
+     "dL_p99": 0.0,
+     "n": 0
+    },
+    "backdrop_edge": {
+     "grad_max": 3.13,
+     "grad_p9999": 2.36,
+     "px_over_1": 1105
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": false,
+    "seam_px": 1092,
+    "px_changed_over_1L": 7283,
+    "max_dL": 12.96
+   },
+   "recipe": null,
+   "fill": 0.68,
+   "first": {
+    "fill": 0.72,
+    "why": "product r 0.468; shadow r 0.498"
+   },
+   "card_id": "kitchen-sconce-aliexpress-ceramic-brass-arm-036025",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-dining-studio-still-kitchen-sconce-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "89a69d1c5f97ee5bf0ea09014a909f80d1a7bb827eb38c63fda456e6c8fcdc38",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-modern-country-dining-studio-still-mug-set-2": {
+   "set": "fb123",
+   "why": "eye x1-x2: torn matte at x1: the cream cup torn at its left rim; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.43
+     }
+    },
+    "product_rmax": 0.391,
+    "shadow_rmax_p999": 0.4,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.19,
+     "dL_p99": 0.15,
+     "n": 2748
+    },
+    "backdrop_edge": {
+     "grad_max": 2.36,
+     "grad_p9999": 1.08,
+     "px_over_1": 163
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 876,
+    "px_changed_over_1L": 25437,
+    "max_dL": 18.59
+   },
+   "recipe": null,
+   "fill": 0.72,
+   "card_id": "mug-set-cj-cream-matte-breakfast-cup",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-dining-studio-still-mug-set-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "062c917916ae4927cdcc0c9c7edebec4e2de6e5a4eb259129b5f740d6e280573",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-modern-country-hall-studio-still-bench-cushion-2": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.367,
+    "shadow_rmax_p999": 0.357,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.16,
+     "n": 3206
+    },
+    "backdrop_edge": {
+     "grad_max": 1.45,
+     "grad_p9999": 0.81,
+     "px_over_1": 13
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 918,
+    "px_changed_over_1L": 30893,
+    "max_dL": 15.27
+   },
+   "recipe": "lit+rim",
+   "fill": 0.72,
+   "rim_clamp": {
+    "band_px": 6,
+    "px": 2085
+   },
+   "card_id": "bench-cushion-aliexpress-double-piping-cushion-110x35x5",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-hall-studio-still-bench-cushion-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "29fa7e5ad2227cbe4bc4c50415a765b0c70191eab58d77f1f26dc79e39b3fb07",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-modern-country-hall-studio-still-bench-cushion-2.webp",
+   "ok": true
+  },
+  "R-modern-country-hall-studio-still-console-vessel-4": {
+   "set": "fb123",
+   "why": "eye x1-x2: torn matte at x1: the white jug torn through its body; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -3.16,
+      "dL_p99": -0.35
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -7.39,
+      "dL_p99": -2.08
+     },
+     "down": {
+      "dL_p50": -8.1,
+      "dL_p99": 0.32
+     }
+    },
+    "product_rmax": 0.456,
+    "shadow_rmax_p999": 0.466,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.19,
+     "dL_p99": 0.14,
+     "n": 1963
+    },
+    "backdrop_edge": {
+     "grad_max": 3.45,
+     "grad_p9999": 2.0,
+     "px_over_1": 1061
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 2442,
+    "px_changed_over_1L": 22875,
+    "max_dL": 19.54
+   },
+   "recipe": null,
+   "fill": 0.72,
+   "card_id": "console-vessel-cj-white-milk-jug-28",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-hall-studio-still-console-vessel-4.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "7006ca663a6e80cafebd614076396665921f49aed8236ee3d7bf71da3fd10b5d",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-modern-country-hall-studio-still-gallery-stool-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.75,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -2.08,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.423,
+    "shadow_rmax_p999": 0.461,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.15,
+     "n": 1940
+    },
+    "backdrop_edge": {
+     "grad_max": 3.26,
+     "grad_p9999": 1.28,
+     "px_over_1": 186
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 505,
+    "px_changed_over_1L": 8925,
+    "max_dL": 10.0
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "gallery-stool-cj-cane-seat-round-stool-32x45",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-hall-studio-still-gallery-stool-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "645d38a8fca62208eb487f1d6d8cf88cb38d02a982dea3160a456cf444a0258e",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-modern-country-hall-studio-still-gallery-stool-1.webp",
+   "ok": true
+  },
+  "R-modern-country-hall-studio-still-key-tray-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.83,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.361,
+    "shadow_rmax_p999": 0.365,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.21,
+     "dL_p99": 0.15,
+     "n": 3392
+    },
+    "backdrop_edge": {
+     "grad_max": 2.0,
+     "grad_p9999": 0.99,
+     "px_over_1": 82
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 715,
+    "px_changed_over_1L": 29619,
+    "max_dL": 12.85
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "key-tray-cj-oval-solid-wood-tray-20x12",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-hall-studio-still-key-tray-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "0fc58356b6c80f41944bfabbe6c8895a55c68ea0fbe001229a7268d66817e798",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-modern-country-hall-studio-still-key-tray-1.webp",
+   "ok": true
+  },
+  "R-modern-country-hall-studio-still-table-lamp-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.44,
+      "dL_p99": -0.7
+     },
+     "down": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.416,
+    "shadow_rmax_p999": 0.459,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.16,
+     "n": 2692
+    },
+    "backdrop_edge": {
+     "grad_max": 0.77,
+     "grad_p9999": 0.35,
+     "px_over_1": 0
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 0,
+    "px_changed_over_1L": 10119,
+    "max_dL": 2.72
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "table-lamp-aliexpress-solid-wood-table-lamp-045552",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-hall-studio-still-table-lamp-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "e992ca7f20615b98393686d13a1331fc7d9b92e01ec7561c1275abd37a77cf3d",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-modern-country-hall-studio-still-table-lamp-1.webp",
+   "ok": true
+  },
+  "R-modern-country-hall-studio-still-table-lamp-2": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.83,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "right": {
+      "dL_p50": -3.24,
+      "dL_p99": -0.7
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.434,
+    "shadow_rmax_p999": 0.476,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.21,
+     "dL_p99": 0.14,
+     "n": 1863
+    },
+    "backdrop_edge": {
+     "grad_max": 0.96,
+     "grad_p9999": 0.37,
+     "px_over_1": 0
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 0,
+    "px_changed_over_1L": 9206,
+    "max_dL": 2.82
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "table-lamp-fb63-aliexpress-solid-wood-pleated-045552",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-hall-studio-still-table-lamp-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "bf60be3caecdf9bbc5c0bd26bde7848cbe17fbc8ac9b2638535500f1120607e3",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-modern-country-hall-studio-still-table-lamp-2.webp",
+   "ok": true
+  },
+  "R-modern-country-hall-studio-still-wall-sconce-2": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     },
+     "right": {
+      "dL_p50": -3.94,
+      "dL_p99": 0.0
+     },
+     "down": {
+      "dL_p50": -6.4,
+      "dL_p99": -1.05
+     }
+    },
+    "product_rmax": 0.382,
+    "shadow_rmax_p999": 0.409,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.24,
+     "dL_p99": 0.16,
+     "n": 3552
+    },
+    "backdrop_edge": {
+     "grad_max": 1.94,
+     "grad_p9999": 1.08,
+     "px_over_1": 149
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 320,
+    "px_changed_over_1L": 16587,
+    "max_dL": 14.12
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "accent-sconces-aliexpress-scalloped-white-ceramic-flower-wall-sconce-on",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-hall-studio-still-wall-sconce-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "316d2e66a1705d23058baf858e209748153bceeb4fdf5f161033ea4f67145462",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-modern-country-hall-studio-still-wall-sconce-2.webp",
+   "ok": true
+  },
+  "R-modern-country-master-studio-still-basket-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.83,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -2.53,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.435,
+    "shadow_rmax_p999": 0.476,
+    "fill": 0.68,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.22,
+     "dL_p99": 0.16,
+     "n": 2735
+    },
+    "backdrop_edge": {
+     "grad_max": 1.06,
+     "grad_p9999": 0.86,
+     "px_over_1": 4
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 423,
+    "px_changed_over_1L": 15803,
+    "max_dL": 8.25
+   },
+   "recipe": null,
+   "fill": 0.68,
+   "first": {
+    "fill": 0.72,
+    "why": "shadow r 0.503"
+   },
+   "card_id": "basket-aliexpress-seagrass-belly-handles-l-32x27-827735",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-master-studio-still-basket-1.png",
+   "sku": "12000060799827737",
+   "option": {
+    "size": "xxl-diameter-30cm"
+   },
+   "raw_sha256": "340ac8e46ebe027fd7a753d28305d3c45aa1950a5b49a80d5a5d88d15a57fc38",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-modern-country-master-studio-still-basket-1.webp",
+   "ok": true
+  },
+  "R-modern-country-master-studio-still-bedside-sconces-1": {
+   "set": "fb123",
+   "why": "eye x1-x2: shadow side: a dark wall shadow on the left of the left sconce (the house light falls from the left, the shadow goes right and down); a raw matter, not the mask: a retake (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -7.1,
+      "dL_p99": 0.35
+     },
+     "right": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -5.36,
+      "dL_p99": -0.45
+     }
+    },
+    "product_rmax": 0.415,
+    "shadow_rmax_p999": 0.462,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.19,
+     "dL_p99": 0.15,
+     "n": 2867
+    },
+    "backdrop_edge": {
+     "grad_max": 2.07,
+     "grad_p9999": 1.44,
+     "px_over_1": 1294
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 1386,
+    "px_changed_over_1L": 25820,
+    "max_dL": 16.5
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-master-studio-still-bedside-sconces-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "c6280f2fe47f8121c0cc4ff2cc88ce20f1aabc4b1ea883280a68cad4b6f5a469",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-modern-country-master-studio-still-bedside-sconces-3": {
+   "set": "remask",
+   "why": "eye x1-x2: not clean at x1-x2: the white globes: no recipe keeps both whole without losing the pull chains or leaving wall patches (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     }
+    },
+    "product_rmax": 0.389,
+    "shadow_rmax_p999": 0.398,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.19,
+     "dL_p99": 0.15,
+     "n": 2827
+    },
+    "backdrop_edge": {
+     "grad_max": 1.38,
+     "grad_p9999": 0.82,
+     "px_over_1": 29
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 610,
+    "px_changed_over_1L": 17135,
+    "max_dL": 6.34
+   },
+   "recipe": "texclip",
+   "fill": null,
+   "card_id": "bedside-sconces-aliexpress-brass-gooseneck-opal-pair-434249",
+   "src": "assets/renders/fb101-ap3-stills-2026-12-17/R-modern-country-master-studio-still-bedside-sconces-3.png",
+   "raw_sha256": "481ed726e467970ff8b6d8a30c7dd09e6167734ae5878d12876c57ccda48a560",
+   "before": {
+    "set": "mock37",
+    "decision": "faded",
+    "webp": "R-modern-country-master-studio-still-bedside-sconces-3.webp"
+   },
+   "note": "off the site: its product falls back as before MOCK37 (no studio still)",
+   "decision": "off",
+   "use": "none",
+   "ok": false
+  },
+  "R-modern-country-master-studio-still-candle-holders-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.379,
+    "shadow_rmax_p999": 0.382,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.16,
+     "n": 3330
+    },
+    "backdrop_edge": {
+     "grad_max": 1.85,
+     "grad_p9999": 0.69,
+     "px_over_1": 9
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 348,
+    "px_changed_over_1L": 23053,
+    "max_dL": 14.84
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "candle-holders-cj-ceramic-chamberstick-beige-pair",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-master-studio-still-candle-holders-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "a353e1579a0a4799e62e7046ef0a87641b53def9816f232dee8e7189754775d0",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-modern-country-master-studio-still-candle-holders-1.webp",
+   "ok": true
+  },
+  "R-modern-country-master-studio-still-floor-lamp-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.361,
+    "shadow_rmax_p999": 0.386,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.14,
+     "n": 3416
+    },
+    "backdrop_edge": {
+     "grad_max": 0.79,
+     "grad_p9999": 0.39,
+     "px_over_1": 0
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 0,
+    "px_changed_over_1L": 20639,
+    "max_dL": 13.54
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "floor-lamp-aliexpress-pleated-walnut-37x158-062736",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-master-studio-still-floor-lamp-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "dc2858dd36f5f85a45792a0be9abe5bdfd284bc551c50c163143ac445e421330",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-modern-country-master-studio-still-floor-lamp-1.webp",
+   "ok": true
+  },
+  "R-modern-country-master-studio-still-floor-lamp-5": {
+   "set": "remask",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     }
+    },
+    "product_rmax": 0.361,
+    "shadow_rmax_p999": 0.386,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.19,
+     "dL_p99": 0.14,
+     "n": 3442
+    },
+    "backdrop_edge": {
+     "grad_max": 1.61,
+     "grad_p9999": 0.34,
+     "px_over_1": 7
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 21,
+    "px_changed_over_1L": 15448,
+    "max_dL": 8.1
+   },
+   "recipe": "lit+rim",
+   "fill": 0.72,
+   "rim_clamp": {
+    "band_px": 6,
+    "px": 2195
+   },
+   "card_id": "floor-lamp-aliexpress-pleated-walnut-brass-053833",
+   "src": "assets/renders/fb101-ap3-stills-2026-12-17/R-modern-country-master-studio-still-floor-lamp-5.png",
+   "raw_sha256": "1fa4e996a8a3b06d6e724c829e306c96768762aa9af25ea4649fba05c1f61035",
+   "before": {
+    "set": "mock37",
+    "decision": "faded",
+    "webp": "R-modern-country-master-studio-still-floor-lamp-5.webp"
+   },
+   "decision": "remade",
+   "use": "fade",
+   "webp": "R-modern-country-master-studio-still-floor-lamp-5.webp",
+   "ok": true
+  },
+  "R-modern-country-master-studio-still-nightstand-tray-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.81,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -2.19,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.363,
+    "shadow_rmax_p999": 0.392,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.22,
+     "dL_p99": 0.17,
+     "n": 3588
+    },
+    "backdrop_edge": {
+     "grad_max": 1.46,
+     "grad_p9999": 0.79,
+     "px_over_1": 3
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 333,
+    "px_changed_over_1L": 21777,
+    "max_dL": 8.48
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-master-studio-still-nightstand-tray-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "2b97c7d39d79434a829cd6665731ad94940db3c4833654398a8eb4ea71793dfb",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-modern-country-master-studio-still-nightstand-tray-1.webp",
+   "ok": true
+  },
+  "R-modern-country-master-studio-still-sill-vase-2": {
+   "set": "remask",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.43
+     },
+     "down": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.448,
+    "shadow_rmax_p999": 0.452,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.14,
+     "n": 1859
+    },
+    "backdrop_edge": {
+     "grad_max": 3.53,
+     "grad_p9999": 2.0,
+     "px_over_1": 555
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 993,
+    "px_changed_over_1L": 29072,
+    "max_dL": 24.06
+   },
+   "recipe": "lit+rim",
+   "fill": 0.72,
+   "rim_clamp": {
+    "band_px": 6,
+    "px": 1402
+   },
+   "card_id": "vase-cj-whitewashed-terracotta-amphora-28",
+   "src": "assets/renders/fb101-ap2-stills-2026-12-17/R-modern-country-master-studio-still-sill-vase-2.png",
+   "raw_sha256": "cd5a4e27df2a0a3d10352dfee62cbd43c948289f4d07e8ac9abfb66bb645baef",
+   "before": {
+    "set": "mock37",
+    "decision": "faded",
+    "webp": "R-modern-country-master-studio-still-sill-vase-2.webp"
+   },
+   "decision": "remade",
+   "use": "fade",
+   "webp": "R-modern-country-master-studio-still-sill-vase-2.webp",
+   "ok": true
+  },
+  "R-modern-country-master-studio-still-throw-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.43
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.364,
+    "shadow_rmax_p999": 0.366,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.15,
+     "n": 3172
+    },
+    "backdrop_edge": {
+     "grad_max": 1.16,
+     "grad_p9999": 0.65,
+     "px_over_1": 7
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 605,
+    "px_changed_over_1L": 34579,
+    "max_dL": 19.46
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "throw-cj-cotton-waffle-ruffle-khaki-150x200",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-master-studio-still-throw-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "977e845a621acd6fdd9895cda00236945fa19ab6be99e96488cb4a3cfd01c482",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-modern-country-master-studio-still-throw-1.webp",
+   "ok": true
+  },
+  "R-modern-country-master-studio-still-trinket-dish-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.81,
+      "dL_p99": 0.32
+     },
+     "down": {
+      "dL_p50": -2.89,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.375,
+    "shadow_rmax_p999": 0.399,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.15,
+     "n": 2758
+    },
+    "backdrop_edge": {
+     "grad_max": 2.07,
+     "grad_p9999": 1.1,
+     "px_over_1": 205
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 903,
+    "px_changed_over_1L": 27375,
+    "max_dL": 15.02
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "trinket-dish-cj-cream-petal-dish-9",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-master-studio-still-trinket-dish-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "0258e27063ef636dc54f15fc8fad36a1bc855a99c5c4c31bfdc3055d91d3dcdc",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-modern-country-master-studio-still-trinket-dish-1.webp",
+   "ok": true
+  },
+  "R-modern-country-work-studio-still-desk-candle-1": {
+   "set": "remask",
+   "why": "eye x1-x2: not clean at x1-x2: the cream cup stays torn at its left (lit, texclip, hull and edge recipes tried) (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.32
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.19,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.437,
+    "shadow_rmax_p999": 0.436,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.22,
+     "dL_p99": 0.14,
+     "n": 1890
+    },
+    "backdrop_edge": {
+     "grad_max": 2.13,
+     "grad_p9999": 0.98,
+     "px_over_1": 78
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 918,
+    "px_changed_over_1L": 21557,
+    "max_dL": 16.47
+   },
+   "recipe": "lit",
+   "fill": null,
+   "card_id": "candle-cj-embossed-floral-cream-jar-8",
+   "src": "assets/renders/fb101-ap2-stills-2026-12-17/R-modern-country-work-studio-still-desk-candle-1.png",
+   "raw_sha256": "d10f59b5bd985d2984d41f498421ba5fb2b68120779c8281a75df6a703dcc6a4",
+   "before": {
+    "set": "mock37",
+    "decision": "faded",
+    "webp": "R-modern-country-work-studio-still-desk-candle-1.webp"
+   },
+   "note": "off the site: its product falls back as before MOCK37 (no studio still)",
+   "decision": "off",
+   "use": "none",
+   "ok": false
+  },
+  "R-nordic-bath-studio-still-soap-dispenser-3": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -6.42,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.405,
+    "shadow_rmax_p999": 0.429,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.18,
+     "dL_p99": 0.16,
+     "n": 1012
+    },
+    "backdrop_edge": {
+     "grad_max": 2.11,
+     "grad_p9999": 1.14,
+     "px_over_1": 266
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 768,
+    "px_changed_over_1L": 8156,
+    "max_dL": 12.41
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "soap-dispenser-aliexpress-beige-travertine-bathroom-accessorie-528496",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-bath-studio-still-soap-dispenser-3.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "47448a41bdbfc09c82ab813017a5c4c3b020a9e2c21181fdbb8b3127c810f22e",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-bath-studio-still-soap-dispenser-3.webp",
+   "ok": true
+  },
+  "R-nordic-boy-studio-still-pillowcase-2": {
+   "set": "remask",
+   "why": "eye x1-x2: not clean at x1-x2: the front pillow flap at the left stays torn (lit) (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.37,
+      "dL_p99": 0.68
+     },
+     "right": {
+      "dL_p50": -5.62,
+      "dL_p99": -1.4
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.429,
+    "shadow_rmax_p999": 0.466,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.18,
+     "dL_p99": 0.14,
+     "n": 3634
+    },
+    "backdrop_edge": {
+     "grad_max": 1.63,
+     "grad_p9999": 1.28,
+     "px_over_1": 483
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 1146,
+    "px_changed_over_1L": 24913,
+    "max_dL": 15.03
+   },
+   "recipe": "lit",
+   "fill": null,
+   "card_id": "pillowcase-cj-washed-linen-envelope-pair-48x74-half-white",
+   "src": "assets/renders/fb119-stills-2026-12-18/R-nordic-boy-studio-still-pillowcase-2.png",
+   "raw_sha256": "b402f1eebacd96ff828f74b87c285169a623d84284df2a120c38f8d8d8a80abf",
+   "before": {
+    "set": "mock37",
+    "decision": "faded",
+    "webp": "R-nordic-boy-studio-still-pillowcase-2.webp"
+   },
+   "note": "off the site: its product falls back as before MOCK37 (no studio still)",
+   "decision": "off",
+   "use": "none",
+   "ok": false
+  },
+  "R-nordic-boy-studio-still-wall-sconce-2": {
+   "set": "remask",
+   "why": "eye x1-x2: not clean at x1-x2: the lit shade stays torn at its right (lit, +rim) (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -2.44,
+      "dL_p99": 0.35
+     },
+     "right": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.376,
+    "shadow_rmax_p999": 0.397,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.15,
+     "n": 3568
+    },
+    "backdrop_edge": {
+     "grad_max": 1.47,
+     "grad_p9999": 0.69,
+     "px_over_1": 32
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 122,
+    "px_changed_over_1L": 13201,
+    "max_dL": 10.18
+   },
+   "recipe": "lit",
+   "fill": null,
+   "card_id": "wall-sconce-cj-black-swing-arm-fabric",
+   "src": "assets/renders/fb101-ap2-stills-2026-12-17/R-nordic-boy-studio-still-wall-sconce-2.png",
+   "raw_sha256": "72565b7686c1745cf1bdcf17f483289ade07ecf04c16c8dee77d33ee696a5906",
+   "before": {
+    "set": "mock37",
+    "decision": "faded",
+    "webp": "R-nordic-boy-studio-still-wall-sconce-2.webp"
+   },
+   "note": "off the site: its product falls back as before MOCK37 (no studio still)",
+   "decision": "off",
+   "use": "none",
+   "ok": false
+  },
+  "R-nordic-dining-studio-still-canisters-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -2.46,
+      "dL_p99": 0.35
+     },
+     "right": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -3.24,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.415,
+    "shadow_rmax_p999": 0.391,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.22,
+     "dL_p99": 0.16,
+     "n": 2625
+    },
+    "backdrop_edge": {
+     "grad_max": 1.54,
+     "grad_p9999": 0.94,
+     "px_over_1": 50
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 1117,
+    "px_changed_over_1L": 28029,
+    "max_dL": 18.82
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "canisters-zendrop-matte-ceramic-bamboo-lid-sml",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-dining-studio-still-canisters-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "0699ad91978978dd4ab0c643b7c0cd32b29d4fe6ddccebc7eeeec86202f17f41",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-dining-studio-still-canisters-1.webp",
+   "ok": true
+  },
+  "R-nordic-dining-studio-still-centerpiece-vase-2": {
+   "set": "fb123",
+   "why": "eye x1-x2: torn matte at x1: the white vase torn at its left; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.8,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "right": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.03
+     },
+     "down": {
+      "dL_p50": -1.48,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.388,
+    "shadow_rmax_p999": 0.427,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.21,
+     "dL_p99": 0.16,
+     "n": 2677
+    },
+    "backdrop_edge": {
+     "grad_max": 2.06,
+     "grad_p9999": 1.61,
+     "px_over_1": 2307
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 1486,
+    "px_changed_over_1L": 24060,
+    "max_dL": 14.43
+   },
+   "recipe": null,
+   "fill": 0.72,
+   "card_id": "floor-vase-aliexpress-capiron-zen-ceramic",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-dining-studio-still-centerpiece-vase-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "f7def77392eb10b913cce360bbdd1471c4207437d5391f79cf5e3c0f22d73904",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-nordic-dining-studio-still-dining-pendant-2": {
+   "set": "fb123",
+   "why": "product r 0.505; shadow r 0.506; fill 0.812; centre [0.5, 0.406]",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.49,
+      "dL_p99": 0.0
+     },
+     "down": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.505,
+    "shadow_rmax_p999": 0.506,
+    "fill": 0.812,
+    "centre": [
+     0.5,
+     0.406
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.21,
+     "dL_p99": 0.16,
+     "n": 1789
+    },
+    "backdrop_edge": {
+     "grad_max": 2.15,
+     "grad_p9999": 1.06,
+     "px_over_1": 91
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 517,
+    "px_changed_over_1L": 32358,
+    "max_dL": 16.09
+   },
+   "recipe": null,
+   "fill": 0.72,
+   "card_id": "dining-pendant-cj-black-ring-cloth-lantern-50",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-dining-studio-still-dining-pendant-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "2614d580f50e797bfa3e3ad6d7a6ea9cdb23b14d9fa983dbebb6d50cd5731492",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-nordic-girl-studio-still-toys-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.53,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.436,
+    "shadow_rmax_p999": 0.448,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.17,
+     "n": 2584
+    },
+    "backdrop_edge": {
+     "grad_max": 2.8,
+     "grad_p9999": 1.29,
+     "px_over_1": 162
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 599,
+    "px_changed_over_1L": 20158,
+    "max_dL": 12.06
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-girl-studio-still-toys-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "fcb57271f84519eb43c058d1dbcae74d2b4d7a7d998c6ce6ec94313cdee767cd",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-girl-studio-still-toys-1.webp",
+   "ok": true
+  },
+  "R-nordic-hall-studio-still-bench-cushion-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     },
+     "right": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -0.37,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.37,
+    "shadow_rmax_p999": 0.373,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.19,
+     "dL_p99": 0.16,
+     "n": 3126
+    },
+    "backdrop_edge": {
+     "grad_max": 1.51,
+     "grad_p9999": 1.31,
+     "px_over_1": 1829
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 892,
+    "px_changed_over_1L": 37167,
+    "max_dL": 28.56
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "bench-cushion-aliexpress-linen-look-box-cushion-110x35x5",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-bench-cushion-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "bfe179f1db0454b1c28f88dd774c2cb717f5943cd8ddd3d4fe7f4e0835083b0f",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-hall-studio-still-bench-cushion-1.webp",
+   "ok": true
+  },
+  "R-nordic-hall-studio-still-bench-cushion-2": {
+   "set": "fb123",
+   "why": "eye x1-x2: torn matte at x1: the cream cushion torn along its top; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     }
+    },
+    "product_rmax": 0.369,
+    "shadow_rmax_p999": 0.358,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.16,
+     "n": 3160
+    },
+    "backdrop_edge": {
+     "grad_max": 1.54,
+     "grad_p9999": 0.66,
+     "px_over_1": 9
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 1015,
+    "px_changed_over_1L": 32186,
+    "max_dL": 16.69
+   },
+   "recipe": null,
+   "fill": 0.72,
+   "card_id": "bench-cushion-aliexpress-linen-look-flat-cushion-110x35x3",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-bench-cushion-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "90aaacedb84abea52e7dcd0fe62554b570ce5176bd91a4a7e9c3ea152fb111e1",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-nordic-hall-studio-still-bench-throw-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.13,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     }
+    },
+    "product_rmax": 0.363,
+    "shadow_rmax_p999": 0.363,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.15,
+     "n": 3222
+    },
+    "backdrop_edge": {
+     "grad_max": 1.8,
+     "grad_p9999": 0.83,
+     "px_over_1": 12
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 837,
+    "px_changed_over_1L": 33529,
+    "max_dL": 22.38
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "bench-throw-cj-cotton-waffle-blanket-150x200",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-bench-throw-1.png",
+   "sku": null,
+   "option": {
+    "color": "white"
+   },
+   "raw_sha256": "01f469b831051ada2739c5ce67a7ce7a17695800bad3fb414a69f6ae68c014b1",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-hall-studio-still-bench-throw-1.webp",
+   "ok": true
+  },
+  "R-nordic-hall-studio-still-ceiling-light-2": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.27,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -4.9,
+      "dL_p99": 0.0
+     },
+     "down": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     }
+    },
+    "product_rmax": 0.405,
+    "shadow_rmax_p999": 0.45,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.17,
+     "n": 2944
+    },
+    "backdrop_edge": {
+     "grad_max": 2.03,
+     "grad_p9999": 1.3,
+     "px_over_1": 906
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 856,
+    "px_changed_over_1L": 11785,
+    "max_dL": 12.21
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "ceiling-light-aliexpress-pleated-cone-shade-41",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-ceiling-light-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "6b85130044f35e8d709e2e5af84f03fc01871cca6e16dfdac94601cdbf467903",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-hall-studio-still-ceiling-light-2.webp",
+   "ok": true
+  },
+  "R-nordic-hall-studio-still-ceiling-lights-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.367,
+    "shadow_rmax_p999": 0.347,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.19,
+     "dL_p99": 0.14,
+     "n": 3196
+    },
+    "backdrop_edge": {
+     "grad_max": 3.46,
+     "grad_p9999": 1.96,
+     "px_over_1": 343
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 735,
+    "px_changed_over_1L": 36331,
+    "max_dL": 25.08
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-ceiling-lights-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "13c5702d5139e9b366490070e469a5907675c7d743cbfb312b0f0e278cc71c80",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-hall-studio-still-ceiling-lights-1.webp",
+   "ok": true
+  },
+  "R-nordic-hall-studio-still-exterior-wall-light-1": {
+   "set": "fb123",
+   "why": "eye x1-x2: torn matte at x1: the lit top right of the light torn; the default code mask and recipe lit+rim both tear it (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -7.1,
+      "dL_p99": 0.35
+     },
+     "right": {
+      "dL_p50": -3.14,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -11.05,
+      "dL_p99": -2.53
+     }
+    },
+    "product_rmax": 0.387,
+    "shadow_rmax_p999": 0.439,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": false,
+     "dL_max": 0.0,
+     "dL_p99": 0.0,
+     "n": 0
+    },
+    "backdrop_edge": {
+     "grad_max": 2.25,
+     "grad_p9999": 1.18,
+     "px_over_1": 294
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": false,
+    "seam_px": 1263,
+    "px_changed_over_1L": 6883,
+    "max_dL": 10.15
+   },
+   "recipe": null,
+   "fill": 0.72,
+   "card_id": "exterior-wall-light-cj-microcement-up-down-wall-lamp-32-white",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-exterior-wall-light-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "947753b14f47a13b50f5c79b86978ebe7431f148a8e245faebec392f14cdc2ee",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-nordic-hall-studio-still-key-tray-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.32
+     },
+     "down": {
+      "dL_p50": -1.48,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.361,
+    "shadow_rmax_p999": 0.374,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.15,
+     "n": 3580
+    },
+    "backdrop_edge": {
+     "grad_max": 2.85,
+     "grad_p9999": 1.96,
+     "px_over_1": 580
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 367,
+    "px_changed_over_1L": 23718,
+    "max_dL": 9.72
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-key-tray-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "ea07c080f0cb2c243fd0c3743883142d0c782618dafe255e3374dd95e19fa367",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-hall-studio-still-key-tray-1.webp",
+   "ok": true
+  },
+  "R-nordic-hall-studio-still-key-tray-2": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.46,
+      "dL_p99": 0.0
+     },
+     "down": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.362,
+    "shadow_rmax_p999": 0.371,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.21,
+     "dL_p99": 0.15,
+     "n": 3460
+    },
+    "backdrop_edge": {
+     "grad_max": 2.71,
+     "grad_p9999": 1.9,
+     "px_over_1": 328
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 928,
+    "px_changed_over_1L": 26914,
+    "max_dL": 8.66
+   },
+   "recipe": "lit+rim",
+   "fill": 0.72,
+   "rim_clamp": {
+    "band_px": 6,
+    "px": 134
+   },
+   "card_id": "key-tray-aliexpress-travertine-marble-jewelry-holder-099989",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-key-tray-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "6817dad312060493dfe6a616f96a0488a22fd929ea08530b6070a8a3dcde88ea",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-hall-studio-still-key-tray-2.webp",
+   "ok": true
+  },
+  "R-nordic-hall-studio-still-key-tray-3": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.361,
+    "shadow_rmax_p999": 0.366,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.15,
+     "n": 3354
+    },
+    "backdrop_edge": {
+     "grad_max": 1.97,
+     "grad_p9999": 1.6,
+     "px_over_1": 163
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 387,
+    "px_changed_over_1L": 28539,
+    "max_dL": 13.9
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "key-tray-aliexpress-acacia-oval-tray-590290",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-key-tray-3.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "77d55d96b329c1233cb8afee64fb942d95cbf34170db24099f74912930315f8f",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-hall-studio-still-key-tray-3.webp",
+   "ok": true
+  },
+  "R-nordic-hall-studio-still-key-tray-4": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.81,
+      "dL_p99": 0.32
+     },
+     "down": {
+      "dL_p50": -2.46,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.363,
+    "shadow_rmax_p999": 0.375,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.21,
+     "dL_p99": 0.15,
+     "n": 3402
+    },
+    "backdrop_edge": {
+     "grad_max": 2.72,
+     "grad_p9999": 1.39,
+     "px_over_1": 235
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 339,
+    "px_changed_over_1L": 24235,
+    "max_dL": 14.4
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "key-tray-aliexpress-decorative-travertine-tray-bathroom-406260",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-key-tray-4.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "dcaa58963ce3af59d409d3f04c24fdded05bdc82fadda81b53fd76cac44983a0",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-hall-studio-still-key-tray-4.webp",
+   "ok": true
+  },
+  "R-nordic-hall-studio-still-key-tray-5": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.0
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.363,
+    "shadow_rmax_p999": 0.381,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.21,
+     "dL_p99": 0.14,
+     "n": 3550
+    },
+    "backdrop_edge": {
+     "grad_max": 2.09,
+     "grad_p9999": 0.95,
+     "px_over_1": 68
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 594,
+    "px_changed_over_1L": 20291,
+    "max_dL": 9.79
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "key-tray-aliexpress-oval-metal-tray-693779",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-key-tray-5.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "e355e3d787f804defaaea1ba594e782323fbc1329d3e257000d7270c6ed20f19",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-hall-studio-still-key-tray-5.webp",
+   "ok": true
+  },
+  "R-nordic-hall-studio-still-key-tray-6": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.45,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.361,
+    "shadow_rmax_p999": 0.38,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.15,
+     "dL_p99": 0.13,
+     "n": 3532
+    },
+    "backdrop_edge": {
+     "grad_max": 2.83,
+     "grad_p9999": 1.55,
+     "px_over_1": 2087
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 490,
+    "px_changed_over_1L": 26667,
+    "max_dL": 13.23
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "key-tray-aliexpress-natural-marble-oval-tray-405852",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-key-tray-6.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "ecba35379579f4227b85c63f03a7171783f480217757734ccc0756d6600bbab2",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-hall-studio-still-key-tray-6.webp",
+   "ok": true
+  },
+  "R-nordic-hall-studio-still-storage-boxes-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.24,
+      "dL_p99": -1.05
+     },
+     "down": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     }
+    },
+    "product_rmax": 0.424,
+    "shadow_rmax_p999": 0.471,
+    "fill": 0.68,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.17,
+     "dL_p99": 0.14,
+     "n": 1993
+    },
+    "backdrop_edge": {
+     "grad_max": 3.8,
+     "grad_p9999": 2.65,
+     "px_over_1": 1781
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 831,
+    "px_changed_over_1L": 10156,
+    "max_dL": 11.29
+   },
+   "recipe": "lit+rim",
+   "fill": 0.68,
+   "rim_clamp": {
+    "band_px": 6,
+    "px": 4149
+   },
+   "first": {
+    "fill": 0.72,
+    "why": "shadow r 0.497"
+   },
+   "card_id": "storage-boxes-cj-cotton-rope-lidded-basket-46x36-white",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-storage-boxes-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "5e0d0a4426122bc6197d009c95d36c5a89c70ede8f9b87d7c8e2f571acc43cdc",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-hall-studio-still-storage-boxes-1.webp",
+   "ok": true
+  },
+  "R-nordic-hall-studio-still-umbrella-stand-1": {
+   "set": "fb123",
+   "why": "eye x1-x2: shadow side: a dark cast shadow on the left of the stand (the house light falls from the left, the shadow goes right and down); a raw matter, not the mask: a retake (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -2.44,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": -7.1,
+      "dL_p99": -1.4
+     },
+     "right": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "down": {
+      "dL_p50": -5.96,
+      "dL_p99": -0.35
+     }
+    },
+    "product_rmax": 0.422,
+    "shadow_rmax_p999": 0.443,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.18,
+     "dL_p99": 0.15,
+     "n": 2694
+    },
+    "backdrop_edge": {
+     "grad_max": 1.24,
+     "grad_p9999": 0.86,
+     "px_over_1": 1
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 708,
+    "px_changed_over_1L": 16819,
+    "max_dL": 10.74
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "umbrella-stand-cj-solid-wood-umbrella-bucket-hex-19x49",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-umbrella-stand-1.png",
+   "sku": null,
+   "option": {
+    "wood": "paulownia"
+   },
+   "raw_sha256": "a3caebbb0c121e895e1da1c66b03675806cec2e1944ea718a90030a839e7aeca",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-nordic-hall-studio-still-wall-hooks-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -2.46,
+      "dL_p99": 0.35
+     },
+     "right": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -2.46,
+      "dL_p99": -0.35
+     }
+    },
+    "product_rmax": 0.382,
+    "shadow_rmax_p999": 0.374,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.19,
+     "dL_p99": 0.15,
+     "n": 3280
+    },
+    "backdrop_edge": {
+     "grad_max": 1.52,
+     "grad_p9999": 0.67,
+     "px_over_1": 7
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 809,
+    "px_changed_over_1L": 33112,
+    "max_dL": 36.47
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-wall-hooks-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "61fcccd914864b21382a5ddb008e22998c16fc311419a93ec6d807619ea44ce0",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-hall-studio-still-wall-hooks-1.webp",
+   "ok": true
+  },
+  "R-nordic-hall-studio-still-wall-hooks-2": {
+   "set": "fb123",
+   "why": "eye x1-x2: shadow side: the hooks cast their shadow to the left (the house light falls from the left, the shadow goes right and down); a raw matter, not the mask: a retake (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -2.81,
+      "dL_p99": 0.0
+     },
+     "right": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -4.19,
+      "dL_p99": -0.35
+     }
+    },
+    "product_rmax": 0.391,
+    "shadow_rmax_p999": 0.423,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.18,
+     "dL_p99": 0.14,
+     "n": 3648
+    },
+    "backdrop_edge": {
+     "grad_max": 3.1,
+     "grad_p9999": 1.08,
+     "px_over_1": 249
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 1071,
+    "px_changed_over_1L": 39684,
+    "max_dL": 12.26
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "wall-hooks-aliexpress-pine-oval-pegs-4pcs",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-wall-hooks-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "4c07f71a0dafb5f953046a75e2054b4ae5549c727fd82a0ce7e98f6fcbb03b66",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-nordic-hall-studio-still-wall-hooks-3": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": -2.81,
+      "dL_p99": 0.0
+     },
+     "right": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -3.16,
+      "dL_p99": -0.7
+     }
+    },
+    "product_rmax": 0.374,
+    "shadow_rmax_p999": 0.393,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.15,
+     "n": 3426
+    },
+    "backdrop_edge": {
+     "grad_max": 2.3,
+     "grad_p9999": 0.76,
+     "px_over_1": 51
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 516,
+    "px_changed_over_1L": 25154,
+    "max_dL": 13.16
+   },
+   "recipe": "lit+rim",
+   "fill": 0.72,
+   "rim_clamp": {
+    "band_px": 6,
+    "px": 16
+   },
+   "card_id": "wall-hooks-cj-light-wood-rail-5-brass-pegs-58",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-wall-hooks-3.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "1a53726645f370598fb9c21865e08cd714073831340ad4a7492ce9b018c886ee",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-hall-studio-still-wall-hooks-3.webp",
+   "ok": true
+  },
+  "R-nordic-living-room-studio-still-accent-sconces-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -20.9,
+      "dL_p99": -4.9
+     },
+     "down": {
+      "dL_p50": -8.54,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.376,
+    "shadow_rmax_p999": 0.421,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": false,
+     "dL_max": 0.0,
+     "dL_p99": 0.0,
+     "n": 0
+    },
+    "backdrop_edge": {
+     "grad_max": 2.99,
+     "grad_p9999": 2.45,
+     "px_over_1": 616
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": false,
+    "seam_px": 43,
+    "px_changed_over_1L": 558,
+    "max_dL": 5.96
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "accent-sconces-aliexpress-indoor-stone-wall-lamp",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-living-room-studio-still-accent-sconces-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "70972bb5c57433525096cf4524bda48dae9778301e153630505320ec3074d85d",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-living-room-studio-still-accent-sconces-1.webp",
+   "ok": true
+  },
+  "R-nordic-living-room-studio-still-wall-decor-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -4.9,
+      "dL_p99": -1.4
+     },
+     "down": {
+      "dL_p50": -4.55,
+      "dL_p99": -0.35
+     }
+    },
+    "product_rmax": 0.374,
+    "shadow_rmax_p999": 0.421,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.18,
+     "dL_p99": 0.16,
+     "n": 2900
+    },
+    "backdrop_edge": {
+     "grad_max": 2.02,
+     "grad_p9999": 1.01,
+     "px_over_1": 66
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 564,
+    "px_changed_over_1L": 8696,
+    "max_dL": 6.31
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "wall-decor-aliexpress-natural-raffia-woven-bohemian-763597",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-living-room-studio-still-wall-decor-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "610626b1283c4f32f096f6f886eed1627f0df25cf0f56264f6c0f27198539a63",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-living-room-studio-still-wall-decor-1.webp",
+   "ok": true
+  },
+  "R-nordic-master-studio-still-basket-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.14,
+      "dL_p99": -0.7
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.427,
+    "shadow_rmax_p999": 0.473,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.22,
+     "dL_p99": 0.16,
+     "n": 3688
+    },
+    "backdrop_edge": {
+     "grad_max": 2.4,
+     "grad_p9999": 1.84,
+     "px_over_1": 1060
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 547,
+    "px_changed_over_1L": 12041,
+    "max_dL": 8.71
+   },
+   "recipe": "lit+rim",
+   "fill": 0.72,
+   "rim_clamp": {
+    "band_px": 6,
+    "px": 3793
+   },
+   "card_id": "basket-cj-cotton-rope-white",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-master-studio-still-basket-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "592cc308e5b937f01b3b7ce6233e631294b3f5d73b4bdd3f4442ed9103d14c2d",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-master-studio-still-basket-1.webp",
+   "ok": true
+  },
+  "R-nordic-master-studio-still-bedding-3": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -5.0,
+      "dL_p99": -0.7
+     },
+     "down": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.383,
+    "shadow_rmax_p999": 0.418,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.21,
+     "dL_p99": 0.16,
+     "n": 3684
+    },
+    "backdrop_edge": {
+     "grad_max": 2.48,
+     "grad_p9999": 1.65,
+     "px_over_1": 350
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 612,
+    "px_changed_over_1L": 19021,
+    "max_dL": 9.84
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-master-studio-still-bedding-3.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "1b863db599390c62486926f2100afcf661c48f4031f0f56b2dd137ad8a326a85",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-master-studio-still-bedding-3.webp",
+   "ok": true
+  },
+  "R-nordic-master-studio-still-bedside-sconces-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "right": {
+      "dL_p50": -7.82,
+      "dL_p99": -1.75
+     },
+     "down": {
+      "dL_p50": -4.55,
+      "dL_p99": -0.45
+     }
+    },
+    "product_rmax": 0.436,
+    "shadow_rmax_p999": 0.464,
+    "fill": 0.68,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.15,
+     "dL_p99": 0.13,
+     "n": 1012
+    },
+    "backdrop_edge": {
+     "grad_max": 2.52,
+     "grad_p9999": 2.32,
+     "px_over_1": 494
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 1236,
+    "px_changed_over_1L": 10506,
+    "max_dL": 9.34
+   },
+   "recipe": null,
+   "fill": 0.68,
+   "first": {
+    "fill": 0.72,
+    "why": "product r 0.462; shadow r 0.488"
+   },
+   "card_id": "bedside-sconces-cj-linen-half-drum-black-trim",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-master-studio-still-bedside-sconces-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "648424168552753c2e82fece2ac83a52f62a407bf29fec9c82c02a57117e46b6",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-master-studio-still-bedside-sconces-1.webp",
+   "ok": true
+  },
+  "R-nordic-master-studio-still-cushions-5": {
+   "set": "remask",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.08,
+      "dL_p99": 0.35
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.457,
+    "shadow_rmax_p999": 0.453,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.14,
+     "n": 2652
+    },
+    "backdrop_edge": {
+     "grad_max": 2.95,
+     "grad_p9999": 2.11,
+     "px_over_1": 1215
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 572,
+    "px_changed_over_1L": 22386,
+    "max_dL": 17.16
+   },
+   "recipe": "lit+rim",
+   "fill": 0.72,
+   "rim_clamp": {
+    "band_px": 6,
+    "px": 5272
+   },
+   "card_id": "cushions-cj-chenille-check-milky-white",
+   "src": "assets/renders/fb101-ap3-stills-2026-12-17/R-nordic-master-studio-still-cushions-5.png",
+   "raw_sha256": "f1bb5e6af846ccb0e784937538a8723fec726e66622075156c673305d7c49610",
+   "before": {
+    "set": "mock37",
+    "decision": "faded",
+    "webp": "R-nordic-master-studio-still-cushions-5.webp"
+   },
+   "decision": "remade",
+   "use": "fade",
+   "webp": "R-nordic-master-studio-still-cushions-5.webp",
+   "ok": true
+  },
+  "R-nordic-master-studio-still-floor-lamp-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.75,
+      "dL_p99": -0.35
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.35
+     },
+     "right": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.413,
+    "shadow_rmax_p999": 0.44,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.18,
+     "dL_p99": 0.15,
+     "n": 2415
+    },
+    "backdrop_edge": {
+     "grad_max": 1.95,
+     "grad_p9999": 0.82,
+     "px_over_1": 24
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 849,
+    "px_changed_over_1L": 28818,
+    "max_dL": 16.7
+   },
+   "recipe": "lit+rim",
+   "fill": 0.72,
+   "rim_clamp": {
+    "band_px": 6,
+    "px": 845
+   },
+   "card_id": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-master-studio-still-floor-lamp-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "7bbf0812844bef15d61ebb1bfd8b3ff0dfe8815d37e0b4937820c08af18301e9",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-master-studio-still-floor-lamp-1.webp",
+   "ok": true
+  },
+  "R-nordic-master-studio-still-magazine-holder-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -4.9,
+      "dL_p99": -1.75
+     },
+     "down": {
+      "dL_p50": -3.86,
+      "dL_p99": -1.05
+     }
+    },
+    "product_rmax": 0.419,
+    "shadow_rmax_p999": 0.47,
+    "fill": 0.68,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.19,
+     "dL_p99": 0.16,
+     "n": 1012
+    },
+    "backdrop_edge": {
+     "grad_max": 2.25,
+     "grad_p9999": 0.8,
+     "px_over_1": 26
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 282,
+    "px_changed_over_1L": 4577,
+    "max_dL": 5.44
+   },
+   "recipe": null,
+   "fill": 0.68,
+   "first": {
+    "fill": 0.72,
+    "why": "shadow r 0.496"
+   },
+   "card_id": "magazine-holder-cj-felt-log-basket",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-master-studio-still-magazine-holder-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "563f2b5723d35095be9d29301bc29781e1345f6c9bf61073b553e653f74e9124",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-master-studio-still-magazine-holder-1.webp",
+   "ok": true
+  },
+  "R-nordic-master-studio-still-pendant-1": {
+   "set": "fb123",
+   "why": "product r 0.503; shadow r 0.504; centre [0.5, 0.361]",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -2.81,
+      "dL_p99": -0.7
+     },
+     "down": {
+      "dL_p50": -2.11,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.503,
+    "shadow_rmax_p999": 0.504,
+    "fill": 0.722,
+    "centre": [
+     0.5,
+     0.361
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.18,
+     "dL_p99": 0.15,
+     "n": 1792
+    },
+    "backdrop_edge": {
+     "grad_max": 0.85,
+     "grad_p9999": 0.45,
+     "px_over_1": 0
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 169,
+    "px_changed_over_1L": 15698,
+    "max_dL": 10.07
+   },
+   "recipe": null,
+   "fill": 0.72,
+   "card_id": "pendant-cj-light-wood-slat-drum-43",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-master-studio-still-pendant-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "41373ddc42082d637fbc0fca806329f5ecf12c9be76a0267e92595eb6f1357f8",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-nordic-master-studio-still-pendant-9": {
+   "set": "fb123",
+   "why": "product r 0.509; shadow r 0.508; fill 0.771; centre [0.5, 0.386]",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -3.14,
+      "dL_p99": -1.05
+     },
+     "down": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.509,
+    "shadow_rmax_p999": 0.508,
+    "fill": 0.771,
+    "centre": [
+     0.5,
+     0.386
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.18,
+     "dL_p99": 0.15,
+     "n": 1741
+    },
+    "backdrop_edge": {
+     "grad_max": 2.28,
+     "grad_p9999": 1.32,
+     "px_over_1": 202
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 250,
+    "px_changed_over_1L": 26781,
+    "max_dL": 13.49
+   },
+   "recipe": null,
+   "fill": 0.72,
+   "card_id": "pendant-cj-oak-stem-fabric-drum",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-master-studio-still-pendant-9.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "d288b5e3adfd23cdd065397000bddc74dc41c996a4849b0e7bda0cb5ec2cc2b5",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-nordic-master-studio-still-pillowcases-2": {
+   "set": "remask",
+   "why": "eye x1-x2: not clean at x1-x2: the left pillow end fades out (lit) (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.0
+     },
+     "left": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.35
+     },
+     "right": {
+      "dL_p50": -4.19,
+      "dL_p99": -0.02
+     },
+     "down": {
+      "dL_p50": -1.75,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.409,
+    "shadow_rmax_p999": 0.435,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.23,
+     "dL_p99": 0.16,
+     "n": 3384
+    },
+    "backdrop_edge": {
+     "grad_max": 3.01,
+     "grad_p9999": 1.38,
+     "px_over_1": 794
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 1032,
+    "px_changed_over_1L": 41767,
+    "max_dL": 13.33
+   },
+   "recipe": "lit",
+   "fill": null,
+   "card_id": "pillowcases-cj-linen-pair-coconut-button",
+   "src": "assets/renders/fb101-ap2-stills-2026-12-17/R-nordic-master-studio-still-pillowcases-2.png",
+   "raw_sha256": "d46173b434303ba2acd377cdb6b8f8212bceda1241180ec14ed2f5b47d4d28d0",
+   "before": {
+    "set": "mock37",
+    "decision": "faded",
+    "webp": "R-nordic-master-studio-still-pillowcases-2.webp"
+   },
+   "note": "off the site: its product falls back as before MOCK37 (no studio still)",
+   "decision": "off",
+   "use": "none",
+   "ok": false
+  },
+  "R-nordic-master-studio-still-pillowcases-3": {
+   "set": "remask",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -4.3,
+      "dL_p99": -1.4
+     },
+     "down": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.68
+     }
+    },
+    "product_rmax": 0.418,
+    "shadow_rmax_p999": 0.435,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.18,
+     "dL_p99": 0.14,
+     "n": 3612
+    },
+    "backdrop_edge": {
+     "grad_max": 4.22,
+     "grad_p9999": 1.97,
+     "px_over_1": 3535
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 997,
+    "px_changed_over_1L": 29980,
+    "max_dL": 12.34
+   },
+   "recipe": "lit+rim",
+   "fill": 0.72,
+   "rim_clamp": {
+    "band_px": 6,
+    "px": 1296
+   },
+   "card_id": "pillowcases-cj-washed-linen-envelope-pair-48x74-half-white",
+   "src": "assets/renders/fb101-ap3-stills-2026-12-17/R-nordic-master-studio-still-pillowcases-3.png",
+   "raw_sha256": "f101f84b8c0256411a5a0984fb6070071dc209c05e528638692ce07eeb34bf7f",
+   "before": {
+    "set": "mock37",
+    "decision": "faded",
+    "webp": "R-nordic-master-studio-still-pillowcases-3.webp"
+   },
+   "decision": "remade",
+   "use": "fade",
+   "webp": "R-nordic-master-studio-still-pillowcases-3.webp",
+   "ok": true
+  },
+  "R-nordic-master-studio-still-planter-1": {
+   "set": "fb123",
+   "why": "product r 0.467; shadow r 0.488",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": -2.46,
+      "dL_p99": -0.43
+     },
+     "right": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -2.81,
+      "dL_p99": 0.0
+     }
+    },
+    "product_rmax": 0.467,
+    "shadow_rmax_p999": 0.488,
+    "fill": 0.68,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.17,
+     "dL_p99": 0.14,
+     "n": 1928
+    },
+    "backdrop_edge": {
+     "grad_max": 0.99,
+     "grad_p9999": 0.83,
+     "px_over_1": 0
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 541,
+    "px_changed_over_1L": 7141,
+    "max_dL": 9.98
+   },
+   "recipe": null,
+   "fill": 0.68,
+   "first": {
+    "fill": 0.72,
+    "why": "product r 0.495; shadow r 0.516"
+   },
+   "card_id": "planter-cj-seagrass-belly",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-master-studio-still-planter-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "e53e081b74ac0a76ceb9bab13d6d7187aa3fc0e4d723249406ec082d2dd0bfca",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-nordic-master-studio-still-throw-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -1.4,
+      "dL_p99": 0.68
+     },
+     "down": {
+      "dL_p50": -1.05,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.373,
+    "shadow_rmax_p999": 0.376,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.2,
+     "dL_p99": 0.16,
+     "n": 3190
+    },
+    "backdrop_edge": {
+     "grad_max": 1.44,
+     "grad_p9999": 0.94,
+     "px_over_1": 21
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 579,
+    "px_changed_over_1L": 32901,
+    "max_dL": 23.3
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "throw-cj-waffle-blanket-200x230-beige",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-nordic-master-studio-still-throw-1.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "c0c67b60c1043644c21b47867b8391bcac6f2565ff23297c22f50b90b1c47df2",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-nordic-master-studio-still-throw-1.webp",
+   "ok": true
+  },
+  "R-warm-modern-bath-studio-still-toothbrush-cup-2": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -1.4,
+      "dL_p99": -0.35
+     },
+     "left": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": -6.67,
+      "dL_p99": -0.35
+     },
+     "down": {
+      "dL_p50": -2.81,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.454,
+    "shadow_rmax_p999": 0.48,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.18,
+     "dL_p99": 0.16,
+     "n": 1012
+    },
+    "backdrop_edge": {
+     "grad_max": 2.84,
+     "grad_p9999": 2.24,
+     "px_over_1": 653
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 819,
+    "px_changed_over_1L": 10453,
+    "max_dL": 12.66
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "toothbrush-cup-cj-travertine-look-cup-milktea",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-warm-modern-bath-studio-still-toothbrush-cup-2.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "121dfc4a79c2d9529036823e1bd99b5357af944e319e99e6ed75dc27f6223df3",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-warm-modern-bath-studio-still-toothbrush-cup-2.webp",
+   "ok": true
+  },
+  "R-warm-modern-bath-studio-still-vanity-sconces-3": {
+   "set": "fb123",
+   "why": "eye x1-x2: shadow side: the sconce casts its shadow to the left (the house light falls from the left, the shadow goes right and down); a raw matter, not the mask: a retake (frontend-dev, MOCK40)",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.35,
+      "dL_p99": 0.7
+     },
+     "left": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.35
+     },
+     "right": {
+      "dL_p50": -7.46,
+      "dL_p99": -2.78
+     },
+     "down": {
+      "dL_p50": -3.51,
+      "dL_p99": 0.35
+     }
+    },
+    "product_rmax": 0.382,
+    "shadow_rmax_p999": 0.405,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.17,
+     "dL_p99": 0.14,
+     "n": 1940
+    },
+    "backdrop_edge": {
+     "grad_max": 1.71,
+     "grad_p9999": 0.98,
+     "px_over_1": 73
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 1125,
+    "px_changed_over_1L": 10886,
+    "max_dL": 9.81
+   },
+   "recipe": null,
+   "fill": null,
+   "card_id": "vanity-sconces-aliexpress-walnut-color-yellow-travertine-332886",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-warm-modern-bath-studio-still-vanity-sconces-3.png",
+   "sku": null,
+   "option": null,
+   "raw_sha256": "ede722130e15488693819a7e4fbc9947e44d80253238b1c7f76c32cf49d7a5e6",
+   "decision": "out",
+   "use": "none",
+   "ok": false
+  },
+  "R-warm-modern-living-room-studio-still-floor-lamp-1": {
+   "set": "fb123",
+   "why": "",
+   "check2": {
+    "backdrop_lab": [
+     91.9,
+     1.02,
+     6.91
+    ],
+    "halo_by_side": {
+     "up": {
+      "dL_p50": -0.7,
+      "dL_p99": 0.68
+     },
+     "left": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "right": {
+      "dL_p50": 0.0,
+      "dL_p99": 0.7
+     },
+     "down": {
+      "dL_p50": -0.02,
+      "dL_p99": 0.7
+     }
+    },
+    "product_rmax": 0.361,
+    "shadow_rmax_p999": 0.386,
+    "fill": 0.721,
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "raw_edge": {
+     "present": true,
+     "dL_max": 0.19,
+     "dL_p99": 0.16,
+     "n": 3454
+    },
+    "backdrop_edge": {
+     "grad_max": 2.08,
+     "grad_p9999": 1.12,
+     "px_over_1": 118
+    }
+   },
+   "fade": {
+    "present": true,
+    "ramp_px": 96,
+    "raw_border": true,
+    "seam_px": 0,
+    "px_changed_over_1L": 15407,
+    "max_dL": 3.62
+   },
+   "recipe": "lit+rim",
+   "fill": 0.72,
+   "rim_clamp": {
+    "band_px": 6,
+    "px": 3023
+   },
+   "card_id": "floor-lamp-aliexpress-pleated-walnut-37x158-062736-master",
+   "qa": "pass",
+   "src": "assets/renders/fb123-stills-new-2026-12-19/R-warm-modern-living-room-studio-still-floor-lamp-1.png",
+   "sku": "12000050765059486",
+   "option": {
+    "size": "a-d37cm-h158cm",
+    "other": "warm-light"
+   },
+   "raw_sha256": "43ce28e3616109c4bc87a8190521b75f6f5885efe371dacfc4f6807a699c9a0f",
+   "decision": "new",
+   "use": "fade",
+   "webp": "R-warm-modern-living-room-studio-still-floor-lamp-1.webp",
+   "ok": true
+  }
+ }
+}

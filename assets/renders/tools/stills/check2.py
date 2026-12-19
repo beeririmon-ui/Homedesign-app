@@ -1,6 +1,7 @@
 """check2.py <slot> <sku.jpg> <sel> [out_dir]: the 2.1 checks on out/<slot>.png (+ -mask.png, raw matte for the edge):
 backdrop, halo by side (ring 4-40 px vs the far field), edge (alpha 10-90% width), circle (product r<=0.46, shadow end <0.48),
-fill, centre, and the main colour dE00 against the SKU photo (raw and exposure-matched). sel: all | dark | leather | brown"""
+fill, centre, the raw-border edge (MOCK39: dL* across the raw frame's border <= 1.0, studio.RAW_EDGE_MAX) and the backdrop's
+steepest step, and the main colour dE00 against the SKU photo (raw and exposure-matched). sel: all | dark | leather | brown"""
 import json, sys, os
 import numpy as np, cv2
 from PIL import Image
@@ -8,6 +9,8 @@ import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.dirname(_o
 from hd_paths import CODE as _CODE, ST  # noqa: E402
 sys.path.insert(0, _o.path.join(_CODE, 'assets/renders/wheel-studio/warm-modern/tools'))
 from common import de00, main_colour, to_lin, to_srgb  # noqa
+sys.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
+import studio as _studio  # noqa: E402  (MOCK39: the raw-border and backdrop edge checks)
 import sys as _sys_h  # noqa: E402
 if __name__ == '__main__' and _sys_h.argv[1:2] in (['-h'], ['--help']):
     print(__doc__ or 'no usage text'); raise SystemExit(0)
@@ -42,6 +45,11 @@ if os.path.exists(ap):
     band = ((A > 0.1) & (A < 0.9)).sum(); per = cv2.findContours(((A > 0.5) * 255).astype(np.uint8), cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)[0]
     P = sum(cv2.arcLength(c, True) for c in per)
     edge = round(float(band / max(P, 1)), 2)
+# MOCK39: a hard edge on the backdrop or its shadow: across the raw frame's border (its footprint, -frame.png, saved by
+# studio.from_raw), and the steepest L* step anywhere off the product (no footprint needed)
+fp = f'{D}/out/{slot}-frame.png'
+raw_edge = _studio.raw_edge(o, np.asarray(Image.open(fp)).astype(np.float32) / 255, m) if os.path.exists(fp) else None
+bd_edge = _studio.backdrop_edge(o, m)
 # colour
 s = np.asarray(Image.open(skuf).convert('RGB')).astype(np.float32) / 255
 Ls = lab(s)
@@ -89,7 +97,7 @@ Yo, Ys = float(lin(c_o) @ [0.2126, 0.7152, 0.0722]), float(lin(c_s) @ [0.2126, 0
 k = Yo / max(Ys, 1e-6)
 c_sk = cv2.cvtColor(np.float32(np.clip(to_srgb(lin(c_s) * k), 0, 1))[None, None], cv2.COLOR_RGB2Lab)[0, 0]
 rec = dict(slot=slot, backdrop_lab=[round(float(v), 2) for v in np.median(L[far], 0)], halo_by_side=halo, ring_px_lighter_1L=lighter,
-           product_rmax=round(prod_rmax, 3), shadow_rmax_p999=round(sh_p999, 3), edge_10_90_px=edge,
+           product_rmax=round(prod_rmax, 3), shadow_rmax_p999=round(sh_p999, 3), edge_10_90_px=edge, raw_edge=raw_edge, backdrop_edge=bd_edge,
            fill=round(float(max(xs.max() - xs.min(), ys.max() - ys.min()) / N), 3), centre=[round(cx / N, 3), round(cy / N, 3)],
            render_lab=[round(float(v), 1) for v in c_o], sku_lab=[round(float(v), 1) for v in c_s], de00=round(de00(c_o, c_s), 2),
            de00_exposure_matched=round(de00(c_o, c_sk), 2), exposure_k=round(k, 3), px=[int(sr.sum()), int(ss.sum())])

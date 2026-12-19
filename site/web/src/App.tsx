@@ -20,6 +20,8 @@ const Legal = lazyPage('legal', () => import('./pages/Legal').then((m) => m.Lega
 // MOCK1: the wow-tour mock-up, a chunk of its own, behind HD_PUBLIC=0 (__TOUR__ folds the import away in a public build)
 const Tour = typeof __TOUR__ !== 'undefined' && __TOUR__ ? lazyPage('tour', () => import('./tour/TourPage').then((m) => m.TourPage)) : null;
 // FB45 (FB43): a tour room's "coming soon" product, behind the same flag (it reads the tour's data)
+// MOCK37 (FB123): the shop's page, behind the same flag
+const ShopPage = typeof __TOUR__ !== 'undefined' && __TOUR__ ? lazyPage('shop', () => import('./pages/Shop').then((m) => m.ShopPage)) : null;
 const Soon = typeof __TOUR__ !== 'undefined' && __TOUR__ ? lazyPage('soon', () => import('./pages/Soon').then((m) => m.Soon)) : null;
 
 /** MOCK13 (FB34): the share build's closed shop */
@@ -70,6 +72,8 @@ export function Page({ route }: { route: Route }) {
       return <Legal page={route.page} />;
     case 'tour':
       return Tour ? <Tour /> : <NotFound />;
+    case 'shop':
+      return ShopPage ? <ShopPage /> : <NotFound />;
     case 'soon':
       return Soon ? <Soon room={route.room} slot={route.slot} pos={route.pos} /> : <NotFound />;
     default:

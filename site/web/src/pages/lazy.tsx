@@ -12,7 +12,7 @@ import type { ComponentType, JSX } from 'preact';
 import { useEffect } from 'preact/hooks';
 import type { Route } from '../router';
 
-export type LazyName = 'product' | 'cart' | 'checkout' | 'order' | 'mock-pay' | 'legal' | 'tour' | 'soon';
+export type LazyName = 'product' | 'cart' | 'checkout' | 'order' | 'mock-pay' | 'legal' | 'tour' | 'soon' | 'shop';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- each page has its own props; the call sites are typed
 type AnyPage = ComponentType<any>;
@@ -65,6 +65,7 @@ export function lazyNameOf(route: Route): LazyName | null {
     case 'legal':
     case 'tour':
     case 'soon':
+    case 'shop':
       return route.name;
     default:
       return null;

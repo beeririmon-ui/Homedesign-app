@@ -1,0 +1,126 @@
+{
+ "R-japandi-hall-studio-still-umbrella-stand-1": {
+  "card_id": "umbrella-stand-cj-solid-wood-umbrella-bucket-hex-19x49",
+  "verdict": "pass",
+  "reasons": [
+   "info: square walnut bucket, open top, empty; matches the walnut SKU CJYD231228702BY (option shape square, color walnut)",
+   "info: the post cause is fixed: the shadow falls to the lower right, the left of the stand is clean at x1-x2",
+   "info: dE00 3.17 (exposure-matched) vs the walnut SKU photo; 2.34 vs the option hex #6B4A33",
+   "info: a thin bottom-panel line at the foot, seen only at x2; below threshold",
+   "info: pixcheck no copy (3 inliers max, 10 photos)",
+   "post (studio.from_raw kind flat, re-run by QA): clean outline; image-session check2 ok, fill 0.721, centre 0.5/0.5"
+  ],
+  "src_path": "assets/renders/fb123-post-retake-2026-12-19/R-japandi-hall-studio-still-umbrella-stand-1.png"
+ },
+ "R-modern-country-master-studio-still-bedside-sconces-1": {
+  "card_id": "accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on",
+  "verdict": "fail",
+  "reasons": [
+   "post: the left sconce's wall shadow is rebuilt as a detached, box-shaped brown smudge that floats between and under the two shades, with hard vertical sides. You see it at x1, both in the image session's sheet-post.jpg and in QA's own re-run of the post. The post cause (a shadow on the left) traded for a new artefact",
+   "shape (new finding; the earlier take had the same shape and QA passed it in qa-fb123-stills): the SKU (gold, IN_ROOM, photos 00/04/05) is a slim trumpet. It is narrow at the top under a brass cone cap, its straight flutes widen to a fine crimped rim, and it has no shoulder. The still is a round-shouldered bluebell with a small dome cap and a deep petal-scallop hem. You see this at x1, and it does not match the product sold",
+   "info: pair, brass swan-neck arms and round plates are right; dE00 2.77 (exposure-matched) vs the card hex #F4F1EA",
+   "info: pixcheck no copy (2 inliers max, 6 photos)",
+   "fix: render-agent, a retake with a rewritten shape line ('a slim fluted trumpet shade, narrow at the top under a brass cone cap, widening in straight flutes to a fine crimped rim; no rounded shoulder, not a bell, not petal scallops'), within section 7"
+  ],
+  "src_path": "assets/renders/fb123-post-retake-2026-12-19/R-modern-country-master-studio-still-bedside-sconces-1.png"
+ },
+ "R-nordic-hall-studio-still-umbrella-stand-1": {
+  "card_id": "umbrella-stand-cj-solid-wood-umbrella-bucket-hex-19x49",
+  "verdict": "borderline",
+  "reasons": [
+   "SKU mapping: the still is a faithful hexagonal dark-wood bucket. It matches hex-dark CJYD231228703CX, the card's IN_ROOM and default SKU (dE00 2.82 exposure-matched vs photo 02; 10.0 vs paulownia-light). But data/selections/hall.nordic.json gives option {wood: paulownia}, and the index option_value is paulownia-dark (CJYD231228705EV). On the card, both paulownia SKUs are 'square straight' (photos 04/05), and no hexagonal paulownia exists. Published under paulownia-dark, the customer would see a hexagon and receive a square",
+   "fix (0 tokens): master-designer sets the nordic pick to hex-dark (the selection's own 'why' says hexagonal; it also says 'verify the paulownia SKU'), and the still is published under that option. If master-designer wants paulownia, the still fails on shape and needs a square retake",
+   "info: the post cause is fixed: the shadow falls to the lower right, the left is clean",
+   "info: pixcheck no copy (4 inliers max, NCC 0.005, 10 photos)",
+   "post (studio.from_raw kind flat, re-run by QA): clean; image-session check2 ok, fill 0.721"
+  ],
+  "src_path": "assets/renders/fb123-post-retake-2026-12-19/R-nordic-hall-studio-still-umbrella-stand-1.png"
+ },
+ "R-warm-modern-bath-studio-still-vanity-sconces-3": {
+  "card_id": "vanity-sconces-aliexpress-walnut-color-yellow-travertine-332886",
+  "verdict": "pass",
+  "reasons": [
+   "info: a slim travertine cylinder with the front slot, open top and bottom, on a narrow walnut back block; matches the in-room style B 28 cm (photos 00/03/04)",
+   "info: the post cause is fixed: the wall shadow falls to the right, nothing on the left",
+   "info: the stone reads a step darker and more banded than the SKU's pale pitted cream. dE00 5.1 exposure-matched vs the SKU photo (lit by its own glow, k 0.39); 4.29 vs the card hex per the auto gate",
+   "info: pixcheck no copy (3 inliers max, 7 photos)",
+   "post: colourfix toward the card hex #D8C3A5 (studio-stills 4: 3.5-5 = fix in code), then check2 <= 3.5 before publish"
+  ],
+  "src_path": "assets/renders/fb123-post-retake-2026-12-19/R-warm-modern-bath-studio-still-vanity-sconces-3.png"
+ },
+ "R-boho-hall-studio-still-console-vessel-1": {
+  "card_id": "nightstand-vase-cj-wabi-stoneware-flared-23",
+  "verdict": "pass",
+  "reasons": [
+   "info: a funnel neck in grey speckled clay over a dark-brown ball belly; matches the 'Type B Big Mouth' (gallery 01/02), as QA passed it before",
+   "info: the post cause is fixed: QA's default post re-run shows a clean outline and no sliver of the backdrop",
+   "info: the SKU has a small pinched pour-lip at the rim and a short foot ring; the still has neither, a below-threshold detail -> FB123P-L2",
+   "info: dE00 6.1 exposure-matched vs gallery 01 (a mixed two-tone glaze); eye decided",
+   "info: pixcheck no copy (2 inliers max, 6 photos)",
+   "post (default, not lit+rim): image-session check2 ok, fill 0.721"
+  ],
+  "src_path": "assets/renders/fb123-post-retake-2026-12-19/R-boho-hall-studio-still-console-vessel-1.png"
+ },
+ "R-modern-country-dining-studio-still-dining-pendant-1": {
+  "card_id": "dining-pendant-aliexpress-pleated-cone-shade-41",
+  "verdict": "pass",
+  "reasons": [
+   "info: a white accordion-pleated cone with a pleated top frill and an E27 ring with spokes, shade only; matches the white SKU 12000043515055097 (IN_ROOM)",
+   "info: visible h/w about 0.79 vs 0.75 in the SKU photo at a similar elevation (+5%)",
+   "info: the post cause is fixed: centred (check2 centre 0.5/0.5)",
+   "info: dE00 5.83 exposure-matched vs the SKU photo on white; 2.88 vs the card hex",
+   "info: pixcheck no copy (3 inliers max, 14 photos)",
+   "post (kind pendant): image-session check2 ok, fill 0.721"
+  ],
+  "src_path": "assets/renders/fb123-post-retake-2026-12-19/R-modern-country-dining-studio-still-dining-pendant-1.png"
+ },
+ "R-nordic-dining-studio-still-dining-pendant-2": {
+  "card_id": "dining-pendant-cj-black-ring-cloth-lantern-50",
+  "verdict": "borderline",
+  "reasons": [
+   "detail: the lantern now has about twice the SKU's ribs, 9 black lines across the front against 5 in the 50 cm SKU photo 01 (and in gallery 07/08). The earlier take had 5-6, which was right. You see it at x1: the lantern reads as a finely caged ball, not the SKU's broad panels",
+   "staging: a black ceiling canopy and a twisted cord are in frame. The SKU shows a plain thin black wire, and spec D says the cord leaves the frame",
+   "info: flattened shape right: lantern h/w 0.765 vs 36/50 = 0.72 (+6%); black top collar and bottom ring right",
+   "info: the post cause is fixed with kind flat: centred, r inside 0.46",
+   "info: pixcheck no copy (3 inliers max, 7 photos)",
+   "fix: master-designer decides. A 0-token alternative is the earlier take (assets/renders/fb123-stills-new-2026-12-19, ribs right). Its only fault was framing (product r 0.505, centre 0.406), so post it in code with kind flat at fill 0.72 and re-run check2"
+  ],
+  "src_path": "assets/renders/fb123-post-retake-2026-12-19/R-nordic-dining-studio-still-dining-pendant-2.png"
+ },
+ "R-modern-country-dining-studio-still-bench-pad-2": {
+  "card_id": "bench-pad-aliexpress-double-piping-cushion-130x35x5",
+  "verdict": "pass",
+  "reasons": [
+   "info: a long flat boxed pad lying flat, with piping on the top and bottom edges; about 130:35:5; cream matches the rice-white family. Eye decided (dE00 6.4 exposure-matched vs the macro swatch, like the earlier pass at 6.44)",
+   "info: the post cause is fixed: the top edge is whole at x1-x2",
+   "info: the 'dark tab' under the right end is a zip pull (the card sells a removable cover), so it is faithful. It shows only at x2 -> FB123P-L1",
+   "info: pixcheck no copy (2 inliers max, 10 photos)",
+   "post (default): image-session check2 ok, fill 0.721"
+  ],
+  "src_path": "assets/renders/fb123-post-retake-2026-12-19/R-modern-country-dining-studio-still-bench-pad-2.png"
+ },
+ "R-nordic-dining-studio-still-centerpiece-vase-2": {
+  "card_id": "floor-vase-aliexpress-capiron-zen-ceramic",
+  "verdict": "borderline",
+  "reasons": [
+   "cut-out: with recipe lit+rim, two small pale nicks sit on the lower left contour of the body. QA's re-run of the post confirms them at x2, and a defect seen at x2 counts (EFF1.3). The default post tears the left side, as the image session found",
+   "info: shape and texture right: a slim teardrop with a long thin neck and fine throwing rings. h/w about 2.73 vs 2.8 in SKU photo 01 (the card's 25/8 = 3.1 is nominal)",
+   "info: dE00 5.2-6.2 exposure-matched vs the SKU photos (white vs off-white); eye decided as before",
+   "info: pixcheck no copy (0 inliers, 9 photos)",
+   "fix (0 tokens): render-agent fills the two nicks in code (a mask close or defringe on the left contour), then check2; no retake"
+  ],
+  "src_path": "assets/renders/fb123-post-retake-2026-12-19/R-nordic-dining-studio-still-centerpiece-vase-2.png"
+ },
+ "R-mediterranean-kitchen-studio-still-bench-pad-1": {
+  "card_id": "bench-pad-aliexpress-linen-look-box-cushion-130x35x5",
+  "verdict": "fail",
+  "reasons": [
+   "staging (the question in the brief): not faithful. Every supplier photo of this listing shows the boxed pad lying flat: stacked (238), on a seat or bench (239/240), and in the thickness diagram (240). The one upright cushion in gallery 241 is a back cushion on a wall, a different use. Standing on its long edge, the 130x35 face upright, the pad reads at x1 as a backrest or wall panel, not the bench seat pad sold in the kitchen. The earlier take (fb101-ap2) lay flat and passed QA (qa-fb122)",
+   "cut-out: with recipe pad, light nicks sit on the top edge at the left (x2), as the image session found",
+   "info: khaki 130x35x5 (12000045641914363, IN_ROOM); dE00 3.14 exposure-matched vs the option hex #BFAE8A. The listing's swatch photos are not a reliable reference: rice-gray (00) measures lighter than khaki (34)",
+   "info: pixcheck no copy (0 inliers) on 10 of the listing's 13 photos (QA's cache qa123/sup holds the same listing under the 110x35x5 card, same SKU ids and URLs). Photos 204, 242 and 243 are not in it, so pixcheck must complete on all 13 before any publish (the index says 'pending')",
+   "fix: render-agent. Either a take that lies flat, with the added framing and cut-out lines, within section 7; or (0 tokens) repair the earlier flat take's top-left notch and shadow edge in code. master-designer picks"
+  ],
+  "src_path": "assets/renders/fb123-post-retake-2026-12-19/R-mediterranean-kitchen-studio-still-bench-pad-1.png"
+ }
+}

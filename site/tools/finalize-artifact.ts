@@ -207,6 +207,9 @@ if (!SHARE)
     for (const f of o.files) if (f.artifact) files.add(`products/${pid}/${f.name}.${supplier.width}.webp`);
 
 // MOCK33 (FB97.1): the tour's products the shop fetches after the room is shown (tools/make-shop-extra.ts)
+// MOCK37 (FB123): the sheets of the FB101/FB119 stills QA passed, for the product pages and the shop (tools/make-stills.ts)
+const stillsShop = sitePath('.generated/stills-shop.json');
+if (existsSync(stillsShop)) for (const src of (JSON.parse(readFileSync(stillsShop, 'utf8')) as { sheets: string[] }).sheets) files.add(`${src}.webp`);
 const shopExtra = JSON.parse(readFileSync(sitePath('.generated/shop-extra-file.json'), 'utf8')) as { src: string | null };
 if (shopExtra.src) files.add(shopExtra.src);
 rmSync(join(OUT, 'media'), { recursive: true, force: true });
