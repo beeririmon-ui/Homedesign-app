@@ -1,0 +1,4247 @@
+{
+ "id": "fb128-nordic-wheels",
+ "date": "2026-12-19",
+ "owner_decision": "FB128 (docs/studio-rules.md): approval 3b given; the remaining Google budget to the nordic master bedroom and entrance",
+ "method": "scripts/render/wheel_fb128.py: defaults as a chain of nano-banana-2 2K crop edits on the approved plate (one slot or a group of non-touching slots per edit, each cut against the composite below it); options as crop edits of the full default composite; layer (RGBA straight) + shadow (L multiply) at the 2720x1530 canvas; refs only our QA-passed studio stills (fb122/fb123 posts and wheel-studio); SKU photos only in scratch for pixcheck",
+ "publish": "NOT published: the pasted test (SHARP/BLACK/GRAIN) is outside its bounds on most layers and no layer has QA; per room-wheel 6/9 and room-pipeline 3.7 every image stays in the scratch; review sheets only in assets/renders/fb128-nordic-wheels-2026-12-19/",
+ "scratch": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128",
+ "frames": {
+  "MB0": {
+   "plate": "$HD_SCRATCH/fb101/nordic/master/MB0/plate-fb119p-r1-c.png",
+   "plate_note": null,
+   "defaults_png": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/defaults.png",
+   "combos_all_zero": true,
+   "combos": 18,
+   "slots": {
+    "curtains": [
+     {
+      "step": "d-curtains3",
+      "kind": "default",
+      "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB0-d-curtains3",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-curtains3/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-curtains3/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-curtains3.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 3.06,
+        "fails": [
+         "SHARP 0.62 (softer)",
+         "GRAIN 1.31 (noisier than the plate)",
+         "BLACK -2.4"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.624,
+        "grain_ratio": 1.31,
+        "black": {
+         "p05_L": 27.97,
+         "plate_p05_L": 30.35,
+         "below_by": 2.39
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 184969,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 133,
+        "median_residual_px": 0.648,
+        "unchanged_share": 0.5237,
+        "affine": [
+         [
+          0.99472,
+          -0.00056,
+          2.87119
+         ],
+         [
+          0.00036,
+          1.00018,
+          -0.25589
+         ]
+        ]
+       },
+       "bbox_px": [
+        331,
+        4,
+        565,
+        1329
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": "third take (3:4 crop); take 1 hem stopped above the floor (crop too short), take 2 hung the panel on the bed wall (full-frame crop); small dark notch at the nightstand corner, low"
+     },
+     {
+      "step": "v-curtains-2",
+      "kind": "option",
+      "product": "curtains-cj-japanese-linen-half-shade",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB0-v-curtains-2",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-curtains-2/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-curtains-2/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-curtains-2.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 5.0,
+        "fails": [
+         "SHARP 0.57 (softer)",
+         "GRAIN 2.90 (noisier than the plate)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.569,
+        "grain_ratio": 2.9,
+        "black": {
+         "p05_L": 27.28,
+         "plate_p05_L": 28.76,
+         "below_by": 1.48
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 146866,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 3.06,
+        "fails": [
+         "SHARP 0.62 (softer)",
+         "GRAIN 1.31 (noisier than the plate)",
+         "BLACK -2.4"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.624,
+        "grain_ratio": 1.31,
+        "black": {
+         "p05_L": 27.97,
+         "plate_p05_L": 30.35,
+         "below_by": 2.39
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 184969,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 326,
+        "median_residual_px": 0.547,
+        "unchanged_share": 0.5187,
+        "affine": [
+         [
+          0.99435,
+          0.0001,
+          2.48749
+         ],
+         [
+          0.00021,
+          1.0001,
+          -0.32512
+         ]
+        ]
+       },
+       "bbox_px": [
+        364,
+        4,
+        562,
+        1174
+       ],
+       "eye": "pass x1; hem at y 1174 vs the default 1329: QA to check at x2 that it reaches the floor"
+      },
+      "note": null
+     },
+     {
+      "step": "v-curtains-3",
+      "kind": "option",
+      "product": "curtains-aliexpress-cotton-linen-curtain-look-902882",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB0-v-curtains-3",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-curtains-3/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-curtains-3/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-curtains-3.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 8.83,
+        "fails": [
+         "SHARP 0.62 (softer)",
+         "GRAIN 2.53 (noisier than the plate)",
+         "BLACK -7.1",
+         "EDGE x1",
+         "SHADOW x2"
+        ],
+        "edge_rows_x1": 1,
+        "shadow_rows_x1": 2,
+        "sharp_ratio": 0.621,
+        "grain_ratio": 2.527,
+        "black": {
+         "p05_L": 23.11,
+         "plate_p05_L": 30.24,
+         "below_by": 7.13
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 169530,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 3.06,
+        "fails": [
+         "SHARP 0.62 (softer)",
+         "GRAIN 1.31 (noisier than the plate)",
+         "BLACK -2.4"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.624,
+        "grain_ratio": 1.31,
+        "black": {
+         "p05_L": 27.97,
+         "plate_p05_L": 30.35,
+         "below_by": 2.39
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 184969,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 406,
+        "median_residual_px": 0.546,
+        "unchanged_share": 0.7963,
+        "affine": [
+         [
+          0.99456,
+          8e-05,
+          2.3494
+         ],
+         [
+          0.00045,
+          0.99999,
+          -0.37678
+         ]
+        ]
+       },
+       "bbox_px": [
+        341,
+        4,
+        565,
+        1174
+       ],
+       "eye": "pass x1; hem at y 1174 vs the default 1329: QA to check at x2"
+      },
+      "note": null
+     }
+    ],
+    "bedding": [
+     {
+      "step": "d-bedding",
+      "kind": "default",
+      "product": "bedding-cj-washed-linen-natural-set",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB0-d-bedding",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-bedding/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-bedding/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-bedding.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 5.31,
+        "fails": [
+         "SHARP 0.48 (softer)",
+         "BLACK -1.5",
+         "EDGE x2"
+        ],
+        "edge_rows_x1": 2,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.483,
+        "grain_ratio": 0.982,
+        "black": {
+         "p05_L": 28.82,
+         "plate_p05_L": 30.35,
+         "below_by": 1.53
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 1226304,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 128,
+        "median_residual_px": 0.728,
+        "unchanged_share": 0.7508,
+        "affine": [
+         [
+          0.99995,
+          -7e-05,
+          0.03972
+         ],
+         [
+          0.00015,
+          0.9924,
+          5.29745
+         ]
+        ]
+       },
+       "bbox_px": [
+        141,
+        870,
+        2579,
+        1525
+       ],
+       "eye": "pass by eye x1/x2 after a documented code fix"
+      },
+      "note": "brown stain-like streaks the edit drew on the lower-left duvet: a*/b* set to the local median there (neutral_ab), folds kept"
+     },
+     {
+      "step": "v-bedding-3",
+      "kind": "option",
+      "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB0-v-bedding-3",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-bedding-3/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-bedding-3/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-bedding-3.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 3.0,
+        "fails": [
+         "SHARP 0.37 (softer)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.368,
+        "grain_ratio": 1.239,
+        "black": {
+         "p05_L": 29.08,
+         "plate_p05_L": 29.92,
+         "below_by": 0.84
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 918814,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 5.31,
+        "fails": [
+         "SHARP 0.48 (softer)",
+         "BLACK -1.5",
+         "EDGE x2"
+        ],
+        "edge_rows_x1": 2,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.483,
+        "grain_ratio": 0.982,
+        "black": {
+         "p05_L": 28.82,
+         "plate_p05_L": 30.35,
+         "below_by": 1.53
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 1226304,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 441,
+        "median_residual_px": 0.658,
+        "unchanged_share": 0.8604,
+        "affine": [
+         [
+          1.0,
+          0.00015,
+          -0.12165
+         ],
+         [
+          1e-05,
+          0.99239,
+          5.28158
+         ]
+        ]
+       },
+       "bbox_px": [
+        141,
+        956,
+        2552,
+        1525
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": "gauze off-white is close to the oat default: weak contrast in the wheel (designer note)"
+     },
+     {
+      "step": "v-bedding-4",
+      "kind": "option",
+      "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB0-v-bedding-4",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-bedding-4/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-bedding-4/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-bedding-4.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 5.45,
+        "fails": [
+         "SHARP 0.43 (softer)",
+         "BLACK -7.3",
+         "EDGE x1"
+        ],
+        "edge_rows_x1": 1,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.427,
+        "grain_ratio": 1.156,
+        "black": {
+         "p05_L": 22.66,
+         "plate_p05_L": 29.92,
+         "below_by": 7.26
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 923756,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 5.31,
+        "fails": [
+         "SHARP 0.48 (softer)",
+         "BLACK -1.5",
+         "EDGE x2"
+        ],
+        "edge_rows_x1": 2,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.483,
+        "grain_ratio": 0.982,
+        "black": {
+         "p05_L": 28.82,
+         "plate_p05_L": 30.35,
+         "below_by": 1.53
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 1226304,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 483,
+        "median_residual_px": 0.713,
+        "unchanged_share": 0.8652,
+        "affine": [
+         [
+          1.00021,
+          -0.00051,
+          0.14051
+         ],
+         [
+          -0.00012,
+          0.99236,
+          5.48902
+         ]
+        ]
+       },
+       "bbox_px": [
+        141,
+        956,
+        2552,
+        1525
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     }
+    ],
+    "pillowcases": [
+     {
+      "step": "d-pillowcases",
+      "kind": "default",
+      "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB0-d-pillowcases",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-pillowcases/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-pillowcases/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-pillowcases.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 8.69,
+        "fails": [
+         "SHARP 1.33 (sharper than the plate)",
+         "GRAIN 1.55 (noisier than the plate)",
+         "BLACK -18.4",
+         "EDGE x5"
+        ],
+        "edge_rows_x1": 5,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.333,
+        "grain_ratio": 1.549,
+        "black": {
+         "p05_L": 11.98,
+         "plate_p05_L": 30.35,
+         "below_by": 18.38
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 135618,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 64,
+        "median_residual_px": 0.498,
+        "unchanged_share": 0.7906,
+        "affine": [
+         [
+          0.99974,
+          -0.00093,
+          0.13226
+         ],
+         [
+          7e-05,
+          0.99262,
+          3.06846
+         ]
+        ]
+       },
+       "bbox_px": [
+        760,
+        820,
+        1959,
+        995
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     },
+     {
+      "step": "v-pillowcases-2",
+      "kind": "option",
+      "product": "pillowcases-cj-linen-pair-coconut-button",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB0-v-pillowcases-2",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-pillowcases-2/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-pillowcases-2/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-pillowcases-2.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 9.65,
+        "fails": [
+         "SHARP 0.73 (softer)",
+         "GRAIN 2.45 (noisier than the plate)",
+         "BLACK -17.0",
+         "EDGE x3"
+        ],
+        "edge_rows_x1": 3,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.73,
+        "grain_ratio": 2.451,
+        "black": {
+         "p05_L": 13.37,
+         "plate_p05_L": 30.38,
+         "below_by": 17.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 107468,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 8.69,
+        "fails": [
+         "SHARP 1.33 (sharper than the plate)",
+         "GRAIN 1.55 (noisier than the plate)",
+         "BLACK -18.4",
+         "EDGE x5"
+        ],
+        "edge_rows_x1": 5,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.333,
+        "grain_ratio": 1.549,
+        "black": {
+         "p05_L": 11.98,
+         "plate_p05_L": 30.35,
+         "below_by": 18.38
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 135618,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 409,
+        "median_residual_px": 0.475,
+        "unchanged_share": 0.7561,
+        "affine": [
+         [
+          0.99997,
+          0.00039,
+          -0.24648
+         ],
+         [
+          3e-05,
+          0.99253,
+          2.98894
+         ]
+        ]
+       },
+       "bbox_px": [
+        760,
+        820,
+        1959,
+        1005
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     }
+    ],
+    "cushions": [
+     {
+      "step": "d-cushions",
+      "kind": "default",
+      "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+      "state": "cut, QA hold (colour)",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB0-d-cushions",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-cushions/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-cushions/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-cushions.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 8.46,
+        "fails": [
+         "SHARP 1.24 (sharper than the plate)",
+         "BLACK -24.7",
+         "EDGE x1",
+         "SHADOW x2"
+        ],
+        "edge_rows_x1": 1,
+        "shadow_rows_x1": 2,
+        "sharp_ratio": 1.236,
+        "grain_ratio": 1.247,
+        "black": {
+         "p05_L": 5.66,
+         "plate_p05_L": 30.35,
+         "below_by": 24.7
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 48397,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 68,
+        "median_residual_px": 0.494,
+        "unchanged_share": 0.9099,
+        "affine": [
+         [
+          0.99979,
+          -0.00036,
+          0.13787
+         ],
+         [
+          0.00013,
+          0.99278,
+          2.0062
+         ]
+        ]
+       },
+       "bbox_px": [
+        1168,
+        801,
+        1587,
+        972
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": "the reference is our QA still of the SAME card in its dark-grey option (cushions-2); sage is from the text: dE vs the sage SKU not measured (no sage still exists)"
+     }
+    ],
+    "throw": [
+     {
+      "step": "d-throw",
+      "kind": "default",
+      "product": "throw-cj-waffle-blanket-200x230-beige",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB0-d-throw",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-throw/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-throw/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-throw.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 12.26,
+        "fails": [
+         "SHARP 0.68 (softer)",
+         "GRAIN 2.19 (noisier than the plate)",
+         "BLACK -27.2",
+         "EDGE x3"
+        ],
+        "edge_rows_x1": 3,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.675,
+        "grain_ratio": 2.187,
+        "black": {
+         "p05_L": 3.11,
+         "plate_p05_L": 30.35,
+         "below_by": 27.25
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 197856,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 263,
+        "median_residual_px": 0.677,
+        "unchanged_share": 0.8489,
+        "affine": [
+         [
+          0.99984,
+          1e-05,
+          0.11657
+         ],
+         [
+          0.00023,
+          0.99246,
+          5.08943
+         ]
+        ]
+       },
+       "bbox_px": [
+        274,
+        1001,
+        2399,
+        1403
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     },
+     {
+      "step": "v-throw-2",
+      "kind": "option",
+      "product": "throw-cj-cotton-linen-light-gray-200x230",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB0-v-throw-2",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-throw-2/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-throw-2/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-throw-2.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 10.59,
+        "fails": [
+         "SHARP 0.51 (softer)",
+         "GRAIN 1.89 (noisier than the plate)",
+         "BLACK -13.7",
+         "EDGE x4"
+        ],
+        "edge_rows_x1": 4,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.511,
+        "grain_ratio": 1.892,
+        "black": {
+         "p05_L": 16.53,
+         "plate_p05_L": 30.21,
+         "below_by": 13.67
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 291029,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 12.26,
+        "fails": [
+         "SHARP 0.68 (softer)",
+         "GRAIN 2.19 (noisier than the plate)",
+         "BLACK -27.2",
+         "EDGE x3"
+        ],
+        "edge_rows_x1": 3,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.675,
+        "grain_ratio": 2.187,
+        "black": {
+         "p05_L": 3.11,
+         "plate_p05_L": 30.35,
+         "below_by": 27.25
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 197856,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 332,
+        "median_residual_px": 0.801,
+        "unchanged_share": 0.848,
+        "affine": [
+         [
+          0.99996,
+          -7e-05,
+          0.20845
+         ],
+         [
+          -0.00018,
+          0.99223,
+          5.59439
+         ]
+        ]
+       },
+       "bbox_px": [
+        267,
+        995,
+        2235,
+        1404
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": "drawn as a loose drape, not the folded band of the default"
+     },
+     {
+      "step": "v-throw-5",
+      "kind": "option",
+      "product": "throw-cj-waffle-blanket-200x230-light-grey",
+      "state": "cut, review",
+      "cost_usd": 0,
+      "ledger_id": "FB128-MB0-v-throw-5",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-throw-5/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-throw-5/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-throw-5.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 13.51,
+        "fails": [
+         "SHARP 0.51 (softer)",
+         "GRAIN 2.01 (noisier than the plate)",
+         "BLACK -27.6",
+         "EDGE x6"
+        ],
+        "edge_rows_x1": 6,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.51,
+        "grain_ratio": 2.009,
+        "black": {
+         "p05_L": 2.81,
+         "plate_p05_L": 30.35,
+         "below_by": 27.55
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 197856,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 12.26,
+        "fails": [
+         "SHARP 0.68 (softer)",
+         "GRAIN 2.19 (noisier than the plate)",
+         "BLACK -27.2",
+         "EDGE x3"
+        ],
+        "edge_rows_x1": 3,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.675,
+        "grain_ratio": 2.187,
+        "black": {
+         "p05_L": 3.11,
+         "plate_p05_L": 30.35,
+         "below_by": 27.25
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 197856,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": null,
+       "bbox_px": [
+        274,
+        1001,
+        2399,
+        1403
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": "$0 code recolour of the default waffle (chroma scaling; the first offset version read blue and was replaced)"
+     }
+    ],
+    "bedside-sconces": [
+     {
+      "step": "d-bedwall",
+      "kind": "default",
+      "product": "bedside-sconces-cj-linen-half-drum-black-trim",
+      "state": "cut, review",
+      "cost_usd": 0.1043,
+      "ledger_id": "FB128-MB0-d-bedwall",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-bedwall/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-bedwall/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-bedwall.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 8.48,
+        "fails": [
+         "SHARP 0.54 (softer)",
+         "GRAIN 1.63 (noisier than the plate)",
+         "BLACK -11.4",
+         "SHADOW x1",
+         "LAMP lit, but no light layer round it"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 1,
+        "sharp_ratio": 0.537,
+        "grain_ratio": 1.634,
+        "black": {
+         "p05_L": 18.95,
+         "plate_p05_L": 30.35,
+         "below_by": 11.4
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 54301,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 417,
+        "median_residual_px": 0.595,
+        "unchanged_share": 0.6503,
+        "affine": [
+         [
+          1.00003,
+          -7e-05,
+          0.04031
+         ],
+         [
+          6e-05,
+          0.99217,
+          4.04459
+         ]
+        ]
+       },
+       "bbox_px": [
+        651,
+        551,
+        2158,
+        689
+       ],
+       "eye": "pass by eye x1/x2 (shape: half drum, black piping)"
+      },
+      "note": "switched off: the light layer in code (sconce_halo) is not made; designer note: the shades line up with the wainscot stiles and can read as table lamps on stems"
+     },
+     {
+      "step": "v-sconces-2",
+      "kind": "option",
+      "product": "bedside-sconces-cj-linen-wave-flush",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB0-v-sconces-2",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-sconces-2/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-sconces-2/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-sconces-2.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 11.47,
+        "fails": [
+         "SHARP 0.56 (softer)",
+         "GRAIN 2.25 (noisier than the plate)",
+         "BLACK -17.3",
+         "SHADOW x1",
+         "LAMP NOT lit"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 1,
+        "sharp_ratio": 0.558,
+        "grain_ratio": 2.248,
+        "black": {
+         "p05_L": 13.02,
+         "plate_p05_L": 30.35,
+         "below_by": 17.33
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 56741,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 8.48,
+        "fails": [
+         "SHARP 0.54 (softer)",
+         "GRAIN 1.63 (noisier than the plate)",
+         "BLACK -11.4",
+         "SHADOW x1",
+         "LAMP lit, but no light layer round it"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 1,
+        "sharp_ratio": 0.537,
+        "grain_ratio": 1.634,
+        "black": {
+         "p05_L": 18.95,
+         "plate_p05_L": 30.35,
+         "below_by": 11.4
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 54301,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 431,
+        "median_residual_px": 0.558,
+        "unchanged_share": 0.77,
+        "affine": [
+         [
+          1.00011,
+          -0.00014,
+          0.00077
+         ],
+         [
+          6e-05,
+          0.99289,
+          3.5133
+         ]
+        ]
+       },
+       "bbox_px": [
+        641,
+        544,
+        2173,
+        689
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": "switched off; light layer not made"
+     }
+    ],
+    "nightstand-vase": [
+     {
+      "step": "d-vase",
+      "kind": "default",
+      "product": "vase-cj-white-plum-hand-thrown",
+      "state": "cut, review",
+      "cost_usd": 0,
+      "ledger_id": null,
+      "shares_edit": "d-bedwall",
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-vase/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-vase/shadow.png",
+      "prompt_record": null,
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 9.95,
+        "fails": [
+         "SHARP 0.54 (softer)",
+         "GRAIN 0.63 (smoother)",
+         "CONTACT -8.4 L* (indicative)",
+         "BLACK -24.3"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.544,
+        "grain_ratio": 0.629,
+        "black": {
+         "p05_L": 6.01,
+         "plate_p05_L": 30.35,
+         "below_by": 24.34
+        },
+        "light": {
+         "span_L": 42.64,
+         "angle_deg": 3.9
+        },
+        "contact": {
+         "dark_L": -8.43,
+         "band_px": 11,
+         "px_per_cm": 5.27
+        },
+        "frame_px": 19140,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": null,
+       "bbox_px": [
+        567,
+        810,
+        702,
+        983
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     },
+     {
+      "step": "v-smalls",
+      "kind": "option",
+      "product": "vase-cj-black-matte-stoneware-jar-30",
+      "state": "FAIL (eye)",
+      "cost_usd": 0.1037,
+      "ledger_id": "FB128-MB0-v-smalls",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-smalls/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-smalls/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-smalls.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 11.05,
+        "fails": [
+         "SHARP 0.82 (softer)",
+         "GRAIN 1.71 (noisier than the plate)",
+         "LIGHT 74 deg (indicative)",
+         "CONTACT -9.5 L* (indicative)",
+         "BLACK -26.0",
+         "EDGE x2"
+        ],
+        "edge_rows_x1": 2,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.816,
+        "grain_ratio": 1.71,
+        "black": {
+         "p05_L": 4.12,
+         "plate_p05_L": 30.16,
+         "below_by": 26.04
+        },
+        "light": {
+         "span_L": 18.16,
+         "angle_deg": 73.9
+        },
+        "contact": {
+         "dark_L": -9.5,
+         "band_px": 11,
+         "px_per_cm": 5.57
+        },
+        "frame_px": 17257,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 9.95,
+        "fails": [
+         "SHARP 0.54 (softer)",
+         "GRAIN 0.63 (smoother)",
+         "CONTACT -8.4 L* (indicative)",
+         "BLACK -24.3"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.544,
+        "grain_ratio": 0.629,
+        "black": {
+         "p05_L": 6.01,
+         "plate_p05_L": 30.35,
+         "below_by": 24.34
+        },
+        "light": {
+         "span_L": 42.64,
+         "angle_deg": 3.9
+        },
+        "contact": {
+         "dark_L": -8.43,
+         "band_px": 11,
+         "px_per_cm": 5.27
+        },
+        "frame_px": 19140,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 458,
+        "median_residual_px": 0.558,
+        "unchanged_share": 0.7638,
+        "affine": [
+         [
+          1.00005,
+          2e-05,
+          -0.0126
+         ],
+         [
+          3e-05,
+          0.99245,
+          3.8557
+         ]
+        ]
+       },
+       "bbox_px": [
+        589,
+        817,
+        711,
+        983
+       ],
+       "eye": "fail: hard dark step at the jar lower left, and part of the new raw-rim dish inside the jar layer"
+      },
+      "note": "nightstand-vase option 2 (black jar) needs a retake on its own crop with the dish excluded"
+     }
+    ],
+    "trinket-dish": [
+     {
+      "step": "d-trinket",
+      "kind": "default",
+      "product": "trinket-dish-cj-organic-ceramic-tray-black",
+      "state": "cut, review",
+      "cost_usd": 0,
+      "ledger_id": null,
+      "shares_edit": "d-bedwall",
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-trinket/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-trinket/shadow.png",
+      "prompt_record": null,
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 11.98,
+        "fails": [
+         "SHARP 0.52 (softer)",
+         "GRAIN 1.40 (noisier than the plate)",
+         "LIGHT 144 deg (indicative)",
+         "BLACK -27.3",
+         "EDGE x2"
+        ],
+        "edge_rows_x1": 2,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.524,
+        "grain_ratio": 1.402,
+        "black": {
+         "p05_L": 3.03,
+         "plate_p05_L": 30.35,
+         "below_by": 27.33
+        },
+        "light": {
+         "span_L": 7.53,
+         "angle_deg": 144.2
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 20,
+         "px_per_cm": 10.24
+        },
+        "frame_px": 3355,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": null,
+       "bbox_px": [
+        613,
+        972,
+        755,
+        1013
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     },
+     {
+      "step": "v-trinket-3",
+      "kind": "option",
+      "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+      "state": "cut, review",
+      "cost_usd": 0,
+      "ledger_id": null,
+      "shares_edit": "v-smalls",
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-trinket-3/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-trinket-3/shadow.png",
+      "prompt_record": null,
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 11.29,
+        "fails": [
+         "SHARP 0.55 (softer)",
+         "GRAIN 1.77 (noisier than the plate)",
+         "LIGHT 151 deg (indicative)",
+         "BLACK -28.7"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.549,
+        "grain_ratio": 1.769,
+        "black": {
+         "p05_L": 1.68,
+         "plate_p05_L": 30.35,
+         "below_by": 28.68
+        },
+        "light": {
+         "span_L": 31.62,
+         "angle_deg": 151.2
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 33,
+         "px_per_cm": 16.4
+        },
+        "frame_px": 4315,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 11.98,
+        "fails": [
+         "SHARP 0.52 (softer)",
+         "GRAIN 1.40 (noisier than the plate)",
+         "LIGHT 144 deg (indicative)",
+         "BLACK -27.3",
+         "EDGE x2"
+        ],
+        "edge_rows_x1": 2,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.524,
+        "grain_ratio": 1.402,
+        "black": {
+         "p05_L": 3.03,
+         "plate_p05_L": 30.35,
+         "below_by": 27.33
+        },
+        "light": {
+         "span_L": 7.53,
+         "angle_deg": 144.2
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 20,
+         "px_per_cm": 10.24
+        },
+        "frame_px": 3355,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": null,
+       "bbox_px": [
+        600,
+        972,
+        762,
+        1012
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     }
+    ],
+    "candle-holders": [
+     {
+      "step": "d-candles",
+      "kind": "default",
+      "product": "candle-holders-cj-travertine-pedestal",
+      "state": "cut, review",
+      "cost_usd": 0,
+      "ledger_id": null,
+      "shares_edit": "d-bedwall",
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-candles/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-candles/shadow.png",
+      "prompt_record": null,
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 3.7,
+        "fails": [
+         "SHARP 0.31 (softer)",
+         "LIGHT 60 deg (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.314,
+        "grain_ratio": 1.146,
+        "black": {
+         "p05_L": 35.82,
+         "plate_p05_L": 30.35,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 13.52,
+         "angle_deg": 59.8
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 31,
+         "px_per_cm": 15.45
+        },
+        "frame_px": 12699,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": null,
+       "bbox_px": [
+        2011,
+        840,
+        2164,
+        1009
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     },
+     {
+      "step": "v-candles-2",
+      "kind": "option",
+      "product": "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair",
+      "state": "cut, review",
+      "cost_usd": 0,
+      "ledger_id": null,
+      "shares_edit": "v-smalls",
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-candles-2/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-candles-2/shadow.png",
+      "prompt_record": null,
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 11.14,
+        "fails": [
+         "SHARP 0.40 (softer)",
+         "GRAIN 0.59 (smoother)",
+         "LIGHT 77 deg (indicative)",
+         "BLACK -29.0"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.402,
+        "grain_ratio": 0.594,
+        "black": {
+         "p05_L": 1.32,
+         "plate_p05_L": 30.35,
+         "below_by": 29.03
+        },
+        "light": {
+         "span_L": 60.5,
+         "angle_deg": 76.9
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 102,
+         "px_per_cm": 51.0
+        },
+        "frame_px": 8712,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 3.7,
+        "fails": [
+         "SHARP 0.31 (softer)",
+         "LIGHT 60 deg (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.314,
+        "grain_ratio": 1.146,
+        "black": {
+         "p05_L": 35.82,
+         "plate_p05_L": 30.35,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 13.52,
+         "angle_deg": 59.8
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 31,
+         "px_per_cm": 15.45
+        },
+        "frame_px": 12699,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": null,
+       "bbox_px": [
+        1990,
+        907,
+        2175,
+        1008
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     }
+    ],
+    "floor-lamp": [
+     {
+      "step": "d-right",
+      "kind": "default",
+      "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+      "state": "cut, review",
+      "cost_usd": 0.1031,
+      "ledger_id": "FB128-MB0-d-right",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-right/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-right/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-right.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 10.38,
+        "fails": [
+         "SHARP 0.64 (softer)",
+         "BLACK -26.1",
+         "SHADOW x1",
+         "LAMP NOT lit"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 1,
+        "sharp_ratio": 0.643,
+        "grain_ratio": 1.231,
+        "black": {
+         "p05_L": 4.26,
+         "plate_p05_L": 30.35,
+         "below_by": 26.09
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 147851,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 475,
+        "median_residual_px": 0.688,
+        "unchanged_share": 0.6356,
+        "affine": [
+         [
+          1.00012,
+          -0.00026,
+          0.06504
+         ],
+         [
+          -8e-05,
+          0.99082,
+          4.69412
+         ]
+        ]
+       },
+       "bbox_px": [
+        2240,
+        423,
+        2599,
+        1259
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": "floor lamp switched off; its light layer not made"
+     }
+    ],
+    "magazine-holder": [
+     {
+      "step": "d-magazine",
+      "kind": "default",
+      "product": "magazine-holder-cj-felt-log-basket",
+      "state": "cut, review",
+      "cost_usd": 0,
+      "ledger_id": null,
+      "shares_edit": "d-right",
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-magazine/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/d-magazine/shadow.png",
+      "prompt_record": null,
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 13.19,
+        "fails": [
+         "SHARP 1.32 (sharper than the plate)",
+         "GRAIN 2.86 (noisier than the plate)",
+         "LIGHT 106 deg (indicative)",
+         "BLACK -26.0",
+         "EDGE x1",
+         "SHADOW x6"
+        ],
+        "edge_rows_x1": 1,
+        "shadow_rows_x1": 6,
+        "sharp_ratio": 1.32,
+        "grain_ratio": 2.859,
+        "black": {
+         "p05_L": 4.33,
+         "plate_p05_L": 30.35,
+         "below_by": 26.03
+        },
+        "light": {
+         "span_L": 21.17,
+         "angle_deg": 106.4
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 19,
+         "px_per_cm": 9.57
+        },
+        "frame_px": 41132,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": null,
+       "bbox_px": [
+        2264,
+        1113,
+        2715,
+        1495
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": "felt reads mottled grey (advisory)"
+     }
+    ]
+   }
+  },
+  "MB1": {
+   "plate": "assets/renders/fb119-rooms-2026-12-18/master/plate-nordic-master-MB1.jpg",
+   "plate_note": "only the 1920 x 1080 jpg survives (the 2816 x 1584 Seedream png was in an earlier session scratch); upscaled LANCZOS to the 2720 canvas",
+   "defaults_png": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/defaults.png",
+   "combos_all_zero": true,
+   "combos": 18,
+   "slots": {
+    "rug": [
+     {
+      "step": "d-rug",
+      "kind": "default",
+      "product": null,
+      "state": "cut, review",
+      "cost_usd": 0.102,
+      "ledger_id": "FB128-MB1-d-rug",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-rug/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-rug/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-rug.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 4.0,
+        "fails": [
+         "GRAIN 7.21 (noisier than the plate)",
+         "EDGE x2"
+        ],
+        "edge_rows_x1": 2,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.041,
+        "grain_ratio": 7.208,
+        "black": {
+         "p05_L": 11.21,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 344383,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {},
+       "register": {
+        "method": "sift-affine",
+        "inliers": 293,
+        "median_residual_px": 0.562,
+        "unchanged_share": 0.8868,
+        "affine": [
+         [
+          0.99974,
+          -0.00016,
+          0.11117
+         ],
+         [
+          -2e-05,
+          0.99107,
+          3.84912
+         ]
+        ]
+       },
+       "bbox_px": [
+        4,
+        1121,
+        1815,
+        1522
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": "'coming soon' placeholder from text (FB43), no product id, not a wheel"
+     }
+    ],
+    "curtains": [
+     {
+      "step": "d-curtains3",
+      "kind": "default",
+      "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB1-d-curtains3",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-curtains3/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-curtains3/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-curtains3.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 6.2,
+        "fails": [
+         "SHARP 0.64 (softer)",
+         "GRAIN 3.43 (noisier than the plate)",
+         "EDGE x2"
+        ],
+        "edge_rows_x1": 2,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.639,
+        "grain_ratio": 3.431,
+        "black": {
+         "p05_L": 43.43,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 130825,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 208,
+        "median_residual_px": 0.902,
+        "unchanged_share": 0.4487,
+        "affine": [
+         [
+          0.99394,
+          9e-05,
+          2.65327
+         ],
+         [
+          0.00012,
+          1.00018,
+          -0.23604
+         ]
+        ]
+       },
+       "bbox_px": [
+        700,
+        26,
+        934,
+        919
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     },
+     {
+      "step": "v-curtains-2",
+      "kind": "option",
+      "product": "curtains-cj-japanese-linen-half-shade",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB1-v-curtains-2",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-curtains-2/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-curtains-2/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-curtains-2.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 3.43,
+        "fails": [
+         "SHARP 0.82 (softer)",
+         "GRAIN 4.40 (noisier than the plate)",
+         "SHADOW x1"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 1,
+        "sharp_ratio": 0.819,
+        "grain_ratio": 4.4,
+        "black": {
+         "p05_L": 39.9,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 114429,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 6.2,
+        "fails": [
+         "SHARP 0.64 (softer)",
+         "GRAIN 3.43 (noisier than the plate)",
+         "EDGE x2"
+        ],
+        "edge_rows_x1": 2,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.639,
+        "grain_ratio": 3.431,
+        "black": {
+         "p05_L": 43.43,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 130825,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 277,
+        "median_residual_px": 0.638,
+        "unchanged_share": 0.315,
+        "affine": [
+         [
+          0.99434,
+          -0.00026,
+          2.91524
+         ],
+         [
+          -8e-05,
+          1.00022,
+          -0.11752
+         ]
+        ]
+       },
+       "bbox_px": [
+        700,
+        24,
+        934,
+        868
+       ],
+       "eye": "pass x1"
+      },
+      "note": null
+     },
+     {
+      "step": "v-curtains-3",
+      "kind": "option",
+      "product": "curtains-aliexpress-cotton-linen-curtain-look-902882",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB1-v-curtains-3",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-curtains-3/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-curtains-3/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-curtains-3.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 5.59,
+        "fails": [
+         "SHARP 0.80 (softer)",
+         "GRAIN 5.30 (noisier than the plate)",
+         "SHADOW x4"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 4,
+        "sharp_ratio": 0.801,
+        "grain_ratio": 5.3,
+        "black": {
+         "p05_L": 40.64,
+         "plate_p05_L": 3.59,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 78931,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 6.2,
+        "fails": [
+         "SHARP 0.64 (softer)",
+         "GRAIN 3.43 (noisier than the plate)",
+         "EDGE x2"
+        ],
+        "edge_rows_x1": 2,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.639,
+        "grain_ratio": 3.431,
+        "black": {
+         "p05_L": 43.43,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 130825,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 376,
+        "median_residual_px": 0.562,
+        "unchanged_share": 0.4359,
+        "affine": [
+         [
+          0.99453,
+          -0.00025,
+          2.59174
+         ],
+         [
+          0.00016,
+          1.00024,
+          -0.23759
+         ]
+        ]
+       },
+       "bbox_px": [
+        700,
+        70,
+        934,
+        845
+       ],
+       "eye": "pass x1"
+      },
+      "note": null
+     }
+    ],
+    "bedding": [
+     {
+      "step": "d-bedding",
+      "kind": "default",
+      "product": "bedding-cj-washed-linen-natural-set",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB1-d-bedding",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-bedding/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-bedding/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-bedding.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 5.0,
+        "fails": [
+         "GRAIN 2.91 (noisier than the plate)",
+         "EDGE x4"
+        ],
+        "edge_rows_x1": 4,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.914,
+        "grain_ratio": 2.911,
+        "black": {
+         "p05_L": 5.41,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 511029,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 162,
+        "median_residual_px": 0.563,
+        "unchanged_share": 0.7855,
+        "affine": [
+         [
+          1.00011,
+          -0.00062,
+          0.04703
+         ],
+         [
+          -0.00011,
+          0.9934,
+          3.5267
+         ]
+        ]
+       },
+       "bbox_px": [
+        276,
+        830,
+        1779,
+        1391
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     },
+     {
+      "step": "v-bedding-3",
+      "kind": "option",
+      "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB1-v-bedding-3",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-bedding-3/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-bedding-3/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-bedding-3.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 4.35,
+        "fails": [
+         "SHARP 0.83 (softer)",
+         "GRAIN 3.09 (noisier than the plate)",
+         "EDGE x2"
+        ],
+        "edge_rows_x1": 2,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.828,
+        "grain_ratio": 3.089,
+        "black": {
+         "p05_L": 6.29,
+         "plate_p05_L": 3.53,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 263402,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 5.0,
+        "fails": [
+         "GRAIN 2.91 (noisier than the plate)",
+         "EDGE x4"
+        ],
+        "edge_rows_x1": 4,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.914,
+        "grain_ratio": 2.911,
+        "black": {
+         "p05_L": 5.41,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 511029,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 405,
+        "median_residual_px": 0.484,
+        "unchanged_share": 0.8647,
+        "affine": [
+         [
+          1.00009,
+          0.00024,
+          -0.14501
+         ],
+         [
+          0.0001,
+          0.99224,
+          3.57183
+         ]
+        ]
+       },
+       "bbox_px": [
+        276,
+        834,
+        1723,
+        1391
+       ],
+       "eye": "pass x1"
+      },
+      "note": null
+     },
+     {
+      "step": "v-bedding-4",
+      "kind": "option",
+      "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB1-v-bedding-4",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-bedding-4/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-bedding-4/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-bedding-4.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 3.96,
+        "fails": [
+         "SHARP 0.76 (softer)",
+         "GRAIN 3.24 (noisier than the plate)",
+         "EDGE x1"
+        ],
+        "edge_rows_x1": 1,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.76,
+        "grain_ratio": 3.241,
+        "black": {
+         "p05_L": 6.34,
+         "plate_p05_L": 3.58,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 265767,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 5.0,
+        "fails": [
+         "GRAIN 2.91 (noisier than the plate)",
+         "EDGE x4"
+        ],
+        "edge_rows_x1": 4,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.914,
+        "grain_ratio": 2.911,
+        "black": {
+         "p05_L": 5.41,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 511029,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 476,
+        "median_residual_px": 0.56,
+        "unchanged_share": 0.8489,
+        "affine": [
+         [
+          1.00014,
+          -0.00026,
+          -0.00158
+         ],
+         [
+          0.00011,
+          0.99242,
+          3.5631
+         ]
+        ]
+       },
+       "bbox_px": [
+        276,
+        831,
+        1723,
+        1391
+       ],
+       "eye": "pass x1"
+      },
+      "note": null
+     }
+    ],
+    "pillowcases": [
+     {
+      "step": "d-pillowcases",
+      "kind": "default",
+      "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+      "state": "cut, QA hold",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB1-d-pillowcases",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-pillowcases/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-pillowcases/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-pillowcases.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 3.11,
+        "fails": [
+         "SHARP 0.73 (softer)",
+         "GRAIN 1.50 (noisier than the plate)",
+         "EDGE x1"
+        ],
+        "edge_rows_x1": 1,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.726,
+        "grain_ratio": 1.5,
+        "black": {
+         "p05_L": 18.02,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 109982,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 91,
+        "median_residual_px": 0.474,
+        "unchanged_share": 0.3643,
+        "affine": [
+         [
+          0.99981,
+          8e-05,
+          0.01087
+         ],
+         [
+          -0.00028,
+          0.99176,
+          2.21956
+         ]
+        ]
+       },
+       "bbox_px": [
+        1100,
+        780,
+        1719,
+        967
+       ],
+       "eye": "pass x1; slight seam at the top-left headboard post at x2"
+      },
+      "note": "the edit moved the headboard ~25 px: re-aligned locally (phase correlation on the headboard band) and the zone narrowed to the pillows; a retake is the clean fix"
+     },
+     {
+      "step": "v-pillowcases-2",
+      "kind": "option",
+      "product": "pillowcases-cj-linen-pair-coconut-button",
+      "state": "FAIL (eye)",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB1-v-pillowcases-2",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-pillowcases-2/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-pillowcases-2/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-pillowcases-2.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 2.62,
+        "fails": [
+         "SHARP 0.74 (softer)",
+         "GRAIN 1.74 (noisier than the plate)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.741,
+        "grain_ratio": 1.739,
+        "black": {
+         "p05_L": 34.19,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 59048,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 3.11,
+        "fails": [
+         "SHARP 0.73 (softer)",
+         "GRAIN 1.50 (noisier than the plate)",
+         "EDGE x1"
+        ],
+        "edge_rows_x1": 1,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.726,
+        "grain_ratio": 1.5,
+        "black": {
+         "p05_L": 18.02,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 109982,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 257,
+        "median_residual_px": 0.322,
+        "unchanged_share": 0.0797,
+        "affine": [
+         [
+          1.00003,
+          0.00161,
+          -0.73881
+         ],
+         [
+          0.0,
+          0.99286,
+          1.65792
+         ]
+        ]
+       },
+       "bbox_px": [
+        1100,
+        780,
+        1719,
+        967
+       ],
+       "eye": "fail: a ghost second vase and dish at the left (the edit moved the whole crop, unchanged share 0.08)"
+      },
+      "note": "needs a retake"
+     }
+    ],
+    "cushions": [
+     {
+      "step": "d-cushions",
+      "kind": "default",
+      "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+      "state": "cut, QA hold (colour)",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB1-d-cushions",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-cushions/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-cushions/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-cushions.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 3.7,
+        "fails": [
+         "SHARP 0.69 (softer)",
+         "GRAIN 5.21 (noisier than the plate)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.686,
+        "grain_ratio": 5.213,
+        "black": {
+         "p05_L": 9.81,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 40635,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 292,
+        "median_residual_px": 0.301,
+        "unchanged_share": 0.958,
+        "affine": [
+         [
+          0.9999,
+          0.00015,
+          -0.00281
+         ],
+         [
+          -2e-05,
+          0.9922,
+          1.94804
+         ]
+        ]
+       },
+       "bbox_px": [
+        1257,
+        746,
+        1603,
+        909
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": "as MB0: sage from text, reference is the dark-grey still of the same card"
+     }
+    ],
+    "throw": [
+     {
+      "step": "d-throw",
+      "kind": "default",
+      "product": "throw-cj-waffle-blanket-200x230-beige",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB1-d-throw",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-throw/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-throw/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-throw.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 5.23,
+        "fails": [
+         "SHARP 1.19 (sharper than the plate)",
+         "GRAIN 7.03 (noisier than the plate)",
+         "EDGE x8"
+        ],
+        "edge_rows_x1": 8,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.187,
+        "grain_ratio": 7.028,
+        "black": {
+         "p05_L": 5.53,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 185036,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 444,
+        "median_residual_px": 0.518,
+        "unchanged_share": 0.8694,
+        "affine": [
+         [
+          1.00002,
+          -5e-05,
+          -0.02722
+         ],
+         [
+          5e-05,
+          0.99247,
+          3.57166
+         ]
+        ]
+       },
+       "bbox_px": [
+        416,
+        881,
+        1566,
+        1391
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     },
+     {
+      "step": "v-throw-2",
+      "kind": "option",
+      "product": "throw-cj-cotton-linen-light-gray-200x230",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB1-v-throw-2",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-throw-2/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-throw-2/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-throw-2.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 4.0,
+        "fails": [
+         "GRAIN 14.94 (noisier than the plate)",
+         "EDGE x2"
+        ],
+        "edge_rows_x1": 2,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.013,
+        "grain_ratio": 14.944,
+        "black": {
+         "p05_L": 7.4,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 190535,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 5.23,
+        "fails": [
+         "SHARP 1.19 (sharper than the plate)",
+         "GRAIN 7.03 (noisier than the plate)",
+         "EDGE x8"
+        ],
+        "edge_rows_x1": 8,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.187,
+        "grain_ratio": 7.028,
+        "black": {
+         "p05_L": 5.53,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 185036,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 467,
+        "median_residual_px": 0.593,
+        "unchanged_share": 0.8593,
+        "affine": [
+         [
+          1.00012,
+          0.00042,
+          -0.28038
+         ],
+         [
+          0.00019,
+          0.99281,
+          3.31962
+         ]
+        ]
+       },
+       "bbox_px": [
+        421,
+        880,
+        1556,
+        1391
+       ],
+       "eye": "pass x1"
+      },
+      "note": null
+     },
+     {
+      "step": "v-throw-5",
+      "kind": "option",
+      "product": "throw-cj-waffle-blanket-200x230-light-grey",
+      "state": "cut, review",
+      "cost_usd": 0,
+      "ledger_id": "FB128-MB1-v-throw-5",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-throw-5/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-throw-5/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-throw-5.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 3.0,
+        "fails": [
+         "GRAIN 6.24 (noisier than the plate)",
+         "EDGE x1"
+        ],
+        "edge_rows_x1": 1,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.996,
+        "grain_ratio": 6.239,
+        "black": {
+         "p05_L": 4.75,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 185036,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 5.23,
+        "fails": [
+         "SHARP 1.19 (sharper than the plate)",
+         "GRAIN 7.03 (noisier than the plate)",
+         "EDGE x8"
+        ],
+        "edge_rows_x1": 8,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.187,
+        "grain_ratio": 7.028,
+        "black": {
+         "p05_L": 5.53,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 185036,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": null,
+       "bbox_px": [
+        416,
+        881,
+        1566,
+        1391
+       ],
+       "eye": "pass x1"
+      },
+      "note": "$0 recolour with the MB0 coefficients"
+     }
+    ],
+    "bedside-sconces": [
+     {
+      "step": "d-bedwall",
+      "kind": "default",
+      "product": "bedside-sconces-cj-linen-half-drum-black-trim",
+      "state": "cut, review",
+      "cost_usd": 0.1043,
+      "ledger_id": "FB128-MB1-d-bedwall",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-bedwall/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-bedwall/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-bedwall.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 6.86,
+        "fails": [
+         "SHARP 0.58 (softer)",
+         "GRAIN 4.10 (noisier than the plate)",
+         "LAMP NOT lit"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.583,
+        "grain_ratio": 4.098,
+        "black": {
+         "p05_L": 5.38,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 29382,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 398,
+        "median_residual_px": 0.479,
+        "unchanged_share": 0.6472,
+        "affine": [
+         [
+          0.99951,
+          2e-05,
+          -0.16349
+         ],
+         [
+          -6e-05,
+          0.99106,
+          2.92808
+         ]
+        ]
+       },
+       "bbox_px": [
+        1033,
+        364,
+        2006,
+        659
+       ],
+       "eye": "pass x1"
+      },
+      "note": "the sconces sit ~25 cm higher on the wall than in MB0 (continuation advisory)"
+     },
+     {
+      "step": "v-sconces-2",
+      "kind": "option",
+      "product": "bedside-sconces-cj-linen-wave-flush",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB1-v-sconces-2",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-sconces-2/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-sconces-2/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-sconces-2.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 7.0,
+        "fails": [
+         "SHARP 0.57 (softer)",
+         "GRAIN 6.71 (noisier than the plate)",
+         "LAMP NOT lit"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.569,
+        "grain_ratio": 6.71,
+        "black": {
+         "p05_L": 21.89,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 34856,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 6.86,
+        "fails": [
+         "SHARP 0.58 (softer)",
+         "GRAIN 4.10 (noisier than the plate)",
+         "LAMP NOT lit"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.583,
+        "grain_ratio": 4.098,
+        "black": {
+         "p05_L": 5.38,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 29382,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 540,
+        "median_residual_px": 0.462,
+        "unchanged_share": 0.8742,
+        "affine": [
+         [
+          0.9994,
+          0.00021,
+          -0.20179
+         ],
+         [
+          2e-05,
+          0.99105,
+          2.8981
+         ]
+        ]
+       },
+       "bbox_px": [
+        1010,
+        367,
+        2006,
+        659
+       ],
+       "eye": "pass x1"
+      },
+      "note": null
+     }
+    ],
+    "nightstand-vase": [
+     {
+      "step": "d-vase",
+      "kind": "default",
+      "product": "vase-cj-white-plum-hand-thrown",
+      "state": "cut, review",
+      "cost_usd": 0,
+      "ledger_id": null,
+      "shares_edit": "d-bedwall",
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-vase/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-vase/shadow.png",
+      "prompt_record": null,
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 1.31,
+        "fails": [
+         "GRAIN 1.28 (noisier than the plate)",
+         "LIGHT 36 deg (indicative)",
+         "EDGE x1"
+        ],
+        "edge_rows_x1": 1,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.06,
+        "grain_ratio": 1.277,
+        "black": {
+         "p05_L": 48.59,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 11.08,
+         "angle_deg": 35.5
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 8,
+         "px_per_cm": 4.09
+        },
+        "frame_px": 12052,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": null,
+       "bbox_px": [
+        962,
+        711,
+        1081,
+        845
+       ],
+       "eye": "pass by eye x1/x2 after zone fix"
+      },
+      "note": null
+     }
+    ],
+    "trinket-dish": [
+     {
+      "step": "d-trinket",
+      "kind": "default",
+      "product": "trinket-dish-cj-organic-ceramic-tray-black",
+      "state": "cut, review",
+      "cost_usd": 0,
+      "ledger_id": null,
+      "shares_edit": "d-bedwall",
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-trinket/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-trinket/shadow.png",
+      "prompt_record": null,
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 3.03,
+        "fails": [
+         "SHARP 0.77 (softer)",
+         "GRAIN 1.84 (noisier than the plate)",
+         "LIGHT 46 deg (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.771,
+        "grain_ratio": 1.843,
+        "black": {
+         "p05_L": 5.96,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 50.58,
+         "angle_deg": 46.5
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 18,
+         "px_per_cm": 9.02
+        },
+        "frame_px": 2118,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": null,
+       "bbox_px": [
+        1004,
+        818,
+        1107,
+        854
+       ],
+       "eye": "pass by eye x1/x2 after zone fix"
+      },
+      "note": null
+     },
+     {
+      "step": "v-smalls",
+      "kind": "option",
+      "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+      "state": "cut, review",
+      "cost_usd": 0.1031,
+      "ledger_id": "FB128-MB1-v-smalls",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-smalls/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-smalls/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-smalls.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 0.64,
+        "fails": [
+         "SHARP 0.86 (softer)",
+         "GRAIN 1.30 (noisier than the plate)",
+         "LIGHT 43 deg (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.857,
+        "grain_ratio": 1.3,
+        "black": {
+         "p05_L": 54.55,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 6.25,
+         "angle_deg": 43.1
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 31,
+         "px_per_cm": 15.6
+        },
+        "frame_px": 1776,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 3.03,
+        "fails": [
+         "SHARP 0.77 (softer)",
+         "GRAIN 1.84 (noisier than the plate)",
+         "LIGHT 46 deg (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.771,
+        "grain_ratio": 1.843,
+        "black": {
+         "p05_L": 5.96,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 50.58,
+         "angle_deg": 46.5
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 18,
+         "px_per_cm": 9.02
+        },
+        "frame_px": 2118,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 467,
+        "median_residual_px": 0.402,
+        "unchanged_share": 0.8547,
+        "affine": [
+         [
+          0.99952,
+          -9e-05,
+          -0.14543
+         ],
+         [
+          -0.00014,
+          0.99123,
+          2.88591
+         ]
+        ]
+       },
+       "bbox_px": [
+        1000,
+        815,
+        1087,
+        853
+       ],
+       "eye": "pass x1"
+      },
+      "note": "MB1 trinket-dish option 3 (raw-rim dish)"
+     }
+    ],
+    "candle-holders": [
+     {
+      "step": "d-candles",
+      "kind": "default",
+      "product": "candle-holders-cj-travertine-pedestal",
+      "state": "cut, review",
+      "cost_usd": 0,
+      "ledger_id": null,
+      "shares_edit": "d-bedwall",
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-candles/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-candles/shadow.png",
+      "prompt_record": null,
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 6.0,
+        "fails": [
+         "SHARP 0.48 (softer)",
+         "GRAIN 2.17 (noisier than the plate)",
+         "LIGHT 52 deg (indicative)",
+         "CONTACT 0.5 L* (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.477,
+        "grain_ratio": 2.169,
+        "black": {
+         "p05_L": 38.83,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 6.61,
+         "angle_deg": 51.7
+        },
+        "contact": {
+         "dark_L": 0.54,
+         "band_px": 29,
+         "px_per_cm": 14.64
+        },
+        "frame_px": 11727,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": null,
+       "bbox_px": [
+        1795,
+        760,
+        2015,
+        920
+       ],
+       "eye": "pass by eye x1/x2 after zone fix"
+      },
+      "note": null
+     },
+     {
+      "step": "v-candles-2",
+      "kind": "option",
+      "product": "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair",
+      "state": "cut, review",
+      "cost_usd": 0,
+      "ledger_id": null,
+      "shares_edit": "v-smalls",
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-candles-2/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-candles-2/shadow.png",
+      "prompt_record": null,
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 6.98,
+        "fails": [
+         "SHARP 0.49 (softer)",
+         "GRAIN 2.00 (noisier than the plate)",
+         "LIGHT 74 deg (indicative)",
+         "EDGE x1"
+        ],
+        "edge_rows_x1": 1,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.489,
+        "grain_ratio": 2.0,
+        "black": {
+         "p05_L": 13.57,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 60.06,
+         "angle_deg": 74.1
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 159,
+         "px_per_cm": 79.5
+        },
+        "frame_px": 9774,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 6.0,
+        "fails": [
+         "SHARP 0.48 (softer)",
+         "GRAIN 2.17 (noisier than the plate)",
+         "LIGHT 52 deg (indicative)",
+         "CONTACT 0.5 L* (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.477,
+        "grain_ratio": 2.169,
+        "black": {
+         "p05_L": 38.83,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 6.61,
+         "angle_deg": 51.7
+        },
+        "contact": {
+         "dark_L": 0.54,
+         "band_px": 29,
+         "px_per_cm": 14.64
+        },
+        "frame_px": 11727,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": null,
+       "bbox_px": [
+        1795,
+        761,
+        2011,
+        919
+       ],
+       "eye": "pass by eye x1/x2 after zone fix"
+      },
+      "note": null
+     }
+    ],
+    "floor-lamp": [
+     {
+      "step": "d-right",
+      "kind": "default",
+      "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-MB1-d-right",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-right/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-right/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-right.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 7.0,
+        "fails": [
+         "SHARP 0.48 (softer)",
+         "GRAIN 2.05 (noisier than the plate)",
+         "LAMP NOT lit"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.48,
+        "grain_ratio": 2.048,
+        "black": {
+         "p05_L": 26.76,
+         "plate_p05_L": 3.51,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 156717,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 338,
+        "median_residual_px": 0.545,
+        "unchanged_share": 0.4288,
+        "affine": [
+         [
+          1.00023,
+          -0.00014,
+          0.0639
+         ],
+         [
+          0.00025,
+          0.99211,
+          3.51566
+         ]
+        ]
+       },
+       "bbox_px": [
+        2010,
+        390,
+        2359,
+        1156
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": "floor lamp off; no light layer"
+     }
+    ]
+   }
+  },
+  "H0": {
+   "plate": "$HD_SCRATCH/fb101/nordic/hall/H0/plate-fb125b-e1-c.png",
+   "plate_note": null,
+   "defaults_png": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/defaults.png",
+   "combos_all_zero": true,
+   "combos": 2,
+   "slots": {
+    "bench-cushion": [
+     {
+      "step": "d-bench-cushion",
+      "kind": "default",
+      "product": "bench-cushion-aliexpress-linen-look-box-cushion-110x35x5",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-H0-d-bench-cushion",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-bench-cushion/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-bench-cushion/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-d-bench-cushion.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 4.48,
+        "fails": [
+         "SHARP 1.25 (sharper than the plate)",
+         "GRAIN 7.13 (noisier than the plate)",
+         "BLACK -9.5"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.248,
+        "grain_ratio": 7.128,
+        "black": {
+         "p05_L": 14.69,
+         "plate_p05_L": 24.18,
+         "below_by": 9.49
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 68311,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 65,
+        "median_residual_px": 0.207,
+        "unchanged_share": 0.9572,
+        "affine": [
+         [
+          0.99985,
+          0.0002,
+          0.07816
+         ],
+         [
+          0.00075,
+          0.99042,
+          2.09076
+         ]
+        ]
+       },
+       "bbox_px": [
+        4,
+        1160,
+        645,
+        1344
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     }
+    ],
+    "bench-throw": [
+     {
+      "step": "d-bench-throw",
+      "kind": "default",
+      "product": "bench-throw-cj-cotton-waffle-blanket-150x200",
+      "state": "cut, review",
+      "cost_usd": 0.1031,
+      "ledger_id": "FB128-H0-d-bench-throw",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-bench-throw/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-bench-throw/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-d-bench-throw.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 5.87,
+        "fails": [
+         "SHARP 0.63 (softer)",
+         "GRAIN 5.07 (noisier than the plate)",
+         "BLACK -7.6"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.627,
+        "grain_ratio": 5.074,
+        "black": {
+         "p05_L": 16.55,
+         "plate_p05_L": 24.18,
+         "below_by": 7.63
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 42476,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 68,
+        "median_residual_px": 0.296,
+        "unchanged_share": 0.8777,
+        "affine": [
+         [
+          1.0002,
+          -0.00024,
+          -0.07977
+         ],
+         [
+          -0.00016,
+          0.99099,
+          2.45744
+         ]
+        ]
+       },
+       "bbox_px": [
+        310,
+        1132,
+        655,
+        1344
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     },
+     {
+      "step": "v-bench-throw-3",
+      "kind": "option",
+      "product": "throw-cj-cotton-linen-light-gray-200x230",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-H0-v-bench-throw-3",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-bench-throw-3/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-bench-throw-3/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-v-bench-throw-3.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 6.04,
+        "fails": [
+         "SHARP 0.85 (softer)",
+         "GRAIN 5.81 (noisier than the plate)",
+         "BLACK -14.6",
+         "EDGE x1"
+        ],
+        "edge_rows_x1": 1,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.854,
+        "grain_ratio": 5.813,
+        "black": {
+         "p05_L": 9.62,
+         "plate_p05_L": 24.18,
+         "below_by": 14.56
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 61336,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 5.87,
+        "fails": [
+         "SHARP 0.63 (softer)",
+         "GRAIN 5.07 (noisier than the plate)",
+         "BLACK -7.6"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.627,
+        "grain_ratio": 5.074,
+        "black": {
+         "p05_L": 16.55,
+         "plate_p05_L": 24.18,
+         "below_by": 7.63
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 42476,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 99,
+        "median_residual_px": 0.366,
+        "unchanged_share": 0.9541,
+        "affine": [
+         [
+          0.99984,
+          -0.00019,
+          0.11711
+         ],
+         [
+          0.00052,
+          0.99148,
+          1.81664
+         ]
+        ]
+       },
+       "bbox_px": [
+        260,
+        1138,
+        664,
+        1344
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     }
+    ],
+    "basket": [
+     {
+      "step": "d-basket",
+      "kind": "default",
+      "product": "basket-cj-jute-cotton-rope-cylinder-30-hall",
+      "state": "cut, review",
+      "cost_usd": 0,
+      "ledger_id": null,
+      "shares_edit": "d-bench-throw",
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-basket/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-basket/shadow.png",
+      "prompt_record": null,
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 11.75,
+        "fails": [
+         "SHARP 1.84 (sharper than the plate)",
+         "GRAIN 3.72 (noisier than the plate)",
+         "LIGHT 52 deg (indicative)",
+         "BLACK -21.1",
+         "SHADOW x2"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 2,
+        "sharp_ratio": 1.839,
+        "grain_ratio": 3.719,
+        "black": {
+         "p05_L": 3.09,
+         "plate_p05_L": 24.18,
+         "below_by": 21.08
+        },
+        "light": {
+         "span_L": 38.86,
+         "angle_deg": 51.6
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 12,
+         "px_per_cm": 5.93
+        },
+        "frame_px": 26216,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": null,
+       "bbox_px": [
+        366,
+        1337,
+        559,
+        1514
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     },
+     {
+      "step": "v-basket-2",
+      "kind": "option",
+      "product": "basket-cj-jute-rope-cylinder",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-H0-v-basket-2",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-basket-2/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-basket-2/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-v-basket-2.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 10.75,
+        "fails": [
+         "SHARP 1.90 (sharper than the plate)",
+         "GRAIN 7.78 (noisier than the plate)",
+         "LIGHT 61 deg (indicative)",
+         "BLACK -20.1",
+         "SHADOW x1"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 1,
+        "sharp_ratio": 1.9,
+        "grain_ratio": 7.778,
+        "black": {
+         "p05_L": 4.26,
+         "plate_p05_L": 24.41,
+         "below_by": 20.15
+        },
+        "light": {
+         "span_L": 18.97,
+         "angle_deg": 60.8
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 9,
+         "px_per_cm": 4.62
+        },
+        "frame_px": 30278,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 11.75,
+        "fails": [
+         "SHARP 1.84 (sharper than the plate)",
+         "GRAIN 3.72 (noisier than the plate)",
+         "LIGHT 52 deg (indicative)",
+         "BLACK -21.1",
+         "SHADOW x2"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 2,
+        "sharp_ratio": 1.839,
+        "grain_ratio": 3.719,
+        "black": {
+         "p05_L": 3.09,
+         "plate_p05_L": 24.18,
+         "below_by": 21.08
+        },
+        "light": {
+         "span_L": 38.86,
+         "angle_deg": 51.6
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 12,
+         "px_per_cm": 5.93
+        },
+        "frame_px": 26216,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 120,
+        "median_residual_px": 0.38,
+        "unchanged_share": 0.9513,
+        "affine": [
+         [
+          0.99999,
+          -0.00036,
+          0.17475
+         ],
+         [
+          0.00015,
+          0.99119,
+          2.13885
+         ]
+        ]
+       },
+       "bbox_px": [
+        350,
+        1335,
+        559,
+        1514
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     }
+    ],
+    "key-tray": [
+     {
+      "step": "d-console",
+      "kind": "default",
+      "product": "key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-H0-d-console",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-console/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-console/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-d-console.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 5.84,
+        "fails": [
+         "SHARP 0.52 (softer)",
+         "GRAIN 2.61 (noisier than the plate)",
+         "LIGHT 55 deg (indicative)",
+         "CONTACT 4.2 L* (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.521,
+        "grain_ratio": 2.614,
+        "black": {
+         "p05_L": 29.2,
+         "plate_p05_L": 24.18,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 40.66,
+         "angle_deg": 54.8
+        },
+        "contact": {
+         "dark_L": 4.15,
+         "band_px": 41,
+         "px_per_cm": 20.5
+        },
+        "frame_px": 6413,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "ecc-affine",
+        "inliers": 23,
+        "median_residual_px": 0.341,
+        "unchanged_share": 0.9345,
+        "affine": [
+         [
+          1.0001300573349,
+          -3.9999998989515007e-05,
+          -0.027000000700354576
+         ],
+         [
+          -0.0002899999963119626,
+          1.0077999830245972,
+          -2.2610299587249756
+         ]
+        ]
+       },
+       "bbox_px": [
+        1926,
+        978,
+        2099,
+        1018
+       ],
+       "eye": "pass x1 (small: QA to confirm it reads as travertine, not wood)"
+      },
+      "note": null
+     },
+     {
+      "step": "v-key-tray-3",
+      "kind": "option",
+      "product": "key-tray-aliexpress-acacia-oval-tray-590290",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-H0-v-key-tray-3",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-key-tray-3/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-key-tray-3/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-v-key-tray-3.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 3.23,
+        "fails": [
+         "SHARP 0.81 (softer)",
+         "LIGHT 47 deg (indicative)",
+         "CONTACT -11.0 L* (indicative)",
+         "BLACK -6.4"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.81,
+        "grain_ratio": 1.177,
+        "black": {
+         "p05_L": 17.76,
+         "plate_p05_L": 24.18,
+         "below_by": 6.41
+        },
+        "light": {
+         "span_L": 10.75,
+         "angle_deg": 47.1
+        },
+        "contact": {
+         "dark_L": -10.99,
+         "band_px": 2,
+         "px_per_cm": 0.72
+        },
+        "frame_px": 7491,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 5.84,
+        "fails": [
+         "SHARP 0.52 (softer)",
+         "GRAIN 2.61 (noisier than the plate)",
+         "LIGHT 55 deg (indicative)",
+         "CONTACT 4.2 L* (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.521,
+        "grain_ratio": 2.614,
+        "black": {
+         "p05_L": 29.2,
+         "plate_p05_L": 24.18,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 40.66,
+         "angle_deg": 54.8
+        },
+        "contact": {
+         "dark_L": 4.15,
+         "band_px": 41,
+         "px_per_cm": 20.5
+        },
+        "frame_px": 6413,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "ecc-affine",
+        "inliers": 32,
+        "median_residual_px": 0.439,
+        "unchanged_share": 0.9249,
+        "affine": [
+         [
+          1.0000300407409668,
+          2.9999999242136255e-05,
+          -0.048909999430179596
+         ],
+         [
+          0.0005099999834783375,
+          1.0083099603652954,
+          -2.5424399375915527
+         ]
+        ]
+       },
+       "bbox_px": [
+        1925,
+        974,
+        2106,
+        1021
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     },
+     {
+      "step": "v-key-tray-2",
+      "kind": "option",
+      "product": "key-tray-aliexpress-travertine-marble-jewelry-holder-099989",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-H0-v-key-tray-2",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-key-tray-2/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-key-tray-2/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-v-key-tray-2.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 6.63,
+        "fails": [
+         "SHARP 0.39 (softer)",
+         "GRAIN 1.98 (noisier than the plate)",
+         "LIGHT 56 deg (indicative)",
+         "CONTACT -15.2 L* (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.392,
+        "grain_ratio": 1.983,
+        "black": {
+         "p05_L": 33.95,
+         "plate_p05_L": 24.18,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 67.32,
+         "angle_deg": 56.4
+        },
+        "contact": {
+         "dark_L": -15.17,
+         "band_px": 2,
+         "px_per_cm": 0.61
+        },
+        "frame_px": 6466,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 5.84,
+        "fails": [
+         "SHARP 0.52 (softer)",
+         "GRAIN 2.61 (noisier than the plate)",
+         "LIGHT 55 deg (indicative)",
+         "CONTACT 4.2 L* (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.521,
+        "grain_ratio": 2.614,
+        "black": {
+         "p05_L": 29.2,
+         "plate_p05_L": 24.18,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 40.66,
+         "angle_deg": 54.8
+        },
+        "contact": {
+         "dark_L": 4.15,
+         "band_px": 41,
+         "px_per_cm": 20.5
+        },
+        "frame_px": 6413,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "ecc-affine",
+        "inliers": 31,
+        "median_residual_px": 0.37,
+        "unchanged_share": 0.9254,
+        "affine": [
+         [
+          1.0000699758529663,
+          0.00015999999595806003,
+          -0.12571999430656433
+         ],
+         [
+          0.0004299999854993075,
+          1.0082499980926514,
+          -2.5083398818969727
+         ]
+        ]
+       },
+       "bbox_px": [
+        1922,
+        981,
+        2118,
+        1021
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     }
+    ],
+    "storage-boxes": [
+     {
+      "step": "d-storage",
+      "kind": "default",
+      "product": "storage-boxes-cj-cotton-rope-lidded-basket-46x36-white",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-H0-d-storage",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-storage/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-storage/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-d-storage.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 10.66,
+        "fails": [
+         "SHARP 0.47 (softer)",
+         "GRAIN 2.45 (noisier than the plate)",
+         "LIGHT 38 deg (indicative)",
+         "BLACK -17.0",
+         "SHADOW x2"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 2,
+        "sharp_ratio": 0.47,
+        "grain_ratio": 2.453,
+        "black": {
+         "p05_L": 7.19,
+         "plate_p05_L": 24.18,
+         "below_by": 16.99
+        },
+        "light": {
+         "span_L": 49.83,
+         "angle_deg": 38.0
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 15,
+         "px_per_cm": 7.36
+        },
+        "frame_px": 56524,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 62,
+        "median_residual_px": 0.342,
+        "unchanged_share": 0.9569,
+        "affine": [
+         [
+          1.00037,
+          0.00039,
+          -0.26577
+         ],
+         [
+          -0.00064,
+          0.99164,
+          2.72425
+         ]
+        ]
+       },
+       "bbox_px": [
+        1763,
+        1243,
+        2086,
+        1507
+       ],
+       "eye": "pass by eye x1/x2"
+      },
+      "note": null
+     }
+    ],
+    "wall-hooks": [
+     {
+      "step": "d-hooks2",
+      "kind": "default",
+      "product": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-H0-d-hooks2",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-hooks2/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-hooks2/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-d-hooks2.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 5.0,
+        "fails": [
+         "SHARP 0.38 (softer)",
+         "GRAIN 2.48 (noisier than the plate)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.382,
+        "grain_ratio": 2.485,
+        "black": {
+         "p05_L": 36.15,
+         "plate_p05_L": 24.18,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 7547,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 92,
+        "median_residual_px": 0.265,
+        "unchanged_share": 0.9733,
+        "affine": [
+         [
+          1.0,
+          -0.0,
+          -0.00436
+         ],
+         [
+          -0.00049,
+          0.99238,
+          2.49919
+         ]
+        ]
+       },
+       "bbox_px": [
+        275,
+        460,
+        559,
+        541
+       ],
+       "eye": "pass by eye x1/x2 (4 pegs)"
+      },
+      "note": "second take: take 1 drew 2 of the set of 4 (fidelity fail, dropped)"
+     },
+     {
+      "step": "v-hooks-3",
+      "kind": "option",
+      "product": "wall-hooks-cj-light-wood-rail-5-brass-pegs-58",
+      "state": "cut, review",
+      "cost_usd": 0.1026,
+      "ledger_id": "FB128-H0-v-hooks-3",
+      "shares_edit": null,
+      "layer": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-hooks-3/layer.png",
+      "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/v-hooks-3/shadow.png",
+      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-v-hooks-3.json",
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 4.57,
+        "fails": [
+         "SHARP 0.43 (softer)",
+         "GRAIN 1.77 (noisier than the plate)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.427,
+        "grain_ratio": 1.775,
+        "black": {
+         "p05_L": 27.86,
+         "plate_p05_L": 24.13,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 15485,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 5.0,
+        "fails": [
+         "SHARP 0.38 (softer)",
+         "GRAIN 2.48 (noisier than the plate)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.382,
+        "grain_ratio": 2.485,
+        "black": {
+         "p05_L": 36.15,
+         "plate_p05_L": 24.18,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "frame_px": 7547,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
+       "register": {
+        "method": "sift-affine",
+        "inliers": 95,
+        "median_residual_px": 0.297,
+        "unchanged_share": 0.9749,
+        "affine": [
+         [
+          1.00001,
+          -0.00055,
+          0.17425
+         ],
+         [
+          -0.00091,
+          0.99211,
+          2.9573
+         ]
+        ]
+       },
+       "bbox_px": [
+        276,
+        457,
+        559,
+        542
+       ],
+       "eye": "pass by eye x1/x2 (5 brass pegs)"
+      },
+      "note": null
+     }
+    ]
+   }
+  }
+ },
+ "dropped_takes": {
+  "FB128-MB0-d-curtains": 0.1026,
+  "FB128-MB0-d-curtains2": 0.1026,
+  "FB128-H0-d-hooks": 0.1026
+ },
+ "spend": {
+  "fb128_usd": 4.5198,
+  "calls": 44,
+  "render_ledger": 66.5821,
+  "sweep_ledger": 6.0561,
+  "total": 72.6382,
+  "cap": 77.0,
+  "left": 4.3618
+ },
+ "open": [
+  "PASTED test (room-wheel 6) outside bounds on every layer: SHARP mostly 0.3-0.7 (softer than the plate; a few 1.2-1.9), GRAIN up to 7.8 in H0 (the H0 plate is very smooth), BLACK below the plate p0.5 on dark or shadowed products (the MB0 plate p0.5 is L* 30.9): blocks publishing; needs a grain/edge-match pass in code (finish/fixes.py toe, a grain match, a 1 px softer alpha or a sharpen) and QA judgement on BLACK for genuinely dark products",
+  "Lamp light layers (bedside sconces, floor lamp) not made: all lamps were drawn switched off; light/<product>.png in code (sconce_halo.py) is open",
+  "Size vs card not measured per room-wheel 4 (no default existed to give px/cm; the clay boxes sit up to ~80 px off the FB119 plates): QA to measure against the plate furniture",
+  "MB0 cushions and MB1 cushions: the sage colour is from text (only a dark-grey still of the card exists): QA dE vs the sage SKU photo, or a sage studio still first",
+  "MB0 v-smalls (black jar) and MB1 v-pillowcases-2 failed by eye: one retake each",
+  "MB1 plate: only the 1920 x 1080 jpg survives; the layers are on its LANCZOS upscale to 2720",
+  "Not made (no QA-passed studio still): master pendant (empty slot), master bench-throw / bench-basket / basket / sill-vase / planter / magazine in MB1; hall wall-sconce, console-vessel, umbrella-stand; framed art (PR1); hall runner (no slot in the H0 clay, placeholder only), mirror (the nordic hall has none by design)",
+  "D0 not done: its clay ids hold only exterior-wall-light (a porch clay), which does not match the approved interior D0 plate (bench, console, double doors): the clay needs a rebuild before any D0 slot can be cut"
+ ],
+ "next": "QA (EFF1: only what changed): the three review sheets; then a code pass for the pasted test (grain/edge match), the lamp light layers in code, two retakes (MB0 jar, MB1 coconut pillowcases), then publish manifest-wheels for MB0/MB1/H0 with HD_PUBLIC=0"
+}
