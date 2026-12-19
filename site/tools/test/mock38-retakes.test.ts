@@ -12,7 +12,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { GENERATED, REPO } from '../lib/paths';
-import { COLOUR_FIX_MAX_DE00, FADE_POST, FB123_POST, RETAKES_FOLDER, RETAKES_POST, RETAKES_QA, passed, verdictsOf, type FadeRec, type StudioRow } from '../make-stills';
+import { COLOUR_FIX_MAX_DE00, FADE_POST, FB123_POST, R2_POST, RETAKES_FOLDER, RETAKES_POST, RETAKES_QA, passed, verdictsOf, type FadeRec, type StudioRow } from '../make-stills';
 
 const read = <T>(f: string): T => JSON.parse(readFileSync(f, 'utf8')) as T;
 const built = existsSync(join(GENERATED, 'stills.rows.json')) && existsSync(join(RETAKES_POST, 'index.json'));
@@ -106,7 +106,7 @@ describe.skipIf(!built)('MOCK38: the retakes on the built site', () => {
     const report = read<{ used: { job: string; qa?: string }[] }>(join(GENERATED, 'stills.report.json'));
     for (const u of report.used.filter((x) => !x.qa)) expect(old.includes(u.job), u.job).toBe(true);
     for (const r of rows.filter((x) => x.qa !== QA_REL))
-      expect(r.webp.startsWith(join(REPO, 'assets/renders/fb122-post-2026-12-18')) || r.webp.startsWith(FADE_POST) || r.webp.startsWith(FB123_POST), r.job).toBe(true);
+      expect(r.webp.startsWith(join(REPO, 'assets/renders/fb122-post-2026-12-18')) || r.webp.startsWith(FADE_POST) || r.webp.startsWith(FB123_POST) || r.webp.startsWith(`${R2_POST}/`), r.job).toBe(true); // MOCK41: + the r2 folder
   });
 
   it("the retakes' cards the no-loss audit sells are among the shop's new products", () => {

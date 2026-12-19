@@ -62,6 +62,15 @@ export const FADE_POST = process.env.HD_STILLS_FADE_POST ?? repoPath('assets/ren
  *  repo: the record keeps the sha256 of the raw QA passed, and its src_path must be QA's. */
 export const FB123_QA = process.env.HD_STILLS_FB123_QA ?? repoPath('qa/qa-fb123-stills-2026-12-19.json');
 export const FB123_POST = process.env.HD_STILLS_FB123_POST ?? repoPath('assets/renders/fb123-post-2026-12-19');
+/** MOCK41 (2026-12-19): QA's passes of the FB123 retakes (each supersedes its original QA id: the FB123 take, or for
+ *  R-nordic-boy-studio-still-wall-sconce-4 the FB101 take, which never shows again) and of the FB123 post retakes, by QA id, with
+ *  their studio post (the same from_raw + check2 2.1 gate with raw_edge, then the eye) in one folder; and "alias" records: one
+ *  passed still shown for another id whose card is the same product (the same photo set and option values, checked here). Only
+ *  QA's own "pass" (no borderline); never an id already on the site. The raws stay in the session scratch (their sha256 here). */
+export const R2_QA = (process.env.HD_STILLS_R2_QA ?? 'qa/qa-fb123-retakes-2026-12-19.json,qa/qa-fb123-post-retakes-2026-12-19.json')
+  .split(',')
+  .map((f) => (f.startsWith('/') ? f : repoPath(f)));
+export const R2_POST = process.env.HD_STILLS_R2_POST ?? repoPath('assets/renders/fb123-post-r2-2026-12-19');
 /** the hard-edge check (check2.py raw_edge, studio.RAW_EDGE_MAX): dL* across the raw frame's border inside the square */
 export const RAW_EDGE_MAX = 1.0;
 /** a QA borderline still enters only with a recorded colourfix2 that brought it within this of the SKU-option photo */
@@ -126,6 +135,53 @@ export function fb123Ok(
   if (!rawEdgeOk(rec)) return { ok: false, why: `raw edge: dL ${rec.check2?.raw_edge?.dL_max ?? 'not measured'} > ${RAW_EDGE_MAX}`, fixed };
   if (v?.src_path && rec.src !== v.src_path) return { ok: false, why: 'the post is not of the file QA passed', fixed };
   return { ok: true, why: '', fixed };
+}
+/** MOCK41: a record of the r2 post folder (fb123-post-r2-2026-12-19/index.json) */
+export type R2Rec = Omit<Fb123Rec, 'set'> & {
+  set: 'retake' | 'post-retake' | 'alias';
+  qa_file?: string;
+  of?: string;
+  mirror?: boolean;
+  supersedes?: string;
+  supersedes_original?: boolean;
+};
+/** MOCK41: only QA's own word "pass" (not "pass-with-notes", never a borderline) */
+export const strictPass = (v: { verdict?: string } | undefined): boolean => typeof v?.verdict === 'string' && v.verdict.trim().toLowerCase() === 'pass';
+/** MOCK41: an r2 still enters only as QA's strict pass of that id and card, with the post's gate passed (ok, "fade", a webp),
+ *  its raw-border edge within RAW_EDGE_MAX, of the very file QA passed */
+export function r2Ok(rec: R2Rec | undefined, v: { verdict?: string; src_path?: string; card_id?: string } | undefined): { ok: boolean; why: string } {
+  if (!strictPass(v)) return { ok: false, why: `QA: ${String(v?.verdict ?? 'no verdict')}` };
+  if (!rec || (rec.set !== 'retake' && rec.set !== 'post-retake')) return { ok: false, why: 'not through the studio post (studio.py + check2.py) yet' };
+  if (!rec.ok || rec.use !== 'fade' || !rec.webp) return { ok: false, why: rec.why || `post: ${rec.decision ?? 'did not clear'}` };
+  if (!rawEdgeOk(rec)) return { ok: false, why: `raw edge: dL ${rec.check2?.raw_edge?.dL_max ?? 'not measured'} > ${RAW_EDGE_MAX}` };
+  if (!v?.src_path || rec.src !== v.src_path) return { ok: false, why: 'the post is not of the file QA passed' };
+  if (!v.card_id || rec.card_id !== v.card_id) return { ok: false, why: 'the post is of another card than QA named' };
+  return { ok: true, why: '' };
+}
+type CardLike = { id?: string; images?: { urls?: string[] }; options?: { skus?: { option?: Record<string, string>; in_room?: boolean; image?: string }[] } };
+/** MOCK41: two cards are the same product for a shared still when they show the same photo set and sell the same option
+ *  values, with the same in-room option and SKU photo (one product from two stores) */
+export function sameProduct(a: CardLike | undefined, b: CardLike | undefined): boolean {
+  if (!a || !b || a.id === b.id) return false;
+  const urls = (c: CardLike) => c.images?.urls ?? [];
+  if (!urls(a).length || JSON.stringify(urls(a)) !== JSON.stringify(urls(b))) return false;
+  const opts = (c: CardLike) =>
+    (c.options?.skus ?? []).map((k) => `${JSON.stringify(Object.entries(k.option ?? {}).sort())}|${k.image ?? ''}|${k.in_room ? 1 : 0}`).sort();
+  const oa = opts(a);
+  return oa.length > 0 && JSON.stringify(oa) === JSON.stringify(opts(b)) && oa.some((x) => x.endsWith('|1'));
+}
+/** a product card by id (data/products/<room>/<slot>/<id>.json) */
+export function cardById(id: string): CardLike | undefined {
+  const root = repoPath('data/products');
+  for (const room of existsSync(root) ? readdirSync(root, { withFileTypes: true }) : []) {
+    if (!room.isDirectory()) continue;
+    for (const slot of readdirSync(join(root, room.name), { withFileTypes: true })) {
+      if (!slot.isDirectory()) continue;
+      const f = join(root, room.name, slot.name, `${id}.json`);
+      if (existsSync(f)) return read<CardLike>(f);
+    }
+  }
+  return undefined;
 }
 /** MOCK39: the hard-edge check of a re-posted still: its raw-border step must be measured and within RAW_EDGE_MAX */
 export const rawEdgeOk = (f: FadeRec | undefined): boolean => typeof f?.check2?.raw_edge?.dL_max === 'number' && f.check2.raw_edge.dL_max <= RAW_EDGE_MAX;
@@ -219,6 +275,11 @@ async function rowsPhase(): Promise<void> {
   /** MOCK40: the re-masked record of a still on the site overrides its MOCK39 one */
   const fadeOf = (job: string): [FadeRec | undefined, string] =>
     fb123Index[job]?.set === 'remask' ? [fb123Index[job], FB123_POST] : [fadeIndex[job], FADE_POST];
+  // MOCK41: the r2 index and its QA verdicts; an id whose r2 still passes is superseded in every earlier source
+  const r2Index = existsSync(join(R2_POST, 'index.json')) ? read<{ items: Record<string, R2Rec> }>(join(R2_POST, 'index.json')).items : {};
+  const r2Qa = new Map<string, Verdict & { qaRel: string }>();
+  for (const f of R2_QA) if (existsSync(f)) for (const [k, v] of verdictsOf(read<unknown>(f))) r2Qa.set(k, { ...v, qaRel: relative(REPO, f) });
+  const r2Supersedes = new Set([...r2Qa.entries()].filter(([k, v]) => r2Ok(r2Index[k], v).ok).map(([k]) => k));
   const files = new Map<string, string>();
   for (const f of FOLDERS) {
     const dir = repoPath(f);
@@ -241,6 +302,10 @@ async function rowsPhase(): Promise<void> {
   for (const [job, file] of files) {
     const v = verdicts.get(job);
     const skip = (reason: string) => report.skipped.push({ job, reason, ...(v?.card_id ? { card_id: v.card_id } : {}) });
+    if (r2Supersedes.has(job)) {
+      skip('superseded by its FB123 retake (MOCK41): the old take never shows');
+      continue;
+    }
     if (!v) {
       skip('no QA verdict');
       continue;
@@ -306,6 +371,10 @@ async function rowsPhase(): Promise<void> {
   let retakeUsed = 0;
   for (const [job, v] of [...retakes.entries()].sort(([a], [b]) => a.localeCompare(b))) {
     const skip = (reason: string) => report.skipped.push({ job, reason, qa: retakeQaRel, ...(v.card_id ? { card_id: v.card_id } : {}) });
+    if (r2Supersedes.has(job)) {
+      skip('superseded by its FB123 retake (MOCK41)');
+      continue;
+    }
     const post = effectivePost(retakePost[job], fadeOf(job)[0], RETAKES_POST, fadeOf(job)[1]);
     // a borderline colour enters only with its recorded fix within the limit (QA's own re-measure step)
     const fixed = !!post?.ok && !!post.colour_fix && post.colour_fix.de00_after <= COLOUR_FIX_MAX_DE00 && /^borderline\b/i.test(String(v.verdict ?? ''));
@@ -384,6 +453,10 @@ async function rowsPhase(): Promise<void> {
   for (const [job, v] of [...fb123.entries()].sort(([a], [b]) => a.localeCompare(b))) {
     const skip = (reason: string) => report.skipped.push({ job, reason, qa: fb123QaRel, ...(v.card_id ? { card_id: v.card_id } : {}) });
     const rec = fb123Index[job];
+    if (r2Supersedes.has(job) && !published.has(job)) {
+      skip('superseded by its FB123 retake (MOCK41)');
+      continue;
+    }
     if (published.has(job)) {
       skip('already published: never replaced');
       continue;
@@ -429,6 +502,85 @@ async function rowsPhase(): Promise<void> {
       ...(gate.fixed ? { colour_fix: `dE00 ${rec!.colour_fix!.de00_after} after colourfix2 (QA borderline)` } : {}),
     });
   }
+  // MOCK41: the FB123 retake and post-retake passes, by QA id; then the aliases (one passed still for the same product's other
+  // id); never an id already on the site
+  let r2Used = 0;
+  const r2Rows = new Map<string, StudioRow>();
+  for (const [job, v] of [...r2Qa.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+    const skip = (reason: string) => report.skipped.push({ job, reason, qa: v.qaRel, ...(v.card_id ? { card_id: v.card_id } : {}) });
+    const rec = r2Index[job];
+    if (rec?.set === 'alias') continue;
+    if (published.has(job)) {
+      if (strictPass(v)) skip('already published: never replaced');
+      continue;
+    }
+    const gate = r2Ok(rec, v);
+    if (!gate.ok) {
+      if (!r2Index[job] && !strictPass(v)) continue; // QA's fail of a take that was never posted: its earlier source decided
+      skip(gate.why);
+      continue;
+    }
+    const m = ID.exec(job);
+    const webp = join(R2_POST, rec!.webp!);
+    if (!m || !existsSync(webp)) {
+      skip(!m ? 'not a studio still id' : 'the post file is missing');
+      continue;
+    }
+    const [, style, room, slot] = m as unknown as [string, string, string, string];
+    const card = v.card_id!;
+    const found = variantOf(job, card);
+    const option = found.option ?? rec!.option ?? undefined;
+    const row: StudioRow = {
+      variant: found.variant ?? card,
+      room: GROUP_OF[room] ?? room,
+      slot,
+      webp,
+      products: [{ card_id: card, sku: found.sku ?? rec!.sku ?? null, ...(option ? { option } : {}) }],
+      job,
+      style,
+      qa: v.qaRel,
+      ...(rec!.colour_fix ? { colour_fix: rec!.colour_fix } : {}),
+    };
+    rows.push(row);
+    r2Rows.set(job, row);
+    published.add(job);
+    r2Used++;
+    report.used.push({ job, card_id: card, variant: row.variant, qa: v.qaRel, ...(rec!.mirror ? { mirror: 'mirrored in code (studio-stills 6)' } : {}) });
+  }
+  for (const [job, rec] of Object.entries(r2Index).sort(([a], [b]) => a.localeCompare(b))) {
+    if (rec.set !== 'alias') continue;
+    const skip = (reason: string) => report.skipped.push({ job, reason, alias_of: rec.of ?? '', card_id: rec.card_id });
+    const base = rec.of ? r2Rows.get(rec.of) : undefined;
+    const m = ID.exec(job);
+    if (published.has(job)) {
+      skip('already published: never replaced');
+      continue;
+    }
+    if (!base || !m || !rec.ok || rec.use !== 'fade' || rec.webp !== r2Index[rec.of!]?.webp) {
+      skip(!base ? `${rec.of} is not on the site` : !m ? 'not a studio still id' : 'the alias is not of the still it names');
+      continue;
+    }
+    const baseCard = base.products[0]!.card_id;
+    if (!sameProduct(cardById(baseCard), cardById(rec.card_id))) {
+      skip(`${rec.card_id} is not the same product as ${baseCard} (photo set, options or in-room SKU differ)`);
+      continue;
+    }
+    const [, style, room, slot] = m as unknown as [string, string, string, string];
+    const found = variantOf(job, rec.card_id);
+    rows.push({
+      variant: found.variant ?? rec.card_id,
+      room: GROUP_OF[room] ?? room,
+      slot,
+      webp: base.webp,
+      products: [{ card_id: rec.card_id, sku: found.sku ?? null, ...(found.option ? { option: found.option } : {}) }],
+      job,
+      style,
+      qa: base.qa,
+    });
+    published.add(job);
+    r2Used++;
+    report.used.push({ job, card_id: rec.card_id, variant: found.variant ?? rec.card_id, qa: base.qa!, alias_of: rec.of! });
+  }
   // the cards these stills show, the ones the no-loss audit sells (every scenario at the site's price), for the shop
   const audit = join(GENERATED, 'no-loss.mock37.json');
   try {
@@ -454,7 +606,7 @@ async function rowsPhase(): Promise<void> {
   );
   writeFileSync(join(GENERATED, 'stills.report.json'), JSON.stringify({ ...report, cards: cards.length, sold: sold.length, unsold }, null, 1));
   console.log(
-    `stills: ${rows.length} passed QA (${retakeUsed} of them MOCK38 retakes, ${fb123Used} FB123) of ${files.size} + ${retakes.size} retake + ${fb123.size} FB123 ids (${report.skipped.length} not used${report.qa_complete ? '' : '; QA report not written yet'}); ${sold.length} of their ${cards.length} cards sold without a loss → .generated/stills.rows.json, mock37.products.json`,
+    `stills: ${rows.length} passed QA (${retakeUsed} of them MOCK38 retakes, ${fb123Used} FB123, ${r2Used} MOCK41) of ${files.size} + ${retakes.size} retake + ${fb123.size} FB123 ids (${report.skipped.length} not used${report.qa_complete ? '' : '; QA report not written yet'}); ${sold.length} of their ${cards.length} cards sold without a loss → .generated/stills.rows.json, mock37.products.json`,
   );
 }
 

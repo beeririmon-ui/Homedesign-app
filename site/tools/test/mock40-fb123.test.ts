@@ -10,7 +10,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { GENERATED } from '../lib/paths';
-import { COLOUR_FIX_MAX_DE00, FB123_POST, FB123_QA, RAW_EDGE_MAX, colourOnly, fb123Ok, passed, verdictsOf, type Fb123Rec, type StudioRow } from '../make-stills';
+import { COLOUR_FIX_MAX_DE00, FB123_POST, R2_POST, FB123_QA, RAW_EDGE_MAX, colourOnly, fb123Ok, passed, verdictsOf, type Fb123Rec, type StudioRow } from '../make-stills';
 
 const read = <T>(f: string): T => JSON.parse(readFileSync(f, 'utf8')) as T;
 const rec = (o: Partial<Fb123Rec> = {}): Fb123Rec => ({
@@ -112,7 +112,10 @@ describe.skipIf(!built)('MOCK40: the FB123 and re-masked stills on the built sit
   it('no QA borderline with a shape or detail finding is on the site (basket-3 is off)', () => {
     for (const [job, v] of qa) {
       if (passed(v) || colourOnly(v.reasons)) continue;
-      expect(rows.find((r) => r.job === job), job).toBeUndefined();
+      // MOCK41: a later QA pass of the same id (its retake, a new file) supersedes this take; this take itself never shows
+      const row = rows.find((r) => r.job === job);
+      if (row && row.webp.startsWith(`${R2_POST}/`)) continue;
+      expect(row, job).toBeUndefined();
     }
     expect(rows.find((r) => r.job === 'R-boho-hall-studio-still-basket-3')).toBeUndefined();
   });
