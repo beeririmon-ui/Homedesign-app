@@ -210,6 +210,136 @@
    "eye_verdict": "ok"
   },
   {
+   "id": "R-modern-country-master-studio-still-bedside-sconces-1",
+   "take": 3,
+   "card_id": "accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on",
+   "sku": null,
+   "option": null,
+   "option_value": null,
+   "hex_used": "#F4F1EA",
+   "hex_source": "card dominant_hex",
+   "colour_words": "white glossy ceramic and polished brass",
+   "unit": "a pair (exactly two identical sconces)",
+   "shape_line": "Each sconce: a narrow trumpet shade, a conical brass cap, and straight flutes flaring to a thin ruffled rim, with no shoulder",
+   "previous_shape_line": "Each sconce: a small round brass wall plate, a thin brass arm that curves up and over like a swan neck, and a white glossy ceramic tulip shade hanging mouth-down from it; the shade is a long bell with vertical flutes that flares to a wavy scalloped hem; 29 cm tall, 15 cm wide",
+   "not_line": "a drum shade, not a glass shade",
+   "staging": "The two identical sconces are fixed side by side on the backdrop wall about 30 cm apart, at the height of the camera, with soft shadows on the wall to the lower right.",
+   "png": "assets/renders/fb123-post-retake-2026-12-19/R-modern-country-master-studio-still-bedside-sconces-1-take3.png",
+   "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-modern-country-master-studio-still-bedside-sconces-1-take3.json",
+   "kind": "shape retake (QA qa-fb123-post-retakes-2026-12-19 fail 1): new shape line only; colour, unit, staging and not lines and the take-2 shadow line unchanged",
+   "tour": true,
+   "previous_qa": "fail (qa-fb123-post-retakes-2026-12-19: box-shaped wall shadow after the post; bell shape with a shoulder)",
+   "previous_take": {
+    "take": 2,
+    "png": "assets/renders/fb123-post-retake-2026-12-19/R-modern-country-master-studio-still-bedside-sconces-1.png",
+    "prompt_record": "assets/prompts/fb123-post-retake-2026-12-19/R-modern-country-master-studio-still-bedside-sconces-1.json"
+   },
+   "model": "nano-banana-2 (gemini-3.1-flash-image), 1K 1:1, text only",
+   "prompt_sha": "648a328a1c22309f",
+   "cost_usd": 0.0675,
+   "state": "gate-fail",
+   "auto_gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (11.88; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-48.3%)",
+    "pixcheck": "pass (no copy)"
+   },
+   "auto_gates_pass": false,
+   "style": "modern-country",
+   "qa_id": "qa-fb123-post-retakes fail 1 (shape + post)",
+   "added_line": "Light and shadow, strictly: the one key light is high on the upper left of the frame, so the product's lit side faces left and its only shadow falls to the lower right of it, soft and short (on the wall, to the lower right). Nothing darkens the backdrop on the left side of the product: no shadow to the left, no second shadow.",
+   "new_gates": {
+    "auto": {
+     "decode_aspect": "pass",
+     "dE00_vs_card": "fail (11.88; exposure not matched: check2.py decides)",
+     "ratio_vs_card": "check (3/4 view) (-48.3%)",
+     "pixcheck": "pass (no copy)"
+    },
+    "post_tool": "studio.from_raw (brand-launch, MOCK39 fade 96) + check2.py spec 2.1 + the MOCK40 gate (prtools/post_one.py, as the last run)",
+    "post_variant": "default",
+    "kind": "flat",
+    "recipe": null,
+    "fill": 0.69,
+    "check2_ok": true,
+    "check2_why": "",
+    "check2": {
+     "backdrop_lab": [
+      91.9,
+      1.02,
+      6.91
+     ],
+     "halo_by_side": {
+      "up": {
+       "dL_p50": -0.35,
+       "dL_p99": 0.7
+      },
+      "left": {
+       "dL_p50": -0.02,
+       "dL_p99": 0.7
+      },
+      "right": {
+       "dL_p50": -0.62,
+       "dL_p99": 0.68
+      },
+      "down": {
+       "dL_p50": -2.11,
+       "dL_p99": 0.43
+      }
+     },
+     "product_rmax": 0.46,
+     "shadow_rmax_p999": 0.373,
+     "fill": 0.689,
+     "centre": [
+      0.5,
+      0.5
+     ],
+     "raw_edge": {
+      "present": true,
+      "dL_max": 0.22,
+      "dL_p99": 0.14,
+      "n": 2470
+     },
+     "backdrop_edge": {
+      "grad_max": 1.21,
+      "grad_p9999": 0.9,
+      "px_over_1": 10
+     }
+    },
+    "raw_edge_dL_max": 0.22,
+    "tried": [
+     {
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.72,
+      "check2_ok": false,
+      "why": "product r 0.481"
+     },
+     {
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.7,
+      "check2_ok": false,
+      "why": "product r 0.467"
+     },
+     {
+      "kind": "flat",
+      "recipe": null,
+      "fill": 0.69,
+      "check2_ok": true,
+      "why": ""
+     }
+    ],
+    "post_out": "$HD_SCRATCH/pr-stills-t3/out/R-modern-country-master-studio-still-bedside-sconces-1__flat__f0.69.png (scratch only)"
+   },
+   "eye": "reject: x1-x2 (1) shape: the conical brass cap and the straight flutes are now right, but each shade still reads as a bell: it swells to a rounded shoulder just under the cap and ends in a few deep petal scallops, not the SKU narrow trumpet with no shoulder and a thin fine ruffled rim; the shade is also wider than the SKU trumpet. (2) post: the wall shadow right of each sconce is again rebuilt as a soft box-shaped blot with sharp vertical sides, as in take 2 (the raw shadows are long and soft to the lower right; the post squares them off). check2 passes only at fill 0.69 (product r 0.481 at 0.72, 0.467 at 0.70)",
+   "eye_verdict": "reject",
+   "verdict": "fail (eye, shape and post); check2 pass at fill 0.69. Third take of this id: studio-stills 7, no further take of this method; master-designer / QA decide (another method, e.g. an edit from the SKU photo, or a code fix of the shadow)",
+   "earlier_takes": [
+    "$HD_SCRATCH/fb123-post-retake/take1/R-modern-country-master-studio-still-bedside-sconces-1.png",
+    "$HD_SCRATCH/fb123-post-retake/take2/R-modern-country-master-studio-still-bedside-sconces-1.png"
+   ]
+  },
+  {
    "id": "R-nordic-hall-studio-still-umbrella-stand-1",
    "card_id": "umbrella-stand-cj-solid-wood-umbrella-bucket-hex-19x49",
    "sku": null,
@@ -2653,5 +2783,15 @@
   "both_usd": 68.0509,
   "cap_both_usd": 77
  },
- "post_sheet": "sheet-post.jpg (the chosen post of each take at x1, 512 px)"
+ "post_sheet": "sheet-post.jpg (the chosen post of each take at x1, 512 px)",
+ "takes_after_qa": [
+  {
+   "date": "2026-12-19",
+   "id": "R-modern-country-master-studio-still-bedside-sconces-1",
+   "take": 3,
+   "qa": "qa/qa-fb123-post-retakes-2026-12-19.md (claude/agent-system-brand-launch-ax87dv cb28bc7e, read only)",
+   "verdict": "fail (eye)",
+   "usd": 0.0675
+  }
+ ]
 }

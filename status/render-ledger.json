@@ -1,7 +1,7 @@
 {
  "id": "render-ledger-fb101",
  "created": "2026-12-17T19:01:41+00:00",
- "spent_usd": 61.9948,
+ "spent_usd": 62.0623,
  "jobs": {
   "R-boho-master-studio-still-curtains-1": {
    "state": "gate-fail",
@@ -17467,7 +17467,7 @@
   },
   "R-modern-country-master-studio-still-bedside-sconces-1": {
    "state": "gate-fail",
-   "billed_prior_usd": 0.135,
+   "billed_prior_usd": 0.2025,
    "earlier": [
     {
      "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-post-retake/take1/R-modern-country-master-studio-still-bedside-sconces-1.png",
@@ -17489,24 +17489,46 @@
      "qa_verdict": "pass",
      "qa_reasons": null,
      "round": "fb123-stills-new-2026-12-19"
+    },
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-post-retake/take2/R-modern-country-master-studio-still-bedside-sconces-1.png",
+     "state": "gate-fail",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "fail (9.87; exposure not matched: check2.py decides)",
+      "ratio_vs_card": "check (3/4 view) (-48.2%)",
+      "pixcheck": "pass (no copy)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "93652ee07896a36c",
+     "finished": "2026-12-19T13:10:56+00:00",
+     "cost_usd": 0.135,
+     "qa_verdict": "fail",
+     "qa_reasons": "qa-fb123-post-retakes-2026-12-19 fail 1: a box-shaped wall shadow blot after the post; the shape read as a bell with a round shoulder, a dome cap and petal hems (SKU: a narrow trumpet, conical brass cap, straight flutes to a thin ruffled rim, no shoulder)",
+     "round": "fb123-post-retake-2026-12-19",
+     "repo_copy": "assets/renders/fb123-post-retake-2026-12-19/R-modern-country-master-studio-still-bedside-sconces-1.png"
     }
    ],
    "round": "fb123-post-retake-2026-12-19",
    "card_id": "accent-sconces-aliexpress-fluted-white-ceramic-tulip-wall-sconce-on",
    "option": null,
-   "note": "MOCK40 studio post post 1: shadow side: eye x1-x2: shadow side: a dark wall shadow on the left of the left sconce (the house light falls from the left, the shadow goes right and down); a raw matter, not the mask: a retake (frontend-dev, MOCK40)",
-   "updated": "2026-12-19T13:10:56+00:00",
+   "note": "QA qa-fb123-post-retakes-2026-12-19 fail 1: shape line replaced (studio-stills 7: a new written description, one take)",
+   "updated": "2026-12-19T16:49:52+00:00",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.135,
-   "attempts": 2,
-   "started": "2026-12-19T13:10:46+00:00",
+   "cost_usd": 0.2025,
+   "attempts": 3,
+   "started": "2026-12-19T16:49:41+00:00",
    "inputs": [],
-   "prompt_sha": "93652ee07896a36c",
+   "prompt_sha": "648a328a1c22309f",
    "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-post-retake/raw/R-modern-country-master-studio-still-bedside-sconces-1.png",
    "gates": {
     "decode_aspect": "pass",
-    "dE00_vs_card": "fail (9.87; exposure not matched: check2.py decides)",
-    "ratio_vs_card": "check (3/4 view) (-48.2%)",
+    "dE00_vs_card": "fail (11.88; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-48.3%)",
     "pixcheck": "pass (no copy)",
     "deferred": [
      "shadow side (check2.py halo_by_side)",
@@ -17514,9 +17536,9 @@
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-19T13:10:56+00:00",
+   "finished": "2026-12-19T16:49:52+00:00",
    "http": null,
-   "response_id": "v1_ChdWb0ltYTR1ME1wR0gzOUlQMlAtUzJBTRIXVm9JbWE0dTBNcEdIMzlJUDJQLVMyQU0"
+   "response_id": "v1_ChdwYlVtYS1yTk85X1JqTWNQcXAtZ3lROBIXcGJVbWEtck5POV9Sak1jUHFwLWd5UTg"
   },
   "R-modern-country-master-studio-still-candle-holders-1": {
    "state": "generated",
