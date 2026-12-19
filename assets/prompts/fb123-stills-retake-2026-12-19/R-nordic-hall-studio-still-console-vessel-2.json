@@ -1,0 +1,72 @@
+{
+ "asset_id": "R-nordic-hall-studio-still-console-vessel-2",
+ "round": "fb123-stills-retake-2026-12-19",
+ "date": "2026-12-19",
+ "card_id": "console-vessel-aliexpress-ceramic-wabi-sabi-vase-906575",
+ "option": null,
+ "sku": null,
+ "model": "nano-banana-2 (gemini-3.1-flash-image)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "image_size": "1K"
+ },
+ "input": "none (text only)",
+ "seed": "not seedable (Gemini image API: no seed parameter)",
+ "prompt": "Studio product photograph of one product (a single piece) exactly as described (same shape, colours and materials): textured white wabi-sabi ceramic vase. A vase 17.5 cm across and 26.5 cm tall, widest at its high rounded shoulder, a very short wide collar with a WIDE round mouth 9 cm across (about half the vase width), the body tapering down to a narrower base; the surface carved with a rough, scratched, stone-like texture. 17.5 cm across and 26.5 cm tall, about 1.5 times as tall as it is wide. It is not a narrow neck, not a small opening, not a bottle. Material: Ceramic. Colour: chalky matte white (#DBDAD8). It stands on the floor of the backdrop. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "06da17d4802675e3",
+ "hex": "#DBDAD8",
+ "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+ "shape": {
+  "name": "textured white wabi-sabi ceramic vase",
+  "shape": "A vase 17.5 cm across and 26.5 cm tall, widest at its high rounded shoulder, a very short wide collar with a WIDE round mouth 9 cm across (about half the vase width), the body tapering down to a narrower base; the surface carved with a rough, scratched, stone-like texture",
+  "colour": "chalky matte white",
+  "hex": "#DBDAD8",
+  "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+  "size": "17.5 cm across and 26.5 cm tall, about 1.5 times as tall as it is wide",
+  "not": "a narrow neck, not a small opening, not a bottle",
+  "history": [
+   {
+    "date": "2026-12-19",
+    "replaced": {
+     "shape": "A vase 17.5 cm across and 26.5 cm tall, widest at its high rounded shoulder, a very short neck with a small 3 cm opening, the body tapering down to a narrower base; the surface carved with a rough, scratched, stone-like texture"
+    },
+    "why": "QA fb123 borderline (nordic-hall console-vessel-2): the SKU 02 has a 9 cm mouth on a short wide collar; the line said 3 cm"
+   }
+  ]
+ },
+ "take": 2,
+ "earlier": [
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-nordic-hall-studio-still-console-vessel-2.png",
+   "state": "gate-fail",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (7.77; exposure not matched: check2.py decides)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "50c9d0fbc5369a0a",
+   "finished": "2026-12-19T01:55:01+00:00",
+   "cost_usd": 0.0675,
+   "qa_verdict": "borderline",
+   "qa_reasons": null,
+   "round": "fb123-stills-new-2026-12-19"
+  }
+ ],
+ "ledger": "status/render-ledger.json#R-nordic-hall-studio-still-console-vessel-2",
+ "state": "gate-fail",
+ "gates": {
+  "decode_aspect": "pass",
+  "dE00_vs_card": "fail (10.71; exposure not matched: check2.py decides)",
+  "pixcheck": "pass (no copy)",
+  "deferred": [
+   "shadow side (check2.py halo_by_side)",
+   "spec 2.1 (check2.py)",
+   "eye x1 + x2 vs every SKU photo"
+  ]
+ }
+}

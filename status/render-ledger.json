@@ -1,7 +1,7 @@
 {
  "id": "render-ledger-fb101",
  "created": "2026-12-17T19:01:41+00:00",
- "spent_usd": 59.2269,
+ "spent_usd": 60.3069,
  "jobs": {
   "R-boho-master-studio-still-curtains-1": {
    "state": "gate-fail",
@@ -8344,30 +8344,57 @@
    "response_id": "v1_ChdWMUVrYTlfbERPbkEzOUlQMWZyUy1RbxIXVjFFa2E5X2xET25BMzlJUDFmclMtUW8"
   },
   "R-nordic-boy-studio-still-wall-sconce-4": {
-   "state": "gate-fail",
+   "state": "generated",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.068,
-   "attempts": 1,
-   "started": "2026-12-17T21:17:26+00:00",
+   "cost_usd": 0.1355,
+   "attempts": 2,
+   "started": "2026-12-19T03:39:11+00:00",
    "inputs": [],
-   "prompt_sha": "8907d7543f31758f",
-   "updated": "2026-12-17T21:17:35+00:00",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb101/stills/wall-sconce-aliexpress-wabi-sabi-natural-stone-430468.png",
+   "prompt_sha": "0a0f90b067197238",
+   "updated": "2026-12-19T03:39:18+00:00",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/raw/R-nordic-boy-studio-still-wall-sconce-4.png",
    "gates": {
     "decode_aspect": "pass",
-    "dE00_vs_card": "fail (5.22; exposure not matched: check2.py decides)",
-    "ratio_vs_card": "check (3/4 view) (-33.2%)",
-    "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)",
+    "dE00_vs_card": "fix-in-code (3.90; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-43.3%)",
+    "pixcheck": "pass (no copy)",
     "deferred": [
      "shadow side (check2.py halo_by_side)",
      "spec 2.1 (check2.py)",
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-17T21:17:35+00:00",
+   "finished": "2026-12-19T03:39:18+00:00",
    "http": null,
-   "billed_prior_usd": 0.068,
-   "response_id": "v1_ChdabEVrYTZqYklmLTJqTWNQOW83YWdRTRIXWmxFa2E2amJJZi0yak1jUDlvN2FnUU0"
+   "billed_prior_usd": 0.1355,
+   "response_id": "v1_ChdYX3dsYTgycEZmM2xqTWNQX3JTaTZRbxIXWF93bGE4MnBGZjNsak1jUF9yU2k2UW8",
+   "earlier": [
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-nordic-boy-studio-still-wall-sconce-4.png",
+     "state": "gate-fail",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "fail (5.22; exposure not matched: check2.py decides)",
+      "ratio_vs_card": "check (3/4 view) (-33.2%)",
+      "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "8907d7543f31758f",
+     "finished": "2026-12-17T21:17:35+00:00",
+     "cost_usd": 0.068,
+     "qa_verdict": "fail",
+     "qa_reasons": null,
+     "round": null
+    }
+   ],
+   "round": "fb123-stills-retake-2026-12-19",
+   "card_id": "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468",
+   "option": null,
+   "note": "FB123 QA fail 7 (same card, re-check): the FB101 take is a notched slab, not the 8 x 8 x 16 prism (re-check asked by QA)"
   },
   "R-nordic-boy-studio-still-pillowcase-3": {
    "state": "gate-fail",
@@ -12471,17 +12498,17 @@
   "R-mediterranean-boy-studio-still-toy-cars-3": {
    "state": "gate-fail",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.1355,
-   "attempts": 2,
-   "started": "2026-12-19T01:57:29+00:00",
+   "cost_usd": 0.203,
+   "attempts": 3,
+   "started": "2026-12-19T03:41:00+00:00",
    "inputs": [],
-   "prompt_sha": "a3a64eb538d43a23",
-   "updated": "2026-12-19T01:57:36+00:00",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-mediterranean-boy-studio-still-toy-cars-3.png",
+   "prompt_sha": "1dd2221fc9e9ec1f",
+   "updated": "2026-12-19T03:41:08+00:00",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/raw/R-mediterranean-boy-studio-still-toy-cars-3.png",
    "gates": {
     "decode_aspect": "pass",
-    "dE00_vs_card": "fail (24.11; exposure not matched: check2.py decides)",
-    "ratio_vs_card": "check (3/4 view) (+59.6%)",
+    "dE00_vs_card": "fail (23.84; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+9.9%)",
     "pixcheck": "pass (no copy)",
     "deferred": [
      "shadow side (check2.py halo_by_side)",
@@ -12489,10 +12516,10 @@
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-19T01:57:36+00:00",
+   "finished": "2026-12-19T03:41:08+00:00",
    "http": null,
-   "billed_prior_usd": 0.1355,
-   "response_id": "v1_ChdpZVFsYTdyeUVmcjRqckVQOE9TcGlBVRIXaWVRbGE3cnlFZnI0anJFUDhPU3BpQVU",
+   "billed_prior_usd": 0.203,
+   "response_id": "v1_Chd6UHdsYS12a0taWFYtc0FQMjk3aThBcxIXelB3bGEtdmtLWlhWLXNBUDI5N2k4QXM",
    "earlier": [
     {
      "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/take1/R-mediterranean-boy-studio-still-toy-cars-3.png",
@@ -12518,12 +12545,37 @@
       "info: pixcheck no copy (6 inliers max)"
      ],
      "round": null
+    },
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-mediterranean-boy-studio-still-toy-cars-3.png",
+     "state": "gate-fail",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "fail (24.11; exposure not matched: check2.py decides)",
+      "ratio_vs_card": "check (3/4 view) (+59.6%)",
+      "pixcheck": "pass (no copy)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "a3a64eb538d43a23",
+     "finished": "2026-12-19T01:57:36+00:00",
+     "cost_usd": 0.1355,
+     "qa_verdict": "borderline",
+     "qa_reasons": [
+      "unit: three vehicles; the SKU image shows one excavator; confirm what one SKU includes",
+      "info: dE00 13.4 (exposure-matched) vs SKU photo (sku); eye decided (whole-photo main colour includes props/lighting)",
+      "info: pixcheck no copy (6 inliers max)"
+     ],
+     "round": "fb123-stills-new-2026-12-19"
     }
    ],
-   "round": "fb123-stills-new-2026-12-19",
+   "round": "fb123-stills-retake-2026-12-19",
    "card_id": "toy-cars-aliexpress-wooden-toys-beech-wood-138166",
    "option": null,
-   "note": "FB123 new studio still (no passed still)"
+   "note": "FB123 QA borderline: walnut wheels: light beech wheels vs dark walnut on the in-room nb290c3"
   },
   "R-mediterranean-boy-studio-still-pillowcase-2": {
    "state": "gate-fail",
@@ -15670,17 +15722,17 @@
   "R-mediterranean-bath-studio-still-wall-sconce-2": {
    "state": "generated",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.2035,
-   "attempts": 3,
-   "started": "2026-12-19T01:17:51+00:00",
+   "cost_usd": 0.271,
+   "attempts": 4,
+   "started": "2026-12-19T03:38:56+00:00",
    "inputs": [],
-   "prompt_sha": "197b325d51bc160f",
-   "updated": "2026-12-19T01:17:58+00:00",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-mediterranean-bath-studio-still-wall-sconce-2.png",
+   "prompt_sha": "0a0f90b067197238",
+   "updated": "2026-12-19T03:39:03+00:00",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/raw/R-mediterranean-bath-studio-still-wall-sconce-2.png",
    "gates": {
     "decode_aspect": "pass",
-    "dE00_vs_card": "fix-in-code (4.33; exposure not matched: check2.py decides)",
-    "ratio_vs_card": "check (3/4 view) (-48.3%)",
+    "dE00_vs_card": "pass (1.64; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-40.8%)",
     "pixcheck": "pass (no copy)",
     "deferred": [
      "shadow side (check2.py halo_by_side)",
@@ -15688,10 +15740,10 @@
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-19T01:17:58+00:00",
+   "finished": "2026-12-19T03:39:03+00:00",
    "http": null,
-   "billed_prior_usd": 0.2035,
-   "response_id": "v1_ChdQOXNsYS0tNUpiV2RfdU1QMlp6aHVBbxIXUDlzbGEtLTVKYldkX3VNUDJaemh1QW8",
+   "billed_prior_usd": 0.271,
+   "response_id": "v1_ChdVUHdsYS0yUEo2ckctc0FQMks2UzJBWRIXVVB3bGEtMlBKNnJHLXNBUDJLNlMyQVk",
    "earlier": [
     {
      "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb122-retake/take1/R-mediterranean-bath-studio-still-wall-sconce-2.png",
@@ -15738,10 +15790,31 @@
      "qa_verdict": "eye reject (fb122 retake)",
      "qa_reasons": null,
      "round": null
+    },
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-mediterranean-bath-studio-still-wall-sconce-2.png",
+     "state": "generated",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "fix-in-code (4.33; exposure not matched: check2.py decides)",
+      "ratio_vs_card": "check (3/4 view) (-48.3%)",
+      "pixcheck": "pass (no copy)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "197b325d51bc160f",
+     "finished": "2026-12-19T01:17:58+00:00",
+     "cost_usd": 0.2035,
+     "qa_verdict": "fail",
+     "qa_reasons": null,
+     "round": "fb123-stills-new-2026-12-19"
     }
    ],
-   "note": "FB122 eye reject (a tall upright box about 1.5x taller than wide); the room SKU is the 16 cm stone (the SKU photo: H 16, W 12.5, D 13): one take with a different method, the prompt restructured geometry-first",
-   "round": "fb123-stills-new-2026-12-19",
+   "note": "FB123 QA fail 7: proportion: near cube (the FB122 QA \"12 x 12 cube\" error) vs the in-room 16 cm option, 8 x 8 x 16",
+   "round": "fb123-stills-retake-2026-12-19",
    "card_id": "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468",
    "option": null
   },
@@ -17566,24 +17639,46 @@
   },
   "R-nordic-hall-studio-still-console-vessel-1": {
    "state": "gate-fail",
-   "billed_prior_usd": 0.0675,
-   "earlier": [],
-   "round": "fb123-stills-new-2026-12-19",
+   "billed_prior_usd": 0.135,
+   "earlier": [
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-nordic-hall-studio-still-console-vessel-1.png",
+     "state": "gate-fail",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "fail (8.91; exposure not matched: check2.py decides)",
+      "ratio_vs_card": "check (3/4 view) (-16.6%)",
+      "pixcheck": "pass (no copy)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "cdd2bc8294835530",
+     "finished": "2026-12-19T01:29:37+00:00",
+     "cost_usd": 0.0675,
+     "qa_verdict": "fail",
+     "qa_reasons": null,
+     "round": "fb123-stills-new-2026-12-19"
+    }
+   ],
+   "round": "fb123-stills-retake-2026-12-19",
    "card_id": "vase-cj-french-matte-white-35",
    "option": null,
-   "note": "FB123 new studio still (no passed still)",
-   "updated": "2026-12-19T01:29:37+00:00",
+   "note": "FB123 QA fail 1: shape line: \"short narrow neck\" vs the SKU high angular shoulder and wide 15 cm collar",
+   "updated": "2026-12-19T03:37:29+00:00",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.0675,
-   "attempts": 1,
-   "started": "2026-12-19T01:29:29+00:00",
+   "cost_usd": 0.135,
+   "attempts": 2,
+   "started": "2026-12-19T03:37:21+00:00",
    "inputs": [],
-   "prompt_sha": "cdd2bc8294835530",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-hall-studio-still-console-vessel-1.png",
+   "prompt_sha": "efe09ff7a100064c",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/raw/R-nordic-hall-studio-still-console-vessel-1.png",
    "gates": {
     "decode_aspect": "pass",
-    "dE00_vs_card": "fail (8.91; exposure not matched: check2.py decides)",
-    "ratio_vs_card": "check (3/4 view) (-16.6%)",
+    "dE00_vs_card": "fail (8.94; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-15.6%)",
     "pixcheck": "pass (no copy)",
     "deferred": [
      "shadow side (check2.py halo_by_side)",
@@ -17591,9 +17686,9 @@
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-19T01:29:37+00:00",
+   "finished": "2026-12-19T03:37:29+00:00",
    "http": null,
-   "response_id": "v1_ChctdDBsYTRIUkJhcmozOUlQLU9lV2lBURIXLXQwbGE0SFJCYXJqMzlJUC1PZVdpQVE"
+   "response_id": "v1_Chc4ZnNsYS1meE1Pckotc0FQNS1HYmlRSRIXOGZzbGEtZnhNT3JKLXNBUDUtR2JpUUk"
   },
   "R-nordic-living-room-studio-still-accent-sconces-1": {
    "state": "gate-fail",
@@ -17658,8 +17753,8 @@
    "response_id": "v1_ChdHTjRsYV95TURxcWdfUFVQc0luS3VRcxIXR040bGFfeU1EcXFnX1BVUHNJbkt1UXM"
   },
   "R-nordic-master-studio-still-bench-basket-1": {
-   "state": "gate-fail",
-   "billed_prior_usd": 0.135,
+   "state": "generated",
+   "billed_prior_usd": 0.2025,
    "earlier": [
     {
      "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/take1/R-nordic-master-studio-still-bench-basket-1.png",
@@ -17681,24 +17776,45 @@
      "qa_verdict": null,
      "qa_reasons": null,
      "round": "fb123-stills-new-2026-12-19"
+    },
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-nordic-master-studio-still-bench-basket-1.png",
+     "state": "gate-fail",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "fail (7.44; exposure not matched: check2.py decides)",
+      "ratio_vs_card": "check (3/4 view) (+27.7%)",
+      "pixcheck": "pass (no copy)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "2f6d8c661f23550b",
+     "finished": "2026-12-19T01:59:42+00:00",
+     "cost_usd": 0.135,
+     "qa_verdict": "borderline",
+     "qa_reasons": null,
+     "round": "fb123-stills-new-2026-12-19"
     }
    ],
-   "round": "fb123-stills-new-2026-12-19",
+   "round": "fb123-stills-retake-2026-12-19",
    "card_id": "basket-cj-two-tone-rope-jute-white-30",
    "option": null,
-   "note": "FB123 new studio still (no passed still)",
-   "updated": "2026-12-19T01:59:42+00:00",
+   "note": "FB123 QA borderline: hand-hole slots: the second take removed the two hand-hole slots in the white band",
+   "updated": "2026-12-19T03:39:49+00:00",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.135,
-   "attempts": 2,
-   "started": "2026-12-19T01:59:35+00:00",
+   "cost_usd": 0.2025,
+   "attempts": 3,
+   "started": "2026-12-19T03:39:41+00:00",
    "inputs": [],
-   "prompt_sha": "2f6d8c661f23550b",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-master-studio-still-bench-basket-1.png",
+   "prompt_sha": "bad2228bd4ae2160",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/raw/R-nordic-master-studio-still-bench-basket-1.png",
    "gates": {
     "decode_aspect": "pass",
-    "dE00_vs_card": "fail (7.44; exposure not matched: check2.py decides)",
-    "ratio_vs_card": "check (3/4 view) (+27.7%)",
+    "dE00_vs_card": "fix-in-code (4.92; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+12.4%)",
     "pixcheck": "pass (no copy)",
     "deferred": [
      "shadow side (check2.py halo_by_side)",
@@ -17706,9 +17822,9 @@
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-19T01:59:42+00:00",
+   "finished": "2026-12-19T03:39:49+00:00",
    "http": null,
-   "response_id": "v1_ChdCLVVsYTgzYkZhcmozOUlQZ04yV2lBURIXQi1VbGE4M2JGYXJqMzlJUGdOMldpQVE"
+   "response_id": "v1_ChdmZndsYThHME90YlVfdU1Qb2REbG9RdxIXZmZ3bGE4RzBPdGJVX3VNUG9kRGxvUXc"
   },
   "R-nordic-master-studio-still-floor-lamp-1": {
    "state": "generated",
@@ -17804,23 +17920,44 @@
   },
   "R-warm-modern-bath-studio-still-wall-sconce-1": {
    "state": "generated",
-   "billed_prior_usd": 0.0675,
-   "earlier": [],
-   "round": "fb123-stills-new-2026-12-19",
+   "billed_prior_usd": 0.135,
+   "earlier": [
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-warm-modern-bath-studio-still-wall-sconce-1.png",
+     "state": "generated",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "pass (3.10; exposure not matched: check2.py decides)",
+      "pixcheck": "pass (no copy)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "1db0d706c862f165",
+     "finished": "2026-12-19T01:31:26+00:00",
+     "cost_usd": 0.0675,
+     "qa_verdict": "fail",
+     "qa_reasons": null,
+     "round": "fb123-stills-new-2026-12-19"
+    }
+   ],
+   "round": "fb123-stills-retake-2026-12-19",
    "card_id": "wall-sconce-aliexpress-wabi-sabi-yellow-marble-037853",
    "option": null,
-   "note": "FB123 new studio still (no passed still)",
-   "updated": "2026-12-19T01:31:26+00:00",
+   "note": "FB123 QA fail 2: shape line: a 20 x 16 x 8 horizontal block vs the in-room style-b upright 8 x 8 x 16 prism",
+   "updated": "2026-12-19T03:37:44+00:00",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.0675,
-   "attempts": 1,
-   "started": "2026-12-19T01:31:18+00:00",
+   "cost_usd": 0.135,
+   "attempts": 2,
+   "started": "2026-12-19T03:37:36+00:00",
    "inputs": [],
-   "prompt_sha": "1db0d706c862f165",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-warm-modern-bath-studio-still-wall-sconce-1.png",
+   "prompt_sha": "e5a5fc7ae9b6de96",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/raw/R-warm-modern-bath-studio-still-wall-sconce-1.png",
    "gates": {
     "decode_aspect": "pass",
-    "dE00_vs_card": "pass (3.10; exposure not matched: check2.py decides)",
+    "dE00_vs_card": "pass (1.47; exposure not matched: check2.py decides)",
     "pixcheck": "pass (no copy)",
     "deferred": [
      "shadow side (check2.py halo_by_side)",
@@ -17828,9 +17965,9 @@
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-19T01:31:26+00:00",
+   "finished": "2026-12-19T03:37:44+00:00",
    "http": null,
-   "response_id": "v1_ChdadDRsYTZhdktzV2RfdU1QdzVDOXNBZxIXWnQ0bGE2YXZLc1dkX3VNUHc1QzlzQWc"
+   "response_id": "v1_ChdBUHdsYTZLME1jalpqTWNQOHI3RDZBdxIXQVB3bGE2SzBNY2paak1jUDhyN0Q2QXc"
   },
   "R-warm-modern-living-room-studio-still-floor-lamp-1": {
    "state": "generated",
@@ -18157,24 +18294,46 @@
   },
   "R-japandi-dining-studio-still-tableware-set-2": {
    "state": "gate-fail",
-   "billed_prior_usd": 0.0675,
-   "earlier": [],
-   "round": "fb123-stills-new-2026-12-19",
+   "billed_prior_usd": 0.135,
+   "earlier": [
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-japandi-dining-studio-still-tableware-set-2.png",
+     "state": "gate-fail",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "fail (6.54; exposure not matched: check2.py decides)",
+      "ratio_vs_card": "check (3/4 view) (+1153.6%)",
+      "pixcheck": "pass (no copy)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "5945161d4ce81363",
+     "finished": "2026-12-19T01:33:45+00:00",
+     "cost_usd": 0.0675,
+     "qa_verdict": "borderline",
+     "qa_reasons": null,
+     "round": "fb123-stills-new-2026-12-19"
+    }
+   ],
+   "round": "fb123-stills-retake-2026-12-19",
    "card_id": "tableware-set-cj-grey-sand-matte-plate",
    "option": null,
-   "note": "FB123 new studio still (no passed still)",
-   "updated": "2026-12-19T01:33:45+00:00",
+   "note": "FB123 QA borderline: flat plate: a raised vertical rim (reads as a tray) vs a flat disc",
+   "updated": "2026-12-19T03:40:05+00:00",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.0675,
-   "attempts": 1,
-   "started": "2026-12-19T01:33:37+00:00",
+   "cost_usd": 0.135,
+   "attempts": 2,
+   "started": "2026-12-19T03:39:57+00:00",
    "inputs": [],
-   "prompt_sha": "5945161d4ce81363",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-japandi-dining-studio-still-tableware-set-2.png",
+   "prompt_sha": "350a184ffb6c8201",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/raw/R-japandi-dining-studio-still-tableware-set-2.png",
    "gates": {
     "decode_aspect": "pass",
-    "dE00_vs_card": "fail (6.54; exposure not matched: check2.py decides)",
-    "ratio_vs_card": "check (3/4 view) (+1153.6%)",
+    "dE00_vs_card": "fail (6.02; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+1194.6%)",
     "pixcheck": "pass (no copy)",
     "deferred": [
      "shadow side (check2.py halo_by_side)",
@@ -18182,9 +18341,9 @@
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-19T01:33:45+00:00",
+   "finished": "2026-12-19T03:40:05+00:00",
    "http": null,
-   "response_id": "v1_Chc4dDRsYTduQkRMVzhzT0lQdk9pSm9RSRIXOHQ0bGE3bkJETFc4c09JUHZPaUpvUUk"
+   "response_id": "v1_ChZqZndsYTdELUlZLTgzOUlQMWQyU1FREhZqZndsYTdELUlZLTgzOUlQMWQyU1FR"
   },
   "R-mediterranean-living-room-studio-still-wall-plates-2": {
    "state": "gate-fail",
@@ -18281,24 +18440,46 @@
   },
   "R-modern-country-dining-studio-still-kitchen-sconce-3": {
    "state": "gate-fail",
-   "billed_prior_usd": 0.0675,
-   "earlier": [],
-   "round": "fb123-stills-new-2026-12-19",
+   "billed_prior_usd": 0.135,
+   "earlier": [
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-modern-country-dining-studio-still-kitchen-sconce-3.png",
+     "state": "gate-fail",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "fail (12.74; exposure not matched: check2.py decides)",
+      "ratio_vs_card": "check (3/4 view) (-35.6%)",
+      "pixcheck": "pass (no copy)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "86a63716af744de4",
+     "finished": "2026-12-19T01:34:48+00:00",
+     "cost_usd": 0.0675,
+     "qa_verdict": "fail",
+     "qa_reasons": null,
+     "round": "fb123-stills-new-2026-12-19"
+    }
+   ],
+   "round": "fb123-stills-retake-2026-12-19",
    "card_id": "kitchen-sconce-aliexpress-ceramic-brass-gooseneck-434249",
    "option": null,
-   "note": "FB123 new studio still (no passed still)",
-   "updated": "2026-12-19T01:34:48+00:00",
+   "note": "FB123 QA fail 3: shape line: a tall cylinder with horizontal ribs vs the in-room ceramic squat drum with vertical ribs",
+   "updated": "2026-12-19T03:38:00+00:00",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.0675,
-   "attempts": 1,
-   "started": "2026-12-19T01:34:40+00:00",
+   "cost_usd": 0.135,
+   "attempts": 2,
+   "started": "2026-12-19T03:37:52+00:00",
    "inputs": [],
-   "prompt_sha": "86a63716af744de4",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-modern-country-dining-studio-still-kitchen-sconce-3.png",
+   "prompt_sha": "a182321c24eb5fe7",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/raw/R-modern-country-dining-studio-still-kitchen-sconce-3.png",
    "gates": {
     "decode_aspect": "pass",
-    "dE00_vs_card": "fail (12.74; exposure not matched: check2.py decides)",
-    "ratio_vs_card": "check (3/4 view) (-35.6%)",
+    "dE00_vs_card": "fail (10.60; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-36.4%)",
     "pixcheck": "pass (no copy)",
     "deferred": [
      "shadow side (check2.py halo_by_side)",
@@ -18306,9 +18487,9 @@
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-19T01:34:48+00:00",
+   "finished": "2026-12-19T03:38:00+00:00",
    "http": null,
-   "response_id": "v1_ChdNTjhsYTlmVEt0M1ZfdU1QOGV6NnVBMBIXTU44bGE5ZlRLdDNWX3VNUDhlejZ1QTA"
+   "response_id": "v1_ChdFUHdsYV95WkV2NjgzOUlQNU1Yc3FBMBIXRVB3bGFfeVpFdjY4MzlJUDVNWHNxQTA"
   },
   "R-modern-country-dining-studio-still-mug-set-2": {
    "state": "gate-fail",
@@ -18772,24 +18953,46 @@
   },
   "R-modern-country-hall-studio-still-ceiling-lights-1": {
    "state": "gate-fail",
-   "billed_prior_usd": 0.0675,
-   "earlier": [],
-   "round": "fb123-stills-new-2026-12-19",
+   "billed_prior_usd": 0.135,
+   "earlier": [
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-modern-country-hall-studio-still-ceiling-lights-1.png",
+     "state": "gate-fail",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "fail (6.70; exposure not matched: check2.py decides)",
+      "ratio_vs_card": "check (3/4 view) (+40.5%)",
+      "pixcheck": "pass (no copy)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "e55f0b03a6a60c02",
+     "finished": "2026-12-19T01:44:11+00:00",
+     "cost_usd": 0.0675,
+     "qa_verdict": "borderline",
+     "qa_reasons": null,
+     "round": "fb123-stills-new-2026-12-19"
+    }
+   ],
+   "round": "fb123-stills-retake-2026-12-19",
    "card_id": "ceiling-lights-aliexpress-scalloped-pleated-shade-26-pair",
    "option": null,
-   "note": "FB123 new studio still (no passed still)",
-   "updated": "2026-12-19T01:44:11+00:00",
+   "note": "FB123 QA borderline: shade proportions: shades h/w 0.55 vs 0.71 (26 x 18.5)",
+   "updated": "2026-12-19T03:41:23+00:00",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.0675,
-   "attempts": 1,
-   "started": "2026-12-19T01:44:02+00:00",
+   "cost_usd": 0.135,
+   "attempts": 2,
+   "started": "2026-12-19T03:41:15+00:00",
    "inputs": [],
-   "prompt_sha": "e55f0b03a6a60c02",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-modern-country-hall-studio-still-ceiling-lights-1.png",
+   "prompt_sha": "a95710968236a109",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/raw/R-modern-country-hall-studio-still-ceiling-lights-1.png",
    "gates": {
     "decode_aspect": "pass",
-    "dE00_vs_card": "fail (6.70; exposure not matched: check2.py decides)",
-    "ratio_vs_card": "check (3/4 view) (+40.5%)",
+    "dE00_vs_card": "fail (5.32; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+60.3%)",
     "pixcheck": "pass (no copy)",
     "deferred": [
      "shadow side (check2.py halo_by_side)",
@@ -18797,9 +19000,9 @@
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-19T01:44:11+00:00",
+   "finished": "2026-12-19T03:41:23+00:00",
    "http": null,
-   "response_id": "v1_ChdZdUVsYTdieUtvbWNfdU1QaTV5czBRWRIXWXVFbGE3YnlLb21jX3VNUGk1eXMwUVk"
+   "response_id": "v1_ChczUHdsYTVIS0FmeVMzOUlQNnM3b3NBURIXM1B3bGE1SEtBZnlTMzlJUDZzN29zQVE"
   },
   "R-modern-country-hall-studio-still-gallery-stool-1": {
    "state": "gate-fail",
@@ -18925,26 +19128,48 @@
   },
   "R-nordic-hall-studio-still-basket-1": {
    "state": "gate-fail",
-   "billed_prior_usd": 0.0675,
-   "earlier": [],
-   "round": "fb123-stills-new-2026-12-19",
+   "billed_prior_usd": 0.135,
+   "earlier": [
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-nordic-hall-studio-still-basket-1.png",
+     "state": "gate-fail",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "fail (13.61; exposure not matched: check2.py decides)",
+      "ratio_vs_card": "check (3/4 view) (+21.9%)",
+      "pixcheck": "pass (no copy)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "2449bc091a3d1aca",
+     "finished": "2026-12-19T01:45:31+00:00",
+     "cost_usd": 0.0675,
+     "qa_verdict": "borderline",
+     "qa_reasons": null,
+     "round": "fb123-stills-new-2026-12-19"
+    }
+   ],
+   "round": "fb123-stills-retake-2026-12-19",
    "card_id": "basket-cj-jute-cotton-rope-cylinder-30-hall",
    "option": {
     "color": "cream"
    },
-   "note": "FB123 new studio still (no passed still)",
-   "updated": "2026-12-19T01:45:31+00:00",
+   "note": "FB123 QA borderline: handles: small side loops vs tall upright rope loops above the rim",
+   "updated": "2026-12-19T03:39:34+00:00",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.0675,
-   "attempts": 1,
-   "started": "2026-12-19T01:45:21+00:00",
+   "cost_usd": 0.135,
+   "attempts": 2,
+   "started": "2026-12-19T03:39:26+00:00",
    "inputs": [],
-   "prompt_sha": "2449bc091a3d1aca",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-hall-studio-still-basket-1.png",
+   "prompt_sha": "4d36ff5271893125",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/raw/R-nordic-hall-studio-still-basket-1.png",
    "gates": {
     "decode_aspect": "pass",
-    "dE00_vs_card": "fail (13.61; exposure not matched: check2.py decides)",
-    "ratio_vs_card": "check (3/4 view) (+21.9%)",
+    "dE00_vs_card": "fail (8.06; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+33.2%)",
     "pixcheck": "pass (no copy)",
     "deferred": [
      "shadow side (check2.py halo_by_side)",
@@ -18952,9 +19177,9 @@
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-19T01:45:31+00:00",
+   "finished": "2026-12-19T03:39:34+00:00",
    "http": null,
-   "response_id": "v1_ChdzZUVsYTdEMEhlNllfdU1QLXRYVjZROBIXc2VFbGE3RDBIZTZZX3VNUC10WFY2UTg"
+   "response_id": "v1_ChdidndsYTk3b0VOM1NfUFVQdVpHdGlBRRIXYnZ3bGE5N29FTjNTX1BVUHVaR3RpQUU"
   },
   "R-nordic-hall-studio-still-bench-cushion-1": {
    "state": "generated",
@@ -19354,24 +19579,46 @@
   },
   "R-boho-hall-studio-still-wall-hooks-2": {
    "state": "generated",
-   "billed_prior_usd": 0.0675,
-   "earlier": [],
-   "round": "fb123-stills-new-2026-12-19",
+   "billed_prior_usd": 0.135,
+   "earlier": [
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-boho-hall-studio-still-wall-hooks-2.png",
+     "state": "generated",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "fix-in-code (3.73; exposure not matched: check2.py decides)",
+      "ratio_vs_card": "check (3/4 view) (+45.4%)",
+      "pixcheck": "pass (no copy)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "08df24991c9d74f6",
+     "finished": "2026-12-19T01:49:28+00:00",
+     "cost_usd": 0.0675,
+     "qa_verdict": "fail",
+     "qa_reasons": null,
+     "round": "fb123-stills-new-2026-12-19"
+    }
+   ],
+   "round": "fb123-stills-retake-2026-12-19",
    "card_id": "wall-hooks-cj-rattan-oval-frame-3-hooks-40",
    "option": null,
-   "note": "FB123 new studio still (no passed still)",
-   "updated": "2026-12-19T01:49:28+00:00",
+   "note": "FB123 QA fail 4: proportion: portrait frame with a low bar vs the landscape 40 x 29 frame, bar in the upper half",
+   "updated": "2026-12-19T03:38:15+00:00",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.0675,
-   "attempts": 1,
-   "started": "2026-12-19T01:49:20+00:00",
+   "cost_usd": 0.135,
+   "attempts": 2,
+   "started": "2026-12-19T03:38:08+00:00",
    "inputs": [],
-   "prompt_sha": "08df24991c9d74f6",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-boho-hall-studio-still-wall-hooks-2.png",
+   "prompt_sha": "dbabe6f743eb1789",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/raw/R-boho-hall-studio-still-wall-hooks-2.png",
    "gates": {
     "decode_aspect": "pass",
-    "dE00_vs_card": "fix-in-code (3.73; exposure not matched: check2.py decides)",
-    "ratio_vs_card": "check (3/4 view) (+45.4%)",
+    "dE00_vs_card": "fix-in-code (4.53; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+18.8%)",
     "pixcheck": "pass (no copy)",
     "deferred": [
      "shadow side (check2.py halo_by_side)",
@@ -19379,9 +19626,9 @@
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-19T01:49:28+00:00",
+   "finished": "2026-12-19T03:38:15+00:00",
    "http": null,
-   "response_id": "v1_ChdvZUlsYTk3WUJMN2Utc0FQcnVIVzZBVRIXb2VJbGE5N1lCTDdlLXNBUHJ1SFc2QVU"
+   "response_id": "v1_ChdJUHdsYTZyN0VMM1NqTWNQbUxHU3FBRRIXSVB3bGE2cjdFTDNTak1jUG1MR1NxQUU"
   },
   "R-japandi-hall-studio-still-ceiling-light-2": {
    "state": "generated",
@@ -19505,8 +19752,8 @@
    "response_id": "v1_ChczLUlsYTRlX0FlVFRqTWNQNktTd3lRYxIXMy1JbGE0ZV9BZVRUak1jUDZLU3d5UWM"
   },
   "R-modern-country-boy-studio-still-bedding-11": {
-   "state": "gate-fail",
-   "billed_prior_usd": 0.135,
+   "state": "generated",
+   "billed_prior_usd": 0.2025,
    "earlier": [
     {
      "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/take1/R-modern-country-boy-studio-still-bedding-11.png",
@@ -19527,23 +19774,43 @@
      "qa_verdict": null,
      "qa_reasons": null,
      "round": "fb123-stills-new-2026-12-19"
+    },
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-modern-country-boy-studio-still-bedding-11.png",
+     "state": "gate-fail",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "fail (10.26; exposure not matched: check2.py decides)",
+      "pixcheck": "pass (no copy)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "09a042c22e520d99",
+     "finished": "2026-12-19T01:58:02+00:00",
+     "cost_usd": 0.135,
+     "qa_verdict": "fail",
+     "qa_reasons": null,
+     "round": "fb123-stills-new-2026-12-19"
     }
    ],
-   "round": "fb123-stills-new-2026-12-19",
+   "round": "fb123-stills-retake-2026-12-19",
    "card_id": "bedding-cj-seersucker-shell-edge-single-set-150x200-cream-powder",
    "option": null,
-   "note": "FB123 new studio still (no passed still)",
-   "updated": "2026-12-19T01:58:02+00:00",
+   "note": "FB123 QA fail 5: colour: ivory with a light edge vs powder pink with a dark grey-green shell edge",
+   "updated": "2026-12-19T03:38:33+00:00",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.135,
-   "attempts": 2,
-   "started": "2026-12-19T01:57:53+00:00",
+   "cost_usd": 0.2025,
+   "attempts": 3,
+   "started": "2026-12-19T03:38:23+00:00",
    "inputs": [],
-   "prompt_sha": "09a042c22e520d99",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-modern-country-boy-studio-still-bedding-11.png",
+   "prompt_sha": "825b06def7e9f0ae",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/raw/R-modern-country-boy-studio-still-bedding-11.png",
    "gates": {
     "decode_aspect": "pass",
-    "dE00_vs_card": "fail (10.26; exposure not matched: check2.py decides)",
+    "dE00_vs_card": "fix-in-code (4.41; exposure not matched: check2.py decides)",
     "pixcheck": "pass (no copy)",
     "deferred": [
      "shadow side (check2.py halo_by_side)",
@@ -19551,9 +19818,9 @@
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-19T01:58:02+00:00",
+   "finished": "2026-12-19T03:38:33+00:00",
    "http": null,
-   "response_id": "v1_ChdvdVFsYTlyNUJxdXpzT0lQNU8ta21BNBIXb3VRbGE5cjVCcXV6c09JUDVPLWttQTQ"
+   "response_id": "v1_ChdMX3dsYTlMSUxjTGozOUlQaDRHXy1BMBIXTF93bGE5TElMY0xqMzlJUGg0R18tQTA"
   },
   "R-modern-country-boy-studio-still-bedding-13": {
    "state": "gate-fail",
@@ -19692,23 +19959,98 @@
   },
   "R-modern-country-hall-studio-still-picture-lights-2": {
    "state": "gate-fail",
-   "billed_prior_usd": 0.0675,
-   "earlier": [],
-   "round": "fb123-stills-new-2026-12-19",
+   "billed_prior_usd": 0.135,
+   "earlier": [
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-modern-country-hall-studio-still-picture-lights-2.png",
+     "state": "gate-fail",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "fail (22.02; exposure not matched: check2.py decides)",
+      "ratio_vs_card": "check (3/4 view) (+300.0%)",
+      "pixcheck": "pass (no copy)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "f2fdee8fbc2f7619",
+     "finished": "2026-12-19T01:53:28+00:00",
+     "cost_usd": 0.0675,
+     "qa_verdict": "borderline",
+     "qa_reasons": null,
+     "round": "fb123-stills-new-2026-12-19"
+    }
+   ],
+   "round": "fb123-stills-retake-2026-12-19",
    "card_id": "picture-lights-aliexpress-seediq-gold-rechargeable-40-701741",
    "option": null,
-   "note": "FB123 new studio still (no passed still)",
-   "updated": "2026-12-19T01:53:28+00:00",
+   "note": "FB123 QA borderline: two upright stems: one diagonal arm vs two short parallel upright stems",
+   "updated": "2026-12-19T03:40:21+00:00",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.0675,
-   "attempts": 1,
-   "started": "2026-12-19T01:53:20+00:00",
+   "cost_usd": 0.135,
+   "attempts": 2,
+   "started": "2026-12-19T03:40:12+00:00",
    "inputs": [],
-   "prompt_sha": "f2fdee8fbc2f7619",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-modern-country-hall-studio-still-picture-lights-2.png",
+   "prompt_sha": "6394bade2caf50ea",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/raw/R-modern-country-hall-studio-still-picture-lights-2.png",
    "gates": {
     "decode_aspect": "pass",
-    "dE00_vs_card": "fail (22.02; exposure not matched: check2.py decides)",
+    "dE00_vs_card": "fail (23.33; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+242.7%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "finished": "2026-12-19T03:40:21+00:00",
+   "http": null,
+   "response_id": "v1_ChduZndsYTdqNUJhT0QtOFlQN0wya2lRYxIXbmZ3bGE3ajVCYU9ELThZUDdMMmtpUWM"
+  },
+  "R-modern-country-hall-studio-still-picture-lights-3": {
+   "state": "gate-fail",
+   "billed_prior_usd": 0.135,
+   "earlier": [
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-modern-country-hall-studio-still-picture-lights-3.png",
+     "state": "gate-fail",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "fail (19.32; exposure not matched: check2.py decides)",
+      "ratio_vs_card": "check (3/4 view) (+253.9%)",
+      "pixcheck": "pass (no copy)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "ecb6933fe1edc93c",
+     "finished": "2026-12-19T01:53:44+00:00",
+     "cost_usd": 0.0675,
+     "qa_verdict": "borderline",
+     "qa_reasons": null,
+     "round": "fb123-stills-new-2026-12-19"
+    }
+   ],
+   "round": "fb123-stills-retake-2026-12-19",
+   "card_id": "picture-lights-aliexpress-seediq-official-gold-rechargeable-40-061138",
+   "option": null,
+   "note": "FB123 QA borderline: two upright stems: one diagonal arm vs two short parallel upright stems",
+   "updated": "2026-12-19T03:40:38+00:00",
+   "model": "gemini-3.1-flash-image",
+   "cost_usd": 0.135,
+   "attempts": 2,
+   "started": "2026-12-19T03:40:29+00:00",
+   "inputs": [],
+   "prompt_sha": "15dd1e25157fbd86",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/raw/R-modern-country-hall-studio-still-picture-lights-3.png",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (22.33; exposure not matched: check2.py decides)",
     "ratio_vs_card": "check (3/4 view) (+300.0%)",
     "pixcheck": "pass (no copy)",
     "deferred": [
@@ -19717,40 +20059,9 @@
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-19T01:53:28+00:00",
+   "finished": "2026-12-19T03:40:38+00:00",
    "http": null,
-   "response_id": "v1_ChZrT01sYTRlS05JLTgzOUlQMWQyU1FREhZrT01sYTRlS05JLTgzOUlQMWQyU1FR"
-  },
-  "R-modern-country-hall-studio-still-picture-lights-3": {
-   "state": "gate-fail",
-   "billed_prior_usd": 0.0675,
-   "earlier": [],
-   "round": "fb123-stills-new-2026-12-19",
-   "card_id": "picture-lights-aliexpress-seediq-official-gold-rechargeable-40-061138",
-   "option": null,
-   "note": "FB123 new studio still (no passed still)",
-   "updated": "2026-12-19T01:53:44+00:00",
-   "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.0675,
-   "attempts": 1,
-   "started": "2026-12-19T01:53:36+00:00",
-   "inputs": [],
-   "prompt_sha": "ecb6933fe1edc93c",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-modern-country-hall-studio-still-picture-lights-3.png",
-   "gates": {
-    "decode_aspect": "pass",
-    "dE00_vs_card": "fail (19.32; exposure not matched: check2.py decides)",
-    "ratio_vs_card": "check (3/4 view) (+253.9%)",
-    "pixcheck": "pass (no copy)",
-    "deferred": [
-     "shadow side (check2.py halo_by_side)",
-     "spec 2.1 (check2.py)",
-     "eye x1 + x2 vs every SKU photo"
-    ]
-   },
-   "finished": "2026-12-19T01:53:44+00:00",
-   "http": null,
-   "response_id": "v1_ChdvT01sYTd5c0txdU1fUFVQaXJTcnFBYxIXb09NbGE3eXNLcXVNX1BVUGlyU3JxQWM"
+   "response_id": "v1_ChdyZndsYTc2cEpvV2JfdU1QeHF6SG1RVRIXcmZ3bGE3NnBKb1diX3VNUHhxekhtUVU"
   },
   "R-modern-country-hall-studio-still-table-lamp-2": {
    "state": "gate-fail",
@@ -19845,23 +20156,44 @@
   },
   "R-nordic-hall-studio-still-ceiling-lights-2": {
    "state": "gate-fail",
-   "billed_prior_usd": 0.0675,
-   "earlier": [],
-   "round": "fb123-stills-new-2026-12-19",
+   "billed_prior_usd": 0.135,
+   "earlier": [
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-nordic-hall-studio-still-ceiling-lights-2.png",
+     "state": "gate-fail",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "fail (5.80; exposure not matched: check2.py decides)",
+      "pixcheck": "pass (no copy)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "31df09fba08e8f2b",
+     "finished": "2026-12-19T01:54:46+00:00",
+     "cost_usd": 0.0675,
+     "qa_verdict": "fail",
+     "qa_reasons": null,
+     "round": "fb123-stills-new-2026-12-19"
+    }
+   ],
+   "round": "fb123-stills-retake-2026-12-19",
    "card_id": "ceiling-lights-cj-silk-pumpkin-lantern-30",
    "option": null,
-   "note": "FB123 new studio still (no passed still)",
-   "updated": "2026-12-19T01:54:46+00:00",
+   "note": "FB123 QA fail 6: proportion: round lanterns (h/w 0.7) vs flat (h/w 0.45)",
+   "updated": "2026-12-19T03:38:48+00:00",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.0675,
-   "attempts": 1,
-   "started": "2026-12-19T01:54:39+00:00",
+   "cost_usd": 0.135,
+   "attempts": 2,
+   "started": "2026-12-19T03:38:40+00:00",
    "inputs": [],
-   "prompt_sha": "31df09fba08e8f2b",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-hall-studio-still-ceiling-lights-2.png",
+   "prompt_sha": "7baf2e932619ab71",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/raw/R-nordic-hall-studio-still-ceiling-lights-2.png",
    "gates": {
     "decode_aspect": "pass",
-    "dE00_vs_card": "fail (5.80; exposure not matched: check2.py decides)",
+    "dE00_vs_card": "fail (5.72; exposure not matched: check2.py decides)",
     "pixcheck": "pass (no copy)",
     "deferred": [
      "shadow side (check2.py halo_by_side)",
@@ -19869,29 +20201,50 @@
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-19T01:54:46+00:00",
+   "finished": "2026-12-19T03:38:48+00:00",
    "http": null,
-   "response_id": "v1_ChczLU1sYTVpV0ZhcmozOUlQZ04yV2lBURIXMy1NbGE1aVdGYXJqMzlJUGdOMldpQVE"
+   "response_id": "v1_ChdRZndsYTRyT0E0REFfdU1Qc1o3TmtBVRIXUWZ3bGE0ck9BNERBX3VNUHNaN05rQVU"
   },
   "R-nordic-hall-studio-still-console-vessel-2": {
    "state": "gate-fail",
-   "billed_prior_usd": 0.0675,
-   "earlier": [],
-   "round": "fb123-stills-new-2026-12-19",
+   "billed_prior_usd": 0.135,
+   "earlier": [
+    {
+     "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-nordic-hall-studio-still-console-vessel-2.png",
+     "state": "gate-fail",
+     "gates": {
+      "decode_aspect": "pass",
+      "dE00_vs_card": "fail (7.77; exposure not matched: check2.py decides)",
+      "pixcheck": "pass (no copy)",
+      "deferred": [
+       "shadow side (check2.py halo_by_side)",
+       "spec 2.1 (check2.py)",
+       "eye x1 + x2 vs every SKU photo"
+      ]
+     },
+     "prompt_sha": "50c9d0fbc5369a0a",
+     "finished": "2026-12-19T01:55:01+00:00",
+     "cost_usd": 0.0675,
+     "qa_verdict": "borderline",
+     "qa_reasons": null,
+     "round": "fb123-stills-new-2026-12-19"
+    }
+   ],
+   "round": "fb123-stills-retake-2026-12-19",
    "card_id": "console-vessel-aliexpress-ceramic-wabi-sabi-vase-906575",
    "option": null,
-   "note": "FB123 new studio still (no passed still)",
-   "updated": "2026-12-19T01:55:01+00:00",
+   "note": "FB123 QA borderline: mouth: mouth about half of the 9 cm (the line said 3 cm)",
+   "updated": "2026-12-19T03:40:53+00:00",
    "model": "gemini-3.1-flash-image",
-   "cost_usd": 0.0675,
-   "attempts": 1,
-   "started": "2026-12-19T01:54:54+00:00",
+   "cost_usd": 0.135,
+   "attempts": 2,
+   "started": "2026-12-19T03:40:45+00:00",
    "inputs": [],
-   "prompt_sha": "50c9d0fbc5369a0a",
-   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/raw/R-nordic-hall-studio-still-console-vessel-2.png",
+   "prompt_sha": "06da17d4802675e3",
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/raw/R-nordic-hall-studio-still-console-vessel-2.png",
    "gates": {
     "decode_aspect": "pass",
-    "dE00_vs_card": "fail (7.77; exposure not matched: check2.py decides)",
+    "dE00_vs_card": "fail (10.71; exposure not matched: check2.py decides)",
     "pixcheck": "pass (no copy)",
     "deferred": [
      "shadow side (check2.py halo_by_side)",
@@ -19899,9 +20252,9 @@
      "eye x1 + x2 vs every SKU photo"
     ]
    },
-   "finished": "2026-12-19T01:55:01+00:00",
+   "finished": "2026-12-19T03:40:53+00:00",
    "http": null,
-   "response_id": "v1_Chc3dU1sYThIeUd2cjRqckVQOE9TcGlBVRIXN3VNbGE4SHlHdnI0anJFUDhPU3BpQVU"
+   "response_id": "v1_Chd2ZndsYTlqNk5JU01fUFVQdHJxSzBRaxIXdmZ3bGE5ajZOSVNNX1BVUHRycUswUWs"
   },
   "R-nordic-hall-studio-still-key-tray-2": {
    "state": "gate-fail",

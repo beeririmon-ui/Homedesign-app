@@ -1,0 +1,76 @@
+{
+ "asset_id": "R-nordic-boy-studio-still-wall-sconce-4",
+ "round": "fb123-stills-retake-2026-12-19",
+ "date": "2026-12-19",
+ "card_id": "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468",
+ "option": null,
+ "sku": null,
+ "model": "nano-banana-2 (gemini-3.1-flash-image)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "image_size": "1K"
+ },
+ "input": "none (text only)",
+ "seed": "not seedable (Gemini image API: no seed parameter)",
+ "prompt": "Studio product photograph of one product (a single piece) exactly as described (same shape, colours and materials): natural travertine wall lamp, 16 cm. An upright rectangular prism of porous beige travertine, 8 cm wide, 8 cm deep and 16 cm tall, standing on its short end so it is twice as tall as it is wide, its back face fixed flat to the wall; plain flat sides with natural pits and veins, open at the top and bottom faces so it washes light up and down. 8 cm wide, 8 cm deep and 16 cm tall, twice as tall as it is wide. It is not a cube, not a wide or horizontal block, not a slab with a notch, step or cut-out, no slots or openings on the front or the sides. Material: as on the card. Texture: yellow travertine block, open pores, glow from below. Colour: warm beige travertine with natural pits (#DCC4A8). It is fixed to the backdrop wall at the height of the camera, with a soft shadow on the wall to the lower right. The lamp is switched off. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "0a0f90b067197238",
+ "hex": "#DCC4A8",
+ "hex_source": "card dominant_hex",
+ "shape": {
+  "shape": "An upright rectangular prism of porous beige travertine, 8 cm wide, 8 cm deep and 16 cm tall, standing on its short end so it is twice as tall as it is wide, its back face fixed flat to the wall; plain flat sides with natural pits and veins, open at the top and bottom faces so it washes light up and down",
+  "unlit": true,
+  "not": "a cube, not a wide or horizontal block, not a slab with a notch, step or cut-out, no slots or openings on the front or the sides",
+  "size": "8 cm wide, 8 cm deep and 16 cm tall, twice as tall as it is wide",
+  "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+  "history": [
+   {
+    "date": "2026-12-19",
+    "replaced": {
+     "shape": "A small cube of porous beige travertine about 12 x 12 cm, open at the top and bottom so it washes light up and down, fixed flat to the wall",
+     "not": "a tall slab, not a rough rock"
+    },
+    "why": "QA fb123 fail 7: the in-room SKU 16cm-yellow-stone is 8 x 8 x 16, the line said a 12 x 12 cube (an FB122 QA error)"
+   }
+  ],
+  "name": "natural travertine wall lamp, 16 cm",
+  "colour": "warm beige travertine with natural pits",
+  "staging": "It is fixed to the backdrop wall at the height of the camera, with a soft shadow on the wall to the lower right."
+ },
+ "take": 2,
+ "earlier": [
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-nordic-boy-studio-still-wall-sconce-4.png",
+   "state": "gate-fail",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (5.22; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-33.2%)",
+    "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "8907d7543f31758f",
+   "finished": "2026-12-17T21:17:35+00:00",
+   "cost_usd": 0.068,
+   "qa_verdict": "fail",
+   "qa_reasons": null,
+   "round": null
+  }
+ ],
+ "ledger": "status/render-ledger.json#R-nordic-boy-studio-still-wall-sconce-4",
+ "state": "generated",
+ "gates": {
+  "decode_aspect": "pass",
+  "dE00_vs_card": "fix-in-code (3.90; exposure not matched: check2.py decides)",
+  "ratio_vs_card": "check (3/4 view) (-43.3%)",
+  "pixcheck": "pass (no copy)",
+  "deferred": [
+   "shadow side (check2.py halo_by_side)",
+   "spec 2.1 (check2.py)",
+   "eye x1 + x2 vs every SKU photo"
+  ]
+ }
+}

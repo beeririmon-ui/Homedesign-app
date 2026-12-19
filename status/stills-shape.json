@@ -1,7 +1,7 @@
 {
  "id": "stills-shape",
  "date": "2026-12-19",
- "by": "render-agent, FB122 QA retakes; FB123 new stills",
+ "by": "render-agent, FB122 QA retakes; FB123 new stills; FB123 retakes after QA",
  "rule": "studio-stills 2.1 and 8: the shape in words from every SKU photo (read by eye in $HD_SCRATCH), what it is not, the unit sold, the staging (spec 2.3), and the colour words/hex where the card or option has none or the photo reads otherwise. Keys: <card_id>, <card_id>|<option value id>, or <card_id>|<slug of the pick option text>. alias = the card value a pick names in other words.",
  "cards": {
   "bath-towels-cj-diamond-peshtemal-cotton-90x180": {
@@ -279,9 +279,24 @@
    "not": "no metal box or frame around the stone"
   },
   "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468": {
-   "shape": "A small cube of porous beige travertine about 12 x 12 cm, open at the top and bottom so it washes light up and down, fixed flat to the wall",
+   "shape": "An upright rectangular prism of porous beige travertine, 8 cm wide, 8 cm deep and 16 cm tall, standing on its short end so it is twice as tall as it is wide, its back face fixed flat to the wall; plain flat sides with natural pits and veins, open at the top and bottom faces so it washes light up and down",
    "unlit": true,
-   "not": "a tall slab, not a rough rock"
+   "not": "a cube, not a wide or horizontal block, not a slab with a notch, step or cut-out, no slots or openings on the front or the sides",
+   "size": "8 cm wide, 8 cm deep and 16 cm tall, twice as tall as it is wide",
+   "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+   "history": [
+    {
+     "date": "2026-12-19",
+     "replaced": {
+      "shape": "A small cube of porous beige travertine about 12 x 12 cm, open at the top and bottom so it washes light up and down, fixed flat to the wall",
+      "not": "a tall slab, not a rough rock"
+     },
+     "why": "QA fb123 fail 7: the in-room SKU 16cm-yellow-stone is 8 x 8 x 16, the line said a 12 x 12 cube (an FB122 QA error)"
+    }
+   ],
+   "name": "natural travertine wall lamp, 16 cm",
+   "colour": "warm beige travertine with natural pits",
+   "staging": "It is fixed to the backdrop wall at the height of the camera, with a soft shadow on the wall to the lower right."
   },
   "condiment-set-cj-kiln-stoneware-oil-cruet-trio": {
    "unit": "one single bottle (exactly one)",
@@ -669,10 +684,21 @@
   },
   "vase-cj-french-matte-white-35": {
    "name": "matte white ceramic vase, 35 cm",
-   "shape": "A tall vase widest at its high rounded shoulder (20 cm across), a short narrow neck with a small flared lip on top, and a long body that tapers evenly down to a narrower flat base; 35 cm tall",
+   "shape": "A tall vase 35 cm tall: on top a short, wide flared collar with one raised ring at its base, opening to a wide round mouth 15 cm across (three quarters of the shoulder width); just under the collar a high, crisp, angular shoulder 20 cm across, almost flat on top; from the shoulder the body tapers in a straight line down to a narrower flat base about 13 cm across",
    "colour": "chalky matte white",
-   "not": "a bottle with a long neck, not a round jar",
-   "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
+   "not": "an egg or ovoid, not a rounded shoulder, not a bottle with a narrow neck or a small opening",
+   "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+   "size": "35 cm tall and 20 cm across at the shoulder, about 1.75 times as tall as it is wide, the mouth 15 cm across",
+   "history": [
+    {
+     "date": "2026-12-19",
+     "replaced": {
+      "shape": "A tall vase widest at its high rounded shoulder (20 cm across), a short narrow neck with a small flared lip on top, and a long body that tapers evenly down to a narrower flat base; 35 cm tall",
+      "not": "a bottle with a long neck, not a round jar"
+     },
+     "why": "QA fb123 fail 1: the SKU has a high angular shoulder and a short wide collar to a 15 cm mouth; the line said a short narrow neck"
+    }
+   ]
   },
   "accent-sconces-aliexpress-indoor-stone-wall-lamp": {
    "name": "travertine cylinder wall lamp, 16 cm",
@@ -693,10 +719,20 @@
   },
   "basket-cj-two-tone-rope-jute-white-30": {
    "name": "two-tone coiled rope basket, 30 x 30 cm",
-   "shape": "A round straight-sided coiled rope basket 30 cm across and 30 cm tall: the top third in warm-white cotton rope and the lower two thirds in natural tan jute rope, the coils running horizontally, a plain rounded rim, no handles",
+   "shape": "A round straight-sided coiled rope basket 30 cm across and 30 cm tall: the top third in warm-white cotton rope and the lower two thirds in natural tan jute rope, the coils running horizontally; two small horizontal oval hand-hole slots about 9 cm long cut through the white band on opposite sides, 3 cm below the plain rounded rim (one slot faces the camera at the left front)",
    "colour": "warm white cotton over natural tan jute",
-   "not": "a belly basket; no handles and no hand-hole slots, the rim and the sides are continuous",
-   "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
+   "not": "a belly basket; no rope loop handles, no handles standing above the rim",
+   "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+   "history": [
+    {
+     "date": "2026-12-19",
+     "replaced": {
+      "shape": "A round straight-sided coiled rope basket 30 cm across and 30 cm tall: the top third in warm-white cotton rope and the lower two thirds in natural tan jute rope, the coils running horizontally, a plain rounded rim, no handles",
+      "not": "a belly basket; no handles and no hand-hole slots, the rim and the sides are continuous"
+     },
+     "why": "QA fb123 borderline (nordic-master bench-basket-1): the SKU has two hand-hole slots in the white band; the second take removed them"
+    }
+   ]
   },
   "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361": {
    "name": "wabi-sabi floor lamp, slim fabric column on a wooden tripod, 128 cm",
@@ -722,14 +758,25 @@
    "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
   },
   "wall-sconce-aliexpress-wabi-sabi-yellow-marble-037853": {
-   "name": "travertine block wall lamp",
-   "shape": "A solid rectangular block of porous beige travertine about 20 cm wide, 16 cm tall and 8 cm deep, fixed flat to the wall, with a narrow light opening along the bottom and top faces",
+   "name": "travertine wall lamp, 16 cm upright",
+   "shape": "An upright rectangular prism of porous beige travertine, 8 cm wide, 8 cm deep and 16 cm tall, standing on its short end so it is twice as tall as it is wide, its back face fixed flat to the wall; plain flat sides with natural pits and veins, open at the top and bottom faces so it washes light up and down",
    "colour": "beige yellow travertine with natural pits",
    "staging": "It is fixed to the backdrop wall at the height of the camera, with a soft shadow on the wall to the lower right.",
    "unlit": true,
-   "not": "a slim tall slab, not an open-top box",
-   "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH",
-   "size": "about 20 cm wide, 16 cm tall and 8 cm deep"
+   "not": "a cube, not a wide or horizontal block, not a slab with a notch, step or cut-out, no slots or openings on the front or the sides",
+   "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+   "size": "8 cm wide, 8 cm deep and 16 cm tall, twice as tall as it is wide",
+   "history": [
+    {
+     "date": "2026-12-19",
+     "replaced": {
+      "shape": "A solid rectangular block of porous beige travertine about 20 cm wide, 16 cm tall and 8 cm deep, fixed flat to the wall, with a narrow light opening along the bottom and top faces",
+      "size": "about 20 cm wide, 16 cm tall and 8 cm deep",
+      "not": "a slim tall slab, not an open-top box"
+     },
+     "why": "QA fb123 fail 2: the in-room SKU style-b is an upright 8 x 8 x 16 prism, the line said a 20 x 16 x 8 block"
+    }
+   ]
   },
   "floor-lamp-aliexpress-pleated-walnut-37x158-062736-master": {
    "name": "pleated floor lamp on a walnut stem, 37 x 158 cm",
@@ -804,10 +851,20 @@
   },
   "tableware-set-cj-grey-sand-matte-plate": {
    "name": "grey sand matte ceramic plate, 28 cm",
-   "shape": "A flat round plate 28 cm across with a very low rim, its glaze a coarse speckled sand texture",
+   "shape": "A flat round disc plate 28 cm across and only about 2 cm high, almost no rim: the top is a very shallow, wide dish that rises gently to a thin rounded edge, like a flat platter disc seen at an angle; the glaze a fine speckled sand texture",
    "colour": "light grey with fine dark and white speckles, matte",
-   "not": "a bowl",
-   "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
+   "not": "a bowl, not a tray, no raised vertical rim or wall, no step at the edge",
+   "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+   "history": [
+    {
+     "date": "2026-12-19",
+     "replaced": {
+      "shape": "A flat round plate 28 cm across with a very low rim, its glaze a coarse speckled sand texture",
+      "not": "a bowl"
+     },
+     "why": "QA fb123 borderline (japandi-dining tableware-set-2): the SKU plate is a flat disc with almost no rim; the take had a raised vertical rim"
+    }
+   ]
   },
   "wall-plates-cj-med-set-b-brown-and-painted-20": {
    "name": "Mediterranean wall plate set B (three plates)",
@@ -836,12 +893,23 @@
   },
   "kitchen-sconce-aliexpress-ceramic-brass-gooseneck-434249": {
    "name": "brass gooseneck wall lamp with a ribbed ceramic drum shade",
-   "shape": "A small round brass wall plate, a slim brass gooseneck arm curving out and down, and a ribbed cream ceramic drum shade 14 cm across hanging mouth-down from it, with fine horizontal ribs; a thin brass pull chain hanging below; 22 cm tall",
+   "shape": "A round brass wall plate 10 cm across; a slim brass gooseneck arm rising from it and curving out and down to a small brass lamp holder; hanging mouth-down from the holder a squat cream ceramic drum shade 14 cm across and only about 8 cm tall, clearly wider than it is tall, its sides covered with fine, closely spaced VERTICAL ribs running from top to bottom, its top shoulder rounding in to the brass holder and its open bottom flat; a thin brass bead pull chain hanging straight down beside the plate; 22 cm tall overall and 22 cm out from the wall",
    "colour": "cream glazed ceramic and polished brass",
    "staging": "It is fixed to the backdrop wall at the height of the camera, with a soft shadow on the wall to the lower right.",
    "unlit": true,
-   "not": "a glass shade",
-   "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
+   "not": "a tall cylinder, no horizontal ribs or rings, not a glass shade, not a cone",
+   "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+   "history": [
+    {
+     "date": "2026-12-19",
+     "replaced": {
+      "shape": "A small round brass wall plate, a slim brass gooseneck arm curving out and down, and a ribbed cream ceramic drum shade 14 cm across hanging mouth-down from it, with fine horizontal ribs; a thin brass pull chain hanging below; 22 cm tall",
+      "not": "a glass shade"
+     },
+     "why": "QA fb123 fail 3: the in-room SKU ceramic is a squat drum with fine vertical ribs; the line said horizontal ribs"
+    }
+   ],
+   "size": "22 cm tall overall and 22 cm out from the wall; the shade 14 cm across and about 8 cm tall, almost twice as wide as it is tall"
   },
   "mug-set-cj-cream-matte-breakfast-cup": {
    "name": "cream matte porcelain breakfast cup, 375 ml",
@@ -1010,12 +1078,22 @@
   },
   "ceiling-lights-aliexpress-scalloped-pleated-shade-26-pair": {
    "name": "pleated empire lampshades with a scalloped hem, ivory, a pair (shades only)",
-   "shape": "Each shade: an empire-shaped (truncated cone) lampshade 26 cm across the bottom and 18.5 cm tall, of finely pleated ivory cloth, a narrow braided trim along the top rim and along the wavy scalloped bottom hem; shades only, no bulb, no lamp",
+   "shape": "Each shade: a tall empire-shaped (truncated cone) lampshade 26 cm across the bottom, about 14 cm across the top and 18.5 cm tall, its height about 0.7 of its bottom width (a tall shade, not squat), of finely pleated ivory cloth, a narrow braided trim along the top rim and along the wavy scalloped bottom hem; shades only, no bulb, no lamp",
    "unit": "a pair (exactly two shades)",
    "staging": "The two shades rest upright on their bottom rims on the floor of the backdrop, side by side and slightly apart.",
    "colour": "ivory",
    "unlit": true,
-   "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
+   "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+   "size": "each 26 cm across the bottom, 14 cm across the top and 18.5 cm tall, height about 0.7 of the bottom width",
+   "history": [
+    {
+     "date": "2026-12-19",
+     "replaced": {
+      "shape": "Each shade: an empire-shaped (truncated cone) lampshade 26 cm across the bottom and 18.5 cm tall, of finely pleated ivory cloth, a narrow braided trim along the top rim and along the wavy scalloped bottom hem; shades only, no bulb, no lamp"
+     },
+     "why": "QA fb123 borderline (modern-country-hall ceiling-lights-1): the SKU shades are 26 x 18.5 (h/w 0.71); the take was squatter (about 0.55)"
+    }
+   ]
   },
   "table-lamp-aliexpress-solid-wood-table-lamp-045552": {
    "name": "solid wood table lamp with a pleated shade, small, natural wood",
@@ -1044,10 +1122,20 @@
    "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
   },
   "basket-cj-jute-cotton-rope-cylinder-30-hall": {
-   "shape": "A round straight-sided coiled rope basket 30 cm across and 30 cm tall with two small rope loop handles on opposite sides of the rim",
-   "not": "a belly basket",
-   "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH",
-   "name": "coiled rope storage basket, 30 x 30 cm"
+   "shape": "A round straight-sided coiled rope basket 30 cm across and 30 cm tall, with two tall rope loop handles that stand straight UP above the rim on opposite sides: each an upright inverted-U loop of the same coiled rope, about 9 cm high above the rim and 8 cm wide, its two ends stitched into the top coil",
+   "not": "a belly basket; the handles are not small loops sticking out sideways, they rise vertically above the rim",
+   "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+   "name": "coiled rope storage basket, 30 x 30 cm",
+   "history": [
+    {
+     "date": "2026-12-19",
+     "replaced": {
+      "shape": "A round straight-sided coiled rope basket 30 cm across and 30 cm tall with two small rope loop handles on opposite sides of the rim",
+      "not": "a belly basket"
+     },
+     "why": "QA fb123 borderline (nordic-hall basket-1): the SKU handles are tall rope loops standing up from the rim; the take had small side loops"
+    }
+   ]
   },
   "basket-cj-jute-cotton-rope-cylinder-30-hall|cotton-white": {
    "colour": "warm white cotton rope",
@@ -1154,10 +1242,21 @@
   },
   "wall-hooks-cj-rattan-oval-frame-3-hooks-40": {
    "name": "bent-rattan wall frame with three hooks, 40 x 29 cm",
-   "shape": "An open rounded-rectangle frame of bent rattan 40 cm wide and 29 cm tall with a small loop at the top, a straight rattan cross bar across the middle, and three small curved rattan hooks hanging down from the bar; wrapped joints",
+   "shape": "A LANDSCAPE open frame of bent rattan, 40 cm wide and 29 cm tall, clearly wider than it is tall: a stadium shape with a straight top and bottom and rounded ends; a small rattan hanging loop at the top centre with a wrapped joint; a straight rattan cross bar spanning the frame in its upper half, about 10 cm below the top, joined to the sides with wrapped bindings; three small J-shaped rattan hooks hanging down from the bar, their tips curving up; open empty space below the hooks down to the bottom rail",
    "colour": "natural honey rattan",
    "staging": "It is shown hung flat on the backdrop wall, upright, with a soft shadow on the wall to the lower right.",
-   "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
+   "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+   "size": "40 cm wide and 29 cm tall, about 1.4 times as wide as it is tall, 7 cm deep",
+   "not": "a portrait or upright frame, not taller than it is wide, the cross bar is not low",
+   "history": [
+    {
+     "date": "2026-12-19",
+     "replaced": {
+      "shape": "An open rounded-rectangle frame of bent rattan 40 cm wide and 29 cm tall with a small loop at the top, a straight rattan cross bar across the middle, and three small curved rattan hooks hanging down from the bar; wrapped joints"
+     },
+     "why": "QA fb123 fail 4: the SKU frame is landscape 40 x 29 with the bar in the upper half; the take was portrait with a low bar"
+    }
+   ]
   },
   "ceiling-light-cj-waxwood-dome-ash-40": {
    "name": "fabric dome pendant with an ash wood cap, 40 cm",
@@ -1167,13 +1266,24 @@
    "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
   },
   "bedding-cj-seersucker-shell-edge-single-set-150x200-cream-powder": {
-   "shape": "A single bedding set in crinkled cotton seersucker: a duvet cover 150 x 200 cm, a flat sheet and one pillowcase, every edge finished with a small scalloped shell-stitch border",
+   "shape": "A single bedding set in crinkled cotton seersucker: a duvet cover 150 x 200 cm, a flat sheet and one pillowcase, every edge finished with a small scalloped shell-stitch border in a DARK charcoal grey-green thread that stands out as a thin dark line against the pink",
    "unit": "one set: one duvet cover, one flat sheet and one pillowcase",
-   "colour": "soft powder pink cream with a darker scalloped edge",
-   "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH",
+   "colour": "a clear soft dusty powder pink (not cream, not ivory, not white, not beige), with a dark charcoal grey-green scalloped edge",
+   "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
    "name": "cotton seersucker single bedding set, cream powder",
    "staging": "Shown folded as sold, never on a bed: a neat stepped stack on the floor of the backdrop. At the bottom the folded duvet cover, on it the folded flat sheet, and on top the pillowcase folded flat and EMPTY, as thin as the folded sheet, with no pillow or filling inside it; each layer set back 3 to 5 cm so every piece and its scalloped edge shows. No pillow, no cushion, no bed, no mattress.",
-   "not": "a pillow, nothing is stuffed"
+   "not": "a pillow, nothing is stuffed",
+   "hex": "#EBC2AE",
+   "history": [
+    {
+     "date": "2026-12-19",
+     "replaced": {
+      "shape": "A single bedding set in crinkled cotton seersucker: a duvet cover 150 x 200 cm, a flat sheet and one pillowcase, every edge finished with a small scalloped shell-stitch border",
+      "colour": "soft powder pink cream with a darker scalloped edge"
+     },
+     "why": "QA fb123 fail 5: the in-room SKU is powder pink with a dark grey-green shell edge; the take was ivory with a light edge"
+    }
+   ]
   },
   "bedding-cj-seersucker-shell-edge-single-set-150x200-matcha-green": {
    "shape": "A single bedding set in crinkled cotton seersucker: a duvet cover 150 x 200 cm, a flat sheet and one pillowcase, every edge finished with a small scalloped shell-stitch border",
@@ -1200,23 +1310,43 @@
   },
   "picture-lights-aliexpress-seediq-gold-rechargeable-40-701741": {
    "name": "rechargeable picture light, 40 cm, gold",
-   "shape": "A slim straight round light bar 40 cm long on a short double swivel arm rising from a small flat rectangular box (the battery base) that is fixed to the wall below it; the bar has a light strip on its underside",
+   "shape": "A slim straight round light bar 40 cm long with a white light strip along its underside, held at its centre by a small clip on top of TWO short thin parallel upright stems (about 8 cm tall, side by side and 3 cm apart) that rise straight up from the top of a flat rectangular box about 13 cm wide and 6 cm tall (the battery base) fixed to the wall below; the bar runs level and parallel to the wall above the box",
    "unit": "one light (no remote, no cable shown)",
    "colour": "brushed gold",
    "staging": "It is fixed to the backdrop wall at the height of the camera, with a soft shadow on the wall to the lower right.",
    "unlit": true,
-   "not": "a wall sconce with a shade",
-   "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
+   "not": "a wall sconce with a shade, not one diagonal or angled swivel arm, not a single stem",
+   "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+   "history": [
+    {
+     "date": "2026-12-19",
+     "replaced": {
+      "shape": "A slim straight round light bar 40 cm long on a short double swivel arm rising from a small flat rectangular box (the battery base) that is fixed to the wall below it; the bar has a light strip on its underside",
+      "not": "a wall sconce with a shade"
+     },
+     "why": "QA fb123 borderline (modern-country-hall picture-lights): the SKU bar sits on two short parallel upright stems; the take had one diagonal arm"
+    }
+   ]
   },
   "picture-lights-aliexpress-seediq-official-gold-rechargeable-40-061138": {
    "name": "rechargeable picture light, 40 cm, gold",
-   "shape": "A slim straight round light bar 40 cm long on a short double swivel arm rising from a small flat rectangular box (the battery base) that is fixed to the wall below it; the bar has a light strip on its underside",
+   "shape": "A slim straight round light bar 40 cm long with a white light strip along its underside, held at its centre by a small clip on top of TWO short thin parallel upright stems (about 8 cm tall, side by side and 3 cm apart) that rise straight up from the top of a flat rectangular box about 13 cm wide and 6 cm tall (the battery base) fixed to the wall below; the bar runs level and parallel to the wall above the box",
    "unit": "one light (no remote, no cable shown)",
    "colour": "brushed gold",
    "staging": "It is fixed to the backdrop wall at the height of the camera, with a soft shadow on the wall to the lower right.",
    "unlit": true,
-   "not": "a wall sconce with a shade",
-   "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
+   "not": "a wall sconce with a shade, not one diagonal or angled swivel arm, not a single stem",
+   "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+   "history": [
+    {
+     "date": "2026-12-19",
+     "replaced": {
+      "shape": "A slim straight round light bar 40 cm long on a short double swivel arm rising from a small flat rectangular box (the battery base) that is fixed to the wall below it; the bar has a light strip on its underside",
+      "not": "a wall sconce with a shade"
+     },
+     "why": "QA fb123 borderline (modern-country-hall picture-lights): the SKU bar sits on two short parallel upright stems; the take had one diagonal arm"
+    }
+   ]
   },
   "bench-cushion-aliexpress-linen-look-flat-cushion-110x35x3": {
    "name": "linen-look flat bench cushion, off-white, 110 x 35 x 3 cm",
@@ -1236,20 +1366,42 @@
   },
   "ceiling-lights-cj-silk-pumpkin-lantern-30": {
    "name": "silk pumpkin lantern pendant, 30 cm, a pair",
-   "shape": "Each: a flat round ribbed lantern 30 cm across and about 15 cm tall, cream silk fabric pulled into soft vertical pumpkin ribs, hanging from a thin black cord",
+   "shape": "Each: a FLAT, wide, squashed round silk lantern like a flattened pumpkin, 30 cm across but only 13 cm tall, more than twice as wide as it is tall, its top and bottom gently domed and almost flat; cream silk pulled taut over thin vertical ribs into soft segments; a small dark ring at the bottom centre; hanging from a thin black cord",
    "unit": "a pair (exactly two lanterns)",
-   "staging": "The two lanterns hang from above on their cords side by side at slightly different heights, the cords running up out of the frame.",
+   "staging": "The two lanterns hang in the middle of the frame on their thin black cords, side by side at slightly different heights, with clear backdrop above and below them; only the cords run up out of the frame.",
    "colour": "warm cream silk",
    "lit": true,
-   "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
+   "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+   "size": "each 30 cm across and 13 cm tall, about 2.3 times as wide as it is tall",
+   "not": "a round ball or globe, not tall, not an egg shape",
+   "history": [
+    {
+     "date": "2026-12-19",
+     "replaced": {
+      "shape": "Each: a flat round ribbed lantern 30 cm across and about 15 cm tall, cream silk fabric pulled into soft vertical pumpkin ribs, hanging from a thin black cord",
+      "staging": "The two lanterns hang from above on their cords side by side at slightly different heights, the cords running up out of the frame."
+     },
+     "why": "QA fb123 fail 6: the SKU lantern is flat, h/w about 0.45; the take was round, about 0.7"
+    }
+   ]
   },
   "console-vessel-aliexpress-ceramic-wabi-sabi-vase-906575": {
    "name": "textured white wabi-sabi ceramic vase",
-   "shape": "A vase 17.5 cm across and 26.5 cm tall, widest at its high rounded shoulder, a very short neck with a small 3 cm opening, the body tapering down to a narrower base; the surface carved with a rough, scratched, stone-like texture",
+   "shape": "A vase 17.5 cm across and 26.5 cm tall, widest at its high rounded shoulder, a very short wide collar with a WIDE round mouth 9 cm across (about half the vase width), the body tapering down to a narrower base; the surface carved with a rough, scratched, stone-like texture",
    "colour": "chalky matte white",
    "hex": "#DBDAD8",
-   "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH",
-   "size": "17.5 cm across and 26.5 cm tall, about 1.5 times as tall as it is wide"
+   "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+   "size": "17.5 cm across and 26.5 cm tall, about 1.5 times as tall as it is wide",
+   "not": "a narrow neck, not a small opening, not a bottle",
+   "history": [
+    {
+     "date": "2026-12-19",
+     "replaced": {
+      "shape": "A vase 17.5 cm across and 26.5 cm tall, widest at its high rounded shoulder, a very short neck with a small 3 cm opening, the body tapering down to a narrower base; the surface carved with a rough, scratched, stone-like texture"
+     },
+     "why": "QA fb123 borderline (nordic-hall console-vessel-2): the SKU 02 has a 9 cm mouth on a short wide collar; the line said 3 cm"
+    }
+   ]
   },
   "key-tray-aliexpress-travertine-marble-jewelry-holder-099989": {
    "name": "travertine slab tray, 10 x 20 cm",
@@ -1309,11 +1461,21 @@
   },
   "toy-cars-aliexpress-wooden-toys-beech-wood-138166": {
    "name": "wooden toy excavator",
-   "shape": "One small wooden toy excavator about 9 cm long: a chunky body of light beech with four round wheels, a cab block of darker walnut on top, and a jointed arm of beech ending in a walnut digger bucket",
+   "shape": "One small wooden toy excavator about 9 cm long: a chunky chassis of light beech on six round DARK WALNUT wheels (three on each side) with small pale metal axle dots; on the chassis a small dark walnut cab block with a round window hole and a light beech engine block behind it; a jointed double-bar arm of light beech ending in a dark walnut digger bucket",
    "unit": "one toy (a single excavator)",
-   "colour": "light natural beech with dark walnut parts",
+   "colour": "light natural beech with dark walnut wheels, cab and bucket",
    "not": "a set of vehicles",
-   "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
+   "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+   "history": [
+    {
+     "date": "2026-12-19",
+     "replaced": {
+      "shape": "One small wooden toy excavator about 9 cm long: a chunky body of light beech with four round wheels, a cab block of darker walnut on top, and a jointed arm of beech ending in a walnut digger bucket",
+      "colour": "light natural beech with dark walnut parts"
+     },
+     "why": "QA fb123 borderline (mediterranean-boy toy-cars-3): on the in-room SKU nb290c3 the wheels are dark walnut"
+    }
+   ]
   },
   "desk-organizer-aliexpress-woven-rattan-pen-cup-8x10": {
    "name": "hand-woven rattan pen cup, 8 x 10 cm",
