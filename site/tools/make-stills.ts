@@ -54,6 +54,14 @@ export const RETAKES_FOLDER = 'assets/renders/fb122-stills-retakes-2026-12-18';
  *  Its index overrides the two above: `use` "fade" (this folder's webp), "old" (the old file stands: unchanged, or kept because
  *  the faded still failed the gate or the eye) or "none" (off the site, e.g. a torn matte that could not be fixed). */
 export const FADE_POST = process.env.HD_STILLS_FADE_POST ?? repoPath('assets/renders/fb122-post-fade-2026-12-19');
+/** MOCK40 (2026-12-19): QA's verdicts on the FB123 stills ({ <QA id>: { card_id, verdict, src_path } }) and their studio post
+ *  (the same from_raw + check2 2.1 gate with raw_edge, then the eye), keyed by QA id. Its index holds two sets: "fb123", a new
+ *  source (a QA pass, or a borderline colour with its colourfix2 within COLOUR_FIX_MAX_DE00; never an id already on the site),
+ *  and "remask", the torn mattes on the site re-posted with a fixed code mask: it overrides the MOCK39 record of that id
+ *  ("fade": this folder's webp; "none": off the site, its product falls back as before MOCK37). The FB123 raws are not in the
+ *  repo: the record keeps the sha256 of the raw QA passed, and its src_path must be QA's. */
+export const FB123_QA = process.env.HD_STILLS_FB123_QA ?? repoPath('qa/qa-fb123-stills-2026-12-19.json');
+export const FB123_POST = process.env.HD_STILLS_FB123_POST ?? repoPath('assets/renders/fb123-post-2026-12-19');
 /** the hard-edge check (check2.py raw_edge, studio.RAW_EDGE_MAX): dL* across the raw frame's border inside the square */
 export const RAW_EDGE_MAX = 1.0;
 /** a QA borderline still enters only with a recorded colourfix2 that brought it within this of the SKU-option photo */
@@ -81,6 +89,44 @@ export type FadeRec = {
   colour_fix?: ColourFix;
   check2?: { raw_edge?: { dL_max: number } | null } | null;
 };
+/** MOCK40: a record of the FB123 post folder (fb123-post-2026-12-19/index.json) */
+export type Fb123Rec = FadeRec & {
+  set: 'fb123' | 'remask';
+  ok: boolean;
+  card_id: string;
+  qa?: string;
+  sku?: string | null;
+  option?: Record<string, string> | null;
+};
+/** MOCK40 (the coordinator's correction): a QA borderline is fixable in code only when colour is its only finding. Its findings
+ *  are QA's reasons that are not "info:" or "post …" notes; each is labelled before its colon ("colour: …", "detail + colour:
+ *  …", "shape/material of the arm: …"); a label naming anything but colour (shape, detail, material, the handles) is not
+ *  fixed by a colour fix, so the still never enters as one */
+export const colourOnly = (reasons: string[] | undefined): boolean => {
+  const findings = (reasons ?? []).filter((r) => !/^\s*(info\b|post\b)/i.test(r));
+  if (!findings.length) return false;
+  return findings.every((r) => {
+    const label = (r.split(':')[0] ?? '').toLowerCase();
+    const words = label.split(/[^a-z]+/).filter(Boolean);
+    return words.length > 0 && words.every((w) => w === 'colour' || w === 'color');
+  });
+};
+/** MOCK40: an FB123 still enters only as QA's pass, or as a QA borderline colour with its recorded colourfix2 within the limit,
+ *  with the post's gate passed (ok, "fade", a webp) and its raw-border edge measured and within RAW_EDGE_MAX */
+export function fb123Ok(
+  rec: Fb123Rec | undefined,
+  v: { verdict?: string; src_path?: string; reasons?: string[] } | undefined,
+): { ok: boolean; why: string; fixed: boolean } {
+  const fixed =
+    !!rec?.colour_fix && rec.colour_fix.de00_after <= COLOUR_FIX_MAX_DE00 && /^borderline\b/i.test(String(v?.verdict ?? '')) && colourOnly(v?.reasons);
+  if (!passed(v) && !fixed)
+    return { ok: false, why: `QA: ${String(v?.verdict ?? 'no verdict')}${rec?.colour_fix && !colourOnly(v?.reasons) ? ' (not colour alone: a colour fix does not make it faithful)' : ''}`, fixed };
+  if (!rec || rec.set !== 'fb123') return { ok: false, why: 'not through the studio post (studio.py + check2.py) yet', fixed: false };
+  if (!rec.ok || rec.use !== 'fade' || !rec.webp) return { ok: false, why: rec.why || `post: ${rec.decision ?? 'did not clear'}`, fixed };
+  if (!rawEdgeOk(rec)) return { ok: false, why: `raw edge: dL ${rec.check2?.raw_edge?.dL_max ?? 'not measured'} > ${RAW_EDGE_MAX}`, fixed };
+  if (v?.src_path && rec.src !== v.src_path) return { ok: false, why: 'the post is not of the file QA passed', fixed };
+  return { ok: true, why: '', fixed };
+}
 /** MOCK39: the hard-edge check of a re-posted still: its raw-border step must be measured and within RAW_EDGE_MAX */
 export const rawEdgeOk = (f: FadeRec | undefined): boolean => typeof f?.check2?.raw_edge?.dL_max === 'number' && f.check2.raw_edge.dL_max <= RAW_EDGE_MAX;
 /** the post record a still is published from (webp as an absolute path): the MOCK39 fade record when there is one, else the
@@ -105,7 +151,7 @@ export function effectivePost(old: PostRec | undefined, fade: FadeRec | undefine
   return fromOld ?? { ok: false, why: 'MOCK39: no older post to keep' };
 }
 
-type Verdict = { card_id?: string; verdict?: string; reason?: string; src_path?: string; retake_id?: string };
+type Verdict = { card_id?: string; verdict?: string; reason?: string; reasons?: string[]; src_path?: string; retake_id?: string };
 /** QA's verdicts, whatever wraps them ({ <job>: … }, or under `verdicts` / `jobs` / `items`, or a list with `job_id`) */
 export function verdictsOf(raw: unknown): Map<string, Verdict> {
   const out = new Map<string, Verdict>();
@@ -141,7 +187,7 @@ export type StudioRow = {
   colour_fix?: { de00_after: number; fix: string; sku_photo: string };
 };
 /** the render registry's room → the tour's room group (tools/tour/*.json `group`) */
-const GROUP_OF: Record<string, string> = { kitchen: 'dining' };
+const GROUP_OF: Record<string, string> = { kitchen: 'dining', hall: 'entrance' };
 
 type Job = {
   id: string;
@@ -169,6 +215,10 @@ async function rowsPhase(): Promise<void> {
   const qaRel = relative(REPO, QA_FILE);
   const postIndex = existsSync(join(POST, 'index.json')) ? read<{ items: Record<string, PostRec> }>(join(POST, 'index.json')).items : {};
   const fadeIndex = existsSync(join(FADE_POST, 'index.json')) ? read<{ items: Record<string, FadeRec> }>(join(FADE_POST, 'index.json')).items : {};
+  const fb123Index = existsSync(join(FB123_POST, 'index.json')) ? read<{ items: Record<string, Fb123Rec> }>(join(FB123_POST, 'index.json')).items : {};
+  /** MOCK40: the re-masked record of a still on the site overrides its MOCK39 one */
+  const fadeOf = (job: string): [FadeRec | undefined, string] =>
+    fb123Index[job]?.set === 'remask' ? [fb123Index[job], FB123_POST] : [fadeIndex[job], FADE_POST];
   const files = new Map<string, string>();
   for (const f of FOLDERS) {
     const dir = repoPath(f);
@@ -187,7 +237,7 @@ async function rowsPhase(): Promise<void> {
     const sku = variant && fromReg === variant ? (reg?.product?.sku ?? null) : null;
     return { variant, option, sku, other: fromLedger ?? fromReg };
   };
-  const ID = /^R-([a-z-]+?)-(bath|boy|girl|kitchen|master|work|living-room|entrance|corridor|dining)-studio-still-(.+)-(\d+)$/;
+  const ID = /^R-([a-z-]+?)-(bath|boy|girl|kitchen|master|work|living-room|entrance|corridor|dining|hall)-studio-still-(.+)-(\d+)$/;
   for (const [job, file] of files) {
     const v = verdicts.get(job);
     const skip = (reason: string) => report.skipped.push({ job, reason, ...(v?.card_id ? { card_id: v.card_id } : {}) });
@@ -216,7 +266,7 @@ async function rowsPhase(): Promise<void> {
       skip('held: shower curtains are borderline (folded vs hanging)');
       continue;
     }
-    const post = effectivePost(postIndex[job], fadeIndex[job], POST);
+    const post = effectivePost(postIndex[job], fadeOf(job)[0], POST, fadeOf(job)[1]);
     if (!post) {
       skip('not through the studio post (studio.py + check2.py) yet');
       continue;
@@ -256,7 +306,7 @@ async function rowsPhase(): Promise<void> {
   let retakeUsed = 0;
   for (const [job, v] of [...retakes.entries()].sort(([a], [b]) => a.localeCompare(b))) {
     const skip = (reason: string) => report.skipped.push({ job, reason, qa: retakeQaRel, ...(v.card_id ? { card_id: v.card_id } : {}) });
-    const post = effectivePost(retakePost[job], fadeIndex[job], RETAKES_POST);
+    const post = effectivePost(retakePost[job], fadeOf(job)[0], RETAKES_POST, fadeOf(job)[1]);
     // a borderline colour enters only with its recorded fix within the limit (QA's own re-measure step)
     const fixed = !!post?.ok && !!post.colour_fix && post.colour_fix.de00_after <= COLOUR_FIX_MAX_DE00 && /^borderline\b/i.test(String(v.verdict ?? ''));
     if (!passed(v) && !fixed) {
@@ -327,6 +377,58 @@ async function rowsPhase(): Promise<void> {
       ...(fixed ? { colour_fix: `dE00 ${post.colour_fix!.de00_after} after colourfix2 (QA borderline)` } : {}),
     });
   }
+  // MOCK40: the FB123 stills, by QA id; never an id already on the site
+  const fb123 = existsSync(FB123_QA) ? verdictsOf(read<unknown>(FB123_QA)) : new Map<string, Verdict>();
+  const fb123QaRel = relative(REPO, FB123_QA);
+  let fb123Used = 0;
+  for (const [job, v] of [...fb123.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+    const skip = (reason: string) => report.skipped.push({ job, reason, qa: fb123QaRel, ...(v.card_id ? { card_id: v.card_id } : {}) });
+    const rec = fb123Index[job];
+    if (published.has(job)) {
+      skip('already published: never replaced');
+      continue;
+    }
+    const gate = fb123Ok(rec, v);
+    if (!gate.ok) {
+      skip(gate.why);
+      continue;
+    }
+    const card = v.card_id;
+    const m = ID.exec(job);
+    if (!card || !m || rec!.card_id !== card) {
+      skip(!m ? 'not a studio still id' : 'QA named no card, or the post is of another card');
+      continue;
+    }
+    const [, style, room, slot] = m as unknown as [string, string, string, string];
+    const webp = join(FB123_POST, rec!.webp!);
+    if (!existsSync(webp)) {
+      skip('the post file is missing');
+      continue;
+    }
+    const found = variantOf(job, card);
+    const variant = found.variant ?? card;
+    const option = found.option ?? rec!.option ?? undefined;
+    rows.push({
+      variant,
+      room: GROUP_OF[room] ?? room,
+      slot,
+      webp,
+      products: [{ card_id: card, sku: found.sku ?? rec!.sku ?? null, ...(option ? { option } : {}) }],
+      job,
+      style,
+      qa: fb123QaRel,
+      ...(gate.fixed && rec!.colour_fix ? { colour_fix: rec!.colour_fix } : {}),
+    });
+    published.add(job);
+    fb123Used++;
+    report.used.push({
+      job,
+      card_id: card,
+      variant,
+      qa: fb123QaRel,
+      ...(gate.fixed ? { colour_fix: `dE00 ${rec!.colour_fix!.de00_after} after colourfix2 (QA borderline)` } : {}),
+    });
+  }
   // the cards these stills show, the ones the no-loss audit sells (every scenario at the site's price), for the shop
   const audit = join(GENERATED, 'no-loss.mock37.json');
   try {
@@ -352,7 +454,7 @@ async function rowsPhase(): Promise<void> {
   );
   writeFileSync(join(GENERATED, 'stills.report.json'), JSON.stringify({ ...report, cards: cards.length, sold: sold.length, unsold }, null, 1));
   console.log(
-    `stills: ${rows.length} passed QA (${retakeUsed} of them MOCK38 retakes) of ${files.size} + ${retakes.size} retake ids (${report.skipped.length} not used${report.qa_complete ? '' : '; QA report not written yet'}); ${sold.length} of their ${cards.length} cards sold without a loss → .generated/stills.rows.json, mock37.products.json`,
+    `stills: ${rows.length} passed QA (${retakeUsed} of them MOCK38 retakes, ${fb123Used} FB123) of ${files.size} + ${retakes.size} retake + ${fb123.size} FB123 ids (${report.skipped.length} not used${report.qa_complete ? '' : '; QA report not written yet'}); ${sold.length} of their ${cards.length} cards sold without a loss → .generated/stills.rows.json, mock37.products.json`,
   );
 }
 

@@ -12,7 +12,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { GENERATED, REPO } from '../lib/paths';
-import { COLOUR_FIX_MAX_DE00, FADE_POST, RETAKES_FOLDER, RETAKES_POST, RETAKES_QA, passed, verdictsOf, type FadeRec, type StudioRow } from '../make-stills';
+import { COLOUR_FIX_MAX_DE00, FADE_POST, FB123_POST, RETAKES_FOLDER, RETAKES_POST, RETAKES_QA, passed, verdictsOf, type FadeRec, type StudioRow } from '../make-stills';
 
 const read = <T>(f: string): T => JSON.parse(readFileSync(f, 'utf8')) as T;
 const built = existsSync(join(GENERATED, 'stills.rows.json')) && existsSync(join(RETAKES_POST, 'index.json'));
@@ -39,6 +39,11 @@ describe.skipIf(!built)('MOCK38: the retakes on the built site', () => {
   const qa = verdictsOf(read<unknown>(RETAKES_QA));
   const post = read<{ items: Record<string, Post> }>(join(RETAKES_POST, 'index.json')).items;
   // MOCK39: a retake may be published from the border-fade re-post (fb122-post-fade-2026-12-19), by the same QA id
+  const remask = Object.fromEntries(
+    Object.entries(existsSync(join(FB123_POST, 'index.json')) ? read<{ items: Record<string, FadeRec & { set: string }> }>(join(FB123_POST, 'index.json')).items : {}).filter(
+      ([, x]) => x.set === 'remask' && x.use === 'fade',
+    ),
+  );
   const fade = existsSync(join(FADE_POST, 'index.json'))
     ? read<{ items: Record<string, FadeRec & { src?: string }> }>(join(FADE_POST, 'index.json')).items
     : {};
@@ -63,7 +68,9 @@ describe.skipIf(!built)('MOCK38: the retakes on the built site', () => {
       expect(v!.src_path!.startsWith(`${RETAKES_FOLDER}/`), r.job).toBe(true);
       if (f?.use === 'fade') {
         expect(f.src, r.job).toBe(v!.src_path);
-        expect(r.webp).toBe(join(FADE_POST, f.webp!));
+        // MOCK40: a torn matte re-masked from its raw comes from the FB123 post folder (its remask record overrides MOCK39's)
+        const m40 = remask[r.job!];
+        expect(r.webp).toBe(m40 ? join(FB123_POST, m40.webp!) : join(FADE_POST, f.webp!));
       } else {
         expect(p.ok, r.job).toBe(true);
         expect(r.webp).toBe(join(RETAKES_POST, p.webp!));
@@ -99,7 +106,7 @@ describe.skipIf(!built)('MOCK38: the retakes on the built site', () => {
     const report = read<{ used: { job: string; qa?: string }[] }>(join(GENERATED, 'stills.report.json'));
     for (const u of report.used.filter((x) => !x.qa)) expect(old.includes(u.job), u.job).toBe(true);
     for (const r of rows.filter((x) => x.qa !== QA_REL))
-      expect(r.webp.startsWith(join(REPO, 'assets/renders/fb122-post-2026-12-18')) || r.webp.startsWith(FADE_POST), r.job).toBe(true);
+      expect(r.webp.startsWith(join(REPO, 'assets/renders/fb122-post-2026-12-18')) || r.webp.startsWith(FADE_POST) || r.webp.startsWith(FB123_POST), r.job).toBe(true);
   });
 
   it("the retakes' cards the no-loss audit sells are among the shop's new products", () => {
