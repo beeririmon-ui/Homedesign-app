@@ -1,0 +1,86 @@
+{
+ "asset_id": "R-boho-boy-studio-still-wall-sconce-1",
+ "round": "fb123-stills-new-2026-12-19",
+ "date": "2026-12-19",
+ "card_id": "kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733",
+ "option": null,
+ "sku": null,
+ "model": "nano-banana-2 (gemini-3.1-flash-image)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "image_size": "1K"
+ },
+ "input": "none (text only)",
+ "seed": "not seedable (Gemini image API: no seed parameter)",
+ "prompt": "Studio product photograph of one plug-in wall lamp, fixed to the backdrop wall, exactly as described. WOOD COLOUR FIRST: every wooden part is pale, unstained natural wood, a light greyish tan (#A0896F) like raw ash or pine, with a soft fine grain; it is much lighter than walnut and never dark brown, never stained, never oiled dark. GEOMETRY: a small flat rectangular wall plate of that pale wood, about 6 cm wide and 13 cm tall; from it a thick curved arm of the same pale wood rises and bends forward and down like a shepherd's crook, 21 cm tall overall; from the tip of the arm a round woven bamboo globe shade, about 17 cm across, honey coloured (#C9A877), hangs on a short twisted fabric cord. A brown twisted plug cord with a small inline switch hangs from the plate and is coiled neatly on the floor below, fully inside the frame. The globe is switched on and glows a warm 2700 K from within; the light stays inside the shade. IT IS NOT walnut, not a dark wood, not a cylindrical lantern. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft shadow on the wall behind it, falling slightly to the lower right. Camera: a three-quarter view about 35 degrees from the front, at the height of the product, the lens long (about 90 mm), vertical lines straight, so the front and one side edge of the product are visible; the product centred and filling about 70 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "a5e594f1850d2511",
+ "hex": "#C9A877",
+ "hex_source": "card dominant_hex",
+ "shape": {
+  "shape": "A plug-in wall lamp: a wooden wall plate that rises into a curved wooden arm like a hook; from the tip of the arm a round woven bamboo globe shade hangs on a short twisted cord; the plug cord with an inline switch runs down from the plate, coiled neatly below, fully inside the frame",
+  "not": "a cylindrical lantern"
+ },
+ "take": 3,
+ "earlier": [
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb122-retake/take1/R-boho-boy-studio-still-wall-sconce-1.png",
+   "state": "gate-fail",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (12.57; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-19.0%)",
+    "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "2c856dc3915422da",
+   "finished": "2026-12-17T19:31:55+00:00",
+   "cost_usd": 0.0675,
+   "qa_verdict": "fail",
+   "qa_reasons": [
+    "shape: SKU shade is a round bamboo globe on a curved wooden arm; the still has a cylindrical lantern",
+    "info: dE00 3.3 (exposure-matched) vs SKU photo (sku)",
+    "info: ratio +107% vs the card (3/4-view estimate); eye decided",
+    "info: pixcheck no copy (3 inliers max)",
+    "post (studio.py matte + check2 before publish): backdrop dE00 2.79 vs 92/1/7"
+   ]
+  },
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/take1/R-boho-boy-studio-still-wall-sconce-1.png",
+   "state": "gate-fail",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (13.90; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+14.5%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "b3a914534245d2c9",
+   "finished": "2026-12-18T23:14:50+00:00",
+   "cost_usd": 0.1355,
+   "qa_verdict": "eye reject (fb122 retake)",
+   "qa_reasons": null,
+   "round": null
+  }
+ ],
+ "ledger": "status/render-ledger.json#R-boho-boy-studio-still-wall-sconce-1",
+ "state": "gate-fail",
+ "gates": {
+  "decode_aspect": "pass",
+  "dE00_vs_card": "fail (12.22; exposure not matched: check2.py decides)",
+  "ratio_vs_card": "check (3/4 view) (+8.4%)",
+  "pixcheck": "pass (no copy)",
+  "deferred": [
+   "shadow side (check2.py halo_by_side)",
+   "spec 2.1 (check2.py)",
+   "eye x1 + x2 vs every SKU photo"
+  ]
+ }
+}
