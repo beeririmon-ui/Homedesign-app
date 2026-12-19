@@ -53,6 +53,17 @@ def expand(p: str | None) -> str | None:
     return p if os.path.isabs(p) else C.rp(p)
 
 
+BILLED_STATES = ('sending', 'done', 'generated', 'gate-fail', 'failed-billed')
+
+
+def spent(jobs):
+    """the billed total: a job's cost_usd while its state is a billed one, else the cost of its earlier billed attempts
+    (billed_prior_usd). FB122 fix: a job set to 'retake' (or 'input-error') no longer drops its earlier takes from the
+    spend, so the cap check before the retake call counts them."""
+    return round(sum(x.get('cost_usd', 0) if x.get('state') in BILLED_STATES else x.get('billed_prior_usd', 0) or 0
+                     for x in jobs.values()), 4)
+
+
 class Ledger:
     def __init__(self, path):
         self.path = path
@@ -65,7 +76,7 @@ class Ledger:
         e = self.d['jobs'].setdefault(jid, {})
         e.update(kw)
         e['updated'] = now()
-        self.d['spent_usd'] = round(sum(x.get('cost_usd', 0) for x in self.d['jobs'].values() if x.get('state') in ('sending', 'done', 'generated', 'gate-fail', 'failed-billed')), 4)
+        self.d['spent_usd'] = spent(self.d['jobs'])
         C.save_json(self.path, self.d)
 
     def event(self, msg):
@@ -127,7 +138,7 @@ class State:
             return 'done'
         if st.startswith('queued-var2') and not self.include_q:
             return 'on the var2 queue as ' + str(j.get('q_id'))
-        if st.startswith('proposed') or st == 'merged':
+        if st.startswith(('proposed', 'duplicate', 'pinned')) or st == 'merged':  # FB122 stills-jobmap records
             return st
         e = self.L.get(j['id'])
         if e.get('state') == 'sending':

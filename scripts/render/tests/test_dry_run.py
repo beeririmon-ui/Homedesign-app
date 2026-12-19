@@ -107,6 +107,25 @@ class DryRun(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             self.assertTrue(masks.selftest())
 
+    def test_still_ids_match_the_card_rendered(self):  # FB122: stills-jobmap pins
+        jm = C.rp('status', 'stills-jobmap.json')
+        if not os.path.exists(jm):
+            self.skipTest('no jobmap')
+        J = {j['id']: j for j in self.doc['jobs']}
+        for jid, e in C.load(jm)['jobs'].items():
+            self.assertIn(jid, J)
+            self.assertEqual(J[jid].get('variant'), e['variant'], jid)
+
+    def test_option_hex_is_not_the_base_hex(self):  # FB122: 'Rust Orange (#9EB09E)'
+        from prompts import fill as P
+        card = {'id': 'x', 'name': 'Cover, Silt Green 50x50', 'colors': {'dominant_hex': '#9EB09E'},
+                'options': {'axes': [{'id': 'other', 'values': [{'id': 'rust-orange', 'label_src': 'Rust Orange'}, {'id': 'silt-green', 'label_src': 'Silt Green'}]}], 'skus': []}}
+        f = P.facts(card, {'color': 'Rust Orange'})
+        self.assertEqual(f['option_value'], 'rust-orange')
+        self.assertNotEqual(f['hex'], '#9EB09E')
+        self.assertNotIn('Silt Green', f['name'])
+        self.assertEqual(P.facts(card, {'color': 'Silt Green'})['hex'], '#9EB09E')
+
     def test_de00(self):
         self.assertAlmostEqual(G.de00((50, 2.6772, -79.7751), (50, 0, -82.7485)), 2.0425, places=3)  # Sharma et al. pair 1
 
