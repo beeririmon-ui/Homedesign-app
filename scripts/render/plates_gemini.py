@@ -69,13 +69,18 @@ def main():
     ap.add_argument('--cap-usd', type=float, required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--tag', default='t0')
+    ap.add_argument('--ledger', help='a separate ledger file (spend counted together with the main ledger for the cap)')
+    ap.add_argument('--lens', default='24 mm', help='lens wording in the prompt, e.g. "35 mm full-frame equivalent"')
+    ap.add_argument('--framing', default='', help='explicit framing text (house-plan frame_measured as % of the width)')
     a = ap.parse_args()
     os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
     arch = json.load(open(ARCH))
     jobs = [json.loads(l.strip().rstrip(',')) for l in open('status/render-jobs.json') if l.startswith('{"id"')]
     want = set(a.ids.split(',')) if a.ids else None
     sel = [j for j in jobs if j['stage'] == 'plate' and j['room'] == a.room and (not want or j['id'] in want)]
-    L = g.Ledger(g.C.rp(g.CFG['ledger_file']))
+    main_p = g.C.rp(g.CFG['ledger_file'])
+    L = g.Ledger(os.path.abspath(a.ledger) if a.ledger else main_p)
+    spent = (lambda: L.d['spent_usd'] + (json.load(open(main_p)).get('spent_usd', 0) if a.ledger else 0))
     os.makedirs(a.out, exist_ok=True)
     idx_p = os.path.join(a.out, 'index.json')
     idx = json.load(open(idx_p)) if os.path.exists(idx_p) else dict(room=a.room, lane='gemini nano-banana-2', frames={})
@@ -87,11 +92,12 @@ def main():
         ids_png, ids_json = f"{clay}/ids-{j['frame']}.png", f"{clay}/ids-{j['frame']}.json"
         if not os.path.exists(f'{clay}/guide-plate.png'):
             print(j['id'], 'no clay'); continue
-        if L.d['spent_usd'] + est > a.cap_usd:
-            print('cap stop', L.d['spent_usd']); break
+        if spent() + est > a.cap_usd:
+            print('cap stop', spent()); break
         tid = f"FB119G-{a.tag}-{j['id']}"
         prompt = (HEAD + '\n'.join('- ' + x for x in LN.lines(clay, j['frame'])) + '\n' +
-                  f"Empty {a.room} of the {j['style']} house, frame {j['frame']}.\n" + spec_text(arch, j['style'], a.room) + TAIL)
+                  (a.framing + '\n' if a.framing else '') +
+                  f"Empty {a.room} of the {j['style']} house, frame {j['frame']}.\n" + spec_text(arch, j['style'], a.room) + TAIL.replace('24 mm', a.lens))
         payload = dict(model=model, input=[dict(type='text', text=prompt), dict(type='image', mime_type='image/png', data=g._b64(f'{clay}/guide-plate.png'))],
                        response_modalities=['image'], response_format=dict(type='image', aspect_ratio='16:9', image_size='2K'))
         L.set(tid, state='sending', model=model, cost_usd=est, attempts=1, started=g.now(), note='FB119 plate on Gemini (FB121/FB122)')
@@ -116,7 +122,7 @@ def main():
         idx['frames'].setdefault(j['id'], {})[a.tag] = dict(camfit=cf, ledger_id=tid)
         json.dump(idx, open(idx_p, 'w'), ensure_ascii=False, indent=1)
         print(tid, cf, flush=True)
-    print('spent', L.d['spent_usd'])
+    print('spent', round(spent(), 4))
 
 
 if __name__ == '__main__':
