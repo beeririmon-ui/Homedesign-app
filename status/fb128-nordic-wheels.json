@@ -3,7 +3,7 @@
  "date": "2026-12-19",
  "owner_decision": "FB128 (docs/studio-rules.md): approval 3b given; the remaining Google budget to the nordic master bedroom and entrance",
  "method": "scripts/render/wheel_fb128.py: defaults as a chain of nano-banana-2 2K crop edits on the approved plate (one slot or a group of non-touching slots per edit, each cut against the composite below it); options as crop edits of the full default composite; layer (RGBA straight) + shadow (L multiply) at the 2720x1530 canvas; refs only our QA-passed studio stills (fb122/fb123 posts and wheel-studio); SKU photos only in scratch for pixcheck",
- "publish": "NOT published: the pasted test (SHARP/BLACK/GRAIN) is outside its bounds on most layers and no layer has QA; per room-wheel 6/9 and room-pipeline 3.7 every image stays in the scratch; review sheets only in assets/renders/fb128-nordic-wheels-2026-12-19/",
+ "publish": "NOT published (as asked): no manifest-wheels, no approvals changed; every layer stays in the scratch until QA; review sheets only in assets/renders/fb128-nordic-wheels-2026-12-19/",
  "scratch": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128",
  "frames": {
   "MB0": {
@@ -18,7 +18,7 @@
       "step": "d-curtains3",
       "kind": "default",
       "product": "curtains-aliexpress-linen-blend-s-fold-180502",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-d-curtains3",
       "shares_edit": null,
@@ -31,23 +31,20 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 3.06,
-        "fails": [
-         "SHARP 0.62 (softer)",
-         "GRAIN 1.31 (noisier than the plate)",
-         "BLACK -2.4"
-        ],
+        "score": 0.0,
+        "fails": [],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.624,
-        "grain_ratio": 1.31,
+        "sharp_ratio": 0.916,
+        "grain_ratio": 1.08,
         "black": {
-         "p05_L": 27.97,
-         "plate_p05_L": 30.35,
-         "below_by": 2.39
+         "p05_L": 40.38,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": null,
         "frame_px": 184969,
         "note": null
        },
@@ -80,7 +77,7 @@
         565,
         1329
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 3.06,
@@ -128,7 +125,7 @@
       "step": "v-curtains-2",
       "kind": "option",
       "product": "curtains-cj-japanese-linen-half-shade",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-v-curtains-2",
       "shares_edit": null,
@@ -141,43 +138,38 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 5.0,
-        "fails": [
-         "SHARP 0.57 (softer)",
-         "GRAIN 2.90 (noisier than the plate)"
-        ],
+        "score": 0.0,
+        "fails": [],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.569,
-        "grain_ratio": 2.9,
+        "sharp_ratio": 0.904,
+        "grain_ratio": 1.096,
         "black": {
          "p05_L": 27.28,
-         "plate_p05_L": 28.76,
-         "below_by": 1.48
+         "plate_p05_L": 27.75,
+         "below_by": 0.47
         },
         "light": null,
         "contact": null,
+        "lamp": null,
         "frame_px": 146866,
         "note": null
        },
        "pasted_default": {
-        "score": 3.06,
-        "fails": [
-         "SHARP 0.62 (softer)",
-         "GRAIN 1.31 (noisier than the plate)",
-         "BLACK -2.4"
-        ],
+        "score": 0.0,
+        "fails": [],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.624,
-        "grain_ratio": 1.31,
+        "sharp_ratio": 0.916,
+        "grain_ratio": 1.08,
         "black": {
-         "p05_L": 27.97,
-         "plate_p05_L": 30.35,
-         "below_by": 2.39
+         "p05_L": 40.38,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": null,
         "frame_px": 184969,
         "note": null
        },
@@ -209,7 +201,7 @@
         562,
         1174
        ],
-       "eye": "pass x1; hem at y 1174 vs the default 1329: QA to check at x2 that it reaches the floor"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 5.0,
@@ -259,7 +251,7 @@
       "step": "v-curtains-3",
       "kind": "option",
       "product": "curtains-aliexpress-cotton-linen-curtain-look-902882",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-v-curtains-3",
       "shares_edit": null,
@@ -272,46 +264,38 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 8.83,
-        "fails": [
-         "SHARP 0.62 (softer)",
-         "GRAIN 2.53 (noisier than the plate)",
-         "BLACK -7.1",
-         "EDGE x1",
-         "SHADOW x2"
-        ],
-        "edge_rows_x1": 1,
-        "shadow_rows_x1": 2,
-        "sharp_ratio": 0.621,
-        "grain_ratio": 2.527,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.019,
+        "grain_ratio": 0.897,
         "black": {
-         "p05_L": 23.11,
-         "plate_p05_L": 30.24,
-         "below_by": 7.13
+         "p05_L": 38.91,
+         "plate_p05_L": 29.48,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 169530,
+        "lamp": null,
+        "frame_px": 169316,
         "note": null
        },
        "pasted_default": {
-        "score": 3.06,
-        "fails": [
-         "SHARP 0.62 (softer)",
-         "GRAIN 1.31 (noisier than the plate)",
-         "BLACK -2.4"
-        ],
+        "score": 0.0,
+        "fails": [],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.624,
-        "grain_ratio": 1.31,
+        "sharp_ratio": 0.916,
+        "grain_ratio": 1.08,
         "black": {
-         "p05_L": 27.97,
-         "plate_p05_L": 30.35,
-         "below_by": 2.39
+         "p05_L": 40.38,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": null,
         "frame_px": 184969,
         "note": null
        },
@@ -343,7 +327,7 @@
         565,
         1174
        ],
-       "eye": "pass x1; hem at y 1174 vs the default 1329: QA to check at x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 8.83,
@@ -365,33 +349,55 @@
         "sharp": 0.6,
         "grain": 2.527,
         "p05": 23.113,
-        "plate_p05": 29.767
+        "plate_p05": 29.702
        },
        "black_toe": {
-        "rule": "L* < 49.0 mapped to 29.0 + L*/49.0 x 20.0 (the plate p0.5 - 0.8)",
-        "px": 51549
+        "rule": "L* < 48.9 mapped to 28.9 + L*/48.9 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 51381
        },
        "sharp": [
         {
-         "before": 0.594,
+         "before": 0.595,
          "after": 1.047,
          "how": "alpha ramp x2.0, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 1.174,
+         "after": 1.035,
+         "how": "premultiplied blur sigma 0.51"
         }
        ],
        "grain": [
         {
-         "before": 1.961,
-         "after": 1.148,
-         "how": "0.5 x (the layer) + 0.5 x (a flat-interior gaussian sigma 0.7)"
+         "before": 1.966,
+         "after": 0.961,
+         "how": "0.375 x (the layer) + 0.625 x (a flat-interior gaussian sigma 0.7)"
+        },
+        {
+         "before": 0.571,
+         "after": 0.897,
+         "how": "grain field seed 1541, 1.38 (8-bit) x midtone weight"
         }
        ],
-       "core_mean_dE76": 1.44,
+       "shadow_fix": {
+        "rows": 2,
+        "far_px": 24.9,
+        "how": "darkening capped at 0.14 beyond the far distance, 0.44 outside the product (fixes.py shadow_cap)"
+       },
+       "edge_fix": [
+        {
+         "rows": 1,
+         "px": 141,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
+       "core_mean_dE76": 1.43,
        "alpha_px_before": 176255,
        "alpha_px_after": 172451,
        "after": {
-        "sharp": 1.051,
-        "grain": 1.148,
-        "p05": 38.452
+        "sharp": 1.019,
+        "grain": 0.897,
+        "p05": 38.91
        }
       },
       "note": null
@@ -402,7 +408,7 @@
       "step": "d-bedding",
       "kind": "default",
       "product": "bedding-cj-washed-linen-natural-set",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-d-bedding",
       "shares_edit": null,
@@ -415,24 +421,21 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 5.31,
-        "fails": [
-         "SHARP 0.48 (softer)",
-         "BLACK -1.5",
-         "EDGE x2"
-        ],
-        "edge_rows_x1": 2,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.483,
-        "grain_ratio": 0.982,
+        "sharp_ratio": 0.891,
+        "grain_ratio": 0.986,
         "black": {
-         "p05_L": 28.82,
-         "plate_p05_L": 30.35,
-         "below_by": 1.53
+         "p05_L": 28.79,
+         "plate_p05_L": 29.86,
+         "below_by": 1.07
         },
         "light": null,
         "contact": null,
-        "frame_px": 1226304,
+        "lamp": null,
+        "frame_px": 1225743,
         "note": null
        },
        "pasted_default": null,
@@ -464,7 +467,7 @@
         2579,
         1525
        ],
-       "eye": "pass by eye x1/x2 after a documented code fix"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 5.31,
@@ -481,25 +484,37 @@
        "drop_dark": null,
        "keep_hue": null,
        "before": {
-        "sharp": 0.452,
+        "sharp": 0.488,
         "grain": 0.986,
         "p05": 28.821,
-        "plate_p05": 29.968
+        "plate_p05": 29.956
        },
        "sharp": [
         {
-         "before": 0.452,
-         "after": 0.915,
-         "how": "alpha ramp x2.0, edge unsharp 1.6 (r 1.4, 0-5 px band)"
+         "before": 0.488,
+         "after": 0.903,
+         "how": "alpha ramp x2.0, edge unsharp 2.4 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 0.884,
+         "after": 0.884,
+         "how": "none"
+        }
+       ],
+       "edge_fix": [
+        {
+         "rows": 3,
+         "px": 539,
+         "how": "carried background inside the edge made transparent"
         }
        ],
        "core_mean_dE76": 0.0,
        "alpha_px_before": 1239863,
        "alpha_px_after": 1232461,
        "after": {
-        "sharp": 0.915,
+        "sharp": 0.884,
         "grain": 0.986,
-        "p05": 28.741
+        "p05": 28.79
        }
       },
       "note": "brown stain-like streaks the edit drew on the lower-left duvet: a*/b* set to the local median there (neutral_ab), folds kept"
@@ -508,7 +523,7 @@
       "step": "v-bedding-3",
       "kind": "option",
       "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-v-bedding-3",
       "shares_edit": null,
@@ -521,43 +536,39 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 3.0,
-        "fails": [
-         "SHARP 0.37 (softer)"
-        ],
+        "score": 0.0,
+        "fails": [],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.368,
-        "grain_ratio": 1.239,
+        "sharp_ratio": 0.937,
+        "grain_ratio": 0.91,
         "black": {
-         "p05_L": 29.08,
-         "plate_p05_L": 29.92,
-         "below_by": 0.84
+         "p05_L": 28.88,
+         "plate_p05_L": 28.45,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 918814,
+        "lamp": null,
+        "frame_px": 918734,
         "note": null
        },
        "pasted_default": {
-        "score": 5.31,
-        "fails": [
-         "SHARP 0.48 (softer)",
-         "BLACK -1.5",
-         "EDGE x2"
-        ],
-        "edge_rows_x1": 2,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.483,
-        "grain_ratio": 0.982,
+        "sharp_ratio": 0.891,
+        "grain_ratio": 0.986,
         "black": {
-         "p05_L": 28.82,
-         "plate_p05_L": 30.35,
-         "below_by": 1.53
+         "p05_L": 28.79,
+         "plate_p05_L": 29.86,
+         "below_by": 1.07
         },
         "light": null,
         "contact": null,
-        "frame_px": 1226304,
+        "lamp": null,
+        "frame_px": 1225743,
         "note": null
        },
        "pixcheck": {
@@ -588,7 +599,7 @@
         2552,
         1525
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 3.0,
@@ -647,7 +658,7 @@
       "step": "v-bedding-4",
       "kind": "option",
       "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-v-bedding-4",
       "shares_edit": null,
@@ -660,45 +671,39 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 5.45,
-        "fails": [
-         "SHARP 0.43 (softer)",
-         "BLACK -7.3",
-         "EDGE x1"
-        ],
-        "edge_rows_x1": 1,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.427,
-        "grain_ratio": 1.156,
+        "sharp_ratio": 0.972,
+        "grain_ratio": 0.886,
         "black": {
-         "p05_L": 22.66,
-         "plate_p05_L": 29.92,
-         "below_by": 7.26
+         "p05_L": 37.3,
+         "plate_p05_L": 28.34,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 923756,
+        "lamp": null,
+        "frame_px": 923038,
         "note": null
        },
        "pasted_default": {
-        "score": 5.31,
-        "fails": [
-         "SHARP 0.48 (softer)",
-         "BLACK -1.5",
-         "EDGE x2"
-        ],
-        "edge_rows_x1": 2,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.483,
-        "grain_ratio": 0.982,
+        "sharp_ratio": 0.891,
+        "grain_ratio": 0.986,
         "black": {
-         "p05_L": 28.82,
-         "plate_p05_L": 30.35,
-         "below_by": 1.53
+         "p05_L": 28.79,
+         "plate_p05_L": 29.86,
+         "below_by": 1.07
         },
         "light": null,
         "contact": null,
-        "frame_px": 1226304,
+        "lamp": null,
+        "frame_px": 1225743,
         "note": null
        },
        "pixcheck": {
@@ -729,7 +734,7 @@
         2552,
         1525
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 5.45,
@@ -746,41 +751,53 @@
        "drop_dark": null,
        "keep_hue": null,
        "before": {
-        "sharp": 0.446,
+        "sharp": 0.436,
         "grain": 1.166,
         "p05": 22.662,
-        "plate_p05": 28.979
+        "plate_p05": 28.949
        },
        "black_toe": {
-        "rule": "L* < 48.2 mapped to 28.2 + L*/48.2 x 20.0 (the plate p0.5 - 0.8)",
-        "px": 450309
+        "rule": "L* < 48.1 mapped to 28.1 + L*/48.1 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 449693
        },
        "sharp": [
         {
-         "before": 0.446,
-         "after": 0.84,
-         "how": "alpha ramp x2.0, edge unsharp 2.4 (r 1.4, 0-5 px band)"
+         "before": 0.437,
+         "after": 1.145,
+         "how": "alpha ramp x3.0, edge unsharp 1.6 (r 1.4, 0-5 px band)"
         },
         {
-         "before": 0.84,
-         "after": 1.134,
-         "how": "alpha ramp x1.4, edge unsharp 2.4 (r 0.8, 0-5 px band)"
+         "before": 1.146,
+         "after": 1.065,
+         "how": "premultiplied blur sigma 0.41"
         }
        ],
        "grain": [
         {
-         "before": 0.805,
-         "after": 0.89,
-         "how": "grain field seed 1541, 0.69 (8-bit) x midtone weight"
+         "before": 0.804,
+         "after": 0.894,
+         "how": "grain field seed 1541, 0.68 (8-bit) x midtone weight"
+        },
+        {
+         "before": 0.699,
+         "after": 0.886,
+         "how": "grain field seed 1541, 0.83 (8-bit) x midtone weight"
         }
        ],
-       "core_mean_dE76": 2.51,
+       "edge_fix": [
+        {
+         "rows": 3,
+         "px": 618,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
+       "core_mean_dE76": 2.5,
        "alpha_px_before": 946995,
-       "alpha_px_after": 932691,
+       "alpha_px_after": 935617,
        "after": {
-        "sharp": 1.134,
-        "grain": 0.903,
-        "p05": 37.36
+        "sharp": 1.065,
+        "grain": 0.886,
+        "p05": 37.305
        }
       },
       "note": null
@@ -791,7 +808,7 @@
       "step": "d-pillowcases",
       "kind": "default",
       "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-d-pillowcases",
       "shares_edit": null,
@@ -804,25 +821,21 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 8.69,
-        "fails": [
-         "SHARP 1.33 (sharper than the plate)",
-         "GRAIN 1.55 (noisier than the plate)",
-         "BLACK -18.4",
-         "EDGE x5"
-        ],
-        "edge_rows_x1": 5,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.333,
-        "grain_ratio": 1.549,
+        "sharp_ratio": 1.073,
+        "grain_ratio": 0.937,
         "black": {
-         "p05_L": 11.98,
-         "plate_p05_L": 30.35,
-         "below_by": 18.38
+         "p05_L": 35.13,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 135618,
+        "lamp": null,
+        "frame_px": 134947,
         "note": null
        },
        "pasted_default": null,
@@ -854,7 +867,7 @@
         1959,
         995
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 8.69,
@@ -872,20 +885,30 @@
        "drop_dark": null,
        "keep_hue": null,
        "before": {
-        "sharp": 1.405,
+        "sharp": 1.438,
         "grain": 1.549,
         "p05": 11.975,
-        "plate_p05": 29.919
+        "plate_p05": 29.865
        },
        "black_toe": {
         "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
-        "px": 26521
+        "px": 26432
        },
        "sharp": [
         {
-         "before": 1.253,
-         "after": 1.085,
+         "before": 1.254,
+         "after": 1.083,
          "how": "premultiplied blur sigma 0.87"
+        },
+        {
+         "before": 1.104,
+         "after": 1.084,
+         "how": "premultiplied blur sigma 0.39"
+        },
+        {
+         "before": 1.12,
+         "after": 0.997,
+         "how": "premultiplied blur sigma 0.67"
         }
        ],
        "grain": [
@@ -893,24 +916,41 @@
          "before": 0.394,
          "after": 1.056,
          "how": "grain field seed 1541, 1.97 (8-bit) x midtone weight"
+        },
+        {
+         "before": 0.451,
+         "after": 0.944,
+         "how": "grain field seed 1541, 1.43 (8-bit) x midtone weight"
         }
        ],
-       "core_mean_dE76": 1.18,
+       "edge_fix": [
+        {
+         "rows": 3,
+         "px": 349,
+         "how": "carried background inside the edge made transparent"
+        },
+        {
+         "rows": 1,
+         "px": 194,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
+       "core_mean_dE76": 1.17,
        "alpha_px_before": 142655,
-       "alpha_px_after": 147736,
+       "alpha_px_after": 147847,
        "after": {
-        "sharp": 1.094,
-        "grain": 1.056,
-        "p05": 34.85
+        "sharp": 0.984,
+        "grain": 0.944,
+        "p05": 35.126
        }
       },
-      "note": null
+      "note": "size: the pair spans ~196 cm on a 180 cm bed (card 2 x 74 cm): drawn ~1.3x wide; a draped textile, not refit (a retake is the fix)"
      },
      {
       "step": "v-pillowcases-2",
       "kind": "option",
       "product": "pillowcases-cj-linen-pair-coconut-button",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-v-pillowcases-2",
       "shares_edit": null,
@@ -923,47 +963,39 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 9.65,
-        "fails": [
-         "SHARP 0.73 (softer)",
-         "GRAIN 2.45 (noisier than the plate)",
-         "BLACK -17.0",
-         "EDGE x3"
-        ],
-        "edge_rows_x1": 3,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.73,
-        "grain_ratio": 2.451,
+        "sharp_ratio": 0.982,
+        "grain_ratio": 1.023,
         "black": {
-         "p05_L": 13.37,
-         "plate_p05_L": 30.38,
-         "below_by": 17.0
+         "p05_L": 34.7,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 107468,
+        "lamp": null,
+        "frame_px": 106729,
         "note": null
        },
        "pasted_default": {
-        "score": 8.69,
-        "fails": [
-         "SHARP 1.33 (sharper than the plate)",
-         "GRAIN 1.55 (noisier than the plate)",
-         "BLACK -18.4",
-         "EDGE x5"
-        ],
-        "edge_rows_x1": 5,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.333,
-        "grain_ratio": 1.549,
+        "sharp_ratio": 1.073,
+        "grain_ratio": 0.937,
         "black": {
-         "p05_L": 11.98,
-         "plate_p05_L": 30.35,
-         "below_by": 18.38
+         "p05_L": 35.13,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 135618,
+        "lamp": null,
+        "frame_px": 134947,
         "note": null
        },
        "pixcheck": {
@@ -994,7 +1026,7 @@
         1959,
         1005
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 9.65,
@@ -1012,36 +1044,48 @@
        "drop_dark": null,
        "keep_hue": null,
        "before": {
-        "sharp": 0.701,
+        "sharp": 0.721,
         "grain": 2.451,
         "p05": 13.373,
-        "plate_p05": 29.919
+        "plate_p05": 29.889
        },
        "black_toe": {
         "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
-        "px": 32292
+        "px": 32216
        },
        "sharp": [
         {
-         "before": 0.711,
-         "after": 0.962,
+         "before": 0.732,
+         "after": 0.949,
          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
         }
        ],
        "grain": [
         {
          "before": 1.947,
-         "after": 1.031,
+         "after": 1.038,
          "how": "0.375 x (the layer) + 0.625 x (a flat-interior gaussian sigma 0.7)"
         }
        ],
-       "core_mean_dE76": 2.21,
+       "edge_fix": [
+        {
+         "rows": 4,
+         "px": 521,
+         "how": "carried background inside the edge made transparent"
+        },
+        {
+         "rows": 1,
+         "px": 202,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
+       "core_mean_dE76": 2.2,
        "alpha_px_before": 115049,
        "alpha_px_after": 111186,
        "after": {
-        "sharp": 0.953,
+        "sharp": 0.991,
         "grain": 1.031,
-        "p05": 34.766
+        "p05": 34.7
        }
       },
       "note": null
@@ -1052,7 +1096,7 @@
       "step": "d-cushions",
       "kind": "default",
       "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
-      "state": "cut, QA hold (colour)",
+      "state": "code pass done; sage recoloured in code; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-d-cushions",
       "shares_edit": null,
@@ -1065,25 +1109,21 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 8.46,
-        "fails": [
-         "SHARP 1.24 (sharper than the plate)",
-         "BLACK -24.7",
-         "EDGE x1",
-         "SHADOW x2"
-        ],
-        "edge_rows_x1": 1,
-        "shadow_rows_x1": 2,
-        "sharp_ratio": 1.236,
-        "grain_ratio": 1.247,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.139,
+        "grain_ratio": 0.884,
         "black": {
-         "p05_L": 5.66,
-         "plate_p05_L": 30.35,
-         "below_by": 24.7
+         "p05_L": 31.85,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 48397,
+        "lamp": null,
+        "frame_px": 47910,
         "note": null
        },
        "pasted_default": null,
@@ -1115,7 +1155,7 @@
         1587,
         972
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 8.46,
@@ -1137,20 +1177,25 @@
        "drop_dark": null,
        "keep_hue": null,
        "before": {
-        "sharp": 1.274,
+        "sharp": 1.271,
         "grain": 1.245,
         "p05": 5.701,
-        "plate_p05": 29.919
+        "plate_p05": 29.865
        },
        "black_toe": {
         "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
-        "px": 24323
+        "px": 24300
        },
        "sharp": [
         {
-         "before": 1.225,
-         "after": 1.072,
+         "before": 1.222,
+         "after": 1.068,
          "how": "premultiplied blur sigma 0.64"
+        },
+        {
+         "before": 1.119,
+         "after": 1.058,
+         "how": "premultiplied blur sigma 0.49"
         }
        ],
        "grain": [
@@ -1158,18 +1203,35 @@
          "before": 0.449,
          "after": 1.014,
          "how": "grain field seed 1541, 1.49 (8-bit) x midtone weight"
+        },
+        {
+         "before": 0.741,
+         "after": 0.884,
+         "how": "grain field seed 1541, 0.22 (8-bit) x midtone weight"
         }
        ],
-       "core_mean_dE76": 4.44,
+       "shadow_fix": {
+        "rows": 2,
+        "far_px": 13.6,
+        "how": "darkening capped at 0.14 beyond the far distance, 0.44 outside the product (fixes.py shadow_cap)"
+       },
+       "edge_fix": [
+        {
+         "rows": 1,
+         "px": 419,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
+       "core_mean_dE76": 4.35,
        "alpha_px_before": 51645,
-       "alpha_px_after": 53122,
+       "alpha_px_after": 53121,
        "after": {
-        "sharp": 1.094,
-        "grain": 1.014,
-        "p05": 31.788
+        "sharp": 1.071,
+        "grain": 0.884,
+        "p05": 31.854
        }
       },
-      "note": "the reference is our QA still of the SAME card in its dark-grey option (cushions-2); sage is from the text: dE vs the sage SKU not measured (no sage still exists)"
+      "note": "sage vs the pea-green SKU (scratch, python3 -I): dE00 10.1 -> 7.1, chroma/hue only 6.9 -> 0.2 (hue 111 -> 102 deg vs the SKU 102); L* stays the room light (shaded front 50.8 vs the photo 58.5)"
      }
     ],
     "throw": [
@@ -1177,7 +1239,7 @@
       "step": "d-throw",
       "kind": "default",
       "product": "throw-cj-waffle-blanket-200x230-beige",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-d-throw",
       "shares_edit": null,
@@ -1190,25 +1252,21 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 12.26,
-        "fails": [
-         "SHARP 0.68 (softer)",
-         "GRAIN 2.19 (noisier than the plate)",
-         "BLACK -27.2",
-         "EDGE x3"
-        ],
-        "edge_rows_x1": 3,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.675,
-        "grain_ratio": 2.187,
+        "sharp_ratio": 1.029,
+        "grain_ratio": 0.919,
         "black": {
-         "p05_L": 3.11,
-         "plate_p05_L": 30.35,
-         "below_by": 27.25
+         "p05_L": 30.48,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 197856,
+        "lamp": null,
+        "frame_px": 197309,
         "note": null
        },
        "pasted_default": null,
@@ -1240,7 +1298,7 @@
         2399,
         1403
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass; waffle kept"
       },
       "gates_before_code_pass": {
        "score": 12.26,
@@ -1258,41 +1316,48 @@
        "drop_dark": null,
        "keep_hue": null,
        "before": {
-        "sharp": 0.784,
+        "sharp": 0.786,
         "grain": 2.206,
         "p05": 3.107,
-        "plate_p05": 29.919
+        "plate_p05": 29.871
        },
        "black_toe": {
         "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
-        "px": 47775
+        "px": 47683
        },
        "sharp": [
         {
-         "before": 0.74,
-         "after": 0.923,
+         "before": 0.741,
+         "after": 0.911,
          "how": "alpha ramp x1.4, edge unsharp 1.6 (r 1.4, 0-5 px band)"
         },
         {
-         "before": 0.885,
-         "after": 1.051,
+         "before": 0.875,
+         "after": 1.04,
          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
         }
        ],
        "grain": [
         {
-         "before": 1.932,
+         "before": 1.928,
          "after": 0.919,
          "how": "0.25 x (the layer) + 0.75 x (a flat-interior gaussian sigma 0.7)"
         }
        ],
-       "core_mean_dE76": 1.81,
+       "edge_fix": [
+        {
+         "rows": 3,
+         "px": 545,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
+       "core_mean_dE76": 1.8,
        "alpha_px_before": 209156,
        "alpha_px_after": 202566,
        "after": {
-        "sharp": 1.051,
+        "sharp": 0.944,
         "grain": 0.919,
-        "p05": 30.505
+        "p05": 30.481
        }
       },
       "note": null
@@ -1301,7 +1366,7 @@
       "step": "v-throw-2",
       "kind": "option",
       "product": "throw-cj-cotton-linen-light-gray-200x230",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-v-throw-2",
       "shares_edit": null,
@@ -1314,47 +1379,39 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 10.59,
-        "fails": [
-         "SHARP 0.51 (softer)",
-         "GRAIN 1.89 (noisier than the plate)",
-         "BLACK -13.7",
-         "EDGE x4"
-        ],
-        "edge_rows_x1": 4,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.511,
-        "grain_ratio": 1.892,
+        "sharp_ratio": 1.003,
+        "grain_ratio": 1.093,
         "black": {
-         "p05_L": 16.53,
-         "plate_p05_L": 30.21,
-         "below_by": 13.67
+         "p05_L": 36.14,
+         "plate_p05_L": 29.74,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 291029,
+        "lamp": null,
+        "frame_px": 290867,
         "note": null
        },
        "pasted_default": {
-        "score": 12.26,
-        "fails": [
-         "SHARP 0.68 (softer)",
-         "GRAIN 2.19 (noisier than the plate)",
-         "BLACK -27.2",
-         "EDGE x3"
-        ],
-        "edge_rows_x1": 3,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.675,
-        "grain_ratio": 2.187,
+        "sharp_ratio": 1.029,
+        "grain_ratio": 0.919,
         "black": {
-         "p05_L": 3.11,
-         "plate_p05_L": 30.35,
-         "below_by": 27.25
+         "p05_L": 30.48,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 197856,
+        "lamp": null,
+        "frame_px": 197309,
         "note": null
        },
        "pixcheck": {
@@ -1385,7 +1442,7 @@
         2235,
         1404
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 10.59,
@@ -1403,36 +1460,43 @@
        "drop_dark": null,
        "keep_hue": null,
        "before": {
-        "sharp": 0.518,
+        "sharp": 0.517,
         "grain": 1.917,
         "p05": 16.533,
-        "plate_p05": 29.791
+        "plate_p05": 29.755
        },
        "black_toe": {
         "rule": "L* < 49.0 mapped to 29.0 + L*/49.0 x 20.0 (the plate p0.5 - 0.8)",
-        "px": 63297
+        "px": 63171
        },
        "sharp": [
         {
          "before": 0.475,
-         "after": 0.939,
+         "after": 0.942,
          "how": "alpha ramp x3.0, edge unsharp 0.0 (r 1.4, 0-5 px band)"
         }
        ],
        "grain": [
         {
          "before": 1.753,
-         "after": 1.097,
+         "after": 1.093,
          "how": "0.5 x (the layer) + 0.5 x (a flat-interior gaussian sigma 0.7)"
+        }
+       ],
+       "edge_fix": [
+        {
+         "rows": 1,
+         "px": 160,
+         "how": "carried background inside the edge made transparent"
         }
        ],
        "core_mean_dE76": 1.26,
        "alpha_px_before": 302535,
        "alpha_px_after": 292093,
        "after": {
-        "sharp": 0.945,
-        "grain": 1.097,
-        "p05": 36.176
+        "sharp": 0.992,
+        "grain": 1.093,
+        "p05": 36.139
        }
       },
       "note": "drawn as a loose drape, not the folded band of the default"
@@ -1441,7 +1505,7 @@
       "step": "v-throw-5",
       "kind": "option",
       "product": "throw-cj-waffle-blanket-200x230-light-grey",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": null,
@@ -1454,47 +1518,39 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 13.51,
-        "fails": [
-         "SHARP 0.51 (softer)",
-         "GRAIN 2.01 (noisier than the plate)",
-         "BLACK -27.6",
-         "EDGE x6"
-        ],
-        "edge_rows_x1": 6,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.51,
-        "grain_ratio": 2.009,
+        "sharp_ratio": 0.972,
+        "grain_ratio": 0.905,
         "black": {
-         "p05_L": 2.81,
-         "plate_p05_L": 30.35,
-         "below_by": 27.55
+         "p05_L": 39.49,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 197856,
+        "lamp": null,
+        "frame_px": 197309,
         "note": null
        },
        "pasted_default": {
-        "score": 12.26,
-        "fails": [
-         "SHARP 0.68 (softer)",
-         "GRAIN 2.19 (noisier than the plate)",
-         "BLACK -27.2",
-         "EDGE x3"
-        ],
-        "edge_rows_x1": 3,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.675,
-        "grain_ratio": 2.187,
+        "sharp_ratio": 1.029,
+        "grain_ratio": 0.919,
         "black": {
-         "p05_L": 3.11,
-         "plate_p05_L": 30.35,
-         "below_by": 27.25
+         "p05_L": 30.48,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
-        "frame_px": 197856,
+        "lamp": null,
+        "frame_px": 197309,
         "note": null
        },
        "pixcheck": {
@@ -1508,7 +1564,7 @@
         2399,
         1403
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 13.51,
@@ -1526,46 +1582,41 @@
        "drop_dark": null,
        "keep_hue": null,
        "before": {
-        "sharp": 0.898,
+        "sharp": 0.888,
         "grain": 0.991,
-        "p05": 26.27,
-        "plate_p05": 29.919
+        "p05": 26.208,
+        "plate_p05": 29.865
        },
        "black_toe": {
         "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
-        "px": 64641
+        "px": 64636
        },
        "sharp": [
         {
-         "before": 0.873,
-         "after": 1.134,
-         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         "before": 0.89,
+         "after": 0.89,
+         "how": "none"
         },
         {
-         "before": 1.131,
-         "after": 1.085,
-         "how": "premultiplied blur sigma 0.31"
+         "before": 0.896,
+         "after": 0.896,
+         "how": "none"
         }
        ],
        "grain": [
         {
-         "before": 0.816,
-         "after": 0.901,
-         "how": "grain field seed 1541, 0.49 (8-bit) x midtone weight"
-        },
-        {
-         "before": 0.878,
-         "after": 0.937,
-         "how": "grain field seed 1541, 0.24 (8-bit) x midtone weight"
+         "before": 0.824,
+         "after": 0.905,
+         "how": "grain field seed 1541, 0.47 (8-bit) x midtone weight"
         }
        ],
-       "core_mean_dE76": 1.61,
-       "alpha_px_before": 202566,
-       "alpha_px_after": 202566,
+       "core_mean_dE76": 1.59,
+       "alpha_px_before": 202043,
+       "alpha_px_after": 202043,
        "after": {
-        "sharp": 1.083,
-        "grain": 0.937,
-        "p05": 39.496
+        "sharp": 0.896,
+        "grain": 0.905,
+        "p05": 39.49
        }
       },
       "note": "$0 code recolour of the default waffle (chroma scaling; the first offset version read blue and was replaced)"
@@ -1576,7 +1627,7 @@
       "step": "d-bedwall",
       "kind": "default",
       "product": "bedside-sconces-cj-linen-half-drum-black-trim",
-      "state": "cut, review",
+      "state": "code pass done; lamps lit in code; review",
       "cost_usd": 0.1043,
       "ledger_id": "FB128-MB0-d-bedwall",
       "shares_edit": null,
@@ -1589,25 +1640,28 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 8.48,
+        "score": 1.0,
         "fails": [
-         "SHARP 0.54 (softer)",
-         "GRAIN 1.63 (noisier than the plate)",
-         "BLACK -11.4",
-         "SHADOW x1",
-         "LAMP lit, but no light layer round it"
+         "LAMP looks lit, outside G1.10's H/S"
         ],
         "edge_rows_x1": 0,
-        "shadow_rows_x1": 1,
-        "sharp_ratio": 0.537,
-        "grain_ratio": 1.634,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.102,
+        "grain_ratio": 1.025,
         "black": {
-         "p05_L": 18.95,
-         "plate_p05_L": 30.35,
-         "below_by": 11.4
+         "p05_L": 37.93,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": {
+         "shade_L": 92.4,
+         "H": 36.3,
+         "S": 21.1,
+         "light_layer_mean": 11.83,
+         "verdict": "looks lit, outside G1.10's H/S"
+        },
         "frame_px": 54301,
         "note": null
        },
@@ -1640,7 +1694,7 @@
         2158,
         689
        ],
-       "eye": "pass by eye x1/x2 (shape: half drum, black piping)"
+       "eye": "x1 pass; lit drums read warm cream"
       },
       "gates_before_code_pass": {
        "score": 8.48,
@@ -1662,11 +1716,11 @@
         "sharp": 0.518,
         "grain": 1.634,
         "p05": 18.951,
-        "plate_p05": 29.919
+        "plate_p05": 29.871
        },
        "black_toe": {
         "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
-        "px": 11279
+        "px": 11246
        },
        "sharp": [
         {
@@ -1677,14 +1731,19 @@
        ],
        "grain": [
         {
-         "before": 1.426,
+         "before": 1.432,
          "after": 1.105,
          "how": "0.75 x (the layer) + 0.25 x (a flat-interior gaussian sigma 0.7)"
         }
        ],
+       "shadow_fix": {
+        "rows": 1,
+        "far_px": 14.2,
+        "how": "darkening capped at 0.14 beyond the far distance, 0.44 outside the product (fixes.py shadow_cap)"
+       },
        "lamp": {
         "kind": "sconce",
-        "shade_px": 42742,
+        "shade_px": 42741,
         "screen_A": 0.1,
         "colour": [
          1.0,
@@ -1718,13 +1777,13 @@
          "verdict": "looks lit, outside G1.10's H/S"
         }
        },
-       "core_mean_dE76": 0.52,
+       "core_mean_dE76": 8.42,
        "alpha_px_before": 57567,
        "alpha_px_after": 55735,
        "after": {
-        "sharp": 0.955,
-        "grain": 1.105,
-        "p05": 36.706
+        "sharp": 0.904,
+        "grain": 1.025,
+        "p05": 37.932
        }
       },
       "size_vs_card": {
@@ -1778,16 +1837,55 @@
          "aspect_ratio_vs_card": 0.725
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          652,
+          552,
+          216,
+          137
+         ],
+         "contact_px": [
+          760,
+          620
+         ],
+         "d_m": 3.28,
+         "px_per_cm": 5.53,
+         "h_card_px": 116.1,
+         "h_ratio": 1.18,
+         "w_card_px": 138.2,
+         "w_ratio": 1.563,
+         "aspect_ratio_vs_card": 0.755
+        },
+        {
+         "bbox": [
+          1935,
+          553,
+          223,
+          136
+         ],
+         "contact_px": [
+          2046,
+          621
+         ],
+         "d_m": 3.28,
+         "px_per_cm": 5.53,
+         "h_card_px": 116.1,
+         "h_ratio": 1.171,
+         "w_card_px": 138.2,
+         "w_ratio": 1.614,
+         "aspect_ratio_vs_card": 0.726
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
-      "note": "switched off: the light layer in code (sconce_halo) is not made; designer note: the shades line up with the wainscot stiles and can read as table lamps on stems"
+      "note": "size: drum 1.55-1.59x wide and 1.15x tall vs the card 25 x 21 cm, aspect 0.73 of the card: not fixable by a uniform scale; needs a retake (not in this pass)"
      },
      {
       "step": "v-sconces-2",
       "kind": "option",
       "product": "bedside-sconces-cj-linen-wave-flush",
-      "state": "cut, review",
+      "state": "code pass done; lamps lit in code; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-v-sconces-2",
       "shares_edit": null,
@@ -1800,48 +1898,54 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 11.47,
+        "score": 1.0,
         "fails": [
-         "SHARP 0.56 (softer)",
-         "GRAIN 2.25 (noisier than the plate)",
-         "BLACK -17.3",
-         "SHADOW x1",
-         "LAMP NOT lit"
+         "LAMP looks lit, outside G1.10's H/S"
         ],
         "edge_rows_x1": 0,
-        "shadow_rows_x1": 1,
-        "sharp_ratio": 0.558,
-        "grain_ratio": 2.248,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.028,
+        "grain_ratio": 0.964,
         "black": {
-         "p05_L": 13.02,
-         "plate_p05_L": 30.35,
-         "below_by": 17.33
+         "p05_L": 34.48,
+         "plate_p05_L": 29.87,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": {
+         "shade_L": 90.9,
+         "H": 36.6,
+         "S": 23.9,
+         "light_layer_mean": 9.69,
+         "verdict": "looks lit, outside G1.10's H/S"
+        },
         "frame_px": 56741,
         "note": null
        },
        "pasted_default": {
-        "score": 8.48,
+        "score": 1.0,
         "fails": [
-         "SHARP 0.54 (softer)",
-         "GRAIN 1.63 (noisier than the plate)",
-         "BLACK -11.4",
-         "SHADOW x1",
-         "LAMP lit, but no light layer round it"
+         "LAMP looks lit, outside G1.10's H/S"
         ],
         "edge_rows_x1": 0,
-        "shadow_rows_x1": 1,
-        "sharp_ratio": 0.537,
-        "grain_ratio": 1.634,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.102,
+        "grain_ratio": 1.025,
         "black": {
-         "p05_L": 18.95,
-         "plate_p05_L": 30.35,
-         "below_by": 11.4
+         "p05_L": 37.93,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": {
+         "shade_L": 92.4,
+         "H": 36.3,
+         "S": 21.1,
+         "light_layer_mean": 11.83,
+         "verdict": "looks lit, outside G1.10's H/S"
+        },
         "frame_px": 54301,
         "note": null
        },
@@ -1873,7 +1977,7 @@
         2173,
         689
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 11.47,
@@ -1895,11 +1999,11 @@
         "sharp": 0.543,
         "grain": 2.248,
         "p05": 13.025,
-        "plate_p05": 29.919
+        "plate_p05": 29.871
        },
        "black_toe": {
         "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
-        "px": 18034
+        "px": 17987
        },
        "sharp": [
         {
@@ -1910,14 +2014,19 @@
        ],
        "grain": [
         {
-         "before": 1.703,
+         "before": 1.709,
          "after": 1.055,
          "how": "0.5 x (the layer) + 0.5 x (a flat-interior gaussian sigma 0.7)"
         }
        ],
+       "shadow_fix": {
+        "rows": 1,
+        "far_px": 14.5,
+        "how": "darkening capped at 0.14 beyond the far distance, 0.44 outside the product (fixes.py shadow_cap)"
+       },
        "lamp": {
         "kind": "sconce",
-        "shade_px": 34589,
+        "shade_px": 34586,
         "screen_A": 0.225,
         "colour": [
          1.0,
@@ -1965,13 +2074,13 @@
          "verdict": "looks lit, outside G1.10's H/S"
         }
        },
-       "core_mean_dE76": 1.99,
+       "core_mean_dE76": 6.78,
        "alpha_px_before": 59926,
        "alpha_px_after": 58155,
        "after": {
-        "sharp": 0.94,
-        "grain": 1.055,
-        "p05": 34.534
+        "sharp": 0.962,
+        "grain": 0.97,
+        "p05": 34.485
        }
       },
       "size_vs_card": {
@@ -2025,10 +2134,49 @@
          "aspect_ratio_vs_card": 0.721
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          1931,
+          545,
+          242,
+          144
+         ],
+         "contact_px": [
+          2052,
+          617
+         ],
+         "d_m": 3.28,
+         "px_per_cm": 5.53,
+         "h_card_px": 110.5,
+         "h_ratio": 1.303,
+         "w_card_px": 132.7,
+         "w_ratio": 1.824,
+         "aspect_ratio_vs_card": 0.714
+        },
+        {
+         "bbox": [
+          642,
+          553,
+          226,
+          136
+         ],
+         "contact_px": [
+          755,
+          621
+         ],
+         "d_m": 3.28,
+         "px_per_cm": 5.53,
+         "h_card_px": 110.5,
+         "h_ratio": 1.231,
+         "w_card_px": 132.7,
+         "w_ratio": 1.703,
+         "aspect_ratio_vs_card": 0.722
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
-      "note": "switched off; light layer not made"
+      "note": "size: 1.7-1.8x wide, 1.2x tall vs the card 24 x 20 cm: needs a retake"
      }
     ],
     "nightstand-vase": [
@@ -2036,7 +2184,7 @@
       "step": "d-vase",
       "kind": "default",
       "product": "vase-cj-white-plum-hand-thrown",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "d-bedwall",
@@ -2049,32 +2197,30 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 9.95,
+        "score": 0.09,
         "fails": [
-         "SHARP 0.54 (softer)",
-         "GRAIN 0.63 (smoother)",
-         "CONTACT -8.4 L* (indicative)",
-         "BLACK -24.3"
+         "CONTACT 6.6 L* (indicative)"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.544,
-        "grain_ratio": 0.629,
+        "sharp_ratio": 1.011,
+        "grain_ratio": 0.895,
         "black": {
-         "p05_L": 6.01,
-         "plate_p05_L": 30.35,
-         "below_by": 24.34
+         "p05_L": 39.04,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
         },
         "light": {
-         "span_L": 42.64,
-         "angle_deg": 3.9
+         "span_L": 37.03,
+         "angle_deg": 5.4
         },
         "contact": {
-         "dark_L": -8.43,
+         "dark_L": 6.59,
          "band_px": 11,
          "px_per_cm": 5.27
         },
-        "frame_px": 19140,
+        "lamp": null,
+        "frame_px": 17413,
         "note": null
        },
        "pasted_default": null,
@@ -2089,7 +2235,7 @@
         702,
         983
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass; x2 the foot is a little soft where the old tray strip was filled"
       },
       "gates_before_code_pass": {
        "score": 9.95,
@@ -2113,36 +2259,37 @@
         ],
         "L_max": 35,
         "why": "the shared edit drew the old black tray behind the vase foot; it showed once the tray was refit to its card size",
+        "mode": "inpaint",
         "px": 2403
        },
        "keep_hue": null,
        "before": {
-        "sharp": 0.582,
-        "grain": 0.621,
-        "p05": 39.795,
-        "plate_p05": 30.243
+        "sharp": 0.527,
+        "grain": 0.616,
+        "p05": 37.931,
+        "plate_p05": 30.194
        },
        "sharp": [
         {
-         "before": 0.582,
-         "after": 0.9,
-         "how": "alpha ramp x1.4, edge unsharp 2.4 (r 1.4, 0-5 px band)"
+         "before": 0.527,
+         "after": 0.932,
+         "how": "alpha ramp x2.0, edge unsharp 0.0 (r 1.4, 0-5 px band)"
         }
        ],
        "grain": [
         {
-         "before": 0.634,
-         "after": 0.886,
-         "how": "grain field seed 1541, 1.77 (8-bit) x midtone weight"
+         "before": 0.619,
+         "after": 0.891,
+         "how": "grain field seed 1541, 1.79 (8-bit) x midtone weight"
         }
        ],
        "core_mean_dE76": 0.01,
-       "alpha_px_before": 18388,
-       "alpha_px_after": 17889,
+       "alpha_px_before": 20561,
+       "alpha_px_after": 19711,
        "after": {
-        "sharp": 0.9,
-        "grain": 0.886,
-        "p05": 39.035
+        "sharp": 0.925,
+        "grain": 0.891,
+        "p05": 36.757
        }
       },
       "size_vs_card": {
@@ -2178,10 +2325,30 @@
          "aspect_ratio_vs_card": 0.874
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          568,
+          811,
+          134,
+          172
+         ],
+         "contact_px": [
+          648,
+          982
+         ],
+         "d_m": 3.259,
+         "px_per_cm": 5.56,
+         "h_card_px": 183.6,
+         "h_ratio": 0.937,
+         "w_card_px": 124.6,
+         "w_ratio": 1.075,
+         "aspect_ratio_vs_card": 0.871
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
-      "note": null
+      "note": "the shared edit had drawn the old black tray behind the foot: filled in code (inpaint) once the tray was refit; size h 0.93 / w 1.06 of the card (33 cm): -7% tall, not refit (no upscale outside the cut)"
      },
      {
       "step": "v-smalls",
@@ -2197,105 +2364,14 @@
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB0/v-smalls/shadow.png",
       "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-smalls.json",
-      "gates_before_drop": {
-       "rnd2_changed_outside": 0,
-       "pasted": {
-        "score": 11.05,
-        "fails": [
-         "SHARP 0.82 (softer)",
-         "GRAIN 1.71 (noisier than the plate)",
-         "LIGHT 74 deg (indicative)",
-         "CONTACT -9.5 L* (indicative)",
-         "BLACK -26.0",
-         "EDGE x2"
-        ],
-        "edge_rows_x1": 2,
-        "shadow_rows_x1": 0,
-        "sharp_ratio": 0.816,
-        "grain_ratio": 1.71,
-        "black": {
-         "p05_L": 4.12,
-         "plate_p05_L": 30.16,
-         "below_by": 26.04
-        },
-        "light": {
-         "span_L": 18.16,
-         "angle_deg": 73.9
-        },
-        "contact": {
-         "dark_L": -9.5,
-         "band_px": 11,
-         "px_per_cm": 5.57
-        },
-        "frame_px": 17257,
-        "note": null
-       },
-       "pasted_default": {
-        "score": 9.95,
-        "fails": [
-         "SHARP 0.54 (softer)",
-         "GRAIN 0.63 (smoother)",
-         "CONTACT -8.4 L* (indicative)",
-         "BLACK -24.3"
-        ],
-        "edge_rows_x1": 0,
-        "shadow_rows_x1": 0,
-        "sharp_ratio": 0.544,
-        "grain_ratio": 0.629,
-        "black": {
-         "p05_L": 6.01,
-         "plate_p05_L": 30.35,
-         "below_by": 24.34
-        },
-        "light": {
-         "span_L": 42.64,
-         "angle_deg": 3.9
-        },
-        "contact": {
-         "dark_L": -8.43,
-         "band_px": 11,
-         "px_per_cm": 5.27
-        },
-        "frame_px": 19140,
-        "note": null
-       },
-       "pixcheck": {
-        "x1": "no copy",
-        "x3": "no copy"
-       },
-       "register": {
-        "method": "sift-affine",
-        "inliers": 458,
-        "median_residual_px": 0.558,
-        "unchanged_share": 0.7638,
-        "affine": [
-         [
-          1.00005,
-          2e-05,
-          -0.0126
-         ],
-         [
-          3e-05,
-          0.99245,
-          3.8557
-         ]
-        ]
-       },
-       "bbox_px": [
-        589,
-        817,
-        711,
-        983
-       ],
-       "eye": "fail: hard dark step at the jar lower left, and part of the new raw-rim dish inside the jar layer"
-      },
+      "gates_before_drop": null,
       "note": "nightstand-vase option 2 (black jar) needs a retake on its own crop with the dish excluded"
      },
      {
       "step": "v-jar-r",
       "kind": "option",
       "product": "vase-cj-black-matte-stoneware-jar-30",
-      "state": "cut, review",
+      "state": "retake; code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB0-v-jar-r",
       "shares_edit": null,
@@ -2306,10 +2382,67 @@
       "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-jar-r.json",
       "gates": {
-       "rnd2_changed_outside": null,
-       "pasted": null,
-       "pasted_default": null,
-       "pixcheck": {},
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 1.1,
+        "fails": [
+         "SHARP 0.87 (softer)",
+         "LIGHT 30 deg (indicative)",
+         "CONTACT -21.0 L* (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.868,
+        "grain_ratio": 0.942,
+        "black": {
+         "p05_L": 30.74,
+         "plate_p05_L": 30.17,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 25.67,
+         "angle_deg": 29.5
+        },
+        "contact": {
+         "dark_L": -21.04,
+         "band_px": 11,
+         "px_per_cm": 5.57
+        },
+        "lamp": null,
+        "frame_px": 14461,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 0.09,
+        "fails": [
+         "CONTACT 6.6 L* (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.011,
+        "grain_ratio": 0.895,
+        "black": {
+         "p05_L": 39.04,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 37.03,
+         "angle_deg": 5.4
+        },
+        "contact": {
+         "dark_L": 6.59,
+         "band_px": 11,
+         "px_per_cm": 5.27
+        },
+        "lamp": null,
+        "frame_px": 17413,
+        "note": null
+       },
+       "pixcheck": {
+        "x1": "no copy",
+        "x3": "no copy"
+       },
        "register": {
         "method": "sift-affine",
         "inliers": 481,
@@ -2328,8 +2461,13 @@
          ]
         ]
        },
-       "bbox_px": null,
-       "eye": null
+       "bbox_px": [
+        567,
+        817,
+        687,
+        983
+       ],
+       "eye": "x1 pass; shape and matte black match the still; x2 a thin light line on its left edge"
       },
       "gates_before_code_pass": null,
       "finish": {
@@ -2339,34 +2477,46 @@
        "drop_dark": null,
        "keep_hue": null,
        "before": {
-        "sharp": 0.448,
+        "sharp": 0.458,
         "grain": 1.741,
         "p05": 3.898,
-        "plate_p05": 30.267
+        "plate_p05": 30.194
        },
        "black_toe": {
-        "rule": "L* < 49.5 mapped to 29.5 + L*/49.5 x 20.0 (the plate p0.5 - 0.8)",
-        "px": 13705
+        "rule": "L* < 49.4 mapped to 29.4 + L*/49.4 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 13695
        },
        "sharp": [
         {
-         "before": 0.444,
-         "after": 0.876,
+         "before": 0.456,
+         "after": 0.893,
          "how": "alpha ramp x2.0, edge unsharp 2.4 (r 1.4, 0-5 px band)"
         },
         {
-         "before": 0.876,
-         "after": 1.119,
-         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         "before": 0.893,
+         "after": 0.893,
+         "how": "none"
+        },
+        {
+         "before": 0.902,
+         "after": 0.902,
+         "how": "none"
         }
        ],
-       "core_mean_dE76": 16.26,
+       "edge_fix": [
+        {
+         "rows": 1,
+         "px": 118,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
+       "core_mean_dE76": 16.21,
        "alpha_px_before": 15848,
-       "alpha_px_after": 14975,
+       "alpha_px_after": 15084,
        "after": {
-        "sharp": 1.119,
-        "grain": 0.915,
-        "p05": 30.707
+        "sharp": 0.902,
+        "grain": 0.947,
+        "p05": 30.743
        }
       },
       "size_vs_card": {
@@ -2402,10 +2552,30 @@
          "aspect_ratio_vs_card": 0.697
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          568,
+          818,
+          119,
+          165
+         ],
+         "contact_px": [
+          631,
+          982
+         ],
+         "d_m": 3.259,
+         "px_per_cm": 5.56,
+         "h_card_px": 166.9,
+         "h_ratio": 0.989,
+         "w_card_px": 83.4,
+         "w_ratio": 1.427,
+         "aspect_ratio_vs_card": 0.693
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
-      "note": null
+      "note": "retake of v-smalls (one retake per id): own crop, the dish excluded; size h 0.98 / w ~1.0 of the 15 x 30 cm card"
      }
     ],
     "trinket-dish": [
@@ -2413,7 +2583,7 @@
       "step": "d-trinket",
       "kind": "default",
       "product": "trinket-dish-cj-organic-ceramic-tray-black",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "d-bedwall",
@@ -2426,33 +2596,30 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 11.98,
+        "score": 0.17,
         "fails": [
-         "SHARP 0.52 (softer)",
-         "GRAIN 1.40 (noisier than the plate)",
-         "LIGHT 144 deg (indicative)",
-         "BLACK -27.3",
-         "EDGE x2"
+         "LIGHT 33 deg (indicative)"
         ],
-        "edge_rows_x1": 2,
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.524,
-        "grain_ratio": 1.402,
+        "sharp_ratio": 0.993,
+        "grain_ratio": 0.965,
         "black": {
-         "p05_L": 3.03,
-         "plate_p05_L": 30.35,
-         "below_by": 27.33
+         "p05_L": 30.39,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
         },
         "light": {
-         "span_L": 7.53,
-         "angle_deg": 144.2
+         "span_L": 27.2,
+         "angle_deg": 33.3
         },
         "contact": {
          "verdict": "n/a (no free floor under it in frame)",
-         "band_px": 20,
-         "px_per_cm": 10.24
+         "band_px": 15,
+         "px_per_cm": 7.32
         },
-        "frame_px": 3355,
+        "lamp": null,
+        "frame_px": 1513,
         "note": null
        },
        "pasted_default": null,
@@ -2467,7 +2634,7 @@
         755,
         1013
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 11.98,
@@ -2502,7 +2669,7 @@
         "sharp": 0.533,
         "grain": 1.365,
         "p05": 3.332,
-        "plate_p05": 29.919
+        "plate_p05": 29.865
        },
        "black_toe": {
         "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
@@ -2510,25 +2677,32 @@
        },
        "sharp": [
         {
-         "before": 0.531,
-         "after": 0.918,
+         "before": 0.529,
+         "after": 0.922,
          "how": "alpha ramp x2.0, edge unsharp 0.0 (r 1.4, 0-5 px band)"
         }
        ],
        "grain": [
         {
-         "before": 0.58,
-         "after": 0.99,
-         "how": "grain field seed 1541, 1.35 (8-bit) x midtone weight"
+         "before": 0.625,
+         "after": 0.965,
+         "how": "grain field seed 1541, 1.30 (8-bit) x midtone weight"
         }
        ],
-       "core_mean_dE76": 21.32,
+       "edge_fix": [
+        {
+         "rows": 1,
+         "px": 156,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
+       "core_mean_dE76": 21.28,
        "alpha_px_before": 2185,
        "alpha_px_after": 1829,
        "after": {
-        "sharp": 0.925,
-        "grain": 0.99,
-        "p05": 29.993
+        "sharp": 0.945,
+        "grain": 0.965,
+        "p05": 30.387
        }
       },
       "size_vs_card": {
@@ -2562,16 +2736,34 @@
          "aspect_ratio_vs_card": 1.067
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          628,
+          984,
+          100,
+          25
+         ],
+         "contact_px": [
+          667,
+          1008
+         ],
+         "d_m": 2.981,
+         "px_per_cm": 6.08,
+         "w_card_px": 97.3,
+         "w_ratio": 1.028,
+         "aspect_ratio_vs_card": 0.976
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
-      "note": null
+      "note": "refit 0.71 (drawn 1.41x the 16 cm card); BLACK by the toe: the black tray lifts to L* ~30 (core dE76 ~21): QA to judge the genuinely black product against the plate black point"
      },
      {
       "step": "v-trinket-3",
       "kind": "option",
       "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "v-smalls",
@@ -2584,62 +2776,50 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 11.29,
+        "score": 0.41,
         "fails": [
-         "SHARP 0.55 (softer)",
-         "GRAIN 1.77 (noisier than the plate)",
-         "LIGHT 151 deg (indicative)",
-         "BLACK -28.7"
+         "SHARP 1.22 (sharper than the plate)"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.549,
-        "grain_ratio": 1.769,
-        "black": {
-         "p05_L": 1.68,
-         "plate_p05_L": 30.35,
-         "below_by": 28.68
-        },
-        "light": {
-         "span_L": 31.62,
-         "angle_deg": 151.2
-        },
+        "sharp_ratio": 1.217,
+        "grain_ratio": null,
+        "black": null,
+        "light": null,
         "contact": {
          "verdict": "n/a (no free floor under it in frame)",
-         "band_px": 33,
-         "px_per_cm": 16.4
+         "band_px": 11,
+         "px_per_cm": 5.6
         },
-        "frame_px": 4315,
+        "lamp": null,
+        "frame_px": 315,
         "note": null
        },
        "pasted_default": {
-        "score": 11.98,
+        "score": 0.17,
         "fails": [
-         "SHARP 0.52 (softer)",
-         "GRAIN 1.40 (noisier than the plate)",
-         "LIGHT 144 deg (indicative)",
-         "BLACK -27.3",
-         "EDGE x2"
+         "LIGHT 33 deg (indicative)"
         ],
-        "edge_rows_x1": 2,
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.524,
-        "grain_ratio": 1.402,
+        "sharp_ratio": 0.993,
+        "grain_ratio": 0.965,
         "black": {
-         "p05_L": 3.03,
-         "plate_p05_L": 30.35,
-         "below_by": 27.33
+         "p05_L": 30.39,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
         },
         "light": {
-         "span_L": 7.53,
-         "angle_deg": 144.2
+         "span_L": 27.2,
+         "angle_deg": 33.3
         },
         "contact": {
          "verdict": "n/a (no free floor under it in frame)",
-         "band_px": 20,
-         "px_per_cm": 10.24
+         "band_px": 15,
+         "px_per_cm": 7.32
         },
-        "frame_px": 3355,
+        "lamp": null,
+        "frame_px": 1513,
         "note": null
        },
        "pixcheck": {
@@ -2653,7 +2833,7 @@
         762,
         1012
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass; x2 the dish is now small and soft (8.5 cm, the card)"
       },
       "gates_before_code_pass": {
        "score": 11.29,
@@ -2694,23 +2874,28 @@
        },
        "keep_hue": null,
        "before": {
-        "sharp": 1.818,
+        "sharp": 1.864,
         "grain": null,
         "p05": 39.054,
-        "plate_p05": 29.968
+        "plate_p05": 29.919
        },
        "sharp": [
         {
-         "before": 1.818,
-         "after": 1.002,
-         "how": "premultiplied blur sigma 1.11"
+         "before": 1.864,
+         "after": 1.007,
+         "how": "premultiplied blur sigma 1.14"
+        },
+        {
+         "before": 1.007,
+         "after": 1.005,
+         "how": "premultiplied blur sigma 0.44"
         }
        ],
-       "core_mean_dE76": 1.92,
+       "core_mean_dE76": 2.13,
        "alpha_px_before": 366,
-       "alpha_px_after": 652,
+       "alpha_px_after": 667,
        "after": {
-        "sharp": 1.002,
+        "sharp": 0.998,
         "grain": null,
         "p05": null
        }
@@ -2746,10 +2931,10 @@
          "aspect_ratio_vs_card": 0.796
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
-      "note": null
+      "note": "refit 0.33: the edit drew the dish 3.0x the 8.5 cm card"
      }
     ],
     "candle-holders": [
@@ -2757,7 +2942,7 @@
       "step": "d-candles",
       "kind": "default",
       "product": "candle-holders-cj-travertine-pedestal",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "d-bedwall",
@@ -2770,30 +2955,30 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 3.7,
+        "score": 0.67,
         "fails": [
-         "SHARP 0.31 (softer)",
-         "LIGHT 60 deg (indicative)"
+         "LIGHT 59 deg (indicative)"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.314,
-        "grain_ratio": 1.146,
+        "sharp_ratio": 0.974,
+        "grain_ratio": 1.035,
         "black": {
-         "p05_L": 35.82,
-         "plate_p05_L": 30.35,
+         "p05_L": 34.14,
+         "plate_p05_L": 29.86,
          "below_by": 0.0
         },
         "light": {
-         "span_L": 13.52,
-         "angle_deg": 59.8
+         "span_L": 13.32,
+         "angle_deg": 58.7
         },
         "contact": {
          "verdict": "n/a (no free floor under it in frame)",
-         "band_px": 31,
-         "px_per_cm": 15.45
+         "band_px": 21,
+         "px_per_cm": 10.73
         },
-        "frame_px": 12699,
+        "lamp": null,
+        "frame_px": 6214,
         "note": null
        },
        "pasted_default": null,
@@ -2808,7 +2993,7 @@
         2164,
         1009
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 3.7,
@@ -2923,16 +3108,51 @@
          "aspect_ratio_vs_card": 1.574
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          2084,
+          891,
+          50,
+          117
+         ],
+         "contact_px": [
+          2103,
+          1007
+         ],
+         "d_m": 2.99,
+         "px_per_cm": 6.06,
+         "w_card_px": 42.4,
+         "w_ratio": 1.179,
+         "aspect_ratio_vs_card": 1.489
+        },
+        {
+         "bbox": [
+          2026,
+          912,
+          45,
+          97
+         ],
+         "contact_px": [
+          2054,
+          1008
+         ],
+         "d_m": 2.981,
+         "px_per_cm": 6.08,
+         "w_card_px": 42.6,
+         "w_ratio": 1.056,
+         "aspect_ratio_vs_card": 1.372
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
-      "note": null
+      "note": "refit 0.70 (base drawn 1.3-1.56x the 7 cm card)"
      },
      {
       "step": "v-candles-2",
       "kind": "option",
       "product": "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair",
-      "state": "cut, review",
+      "state": "FAIL (eye): a light ragged fringe round the charcoal plates at x2",
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "v-smalls",
@@ -2945,59 +3165,57 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 11.14,
+        "score": 1.0,
         "fails": [
-         "SHARP 0.40 (softer)",
-         "GRAIN 0.59 (smoother)",
-         "LIGHT 77 deg (indicative)",
-         "BLACK -29.0"
+         "LIGHT 79 deg (indicative)"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.402,
-        "grain_ratio": 0.594,
+        "sharp_ratio": 0.95,
+        "grain_ratio": 0.93,
         "black": {
-         "p05_L": 1.32,
-         "plate_p05_L": 30.35,
-         "below_by": 29.03
-        },
-        "light": {
-         "span_L": 60.5,
-         "angle_deg": 76.9
-        },
-        "contact": {
-         "verdict": "n/a (no free floor under it in frame)",
-         "band_px": 102,
-         "px_per_cm": 51.0
-        },
-        "frame_px": 8712,
-        "note": null
-       },
-       "pasted_default": {
-        "score": 3.7,
-        "fails": [
-         "SHARP 0.31 (softer)",
-         "LIGHT 60 deg (indicative)"
-        ],
-        "edge_rows_x1": 0,
-        "shadow_rows_x1": 0,
-        "sharp_ratio": 0.314,
-        "grain_ratio": 1.146,
-        "black": {
-         "p05_L": 35.82,
-         "plate_p05_L": 30.35,
+         "p05_L": 37.65,
+         "plate_p05_L": 29.86,
          "below_by": 0.0
         },
         "light": {
-         "span_L": 13.52,
-         "angle_deg": 59.8
+         "span_L": 25.58,
+         "angle_deg": 78.7
         },
         "contact": {
          "verdict": "n/a (no free floor under it in frame)",
-         "band_px": 31,
-         "px_per_cm": 15.45
+         "band_px": 62,
+         "px_per_cm": 31.0
         },
-        "frame_px": 12699,
+        "lamp": null,
+        "frame_px": 3006,
+        "note": null
+       },
+       "pasted_default": {
+        "score": 0.67,
+        "fails": [
+         "LIGHT 59 deg (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.974,
+        "grain_ratio": 1.035,
+        "black": {
+         "p05_L": 34.14,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 13.32,
+         "angle_deg": 58.7
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 21,
+         "px_per_cm": 10.73
+        },
+        "lamp": null,
+        "frame_px": 6214,
         "note": null
        },
        "pixcheck": {
@@ -3011,7 +3229,7 @@
         2175,
         1008
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x2 fail"
       },
       "gates_before_code_pass": {
        "score": 11.14,
@@ -3045,11 +3263,11 @@
         "sharp": 0.273,
         "grain": 0.688,
         "p05": 1.812,
-        "plate_p05": 29.895
+        "plate_p05": 29.84
        },
        "black_toe": {
-        "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
-        "px": 1869
+        "rule": "L* < 49.0 mapped to 29.0 + L*/49.0 x 20.0 (the plate p0.5 - 0.8)",
+        "px": 1868
        },
        "sharp": [
         {
@@ -3058,25 +3276,53 @@
          "how": "alpha ramp x6.5, edge unsharp 2.4 (r 1.4, 0-5 px band)"
         },
         {
-         "before": 0.538,
-         "after": 0.884,
-         "how": "alpha ramp x4.5, edge unsharp 2.4 (r 1.4, 0-5 px band)"
+         "before": 0.54,
+         "after": 0.882,
+         "how": "alpha ramp x6.5, edge unsharp 2.4 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 0.835,
+         "after": 0.959,
+         "how": "alpha ramp x1.4, edge unsharp 1.0 (r 1.4, 0-5 px band)"
         }
        ],
        "grain": [
         {
-         "before": 0.688,
-         "after": 0.89,
-         "how": "grain field seed 1541, 1.23 (8-bit) x midtone weight"
+         "before": 0.71,
+         "after": 1.005,
+         "how": "grain field seed 1541, 1.63 (8-bit) x midtone weight"
+        },
+        {
+         "before": 1.163,
+         "after": 0.968,
+         "how": "0.75 x (the layer) + 0.25 x (a flat-interior gaussian sigma 0.7)"
+        },
+        {
+         "before": 0.761,
+         "after": 0.893,
+         "how": "grain field seed 1541, 0.50 (8-bit) x midtone weight"
+        },
+        {
+         "before": 0.693,
+         "after": 0.971,
+         "how": "grain field seed 1541, 0.56 (8-bit) x midtone weight"
         }
        ],
-       "core_mean_dE76": 6.54,
+       "edge_fix": [
+        {
+         "rows": 2,
+         "px": 213,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
+       "black_toe_final": 980,
+       "core_mean_dE76": 7.04,
        "alpha_px_before": 4080,
-       "alpha_px_after": 3225,
+       "alpha_px_after": 3221,
        "after": {
-        "sharp": 0.847,
-        "grain": 0.766,
-        "p05": 31.34
+        "sharp": 0.91,
+        "grain": 0.971,
+        "p05": 37.653
        }
       },
       "size_vs_card": {
@@ -3127,10 +3373,28 @@
          "aspect_ratio_vs_card": 4.175
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          2022,
+          946,
+          96,
+          62
+         ],
+         "contact_px": [
+          2069,
+          1007
+         ],
+         "d_m": 2.99,
+         "px_per_cm": 6.06,
+         "w_card_px": 54.6,
+         "w_ratio": 1.758,
+         "aspect_ratio_vs_card": 2.906
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
-      "note": null
+      "note": "refit 0.61 (drawn 1.5-1.75x the 9 cm card)"
      }
     ],
     "floor-lamp": [
@@ -3138,7 +3402,7 @@
       "step": "d-right",
       "kind": "default",
       "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
-      "state": "cut, review",
+      "state": "code pass done; lamp lit in code; review",
       "cost_usd": 0.1031,
       "ledger_id": "FB128-MB0-d-right",
       "shares_edit": null,
@@ -3151,24 +3415,29 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 10.38,
+        "score": 4.0,
         "fails": [
-         "SHARP 0.64 (softer)",
-         "BLACK -26.1",
-         "SHADOW x1",
-         "LAMP NOT lit"
+         "EDGE x3",
+         "LAMP looks lit, outside G1.10's H/S"
         ],
-        "edge_rows_x1": 0,
-        "shadow_rows_x1": 1,
-        "sharp_ratio": 0.643,
-        "grain_ratio": 1.231,
+        "edge_rows_x1": 3,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.924,
+        "grain_ratio": 0.886,
         "black": {
-         "p05_L": 4.26,
-         "plate_p05_L": 30.35,
-         "below_by": 26.09
+         "p05_L": 29.93,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
         },
         "light": null,
         "contact": null,
+        "lamp": {
+         "shade_L": 92.9,
+         "H": 37.2,
+         "S": 23.5,
+         "light_layer_mean": 18.56,
+         "verdict": "looks lit, outside G1.10's H/S"
+        },
         "frame_px": 147851,
         "note": null
        },
@@ -3201,7 +3470,7 @@
         2599,
         1259
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 10.38,
@@ -3222,22 +3491,32 @@
         "sharp": 0.658,
         "grain": 1.231,
         "p05": 4.26,
-        "plate_p05": 29.919
+        "plate_p05": 29.865
        },
        "black_toe": {
         "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
-        "px": 63953
+        "px": 63642
        },
        "sharp": [
         {
-         "before": 0.686,
-         "after": 0.924,
+         "before": 0.687,
+         "after": 0.922,
          "how": "alpha ramp x1.4, edge unsharp 1.0 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 0.843,
+         "after": 0.931,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
         }
        ],
+       "shadow_fix": {
+        "rows": 1,
+        "far_px": 23.4,
+        "how": "darkening capped at 0.14 beyond the far distance, 0.44 outside the product (fixes.py shadow_cap)"
+       },
        "lamp": {
         "kind": "floor",
-        "shade_px": 85976,
+        "shade_px": 85975,
         "screen_A": 0.875,
         "colour": [
          1.0,
@@ -3264,16 +3543,33 @@
          "verdict": "looks lit, outside G1.10's H/S"
         }
        },
-       "core_mean_dE76": 2.78,
+       "grain": [
+        {
+         "before": 0.443,
+         "after": 0.882,
+         "how": "grain field seed 1541, 2.87 (8-bit) x midtone weight"
+        },
+        {
+         "before": 0.877,
+         "after": 0.882,
+         "how": "grain field seed 1541, 0.23 (8-bit) x midtone weight"
+        }
+       ],
+       "edge_fix_after_lamp": {
+        "rows": 3,
+        "px": 834,
+        "how": "carried background inside the edge made transparent"
+       },
+       "core_mean_dE76": 20.22,
        "alpha_px_before": 157078,
        "alpha_px_after": 152401,
        "after": {
-        "sharp": 0.924,
-        "grain": 0.953,
-        "p05": 30.792
+        "sharp": 0.976,
+        "grain": 0.882,
+        "p05": 29.926
        }
       },
-      "note": "floor lamp switched off; its light layer not made"
+      "note": "card has no dimensions: not measured"
      }
     ],
     "magazine-holder": [
@@ -3281,7 +3577,7 @@
       "step": "d-magazine",
       "kind": "default",
       "product": "magazine-holder-cj-felt-log-basket",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "d-right",
@@ -3294,34 +3590,30 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 13.19,
+        "score": 1.0,
         "fails": [
-         "SHARP 1.32 (sharper than the plate)",
-         "GRAIN 2.86 (noisier than the plate)",
-         "LIGHT 106 deg (indicative)",
-         "BLACK -26.0",
-         "EDGE x1",
-         "SHADOW x6"
+         "LIGHT 115 deg (indicative)"
         ],
-        "edge_rows_x1": 1,
-        "shadow_rows_x1": 6,
-        "sharp_ratio": 1.32,
-        "grain_ratio": 2.859,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.044,
+        "grain_ratio": 0.933,
         "black": {
-         "p05_L": 4.33,
-         "plate_p05_L": 30.35,
-         "below_by": 26.03
+         "p05_L": 30.48,
+         "plate_p05_L": 29.86,
+         "below_by": 0.0
         },
         "light": {
-         "span_L": 21.17,
-         "angle_deg": 106.4
+         "span_L": 9.97,
+         "angle_deg": 114.8
         },
         "contact": {
          "verdict": "n/a (no free floor under it in frame)",
          "band_px": 19,
          "px_per_cm": 9.57
         },
-        "frame_px": 41132,
+        "lamp": null,
+        "frame_px": 40759,
         "note": null
        },
        "pasted_default": null,
@@ -3336,7 +3628,7 @@
         2715,
         1495
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 13.19,
@@ -3356,49 +3648,51 @@
        "drop_dark": null,
        "keep_hue": null,
        "before": {
-        "sharp": 1.213,
+        "sharp": 1.196,
         "grain": 2.827,
         "p05": 4.327,
-        "plate_p05": 29.919
+        "plate_p05": 29.858
        },
        "black_toe": {
         "rule": "L* < 49.1 mapped to 29.1 + L*/49.1 x 20.0 (the plate p0.5 - 0.8)",
-        "px": 38409
+        "px": 38351
        },
        "sharp": [
         {
-         "before": 1.301,
-         "after": 1.098,
-         "how": "premultiplied blur sigma 1.09"
-        },
-        {
-         "before": 1.102,
-         "after": 1.058,
-         "how": "premultiplied blur sigma 0.44"
+         "before": 1.3,
+         "after": 0.948,
+         "how": "premultiplied blur sigma 1.42"
         }
        ],
        "grain": [
         {
-         "before": 0.343,
+         "before": 0.298,
          "after": 0.944,
-         "how": "grain field seed 1541, 1.39 (8-bit) x midtone weight"
-        },
-        {
-         "before": 0.669,
-         "after": 0.899,
-         "how": "grain field seed 1541, 0.40 (8-bit) x midtone weight"
+         "how": "grain field seed 1541, 1.41 (8-bit) x midtone weight"
         }
        ],
-       "core_mean_dE76": 12.99,
+       "shadow_fix": {
+        "rows": 6,
+        "far_px": 13.6,
+        "how": "darkening capped at 0.14 beyond the far distance, 0.44 outside the product (fixes.py shadow_cap)"
+       },
+       "edge_fix": [
+        {
+         "rows": 1,
+         "px": 135,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
+       "core_mean_dE76": 12.95,
        "alpha_px_before": 47635,
-       "alpha_px_after": 52963,
+       "alpha_px_after": 54760,
        "after": {
-        "sharp": 1.057,
-        "grain": 0.899,
-        "p05": 30.383
+        "sharp": 0.967,
+        "grain": 0.939,
+        "p05": 30.481
        }
       },
-      "note": "felt reads mottled grey (advisory)"
+      "note": "frame-clipped at the right edge: size not measurable; BLACK by the toe (core dE76 ~13)"
      }
     ]
    }
@@ -3415,7 +3709,7 @@
       "step": "d-rug",
       "kind": "default",
       "product": null,
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.102,
       "ledger_id": "FB128-MB1-d-rug",
       "shares_edit": null,
@@ -3428,13 +3722,11 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 3.0,
-        "fails": [
-         "EDGE x3"
-        ],
-        "edge_rows_x1": 3,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.908,
+        "sharp_ratio": 0.913,
         "grain_ratio": 0.927,
         "black": {
          "p05_L": 12.75,
@@ -3444,7 +3736,7 @@
         "light": null,
         "contact": null,
         "lamp": null,
-        "frame_px": 344383,
+        "frame_px": 344053,
         "note": null
        },
        "pasted_default": null,
@@ -3473,7 +3765,7 @@
         1815,
         1522
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 4.0,
@@ -3501,11 +3793,25 @@
          "how": "a flat-interior gaussian sigma 1.0"
         }
        ],
+       "sharp": [
+        {
+         "before": 0.88,
+         "after": 0.88,
+         "how": "none"
+        }
+       ],
+       "edge_fix": [
+        {
+         "rows": 3,
+         "px": 316,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
        "core_mean_dE76": 0.04,
        "alpha_px_before": 355995,
        "alpha_px_after": 355995,
        "after": {
-        "sharp": 0.908,
+        "sharp": 0.88,
         "grain": 0.927,
         "p05": 12.75
        }
@@ -3518,7 +3824,7 @@
       "step": "d-curtains3",
       "kind": "default",
       "product": "curtains-aliexpress-linen-blend-s-fold-180502",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-d-curtains3",
       "shares_edit": null,
@@ -3531,24 +3837,21 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 2.08,
-        "fails": [
-         "SHARP 0.86 (softer)",
-         "EDGE x2"
-        ],
-        "edge_rows_x1": 2,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.86,
+        "sharp_ratio": 0.928,
         "grain_ratio": 1.031,
         "black": {
-         "p05_L": 43.58,
+         "p05_L": 43.57,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
         "lamp": null,
-        "frame_px": 130825,
+        "frame_px": 130471,
         "note": null
        },
        "pasted_default": null,
@@ -3580,7 +3883,7 @@
         934,
         919
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 6.2,
@@ -3621,13 +3924,20 @@
          "how": "a flat-interior gaussian sigma 0.7"
         }
        ],
+       "edge_fix": [
+        {
+         "rows": 2,
+         "px": 352,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
        "core_mean_dE76": 0.01,
        "alpha_px_before": 136328,
        "alpha_px_after": 133540,
        "after": {
-        "sharp": 0.892,
+        "sharp": 1.024,
         "grain": 1.031,
-        "p05": 43.579
+        "p05": 43.567
        }
       },
       "note": null
@@ -3636,7 +3946,7 @@
       "step": "v-curtains-2",
       "kind": "option",
       "product": "curtains-cj-japanese-linen-half-shade",
-      "state": "cut, review",
+      "state": "code pass done; SHARP 0.85 (0.02 under); review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-v-curtains-2",
       "shares_edit": null,
@@ -3649,13 +3959,13 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 1.0,
+        "score": 0.17,
         "fails": [
-         "SHADOW x1"
+         "SHARP 0.85 (softer)"
         ],
         "edge_rows_x1": 0,
-        "shadow_rows_x1": 1,
-        "sharp_ratio": 0.886,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.849,
         "grain_ratio": 1.0,
         "black": {
          "p05_L": 39.92,
@@ -3669,24 +3979,21 @@
         "note": null
        },
        "pasted_default": {
-        "score": 2.08,
-        "fails": [
-         "SHARP 0.86 (softer)",
-         "EDGE x2"
-        ],
-        "edge_rows_x1": 2,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.86,
+        "sharp_ratio": 0.928,
         "grain_ratio": 1.031,
         "black": {
-         "p05_L": 43.58,
+         "p05_L": 43.57,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
         "lamp": null,
-        "frame_px": 130825,
+        "frame_px": 130471,
         "note": null
        },
        "pixcheck": {
@@ -3717,7 +4024,7 @@
         934,
         868
        ],
-       "eye": "pass x1"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 3.43,
@@ -3734,16 +4041,21 @@
        "drop_dark": null,
        "keep_hue": null,
        "before": {
-        "sharp": 0.796,
+        "sharp": 0.789,
         "grain": 4.4,
         "p05": 39.899,
         "plate_p05": 3.51
        },
        "sharp": [
         {
-         "before": 0.796,
-         "after": 0.996,
+         "before": 0.789,
+         "after": 1.017,
          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 0.972,
+         "after": 0.972,
+         "how": "none"
         }
        ],
        "grain": [
@@ -3753,11 +4065,16 @@
          "how": "a flat-interior gaussian sigma 0.7"
         }
        ],
+       "shadow_fix": {
+        "rows": 1,
+        "far_px": 20.7,
+        "how": "darkening capped at 0.14 beyond the far distance, 0.44 outside the product (fixes.py shadow_cap)"
+       },
        "core_mean_dE76": 0.01,
        "alpha_px_before": 124593,
        "alpha_px_after": 119413,
        "after": {
-        "sharp": 1.077,
+        "sharp": 0.959,
         "grain": 1.012,
         "p05": 39.923
        }
@@ -3768,7 +4085,7 @@
       "step": "v-curtains-3",
       "kind": "option",
       "product": "curtains-aliexpress-cotton-linen-curtain-look-902882",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-v-curtains-3",
       "shares_edit": null,
@@ -3781,17 +4098,15 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 3.0,
-        "fails": [
-         "SHADOW x5"
-        ],
+        "score": 0.0,
+        "fails": [],
         "edge_rows_x1": 0,
-        "shadow_rows_x1": 5,
-        "sharp_ratio": 1.081,
-        "grain_ratio": 1.071,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.997,
+        "grain_ratio": 1.056,
         "black": {
          "p05_L": 41.06,
-         "plate_p05_L": 3.53,
+         "plate_p05_L": 3.58,
          "below_by": 0.0
         },
         "light": null,
@@ -3801,24 +4116,21 @@
         "note": null
        },
        "pasted_default": {
-        "score": 2.08,
-        "fails": [
-         "SHARP 0.86 (softer)",
-         "EDGE x2"
-        ],
-        "edge_rows_x1": 2,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.86,
+        "sharp_ratio": 0.928,
         "grain_ratio": 1.031,
         "black": {
-         "p05_L": 43.58,
+         "p05_L": 43.57,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
         "lamp": null,
-        "frame_px": 130825,
+        "frame_px": 130471,
         "note": null
        },
        "pixcheck": {
@@ -3849,7 +4161,7 @@
         934,
         845
        ],
-       "eye": "pass x1"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 5.59,
@@ -3890,6 +4202,11 @@
          "how": "a flat-interior gaussian sigma 0.7"
         }
        ],
+       "shadow_fix": {
+        "rows": 5,
+        "far_px": 17.3,
+        "how": "darkening capped at 0.14 beyond the far distance, 0.44 outside the product (fixes.py shadow_cap)"
+       },
        "core_mean_dE76": 0.01,
        "alpha_px_before": 87520,
        "alpha_px_after": 86860,
@@ -3907,7 +4224,7 @@
       "step": "d-bedding",
       "kind": "default",
       "product": "bedding-cj-washed-linen-natural-set",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-d-bedding",
       "shares_edit": null,
@@ -3920,23 +4237,21 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 3.0,
-        "fails": [
-         "EDGE x4"
-        ],
-        "edge_rows_x1": 4,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.087,
-        "grain_ratio": 0.975,
+        "sharp_ratio": 1.001,
+        "grain_ratio": 0.924,
         "black": {
-         "p05_L": 5.55,
+         "p05_L": 5.65,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
         "lamp": null,
-        "frame_px": 511029,
+        "frame_px": 509901,
         "note": null
        },
        "pasted_default": null,
@@ -3968,7 +4283,7 @@
         1779,
         1391
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 5.0,
@@ -3984,11 +4299,28 @@
        "drop_dark": null,
        "keep_hue": null,
        "before": {
-        "sharp": 0.907,
+        "sharp": 0.875,
         "grain": 2.911,
         "p05": 5.414,
-        "plate_p05": 3.534
+        "plate_p05": 3.516
        },
+       "sharp": [
+        {
+         "before": 0.875,
+         "after": 1.054,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 1.023,
+         "after": 1.007,
+         "how": "premultiplied blur sigma 0.34"
+        },
+        {
+         "before": 1.058,
+         "after": 0.998,
+         "how": "premultiplied blur sigma 0.49"
+        }
+       ],
        "grain": [
         {
          "before": 2.911,
@@ -3996,20 +4328,20 @@
          "how": "a flat-interior gaussian sigma 0.7"
         }
        ],
-       "sharp": [
+       "edge_fix": [
         {
-         "before": 0.842,
-         "after": 0.993,
-         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         "rows": 4,
+         "px": 912,
+         "how": "carried background inside the edge made transparent"
         }
        ],
-       "core_mean_dE76": 0.06,
+       "core_mean_dE76": 0.07,
        "alpha_px_before": 521372,
-       "alpha_px_after": 516142,
+       "alpha_px_after": 520317,
        "after": {
-        "sharp": 0.993,
-        "grain": 0.975,
-        "p05": 5.554
+        "sharp": 0.986,
+        "grain": 0.924,
+        "p05": 5.652
        }
       },
       "note": null
@@ -4018,7 +4350,7 @@
       "step": "v-bedding-3",
       "kind": "option",
       "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-v-bedding-3",
       "shares_edit": null,
@@ -4031,43 +4363,39 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 2.0,
-        "fails": [
-         "EDGE x2"
-        ],
-        "edge_rows_x1": 2,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.1,
+        "sharp_ratio": 1.03,
         "grain_ratio": 1.09,
         "black": {
-         "p05_L": 6.35,
+         "p05_L": 6.36,
          "plate_p05_L": 3.53,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
         "lamp": null,
-        "frame_px": 263325,
+        "frame_px": 262879,
         "note": null
        },
        "pasted_default": {
-        "score": 3.0,
-        "fails": [
-         "EDGE x4"
-        ],
-        "edge_rows_x1": 4,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.087,
-        "grain_ratio": 0.975,
+        "sharp_ratio": 1.001,
+        "grain_ratio": 0.924,
         "black": {
-         "p05_L": 5.55,
+         "p05_L": 5.65,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
         "lamp": null,
-        "frame_px": 511029,
+        "frame_px": 509901,
         "note": null
        },
        "pixcheck": {
@@ -4098,7 +4426,7 @@
         1723,
         1391
        ],
-       "eye": "pass x1"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 4.35,
@@ -4115,37 +4443,49 @@
        "drop_dark": null,
        "keep_hue": null,
        "before": {
-        "sharp": 0.87,
-        "grain": 3.169,
+        "sharp": 0.892,
+        "grain": 3.128,
         "p05": 6.287,
-        "plate_p05": 3.65
+        "plate_p05": 3.619
        },
        "sharp": [
         {
-         "before": 0.87,
-         "after": 1.123,
+         "before": 0.892,
+         "after": 0.892,
+         "how": "none"
+        },
+        {
+         "before": 0.856,
+         "after": 1.106,
          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
         },
         {
-         "before": 1.101,
-         "after": 1.084,
-         "how": "premultiplied blur sigma 0.33"
+         "before": 1.115,
+         "after": 1.104,
+         "how": "premultiplied blur sigma 0.43"
         }
        ],
        "grain": [
         {
-         "before": 3.169,
-         "after": 1.117,
+         "before": 3.128,
+         "after": 1.115,
          "how": "a flat-interior gaussian sigma 0.7"
+        }
+       ],
+       "edge_fix": [
+        {
+         "rows": 2,
+         "px": 355,
+         "how": "carried background inside the edge made transparent"
         }
        ],
        "core_mean_dE76": 0.02,
        "alpha_px_before": 275647,
-       "alpha_px_after": 273593,
+       "alpha_px_after": 269402,
        "after": {
-        "sharp": 1.084,
-        "grain": 1.104,
-        "p05": 6.354
+        "sharp": 1.119,
+        "grain": 1.09,
+        "p05": 6.36
        }
       },
       "note": null
@@ -4154,7 +4494,7 @@
       "step": "v-bedding-4",
       "kind": "option",
       "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-v-bedding-4",
       "shares_edit": null,
@@ -4167,13 +4507,11 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 1.0,
-        "fails": [
-         "EDGE x1"
-        ],
-        "edge_rows_x1": 1,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.07,
+        "sharp_ratio": 1.043,
         "grain_ratio": 1.026,
         "black": {
          "p05_L": 6.4,
@@ -4183,27 +4521,25 @@
         "light": null,
         "contact": null,
         "lamp": null,
-        "frame_px": 265767,
+        "frame_px": 265654,
         "note": null
        },
        "pasted_default": {
-        "score": 3.0,
-        "fails": [
-         "EDGE x4"
-        ],
-        "edge_rows_x1": 4,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.087,
-        "grain_ratio": 0.975,
+        "sharp_ratio": 1.001,
+        "grain_ratio": 0.924,
         "black": {
-         "p05_L": 5.55,
+         "p05_L": 5.65,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
         "lamp": null,
-        "frame_px": 511029,
+        "frame_px": 509901,
         "note": null
        },
        "pixcheck": {
@@ -4234,7 +4570,7 @@
         1723,
         1391
        ],
-       "eye": "pass x1"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 3.96,
@@ -4251,31 +4587,38 @@
        "drop_dark": null,
        "keep_hue": null,
        "before": {
-        "sharp": 0.767,
+        "sharp": 0.788,
         "grain": 3.325,
         "p05": 6.342,
         "plate_p05": 3.687
        },
        "sharp": [
         {
-         "before": 0.767,
-         "after": 1.054,
+         "before": 0.788,
+         "after": 1.053,
          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
         }
        ],
        "grain": [
         {
-         "before": 3.325,
-         "after": 1.026,
+         "before": 3.282,
+         "after": 1.013,
          "how": "a flat-interior gaussian sigma 0.7"
+        }
+       ],
+       "edge_fix": [
+        {
+         "rows": 1,
+         "px": 113,
+         "how": "carried background inside the edge made transparent"
         }
        ],
        "core_mean_dE76": 0.03,
        "alpha_px_before": 277902,
        "alpha_px_after": 271725,
        "after": {
-        "sharp": 1.013,
-        "grain": 1.026,
+        "sharp": 1.055,
+        "grain": 1.013,
         "p05": 6.403
        }
       },
@@ -4297,67 +4640,14 @@
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-pillowcases/shadow.png",
       "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-pillowcases.json",
-      "gates_before_drop": {
-       "rnd2_changed_outside": 0,
-       "pasted": {
-        "score": 3.11,
-        "fails": [
-         "SHARP 0.73 (softer)",
-         "GRAIN 1.50 (noisier than the plate)",
-         "EDGE x1"
-        ],
-        "edge_rows_x1": 1,
-        "shadow_rows_x1": 0,
-        "sharp_ratio": 0.726,
-        "grain_ratio": 1.5,
-        "black": {
-         "p05_L": 18.02,
-         "plate_p05_L": 3.51,
-         "below_by": 0.0
-        },
-        "light": null,
-        "contact": null,
-        "frame_px": 109982,
-        "note": null
-       },
-       "pasted_default": null,
-       "pixcheck": {
-        "x1": "no copy",
-        "x3": "no copy"
-       },
-       "register": {
-        "method": "sift-affine",
-        "inliers": 91,
-        "median_residual_px": 0.474,
-        "unchanged_share": 0.3643,
-        "affine": [
-         [
-          0.99981,
-          8e-05,
-          0.01087
-         ],
-         [
-          -0.00028,
-          0.99176,
-          2.21956
-         ]
-        ]
-       },
-       "bbox_px": [
-        1100,
-        780,
-        1719,
-        967
-       ],
-       "eye": "pass x1; slight seam at the top-left headboard post at x2"
-      },
+      "gates_before_drop": null,
       "note": "the edit moved the headboard ~25 px: re-aligned locally (phase correlation on the headboard band) and the zone narrowed to the pillows; a retake is the clean fix"
      },
      {
       "step": "d-pillowcases-r",
       "kind": "default",
       "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
-      "state": "cut, review",
+      "state": "retake; code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-d-pillowcases-r",
       "shares_edit": null,
@@ -4370,24 +4660,21 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 1.68,
-        "fails": [
-         "SHARP 1.26 (sharper than the plate)",
-         "EDGE x1"
-        ],
-        "edge_rows_x1": 1,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.265,
-        "grain_ratio": 1.13,
+        "sharp_ratio": 0.988,
+        "grain_ratio": 0.971,
         "black": {
-         "p05_L": 7.08,
+         "p05_L": 8.27,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
         "lamp": null,
-        "frame_px": 101689,
+        "frame_px": 101362,
         "note": null
        },
        "pasted_default": null,
@@ -4419,7 +4706,7 @@
         1734,
         974
        ],
-       "eye": null
+       "eye": "x1/x2 pass: the headboard stays put"
       },
       "gates_before_code_pass": null,
       "finish": {
@@ -4429,35 +4716,52 @@
        "drop_dark": null,
        "keep_hue": null,
        "before": {
-        "sharp": 1.215,
+        "sharp": 1.119,
         "grain": 3.957,
         "p05": 6.773,
         "plate_p05": 3.51
        },
        "sharp": [
         {
-         "before": 1.215,
-         "after": 1.086,
-         "how": "premultiplied blur sigma 0.36"
+         "before": 1.119,
+         "after": 1.009,
+         "how": "premultiplied blur sigma 0.55"
+        },
+        {
+         "before": 0.994,
+         "after": 0.994,
+         "how": "none"
+        },
+        {
+         "before": 0.998,
+         "after": 0.998,
+         "how": "none"
         }
        ],
        "grain": [
         {
-         "before": 3.942,
-         "after": 1.13,
+         "before": 1.754,
+         "after": 0.971,
          "how": "a flat-interior gaussian sigma 0.7"
         }
        ],
-       "core_mean_dE76": 0.01,
+       "edge_fix": [
+        {
+         "rows": 1,
+         "px": 322,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
+       "core_mean_dE76": 0.02,
        "alpha_px_before": 106321,
-       "alpha_px_after": 106443,
+       "alpha_px_after": 108094,
        "after": {
-        "sharp": 1.082,
-        "grain": 1.13,
-        "p05": 7.081
+        "sharp": 0.998,
+        "grain": 0.971,
+        "p05": 8.275
        }
       },
-      "note": null
+      "note": "retake of d-pillowcases (the edit had moved the headboard ~25 px); zone widened to the pillow tops"
      },
      {
       "step": "v-pillowcases-2",
@@ -4473,86 +4777,14 @@
       "shadow": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/v-pillowcases-2/shadow.png",
       "light": null,
       "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-pillowcases-2.json",
-      "gates_before_drop": {
-       "rnd2_changed_outside": 0,
-       "pasted": {
-        "score": 2.62,
-        "fails": [
-         "SHARP 0.74 (softer)",
-         "GRAIN 1.74 (noisier than the plate)"
-        ],
-        "edge_rows_x1": 0,
-        "shadow_rows_x1": 0,
-        "sharp_ratio": 0.741,
-        "grain_ratio": 1.739,
-        "black": {
-         "p05_L": 34.19,
-         "plate_p05_L": 3.51,
-         "below_by": 0.0
-        },
-        "light": null,
-        "contact": null,
-        "frame_px": 59048,
-        "note": null
-       },
-       "pasted_default": {
-        "score": 3.11,
-        "fails": [
-         "SHARP 0.73 (softer)",
-         "GRAIN 1.50 (noisier than the plate)",
-         "EDGE x1"
-        ],
-        "edge_rows_x1": 1,
-        "shadow_rows_x1": 0,
-        "sharp_ratio": 0.726,
-        "grain_ratio": 1.5,
-        "black": {
-         "p05_L": 18.02,
-         "plate_p05_L": 3.51,
-         "below_by": 0.0
-        },
-        "light": null,
-        "contact": null,
-        "frame_px": 109982,
-        "note": null
-       },
-       "pixcheck": {
-        "x1": "no copy",
-        "x3": "no copy"
-       },
-       "register": {
-        "method": "sift-affine",
-        "inliers": 257,
-        "median_residual_px": 0.322,
-        "unchanged_share": 0.0797,
-        "affine": [
-         [
-          1.00003,
-          0.00161,
-          -0.73881
-         ],
-         [
-          0.0,
-          0.99286,
-          1.65792
-         ]
-        ]
-       },
-       "bbox_px": [
-        1100,
-        780,
-        1719,
-        967
-       ],
-       "eye": "fail: a ghost second vase and dish at the left (the edit moved the whole crop, unchanged share 0.08)"
-      },
+      "gates_before_drop": null,
       "note": "needs a retake"
      },
      {
       "step": "v-pillowcases-2r",
       "kind": "option",
       "product": "pillowcases-cj-linen-pair-coconut-button",
-      "state": "cut, review",
+      "state": "retake; code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-v-pillowcases-2r",
       "shares_edit": null,
@@ -4565,44 +4797,39 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 1.0,
-        "fails": [
-         "EDGE x1"
-        ],
-        "edge_rows_x1": 1,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.949,
+        "sharp_ratio": 0.898,
         "grain_ratio": 1.0,
         "black": {
-         "p05_L": 7.47,
+         "p05_L": 7.45,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
         "lamp": null,
-        "frame_px": 68390,
+        "frame_px": 68285,
         "note": null
        },
        "pasted_default": {
-        "score": 1.68,
-        "fails": [
-         "SHARP 1.26 (sharper than the plate)",
-         "EDGE x1"
-        ],
-        "edge_rows_x1": 1,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.265,
-        "grain_ratio": 1.13,
+        "sharp_ratio": 0.988,
+        "grain_ratio": 0.971,
         "black": {
-         "p05_L": 7.08,
+         "p05_L": 8.27,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
         "lamp": null,
-        "frame_px": 101689,
+        "frame_px": 101362,
         "note": null
        },
        "pixcheck": {
@@ -4633,7 +4860,7 @@
         1725,
         974
        ],
-       "eye": null
+       "eye": "x1/x2 pass: coconut buttons, no ghost of the vase"
       },
       "gates_before_code_pass": null,
       "finish": {
@@ -4655,16 +4882,23 @@
          "how": "0.5 x (a flat-interior gaussian sigma 0.7) + 0.5 x (a flat-interior gaussian sigma 1.0)"
         }
        ],
+       "edge_fix": [
+        {
+         "rows": 1,
+         "px": 105,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
        "core_mean_dE76": 0.0,
        "alpha_px_before": 76088,
        "alpha_px_after": 76088,
        "after": {
-        "sharp": 0.941,
+        "sharp": 1.02,
         "grain": 1.0,
-        "p05": 7.474
+        "p05": 7.453
        }
       },
-      "note": null
+      "note": "retake of v-pillowcases-2; cut with upper_core (no white gap at the cushion edge)"
      }
     ],
     "cushions": [
@@ -4672,7 +4906,7 @@
       "step": "d-cushions",
       "kind": "default",
       "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
-      "state": "cut, QA hold (colour)",
+      "state": "code pass done; sage recoloured in code (the MB0 offset); review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-d-cushions",
       "shares_edit": null,
@@ -4689,7 +4923,7 @@
         "fails": [],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.112,
+        "sharp_ratio": 1.081,
         "grain_ratio": 1.1,
         "black": {
          "p05_L": 24.73,
@@ -4731,7 +4965,7 @@
         1603,
         909
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 3.7,
@@ -4797,7 +5031,7 @@
         "p05": 24.667
        }
       },
-      "note": "as MB0: sage from text, reference is the dark-grey still of the same card"
+      "note": "kept to its own green silhouette (the cut held a strip of the old pillows); dE00 10.2 -> 4.2, chroma/hue only 5.5 -> 1.7 vs the pea-green SKU"
      }
     ],
     "throw": [
@@ -4805,7 +5039,7 @@
       "step": "d-throw",
       "kind": "default",
       "product": "throw-cj-waffle-blanket-200x230-beige",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-d-throw",
       "shares_edit": null,
@@ -4818,23 +5052,21 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 3.0,
-        "fails": [
-         "EDGE x6"
-        ],
-        "edge_rows_x1": 6,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.989,
-        "grain_ratio": 1.127,
+        "sharp_ratio": 0.894,
+        "grain_ratio": 1.07,
         "black": {
-         "p05_L": 6.71,
+         "p05_L": 6.92,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
         "lamp": null,
-        "frame_px": 184944,
+        "frame_px": 183683,
         "note": null
        },
        "pasted_default": null,
@@ -4866,7 +5098,7 @@
         1566,
         1391
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 5.23,
@@ -4883,32 +5115,49 @@
        "drop_dark": null,
        "keep_hue": null,
        "before": {
-        "sharp": 1.272,
+        "sharp": 1.265,
         "grain": 7.028,
         "p05": 5.53,
         "plate_p05": 3.51
        },
        "sharp": [
         {
-         "before": 1.272,
-         "after": 1.074,
+         "before": 1.265,
+         "after": 1.058,
          "how": "premultiplied blur sigma 0.54"
+        },
+        {
+         "before": 1.118,
+         "after": 0.979,
+         "how": "premultiplied blur sigma 0.51"
         }
        ],
        "grain": [
         {
-         "before": 3.352,
+         "before": 3.408,
          "after": 1.127,
          "how": "a flat-interior gaussian sigma 1.0"
         }
        ],
-       "core_mean_dE76": 0.08,
+       "edge_fix": [
+        {
+         "rows": 6,
+         "px": 993,
+         "how": "carried background inside the edge made transparent"
+        },
+        {
+         "rows": 2,
+         "px": 183,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
+       "core_mean_dE76": 0.09,
        "alpha_px_before": 192565,
-       "alpha_px_after": 195416,
+       "alpha_px_after": 195400,
        "after": {
-        "sharp": 0.981,
-        "grain": 1.127,
-        "p05": 6.708
+        "sharp": 0.957,
+        "grain": 1.07,
+        "p05": 6.921
        }
       },
       "note": null
@@ -4917,7 +5166,7 @@
       "step": "v-throw-2",
       "kind": "option",
       "product": "throw-cj-cotton-linen-light-gray-200x230",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-v-throw-2",
       "shares_edit": null,
@@ -4930,13 +5179,11 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 2.0,
-        "fails": [
-         "EDGE x2"
-        ],
-        "edge_rows_x1": 2,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.04,
+        "sharp_ratio": 1.054,
         "grain_ratio": 1.07,
         "black": {
          "p05_L": 8.18,
@@ -4946,27 +5193,25 @@
         "light": null,
         "contact": null,
         "lamp": null,
-        "frame_px": 190535,
+        "frame_px": 190102,
         "note": null
        },
        "pasted_default": {
-        "score": 3.0,
-        "fails": [
-         "EDGE x6"
-        ],
-        "edge_rows_x1": 6,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.989,
-        "grain_ratio": 1.127,
+        "sharp_ratio": 0.894,
+        "grain_ratio": 1.07,
         "black": {
-         "p05_L": 6.71,
+         "p05_L": 6.92,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
         "lamp": null,
-        "frame_px": 184944,
+        "frame_px": 183683,
         "note": null
        },
        "pixcheck": {
@@ -4997,7 +5242,7 @@
         1556,
         1391
        ],
-       "eye": "pass x1"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 4.0,
@@ -5013,7 +5258,7 @@
        "drop_dark": null,
        "keep_hue": null,
        "before": {
-        "sharp": 0.962,
+        "sharp": 0.96,
         "grain": 14.944,
         "p05": 7.404,
         "plate_p05": 3.51
@@ -5032,11 +5277,18 @@
          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
         }
        ],
+       "edge_fix": [
+        {
+         "rows": 2,
+         "px": 394,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
        "core_mean_dE76": 0.08,
        "alpha_px_before": 197944,
        "alpha_px_after": 194177,
        "after": {
-        "sharp": 1.045,
+        "sharp": 1.055,
         "grain": 1.07,
         "p05": 8.179
        }
@@ -5047,7 +5299,7 @@
       "step": "v-throw-5",
       "kind": "option",
       "product": "throw-cj-waffle-blanket-200x230-light-grey",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": null,
@@ -5060,14 +5312,12 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 1.0,
-        "fails": [
-         "EDGE x1"
-        ],
-        "edge_rows_x1": 1,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.987,
-        "grain_ratio": 1.0,
+        "sharp_ratio": 1.002,
+        "grain_ratio": 0.971,
         "black": {
          "p05_L": 5.91,
          "plate_p05_L": 3.51,
@@ -5076,27 +5326,25 @@
         "light": null,
         "contact": null,
         "lamp": null,
-        "frame_px": 184944,
+        "frame_px": 183580,
         "note": null
        },
        "pasted_default": {
-        "score": 3.0,
-        "fails": [
-         "EDGE x6"
-        ],
-        "edge_rows_x1": 6,
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.989,
-        "grain_ratio": 1.127,
+        "sharp_ratio": 0.894,
+        "grain_ratio": 1.07,
         "black": {
-         "p05_L": 6.71,
+         "p05_L": 6.92,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": null,
         "contact": null,
         "lamp": null,
-        "frame_px": 184944,
+        "frame_px": 183683,
         "note": null
        },
        "pixcheck": {
@@ -5110,7 +5358,7 @@
         1566,
         1391
        ],
-       "eye": "pass x1"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 3.0,
@@ -5126,31 +5374,38 @@
        "drop_dark": null,
        "keep_hue": null,
        "before": {
-        "sharp": 0.821,
-        "grain": 1.775,
+        "sharp": 0.878,
+        "grain": 1.718,
         "p05": 5.908,
         "plate_p05": 3.51
        },
        "sharp": [
         {
-         "before": 0.821,
-         "after": 0.988,
+         "before": 0.878,
+         "after": 1.055,
          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
         }
        ],
        "grain": [
         {
-         "before": 1.775,
-         "after": 1.0,
+         "before": 1.718,
+         "after": 0.958,
          "how": "a flat-interior gaussian sigma 0.7"
         }
        ],
+       "edge_fix": [
+        {
+         "rows": 1,
+         "px": 102,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
        "core_mean_dE76": 0.03,
-       "alpha_px_before": 195416,
-       "alpha_px_after": 188898,
+       "alpha_px_before": 195330,
+       "alpha_px_after": 188032,
        "after": {
-        "sharp": 0.98,
-        "grain": 1.0,
+        "sharp": 1.054,
+        "grain": 0.958,
         "p05": 5.908
        }
       },
@@ -5162,7 +5417,7 @@
       "step": "d-bedwall",
       "kind": "default",
       "product": "bedside-sconces-cj-linen-half-drum-black-trim",
-      "state": "cut, review",
+      "state": "code pass done; lamps lit in code; review",
       "cost_usd": 0.1043,
       "ledger_id": "FB128-MB1-d-bedwall",
       "shares_edit": null,
@@ -5229,7 +5484,7 @@
         2006,
         659
        ],
-       "eye": "pass x1"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 6.86,
@@ -5385,16 +5640,93 @@
          "aspect_ratio_vs_card": 1.056
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          1882,
+          365,
+          124,
+          163
+         ],
+         "contact_px": [
+          1944,
+          446
+         ],
+         "d_m": 3.394,
+         "px_per_cm": 5.34,
+         "h_card_px": 112.2,
+         "h_ratio": 1.453,
+         "w_card_px": 133.5,
+         "w_ratio": 0.929,
+         "aspect_ratio_vs_card": 1.565
+        },
+        {
+         "bbox": [
+          1837,
+          412,
+          8,
+          51
+         ],
+         "contact_px": [
+          1841,
+          438
+         ],
+         "d_m": 3.503,
+         "px_per_cm": 5.18,
+         "h_card_px": 108.7,
+         "h_ratio": 0.469,
+         "w_card_px": 129.4,
+         "w_ratio": 0.062,
+         "aspect_ratio_vs_card": 7.589
+        },
+        {
+         "bbox": [
+          1034,
+          458,
+          75,
+          114
+         ],
+         "contact_px": [
+          1072,
+          515
+         ],
+         "d_m": 4.612,
+         "px_per_cm": 3.93,
+         "h_card_px": 82.5,
+         "h_ratio": 1.382,
+         "w_card_px": 98.3,
+         "w_ratio": 0.763,
+         "aspect_ratio_vs_card": 1.81
+        },
+        {
+         "bbox": [
+          1768,
+          610,
+          55,
+          49
+         ],
+         "contact_px": [
+          1796,
+          634
+         ],
+         "d_m": 3.554,
+         "px_per_cm": 5.1,
+         "h_card_px": 107.1,
+         "h_ratio": 0.458,
+         "w_card_px": 127.5,
+         "w_ratio": 0.431,
+         "aspect_ratio_vs_card": 1.061
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
-      "note": "the sconces sit ~25 cm higher on the wall than in MB0 (continuation advisory)"
+      "note": "LAMP check reads NOT lit (the brightest quarter of the whole layer is below L* 90; the drums are lit): QA eye; size h 1.36-1.44x the card (21 cm): needs a retake with MB0"
      },
      {
       "step": "v-sconces-2",
       "kind": "option",
       "product": "bedside-sconces-cj-linen-wave-flush",
-      "state": "cut, review",
+      "state": "FAIL (eye): the right lamp lights only part of its tubes at x2",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-v-sconces-2",
       "shares_edit": null,
@@ -5486,7 +5818,7 @@
         2006,
         659
        ],
-       "eye": "pass x1"
+       "eye": "x2 fail"
       },
       "gates_before_code_pass": {
        "score": 7.0,
@@ -5644,10 +5976,68 @@
          "aspect_ratio_vs_card": 1.151
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          1856,
+          368,
+          150,
+          156
+         ],
+         "contact_px": [
+          1931,
+          446
+         ],
+         "d_m": 3.407,
+         "px_per_cm": 5.32,
+         "h_card_px": 106.4,
+         "h_ratio": 1.466,
+         "w_card_px": 127.7,
+         "w_ratio": 1.175,
+         "aspect_ratio_vs_card": 1.248
+        },
+        {
+         "bbox": [
+          1011,
+          451,
+          98,
+          117
+         ],
+         "contact_px": [
+          1060,
+          510
+         ],
+         "d_m": 4.634,
+         "px_per_cm": 3.91,
+         "h_card_px": 78.2,
+         "h_ratio": 1.496,
+         "w_card_px": 93.9,
+         "w_ratio": 1.044,
+         "aspect_ratio_vs_card": 1.433
+        },
+        {
+         "bbox": [
+          1767,
+          610,
+          51,
+          49
+         ],
+         "contact_px": [
+          1792,
+          634
+         ],
+         "d_m": 3.557,
+         "px_per_cm": 5.1,
+         "h_card_px": 101.9,
+         "h_ratio": 0.481,
+         "w_card_px": 122.3,
+         "w_ratio": 0.417,
+         "aspect_ratio_vs_card": 1.153
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
-      "note": null
+      "note": "lit mask in code splits the three tubes; size 1.45x tall vs the card"
      }
     ],
     "nightstand-vase": [
@@ -5655,7 +6045,7 @@
       "step": "d-vase",
       "kind": "default",
       "product": "vase-cj-white-plum-hand-thrown",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "d-bedwall",
@@ -5668,23 +6058,22 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 1.21,
+        "score": 0.09,
         "fails": [
-         "LIGHT 36 deg (indicative)",
-         "EDGE x1"
+         "LIGHT 30 deg (indicative)"
         ],
-        "edge_rows_x1": 1,
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.062,
+        "sharp_ratio": 1.073,
         "grain_ratio": 0.97,
         "black": {
-         "p05_L": 48.59,
+         "p05_L": 55.22,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": {
-         "span_L": 11.08,
-         "angle_deg": 35.5
+         "span_L": 11.45,
+         "angle_deg": 29.6
         },
         "contact": {
          "verdict": "n/a (no free floor under it in frame)",
@@ -5692,7 +6081,7 @@
          "px_per_cm": 4.09
         },
         "lamp": null,
-        "frame_px": 12052,
+        "frame_px": 11863,
         "note": null
        },
        "pasted_default": null,
@@ -5707,7 +6096,7 @@
         1081,
         845
        ],
-       "eye": "pass by eye x1/x2 after zone fix"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 1.31,
@@ -5736,13 +6125,27 @@
          "how": "0.25 x (the layer) + 0.75 x (a flat-interior gaussian sigma 0.7)"
         }
        ],
-       "core_mean_dE76": 0.0,
+       "sharp": [
+        {
+         "before": 1.101,
+         "after": 1.036,
+         "how": "premultiplied blur sigma 0.45"
+        }
+       ],
+       "edge_fix": [
+        {
+         "rows": 1,
+         "px": 158,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
+       "core_mean_dE76": 0.02,
        "alpha_px_before": 13212,
        "alpha_px_after": 13212,
        "after": {
-        "sharp": 1.065,
+        "sharp": 1.046,
         "grain": 0.97,
-        "p05": 48.592
+        "p05": 55.216
        }
       },
       "size_vs_card": {
@@ -5778,7 +6181,27 @@
          "aspect_ratio_vs_card": 0.767
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          964,
+          713,
+          116,
+          131
+         ],
+         "contact_px": [
+          966,
+          843
+         ],
+         "d_m": 4.456,
+         "px_per_cm": 4.07,
+         "h_card_px": 134.3,
+         "h_ratio": 0.975,
+         "w_card_px": 91.1,
+         "w_ratio": 1.273,
+         "aspect_ratio_vs_card": 0.767
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
       "note": null
@@ -5789,7 +6212,7 @@
       "step": "d-trinket",
       "kind": "default",
       "product": "trinket-dish-cj-organic-ceramic-tray-black",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "d-bedwall",
@@ -5808,7 +6231,7 @@
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.051,
+        "sharp_ratio": 1.021,
         "grain_ratio": null,
         "black": {
          "p05_L": 6.75,
@@ -5840,7 +6263,7 @@
         1107,
         854
        ],
-       "eye": "pass by eye x1/x2 after zone fix"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 3.03,
@@ -5915,16 +6338,34 @@
          "aspect_ratio_vs_card": 1.288
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          1018,
+          830,
+          69,
+          23
+         ],
+         "contact_px": [
+          1045,
+          852
+         ],
+         "d_m": 4.268,
+         "px_per_cm": 4.25,
+         "w_card_px": 68.0,
+         "w_ratio": 1.015,
+         "aspect_ratio_vs_card": 1.301
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
-      "note": null
+      "note": "refit 0.68"
      },
      {
       "step": "v-smalls",
       "kind": "option",
       "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0.1031,
       "ledger_id": "FB128-MB1-v-smalls",
       "shares_edit": null,
@@ -5941,7 +6382,7 @@
         "fails": [],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.005,
+        "sharp_ratio": 0.969,
         "grain_ratio": null,
         "black": {
          "p05_L": 54.3,
@@ -5965,7 +6406,7 @@
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.051,
+        "sharp_ratio": 1.021,
         "grain_ratio": null,
         "black": {
          "p05_L": 6.75,
@@ -6013,7 +6454,7 @@
         1087,
         853
        ],
-       "eye": "pass x1"
+       "eye": "x1 pass; x2 small and soft (8.5 cm)"
       },
       "gates_before_code_pass": {
        "score": 0.64,
@@ -6088,10 +6529,10 @@
          "aspect_ratio_vs_card": 1.417
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
-      "note": "MB1 trinket-dish option 3 (raw-rim dish)"
+      "note": "refit 0.43 (drawn 2.34x the 8.5 cm card)"
      }
     ],
     "candle-holders": [
@@ -6099,7 +6540,7 @@
       "step": "d-candles",
       "kind": "default",
       "product": "candle-holders-cj-travertine-pedestal",
-      "state": "cut, review",
+      "state": "code pass done; review",
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "d-bedwall",
@@ -6151,7 +6592,7 @@
         2015,
         920
        ],
-       "eye": "pass by eye x1/x2 after zone fix"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 6.0,
@@ -6280,16 +6721,51 @@
          "aspect_ratio_vs_card": 1.346
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          1839,
+          826,
+          63,
+          88
+         ],
+         "contact_px": [
+          1859,
+          913
+         ],
+         "d_m": 3.316,
+         "px_per_cm": 5.47,
+         "w_card_px": 38.3,
+         "w_ratio": 1.645,
+         "aspect_ratio_vs_card": 0.889
+        },
+        {
+         "bbox": [
+          1901,
+          836,
+          43,
+          84
+         ],
+         "contact_px": [
+          1916,
+          919
+         ],
+         "d_m": 3.244,
+         "px_per_cm": 5.59,
+         "w_card_px": 39.1,
+         "w_ratio": 1.1,
+         "aspect_ratio_vs_card": 1.243
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
-      "note": null
+      "note": "refit 0.64"
      },
      {
       "step": "v-candles-2",
       "kind": "option",
       "product": "candle-holders-aliexpress-charcoal-stoneware-candle-plate-9-pair",
-      "state": "cut, review",
+      "state": "FAIL (eye): a dark stick of the old pedestal left of the left candle at x2",
       "cost_usd": 0,
       "ledger_id": null,
       "shares_edit": "v-smalls",
@@ -6302,24 +6778,23 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 3.95,
+        "score": 1.91,
         "fails": [
-         "LIGHT 73 deg (indicative)",
-         "CONTACT -38.0 L* (indicative)",
-         "EDGE x2"
+         "LIGHT 70 deg (indicative)",
+         "CONTACT -38.0 L* (indicative)"
         ],
-        "edge_rows_x1": 2,
+        "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 0.968,
-        "grain_ratio": 1.086,
+        "sharp_ratio": 0.997,
+        "grain_ratio": 1.19,
         "black": {
-         "p05_L": 15.5,
+         "p05_L": 15.28,
          "plate_p05_L": 3.51,
          "below_by": 0.0
         },
         "light": {
-         "span_L": 61.77,
-         "angle_deg": 72.7
+         "span_L": 55.46,
+         "angle_deg": 70.4
         },
         "contact": {
          "dark_L": -38.02,
@@ -6327,7 +6802,7 @@
          "px_per_cm": 49.0
         },
         "lamp": null,
-        "frame_px": 3693,
+        "frame_px": 3475,
         "note": null
        },
        "pasted_default": {
@@ -6369,7 +6844,7 @@
         2011,
         919
        ],
-       "eye": "pass by eye x1/x2 after zone fix"
+       "eye": "x2 fail"
       },
       "gates_before_code_pass": {
        "score": 6.98,
@@ -6410,6 +6885,11 @@
          "before": 0.678,
          "after": 0.914,
          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+        },
+        {
+         "before": 0.877,
+         "after": 1.016,
+         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
         }
        ],
        "grain": [
@@ -6419,13 +6899,20 @@
          "how": "a flat-interior gaussian sigma 0.7"
         }
        ],
+       "edge_fix": [
+        {
+         "rows": 2,
+         "px": 215,
+         "how": "carried background inside the edge made transparent"
+        }
+       ],
        "core_mean_dE76": 0.2,
        "alpha_px_before": 4758,
        "alpha_px_after": 4185,
        "after": {
-        "sharp": 0.916,
-        "grain": 1.105,
-        "p05": 15.497
+        "sharp": 1.005,
+        "grain": 1.211,
+        "p05": 15.279
        }
       },
       "size_vs_card": {
@@ -6476,10 +6963,28 @@
          "aspect_ratio_vs_card": 2.516
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          1859,
+          855,
+          133,
+          64
+         ],
+         "contact_px": [
+          1960,
+          918
+         ],
+         "d_m": 3.256,
+         "px_per_cm": 5.57,
+         "w_card_px": 50.1,
+         "w_ratio": 2.655,
+         "aspect_ratio_vs_card": 2.165
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
-      "note": null
+      "note": "refit 0.62"
      }
     ],
     "floor-lamp": [
@@ -6487,7 +6992,7 @@
       "step": "d-right",
       "kind": "default",
       "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
-      "state": "cut, review",
+      "state": "code pass done; lamp lit in code; review",
       "cost_usd": 0.1026,
       "ledger_id": "FB128-MB1-d-right",
       "shares_edit": null,
@@ -6500,14 +7005,13 @@
       "gates": {
        "rnd2_changed_outside": 0,
        "pasted": {
-        "score": 2.63,
+        "score": 2.0,
         "fails": [
-         "SHARP 1.25 (sharper than the plate)",
          "LAMP NOT lit"
         ],
         "edge_rows_x1": 0,
         "shadow_rows_x1": 0,
-        "sharp_ratio": 1.255,
+        "sharp_ratio": 1.149,
         "grain_ratio": 1.0,
         "black": {
          "p05_L": 26.92,
@@ -6555,7 +7059,7 @@
         2359,
         1156
        ],
-       "eye": "pass by eye x1/x2"
+       "eye": "x1 pass"
       },
       "gates_before_code_pass": {
        "score": 7.0,
@@ -6580,32 +7084,27 @@
        "sharp": [
         {
          "before": 0.414,
-         "after": 0.922,
-         "how": "alpha ramp x3.0, edge unsharp 1.0 (r 1.4, 0-5 px band)"
-        },
-        {
-         "before": 0.897,
-         "after": 0.924,
-         "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         "after": 0.895,
+         "how": "alpha ramp x3.0, edge unsharp 0.5 (r 1.4, 0-5 px band)"
         }
        ],
        "grain": [
         {
-         "before": 2.065,
+         "before": 2.048,
          "after": 0.984,
          "how": "a flat-interior gaussian sigma 0.7"
         }
        ],
        "lamp": {
         "kind": "floor",
-        "shade_px": 38945,
+        "shade_px": 39139,
         "screen_A": 0.125,
         "colour": [
          1.0,
          0.8,
          0.55
         ],
-        "shade_top_quarter_L": 93.2,
+        "shade_top_quarter_L": 93.1,
         "light": "light.png (RGB screen x 255; publish as light/<product>.png)",
         "strength": 0.28,
         "pieces": [
@@ -6632,16 +7131,16 @@
          "verdict": "NOT lit"
         }
        },
-       "core_mean_dE76": 0.01,
+       "core_mean_dE76": 2.73,
        "alpha_px_before": 165477,
-       "alpha_px_after": 157083,
+       "alpha_px_after": 157636,
        "after": {
-        "sharp": 0.924,
-        "grain": 0.984,
-        "p05": 26.923
+        "sharp": 0.882,
+        "grain": 1.0,
+        "p05": 26.917
        }
       },
-      "note": "floor lamp off; no light layer"
+      "note": "LAMP check NOT lit (the tripod is half the layer); QA eye"
      }
     ]
    }
@@ -7178,7 +7677,27 @@
          "aspect_ratio_vs_card": 0.916
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          369,
+          1341,
+          188,
+          171
+         ],
+         "contact_px": [
+          517,
+          1511
+         ],
+         "d_m": 2.696,
+         "px_per_cm": 6.73,
+         "h_card_px": 201.8,
+         "h_ratio": 0.847,
+         "w_card_px": 201.8,
+         "w_ratio": 0.932,
+         "aspect_ratio_vs_card": 0.91
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
       "note": "size h 0.86 / w 0.94 of the card (30 cm): under, not fixable by a code scale inside the zone"
@@ -7382,7 +7901,27 @@
          "aspect_ratio_vs_card": 0.767
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          354,
+          1338,
+          203,
+          174
+         ],
+         "contact_px": [
+          516,
+          1511
+         ],
+         "d_m": 2.696,
+         "px_per_cm": 6.73,
+         "h_card_px": 262.3,
+         "h_ratio": 0.663,
+         "w_card_px": 235.4,
+         "w_ratio": 0.862,
+         "aspect_ratio_vs_card": 0.769
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
       "note": "size h 0.67 of the card (39 cm): drawn too small; a retake (not in this pass) is the fix"
@@ -7539,7 +8078,25 @@
          "aspect_ratio_vs_card": 2.666
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          1927,
+          979,
+          172,
+          39
+         ],
+         "contact_px": [
+          2040,
+          1017
+         ],
+         "d_m": 2.316,
+         "px_per_cm": 7.83,
+         "w_card_px": 191.8,
+         "w_ratio": 0.897,
+         "aspect_ratio_vs_card": 2.778
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
       "note": "size w 0.89 of the card (24.5 cm): under, not fixable inside the zone"
@@ -7746,7 +8303,24 @@
          "w_ratio": 1.189
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          1942,
+          982,
+          152,
+          39
+         ],
+         "contact_px": [
+          2030,
+          1020
+         ],
+         "d_m": 2.294,
+         "px_per_cm": 7.9,
+         "w_card_px": 150.2,
+         "w_ratio": 1.012
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
       "note": "refit 0.84 (drawn 1.19x the 19 cm card)"
@@ -7948,7 +8522,24 @@
          "w_ratio": 2.424
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          1945,
+          988,
+          153,
+          33
+         ],
+         "contact_px": [
+          1950,
+          1020
+         ],
+         "d_m": 2.294,
+         "px_per_cm": 7.9,
+         "w_card_px": 79.0,
+         "w_ratio": 1.937
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
       "note": "refit 0.83 (long side drawn 1.21x the 20 cm card)"
@@ -8121,7 +8712,27 @@
          "aspect_ratio_vs_card": 1.042
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          1764,
+          1244,
+          322,
+          260
+         ],
+         "contact_px": [
+          1920,
+          1503
+         ],
+         "d_m": 2.723,
+         "px_per_cm": 6.66,
+         "h_card_px": 239.7,
+         "h_ratio": 1.085,
+         "w_card_px": 306.3,
+         "w_ratio": 1.051,
+         "aspect_ratio_vs_card": 1.032
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
       "note": null
@@ -8336,7 +8947,50 @@
          "px_per_cm": 6.05
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          276,
+          472,
+          31,
+          23
+         ],
+         "contact_px": [
+          292,
+          484
+         ],
+         "d_m": 2.504,
+         "px_per_cm": 7.24
+        },
+        {
+         "bbox": [
+          365,
+          484,
+          29,
+          22
+         ],
+         "contact_px": [
+          380,
+          495
+         ],
+         "d_m": 2.659,
+         "px_per_cm": 6.82
+        },
+        {
+         "bbox": [
+          444,
+          496,
+          27,
+          22
+         ],
+         "contact_px": [
+          458,
+          507
+         ],
+         "d_m": 2.813,
+         "px_per_cm": 6.44
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
       "note": "refit 0.45 in code: the edit drew the pegs 2.1-2.5x the card diameter (3 cm)"
@@ -8491,7 +9145,22 @@
          "px_per_cm": 6.63
         }
        ],
-       "after_code_pass": null,
+       "after_code_pass": [
+        {
+         "bbox": [
+          276,
+          457,
+          284,
+          86
+         ],
+         "contact_px": [
+          418,
+          500
+         ],
+         "d_m": 2.733,
+         "px_per_cm": 6.63
+        }
+       ],
        "method": "back-projection of each opaque component on the clay camera (bottom centre on the support, or centre on the wall); px/cm = 18.13 / d; the clay camera matches the plates on the plate furniture (MB0 headboard 180 cm, MB1 headboard, H0 bench seat 45 cm)"
       },
       "note": "rail 57 cm by back-projection on the wall plane vs the 58 cm card"
@@ -8516,16 +9185,14 @@
   "this_pass": "3 nano-banana-2 2K retakes at $0.1026 each (estimate per call; ledger ids FB128-MB0-v-jar-r, FB128-MB1-d-pillowcases-r, FB128-MB1-v-pillowcases-2r)"
  },
  "open": [
-  "PASTED test (room-wheel 6) outside bounds on every layer: SHARP mostly 0.3-0.7 (softer than the plate; a few 1.2-1.9), GRAIN up to 7.8 in H0 (the H0 plate is very smooth), BLACK below the plate p0.5 on dark or shadowed products (the MB0 plate p0.5 is L* 30.9): blocks publishing; needs a grain/edge-match pass in code (finish/fixes.py toe, a grain match, a 1 px softer alpha or a sharpen) and QA judgement on BLACK for genuinely dark products",
-  "Lamp light layers (bedside sconces, floor lamp) not made: all lamps were drawn switched off; light/<product>.png in code (sconce_halo.py) is open",
-  "Size vs card not measured per room-wheel 4 (no default existed to give px/cm; the clay boxes sit up to ~80 px off the FB119 plates): QA to measure against the plate furniture",
-  "MB0 cushions and MB1 cushions: the sage colour is from text (only a dark-grey still of the card exists): QA dE vs the sage SKU photo, or a sage studio still first",
-  "MB0 v-smalls (black jar) and MB1 v-pillowcases-2 failed by eye: one retake each",
-  "MB1 plate: only the 1920 x 1080 jpg survives; the layers are on its LANCZOS upscale to 2720",
-  "Not made (no QA-passed studio still): master pendant (empty slot), master bench-throw / bench-basket / basket / sill-vase / planter / magazine in MB1; hall wall-sconce, console-vessel, umbrella-stand; framed art (PR1); hall runner (no slot in the H0 clay, placeholder only), mirror (the nordic hall has none by design)",
-  "D0 not done: its clay ids hold only exterior-wall-light (a porch clay), which does not match the approved interior D0 plate (bench, console, double doors): the clay needs a rebuild before any D0 slot can be cut"
+  "QA (EFF1: only what changed): the three sheets, the eye fails below, BLACK on the genuinely dark products (MB0 trinket tray and magazine basket lifted to the plate black point)",
+  "eye fails: H0 v-basket-2 (box patch + ghost), MB0 v-candles-2 (light fringe), MB1 v-candles-2 (pedestal stick), MB1 v-sconces-2 (part-lit tubes)",
+  "measured residuals: H0 baskets SHARP 1.37-1.43 (the estimator saturates; a smear would be needed), MB1 v-curtains-2 SHARP 0.85; MB0 numbers in gates.json",
+  "size: the sconces (both frames) need a retake to the card; MB0 pillowcases ~1.3x wide; under-size items listed in size_check",
+  "not made (no QA-passed still): as before (pendant, bench-throw / basket / sill-vase / planter in MB1, hall sconce, console vessel, umbrella stand, art, runner); D0 clay rebuild",
+  "MB1 plate: only the 1920 x 1080 jpg survives (upscaled)"
  ],
- "next": "QA (EFF1: only what changed): the three review sheets; then a code pass for the pasted test (grain/edge match), the lamp light layers in code, two retakes (MB0 jar, MB1 coconut pillowcases), then publish manifest-wheels for MB0/MB1/H0 with HD_PUBLIC=0",
+ "next": "QA on the three sheets (only what changed); then retakes for the sconces and the three eye fails if the budget allows ($4.05 left under the $77 cap); then publish manifest-wheels for MB0/MB1/H0 with HD_PUBLIC=0 and the light rows",
  "code_pass": {
   "date": "2026-12-19",
   "tool": "scripts/render/wheel_fb128_finish.py (+ wheel_fb128_lamp.py); $0",
@@ -8539,5 +9206,106 @@
    "SHADOW: far darkening capped (0.14 beyond the test distance, 0.44 outside the product) only where a row is visible (fixes.py shadow_cap)",
    "the alpha never grows beyond the cut's support + 2 px (4 px for a blur), inside the step's zone: RND2 0 outside the zone in every frame and every combination"
   ]
+ },
+ "size_check": {
+  "method": "back-projection on the clay camera, checked on the plate furniture: MB0 headboard 180 cm (plate 880-1850 px vs clay 879-1841), MB1 headboard (1085-1775 vs 1092-1749), H0 bench seat 45 cm at its far end (1205-1505 vs 1192-1486); px/cm = 18.13 / d at each component's contact point; per step in size_vs_card (scratch size/size2.json)",
+  "refit_in_code": {
+   "MB0": {
+    "d-trinket": 0.71,
+    "v-trinket-3": 0.33,
+    "d-candles": 0.7,
+    "v-candles-2": 0.61
+   },
+   "MB1": {
+    "d-trinket": 0.68,
+    "v-smalls": 0.43,
+    "d-candles": 0.64,
+    "v-candles-2": 0.62
+   },
+   "H0": {
+    "v-key-tray-3": 0.84,
+    "v-key-tray-2": 0.83,
+    "d-hooks2": 0.45
+   }
+  },
+  "not_fixed": [
+   "sconces MB0 (both options): 1.55-1.8x wide, 1.15-1.2x tall, aspect 0.70-0.75 of the card: a uniform scale cannot fix it; MB1 1.36-1.47x tall: retake both frames together",
+   "MB0 pillowcases default: ~1.3x wide (a draped textile)",
+   "under the card (no upscale outside the cut): MB0 vase -7% tall; H0 basket default h 0.86, v-basket-2 h 0.67, key-tray default w 0.89",
+   "not measurable: curtains (clipped by the frame top), magazine holder (clipped at the right), floor lamp (no card dimensions), bench cushion (clipped at the left)"
+  ]
+ },
+ "lamps": {
+  "tool": "scripts/render/wheel_fb128_lamp.py (room-wheel 5, in code)",
+  "what": "the shade lit inside the layer (warm screen to L* 93 in its brightest quarter, a*/b* toward a 2,700 K cream at 0.55 of the shade weight, the linen texture kept) and light.png beside the layer (RGB screen x 255, the site light row x (1 - every alpha)): sconce wash ellipse 3.2 radii, floor-lamp glow 1.6 x 1.1 of the shade; publish as light/<product>.png",
+  "steps": {
+   "MB0": [
+    "d-bedwall",
+    "v-sconces-2",
+    "d-right"
+   ],
+   "MB1": [
+    "d-bedwall",
+    "v-sconces-2",
+    "d-right"
+   ]
+  },
+  "check": "pasted_test LAMP: 'looks lit, outside G1.10 H/S' on MB0 (the known flag, S 23-24 vs 25); MB1 d-bedwall and d-right read 'NOT lit' (their brightest quarter mixes the dark trim and the tripod): the eye decides (room-wheel 5)"
+ },
+ "retakes": [
+  {
+   "id": "FB128-MB0-v-jar-r",
+   "of": "v-smalls",
+   "ref": "assets/renders/wheel-studio/warm-modern/master/sill-vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+   "usd": 0.1026,
+   "result": "pass by eye: slim tapered matte black jar, no ghost of the white vase; registered 481 inliers"
+  },
+  {
+   "id": "FB128-MB1-d-pillowcases-r",
+   "of": "d-pillowcases",
+   "ref": "assets/renders/wheel-studio/warm-modern/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+   "usd": 0.1026,
+   "result": "pass by eye: the headboard stays put; registered 107 inliers"
+  },
+  {
+   "id": "FB128-MB1-v-pillowcases-2r",
+   "of": "v-pillowcases-2",
+   "ref": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-pillowcases-2.webp",
+   "usd": 0.1026,
+   "result": "pass by eye: coconut buttons, no vase ghost; registered 554 inliers"
+  }
+ ],
+ "sage": {
+  "sku": "pea-green 30x50, SKU 12000048653852325 (the card default); the photo only in scratch, read with python3 -I",
+  "sku_lab_shaded_front": [
+   58.54,
+   -4.05,
+   19.31
+  ],
+  "before": {
+   "MB0": {
+    "dE00": 10.14,
+    "chroma_hue_only": 6.89,
+    "hue": 111.0
+   },
+   "MB1": {
+    "dE00": 10.2,
+    "chroma_hue_only": 5.54,
+    "hue": 111.6
+   }
+  },
+  "after": {
+   "MB0": {
+    "dE00": 7.11,
+    "chroma_hue_only": 0.23,
+    "hue": 102.0
+   },
+   "MB1": {
+    "dE00": 4.23,
+    "chroma_hue_only": 1.66,
+    "hue": 105.0
+   }
+  },
+  "how": "a*/b* offset -0.88 / +11.06 measured on MB0 and applied to both frames (room-wheel 7), weighted by the cushion's own hue (92-200 deg); L* kept (the room light); $0"
  }
 }

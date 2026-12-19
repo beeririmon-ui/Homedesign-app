@@ -32,7 +32,7 @@ sys.path.insert(0, os.path.join(W.REPO, 'assets/renders/tools/finish'))
 import finish as F  # noqa: E402
 import pasted_test as PT  # noqa: E402
 
-BAND_SHARP = (0.90, 1.10)
+BAND_SHARP = [0.90, 1.10]   # per step (cfg 'band_sharp'): the full-stack test samples its own points; a narrower band leaves margin
 BAND_GRAIN = (0.88, 1.15)
 MAX_BLUR = [3.0]   # per step (cfg 'max_blur'): a softer cap where the eye prefers a crisp product to the SHARP bound
 
@@ -424,6 +424,7 @@ def finish_step(c, sid):
         shutil.copy(os.path.join(d, 'layer.png'), os.path.join(d, 'layer.cut.png'))
         shutil.copy(os.path.join(d, 'shadow.png'), os.path.join(d, 'shadow.cut.png'))
     MAX_BLUR[0] = float(st.get('max_blur', 3.0))
+    BAND_SHARP[:] = st.get('band_sharp', [0.90, 1.10])
     lp, cp = os.path.join(d, 'layer.png'), os.path.join(d, 'layer.cut.png')
     if not os.path.exists(cp):
         shutil.copy(lp, cp)
@@ -447,7 +448,15 @@ def finish_step(c, sid):
         bad = cv2.morphologyEx(bad, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
         bad = cv2.dilate(bad, np.ones((3, 3), np.uint8)) > 0
         L0 = L0.copy()
-        L0[..., 3] = np.where(bad, 0, L0[..., 3])
+        if J.get('mode') == 'inpaint':  # the strip filled from round it (the product above, the surface below): no torn edge
+            ctx0 = context(c, sid)
+            a_ = L0[..., 3:4] / 255.0
+            comp = np.clip(L0[..., :3] * a_ + ctx0['below'] * (1 - a_) + 0.5, 0, 255).astype(np.uint8)
+            fill = cv2.inpaint(np.ascontiguousarray(comp), bad.astype(np.uint8), 7, cv2.INPAINT_TELEA).astype(np.float32)
+            L0[..., :3] = np.where(bad[..., None], fill, L0[..., :3])
+            L0[..., 3] = np.where(bad, np.maximum(L0[..., 3], 0), L0[..., 3])
+        else:
+            L0[..., 3] = np.where(bad, 0, L0[..., 3])
         J = dict(J, px=int(bad.sum()))
         st = dict(st, _drop_dark=J)
     if st.get('keep_hue'):             # the product's own silhouette by its hue: drops the old neighbours a retake below it replaced
@@ -513,6 +522,7 @@ def finish_step(c, sid):
     out, S = edge_shadow_fix(ctx, out, S, rec)
     if rec.get('edge_fix'):            # the choke can soften the edge: one more sharp pass, then the edge test again
         Lr, _ = fix_sharp(ctx, out.astype(np.float32), S, allow, rec, allow_blur)
+        Lr, _ = fix_grain(ctx, Lr, S, rec)
         out = np.dstack([np.clip(Lr[..., :3] + 0.5, 0, 255), np.clip(Lr[..., 3] + 0.5, 0, 255)]).astype(np.uint8)
         e1 = rec.pop('edge_fix')
         out, S = edge_shadow_fix(ctx, out, S, rec)
@@ -523,6 +533,31 @@ def finish_step(c, sid):
     if st.get('lamp'):
         import wheel_fb128_lamp as LAMP  # noqa: E402
         rec['lamp'] = LAMP.light(c, sid, out, S, st['lamp'])
+        # the lit shade is flatter: its grain and edge measured again and brought back into the bands
+        Ll = cv2.cvtColor(cv2.imread(lp, cv2.IMREAD_UNCHANGED), cv2.COLOR_BGRA2RGBA).astype(np.float32)
+        Ll, _ = fix_grain(ctx, Ll, S, rec)
+        Ll, m = fix_sharp(ctx, Ll, S, allow, rec, allow_blur)
+        out = np.dstack([np.clip(Ll[..., :3] + 0.5, 0, 255), np.clip(Ll[..., 3] + 0.5, 0, 255)]).astype(np.uint8)
+        e0 = rec.pop('edge_fix', None)
+        out, S = edge_shadow_fix(ctx, out, S, rec)       # the lit shade against the wall: the carried edge once more
+        if rec.get('edge_fix'):
+            rec['edge_fix_after_lamp'] = rec.pop('edge_fix')
+        if e0:
+            rec['edge_fix'] = e0
+        cv2.imwrite(sp, S)
+        cv2.imwrite(lp, cv2.cvtColor(out, cv2.COLOR_RGBA2BGRA))
+    # the last settle: the edge choke and the lamp can move BLACK and GRAIN again
+    m = measure(ctx, out.astype(np.float32), S)
+    if (m.get('p05') is not None and m['p05'] < ctx['bp'] - 1.5) or not inband(m.get('grain'), BAND_GRAIN):
+        Lr = out.astype(np.float32)
+        if m.get('p05') is not None and m['p05'] < ctx['bp'] - 1.5:
+            b = ctx['bp'] - 0.8
+            Lr, n = toe(Lr, b, b + 20.0)
+            rec['black_toe_final'] = n
+        Lr, m = fix_grain(ctx, Lr, S, rec)
+        out = np.dstack([np.clip(Lr[..., :3] + 0.5, 0, 255), np.clip(Lr[..., 3] + 0.5, 0, 255)]).astype(np.uint8)
+        cv2.imwrite(lp, cv2.cvtColor(out, cv2.COLOR_RGBA2BGRA))
+        m = measure(ctx, out.astype(np.float32), S)
     # colour drift of the product core (the fix is a finish, not a recolour)
     core = (cv2.distanceTransform((L0[..., 3] >= 250).astype(np.uint8), cv2.DIST_L2, 5) > 3)
     if core.any():
