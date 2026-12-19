@@ -17,7 +17,7 @@ import { Wordmark } from '../design/Wordmark';
  */
 const TOUR = typeof __TOUR__ !== 'undefined' && __TOUR__;
 /** MOCK33 (FB97.5): the pages whose bag opens the cart drawer (the tour, a product's page) */
-const DRAWER = new Set<string>(['tour', 'product']);
+const DRAWER = new Set<string>(['tour', 'product', 'shop']);
 
 export function Layout({ route, children }: { route: Route; children: ComponentChildren }) {
   const first = useRef(true);
@@ -56,6 +56,12 @@ export function Layout({ route, children }: { route: Route; children: ComponentC
                 סלון
               </a>
             )}
+            {/* MOCK37 (FB123): the shop's page, every product in our own studio picture */}
+            {TOUR ? (
+              <a href="/shop/" class="nav-shop" aria-current={route.name === 'shop' ? 'page' : undefined}>
+                חנות
+              </a>
+            ) : null}
             {/* MOCK13 (FB34): the share build's shop is closed: no cart */}
             {SHARE ? null : (
               <a

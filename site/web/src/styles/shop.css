@@ -769,3 +769,51 @@
   padding-inline-start: 18px;
   font: var(--t-detail) var(--f-body);
 }
+
+/* ================= MOCK37 (FB123): the shop's page — every product in its studio still, by room ================= */
+.shop-rooms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-5);
+}
+.shop-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--s-4);
+}
+.shop-tile {
+  display: grid;
+  gap: var(--s-2);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+  font: inherit;
+}
+.shop-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: var(--paper-2);
+  background-repeat: no-repeat;
+  border-radius: 2px;
+}
+.shop-tile:hover .shop-thumb,
+.shop-tile:focus-visible .shop-thumb {
+  outline: 2px solid var(--rule-control);
+  outline-offset: 2px;
+}
+.shop-name {
+  font: 500 var(--t-credit) var(--f-display);
+  line-height: 1.35;
+}
+.shop-price {
+  color: var(--ink);
+}

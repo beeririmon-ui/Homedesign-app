@@ -1246,6 +1246,12 @@ if (!process.env.HD_WHEEL_STUDIO && studioAll.length) {
   if (stale.length) fail(`tools/studio-exclude.json names no still of ${relative(REPO, STUDIO_MANIFEST)}: ${stale.join(', ')}`);
 }
 const studioRows = studioAll.filter((r) => !excluded.has(stillKey(r)));
+/** MOCK37 (FB123): the FB101/FB119 stills QA passed (tools/make-stills.ts --rows, qa/qa-fb122-stills-2026-12-18.json):
+ *  they only fill a wheel option that has no studio picture of the rounds above (never replace one), and an excluded
+ *  still stays out */
+const STILLS_ROWS = join(GENERATED, 'stills.rows.json');
+const stillRows: StudioRow[] =
+  !process.env.HD_WHEEL_STUDIO && !process.env.HD_TOUR_GENERATED && existsSync(STILLS_ROWS) ? read<{ rows: StudioRow[] }>(STILLS_ROWS).rows.filter((r) => !excluded.has(stillKey(r))) : [];
 const studioFile = (r: StudioRow) => (isAbsolute(r.webp) ? r.webp : repoPath(r.webp));
 /** MOCK12: every picture a product of this frame is shown by outside the room (the strip, the wheel, the card): one for
  *  a product that does not change, one an option for a wheel */
@@ -1371,7 +1377,19 @@ const studioFor = (s: Shown): StudioRow | null => {
   const rank = (r: StudioRow) => (r.room === GROUP ? 2 : 0) + (baseSku(r.products[0]!.sku) === opt!.sku ? 1 : 0);
   return same.reduce((a, r) => (rank(r) >= rank(a) ? r : a));
 };
-const studioOf = new Map(shownList.map((s) => [s.key, studioFor(s)]));
+/** MOCK37: an option's still among the FB101/FB119 ones, strict: the very variant, else the same item in the same colour
+ *  (a still that names its option); never the card's still in another colour (studioFor's one-card rule is not used) */
+const stillFor = (s: Shown): StudioRow | null => {
+  if (!stillRows.length) return null;
+  const ms = c.slots[s.slot]!.of ?? s.slot;
+  const exact = stillRows.filter((r) => r.variant === s.product);
+  if (exact.length) return exact.find((r) => r.room === GROUP && r.slot === ms) ?? exact[exact.length - 1]!;
+  if (!s.card) return null;
+  const opt = itemOf(s.card, s.product);
+  const same = opt ? stillRows.filter((r) => Object.keys(r.products[0]?.option ?? {}).length > 0 && sameItem(s.card!, opt, r)) : [];
+  return same.find((r) => r.room === GROUP) ?? same[0] ?? null;
+};
+const studioOf = new Map(shownList.map((s) => [s.key, studioFor(s) ?? stillFor(s)]));
 for (const r of studioOf.values()) if (r && !existsSync(studioFile(r))) fail(`the studio picture ${r.webp} is missing`);
 const STUDIO = 512;
 /** MOCK20: the width of the room's picture outside the tour */

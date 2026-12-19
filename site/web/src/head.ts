@@ -80,6 +80,9 @@ export function headFor(route: Route): Head {
   if (typeof __TOUR__ !== 'undefined' && __TOUR__ && route.name === 'tour')
     return { title: `סיור בבית · ${SITE}`, description: '', canonical, jsonLd: [], noindex: true };
   // FB45 (FB43): a tour room's "coming soon" product, behind the same flag, never indexed
+  // MOCK37: the shop's page, behind the same flag, never indexed
+  if (typeof __TOUR__ !== 'undefined' && __TOUR__ && route.name === 'shop')
+    return { title: `חנות · ${SITE}`, description: '', canonical, jsonLd: [], noindex: true };
   if (typeof __TOUR__ !== 'undefined' && __TOUR__ && route.name === 'soon')
     return { title: `בקרוב · ${SITE}`, description: '', canonical, jsonLd: [], noindex: true };
   switch (route.name) {

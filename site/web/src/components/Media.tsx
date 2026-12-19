@@ -7,10 +7,19 @@ import inRoomJson from '@generated/shop-in-room.json';
 import { optionLabelHe, optionsOf } from '../variants';
 import type { GalleryImage } from './ProductGallery';
 import studioByProduct from '@generated/studio-by-product.json';
+import studioByVariant from '@generated/studio-by-variant.json';
 
 /** MOCK13 (FB32): the preview's product page shows the product's studio picture (tools/make-styles.ts), never the
  *  room's crop of it (the site's page keeps FR-I's render); `{}` outside an artifact build (web/vite.config.ts) */
 const STUDIO = studioByProduct as unknown as Record<string, { src: string; sprite: number[]; sheet: number[] }>;
+/** MOCK37 (FB123): the studio still of a colour (tools/make-stills.ts, QA passed), shown when that SKU is chosen */
+type VariantStill = { v: Record<string, string>; src: string; sprite: number[]; sheet: number[] };
+const STUDIO_V = studioByVariant as unknown as Record<string, VariantStill[]>;
+/** the still of the SKU with these values (every axis the still names, the size aside), or null */
+export function variantStill(id: string, values: Record<string, string> | undefined): VariantStill | null {
+  if (!__ARTIFACT__ || !values) return null;
+  return STUDIO_V[id]?.find((x) => Object.entries(x.v).every(([k, v]) => values[k] === v)) ?? null;
+}
 
 /** MOCK33 (FB97.2): where the product sits in the tour (tools/make-shop-extra.ts): a frame's zoom plate and its box */
 type InRoom = { src: string; w: number; h: number; rect: number[]; box: number[]; frame: string };
@@ -108,7 +117,13 @@ export function galleryImages(p: PublicProduct, variantId?: string): GalleryImag
   const optImg = chosen && o && !chosen.in_room ? optionPhoto(p.id, o.skus.indexOf(chosen)) : null;
   const sup = optImg ?? supplierImage(p.id);
   const roomLabel = roomSku ? optionLabelHe(p, roomSku.values) : '';
-  const st = __ARTIFACT__ ? STUDIO[p.id] : undefined;
+  // MOCK37: the chosen colour's own still first (QA passed), else the product's
+  const st = (chosen ? variantStill(p.id, chosen.values) : null) ?? (__ARTIFACT__ ? STUDIO[p.id] : undefined);
+  // MOCK33 (FB97.2, "דף מוצר שנראה מכבד"): the product in its room, a crop of the tour's frame round it (the default
+  // room at 2720: its own pixels, no layer cut out of it)
+  const crop = roomCrop(p.id);
+  // MOCK37: a still of the FB101/FB119 rooms whose room is not in the tour yet (no layer is made up): "בקרוב בחדר"
+  const soonInRoom = !!st && st.src.startsWith('tour/stills/') && !crop;
   if (st)
     out.push({
       kind: 'studio',
@@ -116,13 +131,10 @@ export function galleryImages(p: PublicProduct, variantId?: string): GalleryImag
       alt: `צילום סטודיו: ${p.name_he}`,
       width: st.sprite[2]!,
       height: st.sprite[3]!,
-      label: 'צילום סטודיו',
-      caption: 'המוצר כפי שהוא נמכר.',
+      label: soonInRoom ? 'צילום סטודיו · בקרוב בחדר' : 'צילום סטודיו',
+      caption: soonInRoom ? 'המוצר כפי שהוא נמכר. בקרוב גם בחדר שלו בסיור.' : 'המוצר כפי שהוא נמכר.',
       sprite: { at: st.sprite, sheet: st.sheet },
     });
-  // MOCK33 (FB97.2, "דף מוצר שנראה מכבד"): the product in its room, a crop of the tour's frame round it (the default
-  // room at 2720: its own pixels, no layer cut out of it)
-  const crop = roomCrop(p.id);
   if (crop)
     out.push({
       kind: 'room',

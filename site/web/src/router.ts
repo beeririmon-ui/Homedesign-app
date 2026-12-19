@@ -150,6 +150,8 @@ export type Route =
   | { name: 'product'; id: string; v?: string }
   /** FB45 (FB43): a product of a tour's room that is "coming soon" (a placeholder: no price, no cart), behind HD_PUBLIC=0 */
   | { name: 'soon'; room: string; slot: string; pos: number }
+  /** MOCK37 (FB123): the shop's page of every product with a picture of our own, behind HD_PUBLIC=0 */
+  | { name: 'shop' }
   | { name: 'cart' }
   | { name: 'checkout'; failed: boolean }
   | { name: 'order'; id: string }
@@ -181,6 +183,7 @@ export function match(full: string): Route {
     return v && /^[A-Za-z0-9._+ -]{1,200}$/.test(v) ? { name: 'product', id: seg[1], v } : { name: 'product', id: seg[1] };
   }
   if (TOUR && seg[0] === 'tour' && seg.length === 1) return { name: 'tour' };
+  if (TOUR && seg[0] === 'shop' && seg.length === 1) return { name: 'shop' };
   if (TOUR && seg[0] === 'soon' && seg.length === 4 && /^[a-z0-9-]+$/.test(seg[1]!) && /^[a-z0-9-]+$/.test(seg[2]!) && /^\d{1,2}$/.test(seg[3]!))
     return { name: 'soon', room: seg[1]!, slot: seg[2]!, pos: Number(seg[3]) };
   if (seg[0] === 'cart') return { name: 'cart' };
