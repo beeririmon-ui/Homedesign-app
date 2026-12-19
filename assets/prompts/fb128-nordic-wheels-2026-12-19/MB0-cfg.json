@@ -194,7 +194,12 @@
      ]
     ]
    },
-   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY one lumbar cushion, the product in image 2: a 100% French flax linen lumbar cushion cover 30 x 50 cm, sage green, stone washed, envelope closure, standing upright in front of the two pillows at the centre of the bed. 50 cm wide, about a third of a pillow's width less than one pillow. The pillows, duvet and headboard stay exactly as they are. The room is lit by low winter sun from the window on the left: soft-sharp sun stripes with the window's mullion shadows fall across the bed from the left; soft contact shadows; no hard black shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the wainscot, the window, the floor, the bed frame and headboard, the nightstands, the daylight and its sun patches, and the exposure. No text, no logo, no extra objects."
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY one lumbar cushion, the product in image 2: a 100% French flax linen lumbar cushion cover 30 x 50 cm, sage green, stone washed, envelope closure, standing upright in front of the two pillows at the centre of the bed. 50 cm wide, about a third of a pillow's width less than one pillow. The pillows, duvet and headboard stay exactly as they are. The room is lit by low winter sun from the window on the left: soft-sharp sun stripes with the window's mullion shadows fall across the bed from the left; soft contact shadows; no hard black shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the wainscot, the window, the floor, the bed frame and headboard, the nightstands, the daylight and its sun patches, and the exposure. No text, no logo, no extra objects.",
+   "recolour_ab": {
+    "da": -0.88,
+    "db": 11.06,
+    "source": "SKU pea-green 30x50 (12000048653852325) shaded front median Lab 58.54/-4.05/19.31 vs the MB0 cut's core median 50.73/-3.17/8.25: dE00 10.1 (chroma only 6.9), hue 111 vs 102 deg; a*/b* offset, L* kept (the room's light); MB1 takes the MB0 offset (room-wheel 7)"
+   }
   },
   "d-throw": {
    "kind": "default",
@@ -294,7 +299,11 @@
      ]
     ]
    },
-   "prompt": "Image 1 is the photograph to edit. Images 2 to 5 are product references only. In image 1, add ONLY these, nothing else: (a) the pair of wall sconces in image 2, one centred above each nightstand on the bed wall, just above the oak wainscot cap: a linen half-drum flush wall sconce with a black piped edge, 25 cm wide and 21 cm tall, switched OFF (no glow, no light on the wall); (b) on the LEFT nightstand, toward its back left: the hand-thrown plain white plum vase in image 3, 22 cm wide and 33 cm tall, empty; (c) on the LEFT nightstand, in front-right of the vase: the small free-form textured matte black ceramic trinket tray in image 4, 16 x 11 cm and 4 cm tall, empty; (d) on the RIGHT nightstand, toward the back: the pair of travertine pillar candle holders in image 5, 7 cm wide and 11 cm tall each, with plain ivory pillar candles, unlit. Each object stands on the nightstand top with a soft contact shadow. The bedding, pillows and cushion stay exactly as they are. The room is lit by low winter sun from the window on the left: soft-sharp sun stripes with the window's mullion shadows fall across the bed from the left; soft contact shadows; no hard black shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the wainscot, the window, the floor, the bed frame and headboard, the nightstands, the daylight and its sun patches, and the exposure. No text, no logo, no extra objects."
+   "prompt": "Image 1 is the photograph to edit. Images 2 to 5 are product references only. In image 1, add ONLY these, nothing else: (a) the pair of wall sconces in image 2, one centred above each nightstand on the bed wall, just above the oak wainscot cap: a linen half-drum flush wall sconce with a black piped edge, 25 cm wide and 21 cm tall, switched OFF (no glow, no light on the wall); (b) on the LEFT nightstand, toward its back left: the hand-thrown plain white plum vase in image 3, 22 cm wide and 33 cm tall, empty; (c) on the LEFT nightstand, in front-right of the vase: the small free-form textured matte black ceramic trinket tray in image 4, 16 x 11 cm and 4 cm tall, empty; (d) on the RIGHT nightstand, toward the back: the pair of travertine pillar candle holders in image 5, 7 cm wide and 11 cm tall each, with plain ivory pillar candles, unlit. Each object stands on the nightstand top with a soft contact shadow. The bedding, pillows and cushion stay exactly as they are. The room is lit by low winter sun from the window on the left: soft-sharp sun stripes with the window's mullion shadows fall across the bed from the left; soft contact shadows; no hard black shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the wainscot, the window, the floor, the bed frame and headboard, the nightstands, the daylight and its sun patches, and the exposure. No text, no logo, no extra objects.",
+   "lamp": {
+    "kind": "sconce",
+    "strength": 0.22
+   }
   },
   "d-vase": {
    "kind": "default",
@@ -322,6 +331,17 @@
    "cut": {
     "influence": 12,
     "shadow_below": 0.8
+   },
+   "drop_dark": {
+    "box": [
+     540,
+     950,
+     725,
+     1000
+    ],
+    "L_max": 35,
+    "why": "the shared edit drew the old black tray behind the vase foot; it showed once the tray was refit to its card size",
+    "mode": "inpaint"
    }
   },
   "d-trinket": {
@@ -341,6 +361,11 @@
    },
    "cut": {
     "influence": 15
+   },
+   "refit": {
+    "scale": 0.71,
+    "anchor": "bottom",
+    "why": "card width 16 cm; drawn 1.41-1.47x (size/size2.json)"
    }
   },
   "d-candles": {
@@ -360,6 +385,11 @@
    },
    "cut": {
     "influence": 25
+   },
+   "refit": {
+    "scale": 0.7,
+    "anchor": "bottom",
+    "why": "card base 7 cm; drawn 1.3-1.56x (the pair scaled alike)"
    }
   },
   "d-right": {
@@ -389,7 +419,11 @@
    "cut": {
     "keep_largest": 1
    },
-   "prompt": "Image 1 is the photograph to edit. Images 2 and 3 are product references only. In image 1, add ONLY these two, nothing else: (a) the floor lamp in image 2, standing on the floor to the right of the right nightstand, a little forward of the wall: its tall fabric shade and slim solid-wood stand exactly as in image 2, about 150 cm tall, switched OFF; (b) the dark grey felt log basket in image 3, 45 x 32 x 40 cm, standing on the floor at the right edge of the frame, in front of the floor lamp's base, empty. The bed, bedding and nightstands stay exactly as they are. The room is lit by low winter sun from the window on the left: soft-sharp sun stripes with the window's mullion shadows fall across the bed from the left; soft contact shadows; no hard black shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the wainscot, the window, the floor, the bed frame and headboard, the nightstands, the daylight and its sun patches, and the exposure. No text, no logo, no extra objects."
+   "prompt": "Image 1 is the photograph to edit. Images 2 and 3 are product references only. In image 1, add ONLY these two, nothing else: (a) the floor lamp in image 2, standing on the floor to the right of the right nightstand, a little forward of the wall: its tall fabric shade and slim solid-wood stand exactly as in image 2, about 150 cm tall, switched OFF; (b) the dark grey felt log basket in image 3, 45 x 32 x 40 cm, standing on the floor at the right edge of the frame, in front of the floor lamp's base, empty. The bed, bedding and nightstands stay exactly as they are. The room is lit by low winter sun from the window on the left: soft-sharp sun stripes with the window's mullion shadows fall across the bed from the left; soft contact shadows; no hard black shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the wainscot, the window, the floor, the bed frame and headboard, the nightstands, the daylight and its sun patches, and the exposure. No text, no logo, no extra objects.",
+   "lamp": {
+    "kind": "floor",
+    "strength": 0.28
+   }
   },
   "d-magazine": {
    "kind": "default",
@@ -713,7 +747,11 @@
      ]
     ]
    },
-   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, replace ONLY the two linen half-drum wall sconces with two of the sconce in image 2: a linen wave flush wall sconce, exactly its shape, linen and trim as in image 2, at the same two places and the same height on the bed wall, about the same size, switched OFF (no glow, no light on the wall). The vase, dish and candle holders on the nightstands stay exactly as they are. The room is lit by low winter sun from the window on the left: soft-sharp sun stripes with the window's mullion shadows fall across the bed from the left; soft contact shadows; no hard black shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the wainscot, the window, the floor, the bed frame and headboard, the nightstands, the daylight and its sun patches, and the exposure. No text, no logo, no extra objects."
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, replace ONLY the two linen half-drum wall sconces with two of the sconce in image 2: a linen wave flush wall sconce, exactly its shape, linen and trim as in image 2, at the same two places and the same height on the bed wall, about the same size, switched OFF (no glow, no light on the wall). The vase, dish and candle holders on the nightstands stay exactly as they are. The room is lit by low winter sun from the window on the left: soft-sharp sun stripes with the window's mullion shadows fall across the bed from the left; soft contact shadows; no hard black shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the wainscot, the window, the floor, the bed frame and headboard, the nightstands, the daylight and its sun patches, and the exposure. No text, no logo, no extra objects.",
+   "lamp": {
+    "kind": "sconce",
+    "strength": 0.22
+   }
   },
   "v-pillowcases-2": {
    "kind": "option",
@@ -788,7 +826,8 @@
     "influence": 12,
     "shadow_below": 0.8
    },
-   "prompt": "Image 1 is the photograph to edit. Images 2 to 4 are product references only. In image 1, replace ONLY these three objects, each at the same place: (a) on the LEFT nightstand, the white vase with the black matte stoneware jar of image 2 (about 30 cm tall, exactly its shape and matte black glaze); (b) on the LEFT nightstand, the small black tray with the retro raw-rim ceramic dish of image 3 (8.5 cm across, exactly its colour and raw rim), in front-right of the jar; (c) on the RIGHT nightstand, the two travertine candle holders with the pair of charcoal stoneware candle plates of image 4 (9 cm across, low, each with a plain ivory pillar candle, unlit). Where an old object was and the new one is not, the nightstand top and the wall continue exactly as around it. The sconces, bedding and pillows stay exactly as they are. The room is lit by low winter sun from the window on the left: soft-sharp sun stripes with the window's mullion shadows fall across the bed from the left; soft contact shadows; no hard black shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the wainscot, the window, the floor, the bed frame and headboard, the nightstands, the daylight and its sun patches, and the exposure. No text, no logo, no extra objects."
+   "prompt": "Image 1 is the photograph to edit. Images 2 to 4 are product references only. In image 1, replace ONLY these three objects, each at the same place: (a) on the LEFT nightstand, the white vase with the black matte stoneware jar of image 2 (about 30 cm tall, exactly its shape and matte black glaze); (b) on the LEFT nightstand, the small black tray with the retro raw-rim ceramic dish of image 3 (8.5 cm across, exactly its colour and raw rim), in front-right of the jar; (c) on the RIGHT nightstand, the two travertine candle holders with the pair of charcoal stoneware candle plates of image 4 (9 cm across, low, each with a plain ivory pillar candle, unlit). Where an old object was and the new one is not, the nightstand top and the wall continue exactly as around it. The sconces, bedding and pillows stay exactly as they are. The room is lit by low winter sun from the window on the left: soft-sharp sun stripes with the window's mullion shadows fall across the bed from the left; soft contact shadows; no hard black shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the wainscot, the window, the floor, the bed frame and headboard, the nightstands, the daylight and its sun patches, and the exposure. No text, no logo, no extra objects.",
+   "dropped": "replaced by the retake v-jar-r (FB128 task 4: the jar drawn 1.4x wide, a ghost of the white vase)"
   },
   "v-trinket-3": {
    "kind": "option",
@@ -807,7 +846,26 @@
    },
    "cut": {
     "influence": 12
-   }
+   },
+   "refit": {
+    "scale": 0.33,
+    "anchor": "bottom",
+    "why": "card 8.5 cm; drawn 3.0x"
+   },
+   "drop_dark": {
+    "box": [
+     540,
+     940,
+     800,
+     1015
+    ],
+    "L_max": 35,
+    "why": "a remnant of the old black tray beside the dish"
+   },
+   "band_sharp": [
+    0.88,
+    0.96
+   ]
   },
   "v-candles-2": {
    "kind": "option",
@@ -826,7 +884,54 @@
    },
    "cut": {
     "influence": 20
+   },
+   "refit": {
+    "scale": 0.61,
+    "anchor": "bottom",
+    "why": "card 9 cm plate; drawn 1.5-1.75x"
    }
+  },
+  "v-jar-r": {
+   "kind": "option",
+   "slot": "nightstand-vase",
+   "product": "vase-cj-black-matte-stoneware-jar-30",
+   "crop": [
+    160,
+    610,
+    1120,
+    1150
+   ],
+   "refs": [
+    "assets/renders/wheel-studio/warm-modern/master/sill-vase/vase-cj-black-matte-stoneware-jar-30-style4.png"
+   ],
+   "zone": {
+    "boxes": [
+     [
+      540,
+      760,
+      712,
+      1008
+     ]
+    ],
+    "minus": [
+     [
+      600,
+      984,
+      780,
+      1012
+     ]
+    ]
+   },
+   "cut": {
+    "influence": 12,
+    "shadow_below": 0.8
+   },
+   "retake_of": "v-smalls",
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, replace ONLY the white ribbed vase on the left nightstand with the black matte stoneware jar of image 2: exactly its shape (a slim tapered jar with rounded shoulders and a short narrow rim, widest just below the shoulder, narrowing evenly to a small foot) and its matte black speckled glaze; 30 cm tall and 15 cm across at the shoulder, so a little shorter than the white vase and only about half as wide. Same spot on the nightstand top, standing behind the small black tray, which stays exactly as it is. Where the white vase was and the jar is not, the wall, the wainscot and the nightstand top continue exactly as around them, with no trace of the white vase. Lit by the room's low winter sun from the window on the left, with a soft contact shadow on the nightstand top; no new light source. Everything else in image 1 stays exactly the same: the curtain, the sconce, the pillows, the bedding, the nightstand, the walls, the daylight and its sun stripes, the camera and the exposure. No text, no logo, no extra objects.",
+   "band_sharp": [
+    0.96,
+    1.08
+   ]
   }
  }
 }
