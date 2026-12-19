@@ -218,7 +218,53 @@ def materials(arch_doc, style, room, labels, builtins):
             if tex == 'plaster':
                 h = h if HEX.search(t) else wall_hex
             out[lab] = dict(hex=h, tex=tex if tex != 'plaster' else 'plaster', src=src, text=t[:120])
+    for lab, m in OVR.get((style, room), {}).items():   # FB125: the rooms whose spec words the keyword table above misreads
+        if lab in labels:
+            out[lab] = dict(m, src='FB125 override: ' + m.get('src', 'spec text'))
     return out
+
+
+# FB125 (2026-12-19): bath, entry and boy specs carry no hex in the room's own wall / floor text, so materials() fell back to
+# the style dna and read the shower cladding, the mirror and the floors as wood. One row per label, from the spec words
+# (docs/proposals/fb118-room-architecture-2026-12-18.json); hexes are the spec's, or an L* the spec states.
+_MIRROR = dict(hex='#8F9395', tex='honed', src='mirror (shell U6): plain neutral glass, no reflection invented')
+OVR = {
+    ('nordic', 'bath'): {
+        'shell-floor': dict(hex='#D9CDB8', tex='tile', size_m=0.6, src='oat limestone-look porcelain 60 x 120'),
+        'shell-wall': dict(hex='#F4F1EC', tex='plaster', src='washable mineral #F4F1EC elsewhere'),
+        'shell-ceiling': dict(hex='#F4F1EC', tex='plaster', src='flat ceiling, wall colour'),
+        'fixed-shower-cladding': dict(hex='#D9CDB8', tex='honed', src='honed oat limestone #D9CDB8 in the shower'),
+        'fixed-mirror': _MIRROR},
+    ('japandi', 'bath'): {
+        'shell-floor': dict(hex='#B9B2A8', tex='honed', src='warm grey micro-cement (8 L over #A39D93)'),
+        'shell-wall': dict(hex='#B9B2A8', tex='honed', src='warm grey micro-cement, 8 L lighter than the stone #A39D93'),
+        'shell-ceiling': dict(hex='#4E3D30', tex='wood', src='sealed smoked-oak slats'),
+        'fixed-shower-cladding': dict(hex='#B9B2A8', tex='honed', src='monolithic micro-cement'),
+        'fixed-mirror': dict(_MIRROR, src='mirror in a thin ink frame (shell)')},
+    ('modern-country', 'bath'): {
+        'shell-floor': dict(hex='#EDE4D3', tex='tile', size_m=0.15, src='cream matte 15 x 15 tiles'),
+        'shell-wainscot': dict(hex='#B9BCA8', tex='paint', src='sage beadboard to 1.20 (dna sage #B9BCA8)'),
+        'shell-rail': dict(hex='#B8895A', tex='wood', src='6 cm honey-oak plate-rail cap'),
+        'shell-builtin#0': dict(hex='#EDE4D3', tex='tile', size_m=0.15, src='WC ledge clad in cream tile'),
+        'fixed-shower-cladding': dict(hex='#EFE7D6', tex='tile', size_m=0.1, src='shower cream 7.5 x 15 tiles to 2.20'),
+        'fixed-wc': dict(hex='#F2EFEA', tex='paint', src='white ceramic WC'),
+        'fixed-vanity': dict(hex='#A9AE96', tex='paint', src='sage-painted Shaker washstand'),
+        'fixed-mirror': _MIRROR},
+    ('nordic', 'hall'): {
+        'shell-wall': dict(hex='#F4F1EC', tex='plaster', src='plaster above the wainscot'),
+        'shell-reveal': dict(hex='#F4F1EC', tex='plaster', src='plaster'),
+        'shell-wainscot': dict(hex='#ECE6DC', tex='paint', src='frame-and-panel wainscot #ECE6DC eggshell'),
+        'shell-rail': dict(hex='#ECE6DC', tex='paint', src='wainscot cap / picture rail, painted')},
+    ('modern-country', 'hall'): {
+        'shell-wainscot': dict(hex='#B9BCA8', tex='paint', src='sage V-groove wainscot to 1.10 (dna sage #B9BCA8)'),
+        'shell-rail': dict(hex='#B9BCA8', tex='paint', src='wainscot cap, sage'),
+        'shell-builtin#0': dict(hex='#B9BCA8', tex='paint', src='light well lined in sage V-groove boards')},
+    ('boho', 'boy'): {
+        'shell-wainscot': dict(hex='#969879', tex='plaster', src='light olive plaster band (L ~62)')},
+}
+# FB125: one wall of a label in another material (nordic B2: the vanity wall X 6.25 is full-height honed limestone)
+WALL_OVR = {('nordic', 'bath'): [('shell-wall', 0, 6.25, 0.06, dict(hex='#D9CDB8', tex='honed',
+                                                                    src='FB125: honed oat limestone #D9CDB8 floor to ceiling on the vanity wall (X 6.25)'))]}
 
 
 # ------------------------------------------------------------------ 3. texture and shading
@@ -409,6 +455,19 @@ def _prep(job, arch_doc, wide, cd, fr, rs, cam, arch, clay):
                 out[mt, 0] = 116 * np.cbrt(np.clip(Ym, 1e-6, 1)) - 16
                 out[mt, 1], out[mt, 2] = tm[1], tm[2]
                 rec['fixed-bed']['mattress'] = dict(hex='#EEEAE3', px=int(mt.sum()), src="the clay's mattress box (bare, no bedding)")
+    for n, axis, val, tol, mat in WALL_OVR.get((job['style'], job['room']), []):   # FB125: one wall of a label
+        if n not in names:
+            continue
+        mm = (rs.lab == names[n]) & (np.abs((X, Y)[axis] - val) < tol) & (pk == axis)
+        if not mm.any():
+            continue
+        t = hex_lab(mat['hex'])
+        dL, da, dbb = texture(mat, mm, X, Y, Z, d, 'wallx' if axis == 0 else 'wally')
+        f = shade[mm] ** 1.3 / 0.93 * (0.88 + 0.16 * lf[mm]) * ao[mm]
+        out[mm, 0] = np.clip(116 * np.cbrt(np.clip(((t[0] + 16) / 116) ** 3 * f, 1e-6, 1)) - 16 + dL[mm], 2, 99)
+        out[mm, 1] = t[1] + da[mm]
+        out[mm, 2] = t[2] + dbb[mm]
+        rec[f'{n}@{"XY"[axis]}={val}'] = dict(mat, px=int(mm.sum()), target_lab=[round(float(x), 1) for x in t])
     # glass: bright, cool, a soft vertical gradient (sky above, a paler band below); kept plain so no view is invented
     if glass.any():
         yy = np.mgrid[0:clay.shape[0], 0:clay.shape[1]][0] / clay.shape[0]

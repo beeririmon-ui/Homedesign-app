@@ -47,7 +47,9 @@ TAIL = ("\nEmpty room: architecture and fixed furniture only. No product of any 
         "photograph, photoreal. No people, no text, no watermark, no extra window or door.")
 
 
-PRODUCT_WORDS = re.compile(r'lantern|pendant|lamp|sconce|curtain|blind|rug|vase|plant|cushion|throw|basket|tray|candle|art\b|print', re.I)
+PRODUCT_WORDS = re.compile(r'lantern|pendant|lamp|sconce|curtain|blind|rug|vase|plant|cushion|throw|basket|tray|candle|art\b|print|picture light|hook', re.I)
+# FB125 (2026-12-19): + 'picture light' and 'hook' (modern-country entry light line "brass picture lights over the corridor gallery"
+# brought brass lights and hooks into H0/C0)
 
 
 CEIL_WORDS = re.compile(r'ceiling|beam|\blog\b|vault|rose|hari', re.I)
@@ -87,7 +89,9 @@ def spec_text(arch, style, room, strip=False, ceiling=True, frame=None):
     lt = s.get('light') or {}
     # FB123 (2026-12-19): in prep mode the light line is stripped too (boho W0: "through the French window's reed blind"
     # brought the blind back), the ceiling words leave the keywords when no ceiling is seen, and an empty signature is dropped
-    sig = (_strip(s.get('wow', ''), None if ceiling else CEIL_WORDS) if strip else s.get('wow', '')).strip()
+    # FB125: the wow is one sentence with commas (bath B2 "..., mirror and two sconces floating on the stone"), so in prep mode
+    # it is split on commas too and only the product clause goes (as the blind and the lanterns), not the whole signature
+    sig = (_strip(s.get('wow', '').replace(', ', '; '), None if ceiling else CEIL_WORDS).replace('; ', ', ') if strip else s.get('wow', '')).strip()
     neg = list(arch.get('negative_common') or []) + list(s.get('negative') or [])
     parts = [
         f"Window: {w.get('type', '')}; frame {w.get('frame', '')}." if w else '',

@@ -1,0 +1,309 @@
+{
+ "room": "bath",
+ "lane": "gemini nano-banana-2",
+ "frames": {
+  "R-modern-country-bath-B1-plate-all-0": {
+   "p0": {
+    "camfit": {
+     "median_px": 1.37,
+     "p90_px": 5.7,
+     "scope": "shell edges only",
+     "gate": "pass"
+    },
+    "ledger_id": "FB119P-p0-R-modern-country-bath-B1-plate-all-0",
+    "usd": 0.1029,
+    "lens": "19 mm",
+    "prep": true,
+    "wide": 1.25,
+    "image2": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-modern-country-bath-B2-t0.jpg",
+    "adhoc": null,
+    "compose": {
+     "relight": {
+      "K": 0.5622,
+      "sigma": 120,
+      "clamp": [
+       1.0,
+       1.6
+      ],
+      "off": "window glass (25 px dilate, 6 px feather)",
+      "gain_p5_p50_p95": [
+       1.0,
+       1.0,
+       1.6
+      ]
+     },
+     "plaster": [
+      0.37,
+      5.63
+     ]
+    },
+    "eye": "pass by eye, one spec miss: window, tiled WC ledge and WC, cream-tiled shower recess, sage beadboard under the honey-oak plate rail, turned-leg sage washstand, no sconce; but the floor tiles are square, the spec and B2 have them diagonal"
+   },
+   "e1": {
+    "camfit": {
+     "median_px": 0.95,
+     "p90_px": 5.7,
+     "scope": "shell edges only",
+     "gate": "pass"
+    },
+    "ledger_id": "FB125-e1-R-modern-country-bath-B1-plate-all-0",
+    "usd": 0.1019,
+    "edit_of": "p0",
+    "tool": "scripts/render/edit_own_take.py",
+    "note": "floor tiles to the spec diagonal (B2 has them diagonal); mask = the floor label minus WC, ledge, washstand, shower",
+    "overlay": "ov-modern-country-B1-e1.jpg",
+    "eye": "pass by eye: floor now cream 15 x 15 tiles on the diagonal as B2; everything else the p0 pixels (pasted inside the floor mask only); small jags in the tile pattern at the bottom-left edge, not visible at x1"
+   }
+  },
+  "R-nordic-bath-B2-plate-all-0": {
+   "p0": {
+    "camfit": {
+     "median_px": 2.87,
+     "p90_px": 21.1,
+     "scope": "all clay edges",
+     "gate": "pass"
+    },
+    "ledger_id": "FB119P-p0-R-nordic-bath-B2-plate-all-0",
+    "usd": 0.1029,
+    "lens": "19 mm",
+    "prep": true,
+    "wide": 1.25,
+    "image2": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-nordic-bath-B1-t0.jpg",
+    "adhoc": null,
+    "compose": {
+     "relight": {
+      "K": 0.3816,
+      "sigma": 120,
+      "clamp": [
+       1.0,
+       1.6
+      ],
+      "off": "window glass (25 px dilate, 6 px feather)",
+      "gain_p5_p50_p95": [
+       1.0,
+       1.0,
+       1.356
+      ]
+     },
+     "plaster": [
+      1.42,
+      7.75
+     ]
+    },
+    "eye": "fail: a fluted window in the shower recess (copied from image 2; B2 has no window, S10); geometry on the clay, no sconces"
+   },
+   "p1": {
+    "camfit": {
+     "median_px": 3.82,
+     "p90_px": 27.8,
+     "scope": "all clay edges",
+     "gate": "pass"
+    },
+    "ledger_id": "FB119P-p1-R-nordic-bath-B2-plate-all-0",
+    "usd": 0.1029,
+    "lens": "19 mm",
+    "prep": true,
+    "wide": 1.25,
+    "image2": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-nordic-bath-B1-t0.jpg",
+    "adhoc": null,
+    "compose": {
+     "relight": {
+      "K": 0.5035,
+      "sigma": 120,
+      "clamp": [
+       1.0,
+       1.6
+      ],
+      "off": "window glass (25 px dilate, 6 px feather)",
+      "gain_p5_p50_p95": [
+       1.0,
+       1.0,
+       1.247
+      ]
+     },
+     "plaster": [
+      1.4,
+      6.05
+     ]
+    },
+    "eye": "pass by eye: no window, no sconce, no lamp; shower recess and the full-height vanity wall in honed oat limestone slabs, whitened-oak open vanity with slatted shelf and limestone top, matte black wall tap, plain mirror on its clay box; recess corner, vanity and mirror on the clay"
+   }
+  },
+  "R-japandi-bath-B2-plate-all-0": {
+   "p0": {
+    "camfit": {
+     "median_px": 3.82,
+     "p90_px": 149.8,
+     "scope": "all clay edges",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119P-p0-R-japandi-bath-B2-plate-all-0",
+    "usd": 0.1029,
+    "lens": "19 mm",
+    "prep": true,
+    "wide": 1.25,
+    "image2": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-japandi-bath-B1-t0.jpg",
+    "adhoc": null,
+    "compose": {
+     "relight": {
+      "K": 1.0,
+      "sigma": 120,
+      "clamp": [
+       1.0,
+       1.6
+      ],
+      "off": "window glass (25 px dilate, 6 px feather)",
+      "gain_p5_p50_p95": [
+       1.6,
+       1.6,
+       1.6
+      ]
+     },
+     "plaster": null
+    },
+    "eye": "fail: the whole room reads blue (wall b* -11 vs the spec +6), not warm grey micro-cement; geometry on the clay, no sconces"
+   },
+   "p1": {
+    "camfit": {
+     "median_px": 4.78,
+     "p90_px": 51.4,
+     "scope": "all clay edges",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119P-p1-R-japandi-bath-B2-plate-all-0",
+    "usd": 0.1029,
+    "lens": "19 mm",
+    "prep": true,
+    "wide": 1.25,
+    "image2": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-japandi-bath-B1-t0.jpg",
+    "adhoc": null,
+    "compose": {
+     "relight": {
+      "K": 1.0,
+      "sigma": 120,
+      "clamp": [
+       1.0,
+       1.6
+      ],
+      "off": "window glass (25 px dilate, 6 px feather)",
+      "gain_p5_p50_p95": [
+       1.6,
+       1.6,
+       1.6
+      ]
+     },
+     "plaster": null
+    },
+    "eye": "fail: an extra frosted window at the left edge (B2 has none); colour now warm grey; geometry on the clay"
+   },
+   "e1": {
+    "camfit": {
+     "median_px": 4.65,
+     "p90_px": 163.7,
+     "scope": "all clay edges",
+     "gate": "fail"
+    },
+    "ledger_id": "FB125-e1-R-japandi-bath-B2-plate-all-0",
+    "usd": 0.1019,
+    "edit_of": "p1",
+    "tool": "scripts/render/edit_own_take.py",
+    "note": "the extra window at the left edge removed (B2 has no window, S10); mask = box x 0-0.092, y 0-0.72",
+    "overlay": "ov-japandi-B2-e1.jpg",
+    "eye": "borderline: window gone, no sconce, no lamp; warm grey micro-cement walls, bench and floor, smoked-oak duckboard, floating smoked-oak vanity with grey limestone top, mirror in a thin ink frame; but the edit merged the shower panel end (clay line u ~0.08) into the wall, so that one vertical line is missing (camfit p90 164 from it); micro-cement is monolithic, so it reads naturally at x1"
+   }
+  }
+ },
+ "method": {
+  "prep": "scripts/render/prep_plate_fb119.py --wide 1.25 (and the 24 mm prep for the compose labels), FB125 material overrides for bath (OVR, WALL_OVR: nordic vanity wall X 6.25 honed limestone)",
+  "send": "scripts/render/plates_gemini.py --prep --wide 1.25 --lens \"19 mm\" with --lead (no sconce / no lamp, the mirror kept as fixed shell) and --framing from the wide clay lines",
+  "refs": {
+   "nordic-B2": "bath-gemini/plate-nordic-bath-B1-t0.jpg",
+   "japandi-B2": "bath-gemini/plate-japandi-bath-B1-t0.jpg",
+   "modern-country-B1": "bath-gemini/plate-modern-country-bath-B2-t0.jpg"
+  },
+  "sconces": "FB125 step 2: nordic and japandi B2 rendered WITHOUT sconces; the sconce clause of the wow is stripped (the wow is split on commas in prep mode), as the blind and the lanterns were",
+  "clay": "modern-country B1 clay rebuilt: clay_fb101 now reads \"beadboard to 1.20\" (it took \"tiles to 2.20\" before, a sage band to 2.20 with no cap); the MC B2 clay was not rebuilt (its plate already passes)",
+  "gate": "masks.camfit (advisory) + the eye on the overlay; one take + one retake, plus at most one mask-only edit of our own take (edit_own_take.py) for a single change"
+ },
+ "result": {
+  "nordic-B2": {
+   "job": "R-nordic-bath-B2-plate-all-0",
+   "best": "p1",
+   "src_jpg": "plate-nordic-bath-B2-p1.jpg",
+   "camfit": {
+    "median_px": 3.82,
+    "p90_px": 27.8,
+    "scope": "all clay edges",
+    "gate": "pass"
+   },
+   "verdict": "pass",
+   "eye": "pass by eye: no window, no sconce, no lamp; shower recess and the full-height vanity wall in honed oat limestone slabs, whitened-oak open vanity with slatted shelf and limestone top, matte black wall tap, plain mirror on its clay box; recess corner, vanity and mirror on the clay",
+   "takes": [
+    "p0",
+    "p1"
+   ],
+   "overlay": "ov-nordic-B2-p1.jpg",
+   "ledger_ids": {
+    "p0": "FB119P-p0-R-nordic-bath-B2-plate-all-0",
+    "p1": "FB119P-p1-R-nordic-bath-B2-plate-all-0"
+   },
+   "usd": 0.2058,
+   "plate": "plate-nordic-bath-B2.jpg"
+  },
+  "japandi-B2": {
+   "job": "R-japandi-bath-B2-plate-all-0",
+   "best": "p1+e1",
+   "src_jpg": "plate-japandi-bath-B2-e1.jpg",
+   "camfit": {
+    "median_px": 4.65,
+    "p90_px": 163.7,
+    "scope": "all clay edges",
+    "gate": "fail"
+   },
+   "verdict": "borderline",
+   "eye": "borderline: window gone, no sconce, no lamp; warm grey micro-cement walls, bench and floor, smoked-oak duckboard, floating smoked-oak vanity with grey limestone top, mirror in a thin ink frame; but the edit merged the shower panel end (clay line u ~0.08) into the wall, so that one vertical line is missing (camfit p90 164 from it); micro-cement is monolithic, so it reads naturally at x1",
+   "takes": [
+    "p0",
+    "p1",
+    "e1"
+   ],
+   "overlay": "ov-japandi-B2-e1.jpg",
+   "ledger_ids": {
+    "p0": "FB119P-p0-R-japandi-bath-B2-plate-all-0",
+    "p1": "FB119P-p1-R-japandi-bath-B2-plate-all-0",
+    "e1": "FB125-e1-R-japandi-bath-B2-plate-all-0"
+   },
+   "usd": 0.3077,
+   "plate": "plate-japandi-bath-B2.jpg"
+  },
+  "modern-country-B1": {
+   "job": "R-modern-country-bath-B1-plate-all-0",
+   "best": "p0+e1",
+   "src_jpg": "plate-modern-country-bath-B1-e1.jpg",
+   "camfit": {
+    "median_px": 0.95,
+    "p90_px": 5.7,
+    "scope": "shell edges only",
+    "gate": "pass"
+   },
+   "verdict": "pass",
+   "eye": "pass by eye: floor now cream 15 x 15 tiles on the diagonal as B2; everything else the p0 pixels (pasted inside the floor mask only); small jags in the tile pattern at the bottom-left edge, not visible at x1",
+   "takes": [
+    "p0",
+    "e1"
+   ],
+   "overlay": "ov-modern-country-B1-e1.jpg",
+   "ledger_ids": {
+    "p0": "FB119P-p0-R-modern-country-bath-B1-plate-all-0",
+    "e1": "FB125-e1-R-modern-country-bath-B1-plate-all-0"
+   },
+   "usd": 0.2048,
+   "plate": "plate-modern-country-bath-B1.jpg"
+  }
+ },
+ "sheet": "sheet-bath-prep.jpg",
+ "spend": {
+  "usd": 0.7183,
+  "ledger": "status/render-ledger-sweep.json"
+ }
+}

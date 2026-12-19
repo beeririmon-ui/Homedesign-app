@@ -1,0 +1,245 @@
+{
+ "id": "FB125",
+ "date": "2026-12-19",
+ "source": "assets/renders/fb119-rooms-2026-12-18/index.json not_made (35)",
+ "checked": [
+  "*-gemini index.json result/verdict (hall, bath, girl, kitchen, boy, master, work, sweep, prep)",
+  "Seedream room folders index.json frames[].result (master, boy, girl, kitchen, work)"
+ ],
+ "rule": "a frame is skipped when any folder has a verdict starting with \"pass\" (pass, pass by eye, pass with a note); borderline, flag and fail are rendered",
+ "method": "prep_plate_fb119 (FB119 materials) -> plates_gemini --prep (image 2 = an accepted same-style plate) -> compose_plate_fb119; wide 1.25 + centre crop on close frames; masks.camfit + eye on the overlay; one take + at most one retake",
+ "budget": {
+  "cap_usd_both_ledgers": 77.0,
+  "start_usd": 64.4798,
+  "ledger": "status/render-ledger-sweep.json"
+ },
+ "order": "bath, then hall, then boy",
+ "render": [
+  "R-nordic-bath-B2-plate-all-0",
+  "R-japandi-bath-B2-plate-all-0",
+  "R-modern-country-bath-B1-plate-all-0",
+  "R-nordic-hall-H0-plate-all-0",
+  "R-modern-country-hall-H0-plate-all-0",
+  "R-modern-country-hall-C0-plate-all-0",
+  "R-boho-boy-K-boy-plate-all-0"
+ ],
+ "n_render": 7,
+ "n_skip": 28,
+ "frames": [
+  {
+   "job": "R-nordic-girl-K-girl-plate-all-0",
+   "key": "nordic-K-girl",
+   "decision": "skip",
+   "reason": "fixed in FB124 (prep-gemini result: w1+fb124-e1)"
+  },
+  {
+   "job": "R-nordic-bath-B1-plate-all-0",
+   "key": "nordic-B1",
+   "decision": "skip",
+   "reason": "already passes: bath-gemini: pass by eye (overlay); the mirror is fixed furniture (fixed-mirror)"
+  },
+  {
+   "job": "R-nordic-bath-B2-plate-all-0",
+   "key": "nordic-B2",
+   "decision": "render",
+   "reason": "no pass anywhere: bath-gemini: flag: two shell sconces on the stone wall - asked by the spec wow line, but sconces are a product slot; shell "
+  },
+  {
+   "job": "R-nordic-hall-D0-plate-all-0",
+   "key": "nordic-D0",
+   "decision": "skip",
+   "reason": "already passes: hall-gemini: pass by eye (overlay)"
+  },
+  {
+   "job": "R-nordic-hall-H0-plate-all-0",
+   "key": "nordic-H0",
+   "decision": "render",
+   "reason": "no pass anywhere: hall-gemini: borderline: skylight well and living opening shift ~1-2% left; console and bench on the clay"
+  },
+  {
+   "job": "R-nordic-hall-C0-plate-all-0",
+   "key": "nordic-C0",
+   "decision": "skip",
+   "reason": "already passes: hall-gemini: pass by eye (overlay)"
+  },
+  {
+   "job": "R-modern-country-bath-B1-plate-all-0",
+   "key": "modern-country-B1",
+   "decision": "render",
+   "reason": "no pass anywhere: bath-gemini: fail: the window and the shower wall move in every take (t0 13.4 px, r1, r2 worse)"
+  },
+  {
+   "job": "R-modern-country-bath-B2-plate-all-0",
+   "key": "modern-country-B2",
+   "decision": "skip",
+   "reason": "already passes: bath-gemini: pass by eye (overlay); the mirror is fixed furniture (fixed-mirror)"
+  },
+  {
+   "job": "R-modern-country-hall-H0-plate-all-0",
+   "key": "modern-country-H0",
+   "decision": "render",
+   "reason": "no pass anywhere: hall-gemini: fail: brass hooks on the corridor wall, console off its clay box"
+  },
+  {
+   "job": "R-modern-country-hall-D0-plate-all-0",
+   "key": "modern-country-D0",
+   "decision": "skip",
+   "reason": "already passes: hall-gemini: pass: double doors on the clay; bench/console a little off their boxes (fixed furniture)"
+  },
+  {
+   "job": "R-modern-country-hall-C0-plate-all-0",
+   "key": "modern-country-C0",
+   "decision": "render",
+   "reason": "no pass anywhere: hall-gemini: fail: brass hooks/lights stay after 2 retakes (products); shell aligned"
+  },
+  {
+   "job": "R-boho-boy-K-boy-plate-all-0",
+   "key": "boho-K-boy",
+   "decision": "render",
+   "reason": "no pass anywhere: boy-gemini: borderline: bed and desk on the clay; wall corner ~9% right and the window larger; boy (Seedream): retake"
+  },
+  {
+   "job": "R-boho-bath-B1-plate-all-0",
+   "key": "boho-B1",
+   "decision": "skip",
+   "reason": "already passes: bath-gemini: pass by eye (overlay); the mirror is fixed furniture (fixed-mirror)"
+  },
+  {
+   "job": "R-boho-bath-B2-plate-all-0",
+   "key": "boho-B2",
+   "decision": "skip",
+   "reason": "already passes: bath-gemini: pass by eye (overlay); the mirror is fixed furniture (fixed-mirror)"
+  },
+  {
+   "job": "R-boho-hall-D0-plate-all-0",
+   "key": "boho-D0",
+   "decision": "skip",
+   "reason": "already passes: hall-gemini: pass by eye (overlay)"
+  },
+  {
+   "job": "R-boho-hall-HDx-plate-all-0",
+   "key": "boho-HDx",
+   "decision": "skip",
+   "reason": "already passes: hall-gemini: pass by eye (overlay)"
+  },
+  {
+   "job": "R-boho-hall-HT-plate-all-0",
+   "key": "boho-HT",
+   "decision": "skip",
+   "reason": "already passes: hall-gemini: pass by eye (overlay)"
+  },
+  {
+   "job": "R-boho-hall-HC-plate-all-0",
+   "key": "boho-HC",
+   "decision": "skip",
+   "reason": "already passes: hall-gemini: pass by eye (overlay)"
+  },
+  {
+   "job": "R-mediterranean-bath-B2-plate-all-0",
+   "key": "mediterranean-B2",
+   "decision": "skip",
+   "reason": "already passes: bath-gemini: pass by eye (overlay); the mirror is fixed furniture (fixed-mirror)"
+  },
+  {
+   "job": "R-mediterranean-bath-B1-plate-all-0",
+   "key": "mediterranean-B1",
+   "decision": "skip",
+   "reason": "already passes: bath-gemini: pass by eye (overlay); the mirror is fixed furniture (fixed-mirror)"
+  },
+  {
+   "job": "R-mediterranean-hall-D0-plate-all-0",
+   "key": "mediterranean-D0",
+   "decision": "skip",
+   "reason": "already passes: hall-gemini: pass by eye (overlay)"
+  },
+  {
+   "job": "R-mediterranean-hall-HT-plate-all-0",
+   "key": "mediterranean-HT",
+   "decision": "skip",
+   "reason": "already passes: hall-gemini: pass by eye (overlay)"
+  },
+  {
+   "job": "R-mediterranean-hall-HDx-plate-all-0",
+   "key": "mediterranean-HDx",
+   "decision": "skip",
+   "reason": "already passes: hall-gemini: pass by eye (overlay)"
+  },
+  {
+   "job": "R-mediterranean-hall-HC-plate-all-0",
+   "key": "mediterranean-HC",
+   "decision": "skip",
+   "reason": "already passes: hall-gemini: pass by eye (overlay)"
+  },
+  {
+   "job": "R-japandi-bath-B1-plate-all-0",
+   "key": "japandi-B1",
+   "decision": "skip",
+   "reason": "already passes: bath-gemini: pass by eye (overlay); the mirror is fixed furniture (fixed-mirror)"
+  },
+  {
+   "job": "R-japandi-bath-B2-plate-all-0",
+   "key": "japandi-B2",
+   "decision": "render",
+   "reason": "no pass anywhere: bath-gemini: flag: warm sconces beside the window - asked by the spec wow line, but a product slot; shell and fixed pieces "
+  },
+  {
+   "job": "R-japandi-hall-D0-plate-all-0",
+   "key": "japandi-D0",
+   "decision": "skip",
+   "reason": "already passes: hall-gemini: pass by eye (overlay)"
+  },
+  {
+   "job": "R-japandi-hall-HT-plate-all-0",
+   "key": "japandi-HT",
+   "decision": "skip",
+   "reason": "already passes: hall-gemini: pass by eye (overlay)"
+  },
+  {
+   "job": "R-japandi-hall-HC-plate-all-0",
+   "key": "japandi-HC",
+   "decision": "skip",
+   "reason": "already passes: hall-gemini: pass by eye (overlay)"
+  },
+  {
+   "job": "R-nordic-kitchen-D1-plate-all-0",
+   "key": "nordic-D1",
+   "decision": "skip",
+   "reason": "waits for master-designer (FB124 tall-column edit partial fail)"
+  },
+  {
+   "job": "R-japandi-kitchen-D1-plate-all-0",
+   "key": "japandi-D1",
+   "decision": "skip",
+   "reason": "waits for master-designer (FB124 tall-column edit partial fail)"
+  },
+  {
+   "job": "R-japandi-kitchen-D2-plate-all-0",
+   "key": "japandi-D2",
+   "decision": "skip",
+   "reason": "fixed in FB124 (prep-gemini result: w4)"
+  },
+  {
+   "job": "R-nordic-work-W0-plate-all-0",
+   "key": "nordic-W0",
+   "decision": "skip",
+   "reason": "fixed in FB124 (prep-gemini result: w1)"
+  },
+  {
+   "job": "R-boho-work-W0-plate-all-0",
+   "key": "boho-W0",
+   "decision": "skip",
+   "reason": "fixed in FB124 (prep-gemini result: w3+fb124-e1)"
+  },
+  {
+   "job": "R-mediterranean-work-W0-plate-all-0",
+   "key": "mediterranean-W0",
+   "decision": "skip",
+   "reason": "fixed in FB124 (prep-gemini result: w3+fb124-e1)"
+  }
+ ],
+ "notes": {
+  "bath-B2-sconces": "nordic and japandi B2: the spec wow asks for sconces (a product slot, bath wall-sconce). The plate is rendered WITHOUT sconces: the sconce clause of the wow is stripped as the blind and the lanterns were (the wow is split on commas too, so \"a full-height honed limestone wall behind the vanity\" / \"a dark slatted oak ceiling over a monolithic micro-cement room\" stay); the sconces belong to the product layer",
+  "bath-mirror": "the bath mirror is fixed shell (U6, fixed-mirror); the TAIL no-props list names \"mirror\", so the bath lead keeps the mirror explicitly",
+  "mc-entry-picture-lights": "modern-country entry light line: \"brass picture lights over the corridor gallery\" was not caught by the product filter and is the likely source of the brass lights/hooks in the earlier H0/C0 takes; stripped (picture light, hook added to the filter)"
+ }
+}

@@ -837,7 +837,9 @@ def draw_arch(rs, hp, rooms, arch):
     walls = str(spec.get('walls', ''))
     # east (desk) wall of the work room is the Y0 plane; patches sit 5 mm proud of it
     ye = Y0 + 0.005
-    mw = re.search(r'(?:wainscot|block|band|panel|tiles?|tadelakt|splash)[^;.]*?\bto (\d\.\d+)', walls)
+    # FB125: + beadboard (modern-country bath "sage beadboard to 1.20 with a ... plate-rail cap"; without it the first match was
+    # "shower ... tiles to 2.20", so the sage band ran to 2.20 on all walls with no cap)
+    mw = re.search(r'(?:wainscot|beadboard|block|band|panel|tiles?|tadelakt|splash)[^;.]*?\bto (\d\.\d+)', walls)
     clause = next((c for c in re.split(r';', walls) if mw and mw.group(0) in c), '')
     if mw and arch.get('job_room') == 'kitchen' and 'behind the run' in clause:
         # FB124 (master-designer fb119 review 2.5): a splash "behind the run" is on the run wall (X1) over the run only, not a
@@ -853,7 +855,7 @@ def draw_arch(rs, hp, rooms, arch):
         for q in ([(X0, ye, 0), (X1, ye, 0), (X1, ye, zw), (X0, ye, zw)], [(X0, Y1 - .005, 0), (X1, Y1 - .005, 0), (X1, Y1 - .005, zw), (X0, Y1 - .005, zw)],
                   [(X0 + .005, Y0, 0), (X0 + .005, Y1, 0), (X0 + .005, Y1, zw), (X0 + .005, Y0, zw)], [(X1 - .005, Y0, 0), (X1 - .005, Y1, 0), (X1 - .005, Y1, zw), (X1 - .005, Y0, zw)]):
             rs.face(q, COL['wainscot'], 'shell-wainscot', shade=False)
-        cap = bool(re.search(r'wainscot|\bcap\b', mw.group(0)))   # a painted band / block has no rail, only its line
+        cap = bool(re.search(r'wainscot|beadboard|\bcap\b', mw.group(0)))   # a painted band / block has no rail, only its line
         if cap:
             for b in ((X0, X1, Y0, Y0 + .04, zw, zw + .04), (X0, X1, Y1 - .04, Y1, zw, zw + .04), (X0, X0 + .04, Y0, Y1, zw, zw + .04), (X1 - .04, X1, Y0, Y1, zw, zw + .04)):
                 rs.box(b, COL['rail'], 'shell-rail')
