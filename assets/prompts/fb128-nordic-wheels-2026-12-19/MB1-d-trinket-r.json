@@ -1,0 +1,170 @@
+{
+ "id": "FB128-MB1-d-trinket-r",
+ "step": "d-trinket-r",
+ "frame": "MB1",
+ "room": "master",
+ "style": "nordic",
+ "kind": "default",
+ "slot": "trinket-dish",
+ "product": "trinket-dish-cj-organic-ceramic-tray-black",
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "crop_px": [
+  560,
+  560,
+  1520,
+  1100
+ ],
+ "image1": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-trinket-r/crop.png",
+ "image1_sha256": "a9e98d402667e98195140d6db6bbca6ab99e8d2bfc11f784ff3574978b0c5724",
+ "refs": [
+  {
+   "path": "/home/user/homedesign-app/assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2.webp",
+   "src": "fb122-post-fade-2026-12-19",
+   "card_id": "trinket-dish-cj-organic-ceramic-tray-black",
+   "sha256": "4a8e5103b87dd23f6dc49c0877cfff482086cc257fce1e8d814d768236fa8e48"
+  }
+ ],
+ "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY one small sand-coloured organic ceramic tray, the product in image 2: a hand-formed oval stoneware tray 16 x 11 cm and 4 cm high, sand beige with fine dark speckles, a soft wavy raised rim and a matte glaze, exactly its colour, shape and texture as in image 2 (not black, not white, not glossy). It lies flat on the top of the LEFT nightstand, just in front of the white vase, its long side parallel to the nightstand front, about three fifths of the vase's width. Lit by the room's soft daylight, with a soft contact shadow on the nightstand top. Everything else in image 1 stays exactly the same: the vase, the nightstand, the wall, the bed and the bedding, the camera, the framing and the exposure. No text, no logo, no extra objects.",
+ "usd": 0.1026,
+ "ledger": "status/render-ledger.json",
+ "register": {
+  "method": "sift-affine",
+  "inliers": 634,
+  "median_residual_px": 0.21,
+  "unchanged_share": 0.9522,
+  "affine": [
+   [
+    0.99989,
+    0.0003,
+    -0.06897
+   ],
+   [
+    -2e-05,
+    0.99223,
+    2.11039
+   ]
+  ]
+ },
+ "cut": {
+  "alpha_px": 3968,
+  "alpha_255_px": 2468,
+  "shadow_px": 871,
+  "bbox_px": [
+   895,
+   812,
+   1000,
+   853
+  ],
+  "shadow_min": 0.956,
+  "opts": {
+   "t_hi": 9.0,
+   "t_lo": 4.5,
+   "close": 7,
+   "open": 3,
+   "min_area": 400,
+   "feather": 1.2,
+   "influence": 10,
+   "shadow_floor": 0.35,
+   "keep_largest": 1,
+   "shade_ab": 3.5
+  },
+  "recon_vs_edit_pct_gt8_in_zone": 11.89
+ },
+ "finish": {
+  "step": "d-trinket-r",
+  "refit": {
+   "scale": 0.654,
+   "anchor": "bottom",
+   "pieces": [
+    {
+     "anchor_px": [
+      955.5,
+      852.0
+     ],
+     "px": 2996
+    }
+   ],
+   "why": "card width 16 cm = 68 px at the contact (size2 back-projection); drawn 104 px"
+  },
+  "recolour_ab": null,
+  "drop_dark": null,
+  "keep_hue": null,
+  "before": {
+   "sharp": 0.873,
+   "grain": 8.514,
+   "p05": 11.817,
+   "plate_p05": 3.51
+  },
+  "sharp": [
+   {
+    "before": 0.873,
+    "after": 1.06,
+    "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+   }
+  ],
+  "grain": [
+   {
+    "before": 8.621,
+    "after": 1.729,
+    "how": "a flat-interior gaussian sigma 4 + nl-means h 12"
+   },
+   {
+    "before": 1.729,
+    "after": 1.129,
+    "how": "a flat-interior gaussian sigma 0.7"
+   }
+  ],
+  "core_mean_dE76": 0.86,
+  "alpha_px_before": 1688,
+  "alpha_px_after": 1516,
+  "after": {
+   "sharp": 1.041,
+   "grain": 1.129,
+   "p05": 28.069
+  }
+ },
+ "postcut": {
+  "step": "d-trinket-r",
+  "src": "",
+  "ops": [
+   {
+    "op": "keep_hue",
+    "args": {
+     "hue_from": 55,
+     "hue_to": 100,
+     "chroma_min": 12,
+     "close": 21,
+     "open": 2
+    },
+    "px": 3336
+   },
+   {
+    "op": "keep_largest",
+    "args": {
+     "n": 1
+    }
+   },
+   {
+    "op": "shadow_ring",
+    "args": 12
+   }
+  ],
+  "alpha_px_before": 3968,
+  "alpha_px_after": 3814
+ },
+ "retake_of": "d-trinket",
+ "refit": {
+  "scale": 0.654,
+  "anchor": "bottom",
+  "why": "card width 16 cm = 68 px at the contact (size2 back-projection); drawn 104 px"
+ },
+ "sku": "CJYD314160101AZ",
+ "option": {
+  "color": "sand-color"
+ },
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the reference and the settings are kept",
+ "references_policy": "image 2 is our QA-passed studio still only; no SKU photo was sent",
+ "round": "FB128 round 3 (one retake per id, studio-stills 7)"
+}

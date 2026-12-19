@@ -360,7 +360,59 @@
    "lamp": {
     "kind": "sconce",
     "strength": 0.22
-   }
+   },
+   "dropped": "replaced by the retake d-bedwall-r (FB128 round 3: the card's flush half-drum shape and size, QA d-bedwall)"
+  },
+  "d-bedwall-r": {
+   "kind": "default",
+   "slot": "bedside-sconces",
+   "product": "bedside-sconces-cj-linen-half-drum-black-trim",
+   "retake_of": "d-bedwall",
+   "crop": [
+    780,
+    330,
+    2140,
+    1095
+   ],
+   "refs": [
+    "R-nordic-master-studio-still-bedside-sconces-1"
+   ],
+   "zone": {
+    "labels": [
+     [
+      "bedside-sconces",
+      60
+     ]
+    ],
+    "boxes": [
+     [
+      840,
+      400,
+      1080,
+      640
+     ],
+     [
+      1740,
+      400,
+      2000,
+      660
+     ]
+    ]
+   },
+   "lamp": {
+    "kind": "sconce",
+    "strength": 0.22
+   },
+   "cut": {
+    "keep_largest": 2
+   },
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY two wall sconces, one on the wall above each nightstand, each the product in image 2: a flush half-drum wall sconce, a half cylinder of slubby oat linen 25 cm wide and 21 cm tall, its flat back fixed directly and flat against the wall, with NO arm, NO stem, NO rod and NO base under it, thin black piping along its top and bottom edges and along both vertical edges, exactly its shape, linen and piping as in image 2. One sconce is on the wall above the far LEFT nightstand, beside the window, and one on the wall above the RIGHT nightstand, each centred over its nightstand with its bottom about 45 cm above the nightstand top. Each sconce is 25 cm wide, about one seventh of the headboard's width, and a little wider than it is tall. Both are switched on: a soft warm glow inside the linen only. The soft daylight on the wall stays exactly as it is; no new pool of light on the wall and no hard shadows. Everything else in image 1 stays exactly the same: the walls, the wainscot and its rail, the headboard, the bed, the bedding, the pillows, the nightstands, the curtain, the camera, the framing and the exposure. No text, no logo, no extra objects.",
+   "true_black": true,
+   "max_blur": 1.2,
+   "band_sharp": [
+    0.9,
+    1.1
+   ]
   },
   "d-vase": {
    "kind": "default",
@@ -412,7 +464,70 @@
     "scale": 0.68,
     "anchor": "bottom",
     "why": "card width 16 cm; drawn 1.41-1.47x (size/size2.json)"
-   }
+   },
+   "dropped": "replaced by the retake d-trinket-r (FB128 round 3: the Sand SKU CJYD314160101AZ, QA G2)"
+  },
+  "d-trinket-r": {
+   "kind": "default",
+   "slot": "trinket-dish",
+   "product": "trinket-dish-cj-organic-ceramic-tray-black",
+   "option": {
+    "color": "sand-color"
+   },
+   "sku": "CJYD314160101AZ",
+   "retake_of": "d-trinket",
+   "crop": [
+    560,
+    560,
+    1520,
+    1100
+   ],
+   "refs": [
+    "R-nordic-master-studio-still-trinket-dish-2"
+   ],
+   "zone": {
+    "boxes": [
+     [
+      880,
+      798,
+      1001,
+      864
+     ]
+    ]
+   },
+   "cut": {
+    "influence": 10,
+    "keep_largest": 1
+   },
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY one small sand-coloured organic ceramic tray, the product in image 2: a hand-formed oval stoneware tray 16 x 11 cm and 4 cm high, sand beige with fine dark speckles, a soft wavy raised rim and a matte glaze, exactly its colour, shape and texture as in image 2 (not black, not white, not glossy). It lies flat on the top of the LEFT nightstand, just in front of the white vase, its long side parallel to the nightstand front, about three fifths of the vase's width. Lit by the room's soft daylight, with a soft contact shadow on the nightstand top. Everything else in image 1 stays exactly the same: the vase, the nightstand, the wall, the bed and the bedding, the camera, the framing and the exposure. No text, no logo, no extra objects.",
+   "refit": {
+    "scale": 0.654,
+    "anchor": "bottom",
+    "why": "card width 16 cm = 68 px at the contact (size2 back-projection); drawn 104 px"
+   },
+   "postcut": [
+    [
+     "keep_hue",
+     {
+      "hue_from": 55,
+      "hue_to": 100,
+      "chroma_min": 12,
+      "close": 21,
+      "open": 2
+     }
+    ],
+    [
+     "keep_largest",
+     {
+      "n": 1
+     }
+    ],
+    [
+     "shadow_ring",
+     12
+    ]
+   ],
+   "no_edge_fix": true
   },
   "d-candles": {
    "kind": "default",

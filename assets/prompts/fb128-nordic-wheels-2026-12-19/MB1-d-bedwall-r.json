@@ -1,0 +1,236 @@
+{
+ "id": "FB128-MB1-d-bedwall-r",
+ "step": "d-bedwall-r",
+ "frame": "MB1",
+ "room": "master",
+ "style": "nordic",
+ "kind": "default",
+ "slot": "bedside-sconces",
+ "product": "bedside-sconces-cj-linen-half-drum-black-trim",
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "crop_px": [
+  780,
+  330,
+  2140,
+  1095
+ ],
+ "image1": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/MB1/d-bedwall-r/crop.png",
+ "image1_sha256": "a005b485648319668c3b6c8383d4b115605ff055dd7ea754a9bfb9706f70e8c8",
+ "refs": [
+  {
+   "path": "/home/user/homedesign-app/assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-bedside-sconces-1.webp",
+   "src": "fb123-post-2026-12-19",
+   "card_id": "bedside-sconces-cj-linen-half-drum-black-trim",
+   "sha256": "33567a3d55bcffb7bd105dfb0c9fc17d4541605633d9424d42dc983733861d66"
+  }
+ ],
+ "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY two wall sconces, one on the wall above each nightstand, each the product in image 2: a flush half-drum wall sconce, a half cylinder of slubby oat linen 25 cm wide and 21 cm tall, its flat back fixed directly and flat against the wall, with NO arm, NO stem, NO rod and NO base under it, thin black piping along its top and bottom edges and along both vertical edges, exactly its shape, linen and piping as in image 2. One sconce is on the wall above the far LEFT nightstand, beside the window, and one on the wall above the RIGHT nightstand, each centred over its nightstand with its bottom about 45 cm above the nightstand top. Each sconce is 25 cm wide, about one seventh of the headboard's width, and a little wider than it is tall. Both are switched on: a soft warm glow inside the linen only. The soft daylight on the wall stays exactly as it is; no new pool of light on the wall and no hard shadows. Everything else in image 1 stays exactly the same: the walls, the wainscot and its rail, the headboard, the bed, the bedding, the pillows, the nightstands, the curtain, the camera, the framing and the exposure. No text, no logo, no extra objects.",
+ "usd": 0.1026,
+ "ledger": "status/render-ledger.json",
+ "register": {
+  "method": "sift-affine",
+  "inliers": 532,
+  "median_residual_px": 0.374,
+  "unchanged_share": 0.8218,
+  "affine": [
+   [
+    0.99908,
+    -0.00048,
+    0.37084
+   ],
+   [
+    -9e-05,
+    0.99104,
+    2.94012
+   ]
+  ]
+ },
+ "cut": {
+  "alpha_px": 25732,
+  "alpha_255_px": 22673,
+  "shadow_px": 8710,
+  "bbox_px": [
+   937,
+   428,
+   1930,
+   572
+  ],
+  "sconce_place": [
+   {
+    "name": "right",
+    "drawn_bbox": [
+     1832,
+     608,
+     1978,
+     738
+    ],
+    "drawn_w": 147,
+    "drawn_h": 131,
+    "scale": 0.905,
+    "source": "right",
+    "centre_from": [
+     1905.0,
+     673.0
+    ],
+    "centre_to": [
+     1864,
+     487
+    ],
+    "target_w": 133,
+    "target_h": 118.5,
+    "why": "card 25 cm = 133 px (5.34 px/cm); hung at the clay centre (the edit drew it standing on the nightstand)"
+   },
+   {
+    "name": "right",
+    "drawn_bbox": [
+     1832,
+     608,
+     1978,
+     738
+    ],
+    "drawn_w": 147,
+    "drawn_h": 131,
+    "scale": 0.667,
+    "source": "right",
+    "centre_from": [
+     1905.0,
+     673.0
+    ],
+    "centre_to": [
+     985,
+     529
+    ],
+    "target_w": 98,
+    "target_h": 87.3,
+    "why": "the edit hid the left sconce behind the headboard: the right one, scaled to 98 px (3.93 px/cm at the far wall) and hung at the clay centre"
+   }
+  ]
+ },
+ "finish": {
+  "step": "d-bedwall-r",
+  "refit": null,
+  "recolour_ab": null,
+  "drop_dark": null,
+  "keep_hue": null,
+  "before": {
+   "sharp": 1.805,
+   "grain": 4.7,
+   "p05": 9.877,
+   "plate_p05": 3.51
+  },
+  "sharp": [
+   {
+    "before": 1.805,
+    "after": 1.297,
+    "how": "premultiplied blur sigma 0.95"
+   },
+   {
+    "before": 1.462,
+    "after": 1.198,
+    "how": "premultiplied blur sigma 1.00"
+   }
+  ],
+  "lamp": {
+   "kind": "sconce",
+   "shade_px": 21596,
+   "screen_A": 0.625,
+   "colour": [
+    1.0,
+    0.8,
+    0.55
+   ],
+   "shade_top_quarter_L": 93.1,
+   "light": "light.png (RGB screen x 255; publish as light/<product>.png)",
+   "strength": 0.22,
+   "pieces": [
+    {
+     "centre": [
+      1863.0,
+      486.5
+     ],
+     "radius_px": 64.0
+    },
+    {
+     "centre": [
+      985.0,
+      528.5
+     ],
+     "radius_px": 47.0
+    }
+   ],
+   "lamp_check": {
+    "shade_L": 93.0,
+    "H": 38.9,
+    "S": 23.9,
+    "light_layer_mean": 6.24,
+    "verdict": "looks lit, outside G1.10's H/S"
+   }
+  },
+  "grain": [
+   {
+    "before": 0.817,
+    "after": 0.95,
+    "how": "grain field seed 1541, 0.55 (8-bit) x midtone weight"
+   },
+   {
+    "before": 0.75,
+    "after": 0.9,
+    "how": "grain field seed 1541, 0.55 (8-bit) x midtone weight"
+   }
+  ],
+  "core_mean_dE76": 12.07,
+  "alpha_px_before": 25732,
+  "alpha_px_after": 26667,
+  "after": {
+   "sharp": 1.195,
+   "grain": 0.9,
+   "p05": 47.559
+  }
+ },
+ "retake_of": "d-bedwall",
+ "refit": null,
+ "sku": null,
+ "option": null,
+ "sconce_place": {
+  "items": [
+   {
+    "name": "right",
+    "search": [
+     1800,
+     540,
+     2100,
+     760
+    ],
+    "min_w": 60,
+    "target_w": 133,
+    "to": [
+     1864,
+     487
+    ],
+    "why": "card 25 cm = 133 px (5.34 px/cm); hung at the clay centre (the edit drew it standing on the nightstand)"
+   },
+   {
+    "name": "left",
+    "search": [
+     950,
+     560,
+     1200,
+     760
+    ],
+    "min_w": 40,
+    "from": "right",
+    "target_w": 98,
+    "to": [
+     985,
+     529
+    ],
+    "why": "the edit hid the left sconce behind the headboard: the right one, scaled to 98 px (3.93 px/cm at the far wall) and hung at the clay centre"
+   }
+  ]
+ },
+ "seed": "not seedable (nano-banana-2): the prompt, the input crop (sha256), the reference and the settings are kept",
+ "references_policy": "image 2 is our QA-passed studio still only; no SKU photo was sent",
+ "round": "FB128 round 3 (one retake per id, studio-stills 7)"
+}
