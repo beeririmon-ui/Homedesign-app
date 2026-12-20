@@ -1706,5 +1706,69 @@
    "publish_spot_check": "PASS",
    "rnd2_combos": "MB0 233 + MB1 110, all 0"
   }
+ },
+ "round11": {
+  "date": "2026-12-20",
+  "by": "qa-agent",
+  "scope": "FB128 round 11 re-QA, changed item only (EFF1.2): the still R-nordic-master-studio-still-trinket-dish-2-v3.webp (R10-1 fix), against the untouched original and -v2",
+  "method": [
+   "sha256: -v3 504960688d7e... = round11.still_fix_B; original 4a8e5103... and -v2 d6ab5302... unchanged",
+   "my own diff of -v3 against the original, pixel by pixel (scratchpad qa128r11/still.py): changed region = silhouette (holes filled); rings 1, 2, 4 and 40 px outside it; L* profiles across the right wall (rows 200, 220, 240, 260, x 392-411) and under the base (columns 150, 200, 250, y 316-341)",
+   "colour: CIEDE2000 on the 5-px-eroded silhouette core, L* 10-90 percentile band, against #D6C3A3 (Lab 79.5 / 1.7 / 18.5) with only the L* shift, the same measure as round 10 (qa10/lab.py); texture by high-pass (sigma 1.2) std on the same core",
+   "eye: original | -v2 | -v3 at x1 (512) and x2, and at x4 nearest on the right wall, under the base, the left rim and the top rim",
+   "no render, no spend, nothing published, no approval changed"
+  ],
+  "bottom_line": "PASS. R10-1 is closed. -v3 changes only the dish: 44,745 px, bbox 75-405 x 150-333, 0 px changed outside the silhouette, and a max dRGB of 0 against the original in the rings 1, 2, 4 and 40 px outside it (-v2: 35-37). The cast shadow on the right wall and the contact line and cast shadow under the base are the original's pixels (for example row 240: 60.4 L*, as the original; -v2 68.3. Column 150: the contact line 44.0 / 33.6, as the original; -v2 51.7 / 41.4). At x1, x2 and x4 there is no pale outline on the right and no light line under the base: the dish sits on its shadow. Colour: core dE00 1.16 against #D6C3A3 with the L* shift (Lab 64.2 / 2.23 / 16.85; the original 4.81; ruling 6 acceptance <= 3; record 0.72). The texture is kept (high-pass std 7.65 -> 7.79). The product is whole, with no halo; the backdrop is unchanged. The d-trinket-r wheel thumbnail and the strip can switch to -v3.",
+  "still": {
+   "R-nordic-master-studio-still-trinket-dish-2-v3.webp": {
+    "verdict": "PASS (R10-1 closed)",
+    "sha256": "504960688d7eee1c6e98f42e7a613ad792421915b7c582f50277d69feeb17a36",
+    "fringe": "none at x1, x2 or x4. 0 px outside the silhouette changed; the 2,800 px that -v2 lifted outside it are back to the original in -v3 (v2-only 2800, v3-only 0). The mean L* 1-3 px outside the silhouette is 58.39, the same as the original (-v2 62.96). Right wall rows 200-240: the rim is recoloured up to x 401-404, and the shadow from there on matches the original exactly. Base columns 150 / 200 / 250: the dish is recoloured to y 326 / 332 / 326, and the contact line and cast shadow below match the original exactly",
+    "colour": {
+     "core_lab": [
+      64.18,
+      2.23,
+      16.85
+     ],
+     "card_lab": [
+      79.5,
+      1.7,
+      18.47
+     ],
+     "de00_L_shift": 1.16,
+     "de00_L_shift_v2": 1.11,
+     "de00_L_shift_original": 4.81,
+     "ruling": "ruling 6: dE00 <= 3, PASS"
+    },
+    "whole": "the whole dish is recoloured (0 px of the silhouette unchanged); the rim, the wavy edge and the base are complete, nothing is cut, and nothing stands in front of it. The canvas is 512 x 512 with clear margins (bbox 75-405 x 150-333). Backdrop corner Lab 92.2 / 1.2 / 6.9 (spec 92/1/7 +-1), unchanged",
+    "info": "At x4 only: along the top and left outer rim the 1-px anti-aliased edge keeps a little of the original's warmth (inner band b* -5.9 against -7.7 in the core); at x1 and x2 it reads as the rim's own light edge. Below the EFF1.3 line: no fix, no backlog. The still exists only as a 512 webp (as do the original and -v2); there is no 1024 PNG beside it"
+   }
+  },
+  "thumbnail": "PASS: the d-trinket-r wheel set (MB0 and MB1) and the product strip can switch studio from R-nordic-master-studio-still-trinket-dish-2.webp to R-nordic-master-studio-still-trinket-dish-2-v3.webp. This must happen before HD_PUBLIC=1 (ruling 6: the current still is warmer than the Sand SKU that is sold). The original and -v2 stay as backups and are not deleted. -v3 is not yet in any still index, manifest or assets/manifest.json row; that row is written at publish (studio-stills chapter 5, status not QA'd -> QA passed round 11)",
+  "publishable_now": {
+   "HD_PUBLIC": 0,
+   "still": [
+    "R-nordic-master-studio-still-trinket-dish-2-v3.webp as the studio still of the d-trinket-r sets in MB0 and MB1 and in the strip"
+   ]
+  },
+  "fix_list": [
+   {
+    "owner": "render-agent",
+    "what": "index -v3 (still manifest and assets/manifest.json rows, sha256 504960688d7e...), point the d-trinket-r sets' studio in manifest-wheels-fb128-MB0.json and -MB1.json to it in a new block; original and -v2 untouched"
+   },
+   {
+    "owner": "frontend-dev (via manager)",
+    "what": "the thumbnail and the strip use -v3 for the trinket-dish wheel; the card owner still has to flip the in_room SKU to Sand (CJYD314160101AZ) before HD_PUBLIC=1 (round 11 note)"
+   },
+   {
+    "owner": "manager",
+    "what": "board: R10-1 closed"
+   }
+  ],
+  "counts": {
+   "items_checked": 1,
+   "pass": 1,
+   "fail": 0
+  }
  }
 }

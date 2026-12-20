@@ -1098,5 +1098,74 @@
    "publish_files_checked": 13,
    "publish_files_ok": 13
   }
+ },
+ "round5": {
+  "date": "2026-12-20",
+  "by": "qa-agent",
+  "scope": "FB130 round 5 re-QA, changed item only (EFF1.2): K-girl v-bedding-2 round-5 fix of R4-K1 (seam_restore, fix box 930,895-1015,985), before = v-bedding-2/qa4/; RND2 over the 16 K-girl bed-group states; sha256 spot check of the round-5 part-A publish (commit ef538166: K-girl d-pillow, d-toy, d-bedding-r3; W0 d-sconce with its light row)",
+  "method": [
+   "independent recomposite with my round-4 script, unchanged (scratchpad qa130r5/rebuild.py; kg5.py, seam.py): plate LANCZOS to 2720, shadow multiply, layer over, light screen x (1 - every alpha)",
+   "file diff: v-bedding-2/layer.png = r5/layer.png (sha256 ce81133e); against qa4/layer.png (a1db57f9) 3758 px changed, bbox x 930-1004, y 910-980, 0 px outside the fix box, alpha 0 px changed; shadow.png byte-identical to qa4 (baf83862); d-pillow, d-toy, d-bedding, d-cushion layer and shadow byte-identical to their qa4/ copies; cfg.json differs from cfg.qa4.json only by post_r5",
+   "eye: alone (no pillow, bunny), with the pillow, with the bunny, full stack; qa4 | r5 at x1 and x2, qa3 | qa4 | r5 at x3-x4 only to locate; the render-agent sheet sheet-nordic-girl-K-girl-r5.jpg read as a cross-check",
+   "numbers: mean horizontal L* step per column over y 912-950 and per row over x 930-1010, qa4 against r5",
+   "RND2: 16 states (bedding d / v-2 x pillow x bunny x cushion) against the default stack outside the union of the involved zones, and each state r5 against the same state with qa4",
+   "repo: scripts/render/tests 12 passed",
+   "no render, no spend, nothing published, no approval changed"
+  ],
+  "bottom_line": "PASS. R4-K1 is closed: the rectangular seam at the fill's lower right is gone in every state. At x1 and x2, alone, with the pillow, with the bunny and in the full stack, the duvet folds run on from the clean duvet into the fill, with no hard vertical edge at x ~972, no hard bottom edge at y ~963 and no flat lighter block. The column step at x 972 fell from 1.05 to 0.35 L* per px (the median of the area is 0.43). RND2 is 0 in all 16 bed-group states. Nothing changed outside the fix box against qa4 (2739-3698 px per v-2 state, the d states 0). The round-5 publish is sha256-identical to the qa4 copies (9 of 9). After this file is published, the K-girl bedding wheel can drop blocks_public (conditions below).",
+  "layers": {
+   "K-girl": {
+    "v-bedding-2-r5": {
+     "verdict": "PASS (R4-K1 closed)",
+     "file": "$HD_SCRATCH/fb130/girl/K-girl/v-bedding-2/layer.png = r5/layer.png, sha256 ce81133ec67406dc9e84547428324a09a017a646f9a0a9e274c3461c1e3769fa; shadow baf838629e681476590aa4a6a5487d39f1d7a3bcb7b48221a0885b6d41d4a9fa (unchanged)",
+     "note": "x1: in all four states the bed reads as one striped duvet over the sheet; the old lighter box right of the bunny's skirt is gone. x2: from x ~930 the folds carry on diagonally into the clean duvet, in phase; there is no corner, and the bottom of the fill meets the duvet with no line. The R3 items stay fixed: no bunny legs, knee, dark box or pillow fragments when the layer is shown alone. Gate SHARP 1.29 (qa4 1.30) as before, not seen by eye.",
+     "info": "At x3-x4 only: a faint vertical tone step at x 963-964, y ~912-950, where the restored duvet starts (about +1.2 L* over 2 px, the same sign in 89% of the rows; the step is 1.05 L* per px at x 964 against a median of 0.45). Not visible at x1 or x2 in any state. Below the EFF1.3 line (about dE00 0.8): no fix, no backlog."
+    }
+   }
+  },
+  "combinations": {
+   "rnd2": {
+    "K-girl": {
+     "bed_group_states": 16,
+     "outside_union_worst_px": 0,
+     "vs_qa4_outside_fix_box_worst_px": 0,
+     "vs_qa4_changed_px": "d states 0; v-2 states 2739-3698 (the bunny states 2739-2753, without the bunny 3644-3698), all inside the fix box"
+    }
+   },
+   "eye": "the 8 v-bedding-2 states at x1 natural; the 8 d-bedding states are pixel-identical to qa4",
+   "files": "/tmp/claude-0/s/100825359818/scratchpad/qa130r5/rnd2_16.json, v/"
+  },
+  "publish_check": {
+   "result": "PASS",
+   "detail": "9 of 9 files of commit ef538166 are sha256-identical to their <step>/qa4/ copies: K-girl d-pillow layer and shadow (pillowcase ...-r4), d-toy layer and shadow (toys ...-r4), d-bedding-r3 layer and shadow (bedding ...-dune-r3); W0 d-sconce layer, shadow and light (wall-sconce ...-r4). The qa4 copies have mtimes of 10:09-10:16 UTC, before the QA round-4 commit ddef80a1 (10:33:13). The fb130 girl and work asset trees are clean against HEAD."
+  },
+  "blocks_public": {
+   "K-girl bedding wheel": "can drop blocks_public once v-bedding-2-r5 is published, on these conditions: (1) it goes to a new file (the published v-bedding-2 set is the round-1 file and is not overwritten; bedding-cj-stripe-cotton-single-set-light-brown-r3.png is unused, or use the next free name) and the set's layer points to that file; (2) the published file is sha256 ce81133e... (= r5/layer.png), and the shadow stays baf83862...; (3) repocheck132 K-girl shows 0 px outside the union and every file identical to the scratch twin. The default set is already d-bedding-r3 (PASS in round 4). This only takes the wheel back to the same state as the other wheels: HD_PUBLIC stays 0, and HD_PUBLIC=1 still needs the full milestone audit (EFF1.2)."
+  },
+  "publishable_now": {
+   "HD_PUBLIC": 0,
+   "K-girl": [
+    "v-bedding-2-r5 (new file, replaces the v-bedding-2 set of the bedding wheel; then drop blocks_public, see above)"
+   ]
+  },
+  "fix_list": [
+   {
+    "owner": "render-agent",
+    "what": "publish v-bedding-2-r5 under a new name (HD_PUBLIC=0), set the bedding wheel's v-bedding-2 set to it, run repocheck132, and set wheels.bedding.blocks_public to false (with a note citing QA round 5)"
+   },
+   {
+    "owner": "manager",
+    "what": "board: R4-K1 closed; pass the wheel_manifest line and the blocks_public change on to frontend-dev"
+   }
+  ],
+  "counts": {
+   "checked": 1,
+   "pass": 1,
+   "fail": 0,
+   "publish_files_checked": 9,
+   "publish_files_ok": 9,
+   "rnd2_states": 16,
+   "rnd2_worst_px": 0
+  }
  }
 }
