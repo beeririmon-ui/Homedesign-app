@@ -10827,6 +10827,2512 @@
     ]
    },
    "atlas": "as rounds 2-3: review manifests only, 0 share-build files"
+  },
+  "frames": {
+   "K-girl": {
+    "steps": {
+     "d-pillow": {
+      "status": "round-4 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/girl/K-girl/d-pillow/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/girl/K-girl/d-pillow/shadow.png",
+      "qa3": "$HD_SCRATCH/fb130/girl/K-girl/d-pillow/qa3/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            444,
+            760
+           ],
+           [
+            520,
+            736
+           ],
+           [
+            820,
+            740
+           ],
+           [
+            830,
+            776
+           ],
+           [
+            880,
+            780
+           ],
+           [
+            976,
+            904
+           ],
+           [
+            940,
+            930
+           ],
+           [
+            720,
+            980
+           ],
+           [
+            660,
+            1000
+           ],
+           [
+            524,
+            984
+           ],
+           [
+            480,
+            940
+           ],
+           [
+            450,
+            840
+           ]
+          ]
+         ],
+         "band": 8,
+         "r": 18,
+         "soften": 3
+        }
+       },
+       {
+        "fix": "clip_mask",
+        "opts": {
+         "polys": [
+          [
+           [
+            470,
+            884
+           ],
+           [
+            512,
+            884
+           ],
+           [
+            508,
+            900
+           ],
+           [
+            512,
+            930
+           ],
+           [
+            522,
+            962
+           ],
+           [
+            516,
+            976
+           ],
+           [
+            498,
+            982
+           ],
+           [
+            470,
+            980
+           ]
+          ],
+          [
+           [
+            842,
+            722
+           ],
+           [
+            875,
+            722
+           ],
+           [
+            875,
+            792
+           ],
+           [
+            848,
+            792
+           ],
+           [
+            843,
+            778
+           ]
+          ]
+         ],
+         "feather": 1.0,
+         "shadow_fill": true,
+         "why": "R2 QA K-girl d-pillow: the hard dark-brown wedge between the headboard and the pillow (the plate headboard shows again) and the pale wall box at the top edge next to the bunny; R3 QA r2: the round-2 box [790,722,860,768] cut the back pillow's ruffled corner straight and left a grey wisp; replaced by a polygon right of the ruffle (x >= 842, under the bunny's edge) that drops only the pale wall-tone bits, so the qa1 round corner comes back"
+        }
+       },
+       {
+        "fix": "edge_rebuild",
+        "opts": {
+         "x0": 842,
+         "x1": 892,
+         "y_top": 722,
+         "y_bot": 800,
+         "arc": 1.5,
+         "why": "R4 QA r3 K-girl d-pillow: the clip polygon [842-875 x 722-792] cut a 30 x 15 px notch into the front pillow's top edge and left an orphan stub (x 876-884); the clip now ends at the pillow's top edge: across x 842-892 the top outline runs from the layer's own edge at both ends (y ~782), bowed 1.5 px, the notch filled with the pillow below it, the stub and the pale wall bits above the outline gone; so the layer reads whole with the bunny off",
+         "inpaint": 4,
+         "grain_dy": 12,
+         "soft": 1.8
+        }
+       }
+      ],
+      "post_finish": null,
+      "post130": [
+       [
+        "poly",
+        {
+         "polys": [
+          [
+           [
+            444,
+            760
+           ],
+           [
+            520,
+            736
+           ],
+           [
+            820,
+            740
+           ],
+           [
+            830,
+            776
+           ],
+           [
+            880,
+            780
+           ],
+           [
+            976,
+            904
+           ],
+           [
+            940,
+            930
+           ],
+           [
+            720,
+            980
+           ],
+           [
+            660,
+            1000
+           ],
+           [
+            524,
+            984
+           ],
+           [
+            480,
+            940
+           ],
+           [
+            450,
+            840
+           ]
+          ]
+         ],
+         "band": 8,
+         "r": 18,
+         "soften": 3
+        }
+       ],
+       [
+        "clip_mask",
+        {
+         "polys": [
+          [
+           [
+            470,
+            884
+           ],
+           [
+            512,
+            884
+           ],
+           [
+            508,
+            900
+           ],
+           [
+            512,
+            930
+           ],
+           [
+            522,
+            962
+           ],
+           [
+            516,
+            976
+           ],
+           [
+            498,
+            982
+           ],
+           [
+            470,
+            980
+           ]
+          ],
+          [
+           [
+            842,
+            722
+           ],
+           [
+            875,
+            722
+           ],
+           [
+            875,
+            792
+           ],
+           [
+            848,
+            792
+           ],
+           [
+            843,
+            778
+           ]
+          ]
+         ],
+         "feather": 1.0,
+         "shadow_fill": true,
+         "why": "R2 QA K-girl d-pillow: the hard dark-brown wedge between the headboard and the pillow (the plate headboard shows again) and the pale wall box at the top edge next to the bunny; R3 QA r2: the round-2 box [790,722,860,768] cut the back pillow's ruffled corner straight and left a grey wisp; replaced by a polygon right of the ruffle (x >= 842, under the bunny's edge) that drops only the pale wall-tone bits, so the qa1 round corner comes back"
+        }
+       ]
+      ],
+      "finish": {
+       "before": {
+        "sharp": 0.634,
+        "grain": 2.5,
+        "p05": 15.13,
+        "plate_p05": 9.363
+       },
+       "after": {
+        "sharp": 1.097,
+        "grain": 1.15,
+        "p05": 14.673
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        445,
+        731,
+        978,
+        1006
+       ],
+       "alpha_px": 102988,
+       "shadow_px": 640,
+       "pasted": {
+        "score": 1.0,
+        "fails": [
+         "EDGE x1"
+        ],
+        "sharp_ratio": 1.138,
+        "grain_ratio": 1.15,
+        "edge_rows_x1": 1,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "QA r3 FAIL (notch without the bunny): round 4 on the qa3 files (fix132 r4 = qa3 + cfg post_r4): edge_rebuild x 842-892, the top outline from the layer own edge at both ends (y 782), bowed 1.5 px, 1.8 px ramp; the 30 x 15 px notch filled (Telea inpaint from the pillow round it + the weave 12 rows below), the orphan stub (x 876-884) and the pale wall bits above the line gone; reads whole with the bunny off (sheet row 1) and on (row 2). Pasted: EDGE x1 = the pillow top against the wall (natural edge), SHARP 1.14. Info: two tiny bright specks on the new top line at x3 only (the stub highlight), under the EFF1.3 line"
+     },
+     "d-toy": {
+      "status": "round-4 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/girl/K-girl/d-toy/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/girl/K-girl/d-toy/shadow.png",
+      "qa3": "$HD_SCRATCH/fb130/girl/K-girl/d-toy/qa3/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            1304,
+            604
+           ],
+           [
+            1336,
+            596
+           ],
+           [
+            1356,
+            660
+           ],
+           [
+            1380,
+            596
+           ],
+           [
+            1416,
+            600
+           ],
+           [
+            1400,
+            670
+           ],
+           [
+            1410,
+            740
+           ],
+           [
+            1400,
+            780
+           ],
+           [
+            1430,
+            860
+           ],
+           [
+            1432,
+            950
+           ],
+           [
+            1410,
+            976
+           ],
+           [
+            1280,
+            970
+           ],
+           [
+            1200,
+            956
+           ],
+           [
+            1196,
+            916
+           ],
+           [
+            1270,
+            900
+           ],
+           [
+            1296,
+            790
+           ],
+           [
+            1300,
+            720
+           ],
+           [
+            1320,
+            670
+           ]
+          ]
+         ],
+         "band": 5,
+         "r": 14,
+         "below": 0.85,
+         "soften": 3
+        }
+       },
+       {
+        "fix": "shift",
+        "opts": {
+         "dx": -470,
+         "dy": 10,
+         "why": "the edit sat the bunny on the duvet where the plate footboard stands (the edit had dropped the footboard); moved to its slot, the head of the bed (kids.json soft-toy: bed head), in front of the pillows"
+        }
+       },
+       {
+        "fix": "recut_poly",
+        "opts": {
+         "box": [
+          700,
+          580,
+          1000,
+          1010
+         ],
+         "poly": [
+          [
+           850,
+           607
+          ],
+          [
+           860,
+           617
+          ],
+          [
+           877,
+           663
+          ],
+          [
+           890,
+           700
+          ],
+          [
+           897,
+           700
+          ],
+          [
+           903,
+           663
+          ],
+          [
+           937,
+           605
+          ],
+          [
+           944,
+           612
+          ],
+          [
+           934,
+           665
+          ],
+          [
+           920,
+           705
+          ],
+          [
+           932,
+           735
+          ],
+          [
+           930,
+           770
+          ],
+          [
+           932,
+           793
+          ],
+          [
+           940,
+           823
+          ],
+          [
+           950,
+           870
+          ],
+          [
+           958,
+           912
+          ],
+          [
+           958,
+           940
+          ],
+          [
+           945,
+           948
+          ],
+          [
+           940,
+           963
+          ],
+          [
+           920,
+           968
+          ],
+          [
+           900,
+           965
+          ],
+          [
+           853,
+           955
+          ],
+          [
+           800,
+           952
+          ],
+          [
+           738,
+           955
+          ],
+          [
+           730,
+           945
+          ],
+          [
+           731,
+           918
+          ],
+          [
+           745,
+           902
+          ],
+          [
+           760,
+           900
+          ],
+          [
+           780,
+           910
+          ],
+          [
+           793,
+           930
+          ],
+          [
+           795,
+           905
+          ],
+          [
+           817,
+           857
+          ],
+          [
+           837,
+           810
+          ],
+          [
+           843,
+           790
+          ],
+          [
+           853,
+           757
+          ],
+          [
+           852,
+           723
+          ],
+          [
+           855,
+           697
+          ],
+          [
+           843,
+           663
+          ],
+          [
+           841,
+           620
+          ]
+         ],
+         "band": 4,
+         "shift": [
+          -470,
+          10
+         ],
+         "restore_all": true,
+         "feather": 0.9,
+         "shadow_drop": true,
+         "why": "R3 QA r2 K-girl d-toy: a hand polygon along the bunny outline (ears, head, arms, legs) snapped by GrabCut on the raw edit moved like the layer; the whole bunny from the raw: the left leg and foot restored, the wall halo round the ears and head and the bedding box at the right foot gone (replaces the round-2 clip_mask and fill_poly)"
+        }
+       },
+       {
+        "fix": "hem_shadow",
+        "opts": {
+         "box": [
+          720,
+          900,
+          975,
+          1005
+         ],
+         "depth": 0.2,
+         "peak": 3,
+         "sigma": 2.5,
+         "why": "R2 QA K-girl d-toy: a soft contact shadow on the duvet under the legs and the seat (it had none and floated)"
+        }
+       },
+       {
+        "fix": "poly_clip",
+        "opts": {
+         "box": [
+          758,
+          895,
+          815,
+          948
+         ],
+         "poly": [
+          [
+           850,
+           607
+          ],
+          [
+           860,
+           617
+          ],
+          [
+           877,
+           663
+          ],
+          [
+           890,
+           700
+          ],
+          [
+           897,
+           700
+          ],
+          [
+           903,
+           663
+          ],
+          [
+           937,
+           605
+          ],
+          [
+           944,
+           612
+          ],
+          [
+           934,
+           665
+          ],
+          [
+           920,
+           705
+          ],
+          [
+           932,
+           735
+          ],
+          [
+           930,
+           770
+          ],
+          [
+           932,
+           793
+          ],
+          [
+           940,
+           823
+          ],
+          [
+           950,
+           870
+          ],
+          [
+           958,
+           912
+          ],
+          [
+           958,
+           940
+          ],
+          [
+           945,
+           948
+          ],
+          [
+           940,
+           963
+          ],
+          [
+           920,
+           968
+          ],
+          [
+           900,
+           965
+          ],
+          [
+           853,
+           955
+          ],
+          [
+           800,
+           952
+          ],
+          [
+           738,
+           955
+          ],
+          [
+           730,
+           945
+          ],
+          [
+           731,
+           918
+          ],
+          [
+           745,
+           902
+          ],
+          [
+           760,
+           900
+          ],
+          [
+           766,
+           904
+          ],
+          [
+           770,
+           912
+          ],
+          [
+           771,
+           926
+          ],
+          [
+           772,
+           938
+          ],
+          [
+           777,
+           943
+          ],
+          [
+           800,
+           943
+          ],
+          [
+           808,
+           941
+          ],
+          [
+           803,
+           938
+          ],
+          [
+           796,
+           934
+          ],
+          [
+           790,
+           926
+          ],
+          [
+           790,
+           918
+          ],
+          [
+           795,
+           905
+          ],
+          [
+           817,
+           857
+          ],
+          [
+           837,
+           810
+          ],
+          [
+           843,
+           790
+          ],
+          [
+           853,
+           757
+          ],
+          [
+           852,
+           723
+          ],
+          [
+           855,
+           697
+          ],
+          [
+           843,
+           663
+          ],
+          [
+           841,
+           620
+          ]
+         ],
+         "feather": 0.8,
+         "shadow_drop": true,
+         "why": "R4 QA r3 K-girl d-toy: the foot-body gap taken out of the alpha: inside the gap box only, the alpha is kept inside the round-3 bunny polygon re-drawn there (it now follows the foot's right edge down to the leg's top edge at y 943, the arm tip and the arm's left edge up), so the plate pillow shows in the gap and the raw edit's dark background (L* 37) goes; the round-3 finished colours and the rest of the outline unchanged (a recut from the raw would undo the finish: grain 2.98)"
+        }
+       }
+      ],
+      "post_finish": null,
+      "post130": [
+       [
+        "poly",
+        {
+         "polys": [
+          [
+           [
+            1304,
+            604
+           ],
+           [
+            1336,
+            596
+           ],
+           [
+            1356,
+            660
+           ],
+           [
+            1380,
+            596
+           ],
+           [
+            1416,
+            600
+           ],
+           [
+            1400,
+            670
+           ],
+           [
+            1410,
+            740
+           ],
+           [
+            1400,
+            780
+           ],
+           [
+            1430,
+            860
+           ],
+           [
+            1432,
+            950
+           ],
+           [
+            1410,
+            976
+           ],
+           [
+            1280,
+            970
+           ],
+           [
+            1200,
+            956
+           ],
+           [
+            1196,
+            916
+           ],
+           [
+            1270,
+            900
+           ],
+           [
+            1296,
+            790
+           ],
+           [
+            1300,
+            720
+           ],
+           [
+            1320,
+            670
+           ]
+          ]
+         ],
+         "band": 5,
+         "r": 14,
+         "below": 0.85,
+         "soften": 3
+        }
+       ],
+       [
+        "shift",
+        {
+         "dx": -470,
+         "dy": 10,
+         "why": "the edit sat the bunny on the duvet where the plate footboard stands (the edit had dropped the footboard); moved to its slot, the head of the bed (kids.json soft-toy: bed head), in front of the pillows"
+        }
+       ],
+       [
+        "recut_poly",
+        {
+         "box": [
+          700,
+          580,
+          1000,
+          1010
+         ],
+         "poly": [
+          [
+           850,
+           607
+          ],
+          [
+           860,
+           617
+          ],
+          [
+           877,
+           663
+          ],
+          [
+           890,
+           700
+          ],
+          [
+           897,
+           700
+          ],
+          [
+           903,
+           663
+          ],
+          [
+           937,
+           605
+          ],
+          [
+           944,
+           612
+          ],
+          [
+           934,
+           665
+          ],
+          [
+           920,
+           705
+          ],
+          [
+           932,
+           735
+          ],
+          [
+           930,
+           770
+          ],
+          [
+           932,
+           793
+          ],
+          [
+           940,
+           823
+          ],
+          [
+           950,
+           870
+          ],
+          [
+           958,
+           912
+          ],
+          [
+           958,
+           940
+          ],
+          [
+           945,
+           948
+          ],
+          [
+           940,
+           963
+          ],
+          [
+           920,
+           968
+          ],
+          [
+           900,
+           965
+          ],
+          [
+           853,
+           955
+          ],
+          [
+           800,
+           952
+          ],
+          [
+           738,
+           955
+          ],
+          [
+           730,
+           945
+          ],
+          [
+           731,
+           918
+          ],
+          [
+           745,
+           902
+          ],
+          [
+           760,
+           900
+          ],
+          [
+           780,
+           910
+          ],
+          [
+           793,
+           930
+          ],
+          [
+           795,
+           905
+          ],
+          [
+           817,
+           857
+          ],
+          [
+           837,
+           810
+          ],
+          [
+           843,
+           790
+          ],
+          [
+           853,
+           757
+          ],
+          [
+           852,
+           723
+          ],
+          [
+           855,
+           697
+          ],
+          [
+           843,
+           663
+          ],
+          [
+           841,
+           620
+          ]
+         ],
+         "band": 4,
+         "shift": [
+          -470,
+          10
+         ],
+         "restore_all": true,
+         "feather": 0.9,
+         "shadow_drop": true,
+         "why": "R3 QA r2 K-girl d-toy: a hand polygon along the bunny outline (ears, head, arms, legs) snapped by GrabCut on the raw edit moved like the layer; the whole bunny from the raw: the left leg and foot restored, the wall halo round the ears and head and the bedding box at the right foot gone (replaces the round-2 clip_mask and fill_poly)"
+        }
+       ],
+       [
+        "hem_shadow",
+        {
+         "box": [
+          720,
+          900,
+          975,
+          1005
+         ],
+         "depth": 0.2,
+         "peak": 3,
+         "sigma": 2.5,
+         "why": "R2 QA K-girl d-toy: a soft contact shadow on the duvet under the legs and the seat (it had none and floated)"
+        }
+       ]
+      ],
+      "finish": {
+       "before": {
+        "sharp": 1.033,
+        "grain": 2.967,
+        "p05": 15.59,
+        "plate_p05": 9.376
+       },
+       "after": {
+        "sharp": 1.028,
+        "grain": 1.117,
+        "p05": 15.877
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        727,
+        606,
+        961,
+        969
+       ],
+       "alpha_px": 41142,
+       "shadow_px": 3935,
+       "pasted": {
+        "score": 0.2,
+        "fails": [
+         "LIGHT 35 deg (indicative)"
+        ],
+        "sharp_ratio": 1.103,
+        "grain_ratio": 1.117,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "QA r3 FAIL (1) dark foot-body gap: poly_clip inside the gap box 758,895-815,948 with the round-3 bunny polygon re-drawn there (foot right edge down to the leg top at y 943, the arm tip, the arm left edge up); 771 px of the raw dark background dropped, the plate pillow shows in the gap; finished colours and the rest of the outline unchanged (a recut from the raw undid the finish: grain 2.98, so not used); shadow dropped under the removed pixels. (2) the ghost knee is v-bedding-2s (cleaned there, -r3)"
+     },
+     "d-bedding": {
+      "status": "round-4 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/girl/K-girl/d-bedding/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/girl/K-girl/d-bedding/shadow.png",
+      "qa3": "$HD_SCRATCH/fb130/girl/K-girl/d-bedding/qa3/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            444,
+            990
+           ],
+           [
+            600,
+            956
+           ],
+           [
+            660,
+            940
+           ],
+           [
+            960,
+            916
+           ],
+           [
+            1120,
+            912
+           ],
+           [
+            1244,
+            932
+           ],
+           [
+            1244,
+            1444
+           ],
+           [
+            1120,
+            1384
+           ],
+           [
+            840,
+            1284
+           ],
+           [
+            660,
+            1200
+           ],
+           [
+            640,
+            1180
+           ],
+           [
+            444,
+            1120
+           ]
+          ]
+         ],
+         "band": 8,
+         "r": 20,
+         "soften": 3
+        }
+       },
+       {
+        "fix": "inpaint",
+        "opts": {
+         "boxes": [
+          [
+           1180,
+           895,
+           1252,
+           980
+          ]
+         ],
+         "dx": -90,
+         "why": "the bunny feet the edit drew on the duvet (the bunny moved to the bed head): filled from the same rows 90 px left"
+        }
+       },
+       {
+        "fix": "drop_box",
+        "opts": {
+         "polys": [
+          [
+           [
+            1130,
+            880
+           ],
+           [
+            1262,
+            880
+           ],
+           [
+            1262,
+            992
+           ]
+          ]
+         ],
+         "shadow": false,
+         "why": "the duvet top tapers into the footboard top (no vertical cut above the fixed footboard)"
+        }
+       },
+       {
+        "fix": "head_clean",
+        "opts": {
+         "poly": [
+          [
+           496,
+           976
+          ],
+          [
+           528,
+           966
+          ],
+          [
+           560,
+           950
+          ],
+          [
+           640,
+           925
+          ],
+          [
+           700,
+           906
+          ],
+          [
+           800,
+           902
+          ],
+          [
+           900,
+           902
+          ],
+          [
+           906,
+           926
+          ],
+          [
+           855,
+           935
+          ],
+          [
+           805,
+           949
+          ],
+          [
+           760,
+           974
+          ],
+          [
+           722,
+           1000
+          ],
+          [
+           700,
+           1012
+          ],
+          [
+           600,
+           1012
+          ],
+          [
+           496,
+           1012
+          ]
+         ],
+         "edge": [
+          [
+           440,
+           993
+          ],
+          [
+           460,
+           987
+          ],
+          [
+           847,
+           936
+          ],
+          [
+           900,
+           929
+          ],
+          [
+           964,
+           919
+          ],
+          [
+           1004,
+           914
+          ]
+         ],
+         "dir": [
+          [
+           0,
+           -0.1,
+           1.0
+          ],
+          [
+           640,
+           -0.15,
+           1.0
+          ],
+          [
+           700,
+           -0.4,
+           0.9
+          ],
+          [
+           760,
+           -0.5,
+           0.87
+          ],
+          [
+           900,
+           -0.65,
+           0.76
+          ],
+          [
+           2720,
+           -0.65,
+           0.76
+          ]
+         ],
+         "feather": 0,
+         "blur": 0.8,
+         "reach": 160,
+         "why": "R4 manager decision on R3-K1: d-bedding read whole without the pillow and bunny rows: the pillow-ruffle fragments at the head of the bed (x 533-890, y 915-1002) cleared above the bed's back edge (the plate's mattress back edge where the sheet is, x 460-847, matching the layer's own sheet edge at x 452-524; the layer's own duvet top at x 900-1004) (the headboard shows) and filled below it with the sheet, copied along its stripe/weave direction from the clean sheet below; the duvet edge kept outside the polygon; seamless fill: the low-pass colour is the inverse-square-distance mix of the clean sheet along the back edge (leftwards, slope of the plate's back edge: the headboard's shade carries) and the sheet or duvet down the stripes; only the stripes and weave are copied down the stripe direction; the sheet's darker lip at the back edge (x 0.68 at the edge to 1.0 at 14 px, measured on the clean sheet at x 500-520); no blend with the old fragment pixels; the poly starts on the clean sheet at x 496 (v-bedding-2: and ends on the clean duvet at x 1004) and the clean textile there blends into the fill over 24 px, so no seam",
+         "lowpass": 5,
+         "inpaint_r": 9,
+         "low_smooth": 3,
+         "low_dir": [
+          -1.0,
+          0.134
+         ],
+         "lip": [
+          [
+           0,
+           0.68
+          ],
+          [
+           3,
+           0.76
+          ],
+          [
+           6,
+           0.85
+          ],
+          [
+           10,
+           0.93
+          ],
+          [
+           14,
+           1.0
+          ]
+         ],
+         "clean_polys": [
+          [
+           [
+            490,
+            960
+           ],
+           [
+            532,
+            960
+           ],
+           [
+            532,
+            1016
+           ],
+           [
+            490,
+            1016
+           ]
+          ]
+         ],
+         "feather_clean": 24,
+         "soft": 1.8
+        }
+       }
+      ],
+      "post_finish": null,
+      "post130": [
+       [
+        "poly",
+        {
+         "polys": [
+          [
+           [
+            444,
+            990
+           ],
+           [
+            600,
+            956
+           ],
+           [
+            660,
+            940
+           ],
+           [
+            960,
+            916
+           ],
+           [
+            1120,
+            912
+           ],
+           [
+            1244,
+            932
+           ],
+           [
+            1244,
+            1444
+           ],
+           [
+            1120,
+            1384
+           ],
+           [
+            840,
+            1284
+           ],
+           [
+            660,
+            1200
+           ],
+           [
+            640,
+            1180
+           ],
+           [
+            444,
+            1120
+           ]
+          ]
+         ],
+         "band": 8,
+         "r": 20,
+         "soften": 3
+        }
+       ],
+       [
+        "inpaint",
+        {
+         "boxes": [
+          [
+           1180,
+           895,
+           1252,
+           980
+          ]
+         ],
+         "dx": -90,
+         "why": "the bunny feet the edit drew on the duvet (the bunny moved to the bed head): filled from the same rows 90 px left"
+        }
+       ],
+       [
+        "drop_box",
+        {
+         "polys": [
+          [
+           [
+            1130,
+            880
+           ],
+           [
+            1262,
+            880
+           ],
+           [
+            1262,
+            992
+           ]
+          ]
+         ],
+         "shadow": false,
+         "why": "the duvet top tapers into the footboard top (no vertical cut above the fixed footboard)"
+        }
+       ]
+      ],
+      "finish": {
+       "before": {
+        "sharp": 1.61,
+        "grain": 1.96,
+        "p05": 26.753,
+        "plate_p05": 9.088
+       },
+       "after": {
+        "sharp": 0.906,
+        "grain": 0.973,
+        "p05": 36.273
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        441,
+        913,
+        1252,
+        1428
+       ],
+       "alpha_px": 278773,
+       "shadow_px": 959,
+       "pasted": {
+        "score": 1.0,
+        "fails": [
+         "EDGE x1"
+        ],
+        "sharp_ratio": 1.081,
+        "grain_ratio": 0.947,
+        "edge_rows_x1": 1,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "Manager decision on R3-K1: the -r3 bedding layer that reads whole without the pillow and bunny rows (publish name <product>-r3.png when it passes). head_clean: the pillow-ruffle fragments at the head of the bed (x 533-890, y 915-1002) cleared above the bed back edge (the plate mattress back edge x 460-847, the layer own duvet top x 900-1004; 1.8 px ramp; the plate headboard shows) and filled below it: low-pass from the clean sheet along the back edge and down the stripes (inverse-square mix), the weave copied down, the darker lip at the headboard (x 0.68 -> 1.0 over 14 px), blended into the clean sheet at x 496-532 over 24 px. Reads whole alone (sheet row 5) and with the pillow (row 7). The published d-bedding file and set are not touched. Pasted: EDGE x1 = the sheet back edge against the headboard (natural edge)"
+     },
+     "v-bedding-2": {
+      "status": "round-4 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/girl/K-girl/v-bedding-2/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/girl/K-girl/v-bedding-2/shadow.png",
+      "qa3": "$HD_SCRATCH/fb130/girl/K-girl/v-bedding-2/qa3/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            444,
+            990
+           ],
+           [
+            600,
+            956
+           ],
+           [
+            660,
+            940
+           ],
+           [
+            960,
+            916
+           ],
+           [
+            1120,
+            912
+           ],
+           [
+            1244,
+            932
+           ],
+           [
+            1244,
+            1444
+           ],
+           [
+            1120,
+            1384
+           ],
+           [
+            840,
+            1284
+           ],
+           [
+            660,
+            1200
+           ],
+           [
+            640,
+            1180
+           ],
+           [
+            444,
+            1120
+           ]
+          ]
+         ],
+         "band": 10,
+         "r": 20,
+         "soften": 3
+        }
+       },
+       {
+        "fix": "drop_box",
+        "opts": {
+         "polys": [
+          [
+           [
+            1130,
+            880
+           ],
+           [
+            1262,
+            880
+           ],
+           [
+            1262,
+            992
+           ]
+          ]
+         ],
+         "shadow": false,
+         "why": "the duvet top tapers into the footboard top (no vertical cut above the fixed footboard)"
+        }
+       },
+       {
+        "fix": "head_clean",
+        "opts": {
+         "poly": [
+          [
+           496,
+           976
+          ],
+          [
+           528,
+           966
+          ],
+          [
+           560,
+           945
+          ],
+          [
+           640,
+           922
+          ],
+          [
+           700,
+           902
+          ],
+          [
+           968,
+           896
+          ],
+          [
+           1004,
+           906
+          ],
+          [
+           1004,
+           960
+          ],
+          [
+           972,
+           966
+          ],
+          [
+           945,
+           976
+          ],
+          [
+           905,
+           992
+          ],
+          [
+           860,
+           998
+          ],
+          [
+           800,
+           990
+          ],
+          [
+           760,
+           994
+          ],
+          [
+           722,
+           1004
+          ],
+          [
+           700,
+           1014
+          ],
+          [
+           600,
+           1014
+          ],
+          [
+           496,
+           1014
+          ]
+         ],
+         "edge": [
+          [
+           440,
+           993
+          ],
+          [
+           460,
+           987
+          ],
+          [
+           847,
+           936
+          ],
+          [
+           900,
+           929
+          ],
+          [
+           964,
+           919
+          ],
+          [
+           1004,
+           914
+          ]
+         ],
+         "dir": [
+          [
+           0,
+           -0.1,
+           1.0
+          ],
+          [
+           640,
+           -0.15,
+           1.0
+          ],
+          [
+           700,
+           -0.4,
+           0.9
+          ],
+          [
+           760,
+           -0.5,
+           0.87
+          ],
+          [
+           900,
+           -0.65,
+           0.76
+          ],
+          [
+           2720,
+           -0.65,
+           0.76
+          ]
+         ],
+         "feather": 0,
+         "blur": 1.6,
+         "reach": 160,
+         "why": "R4 QA r3 K-girl d-toy (2) and manager decision on R3-K1: v-bedding-2 read whole without the pillow and bunny rows: the pillow fragments and the painted bunny (legs, seat, knee x 847-903 y 907-987, the dark box x 945-958 y 900-955) cleared above the bed's back edge (the plate's mattress back edge where the sheet is, x 460-847, matching the layer's own sheet edge at x 452-524; the layer's own duvet top at x 900-1004) and filled below it with the striped sheet and duvet, copied along the stripe direction (structure tensor on the clean sheet below: near vertical at x <= 640, (-0.5, 0.87) on the duvet); seamless fill: the low-pass colour is the inverse-square-distance mix of the clean sheet along the back edge (leftwards, slope of the plate's back edge: the headboard's shade carries) and the sheet or duvet down the stripes; only the stripes and weave are copied down the stripe direction; the sheet's darker lip at the back edge (x 0.68 at the edge to 1.0 at 14 px, measured on the clean sheet at x 500-520); no blend with the old fragment pixels; the poly starts on the clean sheet at x 496 (v-bedding-2: and ends on the clean duvet at x 1004) and the clean textile there blends into the fill over 24 px, so no seam",
+         "lowpass": 5,
+         "inpaint_r": 9,
+         "low_smooth": 3,
+         "low_dir": [
+          -1.0,
+          0.134
+         ],
+         "lip": [
+          [
+           0,
+           0.68
+          ],
+          [
+           3,
+           0.76
+          ],
+          [
+           6,
+           0.85
+          ],
+          [
+           10,
+           0.93
+          ],
+          [
+           14,
+           1.0
+          ]
+         ],
+         "clean_polys": [
+          [
+           [
+            490,
+            960
+           ],
+           [
+            532,
+            960
+           ],
+           [
+            532,
+            1018
+           ],
+           [
+            490,
+            1018
+           ]
+          ],
+          [
+           [
+            972,
+            900
+           ],
+           [
+            1010,
+            900
+           ],
+           [
+            1010,
+            970
+           ],
+           [
+            972,
+            970
+           ]
+          ]
+         ],
+         "feather_clean": 24,
+         "hp_gain": 0.9,
+         "soft": 3.5
+        }
+       }
+      ],
+      "post_finish": null,
+      "post130": [
+       [
+        "poly",
+        {
+         "polys": [
+          [
+           [
+            444,
+            990
+           ],
+           [
+            600,
+            956
+           ],
+           [
+            660,
+            940
+           ],
+           [
+            960,
+            916
+           ],
+           [
+            1120,
+            912
+           ],
+           [
+            1244,
+            932
+           ],
+           [
+            1244,
+            1444
+           ],
+           [
+            1120,
+            1384
+           ],
+           [
+            840,
+            1284
+           ],
+           [
+            660,
+            1200
+           ],
+           [
+            640,
+            1180
+           ],
+           [
+            444,
+            1120
+           ]
+          ]
+         ],
+         "band": 10,
+         "r": 20,
+         "soften": 3
+        }
+       ],
+       [
+        "drop_box",
+        {
+         "polys": [
+          [
+           [
+            1130,
+            880
+           ],
+           [
+            1262,
+            880
+           ],
+           [
+            1262,
+            992
+           ]
+          ]
+         ],
+         "shadow": false,
+         "why": "the duvet top tapers into the footboard top (no vertical cut above the fixed footboard)"
+        }
+       ]
+      ],
+      "finish": {
+       "before": {
+        "sharp": 1.581,
+        "grain": 1.395,
+        "p05": 24.573,
+        "plate_p05": 9.216
+       },
+       "after": {
+        "sharp": 1.032,
+        "grain": 0.961,
+        "p05": 30.957
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        444,
+        913,
+        1254,
+        1439
+       ],
+       "alpha_px": 278163,
+       "shadow_px": 3623,
+       "pasted": {
+        "score": 0.87,
+        "fails": [
+         "SHARP 1.30 (sharper than the plate)"
+        ],
+        "sharp_ratio": 1.298,
+        "grain_ratio": 0.921,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "QA r3 d-toy (2) + manager decision on R3-K1: one new -r3 layer for both (publish name <product>-r3.png when it passes): the pillow fragments and the painted bunny (legs, seat, knee x 847-903 y 907-987, the dark box x 945-958 y 900-955) cleared above the bed back edge and filled below with the striped sheet and duvet (stripes copied along the measured stripe direction, near vertical at x <= 640 to (-0.65, 0.76) on the duvet; low-pass as d-bedding), blended into the clean sheet at x 496-532 and the clean duvet at x 972-1010. Reads whole alone (row 6), with the pillow (row 8) and with the bunny, no ghost knee (row 4). The published v-bedding-2 file and set are not touched. Pasted: SHARP 1.30 (the remaining cut edge, now that the soft fragment edges are gone; 3.5 px ramp on the back edge; score 0.87 under the default 1.0); QA eye decides"
+     }
+    },
+    "sheet": "assets/renders/fb130-wheels-2026-12-20/sheet-nordic-girl-K-girl-r4.jpg",
+    "manifest_note": "the published bedding wheel (d-bedding, v-bedding-2, round-1 files) marked blocks_public: true in manifest-wheels-fb130-K-girl.json (R3-K1), kept at HD_PUBLIC=0, not pulled",
+    "why_qa3_base": "a full re-cut replay (fix131 run) does not reproduce the round-3 files byte for byte (d-toy, d-bedding, v-bedding-2, d-sconce), so round 4 builds on the qa3 copies: fix132.py r4 <cfg> <step> = qa3 + cfg post_r4",
+    "not_touched": "every other K-girl step byte-identical to qa3 (d-pencup published -r3 in part A, d-cushion, d-blind, v-blind-2, d-ledges, d-basket)",
+    "combos_all_zero": true,
+    "rnd2_all_zero": true
+   },
+   "W0": {
+    "steps": {
+     "d-sconce": {
+      "status": "round-4 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/work/W0/d-sconce/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/work/W0/d-sconce/shadow.png",
+      "qa3": "$HD_SCRATCH/fb130/work/W0/d-sconce/qa3/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            804,
+            466
+           ],
+           [
+            926,
+            466
+           ],
+           [
+            934,
+            572
+           ],
+           [
+            884,
+            576
+           ],
+           [
+            882,
+            600
+           ],
+           [
+            796,
+            614
+           ],
+           [
+            794,
+            1160
+           ],
+           [
+            784,
+            1160
+           ],
+           [
+            782,
+            636
+           ],
+           [
+            756,
+            632
+           ],
+           [
+            756,
+            582
+           ],
+           [
+            796,
+            582
+           ],
+           [
+            860,
+            572
+           ],
+           [
+            804,
+            574
+           ]
+          ]
+         ],
+         "band": 3,
+         "r": 12,
+         "soften": 3,
+         "union_cut_boxes": [
+          [
+           770,
+           620,
+           810,
+           1165
+          ]
+         ]
+        }
+       },
+       {
+        "fix": "clip_mask",
+        "opts": {
+         "polys": [
+          [
+           [
+            798,
+            460
+           ],
+           [
+            829,
+            460
+           ],
+           [
+            813,
+            572
+           ],
+           [
+            798,
+            580
+           ]
+          ],
+          [
+           [
+            914,
+            460
+           ],
+           [
+            940,
+            460
+           ],
+           [
+            940,
+            575
+           ],
+           [
+            933,
+            572
+           ]
+          ],
+          [
+           [
+            798,
+            571
+           ],
+           [
+            866,
+            571
+           ],
+           [
+            866,
+            583
+           ],
+           [
+            798,
+            583
+           ]
+          ]
+         ],
+         "feather": 1.0,
+         "why": "R2 QA W0 d-sconce: the tan box behind and beside the trapezoid shade (cut to the shade)"
+        }
+       },
+       {
+        "fix": "keep_colour",
+        "opts": {
+         "boxes": [
+          [
+           764,
+           642,
+           816,
+           1166
+          ]
+         ],
+         "dark_L": 50,
+         "dark_grow": 1,
+         "light_L": 200,
+         "min_b": 99,
+         "min_area": 30,
+         "r": 2,
+         "why": "R2 QA W0 d-sconce: the 40 px cable box erased the plate sun stripes; only the dark cable stays, the plate shows round it"
+        }
+       },
+       {
+        "fix": "shadow_near",
+        "opts": {
+         "boxes": [
+          [
+           730,
+           1040,
+           870,
+           1200
+          ]
+         ],
+         "r": 2,
+         "why": "the grey smudge at the cable foot"
+        }
+       },
+       {
+        "fix": "cable_line",
+        "opts": {
+         "box": [
+          740,
+          668,
+          840,
+          1167
+         ],
+         "x_guess": 789,
+         "win": 6,
+         "dark_L": 50,
+         "half": 2.0,
+         "shadow_r": 4,
+         "why": "R4 QA r3 W0 d-sconce: keep only the cable's thin line (about 4-5 px: a least-squares centre line through the dark-pixel centroids, |x - c| <= 2 + 0.8 px feather); the grey flecks, the dado-rail boxes, the light strip and the foot fragment go, the plate shows there; the shadow beyond 4 px of the line goes; the box is 740-840 wide so the faint grey shadow flecks left of the cable (x 752-764) go too"
+        }
+       },
+       {
+        "fix": "relight",
+        "opts": {
+         "why": "the light row re-made from the new alpha (wheel_fb128_lamp light-row half; reproduces the qa3 light.png exactly from the qa3 layer)"
+        }
+       }
+      ],
+      "post_finish": null,
+      "post130": [
+       [
+        "poly",
+        {
+         "polys": [
+          [
+           [
+            804,
+            466
+           ],
+           [
+            926,
+            466
+           ],
+           [
+            934,
+            572
+           ],
+           [
+            884,
+            576
+           ],
+           [
+            882,
+            600
+           ],
+           [
+            796,
+            614
+           ],
+           [
+            794,
+            1160
+           ],
+           [
+            784,
+            1160
+           ],
+           [
+            782,
+            636
+           ],
+           [
+            756,
+            632
+           ],
+           [
+            756,
+            582
+           ],
+           [
+            796,
+            582
+           ],
+           [
+            860,
+            572
+           ],
+           [
+            804,
+            574
+           ]
+          ]
+         ],
+         "band": 3,
+         "r": 12,
+         "soften": 3,
+         "union_cut_boxes": [
+          [
+           770,
+           620,
+           810,
+           1165
+          ]
+         ]
+        }
+       ],
+       [
+        "clip_mask",
+        {
+         "polys": [
+          [
+           [
+            798,
+            460
+           ],
+           [
+            829,
+            460
+           ],
+           [
+            813,
+            572
+           ],
+           [
+            798,
+            580
+           ]
+          ],
+          [
+           [
+            914,
+            460
+           ],
+           [
+            940,
+            460
+           ],
+           [
+            940,
+            575
+           ],
+           [
+            933,
+            572
+           ]
+          ],
+          [
+           [
+            798,
+            571
+           ],
+           [
+            866,
+            571
+           ],
+           [
+            866,
+            583
+           ],
+           [
+            798,
+            583
+           ]
+          ]
+         ],
+         "feather": 1.0,
+         "why": "R2 QA W0 d-sconce: the tan box behind and beside the trapezoid shade (cut to the shade)"
+        }
+       ],
+       [
+        "keep_colour",
+        {
+         "boxes": [
+          [
+           764,
+           642,
+           816,
+           1166
+          ]
+         ],
+         "dark_L": 50,
+         "dark_grow": 1,
+         "light_L": 200,
+         "min_b": 99,
+         "min_area": 30,
+         "r": 2,
+         "why": "R2 QA W0 d-sconce: the 40 px cable box erased the plate sun stripes; only the dark cable stays, the plate shows round it"
+        }
+       ],
+       [
+        "shadow_near",
+        {
+         "boxes": [
+          [
+           730,
+           1040,
+           870,
+           1200
+          ]
+         ],
+         "r": 2,
+         "why": "the grey smudge at the cable foot"
+        }
+       ]
+      ],
+      "finish": {
+       "before": {
+        "sharp": 1.595,
+        "grain": 1.586,
+        "p05": 7.971,
+        "plate_p05": 11.566
+       },
+       "after": {
+        "sharp": 1.092,
+        "grain": 0.914,
+        "p05": 9.566
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        757,
+        467,
+        931,
+        1152
+       ],
+       "alpha_px": 21158,
+       "shadow_px": 727,
+       "pasted": {
+        "score": 2.91,
+        "fails": [
+         "SHARP 0.70 (softer)",
+         "BLACK -2.0",
+         "LAMP looks lit, outside G1.10's H/S"
+        ],
+        "sharp_ratio": 0.705,
+        "grain_ratio": 0.897,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "QA r3 FAIL (cable flecks): cable_line on the qa3 file: a least-squares centre line x = 0.0022 y + 787.2 through the dark-pixel centroids of 484 rows; inside 740,668-840,1167 the alpha kept only within 2 px of the line (+0.8 px feather): one component, 6 px wide at most, 2657 px (was 42 px wide, 6331 px); the grey flecks, the dado-rail boxes, the light strip and the foot fragment gone (5528 px), the shadow beyond 4 px of the line gone (incl. the faint grey shadow flecks at x 752-764); the wall plate, arm and shade untouched. light.png re-made from the new alpha (relight: the wheel_fb128_lamp light-row half; identical to qa3 because the shade mask is unchanged, and it reproduces the qa3 light from the qa3 layer exactly)"
+     }
+    },
+    "sheet": "assets/renders/fb130-wheels-2026-12-20/sheet-nordic-work-W0-r4.jpg",
+    "not_touched": "every other W0 step byte-identical to qa3 (d-lamp, v-curtains-2/3 published -r3 in part A)",
+    "combos_all_zero": true,
+    "rnd2_all_zero": true
+   }
+  },
+  "spend": {
+   "calls": [],
+   "round4_usd": 0.0,
+   "ledgers_main_plus_sweep": 76.8623,
+   "stop": 78.5,
+   "note": "no paid call this round (no var2 call, no ledger row)"
+  },
+  "summary": {
+   "published": "A (HD_PUBLIC=0, new -r3 paths from <step>/qa3/): B1 shower-curtain wheel whole (d-curtain + v-curtain-2, v-curtain-3); W0 curtains wheel whole (d-curtains + v-curtains-2, v-curtains-3); K-girl d-pencup row; W0 d-lamp row with its light row; 13 asset rows; repocheck132 0 px outside the union on all six manifests, every file identical to its QA-seen scratch",
+   "awaiting_reQA": {
+    "K-girl": [
+     "d-pillow",
+     "d-toy",
+     "v-bedding-2 (-r3: bunny knee cleaned + reads whole alone)",
+     "d-bedding (-r3: reads whole alone, R3-K1)"
+    ],
+    "W0": [
+     "d-sconce (+ light.png re-made)"
+    ]
+   },
+   "blocks_public": "K-girl published bedding wheel (manifest-wheels-fb130-K-girl.json wheels.bedding.blocks_public = true, R3-K1) until the -r3 bedding layers pass",
+   "still_listed": {
+    "B2": [
+     "v-smalls-r 0.90",
+     "d-cup-r 0.82",
+     "d-vase-r 0.80 (size after retake; untouched this round)"
+    ]
+   },
+   "rnd2": "0 in every frame, option and overlapping combination (gates.json K-girl and W0 rebuilt this round with wheel_fb130 stack: combos K-girl 2, W0 0, all zero; B2, B1, K-boy, C0 unchanged since round 3, all zero)",
+   "sheets": [
+    "assets/renders/fb130-wheels-2026-12-20/sheet-nordic-girl-K-girl-r4.jpg",
+    "assets/renders/fb130-wheels-2026-12-20/sheet-nordic-work-W0-r4.jpg"
+   ],
+   "tools": "scripts/render/fb130_r4/: publish132.py, repocheck132.py, fix132.py (edge_rebuild, cable_line, head_clean, relight; r4 = qa3 + cfg post_r4), sheet132.py (light rows, rows without given default rows), record132.py, status132.py",
+   "spend": {
+    "round4_usd": 0.0,
+    "ledgers_main_plus_sweep": 76.8623,
+    "stop": 78.5
+   }
+  },
+  "qa_handoff": {
+   "what": "re-QA, changed items only (EFF1.2)",
+   "items": [
+    {
+     "frame": "K-girl",
+     "step": "d-pillow",
+     "check": "reads whole with the bunny off and on, both beddings; the top outline x 842-892 (y ~782)",
+     "bbox": "focus 790,730-940,830"
+    },
+    {
+     "frame": "K-girl",
+     "step": "d-toy",
+     "check": "the foot-body gap (x 762-810, y 905-945) shows the pillow, both beddings",
+     "bbox": "gap box 758,895-815,948"
+    },
+    {
+     "frame": "K-girl",
+     "step": "v-bedding-2 (-r3)",
+     "check": "no ghost knee / dark box with the bunny; reads whole without the pillow and bunny; with the pillow only",
+     "bbox": "poly 496-1004 x 896-1014"
+    },
+    {
+     "frame": "K-girl",
+     "step": "d-bedding (-r3)",
+     "check": "reads whole without the pillow and bunny; with the pillow only",
+     "bbox": "poly 496-906 x 902-1012"
+    },
+    {
+     "frame": "W0",
+     "step": "d-sconce",
+     "check": "cable thin line only (x ~787-791), no flecks, rail boxes, strip or foot fragment; light.png",
+     "bbox": "740,668-840,1167"
+    }
+   ],
+   "scratch": "$HD_SCRATCH/fb130/girl/K-girl and work/W0; before = <step>/qa3/; replay: HD_SCRATCH=... python3.12 -I -B scripts/render/fb130_r4/fix132.py r4 <cfg> <step>",
+   "combos": "K-girl bedding x pillow x cushion x toy (overlap group) rebuilt: 0 px outside the union; sheet rows with the bunny off, the pillow off",
+   "do_not_check": "unchanged wheels and defaults; the round-4 publish of part A (sha-identical to qa3, repocheck132)",
+   "for_frontend_dev": "K-girl bedding wheel blocks_public: true (R3-K1); W0 manifest now has a light row (d-lamp)"
   }
  }
 }
