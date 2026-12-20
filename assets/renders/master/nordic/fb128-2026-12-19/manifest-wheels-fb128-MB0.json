@@ -888,8 +888,8 @@
      "card": "data/products/master/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.json",
      "layer": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
      "shadow": "shadows/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
-     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2.webp",
-     "studio_note": "thumbnail: the current still (trinket-dish-2) until a fixed still passes QA (R10-1; -v3 awaits re-QA). The current still is warmer than the sold Sand SKU, so the switch must be done before HD_PUBLIC=1",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2-v3.webp",
+     "studio_note": "thumbnail: -v3 (QA round 11 PASS, R10-1 closed; Sand #D6C3A3, core dE00 1.16). The original and -v2 stay in the repo as backups. The card data/ still marks the black SKU in_room: the card owner flips it before HD_PUBLIC=1",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-trinket-r.json",
      "source": "the frame's default row of this manifest (d-trinket-r r10, ruling 6 recolour)",
      "rnd2": {
@@ -906,7 +906,8 @@
       "note": "status/qa/fb128-nordic-wheels-qa.json round10.layers.MB0.d-trinket-r/r10: PASS (ruling 6; R3-4 hold closed)"
      },
      "light": null,
-     "default": true
+     "default": true,
+     "studio_previous": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2.webp"
     },
     "trinket-dish-aliexpress-retro-raw-rim-dish-8-5": {
      "step": "v-trinket-3r",
@@ -1829,8 +1830,8 @@
      "card": "data/products/master/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.json",
      "layer": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
      "shadow": "shadows/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
-     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2.webp",
-     "studio_note": "thumbnail: the current still (trinket-dish-2) until a fixed still passes QA (R10-1; -v3 awaits re-QA). The current still is warmer than the sold Sand SKU, so the switch must be done before HD_PUBLIC=1",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2-v3.webp",
+     "studio_note": "thumbnail: -v3 (QA round 11 PASS, R10-1 closed; Sand #D6C3A3, core dE00 1.16). The original and -v2 stay in the repo as backups. The card data/ still marks the black SKU in_room: the card owner flips it before HD_PUBLIC=1",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-trinket-r.json",
      "source": "the frame's default row of this manifest (d-trinket-r r10, ruling 6 recolour)",
      "rnd2": {
@@ -1847,7 +1848,8 @@
       "note": "status/qa/fb128-nordic-wheels-qa.json round10.layers.MB0.d-trinket-r/r10: PASS (ruling 6; R3-4 hold closed)"
      },
      "light": null,
-     "default": true
+     "default": true,
+     "studio_previous": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2.webp"
     },
     "trinket-dish-aliexpress-retro-raw-rim-dish-8-5": {
      "step": "v-trinket-3r",
@@ -1908,5 +1910,17 @@
    "trinket-dish: the whole wheel (d-trinket-r r10 + v-trinket-3r)",
    "colour: the Sand SKU CJYD314160101AZ (#D6C3A3), recoloured in code per ruling 6 (status/fb128-nordic-wheels.json round10.code_fixes_B trinket_dE); the card's in_room flag still names the black SKU (data/ is not edited by the render agent: the manager / sourcing-agent updates the card)"
   ]
+ },
+ "wheels_fb128_r12": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json round12",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round11 (thumbnail)",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round11, R10-1 closed); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/fb128_r12/still12.py",
+  "changed": {
+   "wheels.trinket-dish.sets.trinket-dish-cj-organic-ceramic-tray-black.studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2.webp -> assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2-v3.webp"
+  },
+  "layers": "unchanged (no row, layer, shadow or light file touched)",
+  "strip": "no product strip reference in this manifest"
  }
 }

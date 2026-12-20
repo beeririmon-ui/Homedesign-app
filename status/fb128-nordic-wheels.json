@@ -11332,5 +11332,27 @@
       "still assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2-v3.webp (R10-1)"
     ],
     "not_done": []
+  },
+  "round12": {
+    "date": "2026-12-20",
+    "brief": "FB128 round 12 (manager): index the QA round-11 still trinket-dish-2-v3 and point the d-trinket-r thumbnails at it, HD_PUBLIC=0; no paid calls",
+    "tool": "scripts/render/fb128_r12/still12.py",
+    "still": {
+      "file": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2-v3.webp",
+      "sha256": "504960688d7eee1c6e98f42e7a613ad792421915b7c582f50277d69feeb17a36",
+      "indexed": [
+        "assets/renders/fb122-post-fade-2026-12-19/index.json items.R-nordic-master-studio-still-trinket-dish-2-v3 (counts of the MOCK39 run unchanged)",
+        "assets/manifest.json id fb122-post-fade-nordic-master-studio-still-trinket-dish-2-v3-webp"
+      ],
+      "untouched": "the original (4a8e5103) and -v2 (d6ab5302) files and items"
+    },
+    "thumbnail": "manifest-wheels-fb128-MB0.json and -MB1.json: wheels.trinket-dish.sets.trinket-dish-cj-organic-ceramic-tray-black.studio (and the trinket-dish.wheel mirror) -> -v3, studio_previous kept; block wheels_fb128_r12; the two manifest asset rows re-hashed. No layer, shadow or light file touched (repocheck4 does not read studio)",
+    "strip": "no product strip reference to the still exists in the render manifests (grep of assets/renders/**/*.json: only the MB0/MB1 wheel sets and the still indexes); the site strip is frontend-dev's (via manager)",
+    "manager": "data/ not touched: the card trinket-dish-cj-organic-ceramic-tray-black still marks the black SKU in_room; the flip to Sand (CJYD314160101AZ) goes to the manager before HD_PUBLIC=1",
+    "spend": {
+      "paid_calls": 0,
+      "usd": 0
+    },
+    "HD_PUBLIC": 0
   }
 }

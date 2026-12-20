@@ -284,11 +284,11 @@
      "slot": "bedding",
      "product": "bedding-cj-stripe-cotton-single-set-light-brown",
      "card": "data/products/kids/bedding/bedding-cj-stripe-cotton-single-set-light-brown.json",
-     "layer": "layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
-     "shadow": "shadows/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "layer": "layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown-r3.png",
+     "shadow": "shadows/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown-r3.png",
      "studio": "assets/renders/wheel-studio/warm-modern/boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
      "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-v-bedding-2.json",
-     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, wheel_fb128*.py)",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, wheel_fb128*.py); $0 fixes (fb130_r2..fb130_r5: poly, drop_box, head_clean, seam_restore)",
      "alpha_px": 283980,
      "shadow_px": 3623,
      "bbox_px": [
@@ -309,8 +309,10 @@
       "grain_ratio": 0.961
      },
      "qa": {
-      "verdict": "PASS",
-      "note": "same clip as the default; low: the tapered corner cuts the stripes on a straight diagonal at x2"
+      "verdict": "PASS (R4-K1 closed)",
+      "file": "$HD_SCRATCH/fb130/girl/K-girl/v-bedding-2/layer.png = r5/layer.png, sha256 ce81133ec67406dc9e84547428324a09a017a646f9a0a9e274c3461c1e3769fa; shadow baf838629e681476590aa4a6a5487d39f1d7a3bcb7b48221a0885b6d41d4a9fa (unchanged)",
+      "note": "x1: in all four states the bed reads as one striped duvet over the sheet; the old lighter box right of the bunny's skirt is gone. x2: from x ~930 the folds carry on diagonally into the clean duvet, in phase; there is no corner, and the bottom of the fill meets the duvet with no line. The R3 items stay fixed: no bunny legs, knee, dark box or pillow fragments when the layer is shown alone. Gate SHARP 1.29 (qa4 1.30) as before, not seen by eye.",
+      "info": "At x3-x4 only: a faint vertical tone step at x 963-964, y ~912-950, where the restored duvet starts (about +1.2 L* over 2 px, the same sign in 89% of the rows; the step is 1.05 L* per px at x 964 against a median of 0.45). Not visible at x1 or x2 in any state. Below the EFF1.3 line (about dE00 0.8): no fix, no backlog."
      },
      "atlas": {
       "crop_px": [
@@ -326,24 +328,31 @@
       "pad": 8,
       "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
      },
-     "default": false
+     "default": false,
+     "scratch": "r5",
+     "round": "r6 (round-5 cut)"
     }
    },
    "note": {
-    "blocks_public": true,
+    "blocks_public": false,
     "id": "R3-K1",
     "date": "2026-12-20",
     "by": "manager decision (FB130 round 4)",
     "why": "shown alone (without the d-pillow and d-toy rows, which have not passed) d-bedding shows pillow-ruffle fragments and v-bedding-2 the bunny's legs and pillow fragments (QA round 3, R3-K1); stays in this review manifest (HD_PUBLIC=0), not pulled; may not go public until the -r3 bedding layers that read whole alone (d-bedding, v-bedding-2, round 4 $0 fix in scratch) pass re-QA and replace these sets",
-    "replaced_by_pending": [
-     "v-bedding-2 -r3"
-    ],
+    "replaced_by_pending": [],
     "replaced": [
-     "d-bedding -> layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png (r5)"
+     "d-bedding -> layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png (r5)",
+     "v-bedding-2 -> layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown-r3.png (r6)"
     ],
-    "blocks_public_still": "true: v-bedding-2-r3 failed round-4 re-QA (R4-K1); drop only when it passes and its new file replaces the published v-bedding-2 set"
+    "unblocked": {
+     "date": "2026-12-20",
+     "by": "render-agent (FB130 round 6)",
+     "why": "QA round 5 PASS (R4-K1 closed): both sets now read whole alone (d-bedding -r3, v-bedding-2 -r3); status/qa/fb130-wheels-qa.json round5.blocks_public conditions 1-3 met",
+     "repocheck": "repocheck132 K-girl: K-girl rows 8 lights 0 wheels ['bedding', 'roman-blind'] combos 4 changed outside union 0 | all identical to the QA-seen scratch",
+     "scope": "review manifest only: HD_PUBLIC stays 0; HD_PUBLIC=1 needs the full milestone audit (EFF1.2)"
+    }
    },
-   "blocks_public": true,
+   "blocks_public": false,
    "superseded": [
     {
      "step": "d-bedding",
@@ -398,6 +407,61 @@
       "date": "2026-12-20",
       "by": "layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png",
       "round": "r5"
+     }
+    },
+    {
+     "step": "v-bedding-2",
+     "slot": "bedding",
+     "product": "bedding-cj-stripe-cotton-single-set-light-brown",
+     "card": "data/products/kids/bedding/bedding-cj-stripe-cotton-single-set-light-brown.json",
+     "layer": "layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "shadow": "shadows/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-v-bedding-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, wheel_fb128*.py)",
+     "alpha_px": 283980,
+     "shadow_px": 3623,
+     "bbox_px": [
+      444,
+      906,
+      1254,
+      1439
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.032,
+      "grain_ratio": 0.961
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "same clip as the default; low: the tapered corner cuts the stripes on a straight diagonal at x2"
+     },
+     "atlas": {
+      "crop_px": [
+       420,
+       896,
+       845,
+       574
+      ],
+      "offset": [
+       420,
+       896
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false,
+     "superseded": {
+      "date": "2026-12-20",
+      "by": "layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown-r3.png",
+      "round": "r6",
+      "why": "R3-K1 / R4-K1: the round-1 layer shows the bunny legs and pillow fragments without those rows; replaced by the round-5 cut QA passed (status/qa/fb130-wheels-qa.json round5 layers.K-girl.v-bedding-2-r5)"
      }
     }
    ]
@@ -566,11 +630,11 @@
      "slot": "bedding",
      "product": "bedding-cj-stripe-cotton-single-set-light-brown",
      "card": "data/products/kids/bedding/bedding-cj-stripe-cotton-single-set-light-brown.json",
-     "layer": "layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
-     "shadow": "shadows/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "layer": "layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown-r3.png",
+     "shadow": "shadows/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown-r3.png",
      "studio": "assets/renders/wheel-studio/warm-modern/boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
      "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-v-bedding-2.json",
-     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, wheel_fb128*.py)",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, wheel_fb128*.py); $0 fixes (fb130_r2..fb130_r5: poly, drop_box, head_clean, seam_restore)",
      "alpha_px": 283980,
      "shadow_px": 3623,
      "bbox_px": [
@@ -591,8 +655,10 @@
       "grain_ratio": 0.961
      },
      "qa": {
-      "verdict": "PASS",
-      "note": "same clip as the default; low: the tapered corner cuts the stripes on a straight diagonal at x2"
+      "verdict": "PASS (R4-K1 closed)",
+      "file": "$HD_SCRATCH/fb130/girl/K-girl/v-bedding-2/layer.png = r5/layer.png, sha256 ce81133ec67406dc9e84547428324a09a017a646f9a0a9e274c3461c1e3769fa; shadow baf838629e681476590aa4a6a5487d39f1d7a3bcb7b48221a0885b6d41d4a9fa (unchanged)",
+      "note": "x1: in all four states the bed reads as one striped duvet over the sheet; the old lighter box right of the bunny's skirt is gone. x2: from x ~930 the folds carry on diagonally into the clean duvet, in phase; there is no corner, and the bottom of the fill meets the duvet with no line. The R3 items stay fixed: no bunny legs, knee, dark box or pillow fragments when the layer is shown alone. Gate SHARP 1.29 (qa4 1.30) as before, not seen by eye.",
+      "info": "At x3-x4 only: a faint vertical tone step at x 963-964, y ~912-950, where the restored duvet starts (about +1.2 L* over 2 px, the same sign in 89% of the rows; the step is 1.05 L* per px at x 964 against a median of 0.45). Not visible at x1 or x2 in any state. Below the EFF1.3 line (about dE00 0.8): no fix, no backlog."
      },
      "atlas": {
       "crop_px": [
@@ -608,24 +674,31 @@
       "pad": 8,
       "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
      },
-     "default": false
+     "default": false,
+     "scratch": "r5",
+     "round": "r6 (round-5 cut)"
     }
    },
    "note": {
-    "blocks_public": true,
+    "blocks_public": false,
     "id": "R3-K1",
     "date": "2026-12-20",
     "by": "manager decision (FB130 round 4)",
     "why": "shown alone (without the d-pillow and d-toy rows, which have not passed) d-bedding shows pillow-ruffle fragments and v-bedding-2 the bunny's legs and pillow fragments (QA round 3, R3-K1); stays in this review manifest (HD_PUBLIC=0), not pulled; may not go public until the -r3 bedding layers that read whole alone (d-bedding, v-bedding-2, round 4 $0 fix in scratch) pass re-QA and replace these sets",
-    "replaced_by_pending": [
-     "v-bedding-2 -r3"
-    ],
+    "replaced_by_pending": [],
     "replaced": [
-     "d-bedding -> layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png (r5)"
+     "d-bedding -> layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png (r5)",
+     "v-bedding-2 -> layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown-r3.png (r6)"
     ],
-    "blocks_public_still": "true: v-bedding-2-r3 failed round-4 re-QA (R4-K1); drop only when it passes and its new file replaces the published v-bedding-2 set"
+    "unblocked": {
+     "date": "2026-12-20",
+     "by": "render-agent (FB130 round 6)",
+     "why": "QA round 5 PASS (R4-K1 closed): both sets now read whole alone (d-bedding -r3, v-bedding-2 -r3); status/qa/fb130-wheels-qa.json round5.blocks_public conditions 1-3 met",
+     "repocheck": "repocheck132 K-girl: K-girl rows 8 lights 0 wheels ['bedding', 'roman-blind'] combos 4 changed outside union 0 | all identical to the QA-seen scratch",
+     "scope": "review manifest only: HD_PUBLIC stays 0; HD_PUBLIC=1 needs the full milestone audit (EFF1.2)"
+    }
    },
-   "blocks_public": true,
+   "blocks_public": false,
    "superseded": [
     {
      "step": "d-bedding",
@@ -680,6 +753,61 @@
       "date": "2026-12-20",
       "by": "layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png",
       "round": "r5"
+     }
+    },
+    {
+     "step": "v-bedding-2",
+     "slot": "bedding",
+     "product": "bedding-cj-stripe-cotton-single-set-light-brown",
+     "card": "data/products/kids/bedding/bedding-cj-stripe-cotton-single-set-light-brown.json",
+     "layer": "layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "shadow": "shadows/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-v-bedding-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, wheel_fb128*.py)",
+     "alpha_px": 283980,
+     "shadow_px": 3623,
+     "bbox_px": [
+      444,
+      906,
+      1254,
+      1439
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.032,
+      "grain_ratio": 0.961
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "same clip as the default; low: the tapered corner cuts the stripes on a straight diagonal at x2"
+     },
+     "atlas": {
+      "crop_px": [
+       420,
+       896,
+       845,
+       574
+      ],
+      "offset": [
+       420,
+       896
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false,
+     "superseded": {
+      "date": "2026-12-20",
+      "by": "layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown-r3.png",
+      "round": "r6",
+      "why": "R3-K1 / R4-K1: the round-1 layer shows the bunny legs and pillow fragments without those rows; replaced by the round-5 cut QA passed (status/qa/fb130-wheels-qa.json round5 layers.K-girl.v-bedding-2-r5)"
      }
     }
    ]
@@ -769,6 +897,18 @@
    ],
    "added_lights": [],
    "files": "new paths only: <kind>/<frame>/<slot>/<product>-r4.png (d-bedding: -r3, as QA named it); scratch twin <step>/qa4/"
+  },
+  "round6": {
+   "date": "2026-12-20",
+   "qa": "status/qa/fb130-wheels-qa.json round5.publishable_now",
+   "status": "QA-passed (status/qa/fb130-wheels-qa.json round5.publishable_now); HD_PUBLIC=0 only (rule 7)",
+   "tool": "scripts/render/fb130_r6/publish134.py, unblock134.py",
+   "repocheck": "scripts/render/fb130_r4/repocheck132.py",
+   "replaced_sets": {
+    "v-bedding-2": "layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown-r3.png"
+   },
+   "files": "new paths only: <kind>/K-girl/bedding/<product>-r3.png (the round-1 file kept); scratch twin <step>/r5/",
+   "blocks_public": "wheels.bedding.blocks_public: true -> false (unblock134.py, after repocheck132)"
   }
  },
  "roman-blind": {

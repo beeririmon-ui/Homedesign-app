@@ -38068,9 +38068,10 @@
    "model": "code",
    "tokens": 0,
    "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round10); HD_PUBLIC=0 only (rule 7)",
-   "sha256": "bd6448ac907a2a67d043b8ea2c2913117e89bbed8a586372fcc52de42efa3f20",
-   "bytes": 76919,
-   "updated": "2026-12-20"
+   "sha256": "4750db1af10cf19b538b354bf728bbf0e0f4c74dd78208aba89b8870bf2e3ca0",
+   "bytes": 77959,
+   "updated": "2026-12-20",
+   "note": "round 12: d-trinket-r studio -> trinket-dish-2-v3 (still12.py)"
   },
   {
    "id": "fb128-nordic-master-MB1-curtains-curtains-aliexpress-linen-blend-s-fold-180502",
@@ -38413,8 +38414,9 @@
    "model": "code",
    "tokens": 0,
    "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round10); HD_PUBLIC=0 only (rule 7)",
-   "sha256": "4d91d3ea03c7765bc8949d1636b1149f329a077589512bc00cc122f914c7ee90",
-   "bytes": 53655
+   "sha256": "940c81a476eab1d3ffa8ead227361fb2957d6aad0a255db9b26d165cc8f09e46",
+   "bytes": 54695,
+   "note": "round 12: d-trinket-r studio -> trinket-dish-2-v3 (still12.py)"
   },
   {
    "id": "fb128-nordic-master-MB1-bedding-bedding-cj-cotton-linen-gauze-cover-natural-220x240",
@@ -39735,10 +39737,18 @@
    "created": "2026-12-20",
    "model": "nano-banana-2 2K i2i + code cut",
    "tokens": 0,
-   "status": "QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
+   "status": "superseded (FB130 round 6): QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
    "prompts": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-v-bedding-2.json",
    "sha256": "8001ccc8fff0cd13387753e5cdad4db75f680bfc610c5f1f2ffb2bd0786552b8",
-   "bytes": 6336595
+   "bytes": 6336595,
+   "superseded": {
+    "date": "2026-12-20",
+    "round": "FB130 r6",
+    "by": [
+     "assets/renders/girl/nordic/fb130-2026-12-20/layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown-r3.png"
+    ],
+    "note": "kept in the repo; no longer referenced by the review manifest (wheels.bedding.superseded)"
+   }
   },
   {
    "id": "fb130-nordic-girl-K-girl-bedding-bedding-cj-stripe-cotton-single-set-light-brown-shadow",
@@ -39750,10 +39760,18 @@
    "created": "2026-12-20",
    "model": "code",
    "tokens": 0,
-   "status": "QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
+   "status": "superseded (FB130 round 6): QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
    "prompts": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-v-bedding-2.json",
    "sha256": "baf838629e681476590aa4a6a5487d39f1d7a3bcb7b48221a0885b6d41d4a9fa",
-   "bytes": 9715
+   "bytes": 9715,
+   "superseded": {
+    "date": "2026-12-20",
+    "round": "FB130 r6",
+    "by": [
+     "assets/renders/girl/nordic/fb130-2026-12-20/shadows/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown-r3.png"
+    ],
+    "note": "kept in the repo; no longer referenced by the review manifest (wheels.bedding.superseded)"
+   }
   },
   {
    "id": "fb130-nordic-girl-K-girl-manifest-wheels",
@@ -39765,10 +39783,10 @@
    "model": "code",
    "tokens": 0,
    "status": "QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
-   "sha256": "1e1242994ce0214dfccf915e6c042c1ba3c53b09861dbabef8515da6ca86604b",
-   "bytes": 30846,
+   "sha256": "257a38acfc01fbf8939a31ca6e9a02218f536151ea9719a1b85ceb3037bd2c03",
+   "bytes": 38670,
    "updated": "2026-12-20",
-   "note": "round 5: rows and light rows added, d-bedding row replaced (publish133.py)"
+   "note": "round 6: v-bedding-2 set replaced by the -r3 file (publish134.py); bedding blocks_public false (unblock134.py)"
   },
   {
    "id": "fb130-nordic-work-W0-curtains-curtains-aliexpress-linen-blend-s-fold-180502",
@@ -41080,6 +41098,53 @@
    "prompts": "assets/prompts/fb130-wheels-2026-12-20/FB130-W0-d-curtains.json",
    "sha256": "17e3abf343155b432283ae03692f67e2aa9f101d5b37a68ed595de6ca2b4f2bf",
    "bytes": 116064
+  },
+  {
+   "id": "fb130-nordic-girl-K-girl-bedding-bedding-cj-stripe-cotton-single-set-light-brown-r3",
+   "path": "assets/renders/girl/nordic/fb130-2026-12-20/layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown-r3.png",
+   "kind": "bedding wheel option layer RGBA (straight alpha), FB130 round-5 cut",
+   "room": "girl",
+   "style": "nordic",
+   "slot": "bedding",
+   "created": "2026-12-20",
+   "model": "nano-banana-2 2K i2i + code cut",
+   "tokens": 0,
+   "status": "QA-passed (status/qa/fb130-wheels-qa.json round5.publishable_now); HD_PUBLIC=0 only (rule 7)",
+   "prompts": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-v-bedding-2.json",
+   "sha256": "ce81133ec67406dc9e84547428324a09a017a646f9a0a9e274c3461c1e3769fa",
+   "bytes": 6320459
+  },
+  {
+   "id": "fb130-nordic-girl-K-girl-bedding-bedding-cj-stripe-cotton-single-set-light-brown-r3-shadow",
+   "path": "assets/renders/girl/nordic/fb130-2026-12-20/shadows/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown-r3.png",
+   "kind": "bedding wheel option shadow (L, multiply), FB130 round-5 cut",
+   "room": "girl",
+   "style": "nordic",
+   "slot": "bedding",
+   "created": "2026-12-20",
+   "model": "code",
+   "tokens": 0,
+   "status": "QA-passed (status/qa/fb130-wheels-qa.json round5.publishable_now); HD_PUBLIC=0 only (rule 7)",
+   "prompts": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-v-bedding-2.json",
+   "sha256": "baf838629e681476590aa4a6a5487d39f1d7a3bcb7b48221a0885b6d41d4a9fa",
+   "bytes": 9715
+  },
+  {
+   "id": "fb122-post-fade-nordic-master-studio-still-trinket-dish-2-v3-webp",
+   "path": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2-v3.webp",
+   "kind": "studio still (FB20/FB29) 512 webp, the dish recoloured to the Sand SKU in code (R10-1 fix)",
+   "room": "master",
+   "style": "nordic",
+   "slot": "trinket-dish",
+   "card": "trinket-dish-cj-organic-ceramic-tray-black",
+   "recipe": "assets/renders/fb122-post-fade-2026-12-19/index.json",
+   "created": "2026-12-20",
+   "model": "code",
+   "tokens": 0,
+   "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round11, R10-1 closed); HD_PUBLIC=0 only (rule 7)",
+   "sha256": "504960688d7eee1c6e98f42e7a613ad792421915b7c582f50277d69feeb17a36",
+   "bytes": 70662,
+   "note": "thumbnail of the d-trinket-r wheel set in MB0 and MB1; the original and -v2 kept as backups"
   }
  ]
 }

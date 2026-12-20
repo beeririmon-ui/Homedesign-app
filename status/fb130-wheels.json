@@ -14814,5 +14814,42 @@
     }
    }
   }
+ },
+ "round6": {
+  "meta": {
+   "date": "2026-12-20",
+   "brief": "FB130 round 6 (manager): publish the QA round-5 list at HD_PUBLIC=0 (K-girl v-bedding-2-r5 as a new -r3 file replacing the v-bedding-2 set), repocheck132, then bedding blocks_public false; no paid calls",
+   "qa": "status/qa/fb130-wheels-qa.json round5 (binding)",
+   "tools": "scripts/render/fb130_r6/publish134.py, unblock134.py",
+   "not_touched": [
+    "data/",
+    "approvals and binding docs",
+    "the round-1 v-bedding-2 files (kept, superseded)",
+    "the modern-country agent files (status/render-ledger.json, fb130_mc, MC prompts not staged)"
+   ]
+  },
+  "publish": {
+   "status": "HD_PUBLIC=0 only (rule 7)",
+   "K_girl": {
+    "replaced_set": {
+     "v-bedding-2": "layers|shadows/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown-r3.png (copied from <step>/r5/, mtimes before the QA round-5 commit 422661ab); set scratch=r5; the round-1 set in wheels.bedding.superseded, its two asset rows marked superseded (files kept)"
+    },
+    "sha256": {
+     "layer": "ce81133ec67406dc9e84547428324a09a017a646f9a0a9e274c3461c1e3769fa",
+     "shadow": "baf838629e681476590aa4a6a5487d39f1d7a3bcb7b48221a0885b6d41d4a9fa"
+    },
+    "blocks_public": "wheels.bedding.blocks_public true -> false (unblock134.py, only after a clean repocheck132; note wheels.bedding.note.unblocked cites QA round 5). HD_PUBLIC stays 0; HD_PUBLIC=1 needs the milestone audit (EFF1.2)"
+   },
+   "asset_rows": 2,
+   "superseded_asset_rows": 2,
+   "repocheck_before": "repocheck132 K-girl: rows 8, combos 4, 0 px outside the union, all identical to the QA-seen scratch",
+   "repocheck_after": "repocheck132 K-girl: rows 8, combos 4, 0 px outside the union, all identical to the QA-seen scratch (v-bedding-2 vs r5/)",
+   "tests": "scripts/render/tests 12 passed"
+  },
+  "spend": {
+   "paid_calls": 0,
+   "usd": 0
+  },
+  "qa_handoff": "none needed: the published files are sha256-identical to the files QA passed in round 5; manager: R4-K1 closed, pass the blocks_public change on to frontend-dev"
  }
 }
