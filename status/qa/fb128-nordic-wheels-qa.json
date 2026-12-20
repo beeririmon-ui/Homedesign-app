@@ -1458,5 +1458,138 @@
    "publish_spot_check": "PASS",
    "rnd2_combos": "108 (54 x 2 sets), all 0"
   }
+ },
+ "round9": {
+  "date": "2026-12-20",
+  "by": "qa-agent",
+  "scope": "FB128 round 9 re-QA, changed items only (EFF1.2): round 9 B code fixes in <step>/r9/ (MB0 d-vase, d-right, d-magazine, d-candles, d-pillowcases-r R8-1; MB1 d-right), before = <step>/qa8/; spot check of the round 9 A publish (commit 172dd9e8)",
+  "method": [
+   "every r9 file sha256 matches status/fb128-nordic-wheels.json round9 (layer and shadow); qa8 = the top-level step files (d-pillowcases-r qa8 = qa7 = published -r7)",
+   "independent recomposite (scratch qa9/, my own scripts on wheel_fb128.all_defaults + lit, not rnd2_9.py): set A = qa8 files, set B = all r9 files; before/after crops at x1 and x2 of every changed region; the R8-1 gap cushion off over d-bedding, v-bedding-3 and v-bedding-4, and cushion on",
+   "RND2 (lit, light rows on): per fix r9 against qa8, 0 px outside the union of the two regions; the bed group (bedding 3 x pillowcases 3 incl. none x cushions 2 incl. none x throw 3); every other option alone; each fix's slot crossed with every wheel whose region meets it, once by alpha/shadow (dilated 12 px) and once including light rows",
+   "the repo's pasted test (scripts/render/fb128_r9/pt9.py) before/after; pixcheck results (pix9.json) read: no copy x1 / x3 for all six",
+   "fidelity by eye against our studio stills (wabi-sabi floor lamp, felt log basket) and the cards (vase 33 x 22.4 cm, travertine 7 x 11 cm, pillowcases 48 x 74 cm); size from size/size.json px/cm",
+   "publish: sha256 of the 4 -r8 png of 172dd9e8 and the -r7 default against the scratch files, scratch mtimes against the round 8 QA commit a8070353 (05:48:59 UTC), manifest-wheels-fb128-MB0.json wheels and assets/manifest.json rows",
+   "no render, no spend, nothing published, no approval changed"
+  ],
+  "bottom_line": "MOSTLY PASS. 4 of 6 pass: MB0 d-vase (PASS with a size exception: h 0.93), MB0 d-candles (PASS with a SHARP gate exception), MB0 d-pillowcases-r r9 (R8-1 closed, cushion off and on), MB1 d-right (the shade has form). 2 fail, both outside what this round fixed: MB0 d-right (shade step, legs and shadows fixed, but the back leg ends about 45 px above the floor, R9-1) and MB0 d-magazine (notch and smear fixed, but the basket still reads as a cut-out box at x1: a straight back rim with square corners, a bite at the bottom left with a ragged left edge, no contact on the sun patch, R9-2). RND2 0 in all combinations (MB0 224, MB1 69). The round 9 publish is sha256-identical to the files that passed. A cushions 'none' option is possible once the r9 d-pillowcases-r is published.",
+  "findings": [
+   {
+    "id": "R9-1",
+    "severity": "medium (customer-visible at x2, a sold product)",
+    "owner": "render-agent",
+    "text": "MB0 d-right: the tripod's back leg (x 2389-2399) ends at y 1212, while the floor line behind it is at about 1252-1270 and the front leg reaches 1335. The foot hangs in the air in front of the skirting: visible at x2, and readable at x1 on a close look. The product's three legs all stand on the floor (our still: the back leg ends slightly higher than the front leg, on the floor). Not new: the same in qa8 and earlier, and QA missed it before. It shows now that the grey strips are gone. Fix in code ($0): continue the leg along its own line to about 1265-1280, as was done for the right leg, plus a small contact shade"
+   },
+   {
+    "id": "R9-2",
+    "severity": "medium (customer-visible at x1)",
+    "owner": "render-agent",
+    "text": "MB0 d-magazine: this round's items are closed (the notch is filled; the smear is now a smooth sunlit felt tone). But at x1 the basket still reads as a cut-out box, not the oval felt basket in our still. (a) The back rim is a straight horizontal line with square corners, and no opening reads. (b) The bottom-left corner is cut on a diagonal: the bottom is at 1320-1340 for x 2510-2540 against 1359-1365 elsewhere, with a ragged left edge (the round 3 'ragged left edge', still open), while the right bottom corner stays square. (c) There is no contact shade where the base sits on the sunlit floor patch (pasted test CONTACT -42.7 L*, indicative; the shadow is unchanged this round). The sun patch itself is now the plate's own (the round 3 clipped rectangle is gone). Fix direction (render-agent's call): an elliptical base and a curved back rim with rounded corners, a smooth left edge, and a contact or cast shade on the patch, all in code. If the oval cannot be made to read in code, the manager decides on a retake"
+   },
+   {
+    "id": "R9-3",
+    "severity": "low (backlog-low)",
+    "owner": "render-agent",
+    "text": "MB0 vs MB1 d-right shade: MB1 now has a hot centre, a seam and hems, as our still has. MB0 stays a flat peach (L* about 92, b* 22). Both read lit, but the same lamp looks different between the two frames. Put the MB1 shade model on MB0 ($0) in the R9-1 pass"
+   },
+   {
+    "id": "R9-4",
+    "severity": "info",
+    "owner": "render-agent",
+    "text": "MB0 d-pillowcases-r r9 with the cushion off, at x2 only: the gap is a flat grey strip, 21-31 px, with straight inner pillow ends and a small light stub at the crease (rows 902-908), the same as v-pillowcases-2r (R8-3). At x1 it reads as a narrow shaded gap under the headboard post"
+   },
+   {
+    "id": "R9-5",
+    "severity": "info",
+    "owner": "render-agent",
+    "text": "MB0 d-candles r9 at x2: faint vertical streaks inside the holder sides (from the 3-px edge band taken 4-5 px inside). They read as travertine striation, not as a cut"
+   },
+   {
+    "id": "R9-6",
+    "severity": "info",
+    "owner": "render-agent",
+    "text": "MB0 d-vase r9 at x2: the grain on the shaded side is a little coarse, and it reads as the hand-thrown clay of the card"
+   }
+  ],
+  "layers": {
+   "MB0": {
+    "d-vase/r9": {
+     "verdict": "PASS with a size exception",
+     "note": "Cut: the hole (rows 904-945) and the light strip are rebuilt, the dark wall inside the shade-side edge is choked, the outline is smooth (no polygonal shoulder), and the foot tapers into the base behind the dish. Clean at x1 and x2, and with d-trinket-r, v-trinket-3r and the three curtains. Size: h 174 px against 187.3 expected (5.676 px/cm x 33 cm) = 0.93; w 124 px = 0.98 (card 22.4 cm); H/W 1.40 against the card's 1.47 = -4.5%, inside +-8%. QA ruling: the size exception is granted for this layer only. The deviation is height-only and 2 points outside +-5% (30.7 cm against 31.35 cm at the bound). The px/cm comes from one depth estimate. The shape and proportions are within tolerance. Nothing nearby gives scale at x1/x2. MB1 is at 1.02. A retake costs credits and puts the cut at risk again. Not a general licence: the exception is recorded here; the manager notes it on the board. Pasted test 0.62 (before 0.47, only CONTACT indicative), sharp 0.93, grain 1.07. pixcheck no copy x1/x3. RND2 0 (per fix; nightstand-vase x curtains x trinket-dish 11; x sconces x trinket with light rows 7)"
+    },
+    "d-right/r9": {
+     "verdict": "FAIL on R9-1 only (this round's items PASS)",
+     "note": "Shade: the chair-rail step (rows 560-600) is closed. Both edges are straight and clean at x1 and x2, and the ragged right edge and the dark specks are gone. Legs: the grey wall strip and the stray bits beside the legs are gone. The right leg continues on its own line to the basket rim, with no break. Shadows: the blocks between the legs and the box-ended lobe are now soft, with no white notch. The wall shadow falls to the right, away from the window, as the room does. Remaining: R9-1 (the back leg ends in the air), and R9-3 (low). Pasted test 1.0 (= before, only the known LAMP flag), sharp 0.93, grain 0.88. pixcheck no copy. RND2 0 (per fix; x bedding x throw 8; with light rows x bedding x pillowcases x throw x sconces x candles 107)"
+    },
+    "d-magazine/r9": {
+     "verdict": "FAIL on R9-2 (this round's items PASS)",
+     "note": "The notch (2688-2714 x 1259-1306) is filled and the right edge is continuous. The smear is a smooth sunlit tone with felt grain, and it reads as felt at x2. The stray bits and the sliver above the rim are removed. The lamp's lower middle leg (in this layer) matches the lamp's wood. Pasted test 2.0 (before 2.35; SHARP 1.21 fixed to 1.03), and CONTACT -42.7 L* (indicative) backs R9-2(c). pixcheck no copy. RND2 0 (per fix; x bedding x throw 8)"
+    },
+    "d-candles/r9": {
+     "verdict": "PASS with a SHARP gate exception (0.60 against 0.85-1.15)",
+     "note": "Ruled by eye, as asked. The fringe is gone: no light or dark dots, and no side bumps. Both holders are symmetric. At x1 and x2 they are neither pasted nor soft. The candle tops are a 1-px step (163 -> 207), as crisp as the plate's wall strip. The holder sides sit against a wall of nearly the same tone (a step of about 5-10 grey levels), so a gradient ratio against the plate reads low. That is a property of the silhouette, not blur. The old 0.91 measured the fringe (qa8 RGB with the new alpha gives 0.93). The exception covers this layer only. GRAIN 0.92 is in band; LIGHT is indicative. See R9-5. pixcheck no copy. RND2 0 (candle-holders x bedding x sconces 11, light rows on)"
+    },
+    "d-pillowcases-r/r9": {
+     "verdict": "PASS (R8-1 closed)",
+     "note": "Cushion off, over d-bedding, v-bedding-3 and v-bedding-4: the gap is 21-31 px (was up to 63). Its shadow is one vertical gradient (row 790 185, 820 163, 850 158, 880 153, 900 150; flat across each row, within 3-4), with no 145 plateau and no light lozenge or ring. At x1 it is a natural narrow shaded gap under the headboard post; at x2 see R9-4, the same as v-pillowcases-2r, which passed. Cushion on: only the gap top shows, and it is natural at x1 and x2, better than -r7 (no lozenge tip). Size unchanged: widest row 899, L 395 / R 393 px = 0.98-0.99 of the 74 cm card. Pasted test 0.0, sharp 0.92, grain 0.80 (at the bound). pixcheck no copy. RND2 0 in the bed group (53 combos incl. cushions none and pillowcases none)"
+    }
+   },
+   "MB1": {
+    "d-right/r9": {
+     "verdict": "PASS",
+     "note": "The shade now reads as white paper lit from inside. The hot centre is at mid-height, the vertical seam is on the left, and the darker hems are at top and bottom, as in our still. The edges are straight sub-pixel lines with no 1-px steps (rows 500 and 680). The colour is close to the still (ends L* 86 against about 94; centre 96.5 against 99), as close as the default kept before. At x2 it is smooth, with its grain kept. Pasted test 3.0 (= before: EDGE x2 in the tripod legs and the LAMP flag, known since round 3), sharp 0.97, grain 1.16. pixcheck no copy. RND2 0 (per fix; with light rows x bedding x sconces x candles 11). See R9-3"
+    }
+   }
+  },
+  "combinations": {
+   "MB0": "224 combinations, all 0 px outside the union (plus 5 per-fix checks r9 against qa8, all 0): bed group 53 (bedding 3 x pillowcases 3 incl. none x cushions 2 incl. none x throw 3, minus the default); options alone 6; fix crosses by alpha/shadow 32 (candles x bedding 5, magazine x bedding x throw 8, right x bedding x throw 8, vase x curtains x trinket 11); fix crosses with light rows 133 (candles x bedding x sconces 11, magazine 8, right x bedding x pillowcases x throw x sconces x candles 107, vase x sconces x trinket 7)",
+   "MB1": "69 combinations, all 0 (plus the per-fix check, 0): bed group 53; options alone 5 (curtains 2, sconces 1, trinket-dish 1, candle-holders 1); d-right with light rows x bedding x sconces x candles 11 (no wheel meets it by alpha/shadow)",
+   "eye": "At x1 and x2: d-vase with both dishes and the curtains is natural. d-right and d-magazine are natural with v-bedding-3/4 and v-throw-2/5, cushion on and off, apart from R9-1 and R9-2. The pillow gap is natural in all three beddings with the cushion off. The throws do not reach the pillows",
+   "files": "/tmp/claude-0/s/100825359818/scratchpad/qa9/rnd2-MB0.json, rnd2-MB1.json, rnd3-MB0.json, rnd3-MB1.json"
+  },
+  "published_round9": {
+   "verdict": "PASS",
+   "files": "layers and shadows MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png (480c98bc / 6705ad5f) = scratch v-bedding-4/r8 (and the top-level twin); MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8.png (878b6dba / 3a63b14d) = scratch v-pillowcases-2r; the default -r7 (7ac56814 / a50348a9) = scratch d-pillowcases-r qa8 = qa7. Scratch mtimes 04:58 and 05:24 UTC, before the round 8 QA commit a8070353 (05:48:59), so these are the files QA passed in round 8",
+   "manifests": "manifest-wheels-fb128-MB0.json: the pillowcases half wheel (default the -r7 row, order [d-pillowcases-r, v-pillowcases-2r], z 30 / 29) and the bedding wheel with -r8 for v-bedding-4; <slot>.wheel = wheels.<slot>; d-cushions is a default row (-r7) with no wheel; the condition (no cushions none while R8-1 is open) is recorded. assets/manifest.json: the 4 -r8 rows, the 2 -r7 pillowcases rows and the MB0 manifest row match sha256 and bytes; HD_PUBLIC=0"
+  },
+  "cushions_none": "Possible from QA's side once d-pillowcases-r r9 is published as the default, at a new -r9 path (frame row and the wheel's default set). Both pillowcases options are then natural with the cushion off (d-pillowcases-r r9 here, v-pillowcases-2r in round 8, with R9-4 / R8-3 at x2 only), and RND2 is 0 in every bed-group combination with cushions none. Whether a sold-product slot gets a 'none' option is the manager's decision, and the frontend's (the wheel UI), not QA's. Until then the published wheel condition stays as it is",
+  "publishable_now": {
+   "rule": "HD_PUBLIC=0, manifest-wheels only, new paths, no overwrite; repocheck4 (RND2 0 over every combination, light rows included) on the new manifest before the commit; each published file sha256-identical to the r9 scratch file listed above",
+   "MB0": [
+    "pillowcases default: d-pillowcases-r r9 at a new -r9 path, replacing the -r7 default row and the wheel's default set (v-pillowcases-2r -r8 unchanged). After that the publish condition about cushions none can be lifted (see cushions_none)",
+    "nightstand-vase: d-vase r9 as the default row (size exception recorded here); with v-jar-r as its wheel option (PASS round 4, not re-checked, RND2 0 with the r9 vase here) if the manager wants the wheel",
+    "candle-holders: d-candles r9 as the default row (SHARP exception recorded here); no wheel (v-candles-2 still FAIL from round 1)",
+    "not: d-right (R9-1) and d-magazine (R9-2). The floor-lamp and magazine-holder slots stay out, and they go together because the lamp's lower middle leg lives in d-magazine"
+   ],
+   "MB1": [
+    "floor-lamp: d-right r9 as the default row (light.png unchanged)"
+   ],
+   "H0": []
+  },
+  "fix_list": [
+   {
+    "owner": "render-agent",
+    "what": "R9-1 MB0 d-right back leg to the floor, plus R9-3 (the MB1 shade model on MB0), in code, $0"
+   },
+   {
+    "owner": "render-agent",
+    "what": "R9-2 MB0 d-magazine: elliptical base, curved back rim with rounded corners, smooth left edge, and a contact shade on the sun patch, in code; a retake only by the manager's decision"
+   },
+   {
+    "owner": "render-agent",
+    "what": "publish the publishable_now list (HD_PUBLIC=0, new paths, repocheck4 first)"
+   },
+   {
+    "owner": "manager",
+    "what": "backlog-low: R9-3; record the d-vase size and d-candles SHARP exceptions on the board; decide on a cushions none option (and the third pillowcases option, rule g.3)"
+   }
+  ],
+  "counts": {
+   "items_checked": 6,
+   "pass": 4,
+   "fail": 2,
+   "publish_spot_check": "PASS",
+   "rnd2_combos": "MB0 224 + MB1 69, all 0"
+  }
  }
 }
