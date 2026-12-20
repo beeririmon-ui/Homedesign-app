@@ -3437,15 +3437,2111 @@
      "pillowcase, cushions, ledges, toys, basket, pen cup: single picks (no options)"
     ]
    }
+  },
+  "girl": {
+   "K-girl": {
+    "plate": "assets/renders/fb119-rooms-2026-12-18/prep-gemini/plate-nordic-girl-K-girl-fb124.jpg",
+    "canvas": [
+     2720,
+     1530
+    ],
+    "cfg": "$HD_SCRATCH/fb130/girl/K-girl/cfg.json",
+    "spend_usd": 0.4138,
+    "ledger_rows": [
+     "FB130-Kgirl-d-bedding",
+     "FB130-Kgirl-d-blind",
+     "FB130-Kgirl-v-bedding-2",
+     "FB130-Kgirl-v-blind-2"
+    ],
+    "dropped_takes": {},
+    "combos": {
+     "n": 2,
+     "all_zero": true
+    },
+    "rnd2_note": "no two wheel zones of this frame overlap (the boxes are disjoint): each option alone covers every combination",
+    "slots": {
+     "bedding": {
+      "default": {
+       "step": "d-bedding",
+       "product": "bedding-cj-muslin-cotton-duvet-dune",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/girl/K-girl/d-bedding/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/girl/K-girl/d-bedding/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-Kgirl-d-bedding",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-d-bedding.json",
+       "refs": [
+        "assets/renders/wheel-studio/warm-modern/girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+        "assets/renders/wheel-studio/warm-modern/girl/pillowcase/pillowcase-cj-washed-linen-double-ruffle-48x74.png",
+        "assets/renders/wheel-studio/warm-modern/girl/cushions/cushions-cj-dusty-pink-corduroy-patchwork-45.png",
+        "R-nordic-girl-studio-still-toys-1"
+       ],
+       "bbox_px": [
+        441,
+        913,
+        1252,
+        1428
+       ],
+       "alpha_px": 282309,
+       "shadow_px": 959,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.925,
+        "grain_ratio": 0.973,
+        "black": {
+         "p05_L": 36.27,
+         "plate_p05_L": 9.33,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "lamp": null,
+        "frame_px": 274431,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 8,
+          "r": 20,
+          "soften": 3
+         }
+        },
+        {
+         "fix": "inpaint",
+         "opts": {
+          "boxes": [
+           [
+            1180,
+            895,
+            1252,
+            980
+           ]
+          ],
+          "dx": -90,
+          "why": "the bunny feet the edit drew on the duvet (the bunny moved to the bed head): filled from the same rows 90 px left"
+         }
+        },
+        {
+         "fix": "drop_box",
+         "opts": {
+          "shadow": false,
+          "why": "the duvet top tapers into the footboard top (no vertical cut above the fixed footboard)"
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 1.61,
+          "after": 0.946,
+          "how": "premultiplied blur sigma 2.01"
+         }
+        ],
+        "grain": [
+         {
+          "before": 0.667,
+          "after": 0.973,
+          "how": "grain field seed 1541, 0.75 (8-bit) x midtone weight"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 812x516 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 441,913"
+      },
+      "options": [
+       {
+        "step": "v-bedding-2",
+        "product": "bedding-cj-stripe-cotton-single-set-light-brown",
+        "set_products": null,
+        "layer": "$HD_SCRATCH/fb130/girl/K-girl/v-bedding-2/layer.png",
+        "shadow": "$HD_SCRATCH/fb130/girl/K-girl/v-bedding-2/shadow.png",
+        "how": "nano-banana-2 2K edit FB130-Kgirl-v-bedding-2",
+        "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-v-bedding-2.json",
+        "refs": [
+         "assets/renders/wheel-studio/warm-modern/boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png"
+        ],
+        "bbox_px": [
+         444,
+         906,
+         1254,
+         1439
+        ],
+        "alpha_px": 283980,
+        "shadow_px": 3623,
+        "rnd2_changed_outside": 0,
+        "pasted": {
+         "score": 0.0,
+         "fails": [],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 1.032,
+         "grain_ratio": 0.961,
+         "black": {
+          "p05_L": 30.96,
+          "plate_p05_L": 9.34,
+          "below_by": 0.0
+         },
+         "light": null,
+         "contact": null,
+         "lamp": null,
+         "frame_px": 277460,
+         "note": null
+        },
+        "pasted_default": {
+         "score": 0.0,
+         "fails": [],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 0.925,
+         "grain_ratio": 0.973,
+         "black": {
+          "p05_L": 36.27,
+          "plate_p05_L": 9.33,
+          "below_by": 0.0
+         },
+         "light": null,
+         "contact": null,
+         "lamp": null,
+         "frame_px": 274431,
+         "note": null
+        },
+        "pixcheck": {
+         "x1": "no photos",
+         "x1_detail": {
+          "worst": {},
+          "photos": 0
+         },
+         "x3": "no photos",
+         "x3_detail": {
+          "worst": {},
+          "photos": 0
+         }
+        },
+        "code_fixes": [
+         {
+          "fix": "poly",
+          "opts": {
+           "band": 10,
+           "r": 20,
+           "soften": 3
+          }
+         },
+         {
+          "fix": "drop_box",
+          "opts": {
+           "shadow": false,
+           "why": "the duvet top tapers into the footboard top (no vertical cut above the fixed footboard)"
+          }
+         }
+        ],
+        "refit": null,
+        "true_black": false,
+        "finish": {
+         "sharp": [
+          {
+           "before": 1.581,
+           "after": 1.032,
+           "how": "premultiplied blur sigma 1.42"
+          }
+         ],
+         "grain": [
+          {
+           "before": 0.671,
+           "after": 0.974,
+           "how": "grain field seed 1541, 0.75 (8-bit) x midtone weight"
+          }
+         ]
+        },
+        "eye": null,
+        "atlas": "pack the 811x534 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 444,906"
+       }
+      ]
+     },
+     "pillowcase": {
+      "default": {
+       "step": "d-pillow",
+       "product": "pillowcase-cj-washed-linen-double-ruffle-48x74",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/girl/K-girl/d-pillow/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/girl/K-girl/d-pillow/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-Kgirl-d-bedding (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-d-bedding.json",
+       "refs": [
+        "assets/renders/wheel-studio/warm-modern/girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+        "assets/renders/wheel-studio/warm-modern/girl/pillowcase/pillowcase-cj-washed-linen-double-ruffle-48x74.png",
+        "assets/renders/wheel-studio/warm-modern/girl/cushions/cushions-cj-dusty-pink-corduroy-patchwork-45.png",
+        "R-nordic-girl-studio-still-toys-1"
+       ],
+       "bbox_px": [
+        445,
+        731,
+        978,
+        1006
+       ],
+       "alpha_px": 108697,
+       "shadow_px": 640,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.957,
+        "grain_ratio": 1.0,
+        "black": {
+         "p05_L": 14.86,
+         "plate_p05_L": 9.33,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "lamp": null,
+        "frame_px": 105061,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 8,
+          "r": 18,
+          "soften": 3
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.614,
+          "after": 0.915,
+          "how": "alpha ramp x1.4, edge unsharp 1.6 (r 1.4, 0-5 px band)"
+         }
+        ],
+        "grain": [
+         {
+          "before": 2.559,
+          "after": 1.0,
+          "how": "a flat-interior gaussian sigma 1.0"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 534x276 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 445,731"
+      },
+      "options": []
+     },
+     "cushions": {
+      "default": {
+       "step": "d-cushion",
+       "product": "cushions-cj-dusty-pink-corduroy-patchwork-45",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/girl/K-girl/d-cushion/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/girl/K-girl/d-cushion/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-Kgirl-d-bedding (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-d-bedding.json",
+       "refs": [
+        "assets/renders/wheel-studio/warm-modern/girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+        "assets/renders/wheel-studio/warm-modern/girl/pillowcase/pillowcase-cj-washed-linen-double-ruffle-48x74.png",
+        "assets/renders/wheel-studio/warm-modern/girl/cushions/cushions-cj-dusty-pink-corduroy-patchwork-45.png",
+        "R-nordic-girl-studio-still-toys-1"
+       ],
+       "bbox_px": [
+        996,
+        684,
+        1260,
+        918
+       ],
+       "alpha_px": 54478,
+       "shadow_px": 2981,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.014,
+        "grain_ratio": 1.018,
+        "black": {
+         "p05_L": 32.51,
+         "plate_p05_L": 9.33,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "lamp": null,
+        "frame_px": 52402,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 6,
+          "r": 18,
+          "soften": 3
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.758,
+          "after": 1.027,
+          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         }
+        ],
+        "grain": [
+         {
+          "before": 4.582,
+          "after": 1.018,
+          "how": "a flat-interior gaussian sigma 1.4"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 265x235 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 996,684"
+      },
+      "options": []
+     },
+     "toys": {
+      "default": {
+       "step": "d-toy",
+       "product": "soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/girl/K-girl/d-toy/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/girl/K-girl/d-toy/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-Kgirl-d-bedding (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-d-bedding.json",
+       "refs": [
+        "assets/renders/wheel-studio/warm-modern/girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+        "assets/renders/wheel-studio/warm-modern/girl/pillowcase/pillowcase-cj-washed-linen-double-ruffle-48x74.png",
+        "assets/renders/wheel-studio/warm-modern/girl/cushions/cushions-cj-dusty-pink-corduroy-patchwork-45.png",
+        "R-nordic-girl-studio-still-toys-1"
+       ],
+       "bbox_px": [
+        727,
+        606,
+        961,
+        991
+       ],
+       "alpha_px": 49926,
+       "shadow_px": 0,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.034,
+        "grain_ratio": 1.085,
+        "black": {
+         "p05_L": 16.21,
+         "plate_p05_L": 9.33,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 16.77,
+         "angle_deg": 23.1
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 22,
+         "px_per_cm": 11.03
+        },
+        "lamp": null,
+        "frame_px": 46868,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x1_detail": {
+         "worst": {
+          "photo": "09.jpg",
+          "inliers": 4,
+          "ncc_hf": 0.015,
+          "scale": 0.329
+         },
+         "photos": 12
+        },
+        "x3": "no copy",
+        "x3_detail": {
+         "worst": {
+          "photo": "06.jpg",
+          "inliers": 3,
+          "ncc_hf": null
+         },
+         "photos": 12
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 5,
+          "r": 14,
+          "below": 0.85,
+          "soften": 3
+         }
+        },
+        {
+         "fix": "shift",
+         "opts": {
+          "dx": -470,
+          "dy": 10,
+          "why": "the edit sat the bunny on the duvet where the plate footboard stands (the edit had dropped the footboard); moved to its slot, the head of the bed (kids.json soft-toy: bed head), in front of the pillows"
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.738,
+          "after": 1.026,
+          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         }
+        ],
+        "grain": [
+         {
+          "before": 2.78,
+          "after": 1.085,
+          "how": "a flat-interior gaussian sigma 1.0"
+         }
+        ]
+       },
+       "eye": "moved in code to the bed head (shift -470, +10): the edit had placed it where the fixed footboard hides it",
+       "atlas": "pack the 235x386 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 727,606"
+      },
+      "options": []
+     },
+     "roman-blind": {
+      "default": {
+       "step": "d-blind",
+       "product": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/girl/K-girl/d-blind/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/girl/K-girl/d-blind/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-Kgirl-d-blind",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-d-blind.json",
+       "refs": [
+        "R-nordic-boy-studio-still-roman-blind-1",
+        "assets/renders/wheel-studio/warm-modern/boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
+        "assets/renders/wheel-studio/warm-modern/boy/pen-cup/pen-cup-cj-walnut-beech-square-pen-cup-8x11-walnut.png",
+        "assets/renders/wheel-studio/warm-modern/girl/toy-basket/toy-basket-cj-cotton-rope-white.png"
+       ],
+       "bbox_px": [
+        0,
+        0,
+        603,
+        334
+       ],
+       "alpha_px": 175254,
+       "shadow_px": 2088,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.981,
+        "grain_ratio": null,
+        "black": {
+         "p05_L": 40.55,
+         "plate_p05_L": 9.33,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "lamp": null,
+        "frame_px": 173030,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 6,
+          "r": 14,
+          "soften": 3
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.755,
+          "after": 0.993,
+          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 604x335 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 0,0"
+      },
+      "options": [
+       {
+        "step": "v-blind-2",
+        "product": "roman-blind-aliexpress-modern-beige-color-flat-868827",
+        "set_products": null,
+        "layer": "$HD_SCRATCH/fb130/girl/K-girl/v-blind-2/layer.png",
+        "shadow": "$HD_SCRATCH/fb130/girl/K-girl/v-blind-2/shadow.png",
+        "how": "nano-banana-2 2K edit FB130-Kgirl-v-blind-2",
+        "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-v-blind-2.json",
+        "refs": [
+         "R-nordic-boy-studio-still-roman-blind-2"
+        ],
+        "bbox_px": [
+         0,
+         0,
+         608,
+         338
+        ],
+        "alpha_px": 177150,
+        "shadow_px": 6354,
+        "rnd2_changed_outside": 0,
+        "pasted": {
+         "score": 0.0,
+         "fails": [],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 1.053,
+         "grain_ratio": null,
+         "black": {
+          "p05_L": 30.41,
+          "plate_p05_L": 9.33,
+          "below_by": 0.0
+         },
+         "light": null,
+         "contact": null,
+         "lamp": null,
+         "frame_px": 174998,
+         "note": null
+        },
+        "pasted_default": {
+         "score": 0.0,
+         "fails": [],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 0.981,
+         "grain_ratio": null,
+         "black": {
+          "p05_L": 40.55,
+          "plate_p05_L": 9.33,
+          "below_by": 0.0
+         },
+         "light": null,
+         "contact": null,
+         "lamp": null,
+         "frame_px": 173030,
+         "note": null
+        },
+        "pixcheck": {
+         "x1": "no photos",
+         "x1_detail": {
+          "worst": {},
+          "photos": 0
+         },
+         "x3": "no photos",
+         "x3_detail": {
+          "worst": {},
+          "photos": 0
+         }
+        },
+        "code_fixes": [
+         {
+          "fix": "poly",
+          "opts": {
+           "band": 8,
+           "r": 14,
+           "soften": 3
+          }
+         }
+        ],
+        "refit": null,
+        "true_black": false,
+        "finish": {
+         "sharp": [
+          {
+           "before": 0.61,
+           "after": 1.126,
+           "how": "alpha ramp x2.0, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+          },
+          {
+           "before": 1.126,
+           "after": 1.054,
+           "how": "premultiplied blur sigma 0.40"
+          }
+         ]
+        },
+        "eye": null,
+        "atlas": "pack the 609x339 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 0,0"
+       }
+      ]
+     },
+     "bookshelf": {
+      "default": {
+       "step": "d-ledges",
+       "product": "bookshelf-cj-natural-wood-ledge-pair-42-x2",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/girl/K-girl/d-ledges/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/girl/K-girl/d-ledges/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-Kgirl-d-blind (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-d-blind.json",
+       "refs": [
+        "R-nordic-boy-studio-still-roman-blind-1",
+        "assets/renders/wheel-studio/warm-modern/boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
+        "assets/renders/wheel-studio/warm-modern/boy/pen-cup/pen-cup-cj-walnut-beech-square-pen-cup-8x11-walnut.png",
+        "assets/renders/wheel-studio/warm-modern/girl/toy-basket/toy-basket-cj-cotton-rope-white.png"
+       ],
+       "bbox_px": [
+        965,
+        333,
+        1686,
+        553
+       ],
+       "alpha_px": 115124,
+       "shadow_px": 7467,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 1.5,
+        "fails": [
+         "LIGHT 80 deg (indicative)",
+         "CONTACT 0.0 L* (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.895,
+        "grain_ratio": 1.018,
+        "black": {
+         "p05_L": 26.03,
+         "plate_p05_L": 9.33,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 11.26,
+         "angle_deg": 79.8
+        },
+        "contact": {
+         "dark_L": 0.02,
+         "band_px": 50,
+         "px_per_cm": 24.83
+        },
+        "lamp": null,
+        "frame_px": 110511,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 6,
+          "r": 14,
+          "soften": 3
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.892,
+          "after": 0.892,
+          "how": "none"
+         },
+         {
+          "before": 0.894,
+          "after": 0.894,
+          "how": "none"
+         }
+        ],
+        "grain": [
+         {
+          "before": 1.667,
+          "after": 1.018,
+          "how": "a flat-interior gaussian sigma 0.7"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 722x221 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 965,333"
+      },
+      "options": []
+     },
+     "desk-organizer": {
+      "default": {
+       "step": "d-pencup",
+       "product": "pen-cup-cj-walnut-beech-square-pen-cup-8x11",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/girl/K-girl/d-pencup/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/girl/K-girl/d-pencup/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-Kgirl-d-blind (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-d-blind.json",
+       "refs": [
+        "R-nordic-boy-studio-still-roman-blind-1",
+        "assets/renders/wheel-studio/warm-modern/boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
+        "assets/renders/wheel-studio/warm-modern/boy/pen-cup/pen-cup-cj-walnut-beech-square-pen-cup-8x11-walnut.png",
+        "assets/renders/wheel-studio/warm-modern/girl/toy-basket/toy-basket-cj-cotton-rope-white.png"
+       ],
+       "bbox_px": [
+        2358,
+        754,
+        2460,
+        916
+       ],
+       "alpha_px": 16597,
+       "shadow_px": 2792,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 2.0,
+        "fails": [
+         "LIGHT 90 deg (indicative)",
+         "CONTACT -18.4 L* (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.082,
+        "grain_ratio": 1.085,
+        "black": {
+         "p05_L": 9.07,
+         "plate_p05_L": 9.33,
+         "below_by": 0.26
+        },
+        "light": {
+         "span_L": 24.69,
+         "angle_deg": 89.6
+        },
+        "contact": {
+         "dark_L": -18.4,
+         "band_px": 30,
+         "px_per_cm": 14.82
+        },
+        "lamp": null,
+        "frame_px": 15356,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x1_detail": {
+         "worst": {
+          "photo": "e8093a0f842aa717.jpg",
+          "inliers": 3,
+          "ncc_hf": null
+         },
+         "photos": 5
+        },
+        "x3": "no copy",
+        "x3_detail": {
+         "worst": {
+          "photo": "7ec5cce365d0d184.jpg",
+          "inliers": 3,
+          "ncc_hf": null
+         },
+         "photos": 5
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 4,
+          "r": 14,
+          "below": 0.6,
+          "soften": 3
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.775,
+          "after": 1.086,
+          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         }
+        ],
+        "grain": [
+         {
+          "before": 2.763,
+          "after": 1.085,
+          "how": "a flat-interior gaussian sigma 1.0"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 103x163 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 2358,754"
+      },
+      "options": []
+     },
+     "toy-basket": {
+      "default": {
+       "step": "d-basket",
+       "product": "toy-basket-cj-cotton-rope-white",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/girl/K-girl/d-basket/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/girl/K-girl/d-basket/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-Kgirl-d-blind (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-d-blind.json",
+       "refs": [
+        "R-nordic-boy-studio-still-roman-blind-1",
+        "assets/renders/wheel-studio/warm-modern/boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
+        "assets/renders/wheel-studio/warm-modern/boy/pen-cup/pen-cup-cj-walnut-beech-square-pen-cup-8x11-walnut.png",
+        "assets/renders/wheel-studio/warm-modern/girl/toy-basket/toy-basket-cj-cotton-rope-white.png"
+       ],
+       "bbox_px": [
+        1408,
+        1103,
+        1692,
+        1467
+       ],
+       "alpha_px": 88594,
+       "shadow_px": 10140,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.963,
+        "grain_ratio": 1.055,
+        "black": {
+         "p05_L": 37.73,
+         "plate_p05_L": 9.33,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 2.15,
+         "verdict": "n/a (flat shading)"
+        },
+        "contact": {
+         "verdict": "n/a (no free floor under it in frame)",
+         "band_px": 16,
+         "px_per_cm": 8.11
+        },
+        "lamp": null,
+        "frame_px": 85831,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 8,
+          "r": 22,
+          "below": 0.7,
+          "soften": 4
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.764,
+          "after": 0.998,
+          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         }
+        ],
+        "grain": [
+         {
+          "before": 3.89,
+          "after": 1.055,
+          "how": "0.5 x (a flat-interior gaussian sigma 0.7) + 0.5 x (a flat-interior gaussian sigma 1.0)"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 285x365 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 1408,1103"
+      },
+      "options": []
+     }
+    },
+    "open": [
+     "the bed edit dropped the fixed footboard: the bedding is clipped at the plate footboard and its top corner tapered (drop_box), the bunny moved in code to the bed head (shift -470,+10) and its feet left on the duvet filled from the rows 90 px left (seam visible at x2 if looked for)",
+     "ledge books are fillers with soft covers; tiny cover marks (no readable text at x1)",
+     "bed textiles share one edit; pillow, cushion and bunny cut by GrabCut-snapped polygons; RND2 on the 2 bed combos = 0",
+     "toy-basket: kids.json by_style.nordic proposes a wood-chip basket for the girl as well (conditional); the selection keeps the white cotton rope (rendered)"
+    ],
+    "waiting": [
+     "bedspread default (muslin blanket beige): no QA-passed still",
+     "pendant (pumpkin lantern): no still / nordic gap",
+     "wall-sconce default (telescopic arm): no still",
+     "framed-prints, rug: empty (PR1)",
+     "pillowcase, cushion, bunny, ledges, basket, pen cup: single picks"
+    ]
+   }
+  },
+  "work": {
+   "W0": {
+    "plate": "assets/renders/fb119-rooms-2026-12-18/prep-gemini/plate-nordic-work-W0.jpg",
+    "canvas": [
+     2720,
+     1530
+    ],
+    "cfg": "$HD_SCRATCH/fb130/work/W0/cfg.json",
+    "spend_usd": 0.4137,
+    "ledger_rows": [
+     "FB130-W0-d-curtains",
+     "FB130-W0-d-lamp",
+     "FB130-W0-v-curtains-2",
+     "FB130-W0-v-curtains-3"
+    ],
+    "dropped_takes": {},
+    "combos": {
+     "n": 0,
+     "all_zero": true
+    },
+    "rnd2_note": "no two wheel zones of this frame overlap (the boxes are disjoint): each option alone covers every combination",
+    "slots": {
+     "curtains": {
+      "default": {
+       "step": "d-curtains",
+       "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/work/W0/d-curtains/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/work/W0/d-curtains/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-W0-d-curtains",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-W0-d-curtains.json",
+       "refs": [
+        "assets/renders/wheel-studio/warm-modern/living-room/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+        "R-nordic-boy-studio-still-wall-sconce-2",
+        "assets/renders/wheel-studio/nordic/magazine-holder-cj-felt-log-basket.png"
+       ],
+       "bbox_px": [
+        466,
+        0,
+        638,
+        1383
+       ],
+       "alpha_px": 193983,
+       "shadow_px": 31914,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.136,
+        "grain_ratio": 1.016,
+        "black": {
+         "p05_L": 33.23,
+         "plate_p05_L": 11.57,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "lamp": null,
+        "frame_px": 187931,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x1_detail": {
+         "worst": {
+          "photo": "00-dl.jpg",
+          "inliers": 0,
+          "ncc_hf": null
+         },
+         "photos": 6
+        },
+        "x3": "no copy",
+        "x3_detail": {
+         "worst": {
+          "photo": "00-dl.jpg",
+          "inliers": 0,
+          "ncc_hf": null
+         },
+         "photos": 6
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 6,
+          "r": 20,
+          "soften": 3
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.896,
+          "after": 0.896,
+          "how": "none"
+         },
+         {
+          "before": 0.887,
+          "after": 0.887,
+          "how": "none"
+         }
+        ],
+        "grain": [
+         {
+          "before": 2.371,
+          "after": 1.032,
+          "how": "a flat-interior gaussian sigma 0.7"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 173x1384 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 466,0"
+      },
+      "options": [
+       {
+        "step": "v-curtains-2",
+        "product": "curtains-cj-japanese-linen-half-shade",
+        "set_products": null,
+        "layer": "$HD_SCRATCH/fb130/work/W0/v-curtains-2/layer.png",
+        "shadow": "$HD_SCRATCH/fb130/work/W0/v-curtains-2/shadow.png",
+        "how": "nano-banana-2 2K edit FB130-W0-v-curtains-2",
+        "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-W0-v-curtains-2.json",
+        "refs": [
+         "R-nordic-master-studio-still-curtains-2"
+        ],
+        "bbox_px": [
+         467,
+         0,
+         638,
+         1382
+        ],
+        "alpha_px": 194337,
+        "shadow_px": 55949,
+        "rnd2_changed_outside": 0,
+        "pasted": {
+         "score": 0.0,
+         "fails": [],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 1.01,
+         "grain_ratio": 0.935,
+         "black": {
+          "p05_L": 26.39,
+          "plate_p05_L": 11.57,
+          "below_by": 0.0
+         },
+         "light": null,
+         "contact": null,
+         "lamp": null,
+         "frame_px": 188215,
+         "note": null
+        },
+        "pasted_default": {
+         "score": 0.0,
+         "fails": [],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 1.136,
+         "grain_ratio": 1.016,
+         "black": {
+          "p05_L": 33.23,
+          "plate_p05_L": 11.57,
+          "below_by": 0.0
+         },
+         "light": null,
+         "contact": null,
+         "lamp": null,
+         "frame_px": 187931,
+         "note": null
+        },
+        "pixcheck": {
+         "x1": "no copy",
+         "x1_detail": {
+          "worst": {
+           "photo": "00-dl.jpg",
+           "inliers": 0,
+           "ncc_hf": null
+          },
+          "photos": 6
+         },
+         "x3": "no copy",
+         "x3_detail": {
+          "worst": {
+           "photo": "00-dl.jpg",
+           "inliers": 0,
+           "ncc_hf": null
+          },
+          "photos": 6
+         }
+        },
+        "code_fixes": [
+         {
+          "fix": "poly",
+          "opts": {
+           "band": 10,
+           "r": 20,
+           "soften": 3
+          }
+         }
+        ],
+        "refit": null,
+        "true_black": false,
+        "finish": {
+         "sharp": [
+          {
+           "before": 1.339,
+           "after": 0.961,
+           "how": "premultiplied blur sigma 1.17"
+          }
+         ]
+        },
+        "eye": null,
+        "atlas": "pack the 172x1383 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 467,0"
+       },
+       {
+        "step": "v-curtains-3",
+        "product": "curtains-aliexpress-cotton-linen-curtain-look-902882",
+        "set_products": null,
+        "layer": "$HD_SCRATCH/fb130/work/W0/v-curtains-3/layer.png",
+        "shadow": "$HD_SCRATCH/fb130/work/W0/v-curtains-3/shadow.png",
+        "how": "nano-banana-2 2K edit FB130-W0-v-curtains-3",
+        "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-W0-v-curtains-3.json",
+        "refs": [
+         "R-nordic-master-studio-still-curtains-3"
+        ],
+        "bbox_px": [
+         462,
+         0,
+         638,
+         1383
+        ],
+        "alpha_px": 198268,
+        "shadow_px": 44571,
+        "rnd2_changed_outside": 0,
+        "pasted": {
+         "score": 0.0,
+         "fails": [],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 1.06,
+         "grain_ratio": 1.066,
+         "black": {
+          "p05_L": 28.06,
+          "plate_p05_L": 11.57,
+          "below_by": 0.0
+         },
+         "light": null,
+         "contact": null,
+         "lamp": null,
+         "frame_px": 192167,
+         "note": null
+        },
+        "pasted_default": {
+         "score": 0.0,
+         "fails": [],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 1.136,
+         "grain_ratio": 1.016,
+         "black": {
+          "p05_L": 33.23,
+          "plate_p05_L": 11.57,
+          "below_by": 0.0
+         },
+         "light": null,
+         "contact": null,
+         "lamp": null,
+         "frame_px": 187931,
+         "note": null
+        },
+        "pixcheck": {
+         "x1": "no copy",
+         "x1_detail": {
+          "worst": {
+           "photo": "00-dl.jpg",
+           "inliers": 2,
+           "ncc_hf": null
+          },
+          "photos": 6
+         },
+         "x3": "no copy",
+         "x3_detail": {
+          "worst": {
+           "photo": "00-dl.jpg",
+           "inliers": 2,
+           "ncc_hf": null
+          },
+          "photos": 6
+         }
+        },
+        "code_fixes": [
+         {
+          "fix": "poly",
+          "opts": {
+           "band": 10,
+           "r": 20,
+           "soften": 3
+          }
+         }
+        ],
+        "refit": null,
+        "true_black": false,
+        "finish": {
+         "grain": [
+          {
+           "before": 2.262,
+           "after": 1.066,
+           "how": "a flat-interior gaussian sigma 0.7"
+          }
+         ]
+        },
+        "eye": null,
+        "atlas": "pack the 177x1384 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 462,0"
+       }
+      ]
+     },
+     "wall-sconce": {
+      "default": {
+       "step": "d-sconce",
+       "product": "wall-sconce-cj-black-swing-arm-fabric",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/work/W0/d-sconce/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/work/W0/d-sconce/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-W0-d-curtains (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-W0-d-curtains.json",
+       "refs": [
+        "assets/renders/wheel-studio/warm-modern/living-room/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+        "R-nordic-boy-studio-still-wall-sconce-2",
+        "assets/renders/wheel-studio/nordic/magazine-holder-cj-felt-log-basket.png"
+       ],
+       "bbox_px": [
+        757,
+        467,
+        931,
+        1164
+       ],
+       "alpha_px": 38349,
+       "shadow_px": 5721,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 1.0,
+        "fails": [
+         "LAMP looks lit, outside G1.10's H/S"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.009,
+        "grain_ratio": 0.931,
+        "black": {
+         "p05_L": 11.65,
+         "plate_p05_L": 11.57,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "lamp": {
+         "shade_L": 93.2,
+         "H": 37.4,
+         "S": 21.0,
+         "light_layer_mean": 6.06,
+         "verdict": "looks lit, outside G1.10's H/S"
+        },
+        "frame_px": 36175,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 3,
+          "r": 12,
+          "soften": 3,
+          "union_cut_boxes": [
+           [
+            770,
+            620,
+            810,
+            1165
+           ]
+          ]
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": true,
+       "finish": {
+        "sharp": [
+         {
+          "before": 1.201,
+          "after": 1.017,
+          "how": "premultiplied blur sigma 0.47"
+         }
+        ],
+        "grain": [
+         {
+          "before": 1.457,
+          "after": 0.914,
+          "how": "a flat-interior gaussian sigma 0.7"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 175x698 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 757,467"
+      },
+      "options": []
+     },
+     "magazine-holder": {
+      "default": {
+       "step": "d-magazine",
+       "product": "magazine-holder-cj-felt-log-basket",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/work/W0/d-magazine/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/work/W0/d-magazine/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-W0-d-curtains (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-W0-d-curtains.json",
+       "refs": [
+        "assets/renders/wheel-studio/warm-modern/living-room/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+        "R-nordic-boy-studio-still-wall-sconce-2",
+        "assets/renders/wheel-studio/nordic/magazine-holder-cj-felt-log-basket.png"
+       ],
+       "bbox_px": [
+        644,
+        1146,
+        877,
+        1380
+       ],
+       "alpha_px": 50161,
+       "shadow_px": 5193,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 1.0,
+        "fails": [
+         "LIGHT 46 deg (indicative)",
+         "BLACK -2.9"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.997,
+        "grain_ratio": 1.025,
+        "black": {
+         "p05_L": 8.69,
+         "plate_p05_L": 11.57,
+         "below_by": 2.87
+        },
+        "light": {
+         "span_L": 31.95,
+         "angle_deg": 46.4
+        },
+        "contact": {
+         "dark_L": 10.93,
+         "band_px": 12,
+         "px_per_cm": 5.88
+        },
+        "lamp": null,
+        "frame_px": 48118,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x1_detail": {
+         "worst": {
+          "photo": "00.jpg",
+          "inliers": 0,
+          "ncc_hf": null
+         },
+         "photos": 5
+        },
+        "x3": "no copy",
+        "x3_detail": {
+         "worst": {
+          "photo": "00.jpg",
+          "inliers": 2,
+          "ncc_hf": null
+         },
+         "photos": 5
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 6,
+          "r": 20,
+          "below": 0.7,
+          "soften": 4
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": true,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.761,
+          "after": 0.919,
+          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         }
+        ],
+        "grain": [
+         {
+          "before": 2.329,
+          "after": 1.051,
+          "how": "a flat-interior gaussian sigma 0.7"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 234x235 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 644,1146"
+      },
+      "options": []
+     },
+     "desk-lamp": {
+      "default": {
+       "step": "d-lamp",
+       "product": "desk-lamp-aliexpress-solid-wood-table-lamp-045552",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/work/W0/d-lamp/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/work/W0/d-lamp/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-W0-d-lamp",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-W0-d-lamp.json",
+       "refs": [
+        "R-nordic-work-studio-still-desk-lamp-1",
+        "R-nordic-work-studio-still-desk-tray-1",
+        "R-nordic-work-studio-still-desk-organizer-1",
+        "R-mediterranean-boy-studio-still-bookends-1",
+        "assets/renders/wheel-studio/warm-modern/work/shelf-vase/shelf-vase-cj-coarse-sand-white-tall.png"
+       ],
+       "bbox_px": [
+        902,
+        581,
+        1114,
+        903
+       ],
+       "alpha_px": 34721,
+       "shadow_px": 4,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 1.0,
+        "fails": [
+         "LAMP looks lit, outside G1.10's H/S"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.066,
+        "grain_ratio": 0.947,
+        "black": {
+         "p05_L": 32.81,
+         "plate_p05_L": 11.57,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "lamp": {
+         "shade_L": 95.4,
+         "H": 41.4,
+         "S": 16.1,
+         "light_layer_mean": 5.43,
+         "verdict": "looks lit, outside G1.10's H/S"
+        },
+        "frame_px": 32324,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x1_detail": {
+         "worst": {
+          "photo": "021c31df7a59506d.jpg",
+          "inliers": 0,
+          "ncc_hf": null
+         },
+         "photos": 5
+        },
+        "x3": "no copy",
+        "x3_detail": {
+         "worst": {
+          "photo": "021c31df7a59506d.jpg",
+          "inliers": 3,
+          "ncc_hf": null
+         },
+         "photos": 5
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 4,
+          "r": 16,
+          "below": 0.8,
+          "soften": 3
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.652,
+          "after": 0.903,
+          "how": "alpha ramp x1.4, edge unsharp 1.0 (r 1.4, 0-5 px band)"
+         },
+         {
+          "before": 0.886,
+          "after": 1.119,
+          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         },
+         {
+          "before": 1.117,
+          "after": 1.072,
+          "how": "premultiplied blur sigma 0.43"
+         }
+        ],
+        "grain": [
+         {
+          "before": 1.667,
+          "after": 0.965,
+          "how": "a flat-interior gaussian sigma 0.7"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 213x323 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 902,581"
+      },
+      "options": []
+     },
+     "desk-tray": {
+      "default": {
+       "step": "d-tray",
+       "product": "desk-tray-cj-travertine-organic-tray-24",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/work/W0/d-tray/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/work/W0/d-tray/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-W0-d-lamp (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-W0-d-lamp.json",
+       "refs": [
+        "R-nordic-work-studio-still-desk-lamp-1",
+        "R-nordic-work-studio-still-desk-tray-1",
+        "R-nordic-work-studio-still-desk-organizer-1",
+        "R-mediterranean-boy-studio-still-bookends-1",
+        "assets/renders/wheel-studio/warm-modern/work/shelf-vase/shelf-vase-cj-coarse-sand-white-tall.png"
+       ],
+       "bbox_px": [
+        1539,
+        882,
+        1687,
+        909
+       ],
+       "alpha_px": 4641,
+       "shadow_px": 2817,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 0.85,
+        "fails": [
+         "LIGHT 50 deg (indicative)",
+         "CONTACT 2.3 L* (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.057,
+        "grain_ratio": 1.119,
+        "black": {
+         "p05_L": 29.14,
+         "plate_p05_L": 11.57,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 31.07,
+         "angle_deg": 49.7
+        },
+        "contact": {
+         "dark_L": 2.3,
+         "band_px": 31,
+         "px_per_cm": 15.56
+        },
+        "lamp": null,
+        "frame_px": 3605,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x1_detail": {
+         "worst": {
+          "photo": "57fc4278928fe38b.jpg",
+          "inliers": 0,
+          "ncc_hf": null
+         },
+         "photos": 4
+        },
+        "x3": "no copy",
+        "x3_detail": {
+         "worst": {
+          "photo": "57fc4278928fe38b.jpg",
+          "inliers": 0,
+          "ncc_hf": null
+         },
+         "photos": 4
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 3,
+          "r": 10,
+          "soften": 2
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "grain": [
+         {
+          "before": 3.993,
+          "after": 1.112,
+          "how": "a flat-interior gaussian sigma 1.0"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 149x28 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 1539,882"
+      },
+      "options": []
+     },
+     "desk-organizer": {
+      "default": {
+       "step": "d-pencup",
+       "product": "desk-organizer-cj-cave-stone-pen-cup-8x11",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/work/W0/d-pencup/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/work/W0/d-pencup/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-W0-d-lamp (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-W0-d-lamp.json",
+       "refs": [
+        "R-nordic-work-studio-still-desk-lamp-1",
+        "R-nordic-work-studio-still-desk-tray-1",
+        "R-nordic-work-studio-still-desk-organizer-1",
+        "R-mediterranean-boy-studio-still-bookends-1",
+        "assets/renders/wheel-studio/warm-modern/work/shelf-vase/shelf-vase-cj-coarse-sand-white-tall.png"
+       ],
+       "bbox_px": [
+        1690,
+        773,
+        1761,
+        897
+       ],
+       "alpha_px": 9061,
+       "shadow_px": 1319,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 1.47,
+        "fails": [
+         "LIGHT 50 deg (indicative)",
+         "CONTACT -7.6 L* (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.078,
+        "grain_ratio": 1.1,
+        "black": {
+         "p05_L": 17.04,
+         "plate_p05_L": 11.57,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 21.6,
+         "angle_deg": 49.5
+        },
+        "contact": {
+         "dark_L": -7.64,
+         "band_px": 23,
+         "px_per_cm": 11.36
+        },
+        "lamp": null,
+        "frame_px": 8238,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 3,
+          "r": 12,
+          "below": 0.6,
+          "soften": 3
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.675,
+          "after": 1.065,
+          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         }
+        ],
+        "grain": [
+         {
+          "before": 2.15,
+          "after": 1.1,
+          "how": "a flat-interior gaussian sigma 0.7"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 72x125 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 1690,773"
+      },
+      "options": []
+     },
+     "bookends": {
+      "default": {
+       "step": "d-bookends",
+       "product": "bookends-aliexpress-solid-beech-arch-bookends-with-black-steel",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/work/W0/d-bookends/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/work/W0/d-bookends/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-W0-d-lamp (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-W0-d-lamp.json",
+       "refs": [
+        "R-nordic-work-studio-still-desk-lamp-1",
+        "R-nordic-work-studio-still-desk-tray-1",
+        "R-nordic-work-studio-still-desk-organizer-1",
+        "R-mediterranean-boy-studio-still-bookends-1",
+        "assets/renders/wheel-studio/warm-modern/work/shelf-vase/shelf-vase-cj-coarse-sand-white-tall.png"
+       ],
+       "bbox_px": [
+        1052,
+        245,
+        1487,
+        410
+       ],
+       "alpha_px": 63129,
+       "shadow_px": 5844,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 1.0,
+        "fails": [
+         "LIGHT 46 deg (indicative)",
+         "CONTACT -1.3 L* (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.093,
+        "grain_ratio": 1.103,
+        "black": {
+         "p05_L": 13.89,
+         "plate_p05_L": 11.57,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 22.32,
+         "angle_deg": 45.8
+        },
+        "contact": {
+         "dark_L": -1.29,
+         "band_px": 20,
+         "px_per_cm": 9.76
+        },
+        "lamp": null,
+        "frame_px": 60656,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 4,
+          "r": 14,
+          "below": 0.6,
+          "soften": 3
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.769,
+          "after": 1.051,
+          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         }
+        ],
+        "grain": [
+         {
+          "before": 2.155,
+          "after": 1.103,
+          "how": "a flat-interior gaussian sigma 0.7"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 436x166 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 1052,245"
+      },
+      "options": []
+     },
+     "shelf-vase": {
+      "default": {
+       "step": "d-vase",
+       "product": "vase-cj-coarse-sand-white-tall",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/work/W0/d-vase/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/work/W0/d-vase/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-W0-d-lamp (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-W0-d-lamp.json",
+       "refs": [
+        "R-nordic-work-studio-still-desk-lamp-1",
+        "R-nordic-work-studio-still-desk-tray-1",
+        "R-nordic-work-studio-still-desk-organizer-1",
+        "R-mediterranean-boy-studio-still-bookends-1",
+        "assets/renders/wheel-studio/warm-modern/work/shelf-vase/shelf-vase-cj-coarse-sand-white-tall.png"
+       ],
+       "bbox_px": [
+        1626,
+        223,
+        1744,
+        410
+       ],
+       "alpha_px": 20142,
+       "shadow_px": 3713,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 0.85,
+        "fails": [
+         "CONTACT -5.7 L* (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.917,
+        "grain_ratio": 1.085,
+        "black": {
+         "p05_L": 55.85,
+         "plate_p05_L": 11.57,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 32.81,
+         "angle_deg": 7.0
+        },
+        "contact": {
+         "dark_L": -5.66,
+         "band_px": 13,
+         "px_per_cm": 6.27
+        },
+        "lamp": null,
+        "frame_px": 18751,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 4,
+          "r": 14,
+          "below": 0.6,
+          "soften": 3
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.564,
+          "after": 0.903,
+          "how": "alpha ramp x1.4, edge unsharp 1.0 (r 1.4, 0-5 px band)"
+         },
+         {
+          "before": 0.899,
+          "after": 0.899,
+          "how": "none"
+         }
+        ],
+        "grain": [
+         {
+          "before": 1.967,
+          "after": 1.067,
+          "how": "a flat-interior gaussian sigma 0.7"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 119x188 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 1626,223"
+      },
+      "options": []
+     }
+    },
+    "open": [
+     "lamps: the shades lit in code and a light row (light.png beside the layer, screen) per room-wheel 5 / wheel_fb128_lamp.py: the wall lamp a sconce wash, the desk lamp a glow behind its shade; the eye decides on the strength (0.18)",
+     "desk tray: mostly behind the chair back (about 0.1% of the frame): under the V7Q6 count; the designer may move it to the right of the lamp",
+     "books on the shelf are linen-bound fillers with plain spines; the bookends slot is the beech pair",
+     "wall lamp cable runs down the wall to a socket behind the desk (ג.6: a short cable to the socket)"
+    ],
+    "waiting": [
+     "chair-throw: the default chair-throw-cj-cotton-linen-light-gray-200x230 has no QA-passed still of the light-grey option (the wheel-studio still shows the caramel the warm-modern wheel used); options 2/3 have stills but wait behind the default",
+     "basket under the desk: the default option is cream; the only still (wheel-studio) shows the jute colour: waits for a cream still (or a recolour still)",
+     "framed-art: no stills (PR1)",
+     "desk-lamp, wall-sconce, tray, pen cup, bookends, magazine holder, shelf vase: single picks"
+    ]
+   }
   }
  },
  "spend": {
-  "fb130_usd": 2.1677,
-  "calls": 21,
-  "render_ledger": 70.0836,
+  "fb130_usd": 2.5814,
+  "calls": 25,
+  "render_ledger": 70.4973,
   "sweep_ledger": 6.0561,
-  "total": 76.1397,
+  "total": 76.5534,
   "stop": 78.5,
-  "left": 2.3603
+  "left": 1.9466
  }
 }
