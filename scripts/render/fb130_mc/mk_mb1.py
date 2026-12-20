@@ -117,8 +117,10 @@ steps['d-sill'] = dict(kind='default', slot='sill-vase', product='sill-vase-cj-c
 # ---------------- options (edits of the full default composite): as MB0
 steps['v-smalls'] = dict(kind='option', slot='trinket-dish', product='trinket-dish-aliexpress-retro-raw-rim-dish-8-5', crop=[0, 0, 2720, 1530],
   refs=['R-nordic-master-studio-still-trinket-dish-3', 'R-modern-country-master-studio-still-candle-holders-2', 'R-modern-country-master-studio-still-sill-vase-2'],
-  zone=dict(boxes=[[930, 795, 1010, 845]]), cut=dict(influence=8, shadow_below=0.6),
-  size_note="0.94 of the default dish (8.5 / 9 cm): ~42 px wide",
+  zone=dict(boxes=[[912, 795, 1004, 842]]), cut=dict(influence=8, shadow_below=0.6),
+  size_note="0.94 of the default dish (8.5 / 9 cm): 42 px wide; drawn 74 px: refit 0.57 about its foot (the tray's centre)",
+  post130=[["poly", {"polys": [ell(957.5, 810, 37, 8, 180, 360) + ell(957, 826, 35, 8, 0, 180)], "band": 2, "r": 8, "below": 0.6, "soften": 1.5, "why": "the dish's rim and foot ellipses (x4 gridded edit); the edit re-drew the tray under it (not carried)"}],
+           ["scale_about", {"s": 0.57, "anchor": [957, 832], "why": "42 px / 74 px drawn"}]],
   prompt=P("Images 2 to 4 are product references only. In image 1, replace ONLY these three objects, each at the same place, nothing else: "
            "(a) on the round bamboo tray on the LEFT nightstand (behind the bed), replace the small cream petal bowl with the low round dish of image 2: a retro stoneware "
            "dish with a raw, unglazed rim, cream with fine brown specks, 8.5 cm across and only 2.5 cm tall, empty, a little smaller than the petal bowl and much lower; "
@@ -132,18 +134,40 @@ steps['v-smalls'] = dict(kind='option', slot='trinket-dish', product='trinket-di
            "the tray and the shelf with its pitcher and jar stay exactly as they are."))
 steps['v-candles-2'] = dict(kind='option', slot='candle-holders', product='candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze', edit_of='v-smalls',
   zone=dict(boxes=[[1715, 820, 2010, 935]]), cut=dict(influence=18, shadow_below=0.6),
-  size_note="1.3 x the default's candle dish (as MB0)")
+  size_note="as MB0, option dish = 0.98 x the frame's default candle dish (88 / 90 px in MB0): 98 px; drawn 112 px: refit 0.875",
+  post130=[["poly", {"polys": [[[1735, 900], [1745, 888], [1775, 880], [1778, 862], [1790, 858], [1808, 860], [1810, 880], [1820, 885], [1822, 860], [1825, 840], [1835, 833], [1848, 838], [1852, 860], [1842, 870], [1838, 880], [1838, 890], [1847, 900], [1840, 912], [1800, 920], [1760, 920], [1740, 912]],
+                                [[1870, 880], [1868, 860], [1872, 842], [1885, 834], [1895, 838], [1893, 860], [1884, 880], [1890, 885], [1910, 880], [1912, 862], [1925, 857], [1943, 860], [1942, 880], [1965, 885], [1990, 893], [1996, 905], [1985, 915], [1950, 922], [1905, 922], [1885, 915], [1878, 905]]],
+            "band": 4, "r": 16, "below": 0.6, "soften": 2, "why": "the two bronze chambersticks by hand polygon (x2.2 gridded edit)"}],
+           ["scale_about", {"s": 0.875, "anchor": [1865, 921], "why": "98 px / 112 px drawn"}]])
 steps['v-sill-2'] = dict(kind='option', slot='sill-vase', product='vase-cj-whitewashed-terracotta-amphora-28', edit_of='v-smalls',
-  zone=dict(boxes=[[630, 600, 770, 770]]), cut=dict(influence=12, shadow_below=0.7),
-  size_note="28 / 24.7 x the default's 104 px: 118 px")
+  zone=dict(boxes=[[612, 598, 752, 768]]), cut=dict(influence=12, shadow_below=0.7),
+  size_note="28 / 24.7 x the default's 104 px: 118 px; drawn 150 px: refit 0.787 about its foot",
+  post130=[["poly", {"polys": [[[648, 611], [684, 607], [720, 611], [718, 628], [732, 632], [741, 645], [738, 660], [736, 690], [728, 720], [716, 748], [712, 760], [652, 760], [648, 748], [636, 720], [628, 690], [626, 660], [622, 645], [631, 632], [648, 628]]],
+            "band": 2, "r": 12, "below": 0.7, "soften": 2, "why": "the amphora outline (x2 gridded edit)"}],
+           ["scale_about", {"s": 0.787, "anchor": [683, 760], "why": "118 px / 150 px drawn"}]])
 steps['v-pillowcases-2'] = dict(kind='option', slot='pillowcases', product='pillowcases-cj-washed-linen-double-ruffle-48x74', crop=[900, 560, 1860, 1100],
   refs=['R-modern-country-master-studio-still-pillowcases-2'],
   zone=dict(boxes=[[1040, 690, 1700, 940]]), cut=dict(shade_ab=0, close=25, t_lo=4),
-  size_note="card 48 x 74 cm each (as the default)",
+  size_note="card 48 x 74 cm each: the pair drawn 604 px; the default (refit) 573 px: refit 0.95",
+  post130=[["poly", {"polys": [[[1116, 716], [1250, 722], [1372, 721], [1366, 780], [1360, 850], [1356, 890], [1200, 886], [1068, 876], [1080, 850], [1098, 790], [1104, 740]],
+                                [[1377, 720], [1500, 728], [1672, 742], [1665, 800], [1660, 870], [1650, 918], [1500, 905], [1325, 886], [1345, 850], [1362, 800], [1368, 750]]],
+            "band": 8, "r": 22, "below": 0.55, "soften": 3, "why": "the two ruffled pillows by hand polygon (x1.4 gridded edit), snapped by GrabCut"}],
+           ["scale_about", {"s": 0.95, "anchor": [1365, 900], "why": "to the default pair's 573 px"}]],
   prompt=P("Image 2 is a product reference only. In image 1, replace ONLY the two linen pillowcases with coconut buttons with the pair of pillowcases of image 2: "
            "washed linen pillowcases with a double ruffle all round their edges, natural oat linen exactly as in image 2, 48 x 74 cm each, no buttons, on the same two pillows "
            "at the same place and the same size, standing upright and leaning back against the headboard. The duvet, the folded sheet, the throw, the headboard "
            "and the nightstands stay exactly as they are."))
+
+import copy as _copy
+_vb = _copy.deepcopy(steps['d-bedding'])
+_vb.update(kind='option', product='bedding-cj-cotton-linen-gauze-cover-natural-220x240', refs=['R-nordic-master-studio-still-bedding-3'],
+  size_note="textile, the default's drape and footprint; card 220 x 240 cm", cut=dict(shade_ab=0, close=41, t_lo=3.5, upper_core=True))
+_vb['post130'] = [x for x in _vb['post130'] if x[0] != 'lab_shift']
+_vb['prompt'] = P("Image 2 is a product reference only. In image 1, replace ONLY the oat linen duvet and its folded-back sheet with the bedding of image 2: "
+  "a cotton-linen gauze duvet cover, natural (a soft warm undyed off-white, a little lighter than the oat linen), with the airy crinkled double-gauze texture of image 2. "
+  "Same bed, same drape and the same hem line as the old duvet: smooth over the mattress, the same overhang at the side, the same folded-back top at the head. "
+  "The two pillows, the khaki waffle throw, the bed frame and its rails, the bench and the nightstands stay exactly where and as they are.")
+steps['v-bedding-2'] = _vb
 c = dict(frame='MB1', room='master', style='modern-country', canvas=[2720, 1530], frame_box=[0, 0, 2720, 1530], cap_usd=78.5,
   ledger_prefix='FB130-MC-MB1-', plate='assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB1MC.png',
   plate_note='approval3b-2026-12-19 source (2720x1530 png, unchanged)', overlap_groups=[['bedding', 'pillowcases', 'throw']],

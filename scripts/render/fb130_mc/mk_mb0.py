@@ -114,6 +114,18 @@ steps['d-sill'] = dict(kind='default', slot='sill-vase', product='sill-vase-cj-c
             "band": 3, "r": 14, "below": 0.7, "soften": 2, "why": "the column vase outline read on the x2.5 gridded edit: the window jamb and wall the edit re-toned not carried"}],
            ["scale_about", {"s": 0.78, "anchor": [225, 902], "why": "card 24.7 cm tall = 177 px at the sill's depth; drawn 227 px"}]])
 
+import copy as _copy2
+_tr = _copy2.deepcopy(steps['d-throw'])
+_tr['retake_of'] = 'd-throw'
+_tr['dropped'] = "the retake laid the throw open over the whole foot half (not the folded 50 cm band) and MB1 shows the folded band across the bed: d-throw kept for the cross-frame shape (same product, same shape in MB0 and MB1); raw and reg kept in scratch"
+_tr['prompt'] = P("Image 2 is a product reference only. In image 1, add ONLY the throw from image 2: a small-cell cotton waffle blanket in khaki "
+           "(a warm mid khaki-beige, #B9A68A, clearly darker than the oat duvet) with a narrow ruffled edge, 150 x 200 cm, folded in three into a flat band "
+           "about 50 cm deep, laid across the FOOT end of the bed: the band covers only the front quarter of the mattress top, nearest the camera; its ruffled long edge "
+           "lies along the front edge of the mattress top, just above the low cream foot rail, and the band spans the full width of the bed, hanging down about 10 cm at both sides. "
+           "The middle and the head of the bed stay plain oat duvet. The low foot rail and its corner posts stay fully visible. "
+           "The duvet, the pillows, the headboard and the nightstands stay exactly as they are.")
+steps['d-throw-r'] = _tr
+
 # ---------------- options (edits of the full default composite): the second pick of three small slots, then the pillowcases
 steps['v-smalls'] = dict(kind='option', slot='trinket-dish', product='trinket-dish-aliexpress-retro-raw-rim-dish-8-5', crop=[0, 0, 2720, 1530],
   refs=['R-nordic-master-studio-still-trinket-dish-3', 'R-modern-country-master-studio-still-candle-holders-2', 'R-modern-country-master-studio-still-sill-vase-2'],
@@ -137,7 +149,7 @@ steps['v-candles-2'] = dict(kind='option', slot='candle-holders', product='candl
   size_note="card 13 x 13 x 8.5 cm at 6.8 px/cm: dish 88 px; drawn 117 px with the swan (dish ~95): refit 0.93 by the dish; the swan then stands 83 px (x1.43 the card's 8.5 cm height; our still's swan is ~0.8 of the dish, the card's 0.65)",
   post130=[["poly", {"polys": [[[1917, 978], [1930, 958], [1958, 950], [1958, 928], [1976, 925], [1993, 929], [1992, 910], [2003, 902], [2018, 906], [2030, 920], [2035, 940], [2027, 950], [2034, 962], [2036, 975], [2028, 990], [1995, 997], [1950, 997], [1922, 990]],
                                 [[2045, 940], [2052, 915], [2065, 903], [2078, 906], [2084, 920], [2082, 945], [2090, 950], [2090, 930], [2108, 926], [2126, 930], [2124, 950], [2140, 955], [2158, 962], [2165, 975], [2158, 990], [2120, 998], [2075, 998], [2052, 990], [2047, 975], [2052, 958], [2046, 950]]],
-            "band": 4, "r": 16, "below": 0.6, "soften": 2, "why": "the two bronze chambersticks by hand polygon (x2.6 gridded edit)"}],
+            "band": 4, "r": 16, "below": 0.6, "soften": 2, "feather": 0.5, "why": "the two bronze chambersticks by hand polygon (x2.6 gridded edit); feather 0.5 (SHARP 0.67 at feather 1.0 after the finish pass)"}],
            ["scale_about", {"s": 0.93, "anchor": [2040, 996], "why": "dish 88 px / ~95 px drawn"}]])
 steps['v-sill-2'] = dict(kind='option', slot='sill-vase', product='vase-cj-whitewashed-terracotta-amphora-28', edit_of='v-smalls',
   zone=dict(boxes=[[130, 640, 330, 912]]), cut=dict(influence=14, shadow_below=0.7),
@@ -148,11 +160,28 @@ steps['v-sill-2'] = dict(kind='option', slot='sill-vase', product='vase-cj-white
 steps['v-pillowcases-2'] = dict(kind='option', slot='pillowcases', product='pillowcases-cj-washed-linen-double-ruffle-48x74', crop=[700, 560, 2020, 1300],
   refs=['R-modern-country-master-studio-still-pillowcases-2'],
   zone=dict(boxes=[[900, 690, 1840, 1000]]), cut=dict(shade_ab=0, close=25, t_lo=4),
-  size_note="card 48 x 74 cm each (as the default)",
+  size_note="card 48 x 74 cm each: drawn at the default's size (944-1352 / 1378-1792 px vs 945-1355 / 1375-1800): no refit",
+  post130=[["poly", {"polys": [[[948, 750], [1150, 752], [1352, 748], [1360, 800], [1356, 900], [1352, 962], [1150, 966], [950, 962], [944, 900], [946, 800]],
+                                [[1378, 750], [1600, 748], [1790, 752], [1800, 800], [1796, 900], [1792, 962], [1600, 966], [1382, 962], [1372, 900], [1376, 800]]],
+            "band": 8, "r": 22, "below": 0.55, "soften": 3, "why": "the two ruffled pillows by hand polygon (x1 gridded edit), snapped by GrabCut (band 8 for the ruffles)"}]],
   prompt=P("Image 2 is a product reference only. In image 1, replace ONLY the two linen pillowcases with coconut buttons with the pair of pillowcases of image 2: "
            "washed linen pillowcases with a double ruffle all round their edges, natural oat linen exactly as in image 2, 48 x 74 cm each, no buttons, on the same two pillows "
            "at the same place and the same size, standing upright and leaning back against the headboard. The duvet, the folded sheet, the throw, the headboard "
            "and the nightstands stay exactly as they are."))
+
+import copy as _copy
+_vb = _copy.deepcopy(steps['d-bedding'])
+_vb.update(kind='option', product='bedding-cj-cotton-linen-gauze-cover-natural-220x240', refs=['R-nordic-master-studio-still-bedding-3'],
+  size_note="textile, the default's drape and footprint; card 220 x 240 cm", cut=dict(shade_ab=0, close=41, t_lo=3.5, upper_core=True))
+_vb['post130'] = [x for x in _vb['post130'] if x[0] != 'lab_shift']
+for _x in _vb['post130']:
+    if _x[0] == 'tone_keep':
+        _x[1] = dict(_x[1], a_min=-5, c_max=21, why=_x[1]['why'] + "; a* > -5 and C* < 21 for the gauze (its shaded front reads C* 16)")
+_vb['prompt'] = P("Image 2 is a product reference only. In image 1, replace ONLY the oat linen duvet and its folded-back sheet with the bedding of image 2: "
+  "a cotton-linen gauze duvet cover, natural (a soft warm undyed off-white, a little lighter than the oat linen), with the airy crinkled double-gauze texture of image 2. "
+  "Same bed, same drape and the same hem line as the old duvet: smooth over the mattress, the same overhang at the side, the same folded-back top at the head. "
+  "The two pillows, the khaki waffle throw, the bed frame and its rails, the bench and the nightstands stay exactly where and as they are.")
+steps['v-bedding-2'] = _vb
 c = dict(frame='MB0', room='master', style='modern-country', canvas=[2720, 1530], frame_box=[0, 0, 2720, 1530], cap_usd=78.5,
   ledger_prefix='FB130-MC-MB0-', plate='assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB0MC.png',
   plate_note='approval3-2026-12-19 source (2720x1530 png, unchanged)', overlap_groups=[['bedding', 'pillowcases', 'throw']],
