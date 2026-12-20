@@ -442,5 +442,94 @@
    "fail": 2
   },
   "spend_usd": 0
+ },
+ "round3": {
+  "date": "2026-12-20",
+  "by": "qa-agent",
+  "scope": "re-QA of the 4 round-3 part-B steps only (EFF1): MB0 d-throw, MB0 d-bedding, MB1 v-bedding-2, MB1 d-throw ($HD_SCRATCH/fb130/master-mc/<frame>/<step>/r3/, sheet assets/renders/fb130-wheels-2026-12-20/sheet-modern-country-master-r3.jpg); spot-check of the part-A publish (manifest-wheels-fb130-r2-MB0.json, manifest-wheels-fb130-r2-MB1.json)",
+  "method": [
+   "sha256: <step>/r3/{layer,shadow} = fb130-wheels.json round3 hashes, and the top-level step files = r3 (4/4)",
+   "r2 -> r3 diff per layer: alpha removed, opaque px removed, alpha raised, RGB changed, shadow changed, removed components and their distance to the body",
+   "independent recomposite with the round-2 QA script on the current step files (scratchpad qamc3/rebuild.py): RND2 per option, all 26 multi-slot combinations per frame (bed-group states included), defaults vs plate outside the union",
+   "eye at x1 and x2 (x3 only to locate): r2 | r3 composites in the default and gauze states; the MB0 SHARP drop checked on the edge itself",
+   "publish spot-check: every layer/shadow in the two r2 manifests hashed and matched against the QA-seen scratch snapshots and against its assets/manifest.json row",
+   "no render, no spend, nothing published, no approval changed"
+  ],
+  "bottom_line": "3 of 4 PASS, 1 FAIL (medium). MB0 d-throw r3, MB0 d-bedding r3 and MB1 d-throw r3 pass. The MB0 SHARP drop is a crop artifact: only isolated alpha <= 44/68 pixels were dropped, 0 opaque px, RGB and shadow byte-identical, and the edges read identical r2 vs r3 at x2. MB1 v-bedding-2 r3 fixes the glowing strip and the far-tip wedge/seam, but the foot-corner texture patch shows rectangular seams at x2, so it still fails. RND2 0 (26 combinations per frame, defaults 0). The r2 publish is clean: 40/40 files match QA-seen scratch and assets/manifest.json.",
+  "rnd2": {
+   "MB0": {
+    "options_outside_zone": 0,
+    "multi_combos": 26,
+    "worst": 0,
+    "defaults_outside_union": 0
+   },
+   "MB1": {
+    "options_outside_zone": 0,
+    "multi_combos": 26,
+    "worst": 0,
+    "defaults_outside_union": 0
+   }
+  },
+  "sha_check": {
+   "r3_vs_round3_json": "4/4 steps (layer and shadow)",
+   "top_level_vs_r3": "4/4"
+  },
+  "layers": {
+   "MB0": {
+    "d-throw": {
+     "verdict": "PASS",
+     "note": "761 px dropped, max alpha 44, 0 opaque, no alpha raised, RGB and shadow unchanged; 14 pieces = the 1-px bbox frame (x 639, x 2135, y 1029, y 1257). The x2 hairline over the left foot drape is gone in both bedding states. SHARP 0.66: a crop artifact, confirmed: the band's edge pixels are byte-identical r2/r3 and read identical at x2; the test crop (bbox of alpha > 0.02) shrank with the frame. No re-finish needed"
+    },
+    "d-bedding": {
+     "verdict": "PASS",
+     "note": "1278 px dropped (alpha <= 68, 0 opaque, all >= 78 px from the body), RGB and shadow unchanged; the bbox lines over the nightstands and the wall are gone (they reached dE 12 at x2 over the dark drawer). SHARP 0.69: the same crop artifact. sha256 f8dd327e... is identical to the halo-sweep fixed copy of this file (one replacement serves both). Info, unchanged from qa1: a stepped (aliased) right edge of the drape beside the right nightstand at x2"
+    },
+    "bedding_wheel": {
+     "verdict": "PASS (unblocked)",
+     "note": "v-bedding-2 (r2, passed in round 2) can now be offered with d-throw r3: gauze state checked at x1-x2, natural; RND2 0 in the bed-group combinations"
+    }
+   },
+   "MB1": {
+    "d-throw": {
+     "verdict": "PASS",
+     "note": "133 px dropped at the far-left tip (x 384-431, y 951-973), 129 opaque: the carried default-linen wedge and the 1-px seam, not the throw (the waffle band ends at the same place r2/r3 at x3). Default state: no visible change (linen under linen). Gauze state: the grey wedge and the vertical seam are gone. RGB and shadow unchanged. SHARP 1.18 as in r2 (unchanged edge; passed in round 2). Info: the small stepped notch at the band's far-left end, x3 only, as before"
+    },
+    "v-bedding-2": {
+     "verdict": "FAIL",
+     "severity": "medium",
+     "passed_parts": "(1) the strip under the throw no longer glows: it reads as gauze at x1-x2 (gauze and gauze + ruffle); (2) the far-tip grey wedge and seam are gone (with d-throw r3)",
+     "reason": "(3) foot corner: the carried gauze high-pass reads closer to gauze at x1, but at x2 the patch shows hard rectangular block seams: a horizontal step at its top edge (about x 957-1077, y 1060) and broken, offset streaks at about x 1000, y 1150 and x 1077, y 1240. It looks patched, next to the real crinkle",
+     "fix": "one $0 try with the same method: feather the borders of the carried texture blocks (20-30 px crossfade, streak direction kept) and lower the patch's high-pass gain where it meets the drape; if the seams still show at x2, the paid retake of the foot corner (~$0.10 when credit returns, master-designer decides). Accepting it as is is the master-designer's/owner's call, not QA's",
+     "fix_kind": "$0 (then paid retake if needed)",
+     "owner": "render-agent; master-designer decides retake vs accept"
+    }
+   }
+  },
+  "publish_spot_check": {
+   "manifests": [
+    "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-r2-MB0.json",
+    "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-r2-MB1.json"
+   ],
+   "result": "PASS: 20 unique layer files and their shadows (40 files) are sha256-identical to the QA-seen scratch: r2 for MB0 d-bedding, MB0 v-smalls, MB1 d-throw, MB1 d-benchthrow; qa1 for the rest. Every file's assets/manifest.json row carries the same sha256. Contents match round2.publishable_now: MB0 rows d-bedding and d-pillowcases, MB0 wheels trinket-dish (d-trinket, v-smalls) and pillowcases (d-pillowcases, v-pillowcases-2); MB1 rows d-throw and d-benchthrow; no MB0 throw row, no bedding wheel in either frame, no candle wheel"
+  },
+  "publishable_now": {
+   "rule": "HD_PUBLIC=0 only",
+   "MB0": [
+    "d-throw r3 as a new default row (new round manifest, room-wheel 9)",
+    "d-bedding r3 replaces the published r2 file (same file as the halo-sweep fix)",
+    "the bedding wheel: d-bedding r3 + v-bedding-2 (r2)"
+   ],
+   "MB1": [
+    "d-throw r3 replaces the published r2 file"
+   ],
+   "not_now": "MB1 bedding wheel (v-bedding-2 r3 fails); candle-holders wheels and d-candles HOLD unchanged; d-throw-r in no stack"
+  },
+  "counts": {
+   "checked": 4,
+   "pass": 3,
+   "fail": 1,
+   "fail_medium": 1
+  },
+  "spend_usd": 0
  }
 }
