@@ -12,6 +12,84 @@
  "note": "The frame has no layer manifest yet; this file carries the QA-passed default rows (`layers`, z = the FB130 cut order) and the whole wheels on them. Compose: the plate (LANCZOS to the canvas), then per row its shadow (multiply) and its layer (straight alpha) in z order, then the light rows (screen x (1 - max alpha of every row)).",
  "layers": [
   {
+   "slot": "shower-curtain",
+   "product": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+   "step": "d-curtain-r",
+   "z": 10,
+   "shadow_z": 9,
+   "layer": "layers/B2/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270-r2.png",
+   "shadow": "shadows/B2/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270-r2.png",
+   "scratch": "qa2",
+   "atlas": {
+    "crop_px": [
+     331,
+     0,
+     955,
+     1483
+    ],
+    "offset": [
+     331,
+     0
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "round": "r3 (round-2 cut)",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "bath-towels",
+   "product": "bath-towels-cj-waffle-cotton-milky-white-70x140",
+   "step": "d-towels",
+   "z": 20,
+   "shadow_z": 19,
+   "layer": "layers/B2/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140-r2.png",
+   "shadow": "shadows/B2/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140-r2.png",
+   "scratch": "qa2",
+   "atlas": {
+    "crop_px": [
+     1753,
+     1280,
+     381,
+     226
+    ],
+    "offset": [
+     1753,
+     1280
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "round": "r3 (round-2 cut)",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "storage-basket",
+   "product": "storage-basket-cj-cotton-rope-basket-43x33x19",
+   "step": "d-basket",
+   "z": 30,
+   "shadow_z": 29,
+   "layer": "layers/B2/storage-basket/storage-basket-cj-cotton-rope-basket-43x33x19-r2.png",
+   "shadow": "shadows/B2/storage-basket/storage-basket-cj-cotton-rope-basket-43x33x19-r2.png",
+   "scratch": "qa2",
+   "atlas": {
+    "crop_px": [
+     1429,
+     1171,
+     365,
+     278
+    ],
+    "offset": [
+     1429,
+     1171
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "round": "r3 (round-2 cut)",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
    "slot": "soap-dispenser",
    "product": "soap-dispenser-cj-matte-ceramic-cream-black-pump",
    "step": "d-soap",
@@ -34,9 +112,326 @@
     "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
    },
    "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "towel-ring",
+   "product": "towel-ring-aliexpress-1-2pcs-bathroom-towel-842335",
+   "step": "d-ring",
+   "z": 70,
+   "shadow_z": 69,
+   "layer": "layers/B2/towel-ring/towel-ring-aliexpress-1-2pcs-bathroom-towel-842335-r2.png",
+   "shadow": "shadows/B2/towel-ring/towel-ring-aliexpress-1-2pcs-bathroom-towel-842335-r2.png",
+   "scratch": "qa2",
+   "atlas": {
+    "crop_px": [
+     2331,
+     866,
+     237,
+     463
+    ],
+    "offset": [
+     2331,
+     866
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "round": "r3 (round-2 cut)",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
   }
  ],
- "wheels": {},
+ "wheels": {
+  "shower-curtain": {
+   "slot": "shower-curtain",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+   "order": [
+    "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+    "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+    "shower-curtain-aliexpress-cotton-linen-look-panel-200x250"
+   ],
+   "sets": {
+    "shower-curtain-aliexpress-linen-blend-slub-panel-200x270": {
+     "step": "d-curtain-r",
+     "slot": "shower-curtain",
+     "product": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+     "card": "data/products/bath/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.json",
+     "layer": "layers/B2/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270-r2.png",
+     "shadow": "shadows/B2/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270-r2.png",
+     "scratch": "qa2",
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B2-d-curtain-r.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 347231,
+     "shadow_px": 106655,
+     "bbox_px": [
+      340,
+      0,
+      1262,
+      1474
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 2.15,
+      "fails": [
+       "SHARP 0.86 (softer)",
+       "BLACK -10.3"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.86,
+      "grain_ratio": 1.121
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "ceiling clean at x1-x2 (keep_colour + shadow_near); track black, hem unchanged. Info: faint light specks on the ceiling right of the rings at x2.6 only (render-agent's residual_low), under the EFF1.3 line"
+     },
+     "atlas": {
+      "crop_px": [
+       331,
+       0,
+       955,
+       1483
+      ],
+      "offset": [
+       331,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null
+    },
+    "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270": {
+     "step": "v-curtain-2",
+     "slot": "shower-curtain",
+     "product": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+     "card": "data/products/bath/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.json",
+     "layer": "layers/B2/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270-r2.png",
+     "shadow": "shadows/B2/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270-r2.png",
+     "scratch": "qa2",
+     "studio": "R-nordic-bath-studio-still-shower-curtain-2",
+     "prompt_record": null,
+     "source": "code recolour of d-curtain-r, finished in code (scripts/render/fb130_r2/fix130.py)",
+     "alpha_px": 324528,
+     "shadow_px": 88131,
+     "bbox_px": [
+      373,
+      0,
+      1262,
+      1436
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 2.07,
+      "fails": [
+       "BLACK -10.3"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.939,
+      "grain_ratio": 1.02
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "track and rings copied from d-curtain-r: matte black, continuous, the ceiling trim carries; only the fabric is recoloured. Info: shown with the default's slub weave (colour axis only)"
+     },
+     "atlas": {
+      "crop_px": [
+       331,
+       0,
+       955,
+       1483
+      ],
+      "offset": [
+       331,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    },
+    "shower-curtain-aliexpress-cotton-linen-look-panel-200x250": {
+     "step": "v-curtain-3",
+     "slot": "shower-curtain",
+     "product": "shower-curtain-aliexpress-cotton-linen-look-panel-200x250",
+     "card": "data/products/bath/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250.json",
+     "layer": "layers/B2/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r2.png",
+     "shadow": "shadows/B2/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r2.png",
+     "scratch": "qa2",
+     "studio": "R-nordic-bath-studio-still-shower-curtain-3",
+     "prompt_record": null,
+     "source": "code recolour of d-curtain-r, finished in code (scripts/render/fb130_r2/fix130.py)",
+     "alpha_px": 324528,
+     "shadow_px": 88131,
+     "bbox_px": [
+      373,
+      0,
+      1262,
+      1436
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 2.07,
+      "fails": [
+       "BLACK -10.3"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.907,
+      "grain_ratio": 1.02
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "as v-curtain-2"
+     },
+     "atlas": {
+      "crop_px": [
+       331,
+       0,
+       955,
+       1483
+      ],
+      "offset": [
+       331,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   },
+   "round": "r3"
+  },
+  "towel-ring": {
+   "slot": "towel-ring",
+   "z": 70,
+   "shadow_z": 69,
+   "default": "towel-ring-aliexpress-1-2pcs-bathroom-towel-842335",
+   "order": [
+    "towel-ring-aliexpress-1-2pcs-bathroom-towel-842335",
+    "towel-ring-cj-matte-black-aluminium-ring-16"
+   ],
+   "sets": {
+    "towel-ring-aliexpress-1-2pcs-bathroom-towel-842335": {
+     "step": "d-ring",
+     "slot": "towel-ring",
+     "product": "towel-ring-aliexpress-1-2pcs-bathroom-towel-842335",
+     "card": "data/products/bath/towel-ring/towel-ring-aliexpress-1-2pcs-bathroom-towel-842335.json",
+     "layer": "layers/B2/towel-ring/towel-ring-aliexpress-1-2pcs-bathroom-towel-842335-r2.png",
+     "shadow": "shadows/B2/towel-ring/towel-ring-aliexpress-1-2pcs-bathroom-towel-842335-r2.png",
+     "scratch": "qa2",
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/towel-ring/towel-ring-aliexpress-1-2pcs-bathroom-towel-842335.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B2-d-ring.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 40641,
+     "shadow_px": 21183,
+     "bbox_px": [
+      2365,
+      899,
+      2523,
+      1292
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 4.83,
+      "fails": [
+       "BLACK -24.2"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.905,
+      "grain_ratio": 1.005
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "right-edge fragments and the X blob gone at x2. Low (FB130-L5): the towel weave is still blocky/streaky at x2"
+     },
+     "atlas": {
+      "crop_px": [
+       2331,
+       866,
+       237,
+       463
+      ],
+      "offset": [
+       2331,
+       866
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null
+    },
+    "towel-ring-cj-matte-black-aluminium-ring-16": {
+     "step": "v-ring-2",
+     "slot": "towel-ring",
+     "product": "towel-ring-cj-matte-black-aluminium-ring-16",
+     "card": "data/products/bath/towel-ring/towel-ring-cj-matte-black-aluminium-ring-16.json",
+     "layer": "layers/B2/towel-ring/towel-ring-cj-matte-black-aluminium-ring-16-r2.png",
+     "shadow": "shadows/B2/towel-ring/towel-ring-cj-matte-black-aluminium-ring-16-r2.png",
+     "scratch": "qa2",
+     "studio": "R-nordic-bath-studio-still-towel-ring-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B2-v-ring-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code; round-2 $0 fixes (scripts/render/fb130_r2/fix130.py)",
+     "alpha_px": 6377,
+     "shadow_px": 10046,
+     "bbox_px": [
+      2368,
+      883,
+      2510,
+      1078
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 5.59,
+      "fails": [
+       "BLACK -28.0"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.952,
+      "grain_ratio": 1.05
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "rim from the fitted ellipse: smooth at x2, no wall beads; black under G3"
+     },
+     "atlas": {
+      "crop_px": [
+       2333,
+       849,
+       226,
+       264
+      ],
+      "offset": [
+       2333,
+       849
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   },
+   "round": "r3"
+  }
+ },
  "wheels_fb130": {
   "date": "2026-12-20",
   "brief": "status/fb130-wheels.json (round2)",
@@ -51,19 +446,341 @@
    "whole_wheels": {}
   },
   "kept_out": [
-   "d-basket",
    "d-cup",
-   "d-curtain-r",
-   "d-ring",
-   "d-towels",
    "d-vase",
-   "v-curtain-2",
-   "v-curtain-3",
-   "v-ring-2",
    "v-smalls",
    "v-vase-2"
   ],
   "atlas": "review manifest only: the share build is at 496/500 files; the atlas pages are the site build's (make-tour-room.ts, frontend-dev) and this frame has none yet; each row/set carries its atlas crop and offset; 0 share-build files added",
-  "notes": []
+  "notes": [],
+  "round3": {
+   "date": "2026-12-20",
+   "qa": "status/qa/fb130-wheels-qa.json round2.publishable_now",
+   "status": "QA-passed (status/qa/fb130-wheels-qa.json round2.publishable_now); HD_PUBLIC=0 only (rule 7)",
+   "tool": "scripts/render/fb130_r3/publish131.py",
+   "published": {
+    "default_rows": [
+     "d-towels",
+     "d-basket"
+    ],
+    "whole_wheels": {
+     "shower-curtain": [
+      "d-curtain-r",
+      "v-curtain-2",
+      "v-curtain-3"
+     ],
+     "towel-ring": [
+      "d-ring",
+      "v-ring-2"
+     ]
+    }
+   },
+   "added_rows": [
+    "d-towels",
+    "d-basket",
+    "d-curtain-r",
+    "d-ring"
+   ],
+   "added_sets": [
+    "v-curtain-2",
+    "v-curtain-3",
+    "v-ring-2"
+   ],
+   "files": "new paths only: <kind>/<frame>/<slot>/<product>-r2.png; scratch twin <step>/qa2/"
+  }
+ },
+ "shower-curtain": {
+  "wheel": {
+   "slot": "shower-curtain",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+   "order": [
+    "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+    "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+    "shower-curtain-aliexpress-cotton-linen-look-panel-200x250"
+   ],
+   "sets": {
+    "shower-curtain-aliexpress-linen-blend-slub-panel-200x270": {
+     "step": "d-curtain-r",
+     "slot": "shower-curtain",
+     "product": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+     "card": "data/products/bath/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.json",
+     "layer": "layers/B2/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270-r2.png",
+     "shadow": "shadows/B2/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270-r2.png",
+     "scratch": "qa2",
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B2-d-curtain-r.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 347231,
+     "shadow_px": 106655,
+     "bbox_px": [
+      340,
+      0,
+      1262,
+      1474
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 2.15,
+      "fails": [
+       "SHARP 0.86 (softer)",
+       "BLACK -10.3"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.86,
+      "grain_ratio": 1.121
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "ceiling clean at x1-x2 (keep_colour + shadow_near); track black, hem unchanged. Info: faint light specks on the ceiling right of the rings at x2.6 only (render-agent's residual_low), under the EFF1.3 line"
+     },
+     "atlas": {
+      "crop_px": [
+       331,
+       0,
+       955,
+       1483
+      ],
+      "offset": [
+       331,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null
+    },
+    "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270": {
+     "step": "v-curtain-2",
+     "slot": "shower-curtain",
+     "product": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+     "card": "data/products/bath/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.json",
+     "layer": "layers/B2/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270-r2.png",
+     "shadow": "shadows/B2/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270-r2.png",
+     "scratch": "qa2",
+     "studio": "R-nordic-bath-studio-still-shower-curtain-2",
+     "prompt_record": null,
+     "source": "code recolour of d-curtain-r, finished in code (scripts/render/fb130_r2/fix130.py)",
+     "alpha_px": 324528,
+     "shadow_px": 88131,
+     "bbox_px": [
+      373,
+      0,
+      1262,
+      1436
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 2.07,
+      "fails": [
+       "BLACK -10.3"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.939,
+      "grain_ratio": 1.02
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "track and rings copied from d-curtain-r: matte black, continuous, the ceiling trim carries; only the fabric is recoloured. Info: shown with the default's slub weave (colour axis only)"
+     },
+     "atlas": {
+      "crop_px": [
+       331,
+       0,
+       955,
+       1483
+      ],
+      "offset": [
+       331,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    },
+    "shower-curtain-aliexpress-cotton-linen-look-panel-200x250": {
+     "step": "v-curtain-3",
+     "slot": "shower-curtain",
+     "product": "shower-curtain-aliexpress-cotton-linen-look-panel-200x250",
+     "card": "data/products/bath/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250.json",
+     "layer": "layers/B2/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r2.png",
+     "shadow": "shadows/B2/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r2.png",
+     "scratch": "qa2",
+     "studio": "R-nordic-bath-studio-still-shower-curtain-3",
+     "prompt_record": null,
+     "source": "code recolour of d-curtain-r, finished in code (scripts/render/fb130_r2/fix130.py)",
+     "alpha_px": 324528,
+     "shadow_px": 88131,
+     "bbox_px": [
+      373,
+      0,
+      1262,
+      1436
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 2.07,
+      "fails": [
+       "BLACK -10.3"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.907,
+      "grain_ratio": 1.02
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "as v-curtain-2"
+     },
+     "atlas": {
+      "crop_px": [
+       331,
+       0,
+       955,
+       1483
+      ],
+      "offset": [
+       331,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   },
+   "round": "r3"
+  }
+ },
+ "towel-ring": {
+  "wheel": {
+   "slot": "towel-ring",
+   "z": 70,
+   "shadow_z": 69,
+   "default": "towel-ring-aliexpress-1-2pcs-bathroom-towel-842335",
+   "order": [
+    "towel-ring-aliexpress-1-2pcs-bathroom-towel-842335",
+    "towel-ring-cj-matte-black-aluminium-ring-16"
+   ],
+   "sets": {
+    "towel-ring-aliexpress-1-2pcs-bathroom-towel-842335": {
+     "step": "d-ring",
+     "slot": "towel-ring",
+     "product": "towel-ring-aliexpress-1-2pcs-bathroom-towel-842335",
+     "card": "data/products/bath/towel-ring/towel-ring-aliexpress-1-2pcs-bathroom-towel-842335.json",
+     "layer": "layers/B2/towel-ring/towel-ring-aliexpress-1-2pcs-bathroom-towel-842335-r2.png",
+     "shadow": "shadows/B2/towel-ring/towel-ring-aliexpress-1-2pcs-bathroom-towel-842335-r2.png",
+     "scratch": "qa2",
+     "studio": "assets/renders/wheel-studio/warm-modern/bath/towel-ring/towel-ring-aliexpress-1-2pcs-bathroom-towel-842335.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B2-d-ring.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 40641,
+     "shadow_px": 21183,
+     "bbox_px": [
+      2365,
+      899,
+      2523,
+      1292
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 4.83,
+      "fails": [
+       "BLACK -24.2"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.905,
+      "grain_ratio": 1.005
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "right-edge fragments and the X blob gone at x2. Low (FB130-L5): the towel weave is still blocky/streaky at x2"
+     },
+     "atlas": {
+      "crop_px": [
+       2331,
+       866,
+       237,
+       463
+      ],
+      "offset": [
+       2331,
+       866
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null
+    },
+    "towel-ring-cj-matte-black-aluminium-ring-16": {
+     "step": "v-ring-2",
+     "slot": "towel-ring",
+     "product": "towel-ring-cj-matte-black-aluminium-ring-16",
+     "card": "data/products/bath/towel-ring/towel-ring-cj-matte-black-aluminium-ring-16.json",
+     "layer": "layers/B2/towel-ring/towel-ring-cj-matte-black-aluminium-ring-16-r2.png",
+     "shadow": "shadows/B2/towel-ring/towel-ring-cj-matte-black-aluminium-ring-16-r2.png",
+     "scratch": "qa2",
+     "studio": "R-nordic-bath-studio-still-towel-ring-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B2-v-ring-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code; round-2 $0 fixes (scripts/render/fb130_r2/fix130.py)",
+     "alpha_px": 6377,
+     "shadow_px": 10046,
+     "bbox_px": [
+      2368,
+      883,
+      2510,
+      1078
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 5.59,
+      "fails": [
+       "BLACK -28.0"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.952,
+      "grain_ratio": 1.05
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "rim from the fitted ellipse: smooth at x2, no wall beads; black under G3"
+     },
+     "atlas": {
+      "crop_px": [
+       2333,
+       849,
+       226,
+       264
+      ],
+      "offset": [
+       2333,
+       849
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   },
+   "round": "r3"
+  }
  }
 }

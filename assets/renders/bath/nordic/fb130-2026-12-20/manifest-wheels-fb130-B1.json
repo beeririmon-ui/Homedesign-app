@@ -60,6 +60,32 @@
    "blend": "layer: straight alpha over; shadow: multiply, under the layer"
   },
   {
+   "slot": "toilet-paper-stand",
+   "product": "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with",
+   "step": "d-stand",
+   "z": 40,
+   "shadow_z": 39,
+   "layer": "layers/B1/toilet-paper-stand/toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with-r2.png",
+   "shadow": "shadows/B1/toilet-paper-stand/toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with-r2.png",
+   "scratch": "qa2",
+   "atlas": {
+    "crop_px": [
+     1091,
+     917,
+     227,
+     495
+    ],
+    "offset": [
+     1091,
+     917
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "round": "r3 (round-2 cut)",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
    "slot": "toilet-brush",
    "product": "toilet-brush-aliexpress-matte-black-steel-cylinder-245996",
    "step": "d-brush",
@@ -127,11 +153,27 @@
   },
   "kept_out": [
    "d-small-r",
-   "d-stand",
    "v-curtain-2",
    "v-curtain-3"
   ],
   "atlas": "review manifest only: the share build is at 496/500 files; the atlas pages are the site build's (make-tour-room.ts, frontend-dev) and this frame has none yet; each row/set carries its atlas crop and offset; 0 share-build files added",
-  "notes": []
+  "notes": [],
+  "round3": {
+   "date": "2026-12-20",
+   "qa": "status/qa/fb130-wheels-qa.json round2.publishable_now",
+   "status": "QA-passed (status/qa/fb130-wheels-qa.json round2.publishable_now); HD_PUBLIC=0 only (rule 7)",
+   "tool": "scripts/render/fb130_r3/publish131.py",
+   "published": {
+    "default_rows": [
+     "d-stand"
+    ],
+    "whole_wheels": {}
+   },
+   "added_rows": [
+    "d-stand"
+   ],
+   "added_sets": [],
+   "files": "new paths only: <kind>/<frame>/<slot>/<product>-r2.png; scratch twin <step>/qa2/"
+  }
  }
 }

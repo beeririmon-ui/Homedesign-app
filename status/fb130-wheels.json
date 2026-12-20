@@ -8883,5 +8883,91 @@
     "stop": 78.5
    }
   }
+ },
+ "round3": {
+  "meta": {
+   "date": "2026-12-20",
+   "brief": "FB130 nordic rooms round 3 (manager): A publish the QA round-2 list at HD_PUBLIC=0 (new paths, rows added to the existing review manifests); B $0 code fixes (B1 v-curtain-2/3, K-girl d-pillow, d-toy, d-pencup), each awaiting re-QA; C one B2 vanity retake (v-smalls, d-cup, d-vase) under the $78.50 stop",
+   "qa": "status/qa/fb130-wheels-qa.json round2 (binding)",
+   "qa2_copies": "$HD_SCRATCH/fb130/<room>/<frame>/<step>/qa2/ (every file of every step of B2, B1, K-boy, K-girl, W0, C0, saved before any round-3 fix; all older than the QA round-2 commit 0a80dd79) + cfg.qa2.json, gates.qa2.json per frame",
+   "tools": "scripts/render/fb130_r3/",
+   "not_touched": [
+    "FB128 files",
+    "approvals, binding docs, data/",
+    "the published round-1/2 rows and files (B1 d-curtain included)"
+   ]
+  },
+  "publish": {
+   "tool": "scripts/render/fb130_r3/publish131.py",
+   "status": "HD_PUBLIC=0 only (rule 7)",
+   "how": "rows and wheels ADDED to the existing review manifests (existing rows and files unchanged); new files only, <kind>/<frame>/<slot>/<product>-r2.png, copied from <step>/qa2/; each new row/set has scratch=qa2 so repocheck130 compares it with the file QA saw in round 2; the manifest asset rows in assets/manifest.json updated (sha256, bytes)",
+   "whole_wheels": {
+    "B2": {
+     "shower-curtain": [
+      "d-curtain-r",
+      "v-curtain-2",
+      "v-curtain-3"
+     ],
+     "towel-ring": [
+      "d-ring",
+      "v-ring-2"
+     ]
+    },
+    "K-boy": {
+     "bedding": [
+      "d-bedding (round-2 row)",
+      "v-bedding-2"
+     ]
+    },
+    "K-girl": {
+     "roman-blind": [
+      "d-blind (round-2 row)",
+      "v-blind-2"
+     ]
+    }
+   },
+   "default_rows": {
+    "B2": [
+     "d-towels",
+     "d-basket",
+     "d-curtain-r",
+     "d-ring"
+    ],
+    "B1": [
+     "d-stand"
+    ],
+    "K-boy": [
+     "d-pencup",
+     "d-cushion",
+     "d-basket-r (replaces the dropped d-basket, never published)"
+    ],
+    "K-girl": [
+     "d-cushion"
+    ]
+   },
+   "asset_rows": 28,
+   "repocheck": "repocheck130 B2 B1 K-boy K-girl W0 C0 with HD_SCRATCH: 0 px outside the union in every combination (B2 6, B1 1, K-boy 4, K-girl 4, W0 1, C0 1); every published file identical to its QA-seen scratch copy (qa1 or qa2)",
+   "kept_out": {
+    "B2": [
+     "d-cup",
+     "d-vase",
+     "v-smalls",
+     "v-vase-2"
+    ],
+    "B1": [
+     "d-small-r",
+     "v-curtain-2",
+     "v-curtain-3"
+    ],
+    "K-boy": [],
+    "K-girl": [
+     "d-pencup",
+     "d-pillow",
+     "d-toy"
+    ],
+    "W0": "round-2 layers d-sconce, d-lamp, v-curtains-2/3 not yet re-QAd"
+   },
+   "atlas": "as round 2: review manifests only, 0 share-build files"
+  }
  }
 }

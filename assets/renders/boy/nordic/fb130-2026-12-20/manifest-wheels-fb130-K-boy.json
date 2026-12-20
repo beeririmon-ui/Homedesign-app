@@ -60,6 +60,32 @@
    "blend": "layer: straight alpha over; shadow: multiply, under the layer"
   },
   {
+   "slot": "cushions",
+   "product": "cushions-cj-corduroy-patchwork-kids",
+   "step": "d-cushion",
+   "z": 30,
+   "shadow_z": 29,
+   "layer": "layers/K-boy/cushions/cushions-cj-corduroy-patchwork-kids-r2.png",
+   "shadow": "shadows/K-boy/cushions/cushions-cj-corduroy-patchwork-kids-r2.png",
+   "scratch": "qa2",
+   "atlas": {
+    "crop_px": [
+     869,
+     731,
+     223,
+     199
+    ],
+    "offset": [
+     869,
+     731
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "round": "r3 (round-2 cut)",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
    "slot": "roman-blind",
    "product": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
    "step": "d-blind",
@@ -108,6 +134,32 @@
    "blend": "layer: straight alpha over; shadow: multiply, under the layer"
   },
   {
+   "slot": "desk-organizer",
+   "product": "pen-cup-cj-walnut-beech-square-pen-cup-8x11",
+   "step": "d-pencup",
+   "z": 60,
+   "shadow_z": 59,
+   "layer": "layers/K-boy/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r2.png",
+   "shadow": "shadows/K-boy/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r2.png",
+   "scratch": "qa2",
+   "atlas": {
+    "crop_px": [
+     2283,
+     746,
+     158,
+     194
+    ],
+    "offset": [
+     2283,
+     746
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "round": "r3 (round-2 cut)",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
    "slot": "toys",
    "product": "toy-cars-aliexpress-children-s-montessori-traffic-147494",
    "step": "d-toys",
@@ -130,6 +182,33 @@
     "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
    },
    "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "toy-basket",
+   "product": "toy-basket-cj-jute-rope-cylinder",
+   "step": "d-basket-r",
+   "z": 80,
+   "shadow_z": 79,
+   "layer": "layers/K-boy/toy-basket/toy-basket-cj-jute-rope-cylinder-r2.png",
+   "shadow": "shadows/K-boy/toy-basket/toy-basket-cj-jute-rope-cylinder-r2.png",
+   "scratch": "qa2",
+   "atlas": {
+    "crop_px": [
+     1390,
+     1072,
+     333,
+     444
+    ],
+    "offset": [
+     1390,
+     1072
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "round": "r3 (round-2 cut)",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "replaces": "d-basket (dropped, never published)"
   }
  ],
  "wheels": {
@@ -241,6 +320,98 @@
      "default": false
     }
    }
+  },
+  "bedding": {
+   "slot": "bedding",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "bedding-cj-stripe-cotton-single-set-light-brown",
+   "order": [
+    "bedding-cj-stripe-cotton-single-set-light-brown",
+    "bedding-cj-muslin-cotton-duvet-dune"
+   ],
+   "sets": {
+    "bedding-cj-stripe-cotton-single-set-light-brown": {
+     "step": "d-bedding",
+     "slot": "bedding",
+     "product": "bedding-cj-stripe-cotton-single-set-light-brown",
+     "card": "data/products/kids/bedding/bedding-cj-stripe-cotton-single-set-light-brown.json",
+     "layer": "layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "shadow": "shadows/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "default": true,
+     "source": "the frame's default row of this manifest (published in round 2)",
+     "light": null,
+     "atlas": {
+      "crop_px": [
+       427,
+       889,
+       844,
+       535
+      ],
+      "offset": [
+       427,
+       889
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "footboard stays in front; RND2 0 with the pillow and cushion over it"
+     }
+    },
+    "bedding-cj-muslin-cotton-duvet-dune": {
+     "step": "v-bedding-2",
+     "slot": "bedding",
+     "product": "bedding-cj-muslin-cotton-duvet-dune",
+     "card": "data/products/kids/bedding/bedding-cj-muslin-cotton-duvet-dune.json",
+     "layer": "layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2.png",
+     "shadow": "shadows/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2.png",
+     "scratch": "qa2",
+     "studio": "assets/renders/wheel-studio/warm-modern/girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kboy-v-bedding-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code; round-2 $0 fixes (scripts/render/fb130_r2/fix130.py)",
+     "alpha_px": 294387,
+     "shadow_px": 2315,
+     "bbox_px": [
+      449,
+      896,
+      1262,
+      1400
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.025,
+      "grain_ratio": 0.987
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "the footboard post stays in front (same clip as the default); with d-pillow and d-cushion on it the bed reads natural at x1-x2"
+     },
+     "atlas": {
+      "crop_px": [
+       423,
+       879,
+       868,
+       532
+      ],
+      "offset": [
+       423,
+       879
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   },
+   "round": "r3"
   }
  },
  "roman-blind": {
@@ -375,13 +546,130 @@
     ]
    }
   },
-  "kept_out": [
-   "d-basket",
-   "d-cushion",
-   "d-pencup",
-   "v-bedding-2"
-  ],
+  "kept_out": [],
   "atlas": "review manifest only: the share build is at 496/500 files; the atlas pages are the site build's (make-tour-room.ts, frontend-dev) and this frame has none yet; each row/set carries its atlas crop and offset; 0 share-build files added",
-  "notes": []
+  "notes": [],
+  "round3": {
+   "date": "2026-12-20",
+   "qa": "status/qa/fb130-wheels-qa.json round2.publishable_now",
+   "status": "QA-passed (status/qa/fb130-wheels-qa.json round2.publishable_now); HD_PUBLIC=0 only (rule 7)",
+   "tool": "scripts/render/fb130_r3/publish131.py",
+   "published": {
+    "default_rows": [
+     "d-pencup",
+     "d-cushion",
+     "d-basket-r"
+    ],
+    "whole_wheels": {
+     "bedding": [
+      "d-bedding",
+      "v-bedding-2"
+     ]
+    }
+   },
+   "added_rows": [
+    "d-pencup",
+    "d-cushion",
+    "d-basket-r"
+   ],
+   "added_sets": [
+    "v-bedding-2"
+   ],
+   "files": "new paths only: <kind>/<frame>/<slot>/<product>-r2.png; scratch twin <step>/qa2/"
+  }
+ },
+ "bedding": {
+  "wheel": {
+   "slot": "bedding",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "bedding-cj-stripe-cotton-single-set-light-brown",
+   "order": [
+    "bedding-cj-stripe-cotton-single-set-light-brown",
+    "bedding-cj-muslin-cotton-duvet-dune"
+   ],
+   "sets": {
+    "bedding-cj-stripe-cotton-single-set-light-brown": {
+     "step": "d-bedding",
+     "slot": "bedding",
+     "product": "bedding-cj-stripe-cotton-single-set-light-brown",
+     "card": "data/products/kids/bedding/bedding-cj-stripe-cotton-single-set-light-brown.json",
+     "layer": "layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "shadow": "shadows/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "default": true,
+     "source": "the frame's default row of this manifest (published in round 2)",
+     "light": null,
+     "atlas": {
+      "crop_px": [
+       427,
+       889,
+       844,
+       535
+      ],
+      "offset": [
+       427,
+       889
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "footboard stays in front; RND2 0 with the pillow and cushion over it"
+     }
+    },
+    "bedding-cj-muslin-cotton-duvet-dune": {
+     "step": "v-bedding-2",
+     "slot": "bedding",
+     "product": "bedding-cj-muslin-cotton-duvet-dune",
+     "card": "data/products/kids/bedding/bedding-cj-muslin-cotton-duvet-dune.json",
+     "layer": "layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2.png",
+     "shadow": "shadows/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2.png",
+     "scratch": "qa2",
+     "studio": "assets/renders/wheel-studio/warm-modern/girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kboy-v-bedding-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code; round-2 $0 fixes (scripts/render/fb130_r2/fix130.py)",
+     "alpha_px": 294387,
+     "shadow_px": 2315,
+     "bbox_px": [
+      449,
+      896,
+      1262,
+      1400
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.025,
+      "grain_ratio": 0.987
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "the footboard post stays in front (same clip as the default); with d-pillow and d-cushion on it the bed reads natural at x1-x2"
+     },
+     "atlas": {
+      "crop_px": [
+       423,
+       879,
+       868,
+       532
+      ],
+      "offset": [
+       423,
+       879
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   },
+   "round": "r3"
+  }
  }
 }

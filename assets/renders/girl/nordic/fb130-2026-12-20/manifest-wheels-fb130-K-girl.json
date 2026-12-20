@@ -36,6 +36,32 @@
    "blend": "layer: straight alpha over; shadow: multiply, under the layer"
   },
   {
+   "slot": "cushions",
+   "product": "cushions-cj-dusty-pink-corduroy-patchwork-45",
+   "step": "d-cushion",
+   "z": 30,
+   "shadow_z": 29,
+   "layer": "layers/K-girl/cushions/cushions-cj-dusty-pink-corduroy-patchwork-45-r2.png",
+   "shadow": "shadows/K-girl/cushions/cushions-cj-dusty-pink-corduroy-patchwork-45-r2.png",
+   "scratch": "qa2",
+   "atlas": {
+    "crop_px": [
+     990,
+     668,
+     278,
+     261
+    ],
+    "offset": [
+     990,
+     668
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "round": "r3 (round-2 cut)",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
    "slot": "roman-blind",
    "product": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
    "step": "d-blind",
@@ -219,6 +245,99 @@
      "default": false
     }
    }
+  },
+  "roman-blind": {
+   "slot": "roman-blind",
+   "z": 50,
+   "shadow_z": 49,
+   "default": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+   "order": [
+    "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+    "roman-blind-aliexpress-modern-beige-color-flat-868827"
+   ],
+   "sets": {
+    "roman-blind-aliexpress-cordless-linen-roman-shades-632151": {
+     "step": "d-blind",
+     "slot": "roman-blind",
+     "product": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+     "card": "data/products/kids/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.json",
+     "layer": "layers/K-girl/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
+     "shadow": "shadows/K-girl/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
+     "default": true,
+     "source": "the frame's default row of this manifest (published in round 2)",
+     "light": null,
+     "atlas": {
+      "crop_px": [
+       0,
+       0,
+       630,
+       360
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "qa": {
+      "verdict": "PASS"
+     }
+    },
+    "roman-blind-aliexpress-modern-beige-color-flat-868827": {
+     "step": "v-blind-2",
+     "slot": "roman-blind",
+     "product": "roman-blind-aliexpress-modern-beige-color-flat-868827",
+     "card": "data/products/kids/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827.json",
+     "layer": "layers/K-girl/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827-r2.png",
+     "shadow": "shadows/K-girl/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827-r2.png",
+     "scratch": "qa2",
+     "studio": "R-nordic-boy-studio-still-roman-blind-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-v-blind-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code; round-2 $0 fixes (scripts/render/fb130_r2/fix130.py)",
+     "alpha_px": 176871,
+     "shadow_px": 6298,
+     "bbox_px": [
+      0,
+      0,
+      608,
+      338
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.15,
+      "fails": [
+       "SHARP 0.85 (softer)"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.852,
+      "grain_ratio": null
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "the dashed shadow on the reveal is gone. SHARP 0.852 is inside the band, the weave reads at x1. Low (FB130-L5): a tiny nub on the bottom edge by the mullion"
+     },
+     "atlas": {
+      "crop_px": [
+       0,
+       0,
+       618,
+       348
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   },
+   "round": "r3"
   }
  },
  "bedding": {
@@ -355,15 +474,132 @@
    }
   },
   "kept_out": [
-   "d-cushion",
    "d-pencup",
    "d-pillow",
-   "d-toy",
-   "v-blind-2"
+   "d-toy"
   ],
   "atlas": "review manifest only: the share build is at 496/500 files; the atlas pages are the site build's (make-tour-room.ts, frontend-dev) and this frame has none yet; each row/set carries its atlas crop and offset; 0 share-build files added",
   "notes": [
    "the bed group reads complete only with the pillow, cushion and bunny rows, which fail; publish together with them after their $0 fixes, or check the bed reads without them"
-  ]
+  ],
+  "round3": {
+   "date": "2026-12-20",
+   "qa": "status/qa/fb130-wheels-qa.json round2.publishable_now",
+   "status": "QA-passed (status/qa/fb130-wheels-qa.json round2.publishable_now); HD_PUBLIC=0 only (rule 7)",
+   "tool": "scripts/render/fb130_r3/publish131.py",
+   "published": {
+    "default_rows": [
+     "d-cushion"
+    ],
+    "whole_wheels": {
+     "roman-blind": [
+      "d-blind",
+      "v-blind-2"
+     ]
+    }
+   },
+   "added_rows": [
+    "d-cushion"
+   ],
+   "added_sets": [
+    "v-blind-2"
+   ],
+   "files": "new paths only: <kind>/<frame>/<slot>/<product>-r2.png; scratch twin <step>/qa2/"
+  }
+ },
+ "roman-blind": {
+  "wheel": {
+   "slot": "roman-blind",
+   "z": 50,
+   "shadow_z": 49,
+   "default": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+   "order": [
+    "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+    "roman-blind-aliexpress-modern-beige-color-flat-868827"
+   ],
+   "sets": {
+    "roman-blind-aliexpress-cordless-linen-roman-shades-632151": {
+     "step": "d-blind",
+     "slot": "roman-blind",
+     "product": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+     "card": "data/products/kids/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.json",
+     "layer": "layers/K-girl/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
+     "shadow": "shadows/K-girl/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
+     "default": true,
+     "source": "the frame's default row of this manifest (published in round 2)",
+     "light": null,
+     "atlas": {
+      "crop_px": [
+       0,
+       0,
+       630,
+       360
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "qa": {
+      "verdict": "PASS"
+     }
+    },
+    "roman-blind-aliexpress-modern-beige-color-flat-868827": {
+     "step": "v-blind-2",
+     "slot": "roman-blind",
+     "product": "roman-blind-aliexpress-modern-beige-color-flat-868827",
+     "card": "data/products/kids/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827.json",
+     "layer": "layers/K-girl/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827-r2.png",
+     "shadow": "shadows/K-girl/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827-r2.png",
+     "scratch": "qa2",
+     "studio": "R-nordic-boy-studio-still-roman-blind-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-v-blind-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code; round-2 $0 fixes (scripts/render/fb130_r2/fix130.py)",
+     "alpha_px": 176871,
+     "shadow_px": 6298,
+     "bbox_px": [
+      0,
+      0,
+      608,
+      338
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.15,
+      "fails": [
+       "SHARP 0.85 (softer)"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.852,
+      "grain_ratio": null
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "the dashed shadow on the reveal is gone. SHARP 0.852 is inside the band, the weave reads at x1. Low (FB130-L5): a tiny nub on the bottom edge by the mullion"
+     },
+     "atlas": {
+      "crop_px": [
+       0,
+       0,
+       618,
+       348
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   },
+   "round": "r3"
+  }
  }
 }
