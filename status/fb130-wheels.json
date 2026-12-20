@@ -1,0 +1,2463 @@
+{
+ "id": "fb130-wheels",
+ "date": "2026-12-20",
+ "owner_decision": "FB130 (docs/studio-rules.md): fill the approved empty rooms, keep producing until the credit ends",
+ "method": "scripts/render/fb130/wheel_fb130.py (wheel_fb128 with a fresh ledger read before each write and the $78.50 two-ledger stop) + post130.py (documented code fixes, replayed from the cfg after every cut) + wheel_fb128_finish.py (SHARP/GRAIN/BLACK in code); refs only our QA-passed studio stills; no SKU photo as input; full-frame edits where a crop edit re-framed",
+ "publish": "NOT published: HD_PUBLIC=0, no manifest-wheels, layers only in $HD_SCRATCH/fb130/<room>/<frame>/<step>/; review sheets in assets/renders/fb130-wheels-2026-12-20/",
+ "rooms": {
+  "bath": {
+   "B2": {
+    "plate": "assets/renders/fb119-rooms-2026-12-18/bath-prep/plate-nordic-bath-B2.jpg",
+    "canvas": [
+     2720,
+     1530
+    ],
+    "cfg": "$HD_SCRATCH/fb130/bath/B2/cfg.json",
+    "spend_usd": 0.7208,
+    "ledger_rows": [
+     "FB130-B2-d-curtain",
+     "FB130-B2-d-curtain-r",
+     "FB130-B2-d-ring",
+     "FB130-B2-d-soap",
+     "FB130-B2-d-towels",
+     "FB130-B2-v-ring-2",
+     "FB130-B2-v-smalls"
+    ],
+    "dropped_takes": {
+     "d-curtain": "the edit re-framed the crop (zoomed out, added a window): register ecc 11 inliers, unchanged 0.09; retake d-curtain-r on the full frame"
+    },
+    "combos": {
+     "n": 0,
+     "all_zero": true
+    },
+    "rnd2_note": "no two wheel zones of this frame overlap (the boxes are disjoint): each option alone covers every combination",
+    "slots": {
+     "shower-curtain": {
+      "default": {
+       "step": "d-curtain-r",
+       "product": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/bath/B2/d-curtain-r/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/bath/B2/d-curtain-r/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-B2-d-curtain-r",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B2-d-curtain-r.json",
+       "refs": [
+        "assets/renders/wheel-studio/warm-modern/bath/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png"
+       ],
+       "bbox_px": [
+        300,
+        4,
+        1260,
+        1474
+       ],
+       "alpha_px": 340438,
+       "shadow_px": 124664,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 1.79,
+        "fails": [
+         "BLACK -9.0"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.939,
+        "grain_ratio": 1.088,
+        "black": {
+         "p05_L": 22.3,
+         "plate_p05_L": 31.26,
+         "below_by": 8.96
+        },
+        "light": null,
+        "contact": null,
+        "lamp": null,
+        "frame_px": 322771,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "add_dark",
+         "opts": {
+          "boxes": [
+           [
+            340,
+            0,
+            1300,
+            140
+           ]
+          ],
+          "dL": 15,
+          "max_L": 60
+         }
+        },
+        {
+         "fix": "hem_poly",
+         "opts": {
+          "box": [
+           340,
+           1300,
+           1000,
+           1530
+          ],
+          "spans": [
+           [
+            373,
+            407,
+            1374
+           ],
+           [
+            407,
+            429,
+            1387
+           ],
+           [
+            429,
+            465,
+            1403
+           ],
+           [
+            465,
+            505,
+            1409
+           ],
+           [
+            505,
+            535,
+            1420
+           ],
+           [
+            535,
+            575,
+            1438
+           ],
+           [
+            575,
+            614,
+            1434
+           ]
+          ]
+         }
+        },
+        {
+         "fix": "shadow_near",
+         "opts": {
+          "boxes": [
+           [
+            300,
+            0,
+            1320,
+            160
+           ]
+          ],
+          "r": 8
+         }
+        },
+        {
+         "fix": "shadow_near",
+         "opts": {
+          "boxes": [
+           [
+            614,
+            1330,
+            720,
+            1445
+           ]
+          ],
+          "r": 4
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": true,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.572,
+          "after": 0.935,
+          "how": "alpha ramp x2.0, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         }
+        ],
+        "grain": [
+         {
+          "before": 1.51,
+          "after": 1.088,
+          "how": "0.5 x (the layer) + 0.5 x (a flat-interior gaussian sigma 0.7)"
+         }
+        ]
+       },
+       "eye": "x1/x2: hem cut by hand spans (hem_poly); track black; reads hung, not pasted",
+       "atlas": "pack the 961x1471 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 300,4"
+      },
+      "options": [
+       {
+        "step": "v-curtain-2",
+        "product": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+        "set_products": null,
+        "layer": "$HD_SCRATCH/fb130/bath/B2/v-curtain-2/layer.png",
+        "shadow": "$HD_SCRATCH/fb130/bath/B2/v-curtain-2/shadow.png",
+        "how": "code recolour ($0): B1 continuation (room-wheel 7): the coefficients measured between the B1 default and the B1 option layers (alpha-255 medians): L x0.858, a* +1.0, b* +5.5",
+        "prompt_record": null,
+        "refs": [
+         "R-nordic-bath-studio-still-shower-curtain-2"
+        ],
+        "bbox_px": [
+         300,
+         0,
+         1262,
+         1436
+        ],
+        "alpha_px": 326953,
+        "shadow_px": 90416,
+        "rnd2_changed_outside": 0,
+        "pasted": {
+         "score": 0.0,
+         "fails": [],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 0.942,
+         "grain_ratio": 0.931,
+         "black": {
+          "p05_L": 37.98,
+          "plate_p05_L": 31.26,
+          "below_by": 0.0
+         },
+         "light": null,
+         "contact": null,
+         "lamp": null,
+         "frame_px": 322628,
+         "note": null
+        },
+        "pasted_default": {
+         "score": 1.79,
+         "fails": [
+          "BLACK -9.0"
+         ],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 0.939,
+         "grain_ratio": 1.088,
+         "black": {
+          "p05_L": 22.3,
+          "plate_p05_L": 31.26,
+          "below_by": 8.96
+         },
+         "light": null,
+         "contact": null,
+         "lamp": null,
+         "frame_px": 322771,
+         "note": null
+        },
+        "pixcheck": {
+         "x1": "no copy",
+         "x1_detail": {
+          "worst": {
+           "photo": "7433d42e5cdb6f16.jpg",
+           "inliers": 2,
+           "ncc_hf": null
+          },
+          "photos": 5
+         },
+         "x3": "no copy",
+         "x3_detail": {
+          "worst": {
+           "photo": "704c702279145a9f.jpg",
+           "inliers": 2,
+           "ncc_hf": null
+          },
+          "photos": 5
+         }
+        },
+        "code_fixes": [],
+        "refit": null,
+        "true_black": false,
+        "finish": {
+         "grain": [
+          {
+           "before": 1.245,
+           "after": 0.931,
+           "how": "0.5 x (the layer) + 0.5 x (a flat-interior gaussian sigma 0.7)"
+          }
+         ]
+        },
+        "eye": null,
+        "atlas": "pack the 963x1437 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 300,0"
+       },
+       {
+        "step": "v-curtain-3",
+        "product": "shower-curtain-aliexpress-cotton-linen-look-panel-200x250",
+        "set_products": null,
+        "layer": "$HD_SCRATCH/fb130/bath/B2/v-curtain-3/layer.png",
+        "shadow": "$HD_SCRATCH/fb130/bath/B2/v-curtain-3/shadow.png",
+        "how": "code recolour ($0): B1 continuation (room-wheel 7): the coefficients measured between the B1 default and the B1 option layers (alpha-255 medians): L x0.896, a* +0.0, b* +1.5",
+        "prompt_record": null,
+        "refs": [
+         "R-nordic-bath-studio-still-shower-curtain-3"
+        ],
+        "bbox_px": [
+         300,
+         0,
+         1262,
+         1436
+        ],
+        "alpha_px": 326953,
+        "shadow_px": 90416,
+        "rnd2_changed_outside": 0,
+        "pasted": {
+         "score": 0.0,
+         "fails": [],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 0.923,
+         "grain_ratio": 0.931,
+         "black": {
+          "p05_L": 38.28,
+          "plate_p05_L": 31.26,
+          "below_by": 0.0
+         },
+         "light": null,
+         "contact": null,
+         "lamp": null,
+         "frame_px": 322559,
+         "note": null
+        },
+        "pasted_default": {
+         "score": 1.79,
+         "fails": [
+          "BLACK -9.0"
+         ],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 0.939,
+         "grain_ratio": 1.088,
+         "black": {
+          "p05_L": 22.3,
+          "plate_p05_L": 31.26,
+          "below_by": 8.96
+         },
+         "light": null,
+         "contact": null,
+         "lamp": null,
+         "frame_px": 322771,
+         "note": null
+        },
+        "pixcheck": {
+         "x1": "no copy",
+         "x1_detail": {
+          "worst": {
+           "photo": "8866e112c914ff8b.jpg",
+           "inliers": 3,
+           "ncc_hf": null
+          },
+          "photos": 5
+         },
+         "x3": "no copy",
+         "x3_detail": {
+          "worst": {
+           "photo": "6df4c8cc83827214.jpg",
+           "inliers": 2,
+           "ncc_hf": null
+          },
+          "photos": 5
+         }
+        },
+        "code_fixes": [],
+        "refit": null,
+        "true_black": false,
+        "finish": {
+         "grain": [
+          {
+           "before": 1.245,
+           "after": 0.931,
+           "how": "0.5 x (the layer) + 0.5 x (a flat-interior gaussian sigma 0.7)"
+          }
+         ]
+        },
+        "eye": null,
+        "atlas": "pack the 963x1437 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 300,0"
+       }
+      ]
+     },
+     "bath-towels": {
+      "default": {
+       "step": "d-towels",
+       "product": "bath-towels-cj-waffle-cotton-milky-white-70x140",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/bath/B2/d-towels/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/bath/B2/d-towels/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-B2-d-towels",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B2-d-towels.json",
+       "refs": [
+        "assets/renders/wheel-studio/warm-modern/bath/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140-milky-white.png",
+        "R-nordic-bath-studio-still-storage-basket-1"
+       ],
+       "bbox_px": [
+        1790,
+        1289,
+        2098,
+        1482
+       ],
+       "alpha_px": 48906,
+       "shadow_px": 8073,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 0.3,
+        "fails": [
+         "SHARP 1.20 (sharper than the plate)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.199,
+        "grain_ratio": 1.061,
+        "black": {
+         "p05_L": 38.27,
+         "plate_p05_L": 31.26,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "lamp": null,
+        "frame_px": 46812,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 8,
+          "r": 22,
+          "below": 0.45,
+          "soften": 5
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.669,
+          "after": 0.901,
+          "how": "alpha ramp x1.4, edge unsharp 1.0 (r 1.4, 0-5 px band)"
+         },
+         {
+          "before": 0.859,
+          "after": 1.097,
+          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         }
+        ],
+        "grain": [
+         {
+          "before": 2.63,
+          "after": 1.075,
+          "how": "0.25 x (the layer) + 0.75 x (a flat-interior gaussian sigma 0.7)"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 309x194 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 1790,1289"
+      },
+      "options": []
+     },
+     "storage-basket": {
+      "default": {
+       "step": "d-basket",
+       "product": "storage-basket-cj-cotton-rope-basket-43x33x19",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/bath/B2/d-basket/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/bath/B2/d-basket/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-B2-d-towels (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B2-d-towels.json",
+       "refs": [
+        "assets/renders/wheel-studio/warm-modern/bath/bath-towels/bath-towels-cj-waffle-cotton-milky-white-70x140-milky-white.png",
+        "R-nordic-bath-studio-still-storage-basket-1"
+       ],
+       "bbox_px": [
+        1454,
+        1180,
+        1757,
+        1407
+       ],
+       "alpha_px": 58002,
+       "shadow_px": 12809,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 2.0,
+        "fails": [
+         "LIGHT 118 deg (indicative)",
+         "CONTACT -10.9 L* (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.004,
+        "grain_ratio": 1.021,
+        "black": {
+         "p05_L": 33.15,
+         "plate_p05_L": 31.26,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 19.21,
+         "angle_deg": 118.2
+        },
+        "contact": {
+         "dark_L": -10.86,
+         "band_px": 24,
+         "px_per_cm": 12.0
+        },
+        "lamp": null,
+        "frame_px": 55608,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 8,
+          "r": 22,
+          "below": 0.45,
+          "soften": 5
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.63,
+          "after": 0.929,
+          "how": "alpha ramp x1.4, edge unsharp 1.6 (r 1.4, 0-5 px band)"
+         },
+         {
+          "before": 0.839,
+          "after": 1.046,
+          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         },
+         {
+          "before": 1.126,
+          "after": 1.047,
+          "how": "premultiplied blur sigma 0.39"
+         }
+        ],
+        "grain": [
+         {
+          "before": 3.645,
+          "after": 1.071,
+          "how": "0.125 x (the layer) + 0.875 x (a flat-interior gaussian sigma 0.7)"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 304x228 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 1454,1180"
+      },
+      "options": []
+     },
+     "soap-dispenser": {
+      "default": {
+       "step": "d-soap",
+       "product": "soap-dispenser-cj-matte-ceramic-cream-black-pump",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/bath/B2/d-soap/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/bath/B2/d-soap/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-B2-d-soap",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B2-d-soap.json",
+       "refs": [
+        "R-nordic-bath-studio-still-soap-dispenser-1",
+        "assets/renders/wheel-studio/warm-modern/bath/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
+        "assets/renders/wheel-studio/warm-modern/bath/vanity-vase/vanity-vase-aliexpress-sand-oat-bud-vase-g-series.png"
+       ],
+       "bbox_px": [
+        2040,
+        824,
+        2089,
+        931
+       ],
+       "alpha_px": 4478,
+       "shadow_px": 816,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 6.26,
+        "fails": [
+         "LIGHT 62 deg (indicative)",
+         "BLACK -27.7"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.94,
+        "grain_ratio": 0.94,
+        "black": {
+         "p05_L": 3.6,
+         "plate_p05_L": 31.26,
+         "below_by": 27.66
+        },
+        "light": {
+         "span_L": 54.66,
+         "angle_deg": 61.6
+        },
+        "contact": {
+         "dark_L": 14.06,
+         "band_px": 15,
+         "px_per_cm": 7.44
+        },
+        "lamp": null,
+        "frame_px": 2758,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 4,
+          "r": 14,
+          "below": 0.7,
+          "soften": 3
+         }
+        }
+       ],
+       "refit": {
+        "scale": 0.86,
+        "anchor": "bottom",
+        "why": "drawn 110 px for 12.5 cm = 8.8 px/cm against ~7.5 px/cm at the back of the stone top (vanity 110 cm = 930 px at its front edge); x0.86"
+       },
+       "true_black": true,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.647,
+          "after": 0.91,
+          "how": "alpha ramp x1.4, edge unsharp 1.0 (r 1.4, 0-5 px band)"
+         }
+        ],
+        "grain": [
+         {
+          "before": 0.574,
+          "after": 0.959,
+          "how": "grain field seed 1541, 1.51 (8-bit) x midtone weight"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 50x108 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 2040,824"
+      },
+      "options": [
+       {
+        "step": "v-smalls",
+        "product": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle",
+        "set_products": null,
+        "layer": "$HD_SCRATCH/fb130/bath/B2/v-smalls/layer.png",
+        "shadow": "$HD_SCRATCH/fb130/bath/B2/v-smalls/shadow.png",
+        "how": "nano-banana-2 2K edit FB130-B2-v-smalls",
+        "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B2-v-smalls.json",
+        "refs": [
+         "assets/renders/wheel-studio/warm-modern/dining/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle.png",
+         "assets/renders/wheel-studio/warm-modern/bath/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.png"
+        ],
+        "bbox_px": [
+         2045,
+         824,
+         2090,
+         931
+        ],
+        "alpha_px": 4642,
+        "shadow_px": 551,
+        "rnd2_changed_outside": 0,
+        "pasted": {
+         "score": 6.31,
+         "fails": [
+          "LIGHT 136 deg (indicative)",
+          "BLACK -26.6"
+         ],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 1.082,
+         "grain_ratio": 0.924,
+         "black": {
+          "p05_L": 4.68,
+          "plate_p05_L": 31.24,
+          "below_by": 26.55
+         },
+         "light": {
+          "span_L": 15.83,
+          "angle_deg": 136.5
+         },
+         "contact": {
+          "dark_L": 15.21,
+          "band_px": 13,
+          "px_per_cm": 6.55
+         },
+         "lamp": null,
+         "frame_px": 3950,
+         "note": null
+        },
+        "pasted_default": {
+         "score": 6.26,
+         "fails": [
+          "LIGHT 62 deg (indicative)",
+          "BLACK -27.7"
+         ],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 0.94,
+         "grain_ratio": 0.94,
+         "black": {
+          "p05_L": 3.6,
+          "plate_p05_L": 31.26,
+          "below_by": 27.66
+         },
+         "light": {
+          "span_L": 54.66,
+          "angle_deg": 61.6
+         },
+         "contact": {
+          "dark_L": 14.06,
+          "band_px": 15,
+          "px_per_cm": 7.44
+         },
+         "lamp": null,
+         "frame_px": 2758,
+         "note": null
+        },
+        "pixcheck": {
+         "x1": "no photos",
+         "x1_detail": {
+          "worst": {},
+          "photos": 0
+         },
+         "x3": "no photos",
+         "x3_detail": {
+          "worst": {},
+          "photos": 0
+         }
+        },
+        "code_fixes": [
+         {
+          "fix": "poly",
+          "opts": {
+           "band": 4,
+           "r": 14,
+           "below": 0.7,
+           "soften": 3
+          }
+         }
+        ],
+        "refit": null,
+        "true_black": true,
+        "finish": {
+         "sharp": [
+          {
+           "before": 0.571,
+           "after": 0.911,
+           "how": "alpha ramp x1.4, edge unsharp 1.6 (r 1.4, 0-5 px band)"
+          },
+          {
+           "before": 0.89,
+           "after": 1.104,
+           "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+          }
+         ],
+         "grain": [
+          {
+           "before": 3.758,
+           "after": 0.931,
+           "how": "0.125 x (the layer) + 0.875 x (a flat-interior gaussian sigma 0.7)"
+          }
+         ]
+        },
+        "eye": null,
+        "atlas": "pack the 46x108 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 2045,824"
+       }
+      ]
+     },
+     "toothbrush-cup": {
+      "default": {
+       "step": "d-cup",
+       "product": "toothbrush-cup-cj-silver-travertine-cup",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/bath/B2/d-cup/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/bath/B2/d-cup/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-B2-d-soap (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B2-d-soap.json",
+       "refs": [
+        "R-nordic-bath-studio-still-soap-dispenser-1",
+        "assets/renders/wheel-studio/warm-modern/bath/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
+        "assets/renders/wheel-studio/warm-modern/bath/vanity-vase/vanity-vase-aliexpress-sand-oat-bud-vase-g-series.png"
+       ],
+       "bbox_px": [
+        2103,
+        819,
+        2154,
+        934
+       ],
+       "alpha_px": 4949,
+       "shadow_px": 829,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 0.17,
+        "fails": [
+         "LIGHT 33 deg (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.107,
+        "grain_ratio": 0.874,
+        "black": {
+         "p05_L": 41.31,
+         "plate_p05_L": 31.26,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 44.31,
+         "angle_deg": 33.3
+        },
+        "contact": {
+         "dark_L": 10.97,
+         "band_px": 21,
+         "px_per_cm": 10.55
+        },
+        "lamp": null,
+        "frame_px": 4029,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 4,
+          "r": 14,
+          "below": 0.7,
+          "soften": 3
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.866,
+          "after": 1.081,
+          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         }
+        ],
+        "grain": [
+         {
+          "before": 4.449,
+          "after": 0.906,
+          "how": "a flat-interior gaussian sigma 0.7"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 52x116 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 2103,819"
+      },
+      "options": []
+     },
+     "vanity-vase": {
+      "default": {
+       "step": "d-vase",
+       "product": "vanity-vase-aliexpress-sand-oat-bud-vase-g-series",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/bath/B2/d-vase/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/bath/B2/d-vase/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-B2-d-soap (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B2-d-soap.json",
+       "refs": [
+        "R-nordic-bath-studio-still-soap-dispenser-1",
+        "assets/renders/wheel-studio/warm-modern/bath/toothbrush-cup/toothbrush-cup-cj-silver-travertine-cup.png",
+        "assets/renders/wheel-studio/warm-modern/bath/vanity-vase/vanity-vase-aliexpress-sand-oat-bud-vase-g-series.png"
+       ],
+       "bbox_px": [
+        2168,
+        797,
+        2217,
+        937
+       ],
+       "alpha_px": 5348,
+       "shadow_px": 1557,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 1.06,
+        "fails": [
+         "LIGHT 28 deg (indicative)",
+         "CONTACT -13.9 L* (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.051,
+        "grain_ratio": 1.041,
+        "black": {
+         "p05_L": 42.63,
+         "plate_p05_L": 31.26,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 39.75,
+         "angle_deg": 27.9
+        },
+        "contact": {
+         "dark_L": -13.9,
+         "band_px": 22,
+         "px_per_cm": 11.02
+        },
+        "lamp": null,
+        "frame_px": 4226,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 4,
+          "r": 14,
+          "below": 0.7,
+          "soften": 3,
+          "green": {
+           "box": [
+            2180,
+            780,
+            2235,
+            860
+           ],
+           "a_max": -4
+          }
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 1.287,
+          "after": 1.026,
+          "how": "premultiplied blur sigma 0.50"
+         }
+        ],
+        "grain": [
+         {
+          "before": 0.668,
+          "after": 1.041,
+          "how": "grain field seed 1541, 2.17 (8-bit) x midtone weight"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 50x141 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 2168,797"
+      },
+      "options": [
+       {
+        "step": "v-vase-2",
+        "product": "vanity-vase-cj-matte-black-pottery-bud-vase-10",
+        "set_products": null,
+        "layer": "$HD_SCRATCH/fb130/bath/B2/v-vase-2/layer.png",
+        "shadow": "$HD_SCRATCH/fb130/bath/B2/v-vase-2/shadow.png",
+        "how": "nano-banana-2 2K edit FB130-B2-v-smalls (shared edit)",
+        "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B2-v-smalls.json",
+        "refs": [
+         "assets/renders/wheel-studio/warm-modern/dining/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle.png",
+         "assets/renders/wheel-studio/warm-modern/bath/vanity-vase/vanity-vase-cj-matte-black-pottery-bud-vase-10.png"
+        ],
+        "bbox_px": [
+         2166,
+         797,
+         2215,
+         938
+        ],
+        "alpha_px": 4447,
+        "shadow_px": 1319,
+        "rnd2_changed_outside": 0,
+        "pasted": {
+         "score": 4.4,
+         "fails": [
+          "CONTACT -15.1 L* (indicative)",
+          "BLACK -17.0"
+         ],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 0.955,
+         "grain_ratio": 1.016,
+         "black": {
+          "p05_L": 14.27,
+          "plate_p05_L": 31.27,
+          "below_by": 17.0
+         },
+         "light": {
+          "span_L": 26.6,
+          "angle_deg": 18.5
+         },
+         "contact": {
+          "dark_L": -15.06,
+          "band_px": 29,
+          "px_per_cm": 14.49
+         },
+         "lamp": null,
+         "frame_px": 3368,
+         "note": null
+        },
+        "pasted_default": {
+         "score": 1.06,
+         "fails": [
+          "LIGHT 28 deg (indicative)",
+          "CONTACT -13.9 L* (indicative)"
+         ],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 1.051,
+         "grain_ratio": 1.041,
+         "black": {
+          "p05_L": 42.63,
+          "plate_p05_L": 31.26,
+          "below_by": 0.0
+         },
+         "light": {
+          "span_L": 39.75,
+          "angle_deg": 27.9
+         },
+         "contact": {
+          "dark_L": -13.9,
+          "band_px": 22,
+          "px_per_cm": 11.02
+         },
+         "lamp": null,
+         "frame_px": 4226,
+         "note": null
+        },
+        "pixcheck": {
+         "x1": "no photos",
+         "x1_detail": {
+          "worst": {},
+          "photos": 0
+         },
+         "x3": "no photos",
+         "x3_detail": {
+          "worst": {},
+          "photos": 0
+         }
+        },
+        "code_fixes": [
+         {
+          "fix": "poly",
+          "opts": {
+           "band": 4,
+           "r": 14,
+           "below": 0.7,
+           "soften": 3,
+           "green": {
+            "box": [
+             2176,
+             780,
+             2234,
+             866
+            ],
+            "a_max": -4
+           }
+          }
+         }
+        ],
+        "refit": null,
+        "true_black": true,
+        "finish": {
+         "sharp": [
+          {
+           "before": 0.723,
+           "after": 0.924,
+           "how": "alpha ramp x1.4, edge unsharp 2.4 (r 1.4, 0-5 px band)"
+          }
+         ],
+         "grain": [
+          {
+           "before": 1.391,
+           "after": 1.016,
+           "how": "0.5 x (the layer) + 0.5 x (a flat-interior gaussian sigma 0.7)"
+          }
+         ]
+        },
+        "eye": null,
+        "atlas": "pack the 50x142 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 2166,797"
+       }
+      ]
+     },
+     "towel-ring": {
+      "default": {
+       "step": "d-ring",
+       "product": "towel-ring-aliexpress-1-2pcs-bathroom-towel-842335",
+       "set_products": [
+        "towel-ring-aliexpress-1-2pcs-bathroom-towel-842335",
+        "hand-towel-aliexpress-pure-linen-towel-38x55"
+       ],
+       "layer": "$HD_SCRATCH/fb130/bath/B2/d-ring/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/bath/B2/d-ring/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-B2-d-ring",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B2-d-ring.json",
+       "refs": [
+        "assets/renders/wheel-studio/warm-modern/bath/towel-ring/towel-ring-aliexpress-1-2pcs-bathroom-towel-842335.png",
+        "assets/renders/wheel-studio/warm-modern/bath/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55-linen.png"
+       ],
+       "bbox_px": [
+        2365,
+        899,
+        2541,
+        1292
+       ],
+       "alpha_px": 51450,
+       "shadow_px": 20696,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 4.84,
+        "fails": [
+         "BLACK -24.2"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.872,
+        "grain_ratio": 1.051,
+        "black": {
+         "p05_L": 7.06,
+         "plate_p05_L": 31.26,
+         "below_by": 24.2
+        },
+        "light": null,
+        "contact": null,
+        "lamp": null,
+        "frame_px": 38882,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "hole",
+         "opts": {
+          "circle": [
+           2439,
+           990,
+           78
+          ],
+          "y_max": 1040,
+          "dark_L": 45,
+          "specks": 600
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": true,
+       "finish": {
+        "sharp": [
+         {
+          "before": 1.185,
+          "after": 1.023,
+          "how": "premultiplied blur sigma 0.43"
+         }
+        ],
+        "grain": [
+         {
+          "before": 4.995,
+          "after": 1.062,
+          "how": "0.125 x (the layer) + 0.875 x (a flat-interior gaussian sigma 0.7)"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 177x394 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 2365,899"
+      },
+      "options": [
+       {
+        "step": "v-ring-2",
+        "product": "towel-ring-cj-matte-black-aluminium-ring-16",
+        "set_products": null,
+        "layer": "$HD_SCRATCH/fb130/bath/B2/v-ring-2/layer.png",
+        "shadow": "$HD_SCRATCH/fb130/bath/B2/v-ring-2/shadow.png",
+        "how": "nano-banana-2 2K edit FB130-B2-v-ring-2",
+        "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B2-v-ring-2.json",
+        "refs": [
+         "R-nordic-bath-studio-still-towel-ring-2"
+        ],
+        "bbox_px": [
+         2367,
+         883,
+         2524,
+         1307
+        ],
+        "alpha_px": 23086,
+        "shadow_px": 13864,
+        "rnd2_changed_outside": 0,
+        "pasted": {
+         "score": 5.6,
+         "fails": [
+          "BLACK -28.0"
+         ],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 1.007,
+         "grain_ratio": 1.104,
+         "black": {
+          "p05_L": 3.4,
+          "plate_p05_L": 31.38,
+          "below_by": 27.98
+         },
+         "light": null,
+         "contact": null,
+         "lamp": null,
+         "frame_px": 5685,
+         "note": null
+        },
+        "pasted_default": {
+         "score": 4.84,
+         "fails": [
+          "BLACK -24.2"
+         ],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 0.872,
+         "grain_ratio": 1.051,
+         "black": {
+          "p05_L": 7.06,
+          "plate_p05_L": 31.26,
+          "below_by": 24.2
+         },
+         "light": null,
+         "contact": null,
+         "lamp": null,
+         "frame_px": 38882,
+         "note": null
+        },
+        "pixcheck": {
+         "x1": "no photos",
+         "x1_detail": {
+          "worst": {},
+          "photos": 0
+         },
+         "x3": "no photos",
+         "x3_detail": {
+          "worst": {},
+          "photos": 0
+         }
+        },
+        "code_fixes": [
+         {
+          "fix": "hole",
+          "opts": {
+           "circle": [
+            2447,
+            1005,
+            84
+           ],
+           "y_max": 1100,
+           "dark_L": 45,
+           "specks": 600
+          }
+         },
+         {
+          "fix": "drop_box",
+          "opts": {
+           "boxes": [
+            [
+             2300,
+             1105,
+             2600,
+             1400
+            ]
+           ],
+           "shadow": true
+          }
+         }
+        ],
+        "refit": null,
+        "true_black": true,
+        "finish": {
+         "sharp": [
+          {
+           "before": 0.875,
+           "after": 0.956,
+           "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+          }
+         ],
+         "grain": [
+          {
+           "before": 1.238,
+           "after": 1.11,
+           "how": "0.5 x (the layer) + 0.5 x (a flat-interior gaussian sigma 0.7)"
+          }
+         ]
+        },
+        "eye": null,
+        "atlas": "pack the 158x425 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 2367,883"
+       }
+      ]
+     }
+    },
+    "open": [
+     "bath-towels placed folded on the washstand shelf (the warm-modern registered position); the nordic slot is the towel ladder (a gap) and the nordic sheet says \"a wall bar\": the designer confirms the shelf, or the layer waits for the ladder",
+     "shower track: the edit drew an L track (the curtain end at the left wall, the second run to a bracket on the grey wall); B1 draws the L across the shower front; the two read as one L by eye but are not reprojected",
+     "d-cup under the card (body ~0.86 of the expected px/cm; no upscale outside the cut); d-vase ~0.96; d-soap refit x0.86 in code",
+     "v-ring-2 outer rim carries small wall-colour bumps from the edit (x2 visible as a slightly beaded ring); the hole fix left the ring itself as drawn",
+     "curtain options in B2 are code recolours of the B2 default (the B1 coefficients): the sheer of option 2 is shown with the default's slub weave (colour axis only)",
+     "BLACK below the plate on the black products (pump, ring, track): the G3 exception (true black on the body, the toe only on the shadow)",
+     "pixcheck: \"no photos\" on most steps (no SKU photos fetched into scratch this round); our stills were the only refs, so no supplier pixels can be in the layers"
+    ],
+    "waiting": [
+     "vanity-sconces (no QA-passed still: R-nordic-bath-studio-still-vanity-sconces-1 ok=false; the IP44 gap)",
+     "shower-dispensers (the nordic B2/B1 plates have no niche)",
+     "bath-towels option 2 bath-towels-cj-cotton-waffle-white (still R-nordic-bath-studio-still-bath-towels-2 ok=false)",
+     "soap/vase/ring third options (none in the selection)"
+    ]
+   },
+   "B1": {
+    "plate": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-nordic-bath-B1-t0.jpg",
+    "canvas": [
+     2720,
+     1530
+    ],
+    "cfg": "$HD_SCRATCH/fb130/bath/B1/cfg.json",
+    "spend_usd": 0.6194,
+    "ledger_rows": [
+     "FB130-B1-d-candle",
+     "FB130-B1-d-curtain",
+     "FB130-B1-d-floor",
+     "FB130-B1-d-small-r",
+     "FB130-B1-v-curtain-2",
+     "FB130-B1-v-curtain-3"
+    ],
+    "dropped_takes": {
+     "d-candle": "the edit re-framed the crop (zoomed out): ecc 29 inliers, unchanged 0.17; retake on the full frame as d-small-r",
+     "d-floor": "the edit re-framed the crop (zoomed out, a different room): ecc 6 inliers; retake on the full frame as d-small-r"
+    },
+    "combos": {
+     "n": 0,
+     "all_zero": true
+    },
+    "rnd2_note": "no two wheel zones of this frame overlap (the boxes are disjoint): each option alone covers every combination",
+    "slots": {
+     "shower-curtain": {
+      "default": {
+       "step": "d-curtain",
+       "product": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/bath/B1/d-curtain/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/bath/B1/d-curtain/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-B1-d-curtain",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B1-d-curtain.json",
+       "refs": [
+        "assets/renders/wheel-studio/warm-modern/bath/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png"
+       ],
+       "bbox_px": [
+        1445,
+        57,
+        2384,
+        1474
+       ],
+       "alpha_px": 387509,
+       "shadow_px": 148300,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 2.28,
+        "fails": [
+         "BLACK -11.4"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.93,
+        "grain_ratio": 1.132,
+        "black": {
+         "p05_L": 19.56,
+         "plate_p05_L": 30.94,
+         "below_by": 11.38
+        },
+        "light": null,
+        "contact": null,
+        "lamp": null,
+        "frame_px": 380305,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "add_dark",
+         "opts": {
+          "boxes": [
+           [
+            1420,
+            0,
+            2420,
+            240
+           ]
+          ],
+          "dL": 15,
+          "max_L": 60
+         }
+        },
+        {
+         "fix": "shadow_near",
+         "opts": {
+          "boxes": [
+           [
+            1420,
+            0,
+            2420,
+            260
+           ]
+          ],
+          "r": 8
+         }
+        },
+        {
+         "fix": "shadow_near",
+         "opts": {
+          "boxes": [
+           [
+            1765,
+            900,
+            1810,
+            1530
+           ]
+          ],
+          "r": 3
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": true,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.78,
+          "after": 0.927,
+          "how": "alpha ramp x1.4, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         }
+        ],
+        "grain": [
+         {
+          "before": 2.079,
+          "after": 1.132,
+          "how": "0.25 x (the layer) + 0.75 x (a flat-interior gaussian sigma 0.7)"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 940x1418 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 1445,57"
+      },
+      "options": [
+       {
+        "step": "v-curtain-2",
+        "product": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+        "set_products": null,
+        "layer": "$HD_SCRATCH/fb130/bath/B1/v-curtain-2/layer.png",
+        "shadow": "$HD_SCRATCH/fb130/bath/B1/v-curtain-2/shadow.png",
+        "how": "nano-banana-2 2K edit FB130-B1-v-curtain-2",
+        "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B1-v-curtain-2.json",
+        "refs": [
+         "R-nordic-bath-studio-still-shower-curtain-2"
+        ],
+        "bbox_px": [
+         1451,
+         23,
+         2382,
+         1442
+        ],
+        "alpha_px": 352599,
+        "shadow_px": 152766,
+        "rnd2_changed_outside": 0,
+        "pasted": {
+         "score": 2.31,
+         "fails": [
+          "BLACK -11.6"
+         ],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 0.895,
+         "grain_ratio": 0.975,
+         "black": {
+          "p05_L": 19.4,
+          "plate_p05_L": 30.94,
+          "below_by": 11.55
+         },
+         "light": null,
+         "contact": null,
+         "lamp": null,
+         "frame_px": 342850,
+         "note": null
+        },
+        "pasted_default": {
+         "score": 2.28,
+         "fails": [
+          "BLACK -11.4"
+         ],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 0.93,
+         "grain_ratio": 1.132,
+         "black": {
+          "p05_L": 19.56,
+          "plate_p05_L": 30.94,
+          "below_by": 11.38
+         },
+         "light": null,
+         "contact": null,
+         "lamp": null,
+         "frame_px": 380305,
+         "note": null
+        },
+        "pixcheck": {
+         "x1": "no copy",
+         "x1_detail": {
+          "worst": {
+           "photo": "7433d42e5cdb6f16.jpg",
+           "inliers": 4,
+           "ncc_hf": -0.0,
+           "scale": 1.297
+          },
+          "photos": 5
+         },
+         "x3": "no copy",
+         "x3_detail": {
+          "worst": {
+           "photo": "a6df64950a745ab1.jpg",
+           "inliers": 3,
+           "ncc_hf": null
+          },
+          "photos": 5
+         }
+        },
+        "code_fixes": [
+         {
+          "fix": "add_dark",
+          "opts": {
+           "boxes": [
+            [
+             1420,
+             0,
+             2420,
+             240
+            ]
+           ],
+           "dL": 15,
+           "max_L": 60
+          }
+         },
+         {
+          "fix": "shadow_near",
+          "opts": {
+           "boxes": [
+            [
+             1420,
+             0,
+             2420,
+             260
+            ]
+           ],
+           "r": 8
+          }
+         },
+         {
+          "fix": "shadow_near",
+          "opts": {
+           "boxes": [
+            [
+             1765,
+             900,
+             1810,
+             1530
+            ]
+           ],
+           "r": 3
+          }
+         },
+         {
+          "fix": "copy_from",
+          "opts": {
+           "step": "d-curtain",
+           "boxes": [
+            [
+             1420,
+             0,
+             2420,
+             240
+            ]
+           ],
+           "minus": [
+            [
+             1440,
+             128,
+             1772,
+             240
+            ]
+           ]
+          }
+         },
+         {
+          "fix": "lab_shift",
+          "opts": {
+           "db": 1.5,
+           "box": [
+            1420,
+            128,
+            1800,
+            1530
+           ],
+           "why": "room vs still b*: default +4.0, v-curtain-2 +2.0; half the gap (sheer shows the stone)"
+          }
+         }
+        ],
+        "refit": null,
+        "true_black": true,
+        "finish": {
+         "sharp": [
+          {
+           "before": 0.729,
+           "after": 0.952,
+           "how": "alpha ramp x1.4, edge unsharp 0.5 (r 1.4, 0-5 px band)"
+          }
+         ],
+         "grain": [
+          {
+           "before": 4.38,
+           "after": 0.987,
+           "how": "0.5 x (a flat-interior gaussian sigma 0.7) + 0.5 x (a flat-interior gaussian sigma 1.0)"
+          }
+         ]
+        },
+        "eye": null,
+        "atlas": "pack the 932x1420 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 1451,23"
+       },
+       {
+        "step": "v-curtain-3",
+        "product": "shower-curtain-aliexpress-cotton-linen-look-panel-200x250",
+        "set_products": null,
+        "layer": "$HD_SCRATCH/fb130/bath/B1/v-curtain-3/layer.png",
+        "shadow": "$HD_SCRATCH/fb130/bath/B1/v-curtain-3/shadow.png",
+        "how": "nano-banana-2 2K edit FB130-B1-v-curtain-3",
+        "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B1-v-curtain-3.json",
+        "refs": [
+         "R-nordic-bath-studio-still-shower-curtain-3"
+        ],
+        "bbox_px": [
+         1457,
+         23,
+         2384,
+         1484
+        ],
+        "alpha_px": 383627,
+        "shadow_px": 111843,
+        "rnd2_changed_outside": 0,
+        "pasted": {
+         "score": 2.29,
+         "fails": [
+          "BLACK -11.4"
+         ],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 0.957,
+         "grain_ratio": 0.962,
+         "black": {
+          "p05_L": 19.51,
+          "plate_p05_L": 30.94,
+          "below_by": 11.44
+         },
+         "light": null,
+         "contact": null,
+         "lamp": null,
+         "frame_px": 375309,
+         "note": null
+        },
+        "pasted_default": {
+         "score": 2.28,
+         "fails": [
+          "BLACK -11.4"
+         ],
+         "edge_rows_x1": 0,
+         "shadow_rows_x1": 0,
+         "sharp_ratio": 0.93,
+         "grain_ratio": 1.132,
+         "black": {
+          "p05_L": 19.56,
+          "plate_p05_L": 30.94,
+          "below_by": 11.38
+         },
+         "light": null,
+         "contact": null,
+         "lamp": null,
+         "frame_px": 380305,
+         "note": null
+        },
+        "pixcheck": {
+         "x1": "no copy",
+         "x1_detail": {
+          "worst": {
+           "photo": "6df4c8cc83827214.jpg",
+           "inliers": 3,
+           "ncc_hf": null
+          },
+          "photos": 5
+         },
+         "x3": "no copy",
+         "x3_detail": {
+          "worst": {
+           "photo": "6df4c8cc83827214.jpg",
+           "inliers": 2,
+           "ncc_hf": null
+          },
+          "photos": 5
+         }
+        },
+        "code_fixes": [
+         {
+          "fix": "add_dark",
+          "opts": {
+           "boxes": [
+            [
+             1420,
+             0,
+             2420,
+             240
+            ]
+           ],
+           "dL": 15,
+           "max_L": 60
+          }
+         },
+         {
+          "fix": "shadow_near",
+          "opts": {
+           "boxes": [
+            [
+             1420,
+             0,
+             2420,
+             260
+            ]
+           ],
+           "r": 8
+          }
+         },
+         {
+          "fix": "shadow_near",
+          "opts": {
+           "boxes": [
+            [
+             1765,
+             900,
+             1810,
+             1530
+            ]
+           ],
+           "r": 3
+          }
+         },
+         {
+          "fix": "copy_from",
+          "opts": {
+           "step": "d-curtain",
+           "boxes": [
+            [
+             1420,
+             0,
+             2420,
+             240
+            ]
+           ],
+           "minus": [
+            [
+             1440,
+             128,
+             1772,
+             240
+            ]
+           ]
+          }
+         },
+         {
+          "fix": "lab_shift",
+          "opts": {
+           "db": 3.5,
+           "box": [
+            1420,
+            128,
+            1800,
+            1530
+           ],
+           "why": "room vs still b*: default +4.0, v-curtain-3 +0.0 (median, alpha 255); shifted to the default shift"
+          }
+         }
+        ],
+        "refit": null,
+        "true_black": true,
+        "finish": {
+         "sharp": [
+          {
+           "before": 0.738,
+           "after": 0.934,
+           "how": "alpha ramp x1.4, edge unsharp 0.5 (r 1.4, 0-5 px band)"
+          }
+         ],
+         "grain": [
+          {
+           "before": 2.91,
+           "after": 0.974,
+           "how": "a flat-interior gaussian sigma 0.7"
+          }
+         ]
+        },
+        "eye": null,
+        "atlas": "pack the 928x1462 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 1457,23"
+       }
+      ]
+     },
+     "candle": {
+      "default": {
+       "step": "d-small-r",
+       "product": "candle-cj-matte-footed-ceramic-cup-12",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/bath/B1/d-small-r/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/bath/B1/d-small-r/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-B1-d-small-r",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B1-d-small-r.json",
+       "refs": [
+        "R-japandi-bath-studio-still-candle-1",
+        "assets/renders/wheel-studio/warm-modern/bath/reed-diffuser/reed-diffuser-cj-travertine-look-bamboo-lid-milktea.png",
+        "assets/renders/wheel-studio/warm-modern/bath/toilet-paper-stand/toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with.png",
+        "R-nordic-bath-studio-still-toilet-brush-1",
+        "R-nordic-bath-studio-still-bath-mat-1"
+       ],
+       "bbox_px": [
+        506,
+        732,
+        627,
+        833
+       ],
+       "alpha_px": 9993,
+       "shadow_px": 1372,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 4.63,
+        "fails": [
+         "SHARP 0.84 (softer)",
+         "CONTACT -0.8 L* (indicative)",
+         "BLACK -19.2"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.84,
+        "grain_ratio": 1.15,
+        "black": {
+         "p05_L": 11.78,
+         "plate_p05_L": 30.94,
+         "below_by": 19.17
+        },
+        "light": {
+         "span_L": 7.41,
+         "angle_deg": 12.9
+        },
+        "contact": {
+         "dark_L": -0.79,
+         "band_px": 28,
+         "px_per_cm": 13.78
+        },
+        "lamp": null,
+        "frame_px": 9083,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 4,
+          "r": 16,
+          "below": 0.75,
+          "soften": 3
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": true,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.49,
+          "after": 0.851,
+          "how": "alpha ramp x2.0, edge unsharp 2.4 (r 1.4, 0-5 px band)"
+         },
+         {
+          "before": 0.851,
+          "after": 0.851,
+          "how": "none"
+         }
+        ],
+        "grain": [
+         {
+          "before": 1.817,
+          "after": 1.15,
+          "how": "a flat-interior gaussian sigma 0.7"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 122x102 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 506,732"
+      },
+      "options": []
+     },
+     "reed-diffuser": {
+      "default": {
+       "step": "d-diffuser",
+       "product": "reed-diffuser-cj-travertine-look-bamboo-lid-milktea",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/bath/B1/d-diffuser/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/bath/B1/d-diffuser/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-B1-d-small-r (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B1-d-small-r.json",
+       "refs": [
+        "R-japandi-bath-studio-still-candle-1",
+        "assets/renders/wheel-studio/warm-modern/bath/reed-diffuser/reed-diffuser-cj-travertine-look-bamboo-lid-milktea.png",
+        "assets/renders/wheel-studio/warm-modern/bath/toilet-paper-stand/toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with.png",
+        "R-nordic-bath-studio-still-toilet-brush-1",
+        "R-nordic-bath-studio-still-bath-mat-1"
+       ],
+       "bbox_px": [
+        827,
+        578,
+        922,
+        828
+       ],
+       "alpha_px": 16707,
+       "shadow_px": 420,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 1.2,
+        "fails": [
+         "LIGHT 60 deg (indicative)",
+         "CONTACT 0.1 L* (indicative)"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.966,
+        "grain_ratio": 1.053,
+        "black": {
+         "p05_L": 43.55,
+         "plate_p05_L": 30.94,
+         "below_by": 0.0
+        },
+        "light": {
+         "span_L": 24.81,
+         "angle_deg": 60.5
+        },
+        "contact": {
+         "dark_L": 0.12,
+         "band_px": 8,
+         "px_per_cm": 3.76
+        },
+        "lamp": null,
+        "frame_px": 13825,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 4,
+          "r": 16,
+          "below": 0.75,
+          "soften": 3,
+          "union_cut_boxes": [
+           [
+            800,
+            575,
+            925,
+            716
+           ]
+          ]
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 1.441,
+          "after": 1.033,
+          "how": "premultiplied blur sigma 0.71"
+         }
+        ],
+        "grain": [
+         {
+          "before": 1.456,
+          "after": 1.053,
+          "how": "a flat-interior gaussian sigma 0.7"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 96x251 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 827,578"
+      },
+      "options": []
+     },
+     "toilet-paper-stand": {
+      "default": {
+       "step": "d-stand",
+       "product": "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/bath/B1/d-stand/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/bath/B1/d-stand/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-B1-d-small-r (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B1-d-small-r.json",
+       "refs": [
+        "R-japandi-bath-studio-still-candle-1",
+        "assets/renders/wheel-studio/warm-modern/bath/reed-diffuser/reed-diffuser-cj-travertine-look-bamboo-lid-milktea.png",
+        "assets/renders/wheel-studio/warm-modern/bath/toilet-paper-stand/toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with.png",
+        "R-nordic-bath-studio-still-toilet-brush-1",
+        "R-nordic-bath-studio-still-bath-mat-1"
+       ],
+       "bbox_px": [
+        1124,
+        930,
+        1303,
+        1398
+       ],
+       "alpha_px": 25124,
+       "shadow_px": 35356,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 4.63,
+        "fails": [
+         "LIGHT 34 deg (indicative)",
+         "BLACK -22.3"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.916,
+        "grain_ratio": 1.066,
+        "black": {
+         "p05_L": 8.64,
+         "plate_p05_L": 30.94,
+         "below_by": 22.31
+        },
+        "light": {
+         "span_L": 6.66,
+         "angle_deg": 33.6
+        },
+        "contact": {
+         "dark_L": 10.72,
+         "band_px": 16,
+         "px_per_cm": 7.82
+        },
+        "lamp": null,
+        "frame_px": 21319,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x1_detail": {
+         "worst": {
+          "photo": "f0b0910b8fe9e4d1.jpg",
+          "inliers": 3,
+          "ncc_hf": null
+         },
+         "photos": 6
+        },
+        "x3": "no copy",
+        "x3_detail": {
+         "worst": {
+          "photo": "1c56ae36cf2d5d1b.jpg",
+          "inliers": 2,
+          "ncc_hf": null
+         },
+         "photos": 6
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "shadow_near",
+         "opts": {
+          "boxes": [
+           [
+            1100,
+            900,
+            1320,
+            1335
+           ]
+          ],
+          "r": 3
+         }
+        },
+        {
+         "fix": "shadow_blur",
+         "opts": {
+          "sigma": 4
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": true,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.439,
+          "after": 0.925,
+          "how": "alpha ramp x2.0, edge unsharp 1.6 (r 1.4, 0-5 px band)"
+         }
+        ],
+        "grain": [
+         {
+          "before": 2.508,
+          "after": 1.066,
+          "how": "a flat-interior gaussian sigma 0.7"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 180x469 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 1124,930"
+      },
+      "options": []
+     },
+     "toilet-brush": {
+      "default": {
+       "step": "d-brush",
+       "product": "toilet-brush-aliexpress-matte-black-steel-cylinder-245996",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/bath/B1/d-brush/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/bath/B1/d-brush/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-B1-d-small-r (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B1-d-small-r.json",
+       "refs": [
+        "R-japandi-bath-studio-still-candle-1",
+        "assets/renders/wheel-studio/warm-modern/bath/reed-diffuser/reed-diffuser-cj-travertine-look-bamboo-lid-milktea.png",
+        "assets/renders/wheel-studio/warm-modern/bath/toilet-paper-stand/toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with.png",
+        "R-nordic-bath-studio-still-toilet-brush-1",
+        "R-nordic-bath-studio-still-bath-mat-1"
+       ],
+       "bbox_px": [
+        1312,
+        1088,
+        1394,
+        1363
+       ],
+       "alpha_px": 15569,
+       "shadow_px": 16254,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 4.85,
+        "fails": [
+         "CONTACT 3.2 L* (indicative)",
+         "BLACK -22.8"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.96,
+        "grain_ratio": 1.129,
+        "black": {
+         "p05_L": 8.19,
+         "plate_p05_L": 30.94,
+         "below_by": 22.75
+        },
+        "light": {
+         "span_L": 4.83,
+         "angle_deg": 17.6
+        },
+        "contact": {
+         "dark_L": 3.23,
+         "band_px": 15,
+         "px_per_cm": 7.26
+        },
+        "lamp": null,
+        "frame_px": 14096,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x1_detail": {
+         "worst": {
+          "photo": "0bb5a1838a395b60.jpg",
+          "inliers": 0,
+          "ncc_hf": null
+         },
+         "photos": 4
+        },
+        "x3": "no copy",
+        "x3_detail": {
+         "worst": {
+          "photo": "0bb5a1838a395b60.jpg",
+          "inliers": 0,
+          "ncc_hf": null
+         },
+         "photos": 4
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "shadow_near",
+         "opts": {
+          "boxes": [
+           [
+            1300,
+            1060,
+            1430,
+            1335
+           ]
+          ],
+          "r": 3
+         }
+        },
+        {
+         "fix": "shadow_blur",
+         "opts": {
+          "sigma": 4
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": true,
+       "finish": {
+        "sharp": [
+         {
+          "before": 0.504,
+          "after": 0.957,
+          "how": "alpha ramp x2.0, edge unsharp 0.0 (r 1.4, 0-5 px band)"
+         }
+        ],
+        "grain": [
+         {
+          "before": 2.113,
+          "after": 1.129,
+          "how": "a flat-interior gaussian sigma 0.7"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 83x276 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 1312,1088"
+      },
+      "options": []
+     },
+     "bath-mat": {
+      "default": {
+       "step": "d-mat",
+       "product": "bath-mat-aliexpress-waffle-bath-mat-248198",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/bath/B1/d-mat/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/bath/B1/d-mat/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-B1-d-small-r (shared edit)",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B1-d-small-r.json",
+       "refs": [
+        "R-japandi-bath-studio-still-candle-1",
+        "assets/renders/wheel-studio/warm-modern/bath/reed-diffuser/reed-diffuser-cj-travertine-look-bamboo-lid-milktea.png",
+        "assets/renders/wheel-studio/warm-modern/bath/toilet-paper-stand/toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with.png",
+        "R-nordic-bath-studio-still-toilet-brush-1",
+        "R-nordic-bath-studio-still-bath-mat-1"
+       ],
+       "bbox_px": [
+        1136,
+        1379,
+        1702,
+        1525
+       ],
+       "alpha_px": 59551,
+       "shadow_px": 10946,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 0.0,
+        "fails": [],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 1.067,
+        "grain_ratio": 0.899,
+        "black": {
+         "p05_L": 43.39,
+         "plate_p05_L": 30.94,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "lamp": null,
+        "frame_px": 56671,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no photos",
+        "x1_detail": {
+         "worst": {},
+         "photos": 0
+        },
+        "x3": "no photos",
+        "x3_detail": {
+         "worst": {},
+         "photos": 0
+        }
+       },
+       "code_fixes": [],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "sharp": [
+         {
+          "before": 2.22,
+          "after": 1.073,
+          "how": "premultiplied blur sigma 1.10"
+         }
+        ],
+        "grain": [
+         {
+          "before": 0.879,
+          "after": 0.889,
+          "how": "grain field seed 1541, 0.15 (8-bit) x midtone weight"
+         }
+        ]
+       },
+       "eye": null,
+       "atlas": "pack the 567x147 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 1136,1379"
+      },
+      "options": []
+     }
+    },
+    "open": [
+     "v-curtain-2: the left end of the track (under the ring line, x 1440-1550) keeps the edit's lighter grey; the rest is copied from the default (copy_from)",
+     "v-curtain-2/3 b* corrected in code (+1.5/+3.5) to the default's room-vs-still shift (lab_shift, recorded)",
+     "reed-diffuser: the nordic by_style marks the travertine-look diffuser \"gap; owner point BIB-FB91 (b)\" while the selection keeps it as the default: the designer confirms",
+     "candle: our still is the japandi still of the same SKU (R-japandi-bath-studio-still-candle-1; the nordic still failed)",
+     "d-stand/d-brush shadow: the edit's halo on the wall removed above the base (shadow_near + blur); contact shadow only",
+     "BLACK below the plate on the candle, stand, brush and track: the G3 exception"
+    ],
+    "waiting": [
+     "wall-sconce (B1): no QA-passed still (vanity-sconces family; IP44 gap)",
+     "bin, ledge-planter, floor-planter, shower-stool, towel-ladder: empty slots in the selection",
+     "toilet-paper-stand, brush, mat, candle, diffuser options: none in the selection (single picks)"
+    ]
+   }
+  }
+ },
+ "spend": {
+  "fb130_usd": 1.7539,
+  "calls": 17,
+  "render_ledger": 69.6698,
+  "sweep_ledger": 6.0561,
+  "total": 75.7259,
+  "stop": 78.5,
+  "left": 2.7741
+ }
+}
