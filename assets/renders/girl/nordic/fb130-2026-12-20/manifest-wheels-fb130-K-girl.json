@@ -110,6 +110,32 @@
    "blend": "layer: straight alpha over; shadow: multiply, under the layer"
   },
   {
+   "slot": "desk-organizer",
+   "product": "pen-cup-cj-walnut-beech-square-pen-cup-8x11",
+   "step": "d-pencup",
+   "z": 70,
+   "shadow_z": 69,
+   "layer": "layers/K-girl/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r3.png",
+   "shadow": "shadows/K-girl/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r3.png",
+   "scratch": "qa3",
+   "atlas": {
+    "crop_px": [
+     2340,
+     745,
+     148,
+     198
+    ],
+    "offset": [
+     2340,
+     745
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "round": "r4 (round-3 cut)",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
    "slot": "toy-basket",
    "product": "toy-basket-cj-cotton-rope-white",
    "step": "d-basket",
@@ -474,7 +500,6 @@
    }
   },
   "kept_out": [
-   "d-pencup",
    "d-pillow",
    "d-toy"
   ],
@@ -505,6 +530,25 @@
     "v-blind-2"
    ],
    "files": "new paths only: <kind>/<frame>/<slot>/<product>-r2.png; scratch twin <step>/qa2/"
+  },
+  "round4": {
+   "date": "2026-12-20",
+   "qa": "status/qa/fb130-wheels-qa.json round3.publishable_now",
+   "status": "QA-passed (status/qa/fb130-wheels-qa.json round3.publishable_now); HD_PUBLIC=0 only (rule 7)",
+   "tool": "scripts/render/fb130_r4/publish132.py",
+   "repocheck": "scripts/render/fb130_r4/repocheck132.py",
+   "published": {
+    "default_rows": [
+     "d-pencup"
+    ],
+    "whole_wheels": {}
+   },
+   "added_rows": [
+    "d-pencup"
+   ],
+   "added_sets": [],
+   "added_lights": [],
+   "files": "new paths only: <kind>/<frame>/<slot>/<product>-r3.png; scratch twin <step>/qa3/"
   }
  },
  "roman-blind": {

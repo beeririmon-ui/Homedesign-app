@@ -10761,5 +10761,72 @@
     "stop": 78.5
    }
   }
+ },
+ "round4": {
+  "meta": {
+   "date": "2026-12-20",
+   "brief": "FB130 nordic rooms round 4 (manager): A publish the QA round-3 list at HD_PUBLIC=0 (new -r3 paths, rows/sets/light rows added to the review manifests); B $0 code fixes (K-girl d-pillow, d-toy, v-bedding-2-r3, d-bedding-r3 (R3-K1), W0 d-sconce + light), each awaiting re-QA; no paid calls",
+   "qa": "status/qa/fb130-wheels-qa.json round3 (binding)",
+   "qa3_copies": "$HD_SCRATCH/fb130/<room>/<frame>/<step>/qa3/ (every file of every step of B2, B1, K-boy, K-girl, W0, C0: 58 steps, saved at the start of round 4 before any fix; all older than the QA round-3 commit e60c5294) + cfg.qa3.json, gates.qa3.json per frame",
+   "tools": "scripts/render/fb130_r4/",
+   "not_touched": [
+    "FB128 files",
+    "approvals, binding docs, data/",
+    "the published rows and files of rounds 1-3"
+   ]
+  },
+  "publish": {
+   "tool": "scripts/render/fb130_r4/publish132.py",
+   "status": "HD_PUBLIC=0 only (rule 7)",
+   "how": "rows, sets and light rows ADDED to the existing review manifests (existing rows and files unchanged); new files only, <kind>/<frame>/<slot>/<product>-r3.png, copied from <step>/qa3/ (= the round-3 state QA passed; every qa3 copy older than e60c5294 and sha-identical to the current scratch file); each new row/set/light has scratch=qa3; the manifest asset rows in assets/manifest.json updated",
+   "whole_wheels": {
+    "B1": {
+     "shower-curtain": [
+      "d-curtain (published row, qa1)",
+      "v-curtain-2",
+      "v-curtain-3"
+     ]
+    },
+    "W0": {
+     "curtains": [
+      "d-curtains (published row, qa1)",
+      "v-curtains-2",
+      "v-curtains-3"
+     ]
+    }
+   },
+   "default_rows": {
+    "K-girl": [
+     "d-pencup"
+    ],
+    "W0": [
+     "d-lamp (layer, shadow, light row light/W0/desk-lamp/...-r3.png)"
+    ]
+   },
+   "asset_rows": 13,
+   "repocheck_before": "repocheck130 B2 B1 K-boy K-girl W0 C0: 0 px outside the union, all identical to the QA-seen scratch",
+   "repocheck_after": "scripts/render/fb130_r4/repocheck132.py (repocheck130 + a light row names its scratch twin) B2 B1 K-boy K-girl W0 C0: 0 px outside the union in every combination (B2 6, B1 3, K-boy 4, K-girl 4, W0 3, C0 1); every published file identical to its QA-seen scratch copy (qa1, qa2 or qa3)",
+   "kept_out": {
+    "B1": [
+     "d-small-r"
+    ],
+    "K-girl": [
+     "d-pillow",
+     "d-toy"
+    ],
+    "W0": [
+     "d-sconce",
+     "d-magazine",
+     "d-tray"
+    ],
+    "B2": [
+     "d-cup-r",
+     "d-vase-r",
+     "v-smalls-r",
+     "v-vase-2 (listed / waiting)"
+    ]
+   },
+   "atlas": "as rounds 2-3: review manifests only, 0 share-build files"
+  }
  }
 }

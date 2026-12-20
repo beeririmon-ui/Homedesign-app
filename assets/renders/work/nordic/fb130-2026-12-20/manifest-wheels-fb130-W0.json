@@ -36,6 +36,32 @@
    "blend": "layer: straight alpha over; shadow: multiply, under the layer"
   },
   {
+   "slot": "desk-lamp",
+   "product": "desk-lamp-aliexpress-solid-wood-table-lamp-045552",
+   "step": "d-lamp",
+   "z": 40,
+   "shadow_z": 39,
+   "layer": "layers/W0/desk-lamp/desk-lamp-aliexpress-solid-wood-table-lamp-045552-r3.png",
+   "shadow": "shadows/W0/desk-lamp/desk-lamp-aliexpress-solid-wood-table-lamp-045552-r3.png",
+   "scratch": "qa3",
+   "atlas": {
+    "crop_px": [
+     897,
+     572,
+     227,
+     353
+    ],
+    "offset": [
+     897,
+     572
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "round": "r4 (round-3 cut)",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
    "slot": "desk-organizer",
    "product": "desk-organizer-cj-cave-stone-pen-cup-8x11",
    "step": "d-pencup",
@@ -108,7 +134,151 @@
    "blend": "layer: straight alpha over; shadow: multiply, under the layer"
   }
  ],
- "wheels": {},
+ "wheels": {
+  "curtains": {
+   "slot": "curtains",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "order": [
+    "curtains-aliexpress-linen-blend-s-fold-180502",
+    "curtains-cj-japanese-linen-half-shade",
+    "curtains-aliexpress-cotton-linen-curtain-look-902882"
+   ],
+   "sets": {
+    "curtains-aliexpress-linen-blend-s-fold-180502": {
+     "step": "d-curtains",
+     "slot": "curtains",
+     "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+     "card": "data/products/curtains/curtains-aliexpress-linen-blend-s-fold-180502.json",
+     "layer": "layers/W0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "shadow": "shadows/W0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "default": true,
+     "source": "the frame's default row of this manifest (published earlier)",
+     "light": null,
+     "atlas": {
+      "crop_px": [
+       434,
+       0,
+       219,
+       1411
+      ],
+      "offset": [
+       434,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "low: bitten right edge at the upper folds (x2)"
+     }
+    },
+    "curtains-cj-japanese-linen-half-shade": {
+     "step": "v-curtains-2",
+     "slot": "curtains",
+     "product": "curtains-cj-japanese-linen-half-shade",
+     "card": "data/products/curtains/curtains-cj-japanese-linen-half-shade.json",
+     "layer": "layers/W0/curtains/curtains-cj-japanese-linen-half-shade-r3.png",
+     "shadow": "shadows/W0/curtains/curtains-cj-japanese-linen-half-shade-r3.png",
+     "scratch": "qa3",
+     "studio": "R-nordic-master-studio-still-curtains-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-W0-v-curtains-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code; $0 fixes (fb130_r2/fix130.py, fb130_r3/fix131.py)",
+     "alpha_px": 194337,
+     "shadow_px": 55981,
+     "bbox_px": [
+      467,
+      0,
+      638,
+      1382
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.02,
+      "grain_ratio": 0.952
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "x1-x2: the hard shadow band below the sill is gone. Colour 50.6/4/21 against the target 51/~/21 (our still curtains-2 at 69/4/16 x the default's room shift), on target; it reads warm flax-khaki in the room. Low (FB130-L6): a flat floor-tone box with a hard right edge behind the rear fold at the hem (about x 560-605, y 1340-1372), the same as in the published d-curtains default (a common geometry; in the round-1 pass of the default)"
+     },
+     "atlas": {
+      "crop_px": [
+       444,
+       0,
+       229,
+       1411
+      ],
+      "offset": [
+       444,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    },
+    "curtains-aliexpress-cotton-linen-curtain-look-902882": {
+     "step": "v-curtains-3",
+     "slot": "curtains",
+     "product": "curtains-aliexpress-cotton-linen-curtain-look-902882",
+     "card": "data/products/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.json",
+     "layer": "layers/W0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882-r3.png",
+     "shadow": "shadows/W0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882-r3.png",
+     "scratch": "qa3",
+     "studio": "R-nordic-master-studio-still-curtains-3",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-W0-v-curtains-3.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code; $0 fixes (fb130_r2/fix130.py, fb130_r3/fix131.py)",
+     "alpha_px": 196744,
+     "shadow_px": 44573,
+     "bbox_px": [
+      463,
+      0,
+      638,
+      1383
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.036,
+      "grain_ratio": 0.984
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "x1-x2: the C-shaped smudge on the left wall is gone. Colour 60.8/3/16 against the target 61/~/16. Low (FB130-L6): the same floor-tone box behind the rear fold as v-curtains-2 and the default, and a thin light sliver on the left edge at the floor (x2)"
+     },
+     "atlas": {
+      "crop_px": [
+       444,
+       0,
+       227,
+       1411
+      ],
+      "offset": [
+       444,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   },
+   "round": "r4"
+  }
+ },
  "wheels_fb130": {
   "date": "2026-12-20",
   "brief": "status/fb130-wheels.json (round2)",
@@ -126,14 +296,200 @@
    "whole_wheels": {}
   },
   "kept_out": [
-   "d-lamp",
    "d-magazine",
    "d-sconce",
-   "d-tray",
-   "v-curtains-2",
-   "v-curtains-3"
+   "d-tray"
   ],
   "atlas": "review manifest only: the share build is at 496/500 files; the atlas pages are the site build's (make-tour-room.ts, frontend-dev) and this frame has none yet; each row/set carries its atlas crop and offset; 0 share-build files added",
-  "notes": []
+  "notes": [],
+  "round4": {
+   "date": "2026-12-20",
+   "qa": "status/qa/fb130-wheels-qa.json round3.publishable_now",
+   "status": "QA-passed (status/qa/fb130-wheels-qa.json round3.publishable_now); HD_PUBLIC=0 only (rule 7)",
+   "tool": "scripts/render/fb130_r4/publish132.py",
+   "repocheck": "scripts/render/fb130_r4/repocheck132.py",
+   "published": {
+    "default_rows": [
+     "d-lamp"
+    ],
+    "whole_wheels": {
+     "curtains": [
+      "d-curtains",
+      "v-curtains-2",
+      "v-curtains-3"
+     ]
+    }
+   },
+   "added_rows": [
+    "d-lamp"
+   ],
+   "added_sets": [
+    "v-curtains-2",
+    "v-curtains-3"
+   ],
+   "added_lights": [
+    "d-lamp"
+   ],
+   "files": "new paths only: <kind>/<frame>/<slot>/<product>-r3.png; scratch twin <step>/qa3/"
+  }
+ },
+ "light": [
+  {
+   "product": "desk-lamp-aliexpress-solid-wood-table-lamp-045552",
+   "slot": "desk-lamp",
+   "step": "d-lamp",
+   "file": "light/W0/desk-lamp/desk-lamp-aliexpress-solid-wood-table-lamp-045552-r3.png",
+   "z": 900,
+   "blend": "screen",
+   "px": 440253,
+   "scratch": "qa3",
+   "round": "r4",
+   "note": "screen x (1 - every alpha of the stack); the lamp is lit in code"
+  }
+ ],
+ "curtains": {
+  "wheel": {
+   "slot": "curtains",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "order": [
+    "curtains-aliexpress-linen-blend-s-fold-180502",
+    "curtains-cj-japanese-linen-half-shade",
+    "curtains-aliexpress-cotton-linen-curtain-look-902882"
+   ],
+   "sets": {
+    "curtains-aliexpress-linen-blend-s-fold-180502": {
+     "step": "d-curtains",
+     "slot": "curtains",
+     "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+     "card": "data/products/curtains/curtains-aliexpress-linen-blend-s-fold-180502.json",
+     "layer": "layers/W0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "shadow": "shadows/W0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "default": true,
+     "source": "the frame's default row of this manifest (published earlier)",
+     "light": null,
+     "atlas": {
+      "crop_px": [
+       434,
+       0,
+       219,
+       1411
+      ],
+      "offset": [
+       434,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "low: bitten right edge at the upper folds (x2)"
+     }
+    },
+    "curtains-cj-japanese-linen-half-shade": {
+     "step": "v-curtains-2",
+     "slot": "curtains",
+     "product": "curtains-cj-japanese-linen-half-shade",
+     "card": "data/products/curtains/curtains-cj-japanese-linen-half-shade.json",
+     "layer": "layers/W0/curtains/curtains-cj-japanese-linen-half-shade-r3.png",
+     "shadow": "shadows/W0/curtains/curtains-cj-japanese-linen-half-shade-r3.png",
+     "scratch": "qa3",
+     "studio": "R-nordic-master-studio-still-curtains-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-W0-v-curtains-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code; $0 fixes (fb130_r2/fix130.py, fb130_r3/fix131.py)",
+     "alpha_px": 194337,
+     "shadow_px": 55981,
+     "bbox_px": [
+      467,
+      0,
+      638,
+      1382
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.02,
+      "grain_ratio": 0.952
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "x1-x2: the hard shadow band below the sill is gone. Colour 50.6/4/21 against the target 51/~/21 (our still curtains-2 at 69/4/16 x the default's room shift), on target; it reads warm flax-khaki in the room. Low (FB130-L6): a flat floor-tone box with a hard right edge behind the rear fold at the hem (about x 560-605, y 1340-1372), the same as in the published d-curtains default (a common geometry; in the round-1 pass of the default)"
+     },
+     "atlas": {
+      "crop_px": [
+       444,
+       0,
+       229,
+       1411
+      ],
+      "offset": [
+       444,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    },
+    "curtains-aliexpress-cotton-linen-curtain-look-902882": {
+     "step": "v-curtains-3",
+     "slot": "curtains",
+     "product": "curtains-aliexpress-cotton-linen-curtain-look-902882",
+     "card": "data/products/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.json",
+     "layer": "layers/W0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882-r3.png",
+     "shadow": "shadows/W0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882-r3.png",
+     "scratch": "qa3",
+     "studio": "R-nordic-master-studio-still-curtains-3",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-W0-v-curtains-3.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code; $0 fixes (fb130_r2/fix130.py, fb130_r3/fix131.py)",
+     "alpha_px": 196744,
+     "shadow_px": 44573,
+     "bbox_px": [
+      463,
+      0,
+      638,
+      1383
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.036,
+      "grain_ratio": 0.984
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "x1-x2: the C-shaped smudge on the left wall is gone. Colour 60.8/3/16 against the target 61/~/16. Low (FB130-L6): the same floor-tone box behind the rear fold as v-curtains-2 and the default, and a thin light sliver on the left edge at the floor (x2)"
+     },
+     "atlas": {
+      "crop_px": [
+       444,
+       0,
+       227,
+       1411
+      ],
+      "offset": [
+       444,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   },
+   "round": "r4"
+  }
  }
 }
