@@ -1,0 +1,442 @@
+{
+ "id": "FB128-MB0-v-pillowcases-2r",
+ "step": "v-pillowcases-2r",
+ "frame": "MB0",
+ "room": "master",
+ "style": "nordic",
+ "kind": "option",
+ "slot": "pillowcases",
+ "product": "pillowcases-cj-linen-pair-coconut-button",
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "crop_px": [
+  640,
+  560,
+  2080,
+  1370
+ ],
+ "image1": "$HD_SCRATCH/fb128/MB0/v-pillowcases-2r/crop.png",
+ "image1_sha256": "cae0a98eda82105a6fc0c71cb1c419a38f2cd919237548cb2f4ec0ccde7ef6c5",
+ "refs": [
+  {
+   "path": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-pillowcases-2.webp",
+   "src": "fb122-post-fade-2026-12-19",
+   "card_id": "pillowcases-cj-linen-pair-coconut-button",
+   "sha256": "90bdda149868a285e31ab230fe25781a624ffb3e6b3d451ecf190a7976a41c01"
+  }
+ ],
+ "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, replace ONLY the two bed pillows' pillowcases with the pillowcases from image 2: natural flax linen pillowcases (about #CBBBA6, a soft grey-beige, a little greyer than the current ones), each closed on one short end with three round coconut-shell buttons (small, mid brown, evenly spaced), exactly the colour, slub weave, washed creases and buttons of image 2. Keep the two pillows exactly where they are and exactly their size and shape: each pillow is 74 cm wide on the 180 cm headboard, the pair side by side with the same small gap between them, the same height and the same soft, continuous lower edge resting on the folded-back sheet. Do not make them larger, taller or wider. The buttons sit on the outer short end of each pillow, facing the camera. The duvet, the folded-back sheet, the headboard, its two panels and its top rail, the nightstands and the throw stay exactly as they are; no cushion is added. The room is lit by low winter sun from the window on the left: soft-sharp sun stripes with the window's mullion shadows fall across the bed from the left; soft contact shadows; no hard black shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the wainscot, the window, the floor, the bed frame and headboard, the nightstands, the daylight and its sun patches, and the exposure. No text, no logo, no extra objects.",
+ "usd": 0.1026,
+ "ledger": "status/render-ledger.json",
+ "register": {
+  "method": "sift-affine",
+  "inliers": 463,
+  "median_residual_px": 0.458,
+  "unchanged_share": 0.7756,
+  "affine": [
+   [
+    0.99995,
+    6e-05,
+    0.01267
+   ],
+   [
+    0.00011,
+    0.992,
+    3.18453
+   ]
+  ]
+ },
+ "retake_of": "v-pillowcases-2 (R7-3 FAIL: cut over the old pillows); one retake per id",
+ "image1_base": "all defaults with the cushion slot off (scripts/render/fb128_r8/edit8.py): the published d-pillowcases-r pair at the card size, replaced in full",
+ "cut": {
+  "alpha_px": 130381,
+  "alpha_255_px": 116555,
+  "shadow_px": 23100,
+  "bbox_px": [
+   906,
+   748,
+   1815,
+   924
+  ],
+  "shadow_min": 0.936,
+  "opts": {
+   "t_hi": 9.0,
+   "t_lo": 4,
+   "close": 25,
+   "open": 3,
+   "min_area": 400,
+   "feather": 1.2,
+   "influence": 60,
+   "shadow_floor": 0.35,
+   "keep_largest": 0,
+   "shade_ab": 0
+  },
+  "recon_vs_edit_pct_gt8_in_zone": 3.64,
+  "upper_mask": "none for this step (image 1 has no cushion), so the contact shade runs on under the cushion box"
+ },
+ "grab": {
+  "step": "v-pillowcases-2r",
+  "tool": "scripts/render/fb128_r7/pillow7.py grab via fb128_r8/edit8.py (polygons for this edit, no dot boxes)",
+  "params": {
+   "bolster_top": 884,
+   "probe": [
+    860,
+    884
+   ],
+   "y_lo": 899,
+   "y_hi": 922,
+   "lift": 1,
+   "shadow_px": 14,
+   "x_range": [
+    860,
+    1860
+   ],
+   "dE_col": 0.5,
+   "med": 31,
+   "pillow_cols": [
+    [
+     972,
+     1336
+    ],
+    [
+     1368,
+     1758
+    ]
+   ],
+   "polys": [
+    [
+     [
+      985,
+      762
+     ],
+     [
+      1100,
+      758
+     ],
+     [
+      1250,
+      760
+     ],
+     [
+      1328,
+      764
+     ],
+     [
+      1334,
+      800
+     ],
+     [
+      1333,
+      860
+     ],
+     [
+      1336,
+      903
+     ],
+     [
+      1200,
+      906
+     ],
+     [
+      1050,
+      906
+     ],
+     [
+      972,
+      904
+     ],
+     [
+      972,
+      860
+     ],
+     [
+      976,
+      800
+     ],
+     [
+      982,
+      770
+     ]
+    ],
+    [
+     [
+      1374,
+      766
+     ],
+     [
+      1500,
+      760
+     ],
+     [
+      1650,
+      758
+     ],
+     [
+      1726,
+      761
+     ],
+     [
+      1732,
+      790
+     ],
+     [
+      1745,
+      850
+     ],
+     [
+      1758,
+      904
+     ],
+     [
+      1600,
+      907
+     ],
+     [
+      1450,
+      907
+     ],
+     [
+      1372,
+      905
+     ],
+     [
+      1368,
+      860
+     ],
+     [
+      1370,
+      800
+     ]
+    ]
+   ],
+   "influence": 40,
+   "feather": 1.0,
+   "line_fade": 16,
+   "fade_from": 0.35,
+   "dot_boxes": []
+  },
+  "alpha_px": 101091,
+  "shadow_px": 120664,
+  "bbox_px": [
+   968,
+   760,
+   1755,
+   907
+  ],
+  "pillows_840_880": [
+   [
+    977,
+    1325,
+    349
+   ],
+   [
+    1378,
+    1737,
+    360
+   ]
+  ],
+  "bottom_px": [
+   903.2,
+   902.6
+  ],
+  "dot_px": 0
+ },
+ "stretch": {
+  "step": "v-pillowcases-2r",
+  "tool": "scripts/render/fb128_r8/edit8.py stretch",
+  "drawn": {
+   "L": [
+    363,
+    968,
+    1330
+   ],
+   "R": [
+    381,
+    1373,
+    1753
+   ]
+  },
+  "target_px": {
+   "L": 395,
+   "R": 393
+  },
+  "scale_x": {
+   "L": 1.0882,
+   "R": 1.0315
+  },
+  "centre_x": {
+   "L": 1149.0,
+   "R": 1563.0
+  },
+  "new_gap": [
+   1346.0,
+   1367.0
+  ],
+  "seam_x": 1356.5,
+  "height": "unchanged (x only)",
+  "why": "card 74 cm per pillow = 399 px at 970 px / 180 cm; the edit drew 363 / 381 px; the default d-pillowcases-r is 395 / 393 px"
+ },
+ "finish": {
+  "step": "v-pillowcases-2r",
+  "refit": null,
+  "recolour_ab": {
+   "da": 0.0,
+   "db": 3.0,
+   "hue_from": 50.0,
+   "hue_to": 110.0,
+   "why": "our still R-nordic-master-studio-still-pillowcases-2 core b* 12; the edit gave b* 6-7 in the room (0.55 of the still) while the default keeps 0.8 of its still (b* 6-9 vs 9.5): +3 b* on the beige hues only"
+  },
+  "drop_dark": null,
+  "keep_hue": null,
+  "before": {
+   "sharp": 1.432,
+   "grain": 1.891,
+   "p05": 19.944,
+   "plate_p05": 26.587
+  },
+  "black_toe": {
+   "rule": "L* < 45.8 mapped to 25.8 + L*/45.8 x 20.0 (the plate p0.5 - 0.8)",
+   "px": 17100
+  },
+  "sharp": [
+   {
+    "before": 1.46,
+    "after": 0.993,
+    "how": "premultiplied blur sigma 1.25"
+   },
+   {
+    "before": 1.013,
+    "after": 1.013,
+    "how": "none"
+   }
+  ],
+  "grain": [
+   {
+    "before": 0.292,
+    "after": 0.908,
+    "how": "grain field seed 1541, 2.00 (8-bit) x midtone weight"
+   }
+  ],
+  "shadow_fix": {
+   "rows": 5,
+   "far_px": 19.9,
+   "how": "darkening capped at 0.14 beyond the far distance, 0.44 outside the product (fixes.py shadow_cap)"
+  },
+  "core_mean_dE76": 0.81,
+  "alpha_px_before": 107380,
+  "alpha_px_after": 112356,
+  "after": {
+   "sharp": 1.11,
+   "grain": 0.903,
+   "p05": 34.705
+  }
+ },
+ "gates": {
+  "rnd2_changed_outside": 0,
+  "pasted": {
+   "score": 0.0,
+   "fails": [],
+   "edge_rows_x1": 0,
+   "shadow_rows_x1": 0,
+   "sharp_ratio": 1.104,
+   "grain_ratio": 0.908,
+   "black": {
+    "p05_L": 34.7,
+    "plate_p05_L": 26.58,
+    "below_by": 0.0
+   },
+   "light": null,
+   "contact": null,
+   "lamp": null,
+   "frame_px": 104863,
+   "note": null
+  },
+  "pasted_default": {
+   "score": 0.0,
+   "fails": [],
+   "edge_rows_x1": 0,
+   "shadow_rows_x1": 0,
+   "sharp_ratio": 0.996,
+   "grain_ratio": 0.807,
+   "black": {
+    "p05_L": 38.96,
+    "plate_p05_L": 26.6,
+    "below_by": 0.0
+   },
+   "light": null,
+   "contact": null,
+   "lamp": null,
+   "frame_px": 99880,
+   "note": null
+  },
+  "pixcheck": {
+   "x1": "no copy",
+   "x3": "no copy"
+  },
+  "alpha_px": 130381,
+  "shadow_px": 23100,
+  "bbox_px": [
+   906,
+   748,
+   1815,
+   924
+  ]
+ },
+ "size": {
+  "tool": "scripts/render/fb128_r8/size8.py",
+  "left_px": 394,
+  "right_px": 393,
+  "card_px_970": 398.9,
+  "card_px_978": 402.1,
+  "ratio_970": [
+   0.988,
+   0.986
+  ],
+  "ratio_978": [
+   0.98,
+   0.977
+  ],
+  "drawn_before_stretch": [
+   363,
+   381
+  ]
+ },
+ "colour": {
+  "still_core_lab": [
+   77.3,
+   2,
+   12
+  ],
+  "room_core_lab_left_sun": [
+   83.9,
+   1,
+   9
+  ],
+  "room_core_lab_right_shade": [
+   57.6,
+   1,
+   10
+  ],
+  "default_room_lab": [
+   [
+    91.8,
+    1,
+    6
+   ],
+   [
+    68.6,
+    2,
+    9
+   ]
+  ],
+  "recolour_ab": "+3 b* on hues 50-110 deg (wheel_fb128_finish recolour_ab)"
+ },
+ "rnd2_54": {
+  "tool": "scripts/render/fb128_r8/rnd2_8.py",
+  "set_A": "published files: 54 combos 0 px outside the bed-textile union",
+  "set_B": "round-8 fixes d-pillowcases-r/r8 + v-bedding-4/r8: 54 combos 0 px"
+ },
+ "dash_test": "rows 898-929 lighter than the no-pillow stack by > 8 L*: d-bedding 0, v-bedding-3 0, v-bedding-4 17 px (the left pillow's own sunlit corner, x 958-963, alpha 229-255): no sheet band",
+ "ledger_state": "generated"
+}

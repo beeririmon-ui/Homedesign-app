@@ -10233,7 +10233,7 @@
    "repocheck": "scripts/render/fb128_r4/repocheck4.py MB0 MB1 H0 after A, before the commit: MB0 27 combos 0 px (6 rows), MB1 36 combos 0 px, H0 4 combos 0 px; every published file sha256-identical to scratch",
    "HD_PUBLIC": 0
   },
-  "status": "A published (HD_PUBLIC=0); B R7-2 and R7-1 fixed in scratch (<step>/r8/), await re-QA",
+  "status": "A published (HD_PUBLIC=0); B R7-2 and R7-1 fixed in scratch (<step>/r8/); C v-pillowcases-2r made and gated in scratch; all three await re-QA",
   "code_fixes_B": {
    "tool": "scripts/render/fb128_r8/post8.py (r72, r71); files QA saw copied to <step>/qa7/ first; fixed files at <step>/r8/ (new scratch path); the published files and their scratch twins untouched (repocheck4 stays valid)",
    "R7_2_MB0_v_bedding_4": {
@@ -10267,6 +10267,89 @@
    },
    "harness": "scripts/render/fb128_r8/harness8.py A|B: a gate copy of the MB0 dir ($HD_SCRATCH/fb128r8/<A|B>/MB0, hard links; B = the two r8 fixes) so the real gates.json stays as QA saw it; logs $SCRATCH/qa8/stack-r8-A.log, stack-r8-B.log: every step RND2 0, 27 stack combos 0",
    "pasted_one": "scripts/render/fb128_r8/pt8.py (the pasted test for one step with files swapped in)"
+  },
+  "retake_C": {
+   "MB0 v-pillowcases-2r": {
+    "ledger": "FB128-MB0-v-pillowcases-2r",
+    "usd": 0.1026,
+    "model": "nano-banana-2 (gemini-3.1-flash-image) 2K i2i 16:9",
+    "state": "generated",
+    "ref": "R-nordic-master-studio-still-pillowcases-2 (our QA-passed still, fb122-post-fade-2026-12-19; no SKU photo)",
+    "image1": "crop 640-2080 x 560-1370 of all defaults with the cushion slot off (scripts/render/fb128_r8/edit8.py): the published d-pillowcases-r pair at the card size, replaced in full, so the option is whole behind the cushion",
+    "register": "sift-affine 463 inliers, median 0.458 px, unchanged 0.776",
+    "cut": "wheel_fb128 cut (zone 890-1825 x 735-935, no upper mask: image 1 has no cushion), then fb128_r7/pillow7.py grab with polygons for this edit: the pillows only, cut at the contact crease (bottom 903 / 903 px); no sheet band, no flat tops; the edit's gap and sheet stay the stack's own",
+    "first_cut_dropped": "with the upper (cushion) mask the contact shade stopped at the cushion box: a step on the sheet with the cushion off; re-cut ($0)",
+    "size": {
+     "drawn": [
+      363,
+      381
+     ],
+     "card_px": "74 cm = 399 px (970 px / 180 cm) or 402 px (QA 978 px)",
+     "code_stretch": "NEW KIND OF CODE FIX, for QA to accept or reject: wheel_fb128_finish.refit only shrinks, so fb128_r8/edit8.py stretch scales each pillow in x only about its centre to the default widths (L x1.088, R x1.032); height unchanged; buttons widen < 1 px",
+     "after": [
+      394,
+      393
+     ],
+     "ratio_970": [
+      0.988,
+      0.986
+     ],
+     "ratio_978": [
+      0.98,
+      0.977
+     ],
+     "span": [
+      953,
+      1761
+     ],
+     "gap": [
+      1346,
+      1367
+     ]
+    },
+    "colour": {
+     "still": "core L 77 a 2 b 12",
+     "room": "L 84 / 58 (sun / shade) a 1 b 9 / 10 after recolour_ab +3 b* (hues 50-110): the default keeps about 0.8 of its still b* (b 6-9 vs 9.5), the edit gave 0.55 (b 6-7)",
+     "vs_default": "a little greyer and darker than d-pillowcases-r, as the Rain Dew Hemp SKU"
+    },
+    "finish": "wheel_fb128_finish: sharp 1.43 -> 1.11, grain 1.89 -> 0.90 (band_sharp 0.88-0.96 not reached; inside the 0.85-1.15 gate)",
+    "gates": {
+     "rnd2": 0,
+     "pasted": "score 0.0, no fails, sharp 1.104, grain 0.908 (default 0.996 / 0.807)",
+     "pixcheck": "no copy / no copy (x1 / x3)",
+     "stack": "harness A (published files + this option): every step RND2 0, 27 stack combos 0; harness B (with the r8 fixes) the same",
+     "rnd2_54": "scripts/render/fb128_r8/rnd2_8.py: 3 beddings x (d-pillowcases-r, v-pillowcases-2r, none) x cushions on/off x 3 throws, light rows on: set A (published) 54 combos 0 px, set B (r8 fixes) 54 combos 0 px outside the bed-textile union; crops $SCRATCH/qa8/A/, qa8/B/",
+     "dash": "rows 898-929 lighter than the no-pillow stack by > 8 L*: d-bedding 0, v-bedding-3 0, v-bedding-4 17 px = the left pillow's own sunlit corner (alpha 229-255): no sheet band",
+     "eye": "x1 / x2 natural over the 3 beddings with the cushion on and off; buttons on the outer short ends, as our still"
+    },
+    "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-pillowcases-2r.json",
+    "old": "v-pillowcases-2 marked \"dropped\" in the scratch cfg (files kept)",
+    "status": "awaits re-QA; not published (one retake per id: no further call for this id)"
+   }
+  },
+  "sheets": [
+   "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-MB0-r8.jpg (scripts/render/fb128_r8/sheet8.py; light rows on; before / after at x1 and x2: R7-2 v-bedding-4 post; R7-1 gap with the cushion off over d-bedding and v-bedding-4 and on over d-bedding; v-pillowcases-2 -> 2r over the 3 beddings with the cushion on, and over v-bedding-4 with it off)"
+  ],
+  "awaits_reQA": {
+   "MB0": [
+    "v-pillowcases-2r ($HD_SCRATCH/fb128/MB0/v-pillowcases-2r/; the x-only stretch is new: accept or reject)",
+    "d-pillowcases-r R7-1 fix ($HD_SCRATCH/fb128/MB0/d-pillowcases-r/r8/; before = qa7/)",
+    "v-bedding-4 R7-2 fix ($HD_SCRATCH/fb128/MB0/v-bedding-4/r8/; before = qa7/)"
+   ]
+  },
+  "not_done": [
+   "republish of the R7-1 / R7-2 fixes (wait for re-QA)",
+   "pillowcases wheel publish (waits for v-pillowcases-2r re-QA)",
+   "the rest of round 7 not_done (H0 d-basket size, v-sconces-2 still, MB0/MB1 code fixes C, H0 d-console, R3-4, R4-8a)"
+  ],
+  "spend": {
+   "this_round_usd": 0.1026,
+   "calls": 1,
+   "ledger_main": 67.9159,
+   "ledger_sweep": 6.0561,
+   "total": 73.972,
+   "cap": 77.0,
+   "left": 3.028
   }
  }
 }
