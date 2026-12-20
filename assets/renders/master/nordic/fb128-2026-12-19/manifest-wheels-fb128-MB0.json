@@ -22,6 +22,50 @@
    "blend": "layer: straight alpha over; shadow: multiply, under the layer"
   },
   {
+   "slot": "bedding",
+   "product": "bedding-cj-washed-linen-natural-set",
+   "step": "d-bedding",
+   "z": 20,
+   "shadow_z": 19,
+   "layer": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png",
+   "shadow": "shadows/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/master/bedding/bedding-cj-washed-linen-natural-set.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "score": 3.0,
+    "fails": [
+     "EDGE x4"
+    ],
+    "sharp_ratio": 1.148,
+    "grain_ratio": 1.043
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round5.layers.MB0.d-bedding: PASS"
+  },
+  {
+   "slot": "throw",
+   "product": "throw-cj-waffle-blanket-200x230-beige",
+   "step": "d-throw",
+   "z": 50,
+   "shadow_z": 49,
+   "layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
+   "shadow": "shadows/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/master/throw/throw-cj-waffle-blanket-200x230-beige.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "score": 0.0,
+    "fails": [],
+    "sharp_ratio": 0.995,
+    "grain_ratio": 0.988
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round3.layers.MB0.d-throw: PASS"
+  },
+  {
    "slot": "bedside-sconces",
    "product": "bedside-sconces-cj-linen-half-drum-black-trim",
    "step": "d-bedwall-r",
@@ -196,6 +240,157 @@
      "default": false
     }
    }
+  },
+  "throw": {
+   "slot": "throw",
+   "z": 50,
+   "shadow_z": 49,
+   "default": "throw-cj-waffle-blanket-200x230-beige",
+   "order": [
+    "throw-cj-waffle-blanket-200x230-beige",
+    "throw-cj-cotton-linen-light-gray-200x230",
+    "throw-cj-waffle-blanket-200x230-light-grey"
+   ],
+   "sets": {
+    "throw-cj-waffle-blanket-200x230-beige": {
+     "step": "d-throw",
+     "slot": "throw",
+     "product": "throw-cj-waffle-blanket-200x230-beige",
+     "card": "data/products/master/throw/throw-cj-waffle-blanket-200x230-beige.json",
+     "layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
+     "shadow": "shadows/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
+     "studio": "assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-throw-1.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-throw.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 209156,
+     "shadow_px": 30133,
+     "bbox_px": [
+      274,
+      1001,
+      2399,
+      1403
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 263,
+      "median_residual_px": 0.677,
+      "unchanged_share": 0.8489
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.995,
+      "grain_ratio": 0.988
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "with d-bedding: no default-duvet strips. Blocked by d-bedding",
+      "round": "round3"
+     },
+     "light": null,
+     "default": true
+    },
+    "throw-cj-cotton-linen-light-gray-200x230": {
+     "step": "v-throw-2",
+     "slot": "throw",
+     "product": "throw-cj-cotton-linen-light-gray-200x230",
+     "card": "data/products/master/throw/throw-cj-cotton-linen-light-gray-200x230.json",
+     "layer": "layers/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5.png",
+     "shadow": "shadows/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-throw-2.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-throw-2.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/, fb128_r5/)",
+     "alpha_px": 302535,
+     "shadow_px": 38354,
+     "bbox_px": [
+      267,
+      995,
+      2235,
+      1404
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 332,
+      "median_residual_px": 0.801,
+      "unchanged_share": 0.848
+     },
+     "pasted": {
+      "score": 3.0,
+      "fails": [
+       "EDGE x3"
+      ],
+      "edge_rows_x1": 3,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.936,
+      "grain_ratio": 0.986
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "the top fold is a smooth line on all three beddings at x1 and x2 (no rectangular notch, no dark sliver). Blocked by d-bedding",
+      "round": "round4"
+     },
+     "light": null,
+     "default": false
+    },
+    "throw-cj-waffle-blanket-200x230-light-grey": {
+     "step": "v-throw-5",
+     "slot": "throw",
+     "product": "throw-cj-waffle-blanket-200x230-light-grey",
+     "card": "data/products/master/throw/throw-cj-waffle-blanket-200x230-light-grey.json",
+     "layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5.png",
+     "shadow": "shadows/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-throw-5.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-throw-5.json",
+     "source": "code recolour of d-throw (code recolour of the default waffle (same SKU, colour option): median product Lab of our stills R-nordic-master-studio-still-throw-1 (beige) -> R-nordic-master-studio-still-throw-5 (light grey))",
+     "alpha_px": 202043,
+     "shadow_px": 30133,
+     "bbox_px": [
+      274,
+      1001,
+      2399,
+      1403
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": null,
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.959,
+      "grain_ratio": 1.005
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "recolour of d-throw; same cut. The sunlit duvet next to the top edge shows a right-angle step in the throw edge (about 1770, 1000-1020), under the x2 threshold. Blocked by d-bedding and v-throw-2",
+      "round": "round3"
+     },
+     "light": null,
+     "default": false
+    }
+   }
   }
  },
  "curtains": {
@@ -361,14 +556,12 @@
   "jobs": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-cfg.json",
   "qa_sheet": "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-MB0.jpg",
   "held": [
-   "d-bedding",
    "d-bedwall",
    "d-candles",
    "d-cushions",
    "d-magazine",
    "d-pillowcases",
    "d-right",
-   "d-throw",
    "d-trinket",
    "d-vase",
    "v-bedding-3",
@@ -377,8 +570,6 @@
    "v-jar-r",
    "v-pillowcases-2",
    "v-sconces-2",
-   "v-throw-2",
-   "v-throw-5",
    "v-trinket-3"
   ],
   "dropped": [
@@ -418,6 +609,187 @@
   ],
   "notes": [
    "the top-level `note` rewritten (R4-7: it said there were no light rows)"
+  ]
+ },
+ "throw": {
+  "wheel": {
+   "slot": "throw",
+   "z": 50,
+   "shadow_z": 49,
+   "default": "throw-cj-waffle-blanket-200x230-beige",
+   "order": [
+    "throw-cj-waffle-blanket-200x230-beige",
+    "throw-cj-cotton-linen-light-gray-200x230",
+    "throw-cj-waffle-blanket-200x230-light-grey"
+   ],
+   "sets": {
+    "throw-cj-waffle-blanket-200x230-beige": {
+     "step": "d-throw",
+     "slot": "throw",
+     "product": "throw-cj-waffle-blanket-200x230-beige",
+     "card": "data/products/master/throw/throw-cj-waffle-blanket-200x230-beige.json",
+     "layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
+     "shadow": "shadows/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
+     "studio": "assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-throw-1.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-throw.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 209156,
+     "shadow_px": 30133,
+     "bbox_px": [
+      274,
+      1001,
+      2399,
+      1403
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 263,
+      "median_residual_px": 0.677,
+      "unchanged_share": 0.8489
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.995,
+      "grain_ratio": 0.988
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "with d-bedding: no default-duvet strips. Blocked by d-bedding",
+      "round": "round3"
+     },
+     "light": null,
+     "default": true
+    },
+    "throw-cj-cotton-linen-light-gray-200x230": {
+     "step": "v-throw-2",
+     "slot": "throw",
+     "product": "throw-cj-cotton-linen-light-gray-200x230",
+     "card": "data/products/master/throw/throw-cj-cotton-linen-light-gray-200x230.json",
+     "layer": "layers/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5.png",
+     "shadow": "shadows/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-throw-2.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-throw-2.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/, fb128_r5/)",
+     "alpha_px": 302535,
+     "shadow_px": 38354,
+     "bbox_px": [
+      267,
+      995,
+      2235,
+      1404
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 332,
+      "median_residual_px": 0.801,
+      "unchanged_share": 0.848
+     },
+     "pasted": {
+      "score": 3.0,
+      "fails": [
+       "EDGE x3"
+      ],
+      "edge_rows_x1": 3,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.936,
+      "grain_ratio": 0.986
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "the top fold is a smooth line on all three beddings at x1 and x2 (no rectangular notch, no dark sliver). Blocked by d-bedding",
+      "round": "round4"
+     },
+     "light": null,
+     "default": false
+    },
+    "throw-cj-waffle-blanket-200x230-light-grey": {
+     "step": "v-throw-5",
+     "slot": "throw",
+     "product": "throw-cj-waffle-blanket-200x230-light-grey",
+     "card": "data/products/master/throw/throw-cj-waffle-blanket-200x230-light-grey.json",
+     "layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5.png",
+     "shadow": "shadows/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-throw-5.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-throw-5.json",
+     "source": "code recolour of d-throw (code recolour of the default waffle (same SKU, colour option): median product Lab of our stills R-nordic-master-studio-still-throw-1 (beige) -> R-nordic-master-studio-still-throw-5 (light grey))",
+     "alpha_px": 202043,
+     "shadow_px": 30133,
+     "bbox_px": [
+      274,
+      1001,
+      2399,
+      1403
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": null,
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.959,
+      "grain_ratio": 1.005
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "recolour of d-throw; same cut. The sunlit duvet next to the top edge shows a right-angle step in the throw edge (about 1770, 1000-1020), under the x2 threshold. Blocked by d-bedding and v-throw-2",
+      "round": "round3"
+     },
+     "light": null,
+     "default": false
+    }
+   }
+  }
+ },
+ "wheels_fb128_r6": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json round6",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round5.publishable_now",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round5); HD_PUBLIC=0 only (rule 7)",
+  "previous": "git history of this file",
+  "tool": "scripts/render/fb128_r6/publish6.py",
+  "repocheck": "scripts/render/fb128_r4/repocheck4.py",
+  "added": {
+   "bedding": [
+    "d-bedding"
+   ],
+   "throw": [
+    "d-throw",
+    "v-throw-2",
+    "v-throw-5"
+   ]
+  },
+  "new_files_suffix": "-r5",
+  "kept_out": [
+   "bedding options v-bedding-3, v-bedding-4 (R5-1, fixed in round 6 B, waiting for re-QA)",
+   "pillowcases (d-pillowcases width retake, R5-3) and cushions (d-cushions waits for it): the throw wheel was checked natural with both off (QA round 5)",
+   "v-pillowcases-2, v-sconces-2 (open retake), nightstand-vase, trinket (HOLD R3-4), candles, floor-lamp, magazine"
+  ],
+  "notes": [
+   "bedding is a default row only; throw is a whole wheel (3 options) on it"
   ]
  }
 }

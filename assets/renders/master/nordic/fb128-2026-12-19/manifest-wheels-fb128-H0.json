@@ -32,6 +32,29 @@
    "blend": "layer: straight alpha over; shadow: multiply, under the layer"
   },
   {
+   "slot": "storage-boxes",
+   "product": "storage-boxes-cj-cotton-rope-lidded-basket-46x36-white",
+   "step": "d-storage",
+   "z": 50,
+   "shadow_z": 49,
+   "layer": "layers/H0/storage-boxes/storage-boxes-cj-cotton-rope-lidded-basket-46x36-white-r5.png",
+   "shadow": "shadows/H0/storage-boxes/storage-boxes-cj-cotton-rope-lidded-basket-46x36-white-r5.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/entrance/storage-boxes/storage-boxes-cj-cotton-rope-lidded-basket-46x36-white.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "score": 0.36,
+    "fails": [
+     "LIGHT 43 deg (indicative)"
+    ],
+    "sharp_ratio": 0.94,
+    "grain_ratio": 0.927
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round5.layers.H0.d-storage: PASS"
+  },
+  {
    "slot": "wall-hooks",
    "product": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
    "step": "d-hooks2",
@@ -495,6 +518,28 @@
   "qa_sheet": "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-H0-r3.jpg",
   "notes": [
    "bench-throw and wall-hooks are half wheels (2 options); the third waits for its gap"
+  ]
+ },
+ "wheels_fb128_r6": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json round6",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round5.publishable_now",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round5); HD_PUBLIC=0 only (rule 7)",
+  "previous": "git history of this file",
+  "tool": "scripts/render/fb128_r6/publish6.py",
+  "repocheck": "scripts/render/fb128_r4/repocheck4.py",
+  "added": {
+   "storage-boxes": [
+    "d-storage"
+   ]
+  },
+  "new_files_suffix": "-r5",
+  "kept_out": [
+   "the key-tray wheel (d-console size; v-key-tray-2/3 pass and wait for it)",
+   "basket (retake)"
+  ],
+  "notes": [
+   "storage-boxes is a default row only (no option)"
   ]
  }
 }
