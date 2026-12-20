@@ -1313,5 +1313,575 @@
   "MC MB1 d-bedding residual 65-px piece of the left bbox line at x 289 (invisible)"
  ],
  "publish_note": "replacing a published file changes its sha256/bytes: the publisher updates assets/manifest.json rows and the wheel manifests' alpha_px/bbox fields (or writes new round manifests per room-wheel 9), then repocheck; HD_PUBLIC stays 0",
- "spend_usd": 0
+ "spend_usd": 0,
+ "round2": {
+  "date": "2026-12-20",
+  "by": "qa-agent",
+  "scope": "re-QA of the 4 FB-R1 part-B $0 fixes (status/halo-sweep-2026-12-20.json partB, 6 b1 files), changed-only (EFF1.2); spot-check of the part-A1 publish (-h1). No render, no spend, nothing published, no approval changed",
+  "inputs": {
+   "sheet": "assets/renders/halo-sweep-2026-12-20/sheet-r2.jpg",
+   "fixes": "$HD_SCRATCH/<step>/b1/{layer,shadow}.png",
+   "before": "$HD_SCRATCH/<step>/qaN/ (sha256 = the published file for all 5 published ones)"
+  },
+  "method": [
+   "sha256 of every b1 file = partB record (12/12)",
+   "alpha/RGB/shadow diff qaN -> b1 per file",
+   "recomposite in the repocheck method (scripts/render/halo_scan.py Frame) with the b1 files as overrides; before|after crops at x1 and x2 (x3-x4 only to locate) in every bedding state the fix sits in",
+   "numeric: MB0 rim = L* of the 3 px above the throw edge minus max(shadow wedge, throw body), per column x 2040-2117, 6 states; K-boy per-column darkest L* along the fitted board edge; MB1 row-to-row L* step below the hem, and dE of the carried band vs the stack without the bedding; x 878 edge contrast vs neighbour columns; MC grain (high-pass std) inside vs around the patch",
+   "RND2, independent of rnd2_r1b.py: halo_scan.rnd2 over EVERY combination of the whole manifest (not only the bed group) + default composite before vs after outside the replaced file's old/new region",
+   "scratch: /tmp/claude-0/s/100825359818/scratchpad/qa-r2/{diff,view,shots,rim,rim2,foot,rnd2}.py, out/"
+  ],
+  "bottom_line": "PASS for all 6 b1 files (4 items). The waffle r5 light rim is gone at x1 and x2 in all 3 bedding states for both throws; the K-boy contact is one continuous soft line; the MB1 foot has no straight cut through the leg or the rug in either bedding state; the MC foot-corner block seams no longer read at x1 and only faint soft residues remain at x2 (QA: accept, $0; a retake is master-designer's call). RND2 0 in every combination of all 4 manifests, defaults change only inside the replaced files' regions. The 5 published b1 files may replace their published files (HD_PUBLIC=0); MC v-bedding-2 b1 may be published as the bedding option. A1 publish: 5/5 random -h1 files (and 36/36) sha256-identical to the QA-passed copies; no live manifest reference to a superseded file. New: 2 low items, nothing medium.",
+  "items": {
+   "1 nordic MB0 waffle throw r5 beige (d-throw, DEFAULT)": {
+    "verdict": "PASS",
+    "file": "$HD_SCRATCH/fb128/MB0/d-throw/b1/layer.png",
+    "sha256": "1107a2d84789834a07f7d0cf736c38ef557ef62dd2bceb8b38f8aab86b06df1f",
+    "diff": {
+     "layer_shape": [
+      [
+       1530,
+       2720,
+       4
+      ],
+      [
+       1530,
+       2720,
+       4
+      ]
+     ],
+     "alpha_raised_px": 462,
+     "alpha_lowered_px": 0,
+     "opaque_lost_px": 0,
+     "alpha_max_raise": 255,
+     "alpha_max_drop": 0,
+     "rgb_changed_visible_px": 462,
+     "layer_change_bbox": [
+      2034,
+      1037,
+      2120,
+      1085
+     ],
+     "shadow_shape": [
+      [
+       1530,
+       2720
+      ],
+      [
+       1530,
+       2720
+      ]
+     ],
+     "shadow_changed_px": 0
+    },
+    "x1": "rim gone in all 3 bedding states",
+    "x2": "rim gone; the 2-6 px extension reads as the throw edge (extension L* p50 51.6 vs throw body 48.2)",
+    "rim_dL": {
+     "beige|bedding-cj-washed-linen-natura": {
+      "before": {
+       "cols": 78,
+       "rim_dL_p50": 32.94,
+       "rim_dL_p90": 40.3,
+       "cols_dL_gt4": 70,
+       "cols_dL_gt8": 66
+      },
+      "after": {
+       "cols": 78,
+       "rim_dL_p50": -11.31,
+       "rim_dL_p90": 1.74,
+       "cols_dL_gt4": 3,
+       "cols_dL_gt8": 1
+      }
+     },
+     "beige|bedding-cj-cotton-linen-gauze-": {
+      "before": {
+       "cols": 78,
+       "rim_dL_p50": 30.92,
+       "rim_dL_p90": 38.63,
+       "cols_dL_gt4": 69,
+       "cols_dL_gt8": 63
+      },
+      "after": {
+       "cols": 78,
+       "rim_dL_p50": -8.95,
+       "rim_dL_p90": -0.31,
+       "cols_dL_gt4": 0,
+       "cols_dL_gt8": 0
+      }
+     },
+     "beige|bedding-cj-plain-linen-flat-sh": {
+      "before": {
+       "cols": 78,
+       "rim_dL_p50": 38.33,
+       "rim_dL_p90": 49.32,
+       "cols_dL_gt4": 78,
+       "cols_dL_gt8": 78
+      },
+      "after": {
+       "cols": 78,
+       "rim_dL_p50": -5.29,
+       "rim_dL_p90": 9.32,
+       "cols_dL_gt4": 18,
+       "cols_dL_gt8": 14
+      }
+     }
+    },
+    "note": "residual columns with dL > 8 are the lit duvet top at x 2040-2060 where it widens above the throw (real duvet surface, also in the no-throw composite), not a rim"
+   },
+   "1 nordic MB0 waffle throw r5 light-grey (v-throw-5, option)": {
+    "verdict": "PASS",
+    "file": "$HD_SCRATCH/fb128/MB0/v-throw-5/b1/layer.png",
+    "sha256": "2888324d28fe3b173124652d4652b18cfe30a0cc99f17e6b7c94017c802270df",
+    "diff": {
+     "layer_shape": [
+      [
+       1530,
+       2720,
+       4
+      ],
+      [
+       1530,
+       2720,
+       4
+      ]
+     ],
+     "alpha_raised_px": 462,
+     "alpha_lowered_px": 0,
+     "opaque_lost_px": 0,
+     "alpha_max_raise": 255,
+     "alpha_max_drop": 0,
+     "rgb_changed_visible_px": 456,
+     "layer_change_bbox": [
+      2034,
+      1037,
+      2120,
+      1085
+     ],
+     "shadow_shape": [
+      [
+       1530,
+       2720
+      ],
+      [
+       1530,
+       2720
+      ]
+     ],
+     "shadow_changed_px": 0
+    },
+    "x1": "rim gone in all 3 bedding states (a few light specks read as waffle texture)",
+    "x2": "rim gone; a faint speckled light thread remains at x 2050-2066, y 1045-1052, strongest over the jute flat sheet, seen only on a direct look; reads as lit waffle texture",
+    "rim_dL": {
+     "grey|bedding-cj-washed-linen-natura": {
+      "before": {
+       "cols": 78,
+       "rim_dL_p50": 33.86,
+       "rim_dL_p90": 44.08,
+       "cols_dL_gt4": 78,
+       "cols_dL_gt8": 78
+      },
+      "after": {
+       "cols": 78,
+       "rim_dL_p50": -9.4,
+       "rim_dL_p90": 13.14,
+       "cols_dL_gt4": 17,
+       "cols_dL_gt8": 14
+      }
+     },
+     "grey|bedding-cj-cotton-linen-gauze-": {
+      "before": {
+       "cols": 78,
+       "rim_dL_p50": 32.35,
+       "rim_dL_p90": 43.08,
+       "cols_dL_gt4": 78,
+       "cols_dL_gt8": 78
+      },
+      "after": {
+       "cols": 78,
+       "rim_dL_p50": -6.27,
+       "rim_dL_p90": 9.14,
+       "cols_dL_gt4": 16,
+       "cols_dL_gt8": 10
+      }
+     },
+     "grey|bedding-cj-plain-linen-flat-sh": {
+      "before": {
+       "cols": 78,
+       "rim_dL_p50": 40.95,
+       "rim_dL_p90": 54.08,
+       "cols_dL_gt4": 78,
+       "cols_dL_gt8": 78
+      },
+      "after": {
+       "cols": 78,
+       "rim_dL_p50": -2.16,
+       "rim_dL_p90": 19.65,
+       "cols_dL_gt4": 25,
+       "cols_dL_gt8": 20
+      }
+     }
+    },
+    "severity_residual": "low (backlog-low FB-R1-L3)"
+   },
+   "2 K-boy toy-cars (d-toys, DEFAULT)": {
+    "verdict": "PASS",
+    "file": "$HD_SCRATCH/fb130/boy/K-boy/d-toys/b1/{layer,shadow}.png",
+    "diff": {
+     "layer_shape": [
+      [
+       1530,
+       2720,
+       4
+      ],
+      [
+       1530,
+       2720,
+       4
+      ]
+     ],
+     "alpha_raised_px": 245,
+     "alpha_lowered_px": 164,
+     "opaque_lost_px": 1,
+     "alpha_max_raise": 226,
+     "alpha_max_drop": 232,
+     "rgb_changed_visible_px": 1031,
+     "layer_change_bbox": [
+      1998,
+      919,
+      2212,
+      939
+     ],
+     "shadow_shape": [
+      [
+       1530,
+       2720
+      ],
+      [
+       1530,
+       2720
+      ]
+     ],
+     "shadow_changed_px": 1504,
+     "shadow_min_before_after": [
+      246,
+      140
+     ],
+     "shadow_change_bbox": [
+      1987,
+      921,
+      2223,
+      943
+     ]
+    },
+    "x1": "one continuous soft contact under the board",
+    "x2": "dashes gone; contact continuous, falls under the board like the room's contact shadows",
+    "metric": {
+     "darkest_L_along_edge_std": {
+      "before": 9.9,
+      "after": 3.86
+     },
+     "column_step_p95_L": {
+      "before": 20.86,
+      "after": 1.18
+     }
+    },
+    "for_info": [
+     "at x 1998 the original dark under-edge line of the board (x < 1998, unchanged) ends where the soft contact starts: a small termination seen at x3, not at x1-x2",
+     "the pale wedge with a jagged right edge under the board's right corner (x 2215-2245, y 935-955) is in the plate (layer alpha 0 there), identical before and after; not part of this fix, not judged here"
+    ],
+    "note": "1 px that was alpha >= 250 lowered (edge pixel of the board bottom), no product part lost"
+   },
+   "3 nordic fb128 MB1 d-bedding (DEFAULT)": {
+    "verdict": "PASS",
+    "file": "$HD_SCRATCH/fb128/MB1/d-bedding/b1/{layer,shadow}.png",
+    "diff": {
+     "layer_shape": [
+      [
+       1530,
+       2720,
+       4
+      ],
+      [
+       1530,
+       2720,
+       4
+      ]
+     ],
+     "alpha_raised_px": 0,
+     "alpha_lowered_px": 10854,
+     "opaque_lost_px": 8350,
+     "alpha_max_raise": 0,
+     "alpha_max_drop": 255,
+     "rgb_changed_visible_px": 0,
+     "layer_change_bbox": [
+      878,
+      1362,
+      1424,
+      1392
+     ],
+     "shadow_shape": [
+      [
+       1530,
+       2720
+      ],
+      [
+       1530,
+       2720
+      ]
+     ],
+     "shadow_changed_px": 1647,
+     "shadow_min_before_after": [
+      255,
+      214
+     ],
+     "shadow_change_bbox": [
+      1014,
+      1388,
+      1196,
+      1400
+     ]
+    },
+    "x1": "no straight cut at the foot; soft uneven hem with its own shadow",
+    "x2": "no straight cut through the leg or the rug; the 32-px carried feather invisible",
+    "metric": {
+     "bedding-cj-washed-linen-natu|before": {
+      "outside_duvet_dE_mean_y1355_1395": 7.62,
+      "max_row_step_L": 1.13,
+      "row_of_max": 1390
+     },
+     "bedding-cj-washed-linen-natu|after": {
+      "outside_duvet_dE_mean_y1355_1395": 5.55,
+      "max_row_step_L": 0.39,
+      "row_of_max": 1373
+     }
+    },
+    "note": "the 8350 opaque px lowered are carried plate/rug pixels below the duvet (x 878-1424, y 1362-1392), outside the duvet sides; no duvet fabric lost"
+   },
+   "3 nordic fb128 MB1 v-bedding-3 gauze (option)": {
+    "verdict": "PASS",
+    "file": "$HD_SCRATCH/fb128/MB1/v-bedding-3/b1/{layer,shadow}.png",
+    "diff": {
+     "layer_shape": [
+      [
+       1530,
+       2720,
+       4
+      ],
+      [
+       1530,
+       2720,
+       4
+      ]
+     ],
+     "alpha_raised_px": 0,
+     "alpha_lowered_px": 10589,
+     "opaque_lost_px": 8807,
+     "alpha_max_raise": 0,
+     "alpha_max_drop": 255,
+     "rgb_changed_visible_px": 0,
+     "layer_change_bbox": [
+      879,
+      1362,
+      1423,
+      1392
+     ],
+     "shadow_shape": [
+      [
+       1530,
+       2720
+      ],
+      [
+       1530,
+       2720
+      ]
+     ],
+     "shadow_changed_px": 1656,
+     "shadow_min_before_after": [
+      255,
+      214
+     ],
+     "shadow_change_bbox": [
+      1013,
+      1388,
+      1196,
+      1400
+     ]
+    },
+    "x1": "as d-bedding",
+    "x2": "as d-bedding; row step below the hem 3.43 -> 0.47 L* (rug columns mean)",
+    "metric": {
+     "bedding-cj-cotton-linen-gauz|before": {
+      "outside_duvet_dE_mean_y1355_1395": 9.98,
+      "max_row_step_L": 3.43,
+      "row_of_max": 1391
+     },
+     "bedding-cj-cotton-linen-gauz|after": {
+      "outside_duvet_dE_mean_y1355_1395": 7.02,
+      "max_row_step_L": 0.47,
+      "row_of_max": 1354
+     }
+    }
+   },
+   "3 FB-R1-L2 vertical edge at x 878 (both MB1 bedding layers, unchanged by b1)": {
+    "verdict": "not visible at x1; borderline at x2",
+    "severity": "low (stays FB-R1-L2, backlog-low)",
+    "what": "the duvet's left side ends in a straight vertical line at x 878, 13 px right of the bench leg, over y ~1200-1300 (fold streaks end on the line); below, a slight rail tone step y 1300-1392",
+    "measure": "edge dE across x 876->880: 17-35 at y 1160-1270 (part of it is the real right end of the bench top at x ~877), 3-7 at y 1280-1392, neighbour columns 1.3-6",
+    "x1": "reads as the duvet side passing behind the bench leg; not a defect",
+    "x2": "a straight edge is discernible on a direct look; at a glance it reads as the duvet side",
+    "fix_if_promoted": "render-agent, $0: close the 13-px gap to the bench-leg occlusion edge (or a horizontal feather of the carried rail pixels for y 1300-1392); not needed for this round"
+   },
+   "4 modern-country MB1 v-bedding-2 (unpublished, r3 -> b1)": {
+    "verdict": "PASS (QA: accept)",
+    "file": "$HD_SCRATCH/fb130/master-mc/MB1/v-bedding-2/b1/layer.png",
+    "sha256": "3cb1fc370e13024e68ced25cab4506ca211469802f43252024f6d86eafef40aa",
+    "diff": {
+     "layer_shape": [
+      [
+       1530,
+       2720,
+       4
+      ],
+      [
+       1530,
+       2720,
+       4
+      ]
+     ],
+     "alpha_raised_px": 0,
+     "alpha_lowered_px": 0,
+     "opaque_lost_px": 0,
+     "alpha_max_raise": 0,
+     "alpha_max_drop": 0,
+     "rgb_changed_visible_px": 38214,
+     "layer_change_bbox": [
+      925,
+      1033,
+      1160,
+      1266
+     ],
+     "shadow_shape": [
+      [
+       1530,
+       2720
+      ],
+      [
+       1530,
+       2720
+      ]
+     ],
+     "shadow_changed_px": 0
+    },
+    "x1": "no block seams; streaks continuous",
+    "x2": "the rectangular block steps and offset streak ends are gone; 2 faint soft residues on a direct look: a soft rounded step at x ~1005-1035, y ~1150-1170 and a faint horizontal break at y ~1050 (x 900-990, partly outside the patch, unchanged r3 texture); clear only at x3-x4",
+    "grain_ratio_patch_vs_around": {
+     "before": 1.18,
+     "after": 0.86,
+     "gate": "0.80-1.25"
+    },
+    "ruling": "accept at $0: below the x1-x2 visibility bar as a defect, no product mismatch; the residues go to backlog-low (FB-R1-L3). The paid retake of the foot corner (~$0.10) is master-designer's decision, not needed by QA"
+   }
+  },
+  "rnd2": {
+   "nordic_MB0_all": {
+    "combos": 215,
+    "changed_outside_union": 0,
+    "defaults_outside_union": null,
+    "default_px_changed": 462,
+    "default_changed_outside_own_region": 0
+   },
+   "nordic_MB1_all": {
+    "combos": 71,
+    "changed_outside_union": 0,
+    "defaults_outside_union": null,
+    "default_px_changed": 10659,
+    "default_changed_outside_own_region": 0
+   },
+   "K_boy_all": {
+    "combos": 3,
+    "changed_outside_union": 0,
+    "defaults_outside_union": 0,
+    "default_px_changed": 2131,
+    "default_changed_outside_own_region": 0
+   },
+   "mc_MB1_r3_with_vbed2": {
+    "combos": 15,
+    "changed_outside_union": 0,
+    "defaults_outside_union": 0
+   }
+  },
+  "rnd2_note": "MB0 215 and MB1 71 combinations = every combination of the whole manifest (partB checked the bed group only: 18 / 12); K-boy 3; MC MB1 r3 with v-bedding-2 b1 injected as the bedding wheel (as partB): 15 combinations. All 0 px outside the union of the swapped regions; default composites change only inside the replaced files' old/new regions (MB0 462 px, MB1 10659 px, K-boy 2131 px)",
+  "publish_a1_spotcheck": {
+   "picked_at_random_seed": 20261220,
+   "files": [
+    {
+     "h1": "assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2-h1.png",
+     "exists": true,
+     "sha_h1": "32752a7cf001b83bcb5b3512bf26bfc21732124d10b9e7b87af5fdf10cd49f5a",
+     "sha_qa_fixed": "32752a7cf001b83bcb5b3512bf26bfc21732124d10b9e7b87af5fdf10cd49f5a",
+     "match": true,
+     "scratch_fixed_match": true
+    },
+    {
+     "h1": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3-h1.png",
+     "exists": true,
+     "sha_h1": "0e88dca40fe59a3c47b742a403a1ccdbf5cb54409d55b8ef31cb248e9ff74f43",
+     "sha_qa_fixed": "0e88dca40fe59a3c47b742a403a1ccdbf5cb54409d55b8ef31cb248e9ff74f43",
+     "match": true,
+     "scratch_fixed_match": true
+    },
+    {
+     "h1": "assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown-h1.png",
+     "exists": true,
+     "sha_h1": "5fc782b2099defc38c4931a4ae76746c240b90e3279b11f07ab6fddef9d11e63",
+     "sha_qa_fixed": "5fc782b2099defc38c4931a4ae76746c240b90e3279b11f07ab6fddef9d11e63",
+     "match": true,
+     "scratch_fixed_match": true
+    },
+    {
+     "h1": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/bench-throw/bench-throw-cj-waffle-blanket-200x230-beige-h1.png",
+     "exists": true,
+     "sha_h1": "cc6def13ba879b3dd93ae5970c0203e4d6c70409574cb95c78feca33d0303697",
+     "sha_qa_fixed": "cc6def13ba879b3dd93ae5970c0203e4d6c70409574cb95c78feca33d0303697",
+     "match": true,
+     "scratch_fixed_match": true
+    },
+    {
+     "h1": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9-h1.png",
+     "exists": true,
+     "sha_h1": "b4d7c8b5c058ec790eab838f0b5423e916b962accbef52d5bb00053f4ee1ab5e",
+     "sha_qa_fixed": "b4d7c8b5c058ec790eab838f0b5423e916b962accbef52d5bb00053f4ee1ab5e",
+     "match": true,
+     "scratch_fixed_match": true
+    }
+   ],
+   "result": "5/5 sha256-identical to the QA-passed fixed copies and to their scratch twins; all 36 -h1 files checked as well: 36/36",
+   "manifests": "93 wheel manifests scanned: 0 live references (layers[].layer, wheels.<slot>.sets.<k>.layer, <slot>.wheel.sets.<k>.layer) to any of the 36 superseded files; the 7 remaining string hits are history records (K-girl wheels.bedding.superseded[].superseded.by, wheels_fb130.round6.replaced_sets; MB0 wheels_fb128_r9/r10.replaced) and the halo_h1 records",
+   "assets_manifest": "assets/manifest.json: 36/36 old rows marked superseded, 36/36 new -h1 rows with the QA sha256",
+   "for_info": "site/.generated/wheel-frames/master.nordic/stamp.json (git-ignored build cache) still lists the pre-h1 MB0 files; it is regenerated by the site build (the manifest's size/mtime in the stamp changed). frontend-dev: rebuild before the review build"
+  },
+  "findings": [
+   {
+    "id": "FB-R1-L3",
+    "severity": "low",
+    "where": "nordic MB0 light-grey r5 throw b1, x 2050-2066 y 1045-1052; MC MB1 v-bedding-2 b1 foot corner (x ~1005-1035 y ~1150-1170; y ~1050)",
+    "what": "faint speckled light thread (x2 on direct look) / faint soft patch residues (x3-x4)",
+    "owner": "render-agent",
+    "to": "status/backlog-low.md (coordinator adds)"
+   },
+   {
+    "id": "FB-R1-L2",
+    "severity": "low (unchanged)",
+    "where": "nordic MB1 both bedding layers, x 878",
+    "what": "not visible at x1, borderline at x2",
+    "owner": "render-agent"
+   }
+  ],
+  "actions": [
+   "render-agent / publisher: the 5 published b1 files replace their published files (new -h1/-b1 paths per rule; manifest rows and repocheck), HD_PUBLIC=0",
+   "MC MB1 v-bedding-2 b1: may be published as the bedding option; master-designer decides whether to spend ~$0.10 on a foot-corner retake",
+   "coordinator: add FB-R1-L3 to status/backlog-low.md"
+  ],
+  "spend_usd": 0
+ }
 }
