@@ -1,0 +1,69 @@
+{
+ "id": "nordic-corridor-C0-wheels-fb130",
+ "frame": "C0",
+ "room": "corridor",
+ "style": "nordic",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-nordic-hall-C0-t0.jpg",
+ "status": "QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
+ "note": "The frame has no layer manifest yet; this file carries the QA-passed default rows (`layers`, z = the FB130 cut order) and the whole wheels on them. Compose: the plate (LANCZOS to the canvas), then per row its shadow (multiply) and its layer (straight alpha) in z order, then the light rows (screen x (1 - max alpha of every row)).",
+ "layers": [
+  {
+   "slot": "ceiling-lights",
+   "product": "ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair",
+   "step": "d-lantern",
+   "z": 10,
+   "shadow_z": 9,
+   "layer": "layers/C0/ceiling-lights/ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair.png",
+   "shadow": "shadows/C0/ceiling-lights/ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair.png",
+   "atlas": {
+    "crop_px": [
+     1275,
+     105,
+     170,
+     160
+    ],
+    "offset": [
+     1275,
+     105
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  }
+ ],
+ "wheels": {},
+ "light": [
+  {
+   "product": "ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair",
+   "slot": "ceiling-lights",
+   "step": "d-lantern",
+   "file": "light/C0/ceiling-lights/ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair.png",
+   "z": 900,
+   "blend": "screen",
+   "px": 178132,
+   "note": "screen x (1 - every alpha of the stack); the lamp is lit in code"
+  }
+ ],
+ "wheels_fb130": {
+  "date": "2026-12-20",
+  "brief": "status/fb130-wheels.json (round2)",
+  "qa": "status/qa/fb130-wheels-qa.json publishable_now",
+  "status": "QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/fb130_r2/publish130.py",
+  "repocheck": "scripts/render/fb130_r2/repocheck130.py",
+  "published": {
+   "default_rows": [
+    "d-lantern"
+   ],
+   "whole_wheels": {}
+  },
+  "kept_out": [],
+  "atlas": "review manifest only: the share build is at 496/500 files; the atlas pages are the site build's (make-tour-room.ts, frontend-dev) and this frame has none yet; each row/set carries its atlas crop and offset; 0 share-build files added",
+  "notes": []
+ }
+}

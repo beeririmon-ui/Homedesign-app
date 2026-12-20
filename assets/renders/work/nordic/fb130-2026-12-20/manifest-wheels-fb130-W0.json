@@ -1,0 +1,139 @@
+{
+ "id": "nordic-work-W0-wheels-fb130",
+ "frame": "W0",
+ "room": "work",
+ "style": "nordic",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/fb119-rooms-2026-12-18/prep-gemini/plate-nordic-work-W0.jpg",
+ "status": "QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
+ "note": "The frame has no layer manifest yet; this file carries the QA-passed default rows (`layers`, z = the FB130 cut order) and the whole wheels on them. Compose: the plate (LANCZOS to the canvas), then per row its shadow (multiply) and its layer (straight alpha) in z order, then the light rows (screen x (1 - max alpha of every row)).",
+ "layers": [
+  {
+   "slot": "curtains",
+   "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "step": "d-curtains",
+   "z": 10,
+   "shadow_z": 9,
+   "layer": "layers/W0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "shadow": "shadows/W0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "atlas": {
+    "crop_px": [
+     434,
+     0,
+     219,
+     1411
+    ],
+    "offset": [
+     434,
+     0
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "desk-organizer",
+   "product": "desk-organizer-cj-cave-stone-pen-cup-8x11",
+   "step": "d-pencup",
+   "z": 60,
+   "shadow_z": 59,
+   "layer": "layers/W0/desk-organizer/desk-organizer-cj-cave-stone-pen-cup-8x11.png",
+   "shadow": "shadows/W0/desk-organizer/desk-organizer-cj-cave-stone-pen-cup-8x11.png",
+   "atlas": {
+    "crop_px": [
+     1675,
+     764,
+     113,
+     155
+    ],
+    "offset": [
+     1675,
+     764
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "bookends",
+   "product": "bookends-aliexpress-solid-beech-arch-bookends-with-black-steel",
+   "step": "d-bookends",
+   "z": 70,
+   "shadow_z": 69,
+   "layer": "layers/W0/bookends/bookends-aliexpress-solid-beech-arch-bookends-with-black-steel.png",
+   "shadow": "shadows/W0/bookends/bookends-aliexpress-solid-beech-arch-bookends-with-black-steel.png",
+   "atlas": {
+    "crop_px": [
+     1024,
+     236,
+     495,
+     195
+    ],
+    "offset": [
+     1024,
+     236
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "shelf-vase",
+   "product": "vase-cj-coarse-sand-white-tall",
+   "step": "d-vase",
+   "z": 80,
+   "shadow_z": 79,
+   "layer": "layers/W0/shelf-vase/vase-cj-coarse-sand-white-tall.png",
+   "shadow": "shadows/W0/shelf-vase/vase-cj-coarse-sand-white-tall.png",
+   "atlas": {
+    "crop_px": [
+     1600,
+     214,
+     166,
+     214
+    ],
+    "offset": [
+     1600,
+     214
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  }
+ ],
+ "wheels": {},
+ "wheels_fb130": {
+  "date": "2026-12-20",
+  "brief": "status/fb130-wheels.json (round2)",
+  "qa": "status/qa/fb130-wheels-qa.json publishable_now",
+  "status": "QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/fb130_r2/publish130.py",
+  "repocheck": "scripts/render/fb130_r2/repocheck130.py",
+  "published": {
+   "default_rows": [
+    "d-curtains",
+    "d-pencup",
+    "d-bookends",
+    "d-vase"
+   ],
+   "whole_wheels": {}
+  },
+  "kept_out": [
+   "d-lamp",
+   "d-magazine",
+   "d-sconce",
+   "d-tray",
+   "v-curtains-2",
+   "v-curtains-3"
+  ],
+  "atlas": "review manifest only: the share build is at 496/500 files; the atlas pages are the site build's (make-tour-room.ts, frontend-dev) and this frame has none yet; each row/set carries its atlas crop and offset; 0 share-build files added",
+  "notes": []
+ }
+}

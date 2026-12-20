@@ -5691,5 +5691,82 @@
   "corridor C0 (D0 skipped)"
  ],
  "atlas": "share build at 496/500 files: no new per-layer files are planned. Each layer (and its shadow, and a lamp light.png) is to be packed as its bbox crop (pad 8 px) into the frame's existing atlas sheet, with the bbox origin as the offset in the frame manifest (see atlas per entry); options of one slot share one atlas row",
- "qa_handoff": "review sheets x1|zoom: assets/renders/fb130-wheels-2026-12-20/sheet-nordic-<room>-<frame>.jpg; layers in $HD_SCRATCH/fb130/<room>/<frame>/<step>/{layer,shadow,light}.png; gates in $HD_SCRATCH/fb130/<room>/<frame>/gates.json; post130.json per step lists every code fix; re-run: post130.py redo, wheel_fb128_finish.py, wheel_fb130.py stack"
+ "qa_handoff": "review sheets x1|zoom: assets/renders/fb130-wheels-2026-12-20/sheet-nordic-<room>-<frame>.jpg; layers in $HD_SCRATCH/fb130/<room>/<frame>/<step>/{layer,shadow,light}.png; gates in $HD_SCRATCH/fb130/<room>/<frame>/gates.json; post130.json per step lists every code fix; re-run: post130.py redo, wheel_fb128_finish.py, wheel_fb130.py stack",
+ "round2": {
+  "meta": {
+   "date": "2026-12-20",
+   "brief": "FB130 nordic rooms round 2 (manager): A publish the QA list at HD_PUBLIC=0; B $0 code fixes from the QA fix list; C two empty-basket retakes under the $78.50 stop",
+   "qa": "status/qa/fb130-wheels-qa.json (round 1)",
+   "qa1_copies": "$HD_SCRATCH/fb130/<room>/<frame>/<step>/qa1/ (every file of every step, before any fix) + cfg.qa1.json, gates.qa1.json per frame",
+   "tools": "scripts/render/fb130_r2/",
+   "not_touched": [
+    "the master-designer holds: B2 d-towels placement (R1), B1 d-small-r colour, W0 d-magazine, W0 d-tray, K-boy d-cushion sage",
+    "FB128 files",
+    "approvals, binding docs, data/"
+   ]
+  },
+  "publish": {
+   "tool": "scripts/render/fb130_r2/publish130.py",
+   "repocheck": "scripts/render/fb130_r2/repocheck130.py: RND2 0 in every frame and combination; every published file byte-identical to its qa1 scratch copy (the file QA saw)",
+   "status": "HD_PUBLIC=0 only (rule 7)",
+   "manifests": {
+    "B2": "assets/renders/bath/nordic/fb130-2026-12-20/manifest-wheels-fb130-B2.json",
+    "B1": "assets/renders/bath/nordic/fb130-2026-12-20/manifest-wheels-fb130-B1.json",
+    "K-boy": "assets/renders/boy/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-boy.json",
+    "K-girl": "assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json",
+    "W0": "assets/renders/work/nordic/fb130-2026-12-20/manifest-wheels-fb130-W0.json",
+    "C0": "assets/renders/corridor/nordic/fb130-2026-12-20/manifest-wheels-fb130-C0.json"
+   },
+   "whole_wheels": {
+    "K-boy": {
+     "roman-blind": [
+      "d-blind",
+      "v-blind-2"
+     ]
+    },
+    "K-girl": {
+     "bedding": [
+      "d-bedding",
+      "v-bedding-2"
+     ]
+    }
+   },
+   "default_rows": {
+    "B2": [
+     "d-soap"
+    ],
+    "B1": [
+     "d-curtain",
+     "d-diffuser",
+     "d-brush",
+     "d-mat"
+    ],
+    "K-boy": [
+     "d-bedding",
+     "d-pillow",
+     "d-ledges",
+     "d-toys",
+     "d-blind"
+    ],
+    "K-girl": [
+     "d-blind",
+     "d-ledges",
+     "d-basket",
+     "d-bedding"
+    ],
+    "W0": [
+     "d-curtains",
+     "d-pencup",
+     "d-bookends",
+     "d-vase"
+    ],
+    "C0": [
+     "d-lantern (+ its light row)"
+    ]
+   },
+   "atlas": "NOT on atlas sheets: the publish tooling cannot do it. The atlas pages are written by the site build (site/tools/make-tour-room.ts, frontend-dev) from a frame wheel manifest; none of these six frames has a tour room or atlas pages in the share build yet, and the render tooling does not write site/. So the layers went to the review manifests only (assets/renders/<room>/nordic/fb130-2026-12-20/), 0 share-build files added (still 496/500); every row and set carries atlas.crop_px/offset (the bbox crop, pad 8) for frontend-dev to pack into the frame atlas sheet when the frame joins the tour",
+   "asset_rows": 49,
+   "K-girl_note": "the bed group reads complete only with the pillow, cushion and bunny rows (round-2 fixes, awaiting re-QA): the bedding wheel is published on the bare bed as asked"
+  }
+ }
 }

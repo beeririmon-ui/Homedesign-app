@@ -1,0 +1,387 @@
+{
+ "id": "nordic-boy-K-boy-wheels-fb130",
+ "frame": "K-boy",
+ "room": "boy",
+ "style": "nordic",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/fb119-rooms-2026-12-18/boy/plate-nordic-boy-K-boy.jpg",
+ "status": "QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
+ "note": "The frame has no layer manifest yet; this file carries the QA-passed default rows (`layers`, z = the FB130 cut order) and the whole wheels on them. Compose: the plate (LANCZOS to the canvas), then per row its shadow (multiply) and its layer (straight alpha) in z order, then the light rows (screen x (1 - max alpha of every row)).",
+ "layers": [
+  {
+   "slot": "bedding",
+   "product": "bedding-cj-stripe-cotton-single-set-light-brown",
+   "step": "d-bedding",
+   "z": 10,
+   "shadow_z": 9,
+   "layer": "layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+   "shadow": "shadows/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+   "atlas": {
+    "crop_px": [
+     427,
+     889,
+     844,
+     535
+    ],
+    "offset": [
+     427,
+     889
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "pillowcase",
+   "product": "pillowcase-cj-pure-linen-envelope-pair-48x74",
+   "step": "d-pillow",
+   "z": 20,
+   "shadow_z": 19,
+   "layer": "layers/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74.png",
+   "shadow": "shadows/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74.png",
+   "atlas": {
+    "crop_px": [
+     445,
+     755,
+     504,
+     258
+    ],
+    "offset": [
+     445,
+     755
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "roman-blind",
+   "product": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+   "step": "d-blind",
+   "z": 40,
+   "shadow_z": 39,
+   "layer": "layers/K-boy/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
+   "shadow": "shadows/K-boy/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
+   "atlas": {
+    "crop_px": [
+     0,
+     0,
+     611,
+     287
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "bookshelf",
+   "product": "bookshelf-cj-natural-wood-ledge-pair-42-x2",
+   "step": "d-ledges",
+   "z": 50,
+   "shadow_z": 49,
+   "layer": "layers/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
+   "shadow": "shadows/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
+   "atlas": {
+    "crop_px": [
+     1047,
+     316,
+     587,
+     225
+    ],
+    "offset": [
+     1047,
+     316
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "toys",
+   "product": "toy-cars-aliexpress-children-s-montessori-traffic-147494",
+   "step": "d-toys",
+   "z": 70,
+   "shadow_z": 69,
+   "layer": "layers/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494.png",
+   "shadow": "shadows/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494.png",
+   "atlas": {
+    "crop_px": [
+     1862,
+     835,
+     409,
+     122
+    ],
+    "offset": [
+     1862,
+     835
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  }
+ ],
+ "wheels": {
+  "roman-blind": {
+   "slot": "roman-blind",
+   "z": 40,
+   "shadow_z": 39,
+   "default": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+   "order": [
+    "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+    "roman-blind-aliexpress-modern-beige-color-flat-868827"
+   ],
+   "sets": {
+    "roman-blind-aliexpress-cordless-linen-roman-shades-632151": {
+     "step": "d-blind",
+     "slot": "roman-blind",
+     "product": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+     "card": "data/products/kids/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.json",
+     "layer": "layers/K-boy/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
+     "shadow": "shadows/K-boy/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
+     "studio": "R-nordic-boy-studio-still-roman-blind-1",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kboy-d-blind.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 128053,
+     "shadow_px": 2074,
+     "bbox_px": [
+      0,
+      0,
+      592,
+      267
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.007,
+      "grain_ratio": 1.14
+     },
+     "qa": {
+      "verdict": "PASS"
+     },
+     "atlas": {
+      "crop_px": [
+       0,
+       0,
+       611,
+       287
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null
+    },
+    "roman-blind-aliexpress-modern-beige-color-flat-868827": {
+     "step": "v-blind-2",
+     "slot": "roman-blind",
+     "product": "roman-blind-aliexpress-modern-beige-color-flat-868827",
+     "card": "data/products/kids/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827.json",
+     "layer": "layers/K-boy/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827.png",
+     "shadow": "shadows/K-boy/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827.png",
+     "studio": "R-nordic-boy-studio-still-roman-blind-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kboy-v-blind-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, wheel_fb128*.py)",
+     "alpha_px": 126187,
+     "shadow_px": 785,
+     "bbox_px": [
+      0,
+      0,
+      590,
+      270
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.023,
+      "grain_ratio": 1.053
+     },
+     "qa": {
+      "verdict": "PASS"
+     },
+     "atlas": {
+      "crop_px": [
+       0,
+       0,
+       610,
+       286
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   }
+  }
+ },
+ "roman-blind": {
+  "wheel": {
+   "slot": "roman-blind",
+   "z": 40,
+   "shadow_z": 39,
+   "default": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+   "order": [
+    "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+    "roman-blind-aliexpress-modern-beige-color-flat-868827"
+   ],
+   "sets": {
+    "roman-blind-aliexpress-cordless-linen-roman-shades-632151": {
+     "step": "d-blind",
+     "slot": "roman-blind",
+     "product": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+     "card": "data/products/kids/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.json",
+     "layer": "layers/K-boy/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
+     "shadow": "shadows/K-boy/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
+     "studio": "R-nordic-boy-studio-still-roman-blind-1",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kboy-d-blind.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 128053,
+     "shadow_px": 2074,
+     "bbox_px": [
+      0,
+      0,
+      592,
+      267
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.007,
+      "grain_ratio": 1.14
+     },
+     "qa": {
+      "verdict": "PASS"
+     },
+     "atlas": {
+      "crop_px": [
+       0,
+       0,
+       611,
+       287
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null
+    },
+    "roman-blind-aliexpress-modern-beige-color-flat-868827": {
+     "step": "v-blind-2",
+     "slot": "roman-blind",
+     "product": "roman-blind-aliexpress-modern-beige-color-flat-868827",
+     "card": "data/products/kids/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827.json",
+     "layer": "layers/K-boy/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827.png",
+     "shadow": "shadows/K-boy/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827.png",
+     "studio": "R-nordic-boy-studio-still-roman-blind-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kboy-v-blind-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, wheel_fb128*.py)",
+     "alpha_px": 126187,
+     "shadow_px": 785,
+     "bbox_px": [
+      0,
+      0,
+      590,
+      270
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.023,
+      "grain_ratio": 1.053
+     },
+     "qa": {
+      "verdict": "PASS"
+     },
+     "atlas": {
+      "crop_px": [
+       0,
+       0,
+       610,
+       286
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   }
+  }
+ },
+ "wheels_fb130": {
+  "date": "2026-12-20",
+  "brief": "status/fb130-wheels.json (round2)",
+  "qa": "status/qa/fb130-wheels-qa.json publishable_now",
+  "status": "QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/fb130_r2/publish130.py",
+  "repocheck": "scripts/render/fb130_r2/repocheck130.py",
+  "published": {
+   "default_rows": [
+    "d-bedding",
+    "d-pillow",
+    "d-ledges",
+    "d-toys"
+   ],
+   "whole_wheels": {
+    "roman-blind": [
+     "d-blind",
+     "v-blind-2"
+    ]
+   }
+  },
+  "kept_out": [
+   "d-basket",
+   "d-cushion",
+   "d-pencup",
+   "v-bedding-2"
+  ],
+  "atlas": "review manifest only: the share build is at 496/500 files; the atlas pages are the site build's (make-tour-room.ts, frontend-dev) and this frame has none yet; each row/set carries its atlas crop and offset; 0 share-build files added",
+  "notes": []
+ }
+}

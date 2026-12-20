@@ -1,0 +1,369 @@
+{
+ "id": "nordic-girl-K-girl-wheels-fb130",
+ "frame": "K-girl",
+ "room": "girl",
+ "style": "nordic",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/fb119-rooms-2026-12-18/prep-gemini/plate-nordic-girl-K-girl-fb124.jpg",
+ "status": "QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
+ "note": "The frame has no layer manifest yet; this file carries the QA-passed default rows (`layers`, z = the FB130 cut order) and the whole wheels on them. Compose: the plate (LANCZOS to the canvas), then per row its shadow (multiply) and its layer (straight alpha) in z order, then the light rows (screen x (1 - max alpha of every row)).",
+ "layers": [
+  {
+   "slot": "bedding",
+   "product": "bedding-cj-muslin-cotton-duvet-dune",
+   "step": "d-bedding",
+   "z": 10,
+   "shadow_z": 9,
+   "layer": "layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+   "shadow": "shadows/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+   "atlas": {
+    "crop_px": [
+     420,
+     899,
+     843,
+     544
+    ],
+    "offset": [
+     420,
+     899
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "roman-blind",
+   "product": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+   "step": "d-blind",
+   "z": 50,
+   "shadow_z": 49,
+   "layer": "layers/K-girl/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
+   "shadow": "shadows/K-girl/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
+   "atlas": {
+    "crop_px": [
+     0,
+     0,
+     630,
+     360
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "bookshelf",
+   "product": "bookshelf-cj-natural-wood-ledge-pair-42-x2",
+   "step": "d-ledges",
+   "z": 60,
+   "shadow_z": 59,
+   "layer": "layers/K-girl/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
+   "shadow": "shadows/K-girl/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
+   "atlas": {
+    "crop_px": [
+     955,
+     323,
+     761,
+     255
+    ],
+    "offset": [
+     955,
+     323
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "toy-basket",
+   "product": "toy-basket-cj-cotton-rope-white",
+   "step": "d-basket",
+   "z": 80,
+   "shadow_z": 79,
+   "layer": "layers/K-girl/toy-basket/toy-basket-cj-cotton-rope-white.png",
+   "shadow": "shadows/K-girl/toy-basket/toy-basket-cj-cotton-rope-white.png",
+   "atlas": {
+    "crop_px": [
+     1388,
+     1094,
+     323,
+     399
+    ],
+    "offset": [
+     1388,
+     1094
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  }
+ ],
+ "wheels": {
+  "bedding": {
+   "slot": "bedding",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "bedding-cj-muslin-cotton-duvet-dune",
+   "order": [
+    "bedding-cj-muslin-cotton-duvet-dune",
+    "bedding-cj-stripe-cotton-single-set-light-brown"
+   ],
+   "sets": {
+    "bedding-cj-muslin-cotton-duvet-dune": {
+     "step": "d-bedding",
+     "slot": "bedding",
+     "product": "bedding-cj-muslin-cotton-duvet-dune",
+     "card": "data/products/kids/bedding/bedding-cj-muslin-cotton-duvet-dune.json",
+     "layer": "layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "shadow": "shadows/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-d-bedding.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 282309,
+     "shadow_px": 959,
+     "bbox_px": [
+      441,
+      913,
+      1252,
+      1428
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.925,
+      "grain_ratio": 0.973
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "ruling R2: the footboard clip is correct (the plate footboard stays in front, nothing of the duvet over it). Low: the tapered top corner is a straight diagonal at x2, and the bunny-feet fill seam shows at x2 if looked for"
+     },
+     "atlas": {
+      "crop_px": [
+       420,
+       899,
+       843,
+       544
+      ],
+      "offset": [
+       420,
+       899
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null
+    },
+    "bedding-cj-stripe-cotton-single-set-light-brown": {
+     "step": "v-bedding-2",
+     "slot": "bedding",
+     "product": "bedding-cj-stripe-cotton-single-set-light-brown",
+     "card": "data/products/kids/bedding/bedding-cj-stripe-cotton-single-set-light-brown.json",
+     "layer": "layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "shadow": "shadows/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-v-bedding-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, wheel_fb128*.py)",
+     "alpha_px": 283980,
+     "shadow_px": 3623,
+     "bbox_px": [
+      444,
+      906,
+      1254,
+      1439
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.032,
+      "grain_ratio": 0.961
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "same clip as the default; low: the tapered corner cuts the stripes on a straight diagonal at x2"
+     },
+     "atlas": {
+      "crop_px": [
+       420,
+       896,
+       845,
+       574
+      ],
+      "offset": [
+       420,
+       896
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   }
+  }
+ },
+ "bedding": {
+  "wheel": {
+   "slot": "bedding",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "bedding-cj-muslin-cotton-duvet-dune",
+   "order": [
+    "bedding-cj-muslin-cotton-duvet-dune",
+    "bedding-cj-stripe-cotton-single-set-light-brown"
+   ],
+   "sets": {
+    "bedding-cj-muslin-cotton-duvet-dune": {
+     "step": "d-bedding",
+     "slot": "bedding",
+     "product": "bedding-cj-muslin-cotton-duvet-dune",
+     "card": "data/products/kids/bedding/bedding-cj-muslin-cotton-duvet-dune.json",
+     "layer": "layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "shadow": "shadows/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-d-bedding.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 282309,
+     "shadow_px": 959,
+     "bbox_px": [
+      441,
+      913,
+      1252,
+      1428
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.925,
+      "grain_ratio": 0.973
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "ruling R2: the footboard clip is correct (the plate footboard stays in front, nothing of the duvet over it). Low: the tapered top corner is a straight diagonal at x2, and the bunny-feet fill seam shows at x2 if looked for"
+     },
+     "atlas": {
+      "crop_px": [
+       420,
+       899,
+       843,
+       544
+      ],
+      "offset": [
+       420,
+       899
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null
+    },
+    "bedding-cj-stripe-cotton-single-set-light-brown": {
+     "step": "v-bedding-2",
+     "slot": "bedding",
+     "product": "bedding-cj-stripe-cotton-single-set-light-brown",
+     "card": "data/products/kids/bedding/bedding-cj-stripe-cotton-single-set-light-brown.json",
+     "layer": "layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "shadow": "shadows/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-v-bedding-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, wheel_fb128*.py)",
+     "alpha_px": 283980,
+     "shadow_px": 3623,
+     "bbox_px": [
+      444,
+      906,
+      1254,
+      1439
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.032,
+      "grain_ratio": 0.961
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "same clip as the default; low: the tapered corner cuts the stripes on a straight diagonal at x2"
+     },
+     "atlas": {
+      "crop_px": [
+       420,
+       896,
+       845,
+       574
+      ],
+      "offset": [
+       420,
+       896
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   }
+  }
+ },
+ "wheels_fb130": {
+  "date": "2026-12-20",
+  "brief": "status/fb130-wheels.json (round2)",
+  "qa": "status/qa/fb130-wheels-qa.json publishable_now",
+  "status": "QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/fb130_r2/publish130.py",
+  "repocheck": "scripts/render/fb130_r2/repocheck130.py",
+  "published": {
+   "default_rows": [
+    "d-blind",
+    "d-ledges",
+    "d-basket"
+   ],
+   "whole_wheels": {
+    "bedding": [
+     "d-bedding",
+     "v-bedding-2"
+    ]
+   }
+  },
+  "kept_out": [
+   "d-cushion",
+   "d-pencup",
+   "d-pillow",
+   "d-toy",
+   "v-blind-2"
+  ],
+  "atlas": "review manifest only: the share build is at 496/500 files; the atlas pages are the site build's (make-tour-room.ts, frontend-dev) and this frame has none yet; each row/set carries its atlas crop and offset; 0 share-build files added",
+  "notes": [
+   "the bed group reads complete only with the pillow, cushion and bunny rows, which fail; publish together with them after their $0 fixes, or check the bed reads without them"
+  ]
+ }
+}
