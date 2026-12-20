@@ -434,6 +434,39 @@ def inpaint(c, sid, J):
     print(sid, 'inpaint', int(m.sum()))
 
 
+def scale_about(c, sid, J):
+    """room-wheel 4 size against the card: the layer and its shadow scaled by json.s about json.anchor (a hanging lamp's
+    ceiling mount, so the mount stays on the ceiling); 0.45 px blur on a downscale; recorded with the card size and the
+    measured px/cm in json.why"""
+    d = W.sdir(c, sid)
+    L = cv2.imread(os.path.join(d, 'layer.png'), cv2.IMREAD_UNCHANGED).astype(np.float32)
+    S = cv2.imread(os.path.join(d, 'shadow.png'), cv2.IMREAD_UNCHANGED).astype(np.float32)
+    s_, (ax, ay) = float(J['s']), J['anchor']
+    M = np.float32([[s_, 0, ax - s_ * ax], [0, s_, ay - s_ * ay]])
+    h, w = L.shape[:2]
+    a = L[..., 3:4] / 255.0
+    pm = np.dstack([L[..., :3] * a, a])
+    wp = cv2.warpAffine(pm, M, (w, h), flags=cv2.INTER_AREA, borderValue=0)
+    if s_ < 1:
+        wp = cv2.GaussianBlur(wp, (0, 0), 0.45)
+    wa = np.clip(wp[..., 3], 0, 1)
+    rgb = wp[..., :3] / np.maximum(wa, 1e-4)[..., None]
+    out = np.dstack([np.clip(rgb + 0.5, 0, 255), wa * 255 + 0.5]).astype(np.uint8)
+    D = cv2.warpAffine(255 - S, M, (w, h), flags=cv2.INTER_AREA, borderValue=0)
+    S2 = np.clip(255 - D + 0.5, 0, 255).astype(np.uint8)
+    S2[S2 > 251] = 255
+    for f, im in (('layer', out), ('shadow', S2)):
+        cv2.imwrite(os.path.join(d, f + '.png'), im)
+        cv2.imwrite(os.path.join(d, f + '.cut.png'), im)
+    ys, xs = np.nonzero(out[..., 3] > 127)
+    cj = os.path.join(d, 'cut.json')
+    r = json.load(open(cj))
+    r.update(bbox_px=[int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())], alpha_px=int((out[..., 3] > 0).sum()), post130_scale=s_)
+    json.dump(r, open(cj, 'w'), indent=1)
+    record(d, dict(fix='scale_about', opts=J))
+    print(sid, 'scale_about', s_, r['bbox_px'])
+
+
 FIX = {}
 
 
@@ -448,7 +481,7 @@ def redo(c, sid):
 
 
 if __name__ == '__main__':
-    FIX.update({'add_dark': add_dark, 'drop_box': drop_box, 'keep_light': keep_light, 'hem': hem, 'hem_poly': hem_poly, 'poly': poly, 'shadow_near': shadow_near, 'hole': hole, 'shadow_blur': shadow_blur, 'copy_from': copy_from, 'lab_shift': lab_shift, 'shift': shift, 'inpaint': inpaint})
+    FIX.update({'add_dark': add_dark, 'drop_box': drop_box, 'keep_light': keep_light, 'hem': hem, 'hem_poly': hem_poly, 'poly': poly, 'shadow_near': shadow_near, 'hole': hole, 'shadow_blur': shadow_blur, 'copy_from': copy_from, 'lab_shift': lab_shift, 'shift': shift, 'inpaint': inpaint, 'scale_about': scale_about})
     if sys.argv[1] == 'redo':
         c = W.load_cfg(sys.argv[2])
         for sid in sys.argv[3].split(','):

@@ -5533,15 +5533,163 @@
      "desk-lamp, wall-sconce, tray, pen cup, bookends, magazine holder, shelf vase: single picks"
     ]
    }
+  },
+  "corridor": {
+   "C0": {
+    "plate": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-nordic-hall-C0-t0.jpg",
+    "canvas": [
+     2720,
+     1530
+    ],
+    "cfg": "$HD_SCRATCH/fb130/corridor/C0/cfg.json",
+    "spend_usd": 0.1026,
+    "ledger_rows": [
+     "FB130-C0-d-lantern"
+    ],
+    "dropped_takes": {},
+    "combos": {
+     "n": 0,
+     "all_zero": true
+    },
+    "rnd2_note": "no two wheel zones of this frame overlap (the boxes are disjoint): each option alone covers every combination",
+    "slots": {
+     "ceiling-lights": {
+      "default": {
+       "step": "d-lantern",
+       "product": "ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair",
+       "set_products": null,
+       "layer": "$HD_SCRATCH/fb130/corridor/C0/d-lantern/layer.png",
+       "shadow": "$HD_SCRATCH/fb130/corridor/C0/d-lantern/shadow.png",
+       "how": "nano-banana-2 2K edit FB130-C0-d-lantern",
+       "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-C0-d-lantern.json",
+       "refs": [
+        "R-nordic-hall-studio-still-ceiling-lights-1"
+       ],
+       "bbox_px": [
+        1290,
+        115,
+        1429,
+        254
+       ],
+       "alpha_px": 11175,
+       "shadow_px": 2745,
+       "rnd2_changed_outside": 0,
+       "pasted": {
+        "score": 4.88,
+        "fails": [
+         "SHARP 0.67 (softer)",
+         "GRAIN 6.32 (noisier than the plate)",
+         "LAMP looks lit, outside G1.10's H/S"
+        ],
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0,
+        "sharp_ratio": 0.669,
+        "grain_ratio": 6.316,
+        "black": {
+         "p05_L": 69.66,
+         "plate_p05_L": 18.05,
+         "below_by": 0.0
+        },
+        "light": null,
+        "contact": null,
+        "lamp": {
+         "shade_L": 93.0,
+         "H": 41.3,
+         "S": 25.6,
+         "light_layer_mean": 5.93,
+         "verdict": "looks lit, outside G1.10's H/S"
+        },
+        "frame_px": 10128,
+        "note": null
+       },
+       "pasted_default": null,
+       "pixcheck": {
+        "x1": "no copy",
+        "x1_detail": {
+         "worst": {
+          "photo": "00.jpg",
+          "inliers": 0,
+          "ncc_hf": null
+         },
+         "photos": 7
+        },
+        "x3": "no copy",
+        "x3_detail": {
+         "worst": {
+          "photo": "00.jpg",
+          "inliers": 0,
+          "ncc_hf": null
+         },
+         "photos": 7
+        }
+       },
+       "code_fixes": [
+        {
+         "fix": "poly",
+         "opts": {
+          "band": 4,
+          "r": 10,
+          "soften": 3
+         }
+        },
+        {
+         "fix": "scale_about",
+         "opts": {
+          "s": 0.55,
+          "anchor": [
+           1360,
+           116
+          ],
+          "why": "drawn 255 px wide for a 40 cm lantern; the corridor ceiling at that depth ~380 px for ~115 cm (3.3 px/cm) -> 132 px; x0.52-0.55 about the ceiling mount"
+         }
+        }
+       ],
+       "refit": null,
+       "true_black": false,
+       "finish": {
+        "how": "no SHARP/GRAIN pass: the grain pass smoothed the paper ribs (a product feature); the cut + the lamp in code only"
+       },
+       "eye": null,
+       "atlas": "pack the 140x140 bbox crop (layer + its shadow ring, pad 8 px) into the frame's existing atlas sheet; offset = bbox origin 1290,115"
+      },
+      "options": []
+     }
+    },
+    "open": [
+     "the far lantern of the pair only (the near one is above the frame by the slot); the shade lit in code with a glow row (wheel_fb128_lamp.py, floor kind)",
+     "the edit hung the lantern on a short white stem (a pendant) and drew it 1.9x the card: scaled x0.55 about the ceiling mount in code; the edit warmed the corridor ceiling (not carried: only the lantern pixels are in the layer)",
+     "no SHARP/GRAIN finish on the lantern: the grain pass smoothed its paper ribs (a product feature); GRAIN 6.3 flagged as texture (as the weave/waffle over-flag)",
+     "the card says semi-flush; the edit hung it on a ~10 cm white stem: the designer accepts or a retake"
+    ],
+    "waiting": [
+     "ceiling-lights option 2 (silk pumpkin lantern): no QA-passed still",
+     "gallery-art, picture-lights, gallery-stool, runner-rug: no stills / empty",
+     "hall slots seen in C0 (bench cushion, basket, console items) are H0 slots; not drawn here"
+    ]
+   }
+  },
+  "entrance": {
+   "D0": {
+    "skipped": "the D0 plate is the porch (outside the door): its slots (door-mat, exterior-wall-light, hanging-planter) are exterior; no interior slot. The exterior wall light has no QA-passed still; door-mat and hanging-planter have no nordic pick"
+   }
   }
  },
  "spend": {
-  "fb130_usd": 2.5814,
-  "calls": 25,
-  "render_ledger": 70.4973,
+  "fb130_usd": 2.684,
+  "calls": 26,
+  "render_ledger": 70.5999,
   "sweep_ledger": 6.0561,
-  "total": 76.5534,
+  "total": 76.656,
   "stop": 78.5,
-  "left": 1.9466
- }
+  "left": 1.844
+ },
+ "order_done": [
+  "bath B2/B1",
+  "boy K-boy",
+  "girl K-girl",
+  "work W0",
+  "corridor C0 (D0 skipped)"
+ ],
+ "atlas": "share build at 496/500 files: no new per-layer files are planned. Each layer (and its shadow, and a lamp light.png) is to be packed as its bbox crop (pad 8 px) into the frame's existing atlas sheet, with the bbox origin as the offset in the frame manifest (see atlas per entry); options of one slot share one atlas row",
+ "qa_handoff": "review sheets x1|zoom: assets/renders/fb130-wheels-2026-12-20/sheet-nordic-<room>-<frame>.jpg; layers in $HD_SCRATCH/fb130/<room>/<frame>/<step>/{layer,shadow,light}.png; gates in $HD_SCRATCH/fb130/<room>/<frame>/gates.json; post130.json per step lists every code fix; re-run: post130.py redo, wheel_fb128_finish.py, wheel_fb130.py stack"
 }
