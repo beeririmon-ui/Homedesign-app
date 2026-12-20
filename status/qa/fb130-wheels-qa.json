@@ -786,5 +786,213 @@
    "fail": 5,
    "hold": 0
   }
+ },
+ "round3": {
+  "date": "2026-12-20",
+  "by": "qa-agent",
+  "scope": "FB130 round 3 re-QA, changed items only (EFF1.2): B1 v-curtain-2 and v-curtain-3 (hems, the foot patch), K-girl d-pillow (polygon clip and the x 842 edge), d-toy (hand re-cut), d-pencup (stain), and the four W0 round-2 layers never QA'd (d-sconce, d-lamp, v-curtains-2, v-curtains-3); every combination they take part in; the B2 size fails recorded as listed; a sha256 spot check of the round-3 publish rows",
+  "method": [
+   "independent recomposite from the scratch layers with my round-2 script, unchanged (scratchpad qa130r3/rebuild.py): plate LANCZOS to 2720, shadow multiply, layer over, light screen x (1 - every alpha)",
+   "RND2: each option against the default stack outside the union of its zone and the default's; every multi-slot combination (K-girl 1; B1 and W0 have one wheel each, so no multi-slot combination); defaults against the plate outside the union of the default zones",
+   "before | after by eye at x1 and x2 (x3-x4 only to locate): before = <step>/qa2/ for B1 and K-girl, <step>/qa1/ for W0 (the W0 round-2 files are byte-identical to their qa2 copies); alpha maps on a green ground; K-girl also built without the bunny row (default bedding and v-bedding-2), and in the state of the published K-girl manifest",
+   "colour: median Lab at alpha 255 against the target in the step record (W0 curtains: the QA round-1 target, our still curtains-2 at 69/4/16 x the room shift); dark-pixel counts on the K-girl pen cup's front face, qa2 against round 3",
+   "the site engine read for the 'bunny always on' claim: site/web/src/tour/fx.ts (reveal effects pose each slot on its own), engine.ts (visible set, the internal build's public:false slots), data.ts (reveal_with)",
+   "repo: scripts/render/tests 12 passed; scripts/render/fb130_r2/repocheck130.py B2 B1 K-boy K-girl with HD_SCRATCH: 0 px outside the union, all identical to the QA-seen scratch; my own sha256 walk (scratchpad qa130r3/shacheck3.py) of every scratch=qa2 row of the four review manifests against <step>/qa2/",
+   "no render, no spend, nothing published, no approval changed"
+  ],
+  "bottom_line": "MOSTLY PASS: 6 of 9 changed layers pass and 3 fail. RND2 is 0 in every option, the one K-girl multi-slot combination, and every default stack. Passes: B1 v-curtain-2 and v-curtain-3 (the hems are clean, the bite and the grey foot patch are gone, and v-curtain-3 has its own soft hem shadow), so the B1 curtain wheel is whole. K-girl d-pencup passes (the blotch is gone: 0 px under L* 65 on the front face, against 228 in qa2; core 80.8/11/33). W0 d-lamp passes (the tan box and the wall wedge are gone), and so do W0 v-curtains-2 and v-curtains-3 (the shadow band and the smudge are gone; colour 50.6/4/21 and 60.8/3/16, on target), so the W0 curtain wheel is whole. Fails: (1) K-girl d-pillow. The 'bunny always on' condition is not confirmed. d-toy fails this round, so it does not ship with the pillow; the reveal effects pose each slot on its own; and the public build drops public:false slots. Without the bunny, the clip leaves a 30 x 15 px rectangular notch in the front pillow's top edge plus an orphan fragment (x2, faint at x1). (2) K-girl d-toy. The halo and the leg step are fixed, but the hand polygon keeps dark raw background (L* 37 against the pillow's 68) in the gap between the left foot and the body (x1). With v-bedding-2, the recut also uncovers that layer's painted bunny knee as a ghost knee below the right knee (x1). (3) W0 d-sconce. The tan box is gone and the sun stripes are back, but the keep_colour cable step leaves grey flecks, rail boxes and a light strip along the cable (x2, faint at x1). All three fixes are $0. The B2 v-smalls-r, d-cup-r and d-vase-r are listed (size after retake) and were not re-checked. The round-3 publish is sha256-identical to the qa2 copies QA passed (28 files, 23 rows, 4 manifests). Outside the brief but blocking: the published K-girl bedding wheel (HD_PUBLIC=0) shows pillow-ruffle fragments (d-bedding) and the bunny's legs (v-bedding-2) on a bed that has no pillow or bunny row",
+  "layers": {
+   "B1": {
+    "v-curtain-2": {
+     "verdict": "PASS",
+     "note": "x1-x2: the floor-tone bite is filled with the fabric, and the fold ends are a clean stepped hem. The default shadow is kept and the track stays black. Changed vs qa2: 3975 px, all inside the hem box; the shadow is unchanged. Info: a faint light tick on the front panel's right edge at x2 (also in qa2), under the EFF1.3 line"
+    },
+    "v-curtain-3": {
+     "verdict": "PASS",
+     "note": "x1-x2: the feet are solid; the grey cloud patch and the smear under the hem are gone; its own hem shadow is soft and short. Changed vs qa2: 6409 px layer and 7609 px shadow, all inside 1478-1778 x 1279-1502. Low (FB130-L6): at x2 the front panel's foot steps from a flat cut to a diagonal (about x 1700-1760, y 1395-1460); it reads as drape"
+    }
+   },
+   "K-girl": {
+    "d-pillow": {
+     "verdict": "FAIL",
+     "severity": "medium",
+     "reason": "The round-2 fail is fixed when the bunny is on: the ruffle corner is round again, the wisp is gone, and only a 2-3 px wall gap is left between the ruffle and the bunny. The condition 'acceptable because the bunny is a default row that is always on' is not confirmed. (a) d-toy fails this round (below), so the pillow would ship without it. (b) The engine does not keep the bunny on. The reveal effects pose each slot on its own at its own depth or turn (fx.ts revealScan / staggered reveal), so the pillow is on screen before the bunny. The public build also drops public:false slots, and the owner opens products one at a time. (c) Without the bunny, the clip polygon [842-875 x 722-792] cuts a 30 x 15 px rectangular notch into the front pillow's top edge (about x 846-876, y 776-792) and leaves an orphan pillow stub right of it (x 876-890). At x2 it is clear and at x1 it is faint, in both beddings",
+     "fix": "End the clip polygon at the front pillow's top edge (about y 776), so it takes only the pale wall bits above it. Continue the pillow's top outline across x 842-890 from its neighbours, and keep the round ruffle. The layer must then read whole with the bunny off. Re-check without d-toy and with it",
+     "fix_kind": "$0",
+     "owner": "render-agent",
+     "alternative": "If a layer that reads whole alone cannot be made, the manager decides, with frontend-dev: d-pillow ships only together with d-toy, both are public together, and the K-girl tour data sets reveal_with so the two enter as one. QA would then re-check the reveal"
+    },
+    "d-toy": {
+     "verdict": "FAIL",
+     "severity": "medium",
+     "reason": "The round-2 items are fixed. The left leg and foot are one piece (no box step); the wall halo round the ears and head is gone at x1; the right-foot bedding box is gone. A soft contact shadow is there. New: (1) x1, clear at x2: the hand polygon (points 745,902 -> 760,900 -> 780,910 -> 793,930) keeps the raw edit's dark background in the gap between the upturned left foot and the body, a dark brown wedge with straight edges at about x 762-810, y 905-945 (L* 37, against the pillow's 68 around it). (2) x1 with v-bedding-2 only: the recut no longer covers the bunny knee that is painted into the v-bedding-2 layer (x 847-903, y 907-987), so a grey ghost knee shows below the bunny's right knee (about x 850-900, y 960-990), with a dark box right of the right arm (about x 945-958, y 900-955). The qa2 cut hid both under its bedding box",
+     "fix": "(1) Take the foot-body gap out of the polygon: follow the foot's right edge and the leg's top edge, so the pillow shows in the gap. (2) Fill the bunny pixels in v-bedding-2 with the striped duvet around them (x 840-960, y 880-990), as a new file v-bedding-2-r3, never overwriting the published one; or, if that cannot be clean, extend the bunny's own knee and seat to cover it. Re-check both beddings with the bunny on and off",
+     "fix_kind": "$0",
+     "owner": "render-agent (the new v-bedding-2 row: manager)",
+     "low": "FB130-L6: at x2, a slightly pinker, flat strip right of the head (about x 922-932, y 720-785, a* 6.4 against the face's 4.8), a thin spike between the ears, and the foot's squared bottom-left corner"
+    },
+    "d-pencup": {
+     "verdict": "PASS",
+     "note": "x1-x2: the walnut blotch is gone. On the front face (x 2366-2452, y 830-912): 0 px under L* 65 (qa2: 228) and 27 px under L* 72, which are grain flecks. Core 80.8/11.0/33.0 against the target 81.3/11/33, dE00 about 0.3. The refill reads as beech grain, with no smooth patch at x2. Info: two or three faint specks at the upper right at x2.4 only (render-agent's note), under the EFF1.3 line"
+    }
+   },
+   "W0": {
+    "d-sconce": {
+     "verdict": "FAIL",
+     "severity": "medium",
+     "reason": "The round-1 items are fixed: the tan box behind the shade is gone (cut to the trapezoid); the plate's sun stripes show again round the cable; the grey smudge at the cable foot is gone. The shade and arm are faithful to our still (black swing arm, square wall plate, cream drum shade, plug cable). The arm is true black under G3. New, at x2 and faint at x1: the keep_colour box [764-816 x 642-1166] keeps edit pixels next to the cable. The cable's connected component is 42 px wide and 6331 px, where the cable alone is about 4 px wide. Seen: grey flecks left of the cable (about x 752-781, y 1020-1085); small grey boxes where the cable crosses the dado rail (x 768-781, y 947-955, plus a separate 13 x 8 px fragment); a light vertical strip right of the cable (x 794-799, y 1000-1120); a fragment at the foot (x 803-811, y 1154-1166)",
+     "fix": "Keep only the cable's thin line (a width filter of about 6 px round its centre line, or a hand polyline of the cable with band 2). Drop the flecks, the rail boxes, the light strip and the foot fragment, so the plate shows there. Then re-make light.png from the new alpha",
+     "fix_kind": "$0",
+     "owner": "render-agent"
+    },
+    "d-lamp": {
+     "verdict": "PASS",
+     "note": "x1-x2: the tan box at the shade's left side and the white wedge are gone; the shade's left edge is a clean pleated diagonal. Faithful to our still (white pleated shade, stacked wooden balls, round base). It reads lit, which is the known G1.10 H/S flag. Low (FB130-L6): ragged white wisps on the shade's top rim at x2 (also in qa1). The shadow file is almost empty (4 px), but the base's own dark lower edge grounds it at x1-x2"
+    },
+    "v-curtains-2": {
+     "verdict": "PASS",
+     "note": "x1-x2: the hard shadow band below the sill is gone. Colour 50.6/4/21 against the target 51/~/21 (our still curtains-2 at 69/4/16 x the default's room shift), on target; it reads warm flax-khaki in the room. Low (FB130-L6): a flat floor-tone box with a hard right edge behind the rear fold at the hem (about x 560-605, y 1340-1372), the same as in the published d-curtains default (a common geometry; in the round-1 pass of the default)"
+    },
+    "v-curtains-3": {
+     "verdict": "PASS",
+     "note": "x1-x2: the C-shaped smudge on the left wall is gone. Colour 60.8/3/16 against the target 61/~/16. Low (FB130-L6): the same floor-tone box behind the rear fold as v-curtains-2 and the default, and a thin light sliver on the left edge at the floor (x2)"
+    }
+   },
+   "B2": {
+    "v-smalls-r": {
+     "verdict": "LISTED",
+     "reason": "listed: size after retake (0.90 of the card after the one retake; studio-stills 7, second rejection). Not re-checked"
+    },
+    "d-cup-r": {
+     "verdict": "LISTED",
+     "reason": "listed: size after retake (0.82). Not re-checked"
+    },
+    "d-vase-r": {
+     "verdict": "LISTED",
+     "reason": "listed: size after retake (0.80). Not re-checked; v-vase-2 (PASS) stays held, because its wheel has no default"
+    }
+   }
+  },
+  "combinations": {
+   "rnd2": {
+    "B1": {
+     "options": 0,
+     "multi_combos": 0,
+     "defaults_vs_plate": 0,
+     "note": "one wheel; the zones of d-mat and both options overlap (1720 / 1768 px), covered by the option composites"
+    },
+    "K-girl": {
+     "options": 0,
+     "multi_combos": 1,
+     "worst_px": 0,
+     "defaults_vs_plate": 0,
+     "note": "bedding x pillow x cushion x toy: the zones overlap; the bedding x blind combination is 0"
+    },
+    "W0": {
+     "options": 0,
+     "multi_combos": 0,
+     "defaults_vs_plate": 0,
+     "note": "one wheel; the light zones of d-sconce and d-lamp overlap both curtain options, and every option composite is 0 outside the union"
+    }
+   },
+   "eye": "K-girl: built with the bunny on and off, in both beddings (see d-pillow and d-toy). B1: both options with d-mat, d-brush and d-stand read natural. W0: both curtain options with d-lamp, d-sconce and the light rows read natural; the sconce flecks show in every state"
+  },
+  "outside_brief_finding": {
+   "id": "R3-K1",
+   "severity": "medium",
+   "visible": "x1",
+   "what": "The K-girl review manifest (HD_PUBLIC=0) publishes the bedding wheel (d-bedding, v-bedding-2) without d-pillow and d-toy, which have never passed. In that state, d-bedding shows pillow-ruffle fragments on the mattress at the head of the bed (about x 540-720, y 930-1000). v-bedding-2 also shows the bunny's legs, seat and pillow fragments painted into its layer (about x 540-960, y 900-1000), with no bunny. The bed group was always going to read whole only with the pillow and bunny rows (QA round-1 note); this check confirms it in the published state",
+   "fix": "The manager decides: either pull the K-girl bedding wheel from the review manifest until d-pillow and d-toy pass and ship with it, or have render-agent make bedding layers that read whole alone (fill the pillow and bunny remnants as new -r3 files). No public impact (HD_PUBLIC=0), but it blocks HD_PUBLIC=1",
+   "owner": "manager (render-agent for the files)"
+  },
+  "publish_check": {
+   "result": "PASS",
+   "detail": "all 28 asset files of the 23 scratch=qa2 rows in the four review manifests (B2 d-towels, d-basket, d-curtain-r, v-curtain-2, v-curtain-3, d-ring, v-ring-2; B1 d-stand; K-boy v-bedding-2, d-pencup, d-cushion, d-basket-r; K-girl d-cushion, v-blind-2) are sha256-identical to <step>/qa2/. Every qa2 copy is older than the QA round-2 commit 0a80dd79. repocheck130 agrees: 0 px outside the union, all identical"
+  },
+  "publishable_now": {
+   "rule": "HD_PUBLIC=0 only. A wheel is whole only when its default and every option pass; a default row may go alone when its own layer passes and reads whole without the failing rows. These add to the rows already published",
+   "whole_wheels": [
+    {
+     "frame": "B1",
+     "slot": "shower-curtain",
+     "sets": [
+      "d-curtain (already published)",
+      "v-curtain-2",
+      "v-curtain-3"
+     ]
+    },
+    {
+     "frame": "W0",
+     "slot": "curtains",
+     "sets": [
+      "d-curtains (already published)",
+      "v-curtains-2",
+      "v-curtains-3"
+     ]
+    }
+   ],
+   "default_rows": [
+    {
+     "frame": "K-girl",
+     "steps": [
+      "d-pencup"
+     ],
+     "note": "its zone does not overlap the bed group"
+    },
+    {
+     "frame": "W0",
+     "steps": [
+      "d-lamp (layer, shadow and its light row)"
+     ],
+     "note": "RND2 0 without d-sconce; its light row is re-made from the new alpha"
+    }
+   ],
+   "not_now": "K-girl d-pillow and d-toy (and the bed group, R3-K1); W0 d-sconce; the B2 listed items (v-smalls-r, d-cup-r, d-vase-r) and the wheels that wait on them (the soap wheel, the vase wheel with v-vase-2); the holds in the rulings (B1 candle beige default, W0 magazine retake)"
+  },
+  "fix_list": [
+   {
+    "frame": "K-girl",
+    "step": "d-pillow",
+    "fix": "end the clip at the front pillow's top edge and continue the outline across x 842-890, so the layer reads whole with the bunny off",
+    "kind": "$0",
+    "owner": "render-agent"
+   },
+   {
+    "frame": "K-girl",
+    "step": "d-toy",
+    "fix": "take the foot-body gap out of the polygon; clean the bunny knee in v-bedding-2 as a new -r3 file (or cover it with the bunny's knee); re-check both beddings with the bunny on and off",
+    "kind": "$0",
+    "owner": "render-agent (the new row: manager)"
+   },
+   {
+    "frame": "W0",
+    "step": "d-sconce",
+    "fix": "keep only the cable's thin line; drop the flecks, rail boxes, light strip and foot fragment; re-make light.png",
+    "kind": "$0",
+    "owner": "render-agent"
+   },
+   {
+    "frame": "K-girl",
+    "step": "bedding wheel (published)",
+    "fix": "R3-K1: pull it from the review manifest until the bed group passes, or make the bedding layers read whole alone",
+    "kind": "decision + $0",
+    "owner": "manager"
+   }
+  ],
+  "listed": [
+   "B2 v-smalls-r: size after retake (0.90)",
+   "B2 d-cup-r: size after retake (0.82)",
+   "B2 d-vase-r: size after retake (0.80)"
+  ],
+  "backlog_low": [
+   "FB130-L6"
+  ],
+  "counts": {
+   "layers_checked": 9,
+   "pass": 6,
+   "fail": 3,
+   "listed": 3,
+   "outside_brief": 1
+  }
  }
 }
