@@ -9771,5 +9771,170 @@
    "cap": 77.0,
    "left": 3.541
   }
+ },
+ "round5": {
+  "date": "2026-12-20",
+  "status": "A published (HD_PUBLIC=0); B code fixes in scratch, not published, waiting for re-QA (EFF1.2: only these layers)",
+  "publish": {
+   "tool": "scripts/render/fb128_r5/publish5.py (checks: round-4 QA PASS, RND2 0, scratch files older than the round-4 B commit 7b94ac2a)",
+   "repocheck": "scripts/render/fb128_r4/repocheck4.py MB0 MB1 H0, before each commit and after B: MB0 3 combos 0 px, MB1 36 combos 0 px, H0 4 combos 0 px; every published file sha256-identical to the scratch file QA saw",
+   "MB0": {
+    "manifest": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB0.json (extended)",
+    "bedside-sconces": [
+     "d-bedwall-r default row only: layers/MB0/bedside-sconces/bedside-sconces-cj-linen-half-drum-black-trim-r4.png (+ shadow)",
+     "light row light/MB0/bedside-sconces/bedside-sconces-cj-linen-half-drum-black-trim-r4.png (screen x (1 - every alpha))"
+    ]
+   },
+   "MB1": {
+    "manifest": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB1.json (extended)",
+    "candle-holders": [
+     "d-candles default row only: layers/MB1/candle-holders/candle-holders-cj-travertine-pedestal-r4.png (+ shadow)"
+    ],
+    "rug": [
+     "d-rug default stack row (not a wheel): layers/MB1/rug/rug-placeholder-nordic-mb1-oat-flat-weave-r4.png (+ shadow); the studio's 'coming soon' placeholder rug, no SKU, product id after the house's rug-placeholder-* naming, row marked placeholder: true"
+    ]
+   },
+   "new_files": "every new file at a -r4 path; no existing file overwritten",
+   "R4-7": "the top-level `note` of both manifests rewritten (it said 'No light rows (no lamp published)'); each manifest gets a wheels_fb128_r5 block",
+   "kept_out": [
+    "MB0 v-sconces-2",
+    "MB1 v-candles-2",
+    "MB1 d-trinket-r (HOLD R3-4)",
+    "MB1 d-right",
+    "MB1 v-bedding-4",
+    "every MB0 bedding/throw/pillowcase/cushion/vase/trinket/candle/floor-lamp/magazine layer",
+    "H0 key-tray, basket, storage"
+   ],
+   "assets_manifest": "7 new rows (MB0 sconce layer, shadow, light; MB1 candles layer, shadow; rug layer, shadow); the two manifest rows updated (sha256, bytes, status)",
+   "frontend": "wheel_manifest rows unchanged (same files); MB0 now has a top-level `light` row list; MB1 has two more default rows (rug z 10, candle-holders)"
+  },
+  "fixes": {
+   "tools": [
+    "scripts/render/fb128_r5/postfix5.py (new ops: plate_line_cover, hem, band_from, drop_small, smooth_outline, face_rebuild; smooth, inpaint_dark, clone, minus, defringe, shadow_ring as fb128_r3/postfix.py)",
+    "scripts/render/fb128_r5/spec{MB0,H0}.json (the record)",
+    "scripts/render/fb128_r5/rnd2_5.py (new region inside the qa4 region)",
+    "scripts/render/fb128_r5/sheet5.py"
+   ],
+   "start": "before any fix the round-4 layer, shadow, postfix/settle/cut json of each step was saved to <step>/qa4/ (the files QA saw); every fix runs from qa4/, so it re-runs. gates.r4.json kept beside gates.json. No settle this round (settle re-jagged the storage base edge, so it was not kept)",
+   "what": {
+    "MB0": {
+     "d-bedding": "R4-1: left of the drape the layer now shows the plate's own wall, skirting and floor, sampled along the lines through the wainscot's vanishing point (1423, 662) from beyond the mattress (per row: mattress width + 10 px; the floor below the last row mirrored), tone-matched to the plate round it (corr clamped 16), the sample only over the mattress footprint and a band parallel to the drape; opaque over the mattress. R4-2: the foot hem rebuilt (x 785-1268): hem line from the rail up (median 31, sigma 8), a 5 px soft duvet-to-rail ramp from per-column clean tones with the grain kept, ragged cream bits under the hem replaced by the rail, a soft shade under the hem, specks/stains above inpainted; the pale blob and two stain patches smoothed; specks on the left drape foot inpainted",
+     "v-bedding-3": "R4-1 the same cover; R4-3 the d-bedding blotch smoothing (box 400-536 x 1362-1482, median 45, grain 0.2) and its speck inpaint; R4-4 the band under the pillows (1430-1965 x 935-1012) rebuilt from d-bedding's clean band times this bedding's per-column colour ratio on the rows below: no hard line, no white dashes",
+     "v-bedding-4": "as v-bedding-3"
+    },
+    "H0": {
+     "d-storage": "R4-5: the 3 detached white specks dropped (17, 10, 10 px) and their hole in the contact shadow inpainted; the black 3x2 speck recoloured from the rope 4 px right; the base contour (y >= 1460) and the left side near the speck smoothed along the arc (sigma 6 / 4) and drawn anti-aliased, never growing; edge defringed 2",
+     "v-key-tray-2": "R4-6: the dark groove on the back-right top edge (2026-2082 x 986-992) replaced by the top face 6 px lower; the front face (1948-2098 x 1009-1021) rebuilt as one face per column from its clean rows 1011-1013 with a 1.03 -> 0.85 ramp and the top face's grain (none from the chamfer edge): no seam, no doubled slab; the dark front-edge line on the left inpainted"
+    }
+   },
+   "gates": {
+    "MB0": {
+     "d-bedding": {
+      "rnd2": 0,
+      "score": 3.0,
+      "fails": [
+       "EDGE x4"
+      ],
+      "sharp": 1.148,
+      "grain": 1.043,
+      "pix": "no copy"
+     },
+     "v-bedding-3": {
+      "rnd2": 0,
+      "score": 3.0,
+      "fails": [
+       "EDGE x3"
+      ],
+      "sharp": 0.957,
+      "grain": 0.947,
+      "pix": "no copy"
+     },
+     "v-bedding-4": {
+      "rnd2": 0,
+      "score": 2.0,
+      "fails": [
+       "EDGE x2"
+      ],
+      "sharp": 0.907,
+      "grain": 0.986,
+      "pix": "no copy"
+     }
+    },
+    "H0": {
+     "d-storage": {
+      "rnd2": 0,
+      "score": 0.36,
+      "fails": [
+       "LIGHT 43 deg (indicative)"
+      ],
+      "sharp": 0.94,
+      "grain": 0.927,
+      "pix": "no copy"
+     },
+     "v-key-tray-2": {
+      "rnd2": 0,
+      "score": 1.46,
+      "fails": [
+       "LIGHT 48 deg (indicative)",
+       "CONTACT -20.6 L* (indicative)"
+      ],
+      "sharp": 1.038,
+      "grain": 0.833,
+      "pix": "no copy"
+     }
+    }
+   },
+   "rnd2": {
+    "support": "rnd2_5.py: for all 5 layers the new region (alpha > 0 or shadow < 255) lies inside the round-4 region; every changed pixel is inside it",
+    "combos": {
+     "MB0": "18 (bedding x pillowcases x cushions x throw), all 0 outside the union",
+     "H0": "2, all 0"
+    },
+    "options": "every option RND2 0 (wheel_fb128 stack)"
+   },
+   "gate_notes": [
+    "MB0 EDGE rows on the bedding layers are the drape / fold edges, as round 4 (d-bedding x4, v-bedding-3 x3, v-bedding-4 x2)",
+    "d-bedding SHARP 1.148 (band 1.15, was 1.132)",
+    "H0 d-storage SHARP 0.94 (was 0.86); v-key-tray-2 GRAIN 0.83 (was 0.88)"
+   ],
+   "sheets": [
+    "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-MB0-r5.jpg",
+    "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-H0-r5.jpg (per changed layer: before x1, before x2, after x1, after x2; before = qa4/)"
+   ]
+  },
+  "awaits_reQA": {
+   "MB0": [
+    "d-bedding (R4-1, R4-2)",
+    "v-bedding-3 (R4-1, R4-3, R4-4)",
+    "v-bedding-4 (R4-1, R4-3, R4-4)"
+   ],
+   "H0": [
+    "d-storage (R4-5)",
+    "v-key-tray-2 (R4-6)"
+   ]
+  },
+  "notes": [
+   "v-bedding-4 'grey and white dashes along the pillow line' (R4-4): with the band rebuilt they remain, and they disappear with the pillowcases off: they are the d-pillowcases layer's bottom edge (about 1507-1650 x 950-956), not the bedding; it goes with the open d-pillowcases retake",
+   "R4-8 items and the light grey strip left of the drape top (about 300-330 x 1300-1355, in qa4 too) not touched"
+  ],
+  "not_done": [
+   "MB0 d-pillowcases width (retake) and its bottom-edge dashes",
+   "MB0 d-vase size and outline",
+   "MB0 d-right / d-magazine",
+   "MB0 d-candles fringe",
+   "MB1 d-right",
+   "MB1 v-bedding-4",
+   "H0 d-basket (retake)",
+   "retakes: v-sconces-2, the raw-rim dish",
+   "R3-4 Sand tray tone (master-designer)",
+   "backlog-low: R4-8a the 4-row plate strip at the MB0 frame bottom"
+  ],
+  "spend": {
+   "this_round_usd": 0.0,
+   "calls": 0,
+   "total": 73.459,
+   "cap": 77.0,
+   "left": 3.541
+  }
  }
 }

@@ -14,10 +14,10 @@ import wheel_fb128 as W  # noqa: E402
 
 # step, swap, crop (x0, y0, x1, y1), label
 ITEMS = {
-    'MB0': [('d-bedding', {}, (120, 1250, 520, 1530), 'R4-1 d-bedding left of the drape: plate skirting and floor over the mattress ghost'),
-            ('d-bedding', {}, (640, 1430, 1300, 1530), 'R4-2 d-bedding foot hem: ragged edge, brown specks, pale blob'),
-            ('v-bedding-3', {'bedding': 'v-bedding-3'}, (120, 1250, 520, 1530), 'R4-1 v-bedding-3 left of the drape'),
-            ('v-bedding-4', {'bedding': 'v-bedding-4'}, (120, 1250, 520, 1530), 'R4-1 v-bedding-4 left of the drape'),
+    'MB0': [('d-bedding', {}, (95, 1355, 395, 1525), 'R4-1 d-bedding left of the drape: plate skirting and floor over the mattress ghost'),
+            ('d-bedding', {}, (760, 1460, 1300, 1530), 'R4-2 d-bedding foot hem: ragged edge, brown specks, pale blob'),
+            ('v-bedding-3', {'bedding': 'v-bedding-3'}, (95, 1355, 395, 1525), 'R4-1 v-bedding-3 left of the drape'),
+            ('v-bedding-4', {'bedding': 'v-bedding-4'}, (95, 1355, 395, 1525), 'R4-1 v-bedding-4 left of the drape'),
             ('v-bedding-3', {'bedding': 'v-bedding-3'}, (360, 1330, 600, 1500), 'R4-3 v-bedding-3 lower-left drape blotches'),
             ('v-bedding-4', {'bedding': 'v-bedding-4'}, (360, 1330, 600, 1500), 'R4-3 v-bedding-4 lower-left drape blotches'),
             ('v-bedding-3', {'bedding': 'v-bedding-3', 'throw': 'v-throw-2'}, (1420, 900, 1980, 1080), 'R4-4 v-bedding-3 + v-throw-2: band under the pillows'),
