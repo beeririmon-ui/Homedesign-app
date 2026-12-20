@@ -1,0 +1,72 @@
+{
+  "note": "FB-R1 (2026-12-20, the owner: \"נטמיע את כל המוצרים שכבר נעשו בחדרים הריקים שיש בסיור\"): the modern-country MB1 frame with its QA-passed products, from render-agent's wheel manifest (manifest-wheels-fb130-MB1.json; QA-passed (status/qa/fb130-mc-master-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)), behind HD_PUBLIC=0. The frame has no layer manifest yet (MOCK42): `wheels_stack` reads the manifest's `layers` as the default stack (z order) on its approved plate (LANCZOS to the canvas), its wheels and its light rows; superseded rows are left out; the gate is the manifest's own compose (tools/tour/gate_wheels.py, its repocheck). `shared`: its pages go onto the share build's shared sheets and its base is its plate's place on the empty rooms' sheet (tools/make-shared-pages.ts): no file of its own (the Artifact's 511 files). Kinds, names and depths are the site's (depth: from the product's foot in the frame and the camera's height; the order of the reveal only). Generated once by frontend-dev; edit freely.",
+  "room": "master-mb1",
+  "group": "master",
+  "frame_he": "מרגלי המיטה",
+  "style": "modern-country",
+  "name_he": "חדר שינה",
+  "layers": "assets/renders/master/modern-country/fb130-2026-12-20",
+  "manifest": "manifest-wheels-fb130-MB1.json",
+  "wheels_stack": true,
+  "shared": true,
+  "canvas": [2720, 1530],
+  "gate": {
+    "kind": "wheels",
+    "max": 3
+  },
+  "plan": "docs/house-plan.json",
+  "camera_from_manifest": true,
+  "camera_def": {
+    "loc": [1.6, 21.2, 1.05],
+    "lens": 24,
+    "u0": 0.5,
+    "v0": 0.418,
+    "yaw": 33.7
+  },
+  "camera": "MB1",
+  "plan_depth": false,
+  "room_plan": "master",
+  "styles": false,
+  "slots_file": "data/slots/master.json",
+  "names": "slot-when-provisional",
+  "sample": "sill-vase",
+  "wheels": ["sill-vase", "trinket-dish", "pillowcases"],
+  "slots": {
+    "bedding": {
+      "card": "bedding-cj-washed-linen-natural-set",
+      "kind": "surface",
+      "name_he": "מצעים",
+      "depth_m": 1.35
+    },
+    "pillowcases": {
+      "card": "pillowcases-cj-linen-pair-coconut-button",
+      "kind": "surface",
+      "name_he": "ציפיות",
+      "depth_m": 3.22
+    },
+    "nightstand-tray": {
+      "card": "desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge",
+      "kind": "surface",
+      "name_he": "מגש",
+      "depth_m": 4.37
+    },
+    "trinket-dish": {
+      "card": "trinket-dish-cj-cream-petal-dish-9",
+      "kind": "surface",
+      "name_he": "צלוחית",
+      "depth_m": 4.62
+    },
+    "shelf-vase-right": {
+      "card": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+      "kind": "surface",
+      "name_he": "כד ופך על המדף",
+      "depth_m": 3.0
+    },
+    "sill-vase": {
+      "card": "sill-vase-cj-cream-fluted-column-25",
+      "kind": "surface",
+      "name_he": "אגרטל על אדן החלון",
+      "depth_m": 6.5
+    }
+  }
+}

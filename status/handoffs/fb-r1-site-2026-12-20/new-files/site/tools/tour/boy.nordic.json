@@ -1,0 +1,89 @@
+{
+  "note": "FB-R1 (2026-12-20, the owner: \"נטמיע את כל המוצרים שכבר נעשו בחדרים הריקים שיש בסיור\"): the nordic K-boy frame with its QA-passed products, from render-agent's wheel manifest (manifest-wheels-fb130-K-boy.json; QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)), behind HD_PUBLIC=0. The frame has no layer manifest yet (MOCK42): `wheels_stack` reads the manifest's `layers` as the default stack (z order) on its approved plate (LANCZOS to the canvas), its wheels and its light rows; superseded rows are left out; the gate is the manifest's own compose (tools/tour/gate_wheels.py, its repocheck). `shared`: its pages go onto the share build's shared sheets and its base is its plate's place on the empty rooms' sheet (tools/make-shared-pages.ts): no file of its own (the Artifact's 511 files). Kinds, names and depths are the site's (depth: from the product's foot in the frame and the camera's height; the order of the reveal only). Generated once by frontend-dev; edit freely.",
+  "room": "boy",
+  "group": "boy",
+  "style": "nordic",
+  "name_he": "חדר הילד",
+  "layers": "assets/renders/boy/nordic/fb130-2026-12-20",
+  "manifest": "manifest-wheels-fb130-K-boy.json",
+  "wheels_stack": true,
+  "shared": true,
+  "canvas": [2720, 1530],
+  "gate": {
+    "kind": "wheels",
+    "max": 3
+  },
+  "plan": "docs/house-plan.json",
+  "camera_from_manifest": true,
+  "camera_def": {
+    "loc": [1.1, 13, 1],
+    "lens": 24,
+    "u0": 0.52,
+    "v0": 0.44,
+    "yaw": 33
+  },
+  "camera": "K-boy",
+  "plan_depth": false,
+  "room_plan": "boy",
+  "styles": false,
+  "slots_file": "data/slots/kids.json",
+  "names": "slot-when-provisional",
+  "sample": "roman-blind",
+  "wheels": ["roman-blind", "bedding"],
+  "slots": {
+    "bedding": {
+      "card": "bedding-cj-stripe-cotton-single-set-light-brown",
+      "kind": "surface",
+      "name_he": "מצעים",
+      "depth_m": 1.1
+    },
+    "pillowcase": {
+      "card": "pillowcase-cj-pure-linen-envelope-pair-48x74",
+      "kind": "surface",
+      "name_he": "ציפיות",
+      "depth_m": 2.47
+    },
+    "cushions": {
+      "card": "cushions-cj-corduroy-patchwork-kids",
+      "kind": "surface",
+      "name_he": "כריות נוי",
+      "depth_m": 3.29
+    },
+    "roman-blind": {
+      "card": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+      "kind": "wall",
+      "name_he": "וילון רומאי",
+      "depth_m": 3.2,
+      "sale": "blocked",
+      "sale_he": "לא במכירה",
+      "sale_why_he": "הווילון מוצג בחדר בלבד: עוד אין אישור בכתב שהמנגנון שלו בלי חבל (תקן EN 13120)."
+    },
+    "bookshelf": {
+      "card": "bookshelf-cj-natural-wood-ledge-pair-42-x2",
+      "kind": "wall",
+      "name_he": "מדפי ספרים",
+      "depth_m": 3.2
+    },
+    "desk-organizer": {
+      "card": "pen-cup-cj-walnut-beech-square-pen-cup-8x11",
+      "kind": "surface",
+      "name_he": "כלי עפרונות",
+      "depth_m": 3.25
+    },
+    "toys": {
+      "card": "toy-cars-aliexpress-children-s-montessori-traffic-147494",
+      "kind": "surface",
+      "name_he": "מכוניות עץ",
+      "depth_m": 3.07,
+      "sale": "notify",
+      "sale_he": "ממתין לתקן EN 71",
+      "sale_why_he": "צעצוע נמכר רק אחרי דוח בדיקה לתקן הבטיחות לצעצועים (EN 71)."
+    },
+    "toy-basket": {
+      "card": "toy-basket-cj-jute-rope-cylinder",
+      "kind": "floor",
+      "name_he": "סל צעצועים",
+      "depth_m": 2.23
+    }
+  }
+}
