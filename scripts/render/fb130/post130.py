@@ -74,11 +74,18 @@ def drop_box(c, sid, J):
     L = cv2.imread(os.path.join(d, 'layer.png'), cv2.IMREAD_UNCHANGED)
     S = cv2.imread(os.path.join(d, 'shadow.png'), cv2.IMREAD_UNCHANGED)
     n = 0
-    for x0, y0, x1, y1 in J['boxes']:
+    for x0, y0, x1, y1 in J.get('boxes', []):
         n += int((L[y0:y1, x0:x1, 3] > 0).sum())
         L[y0:y1, x0:x1, 3] = 0
         if J.get('shadow', True):
             S[y0:y1, x0:x1] = 255
+    for pg in J.get('polys', []):    # a tapered corner (a soft 1 px edge)
+        pm = np.zeros(L.shape[:2], np.uint8)
+        cv2.fillPoly(pm, [np.int32(pg)], 1)
+        k = 1 - cv2.GaussianBlur(pm.astype(np.float32), (0, 0), 0.8)
+        k = np.where(pm > 0, 0, k)
+        n += int(((L[..., 3] > 0) & (pm > 0)).sum())
+        L[..., 3] = (L[..., 3].astype(np.float32) * k + 0.5).astype(np.uint8)
     cv2.imwrite(os.path.join(d, 'layer.png'), L)
     cv2.imwrite(os.path.join(d, 'shadow.png'), S)
     for f in ('layer.cut.png', 'shadow.cut.png'):
@@ -380,6 +387,53 @@ def lab_shift(c, sid, J):
     print(sid, 'lab_shift', J)
 
 
+def shift(c, sid, J):
+    """the whole layer and its shadow moved by json.dx, json.dy (canvas px): a small object the edit put where a fixed
+    piece hides it, moved to its slot position (recorded with json.why)"""
+    d = W.sdir(c, sid)
+    L = cv2.imread(os.path.join(d, 'layer.png'), cv2.IMREAD_UNCHANGED)
+    S = cv2.imread(os.path.join(d, 'shadow.png'), cv2.IMREAD_UNCHANGED)
+    M = np.float32([[1, 0, J['dx']], [0, 1, J['dy']]])
+    h, w = L.shape[:2]
+    L = cv2.warpAffine(L, M, (w, h), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+    S = cv2.warpAffine(S, M, (w, h), flags=cv2.INTER_LINEAR, borderValue=255)
+    for f, im in (('layer', L), ('shadow', S)):
+        cv2.imwrite(os.path.join(d, f + '.png'), im)
+        cv2.imwrite(os.path.join(d, f + '.cut.png'), im)
+    ys, xs = np.nonzero(L[..., 3] > 127)
+    cj = os.path.join(d, 'cut.json')
+    r = json.load(open(cj))
+    r.update(bbox_px=[int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())], post130_shift=[J['dx'], J['dy']])
+    json.dump(r, open(cj, 'w'), indent=1)
+    record(d, dict(fix='shift', opts=J))
+    print(sid, 'shift', J['dx'], J['dy'])
+
+
+def inpaint(c, sid, J):
+    """a ghost the edit left inside a layer (an object since moved or dropped): json.boxes inpainted (TELEA r 9) from the
+    layer's own surroundings, alpha kept"""
+    d = W.sdir(c, sid)
+    L = cv2.imread(os.path.join(d, 'layer.png'), cv2.IMREAD_UNCHANGED)
+    m = np.zeros(L.shape[:2], np.uint8)
+    for x0, y0, x1, y1 in J['boxes']:
+        m[y0:y1, x0:x1] = 1
+    if J.get('dx'):              # room-wheel 4 'fill': the same rows json.dx px to the side (texture kept, no smear)
+        dx = int(J['dx'])
+        for x0, y0, x1, y1 in J['boxes']:
+            L[y0:y1, x0:x1] = L[y0:y1, x0 + dx:x1 + dx]
+        cv2.imwrite(os.path.join(d, 'layer.png'), L)
+        cv2.imwrite(os.path.join(d, 'layer.cut.png'), L)
+        record(d, dict(fix='inpaint', opts=J, px=int(m.sum())))
+        print(sid, 'fill dx', dx, int(m.sum()))
+        return
+    m &= (L[..., 3] > 0).astype(np.uint8)
+    L[..., :3] = cv2.inpaint(np.ascontiguousarray(L[..., :3]), m, 9, cv2.INPAINT_TELEA)
+    cv2.imwrite(os.path.join(d, 'layer.png'), L)
+    cv2.imwrite(os.path.join(d, 'layer.cut.png'), L)
+    record(d, dict(fix='inpaint', opts=J, px=int(m.sum())))
+    print(sid, 'inpaint', int(m.sum()))
+
+
 FIX = {}
 
 
@@ -394,7 +448,7 @@ def redo(c, sid):
 
 
 if __name__ == '__main__':
-    FIX.update({'add_dark': add_dark, 'drop_box': drop_box, 'keep_light': keep_light, 'hem': hem, 'hem_poly': hem_poly, 'poly': poly, 'shadow_near': shadow_near, 'hole': hole, 'shadow_blur': shadow_blur, 'copy_from': copy_from, 'lab_shift': lab_shift})
+    FIX.update({'add_dark': add_dark, 'drop_box': drop_box, 'keep_light': keep_light, 'hem': hem, 'hem_poly': hem_poly, 'poly': poly, 'shadow_near': shadow_near, 'hole': hole, 'shadow_blur': shadow_blur, 'copy_from': copy_from, 'lab_shift': lab_shift, 'shift': shift, 'inpaint': inpaint})
     if sys.argv[1] == 'redo':
         c = W.load_cfg(sys.argv[2])
         for sid in sys.argv[3].split(','):
