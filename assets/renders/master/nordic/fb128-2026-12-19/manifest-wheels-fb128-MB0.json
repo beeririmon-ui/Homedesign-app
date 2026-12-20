@@ -45,6 +45,48 @@
    "qa": "status/qa/fb128-nordic-wheels-qa.json round5.layers.MB0.d-bedding: PASS"
   },
   {
+   "slot": "pillowcases",
+   "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+   "step": "d-pillowcases-r",
+   "z": 30,
+   "shadow_z": 29,
+   "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png",
+   "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "score": 0.0,
+    "fails": [],
+    "sharp_ratio": 0.996,
+    "grain_ratio": 0.807
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round7.layers.MB0.d-pillowcases-r: PASS (only together with d-cushions; see R7-1)"
+  },
+  {
+   "slot": "cushions",
+   "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+   "step": "d-cushions",
+   "z": 40,
+   "shadow_z": 39,
+   "layer": "layers/MB0/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master-r7.png",
+   "shadow": "shadows/MB0/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master-r7.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/master/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "score": 0.0,
+    "fails": [],
+    "sharp_ratio": 0.97,
+    "grain_ratio": 0.925
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round7.layers.MB0.d-cushions: PASS"
+  },
+  {
    "slot": "throw",
    "product": "throw-cj-waffle-blanket-200x230-beige",
    "step": "d-throw",
@@ -718,7 +760,6 @@
   "held": [
    "d-bedwall",
    "d-candles",
-   "d-cushions",
    "d-magazine",
    "d-pillowcases",
    "d-right",
@@ -1134,6 +1175,31 @@
   ],
   "notes": [
    "bedding is now a whole wheel (3 options) under the throw wheel; the default reuses the round-6 -r5 row files"
+  ]
+ },
+ "wheels_fb128_r8": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json round8",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round7.publishable_now",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round7); HD_PUBLIC=0 only (rule 7)",
+  "previous": "git history of this file",
+  "tool": "scripts/render/fb128_r8/publish8.py",
+  "repocheck": "scripts/render/fb128_r4/repocheck4.py",
+  "added": {
+   "pillowcases": [
+    "d-pillowcases-r"
+   ],
+   "cushions": [
+    "d-cushions"
+   ]
+  },
+  "new_files_suffix": "-r7",
+  "kept_out": [
+   "v-pillowcases-2 (R7-3, retake)",
+   "the R7-1 gap-shadow fix of d-pillowcases-r and the R7-2 fix of v-bedding-4 (await re-QA)"
+  ],
+  "notes": [
+   "pillowcases and cushions are default rows only (no wheels); published together, never one without the other (R7-1: without the cushion the gap shadow of d-pillowcases-r reads as a grey ring)"
   ]
  }
 }

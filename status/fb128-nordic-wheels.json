@@ -10214,5 +10214,25 @@
    "cap": 77.0,
    "left": 3.1306
   }
+ },
+ "round8": {
+  "date": "2026-12-20",
+  "publish": {
+   "tool": "scripts/render/fb128_r8/publish8.py (checks: round7 verdict PASS and named in round7.publishable_now.default_rows, RND2 0, slot/kind default, scratch files older than the round-7 QA commit 2260628d, no row for either slot yet, z free)",
+   "MB0": {
+    "manifest": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB0.json (extended; block wheels_fb128_r8)",
+    "rows": [
+     "pillowcases z 30: d-pillowcases-r pillowcases-cj-pure-linen-envelope-pair-48x74-r7 (default row, no wheel)",
+     "cushions z 40: d-cushions cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master-r7 (default row, no wheel)"
+    ],
+    "together": "both in one publish (R7-1)",
+    "left_out": "v-pillowcases-2 (R7-3 retake); R7-1 and R7-2 fixes await re-QA"
+   },
+   "new_files": "4 files at -r7 paths; no existing file overwritten",
+   "assets_manifest": "4 new rows + the MB0 manifest row updated (sha256, bytes, status round7)",
+   "repocheck": "scripts/render/fb128_r4/repocheck4.py MB0 MB1 H0 after A, before the commit: MB0 27 combos 0 px (6 rows), MB1 36 combos 0 px, H0 4 combos 0 px; every published file sha256-identical to scratch",
+   "HD_PUBLIC": 0
+  },
+  "status": "A published (HD_PUBLIC=0)"
  }
 }
