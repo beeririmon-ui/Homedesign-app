@@ -13,13 +13,15 @@ Round-2 fixes (each appends to <step>/post130.json):
                (chroma < json.max_chroma: the metal rings) and opaque
                (alpha > 128), dilated by 1 px, take the source's layer and shadow (the black track and rings kept on a
                curtain option, not recoloured)
-  clip_mask    alpha x (1 - a mask): json.poly polygons (canvas px) or json.from_step's alpha > 0.5 inside json.box (a fixed
+  clip_mask    alpha x (1 - a mask): json.poly polygons (canvas px), json.from_step's alpha > 0.5 or
+               json.outside_step's alpha 0 inside json.box (a fixed
                piece of the plate that stays in front); json.feather px (0.8); json.shadow_fill: the shadow
                inpainted over the clipped pixels from round them
   annulus      a round ring's outer rim from a fitted ellipse (the beaded rim goes), the bracket kept
   hem_shadow   a hanging textile's own soft hem contact shadow (the default's hem profile), other shadow in the box cleared
   fill_poly    a bitten notch filled with the product's nearest colour
   base_ellipse a round base disc re-cut to a fitted ellipse (the jagged speckled rim goes), the roll on it kept
+  wood_map     a large wood lift in code (walnut -> beech): gamma on L* (shading kept, grain compressed), a*/b* to the target
   scale_contact    the layer and shadow scaled by json.s about json.anchor (the contact line centre), like
                post130.scale_about (a shrink only: s <= 1), 0.45 px blur on a downscale
 The qa1 copies (<step>/qa1/) are the round-1 files QA saw; nothing is written outside the step dir.
@@ -132,6 +134,10 @@ def clip_mask(c, sid, J, cut=True):
         Lf = cv2.imread(os.path.join(W.sdir(c, J['from_step']), 'layer.png'), cv2.IMREAD_UNCHANGED)
         x0, y0, x1, y1 = J['box']
         m[y0:y1, x0:x1] |= (Lf[y0:y1, x0:x1, 3] > 127).astype(np.uint8)
+    if J.get('outside_step'):    # the same clip as another step: where its alpha is 0 inside json.box (a fixed piece in front)
+        Lf = cv2.imread(os.path.join(W.sdir(c, J['outside_step']), 'layer.png'), cv2.IMREAD_UNCHANGED)
+        x0, y0, x1, y1 = J['box']
+        m[y0:y1, x0:x1] |= (Lf[y0:y1, x0:x1, 3] < 8).astype(np.uint8)
     if J.get('plate_mask'):      # a mask file (png, 255 = the fixed piece stays in front)
         pm = cv2.imread(W.X(J['plate_mask']), cv2.IMREAD_GRAYSCALE)
         m |= (pm > 127).astype(np.uint8)
@@ -290,6 +296,45 @@ def base_ellipse(c, sid, J, cut=True):
     print(sid, 'base_ellipse', [round(cx, 1), round(cy, 1), round(a1, 1), round(a2, 1), round(ang, 1)], 'dropped', n)
 
 
+def wood_map(c, sid, J, cut=True):
+    """a wood option in code (walnut -> beech, a large lift): inside json.box, on the wood pixels (all but the fillers' coloured pens:
+    chroma >= json.chroma_max, or > 8 outside hue json.hue; holes filled), L* -> to_L x (L*/L_med)^json.gamma (the shading kept, the grain
+    contrast compressed as beech is), a*/b* -> to_ab + (a*/b* - med) x json.k_ab; soft weights at the mask edge. json.to_lab
+    is our beech still's median shifted by the frame's measured room/still shift (json.why)"""
+    d = W.sdir(c, sid)
+    L, S = _rw(d)
+    x0, y0, x1, y1 = J['box']
+    sub = np.ascontiguousarray(L[y0:y1, x0:x1, :3])
+    lab = cv2.cvtColor(sub, cv2.COLOR_BGR2LAB).astype(np.float32)
+    Ls, A, B = lab[..., 0] * 100 / 255, lab[..., 1] - 128, lab[..., 2] - 128
+    hue = np.degrees(np.arctan2(B, A)) % 360
+    ch = np.hypot(A, B)
+    h0, h1 = J.get('hue', [20, 110])
+    pen = (ch >= J.get('chroma_max', 26)) | ((ch > 8) & ~((hue > h0) & (hue < h1)))   # a coloured pen (not wood, not dark)
+    top = np.zeros(pen.shape, bool)
+    top[:J.get('pen_top', 14)] = True
+    pen &= (Ls > 30) | top             # below the rim a dark edge pixel (the wall blended in) is the cup's outline, not a pen
+    w = ((~pen) & (L[y0:y1, x0:x1, 3] > 0)).astype(np.uint8)
+    w = cv2.morphologyEx(w, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    w = W.fill_holes(w)
+    w = cv2.dilate(w, np.ones((3, 3), np.uint8)) & ~pen   # the thin dark outline at the cup's edge too
+    w = w.astype(np.float32) * (L[y0:y1, x0:x1, 3] > 0)
+    m = w > 0.5
+    lm, am, bm = np.median(Ls[m]), np.median(A[m]), np.median(B[m])
+    tL, ta, tb = J['to_lab']
+    g, k = J.get('gamma', 0.35), J.get('k_ab', 0.5)
+    nL = tL * np.power(np.clip(Ls, 0.5, 100) / lm, g)
+    nA = ta + (A - am) * k
+    nB = tb + (B - bm) * k
+    ws = cv2.GaussianBlur(w, (0, 0), 0.8)
+    oL, oA, oB = Ls + (nL - Ls) * ws, A + (nA - A) * ws, B + (nB - B) * ws
+    u8 = np.dstack([oL * 255 / 100, oA + 128, oB + 128])
+    L[y0:y1, x0:x1, :3] = cv2.cvtColor(np.clip(u8 + 0.5, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR)
+    _save(d, L, S, cut)
+    P.record(d, dict(fix='wood_map', opts=J, from_lab=[round(float(lm), 2), round(float(am), 2), round(float(bm), 2)], px=int(m.sum())))
+    print(sid, 'wood_map from', [round(float(lm), 1), round(float(am), 1), round(float(bm), 1)], 'to', J['to_lab'], 'px', int(m.sum()))
+
+
 def scale_contact(c, sid, J, cut=True):
     if float(J['s']) > 1:
         raise SystemExit('shrink only')
@@ -303,7 +348,7 @@ def registry():
     REG.update({'add_dark': P.add_dark, 'drop_box': P.drop_box, 'keep_light': P.keep_light, 'hem': P.hem, 'hem_poly': P.hem_poly,
                 'poly': P.poly, 'shadow_near': P.shadow_near, 'hole': P.hole, 'shadow_blur': P.shadow_blur, 'copy_from': P.copy_from,
                 'lab_shift': P.lab_shift, 'shift': P.shift, 'inpaint': P.inpaint, 'scale_about': P.scale_about,
-                'keep_colour': keep_colour, 'copy_dark_from': copy_dark_from, 'clip_mask': clip_mask, 'annulus': annulus, 'hem_shadow': hem_shadow, 'fill_poly': fill_poly, 'base_ellipse': base_ellipse, 'scale_contact': scale_contact})
+                'keep_colour': keep_colour, 'copy_dark_from': copy_dark_from, 'clip_mask': clip_mask, 'annulus': annulus, 'hem_shadow': hem_shadow, 'fill_poly': fill_poly, 'wood_map': wood_map, 'base_ellipse': base_ellipse, 'scale_contact': scale_contact})
     P.FIX.update(REG)
 
 

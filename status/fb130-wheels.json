@@ -6969,6 +6969,464 @@
     "candle": "design ruling 2 (status/design-rulings-fb130.json): the current black d-small-r layer (SKU CJJT137211305EV) becomes wheel option 2 with no pixel change; the beige default CJJT137211302BY needs check2 of the nordic beige still R-nordic-bath-studio-still-candle-1 first, then a full-frame edit. Not done this round (coordinator: no retake now); recorded only. d-small-r is not published (its slot has no default yet)",
     "combos_all_zero": true,
     "rnd2_all_zero": true
+   },
+   "K-boy": {
+    "steps": {
+     "v-bedding-2": {
+      "status": "round-2 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/boy/K-boy/v-bedding-2/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/boy/K-boy/v-bedding-2/shadow.png",
+      "qa1": "$HD_SCRATCH/fb130/boy/K-boy/v-bedding-2/qa1/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            444,
+            980
+           ],
+           [
+            600,
+            940
+           ],
+           [
+            940,
+            904
+           ],
+           [
+            1120,
+            904
+           ],
+           [
+            1240,
+            936
+           ],
+           [
+            1252,
+            944
+           ],
+           [
+            1254,
+            1410
+           ],
+           [
+            1120,
+            1364
+           ],
+           [
+            840,
+            1284
+           ],
+           [
+            600,
+            1260
+           ],
+           [
+            596,
+            1200
+           ],
+           [
+            444,
+            1124
+           ]
+          ]
+         ],
+         "band": 10,
+         "r": 20,
+         "soften": 3
+        }
+       },
+       {
+        "fix": "clip_mask",
+        "opts": {
+         "outside_step": "d-bedding",
+         "box": [
+          1236,
+          990,
+          1290,
+          1420
+         ],
+         "feather": 0.8,
+         "why": "R2 QA K-boy v-bedding-2: the duvet covered the top-left of the fixed footboard post; clipped where the default is clipped (the plate post stays in front)"
+        }
+       }
+      ],
+      "post_finish": null,
+      "finish": {
+       "before": {
+        "sharp": 1.035,
+        "grain": 2.173,
+        "p05": 20.227,
+        "plate_p05": 6.897
+       },
+       "after": {
+        "sharp": 1.025,
+        "grain": 0.987,
+        "p05": 20.337
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        449,
+        896,
+        1262,
+        1400
+       ],
+       "alpha_px": 294387,
+       "shadow_px": 2315,
+       "pasted": {
+        "score": 0.0,
+        "fails": [],
+        "sharp_ratio": 1.025,
+        "grain_ratio": 0.987,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "clip_mask outside_step d-bedding: the same footboard clip as the default"
+     },
+     "d-pencup": {
+      "status": "round-2 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/boy/K-boy/d-pencup/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/boy/K-boy/d-pencup/shadow.png",
+      "qa1": "$HD_SCRATCH/fb130/boy/K-boy/d-pencup/qa1/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            2300,
+            756
+           ],
+           [
+            2316,
+            752
+           ],
+           [
+            2340,
+            820
+           ],
+           [
+            2370,
+            752
+           ],
+           [
+            2400,
+            756
+           ],
+           [
+            2430,
+            760
+           ],
+           [
+            2416,
+            820
+           ],
+           [
+            2418,
+            920
+           ],
+           [
+            2314,
+            922
+           ],
+           [
+            2312,
+            824
+           ]
+          ]
+         ],
+         "band": 4,
+         "r": 14,
+         "below": 0.6,
+         "soften": 3
+        }
+       },
+       {
+        "fix": "wood_map",
+        "opts": {
+         "box": [
+          2305,
+          821,
+          2425,
+          928
+         ],
+         "to_lab": [
+          70.2,
+          4.0,
+          24.0
+         ],
+         "gamma": 0.35,
+         "k_ab": 0.5,
+         "hue": [
+          20,
+          110
+         ],
+         "chroma_max": 26,
+         "why": "R2 QA d-pencup: walnut drawn, the selection option is beech (CJYD204195902BY, card #D9B48A). K-boy: our walnut still (wheel-studio boy pen-cup ...-walnut) median L* 30.6 a* 11 b* 15 vs the walnut layer 27.8/4/9: room shift L x0.908, a* -7, b* -6; applied to our beech still (wheel-studio girl pen-cup ...-beech) 77.3/11/30 -> 70.2/4/24"
+        }
+       }
+      ],
+      "post_finish": null,
+      "finish": {
+       "before": {
+        "sharp": 1.061,
+        "grain": 2.364,
+        "p05": 5.36,
+        "plate_p05": 7.007
+       },
+       "after": {
+        "sharp": 0.985,
+        "grain": 1.066,
+        "p05": 10.56
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        2303,
+        756,
+        2430,
+        922
+       ],
+       "alpha_px": 17350,
+       "shadow_px": 2435,
+       "pasted": {
+        "score": 1.41,
+        "fails": [
+         "LIGHT 45 deg (indicative)",
+         "CONTACT -16.8 L* (indicative)"
+        ],
+        "sharp_ratio": 1.085,
+        "grain_ratio": 1.066,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "walnut -> beech in code as the brief asks (the room-wheel skill calls a lift this large an edit; the result is shown on the sheet for QA to judge banding/flatness). Target = our beech still R wheel-studio girl pen-cup ...-beech 77.3/11/30 x the measured room shift of this layer vs our walnut still. The pens are fillers and keep their colour"
+     },
+     "d-cushion": {
+      "status": "round-2 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/boy/K-boy/d-cushion/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/boy/K-boy/d-cushion/shadow.png",
+      "qa1": "$HD_SCRATCH/fb130/boy/K-boy/d-cushion/qa1/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            880,
+            756
+           ],
+           [
+            1080,
+            742
+           ],
+           [
+            1066,
+            904
+           ],
+           [
+            936,
+            916
+           ],
+           [
+            910,
+            840
+           ],
+           [
+            880,
+            800
+           ]
+          ]
+         ],
+         "band": 6,
+         "r": 18,
+         "soften": 3
+        }
+       },
+       {
+        "fix": "shadow_near",
+        "opts": {
+         "boxes": [
+          [
+           840,
+           690,
+           1110,
+           762
+          ]
+         ],
+         "r": 2,
+         "why": "R2 QA K-boy d-cushion (low): the grey shadow smudge on the wall above the top edge; colour stays caramel (design ruling 5)"
+        }
+       }
+      ],
+      "post_finish": null,
+      "finish": {
+       "before": {
+        "sharp": 0.86,
+        "grain": 3.688,
+        "p05": 10.739,
+        "plate_p05": 7.007
+       },
+       "after": {
+        "sharp": 1.065,
+        "grain": 1.109,
+        "p05": 11.999
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        878,
+        740,
+        1082,
+        920
+       ],
+       "alpha_px": 28856,
+       "shadow_px": 3353,
+       "pasted": {
+        "score": 0.0,
+        "fails": [],
+        "sharp_ratio": 1.111,
+        "grain_ratio": 1.109,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "design ruling 5: stays caramel; only the wall smudge (shadow_near r 2 above the top edge)"
+     },
+     "d-basket-r": {
+      "status": "round-2 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/boy/K-boy/d-basket-r/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/boy/K-boy/d-basket-r/shadow.png",
+      "qa1": "$HD_SCRATCH/fb130/boy/K-boy/d-basket-r/qa1/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "clip_mask",
+        "opts": {
+         "polys": [
+          [
+           [
+            1693,
+            1370
+           ],
+           [
+            1745,
+            1370
+           ],
+           [
+            1745,
+            1500
+           ],
+           [
+            1662,
+            1500
+           ],
+           [
+            1676,
+            1478
+           ],
+           [
+            1690,
+            1452
+           ]
+          ]
+         ],
+         "feather": 1.0,
+         "shadow_fill": false,
+         "why": "the cut took the floor shadow right of the basket foot as product pixels; it stays a shadow"
+        }
+       },
+       {
+        "fix": "shadow_near",
+        "opts": {
+         "boxes": [
+          [
+           1660,
+           1340,
+           1770,
+           1515
+          ]
+         ],
+         "r": 12
+        }
+       },
+       {
+        "fix": "shadow_blur",
+        "opts": {
+         "sigma": 3
+        }
+       }
+      ],
+      "post_finish": null,
+      "finish": {
+       "before": {
+        "sharp": 1.345,
+        "grain": 16.519,
+        "p05": 3.687,
+        "plate_p05": 7.031
+       },
+       "after": {
+        "sharp": 0.995,
+        "grain": 1.009,
+        "p05": 9.644
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        1418,
+        1083,
+        1691,
+        1483
+       ],
+       "alpha_px": 93948,
+       "shadow_px": 11446,
+       "pasted": {
+        "score": 0.53,
+        "fails": [
+         "LIGHT 51 deg (indicative)"
+        ],
+        "sharp_ratio": 0.951,
+        "grain_ratio": 1.009,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "RETAKE (part C, ruling 2): nano-banana-2 2K crop edit 913,810-2193,1530 with R-nordic-boy-studio-still-toy-basket-1 the only reference; ledger FB130-Kboy-d-basket-r $0.1026 (main+sweep 76.656 -> 76.7586); register sift-affine 322 inliers, residual 0.504 px, unchanged 0.88; empty (no teddy, no ball); drawn body ~270 px wide x ~330 px (35 x 39 cm card; the top ellipse adds height), at the old basket spot (old bbox 1412-1694 x 1092-1506); the cut took a floor-shadow box right of the foot (clipped, shadow kept within 12 px, blurred). The old d-basket stays in the cfg as dropped with its files in d-basket/qa1/. Prompt record assets/prompts/fb130-wheels-2026-12-20/FB130-Kboy-d-basket-r.json"
+     }
+    },
+    "sheet": "assets/renders/fb130-wheels-2026-12-20/sheet-nordic-boy-K-boy-r2.jpg",
+    "not_touched": "published rows (d-bedding, d-pillow, d-blind, v-blind-2, d-ledges, d-toys) are the qa1 files",
+    "combos_all_zero": true,
+    "rnd2_all_zero": true
+   }
+  },
+  "spend": {
+   "calls": [
+    {
+     "id": "FB130-Kboy-d-basket-r",
+     "usd": 0.1026,
+     "ledger": "status/render-ledger.json",
+     "ledgers_before": 76.656,
+     "ledgers_after": 76.7586,
+     "state": "generated"
+    }
+   ],
+   "dropped": {
+    "FB130-B2-d-basket retake": "not made: design ruling (coordinator 2026-12-20) the rolled towels are allowed filler; $0 sliver trim only"
    }
   }
  }
