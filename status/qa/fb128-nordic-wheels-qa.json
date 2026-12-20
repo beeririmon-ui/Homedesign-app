@@ -384,5 +384,345 @@
   "layers": 54,
   "pass": 21,
   "fail": 33
+ },
+ "round3": {
+  "date": "2026-12-20",
+  "by": "qa-agent",
+  "scope": "FB128 round 3 re-QA, changed layers only (EFF1.2): the awaits_reQA list in status/fb128-nordic-wheels.json round3",
+  "method": [
+   "independent recomposite from the scratch layers with wheel_fb128.load_cfg/compose and the lamp light rows (screen x (1 - every alpha)); dropped steps left out; every changed layer compared with its qa1/ version at the same crop",
+   "eye at canvas x1 and x1.4-3 crops; per-layer alpha views on magenta to find which layer carries a defect",
+   "all 9 bedding x throw combinations rebuilt in MB0 and in MB1, read at x1 (two halves of the bed) and x2 at the throw edges, the foot and the bed sides",
+   "fidelity against the cards, our QA-passed studio stills (fb122/fb123) and the SKU photos read in scratch only (python3 -I); nothing from them written to the repo",
+   "the published MB1 stack recomposited from manifest-wheels-fb128-MB1.json to verify the d-vase edge",
+   "G3 exception applied: a true-black body on a black-card product is not a defect; only its shadow and contact carry the BLACK toe",
+   "RND2 not re-run (taken from the round3 gates); no render, no spend, nothing published"
+  ],
+  "bottom_line": "FAIL for the batch: 13 of 35 checked layers pass, 2 hold, 20 fail. MB0 gains nothing new to publish: d-bedding still fails at x1 (a light box on the wainscot and a smeared nightstand plinth inside the bedding alpha, cream blotches left on the hanging duvet), so the bedding, throw, pillowcase and cushion wheels stay blocked. MB1 can add the bedding wheel without v-bedding-4, the round-3 throws, the fixed d-vase and the sconce default. H0 can add the bench cushion, the bench throws and the hooks.",
+  "findings": [
+   {
+    "id": "R3-1",
+    "severity": "high",
+    "owner": "render-agent",
+    "text": "MB0 d-bedding alpha reaches over the wainscot, the nightstand plinth and the floor left of the bed in stepped boxes and carries a redrawn copy: a lighter soft box on the wainscot (about 300-360, 1175-1340) and a vertically smeared plinth, visible at x1 with every bedding option. The cream ragged blotches on the lower-left hanging duvet (about 440-520, 1380-1450) and a dark speck (865, 1430) are still there. v-bedding-3/4 inherit both."
+   },
+   {
+    "id": "R3-2",
+    "severity": "medium",
+    "owner": "render-agent",
+    "text": "MB0 v-bedding-3 and v-bedding-4: a white blob with a dark outline on the right side of the duvet (about 2260-2300, 1260-1320), a white strip along the throw end on the right bed side, and (v-bedding-3) a dark grey stepped box on the wainscot right of the bed (about 2300-2400, 1110-1260). x1, with every throw."
+   },
+   {
+    "id": "R3-3",
+    "severity": "medium",
+    "owner": "render-agent",
+    "text": "MB1 v-bedding-4: white and grey stepped default-duvet strips under the throw top (about 1180-1420, 930-960, in the bedding layer itself), a grey box at the bench end, mustard smears on the wainscot left of the bed; colour still more saturated than our still. With v-bedding-4 only, the MB1 v-throw-2 layer shows a cream lobe of duvet pixels at its top-right fold (about 1400-1500, 950-975)."
+   },
+   {
+    "id": "R3-4",
+    "severity": "medium",
+    "owner": "master-designer",
+    "text": "Sand tray tone (MB0 and MB1 d-trinket-r): the SKU and shape are right (CJYD314160101AZ, organic cloud tray, 16 cm), but the room tray reads caramel-tan, L* 47 (MB0) / 57 (MB1), b* 22-23, against the card's sand #E3D8C6 (L* 86, b* 9) and the SKU photo (L* ~74, b* ~12). It matches our studio still trinket-dish-2 (L* 60, b* 23), so the still itself sits warmer than the product. Decide whether the still stands as the Sand rendition or both are recoloured toward the card. HOLD until then."
+   },
+   {
+    "id": "R3-5",
+    "severity": "low",
+    "owner": "render-agent",
+    "text": "For information (below the threshold): the sconce card photos show a slightly wavy piped edge; our QA-passed still and both retakes use a straight edge. Neither sconce retake casts a visible wall shadow or wash; the light row is subtle (max 56). Not a fail."
+   }
+  ],
+  "layers": {
+   "MB0": {
+    "d-bedding": {
+     "verdict": "FAIL",
+     "reason": "R3-1: the alpha box over the wainscot and nightstand plinth carries a redrawn soft box at x1; the cream blotches on the lower-left duvet and the dark speck remain (smaller than in qa1, still visible at x1); the foot hem is still ragged at x2",
+     "severity": "high",
+     "owner": "render-agent"
+    },
+    "d-pillowcases": {
+     "verdict": "FAIL",
+     "reason": "the dark staircase notch beside the cushion is still in this layer (fully opaque, about 1495-1530, 900-940); the inpaint left a blurred rectangle in the right pillow (about 1470-1560, 870-1000) and a grey box over the wall and nightstand right of the pillow (about 1880-1960, 855-990), x1; still 1.26x wide (retake)",
+     "severity": "medium",
+     "owner": "render-agent"
+    },
+    "d-cushions": {
+     "verdict": "PASS",
+     "note": "the old-pillow fragment is gone from this layer; the remaining notch beside it belongs to d-pillowcases. Publish waits for d-pillowcases (no wheel can go in on top of a failing layer)"
+    },
+    "d-throw": {
+     "verdict": "PASS",
+     "note": "with d-bedding: no default-duvet strips. Blocked by d-bedding"
+    },
+    "v-throw-2": {
+     "verdict": "FAIL",
+     "reason": "the documented box that removed the stepped flap leaves a rectangular notch with straight vertical sides in the top fold (about 1890-2000, 1050-1070), x1; the fringe also ends on a straight horizontal cut at the bottom (since qa1)",
+     "severity": "medium",
+     "owner": "render-agent"
+    },
+    "v-throw-5": {
+     "verdict": "PASS",
+     "note": "recolour of d-throw; same cut. The sunlit duvet next to the top edge shows a right-angle step in the throw edge (about 1770, 1000-1020), under the x2 threshold. Blocked by d-bedding and v-throw-2"
+    },
+    "v-bedding-3": {
+     "verdict": "FAIL",
+     "reason": "R3-1 inherited (wainscot box, blotches) and R3-2 (white blob, grey stepped box on the right wainscot), x1",
+     "severity": "medium",
+     "owner": "render-agent"
+    },
+    "v-bedding-4": {
+     "verdict": "FAIL",
+     "reason": "R3-1 inherited and R3-2 (white blob, white strip along the throw end), x1; the sun-stripe band under the old throw area; colour more saturated than our still bedding-4",
+     "severity": "medium",
+     "owner": "render-agent"
+    },
+    "d-bedwall-r": {
+     "verdict": "FAIL",
+     "reason": "size right (138 x ~115 px = 25 x 21 cm) and the shape is the flush half-drum with black piping, as in our still. But the left sconce has a slanted left side (a tapered, cone-like silhouette); a half-drum's two wall edges stay vertical in this camera. Visible at x1. The right sconce reads lit; the left one sits in the sun stripes and reads only weakly lit. Fix: use the right sconce, mirrored, at the left clay centre (as done in MB1)",
+     "severity": "medium",
+     "owner": "render-agent"
+    },
+    "d-trinket-r": {
+     "verdict": "HOLD",
+     "reason": "R3-4: correct Sand SKU CJYD314160101AZ and shape, size refit to 16 cm; tone caramel-tan against the sand card; master-designer decides",
+     "severity": "medium",
+     "owner": "master-designer"
+    },
+    "d-vase": {
+     "verdict": "FAIL",
+     "reason": "the notch, slab and foot ghost are gone, but: size h 0.93 of the card (33 cm), unchanged and outside +-5%; at x2 the hand outline reads polygonal on the left shoulder, a light strip runs down the right edge, and the foot is a straight-sided grey block",
+     "severity": "medium",
+     "owner": "render-agent"
+    },
+    "v-jar-r": {
+     "verdict": "FAIL",
+     "reason": "the G3 true black is right (not a defect). But the outline fill made the jar a straight-sided block: flat hard-cut top, square shoulders with a stepped notch at the right shoulder, no taper to the base. Our still (style 4) is a tapered jar with round shoulders. Fidelity, visible at x2 and readable at x1",
+     "severity": "medium",
+     "owner": "render-agent"
+    },
+    "v-trinket-3": {
+     "verdict": "FAIL",
+     "reason": "still a cream ragged sliver at the nightstand edge, not the raw-rim dish (known: needs a retake)",
+     "severity": "medium",
+     "owner": "render-agent"
+    },
+    "d-candles": {
+     "verdict": "FAIL",
+     "reason": "x2: the light and dark dotted fringe around both holders and at their bases is about the same as in qa1",
+     "severity": "medium",
+     "owner": "render-agent"
+    },
+    "d-right": {
+     "verdict": "FAIL",
+     "reason": "the wall-shadow box is improved, but at x1-x2 the shade has a step at the chair rail where the rail shows into the shade and a dark ragged fringe on its right edge; between the legs there is a grey shadow strip with a white blob and a hard horizontal box edge (about 2470-2560, 1170); white ragged bits where the rear leg meets the basket rim; the rear leg looks broken near the floor",
+     "severity": "medium",
+     "owner": "render-agent"
+    },
+    "d-magazine": {
+     "verdict": "FAIL",
+     "reason": "holes are filled and the colour is right (Dark Gray), but the floor sun patch is still clipped to a hard rectangle beside the basket (about 2560-2720, 1350-1430), x1; a large flat, blurred light smear covers the right half of the basket body; ragged left edge",
+     "severity": "medium",
+     "owner": "render-agent"
+    }
+   },
+   "MB1": {
+    "d-rug": {
+     "verdict": "FAIL",
+     "reason": "the hard cut across the hem is gone, but a near-black wedge with straight edges now sits under the bed foot (about 1000-1400, 1390-1480), cutting the rug texture with a vertical line; visible at x1. Not a wheel: keep it out of the published stack",
+     "severity": "medium",
+     "owner": "render-agent"
+    },
+    "d-throw": {
+     "verdict": "PASS",
+     "note": "with d-bedding and v-bedding-3: clean at x1 and x2"
+    },
+    "v-throw-2": {
+     "verdict": "PASS",
+     "note": "with d-bedding and v-bedding-3: clean. Its top-right fold carries a cream lobe of duvet pixels that shows only over v-bedding-4 (R3-3); fix it together with v-bedding-4"
+    },
+    "v-throw-5": {
+     "verdict": "PASS",
+     "note": "with d-bedding and v-bedding-3: clean"
+    },
+    "v-bedding-3": {
+     "verdict": "PASS",
+     "note": "the G1 seams at the throw end are gone with all three throws at x1 and x2"
+    },
+    "v-bedding-4": {
+     "verdict": "FAIL",
+     "reason": "R3-3: white and grey stepped strips under the throw top in the bedding layer, a grey box at the bench end, mustard smears on the left wainscot, x1; colour too saturated",
+     "severity": "medium",
+     "owner": "render-agent"
+    },
+    "d-bedwall-r": {
+     "verdict": "PASS",
+     "note": "both sconces are flush half-drums with black piping top and bottom, matching our still. Size: right 133 px = 25 cm, left 98 px at the far wall; the left one is a scaled copy of the right, which is consistent on the same wall plane and in the same light. Both read lit (warm inner glow), no block mask. See R3-5 (straight edge, no visible wall wash) for information"
+    },
+    "d-trinket-r": {
+     "verdict": "HOLD",
+     "reason": "R3-4: correct Sand SKU and shape, clean cut, left of the vase; tone caramel-tan against the sand card; master-designer decides",
+     "severity": "medium",
+     "owner": "master-designer"
+    },
+    "d-vase": {
+     "verdict": "PASS",
+     "note": "fixed version: the black tray edge at the foot is gone; a very soft pale patch right of the foot (about 1035-1110, 822-840) matches the wall at x2. Replace the published file",
+     "published_issue": "verified: the published layer layers/MB1/nightstand-vase/vase-cj-white-plum-hand-thrown.png (identical to scratch qa1) has a dark streak at its foot, core x 1035-1081, y 827-831 (187 px under grey 90; about 70 x 6 px with the soft ends), visible at x1 in the published stack, which has no trinket row. Severity medium (customer-visible on HD_PUBLIC=0 only). Replace it with the scratch MB1/d-vase/layer.png and shadow.png"
+    },
+    "v-smalls": {
+     "verdict": "FAIL",
+     "reason": "the raw-rim dish still reads as a cream ragged sliver with a stepped edge at x2, not the speckled dish of our still trinket-dish-3 (known: needs a retake)",
+     "severity": "medium",
+     "owner": "render-agent"
+    },
+    "d-candles": {
+     "verdict": "FAIL",
+     "reason": "the grey bar is gone, but its removal cut away the left third of the left holder: the ring and the pedestal now end on a straight vertical edge, about 18 px against the right holder's 28 px; visible at x2",
+     "severity": "medium",
+     "owner": "render-agent"
+    },
+    "d-right": {
+     "verdict": "FAIL",
+     "reason": "the glow box is gone and the shade is lit, but the shade is a flat, uniform peach fill with no seam, rim or glow falloff (the card and our still show a white paper shade with a visible seam and a hot centre); it reads as a flat cut-out at x1; a small step on the right edge at x2",
+     "severity": "medium",
+     "owner": "render-agent"
+    }
+   },
+   "H0": {
+    "d-bench-cushion-r": {
+     "verdict": "PASS",
+     "note": "matte woven linen-look, no sheen; hue and chroma match the card #D2CBBE (a* 1, b* 5 against 0 / 7; darker in the room light); 5 cm box with a clean front edge; same footprint as before on the frame-clipped bench"
+    },
+    "d-bench-throw": {
+     "verdict": "PASS",
+     "note": "cut to the throw only, sits on the new cushion; the standing folded corner reads as fabric"
+    },
+    "v-bench-throw-3": {
+     "verdict": "PASS",
+     "note": "cut to the throw only; no cushion pixels; fringe clean at x2"
+    },
+    "d-basket": {
+     "verdict": "FAIL",
+     "reason": "the staircase shadow is softened and the box edge mostly gone, but a faint light rectangle remains at the bottom right; size h 0.86 of the card is still outside +-5% (refit cannot enlarge: needs a retake)",
+     "severity": "medium",
+     "owner": "render-agent"
+    },
+    "d-storage": {
+     "verdict": "FAIL",
+     "reason": "the blotches are gone, but with them most of the contact shadow (shadow min 199 against 149 in qa1, half the area): at x1 the white basket floats on the floor next to the shadowed console legs; the edge unsharp left a light rim on the left and right sides at x2",
+     "severity": "medium",
+     "owner": "render-agent"
+    },
+    "d-hooks2": {
+     "verdict": "PASS",
+     "note": "the halo is gone. Low (backlog-low): the 4th peg sits close to the 3rd; its smaller size is consistent with the receding wall. The end faces of pegs 2 and 4 are slightly clipped, under the x2 threshold"
+    },
+    "v-key-tray-2": {
+     "verdict": "FAIL",
+     "reason": "x2: the base is still ragged with dark residue under the front edge, and a new dark wedge at the top-right corner; SHARP 0.84",
+     "severity": "medium",
+     "owner": "render-agent"
+    }
+   }
+  },
+  "publishable_now": {
+   "rule": "HD_PUBLIC=0, manifest-wheels only. A wheel goes in only when its default and every option listed for it pass and nothing it sits on fails; an option that fails stays out of its wheel. This adds to the round-1 list (curtains MB0/MB1; MB1 pillowcases, cushions)",
+   "MB0": {},
+   "MB1": {
+    "bedding": [
+     "d-bedding",
+     "v-bedding-3"
+    ],
+    "throw": [
+     "d-throw",
+     "v-throw-2",
+     "v-throw-5 (the round-3 scratch files replace the published ones; required once v-bedding-3 is in)"
+    ],
+    "nightstand-vase": [
+     "d-vase (the fixed scratch file replaces the published one)"
+    ],
+    "bedside-sconces": [
+     "d-bedwall-r (default only, with its light row light.png; v-sconces-2 stays out)"
+    ]
+   },
+   "H0": {
+    "bench-cushion": [
+     "d-bench-cushion-r (default only)"
+    ],
+    "bench-throw": [
+     "d-bench-throw",
+     "v-bench-throw-3"
+    ],
+    "wall-hooks": [
+     "d-hooks2",
+     "v-hooks-3 (passed in round 1, was blocked by its default)"
+    ]
+   },
+   "notes": [
+    "MB1: leave d-rug, d-trinket-r (HOLD), d-candles and d-right out; the dropped d-pillowcases stays out",
+    "MB1 v-bedding-4 stays out; so the v-throw-2 lobe that shows only over it does not block the throw wheel",
+    "H0: the key-tray, basket and storage wheels stay out (d-console size, d-basket, d-storage, v-key-tray-2)",
+    "run repocheck128 (RND2 0 over every combination) on the new manifests before the commit"
+   ]
+  },
+  "fix_list": [
+   {
+    "owner": "render-agent",
+    "what": "MB0 d-bedding: limit the alpha to the bedding (drop the wainscot, plinth and floor boxes), clear the cream blotches and the speck; then re-fill v-bedding-3/4 and clear their white blob, the white strip at the throw end and the grey box on the right wainscot"
+   },
+   {
+    "owner": "render-agent",
+    "what": "MB0 d-pillowcases: clear the notch, the blurred box in the right pillow and the grey wall box (the 1.26x width still needs a retake)"
+   },
+   {
+    "owner": "render-agent",
+    "what": "MB0 v-throw-2: restore the top fold without the rectangular notch"
+   },
+   {
+    "owner": "render-agent",
+    "what": "MB0 d-bedwall-r: replace the slanted left sconce with the right one, mirrored"
+   },
+   {
+    "owner": "render-agent",
+    "what": "MB0 v-jar-r: re-cut to the tapered round-shouldered outline of our still (keep the true black)"
+   },
+   {
+    "owner": "render-agent",
+    "what": "MB0 d-vase: size (h 0.93) and the outline/foot at x2"
+   },
+   {
+    "owner": "render-agent",
+    "what": "MB0 d-right and d-magazine: the shade step and fringe, the leg/basket junction, the box between the legs; the clipped sun patch and the smear in the basket"
+   },
+   {
+    "owner": "render-agent",
+    "what": "MB0/MB1 d-candles: MB0 fringe; MB1 rebuild the left holder's left side"
+   },
+   {
+    "owner": "render-agent",
+    "what": "MB1 d-right: give the shade form (seam, rim, glow falloff) and the card's white; MB1 d-rug: soften the black wedge under the bed foot; MB1 v-bedding-4 + v-throw-2 lobe"
+   },
+   {
+    "owner": "render-agent",
+    "what": "H0 d-storage contact shadow and edge rim; v-key-tray-2 base; d-basket retake for size"
+   },
+   {
+    "owner": "master-designer",
+    "what": "R3-4 Sand tray tone: accept the still's tan or recolour both trays toward #E3D8C6"
+   },
+   {
+    "owner": "render-agent + manager",
+    "what": "open retakes unchanged: v-sconces-2, the raw-rim dish (MB0 v-trinket-3, MB1 v-smalls), MB0 pillowcases size"
+   },
+   {
+    "owner": "manager",
+    "what": "backlog-low: H0 d-hooks2 4th-peg spacing"
+   }
+  ],
+  "counts": {
+   "layers": 35,
+   "pass": 13,
+   "fail": 20,
+   "hold": 2
+  }
  }
 }
