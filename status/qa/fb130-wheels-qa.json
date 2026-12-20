@@ -1,0 +1,497 @@
+{
+ "id": "fb130-wheels-qa",
+ "date": "2026-12-20",
+ "by": "qa-agent",
+ "scope": "FB130 first QA of new layers (EFF1.2, changed items only = all new): nordic bath B2/B1, boy K-boy, girl K-girl, work W0, corridor C0; every default and option layer in status/fb130-wheels.json (51 layers); D0 skipped by render-agent (porch)",
+ "method": [
+  "independent recomposite from the scratch layers with my own script (scratchpad qa130/rebuild.py, not wheel_fb128): plate (approval3-2026-12-19 sources, LANCZOS to 2720) x shadow, layer over, light.png screen x (1 - every alpha); dropped steps excluded (B2 d-curtain, B1 d-candle, d-floor)",
+  "RND2: each option against the default composite outside the union of its own and the default's zone (alpha > 0, shadow < 255, light > 0); every multi-slot combination of option-bearing slots (B2 18, K-boy 1, K-girl 1); defaults composite against the plate outside the union of the default zones",
+  "eye at x1 and x2 (x2.5-x3 only to locate) on plate | composite | alpha edge + shadow overlay, for every layer",
+  "fidelity against the cards (data/products), data/selections/*.nordic.json, data/slots/*.json, and our stills (fb122/fb123 review folders, wheel-studio); SKU photos were not opened this round",
+  "size: alpha > 128 rows against the card at the frame's px/cm (B2 vanity: 7.44 px/cm from the refit soap, render-agent's scale); colour: median Lab of the opaque core against our still, compared with the default's own room-vs-still shift",
+  "G3 black: core p0.5 and the shadow-only p1 against the plate p0.5 for every black product",
+  "scripts/render/tests: 12 passed. No render, no spend, nothing published, no approval changed"
+ ],
+ "bottom_line": "FAIL for the batch: 22 of 51 layers pass, 26 fail, 3 hold. RND2 is 0 everywhere (every option and every overlapping combination) and the G3 black exception is applied correctly, but the recurring FB128 failure types are back: layers reaching beyond the product (ceiling blotches, wall boxes, sconce strip), box shadows and hem ghosts on the curtain options, a recolour that changed the black track, items the edit added that are not sold (towels in the B2 basket, teddy and ball in the boy basket), the wrong option (walnut pen cups for beech; a caramel cushion for sage), and sizes under the card on the B2 vanity. Most fixes are $0 in code; two baskets need a retake. Publish (HD_PUBLIC=0) only the list in publishable_now.",
+ "rulings": {
+  "R1_B2_towels_on_the_shelf": "not a QA call: the nordic selection says \"on a wall bar (the ladder is a gap)\" and the plate has no bar; the folded stack on the washstand shelf reads natural and faithful in colour and weave, so QA has no fidelity objection, but the placement deviates from the selection: master-designer confirms the shelf (and edits the selection) or the slot waits for the ladder. The layer itself FAILs on the alpha wedges ($0).",
+  "R2_girl_footboard_and_bunny": "the footboard clip is correct in both beddings (the plate footboard stays in front). The bunny's new place is right (bed head, against the pillows, per the selection), but its cut is not: dark fragments, an ear-side wall patch and no contact shadow (FAIL, $0).",
+  "R3_boy_toy_basket": "FAIL on fidelity: the teddy and the ball are not sold and not in the selection; retake empty with our still.",
+  "R4_W0_tray": "under the V7Q6 count (about 0.11% of the frame, mostly behind the chair): it does not count as a sold product in W0. HOLD for master-designer: a $0 shift in code to the desk top right of the pen cup, or accept it as uncounted.",
+  "R5_C0_lantern_stem": "accepted: the card sells the shade with a certified E27 cord set (cord + ceiling cup); a short drop on that cord is what the selection calls semi-flush. Not a fidelity FAIL.",
+  "R6_B1_reed_diffuser": "PASS: FB102 (owner, 2026-12-17, BIB-FB91) keeps the small travertine defaults in the nordic house as an exception and adds a nordic alternative as a wheel option; the by_style \"gap; owner point BIB-FB91 (b)\" is that missing option. The same applies to B2 toothbrush-cup and W0 desk-tray. Low: the by_style wording in data/slots/bath.json and work.json should say \"option gap\".",
+  "R7_B2_cup_size": "FAIL: -14% is beyond the 5% tolerance; two more vanity smalls are under the card too (v-smalls -12%, d-vase -11% by my measure). $0 refit in code, or a designer exception."
+ },
+ "general_findings": [
+  {
+   "id": "G1",
+   "severity": "medium",
+   "owner": "render-agent",
+   "text": "Layers reaching beyond the product, visible at x1: B2 d-curtain-r (and both options) ceiling blotches, d-towels corner wedges, W0 d-sconce strip and shade box, d-lamp shade box, K-girl d-cushion and d-pillow wall boxes, d-toy ear patch. The FB128 lesson (cut and shadow boxes) still applies; the eye field in the handoff is null on most of these steps."
+  },
+  {
+   "id": "G2",
+   "severity": "medium",
+   "owner": "render-agent",
+   "text": "Curtain options: the B2 code recolour changed the black track with the fabric; the B1 options keep the default's hem shadows as ghosts (v-curtain-2 also a grey track and a hard copy_from edge); the W0 options carry box shadows on the window wall and are less coloured than our stills relative to the default."
+  },
+  {
+   "id": "G3",
+   "severity": "high",
+   "owner": "render-agent + master-designer",
+   "text": "Fidelity: things the edit added that are not sold (B2 storage-basket towels, K-boy toy-basket teddy and ball) and the wrong option (K-boy and K-girl pen cup walnut, selection beech; K-boy cushion caramel, card and nordic score sage). The cause in two cases is a warm-modern wheel-studio still used as the ref for a different nordic option."
+  },
+  {
+   "id": "G4",
+   "severity": "low",
+   "owner": "render-agent",
+   "text": "The handoff says no two wheel zones overlap; they do overlap with default-only layers (B2 cup with the soap/vase options, B1 curtain options with the mat, W0 lamp light rows with the curtain options, the kids' bedding with pillow/cushion/toy). I checked every such combination: RND2 0, no visible seam beyond the findings above. Backlog: correct the note."
+  },
+  {
+   "id": "G5",
+   "severity": "info",
+   "owner": "render-agent",
+   "text": "G3 black applied as asked: black product bodies at L* 0.8-8 (p0.5), every shadow-only p1 at or above the plate p0.5 (lowest B1 d-stand 32.5 vs 31.8). Lamps read lit by eye (W0 sconce and desk lamp, C0 lantern); the W0 failures are the cut boxes, not the light."
+  }
+ ],
+ "layers": {
+  "B2": {
+   "d-curtain-r": {
+    "verdict": "FAIL",
+    "reason": "x1: grey stain blotches on the white ceiling inside the alpha, at the track's left end (about x 90-200, y 0-40) and around the track joint above the rings (about x 560-690, y 0-55), with a speckled fragment: the layer reaches beyond the product",
+    "severity": "medium",
+    "fix": "trim the alpha to the curtain + track (drop the ceiling blobs, shadow_near on the same boxes), re-run finish and verify",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "v-curtain-2": {
+    "verdict": "FAIL",
+    "reason": "x1: the code recolour also recoloured the black track (both runs read tan/taupe instead of matte black; the card track is black); carries the same ceiling blotches as the default. Info: the sheer is shown with the default's slub weave (colour axis only, noted by render-agent)",
+    "severity": "medium",
+    "fix": "recolour only the fabric: copy the track pixels from d-curtain-r (copy_from, as in B1) and apply the d-curtain-r ceiling trim",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "v-curtain-3": {
+    "verdict": "FAIL",
+    "reason": "same as v-curtain-2: track recoloured to taupe at x1, ceiling blotches inherited",
+    "severity": "medium",
+    "fix": "as v-curtain-2",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "d-towels": {
+    "verdict": "FAIL",
+    "reason": "x1: grey-brown wedges inside the alpha at the top-left and bottom-right corners of the folded stack (old shelf/edit pixels): the layer reaches beyond the product. Placement: see ruling R1",
+    "severity": "medium",
+    "fix": "trim the alpha to the towel stack (polygon), re-run the contact shadow; placement waits for the designer (R1)",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "d-basket": {
+    "verdict": "FAIL",
+    "reason": "fidelity: the edit filled the basket with three rolled plush towels; the sold product is the empty cotton rope basket (our still R-nordic-bath-studio-still-storage-basket-1 is empty), and the rolled terry is not the waffle bath towel that is sold. Not a filler under rule g.1. Also a thin grey sliver above the left towel (x2)",
+    "severity": "high",
+    "fix": "retake on the full frame with our empty still (cannot be emptied in code: the basket interior is not drawn)",
+    "fix_kind": "retake",
+    "owner": "render-agent"
+   },
+   "d-soap": {
+    "verdict": "PASS",
+    "note": "refit x0.86 to the card (12.5 cm = 93 px, 7.44 px/cm at the back of the top); BLACK on the pump body under the G3 exception, shadow p1 47.8 above the plate p0.5 31.0"
+   },
+   "v-smalls": {
+    "verdict": "FAIL",
+    "reason": "size: 108 px for the 16.5 cm card at the frame's 7.44 px/cm = 0.88 height, 0.80 width (7.5 cm = 45 px vs 56): -12%, beyond the 5% tolerance (not flagged in the handoff)",
+    "severity": "medium",
+    "fix": "refit x1.13 about the contact line in code (cut.refit), SHARP/GRAIN re-check",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "d-cup": {
+    "verdict": "FAIL",
+    "reason": "size: body 70 px for the 11 cm card = 0.86 (width 52 px for 8 cm = 0.87): -14%, beyond 5% (render-agent measured the same). Info: the toothbrushes are fillers",
+    "severity": "medium",
+    "fix": "refit x1.16 about the contact line in code (an upscale of a 50 px object; SHARP re-check), or a retake if it softens at x2; designer may grant an exception instead",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "d-vase": {
+    "verdict": "FAIL",
+    "reason": "size: by my measure 85 px (mouth to foot) for the 12.8 cm card = 0.89, width 49 px for 7.6 cm = 0.87 (render-agent: ~0.96): -11%",
+    "severity": "medium",
+    "fix": "re-measure against the card at 7.44 px/cm and refit in code if it is under 0.95",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "v-vase-2": {
+    "verdict": "PASS",
+    "note": "size 1.04 (76 px for 9.8 cm); BLACK under G3 (shadow p1 51.8). Info: the sprig has a dark fringe at x3 only"
+   },
+   "d-ring": {
+    "verdict": "FAIL",
+    "reason": "x2 (faint at x1): grey wall fragments inside the alpha along the hand towel's right edge and an X-shaped grey blob at its bottom-right corner; the towel weave is blocky at x2",
+    "severity": "medium",
+    "fix": "trim the alpha on the towel's right and bottom edges; light blur of the towel interior if the blocks stay",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "v-ring-2": {
+    "verdict": "FAIL",
+    "reason": "x2: the outer rim is beaded (wall-colour bumps along the left and top of the ring; render-agent noted it); black reads, G3 ok",
+    "severity": "medium",
+    "fix": "circle-fit the ring alpha in code (an annulus mask from the fitted centre/radius) and drop the bumps",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   }
+  },
+  "B1": {
+   "d-curtain": {
+    "verdict": "PASS",
+    "note": "track black, hem acceptable at x2, BLACK under G3 (shadow p1 33.3)"
+   },
+   "v-curtain-2": {
+    "verdict": "FAIL",
+    "reason": "x1: the hem is ragged and the default's hem shadows stay under it as a grey ghost on the floor; the track's left run reads light grey (not black) and the copy_from box leaves a hard horizontal edge on the ceiling at the box boundary; the left edge is ragged/translucent",
+    "severity": "high",
+    "fix": "$0 first: hem_poly + a shadow built from this option's own hem (not the default's), the whole track copied from d-curtain with a feathered boundary; if the hem cannot be saved, retake",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "v-curtain-3": {
+    "verdict": "FAIL",
+    "reason": "x1-x1.5: dark grey blotches under every fold at the hem (the default's hem shadows, the panel ends higher); track fine",
+    "severity": "medium",
+    "fix": "shadow from this option's hem only (shadow_near on the hem band) + hem_poly. Info for the designer: the card is 200 x 250 against the default's 270, drawn to the same floor gap",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "d-small-r": {
+    "verdict": "HOLD",
+    "reason": "the layer is faithful to our still (the japandi still of the same SKU, black), but the card names beige as its colour and the nordic selection has no option field: confirm the colour option (black exists on the card) and write it into the selection and the wheel set",
+    "owner": "master-designer",
+    "note": "otherwise PASS: cut clean at x2, BLACK body under G3 (shadow p1 65.1). Info: aspect 0.73-0.77 like our still, the card 11.7 x 7.4 reads 0.63"
+   },
+   "d-diffuser": {
+    "verdict": "PASS",
+    "note": "ruling R6: FB102 (owner, BIB-FB91) keeps the travertine-look default as the nordic exception; the by_style \"gap\" is the missing nordic alternative option, not the default. Cut clean"
+   },
+   "d-stand": {
+    "verdict": "FAIL",
+    "reason": "x2: the base disc rim is jagged with grey-white speckles, a baseboard-texture fragment sits inside the alpha left of the spare roll, and the hanging roll's tail has a bitten notch",
+    "severity": "medium",
+    "fix": "re-cut the base as an ellipse, drop the fragment, fill the roll tail; BLACK under G3 is fine (shadow p1 32.5)",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "d-brush": {
+    "verdict": "PASS",
+    "note": "BLACK under G3 (shadow p1 41.2). Low: two small grey nubs at the cylinder's left edge (x2, a few px). Info: drawn h/w 3.8 against the card 38/8 = 4.75, but the same as our still toilet-brush-1"
+   },
+   "d-mat": {
+    "verdict": "PASS"
+   }
+  },
+  "K-boy": {
+   "d-bedding": {
+    "verdict": "PASS",
+    "note": "footboard stays in front; RND2 0 with the pillow and cushion over it"
+   },
+   "v-bedding-2": {
+    "verdict": "FAIL",
+    "reason": "x2: the duvet alpha covers the top-left of the fixed footboard post (about 17 px; the post reads thinner and the duvet sits in front of it), unlike the default",
+    "severity": "medium",
+    "fix": "clip the alpha to the plate footboard mask (the same clip as the default)",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "d-pillow": {
+    "verdict": "PASS"
+   },
+   "d-cushion": {
+    "verdict": "FAIL",
+    "reason": "fidelity: drawn caramel/rust (the warm-modern still was the ref); the card is Light Green (dominant #93997E, option light-green #96AA94) and the nordic score was given for the sage cushion. Low: a grey shadow smudge on the wall above its top edge",
+    "severity": "high",
+    "fix": "$0: recolour to the light-green option in code (sku_to_lab from the card hex) with the designer's OK, or wait for a nordic still of the sage option",
+    "fix_kind": "$0",
+    "owner": "render-agent + master-designer"
+   },
+   "d-blind": {
+    "verdict": "PASS"
+   },
+   "v-blind-2": {
+    "verdict": "PASS"
+   },
+   "d-ledges": {
+    "verdict": "PASS",
+    "note": "books are fillers (CR7). Low: garbled cover lettering on the cream book is legible as letters at x2"
+   },
+   "d-pencup": {
+    "verdict": "FAIL",
+    "reason": "fidelity: walnut drawn; data/selections/boy.nordic.json sets option wood = beech (\"not the walnut SKU\"); the ref was the walnut wheel-studio still",
+    "severity": "high",
+    "fix": "recolour to beech in code from the beech wheel-studio still (pen-cup-...-8x11 beech), or retake with that still",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "d-toys": {
+    "verdict": "PASS",
+    "note": "4 cars on the board as our still; size consistent with the pen cup (9.4 px/cm)"
+   },
+   "d-basket": {
+    "verdict": "FAIL",
+    "reason": "fidelity: the edit filled the basket with a teddy bear and a ball; neither is sold or in the selection, our still toy-basket-1 is empty (ruling R3)",
+    "severity": "high",
+    "fix": "retake empty with our still R-nordic-boy-studio-still-toy-basket-1 (an empty interior cannot be made in code)",
+    "fix_kind": "retake",
+    "owner": "render-agent"
+   }
+  },
+  "K-girl": {
+   "d-bedding": {
+    "verdict": "PASS",
+    "note": "ruling R2: the footboard clip is correct (the plate footboard stays in front, nothing of the duvet over it). Low: the tapered top corner is a straight diagonal at x2, and the bunny-feet fill seam shows at x2 if looked for"
+   },
+   "v-bedding-2": {
+    "verdict": "PASS",
+    "note": "same clip as the default; low: the tapered corner cuts the stripes on a straight diagonal at x2"
+   },
+   "d-pillow": {
+    "verdict": "FAIL",
+    "reason": "x1: a hard-edged dark brown wedge left of the ruffled pillows (between the headboard and the pillow) and a pale wall box at the top edge next to the bunny",
+    "severity": "medium",
+    "fix": "trim the alpha to the pillows; fill the wedge from the plate headboard",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "d-cushion": {
+    "verdict": "FAIL",
+    "reason": "x1: pale lavender wall boxes inside the alpha on the cushion's left side and along its top (a different wall tone from the plate), and a notch cut into the bottom-right corner",
+    "severity": "medium",
+    "fix": "re-cut to the cushion only; restore the corner (or retake if the raw has no corner)",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "d-toy": {
+    "verdict": "FAIL",
+    "reason": "ruling R2: the move is right (bed head, against the pillows, as the selection says), but the moved cut carries dark brown fragments between the legs and at the hip (old footboard pixels), a pale wall patch left of the ear, and it has no contact shadow (shadow_px 0), so it floats at x2",
+    "severity": "medium",
+    "fix": "trim the alpha (fragments and the ear patch), add a soft contact shadow on the duvet/pillow under the legs and seat",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "d-blind": {
+    "verdict": "PASS"
+   },
+   "v-blind-2": {
+    "verdict": "FAIL",
+    "reason": "x1: a dark grey dashed vertical shadow on the white window reveal at the blind's right end (shadow beyond the product)",
+    "severity": "medium",
+    "fix": "shadow_near at the right end / drop the dashes",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "d-ledges": {
+    "verdict": "PASS",
+    "note": "books are fillers. Low: script-like cover marks and small grey smudges under the ledges (x1 faint)"
+   },
+   "d-pencup": {
+    "verdict": "FAIL",
+    "reason": "fidelity: walnut drawn; data/selections/girl.nordic.json sets option wood = beech",
+    "severity": "high",
+    "fix": "as K-boy d-pencup (recolour to beech in code, or retake)",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "d-basket": {
+    "verdict": "PASS",
+    "note": "white cotton rope, empty, faithful to the card and the wheel-studio still"
+   }
+  },
+  "W0": {
+   "d-curtains": {
+    "verdict": "PASS",
+    "note": "low: bitten right edge at the upper folds (x2)"
+   },
+   "v-curtains-2": {
+    "verdict": "FAIL",
+    "reason": "x1: a hard vertical shadow band on the window wall below the sill, left of the curtain (box shadow); colour short of our still curtains-2: with the default's room-vs-still shift (dL* -18, db* +4) the option should sit at about L* 51 / b* 21, it is 56 / 12 (dE ~10)",
+    "severity": "medium",
+    "fix": "shadow_near on the left band; lab_shift toward the default's room-vs-still shift (as B1)",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "v-curtains-3": {
+    "verdict": "FAIL",
+    "reason": "x1: a C-shaped shadow smudge on the left wall; colour short of our still curtains-3: expected about L* 61 / b* 16, it is 67 / 10 (dE ~8), so it reads like the default",
+    "severity": "medium",
+    "fix": "shadow_near on the smudge; lab_shift as above",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "d-sconce": {
+    "verdict": "FAIL",
+    "reason": "x1: the alpha is a box from the shade down to the floor along the cable: the plate's sun stripes are erased in a ~60 px strip, a tan box sits behind the shade, and a grey smudge sits at the cable foot. Reads lit; black arm true black (shadow p1 39.6)",
+    "severity": "high",
+    "fix": "re-cut to shade + arm + wall plate + cable only (union_cut_boxes tightened to the cable width); the shade glow in code only on the shade",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "d-magazine": {
+    "verdict": "HOLD",
+    "reason": "the cut is clean, but the shape is the M0-N wheel-studio tub (low oval), while the card (Felt Firewood Storage Basket 45 x 32 x 40) and our nordic still R-nordic-master-studio-still-magazine-holder-1 show the tall log carrier; check against the SKU photos (QA in scratch) and rule which shape is sold before publishing",
+    "owner": "master-designer + qa-agent",
+    "note": "low: a newspaper headline reads \"10s\" at x2"
+   },
+   "d-lamp": {
+    "verdict": "FAIL",
+    "reason": "x1: a tan box at the shade's left side and a white wall wedge at its lower-left corner inside the alpha; reads lit",
+    "severity": "medium",
+    "fix": "trim the shade alpha to the pleated cone; keep the light row (light.png is a smooth radial, fine)",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "d-tray": {
+    "verdict": "HOLD",
+    "reason": "ruling R4: the layer is clean, but it shows about 0.11% of the frame, mostly behind the chair: under the V7Q6 count (0.15% + 6% height, 50% visible), so it does not count as a sold product here",
+    "owner": "master-designer",
+    "note": "$0 option: shift it in code along the desk to the free top right of the pen cup and re-shadow; or the designer accepts it as uncounted"
+   },
+   "d-pencup": {
+    "verdict": "PASS",
+    "note": "speckled white stone, as the selection option"
+   },
+   "d-bookends": {
+    "verdict": "PASS"
+   },
+   "d-vase": {
+    "verdict": "PASS"
+   }
+  },
+  "C0": {
+   "d-lantern": {
+    "verdict": "PASS",
+    "note": "ruling R5: the white \"stem\" is the sold set (card: shade only, sold with a certified E27 cord set, 1.4 m cord + ceiling cup), hung on a short drop, which is the selection's semi-flush role: accepted. Reads lit; width ~140 px against the 132 px estimate (+6%, inside the estimate's own error); no SHARP/GRAIN pass accepted (paper ribs)"
+   }
+  }
+ },
+ "publishable_now": {
+  "rule": "HD_PUBLIC=0 only; a wheel is whole only when its default and every option pass; a default row may go alone when its own layer passes (the wheel row waits)",
+  "whole_wheels": [
+   {
+    "frame": "K-boy",
+    "slot": "roman-blind",
+    "sets": [
+     "d-blind",
+     "v-blind-2"
+    ]
+   },
+   {
+    "frame": "K-girl",
+    "slot": "bedding",
+    "sets": [
+     "d-bedding",
+     "v-bedding-2"
+    ],
+    "note": "the bed group reads complete only with the pillow, cushion and bunny rows, which fail; publish together with them after their $0 fixes, or check the bed reads without them"
+   }
+  ],
+  "default_rows": [
+   {
+    "frame": "B2",
+    "steps": [
+     "d-soap"
+    ],
+    "note": "its wheel waits for v-smalls (size)"
+   },
+   {
+    "frame": "B1",
+    "steps": [
+     "d-curtain",
+     "d-diffuser",
+     "d-brush",
+     "d-mat"
+    ],
+    "note": "the curtain wheel waits for both options"
+   },
+   {
+    "frame": "K-boy",
+    "steps": [
+     "d-bedding",
+     "d-pillow",
+     "d-ledges",
+     "d-toys"
+    ],
+    "note": "d-blind goes with its whole wheel; the bedding wheel waits for v-bedding-2"
+   },
+   {
+    "frame": "K-girl",
+    "steps": [
+     "d-blind",
+     "d-ledges",
+     "d-basket"
+    ],
+    "note": "the blind wheel waits for v-blind-2"
+   },
+   {
+    "frame": "W0",
+    "steps": [
+     "d-curtains",
+     "d-pencup",
+     "d-bookends",
+     "d-vase"
+    ],
+    "note": "the curtain wheel waits for both options"
+   },
+   {
+    "frame": "C0",
+    "steps": [
+     "d-lantern"
+    ]
+   }
+  ],
+  "not_now": "every FAIL and HOLD above; no B2 wheel is whole (curtain, soap, vase and ring wheels each have a failing set)"
+ },
+ "fix_list": {
+  "code_0usd": [
+   "B2 d-curtain-r: trim the ceiling blotches (alpha + shadow_near); v-curtain-2/3: recolour the fabric only, copy the track from the default, same trim",
+   "B2 d-towels: trim the corner wedges (placement waits for R1)",
+   "B2 v-smalls x1.13, d-cup x1.16, d-vase (re-measure, ~x1.12): refit about the contact line, SHARP/GRAIN re-check",
+   "B2 d-ring: trim the towel's right/bottom fragments; v-ring-2: circle-fit annulus alpha",
+   "B1 v-curtain-2: hem_poly + own-hem shadow + full black track from the default with a feathered edge (retake if the hem cannot be saved); v-curtain-3: own-hem shadow + hem_poly",
+   "B1 d-stand: ellipse base, drop the baseboard fragment, fill the roll tail",
+   "K-boy v-bedding-2: clip to the plate footboard mask",
+   "K-boy and K-girl d-pencup: recolour walnut to beech from the beech wheel-studio still (or retake)",
+   "K-boy d-cushion: recolour to the card's light-green option (designer OK first)",
+   "K-girl d-pillow, d-cushion: re-cut to the product (wedge, wall boxes, corner); d-toy: trim fragments and the ear patch, add a contact shadow; v-blind-2: drop the reveal shadow dashes",
+   "W0 d-sconce: re-cut to shade + arm + plate + cable; d-lamp: trim the shade box and wedge; v-curtains-2/3: drop the box/smudge shadows and lab_shift toward the default's room-vs-still shift",
+   "W0 d-tray (if the designer asks): shift along the desk to the right of the pen cup and re-shadow"
+  ],
+  "retakes": [
+   "B2 d-basket: the empty cotton rope basket with our still R-nordic-bath-studio-still-storage-basket-1 (full frame), about $0.10",
+   "K-boy d-basket: the empty jute cylinder with our still R-nordic-boy-studio-still-toy-basket-1, about $0.10",
+   "conditional: B1 v-curtain-2 if the $0 hem fix fails; K-boy d-cushion if the designer wants a nordic still of the sage option first (a still job, then the edit)"
+  ],
+  "designer_decisions": [
+   "R1 B2 towels: the shelf or wait for the ladder (selection says a wall bar)",
+   "B1 candle: the colour option (black like our still, or the card's beige)",
+   "W0 magazine holder: which shape is sold (tub as M0-N, or the 45 x 32 x 40 log carrier of the card and our nordic still)",
+   "R4 W0 tray: move in code or accept as uncounted",
+   "K-boy cushion: confirm the light-green option before the recolour",
+   "B2 cup: refit or a size exception"
+  ],
+  "budget_note": "the two retakes (~$0.20) fit the $1.844 left under the $78.50 stop"
+ },
+ "backlog_low": [
+  "FB130-L1",
+  "FB130-L2",
+  "FB130-L3",
+  "FB130-L4"
+ ],
+ "counts": {
+  "layers": 51,
+  "pass": 22,
+  "fail": 26,
+  "hold": 3
+ }
+}
