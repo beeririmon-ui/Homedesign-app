@@ -10233,6 +10233,40 @@
    "repocheck": "scripts/render/fb128_r4/repocheck4.py MB0 MB1 H0 after A, before the commit: MB0 27 combos 0 px (6 rows), MB1 36 combos 0 px, H0 4 combos 0 px; every published file sha256-identical to scratch",
    "HD_PUBLIC": 0
   },
-  "status": "A published (HD_PUBLIC=0)"
+  "status": "A published (HD_PUBLIC=0); B R7-2 and R7-1 fixed in scratch (<step>/r8/), await re-QA",
+  "code_fixes_B": {
+   "tool": "scripts/render/fb128_r8/post8.py (r72, r71); files QA saw copied to <step>/qa7/ first; fixed files at <step>/r8/ (new scratch path); the published files and their scratch twins untouched (repocheck4 stays valid)",
+   "R7_2_MB0_v_bedding_4": {
+    "out": "$HD_SCRATCH/fb128/MB0/v-bedding-4/r8/{layer,shadow}.png",
+    "qa7": "$HD_SCRATCH/fb128/MB0/v-bedding-4/qa7/ (= the published -r6 file)",
+    "how": "RGB -> the stack-below pixels (the plate) above the folded-sheet top, alpha unchanged (255 as d-bedding and v-bedding-3 there): it reads as QA's 'alpha 0' option (the headboard post continuous with the plate above y 868) but keeps the union alpha, so the pasted plate reference and the light rows stay as for the default (alpha 0 itself moved the pasted SHARP to 0.848); the line = d-bedding's sheet top (first row >= 880 with L* >= 57 for 3 rows), median 21 and a quadratic fit along x, minus 1 px, 1-px anti-aliased (RGB only); 4-px ramp at the left edge (under the pillow). The d-bedding-pixels variant was tried and dropped: it carries d-bedding's own seam at y 868",
+    "rgb_px_changed": 7675,
+    "alpha_changed": 0,
+    "tried_and_dropped": [
+     "d-bedding's RGBA in the box: carries d-bedding's own horizontal seam at y 868",
+     "alpha 0 in the box: looks the same as the kept fix, but moves the pasted SHARP to 0.848 (the box joins the free plate reference)",
+     "a per-column sheet-top line: a comb at x2 under the pillow shadow (now a smoothed quadratic line)"
+    ],
+    "gates": "pasted score 2.0 EDGE x2 (= the published file), sharp 0.952, grain 1.005, RND2 0, pixcheck no copy x1/x3 (harness B)",
+    "status": "awaits re-QA; not republished (a new -r8 path when it passes)"
+   },
+   "R7_1_MB0_d_pillowcases_r": {
+    "out": "$HD_SCRATCH/fb128/MB0/d-pillowcases-r/r8/{layer,shadow}.png",
+    "qa7": "$HD_SCRATCH/fb128/MB0/d-pillowcases-r/qa7/ (= the published -r7 file)",
+    "how": "graded gap shade 1 - k (0.78 + 0.22 exp(-d/10)), d = distance to the pillow alpha > 128, k smoothstep 0 at y 764 -> 0.44 at y 800 -> 0.52 at the crease, sigma 4, floor 0.57 (darkening below the pasted SHADOW 0.45 bound), cosine-blended (12 px) into the old shadow at the gap-box edges; the darkening eased (smoothstep) to <= 0.13 between far - 14 and far - 1 px from the alpha (far = the SHADOW rule distance), so the gap middle is lighter, graded; notch: the right pillow edge alpha interpolated between rows 820 and 868 (grows only), colour from the row's first opaque pillow pixel",
+    "notch_px_grown": 650,
+    "shadow_px_changed": 9675,
+    "plateau_143_px": [
+     2721,
+     45
+    ],
+    "far_px": 19.7,
+    "note": "the pasted SHADOW rule (darkening >= 0.15 beyond far = 19.7 px from the alpha, outside each pillow's own hull, or >= 0.45 anywhere outside the product) is why the old file had the 0.56 cap and the 0.86 lozenge; the fix keeps darkening <= 0.43 and eases it to <= 0.13 over 13 px toward the gap middle, so the gap reads darkest at the pillow edges and lighter in the middle, graded, no plateau or steps (a gap shade at 0.48 failed SHADOW x2)",
+    "gates": "pasted score 0.0, sharp 0.912, grain 0.813, RND2 0, pixcheck no copy x1/x3 (harness B)",
+    "status": "awaits re-QA; the published -r7 default stays as QA passed it"
+   },
+   "harness": "scripts/render/fb128_r8/harness8.py A|B: a gate copy of the MB0 dir ($HD_SCRATCH/fb128r8/<A|B>/MB0, hard links; B = the two r8 fixes) so the real gates.json stays as QA saw it; logs $SCRATCH/qa8/stack-r8-A.log, stack-r8-B.log: every step RND2 0, 27 stack combos 0",
+   "pasted_one": "scripts/render/fb128_r8/pt8.py (the pasted test for one step with files swapped in)"
+  }
  }
 }
