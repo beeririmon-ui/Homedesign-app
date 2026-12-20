@@ -8968,6 +8968,1585 @@
     "W0": "round-2 layers d-sconce, d-lamp, v-curtains-2/3 not yet re-QAd"
    },
    "atlas": "as round 2: review manifests only, 0 share-build files"
+  },
+  "frames": {
+   "B1": {
+    "steps": {
+     "v-curtain-2": {
+      "status": "round-3 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/bath/B1/v-curtain-2/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/bath/B1/v-curtain-2/shadow.png",
+      "qa2": "$HD_SCRATCH/fb130/bath/B1/v-curtain-2/qa2/",
+      "recolour": {
+       "from_step": "d-curtain",
+       "mode": "lab",
+       "from_lab": [
+        72.55,
+        2.0,
+        13.0
+       ],
+       "to_lab": [
+        62.25,
+        3.0,
+        18.5
+       ],
+       "source": "R2: the same coefficients as B2 v-curtain-2 (room-wheel 7; measured between the B1 default and the round-1 B1 option layers, alpha-255 medians: L x0.858, a* +1.0, b* +5.5); from_lab = the B1 d-curtain median now. Same card size as the default (200 x 270), so the hem, the folds, the track and the hem shadows are the default's: no ghost"
+      },
+      "fixes": [
+       {
+        "fix": "copy_dark_from",
+        "opts": {
+         "step": "d-curtain",
+         "boxes": [
+          [
+           1420,
+           0,
+           2420,
+           300
+          ]
+         ],
+         "L": 40,
+         "grow": 5,
+         "why": "the black track stays the default's (not recoloured)"
+        }
+       },
+       {
+        "fix": "hem_rebuild",
+        "opts": {
+         "box": [
+          1430,
+          1260,
+          1800,
+          1530
+         ],
+         "ref": 60,
+         "dE": 12,
+         "close": 45,
+         "open": 25,
+         "sigma": 2.0,
+         "keep_shadow": true,
+         "why": "R3 QA r2 B1 v-curtain-2: the recolour shows the default's hem defects (the floor-tone bite in the front-panel foot at x 1690-1730, the jagged stepped fold ends); the feet are rebuilt after the recolour, the published d-curtain is not touched"
+        }
+       }
+      ],
+      "post_finish": [
+       [
+        "copy_dark_from",
+        {
+         "step": "d-curtain",
+         "boxes": [
+          [
+           1420,
+           0,
+           2420,
+           300
+          ]
+         ],
+         "L": 40,
+         "grow": 5,
+         "why": "the black track stays the default's (not recoloured)"
+        }
+       ],
+       [
+        "hem_rebuild",
+        {
+         "box": [
+          1430,
+          1260,
+          1800,
+          1530
+         ],
+         "ref": 60,
+         "dE": 12,
+         "close": 45,
+         "open": 25,
+         "sigma": 2.0,
+         "keep_shadow": true,
+         "why": "R3 QA r2 B1 v-curtain-2: the recolour shows the default's hem defects (the floor-tone bite in the front-panel foot at x 1690-1730, the jagged stepped fold ends); the feet are rebuilt after the recolour, the published d-curtain is not touched"
+        }
+       ]
+      ],
+      "post130": null,
+      "finish": {
+       "before": {
+        "sharp": 0.94,
+        "grain": 1.474,
+        "p05": 16.943,
+        "plate_p05": 30.945
+       },
+       "after": {
+        "sharp": 0.939,
+        "grain": 0.921,
+        "p05": 16.943
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        1445,
+        55,
+        2384,
+        1473
+       ],
+       "alpha_px": 386635,
+       "shadow_px": 81879,
+       "pasted": {
+        "score": 2.27,
+        "fails": [
+         "BLACK -11.4"
+        ],
+        "sharp_ratio": 1.014,
+        "grain_ratio": 0.921,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "QA r2 FAIL (hem bite, jagged fold ends after the recolour): hem_rebuild after the recolour and the track copy (post_finish), box 1430,1260-1800,1530; the feet are a clean stepped hem, the bite filled with the fabric from above; the default shadow kept (keep_shadow). Only 3975 px changed vs qa2, all inside 1453,1280-1765,1475. The published d-curtain is untouched (its faint version stays in backlog FB130-L5)"
+     },
+     "v-curtain-3": {
+      "status": "round-3 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/bath/B1/v-curtain-3/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/bath/B1/v-curtain-3/shadow.png",
+      "qa2": "$HD_SCRATCH/fb130/bath/B1/v-curtain-3/qa2/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "add_dark",
+        "opts": {
+         "boxes": [
+          [
+           1420,
+           0,
+           2420,
+           240
+          ]
+         ],
+         "dL": 15,
+         "max_L": 60
+        }
+       },
+       {
+        "fix": "shadow_near",
+        "opts": {
+         "boxes": [
+          [
+           1420,
+           0,
+           2420,
+           260
+          ]
+         ],
+         "r": 8
+        }
+       },
+       {
+        "fix": "shadow_near",
+        "opts": {
+         "boxes": [
+          [
+           1765,
+           900,
+           1810,
+           1530
+          ]
+         ],
+         "r": 3
+        }
+       },
+       {
+        "fix": "copy_from",
+        "opts": {
+         "step": "d-curtain",
+         "boxes": [
+          [
+           1420,
+           0,
+           2420,
+           240
+          ]
+         ],
+         "minus": [
+          [
+           1440,
+           128,
+           1772,
+           240
+          ]
+         ]
+        }
+       },
+       {
+        "fix": "lab_shift",
+        "opts": {
+         "db": 3.5,
+         "box": [
+          1420,
+          128,
+          1800,
+          1530
+         ],
+         "why": "room vs still b*: default +4.0, v-curtain-3 +0.0 (median, alpha 255); shifted to the default shift"
+        }
+       },
+       {
+        "fix": "hem_shadow",
+        "opts": {
+         "box": [
+          1420,
+          1150,
+          1800,
+          1530
+         ],
+         "depth": 0.06,
+         "peak": 5,
+         "sigma": 2.0,
+         "why": "R2 QA B1 v-curtain-3: the dark blotches under the folds were the default hem shadows (its panel ends lower); the shadow is rebuilt from this option's own hem with the default's measured profile (multiply ~0.95 at 3-6 px)"
+        }
+       },
+       {
+        "fix": "hem_rebuild",
+        "opts": {
+         "box": [
+          1440,
+          1270,
+          1800,
+          1530
+         ],
+         "ref": 60,
+         "dE": 12,
+         "close": 45,
+         "open": 25,
+         "sigma": 2.0,
+         "why": "R3 QA r2 B1 v-curtain-3: the ragged, translucent panel feet and the grey cloud patch at the right panel foot (edit pixels); per-column fabric run, notches filled and spikes dropped, colour from the fabric above"
+        }
+       },
+       {
+        "fix": "hem_shadow",
+        "opts": {
+         "box": [
+          1420,
+          1150,
+          1800,
+          1530
+         ],
+         "depth": 0.06,
+         "peak": 5,
+         "sigma": 2.0,
+         "why": "the option's own hem contact shadow re-run on the rebuilt feet (the round-2 profile); the smear under the hem goes"
+        }
+       }
+      ],
+      "post_finish": [
+       [
+        "hem_rebuild",
+        {
+         "box": [
+          1440,
+          1270,
+          1800,
+          1530
+         ],
+         "ref": 60,
+         "dE": 12,
+         "close": 45,
+         "open": 25,
+         "sigma": 2.0,
+         "why": "R3 QA r2 B1 v-curtain-3: the ragged, translucent panel feet and the grey cloud patch at the right panel foot (edit pixels); per-column fabric run, notches filled and spikes dropped, colour from the fabric above"
+        }
+       ],
+       [
+        "hem_shadow",
+        {
+         "box": [
+          1420,
+          1150,
+          1800,
+          1530
+         ],
+         "depth": 0.06,
+         "peak": 5,
+         "sigma": 2.0,
+         "why": "the option's own hem contact shadow re-run on the rebuilt feet (the round-2 profile); the smear under the hem goes"
+        }
+       ]
+      ],
+      "post130": [
+       [
+        "add_dark",
+        {
+         "boxes": [
+          [
+           1420,
+           0,
+           2420,
+           240
+          ]
+         ],
+         "dL": 15,
+         "max_L": 60
+        }
+       ],
+       [
+        "shadow_near",
+        {
+         "boxes": [
+          [
+           1420,
+           0,
+           2420,
+           260
+          ]
+         ],
+         "r": 8
+        }
+       ],
+       [
+        "shadow_near",
+        {
+         "boxes": [
+          [
+           1765,
+           900,
+           1810,
+           1530
+          ]
+         ],
+         "r": 3
+        }
+       ],
+       [
+        "copy_from",
+        {
+         "step": "d-curtain",
+         "boxes": [
+          [
+           1420,
+           0,
+           2420,
+           240
+          ]
+         ],
+         "minus": [
+          [
+           1440,
+           128,
+           1772,
+           240
+          ]
+         ]
+        }
+       ],
+       [
+        "lab_shift",
+        {
+         "db": 3.5,
+         "box": [
+          1420,
+          128,
+          1800,
+          1530
+         ],
+         "why": "room vs still b*: default +4.0, v-curtain-3 +0.0 (median, alpha 255); shifted to the default shift"
+        }
+       ],
+       [
+        "hem_shadow",
+        {
+         "box": [
+          1420,
+          1150,
+          1800,
+          1530
+         ],
+         "depth": 0.06,
+         "peak": 5,
+         "sigma": 2.0,
+         "why": "R2 QA B1 v-curtain-3: the dark blotches under the folds were the default hem shadows (its panel ends lower); the shadow is rebuilt from this option's own hem with the default's measured profile (multiply ~0.95 at 3-6 px)"
+        }
+       ]
+      ],
+      "finish": {
+       "before": {
+        "sharp": 0.732,
+        "grain": 2.922,
+        "p05": 19.885,
+        "plate_p05": 30.945
+       },
+       "after": {
+        "sharp": 0.943,
+        "grain": 0.974,
+        "p05": 19.91
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        1457,
+        55,
+        2384,
+        1484
+       ],
+       "alpha_px": 385570,
+       "shadow_px": 66307,
+       "pasted": {
+        "score": 2.2,
+        "fails": [
+         "BLACK -11.0"
+        ],
+        "sharp_ratio": 0.93,
+        "grain_ratio": 0.974,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "QA r2 FAIL (ragged translucent feet, grey patch at the right panel foot, smear under the hem): hem_rebuild (box 1440,1270-1800,1530) then its own hem_shadow re-run (post_finish); feet solid, the grey patch filled with the fabric shade, the smear gone. 6409 px changed vs qa2, inside 1483,1279-1773,1485. Info: the narrow see-through slots between the leftmost folds above the hem (x ~1450-1480, y < 1290) are as in round 2, QA did not flag them"
+     }
+    },
+    "sheet": "assets/renders/fb130-wheels-2026-12-20/sheet-nordic-bath-B1-r3.jpg",
+    "not_touched": "every other B1 step byte-identical to qa2 (d-curtain, d-stand published files unchanged)",
+    "combos_all_zero": true,
+    "rnd2_all_zero": true
+   },
+   "K-girl": {
+    "steps": {
+     "d-pillow": {
+      "status": "round-3 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/girl/K-girl/d-pillow/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/girl/K-girl/d-pillow/shadow.png",
+      "qa2": "$HD_SCRATCH/fb130/girl/K-girl/d-pillow/qa2/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            444,
+            760
+           ],
+           [
+            520,
+            736
+           ],
+           [
+            820,
+            740
+           ],
+           [
+            830,
+            776
+           ],
+           [
+            880,
+            780
+           ],
+           [
+            976,
+            904
+           ],
+           [
+            940,
+            930
+           ],
+           [
+            720,
+            980
+           ],
+           [
+            660,
+            1000
+           ],
+           [
+            524,
+            984
+           ],
+           [
+            480,
+            940
+           ],
+           [
+            450,
+            840
+           ]
+          ]
+         ],
+         "band": 8,
+         "r": 18,
+         "soften": 3
+        }
+       },
+       {
+        "fix": "clip_mask",
+        "opts": {
+         "polys": [
+          [
+           [
+            470,
+            884
+           ],
+           [
+            512,
+            884
+           ],
+           [
+            508,
+            900
+           ],
+           [
+            512,
+            930
+           ],
+           [
+            522,
+            962
+           ],
+           [
+            516,
+            976
+           ],
+           [
+            498,
+            982
+           ],
+           [
+            470,
+            980
+           ]
+          ],
+          [
+           [
+            842,
+            722
+           ],
+           [
+            875,
+            722
+           ],
+           [
+            875,
+            792
+           ],
+           [
+            848,
+            792
+           ],
+           [
+            843,
+            778
+           ]
+          ]
+         ],
+         "feather": 1.0,
+         "shadow_fill": true,
+         "why": "R2 QA K-girl d-pillow: the hard dark-brown wedge between the headboard and the pillow (the plate headboard shows again) and the pale wall box at the top edge next to the bunny; R3 QA r2: the round-2 box [790,722,860,768] cut the back pillow's ruffled corner straight and left a grey wisp; replaced by a polygon right of the ruffle (x >= 842, under the bunny's edge) that drops only the pale wall-tone bits, so the qa1 round corner comes back"
+        }
+       }
+      ],
+      "post_finish": null,
+      "post130": [
+       [
+        "poly",
+        {
+         "polys": [
+          [
+           [
+            444,
+            760
+           ],
+           [
+            520,
+            736
+           ],
+           [
+            820,
+            740
+           ],
+           [
+            830,
+            776
+           ],
+           [
+            880,
+            780
+           ],
+           [
+            976,
+            904
+           ],
+           [
+            940,
+            930
+           ],
+           [
+            720,
+            980
+           ],
+           [
+            660,
+            1000
+           ],
+           [
+            524,
+            984
+           ],
+           [
+            480,
+            940
+           ],
+           [
+            450,
+            840
+           ]
+          ]
+         ],
+         "band": 8,
+         "r": 18,
+         "soften": 3
+        }
+       ],
+       [
+        "clip_mask",
+        {
+         "polys": [
+          [
+           [
+            470,
+            884
+           ],
+           [
+            512,
+            884
+           ],
+           [
+            508,
+            900
+           ],
+           [
+            512,
+            930
+           ],
+           [
+            522,
+            962
+           ],
+           [
+            516,
+            976
+           ],
+           [
+            498,
+            982
+           ],
+           [
+            470,
+            980
+           ]
+          ],
+          [
+           [
+            842,
+            722
+           ],
+           [
+            875,
+            722
+           ],
+           [
+            875,
+            792
+           ],
+           [
+            848,
+            792
+           ],
+           [
+            843,
+            778
+           ]
+          ]
+         ],
+         "feather": 1.0,
+         "shadow_fill": true,
+         "why": "R2 QA K-girl d-pillow: the hard dark-brown wedge between the headboard and the pillow (the plate headboard shows again) and the pale wall box at the top edge next to the bunny; R3 QA r2: the round-2 box [790,722,860,768] cut the back pillow's ruffled corner straight and left a grey wisp; replaced by a polygon right of the ruffle (x >= 842, under the bunny's edge) that drops only the pale wall-tone bits, so the qa1 round corner comes back"
+        }
+       ]
+      ],
+      "finish": {
+       "before": {
+        "sharp": 0.634,
+        "grain": 2.5,
+        "p05": 15.13,
+        "plate_p05": 9.363
+       },
+       "after": {
+        "sharp": 1.097,
+        "grain": 1.15,
+        "p05": 14.673
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        445,
+        731,
+        978,
+        1006
+       ],
+       "alpha_px": 104830,
+       "shadow_px": 640,
+       "pasted": {
+        "score": 0.0,
+        "fails": [],
+        "sharp_ratio": 1.112,
+        "grain_ratio": 1.15,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "QA r2 FAIL (box clip cut the ruffle straight, grey wisp): the round-2 box [790,722,860,768] replaced by a polygon right of the ruffle (x >= 842, y 722-792) that only drops the pale wall bits under the bunny edge; the qa1 round ruffle corner is back, the wisp gone; shadow unchanged. Info for QA: with the bunny row the clip edge at x 842 is hidden under the bunny; without it a short vertical edge shows there (the bunny is a default row, so it is always on)"
+     },
+     "d-toy": {
+      "status": "round-3 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/girl/K-girl/d-toy/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/girl/K-girl/d-toy/shadow.png",
+      "qa2": "$HD_SCRATCH/fb130/girl/K-girl/d-toy/qa2/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            1304,
+            604
+           ],
+           [
+            1336,
+            596
+           ],
+           [
+            1356,
+            660
+           ],
+           [
+            1380,
+            596
+           ],
+           [
+            1416,
+            600
+           ],
+           [
+            1400,
+            670
+           ],
+           [
+            1410,
+            740
+           ],
+           [
+            1400,
+            780
+           ],
+           [
+            1430,
+            860
+           ],
+           [
+            1432,
+            950
+           ],
+           [
+            1410,
+            976
+           ],
+           [
+            1280,
+            970
+           ],
+           [
+            1200,
+            956
+           ],
+           [
+            1196,
+            916
+           ],
+           [
+            1270,
+            900
+           ],
+           [
+            1296,
+            790
+           ],
+           [
+            1300,
+            720
+           ],
+           [
+            1320,
+            670
+           ]
+          ]
+         ],
+         "band": 5,
+         "r": 14,
+         "below": 0.85,
+         "soften": 3
+        }
+       },
+       {
+        "fix": "shift",
+        "opts": {
+         "dx": -470,
+         "dy": 10,
+         "why": "the edit sat the bunny on the duvet where the plate footboard stands (the edit had dropped the footboard); moved to its slot, the head of the bed (kids.json soft-toy: bed head), in front of the pillows"
+        }
+       },
+       {
+        "fix": "recut_poly",
+        "opts": {
+         "box": [
+          700,
+          580,
+          1000,
+          1010
+         ],
+         "poly": [
+          [
+           850,
+           607
+          ],
+          [
+           860,
+           617
+          ],
+          [
+           877,
+           663
+          ],
+          [
+           890,
+           700
+          ],
+          [
+           897,
+           700
+          ],
+          [
+           903,
+           663
+          ],
+          [
+           937,
+           605
+          ],
+          [
+           944,
+           612
+          ],
+          [
+           934,
+           665
+          ],
+          [
+           920,
+           705
+          ],
+          [
+           932,
+           735
+          ],
+          [
+           930,
+           770
+          ],
+          [
+           932,
+           793
+          ],
+          [
+           940,
+           823
+          ],
+          [
+           950,
+           870
+          ],
+          [
+           958,
+           912
+          ],
+          [
+           958,
+           940
+          ],
+          [
+           945,
+           948
+          ],
+          [
+           940,
+           963
+          ],
+          [
+           920,
+           968
+          ],
+          [
+           900,
+           965
+          ],
+          [
+           853,
+           955
+          ],
+          [
+           800,
+           952
+          ],
+          [
+           738,
+           955
+          ],
+          [
+           730,
+           945
+          ],
+          [
+           731,
+           918
+          ],
+          [
+           745,
+           902
+          ],
+          [
+           760,
+           900
+          ],
+          [
+           780,
+           910
+          ],
+          [
+           793,
+           930
+          ],
+          [
+           795,
+           905
+          ],
+          [
+           817,
+           857
+          ],
+          [
+           837,
+           810
+          ],
+          [
+           843,
+           790
+          ],
+          [
+           853,
+           757
+          ],
+          [
+           852,
+           723
+          ],
+          [
+           855,
+           697
+          ],
+          [
+           843,
+           663
+          ],
+          [
+           841,
+           620
+          ]
+         ],
+         "band": 4,
+         "shift": [
+          -470,
+          10
+         ],
+         "restore_all": true,
+         "feather": 0.9,
+         "shadow_drop": true,
+         "why": "R3 QA r2 K-girl d-toy: a hand polygon along the bunny outline (ears, head, arms, legs) snapped by GrabCut on the raw edit moved like the layer; the whole bunny from the raw: the left leg and foot restored, the wall halo round the ears and head and the bedding box at the right foot gone (replaces the round-2 clip_mask and fill_poly)"
+        }
+       },
+       {
+        "fix": "hem_shadow",
+        "opts": {
+         "box": [
+          720,
+          900,
+          975,
+          1005
+         ],
+         "depth": 0.2,
+         "peak": 3,
+         "sigma": 2.5,
+         "why": "R2 QA K-girl d-toy: a soft contact shadow on the duvet under the legs and the seat (it had none and floated)"
+        }
+       }
+      ],
+      "post_finish": null,
+      "post130": [
+       [
+        "poly",
+        {
+         "polys": [
+          [
+           [
+            1304,
+            604
+           ],
+           [
+            1336,
+            596
+           ],
+           [
+            1356,
+            660
+           ],
+           [
+            1380,
+            596
+           ],
+           [
+            1416,
+            600
+           ],
+           [
+            1400,
+            670
+           ],
+           [
+            1410,
+            740
+           ],
+           [
+            1400,
+            780
+           ],
+           [
+            1430,
+            860
+           ],
+           [
+            1432,
+            950
+           ],
+           [
+            1410,
+            976
+           ],
+           [
+            1280,
+            970
+           ],
+           [
+            1200,
+            956
+           ],
+           [
+            1196,
+            916
+           ],
+           [
+            1270,
+            900
+           ],
+           [
+            1296,
+            790
+           ],
+           [
+            1300,
+            720
+           ],
+           [
+            1320,
+            670
+           ]
+          ]
+         ],
+         "band": 5,
+         "r": 14,
+         "below": 0.85,
+         "soften": 3
+        }
+       ],
+       [
+        "shift",
+        {
+         "dx": -470,
+         "dy": 10,
+         "why": "the edit sat the bunny on the duvet where the plate footboard stands (the edit had dropped the footboard); moved to its slot, the head of the bed (kids.json soft-toy: bed head), in front of the pillows"
+        }
+       ],
+       [
+        "recut_poly",
+        {
+         "box": [
+          700,
+          580,
+          1000,
+          1010
+         ],
+         "poly": [
+          [
+           850,
+           607
+          ],
+          [
+           860,
+           617
+          ],
+          [
+           877,
+           663
+          ],
+          [
+           890,
+           700
+          ],
+          [
+           897,
+           700
+          ],
+          [
+           903,
+           663
+          ],
+          [
+           937,
+           605
+          ],
+          [
+           944,
+           612
+          ],
+          [
+           934,
+           665
+          ],
+          [
+           920,
+           705
+          ],
+          [
+           932,
+           735
+          ],
+          [
+           930,
+           770
+          ],
+          [
+           932,
+           793
+          ],
+          [
+           940,
+           823
+          ],
+          [
+           950,
+           870
+          ],
+          [
+           958,
+           912
+          ],
+          [
+           958,
+           940
+          ],
+          [
+           945,
+           948
+          ],
+          [
+           940,
+           963
+          ],
+          [
+           920,
+           968
+          ],
+          [
+           900,
+           965
+          ],
+          [
+           853,
+           955
+          ],
+          [
+           800,
+           952
+          ],
+          [
+           738,
+           955
+          ],
+          [
+           730,
+           945
+          ],
+          [
+           731,
+           918
+          ],
+          [
+           745,
+           902
+          ],
+          [
+           760,
+           900
+          ],
+          [
+           780,
+           910
+          ],
+          [
+           793,
+           930
+          ],
+          [
+           795,
+           905
+          ],
+          [
+           817,
+           857
+          ],
+          [
+           837,
+           810
+          ],
+          [
+           843,
+           790
+          ],
+          [
+           853,
+           757
+          ],
+          [
+           852,
+           723
+          ],
+          [
+           855,
+           697
+          ],
+          [
+           843,
+           663
+          ],
+          [
+           841,
+           620
+          ]
+         ],
+         "band": 4,
+         "shift": [
+          -470,
+          10
+         ],
+         "restore_all": true,
+         "feather": 0.9,
+         "shadow_drop": true,
+         "why": "R3 QA r2 K-girl d-toy: a hand polygon along the bunny outline (ears, head, arms, legs) snapped by GrabCut on the raw edit moved like the layer; the whole bunny from the raw: the left leg and foot restored, the wall halo round the ears and head and the bedding box at the right foot gone (replaces the round-2 clip_mask and fill_poly)"
+        }
+       ],
+       [
+        "hem_shadow",
+        {
+         "box": [
+          720,
+          900,
+          975,
+          1005
+         ],
+         "depth": 0.2,
+         "peak": 3,
+         "sigma": 2.5,
+         "why": "R2 QA K-girl d-toy: a soft contact shadow on the duvet under the legs and the seat (it had none and floated)"
+        }
+       ]
+      ],
+      "finish": {
+       "before": {
+        "sharp": 1.033,
+        "grain": 2.967,
+        "p05": 15.59,
+        "plate_p05": 9.376
+       },
+       "after": {
+        "sharp": 1.028,
+        "grain": 1.117,
+        "p05": 15.877
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        727,
+        606,
+        961,
+        969
+       ],
+       "alpha_px": 41675,
+       "shadow_px": 3935,
+       "pasted": {
+        "score": 0.18,
+        "fails": [
+         "LIGHT 34 deg (indicative)"
+        ],
+        "sharp_ratio": 1.066,
+        "grain_ratio": 1.117,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "QA r2 FAIL (leg box step, wall halo, bedding box): re-cut on a hand polygon along the bunny outline (39 points: ears, head, arms, legs), snapped by GrabCut (band 4) on the raw registered edit moved like the layer (shift -470, +10); the whole bunny from the raw (restore_all): the left leg and foot complete, the halo round the ears and head and the box at the right foot gone; the contact shadow re-run (hem_shadow, round-2 opts). Replaces the round-2 clip_mask and fill_poly (kept in cfg post130_r2)"
+     },
+     "d-pencup": {
+      "status": "round-3 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/girl/K-girl/d-pencup/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/girl/K-girl/d-pencup/shadow.png",
+      "qa2": "$HD_SCRATCH/fb130/girl/K-girl/d-pencup/qa2/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            2352,
+            760
+           ],
+           [
+            2464,
+            752
+           ],
+           [
+            2460,
+            812
+           ],
+           [
+            2460,
+            916
+           ],
+           [
+            2360,
+            916
+           ],
+           [
+            2360,
+            812
+           ]
+          ]
+         ],
+         "band": 4,
+         "r": 14,
+         "below": 0.6,
+         "soften": 3
+        }
+       },
+       {
+        "fix": "wood_map",
+        "opts": {
+         "box": [
+          2355,
+          811,
+          2465,
+          918
+         ],
+         "to_lab": [
+          81.3,
+          11.0,
+          33.0
+         ],
+         "gamma": 0.35,
+         "k_ab": 0.5,
+         "hue": [
+          20,
+          110
+         ],
+         "chroma_max": 26,
+         "why": "R2 QA d-pencup: walnut drawn, the selection option is beech (CJYD204195902BY, card #D9B48A). K-girl: our walnut still 30.6/11/15 vs the walnut layer 32.2/11/18: room shift L x1.052, a* +0, b* +3; applied to our beech still 77.3/11/30 -> 81.3/11/33"
+        }
+       },
+       {
+        "fix": "stain_fill",
+        "opts": {
+         "box": [
+          2412,
+          832,
+          2451,
+          918
+         ],
+         "ref_box": [
+          2365,
+          820,
+          2455,
+          905
+         ],
+         "dE": 9,
+         "L_max": 70,
+         "min_area": 2,
+         "r": 5,
+         "why": "R3 QA r2 K-girl d-pencup: the walnut-brown blotch the wood_map gate did not lift (frame x 2425-2450, y 880-912, L* < 55) and the dark specks above it; refilled (Telea) from the beech round it, mask grown 3 px so no dark rim stays",
+         "grow": 3
+        }
+       }
+      ],
+      "post_finish": null,
+      "post130": [
+       [
+        "poly",
+        {
+         "polys": [
+          [
+           [
+            2352,
+            760
+           ],
+           [
+            2464,
+            752
+           ],
+           [
+            2460,
+            812
+           ],
+           [
+            2460,
+            916
+           ],
+           [
+            2360,
+            916
+           ],
+           [
+            2360,
+            812
+           ]
+          ]
+         ],
+         "band": 4,
+         "r": 14,
+         "below": 0.6,
+         "soften": 3
+        }
+       ],
+       [
+        "wood_map",
+        {
+         "box": [
+          2355,
+          811,
+          2465,
+          918
+         ],
+         "to_lab": [
+          81.3,
+          11.0,
+          33.0
+         ],
+         "gamma": 0.35,
+         "k_ab": 0.5,
+         "hue": [
+          20,
+          110
+         ],
+         "chroma_max": 26,
+         "why": "R2 QA d-pencup: walnut drawn, the selection option is beech (CJYD204195902BY, card #D9B48A). K-girl: our walnut still 30.6/11/15 vs the walnut layer 32.2/11/18: room shift L x1.052, a* +0, b* +3; applied to our beech still 77.3/11/30 -> 81.3/11/33"
+        }
+       ],
+       [
+        "stain_fill",
+        {
+         "box": [
+          2412,
+          832,
+          2451,
+          918
+         ],
+         "ref_box": [
+          2365,
+          820,
+          2455,
+          905
+         ],
+         "dE": 9,
+         "L_max": 70,
+         "min_area": 2,
+         "r": 5,
+         "why": "R3 QA r2 K-girl d-pencup: the walnut-brown blotch the wood_map gate did not lift (frame x 2425-2450, y 880-912, L* < 55) and the dark specks above it; refilled (Telea) from the beech round it, mask grown 3 px so no dark rim stays",
+         "grow": 3
+        }
+       ]
+      ],
+      "finish": {
+       "before": {
+        "sharp": 0.956,
+        "grain": 3.0,
+        "p05": 10.98,
+        "plate_p05": 9.363
+       },
+       "after": {
+        "sharp": 1.065,
+        "grain": 1.102,
+        "p05": 11.179
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        2358,
+        754,
+        2460,
+        916
+       ],
+       "alpha_px": 16598,
+       "shadow_px": 2793,
+       "pasted": {
+        "score": 2.0,
+        "fails": [
+         "LIGHT 102 deg (indicative)",
+         "CONTACT -18.4 L* (indicative)"
+        ],
+        "sharp_ratio": 1.068,
+        "grain_ratio": 1.102,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "QA r2 FAIL (walnut blotch on the beech front face): stain_fill after wood_map, box 2412,832-2451,918, dE 9 to the beech median / L* < 70, grown 3 px, Telea; blotch box L* min 70.2, median 83.9; core 80.8/11.0/33.0 vs the target 81.3/11/33 (dE00 ~0.3). Info: two or three very faint specks above it at x2.4 only (under EFF1.3)"
+     }
+    },
+    "sheet": "assets/renders/fb130-wheels-2026-12-20/sheet-nordic-girl-K-girl-r3.jpg",
+    "not_touched": "every other K-girl step byte-identical to qa2; combos (bedding x pillow x cushion x toy with v-bedding-2) 0 px outside the union",
+    "combos_all_zero": true,
+    "rnd2_all_zero": true
+   }
   }
  }
 }
