@@ -102,3 +102,27 @@ export function span(v: LegVideo, hop: Pick<Hop, 'skipIn' | 'skipOut'>): { start
 
 /** a leg's file for this screen: a phone (900 CSS px or less, the room engine's own rule) takes the 30 fps one */
 export const legFile = (leg: Leg, cssWidth: number): LegVideo | null => (leg.real ? (cssWidth <= 900 ? leg.real.phone : leg.real.desktop) : null);
+
+/**
+ * MOCK43 (2026-12-20, FB130 ROUTE-1: "מטבח ← רחצה: 20 ש', רובן קירות מסדרון ריקים"): the legs' corridor stretches,
+ * where no doorway passes (read on the legs' own frames, as shares of the leg's file), play faster: up to
+ * `CORRIDOR.rate` × the leg's pace, eased in and out over `CORRIDOR.ramp` s so the walk never jerks.
+ */
+export const CORRIDOR = { rate: 1.8, ramp: 0.6 } as const;
+export const CORRIDOR_STRETCH: Record<string, [number, number]> = {
+  leg2: [0.36, 0.78],
+  leg3: [0.25, 0.72],
+  leg4: [0.28, 0.68],
+  leg5: [0.23, 0.66],
+};
+/** the factor on a leg's pace at its file's time `t` (s) of `dur` (s): 1 outside its corridor, `CORRIDOR.rate` inside */
+export function corridorRate(id: string, t: number, dur: number): number {
+  const c = CORRIDOR_STRETCH[id];
+  if (!c || dur <= 0) return 1;
+  const a = c[0] * dur;
+  const b = c[1] * dur;
+  const r = CORRIDOR.ramp;
+  const k = Math.min(1, Math.max(0, (t - a) / r), Math.max(0, (b - t) / r));
+  const e = k * k * (3 - 2 * k);
+  return 1 + (CORRIDOR.rate - 1) * e;
+}

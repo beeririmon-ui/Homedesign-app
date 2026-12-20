@@ -26,7 +26,9 @@ export type Arrival = {
   hc_60: number;
   rest_60: [number, number];
   videos: Record<'desktop' | 'phone', { src: string; w: number; h: number; fps: number; frames: number; bytes: number }>;
-  door: { src: string; widths: number[] };
+  /** MOCK43 (FB130 FIRST-1): the approved D0 (2720 × 1530) at its widths, its phone crop (`box`: its u-range of D0),
+   *  and the walk's frame 1 as a box of D0 [u0, v0, u1, v1] */
+  door: { src: string; widths: number[]; w: number; h: number; portrait: { src: string; box: [number, number]; w: number; h: number }; frame1: number[] };
   /** MOCK28: `phone`, the hall's width on a phone (tools/make-phone-widths.ts) */
   hc: { src: string; width: number; phone?: number };
   proj: { kx: number; ky: number };
@@ -41,8 +43,9 @@ export const arrival = data as unknown as Arrival;
 /** the walk's file for this screen: a phone (900 CSS px or less, the room engine's own rule) takes the 30 fps one */
 export const walkFor = (cssWidth: number): Arrival['videos']['desktop'] => (cssWidth <= 900 ? arrival.videos.phone : arrival.videos.desktop);
 export const walkUrl = (v: { src: string }): string => `${MEDIA_BASE}${v.src}`;
+/** MOCK43: the door for a screen of `cssWidth` (the video's poster: the smallest on a phone, else 1920) */
 export const doorUrl = (cssWidth: number): string => {
-  const w = cssWidth <= 900 ? arrival.door.widths[0]! : arrival.door.widths[arrival.door.widths.length - 1]!;
+  const w = cssWidth <= 900 ? arrival.door.widths[0]! : (arrival.door.widths.find((x) => x >= 1920) ?? arrival.door.widths.at(-1)!);
   return `${MEDIA_BASE}${arrival.door.src}.${w}.webp`;
 };
 export const hcUrl = (phone = false): string => `${MEDIA_BASE}${arrival.hc.src}.${phone && arrival.hc.phone ? arrival.hc.phone : arrival.hc.width}.webp`;

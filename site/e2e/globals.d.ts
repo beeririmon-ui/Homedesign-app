@@ -130,6 +130,8 @@ declare global {
       /** MOCK8: the walk rests between two pushes; how many pushes it took */
       walkRest?: boolean;
       walkPushes?: number;
+      /** MOCK43 (FB130 ENT-1): the last arrival lite: its style and the frames it walked through, in order */
+      lite?: { style: string; frames: string[] };
       /** MOCK9: the leg playing now (its frame, 1-based) and the last trip of the route (web/src/tour/TourPage.tsx) */
       leg?: { id: string; frame: number; rest: boolean } | null;
       /** MOCK13: the style the visitor is in, and the gate's frame */

@@ -5,10 +5,10 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { OrderView } from '@hd/shared';
 import { ORDER_DELAY_HE, ORDER_STEPS_HE, orderStep } from '@hd/shared/constants';
-import { lineName, splitLineName } from '@hd/shared/lines';
+import { splitLineName } from '@hd/shared/lines';
 import { api, ApiError } from '../api';
 import { orderToken } from '../state/cart';
-import { Picture, Price } from '../components/Media';
+import { Picture, Price, ProductThumb } from '../components/Media';
 import { optionImage as optionPhoto, product as catalogProduct, supplierImage } from '../catalog';
 import { mediaUrl } from '../media';
 import { HOUSES, NORDIC, loadHouse, nordic, type House } from '../house';
@@ -95,6 +95,7 @@ function YourRoom({ lines }: { lines: Line[] }) {
   }
   if (!rooms.size && !unshown.length) return null;
   const pictured = rooms.size > 0;
+  const toured = unshown.some((u) => !!inTour(u.line.variant_id));
   return (
     <div class="your-rooms">
       {[...rooms.values()].map(({ house, picks }) => (
@@ -104,15 +105,26 @@ function YourRoom({ lines }: { lines: Line[] }) {
         <div class="your-room-list">
           {/* the list's lead is its name; without any picture on the page it says so, and the rows give no reason */}
           <p id="your-room-missing-title" class="small your-room-lead">
-            {pictured ? 'בהזמנה, ולא בהדמיה:' : 'לפריטים שהזמנתם אין הדמיה בחדר.'}
+            {pictured ? 'בהזמנה, ולא בהדמיה:' : toured ? 'מה שהזמנתם, בסיור:' : 'לפריטים שהזמנתם אין הדמיה בחדר.'}
           </p>
           <ul class="your-room-missing" aria-labelledby="your-room-missing-title">
             {unshown.map(({ line, img, instead }, i) => (
               <li key={i} data-variant={line.variant_id} data-why={instead ? 'slot-taken' : 'no-layer'}>
-                {img ? <img src={img} alt="" width={64} height={64} loading="lazy" decoding="async" /> : <span class="your-room-noimg" aria-hidden="true" />}
+                {img ? (
+                  <img src={img} alt="" width={64} height={64} loading="lazy" decoding="async" />
+                ) : line.product_id ? (
+                  // MOCK43 (ORDER-1): our own picture of it (its studio still, or its crop in the tour's room)
+                  <ProductThumb id={line.product_id} class="line-thumb your-room-thumb" />
+                ) : (
+                  <span class="your-room-noimg" aria-hidden="true" />
+                )}
                 <span>
-                  {lineName(line.name_he, lineLabelHe(line))}
-                  {instead || pictured ? <span class="small muted your-room-why">{whyHe(line, instead)}</span> : null}
+                  {lineNameOnce(line.name_he, lineLabelHe(line))}
+                  {inTour(line.variant_id) && !instead ? (
+                    <span class="small muted your-room-why">{`בסיור: ${inTour(line.variant_id)!.place_he}.`}</span>
+                  ) : instead || pictured ? (
+                    <span class="small muted your-room-why">{whyHe(line, instead)}</span>
+                  ) : null}
                 </span>
               </li>
             ))}
@@ -211,7 +223,8 @@ function RoomFigure({ house, picks, listed }: { house: House; picks: Pick[]; lis
     </figure>
   );
 }
-import { lineLabelHe } from './lineLabel';
+import { lineLabelHe, lineNameOnce } from './lineLabel';
+import { inTour } from './inTour';
 
 /**
  * S13 (3.3): the shipments that left, as the supplier reported them: "נשלחה" with its number, then "נמסרה". The link is
@@ -353,7 +366,7 @@ export function OrderPage({ id }: { id: string }) {
           <ul class="order-lines">
             {order.lines.map((l, i) => (
               <li key={i}>
-                {lineName(l.name_he, lineLabelHe(l))} × {l.qty} · <Price agorot={l.line_total_agorot} />
+                {lineNameOnce(l.name_he, lineLabelHe(l))} × {l.qty} · <Price agorot={l.line_total_agorot} />
               </li>
             ))}
           </ul>

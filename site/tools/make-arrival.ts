@@ -15,7 +15,12 @@
  *
  *   web/public/media/tour/arrival/arrival.1920.60.mp4   the wide screen's walk, H.264 High, two-pass, ≤ 8 MB
  *   web/public/media/tour/arrival/arrival.1080.30.mp4   the phone's, ≤ 3 MB
- *   web/public/media/tour/arrival/d0.<w>.webp           the door, the walk's first frame (the page's first paint)
+ *   web/public/media/tour/arrival/door.<w>.webp         MOCK43 (FB130 FIRST-1): the page's first paint is the approved D0
+ *                                                       itself (DOOR2, d0-graded.png, the whole 2720 × 1530 canvas) at
+ *                                                       1280 / 1920 / 2560, q90; the walk's first frame is its camera
+ *                                                       frame (`door.frame1`), which the code's push on "היכנסו" lands on
+ *   web/public/media/tour/arrival/door.p.webp           FIRST-3: the phone's crop of the same D0 (full height), cover-fit
+ *                                                       upright; wide enough to hold the window's part of frame 1 too
  *   web/public/media/tour/arrival/end.1920.webp         ka2: the walk's last frame, the still the push starts from
  *   web/public/media/tour/arrival/hall.1920.webp        the hall with the new living room through the opening (HDx2
  *                                                       fb19): the stop of the short fade under reduced motion
@@ -98,21 +103,37 @@ if (W.source.kind === 'frames') {
 }
 const phoneFrames = phoneFramesOwn || Math.floor((frames - 1) / 2) + 1;
 
+/** MOCK43 (FB130 FIRST-1): the approved D0 (DOOR2), graded (WM-G1), and its camera frame on the canvas (README: the
+ *  frame [77.49, 43.43, 2642.51, 1486.57] of 2720 × 1530; the walk's frame 1 is that crop, measured 0.994 NCC) */
+const D0_SRC = 'assets/renders/hall/warm-modern/door-2026-11-16/d0-graded.png';
+const D0_FRAME1 = [77.49 / 2720, 43.43 / 1530, 2642.51 / 2720, 1486.57 / 1530].map((x) => +x.toFixed(5));
+const DOOR_W = [1280, 1920, 2560];
+/** the phone's crop of D0 (its own [0, 1]): the full height, u 0.20–0.78 — the door, the lamp and the planter's edge
+ *  upright, and the part of frame 1 the phone's window shows when the walk starts (the push lands there): u 0.24–0.76 */
+const PORTRAIT = [0.2, 0.78] as const;
+
 const stamp = createHash('sha256')
   .update(
     JSON.stringify({
       tool: readFileSync(new URL(import.meta.url), 'utf8'),
       cfg,
-      src: [...srcFiles, repoPath(cfg.hall), ...(W.end.kind === 'still' ? [repoPath(W.end.still)] : [])].map((f) => [f, statSync(f).size, statSync(f).mtimeMs]),
+      d0: [D0_SRC, DOOR_W, PORTRAIT, 'q90'],
+      src: [...srcFiles, repoPath(D0_SRC), repoPath(cfg.hall), ...(W.end.kind === 'still' ? [repoPath(W.end.still)] : [])].map((f) => [
+        f,
+        statSync(f).size,
+        statSync(f).mtimeMs,
+      ]),
     }),
   )
   .digest('hex')
   .slice(0, 16);
 const STAMP = join(OUT, 'stamp.json');
+
 const files = {
   desktop: join(OUT, 'arrival.1920.60.mp4'),
   phone: join(OUT, 'arrival.1080.30.mp4'),
-  d0: [1080, 1920].map((w) => join(OUT, `d0.${w}.webp`)),
+  d0: DOOR_W.map((w) => join(OUT, `door.${w}.webp`)),
+  portrait: join(OUT, 'door.p.webp'),
   hall: join(OUT, 'hall.1920.webp'),
   end: join(OUT, 'end.1920.webp'),
 };
@@ -120,6 +141,7 @@ const have = () =>
   existsSync(files.desktop) &&
   existsSync(files.phone) &&
   files.d0.every(existsSync) &&
+  existsSync(files.portrait) &&
   existsSync(files.hall) &&
   (W.end.kind !== 'still' || existsSync(files.end));
 const ffmpeg = (args: string[]) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...args], { stdio: ['ignore', 'ignore', 'inherit'] });
@@ -167,9 +189,16 @@ if (!fresh) {
     // the phone's: every other frame (the first and, the count being odd, the last are the stills), 1080 × 608
     if (phoneInput) encode([], 30, 1900, 2800, '4.0', files.phone, phoneInput);
     else encode(['-vf', 'fps=30:round=near,scale=1080:608:flags=lanczos'], 30, 1900, 2800, '4.0', files.phone);
-    const first = join(tmp, 'f1.png');
-    ffmpeg([...input, '-frames:v', '1', first]);
-    for (const [i, w] of [1080, 1920].entries()) await sharp(first).resize({ width: w }).webp({ quality: 80, effort: 6 }).toFile(files.d0[i]!);
+    // MOCK43 (FIRST-1): the door from the approved D0, not the walk's soft first frame (the limestone's grain kept)
+    const d0 = repoPath(D0_SRC);
+    for (const [i, w] of DOOR_W.entries()) await sharp(d0).removeAlpha().resize({ width: w }).webp({ quality: 90, effort: 6 }).toFile(files.d0[i]!);
+    const meta = await sharp(d0).metadata();
+    const left = Math.round(PORTRAIT[0] * meta.width!);
+    await sharp(d0)
+      .removeAlpha()
+      .extract({ left, top: 0, width: Math.round(PORTRAIT[1] * meta.width!) - left, height: meta.height! })
+      .webp({ quality: 85, effort: 6 })
+      .toFile(files.portrait);
     await sharp(repoPath(cfg.hall)).removeAlpha().resize({ width: 1920 }).webp({ quality: 85, effort: 6 }).toFile(files.hall);
     if (W.end.kind === 'still') await sharp(repoPath(W.end.still)).removeAlpha().resize({ width: 1920 }).webp({ quality: 92, effort: 6 }).toFile(files.end);
     rmSync(tmp, { recursive: true, force: true });
@@ -179,6 +208,18 @@ if (!fresh) {
 for (const k of ['desktop', 'phone'] as const) {
   const size = statSync(files[k]).size;
   if (size > LIMIT[k]) fail(`the ${k} walk is ${(size / 1048576).toFixed(2)} MB, over ${LIMIT[k] / 1048576} MB`);
+}
+
+function statSizes(f: string): { w: number; h: number } {
+  // a WebP's VP8/VP8L/VP8X header: enough for the size without decoding (sharp's metadata is async)
+  const b = readFileSync(f);
+  const kind = b.toString('ascii', 12, 16);
+  if (kind === 'VP8X') return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+  if (kind === 'VP8L') {
+    const n = b.readUInt32LE(21);
+    return { w: (n & 0x3fff) + 1, h: ((n >> 14) & 0x3fff) + 1 };
+  }
+  return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
 }
 
 // ---------- the still's camera (ka2): the push into the living room is aimed through it ----------
@@ -207,7 +248,16 @@ const data = {
     desktop: { src: `${REL}/arrival.1920.60.mp4`, w: 1920, h: 1080, fps: 60, frames, bytes: statSync(files.desktop).size },
     phone: { src: `${REL}/arrival.1080.30.mp4`, w: 1080, h: 608, fps: 30, frames: phoneFrames, bytes: statSync(files.phone).size },
   },
-  door: { src: `${REL}/d0`, widths: [1080, 1920] },
+  /** MOCK43 (FB130): the approved D0 at its widths, its phone crop (`portrait`: its box in D0's [0, 1] and its size),
+   *  and the walk's frame 1 as a box of D0 (the push on "היכנסו" lands the door on it) */
+  door: {
+    src: `${REL}/door`,
+    widths: DOOR_W,
+    w: 2720,
+    h: 1530,
+    portrait: { src: `${REL}/door.p`, box: [...PORTRAIT], w: statSizes(files.portrait).w, h: statSizes(files.portrait).h },
+    frame1: D0_FRAME1,
+  },
   /** reduced motion's stop (HDx2 fb19, the hall with the new living room through the opening); MOCK4 named it `hc` */
   hc: { src: `${REL}/hall`, width: 1920 },
   still: W.end.kind === 'still' ? { src: `${REL}/end`, width: 1920 } : null,
@@ -226,6 +276,6 @@ const mb = (n: number) => `${(n / 1048576).toFixed(2)} MB`;
 console.log(
   `arrival (${cfg.walk}, ends on ${W.end.kind === 'still' ? `a still at ${W.end.camera}, the push walks on` : 'the room'}): ` +
     `desktop ${mb(data.videos.desktop.bytes)} (${frames} frames @60), phone ${mb(data.videos.phone.bytes)} (${phoneFrames} @30), ` +
-    `the door ${files.d0.map((f) => `${(statSync(f).size / 1024).toFixed(0)} KB`).join(' / ')}, the hall ${(statSync(files.hall).size / 1024).toFixed(0)} KB` +
+    `the door ${[...files.d0, files.portrait].map((f) => `${(statSync(f).size / 1024).toFixed(0)} KB`).join(' / ')}, the hall ${(statSync(files.hall).size / 1024).toFixed(0)} KB` +
     `${fresh ? ' (cached)' : ''} → .generated/arrival.json`,
 );

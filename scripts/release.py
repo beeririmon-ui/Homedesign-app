@@ -84,7 +84,8 @@ E2E_SPECS = ["e2e/mock13.spec.ts", "e2e/mock7.spec.ts", "e2e/pdp.spec.ts",  # FB
              "e2e/mock34.spec.ts",  # MOCK34: MOCK33 on a phone in every frame (the look, the choices kept, the product page, a clean picture); FB95 the towel pair
              "e2e/mock35.spec.ts",  # MOCK35 (FB112): the cart and the wheel choices on the server, verified adds, reload without storage, the checkout entry
              "e2e/mock36.spec.ts",  # MOCK36: the server's late wheel choices reach the frame shown, except a slot changed in this visit
-             "e2e/mock37.spec.ts"]  # MOCK37 (FB123): a new product from the shop's page to the cart, a wheel's still QA passed
+             "e2e/mock37.spec.ts",  # MOCK37 (FB123): a new product from the shop's page to the cart, a wheel's still QA passed
+             "e2e/mock43.spec.ts"]  # MOCK43 (FB130): the approved D0 first, no veil, cover-fit; every style's arrival lite; a phone's 3 MB
 KNOWN_FLAKES = [  # status/backlog-low.md: a failure here is reported as known, never as a pass or a block
     {"id": "MOCK11-L1", "file": "mock7.spec.ts", "title": re.compile(r"^FB20, the 3D wheel: the throw on a ring"),
      "why": "the reveal in the 3D wheel counts too few frames on a loaded machine (2026-11-27)"},

@@ -15,6 +15,7 @@
  * No import from the page: the unit tests read it on its own.
  */
 import data from '@generated/styles.json';
+import empty from '@generated/tour.empty.json';
 import type { ClipFile } from './route';
 
 export type StyleFrame = {
@@ -52,16 +53,28 @@ export const TOUR_STYLE: string = D.tour;
 export const styleOf = (id: string): StyleEntry => STYLES.find((s) => s.id === id) ?? STYLES[0]!;
 /** a style pair's rendered clip, or null: the code's designed transition */
 export const styleClip = (from: string, to: string): StyleClip | null => D.transitions[`${from}>${to}`] ?? null;
+/** MOCK43 (FB130 EMPTY-1): the house's rooms a style has in the tour, with products or still empty (FB128's empty rooms,
+ *  tools/make-empty-rooms.ts), as groups */
+const EMPTY = (empty as unknown as { styles: Record<string, { rooms: Record<string, string[]> }> }).styles;
+export function styleRooms(s: StyleEntry): { all: number; furnished: number } {
+  const live = new Set(s.rooms ?? []);
+  const all = new Set([...live, ...Object.keys(EMPTY[s.id]?.rooms ?? {}).filter((g) => (EMPTY[s.id]!.rooms[g] ?? []).length > 0)]);
+  return { all: all.size, furnished: live.size };
+}
 /** what the menu says under a style's name */
-export const styleStatusHe = (s: StyleEntry): string =>
-  s.tour
-    ? 'הסיור המלא'
-    : s.rooms?.length
-      ? // MOCK20 (FB53): a style with rooms of its own in the tour (the Japandi living room)
-        `${s.rooms.length === 1 ? (ROOM_NAME_HE[s.rooms[0]!] ?? 'חדר אחד') : `${s.rooms.length} חדרים`} בסיור · שאר הסיור בקרוב`
-      : s.frames.length
-        ? 'שער המגזין · הסיור בקרוב'
-        : 'הסיור בקרוב';
+export const styleStatusHe = (s: StyleEntry): string => {
+  if (s.tour) return 'הסיור המלא';
+  const { all, furnished } = styleRooms(s);
+  // MOCK43 (EMPTY-1): every room the visitor can walk into is counted (the empty ones too), and how many have products
+  if (all > 1 && all > furnished) return `${all} חדרים בסיור · ${furnished === 1 ? 'אחד' : furnished} עם מוצרים`;
+  if (all > 1) return `${all} חדרים בסיור`;
+  return s.rooms?.length
+    ? // MOCK20 (FB53): a style with rooms of its own in the tour (the Japandi living room)
+      `${s.rooms.length === 1 ? (ROOM_NAME_HE[s.rooms[0]!] ?? 'חדר אחד') : `${s.rooms.length} חדרים`} בסיור · שאר הסיור בקרוב`
+    : s.frames.length
+      ? 'שער המגזין · הסיור בקרוב'
+      : 'הסיור בקרוב';
+};
 /** MOCK20: a room's name in the menu's line (the house's rooms, as tour/data.ts GROUP_HE with the article) */
 const ROOM_NAME_HE: Record<string, string> = {
   'living-room': 'הסלון',

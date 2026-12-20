@@ -68,11 +68,14 @@ import {
 } from './data';
 import { SHARP_MIN, areaAt, sharpCap, viewOfArea, zoomAreas, type ZoomArea } from './zoom-areas';
 import { blocked, copies, onBlocked, play as playVideo, release, setClip, track, whole as wholeFile, wholeWithin } from './media';
+import { LITE_AMP, LITE_T, liteFor } from './arrive-lite';
+import { FRONT_PORTRAIT_MQ, frontPortrait, frontSrc, frontSrcset, pushFront, resetFront } from './front';
 import { arrival, camAt, doorUrl, frameAt, hcUrl, labelOpacity, labelPose, layoutLabels, stillUrl, walkFor, walkUrl } from './arrival';
 import { GESTURE, Gesture, WALK, WalkPlay } from './walk';
 import {
   BACK_MS,
   JUMP_LIGHT,
+  corridorRate,
   LEG_BLEND_MS,
   departEnd,
   legFile,
@@ -125,6 +128,8 @@ declare global {
       /** MOCK8: the walk rests between two pushes; how many pushes it took */
       walkRest?: boolean;
       walkPushes?: number;
+      /** MOCK43 (FB130 ENT-1): the last arrival lite: its style and the frames it walked through, in order */
+      lite?: { style: string; frames: string[] };
       /** MOCK9: the guided route: the last trip (what it played, at what pace) and the leg playing now */
       trip?: {
         to: string;
@@ -600,6 +605,9 @@ export function TourPage() {
   /** MOCK4: the arrival's walk, its labels, and the rest on HC for reduced motion */
   const video = useRef<HTMLVideoElement>(null);
   const hcImg = useRef<HTMLImageElement>(null);
+  /** MOCK43 (FB130): the first paint's layer and D0's box in it (tour/front.ts) */
+  const frontEl = useRef<HTMLDivElement>(null);
+  const frontCam = useRef<HTMLDivElement>(null);
   const walkLabels = useRef<HTMLDivElement>(null);
   const lift = useRef<number[] | null>(null);
   const walkEnd = useRef<(() => void) | null>(null);
@@ -621,6 +629,12 @@ export function TourPage() {
   const [ready, setReady] = useState(false);
   /** MOCK2: the room can be animated with nothing left to load (the door waits for it) */
   const [warm, setWarm] = useState(false);
+  /** MOCK43 (FB130 ENT-1): the arrival lite's title card and the names on the frame's doorways (window px) */
+  const [lite, setLite] = useState<{ card: { name: string; line: string | null } | null; labels: { x: number; y: number; name: string }[]; n: number } | null>(
+    null,
+  );
+  /** MOCK43: "היכנסו" was pressed before the room was ready (the press waits for it, and the line says so) */
+  const [waiting, setWaiting] = useState(false);
   const [noGl, setNoGl] = useState(false);
   const [house, setHouse] = useState<HouseId>(WM);
   const [cfg, setCfgState] = useState<Cfg>(DEFAULTS);
@@ -760,6 +774,7 @@ export function TourPage() {
       // MOCK8: the walk's rest and its pushes are kept across renders
       walkRest: window.__hdTourState?.walkRest,
       walkPushes: window.__hdTourState?.walkPushes,
+      lite: window.__hdTourState?.lite,
       // MOCK9: and the route's
       trip: window.__hdTourState?.trip,
       leg: window.__hdTourState?.leg,
@@ -1230,6 +1245,8 @@ export function TourPage() {
         }
         e.background();
         otherCards(e);
+        // MOCK43 (FB130 PERF-1): a page that opens in a room (not at the door) wants the tour's products' file at once
+        void loadShopExtra();
         // MOCK23 (QA M6): a room the page opens in (a reload, back from the shop, a link) fetches its next leg as well
         preloadLeg();
       } else {
@@ -1264,7 +1281,22 @@ export function TourPage() {
           // house wait at the door for the visitor's first gesture (a touch, a key, the wheel; "היכנסו" itself), so the
           // door's first load is the page, the door and the room. A wide screen fetches them as before.
           const later = (fn: () => void) => (innerWidth <= 900 ? firstGesture(fn) : fn());
-          later(fetchWalk);
+          // MOCK43 (FB130 PERF-1): a wide screen fetches the walk (7 MB) once the door has been seen: on the visitor's
+          // first move over the page (a hover, a press, a key, the wheel) or when the browser is idle after 2.5 s
+          const soon = (fn: () => void) => {
+            if (innerWidth <= 900) return firstGesture(fn);
+            let done = false;
+            const go = () => {
+              if (done) return;
+              done = true;
+              removeEventListener('pointermove', go, true);
+              fn();
+            };
+            addEventListener('pointermove', go, { capture: true, passive: true, once: true });
+            firstGesture(go);
+            window.setTimeout(() => (typeof requestIdleCallback === 'function' ? requestIdleCallback(go, { timeout: 1500 }) : go()), 2500);
+          };
+          soon(fetchWalk);
           // a visitor who stays at the door: the rest of the house loads behind it, once the room itself is ready
           later(() => (idleLoad.current = window.setTimeout(() => e.background(), 5000)));
         });
@@ -1279,7 +1311,7 @@ export function TourPage() {
     for (const v of [video.current, legA.current, legB.current]) track(v);
     onBlocked((b) => stage.current?.toggleAttribute('data-blocked', b));
     // (a door already decoded before this ran, a prerendered page's, is in at once)
-    const door = win.current?.querySelector<HTMLImageElement>('.tour-door-img');
+    const door = frontEl.current?.querySelector<HTMLImageElement>('.tour-door-img');
     if (door?.complete && door.naturalWidth) door.setAttribute('data-loaded', '');
     measure();
     // the page's own measurement of the window: a resize or a rotation, never an animation (the window keeps its size)
@@ -1476,13 +1508,24 @@ export function TourPage() {
   const turn = useRef(0);
   const rested = useRef(false);
   function atRest(e: TourEngine) {
+    // MOCK43 (FB130 PERF-1): past the door the tour's products' file comes in (the room's "קנה את כל המראה" and the
+    // wheel's pages read it); at the door it waits for a gesture (main.tsx)
+    void loadShopExtra();
     e.background();
     otherCards(e);
     preloadLeg();
     if (e.house !== WM) return;
     ui.spots(true);
     if (!e.zoomed) spread();
-    void e.wait(800).then(() => !live.current.busy && ui.label(null, false));
+    // MOCK43 (FB130 LBL-1): the reveal's names stand a moment, then the room rests on its marks alone (a name comes back
+    // on a hover or a focus); a beat still running keeps them until it ends, never for good
+    clearTimeout(labelsOff.current);
+    const off = () => {
+      if (live.current.busy) return void (labelsOff.current = window.setTimeout(off, 250));
+      ui.label(null, false);
+      stage.current?.setAttribute('data-dots', '');
+    };
+    labelsOff.current = window.setTimeout(off, 1400 * timeScale());
     clearTimeout(hint.current);
     hint.current = window.setTimeout(() => {
       const hero = items().find((s) => s.hero);
@@ -1648,6 +1691,8 @@ export function TourPage() {
       offerSkip(true);
       if (reduce) {
         // reduced motion: a short fade, the door → the hall with the living room through the opening → the room
+        const hc = hcImg.current;
+        if (hc && !hc.getAttribute('src') && hc.dataset.src) hc.src = hc.dataset.src;
         stage.current?.setAttribute('data-hc', '');
         stage.current?.setAttribute('data-played', '');
         announce('המבואה');
@@ -1743,6 +1788,28 @@ export function TourPage() {
         });
   };
   const skipWalk = () => walkEnd.current?.();
+  /** MOCK43 (FB130 FIRST-1): the push of the door onto the walk's frame 1 (none under reduced motion) */
+  async function doorPush(): Promise<void> {
+    const f = frontEl.current;
+    const c = frontCam.current;
+    const w = win.current;
+    const v = video.current;
+    const st = stage.current;
+    if (!f || !c || !w || !v || !st || prefersReducedMotion()) return void st?.removeAttribute('data-pushing');
+    const src = walkSrc ?? walkFor(innerWidth);
+    const pos = parseFloat(v.style.objectPosition || '50') / 100;
+    st.setAttribute('data-pushing', '');
+    try {
+      await pushFront(f, c, w, { w: src.w, h: src.h, pos: Number.isFinite(pos) ? pos : 0.5 }, timeScale());
+    } finally {
+      // the walk's own attributes hold the layer from here (it fades once the walk's first frame plays)
+      requestAnimationFrame(() => st.removeAttribute('data-pushing'));
+    }
+  }
+  // MOCK43: back at the door, the layer and its living still are as they were
+  useEffect(() => {
+    if (phase === 'door' && frontEl.current && frontCam.current) resetFront(frontEl.current, frontCam.current);
+  }, [phase]);
   /** MOCK8: the walk's last frame as a picture (ka2), decoded; null when the walk ends on the room */
   async function loadStill(): Promise<HTMLImageElement | null> {
     const url = stillUrl();
@@ -1763,8 +1830,14 @@ export function TourPage() {
     live.current.phase === 'door' &&
     beat(async (e, m) => {
       await shut(e);
-      // nothing starts moving before the room is ready (the button is held until then; a keyboard press waits here)
+      // MOCK43: the door's layer holds over the window from here to the walk's first frame (tour/front.ts), and its
+      // push onto the walk's first framing starts with the press (the room's and the walk's last loads go on under it)
+      if (!prefersReducedMotion()) stage.current?.setAttribute('data-pushing', '');
+      const pushed = doorPush();
+      // nothing starts moving before the room is ready (a press made earlier waits here, and the line says so)
+      setWaiting(true);
       await e.whenWarm();
+      setWaiting(false);
       if (video.current && !prefersReducedMotion()) await canPlay(video.current);
       // MOCK8: the walk's last frame (ka2: the hall), decoded before anything moves: the push starts from it
       endStill.current = await loadStill();
@@ -1784,6 +1857,9 @@ export function TourPage() {
       e.render();
       layLabels();
       stilled.current = false;
+      // MOCK43 (FB130 FIRST-1): the door (the whole stage) is pushed onto the walk's first framing in the window; the
+      // walk starts under it there, on the same picture
+      await pushed;
       await walk(e);
       // MOCK7: from the hall into the living room, walking in code (until the rest of the FB19 walk is made)
       if (stilled.current) await e.fromStill('arrive-living', PUSH_MS.arrive, arrival.land.cam);
@@ -1896,7 +1972,11 @@ export function TourPage() {
   /** a trip is under way: the scroll belongs to it (impulses made before its leg plays are kept for it) */
   const tripOn = useRef<{ pending: number } | null>(null);
   /** the leg playing now: the scroll scrubs it (`walk`, like the arrival); "הלאה" plays the rest through (`walk` null) */
-  const legNow = useRef<{ walk: WalkPlay | null; v: HTMLVideoElement; s: { start: number; end: number } } | null>(null);
+  const legNow = useRef<{ walk: WalkPlay | null; v: HTMLVideoElement; s: { start: number; end: number }; stop?: () => void } | null>(null);
+  /** MOCK43 (FB130 ROUTE-1): "דלג" was pressed on a leg: the trip goes straight to its room */
+  const legSkip = useRef(false);
+  /** MOCK43 (FB130 LBL-1): the timer that folds the reveal's names into the marks */
+  const labelsOff = useRef(0);
   const legPreload = useRef(0);
   const legUrl = (lv: ClipFile) => `${MEDIA_BASE}${lv.src}`;
   /** a leg's file on a video, at the start of its stretch, its frame decoded (or 8 s have passed: it plays as it comes) */
@@ -1995,7 +2075,7 @@ export function TourPage() {
       const label = `leg-${id}`;
       const walk = scrub > 0 ? new WalkPlay({ duration: Math.max(0.05, s.end - s.start), impulse: arrival.impulse, snap: arrival.snap }) : null;
       walk?.push(0, scrub);
-      const ctl = { walk, v, s };
+      const ctl: { walk: WalkPlay | null; v: HTMLVideoElement; s: { start: number; end: number }; stop?: () => void } = { walk, v, s };
       legNow.current = ctl;
       const tell = (frame: number) => window.__hdTourState && (window.__hdTourState.leg = { id, frame, rest });
       const finish = () => {
@@ -2026,7 +2106,9 @@ export function TourPage() {
         tell(Math.round(t * lv.fps) + 1);
         onTime?.(t);
         if (v.ended || t >= s.end - 0.5 / lv.fps) return finish();
-        const r = ctl.walk ? ctl.walk.step(t - s.start, dt) : rate;
+        // MOCK43 (FB130 ROUTE-1): a corridor stretch plays faster (tour/route.ts corridorRate)
+        const fast = corridorRate(id, t, (lv.frames - 1) / lv.fps);
+        const r = (ctl.walk ? ctl.walk.step(t - s.start, dt) : rate) * fast;
         if (r > 0) {
           // (the evidence's slow motion stretches the leg like every other duration)
           const pr = Math.min(16, Math.max(WALK.min, r / timeScale()));
@@ -2041,6 +2123,7 @@ export function TourPage() {
         raf = requestAnimationFrame(loop);
       };
       v.onended = finish;
+      ctl.stop = finish;
       v.playbackRate = walk ? WALK.min : Math.min(16, rate / timeScale());
       // MOCK11: played through, it starts in this task, not a frame later: at a chain's seam the next leg moves on at once
       if (!walk) playVideo(v);
@@ -2140,6 +2223,9 @@ export function TourPage() {
         if (plan.kind === 'stay') return;
         const t = plan;
         tripOn.current = { pending: 0 };
+        // MOCK43 (FB130 ROUTE-1): while the visitor walks, the room left's controls go, and "דלג" is offered
+        legSkip.current = false;
+        stage.current?.setAttribute('data-travel', '');
         try {
           await shut(e);
           await wholeFrame(e);
@@ -2227,9 +2313,23 @@ export function TourPage() {
                 // MOCK13 (FB32): once a leg starts it plays through at its own pace (no scrub, no stop mid-way)
                 const first = 0;
                 const at = v.currentTime;
+                walkEnd.current = skipLeg;
+                offerSkip(true);
                 await playLeg(e, v, h.leg.id, lv, s, t.rate, first);
-                if (!nlv) setRoomUi(to);
                 rec.push({ leg: h.leg.id, real: true, start: +s.start.toFixed(4), end: +s.end.toFixed(4), at: +at.toFixed(4) });
+                if (legSkip.current) {
+                  // MOCK43 (ROUTE-1): "דלג": the room the trip goes to, under the leg on screen, then the leg gives way
+                  if (cued) await cued.catch(() => undefined);
+                  cued = null;
+                  for (const o of vids) if (o && o !== v) showLeg(o, false, 0);
+                  await e.loadRoom(ROOMS[dest], 0);
+                  await e.toRoom(dest, 0, !emptyIt, `skip-${dest}`);
+                  landEmpty = emptyIt;
+                  setRoomUi(dest);
+                  rec.push({ leg: 'skip', real: false });
+                  break;
+                }
+                if (!nlv) setRoomUi(to);
               } else {
                 // MOCK11 (FB26, "סתם זום ואז פייד"): a leg without its clip fades through the warm light, as the way
                 // back does (BACK_MS), never the MOCK7 push. The light comes up over what is on screen (the room, or the
@@ -2282,14 +2382,37 @@ export function TourPage() {
         } finally {
           tripOn.current = null;
           setVia(null);
+          stage.current?.removeAttribute('data-travel');
+          offerSkip(false);
+          if (walkEnd.current === skipLeg) walkEnd.current = null;
+          legSkip.current = false;
         }
       },
       () => travel(g, via),
     );
+  /** MOCK43 (FB130 ROUTE-1): "דלג" on a leg: it stops where it is, and the trip lands in its room */
+  function skipLeg() {
+    legSkip.current = true;
+    legNow.current?.stop?.();
+  }
   /** "הלאה" (and a station of the banner): a leg the scroll is scrubbing plays its rest through; else the trip */
   const goStation = (g: GroupId) => {
     // FB56: the route in a style beside the tour style walks that style's rooms (the style's plain fade, no clip)
-    if (live.current.style !== TOUR_STYLE) return void goStyle(live.current.style, 0, undefined, g);
+    if (live.current.style !== TOUR_STYLE) {
+      // MOCK43 (FB130 ENT-1): from a style's own entrance on to its living room: the arrival lite, from where they stand
+      const st = live.current.style;
+      const lt = g === 'living-room' && groupOf(live.current.room) === 'entry' && !live.current.gateG ? liteFor(st) : null;
+      if (lt && !prefersReducedMotion() && live.current.phase === 'room' && !live.current.open)
+        return void beat(
+          async (e, m) => {
+            await shut(e);
+            await wholeFrame(e);
+            await liteWalk(e, m, st, lt, false);
+          },
+          () => goStation(g),
+        );
+      return void goStyle(st, 0, undefined, g);
+    }
     const lg = legNow.current;
     if (lg?.walk) {
       lg.walk = null;
@@ -2435,6 +2558,105 @@ export function TourPage() {
    * engine's plain fade, no clip and no walk (the clips stay the tour style's, FB53); into a style's room by the menu,
    * the room comes empty (its unlit plate) and its products and its light come in with the reveal.
    */
+  /**
+   * MOCK43 (FB130 ENT-1): the arrival lite (tour/arrive-lite.ts). The style's door (its entrance's first frame) comes in
+   * (a change of style: the style's fade, as between two rooms of two styles), its name stands on it a moment, and the
+   * camera walks in code through its hall frames to its living room: on each frame the names land on its doorways, then
+   * the push walks through the one it aims at. The living room opens with its glow. "דלג" goes straight to the room.
+   */
+  async function liteWalk(e: TourEngine, m: Stage, to: string, lt: NonNullable<ReturnType<typeof liteFor>>, styleChange: boolean): Promise<void> {
+    const k = timeScale();
+    const S = styleOf(to);
+    let skip = false;
+    /** the living room comes with its products (false: empty, for its glow to bring them in) */
+    let present = true;
+    let wake: (() => void) | null = null;
+    const pause = (ms: number) =>
+      skip
+        ? Promise.resolve()
+        : new Promise<void>((r) => {
+            const t = window.setTimeout(r, ms * k);
+            wake = () => {
+              clearTimeout(t);
+              r();
+            };
+          });
+    walkEnd.current = () => {
+      skip = true;
+      wake?.();
+    };
+    ui.spots(false);
+    ui.label(null, false);
+    ui.count(null);
+    stage.current?.setAttribute('data-travel', '');
+    if (window.__hdTourState) window.__hdTourState.lite = { style: to, frames: [] };
+    const seen = (r: string) => window.__hdTourState?.lite?.frames.push(r);
+    const labelsOf = (i: number) => {
+      const st = lt.steps[i]!;
+      return st.labels.map((l) => {
+        const p = frameToScreen(l.u, l.v, e.cam, e.vp, tour.aspect);
+        return { x: p.x, y: p.y, name: l.name_he };
+      });
+    };
+    try {
+      const first = lt.steps[0]!.room as RoomId;
+      if (live.current.room !== first) {
+        await e.toRoom(first, styleChange ? STYLE_FADE_MS : ROOM_FADE_MS, true, `lite-${first}`);
+        setHouse(WM);
+        setEye(WM);
+        setStyleId(to);
+        setGateG(null);
+        setRoomUi(first);
+        await frame();
+      }
+      seen(first);
+      offerSkip(true);
+      announce(`${S.name_he}: הכניסה`);
+      // the title card on the door
+      setLite({ card: { name: S.name_he, line: S.concept_he }, labels: [], n: 0 });
+      await pause(LITE_T.card * 0.55);
+      setLite({ card: { name: S.name_he, line: S.concept_he }, labels: labelsOf(0), n: 0 });
+      await pause(LITE_T.card * 0.45);
+      for (let i = 0; i < lt.steps.length; i++) {
+        const st = lt.steps[i]!;
+        const last = i === lt.steps.length - 1;
+        if (i > 0) {
+          setLite({ card: null, labels: labelsOf(i), n: i });
+          await pause(LITE_T.rest);
+        }
+        setLite({ card: null, labels: [], n: i });
+        const next = (last ? lt.living : lt.steps[i + 1]!.room) as RoomId;
+        const reveal = last && dueOpen(next) && emptyOk(next);
+        if (last) present = !reveal;
+        if (skip) {
+          // "דלג": straight to the living room, the plain fade
+          present = !(dueOpen(lt.living) && emptyOk(lt.living));
+          await e.toRoom(lt.living, ROOM_FADE_MS / 2, present, `lite-skip-${lt.living}`);
+          setRoomUi(lt.living);
+          seen(lt.living);
+          break;
+        }
+        await e.toRoom(next, last ? LITE_T.last : LITE_T.push, !reveal, `lite-${next}`, LITE_AMP, { fa: st.aim, dir: st.dir });
+        setRoomUi(next);
+        seen(next);
+        await frame();
+      }
+    } finally {
+      setLite(null);
+      offerSkip(false);
+      walkEnd.current = null;
+      stage.current?.removeAttribute('data-travel');
+    }
+    setPhase('room');
+    await frame();
+    place();
+    const living = live.current.room;
+    await opening(e, m, living, present, 'style');
+    ui.count(items().length, true);
+    atRest(e);
+    announce(`${tour.name_he}: ${ROOM_HE[living]}, ${roomCount(groupOf(living), to).total} מוצרים בחדר`);
+    title.current?.focus({ preventScroll: true });
+  }
   const goStyle = (to: string, frameIdx = 0, after?: () => void, group?: GateId) => {
     /** FB56: the tour style asked for at another style's entrance: its living room, then out to its door */
     let door = false;
@@ -2459,6 +2681,15 @@ export function TourPage() {
           clearTimeout(hint.current);
           const target = styleOf(to);
           const c = canvas.current;
+          // MOCK43 (FB130 ENT-1): a style entered from the menu at the living room or the entrance arrives at its door
+          // and walks in (the arrival lite), as the tour style's arrival does; elsewhere the visitor stays in their room
+          const lite = !gateNow && dest && !group && from !== to && (at === 'living-room' || at === 'entry') && !e.reduce ? liteFor(to) : null;
+          if (lite) {
+            clearTimeout(turn.current);
+            clearTimeout(hint.current);
+            await liteWalk(e, m, to, lite, true);
+            return;
+          }
           // MOCK20 (FB53): the canvas to the canvas
           if (!gateNow && dest) {
             // FB80: a new room (another style's, or another room of the style) comes empty and opens with the glow
@@ -3616,19 +3847,8 @@ export function TourPage() {
                 <span class="tour-peek-name" />
               </span>
             </div>
-            {/* MOCK4: the door (DOOR2: the arrival's first frame, the page's first paint) and the arrival's walk over
-                the canvas; the rest on HC for reduced motion; the names on the doors at that rest (ARR-M1) */}
-            <picture>
-              <source media="(max-width: 900px)" srcset={doorUrl(900)} />
-              <img
-                class="tour-door-img"
-                src={doorUrl(1920)}
-                alt=""
-                fetchpriority="high"
-                // MOCK10: the door fades in once decoded (the night under it first), never a half-drawn picture
-                onLoad={(ev) => ev.currentTarget.setAttribute('data-loaded', '')}
-              />
-            </picture>
+            {/* MOCK4: the arrival's walk over the canvas; the rest on HC for reduced motion; the names on the doors at
+                that rest (ARR-M1). MOCK43 (FB130): the door itself is the stage's front layer (below, tour/front.ts) */}
             <video
               ref={video}
               class="tour-video"
@@ -3637,19 +3857,22 @@ export function TourPage() {
               src={walkSrc && !copies() ? walkUrl(walkSrc) : undefined}
               data-walk={walkSrc ? walkUrl(walkSrc) : undefined}
               // MOCK10 (FB26): the walk's first frame is the door (DOOR2): the poster a web view shows before a frame
-              poster={walkSrc ? doorUrl(walkSrc.w <= 1080 ? 900 : 1920) : undefined}
+              // MOCK43: on a phone the door's own upright crop (already in: no second download; the layer is over it)
+              poster={walkSrc ? (walkSrc.w <= 1080 ? frontPortrait() : doorUrl(1920)) : undefined}
               width={walkSrc?.w ?? 1920}
               height={walkSrc?.h ?? 1080}
               muted
               playsInline
               // MOCK23 (QA M7): where the page plays its own copy (the Artifact), the element fetches nothing itself: the
               // copy comes once (tour/media.ts whole), and a visitor faster than it loads the file on entering (canPlay)
-              preload={copies() ? 'none' : 'metadata'}
+              // MOCK43 (FB130 PERF-1): and a phone fetches not even its head before the visitor's first gesture
+              preload={copies() || (walkSrc && walkSrc.w <= 1080) ? 'none' : 'metadata'}
               disablePictureInPicture
               aria-hidden="true"
               tabIndex={-1}
             />
-            <img ref={hcImg} class="tour-hc" src={hcUrl(phoneScreen())} alt="" loading="lazy" aria-hidden="true" />
+            {/* MOCK43 (FB130 PERF-1): reduced motion's stop is fetched only when it is shown (walk(), below) */}
+            <img ref={hcImg} class="tour-hc" data-src={hcUrl(phoneScreen())} alt="" aria-hidden="true" />
             {/* MOCK9 (FB21): the route's legs (two videos: a chain alternates them) and the light a way back fades through */}
             <video ref={legA} class="tour-leg" muted playsInline preload="none" disablePictureInPicture aria-hidden="true" tabIndex={-1} />
             <video ref={legB} class="tour-leg" muted playsInline preload="none" disablePictureInPicture aria-hidden="true" tabIndex={-1} />
@@ -3708,6 +3931,29 @@ export function TourPage() {
               {arrival.labels.map((l) => (
                 <span key={l.id} class="tour-door-name">
                   {l.name_he}
+                </span>
+              ))}
+            </div>
+            {/* MOCK43 (FB130 ENT-1): the arrival lite's title card and the names landing on the doorways */}
+            <div class="lite" aria-hidden="true" data-on={lite ? '' : undefined}>
+              {lite?.card ? (
+                <div class="lite-card" key={`card-${lite.card.name}`}>
+                  <span class="lite-k">סיור</span>
+                  <span class="lite-name">{lite.card.name}</span>
+                  {lite.card.line ? <span class="lite-line">{lite.card.line}</span> : null}
+                </div>
+              ) : null}
+              {(lite?.labels ?? []).map((l, i) => (
+                <span
+                  key={`${lite!.n}:${i}`}
+                  class="lite-label"
+                  style={{
+                    transform: `translate(${l.x.toFixed(1)}px, ${l.y.toFixed(1)}px)`,
+                    animationDelay: `${(i * LITE_T.stagger * timeScale()).toFixed(0)}ms`,
+                  }}
+                >
+                  <b>{l.name}</b>
+                  <i />
                 </span>
               ))}
             </div>
@@ -3841,6 +4087,27 @@ export function TourPage() {
                     קנה את כל המראה
                   </button>
                 ) : null}
+                {/* MOCK43 (FB130 EMPTY-1): an empty room says so, quietly, and leads to the style's look that is on sale */}
+                {inRoom && wm && gateG === null && isEmptyRoom(room) && styleId !== TOUR_STYLE && framesIn(styleId, 'living-room').length ? (
+                  <p class="tour-filling" data-style={styleId}>
+                    <span>החדר מתמלא</span>
+                    <button
+                      type="button"
+                      class="tour-filling-go"
+                      disabled={busy}
+                      onClick={() =>
+                        void goStyle(
+                          styleId,
+                          0,
+                          () => void (lookOf(tour.room, tour.slots, engine.current?.selection ?? sel).lines.length && setLookOpen(true)),
+                          'living-room',
+                        )
+                      }
+                    >
+                      קנו את מראה הסלון
+                    </button>
+                  </p>
+                ) : null}
                 {lookOpen ? (
                   <BuyLook frame={tour.room} slots={tour.slots} selection={engine.current?.selection ?? sel} onClose={() => setLookOpen(false)} />
                 ) : null}
@@ -3912,7 +4179,9 @@ export function TourPage() {
                   class="btn btn-primary"
                   id="tour-enter"
                   onClick={() => void goIn()}
-                  aria-busy={busy || (ready && !warm) ? 'true' : undefined}
+                  // MOCK43 (FB130 FIRST-2): the button comes with the door, whole; only a press made before the room is
+                  // ready waits, and says so
+                  aria-busy={busy || (waiting && !warm) ? 'true' : undefined}
                 >
                   היכנסו
                 </button>
@@ -3923,7 +4192,7 @@ export function TourPage() {
                 </span>
                 {/* MOCK2: the room is made ready before anything moves; the quiet line says so while it is (FB1) */}
                 <span class="tour-temp" role="status">
-                  {ready && !warm ? 'מכינים את החדר…' : ''}
+                  {waiting && !warm ? 'מכינים את החדר…' : ''}
                 </span>
               </div>
               {/* MOCK4 (route ch. 11.1): the first arrival has its labels and "דלג", and no other button */}
@@ -4315,6 +4584,31 @@ export function TourPage() {
               />
             </div>
           ) : null}
+        </div>
+        {/* MOCK43 (FB130 FIRST-1/2/3): the first paint — the approved D0, cover-fit over the whole stage, a living still;
+            on "היכנסו" the code pushes it onto the walk's first framing in the window (tour/front.ts) */}
+        <div class="tour-front" ref={frontEl} aria-hidden="true">
+          <div class="tf-cam" ref={frontCam}>
+            <picture>
+              <source media={FRONT_PORTRAIT_MQ} srcset={frontPortrait()} />
+              <img
+                class="tour-door-img tf-img"
+                srcset={frontSrcset()}
+                sizes="max(100vw, 178vh)"
+                src={frontSrc()}
+                alt=""
+                fetchpriority="high"
+                decoding="async"
+                // MOCK10: the door fades in once decoded (the night under it first), never a half-drawn picture
+                onLoad={(ev) => ev.currentTarget.setAttribute('data-loaded', '')}
+              />
+            </picture>
+            <picture class="tf-leaf">
+              <source media={FRONT_PORTRAIT_MQ} srcset={frontPortrait()} />
+              <img class="tf-img" srcset={frontSrcset()} sizes="max(100vw, 178vh)" src={frontSrc()} alt="" decoding="async" />
+            </picture>
+            <i class="tf-glow" />
+          </div>
         </div>
       </section>
       <section class="wrap page tour-list" aria-labelledby="tour-items">

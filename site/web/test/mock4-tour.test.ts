@@ -79,11 +79,13 @@ describe.skipIf(!labelled)('MOCK4: the names on the doors at the rest on HC', ()
     }
   });
 
-  it('a phone takes the 30 fps walk and the 1080 door; a wide screen the 60 fps walk and the 1920 door', () => {
+  // MOCK43 (FB130 FIRST-1): the door is the approved D0 (door.<w>), no longer the walk's frame 1 (d0.1080 / d0.1920);
+  // the first paint itself is tour/front.ts (web/test/mock43-front.test.ts)
+  it('a phone takes the 30 fps walk and the 1280 door poster; a wide screen the 60 fps walk and the 1920 door', () => {
     expect(m.walkFor(390).fps).toBe(30);
     expect(m.walkFor(1440).fps).toBe(60);
-    expect(m.doorUrl(390)).toMatch(/d0\.1080\.webp$/);
-    expect(m.doorUrl(1440)).toMatch(/d0\.1920\.webp$/);
+    expect(m.doorUrl(390)).toMatch(/door\.1280\.webp$/);
+    expect(m.doorUrl(1440)).toMatch(/door\.1920\.webp$/);
     expect(m.frameAt(0)).toBe(1);
     expect(m.frameAt((702 - 1) / 60)).toBe(702);
   });

@@ -5,6 +5,9 @@
  * there is none: the wordmark is simply in the header. Decoration only (aria-hidden): the header's link is the same
  * throughout, and nothing under the veil is blocked (it takes no pointer). Behind HD_PUBLIC=0, in a design direction.
  * A press, a key or a scroll during it plays the rest quickly.
+ * MOCK43 (2026-12-20, FB130 FIRST-2: "כ-3.5 ש' של צעיף כהה לפני שרואים את הבית"): the door is seen from the first paint.
+ * The mark sits over it for about 1.2 s (`INTRO_MS`) under a light, short-lived shade for its legibility only, and the
+ * serif is waited for 0.35 s at most (a fallback face is better than a dark wait).
  */
 import './intro.css';
 import { BRAND_HE } from './Wordmark';
@@ -32,6 +35,8 @@ export function introWanted(): boolean {
 }
 
 const EASE_IN = 'cubic-bezier(0.16, 1, 0.3, 1)';
+/** MOCK43 (FIRST-2): the intro's length, from its start to the mark in the header (before the time scale) */
+export const INTRO_MS = { font: 350, appear: 600, rule: [150, 450], hold: 120, rise: 650, veil: [0, 700], out: 160 } as const;
 const EASE_MOVE = 'cubic-bezier(0.65, 0, 0.25, 1)';
 
 /** plays it; the page has rendered (the header's wordmark is where the mark goes) */
@@ -62,7 +67,7 @@ export async function playIntro(): Promise<void> {
   addEventListener('keydown', hurry, opts);
   addEventListener('wheel', hurry, opts);
   // the serif first (a second at most), so the mark is never drawn in a fallback face
-  await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 1200))]);
+  await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, INTRO_MS.font))]);
   // 1. the mark appears: it comes into focus and settles; the hairline draws under it
   void go(
     word,
@@ -70,25 +75,26 @@ export async function playIntro(): Promise<void> {
       { opacity: 0, transform: 'translateY(14px)', filter: 'blur(8px)' },
       { opacity: 1, transform: 'none', filter: 'blur(0)' },
     ],
-    1100,
+    INTRO_MS.appear,
   );
-  await go(rule, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 900, 450);
-  await go(mark, [{ opacity: 1 }, { opacity: 1 }], 350);
+  // MOCK43: the shade is light and goes while the mark settles (the door is seen through it from the start)
+  void go(veil, [{ opacity: 1 }, { opacity: 0 }], INTRO_MS.veil[1], INTRO_MS.veil[0] + 200, 'cubic-bezier(0.4, 0, 0.2, 1)');
+  await go(rule, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], INTRO_MS.rule[1], INTRO_MS.rule[0]);
+  await go(mark, [{ opacity: 1 }, { opacity: 1 }], INTRO_MS.hold);
   // 2. it rises to the header: the measured move from here to the header's wordmark, as one transform
   const to = document.querySelector<HTMLElement>('.site-header .brand .wordmark');
   const a = word.getBoundingClientRect();
   const b = to?.getBoundingClientRect();
   void go(rule, [{ opacity: 1 }, { opacity: 0 }], 360, 0, 'linear');
-  void go(veil, [{ opacity: 1 }, { opacity: 0 }], 1000, 120, 'cubic-bezier(0.4, 0, 0.2, 1)');
   if (b && b.width > 0 && a.width > 0) {
     const s = parseFloat(getComputedStyle(to!).fontSize) / parseFloat(getComputedStyle(word).fontSize);
     const dx = b.left + b.width / 2 - (a.left + a.width / 2);
     const dy = b.top + b.height / 2 - (a.top + a.height / 2);
-    await go(mark, [{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${s})` }], 1150, 0, EASE_MOVE);
-  } else await go(mark, [{ opacity: 1 }, { opacity: 0 }], 600, 0, 'linear');
+    await go(mark, [{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${s})` }], INTRO_MS.rise, 0, EASE_MOVE);
+  } else await go(mark, [{ opacity: 1 }, { opacity: 0 }], INTRO_MS.rise, 0, 'linear');
   // 3. the header's own wordmark takes over where the mark stands, and the mark goes
   html.removeAttribute('data-intro');
-  await go(word, [{ opacity: 1 }, { opacity: 0 }], 220, 0, 'linear');
+  await go(word, [{ opacity: 1 }, { opacity: 0 }], INTRO_MS.out, 0, 'linear');
   removeEventListener('pointerdown', hurry, opts);
   removeEventListener('keydown', hurry, opts);
   removeEventListener('wheel', hurry, opts);

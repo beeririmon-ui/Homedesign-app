@@ -17,7 +17,8 @@ export default defineConfig({
   workers: 1,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : [['list']],
-  use: { baseURL: BASE, locale: 'he-IL', trace: 'retain-on-failure', launchOptions },
+  // MOCK43: HD_E2E_TRACE=off for a machine short of disk (a long spec's trace grows past 1 GB while it runs)
+  use: { baseURL: BASE, locale: 'he-IL', trace: process.env.HD_E2E_TRACE === 'off' ? 'off' : 'retain-on-failure', launchOptions },
   webServer: process.env.HD_BASE_URL
     ? undefined
     : { command: 'npm run preview', url: `${BASE}/api/health`, reuseExistingServer: true, timeout: 120_000, stdout: 'ignore' },
@@ -25,7 +26,7 @@ export default defineConfig({
     {
       name: 'e2e',
       testMatch:
-        /(flow|perf|swap-diff|hotspots|options|test-page|story|system|public-scan|house|wheel|lines|encoding|your-room|operations|copy-seo|mock1|mock2|mock3|mock4|mock5|mock6|mock7|mock8|mock9|mock10|mock11|mock12|mock13|mock22|mock23|mock24|mock25|mock26|mock27|mock28|mock31|mock33|mock34|mock35|mock36|mock37|pdp|fb56|\/s16|\/s18|\/s19|\/s20|\/s21|\/s22|\/s23)\.spec\.ts/,
+        /(flow|perf|swap-diff|hotspots|options|test-page|story|system|public-scan|house|wheel|lines|encoding|your-room|operations|copy-seo|mock1|mock2|mock3|mock4|mock5|mock6|mock7|mock8|mock9|mock10|mock11|mock12|mock13|mock22|mock23|mock24|mock25|mock26|mock27|mock28|mock31|mock33|mock34|mock35|mock36|mock37|mock43|pdp|fb56|\/s16|\/s18|\/s19|\/s20|\/s21|\/s22|\/s23)\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], launchOptions },
     },
     { name: 'a11y', testMatch: /a11y\.spec\.ts/, use: { ...devices['Desktop Chrome'], launchOptions } },
