@@ -493,5 +493,298 @@
   "pass": 22,
   "fail": 26,
   "hold": 3
+ },
+ "round2": {
+  "date": "2026-12-20",
+  "by": "qa-agent",
+  "scope": "FB130 round 2 re-QA, changed items only (EFF1.2): the 19 round-2 layers of B2, B1, K-boy and K-girl in status/fb130-wheels.json round2, plus the bed and every overlapping combination, the recorded B2 size fails and a sha256 check of the round-2 publish. W0 (d-sconce, d-lamp, v-curtains-2/3) is not in this brief and was not re-checked",
+  "method": [
+   "independent recomposite from the scratch layers with my round-1 script (scratchpad qa130r2/rebuild.py, unchanged method): plate LANCZOS to 2720, shadow multiply, layer over, light screen x (1 - every alpha); dropped steps excluded (K-boy d-basket -> d-basket-r)",
+   "RND2: each option against the default stack outside the union of its own and the default's zone; every multi-slot option combination (B2 18, K-boy 1, K-girl 1); defaults against the plate outside the union of the default zones",
+   "eye at x1 and x2 (x2.5-x3 only to locate) on plate | qa1 version | round-2 version, and alpha edge + shadow overlays",
+   "colour: median Lab of the opaque core against the target in the step record and our stills (beech pen-cup wheel-studio still; warm-modern Reindeer Brown cushion still); dE00 by my own CIEDE2000",
+   "size: alpha > 128 rows at 7.44 px/cm (B2 vanity), the three recorded fails re-measured and checked unchanged against qa1",
+   "repo: scripts/render/tests 12 passed; scripts/render/fb130_r2/repocheck130.py B2 B1 K-boy K-girl with HD_SCRATCH: 0 px outside the union, all identical to qa1; my own sha256 walk of all six review manifests (every layer, shadow and light file) against <step>/qa1/",
+   "no render, no spend, nothing published, no approval changed"
+  ],
+  "bottom_line": "MOSTLY PASS: 14 of 19 round-2 layers pass, 5 fail. RND2 is 0 in every option, every overlapping combination (B2 18, K-boy and K-girl bed 1 each) and every default stack. All of B2 passes (both curtain options now keep the black track, the ceiling is clean, towels, basket and rings are clean); all of K-boy passes (the empty jute basket retake is faithful to our still, the beech pen cup hits its target at dE00 0.4, the cushion stays caramel in the oak range per ruling 5). Fails: B1 v-curtain-2 and v-curtain-3 (hem: floor-tone bite and grey foot patches, x1), K-girl d-pillow (the round-2 box clip cuts the back pillow's ruffle with a straight vertical edge, x2), K-girl d-toy (leg box step, pale wall halo round the head and ears, a bedding box at the right foot, x1), K-girl d-pencup (a walnut-brown blotch left on the beech front face, x1). All five are $0. The three B2 size fails are confirmed unchanged (0.88, 0.86, 0.89): QA calls all three retakes. The round-2 publish is sha256-identical to the qa1 copies QA passed (49 files, 6 manifests).",
+  "layers": {
+   "B2": {
+    "d-curtain-r": {
+     "verdict": "PASS",
+     "note": "ceiling clean at x1-x2 (keep_colour + shadow_near); track black, hem unchanged. Info: faint light specks on the ceiling right of the rings at x2.6 only (render-agent's residual_low), under the EFF1.3 line"
+    },
+    "v-curtain-2": {
+     "verdict": "PASS",
+     "note": "track and rings copied from d-curtain-r: matte black, continuous, the ceiling trim carries; only the fabric is recoloured. Info: shown with the default's slub weave (colour axis only)"
+    },
+    "v-curtain-3": {
+     "verdict": "PASS",
+     "note": "as v-curtain-2"
+    },
+    "d-towels": {
+     "verdict": "PASS",
+     "note": "corner wedges gone at x2, contact shadow short and soft on the shelf; placement per design ruling 1 (recorded deviation, shelf until the oak ladder)"
+    },
+    "d-basket": {
+     "verdict": "PASS",
+     "note": "the grey sliver is gone. Ruling A1 (master-designer, Bible bath table line 971 'rolled towels as filler'): the rolled towels are an allowed filler; the condition holds (they read matte terry, warm white). My round-1 fidelity fail is withdrawn on that binding line. LIGHT 118 / CONTACT gates indicative only, unchanged"
+    },
+    "d-ring": {
+     "verdict": "PASS",
+     "note": "right-edge fragments and the X blob gone at x2. Low (FB130-L5): the towel weave is still blocky/streaky at x2"
+    },
+    "v-ring-2": {
+     "verdict": "PASS",
+     "note": "rim from the fitted ellipse: smooth at x2, no wall beads; black under G3"
+    }
+   },
+   "B1": {
+    "v-curtain-2": {
+     "verdict": "FAIL",
+     "reason": "x1: method change accepted (code recolour of d-curtain, the track black and continuous, no ceiling wedge, no hem ghosts), but the recolour makes the default's hem defects show: a floor-tone bite inside the front panel's hem (about frame x 1690-1730, y 1440-1475) and jagged, stepped fold ends on the left panels. In the cream default the same pixels are near-invisible; on the darker sand they read at x1",
+     "severity": "medium",
+     "fix": "hem_poly on this option's front-panel foot and the left fold ends (fill the bite with the fabric from above, smooth the ends) after the recolour; leave the published d-curtain untouched (its faint version goes to backlog FB130-L5)",
+     "fix_kind": "$0",
+     "owner": "render-agent"
+    },
+    "v-curtain-3": {
+     "verdict": "FAIL",
+     "reason": "x1: the default's hem ghosts are gone, but the panel feet are ragged and translucent, with a grey cloud patch at the right panel foot (about 60 x 50 px, frame x 1830-1890, y 1410-1460) and a smear under its hem: the edit pixels render-agent flagged read at x1, not as a faint tinge",
+     "severity": "medium",
+     "fix": "hem_poly on every fold end + drop/fill the grey foot patch with the fabric shade; if the feet cannot be rebuilt cleanly, retake (card 200 x 250, so it cannot be a recolour of the 270 default)",
+     "fix_kind": "$0",
+     "owner": "render-agent"
+    },
+    "d-stand": {
+     "verdict": "PASS",
+     "note": "base disc now a clean ellipse, the baseboard fragment gone. Low (FB130-L5): a small notch in the hanging tail and a step on the spare roll's left edge at x2 only"
+    }
+   },
+   "K-boy": {
+    "v-bedding-2": {
+     "verdict": "PASS",
+     "note": "the footboard post stays in front (same clip as the default); with d-pillow and d-cushion on it the bed reads natural at x1-x2"
+    },
+    "d-pencup": {
+     "verdict": "PASS",
+     "note": "walnut -> beech in code: core 70.5/4.3/24.4 vs the target 70.2/4/24 (our beech still 77.3/11/30 x the measured room shift), dE00 0.4; grain kept, no banding or flatness at x2-x3. Low (FB130-L5): the detached soft shadow lump left of the foot at x2 (also in qa1)"
+    },
+    "d-cushion": {
+     "verdict": "PASS",
+     "note": "ruling 5: stays Reindeer Brown (caramel). Colour check per its acceptance: lit core HSL H 29, S 43, L 37 (oak range H 25-40, S 25-55; not rust); lit core vs our warm-modern still after the K-boy room shift dE00 2.8 (the whole-body median is darker, L* 31, because it sits in the shade at the bed head). Wall smudge gone"
+    },
+    "d-basket-r": {
+     "verdict": "PASS",
+     "note": "retake: empty jute rope cylinder with two loop handles, interior and dark bottom visible; shape, rope and colour match R-nordic-boy-studio-still-toy-basket-1; aspect within 3% of the still; no teddy, no ball; contact shadow soft, no box. The retake was made fully empty (the brief allowed a ball, not needed)"
+    }
+   },
+   "K-girl": {
+    "d-pillow": {
+     "verdict": "FAIL",
+     "reason": "x2 (faint at x1): the wedge and the wall box are gone, but the round-2 clip_mask box [790,722,860,768] cuts the back pillow's ruffled right corner with a straight vertical edge at x 790 and leaves a thin grey wisp between the two pillows (x 800-830, y 775-780). In qa1 the corner was round",
+     "severity": "medium",
+     "fix": "replace the box clip with a polygon that follows the ruffle outline (from the qa1 alpha) and only drops the wall-tone pixels; trim the wisp",
+     "fix_kind": "$0",
+     "owner": "render-agent"
+    },
+    "d-cushion": {
+     "verdict": "PASS",
+     "note": "re-cut clean: the lavender wall boxes are gone, the corner fill reads as cushion at x1-x2. Low (FB130-L5): the bottom edge is a straight cut with no contact shadow on the duvet at x2"
+    },
+    "d-toy": {
+     "verdict": "FAIL",
+     "reason": "x1: the moved bunny's cut is still not clean: (1) a rectangular step on the left leg (the foot reads as a separate box, frame about x 735-780, y 905-945); (2) a pale pink-white wall halo with hard edges between the ears and right of the head down to the collar (about x 845-945, y 610-785) (the round-1 ear patch, larger); (3) a box of edit bedding pixels at the right foot, against the duvet (about x 935-965, y 895-975). The contact shadow is now there",
+     "severity": "medium",
+     "fix": "re-cut on a hand polygon that follows the bunny outline (ears, head, arms, legs), restore the left leg and foot from the raw, drop the halo and the right box; if the raw has no full leg, retake the bunny",
+     "fix_kind": "$0",
+     "owner": "render-agent"
+    },
+    "v-blind-2": {
+     "verdict": "PASS",
+     "note": "the dashed shadow on the reveal is gone. SHARP 0.852 is inside the band, the weave reads at x1. Low (FB130-L5): a tiny nub on the bottom edge by the mullion"
+    },
+    "d-pencup": {
+     "verdict": "FAIL",
+     "reason": "x1: walnut -> beech in code hits its target (core 81.1/11.1/32.9 vs 81.3/11/33, dE00 0.2), but a walnut-brown blotch is left on the front face at the lower right (frame about x 2425-2450, y 880-912, about 170 px under L* 55) and a few dark specks above it: pixels the wood_map gate did not lift. On a pale cup it reads as a stain (fidelity: the beech SKU has none)",
+     "severity": "medium",
+     "fix": "widen the wood_map gate (hue/chroma/L) for that region or fill those pixels from the neighbouring beech grain; re-check the core",
+     "fix_kind": "$0",
+     "owner": "render-agent"
+    }
+   }
+  },
+  "combinations": {
+   "rnd2": {
+    "B2": {
+     "options": 0,
+     "multi_combos": 18,
+     "worst_px": 0,
+     "defaults_vs_plate": 0
+    },
+    "B1": {
+     "options": 0,
+     "multi_combos": 0,
+     "defaults_vs_plate": 0
+    },
+    "K-boy": {
+     "options": 0,
+     "multi_combos": 1,
+     "worst_px": 0,
+     "defaults_vs_plate": 0
+    },
+    "K-girl": {
+     "options": 0,
+     "multi_combos": 1,
+     "worst_px": 0,
+     "defaults_vs_plate": 0
+    }
+   },
+   "overlaps_checked": "B2 d-cup with d-soap, d-vase, v-smalls, v-vase-2; B1 d-mat with d-curtain, d-brush, both curtain options; K-boy bedding/pillow/cushion with v-bedding-2; K-girl bedding/pillow/cushion/toy with v-bedding-2: all 0 px outside the union",
+   "bed_eye": "K-boy: default and v-bedding-2 beds read natural with the pillow and cushion. K-girl: both beddings carry the pillow and cushion well; the bed group is held back by the d-toy and d-pillow fails above (visible at x1 in both beddings)"
+  },
+  "size_fails_confirmed": {
+   "rule": "card tolerance 5%; the precedent size exception is h 0.93 (FB128 MB0 d-vase); no designer exception exists for these (status/design-rulings-fb130.json)",
+   "B2 v-smalls": {
+    "measured": "108 px for 16.5 cm at 7.44 px/cm = 0.88 (width 46 px for 7.5 cm = 0.82); layer unchanged since qa1",
+    "call": "RETAKE drawn to the card (an option; cannot grow in code)"
+   },
+   "B2 d-cup": {
+    "measured": "body 70 px for 11 cm = 0.86 (round-1 measure; layer unchanged since qa1, the alpha bbox of 116 px includes the filler toothbrushes)",
+    "call": "RETAKE. An exception is only the designer's call and would be far below the 0.93 precedent; QA does not recommend it"
+   },
+   "B2 d-vase": {
+    "measured": "85 px mouth to foot for 12.8 cm = 0.89 (round-1 measure; unchanged since qa1, the bbox includes the stems)",
+    "call": "RETAKE; v-vase-2 (PASS) waits for it, so the vase wheel stays held"
+   },
+   "note": "the three sit on the same vanity top at the same scale, so one vanity-crop retake brief can cover them"
+  },
+  "publish_check": {
+   "result": "PASS",
+   "detail": "all 49 asset files of the six review manifests (B2 2, B1 8, K-boy 18 refs, K-girl 16 refs, W0 8, C0 2 + the lantern light row) are sha256-identical to <step>/qa1/ (the files QA passed in round 1); repocheck130 agrees for B2, B1, K-boy, K-girl"
+  },
+  "publishable_now": {
+   "rule": "HD_PUBLIC=0 only; a wheel is whole only when its default and every option pass; a default row may go alone when its own layer passes. These are additions to the round-1 list already published",
+   "whole_wheels": [
+    {
+     "frame": "B2",
+     "slot": "shower-curtain",
+     "sets": [
+      "d-curtain-r",
+      "v-curtain-2",
+      "v-curtain-3"
+     ]
+    },
+    {
+     "frame": "B2",
+     "slot": "towel-ring",
+     "sets": [
+      "d-ring",
+      "v-ring-2"
+     ]
+    },
+    {
+     "frame": "K-boy",
+     "slot": "bedding",
+     "sets": [
+      "d-bedding (already published)",
+      "v-bedding-2"
+     ]
+    },
+    {
+     "frame": "K-girl",
+     "slot": "roman-blind",
+     "sets": [
+      "d-blind (already published)",
+      "v-blind-2"
+     ]
+    }
+   ],
+   "default_rows": [
+    {
+     "frame": "B2",
+     "steps": [
+      "d-towels",
+      "d-basket"
+     ]
+    },
+    {
+     "frame": "B1",
+     "steps": [
+      "d-stand"
+     ]
+    },
+    {
+     "frame": "K-boy",
+     "steps": [
+      "d-pencup",
+      "d-cushion",
+      "d-basket-r"
+     ],
+     "note": "d-basket-r replaces the dropped d-basket"
+    },
+    {
+     "frame": "K-girl",
+     "steps": [
+      "d-cushion"
+     ],
+     "note": "no zone overlap with d-pillow or d-toy, so it can go alone"
+    }
+   ],
+   "not_now": "B1 curtain wheel (both options fail); K-girl d-pillow, d-toy, d-pencup; B2 soap wheel (v-smalls size), d-cup, d-vase and the vase wheel (sizes); W0 round-2 layers (not in this brief); the holds in the rulings (B1 candle beige default, W0 magazine retake)"
+  },
+  "fix_list": [
+   {
+    "frame": "B1",
+    "step": "v-curtain-2",
+    "fix": "hem_poly on the front-panel foot and left fold ends after the recolour",
+    "kind": "$0",
+    "owner": "render-agent"
+   },
+   {
+    "frame": "B1",
+    "step": "v-curtain-3",
+    "fix": "hem_poly on every fold end, fill the grey foot patch; retake if the feet cannot be rebuilt",
+    "kind": "$0 (retake fallback)",
+    "owner": "render-agent"
+   },
+   {
+    "frame": "K-girl",
+    "step": "d-pillow",
+    "fix": "polygon clip along the ruffle instead of the box; trim the wisp",
+    "kind": "$0",
+    "owner": "render-agent"
+   },
+   {
+    "frame": "K-girl",
+    "step": "d-toy",
+    "fix": "hand-polygon re-cut, restore the left leg, drop the halo and the right-foot box; retake if the raw has no full leg",
+    "kind": "$0 (retake fallback)",
+    "owner": "render-agent"
+   },
+   {
+    "frame": "K-girl",
+    "step": "d-pencup",
+    "fix": "lift the leftover walnut blotch (wider wood_map gate or fill from the grain)",
+    "kind": "$0",
+    "owner": "render-agent"
+   },
+   {
+    "frame": "B2",
+    "step": "v-smalls, d-cup, d-vase",
+    "fix": "retake drawn to the card (one vanity-crop brief)",
+    "kind": "retake",
+    "owner": "render-agent (spend: manager)"
+   }
+  ],
+  "backlog_low": [
+   "FB130-L5"
+  ],
+  "counts": {
+   "layers": 19,
+   "pass": 14,
+   "fail": 5,
+   "hold": 0
+  }
  }
 }
