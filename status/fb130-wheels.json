@@ -17006,6 +17006,264 @@
     },
     "dropped": "MB0 d-throw-r in no stack (load_cfg drops it; asserted in publish_mc.py)",
     "asset_rows": 30
+   },
+   "partB": {
+    "status": "NOT published: $0 code fixes from the QA fix list, waiting for re-QA (HD_PUBLIC=0; no manifest, no asset rows)",
+    "qa": "status/qa/fb130-mc-master-qa.json fix_list.code_0usd",
+    "tool": "scripts/render/fb130_mc/fix_mc2.py r2 <frame> <steps> (starts from <step>/qa1/, applies scripts/render/fb130_mc/post_r2.json in order; replayable)",
+    "verify": "scripts/render/wheel_fb128.py stack <cfg> (gates.r2.json per frame): RND2 0 for every step, bed-group combos 4/4 zero per frame; every changed step pasted score 0.0 except MB0 v-smalls 0.63 (was 2.15; CONTACT indicative only)",
+    "rnd2": {
+     "MB0": {
+      "all_steps_outside_zone": 0,
+      "combos": 4,
+      "combos_all_zero": true
+     },
+     "MB1": {
+      "all_steps_outside_zone": 0,
+      "combos": 4,
+      "combos_all_zero": true
+     }
+    },
+    "published_untouched": "repocheck_mc.py after part B: every published file still sha-identical to <step>/qa1/; only the 7 steps below differ from qa1 in scratch",
+    "sheets": {
+     "MB0": "assets/renders/fb130-wheels-2026-12-20/sheet-modern-country-master-MB0-r2.jpg",
+     "MB1": "assets/renders/fb130-wheels-2026-12-20/sheet-modern-country-master-MB1-r2.jpg",
+     "tool": "scripts/render/fb130_mc/sheet_mc2.py (before = qa1, after = r2; x1 bbox and x2 focus; bed-group states as rows)"
+    },
+    "steps": {
+     "MB0 d-bedding": {
+      "fixes": [
+       "restore_edit",
+       "clip_mask",
+       "clip_mask"
+      ],
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 0.0,
+       "sharp": 0.958,
+       "grain": 0.969,
+       "fails": []
+      },
+      "pasted_qa1": {
+       "score": 0.0,
+       "sharp": 0.931,
+       "grain": 0.967
+      },
+      "alpha_px": 421223,
+      "bbox_px": [
+       621,
+       901,
+       2092,
+       1256
+      ],
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB0/d-bedding/r2/{layer,shadow}.png",
+      "sha256": {
+       "layer.png": "361c8e2405ced568c6ecff2f7fff05266a31c66ef9c6ec6759d8262d8753d436",
+       "shadow.png": "631545186e877ca34f9c86eb265a444ec971d5da56b7ed2b2202cabadae846ce"
+      }
+     },
+     "MB0 d-throw": {
+      "fixes": [
+       "alpha_holes",
+       "col_trim"
+      ],
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 0.0,
+       "sharp": 0.874,
+       "grain": 1.103,
+       "fails": []
+      },
+      "pasted_qa1": {
+       "score": 0.0,
+       "sharp": 0.923,
+       "grain": 1.121
+      },
+      "alpha_px": 103386,
+      "bbox_px": [
+       715,
+       1030,
+       2062,
+       1149
+      ],
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB0/d-throw/r2/{layer,shadow}.png",
+      "sha256": {
+       "layer.png": "5b6105e16d2fb19212fcc072ecaefbb002ec37b92f505fe9d3efef95b3afb416",
+       "shadow.png": "45780de9b182713da0607712eaae7e0273d7643ee62d26207ba6b89e280dcbdb"
+      }
+     },
+     "MB0 v-smalls": {
+      "fixes": [
+       "mirror_poly",
+       "opaque_poly",
+       "seam_xfade",
+       "finish"
+      ],
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 0.63,
+       "sharp": 1.082,
+       "grain": 0.907,
+       "fails": [
+        "CONTACT -2.0 L* (indicative)"
+       ]
+      },
+      "pasted_qa1": {
+       "score": 2.15,
+       "sharp": 1.175,
+       "grain": 0.927
+      },
+      "alpha_px": 2198,
+      "bbox_px": [
+       669,
+       957,
+       764,
+       997
+      ],
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB0/v-smalls/r2/{layer,shadow}.png",
+      "sha256": {
+       "layer.png": "16b9b7992c7ef6630a434c9c06fc07260a34d1e898e4423f39fbc2be2591005b",
+       "shadow.png": "d4afe57724a3cad880b237094b491fa03c349cc5ebfe2d493769ad88ac850a2f"
+      }
+     },
+     "MB0 v-bedding-2": {
+      "fixes": [
+       "clip_mask",
+       "fill_default",
+       "restore_edit",
+       "clip_mask",
+       "clip_mask",
+       "finish"
+      ],
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 0.0,
+       "sharp": 1.075,
+       "grain": 0.967,
+       "fails": []
+      },
+      "pasted_qa1": {
+       "score": 0.0,
+       "sharp": 1.095,
+       "grain": 0.951
+      },
+      "alpha_px": 308079,
+      "bbox_px": [
+       642,
+       913,
+       2116,
+       1256
+      ],
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB0/v-bedding-2/r2/{layer,shadow}.png",
+      "sha256": {
+       "layer.png": "f0b8cf3671ceef1f12a94702e250d5d75c9e87af775c21ff3e65f1ad5a3d5109",
+       "shadow.png": "4baa7868f0438e03d86fe645d7d65296577231749cc8555a9214b5e9c3809927"
+      }
+     },
+     "MB1 d-throw": {
+      "fixes": [
+       "col_trim",
+       "row_trim",
+       "clip_mask",
+       "finish"
+      ],
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 0.0,
+       "sharp": 1.138,
+       "grain": 1.026,
+       "fails": []
+      },
+      "pasted_qa1": {
+       "score": 0.0,
+       "sharp": 0.961,
+       "grain": 0.9
+      },
+      "alpha_px": 170822,
+      "bbox_px": [
+       383,
+       889,
+       1430,
+       1376
+      ],
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB1/d-throw/r2/{layer,shadow}.png",
+      "sha256": {
+       "layer.png": "5248c1f89ae64d5f6882a0c3ab3f7af7823c2ce59dfb2e8fa8c02d80e6dbf12a",
+       "shadow.png": "d4afe57724a3cad880b237094b491fa03c349cc5ebfe2d493769ad88ac850a2f"
+      }
+     },
+     "MB1 d-benchthrow": {
+      "fixes": [
+       "col_trim",
+       "finish"
+      ],
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 0.0,
+       "sharp": 1.038,
+       "grain": 0.932,
+       "fails": []
+      },
+      "pasted_qa1": {
+       "score": 0.0,
+       "sharp": 1.11,
+       "grain": 1.02
+      },
+      "alpha_px": 68920,
+      "bbox_px": [
+       230,
+       1071,
+       642,
+       1384
+      ],
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB1/d-benchthrow/r2/{layer,shadow}.png",
+      "sha256": {
+       "layer.png": "c445ce93a37a4cdc074ca085012f514e4193e10051e131db8f807ace8c80a84d",
+       "shadow.png": "5681a03cac8df711d06aead89613c0f42e5afccea331e82ea3c3fdb762dd0bb7"
+      }
+     },
+     "MB1 v-bedding-2": {
+      "fixes": [
+       "fill_default",
+       "finish"
+      ],
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 0.0,
+       "sharp": 1.092,
+       "grain": 1.029,
+       "fails": []
+      },
+      "pasted_qa1": {
+       "score": 0.0,
+       "sharp": 1.022,
+       "grain": 0.94
+      },
+      "alpha_px": 223829,
+      "bbox_px": [
+       291,
+       853,
+       1730,
+       1268
+      ],
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB1/v-bedding-2/r2/{layer,shadow}.png",
+      "sha256": {
+       "layer.png": "3f9023a3a6a622e8435d8f62f8733d882a0cae6cd4a7892357bd4ec889046312",
+       "shadow.png": "d4afe57724a3cad880b237094b491fa03c349cc5ebfe2d493769ad88ac850a2f"
+      }
+     }
+    },
+    "notes": [
+     "MB0 d-bedding: left post: the side drape restored from the edit along its own edge (x 628 at y 1228 to 618 at 1243) to a level hem at 1243 in place of the drop_box notch (1236) and the occlude step; the corner tip rounded; the hem's last 4 rows x0.9-1.0. Right post: the tab (x 2089-2129, y 1236-1243) clipped",
+     "MB0 d-throw: 4 interior alpha holes (96, 8, 152, 141 px) filled with the throw's nearest colour; the alpha cut 2 px below the dark line under the ruffle (L* < 40) per column, x 735-2050 (6748 px of oat duvet fringe dropped); the band's two ends (x < 735, > 2050) unchanged",
+     "MB0 v-bedding-2: the pillow-gap patch clipped above the sheet line (y 941, x 1335-1402: the plate headboard shows); the gauze filled from the default bedding (local gain) only where the throw trim opened it (5124 px); and, beyond the QA list, the same two foot-corner artefacts as d-bedding (the gauze replays d-bedding's cut: the notch at the left post, the tab at the right post) fixed the same way. Note: the gauze was cut with upper_core, so it has a hole under the throw and needs the throw row (always present in the bed-group states)",
+     "MB0 v-smalls: the dish's front-right wall (alpha half/0, carrying tray bamboo) rebuilt opaque from its own left wall mirrored about x 700 (x0.94), the leftover partial pixels inside the outline opaque; the d-tray mirror_fill seam (x 751|752) crossfaded over x 751-765 from the tray's mirror (axis 697.5) to itself INSIDE THE OPTION LAYER ONLY (413 px), so the published d-tray row is unchanged; finish pass re-run (SHARP 1.165 -> 1.082)",
+     "MB1 d-throw: the alpha cut 2 px below the band's dark fold edge (L* < 60) per column x 400-1078 (26638 px of default linen strip), left of the near-side hang's dark fold (L* < 36) per row y 1085-1300 (4456 px), and the last strip piece at the turn (x 1053-1105, y 1058-1086) clipped; finish re-run with band_sharp 1.00-1.12 in memory (frame stack SHARP 0.845 -> 1.138)",
+     "MB1 d-benchthrow: per column x 225-400 the alpha ends with the waffle run (b* >= 12 and L* >= 30); the grey unscaled ghost below the refitted hem is gone (5502 px) and the plate's bench leg shows below the hem; finish re-run (SHARP 1.22 -> 1.04 in the frame stack)",
+     "MB1 v-bedding-2: the flat regenerated foot-corner patch (x 1000-1152, y 1080-1273) replaced by the default's corner at the gauze's local gain (feather 6 px, fill blurred 1.2 px; the finish pass adds the frame grain back), and the gauze filled where the throw trim opened it; the corner reads smooth (no gauze crinkle) - for QA's eye",
+     "not done, as instructed: the swan candles (v-candles-2, both frames) stay listed for a retake when credit returns; the d-candles size HOLD stays with sourcing-agent (the dish is not measured)"
+    ],
+    "spend_usd": 0
    }
   }
  },
