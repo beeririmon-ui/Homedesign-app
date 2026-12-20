@@ -19,8 +19,11 @@ import { fileURLToPath } from 'node:url';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const menu = JSON.parse(readFileSync(join(SITE, 'tools/tour/styles.json'), 'utf8')) as { order: string[]; tour: string };
-const live = (JSON.parse(readFileSync(join(SITE, '.generated/tour.styles.json'), 'utf8')) as { styles: Record<string, { rooms: Record<string, string[]> }> })
-  .styles;
+type Live = Record<string, { rooms: Record<string, string[]> }>;
+const live = (JSON.parse(readFileSync(join(SITE, '.generated/tour.styles.json'), 'utf8')) as { styles: Live }).styles;
+// MOCK42 (FB128): and the styles' empty rooms (.generated/tour.empty.json) where a style has no tour file for the room
+for (const [s, v] of Object.entries((JSON.parse(readFileSync(join(SITE, '.generated/tour.empty.json'), 'utf8')) as { styles: Live }).styles))
+  for (const [g, ids] of Object.entries(v.rooms)) if (!(live[s] ??= { rooms: {} }).rooms[g]?.length) live[s]!.rooms[g] = ids;
 
 const ready = (page: Page) => page.waitForFunction(() => window.__hdTour?.ready === true, undefined, { timeout: 90_000 });
 const atRest = (page: Page) =>
@@ -90,7 +93,12 @@ test.describe('FB56: the chosen style holds through every way in and out of the 
         await press(page, '#route-next');
         await hold(`the route's "הבא" ${i + 1}`);
       }
-      await press(page, '.route-rail button[data-k="past"]');
+      // MOCK42 (FB128): in a style's own room the rail is not shown (only "הלאה"): the station behind by the panel
+      if (await page.locator('.route-rail button[data-k="past"]:visible').count()) await press(page, '.route-rail button[data-k="past"]:visible');
+      else {
+        await panel(page);
+        await press(page, '#tour-living');
+      }
       await hold('a station behind');
 
       // 3. the style's gate: its other magazine frames
@@ -115,7 +123,8 @@ test.describe('FB56: the chosen style holds through every way in and out of the 
       // 4. a product's page and back
       const placeAt = await state(page);
       let pdp: string | null = null;
-      if (!placeAt.gate) {
+      // MOCK42 (FB128): an empty room has no product to open (its fallback page below)
+      if (!placeAt.gate && (await page.locator('.tour-spot').count()) > 0) {
         // a room of the style's own: a product's close-up, its page
         for (const id of await page.locator('.tour-spot').evaluateAll((els) => els.map((b) => b.getAttribute('data-slot')))) {
           await page.locator(`.tour-spot[data-slot="${id}"]`).evaluate((b: HTMLElement) => b.click());
@@ -169,6 +178,11 @@ test.describe('FB56: the chosen style holds through every way in and out of the 
       if (style === menu.tour) {
         await page.waitForFunction(() => window.__hdTourState?.phase === 'door' && !window.__hdTourState.busy, undefined, { timeout: 60_000 });
         expect((await state(page)).style).toBe(style);
+      } else if (live[style]?.rooms.entry?.length) {
+        // MOCK42 (FB128): a style that has built its entrance: its own first frame there (an empty room)
+        await hold('the entrance');
+        expect((await state(page)).gate, `${style}: its own entrance`).toBeNull();
+        expect((await state(page)).room).toBe(live[style]!.rooms.entry[0]);
       } else {
         await hold('the entrance');
         expect((await state(page)).gate, `${style}: the entrance is its own "בקרוב"`).toBe('entry');

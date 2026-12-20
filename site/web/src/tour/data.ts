@@ -26,6 +26,7 @@ import workJson from '@generated/tour.work.warm-modern.json';
 import boyJson from '@generated/tour.boy.warm-modern.json';
 import girlJson from '@generated/tour.girl.warm-modern.json';
 import styleRoomsJson from '@generated/tour.styles.json';
+import emptyRoomsJson from '@generated/tour.empty.json';
 import type { Box } from '../engine/types';
 import { buildLayers } from '../engine/layers';
 import { defaultSelection, livingRoom, scene as nordicScene } from '../catalog';
@@ -192,7 +193,16 @@ export type TourData = {
   card_width: number;
   aspect: number;
   mobile_center_u: number;
-  base: { src: string; widths: number[]; placeholder: string; formats?: string[] };
+  base: {
+    src: string;
+    widths: number[];
+    placeholder: string;
+    formats?: string[];
+    /** MOCK42 (FB128): the frame is a place on a sheet of frames (tools/make-empty-rooms.ts): the sheet's file at
+     *  `width`, and the frame's rectangle on it [x, y, w, h] px of a sheet w × h; the engine cuts it out (a texture of
+     *  the frame alone) */
+    sheet?: { src: string; width: number; rect: [number, number, number, number]; w: number; h: number };
+  };
   camera: TourCamera;
   cover: number;
   slots: TourSlot[];
@@ -235,6 +245,9 @@ export type TourData = {
   zoom_areas?: { id: string; label_he: string; slots: string[] }[];
   /** MOCK31 (FB86): the frame's zoom plate, its default room at the layers' own width (tools/make-zoom-plates.ts):
    *  its file, its place on the canvas (UV), the option of each slot it holds, and the prints' boxes it leaves out */
+  /** MOCK42 (FB128): an owner-approved empty room of a style beside the tour style (no slots, no wheel, no zoom): its
+   *  plate in the repository and its source */
+  empty_room?: { approval: string; plate: string; source: string; source_commit: string };
   zoom_plate?: {
     src: string;
     width: number;
@@ -295,7 +308,22 @@ export function forBuild(d: TourData, publicBuild: boolean): TourData {
 const PUBLIC_BUILD = typeof __HD_PUBLIC__ !== 'undefined' && __HD_PUBLIC__;
 /** MOCK20 (FB53): the rooms of the styles beside the tour style that are live (a tour file each), and their frames */
 type StyleRooms = { tour: string; styles: Record<string, { rooms: Record<string, string[]> }>; frames: Record<string, TourData> };
-const SR = styleRoomsJson as unknown as StyleRooms;
+/**
+ * MOCK42 (FB128): and the styles' empty rooms (tools/make-empty-rooms.ts, .generated/tour.empty.json): a style's room
+ * that has no tour file of its own gets its empty frames; a room with a tour file keeps it (its frames have products)
+ */
+const ER = emptyRoomsJson as unknown as Pick<StyleRooms, 'styles' | 'frames'>;
+const SR: StyleRooms = (() => {
+  const raw = styleRoomsJson as unknown as StyleRooms;
+  const styles: StyleRooms['styles'] = {};
+  for (const [s, v] of Object.entries(raw.styles)) styles[s] = { rooms: { ...v.rooms } };
+  for (const [s, v] of Object.entries(ER.styles))
+    for (const [g, ids] of Object.entries(v.rooms)) {
+      const rooms = (styles[s] ??= { rooms: {} }).rooms;
+      if (!rooms[g]?.length) rooms[g] = ids;
+    }
+  return { tour: raw.tour, styles, frames: { ...ER.frames, ...raw.frames } };
+})();
 export const STYLE_ROOM_IDS = Object.keys(SR.frames) as RoomId[];
 export const ROOM_IDS: readonly RoomId[] = [...WM_ROOM_IDS, ...STYLE_ROOM_IDS];
 export const ROOMS: Record<RoomId, TourData> = Object.fromEntries(
@@ -316,12 +344,15 @@ export const ROOMS: Record<RoomId, TourData> = Object.fromEntries(
   ).map(([id, d]) => [id, forBuild(d as TourData, PUBLIC_BUILD)]),
 ) as Record<RoomId, TourData>;
 /** MOCK5: the house's rooms in the tour, and their frames (the first is the room's rest frame: tools/tour/frames.json) */
-export type GroupId = 'living-room' | 'master' | 'bath' | 'dining' | 'work' | 'boy' | 'girl';
+export type GroupId = 'living-room' | 'master' | 'bath' | 'dining' | 'work' | 'boy' | 'girl' | 'entry';
 /** the house's rooms in the order of the room buttons; MOCK7: the house route's order (route ch. 1), which is also the
  *  order the transitions walk ("the next room"). MOCK9 (FB21): the owner's guided route, living → kitchen → bath →
  *  bedroom → boy → girl → work (tools/tour/route.json holds the same order; web/test/mock9-route.test.ts checks it) */
 export const GROUP_IDS = ['living-room', 'dining', 'bath', 'master', 'boy', 'girl', 'work'] as const satisfies readonly GroupId[];
 export const FRAMES: Record<GroupId, RoomId[]> = {
+  // MOCK42 (FB128): the tour style's entrance is its door and its arrival (no frame of the canvas); another style's is
+  // its own frames (the room button "כניסה")
+  entry: [],
   'living-room': ['living-room'],
   master: ['master', 'master-mb1'],
   // MOCK7: the route rests in the bath on B1, the approved arrival frame (route ch. 11.2), then B2
@@ -344,12 +375,15 @@ export function framesIn(style: string, g: GroupId): RoomId[] {
   if (style === TOUR_STYLE_ID) return FRAMES[g];
   return ((SR.styles[style]?.rooms[g] ?? []) as RoomId[]).filter((id) => !!ROOMS[id]);
 }
+/** MOCK42 (FB128): whether a frame is an empty room (no slot, no wheel: no mark, no count, no zoom) */
+export const isEmptyRoom = (id: RoomId): boolean => !!ROOMS[id]?.empty_room;
 /** MOCK20 (FB53): the house's rooms a style has live, in the room buttons' order */
 export const liveRooms = (style: string): GroupId[] => GROUP_IDS.filter((g) => framesIn(style, g).length > 0);
 /** MOCK20 (FB53): the frames of the room a frame is in (its own style's) */
 export const framesOf = (id: RoomId): RoomId[] => framesIn(styleOfRoom(id), groupOf(id));
 /** route ch. 5.5: the rooms' names in the tour (a frame is named by its room) */
 export const GROUP_HE: Record<GroupId, string> = {
+  entry: 'כניסה',
   'living-room': 'סלון',
   master: 'חדר שינה',
   bath: 'חדר רחצה',
@@ -462,6 +496,8 @@ export type Draw = {
   sub?: [number, number, number, number];
   screen?: boolean;
   mips?: boolean;
+  /** MOCK42 (FB128): the texture is this rectangle of the file [x, y, w, h] px (a frame on a sheet), cut out on load */
+  crop?: [number, number, number, number];
 };
 
 /**
@@ -515,6 +551,9 @@ const nordicWidth = (width: number): number => (__ARTIFACT__ || width <= nordicS
 
 /** the base of a house at the width the composition is made at */
 export function baseOf(house: HouseId, ext: 'avif' | 'webp', width: number, r: TourData = tour): Draw {
+  // MOCK42 (FB128): a frame on a sheet: the sheet's file, the frame's place on it (the engine cuts it out)
+  if (house === WM && r.base.sheet)
+    return { key: `${r.room}:base`, url: mediaUrl(r.base.sheet.src, r.base.sheet.width, 'webp'), rect: [0, 1, 0, 1], shadow: false, crop: r.base.sheet.rect };
   if (house === WM)
     return {
       key: r.room === 'living-room' ? 'wm:base' : `${r.room}:base`,

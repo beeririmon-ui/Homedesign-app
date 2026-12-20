@@ -25,6 +25,10 @@ const files = readdirSync(new URL('../../tools/tour/', import.meta.url))
   })
   .map((f) => ({ ...f, group: read<{ group?: string; room: string }>(`../../tools/tour/${f.name}`).group ?? f.room }));
 
+/** MOCK42 (FB128): the styles' empty rooms (tools/make-empty-rooms.ts): a room a style has no tour file for */
+const empty = read<{ styles: Record<string, { rooms: Record<string, string[]> }> }>('../../.generated/tour.empty.json').styles;
+const emptyIn = (style: string, g: string): string[] => (files.some((f) => f.style === style && f.group === g) ? [] : (empty[style]?.rooms[g] ?? []));
+
 type Data = typeof import('../src/tour/data');
 let D: Data;
 beforeAll(async () => {
@@ -40,7 +44,8 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
       for (const g of D.GROUP_IDS) {
         const live = D.framesIn(style, g);
         const want = files.filter((f) => f.style === style && f.group === g);
-        expect(live.length, `${style} ${g}`).toBe(want.length);
+        // MOCK42 (FB128): or, where it has none, its empty frames
+        expect(live.length, `${style} ${g}`).toBe(want.length || emptyIn(style, g).length);
         for (const id of live) {
           expect(D.ROOMS[id].style, `${style} ${g}: ${id}`).toBe(style);
           expect(D.groupOf(id)).toBe(g);
@@ -52,10 +57,11 @@ describe('MOCK20: the tour per style (FB53) and the Japandi living room (FB52)',
         if (!live.length) expect(D.roomCount(g, style).total).toBe(0);
       }
     // MOCK22 (FB59): and the Japandi kitchen (D1-J, D2-J)
-    expect(D.liveRooms('japandi')).toEqual(['living-room', 'dining']);
+    // MOCK42 (FB128): and every other room of it, empty
+    expect(D.liveRooms('japandi')).toEqual(['living-room', 'dining', 'bath', 'master', 'boy', 'girl', 'work']);
     for (const s of ['nordic', 'modern-country', 'boho', 'mediterranean'])
       // MOCK25: a room of two frames (the Nordic kitchen's D1-N and D2-N) is one live room, in the house's order
-      expect(D.liveRooms(s)).toEqual(D.GROUP_IDS.filter((g) => files.some((f) => f.style === s && f.group === g)));
+      expect(D.liveRooms(s)).toEqual(D.GROUP_IDS.filter((g) => files.some((f) => f.style === s && f.group === g) || emptyIn(s, g).length > 0));
   });
 
   it('the tour style’s rooms are frames.json’s, as before', () => {

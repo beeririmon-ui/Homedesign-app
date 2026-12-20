@@ -45,6 +45,7 @@ import {
   WM,
   cardFileUrl,
   framesIn,
+  isEmptyRoom,
   framesOf,
   groupOf,
   roomCount,
@@ -509,7 +510,16 @@ const PlanIcon = ({ at }: { at: At }) => (
     <rect x="2" y="15.5" width="9" height="2.5" data-on={at === 'bed' ? '' : undefined} />
   </svg>
 );
-const AT: Record<GroupId, At> = { 'living-room': 'living', master: 'bed', bath: 'bath', dining: 'kitchen', work: 'work', boy: 'boy', girl: 'girl' };
+const AT: Record<GroupId, At> = {
+  entry: 'entry',
+  'living-room': 'living',
+  master: 'bed',
+  bath: 'bath',
+  dining: 'kitchen',
+  work: 'work',
+  boy: 'boy',
+  girl: 'girl',
+};
 const IconZoom = ({ out }: { out: boolean }) => (
   <svg
     viewBox="0 0 24 24"
@@ -530,6 +540,7 @@ type Eye = HouseId | 'rotate';
 const HOUSE_HE: Record<HouseId, string> = { [WM]: 'הבית המודרני החם', [NORDIC]: 'הבית הנורדי' };
 /** MOCK4: a room as a sentence names it ("חדר השינה בבית …"); the article goes on the room's own word */
 const PLACE_HE: Record<GroupId, string> = {
+  entry: 'הכניסה',
   'living-room': 'הסלון',
   master: 'חדר השינה',
   bath: 'חדר הרחצה',
@@ -555,7 +566,12 @@ function resolvePlace(p: Place | null): { style: string; frame: RoomId; gate: Ga
   const known = (ROOM_IDS as readonly string[]).includes(p.room);
   // a frame of that style: it opens on it
   if (known && styleOfRoom(p.room as RoomId) === p.style) return { style: p.style, frame: p.room as RoomId, gate: null };
-  if (p.room === 'entry') return p.style === TOUR_STYLE ? null : { style: p.style, frame: 'living-room', gate: 'entry' };
+  // MOCK42 (FB128): a style that has built its entrance opens on its frames there
+  if (p.room === 'entry') {
+    if (p.style === TOUR_STYLE) return null;
+    const own = framesIn(p.style, 'entry')[0];
+    return own ? { style: p.style, frame: own, gate: null } : { style: p.style, frame: 'living-room', gate: 'entry' };
+  }
   const g = known ? groupOf(p.room as RoomId) : (GROUP_IDS as readonly string[]).includes(p.room) ? (p.room as GroupId) : null;
   if (!g) return null;
   const own = framesIn(p.style, g)[0];
@@ -1034,6 +1050,8 @@ export function TourPage() {
     count(n, final = false) {
       const el = countEl.current;
       if (!el) return;
+      // MOCK42 (FB128): an empty room (no products yet) says no count
+      if (isEmptyRoom(tour.room as RoomId)) n = null;
       el.toggleAttribute('data-on', n !== null);
       if (n === null) return;
       el.toggleAttribute('data-final', final);
@@ -1394,6 +1412,8 @@ export function TourPage() {
     const st = window.__hdTourState;
     if (st) (st.opened ??= []).push({ room: r, style: styleOfRoom(r), present, via });
     if (e.house !== WM) return;
+    // MOCK42 (FB128): an empty room has no product to light: it is shown as it is
+    if (isEmptyRoom(r)) return;
     await frame();
     place();
     spread();
@@ -2432,7 +2452,8 @@ export function TourPage() {
           door = (group ?? at) === 'entry' && to === TOUR_STYLE;
           const g: GateId = door ? 'living-room' : (group ?? at);
           // FB56: no style has built the entrance but the tour style (its door): a style's entrance is its gate
-          const dest = g === 'entry' ? null : (framesIn(to, g)[0] ?? null);
+          // MOCK42 (FB128): or a style's own entrance where it has built one (its empty frames)
+          const dest = g === 'entry' && to === TOUR_STYLE ? null : (framesIn(to, g)[0] ?? null);
           if (from === to && g === at && (!gateNow || frameIdx === (window.__hdTourState?.gate ?? 0))) return;
           clearTimeout(turn.current);
           clearTimeout(hint.current);
@@ -2457,7 +2478,9 @@ export function TourPage() {
             if (due) await opening(e, m, dest, !reveal, from !== to ? 'style' : 'menu');
             ui.count(items().length, true);
             atRest(e);
-            announce(`${tour.name_he}: ${ROOM_HE[dest]}, ${roomCount(groupOf(dest), to).total} מוצרים בחדר`);
+            announce(
+              isEmptyRoom(dest) ? `${tour.name_he}: ${ROOM_HE[dest]}` : `${tour.name_he}: ${ROOM_HE[dest]}, ${roomCount(groupOf(dest), to).total} מוצרים בחדר`,
+            );
             title.current?.focus({ preventScroll: true });
             return;
           }
@@ -3378,12 +3401,18 @@ export function TourPage() {
       id: 'tour-out',
       name: 'כניסה',
       at: 'entry',
-      here: phase === 'door' || atEntry,
-      // FB56: in a style beside the tour style the entrance is that style's too: its gate ("בקרוב"), never the tour
-      // style's door (that is a change of style, which only the style menu makes)
+      // MOCK42 (FB128): or a style's own entrance frame (its empty room)
+      here: phase === 'door' || atEntry || (inRoom && group === 'entry'),
+      // FB56: in a style beside the tour style the entrance is that style's too: its own frames where it has built them
+      // (MOCK42), else its gate ("בקרוב"), never the tour style's door (that is a change of style, which only the style
+      // menu makes)
       go: () =>
-        void (phase === 'door' || atEntry ? setMore(false) : live.current.style !== TOUR_STYLE ? goStyle(live.current.style, 0, undefined, 'entry') : goOut()),
-      live: styleId === TOUR_STYLE,
+        void (phase === 'door' || atEntry || (inRoom && group === 'entry')
+          ? setMore(false)
+          : live.current.style !== TOUR_STYLE
+            ? goStyle(live.current.style, 0, undefined, 'entry')
+            : goOut()),
+      live: styleId === TOUR_STYLE || framesIn(styleId, 'entry').length > 0,
     },
     ...GROUP_IDS.map((g) => ({
       id: g === 'living-room' ? 'tour-living' : `tour-${g}`,
@@ -3392,7 +3421,8 @@ export function TourPage() {
       here: here(g),
       go: toRoomBtn(g),
       // FB13: a direction shows how many products each room sells (the owner's line)
-      n: dz ? roomCount(g, styleId).total : undefined,
+      // MOCK42 (FB128): none for a room of empty frames (its products are not in it yet)
+      n: dz && !framesIn(styleId, g).every(isEmptyRoom) ? roomCount(g, styleId).total : undefined,
       // MOCK20 (FB53): whether the style the visitor is in has built this room (else its button opens the style's gate)
       live: framesIn(styleId, g).length > 0,
     })),
@@ -3424,7 +3454,7 @@ export function TourPage() {
     ? {
         d: dz,
         phase,
-        stop: phase === 'door' || atEntry ? 0 : GROUP_IDS.indexOf(group) + 1,
+        stop: phase === 'door' || atEntry ? 0 : (GROUP_IDS as readonly GroupId[]).indexOf(group) + 1,
         stops: GROUP_IDS.length + 1,
         roomHe: ROOM_HE[room],
         houseHe: HOUSE_HE[house],
@@ -3572,7 +3602,9 @@ export function TourPage() {
                 phase === 'door'
                   ? 'דלת הכניסה של הבית המודרני החם: דלת אגוז בקיר אבן בהיר, מנורת קיר, ואדנית עם לבנדר.'
                   : wm
-                    ? `${PLACE_HE[group]} ב${houseHe}${tour.frame_he ? ` (${tour.frame_he})` : ''}, עם ${shown.length} פריטים. הרשימה שמתחת לחדר מפרטת אותם.`
+                    ? isEmptyRoom(room)
+                      ? `${PLACE_HE[group]} ב${houseHe}${tour.frame_he ? ` (${tour.frame_he})` : ''}, ריק: המוצרים שלו עוד לא בחדר.`
+                      : `${PLACE_HE[group]} ב${houseHe}${tour.frame_he ? ` (${tour.frame_he})` : ''}, עם ${shown.length} פריטים. הרשימה שמתחת לחדר מפרטת אותם.`
                     : 'הסלון בבית הנורדי, בתמונות זמניות.'
               }
             />
@@ -4013,7 +4045,7 @@ export function TourPage() {
                   ))}
                 </div>
               ) : null}
-              <p class="tour-sale" data-temp="" {...(inRoom && wm ? {} : { hidden: true })}>
+              <p class="tour-sale" data-temp="" {...(inRoom && wm && !isEmptyRoom(room) ? {} : { hidden: true })}>
                 {count.total} מוצרים למכירה בחדר
                 {heldN ? <span class="tour-held-n"> · {heldN} מהם מחכים לתקן בטיחות</span> : null}
                 {soonN ? <span class="tour-held-n"> · {soonN} מהם בקרוב</span> : null}

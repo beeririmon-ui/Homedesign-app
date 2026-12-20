@@ -5,7 +5,7 @@
  * it, which is what `seams` records and the tests hold it to.
  */
 import type { Box, Cam, Viewport } from '../engine/types';
-import { Loader } from '../engine/loader';
+import { cropBlob, Loader, release } from '../engine/loader';
 import { camForBox, clampCam, lerpCam } from '../engine/camera';
 import { mediaUrl, supportsAvif } from '../media';
 import { timeScale } from '../motion';
@@ -201,12 +201,19 @@ export class TourEngine {
       // made at 1920 and 2720 only: the boho runner) is fetched at 1920 instead, never left missing (its failure held
       // the whole room busy, so no product of it opened)
       const lo = dr.url.replace(/\.1280\.(webp|avif)$/, '.1920.$1');
-      p = this.loader
-        .load(dr.url, priority)
+      // MOCK42 (FB128): a frame on a sheet of frames (the styles' empty rooms): the sheet's bytes once (kept compressed),
+      // and the frame cut out of them, so the texture is the frame's alone, never the sheet's
+      const crop = dr.crop;
+      const decoded = crop ? this.loader.fetch(dr.url, priority).then((b) => cropBlob(b, crop)) : null;
+      p = (decoded ?? this.loader.load(dr.url, priority))
         .catch((err: unknown) => (lo !== dr.url ? this.loader.load(lo, priority) : Promise.reject(err)))
         .then((img) => {
           metrics.count('decode');
-          return this.upload(() => this.gl.upload(dr.key, img, dr.mips ?? mips));
+          return this.upload(() => {
+            this.gl.upload(dr.key, img, dr.mips ?? mips);
+            // MOCK42: a frame cut from a sheet is no one else's: its decoded copy goes once it is on the GPU
+            if (crop) release(img);
+          });
         })
         .then(() => undefined);
       this.loading.set(dr.key, p);

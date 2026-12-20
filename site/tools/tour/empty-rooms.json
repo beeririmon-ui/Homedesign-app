@@ -1,0 +1,62 @@
+{
+  "note": "MOCK42 (2026-12-19, FB128: all 62 frames of approval 3 approved; they enter the tour now, EMPTY: no product layers, no wheels, code only). Read by tools/make-empty-rooms.ts, which reads the site-ready plates (assets/renders/fb128-rooms-2026-12-19/index.json), packs a style's frames into sheets of at most `sheet_max` frames (1920 x 1080 each, the Artifact's 500-file limit: a file per frame would pass it) and writes .generated/tour.empty.json, the frames the page adds to its style rooms (web/src/tour/data.ts). `rooms`: the plates' room -> the tour's room (its group) and, per plate frame, the frame's id in the tour (`<key>--<style>`), its camera (the house plan's; FB119: the cameras did not move) and its name in the frame control; a room's frames in the order listed (the first is where its button lands). `entry` is the style's entrance (the room button 'כניסה'): only the tour style has its door and arrival, so another style's entrance is its own frames. `keep`: a style room that already has a live frame with products (tools/tour/<frame>.<style>.json) keeps it; its FB119 plate is held here (site-ready in assets, in the index, not on the canvas) until its products are rendered on it: the Nordic, modern-country and Japandi kitchens (FB71, FB76 ...). One line each to swap.",
+  "plates": "assets/renders/fb128-rooms-2026-12-19/index.json",
+  "sheet_max": 8,
+  "styles": ["nordic", "modern-country", "boho", "mediterranean", "japandi"],
+  "keep": ["dining--nordic", "dining-d2--nordic", "dining--modern-country", "dining-d2--modern-country", "dining--japandi", "dining-d2--japandi"],
+  "rooms": {
+    "entrance": {
+      "group": "entry",
+      "frames": {
+        "D0": { "key": "entry", "camera": "D0", "frame_he": "הדלת" },
+        "H0": { "key": "entry-h0", "camera": "H0", "frame_he": "חלל הכניסה" },
+        "HDx": { "key": "entry-hdx", "camera": "HDx", "frame_he": "אל הסלון" },
+        "HT": { "key": "entry-ht", "camera": "HT", "frame_he": "הספסל" },
+        "HC": { "key": "entry-hc", "camera": "HC", "frame_he": "אל המסדרון" },
+        "C0": { "key": "entry-c0", "camera": "C0", "frame_he": "המסדרון" }
+      }
+    },
+    "kitchen": {
+      "group": "dining",
+      "frames": {
+        "D1": { "key": "dining", "camera": "D1", "frame_he": "פינת האוכל" },
+        "D2": { "key": "dining-d2", "camera": "D2", "frame_he": "המטבח" }
+      }
+    },
+    "bath": {
+      "group": "bath",
+      "frames": {
+        "B1": { "key": "bath-b1", "camera": "B1", "frame_he": "המקלחת" },
+        "B2": { "key": "bath", "camera": "B2", "frame_he": "הכיור" }
+      }
+    },
+    "master": {
+      "group": "master",
+      "frames": {
+        "MB0": { "key": "master", "camera": "MB0", "frame_he": "קיר המיטה" },
+        "MB1": { "key": "master-mb1", "camera": "MB1", "frame_he": "מרגלי המיטה" }
+      }
+    },
+    "boy": { "group": "boy", "frames": { "K-boy": { "key": "boy", "camera": "K-boy", "frame_he": null } } },
+    "girl": { "group": "girl", "frames": { "K-girl": { "key": "girl", "camera": "K-girl", "frame_he": null } } },
+    "work": { "group": "work", "frames": { "W0": { "key": "work", "camera": "W0", "frame_he": null } } }
+  },
+  "cameras": {
+    "note": "the house plan's cameras (docs/house-plan.json `cameras`, and its entrance block for D0, HT, HDx, HC), as the warm-modern frames of the same camera carry them (kx, ky: 24 mm on 16:9); the plates are 16:9 whole, so `frame` is the whole canvas. Used for the frame's display only: a style's rooms move by the dissolve (no depth, no push)",
+    "D0": { "loc": [7.4, 8.15, 1.2], "yaw_deg_left": 90, "u0": 0.36, "v0": 0.48, "room": { "x": [0.8, 7.6], "y": [6.35, 9.8], "h": 3 } },
+    "H0": { "loc": [2.877, 9.039, 1.2], "yaw_deg_left": 12, "u0": 0.52, "v0": 0.46, "room": { "x": [0.8, 3.6], "y": [6.35, 9.8], "h": 3 } },
+    "HDx": { "loc": [2.462, 8.15, 1.2], "yaw_deg_left": 25, "u0": 0.47, "v0": 0.5, "room": { "x": [0.8, 3.6], "y": [6.35, 9.8], "h": 3 } },
+    "HT": { "loc": [3.6, 8.15, 1.2], "yaw_deg_left": 90, "u0": 0.36, "v0": 0.48, "room": { "x": [0.8, 3.6], "y": [6.35, 9.8], "h": 3 } },
+    "HC": { "loc": [2.462, 8.15, 1.2], "yaw_deg_left": 180, "u0": 0.5, "v0": 0.5, "room": { "x": [0.8, 3.6], "y": [6.35, 9.8], "h": 3 } },
+    "C0": { "loc": [2.397, 17.11, 1.2], "yaw_deg_left": 0, "u0": 0.5, "v0": 0.46, "room": { "x": [1.55, 3.25], "y": [9.8, 17.66], "h": 3 } },
+    "D1": { "loc": [2.8, 3.8, 1.1], "yaw_deg_left": -56, "u0": 0.52, "v0": 0.43, "room": { "x": [2.65, 7.25], "y": [0, 6.2], "h": 3 } },
+    "D2": { "loc": [2.8, 3.8, 1.1], "yaw_deg_left": -86, "u0": 0.52, "v0": 0.43, "room": { "x": [2.65, 7.25], "y": [0, 6.2], "h": 3 } },
+    "B1": { "loc": [3.8, 13.2, 1.15], "yaw_deg_left": -22, "u0": 0.52, "v0": 0.46, "room": { "x": [3.25, 6.25], "y": [9.95, 13.59], "h": 2.7 } },
+    "B2": { "loc": [3.8, 13.2, 1.15], "yaw_deg_left": -57, "u0": 0.52, "v0": 0.46, "room": { "x": [3.25, 6.25], "y": [9.95, 13.59], "h": 2.7 } },
+    "MB0": { "loc": [-0.7, 21.05, 1.05], "yaw_deg_left": 0, "u0": 0.5, "v0": 0.46, "room": { "x": [-2.3, 3.1], "y": [17.66, 21.66], "h": 3 } },
+    "MB1": { "loc": [1.6, 21.2, 1.05], "yaw_deg_left": 33.7, "u0": 0.5, "v0": 0.418, "room": { "x": [-2.3, 3.1], "y": [17.66, 21.66], "h": 3 } },
+    "K-boy": { "loc": [1.1, 13, 1], "yaw_deg_left": 33, "u0": 0.52, "v0": 0.44, "room": { "x": [-2.3, 1.55], "y": [10.25, 13.73], "h": 3 } },
+    "K-girl": { "loc": [1.1, 16.63, 1], "yaw_deg_left": 33, "u0": 0.52, "v0": 0.44, "room": { "x": [-2.3, 1.55], "y": [13.88, 17.36], "h": 3 } },
+    "W0": { "loc": [-0.825, 9.85, 1.1], "yaw_deg_left": 0, "u0": 0.5, "v0": 0.46, "room": { "x": [-2.3, 0.65], "y": [6.35, 10.1], "h": 3 } }
+  }
+}
