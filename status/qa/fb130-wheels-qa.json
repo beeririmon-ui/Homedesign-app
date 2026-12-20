@@ -994,5 +994,109 @@
    "listed": 3,
    "outside_brief": 1
   }
+ },
+ "round4": {
+  "date": "2026-12-20",
+  "by": "qa-agent",
+  "scope": "FB130 round 4 re-QA, changed items only (EFF1.2): K-girl d-pillow (edge_rebuild), d-toy (foot-body gap), v-bedding-2 -r3 and d-bedding -r3 (R3-K1: read whole alone), W0 d-sconce (cable_line + light.png); the K-girl bed group rebuilt in every combination; the flagged gates judged by eye; sha256 spot check of the round-4 part-A publish",
+  "method": [
+   "independent recomposite from the scratch layers with my round-3 script, unchanged (scratchpad qa130r4/rebuild.py; crops kg.py, z.py, w0.py): plate LANCZOS to 2720, shadow multiply, layer over, light screen x (1 - every alpha)",
+   "diff of each changed file against <step>/qa3/: d-pillow layer 549 px inside 843-891 x 771-793; d-toy layer 923 px inside 767-807 x 895-943; d-bedding layer 21529 px inside 496-906 x 909-1012; v-bedding-2 layer 34934 px inside 496-1004 x 904-1014; d-sconce layer 6502 px inside 768-811 x 668-1166, shadow 855 px; all four K-girl shadows and the d-sconce light.png byte-identical to qa3",
+   "K-girl bed group: bedding (d, v-2) x pillow on/off x bunny on/off x cushion on/off = 16 combinations, each checked by eye at x0.5 and x1, the changed areas at x2-x3; RND2 against the default stack outside the union of the involved zones",
+   "before | after at x1 and x2 (x3-x6 only to locate), before = <step>/qa3/; the render-agent sheets -r4 read as a cross-check",
+   "repo: scripts/render/tests 12 passed; repocheck132 K-girl W0 with HD_SCRATCH: 0 px outside the union, all identical to the QA-seen scratch; my own sha256 walk of the 13 -r3 files of commit 7fa2121f against every <step>/qa3/*.png",
+   "no render, no spend, nothing published, no approval changed"
+  ],
+  "bottom_line": "MOSTLY PASS: 4 of 5 changed layers pass, 1 fails. RND2 is 0 in all 16 bed-group combinations, both options and the default stacks (K-girl, W0). Passes: K-girl d-pillow (the notch and stub are gone; the top outline across x 842-892 reads as the pillow's own top edge, with the bunny off and on, in both beddings); K-girl d-toy (the foot-body gap shows the pillow, no dark wedge; no ghost knee with v-bedding-2-r3); K-girl d-bedding-r3 (reads whole alone: the ruffle fragments are gone and the sheet's back edge meets the headboard cleanly; also reads well with the pillow only); W0 d-sconce (the cable is one thin line, at most 6 px wide; the flecks, rail boxes, strip and foot fragment are gone; light.png is unchanged and correct, because the shade is unchanged). Fail: K-girl v-bedding-2-r3 (medium). The bunny, the knee, the dark box and the fragments are gone, but the fill ends at its lower right corner (about x 972-1004, y 912-966) in a rectangular seam: a flat, lighter block with a hard vertical edge at x ~972 and a hard bottom edge at y ~963, where the copied stripes meet the duvet's own stripes out of phase. Clear at x2 and faint at x1, in every state (alone, with the pillow, and right of the bunny's skirt). The round-4 publish files are sha256-identical to the qa3 copies QA passed (13 of 13). The K-girl bedding wheel cannot drop blocks_public yet",
+  "layers": {
+   "K-girl": {
+    "d-pillow": {
+     "verdict": "PASS",
+     "note": "x1-x2, bunny off: the 30 x 15 px notch and the orphan stub are gone; the front pillow's top edge runs straight on from its neighbours at y ~782 with a slight bow, and the ruffled back-pillow corner is round. Bunny on: unchanged from the qa3 pass. Both beddings. Gate EDGE x1 (1 row): the new top edge is the pillow against the wall, a natural edge, accepted by eye. Info: two tiny bright specks on the new top line (render-agent's note), x3 only, under the EFF1.3 line"
+    },
+    "d-toy": {
+     "verdict": "PASS",
+     "note": "x1-x2: the gap between the upturned left foot and the body shows the pillow (it was a dark brown wedge at L* 37); the outline of the foot and leg follows the bunny. With v-bedding-2-r3 there is no ghost knee and no dark box. Info: a 1 px darker line along the foot's right edge and the leg's top edge at x3, which reads as contact shading; the shadow file is unchanged (the note's 'shadow dropped' changed 0 px), and nothing shows at x1-x2. Gate LIGHT 35 deg is indicative only, as before"
+    },
+    "d-bedding-r3": {
+     "verdict": "PASS",
+     "note": "x1-x2, without the pillow and bunny: the ruffle fragments are gone; the plain sheet runs to the back edge and the headboard shows above it; the duvet's turned-back corner (x ~770-800, y ~945-970) reads as a natural fold. With the pillow only: as qa3 or cleaner. With the bunny only: the bunny sits on the sheet in front of the headboard, natural. Gate EDGE x1 (1 row): the sheet's back edge against the headboard, a natural edge, accepted by eye. Info: a thin pale sliver along the back edge next to the headboard corner (x ~780-850, y ~935-940), x3 only",
+     "publish_as": "new file <product>-r3.png (the published d-bedding file is not overwritten)"
+    },
+    "v-bedding-2-r3": {
+     "verdict": "FAIL",
+     "severity": "medium",
+     "visible": "x2 clear, x1 faint",
+     "reason": "The R3 items are fixed: the painted bunny (legs, seat, knee), the dark box at x 945-958 and the pillow fragments are gone, and the striped sheet runs up to the back edge. On the left and in the middle the fill reads as the same sheet, a little softer than the cloth below, which is acceptable. New: the fill polygon ends at its lower right, on the duvet, in a rectangular seam (about x 972-1004, y 912-966). The changed-pixel map ends there in a box (rows 912-960 changed to x ~1004, row 966 only to x ~972). The 24 px blend into the clean duvet does not show: there is a flat, lighter block with a hard vertical edge at x ~972 and a hard bottom edge at y ~963, and the copied stripes meet the duvet's own stripes out of phase. Seen alone, with the pillow, and with the bunny (just right of its skirt and arm)",
+     "gate_sharp": "SHARP 1.30 judged by eye: not seen. The back edge reads soft at x1-x2, and the fill is, if anything, softer than the cloth around it. The flag alone would not fail the layer",
+     "fix": "Blend the fill's right and bottom boundary (x 960-1010, y 905-975) into the clean duvet over the stated 24 px, in both directions. Continue the duvet's own stripes into the fill there in phase (copy from the clean duvet along its stripe direction (-0.5, 0.87)), so that no box edge stays. New file again (-r4 in scratch, published as <product>-r3.png or the next free name). Re-check alone, with the pillow and with the bunny",
+     "fix_kind": "$0",
+     "owner": "render-agent"
+    }
+   },
+   "W0": {
+    "d-sconce": {
+     "verdict": "PASS",
+     "note": "x1-x2: inside the cable box (740-840 x 668-1167) the alpha is one component, at most 6 px wide (2741 px); the grey flecks, the dado-rail boxes, the light strip and the foot fragment are gone, and the plate's sun stripes and rail show round the cable; the cable runs as one dark line to the floor. The wall plate, arm and shade are untouched and still faithful. light.png is byte-identical to qa3, which is correct: the light comes from the shade, and the shade mask is unchanged. With d-curtains, v-curtains-2 and v-curtains-3 and the d-lamp light row: natural at x1. Gates: SHARP 0.70 is new (the thinner, feathered cable), but the cable reads crisp at x2, so it is accepted by eye; BLACK -2.0 and LAMP lit are as qa3 (G1.10 known). Info: a small grey stub under the wall plate at the cable top (x ~793-797, y 657-668), also in qa3, now cut flat at y 668; x6 only, under the EFF1.3 line"
+    }
+   }
+  },
+  "combinations": {
+   "rnd2": {
+    "K-girl": {
+     "options": 0,
+     "multi_combos": 1,
+     "bed_group_combos": 16,
+     "worst_px": 0,
+     "defaults_vs_plate": 0
+    },
+    "W0": {
+     "options": 0,
+     "multi_combos": 0,
+     "defaults_vs_plate": 0
+    }
+   },
+   "eye": "K-girl: all 16 bed-group states (2 beddings x pillow x bunny x cushion) read natural at x0.5-x1, except the v-bedding-2-r3 seam at x2 (above), which shows in all 8 v-bedding-2 states. W0: the three curtain states with d-sconce, d-lamp and the light rows read natural"
+  },
+  "publish_check": {
+   "result": "PASS",
+   "detail": "13 of 13 -r3 files of commit 7fa2121f (B1 v-curtain-2 and v-curtain-3 layers and shadows; K-girl d-pencup layer and shadow; W0 v-curtains-2 and v-curtains-3 layers and shadows; W0 d-lamp layer, shadow and light row) are sha256-identical to the matching <step>/qa3/ file, each from the step the manifest row names (scratch=qa3). The qa3 copies keep their pre-QA-round-3 mtimes (08:33-09:18, before my round-3 run at 09:31 and the QA commit e60c5294). The fb130 asset tree is clean against HEAD; repocheck132 K-girl and W0: 0 px outside the union"
+  },
+  "publishable_now": {
+   "HD_PUBLIC": 0,
+   "K-girl": [
+    "d-pillow (row)",
+    "d-toy (row)",
+    "d-bedding-r3 (new file; may replace the d-bedding row in the review manifest)"
+   ],
+   "W0": [
+    "d-sconce (row, with its light row)"
+   ],
+   "not": [
+    "K-girl v-bedding-2-r3 (FAIL, above)"
+   ]
+  },
+  "blocks_public": {
+   "K-girl bedding wheel": "keep blocks_public: true. Drop it only when v-bedding-2-r3 passes and both -r3 bedding files replace the published d-bedding and v-bedding-2 rows. d-bedding-r3, d-pillow and d-toy pass now, so that is the only blocker left. Until then, the published v-bedding-2 still shows the bunny's legs and fragments on a bed without those rows (R3-K1)"
+  },
+  "fix_list": [
+   {
+    "id": "R4-K1",
+    "frame": "K-girl",
+    "step": "v-bedding-2-r3",
+    "severity": "medium",
+    "fix": "blend the fill's lower right boundary into the duvet, stripes in phase (see the layer)",
+    "owner": "render-agent",
+    "cost": "$0"
+   }
+  ],
+  "backlog_low": "none new above the EFF1.3 line; the Info items above are for the record only",
+  "counts": {
+   "checked": 5,
+   "pass": 4,
+   "fail": 1,
+   "publish_files_checked": 13,
+   "publish_files_ok": 13
+  }
  }
 }
