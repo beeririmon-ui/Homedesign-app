@@ -18,6 +18,8 @@ ops, applied in order (the spec is the record; postfix.json per step):
   shadow_minus [[x0,y0,x1,y1], ...]                                      no shadow in the boxes
   shadow_cap v                                                           darkening capped at v outside the product
   core_contrast {gain, toward_L, neutral_ab}                             (G3) a black product: L* spread restored inside the core
+round 4 (SRC=qa3: start from the round-3 QA'd files): keep_bed_support {outside, seed, L_min, chroma_max, grow, mattress_polys, hull, feather, cover}, fill_alpha_holes {box, close, max_area, grow_rgb, radius, clone, tone_sigma, ellipse, grain_from}, smooth {box, k, sigma,
+  feather, grain}, mirror_piece {src_box, to, scale, clear_boxes}, bleed {n, sigma, erode}, restore_from {src, box, L_min, close}, restore_shaded {src, box, L_max, sigma, gain, min}, contact_shadow {ellipse, sigma, strength}, clone {box, from, feather, match, tone_sigma, match_k, keep_alpha}
 """
 import sys, os, json, cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -308,6 +310,214 @@ def run(c, sid, ops, src='qa1'):
             r['median_L_before'] = round(mL, 1)
             core2 = core & (w > 0.5)
             r['median_L_after'] = round(float(np.median(W.lab(np.clip(L[..., :3], 0, 255).astype(np.uint8))[core2, 0])), 1) if core2.any() else None
+        elif name == 'keep_bed_support':
+            # (round 4) the bedding alpha cut to the bed and duvet support: the duvet (outside the `outside` polygons, drawn
+            # along the drape edge) plus the plate's mattress footprint (its bright low-chroma slab grown from `seed`,
+            # convex hull, grown `grow` px), so the mattress never shows beside the drape; wainscot, plinth and floor go
+            P_ = W.canvas_of(c, c['plate'])
+            labP = W.lab(cv2.GaussianBlur(P_, (0, 0), 1.5))
+            m = ((labP[..., 0] > J.get('L_min', 55)) & (np.hypot(labP[..., 1], labP[..., 2]) < J.get('chroma_max', 6))).astype(np.uint8)
+            m = cv2.morphologyEx(m, cv2.MORPH_OPEN, k3(2))
+            nb, lbb, _, _ = cv2.connectedComponentsWithStats(m)
+            sx, sy = J['seed']
+            m = (lbb == lbb[sy, sx]).astype(np.uint8)
+            cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            hh = np.zeros_like(m)
+            if J.get('hull', True):
+                cv2.fillPoly(hh, [cv2.convexHull(np.vstack(cs))], 1)
+            else:   # the slab itself (holes filled): a hull bridges the concave corners onto the wainscot
+                hh = W.fill_holes(np.pad(m, 1))[1:-1, 1:-1].astype(np.uint8)
+            for pp in J.get('mattress_polys', []):   # the mattress side the threshold misses (in shade), drawn from the plate
+                cv2.fillPoly(hh, [np.array(pp, np.int32)], 1)
+            matt = cv2.dilate(hh, k3(J.get('grow', 4)))
+            if J.get('feather'):   # a wider blend where the edit's floor / wainscot meets the plate's (no seam)
+                matt = np.clip(cv2.GaussianBlur(matt.astype(np.float32), (0, 0), J['feather']) * 2.0, 0, 1)
+            out_ = np.zeros(A.shape, np.uint8)
+            for pp in J['outside']:
+                cv2.fillPoly(out_, [np.array(pp, np.int32)], 1)
+            for cv in J.get('cover', []):   # the mattress beside the drape covered with the plate's own wall / floor, taken
+                # `from` = [dx, dy] away along the plinth line, so the wainscot runs on to the drape (no ghost of the edit's)
+                x0_, y0_, x1_, y1_ = cv['box']
+                dx_, dy_ = cv['from']
+                reg = np.zeros(A.shape, np.float32)
+                reg[y0_:y1_, x0_:x1_] = ((matt[y0_:y1_, x0_:x1_] > 0) & (out_[y0_:y1_, x0_:x1_] > 0)).astype(np.float32)
+                reg = np.clip(cv2.GaussianBlur(reg, (0, 0), 1.0) * 1.5, 0, 1) * (out_ > 0)
+                srcP = np.roll(np.roll(P_.astype(np.float32), -dy_, 0), -dx_, 1)
+                L[..., :3] = L[..., :3] * (1 - reg[..., None]) + srcP * reg[..., None]
+                L[..., 3] = np.maximum(L[..., 3], reg * 255)
+                r.setdefault('cover_px', []).append(int((reg > 0.5).sum()))
+            keep = np.maximum(soft((out_ == 0).astype(np.uint8), 0.8), matt.astype(np.float32))
+            L[..., 3] = L[..., 3] * keep
+            r['mattress_px'] = int(hh.sum())
+            r['px'] = int(((a > 0) & (keep < 0.01)).sum())
+        elif name == 'clone':
+            # (round 4) a damaged patch of the product rebuilt from its own texture `from` = [dx, dy] away (RGB and alpha of
+            # the source), its low frequencies matched to the patch's surroundings, feathered (no box edge)
+            x0, y0, x1, y1 = J['box']
+            dx, dy = J['from']
+            fe = J.get('feather', 6)
+            B = np.zeros(A.shape, np.float32)
+            B[y0:y1, x0:x1] = 1
+            B = cv2.GaussianBlur(B, (0, 0), fe / 2.0)
+            src_ = np.roll(np.roll(L, -dy, 0), -dx, 1)
+            if J.get('match', True):
+                sg = J.get('tone_sigma', 12)
+                lp_dst = cv2.GaussianBlur(L[..., :3], (0, 0), sg)
+                lp_src = cv2.GaussianBlur(src_[..., :3], (0, 0), sg)
+                src_[..., :3] = src_[..., :3] + (lp_dst - lp_src) * J.get('match_k', 0.6)
+            keep_a = J.get('keep_alpha', True)
+            L[..., :3] = L[..., :3] * (1 - B[..., None]) + src_[..., :3] * B[..., None]
+            if not keep_a:
+                L[..., 3] = L[..., 3] * (1 - B) + src_[..., 3] * B
+            r['px'] = int((B > 0.5).sum())
+        elif name == 'bleed':
+            # (round 4) the RGB round the product's core (the edge band and the transparent pixels within n px) set to a
+            # normalised blur of the core's own RGB: a new outline then never pulls in the wall's colour (no light rim)
+            n_ = int(J.get('n', 8))
+            core = cv2.erode((a > 0.98).astype(np.uint8), k3(J.get('erode', 2)))
+            dist = cv2.distanceTransform(1 - core, cv2.DIST_L2, 5)
+            band = (core == 0) & (dist <= n_)
+            sg = J.get('sigma', 3)
+            cf = core.astype(np.float32)
+            nb_ = cv2.GaussianBlur(L[..., :3] * cf[..., None], (0, 0), sg) / np.maximum(cv2.GaussianBlur(cf, (0, 0), sg), 1e-3)[..., None]
+            for _ in range(3):   # reach further than one sigma
+                cf2 = np.maximum(cf, (cv2.GaussianBlur(cf, (0, 0), sg) > 0.05).astype(np.float32))
+                nb2 = cv2.GaussianBlur(nb_ * cf2[..., None], (0, 0), sg) / np.maximum(cv2.GaussianBlur(cf2, (0, 0), sg), 1e-3)[..., None]
+                nb_ = np.where(cf[..., None] > 0, nb_, nb2); cf = cf2
+            L[..., :3] = np.where(band[..., None], nb_, L[..., :3])
+            r['px'] = int(band.sum())
+        elif name == 'restore_from':
+            # (round 4) product pixels an earlier fix cut away, restored from an earlier version of this layer (`src`, e.g.
+            # qa1): inside the box, where that version is opaque and has the product's lightness (L* >= L_min), so a
+            # neighbour's grey bar or shadow is not brought back
+            Lq = cv2.imread(os.path.join(W.sdir(c, sid), J.get('src', 'qa1'), 'layer.png'), -1).astype(np.float32)
+            labq = W.lab(np.clip(Lq[..., :3], 0, 255).astype(np.uint8))
+            x0, y0, x1, y1 = J['box']
+            g = np.zeros(A.shape, np.uint8)
+            g[y0:y1, x0:x1] = ((Lq[y0:y1, x0:x1, 3] > 127) & (labq[y0:y1, x0:x1, 0] >= J.get('L_min', 70))).astype(np.uint8)
+            g = cv2.morphologyEx(g, cv2.MORPH_CLOSE, k3(J.get('close', 2)))
+            g = W.fill_holes(np.pad(g, 1))[1:-1, 1:-1] & (Lq[..., 3] > 0).astype(np.uint8)
+            new = (g > 0) & (L[..., 3] < 250)
+            L[..., :3] = np.where(new[..., None], Lq[..., :3], L[..., :3])
+            L[..., 3] = np.where(new, np.maximum(L[..., 3], Lq[..., 3]), L[..., 3])
+            a0 = np.maximum(a0, L[..., 3])
+            r['px'] = int(new.sum())
+        elif name == 'restore_shaded':
+            # (round 4) the rug under the bed: where an earlier version (`src`) had the rug and the plate is in the deep
+            # shadow under the bed frame (plate L* < L_max), the rug comes back with the plate's shading (its luma scaled
+            # to the plate's, smoothed), so the rug runs on under the bed in shadow instead of a black wedge
+            Lq = cv2.imread(os.path.join(W.sdir(c, sid), J.get('src', 'qa1'), 'layer.png'), -1).astype(np.float32)
+            P_ = W.canvas_of(c, c['plate']).astype(np.float32)
+            labP = W.lab(P_.astype(np.uint8))
+            x0, y0, x1, y1 = J['box']
+            g = np.zeros(A.shape, np.uint8)
+            g[y0:y1, x0:x1] = ((Lq[y0:y1, x0:x1, 3] > 0) & (labP[y0:y1, x0:x1, 0] < J.get('L_max', 30))).astype(np.uint8)
+            g = cv2.morphologyEx(g, cv2.MORPH_OPEN, k3(1))
+            Y = lambda im: 0.299 * im[..., 2] + 0.587 * im[..., 1] + 0.114 * im[..., 0] + 1.0
+            sg = J.get('sigma', 6)
+            ratio = cv2.GaussianBlur(Y(P_), (0, 0), sg) / cv2.GaussianBlur(Y(Lq[..., :3]), (0, 0), sg)
+            ratio = np.clip(ratio * J.get('gain', 1.0), J.get('min', 0.1), 1.0)
+            w = cv2.GaussianBlur(g.astype(np.float32), (0, 0), 1.2)
+            new_rgb = Lq[..., :3] * ratio[..., None]
+            cur = L[..., 3] / 255.0
+            na = np.maximum(cur, w * Lq[..., 3] / 255.0)
+            L[..., :3] = np.where((w > 0)[..., None] & (cur < 0.99)[..., None],
+                                  (L[..., :3] * cur[..., None] + new_rgb * (na - cur)[..., None]) / np.maximum(na, 1e-4)[..., None], L[..., :3])
+            L[..., 3] = na * 255
+            a0 = np.maximum(a0, L[..., 3])
+            r['px'] = int(g.sum())
+        elif name == 'contact_shadow':
+            # (round 4) a soft contact shadow under a standing product's base, in code: a filled ellipse (the footprint,
+            # shifted away from the window light), blurred, its darkening `strength`, outside the product only
+            cx_, cy_, rx_, ry_ = J['ellipse']
+            E = np.zeros(A.shape, np.float32)
+            cv2.ellipse(E, (int(cx_), int(cy_)), (int(rx_), int(ry_)), 0, 0, 360, 1.0, -1)
+            E = cv2.GaussianBlur(E, (0, 0), J.get('sigma', 6))
+            Dk = E * J.get('strength', 0.35) * (1 - a)
+            S = np.minimum(S, 255 * (1 - Dk))
+            r['peak'] = round(float(Dk.max()), 3)
+        elif name == 'fill_alpha_holes':
+            # (round 4) holes inside the product: enclosed holes and narrow slits (a morphological close of n px) inside the
+            # box made opaque, the RGB inpainted from the layer round them (grow_rgb px wider, so a dark outline goes too)
+            x0, y0, x1, y1 = J['box']
+            sub = A[y0:y1, x0:x1].astype(np.uint8)
+            f = W.fill_holes(np.pad(sub, 1))[1:-1, 1:-1] | cv2.morphologyEx(sub, cv2.MORPH_CLOSE, k3(J.get('close', 3)))
+            hole = np.zeros(A.shape, np.uint8)
+            hole[y0:y1, x0:x1] = ((f > 0) & (sub == 0)).astype(np.uint8)
+            if J.get('max_area'):
+                nb, lbb, stb, _ = cv2.connectedComponentsWithStats(hole)
+                hole = np.isin(lbb, [i for i in range(1, nb) if stb[i, cv2.CC_STAT_AREA] <= J['max_area']]).astype(np.uint8)
+            rgbm = cv2.dilate(hole, k3(J.get('grow_rgb', 1)))
+            if J.get('ellipse'):   # the whole blotch round the hole (its light rim and dark outline are opaque layer pixels)
+                cx_, cy_, rx_, ry_ = J['ellipse']
+                cv2.ellipse(rgbm, (cx_, cy_), (rx_, ry_), 0, 0, 360, 1, -1)
+            rgb = np.clip(L[..., :3], 0, 255).astype(np.uint8)
+            if J.get('clone'):   # tone from the drape round the hole (normalised blur), grain from the drape `clone` = [dx, dy] away
+                dx, dy = J['clone']
+                src_ = np.roll(np.roll(L[..., :3], dy, 0), dx, 1)
+                valid = ((rgbm == 0) & A).astype(np.float32)
+                sg = J.get('tone_sigma', 8)
+                lp = cv2.GaussianBlur(L[..., :3] * valid[..., None], (0, 0), sg) / np.maximum(cv2.GaussianBlur(valid, (0, 0), sg), 1e-3)[..., None]
+                hp = src_ - cv2.GaussianBlur(src_, (0, 0), 3)
+                fw = np.clip(cv2.GaussianBlur(cv2.dilate(rgbm, k3(2)).astype(np.float32), (0, 0), 2.0), 0, 1)[..., None]
+                L[..., :3] = L[..., :3] * (1 - fw) + (lp + hp) * fw
+            else:
+                inp_ = cv2.inpaint(rgb, rgbm, J.get('radius', 9), cv2.INPAINT_TELEA).astype(np.float32)
+                if J.get('grain_from'):   # the inpaint's flat patch given the grain of the drape at (x - dx, y - dy): `grain_from` = [dx, dy]
+                    gx, gy = J['grain_from']
+                    src_ = np.roll(np.roll(L[..., :3], gy, 0), gx, 1)
+                    inp_ = inp_ + (src_ - cv2.GaussianBlur(src_, (0, 0), 2.0))
+                L[..., :3] = np.where(rgbm[..., None] > 0, inp_, L[..., :3])
+            L[..., 3] = np.maximum(L[..., 3], hole * 255.0)
+            a0 = np.maximum(a0, L[..., 3])
+            r['px'] = int(hole.sum())
+        elif name == 'smooth':
+            # (round 4) a ragged blotch inside the product (a cream lobe, a speck): the box's RGB replaced by a median and
+            # Gaussian of itself, the fine grain (sigma 1.5 high-pass) kept, with a feathered edge (no box edge)
+            x0, y0, x1, y1 = J['box']
+            fe = J.get('feather', 8)
+            B = np.zeros(A.shape, np.float32)
+            B[y0 + fe:y1 - fe, x0 + fe:x1 - fe] = 1
+            B = cv2.GaussianBlur(B, (0, 0), fe / 2.0)
+            rgb = np.clip(L[..., :3], 0, 255).astype(np.uint8)
+            med = cv2.medianBlur(rgb, J.get('k', 15)).astype(np.float32)
+            med = cv2.GaussianBlur(med, (0, 0), J.get('sigma', 3))
+            fine = L[..., :3] - cv2.GaussianBlur(L[..., :3], (0, 0), 1.5)
+            L[..., :3] = L[..., :3] * (1 - B[..., None]) + (med + fine * J.get('grain', 1.0)) * B[..., None]
+            r['px'] = int((B > 0.5).sum())
+        elif name == 'mirror_piece':
+            # (round 4) one piece of the layer (an alpha component inside src_box) mirrored left-right and placed with its
+            # bbox centre at `to`, scaled by `scale`; the old pieces in clear_boxes are removed first (alpha and shadow)
+            for bx0, by0, bx1, by1 in J.get('clear_boxes', []):
+                L[by0:by1, bx0:bx1, 3] = 0
+                S[by0:by1, bx0:bx1] = 255
+            x0, y0, x1, y1 = J['src_box']
+            P = np.zeros_like(L)
+            P[y0:y1, x0:x1] = L[y0:y1, x0:x1]
+            Ps = np.full(S.shape, 255.0, np.float32)
+            Ps[y0:y1, x0:x1] = S[y0:y1, x0:x1]
+            ys, xs = np.nonzero(P[..., 3] > 0)
+            cx, cy = (xs.min() + xs.max()) / 2.0, (ys.min() + ys.max()) / 2.0
+            s_ = J.get('scale', 1.0)
+            tx, ty = J['to']
+            M = np.float32([[-s_, 0, tx + s_ * cx], [0, s_, ty - s_ * cy]])
+            Hh, Ww = A.shape
+            pa = P[..., 3:4] / 255.0
+            pm = np.dstack([P[..., :3] * pa, pa])
+            wp = cv2.warpAffine(pm, M, (Ww, Hh), flags=cv2.INTER_AREA if s_ < 1 else cv2.INTER_LINEAR, borderValue=0)
+            wa = np.clip(wp[..., 3], 0, 1)
+            rgbw = wp[..., :3] / np.maximum(wa, 1e-4)[..., None]
+            na = wa + (L[..., 3] / 255.0) * (1 - wa)
+            L[..., :3] = np.where(na[..., None] > 1e-4, (rgbw * wa[..., None] + L[..., :3] * ((L[..., 3] / 255.0) * (1 - wa))[..., None]) / np.maximum(na, 1e-4)[..., None], L[..., :3])
+            L[..., 3] = na * 255
+            # the shadow mirrored too would fall toward the window: keep the source piece's shadow offset (not mirrored)
+            Dk = (255 - Ps) / 255.0
+            Ms = np.float32([[s_, 0, tx - s_ * cx], [0, s_, ty - s_ * cy]])
+            Dw = cv2.warpAffine(Dk.astype(np.float32), Ms, (Ww, Hh), borderValue=0)
+            S = np.minimum(S, 255 * (1 - Dw))
+            a0 = np.maximum(a0, L[..., 3])
+            r['from_centre'] = [round(float(cx), 1), round(float(cy), 1)]
+            r['px'] = int((wa > 0).sum())
         else:
             raise SystemExit('unknown op ' + name)
         rec['ops'].append(r)
@@ -333,4 +543,4 @@ if __name__ == '__main__':
     for sid, ops in S.items():
         if only and sid not in only:
             continue
-        run(c, sid, ops)
+        run(c, sid, ops, src=os.environ.get('SRC', 'qa1'))

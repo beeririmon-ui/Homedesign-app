@@ -9493,5 +9493,283 @@
    "cap": 77.0,
    "left": 3.541
   }
+ },
+ "round4": {
+  "date": "2026-12-20",
+  "status": "A published (HD_PUBLIC=0); B code fixes in scratch, not published, waiting for re-QA (EFF1.2: only these layers)",
+  "publish": {
+   "tool": "scripts/render/fb128_r4/publish4.py",
+   "repocheck": "scripts/render/fb128_r4/repocheck4.py (RND2 from the repo files only, light rows included; every file sha256-identical to the scratch file QA saw)",
+   "repocheck_result": {
+    "MB0": "3 combos, 0 px outside the union",
+    "MB1": "36 combos (curtains x pillowcases x throw x bedding), 0 px",
+    "H0": "4 combos (bench-throw x wall-hooks), 0 px"
+   },
+   "MB1": {
+    "manifest": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB1.json (extended)",
+    "bedding": [
+     "d-bedding (published default row, unchanged)",
+     "v-bedding-3"
+    ],
+    "throw": [
+     "d-throw",
+     "v-throw-2",
+     "v-throw-5: round-3 files at <product>-r3.png (the round-1 files stay in the repo for rollback, out of the manifest)"
+    ],
+    "nightstand-vase": [
+     "d-vase: the fixed file at vase-cj-white-plum-hand-thrown-r3.png"
+    ],
+    "bedside-sconces": [
+     "d-bedwall-r default row only + light row light/MB1/bedside-sconces/bedside-sconces-cj-linen-half-drum-black-trim.png (screen x (1 - every alpha))"
+    ]
+   },
+   "H0": {
+    "manifest": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-H0.json (new; plate hall-prep/plate-nordic-hall-H0-e1.jpg)",
+    "bench-cushion": [
+     "d-bench-cushion-r (default only)"
+    ],
+    "bench-throw": [
+     "d-bench-throw",
+     "v-bench-throw-3 (half wheel)"
+    ],
+    "wall-hooks": [
+     "d-hooks2",
+     "v-hooks-3 (half wheel)"
+    ]
+   },
+   "kept_out": [
+    "MB1 d-rug",
+    "MB1 d-trinket-r (HOLD R3-4)",
+    "MB1 d-candles",
+    "MB1 d-right",
+    "MB1 v-bedding-4",
+    "v-sconces-2, v-smalls, v-candles-2",
+    "H0 key-tray, basket, storage wheels"
+   ],
+   "assets_manifest": "rows added for every new file and both manifests; the 8 replaced MB1 throw/vase rows marked superseded (kept for rollback); MB1-d-vase prompt record written (it shares the d-bedwall edit)",
+   "frontend": "wheel_manifest rows: MB1 manifest-wheels-fb128-MB1.json (now with a top-level `light` row list), H0 manifest-wheels-fb128-H0.json"
+  },
+  "fixes": {
+   "tools": [
+    "scripts/render/fb128_r3/postfix.py: new ops keep_bed_support, fill_alpha_holes, smooth, mirror_piece, clone, bleed, restore_from, restore_shaded, contact_shadow; SRC=qa3 starts from the round-3 QA-checked files",
+    "scripts/render/fb128_r4/spec{MB0,MB1,H0}.json (the record)",
+    "fb128_r3/settle.py after the fixes"
+   ],
+   "start": "every fix starts from <step>/qa3/ (the round-3 files QA saw), so it re-runs",
+   "what": {
+    "MB0": {
+     "d-bedding": "alpha cut to the bed support: the duvet (outside a drape-edge polyline on each side) plus the plate mattress slab (L*>55 low-chroma, grown 8, feather 3, its shaded right side drawn); wainscot, plinth and floor boxes gone; where the mattress shows beside the left drape it is covered with the plate wainscot taken along the plinth line; cream lobe smoothed (median 45, grain 0.35), dark speck inpainted; settle",
+     "v-bedding-3": "the same bed-support cut (grey stepped box on the right wainscot gone); the alpha hole (white blob) filled by inpaint + drape grain; the slit along the drape edge (white strip) closed; settle",
+     "v-bedding-4": "as v-bedding-3; settle",
+     "v-throw-2": "top fold cut to a smooth line (no rectangular notch, no dark sliver at 1770-1800); settle",
+     "d-pillowcases": "grey box right of the pillow removed (outside the pillow end); the blurred inpaint box in the right pillow rebuilt from the pillow 95 px right (tone-matched); settle",
+     "d-cushions": "(not on the list, found in the notch) the dark staircase beside the cushion is the CUSHION SHADOW, not the pillowcase layer: shadow removed in 1496-1545 x 895-948; the dark blob at its lower corner dropped",
+     "d-bedwall-r": "left sconce replaced by the right one mirrored about its centre, hung at the clay centre (706, 541), its contact shadow kept to the right; light row unchanged; settle",
+     "v-jar-r": "outline from our still (style 4) profile: rim 0.35 H, round shoulders, max 0.51 H at 0.2-0.25 H, taper to 0.33 H at the base, on the qa1 rim/base (818-984, cx 640); the core colour bled into the new edge (no wall rim); true black kept (G3, BLACK -15.0 is the recorded exception)",
+     "d-magazine": "(not on the list) a stray 329 px piece of this layer sat on the bed (2240-2320 x 1240-1330) and made the white blob over every bedding: removed"
+    },
+    "MB1": {
+     "d-candles": "left holder restored from qa1 (cream pixels only, L*>=72, so the grey bar stays out): ring 28 px like the right holder; settle",
+     "d-rug": "the rug brought back under the bed foot from qa1 in the plate shadow (luma scaled to the plate x2.4, floor 0.3, sigma 8): no black wedge, the rug texture runs under the bed"
+    },
+    "H0": {
+     "d-storage": "contact shadow in code (two ellipses under the base: tight 0.24 sigma 4, wide 0.20 sigma 10; shadow min 197 at the base line) instead of the box shadow; the grey wedge at the bottom-right corner cut to a round corner; edge rim defringed; the dark base strip dropped; settle",
+     "v-key-tray-2": "outline polygon (block with the right chamfer), the bottom band rebuilt from the face 8 px above (no dark residue), the dark wedge at the top-right corner inpainted, core colour bled to the edge; settle with the edge fix"
+    }
+   },
+   "gates": {
+    "MB0": {
+     "d-bedding": {
+      "rnd2": 0,
+      "score": 3.0,
+      "fails": [
+       "EDGE x4"
+      ],
+      "sharp": 1.132,
+      "grain": 1.048,
+      "pix": "no copy"
+     },
+     "v-bedding-3": {
+      "rnd2": 0,
+      "score": 3.0,
+      "fails": [
+       "EDGE x3"
+      ],
+      "sharp": 0.947,
+      "grain": 0.966,
+      "pix": "no copy"
+     },
+     "v-bedding-4": {
+      "rnd2": 0,
+      "score": 2.0,
+      "fails": [
+       "EDGE x2"
+      ],
+      "sharp": 0.901,
+      "grain": 1.005,
+      "pix": "no copy"
+     },
+     "v-throw-2": {
+      "rnd2": 0,
+      "score": 3.0,
+      "fails": [
+       "EDGE x3"
+      ],
+      "sharp": 0.936,
+      "grain": 0.986,
+      "pix": "no copy"
+     },
+     "d-pillowcases": {
+      "rnd2": 0,
+      "score": 0.0,
+      "fails": [],
+      "sharp": 0.964,
+      "grain": 0.977,
+      "pix": "no copy"
+     },
+     "d-cushions": {
+      "rnd2": 0,
+      "score": 0.0,
+      "fails": [],
+      "sharp": 1.102,
+      "grain": 1.074,
+      "pix": "no copy"
+     },
+     "d-bedwall-r": {
+      "rnd2": 0,
+      "score": 3.0,
+      "fails": [
+       "EDGE x1",
+       "LAMP NOT lit"
+      ],
+      "sharp": 1.141,
+      "grain": 1.061,
+      "pix": "no copy"
+     },
+     "v-jar-r": {
+      "rnd2": 0,
+      "score": 3.2,
+      "fails": [
+       "LIGHT 35 deg (indicative)",
+       "BLACK -15.0"
+      ],
+      "sharp": 0.963,
+      "grain": 1.14,
+      "pix": "no copy"
+     },
+     "d-magazine": {
+      "rnd2": 0,
+      "score": 2.35,
+      "fails": [
+       "SHARP 1.21 (sharper than the plate)",
+       "LIGHT 85 deg (indicative)",
+       "CONTACT -43.6 L* (indicative)"
+      ],
+      "sharp": 1.207,
+      "grain": 0.955,
+      "pix": "no copy"
+     }
+    },
+    "MB1": {
+     "d-candles": {
+      "rnd2": 0,
+      "score": 0.47,
+      "fails": [
+       "CONTACT 0.5 L* (indicative)"
+      ],
+      "sharp": 0.966,
+      "grain": 1.127,
+      "pix": "no copy"
+     },
+     "d-rug": {
+      "rnd2": 0,
+      "score": 0.0,
+      "fails": [],
+      "sharp": 1.008,
+      "grain": 0.937,
+      "pix": null
+     }
+    },
+    "H0": {
+     "d-storage": {
+      "rnd2": 0,
+      "score": 0.42,
+      "fails": [
+       "SHARP 0.86 (softer)",
+       "LIGHT 43 deg (indicative)"
+      ],
+      "sharp": 0.862,
+      "grain": 0.923,
+      "pix": "no copy"
+     },
+     "v-key-tray-2": {
+      "rnd2": 0,
+      "score": 1.44,
+      "fails": [
+       "LIGHT 47 deg (indicative)",
+       "CONTACT -20.5 L* (indicative)"
+      ],
+      "sharp": 1.022,
+      "grain": 0.879,
+      "pix": "no copy"
+     }
+    }
+   },
+   "combos": {
+    "MB0": "18, all 0 outside the union",
+    "MB1": "18, all 0",
+    "H0": "2, all 0"
+   },
+   "gate_notes": [
+    "EDGE rows on the bedding layers (d-bedding x4, v-bedding-3 x3, v-bedding-4 x2) and v-throw-2 x3 are the real object edges now that the alpha stops at the drape / fold (before it ran on over the wall, where the layer equalled the plate); for the eye",
+    "MB0 d-bedwall-r: LAMP NOT lit after the mirror (both sconces read lit to the eye, warm inner glow); EDGE x1",
+    "H0 d-storage SHARP 0.86 (settle tops out at its own 1.0; marginal)",
+    "MB0 v-jar-r BLACK -15.0: the G3 exception"
+   ],
+   "sheets": [
+    "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-MB0-r4.jpg",
+    "sheet-nordic-MB1-r4.jpg",
+    "sheet-nordic-H0-r4.jpg (per changed layer: before x1, before x2, after x1, after x2)"
+   ]
+  },
+  "awaits_reQA": {
+   "MB0": [
+    "d-bedding",
+    "v-bedding-3",
+    "v-bedding-4",
+    "v-throw-2",
+    "d-pillowcases",
+    "d-cushions",
+    "d-bedwall-r",
+    "v-jar-r",
+    "d-magazine (stray piece only)"
+   ],
+   "MB1": [
+    "d-candles",
+    "d-rug"
+   ],
+   "H0": [
+    "d-storage",
+    "v-key-tray-2"
+   ]
+  },
+  "not_done": [
+   "MB0 d-vase size h 0.93 and outline (on the fix list, not in this round's brief)",
+   "MB0 d-right / d-magazine shade step, legs, sun-patch rectangle, basket smear",
+   "MB0 d-candles fringe",
+   "MB1 d-right shade form",
+   "MB1 v-bedding-4 strips and colour, v-throw-2 lobe over it",
+   "H0 d-basket size (retake)",
+   "MB0 bedding foot hem raggedness at x2 and cushion edge fringe (cheap ones not taken)",
+   "retakes: v-sconces-2, the raw-rim dish (MB0 v-trinket-3, MB1 v-smalls), MB0 pillowcases width",
+   "R3-4 Sand tray tone (master-designer)"
+  ],
+  "spend": {
+   "this_round_usd": 0.0,
+   "calls": 0,
+   "total": 73.459,
+   "cap": 77.0,
+   "left": 3.541
+  }
  }
 }
