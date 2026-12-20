@@ -11167,5 +11167,170 @@
       ]
     },
     "status": "A published (HD_PUBLIC=0, commit ee8b7e3d); B four $0 code fixes + the still -v2 in scratch / repo, await re-QA, none published"
+  },
+  "round11": {
+    "date": "2026-12-20",
+    "brief": "FB128 nordic wheels round 11 (manager): A publish the round-10 publishable list at -r10 paths, HD_PUBLIC=0; B R10-1 still re-cut ($0) for re-QA",
+    "publish": {
+      "tool": "scripts/render/fb128_r11/publish11.py (checks: round10 verdicts PASS, round7 for the options; r10 scratch sha256 = round10.code_fixes_B; r10 mtimes before the round-10 QA commit cfe3a7ec; step files = qa8 (d-right, d-magazine) / qa9 (trinkets) before the twin swap; MB0 d-right light r10 = qa9 = qa8 = step; option files older than the round-7 QA commit 2260628d; z by the cut-order rule; new paths, ids, rows and wheels only)",
+      "repocheck_before": "scripts/render/fb128_r4/repocheck4.py MB0 MB1 before A: MB0 8 rows, 108 combos, MB1 10 rows, 36 combos, all 0 px outside the union; all identical to scratch",
+      "repocheck_after": "scripts/render/fb128_r4/repocheck4.py after A (light rows on, one process per frame): MB0 11 rows, 2 lights, wheels curtains/throw/bedding/pillowcases/nightstand-vase/trinket-dish, 216 combos, 0 px outside the union; MB1 11 rows, 2 lights, wheels curtains/pillowcases/throw/bedding/trinket-dish, 72 combos, 0 px; every published file sha256-identical to scratch (the r10 files = round10.code_fixes_B)",
+      "MB0": {
+        "floor-lamp + magazine-holder": "d-right r10 (z 100, with its light row z 910, light.png unchanged = qa9 = qa8) and d-magazine r10 (z 110) published together as default rows (no wheel). There were no -r9 rows of either slot in this manifest or in assets/manifest.json, so nothing was superseded",
+        "trinket-dish": "the whole wheel: d-trinket-r r10 (default row, z 80) + v-trinket-3r (round-7 PASS, unchanged since)"
+      },
+      "MB1": {
+        "trinket-dish": "the whole wheel: d-trinket-r r10 (default row, z 90) + v-smalls-r (round-7 PASS, unchanged since)"
+      },
+      "trinket_colour": "rows and wheel sets carry sku CJYD314160101AZ (Sand #D6C3A3, ruling 6). The card data/products/master/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.json still marks the black SKU in_room: true. data/ was not edited (out of scope); the card owner needs to flip it before HD_PUBLIC=1",
+      "thumbnail": "the d-trinket-r wheel set keeps studio = the current still R-nordic-master-studio-still-trinket-dish-2.webp (warmer than Sand): -v2 failed (R10-1) and -v3 waits for re-QA. Switch before HD_PUBLIC=1",
+      "manifests": [
+        "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB0.json (block wheels_fb128_r11)",
+        "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB1.json (block wheels_fb128_r11)"
+      ],
+      "new_files": {
+        "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png": "5efc1c6581d06a5d04953288d2675e3b9419fbc952f6a8833812112d63b2df14",
+        "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png": "b0c3c51a3ca6453571e5a0ff5e83b1cc10432312b7ca2c8f579dddbf43730ce5",
+        "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5-r10.png": "18d8e3f97bc6109175e5815922077af0b85c973cfeafcdf6b4c9e850aac15bb8",
+        "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png": "ac4016ed641df357eff10374e6adf293e35937632323b1f8bcd5bf7c795175eb",
+        "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5-r10.png": "d5ba4eb2fceca6c4d4d6d6573bfb16657cb12be47ea635931c3e63d453d8faad",
+        "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png": "5185a2fc04698148b114cecaefb92c0d7739542a46d76b0c785775c2c7bc63da",
+        "assets/renders/master/nordic/fb128-2026-12-19/light/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png": "ff37f9d10d7a4bfa217329448354f6e91c43a3125eb6a9682224c6cfd2a2bab5",
+        "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png": "fc13fd729118b73614ffc5726870e555fc93b3ffcddc182d4e1c9eafdbe86aaf",
+        "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png": "6cb750935b86a936d5e248b1f723c38d58f679d2d900238438f14def0dd47170",
+        "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5-r10.png": "dfd965a141ef89e6f0688d6c2208a5531dae7192bd9fda320af0695d3e5198f7",
+        "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png": "b7fc4cadb233147c52d6c01c64de1550b5c34926a99fb1e72bbc4e34450299ce",
+        "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5-r10.png": "1a3bc498128a3fb77139f922c0baa9b64083cf4b1c76dc63fc6f0287f30092e9",
+        "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png": "d7b25d5c16c3e8dab9c94b265b902e9ba14bfd62aa31edbc590a3cca3bb3522f"
+      },
+      "assets_manifest": "13 new rows (-r10, incl. the MB0 floor-lamp light); the two manifest-wheels rows updated; nothing superseded",
+      "scratch_twin": "the step dirs of MB0 d-right, d-magazine, d-trinket-r and MB1 d-trinket-r now hold the r10 files (new inodes); qa8/ and qa9/ keep the earlier files",
+      "HD_PUBLIC": 0
+    },
+    "still_fix_B": {
+      "finding": "R10-1",
+      "tool": "scripts/render/fb128_r11/still11.py",
+      "file": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2-v3.webp",
+      "sha256": "504960688d7eee1c6e98f42e7a613ad792421915b7c582f50277d69feeb17a36",
+      "untouched": {
+        "original": "4a8e5103b87dd23f6dc49c0877cfff482086cc257fce1e8d814d768236fa8e48",
+        "v2": "d6ab530210682e1f4dadeab0230f9c61008a8c75c1646069e43522990cd28062",
+        "both_unchanged": {
+          "src": true,
+          "v2": true
+        }
+      },
+      "matte": "the still has no alpha or matte on disk (RGB webp; the fb101 raw PNG is RGB too), so the silhouette is cut from its own edge: seed = the round-10 mask eroded 9 px, background = outside it dilated 2 px, OpenCV watershed on the still (blur sigma 0.6). The boundary lands on the biggest step of the outline (dark rim to cast shadow on the right wall, base to contact line underneath). Then a 1-px inward feather. Nothing outside the silhouette is written",
+      "mask": {
+        "v2_px": 46489,
+        "seed_px": 39223,
+        "silhouette_px": 44745,
+        "v2_minus_v3_px": 1786,
+        "v3_minus_v2_px": 42,
+        "how": "seed = the round-10 mask eroded 9 px; background = outside it dilated 2 px; watershed (OpenCV) on the still (blur sigma 0.6); holes filled, opened 1 px; inward feather 1 px (0 at the edge, 1 from 1.5 px inside)"
+      },
+      "colour": {
+        "before": {
+          "main_lab": [
+            63.43,
+            5.7,
+            25.59
+          ],
+          "card_lab": [
+            79.5,
+            1.7,
+            18.47
+          ],
+          "de00_with_frame_L_shift": 4.86,
+          "de00_ab_only": 4.86,
+          "de00_raw": 13.15,
+          "de00_exposure_matched": 6.42,
+          "C": 26.22,
+          "h": 77.4
+        },
+        "after_webp": {
+          "main_lab": [
+            71.33,
+            2.05,
+            17.48
+          ],
+          "card_lab": [
+            79.5,
+            1.7,
+            18.47
+          ],
+          "de00_with_frame_L_shift": 0.72,
+          "de00_ab_only": 0.72,
+          "de00_raw": 5.98,
+          "de00_exposure_matched": 0.63,
+          "C": 17.6,
+          "h": 83.3
+        },
+        "qa_core_after": {
+          "lab": [
+            66.17,
+            2.22,
+            16.92
+          ],
+          "de00_L_shift": 1.12
+        },
+        "chroma_ratio": 0.6717
+      },
+      "changed": {
+        "px": 44745,
+        "outside_silhouette_px": 0,
+        "bbox": [
+          75,
+          150,
+          405,
+          333
+        ],
+        "v2_strip_px": 2800,
+        "v2_strip_identical_to_original": true,
+        "ring_1_40_max_dRGB": 0
+      },
+      "edge_step_L": {
+        "right_wall": {
+          "orig": -20.78,
+          "v2": -18.48,
+          "v3": -14.3,
+          "outside_ring_dL_v3": 0.0,
+          "outside_ring_dL_v2": 5.57
+        },
+        "base": {
+          "orig": 12.3,
+          "v2": 15.42,
+          "v3": 18.83,
+          "outside_ring_dL_v3": 0.0,
+          "outside_ring_dL_v2": 4.76
+        }
+      },
+      "backdrop": {
+        "before": [
+          92.22,
+          0.86,
+          7.38
+        ],
+        "after": [
+          92.22,
+          0.86,
+          7.38
+        ]
+      },
+      "fringe": "none. 0 px changed outside the silhouette; max dRGB 0 in the ring 1-40 px outside; the 2800-px strip -v2 lifted outside the new silhouette is byte-identical to the original; outside-ring dL* 0.00 on the right wall and under the base (-v2: +5.6 / +4.8). R10-1 rows/columns: right wall y 220 the dark rim recoloured up to x 403, the shadow from x 404 = original; y 240 dish to x 394, x 395 (mixed) and the 60.4 shadow = original; base x 150 dish to y 326, the contact line (44 / 33.6) and the cast shadow below = original. By eye at x1, x2 and x4 (nearest): no pale outline on the right, no light line under the base; the shadow reads attached",
+      "eye": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/r11-still/eye0-3.png (original | -v2 | -v3 | -v3 + outline)",
+      "record": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/r11-still/still11.json",
+      "index": "not in any still index, manifest or assets/manifest.json row; waits for re-QA"
+    },
+    "spend": {
+      "this_round_usd": 0.0,
+      "calls": 0,
+      "total": 76.8623,
+      "hard_stop": 78.5
+    },
+    "awaits_reQA": [
+      "still assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2-v3.webp (R10-1)"
+    ],
+    "not_done": []
   }
 }

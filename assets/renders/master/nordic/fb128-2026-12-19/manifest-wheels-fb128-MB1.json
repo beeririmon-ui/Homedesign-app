@@ -105,6 +105,30 @@
    "blend": "layer: straight alpha over; shadow: multiply, under the layer"
   },
   {
+   "slot": "trinket-dish",
+   "product": "trinket-dish-cj-organic-ceramic-tray-black",
+   "step": "d-trinket-r",
+   "z": 90,
+   "shadow_z": 89,
+   "layer": "layers/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
+   "shadow": "shadows/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/master/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "note": "score 0.19 (= before), sharp 0.97, grain 1.10",
+    "pixcheck": "no copy / no copy (x1 / x3)",
+    "source": "status/fb128-nordic-wheels.json round10.code_fixes_B (pt10.py, pix10.py)"
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round10.layers.MB1.d-trinket-r/r10: PASS (ruling 6; R3-4 hold closed)",
+   "source": "scratch d-trinket-r/r10 (scripts/render/fb128_r10/post10.py), sha256 = round10.code_fixes_B",
+   "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-trinket-r.json",
+   "sku": "CJYD314160101AZ",
+   "colour_note": "colour: the Sand SKU CJYD314160101AZ (#D6C3A3), recoloured in code per ruling 6 (status/fb128-nordic-wheels.json round10.code_fixes_B trinket_dE); the card's in_room flag still names the black SKU (data/ is not edited by the render agent: the manager / sourcing-agent updates the card)"
+  },
+  {
    "slot": "candle-holders",
    "product": "candle-holders-cj-travertine-pedestal",
    "step": "d-candles",
@@ -652,6 +676,77 @@
       "verdict": "PASS",
       "note": "the G1 seams at the throw end are gone with all three throws at x1 and x2"
      },
+     "light": null,
+     "default": false
+    }
+   }
+  },
+  "trinket-dish": {
+   "slot": "trinket-dish",
+   "z": 90,
+   "shadow_z": 89,
+   "default": "trinket-dish-cj-organic-ceramic-tray-black",
+   "order": [
+    "trinket-dish-cj-organic-ceramic-tray-black",
+    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5"
+   ],
+   "sets": {
+    "trinket-dish-cj-organic-ceramic-tray-black": {
+     "step": "d-trinket-r",
+     "slot": "trinket-dish",
+     "product": "trinket-dish-cj-organic-ceramic-tray-black",
+     "sku": "CJYD314160101AZ",
+     "card": "data/products/master/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.json",
+     "layer": "layers/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
+     "shadow": "shadows/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2.webp",
+     "studio_note": "thumbnail: the current still (trinket-dish-2) until a fixed still passes QA (R10-1; -v3 awaits re-QA). The current still is warmer than the sold Sand SKU, so the switch must be done before HD_PUBLIC=1",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-trinket-r.json",
+     "source": "the frame's default row of this manifest (d-trinket-r r10, ruling 6 recolour)",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "note": "score 0.19 (= before), sharp 0.97, grain 1.10",
+      "pixcheck": "no copy / no copy (x1 / x3)",
+      "source": "status/fb128-nordic-wheels.json round10.code_fixes_B (pt10.py, pix10.py)"
+     },
+     "colour_note": "colour: the Sand SKU CJYD314160101AZ (#D6C3A3), recoloured in code per ruling 6 (status/fb128-nordic-wheels.json round10.code_fixes_B trinket_dE); the card's in_room flag still names the black SKU (data/ is not edited by the render agent: the manager / sourcing-agent updates the card)",
+     "qa": {
+      "verdict": "PASS (ruling 6; R3-4 hold closed)",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round10.layers.MB1.d-trinket-r/r10: PASS (ruling 6; R3-4 hold closed)"
+     },
+     "light": null,
+     "default": true
+    },
+    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5": {
+     "step": "v-smalls-r",
+     "slot": "trinket-dish",
+     "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+     "card": "data/products/master/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.json",
+     "layer": "layers/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5-r10.png",
+     "shadow": "shadows/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5-r10.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-3.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-smalls-r.json",
+     "source": "nano-banana-2 2K crop edit (retake, ref: our still trinket-dish-3), registered, cut and finished in code (status/fb128-nordic-wheels.json round7.retakes)",
+     "rnd2": {
+      "changed_outside": 0,
+      "note": "round7 gates; with d-trinket-r r10: QA round10 and repocheck4 here"
+     },
+     "pasted": {
+      "rnd2": 0,
+      "score": 0.58,
+      "fails": [
+       "LIGHT 54 deg (indicative)"
+      ],
+      "sharp": 1.024,
+      "pix": "no copy/no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round7.layers.MB1.v-smalls-r: The same dish as MB0 v-trinket-3r: core L 74.5 a 3 b 18 (MB0 73.1 / 2 / 18; the MB0-MB1 difference is smaller than the defaults' L 46.7 / 57.3). Size 37 px at a"
+     },
+     "scratch_check": "v-smalls-r: layer.png and shadow.png older than the round-7 QA commit 2260628d (04:23:05 UTC), unchanged since",
      "light": null,
      "default": false
     }
@@ -1319,6 +1414,101 @@
   ],
   "notes": [
    "floor-lamp: a default row with its light row (no wheel)"
+  ]
+ },
+ "trinket-dish": {
+  "wheel": {
+   "slot": "trinket-dish",
+   "z": 90,
+   "shadow_z": 89,
+   "default": "trinket-dish-cj-organic-ceramic-tray-black",
+   "order": [
+    "trinket-dish-cj-organic-ceramic-tray-black",
+    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5"
+   ],
+   "sets": {
+    "trinket-dish-cj-organic-ceramic-tray-black": {
+     "step": "d-trinket-r",
+     "slot": "trinket-dish",
+     "product": "trinket-dish-cj-organic-ceramic-tray-black",
+     "sku": "CJYD314160101AZ",
+     "card": "data/products/master/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.json",
+     "layer": "layers/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
+     "shadow": "shadows/MB1/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2.webp",
+     "studio_note": "thumbnail: the current still (trinket-dish-2) until a fixed still passes QA (R10-1; -v3 awaits re-QA). The current still is warmer than the sold Sand SKU, so the switch must be done before HD_PUBLIC=1",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-trinket-r.json",
+     "source": "the frame's default row of this manifest (d-trinket-r r10, ruling 6 recolour)",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "note": "score 0.19 (= before), sharp 0.97, grain 1.10",
+      "pixcheck": "no copy / no copy (x1 / x3)",
+      "source": "status/fb128-nordic-wheels.json round10.code_fixes_B (pt10.py, pix10.py)"
+     },
+     "colour_note": "colour: the Sand SKU CJYD314160101AZ (#D6C3A3), recoloured in code per ruling 6 (status/fb128-nordic-wheels.json round10.code_fixes_B trinket_dE); the card's in_room flag still names the black SKU (data/ is not edited by the render agent: the manager / sourcing-agent updates the card)",
+     "qa": {
+      "verdict": "PASS (ruling 6; R3-4 hold closed)",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round10.layers.MB1.d-trinket-r/r10: PASS (ruling 6; R3-4 hold closed)"
+     },
+     "light": null,
+     "default": true
+    },
+    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5": {
+     "step": "v-smalls-r",
+     "slot": "trinket-dish",
+     "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+     "card": "data/products/master/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.json",
+     "layer": "layers/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5-r10.png",
+     "shadow": "shadows/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5-r10.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-3.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-smalls-r.json",
+     "source": "nano-banana-2 2K crop edit (retake, ref: our still trinket-dish-3), registered, cut and finished in code (status/fb128-nordic-wheels.json round7.retakes)",
+     "rnd2": {
+      "changed_outside": 0,
+      "note": "round7 gates; with d-trinket-r r10: QA round10 and repocheck4 here"
+     },
+     "pasted": {
+      "rnd2": 0,
+      "score": 0.58,
+      "fails": [
+       "LIGHT 54 deg (indicative)"
+      ],
+      "sharp": 1.024,
+      "pix": "no copy/no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round7.layers.MB1.v-smalls-r: The same dish as MB0 v-trinket-3r: core L 74.5 a 3 b 18 (MB0 73.1 / 2 / 18; the MB0-MB1 difference is smaller than the defaults' L 46.7 / 57.3). Size 37 px at a"
+     },
+     "scratch_check": "v-smalls-r: layer.png and shadow.png older than the round-7 QA commit 2260628d (04:23:05 UTC), unchanged since",
+     "light": null,
+     "default": false
+    }
+   }
+  }
+ },
+ "wheels_fb128_r11": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json round11",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round10.publishable_now",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round10); HD_PUBLIC=0 only (rule 7)",
+  "previous": "git history of this file",
+  "tool": "scripts/render/fb128_r11/publish11.py",
+  "repocheck": "scripts/render/fb128_r4/repocheck4.py",
+  "new_files_suffix": "-r10",
+  "added": {
+   "trinket-dish": "d-trinket-r (default row) + v-smalls-r (wheel, whole)"
+  },
+  "replaced": {},
+  "superseded": "none: no -r9 row of these slots was ever published (checked in this manifest and in assets/manifest.json)",
+  "kept_out": [
+   "the still trinket-dish-2-v2 (R10-1 FAIL) and -v3 (awaits re-QA): thumbnail: the current still (trinket-dish-2) until a fixed still passes QA (R10-1; -v3 awaits re-QA). The current still is warmer than the sold Sand SKU, so the switch must be done before HD_PUBLIC=1"
+  ],
+  "notes": [
+   "trinket-dish: the whole wheel (d-trinket-r r10 + v-smalls-r)",
+   "colour: the Sand SKU CJYD314160101AZ (#D6C3A3), recoloured in code per ruling 6 (status/fb128-nordic-wheels.json round10.code_fixes_B trinket_dE); the card's in_room flag still names the black SKU (data/ is not edited by the render agent: the manager / sourcing-agent updates the card)"
   ]
  }
 }
