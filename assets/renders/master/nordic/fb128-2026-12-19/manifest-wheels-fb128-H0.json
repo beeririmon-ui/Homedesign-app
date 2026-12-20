@@ -1,0 +1,500 @@
+{
+ "id": "nordic-hall-H0-wheels-fb128",
+ "frame": "H0",
+ "room": "hall",
+ "style": "nordic",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/fb119-rooms-2026-12-18/hall-prep/plate-nordic-hall-H0-e1.jpg",
+ "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round3); HD_PUBLIC=0 only (rule 7)",
+ "note": "MOCK42: the frame has no layer manifest yet; this file carries its default stack (`layers`, z = the FB128 cut order) and the wheels on it. Compose: the plate, then per row its shadow (multiply) and its layer (straight alpha) in z order.",
+ "layers": [
+  {
+   "slot": "bench-cushion",
+   "product": "bench-cushion-aliexpress-linen-look-box-cushion-110x35x5",
+   "step": "d-bench-cushion-r",
+   "z": 10,
+   "shadow_z": 9,
+   "layer": "layers/H0/bench-cushion/bench-cushion-aliexpress-linen-look-box-cushion-110x35x5.png",
+   "shadow": "shadows/H0/bench-cushion/bench-cushion-aliexpress-linen-look-box-cushion-110x35x5.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "bench-throw",
+   "product": "bench-throw-cj-cotton-waffle-blanket-150x200",
+   "step": "d-bench-throw",
+   "z": 20,
+   "shadow_z": 19,
+   "layer": "layers/H0/bench-throw/bench-throw-cj-cotton-waffle-blanket-150x200.png",
+   "shadow": "shadows/H0/bench-throw/bench-throw-cj-cotton-waffle-blanket-150x200.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "wall-hooks",
+   "product": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
+   "step": "d-hooks2",
+   "z": 60,
+   "shadow_z": 59,
+   "layer": "layers/H0/wall-hooks/wall-hooks-cj-raw-wood-cylinder-peg-set-of-4.png",
+   "shadow": "shadows/H0/wall-hooks/wall-hooks-cj-raw-wood-cylinder-peg-set-of-4.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  }
+ ],
+ "wheels": {
+  "bench-throw": {
+   "slot": "bench-throw",
+   "z": 20,
+   "shadow_z": 19,
+   "default": "bench-throw-cj-cotton-waffle-blanket-150x200",
+   "order": [
+    "bench-throw-cj-cotton-waffle-blanket-150x200",
+    "throw-cj-cotton-linen-light-gray-200x230"
+   ],
+   "sets": {
+    "bench-throw-cj-cotton-waffle-blanket-150x200": {
+     "step": "d-bench-throw",
+     "slot": "bench-throw",
+     "product": "bench-throw-cj-cotton-waffle-blanket-150x200",
+     "card": "data/products/entrance/bench-throw/bench-throw-cj-cotton-waffle-blanket-150x200.json",
+     "layer": "layers/H0/bench-throw/bench-throw-cj-cotton-waffle-blanket-150x200.png",
+     "shadow": "shadows/H0/bench-throw/bench-throw-cj-cotton-waffle-blanket-150x200.png",
+     "studio": "assets/renders/fb123-post-2026-12-19/R-nordic-hall-studio-still-bench-throw-1.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-d-bench-throw.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 45188,
+     "shadow_px": 33970,
+     "bbox_px": [
+      310,
+      1132,
+      655,
+      1344
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 68,
+      "median_residual_px": 0.296,
+      "unchanged_share": 0.8777
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.946,
+      "grain_ratio": 1.108
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "cut to the throw only, sits on the new cushion; the standing folded corner reads as fabric"
+     },
+     "light": null,
+     "default": true
+    },
+    "throw-cj-cotton-linen-light-gray-200x230": {
+     "step": "v-bench-throw-3",
+     "slot": "bench-throw",
+     "product": "throw-cj-cotton-linen-light-gray-200x230",
+     "card": "data/products/master/throw/throw-cj-cotton-linen-light-gray-200x230.json",
+     "layer": "layers/H0/bench-throw/throw-cj-cotton-linen-light-gray-200x230.png",
+     "shadow": "shadows/H0/bench-throw/throw-cj-cotton-linen-light-gray-200x230.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-throw-2.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-v-bench-throw-3.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/)",
+     "alpha_px": 64080,
+     "shadow_px": 19735,
+     "bbox_px": [
+      260,
+      1138,
+      664,
+      1344
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 99,
+      "median_residual_px": 0.366,
+      "unchanged_share": 0.9541
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.102,
+      "grain_ratio": 0.942
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "cut to the throw only; no cushion pixels; fringe clean at x2"
+     },
+     "light": null,
+     "default": false
+    }
+   }
+  },
+  "wall-hooks": {
+   "slot": "wall-hooks",
+   "z": 60,
+   "shadow_z": 59,
+   "default": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
+   "order": [
+    "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
+    "wall-hooks-cj-light-wood-rail-5-brass-pegs-58"
+   ],
+   "sets": {
+    "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4": {
+     "step": "d-hooks2",
+     "slot": "wall-hooks",
+     "product": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
+     "card": "data/products/entrance/wall-hooks/wall-hooks-cj-raw-wood-cylinder-peg-set-of-4.json",
+     "layer": "layers/H0/wall-hooks/wall-hooks-cj-raw-wood-cylinder-peg-set-of-4.png",
+     "shadow": "shadows/H0/wall-hooks/wall-hooks-cj-raw-wood-cylinder-peg-set-of-4.png",
+     "studio": "assets/renders/fb123-post-2026-12-19/R-nordic-hall-studio-still-wall-hooks-1.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-d-hooks2.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 9336,
+     "shadow_px": 3063,
+     "bbox_px": [
+      275,
+      460,
+      559,
+      541
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 92,
+      "median_residual_px": 0.265,
+      "unchanged_share": 0.9733
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.877,
+      "grain_ratio": null
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "the halo is gone. Low (backlog-low): the 4th peg sits close to the 3rd; its smaller size is consistent with the receding wall. The end faces of pegs 2 and 4 are slightly clipped, under the x2 threshold"
+     },
+     "light": null,
+     "default": true
+    },
+    "wall-hooks-cj-light-wood-rail-5-brass-pegs-58": {
+     "step": "v-hooks-3",
+     "slot": "wall-hooks",
+     "product": "wall-hooks-cj-light-wood-rail-5-brass-pegs-58",
+     "card": "data/products/entrance/wall-hooks/wall-hooks-cj-light-wood-rail-5-brass-pegs-58.json",
+     "layer": "layers/H0/wall-hooks/wall-hooks-cj-light-wood-rail-5-brass-pegs-58.png",
+     "shadow": "shadows/H0/wall-hooks/wall-hooks-cj-light-wood-rail-5-brass-pegs-58.png",
+     "studio": "assets/renders/fb123-post-2026-12-19/R-nordic-hall-studio-still-wall-hooks-3.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-v-hooks-3.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/)",
+     "alpha_px": 16983,
+     "shadow_px": 3832,
+     "bbox_px": [
+      276,
+      457,
+      559,
+      542
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 95,
+      "median_residual_px": 0.297,
+      "unchanged_share": 0.9749
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.089,
+      "grain_ratio": 1.052
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "publish blocked while d-hooks2 fails (the default of the wheel)"
+     },
+     "light": null,
+     "default": false
+    }
+   }
+  }
+ },
+ "bench-throw": {
+  "wheel": {
+   "slot": "bench-throw",
+   "z": 20,
+   "shadow_z": 19,
+   "default": "bench-throw-cj-cotton-waffle-blanket-150x200",
+   "order": [
+    "bench-throw-cj-cotton-waffle-blanket-150x200",
+    "throw-cj-cotton-linen-light-gray-200x230"
+   ],
+   "sets": {
+    "bench-throw-cj-cotton-waffle-blanket-150x200": {
+     "step": "d-bench-throw",
+     "slot": "bench-throw",
+     "product": "bench-throw-cj-cotton-waffle-blanket-150x200",
+     "card": "data/products/entrance/bench-throw/bench-throw-cj-cotton-waffle-blanket-150x200.json",
+     "layer": "layers/H0/bench-throw/bench-throw-cj-cotton-waffle-blanket-150x200.png",
+     "shadow": "shadows/H0/bench-throw/bench-throw-cj-cotton-waffle-blanket-150x200.png",
+     "studio": "assets/renders/fb123-post-2026-12-19/R-nordic-hall-studio-still-bench-throw-1.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-d-bench-throw.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 45188,
+     "shadow_px": 33970,
+     "bbox_px": [
+      310,
+      1132,
+      655,
+      1344
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 68,
+      "median_residual_px": 0.296,
+      "unchanged_share": 0.8777
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.946,
+      "grain_ratio": 1.108
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "cut to the throw only, sits on the new cushion; the standing folded corner reads as fabric"
+     },
+     "light": null,
+     "default": true
+    },
+    "throw-cj-cotton-linen-light-gray-200x230": {
+     "step": "v-bench-throw-3",
+     "slot": "bench-throw",
+     "product": "throw-cj-cotton-linen-light-gray-200x230",
+     "card": "data/products/master/throw/throw-cj-cotton-linen-light-gray-200x230.json",
+     "layer": "layers/H0/bench-throw/throw-cj-cotton-linen-light-gray-200x230.png",
+     "shadow": "shadows/H0/bench-throw/throw-cj-cotton-linen-light-gray-200x230.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-throw-2.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-v-bench-throw-3.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/)",
+     "alpha_px": 64080,
+     "shadow_px": 19735,
+     "bbox_px": [
+      260,
+      1138,
+      664,
+      1344
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 99,
+      "median_residual_px": 0.366,
+      "unchanged_share": 0.9541
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.102,
+      "grain_ratio": 0.942
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "cut to the throw only; no cushion pixels; fringe clean at x2"
+     },
+     "light": null,
+     "default": false
+    }
+   }
+  }
+ },
+ "wall-hooks": {
+  "wheel": {
+   "slot": "wall-hooks",
+   "z": 60,
+   "shadow_z": 59,
+   "default": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
+   "order": [
+    "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
+    "wall-hooks-cj-light-wood-rail-5-brass-pegs-58"
+   ],
+   "sets": {
+    "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4": {
+     "step": "d-hooks2",
+     "slot": "wall-hooks",
+     "product": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
+     "card": "data/products/entrance/wall-hooks/wall-hooks-cj-raw-wood-cylinder-peg-set-of-4.json",
+     "layer": "layers/H0/wall-hooks/wall-hooks-cj-raw-wood-cylinder-peg-set-of-4.png",
+     "shadow": "shadows/H0/wall-hooks/wall-hooks-cj-raw-wood-cylinder-peg-set-of-4.png",
+     "studio": "assets/renders/fb123-post-2026-12-19/R-nordic-hall-studio-still-wall-hooks-1.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-d-hooks2.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 9336,
+     "shadow_px": 3063,
+     "bbox_px": [
+      275,
+      460,
+      559,
+      541
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 92,
+      "median_residual_px": 0.265,
+      "unchanged_share": 0.9733
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.877,
+      "grain_ratio": null
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "the halo is gone. Low (backlog-low): the 4th peg sits close to the 3rd; its smaller size is consistent with the receding wall. The end faces of pegs 2 and 4 are slightly clipped, under the x2 threshold"
+     },
+     "light": null,
+     "default": true
+    },
+    "wall-hooks-cj-light-wood-rail-5-brass-pegs-58": {
+     "step": "v-hooks-3",
+     "slot": "wall-hooks",
+     "product": "wall-hooks-cj-light-wood-rail-5-brass-pegs-58",
+     "card": "data/products/entrance/wall-hooks/wall-hooks-cj-light-wood-rail-5-brass-pegs-58.json",
+     "layer": "layers/H0/wall-hooks/wall-hooks-cj-light-wood-rail-5-brass-pegs-58.png",
+     "shadow": "shadows/H0/wall-hooks/wall-hooks-cj-light-wood-rail-5-brass-pegs-58.png",
+     "studio": "assets/renders/fb123-post-2026-12-19/R-nordic-hall-studio-still-wall-hooks-3.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-v-hooks-3.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/)",
+     "alpha_px": 16983,
+     "shadow_px": 3832,
+     "bbox_px": [
+      276,
+      457,
+      559,
+      542
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 95,
+      "median_residual_px": 0.297,
+      "unchanged_share": 0.9749
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.089,
+      "grain_ratio": 1.052
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "publish blocked while d-hooks2 fails (the default of the wheel)"
+     },
+     "light": null,
+     "default": false
+    }
+   }
+  }
+ },
+ "wheels_fb128_r4": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json (round3, round4)",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round3.publishable_now",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round3); HD_PUBLIC=0 only (rule 7)",
+  "previous": null,
+  "tool": "scripts/render/fb128_r4/publish4.py",
+  "repocheck": "scripts/render/fb128_r4/repocheck4.py",
+  "added": {
+   "bench-cushion": [
+    "d-bench-cushion-r"
+   ],
+   "bench-throw": [
+    "d-bench-throw",
+    "v-bench-throw-3"
+   ],
+   "wall-hooks": [
+    "d-hooks2",
+    "v-hooks-3"
+   ]
+  },
+  "superseded_files": [],
+  "kept_out": [
+   "d-basket, v-basket-2 (FAIL / retake)",
+   "d-console, v-key-tray-2, v-key-tray-3 (key-tray wheel: d-console size, v-key-tray-2 FAIL)",
+   "d-storage (FAIL)",
+   "dropped d-bench-cushion, d-hooks"
+  ],
+  "qa_sheet": "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-H0-r3.jpg",
+  "notes": [
+   "bench-throw and wall-hooks are half wheels (2 options); the third waits for its gap"
+  ]
+ }
+}
