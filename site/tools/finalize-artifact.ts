@@ -26,20 +26,28 @@ if (styles.length !== 1 || scripts.length !== 1) throw new Error(`expected one i
  * page uses; the WOFF fallback goes (every browser the tour runs in reads WOFF2).
  */
 const fonts = new Map<string, Buffer>();
-const css = styles[0]!.replace(
-  /url\(data:font\/woff2;base64,([A-Za-z0-9+/=]+)\) format\("woff2"\)(?:,url\(data:font\/woff;base64,[A-Za-z0-9+/=]+\) format\("woff"\))?/g,
-  (_, b64: string) => {
-    const buf = Buffer.from(b64, 'base64');
-    // letters only: a hex name's run of digits can read as a phone number to the scan (tools/test/s22.test.ts)
-    const name = `fonts/${createHash('sha256')
-      .update(buf)
-      .digest('hex')
-      .slice(0, 16)
-      .replace(/[0-9]/g, (d) => 'ghijklmnop'[+d]!)}.woff2`;
-    fonts.set(name, buf);
-    return `url(media/${name}) format("woff2")`;
-  },
-);
+/**
+ * MOCK43 (2026-12-20): the Cyrillic subset of the Hebrew face goes (U+0460–052F: nothing of the site is in Cyrillic, and
+ * the browser would never fetch it): three files fewer, for the approved door's widths (tools/make-arrival.ts)
+ */
+const CYRILLIC = /@font-face\{[^}]*unicode-range:U\+0460-052F[^}]*\}/g;
+const css = styles[0]!
+  .replace(CYRILLIC, '')
+  .replace(
+    /url\(data:font\/woff2;base64,([A-Za-z0-9+/=]+)\) format\("woff2"\)(?:,url\(data:font\/woff;base64,[A-Za-z0-9+/=]+\) format\("woff"\))?/g,
+    (_, b64: string) => {
+      const buf = Buffer.from(b64, 'base64');
+      // letters only: a hex name's run of digits can read as a phone number to the scan (tools/test/s22.test.ts)
+      const name = `fonts/${createHash('sha256')
+        .update(buf)
+        .digest('hex')
+        .slice(0, 16)
+        .replace(/[0-9]/g, (d) => 'ghijklmnop'[+d]!)}.woff2`;
+      fonts.set(name, buf);
+      return `url(media/${name}) format("woff2")`;
+    },
+  );
+if (CYRILLIC.test(css)) throw new Error('a Cyrillic face is still in the page');
 if (/data:font\//.test(css)) throw new Error('a web font is still inlined in the page (MOCK28: every face is a file of its own)');
 if (!css.startsWith(':root{')) throw new Error('the stylesheet must start with the :root light tokens');
 
@@ -101,13 +109,15 @@ for (const s of tour.atlas ? [] : tour.slots)
 // (tools/make-tour-room.ts: the base, the atlas pages, the sample slot's options, the sheet of cards), at `lo`
 type Arrival = {
   videos: Record<string, { src: string }>;
-  door: { src: string; widths: number[] };
+  door: { src: string; widths: number[]; portrait: { src: string } };
   hc: { src: string; width: number; phone?: number };
   still?: { src: string; width: number } | null;
 };
 const arrival = JSON.parse(readFileSync(sitePath('.generated/arrival.json'), 'utf8')) as Arrival;
 for (const v of Object.values(arrival.videos)) files.add(v.src);
 for (const w of arrival.door.widths) files.add(`${arrival.door.src}.${w}.webp`);
+// MOCK43 (FB130 FIRST-3): and its phone crop (the upright first paint)
+files.add(`${arrival.door.portrait.src}.webp`);
 files.add(`${arrival.hc.src}.${arrival.hc.width}.webp`);
 // MOCK28: and the hall at a phone's width (tools/make-phone-widths.ts)
 // MOCK30: the share build only (the preview has no phone width: web/vite.config.ts previewPhoneOff, 511 files a version)

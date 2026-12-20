@@ -412,7 +412,16 @@ export class TourEngine {
    * MOCK7: `push` (its strength: 1 between rooms, less between two frames of a room) walks from one room into the other
    * through their depth (gl.ts PUSH), in place of the dissolve; reduced motion keeps the plain dissolve of `ms`.
    */
-  async toRoom(id: RoomId, ms: number, products = true, label = `room-${id}`, push = 0): Promise<void> {
+  async toRoom(
+    id: RoomId,
+    ms: number,
+    products = true,
+    label = `room-${id}`,
+    push = 0,
+    /** MOCK43 (FB130 ENT-1): the arrival lite's own aim: the doorway walked to in the room left (its canvas UV) and the
+     *  turn, in place of the plan's cameras (tour/arrive-lite.ts) */
+    aim?: { fa: [number, number]; dir: number },
+  ): Promise<void> {
     const next = ROOMS[id];
     const from = tour.room;
     const prev = tour;
@@ -424,7 +433,8 @@ export class TourEngine {
     if (this.destroyed) return;
     const amp = push > 0 && !this.reduce && from !== id ? push : 0;
     const [dA, dB] = amp ? await Promise.all([this.depthOf(prev), this.depthOf(next)]) : [null, null];
-    const g = amp ? pushGeometry(prev.camera, next.camera) : null;
+    const g0 = amp ? pushGeometry(prev.camera, next.camera) : null;
+    const g = g0 && aim ? { ...g0, fa: aim.fa, dir: aim.dir } : g0;
     const step = g
       ? (t: number) => {
           this.pushAt(t, g, amp, false);

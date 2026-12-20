@@ -41,9 +41,11 @@ function read(): Design | null {
 /** the direction this tab wears, or null (the current look). Read once, when the page starts. */
 export const design: Design | null = read();
 
+/** MOCK43 (FB130 PERF-1): the share build wears design C only (read() above): A's and B's sheets stay out of its page */
+const SHARE_ONLY_C = typeof __SHARE__ !== 'undefined' && __SHARE__;
 const sheets: Record<Design, () => Promise<unknown>> = {
-  a: () => import('./a.css'),
-  b: () => import('./b.css'),
+  a: () => (SHARE_ONLY_C ? Promise.resolve() : import('./a.css')),
+  b: () => (SHARE_ONLY_C ? Promise.resolve() : import('./b.css')),
   c: () => import('./c.css'),
 };
 

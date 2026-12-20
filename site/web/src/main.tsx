@@ -63,7 +63,21 @@ void Promise.all([
   else window.__hdIntro = 'none';
   // MOCK33 (FB97.1): the tour's products come in the background once the page has shown (the skeleton's rule:
   // what is not needed for the first view loads after it)
-  const later = (fn: () => void) => (typeof requestIdleCallback === 'function' ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 1500));
+  // MOCK43 (FB130 PERF-1): at the door the file (0.5 MB) waits for the visitor's first gesture, or for a long idle: the
+  // door's first load on a phone is the page, the door and the room
+  const later = (fn: () => void) => {
+    let done = false;
+    const go = () => {
+      if (done) return;
+      done = true;
+      for (const t of GESTURES) removeEventListener(t, go, true);
+      fn();
+    };
+    const GESTURES = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
+    for (const t of GESTURES) addEventListener(t, go, { capture: true, passive: true, once: true });
+    if (typeof requestIdleCallback === 'function') setTimeout(() => requestIdleCallback(go, { timeout: 4000 }), 12000);
+    else setTimeout(go, 14000);
+  };
   later(() => void loadShopExtra());
 });
 

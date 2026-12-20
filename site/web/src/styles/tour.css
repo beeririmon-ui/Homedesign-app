@@ -166,7 +166,6 @@ section.stage.tour {
 /* the door is the walk's first frame (DOOR2): the page's first paint, over the canvas. The walk plays in the same
    window, and gives it to the room at the landing: the canvas under it already holds that very frame. Between rooms
    and back to the door, the window dissolves (temporary, until the T-C* clips). Opacity only. */
-.tour-door-img,
 .tour-video,
 .tour-hc {
   position: absolute;
@@ -221,19 +220,143 @@ section.stage.tour {
   transform: none;
   transition-delay: calc(400ms * var(--tk, 1));
 }
-/* the door: a picture of its own (a phone takes the 1080 one), under the walk until the walk's first frame is on */
-.tour-door-img {
+/* MOCK43 (FB130 FIRST-1/2/3, tour/front.ts): the door is the approved D0, the stage's front layer: cover-fit over the
+   whole stage under the header (no band on a wide screen, nothing black under it on a phone), over the window, under
+   the captions and "היכנסו". It stays over the walk until the walk's first frame plays (the same picture by then). */
+.tour-front {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  background: #12110f;
   opacity: 0;
   visibility: hidden;
   transition:
-    opacity calc(900ms * var(--tk, 1)) linear,
-    visibility 0s linear calc(900ms * var(--tk, 1));
+    opacity calc(700ms * var(--tk, 1)) linear,
+    visibility 0s linear calc(700ms * var(--tk, 1));
 }
-.tour[data-phase='door'] .tour-door-img,
-.tour[data-walk]:not([data-played]) .tour-door-img {
+.tour[data-phase='door'] .tour-front,
+.tour[data-pushing] .tour-front,
+.tour[data-walk]:not([data-played]) .tour-front {
   opacity: 1;
   visibility: visible;
-  transition: opacity calc(900ms * var(--tk, 1)) linear;
+  transition: opacity calc(320ms * var(--tk, 1)) linear;
+}
+/* the push: the door's captions and its button go with the press */
+.tour[data-pushing] .tour-door-act,
+.tour[data-pushing] .t-door {
+  opacity: 0;
+  transition: opacity calc(200ms * var(--tk, 1)) linear;
+}
+/* the walk's first frame is on: the layer gives way at once (it is that frame) */
+.tour[data-walk][data-played] .tour-front {
+  transition:
+    opacity calc(140ms * var(--tk, 1)) linear,
+    visibility 0s linear calc(140ms * var(--tk, 1));
+}
+/* D0's box: the cover of 2720 x 1530 in the stage (cq units of the stage), centred on --fu and kept inside it */
+.tf-cam {
+  --fu: 0.5;
+  --W: max(100cqw, 100cqh * 1.777778);
+  position: absolute;
+  top: calc((100cqh - var(--W) * 0.5625) / 2);
+  left: clamp(100cqw - var(--W), 50cqw - var(--fu) * var(--W), 0px);
+  width: var(--W);
+  height: calc(var(--W) * 0.5625);
+  transform-origin: 0 0;
+  /* the living still: a very slow push toward the door (2.5% in 18 s, and back) */
+  animation: tf-breathe calc(18s * var(--tk, 1)) ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes tf-breathe {
+  to {
+    transform: translate(-0.9%, -1.25%) scale(1.025);
+  }
+}
+.tf-cam picture,
+.tf-cam .tf-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.tf-cam .tour-door-img {
+  opacity: 0;
+  transition: opacity calc(380ms * var(--tk, 1)) linear;
+}
+.tf-cam .tour-door-img[data-loaded] {
+  opacity: 1;
+}
+/* the olive leaves' shadow on the sunlit wall: a copy of the wall, masked to it, swaying a hair */
+.tf-leaf {
+  -webkit-mask-image: radial-gradient(21% 40% at 85% 33%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(21% 40% at 85% 33%, #000 55%, transparent 100%);
+  transform-origin: 100% 0;
+  animation: tf-sway calc(6.5s * var(--tk, 1)) ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes tf-sway {
+  from {
+    transform: translate(-0.12%, 0) rotate(-0.12deg);
+  }
+  to {
+    transform: translate(0.18%, 0.22%) rotate(0.16deg);
+  }
+}
+/* what is over the door: the captions, "היכנסו" and the corner's buttons stay over the layer */
+.tour[data-phase='door'] .tour-top,
+.tour[data-phase='door'] .tour-cell,
+.tour[data-phase='door'] .tour-fold,
+.tour[data-phase='door'] .tour-style-btn {
+  /* grid items (and the positioned ones of design C): a z-index of their own needs no position */
+  z-index: 3;
+}
+/* the living parts come with the door, never before it */
+.tf-cam:has(.tour-door-img:not([data-loaded])) .tf-leaf,
+.tf-cam:has(.tour-door-img:not([data-loaded])) .tf-glow {
+  opacity: 0;
+}
+/* the lamp breathing: a warm glow over its two fans */
+.tf-glow {
+  position: absolute;
+  left: 44.8%;
+  top: 6%;
+  width: 12%;
+  height: 46%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 214, 150, 0.42), rgba(255, 214, 150, 0) 70%);
+  mix-blend-mode: screen;
+  opacity: 0.35;
+  animation: tf-glow calc(3.8s * var(--tk, 1)) ease-in-out infinite alternate;
+}
+@keyframes tf-glow {
+  to {
+    opacity: 0.85;
+  }
+}
+/* a phone upright: the crop of the same D0 (full height, u 0.20-0.78; make-arrival.ts), centred on the door and lamp */
+@media (max-aspect-ratio: 11/10) {
+  .tf-cam {
+    --fu: 0.38;
+  }
+  .tf-cam picture,
+  .tf-cam .tf-img {
+    left: 20%;
+    right: auto;
+    width: 58%;
+  }
+  .tf-cam picture .tf-img {
+    left: 0;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tf-cam,
+  .tf-leaf,
+  .tf-glow {
+    animation: none;
+  }
 }
 .tour-video {
   opacity: 0;
@@ -247,7 +370,9 @@ section.stage.tour {
 .tour[data-walk] .tour-video {
   opacity: 1;
   visibility: visible;
-  transition: opacity calc(900ms * var(--tk, 1)) linear;
+  /* MOCK43 (FB130): under the door's layer the walk is there at once (the layer is its first frame); a dissolve here
+     would show the room under both */
+  transition: none;
 }
 /* the landing: the walk's last frame and the canvas are the same frame; a short dissolve hides the codec's difference */
 .tour[data-phase='entering']:not([data-walk]) .tour-video {
@@ -2342,4 +2467,141 @@ section.stage.tour {
   .tour-peek {
     transition: none;
   }
+}
+
+/* ---------- MOCK43 (FB130 ENT-1): the arrival lite (tour/arrive-lite.ts) ---------- */
+.lite {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+/* the style's name on its door: the warm-modern intro's serif, quiet, low in the middle */
+.lite-card {
+  position: absolute;
+  inset-inline: 0;
+  top: 38%;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: #fbf6ee;
+  text-align: center;
+  text-shadow: 0 2px 24px rgba(12, 10, 8, 0.45);
+  animation: lite-card calc(1500ms * var(--tk, 1)) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.lite-k {
+  font: 400 12px / 1 var(--f-text);
+  letter-spacing: 0.32em;
+  opacity: 0.82;
+}
+.lite-name {
+  font: 300 clamp(44px, 7.4vw, 104px) / 1 var(--dz-serif, 'Frank Ruhl Libre', serif);
+  letter-spacing: 0.01em;
+}
+.lite-line {
+  max-width: min(80%, 34em);
+  font: 400 14px / 1.4 var(--f-text);
+  letter-spacing: 0.06em;
+  opacity: 0.88;
+}
+@keyframes lite-card {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  30%,
+  78% {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+/* a name lands on its doorway: it drops into place over a hairline that draws down to the lintel */
+.lite-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  translate: -50% -100%;
+  color: #fff;
+  animation: lite-label calc(520ms * var(--tk, 1)) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.lite-label b {
+  padding: 6px 12px 7px;
+  border-radius: 999px;
+  background: rgba(24, 20, 16, 0.58);
+  font: 500 13px / 1 var(--f-text);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.lite-label i {
+  width: 1px;
+  height: 22px;
+  background: linear-gradient(to bottom, rgba(255, 236, 206, 0.95), rgba(255, 236, 206, 0.2));
+  transform-origin: 50% 0;
+  animation: lite-rule calc(420ms * var(--tk, 1)) cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: inherit;
+}
+@keyframes lite-label {
+  from {
+    opacity: 0;
+    translate: -50% calc(-100% - 12px);
+  }
+}
+@keyframes lite-rule {
+  from {
+    transform: scaleY(0);
+  }
+}
+/* ROUTE-1: while the visitor walks (a leg of the route, the arrival lite) the room left's own controls are not shown */
+.tour[data-travel] .tour-areas,
+.tour[data-travel] .tour-frames,
+.tour[data-travel] .tour-strip,
+.tour[data-travel] .tour-count,
+.tour[data-travel] .tour-shop-row,
+.tour[data-travel] .tour-filling,
+.tour[data-travel] .route,
+.tour[data-travel] .tour-spots,
+.tour[data-travel] .tour-rings {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity var(--tour-fb) linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lite-card,
+  .lite-label,
+  .lite-label i {
+    animation-duration: 1ms;
+  }
+}
+/* MOCK43 (FB130 EMPTY-1): an empty room's quiet line, and its way to the style's look on sale */
+.tour-filling {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--tour-fg2);
+  font: 400 13px / 1.3 var(--f-text);
+  letter-spacing: 0.04em;
+}
+.tour-filling-go {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid currentColor;
+  border-radius: 22px;
+  background: transparent;
+  color: inherit;
+  font: 600 13px / 1 var(--f-text);
+  cursor: pointer;
+}
+.tour-filling-go:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }

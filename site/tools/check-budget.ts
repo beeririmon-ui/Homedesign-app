@@ -205,11 +205,11 @@ if (existsSync(tourPage) && existsSync(tourData)) {
     rawOf(assets.filter((f) => /^(TourPage|stage)-.*\.(js|css)$/.test(f))) +
     fonts;
   const phoneW = (r: { widths: { lo: number; phone?: number } }) => r.widths.phone ?? r.widths.lo;
-  // MOCK4: the door is the arrival's first frame, the page's first paint (a phone takes the 1080 one)
-  const door = file('tour/arrival/d0', 1080, ['webp']);
+  // MOCK4: the door is the page's first paint; MOCK43 (FB130 FIRST-1/3): the approved D0, a phone upright its crop of it
+  const door = file('tour/arrival/door.p', undefined, ['webp']);
   rows.push(
     ["JS and CSS (gzip), the tour's own chunks (its page, its engine and effects)", sum(chunks), null],
-    ["the door (the arrival's first frame @1080), a phone", door, null],
+    ["the door (the approved D0's upright crop), a phone", door, null],
     [
       `the tour's media on a phone (the empty room @${phoneW(t)}, ${t.slots.length} default products and their shadows)`,
       tourMedia(['avif', 'webp'], phoneW(t)),
@@ -281,11 +281,10 @@ if (existsSync(tourPage) && existsSync(tourData)) {
     if (!existsSync(html)) continue;
     const fdir = sitePath(dir, 'media/fonts');
     const webFonts = existsSync(fdir) ? readdirSync(fdir).reduce((n, f) => n + statSync(join(fdir, f)).size, 0) : 0;
-    const arr = JSON.parse(readFileSync(sitePath('.generated/arrival.json'), 'utf8')) as { hc: { src: string; width: number; phone?: number } };
-    const hall = file(arr.hc.src, arr.hc.phone ?? arr.hc.width, ['webp']);
+    // MOCK43 (PERF-1): the hall (reduced motion's stop) is fetched when it is shown, no longer at the door
     rows.push([
       `first load, the ${dir === 'dist-share' ? 'share' : 'preview'} Artifact at the door, a phone, uncompressed`,
-      statSync(html).size + webFonts + door + hall + frameMedia(t, phoneW(t)),
+      statSync(html).size + webFonts + door + frameMedia(t, phoneW(t)),
       BUDGET.firstLoad,
     ]);
   }

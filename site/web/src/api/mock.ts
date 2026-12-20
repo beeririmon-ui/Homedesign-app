@@ -159,8 +159,12 @@ export const mockApi: StoreApi = {
     return view(c);
   },
   async getCart(id) {
-    await Promise.all([delay(40), loadShopExtra()]);
-    return view(cartOr404(id));
+    // MOCK43 (FB130 PERF-1): the tour's products' file only when the cart holds something to name (an empty saved cart,
+    // the door's first load, needs nothing of it)
+    await delay(40);
+    const c = cartOr404(id);
+    if (c.items.length) await loadShopExtra();
+    return view(c);
   },
   async setItem(cartId, variant_id, pack, qty) {
     // the preview's mock does not draw "החדר שלך" (its order lines carry no ids), so the house is not kept

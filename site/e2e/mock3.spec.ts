@@ -74,7 +74,9 @@ const overWindow = (page: Page, also = '') =>
     const win = document.querySelector('.tour-win')!;
     const W = win.getBoundingClientRect();
     // MOCK4: the door's picture, the arrival's walk, its rest on HC and the names on the doors are the picture too
-    const allowed = `canvas, picture, picture *, .tour-portal-line, .tour-video, .tour-hc, .tour-doors, .tour-doors *, .tour-rings, .tour-rings *, .tour-spots, .tour-spots *${extra}`;
+    // MOCK43 (FB130): the door is the stage's front layer now (over the window at the door), and the arrival lite's
+    // names on the doorways are the picture's too
+    const allowed = `canvas, picture, picture *, .tour-portal-line, .tour-video, .tour-hc, .tour-doors, .tour-doors *, .tour-rings, .tour-rings *, .tour-spots, .tour-spots *, .tour-front, .tour-front *, .lite, .lite *${extra}`;
     const seen = (el: Element): boolean => {
       for (let n: Element | null = el; n && n !== stage.parentElement; n = n.parentElement) {
         const cs = getComputedStyle(n);

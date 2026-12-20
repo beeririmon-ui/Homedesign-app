@@ -7,8 +7,8 @@ import type { CheckoutRequest } from '@hd/shared';
 import { catalog } from '../catalog';
 import { shippingFor, type Method } from './shipping';
 import { Price } from '../components/Media';
-import { lineName, removedNoteHe } from '@hd/shared/lines';
-import { lineLabelHe } from './lineLabel';
+import { removedNoteHe } from '@hd/shared/lines';
+import { lineLabelHe, lineNameOnce } from './lineLabel';
 import { api, ApiError } from '../api';
 import { cart, cartError, cartStatus, forgetCart, loadCart, saveOrderToken } from '../state/cart';
 import { CartLoading, CartUnavailable } from '../components/CartState';
@@ -308,7 +308,7 @@ export function Checkout({ failed }: { failed: boolean }) {
             <ul class="small" style={{ margin: 0, paddingInlineStart: 18 }}>
               {lines.map((l) => (
                 <li key={`${l.variant_id}:${l.pack}`}>
-                  {lineName(l.name_he, lineLabelHe(l))} × {l.qty}
+                  {lineNameOnce(l.name_he, lineLabelHe(l))} × {l.qty}
                 </li>
               ))}
             </ul>

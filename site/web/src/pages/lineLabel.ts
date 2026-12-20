@@ -35,3 +35,24 @@ export function hebrewOption(s: string | null | undefined): string {
     .join(' · ')
     .replace(/\s*·\s*,\s*/g, ', ');
 }
+
+/**
+ * MOCK43 (2026-12-20, FB130 ORDER-1: "קפלי גל · קפלי גל"): a line's name with its labels, each said once. An order keeps
+ * the joined name (its option already after " · "), and the line's label says the option again: a part the name holds
+ * already is not repeated.
+ */
+export function lineNameOnce(name: string, label: string): string {
+  const i = name.indexOf(' · ');
+  const have =
+    i < 0
+      ? []
+      : name
+          .slice(i + 3)
+          .split(/\s*[,·]\s*/)
+          .filter(Boolean);
+  const parts = label
+    .split(/,\s*/)
+    .map((p) => p.trim())
+    .filter((p) => p && !have.includes(p));
+  return parts.length ? `${name}${i < 0 ? ' · ' : ', '}${parts.join(', ')}` : name;
+}
