@@ -1070,5 +1070,146 @@
    "fail": 2,
    "hold": 0
   }
+ },
+ "round6": {
+  "date": "2026-12-20",
+  "by": "qa-agent",
+  "scope": "FB128 round 6 re-QA, changed items only (EFF1.2): MB0 v-bedding-3 and v-bedding-4, the R5-1 box only (400-537 x 1361-1481), with every throw (d-throw, v-throw-2, v-throw-5); spot check of the round-6 publish (commit 35d4bcc1): MB0 d-bedding + the throw wheel, H0 d-storage",
+  "method": [
+   "independent recomposite from the scratch layers (wheel_fb128.load_cfg/canvas_of/compose, light rows screen x (1 - every alpha)): 2 beddings x 3 throws x pillowcases+cushions on/off, r6 against qa5/, crops at x1 and x2 (x3 only to locate); whole bed at x1 once per bedding",
+   "changed pixels r6 against qa5 and qa4; alpha and shadow equality; overlap of every other MB0 layer and shadow with the box",
+   "grain: high-pass (grey 0-255 minus Gaussian sigma 2). (a) the round-5 metric: whole box 420-520 x 1380-1470 against a 30 px ring around the box. (b) the metric asked for: only the rebuilt pixels (r6 != qa4 in the box) against clean pixels of the same class within 30 px (class = smoothed L* > T, 80 / 68 as postfix6; both sets 3 px inside the class boundary, the clean set 3 px away from any rebuilt pixel, opaque only), plain std, level-matched std (clean pixels in the rebuilt pixels' 5-95 % grey range) and robust std (1.4826 x MAD)",
+   "published files: sha256 of the 10 new files against the scratch files, scratch mtimes against the QA round-5 commit d705d320 (02:30 UTC) and 7b94ac2a (01:18 UTC); manifest diffs 35d4bcc1^ -> 35d4bcc1 for MB0, H0, MB1 and assets/manifest.json",
+   "RND2 and pasted gates taken from gates.json / stack-r6.log (18 MB0 combos 0); no render, no spend, nothing published, no approval changed"
+  ],
+  "bottom_line": "PASS. R5-1 is fixed in v-bedding-3 and v-bedding-4: the box is again a sharp-edged sun patch on a grainy fold, with grain at or slightly above the clean pixels around it, natural at x1 and x2 with every throw, pillowcases and cushions on or off. The round-6 publish matches the files QA passed, and the manifests have no unexpected rows. The MB0 bedding wheel (d-bedding, v-bedding-3, v-bedding-4) may now be published as a whole wheel, HD_PUBLIC=0.",
+  "findings": [
+   {
+    "id": "R6-1",
+    "severity": "info (below the x1-x2 threshold)",
+    "owner": "render-agent",
+    "text": "The rebuilt sun-patch pixels are a little grainier than the clean sun patch next to them (level-matched 1.39 / 1.32, robust 1.21 / 1.26; p99 |hp| 10.1 vs 6.0 and 13.6 vs 9.1), the opposite direction of R5-1. The fold is 1.11 / 1.27 (robust 1.02 / 1.17). Not visible at x1 or x2: the patch reads as the same washed linen. render-agent's 1.01-1.05 uses a different 'around'. No action."
+   },
+   {
+    "id": "R6-2",
+    "severity": "info",
+    "owner": "render-agent",
+    "text": "For information, x3-x4 only: faint darker creases inside the rebuilt sun patch are the layer's own qa4 pixels (not blotches); a 1-2 px light dot under the patch edge (v-bedding-3 about 460, 1433) and a 2-3 px dark tick under it (v-bedding-4 about 452, 1435), as render-agent noted. Not seen at x2 as a defect."
+   },
+   {
+    "id": "R6-3",
+    "severity": "info",
+    "owner": "render-agent",
+    "text": "Record only: <step>/qa5/ holds layer.png and postfix5.json but no shadow.png (round6 says the shadow was saved too). Not a defect: the step shadow is byte-identical to qa4/shadow.png, and the alpha is identical to qa5."
+   }
+  ],
+  "layers": {
+   "MB0": {
+    "v-bedding-3": {
+     "verdict": "PASS",
+     "note": "R5-1 fixed. Against qa5 only 401-536 x 1361-1481 changed (14835 px); alpha and shadow identical to qa5/qa4. The blotches (R4-3) stay gone, the blur is gone, the patch's lower edge is a clean soft-sharp line like its other edges, and the fold right of it keeps its own edge and grain. x1 and x2 natural with d-throw, v-throw-2, v-throw-5, with the pillowcases and cushions on and off (no other layer or shadow touches the box: 0 px). Gates: RND2 0, score 3.0 = default 3.0, sharp 0.957, grain 0.962, no copy. See R6-1, R6-2"
+    },
+    "v-bedding-4": {
+     "verdict": "PASS",
+     "note": "R5-1 fixed, as v-bedding-3. Against qa5 only 400-537 x 1361-1480 changed (14848 px); alpha and shadow identical. x1 and x2 natural with every throw, textiles on and off. Gates: RND2 0, score 2.0 (default 3.0), sharp 0.907, grain 0.995, no copy. Colour, for the whole-wheel decision (the round-3 note): median layer L 60 C 17.5 h 77 against our still bedding-4 L 60 C 16.5 h 76, within range; it reads as raw jute, warmer in the winter sun, like the default. See R6-1, R6-2"
+    }
+   }
+  },
+  "grain": {
+   "round5_metric_whole_box_vs_ring": {
+    "v-bedding-3": {
+     "qa4": "6.10 / ring 3.99",
+     "qa5": "0.96 / 3.99",
+     "r6": "4.36 / 3.99"
+    },
+    "v-bedding-4": {
+     "qa4": "5.97 / ring 4.97",
+     "qa5": "0.91 / 4.97",
+     "r6": "4.55 / 4.97"
+    },
+    "note": "qa4 and qa5 match round 5 (6.15 / 0.91, 5.93 / 0.87) and r6 matches render-agent's 4.38 / 4.55; the 'around' differs from round 5's 5.74 / 6.38 (a different ring). The qa4 in-box value was blotch contrast, as render-agent said"
+   },
+   "rebuilt_vs_clean_same_class": {
+    "v-bedding-3": {
+     "sun": {
+      "rebuilt_px": 1136,
+      "rebuilt": 3.09,
+      "clean": 1.83,
+      "clean_level_matched": 2.22,
+      "ratio": 1.69,
+      "ratio_level_matched": 1.39,
+      "ratio_robust": 1.21
+     },
+     "fold": {
+      "rebuilt_px": 1116,
+      "rebuilt": 4.62,
+      "clean": 3.99,
+      "clean_level_matched": 4.15,
+      "ratio": 1.16,
+      "ratio_level_matched": 1.11,
+      "ratio_robust": 1.02
+     }
+    },
+    "v-bedding-4": {
+     "sun": {
+      "rebuilt_px": 890,
+      "rebuilt": 4.17,
+      "clean": 2.43,
+      "clean_level_matched": 3.16,
+      "ratio": 1.71,
+      "ratio_level_matched": 1.32,
+      "ratio_robust": 1.26
+     },
+     "fold": {
+      "rebuilt_px": 1112,
+      "rebuilt": 4.17,
+      "clean": 3.19,
+      "clean_level_matched": 3.29,
+      "ratio": 1.31,
+      "ratio_level_matched": 1.27,
+      "ratio_robust": 1.17
+     }
+    },
+    "note": "the level-matched ratio is the fair one (the clean sun pixels include brighter, more clipped areas). R5-1 was 0.15; now 1.0-1.4, by eye the same grain"
+   }
+  },
+  "combinations_MB0": {
+   "built": [
+    "v-bedding-3 x d-throw",
+    "v-bedding-3 x v-throw-2",
+    "v-bedding-3 x v-throw-5",
+    "v-bedding-4 x d-throw",
+    "v-bedding-4 x v-throw-2",
+    "v-bedding-4 x v-throw-5"
+   ],
+   "each": "pillowcases + cushions on and off; the box at x1 and x2, r6 against qa5; whole bed at x1",
+   "result": "all 12 natural; no throw, pillowcase, cushion or curtain layer or shadow reaches the box, so the box is the same in every combination. d-bedding combinations unchanged since round 5 (PASS). RND2 from gates: 18 combos 0 outside the union"
+  },
+  "published_round6": {
+   "verdict": "PASS",
+   "files": "10 new -r5 files, each sha256-identical to the scratch file QA passed: MB0 d-bedding layer + shadow (scratch 01:58), d-throw (23:36), v-throw-2 (00:59 / 00:29), v-throw-5 (23:26 / 22:33) layers + shadows, H0 d-storage layer + shadow (02:06); all before d705d320 (02:30), the throws before 7b94ac2a (01:18). v-throw-5's shadow is byte-identical to d-throw's (a code recolour of the same blanket), as in scratch",
+   "manifests": "MB0: +2 layer rows (bedding z 20, throw z 50), + the throw wheel (wheels.throw = throw.wheel, 3 sets, default d-throw), + wheels_fb128_r6, and wheels_fb128.held minus d-bedding / d-throw; existing rows (curtains, sconces, light) unchanged. H0: +1 layer row (storage-boxes z 50) + wheels_fb128_r6; the bench-throw and wall-hooks wheels unchanged. MB1 unchanged. No bedding wheel, no pillowcases/cushions rows. assets/manifest.json: 10 new rows (sha256 and bytes match the files), 2 manifest rows updated (status, sha256, bytes, matching the files); nothing removed. No unexpected rows"
+  },
+  "publishable_now": {
+   "rule": "HD_PUBLIC=0, manifest-wheels only, as rounds 4-6. Run repocheck4 (RND2 0 over every combination, light rows included) on the new manifest before the commit",
+   "whole_wheels": {
+    "MB0": [
+     "bedding: d-bedding (default, already the published row), v-bedding-3, v-bedding-4: YES, may be published as a whole wheel with HD_PUBLIC=0, under the published throw wheel. The pillowcases and cushions slots stay out (d-pillowcases width retake, R5-3); the bedding options were checked natural with them off and on"
+    ],
+    "MB1": [],
+    "H0": []
+   },
+   "notes": [
+    "MB0 still out: d-pillowcases (width), d-cushions (waits for it), v-pillowcases-2, d-vase/v-jar-r, trinket (HOLD R3-4), candles, floor-lamp, magazine, v-sconces-2",
+    "H0 and MB1: nothing new"
+   ]
+  },
+  "fix_list": [],
+  "counts": {
+   "layers_checked": 2,
+   "pass": 2,
+   "fail": 0,
+   "publish_spot_check": "PASS"
+  }
  }
 }
