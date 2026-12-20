@@ -16933,6 +16933,80 @@
      }
     }
    }
+  },
+  "round2": {
+   "date": "2026-12-20",
+   "spend_usd": 0,
+   "paid_calls": 0,
+   "brief": "manager FB130 round 2 ($0 only, Google credit used up): A publish exactly status/qa/fb130-mc-master-qa.json publishable_now (HD_PUBLIC=0); B the QA $0 code fixes, not published, wait for re-QA",
+   "qa1": "before any change every step's layer/shadow/cut/post130/finish (and cfg.json, gates.json) copied to <frame>/<step>/qa1/ (cfg.qa1.json, gates.qa1.json); every file older than the QA commit 3e193ca6",
+   "partA": {
+    "status": "published, HD_PUBLIC=0 only (rule 7); review manifests, no wheel_manifest row in the tour file (frontend-dev)",
+    "tool": "scripts/render/fb130_mc/publish_mc.py",
+    "repocheck": "scripts/render/fb130_mc/repocheck_mc.py",
+    "repocheck_result": "MB0: 4 rows, 1 wheel, 2 combos, 0 px outside union; MB1: 6 rows, 3 wheels, 8 combos, 0 px outside union; every repo file sha256-identical to <step>/qa1/",
+    "frames": {
+     "MB0": {
+      "manifest": "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-MB0.json",
+      "rows": [
+       "d-tray",
+       "d-trinket",
+       "d-shelf",
+       "d-sill"
+      ],
+      "wheels": {
+       "sill-vase": [
+        "sill-vase-cj-cream-fluted-column-25",
+        "vase-cj-whitewashed-terracotta-amphora-28"
+       ]
+      },
+      "kept_out": [
+       "d-bedding",
+       "d-candles",
+       "d-pillowcases",
+       "d-throw",
+       "v-bedding-2",
+       "v-candles-2",
+       "v-pillowcases-2",
+       "v-smalls"
+      ]
+     },
+     "MB1": {
+      "manifest": "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-MB1.json",
+      "rows": [
+       "d-bedding",
+       "d-pillowcases",
+       "d-tray",
+       "d-trinket",
+       "d-shelf",
+       "d-sill"
+      ],
+      "wheels": {
+       "sill-vase": [
+        "sill-vase-cj-cream-fluted-column-25",
+        "vase-cj-whitewashed-terracotta-amphora-28"
+       ],
+       "trinket-dish": [
+        "trinket-dish-cj-cream-petal-dish-9",
+        "trinket-dish-aliexpress-retro-raw-rim-dish-8-5"
+       ],
+       "pillowcases": [
+        "pillowcases-cj-linen-pair-coconut-button",
+        "pillowcases-cj-washed-linen-double-ruffle-48x74"
+       ]
+      },
+      "kept_out": [
+       "d-benchthrow",
+       "d-candles",
+       "d-throw",
+       "v-bedding-2",
+       "v-candles-2"
+      ]
+     }
+    },
+    "dropped": "MB0 d-throw-r in no stack (load_cfg drops it; asserted in publish_mc.py)",
+    "asset_rows": 30
+   }
   }
  },
  "round6": {
