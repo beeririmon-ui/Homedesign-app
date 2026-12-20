@@ -24,6 +24,9 @@ def comp(swap, before):
     items = []
     for k in W.order(c):
         kk = swap.get(c['steps'][k]['slot'], k)
+        if before and c['steps'][kk].get('retake_of'):   # a retake: before = the take it replaces, as QA saw it (qa2)
+            kk = c['steps'][kk]['retake_of']
+            c['steps'].setdefault(kk, c['_dropped'][kk])
         dd = q1(kk) if before else W.sdir(c, kk)
         if os.path.exists(os.path.join(dd, 'layer.png')):
             items.append((cv2.imread(os.path.join(dd, 'layer.png'), -1), cv2.imread(os.path.join(dd, 'shadow.png'), -1)))
