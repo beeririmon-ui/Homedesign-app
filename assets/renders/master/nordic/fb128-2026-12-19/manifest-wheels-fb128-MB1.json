@@ -126,6 +126,27 @@
     "grain_ratio": 1.127
    },
    "qa": "status/qa/fb128-nordic-wheels-qa.json round4.layers.MB1.d-candles: PASS"
+  },
+  {
+   "slot": "floor-lamp",
+   "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+   "step": "d-right",
+   "z": 110,
+   "shadow_z": 109,
+   "layer": "layers/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r9.png",
+   "shadow": "shadows/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r9.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "note": "pasted score 3.0 (= before: EDGE x2 in the tripod legs, not the shade, and the LAMP flag, both known since round 3), sharp 0.97, grain 1.16 (in 0.80-1.25; no settle: its grain blend added a third EDGE row in the legs)",
+    "source": "status/fb128-nordic-wheels.json round9.code_fixes_B (pt9.py)"
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round9.layers.MB1.d-right/r9: PASS",
+   "source": "scratch d-right/r9 (scripts/render/fb128_r9/post9.py + settle9.py), sha256 = round9.code_fixes_B",
+   "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-right.json"
   }
  ],
  "wheels": {
@@ -1189,6 +1210,16 @@
    "blend": "screen",
    "px": 1011579,
    "note": "screen x (1 - every alpha of the stack), over the whole composite; the sconce glow inside the linen is in the layer. Kept only with its default (no other sconce option is published)"
+  },
+  {
+   "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+   "slot": "floor-lamp",
+   "step": "d-right",
+   "file": "light/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r9.png",
+   "z": 910,
+   "blend": "screen",
+   "px": 1214395,
+   "note": "screen x (1 - every alpha of the stack), over the whole composite; the shade glow is in the layer. Kept only with its default (no other floor-lamp option is published); light.png unchanged since qa8"
   }
  ],
  "wheels_fb128_r4": {
@@ -1267,6 +1298,27 @@
   "notes": [
    "the top-level `note` rewritten (R4-7: it said there were no light rows)",
    "d-rug is a default row only: the placeholder rug, no SKU, no wheel"
+  ]
+ },
+ "wheels_fb128_r10": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json round10",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round9.publishable_now",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round9); HD_PUBLIC=0 only (rule 7)",
+  "previous": "git history of this file",
+  "tool": "scripts/render/fb128_r10/publish10.py",
+  "repocheck": "scripts/render/fb128_r4/repocheck4.py",
+  "new_files_suffix": "-r9",
+  "added": {
+   "floor-lamp": "d-right"
+  },
+  "replaced": {},
+  "qa_exceptions": [],
+  "kept_out": [
+   "trinket-dish (ruling 6 recolour awaits re-QA)"
+  ],
+  "notes": [
+   "floor-lamp: a default row with its light row (no wheel)"
   ]
  }
 }

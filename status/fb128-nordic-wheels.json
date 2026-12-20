@@ -10817,5 +10817,48 @@
       "total": 76.656,
       "cap": 77.0
     }
+  },
+  "round10": {
+    "date": "2026-12-20",
+    "brief": "FB128 nordic wheels round 10 (manager): A publish the round-9 publishable list at -r9 paths; B $0 code fixes (R9-1, R9-2, R9-3, ruling 6 trinket recolour) for re-QA",
+    "publish": {
+      "tool": "scripts/render/fb128_r10/publish10.py (checks: round9 verdicts PASS; r9 scratch sha256 = round9.code_fixes_B; r9 mtimes before the round-9 QA commit aca37a27; step files = qa8 before the twin swap; z by the cut-order rule; new paths and ids only)",
+      "repocheck_before": "scripts/render/fb128_r4/repocheck4.py MB0 MB1 H0 before A: MB0 54 combos, MB1 36, H0 4, all 0 px outside the union; all identical to scratch",
+      "repocheck_after": "repocheck4.py MB0 MB1 after A (light rows on): MB0 8 rows, 1 light, wheels curtains/throw/bedding/pillowcases/nightstand-vase, 108 combos 0 px; MB1 10 rows, 2 lights, 36 combos 0 px; every published file sha256-identical to scratch",
+      "MB0": {
+        "pillowcases": "d-pillowcases-r r9 is the default row and the wheel default set (-r9 files replace the -r7 files; -r7 rows in assets/manifest.json marked superseded, kept for rollback); v-pillowcases-2r -r8 unchanged; the R8-1 condition lifted from QA's side; d-cushions stays a default row (no wheel, no none option: manager / frontend decision)",
+        "nightstand-vase": "d-vase r9 as a new default row (z 70) + v-jar-r as its wheel option (half wheel, 2 options); QA size exception (h 0.93) recorded in the manifest row, the wheel set, wheels_fb128_r10 and the asset rows",
+        "candle-holders": "d-candles r9 as a new default row (z 90), no wheel; QA SHARP exception (0.60) recorded the same way",
+        "v_jar_r_check": "confirmed the round-4 PASS file: scratch layer.png mtime 00:59:56 / shadow.png 00:35:33 UTC, before round-4 B 7b94ac2a (01:18:48) and the round-4 QA commit 82e22568 (01:32:52), unchanged since (hard links in fb128r8/A, fb128r8/B, fb128r9); every opaque layer pixel equals QA's round-4 composite qa4/mb0_jar.png except 285 px, all under layers above it"
+      },
+      "MB1": {
+        "floor-lamp": "d-right r9 as a new default row (z 110) + its light row (z 910, light.png unchanged since qa8)"
+      },
+      "manifests": [
+        "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB0.json (block wheels_fb128_r10)",
+        "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB1.json (block wheels_fb128_r10)"
+      ],
+      "new_files": {
+        "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/candle-holders/candle-holders-cj-travertine-pedestal-r9.png": "c2405c80dd9b02552633127d93a8d35eee90bad2cf282a7155221f657b6bd870",
+        "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/nightstand-vase/vase-cj-black-matte-stoneware-jar-30-r9.png": "14b7caf8576dd63ef932109bb49275eb819ac1da8e2c1040cf997b4f098e0407",
+        "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png": "ed13369378f1ea2c70a805500530d848a85b0ec85bd16ac24fac6300af18c47f",
+        "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png": "147baa5c64a07374f1cb65cf1c801c1018fb5fa055998f0d12bad22c99eb3914",
+        "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r9.png": "49e452c2137c670c791427ef5236d58a16e5cf08918fe1a9a50bdad91ece544f",
+        "assets/renders/master/nordic/fb128-2026-12-19/light/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r9.png": "33c2234c96f98a600afab05e5f1f1e77d487fb70255c3ff24e70741bfe55fea2",
+        "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/candle-holders/candle-holders-cj-travertine-pedestal-r9.png": "8dea64c2c2d8d12d8c7f791650126fbc5e46c2c4b5197ce1e7ac21561c0af789",
+        "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/nightstand-vase/vase-cj-black-matte-stoneware-jar-30-r9.png": "24a37dc1843e48b95be9175e5da84ca21175d126f53b9a4a7790f4b1f48884b9",
+        "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png": "a244c327dc21ec2cc10760c70a9dd54b5ddde21bd985b233ae05c9347c4fc0a0",
+        "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png": "9fe78538dd69929171b34a84d7c154a9056f6263e999042684963c8136c4c68c",
+        "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB1/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r9.png": "2e2f93fda0e20b0947a787cea22f7d99ecb0dc8e836e4ab3cf731205e0a8cf1f"
+      },
+      "assets_manifest": "11 new rows (-r9, incl. the MB1 light); the 2 MB0 pillowcases -r7 rows marked superseded (superseded_by the -r9 files); both manifest rows updated",
+      "scratch_twin": "the step dirs of MB0 d-pillowcases-r, d-vase, d-candles and MB1 d-right now hold the r9 files (new inodes); qa8/ keeps the earlier files",
+      "eye": "repo-only composite read at x2: d-vase and v-jar-r on the nightstand natural with no trinket row; MB1 lamp lit; MB0 candles identical to the gate stack QA passed (a faint light band on the nightstand top at the holder bases is in both, info for QA)",
+      "HD_PUBLIC": 0
+    },
+    "spend": {
+      "this_round_usd": 0.0,
+      "calls": 0
+    }
   }
 }

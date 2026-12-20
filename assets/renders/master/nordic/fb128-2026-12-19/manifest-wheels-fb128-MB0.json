@@ -50,20 +50,20 @@
    "step": "d-pillowcases-r",
    "z": 30,
    "shadow_z": 29,
-   "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png",
-   "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png",
+   "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png",
+   "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png",
    "blend": "layer: straight alpha over; shadow: multiply, under the layer",
    "card": "data/products/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.json",
    "rnd2": {
     "changed_outside": 0
    },
    "pasted": {
-    "score": 0.0,
-    "fails": [],
-    "sharp_ratio": 0.996,
-    "grain_ratio": 0.807
+    "note": "pasted score 0.0 (= before), sharp 0.92, grain 0.80 (at the bound), SHADOW 0 rows",
+    "source": "status/fb128-nordic-wheels.json round9.code_fixes_B (pt9.py)"
    },
-   "qa": "status/qa/fb128-nordic-wheels-qa.json round7.layers.MB0.d-pillowcases-r: PASS (only together with d-cushions; see R7-1)"
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round9.layers.MB0.d-pillowcases-r/r9: PASS (R8-1 closed)",
+   "source": "scratch d-pillowcases-r/r9 (scripts/render/fb128_r9/post9.py + settle9.py), sha256 = round9.code_fixes_B",
+   "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-pillowcases-r.json"
   },
   {
    "slot": "cushions",
@@ -130,6 +130,50 @@
     "grain_ratio": 1.061
    },
    "qa": "status/qa/fb128-nordic-wheels-qa.json round4.layers.MB0.d-bedwall-r: PASS"
+  },
+  {
+   "slot": "nightstand-vase",
+   "product": "vase-cj-white-plum-hand-thrown",
+   "step": "d-vase",
+   "z": 70,
+   "shadow_z": 69,
+   "layer": "layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png",
+   "shadow": "shadows/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/vase/vase-cj-white-plum-hand-thrown.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "note": "pasted score 0.62 (default before 0.47), sharp 0.93, grain 1.065, only CONTACT (indicative)",
+    "source": "status/fb128-nordic-wheels.json round9.code_fixes_B (pt9.py)"
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round9.layers.MB0.d-vase/r9: PASS with a size exception",
+   "source": "scratch d-vase/r9 (scripts/render/fb128_r9/post9.py + settle9.py), sha256 = round9.code_fixes_B",
+   "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-bedwall.json",
+   "qa_exception": "QA exception (round9.layers.MB0.d-vase/r9): size h 0.93 of the 33 cm card (174 px against 187.3 expected; w 0.98, H/W -4.5%). Granted for this layer only; not a general licence"
+  },
+  {
+   "slot": "candle-holders",
+   "product": "candle-holders-cj-travertine-pedestal",
+   "step": "d-candles",
+   "z": 90,
+   "shadow_z": 89,
+   "layer": "layers/MB0/candle-holders/candle-holders-cj-travertine-pedestal-r9.png",
+   "shadow": "shadows/MB0/candle-holders/candle-holders-cj-travertine-pedestal-r9.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/candle-holders/candle-holders-cj-travertine-pedestal.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "note": "GATE MISS for QA to rule: pasted SHARP 0.60 (band 0.85-1.15; before 0.91). The old 0.91 came from the fringe itself (qa8 RGB with the new alpha measures 0.93, the new RGB with the old alpha 0.54): the clean edge is a 1-px anti-aliased step against a wall of nearly the same tone. The finish's own sharpen (edge unsharp 2.4) reaches 0.82-0.88 only by bringing the dotted fringe back, so it was not used. Grain settled 0.78 -> 0.92; score 3.42 (before 1.5). The eye: clean at x1 and x2",
+    "source": "status/fb128-nordic-wheels.json round9.code_fixes_B (pt9.py)"
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round9.layers.MB0.d-candles/r9: PASS with a SHARP gate exception (0.60 against 0.85-1.15)",
+   "source": "scratch d-candles/r9 (scripts/render/fb128_r9/post9.py + settle9.py), sha256 = round9.code_fixes_B",
+   "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-bedwall.json",
+   "qa_exception": "QA exception (round9.layers.MB0.d-candles/r9): pasted SHARP 0.60 against the 0.85-1.15 band, ruled by eye (the clean 1-px edge against a wall of nearly the same tone). Granted for this layer only"
   }
  ],
  "wheels": {
@@ -612,27 +656,31 @@
      "slot": "pillowcases",
      "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
      "card": "data/products/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.json",
-     "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png",
-     "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png",
+     "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png",
+     "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png",
      "studio": "assets/renders/wheel-studio/warm-modern/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-pillowcases-r.json",
-     "source": "the frame's default row of this manifest (unchanged)",
+     "source": "the frame's default row of this manifest (d-pillowcases-r r9, R8-1 fix)",
      "alpha_px": null,
      "rnd2": {
       "changed_outside": 0
      },
      "pasted": {
-      "score": 0.0,
-      "fails": [],
-      "sharp_ratio": 0.996,
-      "grain_ratio": 0.807
+      "note": "pasted score 0.0 (= before), sharp 0.92, grain 0.80 (at the bound), SHADOW 0 rows",
+      "source": "status/fb128-nordic-wheels.json round9.code_fixes_B (pt9.py)"
      },
      "qa": {
-      "verdict": "PASS",
-      "note": "status/qa/fb128-nordic-wheels-qa.json round7.layers.MB0.d-pillowcases-r: PASS (only together with d-cushions; see R7-1)"
+      "verdict": "PASS (R8-1 closed)",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round9.layers.MB0.d-pillowcases-r/r9: PASS (R8-1 closed)"
      },
      "light": null,
-     "default": true
+     "default": true,
+     "replaces": {
+      "old": {
+       "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png",
+       "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png"
+      }
+     }
     },
     "pillowcases-cj-linen-pair-coconut-button": {
      "step": "v-pillowcases-2r",
@@ -678,6 +726,76 @@
       "verdict": "PASS (x-only stretch accepted for this layer)",
       "note": "status/qa/fb128-nordic-wheels-qa.json round8.layers.MB0.v-pillowcases-2r"
      },
+     "light": null,
+     "default": false
+    }
+   }
+  },
+  "nightstand-vase": {
+   "slot": "nightstand-vase",
+   "z": 70,
+   "shadow_z": 69,
+   "default": "vase-cj-white-plum-hand-thrown",
+   "order": [
+    "vase-cj-white-plum-hand-thrown",
+    "vase-cj-black-matte-stoneware-jar-30"
+   ],
+   "sets": {
+    "vase-cj-white-plum-hand-thrown": {
+     "step": "d-vase",
+     "slot": "nightstand-vase",
+     "product": "vase-cj-white-plum-hand-thrown",
+     "card": "data/products/vase/vase-cj-white-plum-hand-thrown.json",
+     "layer": "layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png",
+     "shadow": "shadows/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png",
+     "studio": null,
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-bedwall.json",
+     "source": "the frame's default row of this manifest (unchanged)",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "note": "pasted score 0.62 (default before 0.47), sharp 0.93, grain 1.065, only CONTACT (indicative)",
+      "source": "status/fb128-nordic-wheels.json round9.code_fixes_B (pt9.py)"
+     },
+     "qa": {
+      "verdict": "PASS with a size exception",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round9.layers.MB0.d-vase/r9: PASS with a size exception"
+     },
+     "qa_exception": "QA exception (round9.layers.MB0.d-vase/r9): size h 0.93 of the 33 cm card (174 px against 187.3 expected; w 0.98, H/W -4.5%). Granted for this layer only; not a general licence",
+     "light": null,
+     "default": true
+    },
+    "vase-cj-black-matte-stoneware-jar-30": {
+     "step": "v-jar-r",
+     "slot": "nightstand-vase",
+     "product": "vase-cj-black-matte-stoneware-jar-30",
+     "card": "data/products/vase/vase-cj-black-matte-stoneware-jar-30.json",
+     "layer": "layers/MB0/nightstand-vase/vase-cj-black-matte-stoneware-jar-30-r9.png",
+     "shadow": "shadows/MB0/nightstand-vase/vase-cj-black-matte-stoneware-jar-30-r9.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/master/sill-vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-jar-r.json",
+     "source": "nano-banana-2 2K crop edit (retake, ref: our style-4 still), registered, cut and finished in code; outline re-cut to our still (status/fb128-nordic-wheels.json round4.fixes)",
+     "rnd2": {
+      "changed_outside": 0,
+      "note": "round4 gates; with the r9 vase: QA round9 publishable_now and repocheck4 here"
+     },
+     "pasted": {
+      "rnd2": 0,
+      "score": 3.2,
+      "fails": [
+       "LIGHT 35 deg (indicative)",
+       "BLACK -15.0"
+      ],
+      "sharp": 0.963,
+      "grain": 1.14,
+      "pix": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round4.layers.MB0.v-jar-r (true black = the G3 exception, BLACK -15.0)"
+     },
+     "scratch_check": "v-jar-r: the scratch layer.png (mtime 00:59:56 UTC) and shadow.png (00:35:33) predate the round-4 B commit 7b94ac2a (01:18:48) and the round-4 QA commit 82e22568 (01:32:52), and are unchanged since (hard-linked into the fb128r8/A, fb128r8/B and fb128r9 gate copies); every opaque pixel of the layer equals QA's round-4 composite scratchpad/qa4/mb0_jar.png except 285 px, all under layers above it (trinket, candles, lamp, basket)",
      "light": null,
      "default": false
     }
@@ -1310,27 +1428,31 @@
      "slot": "pillowcases",
      "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
      "card": "data/products/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.json",
-     "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png",
-     "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png",
+     "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png",
+     "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png",
      "studio": "assets/renders/wheel-studio/warm-modern/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-pillowcases-r.json",
-     "source": "the frame's default row of this manifest (unchanged)",
+     "source": "the frame's default row of this manifest (d-pillowcases-r r9, R8-1 fix)",
      "alpha_px": null,
      "rnd2": {
       "changed_outside": 0
      },
      "pasted": {
-      "score": 0.0,
-      "fails": [],
-      "sharp_ratio": 0.996,
-      "grain_ratio": 0.807
+      "note": "pasted score 0.0 (= before), sharp 0.92, grain 0.80 (at the bound), SHADOW 0 rows",
+      "source": "status/fb128-nordic-wheels.json round9.code_fixes_B (pt9.py)"
      },
      "qa": {
-      "verdict": "PASS",
-      "note": "status/qa/fb128-nordic-wheels-qa.json round7.layers.MB0.d-pillowcases-r: PASS (only together with d-cushions; see R7-1)"
+      "verdict": "PASS (R8-1 closed)",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round9.layers.MB0.d-pillowcases-r/r9: PASS (R8-1 closed)"
      },
      "light": null,
-     "default": true
+     "default": true,
+     "replaces": {
+      "old": {
+       "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png",
+       "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png"
+      }
+     }
     },
     "pillowcases-cj-linen-pair-coconut-button": {
      "step": "v-pillowcases-2r",
@@ -1421,6 +1543,120 @@
    "pillowcases: a half wheel (2 options); the third waits for the manager's decision on rule g.3 (QA round8 fix_list: \"decide whether the 2-option pillowcases wheel is enough\")",
    "cushions stays a default row only (no wheel, no none option)",
    "the pillowcases wheel is published only while d-cushions stays a default row with no 'none' option: R8-1 (status/qa/fb128-nordic-wheels-qa.json round8) is about d-pillowcases-r with the cushion off; the R8-1 fix of d-pillowcases-r awaits re-QA (round 9 B) and is not in this manifest"
+  ]
+ },
+ "nightstand-vase": {
+  "wheel": {
+   "slot": "nightstand-vase",
+   "z": 70,
+   "shadow_z": 69,
+   "default": "vase-cj-white-plum-hand-thrown",
+   "order": [
+    "vase-cj-white-plum-hand-thrown",
+    "vase-cj-black-matte-stoneware-jar-30"
+   ],
+   "sets": {
+    "vase-cj-white-plum-hand-thrown": {
+     "step": "d-vase",
+     "slot": "nightstand-vase",
+     "product": "vase-cj-white-plum-hand-thrown",
+     "card": "data/products/vase/vase-cj-white-plum-hand-thrown.json",
+     "layer": "layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png",
+     "shadow": "shadows/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png",
+     "studio": null,
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-bedwall.json",
+     "source": "the frame's default row of this manifest (unchanged)",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "note": "pasted score 0.62 (default before 0.47), sharp 0.93, grain 1.065, only CONTACT (indicative)",
+      "source": "status/fb128-nordic-wheels.json round9.code_fixes_B (pt9.py)"
+     },
+     "qa": {
+      "verdict": "PASS with a size exception",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round9.layers.MB0.d-vase/r9: PASS with a size exception"
+     },
+     "qa_exception": "QA exception (round9.layers.MB0.d-vase/r9): size h 0.93 of the 33 cm card (174 px against 187.3 expected; w 0.98, H/W -4.5%). Granted for this layer only; not a general licence",
+     "light": null,
+     "default": true
+    },
+    "vase-cj-black-matte-stoneware-jar-30": {
+     "step": "v-jar-r",
+     "slot": "nightstand-vase",
+     "product": "vase-cj-black-matte-stoneware-jar-30",
+     "card": "data/products/vase/vase-cj-black-matte-stoneware-jar-30.json",
+     "layer": "layers/MB0/nightstand-vase/vase-cj-black-matte-stoneware-jar-30-r9.png",
+     "shadow": "shadows/MB0/nightstand-vase/vase-cj-black-matte-stoneware-jar-30-r9.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/master/sill-vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-jar-r.json",
+     "source": "nano-banana-2 2K crop edit (retake, ref: our style-4 still), registered, cut and finished in code; outline re-cut to our still (status/fb128-nordic-wheels.json round4.fixes)",
+     "rnd2": {
+      "changed_outside": 0,
+      "note": "round4 gates; with the r9 vase: QA round9 publishable_now and repocheck4 here"
+     },
+     "pasted": {
+      "rnd2": 0,
+      "score": 3.2,
+      "fails": [
+       "LIGHT 35 deg (indicative)",
+       "BLACK -15.0"
+      ],
+      "sharp": 0.963,
+      "grain": 1.14,
+      "pix": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round4.layers.MB0.v-jar-r (true black = the G3 exception, BLACK -15.0)"
+     },
+     "scratch_check": "v-jar-r: the scratch layer.png (mtime 00:59:56 UTC) and shadow.png (00:35:33) predate the round-4 B commit 7b94ac2a (01:18:48) and the round-4 QA commit 82e22568 (01:32:52), and are unchanged since (hard-linked into the fb128r8/A, fb128r8/B and fb128r9 gate copies); every opaque pixel of the layer equals QA's round-4 composite scratchpad/qa4/mb0_jar.png except 285 px, all under layers above it (trinket, candles, lamp, basket)",
+     "light": null,
+     "default": false
+    }
+   }
+  }
+ },
+ "wheels_fb128_r10": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json round10",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round9.publishable_now",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round9); HD_PUBLIC=0 only (rule 7)",
+  "previous": "git history of this file",
+  "tool": "scripts/render/fb128_r10/publish10.py",
+  "repocheck": "scripts/render/fb128_r4/repocheck4.py",
+  "new_files_suffix": "-r9",
+  "added": {
+   "pillowcases": "d-pillowcases-r",
+   "nightstand-vase": "d-vase (default row) + v-jar-r (wheel)",
+   "candle-holders": "d-candles"
+  },
+  "replaced": {
+   "MB0 pillowcases": {
+    "old": {
+     "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png",
+     "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png"
+    },
+    "new": {
+     "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png",
+     "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png"
+    }
+   }
+  },
+  "qa_exceptions": [
+   "QA exception (round9.layers.MB0.d-vase/r9): size h 0.93 of the 33 cm card (174 px against 187.3 expected; w 0.98, H/W -4.5%). Granted for this layer only; not a general licence",
+   "QA exception (round9.layers.MB0.d-candles/r9): pasted SHARP 0.60 against the 0.85-1.15 band, ruled by eye (the clean 1-px edge against a wall of nearly the same tone). Granted for this layer only"
+  ],
+  "kept_out": [
+   "MB0 d-right (R9-1) and d-magazine (R9-2): round 10 B code fixes await re-QA; they go together (the lamp's lower middle leg lives in d-magazine)",
+   "trinket-dish (ruling 6 recolour awaits re-QA)"
+  ],
+  "notes": [
+   "pillowcases: the default is d-pillowcases-r r9 (R8-1 closed); the round-9 condition (no cushions none while R8-1 is open) is lifted from QA's side (round9.cushions_none). d-cushions stays a default row: a none option is the manager's and the frontend's decision",
+   "pillowcases: still a half wheel (2 options); the third waits for rule g.3",
+   "nightstand-vase: a half wheel (2 options: d-vase, v-jar-r); v-jar-r: the scratch layer.png (mtime 00:59:56 UTC) and shadow.png (00:35:33) predate the round-4 B commit 7b94ac2a (01:18:48) and the round-4 QA commit 82e22568 (01:32:52), and are unchanged since (hard-linked into the fb128r8/A, fb128r8/B and fb128r9 gate copies); every opaque pixel of the layer equals QA's round-4 composite scratchpad/qa4/mb0_jar.png except 285 px, all under layers above it (trinket, candles, lamp, basket)",
+   "QA exception (round9.layers.MB0.d-vase/r9): size h 0.93 of the 33 cm card (174 px against 187.3 expected; w 0.98, H/W -4.5%). Granted for this layer only; not a general licence",
+   "QA exception (round9.layers.MB0.d-candles/r9): pasted SHARP 0.60 against the 0.85-1.15 band, ruled by eye (the clean 1-px edge against a wall of nearly the same tone). Granted for this layer only"
   ]
  }
 }
