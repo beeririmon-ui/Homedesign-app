@@ -940,5 +940,135 @@
    "fail": 7,
    "hold": 0
   }
+ },
+ "round5": {
+  "date": "2026-12-20",
+  "by": "qa-agent",
+  "scope": "FB128 round 5 re-QA, changed layers only (EFF1.2): status/fb128-nordic-wheels.json round5.awaits_reQA (MB0 d-bedding, v-bedding-3, v-bedding-4; H0 d-storage, v-key-tray-2), all 9 MB0 bedding x throw combinations with the pillowcases and cushions on and off, and a spot check of the round-5 A publish (MB0 bedside-sconces, MB1 candle-holders and rug)",
+  "method": [
+   "independent recomposite from the scratch layers (wheel_fb128.load_cfg/canvas_of/compose, light rows screen x (1 - every alpha)); each changed layer against its <step>/qa4/ version at the same crop",
+   "eye at x1 and x2 (x3-x6 only to locate what was seen at x2); high-pass grain (image minus Gaussian sigma 2, std) inside and around the smoothed box; connected components and opaque near-black counts on the H0 layers; changed-pixel bbox qa4 -> r5 per MB0 layer",
+   "18 MB0 composites: 3 beddings x 3 throws x (pillowcases + cushions on / off), whole bed at x1, band under the pillows at x2",
+   "published files: sha256 of every round-5 A layer/shadow/light file against the scratch file, scratch mtimes against the round-4 B commit (7b94ac2a, 01:18 UTC) and the round-4 QA commit (82e22568, 01:32 UTC), manifest rows read",
+   "RND2 taken from the round5 gates (rnd2_5.py support check, 18 MB0 and 2 H0 combinations 0); no render, no spend, nothing published, no approval changed"
+  ],
+  "bottom_line": "FAIL for the batch: 3 of 5 layers pass, 2 fail. R4-1, R4-2, R4-4, R4-5 and R4-6 are fixed. v-bedding-3/4 fail on a new defect from the R4-3 fix: the blotch box was smoothed to a grainless blur (grain 0.9 against 5.7-6.4 around it), so it reads as a defocused smudge at x2 and a soft blob at x1. New whole wheel: MB0 throw (d-throw, v-throw-2, v-throw-5) on the d-bedding default row, with the pillowcases and cushions left out. New default rows: MB0 d-bedding, H0 d-storage. The round-5 A publish matches the files QA passed in round 4.",
+  "findings": [
+   {
+    "id": "R5-1",
+    "severity": "medium",
+    "owner": "render-agent",
+    "text": "MB0 v-bedding-3 and v-bedding-4: the R4-3 blotches are gone, but the d-bedding smoothing (box 400-536 x 1362-1482, median 45, grain 0.2) was copied as is onto layers with much coarser grain. The box is now a grainless blur: high-pass std 0.91 / 0.87, against 5.74 / 6.38 around it and 6.15 / 5.93 before. In d-bedding it is 2.58 against 3.54. It also softens the sun-patch corner and the dark fold edge, so it reads as an out-of-focus smudge at x2 and a soft blob at x1, with every throw. Fix ($0): keep the inpaint of the dark spots only, re-add this layer's own grain at its level (grain about 1.0, not 0.2), and keep the sun-patch and fold edges sharp as in d-bedding."
+   },
+   {
+    "id": "R5-2",
+    "severity": "low",
+    "owner": "render-agent",
+    "text": "For information (below the threshold): (a) MB0 left of the drape, a faint smear of the floorboard streaks right at the drape edge, and a faint vertical joint on the skirting by the drape (x3 only); (b) v-bedding-3/4 at the left start of the rebuilt band (about 1410-1430, 960-1000), a faint box edge, plus a dark 2-3 px dot (about 1425, 970), present in qa4 too, x3 only; (c) v-bedding-3/4 tiny dark specks on the sunlit duvet by the throw's top-right edge (about 1830-1870, 995-1005), pre-existing; (d) d-bedding brown specks above the rebuilt hem are now fine dots, x3 only; (e) H0 v-key-tray-2 front face is now one smooth face, a little flatter in texture than the top, with a faint grey streak at its lower left (about 1960-1997, 1015-1018), x6 only."
+   },
+   {
+    "id": "R5-3",
+    "severity": "medium",
+    "owner": "render-agent + manager (retake)",
+    "text": "Noted, not counted against the bedding: the grey and white dashes on the v-bedding-4 pillow line (about 1507-1650 x 950-956) are gone with the pillowcases off and come back with them on, so they are in the d-pillowcases bottom edge. They go with the open d-pillowcases retake (width 1.26x)."
+   }
+  ],
+  "layers": {
+   "MB0": {
+    "d-bedding": {
+     "verdict": "PASS",
+     "note": "R4-1: left of the drape the mattress ghost is gone; the skirting top line and the floor line run on unbroken behind the drape at x1 and x2. R4-2: the foot hem is a smooth soft wave onto the rail, no ragged edge, no brown stains, no pale blob, x2. The changed pixels sit only in 205-1267 x 1282-1526; the R3-1 smoothed lobe is unchanged from qa4 (0 px changed in the box). See R5-2a, R5-2d"
+    },
+    "v-bedding-3": {
+     "verdict": "FAIL",
+     "reason": "R4-1 fixed (as d-bedding). R4-4 fixed: with v-throw-2 the band under the pillows has no hard line and no white dashes, x1 and x2. R4-3: the blotches are gone, but replaced by a grainless blur patch that is visible at x2 and reads as a soft blob at x1 (R5-1)",
+     "severity": "medium",
+     "owner": "render-agent"
+    },
+    "v-bedding-4": {
+     "verdict": "FAIL",
+     "reason": "as v-bedding-3: R4-1 and R4-4 fixed, R5-1 blur patch. The pillow-line dashes belong to d-pillowcases (R5-3), not to this layer",
+     "severity": "medium",
+     "owner": "render-agent"
+    }
+   },
+   "H0": {
+    "d-storage": {
+     "verdict": "PASS",
+     "note": "R4-5: one alpha component (52223 px), so the white specks are gone; 0 opaque near-black px; the base contour is a smooth anti-aliased arc at x2; the contact shadow is kept (px<230: 9089 against 9063 in qa4), so the basket stays grounded at x1"
+    },
+    "v-key-tray-2": {
+     "verdict": "PASS",
+     "note": "R4-6: the groove is gone (0 px under grey 90 in 2026-2082 x 980-1000; the row minimum is 99 or more). The front face is one face with a smooth falloff (row means 190 -> 117), no seam, and at x2 the tray reads as one plain rounded slab, as our still. See R5-2e. The wheel still waits for its default d-console (size 0.89 of the card, round 1)"
+    }
+   }
+  },
+  "combinations_MB0": {
+   "built": [
+    "d-bedding x d-throw",
+    "d-bedding x v-throw-2",
+    "d-bedding x v-throw-5",
+    "v-bedding-3 x d-throw",
+    "v-bedding-3 x v-throw-2",
+    "v-bedding-3 x v-throw-5",
+    "v-bedding-4 x d-throw",
+    "v-bedding-4 x v-throw-2",
+    "v-bedding-4 x v-throw-5"
+   ],
+   "each": "with d-pillowcases + d-cushions on, and with both off; whole bed at x1, band under the pillows at x2",
+   "result": "all 18 read as a natural bed at x1. d-bedding is clean in all 6. v-bedding-3/4 carry R5-1 with every throw, on and off. The band under the pillows is clean with v-throw-2 on every bedding. With the pillowcases and cushions off, the plate pillow shows under the headboard: clean, no gap and no ghost edge, natural but sparser. The v-bedding-4 pillow-line dashes show only with the pillowcases on (R5-3). The throw layers are unchanged since round 4 (mtimes before 7b94ac2a), and their edges are clean at x2"
+  },
+  "published_round5_A": {
+   "verdict": "PASS",
+   "MB0": "bedside-sconces d-bedwall-r layer, shadow and light row (-r4 paths): sha256-identical to scratch MB0/d-bedwall-r/{layer,shadow,light}.png. Scratch mtimes 2026-12-19 23:01 to 2026-12-20 00:59, all before 7b94ac2a, so these are the files passed in round 4. The manifest has only curtains + bedside-sconces default rows, one light row and the curtains wheel; no bedding/throw/pillowcase/cushion row",
+   "MB1": "candle-holders d-candles layer + shadow, and the d-rug default row layer + shadow (-r4 paths, placeholder: true): sha256-identical to scratch MB1/d-candles and MB1/d-rug. Mtimes 00:36-01:00, before 7b94ac2a. The rug row sits first in `layers` (lowest z). The stale top-level note (R4-7) is rewritten"
+  },
+  "publishable_now": {
+   "rule": "HD_PUBLIC=0, manifest-wheels only, as round 4. Adds to what is already published (round 1, round 4 A, round 5 A). Run repocheck4 (RND2 0 over every combination, light rows included) on the new manifest before the commit",
+   "whole_wheels": {
+    "MB0": [
+     "throw: d-throw (default), v-throw-2, v-throw-5, on the d-bedding default row; the bedding options stay out (G1 caveat and R5-1). The pillowcases and cushions slots stay out (d-pillowcases FAIL width; d-cushions waits for it); checked natural with them off"
+    ],
+    "MB1": [],
+    "H0": []
+   },
+   "default_rows": {
+    "MB0": [
+     "bedding: d-bedding (default row only; v-bedding-3/4 stay out, so the bedding wheel is not whole)"
+    ],
+    "H0": [
+     "storage-boxes: d-storage (a default row; no option)"
+    ]
+   },
+   "notes": [
+    "MB0 stays out: v-bedding-3, v-bedding-4 (R5-1), d-pillowcases (width retake), d-cushions (waits for d-pillowcases), v-pillowcases-2, d-vase/v-jar-r, trinket (HOLD R3-4), candles, floor-lamp, magazine, v-sconces-2",
+    "H0 stays out: the key-tray wheel (d-console size; v-key-tray-2 and v-key-tray-3 pass and wait for it, unless the manager takes the documented size exception), basket",
+    "MB1: nothing new"
+   ]
+  },
+  "fix_list": [
+   {
+    "owner": "render-agent",
+    "what": "MB0 v-bedding-3/4 R5-1: redo the blotch box with this layer's grain (about 1.0) and the sun-patch and fold edges kept; re-QA only this box, with every throw ($0)"
+   },
+   {
+    "owner": "render-agent + manager",
+    "what": "still open: MB0 d-pillowcases width (retake) with its bottom-edge dashes (R5-3), MB0 d-vase size and outline, MB0 d-right/d-magazine, MB0 d-candles fringe, MB1 d-right, MB1 v-bedding-4, H0 d-basket (retake), H0 d-console size (or the manager's exception), the v-sconces-2 and raw-rim dish retakes"
+   },
+   {
+    "owner": "master-designer",
+    "what": "R3-4 Sand tray tone (unchanged, HOLD)"
+   },
+   {
+    "owner": "manager",
+    "what": "backlog-low: R5-2 (for information only); R4-8a still open"
+   }
+  ],
+  "counts": {
+   "layers": 5,
+   "pass": 3,
+   "fail": 2,
+   "hold": 0
+  }
  }
 }
