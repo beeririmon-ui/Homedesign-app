@@ -548,11 +548,11 @@
      "slot": "bedding",
      "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
      "card": "data/products/master/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.json",
-     "layer": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r6.png",
-     "shadow": "shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r6.png",
+     "layer": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png",
+     "shadow": "shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png",
      "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-bedding-4.webp",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-bedding-4.json",
-     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/, fb128_r5/, fb128_r6/postfix6.py)",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/, fb128_r5/, fb128_r6/postfix6.py, fb128_r8/post8.py r72)",
      "alpha_px": 946995,
      "shadow_px": 9216,
      "bbox_px": [
@@ -577,17 +577,106 @@
       ],
       "edge_rows_x1": 2,
       "shadow_rows_x1": 0,
-      "sharp_ratio": 0.907,
-      "grain_ratio": 0.995
+      "sharp_ratio": 0.952,
+      "grain_ratio": 1.005
      },
      "pixcheck": {
       "x1": "no copy",
       "x3": "no copy"
      },
      "qa": {
+      "verdict": "PASS (R7-2 closed)",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round8.layers.MB0.v-bedding-4/r8"
+     },
+     "light": null,
+     "default": false,
+     "replaces": {
+      "layer": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r6.png",
+      "shadow": "shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r6.png"
+     }
+    }
+   }
+  },
+  "pillowcases": {
+   "slot": "pillowcases",
+   "z": 30,
+   "shadow_z": 29,
+   "default": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+   "order": [
+    "pillowcases-cj-pure-linen-envelope-pair-48x74",
+    "pillowcases-cj-linen-pair-coconut-button"
+   ],
+   "sets": {
+    "pillowcases-cj-pure-linen-envelope-pair-48x74": {
+     "step": "d-pillowcases-r",
+     "slot": "pillowcases",
+     "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+     "card": "data/products/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.json",
+     "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png",
+     "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-pillowcases-r.json",
+     "source": "the frame's default row of this manifest (unchanged)",
+     "alpha_px": null,
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "sharp_ratio": 0.996,
+      "grain_ratio": 0.807
+     },
+     "qa": {
       "verdict": "PASS",
-      "note": "R5-1 fixed, as v-bedding-3. Against qa5 only 400-537 x 1361-1480 changed (14848 px); alpha and shadow identical. x1 and x2 natural with every throw, textiles on and off. Gates: RND2 0, score 2.0 (default 3.0), sharp 0.907, grain 0.995, no copy. Colour, for the whole-wheel decision (the round-3 note): median layer L 60 C 17.5 h 77 against our still bedding-4 L 60 C 16.5 h 76, within range; it reads as raw jute, warmer in the winter sun, like the default. See R6-1, R6-2",
-      "round": "round6"
+      "note": "status/qa/fb128-nordic-wheels-qa.json round7.layers.MB0.d-pillowcases-r: PASS (only together with d-cushions; see R7-1)"
+     },
+     "light": null,
+     "default": true
+    },
+    "pillowcases-cj-linen-pair-coconut-button": {
+     "step": "v-pillowcases-2r",
+     "slot": "pillowcases",
+     "product": "pillowcases-cj-linen-pair-coconut-button",
+     "card": "data/products/master/pillowcases/pillowcases-cj-linen-pair-coconut-button.json",
+     "layer": "layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8.png",
+     "shadow": "shadows/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-pillowcases-2.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-pillowcases-2r.json",
+     "source": "nano-banana-2 2K crop edit (ref: our still pillowcases-2), registered, cut (fb128_r7/pillow7.py) and finished in code, x-only stretch to the card (fb128_r8/edit8.py stretch; QA round8: accepted for this layer only)",
+     "alpha_px": 130381,
+     "shadow_px": 23100,
+     "bbox_px": [
+      906,
+      748,
+      1815,
+      924
+     ],
+     "rnd2": {
+      "changed_outside": 0,
+      "combos_54": "status/fb128-nordic-wheels.json round8 retake_C gates rnd2_54"
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 463,
+      "median_residual_px": 0.458,
+      "unchanged_share": 0.7756
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.104,
+      "grain_ratio": 0.908
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS (x-only stretch accepted for this layer)",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round8.layers.MB0.v-pillowcases-2r"
      },
      "light": null,
      "default": false
@@ -1106,11 +1195,11 @@
      "slot": "bedding",
      "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
      "card": "data/products/master/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.json",
-     "layer": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r6.png",
-     "shadow": "shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r6.png",
+     "layer": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png",
+     "shadow": "shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png",
      "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-bedding-4.webp",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-bedding-4.json",
-     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/, fb128_r5/, fb128_r6/postfix6.py)",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/, fb128_r5/, fb128_r6/postfix6.py, fb128_r8/post8.py r72)",
      "alpha_px": 946995,
      "shadow_px": 9216,
      "bbox_px": [
@@ -1135,20 +1224,23 @@
       ],
       "edge_rows_x1": 2,
       "shadow_rows_x1": 0,
-      "sharp_ratio": 0.907,
-      "grain_ratio": 0.995
+      "sharp_ratio": 0.952,
+      "grain_ratio": 1.005
      },
      "pixcheck": {
       "x1": "no copy",
       "x3": "no copy"
      },
      "qa": {
-      "verdict": "PASS",
-      "note": "R5-1 fixed, as v-bedding-3. Against qa5 only 400-537 x 1361-1480 changed (14848 px); alpha and shadow identical. x1 and x2 natural with every throw, textiles on and off. Gates: RND2 0, score 2.0 (default 3.0), sharp 0.907, grain 0.995, no copy. Colour, for the whole-wheel decision (the round-3 note): median layer L 60 C 17.5 h 77 against our still bedding-4 L 60 C 16.5 h 76, within range; it reads as raw jute, warmer in the winter sun, like the default. See R6-1, R6-2",
-      "round": "round6"
+      "verdict": "PASS (R7-2 closed)",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round8.layers.MB0.v-bedding-4/r8"
      },
      "light": null,
-     "default": false
+     "default": false,
+     "replaces": {
+      "layer": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r6.png",
+      "shadow": "shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r6.png"
+     }
     }
    }
   }
@@ -1200,6 +1292,135 @@
   ],
   "notes": [
    "pillowcases and cushions are default rows only (no wheels); published together, never one without the other (R7-1: without the cushion the gap shadow of d-pillowcases-r reads as a grey ring)"
+  ]
+ },
+ "pillowcases": {
+  "wheel": {
+   "slot": "pillowcases",
+   "z": 30,
+   "shadow_z": 29,
+   "default": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+   "order": [
+    "pillowcases-cj-pure-linen-envelope-pair-48x74",
+    "pillowcases-cj-linen-pair-coconut-button"
+   ],
+   "sets": {
+    "pillowcases-cj-pure-linen-envelope-pair-48x74": {
+     "step": "d-pillowcases-r",
+     "slot": "pillowcases",
+     "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+     "card": "data/products/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.json",
+     "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png",
+     "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-pillowcases-r.json",
+     "source": "the frame's default row of this manifest (unchanged)",
+     "alpha_px": null,
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "sharp_ratio": 0.996,
+      "grain_ratio": 0.807
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round7.layers.MB0.d-pillowcases-r: PASS (only together with d-cushions; see R7-1)"
+     },
+     "light": null,
+     "default": true
+    },
+    "pillowcases-cj-linen-pair-coconut-button": {
+     "step": "v-pillowcases-2r",
+     "slot": "pillowcases",
+     "product": "pillowcases-cj-linen-pair-coconut-button",
+     "card": "data/products/master/pillowcases/pillowcases-cj-linen-pair-coconut-button.json",
+     "layer": "layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8.png",
+     "shadow": "shadows/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-pillowcases-2.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-pillowcases-2r.json",
+     "source": "nano-banana-2 2K crop edit (ref: our still pillowcases-2), registered, cut (fb128_r7/pillow7.py) and finished in code, x-only stretch to the card (fb128_r8/edit8.py stretch; QA round8: accepted for this layer only)",
+     "alpha_px": 130381,
+     "shadow_px": 23100,
+     "bbox_px": [
+      906,
+      748,
+      1815,
+      924
+     ],
+     "rnd2": {
+      "changed_outside": 0,
+      "combos_54": "status/fb128-nordic-wheels.json round8 retake_C gates rnd2_54"
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 463,
+      "median_residual_px": 0.458,
+      "unchanged_share": 0.7756
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.104,
+      "grain_ratio": 0.908
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS (x-only stretch accepted for this layer)",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round8.layers.MB0.v-pillowcases-2r"
+     },
+     "light": null,
+     "default": false
+    }
+   }
+  }
+ },
+ "wheels_fb128_r9": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json round9",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round8.publishable_now",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round8); HD_PUBLIC=0 only (rule 7)",
+  "previous": "git history of this file",
+  "tool": "scripts/render/fb128_r9/publish9.py",
+  "repocheck": "scripts/render/fb128_r4/repocheck4.py",
+  "new_files_suffix": "-r8",
+  "added": {
+   "pillowcases": [
+    "d-pillowcases-r (default, the -r7 row)",
+    "v-pillowcases-2r"
+   ]
+  },
+  "replaced": {
+   "bedding": {
+    "v-bedding-4": {
+     "old": {
+      "layer": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r6.png",
+      "shadow": "shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r6.png"
+     },
+     "new": {
+      "layer": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png",
+      "shadow": "shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png"
+     }
+    }
+   }
+  },
+  "kept_out": [
+   "d-pillowcases-r r8 / r9 (R8-1 fix, awaits re-QA)",
+   "a cushions wheel or a cushions none option (R8-1)",
+   "round 9 B code fixes (MB0 d-vase, d-right, d-magazine, d-candles; MB1 d-right): await re-QA"
+  ],
+  "condition": "the pillowcases wheel is published only while d-cushions stays a default row with no 'none' option: R8-1 (status/qa/fb128-nordic-wheels-qa.json round8) is about d-pillowcases-r with the cushion off; the R8-1 fix of d-pillowcases-r awaits re-QA (round 9 B) and is not in this manifest",
+  "notes": [
+   "pillowcases: a half wheel (2 options); the third waits for the manager's decision on rule g.3 (QA round8 fix_list: \"decide whether the 2-option pillowcases wheel is enough\")",
+   "cushions stays a default row only (no wheel, no none option)",
+   "the pillowcases wheel is published only while d-cushions stays a default row with no 'none' option: R8-1 (status/qa/fb128-nordic-wheels-qa.json round8) is about d-pillowcases-r with the cushion off; the R8-1 fix of d-pillowcases-r awaits re-QA (round 9 B) and is not in this manifest"
   ]
  }
 }
