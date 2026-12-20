@@ -63,8 +63,8 @@
    "step": "d-bedding",
    "z": 30,
    "shadow_z": 29,
-   "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png",
-   "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+   "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1-b1.png",
+   "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set-b1.png",
    "blend": "layer: straight alpha over; shadow: multiply, under the layer",
    "halo_h1": {
     "previous_layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
@@ -78,6 +78,22 @@
      1392
     ],
     "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+   },
+   "fb_r1_b1": {
+    "previous_layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json round2.items[\"3 nordic fb128 MB1 d-bedding (DEFAULT)\"]: PASS",
+    "record": "status/halo-sweep-2026-12-20.json partB.fixes[\"nordic MB1 d-bedding (DEFAULT)\"]",
+    "job": "bed_foot",
+    "alpha_px_before": 519996,
+    "alpha_px_after": 519153,
+    "alpha_bbox_after": [
+     275,
+     829,
+     1780,
+     1392
+    ],
+    "shadow": "replaced (new -b1 file)",
+    "previous_shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png"
    }
   },
   {
@@ -685,18 +701,18 @@
      "slot": "bedding",
      "product": "bedding-cj-washed-linen-natural-set",
      "card": "data/products/master/bedding/bedding-cj-washed-linen-natural-set.json",
-     "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png",
-     "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+     "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1-b1.png",
+     "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set-b1.png",
      "studio": "assets/renders/wheel-studio/warm-modern/master/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m.png",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-bedding.json",
      "source": "the frame's default row of this manifest",
-     "alpha_px": 519996,
-     "shadow_px": 2431,
+     "alpha_px": 519153,
+     "shadow_px": 4078,
      "bbox_px": [
-      276,
-      830,
-      1779,
-      1391
+      275,
+      829,
+      1780,
+      1392
      ],
      "rnd2": {
       "changed_outside": 0
@@ -738,6 +754,30 @@
       ],
       "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
       "alpha_px_field_before": 521372
+     },
+     "fb_r1_b1": {
+      "previous_layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json round2.items[\"3 nordic fb128 MB1 d-bedding (DEFAULT)\"]: PASS",
+      "record": "status/halo-sweep-2026-12-20.json partB.fixes[\"nordic MB1 d-bedding (DEFAULT)\"]",
+      "job": "bed_foot",
+      "alpha_px_before": 519996,
+      "alpha_px_after": 519153,
+      "alpha_bbox_after": [
+       275,
+       829,
+       1780,
+       1392
+      ],
+      "shadow": "replaced (new -b1 file)",
+      "previous_shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+      "alpha_px_field_before": 519996,
+      "shadow_px_field_before": 2431,
+      "bbox_px_field_before": [
+       276,
+       830,
+       1779,
+       1391
+      ]
      }
     },
     "bedding-cj-cotton-linen-gauze-cover-natural-220x240": {
@@ -745,18 +785,18 @@
      "slot": "bedding",
      "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
      "card": "data/products/master/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.json",
-     "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
-     "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+     "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-b1.png",
+     "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-b1.png",
      "studio": "assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-bedding-3.webp",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-bedding-3.json",
      "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/)",
-     "alpha_px": 275647,
-     "shadow_px": 15159,
+     "alpha_px": 507070,
+     "shadow_px": 16815,
      "bbox_px": [
-      276,
-      834,
-      1723,
-      1391
+      275,
+      829,
+      1739,
+      1392
      ],
      "rnd2": {
       "changed_outside": 0
@@ -786,7 +826,31 @@
       "note": "the G1 seams at the throw end are gone with all three throws at x1 and x2"
      },
      "light": null,
-     "default": false
+     "default": false,
+     "fb_r1_b1": {
+      "previous_layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json round2.items[\"3 nordic fb128 MB1 v-bedding-3 gauze (option)\"]: PASS",
+      "record": "status/halo-sweep-2026-12-20.json partB.fixes[\"nordic MB1 v-bedding-3 gauze (option)\"]",
+      "job": "bed_foot",
+      "alpha_px_before": 507776,
+      "alpha_px_after": 507070,
+      "alpha_bbox_after": [
+       275,
+       829,
+       1739,
+       1392
+      ],
+      "shadow": "replaced (new -b1 file)",
+      "previous_shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+      "alpha_px_field_before": 275647,
+      "shadow_px_field_before": 15159,
+      "bbox_px_field_before": [
+       276,
+       834,
+       1723,
+       1391
+      ]
+     }
     }
    }
   },
@@ -1369,18 +1433,18 @@
      "slot": "bedding",
      "product": "bedding-cj-washed-linen-natural-set",
      "card": "data/products/master/bedding/bedding-cj-washed-linen-natural-set.json",
-     "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png",
-     "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+     "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1-b1.png",
+     "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set-b1.png",
      "studio": "assets/renders/wheel-studio/warm-modern/master/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m.png",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-bedding.json",
      "source": "the frame's default row of this manifest",
-     "alpha_px": 519996,
-     "shadow_px": 2431,
+     "alpha_px": 519153,
+     "shadow_px": 4078,
      "bbox_px": [
-      276,
-      830,
-      1779,
-      1391
+      275,
+      829,
+      1780,
+      1392
      ],
      "rnd2": {
       "changed_outside": 0
@@ -1422,6 +1486,30 @@
       ],
       "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
       "alpha_px_field_before": 521372
+     },
+     "fb_r1_b1": {
+      "previous_layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json round2.items[\"3 nordic fb128 MB1 d-bedding (DEFAULT)\"]: PASS",
+      "record": "status/halo-sweep-2026-12-20.json partB.fixes[\"nordic MB1 d-bedding (DEFAULT)\"]",
+      "job": "bed_foot",
+      "alpha_px_before": 519996,
+      "alpha_px_after": 519153,
+      "alpha_bbox_after": [
+       275,
+       829,
+       1780,
+       1392
+      ],
+      "shadow": "replaced (new -b1 file)",
+      "previous_shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+      "alpha_px_field_before": 519996,
+      "shadow_px_field_before": 2431,
+      "bbox_px_field_before": [
+       276,
+       830,
+       1779,
+       1391
+      ]
      }
     },
     "bedding-cj-cotton-linen-gauze-cover-natural-220x240": {
@@ -1429,18 +1517,18 @@
      "slot": "bedding",
      "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
      "card": "data/products/master/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.json",
-     "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
-     "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+     "layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-b1.png",
+     "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-b1.png",
      "studio": "assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-bedding-3.webp",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-bedding-3.json",
      "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/)",
-     "alpha_px": 275647,
-     "shadow_px": 15159,
+     "alpha_px": 507070,
+     "shadow_px": 16815,
      "bbox_px": [
-      276,
-      834,
-      1723,
-      1391
+      275,
+      829,
+      1739,
+      1392
      ],
      "rnd2": {
       "changed_outside": 0
@@ -1470,7 +1558,31 @@
       "note": "the G1 seams at the throw end are gone with all three throws at x1 and x2"
      },
      "light": null,
-     "default": false
+     "default": false,
+     "fb_r1_b1": {
+      "previous_layer": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json round2.items[\"3 nordic fb128 MB1 v-bedding-3 gauze (option)\"]: PASS",
+      "record": "status/halo-sweep-2026-12-20.json partB.fixes[\"nordic MB1 v-bedding-3 gauze (option)\"]",
+      "job": "bed_foot",
+      "alpha_px_before": 507776,
+      "alpha_px_after": 507070,
+      "alpha_bbox_after": [
+       275,
+       829,
+       1739,
+       1392
+      ],
+      "shadow": "replaced (new -b1 file)",
+      "previous_shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+      "alpha_px_field_before": 275647,
+      "shadow_px_field_before": 15159,
+      "bbox_px_field_before": [
+       276,
+       834,
+       1723,
+       1391
+      ]
+     }
     }
    }
   }
@@ -1781,5 +1893,47 @@
    }
   ],
   "note": "only the layer path changes (new -h1 file); shadows, z, atlas crops unchanged (the fix only removes alpha, so every atlas crop still holds the layer)"
+ },
+ "fb_r1_b1": {
+  "date": "2026-12-20",
+  "brief": "manager FB-R1 final publish: the QA-passed part-B $0 fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/halo-sweep-2026-12-20-qa.json round2",
+  "status": "QA-passed (status/qa/halo-sweep-2026-12-20-qa.json round2, FB-R1 part-B $0 fix of the previous file); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/halo_sweep/publish_b1.py",
+  "previous": "git history of this file",
+  "record": "status/halo-sweep-2026-12-20.json partB",
+  "new_files_suffix": "-b1",
+  "repointed": [
+   {
+    "where": "layers[2]",
+    "old": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png",
+    "new": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1-b1.png",
+    "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set-b1.png"
+   },
+   {
+    "where": "wheels.bedding.sets.bedding-cj-washed-linen-natural-set",
+    "old": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png",
+    "new": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1-b1.png",
+    "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set-b1.png"
+   },
+   {
+    "where": "bedding.wheel.sets.bedding-cj-washed-linen-natural-set",
+    "old": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png",
+    "new": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1-b1.png",
+    "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set-b1.png"
+   },
+   {
+    "where": "wheels.bedding.sets.bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+    "old": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+    "new": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-b1.png",
+    "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-b1.png"
+   },
+   {
+    "where": "bedding.wheel.sets.bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+    "old": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+    "new": "layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-b1.png",
+    "shadow": "shadows/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-b1.png"
+   }
+  ]
  }
 }

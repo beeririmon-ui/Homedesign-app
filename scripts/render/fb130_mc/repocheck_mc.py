@@ -7,9 +7,10 @@ rows. For every combination of every wheel in the manifest: 0 px may change outs
 twin ($HD_SCRATCH/fb130/master-mc/<frame>/<step>/<scratch>/, scratch='qa1' = the files QA saw). With HD_REPOCHECK_OUT set,
 the default composite is written there as repo-<frame>.png. Exit 1 if any pixel changes outside a union.
 
-usage: [HD_SCRATCH=...] python3 repocheck_mc.py [--r2|--r3] MB0 MB1
+usage: [HD_SCRATCH=...] python3 repocheck_mc.py [--r2|--r3|--r4] MB0 MB1
   --r2: check the round-2 additions manifests (manifest-wheels-fb130-r2-<frame>.json, publish_mc_r2.py) instead
   --r3: check the round-3 manifests (manifest-wheels-fb130-r3-<frame>.json, publish_mc_r3.py) instead
+  --r4: check the round-4 manifest (manifest-wheels-fb130-r4-MB1.json, scripts/render/halo_sweep/publish_b1.py) instead
 """
 import hashlib
 import itertools
@@ -26,7 +27,7 @@ SCR = os.environ.get('HD_SCRATCH')
 OUTDIR = os.environ.get('HD_REPOCHECK_OUT')  # optional: write the default composite there
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 bad_all = 0
-TAG = 'r3-' if '--r3' in sys.argv else 'r2-' if '--r2' in sys.argv else ''
+TAG = 'r4-' if '--r4' in sys.argv else 'r3-' if '--r3' in sys.argv else 'r2-' if '--r2' in sys.argv else ''
 for fr in [a for a in sys.argv[1:] if not a.startswith('--')]:
     O = f'{R}/assets/renders/master/modern-country/fb130-2026-12-20'
     m = json.load(open(f'{O}/manifest-wheels-fb130-{TAG}{fr}.json'))

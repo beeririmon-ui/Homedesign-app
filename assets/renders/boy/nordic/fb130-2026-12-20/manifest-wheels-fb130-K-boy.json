@@ -206,8 +206,8 @@
    "step": "d-toys",
    "z": 70,
    "shadow_z": 69,
-   "layer": "layers/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494.png",
-   "shadow": "shadows/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494.png",
+   "layer": "layers/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494-b1.png",
+   "shadow": "shadows/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494-b1.png",
    "atlas": {
     "crop_px": [
      1862,
@@ -222,7 +222,25 @@
     "pad": 8,
     "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
    },
-   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "scratch": "b1",
+   "fb_r1_b1": {
+    "previous_layer": "layers/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json round2.items[\"2 K-boy toy-cars (d-toys, DEFAULT)\"]: PASS",
+    "record": "status/halo-sweep-2026-12-20.json partB.fixes[\"K-boy toy-cars (d-toys, DEFAULT)\"]",
+    "job": "toys_contact",
+    "alpha_px_before": 23226,
+    "alpha_px_after": 23155,
+    "alpha_bbox_after": [
+     1880,
+     843,
+     2249,
+     939
+    ],
+    "shadow": "replaced (new -b1 file)",
+    "previous_shadow": "shadows/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494.png",
+    "scratch_before": null
+   }
   },
   {
    "slot": "toy-basket",
@@ -834,5 +852,23 @@
    }
   ],
   "note": "only the layer path changes (new -h1 file); shadows, z, atlas crops unchanged (the fix only removes alpha, so every atlas crop still holds the layer)"
+ },
+ "fb_r1_b1": {
+  "date": "2026-12-20",
+  "brief": "manager FB-R1 final publish: the QA-passed part-B $0 fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/halo-sweep-2026-12-20-qa.json round2",
+  "status": "QA-passed (status/qa/halo-sweep-2026-12-20-qa.json round2, FB-R1 part-B $0 fix of the previous file); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/halo_sweep/publish_b1.py",
+  "previous": "git history of this file",
+  "record": "status/halo-sweep-2026-12-20.json partB",
+  "new_files_suffix": "-b1",
+  "repointed": [
+   {
+    "where": "layers[6]",
+    "old": "layers/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494.png",
+    "new": "layers/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494-b1.png",
+    "shadow": "shadows/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494-b1.png"
+   }
+  ]
  }
 }
