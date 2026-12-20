@@ -9,8 +9,31 @@
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/master/plate-nordic-master-MB1.jpg",
  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json); HD_PUBLIC=0 only (rule 7)",
- "note": "MOCK42: the frame has no layer manifest yet; this file carries its default stack (`layers`, z = the FB128 cut order) and the wheels on it. Compose: the plate, then per row its shadow (multiply) and its layer (straight alpha) in z order. No light rows (no lamp published).",
+ "note": "MOCK42: the frame has no layer manifest yet; this file carries its default stack (`layers`, z = the FB128 cut order) and the wheels on it. Compose: the plate, then per row its shadow (multiply) and its layer (straight alpha) in z order, then the `light` rows (screen x (1 - max alpha of every row)) over the whole composite.",
  "layers": [
+  {
+   "slot": "rug",
+   "product": "rug-placeholder-nordic-mb1-oat-flat-weave",
+   "step": "d-rug",
+   "z": 10,
+   "shadow_z": 9,
+   "layer": "layers/MB1/rug/rug-placeholder-nordic-mb1-oat-flat-weave-r4.png",
+   "shadow": "shadows/MB1/rug/rug-placeholder-nordic-mb1-oat-flat-weave-r4.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": null,
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "score": 0.0,
+    "fails": [],
+    "sharp_ratio": 1.008,
+    "grain_ratio": 0.937
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round4.layers.MB1.d-rug: PASS",
+   "placeholder": true,
+   "note": "the studio's 'coming soon' placeholder rug (no SKU), a default stack row, not a wheel"
+  },
   {
    "slot": "curtains",
    "product": "curtains-aliexpress-linen-blend-s-fold-180502",
@@ -80,6 +103,29 @@
    "layer": "layers/MB1/nightstand-vase/vase-cj-white-plum-hand-thrown-r3.png",
    "shadow": "shadows/MB1/nightstand-vase/vase-cj-white-plum-hand-thrown-r3.png",
    "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "candle-holders",
+   "product": "candle-holders-cj-travertine-pedestal",
+   "step": "d-candles",
+   "z": 100,
+   "shadow_z": 99,
+   "layer": "layers/MB1/candle-holders/candle-holders-cj-travertine-pedestal-r4.png",
+   "shadow": "shadows/MB1/candle-holders/candle-holders-cj-travertine-pedestal-r4.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/candle-holders/candle-holders-cj-travertine-pedestal.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "score": 0.47,
+    "fails": [
+     "CONTACT 0.5 L* (indicative)"
+    ],
+    "sharp_ratio": 0.966,
+    "grain_ratio": 1.127
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round4.layers.MB1.d-candles: PASS"
   }
  ],
  "wheels": {
@@ -1010,9 +1056,7 @@
   "qa_sheet": "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-MB1.jpg",
   "held": [
    "d-bedwall",
-   "d-candles",
    "d-right",
-   "d-rug",
    "d-trinket",
    "v-bedding-4",
    "v-candles-2",
@@ -1195,6 +1239,34 @@
   "notes": [
    "the throw and vase files replaced here keep their old files in the repo for rollback; they are not in this manifest",
    "the light row is new to this manifest: compose plate, rows (shadow multiply, layer over) in z order, then the light rows (screen x (1 - max alpha of every row))"
+  ]
+ },
+ "wheels_fb128_r5": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json round5",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round4.publishable_now",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round4); HD_PUBLIC=0 only (rule 7)",
+  "previous": "git history of this file",
+  "tool": "scripts/render/fb128_r5/publish5.py",
+  "repocheck": "scripts/render/fb128_r4/repocheck4.py",
+  "added": {
+   "candle-holders": [
+    "d-candles"
+   ],
+   "rug": [
+    "d-rug"
+   ]
+  },
+  "new_files_suffix": "-r4",
+  "kept_out": [
+   "v-candles-2",
+   "d-trinket-r (HOLD R3-4)",
+   "d-right (FAIL)",
+   "v-bedding-4 (FAIL)"
+  ],
+  "notes": [
+   "the top-level `note` rewritten (R4-7: it said there were no light rows)",
+   "d-rug is a default row only: the placeholder rug, no SKU, no wheel"
   ]
  }
 }
