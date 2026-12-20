@@ -10858,7 +10858,314 @@
     },
     "spend": {
       "this_round_usd": 0.0,
-      "calls": 0
-    }
+      "calls": 0,
+      "main": 70.8062,
+      "sweep": 6.0561,
+      "total": 76.8623,
+      "hard_stop": 78.5,
+      "note": "no var2 call (the var2 connector is not authorised in this session; none was needed)"
+    },
+    "code_fixes_B": {
+      "tools": {
+        "post10": "scripts/render/fb128_r10/post10.py (right, mag, trinket, still; from <step>/qa9/ to <step>/r10/)",
+        "rnd2_10": "scripts/render/fb128_r10/rnd2_10.py",
+        "cross10": "scripts/render/fb128_r10/cross10.py",
+        "pt10": "scripts/render/fb128_r10/pt10.py",
+        "pix10": "scripts/render/fb128_r10/pix10.py",
+        "sheet10": "scripts/render/fb128_r10/sheet10.py"
+      },
+      "qa9_copies": "saved before any fix: MB0 d-right/qa9 and d-magazine/qa9 (= their r9 files, sha256 feb7ffdc / b35ec418, cf7092fe / d3462224), MB0 and MB1 d-trinket-r/qa9 (= the step files)",
+      "layers": {
+        "MB0 d-right (R9-1 + R9-3)": {
+          "out": "$HD_SCRATCH/fb128/MB0/d-right/r10/{layer,shadow}.png",
+          "before": "$HD_SCRATCH/fb128/MB0/d-right/qa9/ (= what QA saw in round 9)",
+          "region": {
+            "old_px": 215479,
+            "new_px": 216810,
+            "grown_outside_old_px": 1455,
+            "alpha_px_before": 116714,
+            "alpha_px_after": 117277,
+            "rgb_or_alpha_px_changed": 89991,
+            "shadow_px_changed": 395
+          },
+          "sha256": {
+            "layer.png": "5efc1c6581d06a5d04953288d2675e3b9419fbc952f6a8833812112d63b2df14",
+            "shadow.png": "fc13fd729118b73614ffc5726870e555fc93b3ffcddc182d4e1c9eafdbe86aaf"
+          },
+          "pixcheck": "no copy / no copy (x1 / x3)",
+          "pasted": "score 1.0 (= before; only the known LAMP flag), sharp 1.076, grain 0.884",
+          "record": "$HD_SCRATCH/fb128/MB0/d-right/r10/post10.json",
+          "leg": {
+            "fit_rows": [
+              1100,
+              1196
+            ],
+            "left": [
+              2388.94,
+              2388.32
+            ],
+            "right": [
+              2400.53,
+              2397.58
+            ],
+            "rows": [
+              1197,
+              1276
+            ],
+            "grown_px": 792,
+            "contact": {
+              "centre": [
+                2392.9,
+                1276
+              ],
+              "rx": 8.0,
+              "ry": 2.6,
+              "D": 0.32,
+              "sigma": 1.4
+            },
+            "occlusion": {
+              "rx": 14.0,
+              "ry": 4.5,
+              "D": 0.12
+            },
+            "shade_px": 395,
+            "right_leg": {
+              "fit_rows": [
+                1070,
+                1131
+              ],
+              "from_row": 1136,
+              "to_row": 1188,
+              "grown_px": 906,
+              "why": "d-magazine r10 rounds the basket corner the leg used to end against"
+            }
+          },
+          "shade": {
+            "rows": [
+              428,
+              864
+            ],
+            "L_offset": 1.61,
+            "mean_lab_before": [
+              90.55,
+              2.71,
+              22.57
+            ],
+            "mean_lab_after": [
+              90.55,
+              2.01,
+              17.65
+            ],
+            "px": 87282,
+            "how": "post9 SHADE1 (the MB1 model QA passed in round 9) on MB0, L* offset so the shade mean stays at MB0's exposure; own grain (sigma-1.2 high-pass) kept; edges on the fitted lines, 4-px rounded corners, shrink only"
+          },
+          "what": "R9-1: the back leg continued on its fitted line from 1197 to the floor at 1276 (the skirting meets the floor at about 1272 there), foot rounded and 6 L* darker at the bottom, contact shade (D 0.32) + occlusion (D 0.12) under it; the right leg continued behind the basket (1136-1188) because d-magazine r10 rounds the corner it used to end against; R9-3: the MB1 shade model (post9 SHADE1) on MB0 with an L* offset of +1.6 so the mean stays at MB0 exposure (mean L* 90.55 before and after; b* 22.6 -> 17.7 as the model sets it), its grain kept, rounded 4-px corners, shrink only; light.png unchanged"
+        },
+        "MB0 d-magazine (R9-2)": {
+          "out": "$HD_SCRATCH/fb128/MB0/d-magazine/r10/{layer,shadow}.png",
+          "before": "$HD_SCRATCH/fb128/MB0/d-magazine/qa9/ (= what QA saw in round 9)",
+          "region": {
+            "old_px": 83154,
+            "new_px": 82199,
+            "grown_outside_old_px": 1085,
+            "alpha_px_before": 56353,
+            "alpha_px_after": 55395,
+            "rgb_or_alpha_px_changed": 11343,
+            "shadow_px_changed": 5926
+          },
+          "sha256": {
+            "layer.png": "b0c3c51a3ca6453571e5a0ff5e83b1cc10432312b7ca2c8f579dddbf43730ce5",
+            "shadow.png": "6cb750935b86a936d5e248b1f723c38d58f679d2d900238438f14def0dd47170"
+          },
+          "pixcheck": "no copy / no copy (x1 / x3)",
+          "pasted": "score 2.0 (= before; LIGHT 79 deg and CONTACT -28.0 L* indicative, CONTACT was -42.7), sharp 1.078, grain 0.976",
+          "record": "$HD_SCRATCH/fb128/MB0/d-magazine/r10/post10.json",
+          "fill": {
+            "grow_px": 4103,
+            "grain_rel_std": 0.0168,
+            "seed": 1010,
+            "specks_px": 14
+          },
+          "what": "done in code, no retake: new silhouette at 4x supersampling: the back rim an elliptical arc (top 1112, 1140 at the left end, 1118 at the frame edge), the left end a straight line at x 2500 with 7-px rounded corners, the base the front arc of an ellipse (1345 at the left end, 1365.5 at the middle), so the bottom-left bite is filled and no corner is square; the basket now runs to the frame edge (the card is 45 cm = about 284 px at 6.3 px/cm, wider than the 220 px in frame); the handle tip kept and its dark fringe recoloured from the wood; pinholes (1001 px) closed; grown felt = smooth local tone + seeded felt grain; specks cleaned; a thin rim highlight (+7 L*) and the inner wall under the rim -4 L*; contact band (D 0.42, 3 px) + occlusion (D 0.20, 9 px) under the real bottom edge on the sun patch, capped 0.43",
+          "limits": "the opening reads by the rim arc, the rim highlight and the dark interior above the handle; the front rim is not drawn (it is the handle line, as in our still). For QA to rule whether it now reads as the oval felt basket at x1; if not, it is a retake (manager)"
+        },
+        "MB0 d-trinket-r (ruling 6)": {
+          "out": "$HD_SCRATCH/fb128/MB0/d-trinket-r/r10/{layer,shadow}.png",
+          "before": "$HD_SCRATCH/fb128/MB0/d-trinket-r/qa9/ (= what QA saw in round 9)",
+          "region": {
+            "old_px": 3611,
+            "new_px": 3611,
+            "grown_outside_old_px": 0,
+            "alpha_px_before": 3106,
+            "alpha_px_after": 3106,
+            "rgb_or_alpha_px_changed": 3106,
+            "shadow_px_changed": 0
+          },
+          "sha256": {
+            "layer.png": "ac4016ed641df357eff10374e6adf293e35937632323b1f8bcd5bf7c795175eb",
+            "shadow.png": "b7fc4cadb233147c52d6c01c64de1550b5c34926a99fb1e72bbc4e34450299ce"
+          },
+          "pixcheck": "no copy / no copy (x1 / x3)",
+          "pasted": "score 0.15 (= before), sharp 1.019, grain 0.939",
+          "record": "$HD_SCRATCH/fb128/MB0/d-trinket-r/r10/post10.json",
+          "colour": {
+            "before": {
+              "main_lab": [
+                47.14,
+                6.47,
+                23.55
+              ],
+              "card_lab": [
+                79.5,
+                1.7,
+                18.47
+              ],
+              "de00_with_frame_L_shift": 6.11,
+              "de00_ab_only": 5.03,
+              "de00_raw": 27.67,
+              "de00_exposure_matched": 8.03,
+              "C": 24.43,
+              "h": 74.6
+            },
+            "after": {
+              "main_lab": [
+                51.91,
+                2.09,
+                17.62
+              ],
+              "card_lab": [
+                79.5,
+                1.7,
+                18.47
+              ],
+              "de00_with_frame_L_shift": 0.69,
+              "de00_ab_only": 0.69,
+              "de00_raw": 22.51,
+              "de00_exposure_matched": 3.1,
+              "C": 17.75,
+              "h": 83.2
+            },
+            "chroma_ratio": 0.7211
+          }
+        },
+        "MB1 d-trinket-r (ruling 6)": {
+          "out": "$HD_SCRATCH/fb128/MB1/d-trinket-r/r10/{layer,shadow}.png",
+          "before": "$HD_SCRATCH/fb128/MB1/d-trinket-r/qa9/ (= what QA saw in round 9)",
+          "region": {
+            "old_px": 1566,
+            "new_px": 1566,
+            "grown_outside_old_px": 0,
+            "alpha_px_before": 1324,
+            "alpha_px_after": 1324,
+            "rgb_or_alpha_px_changed": 1324,
+            "shadow_px_changed": 0
+          },
+          "sha256": {
+            "layer.png": "5185a2fc04698148b114cecaefb92c0d7739542a46d76b0c785775c2c7bc63da",
+            "shadow.png": "d7b25d5c16c3e8dab9c94b265b902e9ba14bfd62aa31edbc590a3cca3bb3522f"
+          },
+          "pixcheck": "no copy / no copy (x1 / x3)",
+          "pasted": "score 0.19 (= before), sharp 0.97, grain 1.10",
+          "record": "$HD_SCRATCH/fb128/MB1/d-trinket-r/r10/post10.json",
+          "colour": {
+            "before": {
+              "main_lab": [
+                61.56,
+                5.07,
+                24.72
+              ],
+              "card_lab": [
+                79.5,
+                1.7,
+                18.47
+              ],
+              "de00_with_frame_L_shift": 4.26,
+              "de00_ab_only": 4.25,
+              "de00_raw": 14.43,
+              "de00_exposure_matched": 6.18,
+              "C": 25.23,
+              "h": 78.4
+            },
+            "after": {
+              "main_lab": [
+                62.33,
+                2.12,
+                17.48
+              ],
+              "card_lab": [
+                79.5,
+                1.7,
+                18.47
+              ],
+              "de00_with_frame_L_shift": 0.82,
+              "de00_ab_only": 0.78,
+              "de00_raw": 13.17,
+              "de00_exposure_matched": 1.7,
+              "C": 17.61,
+              "h": 83.1
+            },
+            "chroma_ratio": 0.698
+          }
+        }
+      },
+      "trinket_dE": "against #D6C3A3 (Lab 79.5/1.7/18.5), lit core = check2 main_colour on the eroded opaque core: MB0 L* 51.9 a* 2.09 b* 17.62 (C* 17.8, h 83), dE00 0.69 with the frame L* shift; MB1 L* 62.3 a* 2.12 b* 17.48 (C* 17.6, h 83), dE00 0.82; both inside the ruling targets (a* 1-3, b* 16-19, L* 52 +-3 / 62 +-3) and its acceptance (dE00 <= 3). Alpha and shadow unchanged",
+      "still": {
+        "file": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2-v2.webp",
+        "sha256": "d6ab530210682e1f4dadeab0230f9c61008a8c75c1646069e43522990cd28062",
+        "original": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2.webp (untouched, sha256 4a8e5103b87d)",
+        "after": {
+          "main_lab": [
+            70.18,
+            1.98,
+            17.47
+          ],
+          "card_lab": [
+            79.5,
+            1.7,
+            18.47
+          ],
+          "de00_with_frame_L_shift": 0.68,
+          "de00_ab_only": 0.68,
+          "de00_raw": 6.86,
+          "de00_exposure_matched": 0.75,
+          "C": 17.58,
+          "h": 83.5
+        },
+        "mask_px": 46489,
+        "backdrop_unchanged": "max change 0.0 (lossless webp: every pixel outside the dish fade is exact)",
+        "pixcheck": "no copy (x1)",
+        "how": "dish mask (see mask), weight fading over 1.5 px outside; Lab: L* + 8 with a soft shoulder above 88, a*/b* = (v - core) x chroma ratio + target; backdrop and cast shadow outside the 1.5-px fade unchanged (pixel-exact: lossless webp); mask = chroma or speckle texture (C* > 20 with local sd > 0.8, or sd > 1.2 with C* > 10 and L* < 78), so the smooth warm cast / contact shadows stay out; the original is not touched",
+        "record": "$HD_SCRATCH/fb128/r10-still/post10-still.json",
+        "note": "not in any still index, manifest or assets/manifest.json row: the wheel and the strip switch to it only after QA (ruling 6)"
+      },
+      "rnd2": {
+        "per_fix": "each r10 file against its qa9 file, light rows on: 0 px outside the union (MB0 d-right, d-magazine, d-trinket-r; MB1 d-trinket-r); r10 region outside qa9: d-right 1455 px (the two legs), d-magazine 1085 (the bite, the frame-edge strip, the contact band), trinket 0",
+        "MB0": "275 combinations 0 px outside the union (bed group x curtains / trinket / candles and every option alone)",
+        "MB1": "220 combinations 0 px",
+        "cross": "MB0 d-right + d-magazine r10 vs qa9 under every bedding x throw option (light rows on): 9 combinations, 0 px outside the union",
+        "results": "/tmp/claude-0/s/100825359818/scratchpad/r10/qa/ (rnd2_10-MB0.json, rnd2_10-MB1.json, cross10-MB0.json)"
+      },
+      "sheets": [
+        "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-MB0-r10.jpg (before qa9 / after r10, x1 and x2, light rows on: back leg, shade, basket top and base, tray; the still and -v2)",
+        "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-MB1-r10.jpg (tray)"
+      ],
+      "awaits_reQA": {
+        "MB0": [
+          "d-right (R9-1, R9-3; $HD_SCRATCH/fb128/MB0/d-right/r10/)",
+          "d-magazine (R9-2; .../d-magazine/r10/); goes with d-right (the lamp's middle leg lives in it)",
+          "d-trinket-r (ruling 6; .../d-trinket-r/r10/)"
+        ],
+        "MB1": [
+          "d-trinket-r (ruling 6)"
+        ],
+        "still": [
+          "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2-v2.webp"
+        ]
+      },
+      "info_for_QA": [
+        "MB0 d-candles (published r9): a faint light band on the nightstand top at the holder bases, identical in the gate stack QA passed and in the repo-only stack (not changed this round)"
+      ]
+    },
+    "status": "A published (HD_PUBLIC=0, commit ee8b7e3d); B four $0 code fixes + the still -v2 in scratch / repo, await re-QA, none published"
   }
 }
