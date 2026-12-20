@@ -17265,6 +17265,191 @@
     ],
     "spend_usd": 0
    }
+  },
+  "round3": {
+   "date": "2026-12-20",
+   "spend_usd": 0,
+   "paid_calls": 0,
+   "brief": "manager FB-R1 / FB130 round 3 ($0): A1 publish exactly status/qa/fb130-mc-master-qa.json round2.publishable_now (HD_PUBLIC=0); A2 the round-2 $0 fix list, not published, waits for re-QA",
+   "partA": {
+    "status": "published, HD_PUBLIC=0 only (rule 7); new review manifests beside round 1 (round-1 manifests untouched); no wheel_manifest row in the tour file (frontend-dev)",
+    "tool": "scripts/render/fb130_mc/publish_mc_r2.py",
+    "repocheck": "scripts/render/fb130_mc/repocheck_mc.py --r2",
+    "repocheck_result": "before: round-1 manifests 0 px outside union, all = qa1. After: MB0 6 rows, 3 wheels, 8 combos, 0 px outside union; MB1 8 rows, 3 wheels, 8 combos, 0 px outside union; every repo file sha256-identical to the QA-seen scratch (r2 for MB0 d-bedding, v-smalls, MB1 d-throw, d-benchthrow; qa1 for the rest)",
+    "manifests": {
+     "MB0": "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-r2-MB0.json",
+     "MB1": "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-r2-MB1.json"
+    },
+    "added": {
+     "MB0": {
+      "rows": [
+       "d-bedding",
+       "d-pillowcases"
+      ],
+      "wheels": {
+       "trinket-dish": [
+        "d-trinket",
+        "v-smalls"
+       ],
+       "pillowcases": [
+        "d-pillowcases",
+        "v-pillowcases-2"
+       ]
+      }
+     },
+     "MB1": {
+      "rows": [
+       "d-throw",
+       "d-benchthrow"
+      ],
+      "wheels": {}
+     }
+    },
+    "asset_rows": 14
+   },
+   "partB": {
+    "status": "NOT published: $0 code fixes of round2.fix_list, wait for re-QA (no manifest, no asset rows)",
+    "tool": "scripts/render/fb130_mc/fix_mc3.py r3 <frame> <steps> (starts from <step>/r2/, applies scripts/render/fb130_mc/post_r3.json; snapshot <step>/r3/)",
+    "verify": "scripts/render/wheel_fb128.py stack <cfg> -> gates.r3.json per frame: RND2 0 for every step, bed-group combos 4/4 zero in both frames",
+    "sheet": "assets/renders/fb130-wheels-2026-12-20/sheet-modern-country-master-r3.jpg (before = r2, after = r3; x1/x2)",
+    "steps": {
+     "MB0 d-throw": {
+      "fixes": [
+       {
+        "fix": "drop_islands",
+        "round": "r3",
+        "dropped_px": 761
+       }
+      ],
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 2.01,
+       "fails": [
+        "SHARP 0.66 (softer)"
+       ],
+       "sharp_ratio": 0.657,
+       "grain_ratio": 0.866
+      },
+      "alpha_px": 102625,
+      "bbox_px": [
+       715,
+       1030,
+       2062,
+       1149
+      ],
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB0/d-throw/r3/{layer,shadow}.png",
+      "sha256": {
+       "layer.png": "4863a038d16949524617843d0638e26aa35102eb918644f3db828c7b34966b31",
+       "shadow.png": "45780de9b182713da0607712eaae7e0273d7643ee62d26207ba6b89e280dcbdb"
+      }
+     },
+     "MB0 d-bedding": {
+      "fixes": [
+       {
+        "fix": "drop_islands",
+        "round": "r3",
+        "dropped_px": 1278
+       }
+      ],
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 1.7,
+       "fails": [
+        "SHARP 0.69 (softer)"
+       ],
+       "sharp_ratio": 0.686,
+       "grain_ratio": 0.987
+      },
+      "alpha_px": 419945,
+      "bbox_px": [
+       621,
+       901,
+       2092,
+       1256
+      ],
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB0/d-bedding/r3/{layer,shadow}.png",
+      "sha256": {
+       "layer.png": "f8dd327e11c41836d984c1df6b1ba1cb4065553bdca57f96b5a77028f69eb408",
+       "shadow.png": "631545186e877ca34f9c86eb265a444ec971d5da56b7ed2b2202cabadae846ce"
+      }
+     },
+     "MB1 d-throw": {
+      "fixes": [
+       {
+        "fix": "drop_carried",
+        "round": "r3",
+        "px": 131,
+        "islands_px": 2
+       }
+      ],
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 0.15,
+       "fails": [
+        "SHARP 1.18 (sharper than the plate)"
+       ],
+       "sharp_ratio": 1.175,
+       "grain_ratio": 1.026
+      },
+      "alpha_px": 167527,
+      "bbox_px": [
+       383,
+       889,
+       1430,
+       1376
+      ],
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB1/d-throw/r3/{layer,shadow}.png",
+      "sha256": {
+       "layer.png": "94bc87b75824094db884e407cc3e16ed06be28e5bbee7ac986cf1a5ef4203e0c",
+       "shadow.png": "d4afe57724a3cad880b237094b491fa03c349cc5ebfe2d493769ad88ac850a2f"
+      }
+     },
+     "MB1 v-bedding-2": {
+      "fixes": [
+       {
+        "fix": "gauze_refill",
+        "round": "r3",
+        "px": 31696,
+        "no_tex_px": 1668,
+        "ring_L50": 81.57,
+        "strip_L50_before": null,
+        "strip_L50_after": 77.25
+       },
+       {
+        "fix": "gauze_texture",
+        "round": "r3",
+        "px": 23913,
+        "src_ok": 0.692
+       }
+      ],
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 0.0,
+       "fails": [],
+       "sharp_ratio": 1.008,
+       "grain_ratio": 1.199
+      },
+      "alpha_px": 226509,
+      "bbox_px": [
+       291,
+       853,
+       1730,
+       1268
+      ],
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB1/v-bedding-2/r3/{layer,shadow}.png",
+      "sha256": {
+       "layer.png": "c7adea3e675d0b5662ea18d023edf0cddf465d972af1e92ecd61a97003ed494b",
+       "shadow.png": "d4afe57724a3cad880b237094b491fa03c349cc5ebfe2d493769ad88ac850a2f"
+      }
+     }
+    },
+    "notes": [
+     "MB0 d-throw/d-bedding: only alpha dropped (761 / 1278 px of 1-px bbox frame lines and pieces not connected to the body); colour and shadow untouched. The pasted SHARP of both moved below 0.85 (0.66 / 0.69) only because the test crop (bbox of alpha > 0.02) shrank with the lines: s_layer is identical r2 vs r3 (0.65/0.655, 0.66/0.66); only the plate-ring reference s_plate moved (sampling); with the old crop restored d-bedding reads 0.96. Not re-finished on purpose (the edge did not change); QA to confirm by eye",
+     "MB1 v-bedding-2 (2): the grey wedge and the 1-px vertical seam at the far-left tip are pieces of default linen carried by the MB1 d-throw cut (dE76 <= 3 to d-bedding). Dropped from d-throw (131 px) -> MB1 d-throw r3 also waits for re-QA; the published MB1 d-throw is unchanged; default state change invisible (linen under it)",
+     "MB1 v-bedding-2 (1): strip refilled from the gauze 45-140 px below at the ring tone (strip L* p50 77.3 vs ring 81.6; was 92.5)",
+     "MB1 v-bedding-2 (3) foot corner: $0 try, gauze high-pass carried from the drape 170 px left (69% of the corner got texture); reads closer to gauze at x1 but a faint seam at its top edge shows at x2: master-designer decides retake (~$0.10 when credit returns) or accept"
+    ]
+   }
   }
  },
  "round6": {
