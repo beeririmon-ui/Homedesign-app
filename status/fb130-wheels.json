@@ -5767,6 +5767,1209 @@
    "atlas": "NOT on atlas sheets: the publish tooling cannot do it. The atlas pages are written by the site build (site/tools/make-tour-room.ts, frontend-dev) from a frame wheel manifest; none of these six frames has a tour room or atlas pages in the share build yet, and the render tooling does not write site/. So the layers went to the review manifests only (assets/renders/<room>/nordic/fb130-2026-12-20/), 0 share-build files added (still 496/500); every row and set carries atlas.crop_px/offset (the bbox crop, pad 8) for frontend-dev to pack into the frame atlas sheet when the frame joins the tour",
    "asset_rows": 49,
    "K-girl_note": "the bed group reads complete only with the pillow, cushion and bunny rows (round-2 fixes, awaiting re-QA): the bedding wheel is published on the bare bed as asked"
+  },
+  "frames": {
+   "B2": {
+    "steps": {
+     "d-curtain-r": {
+      "status": "round-2 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/bath/B2/d-curtain-r/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/bath/B2/d-curtain-r/shadow.png",
+      "qa1": "$HD_SCRATCH/fb130/bath/B2/d-curtain-r/qa1/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "add_dark",
+        "opts": {
+         "boxes": [
+          [
+           340,
+           0,
+           1300,
+           140
+          ]
+         ],
+         "dL": 15,
+         "max_L": 60
+        }
+       },
+       {
+        "fix": "keep_colour",
+        "opts": {
+         "boxes": [
+          [
+           290,
+           0,
+           720,
+           72
+          ]
+         ],
+         "dark_L": 40,
+         "light_L": 62,
+         "min_b": 8,
+         "min_area": 60,
+         "r": 3,
+         "why": "R2 QA B2 d-curtain-r: the ceiling blotches (stone/grey L* 40-60) inside the alpha at the track left end and the joint; only the black track (L*<40) and the cream fabric stay",
+         "dark_grow": 5
+        }
+       },
+       {
+        "fix": "hem_poly",
+        "opts": {
+         "box": [
+          340,
+          1300,
+          1000,
+          1530
+         ],
+         "spans": [
+          [
+           373,
+           407,
+           1374
+          ],
+          [
+           407,
+           429,
+           1387
+          ],
+          [
+           429,
+           465,
+           1403
+          ],
+          [
+           465,
+           505,
+           1409
+          ],
+          [
+           505,
+           535,
+           1420
+          ],
+          [
+           535,
+           575,
+           1438
+          ],
+          [
+           575,
+           614,
+           1434
+          ]
+         ]
+        }
+       },
+       {
+        "fix": "shadow_near",
+        "opts": {
+         "boxes": [
+          [
+           300,
+           0,
+           1320,
+           160
+          ]
+         ],
+         "r": 8
+        }
+       },
+       {
+        "fix": "shadow_near",
+        "opts": {
+         "boxes": [
+          [
+           614,
+           1330,
+           720,
+           1445
+          ]
+         ],
+         "r": 4
+        }
+       }
+      ],
+      "post_finish": null,
+      "finish": {
+       "before": {
+        "sharp": 0.558,
+        "grain": 1.556,
+        "p05": 22.247,
+        "plate_p05": 31.238
+       },
+       "after": {
+        "sharp": 0.906,
+        "grain": 1.121,
+        "p05": 20.886
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        340,
+        0,
+        1262,
+        1474
+       ],
+       "alpha_px": 347231,
+       "shadow_px": 106655,
+       "pasted": {
+        "score": 2.15,
+        "fails": [
+         "SHARP 0.86 (softer)",
+         "BLACK -10.3"
+        ],
+        "sharp_ratio": 0.86,
+        "grain_ratio": 1.121,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": null
+     },
+     "v-curtain-2": {
+      "status": "round-2 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/bath/B2/v-curtain-2/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/bath/B2/v-curtain-2/shadow.png",
+      "qa1": "$HD_SCRATCH/fb130/bath/B2/v-curtain-2/qa1/",
+      "recolour": {
+       "from_step": "d-curtain-r",
+       "mode": "lab",
+       "from_lab": [
+        75.29000091552734,
+        2.0,
+        11.0
+       ],
+       "to_lab": [
+        64.6,
+        3.0,
+        16.5
+       ],
+       "source": "B1 continuation (room-wheel 7): the coefficients measured between the B1 default and the B1 option layers (alpha-255 medians): L x0.858, a* +1.0, b* +5.5"
+      },
+      "fixes": [
+       {
+        "fix": "copy_dark_from",
+        "opts": {
+         "step": "d-curtain-r",
+         "boxes": [
+          [
+           290,
+           0,
+           1320,
+           160
+          ]
+         ],
+         "L": 40,
+         "grow": 5,
+         "why": "R2 QA B2 v-curtain-2/3: the recolour changed the black track with the fabric; the track and rings (dark in the finished default, closed over the highlight) are copied from d-curtain-r, which also carries its ceiling trim"
+        }
+       }
+      ],
+      "post_finish": [
+       [
+        "copy_dark_from",
+        {
+         "step": "d-curtain-r",
+         "boxes": [
+          [
+           290,
+           0,
+           1320,
+           160
+          ]
+         ],
+         "L": 40,
+         "grow": 5,
+         "why": "R2 QA B2 v-curtain-2/3: the recolour changed the black track with the fabric; the track and rings (dark in the finished default, closed over the highlight) are copied from d-curtain-r, which also carries its ceiling trim"
+        }
+       ]
+      ],
+      "finish": {
+       "before": {
+        "sharp": 0.928,
+        "grain": 1.313,
+        "p05": 17.798,
+        "plate_p05": 31.281
+       },
+       "after": {
+        "sharp": 0.928,
+        "grain": 1.02,
+        "p05": 17.78
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        373,
+        0,
+        1262,
+        1436
+       ],
+       "alpha_px": 324528,
+       "shadow_px": 88131,
+       "pasted": {
+        "score": 2.07,
+        "fails": [
+         "BLACK -10.3"
+        ],
+        "sharp_ratio": 0.939,
+        "grain_ratio": 1.02,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "track and rings copied from the finished d-curtain-r after the finish (true_black), so only the fabric is recoloured; the default ceiling trim carries"
+     },
+     "v-curtain-3": {
+      "status": "round-2 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/bath/B2/v-curtain-3/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/bath/B2/v-curtain-3/shadow.png",
+      "qa1": "$HD_SCRATCH/fb130/bath/B2/v-curtain-3/qa1/",
+      "recolour": {
+       "from_step": "d-curtain-r",
+       "mode": "lab",
+       "from_lab": [
+        75.29000091552734,
+        2.0,
+        11.0
+       ],
+       "to_lab": [
+        67.46,
+        2.0,
+        12.5
+       ],
+       "source": "B1 continuation (room-wheel 7): the coefficients measured between the B1 default and the B1 option layers (alpha-255 medians): L x0.896, a* +0.0, b* +1.5"
+      },
+      "fixes": [
+       {
+        "fix": "copy_dark_from",
+        "opts": {
+         "step": "d-curtain-r",
+         "boxes": [
+          [
+           290,
+           0,
+           1320,
+           160
+          ]
+         ],
+         "L": 40,
+         "grow": 5,
+         "why": "R2 QA B2 v-curtain-2/3: the recolour changed the black track with the fabric; the track and rings (dark in the finished default, closed over the highlight) are copied from d-curtain-r, which also carries its ceiling trim"
+        }
+       }
+      ],
+      "post_finish": [
+       [
+        "copy_dark_from",
+        {
+         "step": "d-curtain-r",
+         "boxes": [
+          [
+           290,
+           0,
+           1320,
+           160
+          ]
+         ],
+         "L": 40,
+         "grow": 5,
+         "why": "R2 QA B2 v-curtain-2/3: the recolour changed the black track with the fabric; the track and rings (dark in the finished default, closed over the highlight) are copied from d-curtain-r, which also carries its ceiling trim"
+        }
+       ]
+      ],
+      "finish": {
+       "before": {
+        "sharp": 0.905,
+        "grain": 1.313,
+        "p05": 18.616,
+        "plate_p05": 31.281
+       },
+       "after": {
+        "sharp": 0.905,
+        "grain": 1.02,
+        "p05": 18.595
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        373,
+        0,
+        1262,
+        1436
+       ],
+       "alpha_px": 324528,
+       "shadow_px": 88131,
+       "pasted": {
+        "score": 2.07,
+        "fails": [
+         "BLACK -10.3"
+        ],
+        "sharp_ratio": 0.907,
+        "grain_ratio": 1.02,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "as v-curtain-2"
+     },
+     "d-towels": {
+      "status": "round-2 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/bath/B2/d-towels/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/bath/B2/d-towels/shadow.png",
+      "qa1": "$HD_SCRATCH/fb130/bath/B2/d-towels/qa1/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            1790,
+            1291
+           ],
+           [
+            1880,
+            1288
+           ],
+           [
+            2090,
+            1311
+           ],
+           [
+            2100,
+            1416
+           ],
+           [
+            2100,
+            1466
+           ],
+           [
+            2020,
+            1481
+           ],
+           [
+            1795,
+            1436
+           ]
+          ]
+         ],
+         "band": 8,
+         "r": 22,
+         "below": 0.45,
+         "soften": 5
+        }
+       },
+       {
+        "fix": "clip_mask",
+        "opts": {
+         "polys": [
+          [
+           [
+            1790,
+            1285
+           ],
+           [
+            1866,
+            1285
+           ],
+           [
+            1866,
+            1289
+           ],
+           [
+            1797,
+            1340
+           ],
+           [
+            1790,
+            1340
+           ]
+          ],
+          [
+           [
+            2085,
+            1405
+           ],
+           [
+            2102,
+            1405
+           ],
+           [
+            2102,
+            1475
+           ],
+           [
+            2050,
+            1475
+           ],
+           [
+            2050,
+            1462
+           ]
+          ]
+         ],
+         "why": "R2 QA B2 d-towels: the grey-brown corner wedges (old shelf/edit pixels) at the top-left and bottom-right of the stack, cut on the folded edges (design ruling 1: placement kept)",
+         "feather": 1.5
+        }
+       }
+      ],
+      "post_finish": null,
+      "finish": {
+       "before": {
+        "sharp": 0.726,
+        "grain": 2.633,
+        "p05": 54.986,
+        "plate_p05": 31.213
+       },
+       "after": {
+        "sharp": 1.148,
+        "grain": 1.06,
+        "p05": 55.515
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        1790,
+        1289,
+        2098,
+        1482
+       ],
+       "alpha_px": 45735,
+       "shadow_px": 8073,
+       "pasted": {
+        "score": 0.0,
+        "fails": [],
+        "sharp_ratio": 1.115,
+        "grain_ratio": 1.053,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "design ruling 1 (status/design-rulings-fb130.json): the shelf placement kept as a recorded deviation; contact shadow re-run (poly r 22 below 0.45 on the trimmed stack)"
+     },
+     "d-basket": {
+      "status": "round-2 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/bath/B2/d-basket/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/bath/B2/d-basket/shadow.png",
+      "qa1": "$HD_SCRATCH/fb130/bath/B2/d-basket/qa1/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            1455,
+            1241
+           ],
+           [
+            1480,
+            1181
+           ],
+           [
+            1600,
+            1186
+           ],
+           [
+            1730,
+            1201
+           ],
+           [
+            1758,
+            1226
+           ],
+           [
+            1752,
+            1371
+           ],
+           [
+            1650,
+            1406
+           ],
+           [
+            1460,
+            1366
+           ]
+          ]
+         ],
+         "band": 8,
+         "r": 22,
+         "below": 0.45,
+         "soften": 5
+        }
+       },
+       {
+        "fix": "clip_mask",
+        "opts": {
+         "polys": [
+          [
+           [
+            1508,
+            1184
+           ],
+           [
+            1556,
+            1184
+           ],
+           [
+            1548,
+            1190
+           ],
+           [
+            1535,
+            1199
+           ],
+           [
+            1508,
+            1199
+           ]
+          ]
+         ],
+         "feather": 1.0,
+         "why": "R2 QA B2 d-basket: the thin grey sliver over the dark vanity leg above the left towel (design ruling: the rolled towels are allowed filler, no retake)"
+        }
+       }
+      ],
+      "post_finish": null,
+      "finish": {
+       "before": {
+        "sharp": 0.639,
+        "grain": 3.669,
+        "p05": 33.175,
+        "plate_p05": 31.213
+       },
+       "after": {
+        "sharp": 1.082,
+        "grain": 1.079,
+        "p05": 33.148
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        1454,
+        1180,
+        1757,
+        1407
+       ],
+       "alpha_px": 57596,
+       "shadow_px": 12802,
+       "pasted": {
+        "score": 2.0,
+        "fails": [
+         "LIGHT 118 deg (indicative)",
+         "CONTACT -10.9 L* (indicative)"
+        ],
+        "sharp_ratio": 1.103,
+        "grain_ratio": 1.063,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "design ruling (coordinator 2026-12-20): rolled towels are allowed filler per the Bible bath chapter, so no retake; only the sliver"
+     },
+     "d-ring": {
+      "status": "round-2 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/bath/B2/d-ring/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/bath/B2/d-ring/shadow.png",
+      "qa1": "$HD_SCRATCH/fb130/bath/B2/d-ring/qa1/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "hole",
+        "opts": {
+         "circle": [
+          2439,
+          990,
+          78
+         ],
+         "y_max": 1040,
+         "dark_L": 45,
+         "specks": 600
+        }
+       },
+       {
+        "fix": "clip_mask",
+        "opts": {
+         "polys": [
+          [
+           [
+            2498,
+            1098
+           ],
+           [
+            2515,
+            1098
+           ],
+           [
+            2515,
+            1135
+           ],
+           [
+            2498,
+            1135
+           ]
+          ],
+          [
+           [
+            2521,
+            1240
+           ],
+           [
+            2550,
+            1240
+           ],
+           [
+            2550,
+            1276
+           ],
+           [
+            2521,
+            1276
+           ]
+          ]
+         ],
+         "feather": 1.0,
+         "why": "R2 QA B2 d-ring: the grey wall fragments on the hand towel right edge and the X-shaped grey blob at its bottom-right corner",
+         "shadow_fill": true
+        }
+       }
+      ],
+      "post_finish": null,
+      "finish": {
+       "before": {
+        "sharp": 0.968,
+        "grain": 8.35,
+        "p05": 6.605,
+        "plate_p05": 31.213
+       },
+       "after": {
+        "sharp": 0.965,
+        "grain": 1.005,
+        "p05": 7.048
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        2365,
+        899,
+        2523,
+        1292
+       ],
+       "alpha_px": 40641,
+       "shadow_px": 21183,
+       "pasted": {
+        "score": 4.83,
+        "fails": [
+         "BLACK -24.2"
+        ],
+        "sharp_ratio": 0.905,
+        "grain_ratio": 1.005,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "towel weave blockiness at x2 left as it is (the finish grain pass already smooths the interior)"
+     },
+     "v-ring-2": {
+      "status": "round-2 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/bath/B2/v-ring-2/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/bath/B2/v-ring-2/shadow.png",
+      "qa1": "$HD_SCRATCH/fb130/bath/B2/v-ring-2/qa1/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "hole",
+        "opts": {
+         "circle": [
+          2447,
+          1005,
+          84
+         ],
+         "y_max": 1100,
+         "dark_L": 45,
+         "specks": 600
+        }
+       },
+       {
+        "fix": "drop_box",
+        "opts": {
+         "boxes": [
+          [
+           2300,
+           1105,
+           2600,
+           1400
+          ]
+         ],
+         "shadow": true
+        }
+       },
+       {
+        "fix": "annulus",
+        "opts": {
+         "box": [
+          2350,
+          925,
+          2540,
+          1090
+         ],
+         "keep_boxes": [
+          [
+           2430,
+           880,
+           2464,
+           938
+          ]
+         ],
+         "dark_L": 35,
+         "grow": 0.5,
+         "specks": 40,
+         "why": "R2 QA B2 v-ring-2: the beaded outer rim (wall-colour bumps on the left and top), an ellipse fitted to the ring metal",
+         "feather": 1.3
+        }
+       }
+      ],
+      "post_finish": null,
+      "finish": {
+       "before": {
+        "sharp": 0.928,
+        "grain": 1.173,
+        "p05": 3.247,
+        "plate_p05": 31.36
+       },
+       "after": {
+        "sharp": 0.928,
+        "grain": 1.05,
+        "p05": 3.4
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        2368,
+        883,
+        2510,
+        1078
+       ],
+       "alpha_px": 6377,
+       "shadow_px": 10046,
+       "pasted": {
+        "score": 5.59,
+        "fails": [
+         "BLACK -28.0"
+        ],
+        "sharp_ratio": 0.952,
+        "grain_ratio": 1.05,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": null
+     }
+    },
+    "sheet": "assets/renders/fb130-wheels-2026-12-20/sheet-nordic-bath-B2-r2.jpg",
+    "size_fails": {
+     "v-smalls": "SIZE FAIL: 108 px for the 16.5 cm card at 7.44 px/cm = 0.88 (QA); under the card, cannot grow (shrink-only refits in this round): needs a retake drawn to the card",
+     "d-cup": "SIZE FAIL: 0.86 of the 11 cm card (QA); under, cannot grow: a retake or the designer size exception (ruling list item: B2 cup refit or exception)",
+     "d-vase": "SIZE FAIL: 0.89 of the 12.8 cm card (QA re-measure); under, cannot grow: a retake"
+    },
+    "not_touched": "d-soap (published), v-vase-2 (PASS); the published d-soap row is the qa1 file",
+    "residual_low": "a few faint light speckles on the ceiling just right of the curtain rings (x 640-700, y 40-55) at x2.6 only",
+    "combos_all_zero": true,
+    "rnd2_all_zero": true
+   },
+   "B1": {
+    "steps": {
+     "v-curtain-2": {
+      "status": "round-2 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/bath/B1/v-curtain-2/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/bath/B1/v-curtain-2/shadow.png",
+      "qa1": "$HD_SCRATCH/fb130/bath/B1/v-curtain-2/qa1/",
+      "recolour": {
+       "from_step": "d-curtain",
+       "mode": "lab",
+       "from_lab": [
+        72.55,
+        2.0,
+        13.0
+       ],
+       "to_lab": [
+        62.25,
+        3.0,
+        18.5
+       ],
+       "source": "R2: the same coefficients as B2 v-curtain-2 (room-wheel 7; measured between the B1 default and the round-1 B1 option layers, alpha-255 medians: L x0.858, a* +1.0, b* +5.5); from_lab = the B1 d-curtain median now. Same card size as the default (200 x 270), so the hem, the folds, the track and the hem shadows are the default's: no ghost"
+      },
+      "fixes": [
+       {
+        "fix": "copy_dark_from",
+        "opts": {
+         "step": "d-curtain",
+         "boxes": [
+          [
+           1420,
+           0,
+           2420,
+           300
+          ]
+         ],
+         "L": 40,
+         "grow": 5,
+         "why": "the black track stays the default's (not recoloured)"
+        }
+       }
+      ],
+      "post_finish": [
+       [
+        "copy_dark_from",
+        {
+         "step": "d-curtain",
+         "boxes": [
+          [
+           1420,
+           0,
+           2420,
+           300
+          ]
+         ],
+         "L": 40,
+         "grow": 5,
+         "why": "the black track stays the default's (not recoloured)"
+        }
+       ]
+      ],
+      "finish": {
+       "before": {
+        "sharp": 0.94,
+        "grain": 1.474,
+        "p05": 16.943,
+        "plate_p05": 30.945
+       },
+       "after": {
+        "sharp": 0.939,
+        "grain": 0.921,
+        "p05": 16.943
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        1445,
+        55,
+        2384,
+        1474
+       ],
+       "alpha_px": 385626,
+       "shadow_px": 81879,
+       "pasted": {
+        "score": 2.28,
+        "fails": [
+         "BLACK -11.4"
+        ],
+        "sharp_ratio": 0.985,
+        "grain_ratio": 0.921,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "METHOD CHANGE: the round-1 edit (FB130-B1-v-curtain-2, kept in qa1/ and its prompt record) had a ragged hem with notches the $0 cut cannot fill, a grey track and a ceiling wedge; the option is now a code recolour of d-curtain with the B2 coefficients (same 200 x 270 card), so B1 and B2 match (room-wheel 7). Info for QA: the sheer is shown with the default slub weave (colour axis only), as in B2; rings recoloured with the fabric"
+     },
+     "v-curtain-3": {
+      "status": "round-2 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/bath/B1/v-curtain-3/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/bath/B1/v-curtain-3/shadow.png",
+      "qa1": "$HD_SCRATCH/fb130/bath/B1/v-curtain-3/qa1/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "add_dark",
+        "opts": {
+         "boxes": [
+          [
+           1420,
+           0,
+           2420,
+           240
+          ]
+         ],
+         "dL": 15,
+         "max_L": 60
+        }
+       },
+       {
+        "fix": "shadow_near",
+        "opts": {
+         "boxes": [
+          [
+           1420,
+           0,
+           2420,
+           260
+          ]
+         ],
+         "r": 8
+        }
+       },
+       {
+        "fix": "shadow_near",
+        "opts": {
+         "boxes": [
+          [
+           1765,
+           900,
+           1810,
+           1530
+          ]
+         ],
+         "r": 3
+        }
+       },
+       {
+        "fix": "copy_from",
+        "opts": {
+         "step": "d-curtain",
+         "boxes": [
+          [
+           1420,
+           0,
+           2420,
+           240
+          ]
+         ],
+         "minus": [
+          [
+           1440,
+           128,
+           1772,
+           240
+          ]
+         ]
+        }
+       },
+       {
+        "fix": "lab_shift",
+        "opts": {
+         "db": 3.5,
+         "box": [
+          1420,
+          128,
+          1800,
+          1530
+         ],
+         "why": "room vs still b*: default +4.0, v-curtain-3 +0.0 (median, alpha 255); shifted to the default shift"
+        }
+       },
+       {
+        "fix": "hem_shadow",
+        "opts": {
+         "box": [
+          1420,
+          1150,
+          1800,
+          1530
+         ],
+         "depth": 0.06,
+         "peak": 5,
+         "sigma": 2.0,
+         "why": "R2 QA B1 v-curtain-3: the dark blotches under the folds were the default hem shadows (its panel ends lower); the shadow is rebuilt from this option's own hem with the default's measured profile (multiply ~0.95 at 3-6 px)"
+        }
+       }
+      ],
+      "post_finish": null,
+      "finish": {
+       "before": {
+        "sharp": 0.732,
+        "grain": 2.922,
+        "p05": 19.885,
+        "plate_p05": 30.945
+       },
+       "after": {
+        "sharp": 0.943,
+        "grain": 0.974,
+        "p05": 19.91
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        1457,
+        55,
+        2384,
+        1484
+       ],
+       "alpha_px": 389487,
+       "shadow_px": 66400,
+       "pasted": {
+        "score": 2.21,
+        "fails": [
+         "BLACK -11.0"
+        ],
+        "sharp_ratio": 0.976,
+        "grain_ratio": 0.974,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "the hem itself stays the edit's (wavy, card 200 x 250); a faint grey tinge at the right panel foot is in the edit pixels"
+     },
+     "d-stand": {
+      "status": "round-2 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/bath/B1/d-stand/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/bath/B1/d-stand/shadow.png",
+      "qa1": "$HD_SCRATCH/fb130/bath/B1/d-stand/qa1/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "shadow_near",
+        "opts": {
+         "boxes": [
+          [
+           1100,
+           900,
+           1320,
+           1335
+          ]
+         ],
+         "r": 3
+        }
+       },
+       {
+        "fix": "clip_mask",
+        "opts": {
+         "polys": [
+          [
+           [
+            1116,
+            1306
+           ],
+           [
+            1140,
+            1306
+           ],
+           [
+            1140,
+            1342
+           ],
+           [
+            1116,
+            1342
+           ]
+          ]
+         ],
+         "feather": 1.0,
+         "shadow_fill": true,
+         "why": "R2 QA B1 d-stand: the baseboard-texture fragment left of the spare roll"
+        }
+       },
+       {
+        "fix": "base_ellipse",
+        "opts": {
+         "box": [
+          1105,
+          1335,
+          1265,
+          1405
+         ],
+         "keep_boxes": [
+          [
+           1140,
+           1270,
+           1234,
+           1381
+          ]
+         ],
+         "dark_L": 35,
+         "grow": -2.5,
+         "feather": 1.0,
+         "why": "R2 QA B1 d-stand: the jagged base rim with grey-white speckles, re-cut as the fitted ellipse of the disc"
+        }
+       },
+       {
+        "fix": "fill_poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            1198,
+            1008
+           ],
+           [
+            1210,
+            1005
+           ],
+           [
+            1210,
+            1017
+           ],
+           [
+            1198,
+            1017
+           ]
+          ]
+         ],
+         "why": "R2 QA B1 d-stand: the bitten notch where the hanging roll tail meets the roll"
+        }
+       },
+       {
+        "fix": "shadow_blur",
+        "opts": {
+         "sigma": 4
+        }
+       }
+      ],
+      "post_finish": null,
+      "finish": {
+       "before": {
+        "sharp": 0.454,
+        "grain": 2.393,
+        "p05": 9.308,
+        "plate_p05": 30.945
+       },
+       "after": {
+        "sharp": 0.899,
+        "grain": 1.049,
+        "p05": 9.039
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        1125,
+        930,
+        1303,
+        1395
+       ],
+       "alpha_px": 24298,
+       "shadow_px": 10360,
+       "pasted": {
+        "score": 4.77,
+        "fails": [
+         "LIGHT 44 deg (indicative)",
+         "BLACK -21.9"
+        ],
+        "sharp_ratio": 0.887,
+        "grain_ratio": 1.049,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "BLACK under G3 (true_black)"
+     }
+    },
+    "sheet": "assets/renders/fb130-wheels-2026-12-20/sheet-nordic-bath-B1-r2.jpg",
+    "candle": "design ruling 2 (status/design-rulings-fb130.json): the current black d-small-r layer (SKU CJJT137211305EV) becomes wheel option 2 with no pixel change; the beige default CJJT137211302BY needs check2 of the nordic beige still R-nordic-bath-studio-still-candle-1 first, then a full-frame edit. Not done this round (coordinator: no retake now); recorded only. d-small-r is not published (its slot has no default yet)",
+    "combos_all_zero": true,
+    "rnd2_all_zero": true
+   }
   }
  }
 }
