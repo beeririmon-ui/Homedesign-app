@@ -1211,5 +1211,154 @@
    "fail": 0,
    "publish_spot_check": "PASS"
   }
+ },
+ "round7": {
+  "date": "2026-12-20",
+  "by": "qa-agent",
+  "scope": "FB128 round 7 re-QA, changed items only (EFF1.2): MB0 d-pillowcases-r (new default), d-cushions (cush7 + cush7b), v-trinket-3r; MB1 v-smalls-r; MB0 v-pillowcases-2 against the new default; spot check of the round-7 publish (commit 7b2845af, the MB0 bedding wheel, -r6 paths)",
+  "method": [
+   "independent recomposite from the scratch layers (wheel_fb128.load_cfg/all_defaults/compose, light rows through lit()): MB0 3 beddings x 3 pillowcase states (d-pillowcases-r, v-pillowcases-2, none) x cushions on/off x 3 throws = 54 combos; crops at x1 and x2 (x3-x4 only to locate)",
+   "RND2: changed pixels against the default composite outside the union of the bed-textile zones, every combo; for the dish options, each of the 9 bedding x throw combos with and without the option, outside the dish zone (option + default)",
+   "size: alpha > 128 runs per row on the layers; the headboard measured on the plate composite (872-1850, 978 px = 180 cm); the dish against the card at render-agent's px/cm",
+   "colour: median Lab of the opaque core against the old default / our studio still; bottom-edge dash test: pixels of d-pillowcases-r lighter than the v-bedding-4 stack by > 8 L* in rows 898-929",
+   "published files: sha256 of the 4 files of commit 7b2845af against the scratch files, scratch mtimes against the round-6 QA commit db9a1c35 (03:17 UTC); manifest and assets/manifest.json rows",
+   "pasted gates taken from stack-r7.log (MB0, MB1); no render, no spend, nothing published, no approval changed"
+  ],
+  "bottom_line": "MIXED. d-pillowcases-r PASS (size 0.97-0.98 of the card on our headboard measure, 0.99 on render-agent's; no sheet band and no dashes over v-bedding-4), but only with d-cushions in front: without the cushion the gap shadow is a hard grey ring (R7-1). d-cushions PASS. v-trinket-3r PASS (faithful to our still; the base ticks are low). MB1 v-smalls-r PASS. v-pillowcases-2 FAIL against the new default (cut over the old pillows: flat-cut tops, stair blocks, old size). The round-7 publish is sha256-identical to the files that passed in round 6. New: the published v-bedding-4 has a tinted rectangle on the right headboard post, visible at x1 (R7-2, medium, blocks HD_PUBLIC=1 only). No whole wheel becomes publishable; d-pillowcases-r and d-cushions may be published together as the two slots' default rows (HD_PUBLIC=0).",
+  "findings": [
+   {
+    "id": "R7-1",
+    "severity": "medium (blocks any state without d-cushions)",
+    "owner": "render-agent",
+    "text": "MB0 d-pillowcases-r, the gap between the pillows (about 1335-1380 x 760-900): the shadow there is a flat plateau at 143 (x0.56, the shadow_fix cap) with a 219 inner lozenge and stepped edges, over the plate's light pixels. With the cushion off it reads at x1 as a grey ring in the gap, and a dark plate notch (about 1384, 830) shows at the right pillow's left edge. With d-cushions in front only the top of the gap shows (about 1320-1350 x 750-795): a dark gap shade, natural at x1 and x2. So publish d-pillowcases-r only together with d-cushions. Fix before a cushion option, slot hiding or a pillow-only state: a soft graded gap shadow (no cap plateau) and the notch covered by the layer"
+   },
+   {
+    "id": "R7-2",
+    "severity": "medium (customer-visible; not a blocker for HD_PUBLIC=0, blocks v-bedding-4 for HD_PUBLIC=1)",
+    "owner": "render-agent",
+    "text": "MB0 v-bedding-4 (published -r6, round 7 A): its alpha is 255 on the right headboard post above the mattress top (about 1772-1890 x 868-905) and carries recoloured headboard pixels: a tan rectangle with a hard top edge, L* -10, b* +7, dE76 12.5 against d-bedding, visible at x1 with every throw. Most of it was already exposed in round 6 (missed: round 6 checked the R5-1 box only); the narrower new pillows expose about 45 px more on the left. v-bedding-3 has the same alpha with matching colour (fine). Fix: in that box take the stack's own pixels (alpha 0, or d-bedding's pixels), then republish at a new path"
+   },
+   {
+    "id": "R7-3",
+    "severity": "high (FAIL; was never publishable)",
+    "owner": "render-agent",
+    "text": "MB0 v-pillowcases-2 against d-pillowcases-r: it replaces the old pillows' geometry (bbox 759-1960 x 819-1006, pair about 1.2x the card's 148 cm, as the dropped d-pillowcases). In every combination: the pillow tops are cut flat at about y 819, stair-stepped blocks of old stack pixels show right of the cushion (about 1490-1600 x 850-940), and over v-bedding-4 a light stepped sheet band (about 1350-1960 x 930-1000). The stack gate (score 0, RND2 0) does not catch it. Fix: a new edit/cut over d-pillowcases-r with our still pillowcases-2, at the card size (74 cm each), the bottom edge as pillow7 (no sheet band). Until then the pillowcases wheel is not whole"
+   },
+   {
+    "id": "R7-4",
+    "severity": "low (backlog-low)",
+    "owner": "render-agent",
+    "text": "MB0 v-trinket-3r: the two dark ticks at the base (about 645-660 x 1003-1007) are 2-4 px at x1; at x2 a small dark mark under the foot that reads as the raw clay foot or contact. Not a fidelity issue"
+   },
+   {
+    "id": "R7-5",
+    "severity": "info",
+    "owner": "render-agent",
+    "text": "d-pillowcases-r: the right pillow's shadow on the headboard (about 1745-1775 x 790-905) is a dark band with a hard outer edge; it falls to the right, away from the window, and reads as a cast shadow at x1 and x2. d-cushions: the bottom edge is slightly ragged and the right corner has a 2-3 px tab at x3; the contact shade is faint (min 0.75); natural at x1/x2. The R5-2b patch (about 1370-1435 x 965-1000, v-bedding-3/4) now reads faintly at x2 as grey linen spots, mostly visible before too"
+   },
+   {
+    "id": "R7-6",
+    "severity": "info",
+    "owner": "render-agent",
+    "text": "v-trinket-3r: the contact shade is a little darker on the lit side (left, 0.77) than on the right (0.86-0.90), which is the LIGHT 58 deg flag; at x2 it reads as a soft contact shade. v-smalls-r (MB1) shades right, with the room light"
+   }
+  ],
+  "layers": {
+   "MB0": {
+    "d-pillowcases-r": {
+     "verdict": "PASS (only together with d-cushions; see R7-1)",
+     "note": "Fidelity: two plain envelope pillows in natural linen, colour as the old default (core L 92 / 68 sun / shade, a 1-2, b 6-9). Size: per pillow 392 / 390 px at the widest row (895); headboard 978 px on the plate (872-1850) = 5.43 px/cm -> card 74 cm = 402 px: 0.975 / 0.970 (render-agent's 970 px headboard: 0.99), within +-5%; pair 950-1753 incl. the gap = 148 cm, both inside the headboard. Bottom edge: alpha ends at y 906-914 at the contact crease; no sheet band in the layer; over v-bedding-4 no light dashes (the only pixels > 8 L* lighter than the jute are the sunlit pillow corners themselves, alpha 255, above the crease). The newly exposed folded sheet band under the pillows is natural with all 3 beddings. Gates (stack-r7): RND2 0, score 0.0, sharp 0.996, grain 0.807, no copy. All 9 bedding x throw combos with d-cushions natural at x1 and x2"
+    },
+    "d-cushions": {
+     "verdict": "PASS",
+     "note": "Against qa6: 16485 px changed (1192-1517 x 798-971); alpha 44962 -> 41863 px; the old-pillow rim is gone (edge band a* median -3, core -4; 70 of 842 edge px with a* > -1); the shadow blob from the old stack is gone (shadow 10268 -> 3589 px, min 0.75). Over d-pillowcases-r the top edge is clean, no light rim, no headboard or old-pillow pixels; over all 3 beddings the base sits with a faint contact shade. Gates: RND2 0, score 0.0, sharp 0.97, grain 0.925. Size not re-measured (unchanged geometry). See R7-5"
+    },
+    "v-trinket-3r": {
+     "verdict": "PASS",
+     "note": "Fidelity to our still trinket-dish-3 and the card (Style B speckled cream, D8.5 x H2.5): a round, straight-walled cream dish with a lip and a tan raw foot; core L 73.1 a 2 b 18 against the still's L 73.7 a 4 b 19 (speckles below the frame's resolution). Size: 54 px at alpha > 128 (render-agent 53) against 51.2 px for 8.5 cm: 1.03-1.05, at the edge of +-5% and within 1 px. Shadow: soft contact shade inside 10 px (min 0.77), see R7-6. Natural at x1 and x2 with all 3 beddings (17 px option overlap with d-bedding only, the nightstand edge). RND2: 9 bedding x throw combos 0 px outside the dish zone; stack-r7 RND2 0, score 0.66 (default 0.15, both indicative LIGHT only), sharp 0.893, grain 1.045, no copy. See R7-4"
+    }
+   },
+   "MB1": {
+    "v-smalls-r": {
+     "verdict": "PASS",
+     "note": "The same dish as MB0 v-trinket-3r: core L 74.5 a 3 b 18 (MB0 73.1 / 2 / 18; the MB0-MB1 difference is smaller than the defaults' L 46.7 / 57.3). Size 37 px at alpha > 128 against 35.8 px: 1.03. Shadow to the right, with the room light (min 0.95, soft). Natural at x1 and x2 over all 3 MB1 beddings (the bedding layers carry the nightstand under it: 428-655 px overlap, the dish composited over each, all natural). RND2: 9 bedding x throw combos 0 px outside the dish zone; stack-r7 RND2 0, score 0.58 (LIGHT 54 deg, indicative), sharp 1.024, no copy"
+    }
+   },
+   "MB0_check": {
+    "v-pillowcases-2": {
+     "verdict": "FAIL",
+     "note": "against the new default d-pillowcases-r: see R7-3"
+    },
+    "v-bedding-4": {
+     "verdict": "PASS stays for HD_PUBLIC=0; R7-2 open before HD_PUBLIC=1",
+     "note": "see R7-2"
+    }
+   }
+  },
+  "combinations_MB0": {
+   "built": "3 beddings (d-bedding, v-bedding-3, v-bedding-4) x pillowcases (d-pillowcases-r, v-pillowcases-2, none) x cushions (d-cushions, none) x 3 throws (d-throw, v-throw-2, v-throw-5) = 54",
+   "rnd2": "54 combos, 0 px changed outside the union of the bed-textile zones (stack-r7: 18 combos 0)",
+   "eye": "with d-pillowcases-r + d-cushions: all 9 bedding x throw combos natural at x1 and x2. d-pillowcases-r without the cushion: R7-1 in all 9. v-pillowcases-2: R7-3 in all 18 (cushion on and off). The throws do not reach the pillows or the cushion"
+  },
+  "combinations_dish": {
+   "MB0 v-trinket-3r": "9 bedding x throw combos, 0 px outside the dish zone; no throw, pillowcase or cushion zone touches it",
+   "MB1 v-smalls-r": "9 bedding x throw combos, 0 px outside the dish zone; no throw, pillowcase or cushion zone touches it"
+  },
+  "published_round7": {
+   "verdict": "PASS",
+   "files": "4 new -r6 files (MB0 v-bedding-3 and v-bedding-4, layer + shadow), each sha256-identical to the scratch file QA passed in round 6 (scratch 02:54 UTC, before db9a1c35 at 03:17)",
+   "manifests": "manifest-wheels-fb128-MB0.json: wheels = curtains, throw, bedding; bedding z 20 / shadow_z 19, default d-bedding (the published -r5 files, sha256-identical to scratch), order d-bedding, v-bedding-3, v-bedding-4; bedding.wheel = wheels.bedding; no pillowcases or cushions rows or wheels. assets/manifest.json: 4 new rows (sha256 and bytes match), the MB0 manifest row updated (sha256 matches); 3 lines removed = the old status/sha256/bytes of that row. No unexpected rows"
+  },
+  "publishable_now": {
+   "rule": "HD_PUBLIC=0, manifest-wheels only, as rounds 4-6. Run repocheck4 (RND2 0 over every combination, light rows included) on the new manifest before the commit",
+   "whole_wheels": {
+    "MB0": [],
+    "MB1": [],
+    "H0": []
+   },
+   "default_rows": {
+    "MB0": [
+     "pillowcases: d-pillowcases-r as the slot's default row, and cushions: d-cushions as the slot's default row (no options): YES, both in the same publish, never one without the other (R7-1); over the published bedding and throw wheels. Not the pillowcases wheel: v-pillowcases-2 fails (R7-3)"
+    ]
+   },
+   "notes": [
+    "MB0 trinket wheel: v-trinket-3r passes, but the wheel waits for d-trinket-r (HOLD R3-4, master-designer)",
+    "MB1 trinket wheel: v-smalls-r passes, same wait (d-trinket-r HOLD R3-4)",
+    "MB0 still out: v-pillowcases-2 (R7-3), d-vase/v-jar-r, candles, floor-lamp, magazine, v-sconces-2; v-bedding-4 R7-2 before HD_PUBLIC=1",
+    "H0: nothing new (d-basket-r failed size, not for QA)"
+   ]
+  },
+  "fix_list": [
+   {
+    "owner": "render-agent",
+    "what": "R7-3: MB0 v-pillowcases-2 new edit/cut over d-pillowcases-r at the card size, bottom edge as pillow7"
+   },
+   {
+    "owner": "render-agent",
+    "what": "R7-2: MB0 v-bedding-4 headboard-post box (about 1772-1890 x 868-905) to the stack's own pixels; republish at a new path"
+   },
+   {
+    "owner": "render-agent",
+    "what": "R7-1: MB0 d-pillowcases-r gap shadow as a soft gradient (no cap plateau), cover the plate notch at about (1384, 830); needed before any state without d-cushions"
+   },
+   {
+    "owner": "master-designer",
+    "what": "R3-4 Sand tray tone (unchanged, HOLD); it now holds both trinket wheels with passing options"
+   },
+   {
+    "owner": "manager",
+    "what": "backlog-low: R7-4"
+   }
+  ],
+  "counts": {
+   "layers_checked": 4,
+   "pass": 4,
+   "fail": 0,
+   "extra_checks": {
+    "v-pillowcases-2": "FAIL",
+    "v-bedding-4 R7-2": "new medium"
+   },
+   "publish_spot_check": "PASS"
+  }
  }
 }
