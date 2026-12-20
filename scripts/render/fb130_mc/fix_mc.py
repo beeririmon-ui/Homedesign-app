@@ -176,6 +176,54 @@ def move_part(c, sid, J):
     print(sid, 'move_part', J['box'], s_, J.get('dx', 0), J.get('dy', 0))
 
 
+def plate_keepout(c, sid, J):
+    """a fixed piece of the plate that stands in front of (or beside) the textile keeps its pixels: inside json.boxes the alpha
+    goes to 0 where the PLATE is that piece's oak (C* > json.c_min and b* > json.b_min), grown by json.grow px, 0.8 px feather"""
+    d = W.sdir(c, sid)
+    L = cv2.imread(os.path.join(d, 'layer.png'), cv2.IMREAD_UNCHANGED)
+    S = cv2.imread(os.path.join(d, 'shadow.png'), cv2.IMREAD_UNCHANGED)
+    lp = W.lab(W.canvas_of(c, c['plate']))
+    wood = (np.hypot(lp[..., 1], lp[..., 2]) > J.get('c_min', 18)) & (lp[..., 2] > J.get('b_min', 12))
+    box = np.zeros(wood.shape, bool)
+    for x0, y0, x1, y1 in J['boxes']:
+        box[y0:y1, x0:x1] = True
+    m = (wood & box).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+    if J.get('grow'):
+        m = cv2.dilate(m, np.ones((2 * J['grow'] + 1,) * 2, np.uint8))
+    k = 1 - cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.8)
+    k = np.where(m > 0, 0, k)
+    k = np.where(box, k, 1)
+    n = int(((L[..., 3] > 0) & (m > 0)).sum())
+    L[..., 3] = (L[..., 3].astype(np.float32) * k + 0.5).astype(np.uint8)
+    S[m > 0] = 255
+    _save(d, L, S)
+    P.record(d, dict(fix='plate_keepout', opts=J, dropped_px=n))
+    print(sid, 'plate_keepout dropped', n)
+
+
+def bottom_line(c, sid, J):
+    """json.points [[x, y], ...]: the plate's occluding edge under a textile (a rail top measured on the plate); between the first and
+    last x the alpha from the interpolated line down goes to 0 and the shadow there is cleared; a half-alpha edge row"""
+    d = W.sdir(c, sid)
+    L = cv2.imread(os.path.join(d, 'layer.png'), cv2.IMREAD_UNCHANGED)
+    S = cv2.imread(os.path.join(d, 'shadow.png'), cv2.IMREAD_UNCHANGED)
+    pts = np.array(J['points'], np.float32)
+    xs = np.arange(int(pts[0, 0]), int(pts[-1, 0]) + 1)
+    ys = np.round(np.interp(xs, pts[:, 0], pts[:, 1])).astype(int)
+    n = 0
+    for x, y in zip(xs, ys):
+        n += int((L[y:, x, 3] > 0).sum())
+        L[y:, x, 3] = 0
+        L[y - 1, x, 3] = L[y - 1, x, 3] // 2
+        if J.get('clear_shadow', True):
+            S[y:, x] = 255
+    _save(d, L, S)
+    P.record(d, dict(fix='bottom_line', opts=J, dropped_px=n))
+    print(sid, 'bottom_line dropped', n)
+
+
 FIX = {}
 
 
@@ -193,7 +241,7 @@ if __name__ == '__main__':
                   'poly': P.poly, 'shadow_near': P.shadow_near, 'hole': P.hole, 'shadow_blur': P.shadow_blur, 'copy_from': P.copy_from,
                   'lab_shift': P.lab_shift, 'shift': P.shift, 'inpaint': P.inpaint, 'scale_about': P.scale_about})
     FIX.update(P.FIX)
-    FIX.update({'tone_keep': tone_keep, 'occlude': occlude, 'top_line': top_line, 'mirror_fill': mirror_fill, 'move_part': move_part})
+    FIX.update({'tone_keep': tone_keep, 'occlude': occlude, 'top_line': top_line, 'mirror_fill': mirror_fill, 'move_part': move_part, 'plate_keepout': plate_keepout, 'bottom_line': bottom_line})
     if sys.argv[1] == 'redo':
         cfg = W.load_cfg(sys.argv[2])
         for s in sys.argv[3].split(','):

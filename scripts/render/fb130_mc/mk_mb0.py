@@ -113,6 +113,46 @@ steps['d-sill'] = dict(kind='default', slot='sill-vase', product='sill-vase-cj-c
   post130=[["poly", {"polys": [[[190, 676], [260, 676], [259, 700], [257, 835], [262, 850], [263, 868], [256, 878], [262, 888], [267, 898], [262, 903], [188, 903], [183, 898], [189, 888], [195, 878], [189, 868], [190, 850], [195, 835], [191, 700]]],
             "band": 3, "r": 14, "below": 0.7, "soften": 2, "why": "the column vase outline read on the x2.5 gridded edit: the window jamb and wall the edit re-toned not carried"}],
            ["scale_about", {"s": 0.78, "anchor": [225, 902], "why": "card 24.7 cm tall = 177 px at the sill's depth; drawn 227 px"}]])
+
+# ---------------- options (edits of the full default composite): the second pick of three small slots, then the pillowcases
+steps['v-smalls'] = dict(kind='option', slot='trinket-dish', product='trinket-dish-aliexpress-retro-raw-rim-dish-8-5', crop=[0, 0, 2720, 1530],
+  refs=['R-nordic-master-studio-still-trinket-dish-3', 'R-modern-country-master-studio-still-candle-holders-2', 'R-modern-country-master-studio-still-sill-vase-2'],
+  zone=dict(boxes=[[640, 930, 790, 995]]), cut=dict(influence=10, shadow_below=0.6),
+  size_note="card 8.5 x 2.5 cm at 7.02 px/cm: 60 px across; drawn 99 px (x1.65): refit 0.62 about its foot",
+  post130=[["poly", {"polys": [ell(699.5, 951, 49.5, 12, 180, 360) + ell(700, 975, 46, 12, 0, 180)], "band": 3, "r": 10, "below": 0.6, "soften": 1.5, "why": "the dish's rim and foot ellipses (x4 gridded edit)"}],
+           ["scale_about", {"s": 0.62, "anchor": [700, 985], "why": "60 px / 99 px drawn"}]],
+  prompt=P("Images 2 to 4 are product references only. In image 1, replace ONLY these three objects, each at the same place, nothing else: "
+           "(a) on the round bamboo tray on the LEFT nightstand, replace the small cream petal bowl with the low round dish of image 2: a retro stoneware dish with a raw, "
+           "unglazed rim, cream with fine brown specks, 8.5 cm across and only 2.5 cm tall, empty, a little smaller than the petal bowl and much lower; "
+           "(b) on the RIGHT nightstand, replace the two beige chamberstick candle holders and their two ivory candles with the pair of antique-bronze chambersticks of image 3: "
+           "each a round ridged bronze dish 13 cm across with a small candle cup and a swan-neck handle rising 8.5 cm, the two swans facing each other, no candles in them; "
+           "each dish is 1.3 times as wide as an old candle dish; "
+           "(c) on the window sill at the far left, replace the cream fluted column vase with the whitewashed terracotta amphora of image 4: a ribbed, chalky off-white amphora "
+           "with two small handles, 28 cm tall (13% of the height of image 1), empty; its foot where the old vase's foot was. "
+           "These are the real sizes; draw them this large. Where an old object was and the new one is not, the tray, the nightstand top, the panelling, the wall, "
+           "the window and the sill continue exactly as around them. Each stands with a soft contact shadow. The bed, the bedding, the pillows, the throw, "
+           "the tray and the shelf with its pitcher and jar stay exactly as they are."))
+steps['v-candles-2'] = dict(kind='option', slot='candle-holders', product='candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze', edit_of='v-smalls',
+  zone=dict(boxes=[[1880, 860, 2215, 1004]]), cut=dict(influence=18, shadow_below=0.6),
+  size_note="card 13 x 13 x 8.5 cm at 6.8 px/cm: dish 88 px; drawn 117 px with the swan (dish ~95): refit 0.93 by the dish; the swan then stands 83 px (x1.43 the card's 8.5 cm height; our still's swan is ~0.8 of the dish, the card's 0.65)",
+  post130=[["poly", {"polys": [[[1917, 978], [1930, 958], [1958, 950], [1958, 928], [1976, 925], [1993, 929], [1992, 910], [2003, 902], [2018, 906], [2030, 920], [2035, 940], [2027, 950], [2034, 962], [2036, 975], [2028, 990], [1995, 997], [1950, 997], [1922, 990]],
+                                [[2045, 940], [2052, 915], [2065, 903], [2078, 906], [2084, 920], [2082, 945], [2090, 950], [2090, 930], [2108, 926], [2126, 930], [2124, 950], [2140, 955], [2158, 962], [2165, 975], [2158, 990], [2120, 998], [2075, 998], [2052, 990], [2047, 975], [2052, 958], [2046, 950]]],
+            "band": 4, "r": 16, "below": 0.6, "soften": 2, "why": "the two bronze chambersticks by hand polygon (x2.6 gridded edit)"}],
+           ["scale_about", {"s": 0.93, "anchor": [2040, 996], "why": "dish 88 px / ~95 px drawn"}]])
+steps['v-sill-2'] = dict(kind='option', slot='sill-vase', product='vase-cj-whitewashed-terracotta-amphora-28', edit_of='v-smalls',
+  zone=dict(boxes=[[130, 640, 330, 912]]), cut=dict(influence=14, shadow_below=0.7),
+  size_note="card h 28 cm at 7.15 px/cm: 200 px; drawn 218 px: refit 0.917 about its foot",
+  post130=[["poly", {"polys": [[[186, 690], [232, 686], [280, 690], [278, 712], [295, 714], [310, 722], [314, 740], [306, 760], [304, 800], [296, 840], [284, 870], [268, 900], [262, 908], [198, 908], [190, 900], [176, 870], [164, 840], [158, 800], [160, 760], [154, 740], [158, 722], [172, 714], [188, 712]]],
+            "band": 2, "r": 14, "below": 0.7, "soften": 2, "why": "the amphora outline (x1.6 gridded edit)"}],
+           ["scale_about", {"s": 0.917, "anchor": [230, 907], "why": "200 px / 218 px drawn"}]])
+steps['v-pillowcases-2'] = dict(kind='option', slot='pillowcases', product='pillowcases-cj-washed-linen-double-ruffle-48x74', crop=[700, 560, 2020, 1300],
+  refs=['R-modern-country-master-studio-still-pillowcases-2'],
+  zone=dict(boxes=[[900, 690, 1840, 1000]]), cut=dict(shade_ab=0, close=25, t_lo=4),
+  size_note="card 48 x 74 cm each (as the default)",
+  prompt=P("Image 2 is a product reference only. In image 1, replace ONLY the two linen pillowcases with coconut buttons with the pair of pillowcases of image 2: "
+           "washed linen pillowcases with a double ruffle all round their edges, natural oat linen exactly as in image 2, 48 x 74 cm each, no buttons, on the same two pillows "
+           "at the same place and the same size, standing upright and leaning back against the headboard. The duvet, the folded sheet, the throw, the headboard "
+           "and the nightstands stay exactly as they are."))
 c = dict(frame='MB0', room='master', style='modern-country', canvas=[2720, 1530], frame_box=[0, 0, 2720, 1530], cap_usd=78.5,
   ledger_prefix='FB130-MC-MB0-', plate='assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB0MC.png',
   plate_note='approval3-2026-12-19 source (2720x1530 png, unchanged)', overlap_groups=[['bedding', 'pillowcases', 'throw']],
