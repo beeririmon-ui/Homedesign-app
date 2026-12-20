@@ -1,0 +1,31 @@
+{
+ "brief": "FB130 next room (manager, 2026-12-20): the modern-country master bedroom MB0 and MB1, default layers on the approved empty plates, most visible slots first, until the $78.50 two-ledger stop",
+ "status": "NOT published: HD_PUBLIC=0, no manifest-wheels, no assets/manifest.json rows (not QA'd); layers only in $HD_SCRATCH/fb130/master-mc/<frame>/<step>/; review sheets in assets/renders/fb130-wheels-2026-12-20/",
+ "method": "scripts/render/fb130/wheel_fb130.py edit (the $78.50 stop, fresh ledger read) on the FB128 chain (each default = edit of plate + the defaults below it); scripts/render/fb130_mc/fix_mc.py redo = wheel_fb128 cut + the cfg's documented code fixes (post130's plus tone_keep, occlude, top_line, mirror_fill, move_part); wheel_fb128_finish.py (SHARP/GRAIN/BLACK); wheel_fb128.py stack (RND2, pasted, pixcheck) and sheet",
+ "refs_rule": "image 2+ = our QA-passed studio stills only (fb122/fb123 post sets, ok=true; wheel-studio); no SKU photo was opened or sent; no supplier pixels in any layer",
+ "plates": {"MB0": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB0MC.png (approval3 pass)", "MB1": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB1MC.png (approval3b pass)"},
+ "slots_source": "data/selections/master.modern-country.json picks[0] (the default), with data/slots/master.json by_style.modern-country overriding (floor-lamp gap, bench-basket gap, nightstand-vase conditional, curtains default 784378)",
+ "scale_rule": "sizes against the card at the frame's local scale, written per step in 'size'; MB0 plate furniture is drawn ~1.1-1.2x the plan (the nightstands 330 px for 45 cm, the headboard 980 px for 180 cm): textiles use the headboard, nightstand smalls the nightstand with a depth factor, wall/sill pieces the room scale from the cap rail (5.8 px/cm at the corner, Y 17.66)",
+ "waiting": [
+  "cushions (the sample slot): default cushions-aliexpress-farmhouse-floral-pillow-covers-166217 has no studio still; the sage lumbar (R-nordic-master-studio-still-cushions-2) waits for its default",
+  "bedside-sconces: default tulip R-modern-country-master-studio-still-bedside-sconces-1 ok=false (shadow side); drum -2 ok=false; opal -3 ok=false in fb123-post",
+  "curtains: default curtains-aliexpress-natural-linen-curtains-84-784378 and pick 2 613202 have no studio still",
+  "nightstand-vase: by_style default is a milk jug (conditional); its stills -2 and -3 are ok=false",
+  "floor-lamp (MB1): data/slots by_style.modern-country marks it a gap (C6 empire pleated shade on brass); the selection's walnut lamps are the replaced warm-modern lamp",
+  "pendant: out of both frames by the brief (and its still R-nordic-master-studio-still-pendant-4 ok=false)",
+  "shelf-vase-left vase-cj-french-matte-white-35: no studio still",
+  "framed-art, framed-art-2: prints, not layers in this method (the FB67 print homography is frontend's)",
+  "basket (MB1) basket-aliexpress-seagrass-belly-handles-l-32x27-827735: still R-modern-country-master-studio-still-basket-1 passes, but the brief's place (0.95, 20.10) is outside both frames (step0-checks): the designer re-places it",
+  "bench-basket: data/slots by_style marks it a gap; rug: a 'coming soon' placeholder, no SKU",
+  "every option (variants 2-3 of each slot): default layers first; no option made"
+ ],
+ "notes": [
+  "MB0 d-pillowcases: the first send returned HTTP 400 no_image (not billed, cost 0 in the ledger); the same id was re-sent once and generated",
+  "MB0 d-bedding: the edit hung the duvet over the foot rail and redrew the rail lower; in code the plate's rail and corner posts stay in front (occlude at the rail's measured top edge), so the duvet reads tucked behind the rail; the regenerated nightstands/panelling round the drape are not carried (tone_keep), the top follows the folded sheet read by eye (top_line)",
+  "MB0 d-throw: the edit laid the band across the middle of the bed, not on the foot end (brief Y 19.15-19.65)",
+  "MB0 d-candles: the edit follows our still's proportions (taper ~1.2x the dish width) rather than the card's (Ø10 dish, 20 cm taper): dish width x1.32, height to the tip x0.88-1.0 at 6.8 px/cm; not refit (one scale cannot meet both); the left holder's handle points left, as in our still (brief: handles right)",
+  "MB0 d-tray: under the dish the tray is a mirror fill about its own axis; a faint seam at x3 at the fill's right edge, hidden by the dish in every default composite",
+  "MB0 d-sill: the column vase is placed without the brief's single white stem (a filler that is not sold; the prompt asked for no stem)"
+ ],
+ "spend": {"start_ledgers_total": 76.8623, "stop": 78.5}
+}

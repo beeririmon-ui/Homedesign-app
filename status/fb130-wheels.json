@@ -13876,5 +13876,943 @@
    "do_not_check": "the round-5 publish of part A (sha-identical to qa4, repocheck132), unchanged steps",
    "for_frontend_dev": "K-girl: new rows pillowcase (z 20), toys (z 40); bedding row and default set now -r3; bedding wheel still blocks_public: true. W0: wall-sconce row (z 20) and a second light row"
   }
+ },
+ "modern_country_master": {
+  "brief": "FB130 next room (manager, 2026-12-20): the modern-country master bedroom MB0 and MB1, default layers on the approved empty plates, most visible slots first, until the $78.50 two-ledger stop",
+  "status": "NOT published: HD_PUBLIC=0, no manifest-wheels, no assets/manifest.json rows (not QA'd); layers only in $HD_SCRATCH/fb130/master-mc/<frame>/<step>/; review sheets in assets/renders/fb130-wheels-2026-12-20/",
+  "method": "scripts/render/fb130/wheel_fb130.py edit (the $78.50 stop, fresh ledger read) on the FB128 chain (each default = edit of plate + the defaults below it); scripts/render/fb130_mc/fix_mc.py redo = wheel_fb128 cut + the cfg's documented code fixes (post130's plus tone_keep, occlude, top_line, mirror_fill, move_part); wheel_fb128_finish.py (SHARP/GRAIN/BLACK); wheel_fb128.py stack (RND2, pasted, pixcheck) and sheet",
+  "refs_rule": "image 2+ = our QA-passed studio stills only (fb122/fb123 post sets, ok=true; wheel-studio); no SKU photo was opened or sent; no supplier pixels in any layer",
+  "plates": {
+   "MB0": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB0MC.png (approval3 pass)",
+   "MB1": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB1MC.png (approval3b pass)"
+  },
+  "slots_source": "data/selections/master.modern-country.json picks[0] (the default), with data/slots/master.json by_style.modern-country overriding (floor-lamp gap, bench-basket gap, nightstand-vase conditional, curtains default 784378)",
+  "scale_rule": "sizes against the card at the frame's local scale, written per step in 'size'; MB0 plate furniture is drawn ~1.1-1.2x the plan (the nightstands 330 px for 45 cm, the headboard 980 px for 180 cm): textiles use the headboard, nightstand smalls the nightstand with a depth factor, wall/sill pieces the room scale from the cap rail (5.8 px/cm at the corner, Y 17.66)",
+  "waiting": [
+   "cushions (the sample slot): default cushions-aliexpress-farmhouse-floral-pillow-covers-166217 has no studio still; the sage lumbar (R-nordic-master-studio-still-cushions-2) waits for its default",
+   "bedside-sconces: default tulip R-modern-country-master-studio-still-bedside-sconces-1 ok=false (shadow side); drum -2 ok=false; opal -3 ok=false in fb123-post",
+   "curtains: default curtains-aliexpress-natural-linen-curtains-84-784378 and pick 2 613202 have no studio still",
+   "nightstand-vase: by_style default is a milk jug (conditional); its stills -2 and -3 are ok=false",
+   "floor-lamp (MB1): data/slots by_style.modern-country marks it a gap (C6 empire pleated shade on brass); the selection's walnut lamps are the replaced warm-modern lamp",
+   "pendant: out of both frames by the brief (and its still R-nordic-master-studio-still-pendant-4 ok=false)",
+   "shelf-vase-left vase-cj-french-matte-white-35: no studio still",
+   "framed-art, framed-art-2: prints, not layers in this method (the FB67 print homography is frontend's)",
+   "basket (MB1) basket-aliexpress-seagrass-belly-handles-l-32x27-827735: still R-modern-country-master-studio-still-basket-1 passes, but the brief's place (0.95, 20.10) is outside both frames (step0-checks): the designer re-places it",
+   "bench-basket: data/slots by_style marks it a gap; rug: a 'coming soon' placeholder, no SKU",
+   "every option (variants 2-3 of each slot): default layers first; no option made"
+  ],
+  "notes": [
+   "MB0 d-pillowcases: the first send returned HTTP 400 no_image (not billed, cost 0 in the ledger); the same id was re-sent once and generated",
+   "MB0 d-bedding: the edit hung the duvet over the foot rail and redrew the rail lower; in code the plate's rail and corner posts stay in front (occlude at the rail's measured top edge), so the duvet reads tucked behind the rail; the regenerated nightstands/panelling round the drape are not carried (tone_keep), the top follows the folded sheet read by eye (top_line)",
+   "MB0 d-throw: the edit laid the band across the middle of the bed, not on the foot end (brief Y 19.15-19.65)",
+   "MB0 d-candles: the edit follows our still's proportions (taper ~1.2x the dish width) rather than the card's (Ø10 dish, 20 cm taper): dish width x1.32, height to the tip x0.88-1.0 at 6.8 px/cm; not refit (one scale cannot meet both); the left holder's handle points left, as in our still (brief: handles right)",
+   "MB0 d-tray: under the dish the tray is a mirror fill about its own axis; a faint seam at x3 at the fill's right edge, hidden by the dish in every default composite",
+   "MB0 d-sill: the column vase is placed without the brief's single white stem (a filler that is not sold; the prompt asked for no stem)"
+  ],
+  "spend": {
+   "start_ledgers_total": 76.8623,
+   "stop": 78.5,
+   "ledgers_total_now": 77.3769
+  },
+  "frames": {
+   "MB0": {
+    "cfg": "$HD_SCRATCH/fb130/master-mc/MB0/cfg.json (built by scripts/render/fb130_mc/mk_mb0.py)",
+    "plate": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB0MC.png",
+    "z_order": [
+     "d-bedding",
+     "d-pillowcases",
+     "d-throw",
+     "d-tray",
+     "d-trinket",
+     "d-candles",
+     "d-shelf",
+     "d-sill"
+    ],
+    "combos": [
+     {
+      "combo": [
+       "d-bedding",
+       "d-pillowcases",
+       "d-throw"
+      ],
+      "changed_outside_union": 0
+     }
+    ],
+    "combos_all_zero": true,
+    "sheet": "assets/renders/fb130-wheels-2026-12-20/sheet-modern-country-master-MB0.jpg",
+    "steps": {
+     "d-bedding": {
+      "kind": "default",
+      "slot": "bedding",
+      "product": "bedding-cj-washed-linen-natural-set",
+      "edit_of": null,
+      "ledger_id": "FB130-MC-MB0-d-bedding",
+      "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB0-d-bedding.json",
+      "refs": [
+       "assets/renders/wheel-studio/warm-modern/master/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m.png"
+      ],
+      "atlas": {
+       "bbox_px": [
+        531,
+        831,
+        2239,
+        1308
+       ],
+       "offset_px": [
+        531,
+        831
+       ],
+       "pad_px": 8,
+       "size_px": [
+        1708,
+        477
+       ],
+       "note": "crop of layer.png and shadow.png (and light.png if any) to this box; the offset is where the crop sits on the 2720x1530 canvas"
+      },
+      "alpha_px": 423911,
+      "shadow_px": 12213,
+      "alpha_bbox_px": [
+       628,
+       901,
+       2129,
+       1256
+      ],
+      "size": "textile: covers the mattress (700-2065 px); the headboard 875-1855 px = 180 cm (5.44 px/cm)",
+      "code_fixes": [
+       {
+        "fix": "tone_keep",
+        "why": "the edit regenerated the nightstands, panelling and floor round the drape; only the linen is the layer"
+       },
+       {
+        "fix": "drop_box",
+        "why": "panelling the edit regenerated beside the headboard posts; below the post tops beside the posts the edit's drape ran on to the floor (cut there it left a flat tab): the side drape ends above the post tops"
+       },
+       {
+        "fix": "top_line",
+        "why": "the duvet's folded top read on the edit; above it the edit's regenerated headboard is not carried"
+       },
+       {
+        "fix": "occlude",
+        "why": "the edit hung the duvet over the foot rail (and redrew the rail lower); the plate's cream foot rail and corner posts stay in front: the duvet reads tucked behind the rail; beside the posts its side drape hangs to a level hem at 1262 (the edit hung it to the floor)"
+       },
+       {
+        "fix": "lab_shift",
+        "why": "room duvet top median Lab 86/0/5 (C 5) vs our still 70.6/3/7 and the brief's natural linen C 8-16, h 70-88: b* +4 toward the still (C ~9, h ~84; a* kept, +2 read pink)"
+       }
+      ],
+      "finish": {
+       "before": {
+        "sharp": 0.905,
+        "grain": 0.702,
+        "p05": 48.34,
+        "plate_p05": 2.991
+       },
+       "after": {
+        "sharp": 0.963,
+        "grain": 0.967,
+        "p05": 47.412
+       }
+      },
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 0.0,
+       "fails": [],
+       "edge_rows_x1": 0,
+       "shadow_rows_x1": 0,
+       "sharp_ratio": 0.931,
+       "grain_ratio": 0.967,
+       "black": {
+        "p05_L": 47.41,
+        "plate_p05_L": 2.99,
+        "below_by": 0.0
+       },
+       "light": null,
+       "contact": null,
+       "lamp": null,
+       "frame_px": 416872,
+       "note": null
+      },
+      "pixcheck": {
+       "x1": "no copy",
+       "x1_detail": {
+        "worst": {
+         "photo": "00-dl.jpg",
+         "inliers": 3,
+         "ncc_hf": null
+        },
+        "photos": 6
+       },
+       "x3": "no copy",
+       "x3_detail": {
+        "worst": {
+         "photo": "01-dl.jpg",
+         "inliers": 3,
+         "ncc_hf": null
+        },
+        "photos": 6
+       }
+      },
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB0/d-bedding/{layer,shadow}.png"
+     },
+     "d-pillowcases": {
+      "kind": "default",
+      "slot": "pillowcases",
+      "product": "pillowcases-cj-linen-pair-coconut-button",
+      "edit_of": null,
+      "ledger_id": "FB130-MC-MB0-d-pillowcases",
+      "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB0-d-pillowcases.json",
+      "refs": [
+       "R-nordic-master-studio-still-pillowcases-2"
+      ],
+      "atlas": {
+       "bbox_px": [
+        914,
+        744,
+        1807,
+        992
+       ],
+       "offset_px": [
+        914,
+        744
+       ],
+       "pad_px": 8,
+       "size_px": [
+        893,
+        248
+       ],
+       "note": "crop of layer.png and shadow.png (and light.png if any) to this box; the offset is where the crop sits on the 2720x1530 canvas"
+      },
+      "alpha_px": 164046,
+      "shadow_px": 3667,
+      "alpha_bbox_px": [
+       944,
+       753,
+       1797,
+       962
+      ],
+      "size": "card 48 x 74 cm each; the headboard 980 px = 180 cm: each pillow ~400 px wide, ~250 px tall",
+      "code_fixes": [
+       {
+        "fix": "poly",
+        "why": "the two pillows by hand polygon snapped by GrabCut: the edit's regenerated headboard and sheet round them not carried"
+       }
+      ],
+      "finish": {
+       "before": {
+        "sharp": 0.711,
+        "grain": 1.747,
+        "p05": 33.496,
+        "plate_p05": 2.985
+       },
+       "after": {
+        "sharp": 1.068,
+        "grain": 1.005,
+        "p05": 33.607
+       }
+      },
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 0.0,
+       "fails": [],
+       "edge_rows_x1": 0,
+       "shadow_rows_x1": 0,
+       "sharp_ratio": 1.006,
+       "grain_ratio": 1.004,
+       "black": {
+        "p05_L": 33.61,
+        "plate_p05_L": 2.99,
+        "below_by": 0.0
+       },
+       "light": null,
+       "contact": null,
+       "lamp": null,
+       "frame_px": 158772,
+       "note": null
+      },
+      "pixcheck": {
+       "x1": "no copy",
+       "x1_detail": {
+        "worst": {
+         "photo": "01-dl.jpg",
+         "inliers": 3,
+         "ncc_hf": null
+        },
+        "photos": 6
+       },
+       "x3": "no copy",
+       "x3_detail": {
+        "worst": {
+         "photo": "01-dl.jpg",
+         "inliers": 4,
+         "ncc_hf": 0.029,
+         "scale": 2.295
+        },
+        "photos": 6
+       }
+      },
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB0/d-pillowcases/{layer,shadow}.png"
+     },
+     "d-throw": {
+      "kind": "default",
+      "slot": "throw",
+      "product": "throw-cj-cotton-waffle-ruffle-khaki-150x200",
+      "edit_of": null,
+      "ledger_id": "FB130-MC-MB0-d-throw",
+      "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB0-d-throw.json",
+      "refs": [
+       "R-modern-country-master-studio-still-throw-1"
+      ],
+      "atlas": {
+       "bbox_px": [
+        631,
+        1021,
+        2144,
+        1266
+       ],
+       "offset_px": [
+        631,
+        1021
+       ],
+       "pad_px": 8,
+       "size_px": [
+        1513,
+        245
+       ],
+       "note": "crop of layer.png and shadow.png (and light.png if any) to this box; the offset is where the crop sits on the 2720x1530 canvas"
+      },
+      "alpha_px": 123996,
+      "shadow_px": 37900,
+      "alpha_bbox_px": [
+       685,
+       1030,
+       2127,
+       1256
+      ],
+      "size": "card 150 x 200 cm, folded in three to a 200 x 50 band; mattress front 700-2065 px = 180 cm (7.55 px/cm)",
+      "code_fixes": [
+       {
+        "fix": "tone_keep",
+        "why": "the nightstand oak (C* ~30) the edit regenerated beside the band is not carried"
+       },
+       {
+        "fix": "tone_keep",
+        "why": "below the band at the sides only the khaki drape (L* < 79): the oat duvet fragments the edit regenerated are not carried"
+       },
+       {
+        "fix": "drop_box",
+        "why": "duvet folds the edit regenerated at the bed sides, under the band ends"
+       }
+      ],
+      "finish": {
+       "before": {
+        "sharp": 0.88,
+        "grain": 1.358,
+        "p05": 5.385,
+        "plate_p05": 2.991
+       },
+       "after": {
+        "sharp": 0.938,
+        "grain": 1.121,
+        "p05": 5.231
+       }
+      },
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 0.0,
+       "fails": [],
+       "edge_rows_x1": 0,
+       "shadow_rows_x1": 0,
+       "sharp_ratio": 0.923,
+       "grain_ratio": 1.121,
+       "black": {
+        "p05_L": 5.23,
+        "plate_p05_L": 2.99,
+        "below_by": 0.0
+       },
+       "light": null,
+       "contact": null,
+       "lamp": null,
+       "frame_px": 106256,
+       "note": null
+      },
+      "pixcheck": {
+       "x1": "no copy",
+       "x1_detail": {
+        "worst": {
+         "photo": "00.jpg",
+         "inliers": 3,
+         "ncc_hf": null
+        },
+        "photos": 5
+       },
+       "x3": "no copy",
+       "x3_detail": {
+        "worst": {
+         "photo": "00.jpg",
+         "inliers": 2,
+         "ncc_hf": null
+        },
+        "photos": 5
+       }
+      },
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB0/d-throw/{layer,shadow}.png"
+     },
+     "d-tray": {
+      "kind": "default",
+      "slot": "nightstand-tray",
+      "product": "desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge",
+      "edit_of": null,
+      "ledger_id": "FB130-MC-MB0-d-tray",
+      "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB0-d-tray.json",
+      "refs": [
+       "R-modern-country-master-studio-still-nightstand-tray-1",
+       "R-modern-country-master-studio-still-trinket-dish-1",
+       "R-modern-country-master-studio-still-candle-holders-1"
+      ],
+      "atlas": {
+       "bbox_px": [
+        605,
+        953,
+        786,
+        1012
+       ],
+       "offset_px": [
+        605,
+        953
+       ],
+       "pad_px": 8,
+       "size_px": [
+        181,
+        59
+       ],
+       "note": "crop of layer.png and shadow.png (and light.png if any) to this box; the offset is where the crop sits on the 2720x1530 canvas"
+      },
+      "alpha_px": 6244,
+      "shadow_px": 21,
+      "alpha_bbox_px": [
+       619,
+       962,
+       776,
+       1002
+      ],
+      "size": "tray dia 23 cm = 158 px at its depth (6.87 px/cm); drawn 213 px (x1.35): refit 0.742",
+      "code_fixes": [
+       {
+        "fix": "poly",
+        "why": "the tray's two ellipses (top rim and foot) read on the x4 edit: the dish above it and the regenerated nightstand top not carried"
+       },
+       {
+        "fix": "mirror_fill",
+        "why": "the dish is its own layer above; under it the tray's bamboo and back rim continue from their mirror about the tray's own axis (x 697.5; the rim curve matches)"
+       },
+       {
+        "fix": "scale_about",
+        "why": "card dia 23 cm; the nightstand front edge 45 cm = 330 px (7.33 px/cm at Y 18.06), x 2.99/3.19 for the tray's depth (Y 17.86, camera Y 21.05) = 6.87 px/cm: 158 px; drawn 213 px; scaled about its foot centre on the nightstand top"
+       }
+      ],
+      "finish": {
+       "before": {
+        "sharp": 0.472,
+        "grain": 0.163,
+        "p05": 26.155,
+        "plate_p05": 2.991
+       },
+       "after": {
+        "sharp": 0.912,
+        "grain": 0.984,
+        "p05": 22.634
+       }
+      },
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 1.47,
+       "fails": [
+        "SHARP 0.81 (softer)",
+        "CONTACT -49.0 L* (indicative)"
+       ],
+       "edge_rows_x1": 0,
+       "shadow_rows_x1": 0,
+       "sharp_ratio": 0.814,
+       "grain_ratio": 0.99,
+       "black": {
+        "p05_L": 22.63,
+        "plate_p05_L": 2.99,
+        "below_by": 0.0
+       },
+       "light": {
+        "span_L": 3.56,
+        "verdict": "n/a (flat shading)"
+       },
+       "contact": {
+        "dark_L": -49.02,
+        "band_px": 41,
+        "px_per_cm": 20.5
+       },
+       "lamp": null,
+       "frame_px": 5322,
+       "note": null
+      },
+      "pixcheck": {
+       "x1": "no copy",
+       "x1_detail": {
+        "worst": {
+         "photo": "01.jpg",
+         "inliers": 3,
+         "ncc_hf": null
+        },
+        "photos": 7
+       },
+       "x3": "no copy",
+       "x3_detail": {
+        "worst": {
+         "photo": "01.jpg",
+         "inliers": 3,
+         "ncc_hf": null
+        },
+        "photos": 7
+       }
+      },
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB0/d-tray/{layer,shadow}.png"
+     },
+     "d-trinket": {
+      "kind": "default",
+      "slot": "trinket-dish",
+      "product": "trinket-dish-cj-cream-petal-dish-9",
+      "edit_of": "d-tray",
+      "ledger_id": "FB130-MC-MB0-d-tray",
+      "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB0-d-tray.json",
+      "refs": [
+       "R-modern-country-master-studio-still-nightstand-tray-1",
+       "R-modern-country-master-studio-still-trinket-dish-1",
+       "R-modern-country-master-studio-still-candle-holders-1"
+      ],
+      "atlas": {
+       "bbox_px": [
+        683,
+        939,
+        762,
+        1002
+       ],
+       "offset_px": [
+        683,
+        939
+       ],
+       "pad_px": 8,
+       "size_px": [
+        79,
+        63
+       ],
+       "note": "crop of layer.png and shadow.png (and light.png if any) to this box; the offset is where the crop sits on the 2720x1530 canvas"
+      },
+      "alpha_px": 2331,
+      "shadow_px": 29,
+      "alpha_bbox_px": [
+       691,
+       947,
+       752,
+       984
+      ],
+      "size": "dia 9 cm = 63 px at 7.02 px/cm; drawn 73 px (x1.16): refit 0.865",
+      "code_fixes": [
+       {
+        "fix": "poly",
+        "why": "the dish outline read on the x4 edit"
+       },
+       {
+        "fix": "scale_about",
+        "why": "card dia 9 cm at 7.02 px/cm (Y 17.93) = 63 px; drawn 73 px; the anchor puts its foot (730, 980) where the refitted tray carries it (721.6, 982.6): (B' - s B) / (1 - s)"
+       }
+      ],
+      "finish": {
+       "before": {
+        "sharp": 0.421,
+        "grain": 0.685,
+        "p05": 38.774,
+        "plate_p05": 2.991
+       },
+       "after": {
+        "sharp": 0.984,
+        "grain": 0.912,
+        "p05": 38.205
+       }
+      },
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 0.43,
+       "fails": [
+        "LIGHT 46 deg (indicative)"
+       ],
+       "edge_rows_x1": 0,
+       "shadow_rows_x1": 0,
+       "sharp_ratio": 0.984,
+       "grain_ratio": 0.914,
+       "black": {
+        "p05_L": 38.21,
+        "plate_p05_L": 2.99,
+        "below_by": 0.0
+       },
+       "light": {
+        "span_L": 15.72,
+        "angle_deg": 46.5
+       },
+       "contact": {
+        "verdict": "n/a (no free floor under it in frame)",
+        "band_px": 2,
+        "px_per_cm": 0.57
+       },
+       "lamp": null,
+       "frame_px": 1840,
+       "note": null
+      },
+      "pixcheck": {
+       "x1": "no copy",
+       "x1_detail": {
+        "worst": {
+         "photo": "00.jpg",
+         "inliers": 0,
+         "ncc_hf": null
+        },
+        "photos": 10
+       },
+       "x3": "no copy",
+       "x3_detail": {
+        "worst": {
+         "photo": "00.jpg",
+         "inliers": 0,
+         "ncc_hf": null
+        },
+        "photos": 10
+       }
+      },
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB0/d-trinket/{layer,shadow}.png"
+     },
+     "d-candles": {
+      "kind": "default",
+      "slot": "candle-holders",
+      "product": "candle-holders-cj-ceramic-chamberstick-beige-pair",
+      "edit_of": "d-tray",
+      "ledger_id": "FB130-MC-MB0-d-tray",
+      "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB0-d-tray.json",
+      "refs": [
+       "R-modern-country-master-studio-still-nightstand-tray-1",
+       "R-modern-country-master-studio-still-trinket-dish-1",
+       "R-modern-country-master-studio-still-candle-holders-1"
+      ],
+      "atlas": {
+       "bbox_px": [
+        1922,
+        848,
+        2157,
+        1011
+       ],
+       "offset_px": [
+        1922,
+        848
+       ],
+       "pad_px": 8,
+       "size_px": [
+        235,
+        163
+       ],
+       "note": "crop of layer.png and shadow.png (and light.png if any) to this box; the offset is where the crop sits on the 2720x1530 canvas"
+      },
+      "alpha_px": 11117,
+      "shadow_px": 260,
+      "alpha_bbox_px": [
+       1930,
+       856,
+       2148,
+       998
+      ],
+      "size": "at Y 17.80-17.88 (6.8 px/cm): dish dia 10 cm = 68 px, drawn 90 px (x1.32); nightstand top to taper tip ~22-25 cm = 150-170 px, drawn 150 px (x0.88-1.0). The edit follows our still's proportions (taper ~1.2 x the dish), not the card's (2.0): no single refit meets both; left as drawn, for QA/designer",
+      "code_fixes": [
+       {
+        "fix": "poly",
+        "why": "the two chambersticks by hand polygon (x1.5 zoom): the panelling the edit regenerated round them not carried"
+       }
+      ],
+      "finish": {
+       "before": {
+        "sharp": 0.535,
+        "grain": 0.813,
+        "p05": 36.354,
+        "plate_p05": 2.991
+       },
+       "after": {
+        "sharp": 1.091,
+        "grain": 0.977,
+        "p05": 35.783
+       }
+      },
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 2.0,
+       "fails": [
+        "LIGHT 75 deg (indicative)",
+        "CONTACT -30.9 L* (indicative)"
+       ],
+       "edge_rows_x1": 0,
+       "shadow_rows_x1": 0,
+       "sharp_ratio": 1.017,
+       "grain_ratio": 0.972,
+       "black": {
+        "p05_L": 35.78,
+        "plate_p05_L": 2.99,
+        "below_by": 0.0
+       },
+       "light": {
+        "span_L": 15.79,
+        "angle_deg": 75.0
+       },
+       "contact": {
+        "dark_L": -30.87,
+        "band_px": 4,
+        "px_per_cm": 2.15
+       },
+       "lamp": null,
+       "frame_px": 8839,
+       "note": null
+      },
+      "pixcheck": {
+       "x1": "no copy",
+       "x1_detail": {
+        "worst": {
+         "photo": "02.jpg",
+         "inliers": 3,
+         "ncc_hf": null
+        },
+        "photos": 6
+       },
+       "x3": "no copy",
+       "x3_detail": {
+        "worst": {
+         "photo": "02.jpg",
+         "inliers": 3,
+         "ncc_hf": null
+        },
+        "photos": 6
+       }
+      },
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB0/d-candles/{layer,shadow}.png"
+     },
+     "d-shelf": {
+      "kind": "default",
+      "slot": "shelf-vase-right",
+      "product": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+      "edit_of": null,
+      "ledger_id": "FB130-MC-MB0-d-shelf",
+      "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB0-d-shelf.json",
+      "refs": [
+       "assets/renders/wheel-studio/warm-modern/master/open-shelf-ceramics/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar.png",
+       "assets/renders/wheel-studio/warm-modern/master/sill-vase/sill-vase-cj-cream-fluted-column-25.png"
+      ],
+      "atlas": {
+       "bbox_px": [
+        2504,
+        184,
+        2688,
+        345
+       ],
+       "offset_px": [
+        2504,
+        184
+       ],
+       "pad_px": 8,
+       "size_px": [
+        184,
+        161
+       ],
+       "note": "crop of layer.png and shadow.png (and light.png if any) to this box; the offset is where the crop sits on the 2720x1530 canvas"
+      },
+      "alpha_px": 16988,
+      "shadow_px": 0,
+      "alpha_bbox_px": [
+       2513,
+       193,
+       2678,
+       335
+      ],
+      "size": "room scale at the shelf: 5.96 px/cm (the cap rail 54 cm above the sill = 314 px at the corner, Y 17.66, x 3.39/3.30; the shelf 80 cm = 486 px gives 6.08): pitcher 24 cm = 143 px (drawn 253: refit 0.565), jar 15 cm = 89 px (drawn 132: refit 0.674); moved along the shelf to the brief's X (pitcher 1.36-1.51, jar 1.50-1.65)",
+      "code_fixes": [
+       {
+        "fix": "poly",
+        "why": "pitcher and jar outlines read on the x2 gridded edit: the wall the edit re-toned round them not carried"
+       },
+       {
+        "fix": "drop_box",
+        "why": "the wall seen through the pitcher's handle"
+       },
+       {
+        "fix": "move_part",
+        "why": "the jar to the card size and to the shelf's right end (brief X 1.50-1.65 = x 2585-2676)"
+       },
+       {
+        "fix": "move_part",
+        "why": "the pitcher to the card size and to the brief's X 1.36-1.51 (x 2500-2591)"
+       }
+      ],
+      "finish": {
+       "before": {
+        "sharp": 0.752,
+        "grain": 0.751,
+        "p05": 18.533,
+        "plate_p05": 2.991
+       },
+       "after": {
+        "sharp": 0.934,
+        "grain": 0.951,
+        "p05": 18.538
+       }
+      },
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 0.13,
+       "fails": [
+        "LIGHT 31 deg (indicative)"
+       ],
+       "edge_rows_x1": 0,
+       "shadow_rows_x1": 0,
+       "sharp_ratio": 0.937,
+       "grain_ratio": 0.949,
+       "black": {
+        "p05_L": 18.54,
+        "plate_p05_L": 2.99,
+        "below_by": 0.0
+       },
+       "light": {
+        "span_L": 19.6,
+        "angle_deg": 31.3
+       },
+       "contact": {
+        "dark_L": 16.02,
+        "band_px": 12,
+        "px_per_cm": 5.96
+       },
+       "lamp": null,
+       "frame_px": 15307,
+       "note": null
+      },
+      "pixcheck": {
+       "x1": "no photos",
+       "x1_detail": {
+        "worst": {},
+        "photos": 0
+       },
+       "x3": "no photos",
+       "x3_detail": {
+        "worst": {},
+        "photos": 0
+       }
+      },
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB0/d-shelf/{layer,shadow}.png"
+     },
+     "d-sill": {
+      "kind": "default",
+      "slot": "sill-vase",
+      "product": "sill-vase-cj-cream-fluted-column-25",
+      "edit_of": "d-shelf",
+      "ledger_id": "FB130-MC-MB0-d-shelf",
+      "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB0-d-shelf.json",
+      "refs": [
+       "assets/renders/wheel-studio/warm-modern/master/open-shelf-ceramics/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar.png",
+       "assets/renders/wheel-studio/warm-modern/master/sill-vase/sill-vase-cj-cream-fluted-column-25.png"
+      ],
+      "atlas": {
+       "bbox_px": [
+        181,
+        715,
+        268,
+        915
+       ],
+       "offset_px": [
+        181,
+        715
+       ],
+       "pad_px": 8,
+       "size_px": [
+        87,
+        200
+       ],
+       "note": "crop of layer.png and shadow.png (and light.png if any) to this box; the offset is where the crop sits on the 2720x1530 canvas"
+      },
+      "alpha_px": 10356,
+      "shadow_px": 36,
+      "alpha_bbox_px": [
+       195,
+       726,
+       256,
+       903
+      ],
+      "size": "room scale at Y 18.30: 7.15 px/cm (5.8 px/cm at the corner x 3.39/2.75): 24.7 cm = 177 px (clay box 166); drawn 227 px: refit 0.78 about its foot",
+      "code_fixes": [
+       {
+        "fix": "poly",
+        "why": "the column vase outline read on the x2.5 gridded edit: the window jamb and wall the edit re-toned not carried"
+       },
+       {
+        "fix": "scale_about",
+        "why": "card 24.7 cm tall = 177 px at the sill's depth; drawn 227 px"
+       }
+      ],
+      "finish": {
+       "before": {
+        "sharp": 1.306,
+        "grain": 0.227,
+        "p05": 65.66,
+        "plate_p05": 2.991
+       },
+       "after": {
+        "sharp": 1.105,
+        "grain": 0.911,
+        "p05": 64.596
+       }
+      },
+      "rnd2_changed_outside": 0,
+      "pasted": {
+       "score": 2.34,
+       "fails": [
+        "SHARP 1.21 (sharper than the plate)",
+        "LIGHT 79 deg (indicative)",
+        "CONTACT -33.8 L* (indicative)"
+       ],
+       "edge_rows_x1": 0,
+       "shadow_rows_x1": 0,
+       "sharp_ratio": 1.206,
+       "grain_ratio": 0.908,
+       "black": {
+        "p05_L": 64.6,
+        "plate_p05_L": 2.99,
+        "below_by": 0.0
+       },
+       "light": {
+        "span_L": 46.31,
+        "angle_deg": 79.1
+       },
+       "contact": {
+        "dark_L": -33.75,
+        "band_px": 14,
+        "px_per_cm": 7.21
+       },
+       "lamp": null,
+       "frame_px": 9102,
+       "note": null
+      },
+      "pixcheck": {
+       "x1": "no photos",
+       "x1_detail": {
+        "worst": {},
+        "photos": 0
+       },
+       "x3": "no photos",
+       "x3_detail": {
+        "worst": {},
+        "photos": 0
+       }
+      },
+      "scratch": "$HD_SCRATCH/fb130/master-mc/MB0/d-sill/{layer,shadow}.png"
+     }
+    }
+   }
+  }
  }
 }
