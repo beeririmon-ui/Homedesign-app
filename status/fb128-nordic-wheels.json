@@ -10088,6 +10088,131 @@
    "assets_manifest": "4 new rows + the MB0 manifest row updated (sha256, bytes, status round6)",
    "repocheck": "scripts/render/fb128_r4/repocheck4.py MB0 MB1 H0 after A, before the commit: MB0 27 combos 0 px, MB1 36 combos 0 px, H0 4 combos 0 px; every published file sha256-identical to scratch",
    "HD_PUBLIC": 0
+  },
+  "status": "A published (HD_PUBLIC=0); B1 and B3 done in scratch, awaiting re-QA; B2 retake failed size; B4 blocked (no QA-passed still); C not attempted",
+  "retakes": {
+   "B1 MB0 d-pillowcases-r": {
+    "ledger": "FB128-MB0-d-pillowcases-r",
+    "usd": 0.1026,
+    "ref": "assets/renders/wheel-studio/warm-modern/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png (our still, as MB1 d-pillowcases-r)",
+    "prompt": "as d-pillowcases + the card size: 74 cm each, pair 148 cm = 4/5 of the 180 cm headboard, both inside its edges, one continuous lower edge",
+    "cut": "wheel_fb128 cut (zone 890-1825 x 735-935), then scripts/render/fb128_r7/pillow7.py grab: the layer holds only the pillows (a polygon per pillow snapped by GrabCut, cut at the contact crease 903-911); the edit's new folded-sheet band under the pillows is left out (it belongs to the bedding wheel: R5-3 dashes), the headboard around them stays the stack's own and the pillows' shade on it goes to the shadow (darkening only, inside the cut support, filled under the pillows so the refit leaves no light rim); a black dot in the hem crease (1682-1702 x 896-910) inpainted",
+    "refit": "0.909 about the pair's common bottom centre (per_component false): drawn 440 px per pillow across the flaps -> 395 / 393 px = 73.3 / 72.9 cm at 5.39 px/cm (headboard 180 cm = 970 px): 0.99 of the card; pair span 948-1756 (809 px, 150 cm with the gap)",
+    "finish": "sharp 1.27 -> 1.00, grain 0.90 -> 0.88 (in the full-stack gate: sharp 0.996, grain 0.807)",
+    "gates": {
+     "rnd2": 0,
+     "score": 0.0,
+     "fails": [],
+     "pix": "no copy/no copy"
+    },
+    "R5_3": "the bottom edge carries no bedding pixels: no light dashes over v-bedding-4 (sheet MB0 r7 rows 1-3)",
+    "old": "d-pillowcases kept with \"dropped\" (files and qa1/qa3 kept)"
+   },
+   "B1b MB0 d-cushions ($0, unblocked by B1)": {
+    "tools": [
+     "scripts/render/fb128_r7/cush7.py (edge band 0-6 px with a* > -1, old-pillow / d-bedding pixels, made transparent; shadow faded 3 -> 10 px from the cushion: a hard-edged blob from the old stack on the right pillow)",
+     "scripts/render/fb128_r7/cush7b.py (the new pillows move the pasted test's plate reference: sharp 1.10 -> 0.49 for the unchanged layer; finish fix_sharp + fix_grain: 0.55 -> 1.03, 0.72 -> 0.93; alpha never beyond its support)"
+    ],
+    "before": "<step>/qa6/",
+    "gates": {
+     "rnd2": 0,
+     "score": 0.0,
+     "sharp": 0.97,
+     "grain": 0.925
+    }
+   },
+   "B2 H0 d-basket-r": {
+    "ledger": "FB128-H0-d-basket-r",
+    "usd": 0.1026,
+    "ref": "R-nordic-hall-studio-still-basket-1",
+    "result": "FAILED size: the edit stood the basket set back under the seat, body 428-562 x 1342-1497 (134 x 155 px) against 198 px for 30 cm at its contact (d 2.73 m): w 0.68, h 0.78 (handles to y 1308; the rope, handles and focus are right). Refit cannot enlarge; one retake per id. d-basket-r is dropped and d-basket stays the default (h 0.86). Note for the manager: the open space under the seat is about 30 cm high in the frame there, so a D30 x H30 basket barely fits; options: place it in front of the bench, or an exception for d-basket"
+   },
+   "B3 MB0 v-trinket-3r": {
+    "ledger": "FB128-MB0-v-trinket-3r",
+    "usd": 0.1026,
+    "ref": "R-nordic-master-studio-still-trinket-dish-3",
+    "crop": "tight 640 x 360 (350-990 x 810-1170) instead of the shared v-smalls edit",
+    "refit": "0.839 (drawn 61 px, card 8.5 cm = 51.2 px at d 3.01 m) -> 53 px, 1.03",
+    "gates": {
+     "rnd2": 0,
+     "score": 0.66,
+     "fails": [
+      "LIGHT 58 deg (indicative)"
+     ],
+     "sharp": 0.893,
+     "grain": 1.045,
+     "pix": "no copy/no copy"
+    },
+    "note": "reads as a round cream dish with a rim at x1/x2; x2: two tiny dark ticks at its base"
+   },
+   "B3 MB1 v-smalls-r": {
+    "ledger": "FB128-MB1-v-smalls-r",
+    "usd": 0.1026,
+    "ref": "R-nordic-master-studio-still-trinket-dish-3",
+    "crop": "tight 640 x 360 (735-1375 x 660-1020)",
+    "zone": "from d-trinket-r (872-1009 x 790-868)",
+    "refit": "0.587 (drawn 61 px, card 35.8 px at d 4.31 m) -> 35 px, 0.98",
+    "gates": {
+     "rnd2": 0,
+     "score": 0.58,
+     "fails": [
+      "LIGHT 54 deg (indicative)"
+     ],
+     "sharp": 1.024,
+     "pix": "no copy/no copy"
+    },
+    "note": "MB1 v-candles-2 is still cut from the old v-smalls edit (its directory kept); v-smalls is dropped from the stack"
+   },
+   "B4 v-sconces-2 MB0 + MB1": {
+    "result": "BLOCKED, $0: no QA-passed studio still of bedside-sconces-cj-linen-wave-flush. R-nordic-master-studio-still-bedside-sconces-2 is ok:false (fb122-post-2026-12-18) and assets/renders/wheel-studio/nordic/bedside-sconces-cj-linen-wave-flush.png is not in that folder's manifest (not passed). room-wheel 11: the option waits for our still (studio-stills job first)"
+   }
+  },
+  "gates": {
+   "MB0": "stack-r7.log: 18 combos (bedding x pillowcases x cushions x throw) 0 outside the union; every option RND2 0",
+   "MB1": "stack-r7.log: 18 combos 0",
+   "H0": "unchanged (d-basket-r dropped)"
+  },
+  "sheets": [
+   "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-MB0-r7.jpg (pillowcases+cushions over d-bedding, v-bedding-3, v-bedding-4; v-trinket-3 -> v-trinket-3r; before x1, x2, after x1, x2; before = cfg.r6 with d-cushions qa6)",
+   "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-MB1-r7.jpg (v-smalls -> v-smalls-r)"
+  ],
+  "prompt_records": [
+   "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-pillowcases-r.json",
+   "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-d-basket-r.json",
+   "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-trinket-3r.json",
+   "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-smalls-r.json",
+   "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-cfg.json",
+   "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-cfg.json",
+   "assets/prompts/fb128-nordic-wheels-2026-12-19/H0-cfg.json"
+  ],
+  "code_fixes_C": "not attempted: each (MB0 d-vase, d-right, d-magazine, d-candles; MB1 d-right, v-bedding-4) needs per-layer mask work of the B1 kind, not a cheap pass",
+  "awaits_reQA": {
+   "MB0": [
+    "d-pillowcases-r (new default: size, bottom edge with every bedding and throw, the gap and right end at x2)",
+    "d-cushions (cush7 + cush7b over the new pillows)",
+    "v-trinket-3r"
+   ],
+   "MB1": [
+    "v-smalls-r"
+   ]
+  },
+  "not_done": [
+   "H0 d-basket size (retake failed; needs a placement decision or an exception)",
+   "v-sconces-2 MB0/MB1 (no QA-passed still)",
+   "MB0 v-pillowcases-2 (cut over the old d-pillowcases; not re-checked against d-pillowcases-r)",
+   "C: MB0 d-vase, d-right, d-magazine, d-candles; MB1 d-right, v-bedding-4",
+   "H0 d-console size",
+   "R3-4 Sand tray tone",
+   "backlog-low R4-8a"
+  ],
+  "spend": {
+   "this_round_usd": 0.4104,
+   "calls": 4,
+   "ledger_main": 67.8133,
+   "ledger_sweep": 6.0561,
+   "total": 73.8694,
+   "cap": 77.0,
+   "left": 3.1306
   }
  }
 }

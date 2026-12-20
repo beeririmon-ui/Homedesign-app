@@ -1,0 +1,129 @@
+{
+ "id": "FB128-MB1-v-smalls-r",
+ "step": "v-smalls-r",
+ "frame": "MB1",
+ "room": "master",
+ "style": "nordic",
+ "kind": "option",
+ "slot": "trinket-dish",
+ "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "crop_px": [
+  735,
+  660,
+  1375,
+  1020
+ ],
+ "image1": "$HD_SCRATCH/fb128/MB1/v-smalls-r/crop.png",
+ "image1_sha256": "9b364fb9c07f0cf54e9ea42e4822f009577a3585f7c844f456adf5bc795b357d",
+ "refs": [
+  {
+   "path": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-3.webp",
+   "src": "fb122-post-fade-2026-12-19",
+   "card_id": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+   "sha256": "88666979f95eb2778770cba044d0ab2187ea90498f879dfc9de7783083f1d515"
+  }
+ ],
+ "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, replace ONLY the small sand-coloured oval tray in front of the white vase on the left nightstand with the retro raw-rim ceramic dish of image 2: a small round dish 8.5 cm across and 2.5 cm high, exactly its cream glaze with fine dark speckles and its unglazed raw rim, as in image 2. It lies flat on the nightstand top at the same spot as the tray, just in front of the vase foot. It is small: about half the tray's length and about two fifths of the vase's width; it reads clearly as a round shallow dish seen from slightly above, with its rim catching the light. Where the old tray was and the dish is not, the nightstand top continues exactly as around it, with its wood and its light. Lit by the room's low winter sun from the large window on the left, with a soft contact shadow on the nightstand top; no hard black shadows; no new light source. Everything else in image 1 stays exactly the same: the vase, the nightstand, the wall, the bed and the bedding, the camera, the framing and the exposure. No text, no logo, no extra objects.",
+ "usd": 0.1026,
+ "ledger": "status/render-ledger.json",
+ "register": {
+  "method": "sift-affine",
+  "inliers": 435,
+  "median_residual_px": 0.135,
+  "unchanged_share": 0.9714,
+  "affine": [
+   [
+    1.00002,
+    -0.0006,
+    0.16521
+   ],
+   [
+    5e-05,
+    0.9908,
+    1.40625
+   ]
+  ]
+ },
+ "cut": {
+  "alpha_px": 1942,
+  "alpha_255_px": 990,
+  "shadow_px": 781,
+  "bbox_px": [
+   927,
+   823,
+   991,
+   852
+  ],
+  "shadow_min": 0.947,
+  "opts": {
+   "t_hi": 9.0,
+   "t_lo": 4.5,
+   "close": 7,
+   "open": 3,
+   "min_area": 400,
+   "feather": 1.2,
+   "influence": 10,
+   "shadow_floor": 0.35,
+   "keep_largest": 1,
+   "shade_ab": 3.5
+  },
+  "recon_vs_edit_pct_gt8_in_zone": 13.49
+ },
+ "finish": {
+  "step": "v-smalls-r",
+  "refit": {
+   "scale": 0.587,
+   "anchor": "bottom",
+   "pieces": [
+    {
+     "anchor_px": [
+      959.0,
+      851.0
+     ],
+     "px": 1325
+    }
+   ],
+   "why": "card 8.5 cm = 35.8 px at the contact (d 4.31 m, 4.21 px/cm); drawn 61 px (1.70x)"
+  },
+  "recolour_ab": null,
+  "drop_dark": null,
+  "keep_hue": null,
+  "before": {
+   "sharp": 1.098,
+   "grain": null,
+   "p05": 46.227,
+   "plate_p05": 3.552
+  },
+  "sharp": [
+   {
+    "before": 1.098,
+    "after": 1.037,
+    "how": "premultiplied blur sigma 0.42"
+   },
+   {
+    "before": 1.037,
+    "after": 1.024,
+    "how": "premultiplied blur sigma 0.36"
+   }
+  ],
+  "core_mean_dE76": 0.19,
+  "alpha_px_before": 709,
+  "alpha_px_after": 771,
+  "after": {
+   "sharp": 1.024,
+   "grain": null,
+   "p05": 47.362
+  }
+ },
+ "round": "FB128 round 7",
+ "result": "done, awaits re-QA",
+ "ledger_entry": {
+  "state": "generated",
+  "cost_usd": 0.1026,
+  "started": "2026-12-20T03:49:14+00:00",
+  "finished": "2026-12-20T03:49:27+00:00"
+ }
+}

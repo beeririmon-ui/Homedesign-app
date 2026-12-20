@@ -163,7 +163,50 @@
     "close": 25,
     "t_lo": 4
    },
-   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY two bed pillows in the pillowcases from image 2: pure linen envelope pillowcases 48 x 74 cm, the pair side by side, lying flat against the headboard on the folded-back sheet, natural linen (#D8CCBA), softly plumped, washed creases. Each pillow 74 cm wide: together they span most of the 180 cm bed's width. The duvet, sheet, headboard and nightstands stay exactly as they are. The room is lit by low winter sun from the window on the left: soft-sharp sun stripes with the window's mullion shadows fall across the bed from the left; soft contact shadows; no hard black shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the wainscot, the window, the floor, the bed frame and headboard, the nightstands, the daylight and its sun patches, and the exposure. No text, no logo, no extra objects."
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY two bed pillows in the pillowcases from image 2: pure linen envelope pillowcases 48 x 74 cm, the pair side by side, lying flat against the headboard on the folded-back sheet, natural linen (#D8CCBA), softly plumped, washed creases. Each pillow 74 cm wide: together they span most of the 180 cm bed's width. The duvet, sheet, headboard and nightstands stay exactly as they are. The room is lit by low winter sun from the window on the left: soft-sharp sun stripes with the window's mullion shadows fall across the bed from the left; soft contact shadows; no hard black shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the wainscot, the window, the floor, the bed frame and headboard, the nightstands, the daylight and its sun patches, and the exposure. No text, no logo, no extra objects.",
+   "dropped": "replaced by the retake d-pillowcases-r (FB128 round 7 B1: 1.26x the card width, R5-3 bottom-edge dashes)"
+  },
+  "d-pillowcases-r": {
+   "kind": "default",
+   "slot": "pillowcases",
+   "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+   "crop": [
+    640,
+    560,
+    2080,
+    1370
+   ],
+   "refs": [
+    "assets/renders/wheel-studio/warm-modern/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png"
+   ],
+   "zone": {
+    "boxes": [
+     [
+      890,
+      735,
+      1825,
+      935
+     ]
+    ]
+   },
+   "cut": {
+    "shade_ab": 0,
+    "close": 25,
+    "t_lo": 4
+   },
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY two bed pillows in the pillowcases from image 2: pure linen envelope pillowcases 48 x 74 cm, the pair side by side, lying flat against the headboard on the folded-back sheet, natural linen (#D8CCBA), softly plumped, washed creases. Size: the bed and its headboard are 180 cm wide; each pillow is 74 cm wide, so the pair together is 148 cm, about four fifths of the headboard's width. Both pillows sit well inside the headboard's outer edges, with about 16 cm of the folded-back sheet showing between each outer pillow end and the headboard's edge. The pillows' lower edge rests on the sheet in one soft, continuous line. The duvet, sheet, headboard and nightstands stay exactly as they are: the headboard, its two panels and its top rail do not move or change at all, and the pillows lie in front of it. The room is lit by low winter sun from the window on the left: soft-sharp sun stripes with the window's mullion shadows fall across the bed from the left; soft contact shadows; no hard black shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the wainscot, the window, the floor, the bed frame and headboard, the nightstands, the daylight and its sun patches, and the exposure. No text, no logo, no extra objects.",
+   "retake_of": "d-pillowcases",
+   "band_sharp": [
+    0.88,
+    0.96
+   ],
+   "zone_note": "round 7: only the pillows (the bedding band under them is the bedding wheel's); the cut is trimmed above the pillow bottom line by fb128_r7/pillow7.py",
+   "refit": {
+    "scale": 0.909,
+    "anchor": "bottom",
+    "per_component": false,
+    "why": "card 74 cm per pillow; MB0 headboard 180 cm = 970 px (5.39 px/cm) -> 399 px; drawn 440 px each across the flaps (1.10x); the pair scaled together about its bottom centre"
+   }
   },
   "d-cushions": {
    "kind": "default",
@@ -992,7 +1035,47 @@
    "band_sharp": [
     0.88,
     0.96
-   ]
+   ],
+   "dropped": "replaced by the retake v-trinket-3r (FB128 round 7 B3: the raw-rim dish did not read as the dish at card size; a tight crop edit)"
+  },
+  "v-trinket-3r": {
+   "kind": "option",
+   "slot": "trinket-dish",
+   "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+   "crop": [
+    350,
+    810,
+    990,
+    1170
+   ],
+   "refs": [
+    "R-nordic-master-studio-still-trinket-dish-3"
+   ],
+   "zone": {
+    "boxes": [
+     [
+      560,
+      950,
+      800,
+      1026
+     ]
+    ]
+   },
+   "cut": {
+    "influence": 10,
+    "keep_largest": 1
+   },
+   "band_sharp": [
+    0.88,
+    0.96
+   ],
+   "retake_of": "v-trinket-3",
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, replace ONLY the small sand-coloured oval tray in front of the white vase on the left nightstand with the retro raw-rim ceramic dish of image 2: a small round dish 8.5 cm across and 2.5 cm high, exactly its cream glaze with fine dark speckles and its unglazed raw rim, as in image 2. It lies flat on the nightstand top at the same spot as the tray, just in front of the vase foot. It is small: about half the tray's length and about two fifths of the vase's width; it reads clearly as a round shallow dish seen from slightly above, with its rim catching the light. Where the old tray was and the dish is not, the nightstand top continues exactly as around it, with its wood and its light. Lit by the room's low winter sun from the window on the left, with a soft contact shadow on the nightstand top; no hard black shadows; no new light source. Everything else in image 1 stays exactly the same: the vase, the nightstand, the wall, the bed and the bedding, the camera, the framing and the exposure. No text, no logo, no extra objects.",
+   "refit": {
+    "scale": 0.839,
+    "anchor": "bottom",
+    "why": "card 8.5 cm = 51.2 px at the contact (d 3.01 m, 6.02 px/cm); drawn 61 px (1.19x)"
+   }
   },
   "v-candles-2": {
    "kind": "option",
