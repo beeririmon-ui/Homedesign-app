@@ -1591,5 +1591,120 @@
    "publish_spot_check": "PASS",
    "rnd2_combos": "MB0 224 + MB1 69, all 0"
   }
+ },
+ "round10": {
+  "date": "2026-12-20",
+  "by": "qa-agent",
+  "scope": "FB128 round 10 re-QA, changed items only (EFF1.2): round 10 B code fixes in <step>/r10/ (MB0 d-right R9-1 + R9-3, MB0 d-magazine R9-2, MB0 and MB1 d-trinket-r ruling 6), before = <step>/qa9/; the studio still trinket-dish-2-v2; spot check of the round 10 A publish (commit ee8b7e3d)",
+  "method": [
+   "every r10 file sha256 matches status/fb128-nordic-wheels.json round10.code_fixes_B (layer and shadow); MB0 d-right light.png r10 = qa9 (byte-identical)",
+   "independent recomposite (scratch qa10/, my own q10c.py on wheel_fb128.all_defaults + lit, not rnd2_10.py): set A = qa9 files for the four changed steps, set B = r10; before/after crops at x1 and x2, the lamp and basket also under v-bedding-3 + v-throw-2 and v-bedding-4 + v-throw-5 + cushions none; trays also with v-trinket-3r / v-smalls-r and v-jar-r",
+   "RND2 (lit, light rows on): per fix r10 against qa9; the bed group; every other option alone; each fix's slot crossed with every wheel that meets it, by alpha/shadow (dilated 12 px) and by region including light rows; MB0 d-right + d-magazine swapped together (qa9 pair vs r10 pair) under every bedding x throw",
+   "trays: my own CIEDE2000 on the 5-px-eroded opaque core, L* 10-90 percentile band, against #D6C3A3 (Lab 79.5 / 1.7 / 18.5) with only the L* shift; texture by high-pass (sigma 1.2) std and L* sd on the same core, before and after; alpha and shadow compared pixel by pixel",
+   "still: -v2 against the untouched original pixel by pixel (lossless), dish core dE00 the same way as the trays, backdrop Lab, changed-region bbox against the canvas edge, ring 4-40 px, and L* profiles across the dish edge at x1 and x4",
+   "publish: sha256 of the 11 -r9 files of ee8b7e3d against the r9 scratch files and the round9.code_fixes_B hashes QA passed; r9 mtimes against the round 9 QA commit aca37a27 (08:20:12 UTC); v-jar-r mtimes against the round 4 QA commit; the -r9 references in both manifest-wheels files; v-trinket-3r and v-smalls-r mtimes (03:50-03:51 UTC) against the round 7 QA commit 2260628d (04:23:05)",
+   "pixcheck (pix10.json) and pasted test records read: no copy x1 / x3 for all four layers",
+   "no render, no spend, nothing published, no approval changed"
+  ],
+  "bottom_line": "PASS for the room layers, FAIL for the still. 4 of 5 items pass: MB0 d-right (R9-1 and R9-3 closed), MB0 d-magazine (R9-2 closed: it reads as the oval felt basket at x1), and MB0 and MB1 d-trinket-r (Sand, dE00 0.64 / 1.63 in my measure, texture kept; the R3-4 hold is closed). The still trinket-dish-2-v2 fails (R10-1, medium): the recolour mask took 4-6 px of the cast and contact shadow along the right wall and under the base, lifted them about +8 L*, and left a pale fringe that shows at x1. RND2 0 in all combinations (MB0 86 + 138 light-aware + 9 joint lamp/basket, MB1 75 + 35). The round 10 publish is sha256-identical to the files QA passed. Publishable now (HD_PUBLIC=0): the MB0 floor-lamp and magazine-holder rows together, and both trinket wheels whole (d-trinket-r r10 with v-trinket-3r in MB0 and v-smalls-r in MB1). The thumbnail stays on the current still until -v2 passes.",
+  "findings": [
+   {
+    "id": "R10-1",
+    "severity": "medium (customer-visible at x1, the still in the wheel strip and on the product page)",
+    "owner": "render-agent",
+    "text": "Still R-nordic-master-studio-still-trinket-dish-2-v2.webp: the dish mask (chroma or speckle rule) includes a strip of the warm cast shadow at the right outer wall (y about 215-265, x 400-404: original L* 60-61, -v2 68-69, then a 1-px step back to 61 at x 405) and the contact shadow under the base (x 150: y 318-334 lifted +8, the dark contact line 34 -> 41, the cast shadow 62-77 -> 70-85, with a step at y 335-336). At x1 it reads as a thin pale outline on the right and a light line between the base and its shadow: a halo, and the dish looks lifted off the backdrop. The colour itself passes (core dE00 1.18 in my measure, 0.68 in the record; backdrop 92.2/0.9/7.4 unchanged; whole product, changed bbox 75-410 x 149-342, clear of the edges). Fix in code ($0): take the dish silhouette from the original still's own matte or an alpha edge (not the chroma rule), and keep the lift inside it; write a new file (-v3), the original and -v2 untouched"
+   },
+   {
+    "id": "R10-2",
+    "severity": "info",
+    "owner": "render-agent",
+    "text": "MB0 d-magazine r10 at x2: inside the filled bottom-left bite the old ragged diagonal survives as a soft darker crescent (a jagged contour only at x3-x4, nearest-neighbour). At x1 it is not visible; at x2 it reads as shading of the curved base"
+   },
+   {
+    "id": "R10-3",
+    "severity": "info",
+    "owner": "render-agent",
+    "text": "MB0 d-right r10 at x2: the shade's bottom-right corner keeps a 1-2 px step against the chair rail, the same in qa9; at x1 it is not visible"
+   },
+   {
+    "id": "R10-4",
+    "severity": "info",
+    "owner": "render-agent",
+    "text": "MB1 d-trinket-r r10: my core measure (5-px erosion, L* 10-90 band) gives L* 53.3, b* 15.6, dE00 1.63, against the record's 62.3 / 17.5 / 0.82; the difference is the shaded bowl interior, which my core keeps. Both inside the ruling's acceptance (dE00 <= 3). By eye at x1 it reads sand-grey against the white nightstand, a little cooler than MB0's oat; not a fault"
+   }
+  ],
+  "layers": {
+   "MB0": {
+    "d-right/r10": {
+     "verdict": "PASS (R9-1 and R9-3 closed)",
+     "note": "Back leg: it continues on its own line to y 1276 and stands where the skirting meets the floor (about 1272), with a soft contact shade; no break, the same grain as the leg above, at x1 and x2. The right leg runs on its line behind the curved basket rim, with no gap where the old square corner was. Shade: the MB1 model (hot centre at mid-height, seam on the left, hems) now on MB0, at MB0's exposure (mean L* 90.55 before and after), grain kept, edges straight; the two frames now read as the same lamp, and it matches our still. light.png unchanged. See R10-3. pixcheck no copy x1/x3. RND2 0 (per fix; x bedding x throw 8; with light rows x bedding x pillowcases x throw x sconces x candles 107; together with d-magazine 9)"
+    },
+    "d-magazine/r10": {
+     "verdict": "PASS (R9-2 closed)",
+     "note": "Judged together with d-right. At x1 it now reads as the oval felt basket of our still: (a) the back rim is an elliptical arc with rounded corners, and the dark felt above the handle reads as the opening; (b) the base is the front arc of an ellipse, the bottom-left bite is filled and the left edge is smooth, with no square corner left; (c) a soft contact shade sits under the base on the sun patch. The handle tip, the leather tab and the lamp's lower middle leg are kept. The front rim is the handle line, as in the still. Running the basket to the frame edge fits the card width (45 cm, about 284 px). See R10-2. pixcheck no copy x1/x3. RND2 0 (per fix; x bedding x throw 8, light rows on; together with d-right 9)"
+    },
+    "d-trinket-r/r10": {
+     "verdict": "PASS (ruling 6; R3-4 hold closed)",
+     "note": "Core Lab 55.2 / 1.83 / 17.39 (C* 17.5), dE00 0.64 against #D6C3A3 with the L* shift (before 4.75; record 0.69). Texture kept: high-pass std 6.51 -> 6.60, L* sd 12.1 -> 12.2; a*/b* spread scales with the chroma ratio, as expected. Alpha and shadow pixel-identical to qa9; no RGB change outside the alpha. At x1 it reads sand/oat, not caramel, against the nightstand, next to the white vase and with v-jar-r. pixcheck no copy. RND2 0 (alone 1; x bedding x vase 11; with light rows x bedding x sconces x vase 23)"
+    }
+   },
+   "MB1": {
+    "d-trinket-r/r10": {
+     "verdict": "PASS (ruling 6; R3-4 hold closed)",
+     "note": "Core Lab 53.3 / 1.78 / 15.64 (C* 15.7), dE00 1.63 with the L* shift (before 3.40; record 0.82, see R10-4). Texture kept: high-pass std 7.01 -> 7.04, L* sd 14.8 -> 14.85. Alpha and shadow identical to qa9. Natural at x1 and x2, and v-smalls-r unchanged. pixcheck no copy. RND2 0 (alone 1; x curtains x bedding 17; with light rows x curtains x bedding x sconces 35)"
+    }
+   },
+   "still": {
+    "R-nordic-master-studio-still-trinket-dish-2-v2.webp": {
+     "verdict": "FAIL (R10-1, halo)",
+     "note": "sha256 d6ab5302... = the record; the original (4a8e5103...) untouched. Colour against the card PASS (core 63.1 / 2.21 / 16.79, dE00 1.18 with the L* shift; record 0.68). Whole product PASS. Backdrop PASS (92.2 / 0.9 / 7.4, unchanged). Halo FAIL: see R10-1. Not in any index or manifest (correct, ruling 6)"
+    }
+   }
+  },
+  "combinations": {
+   "MB0": "86 + 138 + 9 = 233 combinations, all 0 px outside the union (plus 3 per-fix checks r10 against qa9, all 0): bed group 53; options alone 6; fix crosses by alpha/shadow 27 (magazine x bedding x throw 8, right x bedding x throw 8, trinket x bedding x vase 11); with light rows 138 (magazine 8, right 107, trinket x bedding x sconces x vase 23); d-right + d-magazine together under every bedding x throw 9",
+   "MB1": "75 + 35 = 110 combinations, all 0 (plus the per-fix check, 0): bed group 53; options alone 5; trinket x curtains x bedding 17; with light rows 35",
+   "eye": "At x1 and x2: the lamp and the basket are natural together with v-bedding-3 + v-throw-2 and v-bedding-4 + v-throw-5 + cushions none; the trays are natural with v-jar-r, and v-trinket-3r / v-smalls-r are unchanged",
+   "files": "/tmp/claude-0/s/100825359818/scratchpad/qa10/rnd2-MB0.json, rnd2-MB1.json, rnd3-MB0.json, rnd3-MB1.json, joint-MB0.json"
+  },
+  "published_round10": {
+   "verdict": "PASS",
+   "files": "all 11 -r9 files of ee8b7e3d (layers and shadows of MB0 candle-holders, nightstand-vase white-plum and black jar, pillowcases; MB1 floor-lamp layer, shadow and light) are sha256-identical to the scratch r9 files and to the round9.code_fixes_B hashes QA passed in round 9 (MB0 d-pillowcases-r 147baa5c / 9fe78538, d-vase ed133693 / a244c327, d-candles c2405c80 / 8dea64c2, MB1 d-right 49e452c2 / 2e2f93fd, light 33c2234c = qa8); r9 mtimes 06:11-06:43 UTC, before the round 9 QA commit aca37a27 (08:20:12); v-jar-r 14b7caf8 / 24a37dc1 with mtimes 00:35-00:59 UTC, before the round 4 QA commit",
+   "manifests": "manifest-wheels-fb128-MB0.json and -MB1.json reference the -r9 files in block wheels_fb128_r10; kept_out lists MB0 d-right / d-magazine and the trinket-dish in both frames; HD_PUBLIC=0"
+  },
+  "publishable_now": {
+   "rule": "HD_PUBLIC=0, manifest-wheels only, new -r10 paths, no overwrite; repocheck4 (RND2 0 over every combination, light rows included) on the new manifests before the commit; each published file sha256-identical to the r10 scratch file in round10.code_fixes_B",
+   "MB0": [
+    "floor-lamp: d-right r10 as the default row (light.png unchanged, = qa9), and magazine-holder: d-magazine r10 as the default row, published together (the lamp's lower middle leg lives in d-magazine)",
+    "trinket-dish: the whole wheel, d-trinket-r r10 as the default with v-trinket-3r (PASS round 7, file unchanged since)"
+   ],
+   "MB1": [
+    "trinket-dish: the whole wheel, d-trinket-r r10 as the default with v-smalls-r (PASS round 7, file unchanged since)"
+   ],
+   "not": [
+    "the still trinket-dish-2-v2 (R10-1): the wheel thumbnail and the strip stay on the current still until a fixed still passes QA. The current still is warmer than the sold Sand SKU (ruling 6), so the switch must be done before HD_PUBLIC=1"
+   ]
+  },
+  "fix_list": [
+   {
+    "owner": "render-agent",
+    "what": "R10-1: re-cut the still recolour mask on the dish silhouette (the still's own matte or an alpha edge), keep the cast and contact shadow out, and write a new file -v3 ($0)"
+   },
+   {
+    "owner": "render-agent",
+    "what": "publish the publishable_now list (HD_PUBLIC=0, new -r10 paths, repocheck4 first)"
+   },
+   {
+    "owner": "manager",
+    "what": "board: R3-4 hold closed for the room trays; the thumbnail switch waits for R10-1; R10-2 to R10-4 are info only, not backlog"
+   }
+  ],
+  "counts": {
+   "items_checked": 5,
+   "pass": 4,
+   "fail": 1,
+   "publish_spot_check": "PASS",
+   "rnd2_combos": "MB0 233 + MB1 110, all 0"
+  }
  }
 }
