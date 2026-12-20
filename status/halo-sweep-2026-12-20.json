@@ -4755,5 +4755,236 @@
    "fb130 repocheck130": "same 0 px outside the union; W0 reports its 2 light rows DIFFERENT only because repocheck130 predates the light-row scratch field (repocheck132 resolves it: identical); pre-existing, not from this publish",
    "repocheck_mc (r1, --r2)": "MB0 2 / 8, MB1 8 / 8 combos: 0; identical to the QA-seen scratch"
   }
+ },
+ "partB": {
+  "date": "2026-12-20",
+  "by": "render-agent",
+  "brief": "manager FB-R1 part B: the last $0 fixes",
+  "spend_usd": 0,
+  "status": "NOT published: $0 code fixes, wait for re-QA (no manifest, no asset rows)",
+  "tool": "scripts/render/halo_sweep/fix_r1b.py (throw_rim, toys_contact, bed_foot, mc_patch)",
+  "rnd2_tool": "scripts/render/halo_sweep/rnd2_r1b.py",
+  "sheet": "assets/renders/halo-sweep-2026-12-20/sheet-r2.jpg (scripts/render/halo_sweep/sheet_r2.py: before | after at x1 and x2)",
+  "fixes": {
+   "nordic MB0 throw beige r5 (d-throw, DEFAULT)": {
+    "scratch": "$HD_SCRATCH/fb128/MB0/d-throw/b1/{layer,shadow}.png",
+    "snapshot_before": "$HD_SCRATCH/fb128/MB0/d-throw/qa2",
+    "before": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
+    "record": {
+     "job": "throw_rim",
+     "step": "d-throw",
+     "key": "throw-cj-waffle-blanket-200x230-beige",
+     "default": true,
+     "before": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
+     "snapshot": "fb128/MB0/d-throw/qa2",
+     "box": [
+      2028,
+      1036,
+      2140,
+      1094
+     ],
+     "columns_fixed": 87,
+     "px_alpha_raised": 462,
+     "shadow": "unchanged",
+     "why": "QA halo-sweep unfixed_flags.light_rings: the duvet rim 1-6 px past the throw edge (light line)",
+     "sha256": {
+      "layer.png": "1107a2d84789834a07f7d0cf736c38ef557ef62dd2bceb8b38f8aab86b06df1f",
+      "shadow.png": "b3e424822ab54584b7d0c22c89631587b87665435bce444d45f1b6ee0c725e30"
+     }
+    }
+   },
+   "nordic MB0 throw light-grey r5 (v-throw-5, option)": {
+    "scratch": "$HD_SCRATCH/fb128/MB0/v-throw-5/b1/{layer,shadow}.png",
+    "snapshot_before": "$HD_SCRATCH/fb128/MB0/v-throw-5/qa2",
+    "before": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5.png",
+    "record": {
+     "job": "throw_rim",
+     "step": "v-throw-5",
+     "key": "throw-cj-waffle-blanket-200x230-light-grey",
+     "default": false,
+     "before": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5.png",
+     "snapshot": "fb128/MB0/v-throw-5/qa2",
+     "box": [
+      2028,
+      1036,
+      2140,
+      1094
+     ],
+     "columns_fixed": 87,
+     "px_alpha_raised": 462,
+     "shadow": "unchanged",
+     "why": "QA halo-sweep unfixed_flags.light_rings: the duvet rim 1-6 px past the throw edge (light line)",
+     "sha256": {
+      "layer.png": "2888324d28fe3b173124652d4652b18cfe30a0cc99f17e6b7c94017c802270df",
+      "shadow.png": "b3e424822ab54584b7d0c22c89631587b87665435bce444d45f1b6ee0c725e30"
+     }
+    }
+   },
+   "K-boy toy-cars (d-toys, DEFAULT)": {
+    "scratch": "$HD_SCRATCH/fb130/boy/K-boy/d-toys/b1/{layer,shadow}.png",
+    "snapshot_before": "$HD_SCRATCH/fb130/boy/K-boy/d-toys/qa4",
+    "before": "assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494.png",
+    "record": {
+     "job": "toys_contact",
+     "step": "d-toys",
+     "before": "assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494.png",
+     "snapshot": "fb130/boy/K-boy/d-toys/qa4",
+     "fit": {
+      "slope": 0.07733,
+      "intercept": 767.5
+     },
+     "x": [
+      1998,
+      2212
+     ],
+     "dark_px_replaced": 653,
+     "shadow": "a continuous soft contact line along the fitted edge (multiply min 0.55, sigma 1.8 px, ends feathered 12 px)",
+     "why": "QA halo-sweep unfixed_flags.dark_rings: the dashed dark contact line under the play-mat board (cut defect)",
+     "sha256": {
+      "layer.png": "ade43a8ab97872a22e9b7a4ec6216bfb69d9a24d74d31dc5fde2d7681d461ba5",
+      "shadow.png": "6241d854e44c602ecd2d88989e83c21267cac63a812013dcbc527bc7d8d2a741"
+     }
+    }
+   },
+   "nordic MB1 d-bedding (DEFAULT)": {
+    "scratch": "$HD_SCRATCH/fb128/MB1/d-bedding/b1/{layer,shadow}.png",
+    "snapshot_before": "$HD_SCRATCH/fb128/MB1/d-bedding/qa2",
+    "before": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png",
+    "record": {
+     "job": "bed_foot",
+     "step": "d-bedding",
+     "key": "bedding-cj-washed-linen-natural-set",
+     "default": true,
+     "before": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png",
+     "snapshot": "fb128/MB1/d-bedding/qa2",
+     "cut_y": 1393,
+     "duvet_sides_at_cut": [
+      1016.8,
+      1193.4
+     ],
+     "carried_feather_px": 32,
+     "hem_lift_px": "4 + a 1.3-px wave",
+     "hem_shadow": "x 0.84 at the hem, e-folding 3 px, 9 px",
+     "why": "QA halo-sweep unfixed_flags.straight_cut_at_foot: the straight seam at y 1392 through the leg and the rug",
+     "sha256": {
+      "layer.png": "d2e71199314039e6e3520c69d37781d8cf7c37b2849e27f01d72aa429be8d955",
+      "shadow.png": "fd7e456667cc64af67cb733fa729cb84bdfe4f69a43d30ada4a37e712c02bac3"
+     }
+    }
+   },
+   "nordic MB1 v-bedding-3 gauze (option)": {
+    "scratch": "$HD_SCRATCH/fb128/MB1/v-bedding-3/b1/{layer,shadow}.png",
+    "snapshot_before": "$HD_SCRATCH/fb128/MB1/v-bedding-3/qa2",
+    "before": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+    "record": {
+     "job": "bed_foot",
+     "step": "v-bedding-3",
+     "key": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+     "default": false,
+     "before": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png",
+     "snapshot": "fb128/MB1/v-bedding-3/qa2",
+     "cut_y": 1393,
+     "duvet_sides_at_cut": [
+      1015.8,
+      1193.6
+     ],
+     "carried_feather_px": 32,
+     "hem_lift_px": "4 + a 1.3-px wave",
+     "hem_shadow": "x 0.84 at the hem, e-folding 3 px, 9 px",
+     "why": "QA halo-sweep unfixed_flags.straight_cut_at_foot: the straight seam at y 1392 through the leg and the rug",
+     "sha256": {
+      "layer.png": "ded8e5da082c3d3e35819d7bedd1e9d929c4f6c96786ae5eed9c77675e21db70",
+      "shadow.png": "b587b8658732101ec19e8a16a9d6d7def1d9273d99e9c69a21bb822dba69fdcc"
+     }
+    }
+   },
+   "modern-country MB1 v-bedding-2 (unpublished, r3 -> b1)": {
+    "scratch": "$HD_SCRATCH/fb130/master-mc/MB1/v-bedding-2/b1/{layer,shadow}.png",
+    "snapshot_before": "$HD_SCRATCH/fb130/master-mc/MB1/v-bedding-2/qa2",
+    "before": "fb130/master-mc/MB1/v-bedding-2/r3/layer.png",
+    "record": {
+     "job": "mc_patch",
+     "step": "v-bedding-2",
+     "before": "fb130/master-mc/MB1/v-bedding-2/r3/layer.png",
+     "snapshot": "fb130/master-mc/MB1/v-bedding-2/qa2",
+     "region": "post_r3 gauze_texture poly + box x 925-1160, y 1025-1280, alpha 255 only",
+     "crossfade_px": 25,
+     "streak_angle_deg": 111.9,
+     "smear_px": 31,
+     "gain": "0.9; 0.7 within 18 px of the drape edge",
+     "mix": "0.5 own high-pass + 0.5 x 1.15 smeared",
+     "px_changed": 38214,
+     "shadow": "unchanged",
+     "why": "QA fb130-mc round3 MB1 v-bedding-2 FAIL (3): rectangular block seams of the foot-corner patch at x2",
+     "sha256": {
+      "layer.png": "3cb1fc370e13024e68ced25cab4506ca211469802f43252024f6d86eafef40aa",
+      "shadow.png": "d4afe57724a3cad880b237094b491fa03c349cc5ebfe2d493769ad88ac850a2f"
+     }
+    }
+   }
+  },
+  "rnd2": {
+   "nordic_MB0_bed_group": {
+    "manifest": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB0.json",
+    "wheels": [
+     "throw",
+     "bedding",
+     "pillowcases"
+    ],
+    "combos": 18,
+    "changed_outside_union": 0,
+    "default_rows_replaced": [
+     "d-throw"
+    ],
+    "defaults_changed_px": 462,
+    "defaults_outside_own_region": 0
+   },
+   "nordic_MB1_bed_group": {
+    "manifest": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB1.json",
+    "wheels": [
+     "bedding",
+     "throw",
+     "pillowcases"
+    ],
+    "combos": 12,
+    "changed_outside_union": 0,
+    "default_rows_replaced": [
+     "d-bedding"
+    ],
+    "defaults_changed_px": 10659,
+    "defaults_outside_own_region": 0
+   },
+   "K_boy_all": {
+    "manifest": "assets/renders/boy/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-boy.json",
+    "wheels": [
+     "roman-blind",
+     "bedding"
+    ],
+    "combos": 4,
+    "changed_outside_union": 0,
+    "default_rows_replaced": [
+     "d-toys"
+    ],
+    "defaults_changed_px": 2131,
+    "defaults_outside_own_region": 0
+   },
+   "mc_MB1_bed_group": {
+    "manifest": "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-r3-MB1.json",
+    "wheels": [
+     "bedding",
+     "pillowcases"
+    ],
+    "combos": 4,
+    "changed_outside_union": 0
+   }
+  },
+  "eye": "x2 checked: nordic MB0 throws in all 3 bedding states (the rim covered, tapered where the duvet top widens; a faint lighter thread may remain on the light-grey extension), K-boy board edge (dashes gone, one continuous soft contact), nordic MB1 foot (no straight cut through the leg/rug; the duvet ends in a soft uneven hem; both bedding states), MC MB1 foot corner (block steps and offset streak ends softened; the patch reads a little smoother than the drape beside it)",
+  "open_for_qa": [
+   "nordic MB0 throws: is the rim gone at x1/x2 in every bedding state; does the 2-6 px extension read as the throw",
+   "K-boy toys: continuous contact at x2",
+   "nordic MB1 bedding: the new hem shape and the 32-px carried feather; the left vertical bbox edge at x 878 (FB-R1-L2, backlog-low) is unchanged",
+   "MC MB1 v-bedding-2: if the seams still show at x2 -> the paid retake of the foot corner (~$0.10, master-designer decides) per round3"
+  ],
+  "backlog_low": "status/backlog-low.md FB-R1-L1 (K-boy muslin rim, nordic MB0 pillowcases r8, MC MB1 d-bedding x 289 line, cotton-linen r5 hem), FB-R1-L2"
  }
 }
