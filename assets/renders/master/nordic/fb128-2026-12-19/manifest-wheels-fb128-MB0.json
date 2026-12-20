@@ -9,7 +9,7 @@
  ],
  "plate": "assets/renders/fb119-rooms-2026-12-18/master-prep/plate-nordic-master-MB0.jpg",
  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json); HD_PUBLIC=0 only (rule 7)",
- "note": "MOCK42: the frame has no layer manifest yet; this file carries its default stack (`layers`, z = the FB128 cut order) and the wheels on it. Compose: the plate, then per row its shadow (multiply) and its layer (straight alpha) in z order. No light rows (no lamp published).",
+ "note": "MOCK42: the frame has no layer manifest yet; this file carries its default stack (`layers`, z = the FB128 cut order) and the wheels on it. Compose: the plate, then per row its shadow (multiply) and its layer (straight alpha) in z order, then the `light` rows (screen x (1 - max alpha of every row)) over the whole composite.",
  "layers": [
   {
    "slot": "curtains",
@@ -20,6 +20,30 @@
    "layer": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
    "shadow": "shadows/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
    "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "bedside-sconces",
+   "product": "bedside-sconces-cj-linen-half-drum-black-trim",
+   "step": "d-bedwall-r",
+   "z": 60,
+   "shadow_z": 59,
+   "layer": "layers/MB0/bedside-sconces/bedside-sconces-cj-linen-half-drum-black-trim-r4.png",
+   "shadow": "shadows/MB0/bedside-sconces/bedside-sconces-cj-linen-half-drum-black-trim-r4.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/master/bedside-sconces/bedside-sconces-cj-linen-half-drum-black-trim.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "score": 3.0,
+    "fails": [
+     "EDGE x1",
+     "LAMP NOT lit"
+    ],
+    "sharp_ratio": 1.141,
+    "grain_ratio": 1.061
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round4.layers.MB0.d-bedwall-r: PASS"
   }
  ],
  "wheels": {
@@ -333,7 +357,7 @@
   "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json); HD_PUBLIC=0 only (rule 7)",
   "previous": null,
   "how": "per slot: `<slot>.wheel` and `wheels.<slot>`; each option changes only its own slot region (RND2 0)",
-  "lights": "none published (the lamps wait for their fixes)",
+  "lights": "see `light` (round 5: the bedside-sconce default)",
   "jobs": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-cfg.json",
   "qa_sheet": "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-MB0.jpg",
   "held": [
@@ -361,5 +385,39 @@
    "v-smalls"
   ],
   "notes": []
+ },
+ "light": [
+  {
+   "product": "bedside-sconces-cj-linen-half-drum-black-trim",
+   "slot": "bedside-sconces",
+   "step": "d-bedwall-r",
+   "file": "light/MB0/bedside-sconces/bedside-sconces-cj-linen-half-drum-black-trim-r4.png",
+   "z": 900,
+   "blend": "screen",
+   "px": 1374378,
+   "note": "screen x (1 - every alpha of the stack), over the whole composite; the sconce glow inside the linen is in the layer. Kept only with its default (no other sconce option is published)"
+  }
+ ],
+ "wheels_fb128_r5": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json round5",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round4.publishable_now",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round4); HD_PUBLIC=0 only (rule 7)",
+  "previous": "git history of this file",
+  "tool": "scripts/render/fb128_r5/publish5.py",
+  "repocheck": "scripts/render/fb128_r4/repocheck4.py",
+  "added": {
+   "bedside-sconces": [
+    "d-bedwall-r"
+   ]
+  },
+  "new_files_suffix": "-r4",
+  "kept_out": [
+   "v-sconces-2 (open retake)",
+   "bedding, throw, pillowcase, cushion, nightstand-vase, trinket (HOLD R3-4), candle, floor-lamp and magazine slots (fix list / re-QA)"
+  ],
+  "notes": [
+   "the top-level `note` rewritten (R4-7: it said there were no light rows)"
+  ]
  }
 }
