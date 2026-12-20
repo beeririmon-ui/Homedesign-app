@@ -13334,5 +13334,547 @@
    "do_not_check": "unchanged wheels and defaults; the round-4 publish of part A (sha-identical to qa3, repocheck132)",
    "for_frontend_dev": "K-girl bedding wheel blocks_public: true (R3-K1); W0 manifest now has a light row (d-lamp)"
   }
+ },
+ "round5": {
+  "frames": {
+   "K-girl": {
+    "steps": {
+     "v-bedding-2": {
+      "status": "round-5 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/girl/K-girl/v-bedding-2/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/girl/K-girl/v-bedding-2/shadow.png",
+      "qa4": "$HD_SCRATCH/fb130/girl/K-girl/v-bedding-2/qa4/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            444,
+            990
+           ],
+           [
+            600,
+            956
+           ],
+           [
+            660,
+            940
+           ],
+           [
+            960,
+            916
+           ],
+           [
+            1120,
+            912
+           ],
+           [
+            1244,
+            932
+           ],
+           [
+            1244,
+            1444
+           ],
+           [
+            1120,
+            1384
+           ],
+           [
+            840,
+            1284
+           ],
+           [
+            660,
+            1200
+           ],
+           [
+            640,
+            1180
+           ],
+           [
+            444,
+            1120
+           ]
+          ]
+         ],
+         "band": 10,
+         "r": 20,
+         "soften": 3
+        }
+       },
+       {
+        "fix": "drop_box",
+        "opts": {
+         "polys": [
+          [
+           [
+            1130,
+            880
+           ],
+           [
+            1262,
+            880
+           ],
+           [
+            1262,
+            992
+           ]
+          ]
+         ],
+         "shadow": false,
+         "why": "the duvet top tapers into the footboard top (no vertical cut above the fixed footboard)"
+        }
+       },
+       {
+        "fix": "head_clean",
+        "opts": {
+         "poly": [
+          [
+           496,
+           976
+          ],
+          [
+           528,
+           966
+          ],
+          [
+           560,
+           945
+          ],
+          [
+           640,
+           922
+          ],
+          [
+           700,
+           902
+          ],
+          [
+           968,
+           896
+          ],
+          [
+           1004,
+           906
+          ],
+          [
+           1004,
+           960
+          ],
+          [
+           972,
+           966
+          ],
+          [
+           945,
+           976
+          ],
+          [
+           905,
+           992
+          ],
+          [
+           860,
+           998
+          ],
+          [
+           800,
+           990
+          ],
+          [
+           760,
+           994
+          ],
+          [
+           722,
+           1004
+          ],
+          [
+           700,
+           1014
+          ],
+          [
+           600,
+           1014
+          ],
+          [
+           496,
+           1014
+          ]
+         ],
+         "edge": [
+          [
+           440,
+           993
+          ],
+          [
+           460,
+           987
+          ],
+          [
+           847,
+           936
+          ],
+          [
+           900,
+           929
+          ],
+          [
+           964,
+           919
+          ],
+          [
+           1004,
+           914
+          ]
+         ],
+         "dir": [
+          [
+           0,
+           -0.1,
+           1.0
+          ],
+          [
+           640,
+           -0.15,
+           1.0
+          ],
+          [
+           700,
+           -0.4,
+           0.9
+          ],
+          [
+           760,
+           -0.5,
+           0.87
+          ],
+          [
+           900,
+           -0.65,
+           0.76
+          ],
+          [
+           2720,
+           -0.65,
+           0.76
+          ]
+         ],
+         "feather": 0,
+         "blur": 1.6,
+         "reach": 160,
+         "why": "R4 QA r3 K-girl d-toy (2) and manager decision on R3-K1: v-bedding-2 read whole without the pillow and bunny rows: the pillow fragments and the painted bunny (legs, seat, knee x 847-903 y 907-987, the dark box x 945-958 y 900-955) cleared above the bed's back edge (the plate's mattress back edge where the sheet is, x 460-847, matching the layer's own sheet edge at x 452-524; the layer's own duvet top at x 900-1004) and filled below it with the striped sheet and duvet, copied along the stripe direction (structure tensor on the clean sheet below: near vertical at x <= 640, (-0.5, 0.87) on the duvet); seamless fill: the low-pass colour is the inverse-square-distance mix of the clean sheet along the back edge (leftwards, slope of the plate's back edge: the headboard's shade carries) and the sheet or duvet down the stripes; only the stripes and weave are copied down the stripe direction; the sheet's darker lip at the back edge (x 0.68 at the edge to 1.0 at 14 px, measured on the clean sheet at x 500-520); no blend with the old fragment pixels; the poly starts on the clean sheet at x 496 (v-bedding-2: and ends on the clean duvet at x 1004) and the clean textile there blends into the fill over 24 px, so no seam",
+         "lowpass": 5,
+         "inpaint_r": 9,
+         "low_smooth": 3,
+         "low_dir": [
+          -1.0,
+          0.134
+         ],
+         "lip": [
+          [
+           0,
+           0.68
+          ],
+          [
+           3,
+           0.76
+          ],
+          [
+           6,
+           0.85
+          ],
+          [
+           10,
+           0.93
+          ],
+          [
+           14,
+           1.0
+          ]
+         ],
+         "clean_polys": [
+          [
+           [
+            490,
+            960
+           ],
+           [
+            532,
+            960
+           ],
+           [
+            532,
+            1018
+           ],
+           [
+            490,
+            1018
+           ]
+          ],
+          [
+           [
+            972,
+            900
+           ],
+           [
+            1010,
+            900
+           ],
+           [
+            1010,
+            970
+           ],
+           [
+            972,
+            970
+           ]
+          ]
+         ],
+         "feather_clean": 24,
+         "hp_gain": 0.9,
+         "soft": 3.5
+        }
+       },
+       {
+        "fix": "seam_restore",
+        "opts": {
+         "clean_from": "qa3",
+         "box": [
+          930,
+          895,
+          1015,
+          985
+         ],
+         "x_clean": 963,
+         "x_fade": 930,
+         "slope": 0.34,
+         "blur": 0.6,
+         "why": "R4 QA r3 K-girl v-bedding-2-r3 (R4-K1): the fill ended on the clean duvet in a box (hard vertical edge x ~972, bottom y ~963, flat lighter block, stripes out of phase); qa3 is clean duvet at x >= 960 (the dark box was x 945-958), so there the duvet's own pixels come back (in phase with the duvet beyond by construction) and its folds are carried left along their measured direction (structure tensor on the clean duvet x 963-1004: 0.34 px down per px left) and crossfaded into the fill over x 930-963"
+        }
+       }
+      ],
+      "post_finish": null,
+      "post130": [
+       [
+        "poly",
+        {
+         "polys": [
+          [
+           [
+            444,
+            990
+           ],
+           [
+            600,
+            956
+           ],
+           [
+            660,
+            940
+           ],
+           [
+            960,
+            916
+           ],
+           [
+            1120,
+            912
+           ],
+           [
+            1244,
+            932
+           ],
+           [
+            1244,
+            1444
+           ],
+           [
+            1120,
+            1384
+           ],
+           [
+            840,
+            1284
+           ],
+           [
+            660,
+            1200
+           ],
+           [
+            640,
+            1180
+           ],
+           [
+            444,
+            1120
+           ]
+          ]
+         ],
+         "band": 10,
+         "r": 20,
+         "soften": 3
+        }
+       ],
+       [
+        "drop_box",
+        {
+         "polys": [
+          [
+           [
+            1130,
+            880
+           ],
+           [
+            1262,
+            880
+           ],
+           [
+            1262,
+            992
+           ]
+          ]
+         ],
+         "shadow": false,
+         "why": "the duvet top tapers into the footboard top (no vertical cut above the fixed footboard)"
+        }
+       ]
+      ],
+      "finish": {
+       "before": {
+        "sharp": 1.581,
+        "grain": 1.395,
+        "p05": 24.573,
+        "plate_p05": 9.216
+       },
+       "after": {
+        "sharp": 1.032,
+        "grain": 0.961,
+        "p05": 30.957
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        444,
+        913,
+        1254,
+        1439
+       ],
+       "alpha_px": 278163,
+       "shadow_px": 3623,
+       "pasted": {
+        "score": 0.83,
+        "fails": [
+         "SHARP 1.29 (sharper than the plate)"
+        ],
+        "sharp_ratio": 1.292,
+        "grain_ratio": 0.921,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "QA r4 FAIL R4-K1 (rectangular seam at the fill lower right on the duvet, x2): round 5 on the qa4 files (fix133 r5 = qa4 + cfg post_r5): seam_restore in box 930-1015 x 895-985. qa3 (before the round-4 fill) is clean duvet at x >= 960 (the dark box was x 945-958), so at x >= 963 the duvet own pixels come back (folds and stripes in phase with the duvet beyond, by construction: 2124 px); x 930-963: the folds carried left along their measured direction (structure tensor on the clean duvet x 963-1004: 0.34 px down per px left), smoothstep crossfade into the fill (1854 px), 0.6 px blur on that band; alpha (back edge) and shadow unchanged. Changed vs qa4: 2739-3698 px per state, all inside the fix box; the hard vertical edge (x ~972), the hard bottom edge (y ~963) and the flat lighter block are gone at x1 and x2 alone, with the pillow, with the bunny and in the full stack. Gate SHARP 1.29 (was 1.30) as before. Result also kept as a new file: v-bedding-2/r5/layer.png (qa4/ = the round-4 file QA saw)"
+     }
+    },
+    "sheet": "assets/renders/fb130-wheels-2026-12-20/sheet-nordic-girl-K-girl-r5.jpg",
+    "rnd2_bed_group": {
+     "tool": "scripts/render/fb130_r5/rnd2_bed133.py",
+     "states": 16,
+     "combos": "bedding (d, v-2) x pillow x bunny x cushion",
+     "rnd2_outside_union": 0,
+     "changed_outside_fix_box_vs_qa4": 0,
+     "log": "$HD_SCRATCH/fb130/girl/K-girl/rnd2_bed.r5.log"
+    },
+    "stack": "wheel_fb130.py stack rebuilt gates.json: RND2 0, combos 2 all zero (stack.r5.log)",
+    "qa4_copies": "every step of K-girl and W0 copied to <step>/qa4/ (+ cfg.qa4.json, gates.qa4.json) at the start of round 5, before any fix; mtimes kept, all older than the QA round-4 commit ddef80a1",
+    "not_touched": "every other K-girl step byte-identical to qa4",
+    "combos_all_zero": true,
+    "rnd2_all_zero": true
+   }
+  },
+  "meta": {
+   "date": "2026-12-20",
+   "brief": "FB130 nordic rooms round 5 (manager): A publish the QA round-4 list at HD_PUBLIC=0 (new paths; K-girl d-pillow, d-toy, d-bedding-r3 replacing the published d-bedding row; W0 d-sconce with its light row); B $0 fix R4-K1 (K-girl v-bedding-2-r3 seam), awaiting re-QA; no paid calls",
+   "qa": "status/qa/fb130-wheels-qa.json round4 (binding)",
+   "qa4_copies": "$HD_SCRATCH/fb130/<room>/<frame>/<step>/qa4/ for every step of K-girl (10) and W0 (10) + cfg.qa4.json, gates.qa4.json per frame; saved at the start of round 5 before any fix, mtimes kept (all older than the QA round-4 commit ddef80a1)",
+   "tools": "scripts/render/fb130_r5/: publish133.py, fix133.py (seam_restore; r5 = qa4 + cfg post_r5), rnd2_bed133.py, sheet133.py (before = qa4), record133.py, status133.py",
+   "not_touched": [
+    "FB128 files",
+    "approvals, binding docs, data/",
+    "the modern-country master files of the parallel agent (status/render-ledger.json not staged)",
+    "the published files of rounds 1-4 (no file overwritten)"
+   ]
+  },
+  "publish": {
+   "tool": "scripts/render/fb130_r5/publish133.py",
+   "status": "HD_PUBLIC=0 only (rule 7)",
+   "how": "new files only, copied from <step>/qa4/ (sha-identical to the current scratch, each qa4 copy older than ddef80a1); every new row and light row has scratch=qa4; asset rows added to assets/manifest.json",
+   "K-girl": {
+    "added_rows": {
+     "d-pillow": "layers|shadows/K-girl/pillowcase/pillowcase-cj-washed-linen-double-ruffle-48x74-r4.png (z 20)",
+     "d-toy": "layers|shadows/K-girl/toys/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285-r4.png (z 40)"
+    },
+    "replaced_row": {
+     "d-bedding": "layers|shadows/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png (the name QA gave, round4 layers.d-bedding-r3.publish_as) replaces the published row and the bedding wheel default set; the old row is in the manifest superseded list, the old set in wheels.bedding.superseded, and both old asset rows (layer, shadow) are marked superseded in assets/manifest.json (files kept)"
+    },
+    "blocks_public": "wheels.bedding.blocks_public stays true: the v-bedding-2 set is still the round-1 file; v-bedding-2-r3 failed (R4-K1), its round-5 fix awaits re-QA"
+   },
+   "W0": {
+    "added_rows": {
+     "d-sconce": "layers|shadows/W0/wall-sconce/wall-sconce-cj-black-swing-arm-fabric-r4.png (z 20)"
+    },
+    "added_lights": {
+     "d-sconce": "light/W0/wall-sconce/wall-sconce-cj-black-swing-arm-fabric-r4.png (screen, z 900)"
+    }
+   },
+   "asset_rows": 9,
+   "superseded_asset_rows": 2,
+   "repocheck_before": "repocheck132 K-girl W0 (HD_SCRATCH): 0 px outside the union (K-girl 4 combos, W0 3), all identical to the QA-seen scratch",
+   "repocheck_after": "repocheck132 K-girl W0: K-girl rows 8, W0 rows 6 + lights 2; 0 px outside the union in every combination; every published file identical to its QA-seen scratch twin (qa1-qa4)",
+   "tests": "scripts/render/tests 12 passed",
+   "atlas": "review manifests only, 0 share-build files"
+  },
+  "spend": {
+   "calls": [],
+   "round5_usd": 0.0,
+   "note": "no paid call this round (no var2 call, no ledger row from this agent)"
+  },
+  "summary": {
+   "published": "A (HD_PUBLIC=0, new paths from <step>/qa4/): K-girl d-pillow and d-toy rows (-r4), d-bedding row replaced by -r3 (old row superseded); W0 d-sconce row (-r4) with its light row; 9 asset rows, 2 superseded; repocheck132 0 px outside the union, every file identical to its QA-seen scratch",
+   "awaiting_reQA": {
+    "K-girl": [
+     "v-bedding-2 (R4-K1 seam_restore; scratch v-bedding-2/layer.png = v-bedding-2/r5/layer.png; before = qa4/)"
+    ]
+   },
+   "blocks_public": "K-girl bedding wheel stays blocks_public: true until v-bedding-2 passes and its new file replaces the published v-bedding-2 set",
+   "rnd2": "0: K-girl bed group 16 states (rnd2_bed133.py), stack gates combos 2 all zero; nothing changed outside the fix box vs qa4",
+   "sheets": [
+    "assets/renders/fb130-wheels-2026-12-20/sheet-nordic-girl-K-girl-r5.jpg"
+   ],
+   "spend": {
+    "round5_usd": 0.0
+   }
+  },
+  "qa_handoff": {
+   "what": "re-QA, changed item only (EFF1.2)",
+   "items": [
+    {
+     "frame": "K-girl",
+     "step": "v-bedding-2 (round-5 fix of -r3)",
+     "check": "R4-K1: no box seam at the fill lower right (x 960-1010, y 905-975): no hard vertical edge at x ~972, no hard bottom edge at y ~963, no flat lighter block; the duvet folds run in phase from the clean duvet into the fill; alone, with the pillow, with the bunny, full stack",
+     "bbox": "fix box 930,895-1015,985"
+    }
+   ],
+   "scratch": "$HD_SCRATCH/fb130/girl/K-girl/v-bedding-2/layer.png (= r5/layer.png); before = qa4/; replay: HD_SCRATCH=... python3.12 -I -B scripts/render/fb130_r5/fix133.py r5 <cfg> v-bedding-2",
+   "combos": "rnd2_bed133.py <cfg> qa4 930,895,1015,985: 16 states, 0 outside the union, 0 changed outside the fix box",
+   "sheet": "assets/renders/fb130-wheels-2026-12-20/sheet-nordic-girl-K-girl-r5.jpg (x1 | x2, before qa4 | after)",
+   "do_not_check": "the round-5 publish of part A (sha-identical to qa4, repocheck132), unchanged steps",
+   "for_frontend_dev": "K-girl: new rows pillowcase (z 20), toys (z 40); bedding row and default set now -r3; bedding wheel still blocks_public: true. W0: wall-sconce row (z 20) and a second light row"
+  }
  }
 }

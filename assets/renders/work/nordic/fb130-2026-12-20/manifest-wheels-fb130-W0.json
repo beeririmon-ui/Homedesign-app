@@ -36,6 +36,32 @@
    "blend": "layer: straight alpha over; shadow: multiply, under the layer"
   },
   {
+   "slot": "wall-sconce",
+   "product": "wall-sconce-cj-black-swing-arm-fabric",
+   "step": "d-sconce",
+   "z": 20,
+   "shadow_z": 19,
+   "layer": "layers/W0/wall-sconce/wall-sconce-cj-black-swing-arm-fabric-r4.png",
+   "shadow": "shadows/W0/wall-sconce/wall-sconce-cj-black-swing-arm-fabric-r4.png",
+   "scratch": "qa4",
+   "atlas": {
+    "crop_px": [
+     745,
+     442,
+     207,
+     722
+    ],
+    "offset": [
+     745,
+     442
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "round": "r5 (round-4 cut)",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
    "slot": "desk-lamp",
    "product": "desk-lamp-aliexpress-solid-wood-table-lamp-045552",
    "step": "d-lamp",
@@ -297,7 +323,6 @@
   },
   "kept_out": [
    "d-magazine",
-   "d-sconce",
    "d-tray"
   ],
   "atlas": "review manifest only: the share build is at 496/500 files; the atlas pages are the site build's (make-tour-room.ts, frontend-dev) and this frame has none yet; each row/set carries its atlas crop and offset; 0 share-build files added",
@@ -331,6 +356,21 @@
     "d-lamp"
    ],
    "files": "new paths only: <kind>/<frame>/<slot>/<product>-r3.png; scratch twin <step>/qa3/"
+  },
+  "round5": {
+   "date": "2026-12-20",
+   "qa": "status/qa/fb130-wheels-qa.json round4.publishable_now",
+   "status": "QA-passed (status/qa/fb130-wheels-qa.json round4.publishable_now); HD_PUBLIC=0 only (rule 7)",
+   "tool": "scripts/render/fb130_r5/publish133.py",
+   "repocheck": "scripts/render/fb130_r4/repocheck132.py",
+   "added_rows": [
+    "d-sconce"
+   ],
+   "replaced_rows": [],
+   "added_lights": [
+    "d-sconce"
+   ],
+   "files": "new paths only: <kind>/<frame>/<slot>/<product>-r4.png (d-bedding: -r3, as QA named it); scratch twin <step>/qa4/"
   }
  },
  "light": [
@@ -344,6 +384,18 @@
    "px": 440253,
    "scratch": "qa3",
    "round": "r4",
+   "note": "screen x (1 - every alpha of the stack); the lamp is lit in code"
+  },
+  {
+   "product": "wall-sconce-cj-black-swing-arm-fabric",
+   "slot": "wall-sconce",
+   "step": "d-sconce",
+   "file": "light/W0/wall-sconce/wall-sconce-cj-black-swing-arm-fabric-r4.png",
+   "z": 900,
+   "blend": "screen",
+   "px": 398176,
+   "scratch": "qa4",
+   "round": "r5",
    "note": "screen x (1 - every alpha of the stack); the lamp is lit in code"
   }
  ],

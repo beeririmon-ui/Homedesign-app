@@ -17,8 +17,9 @@
    "step": "d-bedding",
    "z": 10,
    "shadow_z": 9,
-   "layer": "layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
-   "shadow": "shadows/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+   "layer": "layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png",
+   "shadow": "shadows/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png",
+   "scratch": "qa4",
    "atlas": {
     "crop_px": [
      420,
@@ -33,6 +34,33 @@
     "pad": 8,
     "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
    },
+   "round": "r5 (round-4 cut)",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "pillowcase",
+   "product": "pillowcase-cj-washed-linen-double-ruffle-48x74",
+   "step": "d-pillow",
+   "z": 20,
+   "shadow_z": 19,
+   "layer": "layers/K-girl/pillowcase/pillowcase-cj-washed-linen-double-ruffle-48x74-r4.png",
+   "shadow": "shadows/K-girl/pillowcase/pillowcase-cj-washed-linen-double-ruffle-48x74-r4.png",
+   "scratch": "qa4",
+   "atlas": {
+    "crop_px": [
+     424,
+     712,
+     564,
+     304
+    ],
+    "offset": [
+     424,
+     712
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "round": "r5 (round-4 cut)",
    "blend": "layer: straight alpha over; shadow: multiply, under the layer"
   },
   {
@@ -59,6 +87,32 @@
     "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
    },
    "round": "r3 (round-2 cut)",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "toys",
+   "product": "soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285",
+   "step": "d-toy",
+   "z": 40,
+   "shadow_z": 39,
+   "layer": "layers/K-girl/toys/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285-r4.png",
+   "shadow": "shadows/K-girl/toys/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285-r4.png",
+   "scratch": "qa4",
+   "atlas": {
+    "crop_px": [
+     717,
+     596,
+     256,
+     398
+    ],
+    "offset": [
+     717,
+     596
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "round": "r5 (round-4 cut)",
    "blend": "layer: straight alpha over; shadow: multiply, under the layer"
   },
   {
@@ -176,12 +230,13 @@
      "slot": "bedding",
      "product": "bedding-cj-muslin-cotton-duvet-dune",
      "card": "data/products/kids/bedding/bedding-cj-muslin-cotton-duvet-dune.json",
-     "layer": "layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
-     "shadow": "shadows/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "layer": "layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png",
+     "shadow": "shadows/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png",
+     "scratch": "qa4",
      "studio": "assets/renders/wheel-studio/warm-modern/girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
      "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-d-bedding.json",
-     "source": "the frame's default row of this manifest",
-     "alpha_px": 282309,
+     "source": "the frame's default row of this manifest (round-4 cut)",
+     "alpha_px": 278773,
      "shadow_px": 959,
      "bbox_px": [
       441,
@@ -193,16 +248,19 @@
       "changed_outside": 0
      },
      "pasted": {
-      "score": 0.0,
-      "fails": [],
-      "edge_rows_x1": 0,
+      "score": 1.0,
+      "fails": [
+       "EDGE x1"
+      ],
+      "edge_rows_x1": 1,
       "shadow_rows_x1": 0,
-      "sharp_ratio": 0.925,
-      "grain_ratio": 0.973
+      "sharp_ratio": 1.081,
+      "grain_ratio": 0.947
      },
      "qa": {
       "verdict": "PASS",
-      "note": "ruling R2: the footboard clip is correct (the plate footboard stays in front, nothing of the duvet over it). Low: the tapered top corner is a straight diagonal at x2, and the bunny-feet fill seam shows at x2 if looked for"
+      "note": "x1-x2, without the pillow and bunny: the ruffle fragments are gone; the plain sheet runs to the back edge and the headboard shows above it; the duvet's turned-back corner (x ~770-800, y ~945-970) reads as a natural fold. With the pillow only: as qa3 or cleaner. With the bunny only: the bunny sits on the sheet in front of the headboard, natural. Gate EDGE x1 (1 row): the sheet's back edge against the headboard, a natural edge, accepted by eye. Info: a thin pale sliver along the back edge next to the headboard corner (x ~780-850, y ~935-940), x3 only",
+      "publish_as": "new file <product>-r3.png (the published d-bedding file is not overwritten)"
      },
      "atlas": {
       "crop_px": [
@@ -278,11 +336,71 @@
     "by": "manager decision (FB130 round 4)",
     "why": "shown alone (without the d-pillow and d-toy rows, which have not passed) d-bedding shows pillow-ruffle fragments and v-bedding-2 the bunny's legs and pillow fragments (QA round 3, R3-K1); stays in this review manifest (HD_PUBLIC=0), not pulled; may not go public until the -r3 bedding layers that read whole alone (d-bedding, v-bedding-2, round 4 $0 fix in scratch) pass re-QA and replace these sets",
     "replaced_by_pending": [
-     "d-bedding -r3",
      "v-bedding-2 -r3"
-    ]
+    ],
+    "replaced": [
+     "d-bedding -> layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png (r5)"
+    ],
+    "blocks_public_still": "true: v-bedding-2-r3 failed round-4 re-QA (R4-K1); drop only when it passes and its new file replaces the published v-bedding-2 set"
    },
-   "blocks_public": true
+   "blocks_public": true,
+   "superseded": [
+    {
+     "step": "d-bedding",
+     "slot": "bedding",
+     "product": "bedding-cj-muslin-cotton-duvet-dune",
+     "card": "data/products/kids/bedding/bedding-cj-muslin-cotton-duvet-dune.json",
+     "layer": "layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "shadow": "shadows/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-d-bedding.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 282309,
+     "shadow_px": 959,
+     "bbox_px": [
+      441,
+      913,
+      1252,
+      1428
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.925,
+      "grain_ratio": 0.973
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "ruling R2: the footboard clip is correct (the plate footboard stays in front, nothing of the duvet over it). Low: the tapered top corner is a straight diagonal at x2, and the bunny-feet fill seam shows at x2 if looked for"
+     },
+     "atlas": {
+      "crop_px": [
+       420,
+       899,
+       843,
+       544
+      ],
+      "offset": [
+       420,
+       899
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null,
+     "superseded": {
+      "date": "2026-12-20",
+      "by": "layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png",
+      "round": "r5"
+     }
+    }
+   ]
   },
   "roman-blind": {
    "slot": "roman-blind",
@@ -394,12 +512,13 @@
      "slot": "bedding",
      "product": "bedding-cj-muslin-cotton-duvet-dune",
      "card": "data/products/kids/bedding/bedding-cj-muslin-cotton-duvet-dune.json",
-     "layer": "layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
-     "shadow": "shadows/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "layer": "layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png",
+     "shadow": "shadows/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png",
+     "scratch": "qa4",
      "studio": "assets/renders/wheel-studio/warm-modern/girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
      "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-d-bedding.json",
-     "source": "the frame's default row of this manifest",
-     "alpha_px": 282309,
+     "source": "the frame's default row of this manifest (round-4 cut)",
+     "alpha_px": 278773,
      "shadow_px": 959,
      "bbox_px": [
       441,
@@ -411,16 +530,19 @@
       "changed_outside": 0
      },
      "pasted": {
-      "score": 0.0,
-      "fails": [],
-      "edge_rows_x1": 0,
+      "score": 1.0,
+      "fails": [
+       "EDGE x1"
+      ],
+      "edge_rows_x1": 1,
       "shadow_rows_x1": 0,
-      "sharp_ratio": 0.925,
-      "grain_ratio": 0.973
+      "sharp_ratio": 1.081,
+      "grain_ratio": 0.947
      },
      "qa": {
       "verdict": "PASS",
-      "note": "ruling R2: the footboard clip is correct (the plate footboard stays in front, nothing of the duvet over it). Low: the tapered top corner is a straight diagonal at x2, and the bunny-feet fill seam shows at x2 if looked for"
+      "note": "x1-x2, without the pillow and bunny: the ruffle fragments are gone; the plain sheet runs to the back edge and the headboard shows above it; the duvet's turned-back corner (x ~770-800, y ~945-970) reads as a natural fold. With the pillow only: as qa3 or cleaner. With the bunny only: the bunny sits on the sheet in front of the headboard, natural. Gate EDGE x1 (1 row): the sheet's back edge against the headboard, a natural edge, accepted by eye. Info: a thin pale sliver along the back edge next to the headboard corner (x ~780-850, y ~935-940), x3 only",
+      "publish_as": "new file <product>-r3.png (the published d-bedding file is not overwritten)"
      },
      "atlas": {
       "crop_px": [
@@ -496,11 +618,71 @@
     "by": "manager decision (FB130 round 4)",
     "why": "shown alone (without the d-pillow and d-toy rows, which have not passed) d-bedding shows pillow-ruffle fragments and v-bedding-2 the bunny's legs and pillow fragments (QA round 3, R3-K1); stays in this review manifest (HD_PUBLIC=0), not pulled; may not go public until the -r3 bedding layers that read whole alone (d-bedding, v-bedding-2, round 4 $0 fix in scratch) pass re-QA and replace these sets",
     "replaced_by_pending": [
-     "d-bedding -r3",
      "v-bedding-2 -r3"
-    ]
+    ],
+    "replaced": [
+     "d-bedding -> layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png (r5)"
+    ],
+    "blocks_public_still": "true: v-bedding-2-r3 failed round-4 re-QA (R4-K1); drop only when it passes and its new file replaces the published v-bedding-2 set"
    },
-   "blocks_public": true
+   "blocks_public": true,
+   "superseded": [
+    {
+     "step": "d-bedding",
+     "slot": "bedding",
+     "product": "bedding-cj-muslin-cotton-duvet-dune",
+     "card": "data/products/kids/bedding/bedding-cj-muslin-cotton-duvet-dune.json",
+     "layer": "layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "shadow": "shadows/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kgirl-d-bedding.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 282309,
+     "shadow_px": 959,
+     "bbox_px": [
+      441,
+      913,
+      1252,
+      1428
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.925,
+      "grain_ratio": 0.973
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "ruling R2: the footboard clip is correct (the plate footboard stays in front, nothing of the duvet over it). Low: the tapered top corner is a straight diagonal at x2, and the bunny-feet fill seam shows at x2 if looked for"
+     },
+     "atlas": {
+      "crop_px": [
+       420,
+       899,
+       843,
+       544
+      ],
+      "offset": [
+       420,
+       899
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null,
+     "superseded": {
+      "date": "2026-12-20",
+      "by": "layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png",
+      "round": "r5"
+     }
+    }
+   ]
   }
  },
  "wheels_fb130": {
@@ -523,10 +705,7 @@
     ]
    }
   },
-  "kept_out": [
-   "d-pillow",
-   "d-toy"
-  ],
+  "kept_out": [],
   "atlas": "review manifest only: the share build is at 496/500 files; the atlas pages are the site build's (make-tour-room.ts, frontend-dev) and this frame has none yet; each row/set carries its atlas crop and offset; 0 share-build files added",
   "notes": [
    "the bed group reads complete only with the pillow, cushion and bunny rows, which fail; publish together with them after their $0 fixes, or check the bed reads without them",
@@ -574,6 +753,22 @@
    "added_sets": [],
    "added_lights": [],
    "files": "new paths only: <kind>/<frame>/<slot>/<product>-r3.png; scratch twin <step>/qa3/"
+  },
+  "round5": {
+   "date": "2026-12-20",
+   "qa": "status/qa/fb130-wheels-qa.json round4.publishable_now",
+   "status": "QA-passed (status/qa/fb130-wheels-qa.json round4.publishable_now); HD_PUBLIC=0 only (rule 7)",
+   "tool": "scripts/render/fb130_r5/publish133.py",
+   "repocheck": "scripts/render/fb130_r4/repocheck132.py",
+   "added_rows": [
+    "d-pillow",
+    "d-toy"
+   ],
+   "replaced_rows": [
+    "d-bedding"
+   ],
+   "added_lights": [],
+   "files": "new paths only: <kind>/<frame>/<slot>/<product>-r4.png (d-bedding: -r3, as QA named it); scratch twin <step>/qa4/"
   }
  },
  "roman-blind": {
@@ -670,5 +865,37 @@
    },
    "round": "r3"
   }
- }
+ },
+ "superseded": [
+  {
+   "slot": "bedding",
+   "product": "bedding-cj-muslin-cotton-duvet-dune",
+   "step": "d-bedding",
+   "z": 10,
+   "shadow_z": 9,
+   "layer": "layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+   "shadow": "shadows/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+   "atlas": {
+    "crop_px": [
+     420,
+     899,
+     843,
+     544
+    ],
+    "offset": [
+     420,
+     899
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "superseded": {
+    "date": "2026-12-20",
+    "by": "d-bedding layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png",
+    "round": "r5",
+    "why": "R3-K1: the old layer shows pillow and bunny fragments without those rows; replaced by the round-4 cut QA passed (round4 layers.d-bedding-r3)"
+   }
+  }
+ ]
 }
