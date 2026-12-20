@@ -1,0 +1,267 @@
+{
+ "id": "qa-fb130-site-audit-2026-12-20",
+ "date": "2026-12-20",
+ "agent": "qa-agent",
+ "build": "site/dist-artifact (preview v42, HEAD 32e6ffc7)",
+ "method": "python http.server + page wrapped like the Artifact host; Chromium headless SwiftShader; desktop 1440x900 DPR1, iPhone 13",
+ "verdict": "pass with upgrade list",
+ "bottom_line": "Nothing is broken (0 console errors, 0 failed requests, all 48 rooms open, mock checkout works on desktop and phone). The gap to 'wow' is the first moment (a soft Kling frame-1 door, not full-bleed, after ~3.5 s of veil) and the entrance of 5 styles (a 0.5 s dissolve, no arrival). Most of it can be done in code for $0.",
+ "metrics": {
+  "first_load_before_click_mb": {
+   "desktop": 11.71,
+   "phone": 4.46,
+   "phone_budget": 3
+  },
+  "index_html_mb": 1.5,
+  "intro_done_s": {
+   "desktop": 3.9,
+   "phone": 4.9
+  },
+  "arrival_s": 13.1,
+  "arrival_frame_ms": {
+   "mean": 19.6,
+   "p95": 33.4
+  },
+  "closeup_open_frame_ms": {
+   "mean": 25.6,
+   "p95": 83.4,
+   "over_50ms": 9
+  },
+  "wheel_frame_ms": 16.7,
+  "leg_dining_to_bath": {
+   "s": 20.0,
+   "mb": 9.25
+  },
+  "leg_living_to_dining_s": 7.7,
+  "leg_bath_to_master_s": 14.4,
+  "shop_open_mb": 7.17,
+  "door_wall_laplacian": {
+   "web": 126,
+   "approved_d0": 320
+  }
+ },
+ "passed": [
+  "0 console errors and 0 failed requests",
+  "48 rooms in 6 styles open and rest",
+  "empty rooms: no broken hotspots, frame chips work",
+  "shop: 8 room tabs, product sheet, add to cart, drawer, checkout, mock pay, order (desktop and phone)",
+  "wheel turns smoothly",
+  "WM arrival continuous to the living room"
+ ],
+ "not_run": [
+  "test:all (audit, not a deliverable)"
+ ],
+ "items": [
+  {
+   "id": "FIRST-1",
+   "priority": "P1",
+   "cost": "$0 code",
+   "owner": "frontend-dev, motion-agent",
+   "issue": "First paint is frame 1 of the Kling arrival walk (make-arrival.ts:172, WebP q80, max 1920), not the approved D0: different framing, limestone texture lost (wall Laplacian 126 vs 320); phone gets 1080 upscaled ~2x at DPR3",
+   "upgrade": "First paint from approved D0 (2720, graded) at 2560/1920/1280 q90 + AVIF; 0.5 s code push into the video's frame-1 framing on click; phones get 1920 (+45 KB)",
+   "evidence": [
+    "qa/fb130-audit/03-door-web-vs-approved-d0-crop.webp",
+    "qa/fb130-audit/04-door-web-vs-approved-d0.webp",
+    "qa/fb130-audit/14-phone-door-walk-room-close.webp"
+   ]
+  },
+  {
+   "id": "FIRST-2",
+   "priority": "P1",
+   "cost": "$0 code (optional Kling cinemagraph ~2,800 credits with margin)",
+   "owner": "frontend-dev",
+   "issue": "~3.5 s of dark veil and wordmark before the house is seen; ghost button at 0.3 s; 'מכינים את החדר...'",
+   "upgrade": "Door visible from first paint, wordmark over it ~1.2 s; living still in code: slow push, leaf-shadow sway, lamp breathing; button with the door",
+   "evidence": [
+    "qa/fb130-audit/01-first-view-veil-1s.webp",
+    "qa/fb130-audit/02-first-view-door-10s.webp"
+   ]
+  },
+  {
+   "id": "FIRST-3",
+   "priority": "P1",
+   "cost": "$0 code (portrait D0: seedream 650 credits or Gemini ~$0.05)",
+   "owner": "frontend-dev",
+   "issue": "Door not full-bleed: 45 px band at 1440x900; on phone it fills the top 60% with ~266 px black below",
+   "upgrade": "Cover-fit on desktop; portrait crop from the 2720x1530 D0 on phones",
+   "evidence": [
+    "qa/fb130-audit/02-first-view-door-10s.webp",
+    "qa/fb130-audit/14-phone-door-walk-room-close.webp"
+   ]
+  },
+  {
+   "id": "ENT-1",
+   "priority": "P1",
+   "cost": "$0 code lite; generated: ~8,500 credits/style full (~42,000 for 5) or ~2,350/style minimal (~11,800 for 5), estimate only",
+   "owner": "motion-agent, frontend-dev (spend needs owner approval)",
+   "issue": "Nordic, modern-country, boho, mediterranean, japandi: no exterior door, no door opening, no walk, no wordmark, no landing labels; ~0.5 s dissolve to a static interior frame; reachable only from the panel or a style switch",
+   "upgrade": "Code 'arrival lite': camera moves across the 3-4 entry frames with plan-depth parallax, door labels from house-plan, the style transition's light sweep, a style title card, push to the living room",
+   "evidence": [
+    "qa/fb130-audit/06-other-styles-entrance.webp",
+    "qa/fb130-audit/07-japandi-entrance.webp"
+   ]
+  },
+  {
+   "id": "CZ-1",
+   "priority": "P1 (owner)",
+   "cost": "$0 code",
+   "owner": "frontend-dev",
+   "issue": "Close-up: other products keep hard lit halos (prints, tree, sconces); vase close-up centred on the tree, vase at the edge",
+   "upgrade": "Waiting on the owner's FB129 choice; no duplicate work",
+   "evidence": [
+    "qa/fb130-audit/09-closeup-halos.webp",
+    "qa/fb130-audit/10-closeup-vase-wheel.webp"
+   ]
+  },
+  {
+   "id": "ROUTE-1",
+   "priority": "P2",
+   "cost": "$0 code",
+   "owner": "frontend-dev",
+   "issue": "Route legs long: dining->bath 20.0 s / 9.25 MB mostly blank corridor; bath->master 14.4 s; the previous room's chips and 'קנה את כל המראה' stay during the walk; 'הבא' already names the next-next room",
+   "upgrade": "1.6-2x playback rate in corridor stretches, skip during a leg, hide room chrome while walking",
+   "evidence": [
+    "qa/fb130-audit/13-route-dining-to-bath.webp"
+   ]
+  },
+  {
+   "id": "LBL-1",
+   "priority": "P2",
+   "cost": "$0 code",
+   "owner": "frontend-dev",
+   "issue": "WM living room on desktop: 14 labels always on at rest, overlapping, covering the hero frame",
+   "upgrade": "Staged reveal then collapse to dots; label on hover or focus; at most ~5 at once",
+   "evidence": [
+    "qa/fb130-audit/08-wm-living-labels.webp"
+   ]
+  },
+  {
+   "id": "WHEEL-1",
+   "priority": "P2 (owner decision)",
+   "cost": "$0 code",
+   "owner": "frontend-dev",
+   "issue": "Turning the wheel never changes the room (FB20 design) until 'בחירה והצגה בחדר'; the vision says the wheel swaps variations in the room",
+   "upgrade": "Live layer swap when the wheel rests on a card (onPreview already prefetches)",
+   "evidence": [
+    "qa/fb130-audit/10-closeup-vase-wheel.webp",
+    "qa/fb130-audit/16-phone-closeup-wheel.webp"
+   ]
+  },
+  {
+   "id": "EMPTY-1",
+   "priority": "P2",
+   "cost": "$0 code",
+   "owner": "frontend-dev",
+   "issue": "56 empty frames (32 rooms, 5 styles): no message and no shop-the-look; the style menu still says '2 חדרים בסיור' (styleStatusHe ignores tour.empty.json)",
+   "upgrade": "Fix the menu copy; a quiet 'החדר מתמלא' line plus the style's shop-the-look in empty rooms",
+   "evidence": [
+    "qa/fb130-audit/15-phone-nordic-empty-rooms.webp",
+    "qa/fb130-audit/17-nordic-rooms.webp",
+    "qa/fb130-audit/18-boho-rooms.webp"
+   ]
+  },
+  {
+   "id": "ART-1",
+   "priority": "P2",
+   "cost": "$0 code (or a still)",
+   "owner": "master-designer, frontend-dev",
+   "issue": "Boho living hero frame: 3 empty picture frames, one smudged; the modern-country and mediterranean living rooms share the same 3 prints",
+   "upgrade": "Art layer from the studio prints (FB78) as a framed-art slot; a different set in mediterranean",
+   "evidence": [
+    "qa/fb130-audit/11-boho-living-empty-frames.webp",
+    "qa/fb130-audit/12-other-living-rooms.webp"
+   ]
+  },
+  {
+   "id": "PERF-1",
+   "priority": "P2",
+   "cost": "$0 code",
+   "owner": "frontend-dev",
+   "issue": "First load: phone 4.46 MB before the click (budget 3 MB); desktop 11.71 MB because the 7.08 MB walk preloads; index.html 1.5 MB uncompressed has to parse before the door",
+   "upgrade": "Defer the walk to idle (first 2 s first), move the big JSON out of the HTML, budget-check the artifact itself",
+   "evidence": []
+  },
+  {
+   "id": "SHOP-1",
+   "priority": "P2",
+   "cost": "$0 code",
+   "owner": "frontend-dev",
+   "issue": "/shop downloads 7.17 MB on open (every sheet)",
+   "upgrade": "Lazy-load per room tab and viewport",
+   "evidence": []
+  },
+  {
+   "id": "ORDER-1",
+   "priority": "P2",
+   "cost": "$0 code",
+   "owner": "frontend-dev",
+   "issue": "Order page: empty thumbnail and 'לפריטים שהזמנתם אין הדמיה בחדר' for a curtain that is in the WM living room; the name doubles 'קפלי גל · קפלי גל' (Order.tsx only knows the old houses)",
+   "upgrade": "Wire the tour's data into the order page; drop the doubled option text",
+   "evidence": [
+    "qa/fb130-audit/19-order-page-empty-thumb.webp"
+   ]
+  },
+  {
+   "id": "JAP-1",
+   "priority": "P3",
+   "cost": "$0 code",
+   "owner": "frontend-dev; render-agent FYI",
+   "issue": "Japandi entrance: flat saturated blue window, ~60% blank wall; owner-approved frame",
+   "upgrade": "Local grade of the window; phone focus on the door",
+   "evidence": [
+    "qa/fb130-audit/07-japandi-entrance.webp"
+   ]
+  },
+  {
+   "id": "PHONE-CROP",
+   "priority": "P3",
+   "cost": "-",
+   "owner": "-",
+   "issue": "Phone crops centring on a blank wall (known)",
+   "upgrade": "Already known; not reopened",
+   "evidence": []
+  },
+  {
+   "id": "SOUND-1",
+   "priority": "P3",
+   "cost": "$0 (CC0) or small licence",
+   "owner": "frontend-dev",
+   "issue": "No sound anywhere",
+   "upgrade": "Subtle ambience and a door click, muted by default, nothing before a click",
+   "evidence": []
+  },
+  {
+   "id": "PERF-2",
+   "priority": "P3 (FYI)",
+   "cost": "$0",
+   "owner": "qa-agent",
+   "issue": "Opening a close-up: p95 83 ms, 8-9 frames over 50 ms (SwiftShader, not a device)",
+   "upgrade": "Measure on a real device first",
+   "evidence": []
+  },
+  {
+   "id": "OPT-1",
+   "priority": "low (backlog-low)",
+   "cost": "$0",
+   "owner": "sourcing-agent",
+   "issue": "Generic option names 'דגם 1' and 'דגם 3' on 3 products",
+   "upgrade": "Real supplier option names",
+   "evidence": []
+  },
+  {
+   "id": "RET-1",
+   "priority": "low (backlog-low)",
+   "cost": "$0",
+   "owner": "frontend-dev",
+   "issue": "At x2 retina: the door is 1920 px on 2880; the empty plates are 1920 q80",
+   "upgrade": "Door covered by FIRST-1; plates only if seen by eye",
+   "evidence": []
+  }
+ ],
+ "backlog_low": [
+  "OPT-1",
+  "RET-1"
+ ],
+ "screenshots_dir": "qa/fb130-audit/",
+ "shop_screens_scratchpad": "/tmp/claude-0/-home-user-homedesign-app/1b393486-20a3-508a-a0b0-d78a98b7d2b6/scratchpad/fb130/"
+}
