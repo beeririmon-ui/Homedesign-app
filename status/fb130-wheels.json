@@ -17449,6 +17449,24 @@
      "MB1 v-bedding-2 (1): strip refilled from the gauze 45-140 px below at the ring tone (strip L* p50 77.3 vs ring 81.6; was 92.5)",
      "MB1 v-bedding-2 (3) foot corner: $0 try, gauze high-pass carried from the drape 170 px left (69% of the corner got texture); reads closer to gauze at x1 but a faint seam at its top edge shows at x2: master-designer decides retake (~$0.10 when credit returns) or accept"
     ]
+   },
+   "partA2_publish": {
+    "date": "2026-12-20",
+    "brief": "manager FB-R1 part A2",
+    "status": "published, HD_PUBLIC=0 only (rule 7)",
+    "qa": "status/qa/fb130-mc-master-qa.json round3.publishable_now",
+    "tool": "scripts/render/fb130_mc/publish_mc_r3.py",
+    "manifests": {
+     "MB0": "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-r3-MB0.json",
+     "MB1": "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-r3-MB1.json"
+    },
+    "base": "the round-2 manifests as repointed by the halo -h1 publish (FB-R1 A1); round-1 / round-2 manifests not otherwise changed",
+    "added": {
+     "MB0": "d-throw r3 default row (z 30, new -r3 files); d-bedding row = the -h1 file = d-bedding r3 (sha256 f8dd327e, scratch r3); bedding half wheel d-bedding r3 + v-bedding-2 r2 (new -r2 files)",
+     "MB1": "d-throw r3 replaces r2 (new -r3 layer; the shadow is byte-identical and reused); the r2 layer row superseded"
+    },
+    "repocheck": "repocheck_mc.py --r3: MB0 4 wheels 16 combos 0 px outside the union, MB1 8 combos 0; all identical to the QA-seen scratch (r3 / r2 / h1 / qa1)",
+    "not_now": "MB1 bedding wheel (v-bedding-2 r3 FAIL; $0 b1 try in FB-R1 part B, waits for re-QA); candle-holders HOLD; d-throw-r in no stack"
    }
   }
  },

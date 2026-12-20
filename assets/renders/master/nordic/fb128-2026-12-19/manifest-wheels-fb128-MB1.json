@@ -17,7 +17,7 @@
    "step": "d-rug",
    "z": 10,
    "shadow_z": 9,
-   "layer": "layers/MB1/rug/rug-placeholder-nordic-mb1-oat-flat-weave-r4.png",
+   "layer": "layers/MB1/rug/rug-placeholder-nordic-mb1-oat-flat-weave-r4-h1.png",
    "shadow": "shadows/MB1/rug/rug-placeholder-nordic-mb1-oat-flat-weave-r4.png",
    "blend": "layer: straight alpha over; shadow: multiply, under the layer",
    "card": null,
@@ -32,7 +32,20 @@
    },
    "qa": "status/qa/fb128-nordic-wheels-qa.json round4.layers.MB1.d-rug: PASS",
    "placeholder": true,
-   "note": "the studio's 'coming soon' placeholder rug (no SKU), a default stack row, not a wheel"
+   "note": "the studio's 'coming soon' placeholder rug (no SKU), a default stack row, not a wheel",
+   "halo_h1": {
+    "previous_layer": "layers/MB1/rug/rug-placeholder-nordic-mb1-oat-flat-weave-r4.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/rug/rug-placeholder-nordic-mb1-oat-flat-weave-r4.png\"]: PASS",
+    "alpha_px_before": 337675,
+    "alpha_px_after": 337651,
+    "alpha_bbox_after": [
+     2,
+     1119,
+     1817,
+     1524
+    ],
+    "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+   }
   },
   {
    "slot": "curtains",
@@ -50,9 +63,22 @@
    "step": "d-bedding",
    "z": 30,
    "shadow_z": 29,
-   "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+   "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png",
    "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
-   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "halo_h1": {
+    "previous_layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png\"]: PASS",
+    "alpha_px_before": 520513,
+    "alpha_px_after": 519996,
+    "alpha_bbox_after": [
+     275,
+     829,
+     1780,
+     1392
+    ],
+    "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+   }
   },
   {
    "slot": "pillowcases",
@@ -80,9 +106,22 @@
    "step": "d-throw",
    "z": 60,
    "shadow_z": 59,
-   "layer": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3.png",
+   "layer": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3-h1.png",
    "shadow": "shadows/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3.png",
-   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "halo_h1": {
+    "previous_layer": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3.png\"]: PASS",
+    "alpha_px_before": 158506,
+    "alpha_px_after": 158505,
+    "alpha_bbox_after": [
+     470,
+     887,
+     1522,
+     1377
+    ],
+    "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+   }
   },
   {
    "slot": "bedside-sconces",
@@ -283,12 +322,12 @@
      "slot": "curtains",
      "product": "curtains-aliexpress-cotton-linen-curtain-look-902882",
      "card": "data/products/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.json",
-     "layer": "layers/MB1/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
+     "layer": "layers/MB1/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882-h1.png",
      "shadow": "shadows/MB1/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
      "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-curtains-3.webp",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-curtains-3.json",
      "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py)",
-     "alpha_px": null,
+     "alpha_px": 86767,
      "bbox_px": [
       700,
       70,
@@ -321,7 +360,21 @@
       "verdict": "PASS"
      },
      "light": null,
-     "default": false
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/MB1/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png\"]: PASS",
+      "alpha_px_before": 86860,
+      "alpha_px_after": 86767,
+      "alpha_bbox_after": [
+       698,
+       68,
+       935,
+       846
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": null
+     }
     }
    }
   },
@@ -445,12 +498,12 @@
      "slot": "throw",
      "product": "throw-cj-waffle-blanket-200x230-beige",
      "card": "data/products/master/throw/throw-cj-waffle-blanket-200x230-beige.json",
-     "layer": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3.png",
+     "layer": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3-h1.png",
      "shadow": "shadows/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3.png",
      "studio": "assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-throw-1.webp",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-throw.json",
      "source": "the frame's default row of this manifest",
-     "alpha_px": 192565,
+     "alpha_px": 158505,
      "shadow_px": 66803,
      "bbox_px": [
       416,
@@ -484,19 +537,33 @@
       "note": "with d-bedding and v-bedding-3: clean at x1 and x2"
      },
      "light": null,
-     "default": true
+     "default": true,
+     "halo_h1": {
+      "previous_layer": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3.png\"]: PASS",
+      "alpha_px_before": 158506,
+      "alpha_px_after": 158505,
+      "alpha_bbox_after": [
+       470,
+       887,
+       1522,
+       1377
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 192565
+     }
     },
     "throw-cj-cotton-linen-light-gray-200x230": {
      "step": "v-throw-2",
      "slot": "throw",
      "product": "throw-cj-cotton-linen-light-gray-200x230",
      "card": "data/products/master/throw/throw-cj-cotton-linen-light-gray-200x230.json",
-     "layer": "layers/MB1/throw/throw-cj-cotton-linen-light-gray-200x230-r3.png",
+     "layer": "layers/MB1/throw/throw-cj-cotton-linen-light-gray-200x230-r3-h1.png",
      "shadow": "shadows/MB1/throw/throw-cj-cotton-linen-light-gray-200x230-r3.png",
      "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-throw-2.webp",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-throw-2.json",
      "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/)",
-     "alpha_px": 197944,
+     "alpha_px": 102548,
      "shadow_px": 61629,
      "bbox_px": [
       421,
@@ -530,19 +597,33 @@
       "note": "with d-bedding and v-bedding-3: clean. Its top-right fold carries a cream lobe of duvet pixels that shows only over v-bedding-4 (R3-3); fix it together with v-bedding-4"
      },
      "light": null,
-     "default": false
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/MB1/throw/throw-cj-cotton-linen-light-gray-200x230-r3.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/throw/throw-cj-cotton-linen-light-gray-200x230-r3.png\"]: PASS",
+      "alpha_px_before": 102627,
+      "alpha_px_after": 102548,
+      "alpha_bbox_after": [
+       1107,
+       948,
+       1523,
+       1392
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 197944
+     }
     },
     "throw-cj-waffle-blanket-200x230-light-grey": {
      "step": "v-throw-5",
      "slot": "throw",
      "product": "throw-cj-waffle-blanket-200x230-light-grey",
      "card": "data/products/master/throw/throw-cj-waffle-blanket-200x230-light-grey.json",
-     "layer": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3.png",
+     "layer": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3-h1.png",
      "shadow": "shadows/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3.png",
      "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-throw-5.webp",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-throw-5.json",
      "source": "code recolour of d-throw (code recolour of the MB1 default waffle with the MB0 coefficients (room-wheel 7: the same mapping in both frames))",
-     "alpha_px": 195330,
+     "alpha_px": 157361,
      "shadow_px": 66803,
      "bbox_px": [
       416,
@@ -571,7 +652,21 @@
       "note": "with d-bedding and v-bedding-3: clean"
      },
      "light": null,
-     "default": false
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3.png\"]: PASS",
+      "alpha_px_before": 157367,
+      "alpha_px_after": 157361,
+      "alpha_bbox_after": [
+       470,
+       887,
+       1521,
+       1377
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 195330
+     }
     }
    }
   },
@@ -590,12 +685,12 @@
      "slot": "bedding",
      "product": "bedding-cj-washed-linen-natural-set",
      "card": "data/products/master/bedding/bedding-cj-washed-linen-natural-set.json",
-     "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+     "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png",
      "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
      "studio": "assets/renders/wheel-studio/warm-modern/master/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m.png",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-bedding.json",
      "source": "the frame's default row of this manifest",
-     "alpha_px": 521372,
+     "alpha_px": 519996,
      "shadow_px": 2431,
      "bbox_px": [
       276,
@@ -629,7 +724,21 @@
       "note": "the bed-foot cut belongs to d-rug"
      },
      "light": null,
-     "default": true
+     "default": true,
+     "halo_h1": {
+      "previous_layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png\"]: PASS",
+      "alpha_px_before": 520513,
+      "alpha_px_after": 519996,
+      "alpha_bbox_after": [
+       275,
+       829,
+       1780,
+       1392
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 521372
+     }
     },
     "bedding-cj-cotton-linen-gauze-cover-natural-220x240": {
      "step": "v-bedding-3",
@@ -864,12 +973,12 @@
      "slot": "curtains",
      "product": "curtains-aliexpress-cotton-linen-curtain-look-902882",
      "card": "data/products/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.json",
-     "layer": "layers/MB1/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
+     "layer": "layers/MB1/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882-h1.png",
      "shadow": "shadows/MB1/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
      "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-curtains-3.webp",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-curtains-3.json",
      "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py)",
-     "alpha_px": null,
+     "alpha_px": 86767,
      "bbox_px": [
       700,
       70,
@@ -902,7 +1011,21 @@
       "verdict": "PASS"
      },
      "light": null,
-     "default": false
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/MB1/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png\"]: PASS",
+      "alpha_px_before": 86860,
+      "alpha_px_after": 86767,
+      "alpha_bbox_after": [
+       698,
+       68,
+       935,
+       846
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": null
+     }
     }
    }
   }
@@ -1030,12 +1153,12 @@
      "slot": "throw",
      "product": "throw-cj-waffle-blanket-200x230-beige",
      "card": "data/products/master/throw/throw-cj-waffle-blanket-200x230-beige.json",
-     "layer": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3.png",
+     "layer": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3-h1.png",
      "shadow": "shadows/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3.png",
      "studio": "assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-throw-1.webp",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-throw.json",
      "source": "the frame's default row of this manifest",
-     "alpha_px": 192565,
+     "alpha_px": 158505,
      "shadow_px": 66803,
      "bbox_px": [
       416,
@@ -1069,19 +1192,33 @@
       "note": "with d-bedding and v-bedding-3: clean at x1 and x2"
      },
      "light": null,
-     "default": true
+     "default": true,
+     "halo_h1": {
+      "previous_layer": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3.png\"]: PASS",
+      "alpha_px_before": 158506,
+      "alpha_px_after": 158505,
+      "alpha_bbox_after": [
+       470,
+       887,
+       1522,
+       1377
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 192565
+     }
     },
     "throw-cj-cotton-linen-light-gray-200x230": {
      "step": "v-throw-2",
      "slot": "throw",
      "product": "throw-cj-cotton-linen-light-gray-200x230",
      "card": "data/products/master/throw/throw-cj-cotton-linen-light-gray-200x230.json",
-     "layer": "layers/MB1/throw/throw-cj-cotton-linen-light-gray-200x230-r3.png",
+     "layer": "layers/MB1/throw/throw-cj-cotton-linen-light-gray-200x230-r3-h1.png",
      "shadow": "shadows/MB1/throw/throw-cj-cotton-linen-light-gray-200x230-r3.png",
      "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-throw-2.webp",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-throw-2.json",
      "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/)",
-     "alpha_px": 197944,
+     "alpha_px": 102548,
      "shadow_px": 61629,
      "bbox_px": [
       421,
@@ -1115,19 +1252,33 @@
       "note": "with d-bedding and v-bedding-3: clean. Its top-right fold carries a cream lobe of duvet pixels that shows only over v-bedding-4 (R3-3); fix it together with v-bedding-4"
      },
      "light": null,
-     "default": false
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/MB1/throw/throw-cj-cotton-linen-light-gray-200x230-r3.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/throw/throw-cj-cotton-linen-light-gray-200x230-r3.png\"]: PASS",
+      "alpha_px_before": 102627,
+      "alpha_px_after": 102548,
+      "alpha_bbox_after": [
+       1107,
+       948,
+       1523,
+       1392
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 197944
+     }
     },
     "throw-cj-waffle-blanket-200x230-light-grey": {
      "step": "v-throw-5",
      "slot": "throw",
      "product": "throw-cj-waffle-blanket-200x230-light-grey",
      "card": "data/products/master/throw/throw-cj-waffle-blanket-200x230-light-grey.json",
-     "layer": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3.png",
+     "layer": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3-h1.png",
      "shadow": "shadows/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3.png",
      "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-throw-5.webp",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-v-throw-5.json",
      "source": "code recolour of d-throw (code recolour of the MB1 default waffle with the MB0 coefficients (room-wheel 7: the same mapping in both frames))",
-     "alpha_px": 195330,
+     "alpha_px": 157361,
      "shadow_px": 66803,
      "bbox_px": [
       416,
@@ -1156,7 +1307,21 @@
       "note": "with d-bedding and v-bedding-3: clean"
      },
      "light": null,
-     "default": false
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3.png\"]: PASS",
+      "alpha_px_before": 157367,
+      "alpha_px_after": 157361,
+      "alpha_bbox_after": [
+       470,
+       887,
+       1521,
+       1377
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 195330
+     }
     }
    }
   }
@@ -1204,12 +1369,12 @@
      "slot": "bedding",
      "product": "bedding-cj-washed-linen-natural-set",
      "card": "data/products/master/bedding/bedding-cj-washed-linen-natural-set.json",
-     "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+     "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png",
      "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
      "studio": "assets/renders/wheel-studio/warm-modern/master/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m.png",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-bedding.json",
      "source": "the frame's default row of this manifest",
-     "alpha_px": 521372,
+     "alpha_px": 519996,
      "shadow_px": 2431,
      "bbox_px": [
       276,
@@ -1243,7 +1408,21 @@
       "note": "the bed-foot cut belongs to d-rug"
      },
      "light": null,
-     "default": true
+     "default": true,
+     "halo_h1": {
+      "previous_layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png\"]: PASS",
+      "alpha_px_before": 520513,
+      "alpha_px_after": 519996,
+      "alpha_bbox_after": [
+       275,
+       829,
+       1780,
+       1392
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 521372
+     }
     },
     "bedding-cj-cotton-linen-gauze-cover-natural-220x240": {
      "step": "v-bedding-3",
@@ -1524,5 +1703,83 @@
   },
   "layers": "unchanged (no row, layer, shadow or light file touched)",
   "strip": "no product strip reference in this manifest"
+ },
+ "halo_h1": {
+  "date": "2026-12-20",
+  "brief": "manager FB-R1 part A1: publish the 36 QA-passed halo-sweep fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/halo-sweep-2026-12-20-qa.json",
+  "status": "QA-passed (status/qa/halo-sweep-2026-12-20-qa.json, halo-sweep fix of the previous file); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/halo_sweep/publish_h1.py",
+  "previous": "git history of this file",
+  "sweep": "status/halo-sweep-2026-12-20.json",
+  "new_files_suffix": "-h1",
+  "repointed": [
+   {
+    "where": "layers[0]",
+    "old": "layers/MB1/rug/rug-placeholder-nordic-mb1-oat-flat-weave-r4.png",
+    "new": "layers/MB1/rug/rug-placeholder-nordic-mb1-oat-flat-weave-r4-h1.png"
+   },
+   {
+    "where": "layers[2]",
+    "old": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+    "new": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png"
+   },
+   {
+    "where": "layers[5]",
+    "old": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3.png",
+    "new": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3-h1.png"
+   },
+   {
+    "where": "wheels.curtains.sets.curtains-aliexpress-cotton-linen-curtain-look-902882",
+    "old": "layers/MB1/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
+    "new": "layers/MB1/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882-h1.png"
+   },
+   {
+    "where": "curtains.wheel.sets.curtains-aliexpress-cotton-linen-curtain-look-902882",
+    "old": "layers/MB1/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
+    "new": "layers/MB1/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882-h1.png"
+   },
+   {
+    "where": "wheels.throw.sets.throw-cj-waffle-blanket-200x230-beige",
+    "old": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3.png",
+    "new": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3-h1.png"
+   },
+   {
+    "where": "wheels.throw.sets.throw-cj-cotton-linen-light-gray-200x230",
+    "old": "layers/MB1/throw/throw-cj-cotton-linen-light-gray-200x230-r3.png",
+    "new": "layers/MB1/throw/throw-cj-cotton-linen-light-gray-200x230-r3-h1.png"
+   },
+   {
+    "where": "wheels.throw.sets.throw-cj-waffle-blanket-200x230-light-grey",
+    "old": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3.png",
+    "new": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3-h1.png"
+   },
+   {
+    "where": "throw.wheel.sets.throw-cj-waffle-blanket-200x230-beige",
+    "old": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3.png",
+    "new": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3-h1.png"
+   },
+   {
+    "where": "throw.wheel.sets.throw-cj-cotton-linen-light-gray-200x230",
+    "old": "layers/MB1/throw/throw-cj-cotton-linen-light-gray-200x230-r3.png",
+    "new": "layers/MB1/throw/throw-cj-cotton-linen-light-gray-200x230-r3-h1.png"
+   },
+   {
+    "where": "throw.wheel.sets.throw-cj-waffle-blanket-200x230-light-grey",
+    "old": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3.png",
+    "new": "layers/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3-h1.png"
+   },
+   {
+    "where": "wheels.bedding.sets.bedding-cj-washed-linen-natural-set",
+    "old": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+    "new": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png"
+   },
+   {
+    "where": "bedding.wheel.sets.bedding-cj-washed-linen-natural-set",
+    "old": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+    "new": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png"
+   }
+  ],
+  "note": "only the layer path changes (new -h1 file); shadows, z, atlas crops unchanged (the fix only removes alpha, so every atlas crop still holds the layer)"
  }
 }

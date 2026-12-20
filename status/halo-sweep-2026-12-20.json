@@ -4739,5 +4739,21 @@
   "RAMP (2 layers): the modern-country d-bedding of MB0 (published r2) and MB1 (published r1) carry faint alpha wash 8+ px off the body (over the wall panelling and the nightstand drawer); tightened at R px with the islands. Not visible either way at x1-x2; removes the source of a soft outline",
   "Other, seen by eye in the sheet (not a halo, for QA): modern-country MB1 d-bedding (published) shows a straight horizontal cut edge at the bed foot over the dark plate (sheet row 6, right)",
   "Fixes only lower alpha or change colour where alpha > 0 (asserted per layer); every fixed file is a new copy under $HD_SCRATCH/halo-sweep-2026-12-20/<repo path>; NOTHING published; all wait for QA"
- ]
+ ],
+ "publish_h1": {
+  "date": "2026-12-20",
+  "by": "render-agent",
+  "brief": "manager FB-R1 part A1",
+  "status": "published, HD_PUBLIC=0 only (rule 7)",
+  "qa": "status/qa/halo-sweep-2026-12-20-qa.json (36/36 PASS)",
+  "tool": "scripts/render/halo_sweep/publish_h1.py",
+  "how": "each fixed copy written at a NEW path <file>-h1.png beside the published file (no overwrite); every live reference repointed (layers[i].layer, wheels.<slot>.sets.<k>.layer and <slot>.wheel.sets.<k>.layer) in 11 of the 13 manifests (H0 and C0 have no fixed file), 83 references; alpha_px refreshed where the entry has it, a halo_h1 record per entry and per manifest; shadows unchanged; assets/manifest.json: the 36 old rows marked superseded (kept for rollback), 36 new -h1 rows, the 11 manifest rows sha256/bytes updated",
+  "scratch_twins": "fb130 entries: scratch=h1 (<step>/h1/{layer,shadow}.png); fb128: <step>/pre-h1/ keeps the earlier step files, <step>/layer.png = the -h1 file",
+  "repocheck": {
+   "fb128 repocheck4 (per frame)": "H0 4 combos 0, MB1 72 combos 0, MB0 216 combos 0; all identical to scratch",
+   "fb130 repocheck132": "B2 6, B1 3, K-boy 4, K-girl 4, W0 3, C0 1 combos: 0 px outside the union; all identical to the QA-seen scratch",
+   "fb130 repocheck130": "same 0 px outside the union; W0 reports its 2 light rows DIFFERENT only because repocheck130 predates the light-row scratch field (repocheck132 resolves it: identical); pre-existing, not from this publish",
+   "repocheck_mc (r1, --r2)": "MB0 2 / 8, MB1 8 / 8 combos: 0; identical to the QA-seen scratch"
+  }
+ }
 }
