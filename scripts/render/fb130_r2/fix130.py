@@ -22,6 +22,7 @@ Round-2 fixes (each appends to <step>/post130.json):
   fill_poly    a bitten notch filled with the product's nearest colour
   base_ellipse a round base disc re-cut to a fitted ellipse (the jagged speckled rim goes), the roll on it kept
   wood_map     a large wood lift in code (walnut -> beech): gamma on L* (shading kept, grain compressed), a*/b* to the target
+  lab_to       a measured colour correction to a QA target median (L* gain, a*/b* offset)
   scale_contact    the layer and shadow scaled by json.s about json.anchor (the contact line centre), like
                post130.scale_about (a shrink only: s <= 1), 0.45 px blur on a downscale
 The qa1 copies (<step>/qa1/) are the round-1 files QA saw; nothing is written outside the step dir.
@@ -335,6 +336,36 @@ def wood_map(c, sid, J, cut=True):
     print(sid, 'wood_map from', [round(float(lm), 1), round(float(am), 1), round(float(bm), 1)], 'to', J['to_lab'], 'px', int(m.sum()))
 
 
+def lab_to(c, sid, J, cut=True):
+    """a measured colour correction to a target: inside json.box on alpha > 0, L* x (to_L / L*_med) and a*/b* + (to - med),
+    the medians over the alpha-255 pixels of the box (QA's measure); json.to_lab from the QA verdict (the option's still with
+    the default's room-vs-still shift), recorded in json.why"""
+    d = W.sdir(c, sid)
+    L, S = _rw(d)
+    x0, y0, x1, y1 = J['box']
+    sub = np.ascontiguousarray(L[y0:y1, x0:x1, :3])
+    a = L[y0:y1, x0:x1, 3]
+    lab = cv2.cvtColor(sub, cv2.COLOR_BGR2LAB).astype(np.float32)
+    Ls, A, B = lab[..., 0] * 100 / 255, lab[..., 1] - 128, lab[..., 2] - 128
+    m = a == 255
+    lm, am, bm = float(np.median(Ls[m])), float(np.median(A[m])), float(np.median(B[m]))
+    tL, ta, tb = J['to_lab']
+    on = a > 0
+    if J.get('keep_neutral'):    # the white rod and rings stay: near-neutral and light
+        kc, kL = J['keep_neutral']
+        rows = np.zeros(on.shape, bool)
+        rows[:J.get('neutral_rows', on.shape[0])] = True   # only the rod rows (sunlit sheer is near-neutral too)
+        on &= ~((np.hypot(A, B) < kc) & (Ls > kL) & rows)
+    Ls = np.where(on, np.clip(Ls * (tL / lm), 0, 100), Ls)
+    A = np.where(on, A + (ta - am), A)
+    B = np.where(on, B + (tb - bm), B)
+    u8 = np.dstack([Ls * 255 / 100, A + 128, B + 128])
+    L[y0:y1, x0:x1, :3] = cv2.cvtColor(np.clip(u8 + 0.5, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR)
+    _save(d, L, S, cut)
+    P.record(d, dict(fix='lab_to', opts=J, from_lab=[round(lm, 2), round(am, 2), round(bm, 2)]))
+    print(sid, 'lab_to from', [round(lm, 1), round(am, 1), round(bm, 1)], 'to', J['to_lab'])
+
+
 def scale_contact(c, sid, J, cut=True):
     if float(J['s']) > 1:
         raise SystemExit('shrink only')
@@ -348,7 +379,7 @@ def registry():
     REG.update({'add_dark': P.add_dark, 'drop_box': P.drop_box, 'keep_light': P.keep_light, 'hem': P.hem, 'hem_poly': P.hem_poly,
                 'poly': P.poly, 'shadow_near': P.shadow_near, 'hole': P.hole, 'shadow_blur': P.shadow_blur, 'copy_from': P.copy_from,
                 'lab_shift': P.lab_shift, 'shift': P.shift, 'inpaint': P.inpaint, 'scale_about': P.scale_about,
-                'keep_colour': keep_colour, 'copy_dark_from': copy_dark_from, 'clip_mask': clip_mask, 'annulus': annulus, 'hem_shadow': hem_shadow, 'fill_poly': fill_poly, 'wood_map': wood_map, 'base_ellipse': base_ellipse, 'scale_contact': scale_contact})
+                'keep_colour': keep_colour, 'copy_dark_from': copy_dark_from, 'clip_mask': clip_mask, 'annulus': annulus, 'hem_shadow': hem_shadow, 'fill_poly': fill_poly, 'wood_map': wood_map, 'lab_to': lab_to, 'base_ellipse': base_ellipse, 'scale_contact': scale_contact})
     P.FIX.update(REG)
 
 
@@ -356,7 +387,7 @@ def post_finish(c, sid):
     d = W.sdir(c, sid)
     for name, J in c['steps'][sid].get('post_finish', []):
         f = REG[name]
-        if name in ('copy_dark_from', 'keep_colour', 'clip_mask', 'annulus'):
+        if name in ('copy_dark_from', 'keep_colour', 'clip_mask', 'annulus', 'lab_to'):
             f(c, sid, J, cut=False)
         else:   # a post130 fix writes layer.cut.png too: keep the finish's cut copy
             keep = {fn: cv2.imread(os.path.join(d, fn), cv2.IMREAD_UNCHANGED) for fn in ('layer.cut.png', 'shadow.cut.png')}

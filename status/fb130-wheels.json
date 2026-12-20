@@ -8172,6 +8172,643 @@
     "not_touched": "the published bedding wheel (d-bedding, v-bedding-2) and d-blind, d-ledges, d-basket are the qa1 files; with the pillow, cushion and bunny fixes the bed group can be re-QAd as a whole",
     "combos_all_zero": true,
     "rnd2_all_zero": true
+   },
+   "W0": {
+    "steps": {
+     "d-sconce": {
+      "status": "round-2 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/work/W0/d-sconce/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/work/W0/d-sconce/shadow.png",
+      "qa1": "$HD_SCRATCH/fb130/work/W0/d-sconce/qa1/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            804,
+            466
+           ],
+           [
+            926,
+            466
+           ],
+           [
+            934,
+            572
+           ],
+           [
+            884,
+            576
+           ],
+           [
+            882,
+            600
+           ],
+           [
+            796,
+            614
+           ],
+           [
+            794,
+            1160
+           ],
+           [
+            784,
+            1160
+           ],
+           [
+            782,
+            636
+           ],
+           [
+            756,
+            632
+           ],
+           [
+            756,
+            582
+           ],
+           [
+            796,
+            582
+           ],
+           [
+            860,
+            572
+           ],
+           [
+            804,
+            574
+           ]
+          ]
+         ],
+         "band": 3,
+         "r": 12,
+         "soften": 3,
+         "union_cut_boxes": [
+          [
+           770,
+           620,
+           810,
+           1165
+          ]
+         ]
+        }
+       },
+       {
+        "fix": "clip_mask",
+        "opts": {
+         "polys": [
+          [
+           [
+            798,
+            460
+           ],
+           [
+            829,
+            460
+           ],
+           [
+            813,
+            572
+           ],
+           [
+            798,
+            580
+           ]
+          ],
+          [
+           [
+            914,
+            460
+           ],
+           [
+            940,
+            460
+           ],
+           [
+            940,
+            575
+           ],
+           [
+            933,
+            572
+           ]
+          ],
+          [
+           [
+            798,
+            571
+           ],
+           [
+            866,
+            571
+           ],
+           [
+            866,
+            583
+           ],
+           [
+            798,
+            583
+           ]
+          ]
+         ],
+         "feather": 1.0,
+         "why": "R2 QA W0 d-sconce: the tan box behind and beside the trapezoid shade (cut to the shade)"
+        }
+       },
+       {
+        "fix": "keep_colour",
+        "opts": {
+         "boxes": [
+          [
+           764,
+           642,
+           816,
+           1166
+          ]
+         ],
+         "dark_L": 50,
+         "dark_grow": 1,
+         "light_L": 200,
+         "min_b": 99,
+         "min_area": 30,
+         "r": 2,
+         "why": "R2 QA W0 d-sconce: the 40 px cable box erased the plate sun stripes; only the dark cable stays, the plate shows round it"
+        }
+       },
+       {
+        "fix": "shadow_near",
+        "opts": {
+         "boxes": [
+          [
+           730,
+           1040,
+           870,
+           1200
+          ]
+         ],
+         "r": 2,
+         "why": "the grey smudge at the cable foot"
+        }
+       }
+      ],
+      "post_finish": null,
+      "finish": {
+       "before": {
+        "sharp": 1.595,
+        "grain": 1.586,
+        "p05": 7.971,
+        "plate_p05": 11.566
+       },
+       "after": {
+        "sharp": 1.092,
+        "grain": 0.914,
+        "p05": 9.566
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        757,
+        467,
+        931,
+        1164
+       ],
+       "alpha_px": 23792,
+       "shadow_px": 2815,
+       "pasted": {
+        "score": 1.4,
+        "fails": [
+         "BLACK -2.0",
+         "LAMP looks lit, outside G1.10's H/S"
+        ],
+        "sharp_ratio": 1.048,
+        "grain_ratio": 0.914,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "reads lit (lamp check: looks lit, the known G1.10 H/S flag); BLACK -2.0 in the stack (the arm is true black under G3: true_black); the light row light.png re-made by the finish from the new alpha"
+     },
+     "d-lamp": {
+      "status": "round-2 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/work/W0/d-lamp/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/work/W0/d-lamp/shadow.png",
+      "qa1": "$HD_SCRATCH/fb130/work/W0/d-lamp/qa1/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            936,
+            584
+           ],
+           [
+            1064,
+            584
+           ],
+           [
+            1116,
+            716
+           ],
+           [
+            1036,
+            720
+           ],
+           [
+            1040,
+            840
+           ],
+           [
+            1056,
+            890
+           ],
+           [
+            1056,
+            906
+           ],
+           [
+            960,
+            906
+           ],
+           [
+            964,
+            890
+           ],
+           [
+            980,
+            840
+           ],
+           [
+            984,
+            720
+           ],
+           [
+            900,
+            716
+           ]
+          ]
+         ],
+         "band": 4,
+         "r": 16,
+         "below": 0.8,
+         "soften": 3
+        }
+       },
+       {
+        "fix": "clip_mask",
+        "opts": {
+         "polys": [
+          [
+           [
+            886,
+            576
+           ],
+           [
+            955,
+            576
+           ],
+           [
+            948,
+            600
+           ],
+           [
+            931,
+            655
+           ],
+           [
+            915,
+            712
+           ],
+           [
+            886,
+            716
+           ]
+          ]
+         ],
+         "feather": 1.0,
+         "why": "R2 QA W0 d-lamp: the tan box at the shade left side (the edit window frame inside the alpha) and the white wall wedge at the shade lower-left corner; cut to the pleated cone"
+        }
+       }
+      ],
+      "post_finish": null,
+      "finish": {
+       "before": {
+        "sharp": 0.677,
+        "grain": 1.632,
+        "p05": 32.027,
+        "plate_p05": 11.566
+       },
+       "after": {
+        "sharp": 0.917,
+        "grain": 0.947,
+        "p05": 31.959
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        910,
+        581,
+        1114,
+        903
+       ],
+       "alpha_px": 32924,
+       "shadow_px": 4,
+       "pasted": {
+        "score": 1.0,
+        "fails": [
+         "LAMP looks lit, outside G1.10's H/S"
+        ],
+        "sharp_ratio": 0.946,
+        "grain_ratio": 0.947,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "reads lit (same lamp flag); light.png re-made from the new alpha"
+     },
+     "v-curtains-2": {
+      "status": "round-2 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/work/W0/v-curtains-2/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/work/W0/v-curtains-2/shadow.png",
+      "qa1": "$HD_SCRATCH/fb130/work/W0/v-curtains-2/qa1/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            472,
+            0
+           ],
+           [
+            644,
+            0
+           ],
+           [
+            644,
+            92
+           ],
+           [
+            612,
+            100
+           ],
+           [
+            604,
+            1376
+           ],
+           [
+            480,
+            1384
+           ],
+           [
+            472,
+            1280
+           ]
+          ]
+         ],
+         "band": 10,
+         "r": 20,
+         "soften": 3
+        }
+       },
+       {
+        "fix": "shadow_near",
+        "opts": {
+         "boxes": [
+          [
+           420,
+           880,
+           482,
+           1410
+          ]
+         ],
+         "r": 2,
+         "why": "R2 QA: the box shadow band / C-shaped smudge on the wall below the sill, left of the curtain"
+        }
+       },
+       {
+        "fix": "lab_to",
+        "opts": {
+         "box": [
+          440,
+          0,
+          680,
+          1400
+         ],
+         "to_lab": [
+          51.0,
+          4.0,
+          21.0
+         ],
+         "why": "QA (status/qa/fb130-wheels-qa.json W0 v-curtains-2): with the default room-vs-still shift (dL* -18, db* +4) the option should sit at about L* 51 / b* 21 (it was 56 / 12, dE ~10); a* +1 toward our still (5 vs 3); applied before the finish (the grain pass then settles it)",
+         "keep_neutral": [
+          5,
+          82
+         ],
+         "neutral_rows": 70
+        }
+       }
+      ],
+      "post_finish": null,
+      "finish": {
+       "before": {
+        "sharp": 1.311,
+        "grain": 4.581,
+        "p05": 21.121,
+        "plate_p05": 11.566
+       },
+       "after": {
+        "sharp": 1.02,
+        "grain": 0.952,
+        "p05": 23.207
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        467,
+        0,
+        638,
+        1382
+       ],
+       "alpha_px": 194337,
+       "shadow_px": 55981,
+       "pasted": {
+        "score": 0.0,
+        "fails": [],
+        "sharp_ratio": 1.02,
+        "grain_ratio": 0.952,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "lab_to before the finish: median 56.9/3/12 -> 51/4/22 (QA target 51/~/21, dE about 1); reads more olive-tan than before, as our still"
+     },
+     "v-curtains-3": {
+      "status": "round-2 $0 fix in scratch, awaiting re-QA (not published)",
+      "layer": "$HD_SCRATCH/fb130/work/W0/v-curtains-3/layer.png",
+      "shadow": "$HD_SCRATCH/fb130/work/W0/v-curtains-3/shadow.png",
+      "qa1": "$HD_SCRATCH/fb130/work/W0/v-curtains-3/qa1/",
+      "recolour": null,
+      "fixes": [
+       {
+        "fix": "poly",
+        "opts": {
+         "polys": [
+          [
+           [
+            472,
+            0
+           ],
+           [
+            644,
+            0
+           ],
+           [
+            644,
+            92
+           ],
+           [
+            612,
+            100
+           ],
+           [
+            604,
+            1376
+           ],
+           [
+            480,
+            1384
+           ],
+           [
+            472,
+            1280
+           ]
+          ]
+         ],
+         "band": 10,
+         "r": 20,
+         "soften": 3
+        }
+       },
+       {
+        "fix": "clip_mask",
+        "opts": {
+         "polys": [
+          [
+           [
+            452,
+            1028
+           ],
+           [
+            476,
+            1028
+           ],
+           [
+            476,
+            1152
+           ],
+           [
+            452,
+            1152
+           ]
+          ]
+         ],
+         "feather": 1.0,
+         "why": "R2 QA W0 v-curtains-3: the C-shaped smudge left of the curtain is a bulge of dark pixels inside the alpha"
+        }
+       },
+       {
+        "fix": "shadow_near",
+        "opts": {
+         "boxes": [
+          [
+           420,
+           880,
+           482,
+           1410
+          ]
+         ],
+         "r": 2,
+         "why": "R2 QA: the box shadow band / C-shaped smudge on the wall below the sill, left of the curtain"
+        }
+       },
+       {
+        "fix": "lab_to",
+        "opts": {
+         "box": [
+          440,
+          0,
+          680,
+          1400
+         ],
+         "to_lab": [
+          61.0,
+          3.0,
+          16.0
+         ],
+         "why": "QA W0 v-curtains-3: expected about L* 61 / b* 16 (it was 67 / 10, dE ~8); a* +1 toward our still (4 vs 2); applied before the finish (the grain pass then settles it)",
+         "keep_neutral": [
+          5,
+          82
+         ],
+         "neutral_rows": 70
+        }
+       }
+      ],
+      "post_finish": null,
+      "finish": {
+       "before": {
+        "sharp": 1.118,
+        "grain": 2.541,
+        "p05": 25.378,
+        "plate_p05": 11.566
+       },
+       "after": {
+        "sharp": 1.036,
+        "grain": 0.984,
+        "p05": 25.378
+       }
+      },
+      "gates": {
+       "rnd2_changed_outside": 0,
+       "bbox_px": [
+        463,
+        0,
+        638,
+        1383
+       ],
+       "alpha_px": 196744,
+       "shadow_px": 44573,
+       "pasted": {
+        "score": 0.0,
+        "fails": [],
+        "sharp_ratio": 1.036,
+        "grain_ratio": 0.984,
+        "edge_rows_x1": 0,
+        "shadow_rows_x1": 0
+       }
+      },
+      "note": "median 67.5/2/10 -> 62/3/16 (QA target 61/~/16)"
+     }
+    },
+    "sheet": "assets/renders/fb130-wheels-2026-12-20/sheet-nordic-work-W0-r2.jpg",
+    "tray": "design ruling 4: not moved. The tray (bbox 1539-1687 x 882-909, 148 px = 24 cm) already sits beside the pen cup on its left (the cup at 1690-1761); the free desk top right of the cup is about 95 px (1762 to the desk end ~1860), too short for the 148 px tray, so it cannot be moved there cleanly; left where it is, accepted as uncounted per the ruling",
+    "magazine": "design ruling 3 (retake to the log carrier) is not in this round (coordinator); untouched",
+    "combos_all_zero": true,
+    "rnd2_all_zero": true
    }
   },
   "spend": {
