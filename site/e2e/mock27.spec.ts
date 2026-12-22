@@ -45,6 +45,17 @@ async function newPage(browser: Browser, viewport = { width: 1280, height: 800 }
   });
   return page;
 }
+/** a trackpad's horizontal swipe: `n` wheel events of `dx` px, dispatched back to back at (x, y) the way a trackpad
+ *  delivers one gesture (a few ms apart), on the element there, so it bubbles to the tour's own listener */
+const trackpad = (page: Page, x: number, y: number, n: number, dx: number) =>
+  page.evaluate(
+    ([x, y, n, dx]) => {
+      const t = document.elementFromPoint(x, y) ?? document.body;
+      for (let i = 0; i < n; i++)
+        t.dispatchEvent(new WheelEvent('wheel', { deltaX: dx, deltaY: 0, deltaMode: 0, clientX: x, clientY: y, bubbles: true, cancelable: true }));
+    },
+    [x, y, n, dx] as const,
+  );
 const opened = (page: Page) => page.evaluate(() => window.__hdTourState?.opened ?? []);
 const scans = (page: Page) => page.evaluate(() => (window as unknown as { __scans: number }).__scans);
 const room = (page: Page) => page.evaluate(() => window.__hdTourState?.room);
@@ -119,12 +130,14 @@ test.describe('MOCK27: the glow on every entry, the edge swipe, the zoom rule, t
     expect((await opened(page)).at(-1)).toMatchObject({ room: 'dining', via: 'swipe' });
     // a trackpad's two fingers to the left (deltaX > 0): back
     await page.mouse.move(box.x + box.width * 0.5, y);
-    for (let i = 0; i < 4; i++) await page.mouse.wheel(80, 0);
+    // one gesture as a trackpad sends it: the four events within a frame or two of each other. On a slow machine
+    // Playwright's page.mouse.wheel() can space them past EDGE.gap (260 ms), which splits the gesture in the test only
+    await trackpad(page, box.x + box.width * 0.5, y, 4, 80);
     await page.waitForFunction(() => window.__hdTourState?.room === 'living-room', undefined, { timeout: 60_000 });
     await atRest(page);
     expect(await page.evaluate(() => window.__hdTourState?.swipe)).toEqual({ dir: 'prev', to: 'living-room', by: 'wheel' });
     // the first station has none before it: a swipe left stays
-    for (let i = 0; i < 4; i++) await page.mouse.wheel(80, 0);
+    await trackpad(page, box.x + box.width * 0.5, y, 4, 80);
     await page.waitForTimeout(600);
     expect(await room(page)).toBe('living-room');
     await page.context().close();
