@@ -69,7 +69,8 @@ describe('MOCK13: the style menu', () => {
       expect(s.look.length, s.id).toBeGreaterThan(0);
       // MOCK43 (FB130 EMPTY-1): every style has its 8 rooms in the tour now (FB128's empty ones too); the menu counts
       // them and says how many have products (it said "שאר הסיור בקרוב" while 8 rooms could be walked into)
-      expect(styleStatusHe(s)).toMatch(/^8 חדרים בסיור · (אחד|\d) עם מוצרים$/);
+      // MOCK44 (FB-R1): a style whose every room has products (the Nordic house now) says its rooms alone
+      expect(styleStatusHe(s)).toMatch(/^8 חדרים בסיור( · (אחד|\d) עם מוצרים)?$/);
       for (const x of s.look) expect(x.price_he === null || /₪/.test(x.price_he)).toBe(true);
     }
     const nordic = STYLES.find((s) => s.id === 'nordic')!;

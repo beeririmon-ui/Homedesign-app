@@ -274,7 +274,8 @@ export class TourEngine {
         {
           key: `${r.room}:atlas:shadow:${a.shadow[0]}`,
           url: atlasUrl(r, 'shadow', a.shadow[0], w),
-          rect: s.rect,
+          // MOCK44: a pooled piece is trimmed to what it draws: its own rectangle
+          rect: a.sr ?? s.rect,
           shadow: true,
           sub: sub(a.shadow),
           mips: false,
@@ -282,7 +283,7 @@ export class TourEngine {
         {
           key: `${r.room}:atlas:product:${a.product[0]}`,
           url: atlasUrl(r, 'product', a.product[0], w),
-          rect: s.rect,
+          rect: a.pr ?? s.rect,
           shadow: false,
           sub: sub(a.product),
           mips: false,

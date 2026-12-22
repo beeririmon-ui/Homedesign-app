@@ -172,7 +172,8 @@ test.describe('MOCK27: the glow on every entry, the edge swipe, the zoom rule, t
   test('FB78: a cushion set is the sum of its parts, and its close-up says the price', async ({ browser }) => {
     const frames = read<{ frames: Record<string, Frame> }>('.generated/tour.styles.json').frames;
     const sets = Object.values(frames).flatMap((f) => f.slots.filter((s) => s.id === 'cushions').flatMap((s) => s.options.map((o) => ({ f: f.room, o }))));
-    const priced = sets.filter((x) => x.o.price_agorot);
+    // MOCK44: a cushions slot of one product (the Nordic bedrooms' lumbar cover, the kids' cushion) is no set
+    const priced = sets.filter((x) => x.o.price_agorot && x.o.variant?.startsWith('set-'));
     expect(priced.length).toBeGreaterThan(0);
     for (const { f, o } of priced) {
       expect(o.parts?.length, `${f} ${o.variant}`).toBeGreaterThan(1);

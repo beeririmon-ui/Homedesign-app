@@ -132,7 +132,15 @@ type Cfg = {
    *  the folder's file with the full-precision box, for a 1920 frame) */
   /** MOCK8: `max`: the largest difference a finish gate accepts (M0-W fix1: the render's own recompose of its stored
    *  frame is off by 1 in about 3,300 px, checks-m0w-fix1.json) */
-  gate?: { kind: 'finish' | 'fb16' | 'stack'; frame_box_from?: string; max?: number; module?: string; func?: string };
+  gate?: { kind: 'finish' | 'fb16' | 'stack' | 'self'; frame_box_from?: string; max?: number; module?: string; func?: string };
+  /** MOCK44 (FB-R1): the plate is the approved 1920 × 1080 frame of approval 3 (FB127, FB128), and the render tools cut
+   *  the layers on it upscaled to the canvas (scripts/render/wheel_fb128.py: LANCZOS): read it that way, here at the
+   *  canvas's size, never written back */
+  plate_upscale?: boolean;
+  /** MOCK44 (the Artifact's 500 files): the frame's media pool with the style's other such frames (tools/make-style-pools.ts
+   *  packs their pages together and puts the base on the empty rooms' sheet): written here at 1920 only, its pages
+   *  lossless (the pool encodes them once) */
+  pool?: string;
   /** MOCK8 (FB16): the frame of the manifest's `fb16.frames` (default: `frame_id`, else `camera`): its grade (Lab) is
    *  applied on the composite by the engine, and its glows over the graded frame (screen; B1's glass: multiply) */
   fb16_frame?: string;
@@ -264,7 +272,11 @@ const fail = (msg: string): never => {
   process.exit(1);
 };
 const c = read<Cfg>(sitePath(CFG));
-const dir = repoPath(c.layers);
+/** MOCK44: a render folder not merged into this branch yet may be read from a copy of the repo's layout elsewhere
+ *  (HD_ASSETS_OVERLAY: its root, the same paths under it, e.g. extracted from the render branch with `git show`); the
+ *  repo's own folder wins where it exists */
+const OVERLAY = process.env.HD_ASSETS_OVERLAY;
+const dir = !existsSync(repoPath(c.layers)) && OVERLAY && existsSync(join(OVERLAY, c.layers)) ? join(OVERLAY, c.layers) : repoPath(c.layers);
 /** MOCK22: a manifest of several frames nested under `frames` (D1-J, D2-J) is read as the config's one frame, over the
  *  manifest's own keys (its id, its compose note where the frame has none) */
 const mAll = read<Manifest & { frames?: Record<string, Partial<Manifest>> }>(join(dir, c.manifest));
@@ -281,6 +293,25 @@ const NO_SHADOW = 'virtual/no-shadow.png';
 // its other rows are that slot's wheel. The canvas is the config's (`canvas`), the frame box the whole canvas, and the
 // compose the stack's (shadow multiply, layer over, lights screen times (1 - every alpha): compose_stack.py)
 const splitFormat = !('light' in mAll) && Array.isArray((mAll as { lights?: unknown }).lights);
+// MOCK44 (FB-R1): the FB128 / FB130 wheel manifests carry the frame's default stack themselves (`layers`, z = the cut
+// order; `plate`, the approved frame; `light`, a list, or none) and no canvas box or compose line: the compose is the
+// plain stack (shadow multiply, layer over; lights screen times (1 - every alpha)), as their note says
+const stackFormat = !splitFormat && typeof (mAll as { plate?: unknown }).plate === 'string' && !('frame_box' in mAll) && Array.isArray(mAll.layers);
+if (stackFormat) {
+  m.light ??= [];
+  if (!Array.isArray(m.canvas)) m.canvas = c.canvas ?? fail(`${c.manifest} names no canvas`);
+  m.frame_box ??= [0, 0, m.canvas[0], m.canvas[1]];
+  m.compose ??= 'per row in z order: shadow (multiply), then the layer (straight alpha); lights (screen) times (1 - every alpha)';
+  m.layers = [...m.layers].sort((a, b) => a.z - b.z);
+  // a wheel set names its one product and its card (`product`, `card`: data/products/…json): it is that card's option,
+  // never a `set-` of the slot's default card
+  const one = (w: unknown) => {
+    for (const v of Object.values((w as { sets?: Record<string, { product?: string; card?: string; products?: unknown }> } | null)?.sets ?? {}))
+      if (!v.products && (v.card || v.product)) v.products = [{ card_id: v.card ? basename(v.card, '.json') : v.product }];
+  };
+  for (const w of Object.values((mAll.wheels ?? {}) as Record<string, unknown>)) one(w);
+  for (const v of Object.values(mAll)) if (v && typeof v === 'object' && 'wheel' in (v as object)) one((v as { wheel: unknown }).wheel);
+}
 if (splitFormat) {
   const ls = (mAll as unknown as { lights: (Light & { light?: string; product?: string; frame?: string })[] }).lights;
   m.light = ls.flatMap((x) => {
@@ -392,7 +423,12 @@ const raw = async (f: string, ch: 1 | 3 | 4): Promise<Buffer> => {
   if (b) return b;
   const v = virt.get(f);
   if (v && v.ch === ch) b = v.data;
-  else {
+  else if (c.plate_upscale && f === PLATE) {
+    // MOCK44: the approved 1920 frame at the canvas's size, as the render tools cut the layers on it
+    const { data, info } = await sharp(join(dir, f)).removeAlpha().resize(W, H, { kernel: 'lanczos3' }).toColourspace('srgb').raw().toBuffer({ resolveWithObject: true });
+    if (ch !== 3 || info.channels !== 3) fail(`the plate is read as RGB only`);
+    b = data;
+  } else {
     const img = src(f);
     const pipe = ch === 4 ? img.ensureAlpha() : ch === 3 ? img.removeAlpha().toColourspace('srgb') : img.removeAlpha().toColourspace('b-w');
     const { data, info } = await pipe.raw().toBuffer({ resolveWithObject: true });
@@ -802,6 +838,10 @@ let gateNote = '';
       notes.push(gate(c.public_truth ?? fail('public: false slots need the public default frame (`public_truth`) to gate against'), skip));
     }
     gateNote = `${notes.join(' and ')}, the folder's own compose`;
+  } else if (c.gate?.kind === 'self') {
+    // MOCK44 (FB-R1): the FB128 / FB130 folders keep no composed default frame (their review sheets are JPEGs): every
+    // file is read at the canvas's size and composed here in the manifest's order, and that stack is the frame
+    gateNote = `the manifest's own stack (no composed default frame in ${c.layers}: the frame is this stack)`;
   } else if (c.gate?.kind === 'finish') {
     // MOCK7: the folder's own finish (its compose, its frame view), read only, against the folder's default frame
     const args = [sitePath('tools/tour/gate_finish.py'), dir, c.manifest, c.truth, repoPath('assets/renders/tools/finish')];
@@ -1128,7 +1168,7 @@ const REL = `tour/${c.room}/${c.style}${c.media ? `/${c.media}` : ''}`;
 // MOCK6: the tool's own test (tools/test/mock6-tour-room.test.ts) writes a fixture elsewhere, never into the site's media
 const OUT = join(process.env.HD_TOUR_MEDIA ?? MEDIA_OUT, REL);
 const GEN_OUT = process.env.HD_TOUR_GENERATED ?? GENERATED;
-const WIDTHS = { lo: 1920, hi: W } as const;
+const WIDTHS = { lo: 1920, hi: c.pool ? 1920 : W } as const;
 const CARD = 360;
 const tierRect = (r: Px, Wt: number): Px => {
   const Ht = Math.round((Wt * H) / W);
@@ -1572,7 +1612,7 @@ else {
       const s = await sheet(prods, pa, pg, 4);
       const meta = await s.metadata();
       pages.product.push([meta.width!, meta.height!]);
-      await s.webp({ nearLossless: true, quality: 60, effort: 5 }).toFile(join(OUT, `atlas.product.${pg + 1}.${Wt}.webp`));
+      await s.webp(c.pool ? { lossless: true, effort: 2 } : { nearLossless: true, quality: 60, effort: 5 }).toFile(join(OUT, `atlas.product.${pg + 1}.${Wt}.webp`));
     }
     for (let pg = 0; pg <= Math.max(...sa.map((a) => a.page)); pg++) {
       const s = await sheet(shads, sa, pg, 3);
@@ -1586,7 +1626,7 @@ else {
       const s = await sheet(lps, la, pg, 3);
       const meta = await s.metadata();
       pages.shadow.push([meta.width!, meta.height!]);
-      await s.webp({ quality: 86, effort: 5 }).toFile(join(OUT, `atlas.shadow.${nS + pg + 1}.${Wt}.webp`));
+      await s.webp(c.pool ? { lossless: true, effort: 2 } : { quality: 86, effort: 5 }).toFile(join(OUT, `atlas.shadow.${nS + pg + 1}.${Wt}.webp`));
     }
     // MOCK8: the glows (FB16) on lossy pages of their own after those (smooth light, drawn over the graded frame)
     const gps = await Promise.all(glowEntries.map((g, i) => piece(g.file, 'light', glowRects[i]!, Wt)));
@@ -1697,7 +1737,7 @@ else {
   for (const Wt of new Set(Object.values(WIDTHS))) {
     const b = sharp(join(dir, PLATE)).removeAlpha();
     // the house's own base setting (tools/make-house.ts BASE_WEBP_Q: lossy q90 shows on plaster at 1:1)
-    await (Wt === W ? b : b.resize({ width: Wt })).webp({ quality: 95, effort: 5 }).toFile(join(OUT, `base.${Wt}.webp`));
+    await (Wt === W && !c.plate_upscale ? b : b.resize({ width: Wt, kernel: 'lanczos3' })).webp({ quality: 95, effort: 5 }).toFile(join(OUT, `base.${Wt}.webp`));
     // MOCK20: the empty room's base (the unlit plate), the same way. MOCK26b (FB77): a room whose empty plate is its own
     // plate (the stage-1 or clean plate the stack is gated on) reads the base's file: no second copy to fetch
     if (c.empty_plate && c.empty_plate !== PLATE) {
@@ -1753,7 +1793,7 @@ else {
     const cs = await sheet(cardPieces, ca, pg, 4);
     const meta = await cs.metadata();
     cardSheets.push([meta.width!, meta.height!]);
-    await cs.webp({ quality: 88, alphaQuality: 100, effort: 5 }).toFile(join(OUT, `${pageName('cards', pg + 1)}.${CARD}.webp`));
+    await cs.webp(c.pool ? { lossless: true, effort: 2 } : { quality: 88, alphaQuality: 100, effort: 5 }).toFile(join(OUT, `${pageName('cards', pg + 1)}.${CARD}.webp`));
   }
   // MOCK8 (FB20), MOCK12: the studio pictures, every product's that has one, on sheets of 2048 (the Artifact's file limit)
   const have = shownList.filter((s) => studioOf.get(s.key));
@@ -1776,7 +1816,7 @@ else {
       const ss = await sheet(spcs, sat, pg, 3);
       const meta = await ss.metadata();
       studioSheets[kind].push([meta.width!, meta.height!]);
-      await ss.webp({ quality: 88, effort: 5 }).toFile(join(OUT, `${pageName(kind, pg + 1)}.${STUDIO}.webp`));
+      await ss.webp(c.pool ? { lossless: true, effort: 2 } : { quality: 88, effort: 5 }).toFile(join(OUT, `${pageName(kind, pg + 1)}.${STUDIO}.webp`));
     }
     group.forEach((s, i) => (studioAt[s.key] = [sat[i]!.page + 1, sat[i]!.x, sat[i]!.y, spcs[i]!.w, spcs[i]!.h]));
   }

@@ -90,6 +90,42 @@ export const FOCUS_MODE: FocusMode = (() => {
 /** FB129: the mask carries the products' shadows (alpha) and its mip levels (the soft field round them) */
 const SOFT = FOCUS_MODE !== 'mask';
 
+/**
+ * MOCK44 (FB-R1, 2026-12-20, the owner: "הסילואטים הלא ברורים שיש על כל מוצר במיקום שלו. יש מסביב כמו הילה כזאת, היא
+ * לא יפה"): how a product in its place is marked when the room shows what is for sale (the reveal's scan, the dim
+ * reveal, the wheel's swap from the outline). It replaces the warm halo of §6.4 / §7.3.
+ * `hairline` (the default): a crisp line about one device pixel wide exactly on the silhouette (the iso-line of the
+ * mask's coverage at one half, its width set by the screen's own derivative: no blur, no glow, no spread at any zoom),
+ * light on a dark ground and ink on a bright one. `none`: no line on the product at all; its mark (the dot) alone.
+ * `halo`: the outline before MOCK44 (the mask's edge channel, widened over its neighbours and lit warm), for the
+ * before / after comparison only (?marker=halo). The share build reads no flag.
+ */
+export type MarkerMode = 'hairline' | 'none' | 'halo';
+export const MARKER_MODE: MarkerMode = (() => {
+  try {
+    if (typeof __SHARE__ !== 'undefined' && __SHARE__) return 'hairline';
+    const v = new URLSearchParams(location.search).get('marker');
+    return v === 'none' || v === 'halo' ? v : 'hairline';
+  } catch {
+    return 'hairline';
+  }
+})();
+/** MOCK44: the line of the marker pass, GLSL over `m` (the mask with its edge), `c` (the colour) and `s` (its strength) */
+export const MARKER_GLSL = (mode: MarkerMode): string =>
+  mode === 'halo'
+    ? `    // the outline is the mask's own edge, found once when the mask is made (its third channel)
+    c = mix(c, WARM, clamp(m.b * 2.2, 0.0, 1.0) * s);
+`
+    : mode === 'none'
+      ? ''
+      : `    // MOCK44 (FB-R1): the hairline: the silhouette's iso-line (coverage one half), one device pixel wide whatever the
+    // zoom (the coverage's own screen derivative), with no spread outside it; paper on a dark ground, ink on a bright one
+    float hw = max(fwidth(m.r), 1e-4);
+    float hl = 1.0 - smoothstep(0.35, 0.85, abs(m.r - 0.5) / hw);
+    vec3 hc = mix(vec3(0.992, 0.984, 0.965), vec3(0.11, 0.094, 0.078), smoothstep(0.62, 0.8, dot(c, vec3(0.2126, 0.7152, 0.0722))));
+    c = mix(c, hc, hl * clamp(s * 1.05, 0.0, 0.92));
+`;
+
 export const FX = { none: 0, scan: 1, dim: 2, wave: 3, depth: 4, push: 5 } as const;
 export type Display = {
   cam: Cam;
@@ -522,14 +558,13 @@ void main() {
     if (uPulse.y > 0.0) s = max(s, uPulse.y * (1.0 - smoothstep(0.008, 0.016, abs(dp - uPulse.x))));
     // the scan: a product's outline lights as the plane reaches it, and fades behind it
     if (uFx == 1 && dp > 0.0) s = max(s, uAmt * smoothstep(dp - 0.16, dp, uT) * (1.0 - smoothstep(dp + 0.2, dp + 0.75, uT)));
-    // the outline is the mask's own edge, found once when the mask is made (its third channel)
-    c = mix(c, WARM, clamp(m.b * 2.2, 0.0, 1.0) * s);
-  }
+${MARKER_GLSL(MARKER_MODE)}  }
 #endif
   if (uLine.w > 0.0) {
     float dx = abs(uv.x - uLine.x) * uFrame.x * uCam.z;
     float span = smoothstep(uLine.y - 0.01, uLine.y + 0.01, uv.y) * (1.0 - smoothstep(uLine.z - 0.01, uLine.z + 0.01, uv.y));
-    c += WARM * (smoothstep(1.6, 0.0, dx) * 0.85 + smoothstep(7.0, 0.0, dx) * 0.16) * span * uLine.w;
+    // MOCK44 (FB-R1): the wipe's line is a crisp light line (no glow beside it); the halo's ?marker=halo keeps the old
+    c += ${MARKER_MODE === 'halo' ? 'WARM * (smoothstep(1.6, 0.0, dx) * 0.85 + smoothstep(7.0, 0.0, dx) * 0.16)' : 'vec3(0.992, 0.984, 0.965) * smoothstep(1.25, 0.25, dx) * 0.8'} * span * uLine.w;
   }
   float keep = 0.0;
 #ifdef FOCUS

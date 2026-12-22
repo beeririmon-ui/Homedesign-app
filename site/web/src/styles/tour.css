@@ -1062,15 +1062,16 @@ section.stage.tour {
   margin: -5px 0 0 -5px;
   border-radius: 50%;
   background: rgba(244, 241, 236, 0.95);
-  box-shadow:
-    0 0 0 1px rgba(58, 58, 58, 0.5),
-    0 0 0 5px rgba(244, 241, 236, 0.3);
+  /* MOCK44 (FB-R1, the owner: no halo): a crisp 1 px ink hairline round the dot, no soft ring */
+  box-shadow: 0 0 0 1px rgba(28, 24, 20, 0.62);
+  outline: 1px solid transparent;
+  outline-offset: 3px;
 }
 .tour-spot:focus-visible .mark,
 .tour-spot:hover .mark {
-  box-shadow:
-    0 0 0 1px rgba(58, 58, 58, 0.7),
-    0 0 0 6px rgba(184, 149, 90, 0.55);
+  /* MOCK44: a hairline ring 3 px out, brass, drawn sharp (an outline, never a blurred or spread shadow) */
+  box-shadow: 0 0 0 1px rgba(28, 24, 20, 0.8);
+  outline-color: rgba(184, 149, 90, 0.95);
 }
 .tour-spot .tag {
   position: absolute;
@@ -1109,7 +1110,7 @@ section.stage.tour {
 }
 @media (max-width: 700px), (max-height: 500px) {
   /* the phone, upright or on its side: no labels in the reveal, only the marks (the designer); the strip and the wheel
-     name the product. The mark is a dot of 8 with a halo of 4. It stays still (studio rule ו.4: no pulsing dot). */
+     name the product. The mark is a dot of 8 with a 1 px hairline (MOCK44: no halo). It stays still (studio rule ו.4: no pulsing dot). */
   .tour-spot[data-label] .tag {
     opacity: 0;
   }
@@ -1120,9 +1121,7 @@ section.stage.tour {
     width: 8px;
     height: 8px;
     margin: -4px 0 0 -4px;
-    box-shadow:
-      0 0 0 1px rgba(58, 58, 58, 0.5),
-      0 0 0 4px rgba(244, 241, 236, 0.34);
+    box-shadow: 0 0 0 1px rgba(28, 24, 20, 0.62);
   }
 }
 /* while the camera travels or a finger moves the picture, the marks are out; they come back where the camera lands */

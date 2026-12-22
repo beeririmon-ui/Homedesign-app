@@ -424,6 +424,14 @@ if (process.argv[1] && /make-zoom-plates\.ts$/.test(process.argv[1])) {
     const f = join(GENERATED, n);
     const d = JSON.parse(readFileSync(f, 'utf8')) as Frame;
     if (!d.slots?.length) continue;
+    // MOCK44: a frame of a style's media pool has no zoom plate (a 2720 file a frame: the Artifact's file limit); its zoom
+    // reads its 1920 pool pages
+    if ((d as { pool?: string }).pool) {
+      delete d.zoom_plate;
+      writeFileSync(f, JSON.stringify(d));
+      plates.set(d.room, null);
+      continue;
+    }
     const t0 = Date.now();
     const { plate, report } = await plateOf(name, d);
     plates.set(d.room, plate);

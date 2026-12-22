@@ -25,7 +25,7 @@ const repaired = new Map(approval3b.map((f) => [key(f), f]));
 const approved = approval3.map((f) => repaired.get(key(f)) ?? f);
 type Plate = { style: string; room: string; frame: string; file: string; sha256: string; source: string; source_commit: string };
 const index = read<{ frames: Plate[] }>('../../../assets/renders/fb128-rooms-2026-12-19/index.json');
-const cfg = read<{ keep: string[]; rooms: Record<string, { group: string; frames: Record<string, { key: string }> }> }>('../../tools/tour/empty-rooms.json');
+const cfg = read<{ keep: string[]; products?: string[]; rooms: Record<string, { group: string; frames: Record<string, { key: string }> }> }>('../../tools/tour/empty-rooms.json');
 type Empty = {
   styles: Record<string, { rooms: Record<string, string[]> }>;
   frames: Record<string, { style: string; slots: unknown[]; base: { sheet?: { src: string; width: number } } }>;
@@ -71,6 +71,16 @@ describe('MOCK42 (FB128): the styles’ empty rooms', () => {
         expect(room(id).empty_room, id).toBeUndefined();
         continue;
       }
+      // MOCK44 (FB-R1): a frame with its products now: its plate is its base, on the sheet that holds it
+      if (cfg.products?.includes(id)) {
+        const sh = sheets.get(id);
+        expect(sh, id).toBeDefined();
+        expect(room(id).slots.length, id).toBeGreaterThan(0);
+        expect(room(id).empty_room, id).toBeUndefined();
+        expect(room(id).base.sheet?.src, id).toBe(sh!.src);
+        expect(D.framesIn(a.style, D.groupOf(id as never))).toContain(id);
+        continue;
+      }
       live++;
       const r = room(id);
       expect(r, id).toBeDefined();
@@ -83,12 +93,12 @@ describe('MOCK42 (FB128): the styles’ empty rooms', () => {
       expect(r.base.sheet?.src).toBe(sh!.src);
       expect(existsSync(url(`../public/media/${sh!.src}.${sh!.width}.webp`)), sh!.src).toBe(true);
     }
-    expect(live + cfg.keep.length).toBe(62);
+    expect(live + cfg.keep.length + (cfg.products?.length ?? 0)).toBe(62);
     // nothing on the canvas that the owner did not approve
     expect(Object.keys(empty.frames).sort()).toEqual(
       approved
         .map((a) => `${cfg.rooms[a.room]!.frames[a.frame]!.key}--${a.style}`)
-        .filter((id) => !cfg.keep.includes(id))
+        .filter((id) => !cfg.keep.includes(id) && !cfg.products?.includes(id))
         .sort(),
     );
   });

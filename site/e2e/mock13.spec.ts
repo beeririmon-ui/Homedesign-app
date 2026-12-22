@@ -196,7 +196,12 @@ test.describe('MOCK13: smooth legs, the jump, the style menu, a close-up that al
     const live = read<{ styles: Live }>(join(SITE, '.generated/tour.styles.json')).styles;
     // MOCK42 (FB128): and the styles' empty rooms where a style has no tour file for the room (web/src/tour/data.ts)
     for (const [s, v] of Object.entries(read<{ styles: Live }>(join(SITE, '.generated/tour.empty.json')).styles))
-      for (const [g, ids] of Object.entries(v.rooms)) if (!(live[s] ??= { rooms: {} }).rooms[g]?.length) live[s]!.rooms[g] = ids;
+      for (const [g, ids] of Object.entries(v.rooms)) {
+        // MOCK44 (FB-R1): a room some of whose frames have products keeps its empty frames, in the empty rooms' order
+        const cur = (live[s] ??= { rooms: {} }).rooms[g] ?? [];
+        if (!cur.length) live[s]!.rooms[g] = ids;
+        else if (cur.some((id) => ids.includes(id))) live[s]!.rooms[g] = [...ids, ...cur.filter((id) => !ids.includes(id))];
+      }
     const groups = ['living-room', 'dining', 'bath', 'master', 'boy', 'girl', 'work'];
     const pickStyle = async (style: string) => {
       if (!(await page.locator('#tour-styles').isVisible())) await page.locator('#tour-style').click();

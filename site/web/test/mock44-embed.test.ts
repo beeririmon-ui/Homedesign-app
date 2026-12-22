@@ -1,0 +1,193 @@
+/**
+ * MOCK44 (2026-12-20, FB-R1, the owner: "קודם כל בואי נטמיע את כל המוצרים שכבר נעשו בחדרים הריקים שיש בסיור ... כולל כל
+ * העניין הזה של הסילואטים הלא ברורים שיש על כל מוצר במיקום שלו. יש מסביב כמו הילה כזאת, היא לא יפה").
+ *
+ *  1. the marker: the line on a product in its place is a hairline on the silhouette (the coverage's iso-line, one
+ *     device pixel by the screen's derivative), never the mask's widened edge lit warm (the halo); the marks' dots and
+ *     the hover outline carry no blurred or spread ring;
+ *  2. every frame that got its products (tools/tour/<frame>.<style>.json with a `pool`) is a full product room: its
+ *     layers on its pool's pages, a mark (hotspot) on every product, its wheels, its count line, its base on the empty
+ *     rooms' sheet, and its room keeps its empty frames beside it;
+ *  3. the products per frame are its tour file's slots, every one priced or held by name;
+ *  4. the share build stays under the Artifact's 500 files (when it was built here).
+ */
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { beforeAll, describe, expect, it } from 'vitest';
+
+const url = (rel: string) => new URL(rel, import.meta.url);
+const read = <T>(rel: string): T => JSON.parse(readFileSync(url(rel), 'utf8')) as T;
+
+type Data = typeof import('../src/tour/data');
+type RoomId = import('../src/tour/data').RoomId;
+let D: Data;
+let G: typeof import('../src/tour/gl');
+beforeAll(async () => {
+  Object.assign(globalThis, { __ARTIFACT__: false, __MEDIA_BASE__: '/media/', __HD_PUBLIC__: false });
+  D = await import('../src/tour/data');
+  G = await import('../src/tour/gl');
+});
+
+describe('MOCK44 (FB-R1): a clean marker, no halo round a product', () => {
+  it('the default marker is the hairline, and the share build has no other', () => {
+    expect(G.MARKER_MODE).toBe('hairline');
+    const src = readFileSync(url('../src/tour/gl.ts'), 'utf8');
+    expect(src).toMatch(/__SHARE__\) return 'hairline'/);
+  });
+  it('the hairline is the silhouette’s iso-line, a device pixel wide: no blur, no glow, no spread', () => {
+    const h = G.MARKER_GLSL('hairline');
+    // its width is the screen's own derivative of the coverage (one pixel at any zoom) ...
+    expect(h).toMatch(/fwidth\(m\.r\)/);
+    expect(h).toMatch(/abs\(m\.r - 0\.5\)/);
+    // ... and it reads nothing that spreads: not the mask's edge channel (widened over its neighbours), no mip level,
+    // no neighbour taps, no warm light added
+    expect(h).not.toMatch(/m\.b/);
+    expect(h).not.toMatch(/textureLod|texture\(|texelFetch/);
+    expect(h).not.toMatch(/WARM/);
+    expect(h).not.toMatch(/\+=/);
+    // the off mode draws nothing on the product; the old halo is kept only for the comparison (?marker=halo)
+    expect(G.MARKER_GLSL('none')).toBe('');
+    expect(G.MARKER_GLSL('halo')).toMatch(/m\.b \* 2\.2/);
+  });
+  it('the marks and the hover outline: a 1 px line, no blurred or spread ring', () => {
+    const tour = readFileSync(url('../src/styles/tour.css'), 'utf8');
+    const blocks = [...tour.matchAll(/([^{}]*\.tour-spot[^{}]*\.mark[^{}]*)\{([^}]*)\}/g)].map((m) => m[2]!);
+    expect(blocks.length).toBeGreaterThan(2);
+    for (const b of blocks) {
+      const sh = /box-shadow:([^;]*);/.exec(b)?.[1] ?? '';
+      // every shadow of a mark is a 0-blur ring of 1 px at most (x y blur spread)
+      for (const part of sh.split(/,(?![^(]*\))/).filter((x) => x.trim()))
+        expect(part.trim(), `.tour-spot .mark box-shadow ${part}`).toMatch(/^0 0 0 (0|1px) /);
+      expect(b).not.toMatch(/filter:\s*(?!none)/);
+    }
+    const room = readFileSync(url('../src/styles/room.css'), 'utf8');
+    const path = /\.outlines path \{([^}]*)\}/.exec(room)![1]!;
+    expect(path).toMatch(/filter: none;/);
+    expect(path).toMatch(/fill: none;/);
+    expect(path).toMatch(/stroke-width: 1px;/);
+    expect(path).not.toMatch(/drop-shadow/);
+    // the idle glint is an outline ring that opens, never a filled spread
+    const page = readFileSync(url('../src/tour/TourPage.tsx'), 'utf8');
+    const glint = /function glint\(\)[\s\S]*?\n {2}\}/.exec(page)![0];
+    expect(glint).not.toMatch(/boxShadow/);
+    expect(glint).toMatch(/outlineOffset/);
+  });
+});
+
+type Cfg = { room: string; group: string; style: string; pool?: string; wheels: string[]; slots: Record<string, { card: string | null; sale?: string }> };
+/** the cards the shop holds back as drafts (data/products: DS API colours and visual weight unfilled) */
+const DRAFT = ['curtains-aliexpress-cotton-linen-curtain-look-902882', 'desk-lamp-aliexpress-solid-wood-table-lamp-045552'];
+const cfgs = readdirSync(url('../../tools/tour/'))
+  .filter((n) => /^[a-z0-9-]+\.[a-z0-9-]+\.json$/.test(n))
+  .map((n) => ({ n, c: read<Cfg>(`../../tools/tour/${n}`) }))
+  .filter((x) => !!x.c.pool);
+
+describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => {
+  it('the eleven frames of FB128 / FB130 have their tour files, in their style’s pool', () => {
+    expect(cfgs.map((x) => `${x.c.room}--${x.c.style}`).sort()).toEqual(
+      [
+        'bath--nordic',
+        'bath-b1--nordic',
+        'boy--nordic',
+        'entry-c0--nordic',
+        'entry-h0--nordic',
+        'girl--nordic',
+        'master--modern-country',
+        'master--nordic',
+        'master-mb1--modern-country',
+        'master-mb1--nordic',
+        'work--nordic',
+      ].sort(),
+    );
+    // one pool for the eleven (the Artifact's file limit: the pages of two styles share their space)
+    for (const { c } of cfgs) expect(c.pool).toBe('m44');
+  });
+  for (const { n, c } of cfgs)
+    it(`${n}: its layers, a mark on every product, its wheels and its count`, () => {
+      const id = `${c.room}--${c.style}` as RoomId;
+      const r = D.ROOMS[id];
+      expect(r, id).toBeDefined();
+      expect(r.empty_room, id).toBeUndefined();
+      expect(D.isEmptyRoom(id)).toBe(false);
+      // the products are the tour file's slots, each one drawn from the pool's pages with its mark
+      expect(r.slots.map((s) => s.id).sort()).toEqual(Object.keys(c.slots).sort());
+      const pages = r.atlas!['1920']!;
+      for (const p of [...pages.product, ...pages.shadow]) {
+        expect(p.src.startsWith(`tour/pool/${c.pool}/`), p.src).toBe(true);
+        expect(existsSync(url(`../public/media/${p.src}.1920.webp`)), p.src).toBe(true);
+      }
+      for (const s of r.slots) {
+        const a = s.atlas?.['1920'] ?? s.atlas_opts?.['1920']?.[0];
+        expect(a, `${id} ${s.id}: no place on the pool's pages`).toBeDefined();
+        expect(a!.product[0]).toBeLessThanOrEqual(pages.product.length);
+        expect(a!.shadow[0]).toBeLessThanOrEqual(pages.shadow.length);
+        expect(s.anchors.length, `${id} ${s.id}: no mark`).toBeGreaterThan(0);
+        for (const [u, v] of s.anchors) {
+          expect(u).toBeGreaterThan(0);
+          expect(u).toBeLessThan(1);
+          expect(v).toBeGreaterThan(0);
+          expect(v).toBeLessThan(1);
+        }
+        // priced, or held by name (the safety rule, "בקרוב"), or one of the two draft cards the shop cannot price yet
+        // (DS API colours unfilled: the sourcing agent's), which the tour shows under its slot's name, without a price
+        for (const o of s.options)
+          if (!s.sale && !o.price_agorot) expect(DRAFT, `${id} ${s.id} ${o.position}: ${o.card_id} has no price`).toContain(o.card_id);
+      }
+      // every option is sold as its own card (the wheel's sets name theirs: `variant_cards`), never the slot's default
+      for (const sl of r.slots)
+        if (sl.options.length > 1) expect(new Set(sl.options.map((o) => o.card_id)).size, `${id} ${sl.id}: options share a card`).toBe(sl.options.length);
+      // the wheels: the manifest's, each of two options at least, every option on the pool's pages
+      expect(r.wheels).toEqual(c.wheels);
+      for (const w of c.wheels) {
+        const s = r.slots.find((x) => x.id === w)!;
+        expect(s.options.length, `${id} ${w}`).toBeGreaterThanOrEqual(2);
+        expect(s.atlas_opts?.['1920']?.length, `${id} ${w}`).toBe(s.options.length);
+      }
+      // the count line: the room counts its products
+      expect(D.forSale(r), id).toBe(Object.keys(c.slots).length);
+      expect(D.roomCount(D.groupOf(id), c.style).total, id).toBeGreaterThan(0);
+      // the base is the approved plate's place on the empty rooms' sheet: no second copy
+      expect(r.base.sheet?.src).toMatch(/^tour\/empty\//);
+      expect(D.baseOf('warm-modern', 'webp', 1920, r).crop).toEqual(r.base.sheet!.rect);
+      expect(D.emptyOf(1920, r)?.crop).toEqual(r.base.sheet!.rect);
+      // one width: a phone reads the pool's 1920 pages too (the file limit)
+      expect(r.widths).toEqual({ lo: 1920, hi: 1920 });
+      // the room keeps its empty frames beside it, in the approved order
+      expect(D.framesIn(c.style, D.groupOf(id))).toContain(id);
+    });
+  it('the nordic entrance keeps its door and its corridor beside the frame with products', () => {
+    const f = D.framesIn('nordic', 'entry');
+    expect(f).toEqual(['entry--nordic', 'entry-h0--nordic', 'entry-c0--nordic']);
+    expect(D.isEmptyRoom('entry--nordic' as RoomId)).toBe(true);
+    expect(D.isEmptyRoom('entry-h0--nordic' as RoomId)).toBe(false);
+    expect(D.isEmptyRoom('entry-c0--nordic' as RoomId)).toBe(false);
+  });
+  it('products per frame (the owner’s count)', () => {
+    const counts = Object.fromEntries(cfgs.map(({ c }) => [`${c.room}--${c.style}`, D.ROOMS[`${c.room}--${c.style}` as RoomId].slots.length]));
+    expect(counts).toEqual({
+      'bath--nordic': 5,
+      'bath-b1--nordic': 5,
+      'boy--nordic': 8,
+      'entry-c0--nordic': 1,
+      'entry-h0--nordic': 4,
+      'girl--nordic': 8,
+      'master--modern-country': 7,
+      'master--nordic': 11,
+      'master-mb1--modern-country': 8,
+      'master-mb1--nordic': 11,
+      'work--nordic': 6,
+    });
+  });
+});
+
+describe('MOCK44: the share build fits the Artifact', () => {
+  const dist = url('../../dist-share/');
+  const count = (dir: string): number =>
+    readdirSync(dir).reduce((n, f) => {
+      const p = join(dir, f);
+      return n + (statSync(p).isDirectory() ? count(p) : 1);
+    }, 0);
+  it.skipIf(!existsSync(dist))('under 500 files', () => {
+    expect(count(dist.pathname)).toBeLessThan(500);
+  });
+});

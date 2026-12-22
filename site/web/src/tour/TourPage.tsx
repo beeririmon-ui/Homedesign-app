@@ -1484,8 +1484,8 @@ export function TourPage() {
     setTimeout(() => setCopied(''), 4000);
   }
   /**
-   * MOCK10 (FB26): on idle, a soft glint runs once across the marks, the far wall first (a halo that opens and fades on
-   * each, 90 ms apart): the room says what is for sale without a dot that pulses (studio rule ו.4). Opacity and
+   * MOCK10 (FB26): on idle, a soft glint runs once across the marks, the far wall first (MOCK44: a hairline ring that
+   * opens and fades on each, 90 ms apart): the room says what is for sale without a dot that pulses (studio rule ו.4). Opacity and
    * transform only; none under reduced motion.
    */
   function glint() {
@@ -1496,9 +1496,10 @@ export function TourPage() {
         const el = spots.current.get(s.id)?.querySelector<HTMLElement>('.mark');
         el?.animate(
           [
-            { transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(255, 250, 240, 0.55)' },
-            { transform: 'scale(1.35)', boxShadow: '0 0 0 9px rgba(255, 250, 240, 0)', offset: 0.6 },
-            { transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(255, 250, 240, 0)' },
+            // MOCK44 (FB-R1): a crisp 1 px ring that opens and fades (an outline), never a filled or blurred halo
+            { transform: 'scale(1)', outlineOffset: '1px', outlineColor: 'rgba(255, 250, 240, 0.9)' },
+            { transform: 'scale(1.2)', outlineOffset: '9px', outlineColor: 'rgba(255, 250, 240, 0)', offset: 0.6 },
+            { transform: 'scale(1)', outlineOffset: '3px', outlineColor: 'rgba(255, 250, 240, 0)' },
           ],
           { duration: 1100 * timeScale(), delay: i * 90 * timeScale(), easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
         );

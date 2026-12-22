@@ -63,7 +63,7 @@
    the product itself (the deepest point of its silhouette, set in JS); never a ring around a box. The marks show
    (.stage[data-marks='on'], set in JS) while the pointer moves or a finger touches the stage and fade ~3 s after the
    last movement, stay while keyboard focus is inside the stage, and blink once on the first visit. Hover, touch or
-   focus draws the product's own outline with a soft glow (.outlines below). The button is a 46 px target around the
+   focus draws the product's own outline as a crisp hairline (.outlines below; MOCK44: no glow). The button is a 46 px target around the
    mark and is always in the DOM: only the mark's opacity changes. */
 .hotspot {
   position: absolute;
@@ -109,7 +109,7 @@
 .hotspot[data-hover='true'] .mark {
   opacity: 1;
 }
-/* §6.4 and §7.3: the product under the pointer, finger or focus is shown by its own outline and halo (.outlines),
+/* §6.4 and §7.3: the product under the pointer, finger or focus is shown by its own outline (.outlines, MOCK44: a hairline),
    never by growing its dot */
 @media (hover: hover) {
   .hotspot:hover .mark {
@@ -150,7 +150,7 @@
 }
 
 /* The product's own outline (from its layer's alpha), drawn only for the product under the pointer, finger or focus:
-   a fine light line, a faint lift of the product, and a soft warm halo outside it. */
+   MOCK44 (FB-R1): one fine light line on the silhouette, nothing outside it. */
 .outlines {
   position: absolute;
   left: 0;
@@ -165,13 +165,14 @@
   opacity: 0;
 }
 .outlines path {
-  fill: rgba(255, 250, 240, 0.08);
+  /* MOCK44 (FB-R1, 2026-12-20, the owner: "יש מסביב כמו הילה כזאת, היא לא יפה"): a crisp hairline exactly on the
+     silhouette, one pixel, no fill, no glow and no blur (replaces the warm halo of §6.4 / §7.3) */
+  fill: none;
   stroke: rgba(255, 252, 246, 0.95);
-  stroke-width: 1.5px;
+  stroke-width: 1px;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  /* a dark hairline under the light line keeps the outline readable on the white wall */
-  filter: drop-shadow(0 0 1px rgba(28, 24, 20, 0.6)) drop-shadow(0 0 3px rgba(255, 246, 230, 0.95)) drop-shadow(0 0 12px rgba(255, 238, 210, 0.6));
+  filter: none;
   opacity: 0;
   transition: opacity var(--d-ui-out) var(--e-standard);
 }

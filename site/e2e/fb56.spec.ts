@@ -23,7 +23,12 @@ type Live = Record<string, { rooms: Record<string, string[]> }>;
 const live = (JSON.parse(readFileSync(join(SITE, '.generated/tour.styles.json'), 'utf8')) as { styles: Live }).styles;
 // MOCK42 (FB128): and the styles' empty rooms (.generated/tour.empty.json) where a style has no tour file for the room
 for (const [s, v] of Object.entries((JSON.parse(readFileSync(join(SITE, '.generated/tour.empty.json'), 'utf8')) as { styles: Live }).styles))
-  for (const [g, ids] of Object.entries(v.rooms)) if (!(live[s] ??= { rooms: {} }).rooms[g]?.length) live[s]!.rooms[g] = ids;
+  for (const [g, ids] of Object.entries(v.rooms)) {
+    // MOCK44 (FB-R1): a room some of whose frames have products keeps its empty frames, in the empty rooms' order
+    const cur = (live[s] ??= { rooms: {} }).rooms[g] ?? [];
+    if (!cur.length) live[s]!.rooms[g] = ids;
+    else if (cur.some((id) => ids.includes(id))) live[s]!.rooms[g] = [...ids, ...cur.filter((id) => !ids.includes(id))];
+  }
 
 const ready = (page: Page) => page.waitForFunction(() => window.__hdTour?.ready === true, undefined, { timeout: 90_000 });
 const atRest = (page: Page) =>

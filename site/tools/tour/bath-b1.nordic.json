@@ -1,0 +1,77 @@
+{
+  "room": "bath-b1",
+  "group": "bath",
+  "frame_he": "המקלחת",
+  "style": "nordic",
+  "name_he": "חדר רחצה",
+  "layers": "assets/renders/bath/nordic/fb130-2026-12-20",
+  "manifest": "manifest-wheels-fb130-B1.json",
+  "canvas": [
+    2720,
+    1530
+  ],
+  "source_commit": "4f1738c37dcf011ec9721849b93b72ad711c7e42",
+  "note": "MOCK44 (2026-12-20, FB-R1: \"נטמיע את כל המוצרים שכבר נעשו בחדרים הריקים\"): nordic B1, the approved empty frame of approval 3 (FB127, FB128) with the QA-passed layers of manifest-wheels-fb130-B1.json (QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)). Every default row and every wheel set of that manifest has a PASS as its latest verdict in its QA file (checked when this file was written); a wheel is the manifest's, half wheels included. The plate is the approved 1920 frame, read at the canvas's size as the render tools cut on it (`plate_upscale`); the folder keeps no composed default frame, so the frame is the manifest's own stack (`gate` self). The camera is the house plan's (tools/tour/empty-rooms.json `cameras`: FB119, the cameras did not move); a slot's depth is an estimate from its silhouette's foot on that camera, for the reveal's order and the close-up. HD_PUBLIC=0 (rule 7). Its media pool with the style's other MOCK44 frames (tools/make-style-pools.ts: the Artifact's file limit).",
+  "truth": "../../../fb119-rooms-2026-12-18/bath-gemini/plate-nordic-bath-B1-t0.jpg",
+  "plate": "../../../fb119-rooms-2026-12-18/bath-gemini/plate-nordic-bath-B1-t0.jpg",
+  "plate_upscale": true,
+  "empty_plate": "../../../fb119-rooms-2026-12-18/bath-gemini/plate-nordic-bath-B1-t0.jpg",
+  "gate": {
+    "kind": "self"
+  },
+  "plan": "docs/house-plan.json",
+  "camera": "B1",
+  "camera_from_manifest": true,
+  "camera_def": {
+    "loc": [
+      3.8,
+      13.2,
+      1.15
+    ],
+    "yaw": -22,
+    "lens": 24,
+    "u0": 0.52,
+    "v0": 0.46
+  },
+  "plan_depth": false,
+  "room_plan": "bath",
+  "styles": false,
+  "slots_file": "data/slots/bath.json",
+  "names": "slot-when-provisional",
+  "sample": "shower-curtain",
+  "wheels": [
+    "shower-curtain"
+  ],
+  "variant_cards": {
+    "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+    "shower-curtain-aliexpress-cotton-linen-look-panel-200x250": "shower-curtain-aliexpress-cotton-linen-look-panel-200x250"
+  },
+  "pool": "m44",
+  "slots": {
+    "shower-curtain": {
+      "card": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+      "kind": "hang",
+      "depth_m": 3.83
+    },
+    "reed-diffuser": {
+      "card": "reed-diffuser-cj-travertine-look-bamboo-lid-milktea",
+      "kind": "surface",
+      "depth_m": 2.87
+    },
+    "toilet-paper-stand": {
+      "card": "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with",
+      "kind": "floor",
+      "depth_m": 3.01
+    },
+    "toilet-brush": {
+      "card": "toilet-brush-aliexpress-matte-black-steel-cylinder-245996",
+      "kind": "floor",
+      "depth_m": 3.16
+    },
+    "bath-mat": {
+      "card": "bath-mat-aliexpress-waffle-bath-mat-248198",
+      "kind": "floor",
+      "depth_m": 2.53
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "room": "master-mb1",
+  "group": "master",
+  "frame_he": "מרגלי המיטה",
+  "style": "modern-country",
+  "name_he": "חדר שינה",
+  "layers": "assets/renders/master/modern-country/fb130-2026-12-20",
+  "manifest": "manifest-wheels-fb130-r4-MB1.json",
+  "canvas": [
+    2720,
+    1530
+  ],
+  "source_commit": "4f1738c37dcf011ec9721849b93b72ad711c7e42",
+  "note": "MOCK44 (2026-12-20, FB-R1: \"נטמיע את כל המוצרים שכבר נעשו בחדרים הריקים\"): modern-country MB1, the approved empty frame of approval 3 (FB127, FB128) with the QA-passed layers of manifest-wheels-fb130-r4-MB1.json (QA-passed (status/qa/halo-sweep-2026-12-20-qa.json round2, FB-R1 part-B $0 fix of the previous file); HD_PUBLIC=0 only (rule 7)). Every default row and every wheel set of that manifest has a PASS as its latest verdict in its QA file (checked when this file was written); a wheel is the manifest's, half wheels included. The plate is the approved 1920 frame, read at the canvas's size as the render tools cut on it (`plate_upscale`); the folder keeps no composed default frame, so the frame is the manifest's own stack (`gate` self). The camera is the house plan's (tools/tour/empty-rooms.json `cameras`: FB119, the cameras did not move); a slot's depth is an estimate from its silhouette's foot on that camera, for the reveal's order and the close-up. HD_PUBLIC=0 (rule 7). Its media pool with the style's other MOCK44 frames (tools/make-style-pools.ts: the Artifact's file limit).",
+  "truth": "../mbmc-2026-12-09/plate-MB1MC.png",
+  "plate": "../mbmc-2026-12-09/plate-MB1MC.png",
+  "empty_plate": "../mbmc-2026-12-09/plate-MB1MC.png",
+  "gate": {
+    "kind": "self"
+  },
+  "plan": "docs/house-plan.json",
+  "camera": "MB1",
+  "camera_from_manifest": true,
+  "camera_def": {
+    "loc": [
+      1.6,
+      21.2,
+      1.05
+    ],
+    "yaw": 33.7,
+    "lens": 24,
+    "u0": 0.5,
+    "v0": 0.418
+  },
+  "plan_depth": false,
+  "room_plan": "master",
+  "styles": false,
+  "slots_file": "data/slots/master.json",
+  "names": "slot-when-provisional",
+  "sample": "sill-vase",
+  "wheels": [
+    "sill-vase",
+    "trinket-dish",
+    "pillowcases",
+    "bedding"
+  ],
+  "variant_cards": {
+    "vase-cj-whitewashed-terracotta-amphora-28": "vase-cj-whitewashed-terracotta-amphora-28",
+    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+    "pillowcases-cj-washed-linen-double-ruffle-48x74": "pillowcases-cj-washed-linen-double-ruffle-48x74",
+    "bedding-cj-cotton-linen-gauze-cover-natural-220x240": "bedding-cj-cotton-linen-gauze-cover-natural-220x240"
+  },
+  "pool": "m44",
+  "slots": {
+    "bedding": {
+      "card": "bedding-cj-washed-linen-natural-set",
+      "kind": "surface",
+      "depth_m": 1.58
+    },
+    "pillowcases": {
+      "card": "pillowcases-cj-linen-pair-coconut-button",
+      "kind": "surface",
+      "depth_m": 2.9
+    },
+    "throw": {
+      "card": "throw-cj-cotton-waffle-ruffle-khaki-150x200",
+      "kind": "surface",
+      "depth_m": 1.23
+    },
+    "bench-throw": {
+      "card": "bench-throw-cj-waffle-blanket-200x230-beige",
+      "kind": "surface",
+      "depth_m": 1.46
+    },
+    "nightstand-tray": {
+      "card": "desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge",
+      "kind": "surface",
+      "depth_m": 4.37
+    },
+    "trinket-dish": {
+      "card": "trinket-dish-cj-cream-petal-dish-9",
+      "kind": "surface",
+      "depth_m": 4.64
+    },
+    "shelf-vase-right": {
+      "card": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+      "kind": "surface",
+      "depth_m": 5.01
+    },
+    "sill-vase": {
+      "card": "sill-vase-cj-cream-fluted-column-25",
+      "kind": "surface",
+      "depth_m": 2.26
+    }
+  }
+}

@@ -40,8 +40,10 @@ describe('MOCK27 (FB79): every frame with small products has zoom areas, and eve
     });
   for (const [name, d] of frames)
     it(`${name}: FB85, ${MIN_AREAS} zoom areas at least, every product's mark in one's view, short Hebrew names`, () => {
+      // MOCK44: a frame of fewer products than that (the Nordic corridor's one lantern, FB130) has an area a product
+      const zoomable = d.slots.filter((s) => !s.fixed && s.closeup !== false).length;
       expect(zoomAreas(d).length, `${name} has ${zoomAreas(d).length} zoom areas (FB85: about four; run tools/make-zoom-areas.ts)`).toBeGreaterThanOrEqual(
-        MIN_AREAS,
+        Math.min(MIN_AREAS, zoomable),
       );
       expect(uncovered(d), `${name}: products whose mark no zoom area shows (FB85)`).toEqual([]);
       for (const a of zoomAreas(d)) {

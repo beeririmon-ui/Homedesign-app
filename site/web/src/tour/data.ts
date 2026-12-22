@@ -48,6 +48,9 @@ export type TourCard = {
 };
 /** MOCK4: a layer packed in an atlas page: [page (from 1), x, y, w, h] in the page's pixels */
 export type AtlasRef = [number, number, number, number, number];
+/** a product and its shadow on the atlas pages; MOCK44: a pooled frame's pieces are trimmed to what they draw, each
+ *  then drawn into its own rectangle (canvas UV), not the slot's (`pr` the product's, `sr` the shadow's) */
+export type PlacedRef = { product: AtlasRef; shadow: AtlasRef; pr?: Box; sr?: Box };
 export type AtlasPage = { src: string; w: number; h: number; /** MOCK20 (PR1): the internal build's own page */ internal?: true };
 /** a light of a slot's lamp (drawn with it); MOCK5: `slot` null — a lamp outside the frame, its light always on (D2) */
 export type TourLight = {
@@ -142,9 +145,9 @@ export type TourSlot = {
   /** MOCK4: the option whose shadow file an option uses (options that share one to the byte share the file) */
   shadows?: number[];
   /** MOCK4: the product and its shadow in the room's atlas pages, per composition width (absent: files of its own) */
-  atlas?: Record<string, { product: AtlasRef; shadow: AtlasRef }>;
+  atlas?: Record<string, PlacedRef>;
   /** MOCK5: the sample slot's options, each one's product and shadow on the room's sample pages, per width */
-  atlas_opts?: Record<string, { product: AtlasRef; shadow: AtlasRef }[]>;
+  atlas_opts?: Record<string, PlacedRef[]>;
   /** MOCK5: the key the owner's count counts the product by in its room (its card's original listing), and its area
    *  in this frame (a product is counted once in its room, in the frame where it is biggest) */
   count_key?: string | null;
@@ -320,9 +323,15 @@ const SR: StyleRooms = (() => {
   for (const [s, v] of Object.entries(ER.styles))
     for (const [g, ids] of Object.entries(v.rooms)) {
       const rooms = (styles[s] ??= { rooms: {} }).rooms;
-      if (!rooms[g]?.length) rooms[g] = ids;
+      // MOCK44 (FB-R1): a room some of whose frames have their products now (a tour file each) keeps every frame, in
+      // the empty rooms' order: a frame with products in its place, the empty ones beside it
+      const live = rooms[g] ?? [];
+      if (!live.length) rooms[g] = ids;
+      else if (live.some((id) => ids.includes(id))) rooms[g] = [...ids, ...live.filter((id) => !ids.includes(id))];
     }
-  return { tour: raw.tour, styles, frames: { ...ER.frames, ...raw.frames } };
+  const frames = { ...ER.frames, ...raw.frames };
+  for (const v of Object.values(styles)) for (const g of Object.keys(v.rooms)) v.rooms[g] = v.rooms[g]!.filter((id) => id in frames);
+  return { tour: raw.tour, styles, frames };
 })();
 export const STYLE_ROOM_IDS = Object.keys(SR.frames) as RoomId[];
 export const ROOM_IDS: readonly RoomId[] = [...WM_ROOM_IDS, ...STYLE_ROOM_IDS];
@@ -574,6 +583,9 @@ export function baseOf(house: HouseId, ext: 'avif' | 'webp', width: number, r: T
 /** MOCK20: the empty room's base (the unlit plate) at the composition's width, or null (a room without one) */
 export function emptyOf(width: number, r: TourData = tour): Draw | null {
   if (!r.empty) return null;
+  // MOCK44: a frame of a style's media pool whose empty room is its base, a place on a sheet of frames
+  if (r.base.sheet && r.empty.src === r.base.src)
+    return { key: `${r.room}:empty`, url: mediaUrl(r.base.sheet.src, r.base.sheet.width, 'webp'), rect: [0, 1, 0, 1], shadow: false, crop: r.base.sheet.rect };
   return { key: `${r.room}:empty`, url: mediaUrl(r.empty.src, width, 'webp'), rect: [0, 1, 0, 1], shadow: false };
 }
 

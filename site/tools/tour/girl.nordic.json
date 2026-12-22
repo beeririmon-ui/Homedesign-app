@@ -1,0 +1,100 @@
+{
+  "room": "girl",
+  "group": "girl",
+  "frame_he": null,
+  "style": "nordic",
+  "name_he": "חדר הילדה",
+  "layers": "assets/renders/girl/nordic/fb130-2026-12-20",
+  "manifest": "manifest-wheels-fb130-K-girl.json",
+  "canvas": [
+    2720,
+    1530
+  ],
+  "source_commit": "4f1738c37dcf011ec9721849b93b72ad711c7e42",
+  "note": "MOCK44 (2026-12-20, FB-R1: \"נטמיע את כל המוצרים שכבר נעשו בחדרים הריקים\"): nordic K-girl, the approved empty frame of approval 3 (FB127, FB128) with the QA-passed layers of manifest-wheels-fb130-K-girl.json (QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)). Every default row and every wheel set of that manifest has a PASS as its latest verdict in its QA file (checked when this file was written); a wheel is the manifest's, half wheels included. The plate is the approved 1920 frame, read at the canvas's size as the render tools cut on it (`plate_upscale`); the folder keeps no composed default frame, so the frame is the manifest's own stack (`gate` self). The camera is the house plan's (tools/tour/empty-rooms.json `cameras`: FB119, the cameras did not move); a slot's depth is an estimate from its silhouette's foot on that camera, for the reveal's order and the close-up. HD_PUBLIC=0 (rule 7). Its media pool with the style's other MOCK44 frames (tools/make-style-pools.ts: the Artifact's file limit).",
+  "truth": "../../../fb119-rooms-2026-12-18/prep-gemini/plate-nordic-girl-K-girl-fb124.jpg",
+  "plate": "../../../fb119-rooms-2026-12-18/prep-gemini/plate-nordic-girl-K-girl-fb124.jpg",
+  "plate_upscale": true,
+  "empty_plate": "../../../fb119-rooms-2026-12-18/prep-gemini/plate-nordic-girl-K-girl-fb124.jpg",
+  "gate": {
+    "kind": "self"
+  },
+  "plan": "docs/house-plan.json",
+  "camera": "K-girl",
+  "camera_from_manifest": true,
+  "camera_def": {
+    "loc": [
+      1.1,
+      16.63,
+      1
+    ],
+    "yaw": 33,
+    "lens": 24,
+    "u0": 0.52,
+    "v0": 0.44
+  },
+  "plan_depth": false,
+  "room_plan": "girl",
+  "styles": false,
+  "slots_file": "data/slots/kids.json",
+  "names": "slot-when-provisional",
+  "sample": "bedding",
+  "wheels": [
+    "bedding",
+    "roman-blind"
+  ],
+  "variant_cards": {
+    "bedding-cj-stripe-cotton-single-set-light-brown": "bedding-cj-stripe-cotton-single-set-light-brown",
+    "roman-blind-aliexpress-modern-beige-color-flat-868827": "roman-blind-aliexpress-modern-beige-color-flat-868827"
+  },
+  "pool": "m44",
+  "slots": {
+    "bedding": {
+      "card": "bedding-cj-muslin-cotton-duvet-dune",
+      "kind": "surface",
+      "depth_m": 1.2
+    },
+    "pillowcase": {
+      "card": "pillowcase-cj-washed-linen-double-ruffle-48x74",
+      "kind": "surface",
+      "depth_m": 2.44
+    },
+    "cushions": {
+      "card": "cushions-cj-dusty-pink-corduroy-patchwork-45",
+      "kind": "surface",
+      "depth_m": 2.94
+    },
+    "toys": {
+      "card": "soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285",
+      "kind": "surface",
+      "depth_m": 2.44,
+      "name_he": "ארנבת רכה",
+      "sale": "notify",
+      "sale_he": "ממתין לתקן EN 71",
+      "sale_why_he": "צעצוע נמכר רק אחרי דוח בדיקה לתקן הבטיחות לצעצועים (EN 71)."
+    },
+    "roman-blind": {
+      "card": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+      "kind": "wall",
+      "depth_m": 4.06,
+      "sale": "blocked",
+      "sale_he": "לא במכירה",
+      "sale_why_he": "הווילון מוצג בחדר בלבד: עוד אין אישור בכתב שהמנגנון שלו בלי חבל (תקן EN 13120)."
+    },
+    "bookshelf": {
+      "card": "bookshelf-cj-natural-wood-ledge-pair-42-x2",
+      "kind": "wall",
+      "depth_m": 4.06
+    },
+    "desk-organizer": {
+      "card": "pen-cup-cj-walnut-beech-square-pen-cup-8x11",
+      "kind": "surface",
+      "depth_m": 1.86
+    },
+    "toy-basket": {
+      "card": "toy-basket-cj-cotton-rope-white",
+      "kind": "floor",
+      "depth_m": 2.28
+    }
+  }
+}

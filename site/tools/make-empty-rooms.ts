@@ -18,6 +18,11 @@
  * that one; its plate is listed as held (`held`), not packed.
  * Phones read the 1920 sheets too (no 1280 copy: the file limit); a frame is drawn into the canvas whatever its size.
  * A second run with the same inputs writes no sheet again (.generated/empty-rooms.stamp.json).
+ *
+ * MOCK44 (2026-12-20, FB-R1): `products`, the frames that now have their products (a tour file each,
+ * tools/tour/<frame>.<style>.json, built by tools/make-tour-room.ts in a style's media pool): their plate stays on its
+ * sheet, as that frame's base (`bases` in .generated/tour.empty.json, read by tools/make-style-pools.ts), and the room
+ * keeps its frames' order; the frame itself is the tour file's, never an empty one.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -31,6 +36,7 @@ type Cfg = {
   sheet_max: number;
   styles: string[];
   keep: string[];
+  products?: string[];
   rooms: Record<string, { group: string; frames: Record<string, { key: string; camera: string; frame_he: string | null }> }>;
   cameras: Record<string, Cam | string>;
 };
@@ -95,11 +101,18 @@ for (const k of cfg.keep) {
   const [key, style] = k.split('--');
   if (!existsSync(sitePath(`tools/tour/${key}.${style}.json`))) throw new Error(`tools/tour/empty-rooms.json keeps ${k}: no tools/tour/${key}.${style}.json`);
 }
+const products = new Set(cfg.products ?? []);
+for (const k of products) {
+  if (!ids.has(k)) throw new Error(`tools/tour/empty-rooms.json: products names ${k}, which no plate is`);
+  if (cfg.keep.includes(k)) throw new Error(`tools/tour/empty-rooms.json: ${k} is both kept and in products`);
+  const [key, style] = k.split('--');
+  if (!existsSync(sitePath(`tools/tour/${key}.${style}.json`))) throw new Error(`tools/tour/empty-rooms.json: products names ${k}: no tools/tour/${key}.${style}.json`);
+}
 const live = rows.filter((r) => !cfg.keep.includes(r.id));
 const held = rows.filter((r) => cfg.keep.includes(r.id));
 // and no live empty frame is a frame a tour file already builds
 for (const r of live)
-  if (existsSync(sitePath(`tools/tour/${r.key}.${r.style}.json`)))
+  if (!products.has(r.id) && existsSync(sitePath(`tools/tour/${r.key}.${r.style}.json`)))
     throw new Error(`${r.id}: tools/tour/${r.key}.${r.style}.json builds it already (add it to "keep")`);
 
 // ---------- the sheets: each style's own first, the rest of every style together ----------
@@ -147,11 +160,17 @@ const styleName = (s: string): string => read<{ name_he: string }>(join(GENERATE
 const placeholder = async (r: Row): Promise<string> =>
   `data:image/webp;base64,${(await sharp(join(ASSETS, r.file)).resize(48, 27).webp({ quality: 50 }).toBuffer()).toString('base64')}`;
 const frames: Record<string, unknown> = {};
+/** MOCK44: a frame with its products: its base is its place on its sheet */
+const bases: Record<string, { src: string; width: number; rect: [number, number, number, number]; w: number; h: number; placeholder: string }> = {};
 const styles: Record<string, { rooms: Record<string, string[]> }> = {};
 for (const list of byStyle)
   for (const r of list) {
     const p = place.get(r.id)!;
     ((styles[r.style] ??= { rooms: {} }).rooms[r.group] ??= []).push(r.id);
+    if (products.has(r.id)) {
+      bases[r.id] = { src: p.sheet, width: W, rect: p.rect, w: p.w, h: p.h, placeholder: await placeholder(r) };
+      continue;
+    }
     frames[r.id] = {
       room: r.id,
       group: r.group,
@@ -193,6 +212,7 @@ writeFileSync(
     note: 'MOCK42 (FB128): the empty rooms of the styles beside the tour style (tools/make-empty-rooms.ts from tools/tour/empty-rooms.json and assets/renders/fb128-rooms-2026-12-19/index.json): their rooms (the house room -> its frames, the rest frame first), their frames (no slots, no zoom; a base on a sheet) and the sheets. Read by the page (web/src/tour/data.ts), which adds them to .generated/tour.styles.json; and by tools/finalize-artifact.ts (the sheets).',
     styles,
     frames,
+    bases,
     sheets: sheets.map((s) => ({ src: `tour/empty/${s.name}`, width: W, frames: s.rows.map((r) => r.id) })),
     held: held.map((r) => ({
       id: r.id,
@@ -202,7 +222,7 @@ writeFileSync(
   }),
 );
 console.log(
-  `empty rooms (FB128): ${live.length} frames live in ${sheets.length} sheets (${wrote} written), ${held.length} held (${held.map((r) => r.id).join(', ') || 'none'}); ` +
+  `empty rooms (FB128): ${live.length - products.size} frames live (and ${products.size} with products, MOCK44) in ${sheets.length} sheets (${wrote} written), ${held.length} held (${held.map((r) => r.id).join(', ') || 'none'}); ` +
     cfg.styles
       .map(
         (s) =>

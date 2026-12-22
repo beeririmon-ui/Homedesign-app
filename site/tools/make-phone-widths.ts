@@ -141,6 +141,9 @@ type Cached = { key: string; pages: { product: Page[]; shadow: Page[] }; map: Re
 export async function phoneFrame(d: Frame): Promise<boolean> {
   const lo = d.atlas?.[String(LO)];
   if (!lo || d.widths.lo !== LO) return false;
+  // MOCK44: a frame of a style's media pool (tools/make-style-pools.ts) reads its 1920 pool pages on a phone too (the
+  // Artifact's file limit: no 1280 copy), as the empty rooms' sheets are read
+  if ((d as { pool?: string }).pool) return false;
   // every piece the data points at, by its kind and its page
   const refs: Record<Kind, Ref[]> = { product: [], shadow: [] };
   for (const s of d.slots) {

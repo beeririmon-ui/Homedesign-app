@@ -36,6 +36,13 @@ describe('MOCK31 (FB86): every frame has a sharp zoom plate, and no area zooms p
 
   for (const [name, d] of frames) {
     it(`${name}: its plate, at the layers' width, of its own slots at their defaults, through the stack gate`, () => {
+      // MOCK44: a frame of a media pool (tools/make-style-pools.ts) has no plate of its own (the Artifact's file limit):
+      // its zoom reads its 1920 pool pages, and goes no deeper than they keep (the next test, at its own width)
+      if ((d as { pool?: string }).pool) {
+        expect(d.zoom_plate, 'a pooled frame has no zoom plate').toBeUndefined();
+        expect(d.widths).toEqual({ lo: 1920, hi: 1920 });
+        return;
+      }
       const z = d.zoom_plate;
       expect(z, 'a zoom plate').toBeTruthy();
       expect(z!.width).toBe(d.widths.hi);
@@ -61,12 +68,14 @@ describe('MOCK31 (FB86): every frame has a sharp zoom plate, and no area zooms p
       const restZ = 1 / Math.max(d.camera.frame[1] - d.camera.frame[0], d.camera.frame[3] - d.camera.frame[2]);
       for (const sc of SCREENS) {
         const { fw } = coverSize(sc.vp, d.aspect);
-        const cap = sharpCap(d.zoom_plate!.width, fw, restZ, sc.min);
+        // the source the zoom reads: its plate, else (MOCK44, a pooled frame) its own pages at their width
+        const src = d.zoom_plate?.width ?? d.widths.hi;
+        const cap = sharpCap(src, fw, restZ, sc.min);
         for (const a of zoomAreas(d)) {
           const v = viewOfArea(d, a, cap);
           if (!v.clear) continue;
           // what the area's view draws: source px a CSS px, at its camera
-          const ratio = d.zoom_plate!.width / (fw * v.z * restZ);
+          const ratio = src / (fw * v.z * restZ);
           // the rights rule may bring a view closer than the cap (a print beside it); the floor is the chip's least zoom
           const rights = v.z > Math.max(AREA_ZFLOOR, cap) + 1e-6;
           if (!rights && v.z > AREA_ZFLOOR + 1e-6) expect(ratio, `${sc.name} ${a.id}`).toBeGreaterThanOrEqual(sc.min - 1e-6);
