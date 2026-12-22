@@ -1,0 +1,291 @@
+{
+ "id": "fb-r1-publish-list",
+ "date": "2026-12-20",
+ "by": "render-agent",
+ "for": "the coordinator (site/ is the coordinator's / frontend-dev's)",
+ "rule": "HD_PUBLIC=0 only (rule 7): every manifest below is QA-passed for the review build; none is cleared for HD_PUBLIC=1 (that needs the full milestone QA, EFF1.2)",
+ "commits": {
+  "part A (publish)": "e97f04a3",
+  "part B ($0 fixes, unpublished)": "40090e67",
+  "part B QA round 2": "72945fb0",
+  "final publish (part B -b1 files + MC MB1 r4)": "the commit that carries this file (see git log)"
+ },
+ "frames": {
+  "nordic MB0": {
+   "manifest": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB0.json",
+   "sha256": "22a436e5d3060fbf9ff515992800868b2d8b5e3b294ce00c698fa7a92f89d730",
+   "rests_on": [
+    "status/qa/fb128-nordic-wheels-qa.json (rounds 1-11 publishable_now)",
+    "status/qa/halo-sweep-2026-12-20-qa.json (halo -h1, 9 files)",
+    "status/qa/halo-sweep-2026-12-20-qa.json round2 (FB-R1 part B, -b1 files): waffle r5 beige (default) + light-grey"
+   ],
+   "wheels": {
+    "curtains": [
+     "curtains-aliexpress-linen-blend-s-fold-180502",
+     "curtains-cj-japanese-linen-half-shade",
+     "curtains-aliexpress-cotton-linen-curtain-look-902882"
+    ],
+    "throw": [
+     "throw-cj-waffle-blanket-200x230-beige",
+     "throw-cj-cotton-linen-light-gray-200x230",
+     "throw-cj-waffle-blanket-200x230-light-grey"
+    ],
+    "bedding": [
+     "bedding-cj-washed-linen-natural-set",
+     "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+     "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280"
+    ],
+    "pillowcases": [
+     "pillowcases-cj-pure-linen-envelope-pair-48x74",
+     "pillowcases-cj-linen-pair-coconut-button"
+    ],
+    "nightstand-vase": [
+     "vase-cj-white-plum-hand-thrown",
+     "vase-cj-black-matte-stoneware-jar-30"
+    ],
+    "trinket-dish": [
+     "trinket-dish-cj-organic-ceramic-tray-black",
+     "trinket-dish-aliexpress-retro-raw-rim-dish-8-5"
+    ]
+   },
+   "site_wheel_manifest": "unchanged file name (updated in place; the throw rows point to the -b1 layers)"
+  },
+  "nordic MB1": {
+   "manifest": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB1.json",
+   "sha256": "fc911f6b72e5817fb7214d0fe0d93bde2a033e5e81318377288d0742260c02e4",
+   "rests_on": [
+    "status/qa/fb128-nordic-wheels-qa.json (rounds 1-11 publishable_now)",
+    "status/qa/halo-sweep-2026-12-20-qa.json (halo -h1, 6 files)",
+    "status/qa/halo-sweep-2026-12-20-qa.json round2 (FB-R1 part B, -b1 files): d-bedding (default) + v-bedding-3 gauze, layer and shadow"
+   ],
+   "wheels": {
+    "curtains": [
+     "curtains-aliexpress-linen-blend-s-fold-180502",
+     "curtains-cj-japanese-linen-half-shade",
+     "curtains-aliexpress-cotton-linen-curtain-look-902882"
+    ],
+    "pillowcases": [
+     "pillowcases-cj-pure-linen-envelope-pair-48x74",
+     "pillowcases-cj-linen-pair-coconut-button"
+    ],
+    "throw": [
+     "throw-cj-waffle-blanket-200x230-beige",
+     "throw-cj-cotton-linen-light-gray-200x230",
+     "throw-cj-waffle-blanket-200x230-light-grey"
+    ],
+    "bedding": [
+     "bedding-cj-washed-linen-natural-set",
+     "bedding-cj-cotton-linen-gauze-cover-natural-220x240"
+    ],
+    "trinket-dish": [
+     "trinket-dish-cj-organic-ceramic-tray-black",
+     "trinket-dish-aliexpress-retro-raw-rim-dish-8-5"
+    ]
+   },
+   "site_wheel_manifest": "unchanged file name (updated in place; the bedding rows point to the -b1 layers and shadows)"
+  },
+  "nordic H0": {
+   "manifest": "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-H0.json",
+   "sha256": "b20cea196c253e73735800df4fede49b954c8265012119d59f2ad733fa220e18",
+   "rests_on": [
+    "status/qa/fb128-nordic-wheels-qa.json round3 + round5 publishable_now"
+   ],
+   "wheels": {
+    "bench-throw": [
+     "bench-throw-cj-cotton-waffle-blanket-150x200",
+     "throw-cj-cotton-linen-light-gray-200x230"
+    ],
+    "wall-hooks": [
+     "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
+     "wall-hooks-cj-light-wood-rail-5-brass-pegs-58"
+    ]
+   },
+   "note": "no halo fix in this frame (file unchanged by FB-R1)",
+   "site_wheel_manifest": "unchanged"
+  },
+  "nordic B1": {
+   "manifest": "assets/renders/bath/nordic/fb130-2026-12-20/manifest-wheels-fb130-B1.json",
+   "sha256": "31db0533496e5a7c4540be8a7a4f0ffa46ecc042c80ebd555e88079b254969eb",
+   "rests_on": [
+    "status/qa/fb130-wheels-qa.json publishable_now + round3.publishable_now, round4.publishable_now",
+    "status/qa/halo-sweep-2026-12-20-qa.json (halo -h1, 2 files)"
+   ],
+   "wheels": {
+    "shower-curtain": [
+     "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+     "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+     "shower-curtain-aliexpress-cotton-linen-look-panel-200x250"
+    ]
+   },
+   "site_wheel_manifest": "unchanged file name (updated in place)"
+  },
+  "nordic B2": {
+   "manifest": "assets/renders/bath/nordic/fb130-2026-12-20/manifest-wheels-fb130-B2.json",
+   "sha256": "c2435cfc0244bb9cdcce2f75a635dff38c9813fdb8f9a020f77e4fa31cc7d5e6",
+   "rests_on": [
+    "status/qa/fb130-wheels-qa.json publishable_now + round3.publishable_now",
+    "status/qa/halo-sweep-2026-12-20-qa.json (halo -h1, 3 files)"
+   ],
+   "wheels": {
+    "shower-curtain": [
+     "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+     "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+     "shower-curtain-aliexpress-cotton-linen-look-panel-200x250"
+    ],
+    "towel-ring": [
+     "towel-ring-aliexpress-1-2pcs-bathroom-towel-842335",
+     "towel-ring-cj-matte-black-aluminium-ring-16"
+    ]
+   },
+   "site_wheel_manifest": "unchanged file name (updated in place)"
+  },
+  "nordic K-boy": {
+   "manifest": "assets/renders/boy/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-boy.json",
+   "sha256": "c60503a1dd191d9f86d23b186142bc358e3cd352909a7a567bdbbf2e1fb3bf78",
+   "rests_on": [
+    "status/qa/fb130-wheels-qa.json publishable_now + round3.publishable_now",
+    "status/qa/halo-sweep-2026-12-20-qa.json (halo -h1, 5 files)",
+    "status/qa/halo-sweep-2026-12-20-qa.json round2 (FB-R1 part B, -b1 files): d-toys toy-cars, layer and shadow"
+   ],
+   "wheels": {
+    "roman-blind": [
+     "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+     "roman-blind-aliexpress-modern-beige-color-flat-868827"
+    ],
+    "bedding": [
+     "bedding-cj-stripe-cotton-single-set-light-brown",
+     "bedding-cj-muslin-cotton-duvet-dune"
+    ]
+   },
+   "site_wheel_manifest": "unchanged file name (updated in place; the toys row points to the -b1 layer and shadow)"
+  },
+  "nordic K-girl": {
+   "manifest": "assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json",
+   "sha256": "4f563d22734ddc060fbd5d321032813251d75c9c26d4c6af3d32784175c4cfdf",
+   "rests_on": [
+    "status/qa/fb130-wheels-qa.json publishable_now + round3.publishable_now, round4.publishable_now, round5.publishable_now, round6.publishable_now",
+    "status/qa/halo-sweep-2026-12-20-qa.json (halo -h1, 4 files)"
+   ],
+   "wheels": {
+    "bedding": [
+     "bedding-cj-muslin-cotton-duvet-dune",
+     "bedding-cj-stripe-cotton-single-set-light-brown"
+    ],
+    "roman-blind": [
+     "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+     "roman-blind-aliexpress-modern-beige-color-flat-868827"
+    ]
+   },
+   "site_wheel_manifest": "unchanged file name (updated in place)"
+  },
+  "nordic W0": {
+   "manifest": "assets/renders/work/nordic/fb130-2026-12-20/manifest-wheels-fb130-W0.json",
+   "sha256": "f7395ca5e7830a7a0bbe73b054cfc1ac9f57f13ca5df111f2f567c4e234d551f",
+   "rests_on": [
+    "status/qa/fb130-wheels-qa.json publishable_now + round4.publishable_now, round5.publishable_now",
+    "status/qa/halo-sweep-2026-12-20-qa.json (halo -h1, 1 files)"
+   ],
+   "wheels": {
+    "curtains": [
+     "curtains-aliexpress-linen-blend-s-fold-180502",
+     "curtains-cj-japanese-linen-half-shade",
+     "curtains-aliexpress-cotton-linen-curtain-look-902882"
+    ]
+   },
+   "site_wheel_manifest": "unchanged file name (updated in place)"
+  },
+  "nordic C0": {
+   "manifest": "assets/renders/corridor/nordic/fb130-2026-12-20/manifest-wheels-fb130-C0.json",
+   "sha256": "1222f61d5c2fce76277259f235ab279bfd8c1a381e6b191292e2f78e9ecbf435",
+   "rests_on": [
+    "status/qa/fb130-wheels-qa.json publishable_now"
+   ],
+   "wheels": {},
+   "note": "no halo fix in this frame (file unchanged by FB-R1)",
+   "site_wheel_manifest": "unchanged"
+  },
+  "modern-country MB0": {
+   "manifest": "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-r3-MB0.json",
+   "sha256": "b8203b6c58cfc971e825747f345da91239eda85c6cd27d4511d7582c1daf1c75",
+   "rests_on": [
+    "status/qa/fb130-mc-master-qa.json publishable_now (round 1)",
+    "status/qa/fb130-mc-master-qa.json round2.publishable_now",
+    "status/qa/fb130-mc-master-qa.json round3.publishable_now",
+    "status/qa/halo-sweep-2026-12-20-qa.json (halo -h1)"
+   ],
+   "wheels": {
+    "sill-vase": [
+     "sill-vase-cj-cream-fluted-column-25",
+     "vase-cj-whitewashed-terracotta-amphora-28"
+    ],
+    "trinket-dish": [
+     "trinket-dish-cj-cream-petal-dish-9",
+     "trinket-dish-aliexpress-retro-raw-rim-dish-8-5"
+    ],
+    "pillowcases": [
+     "pillowcases-cj-linen-pair-coconut-button",
+     "pillowcases-cj-washed-linen-double-ruffle-48x74"
+    ],
+    "bedding": [
+     "bedding-cj-washed-linen-natural-set",
+     "bedding-cj-cotton-linen-gauze-cover-natural-220x240"
+    ]
+   },
+   "note": "round manifests: r1 (manifest-wheels-fb130-MB0.json) and r2 (-r2-) are kept for rollback (both carry the -h1 repoints); r3 is the current one",
+   "site_wheel_manifest": "REPOINT NEEDED (frontend-dev): the tour build reads manifest-wheels-fb130-MB0.json (round 1); the current manifest is manifest-wheels-fb130-r3-MB0.json"
+  },
+  "modern-country MB1": {
+   "manifest": "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-r4-MB1.json",
+   "sha256": "9a93504522c5e0e1b783b7530c060e8d1f44f353e829d57a1775125601d8162f",
+   "rests_on": [
+    "status/qa/fb130-mc-master-qa.json publishable_now (round 1)",
+    "status/qa/fb130-mc-master-qa.json round2.publishable_now",
+    "status/qa/fb130-mc-master-qa.json round3.publishable_now",
+    "status/qa/halo-sweep-2026-12-20-qa.json (halo -h1)",
+    "status/qa/halo-sweep-2026-12-20-qa.json round2 (FB-R1 part B, -b1 files): v-bedding-2 b1 PASS (QA: accept), RND2 0 with the bedding wheel"
+   ],
+   "wheels": {
+    "sill-vase": [
+     "sill-vase-cj-cream-fluted-column-25",
+     "vase-cj-whitewashed-terracotta-amphora-28"
+    ],
+    "trinket-dish": [
+     "trinket-dish-cj-cream-petal-dish-9",
+     "trinket-dish-aliexpress-retro-raw-rim-dish-8-5"
+    ],
+    "pillowcases": [
+     "pillowcases-cj-linen-pair-coconut-button",
+     "pillowcases-cj-washed-linen-double-ruffle-48x74"
+    ],
+    "bedding": [
+     "bedding-cj-washed-linen-natural-set",
+     "bedding-cj-cotton-linen-gauze-cover-natural-220x240"
+    ]
+   },
+   "note": "round manifests: r1 (manifest-wheels-fb130-MB1.json), r2 (-r2-) and r3 (-r3-) are kept for rollback; r4 (= r3 + the bedding wheel d-bedding + v-bedding-2 b1) is the current one",
+   "site_wheel_manifest": "REPOINT NEEDED (frontend-dev): the tour build reads manifest-wheels-fb130-MB1.json (round 1); the current manifest is manifest-wheels-fb130-r4-MB1.json"
+  }
+ },
+ "waiting_for_qa": [],
+ "review_sheet": "assets/renders/halo-sweep-2026-12-20/sheet-r2.jpg",
+ "records": "status/halo-sweep-2026-12-20.json publish_h1 + partB; status/fb130-wheels.json modern_country_master.round3.partA2_publish; status/halo-sweep-2026-12-20.json partB + scripts/render/halo_sweep/publish_b1.py (final publish)",
+ "still_held": [
+  "modern-country MB0/MB1 candle-holders wheels and d-candles (HOLD, unchanged)",
+  "modern-country MB0 d-throw-r (in no stack)",
+  "nordic MB0/MB1 lamp-slot frame lines in the glow: reported only, invisible at x1 (QA)"
+ ],
+ "backlog_low": [
+  "status/backlog-low.md FB-R1-L1 (K-boy muslin rim, nordic MB0 pillowcases r8, MC MB1 d-bedding x 289 line, nordic MB0 cotton-linen r5 hem)",
+  "FB-R1-L2 (nordic MB1 bedding left vertical edge at x 878)",
+  "FB-R1-L3 (nordic MB0 light-grey waffle -b1 thread at x 2050-2066 y 1045-1052; MC MB1 v-bedding-2 -b1 faint patch residues at x3-x4)"
+ ],
+ "site_side": "the soft glow of the product outlines (.outlines in site/web/src/styles/room.css) is a frontend-dev item, not part of the layers",
+ "spend_usd": 0,
+ "frontend_dev": {
+  "who": "the coordinator's frontend-dev (site/ is not render-agent's)",
+  "repoint": "modern-country: MB0 -> manifest-wheels-fb130-r3-MB0.json, MB1 -> manifest-wheels-fb130-r4-MB1.json (the tour build still reads the round-1 manifest-wheels-fb130-<frame>.json)",
+  "rebuild": "rebuild the site/.generated wheel-frames cache (git-ignored; its stamp.json still lists pre-h1 / pre-b1 files) before the review build; every nordic manifest above was updated in place",
+  "public": "HD_PUBLIC=0 only (rule 7)"
+ },
+ "updated": "2026-12-20 (FB-R1 final publish: part B -b1 files published, nothing waits on QA)"
+}

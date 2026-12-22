@@ -1,0 +1,76 @@
+{
+ "asset_id": "R-modern-country-dining-studio-still-kitchen-sconce-3",
+ "round": "fb123-stills-retake-2026-12-19",
+ "date": "2026-12-19",
+ "card_id": "kitchen-sconce-aliexpress-ceramic-brass-gooseneck-434249",
+ "option": null,
+ "sku": null,
+ "model": "nano-banana-2 (gemini-3.1-flash-image)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "image_size": "1K"
+ },
+ "input": "none (text only)",
+ "seed": "not seedable (Gemini image API: no seed parameter)",
+ "prompt": "Studio product photograph of one product (a single piece) exactly as described (same shape, colours and materials): brass gooseneck wall lamp with a ribbed ceramic drum shade. A round brass wall plate 10 cm across; a slim brass gooseneck arm rising from it and curving out and down to a small brass lamp holder; hanging mouth-down from the holder a squat cream ceramic drum shade 14 cm across and only about 8 cm tall, clearly wider than it is tall, its sides covered with fine, closely spaced VERTICAL ribs running from top to bottom, its top shoulder rounding in to the brass holder and its open bottom flat; a thin brass bead pull chain hanging straight down beside the plate; 22 cm tall overall and 22 cm out from the wall. 22 cm tall overall and 22 cm out from the wall; the shade 14 cm across and about 8 cm tall, almost twice as wide as it is tall. It is not a tall cylinder, no horizontal ribs or rings, not a glass shade, not a cone. Material: ribbed glazed ceramic drum shade, solid copper/brass gooseneck and round plate, brass bead pull-chain switch. Texture: fine vertical ribs on a matte-satin ceramic drum; polished brass gooseneck. Colour: cream glazed ceramic and polished brass (#EFE7DA). It is fixed to the backdrop wall at the height of the camera, with a soft shadow on the wall to the lower right. The lamp is switched off. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "a182321c24eb5fe7",
+ "hex": "#EFE7DA",
+ "hex_source": "card dominant_hex",
+ "shape": {
+  "name": "brass gooseneck wall lamp with a ribbed ceramic drum shade",
+  "shape": "A round brass wall plate 10 cm across; a slim brass gooseneck arm rising from it and curving out and down to a small brass lamp holder; hanging mouth-down from the holder a squat cream ceramic drum shade 14 cm across and only about 8 cm tall, clearly wider than it is tall, its sides covered with fine, closely spaced VERTICAL ribs running from top to bottom, its top shoulder rounding in to the brass holder and its open bottom flat; a thin brass bead pull chain hanging straight down beside the plate; 22 cm tall overall and 22 cm out from the wall",
+  "colour": "cream glazed ceramic and polished brass",
+  "staging": "It is fixed to the backdrop wall at the height of the camera, with a soft shadow on the wall to the lower right.",
+  "unlit": true,
+  "not": "a tall cylinder, no horizontal ribs or rings, not a glass shade, not a cone",
+  "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+  "history": [
+   {
+    "date": "2026-12-19",
+    "replaced": {
+     "shape": "A small round brass wall plate, a slim brass gooseneck arm curving out and down, and a ribbed cream ceramic drum shade 14 cm across hanging mouth-down from it, with fine horizontal ribs; a thin brass pull chain hanging below; 22 cm tall",
+     "not": "a glass shade"
+    },
+    "why": "QA fb123 fail 3: the in-room SKU ceramic is a squat drum with fine vertical ribs; the line said horizontal ribs"
+   }
+  ],
+  "size": "22 cm tall overall and 22 cm out from the wall; the shade 14 cm across and about 8 cm tall, almost twice as wide as it is tall"
+ },
+ "take": 2,
+ "earlier": [
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-modern-country-dining-studio-still-kitchen-sconce-3.png",
+   "state": "gate-fail",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (12.74; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-35.6%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "86a63716af744de4",
+   "finished": "2026-12-19T01:34:48+00:00",
+   "cost_usd": 0.0675,
+   "qa_verdict": "fail",
+   "qa_reasons": null,
+   "round": "fb123-stills-new-2026-12-19"
+  }
+ ],
+ "ledger": "status/render-ledger.json#R-modern-country-dining-studio-still-kitchen-sconce-3",
+ "state": "gate-fail",
+ "gates": {
+  "decode_aspect": "pass",
+  "dE00_vs_card": "fail (10.60; exposure not matched: check2.py decides)",
+  "ratio_vs_card": "check (3/4 view) (-36.4%)",
+  "pixcheck": "pass (no copy)",
+  "deferred": [
+   "shadow side (check2.py halo_by_side)",
+   "spec 2.1 (check2.py)",
+   "eye x1 + x2 vs every SKU photo"
+  ]
+ }
+}

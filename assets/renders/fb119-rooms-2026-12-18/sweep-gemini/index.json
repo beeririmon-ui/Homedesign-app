@@ -1,0 +1,151 @@
+{
+ "room": "work",
+ "lane": "gemini nano-banana-2",
+ "frames": {
+  "R-nordic-work-W0-plate-all-0": {
+   "v24": {
+    "camfit": {
+     "median_px": 60.42,
+     "p90_px": 364.6,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119G-v24-R-nordic-work-W0-plate-all-0"
+   },
+   "v28": {
+    "camfit": {
+     "median_px": 7.8,
+     "p90_px": 178.6,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119G-v28-R-nordic-work-W0-plate-all-0"
+   },
+   "v35": {
+    "camfit": {
+     "median_px": 14.28,
+     "p90_px": 164.7,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119G-v35-R-nordic-work-W0-plate-all-0"
+   }
+  },
+  "R-boho-work-W0-plate-all-0": {
+   "v24": {
+    "camfit": {
+     "median_px": 9.55,
+     "p90_px": 44.6,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119G-v24-R-boho-work-W0-plate-all-0"
+   },
+   "v28": {
+    "camfit": {
+     "median_px": 69.12,
+     "p90_px": 113.7,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119G-v28-R-boho-work-W0-plate-all-0"
+   },
+   "v35": {
+    "camfit": {
+     "median_px": 68.13,
+     "p90_px": 112.7,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119G-v35-R-boho-work-W0-plate-all-0"
+   }
+  },
+  "R-mediterranean-work-W0-plate-all-0": {
+   "v24": {
+    "camfit": {
+     "median_px": 76.4,
+     "p90_px": 411.3,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119G-v24-R-mediterranean-work-W0-plate-all-0"
+   },
+   "v28": {
+    "camfit": {
+     "median_px": 77.08,
+     "p90_px": 395.1,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119G-v28-R-mediterranean-work-W0-plate-all-0"
+   },
+   "v35": {
+    "camfit": {
+     "median_px": 362.9,
+     "p90_px": 489.7,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119G-v35-R-mediterranean-work-W0-plate-all-0"
+   }
+  },
+  "R-nordic-girl-K-girl-plate-all-0": {
+   "v24": {
+    "camfit": {
+     "median_px": 26.74,
+     "p90_px": 262.1,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119G-v24-R-nordic-girl-K-girl-plate-all-0"
+   },
+   "v28": {
+    "camfit": {
+     "median_px": 6.14,
+     "p90_px": 449.2,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119G-v28-R-nordic-girl-K-girl-plate-all-0"
+   },
+   "v35": {
+    "camfit": {
+     "median_px": 9.59,
+     "p90_px": 92.7,
+     "scope": "shell edges only",
+     "gate": "fail"
+    },
+    "ledger_id": "FB119G-v35-R-nordic-girl-K-girl-plate-all-0"
+   }
+  }
+ },
+ "sweep": "FB123 owner question: lens wording x explicit framing (house-plan frame_measured as % of the width) x negatives; image 1 = the clay only; Gemini nano-banana-2 2K",
+ "result": {
+  "boho-W0": {
+   "best": "v24",
+   "camfit": "9.55/44.6",
+   "verdict": "pass by eye: desk, shelf, window and the back-wall corners (22%/78%) on the clay; camfit fails on the stone-patch outline only"
+  },
+  "nordic-W0": {
+   "best": "v28",
+   "camfit": "7.8/178.6",
+   "verdict": "borderline: desk, panelling rails and corners on the clay; the window ~6% wider than the clay"
+  },
+  "nordic-K-girl": {
+   "best": "v35",
+   "camfit": "9.59/92.7",
+   "verdict": "borderline: bed, desk and rail on the clay; the window and the corner ~3% wide"
+  },
+  "mediterranean-W0": {
+   "best": "none",
+   "verdict": "fail in all 3: the camera still pulls back to show the vault (spring 2.75 above the W0 frame top), pendant added"
+  }
+ },
+ "lens_finding": "no single lens wins: 24 mm + framing best for boho, 28 mm for nordic W0, 35 mm for the girl. The explicit % framing is what helps; the lens word moves the result at random.",
+ "kitchens": "nordic D1, japandi D1/D2: no registry jobs and no local takes; not run",
+ "spend": {
+  "calls": 12,
+  "usd": 1.2288,
+  "ledger": "status/render-ledger-sweep.json (separate, so the parallel stills batch does not overwrite it)"
+ }
+}

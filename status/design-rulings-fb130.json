@@ -1,0 +1,157 @@
+{
+ "id": "design-rulings-fb130",
+ "date": "2026-12-20",
+ "by": "master-designer",
+ "scope": "Design rulings on the open holds in the nordic house wheels: status/qa/fb130-wheels-qa.json (R1 B2 towels, B1 candle d-small-r, W0 d-magazine, R4 W0 d-tray, K-boy d-cushion) and status/qa/fb128-nordic-wheels-qa.json (R3-4 MB0/MB1 d-trinket-r). Nothing in the binding docs, slots, selections, cards or approvals is changed here; where a record needs updating, the manager does it (listed under records_for_manager).",
+ "inputs": [
+  "docs/studio-rules-digest.md (EFF1.3, a.3 fidelity, g.1 filler, FB29, FB39, FB43, FB108(1) via the selections)",
+  "docs/design-bible/nordic.md: anchor colours and tolerance ranges (lines 34-65), kids' rooms 1.6 (886-912), bath 1.6 (942-974)",
+  ".claude/skills/interior-design-rules",
+  "status/qa/fb130-wheels-qa.json, status/qa/fb128-nordic-wheels-qa.json (round 3 R3-4 to round 8)",
+  "data/selections/{bath,boy,work,master}.nordic.json; data/slots/bath.json (by_style.nordic towel-ladder); docs/proposals/nordic-rooms-stage1-2026-12-09.md (the approval-2 sheet, rows 147-161)",
+  "cards: bath/candle/candle-cj-matte-footed-ceramic-cup-12, kids/cushions/cushions-cj-corduroy-patchwork-kids, magazine-holder/magazine-holder-cj-felt-log-basket, master/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black, work/desk-tray/desk-tray-cj-travertine-organic-tray-24",
+  "status/render-ledger.json and status/stills-jobmap.json (the candle stills)"
+ ],
+ "lab_note": "Lab values are CIELAB D65 that I worked out from the hex values (sRGB). HSL values are given where the Bible's tolerance table is in HSL. I did not open any images in this round: SKU photos, stills and layers were not viewed. Every in-room check below goes to qa-agent.",
+ "rulings": {
+  "1_B2_bath_towels": {
+   "hold": "fb130 R1 / B2 d-towels placement",
+   "decision": "KEEP the towels folded on the vanity's open shelf. This is an interim placement that I record as a deviation. When an oak ladder is sourced, the towels move onto it.",
+   "reason": [
+    "The Bible's bath chapter (line 967) puts the towels on a leaning oak ladder, and that slot is EMPTY (gap). The selection's 'wall bar' does not exist either: there is no bar on the plate, no bar card and no bar slot. Drawing a bar would add an unsold object, or change the shell, and both need the owner's approval. Holding the slot would take a sold product (8.0) out of a room that is short of the 20-product target (FB10/FB11).",
+    "Warm modern has the precedent: in the same room, the towels moved to the vanity's open shelf (data/slots/bath.json, warm-modern towel-ladder note, 12.2).",
+    "QA found no fidelity objection: colour and waffle weave are faithful, and a folded stack is how the towel is sold (FB20/FB29). The shelf is not on the north wall, the reflection band where the Bible bans towels (line 974).",
+    "Composition: the folded stack beside the storage basket on the same shelf makes a quiet low group under the vanity top. That keeps the B2 focal point on the mirror and the two lamps."
+   ],
+   "render_agent_action": {
+    "kind": "$0 code step",
+    "steps": [
+     "Keep the current placement. Trim the alpha to the towel stack with a polygon on the folded edges, which removes the top-left and bottom-right grey-brown wedges (QA d-towels).",
+     "Re-run the contact shadow: short and dark under the bottom fold on the shelf, soft and from the room light, with no box edge.",
+     "Both options (milky white, white waffle) use the same stack geometry. The option is the colour axis only."
+    ],
+    "acceptance": "x1 and x2: no wedge, no shelf pixels inside the alpha, and the stack reads as sitting on the shelf. RND2 is 0 with every B2 combination. QA re-checks only this layer."
+   },
+   "deviation_record": "This deviates from Bible 1.6 bath (ladder) and from slot plan_m x 5.95-6.25. The reason is that the ladder is a gap and no bar exists. The slot's plan position stays unchanged for the future ladder."
+  },
+  "2_B1_candle_colour": {
+   "hold": "fb130 B1 d-small-r",
+   "decision": "The DEFAULT is BEIGE, SKU CJJT137211302BY. BLACK, SKU CJJT137211305EV, may be wheel option 2. It needs no recolour: the existing d-small-r layer IS the black SKU. The reverse is not allowed: the beige default must not be made by recolouring the black layer in code.",
+   "reason": [
+    "Fidelity and the record: the card's default_sku and in_room are beige. The nordic score (7.0) was given on sand #D9C8AE. The approval-2 sheet and the selection name this card with no other colour. Black is in the frame only because the nordic beige still failed its gate (render-ledger R-nordic-bath-studio-still-candle-1: dE00 8.90, exposure not matched), so the japandi black still was used instead.",
+    "Precedent: FB108(1) (owner, 'necessary') moved the nordic trinket dish off its black SKU because black small ceramics read as the japandi signature (J9). A black candle cup as the nordic default would repeat that.",
+    "Black as an option is in the room's family: the bath already carries matte black in the stand, the brush, the taps, the rail and option B of the ring. G3 lets a black SKU body be true black. The layer is clean at x2 (QA).",
+    "Recolouring the black layer to beige would mean lifting a body from L* 1-8 to about L* 80. Its form and grain are not in the pixels, so the result would be flat and banded."
+   ],
+   "render_agent_action": {
+    "kind": "retake (beige default) + $0 (black option)",
+    "steps": [
+     "Black option: register the current d-small-r layer and shadow as option 2, labelled CJJT137211305EV. Make no pixel change.",
+     "Beige default, step 1 ($0): run check2.py on the existing nordic beige still R-nordic-bath-studio-still-candle-1, because the ledger defers the exposure-matched dE to check2. If it passes, use it. If it fails, retake the still (about $0.07) against the beige SKU photo, card colour #D9CBB3, as a new file (FB39).",
+     "Beige default, step 2 (retake, about $0.10): a full-frame edit like d-small-r, with the beige still as the only product reference. Same position, same size (11.7 x 7.4 cm; QA noted the drawn aspect is 0.73-0.77 against the card's 0.63, so draw it a little lower and wider, to the card). Wax as filler, unlit (Bible 7)."
+    ],
+    "acceptance": "Matte beige ceramic on a foot ring; the core's hue and chroma match the card #D9CBB3 (about L* 82, a* 2, b* 13) after the room's still-to-room shift, ΔE00 5 or less. The cup must read at x1 against the oat limestone ledge (Lab L* about 84-88): its foot shadow and its shade side separate it from the stone. If it dissolves into the ledge at x1, stop and report to the manager (see flags F1). Do not brighten it out of the card colour."
+   }
+  },
+  "3_W0_magazine_holder": {
+   "hold": "fb130 W0 d-magazine",
+   "decision": "RETAKE. The sold shape is the card's 45 x 32 x 40 cm felt log carrier with the concave rim. The low oval tub is rejected.",
+   "reason": [
+    "The card (CJYD276054802BY, Dark Gray) gives 45 W x 32 D x 40 H. That is a basket almost as tall as it is wide, with a concave rim (low in the middle, high at the ends), round wooden handles and cognac tabs. A low oval tub cannot be 40 cm high on a 45 cm width. The only lower size in the listing text (40 x 22 x 27) has no variant, so it is not sold.",
+    "Our nordic still R-nordic-master-studio-still-magazine-holder-1 shows the tall carrier (QA). The layer copies the M0-N wheel-studio tub, which the work selection named as the still ('still: M0-N'). That is a record error, not a design choice.",
+    "Fidelity comes before beauty (a.3). A shape mismatch cannot be fixed in code."
+   ],
+   "render_agent_action": {
+    "kind": "retake (about $0.10)",
+    "steps": [
+     "Do a full-frame edit at the same floor position, with R-nordic-master-studio-still-magazine-holder-1 as the product reference. Card size at W0's px/cm: 40 cm high and 45 cm long, with the long side along the wall.",
+     "Dark grey felt (card #646462, not blue-grey, S 8 or less), the concave rim, round light-wood handles and cognac tabs.",
+     "Newspapers as filler: three, identical in every state, with no readable text (CR7; QA saw '10s' at x2). A soft contact shadow, with no box (the FB128 d-magazine lesson)."
+    ],
+    "acceptance": "QA checks it against the SKU photos in scratch (python3 -I): silhouette, rim and handles; size within ±5% of the card; colour within the charcoal/dark grey range; x1/x2 clean; RND2 0 with the W0 curtain options."
+   }
+  },
+  "4_W0_desk_tray": {
+   "hold": "fb130 R4 / W0 d-tray",
+   "decision": "MOVE it in code to the free desk top right of the pen cup, fully visible, as a sold item. I accept that it will probably stay uncounted under V7Q6. If the move cannot be done cleanly, accept it where it is as uncounted.",
+   "reason": [
+    "A product that is mostly hidden behind the chair reads as a fragment at x1: noise in the frame, and against the FB29 spirit (no partly hidden products). Moving it into view gives the desk a clean low group: the tall pen cup, the flat tray, and the vase and bookends beyond.",
+    "Even fully visible, a flat 24 cm tray will not reach 0.5% of the frame, and it fails the '0.15% + 6% height' route by its height. So the move is for the composition and for the sale, not for the count. It still sells through its hotspot and the product strip.",
+    "The selection's limit of 'two stone items on the desk' holds: the pen cup and the tray are still the only two.",
+    "The pen cup stands BESIDE the tray, not on it (Bible: no product on a swappable product; the tray slot is open for more options)."
+   ],
+   "render_agent_action": {
+    "kind": "$0 code step",
+    "steps": [
+     "Shift the clean d-tray layer along the desk plane to the right of the pen cup, with a gap of 3-5 cm and no overlap with the pen cup, the desk lamp's base or the lamp's light row.",
+     "Rescale it to the pen cup's px/cm at the same desk depth. Keep the long edge parallel to the desk's front edge, in perspective.",
+     "Rebuild the contact shadow, consistent in direction and softness with the pen cup's shadow. If it lands in a sun stripe, the stripe must run on across the tray top."
+    ],
+    "acceptance": "At least 50% of the tray is visible (target 100%); it reads at x1 as a travertine tray on the desk, and cleanly at x2; RND2 0. Fallback: if the free top cannot take it without overlap or a light mismatch, leave it at its current place and mark it 'not counted (V7Q6)' in the W0 count."
+   }
+  },
+  "5_K_boy_cushion": {
+   "hold": "fb130 K-boy d-cushion (G3)",
+   "decision": "Do NOT recolour to sage. The boy's cushion stays REINDEER BROWN (caramel), SKU CJZT189401911KP, the card's default_sku, as it is rendered. Only the $0 smudge fix and a QA colour check are needed. The target sage colour is still given below, in case the manager or the owner overrules this (see flags F2).",
+   "reason": [
+    "Bible 1.6, kids (line 894): in the boy's room the sage wall band #A7B09A counts in the secondary group, so 'sage in products in one slot at most in any combination'. The approval-2 sheet (rows 147 and 161) and the selection's accent_carriers make the Matcha bedspread 'the boy's only sage slot'. A sage cushion is always on the bed, so every Matcha combination would have two sage products on one bed, directly against the band. That breaks the Bible rule, and the room turns green.",
+    "The 'sage' in the card's nordic score was copied from the living-room card (the card is mirror_of cushions-cj-corduroy-patchwork, a nordic sage reserve there). It is not a ruling on the boy's room. The sheet gave this slot 'still ✓', which means the warm-modern still of the same SKU, and that still is Reindeer Brown. So caramel is what approval 2 recorded, and sage would be the change.",
+    "Design: the boy's accent is charcoal and oak ('forest and pitch'). A bark/caramel corduroy against the sage band is a warm-cool pair that repeats the oak bed. A sage cushion would sit sage-on-sage and disappear.",
+    "My nordic score for the Reindeer Brown cushion in K-boy is 7.0. Colour 7: caramel at the dark edge of the oak range, HSL about H 28, S 38, L 52, not reddish. Material 7: corduroy, matte. Shape 7: the quartered wale counts as the room's pattern, one of the 2 allowed. Scale 8. That makes 7.2, which rounds to 7.0."
+   ],
+   "render_agent_action": {
+    "kind": "$0 code step (no recolour)",
+    "steps": [
+     "Clear the grey shadow smudge on the wall above the cushion's top edge (QA low).",
+     "Hand the layer to QA for a colour check against our warm-modern studio still of CJZT189401911KP, using the K-boy default's own still-to-room shift (QA method)."
+    ],
+    "acceptance": "The lit core is in the oak range (HSL H 25-40, S 25-55; not 'rust', H 25 or more), ΔE00 5 or less against the still after the room shift. If it reads rust (H under 25), apply a $0 lab_shift toward the still, not toward sage."
+   },
+   "sage_target_if_overruled": {
+    "sku": "CJZT189401906FU (Light Green 45 x 45)",
+    "hex": "#93997E",
+    "lab_d65": {"L": 62.1, "a": -7.1, "b": 13.5, "C": 15.3, "h_deg": 117.7},
+    "hsl": "H 73, S 12, L 55: inside the Bible's sage range (H 70-110, S 8-22, L 55-75), at its dark edge",
+    "source": "the card's colors.dominant_hex: the colour measured from the Light Green SKU photo, which is the colour the nordic score describes ('H73 L55')",
+    "not_this": "The card's option swatch #96AA94 (about L 67.6, a -11.2, b 9.0; HSL H 114) is a label swatch, not a measurement, and it sits outside the Bible's sage hue (H 110 or less).",
+    "how": "Use sku_to_lab from #93997E. Recolour a*/b* to the target and let L* follow the K-boy default's room-vs-still shift. Keep the corduroy wale contrast. Precondition: the Matcha bedspread must leave the boy's wheel, or the owner must approve two sage slots."
+   }
+  },
+  "6_MB0_MB1_trinket_tray": {
+   "hold": "fb128 R3-4 / MB0 and MB1 d-trinket-r",
+   "decision": "CONFIRMED with a correction. The tray takes the card's own colour for the Sand SKU CJYD314160101AZ, and that colour is the SKU's option hex #D6C3A3 ('Sand Color'), not #E3D8C6. Recolour both trays in code ($0) toward #D6C3A3, and measure them by ΔE against it.",
+   "reason": [
+    "The card holds two different 'sand' values. options.axes.color 'sand-color' is #D6C3A3, about L* 79.6, a* 1.7, b* 18.5 (C* 18.6, h 85). That value is tied to the SKU. colors.secondary_hex is #E3D8C6, about L* 86.8, a* 0.7, b* 10.2. That is a card-level secondary next to the black SKU's dominant #2B2926, and it reads cream/off-white, not sand.",
+    "Against the SKU photo as QA measured it (about L* 74, b* 12), #D6C3A3 is the closer of the two (ΔE76 about 9 against about 13 for #E3D8C6). The SKU's name, 'Sand Color', also fits #D6C3A3.",
+    "The room trays now read caramel-tan (MB0 L* 47, MB1 L* 57, b* 22-23) because they copy our studio still trinket-dish-2 (L* 60, b* 23), which is warmer and darker than the product. The fix is to move toward the card, not to accept the still."
+   ],
+   "render_agent_action": {
+    "kind": "$0 code step (both frames) + $0 still recolour",
+    "steps": [
+     "MB0 and MB1 d-trinket-r: apply a lab_shift to the opaque core so its a*/b* match the card: a* 1-3, b* 16-19 (C* 17-20, h 80-90). Raise L* so the frame's exposure is the only difference: MB1 L* 62 ±3, MB0 L* 52 ±3. That is card L* 79.6 minus the house room shift of about 18 L* that QA uses (W0 default), keeping MB0's existing lower exposure at that nightstand, which is about 10 L* below MB1. Keep the sandy grain and the pinched-rim shading.",
+     "If a QA-passed neighbour with a known card colour sits on the same nightstand (MB1 d-vase, white plum), take the L* shift from that neighbour instead of the house value, and record which one was used.",
+     "Recolour the studio still trinket-dish-2 to the same card target as a NEW file, R-nordic-master-studio-still-trinket-dish-2-v2 (FB39: no overwrite). The wheel and the strip switch to it only after QA."
+    ],
+    "acceptance": "Measured on the lit core (no highlights, no shadow): ΔE00 3 or less against the card Lab #D6C3A3 with only the frame's L* shift applied, or about 5 or less raw on a*/b*. By eye at x1 it reads sand/oat, not caramel, against the oak nightstand. RND2 0. This releases both trinket wheels (v-trinket-3r and v-smalls-r already pass)."
+   },
+   "sourcing_note": "Card trinket-dish-cj-organic-ceramic-tray-black has conflicting colour data. colors.dominant_hex (#2B2926) and secondary_hex (#E3D8C6) describe the black-led card, while options gives Sand = #D6C3A3. The card's default_sku and in_room are still the black CJYD314160102BY, but the nordic rooms now render Sand. sourcing-agent: re-measure the Sand SKU photo (04cb28a0...jpg) and set one sand hex on the Sand option; mark in_room / room_variants for nordic = CJYD314160101AZ. The card notes also say the item LOSES at the nordic slot price of ₪39 (FB43: it must be priced before it is sold; the selection already says 'to price')."
+  }
+ },
+ "asides_from_the_same_reading": {
+  "A1_B2_storage_basket_towels": "QA failed B2 d-basket (retake) because the edit put rolled towels in the basket. The nordic Bible's bath table (line 971) says 'storage-basket: ... rolled towels as filler', so under the binding doc they are an allowed filler. My ruling: no retake. Keep them as long as they read matte terry or waffle in the palette (warm white or oat). The only fix is the $0 trim of the thin grey sliver above the left towel. The studio still stays empty (FB29: the product alone). This saves about $0.10. Manager and QA to confirm.",
+  "A2_K_boy_toy_basket": "The Bible's kids table (line 907) makes the football a FILLER of toy-basket, but the teddy is a PRODUCT (line 910), and it is not in the selection. The retake stays: the jute cylinder empty, or with one football, and no teddy.",
+  "A3_B2_towel_options": "Milky white and white waffle will be hard to tell apart folded on a shelf (rule: a real choice). This is low priority, for backlog-low: the third option the gap asks for should be oat or mist grey waffle."
+ },
+ "records_for_manager": [
+  "bath.nordic.json bath-towels.where -> 'folded on the vanity's open shelf (interim, until the oak ladder; design-rulings-fb130 #1)'",
+  "bath.nordic.json candle: default with option {color: beige} CJJT137211302BY; add option 2 {color: black} CJJT137211305EV",
+  "work.nordic.json magazine-holder.still -> R-nordic-master-studio-still-magazine-holder-1 (not M0-N)",
+  "boy.nordic.json cushions: option {color: reindeer-brown} CJZT189401911KP; the card's style_scores.nordic reason is for the living-room sage reserve, so record 7.0 for K-boy Reindeer Brown with the reason in ruling 5",
+  "QA follow-up: the M0-N living-room magazine holder (the wheel-studio tub) should be checked against the SKU photos for the same shape issue as W0; the MB0 d-magazine too, while its cut is being fixed"
+ ],
+ "flags_for_the_owner_or_manager": [
+  "F1 (only if the beige retake dissolves on the limestone ledge at x1): switch the default to the card's White SKU CJJT137211301AZ (warm white, in the palette; a new still). This changes the scored colour, so the manager decides, and reports it to the owner if needed.",
+  "F2: the boy's cushion stays caramel, not sage, per Bible 1.6 kids. Sage there would need the owner to drop the Matcha bedspread option or approve two sage slots. I recommend no question to the owner: the ruling keeps approval 2 as recorded."
+ ],
+ "spend": "New render spend from these rulings: the candle edit about $0.10 (plus about $0.07 if the beige still must be retaken) and the W0 magazine retake about $0.10. The B2 basket retake is dropped if A1 stands (minus $0.10). Everything else is $0 in code. The total fits the $1.844 left under the $78.50 stop."
+}

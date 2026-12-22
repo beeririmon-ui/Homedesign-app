@@ -1,0 +1,507 @@
+{
+ "id": "modern-country-master-MB0-wheels-fb130",
+ "frame": "MB0",
+ "room": "master",
+ "style": "modern-country",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB0MC.png",
+ "status": "QA-passed (status/qa/fb130-mc-master-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
+ "note": "The frame has no layer manifest yet; this file carries the QA-passed default rows (`layers`, z = the FB130 cut order) and the whole half wheels on them. Compose: the plate (LANCZOS to the canvas), then per row its shadow (multiply) and its layer (straight alpha) in z order. The dropped d-throw-r is in no stack.",
+ "layers": [
+  {
+   "slot": "nightstand-tray",
+   "product": "desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge",
+   "step": "d-tray",
+   "z": 40,
+   "shadow_z": 39,
+   "layer": "layers/MB0/nightstand-tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge.png",
+   "shadow": "shadows/MB0/nightstand-tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge.png",
+   "scratch": "qa1",
+   "atlas": {
+    "crop_px": [
+     605,
+     953,
+     181,
+     59
+    ],
+    "offset": [
+     605,
+     953
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "trinket-dish",
+   "product": "trinket-dish-cj-cream-petal-dish-9",
+   "step": "d-trinket",
+   "z": 50,
+   "shadow_z": 49,
+   "layer": "layers/MB0/trinket-dish/trinket-dish-cj-cream-petal-dish-9.png",
+   "shadow": "shadows/MB0/trinket-dish/trinket-dish-cj-cream-petal-dish-9.png",
+   "scratch": "qa1",
+   "atlas": {
+    "crop_px": [
+     683,
+     939,
+     79,
+     63
+    ],
+    "offset": [
+     683,
+     939
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "shelf-vase-right",
+   "product": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+   "step": "d-shelf",
+   "z": 70,
+   "shadow_z": 69,
+   "layer": "layers/MB0/shelf-vase-right/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar.png",
+   "shadow": "shadows/MB0/shelf-vase-right/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar.png",
+   "scratch": "qa1",
+   "atlas": {
+    "crop_px": [
+     2504,
+     184,
+     184,
+     161
+    ],
+    "offset": [
+     2504,
+     184
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "sill-vase",
+   "product": "sill-vase-cj-cream-fluted-column-25",
+   "step": "d-sill",
+   "z": 80,
+   "shadow_z": 79,
+   "layer": "layers/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25-h1.png",
+   "shadow": "shadows/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+   "scratch": "h1",
+   "atlas": {
+    "crop_px": [
+     181,
+     715,
+     87,
+     200
+    ],
+    "offset": [
+     181,
+     715
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "halo_h1": {
+    "previous_layer": "layers/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/modern-country/fb130-2026-12-20/layers/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25.png\"]: PASS",
+    "alpha_px_before": 10547,
+    "alpha_px_after": 10477,
+    "alpha_bbox_after": [
+     192,
+     724,
+     259,
+     905
+    ],
+    "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+   }
+  }
+ ],
+ "wheels": {
+  "sill-vase": {
+   "slot": "sill-vase",
+   "z": 80,
+   "shadow_z": 79,
+   "default": "sill-vase-cj-cream-fluted-column-25",
+   "order": [
+    "sill-vase-cj-cream-fluted-column-25",
+    "vase-cj-whitewashed-terracotta-amphora-28"
+   ],
+   "sets": {
+    "sill-vase-cj-cream-fluted-column-25": {
+     "step": "d-sill",
+     "slot": "sill-vase",
+     "product": "sill-vase-cj-cream-fluted-column-25",
+     "card": "data/products/master/sill-vase/sill-vase-cj-cream-fluted-column-25.json",
+     "layer": "layers/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25-h1.png",
+     "shadow": "shadows/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+     "scratch": "h1",
+     "studio": "assets/renders/wheel-studio/warm-modern/master/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB0-d-shelf.json",
+     "source": "the frame's default row of this manifest (unchanged)",
+     "alpha_px": 10477,
+     "shadow_px": 36,
+     "bbox_px": [
+      195,
+      726,
+      256,
+      903
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 2.34,
+      "fails": [
+       "SHARP 1.21 (sharper than the plate)",
+       "LIGHT 79 deg (indicative)",
+       "CONTACT -33.8 L* (indicative)"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.206,
+      "grain_ratio": 0.908
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "the stem is correctly absent: it is not sold, and our still has none (fidelity to the sold product over the brief's filler). Low/info: speckled fuzzy surface at x2 (SHARP 1.21), not visible at x1"
+     },
+     "atlas": {
+      "crop_px": [
+       181,
+       715,
+       87,
+       200
+      ],
+      "offset": [
+       181,
+       715
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null,
+     "halo_h1": {
+      "previous_layer": "layers/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/modern-country/fb130-2026-12-20/layers/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25.png\"]: PASS",
+      "alpha_px_before": 10547,
+      "alpha_px_after": 10477,
+      "alpha_bbox_after": [
+       192,
+       724,
+       259,
+       905
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 10356
+     }
+    },
+    "vase-cj-whitewashed-terracotta-amphora-28": {
+     "step": "v-sill-2",
+     "slot": "sill-vase",
+     "product": "vase-cj-whitewashed-terracotta-amphora-28",
+     "card": "data/products/vase/vase-cj-whitewashed-terracotta-amphora-28.json",
+     "layer": "layers/MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28-h1.png",
+     "shadow": "shadows/MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+     "scratch": "h1",
+     "studio": "R-modern-country-master-studio-still-sill-vase-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB0-v-smalls.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, fb130_mc/, wheel_fb128*.py)",
+     "alpha_px": 23476,
+     "shadow_px": 163,
+     "bbox_px": [
+      159,
+      705,
+      305,
+      906
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 2.0,
+      "fails": [
+       "LIGHT 92 deg (indicative)",
+       "CONTACT -32.3 L* (indicative)"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.99,
+      "grain_ratio": 0.952
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "H28 = 200 px at 7.15 px/cm; two loop handles and a whitewashed throw texture, as in the card and our still; the left handle is low-contrast against the frame, but correct"
+     },
+     "atlas": {
+      "crop_px": [
+       151,
+       697,
+       164,
+       222
+      ],
+      "offset": [
+       151,
+       697
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/modern-country/fb130-2026-12-20/layers/MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28.png\"]: PASS",
+      "alpha_px_before": 23480,
+      "alpha_px_after": 23476,
+      "alpha_bbox_after": [
+       159,
+       705,
+       306,
+       906
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 25292
+     }
+    }
+   },
+   "note": "a half wheel (2 options, room-wheel 8); the third waits (status/fb130-wheels.json modern_country_master.waiting)"
+  }
+ },
+ "sill-vase": {
+  "wheel": {
+   "slot": "sill-vase",
+   "z": 80,
+   "shadow_z": 79,
+   "default": "sill-vase-cj-cream-fluted-column-25",
+   "order": [
+    "sill-vase-cj-cream-fluted-column-25",
+    "vase-cj-whitewashed-terracotta-amphora-28"
+   ],
+   "sets": {
+    "sill-vase-cj-cream-fluted-column-25": {
+     "step": "d-sill",
+     "slot": "sill-vase",
+     "product": "sill-vase-cj-cream-fluted-column-25",
+     "card": "data/products/master/sill-vase/sill-vase-cj-cream-fluted-column-25.json",
+     "layer": "layers/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25-h1.png",
+     "shadow": "shadows/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+     "scratch": "h1",
+     "studio": "assets/renders/wheel-studio/warm-modern/master/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB0-d-shelf.json",
+     "source": "the frame's default row of this manifest (unchanged)",
+     "alpha_px": 10477,
+     "shadow_px": 36,
+     "bbox_px": [
+      195,
+      726,
+      256,
+      903
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 2.34,
+      "fails": [
+       "SHARP 1.21 (sharper than the plate)",
+       "LIGHT 79 deg (indicative)",
+       "CONTACT -33.8 L* (indicative)"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.206,
+      "grain_ratio": 0.908
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "the stem is correctly absent: it is not sold, and our still has none (fidelity to the sold product over the brief's filler). Low/info: speckled fuzzy surface at x2 (SHARP 1.21), not visible at x1"
+     },
+     "atlas": {
+      "crop_px": [
+       181,
+       715,
+       87,
+       200
+      ],
+      "offset": [
+       181,
+       715
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null,
+     "halo_h1": {
+      "previous_layer": "layers/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/modern-country/fb130-2026-12-20/layers/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25.png\"]: PASS",
+      "alpha_px_before": 10547,
+      "alpha_px_after": 10477,
+      "alpha_bbox_after": [
+       192,
+       724,
+       259,
+       905
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 10356
+     }
+    },
+    "vase-cj-whitewashed-terracotta-amphora-28": {
+     "step": "v-sill-2",
+     "slot": "sill-vase",
+     "product": "vase-cj-whitewashed-terracotta-amphora-28",
+     "card": "data/products/vase/vase-cj-whitewashed-terracotta-amphora-28.json",
+     "layer": "layers/MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28-h1.png",
+     "shadow": "shadows/MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+     "scratch": "h1",
+     "studio": "R-modern-country-master-studio-still-sill-vase-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB0-v-smalls.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, fb130_mc/, wheel_fb128*.py)",
+     "alpha_px": 23476,
+     "shadow_px": 163,
+     "bbox_px": [
+      159,
+      705,
+      305,
+      906
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 2.0,
+      "fails": [
+       "LIGHT 92 deg (indicative)",
+       "CONTACT -32.3 L* (indicative)"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.99,
+      "grain_ratio": 0.952
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "H28 = 200 px at 7.15 px/cm; two loop handles and a whitewashed throw texture, as in the card and our still; the left handle is low-contrast against the frame, but correct"
+     },
+     "atlas": {
+      "crop_px": [
+       151,
+       697,
+       164,
+       222
+      ],
+      "offset": [
+       151,
+       697
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/modern-country/fb130-2026-12-20/layers/MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28.png\"]: PASS",
+      "alpha_px_before": 23480,
+      "alpha_px_after": 23476,
+      "alpha_bbox_after": [
+       159,
+       705,
+       306,
+       906
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 25292
+     }
+    }
+   },
+   "note": "a half wheel (2 options, room-wheel 8); the third waits (status/fb130-wheels.json modern_country_master.waiting)"
+  }
+ },
+ "wheels_fb130": {
+  "date": "2026-12-20",
+  "brief": "status/fb130-wheels.json modern_country_master",
+  "qa": "status/qa/fb130-mc-master-qa.json publishable_now",
+  "status": "QA-passed (status/qa/fb130-mc-master-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/fb130_mc/publish_mc.py",
+  "repocheck": "scripts/render/fb130_mc/repocheck_mc.py",
+  "published": {
+   "default_rows": [
+    "d-tray",
+    "d-trinket",
+    "d-shelf",
+    "d-sill"
+   ],
+   "whole_half_wheels": {
+    "sill-vase": [
+     "d-sill",
+     "v-sill-2"
+    ]
+   }
+  },
+  "kept_out": [
+   "d-bedding",
+   "d-candles",
+   "d-pillowcases",
+   "d-throw",
+   "v-bedding-2",
+   "v-candles-2",
+   "v-pillowcases-2",
+   "v-smalls"
+  ],
+  "dropped": [
+   "d-throw-r (FB128 G5; not in any stack)"
+  ],
+  "atlas": "review manifest only: the atlas pages are the site build's (make-tour-room.ts, frontend-dev); each row/set carries its atlas crop and offset; 0 share-build files added",
+  "notes": [
+   "the MB0 trinket wheel waits for v-smalls; the MB0 pillowcases wait for d-bedding (they sit on it)"
+  ]
+ },
+ "halo_h1": {
+  "date": "2026-12-20",
+  "brief": "manager FB-R1 part A1: publish the 36 QA-passed halo-sweep fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/halo-sweep-2026-12-20-qa.json",
+  "status": "QA-passed (status/qa/halo-sweep-2026-12-20-qa.json, halo-sweep fix of the previous file); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/halo_sweep/publish_h1.py",
+  "previous": "git history of this file",
+  "sweep": "status/halo-sweep-2026-12-20.json",
+  "new_files_suffix": "-h1",
+  "repointed": [
+   {
+    "where": "layers[3]",
+    "old": "layers/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+    "new": "layers/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25-h1.png"
+   },
+   {
+    "where": "wheels.sill-vase.sets.sill-vase-cj-cream-fluted-column-25",
+    "old": "layers/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+    "new": "layers/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25-h1.png"
+   },
+   {
+    "where": "wheels.sill-vase.sets.vase-cj-whitewashed-terracotta-amphora-28",
+    "old": "layers/MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+    "new": "layers/MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28-h1.png"
+   },
+   {
+    "where": "sill-vase.wheel.sets.sill-vase-cj-cream-fluted-column-25",
+    "old": "layers/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+    "new": "layers/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25-h1.png"
+   },
+   {
+    "where": "sill-vase.wheel.sets.vase-cj-whitewashed-terracotta-amphora-28",
+    "old": "layers/MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+    "new": "layers/MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28-h1.png"
+   }
+  ],
+  "note": "only the layer path changes (new -h1 file); shadows, z, atlas crops unchanged (the fix only removes alpha, so every atlas crop still holds the layer)"
+ }
+}

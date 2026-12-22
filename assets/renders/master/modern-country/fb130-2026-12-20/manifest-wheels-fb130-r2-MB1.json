@@ -1,0 +1,1096 @@
+{
+ "id": "modern-country-master-MB1-wheels-fb130-r2",
+ "frame": "MB1",
+ "room": "master",
+ "style": "modern-country",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB1MC.png",
+ "status": "QA-passed (status/qa/fb130-mc-master-qa.json round2.publishable_now + round-1 publishable_now); HD_PUBLIC=0 only (rule 7)",
+ "note": "The frame has no layer manifest yet; this file carries the QA-passed default rows (`layers`, z = the FB130 cut order) and the whole half wheels on them. Compose: the plate (LANCZOS to the canvas), then per row its shadow (multiply) and its layer (straight alpha) in z order. The dropped d-throw-r is in no stack.",
+ "layers": [
+  {
+   "slot": "bedding",
+   "product": "bedding-cj-washed-linen-natural-set",
+   "step": "d-bedding",
+   "z": 10,
+   "shadow_z": 9,
+   "layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png",
+   "shadow": "shadows/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+   "scratch": "h1",
+   "atlas": {
+    "crop_px": [
+     280,
+     810,
+     1520,
+     510
+    ],
+    "offset": [
+     280,
+     810
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "halo_h1": {
+    "previous_layer": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png\"]: PASS",
+    "alpha_px_before": 349156,
+    "alpha_px_after": 346040,
+    "alpha_bbox_after": [
+     289,
+     851,
+     1731,
+     1270
+    ],
+    "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+   }
+  },
+  {
+   "slot": "pillowcases",
+   "product": "pillowcases-cj-linen-pair-coconut-button",
+   "step": "d-pillowcases",
+   "z": 20,
+   "shadow_z": 19,
+   "layer": "layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+   "shadow": "shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+   "scratch": "qa1",
+   "atlas": {
+    "crop_px": [
+     1062,
+     714,
+     593,
+     216
+    ],
+    "offset": [
+     1062,
+     714
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "throw",
+   "product": "throw-cj-cotton-waffle-ruffle-khaki-150x200",
+   "step": "d-throw",
+   "z": 30,
+   "shadow_z": 29,
+   "layer": "layers/MB1/throw/throw-cj-cotton-waffle-ruffle-khaki-150x200.png",
+   "shadow": "shadows/MB1/throw/throw-cj-cotton-waffle-ruffle-khaki-150x200.png",
+   "scratch": "r2",
+   "atlas": {
+    "crop_px": [
+     375,
+     881,
+     1064,
+     504
+    ],
+    "offset": [
+     375,
+     881
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "bench-throw",
+   "product": "bench-throw-cj-waffle-blanket-200x230-beige",
+   "step": "d-benchthrow",
+   "z": 40,
+   "shadow_z": 39,
+   "layer": "layers/MB1/bench-throw/bench-throw-cj-waffle-blanket-200x230-beige-h1.png",
+   "shadow": "shadows/MB1/bench-throw/bench-throw-cj-waffle-blanket-200x230-beige.png",
+   "scratch": "h1",
+   "atlas": {
+    "crop_px": [
+     215,
+     1058,
+     441,
+     339
+    ],
+    "offset": [
+     215,
+     1058
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "halo_h1": {
+    "previous_layer": "layers/MB1/bench-throw/bench-throw-cj-waffle-blanket-200x230-beige.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/bench-throw/bench-throw-cj-waffle-blanket-200x230-beige.png\"]: PASS",
+    "alpha_px_before": 70289,
+    "alpha_px_after": 70184,
+    "alpha_bbox_after": [
+     226,
+     1066,
+     647,
+     1388
+    ],
+    "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+   }
+  },
+  {
+   "slot": "nightstand-tray",
+   "product": "desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge",
+   "step": "d-tray",
+   "z": 50,
+   "shadow_z": 49,
+   "layer": "layers/MB1/nightstand-tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge.png",
+   "shadow": "shadows/MB1/nightstand-tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge.png",
+   "scratch": "qa1",
+   "atlas": {
+    "crop_px": [
+     894,
+     808,
+     129,
+     49
+    ],
+    "offset": [
+     894,
+     808
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "trinket-dish",
+   "product": "trinket-dish-cj-cream-petal-dish-9",
+   "step": "d-trinket",
+   "z": 60,
+   "shadow_z": 59,
+   "layer": "layers/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9-h1.png",
+   "shadow": "shadows/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9.png",
+   "scratch": "h1",
+   "atlas": {
+    "crop_px": [
+     941,
+     800,
+     65,
+     48
+    ],
+    "offset": [
+     941,
+     800
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "halo_h1": {
+    "previous_layer": "layers/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9.png\"]: PASS",
+    "alpha_px_before": 1162,
+    "alpha_px_after": 1130,
+    "alpha_bbox_after": [
+     949,
+     809,
+     997,
+     836
+    ],
+    "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+   }
+  },
+  {
+   "slot": "shelf-vase-right",
+   "product": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+   "step": "d-shelf",
+   "z": 80,
+   "shadow_z": 79,
+   "layer": "layers/MB1/shelf-vase-right/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar.png",
+   "shadow": "shadows/MB1/shelf-vase-right/open-shelf-ceramics-cj-patina-clay-pitcher-and-jar.png",
+   "scratch": "qa1",
+   "atlas": {
+    "crop_px": [
+     2407,
+     50,
+     208,
+     188
+    ],
+    "offset": [
+     2407,
+     50
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "sill-vase",
+   "product": "sill-vase-cj-cream-fluted-column-25",
+   "step": "d-sill",
+   "z": 90,
+   "shadow_z": 89,
+   "layer": "layers/MB1/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+   "shadow": "shadows/MB1/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+   "scratch": "qa1",
+   "atlas": {
+    "crop_px": [
+     671,
+     646,
+     62,
+     127
+    ],
+    "offset": [
+     671,
+     646
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  }
+ ],
+ "wheels": {
+  "sill-vase": {
+   "slot": "sill-vase",
+   "z": 90,
+   "shadow_z": 89,
+   "default": "sill-vase-cj-cream-fluted-column-25",
+   "order": [
+    "sill-vase-cj-cream-fluted-column-25",
+    "vase-cj-whitewashed-terracotta-amphora-28"
+   ],
+   "sets": {
+    "sill-vase-cj-cream-fluted-column-25": {
+     "step": "d-sill",
+     "slot": "sill-vase",
+     "product": "sill-vase-cj-cream-fluted-column-25",
+     "card": "data/products/master/sill-vase/sill-vase-cj-cream-fluted-column-25.json",
+     "layer": "layers/MB1/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+     "shadow": "shadows/MB1/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+     "scratch": "qa1",
+     "studio": "assets/renders/wheel-studio/warm-modern/master/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB1-d-tray.json",
+     "source": "the frame's default row of this manifest (unchanged)",
+     "alpha_px": 4120,
+     "shadow_px": 13,
+     "bbox_px": [
+      680,
+      655,
+      720,
+      759
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 1.86,
+      "fails": [
+       "LIGHT 68 deg (indicative)",
+       "CONTACT -29.9 L* (indicative)"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.962,
+      "grain_ratio": 1.026
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "104 px from MB0 by the depth ratio; no stem (correct)"
+     },
+     "atlas": {
+      "crop_px": [
+       671,
+       646,
+       62,
+       127
+      ],
+      "offset": [
+       671,
+       646
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null
+    },
+    "vase-cj-whitewashed-terracotta-amphora-28": {
+     "step": "v-sill-2",
+     "slot": "sill-vase",
+     "product": "vase-cj-whitewashed-terracotta-amphora-28",
+     "card": "data/products/vase/vase-cj-whitewashed-terracotta-amphora-28.json",
+     "layer": "layers/MB1/sill-vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+     "shadow": "shadows/MB1/sill-vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+     "scratch": "qa1",
+     "studio": "R-modern-country-master-studio-still-sill-vase-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB1-v-smalls.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, fb130_mc/, wheel_fb128*.py)",
+     "alpha_px": 9794,
+     "shadow_px": 0,
+     "bbox_px": [
+      636,
+      640,
+      727,
+      761
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 1.76,
+      "fails": [
+       "LIGHT 63 deg (indicative)",
+       "CONTACT -20.8 L* (indicative)"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.0,
+      "grain_ratio": 0.943
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "118 px = 28 cm against the default's 104 px/24.7 cm"
+     },
+     "atlas": {
+      "crop_px": [
+       627,
+       631,
+       110,
+       140
+      ],
+      "offset": [
+       627,
+       631
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   },
+   "note": "a half wheel (2 options, room-wheel 8); the third waits (status/fb130-wheels.json modern_country_master.waiting)"
+  },
+  "trinket-dish": {
+   "slot": "trinket-dish",
+   "z": 60,
+   "shadow_z": 59,
+   "default": "trinket-dish-cj-cream-petal-dish-9",
+   "order": [
+    "trinket-dish-cj-cream-petal-dish-9",
+    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5"
+   ],
+   "sets": {
+    "trinket-dish-cj-cream-petal-dish-9": {
+     "step": "d-trinket",
+     "slot": "trinket-dish",
+     "product": "trinket-dish-cj-cream-petal-dish-9",
+     "card": "data/products/master/trinket-dish/trinket-dish-cj-cream-petal-dish-9.json",
+     "layer": "layers/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9-h1.png",
+     "shadow": "shadows/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9.png",
+     "scratch": "h1",
+     "studio": "R-modern-country-master-studio-still-trinket-dish-1",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB1-d-tray.json",
+     "source": "the frame's default row of this manifest (unchanged)",
+     "alpha_px": 1130,
+     "shadow_px": 57,
+     "bbox_px": [
+      951,
+      810,
+      994,
+      833
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.061,
+      "grain_ratio": 0.935
+     },
+     "qa": {
+      "verdict": "PASS"
+     },
+     "atlas": {
+      "crop_px": [
+       941,
+       800,
+       65,
+       48
+      ],
+      "offset": [
+       941,
+       800
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null,
+     "halo_h1": {
+      "previous_layer": "layers/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9.png\"]: PASS",
+      "alpha_px_before": 1162,
+      "alpha_px_after": 1130,
+      "alpha_bbox_after": [
+       949,
+       809,
+       997,
+       836
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 1162
+     }
+    },
+    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5": {
+     "step": "v-smalls",
+     "slot": "trinket-dish",
+     "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+     "card": "data/products/master/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.json",
+     "layer": "layers/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+     "shadow": "shadows/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+     "scratch": "qa1",
+     "studio": "R-nordic-master-studio-still-trinket-dish-3",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB1-v-smalls.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, fb130_mc/, wheel_fb128*.py)",
+     "alpha_px": 914,
+     "shadow_px": 0,
+     "bbox_px": [
+      937,
+      815,
+      977,
+      833
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 1.0,
+      "fails": [
+       "LIGHT 131 deg (indicative)"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.014,
+      "grain_ratio": null
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "42 px = 0.94 of the default dish; the tray under it is not exposed at x2"
+     },
+     "atlas": {
+      "crop_px": [
+       926,
+       804,
+       63,
+       41
+      ],
+      "offset": [
+       926,
+       804
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   },
+   "note": "a half wheel (2 options, room-wheel 8); the third waits (status/fb130-wheels.json modern_country_master.waiting)",
+   "qa_note": "sits on d-tray (pass)"
+  },
+  "pillowcases": {
+   "slot": "pillowcases",
+   "z": 20,
+   "shadow_z": 19,
+   "default": "pillowcases-cj-linen-pair-coconut-button",
+   "order": [
+    "pillowcases-cj-linen-pair-coconut-button",
+    "pillowcases-cj-washed-linen-double-ruffle-48x74"
+   ],
+   "sets": {
+    "pillowcases-cj-linen-pair-coconut-button": {
+     "step": "d-pillowcases",
+     "slot": "pillowcases",
+     "product": "pillowcases-cj-linen-pair-coconut-button",
+     "card": "data/products/master/pillowcases/pillowcases-cj-linen-pair-coconut-button.json",
+     "layer": "layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+     "shadow": "shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+     "scratch": "qa1",
+     "studio": "R-nordic-master-studio-still-pillowcases-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB1-d-pillowcases.json",
+     "source": "the frame's default row of this manifest (unchanged)",
+     "alpha_px": 93425,
+     "shadow_px": 1484,
+     "bbox_px": [
+      1071,
+      723,
+      1645,
+      921
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.122,
+      "grain_ratio": 0.937
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "refit 0.92 to the brief's pair width; buttons at the inner end (low, designer may note); clean edges"
+     },
+     "atlas": {
+      "crop_px": [
+       1062,
+       714,
+       593,
+       216
+      ],
+      "offset": [
+       1062,
+       714
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null
+    },
+    "pillowcases-cj-washed-linen-double-ruffle-48x74": {
+     "step": "v-pillowcases-2",
+     "slot": "pillowcases",
+     "product": "pillowcases-cj-washed-linen-double-ruffle-48x74",
+     "card": "data/products/master/pillowcases/pillowcases-cj-washed-linen-double-ruffle-48x74.json",
+     "layer": "layers/MB1/pillowcases/pillowcases-cj-washed-linen-double-ruffle-48x74.png",
+     "shadow": "shadows/MB1/pillowcases/pillowcases-cj-washed-linen-double-ruffle-48x74.png",
+     "scratch": "qa1",
+     "studio": "R-modern-country-master-studio-still-pillowcases-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB1-v-pillowcases-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, fb130_mc/, wheel_fb128*.py)",
+     "alpha_px": 89177,
+     "shadow_px": 2070,
+     "bbox_px": [
+      1079,
+      725,
+      1664,
+      921
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.919,
+      "grain_ratio": 0.878
+     },
+     "qa": {
+      "verdict": "PASS"
+     },
+     "atlas": {
+      "crop_px": [
+       1071,
+       716,
+       603,
+       228
+      ],
+      "offset": [
+       1071,
+       716
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   },
+   "note": "a half wheel (2 options, room-wheel 8); the third waits (status/fb130-wheels.json modern_country_master.waiting)",
+   "qa_note": "sits on d-bedding (pass); the MB1 bedding wheel waits, so v-bedding-2 is not offered"
+  }
+ },
+ "sill-vase": {
+  "wheel": {
+   "slot": "sill-vase",
+   "z": 90,
+   "shadow_z": 89,
+   "default": "sill-vase-cj-cream-fluted-column-25",
+   "order": [
+    "sill-vase-cj-cream-fluted-column-25",
+    "vase-cj-whitewashed-terracotta-amphora-28"
+   ],
+   "sets": {
+    "sill-vase-cj-cream-fluted-column-25": {
+     "step": "d-sill",
+     "slot": "sill-vase",
+     "product": "sill-vase-cj-cream-fluted-column-25",
+     "card": "data/products/master/sill-vase/sill-vase-cj-cream-fluted-column-25.json",
+     "layer": "layers/MB1/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+     "shadow": "shadows/MB1/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+     "scratch": "qa1",
+     "studio": "assets/renders/wheel-studio/warm-modern/master/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB1-d-tray.json",
+     "source": "the frame's default row of this manifest (unchanged)",
+     "alpha_px": 4120,
+     "shadow_px": 13,
+     "bbox_px": [
+      680,
+      655,
+      720,
+      759
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 1.86,
+      "fails": [
+       "LIGHT 68 deg (indicative)",
+       "CONTACT -29.9 L* (indicative)"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.962,
+      "grain_ratio": 1.026
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "104 px from MB0 by the depth ratio; no stem (correct)"
+     },
+     "atlas": {
+      "crop_px": [
+       671,
+       646,
+       62,
+       127
+      ],
+      "offset": [
+       671,
+       646
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null
+    },
+    "vase-cj-whitewashed-terracotta-amphora-28": {
+     "step": "v-sill-2",
+     "slot": "sill-vase",
+     "product": "vase-cj-whitewashed-terracotta-amphora-28",
+     "card": "data/products/vase/vase-cj-whitewashed-terracotta-amphora-28.json",
+     "layer": "layers/MB1/sill-vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+     "shadow": "shadows/MB1/sill-vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+     "scratch": "qa1",
+     "studio": "R-modern-country-master-studio-still-sill-vase-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB1-v-smalls.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, fb130_mc/, wheel_fb128*.py)",
+     "alpha_px": 9794,
+     "shadow_px": 0,
+     "bbox_px": [
+      636,
+      640,
+      727,
+      761
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 1.76,
+      "fails": [
+       "LIGHT 63 deg (indicative)",
+       "CONTACT -20.8 L* (indicative)"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.0,
+      "grain_ratio": 0.943
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "118 px = 28 cm against the default's 104 px/24.7 cm"
+     },
+     "atlas": {
+      "crop_px": [
+       627,
+       631,
+       110,
+       140
+      ],
+      "offset": [
+       627,
+       631
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   },
+   "note": "a half wheel (2 options, room-wheel 8); the third waits (status/fb130-wheels.json modern_country_master.waiting)"
+  }
+ },
+ "trinket-dish": {
+  "wheel": {
+   "slot": "trinket-dish",
+   "z": 60,
+   "shadow_z": 59,
+   "default": "trinket-dish-cj-cream-petal-dish-9",
+   "order": [
+    "trinket-dish-cj-cream-petal-dish-9",
+    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5"
+   ],
+   "sets": {
+    "trinket-dish-cj-cream-petal-dish-9": {
+     "step": "d-trinket",
+     "slot": "trinket-dish",
+     "product": "trinket-dish-cj-cream-petal-dish-9",
+     "card": "data/products/master/trinket-dish/trinket-dish-cj-cream-petal-dish-9.json",
+     "layer": "layers/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9-h1.png",
+     "shadow": "shadows/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9.png",
+     "scratch": "h1",
+     "studio": "R-modern-country-master-studio-still-trinket-dish-1",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB1-d-tray.json",
+     "source": "the frame's default row of this manifest (unchanged)",
+     "alpha_px": 1130,
+     "shadow_px": 57,
+     "bbox_px": [
+      951,
+      810,
+      994,
+      833
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.061,
+      "grain_ratio": 0.935
+     },
+     "qa": {
+      "verdict": "PASS"
+     },
+     "atlas": {
+      "crop_px": [
+       941,
+       800,
+       65,
+       48
+      ],
+      "offset": [
+       941,
+       800
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null,
+     "halo_h1": {
+      "previous_layer": "layers/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9.png\"]: PASS",
+      "alpha_px_before": 1162,
+      "alpha_px_after": 1130,
+      "alpha_bbox_after": [
+       949,
+       809,
+       997,
+       836
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 1162
+     }
+    },
+    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5": {
+     "step": "v-smalls",
+     "slot": "trinket-dish",
+     "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+     "card": "data/products/master/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.json",
+     "layer": "layers/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+     "shadow": "shadows/MB1/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.png",
+     "scratch": "qa1",
+     "studio": "R-nordic-master-studio-still-trinket-dish-3",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB1-v-smalls.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, fb130_mc/, wheel_fb128*.py)",
+     "alpha_px": 914,
+     "shadow_px": 0,
+     "bbox_px": [
+      937,
+      815,
+      977,
+      833
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 1.0,
+      "fails": [
+       "LIGHT 131 deg (indicative)"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.014,
+      "grain_ratio": null
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "42 px = 0.94 of the default dish; the tray under it is not exposed at x2"
+     },
+     "atlas": {
+      "crop_px": [
+       926,
+       804,
+       63,
+       41
+      ],
+      "offset": [
+       926,
+       804
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   },
+   "note": "a half wheel (2 options, room-wheel 8); the third waits (status/fb130-wheels.json modern_country_master.waiting)",
+   "qa_note": "sits on d-tray (pass)"
+  }
+ },
+ "pillowcases": {
+  "wheel": {
+   "slot": "pillowcases",
+   "z": 20,
+   "shadow_z": 19,
+   "default": "pillowcases-cj-linen-pair-coconut-button",
+   "order": [
+    "pillowcases-cj-linen-pair-coconut-button",
+    "pillowcases-cj-washed-linen-double-ruffle-48x74"
+   ],
+   "sets": {
+    "pillowcases-cj-linen-pair-coconut-button": {
+     "step": "d-pillowcases",
+     "slot": "pillowcases",
+     "product": "pillowcases-cj-linen-pair-coconut-button",
+     "card": "data/products/master/pillowcases/pillowcases-cj-linen-pair-coconut-button.json",
+     "layer": "layers/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+     "shadow": "shadows/MB1/pillowcases/pillowcases-cj-linen-pair-coconut-button.png",
+     "scratch": "qa1",
+     "studio": "R-nordic-master-studio-still-pillowcases-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB1-d-pillowcases.json",
+     "source": "the frame's default row of this manifest (unchanged)",
+     "alpha_px": 93425,
+     "shadow_px": 1484,
+     "bbox_px": [
+      1071,
+      723,
+      1645,
+      921
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.122,
+      "grain_ratio": 0.937
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "refit 0.92 to the brief's pair width; buttons at the inner end (low, designer may note); clean edges"
+     },
+     "atlas": {
+      "crop_px": [
+       1062,
+       714,
+       593,
+       216
+      ],
+      "offset": [
+       1062,
+       714
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null
+    },
+    "pillowcases-cj-washed-linen-double-ruffle-48x74": {
+     "step": "v-pillowcases-2",
+     "slot": "pillowcases",
+     "product": "pillowcases-cj-washed-linen-double-ruffle-48x74",
+     "card": "data/products/master/pillowcases/pillowcases-cj-washed-linen-double-ruffle-48x74.json",
+     "layer": "layers/MB1/pillowcases/pillowcases-cj-washed-linen-double-ruffle-48x74.png",
+     "shadow": "shadows/MB1/pillowcases/pillowcases-cj-washed-linen-double-ruffle-48x74.png",
+     "scratch": "qa1",
+     "studio": "R-modern-country-master-studio-still-pillowcases-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-MC-MB1-v-pillowcases-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, fb130_mc/, wheel_fb128*.py)",
+     "alpha_px": 89177,
+     "shadow_px": 2070,
+     "bbox_px": [
+      1079,
+      725,
+      1664,
+      921
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.919,
+      "grain_ratio": 0.878
+     },
+     "qa": {
+      "verdict": "PASS"
+     },
+     "atlas": {
+      "crop_px": [
+       1071,
+       716,
+       603,
+       228
+      ],
+      "offset": [
+       1071,
+       716
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   },
+   "note": "a half wheel (2 options, room-wheel 8); the third waits (status/fb130-wheels.json modern_country_master.waiting)",
+   "qa_note": "sits on d-bedding (pass); the MB1 bedding wheel waits, so v-bedding-2 is not offered"
+  }
+ },
+ "wheels_fb130": {
+  "date": "2026-12-20",
+  "brief": "status/fb130-wheels.json modern_country_master",
+  "qa": "status/qa/fb130-mc-master-qa.json publishable_now",
+  "status": "QA-passed (status/qa/fb130-mc-master-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/fb130_mc/publish_mc.py",
+  "repocheck": "scripts/render/fb130_mc/repocheck_mc.py",
+  "published": {
+   "default_rows": [
+    "d-bedding",
+    "d-tray",
+    "d-shelf",
+    "d-sill",
+    "d-trinket",
+    "d-pillowcases"
+   ],
+   "whole_half_wheels": {
+    "sill-vase": [
+     "d-sill",
+     "v-sill-2"
+    ],
+    "trinket-dish": [
+     "d-trinket",
+     "v-smalls"
+    ],
+    "pillowcases": [
+     "d-pillowcases",
+     "v-pillowcases-2"
+    ]
+   }
+  },
+  "kept_out": [
+   "d-benchthrow",
+   "d-candles",
+   "d-throw",
+   "v-bedding-2",
+   "v-candles-2"
+  ],
+  "dropped": [],
+  "atlas": "review manifest only: the atlas pages are the site build's (make-tour-room.ts, frontend-dev); each row/set carries its atlas crop and offset; 0 share-build files added",
+  "notes": [
+   "the bed reads complete without the throw and the bench throw (both fail); the bedding wheel waits for v-bedding-2"
+  ]
+ },
+ "wheels_fb130_r2": {
+  "date": "2026-12-20",
+  "brief": "manager FB130 round 3 part A ($0): publish exactly the QA round-2 additions",
+  "qa": "status/qa/fb130-mc-master-qa.json round2.publishable_now",
+  "status": "QA-passed (status/qa/fb130-mc-master-qa.json round2.publishable_now + round-1 publishable_now); HD_PUBLIC=0 only (rule 7)",
+  "previous": "manifest-wheels-fb130-MB1.json",
+  "tool": "scripts/render/fb130_mc/publish_mc_r2.py",
+  "repocheck": "scripts/render/fb130_mc/repocheck_mc.py --r2",
+  "added": {
+   "default_rows": [
+    "d-throw",
+    "d-benchthrow"
+   ],
+   "whole_half_wheels": {}
+  },
+  "kept_out": [
+   "d-candles",
+   "v-bedding-2",
+   "v-candles-2"
+  ],
+  "notes": [
+   "both sit on passed layers (d-bedding, plate bench); the MB1 bedding wheel still waits for v-bedding-2"
+  ]
+ },
+ "halo_h1": {
+  "date": "2026-12-20",
+  "brief": "manager FB-R1 part A1: publish the 36 QA-passed halo-sweep fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/halo-sweep-2026-12-20-qa.json",
+  "status": "QA-passed (status/qa/halo-sweep-2026-12-20-qa.json, halo-sweep fix of the previous file); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/halo_sweep/publish_h1.py",
+  "previous": "git history of this file",
+  "sweep": "status/halo-sweep-2026-12-20.json",
+  "new_files_suffix": "-h1",
+  "repointed": [
+   {
+    "where": "layers[0]",
+    "old": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+    "new": "layers/MB1/bedding/bedding-cj-washed-linen-natural-set-h1.png"
+   },
+   {
+    "where": "layers[3]",
+    "old": "layers/MB1/bench-throw/bench-throw-cj-waffle-blanket-200x230-beige.png",
+    "new": "layers/MB1/bench-throw/bench-throw-cj-waffle-blanket-200x230-beige-h1.png"
+   },
+   {
+    "where": "layers[5]",
+    "old": "layers/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9.png",
+    "new": "layers/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9-h1.png"
+   },
+   {
+    "where": "wheels.trinket-dish.sets.trinket-dish-cj-cream-petal-dish-9",
+    "old": "layers/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9.png",
+    "new": "layers/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9-h1.png"
+   },
+   {
+    "where": "trinket-dish.wheel.sets.trinket-dish-cj-cream-petal-dish-9",
+    "old": "layers/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9.png",
+    "new": "layers/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9-h1.png"
+   }
+  ],
+  "note": "only the layer path changes (new -h1 file); shadows, z, atlas crops unchanged (the fix only removes alpha, so every atlas crop still holds the layer)"
+ }
+}

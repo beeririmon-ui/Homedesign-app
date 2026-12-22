@@ -1,0 +1,86 @@
+{
+ "asset_id": "R-nordic-bath-studio-still-ceiling-light-1",
+ "round": "fb123-stills-new-2026-12-19",
+ "date": "2026-12-19",
+ "card_id": "ceiling-light-cj-opal-glass-drum-flush-32",
+ "option": null,
+ "sku": null,
+ "model": "nano-banana-2 (gemini-3.1-flash-image)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "image_size": "1K"
+ },
+ "input": "none (text only)",
+ "seed": "not seedable (Gemini image API: no seed parameter)",
+ "prompt": "Studio product photograph of one flush ceiling light, exactly as described, shown alone. GEOMETRY FIRST: a round milky opal glass shade 32 cm across and 13 cm tall, about 2.5 times as wide as it is tall, shaped like a soft squat pumpkin in two rounded tiers: a wide, softly rounded lower tier and a slightly narrower rounded upper tier stepped in above it. The top of the upper tier is a flat round face that mounts directly against the ceiling: there is no stem, no rod, no chain, no metal canopy, no collar, no ring and no gap above the glass. A small round chrome finial sits at the centre of the underside. FINISH: smooth satin opal white glass (#F3F0EA). The lamp is switched on and glows a soft warm 2700 K from within; the light stays inside the glass and does not light the backdrop. IT IS NOT semi-flush, not on a stem, not a ribbed cylinder, not a pendant. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; no shadow on the backdrop. Camera: seen from slightly below and to the front-left (about 15 degrees below the lamp), the long lens about 90 mm, so the underside, the finial and the full side profile of the shade show; the product centred and filling about 75 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing above it, nothing cropped. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "c73a5f84c1d0bc21",
+ "hex": "#F3F0EA",
+ "hex_source": "card dominant_hex",
+ "shape": {
+  "shape": "A flush ceiling light: a ribbed opal white glass drum 32 cm across and 13 cm tall with two soft rounded tiers, fixed directly to the ceiling with no stem, a small metal centre finial underneath",
+  "staging": "It is shown from slightly below and to the front-left, as if fixed to a ceiling just above the frame, the whole drum in frame.",
+  "not": "no stem, not semi-flush"
+ },
+ "take": 3,
+ "earlier": [
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb122-retake/take1/R-nordic-bath-studio-still-ceiling-light-1.png",
+   "state": "gate-fail",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (12.68; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+137.4%)",
+    "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "70c7d419acf96837",
+   "finished": "2026-12-17T19:16:28+00:00",
+   "cost_usd": 0.0675,
+   "qa_verdict": "borderline",
+   "qa_reasons": [
+    "mount: a short stem (semi-flush); the SKU is a flush drum",
+    "info: dE00 6.83 (exposure-matched) vs SKU photo (gal); eye decided (whole-photo main colour includes props/lighting)",
+    "info: ratio +136% vs the card (3/4-view estimate); eye decided",
+    "info: pixcheck no copy (0 inliers max)"
+   ]
+  },
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/take1/R-nordic-bath-studio-still-ceiling-light-1.png",
+   "state": "gate-fail",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (11.14; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+146.2%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "8baf39c7f7dcbea5",
+   "finished": "2026-12-18T23:38:08+00:00",
+   "cost_usd": 0.1355,
+   "qa_verdict": "eye reject (fb122 retake)",
+   "qa_reasons": null,
+   "round": null
+  }
+ ],
+ "ledger": "status/render-ledger.json#R-nordic-bath-studio-still-ceiling-light-1",
+ "state": "gate-fail",
+ "gates": {
+  "decode_aspect": "pass",
+  "dE00_vs_card": "fail (8.77; exposure not matched: check2.py decides)",
+  "ratio_vs_card": "check (3/4 view) (+146.2%)",
+  "pixcheck": "pass (no copy)",
+  "deferred": [
+   "shadow side (check2.py halo_by_side)",
+   "spec 2.1 (check2.py)",
+   "eye x1 + x2 vs every SKU photo"
+  ]
+ }
+}

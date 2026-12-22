@@ -1,0 +1,43 @@
+{
+  "note": "FB-R1 (2026-12-20, the owner: \"נטמיע את כל המוצרים שכבר נעשו בחדרים הריקים שיש בסיור\"): the nordic C0 frame with its QA-passed products, from render-agent's wheel manifest (manifest-wheels-fb130-C0.json; QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)), behind HD_PUBLIC=0. The frame has no layer manifest yet (MOCK42): `wheels_stack` reads the manifest's `layers` as the default stack (z order) on its approved plate (LANCZOS to the canvas), its wheels and its light rows; superseded rows are left out; the gate is the manifest's own compose (tools/tour/gate_wheels.py, its repocheck). `shared`: its pages go onto the share build's shared sheets and its base is its plate's place on the empty rooms' sheet (tools/make-shared-pages.ts): no file of its own (the Artifact's 511 files). Kinds, names and depths are the site's (depth: from the product's foot in the frame and the camera's height; the order of the reveal only). Generated once by frontend-dev; edit freely.",
+  "room": "entry-c0",
+  "group": "entry",
+  "frame_he": "המסדרון",
+  "style": "nordic",
+  "name_he": "כניסה",
+  "layers": "assets/renders/corridor/nordic/fb130-2026-12-20",
+  "manifest": "manifest-wheels-fb130-C0.json",
+  "wheels_stack": true,
+  "shared": true,
+  "canvas": [2720, 1530],
+  "gate": {
+    "kind": "wheels",
+    "max": 3
+  },
+  "plan": "docs/house-plan.json",
+  "camera_from_manifest": true,
+  "camera_def": {
+    "loc": [2.397, 17.11, 1.2],
+    "lens": 24,
+    "u0": 0.5,
+    "v0": 0.46,
+    "yaw": 0
+  },
+  "camera": "C0",
+  "plan_depth": false,
+  "room_plan": "corridor",
+  "styles": false,
+  "slots_file": "data/slots/corridor.json",
+  "names": "slot-when-provisional",
+  "sample": null,
+  "wheels": [],
+  "slots": {
+    "ceiling-lights": {
+      "card": "ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair",
+      "kind": "hang",
+      "name_he": "מנורות תקרה",
+      "depth_m": 3.0
+    }
+  },
+  "light_pages": "lossy"
+}

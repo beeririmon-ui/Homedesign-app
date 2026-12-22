@@ -1,0 +1,86 @@
+{
+ "asset_id": "R-mediterranean-bath-studio-still-wall-sconce-2",
+ "round": "fb123-stills-new-2026-12-19",
+ "date": "2026-12-19",
+ "card_id": "wall-sconce-aliexpress-wabi-sabi-natural-stone-430468",
+ "option": null,
+ "sku": null,
+ "model": "nano-banana-2 (gemini-3.1-flash-image)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "image_size": "1K"
+ },
+ "input": "none (text only)",
+ "seed": "not seedable (Gemini image API: no seed parameter)",
+ "prompt": "Studio product photograph of one wall light, fixed flat to the backdrop wall, exactly as described. GEOMETRY FIRST: a chunky, solid block of natural travertine, 12.5 cm wide, 16 cm tall and 13 cm deep from the wall: only about 1.3 times as tall as it is wide and as deep as it is wide, so it reads as a near-cube, heavy and deep, not slim. Its front and sides are flat with crisp, slightly softened edges; the top and the bottom faces are closed stone with a narrow recessed light opening in each. MATERIAL: honed porous beige travertine (#DCC4A8) with its small natural pits and faint horizontal veins, matte. The lamp is switched off. IT IS NOT a tall slim vase, not a tall narrow slab, not an open-top box or a planter, not a rough rock. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft shadow on the wall behind it, falling slightly to the lower right. Camera: a three-quarter view about 35 degrees from the front, at the height of the product, the lens long (about 90 mm), vertical lines straight, so the front and one side edge of the product are visible; the product centred and filling about 70 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "197b325d51bc160f",
+ "hex": "#DCC4A8",
+ "hex_source": "card dominant_hex",
+ "shape": {
+  "shape": "A small cube of porous beige travertine about 12 x 12 cm, open at the top and bottom so it washes light up and down, fixed flat to the wall",
+  "unlit": true,
+  "not": "a tall slab, not a rough rock"
+ },
+ "take": 3,
+ "earlier": [
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb122-retake/take1/R-mediterranean-bath-studio-still-wall-sconce-2.png",
+   "state": "generated",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fix-in-code (4.45; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-28.2%)",
+    "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "8907d7543f31758f",
+   "finished": "2026-12-18T15:22:20+00:00",
+   "cost_usd": 0.068,
+   "qa_verdict": "fail",
+   "qa_reasons": [
+    "shape: SKU is a 12 x 12 travertine cube; the still is a tall rough stone slab",
+    "info: dE00 7.32 (exposure-matched) vs card hex; eye decided (whole-photo main colour includes props/lighting)",
+    "info: ratio -25% vs the card (3/4-view estimate); eye decided",
+    "info: pixcheck no copy (4 inliers max)"
+   ]
+  },
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/take1/R-mediterranean-bath-studio-still-wall-sconce-2.png",
+   "state": "generated",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "pass (2.04; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-24.9%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "115f77a4b004ae5e",
+   "finished": "2026-12-18T23:22:35+00:00",
+   "cost_usd": 0.136,
+   "qa_verdict": "eye reject (fb122 retake)",
+   "qa_reasons": null,
+   "round": null
+  }
+ ],
+ "ledger": "status/render-ledger.json#R-mediterranean-bath-studio-still-wall-sconce-2",
+ "state": "generated",
+ "gates": {
+  "decode_aspect": "pass",
+  "dE00_vs_card": "fix-in-code (4.33; exposure not matched: check2.py decides)",
+  "ratio_vs_card": "check (3/4 view) (-48.3%)",
+  "pixcheck": "pass (no copy)",
+  "deferred": [
+   "shadow side (check2.py halo_by_side)",
+   "spec 2.1 (check2.py)",
+   "eye x1 + x2 vs every SKU photo"
+  ]
+ }
+}

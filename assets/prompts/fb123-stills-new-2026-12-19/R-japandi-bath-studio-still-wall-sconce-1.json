@@ -1,0 +1,94 @@
+{
+ "asset_id": "R-japandi-bath-studio-still-wall-sconce-1",
+ "round": "fb123-stills-new-2026-12-19",
+ "date": "2026-12-19",
+ "card_id": "vanity-sconces-aliexpress-ip65-updown-white-175",
+ "option": {
+  "sku": "black",
+  "size": "175 x 90 x 28",
+  "power": "12 W warm"
+ },
+ "sku": null,
+ "model": "nano-banana-2 (gemini-3.1-flash-image)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "image_size": "1K"
+ },
+ "input": "none (text only)",
+ "seed": "not seedable (Gemini image API: no seed parameter)",
+ "prompt": "Studio product photograph of one wall light, fixed flat to the backdrop wall, exactly as described. GEOMETRY FIRST: it is a thin plate, not a box. Seen from the front it is a low rectangle 17.5 cm wide and 9 cm tall, about twice as wide as it is tall, with softly rounded corners. Its depth from the wall is only 2.8 cm, less than a third of its height: in this three-quarter view the side edge is a narrow strip, about as thin as a finger. The front face bows outward very gently, like a shallow curved shield. A thin open slot runs along the whole top edge and the whole bottom edge. FINISH: one uniform matte black powder-coated aluminium (#1E1E1E), no visible screws, no logo. The lamp is switched off. IT IS NOT a deep box, not a lunch box, not a speaker or a radiator, not a thick housing, not a vertical slab, not white. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft shadow on the wall behind it, falling slightly to the lower right. Camera: a three-quarter view about 35 degrees from the front, at the height of the product, the lens long (about 90 mm), vertical lines straight, so the front and one side edge of the product are visible; the product centred and filling about 70 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "da30192bda4a84d9",
+ "hex": "#1E1E1E",
+ "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+ "shape": {
+  "shape": "A slim wall light mounted horizontally: a low rectangle 17.5 cm wide and 9 cm tall, only 2.8 cm deep, its front gently curved outward, open slots along the top and bottom edges",
+  "unlit": true,
+  "not": "a tall vertical slab",
+  "size": "17.5 cm wide, 9 cm tall and 2.8 cm deep, about twice as wide as it is tall, mounted with its long side horizontal",
+  "colour": "matte black aluminium",
+  "hex": "#1E1E1E"
+ },
+ "take": 3,
+ "earlier": [
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb122-retake/take1/R-japandi-bath-studio-still-wall-sconce-1.png",
+   "state": "gate-fail",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (9.26; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-48.6%)",
+    "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "49df25f7b39985c8",
+   "finished": "2026-12-17T19:50:28+00:00",
+   "cost_usd": 0.0675,
+   "qa_verdict": "fail",
+   "qa_reasons": [
+    "colour option: the job sells black, the still is white",
+    "info: dE00 19.08 (exposure-matched) vs SKU photo (gal); eye decided (whole-photo main colour includes props/lighting)",
+    "info: ratio -12% vs the card (3/4-view estimate); eye decided",
+    "info: pixcheck no copy (0 inliers max)",
+    "post (studio.py matte + check2 before publish): backdrop dE00 3.35 vs 92/1/7; ring up/left lighter dL 1.2"
+   ]
+  },
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/take1/R-japandi-bath-studio-still-wall-sconce-1.png",
+   "state": "gate-fail",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (53.37; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-58.2%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "a1497f654199a713",
+   "finished": "2026-12-18T23:20:53+00:00",
+   "cost_usd": 0.1355,
+   "qa_verdict": "eye reject (fb122 retake)",
+   "qa_reasons": null,
+   "round": null
+  }
+ ],
+ "ledger": "status/render-ledger.json#R-japandi-bath-studio-still-wall-sconce-1",
+ "state": "gate-fail",
+ "gates": {
+  "decode_aspect": "pass",
+  "dE00_vs_card": "fail (70.93; exposure not matched: check2.py decides)",
+  "ratio_vs_card": "check (3/4 view) (-48.6%)",
+  "pixcheck": "pass (no copy)",
+  "deferred": [
+   "shadow side (check2.py halo_by_side)",
+   "spec 2.1 (check2.py)",
+   "eye x1 + x2 vs every SKU photo"
+  ]
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "asset_id": "R-nordic-hall-studio-still-console-vessel-2",
+ "round": "fb123-stills-new-2026-12-19",
+ "date": "2026-12-19",
+ "card_id": "console-vessel-aliexpress-ceramic-wabi-sabi-vase-906575",
+ "option": null,
+ "sku": null,
+ "model": "nano-banana-2 (gemini-3.1-flash-image)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "image_size": "1K"
+ },
+ "input": "none (text only)",
+ "seed": "not seedable (Gemini image API: no seed parameter)",
+ "prompt": "Studio product photograph of one product (a single piece) exactly as described (same shape, colours and materials): textured white wabi-sabi ceramic vase. A vase 17.5 cm across and 26.5 cm tall, widest at its high rounded shoulder, a very short neck with a small 3 cm opening, the body tapering down to a narrower base; the surface carved with a rough, scratched, stone-like texture. 17.5 cm across and 26.5 cm tall, about 1.5 times as tall as it is wide. Material: Ceramic. Colour: chalky matte white (#DBDAD8). It stands on the floor of the backdrop. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "50c9d0fbc5369a0a",
+ "hex": "#DBDAD8",
+ "hex_source": "stills-shape.json (set by eye from the SKU photo)",
+ "shape": {
+  "name": "textured white wabi-sabi ceramic vase",
+  "shape": "A vase 17.5 cm across and 26.5 cm tall, widest at its high rounded shoulder, a very short neck with a small 3 cm opening, the body tapering down to a narrower base; the surface carved with a rough, scratched, stone-like texture",
+  "colour": "chalky matte white",
+  "hex": "#DBDAD8",
+  "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH",
+  "size": "17.5 cm across and 26.5 cm tall, about 1.5 times as tall as it is wide"
+ },
+ "take": 1,
+ "earlier": [],
+ "ledger": "status/render-ledger.json#R-nordic-hall-studio-still-console-vessel-2",
+ "state": "gate-fail",
+ "gates": {
+  "decode_aspect": "pass",
+  "dE00_vs_card": "fail (7.77; exposure not matched: check2.py decides)",
+  "pixcheck": "pass (no copy)",
+  "deferred": [
+   "shadow side (check2.py halo_by_side)",
+   "spec 2.1 (check2.py)",
+   "eye x1 + x2 vs every SKU photo"
+  ]
+ }
+}

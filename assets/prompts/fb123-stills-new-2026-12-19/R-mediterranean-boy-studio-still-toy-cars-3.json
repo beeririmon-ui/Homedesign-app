@@ -1,0 +1,68 @@
+{
+ "asset_id": "R-mediterranean-boy-studio-still-toy-cars-3",
+ "round": "fb123-stills-new-2026-12-19",
+ "date": "2026-12-19",
+ "card_id": "toy-cars-aliexpress-wooden-toys-beech-wood-138166",
+ "option": null,
+ "sku": null,
+ "model": "nano-banana-2 (gemini-3.1-flash-image)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "image_size": "1K"
+ },
+ "input": "none (text only)",
+ "seed": "not seedable (Gemini image API: no seed parameter)",
+ "prompt": "Studio product photograph of one toy (a single excavator) exactly as described (same shape, colours and materials): wooden toy excavator. One small wooden toy excavator about 9 cm long: a chunky body of light beech with four round wheels, a cab block of darker walnut on top, and a jointed arm of beech ending in a walnut digger bucket. 8.6 cm wide and 5 cm tall, 5.1 cm deep, about 1.7 times as wide as it is tall. It is not a set of vehicles. Material: Wood. Texture: solid beech vehicles with walnut details (sold as three different vehicles). Colour: light natural beech with dark walnut parts (#DDBE93). It stands on the floor of the backdrop. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "a3a64eb538d43a23",
+ "hex": "#DDBE93",
+ "hex_source": "card dominant_hex",
+ "shape": {
+  "name": "wooden toy excavator",
+  "shape": "One small wooden toy excavator about 9 cm long: a chunky body of light beech with four round wheels, a cab block of darker walnut on top, and a jointed arm of beech ending in a walnut digger bucket",
+  "unit": "one toy (a single excavator)",
+  "colour": "light natural beech with dark walnut parts",
+  "not": "a set of vehicles",
+  "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH"
+ },
+ "take": 2,
+ "earlier": [
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/take1/R-mediterranean-boy-studio-still-toy-cars-3.png",
+   "state": "gate-fail",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (7.78; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+72.0%)",
+    "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "45c4c98662219817",
+   "finished": "2026-12-17T21:50:16+00:00",
+   "cost_usd": 0.068,
+   "qa_verdict": "borderline",
+   "qa_reasons": [
+    "unit: three vehicles; the SKU image shows one excavator; confirm what one SKU includes",
+    "info: dE00 13.4 (exposure-matched) vs SKU photo (sku); eye decided (whole-photo main colour includes props/lighting)",
+    "info: pixcheck no copy (6 inliers max)"
+   ],
+   "round": null
+  }
+ ],
+ "ledger": "status/render-ledger.json#R-mediterranean-boy-studio-still-toy-cars-3",
+ "state": "gate-fail",
+ "gates": {
+  "decode_aspect": "pass",
+  "dE00_vs_card": "fail (24.11; exposure not matched: check2.py decides)",
+  "ratio_vs_card": "check (3/4 view) (+59.6%)",
+  "pixcheck": "pass (no copy)",
+  "deferred": [
+   "shadow side (check2.py halo_by_side)",
+   "spec 2.1 (check2.py)",
+   "eye x1 + x2 vs every SKU photo"
+  ]
+ }
+}

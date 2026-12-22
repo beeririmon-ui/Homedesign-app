@@ -1,0 +1,110 @@
+{
+  "note": "FB-R1 (2026-12-20, the owner: \"נטמיע את כל המוצרים שכבר נעשו בחדרים הריקים שיש בסיור\"): the nordic MB1 frame with its QA-passed products, from render-agent's wheel manifest (manifest-wheels-fb128-MB1.json; QA-passed (status/qa/fb128-nordic-wheels-qa.json); HD_PUBLIC=0 only (rule 7)), behind HD_PUBLIC=0. The frame has no layer manifest yet (MOCK42): `wheels_stack` reads the manifest's `layers` as the default stack (z order) on its approved plate (LANCZOS to the canvas), its wheels and its light rows; superseded rows are left out; the gate is the manifest's own compose (tools/tour/gate_wheels.py, its repocheck). `shared`: its pages go onto the share build's shared sheets and its base is its plate's place on the empty rooms' sheet (tools/make-shared-pages.ts): no file of its own (the Artifact's 511 files). Kinds, names and depths are the site's (depth: from the product's foot in the frame and the camera's height; the order of the reveal only). Generated once by frontend-dev; edit freely.",
+  "room": "master-mb1",
+  "group": "master",
+  "frame_he": "מרגלי המיטה",
+  "style": "nordic",
+  "name_he": "חדר שינה",
+  "layers": "assets/renders/master/nordic/fb128-2026-12-19",
+  "manifest": "manifest-wheels-fb128-MB1.json",
+  "wheels_stack": true,
+  "shared": true,
+  "canvas": [2720, 1530],
+  "gate": {
+    "kind": "wheels",
+    "max": 3
+  },
+  "plan": "docs/house-plan.json",
+  "camera_from_manifest": true,
+  "camera_def": {
+    "loc": [1.6, 21.2, 1.05],
+    "lens": 24,
+    "u0": 0.5,
+    "v0": 0.418,
+    "yaw": 33.7
+  },
+  "camera": "MB1",
+  "plan_depth": false,
+  "room_plan": "master",
+  "styles": false,
+  "slots_file": "data/slots/master.json",
+  "names": "slot-when-provisional",
+  "sample": "curtains",
+  "wheels": ["curtains", "pillowcases", "throw", "bedding", "trinket-dish"],
+  "slots": {
+    "rug": {
+      "card": null,
+      "kind": "floor",
+      "name_he": "שטיח",
+      "depth_m": 2.15,
+      "sale": "soon",
+      "sale_he": "בקרוב",
+      "sale_why_he": "ממבחר החנויות השותפות"
+    },
+    "curtains": {
+      "card": "curtains-aliexpress-linen-blend-s-fold-180502",
+      "kind": "wall",
+      "name_he": "וילונות",
+      "depth_m": 3.2
+    },
+    "bedding": {
+      "card": "bedding-cj-washed-linen-natural-set",
+      "kind": "surface",
+      "name_he": "מצעים",
+      "depth_m": 1.2
+    },
+    "pillowcases": {
+      "card": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+      "kind": "surface",
+      "name_he": "ציפיות",
+      "depth_m": 2.69
+    },
+    "cushions": {
+      "card": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+      "kind": "surface",
+      "name_he": "כריות נוי",
+      "depth_m": 3.35
+    },
+    "throw": {
+      "card": "throw-cj-waffle-blanket-200x230-beige",
+      "kind": "surface",
+      "name_he": "שמיכה מקופלת",
+      "depth_m": 1.23
+    },
+    "bedside-sconces": {
+      "card": "bedside-sconces-cj-linen-half-drum-black-trim",
+      "kind": "wall",
+      "name_he": "מנורות קיר ליד המיטה",
+      "depth_m": 3.2,
+      "anchors": [
+        [0.053, 0.69],
+        [0.93, 0.414]
+      ]
+    },
+    "nightstand-vase": {
+      "card": "vase-cj-white-plum-hand-thrown",
+      "kind": "surface",
+      "name_he": "אגרטל על השידה",
+      "depth_m": 4.37
+    },
+    "trinket-dish": {
+      "card": "trinket-dish-cj-organic-ceramic-tray-black",
+      "kind": "surface",
+      "name_he": "צלוחית",
+      "depth_m": 4.25
+    },
+    "candle-holders": {
+      "card": "candle-holders-cj-travertine-pedestal",
+      "kind": "surface",
+      "name_he": "פמוטים",
+      "depth_m": 3.24
+    },
+    "floor-lamp": {
+      "card": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+      "kind": "floor",
+      "name_he": "מנורת רגל",
+      "depth_m": 3.68
+    }
+  },
+  "light_pages": "lossy"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "FB128-MB1-d-vase",
+ "frame": "MB1",
+ "room": "master",
+ "style": "nordic",
+ "slot": "nightstand-vase",
+ "product": "vase-cj-white-plum-hand-thrown",
+ "model": "nano-banana-2 2K i2i (shared edit) + code cut",
+ "tokens": 0,
+ "usd": 0,
+ "edit": "shares the d-bedwall edit (assets/prompts/fb128-nordic-wheels-2026-12-19/MB1-d-bedwall.json): cut from the same registered return with its own zone",
+ "zone": {"boxes": [[962, 700, 1082, 846]], "minus": [[1005, 832, 1110, 860]]},
+ "cut": {"influence": 12, "shadow_below": 0.8},
+ "round3_postfix": {
+  "tool": "scripts/render/fb128_r3/postfix.py",
+  "src": "qa1 (the file published in round 1)",
+  "ops": [
+   {"op": "drop_dark", "args": {"box": [995, 815, 1125, 845], "L_max": 55, "grow": 2}, "px": 575, "why": "the dark edge of the old black tray at the foot"},
+   {"op": "shadow_ring", "args": 14}
+  ],
+  "alpha_px_before": 13352,
+  "alpha_px_after": 12964
+ },
+ "qa": "status/qa/fb128-nordic-wheels-qa.json round3.layers.MB1.d-vase: PASS (replace the published file)",
+ "published": "2026-12-20, FB128 round 4: layers/MB1/nightstand-vase/vase-cj-white-plum-hand-thrown-r3.png and its shadow"
+}

@@ -1,0 +1,2498 @@
+{
+ "id": "nordic-master-MB0-wheels-fb128",
+ "frame": "MB0",
+ "room": "master",
+ "style": "nordic",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/fb119-rooms-2026-12-18/master-prep/plate-nordic-master-MB0.jpg",
+ "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json); HD_PUBLIC=0 only (rule 7)",
+ "note": "MOCK42: the frame has no layer manifest yet; this file carries its default stack (`layers`, z = the FB128 cut order) and the wheels on it. Compose: the plate, then per row its shadow (multiply) and its layer (straight alpha) in z order, then the `light` rows (screen x (1 - max alpha of every row)) over the whole composite.",
+ "layers": [
+  {
+   "slot": "curtains",
+   "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "step": "d-curtains3",
+   "z": 10,
+   "shadow_z": 9,
+   "layer": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "shadow": "shadows/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "bedding",
+   "product": "bedding-cj-washed-linen-natural-set",
+   "step": "d-bedding",
+   "z": 20,
+   "shadow_z": 19,
+   "layer": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png",
+   "shadow": "shadows/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/master/bedding/bedding-cj-washed-linen-natural-set.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "score": 3.0,
+    "fails": [
+     "EDGE x4"
+    ],
+    "sharp_ratio": 1.148,
+    "grain_ratio": 1.043
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round5.layers.MB0.d-bedding: PASS",
+   "halo_h1": {
+    "previous_layer": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png\"]: PASS",
+    "alpha_px_before": 1161827,
+    "alpha_px_after": 1161820,
+    "alpha_bbox_after": [
+     205,
+     869,
+     2509,
+     1526
+    ],
+    "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+   }
+  },
+  {
+   "slot": "pillowcases",
+   "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+   "step": "d-pillowcases-r",
+   "z": 30,
+   "shadow_z": 29,
+   "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9-h1.png",
+   "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "note": "pasted score 0.0 (= before), sharp 0.92, grain 0.80 (at the bound), SHADOW 0 rows",
+    "source": "status/fb128-nordic-wheels.json round9.code_fixes_B (pt9.py)"
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round9.layers.MB0.d-pillowcases-r/r9: PASS (R8-1 closed)",
+   "source": "scratch d-pillowcases-r/r9 (scripts/render/fb128_r9/post9.py + settle9.py), sha256 = round9.code_fixes_B",
+   "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-pillowcases-r.json",
+   "halo_h1": {
+    "previous_layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png\"]: PASS",
+    "alpha_px_before": 112117,
+    "alpha_px_after": 111987,
+    "alpha_bbox_after": [
+     942,
+     758,
+     1762,
+     913
+    ],
+    "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+   }
+  },
+  {
+   "slot": "cushions",
+   "product": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+   "step": "d-cushions",
+   "z": 40,
+   "shadow_z": 39,
+   "layer": "layers/MB0/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master-r7.png",
+   "shadow": "shadows/MB0/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master-r7.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/master/cushions/cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "score": 0.0,
+    "fails": [],
+    "sharp_ratio": 0.97,
+    "grain_ratio": 0.925
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round7.layers.MB0.d-cushions: PASS"
+  },
+  {
+   "slot": "throw",
+   "product": "throw-cj-waffle-blanket-200x230-beige",
+   "step": "d-throw",
+   "z": 50,
+   "shadow_z": 49,
+   "layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png",
+   "shadow": "shadows/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/master/throw/throw-cj-waffle-blanket-200x230-beige.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "score": 0.0,
+    "fails": [],
+    "sharp_ratio": 0.995,
+    "grain_ratio": 0.988
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round3.layers.MB0.d-throw: PASS",
+   "fb_r1_b1": {
+    "previous_layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json round2.items[\"1 nordic MB0 waffle throw r5 beige (d-throw, DEFAULT)\"]: PASS",
+    "record": "status/halo-sweep-2026-12-20.json partB.fixes[\"nordic MB0 throw beige r5 (d-throw, DEFAULT)\"]",
+    "job": "throw_rim",
+    "alpha_px_before": 183957,
+    "alpha_px_after": 184247,
+    "alpha_bbox_after": [
+     383,
+     1003,
+     2398,
+     1382
+    ],
+    "shadow": "unchanged (b1 shadow byte-identical)"
+   }
+  },
+  {
+   "slot": "bedside-sconces",
+   "product": "bedside-sconces-cj-linen-half-drum-black-trim",
+   "step": "d-bedwall-r",
+   "z": 60,
+   "shadow_z": 59,
+   "layer": "layers/MB0/bedside-sconces/bedside-sconces-cj-linen-half-drum-black-trim-r4.png",
+   "shadow": "shadows/MB0/bedside-sconces/bedside-sconces-cj-linen-half-drum-black-trim-r4.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/master/bedside-sconces/bedside-sconces-cj-linen-half-drum-black-trim.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "score": 3.0,
+    "fails": [
+     "EDGE x1",
+     "LAMP NOT lit"
+    ],
+    "sharp_ratio": 1.141,
+    "grain_ratio": 1.061
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round4.layers.MB0.d-bedwall-r: PASS"
+  },
+  {
+   "slot": "nightstand-vase",
+   "product": "vase-cj-white-plum-hand-thrown",
+   "step": "d-vase",
+   "z": 70,
+   "shadow_z": 69,
+   "layer": "layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9-h1.png",
+   "shadow": "shadows/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/vase/vase-cj-white-plum-hand-thrown.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "note": "pasted score 0.62 (default before 0.47), sharp 0.93, grain 1.065, only CONTACT (indicative)",
+    "source": "status/fb128-nordic-wheels.json round9.code_fixes_B (pt9.py)"
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round9.layers.MB0.d-vase/r9: PASS with a size exception",
+   "source": "scratch d-vase/r9 (scripts/render/fb128_r9/post9.py + settle9.py), sha256 = round9.code_fixes_B",
+   "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-bedwall.json",
+   "qa_exception": "QA exception (round9.layers.MB0.d-vase/r9): size h 0.93 of the 33 cm card (174 px against 187.3 expected; w 0.98, H/W -4.5%). Granted for this layer only; not a general licence",
+   "halo_h1": {
+    "previous_layer": "layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png\"]: PASS",
+    "alpha_px_before": 15807,
+    "alpha_px_after": 15806,
+    "alpha_bbox_after": [
+     573,
+     808,
+     700,
+     985
+    ],
+    "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+   }
+  },
+  {
+   "slot": "trinket-dish",
+   "product": "trinket-dish-cj-organic-ceramic-tray-black",
+   "step": "d-trinket-r",
+   "z": 80,
+   "shadow_z": 79,
+   "layer": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10-h1.png",
+   "shadow": "shadows/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/master/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "note": "score 0.15 (= before), sharp 1.019, grain 0.939",
+    "pixcheck": "no copy / no copy (x1 / x3)",
+    "source": "status/fb128-nordic-wheels.json round10.code_fixes_B (pt10.py, pix10.py)"
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round10.layers.MB0.d-trinket-r/r10: PASS (ruling 6; R3-4 hold closed)",
+   "source": "scratch d-trinket-r/r10 (scripts/render/fb128_r10/post10.py), sha256 = round10.code_fixes_B",
+   "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-trinket-r.json",
+   "sku": "CJYD314160101AZ",
+   "colour_note": "colour: the Sand SKU CJYD314160101AZ (#D6C3A3), recoloured in code per ruling 6 (status/fb128-nordic-wheels.json round10.code_fixes_B trinket_dE); the card's in_room flag still names the black SKU (data/ is not edited by the render agent: the manager / sourcing-agent updates the card)",
+   "halo_h1": {
+    "previous_layer": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png\"]: PASS",
+    "alpha_px_before": 3106,
+    "alpha_px_after": 3082,
+    "alpha_bbox_after": [
+     595,
+     976,
+     695,
+     1010
+    ],
+    "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+   }
+  },
+  {
+   "slot": "candle-holders",
+   "product": "candle-holders-cj-travertine-pedestal",
+   "step": "d-candles",
+   "z": 90,
+   "shadow_z": 89,
+   "layer": "layers/MB0/candle-holders/candle-holders-cj-travertine-pedestal-r9.png",
+   "shadow": "shadows/MB0/candle-holders/candle-holders-cj-travertine-pedestal-r9.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/candle-holders/candle-holders-cj-travertine-pedestal.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "note": "GATE MISS for QA to rule: pasted SHARP 0.60 (band 0.85-1.15; before 0.91). The old 0.91 came from the fringe itself (qa8 RGB with the new alpha measures 0.93, the new RGB with the old alpha 0.54): the clean edge is a 1-px anti-aliased step against a wall of nearly the same tone. The finish's own sharpen (edge unsharp 2.4) reaches 0.82-0.88 only by bringing the dotted fringe back, so it was not used. Grain settled 0.78 -> 0.92; score 3.42 (before 1.5). The eye: clean at x1 and x2",
+    "source": "status/fb128-nordic-wheels.json round9.code_fixes_B (pt9.py)"
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round9.layers.MB0.d-candles/r9: PASS with a SHARP gate exception (0.60 against 0.85-1.15)",
+   "source": "scratch d-candles/r9 (scripts/render/fb128_r9/post9.py + settle9.py), sha256 = round9.code_fixes_B",
+   "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-bedwall.json",
+   "qa_exception": "QA exception (round9.layers.MB0.d-candles/r9): pasted SHARP 0.60 against the 0.85-1.15 band, ruled by eye (the clean 1-px edge against a wall of nearly the same tone). Granted for this layer only"
+  },
+  {
+   "slot": "floor-lamp",
+   "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+   "step": "d-right",
+   "z": 100,
+   "shadow_z": 99,
+   "layer": "layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+   "shadow": "shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "note": "score 1.0 (= before; only the known LAMP flag), sharp 1.076, grain 0.884",
+    "pixcheck": "no copy / no copy (x1 / x3)",
+    "source": "status/fb128-nordic-wheels.json round10.code_fixes_B (pt10.py, pix10.py)"
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round10.layers.MB0.d-right/r10: PASS (R9-1 and R9-3 closed)",
+   "source": "scratch d-right/r10 (scripts/render/fb128_r10/post10.py), sha256 = round10.code_fixes_B",
+   "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-right.json"
+  },
+  {
+   "slot": "magazine-holder",
+   "product": "magazine-holder-cj-felt-log-basket",
+   "step": "d-magazine",
+   "z": 110,
+   "shadow_z": 109,
+   "layer": "layers/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
+   "shadow": "shadows/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "card": "data/products/magazine-holder/magazine-holder-cj-felt-log-basket.json",
+   "rnd2": {
+    "changed_outside": 0
+   },
+   "pasted": {
+    "note": "score 2.0 (= before; LIGHT 79 deg and CONTACT -28.0 L* indicative, CONTACT was -42.7), sharp 1.078, grain 0.976",
+    "pixcheck": "no copy / no copy (x1 / x3)",
+    "source": "status/fb128-nordic-wheels.json round10.code_fixes_B (pt10.py, pix10.py)"
+   },
+   "qa": "status/qa/fb128-nordic-wheels-qa.json round10.layers.MB0.d-magazine/r10: PASS (R9-2 closed)",
+   "source": "scratch d-magazine/r10 (scripts/render/fb128_r10/post10.py), sha256 = round10.code_fixes_B",
+   "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-right.json",
+   "goes_with": "d-right (floor-lamp): the lamp's lower middle leg lives in this layer; published together"
+  }
+ ],
+ "wheels": {
+  "curtains": {
+   "slot": "curtains",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "order": [
+    "curtains-aliexpress-linen-blend-s-fold-180502",
+    "curtains-cj-japanese-linen-half-shade",
+    "curtains-aliexpress-cotton-linen-curtain-look-902882"
+   ],
+   "sets": {
+    "curtains-aliexpress-linen-blend-s-fold-180502": {
+     "step": "d-curtains3",
+     "slot": "curtains",
+     "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+     "card": "data/products/curtains/curtains-aliexpress-linen-blend-s-fold-180502.json",
+     "layer": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "shadow": "shadows/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/living-room/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-curtains3.json",
+     "source": "the frame's default row of this manifest (unchanged)",
+     "alpha_px": null,
+     "bbox_px": [
+      331,
+      4,
+      565,
+      1329
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 133,
+      "median_residual_px": 0.648,
+      "unchanged_share": 0.5237
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.911,
+      "grain_ratio": 1.08
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "refit": null,
+     "qa": {
+      "verdict": "PASS",
+      "note": "low: soft vertical ghost by the sill and the known notch at the nightstand corner, under the x2 threshold"
+     },
+     "light": null,
+     "default": true
+    },
+    "curtains-cj-japanese-linen-half-shade": {
+     "step": "v-curtains-2",
+     "slot": "curtains",
+     "product": "curtains-cj-japanese-linen-half-shade",
+     "card": "data/products/curtains/curtains-cj-japanese-linen-half-shade.json",
+     "layer": "layers/MB0/curtains/curtains-cj-japanese-linen-half-shade.png",
+     "shadow": "shadows/MB0/curtains/curtains-cj-japanese-linen-half-shade.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-curtains-2.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-curtains-2.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py)",
+     "alpha_px": null,
+     "bbox_px": [
+      364,
+      4,
+      562,
+      1174
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 326,
+      "median_residual_px": 0.547,
+      "unchanged_share": 0.5187
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.879,
+      "grain_ratio": 1.096
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "refit": null,
+     "qa": {
+      "verdict": "PASS"
+     },
+     "light": null,
+     "default": false
+    },
+    "curtains-aliexpress-cotton-linen-curtain-look-902882": {
+     "step": "v-curtains-3",
+     "slot": "curtains",
+     "product": "curtains-aliexpress-cotton-linen-curtain-look-902882",
+     "card": "data/products/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.json",
+     "layer": "layers/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882-h1.png",
+     "shadow": "shadows/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-curtains-3.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-curtains-3.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py)",
+     "alpha_px": 175509,
+     "bbox_px": [
+      341,
+      4,
+      565,
+      1174
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 406,
+      "median_residual_px": 0.546,
+      "unchanged_share": 0.7963
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.019,
+      "grain_ratio": 0.897
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "refit": null,
+     "qa": {
+      "verdict": "PASS",
+      "note": "beige, matches our still curtains-3"
+     },
+     "light": null,
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png\"]: PASS",
+      "alpha_px_before": 175539,
+      "alpha_px_after": 175509,
+      "alpha_bbox_after": [
+       339,
+       3,
+       567,
+       1176
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": null
+     }
+    }
+   }
+  },
+  "throw": {
+   "slot": "throw",
+   "z": 50,
+   "shadow_z": 49,
+   "default": "throw-cj-waffle-blanket-200x230-beige",
+   "order": [
+    "throw-cj-waffle-blanket-200x230-beige",
+    "throw-cj-cotton-linen-light-gray-200x230",
+    "throw-cj-waffle-blanket-200x230-light-grey"
+   ],
+   "sets": {
+    "throw-cj-waffle-blanket-200x230-beige": {
+     "step": "d-throw",
+     "slot": "throw",
+     "product": "throw-cj-waffle-blanket-200x230-beige",
+     "card": "data/products/master/throw/throw-cj-waffle-blanket-200x230-beige.json",
+     "layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png",
+     "shadow": "shadows/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
+     "studio": "assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-throw-1.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-throw.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 184247,
+     "shadow_px": 16895,
+     "bbox_px": [
+      383,
+      1003,
+      2398,
+      1382
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 263,
+      "median_residual_px": 0.677,
+      "unchanged_share": 0.8489
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.995,
+      "grain_ratio": 0.988
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "with d-bedding: no default-duvet strips. Blocked by d-bedding",
+      "round": "round3"
+     },
+     "light": null,
+     "default": true,
+     "fb_r1_b1": {
+      "previous_layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json round2.items[\"1 nordic MB0 waffle throw r5 beige (d-throw, DEFAULT)\"]: PASS",
+      "record": "status/halo-sweep-2026-12-20.json partB.fixes[\"nordic MB0 throw beige r5 (d-throw, DEFAULT)\"]",
+      "job": "throw_rim",
+      "alpha_px_before": 183957,
+      "alpha_px_after": 184247,
+      "alpha_bbox_after": [
+       383,
+       1003,
+       2398,
+       1382
+      ],
+      "shadow": "unchanged (b1 shadow byte-identical)",
+      "alpha_px_field_before": 209156,
+      "shadow_px_field_before": 30133,
+      "bbox_px_field_before": [
+       274,
+       1001,
+       2399,
+       1403
+      ]
+     }
+    },
+    "throw-cj-cotton-linen-light-gray-200x230": {
+     "step": "v-throw-2",
+     "slot": "throw",
+     "product": "throw-cj-cotton-linen-light-gray-200x230",
+     "card": "data/products/master/throw/throw-cj-cotton-linen-light-gray-200x230.json",
+     "layer": "layers/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5-h1.png",
+     "shadow": "shadows/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-throw-2.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-throw-2.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/, fb128_r5/)",
+     "alpha_px": 121700,
+     "shadow_px": 38354,
+     "bbox_px": [
+      267,
+      995,
+      2235,
+      1404
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 332,
+      "median_residual_px": 0.801,
+      "unchanged_share": 0.848
+     },
+     "pasted": {
+      "score": 3.0,
+      "fails": [
+       "EDGE x3"
+      ],
+      "edge_rows_x1": 3,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.936,
+      "grain_ratio": 0.986
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "the top fold is a smooth line on all three beddings at x1 and x2 (no rectangular notch, no dark sliver). Blocked by d-bedding",
+      "round": "round4"
+     },
+     "light": null,
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5.png\"]: PASS",
+      "alpha_px_before": 121700,
+      "alpha_px_after": 121700,
+      "alpha_bbox_after": [
+       1616,
+       1053,
+       2235,
+       1404
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 302535
+     }
+    },
+    "throw-cj-waffle-blanket-200x230-light-grey": {
+     "step": "v-throw-5",
+     "slot": "throw",
+     "product": "throw-cj-waffle-blanket-200x230-light-grey",
+     "card": "data/products/master/throw/throw-cj-waffle-blanket-200x230-light-grey.json",
+     "layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5-b1.png",
+     "shadow": "shadows/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-throw-5.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-throw-5.json",
+     "source": "code recolour of d-throw (code recolour of the default waffle (same SKU, colour option): median product Lab of our stills R-nordic-master-studio-still-throw-1 (beige) -> R-nordic-master-studio-still-throw-5 (light grey))",
+     "alpha_px": 184337,
+     "shadow_px": 16895,
+     "bbox_px": [
+      383,
+      1003,
+      2398,
+      1382
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": null,
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.959,
+      "grain_ratio": 1.005
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "recolour of d-throw; same cut. The sunlit duvet next to the top edge shows a right-angle step in the throw edge (about 1770, 1000-1020), under the x2 threshold. Blocked by d-bedding and v-throw-2",
+      "round": "round3"
+     },
+     "light": null,
+     "default": false,
+     "fb_r1_b1": {
+      "previous_layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json round2.items[\"1 nordic MB0 waffle throw r5 light-grey (v-throw-5, option)\"]: PASS",
+      "record": "status/halo-sweep-2026-12-20.json partB.fixes[\"nordic MB0 throw light-grey r5 (v-throw-5, option)\"]",
+      "job": "throw_rim",
+      "alpha_px_before": 184047,
+      "alpha_px_after": 184337,
+      "alpha_bbox_after": [
+       383,
+       1003,
+       2398,
+       1382
+      ],
+      "shadow": "unchanged (b1 shadow byte-identical)",
+      "alpha_px_field_before": 202043,
+      "shadow_px_field_before": 30133,
+      "bbox_px_field_before": [
+       274,
+       1001,
+       2399,
+       1403
+      ]
+     }
+    }
+   }
+  },
+  "bedding": {
+   "slot": "bedding",
+   "z": 20,
+   "shadow_z": 19,
+   "default": "bedding-cj-washed-linen-natural-set",
+   "order": [
+    "bedding-cj-washed-linen-natural-set",
+    "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+    "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280"
+   ],
+   "sets": {
+    "bedding-cj-washed-linen-natural-set": {
+     "step": "d-bedding",
+     "slot": "bedding",
+     "product": "bedding-cj-washed-linen-natural-set",
+     "card": "data/products/master/bedding/bedding-cj-washed-linen-natural-set.json",
+     "layer": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png",
+     "shadow": "shadows/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/master/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m.png",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-bedding.json",
+     "source": "the frame's default row of this manifest (published round 6, -r5 files)",
+     "alpha_px": 1161820,
+     "shadow_px": 25697,
+     "bbox_px": [
+      141,
+      870,
+      2579,
+      1525
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 128,
+      "median_residual_px": 0.728,
+      "unchanged_share": 0.7508
+     },
+     "pasted": {
+      "score": 3.0,
+      "fails": [
+       "EDGE x4"
+      ],
+      "edge_rows_x1": 4,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.148,
+      "grain_ratio": 1.043
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "R4-1: left of the drape the mattress ghost is gone; the skirting top line and the floor line run on unbroken behind the drape at x1 and x2. R4-2: the foot hem is a smooth soft wave onto the rail, no ragged edge, no brown stains, no pale blob, x2. The changed pixels sit only in 205-1267 x 1282-1526; the R3-1 smoothed lobe is unchanged from qa4 (0 px changed in the box). See R5-2a, R5-2d",
+      "round": "round5"
+     },
+     "light": null,
+     "default": true,
+     "halo_h1": {
+      "previous_layer": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png\"]: PASS",
+      "alpha_px_before": 1161827,
+      "alpha_px_after": 1161820,
+      "alpha_bbox_after": [
+       205,
+       869,
+       2509,
+       1526
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 1239863
+     }
+    },
+    "bedding-cj-cotton-linen-gauze-cover-natural-220x240": {
+     "step": "v-bedding-3",
+     "slot": "bedding",
+     "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+     "card": "data/products/master/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.json",
+     "layer": "layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r6-h1.png",
+     "shadow": "shadows/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r6.png",
+     "studio": "assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-bedding-3.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-bedding-3.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/, fb128_r5/, fb128_r6/postfix6.py)",
+     "alpha_px": 1165070,
+     "shadow_px": 9703,
+     "bbox_px": [
+      141,
+      956,
+      2552,
+      1525
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 441,
+      "median_residual_px": 0.658,
+      "unchanged_share": 0.8604
+     },
+     "pasted": {
+      "score": 3.0,
+      "fails": [
+       "EDGE x3"
+      ],
+      "edge_rows_x1": 3,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.957,
+      "grain_ratio": 0.962
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "R5-1 fixed. Against qa5 only 401-536 x 1361-1481 changed (14835 px); alpha and shadow identical to qa5/qa4. The blotches (R4-3) stay gone, the blur is gone, the patch's lower edge is a clean soft-sharp line like its other edges, and the fold right of it keeps its own edge and grain. x1 and x2 natural with d-throw, v-throw-2, v-throw-5, with the pillowcases and cushions on and off (no other layer or shadow touches the box: 0 px). Gates: RND2 0, score 3.0 = default 3.0, sharp 0.957, grain 0.962, no copy. See R6-1, R6-2",
+      "round": "round6"
+     },
+     "light": null,
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r6.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r6.png\"]: PASS",
+      "alpha_px_before": 1165225,
+      "alpha_px_after": 1165070,
+      "alpha_bbox_after": [
+       205,
+       869,
+       2509,
+       1529
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 941902
+     }
+    },
+    "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280": {
+     "step": "v-bedding-4",
+     "slot": "bedding",
+     "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
+     "card": "data/products/master/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.json",
+     "layer": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8-h1.png",
+     "shadow": "shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-bedding-4.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-bedding-4.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/, fb128_r5/, fb128_r6/postfix6.py, fb128_r8/post8.py r72)",
+     "alpha_px": 1164563,
+     "shadow_px": 9216,
+     "bbox_px": [
+      141,
+      956,
+      2552,
+      1525
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 483,
+      "median_residual_px": 0.713,
+      "unchanged_share": 0.8652
+     },
+     "pasted": {
+      "score": 2.0,
+      "fails": [
+       "EDGE x2"
+      ],
+      "edge_rows_x1": 2,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.952,
+      "grain_ratio": 1.005
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS (R7-2 closed)",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round8.layers.MB0.v-bedding-4/r8"
+     },
+     "light": null,
+     "default": false,
+     "replaces": {
+      "layer": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r6.png",
+      "shadow": "shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r6.png"
+     },
+     "halo_h1": {
+      "previous_layer": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png\"]: PASS",
+      "alpha_px_before": 1164718,
+      "alpha_px_after": 1164563,
+      "alpha_bbox_after": [
+       205,
+       869,
+       2509,
+       1529
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 946995
+     }
+    }
+   }
+  },
+  "pillowcases": {
+   "slot": "pillowcases",
+   "z": 30,
+   "shadow_z": 29,
+   "default": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+   "order": [
+    "pillowcases-cj-pure-linen-envelope-pair-48x74",
+    "pillowcases-cj-linen-pair-coconut-button"
+   ],
+   "sets": {
+    "pillowcases-cj-pure-linen-envelope-pair-48x74": {
+     "step": "d-pillowcases-r",
+     "slot": "pillowcases",
+     "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+     "card": "data/products/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.json",
+     "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9-h1.png",
+     "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-pillowcases-r.json",
+     "source": "the frame's default row of this manifest (d-pillowcases-r r9, R8-1 fix)",
+     "alpha_px": 111987,
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "note": "pasted score 0.0 (= before), sharp 0.92, grain 0.80 (at the bound), SHADOW 0 rows",
+      "source": "status/fb128-nordic-wheels.json round9.code_fixes_B (pt9.py)"
+     },
+     "qa": {
+      "verdict": "PASS (R8-1 closed)",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round9.layers.MB0.d-pillowcases-r/r9: PASS (R8-1 closed)"
+     },
+     "light": null,
+     "default": true,
+     "replaces": {
+      "old": {
+       "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png",
+       "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png"
+      }
+     },
+     "halo_h1": {
+      "previous_layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png\"]: PASS",
+      "alpha_px_before": 112117,
+      "alpha_px_after": 111987,
+      "alpha_bbox_after": [
+       942,
+       758,
+       1762,
+       913
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": null
+     }
+    },
+    "pillowcases-cj-linen-pair-coconut-button": {
+     "step": "v-pillowcases-2r",
+     "slot": "pillowcases",
+     "product": "pillowcases-cj-linen-pair-coconut-button",
+     "card": "data/products/master/pillowcases/pillowcases-cj-linen-pair-coconut-button.json",
+     "layer": "layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8-h1.png",
+     "shadow": "shadows/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-pillowcases-2.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-pillowcases-2r.json",
+     "source": "nano-banana-2 2K crop edit (ref: our still pillowcases-2), registered, cut (fb128_r7/pillow7.py) and finished in code, x-only stretch to the card (fb128_r8/edit8.py stretch; QA round8: accepted for this layer only)",
+     "alpha_px": 112334,
+     "shadow_px": 23100,
+     "bbox_px": [
+      906,
+      748,
+      1815,
+      924
+     ],
+     "rnd2": {
+      "changed_outside": 0,
+      "combos_54": "status/fb128-nordic-wheels.json round8 retake_C gates rnd2_54"
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 463,
+      "median_residual_px": 0.458,
+      "unchanged_share": 0.7756
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.104,
+      "grain_ratio": 0.908
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS (x-only stretch accepted for this layer)",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round8.layers.MB0.v-pillowcases-2r"
+     },
+     "light": null,
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8.png\"]: PASS",
+      "alpha_px_before": 112356,
+      "alpha_px_after": 112334,
+      "alpha_bbox_after": [
+       948,
+       757,
+       1765,
+       911
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 130381
+     }
+    }
+   }
+  },
+  "nightstand-vase": {
+   "slot": "nightstand-vase",
+   "z": 70,
+   "shadow_z": 69,
+   "default": "vase-cj-white-plum-hand-thrown",
+   "order": [
+    "vase-cj-white-plum-hand-thrown",
+    "vase-cj-black-matte-stoneware-jar-30"
+   ],
+   "sets": {
+    "vase-cj-white-plum-hand-thrown": {
+     "step": "d-vase",
+     "slot": "nightstand-vase",
+     "product": "vase-cj-white-plum-hand-thrown",
+     "card": "data/products/vase/vase-cj-white-plum-hand-thrown.json",
+     "layer": "layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9-h1.png",
+     "shadow": "shadows/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png",
+     "studio": null,
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-bedwall.json",
+     "source": "the frame's default row of this manifest (unchanged)",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "note": "pasted score 0.62 (default before 0.47), sharp 0.93, grain 1.065, only CONTACT (indicative)",
+      "source": "status/fb128-nordic-wheels.json round9.code_fixes_B (pt9.py)"
+     },
+     "qa": {
+      "verdict": "PASS with a size exception",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round9.layers.MB0.d-vase/r9: PASS with a size exception"
+     },
+     "qa_exception": "QA exception (round9.layers.MB0.d-vase/r9): size h 0.93 of the 33 cm card (174 px against 187.3 expected; w 0.98, H/W -4.5%). Granted for this layer only; not a general licence",
+     "light": null,
+     "default": true,
+     "halo_h1": {
+      "previous_layer": "layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png\"]: PASS",
+      "alpha_px_before": 15807,
+      "alpha_px_after": 15806,
+      "alpha_bbox_after": [
+       573,
+       808,
+       700,
+       985
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+     }
+    },
+    "vase-cj-black-matte-stoneware-jar-30": {
+     "step": "v-jar-r",
+     "slot": "nightstand-vase",
+     "product": "vase-cj-black-matte-stoneware-jar-30",
+     "card": "data/products/vase/vase-cj-black-matte-stoneware-jar-30.json",
+     "layer": "layers/MB0/nightstand-vase/vase-cj-black-matte-stoneware-jar-30-r9.png",
+     "shadow": "shadows/MB0/nightstand-vase/vase-cj-black-matte-stoneware-jar-30-r9.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/master/sill-vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-jar-r.json",
+     "source": "nano-banana-2 2K crop edit (retake, ref: our style-4 still), registered, cut and finished in code; outline re-cut to our still (status/fb128-nordic-wheels.json round4.fixes)",
+     "rnd2": {
+      "changed_outside": 0,
+      "note": "round4 gates; with the r9 vase: QA round9 publishable_now and repocheck4 here"
+     },
+     "pasted": {
+      "rnd2": 0,
+      "score": 3.2,
+      "fails": [
+       "LIGHT 35 deg (indicative)",
+       "BLACK -15.0"
+      ],
+      "sharp": 0.963,
+      "grain": 1.14,
+      "pix": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round4.layers.MB0.v-jar-r (true black = the G3 exception, BLACK -15.0)"
+     },
+     "scratch_check": "v-jar-r: the scratch layer.png (mtime 00:59:56 UTC) and shadow.png (00:35:33) predate the round-4 B commit 7b94ac2a (01:18:48) and the round-4 QA commit 82e22568 (01:32:52), and are unchanged since (hard-linked into the fb128r8/A, fb128r8/B and fb128r9 gate copies); every opaque pixel of the layer equals QA's round-4 composite scratchpad/qa4/mb0_jar.png except 285 px, all under layers above it (trinket, candles, lamp, basket)",
+     "light": null,
+     "default": false
+    }
+   }
+  },
+  "trinket-dish": {
+   "slot": "trinket-dish",
+   "z": 80,
+   "shadow_z": 79,
+   "default": "trinket-dish-cj-organic-ceramic-tray-black",
+   "order": [
+    "trinket-dish-cj-organic-ceramic-tray-black",
+    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5"
+   ],
+   "sets": {
+    "trinket-dish-cj-organic-ceramic-tray-black": {
+     "step": "d-trinket-r",
+     "slot": "trinket-dish",
+     "product": "trinket-dish-cj-organic-ceramic-tray-black",
+     "sku": "CJYD314160101AZ",
+     "card": "data/products/master/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.json",
+     "layer": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10-h1.png",
+     "shadow": "shadows/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2-v3.webp",
+     "studio_note": "thumbnail: -v3 (QA round 11 PASS, R10-1 closed; Sand #D6C3A3, core dE00 1.16). The original and -v2 stay in the repo as backups. The card data/ still marks the black SKU in_room: the card owner flips it before HD_PUBLIC=1",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-trinket-r.json",
+     "source": "the frame's default row of this manifest (d-trinket-r r10, ruling 6 recolour)",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "note": "score 0.15 (= before), sharp 1.019, grain 0.939",
+      "pixcheck": "no copy / no copy (x1 / x3)",
+      "source": "status/fb128-nordic-wheels.json round10.code_fixes_B (pt10.py, pix10.py)"
+     },
+     "colour_note": "colour: the Sand SKU CJYD314160101AZ (#D6C3A3), recoloured in code per ruling 6 (status/fb128-nordic-wheels.json round10.code_fixes_B trinket_dE); the card's in_room flag still names the black SKU (data/ is not edited by the render agent: the manager / sourcing-agent updates the card)",
+     "qa": {
+      "verdict": "PASS (ruling 6; R3-4 hold closed)",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round10.layers.MB0.d-trinket-r/r10: PASS (ruling 6; R3-4 hold closed)"
+     },
+     "light": null,
+     "default": true,
+     "studio_previous": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2.webp",
+     "halo_h1": {
+      "previous_layer": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png\"]: PASS",
+      "alpha_px_before": 3106,
+      "alpha_px_after": 3082,
+      "alpha_bbox_after": [
+       595,
+       976,
+       695,
+       1010
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+     }
+    },
+    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5": {
+     "step": "v-trinket-3r",
+     "slot": "trinket-dish",
+     "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+     "card": "data/products/master/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.json",
+     "layer": "layers/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5-r10.png",
+     "shadow": "shadows/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5-r10.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-3.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-trinket-3r.json",
+     "source": "nano-banana-2 2K crop edit (retake, ref: our still trinket-dish-3), registered, cut and finished in code (status/fb128-nordic-wheels.json round7.retakes)",
+     "rnd2": {
+      "changed_outside": 0,
+      "note": "round7 gates; with d-trinket-r r10: QA round10 and repocheck4 here"
+     },
+     "pasted": {
+      "rnd2": 0,
+      "score": 0.66,
+      "fails": [
+       "LIGHT 58 deg (indicative)"
+      ],
+      "sharp": 0.893,
+      "grain": 1.045,
+      "pix": "no copy/no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round7.layers.MB0.v-trinket-3r: Fidelity to our still trinket-dish-3 and the card (Style B speckled cream, D8.5 x H2.5): a round, straight-walled cream dish with a lip and a tan raw foot; core"
+     },
+     "scratch_check": "v-trinket-3r: layer.png and shadow.png older than the round-7 QA commit 2260628d (04:23:05 UTC), unchanged since",
+     "light": null,
+     "default": false
+    }
+   }
+  }
+ },
+ "curtains": {
+  "wheel": {
+   "slot": "curtains",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "curtains-aliexpress-linen-blend-s-fold-180502",
+   "order": [
+    "curtains-aliexpress-linen-blend-s-fold-180502",
+    "curtains-cj-japanese-linen-half-shade",
+    "curtains-aliexpress-cotton-linen-curtain-look-902882"
+   ],
+   "sets": {
+    "curtains-aliexpress-linen-blend-s-fold-180502": {
+     "step": "d-curtains3",
+     "slot": "curtains",
+     "product": "curtains-aliexpress-linen-blend-s-fold-180502",
+     "card": "data/products/curtains/curtains-aliexpress-linen-blend-s-fold-180502.json",
+     "layer": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "shadow": "shadows/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/living-room/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-curtains3.json",
+     "source": "the frame's default row of this manifest (unchanged)",
+     "alpha_px": null,
+     "bbox_px": [
+      331,
+      4,
+      565,
+      1329
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 133,
+      "median_residual_px": 0.648,
+      "unchanged_share": 0.5237
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.911,
+      "grain_ratio": 1.08
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "refit": null,
+     "qa": {
+      "verdict": "PASS",
+      "note": "low: soft vertical ghost by the sill and the known notch at the nightstand corner, under the x2 threshold"
+     },
+     "light": null,
+     "default": true
+    },
+    "curtains-cj-japanese-linen-half-shade": {
+     "step": "v-curtains-2",
+     "slot": "curtains",
+     "product": "curtains-cj-japanese-linen-half-shade",
+     "card": "data/products/curtains/curtains-cj-japanese-linen-half-shade.json",
+     "layer": "layers/MB0/curtains/curtains-cj-japanese-linen-half-shade.png",
+     "shadow": "shadows/MB0/curtains/curtains-cj-japanese-linen-half-shade.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-curtains-2.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-curtains-2.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py)",
+     "alpha_px": null,
+     "bbox_px": [
+      364,
+      4,
+      562,
+      1174
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 326,
+      "median_residual_px": 0.547,
+      "unchanged_share": 0.5187
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.879,
+      "grain_ratio": 1.096
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "refit": null,
+     "qa": {
+      "verdict": "PASS"
+     },
+     "light": null,
+     "default": false
+    },
+    "curtains-aliexpress-cotton-linen-curtain-look-902882": {
+     "step": "v-curtains-3",
+     "slot": "curtains",
+     "product": "curtains-aliexpress-cotton-linen-curtain-look-902882",
+     "card": "data/products/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.json",
+     "layer": "layers/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882-h1.png",
+     "shadow": "shadows/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-curtains-3.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-curtains-3.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py)",
+     "alpha_px": 175509,
+     "bbox_px": [
+      341,
+      4,
+      565,
+      1174
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 406,
+      "median_residual_px": 0.546,
+      "unchanged_share": 0.7963
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.019,
+      "grain_ratio": 0.897
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "refit": null,
+     "qa": {
+      "verdict": "PASS",
+      "note": "beige, matches our still curtains-3"
+     },
+     "light": null,
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png\"]: PASS",
+      "alpha_px_before": 175539,
+      "alpha_px_after": 175509,
+      "alpha_bbox_after": [
+       339,
+       3,
+       567,
+       1176
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": null
+     }
+    }
+   }
+  }
+ },
+ "wheels_fb128": {
+  "date": "2026-12-19",
+  "brief": "status/fb128-nordic-wheels.json",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json); HD_PUBLIC=0 only (rule 7)",
+  "previous": null,
+  "how": "per slot: `<slot>.wheel` and `wheels.<slot>`; each option changes only its own slot region (RND2 0)",
+  "lights": "see `light` (round 5: the bedside-sconce default)",
+  "jobs": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-cfg.json",
+  "qa_sheet": "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-MB0.jpg",
+  "held": [
+   "d-bedwall",
+   "d-candles",
+   "d-magazine",
+   "d-pillowcases",
+   "d-right",
+   "d-trinket",
+   "d-vase",
+   "v-candles-2",
+   "v-jar-r",
+   "v-pillowcases-2",
+   "v-sconces-2",
+   "v-trinket-3"
+  ],
+  "dropped": [
+   "v-smalls"
+  ],
+  "notes": []
+ },
+ "light": [
+  {
+   "product": "bedside-sconces-cj-linen-half-drum-black-trim",
+   "slot": "bedside-sconces",
+   "step": "d-bedwall-r",
+   "file": "light/MB0/bedside-sconces/bedside-sconces-cj-linen-half-drum-black-trim-r4.png",
+   "z": 900,
+   "blend": "screen",
+   "px": 1374378,
+   "note": "screen x (1 - every alpha of the stack), over the whole composite; the sconce glow inside the linen is in the layer. Kept only with its default (no other sconce option is published)"
+  },
+  {
+   "product": "floor-lamp-aliexpress-wabi-sabi-japan-floor-217361",
+   "slot": "floor-lamp",
+   "step": "d-right",
+   "file": "light/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+   "z": 910,
+   "blend": "screen",
+   "px": 1374339,
+   "note": "screen x (1 - every alpha of the stack), over the whole composite; the shade glow is in the layer. Kept only with its default (no other floor-lamp option is published); light.png unchanged since qa8"
+  }
+ ],
+ "wheels_fb128_r5": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json round5",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round4.publishable_now",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round4); HD_PUBLIC=0 only (rule 7)",
+  "previous": "git history of this file",
+  "tool": "scripts/render/fb128_r5/publish5.py",
+  "repocheck": "scripts/render/fb128_r4/repocheck4.py",
+  "added": {
+   "bedside-sconces": [
+    "d-bedwall-r"
+   ]
+  },
+  "new_files_suffix": "-r4",
+  "kept_out": [
+   "v-sconces-2 (open retake)",
+   "bedding, throw, pillowcase, cushion, nightstand-vase, trinket (HOLD R3-4), candle, floor-lamp and magazine slots (fix list / re-QA)"
+  ],
+  "notes": [
+   "the top-level `note` rewritten (R4-7: it said there were no light rows)"
+  ]
+ },
+ "throw": {
+  "wheel": {
+   "slot": "throw",
+   "z": 50,
+   "shadow_z": 49,
+   "default": "throw-cj-waffle-blanket-200x230-beige",
+   "order": [
+    "throw-cj-waffle-blanket-200x230-beige",
+    "throw-cj-cotton-linen-light-gray-200x230",
+    "throw-cj-waffle-blanket-200x230-light-grey"
+   ],
+   "sets": {
+    "throw-cj-waffle-blanket-200x230-beige": {
+     "step": "d-throw",
+     "slot": "throw",
+     "product": "throw-cj-waffle-blanket-200x230-beige",
+     "card": "data/products/master/throw/throw-cj-waffle-blanket-200x230-beige.json",
+     "layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png",
+     "shadow": "shadows/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
+     "studio": "assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-throw-1.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-throw.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 184247,
+     "shadow_px": 16895,
+     "bbox_px": [
+      383,
+      1003,
+      2398,
+      1382
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 263,
+      "median_residual_px": 0.677,
+      "unchanged_share": 0.8489
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.995,
+      "grain_ratio": 0.988
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "with d-bedding: no default-duvet strips. Blocked by d-bedding",
+      "round": "round3"
+     },
+     "light": null,
+     "default": true,
+     "fb_r1_b1": {
+      "previous_layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json round2.items[\"1 nordic MB0 waffle throw r5 beige (d-throw, DEFAULT)\"]: PASS",
+      "record": "status/halo-sweep-2026-12-20.json partB.fixes[\"nordic MB0 throw beige r5 (d-throw, DEFAULT)\"]",
+      "job": "throw_rim",
+      "alpha_px_before": 183957,
+      "alpha_px_after": 184247,
+      "alpha_bbox_after": [
+       383,
+       1003,
+       2398,
+       1382
+      ],
+      "shadow": "unchanged (b1 shadow byte-identical)",
+      "alpha_px_field_before": 209156,
+      "shadow_px_field_before": 30133,
+      "bbox_px_field_before": [
+       274,
+       1001,
+       2399,
+       1403
+      ]
+     }
+    },
+    "throw-cj-cotton-linen-light-gray-200x230": {
+     "step": "v-throw-2",
+     "slot": "throw",
+     "product": "throw-cj-cotton-linen-light-gray-200x230",
+     "card": "data/products/master/throw/throw-cj-cotton-linen-light-gray-200x230.json",
+     "layer": "layers/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5-h1.png",
+     "shadow": "shadows/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-throw-2.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-throw-2.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/, fb128_r5/)",
+     "alpha_px": 121700,
+     "shadow_px": 38354,
+     "bbox_px": [
+      267,
+      995,
+      2235,
+      1404
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 332,
+      "median_residual_px": 0.801,
+      "unchanged_share": 0.848
+     },
+     "pasted": {
+      "score": 3.0,
+      "fails": [
+       "EDGE x3"
+      ],
+      "edge_rows_x1": 3,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.936,
+      "grain_ratio": 0.986
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "the top fold is a smooth line on all three beddings at x1 and x2 (no rectangular notch, no dark sliver). Blocked by d-bedding",
+      "round": "round4"
+     },
+     "light": null,
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5.png\"]: PASS",
+      "alpha_px_before": 121700,
+      "alpha_px_after": 121700,
+      "alpha_bbox_after": [
+       1616,
+       1053,
+       2235,
+       1404
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 302535
+     }
+    },
+    "throw-cj-waffle-blanket-200x230-light-grey": {
+     "step": "v-throw-5",
+     "slot": "throw",
+     "product": "throw-cj-waffle-blanket-200x230-light-grey",
+     "card": "data/products/master/throw/throw-cj-waffle-blanket-200x230-light-grey.json",
+     "layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5-b1.png",
+     "shadow": "shadows/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-throw-5.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-throw-5.json",
+     "source": "code recolour of d-throw (code recolour of the default waffle (same SKU, colour option): median product Lab of our stills R-nordic-master-studio-still-throw-1 (beige) -> R-nordic-master-studio-still-throw-5 (light grey))",
+     "alpha_px": 184337,
+     "shadow_px": 16895,
+     "bbox_px": [
+      383,
+      1003,
+      2398,
+      1382
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": null,
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.959,
+      "grain_ratio": 1.005
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "recolour of d-throw; same cut. The sunlit duvet next to the top edge shows a right-angle step in the throw edge (about 1770, 1000-1020), under the x2 threshold. Blocked by d-bedding and v-throw-2",
+      "round": "round3"
+     },
+     "light": null,
+     "default": false,
+     "fb_r1_b1": {
+      "previous_layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json round2.items[\"1 nordic MB0 waffle throw r5 light-grey (v-throw-5, option)\"]: PASS",
+      "record": "status/halo-sweep-2026-12-20.json partB.fixes[\"nordic MB0 throw light-grey r5 (v-throw-5, option)\"]",
+      "job": "throw_rim",
+      "alpha_px_before": 184047,
+      "alpha_px_after": 184337,
+      "alpha_bbox_after": [
+       383,
+       1003,
+       2398,
+       1382
+      ],
+      "shadow": "unchanged (b1 shadow byte-identical)",
+      "alpha_px_field_before": 202043,
+      "shadow_px_field_before": 30133,
+      "bbox_px_field_before": [
+       274,
+       1001,
+       2399,
+       1403
+      ]
+     }
+    }
+   }
+  }
+ },
+ "wheels_fb128_r6": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json round6",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round5.publishable_now",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round5); HD_PUBLIC=0 only (rule 7)",
+  "previous": "git history of this file",
+  "tool": "scripts/render/fb128_r6/publish6.py",
+  "repocheck": "scripts/render/fb128_r4/repocheck4.py",
+  "added": {
+   "bedding": [
+    "d-bedding"
+   ],
+   "throw": [
+    "d-throw",
+    "v-throw-2",
+    "v-throw-5"
+   ]
+  },
+  "new_files_suffix": "-r5",
+  "kept_out": [
+   "bedding options v-bedding-3, v-bedding-4 (R5-1, fixed in round 6 B, waiting for re-QA)",
+   "pillowcases (d-pillowcases width retake, R5-3) and cushions (d-cushions waits for it): the throw wheel was checked natural with both off (QA round 5)",
+   "v-pillowcases-2, v-sconces-2 (open retake), nightstand-vase, trinket (HOLD R3-4), candles, floor-lamp, magazine"
+  ],
+  "notes": [
+   "bedding is a default row only; throw is a whole wheel (3 options) on it"
+  ]
+ },
+ "bedding": {
+  "wheel": {
+   "slot": "bedding",
+   "z": 20,
+   "shadow_z": 19,
+   "default": "bedding-cj-washed-linen-natural-set",
+   "order": [
+    "bedding-cj-washed-linen-natural-set",
+    "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+    "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280"
+   ],
+   "sets": {
+    "bedding-cj-washed-linen-natural-set": {
+     "step": "d-bedding",
+     "slot": "bedding",
+     "product": "bedding-cj-washed-linen-natural-set",
+     "card": "data/products/master/bedding/bedding-cj-washed-linen-natural-set.json",
+     "layer": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png",
+     "shadow": "shadows/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/master/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m.png",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-bedding.json",
+     "source": "the frame's default row of this manifest (published round 6, -r5 files)",
+     "alpha_px": 1161820,
+     "shadow_px": 25697,
+     "bbox_px": [
+      141,
+      870,
+      2579,
+      1525
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 128,
+      "median_residual_px": 0.728,
+      "unchanged_share": 0.7508
+     },
+     "pasted": {
+      "score": 3.0,
+      "fails": [
+       "EDGE x4"
+      ],
+      "edge_rows_x1": 4,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.148,
+      "grain_ratio": 1.043
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "R4-1: left of the drape the mattress ghost is gone; the skirting top line and the floor line run on unbroken behind the drape at x1 and x2. R4-2: the foot hem is a smooth soft wave onto the rail, no ragged edge, no brown stains, no pale blob, x2. The changed pixels sit only in 205-1267 x 1282-1526; the R3-1 smoothed lobe is unchanged from qa4 (0 px changed in the box). See R5-2a, R5-2d",
+      "round": "round5"
+     },
+     "light": null,
+     "default": true,
+     "halo_h1": {
+      "previous_layer": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png\"]: PASS",
+      "alpha_px_before": 1161827,
+      "alpha_px_after": 1161820,
+      "alpha_bbox_after": [
+       205,
+       869,
+       2509,
+       1526
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 1239863
+     }
+    },
+    "bedding-cj-cotton-linen-gauze-cover-natural-220x240": {
+     "step": "v-bedding-3",
+     "slot": "bedding",
+     "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+     "card": "data/products/master/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.json",
+     "layer": "layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r6-h1.png",
+     "shadow": "shadows/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r6.png",
+     "studio": "assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-bedding-3.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-bedding-3.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/, fb128_r5/, fb128_r6/postfix6.py)",
+     "alpha_px": 1165070,
+     "shadow_px": 9703,
+     "bbox_px": [
+      141,
+      956,
+      2552,
+      1525
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 441,
+      "median_residual_px": 0.658,
+      "unchanged_share": 0.8604
+     },
+     "pasted": {
+      "score": 3.0,
+      "fails": [
+       "EDGE x3"
+      ],
+      "edge_rows_x1": 3,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.957,
+      "grain_ratio": 0.962
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "R5-1 fixed. Against qa5 only 401-536 x 1361-1481 changed (14835 px); alpha and shadow identical to qa5/qa4. The blotches (R4-3) stay gone, the blur is gone, the patch's lower edge is a clean soft-sharp line like its other edges, and the fold right of it keeps its own edge and grain. x1 and x2 natural with d-throw, v-throw-2, v-throw-5, with the pillowcases and cushions on and off (no other layer or shadow touches the box: 0 px). Gates: RND2 0, score 3.0 = default 3.0, sharp 0.957, grain 0.962, no copy. See R6-1, R6-2",
+      "round": "round6"
+     },
+     "light": null,
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r6.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r6.png\"]: PASS",
+      "alpha_px_before": 1165225,
+      "alpha_px_after": 1165070,
+      "alpha_bbox_after": [
+       205,
+       869,
+       2509,
+       1529
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 941902
+     }
+    },
+    "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280": {
+     "step": "v-bedding-4",
+     "slot": "bedding",
+     "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
+     "card": "data/products/master/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280.json",
+     "layer": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8-h1.png",
+     "shadow": "shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-bedding-4.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-bedding-4.json",
+     "source": "nano-banana-2 2K crop edit, registered, cut and finished in code (scripts/render/wheel_fb128*.py, fb128_r3/, fb128_r5/, fb128_r6/postfix6.py, fb128_r8/post8.py r72)",
+     "alpha_px": 1164563,
+     "shadow_px": 9216,
+     "bbox_px": [
+      141,
+      956,
+      2552,
+      1525
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 483,
+      "median_residual_px": 0.713,
+      "unchanged_share": 0.8652
+     },
+     "pasted": {
+      "score": 2.0,
+      "fails": [
+       "EDGE x2"
+      ],
+      "edge_rows_x1": 2,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.952,
+      "grain_ratio": 1.005
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS (R7-2 closed)",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round8.layers.MB0.v-bedding-4/r8"
+     },
+     "light": null,
+     "default": false,
+     "replaces": {
+      "layer": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r6.png",
+      "shadow": "shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r6.png"
+     },
+     "halo_h1": {
+      "previous_layer": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png\"]: PASS",
+      "alpha_px_before": 1164718,
+      "alpha_px_after": 1164563,
+      "alpha_bbox_after": [
+       205,
+       869,
+       2509,
+       1529
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 946995
+     }
+    }
+   }
+  }
+ },
+ "wheels_fb128_r7": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json round7",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round6.publishable_now",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round6); HD_PUBLIC=0 only (rule 7)",
+  "previous": "git history of this file",
+  "tool": "scripts/render/fb128_r7/publish7.py",
+  "repocheck": "scripts/render/fb128_r4/repocheck4.py",
+  "added": {
+   "bedding": [
+    "d-bedding",
+    "v-bedding-3",
+    "v-bedding-4"
+   ]
+  },
+  "new_files_suffix": "-r6",
+  "kept_out": [
+   "pillowcases (d-pillowcases width retake, R5-3) and cushions (d-cushions waits for it): the bedding options were checked natural with both off and on (QA round 6)",
+   "v-pillowcases-2, v-sconces-2 (open retake), nightstand-vase, trinket (HOLD R3-4), candles, floor-lamp, magazine"
+  ],
+  "notes": [
+   "bedding is now a whole wheel (3 options) under the throw wheel; the default reuses the round-6 -r5 row files"
+  ]
+ },
+ "wheels_fb128_r8": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json round8",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round7.publishable_now",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round7); HD_PUBLIC=0 only (rule 7)",
+  "previous": "git history of this file",
+  "tool": "scripts/render/fb128_r8/publish8.py",
+  "repocheck": "scripts/render/fb128_r4/repocheck4.py",
+  "added": {
+   "pillowcases": [
+    "d-pillowcases-r"
+   ],
+   "cushions": [
+    "d-cushions"
+   ]
+  },
+  "new_files_suffix": "-r7",
+  "kept_out": [
+   "v-pillowcases-2 (R7-3, retake)",
+   "the R7-1 gap-shadow fix of d-pillowcases-r and the R7-2 fix of v-bedding-4 (await re-QA)"
+  ],
+  "notes": [
+   "pillowcases and cushions are default rows only (no wheels); published together, never one without the other (R7-1: without the cushion the gap shadow of d-pillowcases-r reads as a grey ring)"
+  ]
+ },
+ "pillowcases": {
+  "wheel": {
+   "slot": "pillowcases",
+   "z": 30,
+   "shadow_z": 29,
+   "default": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+   "order": [
+    "pillowcases-cj-pure-linen-envelope-pair-48x74",
+    "pillowcases-cj-linen-pair-coconut-button"
+   ],
+   "sets": {
+    "pillowcases-cj-pure-linen-envelope-pair-48x74": {
+     "step": "d-pillowcases-r",
+     "slot": "pillowcases",
+     "product": "pillowcases-cj-pure-linen-envelope-pair-48x74",
+     "card": "data/products/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.json",
+     "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9-h1.png",
+     "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74.png",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-pillowcases-r.json",
+     "source": "the frame's default row of this manifest (d-pillowcases-r r9, R8-1 fix)",
+     "alpha_px": 111987,
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "note": "pasted score 0.0 (= before), sharp 0.92, grain 0.80 (at the bound), SHADOW 0 rows",
+      "source": "status/fb128-nordic-wheels.json round9.code_fixes_B (pt9.py)"
+     },
+     "qa": {
+      "verdict": "PASS (R8-1 closed)",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round9.layers.MB0.d-pillowcases-r/r9: PASS (R8-1 closed)"
+     },
+     "light": null,
+     "default": true,
+     "replaces": {
+      "old": {
+       "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png",
+       "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png"
+      }
+     },
+     "halo_h1": {
+      "previous_layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png\"]: PASS",
+      "alpha_px_before": 112117,
+      "alpha_px_after": 111987,
+      "alpha_bbox_after": [
+       942,
+       758,
+       1762,
+       913
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": null
+     }
+    },
+    "pillowcases-cj-linen-pair-coconut-button": {
+     "step": "v-pillowcases-2r",
+     "slot": "pillowcases",
+     "product": "pillowcases-cj-linen-pair-coconut-button",
+     "card": "data/products/master/pillowcases/pillowcases-cj-linen-pair-coconut-button.json",
+     "layer": "layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8-h1.png",
+     "shadow": "shadows/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-pillowcases-2.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-pillowcases-2r.json",
+     "source": "nano-banana-2 2K crop edit (ref: our still pillowcases-2), registered, cut (fb128_r7/pillow7.py) and finished in code, x-only stretch to the card (fb128_r8/edit8.py stretch; QA round8: accepted for this layer only)",
+     "alpha_px": 112334,
+     "shadow_px": 23100,
+     "bbox_px": [
+      906,
+      748,
+      1815,
+      924
+     ],
+     "rnd2": {
+      "changed_outside": 0,
+      "combos_54": "status/fb128-nordic-wheels.json round8 retake_C gates rnd2_54"
+     },
+     "registration": {
+      "method": "sift-affine",
+      "inliers": 463,
+      "median_residual_px": 0.458,
+      "unchanged_share": 0.7756
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.104,
+      "grain_ratio": 0.908
+     },
+     "pixcheck": {
+      "x1": "no copy",
+      "x3": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS (x-only stretch accepted for this layer)",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round8.layers.MB0.v-pillowcases-2r"
+     },
+     "light": null,
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8.png\"]: PASS",
+      "alpha_px_before": 112356,
+      "alpha_px_after": 112334,
+      "alpha_bbox_after": [
+       948,
+       757,
+       1765,
+       911
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 130381
+     }
+    }
+   }
+  }
+ },
+ "wheels_fb128_r9": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json round9",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round8.publishable_now",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round8); HD_PUBLIC=0 only (rule 7)",
+  "previous": "git history of this file",
+  "tool": "scripts/render/fb128_r9/publish9.py",
+  "repocheck": "scripts/render/fb128_r4/repocheck4.py",
+  "new_files_suffix": "-r8",
+  "added": {
+   "pillowcases": [
+    "d-pillowcases-r (default, the -r7 row)",
+    "v-pillowcases-2r"
+   ]
+  },
+  "replaced": {
+   "bedding": {
+    "v-bedding-4": {
+     "old": {
+      "layer": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r6.png",
+      "shadow": "shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r6.png"
+     },
+     "new": {
+      "layer": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png",
+      "shadow": "shadows/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png"
+     }
+    }
+   }
+  },
+  "kept_out": [
+   "d-pillowcases-r r8 / r9 (R8-1 fix, awaits re-QA)",
+   "a cushions wheel or a cushions none option (R8-1)",
+   "round 9 B code fixes (MB0 d-vase, d-right, d-magazine, d-candles; MB1 d-right): await re-QA"
+  ],
+  "condition": "the pillowcases wheel is published only while d-cushions stays a default row with no 'none' option: R8-1 (status/qa/fb128-nordic-wheels-qa.json round8) is about d-pillowcases-r with the cushion off; the R8-1 fix of d-pillowcases-r awaits re-QA (round 9 B) and is not in this manifest",
+  "notes": [
+   "pillowcases: a half wheel (2 options); the third waits for the manager's decision on rule g.3 (QA round8 fix_list: \"decide whether the 2-option pillowcases wheel is enough\")",
+   "cushions stays a default row only (no wheel, no none option)",
+   "the pillowcases wheel is published only while d-cushions stays a default row with no 'none' option: R8-1 (status/qa/fb128-nordic-wheels-qa.json round8) is about d-pillowcases-r with the cushion off; the R8-1 fix of d-pillowcases-r awaits re-QA (round 9 B) and is not in this manifest"
+  ]
+ },
+ "nightstand-vase": {
+  "wheel": {
+   "slot": "nightstand-vase",
+   "z": 70,
+   "shadow_z": 69,
+   "default": "vase-cj-white-plum-hand-thrown",
+   "order": [
+    "vase-cj-white-plum-hand-thrown",
+    "vase-cj-black-matte-stoneware-jar-30"
+   ],
+   "sets": {
+    "vase-cj-white-plum-hand-thrown": {
+     "step": "d-vase",
+     "slot": "nightstand-vase",
+     "product": "vase-cj-white-plum-hand-thrown",
+     "card": "data/products/vase/vase-cj-white-plum-hand-thrown.json",
+     "layer": "layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9-h1.png",
+     "shadow": "shadows/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png",
+     "studio": null,
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-bedwall.json",
+     "source": "the frame's default row of this manifest (unchanged)",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "note": "pasted score 0.62 (default before 0.47), sharp 0.93, grain 1.065, only CONTACT (indicative)",
+      "source": "status/fb128-nordic-wheels.json round9.code_fixes_B (pt9.py)"
+     },
+     "qa": {
+      "verdict": "PASS with a size exception",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round9.layers.MB0.d-vase/r9: PASS with a size exception"
+     },
+     "qa_exception": "QA exception (round9.layers.MB0.d-vase/r9): size h 0.93 of the 33 cm card (174 px against 187.3 expected; w 0.98, H/W -4.5%). Granted for this layer only; not a general licence",
+     "light": null,
+     "default": true,
+     "halo_h1": {
+      "previous_layer": "layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png\"]: PASS",
+      "alpha_px_before": 15807,
+      "alpha_px_after": 15806,
+      "alpha_bbox_after": [
+       573,
+       808,
+       700,
+       985
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+     }
+    },
+    "vase-cj-black-matte-stoneware-jar-30": {
+     "step": "v-jar-r",
+     "slot": "nightstand-vase",
+     "product": "vase-cj-black-matte-stoneware-jar-30",
+     "card": "data/products/vase/vase-cj-black-matte-stoneware-jar-30.json",
+     "layer": "layers/MB0/nightstand-vase/vase-cj-black-matte-stoneware-jar-30-r9.png",
+     "shadow": "shadows/MB0/nightstand-vase/vase-cj-black-matte-stoneware-jar-30-r9.png",
+     "studio": "assets/renders/wheel-studio/warm-modern/master/sill-vase/vase-cj-black-matte-stoneware-jar-30-style4.png",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-jar-r.json",
+     "source": "nano-banana-2 2K crop edit (retake, ref: our style-4 still), registered, cut and finished in code; outline re-cut to our still (status/fb128-nordic-wheels.json round4.fixes)",
+     "rnd2": {
+      "changed_outside": 0,
+      "note": "round4 gates; with the r9 vase: QA round9 publishable_now and repocheck4 here"
+     },
+     "pasted": {
+      "rnd2": 0,
+      "score": 3.2,
+      "fails": [
+       "LIGHT 35 deg (indicative)",
+       "BLACK -15.0"
+      ],
+      "sharp": 0.963,
+      "grain": 1.14,
+      "pix": "no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round4.layers.MB0.v-jar-r (true black = the G3 exception, BLACK -15.0)"
+     },
+     "scratch_check": "v-jar-r: the scratch layer.png (mtime 00:59:56 UTC) and shadow.png (00:35:33) predate the round-4 B commit 7b94ac2a (01:18:48) and the round-4 QA commit 82e22568 (01:32:52), and are unchanged since (hard-linked into the fb128r8/A, fb128r8/B and fb128r9 gate copies); every opaque pixel of the layer equals QA's round-4 composite scratchpad/qa4/mb0_jar.png except 285 px, all under layers above it (trinket, candles, lamp, basket)",
+     "light": null,
+     "default": false
+    }
+   }
+  }
+ },
+ "wheels_fb128_r10": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json round10",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round9.publishable_now",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round9); HD_PUBLIC=0 only (rule 7)",
+  "previous": "git history of this file",
+  "tool": "scripts/render/fb128_r10/publish10.py",
+  "repocheck": "scripts/render/fb128_r4/repocheck4.py",
+  "new_files_suffix": "-r9",
+  "added": {
+   "pillowcases": "d-pillowcases-r",
+   "nightstand-vase": "d-vase (default row) + v-jar-r (wheel)",
+   "candle-holders": "d-candles"
+  },
+  "replaced": {
+   "MB0 pillowcases": {
+    "old": {
+     "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png",
+     "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r7.png"
+    },
+    "new": {
+     "layer": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png",
+     "shadow": "shadows/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png"
+    }
+   }
+  },
+  "qa_exceptions": [
+   "QA exception (round9.layers.MB0.d-vase/r9): size h 0.93 of the 33 cm card (174 px against 187.3 expected; w 0.98, H/W -4.5%). Granted for this layer only; not a general licence",
+   "QA exception (round9.layers.MB0.d-candles/r9): pasted SHARP 0.60 against the 0.85-1.15 band, ruled by eye (the clean 1-px edge against a wall of nearly the same tone). Granted for this layer only"
+  ],
+  "kept_out": [
+   "MB0 d-right (R9-1) and d-magazine (R9-2): round 10 B code fixes await re-QA; they go together (the lamp's lower middle leg lives in d-magazine)",
+   "trinket-dish (ruling 6 recolour awaits re-QA)"
+  ],
+  "notes": [
+   "pillowcases: the default is d-pillowcases-r r9 (R8-1 closed); the round-9 condition (no cushions none while R8-1 is open) is lifted from QA's side (round9.cushions_none). d-cushions stays a default row: a none option is the manager's and the frontend's decision",
+   "pillowcases: still a half wheel (2 options); the third waits for rule g.3",
+   "nightstand-vase: a half wheel (2 options: d-vase, v-jar-r); v-jar-r: the scratch layer.png (mtime 00:59:56 UTC) and shadow.png (00:35:33) predate the round-4 B commit 7b94ac2a (01:18:48) and the round-4 QA commit 82e22568 (01:32:52), and are unchanged since (hard-linked into the fb128r8/A, fb128r8/B and fb128r9 gate copies); every opaque pixel of the layer equals QA's round-4 composite scratchpad/qa4/mb0_jar.png except 285 px, all under layers above it (trinket, candles, lamp, basket)",
+   "QA exception (round9.layers.MB0.d-vase/r9): size h 0.93 of the 33 cm card (174 px against 187.3 expected; w 0.98, H/W -4.5%). Granted for this layer only; not a general licence",
+   "QA exception (round9.layers.MB0.d-candles/r9): pasted SHARP 0.60 against the 0.85-1.15 band, ruled by eye (the clean 1-px edge against a wall of nearly the same tone). Granted for this layer only"
+  ]
+ },
+ "trinket-dish": {
+  "wheel": {
+   "slot": "trinket-dish",
+   "z": 80,
+   "shadow_z": 79,
+   "default": "trinket-dish-cj-organic-ceramic-tray-black",
+   "order": [
+    "trinket-dish-cj-organic-ceramic-tray-black",
+    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5"
+   ],
+   "sets": {
+    "trinket-dish-cj-organic-ceramic-tray-black": {
+     "step": "d-trinket-r",
+     "slot": "trinket-dish",
+     "product": "trinket-dish-cj-organic-ceramic-tray-black",
+     "sku": "CJYD314160101AZ",
+     "card": "data/products/master/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black.json",
+     "layer": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10-h1.png",
+     "shadow": "shadows/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2-v3.webp",
+     "studio_note": "thumbnail: -v3 (QA round 11 PASS, R10-1 closed; Sand #D6C3A3, core dE00 1.16). The original and -v2 stay in the repo as backups. The card data/ still marks the black SKU in_room: the card owner flips it before HD_PUBLIC=1",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-trinket-r.json",
+     "source": "the frame's default row of this manifest (d-trinket-r r10, ruling 6 recolour)",
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "note": "score 0.15 (= before), sharp 1.019, grain 0.939",
+      "pixcheck": "no copy / no copy (x1 / x3)",
+      "source": "status/fb128-nordic-wheels.json round10.code_fixes_B (pt10.py, pix10.py)"
+     },
+     "colour_note": "colour: the Sand SKU CJYD314160101AZ (#D6C3A3), recoloured in code per ruling 6 (status/fb128-nordic-wheels.json round10.code_fixes_B trinket_dE); the card's in_room flag still names the black SKU (data/ is not edited by the render agent: the manager / sourcing-agent updates the card)",
+     "qa": {
+      "verdict": "PASS (ruling 6; R3-4 hold closed)",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round10.layers.MB0.d-trinket-r/r10: PASS (ruling 6; R3-4 hold closed)"
+     },
+     "light": null,
+     "default": true,
+     "studio_previous": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2.webp",
+     "halo_h1": {
+      "previous_layer": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png\"]: PASS",
+      "alpha_px_before": 3106,
+      "alpha_px_after": 3082,
+      "alpha_bbox_after": [
+       595,
+       976,
+       695,
+       1010
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+     }
+    },
+    "trinket-dish-aliexpress-retro-raw-rim-dish-8-5": {
+     "step": "v-trinket-3r",
+     "slot": "trinket-dish",
+     "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5",
+     "card": "data/products/master/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5.json",
+     "layer": "layers/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5-r10.png",
+     "shadow": "shadows/MB0/trinket-dish/trinket-dish-aliexpress-retro-raw-rim-dish-8-5-r10.png",
+     "studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-3.webp",
+     "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-v-trinket-3r.json",
+     "source": "nano-banana-2 2K crop edit (retake, ref: our still trinket-dish-3), registered, cut and finished in code (status/fb128-nordic-wheels.json round7.retakes)",
+     "rnd2": {
+      "changed_outside": 0,
+      "note": "round7 gates; with d-trinket-r r10: QA round10 and repocheck4 here"
+     },
+     "pasted": {
+      "rnd2": 0,
+      "score": 0.66,
+      "fails": [
+       "LIGHT 58 deg (indicative)"
+      ],
+      "sharp": 0.893,
+      "grain": 1.045,
+      "pix": "no copy/no copy"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "status/qa/fb128-nordic-wheels-qa.json round7.layers.MB0.v-trinket-3r: Fidelity to our still trinket-dish-3 and the card (Style B speckled cream, D8.5 x H2.5): a round, straight-walled cream dish with a lip and a tan raw foot; core"
+     },
+     "scratch_check": "v-trinket-3r: layer.png and shadow.png older than the round-7 QA commit 2260628d (04:23:05 UTC), unchanged since",
+     "light": null,
+     "default": false
+    }
+   }
+  }
+ },
+ "wheels_fb128_r11": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json round11",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round10.publishable_now",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round10); HD_PUBLIC=0 only (rule 7)",
+  "previous": "git history of this file",
+  "tool": "scripts/render/fb128_r11/publish11.py",
+  "repocheck": "scripts/render/fb128_r4/repocheck4.py",
+  "new_files_suffix": "-r10",
+  "added": {
+   "trinket-dish": "d-trinket-r (default row) + v-trinket-3r (wheel, whole)",
+   "floor-lamp": "d-right",
+   "magazine-holder": "d-magazine"
+  },
+  "replaced": {},
+  "superseded": "none: no -r9 row of these slots was ever published (checked in this manifest and in assets/manifest.json)",
+  "kept_out": [
+   "the still trinket-dish-2-v2 (R10-1 FAIL) and -v3 (awaits re-QA): thumbnail: the current still (trinket-dish-2) until a fixed still passes QA (R10-1; -v3 awaits re-QA). The current still is warmer than the sold Sand SKU, so the switch must be done before HD_PUBLIC=1"
+  ],
+  "notes": [
+   "floor-lamp and magazine-holder: d-right r10 and d-magazine r10 published together as default rows (no wheel); the floor-lamp light row (light.png = qa9 = qa8)",
+   "trinket-dish: the whole wheel (d-trinket-r r10 + v-trinket-3r)",
+   "colour: the Sand SKU CJYD314160101AZ (#D6C3A3), recoloured in code per ruling 6 (status/fb128-nordic-wheels.json round10.code_fixes_B trinket_dE); the card's in_room flag still names the black SKU (data/ is not edited by the render agent: the manager / sourcing-agent updates the card)"
+  ]
+ },
+ "wheels_fb128_r12": {
+  "date": "2026-12-20",
+  "brief": "status/fb128-nordic-wheels.json round12",
+  "qa": "status/qa/fb128-nordic-wheels-qa.json round11 (thumbnail)",
+  "status": "QA-passed (status/qa/fb128-nordic-wheels-qa.json round11, R10-1 closed); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/fb128_r12/still12.py",
+  "changed": {
+   "wheels.trinket-dish.sets.trinket-dish-cj-organic-ceramic-tray-black.studio": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2.webp -> assets/renders/fb122-post-fade-2026-12-19/R-nordic-master-studio-still-trinket-dish-2-v3.webp"
+  },
+  "layers": "unchanged (no row, layer, shadow or light file touched)",
+  "strip": "no product strip reference in this manifest"
+ },
+ "halo_h1": {
+  "date": "2026-12-20",
+  "brief": "manager FB-R1 part A1: publish the 36 QA-passed halo-sweep fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/halo-sweep-2026-12-20-qa.json",
+  "status": "QA-passed (status/qa/halo-sweep-2026-12-20-qa.json, halo-sweep fix of the previous file); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/halo_sweep/publish_h1.py",
+  "previous": "git history of this file",
+  "sweep": "status/halo-sweep-2026-12-20.json",
+  "new_files_suffix": "-h1",
+  "repointed": [
+   {
+    "where": "layers[1]",
+    "old": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png",
+    "new": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png"
+   },
+   {
+    "where": "layers[2]",
+    "old": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png",
+    "new": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9-h1.png"
+   },
+   {
+    "where": "layers[6]",
+    "old": "layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png",
+    "new": "layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9-h1.png"
+   },
+   {
+    "where": "layers[7]",
+    "old": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
+    "new": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10-h1.png"
+   },
+   {
+    "where": "wheels.curtains.sets.curtains-aliexpress-cotton-linen-curtain-look-902882",
+    "old": "layers/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
+    "new": "layers/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882-h1.png"
+   },
+   {
+    "where": "curtains.wheel.sets.curtains-aliexpress-cotton-linen-curtain-look-902882",
+    "old": "layers/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
+    "new": "layers/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882-h1.png"
+   },
+   {
+    "where": "wheels.throw.sets.throw-cj-cotton-linen-light-gray-200x230",
+    "old": "layers/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5.png",
+    "new": "layers/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5-h1.png"
+   },
+   {
+    "where": "throw.wheel.sets.throw-cj-cotton-linen-light-gray-200x230",
+    "old": "layers/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5.png",
+    "new": "layers/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5-h1.png"
+   },
+   {
+    "where": "wheels.bedding.sets.bedding-cj-washed-linen-natural-set",
+    "old": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png",
+    "new": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png"
+   },
+   {
+    "where": "wheels.bedding.sets.bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+    "old": "layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r6.png",
+    "new": "layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r6-h1.png"
+   },
+   {
+    "where": "wheels.bedding.sets.bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
+    "old": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png",
+    "new": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8-h1.png"
+   },
+   {
+    "where": "bedding.wheel.sets.bedding-cj-washed-linen-natural-set",
+    "old": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png",
+    "new": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png"
+   },
+   {
+    "where": "bedding.wheel.sets.bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+    "old": "layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r6.png",
+    "new": "layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r6-h1.png"
+   },
+   {
+    "where": "bedding.wheel.sets.bedding-cj-plain-linen-flat-sheet-raw-jute-260x280",
+    "old": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png",
+    "new": "layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8-h1.png"
+   },
+   {
+    "where": "wheels.pillowcases.sets.pillowcases-cj-pure-linen-envelope-pair-48x74",
+    "old": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png",
+    "new": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9-h1.png"
+   },
+   {
+    "where": "wheels.pillowcases.sets.pillowcases-cj-linen-pair-coconut-button",
+    "old": "layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8.png",
+    "new": "layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8-h1.png"
+   },
+   {
+    "where": "pillowcases.wheel.sets.pillowcases-cj-pure-linen-envelope-pair-48x74",
+    "old": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png",
+    "new": "layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9-h1.png"
+   },
+   {
+    "where": "pillowcases.wheel.sets.pillowcases-cj-linen-pair-coconut-button",
+    "old": "layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8.png",
+    "new": "layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8-h1.png"
+   },
+   {
+    "where": "wheels.nightstand-vase.sets.vase-cj-white-plum-hand-thrown",
+    "old": "layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png",
+    "new": "layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9-h1.png"
+   },
+   {
+    "where": "nightstand-vase.wheel.sets.vase-cj-white-plum-hand-thrown",
+    "old": "layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png",
+    "new": "layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9-h1.png"
+   },
+   {
+    "where": "wheels.trinket-dish.sets.trinket-dish-cj-organic-ceramic-tray-black",
+    "old": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
+    "new": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10-h1.png"
+   },
+   {
+    "where": "trinket-dish.wheel.sets.trinket-dish-cj-organic-ceramic-tray-black",
+    "old": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
+    "new": "layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10-h1.png"
+   }
+  ],
+  "note": "only the layer path changes (new -h1 file); shadows, z, atlas crops unchanged (the fix only removes alpha, so every atlas crop still holds the layer)"
+ },
+ "fb_r1_b1": {
+  "date": "2026-12-20",
+  "brief": "manager FB-R1 final publish: the QA-passed part-B $0 fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/halo-sweep-2026-12-20-qa.json round2",
+  "status": "QA-passed (status/qa/halo-sweep-2026-12-20-qa.json round2, FB-R1 part-B $0 fix of the previous file); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/halo_sweep/publish_b1.py",
+  "previous": "git history of this file",
+  "record": "status/halo-sweep-2026-12-20.json partB",
+  "new_files_suffix": "-b1",
+  "repointed": [
+   {
+    "where": "layers[4]",
+    "old": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
+    "new": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png",
+    "shadow": "unchanged"
+   },
+   {
+    "where": "wheels.throw.sets.throw-cj-waffle-blanket-200x230-beige",
+    "old": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
+    "new": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png",
+    "shadow": "unchanged"
+   },
+   {
+    "where": "throw.wheel.sets.throw-cj-waffle-blanket-200x230-beige",
+    "old": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
+    "new": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png",
+    "shadow": "unchanged"
+   },
+   {
+    "where": "wheels.throw.sets.throw-cj-waffle-blanket-200x230-light-grey",
+    "old": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5.png",
+    "new": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5-b1.png",
+    "shadow": "unchanged"
+   },
+   {
+    "where": "throw.wheel.sets.throw-cj-waffle-blanket-200x230-light-grey",
+    "old": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5.png",
+    "new": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5-b1.png",
+    "shadow": "unchanged"
+   }
+  ]
+ }
+}

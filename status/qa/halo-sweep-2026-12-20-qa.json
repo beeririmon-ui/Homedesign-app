@@ -1,0 +1,1887 @@
+{
+ "id": "halo-sweep-2026-12-20-qa",
+ "date": "2026-12-20",
+ "by": "qa-agent",
+ "scope": "FB-R1: QA of the 36 halo-sweep fixed copies (status/halo-sweep-2026-12-20.json), the unfixed flags the sweep handed to QA, and the x1 halo state of the published fb128/fb130 wheel layers. Changed-only (EFF1.2); no render, no spend, nothing published, no approval changed",
+ "method": [
+  "sha256: every fixed copy and every published original = the hashes in the sweep json (36/36)",
+  "per layer: alpha diff original -> fix (removed px, max alpha removed, opaque px removed, alpha raised, RGB changed), distance of each removed piece to the body (alpha >= 128)",
+  "per frame that uses the file (39 frame uses, 13 manifests): recomposite in the repocheck method (plate LANCZOS, shadow multiply, straight alpha in z order, light rows screen) with the published file and with the fix, the layer's own wheel state; CIE dE between the two composites; px changed outside the file's original region",
+  "re-scan of each fixed copy with halo_scan.scan_layer; the residual bbox-edge lines measured by dropping them and recompositing",
+  "RND2 with all 36 fixed copies in place: every combination of every manifest (13 manifests; 215 combos nordic MB0, 71 nordic MB1), 0 px outside the union of the swapped regions",
+  "eye at x1 and x2 (x3-x6 only to locate) on before | after | removed-mask crops; the unfixed flags composited in their own wheel state at x1/x2, and against the stack below the layer",
+  "scratch tools: /tmp/claude-0/s/100825359818/scratchpad/qa-halo/{qa_halo.py,resid.py,rnd2all.py,zoom.py,z2.py}"
+ ],
+ "bottom_line": "PASS for the 36 fixed copies: all may replace their published files (HD_PUBLIC=0). No fix lost a product part (0 opaque px removed in all 36; the largest single removal of alpha >= 64 is 4 px on the amphora lug, intact by eye), no alpha raised, RGB changed only in the one decontaminated throw, 0 px changed outside any file's own region, RND2 0 in every combination of all 13 manifests with the fixes in place. Most fixes remove lines that were already below the x1-x2 threshold; the visible ones (MC MB0 d-bedding frame lines, K-girl muslin post edge, nordic MB0 cotton-linen r5 cream sliver) are gone. NOT fixed and still visible to the client: the light rim on the nordic MB0 waffle throws r5 (light-grey at x1, beige at x2), the dashed contact line under the K-boy toy-cars tray (x2), and a straight seam at the foot of the nordic MB1 d-bedding (x1; the sweep attributed it to modern-country MB1, it is nordic fb128 MB1). These three are medium, $0, render-agent.",
+ "counts": {
+  "fixed_copies": 36,
+  "pass": 36,
+  "fail": 0,
+  "frame_uses": 39,
+  "opaque_px_lost": 0,
+  "rnd2_manifests": 13,
+  "rnd2_outside_union_total": 0
+ },
+ "rnd2_with_fixes": {
+  "assets/renders/bath/nordic/fb130-2026-12-20/manifest-wheels-fb130-B1.json": {
+   "combos": 2,
+   "changed_outside_union": 0,
+   "defaults_outside_union": 0
+  },
+  "assets/renders/bath/nordic/fb130-2026-12-20/manifest-wheels-fb130-B2.json": {
+   "combos": 5,
+   "changed_outside_union": 0,
+   "defaults_outside_union": 0
+  },
+  "assets/renders/boy/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-boy.json": {
+   "combos": 3,
+   "changed_outside_union": 0,
+   "defaults_outside_union": 0
+  },
+  "assets/renders/corridor/nordic/fb130-2026-12-20/manifest-wheels-fb130-C0.json": {
+   "combos": 0,
+   "changed_outside_union": 0,
+   "defaults_outside_union": null
+  },
+  "assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json": {
+   "combos": 3,
+   "changed_outside_union": 0,
+   "defaults_outside_union": 0
+  },
+  "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-MB0.json": {
+   "combos": 1,
+   "changed_outside_union": 0,
+   "defaults_outside_union": 0
+  },
+  "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-MB1.json": {
+   "combos": 7,
+   "changed_outside_union": 0,
+   "defaults_outside_union": 0
+  },
+  "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-r2-MB0.json": {
+   "combos": 7,
+   "changed_outside_union": 0,
+   "defaults_outside_union": 0
+  },
+  "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-r2-MB1.json": {
+   "combos": 7,
+   "changed_outside_union": 0,
+   "defaults_outside_union": 0
+  },
+  "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-H0.json": {
+   "combos": 3,
+   "changed_outside_union": 0,
+   "defaults_outside_union": 0
+  },
+  "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB0.json": {
+   "combos": 215,
+   "changed_outside_union": 0,
+   "defaults_outside_union": null
+  },
+  "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB1.json": {
+   "combos": 71,
+   "changed_outside_union": 0,
+   "defaults_outside_union": null
+  },
+  "assets/renders/work/nordic/fb130-2026-12-20/manifest-wheels-fb130-W0.json": {
+   "combos": 2,
+   "changed_outside_union": 0,
+   "defaults_outside_union": null
+  }
+ },
+ "layers": {
+  "assets/renders/bath/nordic/fb130-2026-12-20/layers/B1/reed-diffuser/reed-diffuser-cj-travertine-look-bamboo-lid-milktea.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/bath/nordic/fb130-2026-12-20/layers/B1/reed-diffuser/reed-diffuser-cj-travertine-look-bamboo-lid-milktea.png",
+   "sha256_fixed": "5a5ce90f35bbcb7ae548b7c8b76b8ba321c9c2f695d09b40768e31a43f13eb36",
+   "sha256_published": "82c6e9078f5294c2f025ab3de72e1bea0668ce1a09ae9c9b55f4c29df7fc79ae",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-B1.json"
+   ],
+   "alpha_removed_px": 97,
+   "removed_max_alpha": 4,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.011,
+   "composite_dE_max": 1.47,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 1.5): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/bath/nordic/fb130-2026-12-20/layers/B1/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r3.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/bath/nordic/fb130-2026-12-20/layers/B1/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r3.png",
+   "sha256_fixed": "ae5211f88dfcf90254d186be43df7a73d3438dbda66b1920407cb4b79cb772ee",
+   "sha256_published": "199a8fe1a93f3690bc96263e083603936397ba58e5b366acf8c30e1458218608",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-B1.json"
+   ],
+   "alpha_removed_px": 20,
+   "removed_max_alpha": 68,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.001,
+   "composite_dE_max": 2.2,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 2.2): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/bath/nordic/fb130-2026-12-20/layers/B2/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270-r2.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/bath/nordic/fb130-2026-12-20/layers/B2/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270-r2.png",
+   "sha256_fixed": "b6cd0b98f7c56118a09e21def357be0eecaca12b83fa1c27f93575bad5043e30",
+   "sha256_published": "1ed461552f281012ed4f1a89c03b15ffde847b18389f60d418fbf944ad0a6da4",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-B2.json"
+   ],
+   "alpha_removed_px": 87,
+   "removed_max_alpha": 68,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.007,
+   "composite_dE_max": 4.43,
+   "composite_px_dE_gt3": 1,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [
+     [
+      "dark",
+      196,
+      8.06
+     ],
+     [
+      "dark",
+      114,
+      11.65
+     ]
+    ],
+    "ramp": 0
+   },
+   "note": "the dropped line/islands are gone at x2; no product pixel lost"
+  },
+  "assets/renders/bath/nordic/fb130-2026-12-20/layers/B2/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270-r2.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/bath/nordic/fb130-2026-12-20/layers/B2/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270-r2.png",
+   "sha256_fixed": "3585228d37b1724ca91227ddf81a85f73fba31a837d2507b4e7e5199003ef17f",
+   "sha256_published": "d29a79f9edbebb5709c56d177f6d071edead36d6bf6e6ded7af0d04965c6162e",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-B2.json"
+   ],
+   "alpha_removed_px": 87,
+   "removed_max_alpha": 68,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.007,
+   "composite_dE_max": 2.54,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [
+     [
+      "dark",
+      196,
+      8.06
+     ],
+     [
+      "dark",
+      114,
+      11.65
+     ]
+    ],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 2.5): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/bath/nordic/fb130-2026-12-20/layers/B2/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r2.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/bath/nordic/fb130-2026-12-20/layers/B2/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r2.png",
+   "sha256_fixed": "475a26ac2027d93270f7ff72cedd5052cdce6305596c0d9fff7b289ad80ec038",
+   "sha256_published": "6f0e90e5954e80cdbfb0c96ec6ba2ca4c88db80b7820293995d61a1002a8ddd2",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-B2.json"
+   ],
+   "alpha_removed_px": 87,
+   "removed_max_alpha": 68,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.007,
+   "composite_dE_max": 2.92,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [
+     [
+      "dark",
+      196,
+      8.06
+     ],
+     [
+      "dark",
+      114,
+      11.65
+     ]
+    ],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 2.9): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+   "sha256_fixed": "5fc782b2099defc38c4931a4ae76746c240b90e3279b11f07ab6fddef9d11e63",
+   "sha256_published": "36c810ea18e336aa7ea45b43ec410f522a87e84dfcf7b0fe9ad2f97c68de1ab4",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-K-boy.json"
+   ],
+   "alpha_removed_px": 66,
+   "removed_max_alpha": 15,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.001,
+   "composite_dE_max": 1.47,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [
+     [
+      "light",
+      154,
+      11.79
+     ]
+    ],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 1.5): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
+   "sha256_fixed": "fe41cdf1c403216e31b41721fd3fc7ce2a8f9d8a15acfb22b0eb3da9576e56b9",
+   "sha256_published": "38deff7dcb0d9a03593e5e1021bafbcae7db6b1d101fabc2275f42151c9277eb",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-K-boy.json"
+   ],
+   "alpha_removed_px": 2,
+   "removed_max_alpha": 82,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.001,
+   "composite_dE_max": 1.41,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 1.4): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r2.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r2.png",
+   "sha256_fixed": "8b7daed300604a7d5b3ac21735be1d4a71bc4b16b3ea1b66c5f41f29fdaa99d2",
+   "sha256_published": "57a761a8b7dd34153173d166ec9cb43f4b0b73dfeeb77f2a7f70b16bb100b44a",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-K-boy.json"
+   ],
+   "alpha_removed_px": 38,
+   "removed_max_alpha": 15,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.013,
+   "composite_dE_max": 1.84,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 1.8): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/toy-basket/toy-basket-cj-jute-rope-cylinder-r2.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/toy-basket/toy-basket-cj-jute-rope-cylinder-r2.png",
+   "sha256_fixed": "971212f9fe431a5c3bd874f4d24634607a69fffb44bf4543578a386ba89868e8",
+   "sha256_published": "f705f4f6ec8649802efb76ed9c94c339e89161ea14f6c4aa1d3f924055eda489",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-K-boy.json"
+   ],
+   "alpha_removed_px": 57,
+   "removed_max_alpha": 5,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.001,
+   "composite_dE_max": 1.27,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 110,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 1.3): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2.png",
+   "sha256_fixed": "32752a7cf001b83bcb5b3512bf26bfc21732124d10b9e7b87af5fdf10cd49f5a",
+   "sha256_published": "b30eff62bbde778cdc670cafea57b70659674147649fbd531e56ccb68956ef18",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-K-boy.json"
+   ],
+   "alpha_removed_px": 84,
+   "removed_max_alpha": 15,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.002,
+   "composite_dE_max": 3.09,
+   "composite_px_dE_gt3": 1,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [
+     [
+      "light",
+      152,
+      13.45
+     ]
+    ],
+    "ramp": 0
+   },
+   "note": "island fix passes; the separate light ring under the throw is NOT fixed by it (see unfixed_flags)"
+  },
+  "assets/renders/girl/nordic/fb130-2026-12-20/layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/girl/nordic/fb130-2026-12-20/layers/K-girl/bedding/bedding-cj-muslin-cotton-duvet-dune-r3.png",
+   "sha256_fixed": "94fdb58811d6a3c9bcbe656194c6bdb5223266bec4f2d82b15f8fd36be3f8dcf",
+   "sha256_published": "38882e6987aac636d5830b089fd49e485b5318dd6efbc94dad976f55a4b09f67",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-K-girl.json"
+   ],
+   "alpha_removed_px": 109,
+   "removed_max_alpha": 46,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.002,
+   "composite_dE_max": 7.2,
+   "composite_px_dE_gt3": 14,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 121,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "the dashed light edge on the frame post (x 1254, dE up to 7 at x2) is gone; residual bbox-edge alpha <= 5 invisible"
+  },
+  "assets/renders/girl/nordic/fb130-2026-12-20/layers/K-girl/toys/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285-r4.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/girl/nordic/fb130-2026-12-20/layers/K-girl/toys/soft-toy-aliexpress-stuffed-bunny-cloth-dress-063285-r4.png",
+   "sha256_fixed": "74ece5f675ed261d9529cebbe48161d0a951f88ff661434e7a5809347aff6734",
+   "sha256_published": "9beb5803b14b4b52dbdf140e1ac59028ea240f441a71f98632bf9514463fa010",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-K-girl.json"
+   ],
+   "alpha_removed_px": 75,
+   "removed_max_alpha": 10,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.007,
+   "composite_dE_max": 2.56,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [
+     [
+      "dark",
+      133,
+      13.74
+     ]
+    ],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 2.6): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/girl/nordic/fb130-2026-12-20/layers/K-girl/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/girl/nordic/fb130-2026-12-20/layers/K-girl/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
+   "sha256_fixed": "9c3e8a9ed2ba9e58dacc1a3af386edf5171af7c739d6610b7a1c85fbbe74651f",
+   "sha256_published": "93b5b9fba152fb40e3fee7385a522bd12f39634555855c10b4029daadbbfc515",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-K-girl.json"
+   ],
+   "alpha_removed_px": 157,
+   "removed_max_alpha": 15,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.008,
+   "composite_dE_max": 3.09,
+   "composite_px_dE_gt3": 10,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [
+     [
+      "dark",
+      130,
+      8.95
+     ]
+    ],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 3.1): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/girl/nordic/fb130-2026-12-20/layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown-r3.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/girl/nordic/fb130-2026-12-20/layers/K-girl/bedding/bedding-cj-stripe-cotton-single-set-light-brown-r3.png",
+   "sha256_fixed": "eca7b1084c80273aa33ba33fee1dbba9d773357190d30e0b7e900e3f839002f7",
+   "sha256_published": "ce81133ec67406dc9e84547428324a09a017a646f9a0a9e274c3461c1e3769fa",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-K-girl.json"
+   ],
+   "alpha_removed_px": 35,
+   "removed_max_alpha": 1,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.0,
+   "composite_dE_max": 0.0,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 58,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 0.0): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/modern-country/fb130-2026-12-20/layers/MB0/sill-vase/sill-vase-cj-cream-fluted-column-25.png",
+   "sha256_fixed": "8cb84363f4e6fe05a3e746b6728fae32f2b2a56c3a64ba9f0a398b6dae2e1420",
+   "sha256_published": "0bdc54430617e5b287983f006a083799e63181ad58fbc4cfa7fac1f8fde83df1",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-MB0.json",
+    "manifest-wheels-fb130-r2-MB0.json"
+   ],
+   "alpha_removed_px": 70,
+   "removed_max_alpha": 6,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.01,
+   "composite_dE_max": 1.07,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 56,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 1.1): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/modern-country/fb130-2026-12-20/layers/MB0/sill-vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+   "sha256_fixed": "09d66cc35c6e7ff67b68b8f32e0382bd93bdc9cb49f3134ac691ca89d915edf8",
+   "sha256_published": "3ec45145e9e590ae75b69bcc7abb4822ed60b4dc1e60b075058ad0c9d744d152",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-MB0.json",
+    "manifest-wheels-fb130-r2-MB0.json"
+   ],
+   "alpha_removed_px": 4,
+   "removed_max_alpha": 102,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.006,
+   "composite_dE_max": 4.43,
+   "composite_px_dE_gt3": 1,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "4 px of alpha 64-102 dropped at the left lug's edge: the lug is intact at x4 (no lost thin part)"
+  },
+  "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+   "sha256_fixed": "ec39b965f5e10bb4615d4358f931016fec3c4f88ad6426fe7a0fad73d9475dfb",
+   "sha256_published": "9dda656e1d5fccbb50d0e16cc87fcdcf58ea264b40addc104fd543f269773691",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-MB1.json",
+    "manifest-wheels-fb130-r2-MB1.json"
+   ],
+   "alpha_removed_px": 3116,
+   "removed_max_alpha": 97,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.125,
+   "composite_dE_max": 8.98,
+   "composite_px_dE_gt3": 158,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 65,
+    "fringe": [
+     [
+      "dark",
+      168,
+      13.72
+     ]
+    ],
+    "ramp": 0
+   },
+   "note": "the top frame line and the right vertical lines are gone; info: a 65-px 1-px piece of the left line (x 289, y 967-1031, alpha <= 79) stays because it touches the body at the bench; invisible by eye at x2-x3 (sub-threshold)"
+  },
+  "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/trinket-dish/trinket-dish-cj-cream-petal-dish-9.png",
+   "sha256_fixed": "515b539b0c770693c21ec4d232e971ef6d0b7cc443d6c78d304f8f3298585425",
+   "sha256_published": "15ae361129130f6f5a485a972141b56f8b0f79de63acf0e05d2f20339e3cc747",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-MB1.json",
+    "manifest-wheels-fb130-r2-MB1.json"
+   ],
+   "alpha_removed_px": 32,
+   "removed_max_alpha": 10,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.099,
+   "composite_dE_max": 2.42,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 2.4): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB0/bedding/bedding-cj-washed-linen-natural-set.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/modern-country/fb130-2026-12-20/layers/MB0/bedding/bedding-cj-washed-linen-natural-set.png",
+   "sha256_fixed": "f8dd327e11c41836d984c1df6b1ba1cb4065553bdca57f96b5a77028f69eb408",
+   "sha256_published": "361c8e2405ced568c6ecff2f7fff05266a31c66ef9c6ec6759d8262d8753d436",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-r2-MB0.json"
+   ],
+   "alpha_removed_px": 1278,
+   "removed_max_alpha": 68,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.081,
+   "composite_dE_max": 12.06,
+   "composite_px_dE_gt3": 372,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "the bbox frame lines over the nightstands and wall (dE up to 12 at x2, the only fix with a clearly visible before) are gone; sha256 identical to round-3 MB0 d-bedding r3 (one file for both)"
+  },
+  "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/bench-throw/bench-throw-cj-waffle-blanket-200x230-beige.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/bench-throw/bench-throw-cj-waffle-blanket-200x230-beige.png",
+   "sha256_fixed": "cc6def13ba879b3dd93ae5970c0203e4d6c70409574cb95c78feca33d0303697",
+   "sha256_published": "c445ce93a37a4cdc074ca085012f514e4193e10051e131db8f807ace8c80a84d",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-r2-MB1.json"
+   ],
+   "alpha_removed_px": 105,
+   "removed_max_alpha": 16,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.003,
+   "composite_dE_max": 1.54,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 1.5): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png",
+   "sha256_fixed": "6e4336722a5f054fd517102ad418424387f4b5b4801a8bea1802cec6ac457ec3",
+   "sha256_published": "f67c29017d5bb712fe2d1f737f3bad3193d1457cdf9a7c9a9ea98a0bd9b26bf0",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb128-MB0.json"
+   ],
+   "alpha_removed_px": 7,
+   "removed_max_alpha": 62,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.0,
+   "composite_dE_max": 0.0,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 0.0): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-r9.png",
+   "sha256_fixed": "e448a48a8e7c0142fbdf5389b2b94248d5912129fb9abeb73cccf232d70ad12e",
+   "sha256_published": "147baa5c64a07374f1cb65cf1c801c1018fb5fa055998f0d12bad22c99eb3914",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb128-MB0.json"
+   ],
+   "alpha_removed_px": 130,
+   "removed_max_alpha": 3,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.001,
+   "composite_dE_max": 1.47,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 381,
+    "fringe": [
+     [
+      "dark",
+      997,
+      15.78
+     ],
+     [
+      "dark",
+      178,
+      14.57
+     ],
+     [
+      "dark",
+      131,
+      15.41
+     ]
+    ],
+    "ramp": 0
+   },
+   "note": "frame line dropped; residual bbox-edge alpha <= 11 invisible; the dark clusters are the pillow's own contact shading by eye"
+  },
+  "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9.png",
+   "sha256_fixed": "b4d7c8b5c058ec790eab838f0b5423e916b962accbef52d5bb00053f4ee1ab5e",
+   "sha256_published": "ed13369378f1ea2c70a805500530d848a85b0ec85bd16ac24fac6300af18c47f",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb128-MB0.json"
+   ],
+   "alpha_removed_px": 1,
+   "removed_max_alpha": 1,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.0,
+   "composite_dE_max": 1.0,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 1.0): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/trinket-dish/trinket-dish-cj-organic-ceramic-tray-black-r10.png",
+   "sha256_fixed": "2d66a810b79f404bf909b08ee82904c4a01d9a37a6e030a4dba18859fa82ced2",
+   "sha256_published": "ac4016ed641df357eff10374e6adf293e35937632323b1f8bcd5bf7c795175eb",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb128-MB0.json"
+   ],
+   "alpha_removed_px": 24,
+   "removed_max_alpha": 8,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.026,
+   "composite_dE_max": 1.07,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 1.1): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
+   "sha256_fixed": "eb8682a00999f3e8b19dae3a216d92795df509cd12a13d6f8044c57335932167",
+   "sha256_published": "6aad59c7a461c520c2963ba6400f7ab9c8f6d5ecca61eb2eae7516b3912f2b59",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb128-MB0.json"
+   ],
+   "alpha_removed_px": 30,
+   "removed_max_alpha": 5,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.0,
+   "composite_dE_max": 1.07,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 1.1): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/throw/throw-cj-cotton-linen-light-gray-200x230-r5.png",
+   "sha256_fixed": "5931e0c4a846d2582f69ce027704a15fc60c5f5230dc7bff6169defa23af0110",
+   "sha256_published": "bd8534a9e131dff1f2473330d04d8095cc240dcf529eaa55b00b66c52cf37e39",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb128-MB0.json"
+   ],
+   "alpha_removed_px": 0,
+   "removed_max_alpha": 0,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 315,
+   "alpha_mass_lost_pct": 0.0,
+   "composite_dE_max": 26.11,
+   "composite_px_dE_gt3": 131,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "the decontamination: the cream sliver along the top diagonal edge (x 2058-2124, y 1051-1088) now reads as the throw's grey at x1-x3; alpha unchanged; the fringe and the fold untouched. Info: the left hem is slightly frayed/speckled at x2, as before (not a halo)"
+  },
+  "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r6.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240-r6.png",
+   "sha256_fixed": "1be68a6a08c6b5334100d6490105c369ea73b64d601f2a0646f1bd5bb0833323",
+   "sha256_published": "5e112df48098911ed1801266d6c731ff6248b6bf664b80d9a186a6c96012145a",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb128-MB0.json"
+   ],
+   "alpha_removed_px": 155,
+   "removed_max_alpha": 9,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.0,
+   "composite_dE_max": 1.47,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 1.5): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-plain-linen-flat-sheet-raw-jute-260x280-r8.png",
+   "sha256_fixed": "8912263713e5613c74876790a351efa0b2661330fe27cf3ffddc05ffc84b534f",
+   "sha256_published": "480c98bcc6f8fc5242014d3f59e504cf92eab189bebb0f8e50abeb0436394e6f",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb128-MB0.json"
+   ],
+   "alpha_removed_px": 155,
+   "removed_max_alpha": 7,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.0,
+   "composite_dE_max": 1.47,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 1.5): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8.png",
+   "sha256_fixed": "4fc72eb7e1c602871bca8ff9f5889bc88733ead4cc2c47bf11ca9acdb39c36c3",
+   "sha256_published": "878b6dba45809fd5c11c6e26c3f6fdd27072c008f3c5872ff6169b55254a50e5",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb128-MB0.json"
+   ],
+   "alpha_removed_px": 22,
+   "removed_max_alpha": 2,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.0,
+   "composite_dE_max": 1.47,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 227,
+    "fringe": [
+     [
+      "dark",
+      407,
+      8.58
+     ],
+     [
+      "dark",
+      204,
+      11.7
+     ],
+     [
+      "dark",
+      82,
+      10.99
+     ]
+    ],
+    "ramp": 0
+   },
+   "note": "island fix passes (alpha <= 2); the dashed dark line under the pillow is separate (see unfixed_flags)"
+  },
+  "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/rug/rug-placeholder-nordic-mb1-oat-flat-weave-r4.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/rug/rug-placeholder-nordic-mb1-oat-flat-weave-r4.png",
+   "sha256_fixed": "f88b8ca2ba8646be955397d1e780ac8e823c64028fd7c031fbade644a6c7fffc",
+   "sha256_published": "8eb156b088ff31e55ebc9f451d8f38b0cee3a2447051c18c4987d43f04e0c119",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb128-MB1.json"
+   ],
+   "alpha_removed_px": 24,
+   "removed_max_alpha": 23,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.0,
+   "composite_dE_max": 2.97,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 3.0): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+   "sha256_fixed": "e9df53ef0f709d39a52f528a431306f3b3419ffc2257ac9a01cc1dd2d6a2307d",
+   "sha256_published": "6a9a87bd1c8b10a2ae80777b68ebd2ff21422c3cc4acf9da615052a980bbfaf9",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb128-MB1.json"
+   ],
+   "alpha_removed_px": 517,
+   "removed_max_alpha": 8,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.003,
+   "composite_dE_max": 2.73,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 90,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 2.7): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/throw/throw-cj-waffle-blanket-200x230-beige-r3.png",
+   "sha256_fixed": "cc3ec656c561de50145e54d2f0c8749cc317e98c90dfaff5e3c7e2fb81bb53bf",
+   "sha256_published": "0ec6d1b1b98eacde8bc73668970ea4c151c458bc1156ee1366d38a2fe2484289",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb128-MB1.json"
+   ],
+   "alpha_removed_px": 1,
+   "removed_max_alpha": 1,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.0,
+   "composite_dE_max": 0.0,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [
+     [
+      "dark",
+      122,
+      17.64
+     ],
+     [
+      "dark",
+      91,
+      18.76
+     ],
+     [
+      "dark",
+      109,
+      13.81
+     ],
+     [
+      "dark",
+      137,
+      10.82
+     ]
+    ],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 0.0): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/curtains/curtains-aliexpress-cotton-linen-curtain-look-902882.png",
+   "sha256_fixed": "9f027fdf4250886217f938ee4110a3ce44adb7f7e2b1a57a7f630a380457ac2d",
+   "sha256_published": "775c1f66dad50167a7e58b0b4629f6ea9b962bd56ed7b787b01364e87c005658",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb128-MB1.json"
+   ],
+   "alpha_removed_px": 93,
+   "removed_max_alpha": 2,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.001,
+   "composite_dE_max": 0.0,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [
+     [
+      "dark",
+      115,
+      8.97
+     ],
+     [
+      "dark",
+      82,
+      9.32
+     ]
+    ],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 0.0): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/throw/throw-cj-cotton-linen-light-gray-200x230-r3.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/throw/throw-cj-cotton-linen-light-gray-200x230-r3.png",
+   "sha256_fixed": "8b2384c1e484ba84c61304794bd93ca7a833f36797e8f63619cbeecf4e6e97e3",
+   "sha256_published": "0fad7ecfe68bb84f751f632be38e51f2be5b785d81b6a58b0fbc3c6b2cc03bfc",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb128-MB1.json"
+   ],
+   "alpha_removed_px": 79,
+   "removed_max_alpha": 9,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.001,
+   "composite_dE_max": 1.47,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 1.5): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3.png",
+   "sha256_fixed": "0e88dca40fe59a3c47b742a403a1ccdbf5cb54409d55b8ef31cb248e9ff74f43",
+   "sha256_published": "6eff62b94005c0676027c8cdcb5162aa1ec4eb431ef75e0f05e76acf9a10a6f8",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb128-MB1.json"
+   ],
+   "alpha_removed_px": 6,
+   "removed_max_alpha": 1,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.0,
+   "composite_dE_max": 0.0,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [
+     [
+      "dark",
+      121,
+      18.19
+     ],
+     [
+      "dark",
+      97,
+      9.32
+     ]
+    ],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 0.0): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  },
+  "assets/renders/work/nordic/fb130-2026-12-20/layers/W0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png": {
+   "verdict": "PASS",
+   "action": "replace the published file with the fixed copy",
+   "fixed_copy": "$HD_SCRATCH/halo-sweep-2026-12-20/assets/renders/work/nordic/fb130-2026-12-20/layers/W0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "sha256_fixed": "5f5ba86a3ad04c3804ee33ba5f02a81d1aa10e9aa57e76365f48a07cbf19349c",
+   "sha256_published": "7662e659e43805d4775a707575897e1961bf8df9145844eda6f9c0276dfd5cec",
+   "sha_matches_sweep_json": true,
+   "frames": [
+    "manifest-wheels-fb130-W0.json"
+   ],
+   "alpha_removed_px": 231,
+   "removed_max_alpha": 15,
+   "removed_opaque_px": 0,
+   "alpha_raised_px": 0,
+   "rgb_changed_px": 0,
+   "alpha_mass_lost_pct": 0.007,
+   "composite_dE_max": 1.62,
+   "composite_px_dE_gt3": 0,
+   "changed_outside_own_region": 0,
+   "rescan_after": {
+    "island_low": 0,
+    "frame": 0,
+    "fringe": [
+     [
+      "dark",
+      605,
+      9.08
+     ]
+    ],
+    "ramp": 0
+   },
+   "note": "fix removes a sub-threshold line/island (composite dE <= 1.6): invisible before and after at x1-x2; no product pixel lost; harmless, removes a source of soft outline"
+  }
+ },
+ "unfixed_flags": {
+  "light_rings": [
+   {
+    "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5.png",
+    "state": "nordic MB0 throw wheel, option",
+    "where": "top diagonal edge of the throw over the duvet, x 2056-2123, y 1049-1086",
+    "visible_x1": "yes, faint: a pale line between the grey waffle and the shadow wedge; clear at x2",
+    "severity": "medium",
+    "cause": "the duvet below (the bedding row, white rim) shows 1-3 px past the throw's edge, outside the throw's alpha; not this layer's colour, so the decontamination cannot clear it"
+   },
+   {
+    "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
+    "state": "nordic MB0 throw wheel, DEFAULT",
+    "where": "same diagonal, x 2060-2117, y 1052-1083",
+    "visible_x1": "borderline (beige vs cream is low contrast); visible at x2",
+    "severity": "medium (default state, the client sees it first)",
+    "cause": "as above"
+   },
+   {
+    "layer": "assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2.png",
+    "state": "K-boy bedding wheel, option",
+    "where": "bottom of the hanging duvet over the bed base, x 786-844, y 1281-1296",
+    "visible_x1": "no as a halo: at x1 it reads as a light hem; at x2 a thin light band",
+    "severity": "low (backlog-low)",
+    "cause": "the lower layer / bed base light edge showing below the duvet edge"
+   }
+  ],
+  "light_rings_fix": "a pair fix in the upper layer, $0: in each waffle r5 throw, extend the alpha 2-3 px outward along the top diagonal edge (only the flagged segment, alpha ramp 1-2 px), filled with the nearest interior throw colour at the local edge tone (the decontamination tool, run on the dilated ring); or, equivalently, darken the duvet rim in the throw's own shadow layer along that segment to the shadow-wedge tone. Keep the change inside the throw slot's files (not the bedding: the bedding is a wheel with several options under the throw). Re-run halo_scan on the throw, finish/verify, RND2 over the bed-group combinations (bedding x throw x pillowcases) and eye at x2 in every bedding state. K-boy muslin: same method, backlog-low",
+  "dark_rings": [
+   {
+    "layer": "assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494.png",
+    "state": "K-boy toys, DEFAULT",
+    "where": "under the front edge of the play-mat board on the shelf, x 1992-2190, y 921-937",
+    "verdict": "a cut defect, not a crease: a comb of dark dashes along the contact line, clear at x2, faintly dashed at x1",
+    "severity": "medium",
+    "fix": "$0: replace the dashed contact with a continuous soft contact shadow (fill the gaps of the dark run along the board's bottom edge, or move the contact darkening into the shadow layer as a 2-4 px blurred line); verify, RND2, eye at x2"
+   },
+   {
+    "layer": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/pillowcases/pillowcases-cj-linen-pair-coconut-button-r8.png",
+    "state": "nordic MB0 pillowcases wheel, option",
+    "where": "under the pillows, x 1083-1753, y 899-908",
+    "verdict": "not visible at x1 (reads as the pillow's contact shadow); at x2 a very faint dashed run",
+    "severity": "low (backlog-low)",
+    "fix": "with the toy-cars method, in the same $0 batch if convenient"
+   }
+  ],
+  "straight_cut_at_foot": {
+   "sweep_said": "modern-country MB1 d-bedding (published), sheet row 6 right",
+   "qa_finding": "wrong frame: sheet row 6 right is severity 517 = the NORDIC fb128 MB1 d-bedding (bedding-cj-washed-linen-natural-set.png, the sweep's 517-px frame line). The modern-country MB1 d-bedding has no straight cut at the foot (its only flat bottom run, y 1038 x 304-355, is the plate bench in front, correct). In nordic MB1 the d-bedding layer is opaque down to a straight line at y 1390-1392 (x 880-1380) and carries its own copy of the bed rail, the leg top and the rug weave: a horizontal seam through the bed leg and the rug, visible at x1, in both bedding states (default and the gauze option, which has the same edge)",
+   "layers": [
+    "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/bedding/bedding-cj-washed-linen-natural-set.png",
+    "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/bedding/bedding-cj-cotton-linen-gauze-cover-natural-220x240.png"
+   ],
+   "severity": "medium (client-visible at x1, default state)",
+   "fix": "$0: end both bedding layers at the duvet's own hem (drop the carried rail/leg/rug pixels below the hem so the plate and the rug row show), or, if the hem is not separable, a 20-40 px vertical alpha feather above y 1392 over the rail/rug only; then verify, RND2 over the bed group, eye at x1-x2 with every rug and bedding state",
+   "owner": "render-agent"
+  }
+ },
+ "x1_halo_census": {
+  "question": "at x1 on the tour plates, does a visible halo remain around any published product (with the 36 fixes in place)?",
+  "answer": "yes, one clearly and one borderline, both in the nordic MB0 throw wheel; everything else is clean at x1",
+  "remaining": [
+   {
+    "what": "light rim along the top diagonal edge",
+    "layer": "nordic MB0 throw-cj-waffle-blanket-200x230-light-grey-r5 (option)",
+    "x1": "faint, visible",
+    "x2": "clear",
+    "severity": "medium"
+   },
+   {
+    "what": "light rim along the top diagonal edge",
+    "layer": "nordic MB0 throw-cj-waffle-blanket-200x230-beige-r5 (default)",
+    "x1": "borderline",
+    "x2": "visible",
+    "severity": "medium"
+   }
+  ],
+  "not_halo_but_visible": [
+   {
+    "what": "straight seam through the bed leg and the rug at the bed foot",
+    "layer": "nordic MB1 d-bedding + gauze option",
+    "x1": "visible",
+    "severity": "medium"
+   },
+   {
+    "what": "dashed dark contact line under the play-mat board",
+    "layer": "K-boy toy-cars (default)",
+    "x1": "faint",
+    "x2": "clear",
+    "severity": "medium"
+   }
+  ],
+  "checked_clean_at_x1": "the 11 other unfixed flags: 5 lamp-slot frame lines in the glow (MB0/MB1 sconces, MB0 floor lamp, W0 sconce, C0 ceiling lights) invisible; the dark clusters on MC MB1 pillowcases, W0 bookends, nordic MB0 pillowcases r9, MB1 waffle throws r3, W0 curtains and B2 shower curtains read as contact/fold shading; K-boy stripe bedding and H0 bench-cushion piping light rings below the bar and not visible at x1",
+  "site_side": "the site's .outlines soft glow (site/web/src/styles/room.css, FB-R1 (2)) is a separate frontend-dev item and not part of this layer QA"
+ },
+ "backlog_low": [
+  "K-boy muslin r2 light hem under the duvet (x2)",
+  "nordic MB0 pillowcases r8 faint dashed contact line (x2)",
+  "nordic MB0 cotton-linen r5 slightly frayed left hem (x2)",
+  "MC MB1 d-bedding residual 65-px piece of the left bbox line at x 289 (invisible)"
+ ],
+ "publish_note": "replacing a published file changes its sha256/bytes: the publisher updates assets/manifest.json rows and the wheel manifests' alpha_px/bbox fields (or writes new round manifests per room-wheel 9), then repocheck; HD_PUBLIC stays 0",
+ "spend_usd": 0,
+ "round2": {
+  "date": "2026-12-20",
+  "by": "qa-agent",
+  "scope": "re-QA of the 4 FB-R1 part-B $0 fixes (status/halo-sweep-2026-12-20.json partB, 6 b1 files), changed-only (EFF1.2); spot-check of the part-A1 publish (-h1). No render, no spend, nothing published, no approval changed",
+  "inputs": {
+   "sheet": "assets/renders/halo-sweep-2026-12-20/sheet-r2.jpg",
+   "fixes": "$HD_SCRATCH/<step>/b1/{layer,shadow}.png",
+   "before": "$HD_SCRATCH/<step>/qaN/ (sha256 = the published file for all 5 published ones)"
+  },
+  "method": [
+   "sha256 of every b1 file = partB record (12/12)",
+   "alpha/RGB/shadow diff qaN -> b1 per file",
+   "recomposite in the repocheck method (scripts/render/halo_scan.py Frame) with the b1 files as overrides; before|after crops at x1 and x2 (x3-x4 only to locate) in every bedding state the fix sits in",
+   "numeric: MB0 rim = L* of the 3 px above the throw edge minus max(shadow wedge, throw body), per column x 2040-2117, 6 states; K-boy per-column darkest L* along the fitted board edge; MB1 row-to-row L* step below the hem, and dE of the carried band vs the stack without the bedding; x 878 edge contrast vs neighbour columns; MC grain (high-pass std) inside vs around the patch",
+   "RND2, independent of rnd2_r1b.py: halo_scan.rnd2 over EVERY combination of the whole manifest (not only the bed group) + default composite before vs after outside the replaced file's old/new region",
+   "scratch: /tmp/claude-0/s/100825359818/scratchpad/qa-r2/{diff,view,shots,rim,rim2,foot,rnd2}.py, out/"
+  ],
+  "bottom_line": "PASS for all 6 b1 files (4 items). The waffle r5 light rim is gone at x1 and x2 in all 3 bedding states for both throws; the K-boy contact is one continuous soft line; the MB1 foot has no straight cut through the leg or the rug in either bedding state; the MC foot-corner block seams no longer read at x1 and only faint soft residues remain at x2 (QA: accept, $0; a retake is master-designer's call). RND2 0 in every combination of all 4 manifests, defaults change only inside the replaced files' regions. The 5 published b1 files may replace their published files (HD_PUBLIC=0); MC v-bedding-2 b1 may be published as the bedding option. A1 publish: 5/5 random -h1 files (and 36/36) sha256-identical to the QA-passed copies; no live manifest reference to a superseded file. New: 2 low items, nothing medium.",
+  "items": {
+   "1 nordic MB0 waffle throw r5 beige (d-throw, DEFAULT)": {
+    "verdict": "PASS",
+    "file": "$HD_SCRATCH/fb128/MB0/d-throw/b1/layer.png",
+    "sha256": "1107a2d84789834a07f7d0cf736c38ef557ef62dd2bceb8b38f8aab86b06df1f",
+    "diff": {
+     "layer_shape": [
+      [
+       1530,
+       2720,
+       4
+      ],
+      [
+       1530,
+       2720,
+       4
+      ]
+     ],
+     "alpha_raised_px": 462,
+     "alpha_lowered_px": 0,
+     "opaque_lost_px": 0,
+     "alpha_max_raise": 255,
+     "alpha_max_drop": 0,
+     "rgb_changed_visible_px": 462,
+     "layer_change_bbox": [
+      2034,
+      1037,
+      2120,
+      1085
+     ],
+     "shadow_shape": [
+      [
+       1530,
+       2720
+      ],
+      [
+       1530,
+       2720
+      ]
+     ],
+     "shadow_changed_px": 0
+    },
+    "x1": "rim gone in all 3 bedding states",
+    "x2": "rim gone; the 2-6 px extension reads as the throw edge (extension L* p50 51.6 vs throw body 48.2)",
+    "rim_dL": {
+     "beige|bedding-cj-washed-linen-natura": {
+      "before": {
+       "cols": 78,
+       "rim_dL_p50": 32.94,
+       "rim_dL_p90": 40.3,
+       "cols_dL_gt4": 70,
+       "cols_dL_gt8": 66
+      },
+      "after": {
+       "cols": 78,
+       "rim_dL_p50": -11.31,
+       "rim_dL_p90": 1.74,
+       "cols_dL_gt4": 3,
+       "cols_dL_gt8": 1
+      }
+     },
+     "beige|bedding-cj-cotton-linen-gauze-": {
+      "before": {
+       "cols": 78,
+       "rim_dL_p50": 30.92,
+       "rim_dL_p90": 38.63,
+       "cols_dL_gt4": 69,
+       "cols_dL_gt8": 63
+      },
+      "after": {
+       "cols": 78,
+       "rim_dL_p50": -8.95,
+       "rim_dL_p90": -0.31,
+       "cols_dL_gt4": 0,
+       "cols_dL_gt8": 0
+      }
+     },
+     "beige|bedding-cj-plain-linen-flat-sh": {
+      "before": {
+       "cols": 78,
+       "rim_dL_p50": 38.33,
+       "rim_dL_p90": 49.32,
+       "cols_dL_gt4": 78,
+       "cols_dL_gt8": 78
+      },
+      "after": {
+       "cols": 78,
+       "rim_dL_p50": -5.29,
+       "rim_dL_p90": 9.32,
+       "cols_dL_gt4": 18,
+       "cols_dL_gt8": 14
+      }
+     }
+    },
+    "note": "residual columns with dL > 8 are the lit duvet top at x 2040-2060 where it widens above the throw (real duvet surface, also in the no-throw composite), not a rim"
+   },
+   "1 nordic MB0 waffle throw r5 light-grey (v-throw-5, option)": {
+    "verdict": "PASS",
+    "file": "$HD_SCRATCH/fb128/MB0/v-throw-5/b1/layer.png",
+    "sha256": "2888324d28fe3b173124652d4652b18cfe30a0cc99f17e6b7c94017c802270df",
+    "diff": {
+     "layer_shape": [
+      [
+       1530,
+       2720,
+       4
+      ],
+      [
+       1530,
+       2720,
+       4
+      ]
+     ],
+     "alpha_raised_px": 462,
+     "alpha_lowered_px": 0,
+     "opaque_lost_px": 0,
+     "alpha_max_raise": 255,
+     "alpha_max_drop": 0,
+     "rgb_changed_visible_px": 456,
+     "layer_change_bbox": [
+      2034,
+      1037,
+      2120,
+      1085
+     ],
+     "shadow_shape": [
+      [
+       1530,
+       2720
+      ],
+      [
+       1530,
+       2720
+      ]
+     ],
+     "shadow_changed_px": 0
+    },
+    "x1": "rim gone in all 3 bedding states (a few light specks read as waffle texture)",
+    "x2": "rim gone; a faint speckled light thread remains at x 2050-2066, y 1045-1052, strongest over the jute flat sheet, seen only on a direct look; reads as lit waffle texture",
+    "rim_dL": {
+     "grey|bedding-cj-washed-linen-natura": {
+      "before": {
+       "cols": 78,
+       "rim_dL_p50": 33.86,
+       "rim_dL_p90": 44.08,
+       "cols_dL_gt4": 78,
+       "cols_dL_gt8": 78
+      },
+      "after": {
+       "cols": 78,
+       "rim_dL_p50": -9.4,
+       "rim_dL_p90": 13.14,
+       "cols_dL_gt4": 17,
+       "cols_dL_gt8": 14
+      }
+     },
+     "grey|bedding-cj-cotton-linen-gauze-": {
+      "before": {
+       "cols": 78,
+       "rim_dL_p50": 32.35,
+       "rim_dL_p90": 43.08,
+       "cols_dL_gt4": 78,
+       "cols_dL_gt8": 78
+      },
+      "after": {
+       "cols": 78,
+       "rim_dL_p50": -6.27,
+       "rim_dL_p90": 9.14,
+       "cols_dL_gt4": 16,
+       "cols_dL_gt8": 10
+      }
+     },
+     "grey|bedding-cj-plain-linen-flat-sh": {
+      "before": {
+       "cols": 78,
+       "rim_dL_p50": 40.95,
+       "rim_dL_p90": 54.08,
+       "cols_dL_gt4": 78,
+       "cols_dL_gt8": 78
+      },
+      "after": {
+       "cols": 78,
+       "rim_dL_p50": -2.16,
+       "rim_dL_p90": 19.65,
+       "cols_dL_gt4": 25,
+       "cols_dL_gt8": 20
+      }
+     }
+    },
+    "severity_residual": "low (backlog-low FB-R1-L3)"
+   },
+   "2 K-boy toy-cars (d-toys, DEFAULT)": {
+    "verdict": "PASS",
+    "file": "$HD_SCRATCH/fb130/boy/K-boy/d-toys/b1/{layer,shadow}.png",
+    "diff": {
+     "layer_shape": [
+      [
+       1530,
+       2720,
+       4
+      ],
+      [
+       1530,
+       2720,
+       4
+      ]
+     ],
+     "alpha_raised_px": 245,
+     "alpha_lowered_px": 164,
+     "opaque_lost_px": 1,
+     "alpha_max_raise": 226,
+     "alpha_max_drop": 232,
+     "rgb_changed_visible_px": 1031,
+     "layer_change_bbox": [
+      1998,
+      919,
+      2212,
+      939
+     ],
+     "shadow_shape": [
+      [
+       1530,
+       2720
+      ],
+      [
+       1530,
+       2720
+      ]
+     ],
+     "shadow_changed_px": 1504,
+     "shadow_min_before_after": [
+      246,
+      140
+     ],
+     "shadow_change_bbox": [
+      1987,
+      921,
+      2223,
+      943
+     ]
+    },
+    "x1": "one continuous soft contact under the board",
+    "x2": "dashes gone; contact continuous, falls under the board like the room's contact shadows",
+    "metric": {
+     "darkest_L_along_edge_std": {
+      "before": 9.9,
+      "after": 3.86
+     },
+     "column_step_p95_L": {
+      "before": 20.86,
+      "after": 1.18
+     }
+    },
+    "for_info": [
+     "at x 1998 the original dark under-edge line of the board (x < 1998, unchanged) ends where the soft contact starts: a small termination seen at x3, not at x1-x2",
+     "the pale wedge with a jagged right edge under the board's right corner (x 2215-2245, y 935-955) is in the plate (layer alpha 0 there), identical before and after; not part of this fix, not judged here"
+    ],
+    "note": "1 px that was alpha >= 250 lowered (edge pixel of the board bottom), no product part lost"
+   },
+   "3 nordic fb128 MB1 d-bedding (DEFAULT)": {
+    "verdict": "PASS",
+    "file": "$HD_SCRATCH/fb128/MB1/d-bedding/b1/{layer,shadow}.png",
+    "diff": {
+     "layer_shape": [
+      [
+       1530,
+       2720,
+       4
+      ],
+      [
+       1530,
+       2720,
+       4
+      ]
+     ],
+     "alpha_raised_px": 0,
+     "alpha_lowered_px": 10854,
+     "opaque_lost_px": 8350,
+     "alpha_max_raise": 0,
+     "alpha_max_drop": 255,
+     "rgb_changed_visible_px": 0,
+     "layer_change_bbox": [
+      878,
+      1362,
+      1424,
+      1392
+     ],
+     "shadow_shape": [
+      [
+       1530,
+       2720
+      ],
+      [
+       1530,
+       2720
+      ]
+     ],
+     "shadow_changed_px": 1647,
+     "shadow_min_before_after": [
+      255,
+      214
+     ],
+     "shadow_change_bbox": [
+      1014,
+      1388,
+      1196,
+      1400
+     ]
+    },
+    "x1": "no straight cut at the foot; soft uneven hem with its own shadow",
+    "x2": "no straight cut through the leg or the rug; the 32-px carried feather invisible",
+    "metric": {
+     "bedding-cj-washed-linen-natu|before": {
+      "outside_duvet_dE_mean_y1355_1395": 7.62,
+      "max_row_step_L": 1.13,
+      "row_of_max": 1390
+     },
+     "bedding-cj-washed-linen-natu|after": {
+      "outside_duvet_dE_mean_y1355_1395": 5.55,
+      "max_row_step_L": 0.39,
+      "row_of_max": 1373
+     }
+    },
+    "note": "the 8350 opaque px lowered are carried plate/rug pixels below the duvet (x 878-1424, y 1362-1392), outside the duvet sides; no duvet fabric lost"
+   },
+   "3 nordic fb128 MB1 v-bedding-3 gauze (option)": {
+    "verdict": "PASS",
+    "file": "$HD_SCRATCH/fb128/MB1/v-bedding-3/b1/{layer,shadow}.png",
+    "diff": {
+     "layer_shape": [
+      [
+       1530,
+       2720,
+       4
+      ],
+      [
+       1530,
+       2720,
+       4
+      ]
+     ],
+     "alpha_raised_px": 0,
+     "alpha_lowered_px": 10589,
+     "opaque_lost_px": 8807,
+     "alpha_max_raise": 0,
+     "alpha_max_drop": 255,
+     "rgb_changed_visible_px": 0,
+     "layer_change_bbox": [
+      879,
+      1362,
+      1423,
+      1392
+     ],
+     "shadow_shape": [
+      [
+       1530,
+       2720
+      ],
+      [
+       1530,
+       2720
+      ]
+     ],
+     "shadow_changed_px": 1656,
+     "shadow_min_before_after": [
+      255,
+      214
+     ],
+     "shadow_change_bbox": [
+      1013,
+      1388,
+      1196,
+      1400
+     ]
+    },
+    "x1": "as d-bedding",
+    "x2": "as d-bedding; row step below the hem 3.43 -> 0.47 L* (rug columns mean)",
+    "metric": {
+     "bedding-cj-cotton-linen-gauz|before": {
+      "outside_duvet_dE_mean_y1355_1395": 9.98,
+      "max_row_step_L": 3.43,
+      "row_of_max": 1391
+     },
+     "bedding-cj-cotton-linen-gauz|after": {
+      "outside_duvet_dE_mean_y1355_1395": 7.02,
+      "max_row_step_L": 0.47,
+      "row_of_max": 1354
+     }
+    }
+   },
+   "3 FB-R1-L2 vertical edge at x 878 (both MB1 bedding layers, unchanged by b1)": {
+    "verdict": "not visible at x1; borderline at x2",
+    "severity": "low (stays FB-R1-L2, backlog-low)",
+    "what": "the duvet's left side ends in a straight vertical line at x 878, 13 px right of the bench leg, over y ~1200-1300 (fold streaks end on the line); below, a slight rail tone step y 1300-1392",
+    "measure": "edge dE across x 876->880: 17-35 at y 1160-1270 (part of it is the real right end of the bench top at x ~877), 3-7 at y 1280-1392, neighbour columns 1.3-6",
+    "x1": "reads as the duvet side passing behind the bench leg; not a defect",
+    "x2": "a straight edge is discernible on a direct look; at a glance it reads as the duvet side",
+    "fix_if_promoted": "render-agent, $0: close the 13-px gap to the bench-leg occlusion edge (or a horizontal feather of the carried rail pixels for y 1300-1392); not needed for this round"
+   },
+   "4 modern-country MB1 v-bedding-2 (unpublished, r3 -> b1)": {
+    "verdict": "PASS (QA: accept)",
+    "file": "$HD_SCRATCH/fb130/master-mc/MB1/v-bedding-2/b1/layer.png",
+    "sha256": "3cb1fc370e13024e68ced25cab4506ca211469802f43252024f6d86eafef40aa",
+    "diff": {
+     "layer_shape": [
+      [
+       1530,
+       2720,
+       4
+      ],
+      [
+       1530,
+       2720,
+       4
+      ]
+     ],
+     "alpha_raised_px": 0,
+     "alpha_lowered_px": 0,
+     "opaque_lost_px": 0,
+     "alpha_max_raise": 0,
+     "alpha_max_drop": 0,
+     "rgb_changed_visible_px": 38214,
+     "layer_change_bbox": [
+      925,
+      1033,
+      1160,
+      1266
+     ],
+     "shadow_shape": [
+      [
+       1530,
+       2720
+      ],
+      [
+       1530,
+       2720
+      ]
+     ],
+     "shadow_changed_px": 0
+    },
+    "x1": "no block seams; streaks continuous",
+    "x2": "the rectangular block steps and offset streak ends are gone; 2 faint soft residues on a direct look: a soft rounded step at x ~1005-1035, y ~1150-1170 and a faint horizontal break at y ~1050 (x 900-990, partly outside the patch, unchanged r3 texture); clear only at x3-x4",
+    "grain_ratio_patch_vs_around": {
+     "before": 1.18,
+     "after": 0.86,
+     "gate": "0.80-1.25"
+    },
+    "ruling": "accept at $0: below the x1-x2 visibility bar as a defect, no product mismatch; the residues go to backlog-low (FB-R1-L3). The paid retake of the foot corner (~$0.10) is master-designer's decision, not needed by QA"
+   }
+  },
+  "rnd2": {
+   "nordic_MB0_all": {
+    "combos": 215,
+    "changed_outside_union": 0,
+    "defaults_outside_union": null,
+    "default_px_changed": 462,
+    "default_changed_outside_own_region": 0
+   },
+   "nordic_MB1_all": {
+    "combos": 71,
+    "changed_outside_union": 0,
+    "defaults_outside_union": null,
+    "default_px_changed": 10659,
+    "default_changed_outside_own_region": 0
+   },
+   "K_boy_all": {
+    "combos": 3,
+    "changed_outside_union": 0,
+    "defaults_outside_union": 0,
+    "default_px_changed": 2131,
+    "default_changed_outside_own_region": 0
+   },
+   "mc_MB1_r3_with_vbed2": {
+    "combos": 15,
+    "changed_outside_union": 0,
+    "defaults_outside_union": 0
+   }
+  },
+  "rnd2_note": "MB0 215 and MB1 71 combinations = every combination of the whole manifest (partB checked the bed group only: 18 / 12); K-boy 3; MC MB1 r3 with v-bedding-2 b1 injected as the bedding wheel (as partB): 15 combinations. All 0 px outside the union of the swapped regions; default composites change only inside the replaced files' old/new regions (MB0 462 px, MB1 10659 px, K-boy 2131 px)",
+  "publish_a1_spotcheck": {
+   "picked_at_random_seed": 20261220,
+   "files": [
+    {
+     "h1": "assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2-h1.png",
+     "exists": true,
+     "sha_h1": "32752a7cf001b83bcb5b3512bf26bfc21732124d10b9e7b87af5fdf10cd49f5a",
+     "sha_qa_fixed": "32752a7cf001b83bcb5b3512bf26bfc21732124d10b9e7b87af5fdf10cd49f5a",
+     "match": true,
+     "scratch_fixed_match": true
+    },
+    {
+     "h1": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB1/throw/throw-cj-waffle-blanket-200x230-light-grey-r3-h1.png",
+     "exists": true,
+     "sha_h1": "0e88dca40fe59a3c47b742a403a1ccdbf5cb54409d55b8ef31cb248e9ff74f43",
+     "sha_qa_fixed": "0e88dca40fe59a3c47b742a403a1ccdbf5cb54409d55b8ef31cb248e9ff74f43",
+     "match": true,
+     "scratch_fixed_match": true
+    },
+    {
+     "h1": "assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown-h1.png",
+     "exists": true,
+     "sha_h1": "5fc782b2099defc38c4931a4ae76746c240b90e3279b11f07ab6fddef9d11e63",
+     "sha_qa_fixed": "5fc782b2099defc38c4931a4ae76746c240b90e3279b11f07ab6fddef9d11e63",
+     "match": true,
+     "scratch_fixed_match": true
+    },
+    {
+     "h1": "assets/renders/master/modern-country/fb130-2026-12-20/layers/MB1/bench-throw/bench-throw-cj-waffle-blanket-200x230-beige-h1.png",
+     "exists": true,
+     "sha_h1": "cc6def13ba879b3dd93ae5970c0203e4d6c70409574cb95c78feca33d0303697",
+     "sha_qa_fixed": "cc6def13ba879b3dd93ae5970c0203e4d6c70409574cb95c78feca33d0303697",
+     "match": true,
+     "scratch_fixed_match": true
+    },
+    {
+     "h1": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/nightstand-vase/vase-cj-white-plum-hand-thrown-r9-h1.png",
+     "exists": true,
+     "sha_h1": "b4d7c8b5c058ec790eab838f0b5423e916b962accbef52d5bb00053f4ee1ab5e",
+     "sha_qa_fixed": "b4d7c8b5c058ec790eab838f0b5423e916b962accbef52d5bb00053f4ee1ab5e",
+     "match": true,
+     "scratch_fixed_match": true
+    }
+   ],
+   "result": "5/5 sha256-identical to the QA-passed fixed copies and to their scratch twins; all 36 -h1 files checked as well: 36/36",
+   "manifests": "93 wheel manifests scanned: 0 live references (layers[].layer, wheels.<slot>.sets.<k>.layer, <slot>.wheel.sets.<k>.layer) to any of the 36 superseded files; the 7 remaining string hits are history records (K-girl wheels.bedding.superseded[].superseded.by, wheels_fb130.round6.replaced_sets; MB0 wheels_fb128_r9/r10.replaced) and the halo_h1 records",
+   "assets_manifest": "assets/manifest.json: 36/36 old rows marked superseded, 36/36 new -h1 rows with the QA sha256",
+   "for_info": "site/.generated/wheel-frames/master.nordic/stamp.json (git-ignored build cache) still lists the pre-h1 MB0 files; it is regenerated by the site build (the manifest's size/mtime in the stamp changed). frontend-dev: rebuild before the review build"
+  },
+  "findings": [
+   {
+    "id": "FB-R1-L3",
+    "severity": "low",
+    "where": "nordic MB0 light-grey r5 throw b1, x 2050-2066 y 1045-1052; MC MB1 v-bedding-2 b1 foot corner (x ~1005-1035 y ~1150-1170; y ~1050)",
+    "what": "faint speckled light thread (x2 on direct look) / faint soft patch residues (x3-x4)",
+    "owner": "render-agent",
+    "to": "status/backlog-low.md (coordinator adds)"
+   },
+   {
+    "id": "FB-R1-L2",
+    "severity": "low (unchanged)",
+    "where": "nordic MB1 both bedding layers, x 878",
+    "what": "not visible at x1, borderline at x2",
+    "owner": "render-agent"
+   }
+  ],
+  "actions": [
+   "render-agent / publisher: the 5 published b1 files replace their published files (new -h1/-b1 paths per rule; manifest rows and repocheck), HD_PUBLIC=0",
+   "MC MB1 v-bedding-2 b1: may be published as the bedding option; master-designer decides whether to spend ~$0.10 on a foot-corner retake",
+   "coordinator: add FB-R1-L3 to status/backlog-low.md"
+  ],
+  "spend_usd": 0
+ }
+}

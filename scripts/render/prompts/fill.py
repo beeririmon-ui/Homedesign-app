@@ -323,7 +323,7 @@ def still(f: dict, unit: str | None = None) -> str:
         shape = sh['shape'].rstrip('. ') + '. ' + shape
     if sh.get('not'):
         shape += 'It is not ' + sh['not'].rstrip('. ') + '. '
-    lit = 'The lamp is switched on and glows a warm 2700 K from within; the light stays inside the shade and does not light the backdrop around it. ' if f.get('lamp') and not sh.get('unlit') else ''
+    lit = 'The lamp is switched on and glows a warm 2700 K from within; the light stays inside the shade and does not light the backdrop around it. ' if (f.get('lamp') or sh.get('lit')) and not sh.get('unlit') else ''
     if sh.get('unlit'):
         lit = 'The lamp is switched off. '
     return fill('still', unit=unit or unit_of(f), name=sh.get('name') or f['name'], shape_words=shape,

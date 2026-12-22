@@ -1,0 +1,712 @@
+diff --git a/site/package.json b/site/package.json
+index 17b8e14b..ff7b109c 100644
+--- a/site/package.json
++++ b/site/package.json
+@@ -22,7 +22,7 @@
+     "story": "tsx tools/build-catalog.ts --rooms=living-room --products=../data/story/story.json,tools/house/living-room.warm-modern.json --out=story && tsx tools/make-house.ts && tsx tools/make-story.ts",
+     "test:story": "npm run story",
+     "studio": "tsx tools/make-studio.ts",
+-    "tour": "tsx tools/make-stills.ts --rows && tsx tools/make-tour.ts && tsx tools/build-catalog.ts --rooms=living-room --products=tools/tour/rooms.products.json,.generated/mock37.products.json --out=tour-rooms --lenient && tsx tools/make-tour-rooms.ts && tsx tools/make-empty-rooms.ts && tsx tools/make-fixture-wheels.ts && tsx tools/make-arrival.ts && tsx tools/make-phone-widths.ts && tsx tools/make-zoom-areas.ts && tsx tools/make-zoom-plates.ts && tsx tools/make-route.ts && tsx tools/make-route-tails.ts && tsx tools/make-styles.ts && tsx tools/make-tour-skus.ts && tsx tools/make-shop-extra.ts && tsx tools/make-stills.ts --shop",
++    "tour": "tsx tools/make-stills.ts --rows && tsx tools/make-tour.ts && tsx tools/build-catalog.ts --rooms=living-room --products=tools/tour/rooms.products.json,.generated/mock37.products.json --out=tour-rooms --lenient && tsx tools/make-tour-rooms.ts && tsx tools/make-empty-rooms.ts && tsx tools/make-shared-pages.ts && tsx tools/make-fixture-wheels.ts && tsx tools/make-arrival.ts && tsx tools/make-phone-widths.ts && tsx tools/make-zoom-areas.ts && tsx tools/make-zoom-plates.ts && tsx tools/make-route.ts && tsx tools/make-route-tails.ts && tsx tools/make-styles.ts && tsx tools/make-tour-skus.ts && tsx tools/make-shop-extra.ts && tsx tools/make-stills.ts --shop",
+     "prepare:data": "npm run copy && npm run catalog && npm run assets:temp && npm run assets:supplier && npm run test:page && npm run story && npm run studio && npm run tour",
+     "copy": "tsx tools/build-copy.ts",
+     "gen:schema": "tsx shared/scripts/gen-product-card-schema.ts",
+diff --git a/site/tools/make-empty-rooms.ts b/site/tools/make-empty-rooms.ts
+index d289f991..776143ee 100644
+--- a/site/tools/make-empty-rooms.ts
++++ b/site/tools/make-empty-rooms.ts
+@@ -31,6 +31,9 @@ type Cfg = {
+   sheet_max: number;
+   styles: string[];
+   keep: string[];
++  /** FB-R1: frames that have a tour file with products (tools/tour/<frame>.<style>.json, `shared`) and keep their plate on
++   *  the sheet as their base: packed and listed in their style's rooms here (the order), their data the tour file's */
++  products?: string[];
+   rooms: Record<string, { group: string; frames: Record<string, { key: string; camera: string; frame_he: string | null }> }>;
+   cameras: Record<string, Cam | string>;
+ };
+@@ -98,9 +101,13 @@ for (const k of cfg.keep) {
+ const live = rows.filter((r) => !cfg.keep.includes(r.id));
+ const held = rows.filter((r) => cfg.keep.includes(r.id));
+ // and no live empty frame is a frame a tour file already builds
+-for (const r of live)
+-  if (existsSync(sitePath(`tools/tour/${r.key}.${r.style}.json`)))
+-    throw new Error(`${r.id}: tools/tour/${r.key}.${r.style}.json builds it already (add it to "keep")`);
++const withProducts = new Set(cfg.products ?? []);
++for (const k of withProducts) if (!ids.has(k) || cfg.keep.includes(k)) throw new Error(`tools/tour/empty-rooms.json products: ${k} is no live plate`);
++for (const r of live) {
++  const has = existsSync(sitePath(`tools/tour/${r.key}.${r.style}.json`));
++  if (has && !withProducts.has(r.id)) throw new Error(`${r.id}: tools/tour/${r.key}.${r.style}.json builds it already (add it to "keep" or "products")`);
++  if (!has && withProducts.has(r.id)) throw new Error(`tools/tour/empty-rooms.json products: ${r.id} has no tools/tour/${r.key}.${r.style}.json`);
++}
+ 
+ // ---------- the sheets: each style's own first, the rest of every style together ----------
+ const byStyle = cfg.styles.map((s) => live.filter((r) => r.style === s).sort((a, b) => a.order - b.order));
+@@ -185,11 +192,14 @@ for (const list of byStyle)
+       for_sale: 0,
+       slots: [],
+       empty_room: { approval: 'FB128', plate: `assets/renders/${plates.id}/${r.file}`, source: r.source, source_commit: r.source_commit },
++      // FB-R1: a frame with products (its tour file's data replaces this one in the page; its base is this place)
++      ...(withProducts.has(r.id) ? { with_products: true } : {}),
+     };
+   }
+ writeFileSync(
+   join(GENERATED, 'tour.empty.json'),
+   JSON.stringify({
++    products: [...withProducts],
+     note: 'MOCK42 (FB128): the empty rooms of the styles beside the tour style (tools/make-empty-rooms.ts from tools/tour/empty-rooms.json and assets/renders/fb128-rooms-2026-12-19/index.json): their rooms (the house room -> its frames, the rest frame first), their frames (no slots, no zoom; a base on a sheet) and the sheets. Read by the page (web/src/tour/data.ts), which adds them to .generated/tour.styles.json; and by tools/finalize-artifact.ts (the sheets).',
+     styles,
+     frames,
+@@ -202,7 +212,7 @@ writeFileSync(
+   }),
+ );
+ console.log(
+-  `empty rooms (FB128): ${live.length} frames live in ${sheets.length} sheets (${wrote} written), ${held.length} held (${held.map((r) => r.id).join(', ') || 'none'}); ` +
++  `empty rooms (FB128): ${live.length} frames live in ${sheets.length} sheets (${wrote} written; ${withProducts.size} of them with products, FB-R1), ${held.length} held (${held.map((r) => r.id).join(', ') || 'none'}); ` +
+     cfg.styles
+       .map(
+         (s) =>
+diff --git a/site/tools/make-phone-widths.ts b/site/tools/make-phone-widths.ts
+index 11c1fea5..5b3a8688 100644
+--- a/site/tools/make-phone-widths.ts
++++ b/site/tools/make-phone-widths.ts
+@@ -141,6 +141,9 @@ type Cached = { key: string; pages: { product: Page[]; shadow: Page[] }; map: Re
+ export async function phoneFrame(d: Frame): Promise<boolean> {
+   const lo = d.atlas?.[String(LO)];
+   if (!lo || d.widths.lo !== LO) return false;
++  // FB-R1: a frame on the shared sheets (tools/make-shared-pages.ts) has no phone copy: a file a page would pass the
++  // Artifact's file limit; a phone composes it at 1920 (web/src/tour/data.ts widthIn)
++  if ((d as { shared?: true }).shared) return false;
+   // every piece the data points at, by its kind and its page
+   const refs: Record<Kind, Ref[]> = { product: [], shadow: [] };
+   for (const s of d.slots) {
+diff --git a/site/tools/make-tour-room.ts b/site/tools/make-tour-room.ts
+index 7872190d..2c6bad24 100644
+--- a/site/tools/make-tour-room.ts
++++ b/site/tools/make-tour-room.ts
+@@ -132,7 +132,7 @@ type Cfg = {
+    *  the folder's file with the full-precision box, for a 1920 frame) */
+   /** MOCK8: `max`: the largest difference a finish gate accepts (M0-W fix1: the render's own recompose of its stored
+    *  frame is off by 1 in about 3,300 px, checks-m0w-fix1.json) */
+-  gate?: { kind: 'finish' | 'fb16' | 'stack'; frame_box_from?: string; max?: number; module?: string; func?: string };
++  gate?: { kind: 'finish' | 'fb16' | 'stack' | 'wheels'; frame_box_from?: string; max?: number; module?: string; func?: string };
+   /** MOCK8 (FB16): the frame of the manifest's `fb16.frames` (default: `frame_id`, else `camera`): its grade (Lab) is
+    *  applied on the composite by the engine, and its glows over the graded frame (screen; B1's glass: multiply) */
+   fb16_frame?: string;
+@@ -180,6 +180,16 @@ type Cfg = {
+    *  merge by slot: a later round adds wheels and options and never replaces an earlier one's (an option it lists again
+    *  with other files is said and left out). A frame that shares its folder (D1 and D2) names its own file */
+   wheel_manifests?: string[];
++  /** FB-R1 (2026-12-20): `manifest` is render-agent's wheel manifest of a frame that has no layer manifest yet (MOCK42's
++   *  `manifest-wheels-fb128-*.json`, `manifest-wheels-fb130-*.json`): its `layers` are the default stack (z order), its
++   *  `wheels` / `<slot>.wheel` the wheels on it, its `light` rows screen times (1 - the max alpha of every row), its
++   *  `plate` the repo's approved empty plate (LANCZOS to the canvas) and its sets' `studio` the option's thumbnail. A row
++   *  or a set marked `superseded` is never read. The gate composes the manifest as the render folder's repocheck does
++   *  (tools/tour/gate_wheels.py) and checks this tool's stack against it (`gate.kind` "wheels", `gate.max`) */
++  wheels_stack?: true;
++  /** FB-R1: the frame's 1920 pages go onto the share build's shared sheets (tools/make-shared-pages.ts) and its base is
++   *  its plate's place on the empty rooms' sheet (tools/make-empty-rooms.ts): no file of its own in either Artifact */
++  shared?: true;
+   avoid?: string | null;
+   /** MOCK5: the prints of the frame: each one's card is read for its rights (×1 only unless "confirmed") */
+   prints?: string[];
+@@ -265,12 +275,32 @@ const fail = (msg: string): never => {
+ };
+ const c = read<Cfg>(sitePath(CFG));
+ const dir = repoPath(c.layers);
++/** FB-R1: a wheel manifest that is the frame's stack (`wheels_stack`): its plate, LANCZOS to the canvas, and its default
++ *  frame as the render folder's repocheck composes it, written once by tools/tour/gate_wheels.py (cached by its inputs)
++ *  into .generated/wheel-frames/<room>.<style>/, read below as the frame's plate and its truth */
++let wheelsGate: { plate: string; truth: string; rows: number; lights: number; superseded: number } | null = null;
++if (c.wheels_stack) {
++  if (c.gate?.kind !== 'wheels') fail('wheels_stack: the gate is "wheels" (tools/tour/gate_wheels.py)');
++  const out = join(process.env.HD_TOUR_GENERATED ?? GENERATED, 'wheel-frames', `${c.room}.${c.style}`);
++  const res = execFileSync('python3.12', ['-I', '-B', sitePath('tools/tour/gate_wheels.py'), REPO, join(dir, c.manifest), out], { encoding: 'utf8' });
++  wheelsGate = JSON.parse(res) as typeof wheelsGate;
++  c.plate = relative(dir, wheelsGate!.plate);
++  c.truth = relative(dir, wheelsGate!.truth);
++}
+ /** MOCK22: a manifest of several frames nested under `frames` (D1-J, D2-J) is read as the config's one frame, over the
+  *  manifest's own keys (its id, its compose note where the frame has none) */
+ const mAll = read<Manifest & { frames?: Record<string, Partial<Manifest>> }>(join(dir, c.manifest));
+ const m: Manifest = c.manifest_frame
+   ? ({ ...mAll, ...(mAll.frames?.[c.manifest_frame] ?? fail(`${c.manifest} has no frame ${c.manifest_frame}`)) } as Manifest)
+   : mAll;
++// FB-R1: a wheel manifest that is the frame's stack: the whole canvas, the repocheck's compose, its light rows (none: []),
++// and never a row marked superseded (K-girl's first bedding cut is kept for the record under `superseded`)
++if (c.wheels_stack) {
++  m.frame_box ??= [0, 0, m.canvas[0], m.canvas[1]];
++  m.compose = 'per row in z order: shadow (multiply), then the layer (straight alpha); lights (screen) times (1 - every alpha), the max alpha of every row';
++  m.light ??= [];
++  m.layers = m.layers.filter((l) => !(l as { superseded?: unknown }).superseded);
++}
+ // MOCK24 (M0-MC): a manifest that names a light's file `light`, its lamp by `product` and its blend with the mask
+ // ("screen x (1 - every alpha)"), and rows without a shadow (the rug placeholder, the pendant): read as the others
+ const NO_SHADOW = 'virtual/no-shadow.png';
+@@ -597,6 +627,12 @@ function extras(mm: Manifest, ms: string, tourId: string, def: MLayer[], from: s
+         out.push({ product: k, rows: setRows(v, `${from} ${ms}.wheel ${k}`), card: c.variant_cards?.[k] ?? k });
+         continue;
+       }
++      // FB-R1: a set of a wheel manifest that is the frame's stack names its one product and its card (a path)
++      const wv = v as WheelSet & { product?: string; card?: string | null };
++      if (c.wheels_stack && typeof wv.product === 'string') {
++        out.push({ product: wv.product, rows: setRows(v, `${from} ${ms}.wheel ${k}`), card: c.variant_cards?.[k] ?? (wv.card ? basename(wv.card, '.json') : wv.product) });
++        continue;
++      }
+       const one = v.products?.length === 1 ? (v.products[0]!.card_id ?? null) : null;
+       const product = one ? k : k.startsWith('set-') ? k : `set-${k}`;
+       // FB56: a set that names its SKU for a card (MB1's round 2: the throw's colours, the vases' style and size) is the
+@@ -716,7 +752,8 @@ let gateNote = '';
+       if (al === 0 && sh === 255) continue;
+       const a = al / 255;
+       for (let k = 0; k < 3; k++) st[i * 3 + k] = rint(((st[i * 3 + k]! * 255 * sh) / 255) * (1 - a) + p[i * 4 + k]! * a) / 255;
+-      if (al) acc[i] = 1 - (1 - acc[i]!) * (1 - al / 255);
++      // FB-R1: the wheel manifests mask their light by the max alpha of every row (their repocheck: np.maximum)
++      if (al) acc[i] = c.wheels_stack ? Math.max(acc[i]!, al / 255) : 1 - (1 - acc[i]!) * (1 - al / 255);
+       if (al && !off && accPub !== acc) accPub[i] = 1 - (1 - accPub[i]!) * (1 - al / 255);
+     }
+   }
+@@ -812,6 +849,19 @@ let gateNote = '';
+     gateNote = g.differing
+       ? `${c.truth} (${g.size.join('×')}, the finish's frame) within ${g.max} on ${g.differing} channel values, as the render's own recompose`
+       : `${c.truth} (${g.size.join('×')}, the finish's frame) to the value`;
++  } else if (c.gate?.kind === 'wheels') {
++    // FB-R1: this tool's stack (its order, its rounding per row, each light masked on its own) against the manifest's
++    // default frame as the render folder's repocheck composes it (the lights screened together, then masked once)
++    const truth = await raw(c.truth, 3);
++    let bad = 0;
++    let max = 0;
++    for (let i = 0; i < st.length; i++) {
++      const d = Math.abs(Math.min(255, Math.max(0, rint(st[i]! * 255))) - truth[i]!);
++      if (d) bad++;
++      if (d > max) max = d;
++    }
++    if (max > (c.gate.max ?? 0)) fail(`the stack misses the manifest's own compose (${c.truth}) by up to ${max} on ${bad} channel values (limit ${c.gate.max ?? 0})`);
++    gateNote = `${c.manifest}'s default frame as its repocheck composes it (${wheelsGate!.rows} rows, ${wheelsGate!.lights} light${wheelsGate!.lights === 1 ? '' : 's'}, ${wheelsGate!.superseded} superseded left out) ${bad ? `within ${max} on ${bad} channel values` : 'to the value'}`;
+   } else {
+     const truth = await raw(c.truth, 3);
+     let bad = 0;
+@@ -1339,7 +1389,41 @@ const sameItem = (card: string, opt: ItemOpt, r: StudioRow): boolean => {
+ };
+ /** a product's studio picture: its own room's and slot's still first, then the same product's still from another room
+  *  (the bedroom's throw is the living room's Pecan); never a still of another colour of the card */
++/** FB-R1: the thumbnail a wheel manifest that is the frame's stack names for each option (its set's `studio`): a file of
++ *  the repo, or a still's id (`R-<style>-<room>-studio-still-<slot>-<n>`), which is the QA-passed still of that id among
++ *  the stills' rows (tools/make-stills.ts --rows). It comes first; an excluded still never shows */
++const manifestStudio = new Map<string, string>();
++if (c.wheels_stack)
++  for (const w of wheelSpecs(m, c.manifest))
++    for (const k of w.order) {
++      const v = w.sets[k] as WheelSet & { product?: string; studio?: string | null; superseded?: unknown };
++      if (v?.studio && !v.superseded) manifestStudio.set(v.product ?? k, v.studio);
++    }
++const studioSaid: string[] = [];
++const fromManifest = (s: Shown): StudioRow | null => {
++  const st = manifestStudio.get(s.product);
++  if (!st) return null;
++  const ms = c.slots[s.slot]!.of ?? s.slot;
++  let webp: string | null = null;
++  if (/\.(png|webp|jpe?g)$/.test(st)) webp = existsSync(repoPath(st)) ? st : null;
++  else {
++    const hit = [...stillRows].reverse().find((r) => basename(r.webp).replace(/\.[a-z]+$/, '') === st);
++    webp = hit ? (isAbsolute(hit.webp) ? relative(REPO, hit.webp) : hit.webp) : null;
++  }
++  if (!webp) {
++    studioSaid.push(`${s.key} ${st} (no passed file)`);
++    return null;
++  }
++  const row: StudioRow = { variant: s.product, room: GROUP, slot: ms, webp, products: [{ card_id: s.card ?? s.product, sku: null }] };
++  if (excluded.has(stillKey(row))) {
++    studioSaid.push(`${s.key} ${st} (excluded)`);
++    return null;
++  }
++  return row;
++};
+ const studioFor = (s: Shown): StudioRow | null => {
++  const own = fromManifest(s);
++  if (own) return own;
+   const ms = c.slots[s.slot]!.of ?? s.slot;
+   const exact = studioRows.find((r) => r.room === GROUP && r.slot === ms && r.variant === s.product) ?? studioRows.find((r) => r.variant === s.product);
+   // MOCK13: a still made again for the same product (the same card and SKU, in the same room and slot: the khaki waffle
+@@ -2220,6 +2304,8 @@ const data = {
+   aspect: W / H,
+   mobile_center_u: 0.5,
+   base: { src: `${REL}/base`, widths: [WIDTHS.lo, W], placeholder, formats: ['webp'] },
++  // FB-R1: the 1920 pages and the base go onto the shared sheets (tools/make-shared-pages.ts rewrites them)
++  ...(c.shared ? { shared: true as const } : {}),
+   // MOCK20: the empty room's base (the lamps off), drawn over the base while the room is empty
+   ...(c.empty_plate ? { empty: { src: `${REL}/${c.empty_plate === PLATE ? 'base' : 'empty'}`, widths: [WIDTHS.lo, W] } } : {}),
+   // MOCK20: the room's picture outside the tour (the /soon/ page), the public default frame
+@@ -2335,6 +2421,7 @@ console.log(
+     `${printWheel ? `; print wheel (FB67): ${printWheel.slot} (${printWheel.options.length})` : ''}${printSaid.length ? `; print options left out: ${printSaid.join(', ')}` : ''}` +
+     `${setSaid.length ? `; sets without a price (FB78, a part the shop cannot price): ${setSaid.join('; ')}` : ''}` +
+     `${wheelFiles.length ? ` from ${wheelFiles.join(' + ')}` : ''}; ` +
++    `${studioSaid.length ? `manifest thumbnails not used: ${studioSaid.join(', ')}; ` : ''}` +
+     `outside the room (FB29): ${shownList.filter((s) => studioOf.get(s.key)).length} studio, ${shownList.filter((s) => !studioOf.get(s.key) && !built.cut[s.key]).length} cut clean, ` +
+     `${shownList.filter((s) => !studioOf.get(s.key) && built.cut[s.key]).length} by name (cut by the room: ${
+       shownList
+diff --git a/site/tools/make-zoom-plates.ts b/site/tools/make-zoom-plates.ts
+index bc439e13..f71c9035 100644
+--- a/site/tools/make-zoom-plates.ts
++++ b/site/tools/make-zoom-plates.ts
+@@ -424,6 +424,9 @@ if (process.argv[1] && /make-zoom-plates\.ts$/.test(process.argv[1])) {
+     const f = join(GENERATED, n);
+     const d = JSON.parse(readFileSync(f, 'utf8')) as Frame;
+     if (!d.slots?.length) continue;
++    // FB-R1: a frame on the shared sheets (tools/make-shared-pages.ts) has no zoom plate (a file a frame): a zoom
++    // magnifies its composition
++    if ((d as { shared?: true }).shared) continue;
+     const t0 = Date.now();
+     const { plate, report } = await plateOf(name, d);
+     plates.set(d.room, plate);
+diff --git a/site/tools/tour/empty-rooms.json b/site/tools/tour/empty-rooms.json
+index a160c526..e1177c45 100644
+--- a/site/tools/tour/empty-rooms.json
++++ b/site/tools/tour/empty-rooms.json
+@@ -1,8 +1,9 @@
+ {
+-  "note": "MOCK42 (2026-12-19, FB128: all 62 frames of approval 3 approved; they enter the tour now, EMPTY: no product layers, no wheels, code only). Read by tools/make-empty-rooms.ts, which reads the site-ready plates (assets/renders/fb128-rooms-2026-12-19/index.json), packs a style's frames into sheets of at most `sheet_max` frames (1920 x 1080 each, the Artifact's 500-file limit: a file per frame would pass it) and writes .generated/tour.empty.json, the frames the page adds to its style rooms (web/src/tour/data.ts). `rooms`: the plates' room -> the tour's room (its group) and, per plate frame, the frame's id in the tour (`<key>--<style>`), its camera (the house plan's; FB119: the cameras did not move) and its name in the frame control; a room's frames in the order listed (the first is where its button lands). `entry` is the style's entrance (the room button 'כניסה'): only the tour style has its door and arrival, so another style's entrance is its own frames. `keep`: a style room that already has a live frame with products (tools/tour/<frame>.<style>.json) keeps it; its FB119 plate is held here (site-ready in assets, in the index, not on the canvas) until its products are rendered on it: the Nordic, modern-country and Japandi kitchens (FB71, FB76 ...). One line each to swap.",
++  "note": "MOCK42 (2026-12-19, FB128: all 62 frames of approval 3 approved; they enter the tour now, EMPTY: no product layers, no wheels, code only). Read by tools/make-empty-rooms.ts, which reads the site-ready plates (assets/renders/fb128-rooms-2026-12-19/index.json), packs a style's frames into sheets of at most `sheet_max` frames (1920 x 1080 each, the Artifact's 500-file limit: a file per frame would pass it) and writes .generated/tour.empty.json, the frames the page adds to its style rooms (web/src/tour/data.ts). `rooms`: the plates' room -> the tour's room (its group) and, per plate frame, the frame's id in the tour (`<key>--<style>`), its camera (the house plan's; FB119: the cameras did not move) and its name in the frame control; a room's frames in the order listed (the first is where its button lands). `entry` is the style's entrance (the room button 'כניסה'): only the tour style has its door and arrival, so another style's entrance is its own frames. `keep`: a style room that already has a live frame with products (tools/tour/<frame>.<style>.json) keeps it; its FB119 plate is held here (site-ready in assets, in the index, not on the canvas) until its products are rendered on it: the Nordic, modern-country and Japandi kitchens (FB71, FB76 ...). One line each to swap. FB-R1 (2026-12-20): `products`: the frames whose QA-passed products are now in the tour (a tour file each with `shared`: tools/make-shared-pages.ts): their plate stays on the sheet as their base and they keep their place in their room here; their data is their tour file's.",
+   "plates": "assets/renders/fb128-rooms-2026-12-19/index.json",
+   "sheet_max": 8,
+   "styles": ["nordic", "modern-country", "boho", "mediterranean", "japandi"],
++  "products": ["master--nordic", "master-mb1--nordic", "entry-h0--nordic", "entry-c0--nordic", "bath--nordic", "bath-b1--nordic", "boy--nordic", "girl--nordic", "work--nordic", "master--modern-country", "master-mb1--modern-country"],
+   "keep": ["dining--nordic", "dining-d2--nordic", "dining--modern-country", "dining-d2--modern-country", "dining--japandi", "dining-d2--japandi"],
+   "rooms": {
+     "entrance": {
+diff --git a/site/tools/tour/rooms.products.json b/site/tools/tour/rooms.products.json
+index 9c03997e..45ed2498 100644
+--- a/site/tools/tour/rooms.products.json
++++ b/site/tools/tour/rooms.products.json
+@@ -1,5 +1,5 @@
+ {
+-  "note": "MOCK4 (2026-11-18), MOCK5 (2026-11-24): every card the tour's rooms built from render folders show (tools/tour/<frame>.warm-modern.json), built through the shop's own pricing path into .generated/catalog.tour-rooms.*.json (npm run tour). Never the public catalog. A card the shop cannot price yet is hidden there, and the tour shows it under its slot's name, without a price. MOCK6 (2026-11-25): the kids' rooms' cards, B1's ledge planter, and the three CJ-L2 copies in place of their pool originals (build-catalog's mirror_of reads a pool original's economics). MOCK7 (2026-11-26): the living room's M0-W cards (tools/tour/living-room-m0w.warm-modern.json). MOCK13 (2026-12-01): the kitchen's centerpiece-vase wheel (manifest-wheels-r1.json) adds its third vase. MOCK13: and every card of the round-1 wheels (manifest-wheels-r1.json in each room). MOCK20 (2026-12-05): the Japandi living room's M0-J cards (tools/tour/living-room.japandi.json; its frames over the sofa are internal only and unpriced here, PR1; the rug is a stand-in with no card, FB43). FB56 (2026-12-08): the round-2 wheels' cards that were missing here, so the tour showed them unpriced though data/economics/products.json prices them: B2's dispenser set of three, MB0/MB1's khaki bedding, W0's walnut bookends and its white desk jar (their prices are the pricing file's, unchanged). MOCK22 (2026-12-09): the Japandi kitchen's D1-J and D2-J cards (tools/tour/dining.japandi.json, dining-d2.japandi.json: its rugs are stand-ins with no card, FB43; the table, the chairs, the bench, the pears and the branch are not sold), and the D2 jars by their card's id (canisters-zendrop-matte-ceramic-bamboo-lid-sml), not its file's name (zendrop-2814530), so the shop prices them. MOCK24 (2026-12-10): the M0-MED, M0-MC and M0-N cards (tools/tour/living-room.<style>.json) and the FB67 print wheels' cards (their price rows: data/economics/prices-fb67-prints-2026-12-10.md). MOCK25 (2026-12-11): the boho living room's M0-B cards (tools/tour/living-room.boho.json, its runner wheel's crochet and stonewashed linen) and the Nordic kitchen's D1-N and D2-N cards (tools/tour/dining.nordic.json, dining-d2.nordic.json); prices are data/economics/products.json's, unchanged. MOCK27 (2026-12-12, FB78): the parts of the living rooms' cushion sets (data/selections/living-room.<style>.json `cushions.picks`), so a set is priced as the sum of its parts (tools/make-tour-room.ts setParts); a part the shop cannot price leaves its set without a price. MOCK29 (2026-12-13, FB82): the modern-country kitchen's flat bench pad (D1-MC and D2-MC), whose card has its price row in data/economics/products.json (prices-dmc-fb69-2026-12-10.md, ₪259) and was missing here, so the tour showed it unpriced; D1-MC's bench-pad wheel prices each colour by its own SKU through this same path. MOCK32 (2026-12-14, FB90 audit, status/fb90-audit-2026-12-14.md #1–4, #8–9): the D2-MC mugs, soap dispenser and herb pots, the D1-MC turned-wood candlestick, and the cream rope basket (option 2 of the W0 basket and MB1 bench-basket wheels, now ₪139); each had a card, a price row and freight, and was only missing here.",
++  "note": "MOCK4 (2026-11-18), MOCK5 (2026-11-24): every card the tour's rooms built from render folders show (tools/tour/<frame>.warm-modern.json), built through the shop's own pricing path into .generated/catalog.tour-rooms.*.json (npm run tour). Never the public catalog. A card the shop cannot price yet is hidden there, and the tour shows it under its slot's name, without a price. MOCK6 (2026-11-25): the kids' rooms' cards, B1's ledge planter, and the three CJ-L2 copies in place of their pool originals (build-catalog's mirror_of reads a pool original's economics). MOCK7 (2026-11-26): the living room's M0-W cards (tools/tour/living-room-m0w.warm-modern.json). MOCK13 (2026-12-01): the kitchen's centerpiece-vase wheel (manifest-wheels-r1.json) adds its third vase. MOCK13: and every card of the round-1 wheels (manifest-wheels-r1.json in each room). MOCK20 (2026-12-05): the Japandi living room's M0-J cards (tools/tour/living-room.japandi.json; its frames over the sofa are internal only and unpriced here, PR1; the rug is a stand-in with no card, FB43). FB56 (2026-12-08): the round-2 wheels' cards that were missing here, so the tour showed them unpriced though data/economics/products.json prices them: B2's dispenser set of three, MB0/MB1's khaki bedding, W0's walnut bookends and its white desk jar (their prices are the pricing file's, unchanged). MOCK22 (2026-12-09): the Japandi kitchen's D1-J and D2-J cards (tools/tour/dining.japandi.json, dining-d2.japandi.json: its rugs are stand-ins with no card, FB43; the table, the chairs, the bench, the pears and the branch are not sold), and the D2 jars by their card's id (canisters-zendrop-matte-ceramic-bamboo-lid-sml), not its file's name (zendrop-2814530), so the shop prices them. MOCK24 (2026-12-10): the M0-MED, M0-MC and M0-N cards (tools/tour/living-room.<style>.json) and the FB67 print wheels' cards (their price rows: data/economics/prices-fb67-prints-2026-12-10.md). MOCK25 (2026-12-11): the boho living room's M0-B cards (tools/tour/living-room.boho.json, its runner wheel's crochet and stonewashed linen) and the Nordic kitchen's D1-N and D2-N cards (tools/tour/dining.nordic.json, dining-d2.nordic.json); prices are data/economics/products.json's, unchanged. MOCK27 (2026-12-12, FB78): the parts of the living rooms' cushion sets (data/selections/living-room.<style>.json `cushions.picks`), so a set is priced as the sum of its parts (tools/make-tour-room.ts setParts); a part the shop cannot price leaves its set without a price. MOCK29 (2026-12-13, FB82): the modern-country kitchen's flat bench pad (D1-MC and D2-MC), whose card has its price row in data/economics/products.json (prices-dmc-fb69-2026-12-10.md, ₪259) and was missing here, so the tour showed it unpriced; D1-MC's bench-pad wheel prices each colour by its own SKU through this same path. MOCK32 (2026-12-14, FB90 audit, status/fb90-audit-2026-12-14.md #1–4, #8–9): the D2-MC mugs, soap dispenser and herb pots, the D1-MC turned-wood candlestick, and the cream rope basket (option 2 of the W0 basket and MB1 bench-basket wheels, now ₪139); each had a card, a price row and freight, and was only missing here. FB-R1 (2026-12-20): the cards of the FB128 / FB130 wheel manifests the tour now shows (the Nordic master, entrance, bath, kids, work and corridor frames, the modern-country master) that were missing here.",
+   "points": [
+     {
+       "product": "curtains-aliexpress-linen-blend-s-fold-180502"
+@@ -624,6 +624,84 @@
+     },
+     {
+       "product": "basket-cj-jute-cotton-rope-cylinder-30-work"
++    },
++    {
++      "product": "bath-mat-aliexpress-waffle-bath-mat-248198"
++    },
++    {
++      "product": "bedding-cj-cotton-linen-gauze-cover-natural-220x240"
++    },
++    {
++      "product": "bedding-cj-plain-linen-flat-sheet-raw-jute-260x280"
++    },
++    {
++      "product": "bedside-sconces-cj-linen-half-drum-black-trim"
++    },
++    {
++      "product": "bench-cushion-aliexpress-linen-look-box-cushion-110x35x5"
++    },
++    {
++      "product": "curtains-aliexpress-cotton-linen-curtain-look-902882"
++    },
++    {
++      "product": "desk-lamp-aliexpress-solid-wood-table-lamp-045552"
++    },
++    {
++      "product": "pillowcases-cj-linen-pair-coconut-button"
++    },
++    {
++      "product": "pillowcases-cj-washed-linen-double-ruffle-48x74"
++    },
++    {
++      "product": "roman-blind-aliexpress-cordless-linen-roman-shades-632151"
++    },
++    {
++      "product": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270"
++    },
++    {
++      "product": "shower-curtain-aliexpress-cotton-linen-look-panel-200x250"
++    },
++    {
++      "product": "storage-basket-cj-cotton-rope-basket-43x33x19"
++    },
++    {
++      "product": "storage-boxes-cj-cotton-rope-lidded-basket-46x36-white"
++    },
++    {
++      "product": "throw-cj-cotton-linen-light-gray-200x230"
++    },
++    {
++      "product": "throw-cj-waffle-blanket-200x230-beige"
++    },
++    {
++      "product": "throw-cj-waffle-blanket-200x230-light-grey"
++    },
++    {
++      "product": "toilet-brush-aliexpress-matte-black-steel-cylinder-245996"
++    },
++    {
++      "product": "towel-ring-cj-matte-black-aluminium-ring-16"
++    },
++    {
++      "product": "toy-cars-aliexpress-children-s-montessori-traffic-147494"
++    },
++    {
++      "product": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5"
++    },
++    {
++      "product": "trinket-dish-cj-cream-petal-dish-9"
++    },
++    {
++      "product": "trinket-dish-cj-organic-ceramic-tray-black"
++    },
++    {
++      "product": "wall-hooks-cj-light-wood-rail-5-brass-pegs-58"
++    },
++    {
++      "product": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4"
++    },
++    {
++      "product": "wall-sconce-cj-black-swing-arm-fabric"
+     }
+   ]
+ }
+diff --git a/site/web/src/components/RoomExperience.tsx b/site/web/src/components/RoomExperience.tsx
+index cd3c9d41..f10137e1 100644
+--- a/site/web/src/components/RoomExperience.tsx
++++ b/site/web/src/components/RoomExperience.tsx
+@@ -404,7 +404,7 @@ export function RoomExperience({
+   }, [busy, open]);
+ 
+   // horizontal pan (touch and mouse) on narrow screens; pointer drift on desktop
+-  /** Lights one product: its outline glows and its mark grows (hover, touch, keyboard focus). */
++  /** Lights one product: its crisp outline shows and its mark stays (hover, touch, keyboard focus; FB-R1: no glow). */
+   function light(id: string | null) {
+     if (lit.current === id) return;
+     if (lit.current) {
+diff --git a/site/web/src/styles/room.css b/site/web/src/styles/room.css
+index 6afa4be3..8aee833a 100644
+--- a/site/web/src/styles/room.css
++++ b/site/web/src/styles/room.css
+@@ -63,7 +63,7 @@
+    the product itself (the deepest point of its silhouette, set in JS); never a ring around a box. The marks show
+    (.stage[data-marks='on'], set in JS) while the pointer moves or a finger touches the stage and fade ~3 s after the
+    last movement, stay while keyboard focus is inside the stage, and blink once on the first visit. Hover, touch or
+-   focus draws the product's own outline with a soft glow (.outlines below). The button is a 46 px target around the
++   focus draws the product's own crisp outline (.outlines below; FB-R1: no glow). The button is a 46 px target around the
+    mark and is always in the DOM: only the mark's opacity changes. */
+ .hotspot {
+   position: absolute;
+@@ -109,8 +109,8 @@
+ .hotspot[data-hover='true'] .mark {
+   opacity: 1;
+ }
+-/* §6.4 and §7.3: the product under the pointer, finger or focus is shown by its own outline and halo (.outlines),
+-   never by growing its dot */
++/* §6.4 and §7.3, FB-R1: the product under the pointer, finger or focus is shown by its own crisp outline (.outlines),
++   never by growing its dot and never by a halo */
+ @media (hover: hover) {
+   .hotspot:hover .mark {
+     opacity: 1;
+@@ -149,8 +149,11 @@
+   opacity: 1;
+ }
+ 
+-/* The product's own outline (from its layer's alpha), drawn only for the product under the pointer, finger or focus:
+-   a fine light line, a faint lift of the product, and a soft warm halo outside it. */
++/* The product's own outline (from its layer's alpha), drawn only for the product under the pointer, finger or focus.
++   FB-R1 (2026-12-20, the owner: the soft halo round each product "לא יפה"; it replaces the soft halo of the art
++   direction §6.4 and §7.3): one crisp line on the product's edge, light with a dark hairline under it so it reads on a
++   white wall as on a dark sofa. No fill, no blurred glow, no pulse; it only fades in and out (instant with reduced
++   motion). Keyboard focus keeps its own solid indicator on the hotspot (.hotspot:focus-visible). */
+ .outlines {
+   position: absolute;
+   left: 0;
+@@ -165,13 +168,15 @@
+   opacity: 0;
+ }
+ .outlines path {
+-  fill: rgba(255, 250, 240, 0.08);
++  fill: none;
+   stroke: rgba(255, 252, 246, 0.95);
+-  stroke-width: 1.5px;
++  stroke-width: 1.25px;
+   stroke-linejoin: round;
++  stroke-linecap: round;
+   vector-effect: non-scaling-stroke;
+-  /* a dark hairline under the light line keeps the outline readable on the white wall */
+-  filter: drop-shadow(0 0 1px rgba(28, 24, 20, 0.6)) drop-shadow(0 0 3px rgba(255, 246, 230, 0.95)) drop-shadow(0 0 12px rgba(255, 238, 210, 0.6));
++  shape-rendering: geometricPrecision;
++  /* the dark hairline under the light line: a shadow of no blur, half a pixel each way, never a glow */
++  filter: drop-shadow(0.5px 0.5px 0 rgba(28, 24, 20, 0.55)) drop-shadow(-0.5px -0.5px 0 rgba(28, 24, 20, 0.55));
+   opacity: 0;
+   transition: opacity var(--d-ui-out) var(--e-standard);
+ }
+diff --git a/site/web/src/tour/data.ts b/site/web/src/tour/data.ts
+index c0a51fb6..2e6013e3 100644
+--- a/site/web/src/tour/data.ts
++++ b/site/web/src/tour/data.ts
+@@ -48,7 +48,16 @@ export type TourCard = {
+ };
+ /** MOCK4: a layer packed in an atlas page: [page (from 1), x, y, w, h] in the page's pixels */
+ export type AtlasRef = [number, number, number, number, number];
+-export type AtlasPage = { src: string; w: number; h: number; /** MOCK20 (PR1): the internal build's own page */ internal?: true };
++export type AtlasPage = {
++  src: string;
++  w: number;
++  h: number;
++  /** MOCK20 (PR1): the internal build's own page */
++  internal?: true;
++  /** FB-R1: the page is this rectangle [x, y, w, h] px of a shared sheet (`src`, tools/make-shared-pages.ts): the engine
++   *  fetches the sheet once and cuts the page out, so the texture is the page's alone */
++  crop?: [number, number, number, number];
++};
+ /** a light of a slot's lamp (drawn with it); MOCK5: `slot` null — a lamp outside the frame, its light always on (D2) */
+ export type TourLight = {
+   id: string;
+@@ -320,7 +329,12 @@ const SR: StyleRooms = (() => {
+   for (const [s, v] of Object.entries(ER.styles))
+     for (const [g, ids] of Object.entries(v.rooms)) {
+       const rooms = (styles[s] ??= { rooms: {} }).rooms;
+-      if (!rooms[g]?.length) rooms[g] = ids;
++      // FB-R1: a room whose empty frames list frames that now have products (`with_products`: their tour file's data)
++      // keeps the empty rooms' order, its frames with products in their own places, and any other frame of its tour
++      // files after them; a room whose tour files are frames the sheet does not hold (the kitchens) keeps those
++      const own = rooms[g] ?? [];
++      if (!own.length) rooms[g] = ids;
++      else if (own.some((id) => ids.includes(id))) rooms[g] = [...ids, ...own.filter((id) => !ids.includes(id))];
+     }
+   return { tour: raw.tour, styles, frames: { ...ER.frames, ...raw.frames } };
+ })();
+@@ -545,6 +559,10 @@ export const printDraws = (r: TourData, s: TourSlot, pos: number): Draw[] => {
+ };
+ export const atlasUrl = (r: TourData, kind: 'product' | 'shadow', page: number, width: number): string =>
+   mediaUrl(r.atlas![String(width)]![kind][page - 1]!.src, width, 'webp');
++/** FB-R1: an atlas page's rectangle on its shared sheet, or undefined (a page that is a file of its own) */
++export const atlasCrop = (r: TourData, kind: 'product' | 'shadow', page: number, width: number): [number, number, number, number] | undefined =>
++  r.atlas![String(width)]![kind][page - 1]!.crop;
++
+ 
+ /** the Nordic layers at the width nearest the composition's: its own files, not a picture stretched to fit */
+ const nordicWidth = (width: number): number => (__ARTIFACT__ || width <= nordicScene.widths.lo ? nordicScene.widths.lo : nordicScene.widths.hi);
+diff --git a/site/web/src/tour/engine.ts b/site/web/src/tour/engine.ts
+index 772dce60..2cd72566 100644
+--- a/site/web/src/tour/engine.ts
++++ b/site/web/src/tour/engine.ts
+@@ -20,6 +20,7 @@ import {
+   ROOM_IDS,
+   WM,
+   atlasUrl,
++  atlasCrop,
+   baseOf,
+   behind,
+   emptyOf,
+@@ -278,6 +279,7 @@ export class TourEngine {
+           shadow: true,
+           sub: sub(a.shadow),
+           mips: false,
++          crop: atlasCrop(r, 'shadow', a.shadow[0], w),
+         },
+         {
+           key: `${r.room}:atlas:product:${a.product[0]}`,
+@@ -286,6 +288,7 @@ export class TourEngine {
+           shadow: false,
+           sub: sub(a.product),
+           mips: false,
++          crop: atlasCrop(r, 'product', a.product[0], w),
+         },
+       ];
+     const pre = r.room === 'living-room' ? '' : `${r.room}:`;
+@@ -302,6 +305,7 @@ export class TourEngine {
+       return {
+         key: `${r.room}:atlas:shadow:${a[0]}`,
+         url: atlasUrl(r, 'shadow', a[0], w),
++        crop: atlasCrop(r, 'shadow', a[0], w),
+         rect: l.rect,
+         shadow: false,
+         sub: sub(a),
+diff --git a/site/web/src/tour/gl.ts b/site/web/src/tour/gl.ts
+index 47168310..11880409 100644
+--- a/site/web/src/tour/gl.ts
++++ b/site/web/src/tour/gl.ts
+@@ -258,7 +258,13 @@ void main() {
+   o = vec4(c * a, a);
+ }`;
+ 
+-/** the mask's edge: where the coverage changes between a texel's neighbours, written beside the coverage and the code */
++/**
++ * the mask's edge, written beside the coverage and the code. FB-R1 (2026-12-20, the owner: "הסילואטים הלא ברורים...
++ * יש מסביב כמו הילה כזאת, היא לא יפה"): the product's own rim and nothing outside it. A texel is edge when the product
++ * covers it (its coverage past one half) and a neighbour one texel away is not covered: a line one texel wide that runs
++ * on the inside of the silhouette, at the alpha's own half-way contour. Before, the coverage's change over two texels
++ * each way, on both sides of the edge, drew a soft band of four texels that spilled outside the product as a halo.
++ */
+ const EDGE_FS = `#version 300 es
+ precision highp float;
+ uniform sampler2D uTex;
+@@ -267,12 +273,13 @@ void main() {
+   ivec2 p = ivec2(gl_FragCoord.xy);
+   ivec2 hi = textureSize(uTex, 0) - 1;
+   vec4 m = texelFetch(uTex, p, 0);
+-  float e = 0.0;
+-  for (int i = 1; i <= 2; i++) {
+-    e += abs(texelFetch(uTex, min(p + ivec2(i, 0), hi), 0).r - texelFetch(uTex, max(p - ivec2(i, 0), ivec2(0)), 0).r);
+-    e += abs(texelFetch(uTex, min(p + ivec2(0, i), hi), 0).r - texelFetch(uTex, max(p - ivec2(0, i), ivec2(0)), 0).r);
+-  }
+-  o = vec4(m.r, m.g, min(1.0, e * 0.25), ${SOFT ? 'm.a' : '1.0'});
++  float inside = step(0.5, m.r);
++  float out1 = 0.0;
++  out1 = max(out1, 1.0 - step(0.5, texelFetch(uTex, min(p + ivec2(1, 0), hi), 0).r));
++  out1 = max(out1, 1.0 - step(0.5, texelFetch(uTex, max(p - ivec2(1, 0), ivec2(0)), 0).r));
++  out1 = max(out1, 1.0 - step(0.5, texelFetch(uTex, min(p + ivec2(0, 1), hi), 0).r));
++  out1 = max(out1, 1.0 - step(0.5, texelFetch(uTex, max(p - ivec2(0, 1), ivec2(0)), 0).r));
++  o = vec4(m.r, m.g, inside * out1, ${SOFT ? 'm.a' : '1.0'});
+ }`;
+ const DISPLAY_VS = `#version 300 es
+ in vec2 aPos;
+@@ -378,6 +385,8 @@ uniform vec2 uFocus;
+ #endif
+ out vec4 o;
+ const vec3 WARM = vec3(1.0, 0.86, 0.66);
++// FB-R1: the products' outline, the label's paper (#F4F1EC): a clean line, not a warm glow
++const vec3 RIM = vec3(0.957, 0.945, 0.925);
+ vec2 edge(vec2 uv) { return clamp(1.0 - abs(1.0 - abs(uv)), vec2(0.0005), vec2(0.9995)); }
+ // the room's box seen from the plan's camera: depth along the axis (m), and the place on the plan (x, y)
+ vec3 box(vec2 uv) {
+@@ -522,8 +531,9 @@ void main() {
+     if (uPulse.y > 0.0) s = max(s, uPulse.y * (1.0 - smoothstep(0.008, 0.016, abs(dp - uPulse.x))));
+     // the scan: a product's outline lights as the plane reaches it, and fades behind it
+     if (uFx == 1 && dp > 0.0) s = max(s, uAmt * smoothstep(dp - 0.16, dp, uT) * (1.0 - smoothstep(dp + 0.2, dp + 0.75, uT)));
+-    // the outline is the mask's own edge, found once when the mask is made (its third channel)
+-    c = mix(c, WARM, clamp(m.b * 2.2, 0.0, 1.0) * s);
++    // the outline is the mask's own edge, found once when the mask is made (its third channel). FB-R1: a crisp paper line
++    // on the product's rim (no warm glow, no gain that widened it)
++    c = mix(c, RIM, clamp(m.b, 0.0, 1.0) * s);
+   }
+ #endif
+   if (uLine.w > 0.0) {
+diff --git a/site/web/test/mock27-zoom-rule.test.ts b/site/web/test/mock27-zoom-rule.test.ts
+index fca714a4..3ba423ca 100644
+--- a/site/web/test/mock27-zoom-rule.test.ts
++++ b/site/web/test/mock27-zoom-rule.test.ts
+@@ -40,8 +40,10 @@ describe('MOCK27 (FB79): every frame with small products has zoom areas, and eve
+     });
+   for (const [name, d] of frames)
+     it(`${name}: FB85, ${MIN_AREAS} zoom areas at least, every product's mark in one's view, short Hebrew names`, () => {
++      // FB-R1: a frame of fewer products than that (the Nordic corridor C0: its pair of ceiling lights) has an area each
++      const products = d.slots.filter((s) => !s.fixed && s.closeup !== false).length;
+       expect(zoomAreas(d).length, `${name} has ${zoomAreas(d).length} zoom areas (FB85: about four; run tools/make-zoom-areas.ts)`).toBeGreaterThanOrEqual(
+-        MIN_AREAS,
++        Math.min(MIN_AREAS, products),
+       );
+       expect(uncovered(d), `${name}: products whose mark no zoom area shows (FB85)`).toEqual([]);
+       for (const a of zoomAreas(d)) {
+diff --git a/site/web/test/mock31-zoom-plate.test.ts b/site/web/test/mock31-zoom-plate.test.ts
+index 6810595a..fdd71c98 100644
+--- a/site/web/test/mock31-zoom-plate.test.ts
++++ b/site/web/test/mock31-zoom-plate.test.ts
+@@ -36,6 +36,9 @@ describe('MOCK31 (FB86): every frame has a sharp zoom plate, and no area zooms p
+ 
+   for (const [name, d] of frames) {
+     it(`${name}: its plate, at the layers' width, of its own slots at their defaults, through the stack gate`, () => {
++      // FB-R1: a frame on the shared sheets (tools/make-shared-pages.ts) has no plate (a file a frame): its zoom is its
++      // composition's (the engine's sourceWidth), held below
++      if ((d as { shared?: true }).shared) return expect(d.zoom_plate, 'no plate on a shared frame').toBeUndefined();
+       const z = d.zoom_plate;
+       expect(z, 'a zoom plate').toBeTruthy();
+       expect(z!.width).toBe(d.widths.hi);
+@@ -61,12 +64,14 @@ describe('MOCK31 (FB86): every frame has a sharp zoom plate, and no area zooms p
+       const restZ = 1 / Math.max(d.camera.frame[1] - d.camera.frame[0], d.camera.frame[3] - d.camera.frame[2]);
+       for (const sc of SCREENS) {
+         const { fw } = coverSize(sc.vp, d.aspect);
+-        const cap = sharpCap(d.zoom_plate!.width, fw, restZ, sc.min);
++        // FB-R1: a shared frame's zoom reads its composition (1920 in an Artifact)
++        const src = d.zoom_plate?.width ?? d.widths.lo;
++        const cap = sharpCap(src, fw, restZ, sc.min);
+         for (const a of zoomAreas(d)) {
+           const v = viewOfArea(d, a, cap);
+           if (!v.clear) continue;
+           // what the area's view draws: source px a CSS px, at its camera
+-          const ratio = d.zoom_plate!.width / (fw * v.z * restZ);
++          const ratio = src / (fw * v.z * restZ);
+           // the rights rule may bring a view closer than the cap (a print beside it); the floor is the chip's least zoom
+           const rights = v.z > Math.max(AREA_ZFLOOR, cap) + 1e-6;
+           if (!rights && v.z > AREA_ZFLOOR + 1e-6) expect(ratio, `${sc.name} ${a.id}`).toBeGreaterThanOrEqual(sc.min - 1e-6);
+diff --git a/site/web/test/mock42-empty-rooms.test.ts b/site/web/test/mock42-empty-rooms.test.ts
+index b5ff52bd..4928b22e 100644
+--- a/site/web/test/mock42-empty-rooms.test.ts
++++ b/site/web/test/mock42-empty-rooms.test.ts
+@@ -25,14 +25,17 @@ const repaired = new Map(approval3b.map((f) => [key(f), f]));
+ const approved = approval3.map((f) => repaired.get(key(f)) ?? f);
+ type Plate = { style: string; room: string; frame: string; file: string; sha256: string; source: string; source_commit: string };
+ const index = read<{ frames: Plate[] }>('../../../assets/renders/fb128-rooms-2026-12-19/index.json');
+-const cfg = read<{ keep: string[]; rooms: Record<string, { group: string; frames: Record<string, { key: string }> }> }>('../../tools/tour/empty-rooms.json');
++const cfg = read<{ keep: string[]; products?: string[]; rooms: Record<string, { group: string; frames: Record<string, { key: string }> }> }>('../../tools/tour/empty-rooms.json');
+ type Empty = {
+   styles: Record<string, { rooms: Record<string, string[]> }>;
+-  frames: Record<string, { style: string; slots: unknown[]; base: { sheet?: { src: string; width: number } } }>;
++  frames: Record<string, { style: string; slots: unknown[]; base: { sheet?: { src: string; width: number } }; with_products?: true }>;
+   sheets: { src: string; width: number; frames: string[] }[];
+   held: { id: string; plate: string }[];
+ };
+ const empty = read<Empty>('../../.generated/tour.empty.json');
++/** FB-R1: the empty frames whose products are in the tour now (their tour file's data, their plate's place as base) */
++const withProducts = new Set(cfg.products ?? []);
++const emptyIds = () => Object.keys(empty.frames).filter((id) => !withProducts.has(id));
+ 
+ type Data = typeof import('../src/tour/data');
+ type RoomId = import('../src/tour/data').RoomId;
+@@ -75,7 +78,12 @@ describe('MOCK42 (FB128): the styles’ empty rooms', () => {
+       const r = room(id);
+       expect(r, id).toBeDefined();
+       expect(r.style).toBe(a.style);
+-      expect(r.empty_room?.plate).toBe(`assets/renders/fb128-rooms-2026-12-19/${p!.file}`);
++      // FB-R1: a frame whose QA-passed products are in the tour now is its tour file's (slots), on the same plate's place
++      if (withProducts.has(id)) {
++        expect(r.empty_room, id).toBeUndefined();
++        expect(r.slots.length, id).toBeGreaterThan(0);
++        expect(empty.frames[id]?.with_products, id).toBe(true);
++      } else expect(r.empty_room?.plate).toBe(`assets/renders/fb128-rooms-2026-12-19/${p!.file}`);
+       expect(D.framesIn(a.style, D.groupOf(id as never))).toContain(id);
+       // its sheet holds it, and the sheet's file was written
+       const sh = sheets.get(id);
+@@ -125,7 +133,7 @@ describe('MOCK42 (FB128): the styles’ empty rooms', () => {
+ 
+   it('an empty room emits no hotspot: no slot, no wheel, no zoom area, no count', async () => {
+     const { zoomAreas } = await import('../src/tour/zoom-areas');
+-    for (const id of Object.keys(empty.frames)) {
++    for (const id of emptyIds()) {
+       const r = room(id);
+       expect(D.isEmptyRoom(id as never), id).toBe(true);
+       expect(r.slots, id).toEqual([]);
+@@ -151,7 +159,7 @@ describe('MOCK42 (FB128): the styles’ empty rooms', () => {
+       expect(D.ROOMS[entry[0]!].frame).toBe('D0');
+     }
+     // the base of an empty frame is cut from its sheet
+-    const id = Object.keys(empty.frames)[0] as RoomId;
++    const id = emptyIds()[0] as RoomId;
+     const d = D.baseOf('warm-modern', 'webp', 1280, room(id));
+     expect(d.crop).toEqual(room(id).base.sheet!.rect);
+     expect(d.url).toMatch(/^\/media\/tour\/empty\/[a-z0-9-]+\.1920\.webp$/);
+diff --git a/site/web/test/mock43-front.test.ts b/site/web/test/mock43-front.test.ts
+index 66ddbb43..3c9e48eb 100644
+--- a/site/web/test/mock43-front.test.ts
++++ b/site/web/test/mock43-front.test.ts
+@@ -174,10 +174,15 @@ describe('MOCK43 ROUTE-1: the corridor plays faster', () => {
+ });
+ 
+ describe('MOCK43 EMPTY-1: the style menu counts every room of the tour', () => {
+-  it('a style with 2 rooms with products and 6 empty ones: "8 חדרים בסיור · 2 עם מוצרים"', () => {
++  it('a style with 3 rooms with products and 5 empty ones: "8 חדרים בסיור · 3 עם מוצרים"; every room furnished: "8 חדרים בסיור"', () => {
++    // FB-R1: the Nordic house's every room has products now (its master, entrance, bath, kids and work frames)
+     const nordic = S.STYLES.find((s) => s.id === 'nordic')!;
+-    expect(S.styleRooms(nordic)).toEqual({ all: 8, furnished: 2 });
+-    expect(S.styleStatusHe(nordic)).toBe('8 חדרים בסיור · 2 עם מוצרים');
++    expect(S.styleRooms(nordic)).toEqual({ all: 8, furnished: 8 });
++    expect(S.styleStatusHe(nordic)).toBe('8 חדרים בסיור');
++    // and the modern-country master (FB130): its living room, kitchen and bedroom
++    const mc = S.STYLES.find((s) => s.id === 'modern-country')!;
++    expect(S.styleRooms(mc)).toEqual({ all: 8, furnished: 3 });
++    expect(S.styleStatusHe(mc)).toBe('8 חדרים בסיור · 3 עם מוצרים');
+     const boho = S.STYLES.find((s) => s.id === 'boho')!;
+     expect(S.styleStatusHe(boho)).toMatch(/^8 חדרים בסיור · אחד עם מוצרים$/);
+     expect(S.styleStatusHe(S.STYLES[0]!)).toBe('הסיור המלא');

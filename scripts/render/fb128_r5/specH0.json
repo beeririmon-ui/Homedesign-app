@@ -1,0 +1,116 @@
+{
+ "_note": "FB128 round 5 (R4-5, R4-6), every step from <step>/qa4/ (the round-4 files QA saw); tool postfix5.py",
+ "d-storage": [
+  [
+   "drop_small",
+   {
+    "min_area": 200
+   }
+  ],
+  [
+   "clone",
+   {
+    "box": [
+     1795,
+     1441,
+     1800,
+     1449
+    ],
+    "from": [
+     4,
+     0
+    ],
+    "feather": 0,
+    "match": false
+   }
+  ],
+  [
+   "smooth_outline",
+   {
+    "sigma": 6.0,
+    "ss": 4,
+    "inset": 1,
+    "box": [
+     1700,
+     1460,
+     2100,
+     1530
+    ]
+   }
+  ],
+  [
+   "smooth_outline",
+   {
+    "sigma": 4.0,
+    "ss": 4,
+    "inset": 0,
+    "box": [
+     1700,
+     1400,
+     1830,
+     1460
+    ]
+   }
+  ],
+  [
+   "defringe",
+   2
+  ]
+ ],
+ "v-key-tray-2": [
+  [
+   "clone",
+   {
+    "box": [
+     2026,
+     986,
+     2082,
+     992
+    ],
+    "from": [
+     0,
+     6
+    ],
+    "feather": 2,
+    "match": false
+   }
+  ],
+  [
+   "face_rebuild",
+   {
+    "box": [
+     1948,
+     1009,
+     2098,
+     1021
+    ],
+    "ref": [
+     1011,
+     1014
+    ],
+    "gain": [
+     1.03,
+     0.85
+    ],
+    "grain_dy": 14,
+    "grain": 0.8,
+    "feather": 1,
+    "grain_x_max": 2076
+   }
+  ],
+  [
+   "inpaint_dark",
+   {
+    "box": [
+     1946,
+     1003,
+     2040,
+     1011
+    ],
+    "dL": 5,
+    "k": 15,
+    "grow": 1
+   }
+  ]
+ ]
+}

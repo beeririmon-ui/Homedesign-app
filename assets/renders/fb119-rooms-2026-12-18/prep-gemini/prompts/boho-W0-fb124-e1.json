@@ -1,0 +1,67 @@
+{
+ "id": "FB124E-e1-R-boho-work-W0-plate-all-0",
+ "job": "R-boho-work-W0-plate-all-0",
+ "kind": "edit of our own take (nano-banana-2)",
+ "model": "gemini-3.1-flash-image",
+ "image_size": "2K",
+ "aspect_ratio": "16:9",
+ "image1": "$HD_SCRATCH/fb101/boho/work/W0/plate-fb119p-w3-c.png",
+ "image1_sha256": "25e16bc0621cd66a063e6a8a0bc844773bca3eced81d421d4aec651c02454f71",
+ "prompt": "Edit this photograph of an empty boho study. Change only two things and keep every other pixel, the camera, framing, light, shadows, colours, window, desk, chair, floor and the stone itself exactly as they are.\n1. The edge of the exposed stone patch on the back wall: today it is a straight rectangle set in a recessed frame. Make it an irregular, softly broken lime-plaster edge, as if the plaster was knocked back by hand to reveal the old harbour stone: the plaster line wanders in and out by 5 to 20 cm, with rounded, hand-softened plaster lips and a few small plaster islands near the edge. No frame, no recess, no straight line, no border moulding. The stone inside stays the same stone; the plaster outside stays the same warm plaster.\n2. The two shelf brackets under the wooden shelf: make them black hand-forged iron brackets, matte, slim, with a small scroll, same size and position. The shelf board stays the same wood.\nEmpty room: add nothing else, no objects, no products.",
+ "mask_spec": {
+  "ids_png": "$HD_SCRATCH/fb101/boho/work/W0/clay/ids-plate-W0.png",
+  "ids_json": "$HD_SCRATCH/fb101/boho/work/W0/clay/ids-plate-W0.json",
+  "labels": [
+   {
+    "name": "shell-stone",
+    "dilate": 75
+   }
+  ],
+  "boxes": [
+   [
+    0.364,
+    0.28,
+    0.396,
+    0.365
+   ],
+   [
+    0.608,
+    0.28,
+    0.639,
+    0.365
+   ]
+  ],
+  "exclude": [
+   {
+    "name": "fixed-desk"
+   },
+   {
+    "name": "fixed-chair"
+   },
+   {
+    "name": "fixed-shelf"
+   }
+  ],
+  "feather": 14
+ },
+ "register": {
+  "method": "sift-affine",
+  "inliers": 424,
+  "median_residual_px": 0.739,
+  "unchanged_share": 0.7206,
+  "affine": [
+   [
+    0.99929,
+    -0.00046,
+    0.25394
+   ],
+   [
+    -0.00011,
+    0.99077,
+    6.20767
+   ]
+  ]
+ },
+ "code_after": [],
+ "tool": "scripts/render/edit_own_take.py"
+}

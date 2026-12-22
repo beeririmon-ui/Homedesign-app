@@ -1,0 +1,166 @@
+{
+ "MB0": {
+  "d-throw": [
+   [
+    "drop_islands",
+    {
+     "frame_lines": true,
+     "frame_alpha_max": 48,
+     "why": "QA round 2 MB0 d-throw FAIL: the 1-px alpha-44 frame at the bbox edge (9 pieces, 483 px, not connected to the band, and the top line joined to the band only at its ends); dropped, no other change"
+    }
+   ]
+  ],
+  "d-bedding": [
+   [
+    "drop_islands",
+    {
+     "frame_lines": true,
+     "frame_alpha_max": 70,
+     "why": "QA round 2 MB0 d-bedding info: the 1-px alpha-68 lines on the bbox edge (y 839, x 2230; 1273 px), cleaned with the d-throw fix"
+    }
+   ]
+  ]
+ },
+ "MB1": {
+  "d-throw": [
+   [
+    "drop_carried",
+    {
+     "under": "d-bedding",
+     "box": [
+      380,
+      950,
+      432,
+      980
+     ],
+     "de": 6,
+     "why": "QA round 2 MB1 v-bedding-2 FAIL (2): the grey wedge and the vertical seam at the far-left tip are pieces of the default linen the throw cut carried (dE76 <= 3 to d-bedding, alpha 255): they show as linen over the gauze. Dropped from the throw (invisible in the default state, the linen is under it)"
+    }
+   ]
+  ],
+  "v-bedding-2": [
+   [
+    "gauze_refill",
+    {
+     "region": {
+      "option": "v-bedding-2",
+      "default": "d-bedding",
+      "upper": [
+       "d-throw"
+      ],
+      "grow": 3,
+      "box": [
+       288,
+       818,
+       1792,
+       1312
+      ],
+      "exclude_polys": [
+       [
+        [
+         1000,
+         1080
+        ],
+        [
+         1065,
+         1084
+        ],
+        [
+         1112,
+         1106
+        ],
+        [
+         1152,
+         1245
+        ],
+        [
+         1085,
+         1273
+        ],
+        [
+         1000,
+         1270
+        ]
+       ]
+      ],
+      "exclude_grow": 0
+     },
+     "offsets": [
+      [
+       45,
+       0
+      ],
+      [
+       70,
+       0
+      ],
+      [
+       100,
+       0
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       45,
+       -40
+      ],
+      [
+       140,
+       0
+      ],
+      [
+       -60,
+       0
+      ]
+     ],
+     "sigma": 14,
+     "amp": 1.0,
+     "cap_dl": 1.0,
+     "feather": 3.0,
+     "why": "QA round 2 MB1 v-bedding-2 FAIL (1): the strip the throw trim opened glowed (L* 93-98 vs the gauze's 77-81); refilled from the gauze's own pixels below it (texture) at the surrounding gauze's local tone, capped at the ring's L* p50 + 1"
+    }
+   ],
+   [
+    "gauze_texture",
+    {
+     "polys": [
+      [
+       [
+        1000,
+        1080
+       ],
+       [
+        1065,
+        1084
+       ],
+       [
+        1112,
+        1106
+       ],
+       [
+        1152,
+        1245
+       ],
+       [
+        1085,
+        1273
+       ],
+       [
+        1000,
+        1270
+       ]
+      ]
+     ],
+     "dx": -170,
+     "dy": 0,
+     "sigma": 6,
+     "amp": 1.0,
+     "feather": 5,
+     "why": "QA round 2 MB1 v-bedding-2 FAIL (3), $0 try: the foot corner (the default's smooth linen at the gauze gain) takes the gauze crinkle (high-pass) of the gauze's own near-side drape 170 px to its left; the corner's shading (low-pass) kept"
+    }
+   ]
+  ]
+ }
+}

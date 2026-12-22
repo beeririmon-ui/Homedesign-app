@@ -1,0 +1,568 @@
+{
+ "id": "nordic-bath-B1-wheels-fb130",
+ "frame": "B1",
+ "room": "bath",
+ "style": "nordic",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-nordic-bath-B1-t0.jpg",
+ "status": "QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
+ "note": "The frame has no layer manifest yet; this file carries the QA-passed default rows (`layers`, z = the FB130 cut order) and the whole wheels on them. Compose: the plate (LANCZOS to the canvas), then per row its shadow (multiply) and its layer (straight alpha) in z order, then the light rows (screen x (1 - max alpha of every row)).",
+ "layers": [
+  {
+   "slot": "shower-curtain",
+   "product": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+   "step": "d-curtain",
+   "z": 10,
+   "shadow_z": 9,
+   "layer": "layers/B1/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png",
+   "shadow": "shadows/B1/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png",
+   "atlas": {
+    "crop_px": [
+     1412,
+     33,
+     996,
+     1468
+    ],
+    "offset": [
+     1412,
+     33
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "reed-diffuser",
+   "product": "reed-diffuser-cj-travertine-look-bamboo-lid-milktea",
+   "step": "d-diffuser",
+   "z": 30,
+   "shadow_z": 29,
+   "layer": "layers/B1/reed-diffuser/reed-diffuser-cj-travertine-look-bamboo-lid-milktea-h1.png",
+   "shadow": "shadows/B1/reed-diffuser/reed-diffuser-cj-travertine-look-bamboo-lid-milktea.png",
+   "atlas": {
+    "crop_px": [
+     816,
+     567,
+     131,
+     275
+    ],
+    "offset": [
+     816,
+     567
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "scratch": "h1",
+   "halo_h1": {
+    "previous_layer": "layers/B1/reed-diffuser/reed-diffuser-cj-travertine-look-bamboo-lid-milktea.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/bath/nordic/fb130-2026-12-20/layers/B1/reed-diffuser/reed-diffuser-cj-travertine-look-bamboo-lid-milktea.png\"]: PASS",
+    "alpha_px_before": 18091,
+    "alpha_px_after": 17994,
+    "alpha_bbox_after": [
+     824,
+     575,
+     924,
+     830
+    ],
+    "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+   }
+  },
+  {
+   "slot": "toilet-paper-stand",
+   "product": "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with",
+   "step": "d-stand",
+   "z": 40,
+   "shadow_z": 39,
+   "layer": "layers/B1/toilet-paper-stand/toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with-r2.png",
+   "shadow": "shadows/B1/toilet-paper-stand/toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with-r2.png",
+   "scratch": "qa2",
+   "atlas": {
+    "crop_px": [
+     1091,
+     917,
+     227,
+     495
+    ],
+    "offset": [
+     1091,
+     917
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "round": "r3 (round-2 cut)",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "toilet-brush",
+   "product": "toilet-brush-aliexpress-matte-black-steel-cylinder-245996",
+   "step": "d-brush",
+   "z": 50,
+   "shadow_z": 49,
+   "layer": "layers/B1/toilet-brush/toilet-brush-aliexpress-matte-black-steel-cylinder-245996.png",
+   "shadow": "shadows/B1/toilet-brush/toilet-brush-aliexpress-matte-black-steel-cylinder-245996.png",
+   "atlas": {
+    "crop_px": [
+     1299,
+     1072,
+     133,
+     318
+    ],
+    "offset": [
+     1299,
+     1072
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "bath-mat",
+   "product": "bath-mat-aliexpress-waffle-bath-mat-248198",
+   "step": "d-mat",
+   "z": 60,
+   "shadow_z": 59,
+   "layer": "layers/B1/bath-mat/bath-mat-aliexpress-waffle-bath-mat-248198.png",
+   "shadow": "shadows/B1/bath-mat/bath-mat-aliexpress-waffle-bath-mat-248198.png",
+   "atlas": {
+    "crop_px": [
+     1124,
+     1352,
+     612,
+     178
+    ],
+    "offset": [
+     1124,
+     1352
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  }
+ ],
+ "wheels": {
+  "shower-curtain": {
+   "slot": "shower-curtain",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+   "order": [
+    "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+    "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+    "shower-curtain-aliexpress-cotton-linen-look-panel-200x250"
+   ],
+   "sets": {
+    "shower-curtain-aliexpress-linen-blend-slub-panel-200x270": {
+     "step": "d-curtain",
+     "slot": "shower-curtain",
+     "product": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+     "card": "data/products/bath/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.json",
+     "layer": "layers/B1/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png",
+     "shadow": "shadows/B1/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png",
+     "default": true,
+     "source": "the frame's default row of this manifest (published earlier)",
+     "light": null,
+     "atlas": {
+      "crop_px": [
+       1412,
+       33,
+       996,
+       1468
+      ],
+      "offset": [
+       1412,
+       33
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "track black, hem acceptable at x2, BLACK under G3 (shadow p1 33.3)"
+     }
+    },
+    "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270": {
+     "step": "v-curtain-2",
+     "slot": "shower-curtain",
+     "product": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+     "card": "data/products/bath/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.json",
+     "layer": "layers/B1/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270-r3.png",
+     "shadow": "shadows/B1/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270-r3.png",
+     "scratch": "qa3",
+     "studio": "R-nordic-bath-studio-still-shower-curtain-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B1-v-curtain-2.json",
+     "source": "code recolour of d-curtain, finished in code (fb130_r2/fix130.py, fb130_r3/fix131.py)",
+     "alpha_px": 386635,
+     "shadow_px": 81879,
+     "bbox_px": [
+      1445,
+      55,
+      2384,
+      1473
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 2.27,
+      "fails": [
+       "BLACK -11.4"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.014,
+      "grain_ratio": 0.921
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "x1-x2: the floor-tone bite is filled with the fabric, and the fold ends are a clean stepped hem. The default shadow is kept and the track stays black. Changed vs qa2: 3975 px, all inside the hem box; the shadow is unchanged. Info: a faint light tick on the front panel's right edge at x2 (also in qa2), under the EFF1.3 line"
+     },
+     "atlas": {
+      "crop_px": [
+       1412,
+       33,
+       996,
+       1468
+      ],
+      "offset": [
+       1412,
+       33
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    },
+    "shower-curtain-aliexpress-cotton-linen-look-panel-200x250": {
+     "step": "v-curtain-3",
+     "slot": "shower-curtain",
+     "product": "shower-curtain-aliexpress-cotton-linen-look-panel-200x250",
+     "card": "data/products/bath/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250.json",
+     "layer": "layers/B1/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r3-h1.png",
+     "shadow": "shadows/B1/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r3.png",
+     "scratch": "h1",
+     "studio": "R-nordic-bath-studio-still-shower-curtain-3",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B1-v-curtain-3.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code; $0 fixes (fb130_r2/fix130.py, fb130_r3/fix131.py)",
+     "alpha_px": 385550,
+     "shadow_px": 66307,
+     "bbox_px": [
+      1457,
+      55,
+      2384,
+      1484
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 2.2,
+      "fails": [
+       "BLACK -11.0"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.93,
+      "grain_ratio": 0.974
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "x1-x2: the feet are solid; the grey cloud patch and the smear under the hem are gone; its own hem shadow is soft and short. Changed vs qa2: 6409 px layer and 7609 px shadow, all inside 1478-1778 x 1279-1502. Low (FB130-L6): at x2 the front panel's foot steps from a flat cut to a diagonal (about x 1700-1760, y 1395-1460); it reads as drape"
+     },
+     "atlas": {
+      "crop_px": [
+       1416,
+       33,
+       992,
+       1476
+      ],
+      "offset": [
+       1416,
+       33
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/B1/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r3.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/bath/nordic/fb130-2026-12-20/layers/B1/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r3.png\"]: PASS",
+      "alpha_px_before": 385570,
+      "alpha_px_after": 385550,
+      "alpha_bbox_after": [
+       1456,
+       54,
+       2385,
+       1485
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 385570
+     }
+    }
+   },
+   "round": "r4"
+  }
+ },
+ "wheels_fb130": {
+  "date": "2026-12-20",
+  "brief": "status/fb130-wheels.json (round2)",
+  "qa": "status/qa/fb130-wheels-qa.json publishable_now",
+  "status": "QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/fb130_r2/publish130.py",
+  "repocheck": "scripts/render/fb130_r2/repocheck130.py",
+  "published": {
+   "default_rows": [
+    "d-curtain",
+    "d-diffuser",
+    "d-brush",
+    "d-mat"
+   ],
+   "whole_wheels": {}
+  },
+  "kept_out": [
+   "d-small-r"
+  ],
+  "atlas": "review manifest only: the share build is at 496/500 files; the atlas pages are the site build's (make-tour-room.ts, frontend-dev) and this frame has none yet; each row/set carries its atlas crop and offset; 0 share-build files added",
+  "notes": [],
+  "round3": {
+   "date": "2026-12-20",
+   "qa": "status/qa/fb130-wheels-qa.json round2.publishable_now",
+   "status": "QA-passed (status/qa/fb130-wheels-qa.json round2.publishable_now); HD_PUBLIC=0 only (rule 7)",
+   "tool": "scripts/render/fb130_r3/publish131.py",
+   "published": {
+    "default_rows": [
+     "d-stand"
+    ],
+    "whole_wheels": {}
+   },
+   "added_rows": [
+    "d-stand"
+   ],
+   "added_sets": [],
+   "files": "new paths only: <kind>/<frame>/<slot>/<product>-r2.png; scratch twin <step>/qa2/"
+  },
+  "round4": {
+   "date": "2026-12-20",
+   "qa": "status/qa/fb130-wheels-qa.json round3.publishable_now",
+   "status": "QA-passed (status/qa/fb130-wheels-qa.json round3.publishable_now); HD_PUBLIC=0 only (rule 7)",
+   "tool": "scripts/render/fb130_r4/publish132.py",
+   "repocheck": "scripts/render/fb130_r4/repocheck132.py",
+   "published": {
+    "default_rows": [],
+    "whole_wheels": {
+     "shower-curtain": [
+      "d-curtain",
+      "v-curtain-2",
+      "v-curtain-3"
+     ]
+    }
+   },
+   "added_rows": [],
+   "added_sets": [
+    "v-curtain-2",
+    "v-curtain-3"
+   ],
+   "added_lights": [],
+   "files": "new paths only: <kind>/<frame>/<slot>/<product>-r3.png; scratch twin <step>/qa3/"
+  }
+ },
+ "shower-curtain": {
+  "wheel": {
+   "slot": "shower-curtain",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+   "order": [
+    "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+    "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+    "shower-curtain-aliexpress-cotton-linen-look-panel-200x250"
+   ],
+   "sets": {
+    "shower-curtain-aliexpress-linen-blend-slub-panel-200x270": {
+     "step": "d-curtain",
+     "slot": "shower-curtain",
+     "product": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+     "card": "data/products/bath/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.json",
+     "layer": "layers/B1/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png",
+     "shadow": "shadows/B1/shower-curtain/shower-curtain-aliexpress-linen-blend-slub-panel-200x270.png",
+     "default": true,
+     "source": "the frame's default row of this manifest (published earlier)",
+     "light": null,
+     "atlas": {
+      "crop_px": [
+       1412,
+       33,
+       996,
+       1468
+      ],
+      "offset": [
+       1412,
+       33
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "track black, hem acceptable at x2, BLACK under G3 (shadow p1 33.3)"
+     }
+    },
+    "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270": {
+     "step": "v-curtain-2",
+     "slot": "shower-curtain",
+     "product": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+     "card": "data/products/bath/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270.json",
+     "layer": "layers/B1/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270-r3.png",
+     "shadow": "shadows/B1/shower-curtain/shower-curtain-aliexpress-beige-flax-sheer-panel-200x270-r3.png",
+     "scratch": "qa3",
+     "studio": "R-nordic-bath-studio-still-shower-curtain-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B1-v-curtain-2.json",
+     "source": "code recolour of d-curtain, finished in code (fb130_r2/fix130.py, fb130_r3/fix131.py)",
+     "alpha_px": 386635,
+     "shadow_px": 81879,
+     "bbox_px": [
+      1445,
+      55,
+      2384,
+      1473
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 2.27,
+      "fails": [
+       "BLACK -11.4"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.014,
+      "grain_ratio": 0.921
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "x1-x2: the floor-tone bite is filled with the fabric, and the fold ends are a clean stepped hem. The default shadow is kept and the track stays black. Changed vs qa2: 3975 px, all inside the hem box; the shadow is unchanged. Info: a faint light tick on the front panel's right edge at x2 (also in qa2), under the EFF1.3 line"
+     },
+     "atlas": {
+      "crop_px": [
+       1412,
+       33,
+       996,
+       1468
+      ],
+      "offset": [
+       1412,
+       33
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    },
+    "shower-curtain-aliexpress-cotton-linen-look-panel-200x250": {
+     "step": "v-curtain-3",
+     "slot": "shower-curtain",
+     "product": "shower-curtain-aliexpress-cotton-linen-look-panel-200x250",
+     "card": "data/products/bath/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250.json",
+     "layer": "layers/B1/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r3-h1.png",
+     "shadow": "shadows/B1/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r3.png",
+     "scratch": "h1",
+     "studio": "R-nordic-bath-studio-still-shower-curtain-3",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-B1-v-curtain-3.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code; $0 fixes (fb130_r2/fix130.py, fb130_r3/fix131.py)",
+     "alpha_px": 385550,
+     "shadow_px": 66307,
+     "bbox_px": [
+      1457,
+      55,
+      2384,
+      1484
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 2.2,
+      "fails": [
+       "BLACK -11.0"
+      ],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 0.93,
+      "grain_ratio": 0.974
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "x1-x2: the feet are solid; the grey cloud patch and the smear under the hem are gone; its own hem shadow is soft and short. Changed vs qa2: 6409 px layer and 7609 px shadow, all inside 1478-1778 x 1279-1502. Low (FB130-L6): at x2 the front panel's foot steps from a flat cut to a diagonal (about x 1700-1760, y 1395-1460); it reads as drape"
+     },
+     "atlas": {
+      "crop_px": [
+       1416,
+       33,
+       992,
+       1476
+      ],
+      "offset": [
+       1416,
+       33
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/B1/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r3.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/bath/nordic/fb130-2026-12-20/layers/B1/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r3.png\"]: PASS",
+      "alpha_px_before": 385570,
+      "alpha_px_after": 385550,
+      "alpha_bbox_after": [
+       1456,
+       54,
+       2385,
+       1485
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 385570
+     }
+    }
+   },
+   "round": "r4"
+  }
+ },
+ "halo_h1": {
+  "date": "2026-12-20",
+  "brief": "manager FB-R1 part A1: publish the 36 QA-passed halo-sweep fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/halo-sweep-2026-12-20-qa.json",
+  "status": "QA-passed (status/qa/halo-sweep-2026-12-20-qa.json, halo-sweep fix of the previous file); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/halo_sweep/publish_h1.py",
+  "previous": "git history of this file",
+  "sweep": "status/halo-sweep-2026-12-20.json",
+  "new_files_suffix": "-h1",
+  "repointed": [
+   {
+    "where": "layers[1]",
+    "old": "layers/B1/reed-diffuser/reed-diffuser-cj-travertine-look-bamboo-lid-milktea.png",
+    "new": "layers/B1/reed-diffuser/reed-diffuser-cj-travertine-look-bamboo-lid-milktea-h1.png"
+   },
+   {
+    "where": "wheels.shower-curtain.sets.shower-curtain-aliexpress-cotton-linen-look-panel-200x250",
+    "old": "layers/B1/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r3.png",
+    "new": "layers/B1/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r3-h1.png"
+   },
+   {
+    "where": "shower-curtain.wheel.sets.shower-curtain-aliexpress-cotton-linen-look-panel-200x250",
+    "old": "layers/B1/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r3.png",
+    "new": "layers/B1/shower-curtain/shower-curtain-aliexpress-cotton-linen-look-panel-200x250-r3-h1.png"
+   }
+  ],
+  "note": "only the layer path changes (new -h1 file); shadows, z, atlas crops unchanged (the fix only removes alpha, so every atlas crop still holds the layer)"
+ }
+}

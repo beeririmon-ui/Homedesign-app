@@ -1,0 +1,67 @@
+{
+ "asset_id": "R-nordic-bath-studio-still-soap-dispenser-3",
+ "round": "fb123-stills-new-2026-12-19",
+ "date": "2026-12-19",
+ "card_id": "soap-dispenser-aliexpress-beige-travertine-bathroom-accessorie-528496",
+ "option": null,
+ "sku": null,
+ "model": "nano-banana-2 (gemini-3.1-flash-image)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "image_size": "1K"
+ },
+ "input": "none (text only)",
+ "seed": "not seedable (Gemini image API: no seed parameter)",
+ "prompt": "Studio product photograph of one soap dispenser (only the dispenser) exactly as described (same shape, colours and materials): travertine soap dispenser. A round straight-sided cylinder of beige travertine 7.5 cm across and 17.5 cm tall with a polished chrome pump on top. 7.5 cm across and 17.5 cm tall with the pump, about 2.3 times as tall as it is wide. It is not a set on a tray. Material: Natural Marble, Travertine. Colour: beige travertine with natural pits, chrome pump (#E4DDCE). It stands on the floor of the backdrop. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "5e4c987709420480",
+ "hex": "#E4DDCE",
+ "hex_source": "measured on the SKU photo",
+ "shape": {
+  "name": "travertine soap dispenser",
+  "shape": "A round straight-sided cylinder of beige travertine 7.5 cm across and 17.5 cm tall with a polished chrome pump on top",
+  "unit": "one soap dispenser (only the dispenser)",
+  "colour": "beige travertine with natural pits, chrome pump",
+  "not": "a set on a tray",
+  "src": "FB123 2026-12-19: by eye from the SKU photos in $HD_SCRATCH",
+  "size": "7.5 cm across and 17.5 cm tall with the pump, about 2.3 times as tall as it is wide"
+ },
+ "take": 2,
+ "earlier": [
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-new/take1/R-nordic-bath-studio-still-soap-dispenser-3.png",
+   "state": "generated",
+   "gates": {
+    "decode_aspect": "pass",
+    "pixcheck": "pending (no SKU photos in $HD_SCRATCH/stills/sup; not a pass)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "7b9c572856dbdba5",
+   "finished": "2026-12-17T21:19:19+00:00",
+   "cost_usd": 0.068,
+   "qa_verdict": "borderline",
+   "qa_reasons": [
+    "unit: the still shows the 4-piece travertine set on a tray; the slot is soap-dispenser; confirm what the SKU includes",
+    "info: dE00 9.14 (exposure-matched) vs SKU photo (sku); eye decided (whole-photo main colour includes props/lighting)",
+    "info: pixcheck no copy (3 inliers max)",
+    "post (studio.py matte + check2 before publish): backdrop dE00 1.61 vs 92/1/7; ring up/left lighter dL 1.46"
+   ],
+   "round": null
+  }
+ ],
+ "ledger": "status/render-ledger.json#R-nordic-bath-studio-still-soap-dispenser-3",
+ "state": "generated",
+ "gates": {
+  "decode_aspect": "pass",
+  "dE00_vs_card": "fix-in-code (4.47; exposure not matched: check2.py decides)",
+  "pixcheck": "pass (no copy)",
+  "deferred": [
+   "shadow side (check2.py halo_by_side)",
+   "spec 2.1 (check2.py)",
+   "eye x1 + x2 vs every SKU photo"
+  ]
+ }
+}

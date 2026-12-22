@@ -570,6 +570,20 @@ def fixed_items(room, sdefs, hp, frame, style=None, meta=None):
     return out, notes
 
 
+def fixed_fix(fixed, notes, job):
+    """FB124: a job's own correction of the fixed list (ad-hoc kitchen jobs): job['fixed_fix'] = {"drop": [src, ...],
+    "add": [{"name", "box", "col", "src"}, ...]}. E.g. japandi D2: the tall units split round the open coffee niche of the
+    spec (Y 4.30-5.20, Z 0.90-2.05) and the west tall run dropped (the side wall is plaster)."""
+    fx = job.get('fixed_fix')
+    if not fx:
+        return fixed, notes
+    drop = set(fx.get('drop') or [])
+    out = [f for f in fixed if f[3] not in drop]
+    for a in fx.get('add') or []:
+        out.append((a['name'], tuple(float(v) for v in a['box']), COL[a.get('col', 'fixed2')], a.get('src', 'fixed_fix')))
+    return out, list(notes) + [f"fixed_fix: dropped {sorted(drop)}, added {[a.get('src') for a in fx.get('add') or []]}"]
+
+
 # ---------------------------------------------------------------- one job
 def scene_for(job):
     style, room, frame = job['style'], job['room'], job['frame']
@@ -691,6 +705,43 @@ def arch_for(job, hp, rooms):
                 drawn=drawn, job_room=job['room'])
 
 
+LUNETTE_W = 0.15   # the band's face width (m); the spec gives 5 cm proud and the box, not the width
+
+
+def lunette_band(rs, b, det, xs, n=48):
+    """FB123 (mediterranean work, spec builtins 'lunette band on the east wall'): the vault section on the end wall as a
+    5 cm proud plaster band, not the spec's bounding box drawn solid. The band follows the vault's own curve (draw_arch: an
+    ellipse from spring_m at the side walls to apex_m at apex_x), LUNETTE_W wide below it, and comes down the two corners as
+    plain returns to the box bottom (z0). Its front face is at the box's camera side, its soffit (the underside, which the
+    camera sees) between the wall and that face. The first piece goes through rs.box (prep_plate_fb119 numbers each built-in
+    by its box call), the rest through rs.face with the same label."""
+    x0, x1, y0, y1, z0, z1 = b
+    X0, X1 = xs
+    sp, ap = float(det.get('spring_m', z1 - 0.45)), float(det.get('apex_m', z1))
+    c = float(det.get('apex_x', (X0 + X1) / 2))
+    half = max(c - X0, X1 - c)
+    w = LUNETTE_W
+    z = lambda t: sp + (ap - sp) * math.sqrt(max(0.0, 1 - ((t - c) / half) ** 2))
+    col, name = COL['builtin'], 'shell-builtin'
+    # the two corner returns: from z0 up into the band (their top hidden behind the band face)
+    rs.box((X0, X0 + w, y0, y1, z0, z(X0 + w) - w + 0.01), col, name)
+    _box_faces(rs, (X1 - w, X1, y0, y1, z0, z(X1 - w) - w + 0.01), col, name)
+    yw, yf = (y0, y1) if abs(y0 - (rs.cam.C[1])) > abs(y1 - rs.cam.C[1]) else (y1, y0)   # wall side, camera side
+    ts = [X0 + (X1 - X0) * i / n for i in range(n + 1)]
+    for t0, t1 in zip(ts, ts[1:]):
+        a0, a1 = z(t0), z(t1)
+        rs.face([(t0, yf, a0 - w), (t1, yf, a1 - w), (t1, yf, a1), (t0, yf, a0)], col, name)            # front face
+        rs.face([(t0, yw, a0 - w), (t1, yw, a1 - w), (t1, yf, a1 - w), (t0, yf, a0 - w)], col, name)    # soffit
+    return f'lunette band {w} m wide, {abs(y1 - y0) * 100:.0f} cm proud, on the vault curve (spring {sp}, apex {ap} at {c}), corner returns to {z0}'
+
+
+def _box_faces(rs, b, rgb, name):
+    x0, x1, y0, y1, z0, z1 = b
+    v = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
+    for f in [(0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (3, 2, 6, 7), (0, 3, 7, 4), (1, 2, 6, 5)]:
+        rs.face([v[i] for i in f], rgb, name)
+
+
 def draw_arch(rs, hp, rooms, arch):
     """ceiling forms and members, built-in boxes, a lowered floor zone, wainscot / rails / stone patches, arched window heads;
     every piece is a shell-* label, so masks.camfit (with ids) counts its lines as shell lines."""
@@ -727,6 +778,29 @@ def draw_arch(rs, hp, rooms, arch):
                 xw = X0 if low_x0 else X1 - bw
                 rs.box((xw, xw + bw, Y0, Y1, slope(xw) - bh, slope(xw)), COL['beam'], 'shell-beam')
             continue
+        if not spc and int(m.get('count') or 0) == 1 and m.get('bottom_m') is not None and (m.get('centre_y') is not None or m.get('centre_x') is not None):
+            # FB124: one member placed by the spec (the japandi kitchen hari, round log 24 along X at Y 2.60, bottom 2.68, from the
+            # bearing pocket to the hood face); before this it was skipped (no spacing) and the model invented its own log
+            xs_ = [float(v) for v in re.findall(r'X (-?\d+\.\d+)', str(m.get('extent', '')))]
+            ys_ = [float(v) for v in re.findall(r'Y (-?\d+\.\d+)', str(m.get('extent', '')))]
+            zb_ = float(m['bottom_m']); r_ = bw / 2
+            if ax == 'X':
+                a0, a1 = (min(xs_), max(xs_)) if len(xs_) >= 2 else (X0, X1)
+                cc = float(m['centre_y'])
+            else:
+                a0, a1 = (min(ys_), max(ys_)) if len(ys_) >= 2 else (Y0, Y1)
+                cc = float(m['centre_x'])
+            zc = zb_ + bh / 2
+            if 'round' in str(m.get('section', '')):   # an 8-sided prism: the clay reads it as a log, not a square beam
+                pts = [(cc + r_ * np.cos(t), zc + (bh / 2) * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 9)[:-1] + np.pi / 8]
+                for (c0, z0), (c1, z1) in zip(pts, pts[1:] + pts[:1]):
+                    q = ([(a0, c0, z0), (a1, c0, z0), (a1, c1, z1), (a0, c1, z1)] if ax == 'X' else
+                         [(c0, a0, z0), (c0, a1, z0), (c1, a1, z1), (c1, a0, z1)])
+                    rs.face(q, COL['beam'], 'shell-beam')
+            else:
+                rs.box((a0, a1, cc - r_, cc + r_, zb_, zb_ + bh) if ax == 'X' else (cc - r_, cc + r_, a0, a1, zb_, zb_ + bh), COL['beam'], 'shell-beam')
+            d.append(f'one {kind} {wcm}x{hcm} axis {ax} at {cc} from {a0} to {a1}, bottom {zb_}')
+            continue
         if not spc:
             continue
         if form == 'monopitch' and ax == 'X':   # rafters along X, following the slope
@@ -749,6 +823,9 @@ def draw_arch(rs, hp, rooms, arch):
         d.append(f'{kind}s {wcm}x{hcm} every {spc} axis {ax} bottom {zb_}')
     for b in spec.get('builtins') or []:
         if b.get('box') and len(b['box']) == 6:
+            if 'lunette' in str(b.get('name', '')) and form == 'barrel' and det.get('axis', 'Y') == 'Y':
+                d.append(lunette_band(rs, tuple(float(v) for v in b['box']), det, (X0, X1)))
+                continue
             rs.box(tuple(float(v) for v in b['box']), COL['builtin'], 'shell-builtin')
             d.append(f"builtin {b.get('name')} {b['box']}")
     fl = spec.get('floor')
@@ -760,16 +837,43 @@ def draw_arch(rs, hp, rooms, arch):
     walls = str(spec.get('walls', ''))
     # east (desk) wall of the work room is the Y0 plane; patches sit 5 mm proud of it
     ye = Y0 + 0.005
-    mw = re.search(r'(?:wainscot|block|band|panel|tiles?|tadelakt|splash)[^;.]*?\bto (\d\.\d+)', walls)
+    # FB125: + beadboard (modern-country bath "sage beadboard to 1.20 with a ... plate-rail cap"; without it the first match was
+    # "shower ... tiles to 2.20", so the sage band ran to 2.20 on all walls with no cap)
+    mw = re.search(r'(?:wainscot|beadboard|block|band|panel|tiles?|tadelakt|splash)[^;.]*?\bto (\d\.\d+)', walls)
+    clause = next((c for c in re.split(r';', walls) if mw and mw.group(0) in c), '')
+    if mw and arch.get('job_room') == 'kitchen' and 'behind the run' in clause:
+        # FB124 (master-designer fb119 review 2.5): a splash "behind the run" is on the run wall (X1) over the run only, not a
+        # band on all walls (the japandi D2 side wall drew a limestone band where the spec has plain clay plaster)
+        zw = float(mw.group(1))
+        yr = re.search(r'Y (\d+\.\d+)-(\d+\.\d+)', clause)
+        ya, yb = (float(yr.group(1)), float(yr.group(2))) if yr else (0.75, 4.20)
+        rs.face([(X1 - .005, ya, 0), (X1 - .005, yb, 0), (X1 - .005, yb, zw), (X1 - .005, ya, zw)], COL['wainscot'], 'shell-wainscot', shade=False)
+        d.append(f'splash to {zw} behind the run only (X {X1}, Y {ya}-{yb})')
+        mw = None
     if mw:
         zw = float(mw.group(1))
-        for q in ([(X0, ye, 0), (X1, ye, 0), (X1, ye, zw), (X0, ye, zw)], [(X0, Y1 - .005, 0), (X1, Y1 - .005, 0), (X1, Y1 - .005, zw), (X0, Y1 - .005, zw)],
-                  [(X0 + .005, Y0, 0), (X0 + .005, Y1, 0), (X0 + .005, Y1, zw), (X0 + .005, Y0, zw)], [(X1 - .005, Y0, 0), (X1 - .005, Y1, 0), (X1 - .005, Y1, zw), (X1 - .005, Y0, zw)]):
-            rs.face(q, COL['wainscot'], 'shell-wainscot', shade=False)
-        cap = bool(re.search(r'wainscot|\bcap\b', mw.group(0)))   # a painted band / block has no rail, only its line
-        if cap:
-            for b in ((X0, X1, Y0, Y0 + .04, zw, zw + .04), (X0, X1, Y1 - .04, Y1, zw, zw + .04), (X0, X0 + .04, Y0, Y1, zw, zw + .04), (X1 - .04, X1, Y0, Y1, zw, zw + .04)):
-                rs.box(b, COL['rail'], 'shell-rail')
+        cap = bool(re.search(r'wainscot|beadboard|\bcap\b', mw.group(0)))   # a painted band / block has no rail, only its line
+        # FB125: the band and its cap stop at the door openings of each wall (hall H0: the band ran across the living opening
+        # at 0.23-0.48 and closed it to the cap line); windows are left as before
+        for axis, pl, lo, hi, off in (('y', Y0, X0, X1, .005), ('y', Y1, X0, X1, -.005), ('x', X0, Y0, Y1, .005), ('x', X1, Y0, Y1, -.005)):
+            doors = [h for h in holes_for(hp, axis, pl, lo, hi) if h['kind'] == 'door']
+            segs, a = [], lo
+            for h in doors:
+                if h['a'][0] > a:
+                    segs.append((a, h['a'][0]))
+                a = max(a, h['a'][1])
+            if a < hi:
+                segs.append((a, hi))
+            for a0, a1 in segs:
+                if axis == 'y':
+                    q = [(a0, pl + off, 0), (a1, pl + off, 0), (a1, pl + off, zw), (a0, pl + off, zw)]
+                    b = (a0, a1, min(pl, pl + 8 * off), max(pl, pl + 8 * off), zw, zw + .04)
+                else:
+                    q = [(pl + off, a0, 0), (pl + off, a1, 0), (pl + off, a1, zw), (pl + off, a0, zw)]
+                    b = (min(pl, pl + 8 * off), max(pl, pl + 8 * off), a0, a1, zw, zw + .04)
+                rs.face(q, COL['wainscot'], 'shell-wainscot', shade=False)
+                if cap:
+                    rs.box(b, COL['rail'], 'shell-rail')
         d.append(f"{'wainscot' if cap else 'painted band'} to {zw}{' with cap rail' if cap else ''} on all walls")
     mr = re.search(r'rails at ([\d., and]+)', walls) if arch.get('job_room') == 'work' else None
     if mr:
@@ -847,6 +951,7 @@ def build_job(job, out_dir=None):
     hp, rooms = house()
     cam, sel, sel_files, meta, sdefs = scene_for(job)
     fixed, fnotes = fixed_items(job['room'], sdefs, hp, job['frame'], job['style'], meta)
+    fixed, fnotes = fixed_fix(fixed, fnotes, job)
     prods, missing, nop = products_for(job, sel, sdefs, rooms)
     arch = arch_for(job, hp, rooms)
     plate = render(cam, hp, rooms, fixed, None, arch)

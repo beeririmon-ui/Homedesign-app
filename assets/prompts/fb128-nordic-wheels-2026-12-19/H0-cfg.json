@@ -1,0 +1,439 @@
+{
+ "frame": "H0",
+ "room": "hall",
+ "style": "nordic",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box": [
+  0,
+  0,
+  2720,
+  1530
+ ],
+ "cap_usd": 77.0,
+ "ledger_prefix": "FB128-H0-",
+ "plate": "$HD_SCRATCH/fb101/nordic/hall/H0/plate-fb125b-e1-c.png",
+ "ids": "$HD_SCRATCH/fb101/nordic/hall/H0/clay/ids-H0",
+ "overlap_groups": [
+  [
+   "bench-cushion",
+   "bench-throw"
+  ]
+ ],
+ "steps": {
+  "d-bench-cushion": {
+   "kind": "default",
+   "slot": "bench-cushion",
+   "product": "bench-cushion-aliexpress-linen-look-box-cushion-110x35x5",
+   "crop": [
+    0,
+    900,
+    1100,
+    1519
+   ],
+   "refs": [
+    "R-nordic-hall-studio-still-bench-cushion-1"
+   ],
+   "zone": {
+    "boxes": [
+     [
+      0,
+      1150,
+      700,
+      1345
+     ]
+    ]
+   },
+   "cut": {
+    "shade_ab": 0,
+    "close": 21,
+    "t_lo": 4
+   },
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY the bench cushion of image 2 on the seat of the whitened-oak bench at the left: a linen-look box cushion 110 x 35 cm and 5 cm thick, exactly its colour, piping and weave as in image 2, lying flat along the seat from the back panel end toward the right, its front edge flush with the seat's front edge. Soft milky daylight from the roof light above; soft contact shadows; no hard shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the panelled wainscot, the doors, the floor, the bench, the console, the soft daylight from the roof light and the exposure. No text, no logo, no extra objects.",
+   "dropped": "replaced by the retake d-bench-cushion-r (FB128 round 3: matte woven linen-look, not glossy vinyl, QA d-bench-cushion)"
+  },
+  "d-bench-cushion-r": {
+   "kind": "default",
+   "slot": "bench-cushion",
+   "product": "bench-cushion-aliexpress-linen-look-box-cushion-110x35x5",
+   "retake_of": "d-bench-cushion",
+   "crop": [
+    0,
+    900,
+    1100,
+    1519
+   ],
+   "refs": [
+    "R-nordic-hall-studio-still-bench-cushion-1"
+   ],
+   "zone": {
+    "boxes": [
+     [
+      0,
+      1150,
+      700,
+      1345
+     ]
+    ]
+   },
+   "cut": {
+    "shade_ab": 0,
+    "close": 21,
+    "t_lo": 4
+   },
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY the bench cushion of image 2 on the seat of the whitened-oak bench at the left: a linen-look box cushion 110 x 35 cm and 5 cm thick, exactly its colour, piping and weave as in image 2: a MATTE woven linen-look fabric in warm light greige with a visible fine slub weave, soft and dry like linen upholstery; NOT shiny, no sheen, no highlights, no streaks, not vinyl, not leather, not plastic; lying flat along the seat from the back panel end toward the right, its front edge flush with the seat's front edge. Soft milky daylight from the roof light above; soft contact shadows; no hard shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the panelled wainscot, the doors, the floor, the bench, the console, the soft daylight from the roof light and the exposure. No text, no logo, no extra objects.",
+   "postcut": [
+    [
+     "fill_from_below",
+     {
+      "box": [
+       250,
+       1150,
+       660,
+       1205
+      ],
+      "dE": 6
+     }
+    ],
+    [
+     "keep_largest",
+     {
+      "n": 1
+     }
+    ],
+    [
+     "shadow_ring",
+     30
+    ]
+   ]
+  },
+  "d-bench-throw": {
+   "kind": "default",
+   "slot": "bench-throw",
+   "product": "bench-throw-cj-cotton-waffle-blanket-150x200",
+   "crop": [
+    0,
+    900,
+    1100,
+    1519
+   ],
+   "refs": [
+    "R-nordic-hall-studio-still-bench-throw-1",
+    "R-nordic-hall-studio-still-basket-1"
+   ],
+   "zone": {
+    "boxes": [
+     [
+      260,
+      1080,
+      700,
+      1345
+     ]
+    ]
+   },
+   "cut": {
+    "shade_ab": 0,
+    "close": 21,
+    "t_lo": 4.5,
+    "keep_largest": 1
+   },
+   "prompt": "Image 1 is the photograph to edit. Images 2 and 3 are product references only. In image 1, add ONLY these two, nothing else: (a) the white cotton waffle blanket of image 2 (150 x 200 cm), folded into a neat square about 40 x 35 cm and laid on the right end of the bench cushion, one corner hanging over the seat's front edge; (b) the cream jute-cotton rope cylinder basket of image 3 (30 cm across, about 30 cm tall), empty, standing on the floor under the bench seat at its left, back end, in the open space below the seat. The bench and its cushion stay exactly as they are. Soft milky daylight from the roof light above; soft contact shadows; no hard shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the panelled wainscot, the doors, the floor, the bench, the console, the soft daylight from the roof light and the exposure. No text, no logo, no extra objects."
+  },
+  "d-basket": {
+   "kind": "default",
+   "slot": "basket",
+   "product": "basket-cj-jute-cotton-rope-cylinder-30-hall",
+   "edit_of": "d-bench-throw",
+   "zone": {
+    "boxes": [
+     [
+      0,
+      1335,
+      560,
+      1525
+     ]
+    ]
+   },
+   "cut": {
+    "influence": 30
+   },
+   "max_blur": 1.2
+  },
+  "d-basket-r": {
+   "kind": "default",
+   "slot": "basket",
+   "product": "basket-cj-jute-cotton-rope-cylinder-30-hall",
+   "crop": [
+    80,
+    1080,
+    900,
+    1530
+   ],
+   "refs": [
+    "R-nordic-hall-studio-still-basket-1"
+   ],
+   "zone": {
+    "boxes": [
+     [
+      200,
+      1290,
+      640,
+      1525
+     ]
+    ]
+   },
+   "cut": {
+    "influence": 30
+   },
+   "max_blur": 1.2,
+   "retake_of": "d-basket",
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY the cream jute-cotton rope cylinder basket of image 2, empty, standing on the floor in the open space below the bench seat, just left of the bench's right end panel, set back under the seat. Size: 30 cm across and 30 cm tall: a straight-sided cylinder exactly as tall as it is wide. The bench seat is 45 cm high, so the rim stands about two thirds of the way up to the underside of the seat, clear of it. Exactly its rope coils, cream colour and rim as in image 2, crisp and in focus like the bench beside it, not blurred. The bench, its cushion and the folded blanket stay exactly as they are. Soft milky daylight from the roof light above; one soft contact shadow on the floor directly under the basket; no hard shadows; no second basket, no ghost; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the panelled wainscot, the doors, the floor, the bench, the console, the soft daylight from the roof light and the exposure. No text, no logo, no extra objects.",
+   "dropped": "FB128 round 7 B2 retake FAILED size: the edit drew the basket set back under the seat at body 428-562 x 1342-1497 (w 134 px, body h 155 px) against 198 px for 30 cm at its contact (d 2.73 m, 6.6 px/cm): w 0.68, h 0.78, worse than d-basket (0.93 / 0.86). Refit cannot enlarge; one retake per id (studio-stills 7). d-basket stays the default. The opening under the seat there is about 30 cm high in the frame"
+  },
+  "d-console": {
+   "kind": "default",
+   "slot": "key-tray",
+   "product": "key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621",
+   "crop": [
+    1380,
+    700,
+    2420,
+    1285
+   ],
+   "refs": [
+    "R-nordic-hall-studio-still-key-tray-1"
+   ],
+   "zone": {
+    "boxes": [
+     [
+      1700,
+      930,
+      2100,
+      1022
+     ]
+    ]
+   },
+   "cut": {
+    "influence": 20
+   },
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY the travertine tray of image 2 (about 20 x 12 cm, 3 cm tall, exactly its stone, colour and shape as in image 2), empty, lying on the oak console top a little right of its centre, near the front edge. Soft milky daylight from the roof light above; soft contact shadows; no hard shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the panelled wainscot, the doors, the floor, the bench, the console, the soft daylight from the roof light and the exposure. No text, no logo, no extra objects."
+  },
+  "d-storage": {
+   "kind": "default",
+   "slot": "storage-boxes",
+   "product": "storage-boxes-cj-cotton-rope-lidded-basket-46x36-white",
+   "crop": [
+    1380,
+    950,
+    2420,
+    1535
+   ],
+   "refs": [
+    "R-nordic-hall-studio-still-storage-boxes-1"
+   ],
+   "zone": {
+    "boxes": [
+     [
+      1600,
+      1180,
+      2150,
+      1525
+     ]
+    ]
+   },
+   "cut": {
+    "influence": 30
+   },
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY the white cotton rope lidded basket of image 2 (46 cm across, 36 cm tall, with its lid, exactly as in image 2), standing on the floor under the console, centred between its legs and a little back. Soft milky daylight from the roof light above; soft contact shadows; no hard shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the panelled wainscot, the doors, the floor, the bench, the console, the soft daylight from the roof light and the exposure. No text, no logo, no extra objects."
+  },
+  "d-hooks2": {
+   "kind": "default",
+   "slot": "wall-hooks",
+   "product": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
+   "crop": [
+    0,
+    300,
+    1000,
+    863
+   ],
+   "refs": [
+    "R-nordic-hall-studio-still-wall-hooks-1"
+   ],
+   "zone": {
+    "boxes": [
+     [
+      20,
+      400,
+      560,
+      680
+     ]
+    ]
+   },
+   "cut": {
+    "influence": 20
+   },
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, add ONLY a row of EXACTLY FOUR (4) raw-wood cylinder wall pegs, the set of 4 in image 2 (each about 2.5 cm across and 8 cm long, exactly their wood as in image 2), in one straight level row on the plain wall above the bench back, at about 165 cm from the floor, evenly spaced 20 cm apart (the row is about 60 cm long), nothing hanging on them. Count them: four pegs. Soft milky daylight from the roof light above; soft contact shadows; no hard shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the panelled wainscot, the doors, the floor, the bench, the console, the soft daylight from the roof light and the exposure. No text, no logo, no extra objects.",
+   "refit": {
+    "scale": 0.45,
+    "anchor": "left",
+    "why": "card peg diameter 3 cm; drawn 2.1-2.5x (each peg about its wall end)"
+   }
+  },
+  "v-bench-throw-3": {
+   "kind": "option",
+   "slot": "bench-throw",
+   "product": "throw-cj-cotton-linen-light-gray-200x230",
+   "crop": [
+    0,
+    900,
+    1100,
+    1519
+   ],
+   "refs": [
+    "R-nordic-master-studio-still-throw-2"
+   ],
+   "zone": {
+    "boxes": [
+     [
+      260,
+      1080,
+      700,
+      1345
+     ]
+    ]
+   },
+   "cut": {
+    "shade_ab": 0,
+    "close": 21,
+    "t_lo": 4.5,
+    "keep_largest": 1
+   },
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, replace ONLY the folded white waffle blanket on the bench with the light grey cotton-linen throw of image 2 (fringed edge), folded the same way into a square about 40 x 35 cm at the same place on the right end of the cushion. The cushion and the basket under the bench stay exactly as they are. Soft milky daylight from the roof light above; soft contact shadows; no hard shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the panelled wainscot, the doors, the floor, the bench, the console, the soft daylight from the roof light and the exposure. No text, no logo, no extra objects."
+  },
+  "v-key-tray-3": {
+   "kind": "option",
+   "slot": "key-tray",
+   "product": "key-tray-aliexpress-acacia-oval-tray-590290",
+   "crop": [
+    1380,
+    700,
+    2420,
+    1285
+   ],
+   "refs": [
+    "R-nordic-hall-studio-still-key-tray-3"
+   ],
+   "zone": {
+    "boxes": [
+     [
+      1680,
+      925,
+      2120,
+      1022
+     ]
+    ]
+   },
+   "cut": {
+    "influence": 20
+   },
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, replace ONLY the travertine tray on the console with the acacia wood oval tray of image 2, exactly its wood, shape and size as in image 2, empty, at the same place. Where the old tray was and the new one is not, the console top continues exactly as around it. Soft milky daylight from the roof light above; soft contact shadows; no hard shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the panelled wainscot, the doors, the floor, the bench, the console, the soft daylight from the roof light and the exposure. No text, no logo, no extra objects.",
+   "refit": {
+    "scale": 0.84,
+    "anchor": "bottom",
+    "why": "card 19 cm; drawn 1.19x"
+   }
+  },
+  "v-key-tray-2": {
+   "kind": "option",
+   "slot": "key-tray",
+   "product": "key-tray-aliexpress-travertine-marble-jewelry-holder-099989",
+   "crop": [
+    1380,
+    700,
+    2420,
+    1285
+   ],
+   "refs": [
+    "R-nordic-hall-studio-still-key-tray-2"
+   ],
+   "zone": {
+    "boxes": [
+     [
+      1680,
+      925,
+      2120,
+      1022
+     ]
+    ]
+   },
+   "cut": {
+    "influence": 20
+   },
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, replace ONLY the travertine tray on the console with the travertine marble tray of image 2, exactly its stone, shape and size as in image 2, empty, at the same place. Where the old tray was and the new one is not, the console top continues exactly as around it. Soft milky daylight from the roof light above; soft contact shadows; no hard shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the panelled wainscot, the doors, the floor, the bench, the console, the soft daylight from the roof light and the exposure. No text, no logo, no extra objects.",
+   "refit": {
+    "scale": 0.83,
+    "anchor": "bottom",
+    "why": "card long side 20 cm; drawn 1.21x"
+   }
+  },
+  "v-hooks-3": {
+   "kind": "option",
+   "slot": "wall-hooks",
+   "product": "wall-hooks-cj-light-wood-rail-5-brass-pegs-58",
+   "crop": [
+    0,
+    300,
+    1000,
+    863
+   ],
+   "refs": [
+    "R-nordic-hall-studio-still-wall-hooks-3"
+   ],
+   "zone": {
+    "boxes": [
+     [
+      20,
+      400,
+      560,
+      680
+     ]
+    ]
+   },
+   "cut": {
+    "influence": 20
+   },
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, replace ONLY the row of wooden pegs with the light wood rail with five brass pegs of image 2 (58 cm long, exactly its wood and brass as in image 2), level, at the same height on the wall above the bench, nothing hanging on it. Where the old pegs were and the rail is not, the wall continues exactly as around it. Soft milky daylight from the roof light above; soft contact shadows; no hard shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the panelled wainscot, the doors, the floor, the bench, the console, the soft daylight from the roof light and the exposure. No text, no logo, no extra objects."
+  },
+  "v-basket-2": {
+   "kind": "option",
+   "slot": "basket",
+   "product": "basket-cj-jute-rope-cylinder",
+   "crop": [
+    0,
+    900,
+    1100,
+    1519
+   ],
+   "refs": [
+    "assets/renders/wheel-studio/warm-modern/living-room/basket/basket-cj-jute-rope-cylinder.png"
+   ],
+   "zone": {
+    "boxes": [
+     [
+      0,
+      1335,
+      560,
+      1525
+     ]
+    ]
+   },
+   "cut": {
+    "influence": 30
+   },
+   "prompt": "Image 1 is the photograph to edit. Image 2 is a product reference only. In image 1, replace ONLY the cream rope basket under the bench with the natural jute rope cylinder basket of image 2, exactly its colour, rope and shape as in image 2, about the same size, empty, at the same place. Where the old basket was and the new one is not, the floor and the bench continue exactly as around it. Soft milky daylight from the roof light above; soft contact shadows; no hard shadows; no new light source. Everything else in image 1 stays exactly the same: the camera, the framing, the walls, the panelled wainscot, the doors, the floor, the bench, the console, the soft daylight from the roof light and the exposure. No text, no logo, no extra objects.",
+   "max_blur": 1.2
+  }
+ }
+}

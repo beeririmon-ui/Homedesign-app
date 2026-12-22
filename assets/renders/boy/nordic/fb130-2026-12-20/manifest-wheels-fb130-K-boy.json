@@ -1,0 +1,874 @@
+{
+ "id": "nordic-boy-K-boy-wheels-fb130",
+ "frame": "K-boy",
+ "room": "boy",
+ "style": "nordic",
+ "canvas": [
+  2720,
+  1530
+ ],
+ "plate": "assets/renders/fb119-rooms-2026-12-18/boy/plate-nordic-boy-K-boy.jpg",
+ "status": "QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
+ "note": "The frame has no layer manifest yet; this file carries the QA-passed default rows (`layers`, z = the FB130 cut order) and the whole wheels on them. Compose: the plate (LANCZOS to the canvas), then per row its shadow (multiply) and its layer (straight alpha) in z order, then the light rows (screen x (1 - max alpha of every row)).",
+ "layers": [
+  {
+   "slot": "bedding",
+   "product": "bedding-cj-stripe-cotton-single-set-light-brown",
+   "step": "d-bedding",
+   "z": 10,
+   "shadow_z": 9,
+   "layer": "layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown-h1.png",
+   "shadow": "shadows/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+   "atlas": {
+    "crop_px": [
+     427,
+     889,
+     844,
+     535
+    ],
+    "offset": [
+     427,
+     889
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "scratch": "h1",
+   "halo_h1": {
+    "previous_layer": "layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png\"]: PASS",
+    "alpha_px_before": 297707,
+    "alpha_px_after": 297641,
+    "alpha_bbox_after": [
+     435,
+     897,
+     1261,
+     1415
+    ],
+    "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+   }
+  },
+  {
+   "slot": "pillowcase",
+   "product": "pillowcase-cj-pure-linen-envelope-pair-48x74",
+   "step": "d-pillow",
+   "z": 20,
+   "shadow_z": 19,
+   "layer": "layers/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74.png",
+   "shadow": "shadows/K-boy/pillowcase/pillowcase-cj-pure-linen-envelope-pair-48x74.png",
+   "atlas": {
+    "crop_px": [
+     445,
+     755,
+     504,
+     258
+    ],
+    "offset": [
+     445,
+     755
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "cushions",
+   "product": "cushions-cj-corduroy-patchwork-kids",
+   "step": "d-cushion",
+   "z": 30,
+   "shadow_z": 29,
+   "layer": "layers/K-boy/cushions/cushions-cj-corduroy-patchwork-kids-r2.png",
+   "shadow": "shadows/K-boy/cushions/cushions-cj-corduroy-patchwork-kids-r2.png",
+   "scratch": "qa2",
+   "atlas": {
+    "crop_px": [
+     869,
+     731,
+     223,
+     199
+    ],
+    "offset": [
+     869,
+     731
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "round": "r3 (round-2 cut)",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "roman-blind",
+   "product": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+   "step": "d-blind",
+   "z": 40,
+   "shadow_z": 39,
+   "layer": "layers/K-boy/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
+   "shadow": "shadows/K-boy/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
+   "atlas": {
+    "crop_px": [
+     0,
+     0,
+     611,
+     287
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+  },
+  {
+   "slot": "bookshelf",
+   "product": "bookshelf-cj-natural-wood-ledge-pair-42-x2",
+   "step": "d-ledges",
+   "z": 50,
+   "shadow_z": 49,
+   "layer": "layers/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2-h1.png",
+   "shadow": "shadows/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
+   "atlas": {
+    "crop_px": [
+     1047,
+     316,
+     587,
+     225
+    ],
+    "offset": [
+     1047,
+     316
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "scratch": "h1",
+   "halo_h1": {
+    "previous_layer": "layers/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png\"]: PASS",
+    "alpha_px_before": 79812,
+    "alpha_px_after": 79810,
+    "alpha_bbox_after": [
+     1055,
+     338,
+     1613,
+     528
+    ],
+    "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+   }
+  },
+  {
+   "slot": "desk-organizer",
+   "product": "pen-cup-cj-walnut-beech-square-pen-cup-8x11",
+   "step": "d-pencup",
+   "z": 60,
+   "shadow_z": 59,
+   "layer": "layers/K-boy/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r2-h1.png",
+   "shadow": "shadows/K-boy/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r2.png",
+   "scratch": "h1",
+   "atlas": {
+    "crop_px": [
+     2283,
+     746,
+     158,
+     194
+    ],
+    "offset": [
+     2283,
+     746
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "round": "r3 (round-2 cut)",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "halo_h1": {
+    "previous_layer": "layers/K-boy/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r2.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r2.png\"]: PASS",
+    "alpha_px_before": 17350,
+    "alpha_px_after": 17312,
+    "alpha_bbox_after": [
+     2301,
+     754,
+     2432,
+     923
+    ],
+    "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+   }
+  },
+  {
+   "slot": "toys",
+   "product": "toy-cars-aliexpress-children-s-montessori-traffic-147494",
+   "step": "d-toys",
+   "z": 70,
+   "shadow_z": 69,
+   "layer": "layers/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494-b1.png",
+   "shadow": "shadows/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494-b1.png",
+   "atlas": {
+    "crop_px": [
+     1862,
+     835,
+     409,
+     122
+    ],
+    "offset": [
+     1862,
+     835
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "scratch": "b1",
+   "fb_r1_b1": {
+    "previous_layer": "layers/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json round2.items[\"2 K-boy toy-cars (d-toys, DEFAULT)\"]: PASS",
+    "record": "status/halo-sweep-2026-12-20.json partB.fixes[\"K-boy toy-cars (d-toys, DEFAULT)\"]",
+    "job": "toys_contact",
+    "alpha_px_before": 23226,
+    "alpha_px_after": 23155,
+    "alpha_bbox_after": [
+     1880,
+     843,
+     2249,
+     939
+    ],
+    "shadow": "replaced (new -b1 file)",
+    "previous_shadow": "shadows/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494.png",
+    "scratch_before": null
+   }
+  },
+  {
+   "slot": "toy-basket",
+   "product": "toy-basket-cj-jute-rope-cylinder",
+   "step": "d-basket-r",
+   "z": 80,
+   "shadow_z": 79,
+   "layer": "layers/K-boy/toy-basket/toy-basket-cj-jute-rope-cylinder-r2-h1.png",
+   "shadow": "shadows/K-boy/toy-basket/toy-basket-cj-jute-rope-cylinder-r2.png",
+   "scratch": "h1",
+   "atlas": {
+    "crop_px": [
+     1390,
+     1072,
+     333,
+     444
+    ],
+    "offset": [
+     1390,
+     1072
+    ],
+    "pad": 8,
+    "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+   },
+   "round": "r3 (round-2 cut)",
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "replaces": "d-basket (dropped, never published)",
+   "halo_h1": {
+    "previous_layer": "layers/K-boy/toy-basket/toy-basket-cj-jute-rope-cylinder-r2.png",
+    "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/toy-basket/toy-basket-cj-jute-rope-cylinder-r2.png\"]: PASS",
+    "alpha_px_before": 95311,
+    "alpha_px_after": 95254,
+    "alpha_bbox_after": [
+     1416,
+     1080,
+     1692,
+     1486
+    ],
+    "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+   }
+  }
+ ],
+ "wheels": {
+  "roman-blind": {
+   "slot": "roman-blind",
+   "z": 40,
+   "shadow_z": 39,
+   "default": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+   "order": [
+    "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+    "roman-blind-aliexpress-modern-beige-color-flat-868827"
+   ],
+   "sets": {
+    "roman-blind-aliexpress-cordless-linen-roman-shades-632151": {
+     "step": "d-blind",
+     "slot": "roman-blind",
+     "product": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+     "card": "data/products/kids/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.json",
+     "layer": "layers/K-boy/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
+     "shadow": "shadows/K-boy/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
+     "studio": "R-nordic-boy-studio-still-roman-blind-1",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kboy-d-blind.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 128053,
+     "shadow_px": 2074,
+     "bbox_px": [
+      0,
+      0,
+      592,
+      267
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.007,
+      "grain_ratio": 1.14
+     },
+     "qa": {
+      "verdict": "PASS"
+     },
+     "atlas": {
+      "crop_px": [
+       0,
+       0,
+       611,
+       287
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null
+    },
+    "roman-blind-aliexpress-modern-beige-color-flat-868827": {
+     "step": "v-blind-2",
+     "slot": "roman-blind",
+     "product": "roman-blind-aliexpress-modern-beige-color-flat-868827",
+     "card": "data/products/kids/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827.json",
+     "layer": "layers/K-boy/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827.png",
+     "shadow": "shadows/K-boy/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827.png",
+     "studio": "R-nordic-boy-studio-still-roman-blind-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kboy-v-blind-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, wheel_fb128*.py)",
+     "alpha_px": 126187,
+     "shadow_px": 785,
+     "bbox_px": [
+      0,
+      0,
+      590,
+      270
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.023,
+      "grain_ratio": 1.053
+     },
+     "qa": {
+      "verdict": "PASS"
+     },
+     "atlas": {
+      "crop_px": [
+       0,
+       0,
+       610,
+       286
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   }
+  },
+  "bedding": {
+   "slot": "bedding",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "bedding-cj-stripe-cotton-single-set-light-brown",
+   "order": [
+    "bedding-cj-stripe-cotton-single-set-light-brown",
+    "bedding-cj-muslin-cotton-duvet-dune"
+   ],
+   "sets": {
+    "bedding-cj-stripe-cotton-single-set-light-brown": {
+     "step": "d-bedding",
+     "slot": "bedding",
+     "product": "bedding-cj-stripe-cotton-single-set-light-brown",
+     "card": "data/products/kids/bedding/bedding-cj-stripe-cotton-single-set-light-brown.json",
+     "layer": "layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown-h1.png",
+     "shadow": "shadows/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "default": true,
+     "source": "the frame's default row of this manifest (published in round 2)",
+     "light": null,
+     "atlas": {
+      "crop_px": [
+       427,
+       889,
+       844,
+       535
+      ],
+      "offset": [
+       427,
+       889
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "footboard stays in front; RND2 0 with the pillow and cushion over it"
+     },
+     "scratch": "h1",
+     "halo_h1": {
+      "previous_layer": "layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png\"]: PASS",
+      "alpha_px_before": 297707,
+      "alpha_px_after": 297641,
+      "alpha_bbox_after": [
+       435,
+       897,
+       1261,
+       1415
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+     }
+    },
+    "bedding-cj-muslin-cotton-duvet-dune": {
+     "step": "v-bedding-2",
+     "slot": "bedding",
+     "product": "bedding-cj-muslin-cotton-duvet-dune",
+     "card": "data/products/kids/bedding/bedding-cj-muslin-cotton-duvet-dune.json",
+     "layer": "layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2-h1.png",
+     "shadow": "shadows/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2.png",
+     "scratch": "h1",
+     "studio": "assets/renders/wheel-studio/warm-modern/girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kboy-v-bedding-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code; round-2 $0 fixes (scripts/render/fb130_r2/fix130.py)",
+     "alpha_px": 294303,
+     "shadow_px": 2315,
+     "bbox_px": [
+      449,
+      896,
+      1262,
+      1400
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.025,
+      "grain_ratio": 0.987
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "the footboard post stays in front (same clip as the default); with d-pillow and d-cushion on it the bed reads natural at x1-x2"
+     },
+     "atlas": {
+      "crop_px": [
+       423,
+       879,
+       868,
+       532
+      ],
+      "offset": [
+       423,
+       879
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2.png\"]: PASS",
+      "alpha_px_before": 294387,
+      "alpha_px_after": 294303,
+      "alpha_bbox_after": [
+       448,
+       894,
+       1263,
+       1402
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 294387
+     }
+    }
+   },
+   "round": "r3"
+  }
+ },
+ "roman-blind": {
+  "wheel": {
+   "slot": "roman-blind",
+   "z": 40,
+   "shadow_z": 39,
+   "default": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+   "order": [
+    "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+    "roman-blind-aliexpress-modern-beige-color-flat-868827"
+   ],
+   "sets": {
+    "roman-blind-aliexpress-cordless-linen-roman-shades-632151": {
+     "step": "d-blind",
+     "slot": "roman-blind",
+     "product": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+     "card": "data/products/kids/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.json",
+     "layer": "layers/K-boy/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
+     "shadow": "shadows/K-boy/roman-blind/roman-blind-aliexpress-cordless-linen-roman-shades-632151.png",
+     "studio": "R-nordic-boy-studio-still-roman-blind-1",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kboy-d-blind.json",
+     "source": "the frame's default row of this manifest",
+     "alpha_px": 128053,
+     "shadow_px": 2074,
+     "bbox_px": [
+      0,
+      0,
+      592,
+      267
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.007,
+      "grain_ratio": 1.14
+     },
+     "qa": {
+      "verdict": "PASS"
+     },
+     "atlas": {
+      "crop_px": [
+       0,
+       0,
+       611,
+       287
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": true,
+     "light": null
+    },
+    "roman-blind-aliexpress-modern-beige-color-flat-868827": {
+     "step": "v-blind-2",
+     "slot": "roman-blind",
+     "product": "roman-blind-aliexpress-modern-beige-color-flat-868827",
+     "card": "data/products/kids/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827.json",
+     "layer": "layers/K-boy/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827.png",
+     "shadow": "shadows/K-boy/roman-blind/roman-blind-aliexpress-modern-beige-color-flat-868827.png",
+     "studio": "R-nordic-boy-studio-still-roman-blind-2",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kboy-v-blind-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code (scripts/render/fb130/, wheel_fb128*.py)",
+     "alpha_px": 126187,
+     "shadow_px": 785,
+     "bbox_px": [
+      0,
+      0,
+      590,
+      270
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.023,
+      "grain_ratio": 1.053
+     },
+     "qa": {
+      "verdict": "PASS"
+     },
+     "atlas": {
+      "crop_px": [
+       0,
+       0,
+       610,
+       286
+      ],
+      "offset": [
+       0,
+       0
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false
+    }
+   }
+  }
+ },
+ "wheels_fb130": {
+  "date": "2026-12-20",
+  "brief": "status/fb130-wheels.json (round2)",
+  "qa": "status/qa/fb130-wheels-qa.json publishable_now",
+  "status": "QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/fb130_r2/publish130.py",
+  "repocheck": "scripts/render/fb130_r2/repocheck130.py",
+  "published": {
+   "default_rows": [
+    "d-bedding",
+    "d-pillow",
+    "d-ledges",
+    "d-toys"
+   ],
+   "whole_wheels": {
+    "roman-blind": [
+     "d-blind",
+     "v-blind-2"
+    ]
+   }
+  },
+  "kept_out": [],
+  "atlas": "review manifest only: the share build is at 496/500 files; the atlas pages are the site build's (make-tour-room.ts, frontend-dev) and this frame has none yet; each row/set carries its atlas crop and offset; 0 share-build files added",
+  "notes": [],
+  "round3": {
+   "date": "2026-12-20",
+   "qa": "status/qa/fb130-wheels-qa.json round2.publishable_now",
+   "status": "QA-passed (status/qa/fb130-wheels-qa.json round2.publishable_now); HD_PUBLIC=0 only (rule 7)",
+   "tool": "scripts/render/fb130_r3/publish131.py",
+   "published": {
+    "default_rows": [
+     "d-pencup",
+     "d-cushion",
+     "d-basket-r"
+    ],
+    "whole_wheels": {
+     "bedding": [
+      "d-bedding",
+      "v-bedding-2"
+     ]
+    }
+   },
+   "added_rows": [
+    "d-pencup",
+    "d-cushion",
+    "d-basket-r"
+   ],
+   "added_sets": [
+    "v-bedding-2"
+   ],
+   "files": "new paths only: <kind>/<frame>/<slot>/<product>-r2.png; scratch twin <step>/qa2/"
+  }
+ },
+ "bedding": {
+  "wheel": {
+   "slot": "bedding",
+   "z": 10,
+   "shadow_z": 9,
+   "default": "bedding-cj-stripe-cotton-single-set-light-brown",
+   "order": [
+    "bedding-cj-stripe-cotton-single-set-light-brown",
+    "bedding-cj-muslin-cotton-duvet-dune"
+   ],
+   "sets": {
+    "bedding-cj-stripe-cotton-single-set-light-brown": {
+     "step": "d-bedding",
+     "slot": "bedding",
+     "product": "bedding-cj-stripe-cotton-single-set-light-brown",
+     "card": "data/products/kids/bedding/bedding-cj-stripe-cotton-single-set-light-brown.json",
+     "layer": "layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown-h1.png",
+     "shadow": "shadows/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+     "default": true,
+     "source": "the frame's default row of this manifest (published in round 2)",
+     "light": null,
+     "atlas": {
+      "crop_px": [
+       427,
+       889,
+       844,
+       535
+      ],
+      "offset": [
+       427,
+       889
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "footboard stays in front; RND2 0 with the pillow and cushion over it"
+     },
+     "scratch": "h1",
+     "halo_h1": {
+      "previous_layer": "layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png\"]: PASS",
+      "alpha_px_before": 297707,
+      "alpha_px_after": 297641,
+      "alpha_bbox_after": [
+       435,
+       897,
+       1261,
+       1415
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+     }
+    },
+    "bedding-cj-muslin-cotton-duvet-dune": {
+     "step": "v-bedding-2",
+     "slot": "bedding",
+     "product": "bedding-cj-muslin-cotton-duvet-dune",
+     "card": "data/products/kids/bedding/bedding-cj-muslin-cotton-duvet-dune.json",
+     "layer": "layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2-h1.png",
+     "shadow": "shadows/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2.png",
+     "scratch": "h1",
+     "studio": "assets/renders/wheel-studio/warm-modern/girl/bedding/bedding-cj-muslin-cotton-duvet-dune.png",
+     "prompt_record": "assets/prompts/fb130-wheels-2026-12-20/FB130-Kboy-v-bedding-2.json",
+     "source": "nano-banana-2 2K edit, registered, cut and finished in code; round-2 $0 fixes (scripts/render/fb130_r2/fix130.py)",
+     "alpha_px": 294303,
+     "shadow_px": 2315,
+     "bbox_px": [
+      449,
+      896,
+      1262,
+      1400
+     ],
+     "rnd2": {
+      "changed_outside": 0
+     },
+     "pasted": {
+      "score": 0.0,
+      "fails": [],
+      "edge_rows_x1": 0,
+      "shadow_rows_x1": 0,
+      "sharp_ratio": 1.025,
+      "grain_ratio": 0.987
+     },
+     "qa": {
+      "verdict": "PASS",
+      "note": "the footboard post stays in front (same clip as the default); with d-pillow and d-cushion on it the bed reads natural at x1-x2"
+     },
+     "atlas": {
+      "crop_px": [
+       423,
+       879,
+       868,
+       532
+      ],
+      "offset": [
+       423,
+       879
+      ],
+      "pad": 8,
+      "plan": "pack this crop of the layer and of its shadow into the frame's atlas sheet at the site build (make-tour-room.ts); compose at the offset; no file of its own in the share build"
+     },
+     "default": false,
+     "halo_h1": {
+      "previous_layer": "layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2.png",
+      "qa": "status/qa/halo-sweep-2026-12-20-qa.json layers[\"assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2.png\"]: PASS",
+      "alpha_px_before": 294387,
+      "alpha_px_after": 294303,
+      "alpha_bbox_after": [
+       448,
+       894,
+       1263,
+       1402
+      ],
+      "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
+      "alpha_px_field_before": 294387
+     }
+    }
+   },
+   "round": "r3"
+  }
+ },
+ "halo_h1": {
+  "date": "2026-12-20",
+  "brief": "manager FB-R1 part A1: publish the 36 QA-passed halo-sweep fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/halo-sweep-2026-12-20-qa.json",
+  "status": "QA-passed (status/qa/halo-sweep-2026-12-20-qa.json, halo-sweep fix of the previous file); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/halo_sweep/publish_h1.py",
+  "previous": "git history of this file",
+  "sweep": "status/halo-sweep-2026-12-20.json",
+  "new_files_suffix": "-h1",
+  "repointed": [
+   {
+    "where": "layers[0]",
+    "old": "layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+    "new": "layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown-h1.png"
+   },
+   {
+    "where": "layers[4]",
+    "old": "layers/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2.png",
+    "new": "layers/K-boy/bookshelf/bookshelf-cj-natural-wood-ledge-pair-42-x2-h1.png"
+   },
+   {
+    "where": "layers[5]",
+    "old": "layers/K-boy/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r2.png",
+    "new": "layers/K-boy/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r2-h1.png"
+   },
+   {
+    "where": "layers[7]",
+    "old": "layers/K-boy/toy-basket/toy-basket-cj-jute-rope-cylinder-r2.png",
+    "new": "layers/K-boy/toy-basket/toy-basket-cj-jute-rope-cylinder-r2-h1.png"
+   },
+   {
+    "where": "wheels.bedding.sets.bedding-cj-stripe-cotton-single-set-light-brown",
+    "old": "layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+    "new": "layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown-h1.png"
+   },
+   {
+    "where": "wheels.bedding.sets.bedding-cj-muslin-cotton-duvet-dune",
+    "old": "layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2.png",
+    "new": "layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2-h1.png"
+   },
+   {
+    "where": "bedding.wheel.sets.bedding-cj-stripe-cotton-single-set-light-brown",
+    "old": "layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown.png",
+    "new": "layers/K-boy/bedding/bedding-cj-stripe-cotton-single-set-light-brown-h1.png"
+   },
+   {
+    "where": "bedding.wheel.sets.bedding-cj-muslin-cotton-duvet-dune",
+    "old": "layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2.png",
+    "new": "layers/K-boy/bedding/bedding-cj-muslin-cotton-duvet-dune-r2-h1.png"
+   }
+  ],
+  "note": "only the layer path changes (new -h1 file); shadows, z, atlas crops unchanged (the fix only removes alpha, so every atlas crop still holds the layer)"
+ },
+ "fb_r1_b1": {
+  "date": "2026-12-20",
+  "brief": "manager FB-R1 final publish: the QA-passed part-B $0 fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/halo-sweep-2026-12-20-qa.json round2",
+  "status": "QA-passed (status/qa/halo-sweep-2026-12-20-qa.json round2, FB-R1 part-B $0 fix of the previous file); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/halo_sweep/publish_b1.py",
+  "previous": "git history of this file",
+  "record": "status/halo-sweep-2026-12-20.json partB",
+  "new_files_suffix": "-b1",
+  "repointed": [
+   {
+    "where": "layers[6]",
+    "old": "layers/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494.png",
+    "new": "layers/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494-b1.png",
+    "shadow": "shadows/K-boy/toys/toy-cars-aliexpress-children-s-montessori-traffic-147494-b1.png"
+   }
+  ]
+ }
+}

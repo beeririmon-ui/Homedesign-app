@@ -1,0 +1,74 @@
+{
+ "asset_id": "R-nordic-hall-studio-still-console-vessel-1",
+ "round": "fb123-stills-retake-2026-12-19",
+ "date": "2026-12-19",
+ "card_id": "vase-cj-french-matte-white-35",
+ "option": null,
+ "sku": null,
+ "model": "nano-banana-2 (gemini-3.1-flash-image)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "image_size": "1K"
+ },
+ "input": "none (text only)",
+ "seed": "not seedable (Gemini image API: no seed parameter)",
+ "prompt": "Studio product photograph of one product (a single piece) exactly as described (same shape, colours and materials): matte white ceramic vase, 35 cm. A tall vase 35 cm tall: on top a short, wide flared collar with one raised ring at its base, opening to a wide round mouth 15 cm across (three quarters of the shoulder width); just under the collar a high, crisp, angular shoulder 20 cm across, almost flat on top; from the shoulder the body tapers in a straight line down to a narrower flat base about 13 cm across. 35 cm tall and 20 cm across at the shoulder, about 1.75 times as tall as it is wide, the mouth 15 cm across. It is not an egg or ovoid, not a rounded shoulder, not a bottle with a narrow neck or a small opening. Material: ceramic. Texture: חלק, צורת כד קלאסית עם כתפיים וצוואר קצר. Colour: chalky matte white (#F0EEE9). It stands on the floor of the backdrop. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "efe09ff7a100064c",
+ "hex": "#F0EEE9",
+ "hex_source": "card dominant_hex",
+ "shape": {
+  "name": "matte white ceramic vase, 35 cm",
+  "shape": "A tall vase 35 cm tall: on top a short, wide flared collar with one raised ring at its base, opening to a wide round mouth 15 cm across (three quarters of the shoulder width); just under the collar a high, crisp, angular shoulder 20 cm across, almost flat on top; from the shoulder the body tapers in a straight line down to a narrower flat base about 13 cm across",
+  "colour": "chalky matte white",
+  "not": "an egg or ovoid, not a rounded shoulder, not a bottle with a narrow neck or a small opening",
+  "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+  "size": "35 cm tall and 20 cm across at the shoulder, about 1.75 times as tall as it is wide, the mouth 15 cm across",
+  "history": [
+   {
+    "date": "2026-12-19",
+    "replaced": {
+     "shape": "A tall vase widest at its high rounded shoulder (20 cm across), a short narrow neck with a small flared lip on top, and a long body that tapers evenly down to a narrower flat base; 35 cm tall",
+     "not": "a bottle with a long neck, not a round jar"
+    },
+    "why": "QA fb123 fail 1: the SKU has a high angular shoulder and a short wide collar to a 15 cm mouth; the line said a short narrow neck"
+   }
+  ]
+ },
+ "take": 2,
+ "earlier": [
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-nordic-hall-studio-still-console-vessel-1.png",
+   "state": "gate-fail",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (8.91; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (-16.6%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "cdd2bc8294835530",
+   "finished": "2026-12-19T01:29:37+00:00",
+   "cost_usd": 0.0675,
+   "qa_verdict": "fail",
+   "qa_reasons": null,
+   "round": "fb123-stills-new-2026-12-19"
+  }
+ ],
+ "ledger": "status/render-ledger.json#R-nordic-hall-studio-still-console-vessel-1",
+ "state": "gate-fail",
+ "gates": {
+  "decode_aspect": "pass",
+  "dE00_vs_card": "fail (8.94; exposure not matched: check2.py decides)",
+  "ratio_vs_card": "check (3/4 view) (-15.6%)",
+  "pixcheck": "pass (no copy)",
+  "deferred": [
+   "shadow side (check2.py halo_by_side)",
+   "spec 2.1 (check2.py)",
+   "eye x1 + x2 vs every SKU photo"
+  ]
+ }
+}

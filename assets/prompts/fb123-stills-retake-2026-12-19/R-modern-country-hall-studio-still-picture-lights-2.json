@@ -1,0 +1,76 @@
+{
+ "asset_id": "R-modern-country-hall-studio-still-picture-lights-2",
+ "round": "fb123-stills-retake-2026-12-19",
+ "date": "2026-12-19",
+ "card_id": "picture-lights-aliexpress-seediq-gold-rechargeable-40-701741",
+ "option": null,
+ "sku": null,
+ "model": "nano-banana-2 (gemini-3.1-flash-image)",
+ "settings": {
+  "aspect_ratio": "1:1",
+  "image_size": "1K"
+ },
+ "input": "none (text only)",
+ "seed": "not seedable (Gemini image API: no seed parameter)",
+ "prompt": "Studio product photograph of one light (no remote, no cable shown) exactly as described (same shape, colours and materials): rechargeable picture light, 40 cm, gold. A slim straight round light bar 40 cm long with a white light strip along its underside, held at its centre by a small clip on top of TWO short thin parallel upright stems (about 8 cm tall, side by side and 3 cm apart) that rise straight up from the top of a flat rectangular box about 13 cm wide and 6 cm tall (the battery base) fixed to the wall below; the bar runs level and parallel to the wall above the box. 40 cm wide and 10 cm tall, 12 cm deep, about 4.0 times as wide as it is tall. It is not a wall sconce with a shade, not one diagonal or angled swivel arm, not a single stem. Material: aluminium, gold finish, plastic diffuser. Texture: smooth brushed-gold aluminium tube with a rectangular wall plate and a two-joint arm. Colour: brushed gold (#D39347). It is fixed to the backdrop wall at the height of the camera, with a soft shadow on the wall to the lower right. The lamp is switched off. Shot on a seamless warm off-white paper backdrop that sweeps from wall to floor in one even very light warm off-white tone (about #F0E7DB, neither yellow nor grey), no horizon line, no texture, evenly lit everywhere with no bright glow or halo around the product. One large soft key light from the upper left with gentle fill; a soft, gentle contact shadow under the product, falling slightly to the lower right. Camera: a three-quarter view from the front-left, the lens about 30 degrees above the floor plane looking down at the product at an angle, not a top-down flat lay, so the front, the thickness and the sides of the product and the backdrop sweep behind it are visible; the product centred and filling about 80 percent of the square frame, the whole product in frame with clear empty backdrop margins on all sides, nothing cropped or hidden. Premium interior catalogue product photograph, photorealistic, crisp true-to-life texture, accurate colours, neutral white balance. No props, no plants, no flowers, no furniture, no people, no text, no logos. Only the product, exactly as sold and exactly as described, and nothing else in the frame. The whole product is visible and nothing stands in front of it. The backdrop keeps one even tone right up to the product's edge: no glow, no light spill, no lighter or darker ring around the product, no rim light.",
+ "prompt_sha": "6394bade2caf50ea",
+ "hex": "#D39347",
+ "hex_source": "card dominant_hex",
+ "shape": {
+  "name": "rechargeable picture light, 40 cm, gold",
+  "shape": "A slim straight round light bar 40 cm long with a white light strip along its underside, held at its centre by a small clip on top of TWO short thin parallel upright stems (about 8 cm tall, side by side and 3 cm apart) that rise straight up from the top of a flat rectangular box about 13 cm wide and 6 cm tall (the battery base) fixed to the wall below; the bar runs level and parallel to the wall above the box",
+  "unit": "one light (no remote, no cable shown)",
+  "colour": "brushed gold",
+  "staging": "It is fixed to the backdrop wall at the height of the camera, with a soft shadow on the wall to the lower right.",
+  "unlit": true,
+  "not": "a wall sconce with a shade, not one diagonal or angled swivel arm, not a single stem",
+  "src": "FB123 retake 2026-12-19: rewritten from the in-room SKU photo and the card after QA qa-fb123-stills-2026-12-19 (read by eye in $HD_SCRATCH)",
+  "history": [
+   {
+    "date": "2026-12-19",
+    "replaced": {
+     "shape": "A slim straight round light bar 40 cm long on a short double swivel arm rising from a small flat rectangular box (the battery base) that is fixed to the wall below it; the bar has a light strip on its underside",
+     "not": "a wall sconce with a shade"
+    },
+    "why": "QA fb123 borderline (modern-country-hall picture-lights): the SKU bar sits on two short parallel upright stems; the take had one diagonal arm"
+   }
+  ]
+ },
+ "take": 2,
+ "earlier": [
+  {
+   "output": "/tmp/claude-0/s/100825359818/scratchpad/hd/fb123-retake/take1/R-modern-country-hall-studio-still-picture-lights-2.png",
+   "state": "gate-fail",
+   "gates": {
+    "decode_aspect": "pass",
+    "dE00_vs_card": "fail (22.02; exposure not matched: check2.py decides)",
+    "ratio_vs_card": "check (3/4 view) (+300.0%)",
+    "pixcheck": "pass (no copy)",
+    "deferred": [
+     "shadow side (check2.py halo_by_side)",
+     "spec 2.1 (check2.py)",
+     "eye x1 + x2 vs every SKU photo"
+    ]
+   },
+   "prompt_sha": "f2fdee8fbc2f7619",
+   "finished": "2026-12-19T01:53:28+00:00",
+   "cost_usd": 0.0675,
+   "qa_verdict": "borderline",
+   "qa_reasons": null,
+   "round": "fb123-stills-new-2026-12-19"
+  }
+ ],
+ "ledger": "status/render-ledger.json#R-modern-country-hall-studio-still-picture-lights-2",
+ "state": "gate-fail",
+ "gates": {
+  "decode_aspect": "pass",
+  "dE00_vs_card": "fail (23.33; exposure not matched: check2.py decides)",
+  "ratio_vs_card": "check (3/4 view) (+242.7%)",
+  "pixcheck": "pass (no copy)",
+  "deferred": [
+   "shadow side (check2.py halo_by_side)",
+   "spec 2.1 (check2.py)",
+   "eye x1 + x2 vs every SKU photo"
+  ]
+ }
+}

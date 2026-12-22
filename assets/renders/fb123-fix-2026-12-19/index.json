@@ -1,0 +1,42 @@
+{
+ "id": "fb123-fix-2026-12-19",
+ "date": "2026-12-19",
+ "by": "render-agent",
+ "note": "FB124: the two stills fixes asked after QA FB123 (qa/qa-fb123-retakes-2026-12-19) and the master-designer review (docs/reviews/fb119-stuck-plates-2026-12-19.md 3.2). Our own renders only; no SKU photo was an input. Not published; both go to QA (studio.py matte + check2 before publish, as every FB123 still).",
+ "items": [
+  {
+   "id": "R-boho-boy-studio-still-wall-sconce-1",
+   "card_id": "kitchen-sconce-aliexpress-bamboo-wall-lamp-plug-313733",
+   "png": "assets/renders/fb123-fix-2026-12-19/R-boho-boy-studio-still-wall-sconce-1.png",
+   "sha256": "f5de45cd6e64caf38e9a8e7a1b3c518e41c6fe649fae7d56cf559c75f97ad0b9",
+   "source": "assets/renders/fb123-stills-new-2026-12-19/R-boho-boy-studio-still-wall-sconce-1.png (the FB123 take: pale wood right, the arm a smooth bent dowel)",
+   "method": "one nano-banana-2 edit of our own take, the arm only (studio-stills 7: the other method after two t2i fails; no third t2i)",
+   "prompt_record": "assets/prompts/fb123-fix-2026-12-19/R-boho-boy-studio-still-wall-sconce-1.json",
+   "ledger": "status/render-ledger.json FB124S-e1-R-boho-boy-studio-still-wall-sconce-1",
+   "usd": 0.0679,
+   "shape_line_fix": "status/stills-shape.json: 313733 and 632341 (same old line) now say a thick knotted unpainted branch, about 2.5 cm, foot screwed flat to the wall, no plate, notched hook tip; both checked by eye on the cached SKU photos (scratch, python3 -I)",
+   "eye": "ok, check for QA: the arm is now one knotted, carved, unpainted pale branch, foot flat to the wall with two screws, curving into a hook with a notched tip, the cord dropping from the tip; globe, cords and switch unchanged. Two notes: the branch reads about 4 cm thick against the 20 cm globe (card 2.5 cm), and it is rougher, more driftwood than the SKU's sanded carved arm; the take also has no wooden cap on the globe (as the FB123 take). The old rectangular wall plate is gone, as the SKU (it has none)",
+   "state": "to QA"
+  },
+  {
+   "id": "R-nordic-hall-studio-still-ceiling-lights-2",
+   "card_id": "ceiling-lights-cj-silk-pumpkin-lantern-30",
+   "png": "assets/renders/fb123-fix-2026-12-19/R-nordic-hall-studio-still-ceiling-lights-2.png",
+   "sha256": "da1ddc3c414ccc3a55aeee973a8c6dc9b501c04110596c3960fe9cd15b734201",
+   "source": "assets/renders/fb123-stills-retake-2026-12-19/R-nordic-hall-studio-still-ceiling-lights-2.png (QA borderline: a dark pull-ring under each lantern)",
+   "method": "code, 0 tokens: scripts/render/ring_out_fb124.py (the ring rows refilled from the backdrop either side, a small flat dark disc drawn at each bottom centre in the ring's own colour); no resize",
+   "fix_record": "assets/renders/fb123-fix-2026-12-19/R-nordic-hall-studio-still-ceiling-lights-2.fix.json",
+   "usd": 0,
+   "eye": "ok: both rings gone, a small flat dark disc under each lantern as the SKU; the backdrop under them is clean at x1-x2",
+   "state": "to QA"
+  }
+ ],
+ "left_alone": {
+  "reason": "backlog (owner task FB124 B3)",
+  "ids": [
+   "R-nordic-bath-studio-still-ceiling-light-1",
+   "R-boho-hall-studio-still-wall-hooks-2",
+   "R-nordic-hall-studio-still-console-vessel-2"
+  ]
+ }
+}

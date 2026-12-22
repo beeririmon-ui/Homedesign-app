@@ -1,0 +1,66 @@
+{
+  "note": "FB-R1 (2026-12-20, the owner: \"נטמיע את כל המוצרים שכבר נעשו בחדרים הריקים שיש בסיור\"): the nordic B2 frame with its QA-passed products, from render-agent's wheel manifest (manifest-wheels-fb130-B2.json; QA-passed (status/qa/fb130-wheels-qa.json publishable_now); HD_PUBLIC=0 only (rule 7)), behind HD_PUBLIC=0. The frame has no layer manifest yet (MOCK42): `wheels_stack` reads the manifest's `layers` as the default stack (z order) on its approved plate (LANCZOS to the canvas), its wheels and its light rows; superseded rows are left out; the gate is the manifest's own compose (tools/tour/gate_wheels.py, its repocheck). `shared`: its pages go onto the share build's shared sheets and its base is its plate's place on the empty rooms' sheet (tools/make-shared-pages.ts): no file of its own (the Artifact's 511 files). Kinds, names and depths are the site's (depth: from the product's foot in the frame and the camera's height; the order of the reveal only). Generated once by frontend-dev; edit freely.",
+  "room": "bath",
+  "group": "bath",
+  "frame_he": "הכיור",
+  "style": "nordic",
+  "name_he": "חדר רחצה",
+  "layers": "assets/renders/bath/nordic/fb130-2026-12-20",
+  "manifest": "manifest-wheels-fb130-B2.json",
+  "wheels_stack": true,
+  "shared": true,
+  "canvas": [2720, 1530],
+  "gate": {
+    "kind": "wheels",
+    "max": 3
+  },
+  "plan": "docs/house-plan.json",
+  "camera_from_manifest": true,
+  "camera_def": {
+    "loc": [3.8, 13.2, 1.15],
+    "lens": 24,
+    "u0": 0.52,
+    "v0": 0.46,
+    "yaw": -57
+  },
+  "camera": "B2",
+  "plan_depth": false,
+  "room_plan": "bath",
+  "styles": false,
+  "slots_file": "data/slots/bath.json",
+  "names": "slot-when-provisional",
+  "sample": "shower-curtain",
+  "wheels": ["shower-curtain", "towel-ring"],
+  "slots": {
+    "shower-curtain": {
+      "card": "shower-curtain-aliexpress-linen-blend-slub-panel-200x270",
+      "kind": "wall",
+      "name_he": "וילון מקלחת",
+      "depth_m": 3.2
+    },
+    "bath-towels": {
+      "card": "bath-towels-cj-waffle-cotton-milky-white-70x140",
+      "kind": "wall",
+      "name_he": "מגבות",
+      "depth_m": 3.2
+    },
+    "storage-basket": {
+      "card": "storage-basket-cj-cotton-rope-basket-43x33x19",
+      "kind": "floor",
+      "name_he": "סל אחסון",
+      "depth_m": 2.96
+    },
+    "soap-dispenser": {
+      "card": "soap-dispenser-cj-matte-ceramic-cream-black-pump",
+      "kind": "surface",
+      "name_he": "מתקן סבון",
+      "depth_m": 4.77
+    },
+    "towel-ring": {
+      "card": "towel-ring-aliexpress-1-2pcs-bathroom-towel-842335",
+      "kind": "wall",
+      "name_he": "טבעת מגבת",
+      "depth_m": 3.2
+    }
+  }
+}

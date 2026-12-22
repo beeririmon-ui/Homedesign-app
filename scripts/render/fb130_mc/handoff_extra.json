@@ -1,0 +1,55 @@
+{
+ "brief": "FB130 next room (manager, 2026-12-20): the modern-country master bedroom MB0 and MB1, default layers on the approved empty plates, most visible slots first, until the $78.50 two-ledger stop",
+ "status": "NOT published: HD_PUBLIC=0, no manifest-wheels, no assets/manifest.json rows (not QA'd); layers only in $HD_SCRATCH/fb130/master-mc/<frame>/<step>/; review sheets in assets/renders/fb130-wheels-2026-12-20/",
+ "method": "scripts/render/fb130/wheel_fb130.py edit (the $78.50 stop, fresh ledger read) on the FB128 chain (each default = edit of plate + the defaults below it); scripts/render/fb130_mc/fix_mc.py redo = wheel_fb128 cut + the cfg's documented code fixes (post130's plus tone_keep, occlude, top_line, mirror_fill, move_part); wheel_fb128_finish.py (SHARP/GRAIN/BLACK); wheel_fb128.py stack (RND2, pasted, pixcheck) and sheet",
+ "refs_rule": "image 2+ = our QA-passed studio stills only (fb122/fb123 post sets, ok=true; wheel-studio); no SKU photo was opened or sent; no supplier pixels in any layer",
+ "plates": {
+  "MB0": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB0MC.png (approval3 pass)",
+  "MB1": "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB1MC.png (approval3b pass)"
+ },
+ "slots_source": "data/selections/master.modern-country.json picks[0] (the default), with data/slots/master.json by_style.modern-country overriding (floor-lamp gap, bench-basket gap, nightstand-vase conditional, curtains default 784378)",
+ "scale_rule": "sizes against the card at the frame's local scale, written per step in 'size'; MB0 plate furniture is drawn ~1.1-1.2x the plan (the nightstands 330 px for 45 cm, the headboard 980 px for 180 cm): textiles use the headboard, nightstand smalls the nightstand with a depth factor, wall/sill pieces the room scale from the cap rail (5.8 px/cm at the corner, Y 17.66)",
+ "waiting": [
+  "cushions (the sample slot): default cushions-aliexpress-farmhouse-floral-pillow-covers-166217 has no studio still; the sage lumbar (R-nordic-master-studio-still-cushions-2) waits for its default",
+  "bedside-sconces: default tulip R-modern-country-master-studio-still-bedside-sconces-1 ok=false (shadow side); drum -2 ok=false; opal -3 ok=false in fb123-post",
+  "curtains: default curtains-aliexpress-natural-linen-curtains-84-784378 and pick 2 613202 have no studio still",
+  "nightstand-vase: by_style default is a milk jug (conditional); its stills -2 and -3 are ok=false",
+  "floor-lamp (MB1): data/slots by_style.modern-country marks it a gap (C6 empire pleated shade on brass); the selection's walnut lamps are the replaced warm-modern lamp",
+  "pendant: out of both frames by the brief (and its still R-nordic-master-studio-still-pendant-4 ok=false)",
+  "shelf-vase-left vase-cj-french-matte-white-35: no studio still",
+  "framed-art, framed-art-2: prints, not layers in this method (the FB67 print homography is frontend's)",
+  "basket (MB1) basket-aliexpress-seagrass-belly-handles-l-32x27-827735: still R-modern-country-master-studio-still-basket-1 passes, but the brief's place (0.95, 20.10) is outside both frames (step0-checks): the designer re-places it",
+  "bench-basket: data/slots by_style marks it a gap; rug: a 'coming soon' placeholder, no SKU",
+  "third options: bedding v3 bedding-cj-cotton-linen-duvet-beige (no still); pillowcases v3 French flax sage (our still R-modern-country-master-studio-still-pillowcases-3 shows oat, not sage); throw v2 (still ok=false) and v3 (no still); sill-vase v3 vase-aliexpress-vintage-distressed-clay-vase-589009 (the card has no dimensions: no size gate); trinket-dish and candle-holders have only two picks. The cushions, sconces and curtains wheels wait with their defaults"
+ ],
+ "notes": [
+  "MB0 d-pillowcases: the first send returned HTTP 400 no_image (not billed, cost 0 in the ledger); the same id was re-sent once and generated",
+  "MB0 d-bedding: the edit hung the duvet over the foot rail and redrew the rail lower; in code the plate's rail and corner posts stay in front (occlude at the rail's measured top edge), so the duvet reads tucked behind the rail; the regenerated nightstands/panelling round the drape are not carried (tone_keep), the top follows the folded sheet read by eye (top_line)",
+  "MB0 d-throw: the edit laid the band across the middle of the bed, not on the foot end (brief Y 19.15-19.65)",
+  "MB0 d-candles: the edit follows our still's proportions (taper ~1.2x the dish width) rather than the card's (Ø10 dish, 20 cm taper): dish width x1.32, height to the tip x0.88-1.0 at 6.8 px/cm; not refit (one scale cannot meet both); the left holder's handle points left, as in our still (brief: handles right)",
+  "MB0 d-tray: under the dish the tray is a mirror fill about its own axis; a faint seam at x3 at the fill's right edge, hidden by the dish in every default composite",
+  "MB0 d-sill: the column vase is placed without the brief's single white stem (a filler that is not sold; the prompt asked for no stem)",
+  "MB1 d-bedding: as MB0, the edit hung the duvet over the foot corner and post; the plate's foot and side rail tops (measured) and the oak bench stay in front (bottom_line, plate_keepout); only the linen kept (tone_keep C* < 23: the warm shaded linen reaches C* 18)",
+  "MB1 d-pillowcases, d-throw, d-benchthrow: one edit (non-touching, cut apart by hand polygons); the throw lies across the bed a little foot-ward of the middle (as MB0) and hangs ~45 cm over the near side, in front of the side rail; the bench throw sits mid-bench (brief: its left half) and hangs ~30 cm after the refit (brief 18); the left pillow's buttons are at its inner end",
+  "MB1 d-tray, d-trinket, d-candles, d-shelf, d-sill: one full-frame edit (non-touching groups, each cut by hand polygon, refit to MB0's ratios)",
+  "pasted test: every MB0 and MB1 default at score <= 2.34 after the finish pass; the remaining marks are LIGHT/CONTACT (indicative) and MB0 d-tray SHARP 0.81, d-sill SHARP 1.21",
+  "MB0 d-throw-r (a paid retake of d-throw toward the foot end, brief Y 19.15-19.65): the edit laid the throw open over the whole foot half; dropped, d-throw kept so MB0 and MB1 show the same folded band (cross-frame shape). Its raw/reg stay in scratch",
+  "MB0 v-candles-2: SHARP 0.68 after the finish pass (the edit's bronze edges are soft; a re-cut at feather 0.5 did not move it), score 3.32 above the default's 2.0: the one gate not met; the eye decides at x1-x2 or it waits. MB0 v-smalls SHARP 1.18 (marginal). Every other default and option: RND2 0, score <= 2.34, combos 4/4 zero per frame"
+ ],
+ "spend": {
+  "start_ledgers_total": 76.8623,
+  "end_ledgers_total": 78.4084,
+  "this_room_usd": 1.5461,
+  "billed_calls": 15,
+  "unbilled": "1 (MB0 d-pillowcases first send: HTTP 400 no_image, cost 0)",
+  "stop": 78.5,
+  "credit": "CREDIT DONE: the next 2K edit (est $0.1026) would take the two ledgers to $78.511, over the $78.50 stop; no paid call after that"
+ },
+ "options": {
+  "made": "half wheels (default + 1, room-wheel 8) in MB0 and MB1 with the same set keys: trinket-dish -> trinket-dish-aliexpress-retro-raw-rim-dish-8-5 (v-smalls), candle-holders -> candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze (v-candles-2), sill-vase -> vase-cj-whitewashed-terracotta-amphora-28 (v-sill-2), pillowcases -> pillowcases-cj-washed-linen-double-ruffle-48x74 (v-pillowcases-2), bedding -> bedding-cj-cotton-linen-gauze-cover-natural-220x240 (v-bedding-2)",
+  "how": "edits of the full default composite; each cut against the stack below its slot with the layers above masked (bedding: upper_core), the default's code fixes replayed on the bedding option (no lab_shift), hand polygons and card refits on the smalls and pillows",
+  "combos": "overlap group bedding x pillowcases x throw: 2 x 2 x 1 = 4 states per frame in gates.json (combos); the small slots do not overlap any other zone",
+  "notes": "wheels_r notes: 'a half wheel (2 options); the third waits' for each; the bedding option runs under the pillows' and the throw's soft edges (upper_core) - QA to read the pillow/throw edges over the gauze at x2"
+ },
+ "qa_handoff": "sheets x1|zoom: assets/renders/fb130-wheels-2026-12-20/sheet-modern-country-master-{MB0,MB1}.jpg (defaults) and -{MB0,MB1}-options.jpg; layers in $HD_SCRATCH/fb130/master-mc/<frame>/<step>/{layer,shadow}.png; gates $HD_SCRATCH/fb130/master-mc/<frame>/gates.json; re-run: scripts/render/fb130_mc/mk_mb0.py / mk_mb1.py (cfg), fix_mc.py redo, wheel_fb128_finish.py, wheel_fb128.py stack; no SKU photo is in scratch (pixcheck 'no photos' on some steps): our stills were the only refs"
+}

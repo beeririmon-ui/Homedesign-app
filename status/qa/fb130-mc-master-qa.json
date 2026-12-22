@@ -1,0 +1,535 @@
+{
+ "id": "fb130-mc-master-qa",
+ "date": "2026-12-20",
+ "by": "qa-agent",
+ "scope": "FB130 modern-country master MB0 and MB1, first QA of the new layers: 8+5 in MB0 and 9+5 in MB1 (defaults and half-wheel options); d-throw-r dropped and not checked",
+ "method": [
+  "independent recomposite from the scratch layers ($HD_SCRATCH/fb130/master-mc/<frame>/<step>/) with my own script (scratchpad qamc/rebuild.py): plate (approval3 / approval3b sources plate-MB0MC.png, plate-MB1MC.png, 2720x1530) x shadow, layer over, in z order; d-throw-r excluded",
+  "RND2: each option against the default stack outside the union of its own zone and the default's; every multi-slot combination of the 5 option slots (26 per frame, including the 4 bed-group states); the default stack against the plate outside the union of the default zones",
+  "interior-alpha-hole scan on every layer (connected background components >= 8 px not touching the canvas edge)",
+  "eye at x1 and x2 (x3-x4 only to locate) on plate | composite | alpha-edge overlay, for every layer and for the bed group with both bedding options",
+  "fidelity against data/products cards, data/selections/master.modern-country.json and our stills named in the handoff; SKU photos were not opened",
+  "size against the card at the frame's px/cm as given per step, re-read on the composite",
+  "scripts/render/tests: 12 passed. No render, no spend, nothing published, no approval changed"
+ ],
+ "bottom_line": "FAIL for the batch: 16 of 27 layers pass, 9 fail, 2 hold. RND2 is 0 everywhere (every option, 26 multi-slot combinations per frame, defaults against the plate). The judgement calls: the duvet tucked behind the foot rail reads right, the throw positions and the stemless sill vase are acceptable, and the chambersticks wait on a measured card size. What fails is the FB128 G1 type in the bed group (throw alphas carrying duvet pixels; a hole in the MB0 throw; a headboard patch and a flat patch in the gauze), the MB0 foot corners, the MB1 bench-throw ghost, the MB0 trinket option exposing the tray seam, and the swan chambersticks (proportion against the card, ragged cut, no contact; the SHARP 0.68 fails by eye). Every fix is $0 in code except the swan retake. Publish (HD_PUBLIC=0) only the list in publishable_now.",
+ "rulings": {
+  "duvet_over_foot_rail": "accepted in both frames: with the plate's rails and posts kept in front, the duvet reads tucked behind the rail at x1-x2. MB0 fails only on the two corner artefacts (d-bedding)",
+  "throw_position": "MB0 mid-bed and MB1 slightly foot-ward with a ~45 cm near-side hang: natural by eye and consistent across the frames; not a fidelity fail. master-designer confirms against the brief (foot end, 10 cm)",
+  "chambersticks_proportions": "the taper is not sold, so only the dish is gated, and the card has no measured size. HOLD until sourcing-agent measures the saucer or master-designer accepts the still's proportions; a refit is $0",
+  "mb1_bench_throw_position": "mid-bench in place of the left half: designer's call; the layer fails on the ghost below its hem",
+  "mb0_sill_vase_no_stem": "PASS: the stem is not sold, and fidelity to the sold product comes first",
+  "mb0_v_candles_2_sharp": "FAIL by eye at x1-x2: soft, ragged rims, no contact shadow; and the proportion fails against the card (also in MB1)"
+ },
+ "general_findings": [
+  {
+   "id": "G1",
+   "severity": "medium",
+   "owner": "render-agent",
+   "text": "Throw alphas carry duvet pixels below the waffle band in both frames (MB0 a ragged fringe and holes; MB1 a 40-60 px strip). RND2 0 does not catch it, because it sits inside the union. This is the FB128 G1 lesson; the bed group was declared 4/4 zero, but it needs the eye check on each bedding state"
+  },
+  {
+   "id": "G2",
+   "severity": "medium",
+   "owner": "render-agent",
+   "text": "The gauze option (v-bedding-2) carries regenerated pixels outside the fabric in both frames: the dark patch between the pillows in MB0, the flat foot patch in MB1"
+  },
+  {
+   "id": "G3",
+   "severity": "medium",
+   "owner": "master-designer + render-agent",
+   "text": "Swan chamberstick: our still -2 and both layers show the swan ~0.8 of the dish and the piece ~13.5 cm tall; the card is 13 x 13 x 8.5. Check the still before any retake"
+  },
+  {
+   "id": "G4",
+   "severity": "low",
+   "owner": "sourcing-agent",
+   "text": "candle-holders-cj-ceramic-chamberstick-beige-pair has no dimensions_cm; the size gate cannot be met until the saucer is measured (backlog-low unless the designer wants the refit)"
+  }
+ ],
+ "layers": {
+  "MB0": {
+   "d-bedding": {
+    "verdict": "FAIL",
+    "reason": "x1: at the left foot post the duvet ends in a pale, flat wedge with a straight diagonal edge and a stepped notch at the corner (about x 548-640, y 1180-1262); at the right foot post a light horizontal tab sticks out past the drape toward the nightstand leg (about x 2135-2160, y 1236-1240). The rail and posts in front read correctly (occlude): the duvet reads tucked behind the foot rail, and I accept that",
+    "severity": "medium",
+    "fix": "re-cut the two foot corners: follow the drape's own edge in place of the straight occlude/drop_box edge at the left post, and drop the tab at the right post; then re-run finish and verify",
+    "fix_kind": "$0",
+    "owner": "render-agent",
+    "note": "low (backlog): a faint speckled beige patch on the headboard left of the left pillow (about x 905-950, y 905-955), carried by both bedding layers"
+   },
+   "d-pillowcases": {
+    "verdict": "PASS",
+    "note": "size: ~400 px per pillow on the 980 px/180 cm headboard = 74 cm (card 48 x 74); colour and coconut buttons match our still"
+   },
+   "d-throw": {
+    "verdict": "FAIL",
+    "reason": "x1: an interior alpha hole of 96 px in the dark ruffle (about x 1846-1850, y 1091-1107) shows the duvet through as a white tick. x2: a ragged pale fringe of duvet pixels runs under the ruffle along the whole band; with v-bedding-2 it reads as a strip of linen on the gauze (the FB128 G1 seam again)",
+    "severity": "medium",
+    "fix": "fill the throw alpha's interior holes (3 holes of 96-152 px under the ruffle); trim the alpha to the khaki waffle below the ruffle hem so that no duvet pixels are carried; then re-check both bedding states by eye",
+    "fix_kind": "$0",
+    "owner": "render-agent",
+    "placement": "the band lies across the middle of the bed, not at the foot (brief Y 19.15-19.65). It reads natural and matches MB1, so QA has no fidelity objection; master-designer confirms the position (the paid retake was dropped)"
+   },
+   "d-tray": {
+    "verdict": "PASS",
+    "note": "info: the mirror-fill seam right of the dish shows only at x4 in the default stack (under the threshold); size 158 px = 23 cm"
+   },
+   "d-trinket": {
+    "verdict": "PASS",
+    "note": "9 cm at 7.02 px/cm; petal rim and speckled cream match our still"
+   },
+   "d-candles": {
+    "verdict": "HOLD",
+    "reason": "size: the card has no measured size (dimensions_cm null; the notes read the saucer at ~10 cm from the photos). Drawn, the dish is about 12-13 cm (x1.23-1.32 against that reading). The taper is a prop and is not sold, so the 'one scale cannot meet both' conflict does not apply: only the dish is gated. Following our still's proportions is acceptable only if the still's dish is right. Also, the left holder's handle points left (brief: handles right). Cut, contact and colour pass at x1-x2",
+    "decides": "master-designer (proportions/handle) + sourcing-agent (measure the saucer)",
+    "if_refit": "$0: refit by the dish to the measured size about the contact line (~0.78 for 10 cm); the taper scales with it"
+   },
+   "d-shelf": {
+    "verdict": "PASS",
+    "note": "pitcher 24 cm and jar 15 cm at the shelf scale; both sit on the shelf; the handle hole is open"
+   },
+   "d-sill": {
+    "verdict": "PASS",
+    "note": "the stem is correctly absent: it is not sold, and our still has none (fidelity to the sold product over the brief's filler). Low/info: speckled fuzzy surface at x2 (SHARP 1.21), not visible at x1"
+   },
+   "v-smalls": {
+    "verdict": "FAIL",
+    "reason": "x2: the smaller dish exposes the tray's mirror_fill seam (a vertical tone step in the back rim and bamboo to the right of the dish, about x 748-752); the dish's right rim is half-transparent and shows the tray through it",
+    "severity": "medium",
+    "fix": "re-cut the dish's right rim to opaque; feather the d-tray mirror_fill seam (or widen the fill) so that it does not show without the default dish; then verify both trinket states",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   },
+   "v-candles-2": {
+    "verdict": "FAIL",
+    "reason": "x1-x2: ragged dish edges with grey fragments at the ridged rims (the hand polygon cut); no contact shadow (shadow 0 px, CONTACT -2.7): the pair floats; SHARP 0.68 against the default's 1.02 (softer, reads pasted); fidelity of proportion: the overall height ~92 px = 13.5 cm at 6.8 px/cm against the card's 8.5 cm (+59%), swan/dish ~0.8 against the card's 0.65 (beyond the ±8% ratio rule). Our still -2 has the same tall swan",
+    "severity": "medium",
+    "fix": "retake when credit returns, after master-designer checks still candle-holders-2 against the card's 13 x 13 x 8.5 (or retakes the still); the $0 parts (re-cut the rims, add a contact shadow) do not fix the proportion",
+    "fix_kind": "retake",
+    "owner": "master-designer + render-agent"
+   },
+   "v-sill-2": {
+    "verdict": "PASS",
+    "note": "H28 = 200 px at 7.15 px/cm; two loop handles and a whitewashed throw texture, as in the card and our still; the left handle is low-contrast against the frame, but correct"
+   },
+   "v-pillowcases-2": {
+    "verdict": "PASS",
+    "note": "double ruffle, flax; the default's footprint; edges over both beddings clean at x2"
+   },
+   "v-bedding-2": {
+    "verdict": "FAIL",
+    "reason": "x1: a dark grey patch in the gap between the pillows, on the headboard (about x 1351-1370, y 880-960; L 129 against the plate's 222), visible with both pillow options; it also carries the d-throw fringe seam (fixed with d-throw)",
+    "severity": "medium",
+    "fix": "clip the gauze alpha above the sheet line in the pillow gap (top_line through the gap), so that the plate headboard shows; then re-check the 4 bed-group states by eye",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   }
+  },
+  "MB1": {
+   "d-bedding": {
+    "verdict": "PASS",
+    "note": "the rails, the corner post and the oak bench stay in front (bottom_line, plate_keepout), and read correctly at x1-x2. Info: a 3 px low-alpha fringe (alpha ~36) over the nightstand tops at y 818-820 and x 1789-1791, not visible"
+   },
+   "d-pillowcases": {
+    "verdict": "PASS",
+    "note": "refit 0.92 to the brief's pair width; buttons at the inner end (low, designer may note); clean edges"
+   },
+   "d-throw": {
+    "verdict": "FAIL",
+    "reason": "x1: the alpha runs 40-60 px below the waffle band onto the duvet along the far side and the foot (rows 930-990 at x 500, 1000-1050 at x 800), carrying the default linen: with v-bedding-2 a smooth linen band with a hard, angled edge lies on the gauze (G1 again)",
+    "severity": "medium",
+    "fix": "trim the alpha to the waffle band and its near-side drape only (key on the waffle texture/colour, as the FB128 G1 fix); then re-check both bedding states",
+    "fix_kind": "$0",
+    "owner": "render-agent",
+    "placement": "the band is a little foot-ward of the middle and hangs ~45 cm over the near side, in front of the side rail (brief: 10 cm). It reads natural at x1, the far side ends at the edge (consistent with a 200 cm band offset), and it matches MB0's position; QA has no fidelity objection, master-designer confirms"
+   },
+   "d-benchthrow": {
+    "verdict": "FAIL",
+    "reason": "x2: below the hanging end's hem a translucent ghost of the unscaled blanket remains (the refit residue: grey waffle smear over the floor and the bench front, about x 230-320, y 1330-1384)",
+    "severity": "medium",
+    "fix": "trim the alpha and the soft edge below the refitted hem (drop the residue), and add the hem's own contact/shadow if needed; then verify",
+    "fix_kind": "$0",
+    "owner": "render-agent",
+    "placement": "mid-bench (brief: its left half), hangs ~30 cm (brief 18). Folded 55 cm = 363 px after the refit, size OK. Master-designer confirms the place"
+   },
+   "d-tray": {
+    "verdict": "PASS"
+   },
+   "d-trinket": {
+    "verdict": "PASS"
+   },
+   "d-candles": {
+    "verdict": "HOLD",
+    "reason": "as MB0 (no measured card size; drawn as MB0 by the still's proportions). Also low: a small notch on the left taper's left edge at x2",
+    "decides": "master-designer + sourcing-agent",
+    "if_refit": "$0, same factor as MB0 for cross-frame consistency"
+   },
+   "d-shelf": {
+    "verdict": "PASS",
+    "note": "the bases end 3-7 px above the plate's lip top: they sit behind the lip, correct for a view from below"
+   },
+   "d-sill": {
+    "verdict": "PASS",
+    "note": "104 px from MB0 by the depth ratio; no stem (correct)"
+   },
+   "v-smalls": {
+    "verdict": "PASS",
+    "note": "42 px = 0.94 of the default dish; the tray under it is not exposed at x2"
+   },
+   "v-candles-2": {
+    "verdict": "FAIL",
+    "reason": "fidelity of proportion as MB0 (tall swan against the card's 8.5 cm height); x2: ragged right dish rim with a grey fringe. SHARP 0.96 here, so the MB0 SHARP mark is a cut issue, not a pass in MB1",
+    "severity": "medium",
+    "fix": "as MB0 (retake after the still check); same set key in both frames",
+    "fix_kind": "retake",
+    "owner": "master-designer + render-agent"
+   },
+   "v-sill-2": {
+    "verdict": "PASS",
+    "note": "118 px = 28 cm against the default's 104 px/24.7 cm"
+   },
+   "v-pillowcases-2": {
+    "verdict": "PASS"
+   },
+   "v-bedding-2": {
+    "verdict": "FAIL",
+    "reason": "x1-x2: at the foot, beside the throw (about x 1000-1060, y 1080-1150), the gauze layer carries its own smooth, flat, hard-edged patch (the edit's regenerated linen), plus the d-throw strip above it",
+    "severity": "medium",
+    "fix": "drop the flat patch from the gauze alpha (tone/texture key or drop_box, with the default's foot corner from d-bedding under it); then re-check the 4 states",
+    "fix_kind": "$0",
+    "owner": "render-agent"
+   }
+  }
+ },
+ "publishable_now": {
+  "rule": "HD_PUBLIC=0 only. A (half) wheel is whole only when its default and its option pass and nothing it sits on fails; a default row may go alone when its own layer passes (its wheel waits)",
+  "whole_half_wheels": [
+   {
+    "frame": "MB0",
+    "slot": "sill-vase",
+    "sets": [
+     "d-sill",
+     "v-sill-2"
+    ]
+   },
+   {
+    "frame": "MB1",
+    "slot": "sill-vase",
+    "sets": [
+     "d-sill",
+     "v-sill-2"
+    ]
+   },
+   {
+    "frame": "MB1",
+    "slot": "trinket-dish",
+    "sets": [
+     "d-trinket",
+     "v-smalls"
+    ],
+    "note": "sits on d-tray (pass)"
+   },
+   {
+    "frame": "MB1",
+    "slot": "pillowcases",
+    "sets": [
+     "d-pillowcases",
+     "v-pillowcases-2"
+    ],
+    "note": "sits on d-bedding (pass); the MB1 bedding wheel waits, so v-bedding-2 is not offered"
+   }
+  ],
+  "default_rows": [
+   {
+    "frame": "MB0",
+    "steps": [
+     "d-tray",
+     "d-trinket",
+     "d-shelf"
+    ],
+    "note": "the MB0 trinket wheel waits for v-smalls; the MB0 pillowcases wait for d-bedding (they sit on it)"
+   },
+   {
+    "frame": "MB1",
+    "steps": [
+     "d-bedding",
+     "d-tray",
+     "d-shelf"
+    ],
+    "note": "the bed reads complete without the throw and the bench throw (both fail); the bedding wheel waits for v-bedding-2"
+   }
+  ],
+  "not_now": "every FAIL and HOLD; the candle-holders wheels in both frames; MB0 bedding, pillowcases (sits on the failing d-bedding), throw; MB1 throw, bench throw, bedding wheel. Exclude the dropped d-throw-r from any stack (FB128 G5)"
+ },
+ "fix_list": {
+  "code_0usd": [
+   "MB0 d-bedding: re-cut both foot corners (the left wedge and notch, the right tab)",
+   "MB0 d-throw: fill the interior alpha holes; trim the alpha to the waffle below the ruffle hem",
+   "MB1 d-throw: trim the alpha to the waffle band and its drape (drop the 40-60 px duvet strip)",
+   "MB0 v-bedding-2: clip the alpha in the pillow gap above the sheet line (top_line)",
+   "MB1 v-bedding-2: drop the flat foot patch beside the throw",
+   "MB1 d-benchthrow: drop the ghost below the refitted hem",
+   "MB0 v-smalls: opaque right rim; feather or widen the d-tray mirror_fill seam",
+   "after the fixes: re-check the 4 bed-group states per frame by eye at x1-x2, and re-run verify/stack (RND2, pasted)",
+   "conditional, after the HOLD ruling: d-candles refit by the dish in both frames with the same factor"
+  ],
+  "retakes_when_credit_returns": [
+   "v-candles-2 in MB0 and MB1 (one edit per frame, ~$0.10 each), only after master-designer confirms or replaces still R-modern-country-master-studio-still-candle-holders-2 against the card's 13 x 13 x 8.5"
+  ],
+  "designer_decisions": [
+   "throw position in both frames (mid-bed, 45 cm hang in MB1) against the brief",
+   "MB1 bench-throw place (mid-bench against the left half)",
+   "d-candles: accept the still's proportions or refit to the measured saucer; the handle direction (left against the brief's right)"
+  ]
+ },
+ "backlog_low": [
+  "MB0 both beddings: a faint speckled patch on the headboard left of the left pillow",
+  "MB1 d-candles: a notch on the left taper at x2",
+  "candle-holders beige card: dimensions_cm missing (sourcing-agent)"
+ ],
+ "counts": {
+  "layers": 27,
+  "pass": 16,
+  "fail": 9,
+  "hold": 2
+ },
+ "rnd2": {
+  "MB0": {
+   "options_outside_zone": 0,
+   "multi_combos": 26,
+   "worst": 0,
+   "defaults_outside_union": 0
+  },
+  "MB1": {
+   "options_outside_zone": 0,
+   "multi_combos": 26,
+   "worst": 0,
+   "defaults_outside_union": 0
+  }
+ },
+ "round2": {
+  "date": "2026-12-20",
+  "by": "qa-agent",
+  "scope": "re-QA of the 7 changed layers only (EFF1): MB0 d-bedding, d-throw, v-smalls, v-bedding-2 (incl. the foot-post fix beyond the list); MB1 d-throw, d-benchthrow, v-bedding-2. Inputs: status/fb130-wheels.json modern_country_master.round2, sheets assets/renders/fb130-wheels-2026-12-20/sheet-modern-country-master-{MB0,MB1}-r2.jpg, scratch <frame>/<step>/r2 against qa1",
+  "method": [
+   "sha256: the scratch top-level layer/shadow = r2/ = the hashes in fb130-wheels.json round2 for all 7 steps; the unchanged steps' top-level = qa1",
+   "publish spot-check: all 52 layer+shadow files in manifest-wheels-fb130-MB0/MB1.json are sha256-identical to <step>/qa1/ (52/52); no published step changed in round 2",
+   "independent recomposite with my round-1 script on the r2 files (scratchpad qamc2/rebuild.py): RND2 per option against the defaults outside its own zone, all 26 multi-slot combinations per frame (the 4 bed-group states included), defaults against the plate outside the union",
+   "interior alpha-hole scan and a stray-component scan (alpha pieces not connected to the product) on the 7 layers, qa1 and r2",
+   "eye at x1 and x2 (x4-x5 only to locate) on qa1 | r2 for each changed area, in the default and gauze states (and gauze + ruffle pillows); L* measurements where the eye flagged",
+   "scripts/render/tests: 12 passed. No render, no spend, nothing published, no approval changed"
+  ],
+  "bottom_line": "FAIL for the batch, but narrower: 5 of 7 changed layers pass, 2 fail (medium, both $0). RND2 is 0 everywhere (26 combinations per frame, the 4 bed-group states included, defaults against the plate 0). All round-1 defects are fixed by eye: the MB0 corners, the throw holes and fringe, the pillow-gap patch, the v-smalls rim and seam, the MB1 duvet strip and the bench ghost. New: MB0 d-throw carries a 1-px alpha-44 frame line at its bbox edge that shows at x2 over the left foot drape; MB1 v-bedding-2's fill under the trimmed throw glows (a near-white smooth band at x1), with a grey wedge at the far tip, and the smooth-linen foot corner reads as a different fabric from the gauze. Published files untouched (52/52 sha = qa1).",
+  "rnd2": {
+   "MB0": {
+    "options_outside_zone": 0,
+    "multi_combos": 26,
+    "worst": 0,
+    "defaults_outside_union": 0
+   },
+   "MB1": {
+    "options_outside_zone": 0,
+    "multi_combos": 26,
+    "worst": 0,
+    "defaults_outside_union": 0
+   }
+  },
+  "sha_check": {
+   "scratch_r2_vs_round2_json": "7/7 steps match (layer and shadow)",
+   "published_vs_qa1": "52/52 identical"
+  },
+  "layers": {
+   "MB0": {
+    "d-bedding": {
+     "verdict": "PASS",
+     "note": "left post: the drape ends on its own edge in a level, rounded hem; the wedge and the notch are gone. Right post: the tab is gone. Both read right at x1-x2 in the default and gauze states. Info: 1-px alpha-68 lines on the layer's bbox edge (y 839, x 2230; 1273 px) are invisible (dL* <= 5.3); drop them with the d-throw clean-up. Info: a straight centre crease on the duvet, under the throw in the default stack, unchanged from qa1"
+    },
+    "d-throw": {
+     "verdict": "FAIL",
+     "severity": "medium",
+     "reason": "the 4 interior holes are filled (0 left) and the duvet fringe under the ruffle is gone in both bedding states (x2). But the layer carries a 1-px frame at its bbox edge, alpha 44, dark throw colour (x 639 y 1032-1255, x 2135, y 1029 and y 1257; 9 pieces, 483 px, not connected to the band; already in qa1). At x 639 it lies over the left foot drape: a hairline at x2 (dL* up to 17.5 over ~35 rows, both bedding states), the kind of edge halo FB-R1 asks to remove",
+     "fix": "drop every alpha component not connected to the band (the 483 px frame), and the same for the d-bedding frame lines; re-run finish and verify; no other change",
+     "fix_kind": "$0",
+     "owner": "render-agent"
+    },
+    "v-smalls": {
+     "verdict": "PASS",
+     "note": "the right wall is opaque and reads as the dish's own wall at x1-x2; the tray seam right of the dish is gone in the option (crossfade inside the option layer only; d-tray unchanged). Info: a faint step in the tray's front rim at x5 only. CONTACT -2.0 is indicative; the dish sits on the tray by eye. Info, out of scope: in the default stack the d-tray mirror seam right of the petal dish is faintly visible at x2 (passed in round 1, unchanged)"
+    },
+    "v-bedding-2": {
+     "verdict": "PASS",
+     "note": "pillow gap: the plate headboard shows, with both pillow options (x2). The fill under the trimmed throw matches the gauze (x4). The foot-post fix matches d-bedding at both posts. Not offered until d-throw passes: the gauze has a hole under the throw and needs the throw row"
+    }
+   },
+   "MB1": {
+    "d-throw": {
+     "verdict": "PASS",
+     "note": "the 40-60 px default-linen strip is gone along the far side and the foot, and the shaded linen left of the near-side hang is gone (x1-x2, default state). Low/info: the band's far-left end has a small stepped notch (about x 420-430, y 945-950), x4 only, as in qa1"
+    },
+    "d-benchthrow": {
+     "verdict": "PASS",
+     "note": "the grey unscaled ghost below the hem is gone; the plate's bench leg and floor show (x1-x2). Info: a tiny dark point on the hem (about x 286, y 1335), faint at x2"
+    },
+    "v-bedding-2": {
+     "verdict": "FAIL",
+     "severity": "medium",
+     "reason": "(1) the gauze fill where the throw trim opened it (33,980 px, x 381-1429) glows: just below the throw's far edge L* 93-98 against 81-88 for the default at the same spot and 77 in the gauze around it; it reads at x1 as a near-white, smooth, blurred band along the whole throw, in the gauze and gauze + ruffle states. (2) at the far-left tip a grey wedge and a vertical seam (about x 392-420, y 950-967), x2. (3) the foot corner (x 1000-1152, y 1080-1273) is the default's smooth linen at the gauze gain: by eye at x1 it reads as a different, speckled fabric with no crinkle, next to the crinkled gauze, so the near corner does not look like the sold gauze set",
+     "fix": "(1)-(2) $0: refill the opened strip at the gauze's own local tone (match the surrounding gauze L*, cap the gain, no lift above it) and with gauze texture, and clean the tip; (3) $0 try: carry the gauze crinkle onto the corner from the gauze's own near-side drape; if it does not read as gauze at x1-x2, master-designer decides between a retake when credit returns (~$0.10) or accepting the corner",
+     "fix_kind": "$0 (+ possible retake for the corner)",
+     "owner": "render-agent; master-designer for the corner decision"
+    }
+   }
+  },
+  "publishable_now": {
+   "rule": "HD_PUBLIC=0 only; same rule as round 1. In addition to the round-1 list (already published, unchanged):",
+   "whole_half_wheels": [
+    {
+     "frame": "MB0",
+     "slot": "trinket-dish",
+     "sets": [
+      "d-trinket",
+      "v-smalls"
+     ],
+     "note": "sits on d-tray (published, unchanged)"
+    },
+    {
+     "frame": "MB0",
+     "slot": "pillowcases",
+     "sets": [
+      "d-pillowcases",
+      "v-pillowcases-2"
+     ],
+     "note": "sits on d-bedding (now passes); the MB0 bedding wheel waits"
+    }
+   ],
+   "default_rows": [
+    {
+     "frame": "MB0",
+     "steps": [
+      "d-bedding",
+      "d-pillowcases"
+     ],
+     "note": "the bed reads complete without the throw (checked by eye); d-throw waits, so v-bedding-2 is not offered (it needs the throw row)"
+    },
+    {
+     "frame": "MB1",
+     "steps": [
+      "d-throw",
+      "d-benchthrow"
+     ],
+     "note": "both sit on passed layers (d-bedding, plate bench); the MB1 bedding wheel still waits for v-bedding-2"
+    }
+   ],
+   "files": "from the round-2 scratch (<step>/r2/, sha256 as in fb130-wheels.json round2) for v-smalls, MB0 d-bedding, MB1 d-throw, MB1 d-benchthrow; d-pillowcases, v-pillowcases-2 and d-trinket from qa1 (unchanged)",
+   "not_now": "MB0 d-throw and the MB0 bedding wheel (v-bedding-2 needs the throw); MB1 bedding wheel (v-bedding-2); the candle-holders wheels and the d-candles HOLD (unchanged from round 1); the dropped d-throw-r in no stack"
+  },
+  "fix_list": [
+   "MB0 d-throw: drop the 483 px alpha frame not connected to the band (and the d-bedding frame lines, low); verify",
+   "MB1 v-bedding-2: refill the opened strip under the throw at the gauze's own tone and texture, no gain lift; clean the far-left tip wedge and seam",
+   "MB1 v-bedding-2 foot corner: $0 try with the gauze crinkle; else master-designer: retake (when credit returns) or accept",
+   "after the fixes: re-QA only these two layers and the 4 bed-group states of each frame"
+  ],
+  "backlog_low": [
+   "MB0 d-bedding: 1-px alpha-68 bbox lines, invisible (clean with the d-throw fix)",
+   "MB1 d-throw: stepped notch at the far-left end, x4 only",
+   "MB1 d-benchthrow: a tiny dark point on the hem, faint at x2"
+  ],
+  "open_from_round1": "designer confirmations of the throw position (both frames) and the MB1 bench-throw place are not QA gates and stay with master-designer; the d-candles HOLD and the v-candles-2 retake are unchanged",
+  "counts": {
+   "checked": 7,
+   "pass": 5,
+   "fail": 2
+  },
+  "spend_usd": 0
+ },
+ "round3": {
+  "date": "2026-12-20",
+  "by": "qa-agent",
+  "scope": "re-QA of the 4 round-3 part-B steps only (EFF1): MB0 d-throw, MB0 d-bedding, MB1 v-bedding-2, MB1 d-throw ($HD_SCRATCH/fb130/master-mc/<frame>/<step>/r3/, sheet assets/renders/fb130-wheels-2026-12-20/sheet-modern-country-master-r3.jpg); spot-check of the part-A publish (manifest-wheels-fb130-r2-MB0.json, manifest-wheels-fb130-r2-MB1.json)",
+  "method": [
+   "sha256: <step>/r3/{layer,shadow} = fb130-wheels.json round3 hashes, and the top-level step files = r3 (4/4)",
+   "r2 -> r3 diff per layer: alpha removed, opaque px removed, alpha raised, RGB changed, shadow changed, removed components and their distance to the body",
+   "independent recomposite with the round-2 QA script on the current step files (scratchpad qamc3/rebuild.py): RND2 per option, all 26 multi-slot combinations per frame (bed-group states included), defaults vs plate outside the union",
+   "eye at x1 and x2 (x3 only to locate): r2 | r3 composites in the default and gauze states; the MB0 SHARP drop checked on the edge itself",
+   "publish spot-check: every layer/shadow in the two r2 manifests hashed and matched against the QA-seen scratch snapshots and against its assets/manifest.json row",
+   "no render, no spend, nothing published, no approval changed"
+  ],
+  "bottom_line": "3 of 4 PASS, 1 FAIL (medium). MB0 d-throw r3, MB0 d-bedding r3 and MB1 d-throw r3 pass. The MB0 SHARP drop is a crop artifact: only isolated alpha <= 44/68 pixels were dropped, 0 opaque px, RGB and shadow byte-identical, and the edges read identical r2 vs r3 at x2. MB1 v-bedding-2 r3 fixes the glowing strip and the far-tip wedge/seam, but the foot-corner texture patch shows rectangular seams at x2, so it still fails. RND2 0 (26 combinations per frame, defaults 0). The r2 publish is clean: 40/40 files match QA-seen scratch and assets/manifest.json.",
+  "rnd2": {
+   "MB0": {
+    "options_outside_zone": 0,
+    "multi_combos": 26,
+    "worst": 0,
+    "defaults_outside_union": 0
+   },
+   "MB1": {
+    "options_outside_zone": 0,
+    "multi_combos": 26,
+    "worst": 0,
+    "defaults_outside_union": 0
+   }
+  },
+  "sha_check": {
+   "r3_vs_round3_json": "4/4 steps (layer and shadow)",
+   "top_level_vs_r3": "4/4"
+  },
+  "layers": {
+   "MB0": {
+    "d-throw": {
+     "verdict": "PASS",
+     "note": "761 px dropped, max alpha 44, 0 opaque, no alpha raised, RGB and shadow unchanged; 14 pieces = the 1-px bbox frame (x 639, x 2135, y 1029, y 1257). The x2 hairline over the left foot drape is gone in both bedding states. SHARP 0.66: a crop artifact, confirmed: the band's edge pixels are byte-identical r2/r3 and read identical at x2; the test crop (bbox of alpha > 0.02) shrank with the frame. No re-finish needed"
+    },
+    "d-bedding": {
+     "verdict": "PASS",
+     "note": "1278 px dropped (alpha <= 68, 0 opaque, all >= 78 px from the body), RGB and shadow unchanged; the bbox lines over the nightstands and the wall are gone (they reached dE 12 at x2 over the dark drawer). SHARP 0.69: the same crop artifact. sha256 f8dd327e... is identical to the halo-sweep fixed copy of this file (one replacement serves both). Info, unchanged from qa1: a stepped (aliased) right edge of the drape beside the right nightstand at x2"
+    },
+    "bedding_wheel": {
+     "verdict": "PASS (unblocked)",
+     "note": "v-bedding-2 (r2, passed in round 2) can now be offered with d-throw r3: gauze state checked at x1-x2, natural; RND2 0 in the bed-group combinations"
+    }
+   },
+   "MB1": {
+    "d-throw": {
+     "verdict": "PASS",
+     "note": "133 px dropped at the far-left tip (x 384-431, y 951-973), 129 opaque: the carried default-linen wedge and the 1-px seam, not the throw (the waffle band ends at the same place r2/r3 at x3). Default state: no visible change (linen under linen). Gauze state: the grey wedge and the vertical seam are gone. RGB and shadow unchanged. SHARP 1.18 as in r2 (unchanged edge; passed in round 2). Info: the small stepped notch at the band's far-left end, x3 only, as before"
+    },
+    "v-bedding-2": {
+     "verdict": "FAIL",
+     "severity": "medium",
+     "passed_parts": "(1) the strip under the throw no longer glows: it reads as gauze at x1-x2 (gauze and gauze + ruffle); (2) the far-tip grey wedge and seam are gone (with d-throw r3)",
+     "reason": "(3) foot corner: the carried gauze high-pass reads closer to gauze at x1, but at x2 the patch shows hard rectangular block seams: a horizontal step at its top edge (about x 957-1077, y 1060) and broken, offset streaks at about x 1000, y 1150 and x 1077, y 1240. It looks patched, next to the real crinkle",
+     "fix": "one $0 try with the same method: feather the borders of the carried texture blocks (20-30 px crossfade, streak direction kept) and lower the patch's high-pass gain where it meets the drape; if the seams still show at x2, the paid retake of the foot corner (~$0.10 when credit returns, master-designer decides). Accepting it as is is the master-designer's/owner's call, not QA's",
+     "fix_kind": "$0 (then paid retake if needed)",
+     "owner": "render-agent; master-designer decides retake vs accept"
+    }
+   }
+  },
+  "publish_spot_check": {
+   "manifests": [
+    "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-r2-MB0.json",
+    "assets/renders/master/modern-country/fb130-2026-12-20/manifest-wheels-fb130-r2-MB1.json"
+   ],
+   "result": "PASS: 20 unique layer files and their shadows (40 files) are sha256-identical to the QA-seen scratch: r2 for MB0 d-bedding, MB0 v-smalls, MB1 d-throw, MB1 d-benchthrow; qa1 for the rest. Every file's assets/manifest.json row carries the same sha256. Contents match round2.publishable_now: MB0 rows d-bedding and d-pillowcases, MB0 wheels trinket-dish (d-trinket, v-smalls) and pillowcases (d-pillowcases, v-pillowcases-2); MB1 rows d-throw and d-benchthrow; no MB0 throw row, no bedding wheel in either frame, no candle wheel"
+  },
+  "publishable_now": {
+   "rule": "HD_PUBLIC=0 only",
+   "MB0": [
+    "d-throw r3 as a new default row (new round manifest, room-wheel 9)",
+    "d-bedding r3 replaces the published r2 file (same file as the halo-sweep fix)",
+    "the bedding wheel: d-bedding r3 + v-bedding-2 (r2)"
+   ],
+   "MB1": [
+    "d-throw r3 replaces the published r2 file"
+   ],
+   "not_now": "MB1 bedding wheel (v-bedding-2 r3 fails); candle-holders wheels and d-candles HOLD unchanged; d-throw-r in no stack"
+  },
+  "counts": {
+   "checked": 4,
+   "pass": 3,
+   "fail": 1,
+   "fail_medium": 1
+  },
+  "spend_usd": 0
+ }
+}
