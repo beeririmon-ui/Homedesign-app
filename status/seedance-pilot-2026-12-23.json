@@ -1,0 +1,422 @@
+{
+ "id": "seedance-pilot-T-E0-nordic-2026-12-23",
+ "date": "2026-12-23",
+ "by": "motion-agent",
+ "status": "PREPARED, NOT RUN. $0 spent: no paid video call, no costing call, no network call to ModelArk or var2. The owner has not approved the pilot (FB-R1 (4): a pilot first, then decide; FB132 (1)-(2): prepare only until credit comes in; the preparation is not a spend approval).",
+ "rules": [
+  "FB-R1 (4) 2026-12-20",
+  "FB132 2026-12-23",
+  ".claude/skills/room-transitions",
+  "EFF1"
+ ],
+ "leg": {
+  "id": "T-E0",
+  "style": "nordic",
+  "from": "hall H0 (entrance, the tour's arrival room for the style)",
+  "to": "living M0-N (the Nordic living room's tour frame)",
+  "plan": "docs/house-plan.json transitions[T-E0] (pan 12->25 at H0, dolly 4.85 m through O-entry-living to M0)"
+ },
+ "frames": {
+  "first": {
+   "path": "assets/video/transitions/nordic/pilot-T-E0-h0--m0n/stills/first-h0-default.1920.png",
+   "sha256": "e8ca43262bd94d857749c6c65f90ca480e8f12f8b39397499c4cd496fb12b4f7",
+   "size": [
+    1920,
+    1080
+   ],
+   "what": "nordic H0 default composition: the approved empty plate with its 4 QA-passed default rows (bench-cushion, bench-throw, storage-boxes, wall-hooks), composed in code ($0) by `seedance_run.py frames` exactly as the tour stacks them (sharp lanczos3 plate upscale to the 2720x1530 canvas, compose_stack.compose float32, sharp lanczos3 to 1920). The H0 folder keeps no composed default frame of its own, so this file is new; the canvas-size copy is not committed (rebuilt by `frames`).",
+   "layers_folder": "assets/renders/master/nordic/fb128-2026-12-19",
+   "manifest": "manifest-wheels-fb128-H0.json",
+   "manifest_sha256": "b20cea196c253e73735800df4fede49b954c8265012119d59f2ad733fa220e18",
+   "sources": [
+    {
+     "path": "assets/renders/fb119-rooms-2026-12-18/hall-prep/plate-nordic-hall-H0-e1.jpg",
+     "sha256": "c6df58a15f3acf1d1fc45efcbfa55e30d27855c382ac394c8611b2387d2c5f00",
+     "git_blob": "76b12e7521d55cee71635a907a084e608a3f0327"
+    },
+    {
+     "path": "assets/renders/master/nordic/fb128-2026-12-19/layers/H0/bench-cushion/bench-cushion-aliexpress-linen-look-box-cushion-110x35x5.png",
+     "sha256": "b4caf4e014c2911c0943bb84bf28effdb4d521b99721c2170567df94c99de43f"
+    },
+    {
+     "path": "assets/renders/master/nordic/fb128-2026-12-19/shadows/H0/bench-cushion/bench-cushion-aliexpress-linen-look-box-cushion-110x35x5.png",
+     "sha256": "2e1896ae04fcd16f9585b853d86e3d0988965893fb063eee6120096d05a04511"
+    },
+    {
+     "path": "assets/renders/master/nordic/fb128-2026-12-19/layers/H0/bench-throw/bench-throw-cj-cotton-waffle-blanket-150x200.png",
+     "sha256": "2b40d33e373f1718541329d0b208581adf4d143242a13d73b2acaae34ae65057"
+    },
+    {
+     "path": "assets/renders/master/nordic/fb128-2026-12-19/shadows/H0/bench-throw/bench-throw-cj-cotton-waffle-blanket-150x200.png",
+     "sha256": "e3edc55a6674bf07e6860a643e1ba39bf73619a20b3c2c83ed62b649f9f9953d"
+    },
+    {
+     "path": "assets/renders/master/nordic/fb128-2026-12-19/layers/H0/storage-boxes/storage-boxes-cj-cotton-rope-lidded-basket-46x36-white-r5.png",
+     "sha256": "b37f5610e2fcf53c61335bbfbab13adb5c87a2ffda1646be5b47d1877e84c47a"
+    },
+    {
+     "path": "assets/renders/master/nordic/fb128-2026-12-19/shadows/H0/storage-boxes/storage-boxes-cj-cotton-rope-lidded-basket-46x36-white-r5.png",
+     "sha256": "2dc57df714de8908237db26a489ed2e404810c014431fe6dba4b57700f9a1c9d"
+    },
+    {
+     "path": "assets/renders/master/nordic/fb128-2026-12-19/layers/H0/wall-hooks/wall-hooks-cj-raw-wood-cylinder-peg-set-of-4.png",
+     "sha256": "bed483b68297b2c7cc6c7038e341fe7e462670a8f7875252cda5bedcdfdf76ba"
+    },
+    {
+     "path": "assets/renders/master/nordic/fb128-2026-12-19/shadows/H0/wall-hooks/wall-hooks-cj-raw-wood-cylinder-peg-set-of-4.png",
+     "sha256": "d06746522852a98ef6bc2f7128d04b86a2a998094ef68e1b42de2e91542a110c"
+    }
+   ],
+   "approved": "plate: approval 3b, FB128 2026-12-19 ('מאשר'; assets/renders/fb128-rooms-2026-12-19/index.json lists the same blob 76b12e75 under approval3b-2026-12-19)",
+   "qa": "layers: status/qa/fb128-nordic-wheels-qa.json round3 (d-bench-cushion-r, d-bench-throw, d-hooks2: PASS) and round5 (d-storage: PASS); the manifest's status 'QA-passed ... HD_PUBLIC=0 only'; in the tour since MOCK44 (site/tools/tour/entry-h0.nordic.json)",
+   "qa_files": [
+    "status/qa/fb128-nordic-wheels-qa.json"
+   ],
+   "camera": {
+    "id": "H0",
+    "loc": [
+     2.877,
+     9.039,
+     1.2
+    ],
+    "yaw_deg_left": 12,
+    "lens_mm": 24,
+    "u0": 0.52,
+    "v0": 0.46
+   },
+   "check_needed": "the composed frame is new: QA confirms it against the tour's own H0 render (site preview, the entry frame) before the pilot runs; expected identical up to the 1920 resample"
+  },
+  "last": {
+   "path": "assets/renders/living-room/nordic/m0n-hero-2026-11-27/tour-2026-12-09/default-frame-m0n-tour.png",
+   "sha256": "d9ecf4c7b9a65494f2b6835d32ac5354b9490c4b2aec20569e6ca392571d4733",
+   "size": [
+    1920,
+    1080
+   ],
+   "what": "M0-N tour default frame, the living room's rest frame in the tour (site/tools/tour/living-room.nordic.json `truth`, pinned by the same sha256 in living-room.nordic.pin.json)",
+   "approved": "FB66 2026-12-09 ('Approved', approval 3 on the Nordic living room for the tour)",
+   "qa": "QA'd by qa-agent 2026-12-09 (board) and in the tour since MOCK24; its gate.json RND2 pass, pix pass; the tour's stack gate composes it to the value. No standalone QA file for this frame in status/qa/ (flagged).",
+   "qa_files": [],
+   "camera": {
+    "id": "M0-N",
+    "loc": [
+     0.6,
+     5.35,
+     1.0
+    ],
+    "yaw_deg_left": 8,
+    "lens_mm": 28,
+    "u0": 0.5,
+    "v0": 0.5,
+    "source": "m0n-hero-2026-11-27/clay/v2.json"
+   },
+   "note": "the three frames on the back wall are blank canvases in the render; the site draws the print wheel into them at run time (FB67). The clip ends on the blank canvases, which the site's arrival swap fade covers."
+  }
+ },
+ "camera_path": {
+  "method": "$0, numbers from docs/house-plan.json (O-entry-living x 0.95-2.15 at Y 6.20-6.35) and the two cameras, projection u = u0 + 0.6667 x/d (24 mm), f = (-sin yaw, -cos yaw), r = (cos yaw, -sin yaw); right/left from r",
+  "deviation_from_plan": "M0-N is not the plan's M0 (0.83, 4.64, 1.2, yaw 25, 24 mm): it is 0.70 m further back, 0.56 m left of the T-E0 line, at 1.0 m, yaw 8, 28 mm (the owner's FB24/FB66 frame). So the walk is not T-E0's pan + straight dolly: it is one smooth curve (cubic Bezier, start heading 15, end heading 25) that crosses the doorway at x 1.46 (0.51 m from each jamb, plan minimum 0.478), with the view yaw 12 -> 18 at the doorway -> 8 at the end (left then a gentle right). No turn above 10 deg, inside +-37 deg FOV the doorway is in frame from the first frame (jambs at u 0.24-0.49).",
+  "length_m": 4.39,
+  "door_cross_x": 1.461,
+  "door_clearance_m": 0.511,
+  "door_at_fraction": 0.712,
+  "risk_obliquity": "after the doorway the walk heading (~40-45) and the view (18 -> 8) differ by up to ~35 deg: a dolly-slider merged into one vector, like T-LD (31.9 deg, accepted in the plan's grammar). It is forced by the M0-N camera sitting left of the left jamb. If both providers slide sideways here, the fallback is a $0 code ending (finishing turn, room-transitions 5) or an intermediate still on the plan's M0 line.",
+  "samples_every_0_5s_of_a_6s_render": [
+   {
+    "t": 0.0,
+    "x": 2.88,
+    "y": 9.04,
+    "view_yaw": 12.0,
+    "heading": 15.0,
+    "oblique": 3.0,
+    "bench-cushion": 0.12,
+    "bench-throw": 0.2,
+    "storage-boxes": 0.7,
+    "wall-hooks": 0.18,
+    "door-jamb-L": 0.24,
+    "door-jamb-R": 0.49
+   },
+   {
+    "t": 0.5,
+    "x": 2.77,
+    "y": 8.69,
+    "view_yaw": 12.2,
+    "heading": 17.8,
+    "oblique": 5.5,
+    "bench-cushion": 0.05,
+    "bench-throw": 0.14,
+    "storage-boxes": 0.74,
+    "wall-hooks": 0.14,
+    "door-jamb-L": 0.21,
+    "door-jamb-R": 0.49
+   },
+   {
+    "t": 1.0,
+    "x": 2.65,
+    "y": 8.34,
+    "view_yaw": 12.8,
+    "heading": 20.6,
+    "oblique": 7.7,
+    "bench-cushion": -0.04,
+    "bench-throw": 0.08,
+    "storage-boxes": 0.8,
+    "wall-hooks": 0.11,
+    "door-jamb-L": 0.19,
+    "door-jamb-R": 0.51
+   },
+   {
+    "t": 1.5,
+    "x": 2.52,
+    "y": 8.0,
+    "view_yaw": 13.7,
+    "heading": 23.4,
+    "oblique": 9.7,
+    "bench-cushion": -0.18,
+    "bench-throw": -0.02,
+    "storage-boxes": 0.9,
+    "wall-hooks": 0.06,
+    "door-jamb-L": 0.16,
+    "door-jamb-R": 0.54
+   },
+   {
+    "t": 2.0,
+    "x": 2.36,
+    "y": 7.67,
+    "view_yaw": 14.7,
+    "heading": 26.3,
+    "oblique": 11.6,
+    "bench-cushion": -0.43,
+    "bench-throw": -0.21,
+    "storage-boxes": 1.07,
+    "wall-hooks": 0.0,
+    "door-jamb-L": 0.12,
+    "door-jamb-R": 0.59
+   },
+   {
+    "t": 2.5,
+    "x": 2.19,
+    "y": 7.34,
+    "view_yaw": 15.8,
+    "heading": 29.2,
+    "oblique": 13.5,
+    "bench-cushion": -1.12,
+    "bench-throw": -0.74,
+    "storage-boxes": 1.39,
+    "wall-hooks": -0.09,
+    "door-jamb-L": 0.08,
+    "door-jamb-R": 0.68
+   },
+   {
+    "t": 3.0,
+    "x": 2.01,
+    "y": 7.03,
+    "view_yaw": 16.7,
+    "heading": 32.1,
+    "oblique": 15.4,
+    "bench-cushion": "behind",
+    "bench-throw": "behind",
+    "storage-boxes": 2.2,
+    "wall-hooks": -0.24,
+    "door-jamb-L": 0.0,
+    "door-jamb-R": 0.87
+   },
+   {
+    "t": 3.5,
+    "x": 1.8,
+    "y": 6.72,
+    "view_yaw": 17.5,
+    "heading": 35.0,
+    "oblique": 17.6,
+    "bench-cushion": "behind",
+    "bench-throw": "behind",
+    "storage-boxes": 8.39,
+    "wall-hooks": -0.6,
+    "door-jamb-L": -0.14,
+    "door-jamb-R": 1.48
+   },
+   {
+    "t": 4.0,
+    "x": 1.59,
+    "y": 6.43,
+    "view_yaw": 17.9,
+    "heading": 37.9,
+    "oblique": 20.0,
+    "bench-cushion": "behind",
+    "bench-throw": "behind",
+    "storage-boxes": "behind",
+    "wall-hooks": -2.27,
+    "door-jamb-L": -0.56,
+    "door-jamb-R": "behind"
+   },
+   {
+    "t": 4.5,
+    "x": 1.35,
+    "y": 6.15,
+    "view_yaw": 17.5,
+    "heading": 40.7,
+    "oblique": 23.2,
+    "bench-cushion": "behind",
+    "bench-throw": "behind",
+    "storage-boxes": "behind",
+    "wall-hooks": "behind",
+    "door-jamb-L": "behind",
+    "door-jamb-R": "behind"
+   },
+   {
+    "t": 5.0,
+    "x": 1.11,
+    "y": 5.87,
+    "view_yaw": 14.2,
+    "heading": 43.4,
+    "oblique": 29.3,
+    "bench-cushion": "behind",
+    "bench-throw": "behind",
+    "storage-boxes": "behind",
+    "wall-hooks": "behind",
+    "door-jamb-L": "behind",
+    "door-jamb-R": "behind"
+   },
+   {
+    "t": 5.5,
+    "x": 0.85,
+    "y": 5.61,
+    "view_yaw": 10.0,
+    "heading": 45.5,
+    "oblique": 35.4,
+    "bench-cushion": "behind",
+    "bench-throw": "behind",
+    "storage-boxes": "behind",
+    "wall-hooks": "behind",
+    "door-jamb-L": "behind",
+    "door-jamb-R": "behind"
+   },
+   {
+    "t": 6.0,
+    "x": 0.6,
+    "y": 5.35,
+    "view_yaw": 8.0,
+    "heading": 25.1,
+    "oblique": 17.1,
+    "bench-cushion": "behind",
+    "bench-throw": "behind",
+    "storage-boxes": "behind",
+    "wall-hooks": "behind",
+    "door-jamb-L": "behind",
+    "door-jamb-R": "behind"
+   }
+  ],
+  "swap_slots_out_of_frame_s": {
+   "bench-cushion": 0.9,
+   "bench-throw (wheel)": 1.45,
+   "storage-boxes": 1.9,
+   "wall-hooks (wheel)": 2.0,
+   "note": "of the 6 s render; at the tour's play time (T-E0 ~3.0-3.4 s, D8) about half: every H0 product is out by ~1 s, so the site's 160-200 ms swap fade from the visitor's composition into the default clip is short and early (task 3). The arrival end: the M0-N swap slots (cushion sets, prints, vase) are in the last frame; the site fades into the visitor's composition at the end, as in the warm-modern arrival."
+  }
+ },
+ "prompt": {
+  "file": "assets/prompts/transitions.nordic/pilot-T-E0-h0--m0n/prompt.txt",
+  "sha256_16": "6c1e873189eb2c3b",
+  "shared_by": [
+   "seedance",
+   "kling"
+  ],
+  "skeleton": ".claude/skills/room-transitions 4 (first-person, gimbal, the path in words with LEFT/RIGHT from r, arriving exactly on the last frame, no pause/zoom/backward/sideways, every wall keeps place, no people/added objects)"
+ },
+ "seedance": {
+  "provider": "BytePlus ModelArk, ap-southeast-1 (https://ark.ap-southeast.bytepluses.com/api/v3), direct API like Seedream (scripts/render/seedream_run.py), the same key: env Seedream_api_key (or ARK_API_KEY), never printed or written",
+  "model": "dreamina-seedance-2-6-261215",
+  "model_name": "Seedance 2.6",
+  "model_note": "current flagship as listed on docs.byteplus.com/docs/en/modelark/seedance-2-6.md and the pricing page (read 2026-12-23); first+last frame is documented for the 2.x family (role first_frame / last_frame, ratio must be 'adaptive'). Cheaper alternative for a second take: dreamina-seedance-2-6-flash-261215 (1080p). The OWNER MUST ACTIVATE the model in the ModelArk console (Model activation / 'Activate' on Seedance 2.6, ap-southeast-1), as they did for Seedream; until then the call returns 404/403. `seedance_run.py models` (free GET /models) shows whether it is active.",
+  "mode": "image-to-video, first frame + last frame",
+  "duration_s": 6,
+  "resolution": "1080p",
+  "fps": 24,
+  "ratio": "adaptive (16:9 from the 1920x1080 first frame)",
+  "generate_audio": false,
+  "watermark": false,
+  "seed": 20261223,
+  "take_path": "assets/video/transitions/nordic/pilot-T-E0-h0--m0n/t1.seedance-2-6.take1.mp4",
+  "request_shape": "POST /contents/generations/tasks {model, content:[{type:text,text:<prompt>},{type:image_url,role:first_frame,image_url:{url:data:image/png;base64,...}},{type:image_url,role:last_frame,...}], ratio, resolution, duration, watermark, generate_audio, seed}; poll GET /contents/generations/tasks/{id}; clip = content.video_url",
+  "ledger": "status/seedance-ledger.json (created by the first real call)"
+ },
+ "kling": {
+  "existing_clip": null,
+  "existing_note": "no Nordic transition clip exists (assets/video/transitions/ has warm-modern only). The nearest kling reference for the method is the warm-modern arrival (assets/video/transitions/warm-modern/arrival-fb19/: ka2/kc/te0w kling-3-omni takes, 1920x1080, 24 fps, 5.04 s; final/manifest.json), a different house and frames, so it is not the comparison side.",
+  "tool": "var2 MCP var2_create_video (coordinator; upload both frames with var2_request_upload + PUT, then first_frame_url / last_frame_url)",
+  "model": "kling-3-omni",
+  "mode": "image-to-video, first + last frame",
+  "duration_s": 6,
+  "resolution": "1080p",
+  "fps": 24,
+  "aspect_ratio": "16:9",
+  "sound": false,
+  "credits_per_s": 324,
+  "idempotency_key": "nordic-T-E0-pilot-kling-take1-2026-12-23",
+  "take_path": "assets/video/transitions/nordic/pilot-T-E0-h0--m0n/t1.kling-3-omni.take1.mp4",
+  "same_as_seedance": [
+   "first frame file",
+   "last frame file",
+   "prompt file",
+   "duration 6 s",
+   "1080p",
+   "no audio"
+  ],
+  "note": "var2 currently needs sign-in in this session (the Var2 MCP server asks for authentication); the coordinator reconnects it before the run."
+ },
+ "cost": {
+  "seedance": {
+   "price_page": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md (read 2026-12-23): Seedance 2.6 1080p, no video input, $12.80 per million tokens; 2.6-flash 1080p $4.20 (20% promo to 2027-01-14/31)",
+   "tokens": 291600,
+   "formula": "6 s x 1920 x 1080 x 24 / 1024",
+   "one_take_usd": 3.73,
+   "planned_usd_range": [
+    3.73,
+    5.6
+   ],
+   "range_note": "one take to the studio's 1.4-1.5x retake margin; a full second take = $7.46. With 2.6-flash: $1.22 per take ($0.98 at the promo). Price to be confirmed on the ModelArk pricing page on the day; the billed figure is usage.completion_tokens"
+  },
+  "kling": {
+   "price_source": ".claude/skills/room-transitions 7 (324 var2 credits per second, 3 s minimum); USD at 200,000 credits = $100 (board 2026-12-10)",
+   "one_take_credits": 1944,
+   "one_take_usd": 0.97,
+   "planned_credits_range": [
+    1944,
+    2916
+   ],
+   "planned_usd_range": [
+    0.97,
+    1.46
+   ],
+   "check": "var2_estimate_cost before sending"
+  },
+  "pilot_total": "one take each: about $3.73 (ModelArk, Seedance 2.6) + 1,944 var2 credits (~$0.97); with the margin up to ~$5.60 + 2,916 credits",
+  "budget": "Seedance is billed to the owner's BytePlus ModelArk account, not var2 and not the Google ceiling (FB111 ₪300); it needs its own cap. Proposed --cap-usd 8 (two Seedance takes)"
+ },
+ "judging": {
+  "sheet": "assets/video/transitions/nordic/pilot-T-E0-h0--m0n/compare/side-by-side.jpg (to be made after the run, $0): two rows (kling, seedance), the same 12 timestamps (every 0.5 s), plus the first and last frame of each against H0 and M0-N with an abs-diff heat strip, and x2 crops of the bench/throw, the doorway jambs and the sofa group",
+  "finishing": "room-transitions 5, for each take, $0: assets/prompts/transitions-tools/leg_fb21.py --chain with [[take, first-h0-default.1920.png, default-frame-m0n-tour.png, 'kling']] (the same lock for both providers): end_lock on 12 frames each end (first/last_max_diff = 0), even pace from the flow median, ease-in 0.4 s / ease-out 0.6 s, gait 2.4 px / 0.12 deg; preview_only.py first. Then the site format of room-transitions 6: 1920@60 (AVIF q55 / WebP q72) and 1080@30 (1080x608, AVIF q50 / WebP q60), manifest.json with bytes_per_2s, frames for scrolling sampled evenly in time.",
+  "pass_criteria": [
+   "raw last frame vs M0-N: flow p95 <= 4 px before the lock (the lock then makes it 0); raw first frame vs H0 likewise",
+   "after the lock: first_max_diff = 0 and last_max_diff = 0",
+   "verticals (jambs, panels, window mullions, floor lamp) within 0.5 deg of vertical on the contact sheet",
+   "no invented window, wall, door or object; the doorway crossed at its middle, no jamb clipping",
+   "every product keeps its shape and size (eye at x2 on bench, throw, basket, sofa, armchair, table, lamp): no melting, no morph",
+   "turn sides as planned: gently LEFT toward the doorway, gently RIGHT into M0-N; no pause, no zoom, no backward motion, no visible sideways slide",
+   "the H0 swap slots leave the frame within the first ~35% of the clip",
+   "1080@30 bytes_per_2s <= 1.5 MB (mobile target)"
+  ],
+  "decision": "Seedance replaces kling for the remaining transitions only if its take passes every criterion and is at least as good as kling on the eye checks; on a tie the cheaper per passed leg wins. The sheet and the two previews go to the owner; the choice is the owner's (FB-R1 (4)). Neither take enters the site before QA."
+ },
+ "known_risks": [
+  "H0's vista through the doorway shows a bright, nearly empty room with a window ahead, which M0-N's back wall (frames, floor lamp) and right-wall door do not match: both providers must reconcile it mid-walk, and this is where melting or an invented window is most likely. If both fail there, the method's answer is a re-fed intermediate still inside the doorway (room-transitions 3, seedream 650 on var2, ~$0.33) and two shorter clips.",
+  "24 mm -> 28 mm and 1.2 m -> 1.0 m between the ends: the models resolve it as a slight forward push and lowering; check for a zoom feel",
+  "the ~35 deg dolly-slider after the doorway (camera_path.risk_obliquity)",
+  "Seedance's first/last-frame limits for 2.6 (input image size, duration with both frames) are read from the docs' rules, not yet exercised; `models` and the first call confirm them"
+ ],
+ "run": {
+  "dry_run": "python3 scripts/render/seedance_run.py dry-run",
+  "kling_request": "python3 scripts/render/seedance_run.py kling",
+  "check_activation": "python3 scripts/render/seedance_run.py models   (free GET, needs the key in env)",
+  "paid": "python3 scripts/render/seedance_run.py run --approve <FB id of the owner's approval> --cap-usd 8"
+ }
+}
