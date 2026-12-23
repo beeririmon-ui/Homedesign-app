@@ -1,0 +1,218 @@
+{
+ "id": "mock45-r2-qa-2026-12-23",
+ "date": "2026-12-23",
+ "by": "qa-agent",
+ "spend_usd": 0,
+ "scope": "MOCK45 round 2, only what changed: the 11 fixed files of the 6 code fixes in $HD_SCRATCH/mock45b/<repo path>, compared with the published originals; plus an eye check of the new high dining entries in status/mock45-edge-scan-2026-12-23.json rescan_r2. Judged at x1 and x2 on each frame's own plate in the tour stack (scripts/render/mock45/tourstack.py, now filtered by frame_id). Nothing was rendered, spent, published or approved.",
+ "inputs": [
+  "docs/studio-rules-digest.md (EFF1.2, EFF1.3, RND2)",
+  ".claude/skills/room-wheel/SKILL.md (6, 10)",
+  "status/qa/mock45-qa.json (round 1)",
+  "status/mock45-edge-scan-2026-12-23.json round2, rescan_r2",
+  "$HD_SCRATCH/mock45b/fixes.json",
+  "assets/renders/mock45-2026-12-23/sheet-r2.jpg"
+ ],
+ "method": {
+  "integrity": "all 11 scratch files match fixes.json sha256, and all 11 published originals match published_sha256",
+  "fidelity": "per-pixel diff from original to fix. In 10 files the RGB of pixels opaque in both files is unchanged, and alpha moves only in the stated direction: MB0 curtains +4223 only; D1 curtains +4882 only; W0 planters -9492 only; olive +10/-71; wall-decor -269 only. The shadows only get darker: 1615, 1615, 30188 and 238 px. The D1 runner is the exception by design: 2638 opaque px recoloured (the black cut line inpainted, max step 238), alpha +1308/-789",
+  "eye": "before/after crops composed with tourstack.Stack plus the scratch overrides, at x1 and x2, with x3-x4 only to locate a defect; plate / before / after / changed-mask diagnostics for the D1 curtains. Scratch: qa45b/",
+  "rnd2": "re-run independently with sheet_r2.rnd2 one frame at a time (qa45b/r2-*.json): master.nordic 215 combos, work.warm-modern 575, living-room.mediterranean 2, dining.warm-modern 2. changed_outside_union is 0 and default_changed_outside_old_new_regions is 0 in every frame. RND2 reproduced, all 0"
+ },
+ "verdict": "5 of 6 PASS: publish 10 files (MB0 curtains, W0 planter beige layer+shadow, W0 planter grey layer+shadow, Mediterranean wall-decor layer+shadow, olive layer+shadow, D1 runner). Warm-modern D1 curtains FAIL: keep the original and redo the code fill ($0). The D1 runner passes as an improvement, but a follow-up is open: pale footprints under the holders. Dining entries: 1 code fix of medium severity (the dining.nordic runner's linen option), 1 low code fix (the light-grey and white options), and 3 not defects. No retake is needed now.",
+ "fixes": [
+  {
+   "item": "nordic-MB0-curtains",
+   "files": [
+    "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
+   ],
+   "result": "PASS",
+   "publish": true,
+   "fidelity": "pass: alpha only raised (4223 px, bbox x 375-395, y 200-517) and no opaque RGB changed. The fill takes the body's linen colour and detail",
+   "shadow": "not touched (sheer curtain, no cast shadow file)",
+   "pasted_test": "before: fail (a light window slit between the loose hem strip and the body, y 246-479). after: pass at x1 and x2. The strip joins the body over its full height, with no step at y 246. Below the strip's end (y 470-520) the edge runs back to the body as a soft diagonal that reads as a fold",
+   "rnd2": "pass (master.nordic, 215 combos, 0 px)",
+   "for_information": "the small light square tab at the strip's foot (about x 380-395, y 455-470) is unchanged from before. It reads as a hem tab at x2 (backlog-low)"
+  },
+  {
+   "item": "wm-D1-curtains",
+   "files": [
+    "assets/renders/dining/warm-modern/stage1-2026-11-20/layers/D1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
+   ],
+   "result": "FAIL",
+   "publish": false,
+   "fidelity": "pass: alpha only raised (4882 px) and no opaque RGB changed",
+   "why": "the white islands are gone, but the fill crosses the plate's furniture contours in two places, and both show at x2. (a) Next to the chair top, at about x 505-540, y 890-907, the curtain colour covers the light lip of the table's back edge. It cuts a tan semicircular bite into the table edge, and the sheet's 'chair top' after x2 shows it too. (b) On the chair seat's top edge, at about x 335-460, y 1030-1045, the fill leaves a ragged grey-beige fringe across the light rim of the seat. The cause: the plate's table lip and seat rim are light (plate L about 210-215), so the 'over the plate's wall' test let them through. The note says no px over the furniture was touched, but this is furniture",
+   "pasted_test": "before: fail (white islands). after: still fail (a new bite in the table edge and a fringe on the seat). These are new defects on furniture, the main tour style's dining table, which is worse than specks in the curtain",
+   "rnd2": "pass (dining.warm-modern, 2 combos, 0 px)",
+   "fix": "render-agent, $0 code: the same fill, but clipped to above the table's back-edge contour and the seat's top contour as they are in the plate (fit the edge line, or take a furniture mask from the plate gradient, not from L). Keep alpha only raised, then QA eye once (EFF1.3). If the hem under the table cannot be closed without touching the chair, drop those islands instead (alpha only lowered), as in round 1's rank 1 fix"
+  },
+  {
+   "item": "wm-W0-planter-beige (layer + shadow)",
+   "files": [
+    "assets/renders/work/warm-modern/stage1-2026-11-20/layers/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15.png",
+    "assets/renders/work/warm-modern/stage1-2026-11-20/shadows/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15-fix1.png"
+   ],
+   "result": "PASS",
+   "publish": true,
+   "fidelity": "pass: foliage only, alpha only lowered (9492 px), and no opaque RGB changed. The fronds keep their shape at x2, the thin tips are intact, and the pot is untouched",
+   "shadow": "pass: darker only (1615 px), inside the old region. The gaps now show the cast wall shadow, continuous with its surroundings, and it falls to the same side as before",
+   "pasted_test": "before: fail (pale wall-colour patches between the fronds over the shadow, x 830-940, y 730-910). after: pass at x1 and x2. A few faint grey spots deep in the canopy read as wall in shadow",
+   "rnd2": "pass (work.warm-modern, 575 combos, 0 px)"
+  },
+  {
+   "item": "wm-W0-planter-grey (option, layer + shadow)",
+   "files": [
+    "assets/renders/work/warm-modern/stage1-2026-11-20/fb82/layers/W0/planter/planter-cj-cement-ribbed-belly-grey.png",
+    "assets/renders/work/warm-modern/stage1-2026-11-20/fb82/shadows/W0/planter/planter-cj-cement-ribbed-belly-grey.png"
+   ],
+   "result": "PASS",
+   "publish": true,
+   "fidelity": "pass: the same foliage pass as the beige file (9492 px, alpha only lowered). The grey pot is untouched",
+   "shadow": "pass: the same as beige. The fixed shadow is byte-identical to the beige fix (sha 97189885...). The two published shadows are pixel-identical (np.array_equal), so this is expected",
+   "pasted_test": "before: fail. after: pass at x1 and x2 (composed with swap planter=grey)",
+   "rnd2": "pass (575 combos, 0 px)"
+  },
+  {
+   "item": "med-M0-wall-decor (layer + shadow)",
+   "files": [
+    "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix2.png",
+    "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix2.png"
+   ],
+   "result": "PASS",
+   "publish": true,
+   "fidelity": "pass: the bottle's right ramp moved in 1 px (269 px, alpha only lowered), and no RGB changed. Shape and colour hold at x2",
+   "shadow": "pass: darker only (238 px). The niche shadow continues under the trimmed ramp with no light seam",
+   "pasted_test": "before: fail at x2 (a light cut rim on the middle bottle's right edge). after: pass at x1 and x2",
+   "rnd2": "pass (living-room.mediterranean, 2 combos, 0 px)",
+   "for_information": "the thin dark line on the bottle's left edge is unchanged and reads as the niche's occlusion at x2. The right jar's small left notch is unchanged (both under the threshold)"
+  },
+  {
+   "item": "med-M0-olive (layer + shadow)",
+   "files": [
+    "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/planter/planter-mashtelaadhabait-wide-lip-42-fix1.png",
+    "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/planter/planter-mashtelaadhabait-wide-lip-42-fix1.png"
+   ],
+   "result": "PASS",
+   "publish": true,
+   "fidelity": "pass: 81 px (+10 at the seam, -71 for the stub), and no opaque RGB changed. The trunk is continuous at x2",
+   "shadow": "pass: darker only (30188 px). The light pot-outline arcs on the wall (the halo the owner described) are gone. The shadow is continuous and soft round the pot, and its side and extent are the same as before",
+   "pasted_test": "before: fail (the trunk seam with a stub, and the ghost pot outline). after: pass at x1 and x2",
+   "rnd2": "pass (2 combos, 0 px)"
+  },
+  {
+   "item": "wm-D1-table-runner",
+   "files": [
+    "assets/renders/dining/warm-modern/stage1-2026-11-20/layers/D1/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-caramel-fb77.png"
+   ],
+   "result": "PASS",
+   "publish": true,
+   "fidelity": "pass: the runner keeps its shape and tone. The front edge now follows a smooth fitted line, without the stair teeth and notches, and no width was lost. The recoloured px (2638) are the black cut line and the stair rows, filled with the runner's own weave",
+   "shadow": "not touched (the holders' shadow is the candle-holders slot's)",
+   "pasted_test": "before: fail (a black outline round both holder footprints, and a frayed notched front edge, clearly visible at x1). after: improved and passes at x1. At x2 one thing is left: pale, slightly grey-green 'glassy' footprints with crisp edges under each holder, about x 660-720 and 750-840, y 900-925. They are the runner's own px (they go when the runner is hidden) and were already inside the old outline. They read as a light halo under the holders, not as the holders' contact shadow",
+   "rnd2": "pass (dining.warm-modern, 2 combos, 0 px)",
+   "publish_why": "strictly better than the published file: the black outline and the notched edge are gone, and nothing new is introduced. It is independent of the D1 curtain file, which fails",
+   "follow_up": {
+    "severity": "medium (main tour style, visible at x2)",
+    "owner": "render-agent",
+    "usd": 0,
+    "what": "tone the footprint px (lighter than the local runner) to the runner's local colour and weave, and let the holders' contact shadow continue over them (darker only). Fallback, if the code reads flat: 1 Gemini 2K edit of the runner, about $0.13 (designer's decision)"
+   }
+  }
+ ],
+ "dining_rescan_eye": [
+  {
+   "frame": "dining.nordic.json (D1N)",
+   "slot": "bench-pad",
+   "layer": "assets/renders/dining/nordic/dn-2026-12-09/layers/bench-pad/bench-pad-aliexpress-linen-look-box-cushion-130x35x5-fix3.png",
+   "rank": 6,
+   "class": "not a defect",
+   "what": "at x1 and x2 the box cushion's edges, seams and corners are clean on the bench, and it sits naturally. The fringe-dark flag is the cushion's own shaded side face",
+   "for_information": "next to it, in the dining-rug slot (not the pad): the near chair's front leg steps in tone where the rug's top edge meets it, at about x 905-930, y 1140. Faint at x2"
+  },
+  {
+   "frame": "dining.nordic.json (D1N)",
+   "slot": "table-runner, default row (fix3-fb94)",
+   "layer": "assets/renders/dining/nordic/dn-2026-12-09/layers/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-fix3-fb94.png",
+   "rank": 9,
+   "class": "not a defect",
+   "what": "clean at x2: soft contact shadows under the holders, and clean edges"
+  },
+  {
+   "frame": "dining.nordic.json (D1N)",
+   "slot": "table-runner option linen (row options.linen, the wheel's default_option)",
+   "layer": "assets/renders/dining/nordic/dn-2026-12-09/layers/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140--linen-fix2.png",
+   "rank": 13,
+   "class": "code fix (medium: the customer sees it when the wheel lands on linen)",
+   "what": "a dark smeared halo round both candle holders' bases, plus light patches beside them on the runner, visible at x1 and clear at x2. The page's first view uses the default row (fix3-fb94, clean), but the wheel's 'linen' option loads this older fix2 file. It never got the FB94 edge pass, while the light-grey and white options did",
+   "fix": "$0: make the linen option the default row's file (the same SKU and colour; render-agent confirms the colour match with a dE check) in a new manifest file, or run the FB94 edge pass on this file. Then QA eye once. Owners: render-agent; frontend-dev for the manifest/config switch, through the art director"
+  },
+  {
+   "frame": "dining.nordic.json (D1N)",
+   "slot": "table-runner options light-grey and white (fix2-fb94)",
+   "layer": [
+    "assets/renders/dining/nordic/dn-2026-12-09/layers/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140--light-grey-fix2-fb94.png",
+    "assets/renders/dining/nordic/dn-2026-12-09/layers/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140--white-fix2-fb94.png"
+   ],
+   "rank": [
+    7,
+    8
+   ],
+   "class": "code fix (low)",
+   "what": "a pale, translucent, crisp-edged footprint under the holder legs (the same pattern as the warm-modern D1 runner). Clear at x3, at the edge of visibility at x2, not seen at x1",
+   "fix": "backlog-low, or done in the same $0 pass as the linen option and the wm D1 runner footprints"
+  },
+  {
+   "frame": "dining-d2.nordic.json (D2N)",
+   "slot": "kitchen-runner",
+   "layer": "assets/renders/dining/nordic/dn-2026-12-09/layers/kitchen-runner/rug-placeholder-dn-fog-grey-kitchen-runner-fix2.png",
+   "rank": 10,
+   "class": "not a defect",
+   "what": "clean at x1 and x2: straight edges, a soft end shadow, and a clean meeting with the bench. The flags are the weave and the bbox rows"
+  }
+ ],
+ "publish_list": [
+  "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+  "assets/renders/work/warm-modern/stage1-2026-11-20/layers/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15.png",
+  "assets/renders/work/warm-modern/stage1-2026-11-20/shadows/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15-fix1.png",
+  "assets/renders/work/warm-modern/stage1-2026-11-20/fb82/layers/W0/planter/planter-cj-cement-ribbed-belly-grey.png",
+  "assets/renders/work/warm-modern/stage1-2026-11-20/fb82/shadows/W0/planter/planter-cj-cement-ribbed-belly-grey.png",
+  "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix2.png",
+  "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix2.png",
+  "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/planter/planter-mashtelaadhabait-wide-lip-42-fix1.png",
+  "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/planter/planter-mashtelaadhabait-wide-lip-42-fix1.png",
+  "assets/renders/dining/warm-modern/stage1-2026-11-20/layers/D1/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-caramel-fb77.png"
+ ],
+ "keep_original": [
+  "assets/renders/dining/warm-modern/stage1-2026-11-20/layers/D1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
+ ],
+ "publish_notes": "publishing is render-agent's job (publish_m45.py: -m45 copies, byte-identical to the scratch sha256 in fixes.json), followed by the pins (--write-pin) and the tour build. dining.warm-modern gets the runner alone: re-run RND2 there with only the runner replaced, which is expected to be 0 because the regions are independent",
+ "retakes": [
+  {
+   "what": "wm D1 runner footprints, only if the $0 code pass reads flat",
+   "usd": 0.13,
+   "owner": "master-designer decision, render-agent"
+  }
+ ],
+ "next": [
+  {
+   "who": "render-agent",
+   "what": "wm D1 curtains: redo the fill clipped to the plate's table-edge and seat contours",
+   "usd": 0
+  },
+  {
+   "who": "render-agent",
+   "what": "wm D1 runner footprints under the holders (follow-up)",
+   "usd": 0
+  },
+  {
+   "who": "render-agent + frontend-dev",
+   "what": "dining.nordic runner linen option: switch to the fix3-fb94 file, or run the FB94 pass",
+   "usd": 0
+  }
+ ],
+ "backlog_low": [
+  "nordic MB0 curtains: the light hem tab at the strip's foot (x 380-395, y 455-470)",
+  "dining.nordic runner light-grey and white options: pale footprints under the holders (x3, edge of x2)",
+  "dining.nordic dining-rug: the chair leg's tone step at the rug edge (about x 905-930, y 1140)"
+ ]
+}
