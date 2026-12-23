@@ -73,17 +73,20 @@ type Scene = {
   widths: { lo: number };
   base: { src: string; widths: number[] }[];
   slots: Record<string, { product: { src: string[] } | null; shadow: { src: string[] } | null; light: { src: string[] } | null }>;
-  depth: { src: string };
-  hall: { src: string; widths: number[] };
 };
 const scene = JSON.parse(readFileSync(sitePath('.generated/scene.living-room.nordic.json'), 'utf8')) as Scene;
 const lo = scene.widths.lo;
 const files = new Set<string>();
-for (const b of scene.base) for (const w of b.widths.filter((x) => x <= lo)) files.add(`${b.src}.${w}.webp`);
-for (const w of scene.hall.widths.filter((x) => x <= lo)) files.add(`${scene.hall.src}.${w}.webp`);
-files.add(`${scene.depth.src}.webp`);
-// MOCK24 (FB67): the old Nordic room's prints ship too (MOCK23's PR1 removal is undone: prints are public)
-for (const s of Object.values(scene.slots)) for (const set of [s.product, s.shadow, s.light]) for (const src of set?.src ?? []) files.add(`${src}.${lo}.webp`);
+// MOCK45: the old Nordic room is not shown in an Artifact (web/src/App.tsx TOUR_ONLY): its engine's depth map, the site's
+// home picture (the hall) and its layers' files are never asked for. What is left of it: its products' small pictures and
+// the order's "your room", from one sheet of all its layers (tools/make-layer-sheets.ts; its prints too: FB67) and one
+// width of its base. 52 files became 2
+for (const b of scene.base) files.add(`${b.src}.${lo}.webp`);
+const layerSheet = JSON.parse(readFileSync(sitePath('.generated/layer-sheet.json'), 'utf8')) as { src: string; at: Record<string, unknown> };
+files.add(`${layerSheet.src}.webp`);
+for (const s of Object.values(scene.slots))
+  for (const set of [s.product, s.shadow, s.light])
+    for (const src of set?.src ?? []) if (!layerSheet.at[src]) throw new Error(`no place on the layers' sheet: ${src}`);
 // MOCK1: the walk to the hall (T-E0) is not shipped (web/src/catalog.ts: the Artifact's scene has no transitions); its
 // files' place goes to the tour: the warm-modern base and every layer, shadow and wheel picture of the mock-up
 type Tour = {

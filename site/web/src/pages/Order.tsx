@@ -8,7 +8,8 @@ import { ORDER_DELAY_HE, ORDER_STEPS_HE, orderStep } from '@hd/shared/constants'
 import { splitLineName } from '@hd/shared/lines';
 import { api, ApiError } from '../api';
 import { orderToken } from '../state/cart';
-import { Picture, Price, ProductThumb } from '../components/Media';
+import { LayerPic, Picture, Price, ProductThumb } from '../components/Media';
+import { layerOnSheet } from '../layer-sheet';
 import { optionImage as optionPhoto, product as catalogProduct, supplierImage } from '../catalog';
 import { mediaUrl } from '../media';
 import { HOUSES, NORDIC, loadHouse, nordic, type House } from '../house';
@@ -191,16 +192,11 @@ function RoomFigure({ house, picks, listed }: { house: House; picks: Pick[]; lis
   const at = (set: SceneLayerSet, pos: number, cls: string) => {
     const [x0, x1, y0, y1] = set.rect;
     const src = set.src[pos - 1];
-    return src ? (
-      <img
-        class={`your-room-layer ${cls}`}
-        src={mediaUrl(src, sc.widths.lo, 'webp')}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        style={{ left: `${x0 * 100}%`, top: `${y0 * 100}%`, width: `${(x1 - x0) * 100}%`, height: `${(y1 - y0) * 100}%` }}
-      />
-    ) : null;
+    const style = { left: `${x0 * 100}%`, top: `${y0 * 100}%`, width: `${(x1 - x0) * 100}%`, height: `${(y1 - y0) * 100}%` };
+    // MOCK45: an Artifact has the Nordic room's layers on one sheet
+    const cut = src ? layerOnSheet(src) : null;
+    if (cut) return <LayerPic pic={cut} class={`your-room-layer ${cls}`} fill style={style} />;
+    return src ? <img class={`your-room-layer ${cls}`} src={mediaUrl(src, sc.widths.lo, 'webp')} alt="" loading="lazy" decoding="async" style={style} /> : null;
   };
   const cap = `your-room-cap-${house.style}`;
   return (

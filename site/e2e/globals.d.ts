@@ -84,7 +84,7 @@ type TourEngineT = {
   /** MOCK13: the picture is closer than the rest */
   zoomed: boolean;
   dprCap: number;
-  d: { ev: number; vig: number; vigBox: TourBox; door: TourBox; doorR: number; doorAmt: number };
+  d: { ev: number; vig: number; outline: number; vigBox: TourBox; door: TourBox; doorR: number; doorAmt: number };
   gl: { width: number; height: number; vram: number; bytes: number; readScreen(): { w: number; h: number; data: Uint8Array } };
   read(r: TourBox): Uint8Array;
   render(): number;

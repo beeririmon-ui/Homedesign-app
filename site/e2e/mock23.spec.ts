@@ -102,12 +102,20 @@ test.describe('MOCK23: the share bug hunt (SB1–SB3) and the phone’s back', (
     await page.context().close();
   });
 
-  test('SB2 (PR1), FB67: a print’s room layer ships in an Artifact; a print’s page says "ללא מסגרת", never framed, never an empty picture', async ({ browser }) => {
+  test('SB2 (PR1), FB67: a print’s room layer ships in an Artifact; a print’s page says "ללא מסגרת", never framed, never an empty picture', async ({
+    browser,
+  }) => {
     // MOCK24 (FB67): prints are public — the old Nordic room's print layers ship and are named (MOCK23's removal undone)
+    // MOCK45: with every layer of that room on one sheet, each print at a place of its own there, which the page names
+    const sheet = read<{ src: string; at: Record<string, number[]> }>('.generated/layer-sheet.json');
+    const prints = Object.keys(sheet.at).filter((k) => /\/slots\/(framed-art|framed-prints|gallery-art)(-\d+)?\//.test(k));
+    expect(prints.length).toBeGreaterThan(0);
     for (const dist of ['dist-share', 'dist-artifact']) {
       const root = join(SITE, dist);
-      const prints = walk(join(root, 'media')).filter((f) => /\/rooms\/[^/]+\/[^/]+\/[^/]+\/slots\/(framed-art|framed-prints|gallery-art)(-\d+)?\//.test(f));
-      expect(prints.length, dist).toBeGreaterThan(0);
+      const layers = walk(join(root, 'media')).filter((f) => f.endsWith(`/media/${sheet.src}.webp`));
+      expect(layers.length, dist).toBe(1);
+      const html = readFileSync(join(root, 'index.html'), 'utf8');
+      for (const p of prints) expect(html.includes(p), `${dist} names ${p}`).toBe(true);
     }
     // a print's page in the share build, as the bedroom's mark leads to it
     const print = read<Full>('.generated/catalog.full.json').products.find((p) => PRINT.test(p.slot) && /ממוסגרת/.test(p.name_he));

@@ -8,6 +8,7 @@ import type { Box, Cam, Viewport } from '../engine/types';
 import { cropBlob, Loader, release } from '../engine/loader';
 import { camForBox, clampCam, lerpCam } from '../engine/camera';
 import { mediaUrl, supportsAvif } from '../media';
+import { LOOK, focusBlurs } from './focus';
 import { timeScale } from '../motion';
 import type { TourGrade } from './grade';
 import { FX, MASK_PER_M, TourGL, layer, restDisplay, type Display, type LayerDraw, type Px } from './gl';
@@ -108,7 +109,7 @@ export type TourOptions = {
   width?: number;
 };
 
-/** MOCK33 (FB96): how soft the room round a close-up's product is (a mip level of the composition: about 3 px) */
+/** how soft the old close-up (?focus=mask) drew the room round its product: a mip level of the composition */
 export const FOCUS_LOD = 1.6;
 export class TourEngine {
   readonly loader = new Loader(6);
@@ -566,7 +567,7 @@ export class TourEngine {
     // MOCK6: a wheel of many options is never loaded ahead (data.ts behind): a patch loads when its option is chosen
     for (const [id, pos] of behind(tour.slots, this.selection)) this.later(() => void this.option(id, pos, 2).catch(() => undefined));
     // MOCK7: a living room without the style change (M0-W: the Nordic house is the old M0's camera) loads no Nordic layers
-    if (tour.room === 'living-room' && tour.styles !== false) this.later(() => void this.otherHouse().catch(() => undefined));
+    if (!__ARTIFACT__ && tour.room === 'living-room' && tour.styles !== false) this.later(() => void this.otherHouse().catch(() => undefined));
     // MOCK31 (FB86): a desktop fetches the frame's zoom plate once the room rests; a phone waits for its first touch
     // (TourPage), so its first load stays what it was (FB84, check-budget)
     if (!phoneScreen()) this.later(() => void this.loadPlate(3));
@@ -815,8 +816,8 @@ export class TourEngine {
       this.front,
       this.list(),
       this.all ? null : [...this.dirty].flatMap((id) => this.rects(id)),
-      // MOCK33 (FB96): the close-up's focus reads the composition's mip levels (the room's blur round the product)
-      this.gl.needMips(this.frameDevicePx()) || this.d.focus[0] > 0,
+      // a close-up that blurs reads the composition's mip levels (FB131: the comparison's looks only, not the default)
+      this.gl.needMips(this.frameDevicePx()) || (this.d.focus[0] > 0 && focusBlurs(LOOK.focus)),
       this.gradeNow(),
     );
     this.all = false;
@@ -838,11 +839,11 @@ export class TourEngine {
     return px;
   }
   /**
-   * MOCK33 (FB96): the close-up's focus (gl.ts `focus`): the room round the products soft by `amt` (0–1), the products
-   * sharp. Turning it on composes the whole frame once with its mip levels (a phone's portrait skips them at rest).
+   * The close-up's look (tour/focus.ts) by `amt` (0–1). FB131: the default is light alone, so nothing is composed again
+   * for it; a look that blurs composes the whole frame once with its mip levels (a phone's portrait skips them at rest).
    */
   setFocus(amt: number, lod = FOCUS_LOD): void {
-    if (amt > 0 && !(this.d.focus[0] > 0)) this.all = true;
+    if (amt > 0 && !(this.d.focus[0] > 0) && focusBlurs(LOOK.focus)) this.all = true;
     this.d.focus = [Math.max(0, Math.min(1, amt)), lod];
   }
   /** the resolution of the display pass while moving: 1, or less on a device that cannot keep up */

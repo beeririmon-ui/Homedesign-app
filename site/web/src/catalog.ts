@@ -71,7 +71,8 @@ export const scene: Scene = __ARTIFACT__
       ...fullScene,
       formats: ['webp'],
       widths: { lo: fullScene.widths.lo, hi: fullScene.widths.lo },
-      base: fullScene.base.map((b) => ({ ...b, widths: b.widths.filter((w) => w <= fullScene.widths.lo) })),
+      // MOCK45: one width of the room's base (the order's "your room", the preview's only picture of it)
+      base: fullScene.base.map((b) => ({ ...b, widths: [fullScene.widths.lo] })),
       hall: { ...fullScene.hall, widths: fullScene.hall.widths.filter((w) => w <= fullScene.widths.lo) },
       // MOCK1: the preview's files go to the tour's layers; the Nordic walk to the hall (T-E0, 61 frames) is not shipped
       // there, and the way to the hall is a plain navigation (components/Transition.tsx `go`)

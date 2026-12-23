@@ -68,7 +68,7 @@ import {
 } from './data';
 import { SHARP_MIN, areaAt, sharpCap, viewOfArea, zoomAreas, type ZoomArea } from './zoom-areas';
 import { blocked, copies, onBlocked, play as playVideo, release, setClip, track, whole as wholeFile, wholeWithin } from './media';
-import { LITE_AMP, LITE_T, liteFor } from './arrive-lite';
+import { LITE_AMP, LITE_T, labelHalf, labelX, liteFor } from './arrive-lite';
 import { FRONT_PORTRAIT_MQ, frontPortrait, frontSrc, frontSrcset, pushFront, resetFront } from './front';
 import { arrival, camAt, doorUrl, frameAt, hcUrl, labelOpacity, labelPose, layoutLabels, stillUrl, walkFor, walkUrl } from './arrival';
 import { GESTURE, Gesture, WALK, WalkPlay } from './walk';
@@ -2594,9 +2594,10 @@ export function TourPage() {
     const seen = (r: string) => window.__hdTourState?.lite?.frames.push(r);
     const labelsOf = (i: number) => {
       const st = lt.steps[i]!;
-      return st.labels.map((l) => {
+      return st.labels.flatMap((l) => {
         const p = frameToScreen(l.u, l.v, e.cam, e.vp, tour.aspect);
-        return { x: p.x, y: p.y, name: l.name_he };
+        const x = labelX(p.x, e.vp.w, labelHalf(l.name_he));
+        return x === null ? [] : [{ x, y: p.y, name: l.name_he }];
       });
     };
     try {
@@ -3029,11 +3030,11 @@ export function TourPage() {
       // MOCK31 (FB86): the close-up draws from the frame's sharp plate too, where the product is at its default
       void e.loadPlate(0);
       await e.moveCam('zoom-in', to, 1000, (ease, t) => {
-        // FB20: the room dims under the wheel while it is open (and darker away from the product)
+        // FB20: the room dims under the wheel while it is open; FB131: only well away from the product (tour/focus.ts)
         e.d.ev = DIM.ev * ease;
         e.d.vig = DIM.vig * ease;
         e.d.vigBox = s.rect;
-        // MOCK33 (FB96): the room round the product goes soft, the product itself stays sharp and lit
+        e.d.focD = s.depth_m;
         e.setFocus(ease);
         // FB56: the camera moves in through the room: the near slides past the far (none at the start and at rest)
         e.d.par = [t >= 1 || to.z <= e.rest.z * 1.001 ? 0 : CLOSE_PAR * Math.sin(Math.PI * ease), (b[0] + b[1]) / 2, (b[2] + b[3]) / 2];

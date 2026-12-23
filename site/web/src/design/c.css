@@ -2307,3 +2307,31 @@ html[data-design='c'] .tour[data-gate] .tour-win::after {
     transform-origin: 100% 0;
   }
 }
+
+/* ================= MOCK45 (FB131, 2026-12-23): the words of the close-up over a room that is not dimmed ================= */
+/* The close-up no longer darkens the whole room (tour/focus.ts): its words bring their own shade, wide and even, at the
+   picture's edges, never round a product */
+@media (min-aspect-ratio: 11/10) and (min-height: 501px) {
+  html[data-design='c'] .tour .picker .picker-info {
+    background: rgba(20, 18, 16, 0.66);
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  html[data-design='c'] .tour[data-frame='whole'] .picker[data-in] {
+    background:
+      linear-gradient(to bottom, rgba(10, 9, 8, 0.6) 60px, rgba(10, 9, 8, 0.5) 124px, rgba(10, 9, 8, 0.2) 190px, rgba(10, 9, 8, 0) 270px),
+      linear-gradient(to top, rgba(18, 17, 15, 0.7), rgba(18, 17, 15, 0.16) 42%, rgba(18, 17, 15, 0) 66%);
+  }
+  /* a set's list of its pieces reaches up over the picture's foot */
+  html[data-design='c'] .tour[data-frame='whole'] .picker[data-in]:has(.tour-info ul) {
+    background:
+      linear-gradient(to bottom, rgba(10, 9, 8, 0.6) 60px, rgba(10, 9, 8, 0.5) 124px, rgba(10, 9, 8, 0.2) 190px, rgba(10, 9, 8, 0) 270px),
+      linear-gradient(to top, rgba(18, 17, 15, 0.82) 32%, rgba(18, 17, 15, 0.6) 36%, rgba(18, 17, 15, 0.2) 46%, rgba(18, 17, 15, 0) 58%);
+  }
+}
+@media (min-aspect-ratio: 11/10) and (max-height: 500px) {
+  html[data-design='c'] .tour[data-frame='whole'] .picker:has(.tour-info ul)::before {
+    grid-area: 1 / 2 / 4 / 3;
+    background: linear-gradient(to top, rgba(14, 13, 12, 0.84) 0, rgba(14, 13, 12, 0.74) 34%, rgba(14, 13, 12, 0.3) 50%, rgba(14, 13, 12, 0) 72%);
+  }
+}

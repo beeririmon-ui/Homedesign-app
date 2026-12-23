@@ -4,6 +4,7 @@ import type { PublicProduct } from '@hd/shared';
 import { mediaUrl } from '../media';
 import { scene, slotOf, supplierImage, optionImage as optionPhoto, product as productById, isTourProduct } from '../catalog';
 import inRoomJson from '@generated/shop-in-room.json';
+import { layerOnSheet, type OnSheet } from '../layer-sheet';
 import { optionLabelHe, optionsOf } from '../variants';
 import type { GalleryImage } from './ProductGallery';
 import studioByProduct from '@generated/studio-by-product.json';
@@ -91,7 +92,15 @@ export function Picture(p: PictureProps) {
 export function optionImage(slotId: string, position: number): string | null {
   const s = scene.slots[slotId]?.product;
   const src = s?.src[position - 1] ?? null;
-  return src ? mediaUrl(src, scene.widths.lo, 'webp') : null; // layers are WebP only (lossless alpha)
+  // MOCK45: an Artifact has the layers on one sheet (layerPic), not as files
+  return src && !__ARTIFACT__ ? mediaUrl(src, scene.widths.lo, 'webp') : null; // layers are WebP only (lossless alpha)
+}
+/** MOCK45: the same picture in an Artifact build: its place on the layers' sheet (null in the site's own build) */
+export function layerPic(id: string): OnSheet | null {
+  const p = productById(id);
+  const where = p && !isTourProduct(id) ? slotOf(p) : undefined;
+  const src = where && scene.slots[where.slot.id]?.product?.src[where.option.position - 1];
+  return src ? layerOnSheet(src) : null;
 }
 
 export function productImage(id: string): string | null {
@@ -182,6 +191,19 @@ export function Price({ agorot, provisional, class: cls }: { agorot: number; pro
   );
 }
 
+/** MOCK45: one layer of the sheet, whole in its box (`fill`: stretched to it, as a layer over its room), clipped to its
+ *  own place: a neighbour on the sheet is never seen */
+export function LayerPic({ pic, class: cls, fill, style }: { pic: OnSheet; class?: string; fill?: boolean; style?: Record<string, string> }) {
+  const [x, y, w, h] = pic.at;
+  const box = `${x} ${y} ${w} ${h}`;
+  return (
+    <svg class={cls} style={style} viewBox={box} preserveAspectRatio={fill ? 'none' : 'xMidYMid meet'} aria-hidden="true" focusable="false">
+      <svg x={x} y={y} width={w} height={h} viewBox={box}>
+        <image href={mediaUrl(pic.src, undefined, 'webp')} width={pic.sheet[0]} height={pic.sheet[1]} />
+      </svg>
+    </svg>
+  );
+}
 /** a place on a sheet as a CSS background (the studio sheets, the room's plate): the sheet scaled to the box */
 export function sheetStyle(src: string, at: number[], sheet: number[]): Record<string, string> {
   const [x, y, w, h] = at as [number, number, number, number];
@@ -198,6 +220,8 @@ export function ProductThumb({ id, class: cls = 'line-thumb' }: { id: string; cl
   const st = __ARTIFACT__ ? STUDIO[id] : undefined;
   const pic = st ? { src: mediaUrl(st.src, undefined, 'webp'), at: st.sprite, sheet: st.sheet } : roomCrop(id);
   if (pic) return <span class={`${cls} sheet`} aria-hidden="true" style={sheetStyle(pic.src, pic.at, pic.sheet)} />;
+  const cut = layerPic(id);
+  if (cut) return <LayerPic pic={cut} class={cls} />;
   const img = productImage(id);
   return img ? <img class={cls} src={img} alt="" width={64} height={64} loading="lazy" /> : <span class={cls} aria-hidden="true" />;
 }

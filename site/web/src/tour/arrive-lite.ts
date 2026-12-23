@@ -80,6 +80,16 @@ export function liteFor(style: string): { steps: LiteStep[]; living: RoomId } | 
   const living = framesIn(style, 'living-room')[0] ?? null;
   return steps.length && living ? { steps, living } : null;
 }
+/**
+ * MOCK43-L1: a name's place in the window: a doorway near the window's edge keeps its name whole beside it (`half`: half
+ * the pill), and a doorway outside a phone's cut of the frame has none (null)
+ */
+export function labelX(x: number, w: number, half: number): number | null {
+  if (x < 0 || x > w) return null;
+  return w < 2 * half + 16 ? w / 2 : Math.min(w - half - 8, Math.max(half + 8, x));
+}
+/** half a name's pill (13 px type, its padding): wide enough for the longest of them */
+export const labelHalf = (name: string): number => 14 + name.length * 4.2;
 export const LITE_STYLES = Object.keys(RAW);
 /** the whole walk's length (ms, at a time scale of 1): what the tests budget */
 export const liteMs = (n: number): number => LITE_T.card + n * (LITE_T.rest + LITE_T.push) + LITE_T.last;

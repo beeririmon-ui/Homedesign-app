@@ -1,7 +1,7 @@
 import { shopPath } from '@hd/shared/product-url';
 import { useEffect } from 'preact/hooks';
 import { catalog, livingRoom, scene } from '../catalog';
-import { Picture, Price, productImage } from '../components/Media';
+import { LayerPic, Picture, Price, layerPic, productImage } from '../components/Media';
 import { shippingFor } from './shipping';
 import { cart, cartBusy, cartError, cartStatus, loadCart, setQty } from '../state/cart';
 import { CartLoading, CartUnavailable } from '../components/CartState';
@@ -55,7 +55,9 @@ export function CartPage() {
           <ul class="cart-lines" aria-label="פריטים בסל">
             {lines.map((l) => (
               <li key={`${l.variant_id}:${l.pack}`} class="cart-line">
-                {productImage(l.product_id) ? (
+                {layerPic(l.product_id) ? (
+                  <LayerPic pic={layerPic(l.product_id)!} class="line-thumb" />
+                ) : productImage(l.product_id) ? (
                   <img class="line-thumb" src={productImage(l.product_id)!} alt="" width={64} height={80} loading="lazy" />
                 ) : (
                   <span class="line-thumb" aria-hidden="true" />

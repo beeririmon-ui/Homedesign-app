@@ -2,9 +2,8 @@
  * MOCK44 (2026-12-20, FB-R1, the owner: "קודם כל בואי נטמיע את כל המוצרים שכבר נעשו בחדרים הריקים שיש בסיור ... כולל כל
  * העניין הזה של הסילואטים הלא ברורים שיש על כל מוצר במיקום שלו. יש מסביב כמו הילה כזאת, היא לא יפה").
  *
- *  1. the marker: the line on a product in its place is a hairline on the silhouette (the coverage's iso-line, one
- *     device pixel by the screen's derivative), never the mask's widened edge lit warm (the halo); the marks' dots and
- *     the hover outline carry no blurred or spread ring;
+ *  1. the marker: never the mask's widened edge lit warm (the halo; MOCK45: no line on the product at all); the marks'
+ *     dots and the hover outline carry no blurred or spread ring;
  *  2. every frame that got its products (tools/tour/<frame>.<style>.json with a `pool`) is a full product room: its
  *     layers on its pool's pages, a mark (hotspot) on every product, its wheels, its count line, its base on the empty
  *     rooms' sheet, and its room keeps its empty frames beside it;
@@ -21,33 +20,22 @@ const read = <T>(rel: string): T => JSON.parse(readFileSync(url(rel), 'utf8')) a
 type Data = typeof import('../src/tour/data');
 type RoomId = import('../src/tour/data').RoomId;
 let D: Data;
-let G: typeof import('../src/tour/gl');
+let F: typeof import('../src/tour/focus');
 beforeAll(async () => {
   Object.assign(globalThis, { __ARTIFACT__: false, __MEDIA_BASE__: '/media/', __HD_PUBLIC__: false });
   D = await import('../src/tour/data');
-  G = await import('../src/tour/gl');
+  F = await import('../src/tour/focus');
 });
 
 describe('MOCK44 (FB-R1): a clean marker, no halo round a product', () => {
-  it('the default marker is the hairline, and the share build has no other', () => {
-    expect(G.MARKER_MODE).toBe('hairline');
-    const src = readFileSync(url('../src/tour/gl.ts'), 'utf8');
-    expect(src).toMatch(/__SHARE__\) return 'hairline'/);
-  });
-  it('the hairline is the silhouette’s iso-line, a device pixel wide: no blur, no glow, no spread', () => {
-    const h = G.MARKER_GLSL('hairline');
-    // its width is the screen's own derivative of the coverage (one pixel at any zoom) ...
+  it('MOCK45 (FB131) replaced the hairline: the default puts nothing on the product (web/test/mock45-closeup.test.ts)', () => {
+    expect(F.LOOK.marker).toBe('none');
+    // the hairline stays for the comparison: the mask's iso-line, a device pixel wide, with no spread and no warm light
+    const h = F.MARKER_GLSL('hairline');
     expect(h).toMatch(/fwidth\(m\.r\)/);
     expect(h).toMatch(/abs\(m\.r - 0\.5\)/);
-    // ... and it reads nothing that spreads: not the mask's edge channel (widened over its neighbours), no mip level,
-    // no neighbour taps, no warm light added
-    expect(h).not.toMatch(/m\.b/);
-    expect(h).not.toMatch(/textureLod|texture\(|texelFetch/);
-    expect(h).not.toMatch(/WARM/);
-    expect(h).not.toMatch(/\+=/);
-    // the off mode draws nothing on the product; the old halo is kept only for the comparison (?marker=halo)
-    expect(G.MARKER_GLSL('none')).toBe('');
-    expect(G.MARKER_GLSL('halo')).toMatch(/m\.b \* 2\.2/);
+    expect(h).not.toMatch(/m\.b|textureLod|texture\(|texelFetch|WARM|\+=/);
+    expect(F.MARKER_GLSL('halo')).toMatch(/m\.b \* 2\.2/);
   });
   it('the marks and the hover outline: a 1 px line, no blurred or spread ring', () => {
     const tour = readFileSync(url('../src/styles/tour.css'), 'utf8');
@@ -130,8 +118,7 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
         }
         // priced, or held by name (the safety rule, "בקרוב"), or one of the two draft cards the shop cannot price yet
         // (DS API colours unfilled: the sourcing agent's), which the tour shows under its slot's name, without a price
-        for (const o of s.options)
-          if (!s.sale && !o.price_agorot) expect(DRAFT, `${id} ${s.id} ${o.position}: ${o.card_id} has no price`).toContain(o.card_id);
+        for (const o of s.options) if (!s.sale && !o.price_agorot) expect(DRAFT, `${id} ${s.id} ${o.position}: ${o.card_id} has no price`).toContain(o.card_id);
       }
       // every option is sold as its own card (the wheel's sets name theirs: `variant_cards`), never the slot's default
       for (const sl of r.slots)

@@ -191,7 +191,7 @@ test.describe('MOCK33: the phone first (FB96, FB97)', () => {
         return { perCss: e.sourceFor(id) / (fw * e.cam.z), rel: e.cam.z / e.rest.z, focus: e.d.focus[0] };
       }, slot);
       expect(s.perCss, `${frame} ${slot}: source px a CSS px (zoom ×${s.rel.toFixed(2)})`).toBeGreaterThanOrEqual(0.99);
-      expect(s.focus, `${frame}: the room round the product is soft`).toBeGreaterThan(0.9);
+      expect(s.focus, `${frame}: the close-up's light is on (MOCK45: tour/focus.ts)`).toBeGreaterThan(0.9);
       await shut(page);
       expect(await page.evaluate(() => window.__hdTour!.d.focus[0])).toBe(0);
     }

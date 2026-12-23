@@ -25,6 +25,7 @@ import { coverSize } from '../engine/camera';
 import { metrics } from './metrics';
 import type { TourCamera } from './data';
 import { GRADE_FS, type TourGrade } from './grade';
+import { LOOK, MARKER_GLSL, MASK_PER_M, focusGlsl, focusLight } from './focus';
 
 export type LayerDraw = {
   key: string;
@@ -66,65 +67,7 @@ export const layer = (key: string, rect: Box, shadow: boolean, code = 0, sub?: [
 });
 /** [x0, y0, x1, y1] in the target's pixels, y down */
 export type Px = [number, number, number, number];
-/** the mask's second channel: a product's depth in metres × this (distinct per product, and a depth the shader reads) */
-export const MASK_PER_M = 40;
-
-/**
- * FB129 (2026-12-19, the owner: "הצל שלו נחתך ביחד עם המוצר"), for review only and never the default: how the close-up
- * holds its product, read once from the address. `mask` (the default, MOCK33): the products sharp, the room round them
- * soft and dim. `dof`: the products AND their own shadows sharp (the shadow layers' darkness in the mask's alpha), the
- * blur and the dim growing with the distance from them over tens of pixels (the mask's mip levels), a lens with no line.
- * `none`: no blur, no dim; a gentle vignette and a breath of light on the product and its shadow. The share build reads
- * no flag (as readCfg in TourPage.tsx).
- */
-export type FocusMode = 'mask' | 'dof' | 'none';
-export const FOCUS_MODE: FocusMode = (() => {
-  try {
-    if (typeof __SHARE__ !== 'undefined' && __SHARE__) return 'mask';
-    const v = new URLSearchParams(location.search).get('focus');
-    return v === 'dof' || v === 'none' ? v : 'mask';
-  } catch {
-    return 'mask';
-  }
-})();
-/** FB129: the mask carries the products' shadows (alpha) and its mip levels (the soft field round them) */
-const SOFT = FOCUS_MODE !== 'mask';
-
-/**
- * MOCK44 (FB-R1, 2026-12-20, the owner: "הסילואטים הלא ברורים שיש על כל מוצר במיקום שלו. יש מסביב כמו הילה כזאת, היא
- * לא יפה"): how a product in its place is marked when the room shows what is for sale (the reveal's scan, the dim
- * reveal, the wheel's swap from the outline). It replaces the warm halo of §6.4 / §7.3.
- * `hairline` (the default): a crisp line about one device pixel wide exactly on the silhouette (the iso-line of the
- * mask's coverage at one half, its width set by the screen's own derivative: no blur, no glow, no spread at any zoom),
- * light on a dark ground and ink on a bright one. `none`: no line on the product at all; its mark (the dot) alone.
- * `halo`: the outline before MOCK44 (the mask's edge channel, widened over its neighbours and lit warm), for the
- * before / after comparison only (?marker=halo). The share build reads no flag.
- */
-export type MarkerMode = 'hairline' | 'none' | 'halo';
-export const MARKER_MODE: MarkerMode = (() => {
-  try {
-    if (typeof __SHARE__ !== 'undefined' && __SHARE__) return 'hairline';
-    const v = new URLSearchParams(location.search).get('marker');
-    return v === 'none' || v === 'halo' ? v : 'hairline';
-  } catch {
-    return 'hairline';
-  }
-})();
-/** MOCK44: the line of the marker pass, GLSL over `m` (the mask with its edge), `c` (the colour) and `s` (its strength) */
-export const MARKER_GLSL = (mode: MarkerMode): string =>
-  mode === 'halo'
-    ? `    // the outline is the mask's own edge, found once when the mask is made (its third channel)
-    c = mix(c, WARM, clamp(m.b * 2.2, 0.0, 1.0) * s);
-`
-    : mode === 'none'
-      ? ''
-      : `    // MOCK44 (FB-R1): the hairline: the silhouette's iso-line (coverage one half), one device pixel wide whatever the
-    // zoom (the coverage's own screen derivative), with no spread outside it; paper on a dark ground, ink on a bright one
-    float hw = max(fwidth(m.r), 1e-4);
-    float hl = 1.0 - smoothstep(0.35, 0.85, abs(m.r - 0.5) / hw);
-    vec3 hc = mix(vec3(0.992, 0.984, 0.965), vec3(0.11, 0.094, 0.078), smoothstep(0.62, 0.8, dot(c, vec3(0.2126, 0.7152, 0.0722))));
-    c = mix(c, hc, hl * clamp(s * 1.05, 0.0, 0.92));
-`;
+export { MASK_PER_M };
 
 export const FX = { none: 0, scan: 1, dim: 2, wave: 3, depth: 4, push: 5 } as const;
 export type Display = {
@@ -174,11 +117,13 @@ export type Display = {
   par: [number, number, number];
   depthP: string | null;
   /**
-   * MOCK33 (FB96, "המוצר תמיד חד... טשטוש עומק רק לסביבה"): the close-up's focus: how much the room round the products
-   * is drawn soft (0: none, 1: all of it), and how soft (a mip level of the composition). The products themselves (the
-   * mask, widened over their contact shadows) are never softened and never dimmed by `ev`: only the room around them.
+   * The close-up: how far into it the display is (0: none, 1: at rest in it), and a mip level the old look reads.
+   * FB131 (MOCK45): what it does is tour/focus.ts: by default no blur, and the light falls off from the product, wide and
+   * smooth (MOCK33's FB96 softened and dimmed everything outside the products' mask, which cut their shadows).
    */
   focus: [number, number];
+  /** FB131: the product's depth (m): the focal distance of the comparison's lenses */
+  focD: number;
 };
 export const restDisplay = (cam: Cam, vp: Viewport, aspect: number): Display => ({
   cam,
@@ -207,6 +152,7 @@ export const restDisplay = (cam: Cam, vp: Viewport, aspect: number): Display => 
   par: [0, 0.5, 0.5],
   depthP: null,
   focus: [0, 0],
+  focD: 3,
 });
 
 const QUAD = new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]);
@@ -237,7 +183,7 @@ uniform float uLod;
 uniform float uGain;
 uniform float uCode;
 uniform vec2 uClip;
-uniform int uMode; // 0 product, 1 shadow (multiply), 2 mask, 3 light (screen)${SOFT ? ", 4 a product's shadow in the mask (FB129)" : ''}
+uniform int uMode; // 0 product, 1 shadow (multiply), 2 mask, 3 light (screen)
 uniform ivec3 uOrg; // exact: 1, the rect's left, the rect's top row from the target's bottom
 uniform ivec4 uSub; // MOCK4: the layer's place in its texture (an atlas page): x, y, w, h in texels
 out vec4 o;
@@ -250,11 +196,15 @@ void main() {
   vec4 t = uOrg.x == 1
     ? texelFetch(uTex, uSub.xy + clamp(ivec2(int(gl_FragCoord.x) - uOrg.y, uOrg.z - int(gl_FragCoord.y)), ivec2(0), uSub.zw - 1), 0)
     : textureLod(uTex, (vec2(uSub.xy) + vTex * vec2(uSub.zw)) / vec2(textureSize(uTex, 0)), uLod);
-  ${SOFT ? 'if (uMode == 4) o = vec4(0.0, 0.0, 0.0, uOpacity * smoothstep(0.012, 0.14, 1.0 - min(t.r, min(t.g, t.b))));\n  else ' : ''}if (uMode == 1) o = vec4(mix(vec3(1.0), t.rgb, uOpacity), 1.0);
+  if (uMode == 1) o = vec4(mix(vec3(1.0), t.rgb, uOpacity), 1.0);
   else if (uMode == 3) o = vec4(t.rgb * uOpacity, 1.0);
   else if (uMode == 2) {
-    if (t.a < 0.5) discard;
-    o = vec4(1.0, uCode, 0.0, 1.0);
+    ${
+      LOOK.marker === 'smooth'
+        ? 'o = vec4(t.a, uCode * t.a, 0.0, t.a);'
+        : `if (t.a < 0.5) discard;
+    o = vec4(1.0, uCode, 0.0, 1.0);`
+    }
   } else o = vec4(min(t.rgb * uGain, vec3(t.a)), t.a) * uOpacity;
 }`;
 
@@ -308,58 +258,12 @@ void main() {
     e += abs(texelFetch(uTex, min(p + ivec2(i, 0), hi), 0).r - texelFetch(uTex, max(p - ivec2(i, 0), ivec2(0)), 0).r);
     e += abs(texelFetch(uTex, min(p + ivec2(0, i), hi), 0).r - texelFetch(uTex, max(p - ivec2(0, i), ivec2(0)), 0).r);
   }
-  o = vec4(m.r, m.g, min(1.0, e * 0.25), ${SOFT ? 'm.a' : '1.0'});
+  o = vec4(m.r, m.g, min(1.0, e * 0.25), 1.0);
 }`;
 const DISPLAY_VS = `#version 300 es
 in vec2 aPos;
 out vec2 vScreen;
 void main() { vScreen = vec2(aPos.x, 1.0 - aPos.y); gl_Position = vec4(aPos * 2.0 - 1.0, 0.0, 1.0); }`;
-/** MOCK33 (FB96): the default focus: the products (the mask, a few texels wider) sharp and lit, the room round them soft */
-const MASK_FOCUS = `  {
-    // MOCK33 (FB96): where the products are (the mask, widened by three of its texels: their contact shadows and edges
-    // stay with them), nothing is softened or dimmed; the room around them takes the focus's blur
-    // a soft mean of the mask over five by five of its texels (1.5 apart), never its hard steps: the product's edge
-    // holds its sharpness, and the change to the soft room runs over a few pixels round it, no cut-out ring
-    vec2 mt = 1.5 / vec2(textureSize(uMask, 0));
-    float pm = 0.0;
-    for (int i = -2; i <= 2; i++)
-      for (int j = -2; j <= 2; j++) pm += texture(uMask, st + vec2(float(i), float(j)) * mt).r;
-    pm /= 25.0;
-    float sharp = smoothstep(0.08, 0.55, pm);
-    // the light is kept on the product itself only (its mask's inside), and only part of the way: a softer step, no
-    // lit ring round it, no cut-out look
-    keep = smoothstep(0.35, 0.8, pm);
-    // the blur reads the composition's mip level, which carries the product's own light a few pixels out: right round
-    // a product the room stays as sharp as the product, so no bright ring of it bleeds into the soft room
-    float near = smoothstep(0.0, 0.2, pm);
-    if (uFocus.x > 0.0) c = mix(c, textureLod(uA, st, uFocus.y).rgb, uFocus.x * (1.0 - near));
-  }
-`;
-const DOF_BLUR = `    float field = max(m0.r, m0.a);
-    vec4 m2 = textureLod(uMask, st, 2.0);
-    vec4 m3 = textureLod(uMask, st, 3.0);
-    vec4 m4 = textureLod(uMask, st, 4.0);
-    vec4 m5 = textureLod(uMask, st, 5.0);
-    field = max(field, 0.94 * smoothstep(0.0, 0.5, max(m2.r, m2.a)));
-    field = max(field, 0.8 * smoothstep(0.0, 0.5, max(m3.r, m3.a)));
-    field = max(field, 0.55 * smoothstep(0.0, 0.5, max(m4.r, m4.a)));
-    field = max(field, 0.28 * smoothstep(0.0, 0.5, max(m5.r, m5.a)));
-    float far = 1.0 - field;
-    if (uFocus.x > 0.0) c = mix(c, textureLod(uA, st, uFocus.y * 1.3 * far).rgb, uFocus.x * smoothstep(0.0, 0.7, far));
-`;
-/**
- * FB129 (`?focus=dof` / `?focus=none`): the products and their shadows (the mask's coverage and its alpha) and a field
- * round them that falls smoothly over tens of pixels (the max of the mask's mip levels 0 and 2 to 5, each a little
- * weaker the wider it is): no step anywhere, so no line along a silhouette. `dof`: the blur grows with the distance
- * from them (a mip level of the composition that rises with it). The light is never held on a product's shape (a lit
- * ring round it reads as a cut-out): the dim is the whole frame's, softer in `dof` (display()), and the vignette round
- * the product's box leads the eye. `none`: no blur, no dim (display() passes no ev and half the vignette), and a breath
- * of light on the product's own pixels.
- */
-const SOFT_FOCUS = `  {
-    vec4 m0 = textureLod(uMask, st, 0.0);
-${FOCUS_MODE === 'dof' ? DOF_BLUR : '    c *= exp2(0.08 * uFocus.x * m0.r);\n'}  }
-`;
 /** the display pass, built per need (`#define`s after the version line): a frame pays only for what it shows */
 const DISPLAY_FS = (defines: string): string => `#version 300 es
 ${defines}precision highp float;
@@ -411,6 +315,7 @@ uniform vec3 uPar;
 #endif
 #ifdef FOCUS
 uniform vec2 uFocus;
+uniform float uFocD;
 #endif
 out vec4 o;
 const vec3 WARM = vec3(1.0, 0.86, 0.66);
@@ -430,6 +335,8 @@ vec3 box(vec2 uv) {
   if (D.y > 0.0001) d = min(d, (uRoomXY.w - uLoc.y) / D.y);
   return vec3(d, uLoc.xy + d * D);
 }
+#ifdef FOCUS
+${focusGlsl(LOOK.focus).fn}#endif
 #ifdef PUSH
 const vec3 STAGE = vec3(0.071, 0.067, 0.059);
 // MOCK7, the designed fallback where a frame has no depth (the walk's last frame): the floor nearer toward the bottom,
@@ -549,7 +456,7 @@ void main() {
 #endif
 #ifdef MASK
   if (uFx == 1 || uFx == 2 || uOutline > 0.0 || uPulse.y > 0.0 || uTint > 0.0) {
-    vec4 m = ${SOFT ? 'textureLod(uMask, st, 0.0)' : 'texture(uMask, st)'};
+    vec4 m = texture(uMask, st);
     // the product's depth (the mask is filtered: the code is weighted by the coverage)
     float dp = m.r > 0.02 ? m.g / m.r * 255.0 / ${MASK_PER_M}.0 : -9.0;
     if (uFx == 2) c *= mix(1.0, mix(0.35, 1.0, m.r), uAmt);
@@ -558,22 +465,23 @@ void main() {
     if (uPulse.y > 0.0) s = max(s, uPulse.y * (1.0 - smoothstep(0.008, 0.016, abs(dp - uPulse.x))));
     // the scan: a product's outline lights as the plane reaches it, and fades behind it
     if (uFx == 1 && dp > 0.0) s = max(s, uAmt * smoothstep(dp - 0.16, dp, uT) * (1.0 - smoothstep(dp + 0.2, dp + 0.75, uT)));
-${MARKER_GLSL(MARKER_MODE)}  }
+${MARKER_GLSL(LOOK.marker)}  }
 #endif
   if (uLine.w > 0.0) {
     float dx = abs(uv.x - uLine.x) * uFrame.x * uCam.z;
     float span = smoothstep(uLine.y - 0.01, uLine.y + 0.01, uv.y) * (1.0 - smoothstep(uLine.z - 0.01, uLine.z + 0.01, uv.y));
     // MOCK44 (FB-R1): the wipe's line is a crisp light line (no glow beside it); the halo's ?marker=halo keeps the old
-    c += ${MARKER_MODE === 'halo' ? 'WARM * (smoothstep(1.6, 0.0, dx) * 0.85 + smoothstep(7.0, 0.0, dx) * 0.16)' : 'vec3(0.992, 0.984, 0.965) * smoothstep(1.25, 0.25, dx) * 0.8'} * span * uLine.w;
+    c += ${LOOK.marker === 'halo' ? 'WARM * (smoothstep(1.6, 0.0, dx) * 0.85 + smoothstep(7.0, 0.0, dx) * 0.16)' : 'vec3(0.992, 0.984, 0.965) * smoothstep(1.25, 0.25, dx) * 0.8'} * span * uLine.w;
   }
   float keep = 0.0;
+  float fall = 1.0;
 #ifdef FOCUS
-${FOCUS_MODE === 'mask' ? MASK_FOCUS : SOFT_FOCUS}#endif
+${focusGlsl(LOOK.focus).body}#endif
   if (uVig > 0.0) {
     vec2 q = max(vec2(uVigBox.x - uv.x, uVigBox.z - uv.y), vec2(uv.x - uVigBox.y, uv.y - uVigBox.w));
     c *= 1.0 - uVig * (1.0 - keep) * smoothstep(0.0, 0.22, length(max(q, 0.0)));
   }
-  if (uEv != 0.0) c *= exp2(uEv * (1.0 - 0.6 * keep));
+  if (uEv != 0.0) c *= exp2(uEv * (1.0 - 0.6 * keep) * fall);
 #ifdef DOOR
   if (uDoorR.y > 0.0) {
     // the door (temporary, in code): a plaster wall with a rounded portal, a walnut line round it, the jamb's shade
@@ -590,6 +498,7 @@ ${FOCUS_MODE === 'mask' ? MASK_FOCUS : SOFT_FOCUS}#endif
 }`;
 
 const DISPLAY_UNIFORMS = [
+  'uFocD',
   'uFocus',
   'uA',
   'uB',
@@ -712,8 +621,9 @@ export class TourGL {
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     this.vao = vao;
     this.targets = [this.target(), this.target()];
-    const mw = Math.round(this.width / 2);
-    const mh = Math.round(this.height / 2);
+    const ms = LOOK.marker === 'smooth' ? 1 : 2;
+    const mw = Math.round(this.width / ms);
+    const mh = Math.round(this.height / ms);
     const tex = this.texture(gl.LINEAR);
     gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, mw, mh);
     const fb = gl.createFramebuffer()!;
@@ -722,9 +632,8 @@ export class TourGL {
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     this.mask = { tex, fb, w: mw, h: mh };
-    // FB129: the soft focus reads the mask's mip levels (the field round the products and their shadows)
-    const etex = this.texture(SOFT ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
-    gl.texStorage2D(gl.TEXTURE_2D, SOFT ? Math.floor(Math.log2(Math.max(mw, mh))) + 1 : 1, gl.RGBA8, mw, mh);
+    const etex = this.texture(gl.LINEAR);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, mw, mh);
     const efb = gl.createFramebuffer()!;
     gl.bindFramebuffer(gl.FRAMEBUFFER, efb);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, etex, 0);
@@ -941,15 +850,12 @@ export class TourGL {
         if (mode === 'compose') this.drawWarp(l, t, w, h);
         continue;
       }
-      // FB129: a product's shadow (the shadow layers before a product's own, up to it) darkens the mask's alpha
-      const own = SOFT && mode === 'mask' && l.shadow && !!layers.slice(i + 1).find((x) => !x.shadow)?.code;
-      if (own) {
-        gl.enable(gl.BLEND);
-        gl.blendEquation(gl.MAX);
-        gl.colorMask(false, false, false, true);
-      } else if (mode === 'mask') {
+      if (mode === 'mask') {
         if (!l.code || l.shadow) continue;
-        gl.disable(gl.BLEND);
+        if (LOOK.marker === 'smooth') {
+          gl.enable(gl.BLEND);
+          gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        } else gl.disable(gl.BLEND);
       } else if (base && i === 0 && !l.shadow && l.opacity === 1) gl.disable(gl.BLEND);
       else {
         gl.enable(gl.BLEND);
@@ -976,14 +882,10 @@ export class TourGL {
       gl.uniform1f(this.loc['l.uGain']!, l.gain);
       gl.uniform1f(this.loc['l.uCode']!, l.code / 255);
       gl.uniform2f(this.loc['l.uClip']!, l.clip[0], l.clip[1]);
-      gl.uniform1i(this.loc['l.uMode']!, own ? 4 : mode === 'mask' ? 2 : l.shadow ? 1 : l.screen ? 3 : 0);
+      gl.uniform1i(this.loc['l.uMode']!, mode === 'mask' ? 2 : l.shadow ? 1 : l.screen ? 3 : 0);
       gl.uniform3i(this.loc['l.uOrg']!, exact ? 1 : 0, x0, h - 1 - y0);
       gl.uniform4i(this.loc['l.uSub']!, sub[0], sub[1], sub[2], sub[3]);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      if (own) {
-        gl.blendEquation(gl.FUNC_ADD);
-        gl.colorMask(true, true, true, true);
-      }
     }
     gl.disable(gl.BLEND);
   }
@@ -1115,10 +1017,6 @@ export class TourGL {
     gl.bindTexture(gl.TEXTURE_2D, m.tex);
     gl.uniform1i(gl.getUniformLocation(this.edgeProg, 'uTex'), 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    if (SOFT) {
-      gl.bindTexture(gl.TEXTURE_2D, this.edge!.tex);
-      gl.generateMipmap(gl.TEXTURE_2D);
-    }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
 
@@ -1226,15 +1124,14 @@ export class TourGL {
     gl.uniform1i(u['uFx']!, s.fx);
     gl.uniform1f(u['uT']!, s.t);
     gl.uniform1f(u['uAmt']!, s.amt);
-    // FB129: `?focus=dof` dims the whole frame, softer (never by a product's shape); `?focus=none` dims nothing and
-    // keeps half the vignette
-    const lifted = FOCUS_MODE === 'none' && s.focus[0] > 0;
-    gl.uniform1f(u['uEv']!, lifted ? 0 : FOCUS_MODE === 'dof' && s.focus[0] > 0 ? s.ev * 0.45 : s.ev);
+    // FB131: a close-up's dim is its own look's share, spread by its shader (`fall`), never by a product's shape
+    const look = s.focus[0] > 0 ? focusLight(LOOK.focus) : { ev: 1, vig: 1 };
+    gl.uniform1f(u['uEv']!, s.ev * look.ev);
     gl.uniform1f(u['uTint']!, s.tint);
     gl.uniform1f(u['uOutline']!, s.outline);
     gl.uniform2f(u['uPulse']!, s.pulse[0], s.pulse[1]);
     gl.uniform4f(u['uLine']!, s.line[0], s.line[1], s.line[2], s.line[3]);
-    gl.uniform1f(u['uVig']!, lifted ? s.vig * 0.5 : s.vig);
+    gl.uniform1f(u['uVig']!, s.vig * look.vig);
     gl.uniform4f(u['uVigBox']!, s.vigBox[0], s.vigBox[1], s.vigBox[2], s.vigBox[3]);
     gl.uniform4f(u['uDoor']!, s.door[0], s.door[1], s.door[2], s.door[3]);
     gl.uniform2f(u['uDoorR']!, s.doorR, s.doorAmt);
@@ -1273,7 +1170,10 @@ export class TourGL {
       gl.uniform1i(u['uDP']!, 6);
       gl.uniform3f(u['uPar']!, s.par[0], s.par[1], s.par[2]);
     }
-    if (flags & 64) gl.uniform2f(u['uFocus']!, s.focus[0], s.focus[1]);
+    if (flags & 64) {
+      gl.uniform2f(u['uFocus']!, s.focus[0], s.focus[1]);
+      gl.uniform1f(u['uFocD']!, s.focD);
+    }
     // MOCK31 (FB86): the zoom plate (unit 7), or none
     const zp = this.plate;
     const zt = zp ? this.textures.get(zp.key) : undefined;
