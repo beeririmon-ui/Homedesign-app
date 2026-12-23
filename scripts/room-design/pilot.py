@@ -576,10 +576,38 @@ def plan_room(R, style):
             i['img'] = img
             img += 1
         b = i['shapes'][0]['box']
+        i['foot_hidden'] = foot_hidden(R, i)
         i['hidden'] = any(max(0, min(b[0] + b[2], k[0] + k[2]) - max(b[0], k[0])) * max(0, min(b[1] + b[3], k[1] + k[3]) - max(b[1], k[1])) > 0.05 * b[2] * b[3] for k in kept)
     if not pl['items'] and not pl['outs']:
         stop.append('nothing leaves and nothing comes in')
     return pl
+
+
+def foot_hidden(R, i):
+    """a kept thing stands in front of a quarter or more of where a thing on the floor has its foot: the text then does not say
+    where the middle of the foot is (r1-prompt 10.1). By the thing's mask, or its box when that is all there is"""
+    foot = i['shapes'][0].get('foot')
+    if not foot or i['mount'] != 'floor':
+        return False
+    f = np.zeros((R.h, R.w), np.uint8)
+    cv2.fillPoly(f, [np.int32([[round(p['x']), round(p['y'])] for p in foot])], 1)
+    f = f > 0
+    return any((R.mask(o) & f).sum() >= 0.25 * max(1, f.sum()) for o in R.objects if o['action'] == 'keep' and o['kind'] not in ('rug', 'curtain'))
+
+
+def scale_of(i, box):
+    """px for one cm of a piece where it stands: by its height, a textile and a lamp that hangs by their width"""
+    s = i['size']
+    if i['mount'] == 'textile':
+        a, b = sorted([s['w'], s.get('d') or s['w']])
+        return box[2] / (b if i['kind'] == 'cushions' else a / 3)
+    return box[2] / s['w'] if i['mount'] == 'hang' or not s.get('h') else box[3] / s['h']
+
+
+def sent_as(R, style, wall_angle):
+    """what the text has to know of the room and of the picture as it is sent, its border included"""
+    px, py = frame_for(R.w, R.h)['pad']
+    return dict(room=R.r['room'], style=style, light=R.r['light'], busy=R.r.get('busy'), L=R.meta['L'], wall_angle=wall_angle, w=R.w + 2 * px, h=R.h + 2 * py, pad=(px, py))
 
 
 def pieces_of(pl):
@@ -587,7 +615,8 @@ def pieces_of(pl):
     for i in pl['items']:
         for k, s in enumerate(i['shapes']):
             out.append(dict(n=f"{i['n']}{'abc'[k]}" if i['units'] > 1 else str(i['n']), item=i['n'], kind=i['kind'], mount=i['mount'], box=s['box'], face=[[p['x'], p['y']] for p in s['face']],
-                            foot=[[p['x'], p['y']] for p in s['foot']] if s['foot'] else None, lamp=i.get('lamp'), hidden=i.get('hidden'), replaces=i['replaces']))
+                            foot=[[p['x'], p['y']] for p in s['foot']] if s['foot'] else None, lamp=i.get('lamp'), hidden=i.get('hidden'), foot_hidden=i.get('foot_hidden'),
+                            px_cm=scale_of(i, s['box']), replaces=i['replaces']))
     return out
 
 
@@ -676,6 +705,8 @@ def jobs_of(room, by=None):
             out += [f'{room}-{s}-one-{p}' for p in PROVIDERS]
             if pl['outs']:
                 out += [f'{room}-{s}-place-{p}' for p in PROVIDERS]
+    # a first try that failed its gate may be tried once more, in other words (second_words)
+    out += [f'{j}-a2' for j in out if parse(j)['mode'] != 'see' and os.path.exists(jdir(j, 'measure.json')) and load(jdir(j, 'measure.json'))['gate'] != 'pass']
     return [j for j in out if not by or by in j]
 
 
@@ -760,7 +791,7 @@ def request(job):
         again = second_words(j['first'], pl)
         if not again:
             out['stop'].append('a second try is only for a first one that failed its gate')
-    p = dict(room=R.r['room'], style=j['style'], light=R.r['light'], busy=R.r.get('busy'), L=R.meta['L'], wall_angle=pl.get('wall_angle'), h=R.h + 2 * py)
+    p = sent_as(R, j['style'], pl.get('wall_angle'))
     ready = [i for i in items if 'name_en' in i]
     try:
         text, rec = P.build(j['mode'], p, ready, outs, again)
@@ -801,13 +832,16 @@ def second_words(first, pl):
     p = jdir(first, 'measure.json')
     if not os.path.exists(p):
         return None
-    rec, out = load(p), []
+    rec, out, size = load(p), [], {}
     if rec['gate'] == 'pass':
         return None
     for r in rec['pieces']:
-        if r['gate'] == 'fail' and r['found']:
-            k = max((r['w_ratio'], r['h_ratio']), key=lambda v: abs(v - 1))
-            out.append(P.AGAIN['size'].format(k=re.sub(r'\D', '', r['n']), ratio=f'{k:.2f}'))
+        if r['found'] and r['size_gate'] == 'fail':
+            # by what it was held to: a textile its width, a tall lamp its height. Two pieces of one item are said once, the worse one
+            by = [r['w_ratio']] if r['kind'] in ('cushions', 'throw') else [r['h_ratio']] if r['by_height'] else [r['w_ratio'], r['h_ratio']]
+            k, n = max(by, key=lambda v: abs(v - 1)), int(re.sub(r'\D', '', r['n']))
+            size[n] = max(size.get(n, 1.0), k, key=lambda v: abs(v - 1))
+    out += [P.AGAIN['size'].format(k=n, ratio=f'{k:.2f}') for n, k in size.items()]
     for r in rec['outs']:
         if r['gate'] == 'fail':
             out.append(P.AGAIN_OUT.format(thing=next(o['name'] for o in pl['outs'] if o['id'] == r['id'])))
@@ -962,6 +996,7 @@ def read_result(job, raw, dest=None, truth=True):
     res, squeeze = M.fit(raw, (R.w, R.h), q['frame']['pad'])
     ps = pieces_of(pl) if q['mode'] != 'clean' else []
     outs = [dict(o, mask=R.mask(o)) for o in pl['outs']] if q['mode'] != 'place' else []
+    stays = [dict(id=o['id'], kind=o['kind'], mask=R.mask(o), exact=o['id'] in R.masks) for o in R.objects if o['action'] == 'keep']
     t = R.truth if truth and q['mode'] != 'place' else None
     if t is None and q['mode'] == 'one' and outs:
         v = clean_sets(plans(q['room'])).get(tuple(o['id'] for o in pl['outs']), ('', None))[0]
@@ -969,7 +1004,7 @@ def read_result(job, raw, dest=None, truth=True):
         clean = cv2.imread(cp) if cp else None
     else:
         clean = photo if q['mode'] == 'place' else None
-    rec, st = M.measure(photo, res, ps, outs, R.r['light'], truth=t, clean=clean, squeeze=squeeze)
+    rec, st = M.measure(photo, res, ps, outs, R.r['light'], truth=t, clean=clean, squeeze=squeeze, stays=stays)
     rec.update(job=job, raw_size=[raw.shape[1], raw.shape[0]])
     os.makedirs(dest, exist_ok=True)
     final = res
@@ -1010,7 +1045,7 @@ def short(rec):
     """a result in the ledger: numbers only"""
     return dict(gate=rec['gate'], fails=rec['fails'], eye=len(rec['eye']), shift_px=rec['align'].get('shift_px'), room_dE=(rec.get('room') or {}).get('dE_median'),
                 room_dE_as_it_came=(rec.get('room') or {}).get('dE_median_as_it_came'), guide_px=rec['magenta']['px'], past_px=(rec.get('reach') or {}).get('past_px'), seam_px=rec.get('straight_seam_px'),
-                sizes={r['n']: [r.get('w_ratio'), r.get('h_ratio')] for r in rec['pieces']}, sure={r['n']: r.get('sure') for r in rec['pieces']}, outs={str(r['id']): r['gate'] for r in rec['outs']},
+                sizes={r['n']: [r.get('w_ratio'), r.get('h_ratio')] for r in rec['pieces']}, beside_cm={r['n']: (r.get('place') or {}).get('cm') for r in rec['pieces']}, sure={r['n']: r.get('sure') for r in rec['pieces']}, outs={str(r['id']): r['gate'] for r in rec['outs']},
                 unasked=[u['what'] for u in rec.get('unasked') or []])
 
 
@@ -1134,7 +1169,7 @@ def look_sheet(rid):
         row = t.split('{for each item}', 1)[1].split('{end}', 1)[0].strip()
         for i in pl['items']:
             if 'name_en' in i:
-                l = P.item_line(row, i, R.h, R.r['room'], s)
+                l = P.item_line(row, i, sent_as(R, s, pl.get('wall_angle')))
                 lines += textwrap.wrap(l, 185)
         lines += [l for x in pl.get('notes') or [] for l in textwrap.wrap('NOTE ' + x, 185)]
         lines += [f"OUT {o['id']}: {o['name']}" for o in pl['outs']] + [f'STOP: {x}' for x in pl['stop']]

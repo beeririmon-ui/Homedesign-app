@@ -34,6 +34,13 @@ EXTRA = {
     'vase': 'Empty: no branch, no flower',
     'candles': 'With one plain cream candle, not lit',
 }
+# the document's 10.1: where and how wide, in shares of image 1 as it is sent (one decimal always). After the placement
+NUMBERS = {
+    'cushion': 'Corner to corner it is {w}% of the width of image 1.',
+    'cushions': 'Corner to corner the left one is {w1}% of the width of image 1 and the right one {w2}%.',
+    'floor': 'The middle of its foot is {x}% from the left edge of image 1, and its top is {y}% from the top edge.',
+    'floor, foot hidden': 'Its top is {y}% from the top edge of image 1.',
+}
 LIGHT = {
     'side': 'The daylight comes from the {left}: each product is lighter on its {left} side and its shadow falls to the {right}, as soft as the shadows already in the photograph.',
     'back': 'The window is behind the products: their side toward the camera is in soft shade, and their shadows fall toward the camera.',
@@ -123,8 +130,38 @@ def size_words(i):
 WORDS = {2: 'two', 3: 'three', 4: 'four'}
 
 
-def item_line(t, i, H, room, style):
-    """one product in the document's words. i: a plan item with its card's words (name, material, colour, hex, kelvin, img)"""
+def middle(quad):
+    """the middle of a square on the floor as the camera sees it: where its diagonals cross"""
+    (x1, y1), (x2, y2), (x3, y3), (x4, y4) = quad
+    d = (x1 - x3) * (y2 - y4) - (y1 - y3) * (x2 - x4)
+    if abs(d) < 1e-6:
+        return sum(q[0] for q in quad) / 4, sum(q[1] for q in quad) / 4
+    a, b = x1 * y3 - y1 * x3, x2 * y4 - y2 * x4
+    return (a * (x2 - x4) - (x1 - x3) * b) / d, (a * (y2 - y4) - (y1 - y3) * b) / d
+
+
+def numbers(i, p):
+    """10.1: how wide a cushion is, each one by itself; where a thing on the floor has its foot and its top. Of the picture that
+    is sent, its border included. A foot that is hidden, or not whole in the picture, has no x"""
+    px, py = p.get('pad') or (0, 0)
+    W, H = p['w'], p['h']
+    say = lambda v, of: f'{100 * v / of:.1f}'
+    boxes = sorted((s['box'] for s in i['shapes']), key=lambda b: b[0] + b[2] / 2)
+    if i['kind'] == 'cushions' and len(boxes) <= 2:
+        w = [say(b[2], W) for b in boxes]
+        return NUMBERS['cushion'].replace('{w}', w[0]) if len(w) == 1 else NUMBERS['cushions'].replace('{w1}', w[0]).replace('{w2}', w[1])
+    if i['mount'] != 'floor' or len(boxes) != 1 or boxes[0][1] < 0:
+        return ''
+    foot = i['shapes'][0].get('foot')
+    x = middle([(q['x'], q['y']) for q in foot])[0] if foot and not i.get('foot_hidden') else None
+    ok = x is not None and 0 <= x <= W - 2 * px
+    return NUMBERS['floor' if ok else 'floor, foot hidden'].replace('{x}', say(x + px, W) if ok else '').replace('{y}', say(boxes[0][1] + py, H))
+
+
+def item_line(t, i, p):
+    """one product in the document's words. i: a plan item with its card's words (name, material, colour, hex, kelvin, img);
+    p: {room, style, w, h, pad}, the picture as it is sent"""
+    room, style, H = p['room'], p['style'], p['h']
     k, u, art = i['n'], i['units'], i['kind'] == 'art'
     place = PLACE.get(i['kind'] if i['mount'] == 'textile' else i['mount'])
     if u > 1 and i['kind'] == 'cushions':
@@ -142,6 +179,11 @@ def item_line(t, i, H, room, style):
     v = {'k': k, 'name_en': i['name_en'], 'source': 'no reference image' if art else f"from image {i['img']}", 'size': size_words(i), 'material': i['material'],
          'colour words': i['colour'], 'hex': i['hex'], 'units': 'one piece' if u == 1 else f'{WORDS[u]} equal pieces, one inside each of the {WORDS[u]} outlines numbered {k}',
          'placement': place, 'pct_h': pct(100 * h / H), 'extra': '. '.join(extra) + ('.' if extra else '')}
+    say = numbers(i, p)
+    if say:
+        if '{placement}.' not in t:
+            raise SystemExit('the fixed prompt lost {placement}.')
+        t = t.replace('{placement}.', '{placement}. ' + say)
     for a, b in v.items():
         t = t.replace('{' + a + '}', str(b))
     return re.sub(r'\s+', ' ', t).strip()
@@ -170,7 +212,7 @@ def room_lines(p, items):
 
 
 def build(mode, p, items, outs, again=None):
-    """mode: 'one' (out and in together), 'clean' (out only), 'place' (in only). p: {room, style, light, busy, L, wall_angle, h}.
+    """mode: 'one' (out and in together), 'clean' (out only), 'place' (in only). p: {room, style, light, busy, L, wall_angle, w, h, pad}.
     Returns (text, record)."""
     t, _ = document()
     rec = dict(doc_sha=sha(t), mode=mode, draft=bool(outs))
@@ -181,7 +223,7 @@ def build(mode, p, items, outs, again=None):
         row, tail = rest.split('{end}', 1)
         n = sum(i['units'] for i in items)
         last = max([i['img'] for i in items if i.get('img')] or [2])
-        s = head + '\n'.join(item_line(row.strip(), i, p['h'], p['room'], p['style']) for i in items) + tail
+        s = head + '\n'.join(item_line(row.strip(), i, p) for i in items) + tail
         if last == 2:  # prints only: there is no studio photo to speak of
             s = re.sub(r'Images 3 to \{last\}[^\n]*\n', '', s)
         s = (s.replace('Images 3 to {last} are', 'Image 3 is' if last == 3 else f'Images 3 to {last} are').replace('{last}', str(last)).replace('{light_line}', light_line(p['light']))

@@ -6,7 +6,9 @@ The questions of docs/specs/design-your-room.md 7 and design-your-room-r1-prompt
   tone     one curve for the whole result, fitted where nothing changed: a room that came back a little darker or warmer is
            brought to the photo's tone before anything is read or pasted. A thing gets that curve and nothing more
   room     how much changed outside what was planned and the room its shadow and light may take (dE00), and where
-  pieces   how big each new piece came out against its outline, read in the result itself: one pass is enough
+  pieces   how big each new piece came out against its outline, and how far from its place it stands (r1-prompt 10.2 and 10.3),
+           read in the result itself: one pass is enough. A cushion corner to corner, a tall lamp by its height alone
+  hides    does a new piece cover a thing that stays: it fails at any distance
   outs     is what had to leave gone: the thing itself, its outline, its shadow (`ghost`: 0 gone, 1 still there)
   magenta  is any of the guide left in the picture (a hard gate)
   reach    does the change stay near what was planned, or does it run on (a whole wall made warm)
@@ -25,6 +27,8 @@ from __future__ import annotations
 import cv2
 import numpy as np
 
+from prompt import middle
+
 SIZE_TOL = 0.15          # r1-prompt 5.6: before the correction in code
 TEXTILE_TOL = 0.20       # a textile: its width only
 SHIFT_PX = 3.0           # at 2048 px on the long side
@@ -40,7 +44,12 @@ TONE_BINS = 24
 TONE_MAX = 10.0          # dE00: a result this far from the photo's tone is another picture, not the photo a little off
 LO, HI = 2.5, 5.0        # dE00 at the scale of a shadow: under LO nothing changed, over HI something did
 PAST = (0.004, 0.15)     # a change may run past its neighbourhood by this share of the picture, or of itself
-MOVED = 0.30             # a piece this share of its width beside its place is said aloud
+# r1-prompt 10.3 (master-designer, 2026-12-23): beside its place, in cm by the piece's own scale: (passes, fails over). A cushion's
+# two numbers hold also for how far its lower edge is from the seat's line: over them it does not sit on the seat
+PLACE = {'floor': (10, 25), 'cushions': (8, 15), 'surface': (5, 10), 'wall': (3, 8)}
+LINE = (0.01, 0.02)      # the line it stands on, on the floor, up or down: shares of the picture's height
+TALL, TALL_W = 2.5, 0.20 # a lamp this many times as high as it is wide is held to its height; its width over 20% off is a remark
+HIDES = (0.02, 0.05)     # this share of a thing that stays, or of the piece itself: look, and fail
 
 
 def K(n):
@@ -467,7 +476,93 @@ def piece_mask(photo, toned, piece, old, others):
     return read(m, by)
 
 
-def measure_piece(photo, toned, piece, old, others):
+def corners(m, ex):
+    """a cushion's width from corner to corner along its lower edge, and its tilt: a tilted one is wider in its upright box
+    than it is. Under 4 degrees the box is the width"""
+    x, y, w, h = ex
+    cs, _ = cv2.findContours(m[y:y + h, x:x + w].astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    q = cv2.boxPoints(cv2.minAreaRect(np.vstack(cs)))
+    side = min((q[1] - q[0], q[2] - q[1]), key=lambda v: abs(v[1]) / (abs(v[0]) + 1e-6))
+    tilt = float(np.degrees(np.arctan2(abs(side[1]), abs(side[0]))))
+    return (float(w), 0.0) if tilt < 4 else (float(np.hypot(*side)) + 1, tilt)
+
+
+def foot_middle(piece):
+    f = piece.get('foot')
+    return middle(f)[0] if f else None
+
+
+def place_of(m, ex, piece, H):
+    """How far a piece stands from its place (10.3). Sideways: the middle of its mass (a cord or a handle to one side does not
+    move a thing) against the middle of its foot, which is what the text asks for; of a foot that is hidden the text says
+    nothing, so anywhere between that and the outline's middle is right. Up and down: the line it stands on; a foot that is
+    round ends between the middle of the outline's front edge and its lowest corner. {px, cm, line_pct, gate, why}"""
+    x, y, w, h = piece['box']
+    mount, kind = piece['mount'], piece['kind']
+    out = lambda v, a, b: v - max(a, b) if v > max(a, b) else v - min(a, b) if v < min(a, b) else 0.0
+    cx, foot = float(np.nonzero(m)[1].mean()) + 0.5, foot_middle(piece) if mount == 'floor' else None
+    dx = out(cx, x + w / 2, foot) if foot is not None and piece.get('foot_hidden') else cx - (x + w / 2 if foot is None else foot)
+    if mount == 'wall':
+        dy = ex[1] + ex[3] / 2 - (y + h / 2)
+    elif mount == 'hang':
+        dy = ex[1] - y
+    else:
+        face = sorted((q[1] for q in piece.get('face') or []), reverse=True)[:2]
+        dy = out(ex[1] + ex[3], y + h, sum(face) / 2 if mount == 'floor' and len(face) == 2 else y + h)
+    k = piece.get('px_cm')
+    r = dict(px=[r3(dx, 1), r3(dy, 1)], cm=[r3(dx / k, 1), r3(dy / k, 1)] if k else None, line_pct=r3(100 * dy / H, 2) if mount == 'floor' else None, gate='pass')
+    lim, why, worst = PLACE.get(kind if mount == 'textile' else mount), [], 0
+    # nothing was ruled for a lamp that hangs or a throw: it is said, and never fails
+    lo, hi = lim or (10, float('inf'))
+    level = lambda v, a, b: 0 if v <= a else 1 if v <= b else 2
+    if k:
+        n = level(abs(dx) / k, lo, hi)
+        if n:
+            why.append(f"it stands {abs(dx) / k:.0f} cm to the {'right' if dx > 0 else 'left'} of its place")
+        worst = max(worst, n)
+        if mount != 'floor':
+            n = level(abs(dy) / k, lo, hi)
+            if n:
+                why.append(f"it is {abs(dy) / k:.0f} cm {'under' if dy > 0 else 'over'} its place" + (': does it sit on the seat?' if kind == 'cushions' else ''))
+            worst = max(worst, n)
+    if mount == 'floor':
+        n = level(abs(dy) / H, *LINE)
+        if n:
+            why.append(f"it stands {100 * abs(dy) / H:.1f}% of the picture {'under' if dy > 0 else 'over'} its line: {'nearer' if dy > 0 else 'farther'} than asked")
+        worst = max(worst, n)
+    # what furniture hides in part is read from the part that is seen: too far is then for the eye to say
+    r['gate'] = ('pass', 'eye', 'eye' if piece.get('hidden') else 'fail')[worst]
+    return dict(r, why='; '.join(why)) if why else r
+
+
+def hides(photo, toned, m, piece, stays, old):
+    """The things that stay and that a new piece covers (10.3: it fails at any distance): the place was seen in the photo as that
+    thing, it is the piece now, and it changed. What holds the piece is not hidden by it (a cushion on the sofa, a thing on its
+    table), and a rug and a curtain go on behind what stands before them. Inside its own outline the plan put it there, so that
+    is for the eye; and so is a thing known only by its box. stays: [{id, kind, mask, exact}]"""
+    holds = {'textile': ('sofa', 'armchair', 'bed'), 'surface': ('table', 'shelf')}.get(piece['mount'], ())
+    look = [o for o in stays if o['kind'] not in holds + ('rug', 'curtain') and (o['mask'] & m).any()]
+    if not look:
+        return []
+    s = window(m, 8)
+    moved, asked = change(photo[s], toned[s]) > 5, box_mask(m.shape, piece['box'])[s]
+    out = []
+    for o in look:
+        t = cv2.erode(o['mask'][s].astype(np.uint8), K(5)) > 0
+        c = t & m[s] & moved & ~old[s]
+        beside = c & ~asked
+        share = lambda z: max(z.sum() / max(1, o['mask'].sum()), z.sum() / max(1, m.sum()))
+        n, part = int((beside if share(beside) >= HIDES[1] else c if o['exact'] else beside).sum()), share(c if o['exact'] else beside)
+        if n >= 150 and part >= HIDES[0]:
+            out.append(dict(id=o['id'], kind=o['kind'], px=n, share=r3(part, 2), gate='fail' if o['exact'] and share(beside) >= HIDES[1] else 'eye'))
+    return out
+
+
+def worse(*g):
+    return max(g, key=('pass', 'eye', 'fail').index)
+
+
+def measure_piece(photo, toned, piece, old, others, stays=()):
     x, y, w, h = piece['box']
     lamp, tex = bool(piece.get('lamp')), piece['mount'] == 'textile'
     m, by, edges = piece_mask(photo, toned, piece, old, others)
@@ -475,29 +570,36 @@ def measure_piece(photo, toned, piece, old, others):
     r = dict(n=piece['n'], kind=piece['kind'], box=[r3(v, 1) for v in piece['box']], by=by)
     if ex is None or m.sum() < 0.05 * w * h:
         return dict(r, found=False, gate='fail', why='nothing new in its outline'), np.zeros(m.shape, bool)
-    rw, rh = ex[2] / w, ex[3] / h
+    wide, tilt = corners(m, ex) if piece['kind'] == 'cushions' else (ex[2], 0.0)
+    rw, rh = wide / w, ex[3] / h
     fill = float(m[ex[1]:ex[1] + ex[3], ex[0]:ex[0] + ex[2]].mean())
-    # where it stands against where it was asked for: the middle of its foot (of its body, on a wall or a sofa)
-    # (the middle of its mass, not of its box: a cord or a handle to one side does not move a thing)
-    cx = float(np.nonzero(m)[1].mean())
-    at = (cx, ex[1] + ex[3] / 2) if piece['mount'] in ('wall', 'textile') else (cx, ex[1] if piece['mount'] == 'hang' else ex[1] + ex[3])
-    to = (x + w / 2, y + h / 2) if piece['mount'] in ('wall', 'textile') else (x + w / 2, y if piece['mount'] == 'hang' else y + h)
-    moved = [r3(at[0] - to[0], 1), r3(at[1] - to[1], 1)]
     # a tall lamp is thin by nature and its light blurs its sides: its height is what is held to; a textile: its width
-    tall = lamp and h >= 2.5 * w
+    tall = lamp and h >= TALL * w
     ok_w, ok_h = abs(rw - 1) <= (TEXTILE_TOL if tex else SIZE_TOL), abs(rh - 1) <= SIZE_TOL
     ok = ok_w if tex else ok_h if tall else ok_w and ok_h
     big = (rw > 1 + (TEXTILE_TOL if tex else SIZE_TOL) and not tall) or (rh > 1 + SIZE_TOL and not tex)
     # sure: it has a body (a lamp is mostly air) and an outline that lies on edges of the picture. A soft thing has no shape to hold it to
     sure = edges >= 0.5 and (lamp or fill >= 0.5) and piece['kind'] != 'throw'
     hidden = bool(piece.get('hidden'))
-    r.update(found=True, measured=ex, w_ratio=r3(rw), h_ratio=r3(rh), fill=r3(fill), outline_on_edges=r3(edges, 2), moved_px=moved, hidden=hidden, sure=bool(sure))
+    at = place_of(m, ex, piece, photo.shape[0])
+    covers = hides(photo, toned, m, piece, stays, old)
+    r.update(found=True, measured=ex, w_ratio=r3(rw), h_ratio=r3(rh), by_height=bool(tall), fill=r3(fill), outline_on_edges=r3(edges, 2), moved_px=at['px'], place=at, hides=covers, hidden=hidden, sure=bool(sure))
+    if tilt:
+        r['tilt_deg'] = r3(tilt, 1)
     # what furniture hides can only read smaller: too big is too big, and a size that is right is right
-    r['gate'] = 'eye' if not sure else 'pass' if ok else 'fail' if big or not hidden else 'eye'
-    if not sure:
-        r['why'] = 'its outline is not clear in the picture'
-    elif abs(moved[0]) > MOVED * w or abs(moved[1]) > 0.5 * MOVED * h:
-        r['why'] = f'it stands {abs(moved[0]):.0f} px to the {"right" if moved[0] > 0 else "left"} of its place' if abs(moved[0]) > MOVED * w else f'it stands {abs(moved[1]):.0f} px {"under" if moved[1] > 0 else "over"} its place'
+    r['size_gate'] = 'eye' if not sure else 'pass' if ok else 'fail' if big or not hidden else 'eye'
+    if not sure:  # nor is its place, then
+        at['gate'] = 'pass' if at['gate'] == 'pass' else 'eye'
+        for c in covers:
+            c['gate'] = 'eye'
+    wide_lamp = sure and tall and abs(rw - 1) > TALL_W
+    r['gate'] = worse(r['size_gate'], at['gate'], 'eye' if wide_lamp else 'pass', *(c['gate'] for c in covers))
+    why = [] if sure else ['its outline is not clear in the picture']
+    why += [at['why']] if at.get('why') else []
+    why += [f'its shade reads x{rw:.2f} wide: against its studio photo, by eye'] if wide_lamp else []
+    why += [f"it covers {c['kind']} {c['id']}, which stays ({100 * c['share']:.0f}%)" for c in covers]
+    if why:
+        r['why'] = '; '.join(why)
     return r, m
 
 
@@ -705,8 +807,9 @@ def unasked(photo, toned, zone, masks, old, pieces):
 
 
 # ---------------------------------------------------------------- the whole reading of one result
-def measure(photo, result, pieces, outs, light, truth=None, clean=None, squeeze=1.0):
-    """pieces: [{n, kind, mount, box, foot, lamp, hidden, replaces}]; outs: [{id, kind, action, mount, box, mask, lamp}].
+def measure(photo, result, pieces, outs, light, truth=None, clean=None, squeeze=1.0, stays=()):
+    """pieces: [{n, kind, mount, box, foot, lamp, hidden, foot_hidden, px_cm, replaces}]; outs: [{id, kind, action, mount, box, mask, lamp}];
+    stays: [{id, kind, mask, exact}], what is kept (exact: False when only its box is known).
     Returns the record, and what finish() needs (None when the framing is lost)."""
     regs = [allowed(photo.shape, p, light) for p in pieces]
     oreg = [allowed(photo.shape, o, light) | grow(o['mask'], 13) for o in outs]
@@ -724,7 +827,7 @@ def measure(photo, result, pieces, outs, light, truth=None, clean=None, squeeze=
     rows, masks = [], []
     for i, p in enumerate(pieces):
         others = np.any([box_mask(photo.shape, q['box']) for k, q in enumerate(pieces) if k != i] or [none], 0) & ~box_mask(photo.shape, p['box'])
-        r, m = measure_piece(base, toned, p, old, others)
+        r, m = measure_piece(base, toned, p, old, others, stays)
         rows.append(r)
         masks.append(m)
     # what is pasted: the things, and every real change around them
@@ -749,9 +852,10 @@ def measure(photo, result, pieces, outs, light, truth=None, clean=None, squeeze=
         gone.append(r)
     found = sum(r['found'] for r in rows)
     fails = [n for n in ('align', 'tone', 'room', 'magenta', 'reach') if head[n]['gate'] == 'fail']
-    fails += [f"size {r['n']}" for r in rows if r['gate'] == 'fail'] + [f"out {r['id']}" for r in gone if r['gate'] == 'fail']
-    eye = [f"piece {r['n']}" for r in rows if r['gate'] == 'eye'] + [f"out {r['id']}" for r in gone if r['gate'] == 'eye']
-    eye += [f"piece {r['n']}: {r['why']}" for r in rows if r['found'] and r['gate'] != 'eye' and r.get('why')]
+    fails += [f"size {r['n']}" for r in rows if (r['size_gate'] if r['found'] else 'fail') == 'fail']
+    fails += [f"place {r['n']}" for r in rows if r['found'] and r['place']['gate'] == 'fail'] + [f"hides {r['n']}" for r in rows if r['found'] and any(c['gate'] == 'fail' for c in r['hides'])]
+    fails += [f"out {r['id']}" for r in gone if r['gate'] == 'fail']
+    eye = [f"piece {r['n']}" + (f": {r['why']}" if r.get('why') else '') for r in rows if r['gate'] == 'eye' or (r['found'] and r.get('why'))] + [f"out {r['id']}" for r in gone if r['gate'] == 'eye']
     eye += ['outside the changes'] if head['room']['changed'] else []
     eye += [f"not asked for: {u['what']}" for u in head['unasked']]
     if head['reach']['gate'] == 'pass' and head['reach']['past_px'] > 0.001 * past.size:
@@ -926,8 +1030,8 @@ def lines_of(rec):
            f"room {m.get('gate')}: dE00 median {m.get('dE_median')} (as it came {m.get('dE_median_as_it_came')}), p95 {m.get('dE_p95')}, over 6: {100 * (m.get('share_over_6') or 0):.1f}%, {len(m.get('changed') or [])} places   |   "
            f"reach {z.get('gate')}: {z.get('zone_px')} px pasted, {z.get('past_px')} px of the same change run past it ({100 * (z.get('past_share') or 0):.0f}%)   |   straight seams: {rec.get('straight_seam_px')} px"]
     for r in rec.get('pieces') or []:
-        out.append(f"IN {r['n']} {r['kind']}: " + (f"width x{r['w_ratio']}, height x{r['h_ratio']}: {r['gate']}{'' if r['sure'] else ' (not sure)'}, by {r['by']}, outline on edges {r['outline_on_edges']}, "
-                                                    f"moved {r['moved_px']} px{', partly hidden' if r['hidden'] else ''}" + (f"  ({r['why']})" if r.get('why') else '') if r['found'] else 'NOT FOUND'))
+        out.append(f"IN {r['n']} {r['kind']}: " + (f"width x{r['w_ratio']}, height x{r['h_ratio']}{' (held to its height)' if r['by_height'] else ''}: {r['size_gate']}{'' if r['sure'] else ' (not sure)'}, by {r['by']}, outline on edges {r['outline_on_edges']}, "
+                                                    f"beside its place {r['place']['cm'] or r['moved_px']} {'cm' if r['place']['cm'] else 'px'}{'' if r['place']['line_pct'] is None else ', its line ' + format(r['place']['line_pct'], '+.1f') + '%'}: {r['place']['gate']}{', partly hidden' if r['hidden'] else ''}" + (f"  ({r['why']})" if r.get('why') else '') if r['found'] else 'NOT FOUND'))
     for r in rec.get('outs') or []:
         out.append(f"OUT {r['id']} {r['kind']}: {r['gate']}  " + ', '.join(f'{k} {r[k]}' for k in ('ghost', 'ghost_edge', 'ghost_shadow', 'back_dE', 'patch_dE', 'changed_dE') if r.get(k) is not None) + (f"  ({r['why']})" if r.get('why') else ''))
     for u in rec.get('unasked') or []:

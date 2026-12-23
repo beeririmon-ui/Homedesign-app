@@ -2,7 +2,7 @@
 """Tests of the "design your room" pilot (DYR-R1). No network: the one place a call leaves from (pilot.send) is replaced, and any
 socket fails the test.
 
-    python3 scripts/room-design/test_pilot.py        about seven minutes; writes only in a temporary folder
+    python3 scripts/room-design/test_pilot.py        about ten minutes; writes only in a temporary folder
 """
 import contextlib
 import io
@@ -75,7 +75,7 @@ class Words(unittest.TestCase):
 
     def test_every_phrase_is_still_in_the_document(self):
         flat = re.sub(r'\s+', ' ', P.document()[1])
-        for name in ('PLACE', 'EXTRA', 'LIGHT', 'ROOM', 'AGAIN'):
+        for name in ('PLACE', 'EXTRA', 'NUMBERS', 'LIGHT', 'ROOM', 'AGAIN'):
             for k, v in getattr(P, name).items():
                 self.assertIn(v, flat, f'{name}.{k}')
         for a, _ in P.ONE_PASS:
@@ -93,6 +93,44 @@ class Words(unittest.TestCase):
         self.assertNotIn('cyan', t.lower())
         imgs = [int(x) for x in re.findall(r'from image (\d+)', t)]
         self.assertEqual(imgs, list(range(3, len(q['images']) + 1)))
+
+    def test_the_numbers_of_a_row(self):
+        """r1-prompt 10.1: each cushion's own width, the foot and the top of what stands on the floor, one decimal, once"""
+        q = L.request('c1-nordic-one-gemini')
+        its = {i['kind']: i for i in q['plan']['items']}
+        rows = {k: next(x for x in q['text'].split('\n') if x.startswith(f"{i['n']}. ")) for k, i in its.items()}
+        a, b = sorted((s['box'] for s in its['cushions']['shapes']), key=lambda x: x[0])
+        self.assertIn(f"seen. Corner to corner the left one is {100 * a[2] / q['w']:.1f}% of the width of image 1 and the right one {100 * b[2] / q['w']:.1f}%. From its lowest", rows['cushions'])
+        self.assertNotEqual(f'{a[2]:.0f}', f'{b[2]:.0f}')  # the farther one is smaller, and the text says so
+        lamp = its['floor-lamp']['shapes'][0]
+        x, y = P.middle([(p['x'], p['y']) for p in lamp['foot']])[0], lamp['box'][1]
+        self.assertIn(f"outline. The middle of its foot is {100 * x / q['w']:.1f}% from the left edge of image 1, and its top is {100 * y / q['h']:.1f}% from the top edge. From", rows['floor-lamp'])
+        # the armchair stands before the basket's foot: no x for it
+        self.assertTrue(its['basket']['foot_hidden'])
+        self.assertFalse(its['floor-lamp']['foot_hidden'])
+        self.assertNotIn('middle of its foot', rows['basket'])
+        self.assertIn(f"Its top is {100 * its['basket']['shapes'][0]['box'][1] / q['h']:.1f}% from the top edge of image 1.", rows['basket'])
+        for r in rows.values():
+            self.assertEqual(r.count('from the top edge') + r.count('Corner to corner'), 1)
+        # a picture that is sent with a border: the shares are of what is sent
+        i = dict(its['floor-lamp'])
+        self.assertIn(f'is {100 * (x + 100) / 2248:.1f}% from the left edge', P.numbers(i, dict(w=2248, h=1152, pad=(100, 0))))
+        self.assertIn(f'top is {100 * (y + 50) / 1252:.1f}%', P.numbers(i, dict(w=2048, h=1252, pad=(0, 50))))
+        self.assertEqual(P.numbers(dict(i, mount='wall', kind='art'), dict(w=2048, h=1152)), '')
+        # the foot out of the picture: no x
+        out = dict(i, shapes=[dict(lamp, foot=[dict(p, x=p['x'] + 600) for p in lamp['foot']])])
+        self.assertNotIn('foot', P.numbers(out, dict(w=2048, h=1152)))
+
+    def test_the_second_try_says_each_thing_once(self):
+        d = L.jdir('c1-nordic-one-seedream', 'measure.json')
+        row = lambda n, kind, w, h, by=False, g='fail': dict(n=n, kind=kind, found=True, size_gate=g, gate=g, w_ratio=w, h_ratio=h, by_height=by)
+        os.makedirs(os.path.dirname(d), exist_ok=True)
+        L.save(d, dict(gate='fail', outs=[], pieces=[row('2a', 'cushions', 1.237, 0.6), row('2b', 'cushions', 1.31, 1.0), row('3', 'floor-lamp', 1.5, 1.18, True)]))
+        try:
+            t = L.request('c1-nordic-one-seedream-a2')['text']
+        finally:
+            os.remove(d)
+        self.assertEqual(re.findall(r'Item \d came out [\d.]+ times', t), ['Item 2 came out 1.31 times', 'Item 3 came out 1.18 times'])
 
     def test_only_what_leaves(self):
         q = L.request('c2-clean-seedream')
@@ -572,9 +610,15 @@ class Fixes(unittest.TestCase):
         self.assertEqual(sorted(f for f in self.big['fails'] if f.startswith('size')), ['size 1', 'size 2a', 'size 2b', 'size 3'])
 
     def test_a_piece_beside_its_place_is_said(self):
-        ps = [dict(p, box=[p['box'][0] - 0.5 * p['box'][2]] + list(p['box'][1:])) if p.get('lamp') else p for p in self.ps]  # asked for half a width to the left
-        rec, _ = M.measure(self.R.photo, drawn(), ps, self.outs, self.R.r['light'])
+        def left(p, d):  # asked for so many px to the left of where it is drawn
+            return dict(p, box=[p['box'][0] - d] + list(p['box'][1:]), **{k: [[x - d, y] for x, y in p[k]] for k in ('face', 'foot')}) if p.get('lamp') else p
+        read = lambda d: M.measure(self.R.photo, drawn(), [left(p, d * p['box'][2]) for p in self.ps], self.outs, self.R.r['light'])[0]
+        far = read(0.9)  # 27 cm, over 25: it fails for its place, and not for its size
+        self.assertEqual([f for f in far['fails'] if f[:4] in ('size', 'plac')], ['place 3'])
+        rec = read(0.5)
         lamp = next(p for p in rec['pieces'] if p['kind'] == 'floor-lamp')
+        self.assertEqual((lamp['gate'], lamp['size_gate'], lamp['place']['gate']), ('eye', 'pass', 'eye'))  # 15 cm: a remark
+        self.assertNotIn('place 3', rec['fails'])
         self.assertAlmostEqual(lamp['moved_px'][0], 0.5 * lamp['box'][2], delta=10)
         self.assertAlmostEqual(lamp['h_ratio'], 1.0, delta=0.08)
         self.assertTrue(any('to the right of its place' in e for e in rec['eye']))
@@ -632,6 +676,70 @@ class Fixes(unittest.TestCase):
             self.assertEqual(M.magenta(own, left)['gate'], 'pass', name)
         rec, _ = M.measure(R.photo, left, self.ps, self.outs, R.r['light'])
         self.assertIn('magenta', rec['fails'])  # a hard gate of the whole reading
+
+
+class Places(unittest.TestCase):
+    """r1-prompt 10.2 and 10.3 (master-designer, 2026-12-23): how far beside its place, in cm, and what may not be covered"""
+
+    def piece(self, mount, kind, box, k, **o):
+        x, y, w, h = box
+        return dict(n='1', mount=mount, kind=kind, box=box, px_cm=k, face=[[x, y + h], [x + w, y + h], [x + w, y], [x, y]], foot=None, **o)
+
+    def at(self, p, dx=0, dy=0):
+        x, y, w, h = p['box']
+        b = [int(x + dx), int(y + dy), int(w), int(h)]
+        return M.place_of(M.box_mask((1152, 2048), b), b, p, 1152)
+
+    def test_the_thresholds(self):
+        k = 4.0
+        for mount, kind, cms in (('floor', 'basket', (9, 11, 24, 26)), ('textile', 'cushions', (7, 9, 14, 16)), ('surface', 'vase', (4, 6, 9, 11)), ('wall', 'art', (2, 4, 7, 9))):
+            p = self.piece(mount, kind, [800, 500, 160, 160], k)
+            for sign in (1, -1):
+                self.assertEqual([self.at(p, dx=sign * c * k)['gate'] for c in cms], ['pass', 'eye', 'eye', 'fail'], kind)
+                if mount != 'floor':
+                    self.assertEqual([self.at(p, dy=sign * c * k)['gate'] for c in cms], ['pass', 'eye', 'eye', 'fail'], kind)
+        p = self.piece('floor', 'basket', [800, 500, 160, 160], k)
+        self.assertEqual([self.at(p, dy=d)['gate'] for d in (11, -11, 13, -22, 25, -25)], ['pass', 'pass', 'eye', 'eye', 'fail', 'fail'])  # 1% is 11.5 px
+        self.assertEqual(self.at(p, dx=-60)['cm'][0], -15)
+        self.assertIn('15 cm to the left of its place', self.at(p, dx=-60)['why'])
+        # what is read from its seen part only is never failed for its place
+        self.assertEqual(self.at(dict(p, hidden=True), dx=200)['gate'], 'eye')
+
+    def test_the_foot_is_the_place(self):
+        p = self.piece('floor', 'basket', [800, 500, 160, 160], 4.0)
+        p['foot'] = [[800, 660], [960, 660], [1040, 640], [880, 640]]  # its depth runs to the right
+        mid = P.middle(p['foot'])[0]
+        self.assertGreater(mid, 890)
+        self.assertAlmostEqual(self.at(p, dx=mid - 880)['cm'][0], 0, delta=0.3)  # (whole px)
+        self.assertEqual([self.at(dict(p, foot_hidden=True), dx=d)['cm'][0] for d in (0, mid - 880)], [0, 0])
+
+    def test_a_tilted_cushion_is_as_wide_as_its_edge(self):
+        for deg in (0, 12, -20):
+            m = np.zeros((400, 400), np.uint8)
+            cv2.fillPoly(m, [np.int32(np.round(cv2.boxPoints(((200, 200), (180, 170), deg))))], 1)
+            w, tilt = M.corners(m > 0, M.extent(m > 0))
+            self.assertAlmostEqual(w, 181, delta=3, msg=deg)
+            self.assertAlmostEqual(tilt, abs(deg), delta=1.5)
+
+    def test_a_piece_over_a_thing_that_stays(self):
+        a = np.full((600, 800, 3), 200, np.uint8)
+        cv2.rectangle(a, (400, 300), (500, 450), (60, 90, 40), -1)  # a planter that stays
+        stay = lambda **o: [dict(dict(id=9, kind='planter', mask=M.box_mask(a.shape, [400, 300, 101, 151]), exact=True), **o)]
+        none = np.zeros(a.shape[:2], bool)
+        p = self.piece('floor', 'floor-lamp', [250, 100, 100, 380], 4.0)
+        def over(x, stays, mount='floor', behind=False):
+            b, m = a.copy(), M.box_mask(a.shape, [x, 100, 100, 380])
+            b[m] = (240, 245, 250)
+            if behind:
+                b[stays[0]['mask']] = a[stays[0]['mask']]
+            return [c['gate'] for c in M.hides(a, b, m, dict(p, mount=mount), stays, none)]
+        self.assertEqual(over(280, stay()), [])
+        self.assertEqual(over(330, stay()), ['fail'])  # 20 cm aside alone would be a remark
+        self.assertEqual(over(330, stay(), behind=True), [])  # the thing that stays stands in front, as it should
+        self.assertEqual(over(330, stay(exact=False)), ['eye'])
+        self.assertEqual(over(330, stay(kind='rug')), [])
+        self.assertEqual(over(330, stay(kind='sofa')), ['fail'])
+        self.assertEqual(over(330, stay(kind='sofa'), 'textile'), [])
 
 
 class Finding(unittest.TestCase):
