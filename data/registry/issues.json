@@ -1,22 +1,5 @@
 {
- "broken_in_assets_manifest": [
-  {
-   "id": "fb82-nordic-d2n-mug-set-mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-dark-brown",
-   "path": "assets/renders/dining/nordic/dn-2026-12-09/fb82/layers/D2N/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-dark-brown.png"
-  },
-  {
-   "id": "fb82-nordic-d2n-mug-set-mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-dark-brown-shadow",
-   "path": "assets/renders/dining/nordic/dn-2026-12-09/fb82/shadows/D2N/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-dark-brown.png"
-  },
-  {
-   "id": "wheel-studio-nordic-dining-mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-dark-brown",
-   "path": "assets/renders/wheel-studio/nordic/dining/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-dark-brown.png"
-  },
-  {
-   "id": "wheel-studio-nordic-dining-mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-dark-brown-webp",
-   "path": "assets/renders/wheel-studio/nordic/dining/mug-set/mug-set-cj-sandy-stoneware-mug-glazed-rim-set3-dark-brown.webp"
-  }
- ],
+ "broken_in_assets_manifest": [],
  "broken_in_live": [],
  "broken_in_other_manifests": [
   {
@@ -122,7 +105,28 @@
    "slot": null
   }
  ],
- "pin_differs": [],
+ "pin_differs": [
+  {
+   "pin": "site/tools/tour/living-room.pin.json",
+   "file": "assets/renders/living-room/warm-modern/fb13-2026-11-25/layers/basket/basket-cj-jute-rope-cylinder-r1f.png",
+   "side": "read but not pinned"
+  },
+  {
+   "pin": "site/tools/tour/living-room.pin.json",
+   "file": "assets/renders/living-room/warm-modern/fb13-2026-11-25/layers/basket/basket-cj-jute-rope-cylinder.png",
+   "side": "only in the pin"
+  },
+  {
+   "pin": "site/tools/tour/living-room.modern-country.pin.json",
+   "file": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/cushions/set-A-r1f.png",
+   "side": "read but not pinned"
+  },
+  {
+   "pin": "site/tools/tour/living-room.modern-country.pin.json",
+   "file": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/cushions/set-A.png",
+   "side": "only in the pin"
+  }
+ ],
  "orphans": [
   {
    "path": "assets/blockout/house/framing/bath-compare.jpg",
@@ -6079,7 +6083,7 @@
  "live_owner_approved_no_qa_pass": [
   {
    "frame": "warm-modern/living/M0-W",
-   "options": 24,
+   "options": 23,
    "qa": "status/board.md 2026-11-26"
   },
   {
@@ -6483,18 +6487,39 @@
  ],
  "two_statuses": [
   {
-   "file": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/floor-lamp/floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated.png",
+   "file": "assets/renders/living-room/warm-modern/fb13-2026-11-25/layers/basket/basket-cj-jute-rope-cylinder.png",
    "status": "live",
-   "evidence": "site/tools/tour/living-room.modern-country.json (layer)",
-   "other": "rejected",
-   "other_evidence": "status/qa/reg1-live-frames-qa.json files[2]: fail"
+   "evidence": "site/tools/tour/living-room.pin.json (pinned)",
+   "other": "superseded",
+   "other_evidence": "assets/manifest.json wm-m0w-layer-basket superseded_by"
   },
   {
    "file": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/cushions/set-A.png",
    "status": "live",
+   "evidence": "site/tools/tour/living-room.modern-country.pin.json (pinned)",
+   "other": "superseded",
+   "other_evidence": "assets/manifest.json reg1fix-living-room-modern-country-m0mc-2026-12-05-layers-cushions-set-A-r1f previous"
+  },
+  {
+   "file": "assets/renders/living-room/warm-modern/fb13-2026-11-25/layers/basket/basket-cj-jute-rope-cylinder.png",
+   "status": "live",
+   "evidence": "site/tools/tour/living-room.pin.json (pinned)",
+   "other": "superseded",
+   "other_evidence": "assets/manifest.json: superseded 2026-12-23 by the -r1f file (status/qa/reg1fix-qa.json); kept for rollback, not in the live manifes"
+  },
+  {
+   "file": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/floor-lamp/floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated.png",
+   "status": "live",
    "evidence": "site/tools/tour/living-room.modern-country.json (layer)",
    "other": "rejected",
-   "other_evidence": "status/qa/reg1-live-frames-qa.json files[3]: fail"
+   "other_evidence": "status/qa/reg1fix-qa.json items[3]: fail"
+  },
+  {
+   "file": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/sofa-cover/throw-cj-cotton-waffle-ruffle-khaki-150x200.png",
+   "status": "live",
+   "evidence": "site/tools/tour/living-room.modern-country.json (layer)",
+   "other": "rejected",
+   "other_evidence": "status/qa/reg1fix-qa.json items[2]: fail"
   },
   {
    "file": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/pendant/pendant-aliexpress-dense-woven-rattan-dome-pendant-fix1.png",
@@ -6502,6 +6527,48 @@
    "evidence": "site/tools/tour/living-room.mediterranean.json (layer)",
    "other": "rejected",
    "other_evidence": "status/qa/reg1-live-frames-qa.json files[6]: fail"
+  },
+  {
+   "file": "assets/renders/dining/modern-country/dmc-2026-12-09/D1/layers/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3.png",
+   "status": "live",
+   "evidence": "site/tools/tour/dining.modern-country.json (layer)",
+   "other": "rejected",
+   "other_evidence": "status/qa/reg1fix-qa.json items[0]: fail"
+  },
+  {
+   "file": "assets/renders/dining/modern-country/dmc-2026-12-09/D2/layers/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3.png",
+   "status": "live",
+   "evidence": "site/tools/tour/dining-d2.modern-country.json (layer)",
+   "other": "rejected",
+   "other_evidence": "status/qa/reg1fix-qa.json items[0]: fail"
+  },
+  {
+   "file": "assets/renders/dining/modern-country/dmc-2026-12-09/fb82/layers/D1/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3-3-light-grey.png",
+   "status": "live",
+   "evidence": "site/tools/tour/dining.modern-country.json (layer)",
+   "other": "rejected",
+   "other_evidence": "status/qa/reg1fix-qa.json items[0]: fail"
+  },
+  {
+   "file": "assets/renders/dining/modern-country/dmc-2026-12-09/fb82/layers/D1/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3-2-beige.png",
+   "status": "live",
+   "evidence": "site/tools/tour/dining.modern-country.json (layer)",
+   "other": "rejected",
+   "other_evidence": "status/qa/reg1fix-qa.json items[0]: fail"
+  },
+  {
+   "file": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge-fb94c.png",
+   "status": "live",
+   "evidence": "site/tools/tour/living-room.modern-country.json (layer)",
+   "other": "rejected",
+   "other_evidence": "status/qa/reg1fix-qa.json items[1]: fail"
+  },
+  {
+   "file": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/fixed-furniture/fixed-furniture-m0mc-sofa-table-armchair-fb94c.png",
+   "status": "live",
+   "evidence": "site/tools/tour/living-room.modern-country.json (layer)",
+   "other": "rejected",
+   "other_evidence": "status/qa/reg1fix-qa.json items[4]: fail"
   }
  ],
  "run_list_input_is_out": [],
@@ -6513,15 +6580,15 @@
   },
   {
    "folder": "assets/renders/bath/warm-modern/b1-2026-11-19",
-   "files": 21
+   "files": 20
   },
   {
    "folder": "assets/renders/bath/warm-modern/stage1-2026-11-17",
-   "files": 45
+   "files": 44
   },
   {
    "folder": "assets/renders/boy/warm-modern/stage1-2026-11-24",
-   "files": 38
+   "files": 36
   },
   {
    "folder": "assets/renders/dining/japandi/dj-2026-12-05",
@@ -6541,7 +6608,7 @@
   },
   {
    "folder": "assets/renders/girl/warm-modern/stage1-2026-11-24",
-   "files": 35
+   "files": 32
   },
   {
    "folder": "assets/renders/hall/warm-modern/hall-products-2026-11-19",
@@ -6577,11 +6644,11 @@
   },
   {
    "folder": "assets/renders/master/warm-modern/mb1-2026-11-19",
-   "files": 45
+   "files": 37
   },
   {
    "folder": "assets/renders/master/warm-modern/stage1-2026-11-17",
-   "files": 24
+   "files": 23
   },
   {
    "folder": "assets/renders/wheel-studio/nordic/dining",
@@ -6589,7 +6656,7 @@
   },
   {
    "folder": "assets/renders/wheel-studio/warm-modern/bath",
-   "files": 13
+   "files": 12
   },
   {
    "folder": "assets/renders/wheel-studio/warm-modern/boy",
@@ -6617,10 +6684,23 @@
   },
   {
    "folder": "assets/renders/work/warm-modern/stage1-2026-11-20",
-   "files": 56
+   "files": 47
   }
  ],
- "not_in_git": [],
+ "not_in_git": [
+  {
+   "path": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/cushions/set-A-r1f.png",
+   "status": "live"
+  },
+  {
+   "path": "assets/renders/living-room/warm-modern/fb13-2026-11-25/layers/basket/basket-cj-jute-rope-cylinder-r1f.png",
+   "status": "live"
+  },
+  {
+   "path": "assets/renders/reg1fix-2026-12-23/sheet-r2.jpg",
+   "status": "source"
+  }
+ ],
  "unknown": [
   {
    "folder": "assets/renders/dining/nordic/dn-2026-12-09",

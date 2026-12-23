@@ -1282,6 +1282,80 @@ class Builder:
                          'It stands where the bowl stands in image 1, at the same size; replace that bowl.', sh, 'left', extra,
                          QR + f' defects_ranked 4: {fr_} bowl rendered rounded, the selected SKU (Large White) is a straight cone on a foot ring', crop_for(box), cond=BCOND)
             j_['tier'] = 'a-conditional'
+        # REG1FIX (status/qa/reg1fix-qa.json, binding; 2026-12-23): the paid follow-ups. The tray retake runs (the $0 bowl removal failed:
+        # the bowl floats and the rim doubles; a $0 move would change the approved position). Every other item had its one $0 second try
+        # ($HD_SCRATCH/reg1fix2, fix_reg1b.py); one that FAILS QA there gets its paid job here, with no third $0 try (coordinator 2026-12-23).
+        QF = 'status/qa/reg1fix-qa.json'
+        MCC = 'living-room.modern-country.json'
+        TRAY = 'desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge'
+        tray_crop = crop_for([1224, 1187, 1377, 1272])
+        pid = 'RL-prep-modern-country-living-M0-MC-d-tray-bowl'
+        out.append(dict(id=pid, tier='a', kind='fix-code', provider='code', model='code ($0)', style='modern-country', room='living-room', frame=None,
+                        slot='tray', option_n=1, card=None, card_id=None, option=None, template=None, prompt=None,
+                        inputs=[dict(role='the tour config (read only)', path='site/tools/tour/' + MCC)],
+                        output=f'$HD_SCRATCH/reg1fix/prep/{pid}.png', output_size=f'crop {tray_crop} of the 2720x1530 compose, LANCZOS to 2720x1530 (FB128)',
+                        depends_on=[], gates=['the crop holds no pixel of the old tray and bowl rows', 'the rest of the stack as the tour shows it (the published rows, the -r1f set A)'],
+                        what=f"scripts/render/mock45/tourstack.py: Stack('{MCC}'), rows of the tray and bowl slots left out, compose(with_lights=False)[crop]",
+                        why='image 1 of RL-fix-modern-country-living-M0-MC-d-tray-bowl', qa=QF, why_provider='code only', _order=(0, 0, 0, 0, len(out))))
+        BWS = 'assets/renders/wheel-studio/warm-modern/living-room/bowl/bowl-cj-speckled-ivory-wide-bowl-21-v2.png'
+        ft = facts_for(TRAY, None, 'tray')
+        prt = P.default_on_plate(ft, dict(placement_words='It lies on the coffee table where the round tray lies in image 1, at the same size.',
+                                          share_h='about 6%', share_w='', shadow_side=shadow_words('left'), light_words=light_words('left'), fixed_words=''), 2, 1)
+        prt += (' On the tray, the bowl of image 2 sits on the tray floor, inside the scalloped rim: its foot ring rests on the tray floor with a soft '
+                'contact shadow, the far rim of the tray shows once behind the bowl (one rim, not two). One bowl only, empty. Keep the bowl at the '
+                'size and place it has in the room now; nothing else changes.')
+        fix('RL-fix-modern-country-living-M0-MC-d-tray-bowl', 'modern-country', 'living-room', 'M0-MC', 'tray', 'fix-default', TRAY, None, [BWS], prt,
+            QF + ' items[2] (tray): FAIL, the bowl floats over the tray (foot at y 1243, tray floor from 1241-1242) and the far rim doubles; '
+            'retake: one Gemini 2K edit of the tray with the bowl seated on its floor, our bowl still as the reference; recut tray + bowl in code',
+            G_R1 + ['the bowl foot touches the tray floor (contact shadow), one far rim', 'the bowl at its approved size and position (bbox within 3 px)'],
+            inputs=[dict(role='image1 crop of the frame composed without the tray and bowl rows (the prep job)', produced_by=pid, crop_px=tray_crop, canvas=list(CANVAS)),
+                    dict(role='image2 our studio still (the bowl)', path=BWS)])
+        out[-1].update(depends_on=[pid], crop_px=tray_crop, qa=QF, replaces_row=f'{MCC} rows[tray] and rows[bowl] (after QA)', estimate_usd=0.13,
+                       note='the waffle throw ghost (QA items[3]) is filled in the $0 second try $HD_SCRATCH/reg1fix2 (sofa-cover); it is judged with this retake')
+        # the conditional paid jobs: each runs only if its $0 second try (reg1fix2) FAILS QA
+        R2 = '$HD_SCRATCH/reg1fix2 (scripts/render/mock45/fix_reg1b.py, sheet assets/renders/reg1fix-2026-12-23/sheet-r2.jpg)'
+        LAMP = 'floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated'
+        LAMPS = 'assets/renders/wheel-studio/modern-country/master/floor-lamp/floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated.png'
+        j_ = r1_edit('RL-fix-modern-country-living-M0-MC-d-floor-lamp', MCC, 'M0-MC', 'floor-lamp', LAMP, None,
+                     LAMPS if exists(LAMPS) else self.ok.get(self.still_by_card(LAMP, None) or ''), None,
+                     'It stands on the floor where the floor lamp stands in image 1, at the same size; replace that lamp.', 'about 52%', 'left',
+                     'It is switched on: warm light inside the pleated shade. The wall round the shade is the plain wall of image 1, no lighter box.',
+                     QF + ' items[4] (floor lamp): the box round the shade and the base band; fallback after the $0 second try',
+                     crop_for([300, 600, 520, 1410]), cond='only if the B3 $0 second try (' + R2 + ') FAILS QA')
+        j_.update(tier='a-conditional', estimate_usd=0.13)
+        BP_ = 'bench-pad-aliexpress-linen-look-flat-cushion-130x35x3'
+        for cfg, fr_, box in (('dining.modern-country.json', 'D1', [1100, 1000, 1760, 1200]), ('dining-d2.modern-country.json', 'D2', [0, 1080, 640, 1300])):
+            bc = crop_for(box)
+            bpp = ('Edit image 1 only on the flat bench pad lying on the bench. Make the pad a warm off-white linen-look fabric (#EEE9DF), as in the '
+                   'light of this room: the same shape, size, folds, seams and weave, the sunlit end keeps its weave and is not blown out, no green '
+                   'or grey cast. Everything else (the bench, the table legs, the cabinets, the floor, the rug) stays exactly as it is, pixel for '
+                   'pixel. Photorealistic, the same light and grain as image 1.')
+            fix(f'RL-fix-modern-country-kitchen-{fr_}-d-bench-pad', 'modern-country', 'kitchen', fr_, 'bench-pad', 'fix-default', BP_, {'color': '1-off-white'}, [], bpp,
+                QF + f' items[1] (bench pad {fr_}): fallback after the $0 second try (no studio still of this SKU exists: a colour edit of our own '
+                'frame, image 1 only, no supplier photo); the D1 options 3-light-grey and 2-beige are then rebuilt in code from the new default ($0)',
+                G_R1 + ['Lab of the pad vs #EEE9DF under the frame light (the D1 curtains white balance)', 'no clipping (RGB >= 254) beyond the published count'],
+                conditional='only if the B1 $0 second try (' + R2 + ') FAILS QA',
+                inputs=[dict(role='image1 crop of the published default composite of ' + cfg + ' (tourstack compose)', path='site/tools/tour/' + cfg, crop_px=bc, canvas=list(CANVAS))])
+            out[-1].update(tier='a-conditional', crop_px=bc, qa=QF, estimate_usd=0.13, replaces_row=f'{cfg} rows[bench-pad] (after QA)')
+        THR = 'throw-cj-cotton-waffle-ruffle-khaki-150x200'
+        j_ = r1_edit('RL-fix-modern-country-living-M0-MC-d-sofa-cover', MCC, 'M0-MC', 'sofa-cover', THR, None,
+                     self.ok.get(self.still_by_card(THR, None) or ''), None,
+                     'It lies over the sofa where the waffle throw lies in image 1, the same folds; replace that throw.', 'about 25%', 'left',
+                     'The throw is one even waffle weave behind the table, no smooth or blurred patch.',
+                     QF + ' items[3] (waffle throw): fallback after the $0 second try (the old-bowl ghost)', crop_for([1100, 1100, 1500, 1260]),
+                     cond='only if the B2 $0 second try (' + R2 + ') FAILS QA together with the tray retake')
+        j_.update(tier='a-conditional', estimate_usd=0.13)
+        ff_crop = crop_for([2140, 880, 2480, 1180])
+        ffp = ('Edit image 1 only where the wall panelling shows round the armchair back. The wall is sage-green V-groove boards: even vertical '
+               'boards of one sage hue with thin grooves, the light falling evenly down them. Remove the lighter and darker rectangles on the boards '
+               'left and right of the armchair back, the straight pale line just above the back, and the dark notch between the back and the throw '
+               'on the right; continue the boards there. The armchair, its throw, the cushions and the curtain stay exactly as they are, pixel for '
+               'pixel; nothing is added. Photorealistic, the same light and grain as image 1.')
+        fix('RL-fix-modern-country-living-M0-MC-d-fixed-furniture', 'modern-country', 'living-room', 'M0-MC', 'fixed-furniture', 'fix-default', None, None, [], ffp,
+            QF + ' items[5] (armchair panelling): fallback after the $0 second try', G_R1 + ['only the panelling px change (the armchair, throw and curtain within dE76 2)'],
+            conditional='only if the B4 $0 second try (' + R2 + ') FAILS QA',
+            inputs=[dict(role='image1 crop of the published default composite of ' + MCC + ' (tourstack compose)', path='site/tools/tour/' + MCC, crop_px=ff_crop, canvas=list(CANVAS))])
+        out[-1].update(tier='a-conditional', crop_px=ff_crop, qa=QF, estimate_usd=0.13, replaces_row=f'{MCC} rows[fixed-furniture] wall px only (after QA)')
         # MOCK45 round 2 follow-ups (status/qa/mock45-r2-qa.json next + retakes): three $0 code jobs and one conditional retake
         Q45 = 'status/qa/mock45-r2-qa.json'
         D1W = 'assets/renders/dining/warm-modern/stage1-2026-11-20'

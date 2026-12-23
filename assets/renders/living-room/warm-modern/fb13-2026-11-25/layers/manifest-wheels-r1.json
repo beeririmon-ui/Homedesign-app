@@ -256,18 +256,31 @@
    "z": 60,
    "shadow_z": 59,
    "default": true,
-   "layer": "layers/basket/basket-cj-jute-rope-cylinder.png",
+   "layer": "layers/basket/basket-cj-jute-rope-cylinder-r1f.png",
    "shadow": "shadows/basket/basket-cj-jute-rope-cylinder.png",
-   "alpha_px": 28594,
+   "alpha_px": 30778,
    "shadow_px": 51273,
    "bbox_px": [
-    487,
+    470,
     1094,
     674,
-    1360
+    1371
    ],
    "sold": true,
-   "source": "hero-HW.png (seedream-5-pro 2K, one render) cut in code"
+   "source": "hero-HW.png (seedream-5-pro 2K, one render) cut in code",
+   "reg1fix_r1f": {
+    "qa": "status/qa/reg1fix-qa.json (item 7 M0-W basket re-cut between the armchair uprights): PASS",
+    "record": "$HD_SCRATCH/reg1fix/fixes.json",
+    "date": "2026-12-23",
+    "previous_layer": "layers/basket/basket-cj-jute-rope-cylinder.png",
+    "alpha_px_field_before": 28594,
+    "bbox_px_field_before": [
+     487,
+     1094,
+     674,
+     1360
+    ]
+   }
   },
   {
    "slot": "magazine-holder",
@@ -2463,6 +2476,22 @@
    "accent-sconces V3 card has no dimensions: drawn at the default's height (16 cm); sourcing to confirm",
    "vase V3 (plum M): in the room its foot reads a little fuller than the SKU photo's (about 55 % of the shoulder against about 42 %): low, for the designer",
    "QA 2026-12-01 (QW1 vase): vase-cj-charcoal-carved re-edited to Style B with the Style B photo as the only reference (e2 timed out, refunded; e3 used)"
+  ]
+ },
+ "reg1fix_r1f": {
+  "date": "2026-12-23",
+  "brief": "REG1FIX: publish the QA-passed $0 code fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/reg1fix-qa.json",
+  "tool": "scripts/render/mock45/publish_r1f.py",
+  "previous": "git history of this file",
+  "new_files_suffix": "-r1f",
+  "repointed": [
+   {
+    "old": "layers/basket/basket-cj-jute-rope-cylinder.png",
+    "new": "layers/basket/basket-cj-jute-rope-cylinder-r1f.png",
+    "key": "layer",
+    "at": "/layers[9]"
+   }
   ]
  }
 }

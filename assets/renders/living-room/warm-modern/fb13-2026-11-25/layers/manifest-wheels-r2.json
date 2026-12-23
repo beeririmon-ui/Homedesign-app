@@ -256,18 +256,31 @@
    "z": 60,
    "shadow_z": 59,
    "default": true,
-   "layer": "layers/basket/basket-cj-jute-rope-cylinder.png",
+   "layer": "layers/basket/basket-cj-jute-rope-cylinder-r1f.png",
    "shadow": "shadows/basket/basket-cj-jute-rope-cylinder.png",
-   "alpha_px": 28594,
+   "alpha_px": 30778,
    "shadow_px": 51273,
    "bbox_px": [
-    487,
+    470,
     1094,
     674,
-    1360
+    1371
    ],
    "sold": true,
-   "source": "hero-HW.png (seedream-5-pro 2K, one render) cut in code"
+   "source": "hero-HW.png (seedream-5-pro 2K, one render) cut in code",
+   "reg1fix_r1f": {
+    "qa": "status/qa/reg1fix-qa.json (item 7 M0-W basket re-cut between the armchair uprights): PASS",
+    "record": "$HD_SCRATCH/reg1fix/fixes.json",
+    "date": "2026-12-23",
+    "previous_layer": "layers/basket/basket-cj-jute-rope-cylinder.png",
+    "alpha_px_field_before": 28594,
+    "bbox_px_field_before": [
+     487,
+     1094,
+     674,
+     1360
+    ]
+   }
   },
   {
    "slot": "magazine-holder",
@@ -3983,6 +3996,22 @@
    "gate re-run 2026-12-02 (render-agent, after the container restart), from the repo files: RND2 0 outside its region for every option (repocheck.py); wheel regions overlap only cushions with candle-holders and bowl (pendant, vase and accent-sconces do not), and all 27 combinations of those three wheels change 0 px outside their union; pixcheck on the four layers: no copy (max 2 matching points)",
    "candle-holders-cj-ceramic-pedestal-tray FAILS the fidelity gate (room-wheel 6): the tray about 19% under the card height (a shallow dish; refit to 17 cm across the handles), and its studio still has one handle on the front tray; not for the site; a re-edit (400) and a 2nd text-only still (300) do not fit the batch cap with the 25% forecast (750 left)",
    "pasted (for QA): candle-holders options score 5.56 (tray) and 5.59 (iron set) against the default 4.95 (SHARP 0.55 / 0.36 against 0.66, GRAIN 0.18 / 0.25 against 0.38); at x1-x2 no softer than the travertine default by eye (EFF1.3); the bowl options 4.95 and 5.0 against the default 5.6"
+  ]
+ },
+ "reg1fix_r1f": {
+  "date": "2026-12-23",
+  "brief": "REG1FIX: publish the QA-passed $0 code fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/reg1fix-qa.json",
+  "tool": "scripts/render/mock45/publish_r1f.py",
+  "previous": "git history of this file",
+  "new_files_suffix": "-r1f",
+  "repointed": [
+   {
+    "old": "layers/basket/basket-cj-jute-rope-cylinder.png",
+    "new": "layers/basket/basket-cj-jute-rope-cylinder-r1f.png",
+    "key": "layer",
+    "at": "/layers[9]"
+   }
   ]
  }
 }

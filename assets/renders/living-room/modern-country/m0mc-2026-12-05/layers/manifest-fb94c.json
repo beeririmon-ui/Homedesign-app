@@ -467,7 +467,7 @@
    "product": "set-A",
    "z": 55,
    "public": true,
-   "layer": "layers/cushions/set-A.png",
+   "layer": "layers/cushions/set-A-r1f.png",
    "alpha_px": 273640,
    "alpha_255_px": 247869,
    "shadow": "shadows/cushions/set-A.png",
@@ -488,7 +488,20 @@
    "sold": "set A: floral pair ...795 129, chenille 49, muslin Flax CJYD205807538LO 199",
    "default": true,
    "source": "hero-HMC (seedream H-MC r1 with E1 table, E2 textiles, E3 wall pasted by zone; the lamps code-scaled, prescale_m0mc.py)",
-   "sha256": "0cbdc12a7fe332285b576409161bec66c22d77400c8005a0b414e96dcd88c6ab"
+   "sha256": "0cbdc12a7fe332285b576409161bec66c22d77400c8005a0b414e96dcd88c6ab",
+   "reg1fix_r1f": {
+    "qa": "status/qa/reg1fix-qa.json (item 6 M0-MC cushions set A: the light rim on the armchair throw): PASS",
+    "record": "$HD_SCRATCH/reg1fix/fixes.json",
+    "date": "2026-12-23",
+    "previous_layer": "layers/cushions/set-A.png",
+    "alpha_px_field_before": 273640,
+    "bbox_px_field_before": [
+     636,
+     956,
+     2702,
+     1504
+    ]
+   }
   },
   {
    "slot": "basket",
@@ -844,6 +857,22 @@
     "old": "shadows/vase/vase-cj-whitewashed-terracotta-amphora-28.png",
     "new": "shadows/vase/vase-cj-whitewashed-terracotta-amphora-28-m45.png",
     "key": "shadow"
+   }
+  ]
+ },
+ "reg1fix_r1f": {
+  "date": "2026-12-23",
+  "brief": "REG1FIX: publish the QA-passed $0 code fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/reg1fix-qa.json",
+  "tool": "scripts/render/mock45/publish_r1f.py",
+  "previous": "git history of this file",
+  "new_files_suffix": "-r1f",
+  "repointed": [
+   {
+    "old": "layers/cushions/set-A.png",
+    "new": "layers/cushions/set-A-r1f.png",
+    "key": "layer",
+    "at": "/layers[10]"
    }
   ]
  }
