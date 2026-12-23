@@ -41,7 +41,7 @@ LIGHT = {
     'unknown': 'The light has no clear direction: only a small soft shadow under each product.',
 }
 ROOM = {
-    'busy': 'The room is full of everyday things. Every one of them stays, where it is and as it is: clothes, toys, cables, papers. The products stand among them; they do not replace them.',
+    'busy': 'The room is full of everyday things. Every one that is not listed as leaving stays, where it is and as it is: clothes, toys, cables, papers. The products stand among them; they do not replace them.',
     'dark': 'The photograph is dark, and it stays as dark. The products are as dim as the things beside them, with little colour and soft edges.',
     'dark-lamp': 'Only the new lamp gives light: its shade glows, and a small pool of warm light falls on the wall and floor right beside it.',
     'angle': 'The wall runs away from the camera at an angle: the products follow it, as their outlines do.',
@@ -54,8 +54,10 @@ AGAIN = {'size': 'Item {k} came out {ratio} times its size: it must end at its o
 OUT_GUIDE = 'Cyan stripes cover the things that leave the room.'
 TAKE_OUT = """THE THINGS THAT LEAVE. Take these {m} things out of image 1, each one covered with cyan stripes in image 2:
 {outs}
-Each one is gone completely, with everything that belongs to it: its shadow, its reflection, the light it gives, its cord and what is in it. What it hid is drawn as it must be there: the same floorboards with the same direction and joints, the same wall, the same fabric with the same weave and folds, the furniture behind it whole, in the same light and the same grain. No blur, no smooth patch, no stain, no outline and no shadow of the thing is left, and nothing new comes in its place{but}. A thing without cyan stripes stays, also when it looks alike or stands beside it."""
-AGAIN_OUT = 'The {thing} is still partly there: it must be gone completely, with its shadow'
+Each one leaves whole, also where the stripes miss a thin part of it (a foot, a cord, a chain, a fringe, a stem), and with all that belongs to it: what is in it, its shadow on the floor, the wall and the furniture, its reflection in glass, a mirror or a polished surface, and the light it gives. What it lies on, stands on or leans against stays whole, also where the stripes cover a part of it, unless it is in this list too.
+In its place the room goes on as it must be there: the wall with its own texture and its skirting, the floorboards or tiles in the same direction with their joints running on, the rug in the same weave, the window and its curtain, the table top, the furniture behind it whole. The part of a sofa, a bed or a chair that was under a cushion or a blanket has the same fabric or wood as the part beside it, with its own seams and without a dent. The sunlight and the shadows of the things that stay run on across the place, with the same softness and the same grain as around it. A thing that stays and stands in front of a leaving one keeps its place and its edge.
+No blur, no smooth patch, no stain, no darker spot, no outline and no shadow without its thing is left, and nothing new comes in its place{but}. A thing without cyan stripes stays, also when it looks alike or stands beside it."""
+AGAIN_OUT = 'The {thing} is still partly there: it must be gone completely, with its shadow, and the wall, the floor or the furniture behind it goes on in its place'
 CLEAN = """Image 1 is a photograph of a real room, taken with a phone. It is the picture to edit. Keep its exact framing, camera, perspective and size: do not zoom, crop, widen or re-frame it.
 
 Image 2 is a guide drawn over the same photograph. {guide} The stripes are an instruction and never appear in the result.
@@ -65,12 +67,12 @@ Image 2 is a guide drawn over the same photograph. {guide} The stripes are an in
 THE ROOM. Everything else in image 1 stays exactly as it is, also what is not pretty: the walls and the marks on them, sockets, cables, the floor, the windows and the view, curtains, rugs, doors, all the other furniture and everything that lies on it or on the floor. Do not tidy, clean, repaint, straighten, brighten or improve the room. Nothing else is moved or removed, and nothing is added.
 
 {room_lines}
-No people, no animals, no text, no logo."""
+No people, animals, text or logo are added."""
 # the document's sentence -> the same sentence when things leave in the same pass
 ONE_PASS = [
     ('The outlines, the numbers and the colour magenta are instructions and never appear in the result.',
-     OUT_GUIDE + ' The outlines, the stripes, the numbers and the colours magenta and cyan are instructions and never appear in the result.'),
-    ('Nothing is moved or removed to make space.', 'Nothing is moved or removed but the things listed as leaving.'),
+     OUT_GUIDE + ' Where an outline lies over stripes, the striped thing leaves and the product of that outline stands there instead. The outlines, the stripes, the numbers and the colours magenta and cyan are instructions and never appear in the result.'),
+    ('Nothing is moved or removed to make space.', 'Nothing is moved or removed but the things listed as leaving. A product is never the old thing in another colour: it has the shape of its own studio photo and the size of its outline, and where the old thing reached past that outline the room behind it is seen.'),
 ]
 
 
