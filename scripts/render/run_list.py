@@ -1311,51 +1311,81 @@ class Builder:
             inputs=[dict(role='image1 crop of the frame composed without the tray and bowl rows (the prep job)', produced_by=pid, crop_px=tray_crop, canvas=list(CANVAS)),
                     dict(role='image2 our studio still (the bowl)', path=BWS)])
         out[-1].update(depends_on=[pid], crop_px=tray_crop, qa=QF, replaces_row=f'{MCC} rows[tray] and rows[bowl] (after QA)', estimate_usd=0.13,
-                       note='the waffle throw ghost (QA items[3]) is filled in the $0 second try $HD_SCRATCH/reg1fix2 (sofa-cover); it is judged with this retake')
-        # the conditional paid jobs: each runs only if its $0 second try (reg1fix2) FAILS QA
+                       note=('the waffle throw ghost (QA items[3]) passed its $0 second try (' + QF + ' round2 B2) and is published as '
+                             'throw-cj-cotton-waffle-ruffle-khaki-150x200-r2f.png; this retake\'s QA re-looks at the exposed throw (round2 B2 '
+                             'for_information: a faint seam and light specks ~1345-1365 x 1195-1215, a dark 1-2 px bar at the fill foot ~1292-1310 x 1222)'))
+        # the paid jobs after the $0 second tries (reg1fix2): QA round 2 (QF round2, 2026-12-23) FAILED B1, B3 and B4, so each runs (no third
+        # $0 try); B2 (the waffle throw) PASSED and was published (-r2f), so its fallback job is dropped
         R2 = '$HD_SCRATCH/reg1fix2 (scripts/render/mock45/fix_reg1b.py, sheet assets/renders/reg1fix-2026-12-23/sheet-r2.jpg)'
+        QF2 = QF + ' round2'
         LAMP = 'floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated'
         LAMPS = 'assets/renders/wheel-studio/modern-country/master/floor-lamp/floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated.png'
         j_ = r1_edit('RL-fix-modern-country-living-M0-MC-d-floor-lamp', MCC, 'M0-MC', 'floor-lamp', LAMP, None,
                      LAMPS if exists(LAMPS) else self.ok.get(self.still_by_card(LAMP, None) or ''), None,
                      'It stands on the floor where the floor lamp stands in image 1, at the same size; replace that lamp.', 'about 52%', 'left',
-                     'It is switched on: warm light inside the pleated shade. The wall round the shade is the plain wall of image 1, no lighter box.',
-                     QF + ' items[4] (floor lamp): the box round the shade and the base band; fallback after the $0 second try',
-                     crop_for([300, 600, 520, 1410]), cond='only if the B3 $0 second try (' + R2 + ') FAILS QA')
-        j_.update(tier='a-conditional', estimate_usd=0.13)
+                     'It is switched on: warm light inside the pleated shade. The wall round the shade is the plain wall of image 1, no lighter box. '
+                     'The lamp is whole: under the shade the slim metal socket and neck sit on the top of the turned wooden stem, the stem runs '
+                     'unbroken and smooth-edged from the neck to the base, and the round base disc ends in a smooth curved edge all round, no straight cut. '
+                     'The lower rim of the shade is one clean pleated edge with nothing sticking out of it.',
+                     QF + ' items[4] (floor lamp): the box round the shade and the base band; ' + QF2 + ' B3 FAIL after the $0 second try ' + R2 +
+                     ': the neck a white lump with a chipped stem top where the socket was (~385-415 x 760-790), a pale tab on the shade\'s lower-left '
+                     'rim (~362-373 x 757-761), ragged lower stem edges with dark specks, a straight dark cut on the base disc\'s right (~525-545 x 1365-1400)',
+                     crop_for([300, 600, 550, 1410]))
+        j_.update(estimate_usd=0.13)
+        j_['gates'] = j_['gates'] + ['x2 at the neck: the metal socket and neck intact on the stem top, no white lump, no chipped step (~385-415 x 760-790)',
+                                     'the shade\'s lower rim clean, no pale tab (~362-373 x 757-761)',
+                                     'the stem edges smooth from neck to base, no dark specks or off-colour px; the base disc round with no straight cut (~525-545 x 1365-1400)',
+                                     'the refitted shadow (rmse 4.09, QA round2 pass) refitted again to the new cut only if the silhouette moved']
         BP_ = 'bench-pad-aliexpress-linen-look-flat-cushion-130x35x3'
+        bp_ids = {}
         for cfg, fr_, box in (('dining.modern-country.json', 'D1', [1100, 1000, 1760, 1200]), ('dining-d2.modern-country.json', 'D2', [0, 1080, 640, 1300])):
             bc = crop_for(box)
             bpp = ('Edit image 1 only on the flat bench pad lying on the bench. Make the pad a warm off-white linen-look fabric (#EEE9DF), as in the '
-                   'light of this room: the same shape, size, folds, seams and weave, the sunlit end keeps its weave and is not blown out, no green '
-                   'or grey cast. Everything else (the bench, the table legs, the cabinets, the floor, the rug) stays exactly as it is, pixel for '
+                   'light of this room: the same shape, size, folds, seams and weave, the woven texture runs right across the sunlit end (not a flat '
+                   'cream wash) and it is not blown out, no green or grey cast, no darker patches, bands or boxes on the pad. Everything else (the bench, the table legs, the cabinets, the floor, the rug) stays exactly as it is, pixel for '
                    'pixel. Photorealistic, the same light and grain as image 1.')
             fix(f'RL-fix-modern-country-kitchen-{fr_}-d-bench-pad', 'modern-country', 'kitchen', fr_, 'bench-pad', 'fix-default', BP_, {'color': '1-off-white'}, [], bpp,
-                QF + f' items[1] (bench pad {fr_}): fallback after the $0 second try (no studio still of this SKU exists: a colour edit of our own '
-                'frame, image 1 only, no supplier photo); the D1 options 3-light-grey and 2-beige are then rebuilt in code from the new default ($0)',
-                G_R1 + ['Lab of the pad vs #EEE9DF under the frame light (the D1 curtains white balance)', 'no clipping (RGB >= 254) beyond the published count'],
-                conditional='only if the B1 $0 second try (' + R2 + ') FAILS QA',
+                QF + f' items[1] (bench pad {fr_}); ' + QF2 + ' B1 FAIL after the $0 second try ' + R2 + ': the sunlit end a flat cream wash with no weave, '
+                'and the plate-copy px stand off the brightened pad as boxes (' + ('D1: a ragged darker band on the back edge at the far end ~1480-1700 x 1040-1060'
+                if fr_ == 'D1' else 'D2: a grey-green rectangle on the pad top at the cabinet ~450-510 x 1120-1135') + '). No studio still of this SKU exists: a '
+                'colour edit of our own frame, image 1 only, no supplier photo' + ('; the D1 options 3-light-grey and 2-beige are rebuilt from it in code ($0, the jobs below)' if fr_ == 'D1' else ''),
+                G_R1 + ['Lab of the pad vs #EEE9DF under the frame light (the D1 curtains white balance)', 'no clipping (RGB >= 254) beyond the published count',
+                        'the weave kept across the sunlit end: own-pixel flat px (7x7 std < 1.5 inside alpha >= 250) not above the published file (QA round2 method)',
+                        'no plate-copy boxes or bands: the whole pad is from the one edit, none of the old pad px kept (x2)'],
                 inputs=[dict(role='image1 crop of the published default composite of ' + cfg + ' (tourstack compose)', path='site/tools/tour/' + cfg, crop_px=bc, canvas=list(CANVAS))])
-            out[-1].update(tier='a-conditional', crop_px=bc, qa=QF, estimate_usd=0.13, replaces_row=f'{cfg} rows[bench-pad] (after QA)')
-        THR = 'throw-cj-cotton-waffle-ruffle-khaki-150x200'
-        j_ = r1_edit('RL-fix-modern-country-living-M0-MC-d-sofa-cover', MCC, 'M0-MC', 'sofa-cover', THR, None,
-                     self.ok.get(self.still_by_card(THR, None) or ''), None,
-                     'It lies over the sofa where the waffle throw lies in image 1, the same folds; replace that throw.', 'about 25%', 'left',
-                     'The throw is one even waffle weave behind the table, no smooth or blurred patch.',
-                     QF + ' items[3] (waffle throw): fallback after the $0 second try (the old-bowl ghost)', crop_for([1100, 1100, 1500, 1260]),
-                     cond='only if the B2 $0 second try (' + R2 + ') FAILS QA together with the tray retake')
-        j_.update(tier='a-conditional', estimate_usd=0.13)
-        ff_crop = crop_for([2140, 880, 2480, 1180])
+            out[-1].update(crop_px=bc, qa=QF, estimate_usd=0.13, replaces_row=f'{cfg} rows[bench-pad] (after QA)')
+            bp_ids[fr_] = out[-1]['id']
+        # the D1 wheel options of the bench pad, rebuilt in code from the new D1 default ($0): same alpha, the card colour by Lab shift
+        for n_, opt_, hx_ in ((2, '2-beige', 'beige'), (3, '3-light-grey', 'light grey')):
+            out.append(dict(id=f'RL-code-modern-country-kitchen-D1-o{n_}-bench-pad', tier='a', kind='fix-code', provider='code', model='code ($0)',
+                            style='modern-country', room='kitchen', frame='D1', slot='bench-pad', option_n=n_, card=(cards().get(BP_) or {}).get('_path'),
+                            card_id=BP_, option={'color': opt_}, template=None, prompt=None,
+                            inputs=[dict(role='the new D1 default layer (after QA)', produced_by=bp_ids['D1'])],
+                            output=f'$HD_SCRATCH/reg1fix/options/bench-pad-{opt_}.png', output_size='canvas 2720x1530 layer (RGBA, straight alpha)',
+                            depends_on=[bp_ids['D1']],
+                            gates=[f'Lab of the pad vs the card {hx_} hex under the D1 light (QA round2: grey 54 / 1 / 7, beige 59 / 1 / 16)',
+                                   'the weave of the new default kept across the sunlit end (flat px not above the default)',
+                                   'no blotches: no dark grey-green patches on the pad top or front (beige round2: ~1120-1180 x 1095-1145, ~1030 x 1185, ~800-830 x 1245-1260)',
+                                   'alpha identical to the new default; RND2 0 in the D1 combinations', 'eye x1-x2'],
+                            what='recolour of the new D1 default in code (the method of the published options), not a call',
+                            why=QF2 + f' B1 FAIL (option {opt_} with the default)', qa=QF, why_provider='code only',
+                            replaces_row=f'dining.modern-country.json wheels[bench-pad] {opt_} (after QA)', _order=(0, 0, 0, 0, len(out))))
+        ff_crop = crop_for([2140, 880, 2520, 1180])
         ffp = ('Edit image 1 only where the wall panelling shows round the armchair back. The wall is sage-green V-groove boards: even vertical '
                'boards of one sage hue with thin grooves, the light falling evenly down them. Remove the lighter and darker rectangles on the boards '
-               'left and right of the armchair back, the straight pale line just above the back, and the dark notch between the back and the throw '
-               'on the right; continue the boards there. The armchair, its throw, the cushions and the curtain stay exactly as they are, pixel for '
+               'left and right of the armchair back (on the right too: the stepped blurred teal blocks with straight horizontal edges), the straight '
+               'pale line just above the back, the small pale vertical tab at the top of the arm, and the dark notch between the back and the throw '
+               'on the right; continue the boards there on both sides. The armchair, its throw, the cushions and the curtain stay exactly as they are, pixel for '
                'pixel; nothing is added. Photorealistic, the same light and grain as image 1.')
         fix('RL-fix-modern-country-living-M0-MC-d-fixed-furniture', 'modern-country', 'living-room', 'M0-MC', 'fixed-furniture', 'fix-default', None, None, [], ffp,
-            QF + ' items[5] (armchair panelling): fallback after the $0 second try', G_R1 + ['only the panelling px change (the armchair, throw and curtain within dE76 2)'],
-            conditional='only if the B4 $0 second try (' + R2 + ') FAILS QA',
+            QF + ' items[5] (armchair panelling); ' + QF2 + ' B4 FAIL after the $0 second try ' + R2 + ': the left of the back passes, the right '
+            'still shows stepped blurred teal blocks (~2410-2480 x 970-1100), and a small vertical tab at the arm top where the old back strip was '
+            '(~2228-2234 x 998-1010: fixed-furniture alpha 153-201 in a column of 255). Keep the published set-A-r1f (the B4 set-A copy is not published)',
+            G_R1 + ['only the panelling px change (the armchair, throw and curtain within dE76 2)',
+                    'both sides of the back: even boards left (x 2190-) and right (~2410-2480 x 970-1100), no blocks or straight edges at x1-x2',
+                    'the arm-top tab gone (~2228-2234 x 998-1010): fixed-furniture alpha there a solid 255 or 0 column, no 153-201 holes; set-A-r1f shows no semi-alpha column at x 2233-2234 over it'],
             inputs=[dict(role='image1 crop of the published default composite of ' + MCC + ' (tourstack compose)', path='site/tools/tour/' + MCC, crop_px=ff_crop, canvas=list(CANVAS))])
-        out[-1].update(tier='a-conditional', crop_px=ff_crop, qa=QF, estimate_usd=0.13, replaces_row=f'{MCC} rows[fixed-furniture] wall px only (after QA)')
+        out[-1].update(crop_px=ff_crop, qa=QF, estimate_usd=0.13, replaces_row=f'{MCC} rows[fixed-furniture] wall px only (after QA)')
         # MOCK45 round 2 follow-ups (status/qa/mock45-r2-qa.json next + retakes): three $0 code jobs and one conditional retake
         Q45 = 'status/qa/mock45-r2-qa.json'
         D1W = 'assets/renders/dining/warm-modern/stage1-2026-11-20'

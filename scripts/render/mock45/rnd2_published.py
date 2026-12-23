@@ -7,7 +7,8 @@
                    and the default composite against the pre-publish state (the new files overridden by the previous ones):
                    0 px may change outside the old and new regions of the replaced files
 
-usage: HD_SCRATCH=... python3 rnd2_published.py --sha | --who | master.nordic.json [--out <json>]
+usage: HD_SCRATCH=... python3 rnd2_published.py --sha | --who | master.nordic.json [--out <json>] [--suffix -r2f]
+       (--suffix: the new files are the rows whose path ends <suffix>.png instead of -m45b / -m46; not with --sha)
 """
 from __future__ import annotations
 
@@ -29,7 +30,9 @@ sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 
 def new_rows():
     AM = json.load(open(os.path.join(REPO, 'assets/manifest.json')))
-    return [a for a in AM['assets'] if a.get('path', '').endswith(('-m45b.png', '-m46.png'))]
+    a = sys.argv[1:]
+    suf = (a[a.index('--suffix') + 1] + '.png',) if '--suffix' in a else ('-m45b.png', '-m46.png')
+    return [r for r in AM['assets'] if r.get('path', '').endswith(suf)]
 
 
 def files_of(s):
