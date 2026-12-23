@@ -72,7 +72,11 @@ class Stack:
         if mf:
             m = {**m, **m['frames'][mf]}
         self.m = m
-        self.frame = mf or m.get('frame')
+        # MOCK45 T1: a config's `frame_id` (the site's split-manifest adapter, make-tour-room.ts inFrame) keeps only the
+        # rows, lights and wheel sets whose `frame` is that frame (exactly); a light without a frame is the frame's whose row
+        # draws its lamp (the split format)
+        self.fid = c.get('frame_id') if not mf else None
+        self.frame = mf or self.fid or m.get('frame')
         md = os.path.dirname(mp)
         self.bases = [self.dir, md, os.path.dirname(self.dir), os.path.dirname(md), os.path.dirname(os.path.dirname(self.dir)), REPO]
         pl = _res([self.dir, md, REPO], c.get('plate')) or _res([REPO, self.dir], m.get('plate'))
@@ -92,6 +96,8 @@ class Stack:
             if not isinstance(r, dict) or not r.get('layer') or r.get('retired') or r.get('default') is False:
                 continue
             if mf and r.get('frame') and not self._same_frame(r['frame']):
+                continue
+            if self.fid and r.get('frame') != self.fid:
                 continue
             L, S = self.res(r['layer']), self.res(r.get('shadow'))
             if not L:
@@ -123,6 +129,9 @@ class Stack:
                 continue
             if mf and x.get('frame') and not self._same_frame(x['frame']):
                 continue
+            if self.fid and x.get('frame') != self.fid and not (not x.get('frame') and 'lights' in m and 'light' not in m and any(
+                    r.get('product') == x.get('product') and r.get('frame') == self.fid for r in m.get('layers', []) if isinstance(r, dict))):
+                continue
             p = self.res(x.get('file') or x.get('light'))
             if p:
                 self.lights.append(p)
@@ -146,6 +155,8 @@ class Stack:
         for r in rows:
             if not isinstance(r.get('layer'), str) or not r['layer'].endswith('.png'):
                 continue
+            if self.fid and r.get('frame') and r['frame'] != self.fid:
+                continue
             L, S = self.res(r.get('layer')), self.res(r.get('shadow'))
             if not L:
                 self.missing.append(r.get('layer'))
@@ -160,6 +171,8 @@ class Stack:
         if not isinstance(w, dict):
             return
         if w.get('frame') and self.c.get('manifest_frame') and not self._same_frame(w['frame']):
+            return
+        if self.fid and w.get('frame') and w['frame'] != self.fid:
             return
         slot = w.get('slot') or slot
         z = w.get('z')
@@ -194,6 +207,8 @@ class Stack:
             if isinstance(v, dict) and isinstance(v.get('wheel'), dict):
                 self._wheel_spec(v['wheel'].get('slot') or k, v['wheel'])
         for r in w.get('layers', []) if isinstance(w.get('layers'), list) else []:
+            if self.fid and isinstance(r, dict) and r.get('frame') != self.fid:
+                continue
             if isinstance(r, dict) and isinstance(r.get('options'), dict) and r.get('layer'):
                 for col, f in r['options'].items():
                     if isinstance(f, str):

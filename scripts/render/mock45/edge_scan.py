@@ -174,7 +174,6 @@ def scan(cfgs=None, verbose=True):
             hsev = (res['island']['low_px'] + res['island']['frame_px']) + sum(f['px'] * f['mean_dL'] / 10 for f in res['fringe']) + \
                 sum(r_['px'] for r_ in res['ramp'])
             ring = em['ring'] if em['ring'] and em['ring']['is_ring'] else None
-            score = 0.0
             defects = []
             if res['island']['low_pieces'] or res['island']['frame_px']:
                 defects.append('island')
@@ -190,7 +189,7 @@ def scan(cfgs=None, verbose=True):
                 defects.append('shadow-ring')
             rep['layers'][prel] = dict(frame=n, also_in=[], slot=slot, default=is_def, lamp=lamp, z=z,
                                        shadow=os.path.relpath(S, REPO) if S else None, sha256=sha(L),
-                                       score=round(score, 1), defects=defects,
+                                       score=0.0, defects=defects,
                                        halo=dict(severity=round(hsev, 1), island=res['island'], fringe=res['fringe'], ramp=res['ramp'],
                                                  ramp_p95_px=res.get('ramp_p95_px')),
                                        edge=em)

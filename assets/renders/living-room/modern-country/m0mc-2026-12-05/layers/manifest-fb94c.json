@@ -295,17 +295,17 @@
    "product": "vase-cj-whitewashed-terracotta-amphora-28",
    "z": 16,
    "public": true,
-   "layer": "layers/vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+   "layer": "layers/vase/vase-cj-whitewashed-terracotta-amphora-28-m45.png",
    "alpha_px": 26900,
    "alpha_255_px": 0,
-   "shadow": "shadows/vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+   "shadow": "shadows/vase/vase-cj-whitewashed-terracotta-amphora-28-m45.png",
    "shadow_z": 15,
-   "shadow_px": 0,
+   "shadow_px": 1218,
    "bbox_px": [
     1863,
-    628,
+    607,
     2066,
-    879
+    858
    ],
    "L_star": {
     "mean": 65.2,
@@ -326,7 +326,22 @@
    "sold": "yes, to price (h.11): 229",
    "default": true,
    "source": "hero-HMC (seedream H-MC r1 with E1 table, E2 textiles, E3 wall pasted by zone; the lamps code-scaled, prescale_m0mc.py)",
-   "sha256": "0f27d5b575f51b68fb3b1d48f7a751cc3815e0096dc55668f9a53e11e9c8e0be"
+   "sha256": "0f27d5b575f51b68fb3b1d48f7a751cc3815e0096dc55668f9a53e11e9c8e0be",
+   "mock45_m45": {
+    "qa": "status/qa/mock45-qa.json fixes[\"mc-M0-vase\"]: PASS",
+    "record": "$HD_SCRATCH/mock45/fixes.json",
+    "date": "2026-12-23",
+    "previous_layer": "layers/vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+    "alpha_px_field_before": 26900,
+    "bbox_px_field_before": [
+     1863,
+     628,
+     2066,
+     879
+    ],
+    "previous_shadow": "shadows/vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+    "shadow_px_field_before": 0
+   }
   },
   {
    "slot": "rug",
@@ -810,5 +825,26 @@
    "shadows/tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge.png": "shadows/tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge-fb94c.png",
    "plate-PMC-fix1.png": "plate-PMC-fix1-fb94c.png"
   }
+ },
+ "mock45_m45": {
+  "date": "2026-12-23",
+  "brief": "MOCK45 round 2: publish the QA-passed $0 edge fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/mock45-qa.json",
+  "status": "QA-passed (status/qa/mock45-qa.json, MOCK45 $0 edge fix of the previous file); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/mock45/publish_m45.py",
+  "previous": "git history of this file",
+  "new_files_suffix": "-m45",
+  "repointed": [
+   {
+    "old": "layers/vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+    "new": "layers/vase/vase-cj-whitewashed-terracotta-amphora-28-m45.png",
+    "key": "layer"
+   },
+   {
+    "old": "shadows/vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+    "new": "shadows/vase/vase-cj-whitewashed-terracotta-amphora-28-m45.png",
+    "key": "shadow"
+   }
+  ]
  }
 }
