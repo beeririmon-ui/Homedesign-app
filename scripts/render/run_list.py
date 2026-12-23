@@ -881,10 +881,23 @@ class Builder:
                 'It stands on the floor between the curtain and the desk, at the spot of the low felt tub that stands there now; replace that tub. It does not cover the desk pedestal or the curtain hem.',
                 'status/qa/fb130-wheels-qa.json layers.W0.d-magazine: the shape is the M0-N wheel-studio tub; design-rulings-fb132 1: retake (the card 45 x 32 x 40, concave rim, wood handles)',
                 'box = the clay box (card size, $HD_SCRATCH/fb101/nordic/work/W0/clay/clay.json); the share is the box height over the crop height'),
-               ('MB0', 'master', [2409, 1112, 2719, 1365], 252,
+               ('MB0', 'master', [2474, 1112, 2719, 1365], 252,
                 'It stands on the floor at the right, at the spot of the low felt tub that stands there now (it runs off the right edge of the frame as now); replace that tub.',
                 'design-rulings-fb132 F1: the published MB0 d-magazine-r10 (HD_PUBLIC=0) is the same wrong tub as W0 (curved handle, near-level rim); one edit, same reference and prompt as ruling 1',
-                'box = the published r10 tub (the clay spot (1.04, 18.50) is 27% outside the frame on the right); at its floor contact (1.21, 18.17) the clay camera gives 40 cm = 252 px')]
+                'box = the published r10 tub, the basket body only (x from 2474, the handle end; MOCK46: the old 2409 was the lamp leg piece cut into that layer; the crop is the same); the clay spot (1.04, 18.50) is 27% outside the frame on the right; at its floor contact (1.21, 18.17) the clay camera gives 40 cm = 252 px')]
+        # MOCK46 (2026-12-23): in MB0 the floor lamp's lower middle leg stands between the camera and the wall left of the basket; the r10 cut
+        # painted it into the basket layer. The cut of the retake keeps it out, and its gates check it with the basket hidden.
+        MAG_CUT = {'MB0': dict(
+            cut=('cut in code (room-wheel 5): the difference against the default composite inside the box gives the basket layer and its shadow. '
+                 'The lamp leg belongs to the floor-lamp layer (d-right) and must not remain in the basket layer: the basket layer keeps only the '
+                 "basket's own connected component (body, rim, handles, tabs, papers); any pixel of the floor lamp's legs the edit redraws (the lower "
+                 'middle leg at x ~2409-2427, y ~1258-1336, the right leg behind the basket) and its shadow (the leg shadow left of x ~2500) are taken '
+                 'out of the basket layer; the floor-lamp layer already carries the whole tripod (MOCK46 scripts/render/mock46/move_leg.py, after QA), '
+                 'so nothing of the lamp is added to the basket layer'),
+            gates=['the lamp leg is not in the basket layer: the basket layer alpha is one connected component (the basket), none of it left of x 2474 '
+                   'below the handle, and its shadow holds no lamp-leg shadow left of x ~2500',
+                   'checked with the basket hidden: on the MB0 stack without the magazine-holder row the floor lamp stands whole, all legs to the '
+                   'floor, with their shadows (eye x1-x2, scripts/render/mock46/sheet46.py rows 2-4)'])}
         for fr_, rm_, box, hpx, place, why, how in mag:
             crop = crop_for(box)
             sh = f'about {round(100 * (hpx or (box[3] - box[1])) / (crop[3] - crop[1]))}%'
@@ -893,6 +906,10 @@ class Builder:
                 G_OPT + ['fidelity (ruling 1): concave rim low in the middle, 40 cm at the handle ends, straight round wood handles on tan tabs, #646462 neutral grey, plain front (no pocket), three blank folded papers'],
                 inputs=comp('nordic', fr_) + [dict(role='image2 our studio still (never the wheel-studio tub)', path=stp)])
             out[-1].update(box_px=box, crop_px=crop, box_how=how, ruling=RULINGS + (' 1_nordic_W0_magazine_holder' if fr_ == 'W0' else ' F1'))
+            if fr_ in MAG_CUT:
+                out[-1]['cut'] = MAG_CUT[fr_]['cut']
+                out[-1]['gates'] = out[-1]['gates'] + MAG_CUT[fr_]['gates']
+                out[-1]['cut_note'] = 'MOCK46 2026-12-23: the lamp leg moved out of the published d-magazine r10 in code ($HD_SCRATCH/mock46, waits for QA)'
             out[-1]['inputs'][0]['crop_px'] = crop
         # 7: nordic B1 beige candle (design ruling 2: the black take becomes option 2; the beige default needs check2 of its still, then a full-frame edit)
         stc = self.ok.get('R-nordic-bath-studio-still-candle-1')

@@ -6829,13 +6829,15 @@
     "halo_scan (FB-R1)",
     "fidelity vs our still",
     "one retake per id (room-wheel 11)",
-    "fidelity (ruling 1): concave rim low in the middle, 40 cm at the handle ends, straight round wood handles on tan tabs, #646462 neutral grey, plain front (no pocket), three blank folded papers"
+    "fidelity (ruling 1): concave rim low in the middle, 40 cm at the handle ends, straight round wood handles on tan tabs, #646462 neutral grey, plain front (no pocket), three blank folded papers",
+    "the lamp leg is not in the basket layer: the basket layer alpha is one connected component (the basket), none of it left of x 2474 below the handle, and its shadow holds no lamp-leg shadow left of x ~2500",
+    "checked with the basket hidden: on the MB0 stack without the magazine-holder row the floor lamp stands whole, all legs to the floor, with their shadows (eye x1-x2, scripts/render/mock46/sheet46.py rows 2-4)"
    ],
    "why": "design-rulings-fb132 F1: the published MB0 d-magazine-r10 (HD_PUBLIC=0) is the same wrong tub as W0 (curved handle, near-level rim); one edit, same reference and prompt as ruling 1",
    "conditional": null,
    "why_provider": "Gemini 2K crop edit, the method of the layer it replaces",
    "box_px": [
-    2409,
+    2474,
     1112,
     2719,
     1365
@@ -6846,8 +6848,10 @@
     2720,
     1530
    ],
-   "box_how": "box = the published r10 tub (the clay spot (1.04, 18.50) is 27% outside the frame on the right); at its floor contact (1.21, 18.17) the clay camera gives 40 cm = 252 px",
+   "box_how": "box = the published r10 tub, the basket body only (x from 2474, the handle end; MOCK46: the old 2409 was the lamp leg piece cut into that layer; the crop is the same); the clay spot (1.04, 18.50) is 27% outside the frame on the right; at its floor contact (1.21, 18.17) the clay camera gives 40 cm = 252 px",
    "ruling": "status/design-rulings-fb132-2026-12-23.json F1",
+   "cut": "cut in code (room-wheel 5): the difference against the default composite inside the box gives the basket layer and its shadow. The lamp leg belongs to the floor-lamp layer (d-right) and must not remain in the basket layer: the basket layer keeps only the basket's own connected component (body, rim, handles, tabs, papers); any pixel of the floor lamp's legs the edit redraws (the lower middle leg at x ~2409-2427, y ~1258-1336, the right leg behind the basket) and its shadow (the leg shadow left of x ~2500) are taken out of the basket layer; the floor-lamp layer already carries the whole tripod (MOCK46 scripts/render/mock46/move_leg.py, after QA), so nothing of the lamp is added to the basket layer",
+   "cut_note": "MOCK46 2026-12-23: the lamp leg moved out of the published d-magazine r10 in code ($HD_SCRATCH/mock46, waits for QA)",
    "cost_per_call_usd": 0.1026,
    "retake_factor": 1.28,
    "cost_with_retakes_usd": 0.1313,
