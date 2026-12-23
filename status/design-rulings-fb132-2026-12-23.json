@@ -1,0 +1,189 @@
+{
+ "id": "design-rulings-fb132",
+ "date": "2026-12-23",
+ "by": "master-designer",
+ "scope": "FB132, $0: the open design points of the Gemini/Seedream run list (sections 4 and 7.4). This file approves no spend. No binding document, card, slot, selection or manifest was changed.",
+ "run_list": "scratchpad fb132/run-list-2026-12-23.json (job ids RL-*)",
+ "geometry_note": "Positions and pixels are my own hand projections on the slot-file cameras (canvas 2720 x 1530, f = 1813 px), checked by eye against the plates. The render agent confirms each box in the clay before a paid call.",
+ "rulings": [
+  {
+   "id": "1_nordic_W0_magazine_holder",
+   "verdict": "retake",
+   "choice": "The tall felt log carrier, 45 W x 32 D x 40 H, SKU CJYD276054802BY (Dark Gray). This confirms design-rulings-fb130 #3.",
+   "card_id": "magazine-holder-cj-felt-log-basket",
+   "job": "RL-fix-nordic-work-W0-d-magazine-holder (release)",
+   "reason": "The card gives 45 x 32 x 40 and a concave rim: low in the middle, high at the two ends, with a round wooden handle at each end. W0 shows a low oval tub with a level rim, so the product is misrepresented, and the difference reads at x1. The card's text also mentions 40 x 22 x 27, but no variant of that size is sold.",
+   "instruction": [
+    "Reference: R-nordic-master-studio-still-magazine-holder-1 (fb123-post). Do not use wheel-studio/nordic/magazine-holder-cj-felt-log-basket.png, which is the tub.",
+    "Same floor spot, between the curtain and the desk. Long side (45) along the wall, 40 high at the handles, concave rim visible. It must not cover the desk pedestal or the curtain hem.",
+    "Dark grey felt #646462 (the SKU option's hex), neutral, not blue. Straight round light-wood handles on cognac tabs.",
+    "Draw the front face plain, with no outer pocket. The still shows a pocket, but the card says it is not clear that the pocket ships.",
+    "Fix the job prompt before the call: (a) delete 'sold empty and shown empty: nothing inside it' and 'nothing inside the magazine holder', which contradict the last sentence; (b) replace 'two long felt handles' with 'two straight round light-wood handles on tan leather tabs'; (c) replace #45474B with #646462.",
+    "Filler: three plain folded papers with blank faces, no letters (CR7)."
+   ],
+   "evidence": [
+    "data/products/magazine-holder/magazine-holder-cj-felt-log-basket.json",
+    "assets/renders/fb130-wheels-2026-12-20/sheet-nordic-work-W0.jpg",
+    "assets/renders/fb123-stills-new-2026-12-19/R-nordic-master-studio-still-magazine-holder-1.png",
+    "assets/renders/wheel-studio/nordic/magazine-holder-cj-felt-log-basket.png",
+    "status/design-rulings-fb130.json 3_W0_magazine_holder"
+   ]
+  },
+  {
+   "id": "2_nordic_MB0_vase_093",
+   "verdict": "exception",
+   "card_id": "vase-cj-white-plum-hand-thrown",
+   "job": "RL-cond-nordic-master-MB0-d-nightstand-vase (drop)",
+   "reason": "The vase is 174 px tall where the card's 33 cm gives about 187: 13 px short at x1, with nothing beside it to give the scale away. The shape, throwing rings and warm white are right. 7% is inside the studio's 10% 'borderline' band (rule of 2026-10-17), and QA has already passed it with a recorded size exception.",
+   "instruction": ["No render and no code. Keep the published -r9-h1 layer. The page states the card size, 33 cm."],
+   "evidence": [
+    "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-MB0-r9.jpg",
+    "assets/renders/fb128-nordic-wheels-2026-12-19/defaults-nordic-MB0-r3.jpg",
+    "assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-MB0.json (line 192)"
+   ]
+  },
+  {
+   "id": "3_nordic_C0_lantern",
+   "verdict": "exception",
+   "choice": "WITH the short rod, as published.",
+   "card_id": "ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair",
+   "job": "RL-cond-nordic-hall-C0-d-ceiling-lights (drop)",
+   "reason": "The card sells a shade only, hung on a certified E27 cord set with a ceiling cup, so a cup and a short drop are what the customer gets. A shade flush on the ceiling would misrepresent it. The shade is flat, oval and ribbed like our still, and its width is about 6% over the estimate. QA accepted it (R5). The paper lantern is also a japandi signature that sits here only as a temporary FB108 exception until a fabric or wood drum is sourced, so a paid retake would be thrown away.",
+   "instruction": [
+    "No render and no code. Keep the published layer, shadow and light row.",
+    "The product page says the shade hangs on the cord set and that the drop is adjustable."
+   ],
+   "evidence": [
+    "assets/renders/fb130-wheels-2026-12-20/sheet-nordic-corridor-C0.jpg",
+    "assets/renders/corridor/nordic/fb130-2026-12-20/layers/C0/ceiling-lights/ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair.png",
+    "assets/renders/fb123-stills-new-2026-12-19/R-nordic-hall-studio-still-ceiling-lights-1.png",
+    "status/qa/fb130-wheels-qa.json R5_C0_lantern_stem",
+    "data/selections/corridor.nordic.json (fb108_dup)"
+   ]
+  },
+  {
+   "id": "4_nordic_H0_key_tray",
+   "verdict": "exception",
+   "card_id": "key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621",
+   "job": "RL-cond-nordic-hall-H0-d-key-tray (drop, unless the layer file is lost: see instruction)",
+   "reason": "172 px wide where the card's 24.5 cm gives 192: 20 px short at x1, reading as about 22 cm on an 80 cm console. The rounded shape, raised rim and tan stone match our still, and QA passed look and fidelity. Nobody can read the error in the frame. The slot is due a light-oak or white-ceramic nordic option, and travertine stays only as the FB102 exception. The exception also releases v-key-tray-2 and v-key-tray-3, which passed QA and wait only for this default.",
+   "instruction": [
+    "Publish the wheel with d-console as QA passed it, plus v-key-tray-2 and v-key-tray-3. Record 'size exception, w 0.90 of the card' on the row. The page states 24.5 x 12 x 2.",
+    "CHECK FIRST: these three layers were never published. They are not in the repo, and their recorded scratch path (/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/) does not exist in this session. If the render agent has no copy, there is nothing to except: run RL-cond-nordic-hall-H0-d-key-tray at the full 24.5 cm (192 px), and re-run the two options."
+   ],
+   "evidence": [
+    "assets/renders/fb128-nordic-wheels-2026-12-19/defaults-nordic-H0-r3.jpg",
+    "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-H0.jpg",
+    "assets/renders/fb123-post-2026-12-19/R-nordic-hall-studio-still-key-tray-1.webp",
+    "status/fb128-nordic-wheels.json slots.key-tray (size_vs_card)",
+    "status/qa/fb128-nordic-wheels-qa.json d-console"
+   ]
+  },
+  {
+   "id": "5_mc_MB1_v_bedding_2_corner",
+   "verdict": "exception",
+   "card_id": "bedding-cj-cotton-linen-gauze-cover-natural-220x240",
+   "job": "RL-cond-modern-country-master-MB1-o2-bedding (drop)",
+   "reason": "The point is already settled in code. The seams I see at x2 in r3 are gone in b1: at x1 and x2 the corner reads as gauze folds running under the throw. QA passed b1 and it is published in the r4 manifest. The leftovers show only at x3-x4, below the visibility threshold (EFF1.3), and the colour and weave of the product are right.",
+   "instruction": [
+    "No render and no code. Keep the published -b1 layer.",
+    "Still open for frontend-dev: the tour build must read manifest-wheels-fb130-r4-MB1.json, not the round-1 manifest."
+   ],
+   "evidence": [
+    "assets/renders/halo-sweep-2026-12-20/sheet-r2.jpg (last row)",
+    "assets/renders/fb130-wheels-2026-12-20/sheet-modern-country-master-r3.jpg",
+    "status/fb-r1-publish-list.json (modern-country MB1)",
+    "status/backlog-low.md FB-R1-L3"
+   ]
+  },
+  {
+   "id": "6_mc_MB1_basket_place",
+   "verdict": "owner",
+   "choice": "On the bare floor by the bed wall, right of the nightstand, centred under the oak shelf: centre (1.25, 17.95), Z 0-0.35.",
+   "card_id": "basket-aliexpress-seagrass-belly-handles-l-32x27-827735",
+   "sku": "12000060799827737 (XXL: top 30, belly 38, H 35). The card's own dimensions, 32 x 27, are for size L: do not use them. The XXL size is on planter-aliexpress-seagrass-belly-plant-basket-xxl-38x35-827737.",
+   "reason": "The brief's place (0.95, 20.10) is under the bottom edge of MB1 and outside MB0. The new place is empty floor in both plates, shows the whole basket, and gives the bare sage panel under the shelf a base. It clears the wall by 10 cm. data/slots/master.json registers this slot at the old place with frames [], so the new place needs the owner's yes, in the same question as point 8. The sheet the owner approved already lists the basket in MB1.",
+   "instruction": [
+    "After the yes, two new jobs (there is none in the list): default basket in MB1, then the same basket at the same plan point in MB0, where that floor also shows.",
+    "MB1 box: x 2188-2426, floor contact at the centre y about 1297, rim y about 1078; 6.3 px/cm, belly about 238 px. MB0 box: x 2389-2611, floor y about 1318, rim y about 1113; 5.8 px/cm. The handles rise above the rim.",
+    "Reference: R-modern-country-master-studio-still-basket-1. Seagrass herringbone weave, belly wider than the rim, two twisted loop handles standing up. Empty: no fern.",
+    "Light: grey rain light from the window on the left. Soft contact shadow, falling right. It stands on wood, not on a rug.",
+    "Keep it at least 2 cm clear of the skirting. The floor lamp slot (0.95, 18.25) stays free in front of it, to the left."
+   ],
+   "slot_change_for_owner": "data/slots/master.json by_style.modern-country.slots.basket: frames [MB1, MB0], plan_m.center [1.25, 17.95], z [0, 0.35]. The envelope is unchanged (d 32-38, h 32-38).",
+   "evidence": [
+    "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB1MC.png",
+    "assets/renders/master/modern-country/mbmc-2026-12-09/plate-MB0MC.png",
+    "assets/renders/master/modern-country/mbmc-2026-12-09/step0-checks.json",
+    "assets/renders/fb123-stills-new-2026-12-19/R-modern-country-master-studio-still-basket-1.png",
+    "data/selections/master.modern-country.json slots.basket"
+   ]
+  },
+  {
+   "id": "7_mc_nightstand_vase_default",
+   "verdict": "choose",
+   "card_id": "nightstand-vase-cj-white-milk-jug-28",
+   "sku": "CJYD276395101AZ, 28 x 15 cm, 189 ILS at 41.3%",
+   "reason": "The card exists; the run list and the selection notes ('no card yet') are out of date. It is one of the two defaults data/slots/master.json already names, it scores 8.5 in modern-country, and it fits the envelope (h 20-28, d 10-15). The relief jug (nightstand-vase-cj-relief-milk-jug-large) stays out: it has no size, and at 7.5 it is a wheel option, not a default. No sourcing is needed.",
+   "instruction": [
+    "Still first. The raw second take, fb122-stills-retakes-2026-12-18/R-modern-country-master-studio-still-nightstand-vase-2.png, is whole; only the code matte tore it. Re-cut it with a hand mask ($0) into a new file (FB39).",
+    "Before the paid edit, QA compares its silhouette with the SKU photo. Our two takes differ (round belly against straight taper), so only one can be right, and I could not open the SKU photos. QA also reads there whether 15 cm is the body or includes the handle. If take 2 is wrong, make the still again on Seedream (two Gemini takes are used up).",
+    "Then two new jobs: default in MB0, and the same place in MB1. On the scalloped tray at the back, centre (-1.95, 17.80), behind the petal dish, which stays in front. Handle to the left, away from the bed. Empty, no stems.",
+    "Height 28 cm: MB0 about 156 px (5.6 px/cm), MB1 about 106 px (3.8 px/cm). Milky warm white #F0ECE2, satin, one soft highlight. If the foot does not sit fully on the tray, stand it on the wood directly behind the tray, not on the rim."
+   ],
+   "same_fix_elsewhere": "The run list marks two more modern-country defaults 'no card yet' for the same jug: work desk-vase (card desk-vase-cj-white-milk-jug-28 exists) and bath window-sill-vase (same product, card vase-cj-white-milk-jug-28; check the sill envelope). Re-check both before the MC rooms run.",
+   "evidence": [
+    "data/products/master/nightstand-vase/nightstand-vase-cj-white-milk-jug-28.json",
+    "data/slots/master.json by_style.modern-country.slots.nightstand-vase",
+    "data/economics/products.json nightstand-vase-cj-white-milk-jug-28",
+    "assets/renders/fb122-post-retakes-2026-12-19/index.json (ok: false, torn matte)",
+    "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-master-studio-still-nightstand-vase-2.png",
+    "assets/renders/fb101-ap3-stills-2026-12-17/R-modern-country-master-studio-still-nightstand-vase-2.png"
+   ]
+  },
+  {
+   "id": "8_nordic_H0_bench_basket",
+   "verdict": "owner",
+   "choice": "Recommended: the smaller size of the same card, D26 x H20, in cream cotton rope.",
+   "card_id": "basket-cj-jute-cotton-rope-cylinder-30-hall",
+   "sku": "CJYD195774301AZ (Cotton String White, Diameter 26 High 20)",
+   "reason": "The opening under the bench is about 30 cm high in the frame, so a 30 cm basket touches the seat rail, and both tries came out short (0.86 and 0.78 of the card). The same basket is sold at D26 x H20. It fits with air above it, keeps the approved product and colour, and still passes the count (at least 0.5% of the frame, over 50% visible). Moving the 30 cm basket in front of the bench instead, for example to (1.38, 6.95), cuts about 43% of it at the bottom edge and puts it in the walkway to the living room door. The other low basket in the pool, storage-basket-cj-cotton-rope-basket-43x33x19 (nordic 7.0), also fits, but at 25% margin and in a second typology.",
+   "slot_change_for_owner": "data/slots/hall.json by_style.nordic.slots.basket only: envelope_cm d [26, 34] and h [20, 30] (today d 28-34, h 26-30); plan_m.center [0.95, 6.73] (today [1.00, 6.85]). The move is 5 cm toward the wall and 12 cm toward the corner, so the basket shows about 80% instead of 64%.",
+   "instruction": [
+    "Hold until the owner says yes. Do not draw the 30 cm basket smaller.",
+    "After the yes: a new studio still at D26 x H20 (wider than tall, 1.3:1; the existing still is the 30 x 30 shape), then one default edit in H0.",
+    "Box: x about 363-549, front rim y about 1417, base y about 1559, which is cut slightly by the bottom edge. 7.1 px/cm. The front rim is clearly below the seat rail. Empty, two rope loop handles.",
+    "The jute option (v-basket-2) moves to the same size: CJYD195774304DW, same card, jute D26 x H20. Do not use basket-cj-jute-rope-cylinder (35 x 39)."
+   ],
+   "before_sale": "sourcing-agent: IL shipping for CJYD195774301AZ is not verified, and the 139 ILS price is for the 30 cm size. The D26 needs its own price.",
+   "evidence": [
+    "data/products/entrance/basket/basket-cj-jute-cotton-rope-cylinder-30-hall.json (options.skus)",
+    "assets/renders/fb119-rooms-2026-12-18/hall-prep/plate-nordic-hall-H0-e1.jpg",
+    "assets/renders/fb128-nordic-wheels-2026-12-19/sheet-nordic-H0-r3.jpg",
+    "status/fb128-nordic-wheels.json held.H0/d-basket and round7 B2",
+    "data/slots/hall.json slots.basket"
+   ]
+  }
+ ],
+ "run_list_effect": {
+  "drop": [
+   "RL-cond-nordic-master-MB0-d-nightstand-vase",
+   "RL-cond-nordic-hall-C0-d-ceiling-lights",
+   "RL-cond-modern-country-master-MB1-o2-bedding",
+   "RL-cond-nordic-hall-H0-d-key-tray (only if the QA-passed layers are found)"
+  ],
+  "release_after_prompt_fix": ["RL-fix-nordic-work-W0-d-magazine-holder"],
+  "add_now": ["modern-country nightstand-vase default, MB0 and MB1 (after the $0 re-cut and the QA silhouette check)"],
+  "add_after_owner_yes": ["modern-country basket, MB1 and MB0", "nordic H0 basket D26 x H20: still and edit"]
+ },
+ "flags": [
+  "F1: nordic MB0 d-magazine-r10, published at HD_PUBLIC=0, is the same wrong tub as W0: curved handle, near-level rim. It misrepresents the product and needs one edit in the run (about $0.13 with the retake factor), with the same reference and prompt as ruling 1. It is not in the list. RL-nordic-master-MB1-d-magazine-holder must use the same reference.",
+  "F2: the strip and wheel image wheel-studio/nordic/magazine-holder-cj-felt-log-basket.png also shows the tub. Switch the site to the fb123-post still after QA ($0). The M0-N living-room layer has raised straight handles and a dipped rim, so it is closer to the card: QA checks it against the SKU photos, no retake ruled here.",
+  "F3: RL-nordic-hall-C0-o2-ceiling-lights (silk pumpkin lantern) is a second japandi lantern, and data/slots/corridor.json replaces it in nordic. I recommend holding it until the drum is sourced, rather than paying for it."
+ ],
+ "images_not_opened": [
+  "All supplier SKU photos: they are remote URLs only, and I had no tool to fetch them. Shape and colour fidelity above rests on the cards' text, our stills and the QA records.",
+  "/tmp/claude-0/s/100825359818/scratchpad/hd/fb128/H0/d-console/layer.png: file does not exist here.",
+  "/tmp/claude-0/s/100825359818/scratchpad/hd/fb130/work/W0/d-magazine/layer.png: file does not exist here. W0 was judged from the review sheet."
+ ]
+}
