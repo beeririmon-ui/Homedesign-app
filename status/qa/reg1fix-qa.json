@@ -280,5 +280,120 @@
   "the repo test:all and render-agent's verify script were not run: nothing in the repo changed (the fixes are scratch copies); they run when the passing files are published",
   "no real phone; no motion",
   "the bench-pad colour judged in the tourstack composite, not under the site grade; no SKU photos opened (card hex only)"
- ]
+ ],
+ "round2": {
+  "id": "reg1fix2-qa",
+  "date": "2026-12-23",
+  "by": "qa-agent",
+  "spend_usd": 0,
+  "branch_head_judged": "d8792589",
+  "scope": "REG1FIX second $0 tries (render-agent manifest /tmp/claude-0/s/100825359818/scratchpad/hd/reg1fix2/fixes.json, sha256 of all 9 copies verified): B1 bench pad D1+D2 default and the D1 options light-grey and beige, B2 waffle throw, B3 floor lamp layer + refitted shadow, B4 armchair panelling + set-A-r1f copy. Read-only. No third try: every FAIL goes to the conditional paid job already in the run list.",
+  "method": [
+   "each frame composed with scripts/render/mock45/tourstack.py, published files vs the reg1fix2 copies put in place by path, crops at x1 and x2 (x4 only to locate a defect already seen at x2)",
+   "B1: own-pixel flatness (7x7 std < 1.5 inside alpha >= 250) and clipping (min RGB >= 250) counted, before and after",
+   "B2: composed with and without the tray/bowl rows (z <= 55)",
+   "B4: per-layer alpha read at the remaining mark",
+   "RND2 re-run in all 3 frames (old/new region for shadow files = shadow < 255)",
+   "sheet-r2.jpg read for orientation only; verdicts from our own composites",
+   "scratch: /tmp/claude-0/s/100825359818/scratchpad/qa-reg1fix2 (crops.py, rnd2one.py, out/)"
+  ],
+  "bottom_line": "1 PASS and 3 FAIL. PASS (publish): B2 the waffle throw. FAIL (run the paid job): B1 the bench pad (all four files), B3 the floor lamp, B4 the armchair panelling. RND2 0 in all 3 frames.",
+  "items": [
+   {
+    "item": "B1",
+    "name": "MC kitchen bench pad: D1 + D2 default, D1 options 3-light-grey and 2-beige",
+    "verdict": "FAIL (paid job runs)",
+    "severity": "medium (x1-x2, customer sees it)",
+    "checks": {
+     "colour_vs_card": "pass: D1/D2 ~67 / 1 / 9.5, grey 54 / 1 / 7, beige 59 / 1 / 16, as the card hexes in the room light",
+     "clipping": "pass: near-white pixels 0 in all (were the round-1 defect)",
+     "x1": "FAIL: the sunlit end is now a flat cream wash with no weave (flat own px 0 -> 5,802 in D1, 112 -> 10,573 in D2, 0 -> 7,008 in beige); beige: dark grey-green blotches in the middle of the pad top (canvas ~1120-1180 x 1095-1145, ~1030 x 1185) and at the lower-left front (~800-830 x 1245-1260)",
+     "x2_pasted": "FAIL: the plate-copy pixels left untouched now stand off the brightened pad as boxes: D2 a grey-green rectangle on the pad top at the cabinet (canvas ~450-510 x 1120-1135); D1 and options a ragged darker band along the back edge at the far end (canvas ~1480-1700 x 1040-1060)",
+     "shadow": "pass (unchanged)",
+     "fidelity_shape": "pass (alpha unchanged)",
+     "rnd2": "pass: D1 2 combos 0 px; D2 no wheels; default changed only inside the old/new regions"
+    },
+    "fix": "the conditional paid job in the run list (bench pad D1 and D2 re-edit), options rebuilt from it",
+    "owner": "render-agent"
+   },
+   {
+    "item": "B2",
+    "name": "M0-MC waffle throw: the old-bowl footprint",
+    "verdict": "PASS (publish)",
+    "checks": {
+     "x1": "pass",
+     "x2": "pass: both smooth remnants at the footprint ends are now waffle (7x7 std at the ends 22-25 -> 25-27, the rest of the throw 28-33); the bowl rim reads on waffle",
+     "pasted": "pass at x1-x2",
+     "fidelity": "pass: khaki waffle, period 8x6 as the throw; alpha unchanged",
+     "shadow": "pass (unchanged)",
+     "rnd2": "pass",
+     "for_information": "x4 only: a faint seam at the top of the fill and a few light specks at its right end (canvas ~1345-1365 x 1195-1215); without the bowl the fill shows a dark 1-2 px bar at its foot (~1292-1310 x 1222), hidden by the bowl in the tour. Re-look at the exposed throw when the paid tray + bowl retake lands (it is in that job's QA)"
+    },
+    "fix": null,
+    "owner": "coordinator / frontend-dev to publish (new -r2 file, FB39)"
+   },
+   {
+    "item": "B3",
+    "name": "M0-MC floor lamp layer + refitted shadow",
+    "verdict": "FAIL (paid job runs, ~$0.13)",
+    "severity": "medium (x2)",
+    "checks": {
+     "x1": "pass: the box round the shade is gone",
+     "x2_pasted": "FAIL: the neck under the shade is now a white lump with a chipped stem top (left step) where the metal socket was (canvas ~385-415 x 760-790); a small pale tab sticks out of the shade's lower-left rim (~362-373 x 757-761); the lower stem edges are ragged with dark specks and a purple pixel (~443 x 1285), and the base disc's right side ends in a straight dark cut (~525-545 x 1365-1400)",
+     "fidelity": "FAIL at x2: the card's turned stem and socket read broken at the neck",
+     "shadow": "pass: refit rmse 4.09, same direction and strength model, no old box",
+     "rnd2": "pass"
+    },
+    "fix": "the conditional paid lamp retake in the run list (1 edit ~$0.13)",
+    "owner": "render-agent"
+   },
+   {
+    "item": "B4",
+    "name": "M0-MC fixed-furniture armchair panelling + cushions set-A-r1f copy",
+    "verdict": "FAIL (paid job runs)",
+    "severity": "medium (x1-x2)",
+    "checks": {
+     "x1": "left of the back pass: the block and the straight top are gone, boards continue; right of the back FAIL: stepped blurred teal blocks with straight horizontal edges (canvas ~2410-2480 x 970-1100) are still there, x1 faint, x2 clear: the fix left the right-hand wall as published (fixes.json: 'the REG1FIX olive fill there is not carried over')",
+     "x2_pasted": "FAIL: also a small vertical tab at the top of the arm where the old back strip was (canvas ~2228-2234 x 998-1010): fixed-furniture alpha there has holes (153-201 in a column of 255) and set-A-r1f keeps a semi-alpha column (42 / 169) at x 2233-2234",
+     "set_A_r1f_copy": "alpha only lowered, RGB unchanged: 231 px lowered, 135 to 0 (the brief said 107), y 996-1011, x 2228-2251; not enough on its own (the column above stays)",
+     "fidelity": "pass: sofa, table, armchair unchanged",
+     "rnd2": "pass"
+    },
+    "fix": "the conditional paid panelling job in the run list; it must cover both sides of the back (x 2190-2480) and the tab at x 2228-2234 y 998-1010; keep the published set-A-r1f (do not publish this copy)",
+    "owner": "render-agent"
+   }
+  ],
+  "rnd2": {
+   "dining.modern-country.json": {
+    "combos": 2,
+    "changed_outside_union": 0,
+    "default_changed_outside_old_new_regions": 0
+   },
+   "dining-d2.modern-country.json": {
+    "combos": 0,
+    "changed_outside_union": 0,
+    "default_changed_outside_old_new_regions": 0
+   },
+   "living-room.modern-country.json": {
+    "combos": 0,
+    "changed_outside_union": 0,
+    "default_changed_outside_old_new_regions": 0
+   },
+   "note": "matches render-agent's rnd2.json; RND2 clean does not override the eye FAILs"
+  },
+  "publish": [
+   "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/sofa-cover/throw-cj-cotton-waffle-ruffle-khaki-150x200.png (reg1fix2 copy, sha256 682d7eb7...; as a new file per FB39)"
+  ],
+  "paid_jobs_to_run": [
+   "bench pad D1 + D2 (options rebuilt after)",
+   "floor lamp retake ~$0.13",
+   "armchair panelling (both sides of the back + the tab)",
+   "tray + bowl retake ~$0.13 (already queued from round 1)"
+  ],
+  "not_verified": [
+   "the site's FB16 grade and glows (tourstack does not apply them)",
+   "test:all and render-agent's verify script not run: nothing in the repo changed; they run at publish",
+   "no real phone; no SKU photos opened (card hex only)"
+  ]
+ }
 }
