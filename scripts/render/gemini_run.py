@@ -6,6 +6,10 @@ usage:
   python3 scripts/render/gemini_run.py mark <id> done --output <path> [--note ..]   a code job (clay, split, print) or a var2 row is done
   python3 scripts/render/gemini_run.py need <id>         run a conditional group edit (the hero gate failed for its group)
   python3 scripts/render/gemini_run.py preview <id>      the request body of one job, images replaced by their paths (no network)
+  python3 scripts/render/gemini_run.py runlist [--file status/run-list-2026-12-23.json] [--package 25] [--provider gemini]
+        FB132 dry run of the run list: no network, no key, nothing written. For every job of the packages up to --package:
+        each input file exists (or is made by an earlier job inside the same packages), the prompt is filled (no {placeholder},
+        no non-English text, no 'None'), and the request body builds for the config model and size. Exit 1 if any job fails.
 
 smoke test: --smoke --live --ids <a still id>   one t2i still (~$0.07) to check the key, endpoint and parsing; scratch only.
 filters: --batch AP2|AP3  --stage plate,hero,...  --style S  --room R  --ids id1,id2  --max-jobs N  --include-q
@@ -535,9 +539,73 @@ def report(a, sel, ran, waits, spent_plan, L, appr, live):
         print(f'  waiting: {v:5d}  {k}')
 
 
+def runlist(a):
+    """FB132: the dry run of status/run-list-*.json (no network: call() is never reached from here)."""
+    import re as _re
+    doc = C.load(a.file)
+    jobs = doc['jobs']
+    upto = float(a.package)
+    inpk = [j for j in jobs if j.get('package_usd') is not None and j['package_usd'] <= upto]
+    known, seen = {j['id'] for j in inpk}, set()
+    done = {(d['style'], d['frame'], d['slot']) for d in (doc.get('refresh') or {}).get('done') or []}
+    res, fails = [], []
+    for j in jobs:
+        if j not in inpk:
+            continue
+        seen.add(j['id'])
+        if j['provider'] != a.provider:
+            continue
+        why = []
+        if j['provider'] != 'code':
+            pr = j.get('prompt') or ''
+            if not pr.strip():
+                why.append('empty prompt')
+            ph = _re.findall(r'\{[A-Za-z_]+\}', pr)
+            if ph:
+                why.append('unfilled ' + ','.join(sorted(set(ph))))
+            if _re.search(r'[^\x00-\x7F]', pr):
+                why.append('non-English text in the prompt')
+            if _re.search(r'\bNone\b', pr):
+                why.append("'None' in the prompt")
+        paths = []
+        for i in j.get('inputs') or []:
+            pb, pth = i.get('produced_by'), i.get('path')
+            if pb:
+                if pb not in known:
+                    why.append(f'input made by {pb}, which is not in the packages up to ${upto:g}')
+                elif pb not in seen:
+                    why.append(f'input made by {pb}, which runs later')
+                paths.append(f'<output of {pb}>')
+            elif pth:
+                if not os.path.exists(C.rp(pth) if not os.path.isabs(pth) else pth):
+                    why.append('missing file ' + pth)
+                paths.append(pth)
+            else:
+                why.append('an input with neither a file nor a producing job')
+        for d in j.get('depends_on') or []:
+            if d and d not in known:
+                why.append(f'depends on {d}, not in the packages')
+        if j['provider'] == 'gemini':
+            stage = 'still' if j['kind'] in ('still', 'fix-still') else 'wheel'
+            model, payload = body(dict(j, stage=stage), j.get('prompt') or '', paths, dry=True)
+            want = '1K' if stage == 'still' else '2K'
+            got = (payload.get('response_format') or {}).get('image_size') or ((payload.get('generationConfig') or {}).get('imageConfig') or {}).get('imageSize')
+            if model != CFG['models']['nano-banana-2']['id'] or got != want:
+                why.append(f'body: model {model}, size {got} (want {want})')
+            if len([x for x in payload.get('input') or [] if x.get('type') == 'image']) != len(paths):
+                why.append('body: image count')
+        res.append(j['id'])
+        if why:
+            fails.append((j['id'], why))
+    print(f"RUNLIST DRY-RUN ({a.provider}, packages up to ${upto:g}): {len(res)} jobs checked, {len(res) - len(fails)} pass, {len(fails)} fail; no network, nothing written")
+    for jid, why in fails[:40]:
+        print('  FAIL', jid, '|', '; '.join(why))
+    return 1 if fails else 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description='FB101 Gemini runner (dry-run by default)')
-    ap.add_argument('cmd', nargs='?', default='run', choices=['run', 'status', 'mark', 'need', 'preview'])
+    ap.add_argument('cmd', nargs='?', default='run', choices=['run', 'status', 'mark', 'need', 'preview', 'runlist'])
     ap.add_argument('arg', nargs='*')
     ap.add_argument('--jobs', default=C.rp(CFG['jobs_file']))
     ap.add_argument('--ledger', default=C.rp(CFG['ledger_file']))
@@ -558,10 +626,18 @@ def main(argv=None):
     ap.add_argument('--show', type=int, default=15)
     ap.add_argument('--smoke', action='store_true', help='one studio still only (API check); bypasses the batch approval for that one call, cap $0.50')
     ap.add_argument('--output')
+    ap.add_argument('--file', default=C.rp('status', 'run-list-2026-12-23.json'), help='runlist: the run list')
+    ap.add_argument('--package', default='25', help='runlist: the packages up to this many USD (10, 25, 50, 100)')
+    ap.add_argument('--provider', default='gemini', help='runlist: gemini | code')
     ap.add_argument('--note', default='')
     a = ap.parse_args(argv)
     if a.cmd == 'run':
         return run(a)
+    if a.cmd == 'runlist':
+        if a.live:
+            print('refused: runlist is a dry run only (FB132: preparation is not an approval to spend)')
+            return 2
+        return runlist(a)
     L = Ledger(a.ledger)
     if a.cmd == 'mark':
         jid, state = a.arg[0], (a.arg[1] if len(a.arg) > 1 else 'done')

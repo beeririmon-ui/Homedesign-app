@@ -1,4 +1,4 @@
-"""fill.py: fills the stage templates in this folder (plate, hero, group_edit, wheel_option, still, clay) from the
+"""fill.py: fills the stage templates in this folder (plate, hero, group_edit, wheel_option, default_on_plate, still, clay) from the
 brief/selection scene text, the slot and the product card. Pure text, no network.
 
 The templates keep the wording of the prompts that passed (each file's first line names its source)."""
@@ -189,9 +189,10 @@ def facts(card: dict | None, option=None, slot_name: str = '') -> dict:
                 continue
             for v in ax.get('values') or []:
                 lab = str(v.get('label_src') or v.get('label_he') or '')
-                for cand in {lab, ' '.join(lab.split()[:-1]) if len(lab.split()) > 1 else ''}:
+                for cand in sorted({lab, ' '.join(lab.split()[:-1]) if len(lab.split()) > 1 else ''}, key=lambda t: (-len(t), t)):  # FB132: a set iterated by hash order made the name differ run to run
                     if len(cand) > 2 and v.get('id') != ov.get('id'):
                         name = re.sub(r'(?i),?\s*\b' + re.escape(cand) + r'\b', '', name).strip(' ,')
+        name = re.sub(r'\s+', ' ', re.sub(r"''|\"\"|\(\s*\)", ' ', name)).strip(' ,')  # FB132: no empty quotes left by a removed label
     return dict(card_id=card['id'], card=card.get('_path'), name=name, size_cm=size, size_words=size_words,
                 proportion=proportion, hex=hexc, hex_src=hex_src, colour_words=colour_words, material=material,
                 texture=card.get('texture') or '', finish=card.get('finish') or '', lamp=is_lamp,
@@ -252,6 +253,7 @@ def group_edit(ctx: dict, items: list) -> str:
                    f', {f["material"]}' + (f', {f["texture"]}' if f.get('texture') else '') +
                    f', {f["colour_words"]}{_hx(f)}. Same place, true to its size.'
                    + (' Switched on, its glow where the brief puts it.' if f.get('lamp') else ''))
+    ctx = dict(dict(verb='change', shadow_side=SHADOW_DEFAULT, fixed_line='', nothing_else=NOTHING_ELSE), **ctx)
     return fill('group_edit', refs_line=refs_line, n=len(items), edit_lines='\n'.join(out), **ctx)
 
 
@@ -259,21 +261,174 @@ SURFACE = {'floor': 'the floor', 'wall': 'the wall', 'window': 'the window revea
            'surface': 'the surface it stands on', 'bed': 'the bed'}
 
 
-def wheel_option(default_f: dict, opt_f: dict, slot: dict) -> str:
+def wheel_option(default_f: dict, opt_f: dict, slot: dict, frame: dict | None = None) -> str:
+    """FB132: frame (optional) = {'shadow_side', 'fixed_words', 'share_h'}: the frame facts the run list measures.
+    Without it (registry.py) every new line falls back to a safe generic sentence, so no placeholder is left."""
+    frame = frame or {}
     surface = slot.get('placement_detail') or SURFACE.get(slot.get('placement') or opt_f.get('placement') or '', 'the surface it stands on')
     surface = surface if surface.startswith('the ') else 'the ' + surface
     dh = (default_f.get('size_cm') or {}).get('height')
     oh = (opt_f.get('size_cm') or {}).get('height')
-    size_ratio = f', about {oh / dh:.2f} times its height' if dh and oh and abs(oh / dh - 1) > 0.05 else ''
+    size_ratio = f', about {oh / dh:.2f} times the height of the old one' if dh and oh and abs(oh / dh - 1) > 0.05 else ''
+    share_line = f'; from its lowest to its highest point it is {frame["share_h"]} of the height of image 1' if frame.get('share_h') else ''
     lamp = ' Switched on, with its glow where the old one had it; the soft warm light on the wall below each lamp exactly as it is.' if opt_f.get('lamp') else ''
-    branch = ' Keep the same branch.' if 'vase' in (slot.get('id') or '') else ''
+    branch = ' Keep the same branch.' if 'vase' in (slot.get('id') or '') and frame.get('branch') else ''
     return fill('wheel_option',
-                default_words=f'{default_f.get("name", "default product")} ({default_f.get("colour_words", "")})',
-                default_short=(default_f.get('name') or 'old one').split(',')[0],
-                product_words=f'{opt_f["name"]} ({opt_f["colour_words"]})',
+                default_words=f'{short_name(default_f) if default_f else "default product"}' + (f' ({default_f.get("colour_words", "")})' if default_f.get('colour_words') else ''),
+                default_short=short_name(default_f) if default_f else 'old one',
+                product_words=f'{clean_name(opt_f)} ({opt_f["colour_words"]})',
+                count_words=count_words(opt_f),
                 size_words=opt_f['size_words'] + (f', {opt_f["proportion"]}' if opt_f.get('proportion') else ''),
-                material=opt_f['material'], colour_words=opt_f["colour_words"] + (f', {opt_f["hex"]}' if opt_f.get('hex') else ''),
-                not_line='', size_ratio=size_ratio, surface=surface, lamp_line=lamp, branch_line=branch)
+                material=latin(pick_alt(opt_f['material'], opt_f)) or 'as on the card', colour_words=opt_f["colour_words"] + (f', {opt_f["hex"]}' if opt_f.get('hex') else ''),
+                not_line=(' It is not ' + opt_f['shape']['not'].rstrip('. ') + '.') if (opt_f.get('shape') or {}).get('not') else '',
+                size_ratio=size_ratio, share_line=share_line, unit_line=unit_line(opt_f), empty_line=empty_line(opt_f),
+                surface=surface, shadow_side=frame.get('shadow_side') or SHADOW_DEFAULT,
+                lamp_line=lamp, branch_line=branch, fixed_line=fixed_line(frame.get('fixed_words'), slot.get('id') or ''),
+                nothing_else=nothing_else(opt_f))
+
+
+def default_on_plate(f: dict, frame: dict, ref_idx: int | None, n_refs: int) -> str:
+    """FB132: one default product added to the plate crop (the FB128/FB130 chain). frame = {'placement_words',
+    'share_h', 'share_w', 'shadow_side', 'light_words', 'fixed_words'}."""
+    refs_line = ''
+    if n_refs == 1:
+        refs_line = ' Image 2 is our own studio photo of the product, a shape and colour reference only.'
+    elif n_refs > 1:
+        refs_line = f' Images 2 to {n_refs + 1} are our own studio photos, shape and colour references only.'
+    lamp = (' It is switched on at 50%: warm 2700 K light inside the shade and a soft warm pool on the wall or surface just around it, no beam, no hard edge.'
+            if f.get('lamp') else '')
+    tex = f', {f["texture"]}' if f.get('texture') else ''
+    return fill('default_on_plate', refs_line=refs_line, count_words=count_words(f), product_words=clean_name(f),
+                ref_words=(f', the product in image {ref_idx}' if ref_idx else ''), size_words=f['size_words'],
+                proportion_words=(f', {f["proportion"]}' if f.get('proportion') else ''), material=latin(pick_alt(f['material'], f)) or 'as on the card',
+                texture_words=(', ' + latin(pick_alt(f['texture'], f))) if latin(f.get('texture') or '') else '', colour_words=f['colour_words'] + _hx(f),
+                placement_words=frame.get('placement_words') or 'In its place in the room, as the clay box shows.',
+                true_size_line=true_size_line(frame),
+                unit_line=unit_line(f), empty_line=empty_line(f), lamp_line=lamp,
+                light_words=frame.get('light_words') or 'the daylight of image 1', shadow_side=frame.get('shadow_side') or SHADOW_DEFAULT,
+                fixed_line=fixed_line(frame.get('fixed_words'), f.get('slot') or ''), nothing_else=nothing_else(f))
+
+
+def true_size_line(frame: dict) -> str:
+    """the share of image 1 only where the clay box is the card's own size (size_src 'card ...'), else the card cm alone"""
+    h, w = frame.get('share_h'), frame.get('share_w')
+    if h:
+        return f'True size: from its lowest to its highest point it is {h} of the height of image 1{w or ""}; draw it exactly that size, not larger and not smaller.'
+    if w:
+        pc = re.search(r'(\d+)%', w).group(1)
+        return f'True size: from end to end it is about {pc}% of the width of image 1; draw it exactly that size, not larger and not smaller.'
+    return 'True size: exactly its card size in centimetres against the furniture of image 1, not larger and not smaller.'
+
+
+SHADOW_DEFAULT = 'away from the window light'
+NOTHING_ELSE = 'no extra plant, flower, book, magazine, toy, towel, blanket, cushion, candle, vase, tray or lamp'
+CONTAINERS = ('basket', 'tray', 'bowl', 'box', 'boxes', 'bin', 'storage', 'holder', 'caddy', 'crate', 'dish', 'organizer', 'organiser', 'planter', 'pot', 'umbrella')
+
+
+def clean_name(f: dict) -> str:
+    """the product in plain words: the stills-shape name, else the card name without supplier tags, alternatives
+    ("walnut or beech"), non-Latin script or marketing tails (FB132: the K-boy/K-girl walnut pen cup; Korean text)."""
+    sh = f.get('shape') or {}
+    n = sh.get('name') or f.get('name') or f.get('card_id') or 'the product'
+    n = re.sub(r'\((?:[^()]*\b(?:CJ|AliExpress|AE|listing|supplier)\b[^()]*)\)', '', n)
+    n = re.sub(r'[^\x00-\x7F]+', '', n)
+    n = pick_alt(n, f)
+    parts = [p.strip() for p in n.split(',') if p.strip()]
+    n = ', '.join(parts[:3]) if parts else n
+    n = re.sub(r'\s+', ' ', n).strip(' ,;-') or 'the product'
+    if len(n) > 72 and not sh.get('name'):  # a marketplace title: the slot noun and the material say it better
+        noun = (f.get('slot') or 'product').replace('-', ' ')
+        mat = latin(pick_alt(f.get('material') or '', f)).split(',')[0].strip().lower()
+        n = f'{noun} in {mat}' if mat and mat != 'as on the card' else ' '.join(n.split()[:9])
+    return n
+
+
+def short_name(f: dict) -> str:
+    return re.sub(r'\s*\([^)]*\)', '', clean_name(f)).split(',')[0].strip() or 'old one'
+
+
+def latin(text: str) -> str:
+    """drop the parts of a card field that are not in English (Hebrew notes, Korean or Chinese supplier text)"""
+    if not text:
+        return text
+    parts = [x.strip() for x in re.split(r'[,;]', text)]
+    return ', '.join(x for x in parts if x and not re.search(r'[^\x00-\x7F]', x))
+
+
+def _opt_words(f):
+    w = ' '.join(str(v) for v in ((f.get('option') or {}).values() if isinstance(f.get('option'), dict) else [f.get('option') or '']))
+    return {x for x in re.findall(r'[a-z]{3,}', (w + ' ' + (f.get('option_value') or '') + ' ' + (f.get('colour_words') or '')).lower())}
+
+
+def pick_alt(text: str, f: dict) -> str:
+    """'solid black walnut or solid beech' -> 'solid beech' when the sold option is beech; an alternative that names
+    no option word keeps its first part. Only 'A or B' inside one clause is touched."""
+    if not text or ' or ' not in text:
+        return text
+    want = _opt_words(f)
+
+    def one(m):
+        a, b = m.group(1), m.group(2)
+        wa, wb = set(re.findall(r'[a-z]{3,}', a.lower())), set(re.findall(r'[a-z]{3,}', b.lower()))
+        if want & wb and not want & wa:
+            return b
+        return a
+    return re.sub(r'([^,;()]+?) or ([^,;()]+)', one, text)
+
+
+NUM = {'2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight'}
+
+
+def piece_count(f: dict):
+    """(n, noun) of the sold unit from the stills-shape unit, the card name or the size words, else (None, None)."""
+    sh = f.get('shape') or {}
+    txt = ' '.join(str(x) for x in (sh.get('unit'), f.get('name'), f.get('card_id'))).lower()
+    m = re.search(r'set[ -]?of[ -]?(\d)|(\d)\s*(?:pcs|pieces|-piece|piece)\b|(\d)\s+(?:brass |wooden |wood |oak |black |white )?(pegs|hooks|knobs|panels|candles|candle holders|boxes|baskets|plates|bowls|cups|mugs|jars)\b|\b(\d)\s*-?\s*(pegs|hooks)\b', txt)
+    if m:
+        n = next(g for g in m.groups()[:3] + (m.group(5),) if g)
+        noun = m.group(4) or m.group(6) or 'pieces'
+        return int(n), noun
+    if re.search(r'\bpair\b|set ?of ?2\b|set2\b|\b2 ?pcs\b', txt):
+        return 2, 'pieces'
+    return None, None
+
+
+def count_words(f: dict) -> str:
+    n, noun = piece_count(f)
+    if n and n > 1:
+        return f'a set of exactly {NUM.get(str(n), n)} {noun} (count them: {n}, no more, no fewer):'
+    return 'one'
+
+
+def unit_line(f: dict) -> str:
+    n, noun = piece_count(f)
+    return f'Exactly {n} {noun}, as sold: count them. ' if n and n > 1 else ''
+
+
+def is_container(f: dict) -> bool:
+    t = ' '.join(str(x) for x in (f.get('slot'), f.get('category'), f.get('card_id'))).lower()
+    return any(re.search(r'\b' + w + r'\b', t) for w in CONTAINERS) and not f.get('lamp') and 'vase' not in t
+
+
+def empty_line(f: dict) -> str:
+    return ('It is sold empty and shown empty: nothing inside it or on it (no towels, toys, teddy, ball, blanket, books, '
+            'plants or props). ') if is_container(f) else ''
+
+
+def nothing_else(f: dict) -> str:
+    return NOTHING_ELSE + (', and nothing inside the ' + (f.get('slot') or 'product').replace('-', ' ') if is_container(f) else '')
+
+
+BED_TEXTILES = ('bedding', 'bedspread', 'throw', 'pillowcases', 'pillowcase', 'cushions', 'bench-throw', 'quilt')
+
+
+def fixed_line(words, slot: str = '') -> str:
+    if not words:
+        return ''
+    tail = ('; where the bedding meets the bed frame, the frame stays in front: the footboard and the rails are never covered, lowered or redrawn'
+            if slot in BED_TEXTILES and 'bed' in words else '')
+    return (f' The fixed furniture ({words}) is part of the room: it stays exactly as in image 1, never redrawn, moved, '
+            f'lowered or covered{tail}.')
 
 
 def _hx(f):
@@ -326,10 +481,12 @@ def still(f: dict, unit: str | None = None) -> str:
     lit = 'The lamp is switched on and glows a warm 2700 K from within; the light stays inside the shade and does not light the backdrop around it. ' if (f.get('lamp') or sh.get('lit')) and not sh.get('unlit') else ''
     if sh.get('unlit'):
         lit = 'The lamp is switched off. '
-    return fill('still', unit=unit or unit_of(f), name=sh.get('name') or f['name'], shape_words=shape,
-                material_words=f'Material: {f["material"]}. ', texture_words=(f'Texture: {f["texture"]}. ' if f.get('texture') else ''),
+    return fill('still', unit=unit or unit_of(f), name=clean_name(f), shape_words=shape,
+                material_words=f'Material: {latin(pick_alt(f["material"], f)) or "as described"}. ', texture_words=(f'Texture: {latin(pick_alt(f["texture"], f))}. ' if latin(f.get('texture') or '') else ''),
                 colour_words=f['colour_words'], hex=_hx(f),
-                unit_note=(' ' + sh['unit_note'].rstrip('. ') + '.') if sh.get('unit_note') else '', placement_words=staging(f), lit=lit)
+                unit_note=(' ' + sh['unit_note'].rstrip('. ') + '.') if sh.get('unit_note') else '',
+                count_line=(' ' + unit_line(f).strip()) if unit_line(f) else '', empty_line=(' ' + empty_line(f).strip()) if empty_line(f) else '',
+                placement_words=staging(f), lit=lit)
 
 
 def clay(ctx: dict) -> str:

@@ -1,0 +1,116 @@
+{
+ "id": "fb132-prep-qa",
+ "date": "2026-12-23",
+ "by": "qa-agent",
+ "scope": "FB132 QA, $0, two items: (1) the nordic H0 key-tray wheel (d-console default, v-key-tray-2, v-key-tray-3) from the halo_scan QA copies; (2) the modern-country nightstand-vase studio-still recut. EFF1.2: changed-only, plus the checks the manager asked for. Nothing was rendered, spent, published or approved.",
+ "inputs": {
+  "rulings": "status/design-rulings-fb132-2026-12-23.json (4_nordic_H0_key_tray, 7_mc_nightstand_vase_default)",
+  "run_list": "status/run-list-2026-12-23.json (RL-cond-nordic-hall-H0-d-key-tray, RL-code-nordic-hall-H0-key-tray-wheel)",
+  "qa_history": "status/qa/fb128-nordic-wheels-qa.json (layers.H0.d-console, v-key-tray-3; round5.layers.H0.v-key-tray-2)",
+  "h0_copies": "$HD_SCRATCH/fb132/H0-key-tray/ (halo-scan.json, manifest-scratch-H0.json, sheet-H0-key-tray-x2.jpg, zoom-edges-x6.jpg)",
+  "h0_originals": "$HD_SCRATCH/fb128/H0/",
+  "still": "assets/renders/fb132-recut-2026-12-23/R-modern-country-master-studio-still-nightstand-vase-2-recut.webp (+ index.json)",
+  "sku_photos": "$HD_SCRATCH/stills/sup/<card>/ only, viewed in scratch with python3 -I; never an input, never committed",
+  "qa_work": "/tmp/claude-0/s/100825359818/scratchpad/qa132/ (own composites of all 12 combinations, x1/x2/x3/x4/x6 crops, SKU contact sheets)"
+ },
+ "bottom_line": "Item 1 PASS: the H0 key-tray wheel may be published at HD_PUBLIC=0. Use the fb132 QA copies, and write the size-exception note on the row. Item 2 FAIL: the take-2 recut is a clean cut, but it shows the wrong product. The SKU is a tall pear-shaped glossy jug with a belly and a narrowed neck. Take 2 is a straight matte tapered tankard, and its proportions are also off. Take 3 (fb101-ap3) is round-bellied but squat, so neither take is right. Per ruling 7 'if_wrong': make a new still on Seedream. The MB0/MB1 vase jobs wait for it.",
+ "items": {
+  "1_nordic_H0_key_tray_wheel": {
+   "verdict": "PASS",
+   "exception_recorded": {
+    "verdict": "yes, at the ruling level",
+    "where": [
+     "status/design-rulings-fb132-2026-12-23.json 4_nordic_H0_key_tray: verdict 'exception', instruction 'Record size exception, w 0.90 of the card on the row. The page states 24.5 x 12 x 2'",
+     "status/run-list-2026-12-23.json RL-cond-nordic-hall-H0-d-key-tray (why: exception w 0.90) and RL-code-nordic-hall-H0-key-tray-wheel (gate: row note size exception)"
+    ],
+    "still_to_do_at_publish": "No manifest row exists yet, because nothing is published. The publish step (RL-code-nordic-hall-H0-key-tray-wheel) must write 'size exception, w 0.90 of the card (ruling design-rulings-fb132 #4)' on the d-console row/set in manifest-wheels-fb128-H0.json. Without that note, the publish fails this QA.",
+    "numbers": "d-console alpha bbox w 176 px (core about 172) against 192 px for 24.5 cm = 0.90-0.92; QA FB128 measured 0.89. Every figure is within the designer's -10/-11%. Root cause, for the record: the FB128 edit prompt asked for 'about 20 x 12 cm, 3 cm tall', not the card's 24.5 x 12 x 2."
+   },
+   "layers": {
+    "d-console": {
+     "card": "key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621 (24.5 x 12 x 2, SKU 12000045554299299)",
+     "file": "$HD_SCRATCH/fb132/H0-key-tray/d-console/layer.png sha256 69cd8ad3... = the FB128 original (unchanged by halo_scan)",
+     "verdict": "PASS (with the size exception)",
+     "fidelity": "PASS. A stadium-shaped travertine tray with a raised rim, warm beige and pitted, as in all 7 SKU photos. Size w 0.90 of the card: exception.",
+     "halo_fringe": "PASS. halo_scan is clean (ramp p95 0.95 px), with no ring at x1, x2 or x4.",
+     "shadow_contact": "PASS. A faint soft contact shadow (max 4%) under a dark base line. It sits on the console at x1-x2. Under the soft roof light, H0 shadows fall both ways, so no side conflicts.",
+     "back_rim_flat_stretch": "Below the threshold (for information). Rows 977-978, x about 1957-2030: the back rim's top edge is a straight lighter strip 1 px tall at x1, with small step ends. At x1 nobody can see it. At x2 it reads as the lit top of the rim. A stadium tray's long back edge is straight anyway. The step ends only read from x4. No fix (EFF1.3).",
+     "right_end": "Information. The right end is vertical at x 2100 for about 26 rows. That is the 2 cm wall below the end of the rim, not a clip: layer.cut.png reaches x 2101 too, and the cut box is 1926-2099. It reads at x2 as the tray's end wall."
+    },
+    "v-key-tray-2": {
+     "card": "key-tray-aliexpress-travertine-marble-jewelry-holder-099989 (10 x 20 slab, SKU 12000048223196222)",
+     "file": "$HD_SCRATCH/fb132/H0-key-tray/v-key-tray-2/layer.png sha256 d4c7c1d5... (the halo_scan fix: 27 px frame line at row 986, x 1949-1975, made transparent; no other pixel differs from 5bebdc94...)",
+     "verdict": "PASS",
+     "changed_only": "The 27 px island removal is correct. The line was a 1 px low-alpha line above the slab, it is gone, and nothing else changed.",
+     "fidelity": "PASS (round 5 unchanged). A flat rectangular cream travertine slab with pores, as in the SKU photos. w 157 px = 1.00 of 20 cm at 7.84 px/cm.",
+     "halo_fringe": "PASS after the fix. No ring at x1 or x2.",
+     "shadow_contact": "PASS. A soft contact shadow, max 9%.",
+     "known_low": "A known low finding is still present and is not re-raised: FB128-R5-2e in status/backlog-low.md. A small transparent pocket in the bottom-left of the front face (x about 1957-1990, y 1015-1018), dL about 4 against the face next to it. It reads only as a slightly milky base edge at x2 and shows clearly from x3. It stays in the backlog."
+    },
+    "v-key-tray-3": {
+     "card": "key-tray-aliexpress-acacia-oval-tray-590290 (Oval Tray A, 19 x 10.5, SKU 12000058553323695)",
+     "file": "$HD_SCRATCH/fb132/H0-key-tray/v-key-tray-3/layer.png sha256 a098b37d... = the FB128 original",
+     "verdict": "PASS",
+     "fidelity": "PASS. A stadium-shaped acacia tray with a rim, as in the SKU 'Oval Tray A'. w 155 px = 1.04 of 19 cm (refit 0.84 recorded). Colour: the median layer Lab (49, 13, 38) against SKU photo 01 (55, 15, 31). It is a little more golden under the room's warm light, as accepted in FB128 round 1. Not re-graded.",
+     "halo_fringe": "PASS. halo_scan is clean, with no ring at x1 or x2.",
+     "shadow_contact": "PASS. A soft contact shadow, max 6%.",
+     "back_rim_flat_stretch": "Below the threshold (for information). It is the same as d-console, a straight lighter strip about 35 px long on the back rim top, with step ends from x4. At x2 it reads as a rim highlight. No fix."
+    }
+   },
+   "rnd2": {
+    "verdict": "PASS",
+    "how": "My own composite: plate-nordic-hall-H0-e1 (Lanczos to 2720 x 1530), then the default stack of manifest-scratch-H0.json in z order (shadow multiply, layer over). The key-tray sets come from the fb132 QA copies. All 12 combinations are bench-throw 2 x wall-hooks 2 x key-tray 3.",
+    "result": "0 px changed outside the union of the swapped areas in all 12 combinations (the most changed inside the union is 69,120 px). It agrees with halo-scan.json rnd2 (published and with_fixes: 12 combos, 0).",
+    "overlap": "The key-tray area (bbox 1909-2106 x 964-1022) overlaps neither bench-throw nor wall-hooks, in any option (0 px). Each option's own check covers every combination."
+   },
+   "combos_eye": "x1 and x2 on the console, with all three options in the full stack: each looks natural, sits on the console top, and leaves no ghost of another tray (the plate e1 console is empty).",
+   "repo_checks": "python3 -m pytest scripts/render/tests: 14 passed.",
+   "publish_conditions": [
+    "Publish the three fb132 copies ($HD_SCRATCH/fb132/H0-key-tray/<step>/layer.png + shadow.png), as RL-code-nordic-hall-H0-key-tray-wheel lists. Do NOT take v-key-tray-2 from manifest-scratch-H0.json wheels.key-tray.sets: that path still points to the unfixed $HD_SCRATCH/fb128/H0/v-key-tray-2/layer.png (sha256 5bebdc94...). The published v-key-tray-2 layer must hash d4c7c1d5....",
+    "Write the size-exception note on the d-console row (above).",
+    "After the publish, run repocheck against the repo files: sha256 identical to the QA'd copies, and RND2 0 in the 12 combinations.",
+    "HD_PUBLIC=0 only."
+   ]
+  },
+  "2_mc_nightstand_vase_still_recut": {
+   "verdict": "FAIL",
+   "card": "nightstand-vase-cj-white-milk-jug-28 (28 x 15 cm, SKU CJYD276395101AZ, colour #F0ECE2)",
+   "file": "assets/renders/fb132-recut-2026-12-23/R-modern-country-master-studio-still-nightstand-vase-2-recut.webp (512 x 512)",
+   "sku_photos_viewed": "4 lifestyle photos in $HD_SCRATCH/stills/sup/nightstand-vase-cj-white-milk-jug-28/ (47dcc001, f1394545, f6222922, f75ec4c7), viewed in scratch with python3 -I only",
+   "checks": {
+    "whole_product": "PASS. The body, rim, spout, handle and handle opening are all present. The lit left side is intact, and the opening shows background.",
+    "halo_torn_matte": "PASS. There is no halo or torn edge at x1 or x2. The ring is clean to the eye, and index.json records 34 px lighter than the field by 1 L*. The recut fixes the FB122 torn matte.",
+    "shadow_side": "PASS. A single soft contact shadow falls right and down.",
+    "silhouette_vs_sku": "FAIL (product mismatch). All four SKU photos show a tall pear/teardrop jug. The neck is narrowed (about 0.68 of the belly), the body is widest about two-thirds down, and the foot is slightly narrower. It has an upturned pinched spout. A tall loop handle rises above the rim and joins the upper belly. The glaze is glossy white with sharp reflections. Take 2 is a straight conical tankard: widest at the foot, with no belly and no neck. Its handle runs from the rim to mid-body, and its finish is matte cream. This is the 'shape of another product' failure in the studio-stills table. Take 3 (fb101-ap3) is no fallback: its belly is round but squat and globular, with a short neck and a small handle, against a tall pear in the SKU.",
+    "proportions_vs_card": "FAIL. In the SKU photos the body H/W is about 1.69-1.72 (rim to foot over the belly, slightly foreshortened from above), against 1.87 on the card. Overall H/W including the handle is about 1.16-1.18. Take 2 measures about 2.3-2.4 (body only, 363 x about 155 px in the 512 still), which is +25% against the card. With the handle it is about 1.5, which is -19%. Either way it is outside +-8%.",
+    "colour_finish": "Note for the designer. The card's #F0ECE2 'milky warm white' is close to take 2's cream. But the SKU glaze is glossy in every photo, while ruling 7 says 'satin, one soft highlight'. The new still should show a glossy glaze with soft studio reflections, warm white.",
+    "pixcheck_dE": "Not run. The still fails on shape before these gates."
+   },
+   "fifteen_cm": {
+    "answer": "15 cm is the body (the belly diameter), not the handle.",
+    "evidence": "The card gives width 15 = depth 15, which is a diameter. In the SKU photos the body alone gives H/W about 1.7, close to 28/15 = 1.87. With the handle the overall H/W is about 1.17, which would mean an overall width of about 24 cm. QA estimate: the handle adds about 7.5 cm, so the overall width with spout and handle is about 22 cm.",
+    "px_for_the_defaults": "Use a body of 15 cm: MB0 about 84 px (5.6 px/cm) and MB1 about 57 px (3.8 px/cm). The handle extends beyond the body, to about 22 cm overall (about 123 px in MB0 and 84 px in MB1). Height 28 cm, as ruling 7 gives (156 / 106 px)."
+   },
+   "fix": {
+    "what": "A new studio still on Seedream (ruling 7 if_wrong; the two Gemini takes are used up). Per the spend rule, it needs the manager's go-ahead. Text only, with no SKU photo as input or reference.",
+    "describe": "A tall pear-shaped jug: narrowed neck about 0.68 of the belly, widest about two-thirds down, slightly narrower foot. Upturned pinched spout. Tall loop handle rising a little above the rim, from the rim down to the upper belly. Glossy warm-white glaze. Body H/W 1.87 (28 x 15 cm body), about 22 cm wide with the handle. Write what it is not: not a straight tapered tankard, and not a squat round-bellied pitcher.",
+    "owner": "render-agent (the still); master-designer (confirm the glossy finish against 'satin' in ruling 7)"
+   },
+   "blocks": "The MB0/MB1 nightstand-vase default jobs (ruling 7 'add_now') wait for a QA-passed still. The same applies to desk-vase and window-sill-vase if they reuse this take. They are the same product, so they also need a new still before their rooms run."
+  }
+ },
+ "publishable_now_hd_public_0": [
+  "nordic hall H0 key-tray wheel: d-console (default, size exception w 0.90 written on the row), v-key-tray-2 (the fb132 fixed copy, sha256 d4c7c1d5...), v-key-tray-3. Publish via RL-code-nordic-hall-H0-key-tray-wheel, from the fb132 copies."
+ ],
+ "not_publishable": [
+  "R-modern-country-master-studio-still-nightstand-vase-2-recut.webp: wrong silhouette against the SKU, so it does not go to the site, the wheel or the strip. It stays in assets/renders/fb132-recut-2026-12-23/ only as a record (FB39). Its index.json should be set to ok:false and qa:'FAIL fb132-prep-qa' by render-agent."
+ ],
+ "findings": [
+  {"id": "FB132-QA-1", "item": "H0 v-key-tray-2", "severity": "medium if missed (publish blocker)", "what": "In manifest-scratch-H0.json, the v-key-tray-2 set points to the unfixed fb128 file. Publish must use the fb132 copy.", "owner": "render-agent"},
+  {"id": "FB132-QA-2", "item": "H0 d-console", "severity": "publish condition", "what": "The size-exception note must be written on the manifest row at publish.", "owner": "render-agent"},
+  {"id": "FB132-QA-3", "item": "H0 d-console, v-key-tray-3 back rim", "severity": "for information (below threshold)", "what": "A flat lighter strip on the back rim top with step ends. It shows only from x4, and at x2 it reads as a rim highlight. No fix.", "owner": "-"},
+  {"id": "FB132-QA-4", "item": "MC nightstand-vase still recut", "severity": "high (product mismatch)", "what": "Straight tapered tankard against a pear-shaped glossy jug in the SKU, and proportions out of +-8%. A new Seedream still is needed.", "owner": "render-agent; master-designer for the finish"}
+ ],
+ "backlog_low": "No new entry. FB128-R5-2e (v-key-tray-2 base pocket) already covers the only low item.",
+ "counts": {"checked": 4, "pass": 3, "fail": 1, "combinations_rnd2": 12, "rnd2_outside": 0}
+}
