@@ -1,0 +1,211 @@
+"""prompt.py: the text that goes with a visitor's photo (FB134, FB137). Pure text, no network.
+
+The words are the designer's: the fixed prompt is read from docs/specs/design-your-room-r1-prompt.md section 3 at run time (its
+sha is kept with every job), and the phrases below are that section's tables. test_pilot.py checks that each one is still
+in the document, so a change there cannot be missed here.
+
+What the document does not have yet is a photo things have to leave (FB137). TAKE_OUT, CLEAN and ONE_PASS are this file's
+own draft, marked so in every job until master-designer passes it.
+"""
+from __future__ import annotations
+
+import hashlib
+import os
+import re
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DOC = os.path.join(REPO, 'docs', 'specs', 'design-your-room-r1-prompt.md')
+
+PLACE = {
+    'floor': 'It stands on the floor, its base inside the filled magenta shape',
+    'wall': 'It hangs flat on the wall, parallel to it, inside the outline',
+    'surface': "It stands on the {table}, its bottom on the outline's lower edge",
+    'hang': "It hangs from the ceiling by its own cord, straight up from the outline's top; where the photograph ends, the cord leaves the picture",
+    'cushions': 'It stands on the seat at the {left/right} end of the sofa, leaning on the backrest, filled and soft, its lower edge pressed a little into the seat',
+    'throw': 'It is folded lengthwise and laid over the {left/right} end of the sofa and down its front, inside the outline, in a few loose natural folds; it does not reach the floor',
+}
+EXTRA = {
+    'cushions': 'Its studio photo shows the empty flat cover; here the same cover is on a cushion',
+    'throw': 'Its studio photo shows it folded in a stack; here the same blanket is in use, the same weave, edge and fringe',
+    'art': 'A thin plain {frame} frame, 1 cm wide, around a blank warm-white sheet. Nothing is drawn on the sheet',
+    'art-row': '{units} equal frames in one row, 6 cm apart',
+    'lamp': 'It is switched on: the shade glows evenly, warm, {kelvin} K. In daylight this is a gentle glow, with only a faint warm light on the wall right behind the shade. Its cord goes down behind it and out of sight',
+    'basket': 'Empty, as sold',
+    'vase': 'Empty: no branch, no flower',
+    'candles': 'With one plain cream candle, not lit',
+}
+LIGHT = {
+    'side': 'The daylight comes from the {left}: each product is lighter on its {left} side and its shadow falls to the {right}, as soft as the shadows already in the photograph.',
+    'back': 'The window is behind the products: their side toward the camera is in soft shade, and their shadows fall toward the camera.',
+    'front': "The light comes from the camera's side: the products are evenly lit, and their shadows fall behind them.",
+    'unknown': 'The light has no clear direction: only a small soft shadow under each product.',
+}
+ROOM = {
+    'busy': 'The room is full of everyday things. Every one of them stays, where it is and as it is: clothes, toys, cables, papers. The products stand among them; they do not replace them.',
+    'dark': 'The photograph is dark, and it stays as dark. The products are as dim as the things beside them, with little colour and soft edges.',
+    'dark-lamp': 'Only the new lamp gives light: its shade glows, and a small pool of warm light falls on the wall and floor right beside it.',
+    'angle': 'The wall runs away from the camera at an angle: the products follow it, as their outlines do.',
+}
+FRAME = {'warm-modern': 'walnut', 'modern-country': 'walnut', 'nordic': 'black', 'japandi': 'black', 'boho': 'light oak', 'mediterranean': 'light oak'}
+DARK, TOO_DARK = 35, 20
+AGAIN = {'size': 'Item {k} came out {ratio} times its size: it must end at its outline', 'room': 'The {thing} changed: it stays exactly as in image 1'}
+
+# ---------- this file's own draft (FB137): what leaves the photo ----------
+OUT_GUIDE = 'Cyan stripes cover the things that leave the room.'
+TAKE_OUT = """THE THINGS THAT LEAVE. Take these {m} things out of image 1, each one covered with cyan stripes in image 2:
+{outs}
+Each one is gone completely, with everything that belongs to it: its shadow, its reflection, the light it gives, its cord and what is in it. What it hid is drawn as it must be there: the same floorboards with the same direction and joints, the same wall, the same fabric with the same weave and folds, the furniture behind it whole, in the same light and the same grain. No blur, no smooth patch, no stain, no outline and no shadow of the thing is left, and nothing new comes in its place{but}. A thing without cyan stripes stays, also when it looks alike or stands beside it."""
+AGAIN_OUT = 'The {thing} is still partly there: it must be gone completely, with its shadow'
+CLEAN = """Image 1 is a photograph of a real room, taken with a phone. It is the picture to edit. Keep its exact framing, camera, perspective and size: do not zoom, crop, widen or re-frame it.
+
+Image 2 is a guide drawn over the same photograph. {guide} The stripes are an instruction and never appear in the result.
+
+{take_out}
+
+THE ROOM. Everything else in image 1 stays exactly as it is, also what is not pretty: the walls and the marks on them, sockets, cables, the floor, the windows and the view, curtains, rugs, doors, all the other furniture and everything that lies on it or on the floor. Do not tidy, clean, repaint, straighten, brighten or improve the room. Nothing else is moved or removed, and nothing is added.
+
+{room_lines}
+No people, no animals, no text, no logo."""
+# the document's sentence -> the same sentence when things leave in the same pass
+ONE_PASS = [
+    ('The outlines, the numbers and the colour magenta are instructions and never appear in the result.',
+     OUT_GUIDE + ' The outlines, the stripes, the numbers and the colours magenta and cyan are instructions and never appear in the result.'),
+    ('Nothing is moved or removed to make space.', 'Nothing is moved or removed but the things listed as leaving.'),
+]
+
+
+def sha(s):
+    return hashlib.sha256(s.encode() if isinstance(s, str) else s).hexdigest()[:16]
+
+
+def document(path=DOC):
+    """(the fixed prompt of section 3, its paragraphs joined to one line each; the whole document)"""
+    with open(path, encoding='utf-8') as f:
+        doc = f.read()
+    m = re.search(r'^## 3\..*?^```\n(.*?)^```', doc, re.S | re.M)
+    if not m:
+        raise SystemExit('the fixed prompt is not where it was in ' + os.path.relpath(path, REPO))
+    raw = m.group(1).rstrip()
+    lines, out = raw.split('\n'), []
+    for line in lines:
+        s = line.strip()
+        fresh = not s or s.startswith('{') or re.match(r'Image \d|Images \d|No people', s) or not out or out[-1] == '' or re.fullmatch(r'\{[^}]*\}', out[-1])
+        if fresh:
+            out.append(s)
+        else:
+            out[-1] += ' ' + s
+    t = '\n'.join(out)
+    need = ['{last}', '{n}', '{for each item}', '{end}', '{light_line}', '{room_lines}', '{pieces}']
+    if [x for x in need if x not in t]:
+        raise SystemExit('the fixed prompt lost ' + ', '.join(x for x in need if x not in t))
+    return t, doc
+
+
+def num(v):
+    return '%g' % round(float(v), 1)
+
+
+def pct(v):
+    return num(v) if v < 10 else str(round(v))
+
+
+def size_words(i):
+    s = i['size']
+    if i['mount'] == 'textile':
+        a, b = sorted([s['w'], s.get('d') or s['w']])
+        return f'{num(a)} x {num(b)} cm' + (f', folded to about {num(a / 3)} cm wide' if i['kind'] == 'throw' else '')
+    d = f", {num(s['d'])} cm deep" if s.get('d') and i['mount'] != 'wall' else ''
+    return f"{num(s['w'])} cm wide{d} and {num(s['h'])} cm tall"
+
+
+WORDS = {2: 'two', 3: 'three', 4: 'four'}
+
+
+def item_line(t, i, H, room, style):
+    """one product in the document's words. i: a plan item with its card's words (name, material, colour, hex, kelvin, img)"""
+    k, u, art = i['n'], i['units'], i['kind'] == 'art'
+    place = PLACE.get(i['kind'] if i['mount'] == 'textile' else i['mount'])
+    if u > 1 and i['kind'] == 'cushions':
+        place = place.replace('It stands on the seat at the {left/right} end', 'One stands on the seat at each end').replace('leaning', 'each leaning').replace('its lower edge', 'the lower edge')
+    place = place.replace('{left/right}', i.get('end') or 'left').replace('{table}', {'living': 'coffee table', 'dining': 'dining table', 'work': 'desk'}.get(room, 'table'))
+    extra = []
+    if i.get('lamp'):
+        extra.append(EXTRA['lamp'].replace('{kelvin}', str(i.get('kelvin') or 2700)))
+    key = 'vase' if i['slot'].endswith('vase') else i['kind']
+    if key in EXTRA and (key != 'cushions' or i.get('flat')):
+        extra.append(EXTRA[key].replace('{frame}', FRAME[style]))
+    if art and u > 1:
+        extra.append(EXTRA['art-row'].replace('{units}', WORDS[u].capitalize()))
+    h = max(s['box'][3] for s in i['shapes'])
+    v = {'k': k, 'name_en': i['name_en'], 'source': 'no reference image' if art else f"from image {i['img']}", 'size': size_words(i), 'material': i['material'],
+         'colour words': i['colour'], 'hex': i['hex'], 'units': 'one piece' if u == 1 else f'{WORDS[u]} equal pieces, one inside each of the {WORDS[u]} outlines numbered {k}',
+         'placement': place, 'pct_h': pct(100 * h / H), 'extra': '. '.join(extra) + ('.' if extra else '')}
+    for a, b in v.items():
+        t = t.replace('{' + a + '}', str(b))
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def take_out(outs, comes_in):
+    rows = '\n'.join(f"- {o['name']}" for o in outs)
+    return TAKE_OUT.format(m=len(outs), outs=rows, but=' but the products below' if comes_in else '')
+
+
+def light_line(light):
+    if light in ('left', 'right'):
+        return LIGHT['side'].replace('{left}', light).replace('{right}', 'right' if light == 'left' else 'left')
+    return LIGHT[light]
+
+
+def room_lines(p, items):
+    out = [ROOM['busy']] if p.get('busy') else []
+    if p['L'] < DARK:
+        out.append(ROOM['dark'] + (' ' + ROOM['dark-lamp'] if any(i.get('lamp') for i in items) else ''))
+    if abs(p.get('wall_angle') or 0) > 12 and items:
+        out.append(ROOM['angle'])
+    if not items:  # nothing comes in: only what the lines say of the room
+        out = [x.split(' The products ')[0] for x in out]
+    return '\n'.join(out)
+
+
+def build(mode, p, items, outs, again=None):
+    """mode: 'one' (out and in together), 'clean' (out only), 'place' (in only). p: {room, style, light, busy, L, wall_angle, h}.
+    Returns (text, record)."""
+    t, _ = document()
+    rec = dict(doc_sha=sha(t), mode=mode, draft=bool(outs))
+    if mode == 'clean':
+        s = CLEAN.format(guide=OUT_GUIDE, take_out=take_out(outs, False), room_lines=room_lines(p, []))
+    else:
+        head, rest = t.split('{for each item}', 1)
+        row, tail = rest.split('{end}', 1)
+        n = sum(i['units'] for i in items)
+        last = max([i['img'] for i in items if i.get('img')] or [2])
+        s = head + '\n'.join(item_line(row.strip(), i, p['h'], p['room'], p['style']) for i in items) + tail
+        if last == 2:  # prints only: there is no studio photo to speak of
+            s = re.sub(r'Images 3 to \{last\}[^\n]*\n', '', s)
+        s = (s.replace('Images 3 to {last} are', 'Image 3 is' if last == 3 else f'Images 3 to {last} are').replace('{last}', str(last)).replace('{light_line}', light_line(p['light']))
+             .replace('{room_lines}', room_lines(p, items)))
+        s = s.replace('Add these {n} things', 'Add this one thing' if n == 1 else f'Add these {n} things').replace('{pieces}', str(n)).replace('{n}', str(n))
+        if mode == 'one' and outs:
+            for a, b in ONE_PASS:
+                if a not in s:
+                    raise SystemExit('the fixed prompt no longer says: ' + a)
+                s = s.replace(a, b)
+            s = s.replace('\nAdd th', '\n' + take_out(outs, True) + '\n\nAdd th', 1)
+    if again:
+        s += '\n' + ' '.join(x.rstrip('.') + '.' for x in again)
+    s = re.sub(r'[ \t]+\n', '\n', re.sub(r'\n{3,}', '\n\n', s)).strip()
+    return s, dict(rec, sha=sha(s), words=len(s.split()))
+
+
+def problems(s):
+    """what must never be sent"""
+    out = []
+    if re.search(r'\{[^}\n]*\}', s):
+        out.append('unfilled ' + ', '.join(sorted(set(re.findall(r'\{[^}\n]*\}', s)))))
+    if re.search(r'[^\x00-\x7F]', s):
+        out.append('text that is not English: ' + repr(''.join(sorted(set(re.findall(r'[^\x00-\x7F]', s)))[:12])))
+    if re.search(r'\bNone\b|\bnull\b|\bundefined\b|\bnan\b', s):
+        out.append('an empty value in the text')
+    if not s.strip():
+        out.append('no text')
+    return out

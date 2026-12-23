@@ -1,0 +1,10 @@
+{
+  "extends": "../../site/tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "typeRoots": ["../../site/node_modules/@types"],
+    "paths": { "@generated/*": ["../../site/.generated/*"], "@hd/shared": ["../../site/shared/src/index.ts"], "@hd/shared/*": ["../../site/shared/src/*"] }
+  },
+  "include": ["plan.mts"]
+}
