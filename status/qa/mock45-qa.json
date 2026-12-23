@@ -1,0 +1,218 @@
+{
+  "id": "mock45-qa-2026-12-23",
+  "date": "2026-12-23",
+  "by": "qa-agent",
+  "spend_usd": 0,
+  "scope": "MOCK45 (status/backlog-low.md MOCK45-L2, MOCK45-L3): only what changed. (1) The 8 fixed files of the 5 code fixes in $HD_SCRATCH/mock45/<repo path>, against the published originals. (2) An eye check of the top 10 of status/mock45-edge-scan-2026-12-23.json ranked. Judged at x1 and x2 on each frame's own plate, in the tour's stack order (scripts/render/mock45/tourstack.py; for the dining frames with a frame_id it is filtered by frame, see tool_findings T1). Nothing rendered, spent, published or approved.",
+  "inputs": [
+    "docs/studio-rules-digest.md (EFF1.2, EFF1.3, RND2)",
+    ".claude/skills/room-wheel/SKILL.md (6, 10)",
+    "status/backlog-low.md MOCK45-L2, MOCK45-L3",
+    "status/mock45-edge-scan-2026-12-23.json",
+    "scripts/render/mock45/ (tourstack.py, sheet.py, rnd2_check.py)",
+    "$HD_SCRATCH/mock45/fixes.json, rnd2.json",
+    "assets/renders/mock45-2026-12-23/sheet.jpg"
+  ],
+  "method": {
+    "integrity": "the sha256 of all 8 scratch files matches fixes.json; all 8 published originals match published_sha256",
+    "fidelity": "a per-pixel check between each original and its fix (the vase compared after the 21 px shift): the RGB of pixels that are opaque in both files is unchanged in every layer except the sconces (187 inpainted speck pixels). The vase is a pure integer shift, identical to the original (np.array_equal), with no alpha above row 21 lost",
+    "eye": "before/after crops composed with tourstack.Stack and the scratch overrides, at x2 and at x3 to x6 for detail. Verdicts are taken at x1 and x2 only (EFF1.3)",
+    "shadow_direction": "the offset of each wall product's shadow, from layer centroid to shadow centroid outside the layer, in master.warm-modern: wall shelf (+30, +32), framed-art (+106, +41) and (+72, +28), shelf vases (+54, +24) and (+49, +25). The light falls right and down",
+    "rnd2": "scripts/render/mock45/rnd2_check.py re-run independently (scratchpad qa45/rnd2-qa.log): master.warm-modern 35 combos, master.nordic 215, dining.japandi 2, living-room.modern-country 0 (no wheel). changed_outside_union 0 and default_changed_outside_old_new_regions 0 in every frame. RND2 all zero: reproduced"
+  },
+  "verdict": "4 of the 5 fixes PASS (publish 7 files); nordic MB0 curtains FAIL (keep the original; the code fix needs redoing). Top 10: 3 real visible defects that code can fix (ranks 1, 5/6, 8), 1 minor code fix (rank 7), 5 not defects (ranks 2, 3, 4, 9, 10). No retake is needed now.",
+  "fixes": [
+    {
+      "item": "wm-MB0-bedside-sconces (layer + shadow)",
+      "files": [
+        "assets/renders/master/warm-modern/stage1-2026-11-17/layers/bedside-sconces/wall-sconce-cj-travertine-cone-walnut-fb15.png",
+        "assets/renders/master/warm-modern/stage1-2026-11-17/shadows/bedside-sconces/wall-sconce-cj-travertine-cone-walnut-fb15.png"
+      ],
+      "result": "PASS",
+      "publish": true,
+      "fidelity": "pass: the travertine cones and walnut discs keep their colour and shape. Only alpha was lowered, plus 187 speck pixels inpainted and the restored 128 px corner",
+      "left_cone_corner": "pass at x1 and x2: the restored corner continues the cone line and reads as flat-coloured travertine. At x6 it has no texture and lacks the thin light lip of the cone's bottom rim. This is under the visibility threshold (for information only)",
+      "shadow": "pass: the new shadow is one-sided, offset (+7, +4), right and a little down. This is the same direction as every wall product in the frame (shelf, art and shelf vases, all right and down). The old shadow went all the way round, which was the halo the owner saw. It is gone",
+      "pasted_test": "before: fail (a ghost light crescent and specks beside the right disc, toothed disc rims, a cut-off corner on the left cone, and a dark ring all round). after: pass at x1 and x2. The cones sit on the wall with a cast shadow",
+      "rnd2": "pass (35 combos, 0 px)",
+      "for_information": "the left disc's right rim keeps a faint 2-3 px double edge at x2 (unchanged from before, not introduced by the fix)"
+    },
+    {
+      "item": "nordic-MB0-curtains",
+      "files": [
+        "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
+      ],
+      "result": "FAIL",
+      "publish": false,
+      "fidelity": "pass: the RGB is unchanged and alpha was only raised (664 px)",
+      "why": "the fix closed only the top 45 rows of the tear (y about 200-246). Between the detached left hem strip and the curtain body, a gap 8-12 px wide stays fully transparent for 216 rows (x about 383-393, y 246-479, alpha < 20). It shows the window frame of the plate as a light vertical slit, visible at x2 (and on the sheet's after detail). The partial fill also adds a new horizontal step at y about 246, where the closed part ends. fixes.json says the tear over 'x 377-390, y 200-470' was closed; it was not",
+      "pasted_test": "before: fail. after: still fail (the hem strip still reads as a loose ribbon beside the curtain)",
+      "rnd2": "pass (215 combos in master.nordic, 0 px)",
+      "fix": "render-agent, $0 code: fill the whole gap x 383-393, y 246-479 with alpha only raised and the local curtain colour, the same way as the 200-246 part, so the hem strip joins the body over its full height. Or, if the strip is not part of the product's edge, drop the detached strip back to the body's own edge. Then QA eye once (EFF1.3)."
+    },
+    {
+      "item": "nordic-MB0-bedding (r5-h1) and throw beige (r5-b1)",
+      "files": [
+        "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png",
+        "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png"
+      ],
+      "result": "PASS",
+      "publish": true,
+      "fidelity": "pass: the RGB is unchanged. The bedding only had alpha lowered (190 px); the throw only had alpha raised (217 px)",
+      "shadow": "unchanged (not touched)",
+      "pasted_test": "bedding: the dark ragged fragments on the sheet top edge (x 620-680, y 1005-1045) are gone at x2, so it passes. throw: the light slit under its top edge (x 2113-2137, y 1087-1097) and the drape notches are closed, so it passes",
+      "rnd2": "pass (215 combos, 0 px)",
+      "for_information": [
+        "bedding, left cover edge: the fix changed 0 px here. The light-grey wedge beside it is the plate's bed frame (as render-agent says), but its hard vertical left edge at x about 300, y about 1340-1420 is the layer's own edge: the layer carries dark wall pixels over the plate's bed frame there (plate RGB about 210 under, composite about 51). At x2 it reads as a bed-post corner, not as a cut, so it is under the threshold. It belongs with FB-R1-L2 (the same pattern in MB1) if the designer wants it.",
+        "throw frame: faint dark specks beside the hanging strand at about x 2387-2403, y 1127-1180 belong to a neighbouring slot, not to the throw. They show only at x3"
+      ]
+    },
+    {
+      "item": "japandi-D1-candle-holders",
+      "files": [
+        "assets/renders/dining/japandi/dj-2026-12-05/layers/D1/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders-fix1.png"
+      ],
+      "result": "PASS",
+      "publish": true,
+      "fidelity": "pass: the RGB is unchanged and alpha was only lowered (1155 px). The lava holders are untouched, and the candles keep their ivory colour. The removed rim was wall colour, not candle",
+      "shadow": "unchanged (not touched)",
+      "pasted_test": "before: fail (a light rim round both candles at x2). after: pass at x1. At x2 two traces are left, at the edge of visibility: 1-2 px bumps on the left candle's right edge (y about 775-785) and a small shoulder step on the left side of the right candle's tip. The candles are filler (rule c.1) and no product shape is wrong, so no retake",
+      "rnd2": "pass (2 combos, 0 px)",
+      "backlog_low": "the right candle tip's shoulder step, and the left candle's bumps, if the designer wants them gone: about 10 px in code, or one Gemini 2K edit (about $0.13). Not needed for launch"
+    },
+    {
+      "item": "mc-M0-vase (moved up 21 px, new contact shadow)",
+      "files": [
+        "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+        "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/vase/vase-cj-whitewashed-terracotta-amphora-28.png"
+      ],
+      "result": "PASS",
+      "publish": true,
+      "fidelity": "pass: a pure integer shift. Shifted back, the file is identical to the original, and nothing is lost at the top (rows 0-20 of the original were empty). Shape, colour and size are unchanged",
+      "shadow": "pass: a thin contact shadow on the sill top under the foot, which grounds the vase at x2. The sill is lit from the window behind, so a short contact line toward the camera is right. At x3 it reads slightly cool and hard (for information only)",
+      "pasted_test": "before: fail (the foot hangs about 21 px below the sill line over the green panelling, with nothing under it). after: pass at x1 and x2. It stands on the sill",
+      "rnd2": "no wheel in this frame (0 combos); the default composite changes only inside the old and new regions",
+      "publish_condition": "the tour's generated product box for this option (site/.generated/tour.living-room.modern-country.json slots[5].options[0].box, v 0.4105-0.5752 = y 628-880) is the old place. Rebuild the tour data (make-tour-rooms, with --write-pin for the changed sha256) after publishing, so the close-up box and highlight follow the 21 px move. Otherwise the box stays about 1.4% of the height too low. This is frontend-dev's step at publish, not a defect in the file."
+    }
+  ],
+  "top10": [
+    {
+      "rank": 1,
+      "frame": "dining.warm-modern.json",
+      "slot": "curtains",
+      "layer": "assets/renders/dining/warm-modern/stage1-2026-11-20/layers/D1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+      "class": "real visible defect, fixable in code",
+      "what": "white islands and broken bits of the curtain hem around the chair top, the table edge and under the table (about x 400-740, y 850-1050). They read as white specks at x2 and are already noticeable at x1. Re-checked with the frame filtered to D1 (tool_findings T1): they are real. This is the main tour style, so the customer sees it",
+      "fix": "render-agent, $0: drop the curtain's low-alpha islands and the hem pieces below the furniture's top edge that sit on the plate's chair and table (alpha only lowered), then QA x2",
+      "also_seen_in_this_crop": "D1 candle-holders (warm-modern): a flat dark parallelogram shadow right of the holder on the table (about x 690-740, y 905-920 in the plate), visible at x2. The same frame's table-runner has a frayed dark notched front edge. Both are outside the top 10; logged for the next scan, not ranked here"
+    },
+    {
+      "rank": 2,
+      "frame": "master.modern-country.json",
+      "slot": "bedding (option cotton-linen-gauze r2)",
+      "class": "not a defect",
+      "what": "the flags are the soft ramps of the fabric edge and the layer's bbox lines. At x2 the cover edges by both nightstands and the fringe spot at x 2025-2058, y 1256 are clean"
+    },
+    {
+      "rank": 3,
+      "frame": "dining-d2.japandi.json",
+      "slot": "tea-towel",
+      "class": "not a defect",
+      "what": "the shadow-ring is on a near-black cabinet, where the shadow cannot be seen. The towel edges are clean at x2"
+    },
+    {
+      "rank": 4,
+      "frame": "dining-d2.nordic.json (scan) -> really dining.nordic.json (D1N)",
+      "slot": "dining-rug",
+      "class": "not a defect (scan artefact)",
+      "what": "the row belongs to frame D1N, but the scan composed it on the D2N plate (tool_findings T1), where it wipes out furniture that is not there. On its own D1N plate the rug and the bench legs are clean at x2"
+    },
+    {
+      "rank": 5,
+      "frame": "work.warm-modern.json",
+      "slot": "planter (beige, default)",
+      "class": "real visible defect, fixable in code",
+      "what": "the rhapis layer carries the original light wall colour in the gaps between the fronds, mostly on the right half (about x 830-940, y 730-910). Over the darker cast shadow on the wall it shows at x2 as pale patches round the leaves, the 'halo/pasted' look. The edge flags (jag) on the frond tips are minor",
+      "fix": "render-agent, $0: key out the carried wall pixels inside the frond gaps (alpha only lowered where the colour matches the unshadowed plate wall), then QA x2. If keying eats the thin fronds, a retake is the fallback: 1 Gemini 2K edit, about $0.13 (designer's decision)"
+    },
+    {
+      "rank": 6,
+      "frame": "work.warm-modern.json",
+      "slot": "planter (grey option, fb82)",
+      "class": "real visible defect, fixable in code",
+      "what": "the same plant pixels as rank 5 (same geometry and the same scores), so it has the same carried-wall patches between the fronds",
+      "fix": "the same code pass as rank 5, applied to both files"
+    },
+    {
+      "rank": 7,
+      "frame": "living-room.mediterranean.json",
+      "slot": "wall-decor (niche trio)",
+      "class": "real visible defect, fixable in code (minor)",
+      "what": "the middle bottle (x 2427-2461, y 862-937) has a 1-2 px light cut rim on its right edge and a dark shading on both sides. At x2 it looks slightly cut out. The right jar's left edge has a small light notch. It is small, in a menu style, and soft at x1",
+      "fix": "render-agent, $0: trim the 1-2 px light rim (alpha only lowered), and make the bottle's shadow one-sided, toward the frame's light. Backlog-low unless it is grouped with the rank 8 pass"
+    },
+    {
+      "rank": 8,
+      "frame": "living-room.mediterranean.json",
+      "slot": "planter (olive in wide-lip pot)",
+      "class": "real visible defect, fixable in code",
+      "what": "two things show at x2: (a) a light horizontal seam with a stray stub across the olive trunk (about x 1000-1030, y 1128-1132); (b) a pale ghost halo of the pot's outline on the wall, in light arcs left and right of the pot above the rim (about x 900-960 and 1080-1120, y 1060-1200). This is the light 'silhouette' the owner described",
+      "fix": "render-agent, $0: inpaint the trunk seam (about 30 px, the trunk's own colour) and fill the light gap in the shadow file round the pot, so the shadow is continuous. Then QA x2"
+    },
+    {
+      "rank": 9,
+      "frame": "dining-d2.nordic.json (scan) -> really dining.nordic.json (D1N)",
+      "slot": "bench-pad",
+      "class": "not a defect (scan artefact)",
+      "what": "the same cause as rank 4: a D1N row composed on the D2N plate. On D1N the pad sits on the bench frame, clean at x2"
+    },
+    {
+      "rank": 10,
+      "frame": "master-mb1.modern-country.json",
+      "slot": "bedding (option cotton-linen-gauze b1)",
+      "class": "not a defect",
+      "what": "the ramp flags are the bbox top rows (y 818-820), where nothing shows. A small dark speck where the cover meets the throw at the head (about x 390-410, y 945-950) is in the default too, and is under the threshold at x2"
+    }
+  ],
+  "tool_findings": [
+    {
+      "id": "T1",
+      "severity": "low (tool, not seen by the customer; must be fixed before the scan's dining verdicts are used)",
+      "owner": "render-agent",
+      "what": "tourstack.Stack filters rows by frame only when the config has manifest_frame. It ignores frame_id, which the site's split-manifest adapter uses. So six configs compose the rows of both frames on one plate: dining.nordic, dining-d2.nordic, dining.warm-modern, dining-d2.warm-modern, dining.modern-country and dining-d2.modern-country. For example, dining.nordic and dining-d2.nordic each get all 20 rows, but D1N has 7. This makes ranks 4 and 9 artefacts, and the other dining entries of the 526-row ranking (and their RND2, if run) are unreliable. None of the 5 MOCK45 fix frames is affected (master.*, living-room.modern-country and dining.japandi use manifest_frame or have no split).",
+      "fix": "in Stack.__init__, use c.get('frame_id') like manifest_frame for the row and light filter (r['frame'] == frame_id). Then re-run edge_scan.py for those six configs only"
+    },
+    {
+      "id": "T2",
+      "severity": "low (documentation)",
+      "owner": "render-agent",
+      "what": "fixes.json's curtains note says the tear over 'y 200-470' was closed; only y 200-246 was. And the bedding note's 'step-notch ... closed' is 0 px. The fix notes should state what was measured, not what was intended"
+    }
+  ],
+  "publish_list": [
+    "assets/renders/master/warm-modern/stage1-2026-11-17/layers/bedside-sconces/wall-sconce-cj-travertine-cone-walnut-fb15.png",
+    "assets/renders/master/warm-modern/stage1-2026-11-17/shadows/bedside-sconces/wall-sconce-cj-travertine-cone-walnut-fb15.png",
+    "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png",
+    "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png",
+    "assets/renders/dining/japandi/dj-2026-12-05/layers/D1/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders-fix1.png",
+    "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+    "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/vase/vase-cj-whitewashed-terracotta-amphora-28.png"
+  ],
+  "keep_original": [
+    "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
+  ],
+  "publish_notes": "publishing is render-agent's (wheel/publish.py), then the pins (--write-pin) and the tour build. The master.nordic pin changes for bedding and throw only. Rebuild the modern-country tour data for the vase box (see the vase's publish_condition)",
+  "next": [
+    {"who": "render-agent", "what": "curtains: redo the code fill over the full gap (x 383-393, y 246-479)", "usd": 0},
+    {"who": "render-agent", "what": "code pass on top-10 ranks 1, 5+6, 8 (and 7 if grouped)", "usd": 0},
+    {"who": "render-agent", "what": "tourstack frame_id filter (T1), then re-scan the six dining configs", "usd": 0},
+    {"who": "master-designer", "what": "only if the rank 5/6 keying fails: a rhapis retake", "usd": 0.13}
+  ],
+  "backlog_low": [
+    "japandi D1 candles: the right candle tip's shoulder step and the left candle's 1-2 px edge bumps (at the edge of visibility at x2)",
+    "nordic MB0 bedding: the layer's vertical left edge over the plate's bed frame (x about 300, y 1340-1420), with FB-R1-L2",
+    "wm MB0 sconces: the left disc's faint double right rim",
+    "mediterranean M0 wall-decor: the middle bottle's light rim (rank 7), unless it is done with rank 8",
+    "warm-modern D1: the flat dark candle-holder shadow parallelogram and the runner's notched front edge (seen beside rank 1, to be confirmed in the re-scan)"
+  ]
+}
