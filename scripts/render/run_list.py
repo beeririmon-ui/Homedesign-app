@@ -389,7 +389,7 @@ HELD = {  # owner/designer holds (status files): never run until answered
     ('modern-country', 'MB0', 'pendant'): 'out of both frames by the brief', ('modern-country', 'MB1', 'pendant'): 'out of both frames by the brief',
     ('nordic', 'D0', '*'): 'the D0 plate is the porch: exterior slots only (status/fb130-wheels.json rooms.entrance.D0)',
     ('nordic', 'C0', 'ceiling-lights@ceiling-lights-cj-silk-pumpkin-lantern-30'): 'design-rulings-fb132 F3: the silk pumpkin lantern is a second japandi lantern and data/slots/corridor.json replaces it in nordic; hold until the fabric/wood drum is sourced',
-    ('modern-country', 'B1', 'window-sill-vase'): 'design-rulings-fb132 7 same_fix_elsewhere: the default is the white milk jug (vase-cj-white-milk-jug-28, 28 cm), over the sill envelope h 18-26 of data/slots/bath.json by_style.modern-country; master-designer re-checks the sill before the MC rooms run (and it waits on the jug still QA)',
+    ('modern-country', 'B1', 'window-sill-vase'): 'design-rulings-fb132 7 same_fix_elsewhere: the default is the white milk jug (vase-cj-white-milk-jug-28, 28 cm), over the sill envelope h 18-26 of data/slots/bath.json by_style.modern-country; master-designer re-checks the sill before the MC rooms run (and it waits on the new Seedream jug still RL-still-fb132-seedream-nightstand-vase-cj-white-milk-jug-28 and its QA)',
 }
 # FB132 design rulings (status/design-rulings-fb132-2026-12-23.json, binding): defaults the by_style text names in prose only,
 # the still each jug/carrier job uses, and the jobs the rulings take out (exceptions, kept as published)
@@ -399,14 +399,25 @@ DEFAULT_CARD = {  # (style, room, slot) -> the card of the by_style default (rul
     ('modern-country', 'work', 'desk-vase'): 'desk-vase-cj-white-milk-jug-28',
     ('modern-country', 'bath', 'window-sill-vase'): 'vase-cj-white-milk-jug-28',
 }
-JUG_STILL = 'assets/renders/fb132-recut-2026-12-23/R-modern-country-master-studio-still-nightstand-vase-2-recut.webp'
-JUG_GATE = ('QA FIRST ($0, ruling 7): the re-cut still ' + JUG_STILL + ' (assets/renders/fb132-recut-2026-12-23/index.json, qa pending) passes QA, '
-            'and QA compares its silhouette with the SKU photos of the card (view only, never an input) and reads whether 15 cm includes the handle. '
-            'If take 2 is the wrong shape: a new Seedream still replaces it, and this job waits for it')
+JUG_CARDS = ('nightstand-vase-cj-white-milk-jug-28', 'desk-vase-cj-white-milk-jug-28', 'vase-cj-white-milk-jug-28')  # one product, three slot cards
+JUG_RECUT = 'assets/renders/fb132-recut-2026-12-23/R-modern-country-master-studio-still-nightstand-vase-2-recut.webp'  # QA FAIL (fb132-prep-qa FB132-QA-4)
+JUG_REG = 'R-fb132-seedream-nightstand-vase-cj-white-milk-jug-28'  # a synthetic registry row; its run-list job is RL-still-<JUG_REG[2:]>
+JUG_JOB = 'RL-still-' + JUG_REG[2:]
+JUG_QA = 'status/qa/fb132-prep-qa.json items.2_mc_nightstand_vase_still_recut (FAIL, FB132-QA-4)'
+JUG_GATE = ('QA FIRST (ruling 7 if_wrong): the new Seedream text-only still ' + JUG_JOB + ' passes the studio-stills gates and QA compares its silhouette '
+            'with the SKU photos of the card (view only, never an input): a tall pear-shaped glossy jug, body 15 cm, about 22 cm with the handle. '
+            'The re-cut take 2 (' + JUG_RECUT + ') failed QA (a tankard): never use it')
+JUG_SHAPE = dict(
+    shape=('A tall pear-shaped ceramic milk jug: a narrow neck about two-thirds as wide as the belly, the body widest about two-thirds of the way down, '
+           'a slightly narrower round foot, a small upturned pinched pouring spout at the rim, and a tall loop handle that rises a little above the rim '
+           'and joins the upper belly'),
+    size=('28 cm tall and 15 cm across the belly (the body almost twice as tall as it is wide), about 22 cm wide including the handle and the spout; '
+          'the handle sticks out beyond the 15 cm body'),
+    **{'not': 'a straight tapered tankard or mug that is widest at the foot, and not a squat round-bellied pitcher with a short neck'})
+JUG_TEXTURE = 'glossy glaze with soft, smooth studio reflections, the reflections soft and broad, not mirror-sharp'
+JUG_OPEN_Q = ('master-designer (open): ruling 7 says "satin, one soft highlight", but every SKU photo shows a glossy glaze; this still is written glossy '
+              '(QA fb132-prep-qa colour_finish), and the edit prompts that say satin wait for the answer')
 STILL_OVERRIDE = {  # card -> (still path, gate) instead of the registry / wheel-studio still
-    'nightstand-vase-cj-white-milk-jug-28': (JUG_STILL, JUG_GATE),
-    'desk-vase-cj-white-milk-jug-28': (JUG_STILL, JUG_GATE),
-    'vase-cj-white-milk-jug-28': (JUG_STILL, JUG_GATE),
     # ruling 1 / F1: never the wheel-studio tub (assets/renders/wheel-studio/nordic/magazine-holder-cj-felt-log-basket.png)
     'magazine-holder-cj-felt-log-basket': ('assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-magazine-holder-1.webp', None),
 }
@@ -414,9 +425,11 @@ DROPPED = [  # ruled exceptions: no render, no code; the published layer stays
     dict(id='RL-cond-nordic-master-MB0-d-nightstand-vase', ruling='2_nordic_MB0_vase_093', why='exception: h 0.93 of the card, inside the 10% borderline band; QA passed it with a recorded size exception. Keep -r9-h1; the page states 33 cm'),
     dict(id='RL-cond-nordic-hall-C0-d-ceiling-lights', ruling='3_nordic_C0_lantern', why='exception: WITH the short rod, as published (the card is a shade on a cord set); keep the layer, shadow and light row'),
     dict(id='RL-cond-modern-country-master-MB1-o2-bedding', ruling='5_mc_MB1_v_bedding_2_corner', why='exception: settled in code (-b1, QA passed, in the r4 manifest); leftovers only at x3-x4'),
-    dict(id='RL-cond-nordic-hall-H0-d-key-tray', ruling='4_nordic_H0_key_tray', why='exception (w 0.90 of the card): the three QA-passed layers were found in $HD_SCRATCH/fb128/H0/ (d-console, v-key-tray-2, v-key-tray-3); halo_scan FB132 ran on them, they wait for QA, then publish ($0, RL-code-nordic-hall-H0-key-tray-wheel)'),
+    dict(id='RL-cond-nordic-hall-H0-d-key-tray', ruling='4_nordic_H0_key_tray', why='exception (w 0.90 of the card): the three QA-passed layers were found in $HD_SCRATCH/fb128/H0/ (d-console, v-key-tray-2, v-key-tray-3); halo_scan FB132 ran on them, QA passed them (fb132-prep-qa) and they are published ($0, RL-code-nordic-hall-H0-key-tray-wheel: done)'),
 ]
 KEY_TRAY_DIR = os.path.join(SCR, 'fb132', 'H0-key-tray') if SCR else ''
+KT_DONE = ('done 2026-12-23 (FB132, $0): published at HD_PUBLIC=0 into manifest-wheels-fb128-H0.json from the fb132 QA copies '
+           '(v-key-tray-2 sha256 d4c7c1d5...); the d-console row notes the size exception, w 0.90 of the card (ruling #4)')
 
 
 def magazine_fix(prompt, place=None):
@@ -478,7 +491,12 @@ class Builder:
 
     def still_ref(self, still_id=None, path=None, card_id=None, option=None, slot=None):
         """('ok', repo path) | ('need', still job id) | ('none', why)"""
-        if card_id in STILL_OVERRIDE:  # FB132 rulings 1 and 7
+        if card_id in JUG_CARDS:  # FB132 ruling 7 if_wrong: the take-2 re-cut failed QA; every jug job waits on one new Seedream still
+            if JUG_REG not in self.J:
+                self.J[JUG_REG] = dict(id=JUG_REG, stage='still', slot='nightstand-vase', variant=JUG_CARDS[0],
+                                       product=dict(card_id=JUG_CARDS[0], option=None), status='new (FB132, ruling 7 if_wrong)')
+            return ('need', JUG_REG)
+        if card_id in STILL_OVERRIDE:  # FB132 ruling 1
             return ('ok', STILL_OVERRIDE[card_id][0])
         if not path and not still_id and card_id:
             v = card_id if not option else None
@@ -512,8 +530,12 @@ class Builder:
         if not f:
             self.blk['still_card'][still_id] += 1
             return None
+        jug = still_id == JUG_REG
+        if jug:  # the SKU described in words (QA fb132-prep-qa fix.describe); the card text and its shape row describe the wrong jug
+            f = dict(f, name='White ceramic milk jug vase, 28 x 15 cm', shape=JUG_SHAPE, texture=JUG_TEXTURE, finish='glossy',
+                     colour_words='milky warm white')
         tried = self.L.get(still_id, {}).get('attempts', 0)
-        twice = tried >= 2 or (still_id in self.bad and 'retake' in str(self.bad[still_id].get('set', '')))
+        twice = jug or tried >= 2 or (still_id in self.bad and 'retake' in str(self.bad[still_id].get('set', '')))
         provider = 'seedream' if twice else 'gemini'
         prompt = P.still(f)
         rid = 'RL-still-' + still_id[2:]
@@ -530,6 +552,14 @@ class Builder:
                   depends_on=[], why_provider=('Gemini failed this still twice (ledger attempts / a post-retake reject): method change per wheel-pipeline 3, Seedream t2i 2K'
                                                if twice else 'Gemini 1K t2i: 331 of our stills passed QA on it'),
                   tried_before=tried, _order=order_key)
+        if jug:
+            jj.update(tried_before=2, method='studio-stills (.claude/skills/studio-stills): Seedream t2i from text only; input none (text only); the SKU photo is never an input or a reference',
+                      why_provider=('ruling 7 if_wrong: the two Gemini takes are used up (take 2 a tankard, take 3 fb101-ap3 squat); '
+                                    'a new still on Seedream, text only (' + JUG_QA + ')'),
+                      replaces=[JUG_RECUT + ' (QA FAIL)'], ruling=RULINGS + ' 7_mc_nightstand_vase_default (if_wrong)', qa=JUG_QA,
+                      cards=list(JUG_CARDS), open_question=JUG_OPEN_Q,
+                      gates=jj['gates'] + ['silhouette vs the SKU photos (view only): pear body, neck about 0.68 of the belly, belly about two-thirds down, tall loop handle above the rim, glossy',
+                                           'body H/W 1.87 +-8% (28 x 15 cm body); overall width with the handle about 22 cm'])
         self.still_jobs[still_id] = jj
         self.jobs.append(jj)
         return rid
@@ -609,7 +639,8 @@ class Builder:
                 continue
             held = HELD.get((style, frame, slot))
             if held:
-                self.blk['held'].append(dict(style=style, frame=frame, slot=slot, why=held, card=DEFAULT_CARD.get((style, room, slot))))
+                self.blk['held'].append(dict(style=style, frame=frame, slot=slot, why=held, card=DEFAULT_CARD.get((style, room, slot)),
+                                              **({'depends_on': [JUG_JOB]} if DEFAULT_CARD.get((style, room, slot)) in JUG_CARDS else {})))
                 continue
             if pub_slot(pub, slot):  # in the tour already (whatever the by_style rule says now)
                 defaults[slot] = (dict(p, card_id=pub_slot(pub, slot)[0]) if pub_slot(pub, slot)[0] in cards() else p,
@@ -775,11 +806,13 @@ class Builder:
 
     def ruled(self, j):
         """FB132 rulings on one job: the jug's QA gate (ruling 7), the felt log carrier prompt (ruling 1 / F1)"""
-        so = STILL_OVERRIDE.get(j.get('card_id'))
-        if so and so[1]:
-            j['gates'].insert(0, so[1])
-            j['conditional'] = 'the re-cut jug still passes QA, silhouette checked against the SKU photo (ruling 7)'
+        if j.get('card_id') in JUG_CARDS:
+            j['gates'].insert(0, JUG_GATE)
+            j['conditional'] = 'the new Seedream jug still ' + JUG_JOB + ' passes QA, silhouette checked against the SKU photos (ruling 7 if_wrong)'
             j['ruling'] = RULINGS + ' 7_mc_nightstand_vase_default'
+            j['open_question'] = JUG_OPEN_Q
+            if JUG_JOB not in j['depends_on']:
+                j['depends_on'].append(JUG_JOB)
         if j.get('card_id') == 'nightstand-vase-cj-white-milk-jug-28' and j.get('kind') == 'default' and j.get('prompt'):
             j['prompt'] = j['prompt'].replace('milk jug vase, 28 15 cm', 'milk jug vase, 28 x 15 cm').rstrip() + ' ' + JUG_PLACE
         if j.get('card_id') == 'magazine-holder-cj-felt-log-basket' and j.get('prompt'):
@@ -908,7 +941,8 @@ class Builder:
                             gates=['QA ($0, changed only, EFF1.2): v-key-tray-2 the 27 px frame line halo_scan dropped; all three at x1-x2 on the H0 stack (sheet ' + os.path.join(KEY_TRAY_DIR, 'sheet-H0-key-tray-x2.jpg') + ')',
                                    'RND2 0 in all 12 combinations (halo_scan FB132: 0)', 'row note: size exception, w 0.90 of the card; the page states 24.5 x 12 x 2'],
                             why='design-rulings-fb132 4: exception; the layers exist (QA FB128: d-console look/fidelity PASS, size w 0.89; v-key-tray-2 PASS round5; v-key-tray-3 PASS)',
-                            conditional='QA passes the halo_scan copies; publish after (HD_PUBLIC=0)', ruling=RULINGS + ' 4_nordic_H0_key_tray',
+                            ruling=RULINGS + ' 4_nordic_H0_key_tray', status=KT_DONE, qa='status/qa/fb132-prep-qa.json items.1_nordic_H0_key_tray_wheel: PASS',
+                            tool='scripts/render/fb132/publish_h0_key_tray.py', repocheck='scripts/render/fb128_r4/repocheck4.py H0: 12 combinations, 0 px outside the union; every file identical to its QA copy',
                             why_provider='code only', _order=(0, 0, 0, 0, len(out))))
         for o in out:
             for i in o['inputs']:
@@ -988,8 +1022,8 @@ def packages(jobs):
     for P_ in PACKAGES:
         spent, inn, by = 0.0, set(), defaultdict(lambda: dict(usd=0.0, calls=0, kinds=Counter(), rooms=Counter()))
         for j in jobs:
-            if j['tier'] == 'a-conditional':
-                continue
+            if j['tier'] == 'a-conditional' or str(j.get('status') or '').startswith('done'):
+                continue  # a done job ($0 publish already made) is in no package
             if any(d not in inn for d in j.get('depends_on') or [] if d):
                 continue
             if spent + j['cost_with_retakes_usd'] > P_ + 1e-9:
@@ -1084,7 +1118,8 @@ def main(argv=None):
             dict(style='modern-country', frame='MB1', slot='basket', why='design-rulings-fb132 6 (owner): place (1.25, 17.95), frames [MB1, MB0] in data/slots/master.json; after the yes: default in MB1, then MB0. Not changed here (binding document)', owner=True),
             dict(style='modern-country', frame='MB0', slot='basket', why='as MB1 (ruling 6, owner)', owner=True),
             dict(style='modern-country', frame='MB1', slot='nightstand-vase', card='nightstand-vase-cj-white-milk-jug-28',
-                 why='design-rulings-fb132 7 asks for MB1 too, but data/slots/master.json lists the slot in frames [MB0] only and the MB1 clay marks it not visible (shell-builtin over 96% of the box; the approved plate shows the spot clear): adding MB1 to the frames is a binding change (owner, in the slot question)', owner=True)],
+                 why='design-rulings-fb132 7 asks for MB1 too, but data/slots/master.json lists the slot in frames [MB0] only and the MB1 clay marks it not visible (shell-builtin over 96% of the box; the approved plate shows the spot clear): adding MB1 to the frames is a binding change (owner, in the slot question). After the yes it also waits on the new Seedream jug still', owner=True,
+                 depends_on=[JUG_JOB])],
         dropped=DROPPED,
         needs_answer=dict(
             owner=[
@@ -1094,10 +1129,12 @@ def main(argv=None):
                 dict(q='Seedream credit for the stills Gemini failed twice (the first 5 are a pilot); the amounts are in packages[].per_provider.seedream', blocks=['the twice-failed stills and the edits that use them'], source='this list, providers.studio_still'),
                 dict(q='a targeted sourcing round for the top-30 slots of missing_product (the 2026-10-13 rule: no new sourcing round before the site is up)', blocks=['the default slots and options in missing_product'], source='docs/studio-rules.md 00 (2026-10-13)')],
             designer=[
-                dict(q='modern-country bath window-sill-vase: the white milk jug (28 cm) is over the sill envelope h 18-26: re-check the sill (ruling 7 same_fix_elsewhere)', job=None)],
+                dict(q='modern-country bath window-sill-vase: the white milk jug (28 cm) is over the sill envelope h 18-26: re-check the sill (ruling 7 same_fix_elsewhere)', job=None),
+                dict(q='the white milk jug finish: ruling 7 says satin, but the SKU is glossy (QA fb132-prep-qa colour_finish); the new still is written glossy',
+                     job=JUG_JOB, blocks=['the satin line of the MC MB0 nightstand-vase edit prompt (JUG_PLACE)'], source=RULINGS + ' 7')],
             qa=[
-                dict(q='the re-cut jug still: silhouette against the SKU photos (view only), whether 15 cm includes the handle, and the studio checks', file=JUG_STILL, blocks=['MC MB0 nightstand-vase default', 'MC W0 desk-vase default', 'MC bath window-sill-vase']),
-                dict(q='the H0 key-tray wheel after halo_scan (changed only: v-key-tray-2, 27 px frame line dropped)', file=KEY_TRAY_DIR.replace(SCR, '$HD_SCRATCH') if SCR else None, blocks=['RL-code-nordic-hall-H0-key-tray-wheel'])]),
+                dict(q='after the paid run: the new Seedream jug still, studio-stills gates and the silhouette against the SKU photos (view only); the re-cut take 2 failed (' + JUG_QA + ')',
+                     job=JUG_JOB, blocks=['MC MB0 nightstand-vase default', 'MC W0 desk-vase default', 'MC MB1 nightstand-vase (owner)', 'MC bath window-sill-vase (designer)'])]),
     )
     for j in jobs:
         j.pop('_order', None)

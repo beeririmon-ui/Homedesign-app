@@ -3,15 +3,15 @@
  "date": "2026-12-23",
  "by": "render-agent",
  "spend_usd": 0,
- "note": "FB132 ruling 7 (status/design-rulings-fb132-2026-12-23.json): the raw second take was whole, only the code matte tore it (fb122-post-retakes index ok:false). Re-cut at $0 with a hand mask (scripts/render/recut_hand_fb132.py: hand polygons of body, handle and handle opening -> GrabCut) passed to studio.from_raw as protect + clip (dilated 2 px), then the same 512 WebP post (LANCZOS, q90, method 6). New file; the raw and the fb122 post are untouched (FB39). NOT QA-passed: this set is not in run_list.STILL_SETS.",
+ "note": "FB132 ruling 7 (status/design-rulings-fb132-2026-12-23.json): the raw second take was whole, only the code matte tore it (fb122-post-retakes index ok:false). Re-cut at $0 with a hand mask (scripts/render/recut_hand_fb132.py: hand polygons of body, handle and handle opening -> GrabCut) passed to studio.from_raw as protect + clip (dilated 2 px), then the same 512 WebP post (LANCZOS, q90, method 6). New file; the raw and the fb122 post are untouched (FB39). QA FAILED (fb132-prep-qa, wrong silhouette): this set is not in run_list.STILL_SETS.",
  "items": {
   "R-modern-country-master-studio-still-nightstand-vase-2": {
    "card_id": "nightstand-vase-cj-white-milk-jug-28",
    "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-master-studio-still-nightstand-vase-2.png",
    "raw_sha256": "b1a918082140217f5e74beb54996b815eb7fdfbb5b6a930a264f9638b77a1b17",
    "webp": "R-modern-country-master-studio-still-nightstand-vase-2-recut.webp",
-   "ok": null,
-   "qa": "pending",
+   "ok": false,
+   "qa": "FAIL fb132-prep-qa",
    "post": {
     "tool": "assets/renders/tools/stills/studio.py from_raw (protect=hand mask, clip=hand mask dilated 5x5)",
     "mask_tool": "scripts/render/recut_hand_fb132.py",
@@ -27,7 +27,9 @@
     "Does the card 15 cm include the handle or is it the body only (sets the px width of the MB0/MB1 default).",
     "The usual studio checks: whole product (the lit left side and the handle opening), no halo, pixcheck x1/x3, dE00 vs the SKU option, shadow side."
    ],
-   "if_wrong": "take 2 is the wrong shape: a new still on Seedream (the two Gemini takes are used up; wheel-pipeline 3)"
+   "if_wrong": "take 2 is the wrong shape: a new still on Seedream (the two Gemini takes are used up; wheel-pipeline 3)",
+   "qa_reason": "status/qa/fb132-prep-qa.json items.2_mc_nightstand_vase_still_recut (FB132-QA-4): the shape is a straight tapered tankard, but the SKU is a tall pear-shaped glossy jug (narrowed neck, belly about two-thirds down, tall loop handle); proportions outside +-8% of the card. The cut itself is clean. Kept here only as a record (FB39): not for the site, the wheel or the strip.",
+   "replaced_by": "RL-still-fb132-seedream-nightstand-vase-cj-white-milk-jug-28 (status/run-list-2026-12-23.json, a Seedream text-only still; not run)"
   }
  }
 }
