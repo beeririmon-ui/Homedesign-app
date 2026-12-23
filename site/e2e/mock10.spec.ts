@@ -78,7 +78,7 @@ test.describe('MOCK10: no play icon, the corners, the opening', () => {
 
   test('no video ever shows controls or a play overlay: the door, the walk, the room, leg 1', async ({ page }) => {
     await noIntro(page);
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await warm(page);
     // the stylesheet hides the browsers' own buttons on the tour's videos
     const hidden = await page.evaluate(() => {
@@ -118,7 +118,7 @@ test.describe('MOCK10: no play icon, the corners, the opening', () => {
   test('a play refused outside a gesture: the walk holds still on the door, a touch plays it; leg 1 after a press', async ({ page }) => {
     await gestureOnly(page);
     await noIntro(page);
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await warm(page);
     const win = (await page.locator('.tour-win').boundingBox())!;
     // a scroll is not a gesture: the walk starts, its play is refused, and it holds on its first frame
@@ -206,7 +206,7 @@ test.describe('MOCK10: no play icon, the corners, the opening', () => {
   });
 
   test('the opening: the night from the first frame, the door fades in, the scroll cue after the logo', async ({ page }) => {
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     // the stage is the night at once (never the paper look first)
     const bg = await page.evaluate(() => getComputedStyle(document.querySelector('.tour')!).backgroundColor);
     expect(bg).toBe('rgb(18, 17, 15)');

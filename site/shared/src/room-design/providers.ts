@@ -1,28 +1,18 @@
 /**
- * FB134 (spec §3): the two models the page will use, behind one interface each. Nothing here calls anything: in
- * R0 the visitor's own marks do the analysis's work on the page, the tests have a stand-in (`FakeAnalyzer`,
+ * FB134 (spec §3): the two models the page will use, behind one interface each. Nothing here calls anything: while
+ * no model reads a photo the visitor's own taps do the diagnosis's work on the page (FB137, ./diagnosis), the tests have a stand-in (`FakeAnalyzer`,
  * `FakeRenderer`), and the real ones wait on the server (site/api/src/room-design/providers.ts), where they throw
  * `NotEnabledError`.
  */
-import type { ChangeScope, Mount, Px, RefKind, RoomStyle, RoomType, SizeCm } from './types';
+import type { RoomDiagnosis } from './diagnosis';
+import type { ChangeScope, Mount, RoomStyle, RoomType, SizeCm } from './types';
 
 export type RoomPhoto = { bytes: Uint8Array; mime: 'image/jpeg'; w: number; h: number };
 /** a rectangle of the photo, in px: [x, y, w, h] */
 export type PxBox = [number, number, number, number];
 
-export type RoomAnalysis = {
-  /** who said it: a model, or the tests' stand-in */
-  source: 'model' | 'fake';
-  is_room: boolean;
-  /** people in the photo: the page asks for another one (spec §4) */
-  has_people: boolean;
-  room: RoomType | null;
-  /** what the width question is asked about: a proposal the visitor may move */
-  reference: { kind: RefKind; a: Px; b: Px } | null;
-  wall: { a: Px; b: Px } | null;
-  furniture: { kind: string; box: PxBox }[];
-  light: 'left' | 'right' | 'front' | 'back' | 'unknown';
-};
+/** what a reader of the photo answers (FB137: ./diagnosis); the old name is kept for the job's code */
+export type RoomAnalysis = RoomDiagnosis;
 
 export interface RoomAnalyzer {
   readonly id: string;
@@ -70,15 +60,27 @@ export class FakeAnalyzer implements RoomAnalyzer {
   analyze(photo: RoomPhoto): Promise<RoomAnalysis> {
     this.calls++;
     const { w, h } = photo;
+    // a living room as a model would describe it: a sofa on the far wall, a small thing on a table, a free wall over it
     return Promise.resolve({
-      source: 'fake',
+      source: 'model',
       is_room: true,
       has_people: false,
       room: 'living',
-      reference: { kind: 'sofa', a: { x: w * 0.3, y: h * 0.75 }, b: { x: w * 0.7, y: h * 0.75 } },
-      wall: { a: { x: 0, y: h * 0.65 }, b: { x: w, y: h * 0.65 } },
-      furniture: [{ kind: 'sofa', box: [w * 0.3, h * 0.5, w * 0.4, h * 0.25] }],
-      light: 'left',
+      objects: [
+        { id: 'o1', kind: 'sofa', box: [w * 0.3, h * 0.5, w * 0.4, h * 0.25], confidence: 0.96, rest: 'floor' },
+        { id: 'o2', kind: 'cushions', box: [w * 0.34, h * 0.5, w * 0.12, h * 0.1], confidence: 0.9, rest: 'furniture' },
+        { id: 'o3', kind: 'small', box: [w * 0.45, h * 0.8, w * 0.08, h * 0.05], confidence: 0.8, rest: 'surface' },
+      ],
+      structure: {
+        floor_line: { a: { x: 0, y: h * 0.65 }, b: { x: w, y: h * 0.65 }, confidence: 0.9 },
+        walls: [{ a: { x: 0, y: h * 0.65 }, b: { x: w, y: h * 0.65 } }],
+        windows: [],
+        light: 'left',
+        floor: 'tile',
+        ceiling_visible: false,
+      },
+      free: [{ kind: 'wall', box: [w * 0.3, h * 0.2, w * 0.4, h * 0.25] }],
+      anchors: [],
       ...this.answer,
     });
   }

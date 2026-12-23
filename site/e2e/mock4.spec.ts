@@ -99,7 +99,7 @@ test.describe('MOCK4: the house as it stands', () => {
         ...(vp.touch ? { deviceScaleFactor: 3, hasTouch: true, isMobile: true } : {}),
       });
       const page = await ctx.newPage();
-      await page.goto('/tour/');
+      await page.goto('/tour/?style=warm-modern');
       await ready(page);
       await page.waitForFunction(() => window.__hdTour?.warmReady === true, undefined, { timeout: 60_000 });
       await audit(page, `${vp.width}: the door`);
@@ -130,7 +130,7 @@ test.describe('MOCK4: the house as it stands', () => {
 
   test('the arrival: the door, the walk to the landing, the names on the doors at the rest on HC, and nothing loads inside it', async ({ page }) => {
     const want = await plain(page, 'living-room');
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await ready(page);
     await page.waitForFunction(() => window.__hdTour?.warmReady === true, undefined, { timeout: 60_000 });
     // the door: the walk's first frame is the page's first paint
@@ -189,7 +189,7 @@ test.describe('MOCK4: the house as it stands', () => {
       layout: 0,
     });
     // "דלג": straight to the room at rest, with the reveal
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await ready(page);
     await page.waitForFunction(() => window.__hdTour?.warmReady === true, undefined, { timeout: 60_000 });
     await page.locator('#tour-enter').click();

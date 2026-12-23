@@ -54,7 +54,7 @@ test.describe('MOCK13: smooth legs, the jump, the style menu, a close-up that al
 
   test('the walk in and a leg play through at their own pace: no rest, no stop in the middle', async ({ page }) => {
     await noIntro(page);
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await page.waitForFunction(() => !document.querySelector('#tour-enter')?.getAttribute('aria-busy') && window.__hdTour?.ready === true, undefined, {
       timeout: 120_000,
     });

@@ -174,6 +174,8 @@ test.describe('MOCK23: the share bug hunt (SB1–SB3) and the phone’s back', (
     )!.id;
     const page = await newPage(browser, true);
     await page.goto(base);
+    // MOCK48: a new visitor's first screen is the step; the tour style's door is behind it
+    await page.locator('.hs[data-style="warm-modern"]').tap();
     await page.waitForFunction(() => !!window.__hdTour, undefined, { timeout: 90_000 });
     const start = page.url();
     await follow(page, `/p/${pid}/`);

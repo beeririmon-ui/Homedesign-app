@@ -1,4 +1,8 @@
-# "עצב את החדר שלך" (FB134): הפרומפט ותמונת המדריך לפיילוט R1 — גרסה 0.2
+# "עצב את החדר שלך" (FB134): הפרומפט ותמונת המדריך לפיילוט R1 — גרסה 0.4
+
+**0.4 (master-designer, 2026-12-23):** אחרי ההרצה הראשונה של c1. תוקנו: מחיקת המדריך (סעיפים 3 ו-9), פינות הכרית, הבסיס של מוצר רצפה, והצל והכבל של מנורה (סעיף 3). מה שהקוד עוד צריך לספק, ואיך מודדים גודל ומיקום: סעיף 10. הפסיקה: `status/design-rulings-dyr-a2-sku-2026-12-23.json`.
+
+**0.3 (master-designer, 2026-12-23):** נוסח ההורדה וההחלפה (FB137), סעיף 9. בסעיף 3 תוקנו שלושה משפטים שסתרו חדר מרוהט: רשימת ה-"No plant..." חלה רק על מה שנוסף, רק חפץ שנשאר מסתיר מוצר, ובחדר עמוס נשאר רק מה שלא יוצא. הבדיקה: `status/design-check-dyr-r1-2026-12-23.md`.
 
 frontend-dev, 2026-12-23 (0.1). תוקן על ידי master-designer, 2026-12-23 (0.2); רשימת השינויים ב-`status/design-review-dyr-2026-12-23.md`. המפרט: `docs/specs/design-your-room.md`. **לא הורץ, ולא נקרא שום מודל.** הנוסח מוכן. מחכים לבעלים: 3 תמונות, הסכמה וסכום.
 
@@ -35,7 +39,8 @@ frontend-dev, 2026-12-23 (0.1). תוקן על ידי master-designer, 2026-12-23
 Image 1 is a photograph of a real room, taken with a phone. It is the picture to edit. Keep its exact framing, camera,
 perspective and size: do not zoom, crop, widen or re-frame it.
 Image 2 is a guide drawn over the same photograph: each magenta outline shows where one product goes and exactly how big
-it is there. The outlines, the numbers and the colour magenta are instructions and never appear in the result.
+it is there. The guide is only a map: nothing drawn on it is copied. The result has no magenta line, no number in a circle
+and no tinted patch; where image 2 shows one of them, the result shows the room itself or the product.
 Images 3 to {last} are our own studio photos of the products. Take only the product itself from them: not the cream
 backdrop, not the studio light, not the studio shadow and not the studio angle.
 
@@ -58,11 +63,12 @@ third of the product's height. No glow, light rim, pale outline or cut-out edge 
 THE ROOM. Everything else in image 1 stays exactly as it is, also what is not pretty: the walls and the marks on them,
 sockets, cables, the floor, the windows and the view, curtains, rugs, doors, all the furniture and everything that lies on
 it or on the floor. Do not tidy, clean, repaint, straighten, brighten or improve the room. Nothing is moved or removed to
-make space. Where something in the room stands in front of an outline, it stays in front and hides that part of the
+make space. Where a thing that stays stands in front of an outline, it keeps its place in front and hides that part of the
 product.
 {room_lines}
-No people, no animals, no text, no logo. No plant, flower, book, cushion, blanket, candle, vase, tray, lamp, rug, curtain
-or picture other than the things listed above. The result shows exactly {pieces} new objects.
+No people, animals, text or logo are added. No plant, flower, book, cushion, blanket, candle, vase, tray, lamp, rug, curtain
+or picture is added other than the things listed above; those already in image 1 stay, unless they are listed as leaving.
+The result shows exactly {pieces} new objects.
 ```
 
 **`{source}`:** ‏`from image {img}`. להדפס: `no reference image`.
@@ -73,11 +79,11 @@ or picture other than the things listed above. The result shows exactly {pieces}
 **`{placement}`, אחד מאלה:**
 | סוג | הנוסח |
 | --- | --- |
-| floor | `It stands on the floor, its base inside the filled magenta shape` |
+| floor | `It stands on the floor, its whole base or all its feet inside the filled magenta shape and nowhere else, its middle on the middle of its outline` |
 | wall | `It hangs flat on the wall, parallel to it, inside the outline` |
 | surface | `It stands on the {table}, its bottom on the outline's lower edge` |
 | hang | `It hangs from the ceiling by its own cord, straight up from the outline's top; where the photograph ends, the cord leaves the picture` |
-| cushion | `It stands on the seat at the {left/right} end of the sofa, leaning on the backrest, filled and soft, its lower edge pressed a little into the seat` |
+| cushion | `It stands on the seat at the {left/right} end of the sofa, leaning on the backrest, filled and soft, its lower edge pressed a little into the seat. Every cushion fits whole inside its own outline, also its four corners: no corner and no side crosses the line, and where an old cushion reached past it the sofa is seen` |
 | throw | `It is folded lengthwise and laid over the {left/right} end of the sofa and down its front, inside the outline, in a few loose natural folds; it does not reach the floor` |
 
 **`{extra}`, לפי המוצר:**
@@ -86,7 +92,7 @@ or picture other than the things listed above. The result shows exactly {pieces}
 | כרית, ציפית | `Its studio photo shows the empty flat cover; here the same cover is on a cushion` (רק אם כך הוא מצולם) |
 | שמיכה | `Its studio photo shows it folded in a stack; here the same blanket is in use, the same weave, edge and fringe` |
 | הדפס | `A thin plain {frame} frame, 1 cm wide, around a blank warm-white sheet. Nothing is drawn on the sheet`. סט: `{units} equal frames in one row, 6 cm apart` |
-| מנורה | `It is switched on: the shade glows evenly, warm, {kelvin} K. In daylight this is a gentle glow, with only a faint warm light on the wall right behind the shade. Its cord goes down behind it and out of sight` |
+| מנורה | `It is switched on: the shade glows evenly, warm, {kelvin} K. In daylight this is a gentle glow, with only a faint warm light on the wall right behind the shade. Unlike the other products it throws no shadow of itself on the wall: no dark shape of the lamp beside it and no shadow with a sharp edge, only a thin soft one where it touches the floor or the table. No cable, plug or switch of it is seen on its stand, on the wall or on the floor; those already in image 1 stay` |
 | סל | `Empty, as sold` |
 | אגרטל | `Empty: no branch, no flower` |
 | פמוט | `With one plain cream candle, not lit` (בדף: "הנר לא כלול") |
@@ -102,14 +108,14 @@ or picture other than the things listed above. The result shows exactly {pieces}
 **`{room_lines}`, רק כשצריך.** בחדר רגיל השורה ריקה:
 | מצב | מתי | הנוסח |
 | --- | --- | --- |
-| עמוס או מבולגן | הרבה חפצים על הרצפה או על הרהיטים. עד 4 מוצרים, לא 6 | `The room is full of everyday things. Every one of them stays, where it is and as it is: clothes, toys, cables, papers. The products stand among them; they do not replace them.` |
+| עמוס או מבולגן | הרבה חפצים על הרצפה או על הרהיטים. עד 4 מוצרים, לא 6 | `The room is full of everyday things. Every one that is not listed as leaving stays, where it is and as it is: clothes, toys, cables, papers. The products stand among them; they do not replace them.` |
 | חשוך | ‏L\* ממוצע 20–35 | `The photograph is dark, and it stays as dark. The products are as dim as the things beside them, with little colour and soft edges.` כשיש מנורה: `Only the new lamp gives light: its shade glows, and a small pool of warm light falls on the wall and floor right beside it.` |
 | חשוך מדי | ‏L\* ממוצע מתחת ל-20 | לא שולחים. "התמונה חשוכה מדי. פותחים תריס או מדליקים אור, ומצלמים שוב." |
 | קיר בזווית | הקיר לא מול המצלמה | `The wall runs away from the camera at an angle: the products follow it, as their outlines do.` |
 
 ספי ה-L\* הם הערכה, ומכיילים אותם בפיילוט. **אף פעם לא מבהירים ולא מסדרים את החדר בשביל התוצאה:** הלקוח צריך לזהות את הבית שלו.
 
-- **החלפה של אביזר קיים** (תמונה, מנורה, כרית): לא בפיילוט, מוסיפים בלבד. אחר כך, רק כשהלקוח סימן את החפץ והתיבה מכסה את כולו: `It takes the place of the {thing} now inside its outline; that one is gone, and the wall or floor behind it continues.` רהיט לא מוחלף.
+- **הורדה והחלפה של אביזר קיים:** מאז FB137 בפיילוט, לפי סעיף 9 (0.3; מחליף את "מוסיפים בלבד" של 0.2). רהיט לא מוחלף.
 - **ניסיון שני (אחד בלבד)** מוסיף משפט לפי מה שנכשל: `Item {k} came out {ratio} times its size: it must end at its outline` או `The {thing} changed: it stays exactly as in image 1`.
 
 ## 4. ניתוח התמונה (מודל ראייה)
@@ -166,3 +172,73 @@ or picture other than the things listed above. The result shows exactly {pieces}
 1. אישור סכום: עד ‎$3.
 2. שלוש תמונות של חדרים, ושלושה רוחבים מדודים בכל אחד.
 3. הסכמה שהתמונות יישלחו ל-Google ול-BytePlus לצורך הפיילוט. הן נשמרות רק ב-scratch, לא בריפו, ונמחקות בסוף.
+
+## 9. מה שיוצא מהתמונה (0.3, ‏FB137)
+הנוסח הקובע לשליחה הוא זה שב-`scripts/room-design/prompt.py`; כאן העתק שלו. מה שיוצא מסומן במדריך בפסים בתכלת `#00D4FF`, ומה שנכנס במגנטה.
+
+**`OUT_GUIDE`:** ‏`Cyan stripes cover the things that leave the room.`
+
+**`TAKE_OUT`** (‏`{but}` הוא ` but the products below` במעבר אחד, וריק בהורדה בלבד):
+```
+THE THINGS THAT LEAVE. Take these {m} things out of image 1, each one covered with cyan stripes in image 2:
+{outs}
+Each one leaves whole, also where the stripes miss a thin part of it (a foot, a cord, a chain, a fringe, a stem), and with all that belongs to it: what is in it, its shadow on the floor, the wall and the furniture, its reflection in glass, a mirror or a polished surface, and the light it gives. What it lies on, stands on or leans against stays whole, also where the stripes cover a part of it, unless it is in this list too.
+In its place the room goes on as it must be there: the wall with its own texture and its skirting, the floorboards or tiles in the same direction with their joints running on, the rug in the same weave, the window and its curtain, the table top, the furniture behind it whole. The part of a sofa, a bed or a chair that was under a cushion or a blanket has the same fabric or wood as the part beside it, with its own seams and without a dent. The sunlight and the shadows of the things that stay run on across the place, with the same softness and the same grain as around it. A thing that stays and stands in front of a leaving one keeps its place and its edge.
+No blur, no smooth patch, no stain, no darker spot, no outline and no shadow without its thing is left, and nothing new comes in its place{but}. A thing without cyan stripes stays, also when it looks alike or stands beside it.
+```
+
+**`CLEAN`** (הורדה בלבד, המעבר הראשון מתוך שניים):
+```
+Image 1 is a photograph of a real room, taken with a phone. It is the picture to edit. Keep its exact framing, camera, perspective and size: do not zoom, crop, widen or re-frame it.
+
+Image 2 is a guide drawn over the same photograph. {guide} The guide is only a map: nothing drawn on it is copied. The result has no stripe and no tinted patch; where image 2 shows stripes, the result shows the room itself.
+
+{take_out}
+
+THE ROOM. Everything else in image 1 stays exactly as it is, also what is not pretty: the walls and the marks on them, sockets, cables, the floor, the windows and the view, curtains, rugs, doors, all the other furniture and everything that lies on it or on the floor. Do not tidy, clean, repaint, straighten, brighten or improve the room. Nothing else is moved or removed, and nothing is added.
+
+{room_lines}
+No people, animals, text or logo are added.
+```
+
+**`ONE_PASS`** (הוצאה והכנסה באותה קריאה): שני משפטים בפרומפט הקבוע מוחלפים.
+| במקום | בא |
+| --- | --- |
+| `The guide is only a map: nothing drawn on it is copied. The result has no magenta line, no number in a circle and no tinted patch; where image 2 shows one of them, the result shows the room itself or the product.` | `Cyan stripes cover the things that leave the room. Where an outline lies over stripes, the striped thing leaves and the product of that outline stands there instead. The guide is only a map: nothing drawn on it is copied. The result has no magenta line, no number in a circle, no cyan stripe and no tinted patch; where image 2 shows one of them, the result shows the room itself or the product.` |
+| `Nothing is moved or removed to make space.` | `Nothing is moved or removed but the things listed as leaving. A product is never the old thing in another colour: it has the shape of its own studio photo and the size of its outline, and where the old thing reached past that outline the room behind it is seen.` |
+
+**ניסיון שני, `AGAIN_OUT`:** ‏`The {thing} is still partly there: it must be gone completely, with its shadow, and the wall, the floor or the furniture behind it goes on in its place`
+
+**כלל:** מוצר לא נכנס במקום חפץ שהוא אותו מוצר באותו צבע. אי אפשר לדעת אם הישן יצא, והלקוח לא מקבל שינוי.
+
+## 10. מידות ומיקום (0.4)
+
+### 10.1 מה הקוד צריך לספק
+שני המשפטים האלה מאושרים, אבל דורשים משתנים שאין היום ב-`item_line`. עד שהקוד ממלא אותם הם לא בפרומפט. מקומם בשורת המוצר, אחרי `{placement}.`:
+
+| למי | הנוסח | המשתנים |
+| --- | --- | --- |
+| כרית, אחת | `Corner to corner it is {w}% of the width of image 1.` | `w` = ‏100 × רוחב התיבה / רוחב התמונה |
+| כריות, שתיים | `Corner to corner the left one is {w1}% of the width of image 1 and the right one {w2}%.` | לפי הסדר בתמונה, משמאל לימין. בפרספקטיבה הרוחבים שונים |
+| מוצר שעומד על הרצפה | `The middle of its foot is {x}% from the left edge of image 1, and its top is {y}% from the top edge.` | `x` = מרכז בסיס המוצר (לא מרכז התיבה, אם הם שונים); `y` = קצה התיבה העליון |
+
+ספרה אחת אחרי הנקודה, בכל גודל: ב-2048 פיקסלים, אחוז שלם הוא 20 פיקסלים. אם הבסיס מוסתר, לא כותבים את `x`.
+
+### 10.2 איך מודדים
+- **כרית: מפינה לפינה,** על הכרית כולה, כולל שפה או פספול, בלי הצל. התיבה מצוירת לפי המידה שנמכרת, וזו מידת הכיסוי מפינה לפינה. רוחב הגוף באמצע צר מזה, ולא משווים אותו לתיבה. כרית נטויה: מודדים לאורך השפה התחתונה שלה.
+  - הגבול נשאר ±20%.
+  - בקוד אפשר להקטין כרית רק כשיש תמונה של הספה בלעדיה, כלומר בשני מעברים. במעבר אחד אין מה לשים בשוליים שנחשפים.
+- **מנורה גבוהה (גובה פי 2.5 מהרוחב ומעלה): נשפטת לפי הגובה,** ±15%. רוחב האהיל הוא הערה, כי האור מטשטש את שוליו; מעל ±20% בודקים בעין מול צילום הסטודיו.
+
+### 10.3 סטייה מותרת במיקום
+המרחק נמדד בס"מ, לפי קנה המידה של המוצר באותו מקום בתמונה.
+
+| סוג | עובר | הערה, בודקים בעין | נכשל |
+| --- | --- | --- | --- |
+| על הרצפה, לצדדים | עד 10 | 10–25 | מעל 25 |
+| על הרצפה, קו הבסיס למעלה או למטה | עד 1% מגובה התמונה | 1%–2% | מעל 2% (המוצר עומד קרוב או רחוק יותר, והגודל כבר לא נכון) |
+| כרית על הספה, לצדדים | עד 8 | 8–15 | מעל 15, או שלא יושבת על המושב |
+| על שולחן או מדף | עד 5 | 5–10 | מעל 10 |
+| על הקיר, לכל כיוון | עד 3 | 3–8 | מעל 8 |
+
+**נכשל בכל מרחק:** המוצר מסתיר חפץ שנשאר, חוסם דלת או מעבר, חודר לרהיט, או מרחף.

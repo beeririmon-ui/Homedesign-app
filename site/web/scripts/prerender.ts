@@ -88,7 +88,15 @@ for (const h of houses)
 if (TOUR) {
   await loadTour();
   mkdirSync(resolve(dist, 'tour'), { recursive: true });
-  writeFileSync(resolve(dist, 'tour/index.html'), page('/tour/'));
+  // MOCK48 (FB133.4): it is prerendered at its first step ("בחר סגנון עיצוב"); a visit that begins elsewhere (a link to a
+  // room, a style chosen before) is told apart before the first paint, by a file of the site's own (its policy allows no
+  // inline script)
+  writeFileSync(resolve(dist, 'tour/index.html'), page('/tour/').replace('</title>', '</title>\n    <script src="/tour-start.js"></script>'));
+  // FB134, FB137: "עצב את החדר שלך" has its own address (behind the same flag, `noindex`, never in the sitemap), so a
+  // visit that begins there is a page and not the 404's. Its shell only: the page itself is the visitor's photo and
+  // what their device can do, so it is drawn in the browser, from its own chunk
+  mkdirSync(resolve(dist, 'design-your-room'), { recursive: true });
+  writeFileSync(resolve(dist, 'design-your-room/index.html'), page('/design-your-room/'));
 }
 // /order/<id>/ is served by the Worker from this shell (client-rendered: the id and token live in the browser)
 mkdirSync(resolve(dist, 'order'), { recursive: true });

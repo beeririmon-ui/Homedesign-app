@@ -52,7 +52,7 @@ for (const s of SIZES) {
   test(`the tour at ${s.name}`, async ({ browser }) => {
     const ctx = await open(browser, s);
     const page = await ctx.newPage();
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await ready(page);
     await page.waitForFunction(() => window.__hdTour?.warmReady === true, undefined, { timeout: 120_000 });
     await settle(page, 800);
@@ -287,6 +287,8 @@ test('the Artifact preview on a phone: the door, the room, a close-up, the panel
       });
       await page.route(`${ORIGIN}/`, (route) => route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: wrapped }));
       await page.goto(`${ORIGIN}/`);
+      // MOCK48: through the step to the tour style's door
+      await page.locator('.hs[data-style="warm-modern"]').click();
       await ready(page);
       await page.waitForFunction(() => window.__hdTour?.warmReady === true, undefined, { timeout: 120_000 });
       await page.locator('#tour-enter').click();

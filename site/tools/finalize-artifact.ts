@@ -142,6 +142,9 @@ const stylesData = JSON.parse(readFileSync(sitePath('.generated/styles.json'), '
   styles: { frames: { src: string; widths: number[] }[] }[];
   transitions: Record<string, Record<string, { src: string; poster: string }> | null>;
 };
+// MOCK48 (FB133.4): the pictures of the step "בחר סגנון עיצוב" (tools/make-style-doors.ts): a sheet a screen, two files
+const styleDoors = JSON.parse(readFileSync(sitePath('.generated/style-doors.json'), 'utf8')) as { doors: { src: string }; strips: { src: string } };
+files.add(`${styleDoors.doors.src}.webp`).add(`${styleDoors.strips.src}.webp`);
 for (const st of stylesData.styles) for (const f of st.frames) for (const w of f.widths) files.add(`${f.src}.${w}.webp`);
 for (const t of Object.values(stylesData.transitions)) for (const v of Object.values(t ?? {})) files.add(v.src).add(v.poster);
 type Room = {

@@ -20,6 +20,7 @@ import { cancelOrder, recordSupplierCheck } from '../lib/cancel';
 import { REFUND_KEY, requestRefund } from '../lib/refunds';
 import { applySupplierUpdate } from '../lib/shipments';
 import { isProduction } from '../lib/config';
+import { CARD_QUERY, FRAME_FILL, FRAME_ID, REGISTRY_STYLES, registryCard, registryFrame, registryFrames } from '../lib/registry';
 import type { SupplierUpdate } from '../lib/suppliers/types';
 
 export const admin = new Hono<AppEnv>();
@@ -63,6 +64,29 @@ admin.get('/orders', async (c) => {
   const q = ListQuery.safeParse(Object.fromEntries(Object.entries(c.req.query()).filter(([, v]) => v !== '')));
   if (!q.success) throw new HttpError(400, 'invalid_query');
   return c.json({ orders: await listOrders(c.env.DB, { filter: q.data.status, search: q.data.q, limit: q.data.limit }) });
+});
+
+// ---------- MOCK48 (REG1, FB133): the image registry, read only ----------
+export const RegistryQuery = z.object({ style: z.enum(REGISTRY_STYLES).optional(), fill: z.enum(FRAME_FILL).optional() });
+/** every frame of the houses and how full it is */
+admin.get('/registry', async (c) => {
+  const q = RegistryQuery.safeParse(Object.fromEntries(Object.entries(c.req.query()).filter(([, v]) => v !== '')));
+  if (!q.success) throw new HttpError(400, 'invalid_query');
+  return c.json(await registryFrames(c.env.DB, q.data));
+});
+/** a frame's slots and options (`?id=nordic/master/MB0`) */
+admin.get('/registry/frame', async (c) => {
+  const id = c.req.query('id') ?? '';
+  const d = FRAME_ID.test(id) ? await registryFrame(c.env.DB, id) : null;
+  if (!d) throw new HttpError(404, 'frame_not_found');
+  return c.json(d);
+});
+/** what hangs on a card (or on the shop's product made of it) */
+admin.get('/registry/cards/:card', async (c) => {
+  const id = c.req.param('card');
+  const d = CARD_QUERY.test(id) ? await registryCard(c.env.DB, id) : null;
+  if (!d) throw new HttpError(404, 'card_not_found');
+  return c.json(d);
 });
 
 const orderIdOf = (c: Context<AppEnv>): string => {

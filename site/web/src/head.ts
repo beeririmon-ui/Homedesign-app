@@ -1,7 +1,7 @@
 /** Per-route <head> for prerendering (SEO in Hebrew) and for client-side navigation (document.title). */
 import { ilsNumber } from '@hd/shared/money';
 import type { Route } from './router';
-import { catalog, livingRoom, productBySegment, slotOf } from './catalog';
+import { catalog, isTourProduct, livingRoom, productBySegment, slotOf } from './catalog';
 import { shopPath } from '@hd/shared/product-url';
 import { mediaUrl } from './media';
 import { scene } from './catalog';
@@ -64,6 +64,8 @@ export function canonicalPath(route: Route): string {
       return '/checkout/';
     case 'order':
       return `/order/${route.id}/`;
+    case 'design-room':
+      return '/design-your-room/';
     default:
       return '/404';
   }
@@ -85,6 +87,9 @@ export function headFor(route: Route): Head {
     return { title: `חנות · ${SITE}`, description: '', canonical, jsonLd: [], noindex: true };
   if (typeof __TOUR__ !== 'undefined' && __TOUR__ && route.name === 'soon')
     return { title: `בקרוב · ${SITE}`, description: '', canonical, jsonLd: [], noindex: true };
+  // FB134, FB137: "עצב את החדר שלך", an experiment behind the same flag, with no link to it and never indexed
+  if (typeof __TOUR__ !== 'undefined' && __TOUR__ && route.name === 'design-room')
+    return { title: `עצב את החדר שלך · ${SITE}`, description: '', canonical, jsonLd: [], noindex: true };
   switch (route.name) {
     case 'home':
       return {
@@ -101,7 +106,9 @@ export function headFor(route: Route): Head {
       const copy = ROOM_HEAD[`${r.id}/${style}`] ?? ROOM_HEAD[`${r.id}/${NORDIC}`]!;
       // S15: the products of the house shown, never another house's: the Nordic room's products, or the pieces the
       // house sells (its sets); a product has its url when the shop has its page
-      const sold = style === NORDIC ? catalog.products.filter((p) => p.room === r.id) : (house?.sold?.() ?? []);
+      // MOCK49: since MOCK33 the catalog also holds the tour's products (catalog.ts addShopExtra), every one of them
+      // filed under this room: the Nordic page listed 398 products for its 49 (e2e/copy-seo.spec.ts). The shop's own only
+      const sold = style === NORDIC ? catalog.products.filter((p) => p.room === r.id && !isTourProduct(p.id)) : (house?.sold?.() ?? []);
       return {
         title: `${copy.title} · ${SITE}`,
         description: copy.description(house),

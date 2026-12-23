@@ -1,0 +1,748 @@
+/* MOCK48 (2026-12-23, FB133.4): the tour's first step, "בחר סגנון עיצוב" (tour/ChooseStyle.tsx): six houses side by
+   side, a door each. A layer over the whole stage, in the night of the tour whatever the page wears.
+   The doors move by transform only. Lengths are of the row of doors itself (cq units of .choose-doors, or of one low
+   window on a phone); --i a door's place, --o the open one's, --f what stands in a closed door's slit (a share of its
+   picture), --c its picture's place on the sheet. --tk stretches the times for the evidence (1 otherwise). */
+.choose {
+  --night: #12110f;
+  --light: #f4efe7;
+  --light-2: #c9c1b4;
+  --brass: #d8b47a;
+  --serif: 'Frank Ruhl Libre', 'David Libre', serif;
+  --slide: calc(620ms * var(--tk, 1)) cubic-bezier(0.22, 0.8, 0.22, 1);
+  --part: calc(860ms * var(--tk, 1)) cubic-bezier(0.62, 0, 0.18, 1);
+  --edge: clamp(16px, 2.9vw, 48px);
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  color: var(--light);
+  -webkit-tap-highlight-color: transparent;
+}
+/* a prerendered page whose visit begins elsewhere (public/tour-start.js): the step is never seen; and the tour style's
+   door is not shown to a visit that begins at another style's */
+html[data-start] .choose:not([data-live]) {
+  display: none;
+}
+html[data-start='style'] .tour[data-phase='door'] .tour-front,
+html[data-start='style'] .tour[data-phase='door'] .tour-g {
+  visibility: hidden;
+}
+/* the page under the step is the step's: the list of the room behind it waits */
+/* a style chosen: the tour style's door goes from behind the houses before they part; a visit that begins at another
+   style's entrance never shows it */
+.tour[data-choosing]:not([data-phase='door']) .tour-front,
+.tour[data-way] .tour-front {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+.tour-list[hidden] {
+  display: none;
+}
+.choose-night {
+  position: absolute;
+  inset: 0;
+  background: var(--night);
+}
+.choose-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px clamp(24px, 4vw, 64px);
+  /* clear of the bar, which floats over a wide screen's stage */
+  padding: calc(var(--header-h) + clamp(14px, 3.2vh, 34px)) var(--edge) clamp(16px, 3vh, 30px);
+}
+.choose-head h1 {
+  margin: 0;
+  font: 300 clamp(40px, 4.6vw, 72px) / 1 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--light);
+}
+.choose .choose-head h1:focus {
+  outline: none;
+}
+.choose-head p {
+  margin: 0;
+  max-width: 34em;
+  padding-bottom: 0.35em;
+  color: var(--light-2);
+  font: 400 clamp(15px, 1.15vw, 18px) / 1.5 var(--f-text);
+}
+.choose-head p span {
+  display: block;
+}
+.choose-x {
+  min-height: 44px;
+  margin-inline-start: auto;
+  padding: 0 20px;
+  border: 1px solid rgba(244, 239, 231, 0.34);
+  border-radius: 999px;
+  background: none;
+  color: var(--light);
+  font: 500 15px / 1 var(--f-text);
+  cursor: pointer;
+}
+.choose-x:hover {
+  border-color: var(--light);
+}
+/* MOCK49: the way to "עצב את החדר שלך" (tour/DesignRoomLink.tsx; the owner's preview only): the page's name and a tag,
+   quiet beside the title. A wide screen has it at the head's far end, where the head is empty, so the doors keep their
+   height; a phone has it under the six doors (below). The same link is a line of the tour's menu (styles/tour.css). */
+.dyr-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: inherit;
+  font: 400 15px / 1.2 var(--f-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dyr-link:hover .dyr-name,
+.dyr-link:focus-visible .dyr-name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.dyr-tag {
+  padding: 4px 9px;
+  border: 1px solid;
+  border-radius: 999px;
+  font: 500 12px / 1 var(--f-text);
+}
+.choose .dyr-link {
+  flex: none;
+  color: var(--light-2);
+}
+.choose .dyr-link:hover,
+.choose .dyr-link:focus-visible {
+  color: var(--light);
+}
+.choose .dyr-tag {
+  border-color: rgba(216, 180, 122, 0.5);
+  color: var(--brass);
+}
+.choose-head .dyr-link {
+  /* on the line's own baseline */
+  position: relative;
+  top: 3px;
+  margin-inline-start: auto;
+}
+.choose-head .dyr-link + .choose-x {
+  margin-inline-start: 0;
+}
+/* with the link in its row the line may be narrower before anything wraps under the title */
+.choose-head:has(> .dyr-link) p {
+  flex: 1 1 20em;
+  min-width: 0;
+}
+.choose-foot {
+  display: none;
+}
+.choose :focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+/* ---------- the doors, a wide screen ---------- */
+.choose-doors {
+  position: relative;
+  container-type: size;
+  overflow: hidden;
+}
+.hs {
+  /* the open door's width, the others' */
+  --a: min(46cqw, 100cqh);
+  --n: calc((100cqw - var(--a)) / 5);
+  /* 1 for a door after the open one */
+  --past: clamp(0, var(--i) - var(--o), 1);
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--n);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--light);
+  text-align: start;
+  cursor: pointer;
+  /* each door stands over the one before it, so only its edge is seen to move */
+  transform: translateX(calc(-1 * (var(--i) * var(--n) + var(--past) * (var(--a) - var(--n)))));
+  transition: transform var(--slide);
+  will-change: transform;
+}
+@media (min-aspect-ratio: 11/10) {
+  .hs[data-on] {
+    width: var(--a);
+  }
+}
+/* the focus, inside the door: an outline of the button's own would be under its picture */
+.choose .hs:focus-visible {
+  outline: none;
+}
+.hs-ring {
+  position: absolute;
+  z-index: 3;
+  inset: 6px;
+  border: 3px solid var(--brass);
+  opacity: 0;
+}
+.hs:focus-visible .hs-ring {
+  opacity: 1;
+}
+.hs-in {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(var(--a) + 1px);
+  height: 100%;
+  overflow: hidden;
+  background: var(--night);
+}
+.hs-pic {
+  /* the picture covers the open door at its full height; closed, what stands at --f is in the middle of the slit */
+  --h: max(100cqh, var(--a) / 0.9);
+  --w: calc(var(--h) * 0.9);
+  position: absolute;
+  top: calc((100cqh - var(--h)) / 2);
+  right: 0;
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  transform: translateX(clamp(0px, (1 - var(--f)) * var(--w) - var(--n) / 2, var(--w) - var(--n)));
+  transition: transform var(--slide);
+  will-change: transform;
+}
+.hs[data-on] .hs-pic {
+  transform: translateX(calc((var(--w) - var(--a)) / 2));
+}
+.hs-pic picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hs-pic img {
+  position: absolute;
+  top: 0;
+  left: calc(var(--c) * -100%);
+  width: 600%;
+  height: 100%;
+  max-width: none;
+}
+/* on whole pixels where the browser can: the doors' seams stay one clean line */
+@supports (width: round(down, 1px, 1px)) {
+  .hs {
+    --n: round(down, calc((100cqw - min(46cqw, 100cqh)) / 5), 1px);
+    --a: calc(100cqw - 5 * var(--n));
+  }
+}
+/* the shade: under the words at the foot, and a hairline of night where a door meets the next */
+.hs-in::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  /* past the edges: a door stands on a part of a pixel, and its shade must never end before its picture does */
+  inset: -2px;
+  background:
+    linear-gradient(to left, rgba(12, 11, 9, 0.6) 3px, rgba(12, 11, 9, 0) 3px),
+    linear-gradient(to top, rgba(12, 11, 9, 0.86) 0, rgba(12, 11, 9, 0.62) 130px, rgba(12, 11, 9, 0) min(340px, 62%));
+}
+/* the evening: each house's lights go on, one after another; a closed door is a little darker than the open one */
+.hs-in::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: -2px;
+  background: var(--night);
+  opacity: 0.2;
+  transition: opacity var(--slide);
+  animation: hs-evening calc(1100ms * var(--tk, 1)) cubic-bezier(0.3, 0, 0.2, 1) calc((160ms + var(--i) * 130ms) * var(--tk, 1)) backwards;
+}
+.hs[data-on] .hs-in::after {
+  opacity: 0;
+}
+@keyframes hs-evening {
+  from {
+    opacity: 0.68;
+  }
+}
+.hs-cap {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  /* the words keep the slit's width: they do not move or wrap anew when the door opens */
+  width: var(--n);
+  --row: 24px;
+  --in: clamp(12px, 1.3vw, 22px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 0 var(--in) clamp(20px, 3.4vh, 34px);
+  /* closed, the rows only an open door has are under the edge and between the words: the words stand together */
+  transform: translateY(calc(var(--row) + 8px));
+  transition: transform var(--slide);
+}
+.hs-name {
+  font: 300 clamp(21px, 1.95vw, 34px) / 1.05 var(--serif);
+  text-wrap: balance;
+  transform: translateY(calc(var(--row) + 8px));
+  transition: transform var(--slide);
+}
+.hs[data-on] :is(.hs-cap, .hs-name) {
+  transform: none;
+}
+.hs-line,
+.hs-go {
+  width: calc(var(--a) - 2 * var(--in));
+  height: var(--row);
+  white-space: nowrap;
+}
+.hs-line {
+  color: var(--light);
+  font: 400 clamp(14px, 1.1vw, 17px) / 24px var(--f-text);
+}
+.hs-rooms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  color: var(--light-2);
+  font: 400 13px / 1.4 var(--f-text);
+}
+.hs-rooms b {
+  color: var(--brass);
+  font-weight: 500;
+}
+.hs-w {
+  order: -1;
+  /* the same height with and without the words beside the windows: the names stand on one line */
+  min-height: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+.hs-win {
+  flex: none;
+  display: flex;
+  gap: 4px;
+}
+.hs-win i {
+  /* eight of them in the narrowest slit */
+  width: clamp(4px, calc((var(--n) - 2 * var(--in) - 28px) / 8), 8px);
+  height: 12px;
+  border-radius: 1px;
+  box-shadow: inset 0 0 0 1px rgba(244, 239, 231, 0.5);
+}
+.hs-win i[data-lit] {
+  background: #f0c886;
+  box-shadow: 0 0 8px rgba(240, 200, 134, 0.55);
+}
+.hs-go {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+  color: var(--light);
+  font: 500 15px / 1 var(--f-text);
+}
+.hs-go i {
+  position: relative;
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+}
+.hs-go i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 0 1px 1px;
+  transform: rotate(45deg);
+}
+/* what only the open door says */
+.hs-line,
+.hs-go,
+.hs-more {
+  opacity: 0;
+  transition: opacity calc(200ms * var(--tk, 1)) linear;
+}
+.hs[data-on] :is(.hs-line, .hs-go, .hs-more) {
+  opacity: 1;
+  transition: opacity calc(420ms * var(--tk, 1)) linear calc(180ms * var(--tk, 1));
+}
+
+/* ---------- chosen: the door says it is on its way; then the houses part, and its entrance is behind them ---------- */
+.choose[data-chosen] .hs {
+  cursor: default;
+}
+.choose[data-chosen] .hs:not([data-on]) .hs-in::after {
+  opacity: 0.62;
+}
+.hs[aria-busy='true'] .hs-go i {
+  width: 72px;
+  background: rgba(244, 239, 231, 0.28);
+  overflow: hidden;
+}
+.hs[aria-busy='true'] .hs-go i::after {
+  inset: 0;
+  width: 40%;
+  height: 1px;
+  border: 0;
+  background: var(--brass);
+  transform: none;
+  animation: hs-way calc(1100ms * var(--tk, 1)) ease-in-out infinite;
+}
+@keyframes hs-way {
+  from {
+    transform: translateX(260%);
+  }
+  to {
+    transform: translateX(-110%);
+  }
+}
+.choose[data-opening] .hs {
+  transition: transform var(--part);
+}
+.choose[data-opening] .hs[data-side='before'] {
+  transform: translateX(calc(var(--a) + 2px));
+}
+.choose[data-opening] .hs[data-side='after'] {
+  transform: translateX(calc(-100cqw - var(--a)));
+}
+.choose[data-opening] .hs[data-side='it'] {
+  opacity: 0;
+  transition: opacity calc(620ms * var(--tk, 1)) cubic-bezier(0.4, 0, 0.6, 1);
+}
+.choose[data-opening] :is(.choose-night, .choose-head, .choose-foot) {
+  opacity: 0;
+  transition: opacity calc(520ms * var(--tk, 1)) linear;
+}
+
+/* ---------- a phone upright: six low windows, one under the other ---------- */
+@media (max-aspect-ratio: 11/10) {
+  .choose {
+    grid-template-rows: auto minmax(min-content, 1fr);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .choose-head {
+    gap: 8px 20px;
+    padding: clamp(14px, 2.4svh, 24px) 16px clamp(12px, 2svh, 18px);
+  }
+  .choose-head h1 {
+    font-size: clamp(33px, 9.6vw, 54px);
+  }
+  .choose-head p {
+    padding: 0;
+    font-size: clamp(14px, 3.9vw, 19px);
+    line-height: 1.4;
+  }
+  .choose-head p span {
+    display: inline;
+  }
+  .choose-x {
+    margin: 4px 0 0;
+  }
+  /* MOCK49: no room beside the title: the link is the last line, under the doors (the doors' own height is theirs
+     first: on a short phone the line is a scroll away) */
+  .choose-head .dyr-link {
+    display: none;
+  }
+  .choose-foot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 2px 16px calc(4px + env(safe-area-inset-bottom, 0px));
+  }
+  .choose-doors {
+    container-type: inline-size;
+    display: grid;
+    grid-auto-rows: minmax(74px, 1fr);
+    gap: 2px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .choose-doors:has(+ .choose-foot) {
+    padding-bottom: 0;
+  }
+  .hs,
+  .choose[data-opening] .hs {
+    position: relative;
+    right: auto;
+    width: 100%;
+    height: auto;
+    container-type: size;
+  }
+  .hs-in {
+    width: 100%;
+  }
+  .hs-ring {
+    inset: 3px;
+  }
+  .hs {
+    transform: none;
+  }
+  .hs-pic,
+  .hs[data-on] .hs-pic {
+    --w: max(100cqw, 100cqh * 2.625);
+    top: 50%;
+    right: auto;
+    left: 0;
+    width: var(--w);
+    height: calc(var(--w) / 2.625);
+    transform: translateY(-50%);
+  }
+  .hs-pic img {
+    left: 0;
+    top: calc(var(--c) * -100%);
+    width: 100%;
+    height: 600%;
+  }
+  .hs-in::before {
+    background: linear-gradient(to left, rgba(12, 11, 9, 0.88) 0, rgba(12, 11, 9, 0.72) 42%, rgba(12, 11, 9, 0) 78%);
+  }
+  .hs-in::after,
+  .hs[data-on] .hs-in::after {
+    opacity: 0;
+  }
+  .hs-cap {
+    inset: 0;
+    width: auto;
+    grid-template-columns: auto 1fr;
+    align-content: center;
+    align-items: center;
+    gap: 5px 14px;
+    padding: 0 16px;
+  }
+  .hs-line,
+  .hs-n,
+  .hs-go {
+    grid-column: 1 / -1;
+  }
+  .hs-name {
+    transform: none;
+    transition: none;
+  }
+  .hs-cap {
+    transform: none;
+    transition: opacity calc(380ms * var(--tk, 1)) linear calc(var(--i) * 70ms * var(--tk, 1));
+  }
+  /* the logo's intro stands in the middle of the screen, where the windows' words are: they come once it has gone */
+  html[data-intro] .hs-cap {
+    opacity: 0;
+    transition: none;
+  }
+  .hs-name {
+    font-size: clamp(23px, 6.6vw, 38px);
+  }
+  .hs-line {
+    display: none;
+    width: auto;
+    height: auto;
+    opacity: 1;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  /* the windows beside the name, on its shade; the words under it */
+  .hs-rooms {
+    display: contents;
+  }
+  .hs-w {
+    grid-area: 1 / 2;
+    order: 0;
+    padding-top: 2px;
+  }
+  .hs-n {
+    color: #ddd5c9;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .hs-win {
+    gap: 3px;
+  }
+  .hs-win i {
+    width: 5px;
+    height: 9px;
+  }
+  .hs-more,
+  .hs-go {
+    display: none;
+  }
+  .hs[aria-busy='true'] .hs-go {
+    display: flex;
+    width: auto;
+    height: 1.25em;
+    margin: 0;
+    opacity: 1;
+    font-size: 13px;
+  }
+  .hs[aria-busy='true'] :is(.hs-n, .hs-line) {
+    display: none;
+  }
+  .choose[data-opening] .hs[data-side='before'] {
+    transform: translateY(-100svh);
+  }
+  .choose[data-opening] .hs[data-side='after'] {
+    transform: translateY(100svh);
+  }
+}
+@media (max-aspect-ratio: 11/10) and (min-height: 780px) {
+  .hs-line {
+    display: block;
+  }
+}
+/* ---------- a phone on its side: the title and the line in one low row ---------- */
+@media (min-aspect-ratio: 11/10) and (max-height: 500px) {
+  .choose-head {
+    flex-wrap: nowrap;
+    align-items: baseline;
+    padding: 14px calc(var(--edge) + env(safe-area-inset-right, 0px)) 12px;
+  }
+  .choose-head h1 {
+    flex: none;
+    font-size: 30px;
+  }
+  .choose-head p {
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .hs-in::before {
+    background:
+      linear-gradient(to left, rgba(12, 11, 9, 0.6) 3px, rgba(12, 11, 9, 0) 3px),
+      linear-gradient(to top, rgba(12, 11, 9, 0.88) 0, rgba(12, 11, 9, 0.66) 62%, rgba(12, 11, 9, 0) 100%);
+  }
+  .hs-cap {
+    gap: 6px;
+    padding-bottom: 14px;
+  }
+  .hs-name {
+    font-size: 20px;
+  }
+  .hs-rooms {
+    font-size: 12px;
+  }
+}
+
+/* ---------- a visit that begins at another style's entrance: its name, until the entrance is in ---------- */
+.choose-way {
+  place-items: center;
+  grid-template-rows: 1fr;
+  pointer-events: none;
+}
+.choose-way[data-opening] {
+  opacity: 0;
+  transition: opacity calc(520ms * var(--tk, 1)) linear;
+}
+.cw {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.cw .hs-pic,
+.cw .hs-pic[style] {
+  position: relative;
+  inset: auto;
+  width: min(100vw, 720px);
+  height: auto;
+  aspect-ratio: 2.625;
+  margin-bottom: 14px;
+  transform: none;
+}
+.cw .hs-pic img {
+  left: 0;
+  top: calc(var(--c) * -100%);
+  width: 100%;
+  height: 600%;
+}
+.cw .hs-name {
+  transform: none;
+  font-size: clamp(34px, 5vw, 60px);
+}
+.cw .hs-line {
+  display: block;
+  width: auto;
+  opacity: 1;
+  color: var(--light-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs,
+  .hs-pic,
+  .hs-cap,
+  .hs-name,
+  .choose[data-opening] .hs {
+    transition: none;
+  }
+  .hs-in::after {
+    animation: none;
+    transition: none;
+  }
+  .hs[aria-busy='true'] .hs-go i::after {
+    animation: none;
+    width: 100%;
+  }
+  .choose[data-opening] {
+    opacity: 0;
+    transition: opacity 240ms linear;
+  }
+  .choose[data-opening] .hs[data-side] {
+    opacity: 1;
+    transform: translateX(calc(-1 * (var(--i) * var(--n) + var(--past) * (var(--a) - var(--n)))));
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-aspect-ratio: 11/10) {
+  .choose[data-opening] .hs[data-side] {
+    transform: none;
+  }
+}
+
+/* ---------- choosing anew: the style button at the door, and the style menu's last line ---------- */
+html[data-design='c'] .tour[data-phase='door'] .tour-style-btn {
+  background: rgba(18, 16, 14, 0.66);
+}
+html[data-design='c'] .tour-styles .tour-styles-all {
+  min-height: 48px;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(247, 242, 234, 0.1);
+  font: 500 14px / 1 var(--f-text);
+}
+html[data-design='c'] .tour-styles .tour-styles-all:hover,
+html[data-design='c'] .tour-styles .tour-styles-all:focus-visible {
+  background: rgba(247, 242, 234, 0.18);
+}
+@media (max-aspect-ratio: 11/10) {
+  /* at the door there is room for its words: the button says what it does */
+  html[data-design='c'] .tour[data-phase='door'] .tour-style-btn {
+    inset-inline: var(--s-4) auto;
+    width: auto;
+    padding: 0 18px 0 16px;
+  }
+  html[data-design='c'] .tour[data-phase='door'] .tour-style-btn .lbl {
+    display: grid;
+  }
+}
+/* closed with nothing chosen: the step fades */
+.choose[data-opening]:not([data-chosen]) {
+  opacity: 0;
+  transition: opacity calc(240ms * var(--tk, 1)) linear;
+}

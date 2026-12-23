@@ -83,6 +83,14 @@ if (SHARE) {
   check(!/media\/products\/[^"'\s]+\.webp/.test(html), 'the share build names a supplier photo');
   check(!/בקרה זמנית|העתקת דוח|fixture-wheel/.test(html), 'the share build carries the temporary panel or a fixture');
 }
+// MOCK49 (2026-12-23): the way to "עצב את החדר שלך" (an experiment, FB134) is the owner's preview's only: the share build
+// has no link to the page (web/src/tour/DesignRoomLink.tsx is folded out of it, the link's markup with it), and the
+// preview has it (so the first check is never passed by a link that was renamed or lost)
+{
+  const link = /data-dyr-link|["'`]dyr-link["'`]/.test(html.replace(/<style>[\s\S]*?<\/style>/, ''));
+  if (SHARE) check(!link, 'the share build carries the link to "עצב את החדר שלך" (the owner\'s preview only)');
+  else check(link, 'the preview has no link to "עצב את החדר שלך" (web/src/tour/DesignRoomLink.tsx)');
+}
 
 // the publishes: one, or the page and the rest, then the route's new legs (MOCK11)
 const size = (fs: string[]) => fs.reduce((n, f) => n + statSync(f).size, 0);

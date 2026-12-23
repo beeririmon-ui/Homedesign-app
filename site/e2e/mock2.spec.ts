@@ -107,7 +107,7 @@ test.describe('MOCK2: the tour moves without a jump', () => {
     const ctx = await browser.newContext({ ...pixel, locale: 'he-IL' });
     const page = await ctx.newPage();
     await (await ctx.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 4 });
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await ready(page);
     const run = await runEffects(page);
     note('counters-phone.json', run);
@@ -137,7 +137,7 @@ test.describe('MOCK2: the tour moves without a jump', () => {
     const { defaultBrowserType: _b, ...pixel } = devices['Pixel 7'];
     const ctx = await browser.newContext({ ...pixel, locale: 'he-IL' });
     const page = await ctx.newPage();
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await ready(page);
     // while the room is being made ready the button says so; it stops saying so when it is
     await expect(page.locator('.tour-temp')).toHaveText(/מכינים את החדר|^$/);

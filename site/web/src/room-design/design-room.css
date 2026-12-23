@@ -1,4 +1,4 @@
-/* FB134, R0: "עצב את החדר שלך" (pages/DesignRoom.tsx): the shop's paper, the visitor's photo as the one dark stage on it,
+/* FB134 and FB137: "עצב את החדר שלך" (pages/DesignRoom.tsx): the shop's paper, the visitor's photo as the one dark stage on it,
    and thin measured lines over the photo. Phone first: the photo from edge to edge, the next step under the thumb. The
    colours, the type and the motion are the system's (styles/system.css, design C); the lines over the photo have a dark
    case, so they read on a white wall and on a dark one. */
@@ -147,7 +147,7 @@ html .dr .dr-head h1:focus-visible,
 }
 
 /* where the photo is the work, the button waits at the end: nothing covers the floor the marks stand on */
-.dr:is([data-step='size'], [data-step='wall']) .dr-bar {
+.dr:is([data-step='mark'], [data-step='wall']) .dr-bar {
   position: static;
 }
 
@@ -156,12 +156,10 @@ html .dr .dr-head h1:focus-visible,
   display: grid;
   gap: var(--s-5);
 }
-.dr-guide figure,
-.dr-style-pic {
+.dr-guide figure {
   margin: 0 calc(-1 * var(--dr-pad));
 }
-.dr-guide img,
-.dr-style-pic img {
+.dr-guide img {
   display: block;
   width: 100%;
   height: auto;
@@ -204,6 +202,10 @@ html .dr .dr-head h1:focus-visible,
   width: 100%;
   height: 100%;
 }
+/* the lines are drawn over the photo and never take a touch meant for it */
+.dr-stage > svg {
+  pointer-events: none;
+}
 .dr-camera {
   margin-inline: calc(-1 * var(--dr-pad));
   background: var(--stage);
@@ -237,18 +239,24 @@ html .dr .dr-head h1:focus-visible,
   stroke: var(--dr-case);
   stroke-width: 5px;
 }
-.dr-grid line {
-  stroke: var(--dr-line);
-  stroke-width: 1px;
-  stroke-opacity: 0.6;
+/* the designer's fix 2: a quiet broken line for every product, a full one only for the product that is chosen */
+.dr-shape .case {
+  stroke-width: 3.5px;
+  stroke: rgba(18, 17, 15, 0.5);
 }
 .dr-shape .face {
   stroke: var(--dr-line);
-  stroke-width: 2px;
-  fill: rgba(247, 242, 234, 0.14);
+  stroke-width: 1.75px;
+  stroke-dasharray: 6 5;
+  fill: rgba(247, 242, 234, 0.1);
 }
-.dr-shape[data-kind='rug'] .face {
-  fill: rgba(247, 242, 234, 0.24);
+.dr-shape[data-on] .case {
+  stroke-width: 5px;
+}
+.dr-shape[data-on] .face {
+  stroke-dasharray: none;
+  stroke-width: 2.5px;
+  fill: rgba(227, 185, 104, 0.14);
 }
 .dr-shape .foot {
   stroke: none;
@@ -263,7 +271,6 @@ html .dr .dr-head h1:focus-visible,
   stroke: var(--dr-pick);
 }
 .dr-handle,
-.dr-grip,
 .dr-dot {
   position: absolute;
   display: grid;
@@ -278,17 +285,11 @@ html .dr .dr-head h1:focus-visible,
   color: var(--dr-line);
   cursor: grab;
 }
-.dr-handle,
-.dr-grip {
+.dr-handle {
   touch-action: none;
 }
-.dr-handle:active,
-.dr-grip:active {
+.dr-handle:active {
   cursor: grabbing;
-}
-/* a frame's number stands on its top edge, never over it: the height is what the frame is there to say */
-.dr-grip:not([data-flat]) {
-  margin-top: -40px;
 }
 /* a ring with an open middle: the point under it stays in sight */
 .dr-handle > span {
@@ -302,33 +303,14 @@ html .dr .dr-head h1:focus-visible,
     inset 0 0 0 1px var(--dr-case);
 }
 .dr-stage .dr-handle:focus-visible,
-.dr-stage .dr-grip:focus-visible,
+.dr-stage .dr-pin-p:focus-visible,
 .dr-compare .dr-dot:focus-visible {
   outline: 3px solid var(--dr-pick);
   outline-offset: -4px;
 }
-.dr-grip > span,
-.dr-dot > span,
-.dr-n {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--dr-num);
-  box-shadow: 0 0 0 1.5px var(--dr-line);
-  color: var(--dr-line);
-  font: 600 14px / 1 var(--f-text);
-  font-variant-numeric: tabular-nums;
-}
-:is(.dr-grip, .dr-dot)[data-on] > span,
-.dr-list li[data-on] .dr-n {
-  background: var(--dr-pick);
-  color: #17150f;
-}
 .dr-measure,
-.dr-tick,
 .dr-tag,
+.dr-out-tag,
 .dr-side {
   position: absolute;
   padding: 3px 8px;
@@ -340,11 +322,6 @@ html .dr .dr-head h1:focus-visible,
 }
 .dr-measure {
   transform: translate(-50%, -150%);
-}
-.dr-tick {
-  padding: 0 6px;
-  font-size: 13px;
-  transform: translate(4px, -50%);
 }
 .dr-loupe {
   position: absolute;
@@ -440,47 +417,37 @@ html .dr .dr-head h1:focus-visible,
 .dr-choices small {
   font: 400 13px / 1.45 var(--f-text);
 }
-.dr-scope > div {
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-}
 .dr-inline {
   margin-top: 0;
 }
-.dr-inline > div,
-.dr-rug > div {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.dr-inline > div {
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
 }
-:is(.dr-inline, .dr-rug) label {
+.dr-inline label {
   justify-items: center;
   padding-inline: 4px;
 }
-.dr-styles > div {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.dr-swatch {
-  display: flex;
-  height: 14px;
-  margin-bottom: 6px;
-  box-shadow: 0 0 0 1px rgba(58, 58, 58, 0.18);
-}
-.dr-swatch i {
-  flex: 1;
-}
-.dr-style-pic {
-  margin-top: var(--s-4);
-}
-.dr-style-pic img {
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
 /* ---------- the known width ---------- */
 .dr-where {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
   margin: var(--s-4) 0 var(--s-3);
   max-width: 52ch;
 }
+.dr-where p {
+  margin: 0;
+  color: var(--ink-2);
+  font: 400 14px / 1.55 var(--f-text);
+}
+.dr-ends {
+  flex: none;
+  width: 96px;
+  height: auto;
+  border: 1px solid var(--rule);
+}
 .dr-width {
-  margin-top: var(--s-5);
+  margin-top: var(--s-3);
 }
 .dr-width > label {
   display: block;
@@ -489,8 +456,9 @@ html .dr .dr-head h1:focus-visible,
 }
 .dr-width > div {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--s-3);
+  gap: var(--s-2) var(--s-3);
 }
 .dr-width input[type='text'] {
   width: 112px;
@@ -506,23 +474,6 @@ html .dr .dr-head h1:focus-visible,
 }
 .dr-width input[aria-invalid='true'] {
   border-color: var(--error);
-}
-.dr-width input:disabled {
-  opacity: 0.5;
-}
-.dr-check {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 48px;
-  margin-inline-start: auto;
-  cursor: pointer;
-}
-.dr-check input {
-  width: 22px;
-  height: 22px;
-  margin: 0;
-  accent-color: var(--ink);
 }
 .dr-numbers {
   margin-top: var(--s-3);
@@ -559,7 +510,7 @@ html .dr .dr-head h1:focus-visible,
   color: var(--ink-2);
   font: 400 14px / 20px var(--f-text);
 }
-.dr-num input {
+.dr-num :is(input, select) {
   width: 100%;
   min-height: 44px;
   padding: 0 var(--s-3);
@@ -570,66 +521,13 @@ html .dr .dr-head h1:focus-visible,
   font: 500 16px / 1 var(--f-text);
 }
 
-/* ---------- the wait ---------- */
-.dr-stages {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.dr-stages li {
-  display: flex;
-  align-items: center;
-  gap: var(--s-3);
-  min-height: 60px;
-  border-top: 1px solid var(--rule);
-  color: var(--ink-2);
-}
-.dr-stages li:is([data-state='now'], [data-state='done']) {
-  color: var(--ink);
-}
-.dr-stages small {
-  margin-inline-start: auto;
-  font: 500 14px / 20px var(--f-text);
-}
-.dr-stage-dot {
-  width: 12px;
-  height: 12px;
-  border: 2px solid var(--rule-control);
-  border-radius: 50%;
-}
-li[data-state='done'] .dr-stage-dot {
-  border-color: var(--ink);
-  background: var(--ink);
-}
-li[data-state='now'] .dr-stage-dot {
-  border-color: var(--ink);
-}
-li[data-state='off'] .dr-stage-dot {
-  border-style: dashed;
-}
-
 /* ---------- the result ---------- */
 .dr-honest {
-  margin: 0 0 var(--s-4);
+  max-width: 62ch;
+  margin: var(--s-3) 0 0;
   padding: var(--s-3) var(--s-4);
   background: var(--paper-2);
-}
-.dr-honest p {
-  max-width: 62ch;
-  margin: 0;
-}
-.dr-move {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: end;
-  gap: var(--s-3);
-  margin-top: var(--s-4);
-  padding: var(--s-4) 0;
-  border-block: 1px solid var(--rule);
-}
-.dr-move > p {
-  grid-column: 1 / -1;
-  margin: 0;
+  font: 400 15px / 1.6 var(--f-text);
 }
 .dr-list {
   margin-top: var(--s-7);
@@ -651,17 +549,6 @@ li[data-state='off'] .dr-stage-dot {
   padding: var(--s-4) 0;
   border-top: 1px solid var(--rule);
   scroll-margin-block: 96px;
-}
-.dr-n {
-  position: absolute;
-  top: calc(var(--s-4) + 6px);
-  inset-inline-start: 6px;
-  z-index: 1;
-}
-.dr-n[data-off] {
-  background: var(--paper);
-  box-shadow: 0 0 0 1px var(--rule-control);
-  color: var(--ink-2);
 }
 .dr-thumb {
   display: block;
@@ -692,10 +579,6 @@ li[data-state='off'] .dr-stage-dot {
 .dr-size {
   color: var(--ink);
   font: 400 15px / 1.5 var(--f-text);
-}
-.dr-opt {
-  color: var(--ink-2);
-  font: 400 14px / 1.5 var(--f-text);
 }
 .dr-why {
   color: var(--ink-2);
@@ -749,9 +632,10 @@ li[data-state='off'] .dr-stage-dot {
   position: absolute;
   inset: 0;
 }
-.dr-before img {
-  position: absolute;
-  max-width: none;
+:is(.dr-before, .dr-after) canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .dr-after {
   position: absolute;
@@ -822,6 +706,693 @@ li[data-state='off'] .dr-stage-dot {
   left: 10px;
 }
 
+/* ================= FB137, R0.2: the furnished room ================= */
+/* ---------- the first screen: what it is, and how many pictures are left ---------- */
+.dr-trial {
+  max-width: 46ch;
+  margin: var(--s-3) 0 0;
+  padding: var(--s-2) var(--s-3);
+  border-inline-start: 3px solid var(--dr-pick);
+  background: var(--paper-2);
+  font: 400 15px / 1.55 var(--f-text);
+}
+.dr-meter {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  max-width: 46ch;
+  margin: var(--s-3) 0 0;
+  font: 500 15px / 1.5 var(--f-text);
+}
+.dr-meter small {
+  color: var(--ink-2);
+  font: 400 14px / 1.5 var(--f-text);
+}
+.dr-meter-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  font: 600 17px / 1 var(--f-text);
+  font-variant-numeric: tabular-nums;
+}
+.dr-meter[data-left='0'] .dr-meter-n {
+  border-style: dashed;
+  color: var(--ink-2);
+}
+.dr-tag-in {
+  display: inline-block;
+  margin-inline-end: 6px;
+  padding: 1px 8px;
+  background: var(--dr-pick);
+  color: #17150f;
+  font: 600 13px / 20px var(--f-text);
+}
+.dr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--rule-control);
+  border-radius: 2px;
+  background: none;
+  color: var(--ink);
+  font: 500 15px / 1 var(--f-text);
+  cursor: pointer;
+}
+.dr-chip[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.dr h2 {
+  margin: 0 0 var(--s-3);
+  font: 500 17px / 1.4 var(--f-text);
+}
+
+/* ---------- the things of the room, pointed at ---------- */
+.dr-tap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: crosshair;
+}
+.dr-stage .dr-tap:focus-visible {
+  outline: 3px solid var(--dr-pick);
+  outline-offset: -3px;
+}
+.dr-stage-small {
+  width: min(100% + 2 * var(--dr-pad), 44svh * var(--ar));
+  margin-inline: max(-1 * var(--dr-pad), (100% - 44svh * var(--ar)) / 2);
+}
+.dr-pin {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px 2px 3px;
+  border-radius: 14px;
+  background: var(--dr-num);
+  box-shadow: 0 0 0 1.5px var(--dr-line);
+  color: var(--dr-line);
+  font: 500 13px / 22px var(--f-text);
+  white-space: nowrap;
+  transform: translate(var(--tx, -50%), -50%);
+  pointer-events: none;
+}
+.dr-pin b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--dr-line);
+  color: #17150f;
+  font: 600 13px / 1 var(--f-text);
+}
+.dr-pin[data-new] {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--dr-pick);
+}
+.dr-kinds {
+  margin-top: var(--s-3);
+  padding: var(--s-3) var(--s-4) var(--s-2);
+  border: 1px solid var(--ink);
+}
+.dr-kinds p {
+  margin: 0 0 var(--s-2);
+  font: 500 16px / 1.4 var(--f-text);
+}
+.dr-kinds > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.dr-marked {
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dr-marked li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+  border-top: 1px solid var(--rule);
+}
+.dr-marked li > span {
+  flex: 1;
+}
+.dr-crop {
+  flex: none;
+  display: block;
+  width: 56px;
+  height: 56px;
+  background: var(--paper-2);
+}
+.dr-crop canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dr-numbers > .dr-byhand {
+  align-items: end;
+}
+
+/* ---------- the questionnaire ---------- */
+.dr-found {
+  fill: none;
+  stroke: var(--dr-line);
+  stroke-width: 1.5px;
+  stroke-opacity: 0.55;
+  vector-effect: non-scaling-stroke;
+}
+.dr-found:is([data-act='replace'], [data-act='remove']) {
+  stroke: var(--dr-pick);
+  stroke-opacity: 1;
+  stroke-width: 2px;
+}
+.dr-found[data-act='remove'] {
+  stroke-dasharray: 5 4;
+}
+.dr-rows,
+.dr-stay,
+.dr-adds,
+.dr-measure-box,
+.dr-styles,
+.dr-more,
+.dr-go {
+  min-width: 0;
+  margin: var(--s-6) 0 0;
+  padding: 0;
+  border: 0;
+}
+.dr-rows ul,
+.dr-stay ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dr-rows li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: start;
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--rule);
+}
+.dr-seg {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.dr-seg legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font: 500 16px / 1.3 var(--f-text);
+}
+.dr-seg > div {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border: 1px solid var(--rule-control);
+  border-radius: 2px;
+}
+.dr-seg label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  font: 500 15px / 1 var(--f-text);
+  cursor: pointer;
+}
+.dr-seg label + label {
+  border-inline-start: 1px solid var(--rule-control);
+}
+.dr-seg label[data-on] {
+  background: var(--ink);
+  color: var(--paper);
+}
+:is(.dr-seg, .dr-adds, .dr-styles) input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+:is(.dr-seg, .dr-adds, .dr-styles) label:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.dr-seg small {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-2);
+  font: 400 13px / 1.45 var(--f-text);
+}
+.dr-stay ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+}
+.dr-stay li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font: 400 15px / 1.3 var(--f-text);
+}
+.dr-stay .dr-crop {
+  width: 40px;
+  height: 40px;
+}
+.dr-adds legend,
+.dr-styles legend {
+  margin-bottom: var(--s-3);
+  padding: 0;
+  font: 500 17px / 1.4 var(--f-text);
+}
+.dr-adds > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.dr-adds label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--rule-control);
+  border-radius: 2px;
+  font: 500 15px / 1 var(--f-text);
+  cursor: pointer;
+}
+.dr-adds label::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+.dr-adds label[data-on] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.dr-adds label[data-on]::before {
+  background:
+    linear-gradient(45deg, transparent 43%, currentColor 43% 57%, transparent 57%),
+    linear-gradient(-45deg, transparent 30%, currentColor 30% 44%, transparent 44%);
+  background-size:
+    60% 100%,
+    100% 100%;
+  background-repeat: no-repeat;
+  border-color: transparent;
+}
+.dr-measure-box .dr-inline {
+  margin-top: var(--s-4);
+}
+.dr-measure-box .dr-inline legend {
+  color: var(--ink-2);
+  font: 500 14px / 22px var(--f-text);
+  margin-bottom: var(--s-2);
+}
+.dr-line circle {
+  fill: var(--dr-line);
+  stroke: var(--dr-case);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.dr-doubt {
+  margin-top: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--ink);
+  background: var(--paper-2);
+}
+.dr-doubt p {
+  margin: 0 0 var(--s-3);
+  font: 500 16px / 1.5 var(--f-text);
+}
+.dr-doubt > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+/* the designer's fix 4: a style is a picture (the tour's own six, one sheet) */
+.dr-styles > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+.dr-styles label {
+  position: relative;
+  display: grid;
+  border: 1px solid var(--rule-control);
+  border-radius: 2px;
+  cursor: pointer;
+}
+/* a phone and the plan's small row: the tour's low cuts, one sheet from top to bottom */
+.dr-style-pic {
+  display: block;
+  aspect-ratio: 21 / 8;
+  background-color: var(--paper-2);
+  background-repeat: no-repeat;
+  background-image: var(--strips);
+  background-size: 100% calc(var(--n) * 100%);
+  background-position: 0 calc(var(--i) / (var(--n) - 1) * 100%);
+}
+.dr-style-name {
+  padding: 8px 10px;
+  font: 500 15px / 1.3 var(--f-text);
+}
+.dr-styles label[data-on] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.dr-styles label[data-on] .dr-style-name {
+  background: var(--ink);
+  color: var(--paper);
+}
+.dr-styles label[data-off] {
+  border-style: dashed;
+  cursor: default;
+}
+.dr-styles label[data-off] > span {
+  opacity: 0.45;
+}
+.dr-styles[data-compact] > div {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.dr-styles[data-compact] .dr-style-name {
+  padding: 6px 8px;
+  font-size: 13px;
+}
+.dr-styles[data-compact] legend {
+  color: var(--ink-2);
+  font: 500 14px / 22px var(--f-text);
+  margin-bottom: var(--s-2);
+}
+.dr-wall-line line:not(.case) {
+  stroke: var(--dr-pick);
+  stroke-width: 3px;
+}
+
+/* ---------- the plan: what goes out, what comes in ---------- */
+/* what goes out is dimmed: enough to read as leaving, never so much that the room behind it is lost */
+.dr-out rect {
+  fill: rgba(18, 17, 15, 0.26);
+  stroke: var(--dr-line);
+  stroke-width: 1.5px;
+  stroke-opacity: 0.8;
+  stroke-dasharray: 3 4;
+  vector-effect: non-scaling-stroke;
+}
+/* a thing that is replaced is marked by the frame of what comes in; only a thing that is taken out gets a line of its own */
+.dr-out[data-out='replace'] rect {
+  stroke: none;
+}
+.dr-out[data-out='remove'] rect {
+  fill: rgba(18, 17, 15, 0.5);
+}
+.dr-out rect.hatch {
+  stroke: none;
+}
+#dr-hatch line {
+  stroke: rgba(247, 242, 234, 0.34);
+  stroke-width: 1.5px;
+}
+.dr-out-tag {
+  padding: 1px 7px;
+  font-size: 12px;
+  line-height: 18px;
+  transform: translate(-50%, -50%);
+}
+/* the designer's fix 2: the product's own picture stands on its frame's top edge, 44 px, never over the product's place */
+.dr-pin-p {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  margin: -44px 0 0 -24px;
+  padding: 2px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dr-line);
+  box-shadow:
+    0 0 0 1.5px var(--dr-case),
+    0 2px 8px rgba(18, 17, 15, 0.4);
+  cursor: pointer;
+  touch-action: none;
+}
+.dr-pin-p[data-on] {
+  background: var(--dr-pick);
+}
+.dr-pin-pic {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #f1e8dc;
+  background-repeat: no-repeat;
+}
+.dr-what {
+  color: var(--ink-2);
+  font: 500 13px / 1.4 var(--f-text);
+}
+.dr-row .dr-what {
+  grid-row: 1;
+}
+.dr-row h3 {
+  grid-row: 2;
+}
+.dr-row .dr-price {
+  grid-row: 2;
+  white-space: nowrap;
+}
+.dr-qty {
+  color: var(--ink);
+  font: 500 14px / 1.5 var(--f-text);
+}
+.dr-list li[data-on] {
+  box-shadow:
+    inset 3px 0 0 var(--dr-pick),
+    inset -3px 0 0 var(--dr-pick);
+}
+.dr-rest {
+  margin: 0;
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+  color: var(--ink-2);
+  font: 400 14px / 1.6 var(--f-text);
+}
+.dr-rest strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.dr-rest .dr-link {
+  min-height: 32px;
+  font-size: inherit;
+}
+.dr-more p {
+  max-width: 62ch;
+  margin: 0 0 var(--s-2);
+  font: 400 15px / 1.6 var(--f-text);
+}
+.dr-more a {
+  color: var(--ink);
+}
+.dr-go {
+  padding: var(--s-4);
+  background: var(--paper-2);
+}
+.dr-go .dr-meter {
+  margin: 0 0 var(--s-3);
+}
+.dr-go .btn {
+  width: 100%;
+  min-height: 52px;
+}
+.dr-go .dr-honest {
+  padding: 0;
+  background: none;
+}
+
+/* ---------- the wheel: the tour's ring, over a close-up of the product's place ---------- */
+.dr-wheel {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-rows: minmax(0, 38svh) minmax(0, 1fr);
+  background: #14120f;
+  color: var(--on-stage);
+}
+.dr-closeup {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+}
+.dr-closeup .dr-stage {
+  width: min(100%, 38svh * var(--ar));
+  margin: 0;
+}
+.dr-closeup-none {
+  max-width: 30ch;
+  margin: 0;
+  padding: var(--s-4);
+  text-align: center;
+  color: rgba(244, 241, 236, 0.86);
+}
+.dr-wheel-ring {
+  position: relative;
+  min-height: 0;
+}
+.dr-wheel .picker {
+  background: none;
+  grid-template-rows: auto minmax(120px, 1fr) auto;
+  overflow: visible;
+}
+.dr-wheel .picker-head {
+  padding-top: 10px;
+}
+.dr-wheel .picker-head h2 {
+  margin: 0;
+  color: inherit;
+  font: 300 clamp(24px, 5vw, 34px) / 1.15 var(--f-display);
+}
+.dr-wheel .picker-info {
+  gap: 8px;
+}
+.dr-wheel .picker-info .name {
+  font-size: clamp(17px, 3.6vw, 22px);
+  text-wrap: balance;
+}
+.dr-wheel-info {
+  display: grid;
+  justify-items: center;
+}
+.dr-wheel-info .dr-link {
+  color: inherit;
+  min-height: 40px;
+}
+/* the card's glow is drawn as a square by a renderer without a GPU; the ring's own line is light enough */
+.dr-wheel .arc-card .disc {
+  box-shadow: none;
+}
+/* the ring's own rules (FB20; styles/tour.css keeps them under the tour's page): a card is moved by transform and
+   opacity only, its soft copy and its veil are opacities over it */
+.dr-wheel .arc.ring {
+  overflow: visible;
+}
+.dr-wheel .arc.ring .arc-card {
+  backface-visibility: hidden;
+}
+.dr-wheel .arc-card > .dr-card-pic,
+.dr-wheel .arc-card .soft > .dr-card-pic {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background-color: #f1e8dc;
+  background-repeat: no-repeat;
+}
+.dr-wheel .arc-card > .dr-card-pic {
+  opacity: calc(1 - var(--soft, 0));
+}
+.dr-wheel .arc-card .soft {
+  position: absolute;
+  inset: 0;
+  opacity: var(--soft, 0);
+  pointer-events: none;
+}
+.dr-wheel .arc-card .soft > .dr-card-pic {
+  filter: blur(3px);
+}
+.dr-wheel .ring-track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 164, 106, 0.42);
+  box-shadow:
+    0 0 24px -4px rgba(201, 164, 106, 0.35),
+    inset 0 0 24px -6px rgba(201, 164, 106, 0.25);
+  transform: translateY(calc(var(--cw) * 0.56)) rotateX(90deg);
+  pointer-events: none;
+}
+.dr-wheel .ring-count {
+  margin: 0;
+  font:
+    500 12px / 1 ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+.dr-wheel :is(button, a):focus-visible {
+  outline: 2px solid var(--dr-pick);
+  outline-offset: 2px;
+}
+
+/* ---------- the result: nothing covers the picture (the designer's fix 6) ---------- */
+.dr-compare .dr-dot {
+  width: 44px;
+  height: 44px;
+  margin: -6px 0 0 -22px;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+}
+.dr-compare:is([data-dots], :focus-within) .dr-dot {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (hover: hover) {
+  .dr-compare:hover .dr-dot {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+.dr-dot > span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--dr-line);
+  box-shadow: 0 0 0 2px var(--dr-case);
+}
+.dr-dot[data-on] > span {
+  background: var(--dr-pick);
+}
+.dr-list .dr-meter {
+  margin-top: var(--s-4);
+  max-width: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dr-pin-p {
+    transition: transform 160ms var(--e-standard, ease);
+  }
+  .dr-pin-p:active {
+    transform: scale(0.94);
+  }
+}
+
 @media (min-width: 720px) {
   .dr {
     --dr-pad: 32px;
@@ -833,8 +1404,7 @@ li[data-state='off'] .dr-stage-dot {
   }
   .dr-compare,
   .dr-camera,
-  .dr-guide figure,
-  .dr-style-pic {
+  .dr-guide figure {
     margin-inline: 0;
   }
   .dr figcaption {
@@ -854,18 +1424,10 @@ li[data-state='off'] .dr-stage-dot {
     flex: 0 0 auto;
     min-width: 180px;
   }
-  .dr-styles > div {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .dr-inline > div,
-  .dr-rug > div {
+  .dr-inline > div {
     max-width: 560px;
   }
-  .dr-check {
-    margin-inline-start: var(--s-5);
-  }
-  .dr-numbers > div,
-  .dr-move {
+  .dr-numbers > div {
     max-width: 640px;
   }
   .dr-row h3 {
@@ -877,5 +1439,37 @@ li[data-state='off'] .dr-stage-dot {
   .dr-thumb {
     width: 132px;
     height: 132px;
+  }
+  .dr-styles > div {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .dr-styles[data-compact] > div {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-width: 720px;
+  }
+  /* a wide screen: the tour's tall doors, one sheet from side to side */
+  .dr-styles:not([data-compact]) .dr-style-pic {
+    aspect-ratio: 9 / 10;
+    background-image: var(--doors);
+    background-size: calc(var(--n) * 100%) 100%;
+    background-position: calc(var(--i) / (var(--n) - 1) * 100%) 0;
+  }
+  .dr-stage-small {
+    width: min(100%, 46svh * var(--ar));
+    margin-inline: 0;
+  }
+  .dr-rows ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-6);
+  }
+  .dr-go {
+    max-width: 520px;
+  }
+  .dr-wheel {
+    grid-template-rows: minmax(0, 46svh) minmax(0, 1fr);
+  }
+  .dr-closeup .dr-stage {
+    width: min(100%, 46svh * var(--ar));
   }
 }

@@ -947,6 +947,19 @@ section.stage.tour {
 .tour-home {
   display: none;
 }
+/* MOCK49: the way to "עצב את החדר שלך" (the owner's preview only; tour/DesignRoomLink.tsx, styles/choose.css): a quiet
+   line under the menu's links */
+.tour-dyr {
+  margin: var(--s-2) 0 0;
+}
+.tour-dyr .dyr-link {
+  display: flex;
+  color: var(--tour-fg2);
+}
+.tour-dyr .dyr-link:hover,
+.tour-dyr .dyr-link:focus-visible {
+  color: var(--tour-fg);
+}
 
 /* ---------- the mock-up's switches (temporary), last in the panel ---------- */
 .tour-panel {

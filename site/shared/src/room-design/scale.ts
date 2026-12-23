@@ -31,6 +31,8 @@ export const REF_WIDTHS: Record<RefKind, { min: number; max: number; typical: nu
   table: { min: 40, max: 320, typical: 110, sigma: 0.25 },
   wall: { min: 100, max: 1200, typical: 380, sigma: 0.28 },
   door: { min: 60, max: 180, typical: 80, sigma: 0.08 },
+  bed: { min: 70, max: 220, typical: 160, sigma: 0.15 },
+  tile: { min: 20, max: 160, typical: 60, sigma: 0.2 },
 };
 
 export type Reference = { kind: RefKind; a: Px; b: Px; /** null: "לא יודעים" */ width_cm: number | null };
@@ -162,10 +164,11 @@ export function onWall(c: Camera, w: Wall, p: Px, off = 0): { along: number; z: 
 }
 /**
  * Where the wall behind the reference meets the floor, before the visitor corrects it: the wall itself is its own line;
- * a door is in the wall; a sofa stands with its back to it (95 cm deep); a table is in the room (150 cm before it). The
- * line runs parallel to the reference, across the whole photo.
+ * a door is in the wall; a sofa stands with its back to it (95 cm deep); a table is in the room (150 cm before it); a
+ * bed's foot is its length and its headboard from it (205 cm); a tile says nothing of the wall (a guess the visitor
+ * moves). The line runs parallel to the reference, across the whole photo.
  */
-const BEHIND: Record<RefKind, number> = { wall: 0, door: 0, sofa: 95, table: 150 };
+const BEHIND: Record<RefKind, number> = { wall: 0, door: 0, sofa: 95, table: 150, bed: 205, tile: 200 };
 export function suggestWallLine(c: Camera, input: ScaleInput): { a: Px; b: Px } | null {
   const { ref, image } = input;
   if (ref.kind === 'wall') return ref.a.x <= ref.b.x ? { a: ref.a, b: ref.b } : { a: ref.b, b: ref.a };

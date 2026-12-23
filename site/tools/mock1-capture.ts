@@ -45,6 +45,8 @@ async function film(
   if (ONLY && !ONLY.some((o) => name.includes(o))) return;
   const ctx: BrowserContext = await browser.newContext({ ...p.context, locale: 'he-IL', recordVideo: { dir: tmp, size: p.size } });
   await ctx.addInitScript((k) => ((window as unknown as { __hdSlowMo: number }).__hdSlowMo = k), p.slow);
+  // MOCK48: the scenes start at the tour style's door, as for a visitor who chose it before (the step is before it)
+  await ctx.addInitScript(() => localStorage.setItem('hd-style', 'warm-modern'));
   // tsx (esbuild) wraps named functions in a helper the page does not have
   await ctx.addInitScript({ content: 'globalThis.__name = (f) => f;' });
   const t0 = Date.now();

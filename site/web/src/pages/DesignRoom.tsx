@@ -1,17 +1,18 @@
 /**
- * FB134 (2026-12-23, "עצב את החדר שלך"; docs/specs/design-your-room.md), stage R0: the visitor photographs their room,
- * names it and a style, gives one width they know, and sees the shop's products at their true size in it. Everything
- * runs on the device; the picture itself (a model's) is not switched on, and the page says so. An experiment: behind
- * HD_PUBLIC=0 like the tour, with no link to it and `noindex`, until the owner decides.
+ * FB134 and FB137 (2026-12-23, "עצב את החדר שלך"; docs/specs/design-your-room.md 0.2), stage R0.2: the visitor
+ * photographs their furnished room, marks what is replaced and what goes, gives one width they know, and sees the plan:
+ * the shop's products at their true size in the room, each changed on the tour's own wheel. Everything runs on the
+ * device; the diagnosis and the picture itself (models) are not switched on, and the page says so; the example shows
+ * the whole flow on a room of our own. An experiment: behind HD_PUBLIC=0 like the tour, `noindex`, and with no link to
+ * it on the site or in the share build, until the owner decides. MOCK49: the owner's own preview has a way to it, from
+ * the step "בחר סגנון עיצוב" and from the tour's menu (tour/DesignRoomLink.tsx).
  */
 import { useEffect } from 'preact/hooks';
 import '../room-design/design-room.css';
-import { Example } from '../room-design/Example';
+import { PlanStep } from '../room-design/Plan';
 import { Result } from '../room-design/Result';
-import { PhotoStep, RoomStep, SizeStep, WallStep, WorkStep } from '../room-design/Steps';
-import { fromHistory, step } from '../room-design/state';
-
-const TITLE = 'עצב את החדר שלך · הבית';
+import { AskStep, MarkStep, PhotoStep, WallStep } from '../room-design/Steps';
+import { fromHistory, mode, step } from '../room-design/state';
 
 export function DesignRoom() {
   const s = step.value;
@@ -20,25 +21,24 @@ export function DesignRoom() {
     fromHistory(history.state);
     const onPop = (e: PopStateEvent) => fromHistory(e.state);
     addEventListener('popstate', onPop);
-    // the page's own title and `noindex`: head.ts and the prerender do not know this page yet (R0). The title waits for
-    // App's effect, which runs after this one and names an unknown page
-    const t = setTimeout(() => (document.title = TITLE), 0);
-    const robots = document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'robots', content: 'noindex' }));
+    // `noindex` is in the page's own prerendered head (head.ts); a visit that came here from another page of the site
+    // has that page's head, so the tag is added for as long as this page is shown
+    const robots = document.head.querySelector('meta[name=robots]')
+      ? null
+      : document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'robots', content: 'noindex' }));
     return () => {
       removeEventListener('popstate', onPop);
-      clearTimeout(t);
-      robots.remove();
+      robots?.remove();
     };
   }, []);
   return (
-    <article class="dr" data-step={s}>
+    <article class="dr" data-step={s} data-mode={mode.value}>
       {s === 'photo' ? <PhotoStep /> : null}
-      {s === 'room' ? <RoomStep /> : null}
-      {s === 'size' ? <SizeStep /> : null}
+      {s === 'mark' ? <MarkStep /> : null}
+      {s === 'ask' ? <AskStep /> : null}
       {s === 'wall' ? <WallStep /> : null}
-      {s === 'work' ? <WorkStep /> : null}
+      {s === 'plan' ? <PlanStep /> : null}
       {s === 'result' ? <Result /> : null}
-      {s === 'example' ? <Example /> : null}
     </article>
   );
 }

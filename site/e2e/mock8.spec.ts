@@ -69,7 +69,7 @@ test.describe('MOCK8: the arrival by scroll, the cushion wheel, the studio pictu
     await ready(page);
     await atRest(page);
     const want = await hashes(page);
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await ready(page);
     const dur = await page.locator('video.tour-video').evaluate((v: HTMLVideoElement) => (v.readyState ? v.duration : 0));
     await page.locator('#tour-enter').click();
@@ -140,7 +140,7 @@ test.describe('MOCK8: the arrival by scroll, the cushion wheel, the studio pictu
   test('reduced motion: a short fade, the door → the hall → the room; no walk, no push', async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce', locale: 'he-IL' });
     const page = await ctx.newPage();
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await ready(page);
     const t0 = Date.now();
     await page.locator('#tour-enter').click();

@@ -94,7 +94,7 @@ test.describe('MOCK7: the full tour in design C, with the walks between rooms', 
     const want = await plain(page, 'living-room');
     const asked: string[] = [];
     page.on('request', (r) => asked.push(r.url()));
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await ready(page);
     await page.locator('#tour-enter').click();
     await page.waitForFunction(() => (window.__hdTourState?.walk ?? 0) > 30, undefined, { timeout: 60_000 });
