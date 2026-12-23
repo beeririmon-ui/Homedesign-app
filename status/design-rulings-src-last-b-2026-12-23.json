@@ -1,0 +1,197 @@
+{
+ "id": "design-rulings-src-last-b",
+ "date": "2026-12-23",
+ "by": "master-designer",
+ "scope": "SRC-LAST סבב ב' (AliExpress): פסיקה על 69 השורות, על שלושת חוסמי הגיבור ועל מה שנשאר בלי מוצר. לא שונו data/slots, data/selections או כרטיסים; $0. קודם: status/design-rulings-src-last-2026-12-23.json. קובץ אחות: status/src-last-israel-list-2026-12-23.md.",
+ "method": {
+  "score": "המחוון של interior-design-rules, סף 7. נצפו בעין רק שני גיליונות הצפייה (תמונות מוקטנות), לא התמונות המלאות.",
+  "price": "FB55: מוכרים ב-price_25 אם הוא עד 10% מעל market_high; אחרת 'עוד לא במכירה'. market_high הוא של הקטגוריה ולא נבדק היום. בכרית ספסל, בכרית רצפה ובעציצים הוא כנראה של פריט קטן יותר, ולכן לבדוק מחיר שוק לפני שקובעים.",
+  "verdicts": {
+   "yes": "נכנס לפריים",
+   "fixed": "מצויר כחלק מהחדר מטקסט בלבד, בלי SKU ובלי צילום ספק. לא נמכר, 'דגם תואם מספק ישראלי, בקרוב'",
+   "omit": "לא מצויר, והחדר שלם בלעדיו",
+   "israel": "מחכה למוצר נמכר. לא חוסם רינדור, אלא אם כתוב אחרת"
+  },
+  "fixed_as_layer": "מציירים כל פריט fixed כעריכה ושכבה נפרדות, לא בתוך הפלייט. כשיגיע מוצר של ספק מחליפים שכבה אחת ולא חדר שלם. אין צורך בסטיל."
+ },
+ "needs_owner": [
+  {
+   "id": "SLB-1",
+   "q": "האם מותר לצייר תאורה, עציצים גדולים, סולמות מגבות ושרפרפים כ'כמו בחדר, בקרוב', בלי מוצר נמכר?",
+   "why": "FB43 (2026-12-03) מרשה ממלא מקום רק לשטיחים, וקובע שבשאר העמדות נכנס רק מה שאפשר לקנות. ריהוט קבוע מותר לפי תוכנית ב', וכבר יש תקדים לשרפרף הרחצה בנורדי ובג'אפנדי. לתאורה, לעציצים ולסולמות אין אישור.",
+   "recommendation": "כן",
+   "affects": "31 עמדות ב-15 חדרים"
+  },
+  {
+   "id": "SLB-2",
+   "q": "מנורת הכניסה הנורדית: לקחת זמנית את table-lamp-cj-white-teardrop-fabric-cone-25x45 ב-₪199?",
+   "why": "ב-FB63 (2026-12-09) ביקשת מנורה עם CE, ולכן היא לא נלקחה. ב-FB77 (2026-12-12) אישרת מנורות בלי CE בינתיים.",
+   "recommendation": "כן, זמנית. אם לא: fixed לפי המפרט ב-hero_blockers"
+  }
+ ],
+ "for_manager": [
+  "undersize: בשלוש עמדות המוצר קטן מהמעטפת ביותר מ-10% (מגילת הכניסה בג'אפנדי ‎-11%, אגרטל הראטן בערך ‎-12%, האגרטל 589009 ‎-17%). הוא נכנס פיזית, ורק הנוכחות שלו קטנה יותר. אני מציע חריג אחד: מותר עד ‎-20% בחפץ עומד או תלוי, אחרי clay. חריגה כלפי מעלה נשארת עד 10%.",
+  "סתירה: המנורה לחדרי הילדים יצאה בגלל CE, אבל FB95 ו-FB77 מרשים כרגע מנורות בלי CE גם בחדרי ילדים. זה לא משנה את התוצאה: היא נפסלת אצלי גם בעיצוב ובמלאי (שורה A4).",
+  "סעיף E_extra_found: תשע עמדות נוספות שנראות מלאות בקובצי הבחירה, אבל ברירת המחדל שלהן לא ניתנת למכירה היום."
+ ],
+ "bath_lamp_without_ip44": {
+  "verdict": "no",
+  "answer": "אין ברחצה מיקום פנוי למנורה בלי IP44. שתיים משלוש הנקודות קרובות מדי למקלחת, והזוג ליד המראה חייב להיות דגם אחד.",
+  "source": "data/slots/bath.json: פינת המקלחת X 5.20-6.25, Y 9.95-11.15",
+  "points": [
+   {"lamp": "wall-sconce (B1)", "plate": [4.70, 9.95, 1.70], "to_shower_m": 0.50, "ok": false},
+   {"lamp": "vanity-sconces, המערבית (B2)", "plate": [6.25, 11.62, 1.65], "to_shower_m": 0.47, "ok": false},
+   {"lamp": "vanity-sconces, המזרחית (B2)", "plate": [6.25, 12.98, 1.65], "to_shower_m": 1.83, "ok": "רחוקה מהמקלחת, אבל היא חלק מהזוג"}
+  ],
+  "basis": "מרחק הייחוס המקובל לאזור 2 הוא 0.60 מ' מהמקלחת (מחקר, לא ייעוץ; חשמלאי מאשר). בנוסף, המסמך המחייב דורש 'Every bath lamp is IP44+' בלי חריג לפי מיקום.",
+  "moving": "לא פותר: המנורה המערבית יושבת 18 ס\"מ מהמראה (Y 11.80), ואין לה לאן לזוז. הזזת מנורת B1 ל-X 4.60 מגיעה בדיוק לגבול."
+ },
+ "hero_blockers": [
+  {
+   "blocker": "nordic hall table-lamp (H0)",
+   "solution": "interim product, ובמקביל חיפוש בישראל",
+   "card_id": "table-lamp-cj-white-teardrop-fabric-cone-25x45",
+   "option": "White Large, EU plug, SKU CJSN210583609IR",
+   "score": 6.5,
+   "exception": "מתחת ל-7, עם נימוק: זו המנורה הלבנה היחידה עם אהיל בד שנכנסת לעמדה, ובלי מנורה דולקת השליש הימני של H0 כהה.",
+   "price": "₪199 נותן כ-25.6% (נחיתה ₪105.34, מ-data/economics/products.json). הקצה העליון של השוק ₪190, ולכן בתוך סובלנות ה-10%.",
+   "conditions": ["SLB-2", "גובה: התווית 42, תמונת המידות 45. לרנדר 42 (‎-7%, גבולי)", "אור חם בלבד", "הבסיס ברזל צבוע: סאטן כמו בצילום, והדף לא כותב קרמיקה"],
+   "if_no": "fixed: בסיס קרמיקה מט #E9E4DA בצורת אגס, d 13, אהיל תוף פשתן שיבולת #E6DCCB בקוטר 24, גובה כולל 48, 2700K, בלי כבל גלוי"
+  },
+  {
+   "blocker": "modern-country bath vanity-sconces + wall-sconce (B1, B2)",
+   "solution": "fixed",
+   "draw": "פעמון זכוכית אופל חלבית d 13, h 14, על זרוע קצרה ופלטה עגולה d 10 בפליז עתיק סאטן #A68B57. גובה כולל 22, בליטה 12. אותו דגם בשלוש הנקודות, דולק, 2700K, הנורה לא נראית.",
+   "avoid": "זהב מבריק, צלעות, שרשרת משיכה, כדור גדול",
+   "conditions": ["SLB-1"]
+  },
+  {
+   "blocker": "boho bath vanity-sconces + wall-sconce (B1, B2)",
+   "solution": "fixed",
+   "draw": "חצי גליל אנכי מטיח ידני, w 13, h 22, בליטה 10, גוון חול-חמרה שטוף #C9A083, פני שטח לא אחידים, אור מוסתר מעלה ומטה, 2700K. אותו דגם בשלוש הנקודות.",
+   "avoid": "ראטן וקליעה, שחור, נירוסטה, אלומות חדות",
+   "conditions": ["SLB-1"],
+   "lead": "exterior-wall-light-cj-microcement-up-down-wall-lamp-32-white, מק\"ט Orange Sand Warm (CJYD372061605EV), IP65 לפי המוכר: השפה נכונה, אבל 32×13.5 גדול מהמעטפת (h עד 26), ומשלוח של כ-$46 ליחידה מייקר מאוד זוג. שאלה אחת ל-CJ: האם יש גודל 20-24. אם כן, זה המועמד הראשון."
+  }
+ ],
+ "A_defaults_14": [
+  {"n": "A1", "style": "mediterranean", "room": "bath", "slot": "ledge-planter", "card_id": "ledge-planter-aliexpress-terracotta-rim-pot-4pk-14x12", "score": 8.5, "verdict": "yes", "sale": "not_yet", "price": "25% = ₪329 מול ₪160", "reason": "חרס אמיתי לא מזוגג, גוון #B8653F ומידה מדויקת.", "condition": "עציץ אחד בפריים, והדף כותב 'סט של 4'. עציץ כזה נמכר בכל משתלה: בראש רשימת הפריטים הקטנים לישראל."},
+  {"n": "A2", "style": "modern-country", "room": "bath", "slot": "ledge-planter", "card_id": "ledge-planter-aliexpress-terracotta-rim-pot-4pk-14x12", "score": 8.0, "verdict": "yes, זמני", "sale": "not_yet", "price": "כמו A1", "reason": "עציץ גינה קלאסי, נכון לכפרי.", "condition": "אותו כרטיס באותו חדר בשני סגנונות (FB108): חריג זמני לפי FB106 כלל 3, ושורת הליקוט נשארת. הים-תיכוני שומר עליו."},
+  {"n": "A3", "style": "japandi", "room": "bath", "slot": "bath-bucket", "card_id": "bath-bucket-aliexpress-sauna-bucket-ladle-4l", "score": 7.5, "verdict": "yes", "sale": "not_yet", "price": "25% = ₪329 מול ₪153", "reason": "עץ בהיר בלוחות, d 26 ו-h 15 במעטפת: J10, סוג החתימה השני של החדר.", "condition": "הידית עולה ל-26, וזה חלק מהמוצר ומצויר. דלי סאונה ולא yuoke, והדף לא כותב הינוקי. המצקת לא בפריים, והדף כותב שהיא כלולה."},
+  {"n": "A4", "style": "mediterranean", "room": "boy, girl", "rows": 2, "slot": "wall-sconce", "card_id": "wall-sconce-aliexpress-swing-arm-small-shade-black", "score": 6.5, "verdict": "no -> fixed", "reason": "החלטת המנהל (CE). גם בעיצוב: זרוע 22 מול 30-45 (‎-27%), אהיל 17, מלאי 2.", "draw": "זרוע ברזל שחור מט דקה באורך 35, אהיל פשתן קונוס d 14, דולקת, מעל השולחן. היא גם מנורת השולחן, ולכן לא מוותרים עליה."},
+  {"n": "A5", "style": "mediterranean", "room": "hall", "slot": "wall-hooks", "card_id": "wall-hooks-aliexpress-black-rail-5-tri-hooks-40", "score": 7.0, "verdict": "yes, זמני", "sale": "yes", "price": "₪149 (40%), השוק עד ₪515", "reason": "מוט שחור מט עם 5 ווים, 40 ס\"מ. שקט מספיק ליד הסיד.", "condition": "בליטה עד 8 לא רשומה, לאמת. נירוסטה צבועה: הדף לא כותב 'מחושל', והמוט לא נספר כחתימת M7."},
+  {"n": "A6", "style": "boho", "room": "hall", "slot": "bench-cushion", "card_id": "bench-cushion-aliexpress-linen-look-bench-pad-110x35", "score": 6.5, "verdict": "no", "reason": "חול דמוי פשתן בלי שום סימן בוהו; כבר נפסק 6.5 ב-hall.boho.", "replaced_by": {"card_id": "bench-cushion-aliexpress-piped-bench-pad-110x40", "option": "P-brown 18", "score": 7.0, "verdict": "yes, זמני", "sale": "not_yet", "price": "25% = ₪329 מול ₪108 (לבדוק שוק לכרית באורך 110)", "reason": "חום-חלודה ארוג עם פס תפור: הגוון של הסגנון.", "condition": "עומק 40 כעומק הספסל (‎+5%)"}},
+  {"n": "A7", "style": "boho", "room": "bath", "slot": "bin", "card_id": "bin-aliexpress-wood-veneer-round-bin-23x30", "score": 7.0, "verdict": "yes, זמני", "sale": "not_yet", "price": "25% = ₪219 מול ₪153", "reason": "עץ בגוון דבש בלי קליעה, מידה מדויקת.", "condition": "פורניר: הדף לא כותב עץ מלא."},
+  {"n": "A8", "style": "boho", "room": "boy, girl", "rows": 2, "slot": "soft-toy", "card_id": "soft-toy-aliexpress-crochet-lion-26", "score": 8.0, "verdict": "no -> omit", "reason": "החלטת המנהל (אין EN71, הדף מסמן 14+). בעיצוב הן טובות: אוכרה וחלודה, סרוג.", "condition": "ייפתח ראשון אם יגיע דוח EN71. הפוזה בראש המיטה נשארת לכריות."},
+  {"n": "A9", "style": "japandi", "room": "boy, girl", "rows": 2, "slot": "floor-cushion", "card_id": "floor-cushion-aliexpress-linen-square-floor-pad-55", "option": "gray", "score": 7.0, "verdict": "yes, זמני", "sale": "not_yet", "price": "25% = ₪369 מול ₪108", "reason": "ריבוע 55×55×8 באבן, הצורה של זבוטון (J5).", "condition": "שתי רצועות הקשירה הן חלק מהמוצר: מצוירות בקצה האחורי, הרחק מהמצלמה. הדף כותב 'במראה פשתן'."},
+  {"n": "A10", "style": "nordic", "room": "master", "slot": "nightstand-tray", "card_id": "nightstand-tray-aliexpress-round-light-wood-tray-27", "score": 7.5, "verdict": "yes, בתנאי", "sale": "yes", "price": "₪99 (40%)", "reason": "עיגול עץ בהיר עם שפה נמוכה; שובר את המלבנים של השידה ונושא את האגרטל והצלוחית.", "condition": "במלאי 2 יחידות בלבד. לא משלמים על רינדור לפני שיש 10 ומעלה או מוכר שני לאותו מגש. אם אין: מוותרים, האגרטל והצלוחית עומדים על העץ."},
+  {"n": "A11", "style": "nordic", "room": "work", "slot": "desk-tray", "card_id": "nightstand-tray-aliexpress-round-light-wood-tray-27", "option": "24, SKU 12000056528218917", "score": 7.0, "verdict": "yes, אפשרות 2 בלבד", "sale": "yes", "reason": "ברירת המחדל כבר קיימת: desk-tray-cj-travertine-organic-tray-24 (פסיקה 29). מגש העץ הוא בדיוק החלופה הנורדית לטרוורטין ש-FB102 ביקש.", "condition": "מלאי, כמו A10"}
+ ],
+ "B_conditional_9": [
+  {"n": "B1", "style": "modern-country", "room": "bath", "rows": 2, "slot": "vanity-sconces, wall-sconce", "card_id": "vanity-sconces-aliexpress-porcelain-brass-ribbed-globe-c, vanity-sconces-aliexpress-porcelain-cone-brass-pull-a", "score": 6.5, "verdict": "no -> fixed", "reason": "אין IP44, ובליטה 15 מול 12 (‎+25%). חרסינה מצולעת ופליז בהיר, לא אופל על פליז עתיק. גם יקר: 25% = ₪289-359 ליחידה."},
+  {"n": "B2", "style": "boho", "room": "bath", "rows": 2, "slot": "vanity-sconces, wall-sconce", "card_id": "vanity-sconces-aliexpress-sandstone-half-dome-outdoor", "score": 5.5, "verdict": "no -> fixed", "reason": "אין דרגת IP, אפור-לבן קר, נמוכה (15) ובולטת (15.5). גוף חוץ ולא מנורת מראה."},
+  {"n": "B3", "style": "japandi", "room": "bath", "slot": "shower-stool", "card_id": "shower-stool-aliexpress-low-wood-stool-30x20x18-c, shower-stool-aliexpress-low-wood-stool-30x20x16", "score": 5.5, "verdict": "no -> fixed", "reason": "הכהה כבד וכפרי, הבהיר נמוך ב-20%. בקובץ הבחירה כבר נקבע שרפרף קבוע (תוכנית ב').", "draw": "שרפרף הינוקי בהיר #D9BE94, 30×20×20, שתי דפנות מלאות, בלי ברגים. בגוון הדלי A3."},
+  {"n": "B4", "style": "boho", "room": "dining-room", "slot": "floor-vase", "card_id": "floor-vase-aliexpress-rattan-floor-vase-60", "score": 7.5, "verdict": "no", "reason": "משלוח של $113: ‏25% = ₪889.", "replaced_by": {"card_id": "floor-vase-cj-indonesian-rattan-floor-vase-60", "score": 7.5, "verdict": "yes, בתנאי", "sale": "yes", "price": "₪329, מתחת לקצה השוק (₪655)", "reason": "מעדכן את פסיקה 49: צר מהמעטפת, אבל נכנס לנישה, והגובה 60 נכון.", "condition": "קוטר בתשובת הספק. אם אין תשובה: לרנדר לפי יחס הצילום (21-22), אחרי clay ובכפוף לחריג undersize."}},
+  {"n": "B5", "style": "mediterranean", "room": "hall", "slot": "umbrella-stand", "card_id": "umbrella-stand-aliexpress-iron-oval-umbrella-stand-black", "score": 6.0, "verdict": "no -> omit", "reason": "סל רשת מודרני, עומק 15 מול 20, מלאי 4.", "condition": "העמדה חתוכה בשוליים התחתונים, ובלעדיה הקונסולה נקייה יותר. מתקן את 'לא לוותר' מהבריף."},
+  {"n": "B6", "style": "boho", "room": "bath", "slot": "toilet-brush", "card_id": "toilet-brush-aliexpress-beech-handle-brush-sand-holder", "score": 7.0, "verdict": "yes, בתנאי", "sale": "yes", "price": "₪149 (בין 25% = ₪129 ל-40% = ₪169; תקרת השוק עם 10% היא ₪168)", "reason": "ידית אשור ובית בגוון חול, בלי שחור ובלי קליעה.", "condition": "גובה 44.5 (‎+11%, נקודה אחת מעל הסף): clay מול הפח. חומר הבית סותר בדף: אם הוא פלסטיק, מוותרים על העמדה."},
+  {"n": "B7", "style": "mediterranean", "room": "master", "slot": "shelf-vase-left", "card_id": "vase-aliexpress-vintage-distressed-clay-vase-589009", "score": 7.5, "verdict": "yes, בתנאי", "sale": "yes", "price": "₪259 (40%), השוק עד ₪655", "reason": "חרס חול מצולע ומט, גובה 31 נכון.", "condition": "קוטר 15 מול 18 (‎-17%): חריג undersize ו-clay. אותו כרטיס הוא היום אפשרות 2 בגלגל sill-vase של אותו חדר: להוציא אותו משם, כדי שלא יופיע פעמיים בפריים."}
+ ],
+ "C_not_found_46": {
+  "counts": {"fixed": 16, "omit": 24, "israel": 5, "closed": 1},
+  "fixed": [
+   {"rows": 1, "style": "modern-country", "room": "bath", "slot": "floor-planter", "frames": ["B1", "B2"], "draw": "טרקוטה לא מזוגגת #B4683F עם שפה, d 28 × h 32, שרך"},
+   {"rows": 1, "style": "boho", "room": "bath", "slot": "floor-planter", "frames": ["B1", "B2"], "draw": "טרקוטה חמה #B4683F, גוף מעט בטן ובלי שפה, d 28 × h 32, פוטוס"},
+   {"rows": 1, "style": "nordic", "room": "bath", "slot": "floor-planter", "frames": ["B1", "B2"], "draw": "גליל קרמיקה מט #E9E4DA, d 28 × h 32, פיקוס"},
+   {"rows": 1, "style": "japandi", "room": "bath", "slot": "floor-planter", "frames": ["B1", "B2"], "draw": "חרס דיו מט #3A3836, d 27 × h 30, ענף אחד. הירוק היחיד בחדר"},
+   {"rows": 1, "style": "japandi", "room": "work", "slot": "planter", "frames": ["W0"], "draw": "חרס דיו מט #3A3836, d 36 × h 38"},
+   {"rows": 1, "style": "mediterranean", "room": "hall", "slot": "planter", "frames": ["H0"], "draw": "טרקוטה גבוהה #B98C7A, d 24 × h 38, עץ זית עד 1.45"},
+   {"rows": 1, "style": "modern-country", "room": "hall", "slot": "planter", "frames": ["H0"], "draw": "טרקוטה עם שפה #B4683F, d 25 × h 36. המק\"ט tall-square-26x40 מרובע ולא נבחר"},
+   {"rows": 1, "style": "nordic", "room": "bath", "slot": "towel-ladder", "frames": ["B1", "B2"], "draw": "אלון בהיר #C8A27A, 5 שלבים עגולים. במקום הרשום: w 40, ראש ב-1.35"},
+   {"rows": 1, "style": "modern-country", "room": "bath", "slot": "towel-ladder", "frames": ["B1", "B2"], "draw": "אלון דבש #B8895A, w 40, ראש ב-1.35"},
+   {"rows": 1, "style": "boho", "room": "bath", "slot": "towel-ladder", "frames": ["B1", "B2"], "draw": "עץ כהה חם #7A5236, מקלות לא מושלמים, w 38, ראש ב-1.32"},
+   {"rows": 1, "style": "mediterranean", "room": "bath", "slot": "towel-ladder", "frames": ["B1", "B2"], "draw": "עץ זית או ערמון #9A7448, w 38, ראש ב-1.32"},
+   {"rows": 1, "style": "nordic", "room": "bath", "slot": "shower-stool", "frames": ["B1", "B2"], "draw": "אפר בהיר, מושב עגול d 30, h 44, 3 רגליים ישרות. כבר נרשם 'fixed (plan B)' בקובץ הבחירה"},
+   {"rows": 1, "style": "boho", "room": "hall", "slot": "table-lamp", "frames": ["H0"], "draw": "בסיס חרס מחוספס בחמרה שטופה #B98C7A, d 13, אהיל פשתן גס d 22, h 48, דולקת"},
+   {"rows": 1, "style": "boho", "room": "work", "slot": "desk-lamp", "frames": ["W0"], "draw": "אותה משפחה בעץ מגולף כהה, אהיל d 20, h 45"},
+   {"rows": 1, "style": "boho", "room": "master", "slot": "floor-lamp", "frames": ["MB1"], "draw": "עמוד עץ d 3, אהיל רפיה קלוע צפוף d 38, h 155, בסיס d 28"},
+   {"rows": 1, "style": "mediterranean", "room": "master", "slot": "floor-lamp", "frames": ["MB0"], "draw": "עמוד ברזל שחור מט d 1.5, אהיל פשתן קונוס d 38, h 155, בסיס d 28, בלי סלסולים"}
+  ],
+  "fixed_ladder_note": "ארבעת הסולמות נשארים ולא יוצאים: שתי המגבות תלויות עליהם בשני הפריימים. המגבות נמכרות, ובלי הסולם B1 בבוהו יורד אל מתחת ל-11 פריטים. גובה 150-170 שנרשם בנורדי ובכפרי לא מתאים לתקרת 1.35 של העמדה: מציירים 1.35, וספק יתבקש לפי 130-135.",
+  "omit": [
+   {"rows": 1, "style": "nordic", "room": "bath", "slot": "ledge-planter", "why": "המדף נשאר עם נר ומפיץ ריח. ליד: 167228 במק\"ט a-white, אם הספק ימסור מידה"},
+   {"rows": 2, "style": "modern-country, mediterranean", "room": "bath", "slot": "shower-stool", "why": "נישת הסבונים והווילון ממלאים את הפינה; כך גם במודרני החם"},
+   {"rows": 1, "style": "nordic", "room": "corridor", "slot": "gallery-stool", "why": "הגלריה עומדת לבד"},
+   {"rows": 1, "style": "mediterranean", "room": "dining-room", "slot": "utensil-crock", "why": "קרש הזית וסט התיבול ממלאים את המשטח. אם ימצא קדר לצנצנות, מוסיפים אותו להזמנה"},
+   {"rows": 4, "style": "japandi, boho, modern-country, nordic", "room": "master", "slot": "bedside-carafe", "why": "פריט קטן, והשידה מלאה"},
+   {"rows": 3, "style": "japandi, modern-country", "room": "master (2), work japandi (1)", "slot": "magazine-holder", "why": "רצפה נקייה עדיפה"},
+   {"rows": 3, "style": "nordic", "room": "boy, girl, work", "slot": "pendant", "why": "מנורת הקיר (ובעבודה גם מנורת השולחן) מאירה. פנס המשי נשאר בחוץ: חתימת ג'אפנדי"},
+   {"rows": 2, "style": "boho, modern-country", "room": "hall", "slot": "umbrella-stand", "why": "חפץ חתוך בשוליים, כמו B5"},
+   {"rows": 1, "style": "modern-country", "room": "hall", "slot": "storage-boxes", "why": "מתחת לקונסולה נשאר ריק ושקט. אם ב-clay נספרים פחות מ-11, זו העמדה הראשונה שחוזרת, עם ערבה מישראל"},
+   {"rows": 1, "style": "boho", "room": "bath", "slot": "candle", "why": "העציץ לבד על המדף, ומולו אגרטל האדן"},
+   {"rows": 1, "style": "boho", "room": "work", "slot": "desk-candle", "why": "המנורה והמגש מספיקים"},
+   {"rows": 1, "style": "boho", "room": "bath", "slot": "storage-basket", "why": "המדף הפתוח של הארון נשאר ריק, ושתי המגבות תלויות על הסולם"},
+   {"rows": 1, "style": "boho", "room": "bath", "slot": "toilet-paper-stand", "why": "תשתית; השחור הקיים זר לחדר"},
+   {"rows": 1, "style": "modern-country", "room": "girl", "slot": "doll-pram", "why": "הבובה והסל נותנים את הילדה. לבדוק ב-clay את רגל השולחן שהעגלה הסתירה"},
+   {"rows": 1, "style": "mediterranean", "room": "master", "slot": "framed-art-2", "why": "על המדף נשארים ההדפס הראשי והאגרטלים"}
+  ],
+  "israel": [
+   {"rows": 1, "style": "nordic", "room": "hall", "slot": "table-lamp", "blocks": "לא, אם SLB-2 או SLB-1 בכן", "want": "קרמיקה מט לבן-חם או אלון בהיר, אהיל פשתן d 20-26, h 45-55, בסיס עד d 14, תקן"},
+   {"rows": 1, "style": "boho", "room": "dining-room", "slot": "canisters", "blocks": "לא", "interim": {"card_id": "canisters-cj-acacia-airtight-canister-13x15-set3", "score": 7.0, "why": "מחליף את ה'לא' של פסיקה 40: אין חלופה (FB106 כלל 3), ונישת הקפה לא יכולה להיות ריקה. שלוש באותו גובה, בשורה, מרווחים לא שווים"}, "want": "3 צנצנות חרס בחול מט, h 22/18/14, d 11-13, מכסה עץ"},
+   {"rows": 1, "style": "mediterranean", "room": "dining-room", "slot": "canisters", "blocks": "לא: מרנדרים עם נישה ריקה ומוארת, ומוסיפים שכבה", "want": "אותן צנצנות בטרקוטה או בסיד, מכסה עץ זית"},
+   {"rows": 1, "style": "boho", "room": "hall", "slot": "hanging-planter", "blocks": "לא. עד אז לתחנה יש סוג חתימה אחד (B1)", "want": "כד טרקוטה d 15-20, h 14-18, על רצועת עור אמיתי, כסט אחד"},
+   {"rows": 1, "style": "mediterranean", "room": "bath", "slot": "olive-wood-soap-dish", "blocks": "לא. עד אז לחדר יש סוג חתימה אחד (M6)", "want": "מגש עץ זית אמיתי 24×13×2.5, משומן, עורק נראה"}
+  ],
+  "closed": [
+   {"rows": 1, "style": "modern-country", "room": "bath", "slot": "window-sill-vase", "card_id": "vase-cj-white-milk-jug-28", "why": "כבר נסגר זמנית בפסיקות הקודמות (G). קנקן שמנת h 18-24 נשאר שיפור בלבד"}
+  ]
+ },
+ "D_waived_27_confirmed": {
+  "verdict": "omit, סופי",
+  "why": "פרק 6 של הבריף: 32 שורות, מהן 5 חזרו לחיפוש ונפסקו למעלה. 27 הנותרות לא נחפשות יותר.",
+  "by_style": {"boho": 8, "mediterranean": 5, "modern-country": 10, "japandi": 2, "nordic": 2}
+ },
+ "E_extra_found": {
+  "note": "לא מתוך ה-69. בקובצי הבחירה יש כרטיס, אבל הוא של IKEA, של Fox Home או של משתלה (FB59, FB57: לא נמכרים), או בלי IP44. נמצא תוך כדי; לא עברתי על כל הכרטיסים המותנים.",
+  "rows": [
+   {"style": "nordic", "room": "bath", "slot": "vanity-sconces, wall-sconce", "count": 2, "card_id": "vanity-sconces-cj-fluted-resin-updown-white", "problem": "IP44 לא מוצהר. בפועל חוסם גיבור רביעי", "verdict": "fixed", "draw": "חצי גליל טיח מט #EEEBE5 עם חריצים רכים, w 13, h 20, בליטה 8. אם CJ מאשר IP44 בכתב, הכרטיס חוזר"},
+   {"style": "mediterranean", "room": "hall", "slot": "table-lamp", "count": 1, "card_id": "table-lamp-foxhome-lian-stone-ceramic-fabric-shade", "problem": "Fox Home. חוסם את גיבור הכניסה", "verdict": "fixed", "draw": "בסיס כד בשטיפת סיד #E8DFD0, d 14, אהיל פשתן d 24, h 48 (M11)"},
+   {"style": "mediterranean", "room": "work", "slot": "desk-lamp", "count": 1, "card_id": "table-lamp-foxhome-dora-cream-ceramic", "problem": "Fox Home", "verdict": "fixed", "draw": "אותה משפחה, h 43, אהיל d 20"},
+   {"style": "mediterranean", "room": "bath, master, work", "slot": "floor-planter, planter", "count": 3, "card_id": "planter-mashtelaadhabait-wide-lip-42, planter-villa-toscana-raw-pot-3581, planter-mashtelaadhabait-kono-043", "problem": "קמעונאי ישראלי", "verdict": "fixed", "draw": "טרקוטה #B98C7A לפי מעטפת כל עמדה"},
+   {"style": "boho", "room": "bath", "slot": "shower-stool", "count": 1, "card_id": "shower-stool-ikea-skogsta-acacia-round-28x45", "problem": "IKEA, וגם לא לאזור רטוב", "verdict": "fixed", "draw": "שרפרף טיק עגול #8A5A38, d 30, h 44"},
+   {"style": "boho", "room": "hall (D0)", "slot": "door-mat", "count": 1, "card_id": "door-mat-ikea-aebelnaes-coir-60x90", "problem": "IKEA", "verdict": "omit", "why": "כמו בנורדי ובכפרי"}
+  ],
+  "also": "boho work: גיבור W0 מחכה גם לוילון הקנים לחלון 120. אותו כרטיס קיים ב-2×60×200 (SKU 12000059845228724), וחסר לו רק תמחור."
+ },
+ "F_reopened_by_FB135": {
+  "note": "המעטפת בחדרי הילדים היא עכשיו 35-45 ומותנית 30×50, ולכן פסיקות 74-78 נפתחות. אפשרויות גלגל, boy ו-girl.",
+  "yes": [
+   {"style": "nordic", "card_id": "cushions-cj-boucle-teddy", "option": "45 בלבד", "score": 8.5},
+   {"style": "nordic", "card_id": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master", "score": 8.0},
+   {"style": "nordic", "card_id": "cushions-cj-knitted-chenille-bean-green", "option": "45", "score": 8.0},
+   {"style": "japandi", "card_id": "cushions-cj-washed-cotton-frayed", "option": "45 או 30×50, לא 50", "score": 7.5},
+   {"style": "japandi", "card_id": "cushions-cj-linen-look-ivory", "option": "45", "score": 7.0}
+  ]
+ },
+ "summary": {
+  "rows": 69,
+  "product_in_frame": 14,
+  "product_breakdown": "10 מתוך 14 ברירות המחדל (אחת מהן בכרטיס אחר), 3 מתוך 9 המותנים (אחד בכרטיס אחר), ו-1 שכבר היה סגור",
+  "of_them_sellable_now": 7,
+  "of_them_not_yet_on_sale": 7,
+  "fixed": 23,
+  "omit": 27,
+  "israel": 5,
+  "extra_found": {"fixed": 8, "omit": 1},
+  "omit_total_with_waived": 55,
+  "slots_without_sold_product_in_frame": 36,
+  "slots_without_breakdown": "23 + 8 fixed, 5 israel; לשתיים מהחמש יש מוצר זמני",
+  "by_style": {
+   "nordic": {"rows": 12, "product": 2, "fixed": 3, "omit": 6, "israel": 1, "extra_fixed": 2},
+   "modern-country": {"rows": 13, "product": 2, "fixed": 5, "omit": 6, "israel": 0, "extra_fixed": 0},
+   "boho": {"rows": 21, "product": 4, "fixed": 7, "omit": 8, "israel": 2, "extra_fixed": 1},
+   "japandi": {"rows": 9, "product": 3, "fixed": 3, "omit": 3, "israel": 0, "extra_fixed": 0},
+   "mediterranean": {"rows": 14, "product": 3, "fixed": 5, "omit": 4, "israel": 2, "extra_fixed": 5}
+  },
+  "cost_estimate": "ציור הפריטים הקבועים: כ-43 עריכות (33 מתוך ה-69 ו-10 נוספות) × $0.1313 כולל טייקים חוזרים (status/run-list-2026-12-23.json) = כ-$5.6. בלי סטילס. לא אושר."
+ }
+}
