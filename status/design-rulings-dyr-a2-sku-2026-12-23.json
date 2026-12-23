@@ -1,0 +1,78 @@
+{
+ "id": "design-rulings-dyr-a2-sku",
+ "date": "2026-12-23",
+ "by": "master-designer",
+ "scope": "(א) נוסח פרומפט 0.4 לפיילוט DYR-R1, מדידת גודל ומיקום. (ב) אי-התאמות בין כרטיס, פסיקת SRC-LAST ותמונת ה-SKU. $0. לא שונו data/slots, data/selections, כרטיסים או site/.",
+ "evidence": {
+  "seen_by_eye": "שתי תמונות הפיילוט; שני צילומי הסטודיו של הקערה; שכבות הקערה ב-M0-N וב-D1 הכפרי; צילום הסטודיו של מגבת הפשתן בגוון linen.",
+  "not_seen": "צילומי ה-SKU של הספק. אין לי גישה לרשת והם לא שמורים בריפו. חלק ב' נשען על התיאור של סשן הרינדור ועל הכרטיסים. לכן בכל שורה שבה נכנס מק\"ט חדש יש check: מה render-agent מאמת מול צילום ה-SKU לפני קריאה בתשלום."
+ },
+ "A_dyr_prompt": {
+  "version": "0.4",
+  "files": ["scripts/room-design/prompt.py (מחרוזות בלבד)", "docs/specs/design-your-room-r1-prompt.md (סעיפים 3, 9 ו-10)"],
+  "tests": "לא הורצו (אין לי הרצה). render-agent מריץ test_pilot.py לפני השליחה. doc_sha וטקסט המשימות השתנו, ולכן צריך plan ו-sheet מחדש.",
+  "wordings": [
+   {"n": 1, "topic": "מחיקת המדריך", "verdict": "אושר עם תיקון, הוכנס", "why": "'the wall of image 1' שגוי: המספר יכול לשבת על חלון או על חפץ שיוצא (ב-c1 המספר 3 עומד מעל המנורה), וזה מזמין את המודל להחזיר את הישן. עכשיו: 'the room itself or the product'. הפס התכלת מוזכר רק כשמשהו יוצא. נוסח מקביל נכנס גם ל-CLEAN.", "where": "סעיף 3 במסמך, ONE_PASS, CLEAN"},
+   {"n": 2, "topic": "כרית", "verdict": "החלק הקבוע אושר עם תיקון והוכנס; {w} ממתין לקוד", "why": "'smaller than the cushion that leaves' לא נכון תמיד: יש חדרים בלי כרית ישנה, או עם ישנה קטנה יותר. הוחלף בתנאי: 'where an old cushion reached past it the sofa is seen'.", "where": "PLACE['cushions']"},
+   {"n": 3, "topic": "כבל", "verdict": "אושר עם תיקון, הוכנס", "why": "'anywhere' סותר את 'sockets, cables stay' ועלול למחוק שקעים וכבלים של הלקוח. הנוסח חל רק על המנורה החדשה. הוסר 'Its cord goes down behind it and out of sight', שכנראה הזמין את הכבל.", "where": "EXTRA['lamp']", "page": "בדף: 'הכבל לא מוצג בהדמיה'"},
+   {"n": 4, "topic": "צל", "verdict": "אושר עם תיקון, הוכנס", "why": "משפט האור הכללי דורש צל לימין מכל מוצר, ולכן צריך חריג מפורש: 'Unlike the other products'. הנוסח מתאים גם למנורת שולחן ולמנורה תלויה.", "where": "EXTRA['lamp']"},
+   {"n": 5, "topic": "בסיס המנורה", "verdict": "החלק הקבוע אושר והורחב לכל מוצר רצפה, הוכנס; {x} ו-{y} ממתינים לקוד", "why": "אותה בעיה קיימת בסל ובאגרטל רצפה.", "where": "PLACE['floor']"}
+  ],
+  "code_needs": {
+   "where_in_row": "בשורת המוצר, אחרי {placement}.",
+   "cushion_one": "Corner to corner it is {w}% of the width of image 1.",
+   "cushion_two": "Corner to corner the left one is {w1}% of the width of image 1 and the right one {w2}%.",
+   "floor": "The middle of its foot is {x}% from the left edge of image 1, and its top is {y}% from the top edge.",
+   "values": "w = 100 * box width / picture width; x = the middle of the foot, not of the box; y = the top of the box. One decimal always. item_line gets only the height today: it needs the picture's width too. A hidden foot: no x.",
+   "blocking": "לא. אפשר להריץ את ההרצה השנייה עם החלק הקבוע בלבד, אבל עדיף עם המספרים: זו הקריאה שאמורה לבדוק את רוחב הכרית."
+  },
+  "measure": {
+   "cushion": "מפינה לפינה, על הכרית כולה כולל שפה, בלי הצל, לאורך השפה התחתונה. לא לפי הגוף. הגבול נשאר ±20%, ולכן ×1.24 נכשל.",
+   "tall_lamp": "כן: לפי הגובה בלבד (±15%). רוחב האהיל הוא הערה; מעל ±20% בודקים בעין.",
+   "position": {
+    "unit": "ס\"מ, לפי קנה המידה באותו מקום בתמונה",
+    "floor_sideways": {"pass": 10, "eye": 25, "fail": "מעל 25"},
+    "floor_line": {"pass": "1% מגובה התמונה", "eye": "2%", "fail": "מעל 2%"},
+    "cushion": {"pass": 8, "eye": 15, "fail": "מעל 15 או לא על המושב"},
+    "surface": {"pass": 5, "eye": 10, "fail": "מעל 10"},
+    "wall": {"pass": 3, "eye": 8, "fail": "מעל 8"},
+    "always_fail": "מסתיר חפץ שנשאר, חוסם דלת או מעבר, חודר לרהיט, מרחף"
+   },
+   "c1_seedream": "המנורה: 56 פיקסלים הם כ-15 ס\"מ (הערכה לפי גובה המנורה). הערה ולא כישלון: היא לא מסתירה כלום והרווח מהספה טוב. הצל הקשה: פגם שנראה ב-×1, ועם הנוסח החדש הוא נכשל בעין אם יחזור."
+  }
+ },
+ "B_sku": [
+  {"n": 1, "style": "modern-country", "room": "bath", "slot": "hand-towel", "ref": "SRC-LAST n3", "card_id": "hand-towel-aliexpress-pure-linen-towel-38x55", "verdict": "מוחלף, אותו כרטיס", "from": "sage (לא קיים); moss-green הוא זית", "to": {"option": "linen", "hex": "#D9CDB8", "sku": "12000059652334994", "pack": "2 יחידות, מלאי 88 בכרטיס", "alt_sku": "12000059652334993, יחידה אחת, מלאי 8"}, "score": 7.5, "reason": "פשתן טבעי נמצא בפלטה של הסגנון. זית כהה #6B7046 זר למרווה. את המרווה נושא החיפוי, ולכן לא חסר נשא.", "still": "קיים: wheel-studio/warm-modern/bath/hand-towel/...-linen", "check": "stripe (12000060678766295) מול C12: אם זה פס טיקינג עד 1 ס\"מ, זו אפשרות 2.", "page": "'סט של 2'; תלויה אחת בפריים"},
+  {"n": 2, "style": "boho", "room": "bath", "slot": "hand-towel", "ref": "SRC-LAST n2", "card_id": "hand-towel-aliexpress-pure-linen-towel-38x55", "verdict": "נשאר, השם מתוקן", "from": "rust", "to": {"option": "terracota", "hex": "#B5603F, הערכה מהכרטיס; למדוד מצילום ה-SKU", "sku": "12000059652536008", "pack": "2 יחידות, מלאי 98", "alt_sku": "12000059652536007, יחידה אחת, מלאי 4: לא למכור ממנה"}, "score": 7.5, "reason": "טרקוטה היא גוון הבית של הבוהו. בכל הקבצים כותבים 'טרקוטה' ולא 'חלודה'.", "check": "גוון נמדד, לא לפי השם"},
+  {"n": 3, "style": "mediterranean", "room": "work", "slot": "candle-holder", "ref": "SRC-LAST n43", "card_id": "candle-holder-aliexpress-retro-black-iron-taper-holder-943321", "verdict": "נשאר זמנית, במידה אחרת", "from": "L, גובה 30", "to": {"option": "TYZT-M-hei", "sku": "12000059804185933", "height_cm": 26}, "score": 7.0, "reason": "גזע מחורט הוא לא 'ישר' כמו שהעמדה ביקשה, אבל אין בו סלסולים, והשחור המט הדק נכון לחדר. M ולא L: העמדה מוגבלת ל-30 כולל הנר.", "render": "מציירים את החריטה כמו בצילום, ולא מיישרים. נר קרם קצר, 4 ס\"מ גלויים, לא דולק.", "note": "לא נספר כחתימת M7. שורת הליקוט לפמוט ברזל ישר נשארת פתוחה.", "check": "קוטר הבסיס של M: ‏8–11"},
+  {"n": 4, "style": "nordic", "room": "boy, girl", "slot": "framed-prints", "ref": "SRC-LAST n34, n35", "card_id": "framed-prints-cj-fb67-2960, framed-prints-cj-fb67-5872", "verdict": "יורד, שני הכרטיסים", "score": 5.0, "score_was": 7.0, "reason": "הציון ניתן בתנאי שאין צבע רווי. ורוד וכתום רוויים מחוץ לפלטה, בחדר הבן אין ורוד בכלל, ופרצופים מצוירים הם לא קו הפחם שה-Bible מבקש.", "to": "מסגרת אלון עם דף ריק, כמו היום. אין הדפס ילדים נורדי בציון 7 ומעלה.", "sourcing": "ילד: שועל, הר או אופניים בקו פחם. ילדה: ארנבת, פרח או ציפור, ורוד עתיק עד #C9A497. ‏30×40.", "also": "שני הכרטיסים מסומנים 7.0–8.0 גם בשאר הסגנונות, מטקסט בלבד. לפני רינדור בכל סגנון render-agent שולח גיליון של העיצובים, ואני פוסק שוב."},
+  {"n": 5, "style": "boho", "room": "master", "slot": "framed-art", "ref": "SRC-LAST n22", "card_id": "framed-art-aliexpress-boho-palm-arch-pair-658063", "verdict": "נשאר אפשרות", "to": {"option": "tt1775-2pcs 50x70", "sku": "12000052186469683", "hex": "#EFE7DC, ‏#D3BFA4"}, "score": 7.5, "reason": "הכרטיס צודק ואני טעיתי: בז', לא חמרה. הציון ניתן על הבז', והוא נקרא טוב על קשת הטרקוטה.", "render": "לא מחממים את הבז' לחמרה"},
+  {"n": 6, "style": "boho", "room": "master", "slot": "framed-art", "ref": "SRC-LAST n21", "card_id": "wall-decor-aliexpress-woven-seagrass-leaf-662874", "verdict": "יורד", "reason": "התמונה מציגה סט מעורב, ולכן לא ברור מה הלקוח מקבל תמורת 'leaf 1pcs'. גם עלה אחד, 33×50, קטן מהעמדה.", "to": {"card_id": "wall-decor-cj-braided-corn-husk-round-40", "option": "שלישייה: 40, ‏30 ו-20", "skus": ["CJJJYSFZ00086-40cm", "CJJJYSFZ00086-30cm", "CJJJYSFZ00086-20cm"], "score": 7.5}, "reason_new": "קליעה בהירה #E8DCC4 בולטת על קשת הטרקוטה; היקינטון הכהה נבלע בה. שלושה גדלים ממלאים כ-74×64 בתוך 60–100 × 60–90.", "render": "40 משמאל, 30 מימין ונמוך ממנו, 20 מעל ה-30; רווחים של 4. מרכז הקבוצה על ציר המיטה, ולפחות 15 מתחת לראש הקשת.", "wheel": "אפשרות 2: wall-decor-cj-water-hyacinth-round-38 ‏(38+30+25: ‏CJJT111471505EV, ‏CJJT111471503CX, ‏CJJT111471502BY). אפשרות 3: שורה 5.", "note": "זמני: צלחת בודדת מאותו כרטיס היא ברירת המחדל בכניסת הבוהו. היעד הקבוע נשאר B6.", "check": "ששלושת הגדלים באותה קליעה ובאותו גוון; מחיר ומשלוח לשלישייה"},
+  {"n": 7, "style": "nordic", "room": "work", "slot": "shelf-boxes", "ref": "SRC-LAST n52", "card_id": "shelf-boxes-cj-felt-storage-bin-30x24-pair", "verdict": "יורד", "score": 6.0, "score_was": 7.0, "reason": "התנאי היה אפור חמים. אפור קר עם טבעות כרום לא מתאים לחדר של ליבנה ואלון.", "to": "המדף בלי קופסאות: מילוי ספרים ותומכי הספרים נשארים. עד קופסאות ליבנה (N2).", "check": "clay: שהצד השמאלי של המדף לא נראה ריק. אם כן, מזיזים את הספרים שמאלה."},
+  {"n": 8, "style": "modern-country", "room": "bath, work", "slot": "candle, desk-candle", "ref": "SRC-LAST n26", "card_id": "candle-cj-embossed-floral-cream-jar-8", "verdict": "נשאר", "to": {"option": "8x8", "sku": "CJYD275943801AZ"}, "score": 7.5, "score_was": 8.0, "reason": "ניצנים ורודים ועלים ירוקים קטנים על שמנת הם קוטג' נכון, וזה כתוב גם בכרטיס. הפסיקה שלי השמיטה את הצבע.", "render": "מציירים את הצבע: ניצנים #C99A8E, עלים #9AA58C, גוף #F1EBDF, סאטן. לא תבליט חלק בשמנת.", "check": "אם בצילום אין תבליט אלא רק ציור, מתקנים את השם ומציירים בלי תבליט"},
+  {"n": 9, "style": "nordic, modern-country", "room": "living-room (M0-N), dining-room (D1)", "slot": "bowl", "card_id": "bowl-cj-speckled-ivory-wide-bowl-21", "verdict": "כן, מוחלף ל-Large Natural בשני הפריימים", "from": "Large White, ‏CJCJ241334805EV", "to": {"option": "large-natural-color", "sku": "CJCJ241334802BY", "cost_usd": 3.18}, "score": {"nordic": 8.0, "modern-country": 8.0, "note": "זמני, עד מבט בצילום"}, "reason": "לפי הכרטיס זו קערה מט, מנוקדת, עם שפת חרס. בנורדי הקרמיקה מט, והספירלה המבריקה הייתה הנימוק נגד. גם הנימוק 'speckled ivory' בקובצי הבחירה מתאר אותה.", "frames": {"M0-N": "ההחלפה לא מספיקה: בשכבה רואים טבעות וברק בתוך הקערה. קודם ניסיון בקוד ($0): להחליש את הטבעות ולהוסיף נקודות דלילות. אם לא עובר ב-×2, צילום חוזר אחד.", "D1 modern-country": "אין טבעות נראות, רק קרם חלק עם אגסים. אם הצללית תואמת לצילום של Natural, התמונה נשארת ב-$0. יש גם שאריות גזירה סביב האגסים ומימין לשפה: לנקות."}, "sale": "'עוד לא במכירה' בשני הפריימים עד QA", "stays_large_white": "M0-W, ‏M0-MC, והאפשרויות בים-תיכוני. האפשרות במטבח הנורדי עוברת ל-Natural יחד עם הסלון.", "card_fix": "ברירת המחדל בכרטיס נשארת White; ‏room_variants לשני החדרים", "needs": "צילום סטודיו אחד של Natural (בתשלום, לא אושר); מחיר ומשלוח למק\"ט", "check": "הכרטיס אומר ששני המק\"טים הם אותו קונוס, 21.3×5.2, ובשני הפריימים מצוירת קערה מעוגלת. אם גם הצילום של Natural הוא קונוס ישר, הצורה עדיין לא תואמת וצריך צילום חוזר בשניהם."}
+ ],
+ "C_kids_cushions": {
+  "note": "מחליף את F_reopened_by_FB135 ב-design-rulings-src-last-b, ואת פסיקה 73 לגבי מקום בגלגל. ברירות המחדל לא משתנות.",
+  "rows": [
+   {"style": "nordic", "room": "boy", "option_2": {"card_id": "cushions-cj-boucle-teddy", "color": "white", "hex": "#F0EDE7", "size": "45x45", "sku": "CJZT228600101AZ", "score": 8.5}, "option_3": {"card_id": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master", "color": "dark-grey-1pcs", "size": "30x50", "sku": "12000048653852381", "score": 8.0}, "why": "פחם הוא ההדגשה של חדר הבן."},
+   {"style": "nordic", "room": "girl", "option_2": {"card_id": "cushions-cj-boucle-teddy", "color": "white", "hex": "#F0EDE7", "size": "45x45", "sku": "CJZT228600101AZ", "score": 8.5}, "option_3": {"card_id": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master", "color": "linen-1pcs", "hex": "#D9CDB8", "size": "30x50", "sku": "12000048653852341", "score": 8.0}, "why": "הוורוד נשאר בברירת המחדל בלבד. dusty pink של הפשתן, #E3B7BC, קר מדי לוורוד העתיק."},
+   {"style": "japandi", "room": "boy, girl", "option_2": {"card_id": "cushions-cj-linen-look-ivory", "color": "ivory-white", "hex": "#EEEAE0", "size": "45x45", "sku": "CJZT242978811KP", "score": 7.0}, "option_3": {"card_id": "cushions-cj-linen-look-charcoal", "color": "dark-grey, עם מילוי", "hex": "#413C42", "size": "40x40", "sku": "CJZT113551665MN", "score": 7.5}, "why": "ריבוע גולמי וריבוע דיו, מול מותנית הפשתן של ברירת המחדל."}
+  ],
+  "out": [
+   {"card_id": "cushions-cj-knitted-chenille-bean-green", "style": "nordic", "why": "ביטול של ה'כן' שלי. בחדר הבן מותרת מרווה בעמדה אחת, וזו השמיכה Matcha; בחדר הבת העציץ הקטן הוא פרט המרווה היחיד."},
+   {"card_id": "cushions-cj-washed-cotton-frayed", "style": "japandi", "why": "רזרבה. White כמעט זהה לשנהב, ו-Moss Green יהיה טחב שני ליד השמיכה בחדר הבן."}
+  ],
+  "warnings": [
+   "cushions-cj-linen-look-ivory: ‏default_sku בכרטיס הוא Plaid Green ‏(CJZT242978820TG). חובה לקרוא במפורש למק\"ט 811KP.",
+   "cushions-cj-boucle-teddy: צילום הסטודיו הקיים הוא Milk Tea 30x50. לא להשתמש בו. צילום לבן אחד משרת גם 45 וגם 50 (בתשלום, כבר ב-backlog).",
+   "linen על מצעי dune ולצד הציפית: לבדוק ב-clay שהיא נקראת."
+  ]
+ },
+ "D_no_ruling_needed": ["MB1 alt-east", "MB1 alt-west", "שלושת כיסויי המיטה fix1 בחדר הילדה"],
+ "for_manager": [
+  "לתקן בקובצי הבחירה: bath.modern-country (sage ל-linen), bath.boho (rust ל-terracota), master.boho (framed-art), bowl בשלושה קבצים (living-room.nordic, dining-room.nordic, dining-room.modern-country), וכריות הילדים.",
+  "עלות: שלושה צילומי סטודיו לפחות (קערת Natural, בוקלה לבנה, שלישיית הקליעה) ועד שני צילומים חוזרים של הקערה בחדר. לא תומחר ולא אושר.",
+  "אין שאלה חדשה לבעלים."
+ ]
+}

@@ -17,11 +17,11 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DOC = os.path.join(REPO, 'docs', 'specs', 'design-your-room-r1-prompt.md')
 
 PLACE = {
-    'floor': 'It stands on the floor, its base inside the filled magenta shape',
+    'floor': 'It stands on the floor, its whole base or all its feet inside the filled magenta shape and nowhere else, its middle on the middle of its outline',
     'wall': 'It hangs flat on the wall, parallel to it, inside the outline',
     'surface': "It stands on the {table}, its bottom on the outline's lower edge",
     'hang': "It hangs from the ceiling by its own cord, straight up from the outline's top; where the photograph ends, the cord leaves the picture",
-    'cushions': 'It stands on the seat at the {left/right} end of the sofa, leaning on the backrest, filled and soft, its lower edge pressed a little into the seat',
+    'cushions': 'It stands on the seat at the {left/right} end of the sofa, leaning on the backrest, filled and soft, its lower edge pressed a little into the seat. Every cushion fits whole inside its own outline, also its four corners: no corner and no side crosses the line, and where an old cushion reached past it the sofa is seen',
     'throw': 'It is folded lengthwise and laid over the {left/right} end of the sofa and down its front, inside the outline, in a few loose natural folds; it does not reach the floor',
 }
 EXTRA = {
@@ -29,7 +29,7 @@ EXTRA = {
     'throw': 'Its studio photo shows it folded in a stack; here the same blanket is in use, the same weave, edge and fringe',
     'art': 'A thin plain {frame} frame, 1 cm wide, around a blank warm-white sheet. Nothing is drawn on the sheet',
     'art-row': '{units} equal frames in one row, 6 cm apart',
-    'lamp': 'It is switched on: the shade glows evenly, warm, {kelvin} K. In daylight this is a gentle glow, with only a faint warm light on the wall right behind the shade. Its cord goes down behind it and out of sight',
+    'lamp': 'It is switched on: the shade glows evenly, warm, {kelvin} K. In daylight this is a gentle glow, with only a faint warm light on the wall right behind the shade. Unlike the other products it throws no shadow of itself on the wall: no dark shape of the lamp beside it and no shadow with a sharp edge, only a thin soft one where it touches the floor or the table. No cable, plug or switch of it is seen on its stand, on the wall or on the floor; those already in image 1 stay',
     'basket': 'Empty, as sold',
     'vase': 'Empty: no branch, no flower',
     'candles': 'With one plain cream candle, not lit',
@@ -60,7 +60,7 @@ No blur, no smooth patch, no stain, no darker spot, no outline and no shadow wit
 AGAIN_OUT = 'The {thing} is still partly there: it must be gone completely, with its shadow, and the wall, the floor or the furniture behind it goes on in its place'
 CLEAN = """Image 1 is a photograph of a real room, taken with a phone. It is the picture to edit. Keep its exact framing, camera, perspective and size: do not zoom, crop, widen or re-frame it.
 
-Image 2 is a guide drawn over the same photograph. {guide} The stripes are an instruction and never appear in the result.
+Image 2 is a guide drawn over the same photograph. {guide} The guide is only a map: nothing drawn on it is copied. The result has no stripe and no tinted patch; where image 2 shows stripes, the result shows the room itself.
 
 {take_out}
 
@@ -70,8 +70,8 @@ THE ROOM. Everything else in image 1 stays exactly as it is, also what is not pr
 No people, animals, text or logo are added."""
 # the document's sentence -> the same sentence when things leave in the same pass
 ONE_PASS = [
-    ('The outlines, the numbers and the colour magenta are instructions and never appear in the result.',
-     OUT_GUIDE + ' Where an outline lies over stripes, the striped thing leaves and the product of that outline stands there instead. The outlines, the stripes, the numbers and the colours magenta and cyan are instructions and never appear in the result.'),
+    ('The guide is only a map: nothing drawn on it is copied. The result has no magenta line, no number in a circle and no tinted patch; where image 2 shows one of them, the result shows the room itself or the product.',
+     OUT_GUIDE + ' Where an outline lies over stripes, the striped thing leaves and the product of that outline stands there instead. The guide is only a map: nothing drawn on it is copied. The result has no magenta line, no number in a circle, no cyan stripe and no tinted patch; where image 2 shows one of them, the result shows the room itself or the product.'),
     ('Nothing is moved or removed to make space.', 'Nothing is moved or removed but the things listed as leaving. A product is never the old thing in another colour: it has the shape of its own studio photo and the size of its outline, and where the old thing reached past that outline the room behind it is seen.'),
 ]
 
