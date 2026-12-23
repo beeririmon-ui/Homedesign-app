@@ -2,7 +2,7 @@
   "room": "master",
   "house_room_id": "master",
   "views": ["MB0"],
-  "version": "1.2.0",
+  "version": "1.2.1",
   "update_1_2_0": "2026-12-17: FB114 (owner approved registering the proposed slots): the style proposals in data/slots/proposed/master.*.json (and rooms.warm-modern.json) are merged; see by_style.rule_fb114. Was 1.1.0.",
   "update_1_1_0": "2026-11-24: house plan 1.3.9, owner decision AP3-KW (registration of the approved warm-modern rooms; the master bedroom's approval 3 incl. MB1 is AP3-HOUSE2, 2026-11-19). Added by_style.warm-modern (frames MB0 and MB1, the MB1 camera, positions, z and frames as rendered and QA-passed in assets/renders/master/warm-modern/stage1-2026-11-17/ and mb1-2026-11-19/, the throw wheel, the counting) and the warm-modern-only slots wall-shelf (fixed, not sold), framed-art-2, shelf-vase-left, shelf-vase-right, magazine-holder, bench (fixed, not sold), bench-throw and bench-basket, with the filler magazines. Placement of the new slots: wall-shelf wall, framed-art-2 wall, shelf-vase-left / -right surface, magazine-holder floor, bench floor, bench-throw surface, bench-basket floor. Not registered (not rendered): pouf (MB1, 13.8 'pending'), sill-plant (gap 2). Every Nordic value, slot and set_of unchanged. Reasons: docs/proposals/wm-registration-1-3-9-2026-11-24.md.",
   "approved": "Frame MB0 (MB-A: frontal bed wall, bed at X -0.70, wainscot G-M4) with the S11/S12 additions (floor-lamp, nightstand-tray) approved 2026-10-08 (verbatim: \"סבב 2 נראה מעולה\", on assets/blockout/house/framing/round2/all-round2.jpg, tile MB-A-lit), with the density decision (verbatim: \"כתוב מינימום מוצרים..לדעתי כמה שיותר שהמעצב יחליט שזה לא גורע. ו3 וואריציות מתאימות לנורדי לכל מוצר\"). Designer additions under that decision, not in the clay: bedside-carafe, sill-vase, trinket-dish (they make each nightstand a group of 3; approved 2026-10-09: docs/studio-rules.md ג.0). Rules: docs/design-bible/nordic.md 1.6 (rooms: master); geometry: docs/house-plan.md/json 1.1 (6.7). Full route (U11). 1.0.1 (2026-10-13, QA round-2 consistency fixes, no design change; assets/qa/round2-binding-docs-qa.md): category per slot (Q8), floor-lamp z 34 -> 36 off the fixed-furniture-shadow z and tie-break rule (Q10), electrician install on the pendant (Q14), bridge note (Q18); density rule per user decision D1B (2026-10-11). 1.0.2 (2026-10-17, user decision AU5, docs/studio-rules.md ז 'מוצרים שנחסמו בגלל מידה'; review data/leads/final-2026-10-13/round5/designer-audit-5d.md): bedside-sconces w 12-24, h 15-26 (was 12-18 / 15-22); projection unchanged. Nordic keeps its Bible values.",
@@ -164,7 +164,17 @@
     },
     "modern-country": {
       "slots": {
+        "basket": {
+          "typology": "seagrass belly basket under the oak shelf",
+          "position": "on the bare floor by the bed wall, right of the nightstand, centred under the oak shelf",
+          "plan_m": { "center": [1.25, 17.95], "z": [0.0, 0.35] },
+          "envelope_cm": { "d": [32, 38], "h": [32, 38] },
+          "frames": ["MB1", "MB0"],
+          "default": "basket-aliexpress-seagrass-belly-handles-l-32x27-827735, SKU 12000060799827737 (XXL: belly 38, H 35)",
+          "status": "FB135 (owner, 2026-12-23: 'מאשר'): status/design-rulings-fb132-2026-12-23.json 6"
+        },
         "nightstand-vase": {
+          "frames": ["MB0", "MB1"],
           "typology": "C2 small milk jug",
           "replaces": "nightstand-vase-cj-unglazed-white-amphora-26 (amphora family is mediterranean)",
           "envelope_cm": {
@@ -172,8 +182,8 @@
             "d": [10, 15]
           },
           "position": "unchanged: on the tray, back (-1.95, 17.80); about half the nightstand height",
-          "default": "2602251352141629400 relief jug (size to confirm) or 2602190754471608600 White 28 x 15",
-          "status": "conditional: visual gate and size",
+          "default": "nightstand-vase-cj-white-milk-jug-28 (28 x 15, glossy as the SKU)",
+          "status": "FB135 (owner, 2026-12-23: 'מאשר'): also in MB1; the gloss is an exception to the matt and satin rule of the style. The visual gate waits for the new still",
           "registered": "FB114 2026-12-17: data/slots/proposed/master.modern-country.json changed_slots.nightstand-vase"
         },
         "floor-lamp": {
