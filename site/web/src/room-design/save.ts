@@ -1,17 +1,16 @@
-/** FB134, R0: "שמירת התמונה עם המידות": the photo and its frames as one JPEG, made and saved on the device. */
+/** FB134: "שמירת התמונה עם התוכנית": the photo with what goes out and the frames of what comes in, as one JPEG, made
+ *  and saved on the device. */
 import type { Px } from '@hd/shared/room-design/types';
-import { frameOf, rugFrame } from './frames';
-import { cm } from './he';
-import { photo, result } from './state';
+import { plan } from './plan';
+import { photo } from './state';
 
 const LINE = '#f1ece4';
 const CASE = 'rgba(18, 17, 15, 0.75)';
 
-export function drawSizes(): HTMLCanvasElement | null {
+export function drawPlan(): HTMLCanvasElement | null {
   const p = photo.value;
-  const r = result.value;
-  if (!p || !r?.scale.wall) return null;
-  const { camera, wall } = r.scale;
+  const r = plan.value;
+  if (!p || !r) return null;
   const c = document.createElement('canvas');
   c.width = p.w;
   c.height = p.h;
@@ -46,32 +45,28 @@ export function drawSizes(): HTMLCanvasElement | null {
     g.fillStyle = LINE;
     g.fillText(text, x, y);
   };
-  if (r.rug) {
-    const f = rugFrame(camera, wall, r.rug);
-    if (f) {
-      outline(f.face, 2.5 * u);
-      tag(`${r.rug.d}×${r.rug.w}`, f.label);
-    }
-  }
+  // what goes out: dimmed
+  g.fillStyle = 'rgba(18, 17, 15, 0.45)';
+  for (const { object: o } of r.out) g.fillRect(o.box[0], o.box[1], o.box[2], o.box[3]);
   r.items.forEach((i, n) => {
-    const f = i.shown ? frameOf(camera, wall, i) : null;
-    if (!f) return;
-    if (f.foot) outline(f.foot, 1.2 * u);
-    if (f.cord) outline(f.cord, 1.2 * u, false);
-    outline(f.face, 2.5 * u);
-    tag(`${n + 1} · ${cm(i.size.w)}×${cm(i.size.h ?? 0)}`, f.label);
+    i.frames.forEach((f, k) => {
+      if (f.foot) outline(f.foot, 1.2 * u);
+      if (f.cord) outline(f.cord, 1.2 * u, false);
+      outline(f.face, 2.5 * u);
+      if (!k) tag(String(n + 1), f.label);
+    });
   });
   return c;
 }
 
 export async function saveSizes(): Promise<void> {
-  const c = drawSizes();
+  const c = drawPlan();
   const blob = c && (await new Promise<Blob | null>((ok) => c.toBlob(ok, 'image/jpeg', 0.9)));
   if (!blob) return;
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'my-room-sizes.jpg';
+  a.download = 'my-room-plan.jpg';
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }

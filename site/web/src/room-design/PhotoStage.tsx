@@ -5,6 +5,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Px } from '@hd/shared/room-design/types';
+import type { Frame } from './frames';
 import type { Photo } from './image';
 
 export type Handle = { id: string; at: Px; label: string; text?: string };
@@ -16,11 +17,21 @@ export function PhotoStage({
   onHandle,
   children,
   over,
+  onTap,
+  tapLabel,
+  view,
+  class: cls = '',
 }: {
   photo: Photo;
   label: string;
   handles?: Handle[];
   onHandle?: (id: string, to: Px) => void;
+  /** FB137: a touch of the photo itself (the visitor points at a thing), in the photo's px; null: asked for by the keyboard */
+  onTap?: (at: Px | null) => void;
+  tapLabel?: string;
+  /** FB137: the part of the photo that is shown ([x, y, w, h] px): the wheel's close-up of one place */
+  view?: readonly [number, number, number, number];
+  class?: string;
   /** SVG, in the photo's px */
   children?: ComponentChildren;
   /** HTML over the photo (numbers, words) */
@@ -29,18 +40,19 @@ export function PhotoStage({
   const box = useRef<HTMLDivElement>(null);
   const pic = useRef<HTMLCanvasElement>(null);
   const [loupe, setLoupe] = useState<Px | null>(null);
+  const [vx, vy, vw, vh] = view ?? [0, 0, photo.w, photo.h];
   useEffect(() => {
     const c = pic.current;
     if (!c || !photo.canvas.width) return;
     // no more pixels than a sharp screen shows of it
-    const k = Math.min(1, 1600 / Math.max(photo.w, photo.h));
-    c.width = Math.round(photo.w * k);
-    c.height = Math.round(photo.h * k);
-    c.getContext('2d')?.drawImage(photo.canvas, 0, 0, c.width, c.height);
-  }, [photo]);
-  const toPx = (e: PointerEvent): Px => {
+    const k = Math.min(1, 1600 / Math.max(vw, vh));
+    c.width = Math.round(vw * k);
+    c.height = Math.round(vh * k);
+    c.getContext('2d')?.drawImage(photo.canvas, vx, vy, vw, vh, 0, 0, c.width, c.height);
+  }, [photo, vx, vy, vw, vh]);
+  const toPx = (e: { clientX: number; clientY: number }): Px => {
     const r = box.current!.getBoundingClientRect();
-    return { x: ((e.clientX - r.left) / r.width) * photo.w, y: ((e.clientY - r.top) / r.height) * photo.h };
+    return { x: vx + ((e.clientX - r.left) / r.width) * vw, y: vy + ((e.clientY - r.top) / r.height) * vh };
   };
   const hold = (p: Px): Px => ({ x: Math.min(photo.w, Math.max(0, p.x)), y: Math.min(photo.h, Math.max(0, p.y)) });
   const drag = useRef<{ id: string; pointer: number; dx: number; dy: number } | null>(null);
@@ -72,11 +84,13 @@ export function PhotoStage({
     onHandle?.(h.id, hold({ x: h.at.x + d[0], y: h.at.y + d[1] }));
   };
   return (
-    <div class="dr-stage" ref={box} style={{ '--ar': String(photo.w / photo.h) }} data-stage="">
+    <div class={`dr-stage ${cls}`} ref={box} style={{ '--ar': String(vw / vh) }} data-stage="" data-tap={onTap ? '' : undefined}>
       <div class="dr-pic" role="img" aria-label={label}>
         <canvas ref={pic} />
       </div>
-      <svg viewBox={`0 0 ${photo.w} ${photo.h}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      {/* a touch of the photo points at a thing; from the keyboard the same button opens the form under the photo */}
+      {onTap ? <button type="button" class="dr-tap" aria-label={tapLabel ?? label} onClick={(e) => onTap(e.detail === 0 ? null : toPx(e))} /> : null}
+      <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
         {children}
       </svg>
       {over}
@@ -86,7 +100,7 @@ export function PhotoStage({
           type="button"
           class="dr-handle"
           data-handle={h.id}
-          style={{ left: `${(h.at.x / photo.w) * 100}%`, top: `${(h.at.y / photo.h) * 100}%` }}
+          style={{ left: `${((h.at.x - vx) / vw) * 100}%`, top: `${((h.at.y - vy) / vh) * 100}%` }}
           aria-label={h.label}
           onPointerDown={down(h)}
           onPointerMove={move}
@@ -122,3 +136,16 @@ function Loupe({ photo, at }: { photo: Photo; at: Px }) {
 }
 
 export const points = (p: Px[]): string => p.map((q) => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' ');
+
+/** a product's frame: a full line for the one that is chosen, a quiet one for the others (the designer's fix 2) */
+export function Shape({ f, on }: { f: Frame; on: boolean }) {
+  return (
+    <g class="dr-shape" data-on={on ? '' : undefined}>
+      {f.foot ? <polygon class="foot" points={points(f.foot)} /> : null}
+      {f.back && f.face ? f.back.map((b, k) => <line key={k} class="edge" x1={b.x} y1={b.y} x2={f.face[k]!.x} y2={f.face[k]!.y} />) : null}
+      {f.cord ? <line class="edge" x1={f.cord[0].x} y1={f.cord[0].y} x2={f.cord[1].x} y2={f.cord[1].y} /> : null}
+      <polygon class="case" points={points(f.face)} />
+      <polygon class="face" points={points(f.face)} />
+    </g>
+  );
+}

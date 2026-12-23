@@ -12,8 +12,9 @@ export type RoomStyle = (typeof ROOM_STYLES)[number];
 export const CHANGE_SCOPES = ['accessories', 'furniture'] as const;
 export type ChangeScope = (typeof CHANGE_SCOPES)[number];
 
-/** the one thing in the photo whose width the visitor gives; its two ends are marked where it meets the floor */
-export const REF_KINDS = ['sofa', 'table', 'wall', 'door'] as const;
+/** the one thing in the photo whose width the visitor gives; its two ends are marked where it meets the floor (FB137:
+ *  a bed, whose width most people know; a floor tile, the shortcut of whoever knows no width) */
+export const REF_KINDS = ['sofa', 'table', 'wall', 'door', 'bed', 'tile'] as const;
 export type RefKind = (typeof REF_KINDS)[number];
 
 /** a point of the photo, in the working picture's pixels (x to the right, y down) */
@@ -24,3 +25,40 @@ export type Cm = { x: number; y: number; z: number };
 /** where a product stands: on the floor, on the wall, on a table's top, hung from the ceiling, or on the furniture */
 export type Mount = 'floor' | 'wall' | 'surface' | 'hang' | 'textile';
 export type SizeCm = { w: number; d: number | null; h: number | null };
+
+/**
+ * FB137 (spec 0.2 §4): what a furnished room has in it, as the diagnosis names it. `small`: the little things that lie
+ * about (remotes, cups, piles), which are only ever taken out.
+ */
+export const OBJECT_KINDS = [
+  'sofa',
+  'armchair',
+  'table',
+  'bed',
+  'shelf',
+  'tv',
+  'rug',
+  'curtain',
+  'floor-lamp',
+  'table-lamp',
+  'ceiling-light',
+  'wall-light',
+  'art',
+  'cushions',
+  'throw',
+  'planter',
+  'vase',
+  'bowl',
+  'candles',
+  'basket',
+  'small',
+] as const;
+export type ObjectKind = (typeof OBJECT_KINDS)[number];
+
+/** what happens to a thing of the room (spec §5.1): it stays, a product of ours takes its place, or it goes */
+export const ACTIONS = ['keep', 'replace', 'remove'] as const;
+export type Action = (typeof ACTIONS)[number];
+
+/** spec §5.4: the whole plan's price, when the visitor names one (agorot); null: no limit */
+export const BUDGETS = { b500: 50_000, b1500: 150_000 } as const;
+export type Budget = keyof typeof BUDGETS;

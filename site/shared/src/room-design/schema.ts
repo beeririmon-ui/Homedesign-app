@@ -3,24 +3,49 @@
  * load this file (the room pages carry no schema library, S13).
  */
 import { z } from 'zod';
-import { CHANGE_SCOPES, REF_KINDS, ROOM_STYLES, ROOM_TYPES } from './types';
-import type { RoomAnalysis } from './providers';
+import { CHANGE_SCOPES, OBJECT_KINDS, REF_KINDS, ROOM_STYLES, ROOM_TYPES } from './types';
+import type { RoomDiagnosis } from './diagnosis';
 
 export const PxSchema = z.object({ x: z.number().finite().min(-20_000).max(20_000), y: z.number().finite().min(-20_000).max(20_000) });
 const Line = z.object({ a: PxSchema, b: PxSchema });
 export const PxBoxSchema = z.tuple([z.number(), z.number(), z.number().positive(), z.number().positive()]);
 
-/** what a vision model must answer: one JSON object of exactly this shape, or the analysis failed */
-export const RoomAnalysisSchema = z.object({
-  source: z.enum(['model', 'fake']),
+const Sure = z.number().min(0).max(1);
+/**
+ * FB137 (spec 0.2 §4): what a vision model must answer about a furnished room: one JSON object of exactly this shape,
+ * or the diagnosis failed and the visitor marks the room by hand. A model never writes `sample` or `manual`.
+ */
+export const RoomDiagnosisSchema = z.object({
+  source: z.enum(['model', 'sample', 'manual']),
   is_room: z.boolean(),
   has_people: z.boolean(),
   room: z.enum(ROOM_TYPES).nullable(),
-  reference: Line.extend({ kind: z.enum(REF_KINDS) }).nullable(),
-  wall: Line.nullable(),
-  furniture: z.array(z.object({ kind: z.string().max(40), box: PxBoxSchema })).max(40),
-  light: z.enum(['left', 'right', 'front', 'back', 'unknown']),
-}) satisfies z.ZodType<RoomAnalysis>;
+  objects: z
+    .array(
+      z.object({
+        id: z.string().min(1).max(24),
+        kind: z.enum(OBJECT_KINDS),
+        label_he: z.string().max(60).optional(),
+        box: PxBoxSchema,
+        mask: z.array(PxSchema).min(3).max(400).optional(),
+        confidence: Sure,
+        rest: z.enum(['floor', 'wall', 'surface', 'ceiling', 'furniture']),
+      }),
+    )
+    .max(60),
+  structure: z.object({
+    floor_line: Line.extend({ confidence: Sure }).nullable(),
+    walls: z.array(Line).max(6),
+    windows: z.array(PxBoxSchema).max(8),
+    light: z.enum(['left', 'right', 'front', 'back', 'unknown']),
+    floor: z.enum(['tile', 'wood', 'carpet', 'unknown']),
+    ceiling_visible: z.boolean().nullable(),
+  }),
+  free: z.array(z.object({ kind: z.enum(['wall', 'corner', 'surface', 'ceiling']), box: PxBoxSchema, side: z.enum(['left', 'right']).optional() })).max(12),
+  anchors: z.array(Line.extend({ kind: z.enum(['door', 'ceiling', 'tile', 'socket']), confidence: Sure })).max(12),
+}) satisfies z.ZodType<RoomDiagnosis>;
+/** the old name, for the job's code */
+export const RoomAnalysisSchema = RoomDiagnosisSchema;
 
 /** a job's request, beside the photo itself (`multipart/form-data`: `photo` and `meta`) */
 export const RoomJobRequestSchema = z.object({

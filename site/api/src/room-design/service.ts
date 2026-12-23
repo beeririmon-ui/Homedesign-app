@@ -21,9 +21,10 @@ import {
 } from '@hd/shared/room-design/providers';
 import type { RoomJobRequest, RoomJobView } from '@hd/shared/room-design/schema';
 import { LIMITS } from './config';
+import type { QuotaPort } from './ledger';
 import type { RoomJob, RoomJobStore, RoomPictureStore } from './store';
 
-export type Refusal = 'not_enabled' | 'bad_photo' | 'bad_items' | 'owner_limit' | 'owner_busy' | 'daily_cap';
+export type Refusal = 'not_enabled' | 'bad_photo' | 'bad_items' | 'owner_limit' | 'owner_busy' | 'daily_cap' | 'login_required' | 'no_quota';
 export type Deps = {
   jobs: RoomJobStore;
   pictures: RoomPictureStore;
@@ -40,6 +41,11 @@ export type Deps = {
   prepare: (request: RoomJobRequest, photo: RoomPhoto) => Promise<{ guide: RoomPhoto; stills: RoomPhoto[]; items: RenderItem[] } | null>;
   /** spec §3.6: the room outside the boxes did not change, and each product fills its box within 15% */
   gate: (before: RoomPhoto, after: RoomPhoto, items: RenderItem[]) => Promise<boolean>;
+  /**
+   * FB137 (spec §8): the book of pictures (ledger.ts quotaPort). With it a job needs an account that has a picture
+   * left, and a picture that passed the gate is counted; one that failed never is. Absent: the tests of the rest.
+   */
+  quota?: QuotaPort;
 };
 
 const dayOf = (t: number): string => new Date(t).toISOString().slice(0, 10);
@@ -60,9 +66,15 @@ export function photoOf(bytes: Uint8Array): RoomPhoto | null {
 
 export async function createJob(
   d: Deps,
-  q: { photo: Uint8Array; request: RoomJobRequest; who: { key: string; account: boolean } },
+  q: { photo: Uint8Array; request: RoomJobRequest; who: { key: string; account: boolean; account_id?: string | null } },
 ): Promise<{ id: string; token: string; expires_at: number } | { refused: Refusal }> {
   if (!d.models) return { refused: 'not_enabled' };
+  // spec §8: the picture belongs to an account (an email proven by its code), and the account has one left
+  const account_id = q.who.account_id ?? null;
+  if (d.quota) {
+    if (!account_id) return { refused: 'login_required' };
+    if ((await d.quota.left(account_id)) < 1) return { refused: 'no_quota' };
+  }
   const photo = photoOf(q.photo);
   if (!photo) return { refused: 'bad_photo' };
   if (!(await d.prepare(q.request, photo))) return { refused: 'bad_items' };
@@ -76,6 +88,7 @@ export async function createJob(
     id,
     token_hash: await tokenHash(d.secret, token),
     owner: await ownerKey(d.secret, q.who.key),
+    account_id,
     state: 'queued',
     error: null,
     request: q.request,
@@ -131,6 +144,8 @@ export async function runJob(d: Deps, id: string): Promise<void> {
   await d.pictures.delete(id);
   if (!(await d.jobs.get(id))) return;
   if (result) await d.pictures.put(id, 'result', result.bytes);
+  // spec §8: only a picture that was made and passed the gate is counted; the retry and a failure are on us
+  if (result && d.quota && job.account_id) await d.quota.spend(job.account_id, id);
   await d.jobs.update(id, { state: result ? 'done' : 'failed', error, held_micros: 0, spent_micros: spent });
   // the visitor may have deleted it between the two lines above: their word is the last one
   if (!(await d.jobs.get(id))) await d.pictures.delete(id);

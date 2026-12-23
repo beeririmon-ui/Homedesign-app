@@ -14,6 +14,8 @@ export type RoomJob = {
   token_hash: string;
   /** a keyed hash of the visitor (their account, else their address): never the address */
   owner: string;
+  /** FB137: the account whose picture this is: the book counts it when the picture passes its gate (ledger.ts) */
+  account_id: string | null;
   state: JobState;
   error: RoomJobView['error'];
   request: RoomJobRequest;

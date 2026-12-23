@@ -64,6 +64,8 @@ export function canonicalPath(route: Route): string {
       return '/checkout/';
     case 'order':
       return `/order/${route.id}/`;
+    case 'design-room':
+      return '/design-your-room/';
     default:
       return '/404';
   }
@@ -85,6 +87,9 @@ export function headFor(route: Route): Head {
     return { title: `חנות · ${SITE}`, description: '', canonical, jsonLd: [], noindex: true };
   if (typeof __TOUR__ !== 'undefined' && __TOUR__ && route.name === 'soon')
     return { title: `בקרוב · ${SITE}`, description: '', canonical, jsonLd: [], noindex: true };
+  // FB134, FB137: "עצב את החדר שלך", an experiment behind the same flag, with no link to it and never indexed
+  if (typeof __TOUR__ !== 'undefined' && __TOUR__ && route.name === 'design-room')
+    return { title: `עצב את החדר שלך · ${SITE}`, description: '', canonical, jsonLd: [], noindex: true };
   switch (route.name) {
     case 'home':
       return {

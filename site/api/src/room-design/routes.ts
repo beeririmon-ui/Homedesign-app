@@ -1,6 +1,7 @@
 /**
  * FB134: the job's three requests, for R2. Not mounted in R0 (config.ts): the page calls nothing.
  *
+ *   GET    /quota           { signed_in, left, first, per_order, line_he }   (FB137, spec §8)
  *   POST   /jobs            multipart: `photo` (JPEG), `meta` (RoomJobRequestSchema) → 202 { id, token, … }
  *   GET    /jobs/:id        RoomJobView          (the token in `x-room-token`)
  *   GET    /jobs/:id/image  the picture          (same)
@@ -16,25 +17,32 @@ import type { AppEnv } from '../env';
 import { HttpError, mimeEssence, rateLimit } from '../lib/http';
 import type { RateLimiter } from '../env';
 import { LIMITS, type RoomDesignEnv, roomDesignOn } from './config';
+import { quotaHe } from '@hd/shared/room-design/quota';
+import type { QuotaView } from './ledger';
 import { type Deps, type Refusal, createJob, deleteJob, openJob, viewOf } from './service';
 
 type C = Context<AppEnv>;
 export type Wiring = {
   deps: (c: C) => Deps;
   /** the account, else the visitor's address (hashed at once, never kept): deleting cookies gives no new number */
-  who: (c: C) => Promise<{ key: string; account: boolean }>;
+  who: (c: C) => Promise<{ key: string; account: boolean; account_id?: string | null }>;
+  /** FB137 (spec §8): the meter: what the visitor has left (ledger.ts quotaView); absent: the address is not there */
+  quota?: (c: C) => Promise<QuotaView>;
   /** hands the job to the queue */
   start: (c: C, id: string) => Promise<void>;
   limiter?: (c: C) => RateLimiter | undefined;
 };
 
-const REFUSED: Record<Refusal, [400 | 409 | 422 | 429 | 503, string]> = {
+const REFUSED: Record<Refusal, [400 | 401 | 409 | 422 | 429 | 503, string]> = {
   not_enabled: [503, 'ההדמיה עוד לא פעילה.'],
   bad_photo: [422, 'לא הצלחנו לקרוא את התמונה.'],
   bad_items: [409, 'אחד המוצרים כבר לא במכירה. בחרו שוב.'],
   owner_limit: [429, 'הגעתם למספר ההדמיות להיום. אפשר לנסות שוב מחר.'],
   owner_busy: [409, 'הדמיה אחת שלכם עוד רצה. חכו שתסתיים.'],
   daily_cap: [503, 'ההדמיות להיום נגמרו. אפשר לנסות שוב מחר.'],
+  // S18: no word of an email here: the login itself says how it works, by the provider it has
+  login_required: [401, 'לפני ההדמיה מתחברים לחשבון.'],
+  no_quota: [409, quotaHe.first(0)],
 };
 
 export function roomDesign(w: Wiring): Hono<AppEnv> {
@@ -44,6 +52,13 @@ export function roomDesign(w: Wiring): Hono<AppEnv> {
     await next();
     c.header('Cache-Control', 'no-store');
     c.header('X-Robots-Tag', 'noindex');
+  });
+
+  // the meter, for the page's first screen: how many pictures are left, and what an order adds
+  r.get('/quota', async (c) => {
+    if (!w.quota) throw new HttpError(404, 'not_found');
+    const q = await w.quota(c);
+    return c.json({ ...q, line_he: quotaHe.first(q.left) });
   });
 
   r.post('/jobs', async (c) => {

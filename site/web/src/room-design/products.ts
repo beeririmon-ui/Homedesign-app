@@ -14,7 +14,7 @@ import inRoomJson from '@generated/shop-in-room.json';
 import listingJson from '@generated/shop-listing.json';
 import studioJson from '../../../.generated/studio-by-product.json';
 import { catalog } from '../catalog';
-import { defaultVariantId, variantView } from '../variants';
+import { defaultVariantId, optionsOf, variantView } from '../variants';
 
 export type Still = { src: string; sprite: number[]; sheet: number[] };
 const STUDIO = studioJson as unknown as Record<string, Still>;
@@ -39,6 +39,25 @@ export function candidates(): Candidate[] {
       studio: !!STUDIO[product.id],
       styles: stylesOf(product.id),
       shop_rooms: rooms.get(product.id) ?? [],
+      // a pair sold as one unit (P1: its card names the set's size and a piece's price) is bought once for two places
+      units: product.pack?.set_qty ?? 1,
     };
   });
+}
+
+/**
+ * The review §3.5 ("מה שרואים הוא מה שנספר"): the SKUs that go to the cart for `n` pieces of a product. Prints that hang
+ * as a set are the product's own different prints of the same size and price, when it has them (print 1, 2 and 3), so
+ * the wall gets three pictures and not one picture three times; anything else is the same SKU `n` times.
+ */
+export function piecesOf(productId: string, variantId: string, n: number): string[] {
+  const p = catalog.products.find((x) => x.id === productId);
+  const o = p ? optionsOf(p) : null;
+  const mine = o?.skus.find((s) => s.variant_id === variantId);
+  if (!o || !mine || n < 2 || o.axes.length < 2) return Array.from({ length: n }, () => variantId);
+  // the same on every axis but the first (the print), at the same price, on sale
+  const rest = o.axes.slice(1).map((a) => a.id);
+  const like = o.skus.filter((s) => s.available && s.price_agorot === mine.price_agorot && rest.every((a) => s.values[a] === mine.values[a]));
+  const order = [mine, ...like.filter((s) => s.variant_id !== mine.variant_id)];
+  return Array.from({ length: n }, (_, i) => order[i % order.length]!.variant_id);
 }

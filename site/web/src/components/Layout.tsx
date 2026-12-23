@@ -16,8 +16,9 @@ import { Wordmark } from '../design/Wordmark';
  * chose — not to the room tool's Nordic house (/rooms/living-room/), which changed the style under them.
  */
 const TOUR = typeof __TOUR__ !== 'undefined' && __TOUR__;
-/** MOCK33 (FB97.5): the pages whose bag opens the cart drawer (the tour, a product's page) */
-const DRAWER = new Set<string>(['tour', 'product', 'shop']);
+/** MOCK33 (FB97.5): the pages whose bag opens the cart drawer (the tour, a product's page); FB137: "עצב את החדר שלך",
+ *  whose photo lives in the page's memory only: a move to the cart's page and back would find it gone */
+const DRAWER = new Set<string>(['tour', 'product', 'shop', 'design-room']);
 
 export function Layout({ route, children }: { route: Route; children: ComponentChildren }) {
   const first = useRef(true);

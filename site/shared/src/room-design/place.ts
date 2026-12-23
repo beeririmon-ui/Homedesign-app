@@ -14,6 +14,11 @@ export type Kind = {
   mount: Mount;
   slots: readonly string[];
   rooms: readonly RoomType[];
+  /**
+   * FB137 (spec §5.1): a piece of furniture. None is sold today, so none is ever offered; the day a sofa from Israel
+   * is in the catalog with a size and a studio still, "להחליף" opens for sofas by itself: it reads the catalog.
+   */
+  furniture?: true;
 };
 export const KINDS: readonly Kind[] = [
   { id: 'floor-lamp', name_he: 'מנורה עומדת', mount: 'floor', slots: ['floor-lamp'], rooms: ['living', 'bedroom', 'work'] },
@@ -24,6 +29,8 @@ export const KINDS: readonly Kind[] = [
   { id: 'umbrella-stand', name_he: 'מעמד מטריות', mount: 'floor', slots: ['umbrella-stand'], rooms: ['entrance'] },
   { id: 'art', name_he: 'תמונה', mount: 'wall', slots: ['framed-art'], rooms: ['living', 'dining', 'bedroom', 'work', 'entrance'] },
   { id: 'wall-decor', name_he: 'קישוט קיר', mount: 'wall', slots: ['wall-decor'], rooms: ['living', 'dining', 'bedroom', 'entrance'] },
+  { id: 'wall-plates', name_he: 'צלחות קיר', mount: 'wall', slots: ['wall-plates'], rooms: ['dining'] },
+  { id: 'hooks', name_he: 'מתלה', mount: 'wall', slots: ['wall-hooks'], rooms: ['entrance'] },
   {
     id: 'wall-light',
     name_he: 'מנורת קיר',
@@ -44,10 +51,14 @@ export const KINDS: readonly Kind[] = [
   { id: 'desk', name_he: 'סידור לשולחן', mount: 'surface', slots: ['desk-organizer', 'desk-tray', 'pen-cup'], rooms: ['work'] },
   { id: 'tray', name_he: 'מגש קטן', mount: 'surface', slots: ['key-tray'], rooms: ['entrance'] },
   { id: 'night-tray', name_he: 'מגש לשידה', mount: 'surface', slots: ['nightstand-tray'], rooms: ['bedroom'] },
-  { id: 'cushions', name_he: 'כריות', mount: 'textile', slots: ['cushions'], rooms: ['living', 'bedroom'] },
+  { id: 'cushions', name_he: 'כריות', mount: 'textile', slots: ['cushions'], rooms: ['living', 'bedroom', 'kids'] },
   { id: 'throw', name_he: 'שמיכה', mount: 'textile', slots: ['throw', 'sofa-cover', 'bench-throw'], rooms: ['living', 'bedroom'] },
   { id: 'bedspread', name_he: 'כיסוי מיטה', mount: 'textile', slots: ['bedspread'], rooms: ['kids'] },
-  { id: 'pillowcases', name_he: 'ציפיות', mount: 'textile', slots: ['pillowcases'], rooms: ['bedroom'] },
+  { id: 'pillowcases', name_he: 'ציפיות', mount: 'textile', slots: ['pillowcases', 'pillowcase'], rooms: ['bedroom', 'kids'] },
+  { id: 'runner', name_he: 'ראנר לשולחן', mount: 'textile', slots: ['table-runner'], rooms: ['dining'] },
+  { id: 'sofa', name_he: 'ספה', mount: 'floor', slots: ['sofa'], rooms: ['living'], furniture: true },
+  { id: 'armchair', name_he: 'כורסה', mount: 'floor', slots: ['armchair'], rooms: ['living', 'bedroom', 'work'], furniture: true },
+  { id: 'table', name_he: 'שולחן', mount: 'floor', slots: ['coffee-table', 'side-table', 'dining-table'], rooms: ['living', 'dining'], furniture: true },
 ];
 const BY_SLOT = new Map(KINDS.flatMap((k) => k.slots.map((s) => [s, k] as const)));
 export const kindOf = (slot: string): Kind | null => BY_SLOT.get(slot) ?? null;
@@ -93,31 +104,79 @@ export function factsOf(p: Pick<PublicProduct, 'slot' | 'dimensions_cm' | 'optio
   return { kind, size: { w: width, d: depth ?? null, h: height } };
 }
 
-// ---------- the visitor's room ----------
+// ---------- the designer's rules (status/design-review-dyr-2026-12-23.md §2) ----------
 export const CEILING_CM = 260;
-/** the design rules (.claude/skills/interior-design-rules): a picture's middle 145–150 cm up, two thirds to three quarters of the sofa */
-export const ART_CENTER_CM = 148;
-export const ART_MAX_OF_SOFA = 0.75;
+/**
+ * The numbers of the placement rules, in one place. Each is the designer's (the review of 2026-12-23, and
+ * .claude/skills/interior-design-rules); the tests hold them (web/test/room-design-pick.test.ts).
+ */
+export const RULES = {
+  /** the page and the prompt show the same number of products */
+  max_picks: 6,
+  /** a product of a close style: at most two of the six, and never a textile */
+  near_style_max: 2,
+  art: {
+    /** the middle of a picture, cm over the floor */
+    center: 148,
+    /** its lower edge is never under this: a tall picture would go down behind the sofa */
+    min_bottom: 100,
+    /** rule 3: a set over a sofa fills 60 to 75% of it (three prints of 50 with 6 between them over 220: 74%) */
+    fill: [0.6, 0.75],
+    gap: 6,
+    max_n: 3,
+    /** over a bed: the lower edge 15 to 20 cm over the headboard, about 125 from the floor */
+    over_bed_bottom: 125,
+  },
+  /** beside the sofa: 10 cm from it (a mark is off by more than 4), 15 between two things, two on a side at most */
+  beside: { first: 10, between: 15, per_side: 2, from_wall: 8 },
+  /** on a table: the things' own widths and 6 cm between them, none higher than 40, a group of three at most */
+  table: { gap: 6, max_h: 40, max_n: 3 },
+  /** rule 5: a pendant's lowest point over a coffee table (V7Q7), and over a dining table's top */
+  pendant: { living_bottom: 190, over_table: 75 },
+  /** rule 2: two cushions, 20 cm from each end of the sofa, 55 in from its front, 45 up; a throw over one end */
+  cushion: { n: 2, from_end: 20, in_from_front: 55, z: 45 },
+  throw: { w: 50, z: 12, top: 60, from_end: 20 },
+  /** rule 6: a wall light is one of a pair beside the picture, never alone in the middle of the wall */
+  sconce: { beside_art: 25, center: 150 },
+  hooks: { center: 165 },
+  /** rule 1: a place is taken when what stands there covers more than a quarter of the product's front */
+  taken_front: 0.25,
+} as const;
+/** kept for the page's words ("מקובל לתלות כך שהאמצע בגובה 148") */
+export const ART_CENTER_CM = RULES.art.center;
 
-export type Spot = {
-  mount: Mount;
-  /** the widest thing that fits, cm; null: not known from the marks */
-  max_w: number | null;
-  max_h: number | null;
-  /** where it goes, in the wall's terms */
-  along: number;
-  off: number;
-  z: number;
-};
+/** a box drawn on the photo: its middle along the wall, its distance from it, its foot's height, and its size, all cm */
+export type Placed = { along: number; off: number; z: number; w: number; h: number; d: number };
+/** a stretch of the wall's foot where something stands and stays (rule 1) */
+export type Taken = { lo: number; hi: number };
+/** the free floor on one side: from the reference's edge (`edge`) out to the wall's end (`end`) */
+export type Side = { dir: -1 | 1; edge: number; end: number; max_h: number; first: number };
+export type Seat = { kind: 'sofa' | 'bed'; lo: number; hi: number; /** its front's distance from the wall */ off: number };
+export type TableTop = { along: number; off: number; z: number; w: number };
 export type Spots = {
   kind: RefKind;
-  left: Spot | null;
-  right: Spot | null;
-  wall: Spot;
-  table: Spot | null;
-  hang: Spot | null;
+  room: RoomType;
+  wall_len: number;
+  /** how high the photo sees the wall, the ceiling at most */
+  max_h: number;
+  left: Side | null;
+  right: Side | null;
+  /** the middle of the free wall and the widest thing that goes there */
+  wall: { along: number; max_w: number };
+  seat: Seat | null;
+  table: TableTop | null;
   ref_w: number;
   ref: { along: number; off: number };
+  /** the side the daylight comes from (rule 4) */
+  light: 'left' | 'right' | 'unknown';
+  taken: Taken[];
+};
+export type SpotsMore = {
+  taken?: Taken[];
+  light?: 'left' | 'right' | 'front' | 'back' | 'unknown';
+  /** a table the diagnosis found, when the width that was asked is not a table's */
+  table?: { along: number; off: number; w: number } | null;
+  seat?: Seat | null;
 };
 
 /** the height of a table's top, by the room: a coffee table or a dining table and a desk */
@@ -125,10 +184,10 @@ export const tableTop = (room: RoomType): number => (room === 'living' ? 42 : 75
 
 /**
  * The free places, measured with the solved camera: the wall the photo shows (its line, inside the picture), and what
- * is left of it on each side of the sofa or the door. A place nobody marked is not made up: with a sofa as the
- * reference there is no table, so nothing is put on one.
+ * is left of it on each side of the sofa, the bed or the door. A place nobody marked is not made up: with a sofa as
+ * the reference there is no table unless the diagnosis found one, so nothing is put on one.
  */
-export function spotsOf(c: Camera, input: ScaleInput, wall: Wall, width_cm: number, room: RoomType): Spots {
+export function spotsOf(c: Camera, input: ScaleInput, wall: Wall, width_cm: number, room: RoomType, more: SpotsMore = {}): Spots {
   const len = wallLength(wall);
   const a = onLevel(c, input.ref.a);
   const b = onLevel(c, input.ref.b);
@@ -138,30 +197,77 @@ export function spotsOf(c: Camera, input: ScaleInput, wall: Wall, width_cm: numb
   const off = (ends[0]!.off + ends[1]!.off) / 2;
   const mid = (lo + hi) / 2;
   const kind: RefKind = input.ref.kind;
-  const beside = kind === 'sofa' || kind === 'door';
+  const seat: Seat | null = more.seat ?? (kind === 'sofa' || kind === 'bed' ? { kind, lo, hi, off } : null);
+  const beside = seat ? { lo: seat.lo, hi: seat.hi } : kind === 'door' ? { lo, hi } : null;
   // how high the photo sees the wall
   const top = onWall(c, wall, { x: input.image.w / 2, y: 0 });
   const max_h = Math.min(CEILING_CM, top && top.z > 0 ? top.z : CEILING_CM);
-  const side = (from: number, to: number): Spot | null =>
-    to - from >= 25 ? { mount: 'floor', max_w: to - from - 8, max_h, along: (from + to) / 2, off: 30, z: 0 } : null;
-  const left = beside ? side(0, lo) : side(0, len * 0.35);
-  const right = beside ? side(hi, len) : side(len * 0.65, len);
-  // the wall over the sofa; beside a door; the middle of a bare wall
-  const wide = kind === 'sofa' ? ART_MAX_OF_SOFA * width_cm : kind === 'door' ? Math.max(left?.max_w ?? 0, right?.max_w ?? 0) : Math.max(40, len - 40);
-  const doorSide = (right?.max_w ?? 0) >= (left?.max_w ?? 0) ? right : left;
-  const wallSpot: Spot = {
-    mount: 'wall',
-    max_w: wide,
-    max_h: Math.max(20, 2 * (Math.min(max_h, 235) - ART_CENTER_CM)),
-    along: kind === 'sofa' ? mid : kind === 'door' ? (doorSide?.along ?? mid) : kind === 'wall' ? len / 2 : mid,
-    off: 0,
-    z: ART_CENTER_CM,
-  };
+  const side = (dir: -1 | 1, edge: number, end: number, first: number): Side | null =>
+    Math.abs(end - edge) - first >= 25 ? { dir, edge, end, max_h, first } : null;
+  // beside the sofa, from its edge; a bare wall or a table in the room: the two outer thirds of the wall
+  const left = beside ? side(-1, beside.lo, 0, RULES.beside.first) : side(-1, len * 0.35, 0, 0);
+  const right = beside ? side(1, beside.hi, len, RULES.beside.first) : side(1, len * 0.65, len, 0);
+  const room_of = (s: Side | null) => (s ? Math.abs(s.end - s.edge) - s.first : 0);
+  const wider = room_of(right) >= room_of(left) ? right : left;
+  const wallSpot =
+    seat !== null
+      ? { along: (seat.lo + seat.hi) / 2, max_w: RULES.art.fill[1] * (seat.hi - seat.lo) }
+      : kind === 'door'
+        ? { along: wider ? (wider.edge + wider.end) / 2 : mid, max_w: Math.max(0, room_of(wider) - RULES.beside.from_wall) }
+        : { along: len / 2, max_w: Math.max(40, len - 40) };
   const z = tableTop(room);
-  const table: Spot | null = kind === 'table' ? { mount: 'surface', max_w: width_cm * 0.5, max_h: 60, along: mid, off: Math.max(0, off - 25), z } : null;
-  const hang: Spot | null = kind === 'table' ? { mount: 'hang', max_w: width_cm * 0.66, max_h: 70, along: mid, off: Math.max(0, off - 25), z: z + 75 } : null;
-  return { kind, left, right, wall: wallSpot, table, hang, ref_w: width_cm, ref: { along: mid, off } };
+  const table: TableTop | null =
+    kind === 'table'
+      ? { along: mid, off: Math.max(0, off - 25), z, w: width_cm }
+      : more.table
+        ? { along: more.table.along, off: more.table.off, z, w: more.table.w }
+        : null;
+  const light = more.light === 'left' || more.light === 'right' ? more.light : 'unknown';
+  return {
+    kind,
+    room,
+    wall_len: len,
+    max_h,
+    left,
+    right,
+    wall: wallSpot,
+    seat,
+    table,
+    ref_w: width_cm,
+    ref: { along: mid, off },
+    light,
+    taken: more.taken ?? [],
+  };
 }
 
 /** the pixel a place falls on (its middle, on the floor or at its height) */
 export const spotPx = (c: Camera, wall: Wall, s: { along: number; off: number; z: number }): Px | null => project(c, wallPoint(wall, s.along, s.z, s.off));
+
+/**
+ * Where a thing of the photo stands, in the wall's terms: the two lower corners of its box are where it meets the
+ * floor. Null when the photo does not show the floor under it.
+ */
+export function footprint(c: Camera, wall: Wall, box: readonly [number, number, number, number]): { lo: number; hi: number; off: number } | null {
+  const [x, y, w, h] = box;
+  const p = onLevel(c, { x, y: y + h });
+  const q = onLevel(c, { x: x + w, y: y + h });
+  if (!p || !q) return null;
+  const [l, r] = [toWall(wall, p), toWall(wall, q)];
+  return { lo: Math.min(l.along, r.along), hi: Math.max(l.along, r.along), off: (l.off + r.off) / 2 };
+}
+
+/** rule 3: how many prints of width `w` hang over a seat of `seat_w`: the count that fills 60 to 75% of it, else the most that stays under 75% */
+export function artCount(w: number, seat_w: number): { n: number; total: number; share: number } {
+  const { fill, gap, max_n } = RULES.art;
+  let best = { n: 1, total: w, share: w / seat_w };
+  for (let n = 1; n <= max_n; n++) {
+    const total = n * w + (n - 1) * gap;
+    const share = total / seat_w;
+    if (share > fill[1] + 1e-9) break;
+    best = { n, total, share };
+  }
+  return best;
+}
+/** the size of the rug that suits a sofa (the review §2): the shop sells none yet, the page only names the measure */
+export const rugFor = (sofa_cm: number): { w: number; d: number } =>
+  sofa_cm <= 190 ? { w: 230, d: 160 } : sofa_cm <= 250 ? { w: 290, d: 200 } : { w: 340, d: 240 };

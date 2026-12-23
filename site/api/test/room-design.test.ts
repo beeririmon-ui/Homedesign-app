@@ -333,7 +333,15 @@ describe('the schemas', () => {
     const good = await new FakeAnalyzer().analyze({ bytes: jpeg(), mime: 'image/jpeg', w: 1536, h: 2048 });
     expect(RoomAnalysisSchema.parse(good)).toEqual(good);
     expect(RoomAnalysisSchema.safeParse({ ...good, room: 'garage' }).success).toBe(false);
-    expect(RoomAnalysisSchema.safeParse({ ...good, reference: { kind: 'sofa', a: { x: 1, y: Number.NaN }, b: { x: 2, y: 2 } } }).success).toBe(false);
+    // FB137: every thing has a kind of the list, a box and how sure the reader is; a number that is not one is refused
+    const thing = good.objects[0]!;
+    expect(RoomAnalysisSchema.safeParse({ ...good, objects: [{ ...thing, kind: 'piano' }] }).success).toBe(false);
+    expect(RoomAnalysisSchema.safeParse({ ...good, objects: [{ ...thing, confidence: 1.4 }] }).success).toBe(false);
+    expect(RoomAnalysisSchema.safeParse({ ...good, objects: [{ ...thing, box: [1, 2, 0, 10] }] }).success).toBe(false);
+    expect(RoomAnalysisSchema.safeParse({ ...good, anchors: [{ kind: 'door', a: { x: 1, y: Number.NaN }, b: { x: 2, y: 2 }, confidence: 1 }] }).success).toBe(
+      false,
+    );
+    expect(RoomAnalysisSchema.safeParse({ ...good, structure: { ...good.structure, floor_line: null, ceiling_visible: null } }).success).toBe(true);
     expect(RoomJobRequestSchema.safeParse({ ...META, items: [] }).success).toBe(false);
     expect(RoomJobRequestSchema.safeParse({ ...META, reference: { ...META.reference, width_cm: 2.2 } }).success).toBe(false);
   });

@@ -19,7 +19,10 @@ export type RoomDesignEnv = {
 };
 
 export const LIMITS = {
-  /** spec §5, the proposal waiting for the owner: 2 pictures a visitor, 5 a day an account */
+  /**
+   * How many jobs one owner may start in a day, whatever the book says (a script's brake, not the quota). The quota
+   * itself (FB137, spec §8: 2 before a first purchase, 3 an order) is @hd/shared/room-design/quota and ledger.ts.
+   */
   guest_per_day: 2,
   account_per_day: 5,
   /** and no more than one job of an owner at a time, 3 requests a minute (a script, not a person) */
