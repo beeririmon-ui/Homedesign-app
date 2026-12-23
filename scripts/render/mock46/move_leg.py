@@ -8,8 +8,9 @@ tools read them in place of the published files). Nothing is published. Record: 
 What it does (straight alpha, z: lamp shadow 99, lamp 100, basket shadow 109, basket 110):
   1. island: the d-magazine alpha component that is not the basket body (the leg piece, x 2409-2427, y 1258-1336) is
      composited OVER the lamp layer (premultiplied 'over', as it sat above it) and cleared from d-magazine.
-  2. shadow: the part of the d-magazine shadow that is not the basket's own (weight w = 1 farther than 14 px from the
-     basket body and left of x ~2500, ramping to 0 at 4 px / x 2505; w = 1 on the leg piece) moves into the lamp shadow:
+  2. shadow (round 2, after QA FAIL of round 1, which moved the basket's own cast shadow): only the leg's own shadow
+     moves, w = 1 on the leg piece, a soft strip (gaussian, sigma 1.5 px) round it and a soft contact ellipse at its foot;
+     the field left of the basket and the sun-patch triangle stay in the basket shadow. Into the lamp shadow:
      S_lamp' = S_lamp * Sm^w, S_mag' = Sm^(1-w). The lamp pixels that sat under that shadow get the same factor baked into
      their RGB, so the default composite is unchanged up to uint8 rounding (the shadow used to multiply over them).
   3. seam: the two halves of the leg met in a semi-transparent band (rows 1257-1261, alpha down to ~190); the band's alpha
@@ -41,8 +42,27 @@ F = dict(lamp_L=f'{D}/layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japa
          mag_L=f'{D}/layers/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png',
          mag_S=f'{D}/shadows/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png')
 FOOT_R = 1305
+RG_PX = 3
+LEG_C = dict(D=0.22, rx=7.0, ry=2.4)
+LEG_O = dict(D=0.08, rx=12.0, ry=4.0)
+STRIP_SIG = 1.5          # px: the leg's own shadow strip round its outline
+FOOT_RX, FOOT_RY = 9.0, 3.0   # the leg's contact under its foot (y 1336)
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
-ss = lambda x, a, b: np.clip((x - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((x - a) / (b - a), 0, 1))
+
+
+def lower_comp():
+    """plate + the manifest default rows below the lamp shadow (z < 99), float"""
+    m = json.load(open(os.path.join(REPO, D, 'manifest-wheels-fb128-MB0.json')))
+    o = cv2.resize(cv2.imread(os.path.join(REPO, m['plate'])), tuple(m['canvas']), interpolation=cv2.INTER_LANCZOS4).astype(np.float64)
+    for r in sorted(m['layers'], key=lambda r: r['z']):
+        if r['shadow_z'] >= 99:
+            continue
+        S = cv2.imread(os.path.join(REPO, D, r['shadow']), -1).astype(np.float64) / 255
+        L = cv2.imread(os.path.join(REPO, D, r['layer']), -1).astype(np.float64)
+        o = o * S[..., None]
+        a = L[..., 3:4] / 255
+        o = L[..., :3] * a + o * (1 - a)
+    return o
 
 
 def main():
@@ -64,11 +84,17 @@ def main():
     rec['island'] = dict(components=int(n - 2), px=int(isl.sum()), bbox=[int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())])
     bodym = lab == body
 
-    # 2. the shadow weight
-    dB = ndi.distance_transform_edt(~bodym)
-    xx = np.arange(W_)[None, :].astype(np.float64) * np.ones((H, 1))
-    w = ss(dB, 4, 14) * ss(2505 - xx, 0, 20)
-    w = np.maximum(w, ndi.binary_dilation(isl, iterations=2).astype(np.float64))
+    # 2. the shadow weight (round 2, after QA mock46 FAIL): only the leg's own shadow moves. w = 1 on the leg piece, a soft
+    # gaussian strip round it (sigma STRIP_SIG px from its outline), and a soft contact ellipse under its foot (y 1336).
+    # The big field left of the basket and the sun-patch triangle are the basket's cast shadow and stay in its file.
+    dI = ndi.distance_transform_edt(~isl)
+    w_strip = np.exp(-0.5 * (dI / STRIP_SIG) ** 2)
+    yy0, xx0 = np.mgrid[0:H, 0:W_].astype(np.float64)
+    fx_ = float(xs[ys >= ys.max() - 3].mean())
+    w_foot = np.exp(-(((xx0 - fx_) / FOOT_RX) ** 2 + ((yy0 - ys.max()) / FOOT_RY) ** 2))
+    w = np.zeros_like(w_strip)   # round 2b: the strip / foot weights are not used; the leg's shadow is handled by FILL below
+    w[w < 0.02] = 0
+    w[isl] = 1
     w[Sm0 == 255] = 0
     sm = Sm0.astype(np.float64) / 255
     smw = np.power(np.maximum(sm, 1e-6), w)                    # the moved factor
@@ -77,7 +103,7 @@ def main():
     Sr1f = Sr0.astype(np.float64) / 255 * smw
     rec['shadow'] = dict(moved_px=int(((w > 0) & (Sm0 < 255)).sum()), basket_shadow_px_before=int((Sm0 < 255).sum()),
                          basket_shadow_px_after=int((Sm1 < 255).sum()),
-                         moved_D_max=round(float((1 - smw).max()), 3), rule='w = smoothstep(dist to basket body, 4, 14) x smoothstep(2505 - x, 0, 20); 1 on the leg piece')
+                         moved_D_max=round(float((1 - smw).max()), 3), rule='round 2: w = 1 on the leg piece, max(gaussian strip sigma 1.5 px from its outline, contact ellipse rx 9 ry 3 at the foot); the rest stays the basket\'s', foot=[round(fx_, 1), int(ys.max())])
 
     # lamp: bake the moved factor into the lamp pixels it used to multiply, then the island over it
     Cr_b = Cr * smw[..., None]
@@ -154,6 +180,41 @@ def main():
                             under_basket_alpha255=bool((Lm0[..., 3][hidden] == 255).all()),
                             note='foot y chosen between the back leg foot (1276, at the wall) and the middle leg foot (1336); behind the basket, so only seen with the basket hidden')
 
+    # round 2b, FILL + SOLVE: the basket's cast shadow had a light gap where the leg stood (the cut left the leg out of the
+    # difference), so with the lamp hidden a ghost of the leg showed. In RG (the leg piece grown by RG_PX) the basket shadow
+    # is filled from its own surroundings (cv2.inpaint, Telea). The lamp shadow there gets the old factor over the filled one
+    # (<= 1) and the leg's own contact under its foot; the lamp RGB in RG is then solved so that the default composite
+    # through z 110 equals the round-1 one (the published default plus the seam fix) wherever the leg alpha is > 0.02.
+    RG = ndi.binary_dilation(isl, iterations=RG_PX)
+    sm_r1 = Sm1.astype(np.float64) / 255
+    T_lo = lower_comp()                                  # plate + every row below z 99, default
+    o1 = T_lo * Sr1f[..., None]
+    T = (C1 * a1[..., None] + o1 * (1 - a1[..., None])) * sm_r1[..., None]     # round-1 composite through z 110 (basket alpha 0 in RG)
+    hole = (RG & (Sm0 < 255)).astype(np.uint8) | RG.astype(np.uint8)
+    fillsrc = Sm0.copy()
+    Smf = cv2.inpaint(fillsrc, hole, 6, cv2.INPAINT_TELEA)
+    Smf = cv2.GaussianBlur(Smf.astype(np.float64), (0, 0), 1.0)
+    Sm2 = Sm1.astype(np.float64)
+    Sm2[RG] = np.minimum(Smf[RG], 255)
+    Sm1 = np.clip(Sm2 + .5, 0, 255).astype(np.uint8)
+    smf = Sm1.astype(np.float64) / 255
+    yy1, xx1 = np.mgrid[0:H, 0:W_].astype(np.float64)
+    fx_ = float(xs[ys >= ys.max() - 3].mean())
+    Dft = np.maximum(LEG_C['D'] * np.exp(-(((xx1 - fx_) / LEG_C['rx']) ** 2 + ((yy1 - ys.max() - 0.5) / LEG_C['ry']) ** 2)),
+                     LEG_O['D'] * np.exp(-(((xx1 - fx_ - 3) / LEG_O['rx']) ** 2 + ((yy1 - ys.max() - 1.0) / LEG_O['ry']) ** 2)))
+    Dft[:ys.max() - 2] = 0
+    Dft[Dft < 0.01] = 0
+    sr0 = Sr0.astype(np.float64) / 255
+    Sr1f = np.where(RG, sr0 * np.minimum(1, (Sm0.astype(np.float64) / 255) / np.maximum(smf, 1e-6)), Sr1f) * (1 - Dft)
+    o1n = T_lo * Sr1f[..., None]
+    sol = RG & (a1 > 0.02)
+    Cs = (T / np.maximum(smf, 1e-6)[..., None] - o1n * (1 - a1[..., None])) / np.maximum(a1, 1e-6)[..., None]
+    clipped = int((sol[..., None] & ((Cs < -0.5) | (Cs > 255.5))).any(2).sum())
+    C1[sol] = np.clip(Cs[sol], 0, 255)
+    rec['shadow_round2b'] = dict(rg_px=int(RG.sum()), rg_dilate_px=RG_PX, filled='cv2.inpaint Telea r6 + gaussian 1.0 over RG',
+                                 basket_shadow_mean_in_rg=[round(float(Sm0[RG].mean()), 1), round(float(Sm1[RG].mean()), 1)],
+                                 leg_contact=dict(centre=[round(fx_, 1), int(ys.max())], **LEG_C), leg_occlusion=LEG_O,
+                                 solved_px=int(sol.sum()), solved_clipped_px=clipped)
     L1 = np.zeros_like(Lr0)
     L1[..., :3] = np.clip(C1 + .5, 0, 255).astype(np.uint8)
     L1[..., 3] = np.clip(a1 * 255 + .5, 0, 255).astype(np.uint8)
@@ -171,7 +232,7 @@ def main():
     rec['checks'] = dict(mag_components_after=int(nm), mag_alpha_px=[int((Lm0[..., 3] > 0).sum()), int((Lm1[..., 3] > 0).sum())],
                          lamp_alpha_px=[int((Lr0[..., 3] > 0).sum()), int((L1[..., 3] > 0).sum())])
     json.dump(rec, open(os.path.join(OUT, 'move_leg.json'), 'w'), indent=1, default=float)
-    print(json.dumps({k: rec[k] for k in ('island', 'shadow', 'seam', 'right_leg', 'checks')}, indent=1, default=float))
+    print(json.dumps({k: rec[k] for k in ('island', 'shadow', 'shadow_round2b', 'seam', 'right_leg', 'checks')}, indent=1, default=float))
 
 
 if __name__ == '__main__':

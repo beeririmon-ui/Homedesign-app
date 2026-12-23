@@ -1,6 +1,6 @@
 """sheet46.py (MOCK46, $0): before/after sheet of the leg move, x1 and x2, on the MB0 manifest-wheels stack (plate,
 shadows multiply, layers straight alpha in z order, light rows screen x (1 - every alpha)). Before = the published r10
-files; after = the $HD_SCRATCH/mock46 copies. Rows: default; basket hidden; the floor-lamp layer alone (with its shadow,
+files; after = the $HD_SCRATCH/mock46 copies. Rows: default; basket hidden; lamp hidden; the floor-lamp layer alone (with its shadow,
 on the plate); the magazine-holder layer alone (on a checker). Each row: x1 crop (480 x 360) before | after, then a
 x2 detail (240 x 180 shown at 480 x 360) before | after.
 
@@ -63,6 +63,7 @@ B1 = (2240, 1000, 2720, 1360)      # x1 crop 480 x 360
 B2 = (2350, 1190, 2590, 1370)      # x2 detail 240 x 180: both leg feet
 ROWS = [('default (basket on)', lambda n: comp(n)),
         ('basket hidden: the lamp must be whole', lambda n: comp(n, skip=('magazine-holder',))),
+        ('lamp hidden: the basket keeps its own cast shadow', lambda n: comp(n, skip=('floor-lamp',))),
         ('floor-lamp layer + its shadow alone on the plate', lambda n: comp(n, only=('floor-lamp',))),
         ('magazine-holder layer alone (checker): basket only', lambda n: checker('magazine-holder', n))]
 
