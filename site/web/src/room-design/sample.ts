@@ -98,7 +98,8 @@ export type SampleOption = {
   price_agorot: number;
   dims_he: string | null;
   still: Still | null;
-  /** what goes to the cart for it: one SKU, the pieces of a set, or the three prints that are seen */
+  /** what goes to the cart for it: one SKU, the pieces of a set, or the three prints that are seen (MOCK49: as the
+   *  product's own set of three, one SKU, where it sells one for less: products.ts piecesOf) */
   cart: { variant_id: string; name_he: string; price_agorot: number }[];
   /** the rectangles it fills on the picture, a piece each */
   boxes: PxBox[];
@@ -141,7 +142,9 @@ async function build(wide: boolean): Promise<Sample> {
   ]);
   const t = json as unknown as Tour;
   const skus = ((skusJson as unknown as Record<string, Record<string, Record<string, string>>>)[t.room] ?? {}) as Record<string, Record<string, string>>;
-  const width = wide && t.atlas['1920'] ? 1920 : 1280;
+  // MOCK49: the width this build has. The owner's preview ships no phone width (MOCK30: web/vite.config.ts takes 1280
+  // out of the frame's data and tools/finalize-artifact.ts copies none of its files), so a phone composes 1920 there
+  const width = !wide && t.atlas['1280'] ? 1280 : t.atlas['1920'] ? 1920 : 1280;
   const pages = t.atlas[String(width)]!;
   const [base, products, shadows] = await Promise.all([
     load(mediaUrl(t.base.src, width, 'webp')),

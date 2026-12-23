@@ -67,6 +67,7 @@ const card = (
   styles: o.styles ?? ['nordic'],
   shop_rooms: o.shop_rooms ?? ['living-room'],
   ...(o.units ? { units: o.units } : {}),
+  ...(o.sets ? { sets: o.sets } : {}),
 });
 const d = (width: number | null, depth: number | null, height: number | null): Dims => ({ width, depth, height });
 /** a 380 wall with a sofa of 220 in it: 100 cm on its left, 60 on its right; its front 95 cm from the wall */
@@ -440,6 +441,25 @@ describe('each room’s order, the six, the budget and the wheel', () => {
     expect(tight.unmet).toEqual(expect.arrayContaining([{ key: 'add:lamp', why: 'budget' }]));
   });
 
+  it('MOCK49: three prints that the shop sells as a set of three cost the set, so the budget has room for the lamp', () => {
+    const lamp = card('cheap', 'floor-lamp', d(30, 30, 150), { price: 19_900 });
+    const singles = card('print', 'framed-art', d(50, 2, 70), { price: 6_900 });
+    // three singles are ₪207: with the lamp, over ₪350
+    const before = pick([lamp, singles], { budget: 35_000 });
+    expect(before.picks.map((p) => p.product_id)).toEqual(['print']);
+    expect(before.unmet).toEqual(expect.arrayContaining([{ key: 'add:lamp', why: 'budget' }]));
+    // the set of three is ₪129: both are in; the three places and the three units on the wall are as before
+    const r = pick([lamp, { ...singles, sets: [{ n: 3, price_agorot: 12_900 }] }], { budget: 35_000 });
+    expect(r.picks.map((p) => [p.product_id, p.qty])).toEqual([
+      ['print', 3],
+      ['cheap', 1],
+    ]);
+    expect(by(r, 'print').places).toHaveLength(3);
+    // a set of another size is not this wall's: two prints are still two singles
+    const two = pick([lamp, { ...singles, sets: [{ n: 2, price_agorot: 100 }] }], { budget: 35_000 });
+    expect(two.picks.map((p) => p.product_id)).toEqual(['print']);
+  });
+
   it('the wheel: up to five products that fit the same place; choosing one lays the room out again around it', () => {
     const lamps = ['a', 'b', 'c', 'e', 'f', 'g'].map((id, i) => card(`lamp-${id}`, 'floor-lamp', d(30 + 2 * i, 26, 150), { price: 10_000 + i }));
     const want: Want[] = [
@@ -581,5 +601,45 @@ describe.runIf(existsSync(EXTRA) && existsSync(sitePath('.generated/studio-by-pr
     const art = r.picks.find((p) => p.kind === 'art');
     expect(art).toMatchObject({ qty: 3 });
     expect(art!.places).toHaveLength(3);
+  });
+
+  it('MOCK49: three prints of a series the shop sells as "סט של שלושה הדפסים" go to the cart as that set; any other product as before', async () => {
+    const { piecesOf, piecesFrom } = await import('../src/room-design/products');
+    const { optionsOf, variantView } = await import('../src/variants');
+    const { product } = await import('../src/catalog');
+    const withSet = all.filter((c) => c.sets?.some((x) => x.n === 3));
+    if (process.env.DYR_REPORT) console.warn(JSON.stringify(all.filter((c) => c.sets).map((c) => [c.product.id, c.variant?.price_agorot, c.sets])));
+    for (const c of withSet) {
+      const p = product(c.product.id)!;
+      const single = variantView(p, c.variant!.id)!;
+      const cart = piecesOf(p.id, single.variant_id, 3);
+      expect(cart, p.id).toHaveLength(1);
+      const set = variantView(p, cart[0]!)!;
+      expect(set.available, p.id).toBe(true);
+      expect(set.price_agorot, p.id).toBeLessThan(3 * single.price_agorot);
+      expect(set.price_agorot, p.id).toBe(c.sets!.find((x) => x.n === 3)!.price_agorot);
+      // the same size and frame as the single that hangs, and the line names it a set
+      expect(set.option_he!.split(', ').slice(1), p.id).toEqual(single.option_he!.split(', ').slice(1));
+      expect(set.option_he, p.id).toMatch(/סט של (שלושה|שלוש|3)/);
+      // one print of it, or two, are bought as before
+      expect(piecesOf(p.id, single.variant_id, 1)).toEqual([single.variant_id]);
+      expect(piecesOf(p.id, single.variant_id, 2)).toHaveLength(2);
+    }
+    // the warm-modern living room's own prints (the example's wall): ₪129 for the three, not ₪207
+    const ours = all.find((c) => c.product.id === 'framed-art-frameless-minimalist-wall-art-lv30f');
+    if (ours?.variant) {
+      const p = product(ours.product.id)!;
+      const cart = piecesOf(p.id, ours.variant.id, 3);
+      expect(cart.map((id) => variantView(p, id)!.price_agorot)).toEqual([12_900]);
+      expect(3 * ours.variant.price_agorot).toBe(20_700);
+    }
+    // every product with no such SKU: three pieces are three SKUs, each at the single's price (as before MOCK49)
+    for (const c of all.filter((x) => x.variant && !x.sets)) {
+      const p = product(c.product.id)!;
+      const cart = piecesOf(p.id, c.variant!.id, 3);
+      expect(cart, p.id).toHaveLength(3);
+      expect(cart, p.id).toEqual(piecesFrom(optionsOf(p), c.variant!.id, 3));
+      for (const id of cart) expect(variantView(p, id)!.price_agorot, p.id).toBe(c.variant!.price_agorot);
+    }
   });
 });

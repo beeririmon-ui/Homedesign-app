@@ -90,6 +90,60 @@ html[data-start='style'] .tour[data-phase='door'] .tour-g {
 .choose-x:hover {
   border-color: var(--light);
 }
+/* MOCK49: the way to "עצב את החדר שלך" (tour/DesignRoomLink.tsx; the owner's preview only): the page's name and a tag,
+   quiet beside the title. A wide screen has it at the head's far end, where the head is empty, so the doors keep their
+   height; a phone has it under the six doors (below). The same link is a line of the tour's menu (styles/tour.css). */
+.dyr-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: inherit;
+  font: 400 15px / 1.2 var(--f-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dyr-link:hover .dyr-name,
+.dyr-link:focus-visible .dyr-name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.dyr-tag {
+  padding: 4px 9px;
+  border: 1px solid;
+  border-radius: 999px;
+  font: 500 12px / 1 var(--f-text);
+}
+.choose .dyr-link {
+  flex: none;
+  color: var(--light-2);
+}
+.choose .dyr-link:hover,
+.choose .dyr-link:focus-visible {
+  color: var(--light);
+}
+.choose .dyr-tag {
+  border-color: rgba(216, 180, 122, 0.5);
+  color: var(--brass);
+}
+.choose-head .dyr-link {
+  /* on the line's own baseline */
+  position: relative;
+  top: 3px;
+  margin-inline-start: auto;
+}
+.choose-head .dyr-link + .choose-x {
+  margin-inline-start: 0;
+}
+/* with the link in its row the line may be narrower before anything wraps under the title */
+.choose-head:has(> .dyr-link) p {
+  flex: 1 1 20em;
+  min-width: 0;
+}
+.choose-foot {
+  display: none;
+}
 .choose :focus-visible {
   outline: 2px solid var(--brass);
   outline-offset: 3px;
@@ -371,7 +425,7 @@ html[data-start='style'] .tour[data-phase='door'] .tour-g {
   opacity: 0;
   transition: opacity calc(620ms * var(--tk, 1)) cubic-bezier(0.4, 0, 0.6, 1);
 }
-.choose[data-opening] :is(.choose-night, .choose-head) {
+.choose[data-opening] :is(.choose-night, .choose-head, .choose-foot) {
   opacity: 0;
   transition: opacity calc(520ms * var(--tk, 1)) linear;
 }
@@ -401,12 +455,28 @@ html[data-start='style'] .tour[data-phase='door'] .tour-g {
   .choose-x {
     margin: 4px 0 0;
   }
+  /* MOCK49: no room beside the title: the link is the last line, under the doors (the doors' own height is theirs
+     first: on a short phone the line is a scroll away) */
+  .choose-head .dyr-link {
+    display: none;
+  }
+  .choose-foot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 2px 16px calc(4px + env(safe-area-inset-bottom, 0px));
+  }
   .choose-doors {
     container-type: inline-size;
     display: grid;
     grid-auto-rows: minmax(74px, 1fr);
     gap: 2px;
     padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .choose-doors:has(+ .choose-foot) {
+    padding-bottom: 0;
   }
   .hs,
   .choose[data-opening] .hs {

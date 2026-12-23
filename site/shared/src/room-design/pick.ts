@@ -24,6 +24,8 @@ export type Candidate = {
   shop_rooms: readonly string[];
   /** the pieces in the unit that is sold (a pair of wall lights: 2); 1 when the card names none */
   units?: number;
+  /** MOCK49: `n` units of it that the shop also sells as one SKU, for less (sets.ts setSkuOf): what `n` of it cost */
+  sets?: readonly { n: number; price_agorot: number }[];
 };
 
 export type Left =
@@ -464,7 +466,8 @@ export function pickProducts(q: {
     };
     tried.sort((a, b) => score(b) - score(a) || a.r.c.product.id.localeCompare(b.r.c.product.id));
     const qty = (t: (typeof tried)[number]) => Math.ceil(t.laid.n / t.r.units);
-    const cost = (t: (typeof tried)[number]) => t.r.variant.price_agorot * qty(t);
+    // MOCK49: three prints that are sold as a set of three cost the set (the page's cart takes that SKU)
+    const cost = (t: (typeof tried)[number]) => t.r.c.sets?.find((x) => x.n === qty(t))?.price_agorot ?? t.r.variant.price_agorot * qty(t);
     const affordable = q.budget == null ? tried : tried.filter((t) => spent + cost(t) <= q.budget!);
     if (!affordable.length) {
       for (const t of tried) unfit.set(t.r.c.product.id, 'budget');

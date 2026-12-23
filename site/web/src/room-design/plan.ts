@@ -153,12 +153,14 @@ function minePlan(): Plan | null {
     const pr = product(id);
     const v = pr ? variantView(pr, defaultVariantId(pr)) : null;
     const f = pr ? factsOf(pr) : null;
+    // MOCK49: as the cart would take them: a set of three, where the product sells its three prints as one
+    const skus = pr && v ? piecesOf(id, v.variant_id, pk.qty) : [];
     return {
       id,
       name_he: pr?.name_he ?? '',
       still: stillOf(id),
       // by the number of units of the one in its place now: exact once it is chosen (the plan is made again)
-      total_agorot: (v?.price_agorot ?? 0) * pk.qty,
+      total_agorot: skus.reduce((n, sku) => n + (variantView(pr!, sku)?.price_agorot ?? v!.price_agorot), 0),
       size_he: f && !('why' in f) ? sizeHe({ mount: f.kind.mount, size: f.size }) : null,
     };
   };
@@ -172,8 +174,9 @@ function minePlan(): Plan | null {
     const skus = piecesOf(pk.product_id, pk.variant_id, pk.qty);
     const views = skus.map((variant_id) => (pr && variantView(pr, variant_id)) ?? v);
     const cart = skus.map((variant_id, k) => ({ variant_id, name_he: pk.name_he, price_agorot: views[k]?.price_agorot ?? pk.price_agorot }));
-    // three different prints are one line: what the three have in common is its option
-    const option = new Set(skus).size > 1 ? sharedHe(views.map((x) => x?.option_he ?? null)) : (v?.option_he ?? null);
+    // three different prints are one line: what the three have in common is its option; MOCK49: a set of three is one
+    // SKU of its own, and the line says so ("סט של שלושה הדפסים, 50×70 ס״מ, בלי מסגרת")
+    const option = new Set(skus).size > 1 ? sharedHe(views.map((x) => x?.option_he ?? null)) : (views[0]?.option_he ?? v?.option_he ?? null);
     return {
       key: pk.key,
       from: pk.from,
@@ -242,7 +245,14 @@ function samplePlan(): Plan | null {
       object_id: l.object?.id ?? null,
       title_he: l.title,
       name_he: o.name_he,
-      option_he: o.cart.length > 1 && o.product_id ? sharedHe(o.cart.map((c) => c.name_he)) : null,
+      // MOCK49: one SKU for the three prints (a set) says its own words; three singles, what they share
+      option_he: !o.product_id
+        ? null
+        : o.cart.length > 1
+          ? sharedHe(o.cart.map((c) => c.name_he))
+          : o.cart[0]!.name_he !== o.name_he
+            ? o.cart[0]!.name_he
+            : null,
       size_he: o.dims_he ? o.dims_he.replace('"', '״') : null,
       product_id: o.product_id,
       still: o.still,

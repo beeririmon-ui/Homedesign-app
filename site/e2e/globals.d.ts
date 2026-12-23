@@ -117,6 +117,9 @@ declare global {
     __hdTourState?: {
       phase: 'door' | 'entering' | 'room';
       busy: boolean;
+      /** MOCK48 (FB133.4): the step "בחר סגנון עיצוב" is on the screen; the style chosen there, while its entrance is on its way */
+      choosing?: boolean;
+      chosen?: string | null;
       house: string;
       /** MOCK3: the slot whose close-up is open, whether the picture is zoomed, whether the panel is open, the layout */
       open: string | null;

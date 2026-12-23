@@ -99,9 +99,10 @@ import { AddToCart, BuyLook, lookOf } from './buy';
 import { addressAt, asPlace, heldPlace, keepPlace, placeOf, type Place } from './place';
 import { CHOOSE_T, atDoor, keepDoor, keepStyle, keptStyle, startOf, type Start } from './choose';
 import { ChooseStyle, StyleOnItsWay } from './ChooseStyle';
+import { DesignRoomLink } from './DesignRoomLink';
 import { firstLoad, memoryState, path as address, replacePath } from '../router';
 import { productHref } from '../pdp/options';
-import { SHARE } from '../share';
+import { OWNER_PREVIEW, SHARE } from '../share';
 import { STYLES, TOUR_STYLE, StyleMenu, coverPoint, frameFile, styleClip, styleOf, styleTransition, type StyleEntry } from './styles';
 import type { TourEngine } from './engine';
 import { metrics, report, statLine } from './metrics';
@@ -4589,6 +4590,12 @@ export function TourPage() {
                 לדף הבית
               </a>
             </p>
+            {/* MOCK49: the way to "עצב את החדר שלך" (an experiment), in the owner's preview only */}
+            {OWNER_PREVIEW ? (
+              <p class="tour-dyr">
+                <DesignRoomLink at="menu" />
+              </p>
+            ) : null}
 
             {/* the mock-up's own switches (temporary): the owner chooses between the concepts while they move */}
             {SHARE ? null : (

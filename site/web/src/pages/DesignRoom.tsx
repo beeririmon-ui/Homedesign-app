@@ -3,8 +3,9 @@
  * photographs their furnished room, marks what is replaced and what goes, gives one width they know, and sees the plan:
  * the shop's products at their true size in the room, each changed on the tour's own wheel. Everything runs on the
  * device; the diagnosis and the picture itself (models) are not switched on, and the page says so; the example shows
- * the whole flow on a room of our own. An experiment: behind HD_PUBLIC=0 like the tour, with no link to it and
- * `noindex`, until the owner decides.
+ * the whole flow on a room of our own. An experiment: behind HD_PUBLIC=0 like the tour, `noindex`, and with no link to
+ * it on the site or in the share build, until the owner decides. MOCK49: the owner's own preview has a way to it, from
+ * the step "בחר סגנון עיצוב" and from the tour's menu (tour/DesignRoomLink.tsx).
  */
 import { useEffect } from 'preact/hooks';
 import '../room-design/design-room.css';

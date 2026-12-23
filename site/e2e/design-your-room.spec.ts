@@ -220,12 +220,13 @@ test.describe('on a phone', () => {
     // each product's own studio picture is on the photo, not a number (the designer's fix 2)
     await expect(page.locator('[data-pin="vase"] .dr-pin-pic')).toHaveCSS('background-image', /studio/);
     await expect(page.locator('.dr-list')).toContainText('יורדים מהחדר: ערימת עיתונים.');
-    // the designer's fix 5: three prints are seen, three are counted and paid for, and the sum is the list's own
+    // the designer's fix 5: three prints are seen and three are paid for, and the sum is the list's own. MOCK49: the shop
+    // sells these three as one SKU, "סט של שלושה הדפסים", so the line is that set (₪129), not three singles (3 × ₪69)
     const art = page.locator('[data-item="add:art"]');
     await expect(page.locator('.dr-shape')).toHaveCount(8);
-    await expect(art.locator('[data-qty]')).toHaveAttribute('data-qty', '3');
-    expect(ils(await art.locator('[data-qty]').textContent())).toBe(369);
-    expect(ils(await art.locator('.dr-price').textContent())).toBe(207);
+    await expect(art.locator('.dr-size')).toContainText('סט של שלושה הדפסים');
+    await expect(art.locator('[data-qty]')).toHaveCount(0);
+    expect(ils(await art.locator('.dr-price').textContent())).toBe(129);
     await expect(art).toContainText('בלי מסגרת');
     expect(await listed(page)).toBe(await total(page));
     await axe(page);
@@ -303,8 +304,9 @@ test.describe('on a phone', () => {
     expect(sent).toEqual([]);
     await page.locator('[data-add-all]').click();
     await expect(page.locator('.cart-drawer[data-open]')).toBeVisible();
+    // six products: a line each at least (MOCK49: the three prints are one line, their set)
     const units = await page.locator('.cart-drawer .cd-line').count();
-    expect(units).toBeGreaterThanOrEqual(8);
+    expect(units).toBeGreaterThanOrEqual(6);
     for (const s of sent) expect(Number(s.split(' ')[2]), s).toBeLessThan(2000);
   });
 
@@ -400,7 +402,9 @@ test.describe('on a phone', () => {
     expect(await listed(page)).toBe(await total(page));
     // rule 3 on a real frame: the three prints the page draws over the sofa fall on the three that hang there
     const art = page.locator('[data-item="add:art"]');
-    await expect(art.locator('[data-qty]')).toContainText('3 יחידות');
+    // MOCK49: the three are the shop's set of three, one line (the three frames on the photo are checked below)
+    await expect(art.locator('.dr-size')).toContainText('סט של שלושה הדפסים');
+    expect(ils(await art.locator('.dr-price').textContent())).toBe(129);
     const size = await page.locator('[data-stage] canvas').evaluate((c: HTMLCanvasElement) => ({ w: c.width, h: c.height }));
     const stage = await page.locator('[data-stage] svg').getAttribute('viewBox');
     const [, , vw, vh] = stage!.split(' ').map(Number) as [number, number, number, number];
@@ -704,6 +708,7 @@ test.describe('on a computer', () => {
   test('an experiment: a page of its own, not indexed, linked from nowhere, and no weight on the other pages', async ({ page }) => {
     const scripts: string[] = [];
     page.on('request', (r) => scripts.push(new URL(r.url()).pathname));
+    // the site has no link to it (MOCK49: the owner's preview alone has one, and the share build none: e2e/mock49.spec.ts)
     for (const at of ['/tour/', '/shop/']) {
       await page.goto(at);
       await page.waitForLoadState('load');

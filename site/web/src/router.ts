@@ -152,7 +152,7 @@ export type Route =
   | { name: 'soon'; room: string; slot: string; pos: number }
   /** MOCK37 (FB123): the shop's page of every product with a picture of our own, behind HD_PUBLIC=0 */
   | { name: 'shop' }
-  /** FB134 (R0, an experiment): "עצב את החדר שלך", behind HD_PUBLIC=0, no link to it yet */
+  /** FB134 (R0, an experiment): "עצב את החדר שלך", behind HD_PUBLIC=0; MOCK49: a link to it in the owner's preview only */
   | { name: 'design-room' }
   | { name: 'cart' }
   | { name: 'checkout'; failed: boolean }

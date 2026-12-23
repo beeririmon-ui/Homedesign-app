@@ -13,10 +13,13 @@
  *    house's entrance is behind them. While it is on its way the door says so.
  * Six buttons with their names, in a group named by the title: Tab or the arrows, Enter. Reduced motion: nothing slides,
  * one short fade.
+ * MOCK49: in the owner's preview only, one quiet line more, the way to "עצב את החדר שלך" (tour/DesignRoomLink.tsx).
  */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import data from '@generated/style-doors.json';
 import { MEDIA_BASE } from '../media';
+import { OWNER_PREVIEW } from '../share';
+import { DesignRoomLink } from './DesignRoomLink';
 import { FRONT_PORTRAIT_MQ } from './front';
 import { STYLES, styleRooms, type StyleEntry } from './styles';
 import { doorAfter, roomsHe, type Rooms } from './choose';
@@ -116,6 +119,8 @@ export function ChooseStyle({
           לכל סגנון יש בית משלו, עם אדריכלות, אור ורהיטים אחרים.
           <span> אפשר להחליף סגנון בכל רגע בסיור.</span>
         </p>
+        {/* MOCK49: a wide screen has room for it at the head's far end; a phone has it under the doors (choose.css) */}
+        <DesignRoomLink at="head" off={!!chosen} />
         {again ? (
           <button type="button" class="choose-x" id="choose-close" onClick={onClose}>
             חזרה בלי להחליף
@@ -176,6 +181,11 @@ export function ChooseStyle({
           );
         })}
       </div>
+      {OWNER_PREVIEW ? (
+        <p class="choose-foot">
+          <DesignRoomLink at="foot" off={!!chosen} />
+        </p>
+      ) : null}
       <p class="sr-only" role="status">
         {chosen && !opening ? `${STYLES.find((s) => s.id === chosen)?.name_he ?? ''}: הדלת נפתחת` : ''}
       </p>
