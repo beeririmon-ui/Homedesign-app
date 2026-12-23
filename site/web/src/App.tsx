@@ -22,6 +22,8 @@ const Tour = typeof __TOUR__ !== 'undefined' && __TOUR__ ? lazyPage('tour', () =
 // FB45 (FB43): a tour room's "coming soon" product, behind the same flag (it reads the tour's data)
 // MOCK37 (FB123): the shop's page, behind the same flag
 const ShopPage = typeof __TOUR__ !== 'undefined' && __TOUR__ ? lazyPage('shop', () => import('./pages/Shop').then((m) => m.ShopPage)) : null;
+// FB134 (R0): "עצב את החדר שלך", behind the same flag
+const DesignRoom = typeof __TOUR__ !== 'undefined' && __TOUR__ ? lazyPage('design-room', () => import('./pages/DesignRoom').then((m) => m.DesignRoom)) : null;
 const Soon = typeof __TOUR__ !== 'undefined' && __TOUR__ ? lazyPage('soon', () => import('./pages/Soon').then((m) => m.Soon)) : null;
 
 /** MOCK13 (FB34): the share build's closed shop */
@@ -74,6 +76,8 @@ export function Page({ route }: { route: Route }) {
       return Tour ? <Tour /> : <NotFound />;
     case 'shop':
       return ShopPage ? <ShopPage /> : <NotFound />;
+    case 'design-room':
+      return DesignRoom ? <DesignRoom /> : <NotFound />;
     case 'soon':
       return Soon ? <Soon room={route.room} slot={route.slot} pos={route.pos} /> : <NotFound />;
     default:

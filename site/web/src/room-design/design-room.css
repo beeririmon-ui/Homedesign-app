@@ -1,0 +1,881 @@
+/* FB134, R0: "עצב את החדר שלך" (pages/DesignRoom.tsx): the shop's paper, the visitor's photo as the one dark stage on it,
+   and thin measured lines over the photo. Phone first: the photo from edge to edge, the next step under the thumb. The
+   colours, the type and the motion are the system's (styles/system.css, design C); the lines over the photo have a dark
+   case, so they read on a white wall and on a dark one. */
+.dr {
+  --dr-line: #f7f2ea;
+  --dr-case: rgba(18, 17, 15, 0.62);
+  --dr-pick: #e3b968;
+  --dr-num: rgba(18, 17, 15, 0.9);
+  --dr-pad: 16px;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: var(--s-5) var(--dr-pad) var(--s-8);
+  color: var(--ink);
+  font: var(--t-body) var(--f-text);
+  /* a point at the photo's edge may stand half out of it, and never widens the page */
+  overflow-x: clip;
+}
+/* the page's head and the bar at its foot stay in place: a control the keyboard goes to is brought clear of both */
+.dr :is(button, input, label, summary, h1) {
+  scroll-margin-block: 84px 116px;
+}
+.dr [hidden] {
+  display: none;
+}
+.dr .num {
+  font-variant-numeric: tabular-nums;
+}
+.dr-head {
+  margin-bottom: var(--s-5);
+}
+.dr-head h1 {
+  margin: 0;
+  max-width: 20ch;
+  font: 300 clamp(32px, 7.4vw, 52px) / 1.12 var(--f-display);
+  text-wrap: balance;
+}
+html .dr .dr-head h1:focus-visible,
+.dr-head h1:focus {
+  outline: none;
+}
+.dr-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.dr-head[data-tool] {
+  margin-bottom: var(--s-3);
+}
+.dr-head[data-tool] h1 {
+  font-size: clamp(26px, 6vw, 40px);
+}
+.dr-head[data-tool] .dr-lead {
+  margin-top: var(--s-2);
+  font-size: 16px;
+}
+.dr-at {
+  margin: 0;
+  color: var(--ink-2);
+  font: 500 14px / 20px var(--f-text);
+}
+.dr-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: calc(-1 * var(--s-2)) 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 15px / 1 var(--f-text);
+  cursor: pointer;
+}
+.dr-lead {
+  max-width: 46ch;
+  margin: var(--s-3) 0 0;
+  color: var(--ink-2);
+  font: 400 17px / 1.6 var(--f-text);
+  text-wrap: pretty;
+}
+.dr-small,
+.dr-note,
+.dr-hint {
+  max-width: 62ch;
+  margin: var(--s-3) 0 0;
+  color: var(--ink-2);
+  font: 400 14px / 1.6 var(--f-text);
+}
+.dr-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 15px / 1.2 var(--f-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.dr-link:hover {
+  text-decoration-thickness: 2px;
+}
+.dr-link:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:is(.dr-note, .dr-busy, .dr-small) .dr-link {
+  min-height: 32px;
+  font-size: inherit;
+}
+.dr-issue {
+  margin: var(--s-4) 0 0;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--error);
+  color: var(--error);
+  font: 500 15px / 1.55 var(--f-text);
+}
+.dr-busy {
+  margin: var(--s-4) 0 0;
+}
+
+/* ---------- the next step: under the thumb on a phone ---------- */
+.dr-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  margin: var(--s-5) calc(-1 * var(--dr-pad)) 0;
+  padding: var(--s-3) var(--dr-pad) calc(var(--s-3) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+.dr-bar .btn {
+  flex: 1 1 140px;
+  min-height: 52px;
+}
+.dr-bar .dr-link {
+  flex: 0 0 auto;
+}
+
+/* where the photo is the work, the button waits at the end: nothing covers the floor the marks stand on */
+.dr:is([data-step='size'], [data-step='wall']) .dr-bar {
+  position: static;
+}
+
+/* ---------- the photo ---------- */
+.dr-guide {
+  display: grid;
+  gap: var(--s-5);
+}
+.dr-guide figure,
+.dr-style-pic {
+  margin: 0 calc(-1 * var(--dr-pad));
+}
+.dr-guide img,
+.dr-style-pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--stage);
+}
+.dr figcaption {
+  padding: var(--s-2) var(--dr-pad) 0;
+  color: var(--ink-2);
+  font: 400 14px / 20px var(--f-text);
+}
+.dr-guide ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dr-guide li {
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--rule);
+}
+.dr-private {
+  max-width: 62ch;
+  margin: var(--s-4) 0 0;
+  font: 400 15px / 1.6 var(--f-text);
+}
+.dr-stage {
+  position: relative;
+  width: min(100% + 2 * var(--dr-pad), 64svh * var(--ar));
+  margin-inline: max(-1 * var(--dr-pad), (100% - 64svh * var(--ar)) / 2);
+  aspect-ratio: var(--ar);
+  background: var(--stage);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.dr-pic,
+.dr-pic > canvas,
+.dr-stage > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dr-camera {
+  margin-inline: calc(-1 * var(--dr-pad));
+  background: var(--stage);
+}
+.dr-camera video {
+  display: block;
+  width: 100%;
+  max-height: 64svh;
+  min-height: 240px;
+  object-fit: contain;
+}
+.dr-camera-act {
+  display: flex;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--dr-pad);
+  background: var(--paper);
+}
+
+/* ---------- the lines over it ---------- */
+.dr-stage svg :is(line, polygon) {
+  vector-effect: non-scaling-stroke;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.dr-line line {
+  stroke: var(--dr-line);
+  stroke-width: 2px;
+}
+.dr-stage svg .case {
+  stroke: var(--dr-case);
+  stroke-width: 5px;
+}
+.dr-grid line {
+  stroke: var(--dr-line);
+  stroke-width: 1px;
+  stroke-opacity: 0.6;
+}
+.dr-shape .face {
+  stroke: var(--dr-line);
+  stroke-width: 2px;
+  fill: rgba(247, 242, 234, 0.14);
+}
+.dr-shape[data-kind='rug'] .face {
+  fill: rgba(247, 242, 234, 0.24);
+}
+.dr-shape .foot {
+  stroke: none;
+  fill: rgba(18, 17, 15, 0.34);
+}
+.dr-shape .edge {
+  stroke: var(--dr-line);
+  stroke-width: 1px;
+  stroke-opacity: 0.75;
+}
+.dr-shape[data-on] :is(.face, .edge) {
+  stroke: var(--dr-pick);
+}
+.dr-handle,
+.dr-grip,
+.dr-dot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--dr-line);
+  cursor: grab;
+}
+.dr-handle,
+.dr-grip {
+  touch-action: none;
+}
+.dr-handle:active,
+.dr-grip:active {
+  cursor: grabbing;
+}
+/* a frame's number stands on its top edge, never over it: the height is what the frame is there to say */
+.dr-grip:not([data-flat]) {
+  margin-top: -40px;
+}
+/* a ring with an open middle: the point under it stays in sight */
+.dr-handle > span {
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--dr-line);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--dr-line) 0 2px, transparent 2.6px);
+  box-shadow:
+    0 0 0 2px var(--dr-case),
+    inset 0 0 0 1px var(--dr-case);
+}
+.dr-stage .dr-handle:focus-visible,
+.dr-stage .dr-grip:focus-visible,
+.dr-compare .dr-dot:focus-visible {
+  outline: 3px solid var(--dr-pick);
+  outline-offset: -4px;
+}
+.dr-grip > span,
+.dr-dot > span,
+.dr-n {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--dr-num);
+  box-shadow: 0 0 0 1.5px var(--dr-line);
+  color: var(--dr-line);
+  font: 600 14px / 1 var(--f-text);
+  font-variant-numeric: tabular-nums;
+}
+:is(.dr-grip, .dr-dot)[data-on] > span,
+.dr-list li[data-on] .dr-n {
+  background: var(--dr-pick);
+  color: #17150f;
+}
+.dr-measure,
+.dr-tick,
+.dr-tag,
+.dr-side {
+  position: absolute;
+  padding: 3px 8px;
+  background: var(--dr-num);
+  color: var(--dr-line);
+  font: 500 14px / 20px var(--f-text);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.dr-measure {
+  transform: translate(-50%, -150%);
+}
+.dr-tick {
+  padding: 0 6px;
+  font-size: 13px;
+  transform: translate(4px, -50%);
+}
+.dr-loupe {
+  position: absolute;
+  top: 10px;
+  width: 124px;
+  height: 124px;
+  border: 2px solid var(--dr-line);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--dr-case);
+  overflow: hidden;
+  pointer-events: none;
+}
+.dr-loupe[data-side='left'] {
+  left: 10px;
+}
+.dr-loupe[data-side='right'] {
+  right: 10px;
+}
+.dr-loupe canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dr-loupe::before,
+.dr-loupe::after {
+  content: '';
+  position: absolute;
+  background: var(--dr-pick);
+}
+.dr-loupe::before {
+  inset: 50% 38% auto;
+  height: 1.5px;
+}
+.dr-loupe::after {
+  inset: 38% auto 38% 50%;
+  width: 1.5px;
+}
+
+/* ---------- choices ---------- */
+.dr-choices {
+  min-width: 0;
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  border: 0;
+}
+.dr-choices legend {
+  margin-bottom: var(--s-3);
+  padding: 0;
+  font: 500 17px / 1.4 var(--f-text);
+}
+.dr-choices > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: var(--s-2);
+}
+.dr-choices label {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--rule-control);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.dr-choices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.dr-choices label[data-on] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.dr-choices label:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.dr-choices label[data-off] {
+  border-style: dashed;
+  color: var(--ink-2);
+  cursor: default;
+}
+.dr-choice-t {
+  font: 500 15px / 1.35 var(--f-text);
+}
+.dr-choices small {
+  font: 400 13px / 1.45 var(--f-text);
+}
+.dr-scope > div {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.dr-inline {
+  margin-top: 0;
+}
+.dr-inline > div,
+.dr-rug > div {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+:is(.dr-inline, .dr-rug) label {
+  justify-items: center;
+  padding-inline: 4px;
+}
+.dr-styles > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.dr-swatch {
+  display: flex;
+  height: 14px;
+  margin-bottom: 6px;
+  box-shadow: 0 0 0 1px rgba(58, 58, 58, 0.18);
+}
+.dr-swatch i {
+  flex: 1;
+}
+.dr-style-pic {
+  margin-top: var(--s-4);
+}
+.dr-style-pic img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* ---------- the known width ---------- */
+.dr-where {
+  margin: var(--s-4) 0 var(--s-3);
+  max-width: 52ch;
+}
+.dr-width {
+  margin-top: var(--s-5);
+}
+.dr-width > label {
+  display: block;
+  margin-bottom: var(--s-2);
+  font: 500 17px / 1.4 var(--f-text);
+}
+.dr-width > div {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.dr-width input[type='text'] {
+  width: 112px;
+  min-height: 52px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--rule-control);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 22px / 1 var(--f-text);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.dr-width input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+.dr-width input:disabled {
+  opacity: 0.5;
+}
+.dr-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  margin-inline-start: auto;
+  cursor: pointer;
+}
+.dr-check input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+.dr-numbers {
+  margin-top: var(--s-3);
+  border-bottom: 1px solid var(--rule);
+}
+.dr-numbers summary {
+  min-height: 44px;
+  padding-block: 11px;
+  color: var(--ink-2);
+  font: 500 14px / 22px var(--f-text);
+  cursor: pointer;
+}
+.dr-numbers > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+  padding-bottom: var(--s-4);
+}
+.dr-numbers fieldset {
+  display: grid;
+  gap: var(--s-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.dr-numbers legend {
+  padding: 0;
+  font: 500 14px / 22px var(--f-text);
+}
+.dr-num {
+  display: grid;
+  gap: 4px;
+  color: var(--ink-2);
+  font: 400 14px / 20px var(--f-text);
+}
+.dr-num input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--rule-control);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 16px / 1 var(--f-text);
+}
+
+/* ---------- the wait ---------- */
+.dr-stages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dr-stages li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 60px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+}
+.dr-stages li:is([data-state='now'], [data-state='done']) {
+  color: var(--ink);
+}
+.dr-stages small {
+  margin-inline-start: auto;
+  font: 500 14px / 20px var(--f-text);
+}
+.dr-stage-dot {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--rule-control);
+  border-radius: 50%;
+}
+li[data-state='done'] .dr-stage-dot {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+li[data-state='now'] .dr-stage-dot {
+  border-color: var(--ink);
+}
+li[data-state='off'] .dr-stage-dot {
+  border-style: dashed;
+}
+
+/* ---------- the result ---------- */
+.dr-honest {
+  margin: 0 0 var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  background: var(--paper-2);
+}
+.dr-honest p {
+  max-width: 62ch;
+  margin: 0;
+}
+.dr-move {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+  padding: var(--s-4) 0;
+  border-block: 1px solid var(--rule);
+}
+.dr-move > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.dr-list {
+  margin-top: var(--s-7);
+}
+.dr-list h2 {
+  margin: 0 0 var(--s-3);
+  font: 300 clamp(26px, 5.4vw, 34px) / 1.2 var(--f-display);
+}
+.dr-list ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dr-list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: var(--s-4);
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--rule);
+  scroll-margin-block: 96px;
+}
+.dr-n {
+  position: absolute;
+  top: calc(var(--s-4) + 6px);
+  inset-inline-start: 6px;
+  z-index: 1;
+}
+.dr-n[data-off] {
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--rule-control);
+  color: var(--ink-2);
+}
+.dr-thumb {
+  display: block;
+  width: 104px;
+  height: 104px;
+  background-color: var(--paper-2);
+  background-repeat: no-repeat;
+}
+.dr-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--s-3);
+  align-content: start;
+}
+.dr-row > * {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.dr-row h3 {
+  grid-column: 1;
+  font: 400 18px / 1.35 var(--f-display);
+}
+.dr-row .dr-price {
+  grid-column: 2;
+  grid-row: 1;
+  font: 500 16px / 24px var(--f-text);
+}
+.dr-size {
+  color: var(--ink);
+  font: 400 15px / 1.5 var(--f-text);
+}
+.dr-opt {
+  color: var(--ink-2);
+  font: 400 14px / 1.5 var(--f-text);
+}
+.dr-why {
+  color: var(--ink-2);
+  font: 400 14px / 1.55 var(--f-text);
+}
+.dr-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-4);
+}
+.dr-acts .dr-link {
+  font-size: 14px;
+}
+.dr-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--ink);
+}
+.dr-foot .btn {
+  flex: 1 1 200px;
+  max-width: 320px;
+}
+.dr-total {
+  margin: 0;
+  font: 400 16px / 24px var(--f-text);
+}
+.dr-total strong {
+  font: 500 22px / 28px var(--f-text);
+}
+.dr-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  margin: var(--s-7) 0 0;
+}
+
+/* ---------- the example: before and after ---------- */
+.dr-compare {
+  position: relative;
+  margin-inline: calc(-1 * var(--dr-pad));
+  aspect-ratio: var(--ar);
+  background: var(--stage);
+  overflow: hidden;
+}
+.dr-before {
+  position: absolute;
+  inset: 0;
+}
+.dr-before img {
+  position: absolute;
+  max-width: none;
+}
+.dr-after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+}
+.dr-cut {
+  position: absolute;
+  inset-block: 0;
+  left: var(--cut);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--dr-line);
+  box-shadow: 0 0 0 1px var(--dr-case);
+  pointer-events: none;
+}
+.dr-cut::after {
+  content: '↔';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  background: var(--dr-num);
+  box-shadow: 0 0 0 2px var(--dr-line);
+  color: var(--dr-line);
+  font: 500 20px / 1 var(--f-text);
+}
+.dr-compare input[type='range'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.dr-compare:has(input:focus-visible) .dr-cut::after {
+  outline: 3px solid var(--dr-pick);
+  outline-offset: 3px;
+}
+.dr-dot {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  cursor: pointer;
+}
+.dr-tag {
+  top: 10px;
+  right: 10px;
+  background: var(--dr-pick);
+  color: #17150f;
+}
+.dr-side {
+  bottom: 10px;
+}
+.dr-side[data-side='before'] {
+  right: 10px;
+}
+.dr-side[data-side='after'] {
+  left: 10px;
+}
+
+@media (min-width: 720px) {
+  .dr {
+    --dr-pad: 32px;
+    padding-top: var(--s-7);
+  }
+  .dr-stage {
+    width: min(100%, 68svh * var(--ar));
+    margin-inline: auto;
+  }
+  .dr-compare,
+  .dr-camera,
+  .dr-guide figure,
+  .dr-style-pic {
+    margin-inline: 0;
+  }
+  .dr figcaption {
+    padding-inline: 0;
+  }
+  .dr-guide {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .dr-bar {
+    position: static;
+    margin-inline: 0;
+    padding: 0;
+    border: 0;
+  }
+  .dr-bar .btn {
+    flex: 0 0 auto;
+    min-width: 180px;
+  }
+  .dr-styles > div {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .dr-inline > div,
+  .dr-rug > div {
+    max-width: 560px;
+  }
+  .dr-check {
+    margin-inline-start: var(--s-5);
+  }
+  .dr-numbers > div,
+  .dr-move {
+    max-width: 640px;
+  }
+  .dr-row h3 {
+    font-size: 20px;
+  }
+  .dr-list li {
+    grid-template-columns: 132px minmax(0, 1fr);
+  }
+  .dr-thumb {
+    width: 132px;
+    height: 132px;
+  }
+}
