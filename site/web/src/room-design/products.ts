@@ -1,17 +1,18 @@
 /**
  * FB134, R0: the catalog as the picker reads it (@hd/shared/room-design/pick): the product, the SKU that is sold and
- * its price now, whether we have a studio still of our own, and the styles we have shown it in.
+ * its price now, whether we have a studio still of our own, and the styles the designer approved it for.
  *
  * "A studio still that passed QA": tools/make-stills.ts and tools/make-styles.ts write only those to
  * .generated/studio-by-product.json (studio rules ו.7). The file is read by its path and not as @generated: the site's
  * build answers that name with an empty file, because its product page keeps the room's render (FR-I); this page needs
- * to know which products have a still in both builds. The styles come from the same files' own paths (a still's sheet
- * and a product's crop are kept by style): no list of our own to keep up to date.
+ * to know which products have a still in both builds. MOCK50 (FB138): the styles are the designer's scores, 7 and more
+ * (tools/make-product-styles.ts, .generated/product-styles.json), and no longer the folder the still lies in.
  */
 import type { ExpandedOptions } from '@hd/shared/options-expand';
 import type { Candidate } from '@hd/shared/room-design/pick';
 import { setSkuOf } from '@hd/shared/room-design/sets';
 import { ROOM_STYLES, type RoomStyle } from '@hd/shared/room-design/types';
+import stylesJson from '@generated/product-styles.json';
 import inRoomJson from '@generated/shop-in-room.json';
 import listingJson from '@generated/shop-listing.json';
 import studioJson from '../../../.generated/studio-by-product.json';
@@ -26,9 +27,12 @@ const LISTING = listingJson as unknown as { rooms: { id: string; products: strin
 
 export const stillOf = (id: string): Still | null => STUDIO[id] ?? null;
 
-const stylesIn = (path: string | undefined): RoomStyle[] =>
-  path ? ROOM_STYLES.filter((s) => path.split(/[/]/).some((part) => part === s || part.startsWith(`${s}-`))) : [];
-export const stylesOf = (id: string): RoomStyle[] => [...new Set([...stylesIn(STUDIO[id]?.src), ...stylesIn(IN_ROOM[id]?.src)])];
+type Scores = Partial<Record<RoomStyle, number>>;
+const STYLES = (stylesJson as unknown as { products: Record<string, Scores> }).products;
+/** the designer's score of a product in every style it may be offered in (7 and more); none: in no style */
+export const scoresOf = (id: string): Scores => STYLES[id] ?? {};
+/** the styles a product may be offered in */
+export const stylesOf = (id: string): RoomStyle[] => ROOM_STYLES.filter((s) => scoresOf(id)[s] !== undefined);
 
 /** the pieces a place takes of one product: a pair of cushions, three prints (place.ts artCount) */
 const SET_SIZES = [2, 3] as const;
@@ -51,6 +55,7 @@ export function candidates(): Candidate[] {
       variant: v ? { id: v.variant_id, price_agorot: v.price_agorot, available: v.available } : null,
       studio: !!STUDIO[product.id],
       styles: stylesOf(product.id),
+      scores: scoresOf(product.id),
       shop_rooms: rooms.get(product.id) ?? [],
       // a pair sold as one unit (P1: its card names the set's size and a piece's price) is bought once for two places
       units: product.pack?.set_qty ?? 1,

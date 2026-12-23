@@ -13,15 +13,16 @@
  * product, price or place is written here.
  */
 import type { RoomDiagnosis, RoomObject } from '@hd/shared/room-design/diagnosis';
-import type { Candidate } from '@hd/shared/room-design/pick';
+import { type Candidate, STYLE_MIN } from '@hd/shared/room-design/pick';
 import { factsOf } from '@hd/shared/room-design/place';
 import type { PxBox } from '@hd/shared/room-design/providers';
-import type { ObjectKind, Px } from '@hd/shared/room-design/types';
+import { focalPx } from '@hd/shared/room-design/scale';
+import { type ObjectKind, type Px, ROOM_STYLES, type RoomStyle } from '@hd/shared/room-design/types';
 import { product } from '../catalog';
 import { mediaUrl } from '../media';
 import { defaultVariantId, variantView } from '../variants';
 import type { Photo } from './image';
-import { type Still, piecesOf } from './products';
+import { type Still, piecesOf, scoresOf } from './products';
 
 type Box = [number, number, number, number];
 type Ref = [number, number, number, number, number];
@@ -87,6 +88,18 @@ const PIECES: Record<string, number> = { 'framed-art': 3 };
 /** the sofa of the frame, in the house plan's metres (X along the wall, Y out of it, Z up): 220 cm wide */
 const SOFA = { x: [-0.9, 1.3], y: [0, 0.95], z: [0, 0.8], width_cm: 220 } as const;
 const WALL_X = [-2.3, 2.5] as const;
+/**
+ * MOCK50 (FB138, "המסך הוא התמונה"): a phone's photo of this room is taken from nearer: the part of the plate from the
+ * sofa's left arm to the magazine holder, nearly a square, so the things in it are big enough to touch.
+ */
+const NEAR: readonly [number, number] = [0.34, 0.98];
+/** the plate's own lens (35 mm equivalent), for its whole width */
+const PLATE_35 = 36.7;
+/**
+ * What the example's diagnosis does not see: small things are what the pilot's readers missed (DYR-R1), so the example
+ * misses one too. The visitor who wants it changed touches it on the photo and says what it is, as in their own room.
+ */
+const MISSED: readonly string[] = ['bowl'];
 /** the armchair and the window are part of the room's base picture: their places as shares of the picture shown */
 const ARMCHAIR: Box = [0, 0.2, 0.72, 1];
 const WINDOW: Box = [0, 0.095, 0.02, 0.74];
@@ -105,6 +118,8 @@ export type SampleOption = {
   boxes: PxBox[];
   /** the catalog's page for it; null: a set of several products */
   product_id: string | null;
+  /** the designer's scores: a set has a style when every piece of it does, at its lowest */
+  scores: Partial<Record<RoomStyle, number>>;
 };
 export type Sample = {
   photo: Photo;
@@ -112,8 +127,13 @@ export type Sample = {
   /** the layer behind a thing of the diagnosis, and behind a group of "מה להוסיף" */
   slotOf: (key: string) => string | null;
   slot_name: (slot: string) => string;
-  /** the products that can stand in a layer's place: sold, sized, with a still of ours, and not what stands there now */
-  options: (slot: string) => SampleOption[];
+  /** the products that can stand in a layer's place in this style, the designer's best first: sold, sized, with a still
+   *  of ours, and not what stands there now */
+  options: (slot: string, style: RoomStyle) => SampleOption[];
+  /** the things the diagnosis missed: the visitor points at them */
+  missed: readonly string[];
+  /** the free places of "מה להוסיף", on the photo: where a product that was put away left its mark */
+  place: (key: string) => PxBox | null;
   /** the catalog as the questionnaire asks it, for this room only */
   candidates: Candidate[];
   sofa: { a: Px; b: Px; width_cm: number };
@@ -131,6 +151,15 @@ const load = (src: string): Promise<HTMLImageElement> =>
     img.src = src;
   });
 
+/** a set has a style when every piece of it does, at its lowest score */
+const scoresOfAll = (ids: readonly string[]): SampleOption['scores'] =>
+  Object.fromEntries(
+    ROOM_STYLES.flatMap((s) => {
+      const x = ids.map((id) => scoresOf(id)[s] ?? 0);
+      return Math.min(...x) >= STYLE_MIN ? [[s, Math.min(...x)]] : [];
+    }),
+  );
+
 let loading: Promise<Sample> | null = null;
 /** the example's data and pictures, fetched once, only when it is asked for */
 export const loadSample = (wide: boolean): Promise<Sample> => (loading ??= build(wide).catch((e: unknown) => ((loading = null), Promise.reject(e))));
@@ -142,9 +171,8 @@ async function build(wide: boolean): Promise<Sample> {
   ]);
   const t = json as unknown as Tour;
   const skus = ((skusJson as unknown as Record<string, Record<string, Record<string, string>>>)[t.room] ?? {}) as Record<string, Record<string, string>>;
-  // MOCK49: the width this build has. The owner's preview ships no phone width (MOCK30: web/vite.config.ts takes 1280
-  // out of the frame's data and tools/finalize-artifact.ts copies none of its files), so a phone composes 1920 there
-  const width = !wide && t.atlas['1280'] ? 1280 : t.atlas['1920'] ? 1920 : 1280;
+  // MOCK50: a phone composes 1920 too: it shows two thirds of the plate's width, on a screen of three px to one
+  const width = t.atlas['1920'] ? 1920 : 1280;
   const pages = t.atlas[String(width)]!;
   const [base, products, shadows] = await Promise.all([
     load(mediaUrl(t.base.src, width, 'webp')),
@@ -152,8 +180,9 @@ async function build(wide: boolean): Promise<Sample> {
     Promise.all(pages.shadow.map((p) => load(mediaUrl(p.src, width, 'webp')))),
   ]);
 
-  // the part of the frame the tour shows, and its size here
-  const [r0, r1, r2, r3] = t.zoom_plate?.rect ?? [0, 1, 0, 1];
+  // the part of the frame the tour shows (a phone: the part of it a phone stands before), and its size here
+  const [p0, p1, r2, r3] = t.zoom_plate?.rect ?? [0, 1, 0, 1];
+  const [r0, r1] = wide ? [p0, p1] : [p0 + NEAR[0] * (p1 - p0), p0 + NEAR[1] * (p1 - p0)];
   const full = { w: base.naturalWidth, h: base.naturalHeight };
   const W = Math.round((r1 - r0) * full.w);
   const H = Math.round((r3 - r2) * full.h);
@@ -167,6 +196,11 @@ async function build(wide: boolean): Promise<Sample> {
   const inside = ([x, y, w, h]: PxBox): PxBox => {
     const [a, b] = [Math.max(0, x), Math.max(0, y)];
     return [a, b, Math.min(W, x + w) - a, Math.min(H, y + h) - b];
+  };
+  /** most of it is in the picture: a thing the crop leaves out is neither read nor changed */
+  const seen = (b: PxBox): boolean => {
+    const [, , w, h] = inside(b);
+    return w > 0 && h > 0 && w * h > 0.6 * b[2] * b[3];
   };
   const slots = new Map(t.slots.map((s) => [s.id, s]));
   const placed = (s: Slot, pos: number): Placed | null => s.atlas_opts?.[String(width)]?.[pos - 1] ?? s.atlas?.[String(width)] ?? null;
@@ -248,15 +282,15 @@ async function build(wide: boolean): Promise<Sample> {
       cart,
       boxes: boxes(s, o),
       product_id: o.parts?.length ? null : o.product_id,
+      scores: scoresOfAll(o.parts?.length ? o.parts.map((x) => x.product_id) : [o.product_id!]),
     };
   }
-  const options = (slot: string): SampleOption[] => {
-    const s = slots.get(slot);
-    return s ? s.options.filter((o) => o.position !== before[s.id]).flatMap((o) => optionOf(s, o) ?? []) : [];
-  };
+  const all = new Map(t.slots.map((s) => [s.id, s.options.filter((o) => o.position !== before[s.id] && seen(px(o.box))).flatMap((o) => optionOf(s, o) ?? [])]));
+  const options = (slot: string, style: RoomStyle): SampleOption[] =>
+    (all.get(slot) ?? []).filter((o) => o.scores[style] !== undefined).sort((a, b) => b.scores[style]! - a.scores[style]! || a.pos - b.pos);
   // the questionnaire asks a catalog what may take a thing's place: here, the renders this room has
   const candidates: Candidate[] = t.slots.flatMap((s) =>
-    options(s.id).flatMap((o) => {
+    (all.get(s.id) ?? []).flatMap((o) => {
       const src = s.options.find((x) => x.position === o.pos)!;
       const p = product(src.product_id ?? src.parts?.[0]?.product_id ?? '');
       if (!p) return [];
@@ -272,7 +306,8 @@ async function build(wide: boolean): Promise<Sample> {
           },
           variant: { id: `${s.id}#${o.pos}`, price_agorot: o.price_agorot, available: true },
           studio: true,
-          styles: ['warm-modern'],
+          styles: ROOM_STYLES.filter((x) => o.scores[x] !== undefined),
+          scores: o.scores,
           shop_rooms: ['living-room'],
         },
       ];
@@ -295,7 +330,8 @@ async function build(wide: boolean): Promise<Sample> {
   const xs = corners.map((p) => p.x);
   const ys = corners.map((p) => p.y);
   const sofaBox = inside([Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)]);
-  const share = ([u0, u1, v0, v1]: Box): PxBox => [u0 * W, v0 * H, (u1 - u0) * W, (v1 - v0) * H];
+  /** a share of the whole plate, in this picture's px */
+  const share = ([u0, u1, v0, v1]: Box): PxBox => px([p0 + u0 * (p1 - p0), p0 + u1 * (p1 - p0), r2 + v0 * (r3 - r2), r2 + v1 * (r3 - r2)]);
   const REST = {
     table: 'floor',
     rug: 'floor',
@@ -308,11 +344,11 @@ async function build(wide: boolean): Promise<Sample> {
   } as const;
   const objects: RoomObject[] = [
     { id: 'sofa', kind: 'sofa', box: sofaBox, confidence: 0.98, rest: 'floor' },
-    { id: 'armchair', kind: 'armchair', box: share(ARMCHAIR), confidence: 0.93, rest: 'floor' },
+    ...(seen(share(ARMCHAIR)) ? [{ id: 'armchair', kind: 'armchair', box: inside(share(ARMCHAIR)), confidence: 0.93, rest: 'floor' } as const] : []),
     ...THINGS.flatMap((th): RoomObject[] => {
       const s = slots.get(th.slot);
       const o = s?.options.find((x) => x.position === before[th.slot]);
-      if (!s || !o) return [];
+      if (!s || !o || !seen(px(o.box))) return [];
       const rest =
         th.kind === 'ceiling-light' ? 'ceiling' : th.kind === 'wall-light' ? 'wall' : ((REST as Record<string, RoomObject['rest']>)[th.kind] ?? 'floor');
       return [{ id: th.slot, kind: th.kind, ...(th.label_he ? { label_he: th.label_he } : {}), box: inside(px(o.box)), confidence: th.sure, rest }];
@@ -325,21 +361,37 @@ async function build(wide: boolean): Promise<Sample> {
     has_people: false,
     room: 'living',
     objects,
-    structure: { floor_line: { ...line, confidence: 1 }, walls: [line], windows: [share(WINDOW)], light: 'left', floor: 'wood', ceiling_visible: false },
+    structure: {
+      floor_line: { ...line, confidence: 1 },
+      walls: [line],
+      windows: seen(share(WINDOW)) ? [inside(share(WINDOW))] : [],
+      light: 'left',
+      floor: 'wood',
+      ceiling_visible: false,
+    },
     free: FREE.flatMap((f) => {
       const s = slots.get(f.slot);
-      return s && options(f.slot).length ? [{ kind: f.kind, box: inside(px(s.rect)), ...(f.kind === 'corner' ? { side: 'left' as const } : {}) }] : [];
+      return s && all.get(f.slot)!.length ? [{ kind: f.kind, box: inside(px(s.rect)), ...(f.kind === 'corner' ? { side: 'left' as const } : {}) }] : [];
     }),
     anchors: [],
   };
 
+  // the lens as the picture shown sees it: the same px of focal length on a smaller picture
+  const focal35 = (PLATE_35 * focalPx({ w: ((p1 - p0) / (r1 - r0)) * W, h: H }, PLATE_35)) / focalPx({ w: W, h: H }, PLATE_35);
+
   return {
     // the picture itself is drawn when the example is opened (state.ts takeSample)
-    photo: { canvas: document.createElement('canvas'), w: W, h: H, focal35: null },
+    photo: { canvas: document.createElement('canvas'), w: W, h: H, focal35 },
     diagnosis,
     slotOf: (key) => (slots.has(key) ? key : (FREE.find((f) => `add:${f.group}` === key)?.slot ?? null)),
     slot_name: (slot) => slots.get(slot)?.name_he ?? '',
     options,
+    missed: MISSED.filter((id) => objects.some((o) => o.id === id)),
+    place: (key) => {
+      const f = FREE.find((x) => `add:${x.group}` === key);
+      const s = f && slots.get(f.slot);
+      return s ? inside(px(s.options[0]!.box)) : null;
+    },
     candidates,
     sofa: { a: at(SOFA.x[0], SOFA.y[1], 0), b: at(SOFA.x[1], SOFA.y[1], 0), width_cm: SOFA.width_cm },
     compose,

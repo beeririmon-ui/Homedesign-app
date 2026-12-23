@@ -18,7 +18,7 @@ import {
 import { BLUR_EDGE, photoFault, photoStats } from '../src/room-design/photo-check';
 import type { Candidate } from '../src/room-design/pick';
 import { CLASS, REPLACES, actionOf, asked, leaving, questionnaire, wantsOf } from '../src/room-design/questionnaire';
-import { type Camera, focalPx, project, solveCamera, wallFrom } from '../src/room-design/scale';
+import { type Camera, focalPx, project, solveCamera, wallFrom, widthLooksRight } from '../src/room-design/scale';
 import { OBJECT_KINDS, type ObjectKind, type Px } from '../src/room-design/types';
 
 const IMAGE = { w: 2048, h: 1536 };
@@ -247,12 +247,17 @@ describe('the one width that is asked', () => {
     expect(measureTargets(room([thing('sofa', { confidence: 0.3 }), thing('table', { box: [900, 1100, 120, 60] })]), IMAGE, 'living')[0]!.kind).toBe('wall');
     expect(measureTargets(room([thing('bed', { box: [400, 700, 1000, 500] })]), IMAGE, 'bedroom')[0]!.kind).toBe('bed');
   });
-  it('there is no "לא יודעים": a door and a tile are always there, with a width one tap away', () => {
+  it('there is no "לא יודעים": a door and a tile are always there; four widths of every thing are one tap away (MOCK50)', () => {
     const t = measureTargets(manualDiagnosis('living', []), IMAGE, 'living');
     expect(t.map((x) => x.kind)).toEqual(['wall', 'door', 'tile']);
-    expect(SHORTCUTS.sofa.map((s) => s.cm)).toEqual([160, 220]);
-    expect(SHORTCUTS.door.map((s) => s.cm)).toEqual([80]);
-    expect(SHORTCUTS.tile.map((s) => s.cm)).toEqual([60, 80]);
+    expect(SHORTCUTS.sofa).toEqual([160, 190, 220, 260]);
+    for (const [kind, widths] of Object.entries(SHORTCUTS)) {
+      expect(widths, kind).toHaveLength(4);
+      expect([...widths], kind).toEqual([...widths].sort((a, b) => a - b));
+      for (const w of widths) expect(widthLooksRight(kind as keyof typeof SHORTCUTS, w), `${kind} ${w}`).toBe(true);
+    }
+    expect(SHORTCUTS.door).toContain(80);
+    expect(SHORTCUTS.tile).toEqual(expect.arrayContaining([60, 80]));
   });
 });
 

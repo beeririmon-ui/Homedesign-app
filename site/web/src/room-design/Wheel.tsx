@@ -15,8 +15,9 @@ import { announce } from '../state/ui';
 import { frameBounds } from './frames';
 import { StillPic } from './parts';
 import { PhotoStage, Shape } from './PhotoStage';
-import { type PlanItem, plan } from './plan';
-import { chosen, dropped, mode, photo, preview } from './state';
+import { buzz } from './feel';
+import { type PlanItem, plan, toggle } from './plan';
+import { chosen, mode, photo, preview } from './state';
 
 let chunk: Promise<typeof WheelComponent> | null = null;
 /** the tour's ring, the very chunk the tour loads */
@@ -102,12 +103,12 @@ export function Wheel({ lineKey, onClose }: { lineKey: string; onClose: () => vo
             class="dr-link"
             data-wheel-drop=""
             onClick={() => {
-              dropped.value = [...dropped.value, lineKey];
-              announce(`יצא מהתוכנית: ${first.name_he}`);
+              toggle(lineKey);
+              announce(`יצא: ${first.name_he}`);
               close();
             }}
           >
-            להוציא מהתוכנית
+            {first.from === 'replace' ? 'להשאיר את שלי' : 'בלי'}
           </button>
         </div>
       );
@@ -128,7 +129,7 @@ export function Wheel({ lineKey, onClose }: { lineKey: string; onClose: () => vo
             ))}
           </PhotoStage>
         ) : (
-          <p class="dr-closeup-none">למוצר הזה אין מסגרת בתמונה: הוא ברשימה בלבד.</p>
+          <StillPic still={(options.find((o) => o.id === now.ring_id) ?? options[at]!).still} class="dr-closeup-none" />
         )}
       </div>
       <div class="dr-wheel-ring">
@@ -142,6 +143,7 @@ export function Wheel({ lineKey, onClose }: { lineKey: string; onClose: () => vo
             onPreview={(pos) => (preview.value = { key: lineKey, id: options[pos - 1]!.id })}
             onChoose={(pos) => {
               const o = options[pos - 1]!;
+              buzz();
               chosen.value = { ...chosen.value, [lineKey]: o.id };
               announce(`נבחר: ${o.name_he}`);
               close();
@@ -152,9 +154,9 @@ export function Wheel({ lineKey, onClose }: { lineKey: string; onClose: () => vo
             closeLabel="סגירה בלי שינוי"
           />
         ) : (
-          <p class="dr-busy" role="status">
-            פותחים את הגלגל…
-          </p>
+          <span class="sr-only" role="status">
+            פותחים את הגלגל
+          </span>
         )}
       </div>
     </div>

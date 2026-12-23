@@ -65,7 +65,13 @@ async function open(page: Page, id: string) {
   await atRest(page);
 }
 const checked = (page: Page) => page.getByRole('dialog').locator('.arc.ring .arc-card[aria-checked="true"]').getAttribute('aria-label');
-const printKeys = (page: Page) => page.evaluate(() => window.__hdTour!.debugList().map((l) => l.key).filter((k) => k.includes(':print:') && !k.endsWith(':shade')));
+const printKeys = (page: Page) =>
+  page.evaluate(() =>
+    window
+      .__hdTour!.debugList()
+      .map((l) => l.key)
+      .filter((k) => k.includes(':print:') && !k.endsWith(':shade')),
+  );
 
 /** opens a wheel, moves to its second option and picks it: the room's selection and its pixels change */
 async function swapToSecond(page: Page, room: string, id: string, opts: Opt[]) {
@@ -96,7 +102,10 @@ test.describe('MOCK25: the boho living room and the Nordic kitchen in their styl
       expect(f, room).toBeTruthy();
       expect(f.style).toBe(style);
       // FB56: nothing without the shop's price is sold
-      for (const s of f.slots) for (const o of s.options) if ((!o.price_agorot || !o.product_id) && !(o as { parts?: unknown[] }).parts?.length) expect(o.available, `${room} ${s.id} ${o.position}`).toBe(false);
+      for (const s of f.slots)
+        for (const o of s.options)
+          if ((!o.price_agorot || !o.product_id) && !(o as { parts?: unknown[] }).parts?.length)
+            expect(o.available, `${room} ${s.id} ${o.position}`).toBe(false);
     }
     // the runner wheels: three options, each its own card's SKU at its own price
     const boho = slot(styleFrames['living-room--boho']!, 'table-runner').options;
@@ -109,7 +118,12 @@ test.describe('MOCK25: the boho living room and the Nordic kitchen in their styl
       'table-runner-aliexpress-french-linen-stonewash-40x140',
       'table-runner-aliexpress-french-linen-stonewash-40x140',
     ]);
-    expect(boho.slice(2).map((o) => o.variant?.replace('table-runner-aliexpress-french-linen-stonewash-40x140-', ''))).toEqual(['caramel', 'moss-green', 'dark-grey', 'sage-green']);
+    expect(boho.slice(2).map((o) => o.variant?.replace('table-runner-aliexpress-french-linen-stonewash-40x140-', ''))).toEqual([
+      'caramel',
+      'moss-green',
+      'dark-grey',
+      'sage-green',
+    ]);
     const nordic = slot(styleFrames['dining--nordic']!, 'table-runner').options;
     expect(nordic.map((o) => o.variant?.replace('table-runner-aliexpress-french-linen-stonewash-40x140-', ''))).toEqual(['linen', 'light-grey', 'white']);
     for (const o of [...boho, ...nordic]) expect([o.price_agorot! > 0, o.available], o.variant).toEqual([true, true]);
@@ -117,8 +131,17 @@ test.describe('MOCK25: the boho living room and the Nordic kitchen in their styl
     // FB77 (2026-12-12, ends FB72): the lamps without a declared CE are for sale: no hold, each at its shop price
     for (const [card, [room, id]] of Object.entries(FB72)) {
       expect(holds[card], card).toBeUndefined();
-      const o = slot(styleFrames[room]!, id).options;
-      expect(o.map((x) => [x.card_id, !!x.product_id, x.price_agorot! > 0, x.available]), card).toEqual([[card, true, true, true]]);
+      const s = slot(styleFrames[room]!, id) as Slot & { sale?: { state: string } };
+      const o = s.options;
+      // MOCK50 (REG1 QA): the boho pendant is drawn as another design, so it is shown there and not sold from there
+      if (id === 'pendant') {
+        expect([s.sale?.state, ...o.map((x) => x.available)]).toEqual(['blocked', false]);
+        continue;
+      }
+      expect(
+        o.map((x) => [x.card_id, !!x.product_id, x.price_agorot! > 0, x.available]),
+        card,
+      ).toEqual([[card, true, true, true]]);
     }
     // FB71: the canisters are for sale
     const can = slot(styleFrames['dining-d2--nordic']!, 'canisters').options[0]!;
@@ -137,7 +160,8 @@ test.describe('MOCK25: the boho living room and the Nordic kitchen in their styl
 
   test('the runner wheels: a swap in M0-B and in D1-N draws the second runner, at its price', async ({ browser }) => {
     const page = await newPage(browser);
-    for (const room of ['living-room--boho', 'dining--nordic']) await swapToSecond(page, room, 'table-runner', slot(styleFrames[room]!, 'table-runner').options);
+    for (const room of ['living-room--boho', 'dining--nordic'])
+      await swapToSecond(page, room, 'table-runner', slot(styleFrames[room]!, 'table-runner').options);
     await page.context().close();
   });
 
@@ -154,6 +178,26 @@ test.describe('MOCK25: the boho living room and the Nordic kitchen in their styl
     const page = await newPage(browser);
     await swapToSecond(page, 'dining-d2--nordic', 'framed-art', art.options);
     expect(await printKeys(page)).toEqual(['dining-d2--nordic:print:framed-art:2']);
+    await page.context().close();
+  });
+
+  test('MOCK50 (REG1): a product whose picture in the room is not what is sold: its close-up says so, and nothing adds it to the cart', async ({ browser }) => {
+    const page = await newPage(browser);
+    for (const [room, id] of [
+      ['living-room--boho', 'pendant'],
+      ['living-room--boho', 'candle-holders'],
+      ['dining--modern-country', 'bench-pad'],
+      ['dining--modern-country', 'bowl'],
+      ['dining-d2--modern-country', 'bench-pad'],
+      ['living-room--nordic', 'bowl'],
+    ] as const) {
+      await at(page, room);
+      await open(page, id);
+      const dialog = page.getByRole('dialog');
+      await expect(dialog, `${room} ${id}`).toContainText('עוד לא במכירה');
+      await expect(dialog, `${room} ${id}`).toContainText('התמונה של המוצר בחדר הזה עוד מתעדכנת.');
+      await expect(page.locator('.tour-add'), `${room} ${id}`).toHaveCount(0);
+    }
     await page.context().close();
   });
 });

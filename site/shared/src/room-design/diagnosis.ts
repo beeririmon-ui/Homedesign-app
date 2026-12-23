@@ -196,23 +196,12 @@ export function measureTargets(d: RoomDiagnosis, image: { w: number; h: number }
   return out;
 }
 
-/** the one-tap widths (§5.3, "לבדוק בפיילוט"): what most homes have */
-export const SHORTCUTS: Record<RefKind, readonly { cm: number; he: string }[]> = {
-  sofa: [
-    { cm: 160, he: 'דו-מושבית' },
-    { cm: 220, he: 'תלת-מושבית' },
-  ],
-  table: [],
-  wall: [],
-  door: [{ cm: 80, he: 'דלת רגילה' }],
-  bed: [
-    { cm: 90, he: 'יחיד' },
-    { cm: 140, he: 'זוגית צרה' },
-    { cm: 160, he: 'זוגית' },
-    { cm: 180, he: 'זוגית רחבה' },
-  ],
-  tile: [
-    { cm: 60, he: '60×60' },
-    { cm: 80, he: '80×80' },
-  ],
+/** the one-tap widths (§5.3, §2a.7): four for every thing, what most homes have; any other is typed */
+export const SHORTCUTS: Record<RefKind, readonly number[]> = {
+  sofa: [160, 190, 220, 260],
+  table: [80, 110, 140, 180],
+  wall: [300, 350, 400, 450],
+  door: [70, 80, 90, 100],
+  bed: [90, 140, 160, 180],
+  tile: [33, 45, 60, 80],
 };

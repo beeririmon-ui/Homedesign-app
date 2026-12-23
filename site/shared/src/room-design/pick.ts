@@ -18,8 +18,10 @@ export type Candidate = {
   variant: { id: string; price_agorot: number; available: boolean } | null;
   /** a studio still of our own that passed QA (rule of 2026-12-02: a supplier's photo is never an input) */
   studio: boolean;
-  /** the styles our own frames and stills show it in */
+  /** the styles it may be offered in: the designer's, never the folder of its still (tools/make-product-styles.ts) */
   styles: readonly string[];
+  /** the designer's score of it in each of them (STYLE_MIN and more); absent: the lowest approved score */
+  scores?: Readonly<Partial<Record<string, number>>>;
   /** the rooms the shop lists it under (.generated/shop-listing.json) */
   shop_rooms: readonly string[];
   /** the pieces in the unit that is sold (a pair of wall lights: 2); 1 when the card names none */
@@ -96,6 +98,8 @@ export const ORDER: Record<RoomType, readonly Group[]> = {
 /** the fewest products a room must be able to get before the page opens it (the review: the kids' room waits for four) */
 export const ROOM_MIN: Record<RoomType, number> = { living: 1, dining: 1, bedroom: 1, kids: 4, work: 1, entrance: 1 };
 export const MAX_PICKS = RULES.max_picks;
+/** the lowest score of a product's card that lets it be offered in a style (MOCK50; the design check of 2026-12-23) */
+export const STYLE_MIN = 7;
 /** the wheel shows three to five products that fit the same place (spec §6) */
 export const RING_MAX = 5;
 
@@ -133,8 +137,6 @@ export type Pick1 = {
   price_agorot: number;
   /** where it is drawn, a box for every piece; none: in the list only */
   places: Placed[];
-  /** the close style it comes from, when the chosen style has none of its kind */
-  near: RoomStyle | null;
   note: Note | null;
   /** every product that answers this want here, this one among them, best first: the wheel */
   ring: string[];
@@ -142,15 +144,6 @@ export type Pick1 = {
 export type Unmet = { key: string; why: 'none' | 'no_fit' | 'budget' | 'cap' };
 export type PickResult = { picks: Pick1[]; unmet: Unmet[]; left_out: { product_id: string; why: Left }[] };
 
-/** the styles closest to each, in order: what the page offers when a style has nothing of a kind */
-export const NEAR_STYLES: Record<RoomStyle, readonly RoomStyle[]> = {
-  nordic: ['japandi', 'warm-modern'],
-  'warm-modern': ['japandi', 'nordic'],
-  japandi: ['warm-modern', 'nordic'],
-  'modern-country': ['nordic', 'mediterranean'],
-  boho: ['mediterranean', 'modern-country'],
-  mediterranean: ['boho', 'modern-country'],
-};
 const SHOP_ROOM: Record<RoomType, readonly string[]> = {
   living: ['living-room'],
   dining: ['dining'],
@@ -160,14 +153,13 @@ const SHOP_ROOM: Record<RoomType, readonly string[]> = {
   entrance: ['entrance', 'corridor'],
 };
 
-type Row = { c: Candidate; variant: NonNullable<Candidate['variant']>; kind: Kind; size: SizeCm; score: number; near: RoomStyle | null; units: number };
+type Row = { c: Candidate; variant: NonNullable<Candidate['variant']>; kind: Kind; size: SizeCm; score: number; units: number };
 type Sorted = { rows: Row[]; left_out: PickResult['left_out'] };
 
-/** the catalog as the room may use it: sold, photographed by us, sized, of the room, and of the style or one close to it */
+/** the catalog as the room may use it: sold, photographed by us, sized, of the room, and approved for the style */
 function rowsOf(room: RoomType, style: RoomStyle, candidates: readonly Candidate[]): Sorted {
   const left_out: PickResult['left_out'] = [];
   const rows: Row[] = [];
-  const styles = [style, ...NEAR_STYLES[style]];
   for (const c of candidates) {
     const out = (why: Left): void => void left_out.push({ product_id: c.product.id, why });
     if (c.product.availability.status !== 'available' || !c.variant?.available || !(c.variant.price_agorot > 0)) {
@@ -191,9 +183,8 @@ function rowsOf(room: RoomType, style: RoomStyle, candidates: readonly Candidate
       out('room');
       continue;
     }
-    const at = styles.findIndex((s) => c.styles.includes(s));
-    // a textile carries the style's colour: never from a close style (the review §2)
-    if (at < 0 || (at > 0 && f.kind.mount === 'textile')) {
+    // a product of another style is never offered in its place: a style with nothing of a kind says so (MOCK50)
+    if (!c.styles.includes(style)) {
       out('style');
       continue;
     }
@@ -202,9 +193,9 @@ function rowsOf(room: RoomType, style: RoomStyle, candidates: readonly Candidate
       variant: c.variant,
       kind: f.kind,
       size: f.size,
-      near: at > 0 ? styles[at]! : null,
       units: Math.max(1, Math.round(c.units ?? 1)),
-      score: 100 - 25 * at + (listed ? 10 : 0) - Math.min(9, c.variant.price_agorot / 20000),
+      // the designer's score first: half a point of it (50) is more than all the rest together (under 40, here and below)
+      score: 100 * (c.scores?.[style] ?? STYLE_MIN) + (listed ? 10 : 0) - Math.min(9, c.variant.price_agorot / 20000),
     });
   }
   return { rows, left_out };
@@ -428,7 +419,6 @@ export function pickProducts(q: {
   const taken = new Set<string>();
   /** the kinds a group has given already: a group of three is three different things */
   const given = new Map<string, Set<string>>();
-  let near = 0;
   let listed = 0;
   let spent = 0;
 
@@ -438,9 +428,7 @@ export function pickProducts(q: {
       continue;
     }
     const had = want.group ? (given.get(want.group) ?? new Set<string>()) : new Set<string>();
-    const mine = rows.filter(
-      (r) => want.kinds.includes(r.kind.id) && !taken.has(r.c.product.id) && !had.has(r.kind.id) && (!r.near || near < RULES.near_style_max),
-    );
+    const mine = rows.filter((r) => want.kinds.includes(r.kind.id) && !taken.has(r.c.product.id) && !had.has(r.kind.id));
     if (!mine.length) {
       unmet.push({ key: want.key, why: 'none' });
       continue;
@@ -484,7 +472,6 @@ export function pickProducts(q: {
     const laid = lay(best.r, want, q.spots, st, true);
     if ('misfit' in laid) continue;
     if (!laid.places.length) listed++;
-    if (best.r.near) near++;
     spent += cost(best);
     taken.add(best.r.c.product.id);
     if (want.group) given.set(want.group, had.add(best.r.kind.id));
@@ -501,7 +488,6 @@ export function pickProducts(q: {
       qty: qty(best),
       price_agorot: best.r.variant.price_agorot,
       places: laid.places,
-      near: best.r.near,
       note: laid.note,
       ring: (ring.includes(best) ? ring : [best, ...ring.slice(0, RING_MAX - 1)]).map((t) => t.r.c.product.id),
     });

@@ -1,14 +1,13 @@
 /**
- * FB134 and FB137 (docs/specs/design-your-room.md 0.2), stage R0.2: "עצב את החדר שלך" for a furnished room, on a phone
- * and on a computer: the example (a room of our own, the whole flow to "לפני ואחרי") and the visitor's own photo (the
- * things pointed at, the questionnaire, the wall's yes or no, the plan and the tour's wheel), with the meter of the
- * pictures that are left on the first screen, before the visitor confirms, and in the result.
+ * FB134, FB137 and FB138 (docs/specs/design-your-room.md 0.3 §2a), stage R0.3: "עצב את החדר שלך" on a phone and on a
+ * computer: three steps on the photo itself ("צלמו, בחרו, וואו"), in the example and on the visitor's own photo; twelve
+ * words on a screen at most, no scrolling, and few touches; every gesture with a way for whoever cannot make it.
  * The photos are our own renders and a drawn room of known sizes; no person's and no real home's.
  */
 import AxeBuilder from '@axe-core/playwright';
-import { type Locator, type Page, devices, expect, test } from '@playwright/test';
+import { type Page, devices, expect, test } from '@playwright/test';
 import sharp from 'sharp';
-import { type Camera, floorQuad, focalPx, project, uprightQuad, wallFrom } from '../shared/src/room-design/scale';
+import { type Camera, dist, floorQuad, focalPx, onLevel, project, pxPerCm, uprightQuad, wallFrom } from '../shared/src/room-design/scale';
 import type { Px } from '../shared/src/room-design/types';
 import { sitePath } from '../tools/lib/paths';
 
@@ -19,11 +18,9 @@ const EXIF = { IFD0: { Make: 'TestPhone' }, IFD2: { FocalLengthIn35mmFilm: '37' 
 const ourRoom = (): Promise<Buffer> => sharp(FRAME).resize(2048).jpeg({ quality: 88 }).withExif(EXIF).toBuffer();
 /**
  * Where things of that frame are, % of the picture, from the house plan's camera (tour.living-room.warm-modern.json
- * `camera`): the sofa's two front corners on the floor, the line where its wall meets the floor (as far as the picture
- * shows it), and the three prints over the sofa.
+ * `camera`): the sofa's two front corners on the floor, and the three prints over the sofa.
  */
 const SOFA = { left: [36.5, 92.4], right: [82.2, 96.9] } as const;
-const WALL = { left: [21.5, 84.9], right: [100, 91.3] } as const;
 const PRINTS = { left: 47.1, right: 75.4, top: 30.4, bottom: 53.1 } as const;
 
 /** a drawn room: a wall, a floor and a sofa of 220 with its back to the wall */
@@ -55,51 +52,61 @@ const drawnRoom = async (): Promise<Buffer> => {
 const file = (buffer: Buffer, name = 'room.jpg', mimeType = 'image/jpeg') => ({ name, mimeType, buffer });
 const step = (page: Page, s: string) => expect(page.locator(`.dr[data-step=${s}]`)).toBeVisible();
 const open = async (page: Page) => {
+  // the site's logo intro is another test's (e2e/system.spec.ts)
+  await page.addInitScript(() => sessionStorage.setItem('hd-intro', '1'));
   await page.goto('/design-your-room/');
   await step(page, 'photo');
 };
-const pct = (px: Px, of: { w: number; h: number }): [number, number] => [Math.round((px.x / of.w) * 1000) / 10, Math.round((px.y / of.h) * 1000) / 10];
-/** the way without a drag: a point's place in numbers (the open "הזזה במספרים" of the screen) */
-const setPoint = async (page: Page, side: 'הקצה השמאלי' | 'הקצה הימני', [x, y]: readonly [number, number]) => {
-  const details = page.locator('.dr-numbers:has(fieldset)').first();
-  if ((await details.getAttribute('open')) === null) await details.locator('summary').click();
-  const g = page.getByRole('group', { name: side });
-  for (const [label, v] of [
-    ['מצד שמאל, באחוזים', x],
-    ['מלמעלה, באחוזים', y],
-  ] as const) {
-    await g.getByLabel(label).fill(String(v));
-    await g.getByLabel(label).blur();
-  }
-};
-const noSideways = async (page: Page) =>
-  expect(
-    await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
-    'the page never scrolls sideways',
-  ).toBeLessThanOrEqual(0);
 const axe = async (page: Page, root = '.dr') => {
-  // from the page's top: the head that stays in place then covers no control of the page
-  await page.evaluate(() => window.scrollTo(0, 0));
   const r = await new AxeBuilder({ page } as unknown as ConstructorParameters<typeof AxeBuilder>[0])
     .include(root)
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
     .analyze();
   expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
 };
-const polygon = async (l: Locator): Promise<Px[]> =>
-  (await l.getAttribute('points'))!.split(' ').map((p) => {
-    const [x, y] = p.split(',').map(Number);
-    return { x: x!, y: y! };
-  });
-const ils = (s: string | null): number => Number((s ?? '').replace(/[^\d.]/g, ''));
-/** the sum of the list's own lines, as the page shows them */
-const listed = async (page: Page): Promise<number> => {
-  const prices = await page.locator('.dr-list ol > li .dr-price').allTextContents();
-  return prices.reduce((n, p) => n + ils(p), 0);
+const BUDGET = 12;
+/** every word that is seen now (a number is a word); not the shopping list and not the names of products */
+const words = (page: Page, root = '.dr'): Promise<string[]> =>
+  page.evaluate((root) => {
+    const out: string[] = [];
+    const walk = document.createTreeWalker(document.querySelector(root)!, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      const t = walk.currentNode;
+      const e = t.parentElement!;
+      if (e.closest('.sr-only, .dr-sheet, .picker-info .name') || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      const r = document.createRange();
+      r.selectNodeContents(t);
+      if (r.getBoundingClientRect().width < 1) continue;
+      out.push(...t.textContent!.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)));
+    }
+    return out;
+  }, root);
+const COUNTED: Record<string, number> = {};
+/** one screen as it rests: its words, its title, no scrolling, nothing outside it, and axe */
+const screen = async (page: Page, name: string, o: { axe?: string } = {}) => {
+  const w = await words(page, o.axe);
+  COUNTED[name] = w.length;
+  expect(w.length, `${name}: ${w.join(' ')}`).toBeLessThanOrEqual(BUDGET);
+  const title = page.locator('.dr h1');
+  if (await title.count()) expect((await title.first().textContent())!.trim().split(/\s+/).length, name).toBeLessThanOrEqual(4);
+  const m = await page.evaluate((root) => {
+    const d = document.documentElement;
+    const out = [...document.querySelectorAll<HTMLElement>(`${root} :is(button:not(.dr-handle), a, input:not([type=file]))`)]
+      .filter((e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+      .map((e) => ({ what: e.getAttribute('aria-label') ?? e.textContent, r: e.getBoundingClientRect() }))
+      .filter(({ r }) => r.width > 0 && (r.left < -6 || r.right > innerWidth + 6 || r.top < -1 || r.bottom > innerHeight + 1))
+      .map(({ what, r }) => `${what} ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.right)},${Math.round(r.bottom)}`);
+    return { down: d.scrollHeight - d.clientHeight, side: d.scrollWidth - d.clientWidth, out };
+  }, o.axe ?? '.dr');
+  expect(m.down, `${name} scrolls`).toBeLessThanOrEqual(0);
+  expect(m.side, `${name} scrolls sideways`).toBeLessThanOrEqual(0);
+  expect(m.out, `${name}: a control outside the screen`).toEqual([]);
+  await axe(page, o.axe);
 };
-const total = async (page: Page): Promise<number> => ils(await page.locator('.dr-total strong').textContent());
-const row = (page: Page, id: string) => page.locator(`[data-row="${id}"]`);
-const marked = (page: Page, id: string) => page.locator(`input[name="dr-act-${id}"]:checked`);
+const sum = async (page: Page): Promise<number> => Number(await page.locator('.dr-sum').getAttribute('data-sum'));
+const ils = (s: string | null): number => Number((s ?? '').replace(/[^\d.]/g, ''));
+const flip = (page: Page, key: string) => page.locator(`[data-flip="${key}"]`);
+const pin = (page: Page, key: string) => page.locator(`.dr-pin[data-pin="${key}"]`);
 const sends = (page: Page): string[] => {
   const sent: string[] = [];
   page.on('request', (r) => {
@@ -107,391 +114,391 @@ const sends = (page: Page): string[] => {
   });
   return sent;
 };
-/** a touch of the photo at a share of it, and what the thing there is */
-const point = async (page: Page, u: number, v: number, kind: string) => {
-  const tap = page.locator('.dr-tap');
-  const box = (await tap.boundingBox())!;
-  await tap.click({ position: { x: u * box.width, y: v * box.height } });
-  await page.locator(`.dr-kinds [data-kind=${kind}]`).click();
+/** a place on the photo, as a share of it, on the screen now */
+const at = async (page: Page, u: number, v: number): Promise<Px> => {
+  const b = (await page.locator('.dr-room [data-stage]').boundingBox())!;
+  return { x: b.x + u * b.width, y: b.y + v * b.height };
 };
-/** the example, from the first screen to its questionnaire */
-const toExample = async (page: Page) => {
+const dragTo = async (page: Page, from: Px, to: Px, steps = 8) => {
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  await page.mouse.move(to.x, to.y, { steps });
+  await page.mouse.up();
+};
+const middle = async (page: Page, sel: string): Promise<Px> => {
+  const b = (await page.locator(sel).boundingBox())!;
+  return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+};
+/** the two points of the width, dragged to where the thing's ends are (% of the photo) */
+const setEnds = async (page: Page, left: readonly [number, number], right: readonly [number, number]) => {
+  for (const [side, [u, v]] of [
+    ['השמאלי', left],
+    ['הימני', right],
+  ] as const)
+    await dragTo(page, await middle(page, `.dr-handle[aria-label*="${side}"]`), await at(page, u / 100, v / 100));
+};
+/** the example, from the first screen to its products on the photo */
+const toChoose = async (page: Page) => {
   await open(page);
-  await page.getByRole('button', { name: 'לראות דוגמה' }).click();
-  await step(page, 'ask');
-  await expect(page.locator('.dr-rows li').first()).toBeVisible();
+  await page.locator('[data-to=example]').click();
+  await step(page, 'size');
+  await page.locator('[data-cm="220"]').click();
+  await step(page, 'choose');
+  await expect(page.locator('button.dr-pin').first()).toBeVisible();
 };
-/** the visitor's own photo, from the first screen to its questionnaire, with these things pointed at */
-const toAsk = async (page: Page, photo: Buffer, things: [number, number, string][] = []) => {
+/** the visitor's own photo, with its sofa measured */
+const mine = async (page: Page, photo: Buffer, left: readonly [number, number], right: readonly [number, number]) => {
   await open(page);
   await page.setInputFiles('[data-file=gallery]', file(photo));
-  await expect(page.locator('[data-stage] canvas')).toBeVisible();
-  await page.locator('.dr-bar').getByRole('button', { name: 'המשך' }).click();
-  await step(page, 'mark');
-  for (const [u, v, kind] of things) await point(page, u, v, kind);
-  await page.locator('.dr-bar').getByRole('button', { name: 'המשך' }).click();
-  await step(page, 'ask');
+  await step(page, 'size');
+  await setEnds(page, left, right);
+  await page.locator('[data-cm="220"]').click();
 };
+const pct = (px: Px): [number, number] => [(px.x / DRAWN.w) * 100, (px.y / DRAWN.h) * 100];
+
+test.afterAll(() => console.log(`words on each screen: ${JSON.stringify(COUNTED)}`));
+
+for (const [w, h] of [
+  [390, 844],
+  [390, 664],
+  [360, 640],
+] as const)
+  test.describe(`the example on a phone, ${w} × ${h}`, () => {
+    const { deviceScaleFactor, userAgent, isMobile, hasTouch } = devices['iPhone 13'];
+    test.use({ viewport: { width: w, height: h }, deviceScaleFactor, userAgent, isMobile, hasTouch });
+
+    test('three touches from the first screen to "וואו", twelve words on a screen at most, and nothing to scroll', async ({ page }) => {
+      const sent = sends(page);
+      const name = (s: string) => `${w}×${h} ${s}`;
+      await open(page);
+      await expect(page.locator('.site-header')).toBeHidden();
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('צלמו את החדר');
+      await expect(page.locator('[data-file=camera]')).toHaveAttribute('capture', 'environment');
+      await screen(page, name('photo'));
+      let touches = 0;
+      const t0 = Date.now();
+      await page.locator('[data-to=example]').tap();
+      touches++;
+      await step(page, 'size');
+      await expect(page.locator('.dr-handle')).toHaveCount(2);
+      await expect(page.locator('.dr-tag')).toHaveText('דוגמה');
+      await screen(page, name('size'));
+      // one touch of a width, and the step goes on by itself
+      await page.locator('[data-cm="220"]').tap();
+      touches++;
+      await step(page, 'choose');
+      await expect(page.locator('button.dr-pin')).toHaveCount(5);
+      await screen(page, name('choose'));
+      // what is seen is the photo: at least its whole width, and no smaller than a third of the screen
+      const b = (await page.locator('.dr-room [data-stage]').boundingBox())!;
+      expect(b.width).toBeGreaterThan(w * 0.88);
+      await page.locator('[data-go]').tap();
+      touches++;
+      await step(page, 'wow');
+      // the products go into the picture one by one, then "לפני" gives way to "אחרי" by itself, once
+      await expect(page.locator('.dr-wow[data-at=done]')).toBeVisible({ timeout: 12_000 });
+      await expect(page.locator('.dr-wow')).toHaveAttribute('style', /--cut: ?100(\.0+)?%/);
+      await expect.poll(async () => ils(await page.locator('.dr-sum strong').textContent()) * 100).toBe(await sum(page));
+      await screen(page, name('wow'));
+      expect(touches).toBeLessThanOrEqual(4);
+      test.info().annotations.push({ type: 'the example', description: `${touches} touches (one of them the width), ${Date.now() - t0} ms in this run` });
+      // nothing was sent anywhere
+      expect(sent).toEqual([]);
+    });
+  });
 
 test.describe('on a phone', () => {
   const { viewport, deviceScaleFactor, userAgent, isMobile, hasTouch } = devices['iPhone 13'];
   test.use({ viewport, deviceScaleFactor, userAgent, isMobile, hasTouch });
 
-  test('the example: a furnished room of ours from its diagnosis to "לפני ואחרי", the meter at every turn, and a sum that is what is seen', async ({
-    page,
-  }) => {
-    const sent = sends(page);
-    await open(page);
-    // the first screen says what this is, how many pictures there are, and how to photograph (the designer's fixes 3 and 8)
-    await expect(page.getByRole('heading', { level: 1, name: 'עצב את החדר שלך' })).toBeVisible();
-    await expect(page.locator('.dr-trial')).toHaveText('בניסוי: רואים מוצרים ומידות בחדר שלכם. ההדמיה עצמה תגיע בהמשך.');
-    await expect(page.locator('[data-meter=first]')).toContainText('יש לכם 2 הדמיות. כל הזמנה מוסיפה 3.');
-    await expect(page.getByText('מחזיקים את הטלפון לרוחב')).toBeVisible();
-    await expect(page.getByText('לא צריך לסדר, רק שיראו את הרצפה ליד הספה.')).toBeVisible();
-    await expect(page.getByText('התמונה נשארת במכשיר שלכם.')).toBeVisible();
-    await expect(page.locator('[data-file=camera]')).toHaveAttribute('capture', 'environment');
-    await axe(page);
-    await noSideways(page);
-
-    const started = Date.now();
-    let touches = 0;
-    await page.getByRole('button', { name: 'לראות דוגמה' }).click();
-    touches++;
-    await step(page, 'ask');
-    // ---- the questionnaire, one screen: every thing with its own picture cut from the photo, and a mark ready ----
-    await expect(page.locator('.dr-tag').first()).toHaveText('דוגמה');
-    await expect(page.getByText('חדר מהבית שלנו, ולכן האבחון שלו מוכן מראש.')).toBeVisible();
-    await expect(marked(page, 'cushions')).toHaveValue('replace');
-    await expect(marked(page, 'vase')).toHaveValue('replace');
-    // the small things that lie about go; furniture stays, and says why; a rug and a curtain stay
-    await expect(marked(page, 'magazine-holder')).toHaveValue('remove');
-    await expect(row(page, 'magazine-holder').locator('input[value=replace]')).toHaveCount(0);
-    for (const id of ['sofa', 'armchair', 'coffee-table', 'rug', 'curtains']) await expect(page.locator(`.dr-stay [data-row="${id}"]`)).toBeVisible();
-    await expect(page.locator('.dr-stay')).toContainText('רהיטים יצטרפו כשיהיו בחנות.');
-    await expect(page.locator('.dr-stay')).toContainText('שטיחים עוד לא נמכרים אצלנו.');
-    // a lamp the room has no other render of is not offered a replacement
-    await expect(row(page, 'floor-lamp').locator('input[value=replace]')).toHaveCount(0);
-    // each row's picture is cut from the photo itself: it is not an empty tile
-    const crop = await row(page, 'cushions')
-      .locator('canvas')
-      .evaluate((c: HTMLCanvasElement) => {
-        const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data;
-        let lo = 255;
-        let hi = 0;
-        for (let i = 0; i < d.length; i += 4) {
-          lo = Math.min(lo, d[i]!);
-          hi = Math.max(hi, d[i]!);
-        }
-        return hi - lo;
-      });
-    expect(crop).toBeGreaterThan(40);
-    // "מה להוסיף": the free wall and the free corner, marked
-    await expect(page.locator('.dr-adds input:checked')).toHaveCount(2);
-    await expect(page.locator('.dr-adds')).toContainText('תמונות לקיר');
-    // six products a picture: a seventh is refused, and says how to make room
-    await expect(row(page, 'planter')).toContainText('עד 6 מוצרים בהדמיה אחת.');
-    await row(page, 'planter').locator('label:has(input[value=replace])').click();
-    await expect(page.getByRole('alert')).toContainText('עד 6 מוצרים בהדמיה אחת');
-    await expect(marked(page, 'planter')).toHaveValue('keep');
-    // the style is the room's own here, chosen from pictures (the tour's six)
-    await expect(page.locator('input[name=dr-style][value=warm-modern]')).toBeChecked();
-    await expect(page.locator('input[name=dr-style]:disabled')).toHaveCount(5);
-    await expect(page.locator('.dr-style-pic').first()).toHaveCSS('background-image', /tour\/choose\/strips\.webp/);
-    await axe(page);
-    await noSideways(page);
-    // one width, and there is no "לא יודעים": without it the page says what to do
-    await page.locator('[data-next]').click();
-    await expect(page.getByRole('alert').filter({ hasText: 'מודדים דלת (80) או אריח' })).toBeVisible();
-    await page.locator('[data-cm="220"]').click();
-    touches++;
-    await expect(page.getByLabel('מה רוחב הספה?')).toHaveValue('220');
-    await page.locator('[data-next]').click();
-    touches++;
-
-    // ---- the plan: the room is known, so no question about the wall's line ----
-    await step(page, 'plan');
-    const planned = Date.now() - started;
-    await expect(page.locator('[data-meter=before]')).toContainText('ההדמיה תשתמש באחת מ-2 ההדמיות שלכם.');
-    await expect(page.locator('.dr-out-tag')).toHaveText(['יורד']);
-    await expect(page.locator('.dr-out')).toHaveCount(5);
-    const lines = page.locator('.dr-list ol > li');
-    await expect(lines).toHaveCount(6);
-    await expect(page.locator('[data-pin]')).toHaveCount(6);
-    // each product's own studio picture is on the photo, not a number (the designer's fix 2)
-    await expect(page.locator('[data-pin="vase"] .dr-pin-pic')).toHaveCSS('background-image', /studio/);
-    await expect(page.locator('.dr-list')).toContainText('יורדים מהחדר: ערימת עיתונים.');
-    // the designer's fix 5: three prints are seen and three are paid for, and the sum is the list's own. MOCK49: the shop
-    // sells these three as one SKU, "סט של שלושה הדפסים", so the line is that set (₪129), not three singles (3 × ₪69)
-    const art = page.locator('[data-item="add:art"]');
-    await expect(page.locator('.dr-shape')).toHaveCount(8);
-    await expect(art.locator('.dr-size')).toContainText('סט של שלושה הדפסים');
-    await expect(art.locator('[data-qty]')).toHaveCount(0);
-    expect(ils(await art.locator('.dr-price').textContent())).toBe(129);
-    await expect(art).toContainText('בלי מסגרת');
-    expect(await listed(page)).toBe(await total(page));
-    await axe(page);
-    await noSideways(page);
-
-    // ---- the tour's own wheel: the products that fit the place; the frame and the sum follow at once ----
-    const before = { name: await page.locator('[data-item=cushions] h3').textContent(), sum: await total(page) };
-    await page.locator('[data-pin="cushions"]').click();
-    const wheel = page.getByRole('dialog');
-    await expect(wheel).toBeVisible();
-    await expect(wheel.locator('.arc.ring .arc-card')).toHaveCount(2);
-    await expect(wheel.getByRole('radio', { checked: true })).toHaveAccessibleName(new RegExp(before.name!));
-    const frame = page.locator('.dr-closeup .dr-shape .face');
-    const was = { points: await frame.getAttribute('points'), price: await page.locator('.dr-wheel-info .price').textContent() };
-    await page.locator('.dr-wheel').getByRole('button', { name: 'הגרסה הבאה' }).click();
-    // the ring rests on the other set: its frame is on the photo, and its price beside it, before anything is chosen
-    await expect(frame).not.toHaveAttribute('points', was.points!);
-    await expect(page.locator('.dr-wheel-info .price')).not.toHaveText(was.price!);
-    await axe(page, '.dr-wheel');
-    await wheel.getByRole('button', { name: 'בחירה', exact: true }).click();
-    await expect(page.locator('.dr-wheel')).toHaveCount(0);
-    await expect(page.locator('[data-item=cushions] h3')).not.toHaveText(before.name!);
-    expect(await total(page)).not.toBe(before.sum);
-    expect(await listed(page)).toBe(await total(page));
-    // a product can leave the plan, and come back
-    await page.locator('[data-drop="add:basket"]').click();
-    await expect(lines).toHaveCount(5);
-    await expect(page.locator('[data-pin="add:basket"]')).toHaveCount(0);
-    expect(await listed(page)).toBe(await total(page));
-    await page.locator('[data-undrop="add:basket"]').click();
-    await expect(lines).toHaveCount(6);
-    const sum = await total(page);
-
-    // ---- "יוצאים לדרך": before and after, the list, the cart and the meter again ----
-    await page.locator('[data-go]').click();
-    await step(page, 'result');
-    await expect(page.getByRole('heading', { level: 1, name: 'לפני ואחרי' })).toBeVisible();
-    await expect(page.locator('.dr-compare .dr-tag')).toHaveText('דוגמה');
-    // it moves once from "לפני" to "אחרי" and rests on the whole of it, with nothing over the picture
-    await expect(page.locator('.dr-compare')).toHaveAttribute('style', /--cut: ?100%/, { timeout: 6000 });
-    await expect(page.locator('.dr-compare .dr-dot').first()).toHaveCSS('opacity', '0');
-    await expect(page.getByText('הדמיה לדוגמה, מורכבת מהרינדור שלנו ולא ממודל.')).toBeVisible();
-    // the two pictures are not the same picture: the wall over the sofa got its prints
-    const differs = await page.evaluate(
-      (box) => {
-        const grid = (sel: string) => {
-          const c = document.querySelector<HTMLCanvasElement>(sel)!;
-          const g = c.getContext('2d')!;
-          const out: number[] = [];
-          for (let i = 0; i < 12; i++)
-            for (let j = 0; j < 8; j++) {
-              const x = Math.round(c.width * (box.left + ((box.right - box.left) * (i + 0.5)) / 12));
-              const y = Math.round(c.height * (box.top + ((box.bottom - box.top) * (j + 0.5)) / 8));
-              out.push(...g.getImageData(x, y, 1, 1).data.slice(0, 3));
-            }
-          return out;
-        };
-        const [a, b] = [grid('.dr-before canvas'), grid('.dr-after canvas')];
-        return a.reduce((n, v, k) => n + Math.abs(v - b[k]!), 0) / a.length;
-      },
-      { left: PRINTS.left / 100, right: PRINTS.right / 100, top: PRINTS.top / 100, bottom: PRINTS.bottom / 100 },
-    );
-    expect(differs).toBeGreaterThan(15);
-    await page.getByRole('button', { name: 'איפה המוצרים בתמונה?' }).click();
-    await expect(page.locator('.dr-compare .dr-dot').first()).toHaveCSS('opacity', '1');
-    await expect(page.locator('.dr-list ol > li')).toHaveCount(6);
-    expect(await total(page)).toBe(sum);
-    await expect(page.locator('[data-meter=after]')).toContainText('נשארו לכם 2 הדמיות. כל הזמנה מוסיפה 3.');
-    await expect(page.locator('[data-meter=after]')).toContainText('בדוגמה לא ירדה הדמיה.');
-    await axe(page);
-    await noSideways(page);
-    test.info().annotations.push({ type: 'the example', description: `${touches} touches and one width to the plan, ${planned} ms in this run` });
-
-    // nothing was sent anywhere; then the cart gets exactly the units that are seen
-    expect(sent).toEqual([]);
-    await page.locator('[data-add-all]').click();
-    await expect(page.locator('.cart-drawer[data-open]')).toBeVisible();
-    // six products: a line each at least (MOCK49: the three prints are one line, their set)
-    const units = await page.locator('.cart-drawer .cd-line').count();
-    expect(units).toBeGreaterThanOrEqual(6);
-    for (const s of sent) expect(Number(s.split(' ')[2]), s).toBeLessThan(2000);
+  test('a touch of a thing keeps it, and another changes it; the sum follows; a small thing is down by itself and comes back', async ({ page }) => {
+    await toChoose(page);
+    // ready by itself: what we sell is marked, the pile of magazines is down, the sofa and the rug are not ours to touch
+    await expect(flip(page, 'cushions')).toBeChecked();
+    await expect(flip(page, 'magazine-holder')).toBeChecked();
+    await expect(page.locator('.dr-gone')).toHaveCount(1);
+    for (const id of ['sofa', 'coffee-table', 'rug', 'floor-lamp']) await expect(flip(page, id)).toHaveCount(0);
+    const all = await sum(page);
+    // the point: kept, its product goes back into it, and the sum falls by its price
+    await flip(page, 'cushions').tap();
+    await expect(flip(page, 'cushions')).not.toBeChecked();
+    await expect(pin(page, 'cushions')).toHaveCount(0);
+    const less = await sum(page);
+    expect(less).toBeLessThan(all);
+    await expect.poll(async () => ils(await page.locator('.dr-sum strong').textContent()) * 100).toBe(less);
+    // the thing itself, anywhere on it: changed again
+    await page.waitForTimeout(250);
+    const c = await at(page, 0.24, 0.62);
+    await page.touchscreen.tap(c.x, c.y);
+    await expect(flip(page, 'cushions')).toBeChecked();
+    expect(await sum(page)).toBe(all);
+    // an added one too, and its place stays marked
+    await flip(page, 'add:art').tap();
+    await expect(pin(page, 'add:art')).toHaveCount(0);
+    await flip(page, 'add:art').tap();
+    await expect(pin(page, 'add:art')).toBeVisible();
+    await flip(page, 'magazine-holder').tap();
+    await expect(page.locator('.dr-gone')).toHaveCount(0);
+    await expect(flip(page, 'magazine-holder')).not.toBeChecked();
   });
 
-  test('your own photo: it stays on the phone; things are pointed at; the questionnaire; the wall is a yes or no; the plan, the wheel and another style', async ({
-    page,
-  }) => {
+  test('a swipe is another style, like a filter; the pictures under the photo and the arrows do the same', async ({ page }) => {
+    await toChoose(page);
+    const on = page.locator('input[name=dr-style]:checked');
+    const pics = () => page.locator('button.dr-pin').evaluateAll((l) => l.map((e) => e.getAttribute('aria-label')).sort());
+    await expect(on).toHaveValue('warm-modern');
+    const first = await pics();
+    const from = await at(page, 0.35, 0.3);
+    await dragTo(page, from, { x: from.x + 130, y: from.y + 6 });
+    await expect(on).toHaveValue('nordic');
+    await expect(page.locator('.dr-style-name')).toHaveText('נורדי');
+    await expect.poll(pics).not.toEqual(first);
+    // its name passes, and is gone
+    await expect(page.locator('.dr-style-name')).toHaveCSS('opacity', '0', { timeout: 4000 });
+    // a swipe the other way comes back to the very same products
+    await dragTo(page, { x: from.x + 130, y: from.y }, from);
+    await expect(on).toHaveValue('warm-modern');
+    await expect.poll(pics).toEqual(first);
+    // a short pull is not a swipe, and touches nothing
+    await dragTo(page, from, { x: from.x + 24, y: from.y }, 12);
+    await expect(on).toHaveValue('warm-modern');
+    await expect(page.locator('[data-kind]')).toHaveCount(0);
+    // the ways without a swipe
+    await page.locator('[data-style-next]').tap();
+    await expect(on).toHaveValue('nordic');
+    await page.locator('label:has(input[name=dr-style][value=boho])').tap();
+    await expect(on).toHaveValue('boho');
+    await expect(page.locator('input[name=dr-style]')).toHaveCount(6);
+    // a thing the visitor kept stays kept in every style
+    await page.locator('[data-style-prev]').tap();
+    await page.locator('label:has(input[name=dr-style][value=nordic])').tap();
+    await flip(page, 'pendant').tap();
+    await page.locator('label:has(input[name=dr-style][value=warm-modern])').tap();
+    await expect(flip(page, 'pendant')).not.toBeChecked();
+  });
+
+  test('a thing the diagnosis missed: a touch of it asks in pictures what it is, and it is changed at once', async ({ page }) => {
+    await toChoose(page);
+    // the example misses the bowl on the table, as the pilot's readers missed small things
+    await expect(flip(page, 'bowl')).toHaveCount(0);
+    const before = await sum(page);
+    const p = await at(page, 0.455, 0.835);
+    await page.touchscreen.tap(p.x, p.y);
+    const kinds = page.locator('.dr-what [data-kind]');
+    await expect(kinds.first()).toBeVisible();
+    const n = await kinds.count();
+    expect(n).toBeGreaterThanOrEqual(4);
+    expect(n).toBeLessThanOrEqual(6);
+    await screen(page, 'what is it');
+    // the likeliest first: the nearest thing that is not marked
+    await expect(kinds.first()).toHaveAttribute('data-kind', 'bowl');
+    await kinds.first().tap();
+    await expect(pin(page, 'bowl')).toBeVisible();
+    expect(await sum(page)).toBeGreaterThan(before);
+    await expect(page.locator('button.dr-pin')).toHaveCount(6);
+  });
+
+  test('a touch of a product opens the tour’s wheel; the list is behind the sum, and what is seen is what goes to the cart', async ({ page }) => {
+    const sent = sends(page);
+    await toChoose(page);
+    const was = await sum(page);
+    const name = await pin(page, 'cushions').getAttribute('aria-label');
+    await pin(page, 'cushions').tap();
+    const wheel = page.locator('.dr-wheel');
+    await expect(wheel.locator('.arc.ring .arc-card')).toHaveCount(2);
+    await page.waitForTimeout(400);
+    await screen(page, 'the wheel', { axe: '.dr-wheel' });
+    await wheel.getByRole('button', { name: 'הגרסה הבאה' }).tap();
+    await wheel.getByRole('button', { name: 'בחירה', exact: true }).tap();
+    await expect(wheel).toHaveCount(0);
+    await expect(pin(page, 'cushions')).not.toHaveAttribute('aria-label', name!);
+    expect(await sum(page)).not.toBe(was);
+    // the list: pulled up from the sum. Three prints are one line, the shop's own set (MOCK49)
+    const s = await middle(page, '.dr-sum');
+    await dragTo(page, s, { x: s.x, y: s.y - 70 });
+    const list = page.getByRole('dialog');
+    await expect(list).toBeVisible();
+    await expect(list.locator('ol > li')).toHaveCount(5);
+    const prices = await list.locator('.dr-price').allTextContents();
+    expect(prices.reduce((n, p) => n + ils(p), 0) * 100).toBe(await sum(page));
+    await expect(list.locator('[data-item="add:art"]')).toContainText('סט של שלושה הדפסים');
+    await page.waitForTimeout(400);
+    await axe(page, '.dr-sheet');
+    await page.keyboard.press('Escape');
+    await expect(list).toHaveCount(0);
+    await expect(page.locator('.dr-sum')).toBeFocused();
+    // to the end, and into the cart
+    await page.locator('[data-go]').tap();
+    await expect(page.locator('.dr-wow[data-at=done]')).toBeVisible({ timeout: 12_000 });
+    expect(sent).toEqual([]);
+    const total = await sum(page);
+    await page.locator('[data-add-all]').tap();
+    await expect(page.locator('.cart-drawer[data-open]')).toBeVisible();
+    expect(await page.locator('.cart-drawer .cd-line').count()).toBeGreaterThanOrEqual(5);
+    await expect(page.locator('.cart-drawer')).toContainText(new Intl.NumberFormat('en-US').format(total / 100));
+    for (const x of sent) expect(Number(x.split(' ')[2]), x).toBeLessThan(2000);
+  });
+
+  test('"וואו" is the visitor’s to drag, and is shared only when they ask', async ({ page }) => {
+    await page.addInitScript(() => {
+      const w = window as unknown as { shared: { name: string; type: string; size: number }[] };
+      w.shared = [];
+      Object.assign(navigator, {
+        canShare: () => true,
+        share: (d: ShareData) => (w.shared.push(...(d.files ?? []).map((f) => ({ name: f.name, type: f.type, size: f.size }))), Promise.resolve()),
+      });
+    });
+    await toChoose(page);
+    await page.locator('[data-go]').tap();
+    const wow = page.locator('.dr-wow');
+    await expect(page.locator('.dr-wow[data-at=done]')).toBeVisible({ timeout: 12_000 });
+    // the two pictures are not the same: the wall over the sofa got its prints
+    const differs = await page.evaluate(() => {
+      const grid = (sel: string) => {
+        const c = document.querySelector<HTMLCanvasElement>(sel)!;
+        const g = c.getContext('2d')!;
+        return Array.from({ length: 60 }, (_, i) =>
+          [...g.getImageData(c.width * (0.2 + 0.03 * (i % 10)), c.height * (0.33 + 0.03 * Math.floor(i / 10)), 1, 1).data].slice(0, 3),
+        ).flat();
+      };
+      const [a, b] = [grid('.dr-pic canvas'), grid('.dr-after canvas')];
+      return a.reduce((n, v, k) => n + Math.abs(v - b[k]!), 0) / a.length;
+    });
+    expect(differs).toBeGreaterThan(12);
+    await dragTo(page, await at(page, 0.95, 0.5), await at(page, 0.4, 0.5));
+    await expect(wow).toHaveAttribute('style', /--cut: ?(3[89]|4[01])/);
+    await page.locator('[data-share]').tap();
+    await expect.poll(() => page.evaluate(() => (window as unknown as { shared: { type: string; size: number }[] }).shared)).toHaveLength(1);
+    const [f] = await page.evaluate(() => (window as unknown as { shared: { type: string; size: number }[] }).shared);
+    expect(f!.type).toBe('image/jpeg');
+    expect(f!.size).toBeGreaterThan(40_000);
+  });
+
+  test('your own photo: measured by hand, products at their true size on it, and it ends there, saying what is not there yet', async ({ page }) => {
     const sent = sends(page);
     await open(page);
     await page.setInputFiles('[data-file=camera]', file(await ourRoom()));
-    await expect(page.locator('[data-stage] canvas')).toBeVisible();
-    await expect(page.getByRole('heading', { level: 1, name: 'רואים רצפה וקיר?' })).toBeVisible();
-    await expect(page.locator('input[name=dr-room][value=living]')).toBeChecked();
-    await axe(page);
-    await page.locator('.dr-bar').getByRole('button', { name: 'המשך' }).click();
-
-    // ---- no model reads the photo yet, and the page says so; the visitor points ----
-    await step(page, 'mark');
-    await expect(page.getByText('הזיהוי האוטומטי עוד לא פעיל.')).toBeVisible();
-    await point(page, 0.48, 0.7, 'cushions');
-    await point(page, 0.6, 0.78, 'sofa');
-    await point(page, 0.93, 0.86, 'small');
-    await expect(page.locator('.dr-pin[data-pin]')).toHaveCount(3);
-    // the way without a touch of the photo, and a mark taken back
-    await page.locator('.dr-tap').focus();
-    await page.keyboard.press('Enter');
-    const byHand = page.locator('.dr-byhand');
-    await expect(byHand).toBeVisible();
-    await byHand.getByLabel('מה זה?').selectOption('vase');
-    await byHand.getByLabel('איפה בתמונה?').selectOption('ml');
-    await byHand.getByRole('button', { name: 'הוספה' }).click();
-    await expect(page.locator('.dr-marked li')).toHaveCount(4);
-    await page.getByRole('button', { name: 'הסרת הסימון: אגרטל' }).click();
-    await expect(page.locator('.dr-marked li')).toHaveCount(3);
-    await axe(page);
-    await noSideways(page);
-    await page.locator('.dr-bar').getByRole('button', { name: 'המשך' }).click();
-
-    // ---- the questionnaire ----
-    await step(page, 'ask');
-    // what can take a thing's place depends on the style: with none chosen the page asks for it first
-    await expect(page.locator('[data-needs-style]')).toBeVisible();
-    await expect(page.locator('.dr-rows li')).toHaveCount(0);
-    // the width: metres where cm are asked; the style: asked for, never assumed
-    await page.getByLabel('מה רוחב הספה?').fill('2.2');
-    await page.getByRole('button', { name: 'התכוונתם ל-220 ס״מ?' }).click();
-    await expect(page.getByLabel('מה רוחב הספה?')).toHaveValue('220');
-    await setPoint(page, 'הקצה השמאלי', SOFA.left);
-    await setPoint(page, 'הקצה הימני', SOFA.right);
-    await page.locator('[data-next]').click();
-    await expect(page.getByRole('alert').filter({ hasText: 'בוחרים סגנון' })).toBeVisible();
-    await page.locator('label:has(input[name=dr-style][value=warm-modern])').click();
-    await expect(page.locator('[data-needs-style]')).toHaveCount(0);
-    await expect(page.locator('.dr-rows li')).toHaveCount(2);
-    await expect(marked(page, 'm1')).toHaveValue('replace');
-    await expect(marked(page, 'm3')).toHaveValue('remove');
-    await expect(page.locator('.dr-stay')).toContainText('ספה');
-    await expect(page.locator('.dr-stay')).toContainText('רהיטים יצטרפו כשיהיו בחנות.');
-    await expect(page.locator('.dr-adds label')).not.toHaveCount(0);
-    await page.locator('label:has(input[name=dr-budget][value=b1500])').click();
-    await page.locator('label:has(input[name=dr-budget][value=none])').click();
-    await axe(page);
-    await noSideways(page);
-    await page.locator('[data-next]').click();
-
-    // ---- the wall's line: a question, two answers; the handles come only with "להזיז" (the designer's fix 1) ----
-    await step(page, 'wall');
-    await expect(page.getByRole('heading', { level: 1, name: 'הקו יושב בתחתית הקיר?' })).toBeVisible();
-    await expect(page.getByText('כאן נגמר הקיר ומתחילה הרצפה.')).toBeVisible();
-    await expect(page.locator('.dr-handle')).toHaveCount(0);
-    await expect(page.locator('input[name=dr-from]')).toHaveCount(0);
-    await axe(page);
-    // the page's back and the browser's: one step each, and the answers stay
-    await page.getByRole('button', { name: 'חזרה' }).click();
-    await step(page, 'ask');
-    await expect(page.getByLabel('מה רוחב הספה?')).toHaveValue('220');
-    await expect(marked(page, 'm3')).toHaveValue('remove');
-    await page.goForward();
-    await step(page, 'wall');
-    await page.getByRole('button', { name: 'להזיז את הקו' }).click();
-    await expect(page.locator('.dr-handle')).toHaveCount(2);
-    await setPoint(page, 'הקצה השמאלי', WALL.left);
-    await setPoint(page, 'הקצה הימני', WALL.right);
-    await page.getByRole('button', { name: 'הקו במקום, לתוכנית' }).click();
-
-    // ---- the plan ----
-    await step(page, 'plan');
-    await expect(page.getByText('ההדמיה בתמונה שלכם עוד לא פעילה,')).toBeVisible();
-    await expect(page.locator('[data-go]')).toBeDisabled();
-    await expect(page.locator('[data-meter=before]')).toContainText('ההדמיה תשתמש באחת מ-2 ההדמיות שלכם.');
-    const lines = page.locator('.dr-list ol > li');
-    await expect(lines).not.toHaveCount(0);
-    expect(await lines.count()).toBeLessThanOrEqual(6);
-    expect(await listed(page)).toBe(await total(page));
-    // rule 3 on a real frame: the three prints the page draws over the sofa fall on the three that hang there
-    const art = page.locator('[data-item="add:art"]');
-    // MOCK49: the three are the shop's set of three, one line (the three frames on the photo are checked below)
-    await expect(art.locator('.dr-size')).toContainText('סט של שלושה הדפסים');
-    expect(ils(await art.locator('.dr-price').textContent())).toBe(129);
-    const size = await page.locator('[data-stage] canvas').evaluate((c: HTMLCanvasElement) => ({ w: c.width, h: c.height }));
-    const stage = await page.locator('[data-stage] svg').getAttribute('viewBox');
-    const [, , vw, vh] = stage!.split(' ').map(Number) as [number, number, number, number];
-    expect(vw / vh).toBeCloseTo(size.w / size.h, 1);
-    const faces = await Promise.all((await page.locator('.dr-shape .face').all()).map(polygon));
-    const prints = faces.filter((f) => {
-      const [w, h] = [Math.abs(f[1]!.x - f[0]!.x), Math.abs(f[2]!.y - f[1]!.y)];
-      return h / w > 1.25 && h / w < 1.6;
-    });
-    expect(prints.length).toBeGreaterThanOrEqual(3);
-    const xs = prints.flatMap((f) => f.map((q) => (q.x / vw) * 100));
-    const ys = prints.flatMap((f) => f.map((q) => (q.y / vh) * 100));
-    expect(Math.abs(Math.min(...xs) - PRINTS.left)).toBeLessThan(4);
-    expect(Math.abs(Math.max(...xs) - PRINTS.right)).toBeLessThan(4);
-    expect(Math.abs(Math.min(...ys) - PRINTS.top)).toBeLessThan(5);
-    expect(Math.abs(Math.max(...ys) - PRINTS.bottom)).toBeLessThan(5);
-    await axe(page);
-    await noSideways(page);
-    // the wheel from the list's own "החלפה", and what it chose is in the list
-    const swap = page.locator('[data-swap]').first();
-    const key = (await swap.getAttribute('data-swap'))!;
-    const name = await page.locator(`[data-item="${key}"] h3`).textContent();
-    await swap.click();
-    await expect(page.getByRole('dialog')).toBeVisible();
-    await page.keyboard.press('ArrowLeft');
-    await page.locator('.dr-wheel').getByRole('button', { name: 'בחירה', exact: true }).click();
-    await expect(page.locator(`[data-item="${key}"] h3`)).not.toHaveText(name!);
-    expect(await listed(page)).toBe(await total(page));
-    // another style is another set
-    const names = await lines.locator('h3').allTextContents();
-    await page.locator('label:has(input[name=dr-style-plan][value=nordic])').click();
-    await expect(page.locator('.dr-list h2')).toContainText('נורדי');
-    expect(await listed(page)).toBe(await total(page));
-    await expect.poll(() => lines.locator('h3').allTextContents()).not.toEqual(names);
-
-    // nothing left the phone: not the photo, not a word of it
+    // a good photo goes straight on: nothing to confirm
+    await step(page, 'size');
+    await screen(page, 'your photo: size');
+    // nobody knows where this sofa's ends are: a touch of a width waits for the two points
+    await page.locator('[data-cm="220"]').tap();
+    await page.waitForTimeout(500);
+    await step(page, 'size');
+    await expect(page.locator('[data-next]')).toBeVisible();
+    await setEnds(page, SOFA.left, SOFA.right);
+    await screen(page, 'your photo: size, placed');
+    await page.locator('[data-next]').tap();
+    // the wall's line is not asked about: nothing disagrees
+    await step(page, 'choose');
+    await expect(page.locator('button.dr-pin').first()).toBeVisible();
+    await page.waitForTimeout(1300);
+    await screen(page, 'your photo: choose');
+    await expect(page.locator('[data-off]')).toContainText('בקרוב: ההדמיה');
+    await expect(page.locator('[data-go]')).toHaveCount(0);
+    // rule 3 on a real frame: the three prints drawn over the sofa fall on the three that hang there
+    const vb = (await page.locator('.dr-room .dr-stage > svg').getAttribute('viewBox'))!.split(' ').map(Number) as [number, number, number, number];
+    const pts = (await page.locator('[data-place="add:art"] .face').evaluateAll((l) => l.map((e) => e.getAttribute('points')!))).flatMap((s) =>
+      s.split(' ').map((q) => {
+        const [x, y] = q.split(',').map(Number);
+        return { x: (x! / 2048) * 100, y: (y! / vb[3]) * 100 };
+      }),
+    );
+    expect(pts).toHaveLength(12);
+    // the wall's line is the page's own guess now (95 cm behind the sofa's front), so a little looser than when it was marked
+    expect(Math.abs(Math.min(...pts.map((p) => p.x)) - PRINTS.left)).toBeLessThan(5);
+    expect(Math.abs(Math.max(...pts.map((p) => p.x)) - PRINTS.right)).toBeLessThan(5);
+    expect(Math.abs(Math.min(...pts.map((p) => p.y)) - PRINTS.top)).toBeLessThan(6);
+    expect(Math.abs(Math.max(...pts.map((p) => p.y)) - PRINTS.bottom)).toBeLessThan(6);
+    // a wide photo on a tall phone: the page stands nearer, and the photo is half the screen's width high at least
+    const b = (await page.locator('.dr-room [data-stage]').boundingBox())!;
+    expect(b.height).toBeGreaterThan(b.width * 0.7);
+    // the visitor's own things: a touch of an empty place, "a wall light", and it is there
+    const n = await page.locator('button.dr-pin').count();
+    const p = await at(page, 0.1, 0.2);
+    await page.touchscreen.tap(p.x, p.y);
+    await expect(page.locator('.dr-what [data-kind]').first()).toBeVisible();
+    await page.locator('.dr-what [data-kind=wall-light]').tap();
+    await expect(page.locator('[data-flip^=m]')).toBeChecked();
+    expect(await page.locator('button.dr-pin').count()).toBeGreaterThanOrEqual(n);
+    // the cart from here; nothing left the phone but what was bought, and the photo is still there after it
     expect(sent).toEqual([]);
-    await page.locator('[data-add-all]').click();
+    await page.locator('[data-add-all]').tap();
     await expect(page.locator('.cart-drawer[data-open]')).toBeVisible();
-    for (const s of sent) expect(Number(s.split(' ')[2]), s).toBeLessThan(2000);
-    // the bag of this page opens the drawer: the photo is still there after it
+    for (const x of sent) expect(Number(x.split(' ')[2]), x).toBeLessThan(2000);
     await page.keyboard.press('Escape');
-    await expect(page.locator('[data-stage] canvas')).toBeVisible();
+    await expect(page.locator('.dr-room canvas').first()).toBeVisible();
+    // deleted when asked
+    await page.locator('.dr-sum').tap();
+    await page.locator('[data-forget]').tap();
+    await step(page, 'photo');
   });
 
-  test('a photo that cannot work is stopped with one thing to do, before anything else', async ({ page }) => {
+  test('a photo that cannot work is stopped with one thing to do; files it cannot use each get their own words', async ({ page }) => {
     await open(page);
     const room = await ourRoom();
-    // too dark: no way on with it
+    const alert = page.getByRole('alert');
     await page.setInputFiles('[data-file=gallery]', file(await sharp(room).linear(0.12, 0).jpeg().toBuffer()));
-    await expect(page.getByRole('heading', { level: 1, name: 'התמונה חשוכה מדי' })).toBeVisible();
-    await expect(page.getByRole('alert')).toContainText('מדליקים אור או פותחים תריס');
-    await expect(page.locator('.dr-bar').getByRole('button', { name: 'המשך' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('חשוך מדי');
+    await expect(alert).toHaveText('מדליקים אור ומצלמים שוב');
     await expect(page.locator('[data-anyway]')).toHaveCount(0);
-    // out of focus: said, and the visitor may know better
+    await screen(page, 'too dark');
     await page.setInputFiles('[data-file=gallery]', file(await sharp(room).blur(14).jpeg().toBuffer()));
-    await expect(page.getByRole('heading', { level: 1, name: 'התמונה לא חדה' })).toBeVisible();
-    await axe(page);
-    await page.locator('[data-anyway]').click();
-    await expect(page.getByRole('heading', { level: 1, name: 'רואים רצפה וקיר?' })).toBeVisible();
-    // a good one is not stopped
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('התמונה מטושטשת');
+    await screen(page, 'out of focus');
+    // the visitor may know better
+    await page.locator('[data-anyway]').tap();
+    await step(page, 'size');
+    await page.locator('[data-back]').tap();
+    await step(page, 'photo');
+    const bad: [Buffer, string, RegExp][] = [
+      [Buffer.concat([Buffer.from('\0\0\0\x18ftypheic\0\0\0\0mif1heic', 'latin1'), Buffer.alloc(3000)]), 'IMG_1.HEIC', /HEIC/],
+      [Buffer.from(`%PDF-1.4${'x'.repeat(2000)}`), 'plan.pdf', /לא תמונה/],
+      [room.subarray(0, 400), 'cut.jpg', /לא נפתחה/],
+      [await sharp(FRAME).resize(480).jpeg().toBuffer(), 'small.jpg', /קטנה מדי/],
+      [Buffer.concat([room, Buffer.alloc(31 * 1024 * 1024)]), 'big.jpg', /גדולה מ-30MB/],
+    ];
+    for (const [buffer, name, says] of bad) {
+      await page.setInputFiles('[data-file=gallery]', file(buffer, name));
+      await expect(alert).toContainText(says);
+      await step(page, 'photo');
+    }
     await page.setInputFiles('[data-file=gallery]', file(room));
-    await expect(page.getByRole('heading', { level: 1, name: 'רואים רצפה וקיר?' })).toBeVisible();
+    await step(page, 'size');
   });
 
-  test('a width that does not agree with the room gets one question, with the number', async ({ page }) => {
-    await toExample(page);
+  test('a width that does not agree with the room: the wall’s line and one number, and the visitor decides', async ({ page }) => {
+    await open(page);
+    await page.locator('[data-to=example]').tap();
+    await step(page, 'size');
     // a sofa of 220 typed as 320: the wall the photo shows would be higher than any ceiling
-    await page.getByLabel('מה רוחב הספה?').fill('320');
-    await page.locator('[data-next]').click();
-    const doubt = page.locator('[data-doubt]');
-    await expect(doubt).toContainText(/לפי המידה יצא שהתקרה גבוהה מ-\d(\.\d)? מ׳\. זה נכון\?/);
-    await step(page, 'ask');
-    await axe(page);
-    // "לא": the number is corrected, and the question is gone
-    await doubt.getByRole('button', { name: 'לא, לתקן את המידה' }).click();
-    await expect(page.getByLabel('מה רוחב הספה?')).toBeFocused();
-    await page.getByLabel('מה רוחב הספה?').fill('220');
-    await expect(doubt).toHaveCount(0);
+    const field = page.locator('.dr-width input');
+    await field.fill('320');
+    await page.locator('[data-next]').tap();
+    await step(page, 'wall');
+    await expect(page.locator('[data-doubt]')).toHaveText(/^תקרה מעל \d(\.\d)? מ׳\?$/);
+    await screen(page, 'the wall');
+    // back to the number, which is still there; the right one goes straight on
+    await page.locator('[data-fix-width]').tap();
+    await step(page, 'size');
+    await expect(field).toHaveValue('320');
     // "כן": the visitor knows their room, and the page goes on with their number
-    await page.getByLabel('מה רוחב הספה?').fill('320');
-    await page.locator('[data-doubt]').getByRole('button', { name: 'כן, זה נכון' }).click();
-    await page.locator('[data-next]').click();
-    await step(page, 'plan');
+    await page.locator('[data-next]').tap();
+    await step(page, 'wall');
+    await page.locator('[data-wall-yes]').tap();
+    await step(page, 'choose');
+    // metres written where cm are asked are read as metres
+    await page.locator('[data-back]').tap();
+    await step(page, 'wall');
+    await page.locator('[data-back]').tap();
+    await step(page, 'size');
+    await expect(page.locator('h1')).toBeFocused();
+    await field.fill('2.2');
+    await page.keyboard.press('Enter');
+    await step(page, 'choose');
   });
 
-  test('a portrait photo stored on its side stands up, smaller, and the page fits a 320 px phone', async ({ page }) => {
+  test('a portrait photo stored on its side stands up, smaller, and fits a 320 px phone and one on its side', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     // red at the top as the phone shows it; the file itself lies on its side (orientation 6)
     const up = await sharp({ create: { width: 3024, height: 4032, channels: 3, background: '#cdc3b4' } })
@@ -512,8 +519,8 @@ test.describe('on a phone', () => {
     expect((await sharp(side).metadata()).orientation).toBe(6);
     await open(page);
     await page.setInputFiles('[data-file=gallery]', file(side));
-    const pic = page.locator('[data-stage] canvas');
-    await expect(pic).toBeVisible();
+    await step(page, 'size');
+    const pic = page.locator('.dr-room .dr-pic canvas');
     const seen = await pic.evaluate((c: HTMLCanvasElement) => ({
       w: c.width,
       h: c.height,
@@ -523,175 +530,173 @@ test.describe('on a phone', () => {
     expect(Math.max(seen.w, seen.h)).toBeLessThanOrEqual(2048);
     expect(seen.top[0]).toBeGreaterThan(150);
     expect(seen.top[1]).toBeLessThan(80);
-    await noSideways(page);
-    await page.locator('.dr-bar').getByRole('button', { name: 'המשך' }).click();
-    await step(page, 'mark');
-    await noSideways(page);
-    await page.locator('.dr-bar').getByRole('button', { name: 'המשך' }).click();
-    await step(page, 'ask');
-    await noSideways(page);
-  });
-
-  test('files it cannot use each get their own words, and a good one after them works', async ({ page }) => {
-    await open(page);
-    const alert = page.getByRole('alert');
-    const bad: [Buffer, string, RegExp][] = [
-      [Buffer.concat([Buffer.from('\0\0\0\x18ftypheic\0\0\0\0mif1heic', 'latin1'), Buffer.alloc(3000)]), 'IMG_1.HEIC', /HEIC/],
-      [Buffer.from(`%PDF-1.4${'x'.repeat(2000)}`), 'plan.pdf', /לא תמונה/],
-      [(await ourRoom()).subarray(0, 400), 'cut.jpg', /לא הצלחנו לפתוח/],
-      [await sharp(FRAME).resize(480).jpeg().toBuffer(), 'small.jpg', /קטנה מדי/],
-      [Buffer.concat([await ourRoom(), Buffer.alloc(31 * 1024 * 1024)]), 'big.jpg', /גדול מ-30MB/],
-    ];
-    for (const [buffer, name, words] of bad) {
-      await page.setInputFiles('[data-file=gallery]', file(buffer, name));
-      await expect(alert).toContainText(words);
-      await expect(page.locator('[data-stage]')).toHaveCount(0);
-    }
-    await page.setInputFiles('[data-file=gallery]', file(await ourRoom()));
-    await expect(page.locator('[data-stage] canvas')).toBeVisible();
-    await expect(alert).toHaveCount(0);
-    // and away again
-    await page.getByRole('button', { name: 'מחיקה' }).click();
-    await expect(page.locator('[data-stage]')).toHaveCount(0);
+    await screen(page, '320×568 size');
+    await page.setViewportSize({ width: 844, height: 390 });
+    await screen(page, '844×390 size');
   });
 });
 
 test.describe('on a computer', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test('the example with the keyboard alone: the wheel opens, turns, cancels and chooses, and the focus comes back', async ({ page }) => {
-    await toExample(page);
-    await axe(page);
-    await noSideways(page);
-    // a wide screen shows the tour's tall doors for the styles
-    await expect(page.locator('.dr-style-pic').first()).toHaveCSS('background-image', /tour\/choose\/doors\.webp/);
-    await page.getByLabel('מה רוחב הספה?').fill('220');
-    await page.locator('[data-next]').focus();
+  test('the whole example with the keyboard alone', async ({ page }) => {
+    await open(page);
+    await screen(page, '1440×900 photo');
+    await page.locator('[data-to=example]').focus();
     await page.keyboard.press('Enter');
-    await step(page, 'plan');
-    await axe(page);
-    await noSideways(page);
-    const pin = page.locator('[data-pin="vase"]');
-    const name = await page.locator('[data-item=vase] h3').textContent();
-    await pin.focus();
+    await step(page, 'size');
+    await expect(page.locator('h1')).toBeFocused();
+    await screen(page, '1440×900 size');
+    // a point of the width by the arrows
+    const handle = page.locator('.dr-handle').first();
+    const x = (await handle.boundingBox())!.x;
+    await handle.focus();
+    await page.keyboard.press('Shift+ArrowLeft');
+    expect((await handle.boundingBox())!.x).toBeLessThan(x - 10);
+    await page.keyboard.press('Shift+ArrowRight');
+    await page.locator('.dr-width input').fill('220');
     await page.keyboard.press('Enter');
-    const wheel = page.getByRole('dialog');
-    await expect(wheel).toBeVisible();
+    await step(page, 'choose');
+    await expect(page.locator('button.dr-pin')).toHaveCount(6);
+    await screen(page, '1440×900 choose');
+    // six products are chosen: a seventh takes the place of one the page put in by itself, and nothing is refused
+    await expect(flip(page, 'planter')).not.toBeChecked();
+    await flip(page, 'planter').focus();
+    await page.keyboard.press('Space');
+    await expect(flip(page, 'planter')).toBeChecked();
+    await expect(flip(page, 'planter')).toBeFocused();
+    await expect(page.locator('button.dr-pin')).toHaveCount(6);
+    // the wheel: opens, turns, cancels, chooses, and the focus comes back
+    const vase = pin(page, 'vase');
+    const name = (await vase.getAttribute('aria-label'))!;
+    await vase.focus();
+    await page.keyboard.press('Enter');
+    const wheel = page.locator('.dr-wheel');
     await expect(wheel.getByRole('radio', { checked: true })).toBeFocused();
-    // Escape: nothing changes, and the focus is back on the product
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('Escape');
-    await expect(page.locator('.dr-wheel')).toHaveCount(0);
-    await expect(page.locator('[data-item=vase] h3')).toHaveText(name!);
-    await expect(pin).toBeFocused();
-    // again, and this time chosen: the list, the sum and the picture on the photo are the other vase's
+    await expect(wheel).toHaveCount(0);
+    await expect(vase).toHaveAttribute('aria-label', name);
+    await expect(vase).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(wheel).toBeVisible();
+    await expect(wheel.getByRole('radio', { checked: true })).toBeFocused();
     await page.keyboard.press('ArrowLeft');
-    await expect(wheel.getByRole('radio', { checked: true })).not.toHaveAccessibleName(new RegExp(name!));
     await page.keyboard.press('Enter');
-    await expect(page.locator('.dr-wheel')).toHaveCount(0);
-    await expect(page.locator('[data-item=vase] h3')).not.toHaveText(name!);
-    expect(await listed(page)).toBe(await total(page));
-    // the wheel's own "להוציא": the product leaves the plan
-    await page.locator('[data-swap=bowl]').click();
-    await page.locator('[data-wheel-drop]').click();
-    await expect(page.locator('[data-item=bowl]')).toHaveCount(0);
-    await expect(page.locator('[data-undrop=bowl]')).toBeVisible();
-    await page.locator('[data-go]').click();
-    await step(page, 'result');
+    await expect(wheel).toHaveCount(0);
+    await expect(vase).not.toHaveAttribute('aria-label', name);
+    await expect(vase).toBeFocused();
+    // a style by the arrows of the keyboard: they are radio buttons
+    await page.locator('input[name=dr-style]:checked').focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.locator('input[name=dr-style]:checked')).toHaveValue('nordic');
+    await expect(page.locator('.dr-style-name')).toHaveText('נורדי');
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('input[name=dr-style]:checked')).toHaveValue('warm-modern');
+    // a thing nobody marked, with no touch of the photo: the place is a point the arrows move
+    await page.locator('[data-add]').focus();
+    await page.keyboard.press('Enter');
+    const aim = page.locator('.dr-aim');
+    await expect(aim).toBeFocused();
+    const y = (await aim.boundingBox())!.y;
+    await page.keyboard.press('Shift+ArrowDown');
+    expect((await aim.boundingBox())!.y).toBeGreaterThan(y + 20);
+    await expect(aim).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.dr-what')).toHaveCount(0);
+    // the list, and a product out of it
+    const n = await page.locator('button.dr-pin').count();
+    await page.locator('.dr-sum').focus();
+    await page.keyboard.press('Enter');
+    const list = page.getByRole('dialog');
+    await expect(list.locator('h2')).toBeFocused();
+    await list.locator('[data-drop]').first().focus();
+    await page.keyboard.press('Enter');
+    await expect(list.locator('ol > li')).toHaveCount(n - 1);
+    await list
+      .getByRole('button', { name: /^פרטים/ })
+      .first()
+      .click();
+    // the product's own sheet, over the list; it takes the focus when it is there
+    await expect(page.getByRole('dialog')).toHaveCount(2);
+    await expect.poll(() => page.evaluate(() => !!document.activeElement?.closest('[role=dialog]:not(.dr-sheet)'))).toBe(true);
+    await page.keyboard.press('Escape');
+    // the product's sheet goes first, then the list
+    await expect(page.getByRole('dialog')).toHaveCount(1);
+    await page.waitForTimeout(300);
+    await list.locator('h2').focus();
+    await page.keyboard.press('Escape');
+    await expect(list).toHaveCount(0);
+    await page.locator('[data-go]').focus();
+    await page.keyboard.press('Enter');
+    await step(page, 'wow');
+    await expect(page.locator('.dr-wow[data-at=done]')).toBeVisible({ timeout: 12_000 });
+    await page.waitForTimeout(900);
+    await screen(page, '1440×900 wow');
     // the comparison from the keyboard
     const slider = page.getByRole('slider', { name: 'השוואה בין לפני לאחרי' });
-    await expect(page.locator('.dr-compare')).toHaveAttribute('style', /--cut: ?100%/, { timeout: 6000 });
     await slider.focus();
     await page.keyboard.press('Home');
     await expect(slider).toHaveAttribute('aria-valuetext', 'לפני');
     await page.keyboard.press('End');
     await expect(slider).toHaveAttribute('aria-valuetext', 'אחרי');
-    await axe(page);
-    await page
-      .locator('.dr-list')
-      .getByRole('button', { name: /^פרטים/ })
-      .first()
-      .click();
-    await expect(page.getByRole('dialog')).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(page.getByRole('dialog')).toHaveCount(0);
-    await page.getByRole('button', { name: 'לחדר שלכם' }).click();
-    await step(page, 'photo');
-    await expect(page.locator('[data-meter=first]')).toBeVisible();
+    // the browser's back is one step back, and what was chosen is still chosen
+    await page.goBack();
+    await step(page, 'choose');
+    await expect(page.locator('button.dr-pin')).toHaveCount(n - 1);
   });
 
   test('nothing moves for whoever asked for no motion: the result is the whole "אחרי" at once', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await toExample(page);
-    await page.locator('[data-cm="220"]').click();
-    await page.locator('[data-next]').click();
-    await step(page, 'plan');
+    await toChoose(page);
     await page.locator('[data-go]').click();
-    await step(page, 'result');
-    await expect(page.locator('.dr-compare')).toHaveAttribute('style', /--cut: ?100%/, { timeout: 500 });
+    await expect(page.locator('.dr-wow[data-at=done]')).toBeVisible({ timeout: 700 });
+    await expect(page.locator('.dr-wow')).toHaveAttribute('style', /--cut: ?100(\.0+)?%/);
+    expect(ils(await page.locator('.dr-sum strong').textContent()) * 100).toBe(await sum(page));
+    await expect(page.locator('.dr-scan')).toHaveCount(0);
   });
 
   test('the sizes drawn are the sizes in the photo: a lamp beside a sofa of 220 in a room of known measures, within 3%', async ({ page }) => {
     const t = truth();
-    await toAsk(page, await drawnRoom());
-    await page.getByLabel('מה רוחב הספה?').fill('220');
-    // the left end with the mouse, the right one by its numbers
-    await setPoint(page, 'הקצה הימני', pct(t.sofa.b, DRAWN));
-    const left = page.locator('.dr-measure-box [data-handle]').last();
-    const stage = (await page.locator('.dr-measure-box [data-stage]').boundingBox())!;
-    const to = { x: stage.x + (t.sofa.a.x / DRAWN.w) * stage.width, y: stage.y + (t.sofa.a.y / DRAWN.h) * stage.height };
-    const from = (await left.boundingBox())!;
-    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(to.x, to.y, { steps: 6 });
-    await page.mouse.up();
-    await page.locator('label:has(input[name=dr-style][value=warm-modern])').click();
-    await page.locator('[data-next]').click();
-    await step(page, 'wall');
-    await page.getByRole('button', { name: 'להזיז את הקו' }).click();
-    await setPoint(page, 'הקצה השמאלי', pct(t.line.a, DRAWN));
-    await setPoint(page, 'הקצה הימני', pct(t.line.b, DRAWN));
-    await page.getByRole('button', { name: 'הקו במקום, לתוכנית' }).click();
-    await step(page, 'plan');
-    // the lamp the page chose, at the place its own numbers say
-    const lamp = page.locator('[data-item="add:lamp"]');
-    await expect(lamp).toBeVisible();
-    const words = (await lamp.locator('.dr-size').textContent())!;
-    const [w, h] = [Number(/רוחב ([\d.]+)/.exec(words)![1]), Number(/גובה ([\d.]+)/.exec(words)![1])];
-    await page.locator('[data-pin="add:lamp"]').focus();
-    await page.keyboard.press('ArrowLeft');
+    await mine(page, await drawnRoom(), pct(t.sofa.a), pct(t.sofa.b));
+    await step(page, 'choose');
+    // the lamp the page chose stands on the floor beside the sofa: its foot, and what the true camera makes of its size there
+    const face = page.locator('[data-place="add:lamp"] .face');
+    await expect(face).toHaveCount(1);
+    const read = async (): Promise<Px[]> =>
+      (await face.getAttribute('points'))!.split(' ').map((q) => {
+        const [x, y] = q.split(',').map(Number);
+        return { x: x!, y: y! };
+      });
+    const drawn = await read();
+    const [along, , , w, h] = (await flip(page, 'add:lamp').getAttribute('data-places'))!.split(' ').map(Number) as [number, number, number, number, number];
+    const foot = onLevel(CAM, { x: (drawn[0]!.x + drawn[1]!.x) / 2, y: (drawn[0]!.y + drawn[1]!.y) / 2 })!;
+    const k = pxPerCm(CAM, foot);
+    expect(Math.abs(dist(drawn[0]!, drawn[1]!) / (w * k) - 1)).toBeLessThan(0.03);
+    // upright, seen a little from above: its height against the same camera's own drawing of it
+    const top = project(CAM, { ...foot, z: h })!;
+    const bottom = project(CAM, foot)!;
+    expect(Math.abs(dist(drawn[3]!, drawn[0]!) / dist(top, bottom) - 1)).toBeLessThan(0.03);
+    // 10 cm from the sofa, on one of its sides (the designer's spacing)
+    const gap = Math.min(Math.abs(foot.x - w / 2 - 110), Math.abs(foot.x + w / 2 + 110));
+    expect(gap).toBeGreaterThan(5);
+    expect(gap).toBeLessThan(16);
+    // moved by the arrows, 5 cm at a time, and by a drag of its point
+    await flip(page, 'add:lamp').focus();
     await page.keyboard.press('ArrowRight');
-    const move = page.locator('[data-move="add:lamp"]');
-    await move.locator('summary').click();
-    const along = Number(await move.getByLabel('לאורך הקיר, משמאל (ס״מ)').inputValue());
-    const off = Number(await move.getByLabel('מרחק מהקיר (ס״מ)').inputValue());
-    // 10 cm from the sofa, on one of its sides (the designer's spacing): the sofa stands at 80..300 of this wall
-    expect(Math.min(Math.abs(along + w / 2 - 70), Math.abs(along - w / 2 - 310))).toBeLessThan(4);
-    const drawn = await polygon(page.locator('.dr-shape[data-on] .face').first());
-    const height = Math.hypot(drawn[3]!.x - drawn[0]!.x, drawn[3]!.y - drawn[0]!.y);
-    const width = Math.hypot(drawn[1]!.x - drawn[0]!.x, drawn[1]!.y - drawn[0]!.y);
-    // what the true camera draws for a thing of that size at that place (its front: half its depth before its middle)
-    const depth = (await page.locator('.dr-shape[data-on] .foot').count()) ? 2 * (off - 8) : 0;
-    const real = uprightQuad(CAM, t.wall, along, off + depth / 2, 0, w, h)!;
-    const realH = Math.hypot(real[3]!.x - real[0]!.x, real[3]!.y - real[0]!.y);
-    const realW = Math.hypot(real[1]!.x - real[0]!.x, real[1]!.y - real[0]!.y);
-    expect(Math.abs(height / realH - 1)).toBeLessThan(0.03);
-    expect(Math.abs(width / realW - 1)).toBeLessThan(0.03);
-    // moved by its numbers and by the arrows; and back to where the rules put it
-    await move.getByLabel('מרחק מהקיר (ס״מ)').fill(String(Math.round(off) + 100));
-    await move.getByLabel('מרחק מהקיר (ס״מ)').blur();
-    const nearer = await polygon(page.locator('.dr-shape[data-on] .face').first());
-    expect(Math.hypot(nearer[3]!.x - nearer[0]!.x, nearer[3]!.y - nearer[0]!.y)).toBeGreaterThan(height * 1.15);
-    await move.getByRole('button', { name: 'חזרה למקום שהוצע' }).click();
-    await expect(move.getByLabel('מרחק מהקיר (ס״מ)')).toHaveValue(String(Math.round(off)));
+    expect(Number((await flip(page, 'add:lamp').getAttribute('data-places'))!.split(' ')[0])).toBeCloseTo(along + 5, 0);
+    await page.waitForTimeout(500);
+    const m = await middle(page, '[data-flip="add:lamp"]');
+    await dragTo(page, m, { x: m.x, y: m.y + 40 });
+    await expect(flip(page, 'add:lamp')).toBeChecked();
+    // nearer to the camera is larger
+    const nearer = await read();
+    expect(dist(nearer[3]!, nearer[0]!)).toBeGreaterThan(dist(drawn[3]!, drawn[0]!) * 1.04);
   });
 
   test('a camera that is refused leads to the upload; one the page may not use is not offered', async ({ page, context }) => {
     await open(page);
     // the site's own header allows no camera today (web/public/_headers): no button that cannot work
-    await expect(page.getByRole('button', { name: 'צילום במצלמת המחשב' })).toHaveCount(0);
+    await expect(page.locator('[data-to=camera]')).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'העלאת תמונה' })).toBeVisible();
     const p = await context.newPage();
     await p.addInitScript(() => {
@@ -699,20 +704,22 @@ test.describe('on a computer', () => {
       navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('no', 'NotAllowedError'));
     });
     await open(p);
-    await p.getByRole('button', { name: 'צילום במצלמת המחשב' }).click();
-    await expect(p.getByRole('alert')).toContainText('אין לדף הרשאה למצלמה');
+    await p.locator('[data-to=camera]').click();
+    await expect(p.getByRole('alert')).toContainText('אין הרשאה למצלמה');
     await p.setInputFiles('[data-file=gallery]', file(await ourRoom()));
-    await expect(p.locator('[data-stage] canvas')).toBeVisible();
+    await step(p, 'size');
   });
 
   test('an experiment: a page of its own, not indexed, linked from nowhere, and no weight on the other pages', async ({ page }) => {
     const scripts: string[] = [];
     page.on('request', (r) => scripts.push(new URL(r.url()).pathname));
     // the site has no link to it (MOCK49: the owner's preview alone has one, and the share build none: e2e/mock49.spec.ts)
-    for (const at of ['/tour/', '/shop/']) {
-      await page.goto(at);
+    for (const to of ['/tour/', '/shop/']) {
+      await page.goto(to);
       await page.waitForLoadState('load');
       await expect(page.locator('a[href*="design-your-room"]')).toHaveCount(0);
+      // the page's own rule for the site's head is not another page's
+      if (to === '/shop/') await expect(page.locator('.site-header')).toBeVisible();
     }
     expect(scripts.filter((s) => /DesignRoom/.test(s))).toEqual([]);
     // a visit that begins here is a page, not the 404's
@@ -725,12 +732,13 @@ test.describe('on a computer', () => {
     expect(scripts.filter((s) => /DesignRoom.*\.js/.test(s))).toHaveLength(1);
     // the example's data and pictures come only when the example is asked for
     expect(scripts.filter((s) => /atlas\.(product|shadow)/.test(s))).toEqual([]);
-    await page.getByRole('button', { name: 'לראות דוגמה' }).click();
-    await step(page, 'ask');
+    await page.locator('[data-to=example]').click();
+    await step(page, 'size');
     expect(scripts.filter((s) => /atlas\.(product|shadow)/.test(s)).length).toBeGreaterThan(0);
-    // the bag opens the drawer here, so the room in the page's memory is not lost to the cart's page
-    await page.locator('a.cart-bag').click();
-    await expect(page.locator('.cart-drawer[data-open]')).toBeVisible();
-    await step(page, 'ask');
+    // the way out, back to the site
+    await page.locator('[data-back]').click();
+    await step(page, 'photo');
+    await page.getByRole('link', { name: 'סגירה, אל הסיור' }).click();
+    await expect(page).toHaveURL(/\/tour\/$/);
   });
 });

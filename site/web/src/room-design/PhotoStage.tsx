@@ -8,7 +8,7 @@ import type { Px } from '@hd/shared/room-design/types';
 import type { Frame } from './frames';
 import type { Photo } from './image';
 
-export type Handle = { id: string; at: Px; label: string; text?: string };
+export type Handle = { id: string; at: Px; label: string };
 
 export function PhotoStage({
   photo,
@@ -17,8 +17,6 @@ export function PhotoStage({
   onHandle,
   children,
   over,
-  onTap,
-  tapLabel,
   view,
   class: cls = '',
 }: {
@@ -26,9 +24,6 @@ export function PhotoStage({
   label: string;
   handles?: Handle[];
   onHandle?: (id: string, to: Px) => void;
-  /** FB137: a touch of the photo itself (the visitor points at a thing), in the photo's px; null: asked for by the keyboard */
-  onTap?: (at: Px | null) => void;
-  tapLabel?: string;
   /** FB137: the part of the photo that is shown ([x, y, w, h] px): the wheel's close-up of one place */
   view?: readonly [number, number, number, number];
   class?: string;
@@ -84,12 +79,10 @@ export function PhotoStage({
     onHandle?.(h.id, hold({ x: h.at.x + d[0], y: h.at.y + d[1] }));
   };
   return (
-    <div class={`dr-stage ${cls}`} ref={box} style={{ '--ar': String(vw / vh) }} data-stage="" data-tap={onTap ? '' : undefined}>
+    <div class={`dr-stage ${cls}`} ref={box} style={{ '--ar': String(vw / vh) }} data-stage="">
       <div class="dr-pic" role="img" aria-label={label}>
         <canvas ref={pic} />
       </div>
-      {/* a touch of the photo points at a thing; from the keyboard the same button opens the form under the photo */}
-      {onTap ? <button type="button" class="dr-tap" aria-label={tapLabel ?? label} onClick={(e) => onTap(e.detail === 0 ? null : toPx(e))} /> : null}
       <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
         {children}
       </svg>

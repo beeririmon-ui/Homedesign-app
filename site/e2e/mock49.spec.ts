@@ -153,10 +153,11 @@ test.describe('MOCK49: the way to "עצב את החדר שלך", in the owner’
     await expect(step(page)).toBeVisible({ timeout: 30_000 });
     await expect(design(page)).toHaveCount(0);
     expect(page.url()).toBe(address);
-    // and forward, then the header's own way to the tour
+    // and forward, then the page's own way to the tour
     await page.evaluate(() => history.forward());
     await expect(design(page)).toBeVisible({ timeout: 30_000 });
-    await page.locator('a.nav-tour').click();
+    // (MOCK50: the page is the whole screen, and its own way out is the cross)
+    await page.getByRole('link', { name: 'סגירה, אל הסיור' }).click();
     await expect(step(page)).toBeVisible({ timeout: 30_000 });
     await expect(page.locator('.hs')).toHaveCount(6);
     await page.context().close();
@@ -189,13 +190,14 @@ test.describe('MOCK49: the way to "עצב את החדר שלך", in the owner’
     await link.tap();
     await expect(design(page)).toBeVisible({ timeout: 30_000 });
     // the example is composed from the room's own layers: the preview has them at one width only (MOCK30)
-    await page.getByRole('button', { name: 'לראות דוגמה' }).tap();
-    await expect(page.locator('.dr[data-step=ask]')).toBeVisible({ timeout: 60_000 });
-    await expect(page.getByRole('img', { name: 'חדר הדוגמה, לפני' }).locator('canvas')).toBeVisible();
+    await page.locator('[data-to=example]').tap();
+    await expect(page.locator('.dr[data-step=size]')).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByRole('img', { name: /^חדר הדוגמה/ }).locator('canvas')).toBeVisible();
     expect(missing).toEqual([]);
     expect(errors).toEqual([]);
     // the way back to the tour from inside the page's steps
-    await page.locator('a.brand').tap();
+    await page.locator('.dr [data-back]').tap();
+    await page.getByRole('link', { name: 'סגירה, אל הסיור' }).tap();
     await expect(step(page)).toBeVisible({ timeout: 30_000 });
     await page.context().close();
   });

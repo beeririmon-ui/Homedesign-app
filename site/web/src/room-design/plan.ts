@@ -1,28 +1,32 @@
 /**
  * FB137 (spec 0.2 §6): the plan. On the visitor's own photo: what goes out, and what comes in, each product a frame of
- * its true size with its own picture; a list and a sum under it. Everything here runs on the device, for free, as many
- * times as the wheel is turned: the picture that would be made is exactly what the plan shows.
+ * its true size with its own picture; a list and a sum. Everything here runs on the device, for free, as many times as
+ * the wheel is turned: the picture that would be made is exactly what the plan shows.
  *
  * Two rooms make a plan the same way from different knowledge:
  *  - the visitor's photo: the places are measured (scale.ts) and laid out by the designer's rules (pick.ts);
  *  - the example: the places are our own render's, and the products are the ones it has a render of (sample.ts).
+ *
+ * MOCK50 (FB138): `toggle` is a touch of a thing on the photo: it is changed, or it stays. Nothing is refused: past six
+ * products, the one the page put in by itself and the visitor never touched makes room.
  */
 import { computed } from '@preact/signals';
 import { heightOver } from '@hd/shared/room-design/crosscheck';
 import type { RoomObject } from '@hd/shared/room-design/diagnosis';
-import { type Note, ORDER, type Pick1, type Unmet, type Want, pickProducts } from '@hd/shared/room-design/pick';
+import { MAX_PICKS, type Note, ORDER, type Pick1, type Want, pickProducts } from '@hd/shared/room-design/pick';
 import { KINDS, type Placed, type Seat, type Taken, factsOf, footprint, spotsOf, tableTop } from '@hd/shared/room-design/place';
 import { RULES } from '@hd/shared/room-design/place';
-import { actionOf, addOn, leaving, wantsOf } from '@hd/shared/room-design/questionnaire';
+import { type Row, actionOf, addOn, asked, leaving, wantsOf } from '@hd/shared/room-design/questionnaire';
 import { onLevel, onWall, pxPerCm, toWall } from '@hd/shared/room-design/scale';
-import { BUDGETS, type Mount, type RoomStyle } from '@hd/shared/room-design/types';
+import type { PxBox } from '@hd/shared/room-design/providers';
+import type { Mount, ObjectKind, Px, RoomStyle } from '@hd/shared/room-design/types';
 import { product } from '../catalog';
 import { defaultVariantId, variantView } from '../variants';
 import { type Frame, boxFrame, frameOf, held } from './frames';
 import { OBJECT_HE, sharedHe, sizeHe } from './he';
 import { brighterSide } from './image';
 import { type Still, piecesOf, stillOf } from './products';
-import { adds, answers, ask, budget, chosen, diagnosis, dropped, mode, moved, photo, preview, room, sample, shop, solved, style } from './state';
+import { addThing, answers, ask, chosen, diagnosis, dropped, found, mode, moved, photo, preview, room, sample, shop, solved, style } from './state';
 
 export type CartLine = { variant_id: string; name_he: string; price_agorot: number };
 /** one product the wheel can turn to, in a line's place */
@@ -47,7 +51,6 @@ export type PlanItem = {
   /** a frame for every piece on the photo; none: in the list only */
   frames: Frame[];
   note: Note | null;
-  near: RoomStyle | null;
   ring: RingOption[];
   /** the id of this product among `ring` */
   ring_id: string;
@@ -59,11 +62,7 @@ export type Plan = {
   items: PlanItem[];
   /** the things that leave the photo: replaced, or taken out */
   out: { object: RoomObject; action: 'replace' | 'remove' }[];
-  /** what was asked for and has no product: said, never filled with something else */
-  unmet: (Unmet & { title_he: string })[];
   total_agorot: number;
-  /** the lines the visitor took out, by their names, so they can be brought back */
-  dropped: { key: string; title_he: string }[];
 };
 
 const titleOf = (r: (typeof room)['value'], key: string, kinds: readonly string[], object: RoomObject | null): string =>
@@ -102,14 +101,14 @@ function placeOf(o: RoomObject): Want['old'] {
   return null;
 }
 
-const emptyPlan = (s: RoomStyle): Plan => ({ style: s, items: [], out: [], unmet: [], total_agorot: 0, dropped: [] });
+const emptyPlan = (s: RoomStyle): Plan => ({ style: s, items: [], out: [], total_agorot: 0 });
 
 function minePlan(): Plan | null {
   const q = ask.value;
   const st = style.value;
   const d = diagnosis.value;
   const p = photo.value;
-  if (!q || !st || !d || !p) return null;
+  if (!q || !d || !p) return null;
   const s = solved.value;
   const r = room.value;
   const out = leaving(q, answers.value);
@@ -134,9 +133,7 @@ function minePlan(): Plan | null {
     });
   }
   const gone = new Set(dropped.value);
-  const all = wantsOf(q, answers.value, adds.value, placeOf);
-  // a thing whose replacement was taken out of the plan stays where it is
-  const wants = all.filter((w) => !gone.has(w.key));
+  const wants = wantsOf(q, answers.value, {}, placeOf).filter((w) => !gone.has(w.key));
   const pre = preview.value;
   const picked = pickProducts({
     room: r,
@@ -144,11 +141,10 @@ function minePlan(): Plan | null {
     spots,
     candidates: shop.value,
     wants,
-    budget: budget.value ? BUDGETS[budget.value] : null,
     chosen: pre ? { ...chosen.value, [pre.key]: pre.id } : chosen.value,
   });
   const objects = new Map(d.objects.map((o) => [o.id, o]));
-  const names = new Map(all.map((w) => [w.key, titleOf(r, w.key, w.kinds, objects.get(w.key) ?? null)]));
+  const names = new Map(wants.map((w) => [w.key, titleOf(r, w.key, w.kinds, objects.get(w.key) ?? null)]));
   const ringOf = (id: string, pk: Pick1): RingOption => {
     const pr = product(id);
     const v = pr ? variantView(pr, defaultVariantId(pr)) : null;
@@ -192,7 +188,6 @@ function minePlan(): Plan | null {
       total_agorot: cart.reduce((n, c) => n + c.price_agorot, 0),
       frames: s?.wall ? places.flatMap((pl) => frameOf(s.camera, s.wall!, pk.mount, pl) ?? []) : [],
       note: pk.note,
-      near: pk.near,
       ring: pk.ring.map((id) => ringOf(id, pk)),
       ring_id: pk.product_id,
       places,
@@ -201,10 +196,9 @@ function minePlan(): Plan | null {
   return {
     style: st,
     items,
-    out: out.filter((x) => x.action === 'remove' || !gone.has(x.object.id)),
-    unmet: picked.unmet.map((u) => ({ ...u, title_he: names.get(u.key) ?? '' })),
+    // a thing with no product to take its place stays where it is
+    out: out.filter((x) => x.action === 'remove' || items.some((i) => i.key === x.object.id)),
     total_agorot: items.reduce((n, i) => n + i.total_agorot, 0),
-    dropped: all.filter((w) => gone.has(w.key)).map((w) => ({ key: w.key, title_he: names.get(w.key) ?? '' })),
   };
 }
 
@@ -212,7 +206,7 @@ function samplePlan(): Plan | null {
   const q = ask.value;
   const sm = sample.value;
   const st = style.value;
-  if (!q || !sm || !st) return null;
+  if (!q || !sm) return null;
   const out = leaving(q, answers.value);
   const gone = new Set(dropped.value);
   const pre = preview.value;
@@ -226,19 +220,15 @@ function samplePlan(): Plan | null {
         object: r.object as RoomObject | null,
         title: r.object.label_he ?? OBJECT_HE[r.object.kind],
       })),
-    ...q.adds.filter((a) => addOn(a, adds.value)).map((a) => ({ key: `add:${a.group.id}`, from: 'add' as const, object: null, title: a.group.name_he })),
+    ...q.adds.filter((a) => addOn(a, {})).map((a) => ({ key: `add:${a.group.id}`, from: 'add' as const, object: null, title: a.group.name_he })),
   ];
   const items: PlanItem[] = [];
-  const unmet: Plan['unmet'] = [];
   for (const l of lines) {
     if (gone.has(l.key)) continue;
     const slot = sm.slotOf(l.key);
-    const options = slot ? sm.options(slot) : [];
+    const options = slot ? sm.options(slot, st) : [];
     const o = options.find((x) => String(x.pos) === pick(l.key)) ?? options[0];
-    if (!o) {
-      unmet.push({ key: l.key, why: 'none', title_he: l.title });
-      continue;
-    }
+    if (!o) continue;
     items.push({
       key: l.key,
       from: l.from,
@@ -261,7 +251,6 @@ function samplePlan(): Plan | null {
       total_agorot: o.price_agorot,
       frames: o.boxes.map(boxFrame),
       note: null,
-      near: null,
       ring: options.map((x) => ({
         id: String(x.pos),
         name_he: x.name_he,
@@ -276,14 +265,12 @@ function samplePlan(): Plan | null {
   return {
     style: st,
     items,
-    out: out.filter((x) => x.action === 'remove' || !gone.has(x.object.id)),
-    unmet,
+    out: out.filter((x) => x.action === 'remove' || items.some((i) => i.key === x.object.id)),
     total_agorot: items.reduce((n, i) => n + i.total_agorot, 0),
-    dropped: lines.filter((l) => gone.has(l.key)).map((l) => ({ key: l.key, title_he: l.title })),
   };
 }
 
-export const plan = computed<Plan | null>(() => (mode.value === 'sample' ? samplePlan() : minePlan()) ?? (style.value ? emptyPlan(style.value) : null));
+export const plan = computed<Plan>(() => (mode.value === 'sample' ? samplePlan() : minePlan()) ?? emptyPlan(style.value));
 
 /** the example's picture with the plan in it: every thing that stays, every product chosen, nothing that was taken out */
 export function sampleAfter(p: Plan): HTMLCanvasElement | null {
@@ -295,7 +282,93 @@ export function sampleAfter(p: Plan): HTMLCanvasElement | null {
     const slot = sm.slotOf(i.key);
     if (slot) choice[slot] = Number(i.ring_id);
   }
-  // a replaced thing whose line was taken out of the plan stays as it was
-  for (const d of p.dropped) if (sm.before[d.key]) choice[d.key] = sm.before[d.key]!;
   return sm.compose(choice);
+}
+
+// ---------- MOCK50 (FB138): the things of the photo, and a touch of one ----------
+/**
+ * `in`: a product of ours takes its place (or is added there); `stay`: it could change, and stays; `gone`: a small thing
+ * that goes down; `back`: a small thing the visitor brought back.
+ */
+export type Mark = { key: string; kind: ObjectKind | null; title_he: string; state: 'in' | 'stay' | 'gone' | 'back'; item: PlanItem | null; box: PxBox | null };
+
+/** what can be touched on the photo, in one list; furniture, a rug and a curtain are not in it: they are not ours to change */
+export const marksOf = computed<Mark[]>(() => {
+  const q = ask.value;
+  if (!q) return [];
+  const p = plan.value;
+  const r = room.value;
+  const item = (key: string) => p.items.find((i) => i.key === key) ?? null;
+  const rows = q.rows.flatMap((row): Mark[] => {
+    if (row.options.length < 2) return [];
+    const base = { key: row.object.id, kind: row.object.kind, title_he: row.object.label_he ?? OBJECT_HE[row.object.kind], box: row.object.box };
+    if (row.class === 'small') return [{ ...base, item: null, state: actionOf(row, answers.value) === 'remove' ? 'gone' : 'back' }];
+    const i = item(row.object.id);
+    // a thing the style has no product for is not a choice: it simply stays
+    return i || row.options.includes('replace') ? [{ ...base, item: i, state: i ? 'in' : 'stay' }] : [];
+  });
+  const adds = q.adds.flatMap((a) =>
+    Array.from({ length: a.group.n ?? 1 }, (_, k) => `add:${a.group.id}${k ? `:${k + 1}` : ''}`).flatMap((key): Mark[] => {
+      const i = item(key);
+      if (!i && !dropped.value.includes(key)) return [];
+      const kind = ADDS_KIND[a.group.id] ?? null;
+      return [
+        { key, kind, title_he: i?.title_he ?? titleOf(r, key, a.group.kinds, null), state: i ? 'in' : 'stay', item: i, box: sample.value?.place(key) ?? null },
+      ];
+    }),
+  );
+  return [...rows, ...adds];
+});
+/** the picture of a free place's group */
+const ADDS_KIND: Partial<Record<string, ObjectKind>> = {
+  art: 'art',
+  lamp: 'floor-lamp',
+  cushions: 'cushions',
+  throw: 'throw',
+  basket: 'basket',
+  table: 'vase',
+  pendant: 'ceiling-light',
+  planter: 'planter',
+  vase: 'vase',
+};
+
+/** a seventh product: the last one the page put in by itself makes room. False: the visitor chose all six */
+function makeRoom(key: string): boolean {
+  const q = ask.value;
+  if (!q || asked(q, answers.value, {}) - dropped.value.length < MAX_PICKS) return true;
+  const spare = [...plan.value.items].reverse().find((i) => i.key !== key && !answers.value[i.key] && !chosen.value[i.key]);
+  if (!spare) return false;
+  put(spare.key, false, q.rows);
+  return true;
+}
+function put(key: string, on: boolean, rows: readonly Row[]): void {
+  const row = rows.find((r) => r.object.id === key);
+  if (row) answers.value = { ...answers.value, [key]: on ? (row.class === 'small' ? 'remove' : 'replace') : 'keep' };
+  else dropped.value = on ? dropped.value.filter((k) => k !== key) : [...dropped.value, key];
+}
+/** a touch of a thing: it changes, or it stays; `full`: six products are chosen already, each by the visitor */
+export function toggle(key: string): 'on' | 'off' | 'full' {
+  const q = ask.value;
+  const m = marksOf.value.find((x) => x.key === key);
+  if (!q || !m) return 'off';
+  const on = m.state === 'stay' || m.state === 'back';
+  if (on && m.state === 'stay' && !makeRoom(key)) return 'full';
+  put(key, on, q.rows);
+  return on ? 'on' : 'off';
+}
+/** the visitor points at something the page did not see, and says what it is: it is marked, and changed at once */
+export function pointAt(kind: ObjectKind, at: Px): 'on' | 'full' | null {
+  const sm = mode.value === 'sample' ? sample.value : null;
+  // the example knows its room: what is there of this kind is what is meant, wherever the finger fell
+  const id = sm ? (sm.diagnosis.objects.find((o) => o.kind === kind)?.id ?? null) : addThing(kind, at);
+  if (!id) return null;
+  if (sm) found.value = [...new Set([...found.value, id])];
+  const m = marksOf.value.find((x) => x.key === id);
+  if (!m) return null;
+  if (m.state === 'in' || m.state === 'gone') {
+    // marked already by itself: now it is the visitor's own choice
+    put(id, true, ask.value!.rows);
+    return 'on';
+  }
+  return toggle(id) === 'full' ? 'full' : 'on';
 }

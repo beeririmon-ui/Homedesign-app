@@ -113,8 +113,6 @@ export const CEILING_CM = 260;
 export const RULES = {
   /** the page and the prompt show the same number of products */
   max_picks: 6,
-  /** a product of a close style: at most two of the six, and never a textile */
-  near_style_max: 2,
   art: {
     /** the middle of a picture, cm over the floor */
     center: 148,

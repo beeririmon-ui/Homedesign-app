@@ -4,18 +4,13 @@
  *
  * R0.2 (spec 0.2): the room is furnished. `diagnosis` is what stands in it (the example's, or the visitor's own taps
  * while no model reads a photo), `ask` the questionnaire's ready marks, `plan` what goes out and what comes in.
+ *
+ * R0.3 (MOCK50, FB138, spec 0.3 §2a): three steps for the visitor, "צלמו, בחרו, וואו". The one width is a layer over the
+ * photo between the first two, and the wall's line is asked only when the numbers do not agree.
  */
 import { batch, computed, signal } from '@preact/signals';
 import { type CrossCheck, crossCheck } from '@hd/shared/room-design/crosscheck';
-import {
-  FLOOR_LINE_SURE,
-  type MeasureTarget,
-  type RoomDiagnosis,
-  type RoomObject,
-  manualDiagnosis,
-  manualObject,
-  measureTargets,
-} from '@hd/shared/room-design/diagnosis';
+import { type MeasureTarget, type RoomDiagnosis, type RoomObject, manualDiagnosis, manualObject, measureTargets } from '@hd/shared/room-design/diagnosis';
 import type { Candidate } from '@hd/shared/room-design/pick';
 import { type Questionnaire, questionnaire } from '@hd/shared/room-design/questionnaire';
 import { QUOTA } from '@hd/shared/room-design/quota';
@@ -31,7 +26,7 @@ import {
   toWall,
   wallFrom,
 } from '@hd/shared/room-design/scale';
-import type { Action, Budget, ObjectKind, Px, RefKind, RoomStyle, RoomType } from '@hd/shared/room-design/types';
+import type { Action, ObjectKind, Px, RefKind, RoomStyle, RoomType } from '@hd/shared/room-design/types';
 import { shopExtraReady } from '../catalog';
 import { memoryState } from '../router';
 import { keptStyle } from '../tour/choose';
@@ -40,12 +35,13 @@ import { candidates } from './products';
 import type { Sample } from './sample';
 
 // ---------- the steps ----------
-/** `mark`: the visitor points at their things (no model reads the photo yet); `ask`: the questionnaire; `wall`: one
- *  yes or no about the wall's line; `plan`: what goes out and what comes in; `result`: the picture, in the example */
-export const STEPS = ['photo', 'mark', 'ask', 'wall', 'plan', 'result'] as const;
+/** `size`: "כמה רחבה הספה?"; `wall`: the wall's line, only when the width and the room do not agree; `choose`: the photo
+ *  with what changes on it; `wow`: before and after, in the example */
+export const STEPS = ['photo', 'size', 'wall', 'choose', 'wow'] as const;
 export type Step = (typeof STEPS)[number];
 export const step = signal<Step>('photo');
-const allowed = (s: Step): Step => (s !== 'photo' && !photo.value ? 'photo' : s === 'result' && mode.value !== 'sample' ? 'plan' : s);
+const allowed = (s: Step): Step =>
+  s !== 'photo' && !photo.value ? 'photo' : (s === 'choose' || s === 'wow') && !solved.value ? 'size' : s === 'wow' && mode.value !== 'sample' ? 'choose' : s;
 /** how many entries of ours are behind this one in the browser's history: none, and "חזרה" just steps back */
 let depth = 0;
 /** a step forward is an entry in the browser's history, so its back (a phone's gesture) goes one step back too */
@@ -63,14 +59,7 @@ export function go(to: Step, how: 'push' | 'replace' = 'push'): void {
 export function back(): void {
   if (depth > 0) return history.back();
   const now = step.value;
-  const before: Record<Step, Step> = {
-    photo: 'photo',
-    mark: 'photo',
-    ask: mode.value === 'sample' ? 'photo' : 'mark',
-    wall: 'ask',
-    plan: 'ask',
-    result: 'plan',
-  };
+  const before: Record<Step, Step> = { photo: 'photo', size: 'photo', wall: 'size', choose: 'size', wow: 'choose' };
   step.value = before[now];
 }
 type Entry = { hdRoom?: unknown; hdRoomDepth?: unknown } | null;
@@ -91,21 +80,29 @@ export const room = signal<RoomType>('living');
 /** a visitor who came from the tour has their style marked already (spec §5.4): this browser's own note of it */
 const KNOWN: readonly RoomStyle[] = ['nordic', 'warm-modern', 'japandi', 'modern-country', 'boho', 'mediterranean'];
 const fromTour = (): RoomStyle | null => KNOWN.find((s) => s === keptStyle()) ?? null;
-export const style = signal<RoomStyle | null>(null);
-export const budget = signal<Budget | null>(null);
+/** the style is a filter over the photo: one is always on, the tour's own when the visitor came from nowhere */
+const FIRST: RoomStyle = 'warm-modern';
+export const style = signal<RoomStyle>(FIRST);
 /** the things the visitor pointed at */
 export const things = signal<RoomObject[]>([]);
 let seq = 0;
-export function addThing(kind: ObjectKind, at: Px): void {
+export function addThing(kind: ObjectKind, at: Px): string | null {
   const p = photo.value;
-  if (!p) return;
-  things.value = [...things.value, manualObject(p, kind, at, `m${++seq}`)];
+  if (!p) return null;
+  const t = manualObject(p, kind, at, `m${++seq}`);
+  things.value = [...things.value, t];
+  return t.id;
 }
-export const dropThing = (id: string): void => void (things.value = things.value.filter((t) => t.id !== id));
+/** the example: the things its diagnosis missed that the visitor has pointed at */
+export const found = signal<readonly string[]>([]);
 
-export const diagnosis = computed<RoomDiagnosis | null>(() =>
-  mode.value === 'sample' ? (sample.value?.diagnosis ?? null) : photo.value ? manualDiagnosis(room.value, things.value) : null,
-);
+export const diagnosis = computed<RoomDiagnosis | null>(() => {
+  if (mode.value !== 'sample') return photo.value ? manualDiagnosis(room.value, things.value) : null;
+  const sm = sample.value;
+  if (!sm) return null;
+  const hidden = sm.missed.filter((id) => !found.value.includes(id));
+  return { ...sm.diagnosis, objects: sm.diagnosis.objects.filter((o) => !hidden.includes(o.id)) };
+});
 
 // ---------- the questionnaire ----------
 /** the catalog the room may use: the example's own renders, or the shop's (once its products are in) */
@@ -114,18 +111,18 @@ export const shop = computed<readonly Candidate[]>(() =>
 );
 export const ask = computed<Questionnaire | null>(() => {
   const d = diagnosis.value;
-  return d && style.value ? questionnaire(d, room.value, style.value, shop.value) : null;
+  return d ? questionnaire(d, room.value, style.value, shop.value) : null;
 });
 /** the visitor's own marks, over the ones the rows come with */
 export const answers = signal<Record<string, Action>>({});
-export const adds = signal<Record<string, boolean>>({});
 
 // ---------- the one width ----------
 export const refKind = signal<RefKind>('sofa');
 /** the reference's two ends, in the photo's px */
 export const marks = signal<{ a: Px; b: Px } | null>(null);
 export const widthText = signal('');
-export const from = signal<CameraFrom>('chest');
+/** the visitor has put the two ends where they are: until then the page's own guess of them is only a guess */
+export const touched = signal(false);
 /** the line where the wall meets the floor: null until the visitor moves the suggested one */
 export const wallLine = signal<{ a: Px; b: Px } | null>(null);
 /** the visitor answered "כן" to the question the cross-check asked, for this very number */
@@ -159,12 +156,14 @@ export function startMarks(kind: RefKind): void {
     marks.value = known ? { a: known.a, b: known.b } : { a: { x: l * p.w, y: y * p.h }, b: { x: r * p.w, y: y * p.h } };
     wallLine.value = null;
     sureOf.value = null;
+    touched.value = !!known;
   });
 }
 export function moveMark(end: 'a' | 'b', to: Px): void {
   if (!marks.value) return;
   batch(() => {
     marks.value = { ...marks.value!, [end]: to };
+    touched.value = true;
     wallLine.value = null;
   });
 }
@@ -174,14 +173,16 @@ export const input = computed<ScaleInput | null>(() => {
   const p = photo.value;
   const m = marks.value;
   if (!p || !m || width.value === null) return null;
-  // our own render was taken from a seat's height (the house plan's camera): the example knows it
-  const height_cm = mode.value === 'sample' ? CAMERA_HEIGHTS.seated : CAMERA_HEIGHTS[from.value];
-  return {
+  const at = (from: CameraFrom): ScaleInput => ({
     image: { w: p.w, h: p.h },
-    focal35: mode.value === 'sample' ? 36.7 : p.focal35,
-    height_cm,
+    focal35: p.focal35,
+    height_cm: CAMERA_HEIGHTS[from],
     ref: { kind: refKind.value, a: m.a, b: m.b, width_cm: width.value },
-  };
+  });
+  // our own render was taken from a seat's height (the house plan's camera): the example knows it. A visitor is not
+  // asked how they held the phone: at the chest, and another height only when that one cannot give this width
+  if (mode.value === 'sample') return at('seated');
+  return (['chest', 'eyes', 'seated'] as const).map(at).find((i) => solveCamera(i).ok) ?? at('chest');
 });
 export type Scale = { input: ScaleInput; camera: Camera; width_cm: number; line: { a: Px; b: Px } | null; wall: Wall | null };
 export const scale = computed<Scale | { issue: 'short' | 'implausible' } | null>(() => {
@@ -205,14 +206,6 @@ export const wallOk = computed<boolean>(() => {
   const [a, b] = [onLevel(s.camera, s.input.ref.a), onLevel(s.camera, s.input.ref.b)];
   return !!a && !!b && toWall(s.wall, a).off > -25 && toWall(s.wall, b).off > -25;
 });
-/**
- * The designer's fix 1: the wall's line is a yes or no, and it is asked only when the page is not sure of it. Not
- * asked: the visitor measured the wall itself (the line is their own marks), or the diagnosis is sure of the line.
- */
-export const asksWall = computed<boolean>(() => {
-  const line = diagnosis.value?.structure.floor_line;
-  return refKind.value !== 'wall' && !(line && line.confidence >= FLOOR_LINE_SURE);
-});
 /** spec §5.3: the typed width against the things of a known size; `ask`: the one question, when they disagree */
 export const check = computed<CrossCheck | null>(() => {
   const s = solved.value;
@@ -226,15 +219,25 @@ export const doubt = computed(() => {
   return c && sureOf.value !== `${refKind.value}:${widthText.value}` ? c : null;
 });
 
+/** §2a.7: the wall's line is asked about only when something does not agree: the room's own sizes, or a line that falls
+ *  in front of what was measured */
+export const asksWall = computed<boolean>(() => !!solved.value && (!!doubt.value || !wallOk.value));
+
 // ---------- the plan ----------
 /** the wheel's choices: a line of the plan to the product chosen for it */
 export const chosen = signal<Record<string, string>>({});
 /** what the wheel rests on while it turns: seen at once on the photo, chosen only on "בחירה" */
 export const preview = signal<{ key: string; id: string } | null>(null);
-/** the lines the visitor took out of the plan */
+/** the added products the visitor put away (a thing of the room says it by its answer) */
 export const dropped = signal<readonly string[]>([]);
 /** a frame the visitor moved, in cm from where the rules put it */
 export const moved = signal<Record<string, { along: number; off: number; z: number }>>({});
+
+/**
+ * The part of the photo that fills the screen while products are chosen ([x, y, w, h] px); null: all of it. A wide photo
+ * on a tall phone is a thin strip: the page then stands nearer, before everything that changes (Choose.tsx).
+ */
+export const lens = signal<readonly [number, number, number, number] | null>(null);
 
 // ---------- the pictures that are left (spec §8) ----------
 /**
@@ -248,22 +251,22 @@ function reset(): void {
   wallLine.value = null;
   widthText.value = '';
   sureOf.value = null;
-  from.value = 'chest';
+  touched.value = false;
   things.value = [];
+  found.value = [];
   answers.value = {};
-  adds.value = {};
   chosen.value = {};
   preview.value = null;
   dropped.value = [];
   moved.value = {};
-  budget.value = null;
+  lens.value = null;
 }
 /** everything goes: the photo's memory at once, and the answers that belong to it */
 export function forget(): void {
   const p = photo.value;
   batch(() => {
-    // the example's style was the example's: the visitor's own room starts with theirs, or with none
-    if (mode.value === 'sample') style.value = fromTour();
+    // the example's style was the example's: the visitor's own room starts with theirs
+    if (mode.value === 'sample') style.value = fromTour() ?? FIRST;
     photo.value = null;
     mode.value = 'mine';
     reset();
@@ -278,8 +281,9 @@ export function takePhoto(p: Photo): void {
     reset();
     mode.value = 'mine';
     photo.value = p;
-    style.value = style.value ?? fromTour();
-    startMarks(room.value === 'living' ? 'sofa' : room.value === 'dining' || room.value === 'work' ? 'table' : room.value === 'entrance' ? 'wall' : 'bed');
+    style.value = fromTour() ?? style.value;
+    room.value = 'living';
+    startMarks('sofa');
   });
   if (old && old !== p) dropPhoto(old);
 }
@@ -298,20 +302,29 @@ export function takeSample(s: Sample): void {
   });
   dropPhoto(old);
 }
-/** a new mark of the questionnaire: the plan's choices for that line start again */
-export function setAnswer(id: string, a: Action): void {
+/**
+ * What the photo is of, said by what is measured in it: a sofa is a living room's, a bed a bedroom's, a table a dining
+ * corner's. A door and a tile are in every room: the way of whoever knows no other width.
+ */
+export function measure(kind: RefKind): void {
   batch(() => {
-    answers.value = { ...answers.value, [id]: a };
-    dropped.value = dropped.value.filter((k) => k !== id);
+    const of = ({ sofa: 'living', bed: 'bedroom', table: 'dining' } as Partial<Record<RefKind, RoomType>>)[kind];
+    if (of && of !== room.value) {
+      room.value = of;
+      chosen.value = {};
+      dropped.value = [];
+      moved.value = {};
+    }
+    widthText.value = '';
+    startMarks(kind);
   });
 }
 export function setStyle(s: RoomStyle): void {
   batch(() => {
     style.value = s;
-    // another style is another set: the wheel's choices were of the old one
+    // another style is another set: the wheel's choices were of the old one. What the visitor keeps, they keep
     chosen.value = {};
     preview.value = null;
-    dropped.value = [];
     moved.value = {};
   });
 }

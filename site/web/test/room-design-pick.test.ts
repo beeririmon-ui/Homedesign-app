@@ -12,6 +12,7 @@ import {
   ORDER,
   type PickResult,
   ROOM_MIN,
+  STYLE_MIN,
   type Want,
   addWants,
   groupsOffered,
@@ -65,6 +66,7 @@ const card = (
   variant: o.variant === undefined ? { id: `${id}:default`, price_agorot: o.price ?? 10_000, available: true } : o.variant,
   studio: o.studio ?? true,
   styles: o.styles ?? ['nordic'],
+  ...(o.scores ? { scores: o.scores } : {}),
   shop_rooms: o.shop_rooms ?? ['living-room'],
   ...(o.units ? { units: o.units } : {}),
   ...(o.sets ? { sets: o.sets } : {}),
@@ -127,31 +129,36 @@ describe('what may be chosen', () => {
     ]);
     expect(r.picks.map((p) => p.product_id)).toEqual(['good']);
     expect(['held', 'out', 'photo', 'far', 'toy', 'bath'].map((id) => why(r, id))).toEqual(['not_sold', 'not_sold', 'no_studio', 'style', 'kind', 'room']);
-    expect(r.picks[0]).toMatchObject({ key: 'add:lamp', from: 'add', variant_id: 'good:default', qty: 1, near: null, note: null });
+    expect(r.picks[0]).toMatchObject({ key: 'add:lamp', from: 'add', variant_id: 'good:default', qty: 1, note: null });
     // what the room asked for and the catalog has none of is said, never filled with something else
     expect(r.unmet.map((u) => [u.key, u.why])).toEqual(expect.arrayContaining([['add:art', 'none']]));
   });
 
-  it('the style first; a close style only where there is none: two of the six at most, and never a textile', () => {
-    const near = card('near', 'planter', d(30, 30, 30), { styles: ['japandi'], price: 100 });
+  it('MOCK50: a product is offered only in a style the designer approved it for, and the higher score comes first', () => {
     const want: Want[] = [{ key: 'o1', from: 'replace', kinds: ['planter'], old: null }];
-    expect(pick([near, card('own', 'planter', d(30, 30, 30), { price: 90_000 })], { wants: want }).picks[0]).toMatchObject({
-      product_id: 'own',
-      near: null,
-      ring: ['own', 'near'],
-    });
-    expect(pick([near], { wants: want }).picks[0]).toMatchObject({ product_id: 'near', near: 'japandi' });
-    // a third product of a close style is left out, and a cushion of a close style is not offered at all
-    const three = [
-      card('n-lamp', 'floor-lamp', d(37, 26, 158), { styles: ['japandi'] }),
-      card('n-art', 'framed-art', d(50, 2, 70), { styles: ['japandi'] }),
-      card('n-basket', 'basket', d(35, 35, 39), { styles: ['japandi'] }),
-      card('n-cushion', 'cushions', d(45, null, 45), { styles: ['japandi'] }),
+    const pot = (id: string, o: Parameters<typeof card>[3]) => card(id, 'planter', d(30, 30, 30), o);
+    // nothing of another style, however close: the want is said to have no product
+    const other = pot('other', { styles: ['japandi'], scores: { japandi: 9 }, price: 100 });
+    expect(pick([other], { wants: want })).toMatchObject({ picks: [], unmet: [{ key: 'o1', why: 'none' }] });
+    expect(why(pick([other], { wants: want }), 'other')).toBe('style');
+    // half a point more is before a lower price and the shop's own room; the wheel is in the same order
+    const r = pick(
+      [
+        pot('seven', { scores: { nordic: 7 }, price: 100 }),
+        pot('best', { scores: { nordic: 8.5, boho: 7 }, price: 90_000, shop_rooms: [] }),
+        pot('eight', { scores: { nordic: 8, boho: 9.5 }, price: 50_000 }),
+        other,
+      ],
+      { wants: want },
+    );
+    expect(r.picks[0]).toMatchObject({ product_id: 'best', ring: ['best', 'eight', 'seven'] });
+    // each style by its own score
+    const all = [
+      pot('a', { styles: ['nordic', 'boho'], scores: { nordic: 8, boho: 7 } }),
+      pot('b', { styles: ['nordic', 'boho'], scores: { nordic: 7, boho: 8 } }),
     ];
-    const r = pick(three);
-    expect(r.picks.filter((p) => p.near)).toHaveLength(RULES.near_style_max);
-    expect(r.picks.map((p) => p.product_id)).toEqual(['n-art', 'n-lamp']);
-    expect(why(r, 'n-cushion')).toBe('style');
+    expect(pick(all, { wants: want }).picks[0]!.product_id).toBe('a');
+    expect(pick(all, { wants: want, style: 'boho' }).picks[0]!.product_id).toBe('b');
   });
 
   it('only what fits: the floor beside the sofa, the wall over it', () => {
@@ -576,12 +583,11 @@ describe.runIf(existsSync(EXTRA) && existsSync(sitePath('.generated/studio-by-pr
         if (room !== 'kids') expect(r.picks.length, `${room} ${style}`).toBeGreaterThan(0);
         expect(r.picks.length).toBeLessThanOrEqual(MAX_PICKS);
         expect(new Set(r.picks.map((p) => p.product_id)).size).toBe(r.picks.length);
-        expect(r.picks.filter((p) => p.near).length, `${room} ${style}`).toBeLessThanOrEqual(RULES.near_style_max);
         for (const p of r.picks) {
           const c = cards.get(p.product_id)!;
           expect(c.studio && c.variant!.available && c.product.availability.status === 'available', p.product_id).toBe(true);
           expect(p.qty, p.product_id).toBeGreaterThanOrEqual(1);
-          if (p.near) expect(p.mount, p.product_id).not.toBe('textile');
+          for (const o of p.ring) expect(cards.get(o)!.scores![style], `${o} in ${style}`).toBeGreaterThanOrEqual(STYLE_MIN);
           expect(p.ring).toContain(p.product_id);
           for (const o of p.ring) expect(cards.get(o)!.studio, o).toBe(true);
         }
