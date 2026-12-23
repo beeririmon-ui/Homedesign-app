@@ -3714,3 +3714,4 @@
 - 2026-12-23 — Designer: pilot prompt 0.4 (guide erased, cushion corner to corner within 20%, no cord, no hard lamp shadow; position: up to 10 cm passes, 10-25 a note, over 25 fails) and SKU rulings (status/design-rulings-dyr-a2-sku-2026-12-23.json). To the render session: selections and run list. To render-agent: {w} {x} {y} in the code, sheets rebuilt, $0. Render branch 75062c88 waits for the site agent to finish before the merge.
 - 2026-12-23 — DYR-R1 round 2 ready in code ($0, 50 tests): sizes and positions in the prompt, gates per the rulings. $0.4018 for 4 jobs. Waits for the designer ok on the c1 sheet and the owner go.
 - 2026-12-23 — Designer: yes to all 4 round-two jobs (prompt 0.5; rebuild plan and sheet, tests, then ok; place only after clean passes). Waits only for the owner go ($0.40).
+- 2026-12-23 — Render session 60864075 ($0): fb67 print rulings by eye, 28 selection files, 1,129 jobs, $115.77 / $148.94. Merge with the next site batch.
