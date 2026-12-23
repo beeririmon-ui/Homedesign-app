@@ -1,4 +1,6 @@
-# "עצב את החדר שלך" (FB134): הפרומפט ותמונת המדריך לפיילוט R1 — גרסה 0.4
+# "עצב את החדר שלך" (FB134): הפרומפט ותמונת המדריך לפיילוט R1 — גרסה 0.5
+
+**0.5 (master-designer, 2026-12-23):** שלושה ניסוחים בסעיף 3, אחרי הגיליון של הסיבוב השני: מוצר רצפה (המסגרת קובעת את הצדדים, הבסיס המסומן קובע רק את העומק), מנורה (חריג מפורש לכללי האור), וכרית (בלי אזכור של כרית ישנה). הפסיקה: `status/design-check-dyr-r1-2026-12-23.md`, הסעיף האחרון.
 
 **0.4 (master-designer, 2026-12-23):** אחרי ההרצה הראשונה של c1. תוקנו: מחיקת המדריך (סעיפים 3 ו-9), פינות הכרית, הבסיס של מוצר רצפה, והצל והכבל של מנורה (סעיף 3). מה שהקוד עוד צריך לספק, ואיך מודדים גודל ומיקום: סעיף 10. הפסיקה: `status/design-rulings-dyr-a2-sku-2026-12-23.json`.
 
@@ -79,11 +81,11 @@ The result shows exactly {pieces} new objects.
 **`{placement}`, אחד מאלה:**
 | סוג | הנוסח |
 | --- | --- |
-| floor | `It stands on the floor, its whole base or all its feet inside the filled magenta shape and nowhere else, its middle on the middle of its outline` |
+| floor | `It stands on the floor, its base or all its feet on the filled magenta shape, no nearer to the camera and no farther away. That shape shows only how far into the room it stands, not how wide it is: from side to side it stays between the two upright sides of its outline, its middle on the middle of its outline` |
 | wall | `It hangs flat on the wall, parallel to it, inside the outline` |
 | surface | `It stands on the {table}, its bottom on the outline's lower edge` |
 | hang | `It hangs from the ceiling by its own cord, straight up from the outline's top; where the photograph ends, the cord leaves the picture` |
-| cushion | `It stands on the seat at the {left/right} end of the sofa, leaning on the backrest, filled and soft, its lower edge pressed a little into the seat. Every cushion fits whole inside its own outline, also its four corners: no corner and no side crosses the line, and where an old cushion reached past it the sofa is seen` |
+| cushion | `It stands on the seat at the {left/right} end of the sofa, leaning on the backrest, filled and soft, its lower edge pressed a little into the seat. Every cushion fits whole inside its own outline, also its four corners: no corner and no side crosses the line, and right outside the line the sofa and the wall behind it are seen` |
 | throw | `It is folded lengthwise and laid over the {left/right} end of the sofa and down its front, inside the outline, in a few loose natural folds; it does not reach the floor` |
 
 **`{extra}`, לפי המוצר:**
@@ -92,7 +94,7 @@ The result shows exactly {pieces} new objects.
 | כרית, ציפית | `Its studio photo shows the empty flat cover; here the same cover is on a cushion` (רק אם כך הוא מצולם) |
 | שמיכה | `Its studio photo shows it folded in a stack; here the same blanket is in use, the same weave, edge and fringe` |
 | הדפס | `A thin plain {frame} frame, 1 cm wide, around a blank warm-white sheet. Nothing is drawn on the sheet`. סט: `{units} equal frames in one row, 6 cm apart` |
-| מנורה | `It is switched on: the shade glows evenly, warm, {kelvin} K. In daylight this is a gentle glow, with only a faint warm light on the wall right behind the shade. Unlike the other products it throws no shadow of itself on the wall: no dark shape of the lamp beside it and no shadow with a sharp edge, only a thin soft one where it touches the floor or the table. No cable, plug or switch of it is seen on its stand, on the wall or on the floor; those already in image 1 stay` |
+| מנורה | `It is switched on: the shade glows evenly, warm, {kelvin} K. In daylight this is a gentle glow, with only a faint warm light on the wall right behind the shade. That glow and that faint light are the one exception to the light rules below (only the light of image 1, no glow around a product); a light rim, a pale outline or a cut-out edge is wrong on the lamp too. Unlike the other products it throws no shadow of itself on the wall: no dark shape of the lamp beside it and no shadow with a sharp edge, only a thin soft one where it touches the floor or the table. No cable, plug or switch of it is seen on its stand, on the wall or on the floor; those already in image 1 stay` |
 | סל | `Empty, as sold` |
 | אגרטל | `Empty: no branch, no flower` |
 | פמוט | `With one plain cream candle, not lit` (בדף: "הנר לא כלול") |
