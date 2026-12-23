@@ -1,0 +1,124 @@
+{
+ "id": "mock45b-mock46-publish-2026-12-23",
+ "date": "2026-12-23",
+ "by": "render-agent",
+ "spend_usd": 0,
+ "hd_public": 0,
+ "qa": [
+  "status/qa/mock45-r2-qa.json (10 files)",
+  "status/qa/mock45-qa.json mock46_r2 (4 files)"
+ ],
+ "tool": "scripts/render/mock45/publish_m45b.py; checks scripts/render/mock45/rnd2_published.py (--sha, --who, one frame per process) and scripts/render/fb128_r4/repocheck4.py MB0",
+ "sha": "all 14 published files byte-identical to their QA copies (m45b: fixes.json sha256; m46: the QA prefixes 55c04d62, 82fce74d, 1ae8be1b, 32dbdf92) and to their assets/manifest.json rows",
+ "not_published": [
+  "assets/renders/dining/warm-modern/stage1-2026-11-20/layers/D1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png (QA FAIL, the original stays)"
+ ],
+ "tour_configs_reading_new_files": [
+  "dining.warm-modern.json",
+  "living-room.mediterranean.json",
+  "master.nordic.json",
+  "work.warm-modern.json"
+ ],
+ "tour_configs_still_reading_old_files": [],
+ "rnd2_published": {
+  "master.nordic.json": {
+   "frame": "master.nordic.json",
+   "published": [
+    "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502-m45b.png",
+    "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10-m46.png",
+    "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10-m46.png",
+    "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10-m46.png",
+    "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10-m46.png"
+   ],
+   "rnd2": {
+    "combos": 215,
+    "truncated": false,
+    "changed_outside_union": 0,
+    "slots": [
+     "curtains",
+     "throw",
+     "bedding",
+     "pillowcases",
+     "nightstand-vase",
+     "trinket-dish"
+    ],
+    "first_bad": null
+   },
+   "default_changed_px": 5196,
+   "default_changed_outside_old_new_regions": 0,
+   "all_zero": true
+  },
+  "work.warm-modern.json": {
+   "frame": "work.warm-modern.json",
+   "published": [
+    "assets/renders/work/warm-modern/stage1-2026-11-20/fb82/layers/W0/planter/planter-cj-cement-ribbed-belly-grey-m45b.png",
+    "assets/renders/work/warm-modern/stage1-2026-11-20/fb82/shadows/W0/planter/planter-cj-cement-ribbed-belly-grey-m45b.png",
+    "assets/renders/work/warm-modern/stage1-2026-11-20/layers/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15-m45b.png",
+    "assets/renders/work/warm-modern/stage1-2026-11-20/shadows/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15-fix1-m45b.png"
+   ],
+   "rnd2": {
+    "combos": 575,
+    "truncated": false,
+    "changed_outside_union": 0,
+    "slots": [
+     "rug",
+     "chair-throw",
+     "basket",
+     "waste-basket",
+     "bookends",
+     "desk-vase",
+     "wall-sconce",
+     "planter"
+    ],
+    "first_bad": null
+   },
+   "default_changed_px": 7876,
+   "default_changed_outside_old_new_regions": 0,
+   "all_zero": true
+  },
+  "living-room.mediterranean.json": {
+   "frame": "living-room.mediterranean.json",
+   "published": [
+    "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/planter/planter-mashtelaadhabait-wide-lip-42-fix1-m45b.png",
+    "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix2-m45b.png",
+    "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/planter/planter-mashtelaadhabait-wide-lip-42-fix1-m45b.png",
+    "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix2-m45b.png"
+   ],
+   "rnd2": {
+    "combos": 2,
+    "truncated": false,
+    "changed_outside_union": 0,
+    "slots": [
+     "cushions"
+    ],
+    "first_bad": null
+   },
+   "default_changed_px": 30275,
+   "default_changed_outside_old_new_regions": 0,
+   "all_zero": true
+  },
+  "dining.warm-modern.json": {
+   "frame": "dining.warm-modern.json",
+   "published": [
+    "assets/renders/dining/warm-modern/stage1-2026-11-20/layers/D1/table-runner/table-runner-aliexpress-french-linen-stonewash-40x140-caramel-fb77-m45b.png"
+   ],
+   "rnd2": {
+    "combos": 2,
+    "truncated": false,
+    "changed_outside_union": 0,
+    "slots": [
+     "centerpiece-vase"
+    ],
+    "first_bad": null
+   },
+   "default_changed_px": 4465,
+   "default_changed_outside_old_new_regions": 0,
+   "all_zero": true
+  }
+ },
+ "repocheck4_MB0": "MB0 rows 11 lights 2 wheels [curtains, throw, bedding, pillowcases, nightstand-vase, trinket-dish] combos 216 changed outside union 0 | all identical to scratch",
+ "all_zero": true,
+ "write_pin": [
+  "living-room.mediterranean (site/tools/tour/living-room.mediterranean.pin.json pins the 4 old wall-decor and olive files); master.nordic, work.warm-modern and dining.warm-modern have no pin"
+ ]
+}

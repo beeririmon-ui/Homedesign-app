@@ -17,9 +17,15 @@
    "step": "d-curtains3",
    "z": 10,
    "shadow_z": 9,
-   "layer": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+   "layer": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502-m45b.png",
    "shadow": "shadows/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
-   "blend": "layer: straight alpha over; shadow: multiply, under the layer"
+   "blend": "layer: straight alpha over; shadow: multiply, under the layer",
+   "mock45_m45b": {
+    "qa": "status/qa/mock45-r2-qa.json (nordic-MB0-curtains): PASS",
+    "record": "$HD_SCRATCH/mock45b/fixes.json",
+    "date": "2026-12-23",
+    "previous_layer": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
+   }
   },
   {
    "slot": "bedding",
@@ -27,7 +33,7 @@
    "step": "d-bedding",
    "z": 20,
    "shadow_z": 19,
-   "layer": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png",
+   "layer": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1-m45.png",
    "shadow": "shadows/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png",
    "blend": "layer: straight alpha over; shadow: multiply, under the layer",
    "card": "data/products/master/bedding/bedding-cj-washed-linen-natural-set.json",
@@ -55,6 +61,12 @@
      1526
     ],
     "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged"
+   },
+   "mock45_m45": {
+    "qa": "status/qa/mock45-qa.json fixes[\"nordic-MB0-bedding-throw\"]: PASS",
+    "record": "$HD_SCRATCH/mock45/fixes.json",
+    "date": "2026-12-23",
+    "previous_layer": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png"
    }
   },
   {
@@ -118,7 +130,7 @@
    "step": "d-throw",
    "z": 50,
    "shadow_z": 49,
-   "layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png",
+   "layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1-m45.png",
    "shadow": "shadows/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
    "blend": "layer: straight alpha over; shadow: multiply, under the layer",
    "card": "data/products/master/throw/throw-cj-waffle-blanket-200x230-beige.json",
@@ -146,6 +158,12 @@
      1382
     ],
     "shadow": "unchanged (b1 shadow byte-identical)"
+   },
+   "mock45_m45": {
+    "qa": "status/qa/mock45-qa.json fixes[\"nordic-MB0-bedding-throw\"]: PASS",
+    "record": "$HD_SCRATCH/mock45/fixes.json",
+    "date": "2026-12-23",
+    "previous_layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png"
    }
   },
   {
@@ -272,8 +290,8 @@
    "step": "d-right",
    "z": 100,
    "shadow_z": 99,
-   "layer": "layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
-   "shadow": "shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+   "layer": "layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10-m46.png",
+   "shadow": "shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10-m46.png",
    "blend": "layer: straight alpha over; shadow: multiply, under the layer",
    "card": "data/products/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.json",
    "rnd2": {
@@ -286,7 +304,14 @@
    },
    "qa": "status/qa/fb128-nordic-wheels-qa.json round10.layers.MB0.d-right/r10: PASS (R9-1 and R9-3 closed)",
    "source": "scratch d-right/r10 (scripts/render/fb128_r10/post10.py), sha256 = round10.code_fixes_B",
-   "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-right.json"
+   "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-right.json",
+   "mock46_m46": {
+    "qa": "status/qa/mock45-qa.json mock46_r2 (mock46-MB0-lamp-leg): PASS",
+    "record": "$HD_SCRATCH/mock46 (scripts/render/mock46/move_leg.py r2)",
+    "date": "2026-12-23",
+    "previous_layer": "layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+    "previous_shadow": "shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png"
+   }
   },
   {
    "slot": "magazine-holder",
@@ -294,8 +319,8 @@
    "step": "d-magazine",
    "z": 110,
    "shadow_z": 109,
-   "layer": "layers/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
-   "shadow": "shadows/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
+   "layer": "layers/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10-m46.png",
+   "shadow": "shadows/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10-m46.png",
    "blend": "layer: straight alpha over; shadow: multiply, under the layer",
    "card": "data/products/magazine-holder/magazine-holder-cj-felt-log-basket.json",
    "rnd2": {
@@ -309,7 +334,15 @@
    "qa": "status/qa/fb128-nordic-wheels-qa.json round10.layers.MB0.d-magazine/r10: PASS (R9-2 closed)",
    "source": "scratch d-magazine/r10 (scripts/render/fb128_r10/post10.py), sha256 = round10.code_fixes_B",
    "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-right.json",
-   "goes_with": "d-right (floor-lamp): the lamp's lower middle leg lives in this layer; published together"
+   "goes_with": "d-right (floor-lamp): since MOCK46 (2026-12-23, -m46) the lamp's lower middle leg lives in the floor-lamp layer, with its own shadow; this basket layer holds the basket only (one component) and keeps its cast shadow. The two rows were published together",
+   "mock46_m46": {
+    "qa": "status/qa/mock45-qa.json mock46_r2 (mock46-MB0-lamp-leg): PASS",
+    "record": "$HD_SCRATCH/mock46 (scripts/render/mock46/move_leg.py r2)",
+    "date": "2026-12-23",
+    "previous_layer": "layers/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
+    "goes_with_before": "d-right (floor-lamp): the lamp's lower middle leg lives in this layer; published together",
+    "previous_shadow": "shadows/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png"
+   }
   }
  ],
  "wheels": {
@@ -329,17 +362,17 @@
      "slot": "curtains",
      "product": "curtains-aliexpress-linen-blend-s-fold-180502",
      "card": "data/products/curtains/curtains-aliexpress-linen-blend-s-fold-180502.json",
-     "layer": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "layer": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502-m45b.png",
      "shadow": "shadows/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
      "studio": "assets/renders/wheel-studio/warm-modern/living-room/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-curtains3.json",
      "source": "the frame's default row of this manifest (unchanged)",
-     "alpha_px": null,
+     "alpha_px": 191795,
      "bbox_px": [
-      331,
-      4,
-      565,
-      1329
+      330,
+      3,
+      566,
+      1330
      ],
      "rnd2": {
       "changed_outside": 0
@@ -368,7 +401,20 @@
       "note": "low: soft vertical ghost by the sill and the known notch at the nightstand corner, under the x2 threshold"
      },
      "light": null,
-     "default": true
+     "default": true,
+     "mock45_m45b": {
+      "qa": "status/qa/mock45-r2-qa.json (nordic-MB0-curtains): PASS",
+      "record": "$HD_SCRATCH/mock45b/fixes.json",
+      "date": "2026-12-23",
+      "previous_layer": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+      "alpha_px_field_before": null,
+      "bbox_px_field_before": [
+       331,
+       4,
+       565,
+       1329
+      ]
+     }
     },
     "curtains-cj-japanese-linen-half-shade": {
      "step": "v-curtains-2",
@@ -493,12 +539,12 @@
      "slot": "throw",
      "product": "throw-cj-waffle-blanket-200x230-beige",
      "card": "data/products/master/throw/throw-cj-waffle-blanket-200x230-beige.json",
-     "layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png",
+     "layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1-m45.png",
      "shadow": "shadows/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
      "studio": "assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-throw-1.webp",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-throw.json",
      "source": "the frame's default row of this manifest",
-     "alpha_px": 184247,
+     "alpha_px": 184378,
      "shadow_px": 16895,
      "bbox_px": [
       383,
@@ -555,6 +601,19 @@
        1001,
        2399,
        1403
+      ]
+     },
+     "mock45_m45": {
+      "qa": "status/qa/mock45-qa.json fixes[\"nordic-MB0-bedding-throw\"]: PASS",
+      "record": "$HD_SCRATCH/mock45/fixes.json",
+      "date": "2026-12-23",
+      "previous_layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png",
+      "alpha_px_field_before": 184247,
+      "bbox_px_field_before": [
+       383,
+       1003,
+       2398,
+       1382
       ]
      }
     },
@@ -704,18 +763,18 @@
      "slot": "bedding",
      "product": "bedding-cj-washed-linen-natural-set",
      "card": "data/products/master/bedding/bedding-cj-washed-linen-natural-set.json",
-     "layer": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png",
+     "layer": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1-m45.png",
      "shadow": "shadows/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png",
      "studio": "assets/renders/wheel-studio/warm-modern/master/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m.png",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-bedding.json",
      "source": "the frame's default row of this manifest (published round 6, -r5 files)",
-     "alpha_px": 1161820,
+     "alpha_px": 1161713,
      "shadow_px": 25697,
      "bbox_px": [
-      141,
-      870,
-      2579,
-      1525
+      205,
+      869,
+      2509,
+      1526
      ],
      "rnd2": {
       "changed_outside": 0
@@ -760,6 +819,19 @@
       ],
       "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
       "alpha_px_field_before": 1239863
+     },
+     "mock45_m45": {
+      "qa": "status/qa/mock45-qa.json fixes[\"nordic-MB0-bedding-throw\"]: PASS",
+      "record": "$HD_SCRATCH/mock45/fixes.json",
+      "date": "2026-12-23",
+      "previous_layer": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png",
+      "alpha_px_field_before": 1161820,
+      "bbox_px_field_before": [
+       141,
+       870,
+       2579,
+       1525
+      ]
      }
     },
     "bedding-cj-cotton-linen-gauze-cover-natural-220x240": {
@@ -1198,17 +1270,17 @@
      "slot": "curtains",
      "product": "curtains-aliexpress-linen-blend-s-fold-180502",
      "card": "data/products/curtains/curtains-aliexpress-linen-blend-s-fold-180502.json",
-     "layer": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+     "layer": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502-m45b.png",
      "shadow": "shadows/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
      "studio": "assets/renders/wheel-studio/warm-modern/living-room/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-curtains3.json",
      "source": "the frame's default row of this manifest (unchanged)",
-     "alpha_px": null,
+     "alpha_px": 191795,
      "bbox_px": [
-      331,
-      4,
-      565,
-      1329
+      330,
+      3,
+      566,
+      1330
      ],
      "rnd2": {
       "changed_outside": 0
@@ -1237,7 +1309,20 @@
       "note": "low: soft vertical ghost by the sill and the known notch at the nightstand corner, under the x2 threshold"
      },
      "light": null,
-     "default": true
+     "default": true,
+     "mock45_m45b": {
+      "qa": "status/qa/mock45-r2-qa.json (nordic-MB0-curtains): PASS",
+      "record": "$HD_SCRATCH/mock45b/fixes.json",
+      "date": "2026-12-23",
+      "previous_layer": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+      "alpha_px_field_before": null,
+      "bbox_px_field_before": [
+       331,
+       4,
+       565,
+       1329
+      ]
+     }
     },
     "curtains-cj-japanese-linen-half-shade": {
      "step": "v-curtains-2",
@@ -1437,12 +1522,12 @@
      "slot": "throw",
      "product": "throw-cj-waffle-blanket-200x230-beige",
      "card": "data/products/master/throw/throw-cj-waffle-blanket-200x230-beige.json",
-     "layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png",
+     "layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1-m45.png",
      "shadow": "shadows/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5.png",
      "studio": "assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-throw-1.webp",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-throw.json",
      "source": "the frame's default row of this manifest",
-     "alpha_px": 184247,
+     "alpha_px": 184378,
      "shadow_px": 16895,
      "bbox_px": [
       383,
@@ -1499,6 +1584,19 @@
        1001,
        2399,
        1403
+      ]
+     },
+     "mock45_m45": {
+      "qa": "status/qa/mock45-qa.json fixes[\"nordic-MB0-bedding-throw\"]: PASS",
+      "record": "$HD_SCRATCH/mock45/fixes.json",
+      "date": "2026-12-23",
+      "previous_layer": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png",
+      "alpha_px_field_before": 184247,
+      "bbox_px_field_before": [
+       383,
+       1003,
+       2398,
+       1382
       ]
      }
     },
@@ -1678,18 +1776,18 @@
      "slot": "bedding",
      "product": "bedding-cj-washed-linen-natural-set",
      "card": "data/products/master/bedding/bedding-cj-washed-linen-natural-set.json",
-     "layer": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png",
+     "layer": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1-m45.png",
      "shadow": "shadows/MB0/bedding/bedding-cj-washed-linen-natural-set-r5.png",
      "studio": "assets/renders/wheel-studio/warm-modern/master/bedding/bedding-cj-washed-linen-natural-set-natural-linen-1-8m.png",
      "prompt_record": "assets/prompts/fb128-nordic-wheels-2026-12-19/MB0-d-bedding.json",
      "source": "the frame's default row of this manifest (published round 6, -r5 files)",
-     "alpha_px": 1161820,
+     "alpha_px": 1161713,
      "shadow_px": 25697,
      "bbox_px": [
-      141,
-      870,
-      2579,
-      1525
+      205,
+      869,
+      2509,
+      1526
      ],
      "rnd2": {
       "changed_outside": 0
@@ -1734,6 +1832,19 @@
       ],
       "note": "halo-sweep fix (scripts/render/halo_scan.py): alpha only lowered (islands / bbox frame lines / ramp) or RGB decontaminated; shadow unchanged",
       "alpha_px_field_before": 1239863
+     },
+     "mock45_m45": {
+      "qa": "status/qa/mock45-qa.json fixes[\"nordic-MB0-bedding-throw\"]: PASS",
+      "record": "$HD_SCRATCH/mock45/fixes.json",
+      "date": "2026-12-23",
+      "previous_layer": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png",
+      "alpha_px_field_before": 1161820,
+      "bbox_px_field_before": [
+       141,
+       870,
+       2579,
+       1525
+      ]
      }
     },
     "bedding-cj-cotton-linen-gauze-cover-natural-220x240": {
@@ -2492,6 +2603,109 @@
     "old": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5.png",
     "new": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-light-grey-r5-b1.png",
     "shadow": "unchanged"
+   }
+  ]
+ },
+ "mock45_m45": {
+  "date": "2026-12-23",
+  "brief": "MOCK45 round 2: publish the QA-passed $0 edge fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/mock45-qa.json",
+  "status": "QA-passed (status/qa/mock45-qa.json, MOCK45 $0 edge fix of the previous file); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/mock45/publish_m45.py",
+  "previous": "git history of this file",
+  "new_files_suffix": "-m45",
+  "repointed": [
+   {
+    "old": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png",
+    "new": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1-m45.png",
+    "key": "layer"
+   },
+   {
+    "old": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png",
+    "new": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1-m45.png",
+    "key": "layer"
+   },
+   {
+    "old": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png",
+    "new": "layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1-m45.png",
+    "key": "layer"
+   },
+   {
+    "old": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png",
+    "new": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1-m45.png",
+    "key": "layer"
+   },
+   {
+    "old": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png",
+    "new": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1-m45.png",
+    "key": "layer"
+   },
+   {
+    "old": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png",
+    "new": "layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1-m45.png",
+    "key": "layer"
+   }
+  ]
+ },
+ "mock45_m45b": {
+  "date": "2026-12-23",
+  "brief": "MOCK45 round 2: publish the QA-passed $0 edge fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/mock45-r2-qa.json",
+  "tool": "scripts/render/mock45/publish_m45b.py",
+  "previous": "git history of this file",
+  "new_files_suffix": "-m45b",
+  "repointed": [
+   {
+    "old": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+    "new": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502-m45b.png",
+    "key": "layer",
+    "at": "/layers[0]"
+   },
+   {
+    "old": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+    "new": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502-m45b.png",
+    "key": "layer",
+    "at": "/wheels/curtains/sets/curtains-aliexpress-linen-blend-s-fold-180502"
+   },
+   {
+    "old": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+    "new": "layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502-m45b.png",
+    "key": "layer",
+    "at": "/curtains/wheel/sets/curtains-aliexpress-linen-blend-s-fold-180502"
+   }
+  ]
+ },
+ "mock46_m46": {
+  "date": "2026-12-23",
+  "brief": "MOCK46 r2: the nordic MB0 floor-lamp leg moved out of the basket layer, with its own shadow (published together, HD_PUBLIC=0)",
+  "qa": "status/qa/mock45-qa.json mock46_r2",
+  "tool": "scripts/render/mock45/publish_m45b.py",
+  "previous": "git history of this file",
+  "new_files_suffix": "-m46",
+  "repointed": [
+   {
+    "old": "layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+    "new": "layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10-m46.png",
+    "key": "layer",
+    "at": "/layers[9]"
+   },
+   {
+    "old": "layers/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
+    "new": "layers/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10-m46.png",
+    "key": "layer",
+    "at": "/layers[10]"
+   },
+   {
+    "old": "shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+    "new": "shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10-m46.png",
+    "key": "shadow",
+    "at": "/layers[9]"
+   },
+   {
+    "old": "shadows/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
+    "new": "shadows/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10-m46.png",
+    "key": "shadow",
+    "at": "/layers[10]"
    }
   ]
  }

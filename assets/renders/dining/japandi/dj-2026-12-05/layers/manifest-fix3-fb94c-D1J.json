@@ -337,19 +337,32 @@
      "z": 56,
      "shadow_z": 55,
      "default": true,
-     "layer": "layers/D1/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders-fix1.png",
+     "layer": "layers/D1/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders-fix1-m45.png",
      "shadow": "shadows/D1/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders-fix1.png",
-     "alpha_px": 9496,
+     "alpha_px": 9454,
      "shadow_px": 8972,
      "bbox_px": [
       570,
       744,
-      743,
-      934
+      742,
+      933
      ],
      "sold": "yes / to price (brief ch. 5)",
      "changed_in_fix1": true,
-     "pix_gate": true
+     "pix_gate": true,
+     "mock45_m45": {
+      "qa": "status/qa/mock45-qa.json fixes[\"japandi-D1-candles\"]: PASS",
+      "record": "$HD_SCRATCH/mock45/fixes.json",
+      "date": "2026-12-23",
+      "previous_layer": "layers/D1/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders-fix1.png",
+      "alpha_px_field_before": 9496,
+      "bbox_px_field_before": [
+       570,
+       744,
+       743,
+       934
+      ]
+     }
     },
     {
      "slot": "vase-sprig",
@@ -883,5 +896,21 @@
    "layers/D1/centerpiece-vase/vase-cj-matte-frosted-tapered-28-fix1-fb94.png": "layers/D1/centerpiece-vase/vase-cj-matte-frosted-tapered-28-fix1-fb94c.png",
    "layers/D1/centerpiece-vase/vase-cj-coarse-sand-white-tall-fix1.png": "layers/D1/centerpiece-vase/vase-cj-coarse-sand-white-tall-fix1-fb94c.png"
   }
+ },
+ "mock45_m45": {
+  "date": "2026-12-23",
+  "brief": "MOCK45 round 2: publish the QA-passed $0 edge fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/mock45-qa.json",
+  "status": "QA-passed (status/qa/mock45-qa.json, MOCK45 $0 edge fix of the previous file); HD_PUBLIC=0 only (rule 7)",
+  "tool": "scripts/render/mock45/publish_m45.py",
+  "previous": "git history of this file",
+  "new_files_suffix": "-m45",
+  "repointed": [
+   {
+    "old": "layers/D1/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders-fix1.png",
+    "new": "layers/D1/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders-fix1-m45.png",
+    "key": "layer"
+   }
+  ]
  }
 }

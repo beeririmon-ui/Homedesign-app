@@ -263,15 +263,15 @@
    "z": 32,
    "shadow_z": 31,
    "default": true,
-   "layer": "layers/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15.png",
-   "shadow": "shadows/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15-fix1.png",
-   "alpha_px": 163576,
-   "shadow_px": 267119,
+   "layer": "layers/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15-m45b.png",
+   "shadow": "shadows/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15-fix1-m45b.png",
+   "alpha_px": 155712,
+   "shadow_px": 239962,
    "bbox_px": [
-    531,
-    570,
-    940,
-    1346
+    532,
+    571,
+    937,
+    1345
    ],
    "sold": true,
    "temporary_repeat": true,
@@ -284,7 +284,22 @@
     "how": "code",
     "code": "contact with the floor added to its shadow in code"
    },
-   "shadow_before_fix1": "shadows/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15.png"
+   "shadow_before_fix1": "shadows/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15.png",
+   "mock45_m45b": {
+    "qa": "status/qa/mock45-r2-qa.json (wm-W0-planter-beige): PASS",
+    "record": "$HD_SCRATCH/mock45b/fixes.json",
+    "date": "2026-12-23",
+    "previous_layer": "layers/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15.png",
+    "alpha_px_field_before": 163576,
+    "bbox_px_field_before": [
+     531,
+     570,
+     940,
+     1346
+    ],
+    "previous_shadow": "shadows/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15-fix1.png",
+    "shadow_px_field_before": 267119
+   }
   },
   {
    "slot": "magazine-holder",
@@ -730,5 +745,27 @@
    "shadows/desk-organizer/desk-organizer-cj-cave-stone-pen-cup-8x11-cream-yellow.png": "shadows/desk-organizer/desk-organizer-cj-cave-stone-pen-cup-8x11-cream-yellow-fb94b.png",
    "shadows/desk-organizer/desk-organizer-cj-cave-stone-pen-cup-8x11-cream-yellow-fb94.png": "shadows/desk-organizer/desk-organizer-cj-cave-stone-pen-cup-8x11-cream-yellow-fb94b.png"
   }
+ },
+ "mock45_m45b": {
+  "date": "2026-12-23",
+  "brief": "MOCK45 round 2: publish the QA-passed $0 edge fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/mock45-r2-qa.json",
+  "tool": "scripts/render/mock45/publish_m45b.py",
+  "previous": "git history of this file",
+  "new_files_suffix": "-m45b",
+  "repointed": [
+   {
+    "old": "layers/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15.png",
+    "new": "layers/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15-m45b.png",
+    "key": "layer",
+    "at": "/layers[9]"
+   },
+   {
+    "old": "shadows/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15-fix1.png",
+    "new": "shadows/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15-fix1-m45b.png",
+    "key": "shadow",
+    "at": "/layers[9]"
+   }
+  ]
  }
 }

@@ -261,15 +261,15 @@
    "z": 32,
    "shadow_z": 31,
    "default": true,
-   "layer": "layers/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15.png",
+   "layer": "layers/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15-m45b.png",
    "shadow": "shadows/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15.png",
-   "alpha_px": 163576,
+   "alpha_px": 155712,
    "shadow_px": 267119,
    "bbox_px": [
-    531,
-    570,
-    940,
-    1346
+    532,
+    571,
+    937,
+    1345
    ],
    "sold": true,
    "temporary_repeat": true,
@@ -281,6 +281,19 @@
     "date": "2026-11-26",
     "how": "code",
     "code": "contact with the floor added to its shadow in code"
+   },
+   "mock45_m45b": {
+    "qa": "status/qa/mock45-r2-qa.json (wm-W0-planter-beige): PASS",
+    "record": "$HD_SCRATCH/mock45b/fixes.json",
+    "date": "2026-12-23",
+    "previous_layer": "layers/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15.png",
+    "alpha_px_field_before": 163576,
+    "bbox_px_field_before": [
+     531,
+     570,
+     940,
+     1346
+    ]
    }
   },
   {
@@ -3066,5 +3079,21 @@
    "shadows/desk-tray/pool-cj-travertine-organic-tray-24.png": "shadows/desk-tray/pool-cj-travertine-organic-tray-24-fb94.png",
    "shadows/desk-vase/vase-cj-faceted-cream-large.png": "shadows/desk-vase/vase-cj-faceted-cream-large-fb94.png"
   }
+ },
+ "mock45_m45b": {
+  "date": "2026-12-23",
+  "brief": "MOCK45 round 2: publish the QA-passed $0 edge fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/mock45-r2-qa.json",
+  "tool": "scripts/render/mock45/publish_m45b.py",
+  "previous": "git history of this file",
+  "new_files_suffix": "-m45b",
+  "repointed": [
+   {
+    "old": "layers/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15.png",
+    "new": "layers/planter/planter-cj-cement-ribbed-belly-beige-large-rhapis-fb15-m45b.png",
+    "key": "layer",
+    "at": "/layers[9]"
+   }
+  ]
  }
 }

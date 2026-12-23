@@ -1,0 +1,320 @@
+{
+  "id": "mock45-qa-2026-12-23",
+  "date": "2026-12-23",
+  "by": "qa-agent",
+  "spend_usd": 0,
+  "scope": "MOCK45 (status/backlog-low.md MOCK45-L2, MOCK45-L3): only what changed. (1) The 8 fixed files of the 5 code fixes in $HD_SCRATCH/mock45/<repo path>, against the published originals. (2) An eye check of the top 10 of status/mock45-edge-scan-2026-12-23.json ranked. Judged at x1 and x2 on each frame's own plate, in the tour's stack order (scripts/render/mock45/tourstack.py; for the dining frames with a frame_id it is filtered by frame, see tool_findings T1). Nothing rendered, spent, published or approved.",
+  "inputs": [
+    "docs/studio-rules-digest.md (EFF1.2, EFF1.3, RND2)",
+    ".claude/skills/room-wheel/SKILL.md (6, 10)",
+    "status/backlog-low.md MOCK45-L2, MOCK45-L3",
+    "status/mock45-edge-scan-2026-12-23.json",
+    "scripts/render/mock45/ (tourstack.py, sheet.py, rnd2_check.py)",
+    "$HD_SCRATCH/mock45/fixes.json, rnd2.json",
+    "assets/renders/mock45-2026-12-23/sheet.jpg"
+  ],
+  "method": {
+    "integrity": "the sha256 of all 8 scratch files matches fixes.json; all 8 published originals match published_sha256",
+    "fidelity": "a per-pixel check between each original and its fix (the vase compared after the 21 px shift): the RGB of pixels that are opaque in both files is unchanged in every layer except the sconces (187 inpainted speck pixels). The vase is a pure integer shift, identical to the original (np.array_equal), with no alpha above row 21 lost",
+    "eye": "before/after crops composed with tourstack.Stack and the scratch overrides, at x2 and at x3 to x6 for detail. Verdicts are taken at x1 and x2 only (EFF1.3)",
+    "shadow_direction": "the offset of each wall product's shadow, from layer centroid to shadow centroid outside the layer, in master.warm-modern: wall shelf (+30, +32), framed-art (+106, +41) and (+72, +28), shelf vases (+54, +24) and (+49, +25). The light falls right and down",
+    "rnd2": "scripts/render/mock45/rnd2_check.py re-run independently (scratchpad qa45/rnd2-qa.log): master.warm-modern 35 combos, master.nordic 215, dining.japandi 2, living-room.modern-country 0 (no wheel). changed_outside_union 0 and default_changed_outside_old_new_regions 0 in every frame. RND2 all zero: reproduced"
+  },
+  "verdict": "4 of the 5 fixes PASS (publish 7 files); nordic MB0 curtains FAIL (keep the original; the code fix needs redoing). Top 10: 3 real visible defects that code can fix (ranks 1, 5/6, 8), 1 minor code fix (rank 7), 5 not defects (ranks 2, 3, 4, 9, 10). No retake is needed now.",
+  "fixes": [
+    {
+      "item": "wm-MB0-bedside-sconces (layer + shadow)",
+      "files": [
+        "assets/renders/master/warm-modern/stage1-2026-11-17/layers/bedside-sconces/wall-sconce-cj-travertine-cone-walnut-fb15.png",
+        "assets/renders/master/warm-modern/stage1-2026-11-17/shadows/bedside-sconces/wall-sconce-cj-travertine-cone-walnut-fb15.png"
+      ],
+      "result": "PASS",
+      "publish": true,
+      "fidelity": "pass: the travertine cones and walnut discs keep their colour and shape. Only alpha was lowered, plus 187 speck pixels inpainted and the restored 128 px corner",
+      "left_cone_corner": "pass at x1 and x2: the restored corner continues the cone line and reads as flat-coloured travertine. At x6 it has no texture and lacks the thin light lip of the cone's bottom rim. This is under the visibility threshold (for information only)",
+      "shadow": "pass: the new shadow is one-sided, offset (+7, +4), right and a little down. This is the same direction as every wall product in the frame (shelf, art and shelf vases, all right and down). The old shadow went all the way round, which was the halo the owner saw. It is gone",
+      "pasted_test": "before: fail (a ghost light crescent and specks beside the right disc, toothed disc rims, a cut-off corner on the left cone, and a dark ring all round). after: pass at x1 and x2. The cones sit on the wall with a cast shadow",
+      "rnd2": "pass (35 combos, 0 px)",
+      "for_information": "the left disc's right rim keeps a faint 2-3 px double edge at x2 (unchanged from before, not introduced by the fix)"
+    },
+    {
+      "item": "nordic-MB0-curtains",
+      "files": [
+        "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
+      ],
+      "result": "FAIL",
+      "publish": false,
+      "fidelity": "pass: the RGB is unchanged and alpha was only raised (664 px)",
+      "why": "the fix closed only the top 45 rows of the tear (y about 200-246). Between the detached left hem strip and the curtain body, a gap 8-12 px wide stays fully transparent for 216 rows (x about 383-393, y 246-479, alpha < 20). It shows the window frame of the plate as a light vertical slit, visible at x2 (and on the sheet's after detail). The partial fill also adds a new horizontal step at y about 246, where the closed part ends. fixes.json says the tear over 'x 377-390, y 200-470' was closed; it was not",
+      "pasted_test": "before: fail. after: still fail (the hem strip still reads as a loose ribbon beside the curtain)",
+      "rnd2": "pass (215 combos in master.nordic, 0 px)",
+      "fix": "render-agent, $0 code: fill the whole gap x 383-393, y 246-479 with alpha only raised and the local curtain colour, the same way as the 200-246 part, so the hem strip joins the body over its full height. Or, if the strip is not part of the product's edge, drop the detached strip back to the body's own edge. Then QA eye once (EFF1.3)."
+    },
+    {
+      "item": "nordic-MB0-bedding (r5-h1) and throw beige (r5-b1)",
+      "files": [
+        "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png",
+        "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png"
+      ],
+      "result": "PASS",
+      "publish": true,
+      "fidelity": "pass: the RGB is unchanged. The bedding only had alpha lowered (190 px); the throw only had alpha raised (217 px)",
+      "shadow": "unchanged (not touched)",
+      "pasted_test": "bedding: the dark ragged fragments on the sheet top edge (x 620-680, y 1005-1045) are gone at x2, so it passes. throw: the light slit under its top edge (x 2113-2137, y 1087-1097) and the drape notches are closed, so it passes",
+      "rnd2": "pass (215 combos, 0 px)",
+      "for_information": [
+        "bedding, left cover edge: the fix changed 0 px here. The light-grey wedge beside it is the plate's bed frame (as render-agent says), but its hard vertical left edge at x about 300, y about 1340-1420 is the layer's own edge: the layer carries dark wall pixels over the plate's bed frame there (plate RGB about 210 under, composite about 51). At x2 it reads as a bed-post corner, not as a cut, so it is under the threshold. It belongs with FB-R1-L2 (the same pattern in MB1) if the designer wants it.",
+        "throw frame: faint dark specks beside the hanging strand at about x 2387-2403, y 1127-1180 belong to a neighbouring slot, not to the throw. They show only at x3"
+      ]
+    },
+    {
+      "item": "japandi-D1-candle-holders",
+      "files": [
+        "assets/renders/dining/japandi/dj-2026-12-05/layers/D1/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders-fix1.png"
+      ],
+      "result": "PASS",
+      "publish": true,
+      "fidelity": "pass: the RGB is unchanged and alpha was only lowered (1155 px). The lava holders are untouched, and the candles keep their ivory colour. The removed rim was wall colour, not candle",
+      "shadow": "unchanged (not touched)",
+      "pasted_test": "before: fail (a light rim round both candles at x2). after: pass at x1. At x2 two traces are left, at the edge of visibility: 1-2 px bumps on the left candle's right edge (y about 775-785) and a small shoulder step on the left side of the right candle's tip. The candles are filler (rule c.1) and no product shape is wrong, so no retake",
+      "rnd2": "pass (2 combos, 0 px)",
+      "backlog_low": "the right candle tip's shoulder step, and the left candle's bumps, if the designer wants them gone: about 10 px in code, or one Gemini 2K edit (about $0.13). Not needed for launch"
+    },
+    {
+      "item": "mc-M0-vase (moved up 21 px, new contact shadow)",
+      "files": [
+        "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+        "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/vase/vase-cj-whitewashed-terracotta-amphora-28.png"
+      ],
+      "result": "PASS",
+      "publish": true,
+      "fidelity": "pass: a pure integer shift. Shifted back, the file is identical to the original, and nothing is lost at the top (rows 0-20 of the original were empty). Shape, colour and size are unchanged",
+      "shadow": "pass: a thin contact shadow on the sill top under the foot, which grounds the vase at x2. The sill is lit from the window behind, so a short contact line toward the camera is right. At x3 it reads slightly cool and hard (for information only)",
+      "pasted_test": "before: fail (the foot hangs about 21 px below the sill line over the green panelling, with nothing under it). after: pass at x1 and x2. It stands on the sill",
+      "rnd2": "no wheel in this frame (0 combos); the default composite changes only inside the old and new regions",
+      "publish_condition": "the tour's generated product box for this option (site/.generated/tour.living-room.modern-country.json slots[5].options[0].box, v 0.4105-0.5752 = y 628-880) is the old place. Rebuild the tour data (make-tour-rooms, with --write-pin for the changed sha256) after publishing, so the close-up box and highlight follow the 21 px move. Otherwise the box stays about 1.4% of the height too low. This is frontend-dev's step at publish, not a defect in the file."
+    }
+  ],
+  "top10": [
+    {
+      "rank": 1,
+      "frame": "dining.warm-modern.json",
+      "slot": "curtains",
+      "layer": "assets/renders/dining/warm-modern/stage1-2026-11-20/layers/D1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png",
+      "class": "real visible defect, fixable in code",
+      "what": "white islands and broken bits of the curtain hem around the chair top, the table edge and under the table (about x 400-740, y 850-1050). They read as white specks at x2 and are already noticeable at x1. Re-checked with the frame filtered to D1 (tool_findings T1): they are real. This is the main tour style, so the customer sees it",
+      "fix": "render-agent, $0: drop the curtain's low-alpha islands and the hem pieces below the furniture's top edge that sit on the plate's chair and table (alpha only lowered), then QA x2",
+      "also_seen_in_this_crop": "D1 candle-holders (warm-modern): a flat dark parallelogram shadow right of the holder on the table (about x 690-740, y 905-920 in the plate), visible at x2. The same frame's table-runner has a frayed dark notched front edge. Both are outside the top 10; logged for the next scan, not ranked here"
+    },
+    {
+      "rank": 2,
+      "frame": "master.modern-country.json",
+      "slot": "bedding (option cotton-linen-gauze r2)",
+      "class": "not a defect",
+      "what": "the flags are the soft ramps of the fabric edge and the layer's bbox lines. At x2 the cover edges by both nightstands and the fringe spot at x 2025-2058, y 1256 are clean"
+    },
+    {
+      "rank": 3,
+      "frame": "dining-d2.japandi.json",
+      "slot": "tea-towel",
+      "class": "not a defect",
+      "what": "the shadow-ring is on a near-black cabinet, where the shadow cannot be seen. The towel edges are clean at x2"
+    },
+    {
+      "rank": 4,
+      "frame": "dining-d2.nordic.json (scan) -> really dining.nordic.json (D1N)",
+      "slot": "dining-rug",
+      "class": "not a defect (scan artefact)",
+      "what": "the row belongs to frame D1N, but the scan composed it on the D2N plate (tool_findings T1), where it wipes out furniture that is not there. On its own D1N plate the rug and the bench legs are clean at x2"
+    },
+    {
+      "rank": 5,
+      "frame": "work.warm-modern.json",
+      "slot": "planter (beige, default)",
+      "class": "real visible defect, fixable in code",
+      "what": "the rhapis layer carries the original light wall colour in the gaps between the fronds, mostly on the right half (about x 830-940, y 730-910). Over the darker cast shadow on the wall it shows at x2 as pale patches round the leaves, the 'halo/pasted' look. The edge flags (jag) on the frond tips are minor",
+      "fix": "render-agent, $0: key out the carried wall pixels inside the frond gaps (alpha only lowered where the colour matches the unshadowed plate wall), then QA x2. If keying eats the thin fronds, a retake is the fallback: 1 Gemini 2K edit, about $0.13 (designer's decision)"
+    },
+    {
+      "rank": 6,
+      "frame": "work.warm-modern.json",
+      "slot": "planter (grey option, fb82)",
+      "class": "real visible defect, fixable in code",
+      "what": "the same plant pixels as rank 5 (same geometry and the same scores), so it has the same carried-wall patches between the fronds",
+      "fix": "the same code pass as rank 5, applied to both files"
+    },
+    {
+      "rank": 7,
+      "frame": "living-room.mediterranean.json",
+      "slot": "wall-decor (niche trio)",
+      "class": "real visible defect, fixable in code (minor)",
+      "what": "the middle bottle (x 2427-2461, y 862-937) has a 1-2 px light cut rim on its right edge and a dark shading on both sides. At x2 it looks slightly cut out. The right jar's left edge has a small light notch. It is small, in a menu style, and soft at x1",
+      "fix": "render-agent, $0: trim the 1-2 px light rim (alpha only lowered), and make the bottle's shadow one-sided, toward the frame's light. Backlog-low unless it is grouped with the rank 8 pass"
+    },
+    {
+      "rank": 8,
+      "frame": "living-room.mediterranean.json",
+      "slot": "planter (olive in wide-lip pot)",
+      "class": "real visible defect, fixable in code",
+      "what": "two things show at x2: (a) a light horizontal seam with a stray stub across the olive trunk (about x 1000-1030, y 1128-1132); (b) a pale ghost halo of the pot's outline on the wall, in light arcs left and right of the pot above the rim (about x 900-960 and 1080-1120, y 1060-1200). This is the light 'silhouette' the owner described",
+      "fix": "render-agent, $0: inpaint the trunk seam (about 30 px, the trunk's own colour) and fill the light gap in the shadow file round the pot, so the shadow is continuous. Then QA x2"
+    },
+    {
+      "rank": 9,
+      "frame": "dining-d2.nordic.json (scan) -> really dining.nordic.json (D1N)",
+      "slot": "bench-pad",
+      "class": "not a defect (scan artefact)",
+      "what": "the same cause as rank 4: a D1N row composed on the D2N plate. On D1N the pad sits on the bench frame, clean at x2"
+    },
+    {
+      "rank": 10,
+      "frame": "master-mb1.modern-country.json",
+      "slot": "bedding (option cotton-linen-gauze b1)",
+      "class": "not a defect",
+      "what": "the ramp flags are the bbox top rows (y 818-820), where nothing shows. A small dark speck where the cover meets the throw at the head (about x 390-410, y 945-950) is in the default too, and is under the threshold at x2"
+    }
+  ],
+  "tool_findings": [
+    {
+      "id": "T1",
+      "severity": "low (tool, not seen by the customer; must be fixed before the scan's dining verdicts are used)",
+      "owner": "render-agent",
+      "what": "tourstack.Stack filters rows by frame only when the config has manifest_frame. It ignores frame_id, which the site's split-manifest adapter uses. So six configs compose the rows of both frames on one plate: dining.nordic, dining-d2.nordic, dining.warm-modern, dining-d2.warm-modern, dining.modern-country and dining-d2.modern-country. For example, dining.nordic and dining-d2.nordic each get all 20 rows, but D1N has 7. This makes ranks 4 and 9 artefacts, and the other dining entries of the 526-row ranking (and their RND2, if run) are unreliable. None of the 5 MOCK45 fix frames is affected (master.*, living-room.modern-country and dining.japandi use manifest_frame or have no split).",
+      "fix": "in Stack.__init__, use c.get('frame_id') like manifest_frame for the row and light filter (r['frame'] == frame_id). Then re-run edge_scan.py for those six configs only"
+    },
+    {
+      "id": "T2",
+      "severity": "low (documentation)",
+      "owner": "render-agent",
+      "what": "fixes.json's curtains note says the tear over 'y 200-470' was closed; only y 200-246 was. And the bedding note's 'step-notch ... closed' is 0 px. The fix notes should state what was measured, not what was intended"
+    }
+  ],
+  "publish_list": [
+    "assets/renders/master/warm-modern/stage1-2026-11-17/layers/bedside-sconces/wall-sconce-cj-travertine-cone-walnut-fb15.png",
+    "assets/renders/master/warm-modern/stage1-2026-11-17/shadows/bedside-sconces/wall-sconce-cj-travertine-cone-walnut-fb15.png",
+    "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/bedding/bedding-cj-washed-linen-natural-set-r5-h1.png",
+    "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/throw/throw-cj-waffle-blanket-200x230-beige-r5-b1.png",
+    "assets/renders/dining/japandi/dj-2026-12-05/layers/D1/candle-holders/candle-holders-aliexpress-black-lava-stone-candle-holders-fix1.png",
+    "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/vase/vase-cj-whitewashed-terracotta-amphora-28.png",
+    "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/vase/vase-cj-whitewashed-terracotta-amphora-28.png"
+  ],
+  "keep_original": [
+    "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png"
+  ],
+  "publish_notes": "publishing is render-agent's (wheel/publish.py), then the pins (--write-pin) and the tour build. The master.nordic pin changes for bedding and throw only. Rebuild the modern-country tour data for the vase box (see the vase's publish_condition)",
+  "next": [
+    {"who": "render-agent", "what": "curtains: redo the code fill over the full gap (x 383-393, y 246-479)", "usd": 0},
+    {"who": "render-agent", "what": "code pass on top-10 ranks 1, 5+6, 8 (and 7 if grouped)", "usd": 0},
+    {"who": "render-agent", "what": "tourstack frame_id filter (T1), then re-scan the six dining configs", "usd": 0},
+    {"who": "master-designer", "what": "only if the rank 5/6 keying fails: a rhapis retake", "usd": 0.13}
+  ],
+  "backlog_low": [
+    "japandi D1 candles: the right candle tip's shoulder step and the left candle's 1-2 px edge bumps (at the edge of visibility at x2)",
+    "nordic MB0 bedding: the layer's vertical left edge over the plate's bed frame (x about 300, y 1340-1420), with FB-R1-L2",
+    "wm MB0 sconces: the left disc's faint double right rim",
+    "mediterranean M0 wall-decor: the middle bottle's light rim (rank 7), unless it is done with rank 8",
+    "warm-modern D1: the flat dark candle-holder shadow parallelogram and the runner's notched front edge (seen beside rank 1, to be confirmed in the re-scan)"
+  ],
+  "mock46": {
+    "id": "mock46-qa-2026-12-23",
+    "date": "2026-12-23",
+    "by": "qa-agent",
+    "spend_usd": 0,
+    "scope": "MOCK46 (commit 7e4c242a), only what changed: the nordic MB0 floor-lamp (d-right) and magazine-holder (d-magazine), layer and shadow. The new copies in $HD_SCRATCH/mock46/<repo path> (sha256 4018d7ce, b9d3a0d1, 1ae8be1b, cdcc7f56, as in move_leg.json) against the published r10 originals (5efc1c65, fc13fd72, b0c3c51a, 6cb75093).",
+    "method": "An independent compose with scripts/render/mock45/tourstack.py (master.nordic.json, the working-tree manifest, override = the 4 copies) in 4 states: default, basket hidden (skip magazine-holder), lamp hidden (skip floor-lamp), and the layers alone. Crops at x1 and x2 (x3 for detail) around x 2250-2730, y 1000-1420. Pixel measurements of the leg runs, the shadow fields and the sun-patch luminance. Fidelity checked against the card (data/products/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.json: solid wood, log colour) and the studio still (assets/renders/wheel-studio/nordic/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png). RND2 rerun: rnd2_mock46.py. The producer's sheet (assets/renders/mock46-2026-12-23/sheet.jpg) was read but not relied on. Work files are in $HD_SCRATCH/../qa46/.",
+    "verdict": "FAIL as a set; do not publish. Both layers PASS. Both shadows FAIL (severity: medium). The shadow split moved the basket's own cast shadow into the lamp's shadow, not only the leg's. This is a field of 18,951 px at x 2322-2502, y 1212-1400. It includes the darkened triangle of the sun patch left of the basket, and its right edge is a straight vertical cut at x 2487-2502. The 4 files are one unit: the leg's shadow factor is baked into the new lamp pixels, so the new layers cannot ship with the old shadows.",
+    "files": [
+      {
+        "file": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+        "result": "PASS",
+        "notes": "The lower middle leg (1,236 px, x 2409-2426, y 1258-1336) was moved pixel for pixel, and nothing changed outside the new alpha. The seam at y 1255-1262 is now smoother. Default view: 1,046 px changed, 961 of them by 1 level (rounding). 67 px changed by more than 4 levels, at most 31, all on that seam and inside the old and new regions; this is an improvement, not a regression. Right leg: the centre line runs 2507 -> 2532 over y 1180-1300, about 0.21 px per row, the same slope as the upper leg (y 1075-1150). The leg is straight and tapers smoothly (15 -> 11 px). The foot is at 1305 with a small contact shade, and all of it is under basket alpha 255. With the basket hidden, the tripod stands whole at x1 and x2 (before: the middle leg broke off at the collar and the right leg floated). The 4 legs match the studio still."
+      },
+      {
+        "file": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+        "result": "FAIL",
+        "severity": "medium",
+        "notes": "It carries the basket's cast shadow, not only the leg's. Proof: with the lamp hidden, the published files keep the darkened sun-patch triangle left of the basket (it is the basket's), and the new files lose it. With the basket hidden, the new lamp shadow leaves a ghost shadow of the missing basket. At y 1320, x 2440-2494, the sun patch drops from 233 to about 192-204 (-15%), then jumps back to 233 at a straight vertical edge, x about 2494. This is visible at x1. The field also has a horizontal top edge near y 1205-1230 on the wall (about -10 levels, x2). The customer can see this state: reveal 'a' (fx.ts revealBurst) brings products in one at a time with their shadows, so the lamp is shown without the basket for a moment. The test brief also requires the basket-hidden view to be clean. A 19,153 px field is not the shadow of a 1,236 px leg."
+      },
+      {
+        "file": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
+        "result": "PASS",
+        "notes": "Alone, the layer shows only the basket: 1 component of 54,159 px. Exactly the leg piece's 1,236 px were removed, at x 2409-2426, y 1258-1336, and 0 kept pixels changed. The felt, the handle and the leather tab are unchanged (fidelity as before). With the leg piece gone, the basket's highlight or mask no longer lights up a piece of the lamp."
+      },
+      {
+        "file": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
+        "result": "FAIL",
+        "severity": "medium",
+        "notes": "This is the other side of the same split. With the lamp hidden, the basket has lost its cast shadow on the sun patch to its left. At y 1320 the floor is 233-234 out to x 2484, then 226 and 197 next to the body: the near-body part that was kept ends in a straight cut. The basket looks ungrounded on its left side at x1. The customer sees this during the reveal when the basket comes in before the lamp. Of the 46,914 px of the published shadow, 29,504 are left."
+      }
+    ],
+    "checks": {
+      "default_view": "Unchanged except the seam: 0 px outside the old and new regions; the RND2 rerun agrees.",
+      "basket_hidden": "The tripod is whole and the right leg's line, foot and contact shade pass. But the ghost basket shadow in the sun patch ends in a vertical cut at x 2494: FAIL (lamp shadow).",
+      "lighter_wider_lower_middle_leg": "It is lighter, but it is not wider. Below the collar the leg is 11-12 px wide and about RGB (145,116,88). Above it the leg is 13-14 px and about (127,102,77), with a light collar at y 1240-1250. The step shows at x2 in both the default and the basket-hidden view. Every one of these pixels is identical in the published default, which passed QA, so it is not new. The studio still shows smooth, even-toned legs with no collar, so this is noted under 'for information'.",
+      "basket_alone": "Basket only: PASS.",
+      "fidelity": "The layers pass against the card (solid wood, log colour; 4 legs as in the studio still). The shadows fail on correctness, not on the product.",
+      "rnd2": "rnd2_mock46.py, rerun by QA: in master.nordic.json, 215 combos (curtains, throw, bedding, pillowcases, nightstand-vase, trinket-dish), 0 px changed outside the union, and the default changed 0 px outside the old and new regions. All zero: True. It walked every tour config, and only master.nordic.json reads these files."
+    },
+    "fix": {
+      "owner": "render-agent",
+      "what": "In scripts/render/mock46/move_leg.py, move into the lamp's shadow only the leg's own shadow: the strip within a few px of the moved leg piece, plus its contact at y 1336. The large field and the sun-patch triangle stay in the basket's shadow. Check that, with the basket hidden, the sun patch at y 1300-1340, x 2430-2500 is within ±3 levels of the published basket-hidden view, apart from the leg's own strip. Check that, with the lamp hidden, it is within ±3 levels of the published lamp-hidden view. Then rerun RND2 and the sheet (add a lamp-hidden row), and send the 4 files back to QA together."
+    },
+    "publish_list": [],
+    "keep_original": [
+      "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+      "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+      "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
+      "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png"
+    ],
+    "backlog_low": [
+      "MOCK46-L1 (low): with the basket hidden, the extended right leg stands in the sun patch with only a contact shade and casts no sun streak. Only seen while the basket is out of the frame. Can be added in the same fix if it is cheap.",
+      "MOCK46-L2 (for information): the lower middle leg is about 14% lighter than the upper part and has a collar; the studio still has even-toned legs. This is in the default that already passed and was not changed by MOCK46."
+    ]
+  },
+  "mock46_r2": {
+    "id": "mock46-r2-qa-2026-12-23",
+    "date": "2026-12-23",
+    "by": "qa-agent",
+    "spend_usd": 0,
+    "scope": "MOCK46 round 2 (commit 744269ba): the redone shadow split. The 4 copies in $HD_SCRATCH/mock46/<repo path> (sha256 prefixes 55c04d62 lamp layer, 82fce74d lamp shadow, 1ae8be1b basket layer (unchanged), 32dbdf92 basket shadow) against the published r10 originals.",
+    "method": "The same method as the mock46 section: an independent tourstack.py compose of master.nordic.json in the default, basket-hidden and lamp-hidden states, at x1 and x2 (x6 for the foot), pixel measurements, and the RND2 rerun (rnd2_mock46.py). The producer's check46.json and sheet were read but not relied on.",
+    "verdict": "PASS: all 4 files. Publish them together, as a unit. The mock46 shadow FAILs are resolved.",
+    "files": [
+      {
+        "file": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+        "result": "PASS",
+        "notes": "The same leg move as round 1. Basket hidden: the tripod is whole, and the right leg's line (about 0.21 px per row), its taper and its foot at 1305 pass at x1 and x2."
+      },
+      {
+        "file": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+        "result": "PASS",
+        "notes": "Now only the leg's own shadow. Basket hidden: the published and new composites differ by more than 3 levels at 416 px outside the lamp alpha, all in 2 contact shades: the right foot (x 2516-2557, y 1303-1312, 320 px) and the middle foot (x 2409-2432, y 1334-1340, 96 px). The sunlit floor at y 1320, x 2430-2530 is identical to the published view (0 levels), with no ghost and no vertical cut."
+      },
+      {
+        "file": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
+        "result": "PASS",
+        "notes": "Unchanged since round 1: 1 component, the basket only."
+      },
+      {
+        "file": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
+        "result": "PASS",
+        "notes": "The basket keeps its cast shadow. Lamp hidden: every change is inside the old leg's bbox (x 2409-2427, y 1258-1336), and the hole is filled with continuous floor and wall (no pale ghost at x2). The sunlit floor is identical to the published lamp-hidden view (0 levels), and no pixel is brighter by more than 1 level."
+      }
+    ],
+    "checks": {
+      "default_view": "980 px changed, at most 36 levels, bbox x 2405-2438, y 1255-1342. The seam: 150 px, 68 of them by more than 4 levels, max 36, smoother than before. The lower leg: 534 px, at most 4 levels, not visible. The new contact at the middle foot (y 1336): 296 px, 73 of them by more than 4 levels, max 18. At x6 it is a faint grounding shade, it is not visible at x2, and it is an improvement. Outside the old and new regions: 0 px.",
+      "rnd2": "Rerun by QA: in master.nordic.json, 215 combos, 0 px changed outside the union, and 0 default px changed outside the old and new regions. All zero: True.",
+      "fidelity": "As in mock46: the layers match the card and the studio still."
+    },
+    "publish_list": [
+      "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+      "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+      "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
+      "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png"
+    ],
+    "keep_original": [],
+    "backlog_low": [
+      "MOCK46-L1 and MOCK46-L2 from the mock46 section remain (low, for information)."
+    ]
+  }
+}
