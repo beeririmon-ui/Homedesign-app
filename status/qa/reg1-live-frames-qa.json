@@ -1,0 +1,283 @@
+{
+ "id": "reg1-live-frames-qa",
+ "date": "2026-12-23",
+ "by": "qa-agent",
+ "spend_usd": 0,
+ "branch_head_judged": "ad768d7e",
+ "scope": "REG1: the 8 live frames approved by the owner without a passing QA report, and the 7 files whose latest verdict is fail (6 in M0-MC, the M0-MED pendant), plus one new studio still (nordic MB0 pillowcases, natural linen). Only the x1-x2 visibility gates (EFF1.3) and product fidelity (card + our studio still; SKU photos in scratch for the 2 items in doubt). Read-only: nothing rendered, fixed, published or approved.",
+ "method": [
+  "each frame composed from its site/tools/tour/<key>.json with scripts/render/mock45/tourstack.py (plate, shadow multiply, layer over, lights screen x (1 - alpha)); one row per slot (the config's wheel_rows default) where a manifest has several rows",
+  "scripts/render/mock45/edge_scan.py on the 9 configs (halo, fringe, jag, stair, shadow ring), output in scratch; the 45 highest-ranked layers seen at x2 by eye, plus targeted x2-x4 crops with and without the neighbouring layers to find which file holds a defect",
+  "each default layer side by side with its registry still (data/registry/styles/<style>.json); the card read for colour, shape and size; SKU photos downloaded to scratch only for the dense-woven pendant and the swan chamberstick, read with python3 -I",
+  "M0-MC sizes measured from the clay camera (clay/clay-m0mc.json: f 2644 px, camera (0.10, 5.90, 1.10), v0 0.56), depth from each product's contact row",
+  "scratch: /tmp/claude-0/s/100825359818/scratchpad/reg1qa (tools/, out/, crops/, edge.json)"
+ ],
+ "bottom_line": "6 of the 8 frames FAIL and 2 PASS (nordic D1 and D2). Of the 7 files, 4 PASS now (M0-MC bowl, chambersticks, lamp shadow, lamp light) and 3 FAIL (lamp layer, cushions set A, M0-MED pendant). The M0-MC files were overwritten in place after the 2026-12-09 QA: for example, the bowl is now 139 px wide where QA measured 200. So the old size failures no longer apply. The defects left that block launch or that a customer sees: the boho pendant is on sale but rendered as a different design; the bench pad in the country kitchen reads sage green while the card is off-white with no green option; 4 product shapes do not match their cards (boho chambersticks, the M0-N and MC-D1 bowls, the boho and Mediterranean pendant); and 5 cut or edge defects at x2 can be fixed in code for $0. Owner's halo complaint: no halo ring around products was found at x1 in these 9 frames. The visible edge problems are cut boxes and baked leftovers. The new pillowcases still PASSES.",
+ "frames": [
+  {
+   "frame": "warm-modern/living/M0-W",
+   "cfg": "site/tools/tour/living-room-m0w.warm-modern.json",
+   "verdict": "FAIL",
+   "severity": "medium",
+   "findings": [
+    {
+     "what": "basket layer cut with a straight vertical edge at x 487: between the armchair's arm and back uprights, pale wall shows where the basket should continue",
+     "where": "assets/renders/living-room/warm-modern/fb13-2026-11-25/layers/basket/basket-cj-jute-rope-cylinder.png, canvas x 487-560, y 1180-1360",
+     "visible": "x2, faint at x1"
+    }
+   ],
+   "passed": "every other default matches its card and still; no halo at x1-x2 on the scan's flagged layers (floor lamp, cushions B, set C, art)"
+  },
+  {
+   "frame": "nordic/living/M0-N",
+   "cfg": "site/tools/tour/living-room.nordic.json",
+   "verdict": "FAIL",
+   "severity": "medium (product fidelity)",
+   "findings": [
+    {
+     "what": "bowl shape: rendered as a rounded low bowl with curved walls; the card's selected SKU (CJCJ241334805EV, Large White) is a straight wide cone ('rain-hat') on a small foot ring, as in our still bowl-cj-speckled-ivory-wide-bowl-21-v2. The swirl glaze matches",
+     "where": "living-room.nordic.json bowl row (bowl-cj-speckled-ivory-wide-bowl-21.png), canvas 1628-1800 x 1111-1188",
+     "visible": "x2 and in the close-up"
+    }
+   ],
+   "passed": "sofa-cover white (card White 150x200), pouf original cotton (b* 8.2 against the grey option's 1.3), the rest matches; the sconce and basket scan flags are not visible at x2"
+  },
+  {
+   "frame": "nordic/kitchen/D1",
+   "cfg": "site/tools/tour/dining.nordic.json",
+   "verdict": "PASS",
+   "findings": [],
+   "passed": "the scan's top flags (bench pad fringe-dark, the runner and its 3 options) are clean at x2; products match card and still"
+  },
+  {
+   "frame": "nordic/kitchen/D2",
+   "cfg": "site/tools/tour/dining-d2.nordic.json",
+   "verdict": "PASS",
+   "findings": [],
+   "passed": "kitchen runner placeholder edge clean at x2; shelf and counter items match their stills (4 have no still and were judged against the card)"
+  },
+  {
+   "frame": "modern-country/living/M0-MC",
+   "cfg": "site/tools/tour/living-room.modern-country.json",
+   "verdict": "FAIL",
+   "severity": "medium (x2), several",
+   "findings": [
+    {
+     "what": "double bowl: the tray layer (fb94c) has a small bowl baked into it, which shows under the real bowl as a second, stacked bowl; a dark blot sits at the tray's lower-left rim; the fixed-furniture layer keeps a blurred ghost of the old larger bowl on the waffle throw, which shows at the bowl's rim",
+     "where": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge-fb94c.png and layers/fixed-furniture/fixed-furniture-m0mc-sofa-table-armchair-fb94c.png, canvas 1220-1375 x 1180-1265",
+     "visible": "x2"
+    },
+    {
+     "what": "floor lamp: the layer's alpha is a stepped box of lit wall around the shade (a stair at the right flank, a straight top), which reads as a pale box; a hard-edged floor band behind the base",
+     "where": "floor-lamp layer, canvas 300-510 x 610-800 and 330-500 x 1330-1360",
+     "visible": "x2, faint at x1"
+    },
+    {
+     "what": "armchair (M0MC-F5 still open): rectangular tone blocks on the panelling left of and above the armchair back, a stepped rectangle at the curtain or back join, the curtain hem cut straight above the armchair",
+     "where": "plate-PMC-fix1-fb94c.png and fixed-furniture-fb94c, canvas 2150-2420 x 900-1150",
+     "visible": "x2, faint at x1"
+    },
+    {
+     "what": "cushions set A: a light fringe (mean dL* 20, 190 px) along the outer edge of the armchair throw",
+     "where": "layers/cushions/set-A.png, canvas 2184-2210 x 1051-1161",
+     "visible": "x2"
+    }
+   ],
+   "passed": "sizes now within tolerance (see files); framed-art prints are drawn in code (not composed here)"
+  },
+  {
+   "frame": "modern-country/kitchen/D1",
+   "cfg": "site/tools/tour/dining.modern-country.json",
+   "verdict": "FAIL",
+   "severity": "medium-high (product fidelity, x1)",
+   "findings": [
+    {
+     "what": "bench pad colour: the default reads sage or olive green (Lab 53.5 / -1.5 / 10.6 under alpha 250+), while the card's SKU is 1-off-white #EEE9DF and the listing has no green colour. The FB82 code options were coloured from this layer with factors that assume off-white, so 3-light-grey reads grey-green and 2-beige reads olive",
+     "where": "assets/renders/dining/modern-country/dmc-2026-12-09/D1/layers/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3.png (+ -3-light-grey, -2-beige), canvas 792-1702 x 1056-1392",
+     "visible": "x1"
+    },
+    {
+     "what": "bowl shape: rounded speckled bowl (holding pears), not the selected SKU's straight cone with a swirl glaze (same card as M0-N)",
+     "where": "D1/layers/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png, canvas 987-1100 x 826-884",
+     "visible": "x2 and in the close-up"
+    }
+   ],
+   "passed": "pendant, sage runner, fluted vase, turned-wood candles, curtains match; scan flags on curtains, runner, art, vase are not visible at x2"
+  },
+  {
+   "frame": "modern-country/kitchen/D2",
+   "cfg": "site/tools/tour/dining-d2.modern-country.json",
+   "verdict": "FAIL",
+   "severity": "medium-high (product fidelity, x1)",
+   "findings": [
+    {
+     "what": "bench pad: the same green cast as D1 (same card, off-white)",
+     "where": "assets/renders/dining/modern-country/dmc-2026-12-09/D2/layers/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3.png, canvas 0-533 x 1116-1453",
+     "visible": "x1"
+    }
+   ],
+   "passed": "the 2026-12-10 blocker (shadow stains round the counter items) is gone: clean at x2 at x 1080-1520 and 420-640; counter and shelf items match their stills"
+  },
+  {
+   "frame": "boho/living/M0-B",
+   "cfg": "site/tools/tour/living-room.boho.json",
+   "verdict": "FAIL",
+   "severity": "high (sold product mismatch)",
+   "findings": [
+    {
+     "what": "pendant: rendered as a solid, dense-weave hemispherical dome. The SKU (1005009205541527 / 12000048294406148, SKU photos 00-03) is an open diagonal-weave drum with shoulders and horizontal bands. In M0-B it is on sale: MOCK26 removed its hold (holds.json), and the boho slot has no sale block, unlike M0-MED",
+     "where": "assets/renders/living-room/boho/m0b-2026-12-09/layers/pendant/pendant-aliexpress-dense-woven-rattan-dome-pendant.png, canvas 1402-1654 x 0-326",
+     "visible": "x1"
+    },
+    {
+     "what": "chambersticks: rendered as dark matte iron with a plain dish and a small loop handle. The SKU (12000060196401772) is antique bronze or brass with a ridged dish and a swan-neck scroll handle, as in SKU photos 00-02 and our still",
+     "where": "layers/candle-holders/candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze-fix1.png, canvas 1429-1617 x 1022-1255",
+     "visible": "x1"
+    }
+   ],
+   "passed": "runner (macrame default), tray, dough bowl, planter, basket, wall-decor, sconces, blind and bedspread (camel) match; scan flags on the runner and planter are not visible at x2"
+  }
+ ],
+ "files": [
+  {
+   "file": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/bowl/bowl-cj-speckled-ivory-wide-bowl-21.png",
+   "old": "fail (M0MC-F2, +36-48 %, QA 2026-12-09, 200 px)",
+   "verdict": "PASS",
+   "finding": "now 139 px against 135 px for 21.3 cm at the table (clay Y 1.72): +3 %. Swirl glaze and cone shape match the selected Large White SKU and our still. The double bowl seen in the frame is in the tray and fixed-furniture layers (frame finding), not in this file"
+  },
+  {
+   "file": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/candle-holders/candle-holders-cj-ceramic-chamberstick-beige-pair.png",
+   "old": "fail (M0MC-F2, saucers +36-60 %)",
+   "verdict": "PASS",
+   "finding": "saucers now about 67 and 59 px against 63 px for 10 cm (-6 to +6 %); the cups are in proportion; speckled beige, round dish and loop handle match our still"
+  },
+  {
+   "file": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/floor-lamp/floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated.png",
+   "old": "fail (M0MC-F6, shade +15 %, base +16 %, stepped box)",
+   "verdict": "FAIL",
+   "finding": "the size is fixed: shade 194 px against 190 (+2 %), base 143 against 142, height 159 cm against 158 (contact-row depth 5.35 m). The stepped box of wall around the shade and the floor band behind the base remain, x2, faint at x1. A small grey square at the socket under the shade, x2 only (for information)"
+  },
+  {
+   "file": "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/cushions/set-A.png",
+   "old": "fail (M0MC-F3, F5: floral +22-41 %, chenille +21 %)",
+   "verdict": "FAIL",
+   "finding": "the sizes now pass: floral covers 206 and 245 px (bbox, the right one tilted) against 214-231 px; chenille 230 against 221 (+4 %). It fails on a light fringe along the armchair throw's outer edge (dL* 20, 190 px, canvas 2184-2210 x 1051-1161), seen at x2"
+  },
+  {
+   "file": "assets/renders/living-room/modern-country/m0mc-2026-12-05/shadows/floor-lamp/floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated.png",
+   "old": "fail (M0MC-F6, hard stepped rectangle)",
+   "verdict": "PASS",
+   "finding": "feathered, no hard rectangle; falls to the room's side. The box seen round the shade is in the layer, not here"
+  },
+  {
+   "file": "assets/renders/living-room/modern-country/m0mc-2026-12-05/light/floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated.png",
+   "old": "fail (M0MC-F6, must cover the old footprint)",
+   "verdict": "PASS",
+   "finding": "with and without this light the shade box looks the same: the box is the layer's alpha. Nothing visible comes from this file"
+  },
+  {
+   "file": "assets/renders/living-room/mediterranean/m0med-2026-12-05/layers/pendant/pendant-aliexpress-dense-woven-rattan-dome-pendant-fix1.png",
+   "old": "fail (medium), deferred (M0MED-F8, FB54)",
+   "verdict": "FAIL (contained)",
+   "finding": "still a different design from the SKU: a dense dome where the SKU has an open diagonal-weave drum with shoulders. It is contained in M0-MED: the slot reads sale 'blocked', 'עוד לא במכירה', open_card false (FB54). It is not contained in M0-B, which uses the same card on sale (frame finding)"
+  }
+ ],
+ "studio_still": {
+  "file": "assets/renders/wheel-studio/nordic/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-natural-linen-d8ccba.png (+ .webp, .json; commit ad768d7e)",
+  "card": "pillowcases-cj-pure-linen-envelope-pair-48x74, SKU CJYD223749801AZ, dominant #D8CCBA",
+  "verdict": "PASS",
+  "checks": {
+   "whole_product": "pass: both folded cases whole, the same 1024 frame and pose as the source still; backdrop unchanged (corner pixel equal, changes only inside the product bbox 143-881 x 308-716)",
+   "halo_or_rim": "pass at x1-x2: no light or cyan rim; the 1-3 px ring outside the product reads like the backdrop; 0 of 5,825 edge pixels keep a warm b* > 25 (max b* 10). The faint warm 1 px line on the lower-right hem shows only at x4: below the threshold, for information",
+   "colour": "pass: main Lab 82.1 / 1.2 / 10.4 against the card's #D8CCBA (82.5 / 1.2 / 10.4), dE00 0.22 (the tool's figure, consistent with our read); natural linen, not grey or rust",
+   "texture": "pass: the linen slub and the folds kept; high-pass std 11.6 against 9.65 in the source (the lighter tone shows more grain, no smear)",
+   "shadow": "pass: a neutral soft shadow on the same side as the source; no rust tint left",
+   "webp": "pass: the same at x4"
+  },
+  "note": "passes as a studio still for the nordic MB0 product strip; publishing it (manifest row, tour) is the coordinator's and frontend-dev's step"
+ },
+ "defects_ranked": [
+  {
+   "rank": 1,
+   "what": "M0-B pendant: on sale but rendered as another design",
+   "fix": "$0 code fix now: sale 'blocked' + open_card false in living-room.boho.json, as in M0-MED (frontend-dev; the coordinator decides, since MOCK26 put it on sale). Real fix: paid retake",
+   "estimate_usd": "0 now; retake 2 edits (M0-B + M0-MED) ~ $0.26, plus a studio still of the true SKU first if none passes (~ $0.15), or the FB54 replacement product",
+   "owner": "frontend-dev / coordinator; render-agent"
+  },
+  {
+   "rank": 2,
+   "what": "MC-D1 and MC-D2 bench pad reads green; the card is off-white with no green option (3 options in D1 inherit the cast)",
+   "fix": "$0 code fix: recolour the default layer in both frames to the card's off-white, measured against a white in the same frame (the sink or curtains) under the room's light; then re-derive the light-grey and beige options from the corrected default with the FB82 factors; RND2 and eye at x1",
+   "estimate_usd": 0,
+   "owner": "render-agent"
+  },
+  {
+   "rank": 3,
+   "what": "M0-B chambersticks: dark iron with a loop handle, not bronze with a swan handle",
+   "fix": "paid retake: 1 Gemini 2K edit with our passing still as the reference",
+   "estimate_usd": 0.13,
+   "owner": "render-agent"
+  },
+  {
+   "rank": 4,
+   "what": "bowl shape in M0-N and MC-D1: a rounded bowl, not the selected SKU's straight cone",
+   "fix": "paid retake: 1 edit per frame with still bowl-cj-speckled-ivory-wide-bowl-21-v2. The other choice is $0: switch the card to the speckled 'Large Natural' SKU if that matches the render, which is the designer's and coordinator's call",
+   "estimate_usd": 0.26,
+   "owner": "render-agent; master-designer for the alternative"
+  },
+  {
+   "rank": 5,
+   "what": "M0-MC double bowl (tray layer has a baked bowl; fixed-furniture keeps a ghost of the old bowl)",
+   "fix": "$0 code fix: clear the baked bowl from the tray layer and inpaint the tray floor; fill the waffle under the old bowl footprint in fixed-furniture from its own texture; eye at x2. If the inpaint shows, paid retake",
+   "estimate_usd": "0 (fallback 0.13)",
+   "owner": "render-agent"
+  },
+  {
+   "rank": 6,
+   "what": "M0-MC floor lamp: stepped box around the shade, band behind the base",
+   "fix": "$0 code fix: alpha tight to the shade and stem, the wall and panelling under the old footprint rebuilt in the plate, feather 24 px",
+   "estimate_usd": 0,
+   "owner": "render-agent"
+  },
+  {
+   "rank": 7,
+   "what": "M0-W basket cut straight at x 487 behind the armchair",
+   "fix": "$0 code fix: re-cut the basket from hero-HW-fix1.png between the armchair uprights, if the hero has those pixels; otherwise paid retake",
+   "estimate_usd": "0 (fallback 0.13)",
+   "owner": "render-agent"
+  },
+  {
+   "rank": 8,
+   "what": "M0-MC armchair: panelling tone blocks and the curtain hem cut straight (M0MC-F5)",
+   "fix": "$0 code fix: rebuild the V-grooves and the curtain drop from the plate, trim stray alpha",
+   "estimate_usd": 0,
+   "owner": "render-agent"
+  },
+  {
+   "rank": 9,
+   "what": "M0-MC set A: light fringe on the armchair throw edge",
+   "fix": "$0 code fix: edge decontamination of the 2-4 px rim",
+   "estimate_usd": 0,
+   "owner": "render-agent"
+  }
+ ],
+ "paid_total_usd": {
+  "min": 0.65,
+  "max": 1.06,
+  "note": "0.26 pendant + 0.13 chambersticks + 0.26 bowls = 0.65; up to 1.06 with a pendant still (0.15) and the two code fallbacks (2 x 0.13). Rate: Gemini 2K edit about $0.1026 x 1.28 retakes, about $0.13"
+ },
+ "registry": [
+  "the 'rejected' entries for the 6 M0-MC files point at docs/qa/qa-m0mc-2026-12-09.json, which judged the pixels before the in-place overwrite. Bowl, chambersticks, lamp shadow and lamp light now PASS (this file); the floor-lamp layer and set A FAIL on new grounds",
+  "registry check shows BLOCK stale_registry (23,128 in the registry, 23,124 on disk at f2a0365b); not rebuilt here (read-only)"
+ ],
+ "not_verified": [
+  "the site's FB16 grade and glows (tourstack does not apply them); prints drawn in code by print_wheel (frames composed with empty mats); the public versus internal frame toggles (picture light, framed art)",
+  "RND2 was not run: it is outside the x1-x2 and fidelity scope, and the M0-W run was too slow",
+  "wheel options other than those the edge scan ranked in its top 45 were not seen by eye (M0-W wheels: pendant, vase, sconces, candle-holders, bowl, planter; M0-N pouf grey)",
+  "SKU photos downloaded only for the dense-woven pendant and the swan chamberstick; the rest judged against the card text and our studio stills (4 in N-D2 and 5 in M0-MC have no still); pix copy tests not re-run",
+  "sizes measured only for the M0-MC files; the other frames were judged by eye against their neighbours",
+  "the bench-pad colour judged by Lab and by eye in the tourstack composite, not under the site grade; the hero's own colour not compared",
+  "the pillowcases still checked against the card hex, not against SKU photos of the rain-and-dew hemp option",
+  "no real phone; no motion, no transitions"
+ ]
+}
