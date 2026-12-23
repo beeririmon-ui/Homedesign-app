@@ -37,6 +37,19 @@ import { requestRefund } from '../lib/refunds';
 import { applySupplierUpdate } from '../lib/shipments';
 import { MOCK_SUPPLIER_EVENTS, mockSupplierOpen, mockUpdate } from './admin';
 import { orderLog } from '../lib/log';
+import {
+  CARD_QUERY,
+  FRAME_FILL,
+  FRAME_ID,
+  REGISTRY_STYLES,
+  registryCard,
+  registryCards,
+  registryFrame,
+  registryFrames,
+  type CardDependents,
+  type FrameFill,
+  type OptionRow,
+} from '../lib/registry';
 
 export const adminUi = new Hono<AppEnv>();
 adminUi.use('*', requireAdmin);
@@ -90,6 +103,7 @@ body{background:var(--paper,#F4F1EC);color:var(--ink,#3A3A3A);font-family:var(--
 .flag{display:inline-block;font-size:13px;padding:2px 8px;border:1px solid var(--ink,#3A3A3A);border-radius:2px}
 .flag.warn{background:var(--ink,#3A3A3A);color:var(--paper,#F4F1EC)}
 .kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;font-size:15px;margin:0}
+.admin .reg td.num{text-align:right}
 .kv dt{color:var(--ink-2,#5f5b55)}.kv dd{margin:0}
 .flash{padding:10px 14px;border:1px solid var(--ink,#3A3A3A);background:var(--surface,#FBFAF7);margin:12px 0}
 .flash.error{border-color:var(--error,#9b2c2c)}
@@ -111,7 +125,7 @@ async function page(c: Context<AppEnv>, title: string, body: string, status: 200
   return c.html(
     `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>${esc(title)} · ניהול</title>${css ? `<link rel="stylesheet" href="${esc(css)}">` : ''}<style nonce="${nonce}">${ADMIN_CSS}</style></head>
-<body><header class="admin-bar"><strong><a href="/admin/">ניהול הזמנות</a></strong><span class="who">מחובר: ${esc(c.get('actor'))}</span></header>
+<body><header class="admin-bar"><strong><a href="/admin/">ניהול הזמנות</a> · <a href="/admin/registry">מרשם התמונות</a></strong><span class="who">מחובר: ${esc(c.get('actor'))}</span></header>
 <main class="admin" id="main">${body}</main></body></html>`,
     status,
   );
@@ -366,6 +380,149 @@ adminUi.get('/orders/:id', async (c) => {
   const d = ORDER_ID.test(id) ? await orderDetail(c.env.DB, id) : null;
   if (!d) return page(c, 'לא נמצאה', `<h1>ההזמנה לא נמצאה</h1><p><a href="/admin/">חזרה לרשימה</a></p>`, 404);
   return page(c, `הזמנה ${id}`, orderPage(c, d));
+});
+
+// ---------- MOCK48 (REG1, FB133): the image registry, read only ----------
+const STYLE_HE: Record<string, string> = {
+  'warm-modern': 'מודרני חם',
+  nordic: 'נורדי',
+  'modern-country': 'כפרי מודרני',
+  boho: 'בוהו',
+  mediterranean: 'ים תיכוני',
+  japandi: 'ג׳אפנדי',
+};
+const ROOM_HE: Record<string, string> = {
+  living: 'סלון',
+  entry: 'כניסה',
+  kitchen: 'מטבח',
+  bath: 'רחצה',
+  master: 'חדר שינה',
+  boy: 'חדר הילד',
+  girl: 'חדר הילדה',
+  work: 'עבודה',
+};
+const FILL_HE: Record<FrameFill, string> = { full: 'מלא', partial: 'חלקי', empty: 'ריק', none: 'בלי עמדות' };
+const SLOT_HE: Record<string, string> = { full: 'מלאה', partial: 'חלקית', empty: 'ריקה', exempt: 'פטורה', hidden: 'מוסתרת', off: 'לא נראית בפריים' };
+const OPTION_HE: Record<string, string> = { live: 'באתר', ready: 'מוכן', missing: 'חסר' };
+const STILL_HE: Record<string, string> = {
+  live: 'באתר',
+  ready: 'מוכן',
+  source: 'קובץ מקור',
+  superseded: 'הוחלף',
+  rejected: 'נפסל',
+  missing: 'חסר',
+  unknown: 'לא ידוע',
+};
+const MISSING_HE: Record<string, string> = { product: 'מוצר', layer: 'שכבה', shadow: 'צל', still: 'צילום סטודיו' };
+const missingHe = (m: string | null) =>
+  (m ?? '')
+    .split(',')
+    .filter(Boolean)
+    .map((x) => MISSING_HE[x] ?? x)
+    .join(', ');
+const placeHe = (id: string) => {
+  const [style = '', room = '', frame = ''] = id.split('/');
+  return `${STYLE_HE[style] ?? style}, ${ROOM_HE[room] ?? room}, ${frame}`;
+};
+const frameLink = (id: string) => `<a href="/admin/registry?frame=${encodeURIComponent(id)}">${esc(placeHe(id))}</a>`;
+const cardLink = (id: string | null) =>
+  id ? `<a class="num small" href="/admin/registry?card=${encodeURIComponent(id)}">${esc(id)}</a>` : '<span class="muted">אין מוצר</span>';
+const files = (o: OptionRow) =>
+  [
+    ['שכבה', o.layer],
+    ['צל', o.shadow],
+    ['אור', o.light],
+    ['סטודיו', o.still],
+  ]
+    .filter(([, f]) => f)
+    .map(([k, f]) => `${k}: <span class="num">${esc(f)}</span>`)
+    .join('<br>');
+const cardForm = (q = '') => `<form class="filters" method="get" action="/admin/registry" role="search"><label>מה תלוי בכרטיס
+<input name="card" required pattern="[A-Za-z0-9._\\-]{2,120}" value="${esc(q)}" autocomplete="off" dir="ltr" size="44"></label><button class="btn" type="submit">חיפוש</button></form>`;
+
+function cardPage(d: CardDependents): string {
+  const rows = d.places
+    .map(
+      (o) =>
+        `<tr><td>${frameLink(o.frame_id)}</td><td>${esc(o.slot_he ?? o.slot)}</td><td class="num">${o.position}${o.position === 1 ? ' <span class="small muted">ברירת המחדל</span>' : ''}</td><td><span class="flag${o.status === 'live' ? ' warn' : ''}">${esc(OPTION_HE[o.status] ?? o.status)}</span>${o.missing ? ` <span class="small muted">${esc(missingHe(o.missing))}</span>` : ''}</td><td class="small">${files(o) || '—'}</td></tr>`,
+    )
+    .join('');
+  return `<p class="small"><a href="/admin/registry">← כל הפריימים</a></p><h1>מה תלוי בכרטיס</h1><p><bdi>${esc(d.card_id)}</bdi></p>
+<dl class="kv"><dt>בחנות</dt><dd>${d.product ? `<a href="/p/${encodeURIComponent(d.product.id)}/">${esc(d.product.name_he)}</a>${d.product.visible ? '' : ' (מוסתר)'}` : 'הכרטיס לא בחנות'}</dd>
+<dt>מוצג עכשיו</dt><dd>${d.live.places} מקומות ב-${d.live.frames.length} פריימים</dd><dt>מתוכנן</dt><dd>${new Set(d.places.filter((o) => o.status !== 'live').map((o) => `${o.frame_id}#${o.slot}#${o.position}`)).size} מקומות</dd>
+<dt>מתחלפים איתו</dt><dd>${d.live.files.length} קבצים</dd></dl>
+<h2>איפה הוא</h2>${rows ? `<table class="reg"><caption class="sr-only">המקומות של הכרטיס</caption><thead><tr><th scope="col">פריים</th><th scope="col">עמדה</th><th scope="col">אפשרות</th><th scope="col">מצב</th><th scope="col">קבצים</th></tr></thead><tbody>${rows}</tbody></table>` : '<p>הכרטיס לא מופיע באף עמדה.</p>'}
+<h2>צילומי סטודיו</h2>${d.stills.length ? `<ul class="small">${d.stills.map((s) => `<li><bdi>${esc(s.path)}</bdi> · ${esc(STILL_HE[s.status] ?? s.status)}</li>`).join('')}</ul>` : '<p>אין צילום סטודיו.</p>'}`;
+}
+
+function framePage(d: NonNullable<Awaited<ReturnType<typeof registryFrame>>>): string {
+  const f = d.frame;
+  const rows = d.slots
+    .map((s) => {
+      const opts = d.options.filter((o) => o.slot === s.slot);
+      return `<tr><td>${esc(s.name_he ?? s.slot)}</td><td><span class="flag${s.state === 'empty' ? ' warn' : ''}">${esc(SLOT_HE[s.state] ?? s.state)}</span>${s.why ? `<br><span class="small muted">${esc(s.why.slice(0, 160))}</span>` : ''}</td><td class="small">${
+        opts
+          .map(
+            (o) =>
+              `<div>${o.position}${o.part ? ` (חלק ${o.part + 1})` : ''}. ${cardLink(o.card_id)} · ${esc(OPTION_HE[o.status] ?? o.status)}${o.missing ? `: ${esc(missingHe(o.missing))}` : ''}</div>`,
+          )
+          .join('') || '—'
+      }</td></tr>`;
+    })
+    .join('');
+  return `<p class="small"><a href="/admin/registry">← כל הפריימים</a></p><h1>${esc(placeHe(f.id))} <span class="status-pill">${esc(FILL_HE[f.fill])}</span></h1>
+<dl class="kv"><dt>אישור</dt><dd>${esc(f.approval ?? 'אין')}</dd><dt>החדר הריק</dt><dd class="small"><bdi>${esc(f.empty_plate ?? f.plate ?? '—')}</bdi></dd><dt>clay</dt><dd class="small"><bdi>${esc(f.clay ?? 'נבנה שוב בקוד')}</bdi></dd></dl>
+<h2>עמדות</h2>${rows ? `<table class="reg"><caption class="sr-only">העמדות של הפריים</caption><thead><tr><th scope="col">עמדה</th><th scope="col">מצב</th><th scope="col">אפשרויות</th></tr></thead><tbody>${rows}</tbody></table>` : '<p>אין עמדות בפריים הזה.</p>'}
+<h2>רהיטים קבועים</h2>${d.fixtures.length ? `<ul class="small">${d.fixtures.map((x) => `<li>${esc(x.name_he ?? x.fixture)} · ${x.baked_in === 'layer' ? 'שכבה משלו' : 'חלק מהתמונה של החדר'}</li>`).join('')}</ul>` : '<p>אין.</p>'}`;
+}
+
+/** every frame and how full it is; `?frame=` one of them; `?card=` what hangs on a card */
+adminUi.get('/registry', async (c) => {
+  const frame = c.req.query('frame');
+  if (frame !== undefined) {
+    const d = FRAME_ID.test(frame) ? await registryFrame(c.env.DB, frame) : null;
+    if (d) return page(c, placeHe(d.frame.id), framePage(d));
+    return page(c, 'לא נמצא', '<h1>הפריים לא נמצא</h1><p><a href="/admin/registry">לכל הפריימים</a></p>', 404);
+  }
+  const card = c.req.query('card')?.trim();
+  if (card) {
+    const valid = CARD_QUERY.test(card);
+    const d = valid ? await registryCard(c.env.DB, card) : null;
+    if (d) return page(c, 'מה תלוי בכרטיס', cardPage(d));
+    const near = valid ? await registryCards(c.env.DB, card) : [];
+    const list = near.length
+      ? `<p>${near.length} כרטיסים שהמזהה שלהם מכיל את החיפוש:</p><ul>${near.map((x) => `<li>${cardLink(x.card_id)} <span class="small muted">${x.live} באתר, ${x.planned} מתוכננים</span></li>`).join('')}</ul>`
+      : '<p role="status">אין כרטיס כזה במרשם.</p>';
+    return page(
+      c,
+      'חיפוש כרטיס',
+      `<p class="small"><a href="/admin/registry">← כל הפריימים</a></p><h1>חיפוש כרטיס</h1>${cardForm(card)}${list}`,
+      near.length ? 200 : 404,
+    );
+  }
+  const style = REGISTRY_STYLES.find((s) => s === c.req.query('style'));
+  const fill = FRAME_FILL.find((s) => s === c.req.query('fill'));
+  const { frames, totals: t } = await registryFrames(c.env.DB, { style, fill });
+  const opt = (v: string, he: string, on: boolean) => `<option value="${esc(v)}"${on ? ' selected' : ''}>${esc(he)}</option>`;
+  const rows = frames
+    .map(
+      (f) =>
+        `<tr><td>${frameLink(f.id)}</td><td><span class="flag${f.fill === 'empty' ? ' warn' : ''}">${esc(FILL_HE[f.fill])}</span></td><td class="num">${f.full_slots}</td><td class="num">${f.partial_slots}</td><td class="num">${f.empty_slots}</td><td class="num">${f.exempt_slots}</td><td class="num">${f.live_options}</td><td class="num">${f.missing_options}</td></tr>`,
+    )
+    .join('');
+  return page(
+    c,
+    'מרשם התמונות',
+    `<h1>מרשם התמונות</h1><p class="muted small">${t.frames} פריימים: ${t.full} מלאים, ${t.partial} חלקיים, ${t.empty} ריקים, ${t.none} בלי עמדות. עמדות: ${t.full_slots} מלאות, ${t.partial_slots} חלקיות, ${t.empty_slots} ריקות. עמדה מלאה: ברירת מחדל ועוד שתי אפשרויות. לקריאה בלבד: הריפו הוא מקור האמת.</p>
+${cardForm()}<form class="filters" method="get" action="/admin/registry"><label>בית<select name="style">${opt('', 'הכל', !style)}${REGISTRY_STYLES.map((s) => opt(s, STYLE_HE[s] ?? s, s === style)).join('')}</select></label>
+<label>מצב<select name="fill">${opt('', 'הכל', !fill)}${FRAME_FILL.map((s) => opt(s, FILL_HE[s], s === fill)).join('')}</select></label><button class="btn" type="submit">סינון</button></form>${
+      rows
+        ? `<table class="reg"><caption class="sr-only">פריימים</caption><thead><tr><th scope="col">פריים</th><th scope="col">מצב</th><th scope="col">עמדות מלאות</th><th scope="col">חלקיות</th><th scope="col">ריקות</th><th scope="col">פטורות</th><th scope="col">אפשרויות באתר</th><th scope="col">חסרות</th></tr></thead><tbody>${rows}</tbody></table>`
+        : t.frames
+          ? '<p role="status">אין פריימים שמתאימים לסינון.</p>'
+          : '<p role="status">המרשם עוד לא נטען למסד הנתונים (npm run db:seed).</p>'
+    }`,
+  );
 });
 
 // ---------- actions (forms) ----------

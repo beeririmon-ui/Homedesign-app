@@ -76,7 +76,7 @@ test.describe('MOCK1: the wow-tour mock-up', () => {
   test.describe.configure({ timeout: 300_000 });
 
   test('the door is the first screen; the keyboard walks the tour; axe finds nothing', async ({ page }) => {
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await expect(page.getByRole('heading', { level: 1, name: 'הבית המודרני החם' })).toBeVisible();
     await expect(page.locator('#tour-enter')).toBeVisible();
     // MOCK4: the door is the arrival's first frame (DOOR2), no longer a temporary one; the button walks in
@@ -137,7 +137,7 @@ test.describe('MOCK1: the wow-tour mock-up', () => {
     const want = await plain(page);
     const got: Record<string, typeof want> = {};
     for (const fx of ['a', 'b', 'c'] as const) {
-      await page.goto(`/tour/?fx=${fx}`);
+      await page.goto(`/tour/?style=warm-modern&fx=${fx}`);
       await ready(page);
       await page.locator('#tour-enter').click();
       await atRest(page);
@@ -148,7 +148,7 @@ test.describe('MOCK1: the wow-tour mock-up', () => {
   });
 
   test('no jump at any seam: every effect starts on the frame before it and ends on the frame after it', async ({ page }) => {
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await ready(page);
     const seams = await page.evaluate(async () => {
       const e = window.__hdTour!;
@@ -336,7 +336,7 @@ test.describe('MOCK1: the wow-tour mock-up', () => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce', locale: 'he-IL' });
     const page = await ctx.newPage();
     const want = await plain(page);
-    await page.goto('/tour/?fx=a');
+    await page.goto('/tour/?style=warm-modern&fx=a');
     await ready(page);
     await page.locator('#tour-enter').click();
     await atRest(page);
@@ -404,7 +404,7 @@ test.describe('MOCK1: the wow-tour mock-up', () => {
       else if (background(u)) behind += e.encodedDataLength;
       else bytes += e.encodedDataLength;
     });
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await ready(page);
     const door = bytes;
     expect(behind, 'nothing loads behind the door before the default products are in').toBe(0);

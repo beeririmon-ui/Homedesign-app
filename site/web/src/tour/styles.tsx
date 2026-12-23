@@ -218,6 +218,7 @@ export function StyleMenu({
   open,
   busy,
   onPick,
+  onAll,
   onClose,
   id,
 }: {
@@ -225,6 +226,8 @@ export function StyleMenu({
   open: boolean;
   busy: boolean;
   onPick: (id: string) => void;
+  /** MOCK48 (FB133.4): the step "בחר סגנון עיצוב", with every house's picture */
+  onAll: () => void;
   onClose: () => void;
   id: string;
 }) {
@@ -257,6 +260,9 @@ export function StyleMenu({
           </li>
         ))}
       </ul>
+      <button type="button" class="tour-styles-all" id="tour-styles-all" disabled={busy} onClick={onAll}>
+        כל הסגנונות בתמונות
+      </button>
     </div>
   );
 }

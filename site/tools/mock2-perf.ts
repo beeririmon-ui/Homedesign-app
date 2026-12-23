@@ -23,7 +23,7 @@ import { join } from 'node:path';
 const OUT = process.argv[2] ?? 'test-results/mock2';
 const OLD = process.argv.includes('--old');
 const BASE = process.env.HD_BASE_URL ?? 'http://127.0.0.1:8788';
-const TOUR = `${BASE}/tour/${OLD ? '?mock2=off' : ''}`;
+const TOUR = `${BASE}/tour/?style=warm-modern${OLD ? '&mock2=off' : ''}`;
 const executablePath = process.env.PW_CHROMIUM ?? '/opt/pw-browsers/chromium';
 const GPU = process.env.HD_GPU === '1';
 const args = GPU ? [] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-background-networking'];

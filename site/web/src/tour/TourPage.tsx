@@ -14,11 +14,12 @@
  *  - the visitor may zoom (a pinch, a button), up to ×2.5, and comes back to the whole frame;
  *  - everything round the window is in the page from the start and changes by opacity and transform only.
  */
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { CatalogSlot } from '@hd/shared';
 import { formatIls } from '@hd/shared/money';
 import '../styles/tour.css';
 import '../styles/route.css';
+import '../styles/choose.css';
 import { clampCam, coverSize, frameToScreen, screenToFrame } from '../engine/camera';
 import type { Cam } from '../engine/types';
 import { loadShopExtra, product, shopExtraReady } from '../catalog';
@@ -91,11 +92,13 @@ import {
   type LegVideo,
 } from './route';
 import { RouteBanner } from './RouteBanner';
-import { leaveTour, selectionBack, takeTicket } from './back';
+import { leaveTour, selectionBack, takeTicket, tourTicket } from './back';
 import { onServerChoices } from './choices';
 import { ProductSheet, sheetState } from './ProductSheet';
 import { AddToCart, BuyLook, lookOf } from './buy';
-import { addressAt, heldPlace, keepPlace, placeOf, type Place } from './place';
+import { addressAt, asPlace, heldPlace, keepPlace, placeOf, type Place } from './place';
+import { CHOOSE_T, atDoor, keepDoor, keepStyle, keptStyle, startOf, type Start } from './choose';
+import { ChooseStyle, StyleOnItsWay } from './ChooseStyle';
 import { firstLoad, memoryState, path as address, replacePath } from '../router';
 import { productHref } from '../pdp/options';
 import { SHARE } from '../share';
@@ -118,6 +121,9 @@ declare global {
     __hdTourState?: {
       phase: Phase;
       busy: boolean;
+      /** MOCK48 (FB133.4): the step "בחר סגנון עיצוב" is on the screen; the style chosen in it, until its entrance is in */
+      choosing: boolean;
+      chosen: string | null;
       house: HouseId;
       open: string | null;
       zoomed: boolean;
@@ -583,6 +589,44 @@ function resolvePlace(p: Place | null): { style: string; frame: RoomId; gate: Ga
   return own ? { style: p.style, frame: own, gate: null } : { style: p.style, frame: FRAMES[g][0]!, gate: g };
 }
 
+/**
+ * MOCK48 (FB133.4): where this visit to the tour begins (tour/choose.ts): the step "בחר סגנון עיצוב", the door, a style's
+ * own entrance or a room. The Artifact's flags are its host page's address, which the router does not hold.
+ */
+function whereToStart(): Start {
+  const cfg = readCfg();
+  if (cfg.skip || cfg.fixture) return { kind: 'room', style: null };
+  return startOf({
+    address: address.value,
+    back: !!tourTicket() || ((!firstLoad() || __ARTIFACT__) && !!heldPlace()),
+    door: atDoor(),
+    kept: keptStyle(),
+    tour: TOUR_STYLE,
+    styles: STYLES.map((s) => s.id),
+  });
+}
+/** the place a visit opens on, by where it begins (null: at the tour style's door) */
+function placeAtStart(start: Start): Place | null {
+  if (start.kind === 'style') return { style: start.style, room: 'entry' };
+  if (start.kind !== 'room') return null;
+  const named = placeOf(address.value);
+  if (named) return named;
+  // a link that names a room only: the room's own style
+  const room = readCfg().skip ? null : new URLSearchParams(address.value.split('?')[1] ?? '').get('room');
+  if (room) return asPlace({ style: (ROOM_IDS as readonly string[]).includes(room) ? styleOfRoom(room as RoomId) : TOUR_STYLE, room });
+  return firstLoad() && !__ARTIFACT__ ? null : heldPlace();
+}
+/** another style's name to show while the visit's first room is on its way (null: the tour style's door is right) */
+function wayOf(start: Start): string | null {
+  const ticket = tourTicket();
+  if (start.kind === 'choose' || start.kind === 'door' || readCfg().skip) return null;
+  const style =
+    ticket && (ROOM_IDS as readonly string[]).includes(ticket.room) ? styleOfRoom(ticket.room as RoomId) : (resolvePlace(placeAtStart(start))?.style ?? null);
+  return style === TOUR_STYLE ? null : style;
+}
+/** the tour style's rooms and how many of them have products, as the step says them (its entrance is the door itself) */
+const TOUR_ROOMS = { all: GROUP_IDS.length, furnished: GROUP_IDS.filter((g) => framesIn(TOUR_STYLE, g).some((f) => !isEmptyRoom(f))).length };
+
 export function TourPage() {
   const stage = useRef<HTMLElement>(null);
   const win = useRef<HTMLDivElement>(null);
@@ -625,6 +669,38 @@ export function TourPage() {
   const [walkSrc, setWalkSrc] = useState<(typeof arrival.videos)['desktop'] | null>(null);
   const [room, setRoomState] = useState<RoomId>('living-room');
   const [phase, setPhaseState] = useState<Phase>('door');
+  /**
+   * MOCK48 (FB133.4): the step before the tour, "בחר סגנון עיצוב" (tour/ChooseStyle.tsx). The site's page is prerendered
+   * with it; a visit that begins elsewhere takes it away before the first paint (public/tour-start.js, then the layout
+   * effect below). `again`: opened from the tour; `parting`: the houses move apart; `way`: a visit that begins in
+   * another style, until its first room is in.
+   */
+  const [start0] = useState<Start>(() => (__ARTIFACT__ ? whereToStart() : { kind: 'choose' }));
+  const start = useRef<Start>(start0);
+  const [choosing, setChoosingState] = useState(start0.kind === 'choose');
+  const [chosen, setChosenState] = useState<string | null>(null);
+  const [parting, setParting] = useState(false);
+  const [again, setAgain] = useState(false);
+  const [way, setWay] = useState<string | null>(() => (__ARTIFACT__ ? wayOf(start0) : null));
+  const [decided, setDecided] = useState(false);
+  /** the tour style's room is on its way behind the step (a wide screen; or that style, chosen) */
+  const [roomAsked, setRoomAsked] = useState(false);
+  /** the step as the engine's callbacks read it, and what the door loads once the visitor stands at it */
+  const step = useRef<{ on: boolean; chosen: string | null; atDoor: (() => void) | null }>({ on: start0.kind === 'choose', chosen: null, atDoor: null });
+  useLayoutEffect(() => {
+    if (!__ARTIFACT__) {
+      const at = whereToStart();
+      start.current = at;
+      if (at.kind !== 'choose') setChoosing(false);
+      setWay(wayOf(at));
+    }
+    setDecided(true);
+    document.documentElement.removeAttribute('data-start');
+  }, []);
+  // a reload at the door comes back to the door, not to the step
+  useEffect(() => {
+    if (decided) keepDoor(phase === 'door' && !choosing && !way);
+  }, [decided, phase, choosing, way]);
   const [busy, setBusyState] = useState(false);
   const [ready, setReady] = useState(false);
   /** MOCK2: the room can be animated with nothing left to load (the door waits for it) */
@@ -764,6 +840,8 @@ export function TourPage() {
     window.__hdTourState = {
       phase: L.phase,
       busy: L.busy,
+      choosing: step.current.on,
+      chosen: step.current.chosen,
       house: L.house,
       open: L.open?.slot.id ?? null,
       zoomed: L.zoomed,
@@ -788,6 +866,16 @@ export function TourPage() {
       gate: window.__hdTourState?.gate ?? 0,
       gateRoom: L.gateG,
     };
+  };
+  const setChoosing = (on: boolean) => {
+    step.current.on = on;
+    if (!on) step.current.chosen = null;
+    setChoosingState(on);
+    if (!on) {
+      setChosenState(null);
+      setParting(false);
+    }
+    tell();
   };
   const setPhase = (p: Phase) => {
     live.current.phase = p;
@@ -1139,6 +1227,8 @@ export function TourPage() {
 
   // ---------- the engine ----------
   function ensure(): Promise<TourEngine | null> {
+    // MOCK48: the tour style's room is asked for (not when another style's entrance is)
+    if (!starting.current && (resolvePlace(placeAtStart(start.current))?.style ?? TOUR_STYLE) === TOUR_STYLE) setRoomAsked(true);
     return (starting.current ??= import('./stage').then(async (m) => {
       const c = canvas.current;
       if (!c) return null;
@@ -1149,7 +1239,8 @@ export function TourPage() {
       // FB56: else where the visitor was, in the style they chose: the address names it (a reload, a deep or a shared
       // link, the browser's back and forward), or this visit's memory does (a way back to /tour/ from a page of the
       // shop, a reload of the Artifact). A fresh visit to the site's /tour/ starts at the door.
-      const was = back ? null : resolvePlace(placeOf(address.value) ?? (firstLoad() && !__ARTIFACT__ ? null : heldPlace()));
+      // MOCK48: `start` says which (a style chosen before the engine started opens on that style's own entrance)
+      const was = back ? null : resolvePlace(placeAtStart(start.current));
       // MOCK4: ?skip=1&room=…: the tour starts in that room (the tests and the evidence)
       const first = back ?? was?.frame ?? (live.current.cfg.skip ? live.current.cfg.room : 'living-room');
       if (first !== tour.room || first !== live.current.room) {
@@ -1180,6 +1271,7 @@ export function TourPage() {
       });
       if (!e) {
         setNoGl(true);
+        setWay(null);
         return null;
       }
       engine.current = e;
@@ -1296,9 +1388,14 @@ export function TourPage() {
             firstGesture(go);
             window.setTimeout(() => (typeof requestIdleCallback === 'function' ? requestIdleCallback(go, { timeout: 1500 }) : go()), 2500);
           };
-          soon(fetchWalk);
-          // a visitor who stays at the door: the rest of the house loads behind it, once the room itself is ready
-          later(() => (idleLoad.current = window.setTimeout(() => e.background(), 5000)));
+          const doorLoads = () => {
+            soon(fetchWalk);
+            // a visitor who stays at the door: the rest of the house loads behind it, once the room itself is ready
+            later(() => (idleLoad.current = window.setTimeout(() => e.background(), 5000)));
+          };
+          // MOCK48: at the step the visitor may choose another house: its walk and its rooms wait for the door
+          if (step.current.on) step.current.atDoor = doorLoads;
+          else doorLoads();
         });
       }
       return e;
@@ -1382,7 +1479,8 @@ export function TourPage() {
     addEventListener('keydown', onKey);
     // after the door is painted: the engine's chunk, the empty room, then the products behind it
     let idle = 0;
-    const later = () => (idle = window.setTimeout(() => void ensure(), 60));
+    // MOCK48: on a phone the step loads the engine's code only: which house's room to load (1.3 MB) is the visitor's to say
+    const later = () => (idle = window.setTimeout(() => void (step.current.on && phoneScreen() ? import('./stage') : ensure()), 60));
     if (document.readyState === 'complete') later();
     else addEventListener('load', later, { once: true });
     return () => {
@@ -2788,6 +2886,99 @@ export function TourPage() {
     showLeg(v, false, LEG_BLEND_MS);
     await e.ui('style-clip-out', LEG_BLEND_MS);
   }
+  // ---------- MOCK48 (FB133.4): the step "בחר סגנון עיצוב" ----------
+  /** the houses part (or the step fades, with nothing chosen), and the page behind it is the visitor's */
+  async function partHouses(): Promise<void> {
+    setParting(true);
+    await new Promise<void>((r) => setTimeout(r, (prefersReducedMotion() || !step.current.chosen ? CHOOSE_T.reduce : CHOOSE_T.open) * timeScale()));
+    setChoosing(false);
+    setAgain(false);
+  }
+  /**
+   * A house is chosen. The tour style's: its door (D0, "היכנסו", the walk). Another style's: its own entrance, and the
+   * arrival walks on from it into the living room by itself (tour/arrive-lite.ts: FB130, the whole effect); reduced
+   * motion rests at the entrance. From a room of the tour: as the style menu does.
+   */
+  const chooseStyle = async (to: string): Promise<void> => {
+    if (step.current.chosen) return;
+    step.current.chosen = to;
+    setChosenState(to);
+    keepStyle(to);
+    tell();
+    if (live.current.phase === 'room') {
+      const same = to === live.current.style;
+      void partHouses().then(() => same && styleBtn.current?.focus({ preventScroll: true }));
+      if (!same) void goStyle(to);
+      return;
+    }
+    if (to === TOUR_STYLE) {
+      void ensure();
+      // the door is seen when the houses part: its picture first (1.5 s at most)
+      const img = frontEl.current?.querySelector<HTMLImageElement>('.tour-door-img');
+      await Promise.race([img?.decode().catch(() => undefined), new Promise((r) => setTimeout(r, 1500))]);
+      await partHouses();
+      document.getElementById('tour-enter')?.focus({ preventScroll: true });
+      step.current.atDoor?.();
+      step.current.atDoor = null;
+      return;
+    }
+    // the engine has not started (a phone at the step): it opens on that entrance, and never loads another house's room
+    if (!starting.current) start.current = { kind: 'style', style: to };
+    await enterStyle(to);
+    // no WebGL: the step gives way to what the page says without it
+    if (step.current.on && step.current.chosen === to) await partHouses();
+  };
+  const enterStyle = (to: string): Promise<void> =>
+    beat(
+      async (e, m) => {
+        const lt = liteFor(to);
+        const first = (lt?.steps[0]!.room as RoomId | undefined) ?? framesIn(to, 'living-room')[0];
+        if (!first) {
+          // a style with nothing in the tour yet: its gate, from the living room
+          setPhase('room');
+          queued.current = () => void goStyle(to);
+          return;
+        }
+        ui.spots(false);
+        ui.label(null, false);
+        ui.count(null);
+        const due = dueOpen(first);
+        if (live.current.room !== first) await e.toRoom(first, 0, !(due && emptyOk(first)), `choose-${first}`);
+        setHouse(WM);
+        setEye(WM);
+        setStyleId(to);
+        setGateG(null);
+        setRoomUi(first);
+        setPhase('room');
+        await frame();
+        place();
+        const parted = partHouses();
+        if (lt && !e.reduce) return void (await liteWalk(e, m, to, lt, false));
+        await parted;
+        await opening(e, m, first, !(due && emptyOk(first)), 'style');
+        ui.count(items().length, true);
+        atRest(e);
+        announce(`${tour.name_he}: ${ROOM_HE[first]}`);
+        title.current?.focus({ preventScroll: true });
+      },
+      () => void enterStyle(to),
+    );
+  /** the step again, from the door or from a room (the style button; the style menu's last line) */
+  const openStep = () => {
+    if (live.current.busy || live.current.open || live.current.phase === 'entering') return;
+    setStylesOpen(false);
+    setAgain(true);
+    setChoosing(true);
+  };
+  const closeStep = () => void partHouses().then(() => styleBtn.current?.focus({ preventScroll: true }));
+  // a visit that began in another style: its first room is in
+  const [wayGone, setWayGone] = useState(false);
+  useEffect(() => {
+    if (!way || phase === 'door') return;
+    setWayGone(true);
+    const t = window.setTimeout(() => setWay(null), 560 * timeScale());
+    return () => clearTimeout(t);
+  }, [way, phase]);
   // the style menu closes on a press outside it (the menu and its button keep theirs)
   useEffect(() => {
     if (!stylesOpen) return;
@@ -3677,6 +3868,9 @@ export function TourPage() {
   /** MOCK20 (FB53): the house's name beside the window: the tour style's, or the style's own (its room on the canvas) */
   const houseHe = tour.style === TOUR_STYLE ? HOUSE_HE[WM] : `הבית בסגנון ${tour.name_he}`;
   const shown = items();
+  /** MOCK48: the room's pictures (its strip, its list) come with the room: at the step a phone has not asked for one yet,
+   *  and a visit that begins in another style never asks for the tour style's */
+  const roomIn = again || roomAsked || (!choosing && !(way && phase === 'door'));
   // MOCK13: a style without the tour shows its gate (its frame, its look) in place of the room. MOCK20 (FB53): a room a
   // style has not built shows that style's gate; a room it has built is on the canvas like any room of the tour
   const gate = gateG !== null;
@@ -3720,19 +3914,21 @@ export function TourPage() {
         data-styles={stylesOpen ? '' : undefined}
         data-zoomed={zoomed ? '' : undefined}
         style={{ '--cu': String(phase === 'door' ? (prefersReducedMotion() ? tour.mobile_center_u : DOOR_CU) : tour.mobile_center_u) }}
-        aria-labelledby="tour-title"
+        data-choosing={choosing ? '' : undefined}
+        data-way={way ? '' : undefined}
+        aria-labelledby={choosing ? 'choose-title' : 'tour-title'}
         onKeyDown={(ev) => {
           if (ev.key !== 'Escape' || !live.current.more) return;
           ev.preventDefault();
           void setMore(false);
         }}
       >
-        <div class="tour-g">
+        <div class="tour-g" {...(choosing || (way && phase === 'door') ? { inert: true } : {})}>
           {/* the band over the window: the house and the room. Both pairs are in the page from the start, in one cell */}
           <div class="tour-top" ref={top} data-eye={eye}>
             <div class="tour-t t-door" {...(phase === 'door' ? {} : off)}>
               <p class="eyebrow">סיור</p>
-              {phase === 'door' ? (
+              {phase === 'door' && !choosing ? (
                 <h1 id="tour-title" tabIndex={-1}>
                   {HOUSE_HE[WM]}
                 </h1>
@@ -3856,7 +4052,8 @@ export function TourPage() {
               class="tour-video"
               // MOCK23 (QA M7): where the page plays its own copy (the Artifact), the element is given the copy, never
               // the file (`data-walk` names it): the walk comes down once
-              src={walkSrc && !copies() ? walkUrl(walkSrc) : undefined}
+              // MOCK48: none at the step: its first press would fetch the tour style's walk for whatever house is chosen
+              src={walkSrc && !copies() && (!choosing || again) ? walkUrl(walkSrc) : undefined}
               data-walk={walkSrc ? walkUrl(walkSrc) : undefined}
               // MOCK10 (FB26): the walk's first frame is the door (DOOR2): the poster a web view shows before a frame
               // MOCK43: on a phone the door's own upright crop (already in: no second download; the layer is over it)
@@ -4120,7 +4317,7 @@ export function TourPage() {
               {/* the role is said outright: a list without markers loses it in Safari's screen reader */}
               {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
               <ul class="tour-strip" role="list" aria-label="פריטים בחדר" {...(listOn ? {} : off)} key={`strip-${room}`}>
-                {shown.map((s, i) => {
+                {(roomIn ? shown : []).map((s, i) => {
                   const o = optionOf(s, sel);
                   const price = priceHe(s, o);
                   return (
@@ -4215,12 +4412,12 @@ export function TourPage() {
               id="tour-style"
               class="tour-style-btn"
               ref={styleBtn}
-              aria-label={`סגנון: ${gStyle.name_he}. בחירת סגנון`}
-              aria-expanded={stylesOpen ? 'true' : 'false'}
-              aria-controls="tour-styles"
-              disabled={!inRoom || !!open}
-              {...(open || !inRoom ? off : {})}
-              onClick={toggleStyles}
+              // MOCK48: at the door too, where it opens the step anew ("דרך ברורה לבחור מחדש")
+              aria-label={`סגנון: ${gStyle.name_he}. ${phase === 'door' ? 'בחירת סגנון אחר' : 'בחירת סגנון'}`}
+              {...(phase === 'door' ? {} : { 'aria-expanded': stylesOpen ? 'true' : 'false', 'aria-controls': 'tour-styles' })}
+              disabled={(!inRoom && phase !== 'door') || !!open}
+              {...(open || (!inRoom && phase !== 'door') ? off : {})}
+              onClick={phase === 'door' ? openStep : toggleStyles}
             >
               <span class="sw" aria-hidden="true">
                 <i />
@@ -4238,7 +4435,12 @@ export function TourPage() {
               current={styleId}
               open={stylesOpen && inRoom}
               busy={busy}
-              onPick={(id) => void (id === styleId ? setStylesOpen(false) : goStyle(id))}
+              onPick={(id) => {
+                if (id === styleId) return setStylesOpen(false);
+                keepStyle(id);
+                void goStyle(id);
+              }}
+              onAll={openStep}
               onClose={() => {
                 setStylesOpen(false);
                 styleBtn.current?.focus({ preventScroll: true });
@@ -4599,7 +4801,8 @@ export function TourPage() {
                 sizes="max(100vw, 178vh)"
                 src={frontSrc()}
                 alt=""
-                fetchpriority="high"
+                // MOCK48: behind the step, the step's pictures come first
+                fetchpriority={choosing ? 'low' : 'high'}
                 decoding="async"
                 // MOCK10: the door fades in once decoded (the night under it first), never a half-drawn picture
                 onLoad={(ev) => ev.currentTarget.setAttribute('data-loaded', '')}
@@ -4612,15 +4815,30 @@ export function TourPage() {
             <i class="tf-glow" />
           </div>
         </div>
+        {/* MOCK48 (FB133.4): the step before the tour, over the door (or the room it was opened from) */}
+        {choosing ? (
+          <ChooseStyle
+            current={again ? styleId : TOUR_STYLE}
+            chosen={chosen}
+            opening={parting}
+            again={again}
+            live={decided}
+            tourRooms={TOUR_ROOMS}
+            onChoose={(id) => void chooseStyle(id)}
+            onClose={closeStep}
+          />
+        ) : way ? (
+          <StyleOnItsWay style={way} gone={wayGone} />
+        ) : null}
       </section>
-      <section class="wrap page tour-list" aria-labelledby="tour-items">
+      <section class="wrap page tour-list" aria-labelledby="tour-items" hidden={choosing}>
         <div class="room-intro">
           <h2 id="tour-items" tabIndex={-1}>
             מה יש בחדר
           </h2>
         </div>
         <ul class="slot-list" key={`list-${room}`}>
-          {shown.map((s) => {
+          {(roomIn ? shown : []).map((s) => {
             const o = optionOf(s, sel);
             // MOCK22 (FB59): the chosen option's own placeholder line, else its slot's
             const sale = saleOf(s, o);

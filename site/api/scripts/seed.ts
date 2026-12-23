@@ -5,8 +5,11 @@
  *
  *   tsx api/scripts/seed.ts            → ../.generated/seed.sql
  *   wrangler d1 execute DB --local --file ../.generated/seed.sql
+ *
+ * MOCK48 (REG1, FB133): and the image registry (data/registry, migrations/0010_registry.sql), its six tables replaced
+ * whole; alone in ../.generated/registry.sql too, for a load after a change of pictures only.
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { saleShippingCents, unitShipFromSaleCents, type FullCatalog } from '@hd/shared';
@@ -226,6 +229,86 @@ export function buildSeedSql(cat: FullCatalog): string {
   return out.join('\n') + '\n';
 }
 
+// ---------- MOCK48 (REG1, FB133): the image registry ----------
+type Cell = string | number | null;
+/** data/registry/d1-seed.json (scripts/assets/registry.py build): rows of the proposal docs/ops/registry-d1-schema.sql */
+export type RegistrySeed = { id: string; tables: Record<string, { columns: string[]; rows: Cell[][] }> };
+/** data/registry/styles/<style>.json: what the seed takes from it, a slot's state on a frame */
+export type RegistryStyle = {
+  style: string;
+  rooms: Record<string, { frames: Record<string, { slots: Record<string, { name_he?: string; state: string } & Record<string, unknown>> }> }>;
+};
+/** the order the rows load in: a table after every table its rows point at; emptied in the reverse order */
+export const REGISTRY_TABLES = ['asset_status', 'frames', 'layers', 'frame_slots', 'stills', 'fixtures'] as const;
+/** a statement's size: D1 takes 100 KB at most */
+const STATEMENT = 60_000;
+/** `card → the shop's product`: a product's id here is its neutral public one, its card's id is the registry's */
+export type CardProducts = ReadonlyMap<string, string>;
+
+export function buildRegistrySql(seed: RegistrySeed, styles: readonly RegistryStyle[], products: CardProducts): string {
+  const of = (c: Cell): Cell => (typeof c === 'string' ? (products.get(c) ?? null) : null);
+  const tables: Record<string, { columns: string[]; rows: Cell[][] }> = {};
+  for (const [name, t] of Object.entries(seed.tables)) {
+    if (!(REGISTRY_TABLES as readonly string[]).includes(name)) throw new Error(`registry seed: no table ${name} in migrations/0010_registry.sql`);
+    const short = t.rows.findIndex((r) => r.length !== t.columns.length);
+    if (short >= 0) throw new Error(`registry seed: ${name} row ${short} has ${t.rows[short]!.length} values for ${t.columns.length} columns`);
+    // the file's `product_id` is the card's id
+    const at = name === 'layers' || name === 'stills' ? t.columns.indexOf('product_id') : -1;
+    tables[name] =
+      at < 0 ? t : { columns: [...t.columns.map((c, i) => (i === at ? 'card_id' : c)), 'product_id'], rows: t.rows.map((r) => [...r, of(r[at]!)]) };
+  }
+  tables.frame_slots = {
+    columns: ['frame_id', 'slot', 'name_he', 'state', 'why'],
+    rows: styles.flatMap((s) =>
+      Object.entries(s.rooms).flatMap(([room, r]) =>
+        Object.entries(r.frames).flatMap(([frame, f]) =>
+          Object.entries(f.slots ?? {}).map(([slot, x]): Cell[] => {
+            const why = ['off', 'hidden', 'sale', 'placeholder', 'print', 'held'].flatMap((k) =>
+              x[k] ? [`${k}: ${typeof x[k] === 'string' ? x[k] : 'yes'}`] : [],
+            );
+            return [`${s.style}/${room}/${frame}`, slot, x.name_he ?? null, x.state, why.join('; ') || null];
+          }),
+        ),
+      ),
+    ),
+  };
+  const missing = REGISTRY_TABLES.filter((t) => !tables[t]?.rows.length);
+  if (missing.length) throw new Error(`registry seed: no rows for ${missing.join(', ')}`);
+  const out = [`-- the image registry (${seed.id}), replaced whole`, ...[...REGISTRY_TABLES].reverse().map((t) => `DELETE FROM ${t};`)];
+  for (const name of REGISTRY_TABLES) {
+    const { columns, rows } = tables[name]!;
+    const head = `INSERT INTO ${name} (${columns.join(', ')}) VALUES\n`;
+    let part: string[] = [];
+    let size = 0;
+    const flush = () => {
+      if (part.length) out.push(`${head}${part.join(',\n')};`);
+      part = [];
+      size = 0;
+    };
+    for (const r of rows) {
+      const line = row(r);
+      const bytes = Buffer.byteLength(line) + 2;
+      if (size + bytes > STATEMENT) flush();
+      part.push(line);
+      size += bytes;
+    }
+    flush();
+  }
+  return out.join('\n') + '\n';
+}
+/** the registry as the repo holds it, or null (a checkout without it) */
+export function readRegistry(dir = resolve(here, '../../../data/registry')): { seed: RegistrySeed; styles: RegistryStyle[] } | null {
+  const file = resolve(dir, 'd1-seed.json');
+  if (!existsSync(file)) return null;
+  return {
+    seed: JSON.parse(readFileSync(file, 'utf8')) as RegistrySeed,
+    styles: readdirSync(resolve(dir, 'styles'))
+      .filter((f) => f.endsWith('.json'))
+      .sort()
+      .map((f) => JSON.parse(readFileSync(resolve(dir, 'styles', f), 'utf8')) as RegistryStyle),
+  };
+}
+
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const cat = JSON.parse(readFileSync(resolve(GENERATED, 'catalog.full.json'), 'utf8')) as FullCatalog;
@@ -258,7 +341,18 @@ if (isMain) {
     cat.products = [...cat.products, ...extra];
     console.log(`seed.sql: + ${extra.length} tour products (catalog.tour-rooms ${tour.version})`);
   }
-  const text = buildSeedSql(cat);
+  const registry = readRegistry();
+  const cards = new Map(cat.products.flatMap((p) => (p.card_id ? [[p.card_id, p.id] as const] : [])));
+  const registrySql = registry ? buildRegistrySql(registry.seed, registry.styles, cards) : '';
+  if (registry) {
+    writeFileSync(resolve(GENERATED, 'registry.sql'), registrySql);
+    console.log(
+      `registry.sql: ${Object.entries(registry.seed.tables)
+        .map(([t, x]) => `${t} ${x.rows.length}`)
+        .join(', ')}`,
+    );
+  }
+  const text = buildSeedSql(cat) + registrySql;
   writeFileSync(resolve(GENERATED, 'seed.sql'), text);
   console.log(`seed.sql: ${cat.products.length} products, ${cat.rooms.length} rooms (catalog ${cat.version})`);
 }

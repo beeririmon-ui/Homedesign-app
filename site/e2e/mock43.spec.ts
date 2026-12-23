@@ -58,7 +58,7 @@ test.describe('MOCK43: the first moment, and every style arrives', () => {
         if (w.__introAt === undefined && document.querySelector('.intro')) w.__introAt = performance.now();
       }).observe(document, { childList: true, subtree: true });
     });
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await page.waitForFunction(() => (window as unknown as { __introAt?: number }).__introAt !== undefined, undefined, { timeout: 30_000 });
     await page.waitForFunction(() => performance.now() - (window as unknown as { __introAt: number }).__introAt >= 1300, undefined, { timeout: 30_000 });
     const veil = await page.evaluate(() => {
@@ -105,7 +105,7 @@ test.describe('MOCK43: the first moment, and every style arrives', () => {
         // a response without a body (a redirect)
       }
     });
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await ready(page);
     await page.waitForFunction(() => document.querySelector('.tour-front .tour-door-img')?.hasAttribute('data-loaded'), undefined, { timeout: 30_000 });
     await page.waitForTimeout(6000);

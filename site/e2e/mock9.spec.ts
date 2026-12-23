@@ -53,7 +53,7 @@ test.describe('MOCK9: the guided route, the refined interface, the logo intro', 
   test.describe.configure({ timeout: 300_000 });
 
   test('the logo intro: once a session, from the middle into the header; none under reduced motion', async ({ page, browser }) => {
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await page.waitForFunction(() => window.__hdIntro === 'playing', undefined, { timeout: 30_000 });
     await expect(page.locator('.intro .wordmark')).toHaveText('הבית');
     // it starts in the middle, large
@@ -74,7 +74,7 @@ test.describe('MOCK9: the guided route, the refined interface, the logo intro', 
     // reduced motion: none either, on a first load
     const ctx = await browser.newContext({ reducedMotion: 'reduce', locale: 'he-IL' });
     const p2 = await ctx.newPage();
-    await p2.goto('/tour/');
+    await p2.goto('/tour/?style=warm-modern');
     await p2.waitForFunction(() => window.__hdIntro !== undefined);
     expect(await p2.evaluate(() => window.__hdIntro)).toBe('none');
     await expect(p2.locator('.intro')).toHaveCount(0);

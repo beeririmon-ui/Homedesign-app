@@ -63,7 +63,7 @@ function withoutTestPages(): Plugin {
       outDir = resolve(c.root, c.build.outDir);
     },
     closeBundle() {
-      for (const d of ['test', 'story', 'tour', 'media/test', 'media/story', 'media/house', 'media/tour'])
+      for (const d of ['test', 'story', 'tour', 'tour-start.js', 'media/test', 'media/story', 'media/house', 'media/tour'])
         rmSync(resolve(outDir, d), { recursive: true, force: true });
       // S15: a supplier picture the public manifest does not list (its rights are not confirmed) does not ship
       const media = resolve(outDir, 'media');

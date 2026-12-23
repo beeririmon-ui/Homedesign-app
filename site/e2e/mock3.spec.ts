@@ -150,7 +150,7 @@ test.describe('MOCK3: the whole frame first, and the folded control', () => {
     test(`the whole frame is seen first, and only the marks are over it: ${s.name}`, async ({ browser }) => {
       const ctx = s.touch ? await phone(browser, s.w, s.h) : await browser.newContext({ locale: 'he-IL', viewport: { width: s.w, height: s.h } });
       const page = await ctx.newPage();
-      await page.goto('/tour/');
+      await page.goto('/tour/?style=warm-modern');
       await ready(page);
       await page.waitForFunction(() => window.__hdTour?.warmReady === true, undefined, { timeout: 120_000 });
       const expectWindow = async (label: string) => {
@@ -199,7 +199,7 @@ test.describe('MOCK3: the whole frame first, and the folded control', () => {
   test('the strip fills with the reveal and is the list; a tile opens the same close-up as its mark; the tap rules', async ({ browser }) => {
     const ctx = await phone(browser);
     const page = await ctx.newPage();
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await ready(page);
     // before the reveal the strip is there and empty: its cell keeps its size
     await expect(page.locator('.tour-tile')).toHaveCount(13);
@@ -508,7 +508,7 @@ test.describe('MOCK3: the whole frame first, and the folded control', () => {
     const page = await ctx.newPage();
     const client = await ctx.newCDPSession(page);
     await client.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await ready(page);
     await page.waitForFunction(() => window.__hdTour?.warmReady === true, undefined, { timeout: 180_000 });
     await page.locator('#tour-enter').tap();
@@ -836,7 +836,7 @@ test.describe('MOCK3: the whole frame first, and the folded control', () => {
   test('reduced motion: opacity only — nothing slides or rises round the window', async ({ browser }) => {
     const ctx = await phone(browser, 390, 844, { reducedMotion: 'reduce' });
     const page = await ctx.newPage();
-    await page.goto('/tour/');
+    await page.goto('/tour/?style=warm-modern');
     await ready(page);
     const moved = (sel: string) =>
       page

@@ -88,7 +88,10 @@ for (const h of houses)
 if (TOUR) {
   await loadTour();
   mkdirSync(resolve(dist, 'tour'), { recursive: true });
-  writeFileSync(resolve(dist, 'tour/index.html'), page('/tour/'));
+  // MOCK48 (FB133.4): it is prerendered at its first step ("בחר סגנון עיצוב"); a visit that begins elsewhere (a link to a
+  // room, a style chosen before) is told apart before the first paint, by a file of the site's own (its policy allows no
+  // inline script)
+  writeFileSync(resolve(dist, 'tour/index.html'), page('/tour/').replace('</title>', '</title>\n    <script src="/tour-start.js"></script>'));
 }
 // /order/<id>/ is served by the Worker from this shell (client-rendered: the id and token live in the browser)
 mkdirSync(resolve(dist, 'order'), { recursive: true });

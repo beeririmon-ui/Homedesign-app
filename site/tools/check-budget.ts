@@ -207,9 +207,15 @@ if (existsSync(tourPage) && existsSync(tourData)) {
   const phoneW = (r: { widths: { lo: number; phone?: number } }) => r.widths.phone ?? r.widths.lo;
   // MOCK4: the door is the page's first paint; MOCK43 (FB130 FIRST-1/3): the approved D0, a phone upright its crop of it
   const door = file('tour/arrival/door.p', undefined, ['webp']);
+  // MOCK48 (FB133.4): a new visitor's first screen is the step "בחר סגנון עיצוב": its sheet for a phone, and the door
+  // behind it; no room is loaded before a style is chosen (tour/TourPage.tsx)
+  const strips = file('tour/choose/strips', undefined, ['webp']);
   rows.push(
     ["JS and CSS (gzip), the tour's own chunks (its page, its engine and effects)", sum(chunks), null],
     ["the door (the approved D0's upright crop), a phone", door, null],
+    ['the step "בחר סגנון עיצוב", its sheet: a phone', strips, 200 * 1024],
+    ['the step "בחר סגנון עיצוב", its sheet: a wide screen', file('tour/choose/doors', undefined, ['webp']), 320 * 1024],
+    ['first load, the step "בחר סגנון עיצוב", mobile, uncompressed', page + strips + door, BUDGET.firstLoad],
     [
       `the tour's media on a phone (the empty room @${phoneW(t)}, ${t.slots.length} default products and their shadows)`,
       tourMedia(['avif', 'webp'], phoneW(t)),
@@ -281,6 +287,11 @@ if (existsSync(tourPage) && existsSync(tourData)) {
     if (!existsSync(html)) continue;
     const fdir = sitePath(dir, 'media/fonts');
     const webFonts = existsSync(fdir) ? readdirSync(fdir).reduce((n, f) => n + statSync(join(fdir, f)).size, 0) : 0;
+    rows.push([
+      `first load, the ${dir === 'dist-share' ? 'share' : 'preview'} Artifact at the step "בחר סגנון עיצוב", a phone, uncompressed`,
+      statSync(html).size + webFonts + strips + door,
+      BUDGET.firstLoad,
+    ]);
     // MOCK43 (PERF-1): the hall (reduced motion's stop) is fetched when it is shown, no longer at the door
     rows.push([
       `first load, the ${dir === 'dist-share' ? 'share' : 'preview'} Artifact at the door, a phone, uncompressed`,

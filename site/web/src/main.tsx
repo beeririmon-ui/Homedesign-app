@@ -25,6 +25,8 @@ const designed = applyDesign();
 // MOCK9 (FB19): the logo intro, once a session (decided before the first render: the header's wordmark waits for it)
 const intro = introWanted();
 if (intro) document.documentElement.dataset.intro = '';
+// MOCK48: the tour's prerendered step expects it from the first paint (public/tour-start.js)
+else document.documentElement.removeAttribute('data-intro');
 initRouter();
 // S21, QA ת63: a full load to the cart or the checkout waits for a cart write on its way (S23: the cart id of a browser
 // without storage goes in window.name, never in the address)
