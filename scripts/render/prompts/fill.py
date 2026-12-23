@@ -189,9 +189,10 @@ def facts(card: dict | None, option=None, slot_name: str = '') -> dict:
                 continue
             for v in ax.get('values') or []:
                 lab = str(v.get('label_src') or v.get('label_he') or '')
-                for cand in {lab, ' '.join(lab.split()[:-1]) if len(lab.split()) > 1 else ''}:
+                for cand in sorted({lab, ' '.join(lab.split()[:-1]) if len(lab.split()) > 1 else ''}, key=lambda t: (-len(t), t)):  # FB132: a set iterated by hash order made the name differ run to run
                     if len(cand) > 2 and v.get('id') != ov.get('id'):
                         name = re.sub(r'(?i),?\s*\b' + re.escape(cand) + r'\b', '', name).strip(' ,')
+        name = re.sub(r'\s+', ' ', re.sub(r"''|\"\"|\(\s*\)", ' ', name)).strip(' ,')  # FB132: no empty quotes left by a removed label
     return dict(card_id=card['id'], card=card.get('_path'), name=name, size_cm=size, size_words=size_words,
                 proportion=proportion, hex=hexc, hex_src=hex_src, colour_words=colour_words, material=material,
                 texture=card.get('texture') or '', finish=card.get('finish') or '', lamp=is_lamp,

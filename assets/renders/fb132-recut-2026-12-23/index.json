@@ -1,0 +1,33 @@
+{
+ "id": "fb132-recut-2026-12-23",
+ "date": "2026-12-23",
+ "by": "render-agent",
+ "spend_usd": 0,
+ "note": "FB132 ruling 7 (status/design-rulings-fb132-2026-12-23.json): the raw second take was whole, only the code matte tore it (fb122-post-retakes index ok:false). Re-cut at $0 with a hand mask (scripts/render/recut_hand_fb132.py: hand polygons of body, handle and handle opening -> GrabCut) passed to studio.from_raw as protect + clip (dilated 2 px), then the same 512 WebP post (LANCZOS, q90, method 6). New file; the raw and the fb122 post are untouched (FB39). NOT QA-passed: this set is not in run_list.STILL_SETS.",
+ "items": {
+  "R-modern-country-master-studio-still-nightstand-vase-2": {
+   "card_id": "nightstand-vase-cj-white-milk-jug-28",
+   "src": "assets/renders/fb122-stills-retakes-2026-12-18/R-modern-country-master-studio-still-nightstand-vase-2.png",
+   "raw_sha256": "b1a918082140217f5e74beb54996b815eb7fdfbb5b6a930a264f9638b77a1b17",
+   "webp": "R-modern-country-master-studio-still-nightstand-vase-2-recut.webp",
+   "ok": null,
+   "qa": "pending",
+   "post": {
+    "tool": "assets/renders/tools/stills/studio.py from_raw (protect=hand mask, clip=hand mask dilated 5x5)",
+    "mask_tool": "scripts/render/recut_hand_fb132.py",
+    "fill": 0.721,
+    "scale": 1.0923,
+    "touches_border": false,
+    "ring_px_lighter_than_field_by_1L_after": 34,
+    "raw_edge_present": false,
+    "repro": "the mask is deterministic; studio.from_raw re-runs differ by a few edge px (seen: 2478 px > 3 levels), so the WebP here is the record, not a re-run"
+   },
+   "qa_asks": [
+    "Silhouette against the SKU photos of the card (view only, never an input): straight taper (this take) or round belly (fb101-ap3 take 3). Only one can be right.",
+    "Does the card 15 cm include the handle or is it the body only (sets the px width of the MB0/MB1 default).",
+    "The usual studio checks: whole product (the lit left side and the handle opening), no halo, pixcheck x1/x3, dE00 vs the SKU option, shadow side."
+   ],
+   "if_wrong": "take 2 is the wrong shape: a new still on Seedream (the two Gemini takes are used up; wheel-pipeline 3)"
+  }
+ }
+}

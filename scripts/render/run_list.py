@@ -388,7 +388,55 @@ HELD = {  # owner/designer holds (status files): never run until answered
     ('modern-country', 'MB1', 'basket'): 'the brief place (0.95, 20.10) is outside both frames: master-designer re-places it',
     ('modern-country', 'MB0', 'pendant'): 'out of both frames by the brief', ('modern-country', 'MB1', 'pendant'): 'out of both frames by the brief',
     ('nordic', 'D0', '*'): 'the D0 plate is the porch: exterior slots only (status/fb130-wheels.json rooms.entrance.D0)',
+    ('nordic', 'C0', 'ceiling-lights@ceiling-lights-cj-silk-pumpkin-lantern-30'): 'design-rulings-fb132 F3: the silk pumpkin lantern is a second japandi lantern and data/slots/corridor.json replaces it in nordic; hold until the fabric/wood drum is sourced',
+    ('modern-country', 'B1', 'window-sill-vase'): 'design-rulings-fb132 7 same_fix_elsewhere: the default is the white milk jug (vase-cj-white-milk-jug-28, 28 cm), over the sill envelope h 18-26 of data/slots/bath.json by_style.modern-country; master-designer re-checks the sill before the MC rooms run (and it waits on the jug still QA)',
 }
+# FB132 design rulings (status/design-rulings-fb132-2026-12-23.json, binding): defaults the by_style text names in prose only,
+# the still each jug/carrier job uses, and the jobs the rulings take out (exceptions, kept as published)
+RULINGS = 'status/design-rulings-fb132-2026-12-23.json'
+DEFAULT_CARD = {  # (style, room, slot) -> the card of the by_style default (ruling 7 and its same_fix_elsewhere)
+    ('modern-country', 'master', 'nightstand-vase'): 'nightstand-vase-cj-white-milk-jug-28',
+    ('modern-country', 'work', 'desk-vase'): 'desk-vase-cj-white-milk-jug-28',
+    ('modern-country', 'bath', 'window-sill-vase'): 'vase-cj-white-milk-jug-28',
+}
+JUG_STILL = 'assets/renders/fb132-recut-2026-12-23/R-modern-country-master-studio-still-nightstand-vase-2-recut.webp'
+JUG_GATE = ('QA FIRST ($0, ruling 7): the re-cut still ' + JUG_STILL + ' (assets/renders/fb132-recut-2026-12-23/index.json, qa pending) passes QA, '
+            'and QA compares its silhouette with the SKU photos of the card (view only, never an input) and reads whether 15 cm includes the handle. '
+            'If take 2 is the wrong shape: a new Seedream still replaces it, and this job waits for it')
+STILL_OVERRIDE = {  # card -> (still path, gate) instead of the registry / wheel-studio still
+    'nightstand-vase-cj-white-milk-jug-28': (JUG_STILL, JUG_GATE),
+    'desk-vase-cj-white-milk-jug-28': (JUG_STILL, JUG_GATE),
+    'vase-cj-white-milk-jug-28': (JUG_STILL, JUG_GATE),
+    # ruling 1 / F1: never the wheel-studio tub (assets/renders/wheel-studio/nordic/magazine-holder-cj-felt-log-basket.png)
+    'magazine-holder-cj-felt-log-basket': ('assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-magazine-holder-1.webp', None),
+}
+DROPPED = [  # ruled exceptions: no render, no code; the published layer stays
+    dict(id='RL-cond-nordic-master-MB0-d-nightstand-vase', ruling='2_nordic_MB0_vase_093', why='exception: h 0.93 of the card, inside the 10% borderline band; QA passed it with a recorded size exception. Keep -r9-h1; the page states 33 cm'),
+    dict(id='RL-cond-nordic-hall-C0-d-ceiling-lights', ruling='3_nordic_C0_lantern', why='exception: WITH the short rod, as published (the card is a shade on a cord set); keep the layer, shadow and light row'),
+    dict(id='RL-cond-modern-country-master-MB1-o2-bedding', ruling='5_mc_MB1_v_bedding_2_corner', why='exception: settled in code (-b1, QA passed, in the r4 manifest); leftovers only at x3-x4'),
+    dict(id='RL-cond-nordic-hall-H0-d-key-tray', ruling='4_nordic_H0_key_tray', why='exception (w 0.90 of the card): the three QA-passed layers were found in $HD_SCRATCH/fb128/H0/ (d-console, v-key-tray-2, v-key-tray-3); halo_scan FB132 ran on them, they wait for QA, then publish ($0, RL-code-nordic-hall-H0-key-tray-wheel)'),
+]
+KEY_TRAY_DIR = os.path.join(SCR, 'fb132', 'H0-key-tray') if SCR else ''
+
+
+def magazine_fix(prompt, place=None):
+    """ruling 1 (a)-(c) on a felt log carrier prompt: no 'sold empty' lines (they contradict the papers), the true handles, the SKU hex"""
+    out = prompt.replace('It is sold empty and shown empty: nothing inside it or on it (no towels, toys, teddy, ball, blanket, books, plants or props). ', '')
+    out = out.replace(', and nothing inside the magazine holder', '')
+    out = out.replace('Add nothing else: no extra plant, flower, book, magazine,', 'Add nothing else besides the three folded papers inside it: no extra plant, flower, book, magazine,')
+    out = out.replace('two long felt handles', 'two straight round light-wood handles on tan leather tabs').replace('#45474B', '#646462')
+    out = out.replace('dark charcoal grey felt', 'neutral dark grey felt (not blue)')
+    out = re.sub(r' Its shape is the tall felt log carrier of image 2[^\n]*$', '', out.rstrip()) + ' ' + MAG_SHAPE
+    return out
+
+
+JUG_PLACE = ('It stands on the scalloped tray at the back of the nightstand top, behind the petal dish, which stays in front of it; '
+             'if its foot does not sit fully on the tray, it stands on the wood directly behind the tray, never on the rim. '
+             'Its handle points to the left, away from the bed. Milky warm white, satin, with one soft highlight. Empty: no stems, no flowers.')
+MAG_SHAPE = ('Its shape is the tall felt log carrier of image 2: 45 cm long with the long side along the wall, 32 cm deep, 40 cm high at the two handle ends, '
+             'with a concave rim that dips low in the middle and rises at the two ends; one straight round light-wood handle on tan leather tabs at each end. '
+             'The front face is plain felt, with no outer pocket. It is not a low oval tub with a level rim. '
+             'Inside it stand three plain folded papers with blank faces: no letters, no pictures.')
 
 
 class Builder:
@@ -430,6 +478,8 @@ class Builder:
 
     def still_ref(self, still_id=None, path=None, card_id=None, option=None, slot=None):
         """('ok', repo path) | ('need', still job id) | ('none', why)"""
+        if card_id in STILL_OVERRIDE:  # FB132 rulings 1 and 7
+            return ('ok', STILL_OVERRIDE[card_id][0])
         if not path and not still_id and card_id:
             v = card_id if not option else None
             if v and v in self.ws:
@@ -559,7 +609,7 @@ class Builder:
                 continue
             held = HELD.get((style, frame, slot))
             if held:
-                self.blk['held'].append(dict(style=style, frame=frame, slot=slot, why=held))
+                self.blk['held'].append(dict(style=style, frame=frame, slot=slot, why=held, card=DEFAULT_CARD.get((style, room, slot))))
                 continue
             if pub_slot(pub, slot):  # in the tour already (whatever the by_style rule says now)
                 defaults[slot] = (dict(p, card_id=pub_slot(pub, slot)[0]) if pub_slot(pub, slot)[0] in cards() else p,
@@ -568,6 +618,8 @@ class Builder:
                 self.done.append(dict(style=style, frame=frame, slot=slot, product=pub_slot(pub, slot)[0], option_n=1, by='published manifest-wheels'))
                 continue
             bsb = by_style_block(sdef, p['card_id'], cards())
+            if bsb and not bsb.startswith('use:') and DEFAULT_CARD.get((style, room, slot)) in cards():
+                bsb = 'use:' + DEFAULT_CARD[(style, room, slot)]  # FB132 ruling 7: the card exists, the by_style text names it in prose
             if bsb and bsb.startswith('use:'):
                 p = dict(p, card_id=bsb[4:], option=None)
                 f = facts_for(p['card_id'], None, slot)
@@ -624,6 +676,7 @@ class Builder:
                      _order=okey)
             if not f['size_cm']:
                 j['gates'].append('NO SIZE GATE: the card has no dimensions (sourcing-agent)')
+            self.ruled(j)
             self.jobs.append(j)
             prev = jid
             fr['jobs'] += 1
@@ -645,6 +698,9 @@ class Builder:
                 if not wj.get('products') or str(wj.get('status')).startswith(('placeholder', 'duplicate')):
                     continue
                 cid = wj['products'][0]['card_id']
+                rep_ = str(((sdefs.get(slot) or {}).get('replaces')) or '')
+                if (style, room, slot) in DEFAULT_CARD and rep_ and any(len(t) >= 6 and t in cid for t in re.split(r'[^a-z0-9-]+', rep_.lower()) if t):
+                    continue  # FB132: a slot opened by DEFAULT_CARD keeps out the typology its by_style rule replaced (FB114)
                 okey_ = (cid, json.dumps(wj['products'][0].get('option'), sort_keys=True))
                 if cid in have or okey_ == (p['card_id'], json.dumps(p.get('option'), sort_keys=True)) or any(okey_ == x[2] for x in pool):
                     if cid in have:
@@ -661,6 +717,10 @@ class Builder:
         for (slot, n), (p, df, wj) in sorted(planned.items(), key=lambda kv: (kv[0][1], kv[0][0])):
             if True:
                 op = wj['products'][0]
+                hk = HELD.get((style, frame, slot + '@' + op['card_id']))
+                if hk:
+                    self.blk['held'].append(dict(style=style, frame=frame, slot=slot, option_n=n, card=op['card_id'], why=hk))
+                    continue
                 of = facts_for(op['card_id'], op.get('option'), slot)
                 if not of:
                     self.blk['product'][(style, room, slot, f'option {n} (card file missing)')] += 1
@@ -709,8 +769,22 @@ class Builder:
                          why_provider=('same card in another colour: a code recolour of the default layer, $0 (room-wheel 2.3)' if same_card else
                                        'Gemini nano-banana-2 2K crop edit of the default composite (the FB128/FB130 v-* steps that passed)'),
                          _order=okey)
+                self.ruled(j)
                 self.jobs.append(j)
                 fr['jobs'] += 1
+
+    def ruled(self, j):
+        """FB132 rulings on one job: the jug's QA gate (ruling 7), the felt log carrier prompt (ruling 1 / F1)"""
+        so = STILL_OVERRIDE.get(j.get('card_id'))
+        if so and so[1]:
+            j['gates'].insert(0, so[1])
+            j['conditional'] = 'the re-cut jug still passes QA, silhouette checked against the SKU photo (ruling 7)'
+            j['ruling'] = RULINGS + ' 7_mc_nightstand_vase_default'
+        if j.get('card_id') == 'nightstand-vase-cj-white-milk-jug-28' and j.get('kind') == 'default' and j.get('prompt'):
+            j['prompt'] = j['prompt'].replace('milk jug vase, 28 15 cm', 'milk jug vase, 28 x 15 cm').rstrip() + ' ' + JUG_PLACE
+        if j.get('card_id') == 'magazine-holder-cj-felt-log-basket' and j.get('prompt'):
+            j['prompt'] = magazine_fix(j['prompt'])
+            j['ruling'] = RULINGS + ' 1_nordic_W0_magazine_holder / F1'
 
     def fixes(self):
         """(a) the known retakes and fixes from the QA and status files (the ones that need a paid call)"""
@@ -767,14 +841,26 @@ class Builder:
                        'Only the soap dispenser changes; the cup and the vase beside it stay exactly as they are.', share_h='about 27%'),
             'status/qa/fb130-wheels-qa.json round3.listed: v-smalls-r 0.90 of the card after its retake (second rejection). Method change: one object per call', G_OPT,
             inputs=comp('nordic', 'B2') + [dict(role='image2 our studio still', path=ref)], n=2)
-        # 6: nordic W0 magazine holder (the tub drawn, the card and our nordic still show the tall felt log carrier)
-        stp = self.ok.get('R-nordic-master-studio-still-magazine-holder-1')
-        fix('RL-fix-nordic-work-W0-d-magazine-holder', 'nordic', 'work', 'W0', 'magazine-holder', 'fix-default', 'magazine-holder-cj-felt-log-basket', None, [stp],
-            dflt_prompt('magazine-holder-cj-felt-log-basket', None, 'magazine-holder', 'It stands on the floor beside the desk, at the spot of the low felt tub that stands there now; replace that tub.',
-                        'about 26%', 'left', 'Its shape is the tall felt log carrier of image 2 (45 x 32 x 40 cm, two long felt handles), not a low oval tub. It holds three plain magazines with blank covers.'),
-            'status/qa/fb130-wheels-qa.json layers.W0.d-magazine: the shape is the M0-N wheel-studio tub, the card (45 x 32 x 40) and R-nordic-master-studio-still-magazine-holder-1 show the tall log carrier',
-            G_OPT + ['master-designer rules the sold shape first (QA asked)'], conditional='master-designer confirms the tall carrier is the sold shape',
-            inputs=comp('nordic', 'W0') + [dict(role='image2 our studio still', path=stp)])
+        # 6: nordic W0 magazine holder, and F1 the same retake in nordic MB0 (design-rulings-fb132 1 and F1: the tub drawn; the card and our
+        # fb123-post still show the tall felt log carrier). The prompt is fixed per ruling 1 (a)-(c) by magazine_fix.
+        stp = STILL_OVERRIDE['magazine-holder-cj-felt-log-basket'][0]
+        mag = [('W0', 'work', [1845, 1070, 2069, 1348], None,
+                'It stands on the floor between the curtain and the desk, at the spot of the low felt tub that stands there now; replace that tub. It does not cover the desk pedestal or the curtain hem.',
+                'status/qa/fb130-wheels-qa.json layers.W0.d-magazine: the shape is the M0-N wheel-studio tub; design-rulings-fb132 1: retake (the card 45 x 32 x 40, concave rim, wood handles)',
+                'box = the clay box (card size, $HD_SCRATCH/fb101/nordic/work/W0/clay/clay.json); the share is the box height over the crop height'),
+               ('MB0', 'master', [2409, 1112, 2719, 1365], 252,
+                'It stands on the floor at the right, at the spot of the low felt tub that stands there now (it runs off the right edge of the frame as now); replace that tub.',
+                'design-rulings-fb132 F1: the published MB0 d-magazine-r10 (HD_PUBLIC=0) is the same wrong tub as W0 (curved handle, near-level rim); one edit, same reference and prompt as ruling 1',
+                'box = the published r10 tub (the clay spot (1.04, 18.50) is 27% outside the frame on the right); at its floor contact (1.21, 18.17) the clay camera gives 40 cm = 252 px')]
+        for fr_, rm_, box, hpx, place, why, how in mag:
+            crop = crop_for(box)
+            sh = f'about {round(100 * (hpx or (box[3] - box[1])) / (crop[3] - crop[1]))}%'
+            fix(f'RL-fix-nordic-{rm_}-{fr_}-d-magazine-holder', 'nordic', rm_, fr_, 'magazine-holder', 'fix-default', 'magazine-holder-cj-felt-log-basket', None, [stp],
+                magazine_fix(dflt_prompt('magazine-holder-cj-felt-log-basket', None, 'magazine-holder', place, sh, 'left', '')), why,
+                G_OPT + ['fidelity (ruling 1): concave rim low in the middle, 40 cm at the handle ends, straight round wood handles on tan tabs, #646462 neutral grey, plain front (no pocket), three blank folded papers'],
+                inputs=comp('nordic', fr_) + [dict(role='image2 our studio still (never the wheel-studio tub)', path=stp)])
+            out[-1].update(box_px=box, crop_px=crop, box_how=how, ruling=RULINGS + (' 1_nordic_W0_magazine_holder' if fr_ == 'W0' else ' F1'))
+            out[-1]['inputs'][0]['crop_px'] = crop
         # 7: nordic B1 beige candle (design ruling 2: the black take becomes option 2; the beige default needs check2 of its still, then a full-frame edit)
         stc = self.ok.get('R-nordic-bath-studio-still-candle-1')
         if not stc:  # the nordic beige still failed QA: a still retake first (twice failed -> Seedream), in the fix list before the edit
@@ -809,19 +895,21 @@ class Builder:
                             depends_on=[], gates=['check2 halo_by_side: the shadow falls lower right (no mirror in code)', 'pixcheck', 'dE00', 'eye x1-x2'],
                             why='bad still R-modern-country-dining-studio-still-kitchen-sconce-3: the raw shadow fell left; mirrored in code it became a detached smudge (frontend-dev MOCK41)',
                             why_provider='Gemini 1K t2i still; one retake (the second failure of this still moves it to Seedream)', _order=(0, 0, 0, 0, len(out))))
-        # conditional retakes (a designer ruling decides; not in the package totals)
-        cond = [('RL-cond-nordic-master-MB0-d-nightstand-vase', 'nordic', 'master', 'MB0', 'nightstand-vase', 'vase-cj-white-plum-hand-thrown', 'status/fb128-nordic-wheels.json round9.not_done: MB0 d-vase h 0.93 (retake or exception)'),
-                ('RL-cond-nordic-hall-H0-d-key-tray', 'nordic', 'hall', 'H0', 'key-tray', 'key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621', 'status/qa/fb128-nordic-wheels-qa.json fix_list[5]: H0 d-console (the key tray on the console) -11% of the card (exception or retake)'),
-                ('RL-cond-nordic-hall-C0-d-ceiling-lights', 'nordic', 'hall', 'C0', 'ceiling-lights', 'ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair', 'status/fb130-wheels.json rooms.corridor.C0.open[3]: semi-flush card, drawn on a ~10 cm white stem (accept or retake)'),
-                ('RL-cond-modern-country-master-MB1-o2-bedding', 'modern-country', 'master', 'MB1', 'bedding', 'bedding-cj-cotton-linen-gauze-cover-natural-220x240', 'status/qa/fb130-mc-master-qa.json round2.fix_list[2]: v-bedding-2 foot corner (retake or accept)')]
-        for jid, st_, rm, fr_, slot, card, why in cond:
-            f = facts_for(card, None, slot)
-            pr_ = P.default_on_plate(f, dict(placement_words='At the same spot and height as the one in image 1; replace it.', share_h='its true card size', shadow_side=shadow_words('left'),
-                                             light_words=light_words('left'), fixed_words=''), 2, 1)
-            out.append(dict(id=jid, tier='a-conditional', kind='fix-default', provider='gemini', model='gemini-3.1-flash-image', style=st_, room=rm, frame=fr_, slot=slot, option_n=1,
-                            card=(cards().get(card) or {}).get('_path'), card_id=card, option=None, template='scripts/render/prompts/default_on_plate.txt', prompt=pr_,
-                            inputs=comp(st_, fr_), output=f'$HD_SCRATCH/fb132/fixes/{jid}/raw.png', output_size='2K 16:9', depends_on=[], gates=G_OPT, why=why,
-                            conditional='only if master-designer rules "retake" (not an exception)', why_provider='Gemini 2K crop edit', _order=(9, 0, 0, 0, len(out))))
+        # the four conditional retakes were ruled exceptions (design-rulings-fb132 2-5): dropped, see DROPPED
+        # ruling 4: the H0 key-tray layers were found; a $0 publish job after QA (nothing paid)
+        kt = [os.path.join(KEY_TRAY_DIR, s_, 'layer.png') for s_ in ('d-console', 'v-key-tray-2', 'v-key-tray-3')]
+        if KEY_TRAY_DIR and all(os.path.exists(k_) for k_ in kt):
+            out.append(dict(id='RL-code-nordic-hall-H0-key-tray-wheel', tier='a', kind='publish', provider='code', model='code (publish, $0)', style='nordic', room='hall', frame='H0',
+                            slot='key-tray', option_n=1, card=(cards().get('key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621') or {}).get('_path'),
+                            card_id='key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621', option=None, template=None, prompt=None,
+                            inputs=[dict(role='layer + shadow (QA-passed FB128, halo_scan FB132)', path=os.path.join(KEY_TRAY_DIR, s_, 'layer.png')) for s_ in ('d-console', 'v-key-tray-2', 'v-key-tray-3')],
+                            output='assets/renders/master/nordic/fb128-2026-12-19/manifest-wheels-fb128-H0.json (a key-tray wheel: d-console default + v-key-tray-2, v-key-tray-3)',
+                            output_size='canvas 2720x1530 layers', depends_on=[],
+                            gates=['QA ($0, changed only, EFF1.2): v-key-tray-2 the 27 px frame line halo_scan dropped; all three at x1-x2 on the H0 stack (sheet ' + os.path.join(KEY_TRAY_DIR, 'sheet-H0-key-tray-x2.jpg') + ')',
+                                   'RND2 0 in all 12 combinations (halo_scan FB132: 0)', 'row note: size exception, w 0.90 of the card; the page states 24.5 x 12 x 2'],
+                            why='design-rulings-fb132 4: exception; the layers exist (QA FB128: d-console look/fidelity PASS, size w 0.89; v-key-tray-2 PASS round5; v-key-tray-3 PASS)',
+                            conditional='QA passes the halo_scan copies; publish after (HD_PUBLIC=0)', ruling=RULINGS + ' 4_nordic_H0_key_tray',
+                            why_provider='code only', _order=(0, 0, 0, 0, len(out))))
         for o in out:
             for i in o['inputs']:
                 if not i.get('path'):
@@ -991,21 +1079,25 @@ def main(argv=None):
         no_card_dimensions=[dict(style=k[0], room=k[1], slot=k[2], card=k[3]) for k in B.blk['nodims']],
         prints_pr1=[dict(style=k[0], room=k[1], slot=k[2]) for k in B.blk['prints']],
         placeholders_fb43=[dict(style=k[0], room=k[1], slot=k[2]) for k in B.blk['placeholder']],
-        held=B.blk['held'],
+        held=B.blk['held'] + [
+            dict(style='nordic', frame='H0', slot='basket', why='design-rulings-fb132 8 (owner): the D26 x H20 size of the same card, slot moved to (0.95, 6.73) with envelope d 26-34, h 20-30 in data/slots/hall.json; after the yes: a new still, then one default edit. Not changed here (binding document)', owner=True),
+            dict(style='modern-country', frame='MB1', slot='basket', why='design-rulings-fb132 6 (owner): place (1.25, 17.95), frames [MB1, MB0] in data/slots/master.json; after the yes: default in MB1, then MB0. Not changed here (binding document)', owner=True),
+            dict(style='modern-country', frame='MB0', slot='basket', why='as MB1 (ruling 6, owner)', owner=True),
+            dict(style='modern-country', frame='MB1', slot='nightstand-vase', card='nightstand-vase-cj-white-milk-jug-28',
+                 why='design-rulings-fb132 7 asks for MB1 too, but data/slots/master.json lists the slot in frames [MB0] only and the MB1 clay marks it not visible (shell-builtin over 96% of the box; the approved plate shows the spot clear): adding MB1 to the frames is a binding change (owner, in the slot question)', owner=True)],
+        dropped=DROPPED,
         needs_answer=dict(
             owner=[
-                dict(q='nordic H0: the basket under the bench (card 30x30 does not fit the ~30 cm space): move the slot in data/slots/hall.json (binding) or pick a smaller basket', blocks=['nordic H0 basket default and its option'], source='status/fb128-nordic-wheels.json held H0/d-basket'),
+                dict(q='three slot changes in data/slots (binding), as master-designer ruled: nordic H0 basket at D26 x H20 moved to (0.95, 6.73) (hall.json); modern-country master basket at (1.25, 17.95) in MB1 and MB0 (master.json); modern-country nightstand-vase frames [MB0] -> [MB0, MB1] (master.json)',
+                     blocks=['nordic H0 basket (still + default + jute option)', 'MC MB1/MB0 basket (2 defaults)', 'MC MB1 nightstand-vase default'], source=RULINGS + ' 6, 7, 8'),
                 dict(q='modern-country master candle holders: confirm the card size once sourcing-agent measures the dish (d-candles HOLD)', blocks=['MC MB0/MB1 candle-holders default; the swan option is rendered but not published until then'], source='status/fb130-wheels.json'),
-                dict(q='Seedream credit for the stills Gemini failed twice: about $1.60 for the $10 package, about $8.50 for the whole list (the first 5 are a pilot)', blocks=['43 stills and the edits that use them'], source='this list, providers.studio_still'),
-                dict(q='a targeted sourcing round for the top-30 slots of missing_product (the 2026-10-13 rule: no new sourcing round before the site is up)', blocks=['150 default slots and 403 missing options'], source='docs/studio-rules.md 00 (2026-10-13)')],
+                dict(q='Seedream credit for the stills Gemini failed twice (the first 5 are a pilot); the amounts are in packages[].per_provider.seedream', blocks=['the twice-failed stills and the edits that use them'], source='this list, providers.studio_still'),
+                dict(q='a targeted sourcing round for the top-30 slots of missing_product (the 2026-10-13 rule: no new sourcing round before the site is up)', blocks=['the default slots and options in missing_product'], source='docs/studio-rules.md 00 (2026-10-13)')],
             designer=[
-                dict(q='W0 magazine holder: the sold shape (the tall felt log carrier of the card, not the low tub)', job='RL-fix-nordic-work-W0-d-magazine-holder'),
-                dict(q='nordic MB0 nightstand vase h 0.93 of the card: exception or retake', job='RL-cond-nordic-master-MB0-d-nightstand-vase'),
-                dict(q='nordic H0 key tray on the console -11%: exception or retake', job='RL-cond-nordic-hall-H0-d-key-tray'),
-                dict(q='nordic C0 lantern: semi-flush card drawn on a ~10 cm stem: accept or retake', job='RL-cond-nordic-hall-C0-d-ceiling-lights'),
-                dict(q='MC MB1 v-bedding-2 foot corner: accept or retake', job='RL-cond-modern-country-master-MB1-o2-bedding'),
-                dict(q='MC MB1 basket: the brief place is outside both frames: re-place it', job=None),
-                dict(q='MC nightstand-vase: the by_style default (a milk jug, C2) has no card yet', job=None)]),
+                dict(q='modern-country bath window-sill-vase: the white milk jug (28 cm) is over the sill envelope h 18-26: re-check the sill (ruling 7 same_fix_elsewhere)', job=None)],
+            qa=[
+                dict(q='the re-cut jug still: silhouette against the SKU photos (view only), whether 15 cm includes the handle, and the studio checks', file=JUG_STILL, blocks=['MC MB0 nightstand-vase default', 'MC W0 desk-vase default', 'MC bath window-sill-vase']),
+                dict(q='the H0 key-tray wheel after halo_scan (changed only: v-key-tray-2, 27 px frame line dropped)', file=KEY_TRAY_DIR.replace(SCR, '$HD_SCRATCH') if SCR else None, blocks=['RL-code-nordic-hall-H0-key-tray-wheel'])]),
     )
     for j in jobs:
         j.pop('_order', None)
