@@ -156,7 +156,7 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
       'bath-b1--nordic': 5,
       'boy--nordic': 8,
       'entry-c0--nordic': 1,
-      'entry-h0--nordic': 4,
+      'entry-h0--nordic': 5,
       'girl--nordic': 8,
       'master--modern-country': 7,
       'master--nordic': 11,
@@ -164,6 +164,34 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
       'master-mb1--nordic': 11,
       'work--nordic': 6,
     });
+  });
+});
+
+describe('MOCK46 (FB132): the key tray, and the felt log carrier’s right picture', () => {
+  it('the nordic entrance’s key tray: a wheel of the three trays QA passed, each priced as its own card', () => {
+    const s = D.ROOMS['entry-h0--nordic' as RoomId].slots.find((x) => x.id === 'key-tray')!;
+    expect(s.options.map((o) => o.card_id)).toEqual([
+      'key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621',
+      'key-tray-aliexpress-travertine-marble-jewelry-holder-099989',
+      'key-tray-aliexpress-acacia-oval-tray-590290',
+    ]);
+    for (const o of s.options) {
+      expect(o.price_agorot).toBeGreaterThan(0);
+      expect(o.studio?.source).toBe('studio');
+    }
+  });
+  it('the magazine holder of the nordic bedroom: shown, not sold there, until its layer is the product (the design ruling)', () => {
+    const s = D.ROOMS['master--nordic' as RoomId].slots.find((x) => x.id === 'magazine-holder')!;
+    expect(s.sale?.state).toBe('blocked');
+    expect(s.options[0]!.price_agorot).toBeNull();
+  });
+  it('a `file` line of tools/studio-exclude.json: that picture is shown in no frame, the FB123 still is', () => {
+    const { exclude } = read<{ exclude: { file?: string }[] }>('../../tools/studio-exclude.json');
+    expect(exclude.some((x) => x.file?.endsWith('nordic/magazine-holder-cj-felt-log-basket.png'))).toBe(true);
+    for (const f of ['master', 'living-room']) {
+      const u = read<{ used: Record<string, { still: string | null }> }>(`../../.generated/studio-used.${f}.nordic.json`).used['magazine-holder:1']!;
+      expect(u.still, f).toBe('master/magazine-holder/magazine-holder-cj-felt-log-basket');
+    }
   });
 });
 

@@ -17,6 +17,17 @@ import { repoPath } from './paths';
 export type DepthCfg = { file: string; encoding: 'inv16' | 'm5000' };
 export const DEPTH_SIZE = [192, 108] as const;
 
+/**
+ * MOCK46 (MOCK45-L1): how the 16-bit maps are read, chosen at build time (`npm run tour`).
+ *   `flat` (the default, as since MOCK7): sharp hands them over as 8-bit values, so a map is one value for the whole room
+ *          and nothing is displaced: the walk and the close-up are plain camera moves.
+ *   `real` (HD_DEPTH=real): the true depth. Off, because it bends the room: one picture has nothing behind its edges, so
+ *          at the maps' own softness (HD_DEPTH_BLUR, 0.8 px of 192) 83 of the 302 products' close-ups fold somewhere, and
+ *          table legs, bowls and candles bow halfway; at 14 px nothing folds, but the bedroom's floor lamp still bends.
+ */
+export const DEPTH_READ: 'real' | 'flat' = process.env.HD_DEPTH === 'real' ? 'real' : 'flat';
+const DEPTH_BLUR = Number(process.env.HD_DEPTH_BLUR ?? 0.8);
+
 /** the quantile `q` of the values that pass `keep` (a coarse histogram: enough for a near and a far) */
 function quantile(v: Float32Array, q: number, keep: (x: number) => boolean): number {
   const xs: number[] = [];
@@ -27,7 +38,8 @@ function quantile(v: Float32Array, q: number, keep: (x: number) => boolean): num
 
 /** the room's nearness map, as a WebP data URI (and how many points had no surface) */
 export async function nearness(cfg: DepthCfg): Promise<{ uri: string; empty: number }> {
-  const { data, info } = await sharp(repoPath(cfg.file)).extractChannel(0).raw({ depth: 'ushort' }).toBuffer({ resolveWithObject: true });
+  const one = sharp(repoPath(cfg.file)).extractChannel(0);
+  const { data, info } = await (DEPTH_READ === 'real' ? one.toColourspace('grey16') : one).raw({ depth: 'ushort' }).toBuffer({ resolveWithObject: true });
   const n = info.width * info.height;
   const u16 = new Uint16Array(data.buffer, data.byteOffset, n);
   const near = Buffer.alloc(n);
@@ -57,7 +69,7 @@ export async function nearness(cfg: DepthCfg): Promise<{ uri: string; empty: num
   const [w, h] = DEPTH_SIZE;
   const webp = await sharp(near, { raw: { width: info.width, height: info.height, channels: 1 } })
     .resize(w, h, { fit: 'fill', kernel: 'cubic' })
-    .blur(0.8)
+    .blur(DEPTH_BLUR)
     .webp({ quality: 82, effort: 6 })
     .toBuffer();
   return { uri: `data:image/webp;base64,${webp.toString('base64')}`, empty: empty / n };

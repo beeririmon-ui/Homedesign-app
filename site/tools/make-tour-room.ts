@@ -646,7 +646,7 @@ function extras(mm: Manifest, ms: string, tourId: string, def: MLayer[], from: s
 /** MOCK13.1: tools/studio-exclude.json, the stills QA failed (`still`: never shown) and the wheel options it failed in
  *  the room itself (`option`, `<room>/<slot>/<product>`: the layer shows another product; never composed or offered, the
  *  wheel keeps its others). A line comes back by deleting it */
-const excludeList = read<{ exclude: { still?: string; option?: string }[] }>(sitePath('tools/studio-exclude.json')).exclude;
+const excludeList = read<{ exclude: { still?: string; option?: string; file?: string }[] }>(sitePath('tools/studio-exclude.json')).exclude;
 const hiddenOpts = new Set(excludeList.flatMap((x) => (x.option ? [x.option] : [])));
 /** MOCK20 (FB53): an `option` line of a style beside the tour style names its style first (`japandi:living-room/vase/…`),
  *  so a failure in one style's room never hides the same product in the tour style's */
@@ -1285,7 +1285,11 @@ if (!process.env.HD_WHEEL_STUDIO && studioAll.length) {
   const stale = [...excluded].filter((k) => !studioAll.some((r) => stillKey(r) === k));
   if (stale.length) fail(`tools/studio-exclude.json names no still of ${relative(REPO, STUDIO_MANIFEST)}: ${stale.join(', ')}`);
 }
-const studioRows = studioAll.filter((r) => !excluded.has(stillKey(r)));
+// MOCK46: a `file` line is one picture that is never shown, in any room (a `stills` manifest has no key of its own: its
+// rows take the room of the frame that reads them), so the same product's next still takes its place
+const excludedFiles = new Set(excludeList.flatMap((x) => (x.file ? [x.file] : [])));
+for (const f of excludedFiles) if (!existsSync(repoPath(f))) fail(`tools/studio-exclude.json: no file ${f}`);
+const studioRows = studioAll.filter((r) => !excluded.has(stillKey(r)) && !excludedFiles.has(r.webp));
 /** MOCK37 (FB123): the FB101/FB119 stills QA passed (tools/make-stills.ts --rows, qa/qa-fb122-stills-2026-12-18.json):
  *  they only fill a wheel option that has no studio picture of the rounds above (never replace one), and an excluded
  *  still stays out */
