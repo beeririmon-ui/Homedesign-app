@@ -254,6 +254,7 @@ _CI = None
 
 
 FB135_BOXES = 'assets/renders/fb128-rooms-2026-12-19/fb135-clay-boxes.json'  # FB135 (owner, 2026-12-23): the recomputed boxes (scripts/render/fb135_clay.py)
+FB67_TRIO_BOXES = 'assets/renders/fb128-rooms-2026-12-19/fb67-trio-clay-boxes.json'  # FB67 corn_husk_trio (boho MB0/MB1): three round boxes (scripts/render/fb67_trio_clay.py)
 _FB135 = None
 
 
@@ -261,10 +262,11 @@ def fb135_rows():
     global _FB135
     if _FB135 is None:
         _FB135 = {}
-        if exists(FB135_BOXES):
-            for r in load(FB135_BOXES)['rows']:
-                if r.get('visible') and r.get('record'):
-                    _FB135[(r['style'], r['frame'], r['slot'])] = r
+        for bf in (FB135_BOXES, FB67_TRIO_BOXES):
+            if exists(bf):
+                for r in load(bf)['rows']:
+                    if r.get('visible') and r.get('record'):
+                        _FB135[(r['style'], r['frame'], r['slot'])] = dict(r, _file=bf)
     return _FB135
 
 
@@ -284,7 +286,7 @@ def clay_of(style, room, frame, raw=False):
     for (st, fr, sl), r in fb135_rows().items():
         if (st, fr) != (style, frame):
             continue
-        rec = dict(r['record'], fb135=FB135_BOXES)
+        rec = dict(r['record'], fb135=r.get('_file') or FB135_BOXES)
         c['products'] = [q for q in c.get('products') or [] if q['slot'] != sl] + [rec]
         c['not_visible'] = [q for q in c.get('not_visible') or [] if q != sl]
         c['no_product'] = [q for q in c.get('no_product') or [] if q['slot'] != sl]
@@ -531,10 +533,17 @@ SRC_RULINGS = 'status/design-rulings-src-last-2026-12-23.json'
 # data/selections (for_manager): a ruling n written 'A2 <section> n<k>' points into this file. Each `check` was looked at on the SKU
 # photos in scratch (view only, never an input); a row whose photo does not match stays in SRC_HELD / blockers.held with the reason.
 A2 = 'status/design-rulings-dyr-a2-sku-2026-12-23.json'
+# FB67 design rulings (status/design-rulings-fb67-2026-12-23.json, master-designer, 2026-12-23, binding), applied 2026-12-23 at $0 with
+# data/selections: the prints outside nordic (each print slot's `fb67_prints` block: an FB67 card whose designs all left the slot, or
+# stay only as no_render, leaves the option pool here, so no render job is made for it), the MC stripe towel o2 (dropped), the MC jar
+# (bath: the colour below; work desk-candle: no-render, the slot stays empty) and the boho corn husk trio box (FB67_TRIO_BOXES).
+FB67 = 'status/design-rulings-fb67-2026-12-23.json'
 
 
 def rpath(n):
     """the ruling file and row of a SRC-LAST or DYR-A2 ruling number"""
+    if str(n).startswith('FB67 '):
+        return f'{FB67} {str(n)[5:]}'
     return f'{A2} {str(n)[3:]}' if str(n).startswith('A2 ') else f'{SRC_RULINGS} {n}'
 
 
@@ -583,7 +592,7 @@ SRC_HELD = [  # (n, style, rooms, slot, card, role, why): ruled yes, an open con
     ('A2 B_sku n5', 'boho', ['master'], 'framed-art', 'framed-art-aliexpress-boho-palm-arch-pair-658063', 'option 3', 'a print (PR1 sheets; sold unframed). SKU 12000052186469683 (tt1775-2pcs, 50 x 70): beige #EFE7DC and #D3BFA4, as the card says (SRC-LAST 22 corrected); never warmed to clay'),
     (24, 'japandi', ['work'], 'bookends', 'bookends-cj-black-walnut-l-bookend-pair', 'default', 'the designer prefers row 25 before the first render (not both in one wheel), and row 25 waits on stock and price'),
     (25, 'japandi', ['work'], 'bookends', 'bookends-cj-beech-arch-pair', 'replacement default', 'stock of SKU E (CJJT101671605EV) and the 169 ILS price against the market'),
-    (26, 'modern-country', ['work'], 'desk-candle', 'candle-cj-embossed-floral-cream-jar-8', 'default (interim)', 'data/slots: the envelope (d 14-19) was written for the warm-modern bowl; a rustic envelope d 7-9 is a binding change. SKU CJYD275943801AZ (8 x 8), score 7.5 (A2 B_sku n8). A2 check passed on the SKU photos: a raised relief AND small painted flowers, so the name stays and the colour is painted (the painted buds read coral-red, redder than the ruled #C99A8E: for the designer)'),
+    ('FB67 jar_8x8', 'modern-country', ['work'], 'desk-candle', 'candle-cj-embossed-floral-cream-jar-8', 'NO RENDER (was the interim default)', 'FB67 jar_8x8 size.work desk-candle = no-render (2026-12-23): the binding work.json envelope is d 14-19, h 6-10 and the jar is 8 x 8 (the 8 x 13 CJYD275943802BY fails too); drawn larger it is not the SKU, drawn true it is smaller than the slot. The W0-MC desk-candle stays EMPTY until C5 (a turned wood candlestick) is sourced; the jar sells from it only as "also fits"'),
     (27, 'boho', ['work'], 'desk-tray', 'desk-tray-cj-acacia-organic-tray-30x20', 'default (interim)', 'size: a clay check beside the pen cup (width +7%)'),
     (28, 'mediterranean', ['work'], 'desk-tray', 'nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644', 'default (interim)', 'size: rim height unknown (needs 2-4 cm)'),
     (29, 'nordic', ['work'], 'desk-tray', 'desk-tray-cj-travertine-organic-tray-24', 'default', 'size: 24x17x1.8, depth -6% and height -10% (borderline). The card also sells three marble SKUs: only beige-hole (CJYD238979001AZ) is the travertine'),
@@ -605,8 +614,7 @@ SRC_HELD = [  # (n, style, rooms, slot, card, role, why): ruled yes, an open con
     (81, 'boho', ['boy', 'girl'], 'desk-organizer', 'desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819', 'option', 'size: 8x10 or 9.5 (+5.6%)'),
     (83, 'modern-country', ['boy', 'girl'], 'desk-organizer', 'desk-organizer-aliexpress-rattan-pen-cup-8x10-763231', 'option', 'stock'),
     (89, 'nordic', ['master'], 'bedside-sconces', 'bedside-sconces-cj-linen-wave-flush', 'option', 'size: projection up to 22; price'),
-    ('A2 B_sku n1', 'modern-country', ['bath'], 'hand-towel', 'hand-towel-aliexpress-pure-linen-towel-38x55', 'option 2 (stripe, 12000060678766295)', 'A2 check: on the SKU photo the stripe is a single thin near-black pinstripe (about 2 mm, about 3 cm apart) on cream, under 1 cm but not a ticking band: master-designer confirms it against C12 before it is option 2'),
-    ('A2 B_sku n6', 'boho', ['master'], 'framed-art', 'wall-decor-cj-braided-corn-husk-round-40', 'default (trio 40 + 30 + 20)', 'A2 check: on the SKU photos the 40, 30 and 20 are one braid in one pale straw tone (match); open: the shipping of the trio (the card has shipping for the 40 only, 8.31 USD; cost 1.34 + 1.21 + 0.78 USD), and the MB0/MB1 clay box is still the seagrass leaf (clay_fb101.py for the 74 x 64 group, data/selections done)'),
+    ('A2 B_sku n6', 'boho', ['master'], 'framed-art', 'wall-decor-cj-braided-corn-husk-round-40', 'default (trio 40 + 30 + 20)', 'A2 check: on the SKU photos the 40, 30 and 20 are one braid in one pale straw tone (match); open: price, stock and the shipping of the trio (the card has shipping for the 40 only, 8.31 USD; cost 1.34 + 1.21 + 0.78 USD). The MB0/MB1 clay box is done 2026-12-23 ($0): three round boxes, group 66 x 64, from status/design-rulings-fb67-2026-12-23.json corn_husk_trio in ' + FB67_TRIO_BOXES + ' (scripts/render/fb67_trio_clay.py)'),
     (94, 'boho', ['work'], 'pendant', 'pendant-aliexpress-rustic-woven-pendant-light-200914-kids', 'option', 'size: height up to 18; re-price'),
 ]
 JUG_CARDS = ('nightstand-vase-cj-white-milk-jug-28', 'desk-vase-cj-white-milk-jug-28', 'vase-cj-white-milk-jug-28')  # one product, three slot cards
@@ -660,8 +668,53 @@ JUG_PLACE = ('It stands on the scalloped tray at the back of the nightstand top,
              'Its handle points to the left, away from the bed. ' + JUG_FINISH + ' Empty: no stems, no flowers.')
 TOWEL_A2 = 'hand-towel-aliexpress-pure-linen-towel-38x55'
 TOWEL_LINEN_STILL = 'assets/renders/wheel-studio/warm-modern/bath/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55-linen.png'
-JAR_PAINT = ('The raised relief of leaves and flowers is painted: small pink buds #C99A8E and small green leaves #9AA58C on a satin cream body #F1EBDF; '
-             'it is not a plain cream relief.')
+JAR_PAINT = ('The raised relief of leaves and flowers is painted: small muted coral-clay buds #BF705E (not pink, not red) and small green leaves #9AA58C '
+             'on a satin cream body #F1EBDF; it is not a plain cream relief.')  # FB67 jar_8x8 colour.prompt (2026-12-23; was #C99A8E, A2 B8)
+JAR_CARD = 'candle-cj-embossed-floral-cream-jar-8'
+FB67_ROOM = {'living-room': 'living-room', 'dining-room': 'kitchen', 'hall': 'hall', 'corridor': 'hall', 'master': 'master', 'work': 'work',
+             'boy': 'boy', 'girl': 'girl'}
+_FB67S = None
+
+
+def fb67_blocks():
+    """(style, run-list room, slot) -> the slot's `fb67_prints` block of data/selections (FB67, 2026-12-23)"""
+    global _FB67S
+    if _FB67S is None:
+        _FB67S = {}
+        for f in sorted(glob.glob(R('data', 'selections', '*.json'))):
+            stem, style = os.path.basename(f)[:-5].rsplit('.', 1)[0], os.path.basename(f)[:-5].rsplit('.', 1)[-1]
+            d = load(f)
+            parts = [(stem, d.get('slots') or {})] if 'rooms' not in d else [(r, v.get('slots') or {}) for r, v in d['rooms'].items()]
+            for rm, slots in parts:
+                for sid, sl in slots.items():
+                    if isinstance(sl, dict) and sl.get('fb67_prints') and FB67_ROOM.get(rm):
+                        _FB67S[(style, FB67_ROOM[rm], sid)] = dict(sl['fb67_prints'], _src=os.path.relpath(f, REPO))
+    return _FB67S
+
+
+def fb67_out(style, room, slot, card_id):
+    """why an FB67 print card makes no render job in this slot (None: it stays, or the rulings do not name it here)"""
+    b = fb67_blocks().get((style, room, slot))
+    if not b or '-fb67-' not in str(card_id):
+        return None
+    mine = [o for o in b.get('options') or [] if card_id in o.get('cards', [])]
+    if any(o.get('status') == 'keep' for o in mine):
+        return None
+    left = [o for o in b.get('left') or [] if card_id in o.get('cards', [])]
+    if not mine and not left:
+        return None
+    nr = [o for o in mine if o.get('status') == 'no_render']
+    return dict(style=style, room=room, slot=slot, card=card_id, selection=b['_src'], ruling=b.get('ruling'),
+                why=('no_render: ' + '; '.join(f"{o['set']}: {o['no_render']}" for o in nr) if nr else
+                     'left the slot: ' + '; '.join(f"{o['set']}: {o['reason']}" for o in left)))
+
+
+def jar_text(card_id, prompt):
+    """FB67 jar_8x8: the card's 'pink buds' read as pink; the ruled buds are a muted coral-clay #BF705E (every jar prompt, the still too)"""
+    if card_id != JAR_CARD or not prompt:
+        return prompt
+    p = prompt.replace('hand-touched pink buds', 'hand-touched muted coral-clay buds')
+    return p if JAR_PAINT in p else p.rstrip() + ' ' + JAR_PAINT
 MAG_SHAPE = ('Its shape is the tall felt log carrier of image 2: 45 cm long with the long side along the wall, 32 cm deep, 40 cm high at the two handle ends, '
              'with a concave rim that dips low in the middle and rises at the two ends; one straight round light-wood handle on tan leather tabs at each end. '
              'The front face is plain felt, with no outer pocket. It is not a low oval tub with a level rim. '
@@ -681,6 +734,7 @@ class Builder:
         self.jobs = []
         self.still_jobs = {}
         self.blk = dict(product=Counter(), product_jobs=Counter(), brief=[], plate=[], owner=[], designer=[], still_card=Counter(), held=[], prints=Counter(), nodims=Counter(), placeholder=Counter())
+        self.fb67_out = []  # FB67 (2026-12-23): print cards kept out of a slot's pool by its data/selections fb67_prints block
         self.done = []
         self.frames = []
         self.rid2reg = {}
@@ -768,7 +822,7 @@ class Builder:
         tried = self.L.get(still_id, {}).get('attempts', 0)
         twice = jug or tried >= 2 or (still_id in self.bad and 'retake' in str(self.bad[still_id].get('set', '')))
         provider = 'seedream' if twice else 'gemini'
-        prompt = a2_text(pr.get('card_id'), pr.get('option'), fb135_text(pr.get('card_id'), pr.get('option'), P.still(f)))
+        prompt = jar_text(pr.get('card_id'), a2_text(pr.get('card_id'), pr.get('option'), fb135_text(pr.get('card_id'), pr.get('option'), P.still(f))))
         rid = 'RL-still-' + still_id[2:]
         self.rid2reg[rid] = still_id
         jj = dict(id=rid, tier=tier, kind='still', provider=provider,
@@ -867,6 +921,11 @@ class Builder:
                 continue
             if is_print(slot, f):
                 self.blk['prints'][(style, room, slot)] += 1
+                continue
+            f67 = fb67_out(style, room, slot, p['card_id'])
+            if f67:  # FB67: a default print card whose designs left the slot (or stay only as no_render)
+                self.fb67_out.append(dict(f67, role='default'))
+                self.blk['product'][(style, room, slot, 'default (FB67: ' + f67['why'][:60] + ')')] += 1
                 continue
             held = HELD.get((style, frame, slot))
             if held:
@@ -977,6 +1036,11 @@ class Builder:
                     continue
                 if cid in SRC_EXCLUDE.get((style, room, slot), ()):
                     continue  # SRC-LAST ruling 10
+                f67 = fb67_out(style, room, slot, cid)
+                if f67:  # FB67: the card's designs left this slot's list, or stay only as no_render
+                    if f67 not in self.fb67_out:
+                        self.fb67_out.append(f67)
+                    continue
                 pool.append((cid, wj, okey_))
             for cid, opt, n_r in SRC_OPTION.get((style, room, slot), []):  # SRC-LAST: approved options with no open condition
                 okey_ = (cid, json.dumps(opt, sort_keys=True))
@@ -1080,9 +1144,9 @@ class Builder:
             j['prompt'] = (j['prompt'].replace('add ONLY a set of exactly two pieces (count them: 2, no more, no fewer): ', 'add ONLY one towel, hanging (one of the set of two that is sold): ')
                            .replace('Exactly 2 pieces, as sold: count them. ', 'Exactly one towel in the frame. '))
             j['prompt'] = a2_text(j['card_id'], j['option'], j['prompt'])
-        if j.get('card_id') == 'candle-cj-embossed-floral-cream-jar-8' and j.get('prompt') and JAR_PAINT not in j['prompt']:
-            j['prompt'] = j['prompt'].rstrip() + ' ' + JAR_PAINT  # DYR-A2 B8: the colour is painted, not a plain cream relief
-            j['ruling'] = A2 + ' B_sku n8'
+        if j.get('card_id') == JAR_CARD and j.get('prompt'):
+            j['prompt'] = jar_text(JAR_CARD, j['prompt'])  # DYR-A2 B8: the colour is painted; FB67 jar_8x8: buds #BF705E
+            j['ruling'] = A2 + ' B_sku n8; ' + FB67 + ' jar_8x8.colour'
         if j.get('card_id') == 'magazine-holder-cj-felt-log-basket' and j.get('prompt'):
             j['prompt'] = magazine_fix(j['prompt'])
             j['ruling'] = RULINGS + ' 1_nordic_W0_magazine_holder / F1'
@@ -1697,9 +1761,10 @@ def main(argv=None):
         prints_pr1=[dict(style=k[0], room=k[1], slot=k[2]) for k in B.blk['prints']],
         placeholders_fb43=[dict(style=k[0], room=k[1], slot=k[2]) for k in B.blk['placeholder']],
         held=B.blk['held'] + getattr(B, 'a2_held', []) + [
-            dict(style=st, frame=fr_['frame'], slot=sl, card=card, role=role, ruling=rpath(n), why=('DYR-A2' if str(n).startswith('A2 ') else 'SRC-LAST') + ', ruled yes; open: ' + why)
+            dict(style=st, frame=fr_['frame'], slot=sl, card=card, role=role, ruling=rpath(n), why=('DYR-A2' if str(n).startswith('A2 ') else 'FB67' if str(n).startswith('FB67 ') else 'SRC-LAST') + (', ruled: ' if str(n).startswith('FB67 ') else ', ruled yes; open: ') + why)
             for (n, st, rooms, sl, card, role, why) in SRC_HELD for rm in rooms for fr_ in B.frames if fr_['style'] == st and fr_['room'] == rm],
         dropped=DROPPED,
+        fb67_prints_out=B.fb67_out,
         needs_answer=dict(
             owner=[
                 dict(q='modern-country master candle holders: confirm the card size once sourcing-agent measures the dish (d-candles HOLD)', blocks=['MC MB0/MB1 candle-holders default; the swan option is rendered but not published until then'], source='status/fb130-wheels.json'),
