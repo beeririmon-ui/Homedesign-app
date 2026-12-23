@@ -270,5 +270,51 @@
       "MOCK46-L1 (low): with the basket hidden, the extended right leg stands in the sun patch with only a contact shade and casts no sun streak. Only seen while the basket is out of the frame. Can be added in the same fix if it is cheap.",
       "MOCK46-L2 (for information): the lower middle leg is about 14% lighter than the upper part and has a collar; the studio still has even-toned legs. This is in the default that already passed and was not changed by MOCK46."
     ]
+  },
+  "mock46_r2": {
+    "id": "mock46-r2-qa-2026-12-23",
+    "date": "2026-12-23",
+    "by": "qa-agent",
+    "spend_usd": 0,
+    "scope": "MOCK46 round 2 (commit 744269ba): the redone shadow split. The 4 copies in $HD_SCRATCH/mock46/<repo path> (sha256 prefixes 55c04d62 lamp layer, 82fce74d lamp shadow, 1ae8be1b basket layer (unchanged), 32dbdf92 basket shadow) against the published r10 originals.",
+    "method": "The same method as the mock46 section: an independent tourstack.py compose of master.nordic.json in the default, basket-hidden and lamp-hidden states, at x1 and x2 (x6 for the foot), pixel measurements, and the RND2 rerun (rnd2_mock46.py). The producer's check46.json and sheet were read but not relied on.",
+    "verdict": "PASS: all 4 files. Publish them together, as a unit. The mock46 shadow FAILs are resolved.",
+    "files": [
+      {
+        "file": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+        "result": "PASS",
+        "notes": "The same leg move as round 1. Basket hidden: the tripod is whole, and the right leg's line (about 0.21 px per row), its taper and its foot at 1305 pass at x1 and x2."
+      },
+      {
+        "file": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+        "result": "PASS",
+        "notes": "Now only the leg's own shadow. Basket hidden: the published and new composites differ by more than 3 levels at 416 px outside the lamp alpha, all in 2 contact shades: the right foot (x 2516-2557, y 1303-1312, 320 px) and the middle foot (x 2409-2432, y 1334-1340, 96 px). The sunlit floor at y 1320, x 2430-2530 is identical to the published view (0 levels), with no ghost and no vertical cut."
+      },
+      {
+        "file": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
+        "result": "PASS",
+        "notes": "Unchanged since round 1: 1 component, the basket only."
+      },
+      {
+        "file": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
+        "result": "PASS",
+        "notes": "The basket keeps its cast shadow. Lamp hidden: every change is inside the old leg's bbox (x 2409-2427, y 1258-1336), and the hole is filled with continuous floor and wall (no pale ghost at x2). The sunlit floor is identical to the published lamp-hidden view (0 levels), and no pixel is brighter by more than 1 level."
+      }
+    ],
+    "checks": {
+      "default_view": "980 px changed, at most 36 levels, bbox x 2405-2438, y 1255-1342. The seam: 150 px, 68 of them by more than 4 levels, max 36, smoother than before. The lower leg: 534 px, at most 4 levels, not visible. The new contact at the middle foot (y 1336): 296 px, 73 of them by more than 4 levels, max 18. At x6 it is a faint grounding shade, it is not visible at x2, and it is an improvement. Outside the old and new regions: 0 px.",
+      "rnd2": "Rerun by QA: in master.nordic.json, 215 combos, 0 px changed outside the union, and 0 default px changed outside the old and new regions. All zero: True.",
+      "fidelity": "As in mock46: the layers match the card and the studio still."
+    },
+    "publish_list": [
+      "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+      "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+      "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
+      "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png"
+    ],
+    "keep_original": [],
+    "backlog_low": [
+      "MOCK46-L1 and MOCK46-L2 from the mock46 section remain (low, for information)."
+    ]
   }
 }
