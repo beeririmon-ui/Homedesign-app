@@ -542,15 +542,15 @@
    "z": 12,
    "shadow_z": 11,
    "default": true,
-   "layer": "layers/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix2.png",
-   "shadow": "shadows/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix2.png",
-   "alpha_px": 14329,
-   "shadow_px": 20030,
+   "layer": "layers/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix2-m45b.png",
+   "shadow": "shadows/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix2-m45b.png",
+   "alpha_px": 15289,
+   "shadow_px": 21008,
    "bbox_px": [
     2311,
     837,
-    2539,
-    939
+    2538,
+    938
    ],
    "sold": "on condition: one shipping offer for the three SKUs as one parcel, then the price (step 0)",
    "source": "hero-HMED.png cut in code (tools/masks_m0med.py + split_m0med.py)",
@@ -590,6 +590,21 @@
      ]
     ],
     "how": "anti-aliased re-trace (gaussian 2.4 field, slope 2.0), 7 px opening per vessel, a 22 % contact at each foot"
+   },
+   "mock45_m45b": {
+    "qa": "status/qa/mock45-r2-qa.json (med-M0-wall-decor): PASS",
+    "record": "$HD_SCRATCH/mock45b/fixes.json",
+    "date": "2026-12-23",
+    "previous_layer": "layers/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix2.png",
+    "alpha_px_field_before": 14329,
+    "bbox_px_field_before": [
+     2311,
+     837,
+     2539,
+     939
+    ],
+    "previous_shadow": "shadows/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix2.png",
+    "shadow_px_field_before": 20030
    }
   },
   {
@@ -658,15 +673,15 @@
    "z": 32,
    "shadow_z": 31,
    "default": true,
-   "layer": "layers/planter/planter-mashtelaadhabait-wide-lip-42-fix1.png",
-   "shadow": "shadows/planter/planter-mashtelaadhabait-wide-lip-42-fix1.png",
-   "alpha_px": 34591,
-   "shadow_px": 134638,
+   "layer": "layers/planter/planter-mashtelaadhabait-wide-lip-42-fix1-m45b.png",
+   "shadow": "shadows/planter/planter-mashtelaadhabait-wide-lip-42-fix1-m45b.png",
+   "alpha_px": 44210,
+   "shadow_px": 149491,
    "bbox_px": [
     885,
     763,
-    1139,
-    1341
+    1138,
+    1340
    ],
    "sold": "yes, 459 (FB54: the Mashtela wide-lip 42 x 38 replaces the Villa Toscana pot)",
    "source": "hero-HMED.png cut in code (tools/masks_m0med.py + split_m0med.py)",
@@ -684,7 +699,22 @@
     "verdict": "no copy",
     "max_inliers": 9
    },
-   "fix1": "F4: the trunk is product now (no smear), extended into the smaller pot; the old outline's shadow hole filled smoothly"
+   "fix1": "F4: the trunk is product now (no smear), extended into the smaller pot; the old outline's shadow hole filled smoothly",
+   "mock45_m45b": {
+    "qa": "status/qa/mock45-r2-qa.json (med-M0-olive): PASS",
+    "record": "$HD_SCRATCH/mock45b/fixes.json",
+    "date": "2026-12-23",
+    "previous_layer": "layers/planter/planter-mashtelaadhabait-wide-lip-42-fix1.png",
+    "alpha_px_field_before": 34591,
+    "bbox_px_field_before": [
+     885,
+     763,
+     1139,
+     1341
+    ],
+    "previous_shadow": "shadows/planter/planter-mashtelaadhabait-wide-lip-42-fix1.png",
+    "shadow_px_field_before": 134638
+   }
   },
   {
    "slot": "fixed-furniture",
@@ -1479,5 +1509,39 @@
    "shadows/cushions/set-C-fix6.png": "shadows/cushions/set-C-fix6-fb94c.png",
    "layers/cushions/set-C-fix6.png": "layers/cushions/set-C-fix6-fb94c.png"
   }
+ },
+ "mock45_m45b": {
+  "date": "2026-12-23",
+  "brief": "MOCK45 round 2: publish the QA-passed $0 edge fixes (HD_PUBLIC=0)",
+  "qa": "status/qa/mock45-r2-qa.json",
+  "tool": "scripts/render/mock45/publish_m45b.py",
+  "previous": "git history of this file",
+  "new_files_suffix": "-m45b",
+  "repointed": [
+   {
+    "old": "layers/planter/planter-mashtelaadhabait-wide-lip-42-fix1.png",
+    "new": "layers/planter/planter-mashtelaadhabait-wide-lip-42-fix1-m45b.png",
+    "key": "layer",
+    "at": "/layers[6]"
+   },
+   {
+    "old": "layers/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix2.png",
+    "new": "layers/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix2-m45b.png",
+    "key": "layer",
+    "at": "/layers[3]"
+   },
+   {
+    "old": "shadows/planter/planter-mashtelaadhabait-wide-lip-42-fix1.png",
+    "new": "shadows/planter/planter-mashtelaadhabait-wide-lip-42-fix1-m45b.png",
+    "key": "shadow",
+    "at": "/layers[6]"
+   },
+   {
+    "old": "shadows/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix2.png",
+    "new": "shadows/wall-decor/wall-decor-cj-whitewashed-terracotta-niche-trio-13k509-01k024-07k524-fix2-m45b.png",
+    "key": "shadow",
+    "at": "/layers[3]"
+   }
+  ]
  }
 }

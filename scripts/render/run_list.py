@@ -909,7 +909,8 @@ class Builder:
             if fr_ in MAG_CUT:
                 out[-1]['cut'] = MAG_CUT[fr_]['cut']
                 out[-1]['gates'] = out[-1]['gates'] + MAG_CUT[fr_]['gates']
-                out[-1]['cut_note'] = 'MOCK46 2026-12-23: the lamp leg moved out of the published d-magazine r10 in code ($HD_SCRATCH/mock46, waits for QA)'
+                out[-1]['cut_note'] = ('MOCK46 2026-12-23: the lamp leg moved out of d-magazine r10 in code; QA PASS (status/qa/mock45-qa.json mock46_r2) and '
+                                       'published at HD_PUBLIC=0 as the -m46 files (scripts/render/mock45/publish_m45b.py); the edit replaces the -m46 basket')
             out[-1]['inputs'][0]['crop_px'] = crop
         # 7: nordic B1 beige candle (design ruling 2: the black take becomes option 2; the beige default needs check2 of its still, then a full-frame edit)
         stc = self.ok.get('R-nordic-bath-studio-still-candle-1')
@@ -961,6 +962,58 @@ class Builder:
                             ruling=RULINGS + ' 4_nordic_H0_key_tray', status=KT_DONE, qa='status/qa/fb132-prep-qa.json items.1_nordic_H0_key_tray_wheel: PASS',
                             tool='scripts/render/fb132/publish_h0_key_tray.py', repocheck='scripts/render/fb128_r4/repocheck4.py H0: 12 combinations, 0 px outside the union; every file identical to its QA copy',
                             why_provider='code only', _order=(0, 0, 0, 0, len(out))))
+        # MOCK45 round 2 follow-ups (status/qa/mock45-r2-qa.json next + retakes): three $0 code jobs and one conditional retake
+        Q45 = 'status/qa/mock45-r2-qa.json'
+        D1W = 'assets/renders/dining/warm-modern/stage1-2026-11-20'
+        DN = 'assets/renders/dining/nordic/dn-2026-12-09/layers'
+        RUN = 'table-runner-aliexpress-french-linen-stonewash-40x140'
+
+        def code45(jid, style, room, frame, slot, card_id, option, inputs, output, what, why, gates, qa, depends=()):
+            out.append(dict(id=jid, tier='a', kind='fix-code', provider='code', model='code ($0)', style=style, room=room, frame=frame, slot=slot, option_n=1,
+                            card=(cards().get(card_id) or {}).get('_path'), card_id=card_id, option=option, template=None, prompt=None, inputs=inputs,
+                            output=output, output_size='canvas layers', depends_on=list(depends), gates=gates, what=what, why=why, qa=qa,
+                            why_provider='code only (EFF1.3: a code fix before any paid retake)', _order=(0, 0, 0, 0, len(out))))
+        code45('RL-code-warm-modern-dining-D1-curtains-clip', 'warm-modern', 'kitchen', 'D1', 'curtains', 'curtains-aliexpress-linen-blend-s-fold-180502', None,
+               [dict(role='the published layer (keep; the MOCK45b fill failed)', path=f'{D1W}/layers/D1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png'),
+                dict(role='the failed fill, for its hem islands', path='$HD_SCRATCH/mock45b/' + f'{D1W}/layers/D1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png'),
+                dict(role='the plate (table back-edge and seat contours)', path=f'{D1W}/plate-D1-fb16.png')],
+               f'a new -m45c file beside {D1W}/layers/D1/curtains/curtains-aliexpress-linen-blend-s-fold-180502.png (scratch first, publish after QA)',
+               'the MOCK45b fill, clipped to above the table back-edge contour and the chair seat top contour as they are in the plate '
+               '(fit the edge line, or a furniture mask from the plate gradient, not from L); alpha only raised. If the hem under the table '
+               'cannot close without touching the chair, drop those islands instead (alpha only lowered, the round 1 rank 1 fix)',
+               f'{Q45} fixes[wm-D1-curtains]: FAIL (the fill bites the table lip at x 505-540, y 890-907, and fringes the seat rim at x 335-460, y 1030-1045)',
+               ['no px changed on the table lip or the seat rim (plate contour mask)', 'alpha only raised (or only lowered for the fallback), no opaque RGB changed',
+                'RND2 0 (dining.warm-modern)', 'QA eye x1-x2 once (EFF1.3)'], f'{Q45} fixes[wm-D1-curtains].fix')
+        code45('RL-code-warm-modern-dining-D1-runner-footprints', 'warm-modern', 'kitchen', 'D1', 'table-runner', f'{RUN}', {'color': 'caramel'},
+               [dict(role='the published runner (MOCK45b)', path=f'{D1W}/layers/D1/table-runner/{RUN}-caramel-fb77-m45b.png')],
+               f'a new -m45c file beside {D1W}/layers/D1/table-runner/{RUN}-caramel-fb77-m45b.png',
+               "tone the pale 'glassy' footprint px under the two holders (lighter than the local runner, x 660-720 and 750-840, y 900-925) to the "
+               "runner's local colour and weave, and let the holders' contact shadow continue over them (darker only)",
+               f'{Q45} fixes[wm-D1-table-runner].follow_up: medium, main tour style, visible at x2', ['footprints within the local runner tone at x2',
+               'no px outside the footprints changed', 'RND2 0 (dining.warm-modern)', 'QA eye x1-x2 once'], f'{Q45} fixes[wm-D1-table-runner]')
+        code45('RL-code-nordic-dining-D1N-runner-linen-fb94', 'nordic', 'kitchen', 'D1N', 'table-runner', f'{RUN}', {'color': 'linen'},
+               [dict(role='the linen option (never had the FB94 pass)', path=f'{DN}/table-runner/{RUN}--linen-fix2.png'),
+                dict(role='the default row after FB94 (the moved runner px under the holders)', path=f'{DN}/table-runner/{RUN}-fix3-fb94.png'),
+                dict(role='the grey and white options after FB94 (the same pass)', path=f'{DN}/table-runner/{RUN}--light-grey-fix2-fb94.png')],
+               f'{DN}/table-runner/{RUN}--linen-fix2-fb94.png, then the options.linen ref in layers/manifest-fb94.json (render-agent) and the pin (frontend-dev)',
+               'run the FB94 item-19 pass on the linen option: the runner px the candle-holders layer carried move into the runner, recoloured by the '
+               'linear Lab fit from the default (as was done for light-grey and white). Do NOT point the option at the fix3-fb94 file: measured $0 '
+               '(2026-12-23), the default row is L* 87.9 b* 7.1 and the linen option L* 69.2 b* 11.8 over the same px, dE76 19.7, and the default row '
+               'is lighter than the white option (L* 79.0). The swap would change the option colour, not only its edge',
+               f'{Q45} dining_rescan_eye rank 13: medium, the wheel lands on linen (default_option) and loads this file',
+               ['dE00 of the moved px vs the linen option within 2', 'the dark halo and light patches round both holder bases gone at x2',
+                'RND2 0 (dining.nordic)', 'QA eye x1-x2 once'], f'{Q45} dining_rescan_eye[2]')
+        out[-1]['note'] = ('for the designer and QA, not part of this job: the default row (fix3-fb94, L* 87.9) is lighter than the linen option the '
+                           'wheel loads as its default_option (L* 69.2), so landing on linen changes the runner tone; the card linen is #D9CDB8 (L* about 82.5)')
+        fix('RL-retake-warm-modern-dining-D1-runner-footprints', 'warm-modern', 'kitchen', 'D1', 'table-runner', 'fix-default', f'{RUN}', {'color': 'caramel'},
+            [f'{D1W}/layers/D1/table-runner/{RUN}-caramel-fb77-m45b.png'],
+            dflt_prompt(f'{RUN}', {'color': 'caramel'}, 'table-runner', 'It lies along the table where the runner lies in image 1; keep the candle holders standing on it.',
+                        'about 9%', 'left', 'Under each candle holder the runner continues in its own colour and weave, with a soft contact shadow; no pale patch.'),
+            f'{Q45} retakes[0]: only if the $0 code pass RL-code-warm-modern-dining-D1-runner-footprints reads flat (designer decision)',
+            G_OPT, conditional='only if the $0 code pass reads flat (master-designer decision)',
+            inputs=[dict(role='image1 crop of the published default composite (dining.warm-modern D1)', path=f'{D1W}/D1-defaults-fb16-frame.png'),
+                    dict(role='image2 our studio still', path=f'assets/renders/wheel-studio/warm-modern/dining/table-runner/{RUN}.png')])
+        out[-1].update(tier='a-conditional', depends_on=['RL-code-warm-modern-dining-D1-runner-footprints'], output_size='2K 16:9')
         for o in out:
             for i in o['inputs']:
                 if not i.get('path'):
