@@ -469,6 +469,16 @@ def fb135_text(card_id, option, prompt):
             .replace('30 cm across and 30 cm tall', '26 cm across and 20 cm tall').replace('about 9 cm high above the rim and 8 cm wide', 'about 6 cm high above the rim and 7 cm wide'))
 
 
+def a2_text(card_id, option, prompt):
+    """DYR-A2 B2: the boho towel is terracotta, measured #B5603F (the card has no hex); B1/B2: sold as a set of 2 (not "1 pc")"""
+    if not prompt or card_id != 'hand-towel-aliexpress-pure-linen-towel-38x55' or (option or {}).get('set') != '2pc':
+        return prompt
+    out = prompt.replace(' (10 colours; 1 pc)', '')
+    if (option or {}).get('color') == 'terracota':
+        out = out.replace('Colour: terracota.', 'Colour: terracotta (#B5603F).').replace('plain double hem, terracota.', 'plain double hem, terracotta (#B5603F).')
+    return out
+
+
 def fits_env(sdef, f, tol=0.05):
     env = sdef.get('envelope_cm') or {}
     sz = (f or {}).get('size_cm') or {}
@@ -517,6 +527,17 @@ DEFAULT_CARD = {  # (style, room, slot) -> the card of the by_style default (rul
 # already the ruled card, and whose SKU photos were looked at in scratch (view only, never an input) and match the ruling.
 # Everything else ruled yes waits in SRC_HELD with its reason. data/selections and data/slots are not changed here.
 SRC_RULINGS = 'status/design-rulings-src-last-2026-12-23.json'
+# DYR-A2 SKU rulings (status/design-rulings-dyr-a2-sku-2026-12-23.json, master-designer, 2026-12-23), applied 2026-12-23 at $0 with
+# data/selections (for_manager): a ruling n written 'A2 <section> n<k>' points into this file. Each `check` was looked at on the SKU
+# photos in scratch (view only, never an input); a row whose photo does not match stays in SRC_HELD / blockers.held with the reason.
+A2 = 'status/design-rulings-dyr-a2-sku-2026-12-23.json'
+
+
+def rpath(n):
+    """the ruling file and row of a SRC-LAST or DYR-A2 ruling number"""
+    return f'{A2} {str(n)[3:]}' if str(n).startswith('A2 ') else f'{SRC_RULINGS} {n}'
+
+
 SRC_DEFAULT = {  # (style, room, slot) -> (card, option, ruling n): a by_style "gap" closed by the designer
     ('boho', 'hall', 'wall-hooks'): ('wall-hooks-cj-walnut-block-peg-set-of-4', None, 8),
     ('boho', 'kitchen', 'cutting-boards'): ('cutting-boards-cj-acacia-paddle-pair-43-35', None, 10),
@@ -525,21 +546,23 @@ SRC_DEFAULT = {  # (style, room, slot) -> (card, option, ruling n): a by_style "
     ('mediterranean', 'kitchen', 'table-runner'): ('table-runner-aliexpress-french-linen-stonewash-40x140', {'color': 'caramel', 'size': '40x140'}, 15),
     ('modern-country', 'boy', 'toy-basket'): ('toy-basket-cj-jute-rope-cylinder', {'other': 'large'}, 36),
     ('modern-country', 'girl', 'toy-basket'): ('toy-basket-cj-jute-rope-cylinder', {'other': 'large'}, 36),
+    # DYR-A2 B1/B2: the hand towels get a SKU of the card (MC: linen, not the missing sage; boho: terracota, the photo's rust linen), sets of 2
+    ('modern-country', 'bath', 'hand-towel'): ('hand-towel-aliexpress-pure-linen-towel-38x55', {'color': 'linen', 'set': '2pc'}, 'A2 B_sku n1'),
+    ('boho', 'bath', 'hand-towel'): ('hand-towel-aliexpress-pure-linen-towel-38x55', {'color': 'terracota', 'set': '2pc'}, 'A2 B_sku n2'),
 }
 SRC_OPTION = {  # (style, room, slot) -> [(card, option, ruling n)]: wheel options, after the ones render-jobs already plans
     ('japandi', 'boy', 'bookends'): [('bookends-cj-walnut-bear', None, 65)],
     ('japandi', 'girl', 'bookends'): [('bookends-cj-walnut-bear', None, 65)],
-    ('japandi', 'boy', 'cushions'): [('cushions-cj-linen-look-charcoal', {'color': 'dark-grey', 'style': 'pillow-core-and-pillowcase', 'size': '40x40'}, 73),
-        ('cushions-cj-washed-cotton-frayed', {'other': 'white', 'size': '45x45'}, 74), ('cushions-cj-linen-look-ivory', None, 75)],
-    ('japandi', 'girl', 'cushions'): [('cushions-cj-linen-look-charcoal', {'color': 'dark-grey', 'style': 'pillow-core-and-pillowcase', 'size': '40x40'}, 73),
-        ('cushions-cj-washed-cotton-frayed', {'other': 'white', 'size': '45x45'}, 74), ('cushions-cj-linen-look-ivory', None, 75)],
-    # FB135 (owner, 2026-12-23): the kids' cushion envelope is square 35-45 and lumbar 30 x 50 (data/slots/kids.json 1.2.1): rows 74-78 opened
-    ('nordic', 'boy', 'cushions'): [('cushions-cj-boucle-teddy', {'color': 'white', 'size': '45x45'}, 76),
-                                   ('cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master', {'color': 'linen-1pcs', 'size': '30x50'}, 77),
-                                   ('cushions-cj-knitted-chenille-bean-green', {'color': '1-bean-green'}, 78)],
-    ('nordic', 'girl', 'cushions'): [('cushions-cj-boucle-teddy', {'color': 'white', 'size': '45x45'}, 76),
-                                    ('cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master', {'color': 'linen-1pcs', 'size': '30x50'}, 77),
-                                    ('cushions-cj-knitted-chenille-bean-green', {'color': '1-bean-green'}, 78)],
+    # DYR-A2 C (replaces SRC-LAST F and ruling 73 for the wheel place): option 2 and option 3 named with colour and SKU; 74 and 78 are out
+    ('japandi', 'boy', 'cushions'): [('cushions-cj-linen-look-ivory', {'color': 'ivory-white'}, 'A2 C_kids_cushions japandi option_2'),
+                                    ('cushions-cj-linen-look-charcoal', {'color': 'dark-grey', 'style': 'pillow-core-and-pillowcase', 'size': '40x40'}, 'A2 C_kids_cushions japandi option_3')],
+    ('japandi', 'girl', 'cushions'): [('cushions-cj-linen-look-ivory', {'color': 'ivory-white'}, 'A2 C_kids_cushions japandi option_2'),
+                                     ('cushions-cj-linen-look-charcoal', {'color': 'dark-grey', 'style': 'pillow-core-and-pillowcase', 'size': '40x40'}, 'A2 C_kids_cushions japandi option_3')],
+    # FB135 (owner, 2026-12-23): the kids' cushion envelope is square 35-45 and lumbar 30 x 50 (data/slots/kids.json 1.2.1)
+    ('nordic', 'boy', 'cushions'): [('cushions-cj-boucle-teddy', {'color': 'white', 'size': '45x45'}, 'A2 C_kids_cushions nordic boy option_2'),
+                                   ('cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master', {'color': 'dark-grey-1pcs', 'size': '30x50'}, 'A2 C_kids_cushions nordic boy option_3')],
+    ('nordic', 'girl', 'cushions'): [('cushions-cj-boucle-teddy', {'color': 'white', 'size': '45x45'}, 'A2 C_kids_cushions nordic girl option_2'),
+                                    ('cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master', {'color': 'linen-1pcs', 'size': '30x50'}, 'A2 C_kids_cushions nordic girl option_3')],
     ('nordic', 'boy', 'desk-organizer'): [('desk-organizer-cj-cave-stone-pen-cup-8x11', None, 86)],
     ('nordic', 'girl', 'desk-organizer'): [('desk-organizer-cj-cave-stone-pen-cup-8x11', None, 86)],
     ('boho', 'hall', 'wall-hooks'): [('wall-hooks-cj-walnut-brass-hook-rail-4-40', None, 123)],
@@ -552,30 +575,24 @@ SRC_EXCLUDE = {  # ruling 10: out of the boho cutting-boards wheel (olive wood i
 }
 SRC_HELD = [  # (n, style, rooms, slot, card, role, why): ruled yes, an open condition (or a mismatch seen on the SKU photos)
     (1, 'japandi', ['bath'], 'bath-mat', 'bath-mat-cj-solid-wood-slatted-61x45', 'default', 'price: margin 1.4% at 419 ILS (re-price or a cheaper hinoki mat)'),
-    (2, 'boho', ['bath'], 'hand-towel', 'hand-towel-aliexpress-pure-linen-towel-38x55', 'default (interim)', 'stock of the rust colour; the card has no "rust": its nearest option is terracota (seen on the SKU photo, a rust linen)'),
-    (3, 'modern-country', ['bath'], 'hand-towel', 'hand-towel-aliexpress-pure-linen-towel-38x55', 'default', 'SKU mismatch: the card has no "sage" option; its moss-green SKU photo is an olive green, not a dusty sage. The designer picks an option of the card (or another towel)'),
     (6, 'japandi', ['boy', 'girl'], 'floor-cushion', 'floor-cushion-cj-woven-straw-futon-50x20', 'option', 'size: measure (the photos show 40x15 and 50x17, the card 50x20)'),
     (12, 'mediterranean', ['kitchen'], 'cutting-boards', 'cutting-boards-cj-olive-wood-irregular-paddle', 'default', 'size: 36x18, width -10% (borderline, clay check), and a tall board 42-48 still missing beside it'),
     (13, 'mediterranean', ['kitchen'], 'floor-vase', 'pool-cj-terracotta-amphora-floor-51', 'default', 'price: margin 0.2% at 959 ILS (owner decision, or a cheaper amphora)'),
     (17, 'japandi', ['master'], 'floor-lamp', 'floor-lamp-aliexpress-wabi-sabi-japan-floor-217361', 'default', 'size: the card has no dimensions (shade diameter, height, tripod spread up to 30, wood tone); price 1,089 ILS at 40%'),
     (19, 'modern-country', ['master'], 'floor-lamp', 'floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated', 'default', 'price: 16.6% at 849 ILS, under the 25% line; the reddish wood #7A4326 to be graded to the card, not warmed'),
-    (21, 'boho', ['master'], 'framed-art', 'wall-decor-aliexpress-woven-seagrass-leaf-662874', 'default (interim)', 'size: how many leaves per pack (one leaf is 33x50; the group needs 60-100 x 60-90). SKU photo: a mixed set (one leaf, a sunburst and woven discs), not leaves only'),
-    (22, 'boho', ['master'], 'framed-art', 'framed-art-aliexpress-boho-palm-arch-pair-658063', 'option', 'a print (PR1 sheets; sold unframed). SKU photo: beige and sand prints, not rust as the ruling reads'),
+    ('A2 B_sku n5', 'boho', ['master'], 'framed-art', 'framed-art-aliexpress-boho-palm-arch-pair-658063', 'option 3', 'a print (PR1 sheets; sold unframed). SKU 12000052186469683 (tt1775-2pcs, 50 x 70): beige #EFE7DC and #D3BFA4, as the card says (SRC-LAST 22 corrected); never warmed to clay'),
     (24, 'japandi', ['work'], 'bookends', 'bookends-cj-black-walnut-l-bookend-pair', 'default', 'the designer prefers row 25 before the first render (not both in one wheel), and row 25 waits on stock and price'),
     (25, 'japandi', ['work'], 'bookends', 'bookends-cj-beech-arch-pair', 'replacement default', 'stock of SKU E (CJJT101671605EV) and the 169 ILS price against the market'),
-    (26, 'modern-country', ['work'], 'desk-candle', 'candle-cj-embossed-floral-cream-jar-8', 'default (interim)', 'data/slots: the envelope (d 14-19) was written for the warm-modern bowl; a rustic envelope d 7-9 is a binding change. SKU photo: a lidded jar with a flower knob and small painted red and green flowers, not only a relief'),
+    (26, 'modern-country', ['work'], 'desk-candle', 'candle-cj-embossed-floral-cream-jar-8', 'default (interim)', 'data/slots: the envelope (d 14-19) was written for the warm-modern bowl; a rustic envelope d 7-9 is a binding change. SKU CJYD275943801AZ (8 x 8), score 7.5 (A2 B_sku n8). A2 check passed on the SKU photos: a raised relief AND small painted flowers, so the name stays and the colour is painted (the painted buds read coral-red, redder than the ruled #C99A8E: for the designer)'),
     (27, 'boho', ['work'], 'desk-tray', 'desk-tray-cj-acacia-organic-tray-30x20', 'default (interim)', 'size: a clay check beside the pen cup (width +7%)'),
     (28, 'mediterranean', ['work'], 'desk-tray', 'nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644', 'default (interim)', 'size: rim height unknown (needs 2-4 cm)'),
     (29, 'nordic', ['work'], 'desk-tray', 'desk-tray-cj-travertine-organic-tray-24', 'default', 'size: 24x17x1.8, depth -6% and height -10% (borderline). The card also sells three marble SKUs: only beige-hole (CJYD238979001AZ) is the travertine'),
-    (34, 'nordic', ['boy'], 'framed-prints', 'framed-prints-cj-fb67-2960', 'default', 'a print (PR1 sheets; sold unframed, FB67). SKU photos: pink and saturated orange nursery prints with faces (cloud, rainbow, sun); the moon design d1 is not among the first photos: designer to confirm the designs'),
-    (35, 'nordic', ['girl'], 'framed-prints', 'framed-prints-cj-fb67-5872', 'default', 'a print (PR1 sheets). SKU photos: orange, mustard and pink flowers and rainbows with faces, not one antique pink: designer to confirm d0/d2'),
     (42, 'boho', ['work'], 'bookends', 'bookends-cj-beech-arch-pair', 'default', 'stock of SKU A (CJJT101671601AZ) and the 169 ILS price'),
-    (43, 'mediterranean', ['work'], 'candle-holder', 'candle-holder-aliexpress-retro-black-iron-taper-holder-943321', 'default', 'size: L height unknown (needs 22.5+). SKU photo mismatch: all three sizes have turned baluster stems, the ruling asks for a straight stem without curls'),
+    ('A2 B_sku n3', 'mediterranean', ['work'], 'candle-holder', 'candle-holder-aliexpress-retro-black-iron-taper-holder-943321', 'default (temporary)', 'no clay box: the W0 clay has the slot as no_product; the pick (size M, SKU 12000059804185933) is in data/selections now, then clay_fb101.py and this list. A2 check passed on the SKU size chart: M is H 26 with a 10 cm base (ruled 8-11); the turned stem is drawn as in the photo'),
     (44, 'japandi', ['work'], 'pendant', 'pendant-cj-silk-pumpkin-lantern-30', 'default', 'size: lantern height unknown (needs up to 19.8)'),
     (46, 'nordic', ['work'], 'planter', 'planter-cj-seagrass-belly', 'default (interim)', 'no clay box: the W0 clay has the slot as no_product; the pick goes into data/selections first, then clay_fb101.py and this list'),
     (50, 'nordic', ['bath'], 'bin', 'bin-cj-bent-walnut-round-swing-lid', 'default', 'size: diameter 26 against 24 (+8%, borderline, clay check)'),
     (51, 'nordic', ['work'], 'waste-basket', 'bin-cj-bent-walnut-round-swing-lid', 'default', 'price: cost 19.92 USD, shipping and price for SKU CJJT102413504DW'),
-    (52, 'nordic', ['work'], 'shelf-boxes', 'shelf-boxes-cj-felt-storage-bin-30x24-pair', 'default (interim)', 'price (63 ILS proposed) and colour: the light-grey SKU photo is a neutral-cool grey with chrome grommet handles (the ruling asks warm grey; it does not mention metal)'),
     (53, 'modern-country', ['master', 'work'], 'planter', 'planter-cj-mgo-terracotta-rim-pot-38x40', 'default', 'price (25% at 469 ILS, 40% only at 619); the #A37567 tone is on the pink side on the SKU photo too'),
     (57, 'mediterranean', ['work'], 'framed-art-2', 'framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890', 'default', 'a print (PR1 sheets; sold unframed)'),
     ('B', 'japandi', ['hall'], 'framed-art', 'framed-art-aliexpress-blank-canvas-scroll-walnut-rods-30x100-878035', 'default', 'the seller confirms a blank order or prints our file; size 80 against 90 (-11%), a proposed exception for the clay check'),
@@ -588,6 +605,8 @@ SRC_HELD = [  # (n, style, rooms, slot, card, role, why): ruled yes, an open con
     (81, 'boho', ['boy', 'girl'], 'desk-organizer', 'desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819', 'option', 'size: 8x10 or 9.5 (+5.6%)'),
     (83, 'modern-country', ['boy', 'girl'], 'desk-organizer', 'desk-organizer-aliexpress-rattan-pen-cup-8x10-763231', 'option', 'stock'),
     (89, 'nordic', ['master'], 'bedside-sconces', 'bedside-sconces-cj-linen-wave-flush', 'option', 'size: projection up to 22; price'),
+    ('A2 B_sku n1', 'modern-country', ['bath'], 'hand-towel', 'hand-towel-aliexpress-pure-linen-towel-38x55', 'option 2 (stripe, 12000060678766295)', 'A2 check: on the SKU photo the stripe is a single thin near-black pinstripe (about 2 mm, about 3 cm apart) on cream, under 1 cm but not a ticking band: master-designer confirms it against C12 before it is option 2'),
+    ('A2 B_sku n6', 'boho', ['master'], 'framed-art', 'wall-decor-cj-braided-corn-husk-round-40', 'default (trio 40 + 30 + 20)', 'A2 check: on the SKU photos the 40, 30 and 20 are one braid in one pale straw tone (match); open: the shipping of the trio (the card has shipping for the 40 only, 8.31 USD; cost 1.34 + 1.21 + 0.78 USD), and the MB0/MB1 clay box is still the seagrass leaf (clay_fb101.py for the 74 x 64 group, data/selections done)'),
     (94, 'boho', ['work'], 'pendant', 'pendant-aliexpress-rustic-woven-pendant-light-200914-kids', 'option', 'size: height up to 18; re-price'),
 ]
 JUG_CARDS = ('nightstand-vase-cj-white-milk-jug-28', 'desk-vase-cj-white-milk-jug-28', 'vase-cj-white-milk-jug-28')  # one product, three slot cards
@@ -639,6 +658,10 @@ JUG_FINISH = 'Glossy milky warm-white glaze, with one soft, broad reflection, no
 JUG_PLACE = ('It stands on the scalloped tray at the back of the nightstand top, behind the petal dish, which stays in front of it; '
              'if its foot does not sit fully on the tray, it stands on the wood directly behind the tray, never on the rim. '
              'Its handle points to the left, away from the bed. ' + JUG_FINISH + ' Empty: no stems, no flowers.')
+TOWEL_A2 = 'hand-towel-aliexpress-pure-linen-towel-38x55'
+TOWEL_LINEN_STILL = 'assets/renders/wheel-studio/warm-modern/bath/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55-linen.png'
+JAR_PAINT = ('The raised relief of leaves and flowers is painted: small pink buds #C99A8E and small green leaves #9AA58C on a satin cream body #F1EBDF; '
+             'it is not a plain cream relief.')
 MAG_SHAPE = ('Its shape is the tall felt log carrier of image 2: 45 cm long with the long side along the wall, 32 cm deep, 40 cm high at the two handle ends, '
              'with a concave rim that dips low in the middle and rises at the two ends; one straight round light-wood handle on tan leather tabs at each end. '
              'The front face is plain felt, with no outer pocket. It is not a low oval tub with a level rim. '
@@ -691,6 +714,12 @@ class Builder:
             return ('need', JUG_REG)
         if card_id in STILL_OVERRIDE:  # FB132 ruling 1
             return ('ok', STILL_OVERRIDE[card_id][0])
+        if card_id == TOWEL_A2 and (option or {}).get('color') == 'linen' and exists(TOWEL_LINEN_STILL):
+            return ('ok', TOWEL_LINEN_STILL)  # DYR-A2 B1 "still": the published linen still of the same card and colour
+        if card_id == 'cushions-cj-boucle-teddy' and (option or {}).get('color') == 'white':
+            # DYR-A2 C warnings: the published boucle still is Milk Tea 30 x 50, never the white SKU: one white still serves 45 and 50
+            sid = self.new_still(card_id, option, slot)
+            return ('ok', self.ok[sid]) if sid in self.ok else ('need', sid)
         if (card_id, json.dumps(option, sort_keys=True) if option else None) == H0_BASKET:  # FB135 (1): the D26 x H20 SKU gets its own still
             if FB135_STILL not in self.J:
                 self.J[FB135_STILL] = dict(id=FB135_STILL, stage='still', slot='basket', variant=card_id, product=dict(card_id=card_id, option=option),
@@ -739,7 +768,7 @@ class Builder:
         tried = self.L.get(still_id, {}).get('attempts', 0)
         twice = jug or tried >= 2 or (still_id in self.bad and 'retake' in str(self.bad[still_id].get('set', '')))
         provider = 'seedream' if twice else 'gemini'
-        prompt = fb135_text(pr.get('card_id'), pr.get('option'), P.still(f))
+        prompt = a2_text(pr.get('card_id'), pr.get('option'), fb135_text(pr.get('card_id'), pr.get('option'), P.still(f)))
         rid = 'RL-still-' + still_id[2:]
         self.rid2reg[rid] = still_id
         jj = dict(id=rid, tier=tier, kind='still', provider=provider,
@@ -853,7 +882,7 @@ class Builder:
             src_d = SRC_DEFAULT.get((style, room, slot))
             bsb = None if src_d and src_d[0] == p['card_id'] and src_d[0] in cards() else by_style_block(sdef, p['card_id'], cards())
             if src_d and bsb is None:
-                p = dict(p, card_id=src_d[0], option=src_d[1], ruling=f'{SRC_RULINGS} {src_d[2]}')
+                p = dict(p, card_id=src_d[0], option=src_d[1], ruling=rpath(src_d[2]))
                 f = facts_for(p['card_id'], p['option'], slot)
             if bsb and not bsb.startswith('use:') and DEFAULT_CARD.get((style, room, slot)) in cards():
                 bsb = 'use:' + DEFAULT_CARD[(style, room, slot)]  # FB132 ruling 7: the card exists, the by_style text names it in prose
@@ -953,7 +982,7 @@ class Builder:
                 okey_ = (cid, json.dumps(opt, sort_keys=True))
                 if cid in have or okey_ == (p['card_id'], json.dumps(p.get('option'), sort_keys=True)) or any(okey_ == x[2] for x in pool):
                     continue
-                pool.append((cid, dict(id=f'src-last-{n_r}-{cid}', products=[dict(card_id=cid, option=opt)], depends_on=[], inputs=[], ruling=f'{SRC_RULINGS} {n_r}',
+                pool.append((cid, dict(id=f'src-last-{n_r}-{cid}', products=[dict(card_id=cid, option=opt)], depends_on=[], inputs=[], ruling=rpath(n_r),
                                        **({'conditional': SRC_COND[n_r], 'fb135': 'docs/studio-rules.md FB135 (4)'} if n_r in SRC_COND else {})), okey_))
             for k, (cid, wj, _) in enumerate(pool[:max(0, 3 - n_have)]):
                 planned[(slot, n_have + 1 + k)] = (p, df, wj)
@@ -1046,6 +1075,14 @@ class Builder:
             elif 'Glossy milky warm-white glaze' not in j['prompt']:
                 j['prompt'] = j['prompt'].rstrip() + ' ' + JUG_FINISH
             j['finish_ruling'] = JUG_FINISH_RULING
+        if j.get('card_id') == TOWEL_A2 and (j.get('option') or {}).get('set') == '2pc' and j.get('prompt'):
+            # DYR-A2 B1/B2 page: sold as a set of 2, one towel hangs in the frame
+            j['prompt'] = (j['prompt'].replace('add ONLY a set of exactly two pieces (count them: 2, no more, no fewer): ', 'add ONLY one towel, hanging (one of the set of two that is sold): ')
+                           .replace('Exactly 2 pieces, as sold: count them. ', 'Exactly one towel in the frame. '))
+            j['prompt'] = a2_text(j['card_id'], j['option'], j['prompt'])
+        if j.get('card_id') == 'candle-cj-embossed-floral-cream-jar-8' and j.get('prompt') and JAR_PAINT not in j['prompt']:
+            j['prompt'] = j['prompt'].rstrip() + ' ' + JAR_PAINT  # DYR-A2 B8: the colour is painted, not a plain cream relief
+            j['ruling'] = A2 + ' B_sku n8'
         if j.get('card_id') == 'magazine-holder-cj-felt-log-basket' and j.get('prompt'):
             j['prompt'] = magazine_fix(j['prompt'])
             j['ruling'] = RULINGS + ' 1_nordic_W0_magazine_holder / F1'
@@ -1274,14 +1311,20 @@ class Builder:
                         **{'not': 'a rounded bowl with curved walls, and not a deep bowl'})
         BCOND = ('master-designer: the retake runs only if the card stays on Large White; the $0 alternative is to switch the card to the speckled Large '
                  'Natural SKU if that matches the render (' + QR + ' defects_ranked 4)')
-        for cfg, fr_, rm_, box, sh, extra in (
-                ('living-room.nordic.json', 'M0-N', 'living', [1629, 1112, 1799, 1187], 'about 13%', 'It is empty, as now.'),
-                ('dining.modern-country.json', 'D1', 'kitchen', [987, 826, 1100, 884], 'about 10%', 'It is empty: the pears of image 1 go with the old bowl.')):
+        # DYR-A2 B9 (2026-12-23): the card goes to Large Natural (CJCJ241334802BY) in both frames, so BCOND is answered; the check on the
+        # SKU photos (view only, scratch) shows Natural is the same straight "pointed noodle bowl" cone as White (D 21.3 x H 5.2, small foot,
+        # raw clay rim), and both frames show a rounded bowl: the shape does not match, so the $0 paths do not close it and both retakes are
+        # needed. They wait in blockers.held: a studio still of Natural first (paid, not approved) and the two retakes (paid, not approved).
+        self.a2_held = []
+        for cfg, fr_, rm_ in (('living-room.nordic.json', 'M0-N', 'living'), ('dining.modern-country.json', 'D1', 'kitchen')):
             st_ = cfg.split('.')[1]
-            j_ = r1_edit(f'RL-fix-{st_}-{rm_}-{fr_}-d-bowl', cfg, fr_, 'bowl', BW, {'other': 'large-white'}, BW_STILL, dict(shape=BW_SHAPE),
-                         'It stands where the bowl stands in image 1, at the same size; replace that bowl.', sh, 'left', extra,
-                         QR + f' defects_ranked 4: {fr_} bowl rendered rounded, the selected SKU (Large White) is a straight cone on a foot ring', crop_for(box), cond=BCOND)
-            j_['tier'] = 'a-conditional'
+            self.a2_held.append(dict(style=st_, frame=fr_, slot='bowl', card=BW, option={'other': 'large-natural-color'}, sku='CJCJ241334802BY',
+                                     role='fix-default (retake)', ruling=A2 + ' B_sku n9',
+                                     why=('DYR-A2 B9, check FAILED on the SKU photos: Large Natural is the same straight open cone on a small foot as Large White '
+                                          '(D 21.3 x H 5.2, a raw clay rim, matte speckled ivory), and the ' + fr_ + ' layer is a rounded bowl with near-vertical walls: '
+                                          'the swap fixes the glaze, not the shape. Needs a studio still of Large Natural (paid, not approved) and then one Gemini 2K retake '
+                                          'of RL-fix-' + st_ + '-' + rm_ + '-' + fr_ + '-d-bowl (paid, not approved); "not yet on sale" until QA'),
+                                     was=f'RL-fix-{st_}-{rm_}-{fr_}-d-bowl and RL-prep-{st_}-{rm_}-{fr_}-d-bowl (a-conditional, {QR} defects_ranked 4)'))
         # REG1FIX (status/qa/reg1fix-qa.json, binding; 2026-12-23): the paid follow-ups. The tray retake runs (the $0 bowl removal failed:
         # the bowl floats and the rim doubles; a $0 move would change the approved position). Every other item had its one $0 second try
         # ($HD_SCRATCH/reg1fix2, fix_reg1b.py); one that FAILS QA there gets its paid job here, with no third $0 try (coordinator 2026-12-23).
@@ -1653,8 +1696,8 @@ def main(argv=None):
         no_card_dimensions=[dict(style=k[0], room=k[1], slot=k[2], card=k[3]) for k in B.blk['nodims']],
         prints_pr1=[dict(style=k[0], room=k[1], slot=k[2]) for k in B.blk['prints']],
         placeholders_fb43=[dict(style=k[0], room=k[1], slot=k[2]) for k in B.blk['placeholder']],
-        held=B.blk['held'] + [
-            dict(style=st, frame=fr_['frame'], slot=sl, card=card, role=role, ruling=f'{SRC_RULINGS} {n}', why='SRC-LAST, ruled yes; open: ' + why)
+        held=B.blk['held'] + getattr(B, 'a2_held', []) + [
+            dict(style=st, frame=fr_['frame'], slot=sl, card=card, role=role, ruling=rpath(n), why=('DYR-A2' if str(n).startswith('A2 ') else 'SRC-LAST') + ', ruled yes; open: ' + why)
             for (n, st, rooms, sl, card, role, why) in SRC_HELD for rm in rooms for fr_ in B.frames if fr_['style'] == st and fr_['room'] == rm],
         dropped=DROPPED,
         needs_answer=dict(
