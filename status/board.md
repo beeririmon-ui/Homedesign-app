@@ -3715,3 +3715,4 @@
 - 2026-12-23 — DYR-R1 round 2 ready in code ($0, 50 tests): sizes and positions in the prompt, gates per the rulings. $0.4018 for 4 jobs. Waits for the designer ok on the c1 sheet and the owner go.
 - 2026-12-23 — Designer: yes to all 4 round-two jobs (prompt 0.5; rebuild plan and sheet, tests, then ok; place only after clean passes). Waits only for the owner go ($0.40).
 - 2026-12-23 — Render session 60864075 ($0): fb67 print rulings by eye, 28 selection files, 1,129 jobs, $115.77 / $148.94. Merge with the next site batch.
+- 2026-12-23 — MOCK50 committed (R0.3 of design-your-room per FB138: everything on the photo, 3 taps in the example, 6-12 words a screen; five mismatched products off sale in their rooms) and the render branch 60864075 merged. MOCK51 started: pins, a grey patch on the example wall, full release.
