@@ -981,9 +981,10 @@ def read_result(job, raw, dest=None, truth=True):
             final, pr = M.put_print(final, art_of(i, k), rec['pieces'][ps.index(p)].get('measured') or p['box'])
             rec.setdefault('prints', []).append(dict(n=p['n'], **pr))
         rec['outside_px_changed'] = M.outside_same(photo, final, st)
-        far = [f"{x.get('n') or 'out ' + str(x.get('out'))}" for x in rec['finish'] if (x.get('to_the_limit') or 0) > 0.25]
-        if far:
-            rec['eye'] = rec['eye'] + ['its shadow or light reaches the limit: ' + ', '.join(far)]
+        # our own cut must not show: a straight line where the pasted picture steps and the result does not
+        rec['straight_seam_px'] = M.straight_seams(photo, st['toned'], final, st.get('refitted'))
+        if rec['straight_seam_px']:
+            rec['fails'], rec['gate'] = rec['fails'] + ['seam'], 'fail'
     cv2.imwrite(os.path.join(dest, 'final.png'), final)
     save(os.path.join(dest, 'measure.json'), rec)
     shown = M.marked(st['warped'] if st else res, rec, outs)
@@ -1008,7 +1009,9 @@ def art_of(i, k):
 def short(rec):
     """a result in the ledger: numbers only"""
     return dict(gate=rec['gate'], fails=rec['fails'], eye=len(rec['eye']), shift_px=rec['align'].get('shift_px'), room_dE=(rec.get('room') or {}).get('dE_median'),
-                sizes={r['n']: [r.get('w_ratio'), r.get('h_ratio')] for r in rec['pieces']}, outs={str(r['id']): r['gate'] for r in rec['outs']})
+                room_dE_as_it_came=(rec.get('room') or {}).get('dE_median_as_it_came'), guide_px=rec['magenta']['px'], past_px=(rec.get('reach') or {}).get('past_px'), seam_px=rec.get('straight_seam_px'),
+                sizes={r['n']: [r.get('w_ratio'), r.get('h_ratio')] for r in rec['pieces']}, sure={r['n']: r.get('sure') for r in rec['pieces']}, outs={str(r['id']): r['gate'] for r in rec['outs']},
+                unasked=[u['what'] for u in rec.get('unasked') or []])
 
 
 def read_see(job, text):

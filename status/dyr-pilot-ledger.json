@@ -232,7 +232,7 @@
    ],
    "store": false,
    "started": "2026-12-23T18:48:28+00:00",
-   "updated": "2026-12-23T20:07:30+00:00",
+   "updated": "2026-12-23T21:40:30+00:00",
    "usage": {
     "total_tokens": 9491,
     "total_input_tokens": 7089,
@@ -247,30 +247,41 @@
    "result": {
     "gate": "fail",
     "fails": [
-     "room",
      "magenta",
-     "out 7"
+     "size 1",
+     "size 3",
+     "seam"
     ],
-    "eye": 6,
+    "eye": 4,
     "shift_px": 0.19,
-    "room_dE": 2.37,
+    "room_dE": 1.08,
+    "room_dE_as_it_came": 2.18,
+    "guide_px": 17224,
+    "past_px": 14188,
+    "seam_px": 189,
     "sizes": {
      "1": [
-      2.029,
-      1.501
+      1.398,
+      1.018
      ],
      "2a": [
-      1.593,
-      1.374
+      1.078,
+      0.963
      ],
      "2b": [
-      1.579,
-      1.819
+      0.952,
+      0.952
      ],
      "3": [
-      3.904,
-      1.376
+      1.087,
+      1.161
      ]
+    },
+    "sure": {
+     "1": true,
+     "2a": true,
+     "2b": true,
+     "3": true
     },
     "outs": {
      "1": "pass",
@@ -278,10 +289,13 @@
      "3": "pass",
      "4": "pass",
      "5": "pass",
-     "6": "pass",
-     "7": "fail",
+     "6": "eye",
+     "7": "pass",
      "8": "pass"
-    }
+    },
+    "unasked": [
+     "a dark patch with a hard edge (a hard shadow?)"
+    ]
    }
   },
   "c1-nordic-one-seedream": {
@@ -303,7 +317,7 @@
    ],
    "store": null,
    "started": "2026-12-23T18:48:49+00:00",
-   "updated": "2026-12-23T20:07:37+00:00",
+   "updated": "2026-12-23T21:40:17+00:00",
    "usage": {
     "input_images": 5,
     "generated_images": 1,
@@ -315,30 +329,39 @@
    "result": {
     "gate": "fail",
     "fails": [
-     "room",
-     "tone 3",
-     "out 7"
+     "size 2a",
+     "size 2b"
     ],
-    "eye": 6,
+    "eye": 3,
     "shift_px": 0.79,
-    "room_dE": 2.86,
+    "room_dE": 1.01,
+    "room_dE_as_it_came": 2.79,
+    "guide_px": 0,
+    "past_px": 1341,
+    "seam_px": 0,
     "sizes": {
      "1": [
-      1.736,
-      1.222
+      0.97,
+      1.059
      ],
      "2a": [
-      1.818,
-      1.132
+      1.237,
+      0.975
      ],
      "2b": [
-      1.615,
-      1.255
+      1.237,
+      1.016
      ],
      "3": [
-      3.695,
-      1.151
+      1.191,
+      1.039
      ]
+    },
+    "sure": {
+     "1": true,
+     "2a": true,
+     "2b": true,
+     "3": true
     },
     "outs": {
      "1": "pass",
@@ -347,9 +370,13 @@
      "4": "pass",
      "5": "pass",
      "6": "pass",
-     "7": "fail",
+     "7": "pass",
      "8": "pass"
-    }
+    },
+    "unasked": [
+     "a dark patch with a hard edge (a hard shadow?)",
+     "a thin dark line by the lamp (a cord?)"
+    ]
    }
   }
  },

@@ -3,16 +3,19 @@ numbers out. BGR uint8 pictures of one size.
 
 The questions of docs/specs/design-your-room.md 7 and design-your-room-r1-prompt.md 5-6, asked of one result:
   align    is it the same framing (SIFT + affine outside the changes), and by how many px did it move
-  room     how much changed outside the marked places and the room their shadows and light may take (dE00), and where
-  pieces   how big each new piece came out against its outline, before any correction in code
+  tone     one curve for the whole result, fitted where nothing changed: a room that came back a little darker or warmer is
+           brought to the photo's tone before anything is read or pasted. A thing gets that curve and nothing more
+  room     how much changed outside what was planned and the room its shadow and light may take (dE00), and where
+  pieces   how big each new piece came out against its outline, read in the result itself: one pass is enough
   outs     is what had to leave gone: the thing itself, its outline, its shadow (`ghost`: 0 gone, 1 still there)
-  magenta  is any of the guide left in the picture
-finish() then puts back the photo's own pixels everywhere but at the changes and their own shadows and light.
+  magenta  is any of the guide left in the picture (a hard gate)
+  reach    does the change stay near what was planned, or does it run on (a whole wall made warm)
+  unasked  what came with a piece and nobody asked for: a hard shadow, a cord (a remark, not a gate)
+finish() then puts back the photo's own pixels everywhere but where the result really differs from it around what was planned.
 
 Two pictures make the reading surer when we have them:
   truth    the same room without the old things (our own renders only: cases.py). Then `ghost` and the background are exact.
-  clean    the room after the first of two passes: what a new piece is compared with. In one pass there is no such picture,
-           so a piece that stands where an old one stood is found by its colours (GrabCut), and is marked not sure.
+  clean    the room after the first of two passes: what a new piece is compared with.
 
 Limits, said in every record: a piece that furniture hides in part reads small (`hidden`); a pale piece on a wall of its
 own colour, or a soft thing (a throw), can read wrong (`sure`: false). The eye decides those.
@@ -25,14 +28,19 @@ import numpy as np
 SIZE_TOL = 0.15          # r1-prompt 5.6: before the correction in code
 TEXTILE_TOL = 0.20       # a textile: its width only
 SHIFT_PX = 3.0           # at 2048 px on the long side
-ROOM_DE = 2.0
-RING_DE = 3.0
+ROOM_DE = 2.0            # dE00 median outside the changes, after the curve of the whole picture
 REFIT = (0.05, 0.25)     # what the code may correct
 MARGIN = 0.06
 GHOST = 0.15             # how much of the old thing may still be there
 GHOST_EDGE = 0.35        # and of its outline
 GHOST_SHADOW = 0.35      # and of its shadow (only against a truth)
 BACK_DE = 4.0            # the background drawn in its place, against the true one
+
+TONE_BINS = 24
+TONE_MAX = 10.0          # dE00: a result this far from the photo's tone is another picture, not the photo a little off
+LO, HI = 2.5, 5.0        # dE00 at the scale of a shadow: under LO nothing changed, over HI something did
+PAST = (0.004, 0.15)     # a change may run past its neighbourhood by this share of the picture, or of itself
+MOVED = 0.30             # a piece this share of its width beside its place is said aloud
 
 
 def K(n):
@@ -196,27 +204,129 @@ def room_change(photo, warped, inside):
     return r
 
 
-# ---------------------------------------------------------------- 3. the tone around a change
-def ring_offset(photo, warped, region, skip):
-    """the photo's tone against the result's in a ring around a change: the median Lab offset, and its dE00"""
-    s = window(region, 45)
-    ring = grow(region[s], 41) & ~skip[s]
-    lp, lr = lab(blur(photo[s], 2)), lab(blur(warped[s], 2))
-    d = (lp - lr)[ring]
-    if len(d) < 200:
-        return np.zeros(3), None
-    med = np.median(d, 0)
-    calm = np.abs(d - med).max(1) < 8  # not a shadow, not a thing that changed
-    off = np.median(d[calm], 0) if calm.sum() > 100 else med
-    ref = lp[ring].mean(0)
-    return off, r3(de00(ref[None], (ref - off)[None])[0], 2)
+# ---------------------------------------------------------------- 3. the tone of the whole picture
+def tone_curve(photo, warped, out):
+    """One curve for the whole result, fitted on pairs of pixels where nothing changed (`out`): for every lightness of the
+    result the photo's own lightness there (rising, it never folds), and how far a* and b* stand off at that lightness. A model
+    that gives the room back a little darker or warmer is brought home by it. It knows nothing of places: a thing gets the
+    room's correction and nothing of its own. Fitted twice: the second time without what still differs after the first (a
+    thing that changed outside the plan is not the room's tone). None when too little of the room is left to fit it on."""
+    lp, lw = lab(blur(photo, 1.2)), lab(blur(warped, 1.2))
+
+    def fit(where):
+        if where.sum() < 5000:
+            return None
+        x, y = lw[where], lp[where]
+        k = max(1, len(x) // 400000)
+        x, y = x[::k], y[::k]
+        edges = np.percentile(x[:, 0], np.linspace(0, 100, TONE_BINS + 1))
+        idx = np.clip(np.searchsorted(edges, x[:, 0], side='right') - 1, 0, TONE_BINS - 1)
+        rows = []
+        for i in range(TONE_BINS):
+            b = idx == i
+            if b.sum() >= 50:
+                rows.append([np.median(x[b, 0]), np.median(y[b, 0]), np.median(y[b, 1] - x[b, 1]), np.median(y[b, 2] - x[b, 2])])
+        rows = np.float64([r for i, r in enumerate(rows) if i == 0 or r[0] > rows[i - 1][0] + 1e-3])
+        if len(rows) < 4:
+            return None
+        return dict(L=np.round(rows[:, 0], 2).tolist(), to=np.round(np.maximum.accumulate(rows[:, 1]), 2).tolist(), a=np.round(rows[:, 2], 2).tolist(), b=np.round(rows[:, 3], 2).tolist())
+
+    first = fit(out)
+    if first is None:
+        return None
+    calm = out & (de00(lab(blur(photo, 3.0)), lab(blur(toned_by(blur(warped, 3.0), first), 3.0))) < 8)
+    return fit(calm) or first
 
 
-def shifted(im, off):
-    return np.clip(cv2.cvtColor((lab(im) + np.float32(off)).astype(np.float32), cv2.COLOR_Lab2BGR) * 255, 0, 255)
+def toned_by(im, curve):
+    """a picture under the curve, float32 BGR 0-255. Lighter or darker than anything the curve saw: the end's own offset"""
+    if curve is None:
+        return im.astype(np.float32)
+    l = lab(im)
+    L = l[..., 0].copy()
+    xs, to = np.float32(curve['L']), np.float32(curve['to'])
+    l[..., 0] = np.where(L < xs[0], L + (to[0] - xs[0]), np.where(L > xs[-1], L + (to[-1] - xs[-1]), np.interp(L, xs, to)))
+    l[..., 1] += np.interp(L, xs, np.float32(curve['a'])).astype(np.float32)
+    l[..., 2] += np.interp(L, xs, np.float32(curve['b'])).astype(np.float32)
+    return np.clip(cv2.cvtColor(l.astype(np.float32), cv2.COLOR_Lab2BGR) * 255, 0, 255)
 
 
-# ---------------------------------------------------------------- 4. the new pieces
+def tone_of(photo, warped, out):
+    """(the result at the photo's tone, the record). `by_dE` is how far the curve moved the picture: over TONE_MAX it fails"""
+    curve = tone_curve(photo, warped, out)
+    toned = toned_by(warped, curve)
+    if curve is None:
+        return toned, dict(gate='n/a', why='too little of the room is left to fit a curve on')
+    by = float(np.median(change(warped, toned, 0.8)[out])) if out.any() else 0.0
+    x, y = np.float32(curve['L']), np.float32(curve['to'])
+    rec = dict(by_dE=r3(by, 2), dark_dL=r3(y[0] - x[0], 1), mid_dL=r3(np.interp(60, x, y) - 60, 1), light_dL=r3(y[-1] - x[-1], 1),
+               da=r3(np.median(curve['a']), 1), db=r3(np.median(curve['b']), 1), curve=curve)
+    rec['gate'] = 'pass' if by <= TONE_MAX else 'fail'
+    return toned, rec
+
+
+# ---------------------------------------------------------------- 4. the new pieces, read in the result itself
+def light_of(a, b):
+    """b against a in light, not in sRGB: (the log of the gain, how unlike it is over the three channels, how fast it steps).
+    A shadow or a lamp's light is one gain over the three channels, smooth from pixel to pixel; a thing is not"""
+    lin = lambda x: (np.clip(x.astype(np.float32), 0, 255) / 255.0) ** 2.2 + 0.002
+    r = np.log(blur(lin(b), 1.5) / blur(lin(a), 1.5))
+    tint, m = r.max(2) - r.min(2), blur(r.mean(2), 1.0)
+    step = np.hypot(cv2.Sobel(m, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(m, cv2.CV_32F, 0, 1, ksize=3)) / 8
+    return m, tint, step
+
+
+def soft_field(m, tint, step, changed, far):
+    """shadow and light: where the result is the photo made darker or lighter without an edge (a warm light may tint it), in
+    one field with what lies far from the piece. The plain middle of a white lamp is as soft as its light on the wall, but its
+    own edge closes it off from that field: it is not taken for light"""
+    soft = (step < 0.035) & (m > -1.3) & (m < 0.9) & (tint < np.where(m > 0, 0.45, 0.22)) & changed
+    _, l = cv2.connectedComponents(soft.astype(np.uint8))
+    ids = np.unique(l[soft & far])
+    return np.isin(l, ids[ids > 0])
+
+
+def guide_px(im):
+    """the guide's two colours: magenta (what comes in) and cyan (what goes out), by their hue, pale or thin as a model may
+    leave them"""
+    hsv = cv2.cvtColor(np.clip(im, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV_FULL).astype(np.float32)
+    h, s, v = hsv[..., 0] * (360 / 255.0), hsv[..., 1] / 255.0, hsv[..., 2] / 255.0
+    return ((np.abs(h - 320) < 22) & (s > 0.55) & (v > 0.55)) | ((np.abs(h - 190) < 14) & (s > 0.55) & (v > 0.7))
+
+
+def main_part(m, box):
+    """the parts of a mask that make the piece: the biggest inside its outline, and what is near it"""
+    n, l, st, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8))
+    x0, y0, x1, y1 = rect(m.shape, box)
+    hit = [int((l[y0:y1, x0:x1] == i).sum()) for i in range(1, n)]
+    if not hit or max(hit) == 0:
+        return np.zeros(m.shape, bool)
+    big = 1 + int(np.argmax(hit))
+    near_ = grow(l == big, 0.12 * max(box[2], box[3]) + 7)
+    keep = l == big
+    for i in range(1, n):
+        if i != big and st[i, 4] >= 0.01 * st[big, 4] and ((l == i) & near_).any():
+            keep |= l == i
+    return keep
+
+
+def extent(m, thin=False):
+    """the bounding box of a mask without a stray hair or a rest of shadow at its foot: a column counts when it holds 6% of the
+    thing's height, a row when it holds 6% of its width (1% of a lamp: thin by nature)"""
+    cols, rows = m.sum(0), m.sum(1)
+    xs, ys = np.nonzero(cols >= max(2, (0.01 if thin else 0.06) * m.any(1).sum()))[0], np.nonzero(rows >= max(2, (0.01 if thin else 0.06) * m.any(0).sum()))[0]
+    return None if not len(xs) or not len(ys) else [int(xs[0]), int(ys[0]), int(xs[-1] - xs[0] + 1), int(ys[-1] - ys[0] + 1)]
+
+
+def on_edges(im, m):
+    """the share of a mask's outline that lies on an edge of the picture: a piece has an outline of its own, a guess has not"""
+    g = blur(cv2.cvtColor(np.clip(im, 0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32), 1.2)
+    mag = cv2.dilate(np.hypot(cv2.Sobel(g, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(g, cv2.CV_32F, 0, 1, ksize=3)), K(9))
+    rim = m & ~(cv2.erode(m.astype(np.uint8), K(3)) > 0)
+    rim[:2], rim[-2:], rim[:, :2], rim[:, -2:] = False, False, False, False
+    return float((mag[rim] > 24).mean()) if rim.sum() > 20 else 0.0
+
+
 def solid_change(base, now, reg):
     """what is new and solid between two pictures of one place: it differs, and it is not only the same place made darker (a
     shadow) or lighter (a lamp's glow). A thing has its own edges and colours; its shadow keeps those of the floor."""
@@ -246,76 +356,171 @@ def solid_change(base, now, reg):
     return left if left.sum() >= 0.6 * solid.sum() else solid
 
 
-def by_colour(now, box, reg):
-    """no picture of the place without the piece (one pass, where an old thing stood): GrabCut from its outline"""
-    m = np.full(now.shape[:2], cv2.GC_BGD, np.uint8)
-    m[reg] = cv2.GC_PR_BGD
-    x, y, w, h = box
-    m[box_mask(now.shape, (x - 0.12 * w, y - 0.12 * h, 1.24 * w, 1.24 * h))] = cv2.GC_PR_FGD
-    m[box_mask(now.shape, (x + 0.3 * w, y + 0.3 * h, 0.4 * w, 0.4 * h))] = cv2.GC_FGD
-    if not (m == cv2.GC_BGD).any() and not (m == cv2.GC_PR_BGD).any():
-        return np.zeros(now.shape[:2], bool)
-    try:
-        cv2.grabCut(np.clip(now, 0, 255).astype(np.uint8), m, None, np.zeros((1, 65)), np.zeros((1, 65)), 4, cv2.GC_INIT_WITH_MASK)
-    except cv2.error:
-        return np.zeros(now.shape[:2], bool)
-    return ((m == cv2.GC_FGD) | (m == cv2.GC_PR_FGD)) & reg
+def lit_core(p, t, bx, bad, old):
+    """The shade of a lamp that is lit: the lightest new thing around its outline, and so where the lamp really stands (a
+    model may put it half a width aside). New: lighter than the photo was there, or where an old thing stood; a patch of sun
+    on the wall was there before. The mask of its brightest part, or None when nothing new there is lit"""
+    x, y, w, h = bx
+    L, Lp = lab(blur(t, 1.0))[..., 0], lab(blur(p, 1.0))[..., 0]
+    look = box_mask(t.shape, (x - 0.6 * w, y - 0.3 * h, 2.2 * w, 1.15 * h)) & ~bad & ((L - Lp > 4) | old)
+    if look.sum() < 200:
+        return None
+    top = float(np.percentile(L[look], 99.5))
+    if top < 90:
+        return None
+    n, l, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx((look & (L >= top - 2.5)).astype(np.uint8), cv2.MORPH_OPEN, K(5)))
+    if n < 2:
+        return None
+    big = 1 + int(np.argmax(st[1:, 4]))
+    return l == big if st[big, 4] >= 0.02 * w * h else None
 
 
-def main_part(m, box):
-    """the parts of a mask that make the piece: the biggest inside its outline, and what is near it"""
-    n, l, st, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8))
-    x0, y0, x1, y1 = rect(m.shape, box)
-    hit = [int((l[y0:y1, x0:x1] == i).sum()) for i in range(1, n)]
-    if not hit or max(hit) == 0:
-        return np.zeros(m.shape, bool)
-    big = 1 + int(np.argmax(hit))
-    near = grow(l == big, 0.12 * max(box[2], box[3]) + 7)
-    keep = l == big
-    for i in range(1, n):
-        if i != big and st[i, 4] >= 0.01 * st[big, 4] and ((l == i) & near).any():
-            keep |= l == i
-    return keep
+def stand_of(p, t, shade, bx, bad, old):
+    """What holds a lamp's shade: what is new, solid and thin in the shade's own columns and joined to it, from its foot down.
+    Its shadow on the floor is wide, and its light is not solid. Where an old thing stood near, everything is new there, also
+    a brown leg in the place of a brown throw: then only what is dark counts. Limits: a stand of pale metal is missed
+    there, and so are legs before a wall as dark as they are, or legs that meet in one thick knot: the lamp then reads short."""
+    ys, xs = np.nonzero(shade)
+    sx, sw, foot = xs.min(), xs.max() - xs.min() + 1, ys.max()
+    band = box_mask(t.shape, (sx - 0.45 * sw, foot - 6, 1.9 * sw, max(8, bx[1] + 1.3 * bx[3] - foot))) & ~bad
+    if old.any():
+        L, Lp = lab(blur(t, 1.0))[..., 0], lab(blur(p, 1.0))[..., 0]
+        new = (L < 50) & ((Lp - L > 8) | (change(p, t, 1.0) > 6) | old) & band
+    else:
+        new = solid_change(p, t, band)
+    thin = new & ~(cv2.morphologyEx(new.astype(np.uint8), cv2.MORPH_OPEN, K(max(9, 0.22 * bx[2]))) > 0)
+    thin = cv2.morphologyEx(thin.astype(np.uint8), cv2.MORPH_CLOSE, K(5)) > 0
+    _, l = cv2.connectedComponents((grow(shade, 9) | thin).astype(np.uint8))
+    ids = np.unique(l[shade])
+    return thin & np.isin(l, ids[ids > 0])
 
 
-def extent(m, thin=False):
-    """the bounding box of a mask without a stray hair or a rest of shadow at its foot: a column counts when it holds 6% of the
-    thing's height, a row when it holds 6% of its width (1% of a lamp: thin by nature)"""
-    cols, rows = m.sum(0), m.sum(1)
-    xs, ys = np.nonzero(cols >= max(2, (0.01 if thin else 0.06) * m.any(1).sum()))[0], np.nonzero(rows >= max(2, (0.01 if thin else 0.06) * m.any(0).sum()))[0]
-    return None if not len(xs) or not len(ys) else [int(xs[0]), int(ys[0]), int(xs[-1] - xs[0] + 1), int(ys[-1] - ys[0] + 1)]
-
-
-def measure_piece(base, toned, piece, region, others, has_base):
+def piece_mask(photo, toned, piece, old, others):
+    """One new piece, found in the result itself: no picture of the room without it is needed, so one pass is enough.
+    What is known for sure goes in first: what did not change is the room as it was and not the piece (but where an old thing
+    stood, where everything changed); its shadow and light are the photo made darker or lighter without an edge; the middle
+    of its outline is the piece (of a lit lamp: its shade, wherever it stands). Between those, colour and the picture's own
+    edges decide (GrabCut). Where no old thing stood near it, the photo is the room without the piece and the difference
+    is the piece. (mask of the whole picture, how it was read, the share of its outline that lies on an edge)"""
     x, y, w, h = piece['box']
-    # wider than what may be pasted: our edits come out up to 1.55 times too big, and that has to be read, not cut
-    g = max(24, 0.45 * max(w, h) if not piece.get('lamp') else 0.35 * w)
-    wide = region | box_mask(region.shape, (x - g, y - 0.45 * h, w + 2 * g, 1.6 * h))
-    s = window(wide, 8)
-    reg = wide[s] & ~others[s]
-    at = (x - s[1].start, y - s[0].start, w, h)
-    m = np.zeros(region.shape, bool)
-    m[s] = main_part(solid_change(base[s], toned[s], reg) if has_base else by_colour(toned[s], at, reg), at)
-    ex = extent(m, piece.get('lamp'))
-    r = dict(n=piece['n'], kind=piece['kind'], box=[r3(v, 1) for v in piece['box']], by='difference' if has_base else 'colour')
+    lamp = bool(piece.get('lamp'))
+    # wide: our edits come out up to 1.55 times too big, and that has to be read, not cut
+    g = max(40, 1.4 * w if lamp else 0.6 * max(w, h))
+    x0, y0, x1, y1 = rect(photo.shape, (x - g, y - 0.5 * h, w + 2 * g, 1.75 * h))
+    s = (slice(y0, y1), slice(x0, x1))
+    p, t, oldm = photo[s], np.ascontiguousarray(np.clip(toned[s], 0, 255).astype(np.uint8)), old[s]
+    bad = others[s] | guide_px(t)
+    bx = [x - x0, y - y0, w, h]
+    full, by = np.zeros(photo.shape[:2], bool), 'colour and edges'
+    core = box_mask(p.shape, (bx[0] + 0.3 * w, bx[1] + 0.3 * h, 0.4 * w, 0.4 * h))
+    lit = lit_core(p, t, bx, bad, oldm) if lamp else None
+    if lit is not None:
+        core, by = lit, 'its light'
+        bx[0] += float(np.nonzero(lit.any(0))[0].mean()) - (bx[0] + w / 2)
+    changed = (change(p, t, 1.2) > 5) | (change(p, t, 3.0) > 3.5)
+    gain, tint, step = light_of(p, t)
+    shade = soft_field(gain, tint, step, changed & ~oldm, ~box_mask(p.shape, (bx[0] - 0.32 * w, bx[1] - 0.32 * h, 1.64 * w, 1.64 * h)))
+    known = ~changed & ~oldm
+    # the first guess of the piece has to be pure: its outline and no more (of a lit lamp: a rim around its lit shade)
+    near_ = box_mask(p.shape, bx) if lit is None else near(lit, 0.12 * w)
+    tri = np.full(p.shape[:2], cv2.GC_PR_BGD, np.uint8)
+    tri[near_] = cv2.GC_PR_FGD
+    tri[known & near_] = cv2.GC_PR_BGD
+    tri[(known & ~near_) | shade | bad] = cv2.GC_BGD
+    core = core & ~bad & (~shade if lit is None else True)
+    tri[core] = cv2.GC_FGD
+    def read(m, how):
+        full[s] = m
+        # it runs to the window's limit (which is not the picture's own edge): it was not read whole
+        cut = (m[:2].any() and y0 > 0) or (m[-2:].any() and y1 < photo.shape[0]) or (m[:, :2].any() and x0 > 0) or (m[:, -2:].any() and x1 < photo.shape[1])
+        return full, how, 0.0 if cut else on_edges(t, m)
+
+    if not oldm.any():
+        # no old thing stood anywhere near: the photo is the room without the piece, and what is new and solid is the piece.
+        # (A lit lamp's warm light can read as solid: then its outline lies on no edge, and the lamp is read by its light)
+        got = read(main_part(solid_change(p, t, ~bad), [x - x0, y - y0, w, h]), 'difference')
+        if lit is None or got[2] >= 0.5:
+            return got
+    if core.sum() < 20 or not (tri == cv2.GC_BGD).any():
+        return full, by, 0.0
+    if lit is not None:
+        # a lit shade is not of one colour (bright in its middle, dim at its foot), but it has an edge all around and its
+        # light on the wall has none: it is flooded from its brightest part up to the picture's own edges (watershed). In
+        # its own columns nothing is taken for the room or for light beforehand: a dim foot can look like the wall that was there
+        ys, xs = np.nonzero(lit)
+        cols = box_mask(p.shape, (xs.min() - 0.2 * w, 0, xs.max() - xs.min() + 0.4 * w, p.shape[0]))
+        mk = np.where(((known | shade) & ~cols) | bad, 2, 0).astype(np.int32)
+        mk[0], mk[-1], mk[:, 0], mk[:, -1] = 2, 2, 2, 2
+        mk[lit] = 1
+        cv2.watershed(cv2.GaussianBlur(t, (0, 0), 1.0), mk)
+        m = cv2.morphologyEx((mk == 1).astype(np.uint8), cv2.MORPH_OPEN, K(5)) > 0
+        m = main_part(m | lit, bx)
+        m |= stand_of(p, t, m, bx, bad, oldm)
+    else:
+        cv2.setRNGSeed(7)
+        try:
+            cv2.grabCut(t, tri, None, np.zeros((1, 65)), np.zeros((1, 65)), 5, cv2.GC_INIT_WITH_MASK)
+        except cv2.error:
+            return full, by, 0.0
+        m = cv2.morphologyEx(((tri == cv2.GC_FGD) | (tri == cv2.GC_PR_FGD)).astype(np.uint8), cv2.MORPH_OPEN, K(3 if lamp else 5)) > 0
+        m = main_part(m | core, bx)
+    return read(m, by)
+
+
+def measure_piece(photo, toned, piece, old, others):
+    x, y, w, h = piece['box']
+    lamp, tex = bool(piece.get('lamp')), piece['mount'] == 'textile'
+    m, by, edges = piece_mask(photo, toned, piece, old, others)
+    ex = extent(m, lamp)
+    r = dict(n=piece['n'], kind=piece['kind'], box=[r3(v, 1) for v in piece['box']], by=by)
     if ex is None or m.sum() < 0.05 * w * h:
-        return dict(r, found=False, gate='fail', why='nothing new in its outline'), m
+        return dict(r, found=False, gate='fail', why='nothing new in its outline'), np.zeros(m.shape, bool)
     rw, rh = ex[2] / w, ex[3] / h
-    hits_edge = bool((m & wide & ~(cv2.erode(wide.astype(np.uint8), K(5)) > 0)).any()) or bool((m & ~region).sum() > 0.02 * m.sum() and abs(rw - 1) < SIZE_TOL and abs(rh - 1) < SIZE_TOL)
-    fill = float(m[box_mask(region.shape, piece['box'])].mean())
-    tex = piece['mount'] == 'textile'
-    ok = abs(rw - 1) <= (TEXTILE_TOL if tex else SIZE_TOL) and (tex or abs(rh - 1) <= SIZE_TOL)
-    # a lamp is a thin stem: its outline is mostly empty by nature. A thing whose shape came out other than its card's is either read
-    # wrong (a pale cushion on a pale sofa) or drawn wrong: both are for the eye
-    sure = has_base and not hits_edge and fill >= (0.04 if piece.get('lamp') else 0.5) and (piece['kind'] == 'throw' or 0.82 < rw / max(rh, 1e-3) < 1.22)
-    r.update(found=True, measured=ex, w_ratio=r3(rw), h_ratio=r3(rh), fill=r3(fill), hidden=bool(piece.get('hidden')), sure=bool(sure))
-    r['gate'] = 'pass' if ok else 'eye' if piece.get('hidden') or not sure else 'fail'
-    if hits_edge:
-        r['why'] = 'it runs past the room it was given'
+    fill = float(m[ex[1]:ex[1] + ex[3], ex[0]:ex[0] + ex[2]].mean())
+    # where it stands against where it was asked for: the middle of its foot (of its body, on a wall or a sofa)
+    # (the middle of its mass, not of its box: a cord or a handle to one side does not move a thing)
+    cx = float(np.nonzero(m)[1].mean())
+    at = (cx, ex[1] + ex[3] / 2) if piece['mount'] in ('wall', 'textile') else (cx, ex[1] if piece['mount'] == 'hang' else ex[1] + ex[3])
+    to = (x + w / 2, y + h / 2) if piece['mount'] in ('wall', 'textile') else (x + w / 2, y if piece['mount'] == 'hang' else y + h)
+    moved = [r3(at[0] - to[0], 1), r3(at[1] - to[1], 1)]
+    # a tall lamp is thin by nature and its light blurs its sides: its height is what is held to; a textile: its width
+    tall = lamp and h >= 2.5 * w
+    ok_w, ok_h = abs(rw - 1) <= (TEXTILE_TOL if tex else SIZE_TOL), abs(rh - 1) <= SIZE_TOL
+    ok = ok_w if tex else ok_h if tall else ok_w and ok_h
+    big = (rw > 1 + (TEXTILE_TOL if tex else SIZE_TOL) and not tall) or (rh > 1 + SIZE_TOL and not tex)
+    # sure: it has a body (a lamp is mostly air) and an outline that lies on edges of the picture. A soft thing has no shape to hold it to
+    sure = edges >= 0.5 and (lamp or fill >= 0.5) and piece['kind'] != 'throw'
+    hidden = bool(piece.get('hidden'))
+    r.update(found=True, measured=ex, w_ratio=r3(rw), h_ratio=r3(rh), fill=r3(fill), outline_on_edges=r3(edges, 2), moved_px=moved, hidden=hidden, sure=bool(sure))
+    # what furniture hides can only read smaller: too big is too big, and a size that is right is right
+    r['gate'] = 'eye' if not sure else 'pass' if ok else 'fail' if big or not hidden else 'eye'
+    if not sure:
+        r['why'] = 'its outline is not clear in the picture'
+    elif abs(moved[0]) > MOVED * w or abs(moved[1]) > 0.5 * MOVED * h:
+        r['why'] = f'it stands {abs(moved[0]):.0f} px to the {"right" if moved[0] > 0 else "left"} of its place' if abs(moved[0]) > MOVED * w else f'it stands {abs(moved[1]):.0f} px {"under" if moved[1] > 0 else "over"} its place'
     return r, m
 
 
 # ---------------------------------------------------------------- 5. what had to leave
+def ring_offset(now, truth, m, skip):
+    """the result's tone against the truth's in a ring around a place that was emptied: the median Lab offset (truth - result)
+    and its dE00. A new lamp lights the sofa beside it and a new cushion shades it: that is around the place too, and it is
+    not what stands in it"""
+    ring = grow(m, 61) & ~grow(m, 13) & ~skip
+    d = (lab(blur(truth, 2)) - lab(blur(now, 2)))[ring]
+    if len(d) < 300:
+        return np.zeros(3), None
+    med = np.median(d, 0)
+    calm = np.abs(d - med).max(1) < 8  # not a shadow's edge, not a thing that changed
+    off = np.median(d[calm], 0) if calm.sum() > 100 else med
+    ref = lab(blur(truth, 2))[ring].mean(0)
+    return off, r3(de00(ref[None], (ref - off)[None])[0], 2)
+
+
+def shifted(im, off):
+    return np.clip(cv2.cvtColor((lab(im) + np.float32(off)).astype(np.float32), cv2.COLOR_Lab2BGR) * 255, 0, 255)
+
+
 def still_there(now, photo, truth, m):
     """how much of the old thing is left where m is: the part of (result - truth) that points at (photo - truth). 0: gone,
     1: there. A made-up result with 30% left reads 0.29-0.30"""
@@ -330,12 +535,16 @@ def edge_along(im, line):
     return np.hypot(cv2.Sobel(g, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(g, cv2.CV_32F, 0, 1, ksize=3))[line]
 
 
-def measure_out(photo, toned, out, region, new, truth):
-    """one thing that had to leave, where no new piece stands on its place"""
-    s = window(region, 30)
+def measure_out(photo, toned, out, region, new, truth, others=None):
+    """one thing that had to leave, where no new piece stands on its place. others: where the other old things stood"""
+    s = window(region, 45)
     p, t, m, reg, nw = photo[s], toned[s], out['mask'][s], region[s], new[s]
     tr = None if truth is None else truth[s]
     r = dict(id=out['id'], kind=out['kind'], action=out['action'])
+    if tr is not None:
+        off, r['ring_dE'] = ring_offset(t, tr, m, nw | (others[s] if others is not None else False))
+        if r['ring_dE'] is not None and 0.3 < r['ring_dE'] <= 8:
+            t = shifted(t, off)
     seen = grow(m, 5) & ~nw
     r['open'] = r3(seen.sum() / max(1, grow(m, 5).sum()), 2)
     if r['open'] < 0.15 or seen.sum() < 150:
@@ -379,12 +588,120 @@ def measure_out(photo, toned, out, region, new, truth):
 
 
 def magenta(photo, result):
-    """the guide's two colours, where the photo has none: magenta (what comes in) and cyan (what goes out)"""
-    def hot(im):
-        b, g, r = (im[..., i].astype(int) for i in range(3))
-        return ((r > 170) & (g < 110) & (b > 90) & (r - g > 110) & (b - g > 40)) | ((b > 170) & (g > 130) & (r < 90) & (g - r > 80) & (b - r > 120))
-    n = int((hot(result) & ~grow(hot(photo), 15)).sum())
-    return dict(px=n, gate='pass' if n <= 0.00002 * result.shape[0] * result.shape[1] else 'fail')
+    """The guide's two colours where the photo has none: magenta (what comes in) and cyan (what goes out). A hard gate: a
+    picture with a mark of ours in it is not shown to anybody. `marks` says where the biggest are"""
+    left = guide_px(result) & ~grow(guide_px(photo), 15)
+    left = cv2.morphologyEx(left.astype(np.uint8), cv2.MORPH_OPEN, K(3))
+    n, l, st, _ = cv2.connectedComponentsWithStats(left)
+    marks = sorted(([int(v) for v in st[i, :4]] + [int(st[i, 4])] for i in range(1, n) if st[i, 4] >= 12), key=lambda b: -b[4])
+    px = int(sum(b[4] for b in marks))
+    return dict(px=px, marks=[b[:4] for b in marks[:6]], gate='pass' if px <= 0.00002 * result.shape[0] * result.shape[1] else 'fail')
+
+
+# ---------------------------------------------------------------- 6. where the result really differs, around what was planned
+def near(m, r):
+    """within r px of a mask: round, as a shadow is, never a rectangle's corner"""
+    return cv2.distanceTransform((~m).astype(np.uint8), cv2.DIST_L2, 5) <= r if m.any() else np.zeros(m.shape, bool)
+
+
+def hood(shape, t, mask=None):
+    """How far the change of one planned thing may run from it: a soft limit, 1 at the thing and 0 where its neighbourhood
+    ends. A lamp's light reaches 0.6 of its height or one and a half of its width; the shadow of any other thing 0.6 of its
+    long side (a cushion shades the sofa's back a third of its width away, measured). Wide on purpose: what is pasted is
+    the change itself, and the neighbourhood only says where a change still belongs to the thing.
+    t: {box, mount, lamp?}; mask: where it really is."""
+    x, y, w, h = t['box']
+    core = box_mask(shape, t['box'])
+    if mask is not None:
+        core = core | mask
+    r = max(0.6 * h, 1.5 * w) if t.get('lamp') else max(24.0, 0.6 * max(w, h))
+    d = cv2.distanceTransform((~core).astype(np.uint8), cv2.DIST_L2, 5)
+    return np.clip((r - d) / min(48.0, 0.6 * r), 0, 1).astype(np.float32)
+
+
+def feather(zone, seeds, limit):
+    """how much of the result each pixel takes: all of it inside the zone, none 12 px outside, and nothing ends in a line"""
+    a = blur(near(zone, 4).astype(np.float32), 4.0)
+    if seeds.any():
+        a = np.maximum(a, blur(near(seeds, 3).astype(np.float32), 0.8))
+    return np.clip(a, 0, 1) * limit
+
+
+def changed_zone(photo, toned, seeds, limit):
+    """Where the result really differs from the photo, around what was planned: the things themselves (`seeds`), and every
+    change in their neighbourhood (`limit`, hood()) that is more than the grain: a shadow, a light, the wall behind a thing
+    that left. Not a rectangle: the zone ends where the change ends. (zone, the same change where it runs on past the
+    neighbourhood, the record)"""
+    fine, coarse = change(photo, toned, 1.2), change(photo, toned, 4.0)
+    weak = cv2.morphologyEx(((coarse > LO) | (fine > 3 * LO)).astype(np.uint8), cv2.MORPH_OPEN, K(3)) > 0
+    strong = (coarse > HI) | (fine > 3 * HI)
+    inside = limit > 0
+    n, l = cv2.connectedComponents(((weak & inside) | seeds).astype(np.uint8))
+    hits = np.bincount(l[strong & inside], minlength=n)
+    ids = np.union1d(np.unique(l[seeds]), np.nonzero(hits >= 30)[0])
+    zone = np.isin(l, ids[ids > 0])
+    zone = cv2.morphologyEx(zone.astype(np.uint8), cv2.MORPH_CLOSE, K(7)) > 0
+    # the same change, followed past the neighbourhood: a whole wall made warm is a failure of the result, not a thing to hide
+    n, l = cv2.connectedComponents((weak | zone).astype(np.uint8))
+    ids = np.unique(l[zone])
+    past = np.isin(l, ids[ids > 0]) & ~inside
+    b = 6
+    past[:b], past[-b:], past[:, :b], past[:, -b:] = False, False, False, False
+    px, share = int(past.sum()), float(past.sum() / max(1, zone.sum() + past.sum()))
+    rec = dict(zone_px=int(zone.sum()), past_px=px, past_share=r3(share), past_of_picture=r3(px / past.size, 4))
+    rec['gate'] = 'fail' if px > PAST[0] * past.size and share > PAST[1] else 'pass'
+    if rec['gate'] == 'fail':
+        ys, xs = np.nonzero(past)
+        rec.update(why='the change runs far past what was planned', past_box=[int(xs.min()), int(ys.min()), int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)])
+    return zone, past, rec
+
+
+def unasked(photo, toned, zone, masks, old, pieces):
+    """What came with the pieces and nobody asked for, inside the zone. A dark patch with a hard edge: the photo made darker
+    by a third or more (a shadow in a lamp's warm light is warm too), flat inside, with a rim that steps: a hard shadow, where
+    a soft one was asked for. A thin dark line by a lamp, on what was seen in the photo: a cord (where an old thing stood,
+    nobody can tell a cord from a seam of the floor). Remarks for the eye, never a gate."""
+    none = np.zeros(photo.shape[:2], bool)
+    got = np.any(masks or [none], 0)
+    if not zone.any() or not got.any():
+        return []
+    s = window(zone, 6)
+    p, t, zn = photo[s], toned[s], zone[s]
+    gain, tint, step = light_of(p, t)
+    oldn = near(old, 5)[s]
+    small = min((q['box'][2] * q['box'][3] for q in pieces), default=1e9)
+    at = lambda st, i: [int(st[i, 0] + s[1].start), int(st[i, 1] + s[0].start), int(st[i, 2]), int(st[i, 3])]
+    out = []
+    dim = cv2.morphologyEx((zn & ~near(got, 5)[s] & ~oldn & (gain < -0.35) & (gain > -2.0) & (tint < 0.9)).astype(np.uint8), cv2.MORPH_OPEN, K(9))
+    n, l, st, _ = cv2.connectedComponentsWithStats(dim)
+    for i in range(1, n):
+        if st[i, 4] < max(900, 0.12 * small):
+            continue
+        c = l == i
+        rim = grow(c, 7) & ~(cv2.erode(c.astype(np.uint8), K(7)) > 0) & ~near(got, 9)[s] & ~oldn
+        hard = float((step[rim] > 0.03).mean()) if rim.sum() > 50 else 0.0
+        flat = float(np.median(step[cv2.erode(c.astype(np.uint8), K(9)) > 0])) if st[i, 4] > 400 else 1.0
+        if hard >= 0.15 and flat < 0.02:
+            out.append(dict(what='a dark patch with a hard edge (a hard shadow?)', box=at(st, i), px=int(st[i, 4]), darker=r3(1 - float(np.exp(np.median(gain[c]))), 2), hard_rim=r3(hard, 2)))
+    L, Lp = lab(blur(t, 0.8))[..., 0], lab(blur(p, 0.8))[..., 0]
+    for m, q in zip(masks, pieces):
+        if not q.get('lamp') or not m.any():
+            continue
+        by = near(m, 1.5 * q['box'][2])[s]
+        dark = (zn & by & ~oldn & (Lp - L > 12) & (L < 45)).astype(np.uint8)
+        thick = cv2.morphologyEx(dark, cv2.MORPH_OPEN, K(7))
+        seam = (blur(Lp, 3.0) - Lp > 2.5).astype(np.uint8)  # a line the photo had already, made darker by a shadow
+        hair = cv2.morphologyEx(dark & ~cv2.dilate(thick, K(9)) & ~cv2.dilate(seam, K(3)), cv2.MORPH_CLOSE, K(3))  # nor the thin end of a leg
+        n, l, st, _ = cv2.connectedComponentsWithStats(hair)
+        low = np.nonzero(m.any(1))[0]
+        low = low[-1] - 0.04 * (low[-1] - low[0]) - s[0].start  # (the dark line where a base meets the floor is no cord)
+        bits = [i for i in range(1, n) if max(st[i, 2], st[i, 3]) >= 15 and st[i, 4] <= 5 * max(st[i, 2], st[i, 3]) and st[i, 1] < low]  # a few px wide at most
+        # a lamp on a thin stem has nothing but thin lines under its shade, and that is no cord: only beside a stand that is thick
+        if int(thick.sum()) >= 150 and sum(max(st[i, 2], st[i, 3]) for i in bits) >= 45:
+            x0, y0 = min(st[i, 0] for i in bits), min(st[i, 1] for i in bits)
+            x1, y1 = max(st[i, 0] + st[i, 2] for i in bits), max(st[i, 1] + st[i, 3] for i in bits)
+            out.append(dict(what='a thin dark line by the lamp (a cord?)', box=[int(x0 + s[1].start), int(y0 + s[0].start), int(x1 - x0), int(y1 - y0)], px=int(sum(st[i, 4] for i in bits))))
+    return sorted(out, key=lambda o: -o['px'])[:6]
 
 
 # ---------------------------------------------------------------- the whole reading of one result
@@ -396,47 +713,52 @@ def measure(photo, result, pieces, outs, light, truth=None, clean=None, squeeze=
     none = np.zeros(photo.shape[:2], bool)
     inside = np.any(regs + oreg, 0) if regs or oreg else none
     warped, al = align(photo, result, inside, squeeze)
-    head = dict(align=al, magenta=magenta(photo, result))
+    head = dict(align=al, magenta=magenta(photo, result if al['method'] == 'none' else warped))
     if al['method'] == 'none':
         return dict(head, gate='fail', fails=['align'], eye=[], pieces=[], outs=[], room=None), None
-    head['room'] = room_change(photo, warped, inside)
-    toned = warped.astype(np.float32)
-    rings = {}
-    for i, reg in enumerate(regs + oreg):
-        off, ring = ring_offset(photo, warped, reg, inside)
-        rings[i] = ring
-        if ring is not None and 0.3 < ring <= RING_DE:
-            s = window(reg)
-            toned[s] = np.where(reg[s][..., None], shifted(warped[s], off), toned[s])
-    base = truth if truth is not None else clean if clean is not None else photo
-    old = np.any([o['mask'] for o in outs], 0) if outs else none
+    toned, head['tone'] = tone_of(photo, warped, ~inside)
+    # a piece is read against the picture it was drawn on: the photo, where the old things still stand (`old`), or a clean pass
+    base = clean if clean is not None else photo
+    gone_from = np.any([o['mask'] for o in outs], 0) if outs else none
+    old = none if clean is not None else gone_from
     rows, masks = [], []
     for i, p in enumerate(pieces):
         others = np.any([box_mask(photo.shape, q['box']) for k, q in enumerate(pieces) if k != i] or [none], 0) & ~box_mask(photo.shape, p['box'])
-        has = truth is not None or clean is not None or not (old & regs[i]).any()
-        r, m = measure_piece(base, toned, p, regs[i], others, has)
-        r['ring_dE'] = rings[i]
-        r['tone'] = 'n/a' if rings[i] is None else 'pass' if rings[i] <= RING_DE else 'fail'
+        r, m = measure_piece(base, toned, p, old, others)
         rows.append(r)
         masks.append(m)
+    # what is pasted: the things, and every real change around them
+    seeds = np.any(masks + [grow(o['mask'], 5) for o in outs] or [none], 0)
+    limits = [hood(photo.shape, p, m) for p, m in zip(pieces, masks)] + [hood(photo.shape, o, o['mask']) for o in outs]
+    limit = np.max(limits, 0) if limits else np.zeros(photo.shape[:2], np.float32)
+    zone, past, head['reach'] = changed_zone(photo, toned, seeds, limit)
+    around = inside | (limit > 0)
+    head['room'] = room_change(photo, toned, around)
+    head['room']['dE_median_as_it_came'] = room_change(photo, warped, around).get('dE_median')
+    head['unasked'] = unasked(photo, toned, zone, masks, gone_from, pieces)
     # the new pieces, their contact and their own shadow are not the old thing's ghost
-    new = np.any([grow(m, 9) for m in masks] or [none], 0)
+    new = np.any([near(m, 9 + 0.12 * max(q['box'][2:])) for m, q in zip(masks, pieces)] or [none], 0)
     gone = []
     for k, o in enumerate(outs):
-        near = [p for p in pieces if o['id'] in (p.get('replaces') or [])]
-        mine = np.any([new] + [box_mask(photo.shape, p['box']) for p in near], 0)
-        r = measure_out(photo, toned, o, oreg[k], mine, truth)
-        r['ring_dE'] = rings[len(regs) + k]
+        here = [p for p in pieces if o['id'] in (p.get('replaces') or [])]
+        mine = np.any([new] + [box_mask(photo.shape, p['box']) for p in here], 0)
+        r = measure_out(photo, toned, o, oreg[k], mine, truth, np.any([q['mask'] for q in outs if q is not o] or [none], 0))
+        # under the light of a new lamp the truth, which has no such lamp, cannot say what the wall's tone should be
+        if r['gate'] == 'fail' and r.get('why') == 'back_dE' and r['back_dE'] <= 2 * BACK_DE and any(q.get('lamp') and (limits[i][o['mask']] > 0).any() for i, q in enumerate(pieces)):
+            r.update(gate='eye', why='back_dE: a new lamp lights the place, and the truth has no such light')
         gone.append(r)
     found = sum(r['found'] for r in rows)
-    fails = [n for n in ('align', 'room', 'magenta') if head[n]['gate'] == 'fail']
-    fails += [f"size {r['n']}" for r in rows if r['gate'] == 'fail'] + [f"tone {r['n']}" for r in rows if r['tone'] == 'fail']
-    fails += [f"out {r['id']}" for r in gone if r['gate'] == 'fail']
-    eye = [f"piece {r['n']}" for r in rows if r['gate'] == 'eye' or r.get('sure') is False] + [f"out {r['id']}" for r in gone if r['gate'] == 'eye']
+    fails = [n for n in ('align', 'tone', 'room', 'magenta', 'reach') if head[n]['gate'] == 'fail']
+    fails += [f"size {r['n']}" for r in rows if r['gate'] == 'fail'] + [f"out {r['id']}" for r in gone if r['gate'] == 'fail']
+    eye = [f"piece {r['n']}" for r in rows if r['gate'] == 'eye'] + [f"out {r['id']}" for r in gone if r['gate'] == 'eye']
+    eye += [f"piece {r['n']}: {r['why']}" for r in rows if r['found'] and r['gate'] != 'eye' and r.get('why')]
     eye += ['outside the changes'] if head['room']['changed'] else []
+    eye += [f"not asked for: {u['what']}" for u in head['unasked']]
+    if head['reach']['gate'] == 'pass' and head['reach']['past_px'] > 0.001 * past.size:
+        eye.append(f"the change runs on past its neighbourhood ({head['reach']['past_px']} px)")
     rec = dict(head, pieces=rows, outs=gone, count=dict(expected=len(pieces), found=found), fails=fails, eye=eye,
                gate='fail' if fails else 'eye' if eye else 'pass', against='truth' if truth is not None else 'clean pass' if clean is not None else 'the photo alone')
-    return rec, dict(warped=warped, toned=toned, masks=masks, regs=regs, oregs=oreg, can_refit=clean is not None or not outs)
+    return rec, dict(warped=warped, toned=toned, masks=masks, zone=zone, past=past, seeds=seeds, limit=limit, limits=limits, can_refit=not outs)
 
 
 # ---------------------------------------------------------------- the photo back, but for the changes
@@ -452,77 +774,84 @@ def detail(im, m):
     return float(np.percentile(hi[k], 98)), float(np.median(hi[flat]) * 1.4826) if flat.sum() > 200 else None
 
 
-def joined(cur, T, reg, core):
-    """where the result really differs from the picture so far (dE00 over 1.5), joined to a thing: its shadow and light too.
-    (alpha, the share of the region's limit it touches)"""
-    diff = blur(change(cur, np.clip(T, 0, 255), 2.0), 1.5)
-    near = (cv2.morphologyEx(((diff > 1.5) & reg | core).astype(np.uint8), cv2.MORPH_OPEN, K(3)) > 0) | core
-    _, l = cv2.connectedComponents(near.astype(np.uint8))
-    ids = np.unique(l[core])
-    zone = np.isin(l, ids[ids > 0])
-    rim = reg & ~(cv2.erode(reg.astype(np.uint8), K(9)) > 0)
-    # the picture's own edge is not a limit
-    rim[:6], rim[-6:], rim[:, :6], rim[:, -6:] = False, False, False, False
-    touch = r3((zone & rim).sum() / max(1, rim.sum()))
-    zone = cv2.morphologyEx(zone.astype(np.uint8), cv2.MORPH_CLOSE, K(15))
-    edge = np.pad(reg, 1, mode='edge').astype(np.uint8)
-    inner = np.clip(cv2.distanceTransform(edge, cv2.DIST_L2, 5)[1:-1, 1:-1] / 14.0, 0, 1)  # softer toward the limit: nothing ends in a line
-    a = np.maximum(blur(cv2.dilate(zone, K(7)).astype(np.float32), 3.0) * inner, blur(grow(core, 5).astype(np.float32), 0.8) * (inner > 0))
-    return np.clip(a, 0, 1), zone > 0, touch
-
-
 def finish(photo, st, pieces, rows, outs):
-    """The photo's own pixels everywhere, and from the result only what changed on purpose, with its shadow and light (7.4). A
-    piece 5-25% off is brought to its size around the point where it touches, when the place behind it is known (two passes,
-    or a free place): in one pass, where an old thing stood, there is nothing to put behind it. (picture, records)"""
-    cur, T, recs = photo.astype(np.float32), st['toned'], []
-    for o, reg in zip(outs, st['oregs']):
-        s = window(reg, 8)
-        A, _, touch = joined(cur[s], T[s], reg[s], o['mask'][s])
-        cur[s] = cur[s] * (1 - A[..., None]) + T[s] * A[..., None]
-        recs.append(dict(out=o['id'], to_the_limit=touch))
+    """The photo's own pixels everywhere, and from the result only where it really differs around what was planned: the
+    things, their shadow and light, the wall behind what left (7.4). The limit follows the change and is soft; no rectangle.
+    A piece 5-25% off is brought to its size around the point where it touches, when the place behind it is known (two
+    passes, or a free place): in one pass, where an old thing stood, there is nothing to put behind it. (picture, records)"""
+    cur, T = photo.astype(np.float32), st['toned']
+    zone, seeds, limit = st['zone'], st['seeds'], st['limit']
+    refit = [i for i, (p, r) in enumerate(zip(pieces, rows)) if r['found'] and p['mount'] != 'textile' and st['can_refit'] and r['sure'] and not r['hidden']
+             and REFIT[0] < abs(r['h_ratio'] - 1) <= REFIT[1]]
+    own = {}
+    if refit:  # such a piece is kept out of the common paste and put in by itself, at its size
+        _, l = cv2.connectedComponents(zone.astype(np.uint8))
+        for i in refit:
+            ids = np.unique(l[st['masks'][i] & zone])
+            own[i] = np.isin(l, ids[ids > 0]) & (st['limits'][i] > 0)
+        mine = np.any(list(own.values()), 0)
+        zone, seeds = zone & ~mine, seeds & ~mine
+    A = feather(zone, seeds, limit)[..., None]
+    cur = cur * (1 - A) + T * A
+    recs, masks = [], list(st['masks'])
+    st['refitted'] = np.zeros(photo.shape[:2], bool)
     order = {'wall': 0, 'hang': 0, 'floor': 1, 'surface': 2, 'textile': 3}
     for i in sorted(range(len(pieces)), key=lambda i: order.get(pieces[i]['mount'], 1)):
-        p, r, m = pieces[i], rows[i], st['masks'][i]
+        p, r = pieces[i], rows[i]
         rec = dict(n=p['n'], refit=None)
         recs.append(rec)
         if not r['found']:
             continue
-        s = window(st['regs'][i], 8)
-        c, t, k, reg = cur[s], T[s], m[s], st['regs'][i][s]
-        A, zone, rec['to_the_limit'] = joined(c, t, reg, k)
-        off = r['h_ratio']
-        if p['mount'] != 'textile' and st['can_refit'] and r['sure'] and not r['hidden'] and REFIT[0] < abs(off - 1) <= REFIT[1]:
+        if i in own:
             x, y, w, h = r['measured']
+            s = window(own[i] | masks[i], int(0.3 * max(w, h)) + 8)
+            s = (slice(max(0, s[0].start), min(photo.shape[0], s[0].stop)), slice(max(0, s[1].start), min(photo.shape[1], s[1].stop)))
+            c, t, k, zn = cur[s], T[s], masks[i][s], own[i][s]
+            a = feather(own[i], masks[i], st['limits'][i])[s]
             ax, ay = x + w / 2 - s[1].start, y - s[0].start + (h / 2 if p['mount'] == 'wall' else 0 if p['mount'] == 'hang' else h)
-            z = 1 / off
+            z = 1 / r['h_ratio']
             M = np.float32([[z, 0, ax * (1 - z)], [0, z, ay * (1 - z)]])
             mv = lambda im, b: cv2.warpAffine(im.astype(np.float32), M, (c.shape[1], c.shape[0]), flags=cv2.INTER_AREA if z < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=b)
             # the piece moves as a layer, its shadow and light as a factor over the photo: the wall behind stays the photo's wall
             f = np.clip((blur(t, 2) + 1) / (blur(c, 2) + 1), 0.3, 2.5)
-            wgt = (zone & ~grow(k, 7)).astype(np.float32)
+            wgt = (zn & ~grow(k, 7)).astype(np.float32)
             den = blur(wgt, 6)
             fs = np.dstack([blur(f[..., q] * wgt, 6) / np.maximum(den, 1e-3) for q in range(3)])
-            fs = 1 + (np.where(den[..., None] > 0.02, fs, 1) - 1) * A[..., None]
+            fs = 1 + (np.where(den[..., None] > 0.02, fs, 1) - 1) * a[..., None]
             a2 = np.clip(mv(blur(k.astype(np.float32), 0.8), 0), 0, 1)[..., None]
-            cur[s] = c * mv(fs, (1, 1, 1)) * (1 - a2) + mv(t, (0, 0, 0)) * a2
+            cur[s] = np.where((limit[s] > 0)[..., None], c * mv(fs, (1, 1, 1)) * (1 - a2) + mv(t, (0, 0, 0)) * a2, c)
             rec['refit'] = r3(z)
-            k = mv(k, 0) > 0.5
-            m = np.zeros(m.shape, bool)
-            m[s] = k
-        else:
-            cur[s] = c * (1 - A[..., None]) + t * A[..., None]
+            st['refitted'][s] = True
+            m = np.zeros(masks[i].shape, bool)
+            m[s] = mv(k, 0) > 0.5
+            masks[i] = m
+        m = masks[i]
         e = extent(m, p.get('lamp'))
         rec['after'] = dict(w_ratio=r3(e[2] / p['box'][2]), h_ratio=r3(e[3] / p['box'][3])) if e else None
-        (s1, g1), (s0, g0) = detail(cur, m), detail(photo, grow(m, 61) & ~grow(m, 9))
+        (s1, g1), (s0, g0) = detail(cur, m), detail(photo, near(m, 30) & ~near(m, 4))
         rec['sharp'], rec['grain'] = r3(s1 / s0, 2) if s1 and s0 else None, r3(g1 / g0, 2) if g1 and g0 else None
-    return np.clip(np.round(cur), 0, 255).astype(np.uint8), recs
+    final = np.clip(np.round(cur), 0, 255).astype(np.uint8)
+    return final, recs
+
+
+def straight_seams(photo, toned, final, skip=None):
+    """Our own cut, if one shows: px on straight lines, 41 px or longer along the picture's axes, where the pasted picture
+    steps and neither the result nor the photo does. A limit that follows the change leaves none (must be 0). skip: where
+    a piece was brought to its size, and so stands on purpose where the result has none"""
+    L = lambda im: blur(lab(im)[..., 0], 1.5)
+    grad = lambda g: (np.abs(cv2.Sobel(g, cv2.CV_32F, 1, 0, ksize=3)) / 8, np.abs(cv2.Sobel(g, cv2.CV_32F, 0, 1, ksize=3)) / 8)
+    lp = L(photo)
+    (dx, dy), (rx, ry), (px, py) = grad(L(final) - lp), grad(L(toned) - lp), grad(lp)
+    n = 0
+    for d, r, p, k in ((dx, rx, px, (1, 41)), (dy, ry, py, (41, 1))):  # a step across x runs along y, and the other way
+        cut = (((d - r - 0.5 * p) > 0.3) & (True if skip is None else ~skip)).astype(np.uint8)
+        n += int(cv2.morphologyEx(cut, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, k)).sum())
+    return n
 
 
 def outside_same(photo, final, st):
-    """7.4, the promise itself: how many pixels outside every change differ from the photo (must be 0)"""
-    inside = np.any(st['regs'] + st['oregs'], 0) if st['regs'] or st['oregs'] else np.zeros(photo.shape[:2], bool)
-    return int((np.abs(photo.astype(int) - final.astype(int)).max(2)[~grow(inside, 19)] > 0).sum())
+    """7.4, the promise itself: how many pixels outside every neighbourhood of a change differ from the photo (must be 0)"""
+    return int((np.abs(photo.astype(int) - final.astype(int)).max(2)[st['limit'] <= 0] > 0).sum())
 
 
 # ---------------------------------------------------------------- a print into the blank sheet the model drew
@@ -581,21 +910,28 @@ def marked(warped, rec, outs):
         if r.get('measured'):
             x, y, w, h = r['measured']
             cv2.rectangle(im, (x, y), (x + w, y + h), hue(r['gate']), t)
-    for b in (rec.get('room') or {}).get('changed') or []:
+    for b in ((rec.get('room') or {}).get('changed') or []) + (rec.get('unasked') or []):
         x, y, w, h = b['box']
         cv2.rectangle(im, (x, y), (x + w, y + h), LOOK, 1)
+    for x, y, w, h in rec['magenta'].get('marks') or []:
+        cv2.rectangle(im, (x - 3, y - 3), (x + w + 3, y + h + 3), BAD, 1)
     return im
 
 
 def lines_of(rec):
-    a, m = rec['align'], rec.get('room') or {}
+    a, m, t, z = rec['align'], rec.get('room') or {}, rec.get('tone') or {}, rec.get('reach') or {}
     out = [f"gate: {rec['gate']} (against {rec.get('against')})   fails: {', '.join(rec.get('fails') or []) or 'none'}   look: {', '.join(rec.get('eye') or []) or 'none'}",
-           f"align {a['gate']}: shift {a.get('shift_px')} px (max {a.get('shift_max_px')}, raw {a.get('raw_shift_px')}), {a['inliers']} points   |   room {m.get('gate')}: "
-           f"dE00 median {m.get('dE_median')}, p95 {m.get('dE_p95')}, over 6: {100 * (m.get('share_over_6') or 0):.1f}%, {len(m.get('changed') or [])} places   |   guide left: {rec['magenta']['px']} px"]
+           f"align {a['gate']}: shift {a.get('shift_px')} px (max {a.get('shift_max_px')}, raw {a.get('raw_shift_px')}), {a['inliers']} points   |   tone {t.get('gate')}: moved by dE {t.get('by_dE')} (dark {t.get('dark_dL')}, "
+           f"mid {t.get('mid_dL')}, light {t.get('light_dL')} L*)   |   guide left: {rec['magenta']['px']} px",
+           f"room {m.get('gate')}: dE00 median {m.get('dE_median')} (as it came {m.get('dE_median_as_it_came')}), p95 {m.get('dE_p95')}, over 6: {100 * (m.get('share_over_6') or 0):.1f}%, {len(m.get('changed') or [])} places   |   "
+           f"reach {z.get('gate')}: {z.get('zone_px')} px pasted, {z.get('past_px')} px of the same change run past it ({100 * (z.get('past_share') or 0):.0f}%)   |   straight seams: {rec.get('straight_seam_px')} px"]
     for r in rec.get('pieces') or []:
-        out.append(f"IN {r['n']} {r['kind']}: " + (f"width x{r['w_ratio']}, height x{r['h_ratio']}: {r['gate']}{'' if r['sure'] else ' (not sure, by ' + r['by'] + ')'}, ring dE {r['ring_dE']}" if r['found'] else 'NOT FOUND'))
+        out.append(f"IN {r['n']} {r['kind']}: " + (f"width x{r['w_ratio']}, height x{r['h_ratio']}: {r['gate']}{'' if r['sure'] else ' (not sure)'}, by {r['by']}, outline on edges {r['outline_on_edges']}, "
+                                                    f"moved {r['moved_px']} px{', partly hidden' if r['hidden'] else ''}" + (f"  ({r['why']})" if r.get('why') else '') if r['found'] else 'NOT FOUND'))
     for r in rec.get('outs') or []:
         out.append(f"OUT {r['id']} {r['kind']}: {r['gate']}  " + ', '.join(f'{k} {r[k]}' for k in ('ghost', 'ghost_edge', 'ghost_shadow', 'back_dE', 'patch_dE', 'changed_dE') if r.get(k) is not None) + (f"  ({r['why']})" if r.get('why') else ''))
+    for u in rec.get('unasked') or []:
+        out.append(f"NOT ASKED FOR: {u['what']} at {u['box']}, {u['px']} px")
     return out
 
 

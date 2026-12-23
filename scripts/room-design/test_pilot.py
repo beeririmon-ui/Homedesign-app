@@ -2,7 +2,7 @@
 """Tests of the "design your room" pilot (DYR-R1). No network: the one place a call leaves from (pilot.send) is replaced, and any
 socket fails the test.
 
-    python3 scripts/room-design/test_pilot.py        about four minutes; writes only in a temporary folder
+    python3 scripts/room-design/test_pilot.py        about seven minutes; writes only in a temporary folder
 """
 import contextlib
 import io
@@ -464,6 +464,174 @@ class Reading(unittest.TestCase):
         for p, q, d in (((50, 2.6772, -79.7751), (50, 0, -82.7485), 2.0425), ((50, 0, 0), (50, -1, 2), 2.3669), ((50, -0.001, 2.49), (50, 0.0011, -2.49), 4.7461), ((50, 2.5, 0), (73, 25, -18), 27.1492),
                         ((60.2574, -34.0099, 36.2677), (60.4626, -34.1751, 39.4387), 1.2644)):
             self.assertAlmostEqual(float(M.de00(np.array([p]), np.array([q]))[0]), d, places=3)
+
+
+def drawn(size=1.0, tone=False, hard=False, cord=False, warm=False, seed=5):
+    """A made-up one-pass result of c1 whose every size is known, as a model that obeys would give it: the truth where the 8 old
+    things stood, and the plan's 4 pieces drawn as plain shapes `size` times their outlines, each standing where it was asked
+    for. The cushions are pale checked squares on the pale sofa, the basket a pale ribbed body, the lamp a lit white tube on
+    three dark legs, and it lights the wall around it. tone: the whole picture darker, with more contrast, a little warmer
+    (Seedream's). hard: a dark shadow of the lamp with a sharp rim on the wall. cord: a thin black line from the lamp to the
+    floor. warm: the whole wall made warm, far past the lamp."""
+    R, pl = L.Room('c1'), L.request('c1-nordic-one-seedream')['plan']
+    old = np.any([R.mask(o) for o in pl['outs']], 0)
+    a = M.blur(M.near(old, 14).astype(np.float32), 4)[..., None]
+    im = R.photo * (1 - a) + R.truth * a
+    yy, xx = np.mgrid[:R.h, :R.w].astype(np.float32)
+    put = lambda im, m, col: im * (1 - m[..., None]) + col * m[..., None]
+    if warm:
+        g = M.blur(((xx > 700) & (yy < 620)).astype(np.float32), 25)[..., None]
+        im = im * (1 + g * np.float32([-0.10, 0.02, 0.12]))
+    for p in L.pieces_of(pl):
+        x, y, w, h = p['box']
+        w2, h2 = w * size, h * size
+        if p.get('lamp'):  # it stands on the floor: its foot stays, its top moves
+            cx, y1 = x + w / 2, y + h
+            y0, tw, th = y1 - h2, 0.6 * w2, 0.72 * h2
+            g = np.exp(-(((xx - cx) / (1.1 * w2)) ** 2 + ((yy - (y0 + th / 2)) / (0.55 * h2)) ** 2))
+            im = im * (1 + g[..., None] * np.float32([0.08, 0.16, 0.24]))
+            if hard:
+                sh = np.zeros((R.h, R.w), np.float32)
+                cv2.fillPoly(sh, [np.int32([[cx + 0.9 * w2, y0 + 0.1 * h2], [cx + 2.0 * w2, y0 + 0.18 * h2], [cx + 2.0 * w2, y0 + 0.8 * h2], [cx + 0.9 * w2, y0 + 0.75 * h2]])], 1)
+                im = im * (1 - 0.5 * M.blur(sh, 1.2)[..., None])
+            legs, t = np.zeros((R.h, R.w), np.float32), max(5, int(round(0.09 * w2)))
+            for fx in (-0.46, 0.0, 0.46):  # three legs from under the shade, each from its own point
+                cv2.line(legs, (int(round(cx + 0.45 * fx * w2)), int(round(y0 + th - 2))), (int(round(cx + fx * w2)), int(round(y1 - t / 2))), 1, t, cv2.LINE_AA)
+            im = put(im, legs, np.float32([28, 40, 62]))
+            if cord:
+                line = np.zeros((R.h, R.w), np.float32)
+                pts = [[cx + 0.12 * w2, y0 + th + 0.1 * (h2 - th)], [cx + 0.3 * w2, y1 - 0.35 * (h2 - th)], [cx + 0.62 * w2, y1 - 0.06 * (h2 - th)]]
+                cv2.polylines(line, [np.int32(np.round(pts))], False, 1, 2, cv2.LINE_AA)
+                im = put(im, line * (legs < 0.5), np.float32([12, 12, 12]))
+            tube = np.zeros((R.h, R.w), np.float32)
+            cv2.rectangle(tube, (int(round(cx - tw / 2)), int(round(y0))), (int(round(cx + tw / 2)), int(round(y0 + th))), 1, -1)
+            im = put(im, M.blur(tube, 0.7), np.float32([238, 248, 254]) - 22 * np.clip((yy - (y0 + 0.6 * th)) / (0.4 * th), 0, 1)[..., None])  # dim at its foot
+            continue
+        cx, cy = x + w / 2, (y + h - h2 / 2) if p['mount'] == 'floor' else y + h / 2
+        m = (np.abs((xx - cx) / (w2 / 2)) ** 5 + np.abs((yy - cy) / (h2 / 2)) ** 5 <= 1).astype(np.float32)
+        sh = M.blur(np.roll(m, (int(0.05 * h2), int(0.04 * w2)), (0, 1)), 0.06 * h2)[..., None]
+        im = im * (1 - 0.22 * sh)
+        if p['kind'] == 'cushions':
+            col = np.float32([214, 226, 236]) + 6 * (((xx // 7 + yy // 7) % 2) - 0.5)[..., None] - 16 * ((xx - cx) / w2)[..., None]
+        else:
+            col = np.float32([196, 214, 228]) + 5 * np.sin(yy / 2.5)[..., None] - 14 * ((xx - cx) / w2)[..., None]
+        im = put(im, M.blur(m, 0.7), col)
+    if tone:
+        l = M.lab(np.clip(im, 0, 255))
+        l[..., 0] = l[..., 0] - 7 + 0.09 * (l[..., 0] - 50)
+        l[..., 2] += 1.5
+        im = cv2.cvtColor(l, cv2.COLOR_Lab2BGR) * 255
+    return np.clip(im + np.random.default_rng(seed).normal(0, 1.2, im.shape), 0, 255).astype(np.uint8)
+
+
+class Fixes(unittest.TestCase):
+    """DYR-R1 after the first paid run (2026-12-23): one tone for the whole result, a paste that follows the change, sizes read in
+    one pass, the guide's leftovers as a hard gate, and what nobody asked for as a remark. On made-up results of c1 whose
+    errors are known; the truth is not given where a visitor's room would have none"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.R = R = L.Room('c1')
+        pl = L.request('c1-nordic-one-seedream')['plan']
+        cls.ps, cls.outs = L.pieces_of(pl), [dict(o, mask=R.mask(o)) for o in pl['outs']]
+        read = lambda im, truth=None: M.measure(R.photo, im, cls.ps, cls.outs, R.r['light'], truth=truth)
+        cls.plain, cls.big = read(drawn())[0], read(drawn(1.25))[0]
+        cls.rec, cls.st = read(drawn(tone=True, hard=True, cord=True), R.truth)
+        cls.final, _ = M.finish(R.photo, cls.st, cls.ps, cls.rec['pieces'], cls.outs)
+
+    def test_one_curve_brings_the_tone_home(self):
+        r = self.rec
+        self.assertGreater(r['room']['dE_median_as_it_came'], 2.5)  # as Seedream's came: 2.8
+        self.assertLess(r['room']['dE_median'], 1.0)
+        self.assertEqual((r['tone']['gate'], r['room']['gate']), ('pass', 'pass'))
+        self.assertGreater(r['tone']['dark_dL'], 5)  # it came darker, most of all in the dark
+        # one curve of colour, nothing of place: a thing gets the room's correction and none of its own
+        self.assertTrue(np.array_equal(self.st['toned'], M.toned_by(self.st['warped'], r['tone']['curve'])))
+        flat = M.toned_by(np.full((40, 60, 3), (150, 160, 170), np.uint8), r['tone']['curve'])
+        self.assertLess(float(flat.reshape(-1, 3).std(0).max()), 0.05)
+        # and what was read under it is still right
+        for p in r['pieces']:
+            self.assertAlmostEqual(p['h_ratio'], 1.0, delta=0.08, msg=p['n'])
+        # a result too far in tone to be this photo fails
+        dark = (drawn().astype(np.float32) * 0.55).astype(np.uint8)
+        self.assertEqual(M.tone_of(self.R.photo, dark, np.ones(dark.shape[:2], bool))[1]['gate'], 'fail')
+
+    def test_sizes_in_one_pass(self):
+        self.assertEqual(self.plain['against'], 'the photo alone')
+        for rec, size in ((self.plain, 1.0), (self.big, 1.25)):
+            for p in rec['pieces']:
+                self.assertTrue(p['found'] and p['sure'], (size, p['n'], p.get('why')))
+                if p['kind'] != 'floor-lamp':  # a tall lamp is held to its height: thin legs and its own light make its width the least sure
+                    self.assertAlmostEqual(p['w_ratio'], size, delta=0.08, msg=(size, p['n']))
+                self.assertAlmostEqual(p['h_ratio'], size, delta=0.08, msg=(size, p['n']))
+                self.assertEqual(p['gate'], 'pass' if size == 1.0 else 'fail', (size, p['n']))
+        # the lamp is read by its light, and its light on the wall is not the lamp
+        lamp = next(p for p in self.plain['pieces'] if p['kind'] == 'floor-lamp')
+        self.assertEqual(lamp['by'], 'its light')
+        self.assertEqual([f for f in self.plain['fails'] if f.startswith('size')], [])
+        self.assertEqual(sorted(f for f in self.big['fails'] if f.startswith('size')), ['size 1', 'size 2a', 'size 2b', 'size 3'])
+
+    def test_a_piece_beside_its_place_is_said(self):
+        ps = [dict(p, box=[p['box'][0] - 0.5 * p['box'][2]] + list(p['box'][1:])) if p.get('lamp') else p for p in self.ps]  # asked for half a width to the left
+        rec, _ = M.measure(self.R.photo, drawn(), ps, self.outs, self.R.r['light'])
+        lamp = next(p for p in rec['pieces'] if p['kind'] == 'floor-lamp')
+        self.assertAlmostEqual(lamp['moved_px'][0], 0.5 * lamp['box'][2], delta=10)
+        self.assertAlmostEqual(lamp['h_ratio'], 1.0, delta=0.08)
+        self.assertTrue(any('to the right of its place' in e for e in rec['eye']))
+
+    def test_what_nobody_asked_for(self):
+        self.assertEqual(self.plain['unasked'], [])
+        what = [u['what'] for u in self.rec['unasked']]
+        self.assertTrue(any('hard' in w for w in what), what)
+        self.assertTrue(any('cord' in w for w in what), what)
+        self.assertEqual(sum('not asked for' in e for e in self.rec['eye']), len(what))  # a remark for the eye
+        self.assertFalse(any('unasked' in f or 'asked' in f for f in self.rec['fails']))  # never a gate
+
+    def test_the_paste_follows_the_change(self):
+        R, st, final = self.R, self.st, self.final
+        self.assertEqual(M.outside_same(R.photo, final, st), 0)  # spec 7.4
+        self.assertEqual(M.straight_seams(R.photo, st['toned'], final), 0)
+        # the check has teeth: the result pasted inside rectangles, as the tool did before, is cut in straight lines
+        box = np.any([M.box_mask(R.photo.shape, (t['box'][0] - 12, t['box'][1] - 12, t['box'][2] + 24, t['box'][3] + 24)) for t in self.ps + self.outs], 0)
+        rect = np.where(box[..., None], np.clip(st['toned'], 0, 255), R.photo).astype(np.uint8)
+        self.assertGreater(M.straight_seams(R.photo, st['toned'], rect), 400)
+        toned = np.clip(np.round(st['toned']), 0, 255).astype(np.uint8)
+        # no piece is cut, not by a step and not at all: inside it the picture is the result's
+        for m in st['masks']:
+            self.assertLess(float(np.abs(final.astype(int) - toned.astype(int)).max(2)[m].mean()), 0.6)
+        # nothing of an old thing is left beside its place: there the picture is the result's too, shadow and all
+        old = M.near(np.any([o['mask'] for o in self.outs], 0), 9)
+        self.assertLess(float(np.percentile(M.change(final, toned)[old], 99)), 2.0)
+        # and the lamp's hard shadow, a real change beside what was planned, came whole
+        hard = next(u for u in self.rec['unasked'] if 'hard' in u['what'])['box']
+        x, y, w, h = hard
+        self.assertLess(float(np.percentile(M.change(final, toned)[y:y + h, x:x + w], 99)), 2.0)
+
+    def test_a_change_that_runs_on_fails(self):
+        rec, st = M.measure(self.R.photo, drawn(warm=True), self.ps, self.outs, self.R.r['light'])
+        self.assertEqual(rec['reach']['gate'], 'fail')
+        self.assertIn('reach', rec['fails'])
+        self.assertGreater(rec['reach']['past_of_picture'], 0.05)
+        self.assertEqual(self.rec['reach']['gate'], 'pass')  # a lamp's own light and shadow are its neighbourhood
+
+    def test_the_guide_left_behind(self):
+        R = self.R
+        clean = drawn()
+        self.assertEqual(M.magenta(R.photo, clean), dict(px=0, marks=[], gate='pass'))
+        x, y, w, h = (int(v) for v in self.ps[1]['box'])
+        for name, colour, draw in (('the outline of a piece, thin and pale', L.IN, lambda g: cv2.rectangle(g, (x, y), (x + w, y + h), 1, 3)),
+                                   ('the stripes over a thing that left', L.OUT, lambda g: [cv2.line(g, (120 + 12 * k, 700), (160 + 12 * k, 760), 1, 4) for k in range(6)])):
+            g = np.zeros(clean.shape[:2], np.float32)
+            draw(g)
+            left = (clean * (1 - 0.6 * g[..., None]) + np.float32(colour) * 0.6 * g[..., None]).astype(np.uint8)  # at 60% over the picture
+            r = M.magenta(R.photo, left)
+            self.assertEqual(r['gate'], 'fail', name)
+            self.assertGreater(r['px'], 300, name)
+            # the photo's own pink or turquoise thing, still where it was, is not a mark of ours
+            own = (R.photo * (1 - 0.6 * g[..., None]) + np.float32(colour) * 0.6 * g[..., None]).astype(np.uint8)
+            self.assertEqual(M.magenta(own, left)['gate'], 'pass', name)
+        rec, _ = M.measure(R.photo, left, self.ps, self.outs, R.r['light'])
+        self.assertIn('magenta', rec['fails'])  # a hard gate of the whole reading
 
 
 class Finding(unittest.TestCase):
