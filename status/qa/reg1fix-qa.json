@@ -1,0 +1,284 @@
+{
+ "id": "reg1fix-qa",
+ "date": "2026-12-23",
+ "by": "qa-agent",
+ "spend_usd": 0,
+ "branch_head_judged": "0e14f48f",
+ "scope": "REG1FIX: the $0 code fixes of render-agent for the REG1 findings (status/qa/reg1-live-frames-qa.json), scratch copies in /tmp/claude-0/s/100825359818/scratchpad/hd/reg1fix (manifest fixes.json, sha256 of all 10 copies verified). Only what changed: 7 items, 10 files. Read-only: nothing fixed, rendered, published or approved.",
+ "method": [
+  "each frame composed from its site/tools/tour/<key>.json with scripts/render/mock45/tourstack.py (published files vs the reg1fix copies put in place by path), crops at x1 and x2, and x3-x5 only to locate a defect already seen at x2",
+  "the D1 bench-pad options composed by swapping the bench-pad wheel set",
+  "colour: Lab of the layers' alpha >= 250 pixels against the card hex (data/products/dining/bench-pad/...130x35x3.json) and the D1 curtains as the in-frame white; clipping counted (RGB >= 254); plate-copy 'cover' pixels counted (layer dE76 < 4 to the plate before the fix)",
+  "tray, throw: composed with and without the bowl and tray rows; the tray layer alone over a checker; bowl and tray bboxes from alpha",
+  "basket: the fixed composite against hero-HW-fix1.png (our still for M0-W) and the plate, x3",
+  "RND2: re-run for dining.modern-country, dining-d2.modern-country, living-room.modern-country (rnd2_check rule, also 'default changed only inside the old and new regions'); living-room-m0w.warm-modern run to completion in parallel (same rule)",
+  "the sheet assets/renders/reg1fix-2026-12-23/sheet.jpg read for orientation only; verdicts from our own composites",
+  "scratch: /tmp/claude-0/s/100825359818/scratchpad/qa-reg1fix (crops.py, rnd2one.py, rnd2par.py, out/)"
+ ],
+ "bottom_line": "2 of 7 items PASS and 5 FAIL. PASS (publish): M0-MC cushions set A, M0-W basket re-cut between the armchair uprights. FAIL (keep the originals): the bench pad (the green is gone and the colours now match the card, but the recolour blew out the sunlit end and lifted the layer's plate-copy pixels into visible boxes, x1-x2; $0 next step), the tray (bowl floats, a double rim; retake ~$0.13), the throw (ghost remnants at both ends; $0, with the tray), the floor lamp (box and band still visible; $0 second try, fallback $0.13), the armchair (block at x 2205-2240 with the straight top at y 998; $0). RND2 is clean in all 4 frames, including M0-W run to completion (2186 combinations, 0 px outside the union).",
+ "items": [
+  {
+   "item": 1,
+   "name": "MC kitchen bench pad, D1 + D2 default (off-white) and the D1 options 3-light-grey, 2-beige",
+   "files": [
+    "assets/renders/dining/modern-country/dmc-2026-12-09/D1/layers/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3.png",
+    "assets/renders/dining/modern-country/dmc-2026-12-09/D2/layers/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3.png",
+    "assets/renders/dining/modern-country/dmc-2026-12-09/fb82/layers/D1/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3-3-light-grey.png",
+    "assets/renders/dining/modern-country/dmc-2026-12-09/fb82/layers/D1/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3-2-beige.png"
+   ],
+   "verdict": "FAIL (keep the originals)",
+   "severity": "medium (x1-x2, a customer sees it)",
+   "checks": {
+    "colour_vs_card": "pass: the green cast is gone. D1 Lab 67.1 / 0.0 / 10.0, mean RGB 172/164/147 (warm off-white in the room light; the D1 curtains, card #EDE7DB, read 64.6 / 3 / 11). D2 the same (67.0 / 0 / 10). Options: light grey 54.3 / 1 / 7 (card #BDBDBB), beige 58.9 / 1 / 16 (card #D9CBB3); both read as their card colour, no longer grey-green or olive",
+    "x1": "FAIL: the sunlit far end of the pad is blown out (D1 canvas ~1450-1700 x 1040-1110; D2 ~0-530 x 1118-1150): the linear L* factor (x1.256) pushed the highlight to clipping, 4,208 px at RGB >= 254 in D1 (89 before) and 3,859 in D2 (392 before), so the weave is gone and the pad's back edge melts into the pale cabinets",
+    "x2_pasted": "FAIL: the layer's plate-copy 'cover' pixels (1,818 in D1, 1,436 in D2, all within the layer's alpha) were recoloured with the pad, so they now stand off the plate as boxes: in D2 a grey rectangle above the pad's back edge with a white bar over it at the cabinet (canvas ~445-505 x 1122-1140), in D1 a notched white patch at the far end's back edge; a light 1-2 px line along the D1 pad's back edge by the table leg (rim L* 40 -> 47), x2 faint",
+    "shadow": "pass: shadow files unchanged, the pad still sits on the bench",
+    "fidelity_shape": "pass: alpha identical to the published layers; shape and size unchanged",
+    "options": "inherit both defects from the corrected default (the clipped patch becomes a flat, textureless tone at x0.81 / x0.879)",
+    "rnd2": "pass: D1 2 combos, 0 px outside the union; D2 no wheels; the default composite changes only inside the old and new layer regions (0 px outside) in both frames"
+   },
+   "fix": "$0 next step (render-agent): recolour only the pad's own pixels (leave the pixels that copy the plate, dE76 < 4 to the plate, as they are), and lift L* with a soft knee (no clipping; keep the before/after highlight ratio) instead of a flat factor; then rebuild the two options from that default with the same FB82 factors; RND2 and eye at x1-x2 on both frames",
+   "estimate_usd": 0,
+   "owner": "render-agent"
+  },
+  {
+   "item": 2,
+   "name": "M0-MC tray: the baked bowl removed",
+   "files": [
+    "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge-fb94c.png"
+   ],
+   "verdict": "FAIL (keep the original)",
+   "severity": "medium (x2)",
+   "checks": {
+    "x1": "the stacked second bowl is gone; at x1 the bowl now reads as hovering over the tray",
+    "x2_pasted": "FAIL: the real bowl's foot ends at y 1243 while the rebuilt tray floor starts at 1241-1242 (the far rim), so the bowl floats over the tray with no contact; the inpainted far side shows a second scallop row (the tray reads with two rims); the old dark blot at the lower-left rim is replaced by a grey-white speckled patch with holes (canvas ~1255-1275 x 1252-1262)",
+    "fidelity": "the tray card is a single scalloped bamboo tray: the double rim is a fidelity miss at x2",
+    "shadow": "no contact shadow of the bowl on the tray (the bowl's contact was the baked bowl)",
+    "rnd2": "pass (frame has no multi-set wheels; default changes only inside the old and new regions)"
+   },
+   "fix": "retake: 1 Gemini 2K edit of the tray with the bowl seated on its floor (our bowl still as the reference), recut tray + bowl; a $0 move of the bowl would change its approved position and still leave the inpainted rim",
+   "estimate_usd": 0.13,
+   "owner": "render-agent"
+  },
+  {
+   "item": 3,
+   "name": "M0-MC waffle throw (sofa-cover): the ghost of the old bowl",
+   "files": [
+    "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/sofa-cover/throw-cj-cotton-waffle-ruffle-khaki-150x200.png"
+   ],
+   "verdict": "FAIL (keep the original)",
+   "severity": "medium (x2, beside the bowl)",
+   "checks": {
+    "x2": "the middle of the ghost is filled with matching waffle (period and tone right); two smooth, textureless remnants stay at the ends of the old footprint (canvas ~1230-1250 and ~1345-1367 x 1190-1225), right at the bowl's rim, seen at x2 in the full stack",
+    "fidelity": "pass: waffle khaki matches the card where filled",
+    "rnd2": "pass"
+   },
+   "fix": "$0 next step: extend the same waffle fill (source dx -140) over the whole old bowl footprint, both ends, feathered into the throw; it can only pass together with item 2 (the bowl contact), so do it in the same round",
+   "estimate_usd": 0,
+   "owner": "render-agent"
+  },
+  {
+   "item": 4,
+   "name": "M0-MC floor lamp layer: the box round the shade and the base band",
+   "files": [
+    "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/floor-lamp/floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated.png"
+   ],
+   "verdict": "FAIL (keep the original)",
+   "severity": "medium (x1 faint, x2)",
+   "checks": {
+    "x1": "the box is still readable: a pale step above the shade's right top corner and a darker step at the lower-left of the shade (canvas ~300-330 x 760-800)",
+    "x2_pasted": "FAIL: the stepped outline round the shade (straight top, stair at both flanks) is as visible as before; the base band: the stripe through the stem at y 1345-1349 is closed in alpha but its interpolated RGB still reads as a lighter horizontal band across the stem and the panelling join",
+    "fidelity": "pass: shade, turned stem and base unchanged and on card; sizes pass (REG1)",
+    "shadow": "pass (unchanged file, REG1 PASS)",
+    "rnd2": "pass"
+   },
+   "fix": "$0 next step (one more try): alpha tight to the shade and stem (feather 2-3 px) and the wall under the old footprint rebuilt in the plate as a smooth gradient continued from the clean wall (the wall here is plain, no grain to match); the base band rebuilt from the rows above and below in the plate, not interpolated in the layer. If that still shows at x2: retake 1 edit ~ $0.13",
+   "estimate_usd": "0 (fallback 0.13)",
+   "owner": "render-agent"
+  },
+  {
+   "item": 5,
+   "name": "M0-MC fixed-furniture sofa-table-armchair: the panelling blocks (partial fix)",
+   "files": [
+    "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/fixed-furniture/fixed-furniture-m0mc-sofa-table-armchair-fb94c.png"
+   ],
+   "verdict": "FAIL (keep the original)",
+   "severity": "medium (x1 faint, x2)",
+   "checks": {
+    "x1": "the tone block left of the armchair back (canvas ~2205-2240 x 975-1060) is still a rectangle; it changed from teal to khaki, so it now reads warmer than the sage boards round it",
+    "x2_pasted": "FAIL: that block's straight top at y ~998 and straight sides are clear; the panelling right of the back was rebuilt (no box), but a hard dark notch remains where the back meets the boards (canvas ~2410 x 1030-1040) and a pale stepped edge at the seat line (~2400-2440 x 1120)",
+    "fidelity": "pass: sofa, table, armchair unchanged",
+    "rnd2": "pass",
+    "for_information": "a 1 px magenta line on the armchair's right edge, x3 only (also before)"
+   },
+   "fix": "$0 next step: run the same boards model (clean-band column profile + clean-column light) over the block at x 2205-2240, through y 998 (that straight top belongs to this layer's alpha: cut it to the armchair and let the plate boards show, or rebuild the boards above it); match the hue to the sage boards beside it; then x2",
+   "estimate_usd": 0,
+   "owner": "render-agent"
+  },
+  {
+   "item": 6,
+   "name": "M0-MC cushions set A: the light rim on the armchair throw",
+   "files": [
+    "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/cushions/set-A.png"
+   ],
+   "verdict": "PASS (publish)",
+   "checks": {
+    "x1": "pass: no rim",
+    "x2": "pass: the continuous light line along the throw's outer edge is gone (mean per-row peak dL* over the interior 47.9 -> 19.0, the remainder is the edge against the lighter wall); the edge reads as the throw's frayed hem",
+    "fidelity": "pass: alpha unchanged, cushions and throw unchanged inside",
+    "rnd2": "pass",
+    "for_information": "a few light beads along the lower edge (canvas ~2180-2190 x 1130-1165), x4-x5 only: below the threshold"
+   },
+   "fix": null,
+   "estimate_usd": 0,
+   "owner": "frontend-dev / coordinator to publish"
+  },
+  {
+   "item": 7,
+   "name": "M0-W basket re-cut between the armchair uprights",
+   "files": [
+    "assets/renders/living-room/warm-modern/fb13-2026-11-25/layers/basket/basket-cj-jute-rope-cylinder.png"
+   ],
+   "verdict": "PASS (publish)",
+   "checks": {
+    "x1": "pass: natural",
+    "x2": "pass: the gap between the uprights now shows what our still (hero-HW-fix1.png) shows there: basket rope down to the seat line; the straight vertical left edge at x ~488 is the cylinder's own side in the hero, with the hero's lit wall beside it, not a cut",
+    "fidelity": "pass: jute rope cylinder with two loop handles, as the card and the hero; alpha only raised (3,061 px), RGB from the hero",
+    "shadow": "pass: shadow file unchanged",
+    "pasted": "pass at x1-x2",
+    "for_information": "a small pale notch at the back upright's foot (canvas ~545 x 1273-1287), also in the published file, x3 only"
+   },
+   "rnd2": "pass: {\"cfg\": \"living-room-m0w.warm-modern.json\", \"slots\": [\"cushions\", \"pendant\", \"vase\", \"accent-sconces\", \"candle-holders\", \"bowl\", \"planter\"], \"combos\": 2186, \"total\": 2186, \"truncated\": false, \"changed_outside_union\": 0, \"first_bad\": null, \"crop_y0_y1_x0_x1\": [0, 1500, 110, 2375], \"seconds_wall\": 3134, \"method\": \"tourstack.Stack.rnd2 rule (every combination of the 7 wheels, 3 sets each, against the all-defaults composite, 0 px may change outside the union of the swapped regions), all 2,186 non-default combinations run to completion in 3 workers, no 4,096 cap reached; reg1fix basket copy in place\", \"default_changed_px\": 3037, \"default_changed_outside_old_new_regions\": 0}",
+   "fix": null,
+   "estimate_usd": 0,
+   "owner": "frontend-dev / coordinator to publish"
+  }
+ ],
+ "rnd2": {
+  "dining.modern-country.json": {
+   "cfg": "dining.modern-country.json",
+   "replaced": [
+    "assets/renders/dining/modern-country/dmc-2026-12-09/D1/layers/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3.png",
+    "assets/renders/dining/modern-country/dmc-2026-12-09/fb82/layers/D1/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3-2-beige.png",
+    "assets/renders/dining/modern-country/dmc-2026-12-09/fb82/layers/D1/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3-3-light-grey.png"
+   ],
+   "wheels": {
+    "bench-pad": 3
+   },
+   "rnd2_with_fixes": {
+    "combos": 2,
+    "truncated": false,
+    "changed_outside_union": 0,
+    "slots": [
+     "bench-pad"
+    ],
+    "first_bad": null
+   },
+   "default_changed_px": 125418,
+   "default_changed_outside_old_new_regions": 0,
+   "seconds": 10
+  },
+  "dining-d2.modern-country.json": {
+   "cfg": "dining-d2.modern-country.json",
+   "replaced": [
+    "assets/renders/dining/modern-country/dmc-2026-12-09/D2/layers/bench-pad/bench-pad-aliexpress-linen-look-flat-cushion-130x35x3.png"
+   ],
+   "wheels": {},
+   "rnd2_with_fixes": {
+    "combos": 0,
+    "changed_outside_union": 0,
+    "slots": []
+   },
+   "default_changed_px": 70590,
+   "default_changed_outside_old_new_regions": 0,
+   "seconds": 13
+  },
+  "living-room.modern-country.json": {
+   "cfg": "living-room.modern-country.json",
+   "replaced": [
+    "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/cushions/set-A.png",
+    "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/fixed-furniture/fixed-furniture-m0mc-sofa-table-armchair-fb94c.png",
+    "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/floor-lamp/floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated.png",
+    "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/sofa-cover/throw-cj-cotton-waffle-ruffle-khaki-150x200.png",
+    "assets/renders/living-room/modern-country/m0mc-2026-12-05/layers/tray/desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge-fb94c.png"
+   ],
+   "wheels": {},
+   "rnd2_with_fixes": {
+    "combos": 0,
+    "changed_outside_union": 0,
+    "slots": []
+   },
+   "default_changed_px": 27268,
+   "default_changed_outside_old_new_regions": 0,
+   "seconds": 15
+  },
+  "living-room-m0w.warm-modern.json": {
+   "cfg": "living-room-m0w.warm-modern.json",
+   "slots": [
+    "cushions",
+    "pendant",
+    "vase",
+    "accent-sconces",
+    "candle-holders",
+    "bowl",
+    "planter"
+   ],
+   "combos": 2186,
+   "total": 2186,
+   "truncated": false,
+   "changed_outside_union": 0,
+   "first_bad": null,
+   "crop_y0_y1_x0_x1": [
+    0,
+    1500,
+    110,
+    2375
+   ],
+   "seconds_wall": 3134,
+   "method": "tourstack.Stack.rnd2 rule (every combination of the 7 wheels, 3 sets each, against the all-defaults composite, 0 px may change outside the union of the swapped regions), all 2,186 non-default combinations run to completion in 3 workers, no 4,096 cap reached; reg1fix basket copy in place",
+   "default_changed_px": 3037,
+   "default_changed_outside_old_new_regions": 0
+  }
+ },
+ "next_steps_ranked": [
+  {
+   "rank": 1,
+   "item": 1,
+   "what": "bench pad recolour v2 (cover pixels kept, soft-knee highlight), options rebuilt",
+   "estimate_usd": 0,
+   "owner": "render-agent"
+  },
+  {
+   "rank": 2,
+   "item": "2 + 3",
+   "what": "tray retake with the bowl seated, and the throw ghost filled to both ends in the same round",
+   "estimate_usd": 0.13,
+   "owner": "render-agent"
+  },
+  {
+   "rank": 3,
+   "item": 5,
+   "what": "armchair block at x 2205-2240 and the y 998 top",
+   "estimate_usd": 0,
+   "owner": "render-agent"
+  },
+  {
+   "rank": 4,
+   "item": 4,
+   "what": "floor lamp: tight alpha + plate wall rebuilt; retake only if that fails",
+   "estimate_usd": "0 (fallback 0.13)",
+   "owner": "render-agent"
+  }
+ ],
+ "paid_total_usd": {
+  "min": 0.13,
+  "max": 0.26,
+  "note": "0.13 for the tray; up to 0.26 if the lamp's second $0 try fails. Rate as in REG1: Gemini 2K edit ~ $0.1026 x 1.28 retakes"
+ },
+ "not_verified": [
+  "the site's FB16 grade and glows (tourstack does not apply them)",
+  "the repo test:all and render-agent's verify script were not run: nothing in the repo changed (the fixes are scratch copies); they run when the passing files are published",
+  "no real phone; no motion",
+  "the bench-pad colour judged in the tourstack composite, not under the site grade; no SKU photos opened (card hex only)"
+ ]
+}
