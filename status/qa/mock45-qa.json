@@ -214,5 +214,61 @@
     "wm MB0 sconces: the left disc's faint double right rim",
     "mediterranean M0 wall-decor: the middle bottle's light rim (rank 7), unless it is done with rank 8",
     "warm-modern D1: the flat dark candle-holder shadow parallelogram and the runner's notched front edge (seen beside rank 1, to be confirmed in the re-scan)"
-  ]
+  ],
+  "mock46": {
+    "id": "mock46-qa-2026-12-23",
+    "date": "2026-12-23",
+    "by": "qa-agent",
+    "spend_usd": 0,
+    "scope": "MOCK46 (commit 7e4c242a), only what changed: the nordic MB0 floor-lamp (d-right) and magazine-holder (d-magazine), layer and shadow. The new copies in $HD_SCRATCH/mock46/<repo path> (sha256 4018d7ce, b9d3a0d1, 1ae8be1b, cdcc7f56, as in move_leg.json) against the published r10 originals (5efc1c65, fc13fd72, b0c3c51a, 6cb75093).",
+    "method": "An independent compose with scripts/render/mock45/tourstack.py (master.nordic.json, the working-tree manifest, override = the 4 copies) in 4 states: default, basket hidden (skip magazine-holder), lamp hidden (skip floor-lamp), and the layers alone. Crops at x1 and x2 (x3 for detail) around x 2250-2730, y 1000-1420. Pixel measurements of the leg runs, the shadow fields and the sun-patch luminance. Fidelity checked against the card (data/products/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.json: solid wood, log colour) and the studio still (assets/renders/wheel-studio/nordic/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361.png). RND2 rerun: rnd2_mock46.py. The producer's sheet (assets/renders/mock46-2026-12-23/sheet.jpg) was read but not relied on. Work files are in $HD_SCRATCH/../qa46/.",
+    "verdict": "FAIL as a set; do not publish. Both layers PASS. Both shadows FAIL (severity: medium). The shadow split moved the basket's own cast shadow into the lamp's shadow, not only the leg's. This is a field of 18,951 px at x 2322-2502, y 1212-1400. It includes the darkened triangle of the sun patch left of the basket, and its right edge is a straight vertical cut at x 2487-2502. The 4 files are one unit: the leg's shadow factor is baked into the new lamp pixels, so the new layers cannot ship with the old shadows.",
+    "files": [
+      {
+        "file": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+        "result": "PASS",
+        "notes": "The lower middle leg (1,236 px, x 2409-2426, y 1258-1336) was moved pixel for pixel, and nothing changed outside the new alpha. The seam at y 1255-1262 is now smoother. Default view: 1,046 px changed, 961 of them by 1 level (rounding). 67 px changed by more than 4 levels, at most 31, all on that seam and inside the old and new regions; this is an improvement, not a regression. Right leg: the centre line runs 2507 -> 2532 over y 1180-1300, about 0.21 px per row, the same slope as the upper leg (y 1075-1150). The leg is straight and tapers smoothly (15 -> 11 px). The foot is at 1305 with a small contact shade, and all of it is under basket alpha 255. With the basket hidden, the tripod stands whole at x1 and x2 (before: the middle leg broke off at the collar and the right leg floated). The 4 legs match the studio still."
+      },
+      {
+        "file": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+        "result": "FAIL",
+        "severity": "medium",
+        "notes": "It carries the basket's cast shadow, not only the leg's. Proof: with the lamp hidden, the published files keep the darkened sun-patch triangle left of the basket (it is the basket's), and the new files lose it. With the basket hidden, the new lamp shadow leaves a ghost shadow of the missing basket. At y 1320, x 2440-2494, the sun patch drops from 233 to about 192-204 (-15%), then jumps back to 233 at a straight vertical edge, x about 2494. This is visible at x1. The field also has a horizontal top edge near y 1205-1230 on the wall (about -10 levels, x2). The customer can see this state: reveal 'a' (fx.ts revealBurst) brings products in one at a time with their shadows, so the lamp is shown without the basket for a moment. The test brief also requires the basket-hidden view to be clean. A 19,153 px field is not the shadow of a 1,236 px leg."
+      },
+      {
+        "file": "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
+        "result": "PASS",
+        "notes": "Alone, the layer shows only the basket: 1 component of 54,159 px. Exactly the leg piece's 1,236 px were removed, at x 2409-2426, y 1258-1336, and 0 kept pixels changed. The felt, the handle and the leather tab are unchanged (fidelity as before). With the leg piece gone, the basket's highlight or mask no longer lights up a piece of the lamp."
+      },
+      {
+        "file": "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
+        "result": "FAIL",
+        "severity": "medium",
+        "notes": "This is the other side of the same split. With the lamp hidden, the basket has lost its cast shadow on the sun patch to its left. At y 1320 the floor is 233-234 out to x 2484, then 226 and 197 next to the body: the near-body part that was kept ends in a straight cut. The basket looks ungrounded on its left side at x1. The customer sees this during the reveal when the basket comes in before the lamp. Of the 46,914 px of the published shadow, 29,504 are left."
+      }
+    ],
+    "checks": {
+      "default_view": "Unchanged except the seam: 0 px outside the old and new regions; the RND2 rerun agrees.",
+      "basket_hidden": "The tripod is whole and the right leg's line, foot and contact shade pass. But the ghost basket shadow in the sun patch ends in a vertical cut at x 2494: FAIL (lamp shadow).",
+      "lighter_wider_lower_middle_leg": "It is lighter, but it is not wider. Below the collar the leg is 11-12 px wide and about RGB (145,116,88). Above it the leg is 13-14 px and about (127,102,77), with a light collar at y 1240-1250. The step shows at x2 in both the default and the basket-hidden view. Every one of these pixels is identical in the published default, which passed QA, so it is not new. The studio still shows smooth, even-toned legs with no collar, so this is noted under 'for information'.",
+      "basket_alone": "Basket only: PASS.",
+      "fidelity": "The layers pass against the card (solid wood, log colour; 4 legs as in the studio still). The shadows fail on correctness, not on the product.",
+      "rnd2": "rnd2_mock46.py, rerun by QA: in master.nordic.json, 215 combos (curtains, throw, bedding, pillowcases, nightstand-vase, trinket-dish), 0 px changed outside the union, and the default changed 0 px outside the old and new regions. All zero: True. It walked every tour config, and only master.nordic.json reads these files."
+    },
+    "fix": {
+      "owner": "render-agent",
+      "what": "In scripts/render/mock46/move_leg.py, move into the lamp's shadow only the leg's own shadow: the strip within a few px of the moved leg piece, plus its contact at y 1336. The large field and the sun-patch triangle stay in the basket's shadow. Check that, with the basket hidden, the sun patch at y 1300-1340, x 2430-2500 is within ±3 levels of the published basket-hidden view, apart from the leg's own strip. Check that, with the lamp hidden, it is within ±3 levels of the published lamp-hidden view. Then rerun RND2 and the sheet (add a lamp-hidden row), and send the 4 files back to QA together."
+    },
+    "publish_list": [],
+    "keep_original": [
+      "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+      "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/floor-lamp/floor-lamp-aliexpress-wabi-sabi-japan-floor-217361-r10.png",
+      "assets/renders/master/nordic/fb128-2026-12-19/layers/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png",
+      "assets/renders/master/nordic/fb128-2026-12-19/shadows/MB0/magazine-holder/magazine-holder-cj-felt-log-basket-r10.png"
+    ],
+    "backlog_low": [
+      "MOCK46-L1 (low): with the basket hidden, the extended right leg stands in the sun patch with only a contact shade and casts no sun streak. Only seen while the basket is out of the frame. Can be added in the same fix if it is cheap.",
+      "MOCK46-L2 (for information): the lower middle leg is about 14% lighter than the upper part and has a collar; the studio still has even-toned legs. This is in the default that already passed and was not changed by MOCK46."
+    ]
+  }
 }
