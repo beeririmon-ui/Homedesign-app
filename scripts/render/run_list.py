@@ -9,7 +9,8 @@ What it reads (read only):
   every published manifest-wheels-*.json of the FB128/FB130 frames (what is in the tour), the QA files in status/qa/,
   the approved plates of site/review/approval3-2026-12-19 and approval3b-2026-12-19, the QA-passed still indexes
   (fb122/fb123 post sets) and assets/renders/wheel-studio/, data/slots, data/selections and the product cards,
-  and the clay of each frame ($HD_SCRATCH/fb101/<style>/<room>/<frame>/clay/clay.json + ids png): the product boxes at
+  and the clay of each frame (the repo copy listed in assets/renders/fb128-rooms-2026-12-19/clay-index.json, else
+  $HD_SCRATCH/fb101/<style>/<room>/<frame>/clay/clay.json + ids png): the product boxes at
   card size, the fixed furniture and the window, from which the true-size share, the crop and the shadow side come.
 
 What it writes: the run list JSON (one file). The prompts are filled from scripts/render/prompts/*.txt (fill.py).
@@ -87,24 +88,27 @@ def measured():
 
 
 # ------------------------------------------------------------------ what exists
-STILL_SETS = ['fb123-post-r2-2026-12-19', 'fb123-post-2026-12-19', 'fb122-post-retakes-2026-12-19',
-              'fb122-post-fade-2026-12-19', 'fb122-post-2026-12-18']
+# The still sets in the order the site lets one stand over another (latest first). REG1 fix (2026-12-23): this list had
+# fb122-post-retakes before fb122-post-fade, so 46 stills from before the edge fix were fed as refs; the order now comes
+# from scripts/assets/tourfiles.py (the registry's copy of the make-stills.ts rule), one source for both.
+sys.path.insert(0, os.path.join(REPO, 'scripts', 'assets'))
+import tourfiles as TF  # noqa: E402
+
+STILL_SETS = [os.path.basename(d) for d in TF.STILL_SETS]
 _OK = None
 
 
 def ok_stills():
-    """still job id -> repo path of its QA-passed still (the same rule as wheel_fb128.still)"""
+    """still job id -> repo path of its QA-passed still: the site's rule (tourfiles.job_stills = make-stills.ts): the first set,
+    in STILL_SETS order, whose row is not `use: old` decides; it stands if ok is not false, use is not none and the webp exists"""
     global _OK
     if _OK is None:
         _OK, bad = {}, {}
-        for s in STILL_SETS:
-            for k, x in load(f'assets/renders/{s}/index.json').get('items', {}).items():
-                if k in _OK or k in bad:
-                    continue
-                if x.get('webp') and x.get('ok') is not False:
-                    _OK[k] = f'assets/renders/{s}/{x["webp"]}'
-                else:
-                    bad[k] = x
+        for k, r in TF.job_stills().items():
+            if r['ok']:
+                _OK[k] = r['webp']
+            elif r['set']:
+                bad[k] = load(f"{r['set']}/index.json")['items'][k]
         _OK['_bad'] = bad
     return {k: v for k, v in _OK.items() if k != '_bad'}
 
@@ -117,12 +121,46 @@ def bad_stills():
 _WS = None
 
 
+_EX = None
+
+
+def studio_excluded():
+    """repo paths of wheel-studio stills that site/tools/studio-exclude.json hides (a `still` line names
+    <room>/<slot>/<variant> of a wheel-studio manifest; a `file` line names the file): never a ref (REG1 fix, 2026-12-23)"""
+    global _EX
+    if _EX is not None:
+        return _EX
+    out = set()
+    lines = TF.excludes()
+    stills = {x['still'] for x in lines if x.get('still')}
+    for x in lines:
+        if x.get('file'):
+            out.add(x['file'])
+    for m in glob.glob(R('assets/renders/wheel-studio/*/manifest.json')):
+        for r in load(m).get('variants') or []:
+            if f"{r.get('room')}/{r.get('slot')}/{r.get('variant')}" in stills:
+                out.update(p for p in (r.get('png'), r.get('webp')) if p)
+    for p in list(out):
+        out.add(re.sub(r'\.webp$', '.png', p))
+        out.add(re.sub(r'\.png$', '.webp', p))
+    _EX = out
+    return out
+
+
 def wheel_studio():
+    """variant -> repo path of its wheel-studio png, without the stills studio-exclude.json hides. An excluded variant whose
+    `-v2` passed (the FB39 backups: the bowl, the swan sconce) maps to the -v2, as the site shows it in its place."""
     global _WS
     if _WS is None:
         _WS = {}
+        ex = studio_excluded()
         for p in glob.glob(R('assets/renders/wheel-studio/**/*.png'), recursive=True):
-            _WS.setdefault(os.path.splitext(os.path.basename(p))[0], os.path.relpath(p, REPO))
+            rel = os.path.relpath(p, REPO)
+            if rel in ex:
+                continue
+            _WS.setdefault(os.path.splitext(os.path.basename(p))[0], rel)
+        for v in [v for v in _WS if v.endswith('-v2')]:
+            _WS.setdefault(v[:-3], _WS[v])
     return _WS
 
 
@@ -178,7 +216,9 @@ def by_style_block(sdef, card_id, cards_):
         return 'gap in data/slots by_style (' + st[:80] + ')'
     rep = str(sdef.get('replaces') or '')
     if card_id and rep.startswith(card_id):
-        d = str(sdef.get('default') or '').split(' ')[0]
+        d = str(sdef.get('default') or '').split(' ')[0].rstrip(',;')
+        if d == card_id:  # FB135: the default is another SKU of the same card (the H0 basket at D26 x H20): the pick stands
+            return None
         if d in cards_:
             return 'use:' + d
         return 'the clay pick is the replaced typology (' + (sdef.get('typology') or '') + '); the new default has no card yet'
@@ -209,12 +249,47 @@ def slot_defs(room, style):
     return out
 
 
-def clay_of(style, room, frame):
-    p = os.path.join(SCR, 'fb101', style, room, frame, 'clay', 'clay.json')
-    if not SCR or not os.path.exists(p):
+CLAY_INDEX = 'assets/renders/fb128-rooms-2026-12-19/clay-index.json'  # REG1: the 54 FB101 clays, saved next to the approved plates
+_CI = None
+
+
+FB135_BOXES = 'assets/renders/fb128-rooms-2026-12-19/fb135-clay-boxes.json'  # FB135 (owner, 2026-12-23): the recomputed boxes (scripts/render/fb135_clay.py)
+FB67_TRIO_BOXES = 'assets/renders/fb128-rooms-2026-12-19/fb67-trio-clay-boxes.json'  # FB67 corn_husk_trio (boho MB0/MB1): three round boxes (scripts/render/fb67_trio_clay.py)
+_FB135 = None
+
+
+def fb135_rows():
+    global _FB135
+    if _FB135 is None:
+        _FB135 = {}
+        for bf in (FB135_BOXES, FB67_TRIO_BOXES):
+            if exists(bf):
+                for r in load(bf)['rows']:
+                    if r.get('visible') and r.get('record'):
+                        _FB135[(r['style'], r['frame'], r['slot'])] = dict(r, _file=bf)
+    return _FB135
+
+
+def clay_of(style, room, frame, raw=False):
+    """the frame's clay: the repo copy of CLAY_INDEX (verified against the approved plate) first, else $HD_SCRATCH/fb101.
+    FB135: the rows of FB135_BOXES replace (or add) the product record of their slot and take it out of not_visible (raw=True: the clay file only)"""
+    global _CI
+    if _CI is None:
+        _CI = {(r['style'], r['frame']): r['dir'] for r in load(CLAY_INDEX)['frames']} if exists(CLAY_INDEX) else {}
+    p = R(_CI[(style, frame)], 'clay.json') if (style, frame) in _CI else os.path.join(SCR, 'fb101', style, room, frame, 'clay', 'clay.json')
+    if (not SCR and (style, frame) not in _CI) or not os.path.exists(p):
         return None
     c = json.load(open(p))
     c['_dir'] = os.path.dirname(p)
+    if raw:
+        return c
+    for (st, fr, sl), r in fb135_rows().items():
+        if (st, fr) != (style, frame):
+            continue
+        rec = dict(r['record'], fb135=r.get('_file') or FB135_BOXES)
+        c['products'] = [q for q in c.get('products') or [] if q['slot'] != sl] + [rec]
+        c['not_visible'] = [q for q in c.get('not_visible') or [] if q != sl]
+        c['no_product'] = [q for q in c.get('no_product') or [] if q['slot'] != sl]
     return c
 
 
@@ -356,13 +431,63 @@ def cards():
     return _CARDS
 
 
+SKU_DIMS = {  # FB135 (data/slots 1.2.1): the card keeps one dimensions_cm; the SKU the slot names has its own size
+    ('basket-cj-jute-cotton-rope-cylinder-30-hall', '{"color": "cotton-white", "size": "d26-h20"}'):
+        dict(cm=dict(width=26, depth=26, height=20), name='Cotton rope storage basket D26 x H20, warm white cotton rope (CJ SKU CJYD195774301AZ)'),
+    ('basket-aliexpress-seagrass-belly-handles-l-32x27-827735', '{"size": "xxl-diameter-30cm"}'):
+        dict(cm=dict(width=38, depth=38, height=35), name='Seagrass belly basket with two handles, XXL: top 30 cm, belly 38 cm, 35 cm tall'),
+}
+
+
+FB135_SIZE_CARDS = ('cushions-cj-washed-cotton-frayed', 'cushions-cj-boucle-teddy', 'cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master')
+
+
 def facts_for(card_id, option, slot):
     c = cards().get(card_id)
     if not c:
         return None
+    sk = SKU_DIMS.get((card_id, json.dumps(option, sort_keys=True) if option else None))
+    if sk:
+        c = dict(c, dimensions_cm=sk['cm'], name=sk['name'])
+    m = re.fullmatch(r'(\d+)x(\d+)', str((option or {}).get('size') or '')) if card_id in FB135_SIZE_CARDS and isinstance(option, dict) else None
+    if m:  # FB135 rows 74-78: the cover size the option names (the long side is the width)
+        a_, b_ = sorted((int(m.group(1)), int(m.group(2))))
+        c = dict(c, dimensions_cm=dict(width=b_, depth=None, height=a_))
     f = P.facts(c, option, slot)
     f['_card'] = c['_path']
     return f
+
+
+H0_BASKET = ('basket-cj-jute-cotton-rope-cylinder-30-hall', '{"color": "cotton-white", "size": "d26-h20"}')
+FB135_STILL = 'R-fb135-studio-still-basket-cj-jute-cotton-rope-cylinder-30-hall-d26-h20'  # FB135 (1): a new still of the D26 x H20 SKU, then the default
+FB135_ENV = {('nordic', 'hall', 'basket'), ('modern-country', 'master', 'basket')}  # FB135: options must fit the new slot envelope (+-5%)
+
+
+def fb135_text(card_id, option, prompt):
+    """FB135 (1): the stills-shape name and the card material of the hall basket name the 30 x 30 jute SKU; the D26 x H20 SKU is white cotton rope"""
+    if not prompt or (card_id, json.dumps(option, sort_keys=True) if option else None) != H0_BASKET:
+        return prompt
+    return (prompt.replace('coiled rope storage basket, 30 x 30 cm', 'coiled rope storage basket').replace('jute rope, cotton string', 'cotton string')
+            .replace('30 cm across and 30 cm tall', '26 cm across and 20 cm tall').replace('about 9 cm high above the rim and 8 cm wide', 'about 6 cm high above the rim and 7 cm wide'))
+
+
+def a2_text(card_id, option, prompt):
+    """DYR-A2 B2: the boho towel is terracotta, measured #B5603F (the card has no hex); B1/B2: sold as a set of 2 (not "1 pc")"""
+    if not prompt or card_id != 'hand-towel-aliexpress-pure-linen-towel-38x55' or (option or {}).get('set') != '2pc':
+        return prompt
+    out = prompt.replace(' (10 colours; 1 pc)', '')
+    if (option or {}).get('color') == 'terracota':
+        out = out.replace('Colour: terracota.', 'Colour: terracotta (#B5603F).').replace('plain double hem, terracota.', 'plain double hem, terracotta (#B5603F).')
+    return out
+
+
+def fits_env(sdef, f, tol=0.05):
+    env = sdef.get('envelope_cm') or {}
+    sz = (f or {}).get('size_cm') or {}
+    for k, v in (('d', max(sz.get('width') or 0, sz.get('depth') or 0)), ('h', sz.get('height'))):
+        if env.get(k) and v and not (env[k][0] * (1 - tol) <= v <= env[k][1] * (1 + tol)):
+            return False
+    return True
 
 
 PRINT_SLOTS = ('framed-art', 'framed-art-2', 'gallery-art', 'wall-art', 'art', 'print', 'poster', 'art-print')
@@ -382,10 +507,10 @@ STYLE_ORDER = ['nordic', 'modern-country', 'japandi', 'boho', 'mediterranean']
 FRAME_ORDER = {'D0': 0, 'H0': 1, 'HDx': 1, 'HT': 2, 'HC': 3, 'C0': 4, 'D1': 0, 'D2': 1, 'MB0': 0, 'MB1': 1, 'K-boy': 0, 'K-girl': 0,
                'W0': 0, 'B2': 0, 'B1': 1}
 HELD = {  # owner/designer holds (status files): never run until answered
-    ('nordic', 'H0', 'basket'): 'held: status/fb128-nordic-wheels.json held H0/d-basket (card 30x30 does not fit under the bench; a slot change in data/slots/hall.json is binding: owner)',
+    # FB135 (owner, 2026-12-23): the H0 basket (D26 x H20 at (0.95, 6.73)), the MC master basket ((1.25, 17.95), MB1 and MB0) and the
+    # MC jug in MB1 are released: data/slots 1.2.1, boxes in FB135_BOXES (scripts/render/fb135_clay.py)
     ('modern-country', 'MB0', 'candle-holders'): 'HOLD: d-candles card size (status/fb130-wheels.json; sourcing-agent measures the dish, the owner confirms the card)',
     ('modern-country', 'MB1', 'candle-holders'): 'HOLD: d-candles card size (as MB0)',
-    ('modern-country', 'MB1', 'basket'): 'the brief place (0.95, 20.10) is outside both frames: master-designer re-places it',
     ('modern-country', 'MB0', 'pendant'): 'out of both frames by the brief', ('modern-country', 'MB1', 'pendant'): 'out of both frames by the brief',
     ('nordic', 'D0', '*'): 'the D0 plate is the porch: exterior slots only (status/fb130-wheels.json rooms.entrance.D0)',
     ('nordic', 'C0', 'ceiling-lights@ceiling-lights-cj-silk-pumpkin-lantern-30'): 'design-rulings-fb132 F3: the silk pumpkin lantern is a second japandi lantern and data/slots/corridor.json replaces it in nordic; hold until the fabric/wood drum is sourced',
@@ -399,6 +524,99 @@ DEFAULT_CARD = {  # (style, room, slot) -> the card of the by_style default (rul
     ('modern-country', 'work', 'desk-vase'): 'desk-vase-cj-white-milk-jug-28',
     ('modern-country', 'bath', 'window-sill-vase'): 'vase-cj-white-milk-jug-28',
 }
+# SRC-LAST design rulings (status/design-rulings-src-last-2026-12-23.json, master-designer, 2026-12-23), applied 2026-12-23 at $0:
+# only the closed defaults and approved options with NO open condition (size, price, stock, a data/slots change), whose clay box is
+# already the ruled card, and whose SKU photos were looked at in scratch (view only, never an input) and match the ruling.
+# Everything else ruled yes waits in SRC_HELD with its reason. data/selections and data/slots are not changed here.
+SRC_RULINGS = 'status/design-rulings-src-last-2026-12-23.json'
+# DYR-A2 SKU rulings (status/design-rulings-dyr-a2-sku-2026-12-23.json, master-designer, 2026-12-23), applied 2026-12-23 at $0 with
+# data/selections (for_manager): a ruling n written 'A2 <section> n<k>' points into this file. Each `check` was looked at on the SKU
+# photos in scratch (view only, never an input); a row whose photo does not match stays in SRC_HELD / blockers.held with the reason.
+A2 = 'status/design-rulings-dyr-a2-sku-2026-12-23.json'
+# FB67 design rulings (status/design-rulings-fb67-2026-12-23.json, master-designer, 2026-12-23, binding), applied 2026-12-23 at $0 with
+# data/selections: the prints outside nordic (each print slot's `fb67_prints` block: an FB67 card whose designs all left the slot, or
+# stay only as no_render, leaves the option pool here, so no render job is made for it), the MC stripe towel o2 (dropped), the MC jar
+# (bath: the colour below; work desk-candle: no-render, the slot stays empty) and the boho corn husk trio box (FB67_TRIO_BOXES).
+FB67 = 'status/design-rulings-fb67-2026-12-23.json'
+
+
+def rpath(n):
+    """the ruling file and row of a SRC-LAST or DYR-A2 ruling number"""
+    if str(n).startswith('FB67 '):
+        return f'{FB67} {str(n)[5:]}'
+    return f'{A2} {str(n)[3:]}' if str(n).startswith('A2 ') else f'{SRC_RULINGS} {n}'
+
+
+SRC_DEFAULT = {  # (style, room, slot) -> (card, option, ruling n): a by_style "gap" closed by the designer
+    ('boho', 'hall', 'wall-hooks'): ('wall-hooks-cj-walnut-block-peg-set-of-4', None, 8),
+    ('boho', 'kitchen', 'cutting-boards'): ('cutting-boards-cj-acacia-paddle-pair-43-35', None, 10),
+    ('boho', 'kitchen', 'tableware-set'): ('tableware-set-cj-swirl-coarse-pottery-set-23', None, 16),
+    ('mediterranean', 'kitchen', 'open-shelf-ceramics'): ('open-shelf-ceramics-cj-patina-clay-pitcher-and-jar', None, 14),
+    ('mediterranean', 'kitchen', 'table-runner'): ('table-runner-aliexpress-french-linen-stonewash-40x140', {'color': 'caramel', 'size': '40x140'}, 15),
+    ('modern-country', 'boy', 'toy-basket'): ('toy-basket-cj-jute-rope-cylinder', {'other': 'large'}, 36),
+    ('modern-country', 'girl', 'toy-basket'): ('toy-basket-cj-jute-rope-cylinder', {'other': 'large'}, 36),
+    # DYR-A2 B1/B2: the hand towels get a SKU of the card (MC: linen, not the missing sage; boho: terracota, the photo's rust linen), sets of 2
+    ('modern-country', 'bath', 'hand-towel'): ('hand-towel-aliexpress-pure-linen-towel-38x55', {'color': 'linen', 'set': '2pc'}, 'A2 B_sku n1'),
+    ('boho', 'bath', 'hand-towel'): ('hand-towel-aliexpress-pure-linen-towel-38x55', {'color': 'terracota', 'set': '2pc'}, 'A2 B_sku n2'),
+}
+SRC_OPTION = {  # (style, room, slot) -> [(card, option, ruling n)]: wheel options, after the ones render-jobs already plans
+    ('japandi', 'boy', 'bookends'): [('bookends-cj-walnut-bear', None, 65)],
+    ('japandi', 'girl', 'bookends'): [('bookends-cj-walnut-bear', None, 65)],
+    # DYR-A2 C (replaces SRC-LAST F and ruling 73 for the wheel place): option 2 and option 3 named with colour and SKU; 74 and 78 are out
+    ('japandi', 'boy', 'cushions'): [('cushions-cj-linen-look-ivory', {'color': 'ivory-white'}, 'A2 C_kids_cushions japandi option_2'),
+                                    ('cushions-cj-linen-look-charcoal', {'color': 'dark-grey', 'style': 'pillow-core-and-pillowcase', 'size': '40x40'}, 'A2 C_kids_cushions japandi option_3')],
+    ('japandi', 'girl', 'cushions'): [('cushions-cj-linen-look-ivory', {'color': 'ivory-white'}, 'A2 C_kids_cushions japandi option_2'),
+                                     ('cushions-cj-linen-look-charcoal', {'color': 'dark-grey', 'style': 'pillow-core-and-pillowcase', 'size': '40x40'}, 'A2 C_kids_cushions japandi option_3')],
+    # FB135 (owner, 2026-12-23): the kids' cushion envelope is square 35-45 and lumbar 30 x 50 (data/slots/kids.json 1.2.1)
+    ('nordic', 'boy', 'cushions'): [('cushions-cj-boucle-teddy', {'color': 'white', 'size': '45x45'}, 'A2 C_kids_cushions nordic boy option_2'),
+                                   ('cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master', {'color': 'dark-grey-1pcs', 'size': '30x50'}, 'A2 C_kids_cushions nordic boy option_3')],
+    ('nordic', 'girl', 'cushions'): [('cushions-cj-boucle-teddy', {'color': 'white', 'size': '45x45'}, 'A2 C_kids_cushions nordic girl option_2'),
+                                    ('cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master', {'color': 'linen-1pcs', 'size': '30x50'}, 'A2 C_kids_cushions nordic girl option_3')],
+    ('nordic', 'boy', 'desk-organizer'): [('desk-organizer-cj-cave-stone-pen-cup-8x11', None, 86)],
+    ('nordic', 'girl', 'desk-organizer'): [('desk-organizer-cj-cave-stone-pen-cup-8x11', None, 86)],
+    ('boho', 'hall', 'wall-hooks'): [('wall-hooks-cj-walnut-brass-hook-rail-4-40', None, 123)],
+}
+SRC_COND = {  # FB135: rows 74-78 were 'no' only for the old envelope; they name no colour (and 74, 76, 77 no size): the colour is the render-agent's pick, the designer confirms it
+    n: ('master-designer confirms the option (' + o + '): ' + SRC_RULINGS + f' row {n} was ruled on the envelope only (FB135 opened it) and names no colour')
+    for n, o in ((74, 'white, 45 x 45'), (75, 'the card colour, ivory 45'), (76, 'white, 45 x 45'), (77, 'linen, 30 x 50'), (78, 'bean green, 45'))}
+SRC_EXCLUDE = {  # ruling 10: out of the boho cutting-boards wheel (olive wood is M4, mediterranean; 987626 is not for sale)
+    ('boho', 'kitchen', 'cutting-boards'): ('cutting-boards-cj-olive-wood-irregular-paddle', 'cutting-boards-aliexpress-acacia-wood-cutting-board-987626'),
+}
+SRC_HELD = [  # (n, style, rooms, slot, card, role, why): ruled yes, an open condition (or a mismatch seen on the SKU photos)
+    (1, 'japandi', ['bath'], 'bath-mat', 'bath-mat-cj-solid-wood-slatted-61x45', 'default', 'price: margin 1.4% at 419 ILS (re-price or a cheaper hinoki mat)'),
+    (6, 'japandi', ['boy', 'girl'], 'floor-cushion', 'floor-cushion-cj-woven-straw-futon-50x20', 'option', 'size: measure (the photos show 40x15 and 50x17, the card 50x20)'),
+    (12, 'mediterranean', ['kitchen'], 'cutting-boards', 'cutting-boards-cj-olive-wood-irregular-paddle', 'default', 'size: 36x18, width -10% (borderline, clay check), and a tall board 42-48 still missing beside it'),
+    (13, 'mediterranean', ['kitchen'], 'floor-vase', 'pool-cj-terracotta-amphora-floor-51', 'default', 'price: margin 0.2% at 959 ILS (owner decision, or a cheaper amphora)'),
+    (17, 'japandi', ['master'], 'floor-lamp', 'floor-lamp-aliexpress-wabi-sabi-japan-floor-217361', 'default', 'size: the card has no dimensions (shade diameter, height, tripod spread up to 30, wood tone); price 1,089 ILS at 40%'),
+    (19, 'modern-country', ['master'], 'floor-lamp', 'floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated', 'default', 'price: 16.6% at 849 ILS, under the 25% line; the reddish wood #7A4326 to be graded to the card, not warmed'),
+    ('A2 B_sku n5', 'boho', ['master'], 'framed-art', 'framed-art-aliexpress-boho-palm-arch-pair-658063', 'option 3', 'a print (PR1 sheets; sold unframed). SKU 12000052186469683 (tt1775-2pcs, 50 x 70): beige #EFE7DC and #D3BFA4, as the card says (SRC-LAST 22 corrected); never warmed to clay'),
+    (24, 'japandi', ['work'], 'bookends', 'bookends-cj-black-walnut-l-bookend-pair', 'default', 'the designer prefers row 25 before the first render (not both in one wheel), and row 25 waits on stock and price'),
+    (25, 'japandi', ['work'], 'bookends', 'bookends-cj-beech-arch-pair', 'replacement default', 'stock of SKU E (CJJT101671605EV) and the 169 ILS price against the market'),
+    ('FB67 jar_8x8', 'modern-country', ['work'], 'desk-candle', 'candle-cj-embossed-floral-cream-jar-8', 'NO RENDER (was the interim default)', 'FB67 jar_8x8 size.work desk-candle = no-render (2026-12-23): the binding work.json envelope is d 14-19, h 6-10 and the jar is 8 x 8 (the 8 x 13 CJYD275943802BY fails too); drawn larger it is not the SKU, drawn true it is smaller than the slot. The W0-MC desk-candle stays EMPTY until C5 (a turned wood candlestick) is sourced; the jar sells from it only as "also fits"'),
+    (27, 'boho', ['work'], 'desk-tray', 'desk-tray-cj-acacia-organic-tray-30x20', 'default (interim)', 'size: a clay check beside the pen cup (width +7%)'),
+    (28, 'mediterranean', ['work'], 'desk-tray', 'nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644', 'default (interim)', 'size: rim height unknown (needs 2-4 cm)'),
+    (29, 'nordic', ['work'], 'desk-tray', 'desk-tray-cj-travertine-organic-tray-24', 'default', 'size: 24x17x1.8, depth -6% and height -10% (borderline). The card also sells three marble SKUs: only beige-hole (CJYD238979001AZ) is the travertine'),
+    (42, 'boho', ['work'], 'bookends', 'bookends-cj-beech-arch-pair', 'default', 'stock of SKU A (CJJT101671601AZ) and the 169 ILS price'),
+    ('A2 B_sku n3', 'mediterranean', ['work'], 'candle-holder', 'candle-holder-aliexpress-retro-black-iron-taper-holder-943321', 'default (temporary)', 'no clay box: the W0 clay has the slot as no_product; the pick (size M, SKU 12000059804185933) is in data/selections now, then clay_fb101.py and this list. A2 check passed on the SKU size chart: M is H 26 with a 10 cm base (ruled 8-11); the turned stem is drawn as in the photo'),
+    (44, 'japandi', ['work'], 'pendant', 'pendant-cj-silk-pumpkin-lantern-30', 'default', 'size: lantern height unknown (needs up to 19.8)'),
+    (46, 'nordic', ['work'], 'planter', 'planter-cj-seagrass-belly', 'default (interim)', 'no clay box: the W0 clay has the slot as no_product; the pick goes into data/selections first, then clay_fb101.py and this list'),
+    (50, 'nordic', ['bath'], 'bin', 'bin-cj-bent-walnut-round-swing-lid', 'default', 'size: diameter 26 against 24 (+8%, borderline, clay check)'),
+    (51, 'nordic', ['work'], 'waste-basket', 'bin-cj-bent-walnut-round-swing-lid', 'default', 'price: cost 19.92 USD, shipping and price for SKU CJJT102413504DW'),
+    (53, 'modern-country', ['master', 'work'], 'planter', 'planter-cj-mgo-terracotta-rim-pot-38x40', 'default', 'price (25% at 469 ILS, 40% only at 619); the #A37567 tone is on the pink side on the SKU photo too'),
+    (57, 'mediterranean', ['work'], 'framed-art-2', 'framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890', 'default', 'a print (PR1 sheets; sold unframed)'),
+    ('B', 'japandi', ['hall'], 'framed-art', 'framed-art-aliexpress-blank-canvas-scroll-walnut-rods-30x100-878035', 'default', 'the seller confirms a blank order or prints our file; size 80 against 90 (-11%), a proposed exception for the clay check'),
+    (61, 'boho', ['bath'], 'toothbrush-cup', 'toothbrush-cup-cj-bamboo-waisted-cup', 'option', 'stock. SKU: only the plain waist cup (CJJT156894002BY); the hollow one has cut-outs'),
+    (62, 'boho', ['boy', 'girl'], 'bookends', 'bookends-cj-beech-arch-pair', 'option', 'stock of A'),
+    (63, 'boho', ['boy', 'girl'], 'bookends', 'bookends-cj-beech-arch-pair', 'option', 'stock of C'),
+    (68, 'modern-country', ['boy', 'girl'], 'bookends', 'bookends-cj-beech-arch-pair', 'option', 'stock of A'),
+    (71, 'nordic', ['work'], 'bookends', 'bookends-cj-beech-arch-pair', 'option', 'beech saturation up to 55; stock of G'),
+    (80, 'boho', ['boy', 'girl'], 'desk-organizer', 'desk-organizer-aliexpress-rattan-pen-cup-8x10-763231', 'option', 'stock and shipping today'),
+    (81, 'boho', ['boy', 'girl'], 'desk-organizer', 'desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819', 'option', 'size: 8x10 or 9.5 (+5.6%)'),
+    (83, 'modern-country', ['boy', 'girl'], 'desk-organizer', 'desk-organizer-aliexpress-rattan-pen-cup-8x10-763231', 'option', 'stock'),
+    (89, 'nordic', ['master'], 'bedside-sconces', 'bedside-sconces-cj-linen-wave-flush', 'option', 'size: projection up to 22; price'),
+    ('A2 B_sku n6', 'boho', ['master'], 'framed-art', 'wall-decor-cj-braided-corn-husk-round-40', 'default (trio 40 + 30 + 20)', 'A2 check: on the SKU photos the 40, 30 and 20 are one braid in one pale straw tone (match); open: price, stock and the shipping of the trio (the card has shipping for the 40 only, 8.31 USD; cost 1.34 + 1.21 + 0.78 USD). The MB0/MB1 clay box is done 2026-12-23 ($0): three round boxes, group 66 x 64, from status/design-rulings-fb67-2026-12-23.json corn_husk_trio in ' + FB67_TRIO_BOXES + ' (scripts/render/fb67_trio_clay.py)'),
+    (94, 'boho', ['work'], 'pendant', 'pendant-aliexpress-rustic-woven-pendant-light-200914-kids', 'option', 'size: height up to 18; re-price'),
+]
 JUG_CARDS = ('nightstand-vase-cj-white-milk-jug-28', 'desk-vase-cj-white-milk-jug-28', 'vase-cj-white-milk-jug-28')  # one product, three slot cards
 JUG_RECUT = 'assets/renders/fb132-recut-2026-12-23/R-modern-country-master-studio-still-nightstand-vase-2-recut.webp'  # QA FAIL (fb132-prep-qa FB132-QA-4)
 JUG_REG = 'R-fb132-seedream-nightstand-vase-cj-white-milk-jug-28'  # a synthetic registry row; its run-list job is RL-still-<JUG_REG[2:]>
@@ -415,8 +633,8 @@ JUG_SHAPE = dict(
           'the handle sticks out beyond the 15 cm body'),
     **{'not': 'a straight tapered tankard or mug that is widest at the foot, and not a squat round-bellied pitcher with a short neck'})
 JUG_TEXTURE = 'glossy glaze with soft, smooth studio reflections, the reflections soft and broad, not mirror-sharp'
-JUG_OPEN_Q = ('master-designer (open): ruling 7 says "satin, one soft highlight", but every SKU photo shows a glossy glaze; this still is written glossy '
-              '(QA fb132-prep-qa colour_finish), and the edit prompts that say satin wait for the answer')
+JUG_OPEN_Q = None  # closed: status/design-rulings-src-last-2026-12-23.json G.milk_jug_finish = glossy (the FB132 "satin" is void)
+JUG_FINISH_RULING = 'status/design-rulings-src-last-2026-12-23.json G.milk_jug_finish (glossy; FB132 ruling 7 satin void)'
 STILL_OVERRIDE = {  # card -> (still path, gate) instead of the registry / wheel-studio still
     # ruling 1 / F1: never the wheel-studio tub (assets/renders/wheel-studio/nordic/magazine-holder-cj-felt-log-basket.png)
     'magazine-holder-cj-felt-log-basket': ('assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-magazine-holder-1.webp', None),
@@ -443,9 +661,60 @@ def magazine_fix(prompt, place=None):
     return out
 
 
+# design-rulings-src-last-2026-12-23 G.milk_jug_finish: GLOSSY; the FB132 ruling 7 "satin" is void (the SKU photos show a glossy glaze)
+JUG_FINISH = 'Glossy milky warm-white glaze, with one soft, broad reflection, not mirror-sharp.'
 JUG_PLACE = ('It stands on the scalloped tray at the back of the nightstand top, behind the petal dish, which stays in front of it; '
              'if its foot does not sit fully on the tray, it stands on the wood directly behind the tray, never on the rim. '
-             'Its handle points to the left, away from the bed. Milky warm white, satin, with one soft highlight. Empty: no stems, no flowers.')
+             'Its handle points to the left, away from the bed. ' + JUG_FINISH + ' Empty: no stems, no flowers.')
+TOWEL_A2 = 'hand-towel-aliexpress-pure-linen-towel-38x55'
+TOWEL_LINEN_STILL = 'assets/renders/wheel-studio/warm-modern/bath/hand-towel/hand-towel-aliexpress-pure-linen-towel-38x55-linen.png'
+JAR_PAINT = ('The raised relief of leaves and flowers is painted: small muted coral-clay buds #BF705E (not pink, not red) and small green leaves #9AA58C '
+             'on a satin cream body #F1EBDF; it is not a plain cream relief.')  # FB67 jar_8x8 colour.prompt (2026-12-23; was #C99A8E, A2 B8)
+JAR_CARD = 'candle-cj-embossed-floral-cream-jar-8'
+FB67_ROOM = {'living-room': 'living-room', 'dining-room': 'kitchen', 'hall': 'hall', 'corridor': 'hall', 'master': 'master', 'work': 'work',
+             'boy': 'boy', 'girl': 'girl'}
+_FB67S = None
+
+
+def fb67_blocks():
+    """(style, run-list room, slot) -> the slot's `fb67_prints` block of data/selections (FB67, 2026-12-23)"""
+    global _FB67S
+    if _FB67S is None:
+        _FB67S = {}
+        for f in sorted(glob.glob(R('data', 'selections', '*.json'))):
+            stem, style = os.path.basename(f)[:-5].rsplit('.', 1)[0], os.path.basename(f)[:-5].rsplit('.', 1)[-1]
+            d = load(f)
+            parts = [(stem, d.get('slots') or {})] if 'rooms' not in d else [(r, v.get('slots') or {}) for r, v in d['rooms'].items()]
+            for rm, slots in parts:
+                for sid, sl in slots.items():
+                    if isinstance(sl, dict) and sl.get('fb67_prints') and FB67_ROOM.get(rm):
+                        _FB67S[(style, FB67_ROOM[rm], sid)] = dict(sl['fb67_prints'], _src=os.path.relpath(f, REPO))
+    return _FB67S
+
+
+def fb67_out(style, room, slot, card_id):
+    """why an FB67 print card makes no render job in this slot (None: it stays, or the rulings do not name it here)"""
+    b = fb67_blocks().get((style, room, slot))
+    if not b or '-fb67-' not in str(card_id):
+        return None
+    mine = [o for o in b.get('options') or [] if card_id in o.get('cards', [])]
+    if any(o.get('status') == 'keep' for o in mine):
+        return None
+    left = [o for o in b.get('left') or [] if card_id in o.get('cards', [])]
+    if not mine and not left:
+        return None
+    nr = [o for o in mine if o.get('status') == 'no_render']
+    return dict(style=style, room=room, slot=slot, card=card_id, selection=b['_src'], ruling=b.get('ruling'),
+                why=('no_render: ' + '; '.join(f"{o['set']}: {o['no_render']}" for o in nr) if nr else
+                     'left the slot: ' + '; '.join(f"{o['set']}: {o['reason']}" for o in left)))
+
+
+def jar_text(card_id, prompt):
+    """FB67 jar_8x8: the card's 'pink buds' read as pink; the ruled buds are a muted coral-clay #BF705E (every jar prompt, the still too)"""
+    if card_id != JAR_CARD or not prompt:
+        return prompt
+    p = prompt.replace('hand-touched pink buds', 'hand-touched muted coral-clay buds')
+    return p if JAR_PAINT in p else p.rstrip() + ' ' + JAR_PAINT
 MAG_SHAPE = ('Its shape is the tall felt log carrier of image 2: 45 cm long with the long side along the wall, 32 cm deep, 40 cm high at the two handle ends, '
              'with a concave rim that dips low in the middle and rises at the two ends; one straight round light-wood handle on tan leather tabs at each end. '
              'The front face is plain felt, with no outer pocket. It is not a low oval tub with a level rim. '
@@ -465,6 +734,7 @@ class Builder:
         self.jobs = []
         self.still_jobs = {}
         self.blk = dict(product=Counter(), product_jobs=Counter(), brief=[], plate=[], owner=[], designer=[], still_card=Counter(), held=[], prints=Counter(), nodims=Counter(), placeholder=Counter())
+        self.fb67_out = []  # FB67 (2026-12-23): print cards kept out of a slot's pool by its data/selections fb67_prints block
         self.done = []
         self.frames = []
         self.rid2reg = {}
@@ -498,6 +768,21 @@ class Builder:
             return ('need', JUG_REG)
         if card_id in STILL_OVERRIDE:  # FB132 ruling 1
             return ('ok', STILL_OVERRIDE[card_id][0])
+        if card_id == TOWEL_A2 and (option or {}).get('color') == 'linen' and exists(TOWEL_LINEN_STILL):
+            return ('ok', TOWEL_LINEN_STILL)  # DYR-A2 B1 "still": the published linen still of the same card and colour
+        if card_id == 'cushions-cj-boucle-teddy' and (option or {}).get('color') == 'white':
+            # DYR-A2 C warnings: the published boucle still is Milk Tea 30 x 50, never the white SKU: one white still serves 45 and 50
+            sid = self.new_still(card_id, option, slot)
+            return ('ok', self.ok[sid]) if sid in self.ok else ('need', sid)
+        if (card_id, json.dumps(option, sort_keys=True) if option else None) == H0_BASKET:  # FB135 (1): the D26 x H20 SKU gets its own still
+            if FB135_STILL not in self.J:
+                self.J[FB135_STILL] = dict(id=FB135_STILL, stage='still', slot='basket', variant=card_id, product=dict(card_id=card_id, option=option),
+                                           status='new (FB135 (1): the 30 x 30 still R-nordic-hall-studio-still-basket-1 is another SKU)')
+            return ('ok', self.ok[FB135_STILL]) if FB135_STILL in self.ok else ('need', FB135_STILL)
+        if path and path in studio_excluded():  # REG1: a path render-jobs.json names that studio-exclude.json hides is no ref
+            path = None
+            if still_id and self.J.get(still_id, {}).get('variant') == card_id:
+                still_id = None  # its still job is the hidden still itself: look the card up again
         if not path and not still_id and card_id:
             v = card_id if not option else None
             if v and v in self.ws:
@@ -537,7 +822,7 @@ class Builder:
         tried = self.L.get(still_id, {}).get('attempts', 0)
         twice = jug or tried >= 2 or (still_id in self.bad and 'retake' in str(self.bad[still_id].get('set', '')))
         provider = 'seedream' if twice else 'gemini'
-        prompt = P.still(f)
+        prompt = jar_text(pr.get('card_id'), a2_text(pr.get('card_id'), pr.get('option'), fb135_text(pr.get('card_id'), pr.get('option'), P.still(f))))
         rid = 'RL-still-' + still_id[2:]
         self.rid2reg[rid] = still_id
         jj = dict(id=rid, tier=tier, kind='still', provider=provider,
@@ -557,7 +842,7 @@ class Builder:
                       why_provider=('ruling 7 if_wrong: the two Gemini takes are used up (take 2 a tankard, take 3 fb101-ap3 squat); '
                                     'a new still on Seedream, text only (' + JUG_QA + ')'),
                       replaces=[JUG_RECUT + ' (QA FAIL)'], ruling=RULINGS + ' 7_mc_nightstand_vase_default (if_wrong)', qa=JUG_QA,
-                      cards=list(JUG_CARDS), open_question=JUG_OPEN_Q,
+                      cards=list(JUG_CARDS), finish_ruling=JUG_FINISH_RULING,
                       gates=jj['gates'] + ['silhouette vs the SKU photos (view only): pear body, neck about 0.68 of the belly, belly about two-thirds down, tall loop handle above the rim, glossy',
                                            'body H/W 1.87 +-8% (28 x 15 cm body); overall width with the handle about 22 cm'])
         self.still_jobs[still_id] = jj
@@ -637,6 +922,11 @@ class Builder:
             if is_print(slot, f):
                 self.blk['prints'][(style, room, slot)] += 1
                 continue
+            f67 = fb67_out(style, room, slot, p['card_id'])
+            if f67:  # FB67: a default print card whose designs left the slot (or stay only as no_render)
+                self.fb67_out.append(dict(f67, role='default'))
+                self.blk['product'][(style, room, slot, 'default (FB67: ' + f67['why'][:60] + ')')] += 1
+                continue
             held = HELD.get((style, frame, slot))
             if held:
                 self.blk['held'].append(dict(style=style, frame=frame, slot=slot, why=held, card=DEFAULT_CARD.get((style, room, slot)),
@@ -648,7 +938,11 @@ class Builder:
                 fr['done'] += 1
                 self.done.append(dict(style=style, frame=frame, slot=slot, product=pub_slot(pub, slot)[0], option_n=1, by='published manifest-wheels'))
                 continue
-            bsb = by_style_block(sdef, p['card_id'], cards())
+            src_d = SRC_DEFAULT.get((style, room, slot))
+            bsb = None if src_d and src_d[0] == p['card_id'] and src_d[0] in cards() else by_style_block(sdef, p['card_id'], cards())
+            if src_d and bsb is None:
+                p = dict(p, card_id=src_d[0], option=src_d[1], ruling=rpath(src_d[2]))
+                f = facts_for(p['card_id'], p['option'], slot)
             if bsb and not bsb.startswith('use:') and DEFAULT_CARD.get((style, room, slot)) in cards():
                 bsb = 'use:' + DEFAULT_CARD[(style, room, slot)]  # FB132 ruling 7: the card exists, the by_style text names it in prose
             if bsb and bsb.startswith('use:'):
@@ -683,7 +977,7 @@ class Builder:
                 sw = None
             fact = dict(placement_words=place_words(p, clay, crop, sdef, f), share_h=sh, share_w=sw, shadow_side=shadow_words(side),
                         light_words=light_words(side), fixed_words=fw)
-            prompt = P.default_on_plate(f, fact, 2 if refs else None, len(refs))
+            prompt = fb135_text(p['card_id'], p.get('option'), P.default_on_plate(f, fact, 2 if refs else None, len(refs)))
             jid = f'RL-{style}-{room}-{frame}-d-{slot}'
             inputs = [dict(role='image1 crop of the approved plate' if not prev else 'image1 crop of the composite of the defaults below (the chain)',
                            path=plate, crop_px=crop, canvas=list(CANVAS), upscale='LANCZOS to 2720x1530 (FB128)')]
@@ -708,6 +1002,8 @@ class Builder:
             if not f['size_cm']:
                 j['gates'].append('NO SIZE GATE: the card has no dimensions (sourcing-agent)')
             self.ruled(j)
+            if p.get('ruling'):
+                j['ruling'] = p['ruling']
             self.jobs.append(j)
             prev = jid
             fr['jobs'] += 1
@@ -738,7 +1034,20 @@ class Builder:
                         self.done.append(dict(style=style, frame=frame, slot=slot, product=cid, option_n=n, by='published manifest-wheels'))
                         fr['done'] += 1
                     continue
+                if cid in SRC_EXCLUDE.get((style, room, slot), ()):
+                    continue  # SRC-LAST ruling 10
+                f67 = fb67_out(style, room, slot, cid)
+                if f67:  # FB67: the card's designs left this slot's list, or stay only as no_render
+                    if f67 not in self.fb67_out:
+                        self.fb67_out.append(f67)
+                    continue
                 pool.append((cid, wj, okey_))
+            for cid, opt, n_r in SRC_OPTION.get((style, room, slot), []):  # SRC-LAST: approved options with no open condition
+                okey_ = (cid, json.dumps(opt, sort_keys=True))
+                if cid in have or okey_ == (p['card_id'], json.dumps(p.get('option'), sort_keys=True)) or any(okey_ == x[2] for x in pool):
+                    continue
+                pool.append((cid, dict(id=f'src-last-{n_r}-{cid}', products=[dict(card_id=cid, option=opt)], depends_on=[], inputs=[], ruling=rpath(n_r),
+                                       **({'conditional': SRC_COND[n_r], 'fb135': 'docs/studio-rules.md FB135 (4)'} if n_r in SRC_COND else {})), okey_))
             for k, (cid, wj, _) in enumerate(pool[:max(0, 3 - n_have)]):
                 planned[(slot, n_have + 1 + k)] = (p, df, wj)
             short = max(0, 3 - n_have - len(pool))
@@ -755,6 +1064,10 @@ class Builder:
                 of = facts_for(op['card_id'], op.get('option'), slot)
                 if not of:
                     self.blk['product'][(style, room, slot, f'option {n} (card file missing)')] += 1
+                    continue
+                if (style, room, slot) in FB135_ENV and not fits_env(dict(sdefs.get(slot) or {}), of):
+                    self.blk['product'][(style, room, slot, f'option {n}: {op["card_id"]} {of["size_cm"]} is outside the FB135 envelope {(sdefs.get(slot) or {}).get("envelope_cm")}')] += 1
+                    self.blk['product_jobs'][(style, room, slot)] += 1
                     continue
                 stid = next((d for d in wj['depends_on'] if '-studio-still-' in d), None)
                 sp = next((i.get('path') for i in wj.get('inputs') or [] if 'studio still' in i.get('role', '') and i.get('path')), None)
@@ -801,6 +1114,11 @@ class Builder:
                                        'Gemini nano-banana-2 2K crop edit of the default composite (the FB128/FB130 v-* steps that passed)'),
                          _order=okey)
                 self.ruled(j)
+                if wj.get('ruling'):
+                    j['ruling'] = wj['ruling']
+                for k_ in ('conditional', 'fb135'):
+                    if wj.get(k_):
+                        j[k_] = wj[k_]
                 self.jobs.append(j)
                 fr['jobs'] += 1
 
@@ -810,11 +1128,25 @@ class Builder:
             j['gates'].insert(0, JUG_GATE)
             j['conditional'] = 'the new Seedream jug still ' + JUG_JOB + ' passes QA, silhouette checked against the SKU photos (ruling 7 if_wrong)'
             j['ruling'] = RULINGS + ' 7_mc_nightstand_vase_default'
-            j['open_question'] = JUG_OPEN_Q
+            j['finish_ruling'] = JUG_FINISH_RULING
             if JUG_JOB not in j['depends_on']:
                 j['depends_on'].append(JUG_JOB)
-        if j.get('card_id') == 'nightstand-vase-cj-white-milk-jug-28' and j.get('kind') == 'default' and j.get('prompt'):
-            j['prompt'] = j['prompt'].replace('milk jug vase, 28 15 cm', 'milk jug vase, 28 x 15 cm').rstrip() + ' ' + JUG_PLACE
+        if j.get('card_id') in JUG_CARDS and j.get('prompt') and j.get('kind') != 'still':
+            # glossy (design-rulings-src-last G): the card's "silky" glaze reads as satin; every prompt of the jug says glossy
+            j['prompt'] = j['prompt'].replace('milk jug vase, 28 15 cm', 'milk jug vase, 28 x 15 cm').replace('silky milky-white glaze', 'glossy milky-white glaze')
+            if j['card_id'] == 'nightstand-vase-cj-white-milk-jug-28' and j.get('kind') == 'default':
+                j['prompt'] = j['prompt'].rstrip() + ' ' + JUG_PLACE
+            elif 'Glossy milky warm-white glaze' not in j['prompt']:
+                j['prompt'] = j['prompt'].rstrip() + ' ' + JUG_FINISH
+            j['finish_ruling'] = JUG_FINISH_RULING
+        if j.get('card_id') == TOWEL_A2 and (j.get('option') or {}).get('set') == '2pc' and j.get('prompt'):
+            # DYR-A2 B1/B2 page: sold as a set of 2, one towel hangs in the frame
+            j['prompt'] = (j['prompt'].replace('add ONLY a set of exactly two pieces (count them: 2, no more, no fewer): ', 'add ONLY one towel, hanging (one of the set of two that is sold): ')
+                           .replace('Exactly 2 pieces, as sold: count them. ', 'Exactly one towel in the frame. '))
+            j['prompt'] = a2_text(j['card_id'], j['option'], j['prompt'])
+        if j.get('card_id') == JAR_CARD and j.get('prompt'):
+            j['prompt'] = jar_text(JAR_CARD, j['prompt'])  # DYR-A2 B8: the colour is painted; FB67 jar_8x8: buds #BF705E
+            j['ruling'] = A2 + ' B_sku n8; ' + FB67 + ' jar_8x8.colour'
         if j.get('card_id') == 'magazine-holder-cj-felt-log-basket' and j.get('prompt'):
             j['prompt'] = magazine_fix(j['prompt'])
             j['ruling'] = RULINGS + ' 1_nordic_W0_magazine_holder / F1'
@@ -962,6 +1294,205 @@ class Builder:
                             ruling=RULINGS + ' 4_nordic_H0_key_tray', status=KT_DONE, qa='status/qa/fb132-prep-qa.json items.1_nordic_H0_key_tray_wheel: PASS',
                             tool='scripts/render/fb132/publish_h0_key_tray.py', repocheck='scripts/render/fb128_r4/repocheck4.py H0: 12 combinations, 0 px outside the union; every file identical to its QA copy',
                             why_provider='code only', _order=(0, 0, 0, 0, len(out))))
+        # REG1 live-frames QA (status/qa/reg1-live-frames-qa.json defects_ranked 1, 3, 4; binding): the paid retakes, run-list jobs only.
+        # Image 1 of each edit is the frame composed in code without the slot's row (a $0 prep job, tourstack); image 2 is OUR still
+        # (never a SKU photo). The SKU's true shape is written in words from the QA's view-only reading of the SKU photos.
+        QR = 'status/qa/reg1-live-frames-qa.json'
+        G_R1 = G_OPT + ['the cut and shadow in code against the prep composite (room-wheel 5), the old row replaced only after QA', 'eye x1-x2 and the close-up (QA once, EFF1.2)']
+
+        def prep(jid, cfg, slot, crop, why):
+            """the $0 prep of image 1: the frame's stack composed without the slot's row (tourstack.Stack(cfg).compose(skip_slot=slot)), cropped"""
+            out.append(dict(id=jid, tier='a', kind='fix-code', provider='code', model='code ($0)', style=cfg.split('.')[1], room=cfg.split('.')[0], frame=None,
+                            slot=slot, option_n=1, card=None, card_id=None, option=None, template=None, prompt=None,
+                            inputs=[dict(role='the tour config (read only)', path='site/tools/tour/' + cfg)],
+                            output=f'$HD_SCRATCH/reg1fix/prep/{jid}.png', output_size=f'crop {crop} of the 2720x1530 compose, LANCZOS to 2720x1530 (FB128)',
+                            depends_on=[], gates=['the crop holds no pixel of the old row of ' + slot + ' (skip_slot)', 'the rest of the stack as the tour shows it (the published rows)'],
+                            what=f"scripts/render/mock45/tourstack.py: Stack('{cfg}').compose(skip_slot='{slot}', with_lights=False)[crop]", why=why, qa=QR,
+                            why_provider='code only', _order=(0, 0, 0, 0, len(out))))
+            return jid
+
+        def r1_edit(jid, cfg, frame, slot, card_id, option, still, f_over, place, share_h, side, extra, why, crop, cond=None, still_job=None):
+            f = dict(facts_for(card_id, option, slot), **(f_over or {}))
+            sh_ = (f_over or {}).get('shape')
+            if sh_:  # the true shape in words (default_on_plate has no shape slot)
+                extra = (f"Its shape: {sh_['shape'].rstrip('. ')}; {sh_['size'].rstrip('. ')}. It is not {sh_['not'].rstrip('. ')}. " + extra).strip()
+            pr = P.default_on_plate(f, dict(placement_words=place, share_h=share_h, share_w='', shadow_side=shadow_words(side),
+                                            light_words=light_words(side), fixed_words=''), 2, 1) + ' ' + extra
+            pid = prep(jid.replace('RL-fix-', 'RL-prep-'), cfg, slot, crop, 'image 1 of ' + jid)
+            ref = dict(role='image2 our studio still', produced_by=still_job) if still_job else dict(role='image2 our studio still', path=still)
+            fix(jid, cfg.split('.')[1], cfg.split('.')[0], frame, slot, 'fix-default', card_id, option, [still_job or still], pr, why, G_R1, conditional=cond,
+                inputs=[dict(role='image1 crop of the frame composed without the ' + slot + ' row (the prep job)', produced_by=pid, crop_px=crop, canvas=list(CANVAS)), ref])
+            out[-1].update(depends_on=[pid] + ([still_job] if still_job else []), crop_px=crop, qa=QR, replaces_row=f'{cfg} rows[{slot}] (after QA)')
+            return out[-1]
+
+        # 1. the open-weave drum pendant (M0-B on sale, M0-MED contained): no still of the true SKU passed (R-*-pendant-3 ok false twice):
+        # a new Seedream text-only still first (wheel-pipeline 3: a still that failed twice changes method)
+        PEN = 'pendant-aliexpress-dense-woven-rattan-dome-pendant'
+        PEN_OPT = {'color': 'warm-light', 'size': '40x29'}
+        PEN_SHAPE = dict(
+            shape=('An open-weave rattan drum pendant shade with rounded shoulders: a flat round crown that rounds over at the shoulders into straight, '
+                   'almost vertical sides down to an open hem, woven in an open diagonal lattice with small gaps the warm light shows through, '
+                   'with two or three horizontal woven bands around the sides'),
+            size='40 cm across and 29 cm tall, wider than it is tall, on a short plain cord', lit=True,
+            **{'not': 'a solid dense dome, a half sphere, a bell or a flared low dome; the weave is open, not closed'})
+        PEN_TEX = 'an open diagonal lattice weave with small even gaps, two or three horizontal woven bands'
+        pf = dict(facts_for(PEN, PEN_OPT, 'pendant'), shape=PEN_SHAPE, name='Open-weave rattan drum pendant with shoulders, 40 x 29 cm', texture=PEN_TEX)
+        sjid = 'RL-still-reg1-boho-living-pendant-open-weave-drum'
+        out.append(dict(id=sjid, tier='a', kind='still', provider='seedream', model='dola-seedream-5-0-pro-260628', style='boho', room='living', frame='studio',
+                        slot='pendant', option_n=1, card=pf['_card'], card_id=PEN, option=PEN_OPT, template='scripts/render/prompts/still.txt', prompt=P.still(pf),
+                        inputs=[], output=f'$HD_SCRATCH/reg1fix/stills/{sjid}.png', output_size='2048x2048 (1:1, 2K; published at the wheel-studio size)', depends_on=[],
+                        gates=['studio-stills: check2 (backdrop, halo_by_side, the shadow side lower right), pixcheck x1 + x3 no copy, dE00 vs #B98A55 <= 3.5, ratio W/H 1.38 +-8%, eye x1-x2',
+                               'silhouette vs the SKU photos (view only, never an input): open diagonal weave, rounded shoulders, straight sides, horizontal bands (QA reg1 M0-B finding 1)'],
+                        why=QR + ' defects_ranked 1: no still of the true SKU passes (R-boho-kitchen-studio-still-dining-pendant-3 / R-boho-master-studio-still-pendant-3 ok false after the retake)',
+                        why_provider='Seedream t2i 2K, text only (the Gemini still failed twice: wheel-pipeline 3); never a SKU photo as an input', tried_before=2,
+                        method='studio-stills (.claude/skills/studio-stills): text only', _order=(0, 0, 0, 0, len(out))))
+        for cfg, fr_, crop, sh, cond in (
+                ('living-room.boho.json', 'M0-B', crop_for([1403, 0, 1653, 325]), 'about 38%', None),
+                ('living-room.mediterranean.json', 'M0-MED', crop_for([1385, 0, 1628, 447]), 'about 50%',
+                 'M0-MED keeps the FB54 sale block until this layer passes QA (sale "blocked", open_card false)')):
+            st_ = cfg.split('.')[1]
+            r1_edit(f'RL-fix-{st_}-living-{fr_}-d-pendant', cfg, fr_, 'pendant', PEN, PEN_OPT, None, dict(shape=PEN_SHAPE, name=pf['name'], texture=PEN_TEX),
+                    'It hangs from the ceiling where the pendant hangs in image 1, on the same short cord; replace that shade.', sh, 'left',
+                    'Replace the solid dome shade of image 1 with the open-weave drum of image 2; it is switched on, warm light inside the shade.',
+                    QR + f' frames[{st_}/living/{fr_}] pendant: a solid dense dome where the SKU is an open diagonal-weave drum with shoulders' + (' (on sale: defects_ranked 1)' if fr_ == 'M0-B' else ' (contained, FB54)'),
+                    crop, cond=cond, still_job=sjid)
+        # 2. M0-B chambersticks: bronze, swan-neck handle (our passing still R-modern-country-master-studio-still-candle-holders-2)
+        CH = 'candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze'
+        r1_edit('RL-fix-boho-living-M0-B-d-candle-holders', 'living-room.boho.json', 'M0-B', 'candle-holders', CH, {'color': 'bronze'},
+                self.ok.get('R-modern-country-master-studio-still-candle-holders-2'), None,
+                'They stand where the two chambersticks stand in image 1; replace those two.', 'about 30%', 'left',
+                'Two chambersticks, as sold, in antique bronze (warm brown-gold metal, not black iron): each a ridged round dish 13 cm across with a short '
+                'candle cup and a swan-neck scroll handle that curls up from the rim to about 0.65 of the dish width; a plain cream taper in each.',
+                QR + ' defects_ranked 3: rendered dark matte iron with a plain dish and a loop handle',
+                crop_for([1430, 1023, 1616, 1254]))
+        # 3. the straight-cone bowl on a foot ring, Large White (M0-N, country kitchen D1): conditional on the designer (the $0 alternative:
+        # switch the card's option to Large Natural if that matches the render)
+        BW = 'bowl-cj-speckled-ivory-wide-bowl-21'
+        BW_STILL = 'assets/renders/wheel-studio/warm-modern/living-room/bowl/bowl-cj-speckled-ivory-wide-bowl-21-v2.png'
+        BW_SHAPE = dict(shape=('A wide shallow stoneware bowl shaped as a straight open cone (a "rain hat"): straight walls flaring out from a small foot ring '
+                               'to a thin rim, no curve in the wall; cream glaze with a tan-brown spiral brush swirl inside'),
+                        size='21.3 cm across and 5.2 cm tall, about four times as wide as tall',
+                        **{'not': 'a rounded bowl with curved walls, and not a deep bowl'})
+        BCOND = ('master-designer: the retake runs only if the card stays on Large White; the $0 alternative is to switch the card to the speckled Large '
+                 'Natural SKU if that matches the render (' + QR + ' defects_ranked 4)')
+        # DYR-A2 B9 (2026-12-23): the card goes to Large Natural (CJCJ241334802BY) in both frames, so BCOND is answered; the check on the
+        # SKU photos (view only, scratch) shows Natural is the same straight "pointed noodle bowl" cone as White (D 21.3 x H 5.2, small foot,
+        # raw clay rim), and both frames show a rounded bowl: the shape does not match, so the $0 paths do not close it and both retakes are
+        # needed. They wait in blockers.held: a studio still of Natural first (paid, not approved) and the two retakes (paid, not approved).
+        self.a2_held = []
+        for cfg, fr_, rm_ in (('living-room.nordic.json', 'M0-N', 'living'), ('dining.modern-country.json', 'D1', 'kitchen')):
+            st_ = cfg.split('.')[1]
+            self.a2_held.append(dict(style=st_, frame=fr_, slot='bowl', card=BW, option={'other': 'large-natural-color'}, sku='CJCJ241334802BY',
+                                     role='fix-default (retake)', ruling=A2 + ' B_sku n9',
+                                     why=('DYR-A2 B9, check FAILED on the SKU photos: Large Natural is the same straight open cone on a small foot as Large White '
+                                          '(D 21.3 x H 5.2, a raw clay rim, matte speckled ivory), and the ' + fr_ + ' layer is a rounded bowl with near-vertical walls: '
+                                          'the swap fixes the glaze, not the shape. Needs a studio still of Large Natural (paid, not approved) and then one Gemini 2K retake '
+                                          'of RL-fix-' + st_ + '-' + rm_ + '-' + fr_ + '-d-bowl (paid, not approved); "not yet on sale" until QA'),
+                                     was=f'RL-fix-{st_}-{rm_}-{fr_}-d-bowl and RL-prep-{st_}-{rm_}-{fr_}-d-bowl (a-conditional, {QR} defects_ranked 4)'))
+        # REG1FIX (status/qa/reg1fix-qa.json, binding; 2026-12-23): the paid follow-ups. The tray retake runs (the $0 bowl removal failed:
+        # the bowl floats and the rim doubles; a $0 move would change the approved position). Every other item had its one $0 second try
+        # ($HD_SCRATCH/reg1fix2, fix_reg1b.py); one that FAILS QA there gets its paid job here, with no third $0 try (coordinator 2026-12-23).
+        QF = 'status/qa/reg1fix-qa.json'
+        MCC = 'living-room.modern-country.json'
+        TRAY = 'desk-tray-aliexpress-bamboo-round-tray-with-scalloped-edge'
+        tray_crop = crop_for([1224, 1187, 1377, 1272])
+        pid = 'RL-prep-modern-country-living-M0-MC-d-tray-bowl'
+        out.append(dict(id=pid, tier='a', kind='fix-code', provider='code', model='code ($0)', style='modern-country', room='living-room', frame=None,
+                        slot='tray', option_n=1, card=None, card_id=None, option=None, template=None, prompt=None,
+                        inputs=[dict(role='the tour config (read only)', path='site/tools/tour/' + MCC)],
+                        output=f'$HD_SCRATCH/reg1fix/prep/{pid}.png', output_size=f'crop {tray_crop} of the 2720x1530 compose, LANCZOS to 2720x1530 (FB128)',
+                        depends_on=[], gates=['the crop holds no pixel of the old tray and bowl rows', 'the rest of the stack as the tour shows it (the published rows, the -r1f set A)'],
+                        what=f"scripts/render/mock45/tourstack.py: Stack('{MCC}'), rows of the tray and bowl slots left out, compose(with_lights=False)[crop]",
+                        why='image 1 of RL-fix-modern-country-living-M0-MC-d-tray-bowl', qa=QF, why_provider='code only', _order=(0, 0, 0, 0, len(out))))
+        BWS = 'assets/renders/wheel-studio/warm-modern/living-room/bowl/bowl-cj-speckled-ivory-wide-bowl-21-v2.png'
+        ft = facts_for(TRAY, None, 'tray')
+        prt = P.default_on_plate(ft, dict(placement_words='It lies on the coffee table where the round tray lies in image 1, at the same size.',
+                                          share_h='about 6%', share_w='', shadow_side=shadow_words('left'), light_words=light_words('left'), fixed_words=''), 2, 1)
+        prt += (' On the tray, the bowl of image 2 sits on the tray floor, inside the scalloped rim: its foot ring rests on the tray floor with a soft '
+                'contact shadow, the far rim of the tray shows once behind the bowl (one rim, not two). One bowl only, empty. Keep the bowl at the '
+                'size and place it has in the room now; nothing else changes.')
+        fix('RL-fix-modern-country-living-M0-MC-d-tray-bowl', 'modern-country', 'living-room', 'M0-MC', 'tray', 'fix-default', TRAY, None, [BWS], prt,
+            QF + ' items[2] (tray): FAIL, the bowl floats over the tray (foot at y 1243, tray floor from 1241-1242) and the far rim doubles; '
+            'retake: one Gemini 2K edit of the tray with the bowl seated on its floor, our bowl still as the reference; recut tray + bowl in code',
+            G_R1 + ['the bowl foot touches the tray floor (contact shadow), one far rim', 'the bowl at its approved size and position (bbox within 3 px)'],
+            inputs=[dict(role='image1 crop of the frame composed without the tray and bowl rows (the prep job)', produced_by=pid, crop_px=tray_crop, canvas=list(CANVAS)),
+                    dict(role='image2 our studio still (the bowl)', path=BWS)])
+        out[-1].update(depends_on=[pid], crop_px=tray_crop, qa=QF, replaces_row=f'{MCC} rows[tray] and rows[bowl] (after QA)', estimate_usd=0.13,
+                       note=('the waffle throw ghost (QA items[3]) passed its $0 second try (' + QF + ' round2 B2) and is published as '
+                             'throw-cj-cotton-waffle-ruffle-khaki-150x200-r2f.png; this retake\'s QA re-looks at the exposed throw (round2 B2 '
+                             'for_information: a faint seam and light specks ~1345-1365 x 1195-1215, a dark 1-2 px bar at the fill foot ~1292-1310 x 1222)'))
+        # the paid jobs after the $0 second tries (reg1fix2): QA round 2 (QF round2, 2026-12-23) FAILED B1, B3 and B4, so each runs (no third
+        # $0 try); B2 (the waffle throw) PASSED and was published (-r2f), so its fallback job is dropped
+        R2 = '$HD_SCRATCH/reg1fix2 (scripts/render/mock45/fix_reg1b.py, sheet assets/renders/reg1fix-2026-12-23/sheet-r2.jpg)'
+        QF2 = QF + ' round2'
+        LAMP = 'floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated'
+        LAMPS = 'assets/renders/wheel-studio/modern-country/master/floor-lamp/floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated.png'
+        j_ = r1_edit('RL-fix-modern-country-living-M0-MC-d-floor-lamp', MCC, 'M0-MC', 'floor-lamp', LAMP, None,
+                     LAMPS if exists(LAMPS) else self.ok.get(self.still_by_card(LAMP, None) or ''), None,
+                     'It stands on the floor where the floor lamp stands in image 1, at the same size; replace that lamp.', 'about 52%', 'left',
+                     'It is switched on: warm light inside the pleated shade. The wall round the shade is the plain wall of image 1, no lighter box. '
+                     'The lamp is whole: under the shade the slim metal socket and neck sit on the top of the turned wooden stem, the stem runs '
+                     'unbroken and smooth-edged from the neck to the base, and the round base disc ends in a smooth curved edge all round, no straight cut. '
+                     'The lower rim of the shade is one clean pleated edge with nothing sticking out of it.',
+                     QF + ' items[4] (floor lamp): the box round the shade and the base band; ' + QF2 + ' B3 FAIL after the $0 second try ' + R2 +
+                     ': the neck a white lump with a chipped stem top where the socket was (~385-415 x 760-790), a pale tab on the shade\'s lower-left '
+                     'rim (~362-373 x 757-761), ragged lower stem edges with dark specks, a straight dark cut on the base disc\'s right (~525-545 x 1365-1400)',
+                     crop_for([300, 600, 550, 1410]))
+        j_.update(estimate_usd=0.13)
+        j_['gates'] = j_['gates'] + ['x2 at the neck: the metal socket and neck intact on the stem top, no white lump, no chipped step (~385-415 x 760-790)',
+                                     'the shade\'s lower rim clean, no pale tab (~362-373 x 757-761)',
+                                     'the stem edges smooth from neck to base, no dark specks or off-colour px; the base disc round with no straight cut (~525-545 x 1365-1400)',
+                                     'the refitted shadow (rmse 4.09, QA round2 pass) refitted again to the new cut only if the silhouette moved']
+        BP_ = 'bench-pad-aliexpress-linen-look-flat-cushion-130x35x3'
+        bp_ids = {}
+        for cfg, fr_, box in (('dining.modern-country.json', 'D1', [1100, 1000, 1760, 1200]), ('dining-d2.modern-country.json', 'D2', [0, 1080, 640, 1300])):
+            bc = crop_for(box)
+            bpp = ('Edit image 1 only on the flat bench pad lying on the bench. Make the pad a warm off-white linen-look fabric (#EEE9DF), as in the '
+                   'light of this room: the same shape, size, folds, seams and weave, the woven texture runs right across the sunlit end (not a flat '
+                   'cream wash) and it is not blown out, no green or grey cast, no darker patches, bands or boxes on the pad. Everything else (the bench, the table legs, the cabinets, the floor, the rug) stays exactly as it is, pixel for '
+                   'pixel. Photorealistic, the same light and grain as image 1.')
+            fix(f'RL-fix-modern-country-kitchen-{fr_}-d-bench-pad', 'modern-country', 'kitchen', fr_, 'bench-pad', 'fix-default', BP_, {'color': '1-off-white'}, [], bpp,
+                QF + f' items[1] (bench pad {fr_}); ' + QF2 + ' B1 FAIL after the $0 second try ' + R2 + ': the sunlit end a flat cream wash with no weave, '
+                'and the plate-copy px stand off the brightened pad as boxes (' + ('D1: a ragged darker band on the back edge at the far end ~1480-1700 x 1040-1060'
+                if fr_ == 'D1' else 'D2: a grey-green rectangle on the pad top at the cabinet ~450-510 x 1120-1135') + '). No studio still of this SKU exists: a '
+                'colour edit of our own frame, image 1 only, no supplier photo' + ('; the D1 options 3-light-grey and 2-beige are rebuilt from it in code ($0, the jobs below)' if fr_ == 'D1' else ''),
+                G_R1 + ['Lab of the pad vs #EEE9DF under the frame light (the D1 curtains white balance)', 'no clipping (RGB >= 254) beyond the published count',
+                        'the weave kept across the sunlit end: own-pixel flat px (7x7 std < 1.5 inside alpha >= 250) not above the published file (QA round2 method)',
+                        'no plate-copy boxes or bands: the whole pad is from the one edit, none of the old pad px kept (x2)'],
+                inputs=[dict(role='image1 crop of the published default composite of ' + cfg + ' (tourstack compose)', path='site/tools/tour/' + cfg, crop_px=bc, canvas=list(CANVAS))])
+            out[-1].update(crop_px=bc, qa=QF, estimate_usd=0.13, replaces_row=f'{cfg} rows[bench-pad] (after QA)')
+            bp_ids[fr_] = out[-1]['id']
+        # the D1 wheel options of the bench pad, rebuilt in code from the new D1 default ($0): same alpha, the card colour by Lab shift
+        for n_, opt_, hx_ in ((2, '2-beige', 'beige'), (3, '3-light-grey', 'light grey')):
+            out.append(dict(id=f'RL-code-modern-country-kitchen-D1-o{n_}-bench-pad', tier='a', kind='fix-code', provider='code', model='code ($0)',
+                            style='modern-country', room='kitchen', frame='D1', slot='bench-pad', option_n=n_, card=(cards().get(BP_) or {}).get('_path'),
+                            card_id=BP_, option={'color': opt_}, template=None, prompt=None,
+                            inputs=[dict(role='the new D1 default layer (after QA)', produced_by=bp_ids['D1'])],
+                            output=f'$HD_SCRATCH/reg1fix/options/bench-pad-{opt_}.png', output_size='canvas 2720x1530 layer (RGBA, straight alpha)',
+                            depends_on=[bp_ids['D1']],
+                            gates=[f'Lab of the pad vs the card {hx_} hex under the D1 light (QA round2: grey 54 / 1 / 7, beige 59 / 1 / 16)',
+                                   'the weave of the new default kept across the sunlit end (flat px not above the default)',
+                                   'no blotches: no dark grey-green patches on the pad top or front (beige round2: ~1120-1180 x 1095-1145, ~1030 x 1185, ~800-830 x 1245-1260)',
+                                   'alpha identical to the new default; RND2 0 in the D1 combinations', 'eye x1-x2'],
+                            what='recolour of the new D1 default in code (the method of the published options), not a call',
+                            why=QF2 + f' B1 FAIL (option {opt_} with the default)', qa=QF, why_provider='code only',
+                            replaces_row=f'dining.modern-country.json wheels[bench-pad] {opt_} (after QA)', _order=(0, 0, 0, 0, len(out))))
+        ff_crop = crop_for([2140, 880, 2520, 1180])
+        ffp = ('Edit image 1 only where the wall panelling shows round the armchair back. The wall is sage-green V-groove boards: even vertical '
+               'boards of one sage hue with thin grooves, the light falling evenly down them. Remove the lighter and darker rectangles on the boards '
+               'left and right of the armchair back (on the right too: the stepped blurred teal blocks with straight horizontal edges), the straight '
+               'pale line just above the back, the small pale vertical tab at the top of the arm, and the dark notch between the back and the throw '
+               'on the right; continue the boards there on both sides. The armchair, its throw, the cushions and the curtain stay exactly as they are, pixel for '
+               'pixel; nothing is added. Photorealistic, the same light and grain as image 1.')
+        fix('RL-fix-modern-country-living-M0-MC-d-fixed-furniture', 'modern-country', 'living-room', 'M0-MC', 'fixed-furniture', 'fix-default', None, None, [], ffp,
+            QF + ' items[5] (armchair panelling); ' + QF2 + ' B4 FAIL after the $0 second try ' + R2 + ': the left of the back passes, the right '
+            'still shows stepped blurred teal blocks (~2410-2480 x 970-1100), and a small vertical tab at the arm top where the old back strip was '
+            '(~2228-2234 x 998-1010: fixed-furniture alpha 153-201 in a column of 255). Keep the published set-A-r1f (the B4 set-A copy is not published)',
+            G_R1 + ['only the panelling px change (the armchair, throw and curtain within dE76 2)',
+                    'both sides of the back: even boards left (x 2190-) and right (~2410-2480 x 970-1100), no blocks or straight edges at x1-x2',
+                    'the arm-top tab gone (~2228-2234 x 998-1010): fixed-furniture alpha there a solid 255 or 0 column, no 153-201 holes; set-A-r1f shows no semi-alpha column at x 2233-2234 over it'],
+            inputs=[dict(role='image1 crop of the published default composite of ' + MCC + ' (tourstack compose)', path='site/tools/tour/' + MCC, crop_px=ff_crop, canvas=list(CANVAS))])
+        out[-1].update(crop_px=ff_crop, qa=QF, estimate_usd=0.13, replaces_row=f'{MCC} rows[fixed-furniture] wall px only (after QA)')
         # MOCK45 round 2 follow-ups (status/qa/mock45-r2-qa.json next + retakes): three $0 code jobs and one conditional retake
         Q45 = 'status/qa/mock45-r2-qa.json'
         D1W = 'assets/renders/dining/warm-modern/stage1-2026-11-20'
@@ -1140,6 +1671,49 @@ def export(argv):
     return 0
 
 
+def sourcing_priority():
+    """REG1 (2026-12-23): the sourcing priority from the image registry (`registry.py gaps --what product`, the same walk over
+    data/registry/styles/*.json): a slot counts once in each frame that shows it, not in every frame of its room. The registry
+    must be built first (registry.py build). The leads of data/leads/src-last-*.json are not read: they wait on the designer."""
+    import registry as G  # scripts/assets (on the path with tourfiles)
+    S = G.styles_on_disk()
+    slot = defaultdict(lambda: dict(default_frames=set(), option_instances=0, options=set(), name_he=None))
+    for style, room, fid, f, sl, s, x in G.walk_options(S):
+        if not x.get('miss') or 'product' not in x['miss'] or s['state'] in ('exempt', 'hidden', 'off'):
+            continue
+        r = slot[(style, room, sl)]
+        r['name_he'] = r['name_he'] or s.get('name_he')
+        r['options'].add(x['n'])
+        if x['n'] == 1:
+            r['default_frames'].add(fid)
+        else:
+            r['option_instances'] += 1
+    rows = []
+    for (style, room, sl), r in slot.items():
+        d = len(r['default_frames'])
+        # every missing option in each frame that shows it is one edit call; one new still per missing option (the card's)
+        unlock = d + r['option_instances'] + len(r['options'])
+        rows.append(dict(style=style, room=room, slot=sl, name_he=r['name_he'], default_missing=bool(d), frames_default=sorted(r['default_frames']),
+                         default_instances=d, option_instances=r['option_instances'], options_missing=sorted(r['options']), jobs_unlocked=unlock))
+    unseen = []
+    for style, o in S.items():
+        for room, rr in o['rooms'].items():
+            for sl in rr.get('no_product_no_frame') or []:
+                unseen.append(dict(style=style, room=room, slot=sl))
+    rows.sort(key=lambda x: (not x['default_missing'], -x['jobs_unlocked'], x['style'], x['room'], x['slot']))
+    dflt = [x for x in rows if x['default_missing']]
+    top = [dict(style=x['style'], room=x['room'], slot=x['slot'], default_missing=x['default_missing'], frames=x['frames_default'], jobs_unlocked=x['jobs_unlocked'],
+                note='defaults first; then by the edit calls in the frames that show the slot (each missing option once per frame) plus one new still per missing option')
+           for x in rows[:30]]
+    return dict(
+        source='python3 scripts/assets/registry.py gaps --what product (data/registry/styles/*.json; build first). Not read: data/leads/src-last-2026-12-23.json (waits on the designer)',
+        counts=dict(default_slots_in_frames=len(dflt), default_instances=sum(x['default_instances'] for x in dflt), default_slots_no_frame=len(unseen),
+                    default_slots=len(dflt) + len(unseen), option_instances=sum(x['option_instances'] for x in rows), slots=len(rows)),
+        per_style=dict(Counter(x['style'] for x in dflt) + Counter(x['style'] for x in unseen)),
+        per_room=dict(Counter(f"{x['style']}/{x['room']}" for x in dflt) + Counter(f"{x['style']}/{x['room']}" for x in unseen)),
+        default_slots_no_frame=unseen, top30=top, full_list='registry.py gaps --what product (not copied here: one source)')
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv and argv[0] == 'export':
@@ -1170,41 +1744,38 @@ def main(argv=None):
         stills_per[(st, rm, sl)] += 3 if what.startswith('default') else 1
     for k in list(unlock):
         unlock[k] += min(3, stills_per[k])
-    top30 = [dict(style=k[0], room=k[1], slot=k[2], jobs_unlocked=v, note='edit calls in every frame the slot is in (default + 2 options) plus its new stills; an upper bound where a frame shows the slot only in part') for k, v in unlock.most_common(30)]
+    sp = sourcing_priority()
     blockers = dict(
         missing_product=dict(
             how='a default slot with no pick (clay no_product: the default call, two option calls and their stills wait), or an option 2/3 with no candidate card (registry blocked: product)',
             per_room_slot=[dict(style=k[0], room=k[1], slot=k[2], what=k[3], frames=v) for k, v in sorted(B.blk['product'].items())],
+            per_room_slot_note='the run list\'s own count: a slot is counted in every frame of its room, also where no frame shows it (269 frame instances on 2026-12-23). '
+                               'It is the input of registry.py build (miss_default), not the sourcing priority: that is `sourcing_priority` (REG1)',
             per_room=dict(Counter(f'{k[0]}/{k[1]}' for k in B.blk['product'])),
-            top30_unlock=top30),
+            top30_unlock=sp['top30']),
+        sourcing_priority=sp,
         missing_brief=B.blk['brief'],
         missing_empty_plate=B.blk['plate'],
         missing_still_source=[dict(style=k[0], slot=k[1], card=k[2]) if isinstance(k, tuple) else dict(still=k) for k in B.blk['still_card']],
         no_card_dimensions=[dict(style=k[0], room=k[1], slot=k[2], card=k[3]) for k in B.blk['nodims']],
         prints_pr1=[dict(style=k[0], room=k[1], slot=k[2]) for k in B.blk['prints']],
         placeholders_fb43=[dict(style=k[0], room=k[1], slot=k[2]) for k in B.blk['placeholder']],
-        held=B.blk['held'] + [
-            dict(style='nordic', frame='H0', slot='basket', why='design-rulings-fb132 8 (owner): the D26 x H20 size of the same card, slot moved to (0.95, 6.73) with envelope d 26-34, h 20-30 in data/slots/hall.json; after the yes: a new still, then one default edit. Not changed here (binding document)', owner=True),
-            dict(style='modern-country', frame='MB1', slot='basket', why='design-rulings-fb132 6 (owner): place (1.25, 17.95), frames [MB1, MB0] in data/slots/master.json; after the yes: default in MB1, then MB0. Not changed here (binding document)', owner=True),
-            dict(style='modern-country', frame='MB0', slot='basket', why='as MB1 (ruling 6, owner)', owner=True),
-            dict(style='modern-country', frame='MB1', slot='nightstand-vase', card='nightstand-vase-cj-white-milk-jug-28',
-                 why='design-rulings-fb132 7 asks for MB1 too, but data/slots/master.json lists the slot in frames [MB0] only and the MB1 clay marks it not visible (shell-builtin over 96% of the box; the approved plate shows the spot clear): adding MB1 to the frames is a binding change (owner, in the slot question). After the yes it also waits on the new Seedream jug still', owner=True,
-                 depends_on=[JUG_JOB])],
+        held=B.blk['held'] + getattr(B, 'a2_held', []) + [
+            dict(style=st, frame=fr_['frame'], slot=sl, card=card, role=role, ruling=rpath(n), why=('DYR-A2' if str(n).startswith('A2 ') else 'FB67' if str(n).startswith('FB67 ') else 'SRC-LAST') + (', ruled: ' if str(n).startswith('FB67 ') else ', ruled yes; open: ') + why)
+            for (n, st, rooms, sl, card, role, why) in SRC_HELD for rm in rooms for fr_ in B.frames if fr_['style'] == st and fr_['room'] == rm],
         dropped=DROPPED,
+        fb67_prints_out=B.fb67_out,
         needs_answer=dict(
             owner=[
-                dict(q='three slot changes in data/slots (binding), as master-designer ruled: nordic H0 basket at D26 x H20 moved to (0.95, 6.73) (hall.json); modern-country master basket at (1.25, 17.95) in MB1 and MB0 (master.json); modern-country nightstand-vase frames [MB0] -> [MB0, MB1] (master.json)',
-                     blocks=['nordic H0 basket (still + default + jute option)', 'MC MB1/MB0 basket (2 defaults)', 'MC MB1 nightstand-vase default'], source=RULINGS + ' 6, 7, 8'),
                 dict(q='modern-country master candle holders: confirm the card size once sourcing-agent measures the dish (d-candles HOLD)', blocks=['MC MB0/MB1 candle-holders default; the swan option is rendered but not published until then'], source='status/fb130-wheels.json'),
                 dict(q='Seedream credit for the stills Gemini failed twice (the first 5 are a pilot); the amounts are in packages[].per_provider.seedream', blocks=['the twice-failed stills and the edits that use them'], source='this list, providers.studio_still'),
                 dict(q='a targeted sourcing round for the top-30 slots of missing_product (the 2026-10-13 rule: no new sourcing round before the site is up)', blocks=['the default slots and options in missing_product'], source='docs/studio-rules.md 00 (2026-10-13)')],
             designer=[
                 dict(q='modern-country bath window-sill-vase: the white milk jug (28 cm) is over the sill envelope h 18-26: re-check the sill (ruling 7 same_fix_elsewhere)', job=None),
-                dict(q='the white milk jug finish: ruling 7 says satin, but the SKU is glossy (QA fb132-prep-qa colour_finish); the new still is written glossy',
-                     job=JUG_JOB, blocks=['the satin line of the MC MB0 nightstand-vase edit prompt (JUG_PLACE)'], source=RULINGS + ' 7')],
+],
             qa=[
                 dict(q='after the paid run: the new Seedream jug still, studio-stills gates and the silhouette against the SKU photos (view only); the re-cut take 2 failed (' + JUG_QA + ')',
-                     job=JUG_JOB, blocks=['MC MB0 nightstand-vase default', 'MC W0 desk-vase default', 'MC MB1 nightstand-vase (owner)', 'MC bath window-sill-vase (designer)'])]),
+                     job=JUG_JOB, blocks=['MC MB0 nightstand-vase default', 'MC MB1 nightstand-vase default (FB135)', 'MC W0 desk-vase default', 'MC bath window-sill-vase (designer)'])]),
     )
     for j in jobs:
         j.pop('_order', None)

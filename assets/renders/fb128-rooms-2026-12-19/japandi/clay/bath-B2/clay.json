@@ -1,0 +1,962 @@
+{
+ "job": "R-japandi-bath-B2-clay-all-0",
+ "style": "japandi",
+ "room": "bath",
+ "frame": "B2",
+ "tool": "scripts/render/clay_fb101.py",
+ "image_calls": 0,
+ "camera": {
+  "id": "B2",
+  "loc": [
+   3.8,
+   13.2,
+   1.15
+  ],
+  "yaw_deg_left": -57.0,
+  "u0": 0.52,
+  "v0": 0.46,
+  "lens_mm": 24,
+  "tilt": 0,
+  "src": "docs/house-plan.json cameras.B2",
+  "job_camera": "docs/house-plan.json cameras.B2: loc [3.8, 13.2, 1.15], yaw -57, u0 0.52, v0 0.46",
+  "note": null,
+  "projection": "u = u0 + 0.6667 x/d, v = v0 + 1.1852 (Hc - Z)/d; the camera frame fills the canvas (as clay_mbmc.py); uv below are frame fractions of this camera, px = uv x canvas"
+ },
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box_registry": [
+  77.49,
+  43.43,
+  2642.51,
+  1486.57
+ ],
+ "depth": "depth.png: uint16 planar forward distance d in metres x 5000; 65535 = nothing",
+ "ids": {
+  "file": "ids-B2.png",
+  "json": "ids-B2.json",
+  "labels": 16,
+  "dtype": "uint8",
+  "rule": "one label per slot id (masks.ids_masks); fixed furniture as fixed-<slot>, the shell as shell-*"
+ },
+ "fixed": [
+  {
+   "name": "fixed-vanity",
+   "box": [
+    5.77,
+    6.25,
+    11.75,
+    12.85,
+    0.84,
+    0.88
+   ],
+   "src": "top"
+  },
+  {
+   "name": "fixed-vanity",
+   "box": [
+    5.79,
+    6.23,
+    11.77,
+    12.83,
+    0.0,
+    0.84
+   ],
+   "src": "body"
+  },
+  {
+   "name": "fixed-wc-ledge",
+   "box": [
+    3.3,
+    4.4,
+    9.95,
+    10.15,
+    0.0,
+    0.95
+   ],
+   "src": "fixed_1_1.bath.wc.ledge"
+  },
+  {
+   "name": "fixed-wc",
+   "box": [
+    3.67,
+    4.03,
+    10.15,
+    10.69,
+    0.25,
+    0.42
+   ],
+   "src": "wall-hung WC 36 x 54"
+  },
+  {
+   "name": "fixed-mirror",
+   "box": [
+    6.23,
+    6.25,
+    11.8,
+    12.8,
+    1.15,
+    1.95
+   ],
+   "src": "fixed_1_1.bath.mirror_U6"
+  },
+  {
+   "name": "fixed-shower-cladding",
+   "box": [
+    5.2,
+    6.25,
+    9.95,
+    9.97,
+    0,
+    2.2
+   ],
+   "src": "cladding to 2.20"
+  },
+  {
+   "name": "fixed-shower-cladding",
+   "box": [
+    6.23,
+    6.25,
+    9.95,
+    11.15,
+    0,
+    2.2
+   ],
+   "src": "cladding to 2.20"
+  }
+ ],
+ "fixed_notes": [
+  "selection fixed text: the smoked-oak vanity with its mirror, and the oak shower stool (plan b, not sold)"
+ ],
+ "products": [
+  {
+   "slot": "shower-curtain",
+   "card_id": "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 200.0,
+    "height": 270.0
+   },
+   "size_src": "plan point + slot envelope r 0.15 (flat cloth card 200 x 270 cm, gathered/draped)",
+   "boxes3d": [
+    {
+     "box": [
+      5.15,
+      5.45,
+      11.0,
+      11.3,
+      0.0,
+      2.67
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.2025,
+    0.3285,
+    -0.3713,
+    1.089
+   ],
+   "uv_clipped": [
+    0.2025,
+    0.3285,
+    0.0,
+    1.0
+   ],
+   "px": [
+    551,
+    0,
+    894,
+    1530
+   ],
+   "px_area": 524790,
+   "label": 7,
+   "note": null
+  },
+  {
+   "slot": "vanity-sconces",
+   "card_id": "vanity-sconces-aliexpress-ip65-updown-white-175",
+   "option": {
+    "sku": "black",
+    "size": "175 x 90 x 28",
+    "power": "12 W warm"
+   },
+   "placeholder": false,
+   "card_cm": {
+    "width": 9.0,
+    "depth": 2.8,
+    "height": 17.5
+   },
+   "size_src": "card W x H x D",
+   "boxes3d": [
+    {
+     "box": [
+      6.222,
+      6.25,
+      11.575,
+      11.665,
+      1.5625,
+      1.7375
+     ],
+     "shape": "box"
+    },
+    {
+     "box": [
+      6.222,
+      6.25,
+      12.935,
+      13.025,
+      1.5625,
+      1.7375
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.51,
+    0.8882,
+    0.1326,
+    0.2937
+   ],
+   "uv_clipped": [
+    0.51,
+    0.8882,
+    0.1326,
+    0.2937
+   ],
+   "px": [
+    1387,
+    203,
+    2417,
+    450
+   ],
+   "px_area": 19799,
+   "label": 8,
+   "note": null
+  },
+  {
+   "slot": "wall-sconce",
+   "card_id": "vanity-sconces-aliexpress-ip65-updown-white-175",
+   "option": {
+    "sku": "black",
+    "size": "175 x 90 x 28",
+    "power": "12 W warm"
+   },
+   "placeholder": false,
+   "card_cm": {
+    "width": 9.0,
+    "depth": 2.8,
+    "height": 17.5
+   },
+   "size_src": "card W x H x D",
+   "boxes3d": [
+    {
+     "box": [
+      4.655,
+      4.745,
+      9.95,
+      9.978,
+      1.6125,
+      1.7875
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    -0.0858,
+    -0.0525,
+    0.1543,
+    0.2461
+   ],
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "bath-mat",
+   "card_id": "bath-mat-cj-solid-wood-slatted-61x45",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 61.0,
+    "depth": 45.0,
+    "height": 3.0
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      4.725,
+      5.175,
+      10.37,
+      10.98,
+      0.0,
+      0.03
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    -0.0179,
+    0.2059,
+    0.9526,
+    1.1467
+   ],
+   "uv_clipped": [
+    0.0,
+    0.2059,
+    0.9526,
+    1.0
+   ],
+   "px": [
+    105,
+    1458,
+    483,
+    1530
+   ],
+   "px_area": 13761,
+   "label": 9,
+   "note": null
+  },
+  {
+   "slot": "bath-towels",
+   "card_id": "bath-towels-cj-honeycomb-waffle-cotton-70x140",
+   "option": {
+    "color": "coffee"
+   },
+   "placeholder": false,
+   "card_cm": {
+    "width": 70.0,
+    "height": 140.0
+   },
+   "size_src": "plan envelope (flat textile card 70 x 140 cm folded/draped)",
+   "boxes3d": [
+    {
+     "box": [
+      5.95,
+      6.25,
+      11.2,
+      11.5,
+      0.4,
+      1.2
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.4033,
+    0.4996,
+    0.4383,
+    0.7857
+   ],
+   "uv_clipped": [
+    0.4033,
+    0.4996,
+    0.4383,
+    0.7857
+   ],
+   "px": [
+    1097,
+    671,
+    1360,
+    1203
+   ],
+   "px_area": 125992,
+   "label": 10,
+   "note": null
+  },
+  {
+   "slot": "toilet-paper-stand",
+   "card_id": "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 17.0,
+    "depth": 17.0,
+    "height": 60.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      4.415,
+      4.585,
+      9.995,
+      10.165,
+      0.0,
+      0.6
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    -0.1737,
+    -0.0909,
+    0.7312,
+    1.0885
+   ],
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "bin",
+   "card_id": "bin-cj-bent-walnut-round-swing-lid",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 26.0,
+    "depth": 26.0,
+    "height": 32.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      4.51,
+      4.77,
+      9.97,
+      10.23,
+      0.0,
+      0.32
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    -0.1375,
+    -0.0182,
+    0.8424,
+    1.0759
+   ],
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "toilet-brush",
+   "card_id": "toilet-brush-aliexpress-matte-black-steel-cylinder-245996",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 8.0,
+    "depth": 8.0,
+    "height": 38.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      4.66,
+      4.74,
+      10.26,
+      10.34,
+      0.0,
+      0.38
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    -0.0533,
+    -0.0161,
+    0.8419,
+    1.0581
+   ],
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "ledge-planter",
+   "card_id": "ledge-planter-aliexpress-pebble-flowerpot-geometry-flower-167228",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {},
+   "size_src": "plan centre + z, slot envelope r 0.15 (card has no dimensions)",
+   "boxes3d": [
+    {
+     "box": [
+      4.12,
+      4.42,
+      9.91,
+      10.21,
+      0.95,
+      1.25
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    -0.3165,
+    -0.1533,
+    0.3975,
+    0.585
+   ],
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "candle",
+   "card_id": "candle-cj-matte-footed-ceramic-cup-12",
+   "option": {
+    "color": "black"
+   },
+   "placeholder": false,
+   "card_cm": {
+    "width": 11.7,
+    "depth": 11.7,
+    "height": 7.4
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      3.9315,
+      4.0485,
+      10.0315,
+      10.1485,
+      0.95,
+      1.024
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    -0.4189,
+    -0.3439,
+    0.5372,
+    0.5937
+   ],
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "soap-dispenser",
+   "card_id": "soap-dispenser-cj-matte-ceramic-cream-black-pump",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 9.6,
+    "depth": 9.6,
+    "height": 12.5
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      6.022,
+      6.118,
+      12.532,
+      12.628,
+      0.88,
+      1.005
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.7145,
+    0.7514,
+    0.5345,
+    0.6071
+   ],
+   "uv_clipped": [
+    0.7145,
+    0.7514,
+    0.5345,
+    0.6071
+   ],
+   "px": [
+    1953,
+    819,
+    2036,
+    913
+   ],
+   "px_area": 7643,
+   "label": 11,
+   "note": null
+  },
+  {
+   "slot": "toothbrush-cup",
+   "card_id": "toothbrush-cup-cj-silver-travertine-cup",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 8.0,
+    "depth": 8.0,
+    "height": 11.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      6.08,
+      6.16,
+      12.64,
+      12.72,
+      0.88,
+      0.99
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.7522,
+    0.7827,
+    0.543,
+    0.6072
+   ],
+   "uv_clipped": [
+    0.7522,
+    0.7827,
+    0.543,
+    0.6072
+   ],
+   "px": [
+    2053,
+    832,
+    2123,
+    913
+   ],
+   "px_area": 5577,
+   "label": 12,
+   "note": null
+  },
+  {
+   "slot": "vanity-vase",
+   "card_id": "vanity-vase-cj-matte-black-pottery-bud-vase-10",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 7.0,
+    "depth": 7.0,
+    "height": 9.8
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      6.035,
+      6.105,
+      12.745,
+      12.815,
+      0.88,
+      0.978
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.7825,
+    0.8101,
+    0.5535,
+    0.6135
+   ],
+   "uv_clipped": [
+    0.7825,
+    0.8101,
+    0.5535,
+    0.6135
+   ],
+   "px": [
+    2134,
+    848,
+    2199,
+    938
+   ],
+   "px_area": 5738,
+   "label": 13,
+   "note": null
+  },
+  {
+   "slot": "towel-ring",
+   "card_id": "towel-ring-cj-matte-black-aluminium-ring-16",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 16.0,
+    "depth": 7.0,
+    "height": 16.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      6.203,
+      6.273,
+      12.9,
+      13.06,
+      0.78,
+      0.94
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.8435,
+    0.9012,
+    0.5712,
+    0.6697
+   ],
+   "uv_clipped": [
+    0.8435,
+    0.9012,
+    0.5712,
+    0.6697
+   ],
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "hand-towel",
+   "card_id": "hand-towel-aliexpress-pure-linen-towel-38x55",
+   "option": {
+    "color": "khaki"
+   },
+   "placeholder": false,
+   "card_cm": {
+    "width": 38.0,
+    "height": 55.0
+   },
+   "size_src": "card WxH, plan for the rest",
+   "boxes3d": [
+    {
+     "box": [
+      6.17,
+      6.225,
+      12.79,
+      13.17,
+      0.435,
+      0.985
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.8055,
+    0.9413,
+    0.5466,
+    0.8829
+   ],
+   "uv_clipped": [
+    0.8055,
+    0.9413,
+    0.5466,
+    0.8829
+   ],
+   "px": [
+    2191,
+    836,
+    2561,
+    1352
+   ],
+   "px_area": 162530,
+   "label": 14,
+   "note": null
+  },
+  {
+   "slot": "shower-dispensers",
+   "card_id": "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 7.3,
+    "depth": 7.3,
+    "height": 17.0
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      6.2235,
+      6.2965,
+      10.5635,
+      10.6365,
+      1.05,
+      1.22
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.3487,
+    0.369,
+    0.4358,
+    0.4946
+   ],
+   "uv_clipped": [
+    0.3487,
+    0.369,
+    0.4358,
+    0.4946
+   ],
+   "px": [
+    948,
+    667,
+    990,
+    758
+   ],
+   "px_area": 2818,
+   "label": 15,
+   "note": null
+  },
+  {
+   "slot": "vanity-tray",
+   "card_id": "vanity-tray-cj-travertine-organic-tray-24",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 24.0,
+    "depth": 17.0,
+    "height": 1.8
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      5.98,
+      6.15,
+      12.5,
+      12.74,
+      0.88,
+      0.898
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.7011,
+    0.7883,
+    0.587,
+    0.6139
+   ],
+   "uv_clipped": [
+    0.7011,
+    0.7883,
+    0.587,
+    0.6139
+   ],
+   "px": [
+    1907,
+    898,
+    2134,
+    940
+   ],
+   "px_area": 5348,
+   "label": 16,
+   "note": null
+  }
+ ],
+ "missing": [],
+ "no_product": [
+  {
+   "slot": "bath-bucket",
+   "why": "no pick (buyable: gap)"
+  },
+  {
+   "slot": "shower-stool",
+   "why": "no pick (buyable: fixed)"
+  },
+  {
+   "slot": "floor-planter",
+   "why": "no pick (buyable: none)"
+  },
+  {
+   "slot": "storage-basket",
+   "why": "no pick (buyable: none)"
+  },
+  {
+   "slot": "ceiling-light",
+   "why": "no pick (buyable: none)"
+  },
+  {
+   "slot": "towel-ladder",
+   "why": "no pick (buyable: none)"
+  },
+  {
+   "slot": "reed-diffuser",
+   "why": "no pick (buyable: none)"
+  }
+ ],
+ "not_visible": [
+  "wall-sconce",
+  "toilet-paper-stand",
+  "bin",
+  "toilet-brush",
+  "ledge-planter",
+  "candle",
+  "towel-ring"
+ ],
+ "sources": {
+  "house_plan": "docs/house-plan.json (rooms, footprint.porch, openings, windows, fixed_1_1, cameras)",
+  "slots": [
+   "data/slots/bath.json"
+  ],
+  "selection": [
+   "data/selections/bath.japandi.json"
+  ],
+  "brief": "briefs/scene-japandi-bath-2026-12-17.md",
+  "cards": [
+   "bath-mat-cj-solid-wood-slatted-61x45",
+   "bath-towels-cj-honeycomb-waffle-cotton-70x140",
+   "bin-cj-bent-walnut-round-swing-lid",
+   "candle-cj-matte-footed-ceramic-cup-12",
+   "hand-towel-aliexpress-pure-linen-towel-38x55",
+   "ledge-planter-aliexpress-pebble-flowerpot-geometry-flower-167228",
+   "shower-curtain-aliexpress-beige-flax-sheer-panel-200x270",
+   "shower-dispensers-aliexpress-sand-coarse-pottery-pump-bottle-set3",
+   "soap-dispenser-cj-matte-ceramic-cream-black-pump",
+   "toilet-brush-aliexpress-matte-black-steel-cylinder-245996",
+   "toilet-paper-stand-aliexpress-matte-black-freestanding-toilet-paper-stand-with",
+   "toothbrush-cup-cj-silver-travertine-cup",
+   "towel-ring-cj-matte-black-aluminium-ring-16",
+   "vanity-sconces-aliexpress-ip65-updown-white-175",
+   "vanity-tray-cj-travertine-organic-tray-24",
+   "vanity-vase-cj-matte-black-pottery-bud-vase-10"
+  ],
+  "method": "clay_mbmc.py / clay_kids.py, generalised"
+ },
+ "shell_note": "house-plan base geometry (interior faces, 0.35 window reveals, closed leaves per the plan); style finishes (panelling, colour blocks, stone, arches) are the brief's words for the plate, not drawn here",
+ "plate_labels": [
+  "fixed-mirror",
+  "fixed-shower-cladding",
+  "fixed-vanity",
+  "shell-builtin",
+  "shell-ceiling",
+  "shell-floor",
+  "shell-wall"
+ ],
+ "architecture": {
+  "src": "docs/proposals/fb118-room-architecture-2026-12-18.json",
+  "drawn": [
+   "ceiling flat to 2.7",
+   "window W-bath sill 1.0 head 2.15 flat reveal 0.35",
+   "builtin WC ledge in monolithic micro-cement (plan footprint) [3.3, 4.4, 9.95, 10.15, 0.0, 0.95]",
+   "builtin low shower bench in micro-cement [5.2, 6.25, 9.95, 10.35, 0.0, 0.45]"
+  ],
+  "in_view": [
+   "shell-builtin",
+   "shell-floor",
+   "shell-wall"
+  ]
+ }
+}

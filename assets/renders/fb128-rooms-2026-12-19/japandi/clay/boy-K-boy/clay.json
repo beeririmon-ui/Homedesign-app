@@ -1,0 +1,823 @@
+{
+ "job": "R-japandi-boy-K-boy-clay-all-0",
+ "style": "japandi",
+ "room": "boy",
+ "frame": "K-boy",
+ "tool": "scripts/render/clay_fb101.py",
+ "image_calls": 0,
+ "camera": {
+  "id": "K-boy",
+  "loc": [
+   1.1,
+   13.0,
+   1.0
+  ],
+  "yaw_deg_left": 33.0,
+  "u0": 0.52,
+  "v0": 0.44,
+  "lens_mm": 24,
+  "tilt": 0,
+  "src": "docs/house-plan.json cameras.K-boy",
+  "job_camera": "docs/house-plan.json cameras.K-boy: loc [1.1, 13.0, 1.0], yaw 33, u0 0.52, v0 0.44",
+  "note": null,
+  "projection": "u = u0 + 0.6667 x/d, v = v0 + 1.1852 (Hc - Z)/d; the camera frame fills the canvas (as clay_mbmc.py); uv below are frame fractions of this camera, px = uv x canvas"
+ },
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box_registry": [
+  77.49,
+  43.43,
+  2642.51,
+  1486.57
+ ],
+ "depth": "depth.png: uint16 planar forward distance d in metres x 5000; 65535 = nothing",
+ "ids": {
+  "file": "ids-K-boy.png",
+  "json": "ids-K-boy.json",
+  "labels": 20,
+  "dtype": "uint8",
+  "rule": "one label per slot id (masks.ids_masks); fixed furniture as fixed-<slot>, the shell as shell-*"
+ },
+ "fixed": [
+  {
+   "name": "fixed-bed",
+   "box": [
+    -2.26,
+    -0.3,
+    10.25,
+    11.21,
+    0.06,
+    0.24
+   ],
+   "src": "frame"
+  },
+  {
+   "name": "fixed-bed",
+   "box": [
+    -2.24,
+    -0.32,
+    10.27,
+    11.19,
+    0.24,
+    0.42
+   ],
+   "src": "mattress"
+  },
+  {
+   "name": "fixed-bed",
+   "box": [
+    -2.26,
+    -2.22,
+    10.25,
+    11.21,
+    0,
+    0.6
+   ],
+   "src": "head"
+  },
+  {
+   "name": "fixed-bed",
+   "box": [
+    -0.34,
+    -0.3,
+    10.25,
+    11.21,
+    0,
+    0.6
+   ],
+   "src": "foot"
+  },
+  {
+   "name": "fixed-desk",
+   "box": [
+    0.1,
+    1.0,
+    10.25,
+    10.75,
+    0.66,
+    0.7
+   ],
+   "src": "top"
+  },
+  {
+   "name": "fixed-desk",
+   "box": [
+    0.12,
+    0.98,
+    10.27,
+    10.73,
+    0.0,
+    0.66
+   ],
+   "src": "body"
+  }
+ ],
+ "fixed_notes": [
+  "selection fixed text: plan b, not sold: a low bed and a desk in natural oak"
+ ],
+ "products": [
+  {
+   "slot": "bedding",
+   "card_id": "bedding-cj-muslin-cotton-duvet-dune",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 173.0,
+    "height": 229.0
+   },
+   "size_src": "plan envelope (flat textile card 173 x 229 cm folded/draped)",
+   "boxes3d": [
+    {
+     "box": [
+      -2.19,
+      -0.355,
+      10.3,
+      11.24,
+      0.3,
+      0.55
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.1527,
+    0.5746,
+    0.5715,
+    0.8057
+   ],
+   "uv_clipped": [
+    0.1527,
+    0.5746,
+    0.5715,
+    0.8057
+   ],
+   "px": [
+    415,
+    897,
+    1481,
+    1234
+   ],
+   "px_area": 146185,
+   "label": 8,
+   "note": null
+  },
+  {
+   "slot": "bedspread",
+   "card_id": "bedspread-cj-six-layer-gauze-quilt",
+   "option": {
+    "color": "Matcha Green"
+   },
+   "placeholder": false,
+   "card_cm": {
+    "width": 150.0,
+    "height": 200.0
+   },
+   "size_src": "plan envelope (flat textile card 150 x 200 cm folded/draped)",
+   "boxes3d": [
+    {
+     "box": [
+      -0.93,
+      -0.36,
+      10.28,
+      11.25,
+      0.33,
+      0.55
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.3259,
+    0.5757,
+    0.5975,
+    0.7909
+   ],
+   "uv_clipped": [
+    0.3259,
+    0.5757,
+    0.5975,
+    0.7909
+   ],
+   "px": [
+    886,
+    914,
+    1485,
+    1211
+   ],
+   "px_area": 52795,
+   "label": 9,
+   "note": null
+  },
+  {
+   "slot": "pillowcase",
+   "card_id": "pillowcase-cj-pure-linen-envelope-pair-48x74",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 74.0,
+    "height": 48.0
+   },
+   "size_src": "card WxH, plan for the rest; plan envelope (flat textile card 74 x 48 cm folded/draped)",
+   "boxes3d": [
+    {
+     "box": [
+      -2.24,
+      -2.14,
+      10.47,
+      11.21,
+      0.42,
+      0.92
+     ],
+     "shape": "box"
+    },
+    {
+     "box": [
+      -2.25,
+      -1.77,
+      10.48,
+      11.22,
+      0.42,
+      0.58
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.1502,
+    0.3324,
+    0.4641,
+    0.6649
+   ],
+   "uv_clipped": [
+    0.1502,
+    0.3324,
+    0.4641,
+    0.6649
+   ],
+   "px": [
+    409,
+    710,
+    889,
+    992
+   ],
+   "px_area": 80225,
+   "label": 10,
+   "note": null
+  },
+  {
+   "slot": "cushions",
+   "card_id": "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+   "option": {
+    "color": "dark grey"
+   },
+   "placeholder": false,
+   "card_cm": {
+    "width": 50.0,
+    "height": 30.0
+   },
+   "size_src": "plan envelope (flat textile card 50 x 30 cm folded/draped)",
+   "boxes3d": [
+    {
+     "box": [
+      -2.17,
+      -1.42,
+      10.28,
+      10.52,
+      0.5,
+      0.88
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.2797,
+    0.4047,
+    0.475,
+    0.6116
+   ],
+   "uv_clipped": [
+    0.2797,
+    0.4047,
+    0.475,
+    0.6116
+   ],
+   "px": [
+    764,
+    727,
+    1102,
+    910
+   ],
+   "px_area": 54649,
+   "label": 11,
+   "note": null
+  },
+  {
+   "slot": "pendant",
+   "card_id": "ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 40.0,
+    "depth": 40.0,
+    "height": 22.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      -2.14,
+      -1.74,
+      10.34,
+      10.74,
+      1.48,
+      1.7
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.2493,
+    0.3553,
+    0.199,
+    0.2976
+   ],
+   "uv_clipped": [
+    0.2493,
+    0.3553,
+    0.199,
+    0.2976
+   ],
+   "px": [
+    721,
+    313,
+    926,
+    452
+   ],
+   "px_area": 26931,
+   "label": 12,
+   "note": null
+  },
+  {
+   "slot": "toy-basket",
+   "card_id": "toy-basket-cj-jute-rope-cylinder",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 35.0,
+    "depth": 35.0,
+    "height": 39.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      -0.795,
+      -0.445,
+      11.405,
+      11.755,
+      0.013,
+      0.403
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.2274,
+    0.3894,
+    0.7386,
+    1.0604
+   ],
+   "uv_clipped": [
+    0.2274,
+    0.3894,
+    0.7386,
+    1.0
+   ],
+   "px": [
+    684,
+    1143,
+    998,
+    1530
+   ],
+   "px_area": 117846,
+   "label": 13,
+   "note": null
+  },
+  {
+   "slot": "bookshelf",
+   "card_id": "bookshelf-cj-natural-wood-ledge-pair-42-x2",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 41.9,
+    "depth": 10.2,
+    "height": 8.9
+   },
+   "size_src": "card WxDxH; pair card: two items in the plan box",
+   "boxes3d": [
+    {
+     "box": [
+      -1.2595,
+      -0.8405,
+      10.25,
+      10.352,
+      1.23,
+      1.319
+     ],
+     "shape": "box"
+    },
+    {
+     "box": [
+      -0.8595,
+      -0.4405,
+      10.25,
+      10.352,
+      1.23,
+      1.319
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.418,
+    0.5636,
+    0.3164,
+    0.3641
+   ],
+   "uv_clipped": [
+    0.418,
+    0.5636,
+    0.3164,
+    0.3641
+   ],
+   "px": [
+    1137,
+    484,
+    1534,
+    558
+   ],
+   "px_area": 21274,
+   "label": 14,
+   "note": null
+  },
+  {
+   "slot": "pen-cup",
+   "card_id": "pen-cup-cj-walnut-beech-square-pen-cup-8x11",
+   "option": {
+    "wood": "walnut"
+   },
+   "placeholder": false,
+   "card_cm": {
+    "width": 8.0,
+    "depth": 8.0,
+    "height": 11.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      0.85,
+      0.93,
+      10.32,
+      10.4,
+      0.7,
+      0.81
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.8672,
+    0.8952,
+    0.5345,
+    0.5964
+   ],
+   "uv_clipped": [
+    0.8672,
+    0.8952,
+    0.5345,
+    0.5964
+   ],
+   "px": [
+    2362,
+    819,
+    2434,
+    911
+   ],
+   "px_area": 6507,
+   "label": 15,
+   "note": null
+  },
+  {
+   "slot": "bookends",
+   "card_id": "bookends-cj-black-walnut-l-bookend-pair-kids",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 10.0,
+    "depth": 11.8,
+    "height": 15.3
+   },
+   "size_src": "card WxDxH; pair card: two items in the plan box",
+   "boxes3d": [
+    {
+     "box": [
+      0.491,
+      0.609,
+      10.325,
+      10.425,
+      0.7,
+      0.853
+     ],
+     "shape": "box"
+    },
+    {
+     "box": [
+      0.591,
+      0.709,
+      10.325,
+      10.425,
+      0.7,
+      0.853
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.7586,
+    0.8264,
+    0.5077,
+    0.5899
+   ],
+   "uv_clipped": [
+    0.7586,
+    0.8264,
+    0.5077,
+    0.5899
+   ],
+   "px": [
+    2063,
+    777,
+    2249,
+    903
+   ],
+   "px_area": 22013,
+   "label": 16,
+   "note": null
+  },
+  {
+   "slot": "framed-prints",
+   "card_id": "framed-prints-aliexpress-watercolour-sun-and-rainbow-nursery-prints",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 30.0,
+    "depth": 0.1,
+    "height": 40.0
+   },
+   "size_src": "card WxDxH; pair card: two items in the plan box",
+   "boxes3d": [
+    {
+     "box": [
+      0.39,
+      0.69,
+      10.25,
+      10.251,
+      1.37,
+      1.77
+     ],
+     "shape": "box"
+    },
+    {
+     "box": [
+      0.71,
+      1.01,
+      10.25,
+      10.251,
+      1.37,
+      1.77
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.7433,
+    0.9226,
+    0.0524,
+    0.2772
+   ],
+   "uv_clipped": [
+    0.7433,
+    0.9226,
+    0.0524,
+    0.2772
+   ],
+   "px": [
+    2022,
+    80,
+    2510,
+    425
+   ],
+   "px_area": 137027,
+   "label": 17,
+   "note": null
+  },
+  {
+   "slot": "roman-blind",
+   "card_id": "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {},
+   "size_src": "plan envelope (card has no dimensions)",
+   "boxes3d": [
+    {
+     "box": [
+      -2.43,
+      -2.355,
+      10.77,
+      12.13,
+      1.85,
+      2.69
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    -0.1051,
+    0.2209,
+    -0.327,
+    0.1744
+   ],
+   "uv_clipped": [
+    0.0,
+    0.2209,
+    0.0,
+    0.1744
+   ],
+   "px": [
+    0,
+    0,
+    602,
+    268
+   ],
+   "px_area": 127001,
+   "label": 18,
+   "note": null
+  },
+  {
+   "slot": "toy-cars",
+   "card_id": "toy-cars-cj-beech-peg-bus",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 14.0,
+    "depth": 2.6,
+    "height": 7.5
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      0.25,
+      0.39,
+      10.412,
+      10.438,
+      0.7,
+      0.775
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.6942,
+    0.7322,
+    0.5413,
+    0.5802
+   ],
+   "uv_clipped": [
+    0.6942,
+    0.7322,
+    0.5413,
+    0.5802
+   ],
+   "px": [
+    1888,
+    828,
+    1993,
+    888
+   ],
+   "px_area": 5757,
+   "label": 19,
+   "note": null
+  },
+  {
+   "slot": "rug",
+   "card_id": null,
+   "option": null,
+   "placeholder": true,
+   "card_cm": {},
+   "size_src": "FB43 placeholder: plan envelope (no card)",
+   "boxes3d": [
+    {
+     "box": [
+      -1.5,
+      0.5,
+      10.95,
+      12.35,
+      0.0,
+      0.012
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    -0.1009,
+    0.7198,
+    0.8135,
+    1.7993
+   ],
+   "uv_clipped": [
+    0.0,
+    0.7198,
+    0.8135,
+    1.0
+   ],
+   "px": [
+    0,
+    1282,
+    1883,
+    1530
+   ],
+   "px_area": 176544,
+   "label": 20,
+   "note": null
+  }
+ ],
+ "missing": [
+  {
+   "slot": "desk-lamp",
+   "why": "no plan_m in data/slots (+by_style, proposed) or the selection"
+  }
+ ],
+ "no_product": [
+  {
+   "slot": "floor-cushion",
+   "why": "default pick has no card"
+  }
+ ],
+ "not_visible": [],
+ "sources": {
+  "house_plan": "docs/house-plan.json (rooms, footprint.porch, openings, windows, fixed_1_1, cameras)",
+  "slots": [
+   "data/slots/kids.json"
+  ],
+  "selection": [
+   "data/selections/boy.japandi.json"
+  ],
+  "brief": "briefs/scene-japandi-boy-2026-12-17.md",
+  "cards": [
+   "bedding-cj-muslin-cotton-duvet-dune",
+   "bedspread-cj-six-layer-gauze-quilt",
+   "bookends-cj-black-walnut-l-bookend-pair-kids",
+   "bookshelf-cj-natural-wood-ledge-pair-42-x2",
+   "ceiling-light-aliexpress-flat-oval-paper-lantern-shade-40",
+   "cushions-aliexpress-french-flax-linen-lumbar-cover-30x50-master",
+   "framed-prints-aliexpress-watercolour-sun-and-rainbow-nursery-prints",
+   "pen-cup-cj-walnut-beech-square-pen-cup-8x11",
+   "pillowcase-cj-pure-linen-envelope-pair-48x74",
+   "roman-blind-aliexpress-cordless-linen-roman-shades-632151",
+   "toy-basket-cj-jute-rope-cylinder",
+   "toy-cars-cj-beech-peg-bus"
+  ],
+  "method": "clay_mbmc.py / clay_kids.py, generalised"
+ },
+ "shell_note": "house-plan base geometry (interior faces, 0.35 window reveals, closed leaves per the plan); style finishes (panelling, colour blocks, stone, arches) are the brief's words for the plate, not drawn here",
+ "plate_labels": [
+  "fixed-bed",
+  "fixed-desk",
+  "shell-ceiling",
+  "shell-floor",
+  "shell-rail",
+  "shell-reveal",
+  "shell-wainscot",
+  "shell-wall",
+  "shell-window"
+ ],
+ "architecture": {
+  "src": "docs/proposals/fb118-room-architecture-2026-12-18.json",
+  "drawn": [
+   "ceiling flat to 3.0",
+   "window W-boy sill 0.75 head 2.7 flat reveal 0.45",
+   "wainscot to 1.25 with cap rail on all walls"
+  ],
+  "in_view": [
+   "shell-floor",
+   "shell-rail",
+   "shell-wainscot",
+   "shell-wall",
+   "shell-window"
+  ]
+ }
+}

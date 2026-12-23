@@ -402,6 +402,8 @@
 - MOCK45b-L3 (2026-12-23, נמוך, master-designer): ראנר השולחן הנורדי (D1N): ברירת המחדל (L* 88) בהירה בהרבה מקובץ הפשתן שבגלגל (L* 69); הפשתן בכרטיס כ-82.5. הגוון קופץ כשהגלגל מגיע לפשתן.
 - MOCK47-L1 (2026-12-23, נמוך, master-designer): MB0 נורדי, תמונת הרצועה של הציפיות בצבע חמרה, ובחדר הן בפשתן טבעי. לבדוק איזה צבע נמכר ולהתאים.
 - SRC-LAST-L1 (2026-12-23, נמוך, render-agent, $0): רצועת הציפיות ב-MB0 הנורדי: לצבוע את הסטיל לפשתן טבעי #D8CCBA (CJYD223749801AZ). החדר נכון. סוגר את MOCK47-L1.
+- MOCK47b-L1 (2026-12-23, נמוך, render-agent, $0): הצל של הזית בסלון הים-תיכוני צריך תיקון מחדש. הצל ‎-m45b‏ (`shadows/planter/planter-mashtelaadhabait-wide-lip-42-fix1-m45b.png`) צייר פסים כחלחלים על הקיר, והמנהל החזיר את הצל הקודם (MOCK47b, ‏494d96ab). שכבת הזית ‎-m45b‏ נשארת. התיקון בקוד, עם קובץ בשם חדש, QA, ואז שחרור. הרישום: `status/mock45b-publish-2026-12-23.json` ‏reverted_after_publish.
+- SRC-LAST-L1 עודכן (2026-12-23, render-agent): הסטיל נצבע בקוד ונשמר בשם חדש, `assets/renders/wheel-studio/nordic/master/pillowcases/pillowcases-cj-pure-linen-envelope-pair-48x74-natural-linen-d8ccba.png` (ו-‏.webp). המקור לא נדרס. מחכה ל-QA, ולא פורסם.
 - DYR-L1 (2026-12-23, בינוני, sourcing-agent ו-frontend-dev): "שלישיית הדפסים" ב-₪69 נמכרת כהדפס בודד; שמיכת המוסלין נקראת "לבן שנהב" וה-SKU בגוון פקאן. לתקן שם או מחיר לפני השקה.
 - DYR-L2 (2026-12-23, נמוך, sourcing-agent): 16 מוצרים בלי מידה מספיקה, ו-2 שהמידה בכרטיס סותרת את ה-SKU. הרשימה בבדיקות room-design-pick.
 - MOCK49-L1 (2026-12-23, נמוך, frontend-dev): typecheck של tools ו-e2e: ‏168 שגיאות (148 ישנות, 21 חדשות מ-MOCK48 ב-api/src/lib/registry.ts, ‏admin-ui.ts ו-mock48.spec.ts). קוד הדף "עצב את החדר שלך" נמצא ב-bundle של גרסת השיתוף בלי קישור.

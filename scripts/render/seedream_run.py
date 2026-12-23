@@ -133,11 +133,13 @@ def cmd_runlist(a):
     jobs = [j for j in doc['jobs'] if j.get('package_usd') is not None and j['package_usd'] <= float(a.package)]
     known = {j['id'] for j in jobs}
     n, fails = 0, []
+    from registry_gate import Gate  # REG1: no superseded or rejected picture is ever fed to a paid call
+    gate = Gate()
     for j in jobs:
         if j['provider'] != 'seedream':
             continue
         n += 1
-        imgs, why = [], []
+        imgs, why = [], gate.why(j)
         for i in j.get('inputs') or []:
             if i.get('produced_by'):
                 if i['produced_by'] not in known:

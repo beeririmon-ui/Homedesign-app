@@ -1,0 +1,789 @@
+{
+ "job": "R-modern-country-hall-H0-clay-all-0",
+ "style": "modern-country",
+ "room": "hall",
+ "frame": "H0",
+ "tool": "scripts/render/clay_fb101.py",
+ "image_calls": 0,
+ "camera": {
+  "id": "H0",
+  "loc": [
+   2.877,
+   9.039,
+   1.2
+  ],
+  "yaw_deg_left": 12.0,
+  "u0": 0.52,
+  "v0": 0.46,
+  "lens_mm": 24,
+  "tilt": 0,
+  "src": "docs/house-plan.json cameras.H0",
+  "job_camera": "docs/house-plan.json cameras.H0: loc [2.877, 9.039, 1.2], yaw 12, u0 0.52, v0 0.46",
+  "note": null,
+  "projection": "u = u0 + 0.6667 x/d, v = v0 + 1.1852 (Hc - Z)/d; the camera frame fills the canvas (as clay_mbmc.py); uv below are frame fractions of this camera, px = uv x canvas"
+ },
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box_registry": [
+  77.49,
+  43.43,
+  2642.51,
+  1486.57
+ ],
+ "depth": "depth.png: uint16 planar forward distance d in metres x 5000; 65535 = nothing",
+ "ids": {
+  "file": "ids-H0.png",
+  "json": "ids-H0.json",
+  "labels": 17,
+  "dtype": "uint8",
+  "rule": "one label per slot id (masks.ids_masks); fixed furniture as fixed-<slot>, the shell as shell-*"
+ },
+ "fixed": [
+  {
+   "name": "fixed-console",
+   "box": [
+    2.55,
+    3.35,
+    6.35,
+    6.7,
+    0.76,
+    0.8
+   ],
+   "src": "top"
+  },
+  {
+   "name": "fixed-console",
+   "box": [
+    2.57,
+    3.33,
+    6.37,
+    6.68,
+    0.0,
+    0.76
+   ],
+   "src": "body"
+  },
+  {
+   "name": "fixed-bench",
+   "box": [
+    0.8,
+    1.2,
+    6.55,
+    7.75,
+    0.0,
+    0.45
+   ],
+   "src": "plan_m"
+  }
+ ],
+ "fixed_notes": [
+  "selection fixed text: not sold, not counted (to register in the clay): a shaker bench in honey oak 120x40x45 with tapered legs, and a console in honey oak 80x35x80 with turned legs"
+ ],
+ "products": [
+  {
+   "slot": "wall-hooks",
+   "card_id": "wall-hooks-cj-light-wood-rail-5-brass-pegs-58",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 58.0
+   },
+   "size_src": "card W, plan for the rest",
+   "boxes3d": [
+    {
+     "box": [
+      0.8,
+      0.86,
+      6.86,
+      7.44,
+      1.65,
+      1.72
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    -0.0476,
+    0.1228,
+    0.1493,
+    0.2519
+   ],
+   "uv_clipped": [
+    0.0,
+    0.1228,
+    0.1493,
+    0.2519
+   ],
+   "px": [
+    0,
+    249,
+    335,
+    386
+   ],
+   "px_area": 22207,
+   "label": 10,
+   "note": null
+  },
+  {
+   "slot": "wall-sconce",
+   "card_id": "wall-sconce-aliexpress-brass-candle-arm-fabric-shade-043730",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 15.0,
+    "depth": 20.0,
+    "height": 30.0
+   },
+   "size_src": "card W x H x D",
+   "boxes3d": [
+    {
+     "box": [
+      0.8,
+      1.0,
+      6.875,
+      7.025,
+      1.79,
+      2.09
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.0723,
+    0.1514,
+    0.0131,
+    0.1856
+   ],
+   "uv_clipped": [
+    0.0723,
+    0.1514,
+    0.0131,
+    0.1856
+   ],
+   "px": [
+    197,
+    20,
+    413,
+    285
+   ],
+   "px_area": 53052,
+   "label": 11,
+   "note": null
+  },
+  {
+   "slot": "bench-cushion",
+   "card_id": "bench-cushion-aliexpress-linen-look-flat-cushion-110x35x3",
+   "option": {
+    "color": "sage"
+   },
+   "placeholder": false,
+   "card_cm": {
+    "width": 110.0,
+    "depth": 35.0,
+    "height": 3.0
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      0.82,
+      1.17,
+      6.6,
+      7.7,
+      0.45,
+      0.48
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    -0.1452,
+    0.2372,
+    0.7633,
+    0.994
+   ],
+   "uv_clipped": [
+    0.0,
+    0.2372,
+    0.7633,
+    0.994
+   ],
+   "px": [
+    0,
+    1178,
+    646,
+    1478
+   ],
+   "px_area": 64276,
+   "label": 12,
+   "note": null
+  },
+  {
+   "slot": "bench-throw",
+   "card_id": "bench-throw-cj-cotton-waffle-blanket-150x200",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 150.0,
+    "depth": 200.0
+   },
+   "size_src": "plan envelope (flat textile card 150 x 200 cm folded/draped)",
+   "boxes3d": [
+    {
+     "box": [
+      0.84,
+      1.16,
+      6.62,
+      6.95,
+      0.5,
+      0.58
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.0989,
+    0.232,
+    0.7234,
+    0.8056
+   ],
+   "uv_clipped": [
+    0.0989,
+    0.232,
+    0.7234,
+    0.8056
+   ],
+   "px": [
+    269,
+    1107,
+    632,
+    1234
+   ],
+   "px_area": 33932,
+   "label": 13,
+   "note": null
+  },
+  {
+   "slot": "basket",
+   "card_id": "basket-aliexpress-seagrass-belly-handles-l-32x27-827735",
+   "option": {
+    "size": "l-diameter-25cm"
+   },
+   "placeholder": false,
+   "card_cm": {
+    "width": 32.0,
+    "depth": 32.0,
+    "height": 27.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      0.84,
+      1.16,
+      6.69,
+      7.01,
+      0.0,
+      0.27
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.0852,
+    0.2209,
+    0.8651,
+    1.0674
+   ],
+   "uv_clipped": [
+    0.0852,
+    0.2209,
+    0.8651,
+    1.0
+   ],
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "table-lamp",
+   "card_id": "table-lamp-aliexpress-solid-wood-table-lamp-045552",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {},
+   "size_src": "plan centre + z, slot envelope r 0.15 (card has no dimensions)",
+   "boxes3d": [
+    {
+     "box": [
+      2.57,
+      2.87,
+      6.37,
+      6.67,
+      0.8,
+      1.35
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.5738,
+    0.6599,
+    0.3833,
+    0.6645
+   ],
+   "uv_clipped": [
+    0.5738,
+    0.6599,
+    0.3833,
+    0.6645
+   ],
+   "px": [
+    1575,
+    588,
+    1796,
+    1013
+   ],
+   "px_area": 92790,
+   "label": 14,
+   "note": null
+  },
+  {
+   "slot": "framed-art",
+   "card_id": "framed-art-aliexpress-misty-landscape-386242-work",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 60.0,
+    "depth": 0.1,
+    "height": 40.0
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      2.65,
+      3.25,
+      6.35,
+      6.351,
+      1.375,
+      1.775
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.6039,
+    0.7613,
+    0.1929,
+    0.3825
+   ],
+   "uv_clipped": [
+    0.6039,
+    0.7613,
+    0.1929,
+    0.3825
+   ],
+   "px": [
+    1643,
+    295,
+    2072,
+    586
+   ],
+   "px_area": 119478,
+   "label": 15,
+   "note": null
+  },
+  {
+   "slot": "key-tray",
+   "card_id": "key-tray-cj-oval-solid-wood-tray-20x12",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 20.0,
+    "depth": 11.8,
+    "height": 2.0
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      2.9,
+      3.1,
+      6.441,
+      6.559,
+      0.8,
+      0.82
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.6679,
+    0.7256,
+    0.6376,
+    0.6592
+   ],
+   "uv_clipped": [
+    0.6679,
+    0.7256,
+    0.6376,
+    0.6592
+   ],
+   "px": [
+    1817,
+    975,
+    1975,
+    1010
+   ],
+   "px_area": 4509,
+   "label": 16,
+   "note": null
+  },
+  {
+   "slot": "console-vessel",
+   "card_id": "sill-vase-cj-cream-fluted-column-25",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 8.5,
+    "depth": 8.5,
+    "height": 24.7
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      3.1775,
+      3.2625,
+      6.4575,
+      6.5425,
+      0.8,
+      1.047
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.7449,
+    0.773,
+    0.5336,
+    0.6607
+   ],
+   "uv_clipped": [
+    0.7449,
+    0.773,
+    0.5336,
+    0.6607
+   ],
+   "px": [
+    2030,
+    817,
+    2098,
+    1010
+   ],
+   "px_area": 13024,
+   "label": 17,
+   "note": null
+  },
+  {
+   "slot": "ceiling-light",
+   "card_id": "ceiling-light-aliexpress-pleated-cone-shade-41",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 41.0,
+    "depth": 41.0
+   },
+   "size_src": "card W, plan z for the height",
+   "boxes3d": [
+    {
+     "box": [
+      1.995,
+      2.405,
+      7.845,
+      8.255,
+      2.75,
+      3.0
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.0291,
+    0.4076,
+    -2.0063,
+    -0.8995
+   ],
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "runner-rug",
+   "card_id": null,
+   "option": null,
+   "placeholder": true,
+   "card_cm": {},
+   "size_src": "FB43 placeholder: plan envelope (no card)",
+   "boxes3d": [
+    {
+     "box": [
+      1.7,
+      2.5,
+      6.75,
+      9.45,
+      0.0,
+      0.012
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.3387,
+    0.5508,
+    1.0269,
+    1.0737
+   ],
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "gallery-art",
+   "card_id": "gallery-art-aliexpress-antique-botanical-posters-prints-710412",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {},
+   "size_src": "plan envelope (card has no dimensions)",
+   "boxes3d": [
+    {
+     "box": [
+      1.7,
+      1.73,
+      14.0,
+      15.6,
+      1.2,
+      1.7
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": null,
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "picture-lights",
+   "card_id": "pool-aliexpress-satin-gold-rechargeable-picture-light-40",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 40.0
+   },
+   "size_src": "card W, plan for the rest; pair card: two items in the plan box",
+   "boxes3d": [
+    {
+     "box": [
+      1.7,
+      1.85,
+      14.225,
+      14.625,
+      1.74,
+      1.82
+     ],
+     "shape": "box"
+    },
+    {
+     "box": [
+      1.7,
+      1.85,
+      14.975,
+      15.375,
+      1.74,
+      1.82
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": null,
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "ceiling-lights",
+   "card_id": "ceiling-lights-aliexpress-scalloped-pleated-shade-26-pair",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 26.0,
+    "depth": 26.0,
+    "height": 18.5
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      2.27,
+      2.53,
+      11.57,
+      11.83,
+      2.515,
+      2.7
+     ],
+     "shape": "cyl"
+    },
+    {
+     "box": [
+      2.27,
+      2.53,
+      14.97,
+      15.23,
+      2.515,
+      2.7
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": null,
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "gallery-stool",
+   "card_id": "gallery-stool-cj-cane-seat-round-stool-32x45",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 32.0,
+    "depth": 32.0,
+    "height": 45.0
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      1.72,
+      2.04,
+      14.03,
+      14.35,
+      0.0,
+      0.45
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": null,
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  }
+ ],
+ "missing": [],
+ "no_product": [
+  {
+   "slot": "planter",
+   "why": "no pick (buyable: [])"
+  },
+  {
+   "slot": "storage-boxes",
+   "why": "no pick (buyable: [])"
+  },
+  {
+   "slot": "umbrella-stand",
+   "why": "no pick (buyable: [])"
+  },
+  {
+   "slot": "door-mat",
+   "why": "no pick (buyable: [])"
+  },
+  {
+   "slot": "exterior-wall-light",
+   "why": "no pick (buyable: [])"
+  }
+ ],
+ "not_visible": [
+  "basket",
+  "ceiling-light",
+  "runner-rug",
+  "gallery-art",
+  "picture-lights",
+  "ceiling-lights",
+  "gallery-stool"
+ ],
+ "sources": {
+  "house_plan": "docs/house-plan.json (rooms, footprint.porch, openings, windows, fixed_1_1, cameras)",
+  "slots": [
+   "data/slots/corridor.json",
+   "data/slots/hall.json"
+  ],
+  "selection": [
+   "data/selections/hall.modern-country.json",
+   "data/selections/corridor.modern-country.json"
+  ],
+  "brief": "briefs/scene-modern-country-hall-<date>.md (missing; until then: briefs/four-styles-rooms-stage1-2026-12-04.md)",
+  "cards": [
+   "basket-aliexpress-seagrass-belly-handles-l-32x27-827735",
+   "bench-cushion-aliexpress-linen-look-flat-cushion-110x35x3",
+   "bench-throw-cj-cotton-waffle-blanket-150x200",
+   "ceiling-light-aliexpress-pleated-cone-shade-41",
+   "ceiling-lights-aliexpress-scalloped-pleated-shade-26-pair",
+   "framed-art-aliexpress-misty-landscape-386242-work",
+   "gallery-art-aliexpress-antique-botanical-posters-prints-710412",
+   "gallery-stool-cj-cane-seat-round-stool-32x45",
+   "key-tray-cj-oval-solid-wood-tray-20x12",
+   "pool-aliexpress-satin-gold-rechargeable-picture-light-40",
+   "sill-vase-cj-cream-fluted-column-25",
+   "table-lamp-aliexpress-solid-wood-table-lamp-045552",
+   "wall-hooks-cj-light-wood-rail-5-brass-pegs-58",
+   "wall-sconce-aliexpress-brass-candle-arm-fabric-shade-043730"
+  ],
+  "method": "clay_mbmc.py / clay_kids.py, generalised"
+ },
+ "shell_note": "house-plan base geometry (interior faces, 0.35 window reveals, closed leaves per the plan); style finishes (panelling, colour blocks, stone, arches) are the brief's words for the plate, not drawn here",
+ "plate_labels": [
+  "fixed-bench",
+  "fixed-console",
+  "shell-ceiling",
+  "shell-floor",
+  "shell-rail",
+  "shell-reveal",
+  "shell-wainscot",
+  "shell-wall",
+  "shell-window"
+ ],
+ "architecture": {
+  "src": "docs/proposals/fb118-room-architecture-2026-12-18.json",
+  "drawn": [
+   "ceiling flat to 3.0",
+   "builtin light well lined in sage V-groove boards [0.95, 1.85, 6.7, 8.3, 3.0, 3.45]",
+   "wainscot to 1.1 with cap rail on all walls"
+  ],
+  "in_view": [
+   "shell-ceiling",
+   "shell-floor",
+   "shell-rail",
+   "shell-reveal",
+   "shell-wainscot",
+   "shell-wall",
+   "shell-window"
+  ]
+ }
+}

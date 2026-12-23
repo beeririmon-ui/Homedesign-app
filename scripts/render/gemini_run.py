@@ -549,13 +549,15 @@ def runlist(a):
     known, seen = {j['id'] for j in inpk}, set()
     done = {(d['style'], d['frame'], d['slot']) for d in (doc.get('refresh') or {}).get('done') or []}
     res, fails = [], []
+    from registry_gate import Gate  # REG1: no superseded or rejected picture is ever fed to a paid call
+    gate = Gate()
     for j in jobs:
         if j not in inpk:
             continue
         seen.add(j['id'])
         if j['provider'] != a.provider:
             continue
-        why = []
+        why = gate.why(j) if j['provider'] != 'code' else []
         if j['provider'] != 'code':
             pr = j.get('prompt') or ''
             if not pr.strip():

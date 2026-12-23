@@ -1,0 +1,878 @@
+{
+ "job": "R-japandi-work-W0-clay-all-0",
+ "style": "japandi",
+ "room": "work",
+ "frame": "W0",
+ "tool": "scripts/render/clay_fb101.py",
+ "image_calls": 0,
+ "camera": {
+  "id": "W0",
+  "loc": [
+   -0.825,
+   9.85,
+   1.1
+  ],
+  "yaw_deg_left": 0.0,
+  "u0": 0.5,
+  "v0": 0.46,
+  "lens_mm": 24,
+  "tilt": 0,
+  "src": "docs/house-plan.json cameras.W0",
+  "job_camera": "docs/house-plan.json cameras.W0: loc [-0.825, 9.85, 1.1], yaw 0, u0 0.5, v0 0.46",
+  "note": null,
+  "projection": "u = u0 + 0.6667 x/d, v = v0 + 1.1852 (Hc - Z)/d; the camera frame fills the canvas (as clay_mbmc.py); uv below are frame fractions of this camera, px = uv x canvas"
+ },
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box_registry": [
+  77.49,
+  43.43,
+  2642.51,
+  1486.57
+ ],
+ "depth": "depth.png: uint16 planar forward distance d in metres x 5000; 65535 = nothing",
+ "ids": {
+  "file": "ids-W0.png",
+  "json": "ids-W0.json",
+  "labels": 19,
+  "dtype": "uint8",
+  "rule": "one label per slot id (masks.ids_masks); fixed furniture as fixed-<slot>, the shell as shell-*"
+ },
+ "fixed": [
+  {
+   "name": "fixed-desk",
+   "box": [
+    -1.625,
+    -0.025,
+    6.35,
+    6.95,
+    0.72,
+    0.76
+   ],
+   "src": "top"
+  },
+  {
+   "name": "fixed-desk",
+   "box": [
+    -1.605,
+    -0.045,
+    6.37,
+    6.93,
+    0.0,
+    0.72
+   ],
+   "src": "body"
+  },
+  {
+   "name": "fixed-shelf",
+   "box": [
+    -1.625,
+    -0.025,
+    6.35,
+    6.6,
+    1.6,
+    1.62
+   ],
+   "src": "plan_m"
+  },
+  {
+   "name": "fixed-chair",
+   "box": [
+    -1.045,
+    -0.605,
+    7.08,
+    7.52,
+    0.0,
+    0.45
+   ],
+   "src": "chair seat"
+  },
+  {
+   "name": "fixed-chair",
+   "box": [
+    -1.045,
+    -0.605,
+    7.5,
+    7.52,
+    0.45,
+    0.85
+   ],
+   "src": "chair back"
+  }
+ ],
+ "fixed_notes": [
+  "selection fixed text: plan b, not sold: a smoked-oak desk-shelf wall to wall, and a natural-oak chair"
+ ],
+ "products": [
+  {
+   "slot": "desk-lamp",
+   "card_id": "table-lamp-aliexpress-ceramic-table-lamp-bedside-570257",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 40.0,
+    "depth": 48.0
+   },
+   "size_src": "card W, plan z for the height",
+   "boxes3d": [
+    {
+     "box": [
+      -0.5,
+      -0.1,
+      6.34,
+      6.82,
+      0.76,
+      1.25
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.5617,
+    0.6595,
+    0.4013,
+    0.593
+   ],
+   "uv_clipped": [
+    0.5617,
+    0.6595,
+    0.4013,
+    0.593
+   ],
+   "px": [
+    1528,
+    614,
+    1795,
+    908
+   ],
+   "px_area": 77421,
+   "label": 7,
+   "note": null
+  },
+  {
+   "slot": "wall-sconce",
+   "card_id": "wall-sconce-aliexpress-travertine-walnut-cylinder-332886-hall",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 6.5,
+    "depth": 11.0,
+    "height": 28.0
+   },
+   "size_src": "card W x H x D",
+   "boxes3d": [
+    {
+     "box": [
+      -2.3,
+      -2.19,
+      6.6175,
+      6.6825,
+      1.56,
+      1.84
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.1896,
+    0.2185,
+    0.1831,
+    0.2913
+   ],
+   "uv_clipped": [
+    0.1896,
+    0.2185,
+    0.1831,
+    0.2913
+   ],
+   "px": [
+    516,
+    280,
+    595,
+    447
+   ],
+   "px_area": 13063,
+   "label": 8,
+   "note": null
+  },
+  {
+   "slot": "bookends",
+   "card_id": "bookends-cj-black-walnut-l-bookend-pair",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 10.0,
+    "depth": 11.8,
+    "height": 15.3
+   },
+   "size_src": "card WxDxH; pair card: two items in the plan box",
+   "boxes3d": [
+    {
+     "box": [
+      -1.004,
+      -0.886,
+      6.44,
+      6.54,
+      1.62,
+      1.773
+     ],
+     "shape": "box"
+    },
+    {
+     "box": [
+      -0.834,
+      -0.716,
+      6.44,
+      6.54,
+      1.62,
+      1.773
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.4639,
+    0.522,
+    0.219,
+    0.2793
+   ],
+   "uv_clipped": [
+    0.4639,
+    0.522,
+    0.219,
+    0.2793
+   ],
+   "px": [
+    1262,
+    335,
+    1421,
+    428
+   ],
+   "px_area": 10502,
+   "label": 9,
+   "note": null
+  },
+  {
+   "slot": "desk-tray",
+   "card_id": "desk-tray-cj-black-walnut-tray-25x16",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 25.5,
+    "depth": 16.5,
+    "height": 1.5
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      -1.4525,
+      -1.1975,
+      6.4925,
+      6.6575,
+      0.76,
+      0.775
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.369,
+    0.426,
+    0.5747,
+    0.5862
+   ],
+   "uv_clipped": [
+    0.369,
+    0.426,
+    0.5747,
+    0.5862
+   ],
+   "px": [
+    1004,
+    879,
+    1160,
+    898
+   ],
+   "px_area": 2677,
+   "label": 10,
+   "note": null
+  },
+  {
+   "slot": "desk-organizer",
+   "card_id": "desk-organizer-cj-walnut-beech-square-pen-cup-8x11",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 8.0,
+    "depth": 8.0,
+    "height": 11.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      -1.36,
+      -1.28,
+      6.51,
+      6.59,
+      0.79,
+      0.9
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.3906,
+    0.4092,
+    0.531,
+    0.5727
+   ],
+   "uv_clipped": [
+    0.3906,
+    0.4092,
+    0.531,
+    0.5727
+   ],
+   "px": [
+    1066,
+    812,
+    1111,
+    877
+   ],
+   "px_area": 2883,
+   "label": 11,
+   "note": null
+  },
+  {
+   "slot": "shelf-boxes",
+   "card_id": "shelf-boxes-aliexpress-seagrass-lidded-box-32x22-pair",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 32.0,
+    "depth": 22.0,
+    "height": 13.0
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      -1.51,
+      -1.19,
+      6.38,
+      6.6,
+      1.62,
+      1.75
+     ],
+     "shape": "box"
+    },
+    {
+     "box": [
+      -0.46,
+      -0.14,
+      6.38,
+      6.6,
+      1.62,
+      1.75
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.3595,
+    0.6405,
+    0.223,
+    0.2824
+   ],
+   "uv_clipped": [
+    0.3595,
+    0.6405,
+    0.223,
+    0.2824
+   ],
+   "px": [
+    978,
+    341,
+    1743,
+    415
+   ],
+   "px_area": 27071,
+   "label": 12,
+   "note": null
+  },
+  {
+   "slot": "waste-basket",
+   "card_id": "waste-basket-aliexpress-washable-kraft-paper-bin-25x40",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 25.0,
+    "depth": 25.0,
+    "height": 30.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      -0.475,
+      -0.225,
+      6.575,
+      6.825,
+      0.0,
+      0.3
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.5712,
+    0.6322,
+    0.7495,
+    0.891
+   ],
+   "uv_clipped": [
+    0.5712,
+    0.6322,
+    0.7495,
+    0.891
+   ],
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "basket",
+   "card_id": "basket-cj-jute-cotton-rope-cylinder-30-work",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 30.0,
+    "depth": 30.0,
+    "height": 30.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      -1.4,
+      -1.1,
+      6.47,
+      6.77,
+      0.0,
+      0.3
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.3755,
+    0.4458,
+    0.7405,
+    0.8833
+   ],
+   "uv_clipped": [
+    0.3755,
+    0.4458,
+    0.7405,
+    0.8833
+   ],
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "framed-art",
+   "card_id": "framed-art-aliexpress-japanese-wabi-sabi-tree-176323-work",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {},
+   "size_src": "plan envelope (card has no dimensions)",
+   "boxes3d": [
+    {
+     "box": [
+      -1.125,
+      -0.525,
+      6.35,
+      6.38,
+      0.98,
+      1.48
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.4424,
+    0.5576,
+    0.3302,
+    0.501
+   ],
+   "uv_clipped": [
+    0.4424,
+    0.5576,
+    0.3302,
+    0.501
+   ],
+   "px": [
+    1203,
+    505,
+    1518,
+    768
+   ],
+   "px_area": 82845,
+   "label": 13,
+   "note": null
+  },
+  {
+   "slot": "curtains",
+   "card_id": "curtains-aliexpress-natural-linen-curtains-84-784378",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {},
+   "size_src": "plan envelope (card has no dimensions)",
+   "boxes3d": [
+    {
+     "box": [
+      -2.3,
+      -2.18,
+      7.03,
+      7.25,
+      0.0,
+      2.82
+     ],
+     "shape": "box"
+    },
+    {
+     "box": [
+      -2.3,
+      -2.18,
+      8.35,
+      8.57,
+      0.0,
+      2.82
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    -0.2682,
+    0.1797,
+    -1.1326,
+    1.4785
+   ],
+   "uv_clipped": [
+    0.0,
+    0.1797,
+    0.0,
+    1.0
+   ],
+   "px": [
+    331,
+    0,
+    490,
+    1471
+   ],
+   "px_area": 231035,
+   "label": 14,
+   "note": null
+  },
+  {
+   "slot": "shelf-object",
+   "card_id": "shelf-object-cj-burnt-paulownia-footed-bowl-23",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 23.0,
+    "depth": 23.0,
+    "height": 9.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      -0.305,
+      -0.075,
+      6.355,
+      6.585,
+      1.62,
+      1.71
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.5992,
+    0.6531,
+    0.2386,
+    0.2837
+   ],
+   "uv_clipped": [
+    0.5992,
+    0.6531,
+    0.2386,
+    0.2837
+   ],
+   "px": [
+    1743,
+    367,
+    1765,
+    414
+   ],
+   "px_area": 982,
+   "label": 15,
+   "note": null
+  },
+  {
+   "slot": "shelf-vase",
+   "card_id": "shelf-vase-cj-coarse-sand-white-tall",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 19.0,
+    "depth": 19.0,
+    "height": 30.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      -0.575,
+      -0.385,
+      6.375,
+      6.565,
+      1.62,
+      1.92
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.548,
+    0.5893,
+    0.1642,
+    0.2826
+   ],
+   "uv_clipped": [
+    0.548,
+    0.5893,
+    0.1642,
+    0.2826
+   ],
+   "px": [
+    1494,
+    251,
+    1597,
+    414
+   ],
+   "px_area": 13909,
+   "label": 16,
+   "note": null
+  },
+  {
+   "slot": "desk-dish",
+   "card_id": "desk-dish-aliexpress-retro-raw-rim-dish-8-5",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 8.5,
+    "depth": 8.5,
+    "height": 2.5
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      -0.4925,
+      -0.4075,
+      6.7375,
+      6.8225,
+      0.76,
+      0.785
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.5712,
+    0.5919,
+    0.5799,
+    0.5931
+   ],
+   "uv_clipped": [
+    0.5712,
+    0.5919,
+    0.5799,
+    0.5931
+   ],
+   "px": [
+    1577,
+    890,
+    1608,
+    908
+   ],
+   "px_area": 265,
+   "label": 17,
+   "note": null
+  },
+  {
+   "slot": "chair-throw",
+   "card_id": "throw-cj-cotton-gauze-fringe-200x230-linen",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 230.0,
+    "depth": 200.0
+   },
+   "size_src": "plan point + slot envelope r 0.15 (flat cloth card 230 x 200 cm, gathered/draped)",
+   "boxes3d": [
+    {
+     "box": [
+      -0.975,
+      -0.675,
+      7.15,
+      7.45,
+      0.45,
+      0.88
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.4583,
+    0.5417,
+    0.5566,
+    0.781
+   ],
+   "uv_clipped": [
+    0.4583,
+    0.5417,
+    0.5566,
+    0.781
+   ],
+   "px": [
+    1247,
+    852,
+    1474,
+    897
+   ],
+   "px_area": 9987,
+   "label": 18,
+   "note": null
+  },
+  {
+   "slot": "rug",
+   "card_id": null,
+   "option": null,
+   "placeholder": true,
+   "card_cm": {},
+   "size_src": "FB43 placeholder: plan envelope (no card)",
+   "boxes3d": [
+    {
+     "box": [
+      -1.725,
+      0.075,
+      6.95,
+      9.05,
+      0.0,
+      0.012
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    -0.25,
+    1.25,
+    0.9046,
+    2.0896
+   ],
+   "uv_clipped": [
+    0.0,
+    1.0,
+    0.9046,
+    1.0
+   ],
+   "px": [
+    677,
+    1384,
+    2044,
+    1530
+   ],
+   "px_area": 131984,
+   "label": 19,
+   "note": null
+  }
+ ],
+ "missing": [],
+ "no_product": [
+  {
+   "slot": "pendant",
+   "why": "no pick (buyable: none)"
+  },
+  {
+   "slot": "planter",
+   "why": "no pick (buyable: none)"
+  },
+  {
+   "slot": "magazine-holder",
+   "why": "no pick (buyable: none)"
+  }
+ ],
+ "not_visible": [
+  "waste-basket",
+  "basket"
+ ],
+ "sources": {
+  "house_plan": "docs/house-plan.json (rooms, footprint.porch, openings, windows, fixed_1_1, cameras)",
+  "slots": [
+   "data/slots/work.json"
+  ],
+  "selection": [
+   "data/selections/work.japandi.json"
+  ],
+  "brief": "briefs/scene-japandi-work-2026-12-17.md",
+  "cards": [
+   "basket-cj-jute-cotton-rope-cylinder-30-work",
+   "bookends-cj-black-walnut-l-bookend-pair",
+   "curtains-aliexpress-natural-linen-curtains-84-784378",
+   "desk-dish-aliexpress-retro-raw-rim-dish-8-5",
+   "desk-organizer-cj-walnut-beech-square-pen-cup-8x11",
+   "desk-tray-cj-black-walnut-tray-25x16",
+   "framed-art-aliexpress-japanese-wabi-sabi-tree-176323-work",
+   "shelf-boxes-aliexpress-seagrass-lidded-box-32x22-pair",
+   "shelf-object-cj-burnt-paulownia-footed-bowl-23",
+   "shelf-vase-cj-coarse-sand-white-tall",
+   "table-lamp-aliexpress-ceramic-table-lamp-bedside-570257",
+   "throw-cj-cotton-gauze-fringe-200x230-linen",
+   "wall-sconce-aliexpress-travertine-walnut-cylinder-332886-hall",
+   "waste-basket-aliexpress-washable-kraft-paper-bin-25x40"
+  ],
+  "method": "clay_mbmc.py / clay_kids.py, generalised"
+ },
+ "shell_note": "house-plan base geometry (interior faces, 0.35 window reveals, closed leaves per the plan); style finishes (panelling, colour blocks, stone, arches) are the brief's words for the plate, not drawn here",
+ "plate_labels": [
+  "fixed-chair",
+  "fixed-desk",
+  "fixed-shelf",
+  "shell-ceiling",
+  "shell-floor",
+  "shell-reveal",
+  "shell-wall",
+  "shell-window"
+ ],
+ "architecture": {
+  "src": "docs/proposals/fb118-room-architecture-2026-12-18.json",
+  "drawn": [
+   "ceiling flat to 2.8",
+   "window W-work sill 0.45 head 1.65 flat reveal 0.45"
+  ],
+  "in_view": [
+   "shell-floor",
+   "shell-wall",
+   "shell-window"
+  ]
+ }
+}

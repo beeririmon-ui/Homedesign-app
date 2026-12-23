@@ -1,0 +1,1219 @@
+{
+ "job": "R-boho-kitchen-D2-clay-all-0",
+ "style": "boho",
+ "room": "kitchen",
+ "frame": "D2",
+ "tool": "scripts/render/clay_fb101.py",
+ "image_calls": 0,
+ "camera": {
+  "id": "D2",
+  "loc": [
+   2.8,
+   3.8,
+   1.1
+  ],
+  "yaw_deg_left": -91.0,
+  "u0": 0.52,
+  "v0": 0.43,
+  "lens_mm": 24,
+  "tilt": 0,
+  "src": "docs/house-plan.json cameras.D2",
+  "job_camera": "docs/house-plan.json cameras.D2: loc [2.8, 3.8, 1.1], yaw -91, u0 0.52, v0 0.43",
+  "note": null,
+  "projection": "u = u0 + 0.6667 x/d, v = v0 + 1.1852 (Hc - Z)/d; the camera frame fills the canvas (as clay_mbmc.py); uv below are frame fractions of this camera, px = uv x canvas"
+ },
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box_registry": [
+  77.49,
+  43.43,
+  2642.51,
+  1486.57
+ ],
+ "depth": "depth.png: uint16 planar forward distance d in metres x 5000; 65535 = nothing",
+ "ids": {
+  "file": "ids-D2.png",
+  "json": "ids-D2.json",
+  "labels": 21,
+  "dtype": "uint8",
+  "rule": "one label per slot id (masks.ids_masks); fixed furniture as fixed-<slot>, the shell as shell-*"
+ },
+ "fixed": [
+  {
+   "name": "fixed-dining-table",
+   "box": [
+    3.8,
+    5.4,
+    1.225,
+    2.075,
+    0.71,
+    0.75
+   ],
+   "src": "top"
+  },
+  {
+   "name": "fixed-dining-table",
+   "box": [
+    3.83,
+    3.87,
+    1.255,
+    1.295,
+    0.0,
+    0.71
+   ],
+   "src": "leg"
+  },
+  {
+   "name": "fixed-dining-table",
+   "box": [
+    3.83,
+    3.87,
+    2.005,
+    2.045,
+    0.0,
+    0.71
+   ],
+   "src": "leg"
+  },
+  {
+   "name": "fixed-dining-table",
+   "box": [
+    5.33,
+    5.37,
+    1.255,
+    1.295,
+    0.0,
+    0.71
+   ],
+   "src": "leg"
+  },
+  {
+   "name": "fixed-dining-table",
+   "box": [
+    5.33,
+    5.37,
+    2.005,
+    2.045,
+    0.0,
+    0.71
+   ],
+   "src": "leg"
+  },
+  {
+   "name": "fixed-dining-chairs",
+   "box": [
+    3.88,
+    4.32,
+    0.68,
+    1.12,
+    0.0,
+    0.45
+   ],
+   "src": "chair seat"
+  },
+  {
+   "name": "fixed-dining-chairs",
+   "box": [
+    3.88,
+    4.32,
+    0.68,
+    0.7,
+    0.45,
+    0.76
+   ],
+   "src": "chair back"
+  },
+  {
+   "name": "fixed-dining-chairs",
+   "box": [
+    4.68,
+    5.12,
+    0.68,
+    1.12,
+    0.0,
+    0.45
+   ],
+   "src": "chair seat"
+  },
+  {
+   "name": "fixed-dining-chairs",
+   "box": [
+    4.68,
+    5.12,
+    0.68,
+    0.7,
+    0.45,
+    0.76
+   ],
+   "src": "chair back"
+  },
+  {
+   "name": "fixed-dining-bench",
+   "box": [
+    3.9,
+    5.3,
+    2.3,
+    2.65,
+    0.0,
+    0.45
+   ],
+   "src": "plan_m"
+  },
+  {
+   "name": "fixed-kitchen-run",
+   "box": [
+    6.63,
+    7.25,
+    0.75,
+    4.2,
+    0,
+    0.9
+   ],
+   "src": "lower units"
+  },
+  {
+   "name": "fixed-kitchen-run",
+   "box": [
+    6.75,
+    7.25,
+    2.15,
+    3.05,
+    1.55,
+    3.0
+   ],
+   "src": "hood"
+  },
+  {
+   "name": "fixed-kitchen-run",
+   "box": [
+    7.0,
+    7.25,
+    0.75,
+    2.05,
+    1.52,
+    1.55
+   ],
+   "src": "shelf"
+  },
+  {
+   "name": "fixed-kitchen-run",
+   "box": [
+    7.0,
+    7.25,
+    3.15,
+    4.2,
+    1.52,
+    1.55
+   ],
+   "src": "shelf"
+  },
+  {
+   "name": "fixed-kitchen-run",
+   "box": [
+    6.63,
+    7.25,
+    4.2,
+    6.2,
+    0,
+    2.4
+   ],
+   "src": "tall units"
+  },
+  {
+   "name": "fixed-kitchen-run",
+   "box": [
+    3.95,
+    6.63,
+    5.58,
+    6.2,
+    0,
+    2.4
+   ],
+   "src": "west tall run"
+  }
+ ],
+ "fixed_notes": [
+  "selection fixed text: not sold, not counted: a round mango table of 120 in place of the 160x85 table and the bench, and four cane chairs. in d1 the back of a cane chair, cut at the bottom-left edge, is the foreground in place of the bench"
+ ],
+ "products": [
+  {
+   "slot": "dining-pendant",
+   "card_id": "dining-pendant-aliexpress-handwoven-bamboo-wave-50x27-317791",
+   "option": {
+    "color": "white-line",
+    "size": "50"
+   },
+   "placeholder": false,
+   "card_cm": {
+    "width": 50.0,
+    "depth": 50.0,
+    "height": 27.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      4.35,
+      4.85,
+      1.4,
+      1.9,
+      1.53,
+      1.8
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    -0.5529,
+    -0.1199,
+    -0.1202,
+    0.1773
+   ],
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "table-runner",
+   "card_id": "table-runner-aliexpress-boho-macrame-table-runners-263532-dining",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {},
+   "size_src": "plan envelope (card has no dimensions)",
+   "boxes3d": [
+    {
+     "box": [
+      3.9,
+      5.3,
+      1.47,
+      1.83,
+      0.75,
+      0.753
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    -0.9584,
+    -0.0245,
+    0.5968,
+    0.8216
+   ],
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "centerpiece-vase",
+   "card_id": "vase-cj-white-textured-jar",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 16.0,
+    "depth": 16.0,
+    "height": 28.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      4.52,
+      4.68,
+      1.57,
+      1.73,
+      0.753,
+      1.033
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    -0.3763,
+    -0.2403,
+    0.4731,
+    0.6747
+   ],
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "candle-holders",
+   "card_id": "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 13.0,
+    "depth": 13.0,
+    "height": 8.5
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      4.155,
+      4.285,
+      1.545,
+      1.675,
+      0.753,
+      0.838
+     ],
+     "shape": "cyl"
+    },
+    {
+     "box": [
+      4.275,
+      4.405,
+      1.635,
+      1.765,
+      0.753,
+      0.838
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    -0.6346,
+    -0.3563,
+    0.6279,
+    0.7426
+   ],
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "curtains",
+   "card_id": "pool-cj-linen-look-tassel-curtain",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 150.0,
+    "height": 260.0
+   },
+   "size_src": "plan stack footprint, card drop 260 cm from the plan top",
+   "boxes3d": [
+    {
+     "box": [
+      4.75,
+      4.95,
+      0.0,
+      0.1,
+      0.22,
+      2.82
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    -0.8369,
+    -0.6748,
+    -0.6524,
+    0.9838
+   ],
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "dining-rug",
+   "card_id": null,
+   "option": null,
+   "placeholder": true,
+   "card_cm": {},
+   "size_src": "FB43 placeholder: plan envelope (no card)",
+   "boxes3d": [
+    {
+     "box": [
+      3.45,
+      5.75,
+      0.55,
+      2.75,
+      0.0,
+      0.012
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    -3.1448,
+    0.2695,
+    0.8699,
+    2.6278
+   ],
+   "uv_clipped": [
+    0.0,
+    0.2695,
+    0.8699,
+    1.0
+   ],
+   "px": [
+    462,
+    1331,
+    734,
+    1530
+   ],
+   "px_area": 23439,
+   "label": 7,
+   "note": null
+  },
+  {
+   "slot": "framed-art",
+   "card_id": "framed-art-aliexpress-boho-palm-arch-pair-658063",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 108.0,
+    "depth": 0.1,
+    "height": 70.0
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      7.249,
+      7.25,
+      0.66,
+      1.74,
+      1.58,
+      2.28
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.0318,
+    0.1971,
+    0.1117,
+    0.3011
+   ],
+   "uv_clipped": [
+    0.0318,
+    0.1971,
+    0.1117,
+    0.3011
+   ],
+   "px": [
+    87,
+    171,
+    537,
+    462
+   ],
+   "px_area": 111083,
+   "label": 8,
+   "note": null
+  },
+  {
+   "slot": "open-shelf-ceramics",
+   "card_id": "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 15.5,
+    "depth": 12.5,
+    "height": 24.0
+   },
+   "size_src": "card WxDxH; pair card: two items in the plan box",
+   "boxes3d": [
+    {
+     "box": [
+      7.095,
+      7.25,
+      1.4975,
+      1.6225,
+      1.58,
+      1.82
+     ],
+     "shape": "box"
+    },
+    {
+     "box": [
+      7.095,
+      7.25,
+      1.6375,
+      1.7625,
+      1.58,
+      1.82
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.1475,
+    0.2006,
+    0.2294,
+    0.3011
+   ],
+   "uv_clipped": [
+    0.1475,
+    0.2006,
+    0.2294,
+    0.3011
+   ],
+   "px": [
+    401,
+    351,
+    547,
+    462
+   ],
+   "px_area": 15678,
+   "label": 9,
+   "note": null
+  },
+  {
+   "slot": "kitchen-sconce",
+   "card_id": "kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 20.0,
+    "height": 15.0
+   },
+   "size_src": "card W x H, depth = min(W, 22 cm)",
+   "boxes3d": [
+    {
+     "box": [
+      7.05,
+      7.25,
+      1.7,
+      1.9,
+      1.975,
+      2.125
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.176,
+    0.2215,
+    0.1416,
+    0.1952
+   ],
+   "uv_clipped": [
+    0.176,
+    0.2215,
+    0.1416,
+    0.1952
+   ],
+   "px": [
+    479,
+    217,
+    603,
+    300
+   ],
+   "px_area": 9433,
+   "label": 10,
+   "note": null
+  },
+  {
+   "slot": "sink-set",
+   "card_id": "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 7.5,
+    "depth": 7.5,
+    "height": 16.5
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      7.0875,
+      7.1625,
+      1.7125,
+      1.7875,
+      0.9,
+      1.065
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.1809,
+    0.1982,
+    0.4396,
+    0.4858
+   ],
+   "uv_clipped": [
+    0.1809,
+    0.1982,
+    0.4396,
+    0.4858
+   ],
+   "px": [
+    492,
+    673,
+    540,
+    744
+   ],
+   "px_area": 3392,
+   "label": 11,
+   "note": null
+  },
+  {
+   "slot": "utensil-crock",
+   "card_id": "desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {},
+   "size_src": "plan centre + z, slot envelope r 0.07 (card has no dimensions)",
+   "boxes3d": [
+    {
+     "box": [
+      7.01,
+      7.15,
+      1.91,
+      2.05,
+      0.9,
+      1.32
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.2066,
+    0.2382,
+    0.3676,
+    0.4868
+   ],
+   "uv_clipped": [
+    0.2066,
+    0.2382,
+    0.3676,
+    0.4868
+   ],
+   "px": [
+    573,
+    562,
+    639,
+    745
+   ],
+   "px_area": 12012,
+   "label": 12,
+   "note": null
+  },
+  {
+   "slot": "cutting-boards",
+   "card_id": "cutting-boards-cj-acacia-paddle-pair-43-35",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 25.0,
+    "depth": 1.5,
+    "height": 43.0
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      7.235,
+      7.25,
+      1.865,
+      2.115,
+      0.9,
+      1.33
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.2152,
+    0.2542,
+    0.3681,
+    0.4839
+   ],
+   "uv_clipped": [
+    0.2152,
+    0.2542,
+    0.3681,
+    0.4839
+   ],
+   "px": [
+    630,
+    563,
+    692,
+    741
+   ],
+   "px_area": 9441,
+   "label": 13,
+   "note": null
+  },
+  {
+   "slot": "condiment-set",
+   "card_id": "condiment-set-cj-kiln-stoneware-oil-cruet-trio",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 10.0,
+    "depth": 8.0,
+    "height": 18.0
+   },
+   "size_src": "card WxDxH; pair card: two items in the plan box",
+   "boxes3d": [
+    {
+     "box": [
+      7.08,
+      7.16,
+      3.035,
+      3.135,
+      0.9,
+      1.08
+     ],
+     "shape": "box"
+    },
+    {
+     "box": [
+      7.08,
+      7.16,
+      3.145,
+      3.245,
+      0.9,
+      1.08
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.3888,
+    0.4233,
+    0.4354,
+    0.4856
+   ],
+   "uv_clipped": [
+    0.3888,
+    0.4233,
+    0.4354,
+    0.4856
+   ],
+   "px": [
+    1058,
+    666,
+    1152,
+    744
+   ],
+   "px_area": 7237,
+   "label": 14,
+   "note": null
+  },
+  {
+   "slot": "bowl",
+   "card_id": "bowl-cj-speckled-stoneware-rattan-handle-bowl-19",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 23.0,
+    "depth": 19.5,
+    "height": 5.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      6.9725,
+      7.1675,
+      3.435,
+      3.665,
+      0.9,
+      0.95
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.4499,
+    0.4877,
+    0.4707,
+    0.4869
+   ],
+   "uv_clipped": [
+    0.4499,
+    0.4877,
+    0.4707,
+    0.4869
+   ],
+   "px": [
+    1224,
+    720,
+    1328,
+    745
+   ],
+   "px_area": 2580,
+   "label": 15,
+   "note": null
+  },
+  {
+   "slot": "paper-towel-holder",
+   "card_id": "paper-towel-holder-aliexpress-1pc-bamboo-paper-towel-316063",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {},
+   "size_src": "plan centre + z, slot envelope r 0.15 (card has no dimensions)",
+   "boxes3d": [
+    {
+     "box": [
+      6.97,
+      7.27,
+      3.9,
+      4.2,
+      0.9,
+      1.24
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.5233,
+    0.5722,
+    0.3902,
+    0.4868
+   ],
+   "uv_clipped": [
+    0.5233,
+    0.5722,
+    0.3902,
+    0.4868
+   ],
+   "px": [
+    1425,
+    597,
+    1551,
+    745
+   ],
+   "px_area": 18539,
+   "label": 16,
+   "note": null
+  },
+  {
+   "slot": "tableware-set",
+   "card_id": "tableware-set-cj-swirl-coarse-pottery-set-23",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 23.0,
+    "depth": 23.0,
+    "height": 14.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      7.005,
+      7.235,
+      3.265,
+      3.495,
+      1.58,
+      1.72
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.4233,
+    0.4624,
+    0.2548,
+    0.3016
+   ],
+   "uv_clipped": [
+    0.4233,
+    0.4624,
+    0.2548,
+    0.3016
+   ],
+   "px": [
+    1158,
+    390,
+    1256,
+    462
+   ],
+   "px_area": 6816,
+   "label": 17,
+   "note": null
+  },
+  {
+   "slot": "mug-set",
+   "card_id": "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 9.8,
+    "height": 9.0
+   },
+   "size_src": "card WxH, plan for the rest",
+   "boxes3d": [
+    {
+     "box": [
+      7.06,
+      7.14,
+      3.691,
+      3.789,
+      1.58,
+      1.67
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.4913,
+    0.5067,
+    0.2713,
+    0.2989
+   ],
+   "uv_clipped": [
+    0.4913,
+    0.5067,
+    0.2713,
+    0.2989
+   ],
+   "px": [
+    1336,
+    415,
+    1379,
+    458
+   ],
+   "px_area": 1847,
+   "label": 18,
+   "note": null
+  },
+  {
+   "slot": "herb-pots",
+   "card_id": "herb-pots-cj-fern-print-terracotta-pot-11-pair",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 11.0,
+    "depth": 11.0,
+    "height": 10.5
+   },
+   "size_src": "card WxDxH; pair card: two items in the plan box",
+   "boxes3d": [
+    {
+     "box": [
+      7.055,
+      7.165,
+      3.945,
+      4.055,
+      1.58,
+      1.685
+     ],
+     "shape": "box"
+    },
+    {
+     "box": [
+      7.055,
+      7.165,
+      4.065,
+      4.175,
+      1.58,
+      1.685
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.5305,
+    0.567,
+    0.2671,
+    0.2998
+   ],
+   "uv_clipped": [
+    0.5305,
+    0.567,
+    0.2671,
+    0.2998
+   ],
+   "px": [
+    1443,
+    409,
+    1543,
+    460
+   ],
+   "px_area": 5015,
+   "label": 19,
+   "note": null
+  },
+  {
+   "slot": "tea-towel",
+   "card_id": "tea-towel-cj-herringbone-fringe-cotton-38x60",
+   "option": {
+    "color": "Brown"
+   },
+   "placeholder": false,
+   "card_cm": {
+    "width": 38.0,
+    "height": 60.0
+   },
+   "size_src": "card WxH, plan for the rest",
+   "boxes3d": [
+    {
+     "box": [
+      6.555,
+      6.6,
+      5.41,
+      5.79,
+      0.88,
+      1.48
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.7888,
+    0.8585,
+    0.3109,
+    0.4989
+   ],
+   "uv_clipped": [
+    0.7888,
+    0.8585,
+    0.3109,
+    0.4989
+   ],
+   "px": [
+    2146,
+    476,
+    2236,
+    764
+   ],
+   "px_area": 25905,
+   "label": 20,
+   "note": null
+  },
+  {
+   "slot": "kitchen-runner",
+   "card_id": null,
+   "option": null,
+   "placeholder": true,
+   "card_cm": {},
+   "size_src": "FB43 placeholder: plan envelope (no card)",
+   "boxes3d": [
+    {
+     "box": [
+      6.08,
+      6.58,
+      1.0,
+      3.8,
+      0.0,
+      0.01
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    -0.0695,
+    0.5084,
+    0.7718,
+    0.8335
+   ],
+   "uv_clipped": [
+    0.0,
+    0.5084,
+    0.7718,
+    0.8335
+   ],
+   "px": [
+    0,
+    1181,
+    1384,
+    1272
+   ],
+   "px_area": 76523,
+   "label": 21,
+   "note": null
+  }
+ ],
+ "missing": [
+  {
+   "slot": "serving-boards",
+   "why": "plan_m without a usable z or x/y: {\"x\": [7.14, 7.25], \"y\": [1.85, 2.13], \"z_note\": \"standing on the counter top; the zone is cutting-boards' base zone, th"
+  }
+ ],
+ "no_product": [
+  {
+   "slot": "floor-vase",
+   "why": "default pick has no card"
+  },
+  {
+   "slot": "canisters",
+   "why": "no pick (buyable: [])"
+  },
+  {
+   "slot": "step-stool",
+   "why": "no pick (buyable: [])"
+  }
+ ],
+ "not_visible": [
+  "dining-pendant",
+  "table-runner",
+  "centerpiece-vase",
+  "candle-holders",
+  "curtains"
+ ],
+ "sources": {
+  "house_plan": "docs/house-plan.json (rooms, footprint.porch, openings, windows, fixed_1_1, cameras)",
+  "slots": [
+   "data/slots/dining-room.json"
+  ],
+  "selection": [
+   "data/selections/dining-room.boho.json"
+  ],
+  "brief": "briefs/scene-boho-dining-2026-12-17.md",
+  "cards": [
+   "bowl-cj-speckled-stoneware-rattan-handle-bowl-19",
+   "candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze",
+   "condiment-set-cj-kiln-stoneware-oil-cruet-trio",
+   "cutting-boards-cj-acacia-paddle-pair-43-35",
+   "desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819",
+   "dining-pendant-aliexpress-handwoven-bamboo-wave-50x27-317791",
+   "framed-art-aliexpress-boho-palm-arch-pair-658063",
+   "herb-pots-cj-fern-print-terracotta-pot-11-pair",
+   "kitchen-sconce-aliexpress-bamboo-lantern-wall-lamp-632341",
+   "mug-set-cj-sandy-stoneware-mug-glazed-rim-set3",
+   "open-shelf-ceramics-cj-patina-clay-pitcher-and-jar",
+   "paper-towel-holder-aliexpress-1pc-bamboo-paper-towel-316063",
+   "pool-cj-linen-look-tassel-curtain",
+   "soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle",
+   "table-runner-aliexpress-boho-macrame-table-runners-263532-dining",
+   "tableware-set-cj-swirl-coarse-pottery-set-23",
+   "tea-towel-cj-herringbone-fringe-cotton-38x60",
+   "vase-cj-white-textured-jar"
+  ],
+  "method": "clay_mbmc.py / clay_kids.py, generalised"
+ },
+ "shell_note": "house-plan base geometry (interior faces, 0.35 window reveals, closed leaves per the plan); style finishes (panelling, colour blocks, stone, arches) are the brief's words for the plate, not drawn here",
+ "plate_labels": [
+  "fixed-dining-bench",
+  "fixed-dining-table",
+  "fixed-kitchen-run",
+  "shell-builtin",
+  "shell-floor",
+  "shell-wall"
+ ],
+ "architecture": {
+  "src": "docs/proposals/fb118-room-architecture-2026-12-18.json",
+  "drawn": [
+   "ceiling flat to 3.0",
+   "window W-dining sill 0.75 head 2.7 flat reveal 0.4",
+   "beams 14x20 every 0.9 axis Y bottom 2.8",
+   "builtin hand-plastered tapering chimney hood with rounded shoulders, to the ceiling (plan hood) [6.75, 7.25, 2.15, 3.05, 1.55, 3.0]",
+   "builtin coffee niche with rounded corners lined in terracotta (plan niche) [6.95, 7.25, 4.55, 5.2, 0.9, 1.6]"
+  ],
+  "in_view": [
+   "shell-builtin",
+   "shell-floor",
+   "shell-wall"
+  ]
+ }
+}
