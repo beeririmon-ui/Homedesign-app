@@ -47,11 +47,20 @@ def _read(p):
         return json.load(f)
 
 
+# A supplier API echoes our own app key inside the URLs it returns (AliExpress: ...?appkey=<our key>). The key is not the
+# secret, but no key is stored in the repo (studio rule): it is cut out of everything the cache writes.
+_APPKEY = re.compile(r"((?:appkey|app_key|appKey)(?:=|%3D))[A-Za-z0-9_-]+")
+
+
+def scrub(text):
+    return _APPKEY.sub(r"\1REDACTED", text)
+
+
 def _write(p, d):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=os.path.dirname(p), prefix=".tmp-")
     with os.fdopen(fd, "w") as f:
-        json.dump(d, f, ensure_ascii=False, indent=1)
+        f.write(scrub(json.dumps(d, ensure_ascii=False, indent=1)))
         f.write("\n")
     os.replace(tmp, p)
 

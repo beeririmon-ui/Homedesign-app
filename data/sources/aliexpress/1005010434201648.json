@@ -3,7 +3,7 @@
  "id": "1005010434201648",
  "sections": {
   "product": {
-   "fetched_at": "2026-10-11T12:43:39+00:00",
+   "fetched_at": "2026-12-23T17:48:07+00:00",
    "endpoint": "aliexpress.ds.product.get",
    "params": {
     "ship_to_country": "IL",
@@ -16,13 +16,13 @@
      "ae_item_sku_info_dtos": [
       {
        "sku_attr": "14:365458#Walnut 30x25x35cm",
-       "offer_sale_price": "14.82",
+       "offer_sale_price": "14.79",
        "sku_id": "12000052404080781",
        "price_include_tax": false,
        "currency_code": "USD",
-       "sku_price": "29.65",
-       "offer_bulk_sale_price": "14.82",
-       "sku_available_stock": 46,
+       "sku_price": "29.59",
+       "offer_bulk_sale_price": "14.79",
+       "sku_available_stock": 43,
        "id": "14:365458#Walnut 30x25x35cm",
        "ae_sku_property_dtos": [
         {
@@ -37,12 +37,12 @@
       },
       {
        "sku_attr": "14:100013777#Walnut 30x25x30cm",
-       "offer_sale_price": "13.53",
+       "offer_sale_price": "13.49",
        "sku_id": "12000052404080780",
        "price_include_tax": false,
        "currency_code": "USD",
-       "sku_price": "27.06",
-       "offer_bulk_sale_price": "13.53",
+       "sku_price": "26.98",
+       "offer_bulk_sale_price": "13.49",
        "sku_available_stock": 47,
        "id": "14:100013777#Walnut 30x25x30cm",
        "ae_sku_property_dtos": [
@@ -58,12 +58,12 @@
       },
       {
        "sku_attr": "14:350852#Burlywood 30x25x35cm",
-       "offer_sale_price": "14.82",
+       "offer_sale_price": "14.79",
        "sku_id": "12000052404080783",
        "price_include_tax": false,
        "currency_code": "USD",
-       "sku_price": "29.65",
-       "offer_bulk_sale_price": "14.82",
+       "sku_price": "29.59",
+       "offer_bulk_sale_price": "14.79",
        "sku_available_stock": 47,
        "id": "14:350852#Burlywood 30x25x35cm",
        "ae_sku_property_dtos": [
@@ -79,12 +79,12 @@
       },
       {
        "sku_attr": "14:350850#Burlywood 30x25x30cm",
-       "offer_sale_price": "13.53",
+       "offer_sale_price": "13.49",
        "sku_id": "12000052404080782",
        "price_include_tax": false,
        "currency_code": "USD",
-       "sku_price": "27.06",
-       "offer_bulk_sale_price": "13.53",
+       "sku_price": "26.98",
+       "offer_bulk_sale_price": "13.49",
        "sku_available_stock": 50,
        "id": "14:350850#Burlywood 30x25x30cm",
        "ae_sku_property_dtos": [
@@ -122,7 +122,7 @@
       "mobile_detail": "<removed; use --full>",
       "subject": "Bathroom Bathing Stool Solid Wood Stool Home-use Multi-functional Bathing Stool Non-Slip Stool Living Room Ottoman New Arrival",
       "evaluation_count": "1",
-      "sales_count": "10",
+      "sales_count": "8",
       "product_status_type": "onSelling",
       "avg_evaluation_rating": "5.0",
       "separated_listing": false,
@@ -144,7 +144,7 @@
        "attr_name_id": 400000603,
        "attr_value_id": 23399591357,
        "attr_name": "High-concerned chemical",
-       "attr_value": "none"
+       "attr_value": "None"
       },
       {
        "attr_name_id": 400072001,
@@ -203,7 +203,7 @@
      ],
      "ae_store_info": {
       "store_id": 1105075220,
-      "shipping_speed_rating": "4.5",
+      "shipping_speed_rating": "4.4",
       "communication_rating": "4.5",
       "store_name": "Shop1105075220 Store",
       "store_country_code": "CN",
@@ -212,8 +212,8 @@
     },
     "rsp_code": 200,
     "rsp_msg": "Call succeeds",
-    "request_id": "2101119a17917226195564036",
-    "_trace_id_": "2140f89017917226195548594e0de7"
+    "request_id": "d742e9b117980480868961657",
+    "_trace_id_": "2140f89017980480868941359e0d5c"
    }
   },
   "freight:12000052404080780:IL:1": {
@@ -278,6 +278,45 @@
      "request_id": "0bb4a36417917226209273400",
      "_trace_id_": "214114e317917226209251766e0f40"
     }
+   }
+  },
+  "freight:12000052404080783:IL:1": {
+   "fetched_at": "2026-12-23T17:48:05+00:00",
+   "endpoint": "aliexpress.ds.freight.query",
+   "params": {
+    "quantity": 1,
+    "shipToCountry": "IL",
+    "productId": "1005010434201648",
+    "selectedSkuId": "12000052404080783",
+    "language": "en_US",
+    "locale": "en_US",
+    "currency": "USD"
+   },
+   "payload": {
+    "options": [
+     {
+      "code": "CAINIAO_STANDARD",
+      "company": "AliExpress standard shipping",
+      "fee": 67.94,
+      "currency": "USD",
+      "days_min": 11,
+      "days_max": 19,
+      "estimated": "Jan 03 - 11",
+      "tracking": true,
+      "free_shipping": false,
+      "ship_from": "CN",
+      "stock": null,
+      "guaranteed_days": "60"
+     }
+    ],
+    "success": true,
+    "code": 200,
+    "msg": "Call succeeds",
+    "item_id": "1005010434201648",
+    "sku_id": "12000052404080783",
+    "country": "IL",
+    "qty": 1,
+    "raw": null
    }
   }
  }

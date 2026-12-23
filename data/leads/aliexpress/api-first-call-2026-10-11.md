@@ -1,6 +1,6 @@
 # AliExpress DS API: הרשאה ראשונה וקריאות חיות (2026-10-11)
 
-סשן עזר "aliexpress-session". לקוח: `scripts/ae/`. אפליקציה 552442 בסטטוס Test. 34 קריאות API (תקציב לריצה: 150).
+סשן עזר "aliexpress-session". לקוח: `scripts/ae/`. אפליקציה ‹הוסר› בסטטוס Test. 34 קריאות API (תקציב לריצה: 150).
 
 ## מה עבד
 - **הרשאה:** `auth.py url` → המשתמש אישר עם חשבון הקונה → `auth.py code '<redirect URL>'` (מקבל את הכתובת המלאה). הטוקן נשמר ב-`~/.cache/ae/token.json` (מחוץ לריפו). חשבון: buyerApp.
