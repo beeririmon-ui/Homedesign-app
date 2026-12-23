@@ -9,7 +9,8 @@ What it reads (read only):
   every published manifest-wheels-*.json of the FB128/FB130 frames (what is in the tour), the QA files in status/qa/,
   the approved plates of site/review/approval3-2026-12-19 and approval3b-2026-12-19, the QA-passed still indexes
   (fb122/fb123 post sets) and assets/renders/wheel-studio/, data/slots, data/selections and the product cards,
-  and the clay of each frame ($HD_SCRATCH/fb101/<style>/<room>/<frame>/clay/clay.json + ids png): the product boxes at
+  and the clay of each frame (the repo copy listed in assets/renders/fb128-rooms-2026-12-19/clay-index.json, else
+  $HD_SCRATCH/fb101/<style>/<room>/<frame>/clay/clay.json + ids png): the product boxes at
   card size, the fixed furniture and the window, from which the true-size share, the crop and the shadow side come.
 
 What it writes: the run list JSON (one file). The prompts are filled from scripts/render/prompts/*.txt (fill.py).
@@ -87,24 +88,27 @@ def measured():
 
 
 # ------------------------------------------------------------------ what exists
-STILL_SETS = ['fb123-post-r2-2026-12-19', 'fb123-post-2026-12-19', 'fb122-post-retakes-2026-12-19',
-              'fb122-post-fade-2026-12-19', 'fb122-post-2026-12-18']
+# The still sets in the order the site lets one stand over another (latest first). REG1 fix (2026-12-23): this list had
+# fb122-post-retakes before fb122-post-fade, so 46 stills from before the edge fix were fed as refs; the order now comes
+# from scripts/assets/tourfiles.py (the registry's copy of the make-stills.ts rule), one source for both.
+sys.path.insert(0, os.path.join(REPO, 'scripts', 'assets'))
+import tourfiles as TF  # noqa: E402
+
+STILL_SETS = [os.path.basename(d) for d in TF.STILL_SETS]
 _OK = None
 
 
 def ok_stills():
-    """still job id -> repo path of its QA-passed still (the same rule as wheel_fb128.still)"""
+    """still job id -> repo path of its QA-passed still: the site's rule (tourfiles.job_stills = make-stills.ts): the first set,
+    in STILL_SETS order, whose row is not `use: old` decides; it stands if ok is not false, use is not none and the webp exists"""
     global _OK
     if _OK is None:
         _OK, bad = {}, {}
-        for s in STILL_SETS:
-            for k, x in load(f'assets/renders/{s}/index.json').get('items', {}).items():
-                if k in _OK or k in bad:
-                    continue
-                if x.get('webp') and x.get('ok') is not False:
-                    _OK[k] = f'assets/renders/{s}/{x["webp"]}'
-                else:
-                    bad[k] = x
+        for k, r in TF.job_stills().items():
+            if r['ok']:
+                _OK[k] = r['webp']
+            elif r['set']:
+                bad[k] = load(f"{r['set']}/index.json")['items'][k]
         _OK['_bad'] = bad
     return {k: v for k, v in _OK.items() if k != '_bad'}
 
@@ -117,12 +121,46 @@ def bad_stills():
 _WS = None
 
 
+_EX = None
+
+
+def studio_excluded():
+    """repo paths of wheel-studio stills that site/tools/studio-exclude.json hides (a `still` line names
+    <room>/<slot>/<variant> of a wheel-studio manifest; a `file` line names the file): never a ref (REG1 fix, 2026-12-23)"""
+    global _EX
+    if _EX is not None:
+        return _EX
+    out = set()
+    lines = TF.excludes()
+    stills = {x['still'] for x in lines if x.get('still')}
+    for x in lines:
+        if x.get('file'):
+            out.add(x['file'])
+    for m in glob.glob(R('assets/renders/wheel-studio/*/manifest.json')):
+        for r in load(m).get('variants') or []:
+            if f"{r.get('room')}/{r.get('slot')}/{r.get('variant')}" in stills:
+                out.update(p for p in (r.get('png'), r.get('webp')) if p)
+    for p in list(out):
+        out.add(re.sub(r'\.webp$', '.png', p))
+        out.add(re.sub(r'\.png$', '.webp', p))
+    _EX = out
+    return out
+
+
 def wheel_studio():
+    """variant -> repo path of its wheel-studio png, without the stills studio-exclude.json hides. An excluded variant whose
+    `-v2` passed (the FB39 backups: the bowl, the swan sconce) maps to the -v2, as the site shows it in its place."""
     global _WS
     if _WS is None:
         _WS = {}
+        ex = studio_excluded()
         for p in glob.glob(R('assets/renders/wheel-studio/**/*.png'), recursive=True):
-            _WS.setdefault(os.path.splitext(os.path.basename(p))[0], os.path.relpath(p, REPO))
+            rel = os.path.relpath(p, REPO)
+            if rel in ex:
+                continue
+            _WS.setdefault(os.path.splitext(os.path.basename(p))[0], rel)
+        for v in [v for v in _WS if v.endswith('-v2')]:
+            _WS.setdefault(v[:-3], _WS[v])
     return _WS
 
 
@@ -209,9 +247,17 @@ def slot_defs(room, style):
     return out
 
 
+CLAY_INDEX = 'assets/renders/fb128-rooms-2026-12-19/clay-index.json'  # REG1: the 54 FB101 clays, saved next to the approved plates
+_CI = None
+
+
 def clay_of(style, room, frame):
-    p = os.path.join(SCR, 'fb101', style, room, frame, 'clay', 'clay.json')
-    if not SCR or not os.path.exists(p):
+    """the frame's clay: the repo copy of CLAY_INDEX (verified against the approved plate) first, else $HD_SCRATCH/fb101"""
+    global _CI
+    if _CI is None:
+        _CI = {(r['style'], r['frame']): r['dir'] for r in load(CLAY_INDEX)['frames']} if exists(CLAY_INDEX) else {}
+    p = R(_CI[(style, frame)], 'clay.json') if (style, frame) in _CI else os.path.join(SCR, 'fb101', style, room, frame, 'clay', 'clay.json')
+    if (not SCR and (style, frame) not in _CI) or not os.path.exists(p):
         return None
     c = json.load(open(p))
     c['_dir'] = os.path.dirname(p)
@@ -399,6 +445,72 @@ DEFAULT_CARD = {  # (style, room, slot) -> the card of the by_style default (rul
     ('modern-country', 'work', 'desk-vase'): 'desk-vase-cj-white-milk-jug-28',
     ('modern-country', 'bath', 'window-sill-vase'): 'vase-cj-white-milk-jug-28',
 }
+# SRC-LAST design rulings (status/design-rulings-src-last-2026-12-23.json, master-designer, 2026-12-23), applied 2026-12-23 at $0:
+# only the closed defaults and approved options with NO open condition (size, price, stock, a data/slots change), whose clay box is
+# already the ruled card, and whose SKU photos were looked at in scratch (view only, never an input) and match the ruling.
+# Everything else ruled yes waits in SRC_HELD with its reason. data/selections and data/slots are not changed here.
+SRC_RULINGS = 'status/design-rulings-src-last-2026-12-23.json'
+SRC_DEFAULT = {  # (style, room, slot) -> (card, option, ruling n): a by_style "gap" closed by the designer
+    ('boho', 'hall', 'wall-hooks'): ('wall-hooks-cj-walnut-block-peg-set-of-4', None, 8),
+    ('boho', 'kitchen', 'cutting-boards'): ('cutting-boards-cj-acacia-paddle-pair-43-35', None, 10),
+    ('boho', 'kitchen', 'tableware-set'): ('tableware-set-cj-swirl-coarse-pottery-set-23', None, 16),
+    ('mediterranean', 'kitchen', 'open-shelf-ceramics'): ('open-shelf-ceramics-cj-patina-clay-pitcher-and-jar', None, 14),
+    ('mediterranean', 'kitchen', 'table-runner'): ('table-runner-aliexpress-french-linen-stonewash-40x140', {'color': 'caramel', 'size': '40x140'}, 15),
+    ('modern-country', 'boy', 'toy-basket'): ('toy-basket-cj-jute-rope-cylinder', {'other': 'large'}, 36),
+    ('modern-country', 'girl', 'toy-basket'): ('toy-basket-cj-jute-rope-cylinder', {'other': 'large'}, 36),
+}
+SRC_OPTION = {  # (style, room, slot) -> [(card, option, ruling n)]: wheel options, after the ones render-jobs already plans
+    ('japandi', 'boy', 'bookends'): [('bookends-cj-walnut-bear', None, 65)],
+    ('japandi', 'girl', 'bookends'): [('bookends-cj-walnut-bear', None, 65)],
+    ('japandi', 'boy', 'cushions'): [('cushions-cj-linen-look-charcoal', {'color': 'dark-grey', 'style': 'pillow-core-and-pillowcase', 'size': '40x40'}, 73)],
+    ('japandi', 'girl', 'cushions'): [('cushions-cj-linen-look-charcoal', {'color': 'dark-grey', 'style': 'pillow-core-and-pillowcase', 'size': '40x40'}, 73)],
+    ('nordic', 'boy', 'desk-organizer'): [('desk-organizer-cj-cave-stone-pen-cup-8x11', None, 86)],
+    ('nordic', 'girl', 'desk-organizer'): [('desk-organizer-cj-cave-stone-pen-cup-8x11', None, 86)],
+    ('boho', 'hall', 'wall-hooks'): [('wall-hooks-cj-walnut-brass-hook-rail-4-40', None, 123)],
+}
+SRC_EXCLUDE = {  # ruling 10: out of the boho cutting-boards wheel (olive wood is M4, mediterranean; 987626 is not for sale)
+    ('boho', 'kitchen', 'cutting-boards'): ('cutting-boards-cj-olive-wood-irregular-paddle', 'cutting-boards-aliexpress-acacia-wood-cutting-board-987626'),
+}
+SRC_HELD = [  # (n, style, rooms, slot, card, role, why): ruled yes, an open condition (or a mismatch seen on the SKU photos)
+    (1, 'japandi', ['bath'], 'bath-mat', 'bath-mat-cj-solid-wood-slatted-61x45', 'default', 'price: margin 1.4% at 419 ILS (re-price or a cheaper hinoki mat)'),
+    (2, 'boho', ['bath'], 'hand-towel', 'hand-towel-aliexpress-pure-linen-towel-38x55', 'default (interim)', 'stock of the rust colour; the card has no "rust": its nearest option is terracota (seen on the SKU photo, a rust linen)'),
+    (3, 'modern-country', ['bath'], 'hand-towel', 'hand-towel-aliexpress-pure-linen-towel-38x55', 'default', 'SKU mismatch: the card has no "sage" option; its moss-green SKU photo is an olive green, not a dusty sage. The designer picks an option of the card (or another towel)'),
+    (6, 'japandi', ['boy', 'girl'], 'floor-cushion', 'floor-cushion-cj-woven-straw-futon-50x20', 'option', 'size: measure (the photos show 40x15 and 50x17, the card 50x20)'),
+    (12, 'mediterranean', ['kitchen'], 'cutting-boards', 'cutting-boards-cj-olive-wood-irregular-paddle', 'default', 'size: 36x18, width -10% (borderline, clay check), and a tall board 42-48 still missing beside it'),
+    (13, 'mediterranean', ['kitchen'], 'floor-vase', 'pool-cj-terracotta-amphora-floor-51', 'default', 'price: margin 0.2% at 959 ILS (owner decision, or a cheaper amphora)'),
+    (17, 'japandi', ['master'], 'floor-lamp', 'floor-lamp-aliexpress-wabi-sabi-japan-floor-217361', 'default', 'size: the card has no dimensions (shade diameter, height, tripod spread up to 30, wood tone); price 1,089 ILS at 40%'),
+    (19, 'modern-country', ['master'], 'floor-lamp', 'floor-lamp-aliexpress-turned-solid-wood-floor-lamp-with-pleated', 'default', 'price: 16.6% at 849 ILS, under the 25% line; the reddish wood #7A4326 to be graded to the card, not warmed'),
+    (21, 'boho', ['master'], 'framed-art', 'wall-decor-aliexpress-woven-seagrass-leaf-662874', 'default (interim)', 'size: how many leaves per pack (one leaf is 33x50; the group needs 60-100 x 60-90). SKU photo: a mixed set (one leaf, a sunburst and woven discs), not leaves only'),
+    (22, 'boho', ['master'], 'framed-art', 'framed-art-aliexpress-boho-palm-arch-pair-658063', 'option', 'a print (PR1 sheets; sold unframed). SKU photo: beige and sand prints, not rust as the ruling reads'),
+    (24, 'japandi', ['work'], 'bookends', 'bookends-cj-black-walnut-l-bookend-pair', 'default', 'the designer prefers row 25 before the first render (not both in one wheel), and row 25 waits on stock and price'),
+    (25, 'japandi', ['work'], 'bookends', 'bookends-cj-beech-arch-pair', 'replacement default', 'stock of SKU E (CJJT101671605EV) and the 169 ILS price against the market'),
+    (26, 'modern-country', ['work'], 'desk-candle', 'candle-cj-embossed-floral-cream-jar-8', 'default (interim)', 'data/slots: the envelope (d 14-19) was written for the warm-modern bowl; a rustic envelope d 7-9 is a binding change. SKU photo: a lidded jar with a flower knob and small painted red and green flowers, not only a relief'),
+    (27, 'boho', ['work'], 'desk-tray', 'desk-tray-cj-acacia-organic-tray-30x20', 'default (interim)', 'size: a clay check beside the pen cup (width +7%)'),
+    (28, 'mediterranean', ['work'], 'desk-tray', 'nightstand-tray-aliexpress-acacia-rounded-rect-tray-30x20-454644', 'default (interim)', 'size: rim height unknown (needs 2-4 cm)'),
+    (29, 'nordic', ['work'], 'desk-tray', 'desk-tray-cj-travertine-organic-tray-24', 'default', 'size: 24x17x1.8, depth -6% and height -10% (borderline). The card also sells three marble SKUs: only beige-hole (CJYD238979001AZ) is the travertine'),
+    (34, 'nordic', ['boy'], 'framed-prints', 'framed-prints-cj-fb67-2960', 'default', 'a print (PR1 sheets; sold unframed, FB67). SKU photos: pink and saturated orange nursery prints with faces (cloud, rainbow, sun); the moon design d1 is not among the first photos: designer to confirm the designs'),
+    (35, 'nordic', ['girl'], 'framed-prints', 'framed-prints-cj-fb67-5872', 'default', 'a print (PR1 sheets). SKU photos: orange, mustard and pink flowers and rainbows with faces, not one antique pink: designer to confirm d0/d2'),
+    (42, 'boho', ['work'], 'bookends', 'bookends-cj-beech-arch-pair', 'default', 'stock of SKU A (CJJT101671601AZ) and the 169 ILS price'),
+    (43, 'mediterranean', ['work'], 'candle-holder', 'candle-holder-aliexpress-retro-black-iron-taper-holder-943321', 'default', 'size: L height unknown (needs 22.5+). SKU photo mismatch: all three sizes have turned baluster stems, the ruling asks for a straight stem without curls'),
+    (44, 'japandi', ['work'], 'pendant', 'pendant-cj-silk-pumpkin-lantern-30', 'default', 'size: lantern height unknown (needs up to 19.8)'),
+    (46, 'nordic', ['work'], 'planter', 'planter-cj-seagrass-belly', 'default (interim)', 'no clay box: the W0 clay has the slot as no_product; the pick goes into data/selections first, then clay_fb101.py and this list'),
+    (50, 'nordic', ['bath'], 'bin', 'bin-cj-bent-walnut-round-swing-lid', 'default', 'size: diameter 26 against 24 (+8%, borderline, clay check)'),
+    (51, 'nordic', ['work'], 'waste-basket', 'bin-cj-bent-walnut-round-swing-lid', 'default', 'price: cost 19.92 USD, shipping and price for SKU CJJT102413504DW'),
+    (52, 'nordic', ['work'], 'shelf-boxes', 'shelf-boxes-cj-felt-storage-bin-30x24-pair', 'default (interim)', 'price (63 ILS proposed) and colour: the light-grey SKU photo is a neutral-cool grey with chrome grommet handles (the ruling asks warm grey; it does not mention metal)'),
+    (53, 'modern-country', ['master', 'work'], 'planter', 'planter-cj-mgo-terracotta-rim-pot-38x40', 'default', 'price (25% at 469 ILS, 40% only at 619); the #A37567 tone is on the pink side on the SKU photo too'),
+    (57, 'mediterranean', ['work'], 'framed-art-2', 'framed-art-aliexpress-mediterranean-wabi-sabi-poster-802890', 'default', 'a print (PR1 sheets; sold unframed)'),
+    ('B', 'japandi', ['hall'], 'framed-art', 'framed-art-aliexpress-blank-canvas-scroll-walnut-rods-30x100-878035', 'default', 'the seller confirms a blank order or prints our file; size 80 against 90 (-11%), a proposed exception for the clay check'),
+    (61, 'boho', ['bath'], 'toothbrush-cup', 'toothbrush-cup-cj-bamboo-waisted-cup', 'option', 'stock. SKU: only the plain waist cup (CJJT156894002BY); the hollow one has cut-outs'),
+    (62, 'boho', ['boy', 'girl'], 'bookends', 'bookends-cj-beech-arch-pair', 'option', 'stock of A'),
+    (63, 'boho', ['boy', 'girl'], 'bookends', 'bookends-cj-beech-arch-pair', 'option', 'stock of C'),
+    (68, 'modern-country', ['boy', 'girl'], 'bookends', 'bookends-cj-beech-arch-pair', 'option', 'stock of A'),
+    (71, 'nordic', ['work'], 'bookends', 'bookends-cj-beech-arch-pair', 'option', 'beech saturation up to 55; stock of G'),
+    (80, 'boho', ['boy', 'girl'], 'desk-organizer', 'desk-organizer-aliexpress-rattan-pen-cup-8x10-763231', 'option', 'stock and shipping today'),
+    (81, 'boho', ['boy', 'girl'], 'desk-organizer', 'desk-organizer-aliexpress-household-rattan-organizer-chopstick-060819', 'option', 'size: 8x10 or 9.5 (+5.6%)'),
+    (83, 'modern-country', ['boy', 'girl'], 'desk-organizer', 'desk-organizer-aliexpress-rattan-pen-cup-8x10-763231', 'option', 'stock'),
+    (89, 'nordic', ['master'], 'bedside-sconces', 'bedside-sconces-cj-linen-wave-flush', 'option', 'size: projection up to 22; price'),
+    (94, 'boho', ['work'], 'pendant', 'pendant-aliexpress-rustic-woven-pendant-light-200914-kids', 'option', 'size: height up to 18; re-price'),
+]
 JUG_CARDS = ('nightstand-vase-cj-white-milk-jug-28', 'desk-vase-cj-white-milk-jug-28', 'vase-cj-white-milk-jug-28')  # one product, three slot cards
 JUG_RECUT = 'assets/renders/fb132-recut-2026-12-23/R-modern-country-master-studio-still-nightstand-vase-2-recut.webp'  # QA FAIL (fb132-prep-qa FB132-QA-4)
 JUG_REG = 'R-fb132-seedream-nightstand-vase-cj-white-milk-jug-28'  # a synthetic registry row; its run-list job is RL-still-<JUG_REG[2:]>
@@ -415,8 +527,8 @@ JUG_SHAPE = dict(
           'the handle sticks out beyond the 15 cm body'),
     **{'not': 'a straight tapered tankard or mug that is widest at the foot, and not a squat round-bellied pitcher with a short neck'})
 JUG_TEXTURE = 'glossy glaze with soft, smooth studio reflections, the reflections soft and broad, not mirror-sharp'
-JUG_OPEN_Q = ('master-designer (open): ruling 7 says "satin, one soft highlight", but every SKU photo shows a glossy glaze; this still is written glossy '
-              '(QA fb132-prep-qa colour_finish), and the edit prompts that say satin wait for the answer')
+JUG_OPEN_Q = None  # closed: status/design-rulings-src-last-2026-12-23.json G.milk_jug_finish = glossy (the FB132 "satin" is void)
+JUG_FINISH_RULING = 'status/design-rulings-src-last-2026-12-23.json G.milk_jug_finish (glossy; FB132 ruling 7 satin void)'
 STILL_OVERRIDE = {  # card -> (still path, gate) instead of the registry / wheel-studio still
     # ruling 1 / F1: never the wheel-studio tub (assets/renders/wheel-studio/nordic/magazine-holder-cj-felt-log-basket.png)
     'magazine-holder-cj-felt-log-basket': ('assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-magazine-holder-1.webp', None),
@@ -443,9 +555,11 @@ def magazine_fix(prompt, place=None):
     return out
 
 
+# design-rulings-src-last-2026-12-23 G.milk_jug_finish: GLOSSY; the FB132 ruling 7 "satin" is void (the SKU photos show a glossy glaze)
+JUG_FINISH = 'Glossy milky warm-white glaze, with one soft, broad reflection, not mirror-sharp.'
 JUG_PLACE = ('It stands on the scalloped tray at the back of the nightstand top, behind the petal dish, which stays in front of it; '
              'if its foot does not sit fully on the tray, it stands on the wood directly behind the tray, never on the rim. '
-             'Its handle points to the left, away from the bed. Milky warm white, satin, with one soft highlight. Empty: no stems, no flowers.')
+             'Its handle points to the left, away from the bed. ' + JUG_FINISH + ' Empty: no stems, no flowers.')
 MAG_SHAPE = ('Its shape is the tall felt log carrier of image 2: 45 cm long with the long side along the wall, 32 cm deep, 40 cm high at the two handle ends, '
              'with a concave rim that dips low in the middle and rises at the two ends; one straight round light-wood handle on tan leather tabs at each end. '
              'The front face is plain felt, with no outer pocket. It is not a low oval tub with a level rim. '
@@ -498,6 +612,10 @@ class Builder:
             return ('need', JUG_REG)
         if card_id in STILL_OVERRIDE:  # FB132 ruling 1
             return ('ok', STILL_OVERRIDE[card_id][0])
+        if path and path in studio_excluded():  # REG1: a path render-jobs.json names that studio-exclude.json hides is no ref
+            path = None
+            if still_id and self.J.get(still_id, {}).get('variant') == card_id:
+                still_id = None  # its still job is the hidden still itself: look the card up again
         if not path and not still_id and card_id:
             v = card_id if not option else None
             if v and v in self.ws:
@@ -557,7 +675,7 @@ class Builder:
                       why_provider=('ruling 7 if_wrong: the two Gemini takes are used up (take 2 a tankard, take 3 fb101-ap3 squat); '
                                     'a new still on Seedream, text only (' + JUG_QA + ')'),
                       replaces=[JUG_RECUT + ' (QA FAIL)'], ruling=RULINGS + ' 7_mc_nightstand_vase_default (if_wrong)', qa=JUG_QA,
-                      cards=list(JUG_CARDS), open_question=JUG_OPEN_Q,
+                      cards=list(JUG_CARDS), finish_ruling=JUG_FINISH_RULING,
                       gates=jj['gates'] + ['silhouette vs the SKU photos (view only): pear body, neck about 0.68 of the belly, belly about two-thirds down, tall loop handle above the rim, glossy',
                                            'body H/W 1.87 +-8% (28 x 15 cm body); overall width with the handle about 22 cm'])
         self.still_jobs[still_id] = jj
@@ -648,7 +766,11 @@ class Builder:
                 fr['done'] += 1
                 self.done.append(dict(style=style, frame=frame, slot=slot, product=pub_slot(pub, slot)[0], option_n=1, by='published manifest-wheels'))
                 continue
-            bsb = by_style_block(sdef, p['card_id'], cards())
+            src_d = SRC_DEFAULT.get((style, room, slot))
+            bsb = None if src_d and src_d[0] == p['card_id'] and src_d[0] in cards() else by_style_block(sdef, p['card_id'], cards())
+            if src_d and bsb is None:
+                p = dict(p, card_id=src_d[0], option=src_d[1], ruling=f'{SRC_RULINGS} {src_d[2]}')
+                f = facts_for(p['card_id'], p['option'], slot)
             if bsb and not bsb.startswith('use:') and DEFAULT_CARD.get((style, room, slot)) in cards():
                 bsb = 'use:' + DEFAULT_CARD[(style, room, slot)]  # FB132 ruling 7: the card exists, the by_style text names it in prose
             if bsb and bsb.startswith('use:'):
@@ -708,6 +830,8 @@ class Builder:
             if not f['size_cm']:
                 j['gates'].append('NO SIZE GATE: the card has no dimensions (sourcing-agent)')
             self.ruled(j)
+            if p.get('ruling'):
+                j['ruling'] = p['ruling']
             self.jobs.append(j)
             prev = jid
             fr['jobs'] += 1
@@ -738,7 +862,14 @@ class Builder:
                         self.done.append(dict(style=style, frame=frame, slot=slot, product=cid, option_n=n, by='published manifest-wheels'))
                         fr['done'] += 1
                     continue
+                if cid in SRC_EXCLUDE.get((style, room, slot), ()):
+                    continue  # SRC-LAST ruling 10
                 pool.append((cid, wj, okey_))
+            for cid, opt, n_r in SRC_OPTION.get((style, room, slot), []):  # SRC-LAST: approved options with no open condition
+                okey_ = (cid, json.dumps(opt, sort_keys=True))
+                if cid in have or okey_ == (p['card_id'], json.dumps(p.get('option'), sort_keys=True)) or any(okey_ == x[2] for x in pool):
+                    continue
+                pool.append((cid, dict(id=f'src-last-{n_r}-{cid}', products=[dict(card_id=cid, option=opt)], depends_on=[], inputs=[], ruling=f'{SRC_RULINGS} {n_r}'), okey_))
             for k, (cid, wj, _) in enumerate(pool[:max(0, 3 - n_have)]):
                 planned[(slot, n_have + 1 + k)] = (p, df, wj)
             short = max(0, 3 - n_have - len(pool))
@@ -801,6 +932,8 @@ class Builder:
                                        'Gemini nano-banana-2 2K crop edit of the default composite (the FB128/FB130 v-* steps that passed)'),
                          _order=okey)
                 self.ruled(j)
+                if wj.get('ruling'):
+                    j['ruling'] = wj['ruling']
                 self.jobs.append(j)
                 fr['jobs'] += 1
 
@@ -810,11 +943,17 @@ class Builder:
             j['gates'].insert(0, JUG_GATE)
             j['conditional'] = 'the new Seedream jug still ' + JUG_JOB + ' passes QA, silhouette checked against the SKU photos (ruling 7 if_wrong)'
             j['ruling'] = RULINGS + ' 7_mc_nightstand_vase_default'
-            j['open_question'] = JUG_OPEN_Q
+            j['finish_ruling'] = JUG_FINISH_RULING
             if JUG_JOB not in j['depends_on']:
                 j['depends_on'].append(JUG_JOB)
-        if j.get('card_id') == 'nightstand-vase-cj-white-milk-jug-28' and j.get('kind') == 'default' and j.get('prompt'):
-            j['prompt'] = j['prompt'].replace('milk jug vase, 28 15 cm', 'milk jug vase, 28 x 15 cm').rstrip() + ' ' + JUG_PLACE
+        if j.get('card_id') in JUG_CARDS and j.get('prompt') and j.get('kind') != 'still':
+            # glossy (design-rulings-src-last G): the card's "silky" glaze reads as satin; every prompt of the jug says glossy
+            j['prompt'] = j['prompt'].replace('milk jug vase, 28 15 cm', 'milk jug vase, 28 x 15 cm').replace('silky milky-white glaze', 'glossy milky-white glaze')
+            if j['card_id'] == 'nightstand-vase-cj-white-milk-jug-28' and j.get('kind') == 'default':
+                j['prompt'] = j['prompt'].rstrip() + ' ' + JUG_PLACE
+            elif 'Glossy milky warm-white glaze' not in j['prompt']:
+                j['prompt'] = j['prompt'].rstrip() + ' ' + JUG_FINISH
+            j['finish_ruling'] = JUG_FINISH_RULING
         if j.get('card_id') == 'magazine-holder-cj-felt-log-basket' and j.get('prompt'):
             j['prompt'] = magazine_fix(j['prompt'])
             j['ruling'] = RULINGS + ' 1_nordic_W0_magazine_holder / F1'
@@ -1140,6 +1279,49 @@ def export(argv):
     return 0
 
 
+def sourcing_priority():
+    """REG1 (2026-12-23): the sourcing priority from the image registry (`registry.py gaps --what product`, the same walk over
+    data/registry/styles/*.json): a slot counts once in each frame that shows it, not in every frame of its room. The registry
+    must be built first (registry.py build). The leads of data/leads/src-last-*.json are not read: they wait on the designer."""
+    import registry as G  # scripts/assets (on the path with tourfiles)
+    S = G.styles_on_disk()
+    slot = defaultdict(lambda: dict(default_frames=set(), option_instances=0, options=set(), name_he=None))
+    for style, room, fid, f, sl, s, x in G.walk_options(S):
+        if not x.get('miss') or 'product' not in x['miss'] or s['state'] in ('exempt', 'hidden', 'off'):
+            continue
+        r = slot[(style, room, sl)]
+        r['name_he'] = r['name_he'] or s.get('name_he')
+        r['options'].add(x['n'])
+        if x['n'] == 1:
+            r['default_frames'].add(fid)
+        else:
+            r['option_instances'] += 1
+    rows = []
+    for (style, room, sl), r in slot.items():
+        d = len(r['default_frames'])
+        # every missing option in each frame that shows it is one edit call; one new still per missing option (the card's)
+        unlock = d + r['option_instances'] + len(r['options'])
+        rows.append(dict(style=style, room=room, slot=sl, name_he=r['name_he'], default_missing=bool(d), frames_default=sorted(r['default_frames']),
+                         default_instances=d, option_instances=r['option_instances'], options_missing=sorted(r['options']), jobs_unlocked=unlock))
+    unseen = []
+    for style, o in S.items():
+        for room, rr in o['rooms'].items():
+            for sl in rr.get('no_product_no_frame') or []:
+                unseen.append(dict(style=style, room=room, slot=sl))
+    rows.sort(key=lambda x: (not x['default_missing'], -x['jobs_unlocked'], x['style'], x['room'], x['slot']))
+    dflt = [x for x in rows if x['default_missing']]
+    top = [dict(style=x['style'], room=x['room'], slot=x['slot'], default_missing=x['default_missing'], frames=x['frames_default'], jobs_unlocked=x['jobs_unlocked'],
+                note='defaults first; then by the edit calls in the frames that show the slot (each missing option once per frame) plus one new still per missing option')
+           for x in rows[:30]]
+    return dict(
+        source='python3 scripts/assets/registry.py gaps --what product (data/registry/styles/*.json; build first). Not read: data/leads/src-last-2026-12-23.json (waits on the designer)',
+        counts=dict(default_slots_in_frames=len(dflt), default_instances=sum(x['default_instances'] for x in dflt), default_slots_no_frame=len(unseen),
+                    default_slots=len(dflt) + len(unseen), option_instances=sum(x['option_instances'] for x in rows), slots=len(rows)),
+        per_style=dict(Counter(x['style'] for x in dflt) + Counter(x['style'] for x in unseen)),
+        per_room=dict(Counter(f"{x['style']}/{x['room']}" for x in dflt) + Counter(f"{x['style']}/{x['room']}" for x in unseen)),
+        default_slots_no_frame=unseen, top30=top, full_list='registry.py gaps --what product (not copied here: one source)')
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv and argv[0] == 'export':
@@ -1170,13 +1352,16 @@ def main(argv=None):
         stills_per[(st, rm, sl)] += 3 if what.startswith('default') else 1
     for k in list(unlock):
         unlock[k] += min(3, stills_per[k])
-    top30 = [dict(style=k[0], room=k[1], slot=k[2], jobs_unlocked=v, note='edit calls in every frame the slot is in (default + 2 options) plus its new stills; an upper bound where a frame shows the slot only in part') for k, v in unlock.most_common(30)]
+    sp = sourcing_priority()
     blockers = dict(
         missing_product=dict(
             how='a default slot with no pick (clay no_product: the default call, two option calls and their stills wait), or an option 2/3 with no candidate card (registry blocked: product)',
             per_room_slot=[dict(style=k[0], room=k[1], slot=k[2], what=k[3], frames=v) for k, v in sorted(B.blk['product'].items())],
+            per_room_slot_note='the run list\'s own count: a slot is counted in every frame of its room, also where no frame shows it (269 frame instances on 2026-12-23). '
+                               'It is the input of registry.py build (miss_default), not the sourcing priority: that is `sourcing_priority` (REG1)',
             per_room=dict(Counter(f'{k[0]}/{k[1]}' for k in B.blk['product'])),
-            top30_unlock=top30),
+            top30_unlock=sp['top30']),
+        sourcing_priority=sp,
         missing_brief=B.blk['brief'],
         missing_empty_plate=B.blk['plate'],
         missing_still_source=[dict(style=k[0], slot=k[1], card=k[2]) if isinstance(k, tuple) else dict(still=k) for k in B.blk['still_card']],
@@ -1184,6 +1369,8 @@ def main(argv=None):
         prints_pr1=[dict(style=k[0], room=k[1], slot=k[2]) for k in B.blk['prints']],
         placeholders_fb43=[dict(style=k[0], room=k[1], slot=k[2]) for k in B.blk['placeholder']],
         held=B.blk['held'] + [
+            dict(style=st, frame=fr_['frame'], slot=sl, card=card, role=role, ruling=f'{SRC_RULINGS} {n}', why='SRC-LAST, ruled yes; open: ' + why)
+            for (n, st, rooms, sl, card, role, why) in SRC_HELD for rm in rooms for fr_ in B.frames if fr_['style'] == st and fr_['room'] == rm] + [
             dict(style='nordic', frame='H0', slot='basket', why='design-rulings-fb132 8 (owner): the D26 x H20 size of the same card, slot moved to (0.95, 6.73) with envelope d 26-34, h 20-30 in data/slots/hall.json; after the yes: a new still, then one default edit. Not changed here (binding document)', owner=True),
             dict(style='modern-country', frame='MB1', slot='basket', why='design-rulings-fb132 6 (owner): place (1.25, 17.95), frames [MB1, MB0] in data/slots/master.json; after the yes: default in MB1, then MB0. Not changed here (binding document)', owner=True),
             dict(style='modern-country', frame='MB0', slot='basket', why='as MB1 (ruling 6, owner)', owner=True),
@@ -1200,8 +1387,7 @@ def main(argv=None):
                 dict(q='a targeted sourcing round for the top-30 slots of missing_product (the 2026-10-13 rule: no new sourcing round before the site is up)', blocks=['the default slots and options in missing_product'], source='docs/studio-rules.md 00 (2026-10-13)')],
             designer=[
                 dict(q='modern-country bath window-sill-vase: the white milk jug (28 cm) is over the sill envelope h 18-26: re-check the sill (ruling 7 same_fix_elsewhere)', job=None),
-                dict(q='the white milk jug finish: ruling 7 says satin, but the SKU is glossy (QA fb132-prep-qa colour_finish); the new still is written glossy',
-                     job=JUG_JOB, blocks=['the satin line of the MC MB0 nightstand-vase edit prompt (JUG_PLACE)'], source=RULINGS + ' 7')],
+],
             qa=[
                 dict(q='after the paid run: the new Seedream jug still, studio-stills gates and the silhouette against the SKU photos (view only); the re-cut take 2 failed (' + JUG_QA + ')',
                      job=JUG_JOB, blocks=['MC MB0 nightstand-vase default', 'MC W0 desk-vase default', 'MC MB1 nightstand-vase (owner)', 'MC bath window-sill-vase (designer)'])]),

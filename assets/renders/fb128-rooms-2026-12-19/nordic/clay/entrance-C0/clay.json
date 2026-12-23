@@ -1,0 +1,814 @@
+{
+ "job": "R-nordic-hall-C0-clay-all-0",
+ "style": "nordic",
+ "room": "hall",
+ "frame": "C0",
+ "tool": "scripts/render/clay_fb101.py",
+ "image_calls": 0,
+ "camera": {
+  "id": "C0",
+  "loc": [
+   2.397,
+   17.11,
+   1.2
+  ],
+  "yaw_deg_left": 0.0,
+  "u0": 0.5,
+  "v0": 0.46,
+  "lens_mm": 24,
+  "tilt": 0,
+  "src": "docs/house-plan.json cameras.C0",
+  "job_camera": "docs/house-plan.json cameras.C0: loc [2.397, 17.11, 1.2], yaw 0, u0 0.5, v0 0.46",
+  "note": null,
+  "projection": "u = u0 + 0.6667 x/d, v = v0 + 1.1852 (Hc - Z)/d; the camera frame fills the canvas (as clay_mbmc.py); uv below are frame fractions of this camera, px = uv x canvas"
+ },
+ "canvas": [
+  2720,
+  1530
+ ],
+ "frame_box_registry": [
+  77.49,
+  43.43,
+  2642.51,
+  1486.57
+ ],
+ "depth": "depth.png: uint16 planar forward distance d in metres x 5000; 65535 = nothing",
+ "ids": {
+  "file": "ids-C0.png",
+  "json": "ids-C0.json",
+  "labels": 12,
+  "dtype": "uint8",
+  "rule": "one label per slot id (masks.ids_masks); fixed furniture as fixed-<slot>, the shell as shell-*"
+ },
+ "fixed": [
+  {
+   "name": "fixed-console",
+   "box": [
+    2.55,
+    3.35,
+    6.35,
+    6.7,
+    0.76,
+    0.8
+   ],
+   "src": "top"
+  },
+  {
+   "name": "fixed-console",
+   "box": [
+    2.57,
+    3.33,
+    6.37,
+    6.68,
+    0.0,
+    0.76
+   ],
+   "src": "body"
+  },
+  {
+   "name": "fixed-bench",
+   "box": [
+    0.8,
+    1.2,
+    6.55,
+    7.75,
+    0.0,
+    0.45
+   ],
+   "src": "plan_m"
+  }
+ ],
+ "fixed_notes": [
+  "selection fixed text: plan b, not sold: the bench and the console in oak"
+ ],
+ "products": [
+  {
+   "slot": "wall-sconce",
+   "card_id": "wall-sconce-cj-white-fabric-cube-15-hall",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 15.0,
+    "depth": 12.0,
+    "height": 15.0
+   },
+   "size_src": "card W x H x D",
+   "boxes3d": [
+    {
+     "box": [
+      0.8,
+      0.92,
+      6.875,
+      7.025,
+      1.865,
+      2.015
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.3944,
+    0.4038,
+    0.3642,
+    0.383
+   ],
+   "uv_clipped": [
+    0.3944,
+    0.4038,
+    0.3642,
+    0.383
+   ],
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "key-tray",
+   "card_id": "key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 24.5,
+    "depth": 12.0,
+    "height": 2.0
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      2.8775,
+      3.1225,
+      6.44,
+      6.56,
+      0.8,
+      0.82
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.53,
+    0.5458,
+    0.5022,
+    0.5049
+   ],
+   "uv_clipped": null,
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "console-vessel",
+   "card_id": "vase-cj-french-matte-white-35",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 20.0,
+    "depth": 20.0,
+    "height": 35.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      3.12,
+      3.32,
+      6.4,
+      6.6,
+      0.8,
+      1.15
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.545,
+    0.5585,
+    0.4655,
+    0.5051
+   ],
+   "uv_clipped": [
+    0.545,
+    0.5585,
+    0.4655,
+    0.5051
+   ],
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "framed-art",
+   "card_id": "framed-art-cj-taupe-block-black-line-30x40",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 30.0,
+    "depth": 2.0,
+    "height": 40.0
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      2.8,
+      3.1,
+      6.35,
+      6.37,
+      1.375,
+      1.775
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.525,
+    0.5436,
+    0.3965,
+    0.4407
+   ],
+   "uv_clipped": [
+    0.525,
+    0.5436,
+    0.3965,
+    0.4407
+   ],
+   "px": [
+    1428,
+    607,
+    1480,
+    675
+   ],
+   "px_area": 3536,
+   "label": 9,
+   "note": null
+  },
+  {
+   "slot": "wall-hooks",
+   "card_id": "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 3.0,
+    "depth": 8.0
+   },
+   "size_src": "card WxD, plan for the rest",
+   "boxes3d": [
+    {
+     "box": [
+      0.8,
+      0.88,
+      7.135,
+      7.165,
+      1.65,
+      1.72
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.3929,
+    0.3986,
+    0.398,
+    0.4065
+   ],
+   "uv_clipped": [
+    0.3929,
+    0.3986,
+    0.398,
+    0.4065
+   ],
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "bench-cushion",
+   "card_id": "bench-cushion-aliexpress-linen-look-box-cushion-110x35x5",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 110.0,
+    "depth": 35.0,
+    "height": 5.0
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      0.82,
+      1.17,
+      6.6,
+      7.7,
+      0.45,
+      0.5
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.3883,
+    0.4222,
+    0.5389,
+    0.5545
+   ],
+   "uv_clipped": [
+    0.3883,
+    0.4222,
+    0.5389,
+    0.5545
+   ],
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "bench-throw",
+   "card_id": "bench-throw-cj-cotton-waffle-blanket-150x200",
+   "option": {
+    "color": "white"
+   },
+   "placeholder": false,
+   "card_cm": {
+    "width": 150.0,
+    "depth": 200.0
+   },
+   "size_src": "plan envelope (flat textile card 150 x 200 cm folded/draped)",
+   "boxes3d": [
+    {
+     "box": [
+      0.84,
+      1.16,
+      6.62,
+      6.95,
+      0.5,
+      0.58
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.3978,
+    0.4214,
+    0.53,
+    0.5417
+   ],
+   "uv_clipped": [
+    0.3978,
+    0.4214,
+    0.53,
+    0.5417
+   ],
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "basket",
+   "card_id": "basket-cj-jute-cotton-rope-cylinder-30-hall",
+   "option": {
+    "color": "cream"
+   },
+   "placeholder": false,
+   "card_cm": {
+    "width": 30.0,
+    "depth": 30.0,
+    "height": 30.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      0.85,
+      1.15,
+      6.7,
+      7.0,
+      0.0,
+      0.3
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.398,
+    0.4201,
+    0.5625,
+    0.6007
+   ],
+   "uv_clipped": [
+    0.398,
+    0.4201,
+    0.5625,
+    0.6007
+   ],
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "umbrella-stand",
+   "card_id": "umbrella-stand-cj-solid-wood-umbrella-bucket-hex-19x49",
+   "option": {
+    "wood": "paulownia"
+   },
+   "placeholder": false,
+   "card_cm": {
+    "width": 19.0,
+    "depth": 19.0,
+    "height": 49.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      3.325,
+      3.515,
+      6.785,
+      6.975,
+      0.0,
+      0.49
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.5599,
+    0.5735,
+    0.5415,
+    0.6003
+   ],
+   "uv_clipped": [
+    0.5599,
+    0.5735,
+    0.5415,
+    0.6003
+   ],
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "ceiling-light",
+   "card_id": "pendant-cj-oak-stem-fabric-drum",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 40.0,
+    "depth": 40.0
+   },
+   "size_src": "card W, plan z for the height",
+   "boxes3d": [
+    {
+     "box": [
+      2.0,
+      2.4,
+      7.85,
+      8.25,
+      2.75,
+      3.0
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.4701,
+    0.5002,
+    0.2192,
+    0.2616
+   ],
+   "uv_clipped": [
+    0.4701,
+    0.5002,
+    0.2192,
+    0.2616
+   ],
+   "px": [
+    1281,
+    336,
+    1362,
+    401
+   ],
+   "px_area": 5005,
+   "label": 10,
+   "note": null
+  },
+  {
+   "slot": "storage-boxes",
+   "card_id": "storage-boxes-cj-cotton-rope-lidded-basket-46x36-white",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 46.0,
+    "depth": 46.0,
+    "height": 36.0
+   },
+   "size_src": "card WxDxH",
+   "boxes3d": [
+    {
+     "box": [
+      2.72,
+      3.18,
+      6.3,
+      6.76,
+      0.0,
+      0.36
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.5199,
+    0.5504,
+    0.5521,
+    0.5974
+   ],
+   "uv_clipped": [
+    0.5199,
+    0.5504,
+    0.5521,
+    0.5974
+   ],
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "exterior-wall-light",
+   "card_id": "exterior-wall-light-cj-microcement-up-down-wall-lamp-32-white",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 32.0,
+    "depth": 13.5,
+    "height": 13.5
+   },
+   "size_src": "card W x H x D",
+   "boxes3d": [
+    {
+     "box": [
+      3.95,
+      4.085,
+      7.24,
+      7.56,
+      1.7325,
+      1.8675
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.6049,
+    0.6178,
+    0.3772,
+    0.3961
+   ],
+   "uv_clipped": [
+    0.6049,
+    0.6178,
+    0.3772,
+    0.3961
+   ],
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  },
+  {
+   "slot": "ceiling-lights",
+   "card_id": "ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 40.0,
+    "depth": 40.0,
+    "height": 22.0
+   },
+   "size_src": "card W x D x H",
+   "boxes3d": [
+    {
+     "box": [
+      2.2,
+      2.6,
+      11.5,
+      11.9,
+      2.48,
+      2.7
+     ],
+     "shape": "cyl"
+    },
+    {
+     "box": [
+      2.2,
+      2.6,
+      14.9,
+      15.3,
+      2.48,
+      2.7
+     ],
+     "shape": "cyl"
+    }
+   ],
+   "uv": [
+    0.4274,
+    0.5748,
+    -0.5222,
+    0.1896
+   ],
+   "uv_clipped": [
+    0.4274,
+    0.5748,
+    0.0,
+    0.1896
+   ],
+   "px": [
+    1294,
+    182,
+    1429,
+    291
+   ],
+   "px_area": 13655,
+   "label": 11,
+   "note": null
+  },
+  {
+   "slot": "gallery-art",
+   "card_id": "gallery-art-cj-black-ink-abstract-wide-mat-40-set3",
+   "option": null,
+   "placeholder": false,
+   "card_cm": {
+    "width": 40.0,
+    "height": 40.0
+   },
+   "size_src": "card WxH, plan for the rest",
+   "boxes3d": [
+    {
+     "box": [
+      1.7,
+      1.73,
+      14.6,
+      15.0,
+      1.25,
+      1.65
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.2798,
+    0.3228,
+    0.2072,
+    0.4364
+   ],
+   "uv_clipped": [
+    0.2798,
+    0.3228,
+    0.2072,
+    0.4364
+   ],
+   "px": [
+    761,
+    317,
+    879,
+    669
+   ],
+   "px_area": 38276,
+   "label": 12,
+   "note": null
+  },
+  {
+   "slot": "runner-rug",
+   "card_id": null,
+   "option": null,
+   "placeholder": true,
+   "card_cm": {},
+   "size_src": "FB43 placeholder: plan envelope (no card)",
+   "boxes3d": [
+    {
+     "box": [
+      1.7,
+      2.5,
+      6.75,
+      9.45,
+      0.0,
+      0.012
+     ],
+     "shape": "box"
+    }
+   ],
+   "uv": [
+    0.4393,
+    0.509,
+    0.5959,
+    0.6457
+   ],
+   "uv_clipped": [
+    0.4393,
+    0.509,
+    0.5959,
+    0.6457
+   ],
+   "px": null,
+   "px_area": 0,
+   "label": null,
+   "note": null
+  }
+ ],
+ "missing": [],
+ "no_product": [
+  {
+   "slot": "table-lamp",
+   "why": "no pick (buyable: none)"
+  },
+  {
+   "slot": "door-mat",
+   "why": "no pick (buyable: none)"
+  },
+  {
+   "slot": "picture-lights",
+   "why": "no pick (buyable: none)"
+  },
+  {
+   "slot": "gallery-stool",
+   "why": "no pick (buyable: none)"
+  }
+ ],
+ "not_visible": [
+  "wall-sconce",
+  "key-tray",
+  "console-vessel",
+  "wall-hooks",
+  "bench-cushion",
+  "bench-throw",
+  "basket",
+  "umbrella-stand",
+  "storage-boxes",
+  "exterior-wall-light",
+  "runner-rug"
+ ],
+ "sources": {
+  "house_plan": "docs/house-plan.json (rooms, footprint.porch, openings, windows, fixed_1_1, cameras)",
+  "slots": [
+   "data/slots/corridor.json",
+   "data/slots/hall.json"
+  ],
+  "selection": [
+   "data/selections/hall.nordic.json",
+   "data/selections/corridor.nordic.json"
+  ],
+  "brief": "briefs/scene-nordic-hall-<date>.md (missing; until then: not)",
+  "cards": [
+   "basket-cj-jute-cotton-rope-cylinder-30-hall",
+   "bench-cushion-aliexpress-linen-look-box-cushion-110x35x5",
+   "bench-throw-cj-cotton-waffle-blanket-150x200",
+   "ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair",
+   "exterior-wall-light-cj-microcement-up-down-wall-lamp-32-white",
+   "framed-art-cj-taupe-block-black-line-30x40",
+   "gallery-art-cj-black-ink-abstract-wide-mat-40-set3",
+   "key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621",
+   "pendant-cj-oak-stem-fabric-drum",
+   "storage-boxes-cj-cotton-rope-lidded-basket-46x36-white",
+   "umbrella-stand-cj-solid-wood-umbrella-bucket-hex-19x49",
+   "vase-cj-french-matte-white-35",
+   "wall-hooks-cj-raw-wood-cylinder-peg-set-of-4",
+   "wall-sconce-cj-white-fabric-cube-15-hall"
+  ],
+  "method": "clay_mbmc.py / clay_kids.py, generalised"
+ },
+ "shell_note": "house-plan base geometry (interior faces, 0.35 window reveals, closed leaves per the plan); style finishes (panelling, colour blocks, stone, arches) are the brief's words for the plate, not drawn here",
+ "plate_labels": [
+  "shell-ceiling",
+  "shell-door-leaf",
+  "shell-floor",
+  "shell-rail",
+  "shell-reveal",
+  "shell-wainscot",
+  "shell-wall",
+  "shell-window"
+ ],
+ "architecture": {
+  "src": "docs/proposals/fb118-room-architecture-2026-12-18.json",
+  "drawn": [
+   "ceiling flat to 3.0",
+   "wainscot to 1.2 with cap rail on all walls"
+  ],
+  "in_view": [
+   "shell-ceiling",
+   "shell-door-leaf",
+   "shell-floor",
+   "shell-rail",
+   "shell-reveal",
+   "shell-wainscot",
+   "shell-wall",
+   "shell-window"
+  ]
+ }
+}

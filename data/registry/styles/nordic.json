@@ -201,7 +201,7 @@
      "state": "empty",
      "camera": {"id": "D0", "loc": [7.4, 8.15, 1.2], "yaw_deg_left": 90, "u0": 0.36, "v0": 0.48},
      "approval": {"id": "approval3-2026-12-19", "evidence": "assets/renders/fb128-rooms-2026-12-19/index.json"},
-     "clay": {"status": "missing", "how": "not saved in the repo; made again in code ($0): scripts/render/clay_fb101.py <job>"},
+     "clay": {"status": "source", "path": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/entrance-D0/guide-plate.png"},
      "plate": "assets/renders/fb128-rooms-2026-12-19/nordic/entrance-D0.1920.webp",
      "plate_source": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-nordic-hall-D0-r1.jpg",
      "site_key": "entry--nordic",
@@ -355,7 +355,7 @@
      "state": "live",
      "camera": {"id": "H0", "loc": [2.877, 9.039, 1.2], "yaw_deg_left": 12, "u0": 0.52, "v0": 0.46},
      "approval": {"id": "approval3b-2026-12-19", "evidence": "assets/renders/fb128-rooms-2026-12-19/index.json"},
-     "clay": {"status": "missing", "how": "not saved in the repo; made again in code ($0): scripts/render/clay_fb101.py <job>"},
+     "clay": {"status": "source", "path": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/entrance-H0/guide-plate.png"},
      "cfg": "site/tools/tour/entry-h0.nordic.json",
      "site_key": "entry-h0--nordic",
      "canvas": [2720, 1530],
@@ -481,7 +481,7 @@
      "state": "live",
      "camera": {"id": "C0", "loc": [2.397, 17.11, 1.2], "yaw_deg_left": 0, "u0": 0.5, "v0": 0.46},
      "approval": {"id": "approval3-2026-12-19", "evidence": "assets/renders/fb128-rooms-2026-12-19/index.json"},
-     "clay": {"status": "missing", "how": "not saved in the repo; made again in code ($0): scripts/render/clay_fb101.py <job>"},
+     "clay": {"status": "source", "path": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/entrance-C0/guide-plate.png"},
      "cfg": "site/tools/tour/entry-c0.nordic.json",
      "site_key": "entry-c0--nordic",
      "canvas": [2720, 1530],
@@ -895,7 +895,7 @@
      "state": "live",
      "camera": {"id": "B1", "loc": [3.8, 13.2, 1.15], "yaw_deg_left": -22, "u0": 0.52, "v0": 0.46},
      "approval": {"id": "approval3-2026-12-19", "evidence": "assets/renders/fb128-rooms-2026-12-19/index.json"},
-     "clay": {"status": "missing", "how": "not saved in the repo; made again in code ($0): scripts/render/clay_fb101.py <job>"},
+     "clay": {"status": "source", "path": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/bath-B1/guide-plate.png"},
      "cfg": "site/tools/tour/bath-b1.nordic.json",
      "site_key": "bath-b1--nordic",
      "canvas": [2720, 1530],
@@ -974,7 +974,8 @@
         {"n": 2, "card": null, "status": "missing", "miss": ["product"]},
         {"n": 3, "card": null, "status": "missing", "miss": ["product"]}
        ],
-       "state": "empty"
+       "held": "SRC-LAST, ruled yes; open: size: diameter 26 against 24 (+8%, borderline, clay check)",
+       "state": "exempt"
       },
       "candle": {
        "name_he": "נר בכלי",
@@ -1046,13 +1047,13 @@
        "state": "empty"
       }
      },
-     "counts": {"full": 1, "partial": 4, "empty": 9, "off": 1}
+     "counts": {"full": 1, "partial": 4, "empty": 8, "exempt": 1, "off": 1}
     },
     "B2": {
      "state": "live",
      "camera": {"id": "B2", "loc": [3.8, 13.2, 1.15], "yaw_deg_left": -57, "u0": 0.52, "v0": 0.46},
      "approval": {"id": "approval3-2026-12-19", "evidence": "assets/renders/fb128-rooms-2026-12-19/index.json"},
-     "clay": {"status": "missing", "how": "not saved in the repo; made again in code ($0): scripts/render/clay_fb101.py <job>"},
+     "clay": {"status": "source", "path": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/bath-B2/guide-plate.png"},
      "cfg": "site/tools/tour/bath.nordic.json",
      "site_key": "bath--nordic",
      "canvas": [2720, 1530],
@@ -1220,7 +1221,7 @@
      "state": "live",
      "camera": {"id": "MB0", "loc": [-0.7, 21.05, 1.05], "yaw_deg_left": 0, "u0": 0.5, "v0": 0.46},
      "approval": {"id": "approval3b-2026-12-19", "evidence": "assets/renders/fb128-rooms-2026-12-19/index.json"},
-     "clay": {"status": "missing", "how": "not saved in the repo; made again in code ($0): scripts/render/clay_fb101.py <job>"},
+     "clay": {"status": "source", "path": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/master-MB0/guide-plate.png"},
      "cfg": "site/tools/tour/master.nordic.json",
      "site_key": "master--nordic",
      "canvas": [2720, 1530],
@@ -1290,6 +1291,7 @@
         {"n": 2, "card": "bedside-sconces-cj-linen-wave-flush", "status": "missing", "miss": ["layer", "shadow", "still"], "job": "RL-fix-nordic-master-MB0-o2-bedside-sconces", "usd": 0.131},
         {"n": 3, "card": null, "status": "missing", "miss": ["product"]}
        ],
+       "held": "SRC-LAST, ruled yes; open: size: projection up to 22; price",
        "state": "partial"
       },
       "nightstand-vase": {
@@ -1397,7 +1399,7 @@
      "state": "live",
      "camera": {"id": "MB1", "loc": [1.6, 21.2, 1.05], "yaw_deg_left": 33.7, "u0": 0.5, "v0": 0.418},
      "approval": {"id": "approval3-2026-12-19", "evidence": "assets/renders/fb128-rooms-2026-12-19/index.json"},
-     "clay": {"status": "missing", "how": "not saved in the repo; made again in code ($0): scripts/render/clay_fb101.py <job>"},
+     "clay": {"status": "source", "path": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/master-MB1/guide-plate.png"},
      "cfg": "site/tools/tour/master-mb1.nordic.json",
      "site_key": "master-mb1--nordic",
      "canvas": [2720, 1530],
@@ -1475,6 +1477,7 @@
         {"n": 2, "card": "bedside-sconces-cj-linen-wave-flush", "status": "missing", "miss": ["layer", "shadow", "still"], "job": "RL-fix-nordic-master-MB1-o2-bedside-sconces", "usd": 0.131},
         {"n": 3, "card": null, "status": "missing", "miss": ["product"]}
        ],
+       "held": "SRC-LAST, ruled yes; open: size: projection up to 22; price",
        "state": "partial"
       },
       "nightstand-vase": {
@@ -1569,15 +1572,12 @@
       },
       "sill-vase": {
        "name_he": "אגרטל על אדן החלון",
-       "options": [
-        {"n": 1, "card": "sill-vase-cj-cream-fluted-column-25", "status": "missing", "still": "assets/renders/wheel-studio/warm-modern/master/sill-vase/sill-vase-cj-cream-fluted-column-25.png", "miss": ["layer", "shadow"], "job": "RL-nordic-master-MB1-d-sill-vase", "usd": 0.131},
-        {"n": 2, "card": "centerpiece-vase-cj-matte-frosted-tapered-28", "status": "missing", "still": "assets/renders/wheel-studio/warm-modern/dining/centerpiece-vase/centerpiece-vase-cj-matte-frosted-tapered-28.png", "miss": ["layer", "shadow"], "job": "RL-nordic-master-MB1-o2-sill-vase", "usd": 0.131},
-        {"n": 3, "card": "vase-cj-coarse-sand-white-tall", "status": "missing", "miss": ["layer", "shadow", "still"], "job": "RL-nordic-master-MB1-o3-sill-vase", "usd": 0.131}
-       ],
-       "state": "empty"
+       "options": [],
+       "off": "status/run-list-2026-12-23.json has no job and no gap for it here: its clay of the frame does not show the slot",
+       "state": "off"
       }
      },
-     "counts": {"exempt": 2, "full": 2, "partial": 8, "empty": 5, "off": 3}
+     "counts": {"exempt": 2, "full": 2, "partial": 8, "empty": 4, "off": 4}
     }
    },
    "fixtures": [
@@ -1619,7 +1619,7 @@
      "state": "live",
      "camera": {"id": "K-boy", "loc": [1.1, 13, 1], "yaw_deg_left": 33, "u0": 0.52, "v0": 0.44},
      "approval": {"id": "approval3-2026-12-19", "evidence": "assets/renders/fb128-rooms-2026-12-19/index.json"},
-     "clay": {"status": "missing", "how": "not saved in the repo; made again in code ($0): scripts/render/clay_fb101.py <job>"},
+     "clay": {"status": "source", "path": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/boy-K-boy/guide-plate.png"},
      "cfg": "site/tools/tour/boy.nordic.json",
      "site_key": "boy--nordic",
      "canvas": [2720, 1530],
@@ -1687,7 +1687,7 @@
        "name_he": "כלי עפרונות ומגש",
        "options": [
         {"n": 1, "card": "pen-cup-cj-walnut-beech-square-pen-cup-8x11", "variant": "pen-cup-cj-walnut-beech-square-pen-cup-8x11", "status": "live", "layer": "assets/renders/boy/nordic/fb130-2026-12-20/layers/K-boy/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r2-h1.png", "shadow": "assets/renders/boy/nordic/fb130-2026-12-20/shadows/K-boy/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r2.png", "z": 60, "shadow_z": 59, "box": [2301, 754, 2433, 924], "manifest": "assets/renders/boy/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-boy.json", "still": "assets/renders/wheel-studio/warm-modern/boy/pen-cup/pen-cup-cj-walnut-beech-square-pen-cup-8x11-walnut.webp", "qa": ["file", "assets/manifest.json: QA-passed (status/qa/halo-sweep-2026-12-20-qa.json, halo-sweep fix of the previo"]},
-        {"n": 2, "card": null, "status": "missing", "miss": ["product"]},
+        {"n": 2, "card": "desk-organizer-cj-cave-stone-pen-cup-8x11", "status": "missing", "still": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-work-studio-still-desk-organizer-1.webp", "miss": ["layer", "shadow"], "job": "RL-nordic-boy-K-boy-o2-desk-organizer", "usd": 0.131},
         {"n": 3, "card": null, "status": "missing", "miss": ["product"]}
        ],
        "state": "partial"
@@ -1727,6 +1727,7 @@
         {"n": 2, "card": "framed-prints-cj-fb67-5872", "status": "missing", "miss": ["layer", "shadow", "still"]},
         {"n": 3, "card": null, "status": "missing", "miss": ["product"]}
        ],
+       "held": "SRC-LAST, ruled yes; open: a print (PR1 sheets; sold unframed, FB67). SKU photos: pink and saturated orange nursery prints with faces (cloud, rainbow, sun); the moon design d1 is not among the first photos: designer to c",
        "print": "PR1 / FB67: a print is set in code",
        "state": "exempt"
       },
@@ -1785,7 +1786,7 @@
      "state": "live",
      "camera": {"id": "K-girl", "loc": [1.1, 16.63, 1], "yaw_deg_left": 33, "u0": 0.52, "v0": 0.44},
      "approval": {"id": "approval3-2026-12-19", "evidence": "assets/renders/fb128-rooms-2026-12-19/index.json"},
-     "clay": {"status": "missing", "how": "not saved in the repo; made again in code ($0): scripts/render/clay_fb101.py <job>"},
+     "clay": {"status": "source", "path": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/girl-K-girl/guide-plate.png"},
      "cfg": "site/tools/tour/girl.nordic.json",
      "site_key": "girl--nordic",
      "canvas": [2720, 1530],
@@ -1863,7 +1864,7 @@
        "name_he": "כלי עפרונות ומגש",
        "options": [
         {"n": 1, "card": "pen-cup-cj-walnut-beech-square-pen-cup-8x11", "variant": "pen-cup-cj-walnut-beech-square-pen-cup-8x11", "status": "live", "layer": "assets/renders/girl/nordic/fb130-2026-12-20/layers/K-girl/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r3.png", "shadow": "assets/renders/girl/nordic/fb130-2026-12-20/shadows/K-girl/desk-organizer/pen-cup-cj-walnut-beech-square-pen-cup-8x11-r3.png", "z": 70, "shadow_z": 69, "box": [2357, 753, 2462, 918], "manifest": "assets/renders/girl/nordic/fb130-2026-12-20/manifest-wheels-fb130-K-girl.json", "still": "assets/renders/wheel-studio/warm-modern/boy/pen-cup/pen-cup-cj-walnut-beech-square-pen-cup-8x11-walnut.webp", "qa": ["file", "assets/manifest.json: QA-passed (status/qa/fb130-wheels-qa.json round3.publishable_now); HD_PUBLIC=0 o"]},
-        {"n": 2, "card": null, "status": "missing", "miss": ["product"]},
+        {"n": 2, "card": "desk-organizer-cj-cave-stone-pen-cup-8x11", "status": "missing", "still": "assets/renders/fb122-post-fade-2026-12-19/R-nordic-work-studio-still-desk-organizer-1.webp", "miss": ["layer", "shadow"], "job": "RL-nordic-girl-K-girl-o2-desk-organizer", "usd": 0.131},
         {"n": 3, "card": null, "status": "missing", "miss": ["product"]}
        ],
        "state": "partial"
@@ -1893,6 +1894,7 @@
         {"n": 2, "card": "framed-prints-cj-fb67-5872", "status": "missing", "miss": ["layer", "shadow", "still"]},
         {"n": 3, "card": null, "status": "missing", "miss": ["product"]}
        ],
+       "held": "SRC-LAST, ruled yes; open: a print (PR1 sheets). SKU photos: orange, mustard and pink flowers and rainbows with faces, not one antique pink: designer to confirm d0/d2",
        "print": "PR1 / FB67: a print is set in code",
        "state": "exempt"
       },
@@ -1951,7 +1953,7 @@
      "state": "live",
      "camera": {"id": "W0", "loc": [-0.825, 9.85, 1.1], "yaw_deg_left": 0, "u0": 0.5, "v0": 0.46},
      "approval": {"id": "approval3-2026-12-19", "evidence": "assets/renders/fb128-rooms-2026-12-19/index.json"},
-     "clay": {"status": "missing", "how": "not saved in the repo; made again in code ($0): scripts/render/clay_fb101.py <job>"},
+     "clay": {"status": "source", "path": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/work-W0/guide-plate.png"},
      "cfg": "site/tools/tour/work.nordic.json",
      "site_key": "work--nordic",
      "canvas": [2720, 1530],
@@ -2012,6 +2014,7 @@
         {"n": 2, "card": "bookends-aliexpress-beech-wooden-bookends-219885", "status": "missing", "miss": ["layer", "shadow", "still"], "job": "RL-nordic-work-W0-o2-bookends", "usd": 0.131},
         {"n": 3, "card": null, "status": "missing", "miss": ["product"]}
        ],
+       "held": "SRC-LAST, ruled yes; open: beech saturation up to 55; stock of G",
        "state": "partial"
       },
       "shelf-vase": {
@@ -2045,7 +2048,8 @@
         {"n": 2, "card": null, "status": "missing", "miss": ["product"]},
         {"n": 3, "card": null, "status": "missing", "miss": ["product"]}
        ],
-       "state": "empty"
+       "held": "SRC-LAST, ruled yes; open: size: 24x17x1.8, depth -6% and height -10% (borderline). The card also sells three marble SKUs: only beige-hole (CJYD238979001AZ) is the travertine",
+       "state": "exempt"
       },
       "framed-art": {
        "name_he": "תמונה ממוסגרת מעל השולחן",
@@ -2082,7 +2086,8 @@
         {"n": 2, "card": null, "status": "missing", "miss": ["product"]},
         {"n": 3, "card": null, "status": "missing", "miss": ["product"]}
        ],
-       "state": "empty"
+       "held": "SRC-LAST, ruled yes; open: no clay box: the W0 clay has the slot as no_product; the pick goes into data/selections first, then clay_fb101.py and this list",
+       "state": "exempt"
       },
       "shelf-boxes": {
        "name_he": "קופסאות על המדף (זוג)",
@@ -2091,7 +2096,8 @@
         {"n": 2, "card": null, "status": "missing", "miss": ["product"]},
         {"n": 3, "card": null, "status": "missing", "miss": ["product"]}
        ],
-       "state": "empty"
+       "held": "SRC-LAST, ruled yes; open: price (63 ILS proposed) and colour: the light-grey SKU photo is a neutral-cool grey with chrome grommet handles (the ruling asks warm grey; it does not mention metal)",
+       "state": "exempt"
       },
       "waste-basket": {
        "name_he": "פח נייר",
@@ -2100,10 +2106,11 @@
         {"n": 2, "card": null, "status": "missing", "miss": ["product"]},
         {"n": 3, "card": null, "status": "missing", "miss": ["product"]}
        ],
-       "state": "empty"
+       "held": "SRC-LAST, ruled yes; open: price: cost 19.92 USD, shipping and price for SKU CJJT102413504DW",
+       "state": "exempt"
       }
      },
-     "counts": {"full": 1, "partial": 5, "off": 1, "empty": 7, "exempt": 1}
+     "counts": {"full": 1, "partial": 5, "off": 1, "empty": 3, "exempt": 5}
     }
    },
    "fixtures": [

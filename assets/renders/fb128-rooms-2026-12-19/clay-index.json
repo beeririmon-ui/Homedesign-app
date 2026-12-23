@@ -1,0 +1,2507 @@
+{
+ "id": "clay-fb101-2026-12-23",
+ "date": "2026-12-23",
+ "by": "render-agent (REG1 finish plan A3, $0, no image call)",
+ "rule": "docs/ops/assets-and-replacement.md 4.ב step 3: the clay of the 54 FB101 frames, kept in the repo next to the approved plate (this folder). Each folder: guide-plate.png (the clay the plate was made from), guide-hero.png, ids-<frame>.png + ids-<frame>.json (one label per slot, masks.ids_masks), depth.png (uint16, planar forward distance in metres x 5000, 65535 = nothing) and clay.json (camera, boxes, sources). Read by scripts/render/run_list.py before the scratch copy.",
+ "format": "PNG lossless at zlib level 9 (the scratch PNGs were written uncompressed: depth 2.3 MB a frame -> about 30 KB, the same pixels). No downscale and no quantisation: every file decodes to the scratch pixels (pixels_sha16). JSON copied byte for byte.",
+ "total_bytes": 5700597,
+ "scratch_bytes_of_the_same_files": 126573874,
+ "verified": {
+  "exact": 33,
+  "rebuilt; plate-time geometry reproduced; camfit approximate (the raw take is in another session's scratch)": 11,
+  "geometry reproduced; camfit approximate": 10
+ },
+ "how_verified": "masks.camfit(plate, guide-plate, ids) recomputed and compared with the camfit the plate index recorded when the plate was made (assets/renders/fb119-rooms-2026-12-18/*/index.json, fb119-w0-2026-12-18/index.json). exact = the raw take in scratch gives the recorded value to the 0.01 px. Where the raw take is only in another session's scratch (Seedream), only the committed plate JPEG could be measured; its noise is the same size on the exact frames.",
+ "warnings": [
+  "modern-country bath B2: kept from scratch (exact). clay_fb101.py at HEAD no longer reproduces it: the spec now draws a wainscot to 1.2 m with a cap rail, the plate was made on a painted band to 2.2 m (camfit 94.55/130.8 against the plate). A new plate or a spec check is needed before this clay is rebuilt.",
+  "nordic entry D0 and C0, modern-country entry C0, boho master MB1: small differences between the scratch copy and a rebuild at HEAD (0.01-2% of the guide pixels); the exact match picks the copy kept here.",
+  "eleven frames were rebuilt because the scratch copy predates the FB118/FB119 architecture: nordic MB1, K-boy; modern-country K-boy, W0; mediterranean MB0, MB1, K-boy; japandi MB0, MB1, K-boy; boho MB1. For mediterranean MB1 and japandi MB0 the median differs from the plate index by 2-4 px while p90 matches: accepted as approximate.",
+  "product boxes in guide-hero, ids and clay.json are at the card sizes of the day each clay was built (12-18/19 for scratch copies, 12-23 for the rebuilds); the shell, fixed furniture and depth are what the plate was made on."
+ ],
+ "frames": [
+  {
+   "style": "nordic",
+   "room": "entry",
+   "frame": "D0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/entrance-D0",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/nordic/entrance-D0.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-nordic-hall-D0-r1.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-r1.png, this clay) = [1.91, 19.1], exactly the plate index value",
+   "bytes": 72090,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 16534,
+     "scratch_bytes": 47116,
+     "pixels_sha16": "bac9b489939d3f6e",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 16643,
+     "scratch_bytes": 48126,
+     "pixels_sha16": "e0303be9e5c0b393",
+     "dtype": "uint8"
+    },
+    "ids-D0.png": {
+     "bytes": 7529,
+     "scratch_bytes": 21503,
+     "pixels_sha16": "57726807fd6eb512",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 18002,
+     "scratch_bytes": 1555177,
+     "pixels_sha16": "79ab9a46edc7f34c",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 13244,
+     "sha256": "0d399d23a37fca7f1636952202fabe253de2330fba1d0e8d6bbb38061d66a1b5"
+    },
+    "ids-D0.json": {
+     "bytes": 138,
+     "sha256": "2e47c93b2757742642c55b998bd389f4019778ea9129901af0ffb3409b67ee02"
+    }
+   }
+  },
+  {
+   "style": "nordic",
+   "room": "entry",
+   "frame": "H0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/entrance-H0",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/nordic/entrance-H0.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/hall-prep/plate-nordic-hall-H0-e1.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw prepared take, this clay) reproduces the plate index exactly: plate-fb125b-e1.png 6.68/39.8",
+   "bytes": 102894,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 20616,
+     "scratch_bytes": 52272,
+     "pixels_sha16": "0e228d56a52d551e",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 24502,
+     "scratch_bytes": 80937,
+     "pixels_sha16": "02997e105a111243",
+     "dtype": "uint8"
+    },
+    "ids-H0.png": {
+     "bytes": 9469,
+     "scratch_bytes": 29771,
+     "pixels_sha16": "3d48d8308d0cdcff",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 34786,
+     "scratch_bytes": 2618004,
+     "pixels_sha16": "f9a0bd5c2943546f",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 13176,
+     "sha256": "a8e35fcb2715a4b7d01d4abbda5b0ac8745c747700c505b8e9346c12abc724f8"
+    },
+    "ids-H0.json": {
+     "bytes": 345,
+     "sha256": "c5ea21f39988a36f2d0a6603b59017a4e2ef5123a8f4411759891a339e238184"
+    }
+   }
+  },
+  {
+   "style": "nordic",
+   "room": "entry",
+   "frame": "C0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/entrance-C0",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/nordic/entrance-C0.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-nordic-hall-C0-t0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-t0.png, this clay) = [2.87, 19.3], exactly the plate index value",
+   "bytes": 92901,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 19863,
+     "scratch_bytes": 77305,
+     "pixels_sha16": "08ac711a04c97e33",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 21113,
+     "scratch_bytes": 87034,
+     "pixels_sha16": "e4ca251eb6fcda16",
+     "dtype": "uint8"
+    },
+    "ids-C0.png": {
+     "bytes": 9758,
+     "scratch_bytes": 39867,
+     "pixels_sha16": "1dd4407ebd74c086",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 28584,
+     "scratch_bytes": 3482024,
+     "pixels_sha16": "4f4a8e35e7187721",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 13351,
+     "sha256": "23dbc1990a571cf1be2973b11327a5ef7f9759a6a128b983266cab5837ca4ff1"
+    },
+    "ids-C0.json": {
+     "bytes": 232,
+     "sha256": "d5a1904cb8ad1b746833dc4ea457eae3c5fbada9d73ec940113c3e65572515eb"
+    }
+   }
+  },
+  {
+   "style": "nordic",
+   "room": "bath",
+   "frame": "B1",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/bath-B1",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/nordic/bath-B1.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-nordic-bath-B1-t0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-t0.png, this clay) = [1.91, 8.4], exactly the plate index value",
+   "bytes": 97332,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 21266,
+     "scratch_bytes": 76466,
+     "pixels_sha16": "ba80a1b625f6d653",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 24312,
+     "scratch_bytes": 130837,
+     "pixels_sha16": "132b71e7a195da32",
+     "dtype": "uint8"
+    },
+    "ids-B1.png": {
+     "bytes": 10142,
+     "scratch_bytes": 37992,
+     "pixels_sha16": "fc39c045b9a5fbd3",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 27085,
+     "scratch_bytes": 2917799,
+     "pixels_sha16": "5551d374c888f581",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 14208,
+     "sha256": "d717a947a8db24789b11d58cab7258c59fb12490275739e9ccd426b495fc9fcf"
+    },
+    "ids-B1.json": {
+     "bytes": 319,
+     "sha256": "c3149bbab079dd8b0dfce722b8ece75ebf45eaa2b9f9f7dd2ba60c4d051282db"
+    }
+   }
+  },
+  {
+   "style": "nordic",
+   "room": "bath",
+   "frame": "B2",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/bath-B2",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/nordic/bath-B2.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/bath-prep/plate-nordic-bath-B2.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw prepared take, this clay) reproduces the plate index exactly: plate-fb119p-p1.png 3.82/27.8",
+   "bytes": 91425,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 20313,
+     "scratch_bytes": 69819,
+     "pixels_sha16": "bce46076665ba78e",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 22732,
+     "scratch_bytes": 115249,
+     "pixels_sha16": "cbd923c2a0770e9d",
+     "dtype": "uint8"
+    },
+    "ids-B2.png": {
+     "bytes": 8757,
+     "scratch_bytes": 32398,
+     "pixels_sha16": "e15d7701a009696a",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 25135,
+     "scratch_bytes": 2778489,
+     "pixels_sha16": "39f9af7fd796b12a",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 14185,
+     "sha256": "42cfe355eaa51c4100901c72b76e8ba19b849e4ada226afcdf299fd57f70dfef"
+    },
+    "ids-B2.json": {
+     "bytes": 303,
+     "sha256": "b513850b4012b32b40178a077e9f316a2f998a5d4258b150e7f883f196446362"
+    }
+   }
+  },
+  {
+   "style": "nordic",
+   "room": "master",
+   "frame": "MB0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/master-MB0",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/nordic/master-MB0.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/master-prep/plate-nordic-master-MB0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw prepared take, this clay) reproduces the plate index exactly: plate-fb119p-r1.png 2.87/9.6",
+   "bytes": 102286,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 20913,
+     "scratch_bytes": 37990,
+     "pixels_sha16": "06e534d34472a87e",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 23397,
+     "scratch_bytes": 100815,
+     "pixels_sha16": "032e8d2cd53aac74",
+     "dtype": "uint8"
+    },
+    "ids-MB0.png": {
+     "bytes": 9268,
+     "scratch_bytes": 29700,
+     "pixels_sha16": "34736b27b491c258",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 31874,
+     "scratch_bytes": 619424,
+     "pixels_sha16": "9b8eaadb6c547f99",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 16452,
+     "sha256": "51c5fe1beae4afe8e2bd0fda1939a597d765a25495dbd8eabdbb80782ce6cf69"
+    },
+    "ids-MB0.json": {
+     "bytes": 382,
+     "sha256": "1a83570a8944110176ad5e8af3aeb0af9daef85d0c0634a15eb1ef8dc7ccaa0a"
+    }
+   }
+  },
+  {
+   "style": "nordic",
+   "room": "master",
+   "frame": "MB1",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/master-MB1",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/nordic/master-MB1.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/master/plate-nordic-master-MB1.jpg",
+   "from_": "rebuild",
+   "verified": "rebuilt; plate-time geometry reproduced; camfit approximate (the raw take is in another session's scratch)",
+   "evidence": "rebuilt ($0, scripts/render/clay_fb101.py at HEAD): the scratch copy (built 2026-12-17 20:29-20:30, before the FB118/FB119 architecture) is not the clay the plate was made from. The rebuild has the same guide-plate pixels as clay_fb101.py at 585c26dc with HD_ARCH_JSON = docs/proposals/fb118-room-architecture-2026-12-18.json at 257d6bae (the spec the plate session read); camfit on the committed plate [13.37, 40.1] against the plate index [13.37, 34.4] (scratch copy [7.64, 28.6])",
+   "bytes": 151587,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 26438,
+     "scratch_bytes": 50479,
+     "pixels_sha16": "3684284f6a4bd5e4",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 35379,
+     "scratch_bytes": 123135,
+     "pixels_sha16": "5f244d13ed1a8902",
+     "dtype": "uint8"
+    },
+    "ids-MB1.png": {
+     "bytes": 13962,
+     "scratch_bytes": 38430,
+     "pixels_sha16": "dbe6b2648f4e65c2",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 58645,
+     "scratch_bytes": 2878278,
+     "pixels_sha16": "4f8f47792f5a9891",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 16729,
+     "sha256": "04a561a42cb9fb110ae231fe3830db71b040d8a647b1fec48e1db8328b50e6f0"
+    },
+    "ids-MB1.json": {
+     "bytes": 434,
+     "sha256": "e7d79f07c2c6c9f8b2c296dbfb3f4d341ec880742cecf5915894f73da3dd393f"
+    }
+   }
+  },
+  {
+   "style": "nordic",
+   "room": "boy",
+   "frame": "K-boy",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/boy-K-boy",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/nordic/boy-K-boy.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/boy/plate-nordic-boy-K-boy.jpg",
+   "from_": "rebuild",
+   "verified": "rebuilt; plate-time geometry reproduced; camfit approximate (the raw take is in another session's scratch)",
+   "evidence": "rebuilt ($0, scripts/render/clay_fb101.py at HEAD): the scratch copy (built 2026-12-17 20:29-20:30, before the FB118/FB119 architecture) is not the clay the plate was made from. The rebuild has the same guide-plate pixels as clay_fb101.py at af2b7de7 with HD_ARCH_JSON = docs/proposals/fb118-room-architecture-2026-12-18.json at 257d6bae (the spec the plate session read); camfit on the committed plate [1.91, 22.4] against the plate index [2.32, 6.6] (scratch copy [8.6, 103.5])",
+   "bytes": 121000,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 24338,
+     "scratch_bytes": 49651,
+     "pixels_sha16": "1ebee1895ec75e60",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 29924,
+     "scratch_bytes": 70380,
+     "pixels_sha16": "f425c87be01134d2",
+     "dtype": "uint8"
+    },
+    "ids-K-boy.png": {
+     "bytes": 12104,
+     "scratch_bytes": 25730,
+     "pixels_sha16": "6bc70da677a61607",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 43158,
+     "scratch_bytes": 2717412,
+     "pixels_sha16": "9eab52d3604cb3e5",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 11184,
+     "sha256": "8b5e91b7621403715f62114e274ed69baad863065f5336a6356e4a1ce48bd38b"
+    },
+    "ids-K-boy.json": {
+     "bytes": 292,
+     "sha256": "bb53a4d22750ce5f824442e68d9b8af88cf48665467461cfaa38d10d2d694cce"
+    }
+   }
+  },
+  {
+   "style": "nordic",
+   "room": "girl",
+   "frame": "K-girl",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/girl-K-girl",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/nordic/girl-K-girl.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/prep-gemini/plate-nordic-girl-K-girl-fb124.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw prepared take, this clay) reproduces the plate index exactly: plate-fb124-e1.png 0.95/83.1",
+   "bytes": 120171,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 24338,
+     "scratch_bytes": 49651,
+     "pixels_sha16": "1ebee1895ec75e60",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 29684,
+     "scratch_bytes": 72244,
+     "pixels_sha16": "f2cfaa654a543a7e",
+     "dtype": "uint8"
+    },
+    "ids-K-girl.png": {
+     "bytes": 11982,
+     "scratch_bytes": 25807,
+     "pixels_sha16": "58eb8214bea10be7",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 42604,
+     "scratch_bytes": 2726145,
+     "pixels_sha16": "e076e10c2aad396a",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 11271,
+     "sha256": "7eb5acfcaaed3b820cd63d67b0cc5ded174b836b3d2219879d934b2c3100c768"
+    },
+    "ids-K-girl.json": {
+     "bytes": 292,
+     "sha256": "bb53a4d22750ce5f824442e68d9b8af88cf48665467461cfaa38d10d2d694cce"
+    }
+   }
+  },
+  {
+   "style": "nordic",
+   "room": "work",
+   "frame": "W0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/nordic/clay/work-W0",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/nordic/work-W0.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/prep-gemini/plate-nordic-work-W0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw prepared take, this clay) reproduces the plate index exactly: plate-fb119p-w1.png 5.73/28.4",
+   "bytes": 89956,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 19242,
+     "scratch_bytes": 45962,
+     "pixels_sha16": "1d9143beb8306353",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 22298,
+     "scratch_bytes": 80051,
+     "pixels_sha16": "2e25ebf88ada8570",
+     "dtype": "uint8"
+    },
+    "ids-W0.png": {
+     "bytes": 9432,
+     "scratch_bytes": 31849,
+     "pixels_sha16": "b06b4eabefbe1d68",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 26765,
+     "scratch_bytes": 1319609,
+     "pixels_sha16": "fb993a8bf11eacd0",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 11880,
+     "sha256": "539aa111ef084089c12cc8d1624c3782370890855d2b1942dbfe8fd46ab811e2"
+    },
+    "ids-W0.json": {
+     "bytes": 339,
+     "sha256": "8c3c589377a5c4ca62bad343731ae421c124cfc1ef989d1126c94c124986ee1d"
+    }
+   }
+  },
+  {
+   "style": "modern-country",
+   "room": "entry",
+   "frame": "D0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/modern-country/clay/entrance-D0",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/modern-country/entrance-D0.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-modern-country-hall-D0-r2.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-r2.png, this clay) = [1.91, 67.2], exactly the plate index value",
+   "bytes": 71536,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 16482,
+     "scratch_bytes": 47109,
+     "pixels_sha16": "b2fe93356d794bd8",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 16482,
+     "scratch_bytes": 47109,
+     "pixels_sha16": "b2fe93356d794bd8",
+     "dtype": "uint8"
+    },
+    "ids-D0.png": {
+     "bytes": 7434,
+     "scratch_bytes": 20973,
+     "pixels_sha16": "4e762b65fe2d2aca",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 17486,
+     "scratch_bytes": 1552577,
+     "pixels_sha16": "1defcebbc8feae18",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 13557,
+     "sha256": "6c4ca1a62b9050cc0c88c2778191e1ce73a9ce93b5e0020eb405c3da655c097a"
+    },
+    "ids-D0.json": {
+     "bytes": 95,
+     "sha256": "605f28342c3cb2418aa080d332c8bc254bb2d419e9c4fc8f3d45e2d71a6cd11a"
+    }
+   }
+  },
+  {
+   "style": "modern-country",
+   "room": "entry",
+   "frame": "H0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/modern-country/clay/entrance-H0",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/modern-country/entrance-H0.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/hall-prep/plate-modern-country-hall-H0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw prepared take, this clay) reproduces the plate index exactly: plate-fb119p-p0.png 1.91/50.1",
+   "bytes": 108516,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 21499,
+     "scratch_bytes": 53654,
+     "pixels_sha16": "7df5c64d205f0fd4",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 25238,
+     "scratch_bytes": 85915,
+     "pixels_sha16": "bbeed8b35a0f53d1",
+     "dtype": "uint8"
+    },
+    "ids-H0.png": {
+     "bytes": 9833,
+     "scratch_bytes": 30561,
+     "pixels_sha16": "c8c283d80e41bd28",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 38159,
+     "scratch_bytes": 2632341,
+     "pixels_sha16": "054461a75d499903",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 13467,
+     "sha256": "42b809c81fa327d55f81b60e6bf1b33d6446e6ed8cedc49d7d3e1371ee986ce2"
+    },
+    "ids-H0.json": {
+     "bytes": 320,
+     "sha256": "170d436b23f2c68704098906972a4dedcb6fb9eac4f7e2fd4f19c72f6c6ac40b"
+    }
+   }
+  },
+  {
+   "style": "modern-country",
+   "room": "entry",
+   "frame": "C0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/modern-country/clay/entrance-C0",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/modern-country/entrance-C0.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/hall-prep/plate-modern-country-hall-C0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw prepared take, this clay) reproduces the plate index exactly: plate-fb125-e1.png 6.14/57.3 (scratch only; the rebuild does not reproduce it)",
+   "bytes": 103185,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 20124,
+     "scratch_bytes": 77613,
+     "pixels_sha16": "4b41fe59498da608",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 22761,
+     "scratch_bytes": 94482,
+     "pixels_sha16": "a842211c047ac80a",
+     "dtype": "uint8"
+    },
+    "ids-C0.png": {
+     "bytes": 11069,
+     "scratch_bytes": 42882,
+     "pixels_sha16": "4fae36b46785965d",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 35019,
+     "scratch_bytes": 3393821,
+     "pixels_sha16": "db2bfadace3caef0",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 13898,
+     "sha256": "ad268c84206a31d56648d27484d3c900cbb2cce8d7a8d12e082e329ac060fdfc"
+    },
+    "ids-C0.json": {
+     "bytes": 314,
+     "sha256": "1caca0339a2262431f2dad27d4cee39301916663d851927b5c65ced3823ac765"
+    }
+   }
+  },
+  {
+   "style": "modern-country",
+   "room": "bath",
+   "frame": "B1",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/modern-country/clay/bath-B1",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/modern-country/bath-B1.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/bath-prep/plate-modern-country-bath-B1.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw prepared take, this clay) reproduces the plate index exactly: plate-fb125-e1.png 0.95/5.7",
+   "bytes": 103712,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 22121,
+     "scratch_bytes": 74579,
+     "pixels_sha16": "953571f44a0c1af7",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 24941,
+     "scratch_bytes": 123624,
+     "pixels_sha16": "3086c80238247a04",
+     "dtype": "uint8"
+    },
+    "ids-B1.png": {
+     "bytes": 10359,
+     "scratch_bytes": 35921,
+     "pixels_sha16": "4c76aa0dfdf524fa",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 30793,
+     "scratch_bytes": 2902182,
+     "pixels_sha16": "c4d37c02c44aef50",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 15147,
+     "sha256": "580efd43ba75f4221a49f17856be4284eaeb6caae25cf5dace26c61f0a56f945"
+    },
+    "ids-B1.json": {
+     "bytes": 351,
+     "sha256": "042284a9c16f634a90390df14c71a4c8baf7cd54458863b762a3d90376a96917"
+    }
+   }
+  },
+  {
+   "style": "modern-country",
+   "room": "bath",
+   "frame": "B2",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/modern-country/clay/bath-B2",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/modern-country/bath-B2.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-modern-country-bath-B2-t0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-t0.png, this clay) = [2.87, 78.2], exactly the plate index value",
+   "bytes": 94487,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 20771,
+     "scratch_bytes": 69133,
+     "pixels_sha16": "6fa9cb54c92d4d90",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 23303,
+     "scratch_bytes": 103249,
+     "pixels_sha16": "0394eb550f68d9b9",
+     "dtype": "uint8"
+    },
+    "ids-B2.png": {
+     "bytes": 9121,
+     "scratch_bytes": 31279,
+     "pixels_sha16": "5f18eb02a84ba77b",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 25863,
+     "scratch_bytes": 2766611,
+     "pixels_sha16": "c785386a824cf92f",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 15110,
+     "sha256": "1148a72471d37b7952bfe6adc6da9954243cca850add25101e389b45a5a1eb73"
+    },
+    "ids-B2.json": {
+     "bytes": 319,
+     "sha256": "32345e25e32e92d85ba58095ae677e3e7ea3f4d94f31541184e09118a1d0339f"
+    }
+   }
+  },
+  {
+   "style": "modern-country",
+   "room": "boy",
+   "frame": "K-boy",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/modern-country/clay/boy-K-boy",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/modern-country/boy-K-boy.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/boy/plate-modern-country-boy-K-boy.jpg",
+   "from_": "rebuild",
+   "verified": "rebuilt; plate-time geometry reproduced; camfit approximate (the raw take is in another session's scratch)",
+   "evidence": "rebuilt ($0, scripts/render/clay_fb101.py at HEAD): the scratch copy (built 2026-12-17 20:29-20:30, before the FB118/FB119 architecture) is not the clay the plate was made from. The rebuild has the same guide-plate pixels as clay_fb101.py at bbd0d5e9 with HD_ARCH_JSON = docs/proposals/fb118-room-architecture-2026-12-18.json at 257d6bae (the spec the plate session read); camfit on the committed plate [2.87, 17.1] against the plate index [2.87, 21.0] (scratch copy [9.55, 32.5])",
+   "bytes": 134175,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 24885,
+     "scratch_bytes": 50474,
+     "pixels_sha16": "3ccb4e59fd683974",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 31584,
+     "scratch_bytes": 80460,
+     "pixels_sha16": "d46803b48ae1266f",
+     "dtype": "uint8"
+    },
+    "ids-K-boy.png": {
+     "bytes": 13132,
+     "scratch_bytes": 30845,
+     "pixels_sha16": "16d80e654e526e6d",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 48973,
+     "scratch_bytes": 2732303,
+     "pixels_sha16": "c62f8320a050f3c3",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 15222,
+     "sha256": "8263d52a5eb68ad8e1a9165d2a9c3804683a5a0362f94f6ad741bcc522a6ab62"
+    },
+    "ids-K-boy.json": {
+     "bytes": 379,
+     "sha256": "cc2d2b8847cb16d2f1cc766688f9e139af80e4b5385e81a90add619b71780080"
+    }
+   }
+  },
+  {
+   "style": "modern-country",
+   "room": "girl",
+   "frame": "K-girl",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/modern-country/clay/girl-K-girl",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/modern-country/girl-K-girl.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/girl/plate-modern-country-girl-K-girl.jpg",
+   "from_": "scratch",
+   "verified": "geometry reproduced; camfit approximate",
+   "evidence": "scratch copy: same guide-plate pixels as a rebuild at HEAD; the approved take is a Seedream call in another session's scratch, so only the committed plate could be measured: camfit [6.68, 23.9] against the plate index [6.68, 20.1] (jpg noise of the same size as on the exact frames)",
+   "bytes": 133260,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 24885,
+     "scratch_bytes": 50474,
+     "pixels_sha16": "3ccb4e59fd683974",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 31275,
+     "scratch_bytes": 82079,
+     "pixels_sha16": "eab07ebefa4273fa",
+     "dtype": "uint8"
+    },
+    "ids-K-girl.png": {
+     "bytes": 13031,
+     "scratch_bytes": 31714,
+     "pixels_sha16": "bc6a78a5cadf62a8",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 48418,
+     "scratch_bytes": 2735410,
+     "pixels_sha16": "7881263f24a1d2b4",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 15276,
+     "sha256": "256ed2c5eade1bf1ef98976700e53a132aa02a7db62637b5a631236da6eeed54"
+    },
+    "ids-K-girl.json": {
+     "bytes": 375,
+     "sha256": "896a9db602072d6cbcda703a3a7eb33e015ead778047efe7641b3f4e031b7788"
+    }
+   }
+  },
+  {
+   "style": "modern-country",
+   "room": "work",
+   "frame": "W0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/modern-country/clay/work-W0",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/modern-country/work-W0.1920.webp",
+   "plate_source": "assets/renders/fb119-w0-2026-12-18/plate-modern-country-work-W0.jpg",
+   "from_": "rebuild",
+   "verified": "rebuilt; plate-time geometry reproduced; camfit approximate (the raw take is in another session's scratch)",
+   "evidence": "rebuilt ($0, scripts/render/clay_fb101.py at HEAD): the scratch copy (built 2026-12-17 20:29-20:30, before the FB118/FB119 architecture) is not the clay the plate was made from. The rebuild has the same guide-plate pixels as clay_fb101.py at 7b00e916 with HD_ARCH_JSON = docs/proposals/fb118-room-architecture-2026-12-18.json at 257d6bae (the spec the plate session read); camfit on the committed plate [2.87, 12.3] against the plate index None (scratch copy [4.78, 23.9])",
+   "bytes": 97256,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 18358,
+     "scratch_bytes": 32603,
+     "pixels_sha16": "7539a0ce603833ba",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 22473,
+     "scratch_bytes": 77526,
+     "pixels_sha16": "0695985c930469b8",
+     "dtype": "uint8"
+    },
+    "ids-W0.png": {
+     "bytes": 9289,
+     "scratch_bytes": 28778,
+     "pixels_sha16": "d9f20ed93cb9a0ca",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 29894,
+     "scratch_bytes": 1460643,
+     "pixels_sha16": "ae5a0ce637e8990d",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 16834,
+     "sha256": "d7e9b3cdda30bff95539931c1fd1ea2bc0fd05ae5d6493fcb87a2cc5659095dc"
+    },
+    "ids-W0.json": {
+     "bytes": 408,
+     "sha256": "58c5dbb68df4ffca290ce7a3b23e0949a72c52fcd66d569b842ba82b428608f7"
+    }
+   }
+  },
+  {
+   "style": "boho",
+   "room": "entry",
+   "frame": "D0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/boho/clay/entrance-D0",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/boho/entrance-D0.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-boho-hall-D0-t0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-t0.png, this clay) = [2.87, 15.3], exactly the plate index value",
+   "bytes": 73006,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 16482,
+     "scratch_bytes": 47109,
+     "pixels_sha16": "b2fe93356d794bd8",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 17261,
+     "scratch_bytes": 49367,
+     "pixels_sha16": "565e47eb80e43b01",
+     "dtype": "uint8"
+    },
+    "ids-D0.png": {
+     "bytes": 7660,
+     "scratch_bytes": 21876,
+     "pixels_sha16": "3bf1f1fcd2edf8a1",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 18931,
+     "scratch_bytes": 1554870,
+     "pixels_sha16": "b9593a4662fa20b5",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 12562,
+     "sha256": "df714e109f0826a4eb1065aec25a009cd77dff6ff7c2708b5fdd6d21912dbd57"
+    },
+    "ids-D0.json": {
+     "bytes": 110,
+     "sha256": "74b53c23a618cf2b9199bf3d12fb5961bfd5f3dfa947114cc630e3485766a4e1"
+    }
+   }
+  },
+  {
+   "style": "boho",
+   "room": "entry",
+   "frame": "HT",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/boho/clay/entrance-HT",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/boho/entrance-HT.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-boho-hall-HT-t0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-t0.png, this clay) = [3.82, 42.0], exactly the plate index value",
+   "bytes": 79927,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 16952,
+     "scratch_bytes": 66426,
+     "pixels_sha16": "1955f64b348e024d",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 17998,
+     "scratch_bytes": 70592,
+     "pixels_sha16": "bff76b8cc500d1f1",
+     "dtype": "uint8"
+    },
+    "ids-HT.png": {
+     "bytes": 7228,
+     "scratch_bytes": 31162,
+     "pixels_sha16": "53d1d1976f6e8800",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 25358,
+     "scratch_bytes": 190136,
+     "pixels_sha16": "c898bf34d93be03d",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 12227,
+     "sha256": "a13d59a63f12f60b33d202d7193a65b35e3259e0f55f962ff583bd6981b70e8d"
+    },
+    "ids-HT.json": {
+     "bytes": 164,
+     "sha256": "5c86d573d848f397e52c4918c1a5a9c9e182619dd7f852e458265ae3dc3372ac"
+    }
+   }
+  },
+  {
+   "style": "boho",
+   "room": "entry",
+   "frame": "HDx",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/boho/clay/entrance-HDx",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/boho/entrance-HDx.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-boho-hall-HDx-t0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-t0.png, this clay) = [1.91, 24.3], exactly the plate index value",
+   "bytes": 90886,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 19597,
+     "scratch_bytes": 47173,
+     "pixels_sha16": "10ede5e430e0f387",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 21753,
+     "scratch_bytes": 57878,
+     "pixels_sha16": "bd6a967e01340dc6",
+     "dtype": "uint8"
+    },
+    "ids-HDx.png": {
+     "bytes": 8494,
+     "scratch_bytes": 23171,
+     "pixels_sha16": "fc210f0921a583e8",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 28726,
+     "scratch_bytes": 2309859,
+     "pixels_sha16": "d1cf6b0b38c38a53",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 12113,
+     "sha256": "d93b6739e0f1e2a6d9e9e051a4fd2a11334adae8994fca450967458eac3e5350"
+    },
+    "ids-HDx.json": {
+     "bytes": 203,
+     "sha256": "f968960ddf748f7092d05df8ed41e2fec082cf4ba08402bb8965adbffc58ff0d"
+    }
+   }
+  },
+  {
+   "style": "boho",
+   "room": "entry",
+   "frame": "HC",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/boho/clay/entrance-HC",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/boho/entrance-HC.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-boho-hall-HC-t0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-t0.png, this clay) = [1.91, 9.6], exactly the plate index value",
+   "bytes": 89225,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 20159,
+     "scratch_bytes": 70674,
+     "pixels_sha16": "45c18c15caeb712b",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 21387,
+     "scratch_bytes": 81519,
+     "pixels_sha16": "b61ca7a9ef8312fa",
+     "dtype": "uint8"
+    },
+    "ids-HC.png": {
+     "bytes": 9430,
+     "scratch_bytes": 32540,
+     "pixels_sha16": "e3c0daecfd9d1be9",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 26276,
+     "scratch_bytes": 2165005,
+     "pixels_sha16": "21e401a255b43940",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 11799,
+     "sha256": "cc51097b681fca972dfca41ce340a8abd62eb75a3a446acd4843294e0f35b3b2"
+    },
+    "ids-HC.json": {
+     "bytes": 174,
+     "sha256": "73a8e8c72261a952ecdddcc95ceaea8c43df39e5f9cbcd03db5e5f2f0c674b31"
+    }
+   }
+  },
+  {
+   "style": "boho",
+   "room": "kitchen",
+   "frame": "D1",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/boho/clay/kitchen-D1",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/boho/kitchen-D1.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/kitchen/plate-boho-kitchen-D1.jpg",
+   "from_": "scratch",
+   "verified": "geometry reproduced; camfit approximate",
+   "evidence": "scratch copy: same guide-plate pixels as a rebuild at HEAD; the approved take is a Seedream call in another session's scratch, so only the committed plate could be measured: camfit [7.64, 70.4] against the plate index [7.64, 70.8] (jpg noise of the same size as on the exact frames)",
+   "bytes": 160036,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 28433,
+     "scratch_bytes": 93376,
+     "pixels_sha16": "41546a1f49f23cc5",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 37016,
+     "scratch_bytes": 164378,
+     "pixels_sha16": "52b4b4bfc3e183e5",
+     "dtype": "uint8"
+    },
+    "ids-D1.png": {
+     "bytes": 13838,
+     "scratch_bytes": 41570,
+     "pixels_sha16": "1f4e248b02883371",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 60431,
+     "scratch_bytes": 2780202,
+     "pixels_sha16": "8222670d7930ae90",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 19741,
+     "sha256": "efd67aba125a2ad4196897995b5b336d92cb58f427e698c6b1c67f5f0cc2b63f"
+    },
+    "ids-D1.json": {
+     "bytes": 577,
+     "sha256": "9c5d42f191392468f0b4f66d096a80f59a992ccb3d13d0ef2109a9d08f6e2c47"
+    }
+   }
+  },
+  {
+   "style": "boho",
+   "room": "kitchen",
+   "frame": "D2",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/boho/clay/kitchen-D2",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/boho/kitchen-D2.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/kitchen/plate-boho-kitchen-D2.jpg",
+   "from_": "scratch",
+   "verified": "geometry reproduced; camfit approximate",
+   "evidence": "scratch copy: same guide-plate pixels as a rebuild at HEAD; the approved take is a Seedream call in another session's scratch, so only the committed plate could be measured: camfit [6.85, 39.0] against the plate index [6.68, 34.3] (jpg noise of the same size as on the exact frames)",
+   "bytes": 98279,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 20925,
+     "scratch_bytes": 50376,
+     "pixels_sha16": "ccead7ce4df6120d",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 23756,
+     "scratch_bytes": 88376,
+     "pixels_sha16": "7109029e52ec7256",
+     "dtype": "uint8"
+    },
+    "ids-D2.png": {
+     "bytes": 9181,
+     "scratch_bytes": 23486,
+     "pixels_sha16": "5fdb59c0194e026f",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 24570,
+     "scratch_bytes": 1416246,
+     "pixels_sha16": "6aa2e0e986c0f685",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 19426,
+     "sha256": "13f6092ca437c6abf5508d0adf8fd3679884f9b16b24e8f186d39b8caf38dd1c"
+    },
+    "ids-D2.json": {
+     "bytes": 421,
+     "sha256": "bf18f48d6a61de436445f3f9657e29544ef54111b45943bdc4bb6d2b238e6c12"
+    }
+   }
+  },
+  {
+   "style": "boho",
+   "room": "bath",
+   "frame": "B1",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/boho/clay/bath-B1",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/boho/bath-B1.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-boho-bath-B1-r1.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-r1.png, this clay) = [3.82, 148.0], exactly the plate index value",
+   "bytes": 98169,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 21988,
+     "scratch_bytes": 78479,
+     "pixels_sha16": "87f1032e82db7a8a",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 24919,
+     "scratch_bytes": 106435,
+     "pixels_sha16": "65e1042154e8fd48",
+     "dtype": "uint8"
+    },
+    "ids-B1.png": {
+     "bytes": 10408,
+     "scratch_bytes": 35430,
+     "pixels_sha16": "c2ebb7bb9dc45a42",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 27395,
+     "scratch_bytes": 2840749,
+     "pixels_sha16": "937cee4d7a6be836",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 13156,
+     "sha256": "c60f3df54017bbacf5e7cd971e694c0a39b48423385f472824f438c899a7eee7"
+    },
+    "ids-B1.json": {
+     "bytes": 303,
+     "sha256": "ba7df18be3f542250937cb984c91961d1b75299d6a1d15c8d3e5c96fd9fc1516"
+    }
+   }
+  },
+  {
+   "style": "boho",
+   "room": "bath",
+   "frame": "B2",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/boho/clay/bath-B2",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/boho/bath-B2.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-boho-bath-B2-t0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-t0.png, this clay) = [3.82, 127.8], exactly the plate index value",
+   "bytes": 96795,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 21527,
+     "scratch_bytes": 74929,
+     "pixels_sha16": "d4b2f66722d9d1cc",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 24583,
+     "scratch_bytes": 110211,
+     "pixels_sha16": "8f9f2939a8ed480e",
+     "dtype": "uint8"
+    },
+    "ids-B2.png": {
+     "bytes": 9729,
+     "scratch_bytes": 32650,
+     "pixels_sha16": "52b3e2abf1c5e43c",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 27256,
+     "scratch_bytes": 2750037,
+     "pixels_sha16": "7bfc7726a08d517b",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 13362,
+     "sha256": "178871204fa3c9274feaa5eec83121e495fde8034f86e29d60e8e22f36f13158"
+    },
+    "ids-B2.json": {
+     "bytes": 338,
+     "sha256": "5c966553dde1911522735d79056d5697f43be86206fe43bc3562532f5a18fcd2"
+    }
+   }
+  },
+  {
+   "style": "boho",
+   "room": "master",
+   "frame": "MB0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/boho/clay/master-MB0",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/boho/master-MB0.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/master/plate-boho-master-MB0.jpg",
+   "from_": "scratch",
+   "verified": "geometry reproduced; camfit approximate",
+   "evidence": "scratch copy: same guide-plate pixels as a rebuild at HEAD; the approved take is a Seedream call in another session's scratch, so only the committed plate could be measured: camfit [5.73, 82.3] against the plate index [5.73, 75.4] (jpg noise of the same size as on the exact frames)",
+   "bytes": 103222,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 20608,
+     "scratch_bytes": 41407,
+     "pixels_sha16": "b7bebdcc29a754e5",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 24054,
+     "scratch_bytes": 79031,
+     "pixels_sha16": "3695d819994e37ee",
+     "dtype": "uint8"
+    },
+    "ids-MB0.png": {
+     "bytes": 9229,
+     "scratch_bytes": 25705,
+     "pixels_sha16": "6270af86bc2bdeff",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 31266,
+     "scratch_bytes": 422505,
+     "pixels_sha16": "a965b3cf151b8918",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 17712,
+     "sha256": "6ce55d0c30a8f1949a38b1559ff89a6d9d20fbea3b5729e79c7c44bb7924d5b3"
+    },
+    "ids-MB0.json": {
+     "bytes": 353,
+     "sha256": "31c8b2201d7016e553e6561e70dce760906d63a5e00cfa22713b3768c8f5d770"
+    }
+   }
+  },
+  {
+   "style": "boho",
+   "room": "master",
+   "frame": "MB1",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/boho/clay/master-MB1",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/boho/master-MB1.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/master/plate-boho-master-MB1.jpg",
+   "from_": "rebuild",
+   "verified": "rebuilt; plate-time geometry reproduced; camfit approximate (the raw take is in another session's scratch)",
+   "evidence": "rebuilt ($0, scripts/render/clay_fb101.py at HEAD): the scratch copy (built 2026-12-17 20:29-20:30, before the FB118/FB119 architecture) is not the clay the plate was made from. The rebuild has the same guide-plate pixels as clay_fb101.py at 585c26dc with HD_ARCH_JSON = docs/proposals/fb118-room-architecture-2026-12-18.json at 257d6bae (the spec the plate session read); camfit on the committed plate [7.64, 39.2] against the plate index [7.64, 39.2] (scratch copy [7.64, 39.2])",
+   "bytes": 145859,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 25710,
+     "scratch_bytes": 52711,
+     "pixels_sha16": "7ec9dc6ffc781090",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 35244,
+     "scratch_bytes": 108624,
+     "pixels_sha16": "e474b43df3db5c4e",
+     "dtype": "uint8"
+    },
+    "ids-MB1.png": {
+     "bytes": 12886,
+     "scratch_bytes": 33496,
+     "pixels_sha16": "8180c61d56c47cfd",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 53599,
+     "scratch_bytes": 2842244,
+     "pixels_sha16": "03609b71a0cb0ce1",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 18006,
+     "sha256": "f6f8d6b9d4a8f253e3b8ab85679cb811c245a6d55adf3316289edc67776503df"
+    },
+    "ids-MB1.json": {
+     "bytes": 414,
+     "sha256": "db7bc7a61838829f50631b5a8245d5f83a2c42095947dbe0cb18caff8feb27bd"
+    }
+   }
+  },
+  {
+   "style": "boho",
+   "room": "boy",
+   "frame": "K-boy",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/boho/clay/boy-K-boy",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/boho/boy-K-boy.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/boy-prep/plate-boho-boy-K-boy.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw prepared take, this clay) reproduces the plate index exactly: plate-fb119p-p0.png 13.69/65.9",
+   "bytes": 131001,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 24338,
+     "scratch_bytes": 49742,
+     "pixels_sha16": "4710d232caf64302",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 31721,
+     "scratch_bytes": 81882,
+     "pixels_sha16": "87e2f4024ac9fff5",
+     "dtype": "uint8"
+    },
+    "ids-K-boy.png": {
+     "bytes": 12441,
+     "scratch_bytes": 30530,
+     "pixels_sha16": "2169d59a7a448608",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 47104,
+     "scratch_bytes": 2785831,
+     "pixels_sha16": "1358b94ba5e54f77",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 15031,
+     "sha256": "f909a95e223d91f0524b5cb2bbe621037730956418bc34c352acfd7de392d71b"
+    },
+    "ids-K-boy.json": {
+     "bytes": 366,
+     "sha256": "622e8e37af208237fded0449d9db2d7898599038f69bd472e47c35da015ba971"
+    }
+   }
+  },
+  {
+   "style": "boho",
+   "room": "girl",
+   "frame": "K-girl",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/boho/clay/girl-K-girl",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/boho/girl-K-girl.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/girl/plate-boho-girl-K-girl.jpg",
+   "from_": "scratch",
+   "verified": "geometry reproduced; camfit approximate",
+   "evidence": "scratch copy: same guide-plate pixels as a rebuild at HEAD; the approved take is a Seedream call in another session's scratch, so only the committed plate could be measured: camfit [40.04, 62.7] against the plate index [35.03, 60.8] (jpg noise of the same size as on the exact frames)",
+   "bytes": 132263,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 24546,
+     "scratch_bytes": 49855,
+     "pixels_sha16": "b92e5551630c5882",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 31745,
+     "scratch_bytes": 87457,
+     "pixels_sha16": "44decf749c54fb47",
+     "dtype": "uint8"
+    },
+    "ids-K-girl.png": {
+     "bytes": 12230,
+     "scratch_bytes": 31595,
+     "pixels_sha16": "7ba946fb4ddd5f10",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 47523,
+     "scratch_bytes": 2837441,
+     "pixels_sha16": "7164fe7ec9ff6672",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 15840,
+     "sha256": "b1a52d9fc3cce060b40689b4208f550330b19706e23f11ff3999f9975104504e"
+    },
+    "ids-K-girl.json": {
+     "bytes": 379,
+     "sha256": "826869bd65168399ca0ee5e7326e4c9aa6a6d4fe0b248e934a2978dc3f1cac2a"
+    }
+   }
+  },
+  {
+   "style": "boho",
+   "room": "work",
+   "frame": "W0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/boho/clay/work-W0",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/boho/work-W0.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/prep-gemini/plate-boho-work-W0-fb124.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw prepared take, this clay) reproduces the plate index exactly: plate-fb124-e1.png 3.69/27.0",
+   "bytes": 97103,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 18605,
+     "scratch_bytes": 48160,
+     "pixels_sha16": "d695db587dd3d1db",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 23551,
+     "scratch_bytes": 87342,
+     "pixels_sha16": "9d5f1b79bb3d2c97",
+     "dtype": "uint8"
+    },
+    "ids-W0.png": {
+     "bytes": 10043,
+     "scratch_bytes": 33190,
+     "pixels_sha16": "496c576c8165b402",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 29218,
+     "scratch_bytes": 1326965,
+     "pixels_sha16": "372a15568e27197b",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 15297,
+     "sha256": "d7edc819bd5e76e0ec245326b12149339cbab7dcaf6bc41851f65704ed0ee310"
+    },
+    "ids-W0.json": {
+     "bytes": 389,
+     "sha256": "da9c84121269e94e9b3bcb9ad0c206ce9a67011e75d95313f47f70ec6894d1da"
+    }
+   }
+  },
+  {
+   "style": "mediterranean",
+   "room": "entry",
+   "frame": "D0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/mediterranean/clay/entrance-D0",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/mediterranean/entrance-D0.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-mediterranean-hall-D0-r1.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-r1.png, this clay) = [13.37, 62.5], exactly the plate index value",
+   "bytes": 69420,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 16482,
+     "scratch_bytes": 47109,
+     "pixels_sha16": "b2fe93356d794bd8",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 16482,
+     "scratch_bytes": 47109,
+     "pixels_sha16": "b2fe93356d794bd8",
+     "dtype": "uint8"
+    },
+    "ids-D0.png": {
+     "bytes": 7434,
+     "scratch_bytes": 20973,
+     "pixels_sha16": "4e762b65fe2d2aca",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 17486,
+     "scratch_bytes": 1552577,
+     "pixels_sha16": "1defcebbc8feae18",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 11441,
+     "sha256": "9fa4cc037784f0a4008b715b85742b357fd0cd9794aa661d2b38f29bd4e0f4de"
+    },
+    "ids-D0.json": {
+     "bytes": 95,
+     "sha256": "605f28342c3cb2418aa080d332c8bc254bb2d419e9c4fc8f3d45e2d71a6cd11a"
+    }
+   }
+  },
+  {
+   "style": "mediterranean",
+   "room": "entry",
+   "frame": "HT",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/mediterranean/clay/entrance-HT",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/mediterranean/entrance-HT.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-mediterranean-hall-HT-t0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-t0.png, this clay) = [4.23, 98.4], exactly the plate index value",
+   "bytes": 79610,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 16942,
+     "scratch_bytes": 66262,
+     "pixels_sha16": "bb71c6064527aa2d",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 18224,
+     "scratch_bytes": 70725,
+     "pixels_sha16": "2b7ba812272994e1",
+     "dtype": "uint8"
+    },
+    "ids-HT.png": {
+     "bytes": 7335,
+     "scratch_bytes": 31075,
+     "pixels_sha16": "b9b59f072017f07d",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 25652,
+     "scratch_bytes": 190289,
+     "pixels_sha16": "7cf614b25ab43cdf",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 11288,
+     "sha256": "40b954f9d9ff524bdb66999882506b67f3ac9d1349b6735f778388c61e144e67"
+    },
+    "ids-HT.json": {
+     "bytes": 169,
+     "sha256": "231997dde7be63d1b85afaf779afb66fd1ddc51a5cd18bc14d5c3e2b1872f6ab"
+    }
+   }
+  },
+  {
+   "style": "mediterranean",
+   "room": "entry",
+   "frame": "HDx",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/mediterranean/clay/entrance-HDx",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/mediterranean/entrance-HDx.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-mediterranean-hall-HDx-t0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-t0.png, this clay) = [2.87, 90.0], exactly the plate index value",
+   "bytes": 91953,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 19804,
+     "scratch_bytes": 53349,
+     "pixels_sha16": "7d4ce39c8d76b001",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 22507,
+     "scratch_bytes": 74958,
+     "pixels_sha16": "64330fe65172722f",
+     "dtype": "uint8"
+    },
+    "ids-HDx.png": {
+     "bytes": 8569,
+     "scratch_bytes": 26261,
+     "pixels_sha16": "d2f9d21333cb1b7a",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 29562,
+     "scratch_bytes": 2363214,
+     "pixels_sha16": "e08851299f5f66f8",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 11285,
+     "sha256": "572ef6815d2c1a891b77de5747fb5d18201bffd9b94f3911be6f89c6c23a924f"
+    },
+    "ids-HDx.json": {
+     "bytes": 226,
+     "sha256": "f525f0ec7aa173b8412998a6dcb2ca04f65041f77d0feaee3834c8b8ca9ae992"
+    }
+   }
+  },
+  {
+   "style": "mediterranean",
+   "room": "entry",
+   "frame": "HC",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/mediterranean/clay/entrance-HC",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/mediterranean/entrance-HC.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-mediterranean-hall-HC-t0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-t0.png, this clay) = [2.87, 107.7], exactly the plate index value",
+   "bytes": 89671,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 20553,
+     "scratch_bytes": 72452,
+     "pixels_sha16": "62c434e8b8c01b4c",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 21686,
+     "scratch_bytes": 83261,
+     "pixels_sha16": "69a1d6d599195024",
+     "dtype": "uint8"
+    },
+    "ids-HC.png": {
+     "bytes": 9590,
+     "scratch_bytes": 33017,
+     "pixels_sha16": "b8e0e458c0976340",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 26767,
+     "scratch_bytes": 2162276,
+     "pixels_sha16": "1536aa498bf4cd28",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 10880,
+     "sha256": "e84860ed98f4d7acbdaee0de88b92e663eebe95a157328667f517be6a2a02944"
+    },
+    "ids-HC.json": {
+     "bytes": 195,
+     "sha256": "dccffdfd4c197b72bc5f0dab9527a156a311c14fb6aa7d71d3ca8d28a4716725"
+    }
+   }
+  },
+  {
+   "style": "mediterranean",
+   "room": "kitchen",
+   "frame": "D1",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/mediterranean/clay/kitchen-D1",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/mediterranean/kitchen-D1.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/kitchen/plate-mediterranean-kitchen-D1.jpg",
+   "from_": "scratch",
+   "verified": "geometry reproduced; camfit approximate",
+   "evidence": "scratch copy: same guide-plate pixels as a rebuild at HEAD; the approved take is a Seedream call in another session's scratch, so only the committed plate could be measured: camfit [11.46, 73.7] against the plate index [10.79, 69.5] (jpg noise of the same size as on the exact frames)",
+   "bytes": 167774,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 29192,
+     "scratch_bytes": 90654,
+     "pixels_sha16": "a1f70b7b6dc0cd2c",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 39142,
+     "scratch_bytes": 156093,
+     "pixels_sha16": "dbe7bd5f9ec13e48",
+     "dtype": "uint8"
+    },
+    "ids-D1.png": {
+     "bytes": 15247,
+     "scratch_bytes": 41084,
+     "pixels_sha16": "d7d1967e6c7232bf",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 63203,
+     "scratch_bytes": 2799550,
+     "pixels_sha16": "ebf6f8d8cf8b4d5a",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 20403,
+     "sha256": "b6c4b3ea8e2613daf4cec2f04709372889e02a510b545c787c2ae338c8832602"
+    },
+    "ids-D1.json": {
+     "bytes": 587,
+     "sha256": "25a5232f741507c95af48e37fa5c65cbf6f378d05f5f3470caf3b0c36785b03f"
+    }
+   }
+  },
+  {
+   "style": "mediterranean",
+   "room": "kitchen",
+   "frame": "D2",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/mediterranean/clay/kitchen-D2",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/mediterranean/kitchen-D2.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/kitchen/plate-mediterranean-kitchen-D2.jpg",
+   "from_": "scratch",
+   "verified": "geometry reproduced; camfit approximate",
+   "evidence": "scratch copy: same guide-plate pixels as a rebuild at HEAD; the approved take is a Seedream call in another session's scratch, so only the committed plate could be measured: camfit [23.99, 81.2] against the plate index [21.97, 81.2] (jpg noise of the same size as on the exact frames)",
+   "bytes": 101745,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 20871,
+     "scratch_bytes": 50520,
+     "pixels_sha16": "75f53e96b9baa4d2",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 24471,
+     "scratch_bytes": 86182,
+     "pixels_sha16": "9289b8dd82a0f307",
+     "dtype": "uint8"
+    },
+    "ids-D2.png": {
+     "bytes": 10134,
+     "scratch_bytes": 23976,
+     "pixels_sha16": "d7d2c8b4625098d0",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 25696,
+     "scratch_bytes": 1417142,
+     "pixels_sha16": "a3a9741a1d4835a9",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 20114,
+     "sha256": "d480450d5b60ebac0fce5d6ea82915649bb20f7008305deed02376945e46b3b0"
+    },
+    "ids-D2.json": {
+     "bytes": 459,
+     "sha256": "59e31324c7eb37b3fcc93e0ec6a2dc72e35d6b35cefff933e87ef1970a450e6c"
+    }
+   }
+  },
+  {
+   "style": "mediterranean",
+   "room": "bath",
+   "frame": "B1",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/mediterranean/clay/bath-B1",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/mediterranean/bath-B1.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-mediterranean-bath-B1-t0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-t0.png, this clay) = [5.48, 39.7], exactly the plate index value",
+   "bytes": 102596,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 21377,
+     "scratch_bytes": 79198,
+     "pixels_sha16": "65380fef098870fa",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 25569,
+     "scratch_bytes": 137247,
+     "pixels_sha16": "bcf0536f06bee888",
+     "dtype": "uint8"
+    },
+    "ids-B1.png": {
+     "bytes": 10605,
+     "scratch_bytes": 40639,
+     "pixels_sha16": "8031b46386056cd9",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 28669,
+     "scratch_bytes": 2931775,
+     "pixels_sha16": "f4d40642e6fd3252",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 16027,
+     "sha256": "6d002be1c1eca5162eba019d6dd0e5a0e98bc01ffd27f49a383a88ce2ae99768"
+    },
+    "ids-B1.json": {
+     "bytes": 349,
+     "sha256": "f9d94b5b09ffe2b3bc1c68fe549b12903d64bd4a3932609498264c80dc398a6e"
+    }
+   }
+  },
+  {
+   "style": "mediterranean",
+   "room": "bath",
+   "frame": "B2",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/mediterranean/clay/bath-B2",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/mediterranean/bath-B2.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-mediterranean-bath-B2-t0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-t0.png, this clay) = [3.82, 215.2], exactly the plate index value",
+   "bytes": 95272,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 20313,
+     "scratch_bytes": 69819,
+     "pixels_sha16": "bce46076665ba78e",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 23377,
+     "scratch_bytes": 120110,
+     "pixels_sha16": "7fcaacd8a85a3e8e",
+     "dtype": "uint8"
+    },
+    "ids-B2.png": {
+     "bytes": 8863,
+     "scratch_bytes": 34543,
+     "pixels_sha16": "a9f2eb9cf453dbb2",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 26379,
+     "scratch_bytes": 2802960,
+     "pixels_sha16": "711f2d4e5713c547",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 15998,
+     "sha256": "7ce6b390cbaea3fb61a66eebced64e71b33b9a8eb366f8b5f1bd2ae7a0ed58a6"
+    },
+    "ids-B2.json": {
+     "bytes": 342,
+     "sha256": "45b3af3e0b592f018e45d51dd32257a7a05360ddf7b478d50f5f77c150c96afd"
+    }
+   }
+  },
+  {
+   "style": "mediterranean",
+   "room": "master",
+   "frame": "MB0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/mediterranean/clay/master-MB0",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/mediterranean/master-MB0.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/master/plate-mediterranean-master-MB0.jpg",
+   "from_": "rebuild",
+   "verified": "rebuilt; plate-time geometry reproduced; camfit approximate (the raw take is in another session's scratch)",
+   "evidence": "rebuilt ($0, scripts/render/clay_fb101.py at HEAD): the scratch copy (built 2026-12-17 20:29-20:30, before the FB118/FB119 architecture) is not the clay the plate was made from. The rebuild has the same guide-plate pixels as clay_fb101.py at 585c26dc with HD_ARCH_JSON = docs/proposals/fb118-room-architecture-2026-12-18.json at 257d6bae (the spec the plate session read); camfit on the committed plate [5.73, 27.0] against the plate index [5.73, 26.7] (scratch copy [12.41, 132.0])",
+   "bytes": 100132,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 20645,
+     "scratch_bytes": 40831,
+     "pixels_sha16": "e315385d3bfa1f98",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 23836,
+     "scratch_bytes": 78895,
+     "pixels_sha16": "6906035bd50d3666",
+     "dtype": "uint8"
+    },
+    "ids-MB0.png": {
+     "bytes": 9113,
+     "scratch_bytes": 26640,
+     "pixels_sha16": "b45afef7c753f3d5",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 30026,
+     "scratch_bytes": 363998,
+     "pixels_sha16": "9b1a8ef138e24bb9",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 16081,
+     "sha256": "31efa91f68da4c355b6f1ed3ea43d27e73856529bbbc4eadfa9d9ff5eb88e488"
+    },
+    "ids-MB0.json": {
+     "bytes": 431,
+     "sha256": "875d8d437bc6609904cf6a9ee28ffd485869788445ba031ec0f458e0870a3f45"
+    }
+   }
+  },
+  {
+   "style": "mediterranean",
+   "room": "master",
+   "frame": "MB1",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/mediterranean/clay/master-MB1",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/mediterranean/master-MB1.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/master/plate-mediterranean-master-MB1.jpg",
+   "from_": "rebuild",
+   "verified": "rebuilt; plate-time geometry reproduced; camfit approximate (the raw take is in another session's scratch)",
+   "evidence": "rebuilt ($0, scripts/render/clay_fb101.py at HEAD): the scratch copy (built 2026-12-17 20:29-20:30, before the FB118/FB119 architecture) is not the clay the plate was made from. The rebuild has the same guide-plate pixels as clay_fb101.py at 585c26dc with HD_ARCH_JSON = docs/proposals/fb118-room-architecture-2026-12-18.json at 257d6bae (the spec the plate session read); camfit on the committed plate [8.6, 50.5] against the plate index [12.41, 50.6] (scratch copy [8.6, 42.6])",
+   "bytes": 143851,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 25966,
+     "scratch_bytes": 52521,
+     "pixels_sha16": "1b5b39e5be589434",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 34117,
+     "scratch_bytes": 105676,
+     "pixels_sha16": "6be3cdd12d523927",
+     "dtype": "uint8"
+    },
+    "ids-MB1.png": {
+     "bytes": 12403,
+     "scratch_bytes": 34179,
+     "pixels_sha16": "2dbf86341d24eda4",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 54803,
+     "scratch_bytes": 2731308,
+     "pixels_sha16": "88cc6f9f6f8287c6",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 16131,
+     "sha256": "026d7c927e63cf355d8ebe2606f45ba1df7dc02d6f7c70867b28b782ae3ce1bd"
+    },
+    "ids-MB1.json": {
+     "bytes": 431,
+     "sha256": "875d8d437bc6609904cf6a9ee28ffd485869788445ba031ec0f458e0870a3f45"
+    }
+   }
+  },
+  {
+   "style": "mediterranean",
+   "room": "boy",
+   "frame": "K-boy",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/mediterranean/clay/boy-K-boy",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/mediterranean/boy-K-boy.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/boy/plate-mediterranean-boy-K-boy.jpg",
+   "from_": "rebuild",
+   "verified": "rebuilt; plate-time geometry reproduced; camfit approximate (the raw take is in another session's scratch)",
+   "evidence": "rebuilt ($0, scripts/render/clay_fb101.py at HEAD): the scratch copy (built 2026-12-17 20:29-20:30, before the FB118/FB119 architecture) is not the clay the plate was made from. The rebuild has the same guide-plate pixels as clay_fb101.py at af2b7de7 with HD_ARCH_JSON = docs/proposals/fb118-room-architecture-2026-12-18.json at 257d6bae (the spec the plate session read); camfit on the committed plate [9.55, 115.2] against the plate index [8.6, 37.2] (scratch copy [22.38, 174.2])",
+   "bytes": 126037,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 24333,
+     "scratch_bytes": 49740,
+     "pixels_sha16": "17d6d4b160742de6",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 30888,
+     "scratch_bytes": 79126,
+     "pixels_sha16": "8a125aa140713d51",
+     "dtype": "uint8"
+    },
+    "ids-K-boy.png": {
+     "bytes": 12265,
+     "scratch_bytes": 30153,
+     "pixels_sha16": "8ee67301bcac1619",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 44659,
+     "scratch_bytes": 2730396,
+     "pixels_sha16": "85a2a6c542beef99",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 13550,
+     "sha256": "85cfac7f768b55a8b678e42fad9ffea753bef3d25282b9ab1a8119ce893b43cd"
+    },
+    "ids-K-boy.json": {
+     "bytes": 342,
+     "sha256": "21aad9050773a91471e752c8878ee7ece39249221c58689abe7337469c48104c"
+    }
+   }
+  },
+  {
+   "style": "mediterranean",
+   "room": "girl",
+   "frame": "K-girl",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/mediterranean/clay/girl-K-girl",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/mediterranean/girl-K-girl.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/girl/plate-mediterranean-girl-K-girl.jpg",
+   "from_": "scratch",
+   "verified": "geometry reproduced; camfit approximate",
+   "evidence": "scratch copy: same guide-plate pixels as a rebuild at HEAD; the approved take is a Seedream call in another session's scratch, so only the committed plate could be measured: camfit [7.64, 100.6] against the plate index [7.1, 97.7] (jpg noise of the same size as on the exact frames)",
+   "bytes": 122434,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 24271,
+     "scratch_bytes": 57984,
+     "pixels_sha16": "16301cd127605b0f",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 30135,
+     "scratch_bytes": 83798,
+     "pixels_sha16": "d5ec796e7ef6ea7f",
+     "dtype": "uint8"
+    },
+    "ids-K-girl.png": {
+     "bytes": 12333,
+     "scratch_bytes": 32514,
+     "pixels_sha16": "0685161c91c26c91",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 41695,
+     "scratch_bytes": 2741203,
+     "pixels_sha16": "c4f6539b1f2d0b42",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 13658,
+     "sha256": "a0f110f328f537351abd58b5ef1c1dc097addb5cb3675bb00875f1ef6bc2dfa5"
+    },
+    "ids-K-girl.json": {
+     "bytes": 342,
+     "sha256": "bd117675da9c728dff7501228686eb123275590248bae69789e6eafe8bca11da"
+    }
+   }
+  },
+  {
+   "style": "mediterranean",
+   "room": "work",
+   "frame": "W0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/mediterranean/clay/work-W0",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/mediterranean/work-W0.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/prep-gemini/plate-mediterranean-work-W0-fb124.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw prepared take, this clay) reproduces the plate index exactly: plate-fb124-e1t.png 5.06/22.9",
+   "bytes": 93535,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 19225,
+     "scratch_bytes": 36067,
+     "pixels_sha16": "ffbee7d12386b8bf",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 22663,
+     "scratch_bytes": 92276,
+     "pixels_sha16": "83fba3a2635f7a66",
+     "dtype": "uint8"
+    },
+    "ids-W0.png": {
+     "bytes": 9629,
+     "scratch_bytes": 33170,
+     "pixels_sha16": "82e0aba79f2b9ffd",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 27539,
+     "scratch_bytes": 1551947,
+     "pixels_sha16": "72eea057a35f469e",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 14111,
+     "sha256": "85d496e91655c19c8589d53cae76eef27ae22206d642c3028dc7ae5b17b6244c"
+    },
+    "ids-W0.json": {
+     "bytes": 368,
+     "sha256": "68440130b35a357a113909766ac9da7e873c2ef9463fe8c1daff27247560e159"
+    }
+   }
+  },
+  {
+   "style": "japandi",
+   "room": "entry",
+   "frame": "D0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/japandi/clay/entrance-D0",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/japandi/entrance-D0.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-japandi-hall-D0-t0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-t0.png, this clay) = [1.91, 25.8], exactly the plate index value",
+   "bytes": 71336,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 16484,
+     "scratch_bytes": 47095,
+     "pixels_sha16": "eb20fc90bac5fde9",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 16484,
+     "scratch_bytes": 47095,
+     "pixels_sha16": "eb20fc90bac5fde9",
+     "dtype": "uint8"
+    },
+    "ids-D0.png": {
+     "bytes": 7411,
+     "scratch_bytes": 20925,
+     "pixels_sha16": "48f48729ca671554",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 17495,
+     "scratch_bytes": 1552518,
+     "pixels_sha16": "cd5e22f6d348e8c9",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 13347,
+     "sha256": "e2a1c9f063fa4f7e6caed9212761c4cea05644bd02d56cf201cc38883423222d"
+    },
+    "ids-D0.json": {
+     "bytes": 115,
+     "sha256": "582849af0cd9a92917514bd8513a093f7b4135f3326d4d93182e41c2a2bc7538"
+    }
+   }
+  },
+  {
+   "style": "japandi",
+   "room": "entry",
+   "frame": "HT",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/japandi/clay/entrance-HT",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/japandi/entrance-HT.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-japandi-hall-HT-t0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-t0.png, this clay) = [2.87, 12.5], exactly the plate index value",
+   "bytes": 80964,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 16952,
+     "scratch_bytes": 66426,
+     "pixels_sha16": "1955f64b348e024d",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 18226,
+     "scratch_bytes": 71825,
+     "pixels_sha16": "058be064e9b9d3a4",
+     "dtype": "uint8"
+    },
+    "ids-HT.png": {
+     "bytes": 7262,
+     "scratch_bytes": 31628,
+     "pixels_sha16": "214b39dffb880027",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 25273,
+     "scratch_bytes": 190028,
+     "pixels_sha16": "7be434f5be42018e",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 13066,
+     "sha256": "0a27f6e18296a74f174c0d27b0c8b040080194f4e9c750794f089c5f9f8d8bfa"
+    },
+    "ids-HT.json": {
+     "bytes": 185,
+     "sha256": "b6af8480b9aaad291e1c1431667e6dd88a5649c20db2e483c5335867edf979a9"
+    }
+   }
+  },
+  {
+   "style": "japandi",
+   "room": "entry",
+   "frame": "HC",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/japandi/clay/entrance-HC",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/japandi/entrance-HC.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/hall-gemini/plate-japandi-hall-HC-r1.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-r1.png, this clay) = [2.74, 38.2], exactly the plate index value",
+   "bytes": 87350,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 19839,
+     "scratch_bytes": 75982,
+     "pixels_sha16": "aa2ddb87001b03a6",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 20782,
+     "scratch_bytes": 84559,
+     "pixels_sha16": "81ef5fd5bdaf628b",
+     "dtype": "uint8"
+    },
+    "ids-HC.png": {
+     "bytes": 9412,
+     "scratch_bytes": 31291,
+     "pixels_sha16": "1507e2311c8ec329",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 24698,
+     "scratch_bytes": 2201218,
+     "pixels_sha16": "e41aca19a295997b",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 12443,
+     "sha256": "13284e45efcf5b12208e0326465bf740d85bd7964c54348825a5ed90346cc384"
+    },
+    "ids-HC.json": {
+     "bytes": 176,
+     "sha256": "92addfbfdaf477d412e1054eab30ce72486f8c9613896456d48e3c19f2f1c1e4"
+    }
+   }
+  },
+  {
+   "style": "japandi",
+   "room": "bath",
+   "frame": "B1",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/japandi/clay/bath-B1",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/japandi/bath-B1.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/bath-gemini/plate-japandi-bath-B1-t0.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw take plate-fb119g-t0.png, this clay) = [3.82, 87.9], exactly the plate index value",
+   "bytes": 102944,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 21988,
+     "scratch_bytes": 78385,
+     "pixels_sha16": "8773d534e65e820e",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 25251,
+     "scratch_bytes": 136349,
+     "pixels_sha16": "3741fbb57171dd4a",
+     "dtype": "uint8"
+    },
+    "ids-B1.png": {
+     "bytes": 10911,
+     "scratch_bytes": 38601,
+     "pixels_sha16": "8a1ad5b9ae069f01",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 28516,
+     "scratch_bytes": 2939385,
+     "pixels_sha16": "199f7ebb0c016590",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 15929,
+     "sha256": "75f12d0ea89bba301972b7bb0ba427a44a3617c7ed45ad33d19c22268ef2ed02"
+    },
+    "ids-B1.json": {
+     "bytes": 349,
+     "sha256": "bc50dc602346ebcc14a62f9501d1c1db3ec9f972505308334367f52fed8a7757"
+    }
+   }
+  },
+  {
+   "style": "japandi",
+   "room": "bath",
+   "frame": "B2",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/japandi/clay/bath-B2",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/japandi/bath-B2.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/bath-prep/plate-japandi-bath-B2.jpg",
+   "from_": "scratch",
+   "verified": "exact",
+   "evidence": "scratch copy: masks.camfit(raw prepared take, this clay) reproduces the plate index exactly: plate-fb125-e1.png 4.65/163.7",
+   "bytes": 97053,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 21480,
+     "scratch_bytes": 74856,
+     "pixels_sha16": "681324e7e2226ef9",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 23756,
+     "scratch_bytes": 112854,
+     "pixels_sha16": "0aec048f3fd3f006",
+     "dtype": "uint8"
+    },
+    "ids-B2.png": {
+     "bytes": 9100,
+     "scratch_bytes": 33917,
+     "pixels_sha16": "4c525d51fb0063da",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 26560,
+     "scratch_bytes": 2779854,
+     "pixels_sha16": "73d19dd3510cce39",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 15835,
+     "sha256": "3649a70714f0341be9c34b30dbd3a5075c30267735d4e5d2673f3ed1dc21c9e5"
+    },
+    "ids-B2.json": {
+     "bytes": 322,
+     "sha256": "875568b413d20a141d5eae160a84d9807208a20ea35b295b5db9b47ae48fdacc"
+    }
+   }
+  },
+  {
+   "style": "japandi",
+   "room": "master",
+   "frame": "MB0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/japandi/clay/master-MB0",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/japandi/master-MB0.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/master/plate-japandi-master-MB0.jpg",
+   "from_": "rebuild",
+   "verified": "rebuilt; plate-time geometry reproduced; camfit approximate (the raw take is in another session's scratch)",
+   "evidence": "rebuilt ($0, scripts/render/clay_fb101.py at HEAD): the scratch copy (built 2026-12-17 20:29-20:30, before the FB118/FB119 architecture) is not the clay the plate was made from. The rebuild has the same guide-plate pixels as clay_fb101.py at 585c26dc with HD_ARCH_JSON = docs/proposals/fb118-room-architecture-2026-12-18.json at 257d6bae (the spec the plate session read); camfit on the committed plate [24.41, 66.6] against the plate index [22.16, 64.7] (scratch copy [19.1, 66.6])",
+   "bytes": 98767,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 20596,
+     "scratch_bytes": 41041,
+     "pixels_sha16": "f0db9a8458126ec5",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 23259,
+     "scratch_bytes": 106858,
+     "pixels_sha16": "268366ce0deae079",
+     "dtype": "uint8"
+    },
+    "ids-MB0.png": {
+     "bytes": 9158,
+     "scratch_bytes": 30084,
+     "pixels_sha16": "b918966a812fcfe1",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 29590,
+     "scratch_bytes": 572510,
+     "pixels_sha16": "d62c3261311d30ba",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 15805,
+     "sha256": "fa2ae8cb9738a80eae1c2d112919b57adad04437fc15a67535007954945ea7d1"
+    },
+    "ids-MB0.json": {
+     "bytes": 359,
+     "sha256": "ca00f223b4fb689f3ed45973465460fb3c2ce9e120bb37efc088af0b363a743f"
+    }
+   }
+  },
+  {
+   "style": "japandi",
+   "room": "master",
+   "frame": "MB1",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/japandi/clay/master-MB1",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/japandi/master-MB1.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/master/plate-japandi-master-MB1.jpg",
+   "from_": "rebuild",
+   "verified": "rebuilt; plate-time geometry reproduced; camfit approximate (the raw take is in another session's scratch)",
+   "evidence": "rebuilt ($0, scripts/render/clay_fb101.py at HEAD): the scratch copy (built 2026-12-17 20:29-20:30, before the FB118/FB119 architecture) is not the clay the plate was made from. The rebuild has the same guide-plate pixels as clay_fb101.py at 585c26dc with HD_ARCH_JSON = docs/proposals/fb118-room-architecture-2026-12-18.json at 257d6bae (the spec the plate session read); camfit on the committed plate [7.64, 115.1] against the plate index [7.64, 112.7] (scratch copy [8.6, 116.7])",
+   "bytes": 141312,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 26000,
+     "scratch_bytes": 53188,
+     "pixels_sha16": "310243ba958a4782",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 34320,
+     "scratch_bytes": 124392,
+     "pixels_sha16": "a37e9c4e1dc2e12b",
+     "dtype": "uint8"
+    },
+    "ids-MB1.png": {
+     "bytes": 12403,
+     "scratch_bytes": 36319,
+     "pixels_sha16": "6eedc6aebcc6edf8",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 52214,
+     "scratch_bytes": 2753208,
+     "pixels_sha16": "06033d02c4e2a9a3",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 15981,
+     "sha256": "4ecf86f7c29b4bf2aaba189b5eaf1cb87ea4536f82df4e38cf417f0b53019389"
+    },
+    "ids-MB1.json": {
+     "bytes": 394,
+     "sha256": "a4f5e5bc33350e2294bfb55999f4dd08151b15a8934b2f91269d2285d6902089"
+    }
+   }
+  },
+  {
+   "style": "japandi",
+   "room": "boy",
+   "frame": "K-boy",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/japandi/clay/boy-K-boy",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/japandi/boy-K-boy.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/boy/plate-japandi-boy-K-boy.jpg",
+   "from_": "rebuild",
+   "verified": "rebuilt; plate-time geometry reproduced; camfit approximate (the raw take is in another session's scratch)",
+   "evidence": "rebuilt ($0, scripts/render/clay_fb101.py at HEAD): the scratch copy (built 2026-12-17 20:29-20:30, before the FB118/FB119 architecture) is not the clay the plate was made from. The rebuild has the same guide-plate pixels as clay_fb101.py at af2b7de7 with HD_ARCH_JSON = docs/proposals/fb118-room-architecture-2026-12-18.json at 257d6bae (the spec the plate session read); camfit on the committed plate [3.69, 21.0] against the plate index [2.87, 20.9] (scratch copy [3.82, 23.3])",
+   "bytes": 130405,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 24885,
+     "scratch_bytes": 50474,
+     "pixels_sha16": "3ccb4e59fd683974",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 31236,
+     "scratch_bytes": 78680,
+     "pixels_sha16": "f9c24e1fb7a21346",
+     "dtype": "uint8"
+    },
+    "ids-K-boy.png": {
+     "bytes": 12486,
+     "scratch_bytes": 29229,
+     "pixels_sha16": "b527f214bccbbe0a",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 48436,
+     "scratch_bytes": 2718844,
+     "pixels_sha16": "56fb306cc56e4a9d",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 13025,
+     "sha256": "47ed25ccf28bc3962124a7077f21778f2e08a7fa53b5eb808e4ec6881fd5eea8"
+    },
+    "ids-K-boy.json": {
+     "bytes": 337,
+     "sha256": "acad2f4bc5e36a904eec1617b00e274f4e1eb86ad4dde7f9722c2bc0c3c9b19c"
+    }
+   }
+  },
+  {
+   "style": "japandi",
+   "room": "girl",
+   "frame": "K-girl",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/japandi/clay/girl-K-girl",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/japandi/girl-K-girl.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/girl/plate-japandi-girl-K-girl.jpg",
+   "from_": "scratch",
+   "verified": "geometry reproduced; camfit approximate",
+   "evidence": "scratch copy: same guide-plate pixels as a rebuild at HEAD; the approved take is a Seedream call in another session's scratch, so only the committed plate could be measured: camfit [5.73, 27.6] against the plate index [5.73, 27.6] (jpg noise of the same size as on the exact frames)",
+   "bytes": 130268,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 24885,
+     "scratch_bytes": 50474,
+     "pixels_sha16": "3ccb4e59fd683974",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 31153,
+     "scratch_bytes": 80401,
+     "pixels_sha16": "0b4e22f0cdd96db1",
+     "dtype": "uint8"
+    },
+    "ids-K-girl.png": {
+     "bytes": 12471,
+     "scratch_bytes": 30200,
+     "pixels_sha16": "62b85ac04a4b9901",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 48178,
+     "scratch_bytes": 2722368,
+     "pixels_sha16": "b297f3320b39e325",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 13248,
+     "sha256": "bb627b9e1c8e0024658400b1944e9a10d6cd60d82d7722d91352a8eccf02388f"
+    },
+    "ids-K-girl.json": {
+     "bytes": 333,
+     "sha256": "9e282ae525c266543ff88e7f9d4e8fe581009c88d622d796641a44fe1344b229"
+    }
+   }
+  },
+  {
+   "style": "japandi",
+   "room": "work",
+   "frame": "W0",
+   "dir": "assets/renders/fb128-rooms-2026-12-19/japandi/clay/work-W0",
+   "plate": "assets/renders/fb128-rooms-2026-12-19/japandi/work-W0.1920.webp",
+   "plate_source": "assets/renders/fb119-rooms-2026-12-18/work/plate-japandi-work-W0.jpg",
+   "from_": "scratch",
+   "verified": "geometry reproduced; camfit approximate",
+   "evidence": "scratch copy: same guide-plate pixels as a rebuild at HEAD; the approved take is a Seedream call in another session's scratch, so only the committed plate could be measured: camfit [2.87, 31.3] against the plate index [2.87, 26.1] (jpg noise of the same size as on the exact frames)",
+   "bytes": 92628,
+   "files": {
+    "guide-plate.png": {
+     "bytes": 20069,
+     "scratch_bytes": 36003,
+     "pixels_sha16": "530a35f98f3f59fe",
+     "dtype": "uint8"
+    },
+    "guide-hero.png": {
+     "bytes": 21925,
+     "scratch_bytes": 68411,
+     "pixels_sha16": "7734d8d04c44bd96",
+     "dtype": "uint8"
+    },
+    "ids-W0.png": {
+     "bytes": 9799,
+     "scratch_bytes": 29150,
+     "pixels_sha16": "3a561ad9ef797ff4",
+     "dtype": "uint8"
+    },
+    "depth.png": {
+     "bytes": 26673,
+     "scratch_bytes": 1285572,
+     "pixels_sha16": "edad91527a489182",
+     "dtype": "uint16"
+    },
+    "clay.json": {
+     "bytes": 13829,
+     "sha256": "0c098ccc8c2747eaa22bd66978a385e7366c04841a66a8c75bc879dd47bde31d"
+    },
+    "ids-W0.json": {
+     "bytes": 333,
+     "sha256": "5156670acd94066ed64b05d07034f3e0dea5900c5533f363d3c00cf0b7d7d2d6"
+    }
+   }
+  }
+ ]
+}

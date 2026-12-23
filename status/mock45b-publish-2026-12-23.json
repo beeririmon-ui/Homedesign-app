@@ -120,5 +120,18 @@
  "all_zero": true,
  "write_pin": [
   "living-room.mediterranean (site/tools/tour/living-room.mediterranean.pin.json pins the 4 old wall-decor and olive files); master.nordic, work.warm-modern and dining.warm-modern have no pin"
+ ],
+ "reverted_after_publish": [
+  {
+   "date": "2026-12-23",
+   "by": "the coordinator (MOCK47b, commit 494d96ab), recorded by render-agent",
+   "site": "preview v46",
+   "file": "assets/renders/living-room/mediterranean/m0med-2026-12-05/shadows/planter/planter-mashtelaadhabait-wide-lip-42-fix1-m45b.png",
+   "why": "the -m45b olive shadow draws bluish stripes on the wall",
+   "now": "layers/manifest-fix4-fb94c.json reads the previous shadow shadows/planter/planter-mashtelaadhabait-wide-lip-42-fix1.png again (shadow_px 134638); the -m45b layer of the olive stays; living-room.mediterranean.pin.json re-pinned",
+   "manifest_row": "assets/manifest.json: the -m45b shadow row is \"not in use\", was QA-passed (status/qa/mock45-r2-qa.json)",
+   "follow_up": "status/backlog-low.md MOCK47b-L1: the olive shadow fix needs redoing ($0, code)",
+   "counts_now": "13 of the 14 files of this publish are in the tour; the olive shadow is back to the earlier file"
+  }
  ]
 }
