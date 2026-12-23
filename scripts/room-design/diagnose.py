@@ -70,6 +70,20 @@ SCHEMA = {
 }
 
 
+def sent_schema(s=...):
+    """SCHEMA as the API can serve it. Google builds one state machine of a schema, and a bounded list inside a bounded list
+    (45 objects x 40 points x two numbers of 0..1000) is "too many states for serving": HTTP 400 on all four first calls,
+    2026-12-23, nothing billed. So the bounds of the open lists and of the numbers are left to the words of the prompt and to
+    check(); only the fixed sizes stay (a point is 2 numbers, a box 4)."""
+    s = SCHEMA if s is ... else s
+    if isinstance(s, list):
+        return [sent_schema(v) for v in s]
+    if not isinstance(s, dict):
+        return s
+    fixed = 'minItems' in s and s.get('minItems') == s.get('maxItems')
+    return {k: sent_schema(v) for k, v in s.items() if k not in ('minimum', 'maximum') and (fixed or k not in ('minItems', 'maxItems'))}
+
+
 # ---------------------------------------------------------------- the answer, checked by hand: the API does not enforce every keyword
 def check(a):
     """what is wrong with an answer, or []"""
@@ -190,9 +204,9 @@ def score(a, photo, room, masks):
         if ok:
             g = got[best[1]]
             used.add(best[1])
-            for p in t['parts']:  # the other one of a pair
-                for i, q in enumerate(got):
-                    if i not in used and iou(p, q['box']) >= 0.4:
+            for p in t['parts']:  # the other one of a pair, or the same thing said twice: never another kind of thing that overlaps it
+                for i, q in enumerate(got):  # (the chair under a throw and the table over a rug were lost this way, 2026-12-23)
+                    if i not in used and alike(q['kind'], t['kind']) and iou(p, q['box']) >= 0.4:
                         used.add(i)
             r.update(said=g['kind'], right=alike(g['kind'], t['kind']), name=g['name'])
             m = masks.get(t['id'])
@@ -225,4 +239,16 @@ def score(a, photo, room, masks):
     # what the questionnaire needs: everything that has to be decided on is there, and in its place
     out['gate'] = 'pass' if out['asked_found'] >= 0.85 * max(1, out['asked']) and out['recall'] >= 0.75 and (out['box_iou'] or 0) >= 0.7 else 'fail'
     out['rows'] = rows
-    return out
+    return plain(out)
+
+
+def plain(v):
+    """numpy's numbers as Python's: a box read off a mask is numpy's, and a record has to be written as JSON (the first paid
+    diagnosis was kept but not read for this, 2026-12-23)"""
+    if isinstance(v, dict):
+        return {k: plain(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [plain(x) for x in v]
+    if isinstance(v, np.generic):
+        return v.item()
+    return v

@@ -6,7 +6,7 @@ every product (the "photo" of a furnished room) and without the ones that must l
 it finds in the room against the real list of products, their boxes and their outlines.
 
   c0  the warm-modern living room with its furniture only (M0-W, the empty plate): products are added
-  c1  the same room full (14 layers): replace 4 kinds, remove 2, one pass against two. The lamps' light on the wall is left
+  c1  the same room full (14 layers): replace 3 kinds, remove 3 (the throw too: design check 2026-12-23), one pass against two. The lamps' light on the wall is left
       out of both pictures: the other lamps' light files have the old lamp's silhouette cut in them, so it is no truth
   c2  the warm-modern study (W0, 19 layers): eight things leave, some of them on or behind others
   c3  the japandi dining room in the evening (D1, 19 layers): a dark room, two lamps, things on a runner
@@ -35,7 +35,7 @@ C1 = [
     ('cushions', (1190, 890, 300, 265), 'cushions', 'the rust ribbed cushion at the left end of the sofa', 'replace', 'cushions'),
     ('cushions', (1685, 975, 330, 200), 'cushions', 'the beige cushion on the sofa', 'replace', 'cushions'),
     ('cushions', (1830, 870, 320, 185), 'cushions', 'the grey cushion on the sofa', 'replace', 'cushions'),
-    ('cushions', (1770, 1050, 520, 420), 'throw', 'the brown throw over the right arm of the sofa', 'replace', 'throw'),
+    ('cushions', (1770, 1050, 520, 420), 'throw', 'the brown throw over the right arm of the sofa', 'remove', None),
     ('magazine-holder', 'all', 'basket', 'the magazine rack on the floor at the right', 'remove', None),
     ('vase', 'all', 'vase', 'the white vase with dried stems on the window sill', 'remove', None),
     ('bowl', 'all', 'bowl', 'the black bowl on the coffee table', 'keep', None),
@@ -97,7 +97,13 @@ ALSO = {'vase-sprig': 'centerpiece-vase', 'bowl-pears': 'bowl', 'sink-tray': 'si
 
 CASES = {
     'c0': dict(cfg='living-room-m0w.warm-modern.json', room='living', styles=['warm-modern'], light='left', rows=[], add='auto', geometry='M0-W'),
-    'c1': dict(cfg='living-room-m0w.warm-modern.json', room='living', styles=['nordic'], light='left', rows=C1, add=[], geometry='M0-W', lights=False, bad=[(620, 1130, 55, 70)]),
+    'c1': dict(cfg='living-room-m0w.warm-modern.json', room='living', styles=['nordic'], light='left', rows=C1, add=[], geometry='M0-W', lights=False, bad=[(620, 1130, 55, 70)],
+               # the one product under 7 for its style that a person let in (pilot.py STYLE_MIN): the card says nordic 6.0, dark walnut legs
+               allow=[dict(product_id='floor-lamp-wenyun-walnut-tripod-tube-jzjwt', by='master-designer, design check 2026-12-23',
+                           why='for the technical check only, while no floor lamp of nordic 7 or more can be sent; never shown as a nordic look')],
+               # the three products master-designer passed on 2026-12-23 and the first paid run drew: every later run of c1 is compared on these.
+               # Without this the page's own ranking takes the two-tone basket (nordic 7.0) before the white one (8.0): it does not rank by the score
+               only=['basket-cotton-rope-white-oz7y4', 'cushions-chenille-check-milky-white-icq08', 'floor-lamp-wenyun-walnut-tripod-tube-jzjwt']),
     'c2': dict(cfg='work.warm-modern.json', room='work', styles=['warm-modern'], light='left', rows=C2, add=[], geometry=None),
     'c3': dict(cfg='dining.japandi.json', room='dining', styles=['japandi'], light='unknown', rows=C3, add=[], geometry=None, bad=[(490, 825, 45, 45)]),
 }
@@ -152,7 +158,8 @@ def build(cid, status):
     small = lambda im: cv2.resize(im, size, interpolation=cv2.INTER_AREA)
     live(s.plate_path, status)
     owner = lambda slot: ALSO.get(slot, slot)
-    rec = dict(id=cid, room=c['room'], styles=c['styles'], light=c['light'], add=c['add'], case=True, seen=dict(no_people=True, by='our own render'))
+    rec = dict(id=cid, room=c['room'], styles=c['styles'], light=c['light'], add=c['add'], case=True, seen=dict(no_people=True, by='our own render'), allow=c.get('allow', []),
+               only=c.get('only'))
     if c['geometry']:
         rec.update(m0w(*size))
     if not c['rows']:

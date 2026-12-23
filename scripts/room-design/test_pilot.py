@@ -54,8 +54,18 @@ def ledger():
     return json.load(open(os.environ['DYR_LEDGER'])) if os.path.exists(os.environ['DYR_LEDGER']) else None
 
 
+# the six products of c0 these tests were written with (2026-12-23). Fixed here, and let in by name: five of them have no
+# warm-modern score on their card, and the page's ranking may change. What is tested is the tool, not the catalog of today
+FIXED = ['basket-two-tone-rope-jute-white-ue5kp', 'floor-lamp-pleated-walnut-stem-p2hz3', 'cushions-chenille-check-milky-white-icq08',
+         'framed-art-frameless-minimalist-wall-art-lv30f', 'sofa-cover-cotton-muslin-fringe-0iz5d', 'floor-vase-wabi-sabi-floor-vase-zj5tg']
+TUBE, WHITE = 'floor-lamp-wenyun-walnut-tripod-tube-jzjwt', 'basket-cotton-rope-white-oz7y4'
+
+
 def setUpModule():
     assert run('case', 'c0', 'c1', 'c2')[0] == 0
+    r = L.load(L.rdir('c0', 'room.json'))
+    r.update(only=FIXED, allow=[dict(product_id=i, by='test_pilot.py', why='the fixed products of the tests') for i in FIXED])
+    L.save(L.rdir('c0', 'room.json'), r)
     code, out = run('plan', 'c0', 'c1', 'c2')
     assert code == 0, out
 
@@ -150,6 +160,42 @@ class Pictures(unittest.TestCase):
             a, b = (int(v) for v in f['seedream'].split('x'))
             self.assertTrue(2_610_000 < a * b <= 4_624_220, f['seedream'])
             self.assertAlmostEqual((a / b) / ((w + 2 * f['pad'][0]) / (h + 2 * f['pad'][1])), 1, delta=0.01)
+
+
+class Style(unittest.TestCase):
+    """design check 2026-12-23, error 3: the style of a product is its card's own (style_scores), 7 or more for the chosen style"""
+
+    def test_the_card_decides_and_not_the_folder_of_the_still(self):
+        # the tube lamp's still lies in a japandi folder, and the page offers it as "near nordic": its card says nordic 6
+        self.assertEqual(L.style_score(TUBE, 'nordic'), 6.0)
+        self.assertNotIn(TUBE, L.styled('nordic'))
+        self.assertIn(TUBE, L.styled('japandi'))
+        self.assertIn(WHITE, L.styled('nordic'))
+        # a card with no score for a style: not offered for it
+        self.assertIsNone(L.style_score(WHITE, 'warm-modern'))
+        self.assertNotIn(WHITE, L.styled('warm-modern'))
+        self.assertEqual(L.styled('nordic', only=[WHITE, TUBE]), [WHITE])
+        self.assertEqual(L.styled('nordic', [TUBE], [WHITE, TUBE]), sorted([WHITE, TUBE]))
+
+    def test_a_plan_says_which_product_is_in_under_the_score(self):
+        pl = L.plans('c1')['nordic']
+        self.assertEqual([(i['kind'], i['style_score']) for i in pl['items'] if i.get('under')], [('floor-lamp', 6.0)])
+        self.assertTrue(any('under 7' in n and 'master-designer' in n for n in pl['notes']))
+        for i in pl['items']:
+            self.assertTrue(i['style_score'] >= L.STYLE_MIN or i.get('under'), i['product_id'])
+        self.assertIn('NOTE floor-lamp: nordic 6, under 7', run('plan', 'c1')[1])
+
+    def test_without_a_name_and_a_reason_it_does_not_come_in(self):
+        R = L.Room('c1')
+        R.r = dict(R.r, allow=[], only=None)
+        pl = L.plan_room(R, 'nordic')
+        self.assertNotIn(TUBE, [i['product_id'] for i in pl['items']])
+        for i in pl['items']:
+            self.assertGreaterEqual(i['style_score'], L.STYLE_MIN, i['product_id'])
+        # and a name without who and why is no name
+        R = L.Room('c1')
+        R.r = dict(R.r, allow=[dict(product_id=TUBE)])
+        self.assertTrue(any('under 7' in x for x in L.plan_room(R, 'nordic')['stop']))
 
 
 class Stills(unittest.TestCase):
@@ -357,7 +403,16 @@ class Money(unittest.TestCase):
         self.assertEqual(len(b['input']), 1 + len(L.request(ONE)['images']))
         s = L.gemini_body(L.request('c0-see-flash38'))
         self.assertIs(s['store'], False)
-        self.assertEqual(s['response_format']['schema'], D.SCHEMA)
+        sent = s['response_format']['schema']
+        self.assertEqual(sent, D.sent_schema())
+        # no bounded list inside a bounded list, and no range of numbers: Google refused that schema (HTTP 400, too many states)
+        flat = json.dumps(sent)
+        self.assertNotIn('minimum', flat)
+        self.assertNotIn('maximum', flat)
+        self.assertEqual(sorted(set(re.findall(r'"maxItems": (\d+)', flat))), ['2', '4'])
+        self.assertEqual(sent['properties']['objects']['items']['properties']['kind']['enum'], D.KINDS)
+        self.assertEqual(sent['required'], D.SCHEMA['required'])
+        self.assertIn('maxItems', json.dumps(D.SCHEMA['properties']['objects']))  # the whole contract stays written down
 
     def test_only_the_owners_rooms_are_purged(self):
         self.assertNotEqual(run('purge', 'c0', '--yes')[0], 0)
@@ -431,6 +486,7 @@ class Finding(unittest.TestCase):
         self.assertEqual((s['recall'], s['kind_right'], s['gate']), (1.0, 1.0, 'pass'))
         self.assertGreater(s['box_iou'], 0.9)
         self.assertGreater(s['mask_iou'], 0.8)
+        json.dumps(s)  # a record that cannot be written is a paid answer nobody reads
         R, a = self.answer(miss=6)
         self.assertEqual(D.score(a, R.photo, R.r, R.masks)['gate'], 'fail')
 

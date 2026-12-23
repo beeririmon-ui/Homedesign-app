@@ -32,8 +32,13 @@ environment and are never printed or written.
 
 room.json (scratch, one per room): {id, room, styles, light: left|right|back|front|unknown, busy, height_cm, focal35, reference: {kind, a, b,
 width_cm}, wall: {a, b} | null, checks: [{name, on: floor|wall|<cm over the floor>, a, b, width_cm} x2], objects: [{id, kind, name, action,
-with, box, contact, on_cm, reference}], add: 'auto' | [kinds], exclude: [product ids], seen: {no_people, by}}. Every point is [x, y] and every box
-[x, y, w, h], as shares of the picture.
+with, box, contact, on_cm, reference}], add: 'auto' | [kinds], exclude: [product ids], allow: [{product_id, why, by}], only: [product ids],
+seen: {no_people, by}}.
+Every point is [x, y] and every box [x, y, w, h], as shares of the picture.
+
+The style of a product is its card's (style_scores, 7 or more for the chosen style), never the folder of its still. `allow` lets one
+product in under 7 by name, with who said so and why; the plan and the sheet then say so in a NOTE. `only` fixes the products of a
+room that is run again and compared (c1), so that a change in how the page ranks products does not change the test.
 """
 from __future__ import annotations
 
@@ -79,6 +84,9 @@ SEE = {'flash38': ('gemini-3.8-flash', 0.75, 3.75), 'lite35': ('gemini-3.5-flash
 SEE_OUT = 12000   # the most tokens an answer may take: what is held before the call
 RATIOS = {'1:1': 1, '5:4': 5 / 4, '4:5': 4 / 5, '4:3': 4 / 3, '3:4': 3 / 4, '3:2': 3 / 2, '2:3': 2 / 3, '16:9': 16 / 9, '9:16': 9 / 16, '21:9': 21 / 9}
 MAX_ITEMS = 6
+# design check 2026-12-23, error 3: a product is offered for a style only when its own card says so (style_scores, filled by
+# master-designer), 7 or more for that very style. Not by the folder its still lies in, and not as "a near style"
+STYLE_MIN = 7.0
 # the site's code the plan is made with: a commit, not the working tree, which another agent may be in the middle of changing
 CODE = 'ad5463ba'
 
@@ -304,6 +312,28 @@ def catalog(pid):
     return _CAT.get(pid)
 
 
+_SC = {}
+
+
+def style_score(pid, style):
+    """the designer's score of a product for a style, from its card (data/products/.../<card>.json style_scores), or None when the
+    card has none for this style. The catalog the site reads carries only nordic_score"""
+    if pid not in _SC:
+        try:
+            card = load(os.path.join(REPO, (catalog(pid) or {})['source_path']))
+        except (KeyError, OSError, ValueError):
+            card = {}
+        _SC[pid] = {k: v.get('score') for k, v in (card.get('style_scores') or {}).items() if isinstance(v, dict) and isinstance(v.get('score'), (int, float))}
+    return _SC[pid].get(style)
+
+
+def styled(style, allow=(), only=None):
+    """the products that may be offered for a style: 7 or more on their card, and the few a person let in by name (room.json allow).
+    `only`: a room whose products are fixed (a case that is run again and compared): nothing but these, and still by the same rule"""
+    catalog('')
+    return sorted(i for i in _CAT if (i in allow or (style_score(i, style) or 0) >= STYLE_MIN) and (not only or i in only))
+
+
 _TH = {}
 
 
@@ -471,7 +501,7 @@ def plan_room(R, style):
     """the plan of one style: what comes in and where (plan.mts, on the site's own code), what goes out, and what is wrong with it"""
     r, stop = R.r, R.problems()
     outs = [o for o in R.objects if o['action'] != 'keep']
-    pl = dict(room=R.id, style=style, w=R.w, h=R.h, L=R.meta['L'], items=[], left=[], outs=[], checks=[], stop=stop)
+    pl = dict(room=R.id, style=style, w=R.w, h=R.h, L=R.meta['L'], items=[], left=[], outs=[], checks=[], stop=stop, notes=[])
     if any(o['action'] == 'replace' for o in outs) or r.get('add'):
         if not r.get('reference'):
             return pl
@@ -492,7 +522,8 @@ def plan_room(R, style):
                    wall=pt(r['wall']) if r.get('wall') else None, checks=[pt(c) for c in r.get('checks') or []],
                    objects=[dict({k: o[k] for k in ('id', 'kind', 'action', 'with', 'reference', 'on_cm') if k in o}, box=R.box(o['box']), **({'contact': R.px(o['contact'])} if o.get('contact') else {}))
                             for o in R.objects if o['action'] == 'keep' or o in ready],
-                   add=r.get('add') or [], rows=prints, exclude=(r.get('exclude') or []) + skipped(), max_items=4 if r.get('busy') else MAX_ITEMS, truth=r.get('truth'))
+                   add=r.get('add') or [], rows=prints, exclude=(r.get('exclude') or []) + skipped(), max_items=4 if r.get('busy') else MAX_ITEMS, truth=r.get('truth'),
+                   styled=styled(style, [a['product_id'] for a in r.get('allow') or []], r.get('only')))
         t = tsx(ask)
         if not t['ok']:
             stop.append(t['why'])
@@ -510,9 +541,20 @@ def plan_room(R, style):
     pl['outs'] = [dict({k: o[k] for k in ('id', 'kind', 'name', 'action')}, box=R.box(o['box']), mount=D.MOUNT.get(o['kind'], 'floor'), lamp=o['kind'] in D.LAMPS) for o in outs]
     words, img = names(), 3
     kept = [R.box(o['box']) for o in R.objects if o['action'] == 'keep' and not o.get('reference') and o['kind'] not in ('rug', 'curtain')]
+    let = {a['product_id']: a for a in r.get('allow') or []}
     for i in pl['items']:
         c = catalog(i['product_id'])
         i['card'] = c['card_id']
+        i['style_score'] = style_score(i['product_id'], style)
+        says = 'no score' if i['style_score'] is None else f"{i['style_score']:g}"
+        if (i['style_score'] or 0) < STYLE_MIN:
+            # only by name, with its reason, and said on every sheet: it is in for a technical check, never as the look of the style
+            a = let.get(i['product_id'])
+            if not a or not a.get('why') or not a.get('by'):
+                stop.append(f"{i['product_id']}: {style} {says}, under {STYLE_MIN:g} (style_scores on its card)")
+                continue
+            i['under'] = f"{style} {says}, under {STYLE_MIN:g}: let in by {a['by']}: {a['why']}"
+            pl['notes'].append(f"{i['kind']}: {i['under']}")
         i['still'], why = still_of(i['product_id'])
         if why:
             stop.append(f"{i['product_id']}: {why}" + (f" [{i['still']}]" if i['still'] else ''))
@@ -680,7 +722,7 @@ def request(job):
             out['stop'].append('nobody has looked that there are no people in the photo (photo --no-people <who looked>)')
         out.update(model=SEE[j['by']][0], text=D.PROMPT, images=[('the photo', read(rdir(j['room'], 'work.jpg')))], w=meta['w'], h=meta['h'])
         out['est_usd'] = price(j, 1, len(D.PROMPT.split()))
-        out['sha'] = sha(b'|'.join([out['text'].encode(), json.dumps(D.SCHEMA, sort_keys=True).encode(), out['images'][0][1]]))
+        out['sha'] = sha(b'|'.join([out['text'].encode(), json.dumps(D.sent_schema(), sort_keys=True).encode(), out['images'][0][1]]))
         return out
     pls = plans(j['room'])
     if j['mode'] == 'clean':
@@ -864,7 +906,7 @@ def gemini_body(q):
     imgs = [dict(type='image', mime_type='image/jpeg', data=base64.b64encode(b).decode()) for _, b in q['images']]
     b = dict(model=q['model'], store=False, input=[dict(type='text', text=q['text'])] + imgs)
     if q['mode'] == 'see':
-        b.update(response_format=dict(type='text', mime_type='application/json', schema=D.SCHEMA), generation_config=dict(thinking_level='low', max_output_tokens=SEE_OUT))
+        b.update(response_format=dict(type='text', mime_type='application/json', schema=D.sent_schema()), generation_config=dict(thinking_level='low', max_output_tokens=SEE_OUT))
     else:
         b.update(response_modalities=['image'], response_format=dict(type='image', aspect_ratio=q['frame']['ratio'], image_size='2K'))
     return b
@@ -1056,6 +1098,8 @@ def cmd_plan(a):
                 print(f"  size check: {c['name']}: {c['given_cm']} cm, the code reads {c['measured_cm']} ({c['error']:+.1%})")
             for x in pl['left']:
                 print(f"  not in: {x['product_id'] or x['name_he']}: {x['why']}")
+            for x in pl.get('notes') or []:
+                print(f"  NOTE {x}")
             rc |= bool(pl['stop'])
         for j in jobs_of(rid):
             q = request(j)
@@ -1089,6 +1133,7 @@ def look_sheet(rid):
             if 'name_en' in i:
                 l = P.item_line(row, i, R.h, R.r['room'], s)
                 lines += textwrap.wrap(l, 185)
+        lines += [l for x in pl.get('notes') or [] for l in textwrap.wrap('NOTE ' + x, 185)]
         lines += [f"OUT {o['id']}: {o['name']}" for o in pl['outs']] + [f'STOP: {x}' for x in pl['stop']]
         im = M.sheet(cells, f'{rid} {s}', lines)
         st = [i for i in pl['items'] if i.get('still')]

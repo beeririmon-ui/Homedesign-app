@@ -4,12 +4,354 @@
  "privacy": "rooms by their code only: no photo, path, prompt or word of a photo is written here",
  "cap_usd": 5.0,
  "stop_usd": 4.7,
- "spent_usd": 0,
+ "spent_usd": 0.2527,
  "by_provider": {
-  "google": 0,
-  "byteplus": 0
+  "google": 0.1507,
+  "byteplus": 0.102
  },
  "stopped": {},
- "jobs": {},
+ "jobs": {
+  "c1-see-flash38": {
+   "state": "generated",
+   "account": "google",
+   "model": "gemini-3.8-flash",
+   "mode": "see",
+   "est_usd": 0.0478,
+   "cost_usd": 0.01521,
+   "images": 1,
+   "size": null,
+   "sha": "01520e1b2f653901",
+   "prompt_sha": null,
+   "doc_sha": null,
+   "products": [],
+   "store": false,
+   "started": "2026-12-23T18:56:01+00:00",
+   "updated": "2026-12-23T20:09:28+00:00",
+   "http": 200,
+   "note": "HTTP 400: {\"error\":{\"message\":\"The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (for example, very long property or enum names), schemas with long array length",
+   "seconds": 26.6,
+   "usage": {
+    "total_tokens": 5193,
+    "total_input_tokens": 1897,
+    "total_cached_tokens": 0,
+    "total_output_tokens": 3296,
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 1897
+   },
+   "result": {
+    "gate": "pass",
+    "objects": 23,
+    "truth": 17,
+    "found": 17,
+    "recall": 1.0,
+    "asked": 8,
+    "asked_found": 8,
+    "kind_right": 1.0,
+    "box_iou": 0.94,
+    "mask_iou": 0.6,
+    "mask_iou_code": 0.62,
+    "furniture_found": "2/2",
+    "reference_share": 0.203,
+    "wall_px": [
+     7.3,
+     9.6
+    ],
+    "light": {
+     "said": "left",
+     "true": "left",
+     "right": true
+    }
+   }
+  },
+  "c1-see-lite35": {
+   "state": "generated",
+   "account": "google",
+   "model": "gemini-3.5-flash-lite",
+   "mode": "see",
+   "est_usd": 0.0311,
+   "cost_usd": 0.0087,
+   "images": 1,
+   "size": null,
+   "sha": "01520e1b2f653901",
+   "prompt_sha": null,
+   "doc_sha": null,
+   "products": [],
+   "store": false,
+   "started": "2026-12-23T18:58:12+00:00",
+   "updated": "2026-12-23T20:09:37+00:00",
+   "http": 200,
+   "note": "HTTP 400: {\"error\":{\"message\":\"The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (for example, very long property or enum names), schemas with long array length",
+   "seconds": 6.0,
+   "usage": {
+    "total_tokens": 4921,
+    "total_input_tokens": 1897,
+    "total_cached_tokens": 0,
+    "total_output_tokens": 3024,
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 1897
+   },
+   "result": {
+    "gate": "pass",
+    "objects": 21,
+    "truth": 17,
+    "found": 16,
+    "recall": 0.94,
+    "asked": 8,
+    "asked_found": 8,
+    "kind_right": 1.0,
+    "box_iou": 0.94,
+    "mask_iou": 0.58,
+    "mask_iou_code": 0.62,
+    "furniture_found": "2/2",
+    "reference_share": 0.06,
+    "wall_px": [
+     65.0,
+     12.3
+    ],
+    "light": {
+     "said": "left",
+     "true": "left",
+     "right": true
+    }
+   }
+  },
+  "c2-see-flash38": {
+   "state": "generated",
+   "account": "google",
+   "model": "gemini-3.8-flash",
+   "mode": "see",
+   "est_usd": 0.0478,
+   "cost_usd": 0.0118,
+   "images": 1,
+   "size": null,
+   "sha": "b2556095d00ee75a",
+   "prompt_sha": null,
+   "doc_sha": null,
+   "products": [],
+   "store": false,
+   "started": "2026-12-23T18:58:27+00:00",
+   "updated": "2026-12-23T20:09:40+00:00",
+   "http": 200,
+   "note": "HTTP 400: {\"error\":{\"message\":\"The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (for example, very long property or enum names), schemas with long array length",
+   "seconds": 14.5,
+   "usage": {
+    "total_tokens": 4286,
+    "total_input_tokens": 1897,
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2389,
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 1897
+   },
+   "result": {
+    "gate": "fail",
+    "objects": 19,
+    "truth": 19,
+    "found": 16,
+    "recall": 0.84,
+    "asked": 8,
+    "asked_found": 6,
+    "kind_right": 1.0,
+    "box_iou": 0.92,
+    "mask_iou": 0.79,
+    "mask_iou_code": 0.88,
+    "furniture_found": "2/2",
+    "light": {
+     "said": "left",
+     "true": "left",
+     "right": true
+    }
+   }
+  },
+  "c3-see-flash38": {
+   "state": "generated",
+   "account": "google",
+   "model": "gemini-3.8-flash",
+   "mode": "see",
+   "est_usd": 0.0478,
+   "cost_usd": 0.01036,
+   "images": 1,
+   "size": null,
+   "sha": "cda0eebaf4f2eab1",
+   "prompt_sha": null,
+   "doc_sha": null,
+   "products": [],
+   "store": false,
+   "started": "2026-12-23T18:58:45+00:00",
+   "updated": "2026-12-23T20:09:51+00:00",
+   "http": 200,
+   "note": "HTTP 400: {\"error\":{\"message\":\"The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (for example, very long property or enum names), schemas with long array length",
+   "seconds": 12.7,
+   "usage": {
+    "total_tokens": 3901,
+    "total_input_tokens": 1897,
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2004,
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 1897
+   },
+   "result": {
+    "gate": "fail",
+    "objects": 18,
+    "truth": 15,
+    "found": 10,
+    "recall": 0.67,
+    "asked": 5,
+    "asked_found": 3,
+    "kind_right": 0.8,
+    "box_iou": 0.94,
+    "mask_iou": 0.73,
+    "mask_iou_code": 0.8,
+    "furniture_found": "3/4",
+    "light": {
+     "said": "unknown",
+     "true": "unknown",
+     "right": true
+    }
+   }
+  },
+  "c1-nordic-one-gemini": {
+   "state": "generated",
+   "account": "google",
+   "model": "gemini-3.1-flash-image",
+   "mode": "one",
+   "est_usd": 0.1046,
+   "cost_usd": 0.1046,
+   "images": 5,
+   "size": "16:9 2K",
+   "sha": "456249e04520ffc5",
+   "prompt_sha": "ff5e7df121308d81",
+   "doc_sha": "fcd82e8ac67cd7d9",
+   "products": [
+    "assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-basket-1.webp",
+    "assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-cushions-5.webp",
+    "assets/renders/fb122-post-fade-2026-12-19/R-japandi-master-studio-still-floor-lamp-2.webp"
+   ],
+   "store": false,
+   "started": "2026-12-23T18:48:28+00:00",
+   "updated": "2026-12-23T20:07:30+00:00",
+   "usage": {
+    "total_tokens": 9491,
+    "total_input_tokens": 7089,
+    "total_cached_tokens": 0,
+    "total_output_tokens": 2402,
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 7089
+   },
+   "seconds": 13.9,
+   "http": 200,
+   "result": {
+    "gate": "fail",
+    "fails": [
+     "room",
+     "magenta",
+     "out 7"
+    ],
+    "eye": 6,
+    "shift_px": 0.19,
+    "room_dE": 2.37,
+    "sizes": {
+     "1": [
+      2.029,
+      1.501
+     ],
+     "2a": [
+      1.593,
+      1.374
+     ],
+     "2b": [
+      1.579,
+      1.819
+     ],
+     "3": [
+      3.904,
+      1.376
+     ]
+    },
+    "outs": {
+     "1": "pass",
+     "2": "pass",
+     "3": "pass",
+     "4": "pass",
+     "5": "pass",
+     "6": "pass",
+     "7": "fail",
+     "8": "pass"
+    }
+   }
+  },
+  "c1-nordic-one-seedream": {
+   "state": "generated",
+   "account": "byteplus",
+   "model": "dola-seedream-5-0-pro-260628",
+   "mode": "one",
+   "est_usd": 0.102,
+   "cost_usd": 0.102,
+   "images": 5,
+   "size": "2816x1584",
+   "sha": "e708ffc52b1cb463",
+   "prompt_sha": "ff5e7df121308d81",
+   "doc_sha": "fcd82e8ac67cd7d9",
+   "products": [
+    "assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-basket-1.webp",
+    "assets/renders/fb123-post-2026-12-19/R-nordic-master-studio-still-cushions-5.webp",
+    "assets/renders/fb122-post-fade-2026-12-19/R-japandi-master-studio-still-floor-lamp-2.webp"
+   ],
+   "store": null,
+   "started": "2026-12-23T18:48:49+00:00",
+   "updated": "2026-12-23T20:07:37+00:00",
+   "usage": {
+    "input_images": 5,
+    "generated_images": 1,
+    "output_tokens": 17424,
+    "total_tokens": 17424
+   },
+   "seconds": 70.6,
+   "http": 200,
+   "result": {
+    "gate": "fail",
+    "fails": [
+     "room",
+     "tone 3",
+     "out 7"
+    ],
+    "eye": 6,
+    "shift_px": 0.79,
+    "room_dE": 2.86,
+    "sizes": {
+     "1": [
+      1.736,
+      1.222
+     ],
+     "2a": [
+      1.818,
+      1.132
+     ],
+     "2b": [
+      1.615,
+      1.255
+     ],
+     "3": [
+      3.695,
+      1.151
+     ]
+    },
+    "outs": {
+     "1": "pass",
+     "2": "pass",
+     "3": "pass",
+     "4": "pass",
+     "5": "pass",
+     "6": "pass",
+     "7": "fail",
+     "8": "pass"
+    }
+   }
+  }
+ },
  "events": []
 }

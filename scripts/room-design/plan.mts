@@ -74,6 +74,12 @@ type In = {
   /** cards of prints that are sold one by one and hang as a row: how many there are */
   rows?: Record<string, number>;
   exclude?: string[];
+  /**
+   * the products that may be offered for this style: the ones whose card says 7 or more for it in style_scores (design
+   * check 2026-12-23, error 3). pilot.py reads the cards. Without it the page's own rule stands: the style of the folder
+   * a still lies in (products.ts stylesOf), and a "near" style when the chosen one has nothing (pick.ts NEAR_STYLES)
+   */
+  styled?: string[];
   max_items: number;
   /** a room whose geometry is known (our own render): the same shapes by its true camera, to say how far off we are */
   truth?: { camera: Camera; wall: Wall };
@@ -153,7 +159,11 @@ const extra = JSON.parse(readFileSync(join(GEN, 'catalog.extra.public.json'), 'u
 addShopExtra(extra.products);
 const { candidates } = await import('../../site/web/src/room-design/products');
 const drop = new Set(input.exclude ?? []);
-const all: Candidate[] = candidates().filter((c) => !NO_PILOT.includes(c.product.slot) && !/planter/.test(c.product.slot) && !drop.has(c.product.id));
+const styled = input.styled ? new Set(input.styled) : null;
+// a product has the chosen style or none: a still made for a japandi room says nothing of how nordic the product is
+const all: Candidate[] = candidates()
+  .filter((c) => !NO_PILOT.includes(c.product.slot) && !/planter/.test(c.product.slot) && !drop.has(c.product.id))
+  .map((c) => (styled ? { ...c, styles: styled.has(c.product.id) ? [input.style] : [] } : c));
 const spots = spotsOf(cam, scaleIn, wall, solved.width_cm, input.room);
 const choose = (kinds: (k: string) => boolean, free: typeof spots | null): Pick1[] =>
   pickProducts({
