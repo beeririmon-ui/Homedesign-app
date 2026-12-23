@@ -5,6 +5,10 @@ usage:
   python3 scripts/render/seedream_run.py run --id <job id> --prompt-file <txt> --image <png> [--image <png> ...]
         --out <png> [--model dola-seedream-5-0-pro-260628] [--size 2816x1584] [--seed N] --cap-usd 1.0
 
+  python3 scripts/render/seedream_run.py runlist [--file status/run-list-2026-12-23.json] [--package 25]
+        FB132 dry run of the Seedream jobs of the run list: no key, no network, nothing written.
+  run ... --dry-run   checks the prompt file, the images and the price, and prints the request shape; no key, no network.
+
 The key comes from the environment variable Seedream_api_key (or ARK_API_KEY). It is never printed or written.
 Every call is logged in status/seedream-ledger.json: 'sending' is written before the call and counted in the spend,
 so a crash never re-sends a call that may have been billed. The run refuses when spent + this call > --cap-usd.
@@ -105,9 +109,62 @@ def cmd_models(_):
     return 0
 
 
+def check_job(prompt, images, size):
+    """the no-call checks: the prompt is filled, every image exists, the size is valid for the pro model"""
+    why = []
+    if not prompt.strip():
+        why.append('empty prompt')
+    if re.search(r'\{[A-Za-z_]+\}', prompt):
+        why.append('unfilled ' + ','.join(sorted(set(re.findall(r'\{[A-Za-z_]+\}', prompt)))))
+    if re.search(r'[^\x00-\x7F]', prompt):
+        why.append('non-English text in the prompt')
+    for p in images:
+        if not os.path.exists(p):
+            why.append('missing file ' + p)
+    if 'x' in size.lower():
+        w, h = (int(v) for v in size.lower().split('x'))
+        if w * h > 4_624_220 or w * h < 921_600:
+            why.append(f'size {size} outside 921,600-4,624,220 px')
+    return why
+
+
+def cmd_runlist(a):
+    doc = json.load(open(a.file))
+    jobs = [j for j in doc['jobs'] if j.get('package_usd') is not None and j['package_usd'] <= float(a.package)]
+    known = {j['id'] for j in jobs}
+    n, fails = 0, []
+    for j in jobs:
+        if j['provider'] != 'seedream':
+            continue
+        n += 1
+        imgs, why = [], []
+        for i in j.get('inputs') or []:
+            if i.get('produced_by'):
+                if i['produced_by'] not in known:
+                    why.append('input from a job outside the packages: ' + i['produced_by'])
+            elif i.get('path'):
+                imgs.append(os.path.join(ROOT, i['path']) if not os.path.isabs(i['path']) else i['path'])
+        size = '2048x2048' if j['kind'] == 'still' else '2816x1584'
+        why += check_job(j.get('prompt') or '', imgs, size)
+        body = dict(model=DEFAULT_MODEL, prompt=(j.get('prompt') or '')[:40] + '...', image=[f'<{p}>' for p in imgs], size=size,
+                    output_format='png', response_format='b64_json', watermark=False)
+        if body['model'] not in PRICES:
+            why.append('unknown model')
+        if why:
+            fails.append((j['id'], why))
+    print(f'SEEDREAM RUNLIST DRY-RUN (packages up to ${a.package}): {n} jobs checked, {n - len(fails)} pass, {len(fails)} fail; no key, no network, nothing written')
+    for jid, why in fails[:40]:
+        print('  FAIL', jid, '|', '; '.join(why))
+    return 1 if fails else 0
+
+
 def cmd_run(a):
     prompt = open(a.prompt_file).read().strip()
     cost = price(a.model, a.size, len(a.image))
+    if a.dry_run:
+        why = check_job(prompt, a.image, a.size)
+        print('DRY-RUN (no key, no network):', a.id, a.model, a.size, f'{len(a.image)} images', f'${cost}', 'ok' if not why else 'FAIL ' + '; '.join(why))
+        return 1 if why else 0
     L = ledger()
     spent = sum(c.get('cost_usd', 0) for c in L['calls'])
     if spent + cost > a.cap_usd + 1e-9:
@@ -160,8 +217,16 @@ def main():
     r.add_argument('--model', default=DEFAULT_MODEL)
     r.add_argument('--size', default='2816x1584')
     r.add_argument('--seed', type=int)
-    r.add_argument('--cap-usd', type=float, required=True)
+    r.add_argument('--cap-usd', type=float, default=0.0)
+    r.add_argument('--dry-run', action='store_true')
+    rl = sub.add_parser('runlist')
+    rl.add_argument('--file', default=os.path.join(ROOT, 'status', 'run-list-2026-12-23.json'))
+    rl.add_argument('--package', default='25')
     a = ap.parse_args()
+    if a.cmd == 'runlist':
+        return cmd_runlist(a)
+    if a.cmd == 'run' and not a.dry_run and a.cap_usd <= 0:
+        sys.exit('a live run needs --cap-usd > 0')
     return cmd_models(a) if a.cmd == 'models' else cmd_run(a)
 
 

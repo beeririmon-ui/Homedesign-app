@@ -1,0 +1,1044 @@
+"""run_list.py: FB132 (2026-12-23) - the one ordered run list for Gemini and Seedream, built at $0, no network.
+
+usage:
+  HD_SCRATCH=<scratch>/hd python3 scripts/render/run_list.py [--out status/run-list-2026-12-23.json]
+
+What it reads (read only):
+  status/render-jobs.json (the FB101 registry: frames, slots, picks, still jobs; its statuses are stale),
+  status/render-ledger.json, status/render-ledger-sweep.json, status/seedream-ledger.json (what was billed and done),
+  every published manifest-wheels-*.json of the FB128/FB130 frames (what is in the tour), the QA files in status/qa/,
+  the approved plates of site/review/approval3-2026-12-19 and approval3b-2026-12-19, the QA-passed still indexes
+  (fb122/fb123 post sets) and assets/renders/wheel-studio/, data/slots, data/selections and the product cards,
+  and the clay of each frame ($HD_SCRATCH/fb101/<style>/<room>/<frame>/clay/clay.json + ids png): the product boxes at
+  card size, the fixed furniture and the window, from which the true-size share, the crop and the shadow side come.
+
+What it writes: the run list JSON (one file). The prompts are filled from scripts/render/prompts/*.txt (fill.py).
+The method of every edit is the FB128/FB130 prepared-plate chain (scripts/render/fb130/wheel_fb130.py): defaults are
+crop edits of the approved plate, one product per call, each on the composite of the defaults below it; options are crop
+edits of the full default composite; refs are only our QA-passed studio stills (never a supplier or SKU photo).
+This file is preparation, not an approval to spend (FB132).
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import glob
+import json
+import math
+import os
+import re
+import sys
+from collections import Counter, defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+from prompts import fill as P  # noqa: E402
+
+DATE = '2026-12-23'
+CANVAS = (2720, 1530)
+SCR = os.environ.get('HD_SCRATCH', '')
+
+
+def R(*p):
+    return os.path.join(REPO, *p)
+
+
+def load(p):
+    with open(p if os.path.isabs(p) else R(p), encoding='utf-8') as f:
+        return json.load(f)
+
+
+def exists(p):
+    return bool(p) and os.path.exists(p if os.path.isabs(p) else R(p))
+
+
+# ------------------------------------------------------------------ measured costs (the ledgers)
+def measured():
+    L = load('status/render-ledger.json')['jobs']
+    S = load('status/seedream-ledger.json')['calls']
+    ed = {k: e for k, e in L.items() if k.startswith(('FB128', 'FB130'))}
+    st = {k: e for k, e in L.items() if '-studio-still-' in k}
+    ok = ok_stills()
+    edit_usd = sorted(e['cost_usd'] for e in ed.values())
+    # retakes: a step id that repeats an earlier step of the same frame (-r, -r2, a trailing digit or 'r')
+    retake_ids = [k for k in ed if re.search(r'(-r\d*$|[a-z]\d$|\dr$)', k)]
+    first = len(ed) - len(retake_ids)
+    sd_gen = [c for c in S if c.get('state') in ('generated', 'sending')]
+    appr = approved_plates()
+    sd_accepted = sum(1 for v in appr.values() if 'Seedream' in (v.get('note') or ''))
+    still_calls = sum(e.get('attempts', 1) for e in st.values())
+    still_ok = len(set(st) & set(ok))
+    return dict(
+        gemini_edit_2k=dict(usd=round(sum(edit_usd) / len(edit_usd), 4), median=edit_usd[len(edit_usd) // 2], calls=len(ed),
+                            formula='0.101 + (1120 x images + 900) x 0.5 / 1e6 per call (config prices_usd; the ledger rows match it: 0.1026 with 2 images, 0.1037 with 4)',
+                            source='status/render-ledger.json FB128-*/FB130-* rows (2026-12-19/20)'),
+        gemini_still_1k=dict(usd=0.0675, calls=still_calls, source='status/render-ledger.json R-*-studio-still-* rows (every row 0.0675)'),
+        seedream_2k=dict(usd=0.093, calls=len(sd_gen), source='status/seedream-ledger.json: 100 generated rows at 2816x1584 with 2 input images, 0.093 each (0.09 + 0.003 for the 2nd image); 11 failed rows billed 0'),
+        seedream_still_2k=dict(usd=0.09, source='the same measured 0.09 tier (above 2.61 MP) with no input image: 2048x2048 t2i; not yet called, verify on the first call'),
+        retake=dict(
+            edit=dict(calls=len(ed), first_takes=first, retakes=len(retake_ids), factor=round(len(ed) / max(1, first), 2),
+                      ids=retake_ids, how='calls / first takes on the FB128+FB130 prepared-plate edits (100 calls, every layer that reached the tour came from these)'),
+            still=dict(calls=still_calls, accepted=still_ok, factor=round(still_calls / max(1, still_ok), 2),
+                       how='billed still calls / stills that passed QA (ok=true in the fb122/fb123 post indexes); includes the 2026-12-17 runs before the FB122 prompt fixes'),
+            seedream_plate=dict(calls=len(sd_gen), accepted=sd_accepted, factor=round(len(sd_gen) / max(1, sd_accepted), 2),
+                                how='generated Seedream calls / approved plates whose approval note names Seedream (includes the 16-call model comparison on boho MB0)')),
+    )
+
+
+# ------------------------------------------------------------------ what exists
+STILL_SETS = ['fb123-post-r2-2026-12-19', 'fb123-post-2026-12-19', 'fb122-post-retakes-2026-12-19',
+              'fb122-post-fade-2026-12-19', 'fb122-post-2026-12-18']
+_OK = None
+
+
+def ok_stills():
+    """still job id -> repo path of its QA-passed still (the same rule as wheel_fb128.still)"""
+    global _OK
+    if _OK is None:
+        _OK, bad = {}, {}
+        for s in STILL_SETS:
+            for k, x in load(f'assets/renders/{s}/index.json').get('items', {}).items():
+                if k in _OK or k in bad:
+                    continue
+                if x.get('webp') and x.get('ok') is not False:
+                    _OK[k] = f'assets/renders/{s}/{x["webp"]}'
+                else:
+                    bad[k] = x
+        _OK['_bad'] = bad
+    return {k: v for k, v in _OK.items() if k != '_bad'}
+
+
+def bad_stills():
+    ok_stills()
+    return _OK['_bad']
+
+
+_WS = None
+
+
+def wheel_studio():
+    global _WS
+    if _WS is None:
+        _WS = {}
+        for p in glob.glob(R('assets/renders/wheel-studio/**/*.png'), recursive=True):
+            _WS.setdefault(os.path.splitext(os.path.basename(p))[0], os.path.relpath(p, REPO))
+    return _WS
+
+
+def approved_plates():
+    A = load('site/review/approval3-2026-12-19/manifest.json')['frames']
+    B = {(f['style'], f['room'], f['frame']): f for f in load('site/review/approval3b-2026-12-19/manifest.json')['frames']}
+    out = {}
+    for f in A:
+        k = (f['style'], f['room'], f['frame'])
+        out[k] = B.get(k, f)
+    return out
+
+
+def published():
+    """(style, frame) -> {'keys': {(slot, product)}, 'products': {product}, 'manifests': [...], 'wheels': {slot: [order]}}"""
+    out = defaultdict(lambda: dict(keys=set(), products=set(), manifests=[], wheels={}))
+    for f in sorted(glob.glob(R('assets/renders/*/*/fb12[0-9]-*/manifest-wheels-*.json')) + glob.glob(R('assets/renders/*/*/fb13[0-9]-*/manifest-wheels-*.json'))):
+        d = load(f)
+        e = out[(d.get('style'), d.get('frame'))]
+        e['manifests'].append(os.path.relpath(f, REPO))
+        e['room_dir'] = os.path.relpath(os.path.dirname(f), REPO)
+        e['plate'] = d.get('plate')
+        for r in d.get('layers') or []:
+            if isinstance(r, dict) and r.get('slot'):
+                e['keys'].add((r['slot'], r.get('product')))
+                e['products'].add(r.get('product'))
+        for s, w in (d.get('wheels') or {}).items():
+            e['wheels'][s] = list(w.get('order') or [])
+            for p, x in (w.get('sets') or {}).items():
+                e['keys'].add((s, p))
+                e['products'].add(p)
+                for it in x.get('products') or []:
+                    if it.get('card_id'):
+                        e['products'].add(it['card_id'])
+    return out
+
+
+def pub_slot(pub, slot):
+    """the published order of a slot in its frame (default first), [] when the slot has nothing yet"""
+    if not pub:
+        return []
+    if slot in pub['wheels']:
+        return pub['wheels'][slot]
+    return [p for (s, p) in pub['keys'] if s == slot][:1]
+
+
+def by_style_block(sdef, card_id, cards_):
+    """FB114 by_style rules: a gap, a replaced typology or a removed slot means the clay's pick is not the default"""
+    st = str(sdef.get('status') or '')
+    if sdef.get('frames') == [] or sdef.get('removed_in_style') or sdef.get('not_used') or sdef.get('catalog_only'):
+        return 'not in this style (data/slots by_style: frames [] / removed / catalog only)'
+    if st.startswith('gap') or 'full gap' in st:
+        return 'gap in data/slots by_style (' + st[:80] + ')'
+    rep = str(sdef.get('replaces') or '')
+    if card_id and rep.startswith(card_id):
+        d = str(sdef.get('default') or '').split(' ')[0]
+        if d in cards_:
+            return 'use:' + d
+        return 'the clay pick is the replaced typology (' + (sdef.get('typology') or '') + '); the new default has no card yet'
+    return None
+
+
+def is_done(pub, slot, card_id):
+    if not pub or not card_id:
+        return False
+    if (slot, card_id) in pub['keys'] or card_id in pub['products']:
+        return True
+    return any(card_id.startswith(p) or p.startswith(card_id) for p in pub['products'] if p)
+
+
+# ------------------------------------------------------------------ frame facts from the clay
+SLOTS_FILE = {'hall': 'hall', 'entrance': 'hall', 'kitchen': 'dining-room', 'master': 'master', 'boy': 'kids', 'girl': 'kids',
+              'work': 'work', 'bath': 'bath', 'corridor': 'corridor'}
+APPR_ROOM = {'hall': 'entrance'}
+
+
+def slot_defs(room, style):
+    d = load(f'data/slots/{SLOTS_FILE[room]}.json')
+    base = {s['id']: s for s in d.get('slots', []) if isinstance(s, dict)}
+    ov = ((d.get('by_style') or {}).get(style) or {}).get('slots') or {}
+    out = {}
+    for k, v in base.items():
+        out[k] = dict(v, **(ov.get(k) or {}))
+    return out
+
+
+def clay_of(style, room, frame):
+    p = os.path.join(SCR, 'fb101', style, room, frame, 'clay', 'clay.json')
+    if not SCR or not os.path.exists(p):
+        return None
+    c = json.load(open(p))
+    c['_dir'] = os.path.dirname(p)
+    return c
+
+
+def window_side(clay, frame):
+    """'from the left' / 'from the right' / 'from behind the camera' / None, measured on the ids png"""
+    try:
+        import cv2
+        import numpy as np
+        ids = cv2.imread(os.path.join(clay['_dir'], f'ids-{frame}.png'), cv2.IMREAD_UNCHANGED)
+        names = json.load(open(os.path.join(clay['_dir'], f'ids-{frame}.json')))
+    except Exception:  # noqa: BLE001
+        return None
+    if ids is None or 'shell-window' not in names:
+        return None
+    ids = ids[..., 0] if ids.ndim == 3 else ids
+    ys, xs = np.nonzero(ids == names['shell-window'])
+    if len(xs) < 200:
+        return None
+    cx = xs.mean() / ids.shape[1]
+    return 'left' if cx < 0.4 else 'right' if cx > 0.6 else 'back'
+
+
+def shadow_words(side):
+    return {'left': 'to the right and slightly toward the camera, away from the window on the left',
+            'right': 'to the left and slightly toward the camera, away from the window on the right',
+            'back': 'toward the camera and slightly down, away from the window in the back wall'}.get(side, P.SHADOW_DEFAULT)
+
+
+def light_words(side):
+    return {'left': 'soft daylight from the window on the left', 'right': 'soft daylight from the window on the right',
+            'back': 'soft daylight from the window in the back wall'}.get(side, 'the soft daylight of image 1')
+
+
+def fixed_words(clay):
+    names = []
+    for f in clay.get('fixed') or []:
+        n = f['name'].replace('fixed-', '').replace('-', ' ')
+        if n == 'bed':
+            n = 'the bed with its headboard, footboard and frame'
+        elif not n.startswith('the '):
+            n = 'the ' + n
+        if n not in names:
+            names.append(n)
+    return ', '.join(names)
+
+
+def support_of(prod, clay):
+    """what the product stands on: the floor, a fixed piece, the wall, from the clay's 3D boxes"""
+    b = ((prod.get('boxes3d') or [{}])[0]).get('box')
+    if not b:
+        return None
+    x0, x1, y0, y1, z0, z1 = b
+    if z0 < 0.04:
+        return 'the floor'
+    for f in clay.get('fixed') or []:
+        fx0, fx1, fy0, fy1, fz0, fz1 = f['box']
+        if fx0 - 0.05 <= (x0 + x1) / 2 <= fx1 + 0.05 and fy0 - 0.05 <= (y0 + y1) / 2 <= fy1 + 0.05 and abs(fz1 - z0) < 0.1:
+            n = f['name'].replace('fixed-', '').replace('-', ' ')
+            return 'the top of the ' + n.rstrip('s') if n.endswith('nightstands') else 'the ' + n
+    return None
+
+
+def crop_for(px, full=False):
+    """a 16:9 crop around the box (canvas px), tight: about 2.6x the box, at least 900 px wide"""
+    W, H = CANVAS
+    if full:
+        return [0, 0, W, H]
+    x0, y0, x1, y1 = px
+    bw, bh = max(1, x1 - x0), max(1, y1 - y0)
+    cw = max(bw * 2.6, bh * 2.6 * 16 / 9, 900)
+    cw = min(W, cw)
+    ch = min(H, cw * 9 / 16)
+    cw = ch * 16 / 9 if ch == H else cw
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    cx0 = int(round(min(max(cx - cw / 2, 0), W - cw)))
+    cy0 = int(round(min(max(cy - ch / 2, 0), H - ch)))
+    return [cx0, cy0, int(round(cx0 + cw)), int(round(cy0 + ch))]
+
+
+def place_words(prod, clay, crop, sdef, f):
+    x0, y0, x1, y1 = prod['_px']
+    cx0, cy0, cx1, cy1 = crop
+    u = ((x0 + x1) / 2 - cx0) / (cx1 - cx0)
+    v = ((y0 + y1) / 2 - cy0) / (cy1 - cy0)
+    horiz = 'left' if u < 0.38 else 'right' if u > 0.62 else 'centre'
+    vert = 'upper' if v < 0.38 else 'lower' if v > 0.62 else 'middle'
+    where = f'in the {vert} {horiz} of image 1, centred at about {u:.2f} of its width from the left and {v:.2f} of its height from the top'.replace('middle centre', 'middle')
+    sup = support_of(prod, clay)
+    pl = sdef.get('placement') or f.get('placement') or ''
+    b = ((prod.get('boxes3d') or [{}])[0]).get('box')
+    if pl == 'wall' and b:
+        on = f'on the wall, its bottom about {b[4] * 100:.0f} cm above the floor'
+    elif pl == 'ceiling':
+        on = 'hanging from the ceiling, its cord or stem short and plain'
+    elif pl == 'window':
+        on = 'at the window, hanging straight from a slim rod or track just under the ceiling to about 1 cm above the floor'
+    elif sup:
+        on = (f'lying on {sup}' if (slot_is_textile(sdef, f)) else f'standing on {sup}')
+    elif pl == 'bed':
+        on = 'on the bed'
+    else:
+        on = 'standing in its place'
+    return f'It goes {on}, {where}.'
+
+
+def slot_is_textile(sdef, f):
+    return (sdef.get('id') in P.BED_TEXTILES or sdef.get('id') in BIG or 'textile' in str(sdef.get('category') or '')
+            or any(k in str(f.get('category') or '') for k in P.FLAT))
+
+
+SIDE_OVERRIDE = {'B2': ('left', 'the B2 window is out of frame on the left (FB130 B2 prompts, QA-passed)')}
+
+
+def share(px, crop):
+    bh = px[3] - px[1]
+    bw = px[2] - px[0]
+    ch, cw = crop[3] - crop[1], crop[2] - crop[0]
+    return f'about {min(100, round(100 * bh / ch))}%', f' and about {min(100, round(100 * bw / cw))}% of its width'
+
+
+BIG = ('bedding', 'bedspread', 'throw', 'curtains', 'shower-curtain', 'rug', 'runner-rug', 'blind', 'roman-blind', 'sofa-cover', 'bench-throw')
+
+
+# ------------------------------------------------------------------ cards
+_CARDS = None
+
+
+def cards():
+    global _CARDS
+    if _CARDS is None:
+        _CARDS = {}
+        for p in glob.glob(R('data/products/**/*.json'), recursive=True):
+            try:
+                c = json.load(open(p))
+            except Exception:  # noqa: BLE001
+                continue
+            c['_path'] = os.path.relpath(p, REPO)
+            _CARDS[c['id']] = c
+    return _CARDS
+
+
+def facts_for(card_id, option, slot):
+    c = cards().get(card_id)
+    if not c:
+        return None
+    f = P.facts(c, option, slot)
+    f['_card'] = c['_path']
+    return f
+
+
+PRINT_SLOTS = ('framed-art', 'framed-art-2', 'gallery-art', 'wall-art', 'art', 'print', 'poster', 'art-print')
+
+
+def is_print(slot, f):
+    cat = (f or {}).get('category', '')
+    return slot in PRINT_SLOTS and 'decor' not in cat and 'woven' not in (f or {}).get('name', '').lower() or cat in ('art', 'wall-art', 'print')
+
+
+# ------------------------------------------------------------------ the build
+TIER_ROOMS = ['hall', 'kitchen', 'master', 'boy', 'girl', 'work', 'bath']
+TOUR_DONE = {('nordic', 'H0'), ('nordic', 'C0'), ('nordic', 'MB0'), ('nordic', 'MB1'), ('nordic', 'B1'), ('nordic', 'B2'),
+             ('nordic', 'K-boy'), ('nordic', 'K-girl'), ('nordic', 'W0'), ('modern-country', 'MB0'), ('modern-country', 'MB1')}
+STYLE_TIER = {'nordic': 'a', 'modern-country': 'b', 'japandi': 'c', 'boho': 'c', 'mediterranean': 'c'}
+STYLE_ORDER = ['nordic', 'modern-country', 'japandi', 'boho', 'mediterranean']
+FRAME_ORDER = {'D0': 0, 'H0': 1, 'HDx': 1, 'HT': 2, 'HC': 3, 'C0': 4, 'D1': 0, 'D2': 1, 'MB0': 0, 'MB1': 1, 'K-boy': 0, 'K-girl': 0,
+               'W0': 0, 'B2': 0, 'B1': 1}
+HELD = {  # owner/designer holds (status files): never run until answered
+    ('nordic', 'H0', 'basket'): 'held: status/fb128-nordic-wheels.json held H0/d-basket (card 30x30 does not fit under the bench; a slot change in data/slots/hall.json is binding: owner)',
+    ('modern-country', 'MB0', 'candle-holders'): 'HOLD: d-candles card size (status/fb130-wheels.json; sourcing-agent measures the dish, the owner confirms the card)',
+    ('modern-country', 'MB1', 'candle-holders'): 'HOLD: d-candles card size (as MB0)',
+    ('modern-country', 'MB1', 'basket'): 'the brief place (0.95, 20.10) is outside both frames: master-designer re-places it',
+    ('modern-country', 'MB0', 'pendant'): 'out of both frames by the brief', ('modern-country', 'MB1', 'pendant'): 'out of both frames by the brief',
+    ('nordic', 'D0', '*'): 'the D0 plate is the porch: exterior slots only (status/fb130-wheels.json rooms.entrance.D0)',
+}
+
+
+class Builder:
+    def __init__(self):
+        self.reg = load('status/render-jobs.json')
+        self.J = {j['id']: j for j in self.reg['jobs']}
+        self.pub = published()
+        self.appr = approved_plates()
+        self.ok = ok_stills()
+        self.bad = bad_stills()
+        self.ws = wheel_studio()
+        self.L = load('status/render-ledger.json')['jobs']
+        self.jobs = []
+        self.still_jobs = {}
+        self.blk = dict(product=Counter(), product_jobs=Counter(), brief=[], plate=[], owner=[], designer=[], still_card=Counter(), held=[], prints=Counter(), nodims=Counter(), placeholder=Counter())
+        self.done = []
+        self.frames = []
+        self.rid2reg = {}
+
+    # --- stills
+    def still_by_card(self, card_id, option):
+        key = (card_id, json.dumps(option, sort_keys=True) if option else None)
+        if not hasattr(self, '_sbc'):
+            self._sbc = defaultdict(list)
+            for j in self.reg['jobs']:
+                if j['stage'] == 'still' and j.get('product'):
+                    pr = j['product']
+                    self._sbc[(pr.get('card_id'), json.dumps(pr.get('option'), sort_keys=True) if pr.get('option') else None)].append(j['id'])
+        ids = self._sbc.get(key) or (self._sbc.get((card_id, None)) if not option else [])
+        ok = [i for i in ids or [] if i in self.ok]
+        return (ok or ids or [None])[0]
+
+    def new_still(self, card_id, option, slot):
+        """a still job the registry never made (the card has no still job): a synthetic registry row, same template"""
+        sid = 'R-new-studio-still-' + card_id + ('-' + re.sub(r'[^a-z0-9]+', '-', json.dumps(option).lower()).strip('-') if option else '')
+        if sid not in self.J:
+            self.J[sid] = dict(id=sid, stage='still', slot=slot, variant=card_id, product=dict(card_id=card_id, option=option), status='new (FB132)')
+        return sid
+
+    def still_ref(self, still_id=None, path=None, card_id=None, option=None, slot=None):
+        """('ok', repo path) | ('need', still job id) | ('none', why)"""
+        if not path and not still_id and card_id:
+            v = card_id if not option else None
+            if v and v in self.ws:
+                return ('ok', self.ws[v])
+            still_id = self.still_by_card(card_id, option) or self.new_still(card_id, option, slot)
+        if path:
+            return ('ok', path) if exists(path) else ('none', 'missing file ' + path)
+        if not still_id:
+            return ('none', 'no still job')
+        if still_id in self.ok:
+            return ('ok', self.ok[still_id])
+        j = self.J.get(still_id)
+        if j:
+            v = j.get('variant')
+            if v and v in self.ws:
+                return ('ok', self.ws[v])
+            for k in ('duplicate_of', 'pinned_to', 'merged_into', 'same_as'):
+                if j.get(k) and j[k] in self.ok:
+                    return ('ok', self.ok[j[k]])
+        return ('need', still_id)
+
+    def add_still(self, still_id, tier, style, room, slot, option_n, order_key):
+        if still_id in self.still_jobs:
+            return self.still_jobs[still_id]['id']
+        j = self.J.get(still_id)
+        if not j:
+            return None
+        pr = j.get('product') or {}
+        f = facts_for(pr.get('card_id'), pr.get('option'), j.get('slot'))
+        if not f:
+            self.blk['still_card'][still_id] += 1
+            return None
+        tried = self.L.get(still_id, {}).get('attempts', 0)
+        twice = tried >= 2 or (still_id in self.bad and 'retake' in str(self.bad[still_id].get('set', '')))
+        provider = 'seedream' if twice else 'gemini'
+        prompt = P.still(f)
+        rid = 'RL-still-' + still_id[2:]
+        self.rid2reg[rid] = still_id
+        jj = dict(id=rid, tier=tier, kind='still', provider=provider,
+                  model='dola-seedream-5-0-pro-260628' if provider == 'seedream' else 'gemini-3.1-flash-image',
+                  style=style, room=room, frame='studio', slot=slot, option_n=option_n, registry_id=still_id,
+                  card=f['_card'], card_id=f['card_id'], option=pr.get('option'), variant=j.get('variant'),
+                  template='scripts/render/prompts/still.txt', prompt=prompt, inputs=[],
+                  output=f'$HD_SCRATCH/fb132/stills/{still_id}.png',
+                  output_size='2048x2048 (1:1, 2K; published at the wheel-studio size)' if provider == 'seedream' else '1K 1:1 (1024x1024)',
+                  gates=['studio-stills: check2 (backdrop, halo_by_side, the shadow side lower right), pixcheck x1 + x3 no copy, dE00 vs the option hex <= 3.5 (5 = fix in code), ratio vs the card +-8%, eye x1-x2',
+                         'QA once per batch (EFF1); a still that fails twice leaves the wheel (wheel-pipeline 3)'],
+                  depends_on=[], why_provider=('Gemini failed this still twice (ledger attempts / a post-retake reject): method change per wheel-pipeline 3, Seedream t2i 2K'
+                                               if twice else 'Gemini 1K t2i: 331 of our stills passed QA on it'),
+                  tried_before=tried, _order=order_key)
+        self.still_jobs[still_id] = jj
+        self.jobs.append(jj)
+        return rid
+
+    # --- one frame
+    def frame(self, style, room, frame):
+        aroom = APPR_ROOM.get(room, room)
+        ap = self.appr.get((style, aroom, frame))
+        tier = STYLE_TIER[style]
+        if (style, frame) in TOUR_DONE:
+            tier = 'a'
+        fr = dict(style=style, room=room, frame=frame, tier=tier, plate=None, jobs=0, done=0)
+        self.frames.append(fr)
+        if not ap:
+            self.blk['plate'].append(dict(style=style, room=room, frame=frame, why='no approved plate in approval3/3b'))
+            return
+        plate = ap.get('source')
+        fr['plate'] = plate
+        if not exists(plate):
+            self.blk['plate'].append(dict(style=style, room=room, frame=frame, why='approved plate file missing: ' + str(plate)))
+            return
+        if HELD.get((style, frame, '*')):
+            self.blk['held'].append(dict(style=style, frame=frame, slot='*', why=HELD[(style, frame, '*')]))
+            return
+        clay = clay_of(style, room, frame)
+        if not clay:
+            self.blk['plate'].append(dict(style=style, room=room, frame=frame, why='no clay.json in $HD_SCRATCH (the boxes, fixed furniture and window come from it)'))
+            return
+        cell = next((c for c in self.reg['cells'] if c['style'] == style and c['room'] == room and frame in c['frames']), {})
+        brief = cell.get('brief')
+        if not exists(brief):
+            alt = sorted(glob.glob(R('briefs', f'scene-{style}-{ {"hall": "entry", "kitchen": "dining"}.get(room, room)}-*.md')))
+            brief = os.path.relpath(alt[-1], REPO) if alt else brief
+        if not exists(brief):
+            self.blk['brief'].append(dict(style=style, room=room, frame=frame, brief=brief))
+        sdefs = slot_defs(room, style)
+        pub = self.pub.get((style, frame))
+        side = window_side(clay, frame) or (SIDE_OVERRIDE.get(frame) or (None,))[0]
+        fw = fixed_words(clay)
+        hero = self.J.get(f'R-{style}-{room}-{frame}-hero-all-0') or {}
+        hero_still = {}
+        for i in hero.get('inputs') or []:
+            m = re.match(r'image\d+ studio still of (.+)', i.get('role', ''))
+            if m:
+                hero_still[m.group(1)] = i
+        nv = set(clay.get('not_visible') or [])
+        for np_ in clay.get('no_product') or []:
+            if pub_slot(pub, np_['slot']):  # the tour already has it (FB128/FB130 used a pool card)
+                continue
+            self.blk['product'][(style, room, np_['slot'], 'default')] += 1
+            self.blk['product_jobs'][(style, room, np_['slot'])] += 3  # its default edit and two option edits in this frame
+        prods = []
+        for p in clay.get('products') or []:
+            if p['slot'] in nv or not p.get('px') or (p['px'][2] - p['px'][0]) < 4:
+                continue
+            if p.get('placeholder'):
+                self.blk['placeholder'][(style, room, p['slot'])] += 1
+                continue
+            uv = p.get('uv_clipped') or p['uv']
+            p['_px'] = [uv[0] * CANVAS[0], uv[2] * CANVAS[1], uv[1] * CANVAS[0], uv[3] * CANVAS[1]]
+            prods.append(p)
+        prods.sort(key=lambda p: ((sdefs.get(p['slot']) or {}).get('z', 50), p['_px'][1]))
+        base = dict(style=style, room=room, frame=frame, plate=plate, brief=brief)
+        prev = None
+        defaults = {}
+        rk = (STYLE_ORDER.index(style), TIER_ROOMS.index(room) if room in TIER_ROOMS else 9)
+        fo = FRAME_ORDER.get(frame, 5)
+        for p in prods:
+            slot = p['slot']
+            sdef = dict(sdefs.get(slot) or {}, id=slot)
+            f = facts_for(p['card_id'], p.get('option'), slot)
+            if not f:
+                self.blk['product'][(style, room, slot, 'default (card file missing)')] += 1
+                continue
+            if is_print(slot, f):
+                self.blk['prints'][(style, room, slot)] += 1
+                continue
+            held = HELD.get((style, frame, slot))
+            if held:
+                self.blk['held'].append(dict(style=style, frame=frame, slot=slot, why=held))
+                continue
+            if pub_slot(pub, slot):  # in the tour already (whatever the by_style rule says now)
+                defaults[slot] = (dict(p, card_id=pub_slot(pub, slot)[0]) if pub_slot(pub, slot)[0] in cards() else p,
+                                  facts_for(pub_slot(pub, slot)[0], None, slot) if pub_slot(pub, slot)[0] in cards() else f)
+                fr['done'] += 1
+                self.done.append(dict(style=style, frame=frame, slot=slot, product=pub_slot(pub, slot)[0], option_n=1, by='published manifest-wheels'))
+                continue
+            bsb = by_style_block(sdef, p['card_id'], cards())
+            if bsb and bsb.startswith('use:'):
+                p = dict(p, card_id=bsb[4:], option=None)
+                f = facts_for(p['card_id'], None, slot)
+            elif bsb:
+                self.blk['product'][(style, room, slot, 'default: ' + bsb)] += 1
+                self.blk['product_jobs'][(style, room, slot)] += 3
+                continue
+            defaults[slot] = (p, f)
+            if not f['size_cm']:
+                self.blk['nodims'][(style, room, slot, p['card_id'])] += 1
+            # the still of the default
+            hi = hero_still.get(slot.replace('-', ' ')) or hero_still.get(slot)
+            st = self.still_ref(still_id=(hi or {}).get('produced_by'), path=(hi or {}).get('path'), card_id=p['card_id'], option=p.get('option'), slot=slot)
+            deps, refs = [], []
+            okey = rk + (0, fo, len(self.jobs))
+            if st[0] == 'ok':
+                refs.append(st[1])
+            elif st[0] == 'need':
+                sid = self.add_still(st[1], tier, style, room, slot, 1, okey)
+                if sid:
+                    deps.append(sid)
+                    refs.append('<' + sid + '>')
+            full = slot in BIG or (p['_px'][2] - p['_px'][0]) > 0.55 * CANVAS[0]
+            crop = crop_for(p['_px'], full=full)
+            sh, sw = share(p['_px'], crop)
+            src = str(p.get('size_src') or '')
+            if not re.match(r'card (W ?x ?D ?x ?H|W ?x ?H|H|D ?x ?H)', src):
+                sh = None
+            if not src.startswith('card W'):
+                sw = None
+            fact = dict(placement_words=place_words(p, clay, crop, sdef, f), share_h=sh, share_w=sw, shadow_side=shadow_words(side),
+                        light_words=light_words(side), fixed_words=fw)
+            prompt = P.default_on_plate(f, fact, 2 if refs else None, len(refs))
+            jid = f'RL-{style}-{room}-{frame}-d-{slot}'
+            inputs = [dict(role='image1 crop of the approved plate' if not prev else 'image1 crop of the composite of the defaults below (the chain)',
+                           path=plate, crop_px=crop, canvas=list(CANVAS), upscale='LANCZOS to 2720x1530 (FB128)')]
+            if prev:
+                inputs[0]['produced_by'] = prev
+                deps.append(prev)
+            for r in refs:
+                inputs.append(dict(role='our QA-passed studio still', produced_by=r[1:-1]) if r.startswith('<') else dict(role='our QA-passed studio still', path=r))
+            if not refs:
+                self.blk['still_card'][(style, slot, p['card_id'])] += 1
+            j = dict(base, id=jid, tier=tier, kind='default', provider='gemini', model='gemini-3.1-flash-image', slot=slot, option_n=1,
+                     card=f['_card'], card_id=p['card_id'], option=p.get('option'), size_cm=f['size_cm'], box_px=[round(v) for v in p['_px']],
+                     template='scripts/render/prompts/default_on_plate.txt', prompt=prompt, inputs=inputs, output=f'$HD_SCRATCH/fb132/{style}/{room}/{frame}/d-{slot}/raw.png',
+                     output_size='2K 16:9 (gemini imageSize 2K)', depends_on=deps,
+                     gates=['register to the crop (masks.py reg: unchanged_share >= 0.90 on a tight crop, residual <= 1 px)', 'size vs the card +-5% (room-wheel 4; refit in code only to shrink)',
+                            'RND2 0 outside the zone', 'pasted test (EDGE, SHADOW, SHARP 0.85-1.15, GRAIN 0.80-1.25, BLACK)', 'halo_scan (FB-R1): no rim, frame line or box edge at x1-x2',
+                            'shadow side as the frame', 'fidelity: shape, count, colour vs our still; nothing added that is not sold', 'fixed furniture unchanged (occlude in code)'],
+                     wheel_step=dict(kind='default', slot=slot, product=p['card_id'], crop=crop, refs=[r.strip('<>') for r in refs], aspect='16:9',
+                                     zone={'boxes': [[round(p['_px'][0] - 20), round(p['_px'][1] - 20), round(p['_px'][2] + 20), round(p['_px'][3] + 20)]]}),
+                     why_provider='Gemini nano-banana-2 2K crop edit: all 106 layers now in the tour came from 100 such calls (FB128/FB130); Seedream has no edit run in the ledger',
+                     _order=okey)
+            if not f['size_cm']:
+                j['gates'].append('NO SIZE GATE: the card has no dimensions (sourcing-agent)')
+            self.jobs.append(j)
+            prev = jid
+            fr['jobs'] += 1
+        dflt_ids = [j['id'] for j in self.jobs if j.get('frame') == frame and j.get('style') == style and j['kind'] == 'default']
+        # options: each wheel to 3 (default + 2); a published half wheel gets only what it lacks
+        planned = {}
+        for slot, (p, df) in defaults.items():
+            have = pub_slot(pub, slot)
+            if not have and not any(j['id'] == f'RL-{style}-{room}-{frame}-d-{slot}' for j in self.jobs):
+                continue
+            n_have = max(1, len(have))
+            pool = []
+            for n in range(2, 13):
+                wj = self.J.get(f'R-{style}-{room}-{frame}-wheel-{slot}-{n}') or self.J.get(f'R-{style}-{room}-{frame}-sample-{slot}-{n}')
+                if not wj:
+                    continue
+                if str(wj.get('status')).startswith('blocked'):
+                    continue
+                if not wj.get('products') or str(wj.get('status')).startswith(('placeholder', 'duplicate')):
+                    continue
+                cid = wj['products'][0]['card_id']
+                okey_ = (cid, json.dumps(wj['products'][0].get('option'), sort_keys=True))
+                if cid in have or okey_ == (p['card_id'], json.dumps(p.get('option'), sort_keys=True)) or any(okey_ == x[2] for x in pool):
+                    if cid in have:
+                        self.done.append(dict(style=style, frame=frame, slot=slot, product=cid, option_n=n, by='published manifest-wheels'))
+                        fr['done'] += 1
+                    continue
+                pool.append((cid, wj, okey_))
+            for k, (cid, wj, _) in enumerate(pool[:max(0, 3 - n_have)]):
+                planned[(slot, n_have + 1 + k)] = (p, df, wj)
+            short = max(0, 3 - n_have - len(pool))
+            for k in range(short):  # the wheel stays short: an option card is missing
+                self.blk['product'][(style, room, slot, f'option {3 - short + 1 + k}')] += 1
+                self.blk['product_jobs'][(style, room, slot)] += 1
+        for (slot, n), (p, df, wj) in sorted(planned.items(), key=lambda kv: (kv[0][1], kv[0][0])):
+            if True:
+                op = wj['products'][0]
+                of = facts_for(op['card_id'], op.get('option'), slot)
+                if not of:
+                    self.blk['product'][(style, room, slot, f'option {n} (card file missing)')] += 1
+                    continue
+                stid = next((d for d in wj['depends_on'] if '-studio-still-' in d), None)
+                sp = next((i.get('path') for i in wj.get('inputs') or [] if 'studio still' in i.get('role', '') and i.get('path')), None)
+                st = self.still_ref(still_id=stid, path=sp, card_id=op['card_id'], option=op.get('option'), slot=slot)
+                okey = rk + (n, fo, len(self.jobs))
+                deps = list(dflt_ids[-1:]) if dflt_ids else []
+                refs = []
+                if st[0] == 'ok':
+                    refs.append(st[1])
+                elif st[0] == 'need':
+                    sid = self.add_still(st[1], tier, style, room, slot, n, okey)
+                    if sid:
+                        deps.append(sid)
+                        refs.append('<' + sid + '>')
+                if not refs:
+                    self.blk['still_card'][(style, slot, op['card_id'])] += 1
+                same_card = op['card_id'] == p['card_id'] and not pub_slot(pub, slot)[1:] and False or op['card_id'] == p['card_id']
+                full = slot in BIG or (p['_px'][2] - p['_px'][0]) > 0.55 * CANVAS[0]
+                crop = crop_for(p['_px'], full=full)
+                ratio = (of['size_cm'].get('height') or 0) / (df['size_cm'].get('height') or 1) if df['size_cm'].get('height') and of['size_cm'].get('height') else 1
+                px2 = list(p['_px'])
+                px2[1] = px2[3] - (px2[3] - px2[1]) * ratio
+                sh, _ = share(px2, crop)
+                if not re.match(r'card (W ?x ?D ?x ?H|W ?x ?H|H|D ?x ?H)', str(p.get('size_src') or '')) or not of['size_cm'].get('height'):
+                    sh = None
+                sdef = dict(sdefs.get(slot) or {}, id=slot)
+                prompt = P.wheel_option(df, of, sdef, dict(shadow_side=shadow_words(side), fixed_words=fw, share_h=sh,
+                                                         branch='branch' in str(df.get('name', '')).lower()))
+                kind = 'recolour' if same_card else 'option'
+                jid = f'RL-{style}-{room}-{frame}-o{n}-{slot}'
+                inputs = [dict(role='image1 crop of the full default composite of the frame', produced_by=(dflt_ids[-1] if dflt_ids else None),
+                               path=(pub or {}).get('manifests', [None])[-1] if not dflt_ids else plate, crop_px=crop, canvas=list(CANVAS))]
+                for r in refs:
+                    inputs.append(dict(role='image2 our QA-passed studio still of the option', produced_by=r[1:-1]) if r.startswith('<') else dict(role='image2 our QA-passed studio still of the option', path=r))
+                j = dict(base, id=jid, tier=tier, kind=kind, provider='code' if same_card else 'gemini', model='code (recolour_layer.py, $0)' if same_card else 'gemini-3.1-flash-image',
+                         slot=slot, option_n=n, card=of['_card'], card_id=op['card_id'], option=op.get('option'), size_cm=of['size_cm'], default_card=p['card_id'],
+                         template='scripts/render/prompts/wheel_option.txt', prompt=None if same_card else prompt, inputs=inputs,
+                         output=f'$HD_SCRATCH/fb132/{style}/{room}/{frame}/o{n}-{slot}/raw.png', output_size='2K 16:9' if not same_card else 'canvas 2720x1530 layer (code)',
+                         depends_on=deps, registry_id=wj['id'],
+                         gates=['register to the crop', 'size vs the card +-5% (the default\'s px/cm in this frame)', 'RND2 0 alone and in every overlapping combination', 'pasted test vs the default',
+                                'halo_scan (FB-R1)', 'shadow side', 'fidelity vs our still of the option: shape, count, colour', 'same set key in every frame of the room (room-wheel 7)'],
+                         wheel_step=dict(kind='option', slot=slot, product=op['card_id'], crop=crop, refs=[r.strip('<>') for r in refs], aspect='16:9'),
+                         why_provider=('same card in another colour: a code recolour of the default layer, $0 (room-wheel 2.3)' if same_card else
+                                       'Gemini nano-banana-2 2K crop edit of the default composite (the FB128/FB130 v-* steps that passed)'),
+                         _order=okey)
+                self.jobs.append(j)
+                fr['jobs'] += 1
+
+    def fixes(self):
+        """(a) the known retakes and fixes from the QA and status files (the ones that need a paid call)"""
+        out = []
+        ws = 'assets/renders/wheel-studio/warm-modern'
+
+        def fix(jid, style, room, frame, slot, kind, card_id, option, refs, prompt, why, gates, conditional=None, provider='gemini', inputs=None, n=1):
+            c = cards().get(card_id) or {}
+            out.append(dict(id=jid, tier='a', kind=kind, provider=provider, model='gemini-3.1-flash-image', style=style, room=room, frame=frame, slot=slot,
+                            option_n=n, card=c.get('_path'), card_id=card_id, option=option, template='scripts/render/prompts/default_on_plate.txt' if kind == 'fix-default' else 'scripts/render/prompts/wheel_option.txt',
+                            prompt=prompt, inputs=inputs or [], output=f'$HD_SCRATCH/fb132/fixes/{jid}/raw.png', output_size='2K 16:9', depends_on=[], gates=gates,
+                            why=why, conditional=conditional, why_provider='Gemini 2K crop edit, the method of the layer it replaces', _order=(0, 0, 0, 0, len(out))))
+
+        pubdir = {k: v for k, v in self.pub.items()}
+
+        def comp(style, frame):
+            p = pubdir.get((style, frame)) or {}
+            return [dict(role='image1 crop of the published default composite (plate + the manifest default rows, composed in code by wheel_fb128 stack)', path=(p.get('manifests') or [None])[-1]),
+                    dict(role='the approved plate under it', path=p.get('plate'))]
+
+        def opt_prompt(style, frame, slot, dcard, dopt, ocard, oopt, side, extra, share_h=None, fixedw=''):
+            df = facts_for(dcard, dopt, slot) or {}
+            of = facts_for(ocard, oopt, slot)
+            return P.wheel_option(df, of, dict(id=slot), dict(shadow_side=shadow_words(side), fixed_words=fixedw, share_h=share_h)) + ' ' + extra
+
+        def dflt_prompt(card_id, option, slot, place, share_h, side, extra, fixedw=''):
+            f = facts_for(card_id, option, slot)
+            return P.default_on_plate(f, dict(placement_words=place, share_h=share_h, share_w='', shadow_side=shadow_words(side),
+                                              light_words=light_words(side), fixed_words=fixedw), 2, 1) + ' ' + extra
+
+        G_OPT = ['register', 'size vs the card +-5%', 'RND2 0', 'pasted test', 'halo_scan (FB-R1)', 'fidelity vs our still', 'one retake per id (room-wheel 11)']
+        # 1-2: the swan candle holders, modern-country MB0 and MB1 (v-candles-2 listed for a retake)
+        for fr_, sh in (('MB0', 'about 22%'), ('MB1', 'about 20%')):
+            fix(f'RL-fix-modern-country-master-{fr_}-o2-candle-holders', 'modern-country', 'master', fr_, 'candle-holders', 'fix-option',
+                'candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze', None, ['R-modern-country-master-studio-still-candle-holders-2'],
+                opt_prompt('modern-country', fr_, 'candle-holders', 'candle-holders-cj-ceramic-chamberstick-beige-pair', None,
+                           'candle-holders-aliexpress-ridged-chamberstick-swan-handle-bronze', None, 'left',
+                           'The swan handles are small: each rises to about 0.65 of its dish width, not higher (the first take drew the swan 1.43x the card). Two chambersticks, as sold, each dish 13 cm across.', share_h=sh),
+                'status/fb130-wheels.json: the swan candles (v-candles-2, both frames) stay listed for a retake when credit returns; the swan was drawn 1.43x the card height',
+                G_OPT + ['publish only with the d-candles default (HOLD: card size)'], conditional='publish waits on the d-candles card-size answer (owner question 2); the edit itself can run',
+                inputs=comp('modern-country', fr_) + [dict(role='image2 our studio still', path=self.ok.get('R-modern-country-master-studio-still-candle-holders-2'))], n=2)
+        # 3-5: nordic B2 vanity smalls, second rejects (0.90 / 0.82 / 0.80 of the card after one retake): method change = one item per call, tight crop
+        for slot, card, sh, why in (('toothbrush-cup', 'toothbrush-cup-cj-silver-travertine-cup', 'about 18%', 'd-cup-r 0.82 of the card after its retake'),
+                                    ('vanity-vase', 'vanity-vase-aliexpress-sand-oat-bud-vase-g-series', 'about 21%', 'd-vase-r 0.80 of the card after its retake')):
+            ref = f'{ws}/bath/{slot}/{card}.png'
+            fix(f'RL-fix-nordic-bath-B2-d-{slot}', 'nordic', 'bath', 'B2', slot, 'fix-default', card, None, [ref],
+                dflt_prompt(card, None, slot, 'It stands alone on the stone top of the oak washstand, to the right of the basin, at the same spot as now; replace the one that stands there now.',
+                            sh, 'left', 'Only this one object changes; the soap dispenser and the other object stay exactly as they are.'),
+                'status/qa/fb130-wheels-qa.json round3.listed: ' + why + ' (second rejection: the three-in-one vanity edit draws small). Method change: one object per call, a 1100 px crop',
+                G_OPT, inputs=comp('nordic', 'B2') + [dict(role='image2 our studio still', path=ref)])
+        ref = f'{ws}/dining/soap-dispenser/soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle.png'
+        fix('RL-fix-nordic-bath-B2-o2-soap-dispenser', 'nordic', 'bath', 'B2', 'soap-dispenser', 'fix-option', 'soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle', None, [ref],
+            opt_prompt('nordic', 'B2', 'soap-dispenser', 'soap-dispenser-cj-matte-ceramic-cream-black-pump', None, 'soap-dispenser-cj-sand-ribbed-ceramic-pump-bottle', None, 'left',
+                       'Only the soap dispenser changes; the cup and the vase beside it stay exactly as they are.', share_h='about 27%'),
+            'status/qa/fb130-wheels-qa.json round3.listed: v-smalls-r 0.90 of the card after its retake (second rejection). Method change: one object per call', G_OPT,
+            inputs=comp('nordic', 'B2') + [dict(role='image2 our studio still', path=ref)], n=2)
+        # 6: nordic W0 magazine holder (the tub drawn, the card and our nordic still show the tall felt log carrier)
+        stp = self.ok.get('R-nordic-master-studio-still-magazine-holder-1')
+        fix('RL-fix-nordic-work-W0-d-magazine-holder', 'nordic', 'work', 'W0', 'magazine-holder', 'fix-default', 'magazine-holder-cj-felt-log-basket', None, [stp],
+            dflt_prompt('magazine-holder-cj-felt-log-basket', None, 'magazine-holder', 'It stands on the floor beside the desk, at the spot of the low felt tub that stands there now; replace that tub.',
+                        'about 26%', 'left', 'Its shape is the tall felt log carrier of image 2 (45 x 32 x 40 cm, two long felt handles), not a low oval tub. It holds three plain magazines with blank covers.'),
+            'status/qa/fb130-wheels-qa.json layers.W0.d-magazine: the shape is the M0-N wheel-studio tub, the card (45 x 32 x 40) and R-nordic-master-studio-still-magazine-holder-1 show the tall log carrier',
+            G_OPT + ['master-designer rules the sold shape first (QA asked)'], conditional='master-designer confirms the tall carrier is the sold shape',
+            inputs=comp('nordic', 'W0') + [dict(role='image2 our studio still', path=stp)])
+        # 7: nordic B1 beige candle (design ruling 2: the black take becomes option 2; the beige default needs check2 of its still, then a full-frame edit)
+        stc = self.ok.get('R-nordic-bath-studio-still-candle-1')
+        if not stc:  # the nordic beige still failed QA: a still retake first (twice failed -> Seedream), in the fix list before the edit
+            sid = self.add_still('R-nordic-bath-studio-still-candle-1', 'a', 'nordic', 'bath', 'candle', 1, (0, 0, 0, 0, len(out)))
+            sj = self.jobs.pop()
+            sj['why'] = 'R-nordic-bath-studio-still-candle-1 is ok=false (fb122/fb123 post index): the beige default needs its own still before the edit'
+            out.append(sj)
+        fix('RL-fix-nordic-bath-B1-d-candle', 'nordic', 'bath', 'B1', 'candle', 'fix-default', 'candle-cj-matte-footed-ceramic-cup-12', {'color': 'beige'}, [stc],
+            dflt_prompt('candle-cj-matte-footed-ceramic-cup-12', {'color': 'beige'}, 'candle', 'It stands where the candle stands in image 1; replace it with the beige one.', 'about 8%', 'left',
+                        'Full frame: keep the whole of image 1 unchanged except this candle.'),
+            'status/fb130-wheels.json round2.frames.B1.candle (design ruling 2): the black d-small-r becomes option 2; the beige default CJJT137211302BY needs check2 of R-nordic-bath-studio-still-candle-1, then a full-frame edit',
+            G_OPT + ['check2 on R-nordic-bath-studio-still-candle-1 before the call ($0)'],
+            inputs=comp('nordic', 'B1') + [dict(role='image2 our studio still', path=stc) if stc else dict(role='image2 our studio still (the retake above)', produced_by=sid)])
+        if not stc:
+            out[-1]['depends_on'] = [sid]
+        # 8-9: nordic MB0/MB1 v-sconces-2 (1.45-1.8x the card and unlit; hangs at the old point)
+        for fr_ in ('MB0', 'MB1'):
+            fix(f'RL-fix-nordic-master-{fr_}-o2-bedside-sconces', 'nordic', 'master', fr_, 'bedside-sconces', 'fix-option', 'bedside-sconces-cj-linen-wave-flush', None,
+                ['assets/renders/wheel-studio/nordic/bedside-sconces-cj-linen-wave-flush.png'],
+                opt_prompt('nordic', fr_, 'bedside-sconces', 'bedside-sconces-cj-linen-half-drum-black-trim', None, 'bedside-sconces-cj-linen-wave-flush', None, 'left',
+                           'Each sconce hangs at the point of the d-bedwall-r sconce, not at the old point; it is switched on, warm, inside the shade.', share_h='about 9%'),
+                'status/fb128-nordic-wheels.json round3.open[0]: v-sconces-2 (both frames) 1.45-1.8x the card and unlit, needs its own retake from our still',
+                G_OPT, inputs=comp('nordic', fr_) + [dict(role='image2 our studio still', path='assets/renders/wheel-studio/nordic/bedside-sconces-cj-linen-wave-flush.png')], n=2)
+        # 10: kitchen-sconce-3 (modern-country dining) still retake: the raw shadow fell left; mirrored, it became a smudge
+        j = self.J.get('R-modern-country-dining-studio-still-kitchen-sconce-3') or {}
+        pr = j.get('product') or {}
+        f = facts_for(pr.get('card_id') or 'kitchen-sconce-aliexpress-ceramic-brass-gooseneck-434249', pr.get('option'), 'kitchen-sconce')
+        if f:
+            out.append(dict(id='RL-fix-still-modern-country-dining-kitchen-sconce-3', tier='a', kind='fix-still', provider='gemini', model='gemini-3.1-flash-image',
+                            style='modern-country', room='kitchen', frame='studio', slot='kitchen-sconce', option_n=3, card=f['_card'], card_id=f['card_id'], option=pr.get('option'),
+                            template='scripts/render/prompts/still.txt', prompt=P.still(f), inputs=[], output='$HD_SCRATCH/fb132/fixes/kitchen-sconce-3/raw.png', output_size='1K 1:1',
+                            depends_on=[], gates=['check2 halo_by_side: the shadow falls lower right (no mirror in code)', 'pixcheck', 'dE00', 'eye x1-x2'],
+                            why='bad still R-modern-country-dining-studio-still-kitchen-sconce-3: the raw shadow fell left; mirrored in code it became a detached smudge (frontend-dev MOCK41)',
+                            why_provider='Gemini 1K t2i still; one retake (the second failure of this still moves it to Seedream)', _order=(0, 0, 0, 0, len(out))))
+        # conditional retakes (a designer ruling decides; not in the package totals)
+        cond = [('RL-cond-nordic-master-MB0-d-nightstand-vase', 'nordic', 'master', 'MB0', 'nightstand-vase', 'vase-cj-white-plum-hand-thrown', 'status/fb128-nordic-wheels.json round9.not_done: MB0 d-vase h 0.93 (retake or exception)'),
+                ('RL-cond-nordic-hall-H0-d-key-tray', 'nordic', 'hall', 'H0', 'key-tray', 'key-tray-aliexpress-travertine-bathroom-dresser-kitchen-122621', 'status/qa/fb128-nordic-wheels-qa.json fix_list[5]: H0 d-console (the key tray on the console) -11% of the card (exception or retake)'),
+                ('RL-cond-nordic-hall-C0-d-ceiling-lights', 'nordic', 'hall', 'C0', 'ceiling-lights', 'ceiling-lights-aliexpress-flat-oval-paper-lantern-shade-40-pair', 'status/fb130-wheels.json rooms.corridor.C0.open[3]: semi-flush card, drawn on a ~10 cm white stem (accept or retake)'),
+                ('RL-cond-modern-country-master-MB1-o2-bedding', 'modern-country', 'master', 'MB1', 'bedding', 'bedding-cj-cotton-linen-gauze-cover-natural-220x240', 'status/qa/fb130-mc-master-qa.json round2.fix_list[2]: v-bedding-2 foot corner (retake or accept)')]
+        for jid, st_, rm, fr_, slot, card, why in cond:
+            f = facts_for(card, None, slot)
+            pr_ = P.default_on_plate(f, dict(placement_words='At the same spot and height as the one in image 1; replace it.', share_h='its true card size', shadow_side=shadow_words('left'),
+                                             light_words=light_words('left'), fixed_words=''), 2, 1)
+            out.append(dict(id=jid, tier='a-conditional', kind='fix-default', provider='gemini', model='gemini-3.1-flash-image', style=st_, room=rm, frame=fr_, slot=slot, option_n=1,
+                            card=(cards().get(card) or {}).get('_path'), card_id=card, option=None, template='scripts/render/prompts/default_on_plate.txt', prompt=pr_,
+                            inputs=comp(st_, fr_), output=f'$HD_SCRATCH/fb132/fixes/{jid}/raw.png', output_size='2K 16:9', depends_on=[], gates=G_OPT, why=why,
+                            conditional='only if master-designer rules "retake" (not an exception)', why_provider='Gemini 2K crop edit', _order=(9, 0, 0, 0, len(out))))
+        for o in out:
+            for i in o['inputs']:
+                if not i.get('path'):
+                    i['path'] = None
+        return out
+
+    def build(self):
+        fx = self.fixes()
+        fr = sorted({(j['style'], j['room'], j['frame']) for j in self.reg['jobs'] if j['stage'] in ('wheel', 'sample', 'hero')},
+                    key=lambda k: (STYLE_ORDER.index(k[0]) if k[0] in STYLE_ORDER else 9, TIER_ROOMS.index(k[1]) if k[1] in TIER_ROOMS else 9, FRAME_ORDER.get(k[2], 5)))
+        for s, r, f in fr:
+            if s in STYLE_ORDER:
+                self.frame(s, r, f)
+        # order: (a) fixes first, then (a) the nordic/modern-country tour frames, then (b), then (c); in each room defaults, o2, o3
+        tiers = {'a': 0, 'b': 1, 'c': 2, 'a-conditional': 3}
+        rest = sorted(self.jobs, key=lambda j: (tiers[j['tier']],) + tuple(j['_order']))
+        cover = {(x['style'], x['frame'], x['slot'], x['card_id']) for x in fx}
+        fxid = {(x['style'], x['frame'], x['slot'], x['card_id']): x['id'] for x in fx}
+        remap = {j['id']: fxid[(j['style'], j['frame'], j['slot'], j['card_id'])] for j in rest if (j['style'], j['frame'], j['slot'], j['card_id']) in cover}
+        rest = [j for j in rest if j['id'] not in remap]
+        for j in rest:
+            j['depends_on'] = [remap.get(d, d) for d in j.get('depends_on') or []]
+            for i in j.get('inputs') or []:
+                if i.get('produced_by') in remap:
+                    i['produced_by'] = remap[i['produced_by']]
+        self.replaced_by_fix = remap
+        main_fx = [x for x in fx if x['tier'] == 'a']
+        cond = [x for x in fx if x['tier'] == 'a-conditional']
+        allj = main_fx + rest + cond
+        # within a room the stills sit right before the first job that needs them (their _order already does)
+        return allj
+
+
+# ------------------------------------------------------------------ costs, packages, totals
+def price(j, M):
+    if j['provider'] == 'code':
+        return 0.0, 1.0
+    if j['provider'] == 'seedream':
+        return M['seedream_still_2k']['usd'] if j['kind'] in ('still',) else M['seedream_2k']['usd'], M['retake']['still']['factor'] if j['kind'] == 'still' else M['retake']['seedream_plate']['factor']
+    if j['kind'] in ('still', 'fix-still'):
+        return M['gemini_still_1k']['usd'], M['retake']['still']['factor']
+    n = 1 + sum(1 for i in j.get('inputs') or [] if 'still' in i.get('role', ''))
+    return round(0.101 + (1120 * n + 900) * 0.5 / 1e6, 4), M['retake']['edit']['factor']
+
+
+def summarise(jobs, M):
+    for j in jobs:
+        c, fct = price(j, M)
+        j['cost_per_call_usd'] = c
+        j['retake_factor'] = fct
+        j['cost_with_retakes_usd'] = round(c * fct, 4)
+    tot = defaultdict(lambda: defaultdict(float))
+    for j in jobs:
+        if j['tier'] == 'a-conditional':
+            continue
+        lvl = 'defaults' if j['option_n'] == 1 else f'option{j["option_n"]}'
+        for key in (('style', j['style']), ('room', f'{j["style"]}/{j["room"]}'), ('tier', j['tier']), ('provider', j['provider'])):
+            tot[key][lvl] += j['cost_with_retakes_usd']
+            tot[key]['calls_' + lvl] += 0 if j['provider'] == 'code' else 1
+    out = {}
+    for (kind, name), v in tot.items():
+        d = {k: round(x, 2) if not k.startswith('calls') else int(x) for k, x in v.items()}
+        d['at_2_options_usd'] = round(v['defaults'] + v['option2'], 2)
+        d['at_3_options_usd'] = round(v['defaults'] + v['option2'] + v['option3'], 2)
+        out.setdefault(kind, {})[name] = d
+    return out
+
+
+PACKAGES = [10, 25, 50, 100]
+
+
+def packages(jobs):
+    """cumulative in the run order: a package is the credit from zero; the jobs that fit, per provider.
+    A job whose dependency did not fit does not fit either."""
+    res = []
+    for P_ in PACKAGES:
+        spent, inn, by = 0.0, set(), defaultdict(lambda: dict(usd=0.0, calls=0, kinds=Counter(), rooms=Counter()))
+        for j in jobs:
+            if j['tier'] == 'a-conditional':
+                continue
+            if any(d not in inn for d in j.get('depends_on') or [] if d):
+                continue
+            if spent + j['cost_with_retakes_usd'] > P_ + 1e-9:
+                continue
+            spent += j['cost_with_retakes_usd']
+            inn.add(j['id'])
+            b = by[j['provider']]
+            b['usd'] += j['cost_with_retakes_usd']
+            b['calls'] += 0 if j['provider'] == 'code' else 1
+            b['kinds'][j['kind'] + ('' if j['option_n'] == 1 else f' o{j["option_n"]}')] += 1
+            b['rooms'][f'{j["style"]}/{j["room"]}'] += 1
+        res.append(dict(usd=P_, spent_with_retakes=round(spent, 2), jobs=len(inn), ids=sorted(inn),
+                        per_provider={k: dict(usd=round(v['usd'], 2), calls=v['calls'], kinds=dict(v['kinds']), rooms=dict(v['rooms'])) for k, v in by.items()}))
+    return res
+
+
+def export(argv):
+    """write a wheel_fb130 cfg for one frame from the run list (scratch only): the steps in run order, the prompts as filled.
+    usage: run_list.py export <style>/<room>/<frame> <out_dir> [--file status/run-list-2026-12-23.json] [--package 100]"""
+    ap = argparse.ArgumentParser()
+    ap.add_argument('frame')
+    ap.add_argument('out_dir')
+    ap.add_argument('--file', default=R('status', f'run-list-{DATE}.json'))
+    ap.add_argument('--package', type=float, default=100)
+    a = ap.parse_args(argv)
+    st, rm, fr = a.frame.split('/')
+    doc = load(a.file)
+    steps = {}
+    plate = None
+    for j in doc['jobs']:
+        if (j.get('style'), j.get('room'), j.get('frame')) != (st, rm, fr) or not j.get('wheel_step') or j.get('package_usd') is None or j['package_usd'] > a.package:
+            continue
+        plate = plate or j.get('plate')
+        sid = j['id'].split(f'{fr}-', 1)[1]
+        steps[sid] = dict(j['wheel_step'], prompt=j['prompt'], run_list_id=j['id'])
+    cfg = dict(frame=fr, room=rm, style=st, canvas=list(CANVAS), frame_box=[0, 0] + list(CANVAS), cap_usd=0.0, ledger_prefix=f'FB132-{st[:2].upper()}-{fr}-',
+               plate=plate, plate_note='approval3/3b source, upscaled LANCZOS to the 2720 canvas as in FB128', overlap_groups=[],
+               note='exported from the run list (FB132). cap_usd is 0 on purpose: set it to the granted credit before any edit. The cut parameters (zone, post fixes) are tuned per step after each edit, as in FB128/FB130.',
+               steps=steps)
+    os.makedirs(a.out_dir, exist_ok=True)
+    out = os.path.join(a.out_dir, 'cfg.json')
+    json.dump(cfg, open(out, 'w'), indent=1, ensure_ascii=False)
+    print(out, len(steps), 'steps')
+    return 0
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == 'export':
+        return export(argv[1:])
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', default=R('status', f'run-list-{DATE}.json'))
+    a = ap.parse_args(argv)
+    M = measured()
+    B = Builder()
+    jobs = B.build()
+    totals = summarise(jobs, M)
+    pk = packages(jobs)
+    for j in jobs:
+        j['package_usd'] = next((p['usd'] for p in pk if j['id'] in set(p['ids'])), None)
+    for p in pk:
+        p.pop('ids')
+    # blockers
+    prod_slots = Counter()
+    for (st, rm, sl, what), n in B.blk['product'].items():
+        prod_slots[(st, rm, sl)] += n
+    unlock = Counter()
+    for (st, rm, sl), n in B.blk['product_jobs'].items():
+        unlock[(st, rm, sl)] += n
+    for (st, rm, sl, what) in B.blk['product']:  # the new card's studio stills, once per slot (a still per wheel option)
+        pass
+    stills_per = Counter()
+    for (st, rm, sl, what), n in B.blk['product'].items():
+        stills_per[(st, rm, sl)] += 3 if what.startswith('default') else 1
+    for k in list(unlock):
+        unlock[k] += min(3, stills_per[k])
+    top30 = [dict(style=k[0], room=k[1], slot=k[2], jobs_unlocked=v, note='edit calls in every frame the slot is in (default + 2 options) plus its new stills; an upper bound where a frame shows the slot only in part') for k, v in unlock.most_common(30)]
+    blockers = dict(
+        missing_product=dict(
+            how='a default slot with no pick (clay no_product: the default call, two option calls and their stills wait), or an option 2/3 with no candidate card (registry blocked: product)',
+            per_room_slot=[dict(style=k[0], room=k[1], slot=k[2], what=k[3], frames=v) for k, v in sorted(B.blk['product'].items())],
+            per_room=dict(Counter(f'{k[0]}/{k[1]}' for k in B.blk['product'])),
+            top30_unlock=top30),
+        missing_brief=B.blk['brief'],
+        missing_empty_plate=B.blk['plate'],
+        missing_still_source=[dict(style=k[0], slot=k[1], card=k[2]) if isinstance(k, tuple) else dict(still=k) for k in B.blk['still_card']],
+        no_card_dimensions=[dict(style=k[0], room=k[1], slot=k[2], card=k[3]) for k in B.blk['nodims']],
+        prints_pr1=[dict(style=k[0], room=k[1], slot=k[2]) for k in B.blk['prints']],
+        placeholders_fb43=[dict(style=k[0], room=k[1], slot=k[2]) for k in B.blk['placeholder']],
+        held=B.blk['held'],
+        needs_answer=dict(
+            owner=[
+                dict(q='nordic H0: the basket under the bench (card 30x30 does not fit the ~30 cm space): move the slot in data/slots/hall.json (binding) or pick a smaller basket', blocks=['nordic H0 basket default and its option'], source='status/fb128-nordic-wheels.json held H0/d-basket'),
+                dict(q='modern-country master candle holders: confirm the card size once sourcing-agent measures the dish (d-candles HOLD)', blocks=['MC MB0/MB1 candle-holders default; the swan option is rendered but not published until then'], source='status/fb130-wheels.json'),
+                dict(q='Seedream credit for the stills Gemini failed twice: about $1.60 for the $10 package, about $8.50 for the whole list (the first 5 are a pilot)', blocks=['43 stills and the edits that use them'], source='this list, providers.studio_still'),
+                dict(q='a targeted sourcing round for the top-30 slots of missing_product (the 2026-10-13 rule: no new sourcing round before the site is up)', blocks=['150 default slots and 403 missing options'], source='docs/studio-rules.md 00 (2026-10-13)')],
+            designer=[
+                dict(q='W0 magazine holder: the sold shape (the tall felt log carrier of the card, not the low tub)', job='RL-fix-nordic-work-W0-d-magazine-holder'),
+                dict(q='nordic MB0 nightstand vase h 0.93 of the card: exception or retake', job='RL-cond-nordic-master-MB0-d-nightstand-vase'),
+                dict(q='nordic H0 key tray on the console -11%: exception or retake', job='RL-cond-nordic-hall-H0-d-key-tray'),
+                dict(q='nordic C0 lantern: semi-flush card drawn on a ~10 cm stem: accept or retake', job='RL-cond-nordic-hall-C0-d-ceiling-lights'),
+                dict(q='MC MB1 v-bedding-2 foot corner: accept or retake', job='RL-cond-modern-country-master-MB1-o2-bedding'),
+                dict(q='MC MB1 basket: the brief place is outside both frames: re-place it', job=None),
+                dict(q='MC nightstand-vase: the by_style default (a milk jug, C2) has no card yet', job=None)]),
+    )
+    for j in jobs:
+        j.pop('_order', None)
+        ws_ = j.get('wheel_step')
+        if ws_:
+            ws_['refs'] = [B.rid2reg.get(r, r) for r in ws_['refs']]
+    doc = dict(
+        id=f'run-list-{DATE}', date=DATE, by='render-agent (FB132)', status='PREPARATION ONLY: not an approval to spend (FB132). No call was made to build it.',
+        rule='FB132 (docs/studio-rules.md): the jobs in order, one list, the full prompt and the cost per job, Gemini and Seedream separately; on credit day only run.',
+        generator='scripts/render/run_list.py (HD_SCRATCH=<scratch>/hd python3 scripts/render/run_list.py)',
+        dry_run='python3 scripts/render/gemini_run.py runlist --package 25 (and seedream_run.py runlist --package 25): no network, checks inputs and placeholders',
+        method='FB128/FB130 prepared-plate chain (scripts/render/fb130/wheel_fb130.py): defaults one product per call on a tight 16:9 crop of the approved plate (the composite of the defaults below it), options as crop edits of the full default composite, cut/shadow/RND2/halo in code ($0). Refs: our QA-passed studio stills only.',
+        providers=dict(
+            plate=dict(provider='seedream', model='dola-seedream-5-0-pro-260628 2816x1584', why='most approved plates are Seedream first takes (approval3: 27 of 62 name Seedream t0/r1-r3); Gemini plates needed the FB124/FB125 prepared-plate code', jobs='none left: all 62 plates are approved (missing_empty_plate lists any gap)'),
+            default_edit=dict(provider='gemini', model='gemini-3.1-flash-image 2K i2i', why='the FB128/FB130 chain: 100 calls gave every one of the 106 layers now in the tour (nordic 9 frames, modern-country 2); Seedream has never run an edit for us and redraws the whole frame (plates), which breaks RND2'),
+            wheel_option=dict(provider='gemini', model='gemini-3.1-flash-image 2K i2i', why='same as the defaults (the v-* steps); same-card colour options are code recolours ($0)'),
+            studio_still=dict(provider='gemini (first take) / seedream (after two Gemini failures)', model='gemini-3.1-flash-image 1K t2i; dola-seedream-5-0-pro 2048x2048 t2i', why='331 stills passed QA on Gemini (2.1 calls each); the rule "a still that fails twice changes method" (wheel-pipeline 3) sends the twice-failed ones to Seedream, which has not run a still yet: its first 5 are the pilot'),
+            code=dict(provider='code', why='cut, shadow, light, recolour, RND2, halo_scan: $0')),
+        measured=M, refresh=dict(done_from_manifests=len(B.done), done=B.done,
+                                 note='the registry statuses are stale; a slot/product already in a published manifest-wheels of its frame is done and not in the list'),
+        frames=B.frames, totals=totals, packages=pk, blockers=blockers,
+        counts=dict(jobs=len(jobs), by_provider=dict(Counter(j['provider'] for j in jobs)), by_kind=dict(Counter(j['kind'] for j in jobs)), by_tier=dict(Counter(j['tier'] for j in jobs))),
+        jobs=jobs)
+    with open(a.out, 'w', encoding='utf-8') as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    print(a.out, json.dumps(doc['counts']))
+    for k in ('tier', 'style', 'provider'):
+        print(k, json.dumps(totals.get(k), ensure_ascii=False))
+    for p in pk:
+        print('package', p['usd'], p['spent_with_retakes'], p['jobs'], {k: (v['usd'], v['calls']) for k, v in p['per_provider'].items()})
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -132,3 +132,26 @@ class DryRun(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class RunListDryRun(unittest.TestCase):
+    """FB132: the run list dry run is offline, writes nothing and finds no unfilled prompt in the $10 and $25 packages."""
+    RL = C.rp('status', 'run-list-2026-12-23.json')
+
+    def test_runlist_offline_and_filled(self):
+        if not os.path.exists(self.RL):
+            self.skipTest('no run list')
+        before = os.path.getmtime(C.rp(C.config()['ledger_file']))
+        for pk in ('10', '25'):
+            buf = io.StringIO()
+            with mock.patch.object(urllib.request, 'urlopen', _no_network), redirect_stdout(buf):
+                rc = G.main(['runlist', '--file', self.RL, '--package', pk])
+            self.assertEqual(rc, 0, buf.getvalue()[-800:])
+            self.assertIn('0 fail', buf.getvalue())
+        self.assertEqual(before, os.path.getmtime(C.rp(C.config()['ledger_file'])))
+
+    def test_runlist_refuses_live(self):
+        buf = io.StringIO()
+        with mock.patch.object(urllib.request, 'urlopen', _no_network), redirect_stdout(buf):
+            rc = G.main(['runlist', '--live', '--cap-usd', '1'])
+        self.assertEqual(rc, 2)
