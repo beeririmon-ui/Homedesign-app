@@ -178,4 +178,30 @@ test.describe('MOCK45 (FB131): the close-up has no edge of its own', () => {
     await expect.poll(() => look.evaluate((b) => Number(getComputedStyle(b).opacity))).toBeLessThan(0.01);
     await ctx.close();
   });
+
+  test('MOCK47: a pooled frame draws every product and shadow at its own size, texel for texel (never stretched to its slot)', async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.setItem('hd-intro', '1'));
+    for (const frame of ['master--nordic', 'entry-h0--nordic', 'bath--nordic', 'master--modern-country']) {
+      await page.goto(`/tour/?skip=1&room=${frame}`);
+      await ready(page);
+      await atRest(page);
+      const off = await page.evaluate(() => {
+        const e = window.__hdTour! as unknown as {
+          gl: { width: number; height: number };
+          list(): { key: string; rect: number[]; sub?: number[]; screen?: boolean }[];
+        };
+        const { width: w, height: h } = e.gl;
+        const px = (a: number, b: number, n: number) => Math.round(b * n) - Math.round(a * n);
+        const l = e.list().filter((x) => x.sub && !x.screen);
+        return {
+          n: l.length,
+          bad: l
+            .filter((x) => px(x.rect[0]!, x.rect[1]!, w) !== x.sub![2] || px(x.rect[2]!, x.rect[3]!, h) !== x.sub![3])
+            .map((x) => [x.key, ...x.rect, ...x.sub!]),
+        };
+      });
+      expect(off.n, frame).toBeGreaterThan(5);
+      expect(off.bad, frame).toEqual([]);
+    }
+  });
 });

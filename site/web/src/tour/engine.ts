@@ -613,9 +613,10 @@ export class TourEngine {
       const poses = everything ? [{}] : (this.poses.get(s.id) ?? (this.visible.has(s.id) ? [{}] : []));
       const made = poses.map((p) => {
         const [sh, pr] = this.keys(s, p.pos ?? this.selection[s.id]!);
+        // MOCK47: each piece in its own rectangle (a pooled one is trimmed: in the slot's it was stretched, and its shadow slid)
         return [
-          { ...layer(sh.key, s.rect, true, 0, sh.sub), opacity: p.s ?? p.a ?? 1, lod: p.slod ?? 0, clip: p.sclip ?? p.clip ?? [0, 1] },
-          { ...layer(pr.key, s.rect, false, code, pr.sub), opacity: p.a ?? 1, lod: p.lod ?? 0, dy: p.dy ?? 0, gain: p.gain ?? 1, clip: p.clip ?? [0, 1] },
+          { ...layer(sh.key, sh.rect, true, 0, sh.sub), opacity: p.s ?? p.a ?? 1, lod: p.slod ?? 0, clip: p.sclip ?? p.clip ?? [0, 1] },
+          { ...layer(pr.key, pr.rect, false, code, pr.sub), opacity: p.a ?? 1, lod: p.lod ?? 0, dy: p.dy ?? 0, gain: p.gain ?? 1, clip: p.clip ?? [0, 1] },
         ] as [LayerDraw, LayerDraw];
       });
       // every shadow of the slot under every product of it (a swap draws two of each)

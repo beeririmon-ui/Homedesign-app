@@ -127,6 +127,10 @@ type Cfg = {
   styles?: boolean;
   /** MOCK7: the content hashes this frame is pinned to (tools/tour/living-room.pin.json); `--write-pin` writes them */
   pin?: string;
+  /** MOCK47: slots the frame does not show at all (layer, shadow, light, mark, strip), whatever the manifest composes:
+   *  a layer that draws another product than the one sold, until its retake. The slot's entry in `slots` stays; the slot
+   *  comes back by deleting its name here */
+  hide?: string[];
   /** MOCK7: a default frame the render tools' finish composed (FB15's rooms, M0-W: RGB shadows, its own rounding): the
    *  gate composes the layers as that finish does, at the truth's size (tools/tour/gate_finish.py; `frame_box_from`:
    *  the folder's file with the full-precision box, for a 1920 frame) */
@@ -345,6 +349,14 @@ for (const x of (Array.isArray(m.light) ? m.light : [m.light]) as (Light & { lig
 for (const l of m.layers) if (!l.shadow) l.shadow = NO_SHADOW;
 /** MOCK22: the option of its card a layer shows (`variants`), else the manifest's own name */
 const named = (product: string): string => c.variants?.[product] ?? product;
+// MOCK47: the config's `hide`: the slots leave the config and the manifest's lists before anything reads them
+for (const id of c.hide ?? []) {
+  const s = c.slots[id] ?? fail(`hide: no slot ${id} in ${CFG}`);
+  if (s.of || c.wheels?.includes(id) || c.sample === id) fail(`hide ${id}: a slot of its own (no \`of\`), and no wheel`);
+  delete c.slots[id];
+  m.layers = m.layers.filter((l) => l.slot !== id);
+  m.light = (Array.isArray(m.light) ? m.light : [m.light]).filter((l) => l.slot !== id);
+}
 const [W, H] = m.canvas;
 const PLATE = c.plate ?? 'plate.png';
 const GROUP = c.group ?? c.room;
@@ -828,9 +840,12 @@ let gateNote = '';
         ...(c.wheel_rows ? ['--rows', Object.entries(c.wheel_rows).map(([s, p]) => `${s}=${p}`).join(',')] : []),
       ];
       const out = execFileSync('python3.12', ['-I', '-B', ...args, ...(skip.length ? ['--skip', skip.join(',')] : [])], { encoding: 'utf8' });
-      const g = JSON.parse(out) as { max: number; differing: number; size: [number, number] };
+      const g = JSON.parse(out) as { max: number; differing: number; size: [number, number]; swapped: string[] };
       if (g.max > (c.gate!.max ?? 0)) fail(`the layers, as the folder composes them, miss ${truth} on ${g.differing} channel values (max ${g.max})`);
-      return `${truth} (${g.size.join('×')}${skip.length ? `, without ${skip.join(', ')}` : ''}) ${g.differing ? `within ${g.max} on ${g.differing} channel values` : 'to the value'}`;
+      return `${truth} (${g.size.join('×')}${skip.length ? `, without ${skip.join(', ')}` : ''}) ${g.differing ? `within ${g.max} on ${g.differing} channel values` : 'to the value'}${
+        // MOCK47: the files QA passed after that frame was made, composed there as they were (gate_stack.py)
+        g.swapped.length ? ` (before the fixes QA passed after it: ${g.swapped.map((f) => basename(f)).join(', ')})` : ''
+      }`;
     };
     const notes = [gate(c.truth, [])];
     if (pubOff.size) {
@@ -1859,6 +1874,8 @@ const camera = {
 const dimsHe = (d: Shop['dimensions_cm'], kind: SlotCfg['kind']): string | null => {
   if (!d) return null;
   const a = d.width;
+  // MOCK47 (MOCK46-L3): a flat thing on a surface (a tray, a bench cushion) is its width, its depth and its height; a round one keeps two
+  if (kind === 'surface' && a && d.depth && d.depth !== a && d.height && d.height < Math.min(a, d.depth)) return `${a} × ${d.depth} × ${d.height} ס"מ`;
   const b = kind === 'floor' && d.depth && !d.height ? d.depth : d.height;
   return a && b ? `${a} × ${b} ס"מ` : null;
 };

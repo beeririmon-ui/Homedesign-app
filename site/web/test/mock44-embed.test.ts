@@ -62,7 +62,17 @@ describe('MOCK44 (FB-R1): a clean marker, no halo round a product', () => {
   });
 });
 
-type Cfg = { room: string; group: string; style: string; pool?: string; wheels: string[]; slots: Record<string, { card: string | null; sale?: string }> };
+type Cfg = {
+  room: string;
+  group: string;
+  style: string;
+  pool?: string;
+  wheels: string[];
+  hide?: string[];
+  slots: Record<string, { card: string | null; sale?: string }>;
+};
+/** the slots a frame shows: its tour file's, less the ones it hides (MOCK47: `hide`) */
+const shown = (c: Cfg) => Object.keys(c.slots).filter((id) => !c.hide?.includes(id));
 /** the cards the shop holds back as drafts (data/products: DS API colours and visual weight unfilled) */
 const DRAFT = ['curtains-aliexpress-cotton-linen-curtain-look-902882', 'desk-lamp-aliexpress-solid-wood-table-lamp-045552'];
 const cfgs = readdirSync(url('../../tools/tour/'))
@@ -98,7 +108,7 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
       expect(r.empty_room, id).toBeUndefined();
       expect(D.isEmptyRoom(id)).toBe(false);
       // the products are the tour file's slots, each one drawn from the pool's pages with its mark
-      expect(r.slots.map((s) => s.id).sort()).toEqual(Object.keys(c.slots).sort());
+      expect(r.slots.map((s) => s.id).sort()).toEqual(shown(c).sort());
       const pages = r.atlas!['1920']!;
       for (const p of [...pages.product, ...pages.shadow]) {
         expect(p.src.startsWith(`tour/pool/${c.pool}/`), p.src).toBe(true);
@@ -131,7 +141,7 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
         expect(s.atlas_opts?.['1920']?.length, `${id} ${w}`).toBe(s.options.length);
       }
       // the count line: the room counts its products
-      expect(D.forSale(r), id).toBe(Object.keys(c.slots).length);
+      expect(D.forSale(r), id).toBe(shown(c).length);
       expect(D.roomCount(D.groupOf(id), c.style).total, id).toBeGreaterThan(0);
       // the base is the approved plate's place on the empty rooms' sheet: no second copy
       expect(r.base.sheet?.src).toMatch(/^tour\/empty\//);
@@ -159,7 +169,7 @@ describe('MOCK44 (FB-R1): the QA-passed products in the styles’ rooms', () => 
       'entry-h0--nordic': 5,
       'girl--nordic': 8,
       'master--modern-country': 7,
-      'master--nordic': 11,
+      'master--nordic': 10,
       'master-mb1--modern-country': 8,
       'master-mb1--nordic': 11,
       'work--nordic': 6,
@@ -180,17 +190,22 @@ describe('MOCK46 (FB132): the key tray, and the felt log carrier’s right pictu
       expect(o.studio?.source).toBe('studio');
     }
   });
-  it('the magazine holder of the nordic bedroom: shown, not sold there, until its layer is the product (the design ruling)', () => {
-    const s = D.ROOMS['master--nordic' as RoomId].slots.find((x) => x.id === 'magazine-holder')!;
-    expect(s.sale?.state).toBe('blocked');
-    expect(s.options[0]!.price_agorot).toBeNull();
+  it('MOCK47: the nordic bedroom’s magazine holder is out of the room (its layer is another basket), the lamp stays; it is still sold', () => {
+    const r = D.ROOMS['master--nordic' as RoomId];
+    expect(r.slots.map((s) => s.id)).toContain('floor-lamp');
+    expect(JSON.stringify(r)).not.toMatch(/magazine-holder/);
+    const o = D.ROOMS['living-room--nordic' as RoomId].slots.find((x) => x.id === 'magazine-holder')!.options[0]!;
+    expect(o.price_agorot).toBeGreaterThan(0);
+    // and its room picture (the product page, the shop) is not the bedroom's
+    const crops = read<Record<string, unknown>>('../../.generated/shop-in-room.json');
+    expect(JSON.stringify(crops)).not.toMatch(/"master--nordic"[^}]*magazine-holder/);
   });
   it('a `file` line of tools/studio-exclude.json: that picture is shown in no frame, the FB123 still is', () => {
     const { exclude } = read<{ exclude: { file?: string }[] }>('../../tools/studio-exclude.json');
     expect(exclude.some((x) => x.file?.endsWith('nordic/magazine-holder-cj-felt-log-basket.png'))).toBe(true);
-    for (const f of ['master', 'living-room']) {
-      const u = read<{ used: Record<string, { still: string | null }> }>(`../../.generated/studio-used.${f}.nordic.json`).used['magazine-holder:1']!;
-      expect(u.still, f).toBe('master/magazine-holder/magazine-holder-cj-felt-log-basket');
+    {
+      const u = read<{ used: Record<string, { still: string | null }> }>('../../.generated/studio-used.living-room.nordic.json').used['magazine-holder:1']!;
+      expect(u.still).toBe('master/magazine-holder/magazine-holder-cj-felt-log-basket');
     }
   });
 });

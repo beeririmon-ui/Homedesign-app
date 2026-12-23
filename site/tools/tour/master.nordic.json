@@ -11,7 +11,7 @@
     1530
   ],
   "source_commit": "4f1738c37dcf011ec9721849b93b72ad711c7e42",
-  "note": "MOCK44 (2026-12-20, FB-R1: \"נטמיע את כל המוצרים שכבר נעשו בחדרים הריקים\"): nordic MB0, the approved empty frame of approval 3 (FB127, FB128) with the QA-passed layers of manifest-wheels-fb128-MB0.json (QA-passed (status/qa/fb128-nordic-wheels-qa.json); HD_PUBLIC=0 only (rule 7)). Every default row and every wheel set of that manifest has a PASS as its latest verdict in its QA file (checked when this file was written); a wheel is the manifest's, half wheels included. The plate is the approved 1920 frame, read at the canvas's size as the render tools cut on it (`plate_upscale`); the folder keeps no composed default frame, so the frame is the manifest's own stack (`gate` self). The camera is the house plan's (tools/tour/empty-rooms.json `cameras`: FB119, the cameras did not move); a slot's depth is an estimate from its silhouette's foot on that camera, for the reveal's order and the close-up. HD_PUBLIC=0 (rule 7). Its media pool with the style's other MOCK44 frames (tools/make-style-pools.ts: the Artifact's file limit). MOCK46 (2026-12-23, FB132): the magazine holder's layer draws another basket (a low oval tub; status/design-rulings-fb132-2026-12-23.json 1), so it is shown and not sold in this frame (its `sale` line) until its retake; its layer also draws the floor lamp's middle leg, so it cannot simply be left out. Delete the `sale` line with the new layer.",
+  "note": "MOCK44 (2026-12-20, FB-R1: \"נטמיע את כל המוצרים שכבר נעשו בחדרים הריקים\"): nordic MB0, the approved empty frame of approval 3 (FB127, FB128) with the QA-passed layers of manifest-wheels-fb128-MB0.json (QA-passed (status/qa/fb128-nordic-wheels-qa.json); HD_PUBLIC=0 only (rule 7)). Every default row and every wheel set of that manifest has a PASS as its latest verdict in its QA file (checked when this file was written); a wheel is the manifest's, half wheels included. The plate is the approved 1920 frame, read at the canvas's size as the render tools cut on it (`plate_upscale`); the folder keeps no composed default frame, so the frame is the manifest's own stack (`gate` self). The camera is the house plan's (tools/tour/empty-rooms.json `cameras`: FB119, the cameras did not move); a slot's depth is an estimate from its silhouette's foot on that camera, for the reveal's order and the close-up. HD_PUBLIC=0 (rule 7). Its media pool with the style's other MOCK44 frames (tools/make-style-pools.ts: the Artifact's file limit). MOCK47 (2026-12-23, FB132): the magazine holder's layer draws another basket (a low oval tub; status/design-rulings-fb132-2026-12-23.json 1), so the slot is out of this frame (`hide`) until its retake; the floor lamp's leg moved to the lamp's own layer (-m46). Delete `hide` with the new layer.",
   "truth": "../../../fb119-rooms-2026-12-18/master-prep/plate-nordic-master-MB0.jpg",
   "plate": "../../../fb119-rooms-2026-12-18/master-prep/plate-nordic-master-MB0.jpg",
   "plate_upscale": true,
@@ -60,6 +60,7 @@
     "trinket-dish-aliexpress-retro-raw-rim-dish-8-5": "trinket-dish-aliexpress-retro-raw-rim-dish-8-5"
   },
   "pool": "m44",
+  "hide": ["magazine-holder"],
   "slots": {
     "curtains": {
       "card": "curtains-aliexpress-linen-blend-s-fold-180502",
@@ -114,8 +115,7 @@
     "magazine-holder": {
       "card": "magazine-holder-cj-felt-log-basket",
       "kind": "floor",
-      "depth_m": 2.88,
-      "sale": "blocked", "sale_he": "עוד לא במכירה", "sale_why_he": "התמונה של הסל בחדר הזה עוד מתעדכנת."
+      "depth_m": 2.88
     }
   }
 }

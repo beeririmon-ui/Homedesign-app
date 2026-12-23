@@ -57,6 +57,17 @@ rows = [
     and (not fid or x.get("frame") == fid)
     and (x["slot"] not in pick or x["product"] == pick[x["slot"]])
 ]
+# MOCK47 (2026-12-23): a file QA passed after the folder's default frame was made (MOCK45's edge fixes: the manifest records
+# each, `{ qa, repointed: [{ old, new, key }] }`): the default frame still holds the old one, so the gate composes the old
+# file in that row's place, to the same limit. A row changed without a record misses the frame as before
+swaps = {(r["key"], r["new"]): r["old"] for v in m.values() if isinstance(v, dict) and v.get("qa") for r in v.get("repointed", [])}
+swapped = []
+for x in rows:
+    for key in ("layer", "shadow"):
+        old = swaps.get((key, x.get(key)))
+        if old:
+            swapped.append(x[key])
+            x[key] = old
 # MOCK24: a row without a shadow (M0-MC's rug and pendant) darkens nothing
 layers = [(x["slot"], L, rgb(x["shadow"]) if x.get("shadow") else np.full(L.shape[:2] + (3,), 255, np.uint8)) for x in rows for L in [rgba(x["layer"])]]
 # MOCK24: M0-MC's manifest names a light's file `light` and its lamp by `product`
@@ -69,4 +80,4 @@ truth = rgb(truth_rel)
 if truth.shape != comp.shape:
     comp = cv2.resize(comp, (truth.shape[1], truth.shape[0]), interpolation=cv2.INTER_AREA)
 d = np.abs(comp.astype(np.int16) - truth.astype(np.int16))
-print(json.dumps({"max": int(d.max()), "differing": int((d > 0).sum()), "values": int(d.size), "size": [int(truth.shape[1]), int(truth.shape[0])]}))
+print(json.dumps({"max": int(d.max()), "differing": int((d > 0).sum()), "values": int(d.size), "size": [int(truth.shape[1]), int(truth.shape[0])], "swapped": swapped}))
