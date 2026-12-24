@@ -7,7 +7,8 @@
  *  - the diagnosis: what a model would answer, written from the layers' own boxes (source `sample`);
  *  - "אחרי": the same layers composed again with what the visitor chose, the removed things left out.
  * The pictures are composed here on a canvas, the way the tour composes them (tour/engine.ts list): each thing's
- * shadow multiplied, the thing over it, and the lamps' light added in screen. Everything is marked "דוגמה" on the page.
+ * shadow multiplied, the thing over it, and the lamps' light added in screen, never on what stands in it (MOCK53: the
+ * option shown is taken out of the light, as the tour's engine does). Everything is marked "דוגמה" on the page.
  *
  * The data is the tour's own (.generated/tour.living-room.warm-modern.json), read when the example is asked for: no
  * product, price or place is written here.
@@ -47,7 +48,7 @@ type Tour = {
   base: { src: string };
   camera: { frame?: [number, number, number, number?]; u0: number; v0: number; kx: number; ky: number; loc: [number, number, number]; yaw_deg_left: number };
   atlas: Record<string, { product: { src: string }[]; shadow: { src: string }[] }>;
-  lights?: { slot: string | null; rect: Box; atlas: Record<string, Ref>; mul?: boolean; pos?: number }[];
+  lights?: { slot: string | null; rect: Box; atlas: Record<string, Ref>; mul?: boolean; pos?: number; mask?: string[] }[];
   slots: Slot[];
   zoom_plate?: { rect: Box };
 };
@@ -254,6 +255,24 @@ async function build(wide: boolean): Promise<Sample> {
     return c;
   };
 
+  /** MOCK53: a light without the products that stand in it (`mask`: the light's own list, the options shown now): its
+   *  piece of the page, each product's alpha taken out of it at its place. The approved formula: light × (1 − alpha) */
+  const under = (img: HTMLImageElement, ref: Ref, at: Box, things: { img: HTMLImageElement; ref: Ref; rect: Box }[]): HTMLCanvasElement => {
+    const c = document.createElement('canvas');
+    c.width = ref[3];
+    c.height = ref[4];
+    const g = c.getContext('2d')!;
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(img, ref[1], ref[2], ref[3], ref[4], 0, 0, ref[3], ref[4]);
+    g.globalCompositeOperation = 'destination-out';
+    const [sx, sy] = [ref[3] / (at[1] - at[0]), ref[4] / (at[3] - at[2])];
+    for (const t of things) {
+      const [u0, u1, v0, v1] = t.rect;
+      g.drawImage(t.img, t.ref[1], t.ref[2], t.ref[3], t.ref[4], (u0 - at[0]) * sx, (v0 - at[2]) * sy, (u1 - u0) * sx, (v1 - v0) * sy);
+    }
+    return c;
+  };
+
   /** a shadow (`wide` px in this picture) that is gone by `from` + half of `over`, its whole strength half of it before */
   const fading = (img: HTMLImageElement, ref: Ref, from: number, over: number, wide: number): HTMLCanvasElement => {
     const c = document.createElement('canvas');
@@ -313,7 +332,17 @@ async function build(wide: boolean): Promise<Sample> {
         for (const b of empty) g.rect(...whole(px(b.rect)));
         g.clip('evenodd');
       }
-      draw(img, ref, l.rect, mode);
+      const things = (l.mask ?? []).flatMap((id) => {
+        const s = slots.get(id);
+        const p = s && choice[id] ? placed(s, choice[id]) : null;
+        const page = p && products[p.product[0] - 1];
+        return p && page ? [{ img: page, ref: p.product, rect: p.pr ?? s!.rect }] : [];
+      });
+      if (things.length) {
+        const [x, y, w, h] = px(l.rect);
+        g.globalCompositeOperation = mode;
+        g.drawImage(under(img, ref, l.rect, things), x, y, w, h);
+      } else draw(img, ref, l.rect, mode);
       g.restore();
       for (const b of empty) {
         g.globalCompositeOperation = mode;

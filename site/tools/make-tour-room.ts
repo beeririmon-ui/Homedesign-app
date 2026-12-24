@@ -468,6 +468,8 @@ const lightEntries = (Array.isArray(m.light) ? m.light : [m.light]).filter(inFra
   if (x.blend !== 'screen') fail(`light ${x.file} is ${x.blend}, not screen`);
   return { file: lightFile(x.file), slot: lightSlot(x) };
 });
+/** MOCK53: the lights' own files (the gate puts its masked copies in `lightEntries`) */
+const lightRaw = lightEntries.map((x) => x.file);
 
 // ---------- MOCK8 (FB16): the frame's grade and glows ----------
 /** the gate's limits: the finish's own grain and light wrap (fb15's finish against its composite: mean about 1, p99 4–10) */
@@ -917,6 +919,107 @@ for (const [id, ps] of pieces) {
 // MOCK14: a wheel's option of several rows (MB1's sconces, east and west: an option is both), merged the same way
 for (const [id, opts] of wheelOpts)
   for (const [n, o] of opts.entries()) if (o.rows.length > 1) await mergeRows(`slot ${id} option ${n + 1} (${o.product})`, o.rows, o);
+
+// ---------- MOCK53: a lamp's light and the wheels: which of the choices the page itself takes out of the light ----------
+/**
+ * The approved formula takes the light off every product that stands in the room: L × (1 − every alpha). The gate does it
+ * with the default products, so with another option chosen the light lay on what stands out past the default (an orange
+ * band on the cushions' set C) and was missing where the default had stood (a blue line on the wall). Here every option
+ * of every wheel is measured: the room with it under the light masked by the default, against the room under the light
+ * masked by what is really there. Where a wheel's options differ by more than LIGHT_MASK, the light's file is masked by
+ * every other product only, and names the wheel (`mask`): the page takes the alpha of the option shown out of it
+ * (web/src/tour/gl.ts drawMasked). A light no wheel stands in keeps its file as it was.
+ */
+const LIGHT_MASK = { level: 8, px: 60 } as const;
+/** the wheels each light is masked by on the page, by the light's index */
+const lightMask = new Map<number, string[]>();
+type LightDiff = { light: string; slot: string; option: number; product: string; max: number; over: number; mean: number; spill: number; hole: number };
+const lightDiffs: LightDiff[] = [];
+if (aAll && WHEELS.length) {
+  const slotOfLayer = layers.map((l) => tourSlotOf(l));
+  const plate = await raw(PLATE, 3);
+  const Ls = await Promise.all(lightRaw.map((f) => raw(f, 3)));
+  for (const id of WHEELS)
+    for (const [n, o] of wheelOpts.get(id)!.entries()) {
+      if (!n) continue;
+      const def = slotPiece.get(id)!;
+      const [ad, ao] = [await raw(def.layer, 4), await raw(o.layer, 4)];
+      // the pixels where the option covers more or less than the default, and some light falls
+      const at: number[] = [];
+      for (let i = 0; i < W * H; i++)
+        if (ad[i * 4 + 3] !== ao[i * 4 + 3] && Ls.some((L) => L[i * 3]! || L[i * 3 + 1]! || L[i * 3 + 2]!)) at.push(i);
+      if (!at.length) continue;
+      // the room with the option there, before the light, and how much of the light its products leave
+      const st = new Float64Array(at.length * 3);
+      const open = new Float64Array(at.length).fill(1);
+      at.forEach((i, j) => {
+        for (let k = 0; k < 3; k++) st[j * 3 + k] = plate[i * 3 + k]!;
+      });
+      let done = false;
+      for (const [k0, l] of layers.entries()) {
+        const mine = slotOfLayer[k0] === id;
+        if (mine && done) continue;
+        if (mine) done = true;
+        const p = mine ? ao : await raw(l.layer, 4);
+        const s = await raw(mine ? o.shadow : l.shadow, 3);
+        at.forEach((i, j) => {
+          const a = p[i * 4 + 3]! / 255;
+          for (let k = 0; k < 3; k++) st[j * 3 + k] = rint(((st[j * 3 + k]! * s[i * 3 + k]!) / 255) * (1 - a) + p[i * 4 + k]! * a);
+          open[j] = open[j]! * (1 - a);
+        });
+      }
+      for (const [li, L] of Ls.entries()) {
+        const d: LightDiff = { light: basename(lightRaw[li]!), slot: id, option: n + 1, product: o.product, max: 0, over: 0, mean: 0, spill: 0, hole: 0 };
+        at.forEach((i, j) => {
+          let worst = 0;
+          for (let k = 0; k < 3; k++) {
+            const had = rint(L[i * 3 + k]! * (1 - aAll![i]!));
+            const want = rint(L[i * 3 + k]! * open[j]!);
+            const v = ((255 - st[j * 3 + k]!) * (had - want)) / 255;
+            if (Math.abs(v) > Math.abs(worst)) worst = v;
+          }
+          const m0 = Math.abs(worst);
+          if (m0 > LIGHT_MASK.level) {
+            d.over++;
+            d.mean += m0;
+          }
+          d.spill = Math.max(d.spill, worst);
+          d.hole = Math.max(d.hole, -worst);
+          d.max = Math.max(d.max, m0);
+        });
+        if (d.over) d.mean = +(d.mean / d.over).toFixed(1);
+        for (const k of ['max', 'spill', 'hole'] as const) d[k] = Math.round(d[k]);
+        if (d.max > 1) lightDiffs.push(d);
+        if (d.over >= LIGHT_MASK.px && !lightMask.get(li)?.includes(id)) lightMask.set(li, [...(lightMask.get(li) ?? []), id]);
+      }
+    }
+}
+if (lightMask.size) {
+  if (pubOff.size) fail('a light masked by a wheel in a frame with public: false slots: not supported');
+  for (const [li, ids] of lightMask) {
+    // the light's file: under every product but the wheels it names (their options are taken out of it on the page)
+    const rest = new Float64Array(W * H).fill(1);
+    for (const l of layers) {
+      if (ids.includes(tourSlotOf(l))) continue;
+      const p = await raw(l.layer, 4);
+      for (let i = 0; i < W * H; i++) if (p[i * 4 + 3]) rest[i] = rest[i]! * (1 - p[i * 4 + 3]! / 255);
+    }
+    const L = await raw(lightRaw[li]!, 3);
+    const out = Buffer.alloc(L.length);
+    for (let i = 0; i < W * H; i++) for (let k = 0; k < 3; k++) out[i * 3 + k] = rint(L[i * 3 + k]! * rest[i]!);
+    virt.set(lights[li]!, { data: out, ch: 3 });
+    cache.set(`${lights[li]!}:3`, out);
+  }
+  const seen = new Set([...lightMask.values()].flat());
+  console.log(
+    `make-tour-room ${CFG}: a lamp's light by the option shown (MOCK53): ${WHEELS.filter((id) => seen.has(id))
+      .map((id) => {
+        const d = lightDiffs.filter((x) => x.slot === id).sort((a, b) => b.max - a.max)[0]!;
+        return `${id} (option ${d.option} was off by up to ${d.max} levels: ${d.spill} too much, ${d.hole} missing)`;
+      })
+      .join(', ')}`,
+  );
+}
 
 // ---------- the regions: a product's alpha and its shadow; a light where it adds ----------
 type Px = { x0: number; y0: number; x1: number; y1: number };
@@ -2323,6 +2426,8 @@ const data = {
       slot: lightEntries[i]!.slot,
       rect: uv(built.lights[i]!),
       atlas: Object.fromEntries(Object.values(WIDTHS).map((Wt) => [Wt, at(Wt).light[i]!])),
+      // MOCK53: the wheels whose option the page takes out of this light (its file is masked by every other product)
+      ...(lightMask.has(i) ? { mask: lightMask.get(i)! } : {}),
       // MOCK20 (PR1): the internal build's light (masked by the `public: false` slots too), where it differs
       ...(lightInt.has(i) ? { atlas_int: Object.fromEntries(Object.values(WIDTHS).map((Wt) => [Wt, at(Wt).lightInt[i]!])) } : {}),
     })),

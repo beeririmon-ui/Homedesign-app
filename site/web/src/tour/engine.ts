@@ -297,7 +297,7 @@ export class TourEngine {
     ];
   }
   /** MOCK4: the room's lights (screen), on its shadows' atlas pages */
-  private lights(r: TourData = tour): (Draw & { slot: string | null; post?: boolean; mul?: boolean; pos?: number })[] {
+  private lights(r: TourData = tour): (Draw & { slot: string | null; post?: boolean; mul?: boolean; pos?: number; mask?: string[] })[] {
     const w = widthIn(r, this.gl.width);
     return (r.lights ?? []).map((l) => {
       const a = l.atlas[String(w)]!;
@@ -314,6 +314,7 @@ export class TourEngine {
         post: l.post,
         mul: l.mul,
         pos: l.pos,
+        mask: l.mask,
       };
     });
   }
@@ -607,6 +608,8 @@ export class TourEngine {
     const empty = everything ? null : emptyOf(widthIn(tour, this.gl.width));
     const u = empty ? this.unlitNow() : 0;
     if (empty && u > 0.001 && this.gl.has(empty.key)) out.push({ ...layer(empty.key, [0, 1, 0, 1], false), opacity: Math.min(1, u) });
+    /** MOCK53: the products drawn, by slot (a light is cut by the ones its data names) */
+    const drawn = new Map<string, LayerDraw[]>();
     for (const s of tour.slots) {
       // MOCK4: furniture that is not sold is composed like any layer, and is never a product under a finger
       const code = s.fixed ? 0 : Math.round(s.depth_m * MASK_PER_M);
@@ -621,6 +624,10 @@ export class TourEngine {
       });
       // every shadow of the slot under every product of it (a swap draws two of each)
       out.push(...made.map((m) => m[0]));
+      drawn.set(
+        s.id,
+        made.map((m) => m[1]),
+      );
       if (!s.print) out.push(...made.map((m) => m[1]));
       else
         // MOCK24 (FB67): a print wheel: the frame, then each pose's artwork in its quads (a swap cross-fades the prints)
@@ -657,7 +664,7 @@ export class TourEngine {
         if (!q) continue;
         a = (q as { a?: number }).a ?? 1;
       }
-      out.push({ ...layer(l.key, l.rect, !!l.mul, 0, l.sub, !l.mul), opacity: a, post: l.post });
+      out.push({ ...layer(l.key, l.rect, !!l.mul, 0, l.sub, !l.mul), opacity: a, post: l.post, mask: l.mask?.flatMap((id) => drawn.get(id) ?? []) });
     }
     return out;
   }

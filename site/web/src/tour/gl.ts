@@ -45,6 +45,9 @@ export type LayerDraw = {
   sub?: [number, number, number, number];
   /** MOCK4: a light, added in screen (the light's own layer of a render folder); `shadow` must be false */
   screen?: boolean;
+  /** MOCK53: the products taken out of a light before it is added (`screen`), as they are drawn now: the light never
+   *  falls on what stands in it, whichever option that is */
+  mask?: LayerDraw[];
   /** MOCK8 (FB16): drawn over the graded frame (a glow), after the grade */
   post?: boolean;
   /** MOCK24 (FB67): a print's artwork warped into its frame: `key` is the artwork's texture, `panel` its place there
@@ -184,7 +187,7 @@ uniform float uGain;
 uniform float uCode;
 uniform vec2 uClip;
 uniform int uMode; // 0 product, 1 shadow (multiply), 2 mask, 3 light (screen)
-uniform ivec3 uOrg; // exact: 1, the rect's left, the rect's top row from the target's bottom
+uniform ivec3 uOrg; // exact: 1 (2: a texture of the target's own size), the rect's left, the rect's top row from the target's bottom
 uniform ivec4 uSub; // MOCK4: the layer's place in its texture (an atlas page): x, y, w, h in texels
 out vec4 o;
 void main() {
@@ -193,7 +196,9 @@ void main() {
   // at rest a layer is read texel for texel; the clamp keeps a half-pixel of rounding from reading outside it (a
   // shadow read outside its own texture is zero, and a zero multiplies the room to black: MOCK2), and inside its own
   // place of an atlas page (MOCK4: a neighbour on the page is never read)
-  vec4 t = uOrg.x == 1
+  vec4 t = uOrg.x == 2
+    ? texelFetch(uTex, ivec2(gl_FragCoord.xy), 0)
+    : uOrg.x == 1
     ? texelFetch(uTex, uSub.xy + clamp(ivec2(int(gl_FragCoord.x) - uOrg.y, uOrg.z - int(gl_FragCoord.y)), ivec2(0), uSub.zw - 1), 0)
     : textureLod(uTex, (vec2(uSub.xy) + vTex * vec2(uSub.zw)) / vec2(textureSize(uTex, 0)), uLod);
   if (uMode == 1) o = vec4(mix(vec3(1.0), t.rgb, uOpacity), 1.0);
@@ -836,7 +841,44 @@ export class TourGL {
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
-  private drawLayers(layers: LayerDraw[], w: number, h: number, mode: 'compose' | 'mask', base = true): void {
+  /** MOCK53: where a light is masked by the products that stand in it, before it is added (made when first needed) */
+  private lit: { tex: WebGLTexture; fb: WebGLFramebuffer } | null = null;
+  /**
+   * MOCK53: a light with a `mask`: drawn on a target of its own, every product of the mask taken out of it by its alpha
+   * (each at the pose it is drawn with), and the rest added in screen into `into`. The approved formula, on the page:
+   * the light × (1 − every alpha), whatever option is chosen.
+   */
+  private drawMasked(l: LayerDraw, w: number, h: number, into: WebGLFramebuffer): void {
+    const gl = this.gl;
+    if (!this.lit) {
+      const tex = this.texture(gl.NEAREST);
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, this.width, this.height);
+      const fb = gl.createFramebuffer()!;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      this.lit = { tex, fb };
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.lit.fb);
+    this.drawLayers([{ ...l, mask: undefined }], w, h, 'light', this.lit.fb);
+    this.drawLayers(l.mask!, w, h, 'cut', this.lit.fb);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, into);
+    gl.useProgram(this.layerProg);
+    gl.enable(gl.BLEND);
+    gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_COLOR, gl.ZERO, gl.ONE);
+    const x0 = Math.round(l.rect[0] * w);
+    const y0 = Math.round(l.rect[2] * h);
+    gl.bindTexture(gl.TEXTURE_2D, this.lit.tex);
+    gl.uniform4f(this.loc['l.uRect']!, x0 / w, Math.round(l.rect[1] * w) / w, y0 / h, Math.round(l.rect[3] * h) / h);
+    gl.uniform1f(this.loc['l.uDy']!, 0);
+    gl.uniform1f(this.loc['l.uOpacity']!, 1);
+    gl.uniform2f(this.loc['l.uClip']!, 0, 1);
+    gl.uniform1i(this.loc['l.uMode']!, 3);
+    gl.uniform3i(this.loc['l.uOrg']!, 2, 0, 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  /** `light`: a light alone, over what was there; `cut`: the products' alpha taken out of it (MOCK53); `into`: the
+   *  framebuffer drawn into (bound by the caller) */
+  private drawLayers(layers: LayerDraw[], w: number, h: number, mode: 'compose' | 'mask' | 'light' | 'cut', into: WebGLFramebuffer, base = true): void {
     const gl = this.gl;
     gl.useProgram(this.layerProg);
     gl.bindVertexArray(this.vao);
@@ -850,12 +892,21 @@ export class TourGL {
         if (mode === 'compose') this.drawWarp(l, t, w, h);
         continue;
       }
+      // MOCK53: a light whose products are taken out of it first
+      if (mode === 'compose' && l.mask?.length) {
+        this.drawMasked(l, w, h, into);
+        continue;
+      }
       if (mode === 'mask') {
         if (!l.code || l.shadow) continue;
         if (LOOK.marker === 'smooth') {
           gl.enable(gl.BLEND);
           gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         } else gl.disable(gl.BLEND);
+      } else if (mode === 'light') gl.disable(gl.BLEND);
+      else if (mode === 'cut') {
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ZERO, gl.ONE_MINUS_SRC_ALPHA);
       } else if (base && i === 0 && !l.shadow && l.opacity === 1) gl.disable(gl.BLEND);
       else {
         gl.enable(gl.BLEND);
@@ -870,7 +921,7 @@ export class TourGL {
       const y1 = Math.round(l.rect[3] * h);
       // texel for texel when the layer is at rest and its file (MOCK4: its place on an atlas page) is the rectangle's size
       const sub = l.sub ?? [0, 0, t.w, t.h];
-      const exact = mode === 'compose' && l.lod === 0 && l.dy === 0 && sub[2] === x1 - x0 && sub[3] === y1 - y0;
+      const exact = mode !== 'mask' && l.lod === 0 && l.dy === 0 && sub[2] === x1 - x0 && sub[3] === y1 - y0;
       gl.bindTexture(gl.TEXTURE_2D, t.tex);
       // MOCK2: the quad is placed on whole pixels of the target. At the layers' own width the rectangle already falls
       // there; at the phone's width it does not, and half a pixel of overhang made the rasteriser cover one row more
@@ -959,11 +1010,11 @@ export class TourGL {
     for (const r of list) {
       if (rects) gl.scissor(r[0], t.h - r[3], r[2] - r[0], r[3] - r[1]);
       gl.bindFramebuffer(gl.FRAMEBUFFER, raw ? raw.fb : t.fb[0]!);
-      this.drawLayers(touch(pre, r), t.w, t.h, 'compose');
+      this.drawLayers(touch(pre, r), t.w, t.h, 'compose', raw ? raw.fb : t.fb[0]!);
       if (raw) {
         gl.bindFramebuffer(gl.FRAMEBUFFER, t.fb[0]!);
         this.drawGrade(raw.tex, grade!);
-        this.drawLayers(touch(post, r), t.w, t.h, 'compose', false);
+        this.drawLayers(touch(post, r), t.w, t.h, 'compose', t.fb[0]!, false);
       }
       this.shaded += (r[2] - r[0]) * (r[3] - r[1]);
     }
@@ -1001,7 +1052,7 @@ export class TourGL {
     gl.viewport(0, 0, m.w, m.h);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    this.drawLayers(layers, m.w, m.h, 'mask');
+    this.drawLayers(layers, m.w, m.h, 'mask', m.fb);
     if (forTaps) {
       const t = this.tap!;
       gl.bindFramebuffer(gl.READ_FRAMEBUFFER, m.fb);
@@ -1294,6 +1345,11 @@ export class TourGL {
         gl.deleteFramebuffer(r.fb);
         gl.deleteTexture(r.tex);
       }
+    if (this.lit) {
+      gl.deleteFramebuffer(this.lit.fb);
+      gl.deleteTexture(this.lit.tex);
+      this.lit = null;
+    }
     gl.getExtension('WEBGL_lose_context')?.loseContext();
   }
 }

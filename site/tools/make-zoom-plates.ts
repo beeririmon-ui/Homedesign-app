@@ -41,7 +41,7 @@ import { gradeRgb, type TourGrade } from '../web/src/tour/grade';
 
 const MEDIA = process.env.HD_TOUR_MEDIA ?? MEDIA_OUT;
 const CACHE = join(GENERATED, 'zoom');
-const VERSION = 'mock31-1';
+const VERSION = 'mock53-1';
 /** the plate's encoding: lossy, high, no sharpening (FB86: "no halos"); the near-lossless products are re-encoded once */
 const QUALITY = 88;
 
@@ -55,12 +55,12 @@ type Slot = {
   src: string;
   public?: false;
   shadows?: number[];
-  atlas?: Record<string, { product: Ref; shadow: Ref }>;
-  atlas_opts?: Record<string, { product: Ref; shadow: Ref }[]>;
+  atlas?: Record<string, { product: Ref; shadow: Ref; pr?: Box; sr?: Box }>;
+  atlas_opts?: Record<string, { product: Ref; shadow: Ref; pr?: Box; sr?: Box }[]>;
   print?: { quads: [number, number][][] };
   options: Opt[];
 };
-type Light = { slot: string | null; rect: Box; atlas: Record<string, Ref>; atlas_int?: unknown; post?: boolean; mul?: boolean; pos?: number };
+type Light = { slot: string | null; rect: Box; atlas: Record<string, Ref>; atlas_int?: unknown; post?: boolean; mul?: boolean; pos?: number; mask?: string[] };
 export type ZoomPlate = {
   src: string;
   width: number;
@@ -101,27 +101,38 @@ async function read(file: string): Promise<Img> {
 }
 const mediaFile = (src: string, w: number) => join(MEDIA, `${src}.${w}.webp`);
 
-type Draw = { file: string; rect: Box; sub: [number, number, number, number] | null; mode: 'over' | 'mul' | 'screen'; post: boolean };
+type Draw = {
+  file: string;
+  rect: Box;
+  sub: [number, number, number, number] | null;
+  mode: 'over' | 'mul' | 'screen';
+  post: boolean;
+  /** MOCK53: the products a light is masked by */ mask?: Draw[];
+};
 
-/** the layers the engine draws for the frame at rest, its defaults, at width `w` (web/src/tour/engine.ts list) */
-export function drawsOf(d: Frame, w: number): { draws: Draw[]; slots: Record<string, number>; holes: Box[] } {
+/** the layers the engine draws for the frame at rest, its defaults (or the options `chosen`: the tests), at width `w` (web/src/tour/engine.ts list) */
+export function drawsOf(d: Frame, w: number, chosen: Readonly<Record<string, number>> = {}): { draws: Draw[]; slots: Record<string, number>; holes: Box[] } {
   const draws: Draw[] = [];
   const slots: Record<string, number> = {};
   const holes: Box[] = [];
   const page = (kind: 'product' | 'shadow', ref: Ref) => mediaFile(d.atlas![String(w)]![kind][ref[0] - 1]!.src, w);
   const sub = (r: Ref): [number, number, number, number] => [r[1], r[2], r[3], r[4]];
+  /** MOCK53: the products drawn, by slot */
+  const drawn = new Map<string, Draw>();
   for (const s of d.slots) {
     if (s.public === false) continue;
-    const pos = 1;
+    const pos = chosen[s.id] ?? 1;
     slots[s.id] = pos;
     const a = s.atlas?.[String(w)] ?? s.atlas_opts?.[String(w)]?.[pos - 1];
     if (a) {
-      draws.push({ file: page('shadow', a.shadow), rect: s.rect, sub: sub(a.shadow), mode: 'mul', post: false });
-      draws.push({ file: page('product', a.product), rect: s.rect, sub: sub(a.product), mode: 'over', post: false });
+      // MOCK44: a pooled piece is trimmed to what it draws: its own rectangle (engine.ts keys)
+      draws.push({ file: page('shadow', a.shadow), rect: a.sr ?? s.rect, sub: sub(a.shadow), mode: 'mul', post: false });
+      draws.push({ file: page('product', a.product), rect: a.pr ?? s.rect, sub: sub(a.product), mode: 'over', post: false });
     } else {
       draws.push({ file: mediaFile(`${s.src}/${s.shadows?.[pos - 1] ?? pos}.shadow`, w), rect: s.rect, sub: null, mode: 'mul', post: false });
       draws.push({ file: mediaFile(`${s.src}/${pos}.product`, w), rect: s.rect, sub: null, mode: 'over', post: false });
     }
+    drawn.set(s.id, draws[draws.length - 1]!);
     // MOCK24 (FB67): the print's artwork is drawn by the page over its frame; the plate leaves its box to the composition
     if (s.print) {
       const xs = s.print.quads.flat().map((p) => p[0]);
@@ -133,7 +144,14 @@ export function drawsOf(d: Frame, w: number): { draws: Draw[]; slots: Record<str
     if (l.pos && l.slot && slots[l.slot] !== l.pos) continue;
     if (l.slot && !(l.slot in slots) && d.slots.some((s) => s.id === l.slot)) continue;
     const r = l.atlas[String(w)]!;
-    draws.push({ file: page('shadow', r), rect: l.rect, sub: sub(r), mode: l.mul ? 'mul' : 'screen', post: !!l.post });
+    draws.push({
+      file: page('shadow', r),
+      rect: l.rect,
+      sub: sub(r),
+      mode: l.mul ? 'mul' : 'screen',
+      post: !!l.post,
+      mask: l.mask?.flatMap((id) => drawn.get(id) ?? []),
+    });
   }
   return { draws, slots, holes };
 }
@@ -142,9 +160,10 @@ export function drawsOf(d: Frame, w: number): { draws: Draw[]; slots: Record<str
 export async function compose(
   d: Frame,
   W: number,
+  chosen: Readonly<Record<string, number>> = {},
 ): Promise<{ W: number; H: number; px: Uint8Array; slots: Record<string, number>; holes: Box[]; exact: number; resampled: number }> {
   const H = Math.round(W / (16 / 9));
-  const { draws, slots, holes } = drawsOf(d, W);
+  const { draws, slots, holes } = drawsOf(d, W, chosen);
   const base = await read(mediaFile(d.base.src, W));
   if (base.w !== W || base.h !== H) throw new Error(`${d.room}: base ${base.w}×${base.h} at ${W}`);
   const px = new Uint8Array(W * H * 3);
@@ -155,14 +174,15 @@ export async function compose(
   }
   let exact = 0;
   let resampled = 0;
-  const layer = async (dr: Draw) => {
+  /** a draw's texels at its rectangle on the target: their image, where they start in it, and the rectangle */
+  const texels = async (dr: Draw) => {
     const x0 = Math.round(dr.rect[0] * W);
     const x1 = Math.round(dr.rect[1] * W);
     const y0 = Math.round(dr.rect[2] * H);
     const y1 = Math.round(dr.rect[3] * H);
     const rw = x1 - x0;
     const rh = y1 - y0;
-    if (rw <= 0 || rh <= 0) return;
+    if (rw <= 0 || rh <= 0) return null;
     const img = await read(dr.file);
     const [sx, sy, sw, sh] = dr.sub ?? [0, 0, img.w, img.h];
     let src: Img;
@@ -183,6 +203,21 @@ export async function compose(
       ox = 0;
       oy = 0;
     }
+    return { src, ox, oy, x0, y0, rw, rh };
+  };
+  const layer = async (dr: Draw) => {
+    const at = await texels(dr);
+    if (!at) return;
+    const { src, ox, oy, x0, y0, rw, rh } = at;
+    // MOCK53: how much of a light its products leave (gl.ts drawMasked: each one's alpha taken out, to 8 bits)
+    const cuts = (await Promise.all((dr.mask ?? []).map(texels))).filter((c) => c !== null);
+    const light = (tx: number, ty: number, v: number): number => {
+      for (const c of cuts) {
+        const [cx, cy] = [tx - c.x0, ty - c.y0];
+        if (cx >= 0 && cy >= 0 && cx < c.rw && cy < c.rh) v = Math.round(v * (1 - c.src.d[((c.oy + cy) * c.src.w + c.ox + cx) * 4 + 3]! / 255));
+      }
+      return v;
+    };
     for (let y = 0; y < rh; y++) {
       const ty = y0 + y;
       if (ty < 0 || ty >= H) continue;
@@ -194,7 +229,7 @@ export async function compose(
         const o = (ty * W + tx) * 3;
         for (let k = 0; k < 3; k++) {
           // createImageBitmap's premultiplied texel
-          const t = Math.round((src.d[s + k]! * a) / 255) / 255;
+          const t = light(tx, ty, Math.round((src.d[s + k]! * a) / 255)) / 255;
           const dst = px[o + k]! / 255;
           let v: number;
           if (dr.mode === 'mul') v = dst * t;

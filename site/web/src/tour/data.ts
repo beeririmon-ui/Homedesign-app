@@ -65,6 +65,9 @@ export type TourLight = {
   pos?: number;
   /** MOCK20 (PR1): the light the internal build draws (masked by the `public: false` slots too), where it differs */
   atlas_int?: Record<string, AtlasRef>;
+  /** MOCK53: the wheels that stand in this light: its file is masked by every other product, and the page takes the
+   *  option shown of each of these out of it (the approved formula: the light × (1 − every alpha)) */
+  mask?: string[];
 };
 export type TourOption = {
   position: number;
