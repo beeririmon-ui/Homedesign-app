@@ -4,9 +4,9 @@
  "privacy": "rooms by their code only: no photo, path, prompt or word of a photo is written here",
  "cap_usd": 5.0,
  "stop_usd": 4.7,
- "spent_usd": 1.0012,
+ "spent_usd": 1.1166,
  "by_provider": {
-  "google": 0.6022,
+  "google": 0.7176,
   "byteplus": 0.399
  },
  "stopped": {},
@@ -959,6 +959,93 @@
     "run": "gate",
     "stopped": null
    }
+  },
+  "c1-live-one-gemini-dim-c-google": {
+   "state": "generated",
+   "account": "google",
+   "mode": "live",
+   "model": "gemini",
+   "est_usd": 0.28,
+   "cost_usd": 0.11541,
+   "started": "2026-12-24T12:19:23+00:00",
+   "store": false,
+   "note": "the server's own path (live_local.py): the cost of every call of this provider in the run",
+   "updated": "2026-12-24T12:19:51+00:00",
+   "calls": [
+    {
+     "role": "see",
+     "model": "replay",
+     "usd": 0.0,
+     "s": 0.0,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "render",
+     "model": "gemini-3.1-flash-image",
+     "usd": 0.10484,
+     "s": 17.4,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "check",
+     "model": "gemini-3.8-flash",
+     "usd": 0.01057,
+     "s": 9.8,
+     "http": 200,
+     "fault": null
+    }
+   ],
+   "result": {
+    "picture": true,
+    "verdict": {
+     "pass": false,
+     "fails": [
+      {
+       "code": "marks"
+      },
+      {
+       "code": "size",
+       "n": 1,
+       "ratio": 1.3189529687167485
+      }
+     ],
+     "sizes": {
+      "1": [
+       {
+        "w": 0.9,
+        "h": 1.32
+       }
+      ],
+      "2": [
+       {
+        "w": 1.18,
+        "h": 1.03
+       },
+       {
+        "w": 1.14,
+        "h": 1
+       }
+      ],
+      "3": [
+       {
+        "w": 1.02,
+        "h": 1.05
+       }
+      ]
+     }
+    },
+    "run": {
+     "id": "r_ppcyB94fXUVn9qHOunjgAh",
+     "state": "done",
+     "error": null,
+     "tries": 1,
+     "counted": true,
+     "expires_at": "2026-12-25T12:19:24.100Z"
+    },
+    "stopped": null
+   }
   }
  },
  "events": [
@@ -977,6 +1064,14 @@
   {
    "t": "2026-12-24T12:13:57+00:00",
    "msg": "c1-live-one-gemini-b: no picture, $0.2311"
+  },
+  {
+   "t": "2026-12-24T12:19:23+00:00",
+   "msg": "c1-live-one-gemini-dim-c: sending, up to $0.280"
+  },
+  {
+   "t": "2026-12-24T12:19:51+00:00",
+   "msg": "c1-live-one-gemini-dim-c: a picture, $0.1154"
   }
  ]
 }
