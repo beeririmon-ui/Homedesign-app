@@ -36,7 +36,16 @@ import {
 import type { ObjectKind, Px, RefKind, RoomStyle, RoomType } from './types';
 
 /** what the prompt says of a product, by eye from our own still of the SKU that is sold (scripts/room-design/names.json) */
-export type ProductWords = { name_en: string; material: string; colour: string; hex: string; kelvin?: number; flat?: boolean };
+export type ProductWords = {
+  name_en: string;
+  material: string;
+  colour: string;
+  hex: string;
+  kelvin?: number;
+  flat?: boolean;
+  /** an eye approved its cut-out (assets/room-design/cutouts), and the file holds it: the page can paste it */
+  cutout?: boolean;
+};
 export type PlanInput = {
   image: { w: number; h: number };
   focal35: number | null;

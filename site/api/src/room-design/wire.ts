@@ -25,7 +25,7 @@ const rd = (env: Env): RoomDesignEnv => env as unknown as RoomDesignEnv;
 /** the build's catalog folder when it is there; in `mock`, six made-up products when it is not */
 function catalogOf(env: Env, origin: string, mock: boolean): RoomCatalog {
   const real = env.ASSETS ? assetsCatalog(env.ASSETS, origin) : null;
-  if (!mock) return real ?? { load: async () => ({ candidates: [], words: () => null }), still: async () => null };
+  if (!mock) return real ?? { load: async () => ({ candidates: [], words: () => null, pasteable: [] }), still: async () => null };
   const fallback = mockCatalog();
   let use: Promise<RoomCatalog> | null = null;
   const pick = (): Promise<RoomCatalog> =>

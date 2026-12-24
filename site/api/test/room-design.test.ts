@@ -91,7 +91,7 @@ describe('the switch', () => {
   it('no cap written, or a broken one, spends nothing; the settings have one safe reading each', async () => {
     for (const v of [undefined, '', 'five', '-1', '0', '1000']) expect(dailyCap({ ROOM_DESIGN_DAILY_USD: v })).toBe(0);
     expect(dailyCap({ ROOM_DESIGN_DAILY_USD: '2.5' })).toBe(2_500_000);
-    expect(settingsOf({})).toEqual({ passes: 'one', guide: 'apart', check: 'advise', cap: 4, guest_uses: 0, old_size: false, quiet: false });
+    expect(settingsOf({})).toEqual({ passes: 'clean-composite', guide: 'apart', check: 'advise', cap: 4, guest_uses: 0, old_size: false, quiet: false });
     expect(
       settingsOf({ ROOM_DESIGN_PASSES: 'two', ROOM_DESIGN_GUIDE: 'over', ROOM_DESIGN_CHECK: 'enforce', ROOM_DESIGN_CAP: '6', ROOM_DESIGN_GUEST_USES: '10' }),
     ).toEqual({ passes: 'two', guide: 'over', check: 'enforce', cap: 6, guest_uses: 10, old_size: false, quiet: false });
@@ -200,14 +200,14 @@ describe('the plan is the server’s', () => {
     // one try's worst is held for each of the two jobs
     expect(d.jobs.days.get(DAY)!.held).toBe(2 * worstTry(d.models, d.settings));
     // with the guide drawn over the photo, the page is handed the shapes to draw
-    const over = await made(kit({ settings: { ...settingsOf({}), guide: 'over' } }));
+    const over = await made(kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'one' }), guide: 'over' } }));
     expect([over.plan.guide!.pieces.length, over.plan.guide!.outs.length]).toEqual([7, 1]);
   });
 });
 
 describe('the picture', () => {
   it('is asked for with the photo, a guide drawn by the server and our own stills; a picture that came back is counted, once', async () => {
-    const d = kit({ settings: { ...settingsOf({}), guest_uses: 2 } });
+    const d = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'one' }), guest_uses: 2 } });
     const m = await made(d);
     const out = await runJob(d, m.id, { photo: jpeg() });
     if (!out.ok) throw new Error(JSON.stringify(out));
@@ -254,7 +254,7 @@ describe('the picture', () => {
     expect(await runJob(d, 'r_nobody', { photo: jpeg() })).toEqual({ ok: false, refused: 'gone' });
     expect((d.models.renderer as FakeRenderer).calls).toHaveLength(0);
     // the guide drawn over the photo is the page's: without it, or in another size, nothing is sent
-    const over = kit({ settings: { ...settingsOf({}), guide: 'over' } });
+    const over = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'one' }), guide: 'over' } });
     const o = await made(over);
     expect(await runJob(over, o.id, { photo: jpeg() })).toEqual({ ok: false, refused: 'bad_guide' });
     expect(await runJob(over, o.id, { photo: jpeg(), guide: jpeg(1024, 768) })).toEqual({ ok: false, refused: 'bad_guide' });
@@ -266,7 +266,7 @@ describe('the picture', () => {
   it('two passes: clean with the stripes only, then place on the clean picture with the outlines only, by the model named for each', async () => {
     const cleaner = new Answers([png(2304, 1728)], 'cleaner');
     const renderer = new Answers([png(2304, 1728)]);
-    const d = kit({ settings: { ...settingsOf({}), passes: 'two' }, models: fakeModels({ renderer, cleaner }) });
+    const d = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'one' }), passes: 'two' }, models: fakeModels({ renderer, cleaner }) });
     const m = await made(d);
     expect(m.plan.steps).toEqual(['clean', 'place']);
     const out = await runJob(d, m.id, { photo: jpeg() });
@@ -292,7 +292,7 @@ describe('the picture', () => {
 
   it('the second reader, enforced: a fault gives one more try that is told what was wrong; a second fault is an honest failure that costs the visitor nothing', async () => {
     const mk = (faults: { gone?: boolean; marks?: boolean }[]) => {
-      const d = kit({ settings: { ...settingsOf({}), check: 'enforce', guest_uses: 2 } });
+      const d = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'one' }), check: 'enforce', guest_uses: 2 } });
       d.models = fakeModels({ checker: reader(d, faults) });
       return d;
     };
@@ -327,7 +327,7 @@ describe('the picture', () => {
     const out = await runJob(d, m.id, { photo: jpeg() });
     expect(out.ok && out.job).toMatchObject({ state: 'done', tries: 1, counted: true });
     expect((await d.jobs.get(m.id))!.verdict).toMatchObject({ pass: false, fails: [{ code: 'left', id: 'o3' }] });
-    const down = kit({ settings: { ...settingsOf({}), check: 'enforce' } });
+    const down = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'one' }), check: 'enforce' } });
     down.models = fakeModels({ checker: new FakeChecker(['not json at all']) });
     const out2 = await runJob(down, (await made(down)).id, { photo: jpeg() });
     expect(out2.ok && out2.job.tries).toBe(1);
@@ -570,9 +570,30 @@ describe('the addresses, in mock mode, on the real tables', () => {
     expect(job.plan.outs).toHaveLength(3);
     const token = { 'x-room-token': job.token };
     expect(((await (await call('GET', `jobs/${job.id}`, { headers: token })).json()) as JobView).state).toBe('queued');
-    const run = await call('POST', `jobs/${job.id}/run`, { form: { photo: photo() }, headers: token });
+    // the default recipe: the room is stripped, the page pastes onto what comes back, and the second call seats the products
+    expect([job.plan.steps, job.plan.composed]).toEqual([['clean', 'place'], true]);
+    // without the pasted picture nothing is seated
+    expect((await call('POST', `jobs/${job.id}/run`, { form: { photo: photo() }, headers: token })).status).toBe(422);
+    const strip = await call('POST', `jobs/${job.id}/run`, { form: { photo: photo(), meta: JSON.stringify({ stage: 'clean' }) }, headers: token });
+    expect([strip.status, strip.headers.get('content-type'), strip.headers.get('cache-control')]).toEqual([200, 'image/jpeg', 'no-store']);
+    const stripped = new Uint8Array(await strip.arrayBuffer());
+    expect(stripped).toEqual(photoOf(jpeg())!.bytes);
+    // the stripped room is not the visitor's picture yet: nothing is counted
+    expect(JSON.parse(strip.headers.get('x-room-job')!)).toMatchObject({ state: 'queued', tries: 0, counted: false });
+    expect(((await (await call('GET', 'status')).json()) as StatusView).quota.left).toBe(2);
+    const pasted = job.plan.pieces!.map((p) => ({ n: p.n, box: p.box }));
+    const run = await call('POST', `jobs/${job.id}/run`, {
+      form: {
+        photo: photo(),
+        guide: new Blob([jpeg(2048, 1536, 5) as Uint8Array<ArrayBuffer>]),
+        clean: new Blob([stripped]),
+        meta: JSON.stringify({ pasted }),
+      },
+      headers: token,
+    });
     expect([run.status, run.headers.get('content-type'), run.headers.get('cache-control')]).toEqual([200, 'image/jpeg', 'no-store']);
-    expect(new Uint8Array(await run.arrayBuffer())).toEqual(photoOf(jpeg())!.bytes);
+    // the mock gives back the picture it was sent to edit: the pasted one
+    expect(new Uint8Array(await run.arrayBuffer())).toEqual(photoOf(jpeg(2048, 1536, 5))!.bytes);
     expect(JSON.parse(run.headers.get('x-room-job')!)).toMatchObject({ state: 'done', tries: 1, counted: true });
     expect(((await (await call('GET', 'status')).json()) as StatusView).quota.left).toBe(1);
     expect(await db.prepare('SELECT COALESCE(SUM(spent_micros), 0) AS n FROM room_design_spend').first('n')).toBe(0);
@@ -788,6 +809,15 @@ describe('`clean-composite`: the room is stripped by one call, the page pastes, 
     await runJob(d, other.id, { photo: jpeg(), guide: jpeg(2048, 1536, 5), pasted: put });
     expect(reader.calls[1]!.images[0]!.bytes).toEqual(photoOf(jpeg())!.bytes);
     expect(reader.calls[1]!.prompt.length).toBeGreaterThan(reader.calls[0]!.prompt.length);
+  });
+  it('a catalogue written with cut-outs offers, where the page pastes, only the products that have one', async () => {
+    const { loadedOf } = await import('../src/room-design/catalog');
+    const file = (await import('../src/room-design/mock')).MOCK_FILE;
+    const first = file.products[0]!;
+    const marked = { ...file, cutouts: true, products: file.products.map((p, i) => (i ? p : { ...p, words: { ...p.words, cutout: true } })) };
+    expect(loadedOf(file).pasteable.length).toBe(file.products.length);
+    expect(loadedOf(marked).pasteable.map((c) => c.product.id)).toEqual([first.product.id]);
+    expect(loadedOf(marked).candidates.length).toBe(file.products.length);
   });
   it('the room is stripped twice at the most for a job, and only in this mode', async () => {
     const d = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'clean-composite' }), guest_uses: 2 } });

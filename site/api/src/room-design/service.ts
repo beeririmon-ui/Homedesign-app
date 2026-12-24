@@ -179,7 +179,9 @@ export async function diagnose(
           : null;
   if (problem) return { ...base, stop: problem };
   if (!ICON_ROOMS.includes(room)) return { ...base, stop: 'room' };
-  const { candidates } = await d.catalog.load();
+  const loaded = await d.catalog.load();
+  // where the page pastes the products, only one with a cut-out can be offered
+  const candidates = pasting(d.settings) ? loaded.pasteable : loaded.candidates;
   const menus: Partial<Record<RoomStyle, Menu>> = {};
   for (const s of ROOM_STYLES) {
     const m = iconMenu(diagnosis, room, s, candidates, d.settings.cap);
@@ -253,7 +255,9 @@ export async function createJob(d: Deps, q: { request: JobRequest; who: Who }): 
 
   const room: RoomType = r.diagnosis.room ?? 'living';
   if (stopOf(r.diagnosis) || !ICON_ROOMS.includes(room)) return { refused: 'nothing' };
-  const { candidates, words } = await d.catalog.load();
+  const loaded = await d.catalog.load();
+  const { words } = loaded;
+  const candidates = pasting(d.settings) ? loaded.pasteable : loaded.candidates;
   const menu = iconMenu(r.diagnosis, room, r.style, candidates, d.settings.cap);
   const ticks = r.ticks.filter((t) => menu.tiles.some((x) => x.id === t)).slice(0, menu.cap);
   const scale = guessScale(
@@ -465,7 +469,14 @@ export async function runJob(
     if (!reshaped && m.checker && s.check !== 'off') {
       await d.jobs.update(id, { state: 'checking' });
       const numbered = buildPrompt('place', plan.picture, plan.items, []).stills;
-      const all = plan.items.map((i) => numbered.find((x) => x.n === i.n) ?? i);
+      // a pasted product is held against where it was pasted, not against the plan's outline: a floor product's cut-out
+      // stands with its front foot below the outline's lower edge, which the reader read as a fault of depth (k6)
+      const all = plan.items
+        .map((i) => numbered.find((x) => x.n === i.n) ?? i)
+        .map((i) => {
+          const put = composite ? (q.pasted ?? []).filter((x) => x.n === i.n).map((x) => ({ box: x.box })) : [];
+          return put.length === i.shapes.length ? { ...i, shapes: put } : i;
+        });
       const checker = m.checker;
       const { r, cost } = await paid(d, { job_id: id, role: 'check', provider: checker.id }, checker.max_cost_usd_micros, () =>
         checker.check({ prompt: checkPrompt(all, gone), schema: checkSchema(), images: [before, base, ...stills] }),

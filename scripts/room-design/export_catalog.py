@@ -34,7 +34,7 @@ def candidates():
     return json.loads(r.stdout.strip().splitlines()[-1])['products']
 
 
-def build(out, only=None):
+def build(out, only=None, cutouts=False):
     """returns (the products written, {product id: why it was left out})"""
     words, done, left = PL.names(), [], {}
     stills = os.path.join(out, 'room-design', 'stills')
@@ -67,20 +67,33 @@ def build(out, only=None):
         with open(os.path.join(stills, pid + '.jpg'), 'wb') as f:
             f.write(b)
         c['words'] = dict(name_en=w['name'], material=w['material'], colour=colour, hex=hx, **({'kelvin': w['kelvin']} if w.get('kelvin') else {}), **({'flat': True} if w.get('flat') else {}))
+        if cutouts:
+            # the product's mask over this very still, only when an eye called it ok (cutouts.py): what the page pastes
+            import cutouts as CU
+            row = CU.index()['products'].get(pid) or {}
+            src = os.path.join(CU.DIR, pid + '.png')
+            if row.get('eye') == 'ok' and os.path.exists(src) and row.get('still_sha') == PL.sha(cv2.imdecode(__import__('numpy').frombuffer(b, __import__('numpy').uint8), cv2.IMREAD_COLOR).tobytes()):
+                os.makedirs(os.path.join(out, 'room-design', 'cutouts'), exist_ok=True)
+                with open(src, 'rb') as f, open(os.path.join(out, 'room-design', 'cutouts', pid + '.png'), 'wb') as g:
+                    g.write(f.read())
+                c['words']['cutout'] = True
         done.append(c)
     with open(os.path.join(out, 'room-design', 'catalog.json'), 'w', encoding='utf-8') as f:
-        json.dump(dict(version=1, products=done), f, ensure_ascii=False)
+        json.dump(dict(version=1, **({'cutouts': True} if cutouts else {}), products=done), f, ensure_ascii=False)
     return done, left
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--out', required=True)
+    ap.add_argument('--cutouts', action='store_true', help='also write the approved cut-outs (cutouts.py), and say so in the file: where the page pastes, only a product with one is offered')
     a = ap.parse_args(argv)
     out = os.path.abspath(a.out)
     if os.path.commonpath([out, PL.REPO]) == PL.REPO and not out.startswith(os.path.join(PL.REPO, 'site', 'web', 'public')):
         raise SystemExit('--out is inside the repo: only site/web/public (a deploy) or a folder outside the repo')
-    done, left = build(out)
+    done, left = build(out, cutouts=a.cutouts)
+    if a.cutouts:
+        print(f"  with an approved cut-out: {sum(1 for c in done if c['words'].get('cutout'))} of {len(done)}")
     kinds = {}
     for c in done:
         kinds[c['product']['slot']] = kinds.get(c['product']['slot'], 0) + 1

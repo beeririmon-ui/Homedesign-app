@@ -379,7 +379,10 @@ export const COMPOSITE = {
   finish:
     'FINISH THE PICTURE. Each pasted product was cut out of a studio photo, so it still looks stuck on. Make it sit in the room: where it touches the floor, the wall or the furniture there is a thin dark line of contact, and from it a soft shadow that fades out within a third of its height{lamp}; no cut-out edge, light rim or pale outline is left around it. Where the cutting left its edge ragged, bitten or with a scrap of the pale studio backdrop (also between its legs or inside its handles), the edge is made clean and straight as in its studio photo, and the room behind is seen there. A thing of the room that stays and stood in front of that place (the arm of a sofa, a throw, a table) is in front of the product again.{cushion}',
   finish_lamp: ' (for a lamp only the thin soft one named in its line)',
-  finish_cushion: ' A cushion leans on the backrest, its lower edge pressed a little into the seat.',
+  // DRAFT for the designer (2026-12-24): what the seat call may do to a soft thing that was pasted flat from its still
+  finish_cushion:
+    ' A cushion leans on the backrest as it was pasted: only where it touches the seat and the backrest is it pressed in a little, with a soft shadow there. Its shape, its size and its pattern stay as pasted.',
+  finish_throw: ' A throw lies folded as it was pasted: it is not opened, spread or draped, and it sinks a little into what it lies on.',
   // ד4: the still's shade is not lit evenly, and "evenly" asks for the shade to be drawn again
   lamp: [
     ['the shade glows evenly, warm, {kelvin} K.', 'the shade glows warm, {kelvin} K, as it already does in image 1.'],
@@ -497,7 +500,10 @@ export function compositePrompt(
   const refs = stills.length ? `\n${COMPOSITE.stills.replace('{images}', stills.length === 1 ? 'Image 2 is' : `Images 2 to ${k} are`)}` : '';
   const finish = COMPOSITE.finish
     .replace('{lamp}', numbered.some((i) => i.lamp) ? COMPOSITE.finish_lamp : '')
-    .replace('{cushion}', numbered.some((i) => i.kind === 'cushions') ? COMPOSITE.finish_cushion : '');
+    .replace(
+      '{cushion}',
+      (numbered.some((i) => i.kind === 'cushions') ? COMPOSITE.finish_cushion : '') + (numbered.some((i) => i.kind === 'throw') ? COMPOSITE.finish_throw : ''),
+    );
   let s = `${head}${refs}\n\n${COMPOSITE.items}\n${rows.join('\n')}\n\n${finish}\n\n${leave}${tail}`;
   if (o.again?.length) s += `\n${o.again.map((x) => `${x.replace(/\.+$/, '')}.`).join(' ')}`;
   s = s

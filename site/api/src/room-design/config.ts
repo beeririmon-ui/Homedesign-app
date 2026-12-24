@@ -90,21 +90,14 @@ export type Settings = {
   /** `dim` only: the page draws corner marks and no numbers, and the words say so */
   quiet: boolean;
 };
+const PASSES: readonly Settings['passes'][] = ['one', 'two', 'items', 'composite', 'clean-composite'];
 const int = (v: string | undefined, lo: number, hi: number, otherwise: number): number => {
   const n = Number(v);
   return Number.isInteger(n) && n >= lo && n <= hi ? n : otherwise;
 };
 export const settingsOf = (env: RoomDesignEnv): Settings => ({
-  passes:
-    env.ROOM_DESIGN_PASSES === 'two'
-      ? 'two'
-      : env.ROOM_DESIGN_PASSES === 'items'
-        ? 'items'
-        : env.ROOM_DESIGN_PASSES === 'composite'
-          ? 'composite'
-          : env.ROOM_DESIGN_PASSES === 'clean-composite'
-            ? 'clean-composite'
-            : 'one',
+  // strip, paste, seat is the recipe that passed on a real room (k6, 2026-12-24): the default. The others stay as options
+  passes: PASSES.includes(env.ROOM_DESIGN_PASSES as Settings['passes']) ? (env.ROOM_DESIGN_PASSES as Settings['passes']) : 'clean-composite',
   // `over` and `dim` are the page's drawing (over the photo, or over a grey, dimmed copy of it); `apart` is the server's sheet
   guide: env.ROOM_DESIGN_GUIDE === 'over' ? 'over' : env.ROOM_DESIGN_GUIDE === 'dim' ? 'dim' : 'apart',
   check: env.ROOM_DESIGN_CHECK === 'enforce' ? 'enforce' : env.ROOM_DESIGN_CHECK === 'off' ? 'off' : 'advise',

@@ -210,7 +210,7 @@
 | --- | --- | --- |
 | `ROOM_DESIGN_RENDERER` | `gemini` או `seedream` | אין: בלי שם מדויק התשובה "לא פעיל" |
 | `ROOM_DESIGN_DAILY_USD` | תקרת ההוצאה היומית לכל האתר, בדולרים (עד 100) | אין: בלי תקרה כתובה לא יוצאת אף קריאה |
-| `ROOM_DESIGN_PASSES` | `one` (יוצא ונכנס בקריאה אחת), `two` (ניקוי ואז הצבה), `items` (קריאה לכל מוצר על חיתוך; הדף חותך ומדביק חזרה) `composite` (הדף מדביק את המוצרים בצילום, בלי מדריך, וקריאה אחת גומרת; נמדד פעם אחת, k3: המנורה גדלה פי 1.3) או `clean-composite` (קריאה ראשונה מפשיטה את החדר, הדף מדביק על החדר המופשט, קריאה שנייה מושיבה; לא נמדד). הדף עוד לא יודע לעשות את שלושת האחרונים | `one` |
+| `ROOM_DESIGN_PASSES` | `one` (יוצא ונכנס בקריאה אחת), `two` (ניקוי ואז הצבה), `items` (קריאה לכל מוצר על חיתוך; הדף חותך ומדביק חזרה) `composite` (הדף מדביק את המוצרים בצילום, בלי מדריך, וקריאה אחת גומרת; נמדד פעם אחת, k3: המנורה גדלה פי 1.3) או `clean-composite` (קריאה ראשונה מפשיטה את החדר, הדף מדביק על החדר המופשט, קריאה שנייה מושיבה). הדף עוד לא יודע לעשות את שלושת האחרונים | `clean-composite` (מ-2026-12-24; עבר על חדר אמיתי, k6) |
 | `ROOM_DESIGN_MARKS` | `quiet`: סימוני מדריך שקטים (ה3–ה6 של המעצב), רק עם `ROOM_DESIGN_GUIDE=dim` | ריק (סימונים מלאים) |
 | `ROOM_DESIGN_CLEANER` | המודל שמנקה, בשני מעברים בלבד | כמו המציב |
 | `ROOM_DESIGN_GUIDE` | `apart` (השרת מצייר את המדריך כתמונה נפרדת), `over` (הדף מצייר על התמונה) או `dim` (הדף מצייר על עותק אפור ומעומעם של התמונה, בנוסח של `apart`) | `apart` |
@@ -222,7 +222,7 @@
 
 **להדליק ב-preview, לפי הסדר:**
 1. מיגרציה: `wrangler d1 migrations apply DB --env preview --remote` (מוסיפה את `0012_room_design_jobs`; אין שינוי בטבלאות החנות).
-2. קטלוג ההדמיה: `python3 scripts/room-design/export_catalog.py --out site/web/public` כותב את `room-design/catalog.json` ואת צילומי הסטודיו שלנו (1024 פיקסלים, בלי מטא-דאטה), ואז בונים את האתר. בלי התיקייה, `live` לא מוצא מוצרים ועונה "לא מצאנו מקום". מוצר נכנס רק עם שם באנגלית ב-`scripts/room-design/names.json` ועם צילום סטודיו חי במרשם.
+2. קטלוג ההדמיה: `python3 scripts/room-design/export_catalog.py --out site/web/public` כותב את `room-design/catalog.json` ואת צילומי הסטודיו שלנו (1024 פיקסלים, בלי מטא-דאטה), ואז בונים את האתר. בלי התיקייה, `live` לא מוצא מוצרים ועונה "לא מצאנו מקום". מוצר נכנס רק עם שם באנגלית ב-`scripts/room-design/names.json` ועם צילום סטודיו חי במרשם. במתכון שבו הדף מדביק (ברירת המחדל, `clean-composite`) מוסיפים `--cutouts`: נכתבות גם המסכות ש-`assets/room-design/cutouts/index.json` אומר עליהן `eye: ok`, ורק המוצרים האלה מוצעים. בלי `--cutouts` הקטלוג נכתב כמו קודם, והשרת מציע הכול.
 3. הסודות, ואז ב-`wrangler.jsonc` תחת `env.preview.vars`: ‏`ROOM_DESIGN: "live"`, ‏`ROOM_DESIGN_RENDERER`, ‏`ROOM_DESIGN_DAILY_USD: "2"`, ו-`ROOM_DESIGN_GUEST_USES: "10"` (ב-preview ההתחברות סגורה, כי אין עדיין ספק מייל).
 4. `npm run deploy -w @hd/api -- --env preview`, ובדיקה: `GET /api/room-design/status` עונה `mode: "live"`.
 5. לכבות: מוחקים את `ROOM_DESIGN` (או `off`) ומעלים שוב. אין מה לנקות: השרת לא שומר תמונות.

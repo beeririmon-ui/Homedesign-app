@@ -120,6 +120,43 @@ class Harness(unittest.TestCase):
         self.assertLess(abs(tall['foot_px']), 3)
         wide = LL.size_kept(with_thing(80, 160), with_thing(92, 160), base, box)
         self.assertAlmostEqual(wide['w'], 1.15, delta=0.03)
+        # its colours: the room's light may darken it, but a part that comes back in another hue was drawn again
+        dark = (with_thing(80, 160).astype(np.float32) * 0.85).astype(np.uint8)
+        kept = LL.tone_kept(with_thing(80, 160), dark, base, box)
+        self.assertTrue(all(t['dab'] <= LL.TONE['dab'] and abs(t['dL']) <= LL.TONE['dL'] for t in kept), kept)
+        other = with_thing(80, 160)
+        cv2.rectangle(other, (180, 247), (220, 300), (40, 120, 70), -1)
+        self.assertTrue(any(t['dab'] > LL.TONE['dab'] for t in LL.tone_kept(with_thing(80, 160), other, base, box)))
+
+    def test_a_white_woven_thing_is_cut_whole_and_a_hued_thing_loses_its_shadow(self):
+        # the studio's paper (FB29): L* 92 a* 1 b* 7; its contact shadow is the paper made darker and warmer, to the right and down
+        import cv2
+        import numpy as np
+        import cutouts as CU
+        rng = np.random.default_rng(7)
+        paper = np.full((512, 512, 3), (219, 231, 241), np.float32)
+        yy, xx = np.mgrid[0:512, 0:512]
+
+        def still(thing, colour, weave):
+            im = paper.copy()
+            shadow = cv2.GaussianBlur(((xx > 250) & (xx < 420) & (yy > 330) & (yy < 372)).astype(np.float32), (0, 0), 8)[..., None]
+            im = im * (1 - 0.3 * shadow) - shadow * np.float32([14, 4, 0])
+            tex = (((xx // 6 + yy // 6) % 2) * 2 - 1) * weave
+            im[thing] = np.float32(colour) + tex[thing][:, None]
+            return (cv2.GaussianBlur(im, (0, 0), 0.7) + rng.normal(0, 0.4, im.shape)).clip(0, 255).astype(np.uint8)
+        square = (xx > 150) & (xx < 350) & (yy > 150) & (yy < 350)
+        white = CU.whole(still(square, (236, 240, 244), 5.0))
+        self.assertIsNotNone(white)
+        # whole: the lit weave has the paper's colour and is in it all the same (a scrap of the shadow may still come along)
+        self.assertGreater((white & square).sum() / square.sum(), 0.97)
+        self.assertLess((white & ~square).sum() / square.sum(), 0.2)
+        # a thing of rope: with its shadow in the mask, the shadow leaves and the thing stays whole
+        im = still(square, (130, 175, 205), 6.0)
+        with_shadow = square | ((xx > 250) & (xx < 410) & (yy >= 350) & (yy < 366))
+        m, took = CU.no_shadow(im, with_shadow)
+        self.assertTrue(took)
+        self.assertGreater((m & square).sum() / square.sum(), 0.97)
+        self.assertLess((m & ~square).sum() / (with_shadow & ~square).sum(), 0.2)
 
     def test_only_our_own_rooms(self):
         for room in ('r1', 't1', 'x'):

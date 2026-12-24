@@ -38,7 +38,8 @@ export const kit = (o: Partial<Deps> = {}): Kit => {
     jobs: new MemoryJobStore(),
     models: fakeModels(),
     catalog: mockCatalog(),
-    settings: settingsOf({}),
+    // the tests of one pass say so: the server's own default is strip, paste, seat (`clean-composite`)
+    settings: settingsOf({ ROOM_DESIGN_PASSES: 'one' }),
     cap_micros: 5_000_000,
     secret: SECRET,
     now: () => at.now,

@@ -151,9 +151,8 @@ function allowed(c: RoomCatalog): RoomCatalog {
     still: (id) => c.still(id),
     load: async () => {
       const l = await c.load();
-      return {
-        ...l,
-        candidates: l.candidates.map((x) =>
+      const widen = (list: typeof l.candidates): typeof l.candidates =>
+        list.map((x) =>
           let_in.has(x.product.id) && !x.styles.includes(input.style!)
             ? {
                 ...x,
@@ -161,7 +160,12 @@ function allowed(c: RoomCatalog): RoomCatalog {
                 scores: { ...x.scores, [input.style!]: 7 },
               }
             : x,
-        ),
+        );
+      // both lists: where the page pastes, the server offers from `pasteable`
+      return {
+        ...l,
+        candidates: widen(l.candidates),
+        pasteable: widen(l.pasteable),
       };
     },
   };

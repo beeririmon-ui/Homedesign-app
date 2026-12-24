@@ -138,8 +138,9 @@ def compose(photo, rec, out):
     print('  the composed picture (the crops put back into the photo):', path)
 
 
-def cut_alpha(still):
-    """The product of one of OUR OWN studio stills, cut out for pasting: (its pixels, its alpha 0..1), cropped to it. $0, no model.
+def cut_mask(still):
+    """The product of one of OUR OWN studio stills, for a thing that has a colour of its own: (its mask over the still, whether it
+    is pale). $0, no model. cutouts.py chooses between this and the cut by the fitted paper, and keeps the masks.
     It starts from the pilot's still_mask (GrabCut against the cream backdrop at 512 px, every hole filled), which the design check of
     2026-12-24 found bitten and ragged on a white shade and with the backdrop left between legs and inside handles. So, at the
     still's own size:
@@ -257,12 +258,10 @@ def cut_alpha(still):
     if n > 2:
         top = st[1:, cv2.CC_STAT_AREA].max()
         m1 = np.isin(lbl, [c for c in range(1, n) if st[c, cv2.CC_STAT_AREA] > 0.04 * top])
-    ys, xs = np.nonzero(m1)
-    box = (ys.min(), ys.max() + 1, xs.min(), xs.max() + 1)
-    return still[box[0]:box[1], box[2]:box[3]], m1[box[0]:box[1], box[2]:box[3]].astype(np.float32), pale
+    return m1, pale
 
 
-def paste_products(photo, plan, cat, out, nudge=None, fit='plan'):
+def paste_products(photo, plan, cat, out, nudge=None, fit='plan', lean=0.0):
     """`composite`: each product cut out of OUR OWN studio still (never a supplier's photo: the catalogue folder holds only stills the
     registry calls live or ready) by cut_alpha, brought to its outline's size and pasted into the photo at its place: its height is
     the outline's (a cushion: its width), its own proportions kept. A thing on the floor stands by the plan's base: the outline is
@@ -290,12 +289,15 @@ def paste_products(photo, plan, cat, out, nudge=None, fit='plan'):
         if not line['n']:
             continue
         still = cv2.imread(os.path.join(cat, 'room-design', 'stills', line['product_id'] + '.jpg'))
-        cut, a, pale = cut_alpha(still)
+        import cutouts as CU
+        m, how = CU.mask_of(line['product_id'], still)
+        ys, xs = np.nonzero(m)
+        cut, a, pale = still[ys.min():ys.max() + 1, xs.min():xs.max() + 1], m[ys.min():ys.max() + 1, xs.min():xs.max() + 1].astype(np.float32), how.get('eye') != 'ok'
         # a white thing on the cream backdrop is where the cut fails (a cushion came out as half of itself, 2026-12-24): a pale
         # thing, or a soft or round one that fills less than 0.7 of its own box, is said so, loudly, and the eye decides
         fill = float(a.mean())
-        if pale or (line['icon'] not in ('lamp', 'candles') and fill < 0.7):
-            print(f"  ALPHA DOUBTFUL: {line['product_id']} is {'pale on the cream backdrop' if pale else f'only {fill:.2f} of its box'} in its still: look at it in the composed picture")
+        if pale:
+            print(f"  CUT-OUT NOT APPROVED: {line['product_id']} ({how.get('eye') or 'not looked at'}: {how.get('why') or how.get('from')}): look at it in the composed picture")
         geo = sorted(feet.get(line['n'], []), key=lambda p: p['box'][0])
         for at, (x, y, w, h) in enumerate(sorted(line['pieces'], key=lambda b: b[0])):
             k = (w / cut.shape[1]) if line['icon'] in by_width else (h / cut.shape[0])
@@ -310,9 +312,14 @@ def paste_products(photo, plan, cat, out, nudge=None, fit='plan'):
                 # comes forward off the skirting, and any other keeps its front on the outline's lower edge
                 fy = sorted(f['y'] for f in foot)
                 depth = (fy[2] + fy[3]) / 2 - (fy[0] + fy[1]) / 2
+                # (its feet are what stands in the lowest eighth of it: a lamp's shade is wider than its base and is no foot)
                 solid = alpha > 0.5
-                band = max(2, round(0.12 * pw))
-                lows = [np.nonzero(solid[:, c].any(1))[0].max() for c in (slice(0, band), slice(pw - band, pw)) if solid[:, c].any()]
+                solid[:int(0.88 * ph)] = False
+                cols = np.nonzero(solid.any(0))[0]
+                lows = []
+                if len(cols):
+                    band = max(2, round(0.12 * (cols[-1] - cols[0] + 1)))
+                    lows = [np.nonzero(solid[:, c].any(1))[0].max() for c in (slice(cols[0], cols[0] + band), slice(cols[-1] - band + 1, cols[-1] + 1)) if solid[:, c].any()]
                 back = (ph - 1 - min(lows)) if lows else 0
                 # (the first reader's wall line is good to about 1% of the picture: that much is kept clear of it)
                 base = max(y + h, (fy[0] + fy[1]) / 2 + back + 0.008 * im.shape[0])
@@ -321,8 +328,18 @@ def paste_products(photo, plan, cat, out, nudge=None, fit='plan'):
             y0 = round(y + h / 2 - ph / 2 + dy) if line['icon'] == 'art' else round(base - ph + dy)
             x0, y0 = max(0, min(im.shape[1] - pw, x0)), max(0, min(im.shape[0] - ph, y0))
             piece = cv2.resize(cut, (pw, ph), interpolation=cv2.INTER_AREA).astype(np.float32)
+            turn = 0.0
+            if lean and line['icon'] == 'cushions' and len(line['pieces']) > 1:
+                # a pair of cushions leans a little apart, each towards its own end of the sofa (the still shows it upright)
+                turn = -lean if at == 0 else lean if at == len(line['pieces']) - 1 else 0.0
             # the mask is drawn in by a little over one px, so no rim of the backdrop comes with the thing
-            alpha = cv2.GaussianBlur(cv2.erode((alpha > 0.5).astype(np.float32), np.ones((3, 3), np.uint8)), (0, 0), 0.7)[..., None]
+            alpha = cv2.GaussianBlur(cv2.erode((alpha > 0.5).astype(np.float32), np.ones((3, 3), np.uint8)), (0, 0), 0.7)
+            if turn:
+                # about the middle of its lower edge, which stays on the seat line
+                R = cv2.getRotationMatrix2D((pw / 2, ph - 1), turn, 1.0)
+                piece = cv2.warpAffine(piece, R, (pw, ph), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+                alpha = cv2.warpAffine(alpha, R, (pw, ph), flags=cv2.INTER_LINEAR, borderValue=0)
+            alpha = alpha[..., None]
             gain = 1.0
             if line['icon'] != 'lamp':
                 # no brighter than the brightest thing near it in the photograph
@@ -431,6 +448,35 @@ def size_kept(sent, came, base, box):
     return out
 
 
+def tone_kept(sent, came, base, box):
+    """Did the product keep its own colours? Its pixels (where the pasted picture differs from the room without it) are parted in
+    two by their colour in the pasted picture (a lamp: its shade and its legs), and for each part the mean change in Lab is said:
+    dL, how much lighter or darker the room's light made it, which the wording allows; dab, how far its hue and chroma went,
+    which is a colour drawn again when it is large. Measured on two pictures only (k4, k6, 2026-12-24): the lamp's shade and legs
+    went by dab 2 to 6 and dL 0 to -10, the basket in its dark corner by dab 3 to 6 and dL -11 to -17, and the room itself, far
+    from the products, by dab 1.6. So the gate is wide: dab over 9, or dL over 22, or two parts whose dL differ by more than 15"""
+    import cv2
+    import numpy as np
+    x, y, w, h = box
+    s, c, b = (i[y:y + h, x:x + w] for i in (sent, came, base))
+    m = cv2.erode((np.abs(s.astype(int) - b.astype(int)).sum(2) > 14).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    if m.sum() < 200:
+        return []
+    ls, lc = (cv2.cvtColor(cv2.GaussianBlur(i, (0, 0), 1.5).astype(np.float32) / 255, cv2.COLOR_BGR2Lab) for i in (s, c))
+    P, Q = ls[m], lc[m]
+    cv2.setRNGSeed(3)
+    _, lab, _ = cv2.kmeans(P.astype(np.float32), 2, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+    parts = []
+    for j in range(2):
+        sel = lab.ravel() == j
+        if sel.mean() < 0.08:
+            continue
+        d = (Q[sel] - P[sel]).mean(0)
+        parts.append(dict(share=round(float(sel.mean()), 2), was=[round(float(v), 1) for v in P[sel].mean(0)], dL=round(float(d[0]), 1), dab=round(float(np.hypot(d[1], d[2])), 1)))
+    return parts
+
+
+TONE = dict(dab=9.0, dL=22.0, apart=15.0)  # tone_kept: wide, from two pictures; to be narrowed when there are more
 GREW = 0.03  # the designer's gate (design check of 2026-12-24): a pasted product may not move or change its size by more than 3%
 GREW_PX = 2  # and what the measure itself may be off by: a px on each side
 ALIKE = 0.5  # below this the product's lines are not the ones that were pasted: it was drawn again
@@ -469,7 +515,12 @@ def moved(out, result=None, base=None, composed=None, regions=()):
             row.update(size_kept(a, b, c, p['box']))
             row['pass'] = (min(row['w_alike'], row['h_alike']) >= ALIKE
                            and all(abs(v) <= GREW * of + GREW_PX for v, of in (((row['w'] - 1) * w, w), ((row['h'] - 1) * h, h), (row['side_px'], w), (row['foot_px'], h))))
-            ok = ok and row['pass']
+            row['tone'] = tone_kept(a, b, c, p['box'])
+            row['tone_pass'] = (all(t['dab'] <= TONE['dab'] and abs(t['dL']) <= TONE['dL'] for t in row['tone'])
+                                and (len(row['tone']) < 2 or abs(row['tone'][0]['dL'] - row['tone'][1]['dL']) <= TONE['apart']))
+            ok = ok and row['pass'] and row['tone_pass']
+            print(f"  pasted {p['n']} {p['kind']}: its colours, part by part (dL, dab): " + ', '.join(f"{t['dL']:+.1f}/{t['dab']:.1f}" for t in row['tone'])
+                  + f": {'pass' if row['tone_pass'] else 'FAIL (a colour drawn again, or lit past what a room does)'}")
             print(f"  pasted {p['n']} {p['kind']}: w x{row['w']:.2f}, h x{row['h']:.2f}, its foot {row['foot_px']:+.1f} px, its middle {row['side_px']:+.1f} px, alike {row['w_alike']:.2f}/{row['h_alike']:.2f}"
                   f": {'pass' if row['pass'] else 'FAIL (over 3% and 2 px, or drawn again)'}")
         else:
@@ -512,8 +563,9 @@ def main(argv=None):
     ap.add_argument('room')
     ap.add_argument('--renderer', choices=['gemini', 'seedream'], required=True)
     ap.add_argument('--cleaner', choices=['gemini', 'seedream'])
-    ap.add_argument('--nudge', default='', help="composite: move a pasted piece by hand, px: 'n:dx,dy;n:dx,dy' (the plan's numbers). For the pilot only: the page has no hand")
+    ap.add_argument('--nudge', default='', help="composite: move a pasted product by hand, px: 'lamp:dx,dy;basket:dx,dy' (the icon's name, or the plan's number). For the pilot only: the page has no hand")
     ap.add_argument('--clean-from-run', default='', help="clean-composite: an earlier run of this tool whose first call was paid for (c1-live-clean-composite-gemini-k5): its stripped room is used again, the first call is not made, and only the seat is paid for")
+    ap.add_argument('--lean', type=float, default=0.0, help='composite: a pair of cushions is pasted leaning apart by this many degrees (0: upright, as its still shows it)')
     ap.add_argument('--fit', choices=['plan', 'height'], default='plan', help="composite: 'plan' brings a basket, a bowl and a vase to the outline's width (a basket's handles are not in its card's height); 'height' is the paste of k3 and k4")
     ap.add_argument('--clean-from', default='', help="clean-composite: a pilot job whose final picture is the stripped room, already paid for (c1-clean-seedream): the first call is not made, and the seat step is tested alone")
     ap.add_argument('--passes', choices=['one', 'two', 'items', 'composite', 'clean-composite'], default='one', help='items: one call a product, on a crop of the photo cut here, put back here. composite: the products are cut out of our own stills and pasted in here, and one call finishes the picture (no guide)')
@@ -568,7 +620,11 @@ def main(argv=None):
         nudge = {}
         for part in (a.nudge.split(';') if a.nudge else []):
             n, _, v = part.partition(':')
-            nudge[int(n)] = tuple(int(c) for c in v.split(','))
+            # by the icon's name ('lamp:25,0') or by the plan's number: a number is another product when the ticks change
+            line = next((x for x in dry['plan']['lines'] if x['n'] and (x['icon'] == n or str(x['n']) == n)), None)
+            if not line:
+                raise SystemExit(f'--nudge {part}: no such product in the plan; nothing was sent')
+            nudge[line['n']] = tuple(int(c) for c in v.split(','))
         # `clean-composite`: the products are pasted onto the stripped room. From a pilot job that was paid for already (the seat
         # step alone), else from the first call; in the dry walk that call is the mock's, which gives the photo back as it is
         strip = a.passes == 'clean-composite' and dry['plan']['steps'][0] == 'clean'
@@ -606,7 +662,7 @@ def main(argv=None):
             print("  the stripped room: in the dry walk the mock gives the photo back, so the old things are still in the pasted picture; the paid run pastes onto the real one")
         else:
             cleaned = None
-        job['guide_file'] = paste_products(cleaned or photo, dry['plan'], cat, job['out_dir'], nudge, a.fit)
+        job['guide_file'] = paste_products(cleaned or photo, dry['plan'], cat, job['out_dir'], nudge, a.fit, a.lean)
         if strip:
             job['clean_file'] = cleaned
         job['pasted_file'] = os.path.join(job['out_dir'], 'pasted.json')
@@ -669,7 +725,7 @@ def main(argv=None):
                 cleaned = (first.get('run') or {}).get('cleaned')
                 if cleaned:
                     base = job['clean_file'] = stripped(cleaned)
-                    job['guide_file'] = paste_products(base, dry['plan'], cat, job['out_dir'], nudge, a.fit)
+                    job['guide_file'] = paste_products(base, dry['plan'], cat, job['out_dir'], nudge, a.fit, a.lean)
             if first is not None and not (first.get('run') or {}).get('cleaned'):
                 rec = first  # the room was not stripped: nothing is pasted and no second call is made
             else:
