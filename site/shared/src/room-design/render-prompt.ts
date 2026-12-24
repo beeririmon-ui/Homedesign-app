@@ -12,7 +12,13 @@ import type { PxBox } from './providers';
 import type { Mount, Px, RoomStyle, RoomType, SizeCm } from './types';
 
 export type RenderMode = 'one' | 'clean' | 'place';
-export type GuideMode = 'over' | 'apart';
+/**
+ * `over`: drawn over the photo itself (the page's work; the wording the pilot measured). `apart`: a dark sheet of its own,
+ * drawn by the server. `dim`: the same shapes over a grey, dimmed copy of the photo (the page's work), with the wording of
+ * `apart` and one sentence that says truthfully what image 2 is (round three, 2026-12-24: the dark sheet left no marks but
+ * the sizes came out a quarter too big; the dimmed photo with the `over` wording held the sizes and the marks were copied).
+ */
+export type GuideMode = 'over' | 'apart' | 'dim';
 export type PromptItem = {
   n: number;
   kind: string;
@@ -33,6 +39,8 @@ export type PromptItem = {
   lamp?: boolean;
   /** its studio still shows the empty flat cover */
   flat?: boolean;
+  /** the thing it takes the place of, one for one, and how big the product is beside it (its outline's px over the old box's) */
+  old?: { name: string; w: number; h: number };
   /** the number of its studio still among the images sent; absent: a print, which has none */
   img?: number;
 };
@@ -63,6 +71,17 @@ export const GUIDE_APART = {
   clean: [
     'Image 2 is a guide drawn over the same photograph.',
     'Image 2 is not a photograph and never the picture to edit. It is a map of image 1: a plain dark sheet of the same shape, on which every point lies at the same place as in image 1.',
+  ],
+} as const;
+/** `dim`: what image 2 is, said truthfully; everything else is the wording of `apart` (DRAFT until the designer passes it) */
+export const GUIDE_DIM = {
+  place: [
+    GUIDE_APART.place[0],
+    'Image 2 is not the picture to edit. It is a map of image 1: a grey, dimmed copy of the same photograph, on which every point lies at the same place as in image 1. Each magenta outline on it marks the place and the exact size of one product. A filled yellow shape at the foot of an outline marks the piece of floor that product stands on.',
+  ],
+  clean: [
+    GUIDE_APART.clean[0],
+    'Image 2 is not the picture to edit. It is a map of image 1: a grey, dimmed copy of the same photograph, on which every point lies at the same place as in image 1.',
   ],
 } as const;
 /** ת4: the "only a map" sentence, whichever of its three endings the mode has, becomes this one */
@@ -146,7 +165,10 @@ function numbers(i: PromptItem, p: PromptPicture, apart = false): string {
 }
 const TABLE: Partial<Record<RoomType, string>> = { living: 'coffee table', dining: 'dining table', work: 'desk' };
 
-function itemLine(row: string, i: PromptItem, p: PromptPicture, apart = false): string {
+/** DRAFT, for the designer (round three: a lamp 127 cm tall came out as tall as the 158 cm lamp it replaced, three times of three) */
+export const OLD_SIZE =
+  'It takes the place of {name} and is not as big: {h}% of its height and {w}% of its width, so the room behind is seen where the old thing reached further';
+function itemLine(row: string, i: PromptItem, p: PromptPicture, apart = false, oldSize = false): string {
   const art = i.kind === 'art';
   const u = i.units;
   let place: string = (WORDS.PLACE as Record<string, string>)[i.mount === 'textile' ? i.kind : i.mount] ?? WORDS.PLACE.surface;
@@ -162,6 +184,13 @@ function itemLine(row: string, i: PromptItem, p: PromptPicture, apart = false): 
   const own = (WORDS.EXTRA as Record<string, string>)[key];
   if (own && key !== 'lamp' && key !== 'art-row' && (key !== 'cushions' || i.flat)) extra.push(own.replace('{frame}', WORDS.FRAME[p.style]));
   if (art && u > 1) extra.push(WORDS.EXTRA['art-row'].replace('{units}', cap(NUM_WORDS[u] ?? String(u))));
+  // only when it is clearly smaller: a tenth and more, in its height or its width
+  if (oldSize && i.old && Math.min(i.old.w, i.old.h) <= 0.9 && Math.max(i.old.w, i.old.h) <= 1.05)
+    extra.push(
+      OLD_SIZE.replace('{name}', i.old.name)
+        .replace('{h}', String(Math.round(i.old.h * 100)))
+        .replace('{w}', String(Math.round(i.old.w * 100))),
+    );
   const h = Math.max(...i.shapes.map((s) => s.box[3]));
   const v: Record<string, string> = {
     k: String(i.n),
@@ -222,12 +251,12 @@ export function buildPrompt(
   p: PromptPicture,
   items: readonly PromptItem[],
   outs: readonly PromptOut[],
-  o: { again?: readonly string[]; guide?: GuideMode } = {},
+  o: { again?: readonly string[]; guide?: GuideMode; old_size?: boolean } = {},
 ): BuiltPrompt {
   const must = (s: string, part: string): void => {
     if (!s.includes(part)) throw new Error(`the fixed prompt no longer says: ${part.slice(0, 60)}`);
   };
-  const apart = o.guide === 'apart';
+  const apart = o.guide === 'apart' || o.guide === 'dim';
   let s: string;
   let stills: PromptItem[] = [];
   if (mode === 'clean') {
@@ -242,7 +271,7 @@ export function buildPrompt(
     const [row, tail] = rest.split('{end}') as [string, string];
     const n = numbered.reduce((sum, i) => sum + i.units, 0);
     const last = k;
-    s = head + numbered.map((i) => itemLine(row.trim(), i, p, apart)).join('\n') + tail;
+    s = head + numbered.map((i) => itemLine(row.trim(), i, p, apart, o.old_size === true)).join('\n') + tail;
     // prints only: there is no studio photo to speak of
     if (last === 2) s = s.replace(/Images 3 to \{last\}[^\n]*\n/, '');
     s = s
@@ -267,11 +296,13 @@ export function buildPrompt(
   }
   if (o.again?.length) s += `\n${o.again.map((x) => `${x.replace(/\.+$/, '')}.`).join(' ')}`;
   if (apart) {
-    const [was, is] = GUIDE_APART[mode === 'clean' ? 'clean' : 'place'];
+    const [was, is] = (o.guide === 'dim' ? GUIDE_DIM : GUIDE_APART)[mode === 'clean' ? 'clean' : 'place'];
     must(s, was);
     if (!ONLY_A_MAP.test(s)) throw new Error('the fixed prompt no longer says: The guide is only a map');
     s = s.replace(was, is).replace(ONLY_A_MAP, APART_MAP);
     for (const [a, b] of APART_WORDS) s = s.split(a).join(b);
+    // the map is a grey copy of the photo, not a dark sheet: every sentence that names it says so
+    if (o.guide === 'dim') s = s.split('dark sheet').join('grey copy');
   }
   s = s
     .replace(/[ \t]+\n/g, '\n')

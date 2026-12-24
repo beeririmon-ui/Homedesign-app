@@ -168,3 +168,38 @@ export async function pngOf(r: Raster): Promise<Uint8Array> {
   return out;
 }
 export const guidePng = async (g: GuideSpec): Promise<Uint8Array> => pngOf(rasterGuide(g));
+
+/**
+ * The page's own check for marks of the guide, with no model (spec 0.4 section 7.4): the outlines' exact px are known, so
+ * the result (RGBA, fitted to the photo's size) is looked at only in the thin bands where an outline or a number was
+ * drawn, for the guide's own magenta that the photo does not have there. Returns how many such px there are.
+ * What is safe to do with the answer: refuse the picture and ask for the second try (`marks`). Never paint over them: a
+ * band runs along a product's own edge, inside the region that changed, and the visitor's photo has the OLD thing there.
+ */
+export function leftMarks(result: Uint8Array | Uint8ClampedArray, photo: Uint8Array | Uint8ClampedArray, g: GuideSpec): number {
+  const [w, h] = [Math.round(g.w), Math.round(g.h)];
+  const long = Math.max(w, h);
+  const band = Math.max(3, Math.round(long * 0.003)) * 2;
+  const magenta = (a: Uint8Array | Uint8ClampedArray, i: number): boolean =>
+    a[i]! > 190 && a[i + 1]! < 110 && a[i + 2]! > 110 && a[i + 2]! < 230 && a[i]! - a[i + 1]! > 110;
+  let n = 0;
+  const look = (x0: number, y0: number, x1: number, y1: number): void => {
+    for (let y = Math.max(0, Math.floor(y0)); y <= Math.min(h - 1, Math.ceil(y1)); y++)
+      for (let x = Math.max(0, Math.floor(x0)); x <= Math.min(w - 1, Math.ceil(x1)); x++) {
+        const i = (y * w + x) * 4;
+        if (magenta(result, i) && !magenta(photo, i)) n++;
+      }
+  };
+  const radius = Math.max(12, Math.round(long * 0.014));
+  for (const p of g.pieces) {
+    const [x, y, bw, bh] = p.box;
+    look(x - band, y - band, x + bw + band, y + band);
+    look(x - band, y + bh - band, x + bw + band, y + bh + band);
+    look(x - band, y, x + band, y + bh);
+    look(x + bw - band, y, x + bw + band, y + bh);
+    look(x - radius * 1.2 - band, y - radius * 2.3 - band, x + radius * 0.8 + band, y - radius * 0.3 + band);
+  }
+  return n;
+}
+/** more than this many px of the guide's magenta in the bands is a mark (a thin line 40 px long): the page asks again */
+export const MARKS_PX = 120;

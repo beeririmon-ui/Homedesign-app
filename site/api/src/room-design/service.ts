@@ -216,7 +216,7 @@ const planView = (s: Settings, plan: DesignPlan, image: { w: number; h: number }
   unmet: plan.unmet,
   steps: stepsOf(s, plan),
   guide_mode: s.guide,
-  guide: s.guide === 'over' ? guideFor(plan, stepsOf(s, plan)[0]!) : null,
+  guide: s.guide !== 'apart' ? guideFor(plan, stepsOf(s, plan)[0]!) : null,
   frame: frameFor(image.w, image.h),
 });
 
@@ -262,7 +262,10 @@ export async function createJob(d: Deps, q: { request: JobRequest; who: Who }): 
   if (!plan.ok) return { refused: 'nothing' };
   // the words that will be sent are made now, so a plan that cannot be said is refused before anything is held
   for (const step of stepsOf(d.settings, plan)) {
-    const p = buildPrompt(step, plan.picture, step === 'clean' ? [] : plan.items, step === 'place' ? [] : plan.outs, { guide: d.settings.guide });
+    const p = buildPrompt(step, plan.picture, step === 'clean' ? [] : plan.items, step === 'place' ? [] : plan.outs, {
+      guide: d.settings.guide,
+      old_size: d.settings.old_size,
+    });
     if (promptProblems(p.text).length) return { refused: 'nothing' };
   }
   const now = d.now();
@@ -312,7 +315,7 @@ export async function runJob(d: Deps, id: string, q: { photo: Uint8Array; guide?
   if (!photo || photo.w !== image.w || photo.h !== image.h || (await sha256Bytes(photo.bytes)) !== job.photo_sha) return { ok: false, refused: 'bad_photo' };
   const steps = stepsOf(s, plan);
   let drawn: Picture | null = null;
-  if (s.guide === 'over') {
+  if (s.guide !== 'apart') {
     const g = q.guide ?? new Uint8Array();
     const mime = g[0] === 0xff ? 'image/jpeg' : g[0] === 0x89 ? 'image/png' : null;
     const size = mime && sizeOf({ bytes: g, mime });
@@ -355,6 +358,7 @@ export async function runJob(d: Deps, id: string, q: { photo: Uint8Array; guide?
       const model = step === 'clean' ? m.cleaner : m.renderer;
       const prompt = buildPrompt(step, plan.picture, step === 'clean' ? [] : plan.items, step === 'place' ? [] : plan.outs, {
         guide: s.guide,
+        old_size: s.old_size,
         ...(again && step !== 'clean' ? { again } : {}),
       });
       const guide: Picture = drawn ?? { bytes: await guidePng(guideFor(plan, step)), mime: 'image/png' };

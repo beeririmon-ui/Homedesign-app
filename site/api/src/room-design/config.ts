@@ -36,6 +36,8 @@ export type RoomDesignEnv = {
   ROOM_DESIGN_GUEST_USES?: string;
   /** products in one picture, 1 to 6 (default 4: what the pilot's passing picture carried) */
   ROOM_DESIGN_CAP?: string;
+  /** `on`: a product that replaces a bigger thing is told how much smaller it is (a draft sentence, off until measured) */
+  ROOM_DESIGN_OLD_SIZE?: string;
   GEMINI_API_KEY?: string;
   BYTEPLUS_ARK_API_KEY?: string;
 };
@@ -75,6 +77,7 @@ export type Settings = {
   /** products in one picture */
   cap: number;
   guest_uses: number;
+  old_size: boolean;
 };
 const int = (v: string | undefined, lo: number, hi: number, otherwise: number): number => {
   const n = Number(v);
@@ -82,8 +85,10 @@ const int = (v: string | undefined, lo: number, hi: number, otherwise: number): 
 };
 export const settingsOf = (env: RoomDesignEnv): Settings => ({
   passes: env.ROOM_DESIGN_PASSES === 'two' ? 'two' : 'one',
-  guide: env.ROOM_DESIGN_GUIDE === 'over' ? 'over' : 'apart',
+  // `over` and `dim` are the page's drawing (over the photo, or over a grey, dimmed copy of it); `apart` is the server's sheet
+  guide: env.ROOM_DESIGN_GUIDE === 'over' ? 'over' : env.ROOM_DESIGN_GUIDE === 'dim' ? 'dim' : 'apart',
   check: env.ROOM_DESIGN_CHECK === 'enforce' ? 'enforce' : env.ROOM_DESIGN_CHECK === 'off' ? 'off' : 'advise',
   cap: int(env.ROOM_DESIGN_CAP, 1, 6, PICTURE_CAP),
   guest_uses: int(env.ROOM_DESIGN_GUEST_USES, 0, 50, 0),
+  old_size: env.ROOM_DESIGN_OLD_SIZE === 'on',
 });

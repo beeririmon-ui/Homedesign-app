@@ -308,6 +308,7 @@ export function designPlan(q: PlanInput): DesignPlan | NoPlan {
     const c = usable.find((x) => x.product.id === pk.product_id)!;
     const n = shapes.length ? items.length + 1 : null;
     const qty = where === 'free' ? 1 : pk.qty;
+    const was = swaps.get(icon)?.[0];
     lines.push({
       key: pk.key,
       icon,
@@ -346,6 +347,15 @@ export function designPlan(q: PlanInput): DesignPlan | NoPlan {
       hex: w.hex,
       ...(LAMPS.includes(pk.kind) ? { lamp: true, kelvin: w.kelvin ?? 2700 } : {}),
       ...(w.flat ? { flat: true } : {}),
+      ...(was && where === 'old' && shapes.length === 1
+        ? {
+            old: {
+              name: was.name_en || `the ${KIND_EN[was.kind]}`,
+              w: Math.round((shapes[0]!.box[2] / was.box[2]) * 100) / 100,
+              h: Math.round((shapes[0]!.box[3] / was.box[3]) * 100) / 100,
+            },
+          }
+        : {}),
     });
   }
 

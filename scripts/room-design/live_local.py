@@ -51,21 +51,34 @@ def server(job, live):
     return json.loads(line)
 
 
-def dim_guide(photo, sheet):
+def dim_guide(photo, sheet, plan, yellow=False, quiet=False):
     """the designer's plan B (design-check-dyr-r3, section 2): the server's own shapes over a grey, dimmed copy of the photo, so the
-    model sees the room under every outline and nothing of the copy can be taken for the picture to edit. The base on the floor is
-    magenta at 25%, as the wording of the guide over the photo says (prompt 0.5); the stripes, the lines and the numbers are the sheet's"""
+    model sees the room under every outline and nothing of the copy can be taken for the picture to edit.
+    yellow: the base on the floor stays yellow, as the wording of `apart` says; else it is magenta at 25%, as the wording of `over` says.
+    quiet: no whole frame and no number in a circle (a closed bright shape and a numeral are what an image model copies most
+    readily): four thin corner ticks mark each outline's extent, and the text's place in percent says which product is which"""
     import cv2
     import numpy as np
     im, g = cv2.imread(photo), cv2.imread(sheet)
     out = (cv2.cvtColor(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR).astype(np.float32) * 0.55)
     drawn = np.abs(g.astype(np.int32) - 32).sum(axis=2) > 60
-    yellow = drawn & (g[..., 0] < 80) & (g[..., 1] > 150) & (g[..., 2] > 200)
-    out[drawn & ~yellow] = g[drawn & ~yellow]
-    out[yellow] = out[yellow] * 0.75 + np.float32([168, 0, 255]) * 0.25
+    base = drawn & (g[..., 0] < 80) & (g[..., 1] > 150) & (g[..., 2] > 200)
+    cyan = drawn & (g[..., 0] > 200) & (g[..., 2] < 80)
+    keep = (cyan if quiet else drawn & ~base)
+    out[keep] = g[keep]
+    out[base] = g[base] if yellow else out[base] * 0.75 + np.float32([168, 0, 255]) * 0.25
+    out = out.clip(0, 255).astype(np.uint8)
+    if quiet:
+        t = max(2, round(max(im.shape[:2]) * 0.002))
+        for line in plan['lines']:
+            for x, y, w, h in line['pieces']:
+                k = round(0.22 * min(w, h))
+                for cx, cy, sx, sy in ((x, y, 1, 1), (x + w, y, -1, 1), (x, y + h, 1, -1), (x + w, y + h, -1, -1)):
+                    cv2.line(out, (round(cx), round(cy)), (round(cx + sx * k), round(cy)), (168, 0, 255), t)
+                    cv2.line(out, (round(cx), round(cy)), (round(cx), round(cy + sy * k)), (168, 0, 255), t)
     path = os.path.join(os.path.dirname(sheet), 'guide-dim.jpg')
     with open(path, 'wb') as f:
-        f.write(PL.jpeg_bytes(out.clip(0, 255).astype(np.uint8), 92))
+        f.write(PL.jpeg_bytes(out, 92))
     return path
 
 
@@ -108,7 +121,9 @@ def main(argv=None):
     ap.add_argument('--cap', type=int, default=4, help='products in one picture')
     ap.add_argument('--see-from', help="a pilot `see` job whose paid answer is the diagnosis (c1-see-flash38): no call to the reader, and the very sheet that was looked at is what is sent")
     ap.add_argument('--allow', help='products let into the style by name, comma separated, as room.json `allow` does in the pilot: a technical check, never the look of the style')
-    ap.add_argument('--guide', choices=['apart', 'dim'], default='apart', help="apart: the server's dark sheet. dim: the designer's plan B, the same shapes over a dimmed grey copy of the photo, sent as the page would send a guide drawn over the photo")
+    ap.add_argument('--guide', choices=['apart', 'dim', 'dim-apart'], default='apart', help="apart: the server's dark sheet. dim: the designer's plan B, the same shapes over a dimmed grey copy of the photo, sent as the page would send a guide drawn over the photo, with the wording of `over`. dim-apart: the same picture with the wording of `apart` (the hybrid: the base yellow, image 2 said to be a grey copy)")
+    ap.add_argument('--marks', choices=['full', 'quiet'], default='full', help='quiet (dim guides only): corner ticks instead of whole frames and no number badges: less for a model to copy')
+    ap.add_argument('--old-size', action='store_true', help='a product that replaces a bigger thing is told how much smaller it is (ROOM_DESIGN_OLD_SIZE=on, a draft sentence)')
     ap.add_argument('--tag', default='a', help='a letter that tells runs of the same setting apart')
     ap.add_argument('--approve')
     ap.add_argument('--cap-usd', type=float)
@@ -134,17 +149,17 @@ def main(argv=None):
         see = PL.jdir(a.see_from, 'answer.json')
         if not a.see_from.startswith(a.room + '-see-') or not os.path.exists(see):
             raise SystemExit(f'{a.see_from}: no answer of a diagnosis of {a.room} in the scratch; nothing was sent')
-    name = f"{a.room}-live-{a.passes}-{a.renderer}{'+' + a.cleaner if a.cleaner else ''}{'-dim' if a.guide == 'dim' else ''}-{a.tag}"
+    name = f"{a.room}-live-{a.passes}-{a.renderer}{'+' + a.cleaner if a.cleaner else ''}{'-' + a.guide if a.guide != 'apart' else ''}{'-quiet' if a.marks == 'quiet' else ''}{'-old' if a.old_size else ''}-{a.tag}"
     job = dict(photo=photo, catalog_dir=cat, out_dir=os.path.join(PL.work(), 'live', name), cap_usd=0, style=a.style, width_cm=(room.get('reference') or {}).get('width_cm'),
                focal35=room.get('focal35') or meta.get('focal35'), height_cm=room.get('height_cm'), see_answer=see, allow=a.allow.split(',') if a.allow else None,
                ref=dict(kind=room['reference']['kind'], a=dict(x=room['reference']['a'][0] * meta['w'], y=room['reference']['a'][1] * meta['h']), b=dict(x=room['reference']['b'][0] * meta['w'], y=room['reference']['b'][1] * meta['h'])) if room.get('reference') else None, ticks=a.ticks.split(',') if a.ticks else None,
                env=dict(ROOM_DESIGN_RENDERER=a.renderer, ROOM_DESIGN_CLEANER=a.cleaner, ROOM_DESIGN_PASSES=a.passes, ROOM_DESIGN_GUIDE='apart', ROOM_DESIGN_CHECK=a.check, ROOM_DESIGN_SEE_MODEL=a.see,
-                        ROOM_DESIGN_CAP=str(a.cap)))
+                        ROOM_DESIGN_CAP=str(a.cap), ROOM_DESIGN_OLD_SIZE='on' if a.old_size else None))
     print(f'{name}: the dry walk (the server\'s mock models, no call)')
     dry = server(dict(job, mode='mock'), False)
-    if a.guide == 'dim' and dry.get('guide'):
-        job['guide_file'] = dim_guide(photo, dry['guide'])
-        job['env']['ROOM_DESIGN_GUIDE'] = 'over'
+    if a.guide != 'apart' and dry.get('guide'):
+        job['guide_file'] = dim_guide(photo, dry['guide'], dry['plan'], yellow=a.guide == 'dim-apart', quiet=a.marks == 'quiet')
+        job['env']['ROOM_DESIGN_GUIDE'] = 'over' if a.guide == 'dim' else 'dim'
         print('  plan B, the guide over a dimmed copy of the photo (look at it before paying):', job['guide_file'])
     show(dry)
     w = dry['worst_micros']

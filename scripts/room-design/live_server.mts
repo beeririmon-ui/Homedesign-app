@@ -357,7 +357,7 @@ try {
   t = Date.now();
   const f2 = await form({
     photo: photo(),
-    ...(input.guide_file && job.plan.guide_mode === "over"
+    ...(input.guide_file && job.plan.guide_mode !== "apart"
       ? {
           guide: new Blob([readFileSync(input.guide_file)], {
             type: "image/jpeg",

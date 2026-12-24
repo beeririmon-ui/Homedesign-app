@@ -644,3 +644,59 @@ describe('the place is judged only when the size is right (round three)', () => 
     expect(judgeCheck(readCheck(at(0, 1.23), IMAGE)!, p.items, [], IMAGE).fails).toEqual([{ code: 'size', n: 1, ratio: expect.closeTo(1.23, 1) }]);
   });
 });
+
+describe('the hybrid guide and the page’s own check for marks (round three)', () => {
+  it('`dim` has the wording of `apart`, and says truthfully that image 2 is a grey copy of the photograph', async () => {
+    const p = designPlan(await input());
+    if (!p.ok) throw new Error(p.why);
+    const apart = buildPrompt('one', p.picture, p.items, p.outs, { guide: 'apart', again: [AGAIN_MARKS] }).text;
+    const dim = buildPrompt('one', p.picture, p.items, p.outs, { guide: 'dim', again: [AGAIN_MARKS] }).text;
+    expect(dim).toContain('Image 2 is not the picture to edit. It is a map of image 1: a grey, dimmed copy of the same photograph');
+    expect(dim).toContain('Nothing of image 2 is seen in the result: no grey copy, no magenta line');
+    expect(dim).not.toMatch(/dark sheet|not a photograph|drawn over the same photograph/);
+    // every other sentence is the same
+    expect(dim.split('\n').filter((l) => !apart.includes(l))).toHaveLength(2);
+    expect(promptProblems(dim)).toEqual([]);
+  });
+
+  it('a product that replaces a bigger thing can be told so, in numbers; one of the same size is told nothing', async () => {
+    const d = await room();
+    const lamp = {
+      id: 'o9',
+      kind: 'floor-lamp' as const,
+      box: [1380, 300, 200, 760] as [number, number, number, number],
+      confidence: 0.9,
+      rest: 'floor' as const,
+      name_en: 'the tall black floor lamp',
+    };
+    const p = designPlan(await input({ ticks: ['lamp'] }, { ...d, objects: [...d.objects, lamp] }));
+    if (!p.ok) throw new Error(p.why);
+    expect(p.items[0]!.old).toMatchObject({ name: 'the tall black floor lamp' });
+    expect(p.items[0]!.old!.h).toBeLessThan(0.9);
+    const told = buildPrompt('one', p.picture, p.items, p.outs, { guide: 'apart', old_size: true }).text;
+    expect(told).toMatch(
+      /It takes the place of the tall black floor lamp and is not as big: \d\d% of its height and \d+% of its width, so the room behind is seen where the old thing reached further\./,
+    );
+    expect(buildPrompt('one', p.picture, p.items, p.outs, { guide: 'apart' }).text).not.toContain('It takes the place of');
+    const same = [{ ...p.items[0]!, old: { name: 'x', w: 1, h: 0.97 } }];
+    expect(buildPrompt('one', p.picture, same, p.outs, { guide: 'apart', old_size: true }).text).not.toContain('It takes the place of');
+  });
+
+  it('magenta left in the thin bands of the outlines is counted; the same colour elsewhere, or in the photo itself, is not', async () => {
+    const { leftMarks, MARKS_PX } = await import('../src/room-design/guide');
+    const spec = { w: 200, h: 120, outs: [], pieces: [{ n: 1, box: [60, 40, 80, 60] as [number, number, number, number] }] };
+    const grey = () => new Uint8Array(200 * 120 * 4).fill(128);
+    const paint = (a: Uint8Array, x0: number, y0: number, x1: number, y1: number) => {
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) a.set([255, 0, 168, 255], (y * 200 + x) * 4);
+      return a;
+    };
+    const photo = grey();
+    expect(leftMarks(grey(), photo, spec)).toBe(0);
+    // the outline's top side, left in the picture
+    expect(leftMarks(paint(grey(), 60, 39, 140, 41), photo, spec)).toBeGreaterThan(MARKS_PX);
+    // a magenta cushion in the middle of the product is a product, not a mark
+    expect(leftMarks(paint(grey(), 85, 60, 115, 80), photo, spec)).toBe(0);
+    // magenta that the visitor's own photo has there is theirs
+    expect(leftMarks(paint(grey(), 60, 39, 140, 41), paint(grey(), 60, 39, 140, 41), spec)).toBe(0);
+  });
+});
