@@ -265,6 +265,7 @@ export async function createJob(d: Deps, q: { request: JobRequest; who: Who }): 
     const p = buildPrompt(step, plan.picture, step === 'clean' ? [] : plan.items, step === 'place' ? [] : plan.outs, {
       guide: d.settings.guide,
       old_size: d.settings.old_size,
+      quiet: d.settings.quiet,
     });
     if (promptProblems(p.text).length) return { refused: 'nothing' };
   }
@@ -359,6 +360,7 @@ export async function runJob(d: Deps, id: string, q: { photo: Uint8Array; guide?
       const prompt = buildPrompt(step, plan.picture, step === 'clean' ? [] : plan.items, step === 'place' ? [] : plan.outs, {
         guide: s.guide,
         old_size: s.old_size,
+        quiet: s.quiet,
         ...(again && step !== 'clean' ? { again } : {}),
       });
       const guide: Picture = drawn ?? { bytes: await guidePng(guideFor(plan, step)), mime: 'image/png' };

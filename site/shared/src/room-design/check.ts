@@ -26,7 +26,7 @@ room_changed: true when something of the room that is not listed below is missin
 
 scale: "small", "right" or "big": next to the sofa, the table and the door, the size the products together seem to have.
 
-extra: how many new things are in image 2 that are not in the list of products.
+extra: how many new things are in image 2 that are not in the list of products, also a small one beside a changed place: a cable, a plug, a switch, a hook, a second lamp.
 
 gone: for each of these things of image 1, in this order: look at its old place in image 2. true when no part of it is left (no edge, foot, cord or stem), no shadow or light without its thing, and no stain, blur or smooth patch where it was. A new product that stands there now is not the old thing.
 {outs}

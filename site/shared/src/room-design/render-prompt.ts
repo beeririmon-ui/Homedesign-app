@@ -84,6 +84,21 @@ export const GUIDE_DIM = {
     'Image 2 is not the picture to edit. It is a map of image 1: a grey, dimmed copy of the same photograph, on which every point lies at the same place as in image 1.',
   ],
 } as const;
+/** master-designer, 2026-12-24 ("המשך: שלושה נוסחים להיבריד", ה1 and ה2): the two sentences of `apart` that are not true of a grey copy */
+export const DIM_MAP =
+  'Nothing that is drawn on image 2 is seen in the result: no magenta line, no number in a circle, no stripe and no yellow shape, and nothing of its grey, dim look. The colours and the light are those of image 1. The result is the photograph of image 1 with only the changes listed below.';
+export const DIM_MARKS =
+  'Marks of image 2 were left in the picture. Image 2 is only a map: no line, no number in a circle, no stripe, no yellow shape and nothing grey or dimmed is seen in the result';
+/** ה3 to ה6: the quiet marks (four corners for a product, no line between them, no number) */
+export const QUIET_WORDS: readonly (readonly [string | RegExp, string])[] = [
+  [
+    'Each magenta outline on it marks the place and the exact size of one product.',
+    'Every four thin magenta corner marks on it belong to one product: the upright rectangle between them is its place and its exact size, and is called its outline below. No line is drawn between the corners and no number stands beside them: the place in percent given with each product tells which outline is its own.',
+  ],
+  [/one inside each of the (\w+) outlines numbered \d+/g, 'one inside each of its $1 outlines'],
+  ['no magenta line, no number in a circle, no stripe', 'no magenta corner mark, no stripe'],
+  ['no line, no number in a circle, no stripe', 'no corner mark, no line, no stripe'],
+];
 /** ת4: the "only a map" sentence, whichever of its three endings the mode has, becomes this one */
 const ONLY_A_MAP = /The guide is only a map: nothing drawn on it is copied\. The result has no [^.]*\./;
 export const APART_MAP =
@@ -165,9 +180,9 @@ function numbers(i: PromptItem, p: PromptPicture, apart = false): string {
 }
 const TABLE: Partial<Record<RoomType, string>> = { living: 'coffee table', dining: 'dining table', work: 'desk' };
 
-/** DRAFT, for the designer (round three: a lamp 127 cm tall came out as tall as the 158 cm lamp it replaced, three times of three) */
+/** master-designer, 2026-12-24 (ה7): a product that takes the place of a bigger thing does not grow to fill its place */
 export const OLD_SIZE =
-  'It takes the place of {name} and is not as big: {h}% of its height and {w}% of its width, so the room behind is seen where the old thing reached further';
+  'The old thing that leaves from this place, "{name}", was bigger. This product does not grow to fill its place: it has only {measures}, and where the old thing reached further only the room behind it is seen';
 function itemLine(row: string, i: PromptItem, p: PromptPicture, apart = false, oldSize = false): string {
   const art = i.kind === 'art';
   const u = i.units;
@@ -184,13 +199,15 @@ function itemLine(row: string, i: PromptItem, p: PromptPicture, apart = false, o
   const own = (WORDS.EXTRA as Record<string, string>)[key];
   if (own && key !== 'lamp' && key !== 'art-row' && (key !== 'cushions' || i.flat)) extra.push(own.replace('{frame}', WORDS.FRAME[p.style]));
   if (art && u > 1) extra.push(WORDS.EXTRA['art-row'].replace('{units}', cap(NUM_WORDS[u] ?? String(u))));
-  // only when it is clearly smaller: a tenth and more, in its height or its width
-  if (oldSize && i.old && Math.min(i.old.w, i.old.h) <= 0.9 && Math.max(i.old.w, i.old.h) <= 1.05)
-    extra.push(
-      OLD_SIZE.replace('{name}', i.old.name)
-        .replace('{h}', String(Math.round(i.old.h * 100)))
-        .replace('{w}', String(Math.round(i.old.w * 100))),
-    );
+  // only when it is clearly smaller (a tenth and more), and only a measure of 95% or less is written. It comes first,
+  // right after "If in doubt, smaller, never larger.", before the lamp's sentences about its light
+  if (oldSize && i.old && Math.min(i.old.w, i.old.h) <= 0.9) {
+    const m = [
+      i.old.h <= 0.95 ? `${Math.round(i.old.h * 100)}% of the old height` : '',
+      i.old.w <= 0.95 ? `${Math.round(i.old.w * 100)}% of the old width` : '',
+    ].filter(Boolean);
+    extra.unshift(OLD_SIZE.replace('{name}', i.old.name).replace('{measures}', m.join(' and ')));
+  }
   const h = Math.max(...i.shapes.map((s) => s.box[3]));
   const v: Record<string, string> = {
     k: String(i.n),
@@ -251,7 +268,7 @@ export function buildPrompt(
   p: PromptPicture,
   items: readonly PromptItem[],
   outs: readonly PromptOut[],
-  o: { again?: readonly string[]; guide?: GuideMode; old_size?: boolean } = {},
+  o: { again?: readonly string[]; guide?: GuideMode; old_size?: boolean; /** `dim` only: corner marks, no frames and no numbers */ quiet?: boolean } = {},
 ): BuiltPrompt {
   const must = (s: string, part: string): void => {
     if (!s.includes(part)) throw new Error(`the fixed prompt no longer says: ${part.slice(0, 60)}`);
@@ -301,8 +318,16 @@ export function buildPrompt(
     if (!ONLY_A_MAP.test(s)) throw new Error('the fixed prompt no longer says: The guide is only a map');
     s = s.replace(was, is).replace(ONLY_A_MAP, APART_MAP);
     for (const [a, b] of APART_WORDS) s = s.split(a).join(b);
-    // the map is a grey copy of the photo, not a dark sheet: every sentence that names it says so
-    if (o.guide === 'dim') s = s.split('dark sheet').join('grey copy');
+    if (o.guide === 'dim') {
+      // ה1, ה2: on the grey copy the room itself is seen, so "nothing of image 2 is seen" would not be true
+      s = s
+        .split(APART_MAP)
+        .join(DIM_MAP)
+        .split(APART_WORDS[APART_WORDS.length - 1]![1])
+        .join(DIM_MARKS);
+      // ה3 to ה6: corner marks and no numbers: "outline" is said once to be the rectangle between four corners
+      if (o.quiet) for (const [a, b] of QUIET_WORDS) s = typeof a === 'string' ? s.split(a).join(b) : s.replace(a, b);
+    }
   }
   s = s
     .replace(/[ \t]+\n/g, '\n')

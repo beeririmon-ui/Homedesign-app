@@ -38,6 +38,8 @@ export type RoomDesignEnv = {
   ROOM_DESIGN_CAP?: string;
   /** `on`: a product that replaces a bigger thing is told how much smaller it is (a draft sentence, off until measured) */
   ROOM_DESIGN_OLD_SIZE?: string;
+  /** `quiet`, with the guide `dim`: corner marks instead of frames and numbers */
+  ROOM_DESIGN_MARKS?: string;
   GEMINI_API_KEY?: string;
   BYTEPLUS_ARK_API_KEY?: string;
 };
@@ -78,6 +80,8 @@ export type Settings = {
   cap: number;
   guest_uses: number;
   old_size: boolean;
+  /** `dim` only: the page draws corner marks and no numbers, and the words say so */
+  quiet: boolean;
 };
 const int = (v: string | undefined, lo: number, hi: number, otherwise: number): number => {
   const n = Number(v);
@@ -91,4 +95,5 @@ export const settingsOf = (env: RoomDesignEnv): Settings => ({
   cap: int(env.ROOM_DESIGN_CAP, 1, 6, PICTURE_CAP),
   guest_uses: int(env.ROOM_DESIGN_GUEST_USES, 0, 50, 0),
   old_size: env.ROOM_DESIGN_OLD_SIZE === 'on',
+  quiet: env.ROOM_DESIGN_MARKS === 'quiet',
 });

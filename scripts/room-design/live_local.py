@@ -67,6 +67,13 @@ def dim_guide(photo, sheet, plan, yellow=False, quiet=False):
     keep = (cyan if quiet else drawn & ~base)
     out[keep] = g[keep]
     out[base] = g[base] if yellow else out[base] * 0.75 + np.float32([168, 0, 255]) * 0.25
+    if quiet:
+        # where a frame or a number's circle lay over the stripes, the stripes go on (the sheet's own pattern)
+        stripe = max(6, round(max(im.shape[:2]) * 0.006))
+        yy, xx = np.mgrid[0:im.shape[0], 0:im.shape[1]]
+        inside = cv2.morphologyEx(cyan.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((4 * stripe + 1, 4 * stripe + 1), np.uint8)) > 0
+        hole = drawn & ~cyan & ~base & inside & ((xx + yy) % (2 * stripe) < stripe)
+        out[hole] = (255, 212, 0)
     out = out.clip(0, 255).astype(np.uint8)
     if quiet:
         t = max(2, round(max(im.shape[:2]) * 0.002))
@@ -154,14 +161,20 @@ def main(argv=None):
                focal35=room.get('focal35') or meta.get('focal35'), height_cm=room.get('height_cm'), see_answer=see, allow=a.allow.split(',') if a.allow else None,
                ref=dict(kind=room['reference']['kind'], a=dict(x=room['reference']['a'][0] * meta['w'], y=room['reference']['a'][1] * meta['h']), b=dict(x=room['reference']['b'][0] * meta['w'], y=room['reference']['b'][1] * meta['h'])) if room.get('reference') else None, ticks=a.ticks.split(',') if a.ticks else None,
                env=dict(ROOM_DESIGN_RENDERER=a.renderer, ROOM_DESIGN_CLEANER=a.cleaner, ROOM_DESIGN_PASSES=a.passes, ROOM_DESIGN_GUIDE='apart', ROOM_DESIGN_CHECK=a.check, ROOM_DESIGN_SEE_MODEL=a.see,
-                        ROOM_DESIGN_CAP=str(a.cap), ROOM_DESIGN_OLD_SIZE='on' if a.old_size else None))
+                        ROOM_DESIGN_CAP=str(a.cap), ROOM_DESIGN_OLD_SIZE='on' if a.old_size else None, ROOM_DESIGN_MARKS='quiet' if a.marks == 'quiet' and a.guide == 'dim-apart' else None))
     print(f'{name}: the dry walk (the server\'s mock models, no call)')
     dry = server(dict(job, mode='mock'), False)
     if a.guide != 'apart' and dry.get('guide'):
         job['guide_file'] = dim_guide(photo, dry['guide'], dry['plan'], yellow=a.guide == 'dim-apart', quiet=a.marks == 'quiet')
         job['env']['ROOM_DESIGN_GUIDE'] = 'over' if a.guide == 'dim' else 'dim'
+        # the walk again, as the paid run will go: the prompt and the images it writes are the very ones that will be sent
+        for f in os.listdir(job['out_dir']):  # what the first walk wrote of a dark sheet is not what will be sent
+            if f.startswith('call-'):
+                os.remove(os.path.join(job['out_dir'], f))
+        dry = server(dict(job, mode='mock'), False)
         print('  plan B, the guide over a dimmed copy of the photo (look at it before paying):', job['guide_file'])
     show(dry)
+    print(f"  what the paid run sends, to read before paying: {job['out_dir']}/call-1-*.prompt.txt and call-1-*-image-*")
     w = dry['worst_micros']
     worst = {'google': 0, 'byteplus': 0}
     worst['google'] += w['see'] + 2 * w['check']

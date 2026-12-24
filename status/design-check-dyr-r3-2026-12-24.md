@@ -121,3 +121,38 @@
 **עובר:** אפס סימונים וגוון ורוד, כל מה שברשימה יצא, הגדלים בסף, וציון 7.5 ומעלה בעין. **סימון אחד שנשאר גם בניסיון השני:** עוצרים ועוברים לתוכנית ב' או ל-Seedream, לא לעוד נוסח.
 
 לא הרצתי דבר ולא שיניתי קוד. אם השינויים נכנסים כלשונם והבדיקות עוברות, לא צריך לחזור אליי לפני השליחה.
+
+## המשך: שלושה נוסחים להיבריד
+
+### 1. `dim`: עובר, עם שתי החלפות
+משפט הפתיחה (`GUIDE_DIM.place[1]` ו-`clean[1]`) **עובר כמו שהוא**. ההחלפה האוטומטית `dark sheet` ← `grey copy` יורדת, ובמקומה ב-`dim`:
+- **ה1. `APART_MAP`** ← `Nothing that is drawn on image 2 is seen in the result: no magenta line, no number in a circle, no stripe and no yellow shape, and nothing of its grey, dim look. The colours and the light are those of image 1. The result is the photograph of image 1 with only the changes listed below.`
+- **ה2. `AGAIN_MARKS`** ← `Marks of image 2 were left in the picture. Image 2 is only a map: no line, no number in a circle, no stripe, no yellow shape and nothing grey or dimmed is seen in the result`
+
+**למה:** על העותק האפור רואים את החדר עצמו, ולכן "Nothing of image 2 is seen" כבר לא נכון, ו-"no grey copy" לא אומר למודל מה אסור.
+
+### 2. סימונים שקטים: לא עובר כמו שהוא, ארבע החלפות
+מגדירים פעם אחת מה זה "outline", וכל שאר המשפטים שאומרים outline נשארים נכונים.
+- **ה3. ב-`GUIDE_DIM.place[1]`:** `Each magenta outline on it marks the place and the exact size of one product.` ← `Every four thin magenta corner marks on it belong to one product: the upright rectangle between them is its place and its exact size, and is called its outline below. No line is drawn between the corners and no number stands beside them: the place in percent given with each product tells which outline is its own.`
+- **ה4. `units`:** `one inside each of the two outlines numbered 2` ← `one inside each of its two outlines` (ובקוד: `one inside each of its {units} outlines`)
+- **ה5. ב-ה1:** `no magenta line, no number in a circle, no stripe` ← `no magenta corner mark, no stripe`
+- **ה6. ב-ה2:** `no line, no number in a circle, no stripe` ← `no corner mark, no line, no stripe`
+
+**למה:** הטקסט מפנה למספרים ולקו סגור שלא מצוירים, והמודל עלול להשלים אותם בעצמו.
+**בקוד:** `--marks quiet` משנה היום רק את הציור. צריך להעביר אותו גם ל-`buildPrompt`.
+**בציור (רצוי, לא חוסם):** במקום העיגולים שהוסרו נשארו חורים עגולים בפסים, מעל המנורה ומעל הסל. למלא אותם בפסים.
+
+### 3. הגודל הישן: לא עובר כמו שהוא
+- **ה7. `OLD_SIZE`** ← `The old thing that leaves from this place, "{name}", was bigger. This product does not grow to fill its place: it has only {measures}, and where the old thing reached further only the room behind it is seen`
+- **`{measures}`:** רק מידה שהיא 95% ומטה: `{h}% of the old height and {w}% of the old width`, או אחת מהן לבדה. היום הכלל מאפשר לכתוב "not as big: 104% of its height".
+- **ל-c1 יוצא:** `The old thing that leaves from this place, "tall floor lamp with pleated cream shade and dark stem", was bigger. This product does not grow to fill its place: it has only 80% of the old height and 65% of the old width, and where the old thing reached further only the room behind it is seen.`
+- **המקום:** ראשון ב-`extra`, מיד אחרי `If in doubt, smaller, never larger.`, ולא אחרי כל משפטי האור של המנורה.
+
+**למה:** המירכאות פותרות את ה-"the" החסר ומפרידות את תיאור המנורה הישנה מהמוצר, והמשפט אומר במפורש לא למלא את המקום.
+
+### שלוש השורות בתשלום
+**כן, מותר לשלוח אחרי ה1–ה7,** בתנאים האלה:
+- **הסדר:** `dim-apart`; שקט רק אם נשאר סימון; הגודל הישן רק אם המנורה עדיין מעל ‎×1.10, ועל המדריך שיצא נקי (ההרצה היבשה `old-f` מוגדרת עם המסגרות המלאות).
+- **לפני התשלום:** לבדוק את הטקסט שיישלח בפועל. ההרצה היבשה נבנית ב-`apart`, ולכן קובץ הפרומפט שלה עדיין אומר "plain dark sheet".
+- **עצירה:** אם גם בשקט נשאר סימון, עוברים ל-Seedream ולא לעוד נוסח.
+- **לבדוק בעין בכל תוצאה:** בהרצה האחרונה Gemini המציא כבל לבן מתחת למנורת הקיר הימנית. אם זה חוזר, זה פוסל.

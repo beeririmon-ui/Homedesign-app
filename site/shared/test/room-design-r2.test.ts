@@ -652,8 +652,22 @@ describe('the hybrid guide and the page’s own check for marks (round three)', 
     const apart = buildPrompt('one', p.picture, p.items, p.outs, { guide: 'apart', again: [AGAIN_MARKS] }).text;
     const dim = buildPrompt('one', p.picture, p.items, p.outs, { guide: 'dim', again: [AGAIN_MARKS] }).text;
     expect(dim).toContain('Image 2 is not the picture to edit. It is a map of image 1: a grey, dimmed copy of the same photograph');
-    expect(dim).toContain('Nothing of image 2 is seen in the result: no grey copy, no magenta line');
-    expect(dim).not.toMatch(/dark sheet|not a photograph|drawn over the same photograph/);
+    expect(dim).toContain(
+      'Nothing that is drawn on image 2 is seen in the result: no magenta line, no number in a circle, no stripe and no yellow shape, and nothing of its grey, dim look. The colours and the light are those of image 1.',
+    );
+    expect(dim.endsWith('no yellow shape and nothing grey or dimmed is seen in the result.')).toBe(true);
+    expect(dim).not.toMatch(/dark sheet|grey copy|not a photograph|drawn over the same photograph|Nothing of image 2 is seen/);
+    // the quiet marks: four corners, no line and no number, and no sentence that speaks of either
+    const quiet = buildPrompt('one', p.picture, p.items, p.outs, { guide: 'dim', quiet: true, again: [AGAIN_MARKS] }).text;
+    expect(quiet).toContain(
+      'Every four thin magenta corner marks on it belong to one product: the upright rectangle between them is its place and its exact size, and is called its outline below.',
+    );
+    expect(quiet).toContain('three equal pieces, one inside each of its three outlines.');
+    expect(quiet).toContain('no magenta corner mark, no stripe and no yellow shape, and nothing of its grey, dim look');
+    expect(quiet.endsWith('Image 2 is only a map: no corner mark, no line, no stripe, no yellow shape and nothing grey or dimmed is seen in the result.')).toBe(
+      true,
+    );
+    expect(quiet).not.toMatch(/number in a circle|outlines numbered|Each magenta outline on it/);
     // every other sentence is the same
     expect(dim.split('\n').filter((l) => !apart.includes(l))).toHaveLength(2);
     expect(promptProblems(dim)).toEqual([]);
@@ -675,11 +689,14 @@ describe('the hybrid guide and the page’s own check for marks (round three)', 
     expect(p.items[0]!.old!.h).toBeLessThan(0.9);
     const told = buildPrompt('one', p.picture, p.items, p.outs, { guide: 'apart', old_size: true }).text;
     expect(told).toMatch(
-      /It takes the place of the tall black floor lamp and is not as big: \d\d% of its height and \d+% of its width, so the room behind is seen where the old thing reached further\./,
+      /If in doubt, smaller, never larger\. The old thing that leaves from this place, "the tall black floor lamp", was bigger\. This product does not grow to fill its place: it has only \d\d% of the old height( and \d\d% of the old width)?, and where the old thing reached further only the room behind it is seen\. It is switched on/,
     );
-    expect(buildPrompt('one', p.picture, p.items, p.outs, { guide: 'apart' }).text).not.toContain('It takes the place of');
+    expect(buildPrompt('one', p.picture, p.items, p.outs, { guide: 'apart' }).text).not.toContain('does not grow to fill its place');
     const same = [{ ...p.items[0]!, old: { name: 'x', w: 1, h: 0.97 } }];
-    expect(buildPrompt('one', p.picture, same, p.outs, { guide: 'apart', old_size: true }).text).not.toContain('It takes the place of');
+    // only a measure of 95% or less is written: never "104% of the old height"
+    const wider = buildPrompt('one', p.picture, [{ ...p.items[0]!, old: { name: 'x', w: 0.8, h: 1.04 } }], p.outs, { guide: 'apart', old_size: true }).text;
+    expect(wider).toContain('it has only 80% of the old width, and where');
+    expect(buildPrompt('one', p.picture, same, p.outs, { guide: 'apart', old_size: true }).text).not.toContain('does not grow to fill its place');
   });
 
   it('magenta left in the thin bands of the outlines is counted; the same colour elsewhere, or in the photo itself, is not', async () => {

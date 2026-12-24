@@ -108,6 +108,7 @@ const kept = (r: RoomRenderer): RoomRenderer => ({
       join(input.out_dir, `call-${n}-${call.mode}.prompt.txt`),
       call.prompt,
     );
+    call.images.forEach((im, k) => writeFileSync(join(input.out_dir, `call-${n}-${call.mode}-image-${k + 1}.${im.mime === "image/png" ? "png" : "jpg"}`), im.bytes));
     const out = await r.render(call, signal);
     if (input.mode === "live")
       writeFileSync(

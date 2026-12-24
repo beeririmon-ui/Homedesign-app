@@ -90,10 +90,10 @@ describe('the switch', () => {
   it('no cap written, or a broken one, spends nothing; the settings have one safe reading each', async () => {
     for (const v of [undefined, '', 'five', '-1', '0', '1000']) expect(dailyCap({ ROOM_DESIGN_DAILY_USD: v })).toBe(0);
     expect(dailyCap({ ROOM_DESIGN_DAILY_USD: '2.5' })).toBe(2_500_000);
-    expect(settingsOf({})).toEqual({ passes: 'one', guide: 'apart', check: 'advise', cap: 4, guest_uses: 0, old_size: false });
+    expect(settingsOf({})).toEqual({ passes: 'one', guide: 'apart', check: 'advise', cap: 4, guest_uses: 0, old_size: false, quiet: false });
     expect(
       settingsOf({ ROOM_DESIGN_PASSES: 'two', ROOM_DESIGN_GUIDE: 'over', ROOM_DESIGN_CHECK: 'enforce', ROOM_DESIGN_CAP: '6', ROOM_DESIGN_GUEST_USES: '10' }),
-    ).toEqual({ passes: 'two', guide: 'over', check: 'enforce', cap: 6, guest_uses: 10, old_size: false });
+    ).toEqual({ passes: 'two', guide: 'over', check: 'enforce', cap: 6, guest_uses: 10, old_size: false, quiet: false });
     expect(settingsOf({ ROOM_DESIGN_CAP: '60', ROOM_DESIGN_GUEST_USES: '-3', ROOM_DESIGN_CHECK: 'yes' })).toMatchObject({
       cap: 4,
       guest_uses: 0,
