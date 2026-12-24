@@ -4,9 +4,9 @@
  "privacy": "rooms by their code only: no photo, path, prompt or word of a photo is written here",
  "cap_usd": 5.0,
  "stop_usd": 4.7,
- "spent_usd": 2.2601,
+ "spent_usd": 2.4744,
  "by_provider": {
-  "google": 1.8611,
+  "google": 2.0754,
   "byteplus": 0.399
  },
  "stopped": {},
@@ -1555,6 +1555,122 @@
     },
     "stopped": null
    }
+  },
+  "c1-live-clean-composite-gemini-k4-google": {
+   "state": "generated",
+   "account": "google",
+   "mode": "live",
+   "model": "gemini",
+   "est_usd": 0.28,
+   "cost_usd": 0.11176,
+   "started": "2026-12-24T13:24:30+00:00",
+   "store": false,
+   "note": "the server's own path (live_local.py): the cost of every call of this provider in the run",
+   "updated": "2026-12-24T13:24:54+00:00",
+   "calls": [
+    {
+     "role": "see",
+     "model": "replay",
+     "usd": 0.0,
+     "s": 0.0,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "render",
+     "model": "gemini-3.1-flash-image",
+     "usd": 0.10326,
+     "s": 12.8,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "check",
+     "model": "gemini-3.8-flash",
+     "usd": 0.0085,
+     "s": 9.8,
+     "http": 200,
+     "fault": null
+    }
+   ],
+   "result": {
+    "picture": true,
+    "verdict": {
+     "pass": false,
+     "fails": [
+      {
+       "code": "room"
+      }
+     ],
+     "sizes": {
+      "1": [
+       {
+        "w": 0.95,
+        "h": 1
+       }
+      ],
+      "2": [
+       {
+        "w": 1.03,
+        "h": 0.95
+       }
+      ]
+     }
+    },
+    "run": {
+     "id": "r_1KqiICdEPLsxvTq4oeLbru",
+     "state": "done",
+     "error": null,
+     "tries": 1,
+     "counted": true,
+     "expires_at": "2026-12-25T13:24:31.416Z"
+    },
+    "stopped": null
+   }
+  },
+  "c1-live-clean-composite-gemini-k5-google": {
+   "state": "failed-billed",
+   "account": "google",
+   "mode": "live",
+   "model": "gemini",
+   "est_usd": 0.5,
+   "cost_usd": 0.10257,
+   "started": "2026-12-24T13:25:14+00:00",
+   "store": false,
+   "note": "the server's own path (live_local.py): the cost of every call of this provider in the run",
+   "updated": "2026-12-24T13:25:31+00:00",
+   "calls": [
+    {
+     "role": "see",
+     "model": "replay",
+     "usd": 0.0,
+     "s": 0.0,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "clean",
+     "model": "gemini-3.1-flash-image",
+     "usd": 0.10257,
+     "s": 13.6,
+     "http": 200,
+     "fault": null
+    },
+    {
+     "role": "see",
+     "model": "replay",
+     "usd": 0.0,
+     "s": 0.0,
+     "http": 200,
+     "fault": null
+    }
+   ],
+   "result": {
+    "picture": false,
+    "verdict": null,
+    "run": "bad_guide",
+    "stopped": null
+   }
   }
  },
  "events": [
@@ -1629,6 +1745,22 @@
   {
    "t": "2026-12-24T13:13:22+00:00",
    "msg": "c1-live-composite-gemini-k3: a picture, $0.1121"
+  },
+  {
+   "t": "2026-12-24T13:24:30+00:00",
+   "msg": "c1-live-clean-composite-gemini-k4: sending, up to $0.280"
+  },
+  {
+   "t": "2026-12-24T13:24:54+00:00",
+   "msg": "c1-live-clean-composite-gemini-k4: a picture, $0.1118"
+  },
+  {
+   "t": "2026-12-24T13:25:14+00:00",
+   "msg": "c1-live-clean-composite-gemini-k5: sending, up to $0.500"
+  },
+  {
+   "t": "2026-12-24T13:25:31+00:00",
+   "msg": "c1-live-clean-composite-gemini-k5: no picture, $0.1026"
   }
  ]
 }
