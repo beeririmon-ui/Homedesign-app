@@ -88,6 +88,7 @@ E2E_SPECS = ["e2e/mock13.spec.ts", "e2e/mock7.spec.ts", "e2e/pdp.spec.ts",  # FB
              "e2e/mock45.spec.ts",  # MOCK45 (FB131): the close-up's light, never a product's shape; no line on a product
              "e2e/mock48.spec.ts",  # MOCK48 (FB133.4): "בחר סגנון עיצוב", the step before the tour; links and returns are not stopped
              "e2e/mock49.spec.ts",  # MOCK49: the way to "עצב את החדר שלך" is in the preview only; the share build has no link
+             "e2e/design-your-room.spec.ts",  # MOCK52 (FB134, FB138): the page "עצב את החדר שלך" itself; every style sells something
              "e2e/mock43.spec.ts"]  # MOCK43 (FB130): the approved D0 first, no veil, cover-fit; every style's arrival lite; a phone's 3 MB
 KNOWN_FLAKES = [  # status/backlog-low.md: a failure here is reported as known, never as a pass or a block
     {"id": "MOCK11-L1", "file": "mock7.spec.ts", "title": re.compile(r"^FB20, the 3D wheel: the throw on a ring"),

@@ -18,7 +18,7 @@ import { factsOf } from '@hd/shared/room-design/place';
 import type { PxBox } from '@hd/shared/room-design/providers';
 import { focalPx } from '@hd/shared/room-design/scale';
 import { type ObjectKind, type Px, ROOM_STYLES, type RoomStyle } from '@hd/shared/room-design/types';
-import { product } from '../catalog';
+import { loadShopExtra, product, shopExtraReady } from '../catalog';
 import { mediaUrl } from '../media';
 import { defaultVariantId, variantView } from '../variants';
 import { membrane } from './glow';
@@ -176,10 +176,15 @@ let loading: Promise<Sample> | null = null;
 export const loadSample = (wide: boolean): Promise<Sample> => (loading ??= build(wide).catch((e: unknown) => ((loading = null), Promise.reject(e))));
 
 async function build(wide: boolean): Promise<Sample> {
+  // MOCK52: some of what this room sells is among the tour's products, a file of its own (catalog.ts loadShopExtra). On a
+  // second visit the pictures come from the browser's cache before that file is in, and a room read then had no prints
+  // for as long as the page lived (boho on a phone: no product at all, ₪0). No room without its products
   const [{ default: json }, { default: skusJson }] = await Promise.all([
     import('@generated/tour.living-room.warm-modern.json'),
     import('@generated/tour-skus.json'),
+    loadShopExtra(),
   ]);
+  if (!shopExtraReady.value) throw new Error("the shop's products did not load");
   const t = json as unknown as Tour;
   const skus = ((skusJson as unknown as Record<string, Record<string, Record<string, string>>>)[t.room] ?? {}) as Record<string, Record<string, string>>;
   // MOCK50: a phone composes 1920 too: it shows two thirds of the plate's width, on a screen of three px to one

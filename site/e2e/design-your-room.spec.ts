@@ -226,6 +226,42 @@ for (const [w, h] of [
     });
   });
 
+/**
+ * MOCK52: no style stands in the example with nothing to sell, on a phone (its nearer crop) and on a computer. The shop's
+ * products come late here, after the room's pictures, as on a second visit with the pictures in the browser's cache: the
+ * example read the room before they were in, and boho on a phone offered nothing, for ₪0.
+ */
+for (const [name, phone] of [
+  ['a phone, 390 × 844', true],
+  ['a computer', false],
+] as const)
+  test.describe(`every style of the example on ${name}`, () => {
+    const { deviceScaleFactor, userAgent, isMobile, hasTouch } = devices['iPhone 13'];
+    test.use(phone ? { viewport: { width: 390, height: 844 }, deviceScaleFactor, userAgent, isMobile, hasTouch } : { viewport: { width: 1440, height: 900 } });
+
+    test('has at least one product and a sum, also when the shop’s products are the last to load', async ({ page }) => {
+      let late = 0;
+      await page.route(/\/shop\/extra-[^/]+\.json$/, async (route) => {
+        late++;
+        await new Promise((ok) => setTimeout(ok, 4000));
+        await route.continue();
+      });
+      await toChoose(page);
+      expect(late, 'the shop’s products are a file of their own').toBe(1);
+      const styles = await page.locator('input[name=dr-style]').evaluateAll((l) => l.map((e) => (e as HTMLInputElement).value));
+      expect([...styles].sort()).toEqual(['boho', 'japandi', 'mediterranean', 'modern-country', 'nordic', 'warm-modern']);
+      const sold: Record<string, string> = {};
+      for (const s of styles) {
+        await page.locator(`label:has(input[name=dr-style][value=${s}])`).click();
+        await expect(page.locator('input[name=dr-style]:checked')).toHaveValue(s);
+        await expect(page.locator('button.dr-pin').first(), `${s}: a product on the photo`).toBeVisible();
+        expect(await sum(page), `${s}: the sum`).toBeGreaterThan(0);
+        sold[s] = `${await page.locator('button.dr-pin').count()} for ₪${(await sum(page)) / 100}`;
+      }
+      console.log(`the example on ${name}: ${JSON.stringify(sold)}`);
+    });
+  });
+
 test.describe('on a phone', () => {
   const { viewport, deviceScaleFactor, userAgent, isMobile, hasTouch } = devices['iPhone 13'];
   test.use({ viewport, deviceScaleFactor, userAgent, isMobile, hasTouch });
@@ -655,6 +691,8 @@ test.describe('on a computer', () => {
     await list.locator('h2').focus();
     await page.keyboard.press('Escape');
     await expect(list).toHaveCount(0);
+    // MOCK52: the list gives the focus back a frame after it closes: an Enter before that opened the list again
+    await expect(page.locator('.dr-sum')).toBeFocused();
     await page.locator('[data-go]').focus();
     await page.keyboard.press('Enter');
     await step(page, 'wow');
