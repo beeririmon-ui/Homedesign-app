@@ -1010,8 +1010,11 @@ describe('`clean-composite`: the room is stripped by one call, the page pastes, 
     expect(d.jobs.calls.map((c) => c.role)).toEqual(['see', 'render', 'check', 'check']);
     expect(d.jobs.days.get(DAY)!.held).toBe(0);
     // the second try is told what the look found, and what the page could not put right, in the designer's sentences
-    const again = await runJob(d, m.id, { ...seat, sizes: [{ n: cushions, ratio: 1.31 }] });
+    const again = await runJob(d, m.id, { ...seat, sizes: [{ n: cushions, ratio: 1.31 }], only: [cushions] });
     expect(again.ok && again.job).toMatchObject({ state: 'done', tries: 2 });
+    // it is asked for the cushion only: the rest is right and stays (the page keeps it from the first picture)
+    expect(renderer.calls[1]!.prompt).toMatch(/Everything else in the picture is right as it is: every other product stays exactly where it is[^\n]*\.$/);
+    expect(renderer.calls[0]!.prompt).not.toContain('Everything else in the picture is right');
     expect(renderer.calls[1]!.prompt).toContain(`Item ${cushions} came out 1.31 times as wide as its pasted picture: draw it narrower`);
     expect(renderer.calls[1]!.prompt).toContain(`Item ${cushions} still looks like a flat cut-out: draw it anew as a filled, soft cushion`);
     // look 2, no try left: only the weave is wrong: its own pasted pixels, which are looked at too
@@ -1036,6 +1039,52 @@ describe('`clean-composite`: the room is stripped by one call, the page pastes, 
     const unseen = await runLook(quiet, q.id, page);
     expect(unseen.ok && unseen.soft.every((x) => x.next === 'show')).toBe(true);
     expect(quiet.jobs.calls.map((c) => c.role)).toEqual(['see', 'render']);
+  });
+  it('a second try for some products is judged for them only: another thing elsewhere in it is never shown, and fails nothing', async () => {
+    // n1 (2026-12-24): the second try, asked for the cushions, drew a second basket in front of the lamp
+    const d = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'clean-composite', ROOM_DESIGN_CHECK: 'enforce' }), guest_uses: 4 } });
+    const bad = { lamp: true, cushion: false };
+    d.models = fakeModels({
+      checker: new (class extends FakeChecker {
+        override async check(call: Parameters<FakeChecker['check']>[0]) {
+          this.calls.push(call);
+          const items = [...d.jobs.jobs.values()].at(-1)!.body!.plan.items;
+          const products = items.map((i) => {
+            const small = i.lamp && bad.lamp ? 0.78 : 1;
+            return {
+              there: true,
+              same: 90,
+              whole: true,
+              rests: true,
+              pasted: false,
+              weave: true,
+              colour: true,
+              count: true,
+              real: !(i.kind === 'cushions' && bad.cushion),
+              boxes: i.shapes.map(({ box: [x, y, w, h] }) =>
+                [((y + h * (1 - small)) / 1536) * 1000, (x / 2048) * 1000, ((y + h) / 1536) * 1000, ((x + w * small) / 2048) * 1000].map(Math.round),
+              ),
+            };
+          });
+          return { answer: { ...verdict(), gone: [], extra: bad.lamp ? 1 : 0, products }, model: 'fake', cost_usd_micros: 9_000 };
+        }
+      })([]),
+    });
+    const m = await made(d);
+    const put = m.plan.pieces!.map((p) => ({ n: p.n, box: p.box }));
+    const seat = { photo: jpeg(), guide: jpeg(2048, 1536, 5), pasted: put };
+    const cushions = m.plan.lines.find((l) => l.icon === 'cushions')!.n!;
+    // asked for the cushions only, the picture passes although its lamp is small and a thing was added: neither is shown
+    const out = await runJob(d, m.id, { ...seat, only: [cushions] });
+    expect(out.ok && out.job).toMatchObject({ state: 'done', tries: 1 });
+    expect((await d.jobs.get(m.id))!.verdict).toMatchObject({ pass: true, fails: [] });
+    // a fault of the cushion itself still fails it; and a whole try, with no `only`, is judged whole
+    bad.cushion = true;
+    const other = await made(d);
+    expect(await runJob(d, other.id, { ...seat, only: [cushions] })).toMatchObject({ ok: false, failed: 'gate' });
+    bad.cushion = false;
+    const whole = await made(d);
+    expect(await runJob(d, whole.id, seat)).toMatchObject({ ok: false, failed: 'gate' });
   });
   it("a photo that is not the plan's is refused, and the setting reads", async () => {
     const d = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'clean-composite' }), guest_uses: 2 } });

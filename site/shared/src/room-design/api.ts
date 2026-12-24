@@ -138,10 +138,18 @@ export type RunMeta = {
   /** `composite`: where the page really pasted each piece, in px of the photo: the prompt's percentages are of these boxes */
   pasted?: { n: number; box: PxBox }[];
   /**
-   * FB144, with a second run: a soft product whose drawn width the page could not put right (outside SOFT_FIX's `fix`, or
-   * its height after the scaling outside `h_after`): how many times as wide as its pasted picture it came out
+   * With a second run: a product whose size the page's gate refused: a soft one whose drawn width it could not put right
+   * (outside SOFT_FIX's `fix`, or its height after the scaling outside `h_after`), a hard one that grew or shrank: how many
+   * times its pasted size it came out
    */
   sizes?: { n: number; ratio: number }[];
+  /**
+   * With a second run: the products it is asked for. The page keeps every other product from the first picture, in its own
+   * place (n1, 2026-12-24: a second try that was asked for the cushions drew a second basket in front of a lamp that had
+   * passed). The second try's words then say that the rest is right and stays, and the reader's verdict on that picture
+   * holds for these products only
+   */
+  only?: number[];
   /** FB144, with 'look': the soft products that this picture shows by their own pasted pixels (the fallback) */
   own?: number[];
   /** FB144, with 'look': how far the page measured each soft product's hue from the pasted one (Lab), for the colour's own fix */

@@ -216,6 +216,69 @@ class Harness(unittest.TestCase):
         # the page's own limits are the server's (check.ts SOFT_FIX)
         self.assertEqual(LL.SOFT_FIX['cushions'], dict(keep=(0.95, 1.03), fix=(0.85, 1.25), h_after=(0.90, 1.03)))
 
+    def test_a_second_try_never_replaces_what_passed_and_a_foreign_thing_fails_its_region(self):
+        # n1 (2026-12-24): the second try, asked for the cushions, drew a second basket in front of a lamp that had passed
+        import tempfile
+        import cv2
+        import numpy as np
+        rng = np.random.default_rng(21)
+        base = cv2.GaussianBlur(rng.integers(90, 200, (480, 640, 3), dtype=np.uint8), (0, 0), 2)
+        boxes = {1: [120, 200, 80, 120], 2: [420, 220, 90, 100]}
+        colour = {1: np.float32([200, 215, 230]), 2: np.float32([110, 150, 190])}
+
+        def room(things, stranger=False):
+            im = base.astype(np.float32)
+            for n, c in things.items():
+                x, y, w, h = boxes[n]
+                im[y:y + h, x:x + w] = c + rng.normal(0, 2, (h, w, 3))
+            if stranger:                                                 # another woven thing, right beside product 1
+                yy, xx = np.mgrid[250:330, 205:240]
+                im[250:330, 205:240] = np.float32([120, 170, 210]) + (((xx + yy) // 3 % 2) * 40 - 20)[..., None]
+            return im.clip(0, 255).astype(np.uint8)
+        label = np.zeros(base.shape[:2], np.uint8)
+        for k, n in enumerate(boxes):
+            x, y, w, h = boxes[n]
+            label[y:y + h, x:x + w] = k + 1
+        regions = [dict(of='in', box=[b[0] - 50, b[1] - 30, b[2] + 100, b[3] + 60], own=b, keep=[]) for b in boxes.values()]
+        first = room(colour)
+        second = room({1: np.float32([90, 90, 200]), 2: colour[2] + np.float32([0, 20, -10])}, stranger=True)   # product 1 drawn wrong, 2 changed
+        with tempfile.TemporaryDirectory() as d:
+            for name, im in (('cleaned.png', base), ('first.png', first), ('second.png', second), ('pasted-mask.png', label)):
+                cv2.imwrite(os.path.join(d, name), im)
+            with open(os.path.join(d, 'composed-input.jpg'), 'wb') as f:
+                f.write(PL.jpeg_bytes(room(colour), 97))
+            PL.save(os.path.join(d, 'pasted.json'), [dict(n=1, kind='vase', box=boxes[1]), dict(n=2, kind='bowl', box=boxes[2])])
+            args = (os.path.join(d, 'cleaned.png'), os.path.join(d, 'second.png'), regions)
+            alone = cv2.imread(LL.page_picture(d, *args))
+            found = PL.load(os.path.join(d, 'strangers.json'))
+            both = cv2.imread(LL.page_picture(d, *args, take={1: os.path.join(d, 'first.png')}, name='both.jpg'))
+        mid = lambda im, n: im[boxes[n][1] + 30:boxes[n][1] + 60, boxes[n][0] + 30:boxes[n][0] + 50].reshape(-1, 3).mean(0)
+        # the foreign thing is found in product 1's region, and none in product 2's
+        self.assertGreater(found['1'], LL.STRANGER * 80 * 120)
+        self.assertEqual(found['2'], 0)
+        # product 1 is shown from the try in which it passed, product 2 from the second; the foreign thing beside 1 is gone
+        self.assertLess(float(np.abs(mid(both, 1) - mid(first, 1)).max()), 8)
+        self.assertLess(float(np.abs(mid(both, 2) - mid(alone, 2)).max()), 4)
+        self.assertLess(float(np.abs(both[260:320, 210:235].astype(int) - first[260:320, 210:235].astype(int)).mean()), 8)
+        self.assertGreater(float(np.abs(alone[260:320, 210:235].astype(int) - first[260:320, 210:235].astype(int)).mean()), 25)
+        # light alone is no foreign thing: the same room a fifth lighter in a patch
+        lit = base.astype(np.float32)
+        lit[200:330, 200:300] *= 1.25
+        as_lab = lambda im: cv2.cvtColor(np.clip(im, 0, 255).astype(np.float32) / 255, cv2.COLOR_BGR2Lab)
+        area = np.zeros(base.shape[:2], bool)
+        area[170:350, 70:320] = True
+        self.assertEqual(LL.strangers(as_lab(lit), as_lab(base), area, label == 1), 0)
+
+    def test_a_cushion_is_measured_between_its_upper_corner_tips_without_loose_threads(self):
+        import numpy as np
+        m = np.zeros((300, 300), np.uint8)
+        m[60:240, 70:230] = 1                       # the body, 160 wide
+        m[60:100, 46:70] = m[60:100, 230:254] = 1   # pinched corners: two ears, 24 px out on each side at the top
+        m[40:60, 46:49] = m[120:123, 20:70] = 1     # loose threads of a fringe
+        w, h, box = LL.soft_width(m)
+        self.assertAlmostEqual(w, 208, delta=8)     # tip to tip, not the body and not the threads
+        self.assertAlmostEqual(h, 180, delta=4)
+
     def test_a_cushions_placeholder_has_a_clean_rim(self):
         import numpy as np
         m = np.zeros((300, 300), np.float32)

@@ -545,6 +545,9 @@ export const AGAIN_COMPOSITE = {
     'Keep the exact framing of image 1: nothing moves, and nothing changes but the things that leave and the light, the cut edge and the shadow of the pasted products',
   // כ3: with a soft product the sentence on the framing names it too
   framing_soft: ', and the cushions and throws that are drawn anew in their places',
+  // DRAFT for the designer (after n1): a second try is asked for some products only, and the page keeps the others from the first
+  // picture. The model is told so, so that it does not redo, move or double what is right
+  rest: 'Everything else in the picture is right as it is: every other product stays exactly where it is, as big as it is and one of each, and nothing is added',
   // the designer's two (FB144): a soft product that came out too wide, and one that still looks like a cut-out
   soft_size: 'Item {k} came out {ratio} times as wide as its pasted picture: draw it narrower, no wider than that picture, just as full and soft',
   soft_flat:

@@ -41,7 +41,16 @@ import { itemJobs } from '@hd/shared/room-design/items';
 import { ICON_ROOMS, type IconId, type Menu, iconMenu } from '@hd/shared/room-design/icons';
 import { jpegSize, stripJpeg } from '@hd/shared/room-design/jpeg';
 import { NotEnabledError, type Picture, ProviderError, type RoomPhoto, type Spent } from '@hd/shared/room-design/providers';
-import { type Pasted, type RenderMode, SOFT_KINDS, buildPrompt, compositePrompt, isSoft, promptProblems } from '@hd/shared/room-design/render-prompt';
+import {
+  AGAIN_COMPOSITE,
+  type Pasted,
+  type RenderMode,
+  SOFT_KINDS,
+  buildPrompt,
+  compositePrompt,
+  isSoft,
+  promptProblems,
+} from '@hd/shared/room-design/render-prompt';
 import { RoomDiagnosisSchema } from '@hd/shared/room-design/schema';
 import { ROOM_STYLES, type RoomStyle, type RoomType } from '@hd/shared/room-design/types';
 import type { RoomCatalog } from './catalog';
@@ -408,8 +417,10 @@ export async function runJob(
     pasted?: readonly Pasted[];
     /** `clean-composite`: the stripped room the page pasted onto, at the photo's size: what the second reader compares the picture with */
     clean?: Uint8Array | null;
-    /** FB144: a soft product whose drawn width the page could not put right, for the second try's words */
+    /** a product whose size the page's gate refused, for the second try's words */
     sizes?: readonly { n: number; ratio: number }[];
+    /** a second try: the products it is asked for; the page keeps the rest from the first picture */
+    only?: readonly number[];
   },
 ): Promise<RunResult> {
   if (!d.models) return { ok: false, refused: 'not_enabled' };
@@ -473,16 +484,19 @@ export async function runJob(
   const redrawn = composite && !!q.pasted && plan.items.some((i) => isSoft(i.kind));
   // the second try's words: what the last look found wrong with the soft products and what the page could not put right
   // (FB144), then the page's own codes; three sentences at the most
-  const softFails: Fail[] = redrawn
-    ? [
-        ...(q.sizes ?? []).filter((x) => plan.items.some((i) => i.n === x.n && isSoft(i.kind))).map((x): Fail => ({ code: 'size', ...x })),
-        ...(job.body.soft_fails ?? []),
-      ]
+  const only = composite && q.only?.length ? q.only.filter((n) => plan.items.some((i) => i.n === n)) : [];
+  const pageFails: Fail[] = composite
+    ? [...(q.sizes ?? []).filter((x) => plan.items.some((i) => i.n === x.n)).map((x): Fail => ({ code: 'size', ...x })), ...(job.body.soft_fails ?? [])]
     : [];
+  // (when the try is for some products only, the last sentence says that the rest is right and stays: two of what failed, and it)
+  const rest = only.length && only.length < plan.items.length ? [AGAIN_COMPOSITE.rest] : [];
   const asked = [
-    ...(softFails.length ? againWords(softFails, [], compositePrompt(plan.picture, plan.items, []).stills, true) : []),
-    ...(q.again?.length ? clientAgain(q.again, composite, redrawn) : []),
-  ].slice(0, 3);
+    ...[
+      ...(pageFails.length ? againWords(pageFails, [], compositePrompt(plan.picture, plan.items, []).stills, true) : []),
+      ...(q.again?.length ? clientAgain(q.again, composite, redrawn) : []),
+    ].slice(0, 3 - rest.length),
+    ...rest,
+  ];
   let again: string[] | undefined = asked.length ? asked : undefined;
   let result: Picture | null = null;
   let error: JobError | null = null;
@@ -561,6 +575,12 @@ export async function runJob(
       const read = r.ok ? readCheck(r.value.answer, image) : null;
       // a reader that did not answer judges nothing: the picture is not failed for it
       verdict = read ? judgeCheck(read, all, gone, image, composite && !!q.pasted, redrawn ? 'raw' : null) : null;
+      // a try for some products only is judged for them only: the page keeps the others from the first picture, and puts
+      // the stripped room back outside every region, so another thing or a change elsewhere in this picture is never shown
+      if (verdict && only.length) {
+        const fails = verdict.fails.filter((f) => ('n' in f && f.code !== 'extra' ? only.includes(f.n) : f.code === 'framing' || f.code === 'marks'));
+        verdict = { ...verdict, fails, pass: fails.length === 0 };
+      }
       if (s.check === 'enforce' && verdict && !verdict.pass) pass = false;
     } else if (reshaped) verdict = { pass: false, fails: [{ code: 'framing' }], sizes: {} };
     if (pass) {

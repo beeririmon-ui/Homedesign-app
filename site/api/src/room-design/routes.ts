@@ -214,6 +214,7 @@ export function roomDesign(w: Wiring): Hono<AppEnv> {
             ...(meta.again ? { again: meta.again } : {}),
             ...(meta.pasted ? { pasted: meta.pasted } : {}),
             ...(meta.sizes ? { sizes: meta.sizes } : {}),
+            ...(meta.only ? { only: meta.only } : {}),
             clean: await fileOf(f, 'clean'),
           });
     if (out.ok) {

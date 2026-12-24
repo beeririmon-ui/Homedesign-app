@@ -104,6 +104,7 @@ export const RunMetaSchema = z.object({
     .array(z.object({ n: z.number().int().min(1).max(40), ratio: z.number().min(0.2).max(5) }))
     .max(8)
     .optional(),
+  only: z.array(z.number().int().min(1).max(40)).max(8).optional(),
   own: z.array(z.number().int().min(1).max(40)).max(8).optional(),
   drift: z
     .array(z.object({ n: z.number().int().min(1).max(40), dab: z.number().min(0).max(200) }))

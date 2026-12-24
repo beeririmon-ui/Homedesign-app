@@ -70,8 +70,10 @@ type In = {
   /** 'look': the soft products this picture shows by their own pasted pixels (the fallback), and each one's measured hue drift */
   look_own?: number[];
   look_drift?: { n: number; dab: number }[];
-  /** a second try: the soft products whose drawn width the page could not put right */
+  /** a second try: the products whose size the page could not put right */
   sizes?: { n: number; ratio: number }[];
+  /** a second try: the products it is asked for; what passed in the first is kept by the page from the first picture */
+  only?: number[];
   /**
    * What an earlier run of this tool left in its job, in a process that is gone: how many tries were used, and what the
    * last look found wrong with the soft products (the words of the second try are made of it)
@@ -447,9 +449,10 @@ try {
                       ? { drift: input.look_drift }
                       : {}),
                   }
-                : input.sizes?.length
-                  ? { sizes: input.sizes }
-                  : {}),
+                : {
+                    ...(input.sizes?.length ? { sizes: input.sizes } : {}),
+                    ...(input.only?.length ? { only: input.only } : {}),
+                  }),
               pasted: (
                 JSON.parse(readFileSync(input.pasted_file, "utf8")) as {
                   n: number;
