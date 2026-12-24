@@ -65,8 +65,18 @@ type In = {
   clean_file?: string;
   /** `clean-composite`: 'clean' stops after the first call and writes the stripped room (cleaned.jpg) for the paste */
   stage?: "clean" | "look";
-  /** 'look': composed.jpg, the picture the page finally shows (a cushion by its own pixels), for the second reader */
+  /** 'look': composed.jpg, the picture the page finally shows (a drawn cushion at its pasted size), for the second reader */
   look_file?: string;
+  /** 'look': the soft products this picture shows by their own pasted pixels (the fallback), and each one's measured hue drift */
+  look_own?: number[];
+  look_drift?: { n: number; dab: number }[];
+  /** a second try: the soft products whose drawn width the page could not put right */
+  sizes?: { n: number; ratio: number }[];
+  /**
+   * What an earlier run of this tool left in its job, in a process that is gone: how many tries were used, and what the
+   * last look found wrong with the soft products (the words of the second try are made of it)
+   */
+  seed?: { tries?: number; soft_fails?: { code: string; n: number }[] };
   /** "הבא": the product the visitor turned an icon to, `icon:<id>` to its product id (a run with another cushion) */
   chosen?: Record<string, string>;
   /** `items`: the folder where live_local.py wrote crop-<n>.jpg (and guide-<n>.jpg when it draws the guide) */
@@ -429,7 +439,17 @@ try {
       : job.plan.composed && input.pasted_file
         ? {
             meta: JSON.stringify({
-              ...(input.stage === "look" ? { stage: "look" } : {}),
+              ...(input.stage === "look"
+                ? {
+                    stage: "look",
+                    ...(input.look_own?.length ? { own: input.look_own } : {}),
+                    ...(input.look_drift?.length
+                      ? { drift: input.look_drift }
+                      : {}),
+                  }
+                : input.sizes?.length
+                  ? { sizes: input.sizes }
+                  : {}),
               pasted: (
                 JSON.parse(readFileSync(input.pasted_file, "utf8")) as {
                   n: number;
@@ -464,7 +484,17 @@ try {
   });
   // 'look': the picture was made by an earlier run of this tool, in a process that is gone: this job is told that it has one
   if (input.stage === "look")
-    Object.assign(jobs.jobs.get(job.id)!, { state: "done", tries: 1 });
+    Object.assign(jobs.jobs.get(job.id)!, {
+      state: "done",
+      tries: input.seed?.tries ?? 1,
+    });
+  else if (input.seed && input.stage !== "clean") {
+    // a second try: the job is told of its first, and of what the look found
+    const row = jobs.jobs.get(job.id)!;
+    row.tries = input.seed.tries ?? row.tries;
+    if (row.body && input.seed.soft_fails)
+      row.body.soft_fails = input.seed.soft_fails as never;
+  }
   const rres = await call(
     "POST",
     `jobs/${job.id}/run`,
@@ -481,7 +511,11 @@ try {
     const look = (await rres.json()) as LookResult;
     Object.assign(out.run as object, {
       job: look.job,
-      look: { list_only: look.list_only, message_he: look.message_he },
+      look: {
+        soft: look.soft,
+        list_only: look.list_only,
+        message_he: look.message_he,
+      },
     });
   } else if (rres.ok && rres.headers.get("x-room-parts")) {
     const all = new Uint8Array(await rres.arrayBuffer());

@@ -167,6 +167,67 @@ class Harness(unittest.TestCase):
         # and outside the product's region the room is the room, px for px (PNG in, JPEG out: within a few levels)
         self.assertLess(float(np.abs(shown[:150].astype(int) - base[:150].astype(int)).mean()), 3)
 
+    def test_a_drawn_cushion_is_brought_to_its_pasted_width_by_one_scale(self):
+        # FB144: the model draws the cushion anew, a little wider; the page scales it about its base, and the room comes back around it
+        import tempfile
+        import cv2
+        import numpy as np
+        rng = np.random.default_rng(3)
+        base = cv2.GaussianBlur(rng.integers(120, 215, (480, 640, 3), dtype=np.uint8), (0, 0), 2)
+        box = [270, 190, 100, 100]
+        x, y, w, h = box
+        green = np.float32([125, 165, 130])
+
+        def room_with(wide, tall, shadow=True):
+            im = base.astype(np.float32)
+            x0, y0 = x + w // 2 - wide // 2, y + h - tall
+            if shadow:
+                im[y0 + 10:y + h, x0 + wide:x0 + wide + 14] *= 0.8      # the shadow it throws on the backrest, away from the light
+            im[y0:y + h, x0:x0 + wide] = green + rng.normal(0, 3, (tall, wide, 3))
+            return im.clip(0, 255).astype(np.uint8)
+        label = np.zeros(base.shape[:2], np.uint8)
+        label[y:y + h, x:x + w] = 1
+        regions = [dict(of='in', box=[x - 30, y - 30, w + 60, h + 50], own=box, keep=[])]
+
+        def page(wide, tall):
+            with tempfile.TemporaryDirectory() as d:
+                for name, im in (('cleaned.png', base), ('result.png', room_with(wide, tall)), ('pasted-mask.png', label)):
+                    cv2.imwrite(os.path.join(d, name), im)
+                with open(os.path.join(d, 'composed-input.jpg'), 'wb') as f:
+                    f.write(PL.jpeg_bytes(room_with(w, h, False), 97))
+                PL.save(os.path.join(d, 'pasted.json'), [dict(n=2, kind='cushions', box=box)])
+                shown = cv2.imread(LL.page_picture(d, os.path.join(d, 'cleaned.png'), os.path.join(d, 'result.png'), regions))
+                return shown, PL.load(os.path.join(d, 'soft.json'))[0]
+
+        def width(im):
+            lab = cv2.cvtColor(im[y - 30:y + h + 5, x - 40:x + w + 40].astype(np.float32) / 255, cv2.COLOR_BGR2Lab)
+            return int((lab[60:100, :, 1] < -8).mean(0).__gt__(0.5).sum())
+        shown, how = page(112, 108)
+        self.assertEqual((how['by'], how['did']), ('outline', 'scaled'))
+        self.assertAlmostEqual(how['w'], 1.12, delta=0.03)
+        self.assertAlmostEqual(width(shown), 100, delta=3)                       # its pasted width again
+        self.assertTrue(0.9 <= how['h_after'] <= 1.03, how)
+        # no ring is left where the wider cushion was: left of the smaller one the room is the room again
+        ring = shown[y + 20:y + 80, x - 6:x - 2].astype(int) - base[y + 20:y + 80, x - 6:x - 2].astype(int)
+        self.assertLess(float(np.abs(ring).mean()), 6)
+        # a width within 0.95 to 1.03 of the pasted one is not touched; one past 1.25 is to be asked for again
+        self.assertEqual(page(102, 101)[1]['did'], 'kept')
+        self.assertEqual(page(134, 120)[1]['did'], 'again')
+        # the page's own limits are the server's (check.ts SOFT_FIX)
+        self.assertEqual(LL.SOFT_FIX['cushions'], dict(keep=(0.95, 1.03), fix=(0.85, 1.25), h_after=(0.90, 1.03)))
+
+    def test_a_cushions_placeholder_has_a_clean_rim(self):
+        import numpy as np
+        m = np.zeros((300, 300), np.float32)
+        m[40:260, 40:260] = 1
+        for i in range(40, 260, 7):                                            # a fringe: thin threads all around
+            m[i:i + 2, 28:40] = m[i:i + 2, 260:272] = m[28:40, i:i + 2] = 1
+        t = LL.tidy_soft(m)
+        self.assertEqual(float(t[30:38, :].sum() + t[:, 30:38].sum() + t[:, 262:270].sum()), 0.0)   # the fringe is gone
+        self.assertEqual(float((t > m).sum()), 0.0)                             # nothing was added
+        self.assertGreater(float(t[60:240, 60:240].mean()), 0.999)             # the cloth is whole
+        self.assertLess(float(t[40:46, 100:200].mean()), 0.2)                   # and its rim is drawn in
+
     def test_a_lit_shade_may_glow_warmer_and_nothing_else_may(self):
         # k8 (2026-12-24), as tone_kept reads it: the shade went 8.9 warmer and is 11 lighter than the wall beside it
         shade = dict(part='shade', was=[90.5, 1.9, 11.5], dL=-2.0, dab=8.9, da=3.2, db=8.3, now=90.6, wall=79.6)

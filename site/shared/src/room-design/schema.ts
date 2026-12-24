@@ -100,6 +100,15 @@ export const RunMetaSchema = z.object({
     .array(z.object({ n: z.number().int().min(1).max(40), box: z.tuple([px, px, px, px]) }))
     .max(40)
     .optional(),
+  sizes: z
+    .array(z.object({ n: z.number().int().min(1).max(40), ratio: z.number().min(0.2).max(5) }))
+    .max(8)
+    .optional(),
+  own: z.array(z.number().int().min(1).max(40)).max(8).optional(),
+  drift: z
+    .array(z.object({ n: z.number().int().min(1).max(40), dab: z.number().min(0).max(200) }))
+    .max(8)
+    .optional(),
 }) satisfies z.ZodType<RunMeta>;
 export const FailSchema = z.object({ codes: z.array(z.enum(CLIENT_FAILS)).min(1).max(3) });
 

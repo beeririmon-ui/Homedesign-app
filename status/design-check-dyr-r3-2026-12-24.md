@@ -257,3 +257,46 @@
 - **קצה השמיכה של המבקר נעלם** מאחורי רגלי המנורה, ונשאר כתם אדמדם על הרצפה (כ-1660–1715, 1045). בצילום הוא יורד עד הרצפה, ב-x כ-1715. להחזיר אותו מהצילום, מאחורי הרגליים; לבדוק גם את ההדבקה, כי הכתם כבר שם.
 
 **ההרצה הבאה בתשלום, אחת:** אותו חדר ואותו מסלול מלא, עם **כרית צבעונית או כהה** במקום הלבנה, ואותם מנורה וסל. הכרית הלבנה מסתירה קצה בהיר, והתיקון נבנה עליה; כרית אחרת תראה אם הוא מחזיק. שולחים רק אחרי שהתיקונים כאן עברו 7.5 על k8 ב-$0. עברה בניסיון ראשון: עוברים לחדר השני. נכשלה רק בכריות: עוברים לחדר השני עם חפצים קשיחים בלבד.
+
+## המשך: כריות טבעיות (FB144)
+
+**השורה התחתונה:** מאשר, המודל מצייר את הכרית. זה מבטל את הו1, הו2 ואת "B היא ברירת המחדל". **הו1 שלי הייתה חלק מהבעיה:** ב-k9b גם הכרית של המודל (`result.jpg`) נראית גזורה, כי ביקשתי ממנו לא למלא אותה ולא לגעת בפינות.
+
+### 1. למה B נראית גזורה
+1. **ריבוע שטוח:** צדדים ישרים, בלי בטן ובלי פינות רכות. היא עומדת זקופה ולא נשענת.
+2. **אור אחיד:** כתם השמש והצל שעל הספה נעצרים בקצה הכרית, והאריג חד ושווה בכולה.
+3. **אין משקל:** התחתית קו ישר, המושב לא שוקע, ועל המשענת מאחור אין צל רך אלא הילה דקה.
+4. **הקצה:** הפרנזים של הכרית הירוקה נגוסים, עם נקודות לבנות. הן כבר ב-`composed-input.jpg`, והמודל העתיק אותן. **חובה לנקות בקלט.** בעין גם הירוק בהדבקה מנטה יותר מצילום הסטודיו; למדוד ולתקן לפני התשלום.
+
+### 2. הנוסח לכרית (מחליף את הו1)
+- **כ1. `items`, בסוף, רק כשיש כרית או שמיכה:** ` This does not hold for a cushion or a throw: its pasted picture is only a placeholder that shows which product it is, where it lies and how big it is. You draw it anew as a real, soft thing in this room, as told below.`
+- **כ2. `finish_cushion`** ← ` A cushion is drawn anew, in the place of its pasted picture: the flat cut-out is gone and a real cushion sits there, photographed together with the sofa. It is well filled: its middle swells softly toward the camera, its sides curve in a little between the corners, and its corners are soft and slightly pinched. It leans back into the backrest, so its top is a little farther away than its base. The seat gives a little under its weight, and its lowest edge sinks slightly into the seat. The backrest behind it carries a soft shadow on the side away from the light, and a darker, narrow one lies under it on the seat. The room's light models it: the side toward the light is brighter, the other side and the lower part fall into soft shade, and where a patch of sun or a shadow crosses the sofa or the wall there, it goes on across the cushion and bends over its swelling. The cloth has a few small natural creases near the corners, and its outline is as soft as the outline of the sofa. What stays is the product of its studio photo: its own colour, its weave or pattern, its seam, piping or fringe. The rows of the weave run the same way across the cloth as in the studio photo, and there are as many of them from side to side: not larger, not coarser and not turned diagonal. It is a square cushion, seen from the front with its base level on the seat, not turned as in the studio photo. There is one cushion at each pasted place and no other. Its size is that of the pasted picture: its widest point, from corner tip to corner tip, is not wider than the pasted cushion, and its top is not higher. The filling makes it fuller toward the camera, never wider.`
+- **כ3. סתירות להסיר בשאר הטקסט, כשיש מוצר רך:**
+  - `finish`: `Each pasted product was cut out` ← `Each pasted product, other than a cushion or a throw, was cut out`
+  - `angle`: `do not turn them.` ← `do not turn them; a cushion or a throw follows the sofa it lies on.`
+  - `AGAIN_COMPOSITE.framing`: `and the shadow of the pasted products` ← `and the shadow of the pasted products, and the cushions and throws that are drawn anew in their places`
+- **ניסיון חוזר:** גודל: `Item {k} came out {ratio} times as wide as its pasted picture: draw it narrower, no wider than that picture, just as full and soft`. מודבק: `Item {k} still looks like a flat cut-out: draw it anew as a filled, soft cushion that leans on the backrest, sinks a little into the seat and carries the room's light and shadow`. לאריג: `againProduct` הקיים.
+
+### 3. שמיכה מקופלת (מחליף את הו2)
+- **כ4. `finish_throw`** ← ` A folded throw is drawn anew in the place of its pasted picture, as a real, soft cloth: its folded edges are round and not quite even, its layers rest on one another with thin soft shadows between them, it follows the seat under it and presses it a little, and the room's light and any patch of sun go on across it. What stays is the product of its studio photo: its colour, its weave and the scale of that weave, its fringe or hem, and the way it is folded. It stays folded and in its place, not opened, spread or hung over anything, and it is no wider and no thicker than its pasted picture. There is one throw at that place and no other.`
+
+### 4. תיקון הגודל בקוד: מאושר, עם שינויים
+- **קנה מידה אחיד, לפי הרוחב,** ולא רוחב וגובה בנפרד: מתיחה מעוותת אריג ופינות. מודדים בין קצות הפינות העליונות, בלי צל. אחרי התיקון הגובה צריך להיות ‎×0.90–1.03 מההדבקה; אם לא, ניסיון חוזר.
+- **‎×0.95–1.03: לא נוגעים.** ‎×0.85–0.95 ו-‎×1.03–1.25: מתקנים לרוחב ההדבקה. מחוץ לזה, או כשהמסכה של הכרית לא נקייה: ניסיון חוזר.
+- **העוגן:** מרכז הבסיס. **כשחפץ מכסה צד של הכרית (כאן השמיכה בימין), העוגן הוא הנקודה שבה הוא פוגש את הבסיס,** אחרת ייפתח רווח ביניהם. החפץ שלפניה מצויר אחרון.
+- **הטבעת:** מהחדר המופשט, *כשהצל מוכפל עליה*. הצל הוא היחס המטושטש בין התוצאה לחדר המופשט, רק מה שמחשיך, מוקטן ומוזז עם הכרית. מעבר של 20–30 פיקסלים אל התוצאה. קצה הכרית עצמו מרוכך ב-1–1.5 פיקסלים. **השקע במושב** זז עם הכרית: רצועה של כ-10 פיקסלים מתחת לבסיס באה מהתוצאה.
+- **שמיכה:** אותו דבר, ‎×0.90–1.15, והעוגן מרכז הקצה הקדמי.
+
+### 5. הקורא השני, ומתי גיבוי
+בודק מול צילום הסטודיו, על התמונה המורכבת *אחרי* תיקון הגודל:
+- `same` 70 ומעלה, ובנפרד: `weave: true when the weave or pattern has the same kind, direction and scale as in the studio photo; when it is too small to see, true` ו-`colour: true when the cloth has the same colour, allowing for the light of the room`
+- `count`: כרית אחת בכל מקום, ואין נוספת.
+- `rests`: יושבת על המושב ונשענת, לא מרחפת.
+- `real: true when it looks photographed together with the sofa: filled, with light and shade of this room, a soft outline, a shadow on the backrest and under it. false when it looks like a flat picture stuck on the sofa`
+
+**מה עושים כשנכשל:** (1) רק הצבע, עד 8 בגוון: מחזירים בקוד את הגוון מצילום הסטודיו, והבהירות מהתוצאה. (2) כל השאר: ניסיון חוזר אחד. (3) עדיין רק האריג או הצבע נכשלים: גיבוי בפיקסלים שלנו, ומוצג רק אם גם הוא מקבל `real`. B של k8 ו-k9b לא עוברת את זה. (4) `real`, `rests` או `count` נכשלים, או שגם הגיבוי נכשל: הכרית רק ברשימה, והמקום שלה מהחדר המופשט.
+
+### 6. חפצים קשיחים ב-k9b
+**הסל כן, מעט; המנורה כמעט לא.** הסל מואר שווה מכל צד בפינה מוצלת, והמגע שלו ברצפה חלש. להוסיף ב-`finish`, לפני `{cushion}`: ` A hard product keeps its shape but not its studio light: its side away from the light is clearly darker than its side toward it, its lower part takes on the shade of the corner it stands in, and right under its foot the floor is as dark as the darkest gap under the furniture beside it; only the lit shade of a lamp keeps its glow.`
+
+**ההרצה הבאה:** הכרית הירוקה (פרנזים וצבע, המקרה הקשה), אחרי ניקוי הקצה והצבע בקלט. עובר: 7.5 בעין ב-‎×1 וב-‎×2, ואף אחד לא אומר "מודבק".

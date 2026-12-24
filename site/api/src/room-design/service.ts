@@ -21,16 +21,16 @@ import { hmacHex, randomToken, sha256Hex, timingSafeEqualHex } from '@hd/shared'
 import { CONSENT_VERSION, type DiagnoseView, type JobCreated, type JobError, type JobRequest, type JobView, type PlanView } from '@hd/shared/room-design/api';
 import { guessScale } from '@hd/shared/room-design/auto-scale';
 import {
-  OWN_PIXELS,
   type ClientFail,
+  type Fail,
+  type SoftLook,
   type Verdict,
   againWords,
   checkPrompt,
   checkSchema,
   clientAgain,
   judgeCheck,
-  listOnly,
-  ownPixels,
+  lookSoft,
   readCheck,
 } from '@hd/shared/room-design/check';
 import { type DesignPlan, designPlan } from '@hd/shared/room-design/design-plan';
@@ -38,10 +38,10 @@ import { type RoomDiagnosis, stopOf } from '@hd/shared/room-design/diagnosis';
 import { frameFor, shapeOk } from '@hd/shared/room-design/frame';
 import { type GuideSpec, guidePng } from '@hd/shared/room-design/guide';
 import { itemJobs } from '@hd/shared/room-design/items';
-import { ICON_ROOMS, type Menu, iconMenu } from '@hd/shared/room-design/icons';
+import { ICON_ROOMS, type IconId, type Menu, iconMenu } from '@hd/shared/room-design/icons';
 import { jpegSize, stripJpeg } from '@hd/shared/room-design/jpeg';
 import { NotEnabledError, type Picture, ProviderError, type RoomPhoto, type Spent } from '@hd/shared/room-design/providers';
-import { type Pasted, type RenderMode, buildPrompt, compositePrompt, promptProblems } from '@hd/shared/room-design/render-prompt';
+import { type Pasted, type RenderMode, SOFT_KINDS, buildPrompt, compositePrompt, isSoft, promptProblems } from '@hd/shared/room-design/render-prompt';
 import { RoomDiagnosisSchema } from '@hd/shared/room-design/schema';
 import { ROOM_STYLES, type RoomStyle, type RoomType } from '@hd/shared/room-design/types';
 import type { RoomCatalog } from './catalog';
@@ -284,7 +284,7 @@ const planView = (s: Settings, plan: DesignPlan, image: { w: number; h: number }
   ...(pasting(s) ? { composed: true as const } : {}),
   guide: s.guide !== 'apart' ? guideFor(plan, stepsOf(s, plan)[0]!) : null,
   ...(pasting(s) ? { pieces: plan.guide.pieces } : {}),
-  ...(pasting(s) && plan.items.some((i) => ownPixels(i.kind)) ? { own_pixels: [...OWN_PIXELS] } : {}),
+  ...(pasting(s) && plan.items.some((i) => isSoft(i.kind)) ? { soft: SOFT_KINDS.filter((k) => plan.items.some((i) => i.kind === k)) as IconId[] } : {}),
   frame: frameFor(image.w, image.h),
   ...(s.passes === 'items'
     ? { crops: itemJobs(plan).map((t) => ({ n: t.n, rect: t.rect, regions: cropRegions(t), ...(s.guide !== 'apart' ? { guide: t.guide } : {}) })) }
@@ -408,6 +408,8 @@ export async function runJob(
     pasted?: readonly Pasted[];
     /** `clean-composite`: the stripped room the page pasted onto, at the photo's size: what the second reader compares the picture with */
     clean?: Uint8Array | null;
+    /** FB144: a soft product whose drawn width the page could not put right, for the second try's words */
+    sizes?: readonly { n: number; ratio: number }[];
   },
 ): Promise<RunResult> {
   if (!d.models) return { ok: false, refused: 'not_enabled' };
@@ -468,7 +470,20 @@ export async function runJob(
   let tries = job.tries;
   let spent = 0;
   let verdict: Verdict | null = job.verdict;
-  let again: string[] | undefined = q.again?.length ? clientAgain(q.again, composite) : undefined;
+  const redrawn = composite && !!q.pasted && plan.items.some((i) => isSoft(i.kind));
+  // the second try's words: what the last look found wrong with the soft products and what the page could not put right
+  // (FB144), then the page's own codes; three sentences at the most
+  const softFails: Fail[] = redrawn
+    ? [
+        ...(q.sizes ?? []).filter((x) => plan.items.some((i) => i.n === x.n && isSoft(i.kind))).map((x): Fail => ({ code: 'size', ...x })),
+        ...(job.body.soft_fails ?? []),
+      ]
+    : [];
+  const asked = [
+    ...(softFails.length ? againWords(softFails, [], compositePrompt(plan.picture, plan.items, []).stills, true) : []),
+    ...(q.again?.length ? clientAgain(q.again, composite, redrawn) : []),
+  ].slice(0, 3);
+  let again: string[] | undefined = asked.length ? asked : undefined;
   let result: Picture | null = null;
   let error: JobError | null = null;
 
@@ -545,7 +560,7 @@ export async function runJob(
       spent += cost;
       const read = r.ok ? readCheck(r.value.answer, image) : null;
       // a reader that did not answer judges nothing: the picture is not failed for it
-      verdict = read ? judgeCheck(read, all, gone, image, composite && !!q.pasted) : null;
+      verdict = read ? judgeCheck(read, all, gone, image, composite && !!q.pasted, redrawn ? 'raw' : null) : null;
       if (s.check === 'enforce' && verdict && !verdict.pass) pass = false;
     } else if (reshaped) verdict = { pass: false, fails: [{ code: 'framing' }], sizes: {} };
     if (pass) {
@@ -583,7 +598,7 @@ export async function runJob(
     if (result && live && !counted) counted = job!.account_id && d.quota ? await d.quota.spend(job!.account_id, id) : true;
     const state = result ? 'done' : 'failed';
     // the plan is kept while the page may still ask again, or ask the reader to look at its finished picture (runLook)
-    const look = composite && plan.items.some((i) => ownPixels(i.kind));
+    const look = composite && plan.items.some((i) => isSoft(i.kind));
     const keep = live && (result ? tries < LIMITS.tries || look : tries < LIMITS.tries && end.error === 'provider');
     const change: Partial<RoomJob> = {
       state,
@@ -668,29 +683,40 @@ export async function runClean(d: Deps, id: string, q: { photo: Uint8Array; guid
   return { ok: true, image: r.value.image, job: view };
 }
 
-export type LookRun = { ok: true; job: JobView; list_only: number[] } | { ok: false; refused: Refusal };
+/** a job may be looked at three times at the most: after its first try, after its second, and after the fallback to a cushion's own pixels */
+const LOOKS = LIMITS.tries + 1;
+export type LookRun = { ok: true; job: JobView; soft: SoftLook[] } | { ok: false; refused: Refusal };
 /**
- * The stage 'look', after the picture came (the designer's, 2026-12-24). The page shows a cushion by its own pasted pixels,
- * not the model's, so what the visitor sees is a picture the second reader never saw. The page sends that finished picture,
- * and the reader looks at it once: a product of OWN_PIXELS it calls pasted goes to `list_only`. The page then shows the
- * picture without it and keeps its line in the list; the model's own cushion never comes back in its place. A reader that
- * is not there, is off or did not answer judges nothing, and everything is shown. No picture is made or kept here, the
- * visitor's number does not move, and a job may ask twice at the most (once after each try).
+ * The stage 'look', after the picture came (FB144, the designer's "כריות טבעיות"). A soft product is drawn by the model and
+ * its size is put right by the page, so what the visitor will see is a picture the second reader never saw. The page sends
+ * that finished picture, and the reader looks at it against the studio photos: for every soft product, whether it is the
+ * product (from 70), its weave, its colour, one at each place, whether it rests, and whether it looks photographed there.
+ * The answer says what the page does next with each (check.ts softNext): show it, put its colour right in code, ask for
+ * the picture once more (while the job has a try), fall back to a cushion's own pasted pixels (`own`, looked at again),
+ * or leave it in the list only. A reader that is not there, is off or did not answer judges nothing, and everything is
+ * shown. No picture is made or kept here, and the visitor's number does not move.
  */
 export async function runLook(
   d: Deps,
   id: string,
-  q: { photo: Uint8Array; picture?: Uint8Array | null; clean?: Uint8Array | null; pasted?: readonly Pasted[] },
+  q: {
+    photo: Uint8Array;
+    picture?: Uint8Array | null;
+    clean?: Uint8Array | null;
+    pasted?: readonly Pasted[];
+    own?: readonly number[];
+    drift?: readonly { n: number; dab: number }[];
+  },
 ): Promise<LookRun> {
   if (!d.models) return { ok: false, refused: 'not_enabled' };
   const { models: m, settings: s } = d;
   const job = await d.jobs.get(id);
   if (!job?.body) return { ok: false, refused: 'gone' };
   const { plan, image } = job.body;
-  // only a picture that was made, of a plan with a product the page shows by its own pixels, with every piece where the plan put it
-  if (!pasting(s) || job.state !== 'done' || !plan.items.some((i) => ownPixels(i.kind)) || !q.pasted || !pastedOk(plan, q.pasted, image))
+  // only a picture that was made, of a plan with a soft product, with every piece where the plan put it
+  if (!pasting(s) || job.state !== 'done' || !plan.items.some((i) => isSoft(i.kind)) || !q.pasted || !pastedOk(plan, q.pasted, image))
     return { ok: false, refused: 'bad_guide' };
-  if ((job.body.looks ?? 0) >= LIMITS.tries) return { ok: false, refused: 'no_tries' };
+  if ((job.body.looks ?? 0) >= LOOKS) return { ok: false, refused: 'no_tries' };
   const photo = photoOf(q.photo);
   if (!photo || photo.w !== image.w || photo.h !== image.h || (await sha256Bytes(photo.bytes)) !== job.photo_sha) return { ok: false, refused: 'bad_photo' };
   const sized = (b: Uint8Array | null | undefined): Picture | null => {
@@ -702,13 +728,18 @@ export async function runLook(
   const picture = sized(q.picture);
   const before = q.clean?.length ? sized(q.clean) : photo;
   if (!picture || !before) return { ok: false, refused: 'bad_guide' };
-  const checker = m.checker;
-  if (!checker || s.check === 'off') return { ok: true, job: viewOf(job), list_only: [] };
   const numbered = buildPrompt('place', plan.picture, plan.items, []).stills;
+  // every product is named, each held against the box it was pasted in, as in the run's own check
+  const all = plan.items
+    .map((i) => numbered.find((x) => x.n === i.n) ?? i)
+    .map((i) => ({ ...i, shapes: q.pasted!.filter((x) => x.n === i.n).map((x) => ({ box: x.box })) }));
+  const told = { own: q.own ?? [], tries_left: job.tries < LIMITS.tries, ...(q.drift ? { drift: q.drift } : {}), image };
+  const checker = m.checker;
+  if (!checker || s.check === 'off') return { ok: true, job: viewOf(job), soft: lookSoft(null, all, told) };
   const stills: Picture[] = [];
   for (const i of numbered) {
     const still = await d.catalog.still((plan.lines.find((l) => l.n === i.n) ?? { product_id: '' }).product_id);
-    if (!still) return { ok: true, job: viewOf(job), list_only: [] };
+    if (!still) return { ok: true, job: viewOf(job), soft: lookSoft(null, all, told) };
     stills.push(still);
   }
   if (!(await d.jobs.begin(id, 'checking'))) return { ok: false, refused: 'owner_busy' };
@@ -718,26 +749,23 @@ export async function runLook(
     await d.jobs.update(id, { state: job.state });
     return { ok: false, refused: 'daily_cap' };
   }
-  // every product is named, each held against the box it was pasted in, as in the run's own check
-  const all = plan.items
-    .map((i) => numbered.find((x) => x.n === i.n) ?? i)
-    .map((i) => ({ ...i, shapes: q.pasted!.filter((x) => x.n === i.n).map((x) => ({ box: x.box })) }));
   const { r, cost } = await paid(d, { job_id: id, role: 'check', provider: checker.id }, checker.max_cost_usd_micros, () =>
     checker.check({ prompt: checkPrompt(all, []), schema: checkSchema(), images: [before, picture, ...stills] }),
   );
   await d.jobs.settle(day, held, cost);
-  const list_only = listOnly(r.ok ? readCheck(r.value.answer, image) : null, all);
+  const soft = lookSoft(r.ok ? readCheck(r.value.answer, image) : null, all, told);
   const live = await d.jobs.get(id);
   const looks = (job.body.looks ?? 0) + 1;
-  // after the last try's look nothing more can be asked of this job: its plan goes
+  // nothing more can be asked of this job once no soft product waits for a second try or for its own pixels: its plan goes
+  const open = looks < LOOKS && soft.some((x) => x.next === 'again' || x.next === 'own');
   const change: Partial<RoomJob> = {
     state: job.state,
     spent_micros: job.spent_micros + cost,
-    body: job.tries >= LIMITS.tries || looks >= LIMITS.tries ? null : { ...job.body, looks },
+    body: open || job.tries < LIMITS.tries ? { ...job.body, looks, soft_fails: soft.filter((x) => x.next === 'again').flatMap((x) => x.fails) } : null,
   };
   await d.jobs.update(id, change);
   if (!live) return { ok: false, refused: 'gone' };
-  return { ok: true, job: viewOf({ ...job, ...change }), list_only };
+  return { ok: true, job: viewOf({ ...job, ...change }), soft };
 }
 
 /**

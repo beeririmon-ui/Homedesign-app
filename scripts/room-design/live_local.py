@@ -343,6 +343,11 @@ def paste_products(photo, plan, cat, out, nudge=None, fit='plan', lean=0.0):
         cut, a = still[ys.min():ys.max() + 1, xs.min():xs.max() + 1], m[ys.min():ys.max() + 1, xs.min():xs.max() + 1].astype(np.float32)
         if how.get('eye') != 'ok':
             print(f"  CUT-OUT NOT APPROVED: {line['product_id']} ({how.get('eye') or 'not looked at'}: {how.get('why') or how.get('from')}): look at it in the composed picture")
+        if icon == 'cushions':
+            # a clean placeholder: without a bitten fringe or the paper between its threads (tidy_soft)
+            a = tidy_soft(a)
+            ys, xs = np.nonzero(a > 0.5)
+            cut, a = cut[ys.min():ys.max() + 1, xs.min():xs.max() + 1], a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
         bx0, by0, bx1, by1 = body_of(a)
         geo = sorted(feet.get(line['n'], []), key=lambda p: p['box'][0])
         for at, (x, y, w, h) in enumerate(sorted(line['pieces'], key=lambda b: b[0])):
@@ -525,7 +530,192 @@ def strip_room(photo, raw, regions):
     return (photo.astype(np.float32) * (1 - m) + warped.astype(np.float32) * m).clip(0, 255).astype(np.uint8), how
 
 
-OWN = ('cushions',)  # the kinds whose own pixels the page shows (the designer's, 2026-12-24): the model draws a cushion 10 to 14% wider, three runs in a row
+OWN = ('cushions',)  # the kinds that have own pixels to fall back to (a throw has none)
+# FB144 (the owner, 2026-12-24: a cushion in its own pixels "lies like a Photoshop cut-out"): a soft product is drawn anew by
+# the model, and its size is put right here, by one scale for width and height, by its width (check.ts SOFT_FIX, the designer's)
+SOFT_KINDS = ('cushions', 'throw')
+SOFT_FIX = dict(cushions=dict(keep=(0.95, 1.03), fix=(0.85, 1.25), h_after=(0.90, 1.03)), throw=dict(keep=(0.95, 1.03), fix=(0.90, 1.15), h_after=(0.85, 1.15)))
+COLOUR_FIX = 8.0  # a hue that drifted by no more is put right in code
+
+
+def tidy_soft(a, deep=0.03):
+    """A cushion's cut-out mask, made a clean placeholder (the designer's, FB144: the sage cushion's fringes were pasted bitten,
+    with white dots of the studio's paper between their threads, and the model copied them). The ragged part of its outline
+    goes (an opening by 3.5% of its width), and its rim is drawn in by 3% of its width: a fringe goes whole, and so does the
+    band where the cloth's edge is mixed with the paper (measured on our four cushions: the rim of the rust one is 16 lighter
+    and half as strong in colour as the cloth beside it). The model draws the edge, the piping and the fringe anew from the
+    studio photo. Nothing is added to the mask. (the mask)"""
+    import cv2
+    import numpy as np
+    m = (a > 0.5).astype(np.uint8)
+    xs = np.nonzero(m.any(0))[0]
+    if len(xs) < 40:
+        return a
+    wide = int(xs[-1] - xs[0] + 1)
+    disc = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+    body = cv2.erode(cv2.morphologyEx(m, cv2.MORPH_OPEN, disc(max(3, round(0.035 * wide)))), disc(max(1, round(deep * wide))))
+    n, cc, stats, _ = cv2.connectedComponentsWithStats(body)
+    if n < 2:
+        return a
+    body = (cc == 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))).astype(np.float32)
+    return ((cv2.GaussianBlur(body, (0, 0), max(1.5, 0.006 * wide)) > 0.5) & (m > 0)).astype(np.float32)
+
+
+def soft_outline(res, base, mine, box, cover):
+    """The px of a soft product as the model drew it, cut out of the result (a GrabCut, seeded by where it was pasted): the
+    middle of the pasted shape is surely the thing, a rim of a fifth of its width around it is open, and what did not change
+    from the stripped room, or lies under a thing that stays in front, is surely not. It also finds a white cushion on a pale
+    sofa, which has no hue to be found by (k8). (the mask, whether it is clean enough to measure and to carry: one filled
+    shape of about the pasted size, with no arm reaching out of it)"""
+    import cv2
+    import numpy as np
+    x, y, w, h = box
+    H, W = res.shape[:2]
+    x0, y0, x1, y1 = max(0, x - int(0.4 * w)), max(0, y - int(0.4 * h)), min(W, x + w + int(0.4 * w)), min(H, y + h + int(0.3 * h))
+    full = np.zeros((H, W), np.uint8)
+    seed = mine[y0:y1, x0:x1].astype(np.uint8)
+    if seed.sum() < 200:
+        return full, False
+    disc = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+    sure, maybe, around = cv2.erode(seed, disc(max(2, int(0.12 * w)))), cv2.dilate(seed, disc(max(2, int(0.05 * w)))), cv2.dilate(seed, disc(max(3, int(0.2 * w))))
+    a, b = (np.clip(i[y0:y1, x0:x1], 0, 255).astype(np.uint8) for i in (res, base))
+    same = cv2.GaussianBlur(np.abs(a.astype(np.float32) - b.astype(np.float32)).sum(2), (0, 0), 2) < 8
+    g = np.full(seed.shape, cv2.GC_BGD, np.uint8)
+    g[around > 0], g[maybe > 0], g[sure > 0] = cv2.GC_PR_BGD, cv2.GC_PR_FGD, cv2.GC_FGD
+    g[same & (sure == 0)] = cv2.GC_BGD
+    g[cover[y0:y1, x0:x1] > 0.5] = cv2.GC_BGD
+    cv2.setRNGSeed(5)
+    try:
+        cv2.grabCut(a, g, None, np.zeros((1, 65)), np.zeros((1, 65)), 5, cv2.GC_INIT_WITH_MASK)
+    except cv2.error:
+        return full, False
+    m = ((g == cv2.GC_FGD) | (g == cv2.GC_PR_FGD)).astype(np.uint8)
+    # a thin tail (the dark line under it, a bridge to something else) is not the thing
+    m = cv2.morphologyEx(cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)), cv2.MORPH_OPEN, disc(max(2, int(0.035 * w))))
+    cnt, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    if not cnt:
+        return full, False
+    c = max(cnt, key=cv2.contourArea)
+    one = np.zeros_like(m)
+    cv2.drawContours(one, [c], -1, 1, -1)
+    bx, by, bw, bh = cv2.boundingRect(c)
+    inside = bx > 1 and by > 1 and bx + bw < x1 - x0 - 1 and by + bh < y1 - y0 - 1
+    # (a filled cushion's sides curve in between its corners: it fills nine tenths of its hull, not all of it)
+    clean = bool(inside and one.sum() > 0.6 * w * h and one.sum() / max(1.0, cv2.contourArea(cv2.convexHull(c))) > 0.85 and one.sum() / max(1.0, bw * bh) > 0.75)
+    full[y0:y1, x0:x1] = one
+    return full, clean
+
+
+def soft_width(mask):
+    """a soft thing's width and height in its mask: its widest rows between a tenth and four fifths of its height (corner tip to
+    corner tip, above the seat and its shadow), and its box's height. (width, height, its box)"""
+    import numpy as np
+    ys, xs = np.nonzero(mask)
+    if not len(ys):
+        return 0.0, 0.0, None
+    y0, y1 = ys.min(), ys.max()
+    rows = mask[y0 + int(0.1 * (y1 - y0)):y0 + int(0.8 * (y1 - y0)) + 1]
+    wide = np.array([np.ptp(np.nonzero(r)[0]) + 1 for r in rows if r.any()] or [0])
+    return float(np.percentile(wide, 90)), float(y1 - y0 + 1), (int(xs.min()), int(y0), int(xs.max() - xs.min() + 1), int(y1 - y0 + 1))
+
+
+def fit_soft(final, room, res, res_lab, base, mine, p, read, cover, hue=None, hue_back=False):
+    """A soft product that the model drew, brought to the size it was pasted at (the designer's, FB144), in `final`.
+    One scale for its width and its height, by its width: stretching the two apart bends a weave and the corners. Its width
+    is measured in its own outline (soft_outline); where that is not clean, it is taken from the second reader's box (`read`),
+    which reads a tenth too wide (k8, k9b) and carries a rougher shape: a last resort, and said.
+    Within 0.95 to 1.03 of the pasted width nothing is touched; within SOFT_FIX's `fix` it is scaled; outside it, or when its
+    height after the scaling is out of `h_after`, the picture is to be asked for again (`did` 'again').
+    It is scaled about the middle of its base; when a thing that stays covers one of its sides (a throw over the arm), about the
+    end of its base on that side, so no gap opens between the two; and what is in front of it is the result's own, drawn last.
+    Around the smaller thing the room (`room`: the stripped room, with a lamp's light) comes back, with the shadow the model
+    drew laid on it: the blurred share by which the result is darker than the stripped room, made smaller and moved with the
+    thing. A strip of 10 px under its base, the dent it presses into the seat, goes with it. Its edge is softened by a little
+    over 1 px, and the change to the result around it takes 20 to 30 px.
+    `hue`: the mean hue (a, b) it was pasted with; how far the drawn thing's is from it is said (`drift`). `hue_back`: a drift of
+    no more than COLOUR_FIX is put right: its hue moves as a whole to the pasted one, and its lightness stays the result's.
+    (what was done: how it was measured, the ratio, the scale, its height after, how far its hue is from the pasted one)"""
+    import cv2
+    import numpy as np
+    x, y, w, h = p['box']
+    H, W = final.shape[:2]
+    rule = SOFT_FIX[p['kind']]
+    drawn, clean = soft_outline(res, base, mine, p['box'], cover)
+    pw, ph, _ = soft_width(mine)
+    how = dict(n=p['n'], kind=p['kind'], box=p['box'], by=None, w=None, h=None, did='kept', scale=1.0)
+    if clean and pw > 0:
+        dw, dh, dbox = soft_width(drawn)
+        how.update(by='outline', w=round(dw / pw, 3), h=round(dh / ph, 3))
+    elif read:
+        how.update(by='reader', w=float(read['w']), h=float(read['h']))
+    else:
+        return dict(how, did='unmeasured')
+    r = how['w']
+    # where it stands: the middle of its base, or the end of its base on the side a staying thing covers
+    ax, ay = (dbox[0] + dbox[2] / 2, dbox[1] + dbox[3]) if how['by'] == 'outline' else (x + w / 2, y + h)
+    hid = cover[y:y + h, x:x + w]
+    if p.get('hidden', 0) > 0.005 and hid.sum() > 0:
+        right = float((hid * np.arange(w)[None, :]).sum() / hid.sum()) > w / 2
+        ax = (x + w if right else x) if how['by'] != 'outline' else (dbox[0] + dbox[2] if right else dbox[0])
+    if how['by'] == 'outline':
+        take = cv2.GaussianBlur(drawn.astype(np.float32), (0, 0), 1.2)
+    else:
+        # no outline of its own: the pasted shape, as much larger as the reader found it, and 3 px more
+        grown = cv2.warpAffine(mine.astype(np.float32), np.float32([[r, 0, ax * (1 - r)], [0, r, ay * (1 - r)]]), (W, H), flags=cv2.INTER_LINEAR)
+        take = cv2.GaussianBlur(cv2.dilate(grown, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))), (0, 0), 1.2)
+    how['drift'] = None
+    sel = take > 0.9
+    if hue is not None and sel.sum() > 100:
+        ab = res_lab[..., 1:][sel].mean(0)
+        how['drift'] = round(float(np.hypot(*(ab - hue))), 1)
+        if hue_back and how['drift'] <= COLOUR_FIX:
+            back = res_lab.copy()
+            back[..., 1:] += (np.float32(hue) - ab) * take[..., None]
+            res = cv2.cvtColor(back, cv2.COLOR_Lab2BGR) * 255
+            how['hue_back'] = True
+    lo, hi = rule['fix']
+    if rule['keep'][0] <= r <= rule['keep'][1]:
+        if how.get('hue_back'):
+            final[:] = final * (1 - take[..., None]) + res * take[..., None]
+        return how
+    if not lo <= r <= hi:
+        return dict(how, did='again')
+    s = 1.0 / r
+    how.update(did='scaled', scale=round(s, 3), h_after=round(how['h'] * s, 3))
+    if not rule['h_after'][0] <= how['h_after'] <= rule['h_after'][1]:
+        how['did'] = 'again'  # the picture is still put right by its width, and asked for again
+    T = np.float32([[s, 0, ax * (1 - s)], [0, s, ay * (1 - s)]])
+    # the dent under its base goes with it: 10 px below its own px
+    dent = cv2.warpAffine(take, np.float32([[1, 0, 0], [0, 1, 10]]), (W, H))
+    carried = np.maximum(take, dent)
+    # the shadow it throws: how much darker the result is than the stripped room, seen wide and never read off the thing itself
+    grey = lambda im: cv2.cvtColor(np.clip(im, 0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32) + 1.0
+    v = 1 - cv2.dilate((carried > 0.05).astype(np.float32), np.ones((9, 9), np.uint8))
+    shade, got = np.zeros((H, W), np.float32), np.zeros((H, W), np.float32)
+    for wide in (6, 18, 54):
+        den = cv2.GaussianBlur(v, (0, 0), wide)
+        part = np.clip((den - 0.05) / 0.45, 0, 1) * (1 - got)
+        shade += cv2.GaussianBlur(grey(res) / grey(room) * v, (0, 0), wide) / np.maximum(den, 0.05) * part
+        got += part
+    shade = np.clip(shade + (1 - got), 0.3, 1.0)  # only what darkens
+    # where this is done: all of the thing as it was drawn (up to an eighth wider on each side) and its shadow, and 20 px more
+    # for the soft change to the result around it
+    zone = np.zeros((H, W), np.float32)
+    mx, my = int(0.125 * w) + 20, int(0.125 * h) + 20
+    zone[max(0, y - 2 * my):min(H, y + h + my), max(0, x - mx - 14):min(W, x + w + mx + 14)] = 1
+    zone = cv2.GaussianBlur(zone, (0, 0), 8)[..., None]
+    moved_ = lambda im, edge: cv2.warpAffine(im, T, (W, H), flags=cv2.INTER_CUBIC if im.ndim == 3 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=edge)
+    shade2 = moved_(shade, 1.0)[..., None]
+    alpha = cv2.GaussianBlur(moved_(carried, 0.0), (0, 0), 1.2)[..., None]
+    thing = moved_(res.astype(np.float32), 0)
+    out = room * shade2 * (1 - alpha) + thing * alpha
+    front = cv2.GaussianBlur(cover, (0, 0), 3)[..., None]
+    out = out * (1 - front) + res * front
+    final[:] = final * (1 - zone) + out * zone
+    return how
+
+
+
 
 
 def soft_edge(mask):
@@ -569,7 +759,7 @@ def lamp_light(d_lp, box, shape):
     return t * t * (3 - 2 * t)
 
 
-def page_picture(out, stripped, result, regions, own_pixels=OWN, light=None, stays=(), sizes=None, lit=(), list_only=()):
+def page_picture(out, stripped, result, regions, own_pixels=(), light=None, stays=(), sizes=None, lit=(), list_only=(), hue_back=()):
     """composed.jpg: the picture the page finally shows, and the one a judge looks at. The seat call's picture is brought onto the
     stripped room (to_photo) and to its tone (the pilot's one curve for the whole picture, fitted where nothing may change: a
     sofa that came back pinker comes home), and only inside the `in` regions is it taken; everywhere else the stripped room,
@@ -579,12 +769,14 @@ def page_picture(out, stripped, result, regions, own_pixels=OWN, light=None, sta
     A product that is not a lamp keeps the hue it was pasted with and takes its lightness from the result (the designer's,
     2026-12-24: the honey basket came back khaki-grey), held to the designer's limit: so in this picture a hard product's hue
     and lightness are inside the limits by construction, and the colour gate (moved) judges this picture, not the raw result.
-    `own_pixels` (the designer's default for cushions, 2026-12-24): the kinds whose own pixels are shown. The model's cushion
-    is not: the sofa and the wall around and under it are the stripped room's, the cushion is the cut-out as it was pasted
-    with its edge made soft (soft_edge, clean_rim), its light is the result's lightness brought down to the pasted box
-    (`sizes`: how much larger the reader found the model's cushion) and blurred at 8% of its width, with a shade of up to 7 L*
-    on its side away from the window and up to 8 at its lower edge, and it touches the seat by a 2 px line, a soft shadow of
-    10 to 14 px on the seat and a soft one on the backrest away from the light. The sofa is not bent.
+    A soft product (a cushion, a folded throw) is the model's own drawing (FB144), brought to its pasted size in code
+    (fit_soft); what was done to each is written to soft.json. `hue_back` (the plan's numbers): its hue is put back too.
+    `own_pixels` (the fallback, kinds or the plan's numbers; the designer's, only after the drawing failed on its weave or
+    colour): the model's cushion is not shown: the sofa and the wall around and under it are the stripped room's, the cushion
+    is the cut-out as it was pasted with its edge made soft (soft_edge, clean_rim), its light is the result's lightness
+    brought down to the pasted box (`sizes`: how much larger the reader found the model's cushion) and blurred at 8% of its
+    width, with a shade of up to 7 L* on its side away from the window and up to 8 at its lower edge, and it touches the seat
+    by a 2 px line, a soft shadow of 10 to 14 px on the seat and a soft one on the backrest away from the light.
     `list_only` (the plan's numbers): a product that is in the list and not in the picture; its place is the stripped room"""
     import cv2
     import numpy as np
@@ -596,7 +788,9 @@ def page_picture(out, stripped, result, regions, own_pixels=OWN, light=None, sta
     H, W = base.shape[:2]
     room = [r['box'] for r in regions if r['of'] == 'in'] + [[p['box'][0] - p['box'][2], p['box'][1] - p['box'][3] // 2, 3 * p['box'][2], 2 * p['box'][3]] for p in put]
     came, how = to_photo(cv2.imread(result), base, room)
-    ours = lambda p: p['kind'] in own_pixels or p['n'] in list_only
+    own = lambda p: p['kind'] in own_pixels or p['n'] in own_pixels
+    ours = lambda p: own(p) or p['n'] in list_only
+    drawn = lambda p: p['kind'] in SOFT_KINDS and not ours(p)
     # which px are a product of the result (its pasted px and 3 px of the model's own edge), and where nothing of the result is shown
     things, zones = np.zeros((H, W), np.float32), np.zeros((H, W), np.float32)
     for k, p in enumerate(put):
@@ -606,7 +800,9 @@ def page_picture(out, stripped, result, regions, own_pixels=OWN, light=None, sta
             z[max(0, y - h // 4):y + h + h // 4, max(0, x - w // 4):x + w + w // 4] = 1
             zones = np.maximum(zones, cv2.GaussianBlur(z, (0, 0), 8))  # a soft change of 20 to 30 px to the result
         else:
-            things = np.maximum(things, cv2.GaussianBlur(cv2.dilate((label == k + 1).astype(np.float32), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))), (0, 0), 1.5))
+            # (a soft thing is drawn anew, a little fuller than its paste: an eighth of its width is its own too)
+            reach = 2 * max(3, round(0.13 * p['box'][2])) + 1 if drawn(p) else 7
+            things = np.maximum(things, cv2.GaussianBlur(cv2.dilate((label == k + 1).astype(np.float32), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (reach, reach))), (0, 0), 1.5))
     m = region_mask(base.shape, regions, 'in', [p['box'] for p in put if not ours(p)], things) * (1 - zones)
     toned, tone = M.tone_of(base, came, region_mask(base.shape, regions, 'in', [p['box'] for p in put]) < 0.01)
     as_lab = lambda im: cv2.cvtColor(np.clip(im, 0, 255).astype(np.float32) / 255, cv2.COLOR_BGR2Lab)
@@ -631,7 +827,7 @@ def page_picture(out, stripped, result, regions, own_pixels=OWN, light=None, sta
     pasted_lab = as_lab(cv2.GaussianBlur(sent, (0, 0), 1.0))
     kept = []
     for k, p in enumerate(put):
-        if ours(p) or p['kind'] == 'lamp':
+        if ours(p) or drawn(p) or p['kind'] == 'lamp':
             continue
         mine = cv2.GaussianBlur(cv2.erode((label == k + 1).astype(np.float32), np.ones((5, 5), np.uint8)), (0, 0), 1.5)[..., None]
         lab[..., 1:] = lab[..., 1:] * (1 - mine) + pasted_lab[..., 1:] * mine
@@ -658,10 +854,22 @@ def page_picture(out, stripped, result, regions, own_pixels=OWN, light=None, sta
     cover = cv2.GaussianBlur(front.astype(np.float32), (0, 0), 1.2)
     away = {'left': 1, 'right': -1}.get(light, 0)  # the side away from the window
     step = lambda t: (lambda c: c * c * (3 - 2 * c))(np.clip(t, 0, 1))
-    nth = {}
+    nth, soft = {}, []
+    res = cv2.cvtColor(lab, cv2.COLOR_Lab2BGR) * 255
     for k, p in enumerate(put):
         at = nth[p['n']] = nth.get(p['n'], -1) + 1
-        if p['kind'] not in own_pixels or p['n'] in list_only:
+        if drawn(p):
+            # the model's own drawing of a soft thing, brought to the size it was pasted at
+            read = (sizes or {}).get(str(p['n'])) or (sizes or {}).get(p['n']) or []
+            mine = label == k + 1
+            inner = cv2.erode(mine.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+            hue = pasted_lab[..., 1:][inner].mean(0) if inner.sum() > 100 else None
+            how = fit_soft(final, canvas, res, lab, base, mine, p, read[at] if at < len(read) else None, cover, hue, p['n'] in hue_back)
+            soft.append(dict(how, piece=at))
+            kept.append(f"{p['kind']} (drawn by the model: " + (f"{how['w']:.2f} times as wide by its {how['by']}, {'left as it is' if how['did'] == 'kept' else 'brought to its pasted width' + (', and to be asked for again' if how['did'] == 'again' and how['scale'] != 1 else '') if how['did'] != 'again' or how['scale'] != 1 else 'too far to put right: to be asked for again'}" if how['by'] else 'not measured')
+                        + (', its hue put back' if how.get('hue_back') else '') + ')')
+            continue
+        if not own(p) or p['n'] in list_only:
             continue
         x, y, w, h = p['box']
         pad = max(24, w // 4)
@@ -696,6 +904,7 @@ def page_picture(out, stripped, result, regions, own_pixels=OWN, light=None, sta
     path = os.path.join(out, 'composed.jpg')
     with open(path, 'wb') as f:
         f.write(PL.jpeg_bytes(final.clip(0, 255).astype(np.uint8), 93))
+    PL.save(os.path.join(out, 'soft.json'), soft)
     print(f"  the picture the page shows (the result inside the regions, at the room's tone ({tone.get('by_dE')} dE moved); the stripped room everywhere else"
           + (f"; the pasted hue kept for: {', '.join(kept)}" if kept else '') + (f"; in the list only, not in the picture: {sorted(set(list_only))}" if list_only else '') + '):', path)
     return path
@@ -842,7 +1051,7 @@ ALIKE = 0.5  # below this the product's lines are not the ones that were pasted:
 SOFT = dict(cushions=dict(w=(-0.08, 0.05), h=(-0.10, 0.03), shift=0.03), throw=dict(w=(-0.05, 0.05), h=(-0.15, 0.15), shift=None))
 
 
-def moved(out, result=None, base=None, composed=None, regions=(), verdict=None, own_pixels=OWN, lit=(), shown=None):
+def moved(out, result=None, base=None, composed=None, regions=(), verdict=None, own_pixels=(), lit=(), shown=None, fits=None):
     """After the call: did the model keep every pasted product where it was and as big as it was?
     With `base` (the same room without the products: the stripped picture of `clean-composite`, at the photo's size) the result
     is first brought onto it (to_photo).
@@ -852,8 +1061,10 @@ def moved(out, result=None, base=None, composed=None, regions=(), verdict=None, 
     (k7: the fit of its lines locked onto the weave and the shadow under it and read the left one 1.33 times as wide, where the
     eye and the second reader say 1.10). It is held to the second reader's boxes (`verdict`, against the pasted boxes) under
     the designer's ranges; without a reader it is left to the eye, and the gate does not pass.
-    A kind of `own_pixels` (a cushion) is not held at all: the page shows the cut-out's own pixels at the size they were pasted,
-    and not the model's cushion (page_picture). Whether it is shown is the second reader's look at the finished picture.
+    A soft thing the model drew anew (FB144) is held by what the page did to it (`fits`, page_picture's soft.json): left as it
+    is, brought to its pasted width, or too far to put right, which fails. A thing of `own_pixels` (the fallback, kinds or
+    numbers) is not held at all: the page shows the cut-out's own pixels at the size they were pasted. Whether either is
+    shown is the second reader's look at the finished picture.
     Its colours (tone_kept): lightness up to 12, hue up to 5; the lit shade of a lamp of `lit` by its own rule (tone_ok).
     They are judged in `shown`, the picture the page shows (page_picture: the room's tone, the pasted hue, the lightness held),
     since that is what the visitor sees; what they were in the raw result is kept beside (`tone_raw`) and fails nothing.
@@ -885,7 +1096,19 @@ def moved(out, result=None, base=None, composed=None, regions=(), verdict=None, 
         if c is not None:
             row.update(size_kept(a, b, c, p['box']))
             soft = SOFT.get(p['kind'])
-            if p['kind'] in own_pixels:
+            fit = next((x for x in fits or [] if x['n'] == p['n'] and x['piece'] == k), None)
+            if fit and not (p['kind'] in own_pixels or p['n'] in own_pixels):
+                row.update(drawn=True, fit={a: fit.get(a) for a in ('by', 'w', 'h', 'did', 'scale', 'h_after', 'drift', 'hue_back')})
+                row['pass'], row['tone_pass'] = fit['did'] in ('kept', 'scaled'), True
+                print(f"  pasted {p['n']} {p['kind']}: drawn by the model, "
+                      + (f"w x{fit['w']:.2f}, h x{fit['h']:.2f} by its {fit['by']}: " if fit['by'] else 'not measured (no outline of its own, and no reader): ')
+                      + dict(kept='left as it is', scaled=f"scaled by {fit['scale']:.3f} to its pasted width (its height then x{fit.get('h_after') or 0:.2f})",
+                             again='to be asked for again' + (f" (scaled by {fit['scale']:.3f} meanwhile)" if fit['scale'] != 1 else ''), unmeasured='the eye decides')[fit['did']]
+                      + (f"; its hue {fit['drift']} from the pasted one" + (' (put back)' if fit.get('hue_back') else '') if fit.get('drift') is not None else '')
+                      + f": {'pass' if row['pass'] else 'FAIL'}")
+                rows.append(row)
+                continue
+            if p['kind'] in own_pixels or p['n'] in own_pixels:
                 read = ((verdict or {}).get('sizes') or {}).get(str(p['n'])) or ((verdict or {}).get('sizes') or {}).get(p['n']) or []
                 row.update(own=True, **({'reader': read[k]} if k < len(read) else {}))
                 row['pass'] = row['tone_pass'] = True
@@ -930,24 +1153,47 @@ def lit_of(plan, cat):
     return {l['n'] for l in plan['lines'] if l['n'] and l['icon'] == 'lamp' and words.get(l['product_id'], {}).get('kelvin')}
 
 
-def page_work(out, base, result, plan, cat, verdict, own, look=None):
-    """What the page does once the picture came, in its order: the finished picture with a cushion's own pixels, the code gate
-    (sizes in the result, colours in the finished picture),
-    the second reader's look at that picture (`look`: a function that sends it and gives the numbers that stay in the list
-    only; None in a walk that pays nothing), and the picture again without them. (the gate, the numbers in the list only)"""
+def page_work(out, base, result, plan, cat, verdict, own=(), look=None):
+    """What the page does once the picture came, in its order (FB144): the finished picture, with every soft product the model
+    drew brought to its pasted size; the code gate (sizes in the result, colours in the finished picture); the second reader's
+    look at that picture (`look`: a function that sends it, with the numbers shown by their own pixels and each soft
+    product's hue drift, and gives what comes next for each; None in a walk that pays nothing); and what the look asks for:
+    a hue put back, a cushion's own pixels and a look at those, or a product left in the list only. `own`: kinds or numbers
+    shown by their own pixels from the start (for the eye only).
+    (the gate; what the page ended with: `own`, `only`, `hue`, the soft products to ask for again as [{n, ratio}] and what
+    the look found wrong with them)"""
     lit = lit_of(plan, cat)
-    draw = lambda only=(): page_picture(out, base, result, plan['regions'], own, plan.get('light'), plan.get('stays') or (), (verdict or {}).get('sizes'), lit, only)
+    end = dict(own=tuple(own), only=(), hue=(), sizes=[], again=False, fails=[])
+    draw = lambda: page_picture(out, base, result, plan['regions'], end['own'], plan.get('light'), plan.get('stays') or (), (verdict or {}).get('sizes'), lit, end['only'], end['hue'])
     shown = draw()
-    gate = moved(out, result, base, regions=plan['regions'], verdict=verdict, own_pixels=own, lit=lit, shown=shown)
-    only = []
-    if look and any(l['n'] and l['icon'] in own for l in plan['lines']):
-        only = look(shown) or []
-        if only:
-            print(f"  THE SECOND READER CALLS IT PASTED: {sorted(only)} stay in the list and leave the picture (the page says: a product is in the list only)")
-            draw(tuple(only))
+    soft = PL.load(os.path.join(out, 'soft.json'))
+    gate = moved(out, result, base, regions=plan['regions'], verdict=verdict, own_pixels=end['own'], lit=lit, shown=shown, fits=soft)
+    # a width the page could not put right is asked for again, in the designer's sentence
+    end['sizes'] = [dict(n=n, ratio=max((x['w'] for x in soft if x['n'] == n and x['did'] == 'again'), key=lambda v: abs(v - 1))) for n in sorted({x['n'] for x in soft if x['did'] == 'again' and x.get('w')})]
+    end['again'] = bool(end['sizes'])
+    if look and any(l['n'] and l['icon'] in SOFT_KINDS for l in plan['lines']):
+        for _ in range(2):  # the look at the drawn picture, and one more at a cushion's own pixels
+            drift = [dict(n=n, dab=max(x['drift'] for x in soft if x['n'] == n and x.get('drift') is not None)) for n in sorted({x['n'] for x in soft if x.get('drift') is not None})]
+            said = look(shown, [n for n in end['own'] if isinstance(n, int)], drift) or []
+            for x in said:
+                print(f"  the second reader on item {x['n']}: {', '.join(x['fails']) or 'no fault'}: {x['next']}")
+            take = lambda what: tuple(x['n'] for x in said if x['next'] == what)
+            if take('again'):
+                end['again'], end['fails'] = True, [dict(code=c, n=x['n']) for x in said if x['next'] == 'again' for c in x['fails']]
+                break
+            end.update(hue=end['hue'] + take('colour'), only=end['only'] + take('list'), own=end['own'] + take('own'))
+            if take('colour') or take('list') or take('own'):
+                shown = draw()
+                soft = PL.load(os.path.join(out, 'soft.json'))
+            if take('list'):
+                print(f"  IN THE LIST ONLY: {sorted(take('list'))} leave the picture (the page says: a product is in the list only)")
+            if not take('own'):
+                break
     if gate is False:
-        print('  THE CODE GATE FAILS: a pasted product moved or changed its size by more than 3%, or its colour went (moved.json)')
-    return gate, only
+        print('  THE CODE GATE FAILS: a pasted product moved or changed its size by more than 3%, a soft one is too far to put right, or a colour went (moved.json)')
+    if end['again']:
+        print(f"  TO BE ASKED FOR AGAIN (the job's second try): {end['sizes'] or ''} {end['fails'] or ''}")
+    return gate, end
 
 
 def show(rec):
@@ -990,7 +1236,7 @@ def main(argv=None):
     ap.add_argument('--nudge', default='', help="composite: move a pasted product by hand, px: 'lamp:dx,dy;basket:dx,dy' (the icon's name, or the plan's number). For the pilot only: the page has no hand")
     ap.add_argument('--clean-from-run', default='', help="clean-composite: an earlier run of this tool whose first call was paid for (c1-live-clean-composite-gemini-k5): its stripped room is used again, the first call is not made, and only the seat is paid for")
     ap.add_argument('--lean', type=float, default=0.0, help='composite: a pair of cushions is pasted leaning apart by this many degrees (0: upright, as its still shows it)')
-    ap.add_argument('--own-pixels', default=','.join(OWN), help="the kinds whose own pasted pixels the page shows after the seat call, under the result's soft light (the designer's default: cushions; 'none' shows the model's)")
+    ap.add_argument('--own-pixels', default='none', help="for the eye only: kinds (cushions) shown by their own pasted pixels from the start. The default (FB144) is the model's own drawing, brought to its pasted size in code; its own pixels come in only as the look's fallback")
     ap.add_argument('--choose', default='', help="the product an icon is turned to, as the visitor's wheel does: 'cushions:<product id>' (several with ';'). It must be offered in the style (--allow lets a product in)")
     ap.add_argument('--any-cutout', action='store_true', help='composite: offer every product, also one whose cut-out no eye approved (the way of the runs up to k9; the tool then says which is not approved)')
     ap.add_argument('--page-again', action='store_true', help="no call and no walk: the page's own work (the code gate and composed.jpg) is done again on the files of a run that was paid for already, by its name (--tag)")
@@ -1052,6 +1298,7 @@ def main(argv=None):
         paid = next((j for k, j in PL.Ledger().d['jobs'].items() if k.startswith(name + '-') and (j.get('result') or {}).get('verdict')), {})
         print(f"{name}: the page's own work again, on the files of the run (no call)")
         page_work(out, os.path.join(out, 'cleaned-fit.jpg'), os.path.join(out, 'result.jpg'), PL.load(os.path.join(out, 'plan.json')), cat, (paid.get('result') or {}).get('verdict'), own)
+        print(f"  what the page did to each soft product: {os.path.join(out, 'soft.json')}")
         return
     print(f'{name}: the dry walk (the server\'s mock models, no call)')
     dry = server(dict(job, mode='mock'), False)
@@ -1128,10 +1375,10 @@ def main(argv=None):
         print("  the page's own work on the mock's picture (the pasted one: a cushion's own pixels, its edge and its shadow, before any model lit it):")
         # (nothing leaves: the photo itself is the room before the products)
         shown = page_picture(job['out_dir'], job.get('clean_file') or photo, dry['run']['picture'], dry['plan']['regions'], own, dry['plan'].get('light'), dry['plan'].get('stays') or (), None, lit_of(dry['plan'], cat))
-        if any(x['n'] and x['icon'] in own for x in dry['plan']['lines']):
+        if any(x['n'] and x['icon'] in SOFT_KINDS for x in dry['plan']['lines']):
             # the look is walked too: the mock has no reader, so nothing is judged, but the address takes the page's picture
             seen = (server(dict(job, mode='mock', stage='look', look_file=shown), False).get('run') or {})
-            print(f"  the second reader's look at that picture, walked dry: HTTP {seen.get('status')}, in the list only {(seen.get('look') or {}).get('list_only')} (the paid run asks the real reader, once a try)")
+            print(f"  the second reader's look at that picture, walked dry: HTTP {seen.get('status')}, {[(x['n'], x['next']) for x in (seen.get('look') or {}).get('soft') or []]} (the paid run asks the real reader: once a try, and once more for a cushion's own pixels)")
             if seen.get('status') != 200:
                 dry['error'] = 'the look at the finished picture was refused: ' + json.dumps(seen.get('failed'), ensure_ascii=False)
     print(f"  what the paid run sends, to read before paying: {job['out_dir']}/call-1-*.prompt.txt and call-1-*-image-*")
@@ -1143,9 +1390,9 @@ def main(argv=None):
     worst[ACCOUNT[a.renderer]] += n * 2 * w['render']
     if a.passes == 'two' or (a.passes == 'clean-composite' and not (a.clean_from or a.clean_from_run) and (dry.get('plan') or {}).get('steps', [''])[0] == 'clean'):
         worst[ACCOUNT[a.cleaner or a.renderer]] += 2 * w['clean']
-    looked = a.passes == 'clean-composite' and any(x['n'] and x['icon'] in own for x in (dry.get('plan') or {}).get('lines') or [])
+    looked = a.passes == 'clean-composite' and any(x['n'] and x['icon'] in SOFT_KINDS for x in (dry.get('plan') or {}).get('lines') or [])
     if looked:
-        worst['google'] += 2 * w['check']  # the second reader's look at the page's finished picture, once a try
+        worst['google'] += 3 * w['check']  # the second reader's look at the page's finished picture: once a try, and once more at a cushion's own pixels
     worst = {k: round(v / 1e6, 4) for k, v in worst.items() if v}
     total = round(sum(worst.values()), 4)
     L = PL.Ledger()
@@ -1194,12 +1441,27 @@ def main(argv=None):
             if a.passes in ('composite', 'clean-composite'):
                 got = (rec.get('run') or {}).get('picture')
                 if got and base:
-                    def look(shown):
-                        seen = server(dict(job, mode='live', cap_usd=total, stage='look', look_file=shown), True)
+                    seed = dict(tries=1)
+
+                    def look(shown, own_n, drift):
+                        seen = server(dict(job, mode='live', cap_usd=total, stage='look', look_file=shown, look_own=own_n, look_drift=drift, seed=seed), True)
                         rec['calls'] = (rec.get('calls') or []) + (seen.get('calls') or [])
-                        rec['look'] = (seen.get('run') or {}).get('look') or dict(error=seen.get('error') or (seen.get('run') or {}).get('failed'))
-                        return (rec['look'] or {}).get('list_only')
-                    page_work(job['out_dir'], base, got, dry['plan'], cat, (rec.get('run') or {}).get('verdict'), own, look if looked else None)
+                        rec['look'] = (rec.get('look') or []) + [(seen.get('run') or {}).get('look') or dict(error=seen.get('error') or (seen.get('run') or {}).get('failed'))]
+                        return (rec['look'][-1] or {}).get('soft')
+                    gate, end = page_work(job['out_dir'], base, got, dry['plan'], cat, (rec.get('run') or {}).get('verdict'), own, look if looked else None)
+                    if end['again']:
+                        # the job's second try, told what was wrong in the designer's sentences; the first picture is kept beside it
+                        for f in ('result.jpg', 'composed.jpg', 'moved.json', 'soft.json'):
+                            if os.path.exists(os.path.join(job['out_dir'], f)):
+                                os.replace(os.path.join(job['out_dir'], f), os.path.join(job['out_dir'], 'try1-' + f))
+                        seed = dict(tries=1, soft_fails=end['fails'])
+                        more = server(dict(job, mode='live', cap_usd=total, sizes=end['sizes'], seed=seed), True)
+                        rec['calls'] = (rec.get('calls') or []) + (more.get('calls') or [])
+                        rec['run'], seed = more.get('run'), dict(tries=2)
+                        got = (rec.get('run') or {}).get('picture')
+                        if got:
+                            gate, end = page_work(job['out_dir'], base, got, dry['plan'], cat, (rec.get('run') or {}).get('verdict'), own, look if looked else None)
+                    rec['page'] = dict(gate=gate, **{k: end[k] for k in ('own', 'only', 'hue', 'again')})
                 elif got:
                     moved(job['out_dir'], got, base, regions=dry['plan']['regions'], verdict=(rec.get('run') or {}).get('verdict'), own_pixels=())
         except Exception as e:  # nobody saw how it ended: it stays at its worst
@@ -1216,7 +1478,7 @@ def main(argv=None):
             calls = [dict(role=c['role'], model=c['model'], usd=round(c['cost_micros'] / 1e6, 5), s=round(c['ms'] / 1000, 1), http=c['http'], fault=c['fault'],
                           **({'why': PL.hide(c['why'])} if c.get('why') else {})) for c in rec.get('calls') or [] if ACCOUNT.get(c['provider'], 'google') == p]
             L.set(f'{name}-{p}', state='generated' if ok else 'failed-billed', cost_usd=round(paid.get(p, 0.0), 5), calls=calls,
-                  result=dict(picture=ok, verdict=(rec.get('run') or {}).get('verdict'), look=rec.get('look'), run=(rec.get('run') or {}).get('job') or ((rec.get('run') or {}).get('failed') or {}).get('error'), stopped=PL.hide(rec['error']) if rec.get('error') else None))
+                  result=dict(picture=ok, verdict=(rec.get('run') or {}).get('verdict'), look=rec.get('look'), page=rec.get('page'), run=(rec.get('run') or {}).get('job') or ((rec.get('run') or {}).get('failed') or {}).get('error'), stopped=PL.hide(rec['error']) if rec.get('error') else None))
             if any(c['fault'] == 'money' for c in calls):
                 L.d['stopped'][p] = f'{name}: the provider says it has no credit or quota left'
                 L.write()

@@ -7,7 +7,19 @@ import { readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { SCALE_SURE, guessScale } from '../src/room-design/auto-scale';
-import { againWords, checkPrompt, clientAgain, judgeCheck, readCheck, LIST_ONLY_HE, OWN_PIXELS, listOnly } from '../src/room-design/check';
+import {
+  COLOUR_FIX,
+  LIST_ONLY_HE,
+  OWN_PIXELS,
+  SOFT_FIX,
+  againWords,
+  checkPrompt,
+  clientAgain,
+  judgeCheck,
+  lookSoft,
+  readCheck,
+  softNext,
+} from '../src/room-design/check';
 import { type PlanInput, designPlan, inRegion } from '../src/room-design/design-plan';
 import type { RoomDiagnosis } from '../src/room-design/diagnosis';
 import { frameFor, shapeOk } from '../src/room-design/frame';
@@ -794,7 +806,7 @@ describe('`composite`: the products are pasted in code and the model only finish
     expect(c.text).toContain('The result shows the 7 pasted pieces and no other new object.');
     // nothing of a guide is spoken of, so there is nothing of it to draw
     expect(compositePrompt(p.picture, p.items, p.outs).text).not.toMatch(
-      /magenta|cyan|stripe|its outline|an outline|each outline|image 2 is a guide|number in a circle|yellow/i,
+      /magenta|cyan|stripe|its outline,|an outline|each outline|at its outline|image 2 is a guide|number in a circle|yellow/i,
     );
     expect(c.text.endsWith('Item 2 came out 1.20 times its size: it must end at its outline.')).toBe(true);
   });
@@ -900,15 +912,36 @@ describe('`composite`: the products are pasted in code and the model only finish
     // not pasted (one pass, a guide): a textile is held by its width within a fifth, as before
     expect(judgeCheck(read(1.11) as never, [cushion], [], IMAGE).fails.map((f) => f.code)).not.toContain('size');
   });
-  it('הו1, הו2, הו3: the designer’s sentences for a cushion, a throw and the other lights', async () => {
-    const { compositePrompt } = await import('../src/room-design/render-prompt');
+  it('FB144, כ1 to כ4: a cushion and a throw are drawn anew, and nothing else in the prompt says they may not change', async () => {
+    const { compositePrompt, COMPOSITE } = await import('../src/room-design/render-prompt');
     const p = designPlan(await input());
     if (!p.ok) throw new Error(p.why);
     const t = compositePrompt(p.picture, p.items, []).text;
-    expect(t).toContain('A cushion was already turned and leaned by the program. Its four corners stay exactly where they are in image 1');
-    expect(t).toContain('Its width, its height and every row of its pattern stay as pasted.');
-    expect(t).toContain('A throw lies folded as it was pasted: the same folds, the same layers, the same width and thickness.');
+    // כ1: the exception, right after the three things that may change
+    expect(t).toContain(
+      'the contact line and shadow at its foot. This does not hold for a cushion or a throw: its pasted picture is only a placeholder that shows which product it is, where it lies and how big it is. You draw it anew as a real, soft thing in this room, as told below.',
+    );
+    // כ2: the cushion; the old sentences that held its corners and forbade filling it are gone
+    expect(t).toContain('A cushion is drawn anew, in the place of its pasted picture: the flat cut-out is gone and a real cushion sits there');
+    expect(t).toContain('its middle swells softly toward the camera');
+    expect(t).toContain('not larger, not coarser and not turned diagonal');
+    expect(t).toContain('The filling makes it fuller toward the camera, never wider.');
+    expect(t).not.toMatch(/Its four corners stay exactly where they are|not turned to the camera, plumped, filled out|A throw lies folded as it was pasted/);
+    // כ3: the three sentences that would contradict it
+    expect(t).toContain('Each pasted product, other than a cushion or a throw, was cut out of a studio photo');
+    expect(COMPOSITE.angle_soft[1]).toBe('do not turn them; a cushion or a throw follows the sofa it lies on.');
+    // the designer's sentence for hard products, before the cushion's
+    expect(t.indexOf('A hard product keeps its shape but not its studio light')).toBeGreaterThan(0);
+    expect(t.indexOf('A hard product keeps its shape but not its studio light')).toBeLessThan(t.indexOf('A cushion is drawn anew'));
     expect(t).toContain(' Every other lamp and wall light stays exactly as it is in image 1, lit or not.');
+    const hard = compositePrompt(
+      p.picture,
+      p.items.filter((i) => i.kind !== 'cushions' && i.kind !== 'throw'),
+      [],
+    ).text;
+    // without a soft product nothing of this is said, and the first sentences are as they were
+    expect(hard).not.toMatch(/placeholder|drawn anew|other than a cushion or a throw/);
+    expect(hard).toContain('Each pasted product was cut out of a studio photo');
     expect(
       compositePrompt(
         p.picture,
@@ -916,26 +949,102 @@ describe('`composite`: the products are pasted in code and the model only finish
         [],
       ).text,
     ).not.toContain('Every other lamp');
+    // כ4: the folded throw
+    const thrown = compositePrompt(p.picture, [{ ...p.items.find((i) => i.kind === 'cushions')!, kind: 'throw' }], []).text;
+    expect(thrown).toContain('A folded throw is drawn anew in the place of its pasted picture, as a real, soft cloth');
+    expect(thrown).toContain('it is no wider and no thicker than its pasted picture. There is one throw at that place and no other.');
   });
-  it('a cushion is the page’s own pixels: one the reader calls pasted goes to the list only, and nothing else does', () => {
+  it('FB144: the second reader on a drawn cushion, and the designer’s order of what comes next', () => {
     const items = [
-      { n: 1, kind: 'lamp' },
-      { n: 2, kind: 'cushions' },
-      { n: 3, kind: 'basket' },
-    ];
-    const read = (pasted: boolean[]) =>
+      { n: 1, kind: 'lamp', img: 2 },
+      { n: 2, kind: 'cushions', img: 3 },
+      { n: 3, kind: 'basket', img: 4 },
+    ].map((i) => ({
+      ...i,
+      units: 1,
+      mount: i.kind === 'cushions' ? 'textile' : 'floor',
+      size: { w: 45, h: 45 },
+      shapes: [{ box: [100 * i.n, 100, 100, 100] }],
+      name_en: i.kind,
+    }));
+    const read = (cushion: Record<string, unknown> = {}) =>
       readCheck(
-        { same_view: true, gone: [], products: pasted.map((p) => ({ there: true, boxes: [], whole: true, rests: true, pasted: p, same: 90 })) },
-        { w: 2048, h: 1152 },
+        {
+          same_view: true,
+          gone: [],
+          products: items.map((i) => ({
+            there: true,
+            boxes: [[100, 100 * i.n, 200, 100 * i.n + 100]],
+            whole: true,
+            rests: true,
+            pasted: false,
+            same: 90,
+            weave: true,
+            colour: true,
+            count: true,
+            real: true,
+            ...(i.kind === 'cushions' ? cushion : {}),
+          })),
+        },
+        { w: 1000, h: 1000 },
       );
-    expect(OWN_PIXELS).toEqual(['cushions']);
-    expect(listOnly(read([false, true, false]), items)).toEqual([2]);
-    // a lamp or a basket that looks pasted is the run's own fault to judge, not a product to hide
-    expect(listOnly(read([true, false, true]), items)).toEqual([]);
-    // a reader that did not answer, or answered for fewer products, hides nothing
-    expect(listOnly(null, items)).toEqual([]);
-    expect(listOnly(read([false]), items)).toEqual([]);
-    expect(LIST_ONLY_HE.length).toBeLessThan(50);
+    const look = (cushion: Record<string, unknown>, o: Partial<Parameters<typeof lookSoft>[2]> = {}) =>
+      lookSoft(read(cushion), items as never, { own: [], tries_left: true, ...o }).map((x) => [x.n, x.fails.map((f) => f.code), x.next]);
+    expect(checkPrompt(items as never, [])).toContain('real: true when it looks photographed together with the sofa');
+    expect(checkPrompt(items as never, [])).toContain('weave: true when the weave or pattern has the same kind, direction and scale');
+    // only the soft product is looked at this way; a lamp or a basket is the run's own to judge
+    expect(look({})).toEqual([[2, [], 'show']]);
+    // its colour alone, by a little: put right in code. By more, or with no measure: asked again
+    expect(look({ colour: false }, { drift: [{ n: 2, dab: 6 }] })).toEqual([[2, ['colour'], 'colour']]);
+    expect(look({ colour: false }, { drift: [{ n: 2, dab: 9 }] })).toEqual([[2, ['colour'], 'again']]);
+    expect(look({ colour: false })).toEqual([[2, ['colour'], 'again']]);
+    // the product from 70, not 50; anything else: once more, while there is a try
+    expect(look({ same: 65 })).toEqual([[2, ['product'], 'again']]);
+    expect(look({ real: false })).toEqual([[2, ['flat'], 'again']]);
+    // no try left: only its weave or its colour: its own pixels; it floats, looks flat or is counted wrong: the list only
+    expect(look({ weave: false }, { tries_left: false })).toEqual([[2, ['weave'], 'own']]);
+    expect(look({ weave: false, colour: false, same: 60 }, { tries_left: false })).toEqual([[2, ['product', 'weave', 'colour'], 'own']]);
+    expect(look({ real: false }, { tries_left: false })).toEqual([[2, ['flat'], 'list']]);
+    expect(look({ count: false, weave: false }, { tries_left: false })).toEqual([[2, ['weave', 'count'], 'list']]);
+    expect(look({ rests: false }, { tries_left: false })).toEqual([[2, ['floats'], 'list']]);
+    // its own pixels are shown only if they look real too
+    expect(look({ real: true, weave: false }, { own: [2], tries_left: false })).toEqual([[2, ['weave'], 'show']]);
+    expect(look({ real: false }, { own: [2], tries_left: false })).toEqual([[2, ['flat'], 'list']]);
+    // a reader that did not answer judges nothing; a throw has no pixels of its own to fall back to
+    expect(lookSoft(null, items as never, { own: [], tries_left: false }).map((x) => x.next)).toEqual(['show']);
+    expect(softNext(['weave'], { kind: 'throw', own: false, tries_left: false })).toBe('list');
+    expect([OWN_PIXELS, COLOUR_FIX, SOFT_FIX.cushions, LIST_ONLY_HE.length < 50]).toEqual([
+      ['cushions'],
+      8,
+      { keep: [0.95, 1.03], fix: [0.85, 1.25], h_after: [0.9, 1.03] },
+      true,
+    ]);
+    // in the model's own picture a cushion 1.13 times as wide is no fault (the page puts it right); 1.3 times is
+    const wide = (k: number) => {
+      const a = read()!;
+      a.products[1]!.boxes = [[200 - 50 * (k - 1), 100, 100 * k, 100]];
+      return judgeCheck(a, items as never, [], { w: 1000, h: 1000 }, true, 'raw').fails.map((f) => f.code);
+    };
+    expect([wide(1.13), wide(1.3)]).toEqual([[], ['size']]);
+    // the second try's words for a soft product: the designer's two sentences, and his own for the weave
+    expect(
+      againWords(
+        [
+          { code: 'size', n: 2, ratio: 1.31 },
+          { code: 'flat', n: 2 },
+          { code: 'weave', n: 2 },
+        ],
+        [],
+        items as never,
+        true,
+      ),
+    ).toEqual([
+      'Item 2 came out 1.31 times as wide as its pasted picture: draw it narrower, no wider than that picture, just as full and soft',
+      'Item 2 is not the product of its studio photo: it has the same shape, parts, colour and surface as in image 3',
+      "Item 2 still looks like a flat cut-out: draw it anew as a filled, soft cushion that leans on the backrest, sinks a little into the seat and carries the room's light and shadow",
+    ]);
+    expect(againWords([{ code: 'framing' }], [], items as never, true)[0]).toMatch(/and the cushions and throws that are drawn anew in their places$/);
+    expect(clientAgain(['framing'], true, false)[0]).not.toContain('drawn anew');
   });
   it('the second try in `composite` names no outline, no stripe and no mark', async () => {
     const said = againWords(

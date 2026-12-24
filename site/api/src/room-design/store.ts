@@ -4,7 +4,7 @@
  * (migration 0012). No picture is kept by either: there is no picture store.
  */
 import type { JobError } from '@hd/shared/room-design/api';
-import type { Verdict } from '@hd/shared/room-design/check';
+import type { Fail, Verdict } from '@hd/shared/room-design/check';
 import type { DesignPlan } from '@hd/shared/room-design/design-plan';
 import type { JobState } from '@hd/shared/room-design/schema';
 import type { RoomStyle } from '@hd/shared/room-design/types';
@@ -16,8 +16,10 @@ export type JobBody = {
   plan: DesignPlan;
   /** `clean-composite`: how many times the room was stripped for this job (two at most) */
   cleans?: number;
-  /** how many times the second reader looked at the page's finished picture (two at most) */
+  /** how many times the second reader looked at the page's finished picture (three at most: a try, a second try, the fallback) */
   looks?: number;
+  /** FB144: what the last look found wrong with the soft products, for the words of the second try */
+  soft_fails?: Fail[];
 };
 export type RoomJob = {
   id: string;

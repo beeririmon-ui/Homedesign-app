@@ -161,9 +161,17 @@ export function roomDesign(w: Wiring): Hono<AppEnv> {
         picture: await fileOf(f, 'guide'),
         clean: await fileOf(f, 'clean'),
         ...(meta.pasted ? { pasted: meta.pasted } : {}),
+        ...(meta.own ? { own: meta.own } : {}),
+        ...(meta.drift ? { drift: meta.drift } : {}),
       });
       if (!got.ok) return refuse(got.refused);
-      const body: LookResult = { job: got.job, list_only: got.list_only, message_he: got.list_only.length ? LIST_ONLY_HE : null };
+      const list_only = got.soft.filter((x) => x.next === 'list').map((x) => x.n);
+      const body: LookResult = {
+        job: got.job,
+        soft: got.soft.map((x) => ({ n: x.n, fails: x.fails.map((f) => f.code), next: x.next })),
+        list_only,
+        message_he: list_only.length ? LIST_ONLY_HE : null,
+      };
       return c.json(body, 200, { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' });
     }
     if (w.deps(c).settings.passes === 'items') {
@@ -205,6 +213,7 @@ export function roomDesign(w: Wiring): Hono<AppEnv> {
             guide: await fileOf(f, 'guide'),
             ...(meta.again ? { again: meta.again } : {}),
             ...(meta.pasted ? { pasted: meta.pasted } : {}),
+            ...(meta.sizes ? { sizes: meta.sizes } : {}),
             clean: await fileOf(f, 'clean'),
           });
     if (out.ok) {

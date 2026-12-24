@@ -109,15 +109,14 @@ export type PlanView = {
    * regions (`inRegion`: a region never cuts a thing that stays; for an `in` region the box the product was really
    * pasted in is all in it too). The pasted picture (`guide`) must have the photo's size, and the stripped one may come with it as `clean`:
    * the second reader then compares the picture with the stripped room, not with the photo.
-   * `own_pixels` (the designer's, 2026-12-24): the kinds whose own pasted pixels the page shows in its finished picture,
-   * not the model's (a model draws a cushion 10 to 14% wider): around and under such a product the stripped room, on it the
-   * result's soft light only. When the plan has one, the page sends its finished picture as `guide` in a run of the stage
-   * 'look' (with `pasted`, and `clean`): the second reader looks at it, and a product it calls pasted comes back in
-   * `list_only`. The page then shows the picture without it (the stripped room in its place), keeps its line in the list,
-   * and says `message_he`
+   * `soft` (FB144): the kinds of the plan that the model draws anew in the place of their pasted picture (a cushion, a
+   * folded throw): the paste is a placeholder that says which product, where and how big. Once the picture came the page
+   * puts such a product's size right in code (check.ts SOFT_FIX: one scale, by its width) and sends its finished picture
+   * as `guide` in a run of the stage 'look' (with `pasted`, and `clean`). The answer says what to do next with each soft
+   * product (LookResult). A cushion's own pasted pixels are a fallback only
    */
   composed?: true;
-  own_pixels?: IconId[];
+  soft?: IconId[];
   /** with `composed`: every piece of the plan with its base on the floor (`foot`), for the paste */
   pieces?: GuideSpec['pieces'];
   crops?: {
@@ -138,6 +137,15 @@ export type RunMeta = {
   again?: ClientFail[];
   /** `composite`: where the page really pasted each piece, in px of the photo: the prompt's percentages are of these boxes */
   pasted?: { n: number; box: PxBox }[];
+  /**
+   * FB144, with a second run: a soft product whose drawn width the page could not put right (outside SOFT_FIX's `fix`, or
+   * its height after the scaling outside `h_after`): how many times as wide as its pasted picture it came out
+   */
+  sizes?: { n: number; ratio: number }[];
+  /** FB144, with 'look': the soft products that this picture shows by their own pasted pixels (the fallback) */
+  own?: number[];
+  /** FB144, with 'look': how far the page measured each soft product's hue from the pasted one (Lab), for the colour's own fix */
+  drift?: { n: number; dab: number }[];
 };
 export const JOB_ERRORS = ['not_enabled', 'not_a_room', 'has_people', 'provider', 'gate', 'client', 'expired'] as const;
 export type JobError = (typeof JOB_ERRORS)[number];
@@ -152,11 +160,22 @@ export type JobView = {
   expires_at: string;
   /**
    * After a picture came and the second reader measured it: how much wider and taller it found each product's pieces than
-   * the boxes they were pasted in, left to right, by the plan's number. Numbers only. The page brings the result's light
-   * down to the pasted box by them before it lays it on a cushion's own pixels (`own_pixels`); absent: no shrinking
+   * the boxes they were pasted in, left to right, by the plan's number. Numbers only. The page puts a drawn soft product's
+   * size right by its own measure, and by these where it cannot measure (a white cushion on a pale sofa has no outline
+   * code can hold); absent: by its own measure only
    */
   sizes?: Record<number, { w: number; h: number }[]>;
 };
-/** the answer of the stage 'look': the plan's numbers of the products that stay in the list and leave the picture */
-export type LookResult = { job: JobView; list_only: number[]; message_he: string | null };
+/**
+ * The answer of the stage 'look'. `soft`: for each soft product, what the reader found wrong (codes) and what the page does
+ * next (check.ts softNext): 'show'; 'colour' (put the studio's hue back in code, keep the result's lightness, show);
+ * 'again' (ask for the picture once more: a run without a stage); 'own' (show its own pasted pixels, and look again with
+ * `own`); 'list' (it leaves the picture and stays in the list: `list_only` has it too, and `message_he` is said)
+ */
+export type LookResult = {
+  job: JobView;
+  soft: { n: number; fails: string[]; next: 'show' | 'colour' | 'again' | 'own' | 'list' }[];
+  list_only: number[];
+  message_he: string | null;
+};
 export type RunFailed = { error: string; message_he: string; job: JobView };

@@ -366,6 +366,10 @@ export const AGAIN_MARKS = 'The result must show no magenta line, no number in a
  * The model is asked to finish it and to move nothing.
  * The wording is master-designer's (design check of 2026-12-24, "נוסח ההדבקה", ד1 to ד8); `seen` and the second try's
  * sentences are made in code after his examples and are still a DRAFT for him.
+ * FB144 (the owner, 2026-12-24: a cushion in its own pixels "lies like a Photoshop cut-out"): a soft product is the one
+ * exception. Its pasted picture is only a placeholder that says which product, where and how big, and the model draws it
+ * anew as a real, soft thing of the room (the designer's כ1 to כ4, "כריות טבעיות"; they replace his הו1 and הו2, which
+ * asked the model not to fill the cushion and not to touch its corners). Its size is put right in code after the drawing.
  * The paragraphs on the light and on the room, and on how a thing leaves, are the fixed prompt's own (prompt-words.ts).
  */
 export const COMPOSITE = {
@@ -374,18 +378,26 @@ export const COMPOSITE = {
   // ד1: what is held, and the only three things that may change
   items:
     "THE PRODUCTS THAT ARE ALREADY IN IMAGE 1. Each one stays where it is and as big as it is: do not move it, do not make it bigger or smaller, and keep its shape, its parts, its own colour and its pattern as they are. Only three things about it may change: how light or dark the room's light makes it, its cut edge, and the contact line and shadow at its foot.",
+  // כ1, at the end of `items`, only when a cushion or a throw comes in
+  items_soft:
+    ' This does not hold for a cushion or a throw: its pasted picture is only a placeholder that shows which product it is, where it lies and how big it is. You draw it anew as a real, soft thing in this room, as told below.',
   row: '{k}. {name_en}{source}, {units}. In image 1 {place}.{extra}',
   // ד2 (the ragged edge), ד3 (the lamp's own shadow, said only when a lamp comes in); the cushion's sentence only with a cushion
   finish:
-    'FINISH THE PICTURE. Each pasted product was cut out of a studio photo, so it still looks stuck on. Make it sit in the room: where it touches the floor, the wall or the furniture there is a thin dark line of contact, and from it a soft shadow that fades out within a third of its height{lamp}; no cut-out edge, light rim or pale outline is left around it. Where the cutting left its edge ragged, bitten or with a scrap of the pale studio backdrop (also between its legs or inside its handles), the edge is made clean and straight as in its studio photo, and the room behind is seen there. A thing of the room that stays and stood in front of that place (the arm of a sofa, a throw, a table) is in front of the product again.{cushion}',
+    'FINISH THE PICTURE. Each pasted product was cut out of a studio photo, so it still looks stuck on. Make it sit in the room: where it touches the floor, the wall or the furniture there is a thin dark line of contact, and from it a soft shadow that fades out within a third of its height{lamp}; no cut-out edge, light rim or pale outline is left around it. Where the cutting left its edge ragged, bitten or with a scrap of the pale studio backdrop (also between its legs or inside its handles), the edge is made clean and straight as in its studio photo, and the room behind is seen there. A thing of the room that stays and stood in front of that place (the arm of a sofa, a throw, a table) is in front of the product again.{hard}{cushion}',
+  // כ3: with a soft product, what is said of a cut-out is said of the others only
+  finish_cut: ['Each pasted product was cut out', 'Each pasted product, other than a cushion or a throw, was cut out'],
+  // the designer's (FB144, section 6: in k9b the basket was lit alike from every side in a shaded corner, and barely touched the floor)
+  finish_hard:
+    ' A hard product keeps its shape but not its studio light: its side away from the light is clearly darker than its side toward it, its lower part takes on the shade of the corner it stands in, and right under its foot the floor is as dark as the darkest gap under the furniture beside it; only the lit shade of a lamp keeps its glow.',
   finish_lamp: ' (for a lamp only the thin soft one named in its line)',
   // הו3 (design check of 2026-12-24, k7: two wall lights came back lit): at the end of `finish`, when a lamp comes in
   finish_lights: ' Every other lamp and wall light stays exactly as it is in image 1, lit or not.',
-  // הו1 and הו2, the designer's (design check of 2026-12-24, after k7: the model straightened and widened the cushions)
+  // כ2 and כ4, the designer's (FB144): the cushion and the folded throw are drawn anew
   finish_cushion:
-    ' A cushion was already turned and leaned by the program. Its four corners stay exactly where they are in image 1: it is not turned to the camera, plumped, filled out or squared up. The one thing more that may change is its lowest edge, which flattens a little where it presses on the seat, with a thin dark line and a soft shadow there. Its width, its height and every row of its pattern stay as pasted.',
+    " A cushion is drawn anew, in the place of its pasted picture: the flat cut-out is gone and a real cushion sits there, photographed together with the sofa. It is well filled: its middle swells softly toward the camera, its sides curve in a little between the corners, and its corners are soft and slightly pinched. It leans back into the backrest, so its top is a little farther away than its base. The seat gives a little under its weight, and its lowest edge sinks slightly into the seat. The backrest behind it carries a soft shadow on the side away from the light, and a darker, narrow one lies under it on the seat. The room's light models it: the side toward the light is brighter, the other side and the lower part fall into soft shade, and where a patch of sun or a shadow crosses the sofa or the wall there, it goes on across the cushion and bends over its swelling. The cloth has a few small natural creases near the corners, and its outline is as soft as the outline of the sofa. What stays is the product of its studio photo: its own colour, its weave or pattern, its seam, piping or fringe. The rows of the weave run the same way across the cloth as in the studio photo, and there are as many of them from side to side: not larger, not coarser and not turned diagonal. It is a square cushion, seen from the front with its base level on the seat, not turned as in the studio photo. There is one cushion at each pasted place and no other. Its size is that of the pasted picture: its widest point, from corner tip to corner tip, is not wider than the pasted cushion, and its top is not higher. The filling makes it fuller toward the camera, never wider.",
   finish_throw:
-    ' A throw lies folded as it was pasted: the same folds, the same layers, the same width and thickness. It is not opened, spread, draped or hung over anything. Only its lowest edge follows the seat, with a thin dark line and a soft shadow under it.',
+    " A folded throw is drawn anew in the place of its pasted picture, as a real, soft cloth: its folded edges are round and not quite even, its layers rest on one another with thin soft shadows between them, it follows the seat under it and presses it a little, and the room's light and any patch of sun go on across it. What stays is the product of its studio photo: its colour, its weave and the scale of that weave, its fringe or hem, and the way it is folded. It stays folded and in its place, not opened, spread or hung over anything, and it is no wider and no thicker than its pasted picture. There is one throw at that place and no other.",
   // ד4: the still's shade is not lit evenly, and "evenly" asks for the shade to be drawn again
   lamp: [
     ['the shade glows evenly, warm, {kelvin} K.', 'the shade glows warm, {kelvin} K, as it already does in image 1.'],
@@ -393,6 +405,8 @@ export const COMPOSITE = {
   ],
   // ד5: there are no outlines any more
   angle: ['the products follow it, as their outlines do.', 'the products already stand as they should: do not turn them.'],
+  // כ3
+  angle_soft: ['do not turn them.', 'do not turn them; a cushion or a throw follows the sofa it lies on.'],
   // ד7
   leave:
     'THE THINGS THAT LEAVE. The pasted products only partly cover these {m} old things. What still shows of them above, beside, below, behind or through a pasted product is not a part of that product: take it out and rebuild the wall, the skirting and the floor that were behind it. A pasted product ends where its studio photo shows it ends, and nothing is joined to it:',
@@ -499,9 +513,15 @@ export function compositePrompt(
         .replace('A thing without cyan stripes stays', 'A thing that is not in this list stays')
         .replace('and nothing new comes in its place.', 'and nothing new comes in its place but the pasted products.')}\n\n`
     : '';
+  // a soft product (FB144) is drawn anew: the sentences that say "nothing of it changes" make room for it
+  const soft = numbered.some((i) => isSoft(i.kind));
+  // (the sentence on the camera's angle is there only when the angle is known)
+  if (soft) tail = tail.replace(COMPOSITE.angle_soft[0], COMPOSITE.angle_soft[1]);
   const head = COMPOSITE.head.replace('{n}', n === 1 ? 'one' : String(n));
   const refs = stills.length ? `\n${COMPOSITE.stills.replace('{images}', stills.length === 1 ? 'Image 2 is' : `Images 2 to ${k} are`)}` : '';
   const finish = COMPOSITE.finish
+    .replace(COMPOSITE.finish_cut[0], soft ? COMPOSITE.finish_cut[1] : COMPOSITE.finish_cut[0])
+    .replace('{hard}', numbered.some((i) => !isSoft(i.kind) && i.kind !== 'art') ? COMPOSITE.finish_hard : '')
     .replace('{lamp}', numbered.some((i) => i.lamp) ? COMPOSITE.finish_lamp : '')
     .replace(
       '{cushion}',
@@ -509,7 +529,7 @@ export function compositePrompt(
         (numbered.some((i) => i.kind === 'throw') ? COMPOSITE.finish_throw : '') +
         (numbered.some((i) => i.lamp) ? COMPOSITE.finish_lights : ''),
     );
-  let s = `${head}${refs}\n\n${COMPOSITE.items}\n${rows.join('\n')}\n\n${finish}\n\n${leave}${tail}`;
+  let s = `${head}${refs}\n\n${COMPOSITE.items}${soft ? COMPOSITE.items_soft : ''}\n${rows.join('\n')}\n\n${finish}\n\n${leave}${tail}`;
   if (o.again?.length) s += `\n${o.again.map((x) => `${x.replace(/\.+$/, '')}.`).join(' ')}`;
   s = s
     .replace(/[ \t]+\n/g, '\n')
@@ -523,4 +543,13 @@ export const AGAIN_COMPOSITE = {
   missing: 'Item {k} is missing: it stays where it was pasted in image 1, whole',
   framing:
     'Keep the exact framing of image 1: nothing moves, and nothing changes but the things that leave and the light, the cut edge and the shadow of the pasted products',
+  // כ3: with a soft product the sentence on the framing names it too
+  framing_soft: ', and the cushions and throws that are drawn anew in their places',
+  // the designer's two (FB144): a soft product that came out too wide, and one that still looks like a cut-out
+  soft_size: 'Item {k} came out {ratio} times as wide as its pasted picture: draw it narrower, no wider than that picture, just as full and soft',
+  soft_flat:
+    "Item {k} still looks like a flat cut-out: draw it anew as a filled, soft cushion that leans on the backrest, sinks a little into the seat and carries the room's light and shadow",
 } as const;
+/** FB144: the products a model draws anew in the place of their pasted picture */
+export const SOFT_KINDS: readonly string[] = ['cushions', 'throw'];
+export const isSoft = (kind: string): boolean => SOFT_KINDS.includes(kind);
