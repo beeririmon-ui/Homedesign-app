@@ -217,7 +217,12 @@ describe('the picture', () => {
       '4:3',
     ]);
     expect(sizeOf(call.images[1]!)).toEqual({ w: 2048, h: 1536 });
-    expect(call.prompt).toContain('Image 2 is a guide and not a photograph');
+    expect(call.prompt).toContain('Image 2 is not a photograph and never the picture to edit. It is a map of image 1');
+    // every thing that leaves and every product is told its place in numbers: a dark sheet shows nothing of the room
+    expect(call.prompt).toMatch(
+      /- the blue cushion at the left end of the sofa, at \d+\.\d-\d+\.\d% of the width and \d+\.\d-\d+\.\d% of the height of image 1/,
+    );
+    expect(call.prompt).not.toMatch(/filled magenta shape|inside each outline|covered with cyan stripes/);
     expect(call.prompt).toContain('- the blue cushion at the left end of the sofa');
     // the photo went without its metadata
     expect(new TextDecoder('latin1').decode(call.images[0]!.bytes)).not.toContain('34.7818');
@@ -229,7 +234,7 @@ describe('the picture', () => {
     expect(again.ok && again.job).toMatchObject({ state: 'done', tries: 2, counted: true });
     expect(
       (d.models.renderer as FakeRenderer).calls[1]!.prompt.endsWith(
-        'The result must show no magenta line, no number in a circle and no cyan stripe: only the room and the products.',
+        'Marks of image 2 were left in the picture. Image 2 is only a map: no line, no number in a circle, no stripe, no yellow shape and no dark sheet is seen in the result.',
       ),
     ).toBe(true);
     expect((await d.jobs.get(m.id))!.body).toBeNull();
@@ -271,7 +276,9 @@ describe('the picture', () => {
       'place',
       5,
     ]);
-    expect(cleaner.calls[0]!.prompt).toContain('marked at the very places of image 1. Cyan stripes cover the things that leave the room.');
+    expect(cleaner.calls[0]!.prompt).toContain(
+      'on which every point lies at the same place as in image 1. Cyan stripes on it mark the places of the things that leave the room.',
+    );
     // the second pass edits what the first gave back
     expect(renderer.calls[0]!.images[0]).toEqual(png(2304, 1728));
     expect(d.jobs.calls.map((c) => [c.role, c.provider])).toEqual([
@@ -295,7 +302,7 @@ describe('the picture', () => {
     if (!out.ok) throw new Error(JSON.stringify(out));
     const calls = (d.models.renderer as FakeRenderer).calls;
     expect(calls).toHaveLength(2);
-    expect(calls[1]!.prompt).toContain('The result must show no magenta line');
+    expect(calls[1]!.prompt).toContain('Marks of image 2 were left in the picture');
     expect(calls[1]!.prompt).toContain('The the blue cushion at the left end of the sofa is still partly there');
     expect(out.job).toMatchObject({ state: 'done', tries: 2, counted: true });
     expect((await d.jobs.get(m.id))!.verdict).toMatchObject({ pass: true, fails: [] });

@@ -1,4 +1,6 @@
-# "עצב את החדר שלך" (FB134): הפרומפט ותמונת המדריך לפיילוט R1 — גרסה 0.5
+# "עצב את החדר שלך" (FB134): הפרומפט ותמונת המדריך לפיילוט R1 — גרסה 0.6
+
+**0.6 (master-designer, 2026-12-24; הוכנס לקוד ולמסמך באותו יום):** המדריך כתמונה נפרדת, סעיף 11. הנוסח של המדריך שמצויר על הצילום (סעיפים 3 ו-9) לא השתנה. הפסיקה: `status/design-check-dyr-r3-2026-12-24.md`.
 
 **0.5 (master-designer, 2026-12-23):** שלושה ניסוחים בסעיף 3, אחרי הגיליון של הסיבוב השני: מוצר רצפה (המסגרת קובעת את הצדדים, הבסיס המסומן קובע רק את העומק), מנורה (חריג מפורש לכללי האור), וכרית (בלי אזכור של כרית ישנה). הפסיקה: `status/design-check-dyr-r1-2026-12-23.md`, הסעיף האחרון.
 
@@ -244,3 +246,32 @@ No people, animals, text or logo are added.
 | על הקיר, לכל כיוון | עד 3 | 3–8 | מעל 8 |
 
 **נכשל בכל מרחק:** המוצר מסתיר חפץ שנשאר, חוסם דלת או מעבר, חודר לרהיט, או מרחף.
+
+## 11. המדריך כתמונה נפרדת (0.6, `apart`)
+בסיבוב 2 Gemini דייק בגודל ובמקום אבל השאיר בתמונה את קווי המדריך שצוירו על הצילום. לכן השרת שולח את המדריך כדף כהה נפרד באותה צורה (`site/shared/src/room-design/guide.ts`), והנוסח שלמטה מחליף את המשפטים המתאימים **רק במצב הזה**, אחרי `ONE_PASS`. הנוסח הקובע: `site/shared/src/room-design/render-prompt.ts` (`GUIDE_APART`, ‏`APART_MAP`, ‏`APART_WORDS`). **לא נמדד עדיין** (סיבוב 3).
+
+**הדף עצמו:** רקע `#202020`. מסגרת מגנטה `#FF00A8` ריקה לכל פריט שנכנס, והמספר בעיגול מחוץ לה. הבסיס על הרצפה במילוי **צהוב `#FFD400`** (היה סגול כהה שכמעט לא נבדל מהרקע). פסי תכלת `#00D4FF` על מה שיוצא, ו**קו תכלת בעובי המסגרת סביב כל חפץ**, כדי שכרית, כרית ושמיכה שנוגעות לא יהפכו לכתם אחד.
+
+| # | במקום | בא |
+| --- | --- | --- |
+| ת1 | `Image 2 is a guide drawn over the same photograph: each magenta outline shows where one product goes and exactly how big it is there.` | `Image 2 is not a photograph and never the picture to edit. It is a map of image 1: a plain dark sheet of the same shape, on which every point lies at the same place as in image 1. Each magenta outline on it marks the place and the exact size of one product. A filled yellow shape at the foot of an outline marks the piece of floor that product stands on.` |
+| ת2 (ניקוי) | `Image 2 is a guide drawn over the same photograph.` | `Image 2 is not a photograph and never the picture to edit. It is a map of image 1: a plain dark sheet of the same shape, on which every point lies at the same place as in image 1.` |
+| ת3 | `Cyan stripes cover the things that leave the room.` | `Cyan stripes on it mark the places of the things that leave the room.` |
+| ת4 | `The guide is only a map: nothing drawn on it is copied. The result has no ...` עד סוף המשפט, בשלושת המצבים | `Nothing of image 2 is seen in the result: no dark sheet, no magenta line, no number in a circle, no stripe and no yellow shape. The result is the photograph of image 1 with only the changes listed below.` |
+| ת5 | `Take these {m} things out of image 1, each one covered with cyan stripes in image 2:` | `Take these {m} things out of image 1. Each one is seen in image 1 at the place that cyan stripes mark in image 2:` |
+| ת5 | `A thing without cyan stripes stays, also when it looks alike or stands beside it.` | `A thing that is not in this list stays, also when it looks alike or stands beside it.` |
+| ת5 | `- {name}` | `- {name}, at {x1}-{x2}% of the width and {y1}-{y2}% of the height of image 1` (מהתיבה של האבחון) |
+| ת6 | `one inside each outline, and nothing else:` | `each at the place and in the size of its outline in image 2, and nothing else:` |
+| ת7 | `on the filled magenta shape, no nearer` | `on the place of the filled yellow shape of image 2, no nearer` |
+| ת8 | `no corner and no side crosses the line, and right outside the line the sofa and the wall behind it are seen` | `no corner and no side reaches past that place, and right beside the cushion the sofa and the wall behind it are seen` |
+| ת10 | `the products follow it, as their outlines do` | `the products are turned with it, inside their outlines` |
+| ת11 | `nothing outside the outlines and the stripes may move or change` | `nothing outside the places marked in image 2 may move or change` |
+| ת11 | `The result must show no magenta line, no number in a circle and no cyan stripe: only the room and the products` | `Marks of image 2 were left in the picture. Image 2 is only a map: no line, no number in a circle, no stripe, no yellow shape and no dark sheet is seen in the result` |
+
+**ת9, מקום במספרים לכל פריט** (במקום המשפטים של 10.1, ספרה אחת אחרי הנקודה):
+- פריט אחד: `In image 1 it lies at {x1}-{x2}% of the width, counted from the left edge, and {y1}-{y2}% of the height, counted from the top edge.`
+- כמה: `In image 1 the pieces lie, from left to right, at {x1}-{x2}% of the width and {y1}-{y2}% of the height; at ...`
+
+**ניסיון חוזר, שני משפטים חדשים (בשני המצבים):** `Item {k} is missing: it must be at its outline, whole` · `Item {k} is not the product of its studio photo: it has the same shape, parts, colour and surface as in image {img}`.
+
+**הקורא השני:** השאלות, כלשונן, ב-`site/shared/src/room-design/check.ts` (`CHECK_PROMPT`): `marks`, ‏`room_changed`, ‏`gone` ו-`boxes` נוסחו מחדש, ל-`same` נוסף סולם, ונוספו `whole`, ‏`rests`, ‏`pasted`, ‏`scale` ו-`extra`. הקוד בודק גם מקום, לפי הספים של 10.3. הסף של `same` נשאר 50 עד הכיול.

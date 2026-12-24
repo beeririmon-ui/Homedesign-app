@@ -235,7 +235,14 @@ export async function createJob(d: Deps, q: { request: JobRequest; who: Who }): 
   const { candidates, words } = await d.catalog.load();
   const menu = iconMenu(r.diagnosis, room, r.style, candidates, d.settings.cap);
   const ticks = r.ticks.filter((t) => menu.tiles.some((x) => x.id === t)).slice(0, menu.cap);
-  const scale = guessScale(r.diagnosis, r.image, room, r.focal35 ?? null, r.width ? { kind: r.width.kind, width_cm: r.width.cm } : null, r.height_cm);
+  const scale = guessScale(
+    r.diagnosis,
+    r.image,
+    room,
+    r.focal35 ?? null,
+    r.width ? { kind: r.width.kind, width_cm: r.width.cm, ...(r.width.a && r.width.b ? { a: r.width.a, b: r.width.b } : {}) } : null,
+    r.height_cm,
+  );
   if (!scale) return { refused: 'nothing' };
   // FB137: the one width is asked when the photo's own scale is not sure, and the picture waits for the answer
   if (!scale.confident) return { refused: 'width_required' };
@@ -383,7 +390,7 @@ export async function runJob(d: Deps, id: string, q: { photo: Uint8Array; guide?
       spent += cost;
       const read = r.ok ? readCheck(r.value.answer, image) : null;
       // a reader that did not answer judges nothing: the picture is not failed for it
-      verdict = read ? judgeCheck(read, all, plan.outs) : null;
+      verdict = read ? judgeCheck(read, all, plan.outs, image) : null;
       if (s.check === 'enforce' && verdict && !verdict.pass) pass = false;
     } else if (reshaped) verdict = { pass: false, fails: [{ code: 'framing' }], sizes: {} };
     if (pass) {
@@ -400,7 +407,9 @@ export async function runJob(d: Deps, id: string, q: { photo: Uint8Array; guide?
       break;
     }
     held += worstTry(m, s);
-    again = againWords(verdict?.fails ?? [{ code: 'framing' }], plan.outs);
+    // a fault with no sentence of its own asks for the same picture again, with nothing untrue added
+    const said = againWords(verdict?.fails ?? [{ code: 'framing' }], plan.outs, buildPrompt('place', plan.picture, plan.items, []).stills);
+    again = said.length ? said : undefined;
   }
   return finish({ error, spent });
 

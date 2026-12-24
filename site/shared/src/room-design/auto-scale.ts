@@ -91,13 +91,21 @@ export function guessScale(
   image: { w: number; h: number },
   room: RoomType,
   focal35: number | null,
-  given?: { kind: RefKind; width_cm: number } | null,
+  given?: { kind: RefKind; width_cm: number; a?: Px; b?: Px } | null,
   height_cm: number = CAMERA_HEIGHTS.chest,
 ): ScaleGuess | null {
   const obj = (kind: RefKind) => d.objects.find((o) => (o.kind as string) === kind) ?? null;
-  const first = measureTargets(d, image, room)[0];
-  const ref =
-    d.reference && Math.hypot(d.reference.a.x - d.reference.b.x, d.reference.a.y - d.reference.b.y) > image.w * 0.05
+  const targets = measureTargets(d, image, room);
+  const first = targets[0];
+  // the width that was given names its thing: by the ends that came with it, else as the diagnosis sees that thing
+  const told = given
+    ? given.a && given.b
+      ? { kind: given.kind, marks: { a: given.a, b: given.b }, object_id: obj(given.kind)?.id ?? null }
+      : targets.find((t) => t.kind === given.kind && t.marks)
+    : null;
+  const ref = told?.marks
+    ? { kind: told.kind, a: told.marks.a, b: told.marks.b, object_id: told.object_id }
+    : d.reference && Math.hypot(d.reference.a.x - d.reference.b.x, d.reference.a.y - d.reference.b.y) > image.w * 0.05
       ? { kind: d.reference.kind as RefKind, a: d.reference.a, b: d.reference.b, object_id: obj(d.reference.kind)?.id ?? null }
       : first?.marks
         ? { kind: first.kind, a: first.marks.a, b: first.marks.b, object_id: first.object_id }

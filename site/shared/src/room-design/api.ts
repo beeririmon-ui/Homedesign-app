@@ -21,7 +21,7 @@ import type { GuideSpec } from './guide';
 import type { IconId, Menu } from './icons';
 import type { PxBox } from './providers';
 import type { GuideMode, RenderMode } from './render-prompt';
-import type { RefKind, RoomStyle, RoomType } from './types';
+import type { Px, RefKind, RoomStyle, RoomType } from './types';
 
 export const ROOM_DESIGN_MODES = ['off', 'mock', 'live'] as const;
 export type RoomDesignMode = (typeof ROOM_DESIGN_MODES)[number];
@@ -71,7 +71,11 @@ export type JobRequest = {
   style: RoomStyle;
   ticks: IconId[];
   /** the answer to `ask`, when it was asked */
-  width?: { kind: RefKind; cm: number } | null;
+  /**
+   * `a`, `b`: the thing's two lower ends on the floor, in px of the photo, when they are known better than the
+   * diagnosis's own (a visitor who moved the marks; a room of ours whose marks are measured)
+   */
+  width?: { kind: RefKind; cm: number; a?: Px; b?: Px } | null;
   /** "הבא": `icon:<id>` to the product the visitor turned to */
   chosen?: Record<string, string>;
   consent: true;

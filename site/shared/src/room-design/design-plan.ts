@@ -139,6 +139,18 @@ const grow = ([x, y, w, h]: PxBox, side: number, down: number, image: { w: numbe
   return [r1(x0), r1(y0), r1(Math.min(image.w, x + w * (1 + side)) - x0), r1(Math.min(image.h, y + h * (1 + down)) - y0)];
 };
 
+/**
+ * A reader's outline of a thing, when it is one: a model's few points around a thin thing (a floor lamp) can be a sliver
+ * that covers hardly any of it. An outline that fills less than half of its box, or more than the box, is dropped, and
+ * the box stands for the thing.
+ */
+function outlineOf(o: RoomObject): Px[] | undefined {
+  const m = o.mask;
+  if (!m || m.length < 3) return undefined;
+  const area = Math.abs(m.reduce((n, p, i) => n + p.x * m[(i + 1) % m.length]!.y - m[(i + 1) % m.length]!.x * p.y, 0)) / 2;
+  const share = area / Math.max(1, o.box[2] * o.box[3]);
+  return share >= 0.5 && share <= 1.1 ? m : undefined;
+}
 type Shape = { box: PxBox; foot: Px[] | null };
 function shapeOf(c: Camera, wall: Wall, mount: Pick1['mount'], p: Placed, image: { w: number; h: number }): Shape | null {
   // the design check of 2026-12-23: a thing on the floor is outlined in the plane through the middle of its base, so the
@@ -342,7 +354,7 @@ export function designPlan(q: PlanInput): DesignPlan | NoPlan {
   const nameOf = (o: RoomObject): string => o.name_en || `the ${KIND_EN[o.kind]}`;
   for (const [icon, objs] of swaps) {
     if (!lines.some((l) => l.icon === icon && l.n !== null)) continue;
-    for (const o of objs) outs.push({ id: o.id, kind: o.kind, name: nameOf(o), box: o.box, ...(o.mask ? { mask: o.mask } : {}), why: 'swap' });
+    for (const o of objs) outs.push({ id: o.id, kind: o.kind, name: nameOf(o), box: o.box, ...(outlineOf(o) ? { mask: outlineOf(o)! } : {}), why: 'swap' });
   }
   // a small thing that lies exactly where a product will stand leaves with it; every other one stays where it is
   const all = [...shapesOf.values()].flat();
@@ -350,7 +362,7 @@ export function designPlan(q: PlanInput): DesignPlan | NoPlan {
     if (o.kind !== 'small' || outs.length >= MAX_OUTS) continue;
     const mid = { x: o.box[0] + o.box[2] / 2, y: o.box[1] + o.box[3] / 2 };
     if (all.some((s) => inside(s.box, mid)))
-      outs.push({ id: o.id, kind: o.kind, name: nameOf(o), box: o.box, ...(o.mask ? { mask: o.mask } : {}), why: 'in_the_way' });
+      outs.push({ id: o.id, kind: o.kind, name: nameOf(o), box: o.box, ...(outlineOf(o) ? { mask: outlineOf(o)! } : {}), why: 'in_the_way' });
   }
   outs.splice(MAX_OUTS);
   if (!items.length) return { ok: false, why: 'nothing' };

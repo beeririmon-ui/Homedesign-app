@@ -2,8 +2,8 @@
  * DYR-R2: the text that goes with a visitor's photo to the image model: scripts/room-design/prompt.py in TypeScript,
  * function for function, so the server sends what the pilot measured. The words are ./prompt-words (the designer's).
  *
- * One thing is this file's own, and a DRAFT until master-designer passes it and a pilot round measures it: the guide as
- * a picture of its own (`guide: 'apart'`). Round two (2026-12-24) found Gemini right in size and place but with the
+ * One thing is not the pilot's: the guide as a picture of its own (`guide: 'apart'`), in master-designer's words of
+ * 2026-12-24 (GUIDE_APART, APART_WORDS below). No pilot round has measured it yet. Round two (2026-12-24) found Gemini right in size and place but with the
  * guide's magenta lines left in the picture when the guide was drawn over the photo; `apart` puts the same outlines on
  * a plain dark sheet of the same shape, so the photo that is edited carries no line at all (GUIDE_APART below).
  */
@@ -49,17 +49,56 @@ export type PromptPicture = {
   pad?: [number, number];
 };
 
-/** the two sentences that say what image 2 is, when it is a sheet of its own (DRAFT, see the head of the file) */
+/**
+ * The guide as a sheet of its own (`apart`), in master-designer's words of 2026-12-24
+ * (status/design-check-dyr-r3-2026-12-24.md, ת1 to ת11; docs/specs/design-your-room-r1-prompt.md section 11). They change
+ * `apart` only, after ONE_PASS: the wording of the guide drawn over the photo (`over`) is as the pilot sent it.
+ * ת1, ת2: what image 2 is.
+ */
 export const GUIDE_APART = {
   place: [
     'Image 2 is a guide drawn over the same photograph: each magenta outline shows where one product goes and exactly how big it is there.',
-    'Image 2 is a guide and not a photograph: a plain dark sheet of the same shape and size as image 1. Each magenta outline on it lies at the very place of image 1 where one product goes, and is exactly as big as the product is there.',
+    'Image 2 is not a photograph and never the picture to edit. It is a map of image 1: a plain dark sheet of the same shape, on which every point lies at the same place as in image 1. Each magenta outline on it marks the place and the exact size of one product. A filled yellow shape at the foot of an outline marks the piece of floor that product stands on.',
   ],
   clean: [
     'Image 2 is a guide drawn over the same photograph.',
-    'Image 2 is a guide and not a photograph: a plain dark sheet of the same shape and size as image 1, marked at the very places of image 1.',
+    'Image 2 is not a photograph and never the picture to edit. It is a map of image 1: a plain dark sheet of the same shape, on which every point lies at the same place as in image 1.',
   ],
 } as const;
+/** ת4: the "only a map" sentence, whichever of its three endings the mode has, becomes this one */
+const ONLY_A_MAP = /The guide is only a map: nothing drawn on it is copied\. The result has no [^.]*\./;
+export const APART_MAP =
+  'Nothing of image 2 is seen in the result: no dark sheet, no magenta line, no number in a circle, no stripe and no yellow shape. The result is the photograph of image 1 with only the changes listed below.';
+/** ת3, ת5 to ת8, ת10, ת11: a sentence as it is with the guide over the photo, and the same sentence for the sheet */
+export const APART_WORDS: readonly (readonly [string, string])[] = [
+  ['Cyan stripes cover the things that leave the room.', 'Cyan stripes on it mark the places of the things that leave the room.'],
+  [
+    ' things out of image 1, each one covered with cyan stripes in image 2:',
+    ' things out of image 1. Each one is seen in image 1 at the place that cyan stripes mark in image 2:',
+  ],
+  [
+    'A thing without cyan stripes stays, also when it looks alike or stands beside it.',
+    'A thing that is not in this list stays, also when it looks alike or stands beside it.',
+  ],
+  ['one inside each outline, and nothing else:', 'each at the place and in the size of its outline in image 2, and nothing else:'],
+  ['on the filled magenta shape, no nearer', 'on the place of the filled yellow shape of image 2, no nearer'],
+  [
+    'no corner and no side crosses the line, and right outside the line the sofa and the wall behind it are seen',
+    'no corner and no side reaches past that place, and right beside the cushion the sofa and the wall behind it are seen',
+  ],
+  ['the products follow it, as their outlines do', 'the products are turned with it, inside their outlines'],
+  ['nothing outside the outlines and the stripes may move or change', 'nothing outside the places marked in image 2 may move or change'],
+  [
+    'The result must show no magenta line, no number in a circle and no cyan stripe: only the room and the products',
+    'Marks of image 2 were left in the picture. Image 2 is only a map: no line, no number in a circle, no stripe, no yellow shape and no dark sheet is seen in the result',
+  ],
+];
+/** ת5, ת9: a place in words, one decimal: "33.6-42.9% of the width and 41.3-53.2% of the height" */
+function placeWords([x, y, w, h]: PxBox, p: { w: number; h: number; pad?: [number, number] }): string {
+  const [px, py] = p.pad ?? [0, 0];
+  const say = (v: number, of: number): string => Math.min(100, Math.max(0, (100 * v) / of)).toFixed(1);
+  return `${say(x + px, p.w)}-${say(x + w + px, p.w)}% of the width and ${say(y + py, p.h)}-${say(y + h + py, p.h)}% of the height`;
+}
 
 const num = (v: number): string => String(Number((Math.round(v * 10) / 10).toPrecision(6)));
 const pct = (v: number): string => (v < 10 ? num(v) : String(Math.round(v)));
@@ -84,7 +123,14 @@ function middle(q: readonly Px[]): number {
   return (a * (p2.x - p4.x) - (p1.x - p3.x) * b) / d;
 }
 /** the document's 10.1: how wide a cushion is; where a thing on the floor has its foot and its top */
-function numbers(i: PromptItem, p: PromptPicture): string {
+function numbers(i: PromptItem, p: PromptPicture, apart = false): string {
+  if (apart) {
+    // ת9: on a dark sheet every piece is told its place in numbers, not only a cushion's width and a floor thing's foot
+    const at = i.shapes.map((x) => x.box).sort((a, b) => a[0] + a[2] / 2 - (b[0] + b[2] / 2));
+    if (at.length === 1)
+      return `In image 1 it lies at ${placeWords(at[0]!, p).replace('% of the width and ', '% of the width, counted from the left edge, and ')}, counted from the top edge.`;
+    return `In image 1 the pieces lie, from left to right, ${at.map((b) => `at ${placeWords(b, p)}`).join('; ')}.`;
+  }
   const [px, py] = p.pad ?? [0, 0];
   const say = (v: number, of: number): string => ((100 * v) / of).toFixed(1);
   const boxes = i.shapes.map((s) => s.box).sort((a, b) => a[0] + a[2] / 2 - (b[0] + b[2] / 2));
@@ -100,7 +146,7 @@ function numbers(i: PromptItem, p: PromptPicture): string {
 }
 const TABLE: Partial<Record<RoomType, string>> = { living: 'coffee table', dining: 'dining table', work: 'desk' };
 
-function itemLine(row: string, i: PromptItem, p: PromptPicture): string {
+function itemLine(row: string, i: PromptItem, p: PromptPicture, apart = false): string {
   const art = i.kind === 'art';
   const u = i.units;
   let place: string = (WORDS.PLACE as Record<string, string>)[i.mount === 'textile' ? i.kind : i.mount] ?? WORDS.PLACE.surface;
@@ -131,16 +177,17 @@ function itemLine(row: string, i: PromptItem, p: PromptPicture): string {
     extra: extra.join('. ') + (extra.length ? '.' : ''),
   };
   let t = row;
-  const say = numbers(i, p);
+  const say = numbers(i, p, apart);
   if (say) t = t.replace('{placement}.', `{placement}. ${say}`);
   for (const [a, b] of Object.entries(v)) t = t.split(`{${a}}`).join(b);
   return t.replace(/\s+/g, ' ').trim();
 }
 const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
-const takeOut = (outs: readonly { name: string }[], comesIn: boolean): string =>
+export type PromptOut = { name: string; /** where it is in the photo: said in words when the guide is a sheet of its own (ת5) */ box?: PxBox };
+const takeOut = (outs: readonly PromptOut[], comesIn: boolean, at: PromptPicture | null = null): string =>
   WORDS.TAKE_OUT.replace('{m}', String(outs.length))
-    .replace('{outs}', outs.map((o) => `- ${o.name}`).join('\n'))
+    .replace('{outs}', outs.map((o) => `- ${o.name}${at && o.box ? `, at ${placeWords(o.box, at)} of image 1` : ''}`).join('\n'))
     .replace('{but}', comesIn ? ' but the products below' : '');
 
 function lightLine(light: PromptPicture['light']): string {
@@ -174,20 +221,19 @@ export function buildPrompt(
   mode: RenderMode,
   p: PromptPicture,
   items: readonly PromptItem[],
-  outs: readonly { name: string }[],
+  outs: readonly PromptOut[],
   o: { again?: readonly string[]; guide?: GuideMode } = {},
 ): BuiltPrompt {
   const must = (s: string, part: string): void => {
     if (!s.includes(part)) throw new Error(`the fixed prompt no longer says: ${part.slice(0, 60)}`);
   };
+  const apart = o.guide === 'apart';
   let s: string;
   let stills: PromptItem[] = [];
   if (mode === 'clean') {
-    s = WORDS.CLEAN.replace('{guide}', WORDS.OUT_GUIDE).replace('{take_out}', takeOut(outs, false)).replace('{room_lines}', roomLines(p, []));
-    if (o.guide === 'apart') {
-      must(s, GUIDE_APART.clean[0]);
-      s = s.replace(GUIDE_APART.clean[0], GUIDE_APART.clean[1]);
-    }
+    s = WORDS.CLEAN.replace('{guide}', WORDS.OUT_GUIDE)
+      .replace('{take_out}', takeOut(outs, false, apart ? p : null))
+      .replace('{room_lines}', roomLines(p, []));
   } else {
     let k = 2;
     const numbered = items.map((i) => (i.kind === 'art' ? { ...i, img: undefined } : { ...i, img: ++k }));
@@ -196,7 +242,7 @@ export function buildPrompt(
     const [row, tail] = rest.split('{end}') as [string, string];
     const n = numbered.reduce((sum, i) => sum + i.units, 0);
     const last = k;
-    s = head + numbered.map((i) => itemLine(row.trim(), i, p)).join('\n') + tail;
+    s = head + numbered.map((i) => itemLine(row.trim(), i, p, apart)).join('\n') + tail;
     // prints only: there is no studio photo to speak of
     if (last === 2) s = s.replace(/Images 3 to \{last\}[^\n]*\n/, '');
     s = s
@@ -216,14 +262,17 @@ export function buildPrompt(
         must(s, a);
         s = s.replace(a, b);
       }
-      s = s.replace('\nAdd th', `\n${takeOut(outs, true)}\n\nAdd th`);
-    }
-    if (o.guide === 'apart') {
-      must(s, GUIDE_APART.place[0]);
-      s = s.replace(GUIDE_APART.place[0], GUIDE_APART.place[1]);
+      s = s.replace('\nAdd th', `\n${takeOut(outs, true, apart ? p : null)}\n\nAdd th`);
     }
   }
   if (o.again?.length) s += `\n${o.again.map((x) => `${x.replace(/\.+$/, '')}.`).join(' ')}`;
+  if (apart) {
+    const [was, is] = GUIDE_APART[mode === 'clean' ? 'clean' : 'place'];
+    must(s, was);
+    if (!ONLY_A_MAP.test(s)) throw new Error('the fixed prompt no longer says: The guide is only a map');
+    s = s.replace(was, is).replace(ONLY_A_MAP, APART_MAP);
+    for (const [a, b] of APART_WORDS) s = s.split(a).join(b);
+  }
   s = s
     .replace(/[ \t]+\n/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
@@ -245,6 +294,10 @@ export function promptProblems(s: string): string[] {
 /** the second try's sentences (r1-prompt section 3 and 9) */
 export const againSize = (k: number, ratio: number): string => WORDS.AGAIN.size.replace('{k}', String(k)).replace('{ratio}', ratio.toFixed(2));
 export const againOut = (thing: string): string => WORDS.AGAIN_OUT.replace('{thing}', thing);
+/** the designer's, 2026-12-24 (section 3 of the check): a product that is not there, and one that is not the product */
+export const againMissing = (k: number): string => `Item ${k} is missing: it must be at its outline, whole`;
+export const againProduct = (k: number, img: number): string =>
+  `Item ${k} is not the product of its studio photo: it has the same shape, parts, colour and surface as in image ${img}`;
 export const AGAIN_FRAMING = 'Keep the exact framing of image 1: nothing outside the outlines and the stripes may move or change';
 /** DRAFT (round two, 2026-12-24: Gemini left the guide's lines in the picture): the second try after marks were left */
 export const AGAIN_MARKS = 'The result must show no magenta line, no number in a circle and no cyan stripe: only the room and the products';

@@ -26,19 +26,23 @@ export type Icon = {
   group: string;
   /** where one more of it goes when the room has none: what the diagnosis must have found free */
   needs: 'wall' | 'corner' | 'surface' | 'seat';
-  /** a thing of the visitor's own that is personal (the pictures on their wall): never swapped unless they tick it */
+  /**
+   * false: a thing of the visitor's own that is personal (the pictures on their wall), or small (a basket, a vase, a
+   * bowl, candle holders: they change little, and a small thing is what a model misses): it stays unless they tick it
+   * (master-designer, 2026-12-24)
+   */
   swap_ready: boolean;
 };
 /** the designer's order (the review of 2026-12-23 §2, "מה קודם"): what changes a living room most comes first */
 export const ICONS: readonly Icon[] = [
-  { id: 'art', name_he: 'תמונות', kinds: ['art', 'wall-decor'], found: ['art'], group: 'art', needs: 'wall', swap_ready: false },
+  { id: 'art', name_he: 'תמונות קיר', kinds: ['art', 'wall-decor'], found: ['art'], group: 'art', needs: 'wall', swap_ready: false },
   { id: 'lamp', name_he: 'מנורה', kinds: ['floor-lamp'], found: ['floor-lamp'], group: 'lamp', needs: 'corner', swap_ready: true },
   { id: 'cushions', name_he: 'כריות', kinds: ['cushions'], found: ['cushions'], group: 'cushions', needs: 'seat', swap_ready: true },
   { id: 'throw', name_he: 'שמיכה', kinds: ['throw'], found: ['throw'], group: 'throw', needs: 'seat', swap_ready: true },
-  { id: 'basket', name_he: 'סל', kinds: ['basket'], found: ['basket'], group: 'basket', needs: 'corner', swap_ready: true },
-  { id: 'vase', name_he: 'אגרטל', kinds: ['vase'], found: ['vase'], group: 'table', needs: 'surface', swap_ready: true },
-  { id: 'bowl', name_he: 'קערה', kinds: ['bowl'], found: ['bowl'], group: 'table', needs: 'surface', swap_ready: true },
-  { id: 'candles', name_he: 'פמוטים', kinds: ['candles'], found: ['candles'], group: 'table', needs: 'surface', swap_ready: true },
+  { id: 'basket', name_he: 'סל', kinds: ['basket'], found: ['basket'], group: 'basket', needs: 'corner', swap_ready: false },
+  { id: 'vase', name_he: 'אגרטל', kinds: ['vase'], found: ['vase'], group: 'table', needs: 'surface', swap_ready: false },
+  { id: 'bowl', name_he: 'קערה', kinds: ['bowl'], found: ['bowl'], group: 'table', needs: 'surface', swap_ready: false },
+  { id: 'candles', name_he: 'פמוטים', kinds: ['candles'], found: ['candles'], group: 'table', needs: 'surface', swap_ready: false },
 ];
 export const iconOf = (id: string): Icon | null => ICONS.find((i) => i.id === id) ?? null;
 /** the rooms the page designs today: the pilot measured living rooms, and the catalog fills one best */
@@ -95,6 +99,18 @@ export type Menu = {
 /** the things of the photo an icon speaks for, the surest and biggest first */
 export function objectsOf(d: RoomDiagnosis, icon: Icon): RoomObject[] {
   const mine = d.objects.filter((o) => icon.found.includes(o.kind) && o.confidence >= OBJECT_SURE);
+  if (icon.needs === 'surface') {
+    // master-designer, 2026-12-24: every thing "on a surface" is measured as if it stood on the coffee table (42 cm), so
+    // one on a sill or a sideboard would come out the wrong size. Until that is measured, only a thing that stands on
+    // the room's table is swapped; any other stays as it is
+    const table = d.objects.find((o) => o.kind === 'table' && o.confidence >= OBJECT_SURE);
+    if (!table) return [];
+    const [tx, ty, tw, th] = table.box;
+    return mine.filter((o) => {
+      const [fx, fy] = [o.box[0] + o.box[2] / 2, o.box[1] + o.box[3]];
+      return fx >= tx && fx <= tx + tw && fy >= ty - th * 0.15 && fy <= ty + th;
+    });
+  }
   if (icon.id !== 'art') return mine;
   // the pictures over the sofa are the set a new set takes the place of; one in a corner of the photo stays
   const seat = d.objects.find((o) => o.kind === 'sofa' || o.kind === 'bed');
@@ -107,14 +123,21 @@ const hasPlace = (d: RoomDiagnosis, icon: Icon): boolean =>
   icon.needs === 'seat' ? d.objects.some((o) => o.kind === 'sofa' && o.confidence >= OBJECT_SURE) : d.free.some((f) => f.kind === icon.needs);
 
 /**
+ * Whose turn it is for a ready tick (master-designer, 2026-12-24): the four that make a room look designed (something
+ * high, light, softness), then one thing for the table, a bowl before a vase (an empty vase looks forgotten), then a basket.
+ */
+export const TICK_ORDER: readonly IconId[] = ['art', 'lamp', 'cushions', 'throw', 'bowl', 'basket', 'vase', 'candles'];
+/** a room full of everyday things gets one product less */
+export const BUSY_CAP = 3;
+/**
  * The tiles of one photo in one style, with their ticks ready. An `add` is ticked when the room has a place for it; a
- * `swap` when the thing is not a personal one; and no more than `cap` in all, the designer's order deciding who waits.
+ * `swap` only for a thing that is neither personal nor small; one thing for the table at most; and no more than `cap`
+ * in all (three in a busy room), in the designer's order. The visitor's own ticks are held to `cap` only.
  */
 export function iconMenu(d: RoomDiagnosis, room: RoomType, style: RoomStyle, candidates: readonly Candidate[], cap: number = PICTURE_CAP): Menu {
   const tiles: Tile[] = [];
   const hidden: Menu['hidden'] = [];
   if (!ICON_ROOMS.includes(room)) return { tiles, hidden, cap };
-  let n = 0;
   for (const icon of ICONS) {
     const count = offers(room, style, candidates, icon.kinds);
     if (!count) {
@@ -127,10 +150,18 @@ export function iconMenu(d: RoomDiagnosis, room: RoomType, style: RoomStyle, can
       hidden.push({ id: icon.id, why: 'no_place' });
       continue;
     }
-    const want = state === 'add' || icon.swap_ready;
-    const ticked = want && n < cap;
-    if (ticked) n++;
-    tiles.push({ id: icon.id, name_he: icon.name_he, state, objects: state === 'swap' ? found.map((o) => o.id) : [], ticked, offers: count });
+    tiles.push({ id: icon.id, name_he: icon.name_he, state, objects: state === 'swap' ? found.map((o) => o.id) : [], ticked: false, offers: count });
+  }
+  let n = 0;
+  let table = 0;
+  const ready = Math.min(cap, d.busy ? BUSY_CAP : cap);
+  for (const id of TICK_ORDER) {
+    const t = tiles.find((x) => x.id === id);
+    const icon = iconOf(id)!;
+    if (!t || n >= ready || (t.state === 'swap' && !icon.swap_ready) || (icon.group === 'table' && table > 0)) continue;
+    t.ticked = true;
+    n++;
+    if (icon.group === 'table') table++;
   }
   return { tiles, hidden, cap };
 }

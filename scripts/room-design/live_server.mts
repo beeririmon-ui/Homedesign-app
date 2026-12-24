@@ -21,7 +21,7 @@ import {
 import { ticksOf } from "../../site/shared/src/room-design/icons";
 import { jpegSize } from "../../site/shared/src/room-design/jpeg";
 import { HttpError } from "../../site/api/src/lib/http";
-import { folderCatalog } from "../../site/api/src/room-design/catalog";
+import { type RoomCatalog, folderCatalog } from "../../site/api/src/room-design/catalog";
 import {
   type RoomDesignEnv,
   settingsOf,
@@ -31,6 +31,9 @@ import { providersOf } from "../../site/api/src/room-design/providers";
 import { type Wiring, roomDesign } from "../../site/api/src/room-design/routes";
 import { type Deps, worstTry } from "../../site/api/src/room-design/service";
 import { MemoryJobStore } from "../../site/api/src/room-design/store";
+import { guidePng } from "../../site/shared/src/room-design/guide";
+import { ProviderError, type RoomAnalyzer } from "../../site/shared/src/room-design/providers";
+import { readSee } from "../../site/shared/src/room-design/see";
 
 type In = {
   mode: "mock" | "live";
@@ -44,6 +47,11 @@ type In = {
   focal35?: number | null;
   height_cm?: number;
   ticks?: string[];
+  see_answer?: string;
+  /** the reference of a room of ours, as its room.json has it: its kind and its two ends, in px */
+  ref?: { kind: string; a: { x: number; y: number }; b: { x: number; y: number } };
+  /** products let into the chosen style by name, as the pilot's `allow` does (a technical check, never the style's look) */
+  allow?: string[];
 };
 const input = JSON.parse(readFileSync(0, "utf8")) as In;
 const env: RoomDesignEnv = {
@@ -55,16 +63,43 @@ const env: RoomDesignEnv = {
 const settings = { ...settingsOf(env), guest_uses: 9 };
 const live = providersOf(env);
 const jobs = new MemoryJobStore();
+/** a diagnosis that was paid for already (a pilot `see` job's answer.json), read as the server reads a live one: $0 */
+const replay: RoomAnalyzer | null = input.see_answer
+  ? {
+      id: "replay-see",
+      max_cost_usd_micros: 0,
+      analyze: async (photo) => {
+        const read = readSee(JSON.parse(readFileSync(input.see_answer!, "utf8")), photo);
+        if (!read.ok) throw new ProviderError("replay-see", "bad_answer");
+        return { diagnosis: read.diagnosis, cost_usd_micros: 0, model: "replay" };
+      },
+    }
+  : null;
+const base = input.mode === "mock" ? mockModels() : live;
+/** the pilot's `allow`, for this run only: a product let into the chosen style by its name, at the lowest score */
+function allowed(c: RoomCatalog): RoomCatalog {
+  const let_in = new Set(input.allow ?? []);
+  if (!let_in.size || !input.style) return c;
+  return {
+    still: (id) => c.still(id),
+    load: async () => {
+      const l = await c.load();
+      return { ...l, candidates: l.candidates.map((x) => (let_in.has(x.product.id) && !x.styles.includes(input.style!) ? { ...x, styles: [...x.styles, input.style!], scores: { ...x.scores, [input.style!]: 7 } } : x)) };
+    },
+  };
+}
 const deps: Deps = {
   jobs,
-  models: input.mode === "mock" ? mockModels() : live,
-  catalog: folderCatalog(async (p) => {
+  models: base && replay ? { ...base, analyzer: replay } : base,
+  catalog: allowed(
+  folderCatalog(async (p) => {
     try {
       return new Uint8Array(readFileSync(join(input.catalog_dir, p)));
     } catch {
       return null;
     }
   }),
+  ),
   settings,
   cap_micros: input.mode === "mock" ? 0 : Math.round(input.cap_usd * 1e6),
   secret: crypto.randomUUID() + crypto.randomUUID(),
@@ -128,7 +163,7 @@ const out: Record<string, unknown> = {
 // the most a whole run can cost: the diagnosis, and two tries of every pass and the check
 out.worst_micros = live
   ? {
-      see: live.analyzer.max_cost_usd_micros,
+      see: replay ? 0 : live.analyzer.max_cost_usd_micros,
       try: worstTry(live, settings),
       render: live.renderer.max_cost_usd_micros,
       clean: live.cleaner.max_cost_usd_micros,
@@ -195,10 +230,13 @@ try {
     ticks: input.ticks?.length
       ? (input.ticks as JobRequest["ticks"])
       : ticksOf(menu),
-    width:
-      input.width_cm && v.diagnosis.reference
-        ? { kind: v.diagnosis.reference.kind, cm: input.width_cm }
-        : null,
+    width: input.width_cm
+      ? input.ref
+        ? { kind: input.ref.kind as "sofa", cm: input.width_cm, a: input.ref.a, b: input.ref.b }
+        : v.diagnosis.reference
+          ? { kind: v.diagnosis.reference.kind, cm: input.width_cm }
+          : null
+      : null,
     consent: true,
     consent_version: CONSENT_VERSION,
   };
@@ -244,6 +282,12 @@ try {
     join(input.out_dir, "plan.json"),
     JSON.stringify(out.plan, null, 1),
   );
+  // the sheet the image model is sent as image 2, to be looked at before anything is paid for
+  const kept = jobs.jobs.get(job.id)?.body;
+  if (kept) {
+    writeFileSync(join(input.out_dir, "guide.png"), await guidePng(kept.plan.guide));
+    out.guide = join(input.out_dir, "guide.png");
+  }
   t = Date.now();
   const f2 = await form({ photo: photo() });
   const rres = await call(

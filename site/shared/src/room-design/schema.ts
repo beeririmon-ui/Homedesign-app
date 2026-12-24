@@ -85,7 +85,7 @@ export const JobRequestSchema = z.object({
   style: z.enum(ROOM_STYLES),
   ticks: z.array(z.enum(ICON_IDS)).max(ICON_IDS.length),
   width: z
-    .object({ kind: z.enum(REF_KINDS), cm: z.number().min(20).max(1500) })
+    .object({ kind: z.enum(REF_KINDS), cm: z.number().min(20).max(1500), a: PxSchema.optional(), b: PxSchema.optional() })
     .nullable()
     .optional(),
   chosen: z.record(z.string().regex(/^icon:[a-z]+$/), z.string().max(120)).optional(),

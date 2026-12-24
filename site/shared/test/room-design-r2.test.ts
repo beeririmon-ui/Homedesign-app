@@ -16,7 +16,7 @@ import { ICONS, ICON_OF_KIND, iconMenu, ticksOf, tileWordHe } from '../src/room-
 import type { Candidate } from '../src/room-design/pick';
 import { WORDS } from '../src/room-design/prompt-words';
 import { FakeAnalyzer } from '../src/room-design/providers';
-import { GUIDE_APART, buildPrompt, promptProblems } from '../src/room-design/render-prompt';
+import { AGAIN_FRAMING, AGAIN_MARKS, APART_MAP, APART_WORDS, GUIDE_APART, buildPrompt, promptProblems } from '../src/room-design/render-prompt';
 import { RoomDiagnosisSchema } from '../src/room-design/schema';
 import { cleanName, parseSeeText, readSee, seePrompt, seeSchema } from '../src/room-design/see';
 import { OBJECT_KINDS, ROOM_STYLES } from '../src/room-design/types';
@@ -200,6 +200,37 @@ describe('the icons', () => {
       'מוסיפים',
       '',
     ]);
+    // master-designer, 2026-12-24: a basket, a vase, a bowl or candle holders already in the home stay unless ticked; with
+    // the pictures staying, the fourth ready tick is one thing for the table, a bowl before a vase; a busy room gets three
+    const basket = {
+      id: 'o7',
+      kind: 'basket' as const,
+      box: [1500, 800, 200, 200] as [number, number, number, number],
+      confidence: 0.9,
+      rest: 'floor' as const,
+    };
+    const shop = [...SHOP, cand('bowl', 'bowl', [30, 30, 8])];
+    const lived = iconMenu({ ...d, objects: [...d.objects, art, basket] }, 'living', 'nordic', shop);
+    expect(lived.tiles.map((t) => `${t.id}:${t.state}:${t.ticked}`)).toEqual([
+      'art:swap:false',
+      'lamp:add:true',
+      'cushions:swap:true',
+      'throw:add:true',
+      'basket:swap:false',
+      'vase:add:false',
+      'bowl:add:true',
+    ]);
+    expect(
+      iconMenu({ ...d, busy: true }, 'living', 'nordic', shop)
+        .tiles.filter((t) => t.ticked)
+        .map((t) => t.id),
+    ).toEqual(['art', 'lamp', 'cushions']);
+    expect(ICONS[0]!.name_he).toBe('תמונות קיר');
+    // a vase on the window sill is not on the room's table: it is not swapped (its size there is not measured yet)
+    const onSill = { id: 'o5', kind: 'vase' as const, box: [100, 600, 60, 120] as [number, number, number, number], confidence: 0.9, rest: 'surface' as const };
+    const onTable = { ...onSill, id: 'o6', box: [900, 1030, 60, 110] as [number, number, number, number] };
+    const vases = iconMenu({ ...d, objects: [...d.objects, onSill, onTable] }, 'living', 'nordic', SHOP).tiles.find((t) => t.id === 'vase')!;
+    expect([vases.state, vases.objects, vases.ticked]).toEqual(['swap', ['o6'], false]);
     // no free corner, no lamp and no basket to add; a room that is not opened has no tile
     const full = iconMenu({ ...d, free: d.free.filter((f) => f.kind !== 'corner') }, 'living', 'nordic', SHOP);
     expect(full.hidden).toContainEqual({ id: 'lamp', why: 'no_place' });
@@ -371,7 +402,7 @@ describe('the words that are sent', () => {
     expect(again.text.endsWith('Item 2 came out 0.69 times its size: it must end at its outline.')).toBe(true);
   });
 
-  it('clean and place are the two halves; the guide as a sheet of its own changes one sentence in each', async () => {
+  it('clean and place are the two halves; the guide as a sheet of its own has the designer’s own words', async () => {
     const p = designPlan(await input());
     if (!p.ok) throw new Error(p.why);
     const clean = buildPrompt('clean', p.picture, [], p.outs);
@@ -382,14 +413,51 @@ describe('the words that are sent', () => {
     const place = buildPrompt('place', p.picture, p.items, []);
     expect(place.text).not.toContain('THE THINGS THAT LEAVE');
     expect(place.text).toContain('Nothing is moved or removed to make space.');
+    // the guide as a sheet of its own, in the designer's words of 2026-12-24: nothing in it speaks of lines on the photo
     for (const mode of ['one', 'place', 'clean'] as const) {
       const over = buildPrompt(mode, p.picture, mode === 'clean' ? [] : p.items, mode === 'place' ? [] : p.outs);
-      const apart = buildPrompt(mode, p.picture, mode === 'clean' ? [] : p.items, mode === 'place' ? [] : p.outs, { guide: 'apart' });
-      const [was, is] = GUIDE_APART[mode === 'clean' ? 'clean' : 'place'];
-      expect(over.text).toContain(was);
-      expect(apart.text).toBe(over.text.replace(was, is));
+      const apart = buildPrompt(mode, p.picture, mode === 'clean' ? [] : p.items, mode === 'place' ? [] : p.outs, {
+        guide: 'apart',
+        again: [AGAIN_MARKS, AGAIN_FRAMING],
+      });
+      expect(over.text).toContain(GUIDE_APART[mode === 'clean' ? 'clean' : 'place'][0]);
+      expect(over.text).toContain('The guide is only a map: nothing drawn on it is copied.');
+      expect(apart.text).toContain('Image 2 is not a photograph and never the picture to edit. It is a map of image 1: a plain dark sheet of the same shape');
+      expect(apart.text).toContain(APART_MAP);
+      expect(apart.text).not.toMatch(/drawn over the same photograph|The guide is only a map: nothing|tinted patch/);
+      expect(
+        apart.text.endsWith(
+          'Marks of image 2 were left in the picture. Image 2 is only a map: no line, no number in a circle, no stripe, no yellow shape and no dark sheet is seen in the result. Keep the exact framing of image 1: nothing outside the places marked in image 2 may move or change.',
+        ),
+      ).toBe(true);
+      for (const [was, is] of APART_WORDS) {
+        expect(apart.text).not.toContain(was);
+        if (over.text.includes(was)) expect(apart.text).toContain(is);
+      }
       expect(promptProblems(apart.text)).toEqual([]);
     }
+    const sheet = buildPrompt('one', p.picture, p.items, p.outs, { guide: 'apart' }).text;
+    expect(sheet).toContain('A filled yellow shape at the foot of an outline marks the piece of floor that product stands on.');
+    expect(sheet).toContain('Take these 1 things out of image 1. Each one is seen in image 1 at the place that cyan stripes mark in image 2:');
+    expect(sheet).toMatch(/- the blue cushion at the left end of the sofa, at 31\.0-41\.0% of the width and 47\.0-56\.0% of the height of image 1\n/);
+    expect(sheet).toContain('Add these 7 things to image 1, each at the place and in the size of its outline in image 2, and nothing else:');
+    expect(sheet).toContain('on the place of the filled yellow shape of image 2, no nearer to the camera');
+    expect(sheet).toContain('no corner and no side reaches past that place, and right beside the cushion the sofa and the wall behind it are seen');
+    // a place in numbers for every product, whatever it is: the lamp and the throw; the three prints and the two cushions
+    expect(
+      sheet.match(
+        /In image 1 it lies at \d+\.\d-\d+\.\d% of the width, counted from the left edge, and \d+\.\d-\d+\.\d% of the height, counted from the top edge\./g,
+      ),
+    ).toHaveLength(2);
+    expect(
+      sheet.match(
+        /In image 1 the pieces lie, from left to right, at \d+\.\d-\d+\.\d% of the width and \d+\.\d-\d+\.\d% of the height(; at \d+\.\d-\d+\.\d% of the width and \d+\.\d-\d+\.\d% of the height)+\./g,
+      ),
+    ).toHaveLength(2);
+    expect(sheet).not.toMatch(/Corner to corner|The middle of its foot|Its top is/);
+    expect(buildPrompt('place', { ...p.picture, wall_angle: 30 }, p.items, [], { guide: 'apart' }).text).toContain(
+      'the products are turned with it, inside their outlines',
+    );
     expect(promptProblems('Add {n} things, כרית, null')).toHaveLength(3);
   });
 });
@@ -456,6 +524,16 @@ describe('the gate’s second reader', () => {
     expect(prompt).toContain('Images 3 to 5 are our own studio photos of the products.');
     expect(prompt).toContain(' 1. the blue cushion at the left end of the sofa');
     expect(prompt).toContain(' 2. Thing lamp (image 3), one piece');
+    for (const q of [
+      'whole:',
+      'rests:',
+      'pasted:',
+      'scale:',
+      'extra:',
+      'a lamp from the top of its shade to its lowest foot',
+      'The thin frame of a picture is not a mark.',
+    ])
+      expect(prompt).toContain(q);
     expect(promptProblems(prompt)).toEqual([]);
     const wire = (scale: (n: number) => number) => ({
       same_view: true,
@@ -482,9 +560,10 @@ describe('the gate’s second reader', () => {
     expect(good.pass).toBe(true);
     // round two's own faults: the lamp at 0.69 of its height, the cushions 1.24 wide, marks left, a thing not removed
     const bad = readCheck({ ...wire((n) => (n === 2 ? 0.69 : n === 3 ? 1.24 : 1)), marks: true, gone: [false] }, IMAGE)!;
-    const v = judgeCheck(bad, all, p.outs);
+    const v = judgeCheck(bad, all, p.outs, IMAGE);
     expect(v.pass).toBe(false);
-    expect(v.fails.map((f) => f.code)).toEqual(['marks', 'left', 'size', 'size']);
+    // the lamp that is 0.69 of its height also ends well above its place on the floor
+    expect(v.fails.map((f) => f.code)).toEqual(['marks', 'left', 'size', 'place', 'size']);
     const said = againWords(v.fails, p.outs);
     expect(said).toHaveLength(3);
     expect(said[0]).toContain('no magenta line');
@@ -496,7 +575,25 @@ describe('the gate’s second reader', () => {
     const other = { ...wire(() => 1), same_view: false };
     other.products[1] = { there: false, same: 0, boxes: [] };
     other.products[2]!.same = 20;
-    expect(judgeCheck(readCheck(other, IMAGE)!, all, p.outs).fails.map((f) => f.code)).toEqual(['framing', 'missing', 'product']);
+    const o = judgeCheck(readCheck(other, IMAGE)!, all, p.outs, IMAGE);
+    expect(o.fails.map((f) => f.code)).toEqual(['framing', 'missing', 'product']);
+    // each has its own sentence: a missing product and a wrong one are never told to "keep the framing"
+    expect(againWords(o.fails.slice(1), p.outs, all)).toEqual([
+      'Item 2 is missing: it must be at its outline, whole',
+      'Item 3 is not the product of its studio photo: it has the same shape, parts, colour and surface as in image 4',
+    ]);
+    // the designer's five more questions: a product that floats or looks pasted, the size of all together, a thing nobody asked for
+    const more = { ...wire(() => 1), scale: 'big', extra: 2 };
+    Object.assign(more.products[0]!, { rests: false, pasted: true });
+    // partly hidden: not failed on its size or its place (a basket behind an armchair)
+    Object.assign(more.products[1]!, { boxes: wire(() => 0.6).products[1]!.boxes, whole: false });
+    const m = judgeCheck(readCheck(more, IMAGE)!, all, p.outs, IMAGE);
+    expect(m.fails.map((f) => f.code)).toEqual(['scale', 'extra', 'floats', 'pasted']);
+    expect(againWords(m.fails, p.outs, all)).toEqual([]);
+    // a cushion some 30 cm beside its place, at its own size
+    const moved = wire(() => 1);
+    moved.products[2]!.boxes = moved.products[2]!.boxes.map(([y0, x0, y1, x1]) => [y0!, x0! + 60, y1!, x1! + 60]);
+    expect(judgeCheck(readCheck(moved, IMAGE)!, all, p.outs, IMAGE).fails).toEqual([{ code: 'place', n: 3, cm: expect.any(Number) }]);
     expect(readCheck({ same_view: 'yes' }, IMAGE)).toBeNull();
   });
 });
@@ -509,5 +606,17 @@ describe('the design check’s code error 4', () => {
     expect(offers('living', 'nordic', [listed(cand('c', 'cushions', [50, 50, 12]), ['master'])], ['cushions'])).toBe(1);
     expect(offers('living', 'nordic', [listed(cand('v', 'nightstand-vase', [14, 14, 24]), ['master'])], ['vase'])).toBe(0);
     expect(offers('living', 'nordic', [listed(cand('b', 'throw', [200, 230, 2]), ['bath'])], ['throw'])).toBe(0);
+  });
+});
+
+describe('the width that was given names its thing', () => {
+  it('another thing than the diagnosis chose, and ends that are known better, are taken as given', async () => {
+    const d = await room();
+    const table = guessScale(d, IMAGE, 'living', 26, { kind: 'table', width_cm: 110 })!;
+    expect([table.confident, table.ref.kind, table.ref.object_id, table.width_cm]).toEqual([true, 'table', 'o2', 110]);
+    const marked = guessScale(d, IMAGE, 'living', 26, { kind: 'sofa', width_cm: 212, a: { x: 600, y: 1040 }, b: { x: 1480, y: 1060 } })!;
+    expect([marked.ref.a, marked.ref.b, marked.ref.object_id, marked.width_cm]).toEqual([{ x: 600, y: 1040 }, { x: 1480, y: 1060 }, 'o1', 212]);
+    // a width for a thing the photo does not have answers nothing: the page still has to ask
+    expect(guessScale(d, IMAGE, 'living', 26, { kind: 'bed', width_cm: 160 })!.confident).toBe(false);
   });
 });

@@ -3,6 +3,7 @@
 
   python3 scripts/room-design/live_local.py c1 --renderer gemini                       the dry run (the default): $0, no call
   python3 scripts/room-design/live_local.py c1 --renderer gemini --approve FB136 --cap-usd 1.00     the calls
+  ... --see-from c1-see-flash38     the diagnosis the pilot paid for already ($0): the dry run then shows the real plan and sheet
 
 What runs is the Worker's own code (site/api/src/room-design: routes, service, providers), started by live_server.mts with a
 store in memory: the photo is read by the vision model, the plan is made from the ready ticks, the image model is asked, and
@@ -54,6 +55,8 @@ def show(rec):
     if d:
         print(f"  the diagnosis, {d['ms'] / 1000:.1f} s: {len(d['objects'])} things, free {d['free']}, anchors {d['anchors']}, light {d['light']}; asks {'nothing' if not d['ask'] else d['ask']['kind']}")
         print('   ', ' '.join(d['objects']))
+    if rec.get('guide'):
+        print('  the sheet that goes as image 2 (look at it before paying):', rec['guide'])
     if rec.get('menu'):
         print('  the tiles:', ' '.join(rec['menu']))
     if p:
@@ -84,6 +87,8 @@ def main(argv=None):
     ap.add_argument('--style')
     ap.add_argument('--ticks', help='icons, comma separated (default: the ready ticks)')
     ap.add_argument('--cap', type=int, default=4, help='products in one picture')
+    ap.add_argument('--see-from', help="a pilot `see` job whose paid answer is the diagnosis (c1-see-flash38): no call to the reader, and the very sheet that was looked at is what is sent")
+    ap.add_argument('--allow', help='products let into the style by name, comma separated, as room.json `allow` does in the pilot: a technical check, never the look of the style')
     ap.add_argument('--tag', default='a', help='a letter that tells runs of the same setting apart')
     ap.add_argument('--approve')
     ap.add_argument('--cap-usd', type=float)
@@ -104,9 +109,15 @@ def main(argv=None):
     if not os.path.exists(os.path.join(cat, 'room-design', 'catalog.json')):
         done, left = X.build(cat)
         print(f'the catalog: {len(done)} products with words and a still of ours, {len(left)} left out')
+    see = None
+    if a.see_from:
+        see = PL.jdir(a.see_from, 'answer.json')
+        if not a.see_from.startswith(a.room + '-see-') or not os.path.exists(see):
+            raise SystemExit(f'{a.see_from}: no answer of a diagnosis of {a.room} in the scratch; nothing was sent')
     name = f"{a.room}-live-{a.passes}-{a.renderer}{'+' + a.cleaner if a.cleaner else ''}-{a.tag}"
     job = dict(photo=photo, catalog_dir=cat, out_dir=os.path.join(PL.work(), 'live', name), cap_usd=0, style=a.style, width_cm=(room.get('reference') or {}).get('width_cm'),
-               focal35=room.get('focal35') or meta.get('focal35'), height_cm=room.get('height_cm'), ticks=a.ticks.split(',') if a.ticks else None,
+               focal35=room.get('focal35') or meta.get('focal35'), height_cm=room.get('height_cm'), see_answer=see, allow=a.allow.split(',') if a.allow else None,
+               ref=dict(kind=room['reference']['kind'], a=dict(x=room['reference']['a'][0] * meta['w'], y=room['reference']['a'][1] * meta['h']), b=dict(x=room['reference']['b'][0] * meta['w'], y=room['reference']['b'][1] * meta['h'])) if room.get('reference') else None, ticks=a.ticks.split(',') if a.ticks else None,
                env=dict(ROOM_DESIGN_RENDERER=a.renderer, ROOM_DESIGN_CLEANER=a.cleaner, ROOM_DESIGN_PASSES=a.passes, ROOM_DESIGN_GUIDE='apart', ROOM_DESIGN_CHECK=a.check, ROOM_DESIGN_SEE_MODEL=a.see,
                         ROOM_DESIGN_CAP=str(a.cap)))
     print(f'{name}: the dry walk (the server\'s mock models, no call)')

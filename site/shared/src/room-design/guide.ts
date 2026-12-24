@@ -1,7 +1,9 @@
 /**
  * DYR-R2: the guide as a picture of its own (render-prompt.ts `guide: 'apart'`), drawn and encoded with no library, so a
- * Worker can make it: a plain dark sheet of the photo's shape, cyan stripes over what leaves, and for every piece of a
- * product a magenta outline of its true size, its base on the floor filled, and its number in a circle beside it
+ * Worker can make it: a plain dark sheet of the photo's shape, cyan stripes over what leaves with a thin cyan line around
+ * each thing (so two that touch stay two), and for every piece of a product a magenta outline of its true size, its base
+ * on the floor filled yellow (the designer, 2026-12-24: a dark tint of magenta could hardly be told from the sheet, and
+ * the words spoke of a "filled magenta shape" while the number's circle is one too), and its number in a circle beside it
  * (docs/specs/design-your-room-r1-prompt.md section 2 and 9: the same colours and line as the guide drawn over the photo).
  *
  * The sheet is an 8-bit palette PNG: five colours, a byte a pixel, deflated by the platform's own CompressionStream.
@@ -18,7 +20,7 @@ export type GuideSpec = {
   /** one for every piece that comes in; `n`: its product's number in the prompt */
   pieces: { n: number; box: PxBox; foot?: Px[] | null }[];
 };
-export const GUIDE_COLOURS = { sheet: '#202020', magenta: '#FF00A8', base: '#57204A', cyan: '#00D4FF', white: '#FFFFFF' } as const;
+export const GUIDE_COLOURS = { sheet: '#202020', magenta: '#FF00A8', base: '#FFD400', cyan: '#00D4FF', white: '#FFFFFF' } as const;
 const PALETTE = [GUIDE_COLOURS.sheet, GUIDE_COLOURS.magenta, GUIDE_COLOURS.base, GUIDE_COLOURS.cyan, GUIDE_COLOURS.white];
 const [_SHEET, MAGENTA, BASE, CYAN, WHITE] = [0, 1, 2, 3, 4];
 
@@ -70,6 +72,28 @@ function outline(r: Raster, b: PxBox, t: number, colour: number): void {
   fillPoly(r, rect([x, y, t, h]), colour);
   fillPoly(r, rect([x + w - t, y, t, h]), colour);
 }
+/** a closed line along a shape's edge, `t` px thick */
+function stroke(r: Raster, pts: readonly Px[], t: number, colour: number): void {
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i]!;
+    const b = pts[(i + 1) % pts.length]!;
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    if (len < 0.5) continue;
+    const [nx, ny] = [(-(b.y - a.y) / len) * (t / 2), ((b.x - a.x) / len) * (t / 2)];
+    // a little past each end, so the corners close
+    const [ex, ey] = [((b.x - a.x) / len) * (t / 2), ((b.y - a.y) / len) * (t / 2)];
+    fillPoly(
+      r,
+      [
+        { x: a.x - ex + nx, y: a.y - ey + ny },
+        { x: b.x + ex + nx, y: b.y + ey + ny },
+        { x: b.x + ex - nx, y: b.y + ey - ny },
+        { x: a.x - ex - nx, y: a.y - ey - ny },
+      ],
+      colour,
+    );
+  }
+}
 function badge(r: Raster, at: Px, radius: number, n: number): void {
   const cx = Math.min(r.w - radius - 1, Math.max(radius + 1, at.x));
   const cy = Math.min(r.h - radius - 1, Math.max(radius + 1, at.y));
@@ -90,6 +114,8 @@ export function rasterGuide(g: GuideSpec): Raster {
   const line = Math.max(3, Math.round(long * 0.003));
   const stripe = Math.max(6, Math.round(long * 0.006));
   for (const o of g.outs) fillPoly(r, o.mask && o.mask.length >= 3 ? o.mask : rect(o.box), CYAN, stripe);
+  // a line as thick as an outline around every thing that leaves: a cushion, a cushion and a throw that touch are three
+  for (const o of g.outs) stroke(r, o.mask && o.mask.length >= 3 ? o.mask : rect(o.box), line, CYAN);
   for (const p of g.pieces) if (p.foot && p.foot.length >= 3) fillPoly(r, p.foot, BASE);
   for (const p of g.pieces) outline(r, p.box, line, MAGENTA);
   const radius = Math.max(12, Math.round(long * 0.014));
