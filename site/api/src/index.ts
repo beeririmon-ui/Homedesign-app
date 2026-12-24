@@ -4,6 +4,7 @@ import { processSupplierJob } from './lib/fulfillment';
 import { configureLog, log, orderLog } from './lib/log';
 import { supplierClient } from './lib/suppliers';
 import { syncShipments } from './lib/shipments';
+import { roomDesignCron } from './room-design/wire';
 
 export default {
   fetch: app.fetch,
@@ -36,6 +37,8 @@ export default {
    */
   async scheduled(_controller: ScheduledController, env: Env): Promise<void> {
     configureLog(env);
+    // DYR-R2: a design job past its day loses its words (nothing while the feature is off)
+    await roomDesignCron(env);
     const c = supplierClient(env);
     if (!c.ok || !c.client.tracking) return;
     const r = await syncShipments(env, c.client);

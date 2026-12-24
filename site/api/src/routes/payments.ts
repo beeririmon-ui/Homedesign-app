@@ -13,6 +13,7 @@ import { MOCK_SIGNATURE_HEADER, signMockEvent } from '../lib/payments/mock';
 import type { PaymentEvent } from '../lib/payments/types';
 import { requestRefund } from '../lib/refunds';
 import { log } from '../lib/log';
+import { roomDesignPaid } from '../room-design/wire';
 
 export const webhooks = new Hono<AppEnv>();
 
@@ -89,6 +90,8 @@ export async function handlePaymentEvent(env: Env, providerId: string, event: Pa
     // S13 (6.3): the new-order alert (lib/notify; NOTIFY_PROVIDER, a log row until the owner chooses a channel)
     await env.SUPPLIER_QUEUE.send({ kind: 'notify-order', order_id: order.id });
     outcome = 'paid';
+    // FB137: a paid order adds its pictures to "עצב את החדר שלך" (nothing while the feature is off; never breaks the order)
+    await roomDesignPaid(env, order.id, now);
   }
   await env.DB.prepare('UPDATE payment_events SET order_id = ?, processed_at = ?, outcome = ? WHERE provider = ? AND provider_event_id = ?')
     .bind(order?.id ?? null, now, outcome, providerId, event.id)

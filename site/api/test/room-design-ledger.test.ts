@@ -1,11 +1,9 @@
 /**
  * DYR-R0.2 (FB137; docs/specs/design-your-room.md §8): the book of pictures (api/src/room-design/ledger.ts) on the real
- * tables (migration 0011), and the job that reads and writes it. No network, no key, no model.
+ * tables (migration 0011), the job that reads and writes it is in room-design.test.ts. No network, no key, no model.
  */
 import { describe, expect, it } from 'vitest';
-import { FakeAnalyzer, FakeRenderer, type RoomPhoto } from '@hd/shared/room-design/providers';
 import { QUOTA, quotaHe } from '@hd/shared/room-design/quota';
-import type { RoomJobRequest } from '@hd/shared/room-design/schema';
 import {
   balance,
   balanceOf,
@@ -13,13 +11,10 @@ import {
   grantFirst,
   grantForPaidOrder,
   placeOf,
-  quotaPort,
   quotaView,
   revokeForRefundedOrder,
   spendForJob,
 } from '../src/room-design/ledger';
-import { type Deps, createJob, runJob } from '../src/room-design/service';
-import { MemoryJobStore, MemoryPictureStore } from '../src/room-design/store';
 import { createD1, migrate } from './d1-shim';
 
 const SECRET = 's'.repeat(40);
@@ -224,78 +219,5 @@ describe('a diagnosis is cheap, and still counted', () => {
     for (let i = 0; i < 40; i++) if (await countDiagnosis(d, await at(`fresh-${i}`, '10.0.0.2'), T0)) ok++;
     expect(ok).toBe(QUOTA.diagnoses_per_address_per_day);
     expect(await countDiagnosis(d, await at(null, null), T0)).toBe(false);
-  });
-});
-
-describe('the job and the book', () => {
-  const seg = (marker: number, body: number[]): number[] => [0xff, marker, (body.length + 2) >> 8, (body.length + 2) & 255, ...body];
-  const jpeg = (w = 1536, h = 2048): Uint8Array =>
-    new Uint8Array([
-      0xff,
-      0xd8,
-      ...seg(0xe0, [74, 70, 73, 70, 0]),
-      ...seg(0xc0, [8, h >> 8, h & 255, w >> 8, w & 255, 3]),
-      ...seg(0xda, [1, 2, 3]),
-      9,
-      0xff,
-      0xd9,
-    ]);
-  const META: RoomJobRequest = {
-    room: 'living',
-    style: 'nordic',
-    scope: 'accessories',
-    reference: { kind: 'sofa', a: { x: 400, y: 1500 }, b: { x: 1100, y: 1500 }, width_cm: 220 },
-    wall: { a: { x: 0, y: 1300 }, b: { x: 1536, y: 1300 } },
-    height_cm: 135,
-    focal35: 26,
-    items: [{ product_id: 'floor-lamp-x', variant_id: 'floor-lamp-x:default', along: 30, off: 20, z: 0 }],
-    consent: true,
-  };
-  const kit = (d: D1Database, o: Partial<Omit<Deps, 'jobs'>> = {}): Deps & { jobs: MemoryJobStore } => {
-    const still: RoomPhoto = { bytes: jpeg(), mime: 'image/jpeg', w: 1536, h: 2048 };
-    return {
-      jobs: new MemoryJobStore(),
-      pictures: new MemoryPictureStore(),
-      models: { analyzer: new FakeAnalyzer(), renderer: new FakeRenderer() },
-      cap_micros: 5_000_000,
-      secret: SECRET,
-      now: () => Date.parse(T0),
-      prepare: async () => ({ guide: still, stills: [still], items: [] }),
-      gate: async () => true,
-      quota: quotaPort(d, () => T0),
-      ...o,
-    };
-  };
-  const made = async (k: Deps, account_id: string | null) =>
-    createJob(k, { photo: jpeg(), request: META, who: { key: account_id ?? 'addr', account: !!account_id, account_id } });
-
-  it('no account, no picture; an account with none left is told so before anything is held', async () => {
-    const d = db();
-    const k = kit(d);
-    expect(await made(k, null)).toEqual({ refused: 'login_required' });
-    const a = await account(d, 'a1', 'dana@example.test');
-    expect(await made(k, a)).toEqual({ refused: 'no_quota' });
-    expect(k.jobs.days.size).toBe(0);
-  });
-  it('a picture that passed the gate takes one; one that failed twice takes none', async () => {
-    const d = db();
-    const a = await account(d, 'a1', 'dana@example.test');
-    await grantFirst(d, a, await at('dev1', '10.0.0.1'), T0);
-    const good = kit(d);
-    const j1 = await made(good, a);
-    if ('refused' in j1) throw new Error(j1.refused);
-    await runJob(good, j1.id);
-    expect((await good.jobs.get(j1.id))?.state).toBe('done');
-    expect(await balance(d, a)).toBe(1);
-    // the same message again: nothing more
-    await runJob(good, j1.id);
-    expect(await balance(d, a)).toBe(1);
-
-    const bad = kit(d, { gate: async () => false });
-    const j2 = await made(bad, a);
-    if ('refused' in j2) throw new Error(j2.refused);
-    await runJob(bad, j2.id);
-    expect((await bad.jobs.get(j2.id))?.error).toBe('gate');
-    expect(await balance(d, a)).toBe(1);
   });
 });

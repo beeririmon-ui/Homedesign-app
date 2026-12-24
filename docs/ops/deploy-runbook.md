@@ -183,3 +183,51 @@
 - **`ADMIN_DEV_TOKEN`:** ב-`api/.dev.vars`. בקשה עם `x-hd-dev-admin` בערך הזה עוברת את שער ה-admin, ורק כש-`ENVIRONMENT` הוא `development`, ‏`test` או `preview-local`.
   - **לעולם לא** ב-`wrangler secret`, ולא ב-preview או ב-production.
   - **מי יוצר אותו:** `npm run db:reset` מוסיף אותו, וה-CI מייצר אחד לכל ריצה. בדיקות ה-e2e של התפעול קוראות אותו.
+
+## 6. "עצב את החדר שלך": הפעלת ההדמיה (DYR-R2, ‏2026-12-24)
+
+המנגנון בשרת קיים וכבוי. מדליקים אותו בהגדרה אחת, קודם בסביבת preview בלבד. המפרט: `docs/specs/design-your-room.md` (0.4).
+
+**ההגדרה `ROOM_DESIGN`** (משתנה רגיל, לא סוד):
+
+| ערך | מה קורה | איפה |
+| --- | --- | --- |
+| חסר, או כל ערך אחר | כבוי: כל כתובת תחת `/api/room-design` עונה 404 | ברירת המחדל בכל סביבה, כולל production |
+| `mock` | תשובות מוכנות, בלי מפתח, בלי קריאה ובלי עלות. "ההדמיה" היא התמונה שנשלחה, כמו שהיא | בדיקות, ותצוגה של הזרימה |
+| `live` | המודלים האמיתיים, בתוך התקרה היומית | preview, אחרי שהסודות וההגדרות שלמטה קיימים |
+
+**סודות** (`wrangler secret put <שם> --env preview`; אף פעם לא בקובץ, בלוג או בצילום מסך):
+
+| שם | למה |
+| --- | --- |
+| `GEMINI_API_KEY` | Google: אבחון התמונה, הקורא שבודק את התוצאה, ומודל התמונה Gemini |
+| `BYTEPLUS_ARK_API_KEY` | BytePlus: מודל התמונה Seedream. נדרש רק אם הוא נבחר |
+| `SESSION_SECRET` | קיים כבר. חותם על האבחון ועל מזהה המשתמש. בלעדיו הכתובות עונות 503 |
+
+**הגדרות ל-`live`** (משתנים רגילים):
+
+| שם | ערכים | ברירת מחדל |
+| --- | --- | --- |
+| `ROOM_DESIGN_RENDERER` | `gemini` או `seedream` | אין: בלי שם מדויק התשובה "לא פעיל" |
+| `ROOM_DESIGN_DAILY_USD` | תקרת ההוצאה היומית לכל האתר, בדולרים (עד 100) | אין: בלי תקרה כתובה לא יוצאת אף קריאה |
+| `ROOM_DESIGN_PASSES` | `one` (יוצא ונכנס בקריאה אחת) או `two` (ניקוי ואז הצבה) | `one` |
+| `ROOM_DESIGN_CLEANER` | המודל שמנקה, בשני מעברים בלבד | כמו המציב |
+| `ROOM_DESIGN_GUIDE` | `apart` (השרת מצייר את המדריך כתמונה נפרדת) או `over` (הדף מצייר על התמונה) | `apart` |
+| `ROOM_DESIGN_CHECK` | `advise` (הפסיקה נשמרת ולא פוסלת), `enforce`, ‏`off` | `advise`, עד שהקורא יימדד בפיילוט |
+| `ROOM_DESIGN_SEE_MODEL` | `flash` או `lite` | `flash` |
+| `ROOM_DESIGN_CAP` | מוצרים בהדמיה אחת, 1 עד 6 | 4 |
+| `ROOM_DESIGN_GUEST_USES` | הדמיות למכשיר בלי התחברות. לסביבת בדיקה בלבד | 0 (נדרש חשבון) |
+
+**להדליק ב-preview, לפי הסדר:**
+1. מיגרציה: `wrangler d1 migrations apply DB --env preview --remote` (מוסיפה את `0012_room_design_jobs`; אין שינוי בטבלאות החנות).
+2. קטלוג ההדמיה: `python3 scripts/room-design/export_catalog.py --out site/web/public` כותב את `room-design/catalog.json` ואת צילומי הסטודיו שלנו (1024 פיקסלים, בלי מטא-דאטה), ואז בונים את האתר. בלי התיקייה, `live` לא מוצא מוצרים ועונה "לא מצאנו מקום". מוצר נכנס רק עם שם באנגלית ב-`scripts/room-design/names.json` ועם צילום סטודיו חי במרשם.
+3. הסודות, ואז ב-`wrangler.jsonc` תחת `env.preview.vars`: ‏`ROOM_DESIGN: "live"`, ‏`ROOM_DESIGN_RENDERER`, ‏`ROOM_DESIGN_DAILY_USD: "2"`, ו-`ROOM_DESIGN_GUEST_USES: "10"` (ב-preview ההתחברות סגורה, כי אין עדיין ספק מייל).
+4. `npm run deploy -w @hd/api -- --env preview`, ובדיקה: `GET /api/room-design/status` עונה `mode: "live"`.
+5. לכבות: מוחקים את `ROOM_DESIGN` (או `off`) ומעלים שוב. אין מה לנקות: השרת לא שומר תמונות.
+
+**מה חשוב לדעת:**
+- **אף תמונה לא נשמרת אצלנו.** הצילום עובר בבקשה ונעלם איתה. בטבלה נשמרת רק התוכנית (אילו חפצים יוצאים, במילים של המודל) עד שההדמיה מסתיימת, ושורה בלי מילים ליום אחד, לספירה.
+- **התקרה היומית קשיחה.** לפני כל קריאה נשמר המחיר המרבי שלה, ואחריה נרשם המחיר בפועל (`room_design_spend`, ‏`room_design_calls`). ספק שעונה "אין קרדיט" סוגר את היום לכולם.
+- **Workers בתשלום.** בקשת הדמיה מקודדת כמה מגה-בייט של תמונות ב-base64, וזה מעל מגבלת ה-CPU של התוכנית החינמית.
+- **production נשאר כבוי** עד שלב R3 במפרט: בדיקה משפטית, ספק מייל להתחברות, ואישור הבעלים.
+- **בדיקה מקומית בתשלום, בלי העלאה:** `python3 scripts/room-design/live_local.py c1 --renderer gemini` (יבש, $0). הרצה אמיתית רק עם `--approve FB136 --cap-usd <סכום>`; ההוצאה נרשמת ב-`status/dyr-pilot-ledger.json`.

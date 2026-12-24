@@ -28,6 +28,10 @@ export type RoomObject = {
   /** 0..1; a visitor's tap is 1 */
   confidence: number;
   rest: Rest;
+  /** DYR-R2 (./see): the reader's plain English words for exactly this thing, cleaned (letters, digits, spaces): the render's prompt names it by them */
+  name_en?: string;
+  /** another thing stands in front of a part of it */
+  hidden?: boolean;
 };
 export type Structure = {
   /** where the wall the photo looks at meets the floor; `confidence` under FLOOR_LINE_SURE asks the visitor (§3 of the review) */
@@ -63,7 +67,18 @@ export type RoomDiagnosis = {
   structure: Structure;
   free: FreePlace[];
   anchors: Anchor[];
+  /** DYR-R2 (spec 0.4 §5; ./see). What is wrong with the photo itself, if anything: the page stops with one thing to do */
+  photo?: PhotoProblem;
+  /** the one thing whose width is easiest to measure, by its two lower ends on the floor (./auto-scale) */
+  reference?: { kind: 'sofa' | 'table' | 'bed' | 'wall' | 'door'; a: Px; b: Px } | null;
+  /** the colour of the light, and the room's own main tones (#RRGGBB): what a style may be suggested by */
+  light_colour?: 'warm' | 'neutral' | 'cool';
+  tones?: { wall?: string; floor?: string; sofa?: string };
+  /** many everyday things lie about: fewer products go into one picture */
+  busy?: boolean;
 };
+export const PHOTO_PROBLEMS = ['ok', 'people', 'not_a_room', 'dark', 'blurred', 'too_close'] as const;
+export type PhotoProblem = (typeof PHOTO_PROBLEMS)[number];
 
 export const FLOOR_LINE_SURE = 0.85;
 /** a thing the reader is less sure of than this is shown with a question mark, and never changed by default */

@@ -1,58 +1,85 @@
 /**
- * FB134 (spec §3–§5): one design job, from the photo to its deletion. No HTTP and no provider in here: the stores, the
- * models, the gate and the clock are given, so every rule below is a unit test (api/test/room-design.test.ts).
+ * FB134, DYR-R2 (docs/specs/design-your-room.md 0.4): one visit, from the photo to the picture. No HTTP in here: the
+ * store, the models, the catalog and the clock are given, so every rule below is a unit test (api/test/room-design*.ts).
  *
- *  - The photo is a JPEG of ours (the page re-encodes it), checked again and stripped of any metadata before it is kept.
- *  - A job costs money, so it is made only inside three limits: the owner's own number a day, one at a time, and the
- *    whole site's cap for the day, whose worst case is held before anything runs and settled to what was spent.
- *  - The visitor's photo is deleted the moment the job ends, well or not; the picture is deleted after 24 hours, or at
- *    once when they ask. A job deleted while it runs keeps nothing of what comes back.
+ *  diagnose   the photo is read once by a vision model. What comes back is the page's menu (the icons and their ready
+ *             ticks), the one width to ask if the photo's own scale is not sure, and a seal: a keyed hash that ties the
+ *             diagnosis to this photo, so the page can hold it and the server need keep nothing.
+ *  createJob  the visitor's ticks and style become a plan (design-plan.ts): what leaves, which products come in, and
+ *             where. It is made here, from the sealed diagnosis and the shop's own catalog: the page chooses icons,
+ *             never a prompt's words. A job needs a picture left in the visitor's number, and room under the day's cap.
+ *  runJob     the photo comes again (it was never kept), the image model is asked, the result is checked, and one more
+ *             try is made when the check fails. A picture that passed is counted; one that failed never is.
+ *  failJob    the page's own pixel check failed after all: the picture is given back (once a day without a person).
+ *
+ * Money: what a call may cost is held against the day's cap before it is made and settled to what it did cost; every
+ * call is a row (store.ts `log`). A provider that says it has no credit left ends the day for everyone.
+ * Privacy: no photo, guide or result is written anywhere. A job's row holds the plan while the job can still run, and
+ * loses it the moment it ends.
  */
-import { hmacHex, randomToken, timingSafeEqualHex } from '@hd/shared';
+import { hmacHex, randomToken, sha256Hex, timingSafeEqualHex } from '@hd/shared';
+import { CONSENT_VERSION, type DiagnoseView, type JobCreated, type JobError, type JobRequest, type JobView, type PlanView } from '@hd/shared/room-design/api';
+import { guessScale } from '@hd/shared/room-design/auto-scale';
+import { type ClientFail, type Verdict, againWords, checkPrompt, checkSchema, clientAgain, judgeCheck, readCheck } from '@hd/shared/room-design/check';
+import { type DesignPlan, designPlan } from '@hd/shared/room-design/design-plan';
+import { type RoomDiagnosis, stopOf } from '@hd/shared/room-design/diagnosis';
+import { frameFor, shapeOk } from '@hd/shared/room-design/frame';
+import { type GuideSpec, guidePng } from '@hd/shared/room-design/guide';
+import { ICON_ROOMS, type Menu, iconMenu } from '@hd/shared/room-design/icons';
 import { jpegSize, stripJpeg } from '@hd/shared/room-design/jpeg';
-import {
-  NotEnabledError,
-  type RenderItem,
-  type RenderRequest,
-  type RoomAnalysis,
-  type RoomAnalyzer,
-  type RoomPhoto,
-  type RoomRenderer,
-} from '@hd/shared/room-design/providers';
-import type { RoomJobRequest, RoomJobView } from '@hd/shared/room-design/schema';
-import { LIMITS } from './config';
+import { NotEnabledError, type Picture, ProviderError, type RoomPhoto, type Spent } from '@hd/shared/room-design/providers';
+import { type RenderMode, buildPrompt, promptProblems } from '@hd/shared/room-design/render-prompt';
+import { RoomDiagnosisSchema } from '@hd/shared/room-design/schema';
+import { ROOM_STYLES, type RoomStyle, type RoomType } from '@hd/shared/room-design/types';
+import type { RoomCatalog } from './catalog';
+import { LIMITS, type Settings } from './config';
 import type { QuotaPort } from './ledger';
-import type { RoomJob, RoomJobStore, RoomPictureStore } from './store';
+import type { Models } from './providers';
+import type { CallRow, JobBody, RoomJob, RoomJobStore } from './store';
 
-export type Refusal = 'not_enabled' | 'bad_photo' | 'bad_items' | 'owner_limit' | 'owner_busy' | 'daily_cap' | 'login_required' | 'no_quota';
+export type Refusal =
+  | 'not_enabled'
+  | 'bad_photo'
+  | 'bad_shape'
+  | 'bad_guide'
+  | 'bad_seal'
+  | 'consent'
+  | 'diagnose_limit'
+  | 'width_required'
+  | 'nothing'
+  | 'owner_limit'
+  | 'owner_busy'
+  | 'daily_cap'
+  | 'login_required'
+  | 'no_quota'
+  | 'no_tries'
+  | 'gone'
+  | 'provider';
+export type Who = { /** the account, else the device: hashed at once, never kept */ key: string; account_id: string | null };
 export type Deps = {
   jobs: RoomJobStore;
-  pictures: RoomPictureStore;
-  models: { analyzer: RoomAnalyzer; renderer: RoomRenderer } | null;
+  /** null: `live` with no image model named, or no key */
+  models: Models | null;
+  catalog: RoomCatalog;
+  settings: Settings;
   /** the day's cap, millionths of a dollar */
   cap_micros: number;
-  /** keys the hashes of the token and the owner (SESSION_SECRET) */
+  /** keys the seal and the hashes of the token and the owner (SESSION_SECRET) */
   secret: string;
   now: () => number;
-  /**
-   * What the page asked for, checked against the shop: every product on sale now, with a size and a studio still of our
-   * own; then the guide and the stills for the model. Null refuses the job. (R2: D1 and the media bucket.)
-   */
-  prepare: (request: RoomJobRequest, photo: RoomPhoto) => Promise<{ guide: RoomPhoto; stills: RoomPhoto[]; items: RenderItem[] } | null>;
-  /** spec §3.6: the room outside the boxes did not change, and each product fills its box within 15% */
-  gate: (before: RoomPhoto, after: RoomPhoto, items: RenderItem[]) => Promise<boolean>;
-  /**
-   * FB137 (spec §8): the book of pictures (ledger.ts quotaPort). With it a job needs an account that has a picture
-   * left, and a picture that passed the gate is counted; one that failed never is. Absent: the tests of the rest.
-   */
+  /** the accounts' book of pictures (ledger.ts quotaPort); absent: the tests of the rest */
   quota?: QuotaPort;
 };
 
 const dayOf = (t: number): string => new Date(t).toISOString().slice(0, 10);
 export const ownerKey = async (secret: string, who: string): Promise<string> => (await hmacHex(secret, `room-owner:${who}`)).slice(0, 32);
 const tokenHash = (secret: string, token: string): Promise<string> => hmacHex(secret, `room-token:${token}`);
+export async function sha256Bytes(b: Uint8Array): Promise<string> {
+  const d = new Uint8Array(await crypto.subtle.digest('SHA-256', b as Uint8Array<ArrayBuffer>));
+  return [...d].map((x) => x.toString(16).padStart(2, '0')).join('');
+}
 
-/** the visitor's file as the job keeps it, or null: a JPEG of a sane size, with no metadata left */
+/** the visitor's file as it is used, or null: a JPEG of a sane size, with no metadata left */
 export function photoOf(bytes: Uint8Array): RoomPhoto | null {
   if (bytes.length > LIMITS.photo_bytes) return null;
   const clean = stripJpeg(bytes);
@@ -63,92 +90,361 @@ export function photoOf(bytes: Uint8Array): RoomPhoto | null {
     ? { bytes: clean, mime: 'image/jpeg', ...size }
     : null;
 }
+/** a picture's size by its header: a JPEG's frame or a PNG's IHDR; null: not known */
+export function sizeOf(p: Picture): { w: number; h: number } | null {
+  const b = p.bytes;
+  if (p.mime === 'image/jpeg') return jpegSize(b);
+  if (p.mime === 'image/png' && b.length > 24)
+    return { w: ((b[16]! << 24) | (b[17]! << 16) | (b[18]! << 8) | b[19]!) >>> 0, h: ((b[20]! << 24) | (b[21]! << 16) | (b[22]! << 8) | b[23]!) >>> 0 };
+  return null;
+}
 
-export async function createJob(
+// ---------- the seal ----------
+async function sealOf(secret: string, exp: number, photo_sha: string, image: { w: number; h: number }, d: RoomDiagnosis): Promise<string> {
+  return `${exp}.${await hmacHex(secret, `room-seal:${exp}:${photo_sha}:${image.w}x${image.h}:${await sha256Hex(JSON.stringify(d))}`)}`;
+}
+async function sealHolds(d: Deps, seal: string, photo_sha: string, image: { w: number; h: number }, diagnosis: RoomDiagnosis): Promise<boolean> {
+  const [exp, mac] = seal.split('.');
+  const t = Number(exp);
+  if (!mac || !Number.isInteger(t) || t <= d.now()) return false;
+  const want = (await sealOf(d.secret, t, photo_sha, image, diagnosis)).split('.')[1]!;
+  return mac.length === want.length && timingSafeEqualHex(mac, want);
+}
+
+// ---------- the money ----------
+type Paid<T> = { ok: true; value: T & Spent } | { ok: false; fault: ProviderError | NotEnabledError };
+/** one call, with its row: what it cost is what it says, or its worst when nobody knows whether a failed call was paid */
+async function paid<T>(
   d: Deps,
-  q: { photo: Uint8Array; request: RoomJobRequest; who: { key: string; account: boolean; account_id?: string | null } },
-): Promise<{ id: string; token: string; expires_at: number } | { refused: Refusal }> {
-  if (!d.models) return { refused: 'not_enabled' };
-  // spec §8: the picture belongs to an account (an email proven by its code), and the account has one left
-  const account_id = q.who.account_id ?? null;
-  if (d.quota) {
-    if (!account_id) return { refused: 'login_required' };
-    if ((await d.quota.left(account_id)) < 1) return { refused: 'no_quota' };
+  row: Pick<CallRow, 'job_id' | 'role' | 'provider'>,
+  max: number,
+  call: () => Promise<T & Spent>,
+): Promise<{ r: Paid<T>; cost: number }> {
+  const t0 = d.now();
+  const day = dayOf(t0);
+  try {
+    const value = await call();
+    const cost = Math.max(0, value.cost_usd_micros);
+    await d.jobs.log(day, t0, { ...row, model: value.model, cost_micros: cost, fault: null, http: 200, ms: d.now() - t0 });
+    return { r: { ok: true, value }, cost };
+  } catch (e) {
+    const fault = e instanceof ProviderError || e instanceof NotEnabledError ? e : new ProviderError(row.provider, 'bad_answer');
+    const p = fault instanceof ProviderError ? fault : null;
+    const cost = !p || p.billed === false ? 0 : max;
+    await d.jobs.log(day, t0, { ...row, model: null, cost_micros: cost, fault: p?.fault ?? 'not_enabled', http: p?.http ?? null, ms: d.now() - t0 });
+    if (p?.fault === 'money') await d.jobs.exhaust(day, d.cap_micros);
+    return { r: { ok: false, fault }, cost };
   }
+}
+/** the most one try can cost: every pass and the check */
+export const worstTry = (m: Models, s: Settings): number =>
+  m.renderer.max_cost_usd_micros +
+  (s.passes === 'two' ? m.cleaner.max_cost_usd_micros : 0) +
+  (s.check !== 'off' && m.checker ? m.checker.max_cost_usd_micros : 0);
+
+// ---------- the diagnosis ----------
+export async function diagnose(
+  d: Deps,
+  q: { photo: Uint8Array; focal35?: number | null; consent_version: string; visit_style?: RoomStyle | null; counted: () => Promise<boolean> },
+): Promise<DiagnoseView | { refused: Refusal }> {
+  if (!d.models) return { refused: 'not_enabled' };
+  if (q.consent_version !== CONSENT_VERSION) return { refused: 'consent' };
   const photo = photoOf(q.photo);
   if (!photo) return { refused: 'bad_photo' };
-  if (!(await d.prepare(q.request, photo))) return { refused: 'bad_items' };
+  if (!shapeOk(photo.w, photo.h)) return { refused: 'bad_shape' };
+  if (!(await q.counted())) return { refused: 'diagnose_limit' };
+  const { analyzer } = d.models;
+  const day = dayOf(d.now());
+  if (!(await d.jobs.hold(day, analyzer.max_cost_usd_micros, d.cap_micros))) return { refused: 'daily_cap' };
+  const { r, cost } = await paid(d, { job_id: null, role: 'see', provider: analyzer.id }, analyzer.max_cost_usd_micros, () => analyzer.analyze(photo));
+  await d.jobs.settle(day, analyzer.max_cost_usd_micros, cost);
+  if (!r.ok) return { refused: r.fault instanceof NotEnabledError ? 'not_enabled' : 'provider' };
+  // the diagnosis in its one written form: what the seal is taken of, and what comes back with the job
+  const parsed = RoomDiagnosisSchema.safeParse(r.value.diagnosis);
+  if (!parsed.success) return { refused: 'provider' };
+  const diagnosis = parsed.data as RoomDiagnosis;
+  const image = { w: photo.w, h: photo.h };
+  const photo_sha = await sha256Bytes(photo.bytes);
+  const seal = await sealOf(d.secret, d.now() + LIMITS.seal_ms, photo_sha, image, diagnosis);
+  const room: RoomType = diagnosis.room ?? 'living';
+  const base = { room: diagnosis.room, diagnosis, seal, photo_sha, menus: {}, style: { id: 'warm-modern' as RoomStyle, why: 'default' as const }, ask: null };
+  const problem =
+    diagnosis.photo && diagnosis.photo !== 'ok'
+      ? diagnosis.photo
+      : stopOf(diagnosis) === 'has_people'
+        ? 'people'
+        : stopOf(diagnosis) === 'not_a_room'
+          ? 'not_a_room'
+          : null;
+  if (problem) return { ...base, stop: problem };
+  if (!ICON_ROOMS.includes(room)) return { ...base, stop: 'room' };
+  const { candidates } = await d.catalog.load();
+  const menus: Partial<Record<RoomStyle, Menu>> = {};
+  for (const s of ROOM_STYLES) {
+    const m = iconMenu(diagnosis, room, s, candidates, d.settings.cap);
+    // a style is offered when it can change the room: two things at least, one of them ticked
+    if (m.tiles.length >= 2 && m.tiles.some((t) => t.ticked)) menus[s] = m;
+  }
+  const open = ROOM_STYLES.filter((s) => menus[s]);
+  const scale = guessScale(diagnosis, image, room, q.focal35 ?? null);
+  if (!open.length || !scale) return { ...base, stop: !scale ? 'too_close' : 'empty' };
+  const style =
+    q.visit_style && menus[q.visit_style]
+      ? { id: q.visit_style, why: 'visit' as const }
+      : { id: menus['warm-modern'] ? ('warm-modern' as const) : open[0]!, why: 'default' as const };
+  return { ...base, stop: null, menus, style, ask: scale.confident ? null : scale.ask };
+}
+
+// ---------- the job ----------
+/** how many pictures the visitor has left, or why none can be asked for */
+async function leftOf(d: Deps, who: Who, owner: string): Promise<number | 'login_required'> {
+  if (who.account_id && d.quota) return d.quota.left(who.account_id);
+  if (d.settings.guest_uses > 0) return Math.max(0, d.settings.guest_uses - (await d.jobs.counted(owner)));
+  return d.quota ? 'login_required' : Infinity;
+}
+const stepsOf = (s: Settings, plan: DesignPlan): RenderMode[] => (!plan.outs.length ? ['place'] : s.passes === 'two' ? ['clean', 'place'] : ['one']);
+const guideFor = (plan: DesignPlan, step: RenderMode): GuideSpec => ({
+  ...plan.guide,
+  outs: step === 'place' ? [] : plan.guide.outs,
+  pieces: step === 'clean' ? [] : plan.guide.pieces,
+});
+const planView = (s: Settings, plan: DesignPlan, image: { w: number; h: number }): PlanView => ({
+  lines: plan.lines,
+  outs: plan.outs.map((o) => ({ id: o.id, box: o.box })),
+  regions: plan.regions,
+  total_agorot: plan.total_agorot,
+  unmet: plan.unmet,
+  steps: stepsOf(s, plan),
+  guide_mode: s.guide,
+  guide: s.guide === 'over' ? guideFor(plan, stepsOf(s, plan)[0]!) : null,
+  frame: frameFor(image.w, image.h),
+});
+
+export async function createJob(d: Deps, q: { request: JobRequest; who: Who }): Promise<JobCreated | { refused: Refusal }> {
+  if (!d.models) return { refused: 'not_enabled' };
+  const { request: r } = q;
+  if (r.consent_version !== CONSENT_VERSION) return { refused: 'consent' };
+  if (!shapeOk(r.image.w, r.image.h) || !(await sealHolds(d, r.seal, r.photo_sha, r.image, r.diagnosis))) return { refused: 'bad_seal' };
+  const owner = await ownerKey(d.secret, q.who.key);
+  const left = await leftOf(d, q.who, owner);
+  if (left === 'login_required') return { refused: 'login_required' };
+  if (left < 1) return { refused: 'no_quota' };
+
+  const room: RoomType = r.diagnosis.room ?? 'living';
+  if (stopOf(r.diagnosis) || !ICON_ROOMS.includes(room)) return { refused: 'nothing' };
+  const { candidates, words } = await d.catalog.load();
+  const menu = iconMenu(r.diagnosis, room, r.style, candidates, d.settings.cap);
+  const ticks = r.ticks.filter((t) => menu.tiles.some((x) => x.id === t)).slice(0, menu.cap);
+  const scale = guessScale(r.diagnosis, r.image, room, r.focal35 ?? null, r.width ? { kind: r.width.kind, width_cm: r.width.cm } : null, r.height_cm);
+  if (!scale) return { refused: 'nothing' };
+  // FB137: the one width is asked when the photo's own scale is not sure, and the picture waits for the answer
+  if (!scale.confident) return { refused: 'width_required' };
+  const plan = designPlan({
+    image: r.image,
+    focal35: r.focal35 ?? null,
+    ...(r.height_cm ? { height_cm: r.height_cm } : {}),
+    diagnosis: r.diagnosis,
+    room,
+    style: r.style,
+    ticks,
+    scale,
+    candidates,
+    words,
+    ...(r.chosen ? { chosen: r.chosen } : {}),
+  });
+  if (!plan.ok) return { refused: 'nothing' };
+  // the words that will be sent are made now, so a plan that cannot be said is refused before anything is held
+  for (const step of stepsOf(d.settings, plan)) {
+    const p = buildPrompt(step, plan.picture, step === 'clean' ? [] : plan.items, step === 'place' ? [] : plan.outs, { guide: d.settings.guide });
+    if (promptProblems(p.text).length) return { refused: 'nothing' };
+  }
   const now = d.now();
+  const held = worstTry(d.models, d.settings);
+  if (!(await d.jobs.hold(dayOf(now), held, d.cap_micros))) return { refused: 'daily_cap' };
   const token = randomToken();
   const id = `r_${randomToken().slice(0, 22)}`;
-  const held = d.models.analyzer.max_cost_usd_micros + d.models.renderer.max_cost_usd_micros * LIMITS.tries;
-  const day = dayOf(now);
-  if (!(await d.jobs.hold(day, held, d.cap_micros))) return { refused: 'daily_cap' };
   const job: RoomJob = {
     id,
     token_hash: await tokenHash(d.secret, token),
-    owner: await ownerKey(d.secret, q.who.key),
-    account_id,
+    owner,
+    account_id: q.who.account_id,
     state: 'queued',
     error: null,
-    request: q.request,
+    photo_sha: r.photo_sha,
+    body: { style: r.style, image: r.image, plan },
+    tries: 0,
+    counted: false,
+    refunded: false,
+    verdict: null,
     created_at: now,
     expires_at: now + LIMITS.ttl_ms,
     held_micros: held,
     spent_micros: 0,
   };
-  const made = await d.jobs.create(job, { since: now - 24 * 60 * 60 * 1000, max: q.who.account ? LIMITS.account_per_day : LIMITS.guest_per_day });
+  const made = await d.jobs.create(job, { since: now - 24 * 60 * 60 * 1000, max: q.who.account_id ? LIMITS.account_per_day : LIMITS.guest_per_day });
   if (made !== 'ok') {
-    await d.jobs.settle(day, held, 0);
+    await d.jobs.settle(dayOf(now), held, 0);
     return { refused: made === 'limit' ? 'owner_limit' : 'owner_busy' };
   }
-  await d.pictures.put(id, 'photo', photo.bytes);
-  return { id, token, expires_at: job.expires_at };
+  return { id, token, expires_at: new Date(job.expires_at).toISOString(), plan: planView(d.settings, plan, r.image), quota_left: left === Infinity ? 0 : left };
 }
 
-/** runs a job once (a queue's message; a second delivery of it finds the job past `queued` and does nothing) */
-export async function runJob(d: Deps, id: string): Promise<void> {
+export type RunResult = { ok: true; image: Picture; job: JobView } | { ok: false; refused: Refusal } | { ok: false; failed: JobError; job: JobView };
+/**
+ * Asks for the picture: once, and once more when the check fails (`enforce`) or the page's own check did (`again`).
+ * The photo is the one the plan was made for, by its hash; with the guide `over` the page's drawing comes with it.
+ */
+export async function runJob(d: Deps, id: string, q: { photo: Uint8Array; guide?: Uint8Array | null; again?: readonly ClientFail[] }): Promise<RunResult> {
+  if (!d.models) return { ok: false, refused: 'not_enabled' };
+  const { models: m, settings: s } = d;
   const job = await d.jobs.get(id);
-  if (!job || job.state !== 'queued') return;
-  let spent = 0;
-  let error: RoomJobView['error'] = null;
-  let result: RoomPhoto | null = null;
-  try {
-    if (!d.models) throw new NotEnabledError('none');
-    const { analyzer, renderer } = d.models;
-    const photo = photoOf((await d.pictures.get(id, 'photo')) ?? new Uint8Array());
-    const ready = photo && (await d.prepare(job.request, photo));
-    if (!photo || !ready) throw new Error('the photo or a product is gone');
-    await d.jobs.update(id, { state: 'analyzing' });
-    const a: RoomAnalysis = await analyzer.analyze(photo);
-    spent += analyzer.max_cost_usd_micros;
-    if (!a.is_room) error = 'not_a_room';
-    else if (a.has_people) error = 'has_people';
-    const { room, style, scope } = job.request;
-    const req: RenderRequest = { photo, guide: ready.guide, room, style, scope, items: ready.items, stills: ready.stills };
-    for (let n = 0; n < LIMITS.tries && !error && !result; n++) {
-      // deleted meanwhile: nothing more is spent on it
-      if (!(await d.jobs.get(id))) break;
-      await d.jobs.update(id, { state: 'rendering' });
-      const r = await renderer.render(req);
-      spent += Math.max(0, r.cost_usd_micros);
-      await d.jobs.update(id, { state: 'checking' });
-      if (await d.gate(photo, r.image, ready.items)) result = r.image;
-    }
-    if (!error && !result) error = 'gate';
-  } catch (e) {
-    // the provider's own words stay out of the row and the log (lib/errors.ts): a code only
-    error = e instanceof NotEnabledError ? 'not_enabled' : 'provider';
+  if (!job?.body) return { ok: false, refused: 'gone' };
+  if (job.tries >= LIMITS.tries) return { ok: false, refused: 'no_tries' };
+  const photo = photoOf(q.photo);
+  const { plan, image } = job.body;
+  if (!photo || photo.w !== image.w || photo.h !== image.h || (await sha256Bytes(photo.bytes)) !== job.photo_sha) return { ok: false, refused: 'bad_photo' };
+  const steps = stepsOf(s, plan);
+  let drawn: Picture | null = null;
+  if (s.guide === 'over') {
+    const g = q.guide ?? new Uint8Array();
+    const mime = g[0] === 0xff ? 'image/jpeg' : g[0] === 0x89 ? 'image/png' : null;
+    const size = mime && sizeOf({ bytes: g, mime });
+    // the page's drawing is the photo with lines on it: the same size, and one pass (a second guide would be of a picture it never saw)
+    if (!mime || !size || size.w !== image.w || size.h !== image.h || g.length > LIMITS.photo_bytes * 2 || steps.length > 1)
+      return { ok: false, refused: 'bad_guide' };
+    drawn = { bytes: mime === 'image/jpeg' ? (stripJpeg(g) ?? g) : g, mime };
   }
-  await d.jobs.settle(dayOf(job.created_at), job.held_micros, spent);
-  await d.pictures.delete(id);
-  if (!(await d.jobs.get(id))) return;
-  if (result) await d.pictures.put(id, 'result', result.bytes);
-  // spec §8: only a picture that was made and passed the gate is counted; the retry and a failure are on us
-  if (result && d.quota && job.account_id) await d.quota.spend(job.account_id, id);
-  await d.jobs.update(id, { state: result ? 'done' : 'failed', error, held_micros: 0, spent_micros: spent });
-  // the visitor may have deleted it between the two lines above: their word is the last one
-  if (!(await d.jobs.get(id))) await d.pictures.delete(id);
+  if (!(await d.jobs.begin(id, steps[0] === 'clean' ? 'cleaning' : 'rendering'))) return { ok: false, refused: 'owner_busy' };
+  const day = dayOf(d.now());
+  let held = job.held_micros;
+  if (!held) {
+    held = worstTry(m, s);
+    if (!(await d.jobs.hold(day, held, d.cap_micros))) {
+      await d.jobs.update(id, { state: job.state });
+      return { ok: false, refused: 'daily_cap' };
+    }
+  }
+  const frame = frameFor(image.w, image.h);
+  const stills: Picture[] = [];
+  for (const i of buildPrompt('place', plan.picture, plan.items, []).stills) {
+    const still = await d.catalog.still((plan.lines.find((l) => l.n === i.n) ?? { product_id: '' }).product_id);
+    if (!still) return finish({ error: 'provider', spent: 0 });
+    stills.push(still);
+  }
+
+  let tries = job.tries;
+  let spent = 0;
+  let verdict: Verdict | null = job.verdict;
+  let again: string[] | undefined = q.again?.length ? clientAgain(q.again) : undefined;
+  let result: Picture | null = null;
+  let error: JobError | null = null;
+
+  for (;;) {
+    tries++;
+    await d.jobs.update(id, { tries, state: steps[0] === 'clean' ? 'cleaning' : 'rendering' });
+    let base: Picture = photo;
+    let fault: ProviderError | NotEnabledError | null = null;
+    for (const step of steps) {
+      const model = step === 'clean' ? m.cleaner : m.renderer;
+      const prompt = buildPrompt(step, plan.picture, step === 'clean' ? [] : plan.items, step === 'place' ? [] : plan.outs, {
+        guide: s.guide,
+        ...(again && step !== 'clean' ? { again } : {}),
+      });
+      const guide: Picture = drawn ?? { bytes: await guidePng(guideFor(plan, step)), mime: 'image/png' };
+      if (step !== 'clean') await d.jobs.update(id, { state: 'rendering' });
+      const { r, cost } = await paid(d, { job_id: id, role: step === 'clean' ? 'clean' : 'render', provider: model.id }, model.max_cost_usd_micros, () =>
+        model.render({ mode: step, prompt: prompt.text, images: [base, guide, ...(step === 'clean' ? [] : stills)], size: image, frame }),
+      );
+      spent += cost;
+      if (!r.ok) {
+        fault = r.fault;
+        // a call the provider refused before it worked on it did not use up a try
+        if (fault instanceof ProviderError && fault.billed === false) tries--;
+        break;
+      }
+      base = r.value.image;
+    }
+    if (fault) {
+      error = fault instanceof NotEnabledError ? 'not_enabled' : 'provider';
+      break;
+    }
+    // the picture came back in another shape: the framing moved, whatever a reader says
+    const size = sizeOf(base);
+    const reshaped = !!size && Math.abs(size.w / size.h / (image.w / image.h) - 1) > 0.02;
+    let pass = !reshaped;
+    if (!reshaped && m.checker && s.check !== 'off') {
+      await d.jobs.update(id, { state: 'checking' });
+      const numbered = buildPrompt('place', plan.picture, plan.items, []).stills;
+      const all = plan.items.map((i) => numbered.find((x) => x.n === i.n) ?? i);
+      const checker = m.checker;
+      const { r, cost } = await paid(d, { job_id: id, role: 'check', provider: checker.id }, checker.max_cost_usd_micros, () =>
+        checker.check({ prompt: checkPrompt(all, plan.outs), schema: checkSchema(), images: [photo, base, ...stills] }),
+      );
+      spent += cost;
+      const read = r.ok ? readCheck(r.value.answer, image) : null;
+      // a reader that did not answer judges nothing: the picture is not failed for it
+      verdict = read ? judgeCheck(read, all, plan.outs) : null;
+      if (s.check === 'enforce' && verdict && !verdict.pass) pass = false;
+    } else if (reshaped) verdict = { pass: false, fails: [{ code: 'framing' }], sizes: {} };
+    if (pass) {
+      result = base;
+      break;
+    }
+    if (tries >= LIMITS.tries) {
+      error = 'gate';
+      break;
+    }
+    // the one automatic second try, on us: it says what the first got wrong
+    if (!(await d.jobs.hold(day, worstTry(m, s), d.cap_micros))) {
+      error = 'gate';
+      break;
+    }
+    held += worstTry(m, s);
+    again = againWords(verdict?.fails ?? [{ code: 'framing' }], plan.outs);
+  }
+  return finish({ error, spent });
+
+  async function finish(end: { error: JobError | null; spent: number }): Promise<RunResult> {
+    await d.jobs.settle(day, held, end.spent);
+    const live = await d.jobs.get(id);
+    let counted = job!.counted;
+    // only a picture that was made and passed is counted, once; a second try of a counted picture costs nothing more
+    if (result && live && !counted) counted = job!.account_id && d.quota ? await d.quota.spend(job!.account_id, id) : true;
+    const state = result ? 'done' : 'failed';
+    const keep = live && tries < LIMITS.tries && (result || end.error === 'provider');
+    const change: Partial<RoomJob> = {
+      state,
+      error: result ? null : end.error,
+      tries,
+      counted,
+      verdict,
+      held_micros: 0,
+      spent_micros: job!.spent_micros + end.spent,
+      ...(keep ? {} : { body: null as JobBody | null }),
+    };
+    await d.jobs.update(id, change);
+    const view = viewOf({ ...job!, ...change });
+    // deleted while it ran: nothing of it is handed out
+    if (!live) return { ok: false, refused: 'gone' };
+    return result ? { ok: true, image: result, job: view } : { ok: false, failed: end.error ?? 'gate', job: view };
+  }
+}
+
+/**
+ * The page's own check (the framing by a registration, the seam of the paste) failed and it gives the picture up. The
+ * picture is given back, once a day by itself: after that the row says so and a person looks (the page tells the
+ * visitor to write to us). True: the visitor's number has the picture back.
+ */
+export async function failJob(d: Deps, id: string): Promise<{ job: JobView; given_back: boolean } | null> {
+  const job = await d.jobs.get(id);
+  if (!job) return null;
+  let given_back = false;
+  if (job.counted && !job.refunded && (await d.jobs.refunds(job.owner, d.now() - 24 * 60 * 60 * 1000)) < LIMITS.client_refunds_per_day) {
+    given_back = job.account_id && d.quota ? await d.quota.refund(job.account_id, id) : true;
+  }
+  const change: Partial<RoomJob> = { state: 'failed', error: 'client', body: null, ...(given_back ? { counted: false, refunded: true } : {}) };
+  await d.jobs.update(id, change);
+  return { job: viewOf({ ...job, ...change }), given_back };
 }
 
 /** the job a token opens; null for a wrong token, an unknown job and one past its day alike */
@@ -158,26 +454,28 @@ export async function openJob(d: Deps, id: string, token: string): Promise<RoomJ
   const hash = await tokenHash(d.secret, token);
   return job && timingSafeEqualHex(job.token_hash, hash) && job.expires_at > d.now() ? job : null;
 }
-export const viewOf = (j: RoomJob): RoomJobView => ({
+export const viewOf = (j: RoomJob): JobView => ({
   id: j.id,
   state: j.state,
   error: j.error,
+  tries: j.tries,
+  counted: j.counted,
   expires_at: new Date(j.expires_at).toISOString(),
-  has_image: j.state === 'done',
 });
 
-/** "מחק עכשיו": the pictures first, then the row (a job that still runs sees the row gone and keeps nothing) */
-export async function deleteJob(d: Deps, id: string): Promise<void> {
-  await d.jobs.delete(id);
-  await d.pictures.delete(id);
-}
-/** the cron's: everything past its 24 hours; a job that never ended is counted at its worst case */
+/** "מחק עכשיו": the plan's words go at once; a job that still runs sees it gone and hands nothing out */
+export const deleteJob = (d: Deps, id: string): Promise<void> => d.jobs.delete(id);
+/** the cron's: every job past its day loses its words; one that never ended is counted at what was held for it */
 export async function purge(d: Deps): Promise<number> {
   const ids = await d.jobs.expired(d.now());
   for (const id of ids) {
     const j = await d.jobs.get(id);
-    if (j && j.held_micros > 0 && j.state !== 'done' && j.state !== 'failed') await d.jobs.settle(dayOf(j.created_at), j.held_micros, j.held_micros);
-    await deleteJob(d, id);
+    if (j?.held_micros) await d.jobs.settle(dayOf(j.created_at), j.held_micros, j.held_micros);
+    await d.jobs.update(id, {
+      body: null,
+      held_micros: 0,
+      ...(j && j.state !== 'done' && j.state !== 'failed' ? { state: 'failed' as const, error: 'expired' as const } : {}),
+    });
   }
   return ids.length;
 }

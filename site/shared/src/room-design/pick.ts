@@ -153,6 +153,8 @@ const SHOP_ROOM: Record<RoomType, readonly string[]> = {
   entrance: ['entrance', 'corridor'],
 };
 
+/** textiles that go between the rooms their kind belongs in (place.ts KINDS `rooms`) */
+const CROSS_ROOMS: readonly string[] = ['throw', 'cushions'];
 type Row = { c: Candidate; variant: NonNullable<Candidate['variant']>; kind: Kind; size: SizeCm; score: number; units: number };
 type Sorted = { rows: Row[]; left_out: PickResult['left_out'] };
 
@@ -178,7 +180,10 @@ function rowsOf(room: RoomType, style: RoomStyle, candidates: readonly Candidate
     const listed = SHOP_ROOM[room].some((r) => c.shop_rooms.includes(r));
     // a thing that lies on something is named by its place ("אגרטל על השידה"): only in the shop's own room for it. A
     // lamp, a basket or a picture goes between rooms, but not out of the bathroom (its lamps are made for it)
-    const elsewhere = f.kind.mount === 'textile' || f.kind.mount === 'surface' ? !listed : !listed && c.shop_rooms.includes('bath');
+    // DYR-R2 (the design check of 2026-12-23, code error 4): a throw and a cushion are the same thing on a sofa and on a
+    // bed, so one the shop lists under the bedroom is offered in the living room too, and the other way round
+    const named = (f.kind.mount === 'textile' && !CROSS_ROOMS.includes(f.kind.id)) || f.kind.mount === 'surface';
+    const elsewhere = named ? !listed : !listed && c.shop_rooms.includes('bath');
     if (!f.kind.rooms.includes(room) || elsewhere) {
       out('room');
       continue;

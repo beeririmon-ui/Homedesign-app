@@ -4,8 +4,8 @@
  * was made and passed its gate is counted.
  *
  * The numbers are one definition (@hd/shared/room-design/quota QUOTA), which the page reads too. The tables are
- * migration 0011. Nothing here is called by the shop yet: see `grantForPaidOrder` and `revokeForRefundedOrder` for the
- * one line each needs, and where.
+ * migration 0011. DYR-R2: the shop calls it through hooks.ts (a paid order, a full refund, a login), while the feature
+ * is not off.
  *
  * Every write is one statement that carries its own condition, and D1 runs one statement at a time: two requests at
  * once, a webhook delivered twice and a queue message delivered twice never count twice.
@@ -103,11 +103,9 @@ export type OrderGrant = 'granted' | 'duplicate' | 'not_paid';
  * A paid order adds its pictures, once. The book's email is the account's when the cart was an account's, else the
  * email of the checkout: a buyer with no account finds the pictures the day they log in with it.
  *
- * NOT CALLED YET. The line, in api/src/routes/payments.ts handlePaymentEvent, right after `outcome = 'paid';` (the
- * branch that marked the order paid):
- *     await grantForPaidOrder(env.DB, order.id, now);
- * with `import { grantForPaidOrder } from '../room-design/ledger';` at the top. It reads the order itself, so it is
- * safe wherever it is called from: an order that is not paid adds nothing, and a second call is a duplicate.
+ * DYR-R2: called from api/src/routes/payments.ts handlePaymentEvent, in the branch that marked the order paid, while
+ * the feature is not off (hooks.ts). It reads the order itself, so it is safe wherever it is called from: an order
+ * that is not paid adds nothing, and a second call is a duplicate.
  */
 export async function grantForPaidOrder(db: Db, order_id: string, now: string): Promise<OrderGrant> {
   const r = await db
@@ -131,10 +129,8 @@ export async function grantForPaidOrder(db: Db, order_id: string, now: string): 
  * An order refunded in full takes back the pictures it added that were not used (spec §8): no more than it added, and
  * no more than the account has left. A partial refund takes nothing. Returns how many were taken back.
  *
- * NOT CALLED YET. The line, in api/src/lib/refunds.ts `record`, after the batch that marks the refund and the order:
- *     await revokeForRefundedOrder(env.DB, row.order_id, at);
- * with `import { revokeForRefundedOrder } from '../room-design/ledger';`. It checks the refunds itself, so it may be
- * called after every refund.
+ * DYR-R2: called from api/src/lib/refunds.ts `record`, after the batch that marks the refund and the order, while the
+ * feature is not off (hooks.ts). It checks the refunds itself, so it may be called after every refund.
  */
 export async function revokeForRefundedOrder(db: Db, order_id: string, now: string): Promise<number> {
   const r = await db
@@ -181,9 +177,25 @@ export async function quotaView(db: Db, account_id: string | null): Promise<Quot
   return { signed_in: true, left: await balance(db, account_id), ...base };
 }
 
-/** the job's doors to the book (service.ts Deps.quota): how many are left, and counting one */
-export type QuotaPort = { left: (account_id: string) => Promise<number>; spend: (account_id: string, job_id: string) => Promise<boolean> };
+/**
+ * DYR-R2: a picture that was counted is given back: the page's own check found it wrong after the server passed it
+ * (service.ts failJob, which limits how often). The job's one `spend` row goes; true when there was one.
+ */
+export async function refundJob(db: Db, account_id: string, job_id: string): Promise<boolean> {
+  const email = await emailOf(db, account_id);
+  if (!email) return false;
+  const r = await db.prepare("DELETE FROM room_design_ledger WHERE kind = 'spend' AND job_id = ? AND email = ?").bind(job_id, email).run();
+  return r.meta.changes > 0;
+}
+
+/** the job's doors to the book (service.ts Deps.quota): how many are left, counting one, and giving one back */
+export type QuotaPort = {
+  left: (account_id: string) => Promise<number>;
+  spend: (account_id: string, job_id: string) => Promise<boolean>;
+  refund: (account_id: string, job_id: string) => Promise<boolean>;
+};
 export const quotaPort = (db: Db, now: () => string): QuotaPort => ({
   left: (account_id) => balance(db, account_id),
   spend: (account_id, job_id) => spendForJob(db, account_id, job_id, now()),
+  refund: (account_id, job_id) => refundJob(db, account_id, job_id),
 });

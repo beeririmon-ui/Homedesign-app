@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""live_local.py: the server's real path, end to end, on one of our own rooms (DYR-R2; FB136, FB141).
+
+  python3 scripts/room-design/live_local.py c1 --renderer gemini                       the dry run (the default): $0, no call
+  python3 scripts/room-design/live_local.py c1 --renderer gemini --approve FB136 --cap-usd 1.00     the calls
+
+What runs is the Worker's own code (site/api/src/room-design: routes, service, providers), started by live_server.mts with a
+store in memory: the photo is read by the vision model, the plan is made from the ready ticks, the image model is asked, and
+the second reader looks at the result. Nothing of it is a stand-in when --approve is given.
+
+The dry run walks the same path with the server's `mock` models (no key, no call) and says what the live run would cost at the
+most. A live run is refused without `--approve FB136 --cap-usd <n>`; `--cap-usd` is, as in pilot.py, the most the whole pilot
+may have spent when this run ends, and the run also stops by itself at $4.70.
+
+Money: through the pilot's own ledger (pilot.py Ledger, status/dyr-pilot-ledger.json), under its lock. The most the run can
+cost is written BEFORE anything is sent, per provider, and settled to what the server counted for each call. A run that dies
+on the way stays in the ledger at its worst, as `sending`: `pilot.py settle` closes it.
+
+The room: one of the pilot's cases (pilot.py case c1 ...), by its code. Its photo, the plan and the result are only in the
+scratch folder (DYR_WORK). The keys come from the environment (GEMINI_API_KEY; BYTEPLUS_ARK_API_KEY, or the pilot's
+Seedream_api_key) and are never printed or written. The guide is the server's own (`apart`).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import export_catalog as X  # noqa: E402
+import pilot as PL  # noqa: E402
+
+ACCOUNT = {'gemini': 'google', 'gemini-see': 'google', 'gemini-check': 'google', 'seedream': 'byteplus'}
+
+
+def server(job, live):
+    env = {k: v for k, v in os.environ.items() if k in ('PATH', 'HOME', 'LANG', 'TMPDIR', 'NODE_EXTRA_CA_CERTS', 'HTTPS_PROXY', 'https_proxy', 'HTTP_PROXY', 'http_proxy', 'NO_PROXY', 'no_proxy', 'SSL_CERT_FILE')}
+    if live:  # the keys go to the child's environment only: never to an argument, a file or the screen
+        env['GEMINI_API_KEY'] = (os.environ.get('GEMINI_API_KEY') or '').strip()
+        env['BYTEPLUS_ARK_API_KEY'] = (os.environ.get('BYTEPLUS_ARK_API_KEY') or os.environ.get('Seedream_api_key') or os.environ.get('ARK_API_KEY') or '').strip()
+    r = subprocess.run([os.path.join(PL.REPO, 'site', 'node_modules', '.bin', 'tsx'), '--tsconfig', os.path.join(HERE, 'tsconfig.json'), os.path.join(HERE, 'live_server.mts')],
+                       input=json.dumps(job), capture_output=True, text=True, cwd=HERE, env=env, timeout=900)
+    line = next((x for x in reversed(r.stdout.strip().splitlines()) if x.startswith('{')), None)
+    if r.returncode or not line:
+        raise RuntimeError('live_server.mts gave no answer: ' + PL.hide(next((x for x in r.stderr.splitlines() if 'Error' in x), 'no word')))
+    return json.loads(line)
+
+
+def show(rec):
+    d, p = rec.get('diagnose') or {}, rec.get('plan') or {}
+    if d:
+        print(f"  the diagnosis, {d['ms'] / 1000:.1f} s: {len(d['objects'])} things, free {d['free']}, anchors {d['anchors']}, light {d['light']}; asks {'nothing' if not d['ask'] else d['ask']['kind']}")
+        print('   ', ' '.join(d['objects']))
+    if rec.get('menu'):
+        print('  the tiles:', ' '.join(rec['menu']))
+    if p:
+        print(f"  the plan: {p['steps']}, {p['outs']} leave, total {p['total_agorot'] / 100:.0f} ILS")
+        for l in p['lines']:
+            print(f"    {l['n'] or '-'} {l['icon']:9s} {l['from']:7s} {l['where'] or 'list only':9s} {l['product_id']}")
+    for c in rec.get('calls') or []:
+        print(f"  call {c['role']:6s} {c['provider']:12s} ${c['cost_micros'] / 1e6:.4f}  {c['ms'] / 1000:.1f} s  {c['fault'] or 'ok'}")
+    if rec.get('run'):
+        r = rec['run']
+        print(f"  the run, {r['ms'] / 1000:.1f} s: HTTP {r['status']}  {json.dumps(r.get('job') or r.get('failed'), ensure_ascii=False)}")
+        if r.get('verdict'):
+            print('  the second reader:', json.dumps(r['verdict'], ensure_ascii=False)[:600])
+        if r.get('picture'):
+            print('  the picture as the model gave it (the page puts the photo back around the regions of plan.json):', r['picture'])
+    if rec.get('error'):
+        print('  STOPPED:', PL.hide(rec['error']))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('room')
+    ap.add_argument('--renderer', choices=['gemini', 'seedream'], required=True)
+    ap.add_argument('--cleaner', choices=['gemini', 'seedream'])
+    ap.add_argument('--passes', choices=['one', 'two'], default='one')
+    ap.add_argument('--check', choices=['advise', 'enforce', 'off'], default='advise')
+    ap.add_argument('--see', choices=['flash', 'lite'], default='flash')
+    ap.add_argument('--style')
+    ap.add_argument('--ticks', help='icons, comma separated (default: the ready ticks)')
+    ap.add_argument('--cap', type=int, default=4, help='products in one picture')
+    ap.add_argument('--tag', default='a', help='a letter that tells runs of the same setting apart')
+    ap.add_argument('--approve')
+    ap.add_argument('--cap-usd', type=float)
+    a = ap.parse_args(argv)
+    if not PL.ROOM_ID.match(a.room) or a.room[0] != 'c':
+        raise SystemExit('one of our own rooms only (c0..c9): a visitor\'s or the owner\'s photo is not for this tool')
+    photo = PL.rdir(a.room, 'work.jpg')
+    if not os.path.exists(photo):
+        raise SystemExit(f'{a.room}: no photo (pilot.py case {a.room})')
+    room, meta = PL.load(PL.rdir(a.room, 'room.json')), PL.load(PL.rdir(a.room, 'meta.json'))
+    live = a.approve is not None
+    if live and (a.approve != PL.RULE or not a.cap_usd or a.cap_usd <= 0):
+        raise SystemExit(f'a live run needs --approve {PL.RULE} and --cap-usd over 0; nothing was sent')
+    if live and a.cap_usd > PL.CAP:
+        raise SystemExit(f'the cap of the pilot is ${PL.CAP:.2f} ({PL.RULE}); nothing was sent')
+
+    cat = os.path.join(PL.work(), 'live', 'catalog')
+    if not os.path.exists(os.path.join(cat, 'room-design', 'catalog.json')):
+        done, left = X.build(cat)
+        print(f'the catalog: {len(done)} products with words and a still of ours, {len(left)} left out')
+    name = f"{a.room}-live-{a.passes}-{a.renderer}{'+' + a.cleaner if a.cleaner else ''}-{a.tag}"
+    job = dict(photo=photo, catalog_dir=cat, out_dir=os.path.join(PL.work(), 'live', name), cap_usd=0, style=a.style, width_cm=(room.get('reference') or {}).get('width_cm'),
+               focal35=room.get('focal35') or meta.get('focal35'), height_cm=room.get('height_cm'), ticks=a.ticks.split(',') if a.ticks else None,
+               env=dict(ROOM_DESIGN_RENDERER=a.renderer, ROOM_DESIGN_CLEANER=a.cleaner, ROOM_DESIGN_PASSES=a.passes, ROOM_DESIGN_GUIDE='apart', ROOM_DESIGN_CHECK=a.check, ROOM_DESIGN_SEE_MODEL=a.see,
+                        ROOM_DESIGN_CAP=str(a.cap)))
+    print(f'{name}: the dry walk (the server\'s mock models, no call)')
+    dry = server(dict(job, mode='mock'), False)
+    show(dry)
+    w = dry['worst_micros']
+    worst = {'google': 0, 'byteplus': 0}
+    worst['google'] += w['see'] + 2 * w['check']
+    worst[ACCOUNT[a.renderer]] += 2 * w['render']
+    if a.passes == 'two':
+        worst[ACCOUNT[a.cleaner or a.renderer]] += 2 * w['clean']
+    worst = {k: round(v / 1e6, 4) for k, v in worst.items() if v}
+    total = round(sum(worst.values()), 4)
+    L = PL.Ledger()
+    print(f"at the most ${total:.3f} ({worst}): the diagnosis, and two tries of every pass and the check; the pilot has spent ${L.spent():.3f}, and stops at ${PL.STOP:.2f}")
+    if dry.get('error'):
+        raise SystemExit('the dry walk stopped: nothing would be sent')
+    if not live:
+        print('dry run, no call was made')
+        return
+    missing = [k for k, ok in (('GEMINI_API_KEY', os.environ.get('GEMINI_API_KEY')), ('BYTEPLUS_ARK_API_KEY or Seedream_api_key', 'byteplus' not in worst or os.environ.get('BYTEPLUS_ARK_API_KEY') or os.environ.get('Seedream_api_key') or os.environ.get('ARK_API_KEY'))) if not ok]
+    if missing:
+        raise SystemExit('not in the environment: ' + ', '.join(missing) + '; nothing was sent')
+    with PL.locked(L.path):
+        L = PL.Ledger()
+        top = min(a.cap_usd, PL.STOP)
+        if any(L.d['stopped'].get(p) for p in worst):
+            raise SystemExit(f"STOP: a provider is stopped in the ledger ({L.d['stopped']}); pilot.py resume opens it. Nothing was sent")
+        if any((L.d['jobs'].get(f'{name}-{p}') or {}).get('state') for p in worst):
+            raise SystemExit(f'{name} is in the ledger already: a run is paid once (another --tag for a new one). Nothing was sent')
+        if L.spent() + total > top:
+            raise SystemExit(f'STOP: ${L.spent():.3f} spent, and this run costs up to ${total:.3f}: over ${top:.2f}. Nothing was sent')
+        # the cost is written before the call: a crash never pays twice, and never pays unseen
+        for p, usd in worst.items():
+            L.set(f'{name}-{p}', state='sending', account=p, mode='live', model=a.renderer, est_usd=usd, cost_usd=usd, started=PL.now(), store=False,
+                  note='the server\'s own path (live_local.py): the cost of every call of this provider in the run')
+        L.event(f'{name}: sending, up to ${total:.3f}')
+        try:
+            rec = server(dict(job, mode='live', cap_usd=total), True)
+        except Exception as e:  # nobody saw how it ended: it stays at its worst
+            L.event(f'{name}: no end was seen ({PL.hide(str(e))}); it stays at its worst (pilot.py settle)')
+            raise SystemExit(f'{name}: the run died; the ledger keeps it at its worst')
+        show(rec)
+        paid = {p: 0.0 for p in worst}
+        for c in rec.get('calls') or []:
+            paid[ACCOUNT.get(c['provider'], 'google')] = paid.get(ACCOUNT.get(c['provider'], 'google'), 0.0) + c['cost_micros'] / 1e6
+        ok = bool((rec.get('run') or {}).get('picture'))
+        for p in worst:
+            calls = [dict(role=c['role'], model=c['model'], usd=round(c['cost_micros'] / 1e6, 5), s=round(c['ms'] / 1000, 1), http=c['http'], fault=c['fault']) for c in rec.get('calls') or [] if ACCOUNT.get(c['provider'], 'google') == p]
+            L.set(f'{name}-{p}', state='generated' if ok else 'failed-billed', cost_usd=round(paid.get(p, 0.0), 5), calls=calls,
+                  result=dict(picture=ok, verdict=(rec.get('run') or {}).get('verdict'), run=(rec.get('run') or {}).get('job') or ((rec.get('run') or {}).get('failed') or {}).get('error'), stopped=PL.hide(rec['error']) if rec.get('error') else None))
+            if any(c['fault'] == 'money' for c in calls):
+                L.d['stopped'][p] = f'{name}: the provider says it has no credit or quota left'
+                L.write()
+        L.event(f"{name}: {'a picture' if ok else 'no picture'}, ${sum(paid.values()):.4f}")
+        print(f"spent ${L.spent():.3f} of ${PL.STOP:.2f}: {L.d['by_provider']}")
+
+
+if __name__ == '__main__':
+    main()

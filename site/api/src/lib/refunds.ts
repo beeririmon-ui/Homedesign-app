@@ -28,6 +28,7 @@ import { refundProvider } from './payments';
 import { RefundRefused, type IssuedRefund, type PaymentProvider } from './payments/types';
 import { errorCode, log } from './log';
 import { PROVIDER_CALL_TIMEOUT_MS, withDeadline } from './deadline';
+import { roomDesignRefunded } from '../room-design/wire';
 
 export type RefundRequest = {
   orderId: string;
@@ -247,6 +248,8 @@ export async function requestRefund(
       ),
     ]);
     if (done?.meta.changes) await env.SUPPLIER_QUEUE.send({ kind: 'credit-note', order_id: row.order_id, refund_id: row.id });
+    // FB137: a full refund takes back the pictures the order added and that were not used (nothing while the feature is off)
+    await roomDesignRefunded(env, row.order_id, at);
     log.info('refund.refunded', { order_id: row.order_id, refund_id: row.id, amount_agorot: row.amount_agorot, provider: providerId });
     return { ok: true, refund_id: row.id, amount_agorot: row.amount_agorot, duplicate: !done?.meta.changes };
   }

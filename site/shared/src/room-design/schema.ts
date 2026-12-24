@@ -3,14 +3,18 @@
  * load this file (the room pages carry no schema library, S13).
  */
 import { z } from 'zod';
-import { CHANGE_SCOPES, OBJECT_KINDS, REF_KINDS, ROOM_STYLES, ROOM_TYPES } from './types';
-import type { RoomDiagnosis } from './diagnosis';
+import { OBJECT_KINDS, REF_KINDS, ROOM_STYLES, ROOM_TYPES } from './types';
+import { PHOTO_PROBLEMS, type RoomDiagnosis } from './diagnosis';
+import { CLIENT_FAILS } from './check';
+import { ICONS } from './icons';
+import type { DiagnoseMeta, JobRequest, RunMeta } from './api';
 
 export const PxSchema = z.object({ x: z.number().finite().min(-20_000).max(20_000), y: z.number().finite().min(-20_000).max(20_000) });
 const Line = z.object({ a: PxSchema, b: PxSchema });
 export const PxBoxSchema = z.tuple([z.number(), z.number(), z.number().positive(), z.number().positive()]);
 
 const Sure = z.number().min(0).max(1);
+const Hex = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
 /**
  * FB137 (spec 0.2 §4): what a vision model must answer about a furnished room: one JSON object of exactly this shape,
  * or the diagnosis failed and the visitor marks the room by hand. A model never writes `sample` or `manual`.
@@ -30,6 +34,12 @@ export const RoomDiagnosisSchema = z.object({
         mask: z.array(PxSchema).min(3).max(400).optional(),
         confidence: Sure,
         rest: z.enum(['floor', 'wall', 'surface', 'ceiling', 'furniture']),
+        name_en: z
+          .string()
+          .max(90)
+          .regex(/^[A-Za-z0-9 ,'-]*$/)
+          .optional(),
+        hidden: z.boolean().optional(),
       }),
     )
     .max(60),
@@ -43,45 +53,47 @@ export const RoomDiagnosisSchema = z.object({
   }),
   free: z.array(z.object({ kind: z.enum(['wall', 'corner', 'surface', 'ceiling']), box: PxBoxSchema, side: z.enum(['left', 'right']).optional() })).max(12),
   anchors: z.array(Line.extend({ kind: z.enum(['door', 'ceiling', 'tile', 'socket']), confidence: Sure })).max(12),
+  photo: z.enum(PHOTO_PROBLEMS).optional(),
+  reference: Line.extend({ kind: z.enum(['sofa', 'table', 'bed', 'wall', 'door']) })
+    .nullable()
+    .optional(),
+  light_colour: z.enum(['warm', 'neutral', 'cool']).optional(),
+  tones: z.object({ wall: Hex.optional(), floor: Hex.optional(), sofa: Hex.optional() }).optional(),
+  busy: z.boolean().optional(),
 }) satisfies z.ZodType<RoomDiagnosis>;
 /** the old name, for the job's code */
 export const RoomAnalysisSchema = RoomDiagnosisSchema;
 
-/** a job's request, beside the photo itself (`multipart/form-data`: `photo` and `meta`) */
-export const RoomJobRequestSchema = z.object({
-  room: z.enum(ROOM_TYPES),
-  style: z.enum(ROOM_STYLES),
-  scope: z.enum(CHANGE_SCOPES),
-  reference: Line.extend({ kind: z.enum(REF_KINDS), width_cm: z.number().min(20).max(1500).nullable() }),
-  wall: Line,
-  height_cm: z.number().min(60).max(220),
-  focal35: z.number().min(10).max(200).nullable(),
-  /** the products the page chose and where it drew them: the server checks each again and prices it (spec §3.4) */
-  items: z
-    .array(
-      z.object({
-        product_id: z.string().max(120),
-        variant_id: z.string().max(240),
-        along: z.number().finite(),
-        off: z.number().finite(),
-        z: z.number().finite(),
-      }),
-    )
-    .min(1)
-    .max(8),
-  /** the visitor agreed that the photo goes to an AI provider (spec §4): without it no job is made */
-  consent: z.literal(true),
-});
-export type RoomJobRequest = z.infer<typeof RoomJobRequestSchema>;
+// ---------- DYR-R2: the server's requests (./api has the same shapes as plain types, for the browser) ----------
 
-export const JOB_STATES = ['queued', 'analyzing', 'rendering', 'checking', 'done', 'failed'] as const;
+const ICON_IDS = ICONS.map((i) => i.id) as [(typeof ICONS)[number]['id'], ...(typeof ICONS)[number]['id'][]];
+/** beside the photo of a diagnosis (`multipart/form-data`: `photo` and `meta`). Without the consent nothing is read */
+export const DiagnoseMetaSchema = z.object({
+  consent: z.literal(true),
+  consent_version: z.string().min(4).max(20),
+  focal35: z.number().min(10).max(200).nullable().optional(),
+  style: z.enum(ROOM_STYLES).nullable().optional(),
+}) satisfies z.ZodType<DiagnoseMeta>;
+
+export const JobRequestSchema = z.object({
+  seal: z.string().min(20).max(200),
+  photo_sha: z.string().regex(/^[0-9a-f]{64}$/),
+  diagnosis: RoomDiagnosisSchema,
+  image: z.object({ w: z.number().int().min(200).max(4096), h: z.number().int().min(200).max(4096) }),
+  focal35: z.number().min(10).max(200).nullable().optional(),
+  height_cm: z.number().min(60).max(220).optional(),
+  style: z.enum(ROOM_STYLES),
+  ticks: z.array(z.enum(ICON_IDS)).max(ICON_IDS.length),
+  width: z
+    .object({ kind: z.enum(REF_KINDS), cm: z.number().min(20).max(1500) })
+    .nullable()
+    .optional(),
+  chosen: z.record(z.string().regex(/^icon:[a-z]+$/), z.string().max(120)).optional(),
+  consent: z.literal(true),
+  consent_version: z.string().min(4).max(20),
+}) satisfies z.ZodType<JobRequest>;
+export const RunMetaSchema = z.object({ again: z.array(z.enum(CLIENT_FAILS)).max(3).optional() }) satisfies z.ZodType<RunMeta>;
+export const FailSchema = z.object({ codes: z.array(z.enum(CLIENT_FAILS)).min(1).max(3) });
+
+export const JOB_STATES = ['queued', 'cleaning', 'rendering', 'checking', 'done', 'failed'] as const;
 export type JobState = (typeof JOB_STATES)[number];
-export const RoomJobViewSchema = z.object({
-  id: z.string(),
-  state: z.enum(JOB_STATES),
-  /** why a job failed, in a code the page has words for */
-  error: z.enum(['not_enabled', 'not_a_room', 'has_people', 'provider', 'gate']).nullable(),
-  expires_at: z.string(),
-  has_image: z.boolean(),
-});
-export type RoomJobView = z.infer<typeof RoomJobViewSchema>;

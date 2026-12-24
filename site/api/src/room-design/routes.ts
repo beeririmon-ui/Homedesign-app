@@ -1,109 +1,178 @@
 /**
- * FB134: the job's three requests, for R2. Not mounted in R0 (config.ts): the page calls nothing.
+ * FB134, DYR-R2: the addresses of "עצב את החדר שלך" (@hd/shared/room-design/api has each one's shapes). Mounted in
+ * src/app.ts under /api/room-design, behind the one setting (config.ts): with it `off` every address answers 404, as if
+ * it were not there.
  *
- *   GET    /quota           { signed_in, left, first, per_order, line_he }   (FB137, spec §8)
- *   POST   /jobs            multipart: `photo` (JPEG), `meta` (RoomJobRequestSchema) → 202 { id, token, … }
- *   GET    /jobs/:id        RoomJobView          (the token in `x-room-token`)
- *   GET    /jobs/:id/image  the picture          (same)
- *   DELETE /jobs/:id        204                  (same)
- *
- * With the switch off every address answers 404, as if it were not there. `x-hd-room: 1` on the POST makes it a request
- * no other site can send without a preflight (a multipart form is otherwise allowed across sites, and would spend the
- * visitor's number). The token is a header, never in an address: addresses reach logs and referrers.
+ * `x-hd-room: 1` on every POST makes it a request no other site can send without a preflight (a multipart form is
+ * otherwise allowed across sites, and would spend the visitor's number). A job's token is a header, never in an
+ * address: addresses reach logs and referrers. No answer is ever cached.
  */
 import { type Context, Hono } from 'hono';
-import { type RoomJobRequest, RoomJobRequestSchema } from '@hd/shared/room-design/schema';
-import type { AppEnv } from '../env';
-import { HttpError, mimeEssence, rateLimit } from '../lib/http';
-import type { RateLimiter } from '../env';
-import { LIMITS, type RoomDesignEnv, roomDesignOn } from './config';
+import { CONSENT_VERSION, type QuotaLine, type RunFailed, type StatusView } from '@hd/shared/room-design/api';
+import { RATIOS } from '@hd/shared/room-design/frame';
+import { ICON_ROOMS } from '@hd/shared/room-design/icons';
 import { quotaHe } from '@hd/shared/room-design/quota';
-import type { QuotaView } from './ledger';
-import { type Deps, type Refusal, createJob, deleteJob, openJob, viewOf } from './service';
+import { DiagnoseMetaSchema, FailSchema, JobRequestSchema, RunMetaSchema } from '@hd/shared/room-design/schema';
+import type { AppEnv, RateLimiter } from '../env';
+import { HttpError, mimeEssence, rateLimit, readJson } from '../lib/http';
+import { LIMITS, type RoomDesignEnv, roomDesignMode } from './config';
+import { type Deps, type Refusal, type Who, createJob, deleteJob, diagnose, failJob, openJob, runJob, viewOf } from './service';
 
 type C = Context<AppEnv>;
 export type Wiring = {
   deps: (c: C) => Deps;
-  /** the account, else the visitor's address (hashed at once, never kept): deleting cookies gives no new number */
-  who: (c: C) => Promise<{ key: string; account: boolean; account_id?: string | null }>;
-  /** FB137 (spec §8): the meter: what the visitor has left (ledger.ts quotaView); absent: the address is not there */
-  quota?: (c: C) => Promise<QuotaView>;
-  /** hands the job to the queue */
-  start: (c: C, id: string) => Promise<void>;
+  /** the account, else the device (its signed cookie), else the address */
+  who: (c: C) => Promise<Who>;
+  /** the meter: what the visitor has left (ledger.ts quotaView, or the device's own number) */
+  quota: (c: C, who: Who) => Promise<Omit<QuotaLine, 'line_he'>>;
+  /** a diagnosis is cheap, and still counted, by device and by address (ledger.ts countDiagnosis) */
+  countDiagnosis: (c: C) => Promise<boolean>;
   limiter?: (c: C) => RateLimiter | undefined;
 };
 
-const REFUSED: Record<Refusal, [400 | 401 | 409 | 422 | 429 | 503, string]> = {
+type Status = 400 | 401 | 409 | 422 | 429 | 502 | 503;
+const REFUSED: Record<Refusal, [Status, string]> = {
   not_enabled: [503, 'ההדמיה עוד לא פעילה.'],
   bad_photo: [422, 'לא הצלחנו לקרוא את התמונה.'],
-  bad_items: [409, 'אחד המוצרים כבר לא במכירה. בחרו שוב.'],
+  bad_shape: [422, 'צורת התמונה לא מתאימה. מצלמים שוב.'],
+  bad_guide: [422, 'חלק מהפרטים חסרים או לא תקינים.'],
+  bad_seal: [409, 'עבר זמן מאז הצילום. מצלמים שוב.'],
+  consent: [409, 'תנאי השימוש בתמונה התעדכנו. מאשרים שוב.'],
+  diagnose_limit: [429, 'הגעתם למספר הצילומים להיום. אפשר לנסות שוב מחר.'],
+  width_required: [422, 'חסרה מידה אחת.'],
+  nothing: [409, 'לא מצאנו מקום פנוי בחדר למה שנבחר.'],
   owner_limit: [429, 'הגעתם למספר ההדמיות להיום. אפשר לנסות שוב מחר.'],
   owner_busy: [409, 'הדמיה אחת שלכם עוד רצה. חכו שתסתיים.'],
   daily_cap: [503, 'ההדמיות להיום נגמרו. אפשר לנסות שוב מחר.'],
   // S18: no word of an email here: the login itself says how it works, by the provider it has
   login_required: [401, 'לפני ההדמיה מתחברים לחשבון.'],
   no_quota: [409, quotaHe.first(0)],
+  no_tries: [409, 'ההדמיה הזו כבר נוסתה פעמיים.'],
+  gone: [409, 'ההדמיה הזו כבר לא זמינה.'],
+  provider: [502, 'ההדמיה לא הצליחה הפעם. היא לא נספרה לכם.'],
 };
+const refuse = (r: Refusal): never => {
+  const [status, message] = REFUSED[r];
+  throw new HttpError(status as 400, r, message);
+};
+/** what a job that ended badly says: always that it cost the visitor nothing */
+const FAILED_HE = 'ההדמיה לא יצאה מדויקת, ולכן לא נספרה לכם. אפשר לנסות שוב.';
+
+async function form(c: C): Promise<FormData> {
+  if (mimeEssence(c.req.header('content-type')) !== 'multipart/form-data') throw new HttpError(400, 'expected_form');
+  // the size is known before the body is read
+  const length = Number(c.req.header('content-length') ?? 'NaN');
+  if (!Number.isFinite(length)) throw new HttpError(400, 'length_required');
+  if (length > LIMITS.photo_bytes * 3 + 64 * 1024) throw new HttpError(413, 'payload_too_large', 'התמונה גדולה מדי.');
+  try {
+    return await c.req.formData();
+  } catch {
+    throw new HttpError(422, 'invalid_body', 'חלק מהפרטים חסרים או לא תקינים.');
+  }
+}
+async function fileOf(f: FormData, name: string): Promise<Uint8Array | null> {
+  const file = f.get(name) as unknown;
+  if (!(file instanceof Blob)) return null;
+  if (file.size > LIMITS.photo_bytes * 2) throw new HttpError(413, 'payload_too_large', 'התמונה גדולה מדי.');
+  return new Uint8Array(await file.arrayBuffer());
+}
+function metaOf<T>(f: FormData, schema: { safeParse: (v: unknown) => { success: true; data: T } | { success: false } }, otherwise?: T): T {
+  const raw = f.get('meta');
+  if (raw === null && otherwise !== undefined) return otherwise;
+  try {
+    const p = schema.safeParse(JSON.parse(String(raw)));
+    if (p.success) return p.data;
+  } catch {
+    // falls through to the one answer
+  }
+  throw new HttpError(422, 'invalid_body', 'חלק מהפרטים חסרים או לא תקינים.');
+}
 
 export function roomDesign(w: Wiring): Hono<AppEnv> {
   const r = new Hono<AppEnv>();
   r.use('*', async (c, next) => {
-    if (!roomDesignOn(c.env as RoomDesignEnv)) throw new HttpError(404, 'not_found');
+    if (roomDesignMode(c.env as RoomDesignEnv) === 'off') throw new HttpError(404, 'not_found');
+    if (c.req.method === 'POST' && c.req.header('x-hd-room') !== '1') throw new HttpError(403, 'cross_site');
     await next();
     c.header('Cache-Control', 'no-store');
     c.header('X-Robots-Tag', 'noindex');
   });
+  const limited = async (c: C, who: Who): Promise<void> => rateLimit(w.limiter?.(c), `room:${who.key}`);
 
-  // the meter, for the page's first screen: how many pictures are left, and what an order adds
-  r.get('/quota', async (c) => {
-    if (!w.quota) throw new HttpError(404, 'not_found');
-    const q = await w.quota(c);
-    return c.json({ ...q, line_he: quotaHe.first(q.left) });
+  // the page's first screen: the mode, the meter, and what a photo must be
+  r.get('/status', async (c) => {
+    const mode = roomDesignMode(c.env as RoomDesignEnv);
+    const who = await w.who(c);
+    const q = await w.quota(c, who);
+    const d = w.deps(c);
+    const view: StatusView = {
+      mode: mode === 'mock' ? 'mock' : 'live',
+      quota: { ...q, line_he: quotaHe.first(q.left) },
+      login_required: !who.account_id && d.settings.guest_uses < 1,
+      rooms: [...ICON_ROOMS],
+      cap: d.settings.cap,
+      consent_version: CONSENT_VERSION,
+      photo: { max_bytes: LIMITS.photo_bytes, side_min: LIMITS.photo_side_min, side_max: LIMITS.photo_side_max, ratios: Object.keys(RATIOS) },
+    };
+    return c.json(view);
+  });
+
+  r.post('/diagnose', async (c) => {
+    const who = await w.who(c);
+    await limited(c, who);
+    const f = await form(c);
+    const photo = await fileOf(f, 'photo');
+    const meta = metaOf(f, DiagnoseMetaSchema);
+    if (!photo) throw new HttpError(422, 'invalid_body', 'חלק מהפרטים חסרים או לא תקינים.');
+    const out = await diagnose(w.deps(c), {
+      photo,
+      focal35: meta.focal35 ?? null,
+      consent_version: meta.consent_version,
+      visit_style: meta.style ?? null,
+      counted: () => w.countDiagnosis(c),
+    });
+    return 'refused' in out ? refuse(out.refused) : c.json(out);
   });
 
   r.post('/jobs', async (c) => {
-    if (c.req.header('x-hd-room') !== '1') throw new HttpError(403, 'cross_site');
-    if (mimeEssence(c.req.header('content-type')) !== 'multipart/form-data') throw new HttpError(400, 'expected_form');
-    // the size is known before the body is read
-    const length = Number(c.req.header('content-length') ?? 'NaN');
-    if (!Number.isFinite(length)) throw new HttpError(400, 'length_required');
-    if (length > LIMITS.photo_bytes + 64 * 1024) throw new HttpError(413, 'payload_too_large', 'התמונה גדולה מדי.');
     const who = await w.who(c);
-    await rateLimit(w.limiter?.(c), `room:${who.key}`);
-    let photo: Uint8Array;
-    let request: RoomJobRequest;
-    try {
-      const form = await c.req.formData();
-      const file = form.get('photo') as unknown;
-      if (!(file instanceof Blob)) throw new Error('no photo');
-      photo = new Uint8Array(await file.arrayBuffer());
-      request = RoomJobRequestSchema.parse(JSON.parse(String(form.get('meta'))));
-    } catch {
-      throw new HttpError(422, 'invalid_body', 'חלק מהפרטים חסרים או לא תקינים.');
-    }
-    const made = await createJob(w.deps(c), { photo, request, who });
-    if ('refused' in made) {
-      const [status, message] = REFUSED[made.refused];
-      throw new HttpError(status, made.refused, message);
-    }
-    await w.start(c, made.id);
-    return c.json({ id: made.id, token: made.token, state: 'queued', expires_at: new Date(made.expires_at).toISOString() }, 202);
+    await limited(c, who);
+    const request = await readJson(c, JobRequestSchema, 256 * 1024);
+    const made = await createJob(w.deps(c), { request, who });
+    return 'refused' in made ? refuse(made.refused) : c.json(made, 201);
   });
 
-  const opened = async (c: C, id: string) => {
-    const job = await openJob(w.deps(c), id, c.req.header('x-room-token') ?? '');
+  const opened = async (c: C) => {
+    const job = await openJob(w.deps(c), c.req.param('id') ?? '', c.req.header('x-room-token') ?? '');
     if (!job) throw new HttpError(404, 'not_found');
     return job;
   };
-  r.get('/jobs/:id', async (c) => c.json(viewOf(await opened(c, c.req.param('id')))));
-  r.get('/jobs/:id/image', async (c) => {
-    const job = await opened(c, c.req.param('id'));
-    const bytes = job.state === 'done' ? await w.deps(c).pictures.get(job.id, 'result') : null;
-    if (!bytes) throw new HttpError(404, 'not_found');
-    return new Response(bytes as Uint8Array<ArrayBuffer>, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'no-store' } });
+  r.post('/jobs/:id/run', async (c) => {
+    const job = await opened(c);
+    const f = await form(c);
+    const photo = await fileOf(f, 'photo');
+    if (!photo) throw new HttpError(422, 'invalid_body', 'חלק מהפרטים חסרים או לא תקינים.');
+    const meta = metaOf(f, RunMetaSchema, {});
+    const out = await runJob(w.deps(c), job.id, { photo, guide: await fileOf(f, 'guide'), ...(meta.again ? { again: meta.again } : {}) });
+    if (out.ok) {
+      return new Response(out.image.bytes as Uint8Array<ArrayBuffer>, {
+        headers: { 'content-type': out.image.mime, 'cache-control': 'no-store', 'x-room-job': JSON.stringify(out.job), 'x-robots-tag': 'noindex' },
+      });
+    }
+    if ('refused' in out) return refuse(out.refused);
+    const body: RunFailed = { error: out.failed, message_he: FAILED_HE, job: out.job };
+    return c.json(body, out.failed === 'not_enabled' ? 503 : out.failed === 'provider' ? 502 : 409);
   });
+  r.post('/jobs/:id/fail', async (c) => {
+    const job = await opened(c);
+    await readJson(c, FailSchema);
+    const out = await failJob(w.deps(c), job.id);
+    if (!out) throw new HttpError(404, 'not_found');
+    return c.json({ ...out.job, given_back: out.given_back });
+  });
+  r.get('/jobs/:id', async (c) => c.json(viewOf(await opened(c))));
   r.delete('/jobs/:id', async (c) => {
-    const job = await opened(c, c.req.param('id'));
+    const job = await opened(c);
     await deleteJob(w.deps(c), job.id);
     return c.body(null, 204);
   });

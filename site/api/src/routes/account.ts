@@ -33,6 +33,7 @@ import type { AppEnv } from '../env';
 import { HttpError, clientKey, rateLimit, readJson } from '../lib/http';
 import { CART_ID } from '../lib/store';
 import { providerOf } from '../lib/config';
+import { roomDesignLogin } from '../room-design/wire';
 import { CODE_TTL_S, cookieGuest, endSession, issueCode, loginAvailable, normEmail, resolveOwner, verifyCode, type Owner } from '../lib/identity';
 import {
   ackPrices,
@@ -165,6 +166,8 @@ accountApi.post('/auth/verify', async (c) => {
   const gid = await cookieGuest(c);
   const account = await verifyCode(c, body.email, body.code);
   if (gid) await mergeGuestIntoAccount(c.env.DB, gid, account);
+  // FB137: the pictures before a first purchase, once an account (nothing while "עצב את החדר שלך" is off)
+  await roomDesignLogin(c, account.id, gid);
   const res: AuthVerifyResponse = { me: meOf(c, account), cart: await cartOf(c, account), choices: await readChoices(c.env.DB, account) };
   return c.json(res);
 });

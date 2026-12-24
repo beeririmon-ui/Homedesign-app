@@ -9,6 +9,8 @@ import { adminList, adminUi } from './routes/admin-ui';
 import { requireAdmin } from './lib/access';
 import { health } from './routes/health';
 import { configureLog, errorMessageHe, orderIdInPath, orderLog } from './lib/log';
+import { roomDesign } from './room-design/routes';
+import { wiring as roomDesignWiring } from './room-design/wire';
 
 export const app = new Hono<AppEnv>();
 
@@ -18,6 +20,9 @@ app.use('*', async (c, next) => {
   await next();
 });
 app.use('*', securityHeaders);
+// DYR-R2 (FB141): "עצב את החדר שלך", behind one setting (room-design/config.ts ROOM_DESIGN: off | mock | live). Off, the
+// default everywhere, every address under it answers 404
+app.route('/api/room-design', roomDesign(roomDesignWiring));
 // MOCK35 (FB112): the owner's cart, the wheel choices and the account (before the legacy /cart/:id routes)
 app.route('/api', accountApi);
 app.route('/api', publicApi);

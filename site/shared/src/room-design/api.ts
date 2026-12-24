@@ -1,0 +1,108 @@
+/**
+ * DYR-R2: what the page and the server say to each other about "עצב את החדר שלך" (site/api/src/room-design/routes.ts),
+ * as plain types: the browser loads this file, so it carries no schema library (S13); the server checks the same shapes
+ * with zod (./schema).
+ *
+ *   GET    /api/room-design/status            StatusView
+ *   POST   /api/room-design/diagnose          multipart: `photo` (JPEG), `meta` (DiagnoseMeta)   -> DiagnoseView
+ *   POST   /api/room-design/jobs              JSON JobRequest                                   -> 201 JobCreated
+ *   POST   /api/room-design/jobs/:id/run      multipart: `photo`, `guide` (only when the plan says `over`), `meta` (RunMeta)
+ *                                             -> the picture's bytes (200), or JSON RunFailed (409, 502, 503)
+ *   POST   /api/room-design/jobs/:id/fail     JSON { codes: ClientFail[] }                       -> JobView
+ *   GET    /api/room-design/jobs/:id          JobView
+ *   DELETE /api/room-design/jobs/:id          204
+ * The job's token goes in `x-room-token`, never in an address. Every POST carries `x-hd-room: 1`.
+ */
+import type { ClientFail } from './check';
+import type { PlanLine } from './design-plan';
+import type { PhotoProblem, RoomDiagnosis } from './diagnosis';
+import type { Frame } from './frame';
+import type { GuideSpec } from './guide';
+import type { IconId, Menu } from './icons';
+import type { PxBox } from './providers';
+import type { GuideMode, RenderMode } from './render-prompt';
+import type { RefKind, RoomStyle, RoomType } from './types';
+
+export const ROOM_DESIGN_MODES = ['off', 'mock', 'live'] as const;
+export type RoomDesignMode = (typeof ROOM_DESIGN_MODES)[number];
+/** the words of the consent the visitor agreed to: a new text is a new version, and an old agreement no longer holds */
+export const CONSENT_VERSION = '2026-12-24';
+
+export type QuotaLine = { signed_in: boolean; left: number; first: number; per_order: number; line_he: string };
+export type StatusView = {
+  mode: Exclude<RoomDesignMode, 'off'>;
+  quota: QuotaLine;
+  /** whether a picture needs a login first (false: this device has a few of its own, in a test environment) */
+  login_required: boolean;
+  rooms: RoomType[];
+  /** products in one picture */
+  cap: number;
+  consent_version: string;
+  photo: { max_bytes: number; side_min: number; side_max: number; ratios: string[] };
+};
+
+/** `style`: the style the visitor came with from the tour, when there is one: it comes selected */
+export type DiagnoseMeta = { consent: true; consent_version: string; focal35?: number | null; style?: RoomStyle | null };
+export type ScaleAsk = { kind: RefKind; shortcuts: readonly number[]; nearest: number };
+export type DiagnoseView = {
+  /** why the visit stops here, with one thing to do; null: go on */
+  stop: Exclude<PhotoProblem, 'ok'> | 'room' | 'empty' | null;
+  room: RoomType | null;
+  diagnosis: RoomDiagnosis;
+  /** proves to the server that this diagnosis is its own, of this photo: sent back as it is */
+  seal: string;
+  photo_sha: string;
+  /** the tiles and their ready ticks, for every style that can fill this room */
+  menus: Partial<Record<RoomStyle, Menu>>;
+  /** the style that comes selected, and why: the one the visitor came with, or the shop's default. Never a claim of taste */
+  style: { id: RoomStyle; why: 'visit' | 'default' };
+  /** null: the photo's own scale is sure enough, nothing is asked; else the one width to ask, in one tap */
+  ask: ScaleAsk | null;
+};
+
+export type JobRequest = {
+  seal: string;
+  photo_sha: string;
+  diagnosis: RoomDiagnosis;
+  image: { w: number; h: number };
+  focal35?: number | null;
+  /** the camera's height over the floor, cm, when it is known (a seated shot: 105); else chest height, 135 */
+  height_cm?: number;
+  style: RoomStyle;
+  ticks: IconId[];
+  /** the answer to `ask`, when it was asked */
+  width?: { kind: RefKind; cm: number } | null;
+  /** "הבא": `icon:<id>` to the product the visitor turned to */
+  chosen?: Record<string, string>;
+  consent: true;
+  consent_version: string;
+};
+export type PlanView = {
+  lines: PlanLine[];
+  /** the things that leave: their ids and boxes (the page dims them while it waits) */
+  outs: { id: string; box: PxBox }[];
+  /** where the result may differ from the photo: the page puts the visitor's own pixels back everywhere else */
+  regions: { of: 'out' | 'in'; box: PxBox }[];
+  total_agorot: number;
+  unmet: IconId[];
+  steps: RenderMode[];
+  guide_mode: GuideMode;
+  /** `over`: the page draws these shapes over the photo and sends the drawing with the run; `apart`: the server draws */
+  guide: GuideSpec | null;
+  frame: Frame;
+};
+export type JobCreated = { id: string; token: string; expires_at: string; plan: PlanView; quota_left: number };
+export type RunMeta = { again?: ClientFail[] };
+export const JOB_ERRORS = ['not_enabled', 'not_a_room', 'has_people', 'provider', 'gate', 'client', 'expired'] as const;
+export type JobError = (typeof JOB_ERRORS)[number];
+export type JobView = {
+  id: string;
+  state: 'queued' | 'cleaning' | 'rendering' | 'checking' | 'done' | 'failed';
+  error: JobError | null;
+  /** how many times the picture was asked for (two at most) */
+  tries: number;
+  /** whether this picture was counted against the visitor's number */
+  counted: boolean;
+  expires_at: string;
+};
+export type RunFailed = { error: string; message_he: string; job: JobView };
