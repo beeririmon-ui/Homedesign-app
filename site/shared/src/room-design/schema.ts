@@ -94,6 +94,7 @@ export const JobRequestSchema = z.object({
 }) satisfies z.ZodType<JobRequest>;
 const px = z.number().finite().min(0).max(20000);
 export const RunMetaSchema = z.object({
+  stage: z.enum(['clean']).optional(),
   again: z.array(z.enum(CLIENT_FAILS)).max(3).optional(),
   pasted: z
     .array(z.object({ n: z.number().int().min(1).max(40), box: z.tuple([px, px, px, px]) }))

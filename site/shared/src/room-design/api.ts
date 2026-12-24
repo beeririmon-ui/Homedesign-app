@@ -100,10 +100,13 @@ export type PlanView = {
    */
   /**
    * `composite`: the page pastes each line's product into the photo at its `pieces` and sends that picture as `guide`,
-   * with `pasted` in the run's meta. `guide` is then the plan's geometry and nothing to draw: a floor product's cut-out is
-   * put with its foot on the front of its piece's `foot` (its base on the floor), not on the outline's lower edge
+   * with `pasted` in the run's meta. `pieces` is the plan's geometry: no foot of a floor product's cut-out stands behind the
+   * back edge of its piece's `foot` (its base on the floor). When `steps` begins with 'clean' (`clean-composite`), the page
+   * first runs the stage 'clean', shows the stripped room it gets back, and pastes onto that picture, not onto the photo
    */
   composed?: true;
+  /** with `composed`: every piece of the plan with its base on the floor (`foot`), for the paste */
+  pieces?: GuideSpec['pieces'];
   crops?: {
     n: number;
     rect: PxBox;
@@ -113,6 +116,11 @@ export type PlanView = {
 };
 export type JobCreated = { id: string; token: string; expires_at: string; plan: PlanView; quota_left: number };
 export type RunMeta = {
+  /**
+   * `clean-composite` only: 'clean' asks for the first call, which takes the leaving things out and sends the stripped room
+   * back; the page pastes the products onto that picture and sends it as `guide` in a run without a stage
+   */
+  stage?: 'clean';
   again?: ClientFail[];
   /** `composite`: where the page really pasted each piece, in px of the photo: the prompt's percentages are of these boxes */
   pasted?: { n: number; box: PxBox }[];

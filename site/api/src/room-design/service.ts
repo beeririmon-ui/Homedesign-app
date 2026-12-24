@@ -215,7 +215,10 @@ const cropRegions = (t: ReturnType<typeof itemJobs>[number]): [number, number, n
       Math.round(Math.min(t.rect[3], y + h * 1.2) - y0),
     ];
   });
-const stepsOf = (s: Settings, plan: DesignPlan): RenderMode[] => (!plan.outs.length ? ['place'] : s.passes === 'two' ? ['clean', 'place'] : ['one']);
+/** `clean-composite`: two calls with the page's paste between them, so each is a run of its own (runClean, then runJob) */
+const stepsOf = (s: Settings, plan: DesignPlan): RenderMode[] =>
+  !plan.outs.length ? ['place'] : s.passes === 'two' || s.passes === 'clean-composite' ? ['clean', 'place'] : ['one'];
+const pasting = (s: Settings): boolean => s.passes === 'composite' || s.passes === 'clean-composite';
 const guideFor = (plan: DesignPlan, step: RenderMode): GuideSpec => ({
   ...plan.guide,
   outs: step === 'place' ? [] : plan.guide.outs,
@@ -229,8 +232,9 @@ const planView = (s: Settings, plan: DesignPlan, image: { w: number; h: number }
   unmet: plan.unmet,
   steps: stepsOf(s, plan),
   guide_mode: s.guide,
-  ...(s.passes === 'composite' ? { composed: true as const } : {}),
-  guide: s.guide !== 'apart' || s.passes === 'composite' ? guideFor(plan, stepsOf(s, plan)[0]!) : null,
+  ...(pasting(s) ? { composed: true as const } : {}),
+  guide: s.guide !== 'apart' ? guideFor(plan, stepsOf(s, plan)[0]!) : null,
+  ...(pasting(s) ? { pieces: plan.guide.pieces } : {}),
   frame: frameFor(image.w, image.h),
   ...(s.passes === 'items'
     ? { crops: itemJobs(plan).map((t) => ({ n: t.n, rect: t.rect, regions: cropRegions(t), ...(s.guide !== 'apart' ? { guide: t.guide } : {}) })) }
@@ -354,9 +358,13 @@ export async function runJob(
   const photo = photoOf(q.photo);
   const { plan, image } = job.body;
   if (!photo || photo.w !== image.w || photo.h !== image.h || (await sha256Bytes(photo.bytes)) !== job.photo_sha) return { ok: false, refused: 'bad_photo' };
-  const steps = stepsOf(s, plan);
+  // `clean-composite`: this run is the second call, which seats what the page pasted onto the stripped picture
+  const seat = s.passes === 'clean-composite';
+  const steps: RenderMode[] = seat ? ['place'] : stepsOf(s, plan);
   let drawn: Picture | null = null;
-  const composite = s.passes === 'composite';
+  const composite = pasting(s);
+  // nothing of an old thing is in the picture any more, so nothing is said of one
+  const leaving = seat ? [] : plan.outs;
   // `composite`: what comes in the guide's place is the photo with the products pasted in, and it is the picture to edit
   if (s.guide !== 'apart' || composite) {
     const g = q.guide ?? new Uint8Array();
@@ -401,7 +409,7 @@ export async function runJob(
     for (const step of steps) {
       const model = step === 'clean' ? m.cleaner : m.renderer;
       const prompt = composite
-        ? compositePrompt(plan.picture, plan.items, plan.outs, { ...(again ? { again } : {}), ...(q.pasted ? { pasted: q.pasted } : {}) })
+        ? compositePrompt(plan.picture, plan.items, leaving, { ...(again ? { again } : {}), ...(q.pasted ? { pasted: q.pasted } : {}) })
         : buildPrompt(step, plan.picture, step === 'clean' ? [] : plan.items, step === 'place' ? [] : plan.outs, {
             guide: s.guide,
             old_size: s.old_size,
@@ -466,7 +474,12 @@ export async function runJob(
     held += worstTry(m, s);
     // a fault with no sentence of its own asks for the same picture again, with nothing untrue added
     const said = composite
-      ? againWords(verdict?.fails ?? [{ code: 'framing' }], plan.outs, compositePrompt(plan.picture, plan.items, plan.outs).stills, true)
+      ? againWords(
+          seat ? (verdict?.fails ?? []).filter((f) => f.code !== 'left') : (verdict?.fails ?? [{ code: 'framing' }]),
+          plan.outs,
+          compositePrompt(plan.picture, plan.items, leaving).stills,
+          true,
+        )
       : againWords(verdict?.fails ?? [{ code: 'framing' }], plan.outs, buildPrompt('place', plan.picture, plan.items, []).stills);
     again = said.length ? said : undefined;
   }
@@ -496,6 +509,61 @@ export async function runJob(
     if (!live) return { ok: false, refused: 'gone' };
     return result ? { ok: true, image: result, job: view } : { ok: false, failed: end.error ?? 'gate', job: view };
   }
+}
+
+/**
+ * `clean-composite`, the first call: the things that leave are taken out of the photo, and nothing comes in. The picture
+ * goes back to the page, which shows the stripped room, pastes the products onto it and asks for the second call (runJob).
+ * It is the clean pass of two passes, with its own wording; it is not counted against the visitor's number (only the
+ * picture with the products is), and a job may ask for it twice at the most.
+ */
+export async function runClean(d: Deps, id: string, q: { photo: Uint8Array; guide?: Uint8Array | null }): Promise<RunResult> {
+  if (!d.models) return { ok: false, refused: 'not_enabled' };
+  const { models: m, settings: s } = d;
+  const job = await d.jobs.get(id);
+  if (!job?.body) return { ok: false, refused: 'gone' };
+  const { plan, image } = job.body;
+  if (s.passes !== 'clean-composite' || !plan.outs.length) return { ok: false, refused: 'bad_guide' };
+  if ((job.body.cleans ?? 0) >= LIMITS.tries) return { ok: false, refused: 'no_tries' };
+  const photo = photoOf(q.photo);
+  if (!photo || photo.w !== image.w || photo.h !== image.h || (await sha256Bytes(photo.bytes)) !== job.photo_sha) return { ok: false, refused: 'bad_photo' };
+  let drawn: Picture | null = null;
+  if (s.guide !== 'apart') {
+    const g = q.guide ?? new Uint8Array();
+    const mime = g[0] === 0xff ? 'image/jpeg' : g[0] === 0x89 ? 'image/png' : null;
+    const size = mime && sizeOf({ bytes: g, mime });
+    if (!mime || !size || size.w !== image.w || size.h !== image.h || g.length > LIMITS.photo_bytes * 2) return { ok: false, refused: 'bad_guide' };
+    drawn = { bytes: mime === 'image/jpeg' ? (stripJpeg(g) ?? g) : g, mime };
+  }
+  if (!(await d.jobs.begin(id, 'cleaning'))) return { ok: false, refused: 'owner_busy' };
+  const day = dayOf(d.now());
+  const held = m.cleaner.max_cost_usd_micros;
+  if (!(await d.jobs.hold(day, held, d.cap_micros))) {
+    await d.jobs.update(id, { state: job.state });
+    return { ok: false, refused: 'daily_cap' };
+  }
+  const prompt = buildPrompt('clean', plan.picture, [], plan.outs, { guide: s.guide, quiet: s.quiet });
+  const guide: Picture = drawn ?? { bytes: await guidePng(guideFor(plan, 'clean')), mime: 'image/png' };
+  const { r, cost } = await paid(d, { job_id: id, role: 'clean', provider: m.cleaner.id }, m.cleaner.max_cost_usd_micros, () =>
+    m.cleaner.render({ mode: 'clean', prompt: prompt.text, images: [photo, guide], size: image, frame: frameFor(image.w, image.h) }),
+  );
+  await d.jobs.settle(day, held, cost);
+  const live = await d.jobs.get(id);
+  // a call the provider refused before it worked on it did not use up a try
+  const used = r.ok || !(r.fault instanceof ProviderError && r.fault.billed === false);
+  const change: Partial<RoomJob> = {
+    state: job.state,
+    spent_micros: job.spent_micros + cost,
+    body: { ...job.body, cleans: (job.body.cleans ?? 0) + (used ? 1 : 0) },
+  };
+  await d.jobs.update(id, change);
+  const view = viewOf({ ...job, ...change });
+  if (!live) return { ok: false, refused: 'gone' };
+  if (!r.ok) return { ok: false, failed: r.fault instanceof NotEnabledError ? 'not_enabled' : 'provider', job: view };
+  // the picture came back in another shape: the framing moved, and nothing can be pasted onto it
+  const size = sizeOf(r.value.image);
+  if (!size || Math.abs(size.w / size.h / (image.w / image.h) - 1) > 0.02) return { ok: false, failed: 'gate', job: view };
+  return { ok: true, image: r.value.image, job: view };
 }
 
 /**

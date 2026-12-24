@@ -10,7 +10,13 @@ import type { JobState } from '@hd/shared/room-design/schema';
 import type { RoomStyle } from '@hd/shared/room-design/types';
 
 /** what a job needs to be run: its plan, and nothing of the photo but the reader's plain words for the things that leave */
-export type JobBody = { style: RoomStyle; image: { w: number; h: number }; plan: DesignPlan };
+export type JobBody = {
+  style: RoomStyle;
+  image: { w: number; h: number };
+  plan: DesignPlan;
+  /** `clean-composite`: how many times the room was stripped for this job (two at most) */
+  cleans?: number;
+};
 export type RoomJob = {
   id: string;
   /** a keyed hash of the job's token: the token itself is only with the visitor */

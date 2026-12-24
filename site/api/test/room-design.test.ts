@@ -11,7 +11,7 @@ import { QUOTA } from '@hd/shared/room-design/quota';
 import { app } from '../src/app';
 import { LIMITS, dailyCap, roomDesignMode, roomDesignOn, settingsOf } from '../src/room-design/config';
 import { balance, grantFirst, quotaPort } from '../src/room-design/ledger';
-import { createJob, deleteJob, diagnose, failJob, openJob, photoOf, purge, runItems, runJob, sizeOf, worstTry } from '../src/room-design/service';
+import { createJob, deleteJob, diagnose, failJob, openJob, photoOf, purge, runClean, runItems, runJob, sizeOf, worstTry } from '../src/room-design/service';
 import { D1JobStore } from '../src/room-design/store';
 import { roomDesignCron, roomDesignPaid } from '../src/room-design/wire';
 import { createD1, migrate } from './d1-shim';
@@ -713,7 +713,7 @@ describe('`composite`: the page pastes the products, one call finishes the pictu
     const d = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'composite' }), guest_uses: 2 } });
     const m = await made(d);
     // the plan's geometry comes with it: every piece, and a floor product's base on the floor
-    const pieces = m.plan.guide!.pieces;
+    const pieces = m.plan.pieces!;
     expect(pieces.length).toBeGreaterThan(0);
     const put = pieces.map((p) => ({ n: p.n, box: [p.box[0] + p.box[2] * 0.1, p.box[1], p.box[2] * 0.8, p.box[3]] as [number, number, number, number] }));
     const far = put.map((p, i) => (i ? p : { n: p.n, box: [0, 0, 20, 20] as [number, number, number, number] }));
@@ -724,5 +724,58 @@ describe('`composite`: the page pastes the products, one call finishes the pictu
     const call = (d.models.renderer as FakeRenderer).calls[0]!;
     const [x, , w] = put[0]!.box;
     expect(call.prompt).toContain(`${((100 * x) / 2048).toFixed(1)}-${((100 * (x + w)) / 2048).toFixed(1)}% of the width`);
+  });
+});
+describe('`clean-composite`: the room is stripped by one call, the page pastes, and a second call seats the products', () => {
+  it('the first call takes the leaving things out and gives the stripped room back; the second seats what was pasted, and says nothing of an old thing', async () => {
+    const cleaner = new Answers([png(2304, 1728)], 'cleaner');
+    const renderer = new Answers([png(2304, 1728)]);
+    const d = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'clean-composite' }), guest_uses: 2 }, models: fakeModels({ renderer, cleaner }) });
+    const m = await made(d);
+    expect([m.plan.composed, m.plan.steps, m.plan.pieces!.length > 0]).toEqual([true, ['clean', 'place'], true]);
+    // the seat step alone is refused without the pasted picture, as in `composite`
+    expect(await runJob(d, m.id, { photo: jpeg() })).toEqual({ ok: false, refused: 'bad_guide' });
+    const stripped = await runClean(d, m.id, { photo: jpeg() });
+    expect(stripped.ok && stripped.image).toEqual(png(2304, 1728));
+    // not the visitor's picture yet: nothing is counted, and no try of the picture is used
+    expect(stripped.ok && stripped.job).toMatchObject({ state: 'queued', tries: 0, counted: false });
+    expect([cleaner.calls[0]!.mode, cleaner.calls[0]!.images.length]).toEqual(['clean', 2]);
+    expect(cleaner.calls[0]!.prompt).toContain('Cyan stripes on it mark the places of the things that leave the room.');
+    expect(cleaner.calls[0]!.images[0]!.bytes).toEqual(photoOf(jpeg())!.bytes);
+    const put = m.plan.pieces!.map((p) => ({ n: p.n, box: p.box }));
+    const out = await runJob(d, m.id, { photo: jpeg(), guide: jpeg(2048, 1536, 5), pasted: put });
+    expect(out.ok && out.job).toMatchObject({ state: 'done', tries: 1, counted: true });
+    const call = renderer.calls[0]!;
+    expect(call.mode).toBe('place');
+    // image 1 is what the page pasted onto the stripped room; then the stills, and no guide
+    expect(call.images[0]!.bytes).toEqual(photoOf(jpeg(2048, 1536, 5))!.bytes);
+    expect(call.images.length).toBe(4);
+    expect(call.prompt).toContain('into which a program has already pasted');
+    expect(call.prompt).toContain('Only three things about it may change');
+    expect(call.prompt).not.toMatch(
+      /THE THINGS THAT LEAVE|still seen|old thing|listed as leaving|thing that leaves|magenta|cyan|stripe|its outline|an outline/,
+    );
+    expect(d.jobs.calls.map((c) => [c.role, c.provider])).toEqual([
+      ['see', 'fake'],
+      ['clean', 'cleaner'],
+      ['render', 'fake'],
+    ]);
+    expect(d.jobs.days.get(DAY)!.held).toBe(0);
+  });
+  it('the room is stripped twice at the most for a job, and only in this mode', async () => {
+    const d = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'clean-composite' }), guest_uses: 2 } });
+    const m = await made(d);
+    expect((await runClean(d, m.id, { photo: jpeg() })).ok).toBe(true);
+    expect((await runClean(d, m.id, { photo: jpeg() })).ok).toBe(true);
+    expect(await runClean(d, m.id, { photo: jpeg() })).toEqual({ ok: false, refused: 'no_tries' });
+    expect(await runClean(d, m.id, { photo: jpeg(2048, 1536, 9) })).toEqual({ ok: false, refused: 'no_tries' });
+    const other = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'composite' }), guest_uses: 2 } });
+    expect(await runClean(other, (await made(other)).id, { photo: jpeg() })).toEqual({ ok: false, refused: 'bad_guide' });
+  });
+  it("a photo that is not the plan's is refused, and the setting reads", async () => {
+    const d = kit({ settings: { ...settingsOf({ ROOM_DESIGN_PASSES: 'clean-composite' }), guest_uses: 2 } });
+    const m = await made(d);
+    expect(await runClean(d, m.id, { photo: jpeg(2048, 1536, 9) })).toEqual({ ok: false, refused: 'bad_photo' });
+    expect(settingsOf({ ROOM_DESIGN_PASSES: 'clean-composite' }).passes).toBe('clean-composite');
   });
 });

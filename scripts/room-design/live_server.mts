@@ -60,6 +60,8 @@ type In = {
   guide_file?: string;
   /** `composite`: pasted.json, where live_local.py really put every piece */
   pasted_file?: string;
+  /** `clean-composite`: 'clean' stops after the first call and writes the stripped room (cleaned.jpg) for the paste */
+  stage?: "clean";
   /** `items`: the folder where live_local.py wrote crop-<n>.jpg (and guide-<n>.jpg when it draws the guide) */
   crops_dir?: string;
   /** the reference of a room of ours, as its room.json has it: its kind and its two ends, in px */
@@ -354,7 +356,7 @@ try {
     crops: job.plan.crops ?? null,
     composed: job.plan.composed ?? null,
     // `composite`: every piece with its base on the floor, and the side the light comes from (for the paste)
-    geometry: job.plan.composed ? (job.plan.guide?.pieces ?? null) : null,
+    geometry: job.plan.pieces ?? null,
     light: jobs.jobs.get(job.id)?.body?.plan.picture.light ?? null,
   };
   if (job.plan.guide_mode !== "apart" && !input.guide_file && !input.crops_dir)
@@ -367,7 +369,7 @@ try {
   // the sheet the image model is sent as image 2, to be looked at before anything is paid for
   const kept = jobs.jobs.get(job.id)?.body;
   // `composite`: the picture with the products pasted in is live_local.py's to make, from the plan, before the run
-  if (job.plan.composed && !input.guide_file)
+  if (job.plan.composed && !input.guide_file && input.stage !== "clean")
     throw new Error("composed needed");
   if (kept && job.plan.crops) {
     // every crop's own sheet (the guide `apart`), and the stop before the run when the crops are not cut yet
@@ -404,19 +406,22 @@ try {
       (all, c) => ({ ...all, ...file(`crop-${c.n}`), ...file(`guide-${c.n}`) }),
       {},
     ),
-    ...(job.plan.composed && input.pasted_file
-      ? {
-          meta: JSON.stringify({
-            pasted: (
-              JSON.parse(readFileSync(input.pasted_file, "utf8")) as {
-                n: number;
-                box: [number, number, number, number];
-              }[]
-            ).map((p) => ({ n: p.n, box: p.box })),
-          }),
-        }
-      : {}),
+    ...(input.stage === "clean"
+      ? { meta: JSON.stringify({ stage: "clean" }) }
+      : job.plan.composed && input.pasted_file
+        ? {
+            meta: JSON.stringify({
+              pasted: (
+                JSON.parse(readFileSync(input.pasted_file, "utf8")) as {
+                  n: number;
+                  box: [number, number, number, number];
+                }[]
+              ).map((p) => ({ n: p.n, box: p.box })),
+            }),
+          }
+        : {}),
     ...(input.guide_file &&
+    input.stage !== "clean" &&
     (job.plan.guide_mode !== "apart" || job.plan.composed)
       ? {
           guide: new Blob([readFileSync(input.guide_file)], {
@@ -468,11 +473,14 @@ try {
   } else if (rres.ok) {
     const ext =
       rres.headers.get("content-type") === "image/png" ? "png" : "jpg";
-    const file = join(input.out_dir, `result.${ext}`);
+    const file = join(
+      input.out_dir,
+      `${input.stage === "clean" ? "cleaned" : "result"}.${ext}`,
+    );
     writeFileSync(file, new Uint8Array(await rres.arrayBuffer()));
     Object.assign(out.run as object, {
       job: JSON.parse(rres.headers.get("x-room-job")!),
-      picture: file,
+      ...(input.stage === "clean" ? { cleaned: file } : { picture: file }),
     });
   } else Object.assign(out.run as object, { failed: await rres.json() });
 } catch (e) {

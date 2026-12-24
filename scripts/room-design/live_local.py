@@ -350,25 +350,76 @@ def paste_products(photo, plan, cat, out, nudge=None):
     return path
 
 
-def moved(out, rec):
-    """`composite`, after the call: how far each pasted product moved or changed, in code, against the picture that was sent. The shift
-    is a phase correlation of the product's own patch; `changed` is the mean difference inside it (0..255): a product that was redrawn
-    or resized shows in both. Printed and written to moved.json; the eye decides until the numbers have a history"""
+def extent(pic, base, box):
+    """How far a thing that is in `pic` and not in `base` reaches around `box`, in px: (left, top, right, bottom), or None.
+    The two pictures are of the same room, one with the thing and one without. The thing is found by its EDGES: the lines that are
+    in `pic` and not in `base` (nor within a few px of one, so a picture that came back shifted by a px or two is not read as new
+    lines), and that hang together with lines inside the box. Colour alone will not do: a lamp that is switched on lights the wall
+    behind it, and that glow is a difference too, as large as the lamp (k3, 2026-12-24); a glow and a soft shadow have no edge.
+    The measure is for comparing two pictures of the same paste, not for a size in cm"""
     import cv2
     import numpy as np
-    pic = (rec.get('run') or {}).get('picture')
-    if not pic:
-        return
-    a = cv2.imread(os.path.join(out, 'composed-input.jpg'))
-    b = cv2.resize(cv2.imread(pic), (a.shape[1], a.shape[0]), interpolation=cv2.INTER_AREA)
-    rows = []
+    x, y, w, h = box
+    mx, my = round(0.7 * w) + 12, round(0.7 * h) + 12
+    x0, y0, x1, y1 = max(0, x - mx), max(0, y - my), min(pic.shape[1], x + w + mx), min(pic.shape[0], y + h + my)
+    e = [cv2.Canny(cv2.GaussianBlur(cv2.cvtColor(i[y0:y1, x0:x1], cv2.COLOR_BGR2GRAY), (0, 0), 1.2), 40, 100) for i in (pic, base)]
+    new = ((e[0] > 0) & ~(cv2.dilate(e[1], np.ones((9, 9), np.uint8)) > 0)).astype(np.uint8)
+    # lines that hang together: a gap of a few px in an outline is closed before the pieces are counted
+    n, lbl, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(new, np.ones((9, 9), np.uint8)), connectivity=8)
+    inside = np.zeros(new.shape, bool)
+    inside[y - y0:y - y0 + h, x - x0:x - x0 + w] = True
+    keep = [c for c in range(1, n) if ((lbl == c) & inside & (new > 0)).sum() >= 12]
+    if not keep:
+        return None
+    m = np.isin(lbl, keep) & (new > 0)
+    rows, cols = np.nonzero(m.sum(1) >= 3)[0], np.nonzero(m.sum(0) >= 3)[0]
+    if not len(rows) or not len(cols):
+        return None
+    return [int(x0 + cols[0]), int(y0 + rows[0]), int(x0 + cols[-1] + 1), int(y0 + rows[-1] + 1)]
+
+
+GREW = 0.03  # the designer's gate (design check of 2026-12-24): a pasted product may not move or change its size by more than 3%
+
+
+def moved(out, result=None, base=None, composed=None):
+    """After the call: did the model keep every pasted product where it was and as big as it was? In code, no model.
+    With `base` (the same room without the products: the stripped picture of `clean-composite`) each product's reach is measured in
+    the picture that was sent and in the result, in the same way (extent), and their ratio is its growth: wider, taller, and how far
+    its foot and its middle went. Over 3% fails (k3, 2026-12-24: the lamp came back 1.3 times as tall while its own patch had not
+    shifted at all, which is all that the first measure looked at).
+    Without `base` only the shift of the product's own patch and how much it changed inside are said, and no gate is held.
+    Printed and written to moved.json; returns whether every product passed (None: not measured)"""
+    import cv2
+    import numpy as np
+    if not result:
+        return None
+    a = cv2.imread(composed or os.path.join(out, 'composed-input.jpg'))
+    b = cv2.resize(cv2.imread(result), (a.shape[1], a.shape[0]), interpolation=cv2.INTER_AREA)
+    c = cv2.resize(cv2.imread(base), (a.shape[1], a.shape[0]), interpolation=cv2.INTER_AREA) if base else None
+    rows, ok = [], True if c is not None else None
     for p in PL.load(os.path.join(out, 'pasted.json')):
         x, y, w, h = p['box']
         ga, gb = (cv2.cvtColor(i[y:y + h, x:x + w], cv2.COLOR_BGR2GRAY).astype(np.float32) for i in (a, b))
         (dx, dy), _ = cv2.phaseCorrelate(ga, gb)
-        rows.append(dict(n=p['n'], kind=p['kind'], shift_px=[round(dx, 1), round(dy, 1)], shift_share=round(float(np.hypot(dx, dy) / max(w, h)), 3), changed=round(float(np.abs(ga - gb).mean()), 1)))
-        print(f"  pasted {p['n']} {p['kind']}: moved {rows[-1]['shift_px']} px ({100 * rows[-1]['shift_share']:.1f}% of its size), changed {rows[-1]['changed']}")
+        row = dict(n=p['n'], kind=p['kind'], shift_px=[round(dx, 1), round(dy, 1)], changed=round(float(np.abs(ga - gb).mean()), 1))
+        if c is not None:
+            was, now = extent(a, c, p['box']), extent(b, c, p['box'])
+            if was and now:
+                row.update(sent=was, came=now, w=round((now[2] - now[0]) / max(1, was[2] - was[0]), 3), h=round((now[3] - now[1]) / max(1, was[3] - was[1]), 3),
+                           foot_px=now[3] - was[3], side_px=round((now[0] + now[2] - was[0] - was[2]) / 2, 1))
+                # 3% of its size, and 2 px that a picture which came back in another size and was brought to this one may lose
+                ww, hh = was[2] - was[0], was[3] - was[1]
+                row['pass'] = all(abs(v) <= GREW * of + 2 for v, of in (((now[2] - now[0]) - ww, ww), ((now[3] - now[1]) - hh, hh), (row['foot_px'], hh), (row['side_px'], ww)))
+            else:
+                row['pass'] = False  # the product is not found where it was pasted
+            ok = ok and row['pass']
+            print(f"  pasted {p['n']} {p['kind']}: " + (f"w x{row['w']:.2f}, h x{row['h']:.2f}, its foot {row['foot_px']:+d} px, its middle {row['side_px']:+.1f} px" if 'w' in row else 'not found in the result')
+                  + f": {'pass' if row['pass'] else 'FAIL (over 3%)'}")
+        else:
+            print(f"  pasted {p['n']} {p['kind']}: its patch shifted {row['shift_px']} px, changed {row['changed']} (no picture without the products: its size was not measured)")
+        rows.append(row)
     PL.save(os.path.join(out, 'moved.json'), rows)
+    return ok
 
 
 def show(rec):
@@ -405,7 +456,8 @@ def main(argv=None):
     ap.add_argument('--renderer', choices=['gemini', 'seedream'], required=True)
     ap.add_argument('--cleaner', choices=['gemini', 'seedream'])
     ap.add_argument('--nudge', default='', help="composite: move a pasted piece by hand, px: 'n:dx,dy;n:dx,dy' (the plan's numbers). For the pilot only: the page has no hand")
-    ap.add_argument('--passes', choices=['one', 'two', 'items', 'composite'], default='one', help='items: one call a product, on a crop of the photo cut here, put back here. composite: the products are cut out of our own stills and pasted in here, and one call finishes the picture (no guide)')
+    ap.add_argument('--clean-from', default='', help="clean-composite: a pilot job whose final picture is the stripped room, already paid for (c1-clean-seedream): the first call is not made, and the seat step is tested alone")
+    ap.add_argument('--passes', choices=['one', 'two', 'items', 'composite', 'clean-composite'], default='one', help='items: one call a product, on a crop of the photo cut here, put back here. composite: the products are cut out of our own stills and pasted in here, and one call finishes the picture (no guide)')
     ap.add_argument('--check', choices=['advise', 'enforce', 'off'], default='advise')
     ap.add_argument('--see', choices=['flash', 'lite'], default='flash')
     ap.add_argument('--style')
@@ -453,15 +505,35 @@ def main(argv=None):
         cut_crops(photo, job, dry['plan'], a)
         dry = server(dict(job, mode='mock'), False)
         compose(photo, dry, job['out_dir'])
-    elif a.passes == 'composite' and (dry.get('plan') or {}).get('composed'):
+    elif a.passes in ('composite', 'clean-composite') and (dry.get('plan') or {}).get('composed'):
         nudge = {}
         for part in (a.nudge.split(';') if a.nudge else []):
             n, _, v = part.partition(':')
             nudge[int(n)] = tuple(int(c) for c in v.split(','))
-        job['guide_file'] = paste_products(photo, dry['plan'], cat, job['out_dir'], nudge)
+        # `clean-composite`: the products are pasted onto the stripped room. From a pilot job that was paid for already (the seat
+        # step alone), else from the first call; in the dry walk that call is the mock's, which gives the photo back as it is
+        strip = a.passes == 'clean-composite' and dry['plan']['steps'][0] == 'clean'
+        if strip and a.clean_from:
+            import cv2
+            src = PL.jdir(a.clean_from, 'final.png')
+            if not a.clean_from.startswith(a.room + '-clean') or not os.path.exists(src):
+                raise SystemExit(f'{a.clean_from}: no stripped picture of {a.room} in the scratch; nothing was sent')
+            im = cv2.imread(src)
+            if (im.shape[1], im.shape[0]) != (meta['w'], meta['h']):
+                raise SystemExit(f'{a.clean_from}: its picture is not the size of the photo; nothing was sent')
+            cleaned = os.path.join(job['out_dir'], 'cleaned.jpg')
+            with open(cleaned, 'wb') as f:
+                f.write(PL.jpeg_bytes(im, 95))
+            print('  the stripped room, from a job already paid for:', cleaned)
+        elif strip:
+            cleaned = (server(dict(job, mode='mock', stage='clean'), False).get('run') or {}).get('cleaned')
+            print("  the stripped room: in the dry walk the mock gives the photo back, so the old things are still in the pasted picture; the paid run pastes onto the real one")
+        else:
+            cleaned = None
+        job['guide_file'] = paste_products(cleaned or photo, dry['plan'], cat, job['out_dir'], nudge)
         job['pasted_file'] = os.path.join(job['out_dir'], 'pasted.json')
         for f in os.listdir(job['out_dir']):
-            if f.startswith('call-'):
+            if f.startswith('call-') and '-clean' not in f:
                 os.remove(os.path.join(job['out_dir'], f))
         dry = server(dict(job, mode='mock'), False)
     elif a.guide != 'apart' and dry.get('guide'):
@@ -481,7 +553,7 @@ def main(argv=None):
     n = len((dry.get('plan') or {}).get('crops') or []) if a.passes == 'items' else 1
     worst['google'] += (n - 1) * 2 * w['check']
     worst[ACCOUNT[a.renderer]] += n * 2 * w['render']
-    if a.passes == 'two':
+    if a.passes == 'two' or (a.passes == 'clean-composite' and not a.clean_from and (dry.get('plan') or {}).get('steps', [''])[0] == 'clean'):
         worst[ACCOUNT[a.cleaner or a.renderer]] += 2 * w['clean']
     worst = {k: round(v / 1e6, 4) for k, v in worst.items() if v}
     total = round(sum(worst.values()), 4)
@@ -510,10 +582,25 @@ def main(argv=None):
                   note='the server\'s own path (live_local.py): the cost of every call of this provider in the run')
         L.event(f'{name}: sending, up to ${total:.3f}')
         try:
-            rec = server(dict(job, mode='live', cap_usd=total), True)
+            first = None
+            base = os.path.join(job['out_dir'], 'cleaned.jpg') if a.passes == 'clean-composite' and a.clean_from else None
+            if a.passes == 'clean-composite' and not a.clean_from and dry['plan']['steps'][0] == 'clean':
+                # the first call: the room is stripped; the products are pasted onto what came back, and only then the second call
+                first = server(dict(job, mode='live', cap_usd=total, stage='clean'), True)
+                cleaned = (first.get('run') or {}).get('cleaned')
+                if cleaned:
+                    base = cleaned
+                    job['guide_file'] = paste_products(cleaned, dry['plan'], cat, job['out_dir'], nudge)
+            if first is not None and not (first.get('run') or {}).get('cleaned'):
+                rec = first  # the room was not stripped: nothing is pasted and no second call is made
+            else:
+                rec = server(dict(job, mode='live', cap_usd=total), True)
+                rec['calls'] = ((first or {}).get('calls') or []) + (rec.get('calls') or [])
             compose(photo, rec, job['out_dir'])
-            if a.passes == 'composite':
-                moved(job['out_dir'], rec)
+            if a.passes in ('composite', 'clean-composite'):
+                gate = moved(job['out_dir'], (rec.get('run') or {}).get('picture'), base)
+                if gate is False:
+                    print('  THE CODE GATE FAILS: a pasted product moved or changed its size by more than 3% (moved.json)')
         except Exception as e:  # nobody saw how it ended: it stays at its worst
             L.event(f'{name}: no end was seen ({PL.hide(str(e))}); it stays at its worst (pilot.py settle)')
             raise SystemExit(f'{name}: the run died; the ledger keeps it at its worst')

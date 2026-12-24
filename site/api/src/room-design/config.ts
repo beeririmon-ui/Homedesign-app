@@ -75,7 +75,12 @@ export function dailyCap(env: RoomDesignEnv): number {
 export type Settings = {
   /** `items`: one call a product, on a crop of the photo (@hd/shared/room-design/items) */
   /** `composite`: the page pastes the products in code (our stills, the plan's size) and one call finishes the picture; no guide */
-  passes: 'one' | 'two' | 'items' | 'composite';
+  /**
+   * `clean-composite`: the room is stripped first (the clean pass, one call), the page pastes the products onto the stripped
+   * picture, and a second call seats them. Nothing of an old thing is left for the model to join to a product (k3,
+   * 2026-12-24: the old lamp's shade was merged into the new lamp, which came out 1.3 times as tall)
+   */
+  passes: 'one' | 'two' | 'items' | 'composite' | 'clean-composite';
   guide: GuideMode;
   check: 'off' | 'advise' | 'enforce';
   /** products in one picture */
@@ -91,7 +96,15 @@ const int = (v: string | undefined, lo: number, hi: number, otherwise: number): 
 };
 export const settingsOf = (env: RoomDesignEnv): Settings => ({
   passes:
-    env.ROOM_DESIGN_PASSES === 'two' ? 'two' : env.ROOM_DESIGN_PASSES === 'items' ? 'items' : env.ROOM_DESIGN_PASSES === 'composite' ? 'composite' : 'one',
+    env.ROOM_DESIGN_PASSES === 'two'
+      ? 'two'
+      : env.ROOM_DESIGN_PASSES === 'items'
+        ? 'items'
+        : env.ROOM_DESIGN_PASSES === 'composite'
+          ? 'composite'
+          : env.ROOM_DESIGN_PASSES === 'clean-composite'
+            ? 'clean-composite'
+            : 'one',
   // `over` and `dim` are the page's drawing (over the photo, or over a grey, dimmed copy of it); `apart` is the server's sheet
   guide: env.ROOM_DESIGN_GUIDE === 'over' ? 'over' : env.ROOM_DESIGN_GUIDE === 'dim' ? 'dim' : 'apart',
   check: env.ROOM_DESIGN_CHECK === 'enforce' ? 'enforce' : env.ROOM_DESIGN_CHECK === 'off' ? 'off' : 'advise',

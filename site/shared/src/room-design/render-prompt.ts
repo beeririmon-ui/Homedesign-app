@@ -461,7 +461,7 @@ export function compositePrompt(
     let extra = '';
     if (i.lamp) {
       extra = ` ${WORDS.EXTRA.lamp}.`;
-      for (const [was, is] of COMPOSITE.lamp) {
+      for (const [was, is] of outs.length ? COMPOSITE.lamp : COMPOSITE.lamp.slice(0, 1)) {
         if (!extra.includes(was)) throw new Error(`the fixed prompt no longer says: ${was}`);
         extra = extra.replace(was, is);
       }
@@ -483,6 +483,8 @@ export function compositePrompt(
     .replace(COMPOSITE.angle[0], COMPOSITE.angle[1])
     .replace('The result shows exactly {pieces} new objects.', `The result shows the ${n} pasted ${n === 1 ? 'piece' : 'pieces'} and no other new object.`);
   if (outs.length) tail = tail.replace(WORDS.ONE_PASS[1][0], 'Nothing is moved or removed but the things listed as leaving.');
+  // nothing leaves (the room was stripped by a call before the paste): nothing is said of a leaving thing
+  else tail = tail.replace(', unless they are listed as leaving', '');
   const leave = outs.length
     ? `${takeOut(outs, false, p, (x) => stillSeen(x, numbered, boxesOf, p))
         .replace(/^THE THINGS THAT LEAVE\.[^\n]*\n/, `${COMPOSITE.leave.replace('{m}', String(outs.length))}\n`)
