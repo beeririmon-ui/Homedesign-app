@@ -174,7 +174,46 @@ def no_shadow(still, m):
     return (out, bool((m & ~out).sum() > 50)) if out.sum() > (1 - most) * m.sum() else (m, False)
 
 
-def cutout(still, use=None):
+def soft_shadow(still, m):
+    """A second way of taking the contact shadow off, for a thing that keeps a scrap of it (a pale or two-coloured thing, which
+    no_shadow leaves alone). It uses what is known of our stills (FB29): the shadow falls to the right and down, and it is the
+    fitted paper made darker and warmer, as flat as the paper itself. The mask is entered only from its right and from below,
+    and only through pixels that are as flat as the paper, darker than it and warmer; the thing's own edge is not flat, so
+    where the mask ends on the thing itself there is no way in, and where it ends in the fading shadow there is.
+    It is not safe for every thing (a smooth pale shade in its own shadow is flat, darker and warmer too): it is used for a
+    product only after an eye saw that it helped (`post` in index.json). (the mask, whether anything was taken)"""
+    H, W = still.shape[:2]
+    lab, g = M.lab(M.blur(still, 0.8)).astype(np.float32), PL.blur_abs(still)
+    e = max(6, round(0.03 * H))
+    frame = np.zeros((H, W), bool)
+    frame[:e] = frame[-e:] = frame[:, :e] = frame[:, -e:] = True
+    d = lab - paper_fit(lab, frame)
+    dL, dc = d[..., 0], np.hypot(d[..., 1], d[..., 2])
+    flat = g < max(0.7, 1.3 * float(np.percentile(g[frame], 95)))
+    # (the shadow fades into the plain paper at its far end, so the plain paper is a way in too)
+    # (measured beside a raffia piece that leans on the wall: the deeper the shadow the warmer, L* -37 with a* +7 and b* +13;
+    # so the hue it may have grows with how dark it is)
+    deep = np.abs(dL)
+    like = m & flat & (((dL < -1.5) & (dL > -62) & (d[..., 1] > -2) & (d[..., 1] < 2 + 0.2 * deep) & (d[..., 2] > 0.5) & (dc < 4 + 0.45 * deep)) | ((deep < 2.5) & (dc < 2.5)))
+    ys, xs = np.nonzero(m)
+    side = np.zeros((H, W), bool)
+    side[:, int(xs.mean()):] = True
+    side[int(ys.mean()):] = True
+    reach = ~m & side
+    for _ in range(max(H, W)):
+        more = (cv2.dilate(reach.astype(np.uint8), K3) > 0) & (like | reach)
+        if (more == reach).all():
+            break
+        reach = more
+    out = cv2.morphologyEx((m & ~reach).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))) > 0
+    n, lbl, st, _ = cv2.connectedComponentsWithStats(out.astype(np.uint8), connectivity=8)
+    if n > 2:
+        top = st[1:, cv2.CC_STAT_AREA].max()
+        out = np.isin(lbl, [c for c in range(1, n) if st[c, cv2.CC_STAT_AREA] > 0.04 * top])
+    return (out, bool((m & ~out).sum() > 50)) if out.sum() > 0.6 * m.sum() else (m, False)
+
+
+def cutout(still, use=None, post=None):
     """(the product's mask over its still, how it was made). `use` holds one of the two cuts, when an eye chose it"""
     if use == 'grabcut-clean':
         import live_local as LL
@@ -184,7 +223,11 @@ def cutout(still, use=None):
     else:
         m, how = cutout0(still)
     m, cleaned = no_shadow(still, m)
-    return m, how + ('+no-shadow' if cleaned else '')
+    how += '+no-shadow' if cleaned else ''
+    if post == 'soft-shadow':
+        m, cleaned = soft_shadow(still, m)
+        how += '+soft-shadow' if cleaned else ''
+    return m, how
 
 
 def cutout0(still):
@@ -278,10 +321,10 @@ def build(sheet, only=None):
             m = cv2.imread(f, cv2.IMREAD_GRAYSCALE) > 127
             idx['products'][pid] = dict(old, still=path, still_sha=sha)
         else:
-            m, how = cutout(im, old.get('use'))
+            m, how = cutout(im, old.get('use'), old.get('post'))
             cv2.imwrite(f, m.astype(np.uint8) * 255, [cv2.IMWRITE_PNG_COMPRESSION, 9])
             same = old.get('still_sha') == sha and old.get('from') == how
-            idx['products'][pid] = dict(still=path, still_sha=sha, **{'from': how}, **({'use': old['use']} if old.get('use') else {}),
+            idx['products'][pid] = dict(still=path, still_sha=sha, **{'from': how}, **({'use': old['use']} if old.get('use') else {}), **({'post': old['post']} if old.get('post') else {}),
                                         eye=old.get('eye') if same else None, why=old.get('why') if same else None)
         rows.append((m, im))
         names.append(pid)

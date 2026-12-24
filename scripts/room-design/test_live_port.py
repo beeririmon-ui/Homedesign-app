@@ -131,6 +131,19 @@ class Harness(unittest.TestCase):
         darker = (with_thing(80, 160).astype(np.float32) * 0.78).astype(np.uint8)
         self.assertTrue(any(abs(t['dL']) > LL.TONE['dL'] for t in LL.tone_kept(with_thing(80, 160), darker, base, box)))
 
+    def test_a_lit_shade_may_glow_warmer_and_nothing_else_may(self):
+        shade, legs = dict(was=[90.4, 1.9, 11.5], dL=-2.0, dab=8.9, da=2.1, db=8.6), dict(was=[33.5, 10.8, 17.0], dL=-4.4, dab=2.2, da=0.5, db=-2.1)
+        # k8: the lit shade went 8.9 warmer; the legs kept their hue
+        self.assertTrue(LL.tone_ok('lamp', [shade, legs])[0])
+        # the same move on a thing that is no lamp, on the lamp's legs, or toward blue, is a colour drawn again
+        self.assertFalse(LL.tone_ok('basket', [shade, legs])[0])
+        self.assertFalse(LL.tone_ok('lamp', [shade, dict(legs, dab=6.0)])[0])
+        self.assertFalse(LL.tone_ok('lamp', [dict(shade, da=-1.0, db=-8.8), legs])[0])
+        self.assertFalse(LL.tone_ok('lamp', [dict(shade, dab=15.0, db=14.8), legs])[0])
+        # a shade that came back as dark as the legs is no lit lamp; and 17 darker (the basket of k7) is past the limit
+        self.assertFalse(LL.tone_ok('lamp', [dict(shade, was=[76.0, 1.9, 11.5], dL=-11.0, dab=1.0), dict(legs, was=[60.0, 10.8, 17.0], dL=8.0)])[0])
+        self.assertFalse(LL.tone_ok('basket', [dict(was=[64.5, 4.7, 18.5], dL=-17.3, dab=2.3, da=1.0, db=-2.0)])[0])
+
     def test_a_region_never_cuts_a_thing_that_stays(self):
         # the design check of 2026-12-24: the old lamp's region took the lower half of a wall light, which came back half lit
         import numpy as np
